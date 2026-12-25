@@ -91,9 +91,13 @@ export function vilaFalta(cena: VilaCena, mesa: VilaMesa, lugar: VilaLugar, pron
       return `Falta colocar ${ARTIGO[falta]} ${COMIDA[falta]} na cesta.`
     }
     case 'change':
-      return a + 2 * b > x - y
-        ? 'O troco passou do valor. Tire uma moeda.'
-        : 'Falta completar o troco. Toque em mais uma moeda.'
+      return a * z + b * (cena.p[3] ?? 0) > x - y
+        ? 'O troco passou do valor. Tire uma nota.'
+        : 'Falta completar o troco. Toque em mais uma nota.'
+    case 'order':
+      return a
+        ? `Falta pôr ${x - a} na fila. Procure o que veio logo depois.`
+        : 'Falta montar a fila. Toque no mais antigo.'
     case 'split': {
       if (round === 3) {
         const total = guiado ? 8 : 7
@@ -115,7 +119,7 @@ export function vilaFalta(cena: VilaCena, mesa: VilaMesa, lugar: VilaLugar, pron
     case 'half':
       return a > x / 2
         ? 'Os potes ainda não estão iguais. Devolva uma ficha.'
-        : 'Os potes ainda não estão iguais. Passe mais uma ficha para Léo.'
+        : 'Os potes ainda não estão iguais. Passe mais uma ficha para Dedé.'
     case 'pack': {
       const i = a < Math.ceil(x / 2) ? 0 : 1
       return `Falta maçã no pedido da ${guiado ? 'banca' : 'loja'} ${AB[i]}. Toque em + Pacote.`
@@ -160,9 +164,9 @@ export function vilaFalta(cena: VilaCena, mesa: VilaMesa, lugar: VilaLugar, pron
           ? 'Falta ver o total dos dois separados.'
           : 'Falta ver o total do livro.'
     case 'halves':
-      return `Falta dividir as fichas de ${lado ? 'Léo' : 'Lia'}.`
+      return `Falta dividir as fichas de ${lado ? 'Dedé' : 'Debinha'}.`
     case 'trade':
-      return a ? 'Falta oferecer as moedas a Léo.' : 'Primeiro ofereça o pão a Léo.'
+      return a ? 'Falta oferecer as moedas a Dedé.' : 'Primeiro ofereça o pão a Dedé.'
     case 'budget':
       return a
         ? `Falta testar ${game === 11 ? 'o pagamento à vista' : 'a compra'}.`
@@ -183,12 +187,16 @@ export function vilaFalta(cena: VilaCena, mesa: VilaMesa, lugar: VilaLugar, pron
 /** Rodadas em que o segundo passo não é o do tipo da mesa. */
 const PASSOS: Readonly<Record<string, string>> = {
   'b1.1': 'Aponte as moedas da carteira, uma por uma: 1, 2, 3…',
-  'b2.1': 'Aponte as moedas da conta de Lia, uma por uma.',
+  'b2.1': 'Aponte as moedas da conta de Debinha, uma por uma.',
   'b2.2': 'Aponte as moedas da conta da padaria, uma por uma.',
-  'b2.3': 'Conte as moedas de Lia. Depois continue contando as da padaria.',
+  'b2.3': 'Conte as moedas de Debinha. Depois continue contando as da padaria.',
   'b6.1': 'Comece no 4 e conte até o 8. Cada número é uma moeda que falta.',
   'b25.1': 'Some o preço e a entrega: 5 mais 2.',
   'b25.2': 'Some um mês de cada vez: 3 mais 3 mais 3.',
+  'b8.1': 'Faça quatro grupos iguais com as 8 moedas. Conte um grupo só.',
+  'b8.2': 'Faça dez grupos iguais com as 10 moedas. Conte um grupo e junte ao 10.',
+  'b8.3': 'Tire a metade de 8. Depois junte a metade do que ficou.',
+  'b28.3': 'Dê uma moeda para cada lado, até acabar as 10. Quantas ficaram em um lado?',
   'b16.3': 'As duas abrem até o dia 5. Agora compare as fichas: 6 e 7.',
   'b25.3': 'Senha é segredo. Quem pode ajudar você nessa hora?',
   'b26.1': 'A carteira tinha 6 e saíram 2. Conte as que ficaram.',
@@ -211,7 +219,9 @@ const PASSOS: Readonly<Record<string, string>> = {
   'i26.1': 'Olhe só as duas entradas de juros: 1 mais 1.',
   'i26.2': 'Comece no 8 e junte os juros: 1 mais 1.',
   'i26.3': 'Olhe só as duas entradas de juros: 2 mais 1.',
-  'i40.1': 'Na segunda vez o azul ganhou 2. Conte quantas fichas entraram no verde.',
+  'i1.2': 'O primeiro da fila é a troca direta. Leia o que mais já serviu de dinheiro.',
+  'i40.1': 'Na segunda vez o azul ganhou 4. Conte quantas fichas entraram no verde.',
+  'a1.3': 'Conte de 5 em 5 até chegar a 20. Quantas notas você contou?',
   'a5.2': 'O pedido é de uma maçã só. Veja o preço de cada banca para esse pedido.',
   'a8.2': 'Comece no 10, tire 2 e junte 1. Depois conte até o 10.',
   'a8.3': 'Ache o preço do fim. Depois conte quanto ele passou de 10.',
@@ -221,11 +231,14 @@ const PASSOS: Readonly<Record<string, string>> = {
   'a10.2': 'A azul soma 1. A verde dobra. Olhe onde cada uma está na Vez 2.',
   'a10.3': 'A azul soma 1. A verde dobra. Olhe onde cada uma está na Vez 2.',
   'a11.1': 'Some as duas parcelas: 4 mais 4. Compare com 7.',
-  'a11.2': 'Se pagar 7, conte quantas ficam das 10. Compare com as 4 de amanhã.',
-  'a40.2': 'Olhe só a azul: comece no 3 e some 3 duas vezes.',
-  'a43.2': 'Some 6 mais 6. Depois junte a entrega de 2, uma vez só.',
-  'a44.1': 'Lia pagou 5 e vendeu por 4. Voltou mais ou menos do que ela pagou?',
-  'a44.2': 'Lia pagou 6 e vendeu por 7. Voltou mais ou menos do que ela pagou?',
+  'a11.2': 'Se pagar 7, conte quantos reais ficam dos 10. Compare com os 4 de amanhã.',
+  'a23.2': 'Olhe só a padaria: eram 6 moedas de Debinha e 2 de Dedé.',
+  'a28.2': 'Dê uma moeda para cada lado, até acabar as 8. Quantas ficaram em um lado?',
+  'a28.3': 'Comece no 6 e conte até o 12. Cada número é uma marca a menos.',
+  'a40.2': 'Olhe só a azul: comece no 5 e some 4 duas vezes.',
+  'a43.2': 'Comece no 14 e conte mais 8. Passou de 21 ou não chegou?',
+  'a44.1': 'Debinha pagou 9 e vendeu por 6. Voltou mais ou menos do que ela pagou?',
+  'a44.2': 'Debinha pagou 8 e vendeu por 12. Voltou mais ou menos do que ela pagou?',
 }
 
 /** O próximo passo da conta, com os números da mesa e sem o resultado. */
@@ -250,11 +263,13 @@ export function vilaPasso(cena: VilaCena, mesa: VilaMesa, lugar: VilaLugar): str
       return lugar.round === 3
         ? `Tire das ${x} moedas as ${guiado ? 8 : 7} que você separou.`
         : `A carteira tinha ${x}. Tire ${y} e depois tire ${z}.`
+    case 'order':
+      return 'Leia a fila desde o começo, do mais antigo ao mais novo.'
     case 'cash':
       return `Comece no ${x}. Junte ${y}. Depois tire ${z}.`
     case 'ledger':
       return lugar.tier === 'avancado'
-        ? 'Veja quem pôs cada moeda. O depósito foi Lia. Olhe só a outra entrada.'
+        ? 'Veja quem pôs cada moeda. O depósito foi Debinha. Olhe só a outra entrada.'
         : emOrdem(p)
     case 'discount':
       return emOrdem(p)
@@ -263,9 +278,9 @@ export function vilaPasso(cena: VilaCena, mesa: VilaMesa, lugar: VilaLugar): str
     case 'goal':
       return `Comece no ${x} e some ${z} até chegar a ${y}. Conte quantas vezes você somou.`
     case 'half':
-      return 'Reparta de uma em uma: uma para Lia, uma para Léo, até acabar.'
+      return 'Reparta de uma em uma: uma para Debinha, uma para Dedé, até acabar.'
     case 'grow': {
-      const azul = guiado ? `some ${z}` : `some ${x}`
+      const azul = `some ${guiado ? z : z || x}`
       const dobro = `Comece no ${x} e dobre: ${x} mais ${x}. Depois dobre o que deu${y > 2 ? ', até a última rodada' : ''}.`
       if (lugar.game === 9) return `Comece no ${x} e ${azul} em cada rodada. São ${y} rodadas.`
       if (lugar.game === 10) return dobro
@@ -284,17 +299,17 @@ export function vilaPasso(cena: VilaCena, mesa: VilaMesa, lugar: VilaLugar): str
     case 'factory':
       return `Compare os pães: ${x} e ${z}. Depois compare o preço de cada um: ${y} e ${l}.`
     case 'halves':
-      return 'Conte as fichas de um grupo de Lia. Conte as de um grupo de Léo.'
+      return 'Conte as fichas de um grupo de Debinha. Conte as de um grupo de Dedé.'
     case 'notes':
       return 'Some as notas de 2 de duas em duas: 2, 4, 6… Compare com a outra nota.'
     case 'trade':
-      return 'Olhe para Léo. O que ficou na mão dele?'
+      return 'Olhe para Dedé. O que ficou na mão dele?'
     case 'freight':
       return `Some a banca A: ${x} mais ${y}. A banca B custa ${z + l}. Compare.`
     case 'kit':
       return y
         ? `Some o livro e o lápis: ${x} mais ${y}. Compare com o kit, que custa ${z}.`
-        : `Lia só precisa do livro. Ele custa ${x} e o kit custa ${z}.`
+        : `Debinha só precisa do livro. Ele custa ${x} e o kit custa ${z}.`
     case 'budget':
       return `Tire a reserva: ${x} menos ${y}. Compare o que sobra com ${z}.`
     case 'pack': {
@@ -343,6 +358,16 @@ export function vilaConta(cena: VilaCena, mesa: VilaMesa, lugar: VilaLugar): str
       return soma(x, [-z])
     case 'b1.2':
       return soma(x, [-y])
+    case 'b8.1':
+      return '8 ÷ 4 = 2'
+    case 'b28.3':
+      return '10 ÷ 2 = 5'
+    case 'a28.2':
+      return '8 ÷ 2 = 4'
+    case 'a28.3':
+      return '12 − 6 = 6'
+    case 'a1.3':
+      return '5 + 5 + 5 + 5 = 20'
     case 'b2.1':
       return soma(x, [-z])
     case 'b2.2':
@@ -382,16 +407,18 @@ export function vilaConta(cena: VilaCena, mesa: VilaMesa, lugar: VilaLugar): str
     case 'i10.2':
       return '4 − 2 = 2'
     case 'i12.1':
-    case 'a12.2':
       return '5 − 2 = 3'
+    case 'a12.2':
+      return '5 − 3 = 2'
     case 'i25.1':
       return soma(x, [y, z])
     case 'i26.1':
     case 'i26.3':
       return junta([y, z])
     case 'i41.2':
+      return '7 − 5 = 2'
     case 'a41.2':
-      return '12 − 10 = 2'
+      return '8 − 6 = 2'
     case 'a4.1':
       return '6 − 5 = 1'
     case 'a4.2':
@@ -405,7 +432,7 @@ export function vilaConta(cena: VilaCena, mesa: VilaMesa, lugar: VilaLugar): str
     case 'a11.2':
       return '4 − 3 = 1'
     case 'a43.2':
-      return junta([z, z, y])
+      return '14 + 8 = 22'
   }
   switch (cena.mode) {
     case 'bag':
@@ -430,8 +457,10 @@ export function vilaConta(cena: VilaCena, mesa: VilaMesa, lugar: VilaLugar): str
       return cena.opts.some((o) => /^\d+$/.test(o)) ? soma(y, [z]) : ''
     case 'grow':
       if (!cena.opts.every((o) => /^\d+$/.test(o))) return ''
-      if (lugar.game === 9 || onde === 'a40.2')
-        return `${x}${` + ${lugar.tier === 'basico' ? x : z}`.repeat(y)} = ${x + (lugar.tier === 'basico' ? x : z) * y}`
+      if (lugar.game === 9 || onde === 'a40.2') {
+        const entra = lugar.tier === 'basico' ? z || x : z
+        return `${x}${` + ${entra}`.repeat(y)} = ${x + entra * y}`
+      }
       if (lugar.game === 10) {
         const antes = x * 2 ** (y - 1)
         return soma(antes, [antes])
@@ -452,7 +481,7 @@ const SEGREDOS: Readonly<Record<VilaTier, string>> = {
   intermediario:
     '1.1 1.3 4.1 4.2 4.3 6.1 6.2 7.1 8.1 8.2 8.3 10.1 16.1 16.2 16.3 23.1 25.1 26.2 38.1 39.1 39.2 39.3 42.1 42.2 42.3',
   avancado:
-    '4.1 4.2 4.3 6.1 6.2 6.3 8.1 9.2 10.2 10.3 11.2 11.3 15.1 15.2 15.3 23.1 23.2 29.1 29.2 29.3 39.1 39.2 39.3 40.2 42.1 42.2 42.3 43.2',
+    '4.1 4.2 4.3 6.1 6.2 6.3 8.1 9.2 10.2 10.3 11.2 11.3 15.1 15.2 15.3 23.1 29.1 29.2 29.3 39.1 39.2 39.3 40.2 42.1 42.2 42.3',
 }
 const segredos = Object.fromEntries(
   Object.entries(SEGREDOS).map(([tier, rodadas]) => [tier, new Set(rodadas.split(' '))]),

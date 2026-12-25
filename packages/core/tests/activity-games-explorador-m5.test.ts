@@ -19,6 +19,11 @@ import {
   ActivityInteractionDefinitionSchema,
   toLearnerActivityInteraction,
 } from '../src/activity-interactions'
+import {
+  mecanicasDaParada,
+  passosDasRodadas,
+  rodadaAntiga,
+} from './fixtures/explorador-rodadas-antigas'
 
 const at = (number: number, index: number): FaiscaCatalogRound => {
   const item = EXPLORADOR_M5_ACTIVITIES.find((entry) => entry.number === number)?.rounds[index]
@@ -48,13 +53,8 @@ describe('catálogo do Explorador, acampamento 5', () => {
       expect(activity.island).toBe(5)
       expect(activity.skill).toBe(stop?.skill ?? '')
       expect(activity.home).toBe(stop?.home ?? '')
-      expect(activity.rounds[0].config.mechanic).toBe(stop?.mechanic ?? 'ninhos')
-      expect(activity.rounds.map((item) => item.config.mechanic)).toEqual(
-        Array(3).fill(stop?.mechanic),
-      )
-      expect(
-        activity.rounds.map((item) => ('stage' in item.config ? item.config.stage : '')),
-      ).toEqual(['objeto', 'desenho', 'brinquedo'])
+      expect(mecanicasDaParada(activity.rounds, stop?.mechanic)).toBe(true)
+      expect(passosDasRodadas(activity.rounds)).toEqual(['objeto', 'desenho', 'brinquedo'])
       expect(activity.rounds[2].config.card).toBeDefined()
       expect(activity.rounds[0].config.card).toBeUndefined()
       expect(activity.rounds[1].config.card).toBeUndefined()
@@ -87,7 +87,7 @@ describe('catálogo do Explorador, acampamento 5', () => {
   })
 
   test('erros editoriais: a resposta que não bate e a configuração trocada', () => {
-    const r1 = at(17, 0)
+    const r1 = rodadaAntiga('b17.1')
     if (r1.solution.mechanic !== 'calendario') throw new Error('calendario')
     expect(
       faiscaGameSolutionIssue(
@@ -127,8 +127,19 @@ describe('catálogo do Explorador, acampamento 5', () => {
 })
 
 describe('E17 Semanas e relógios', () => {
-  test('R1: o sapo pula do 3 ao 10; a carta 7 decide e passa', () => {
+  test('R1: a fita de anteontem a depois de amanhã; depois, os 7 dias até a festa', () => {
     const item = at(17, 0)
+    const valores = [2, 4, 0, 3, 1]
+    expect(check(item, { valores, resposta: 0 })).toMatchObject({ result: 'passed' })
+    expect(check(item, { valores: [3, 4, 0, 2, 1] })).toMatchObject({
+      result: 'not_yet',
+      feedback: 'Ontem foi terça. Que dia vem logo depois da terça?',
+    })
+    expect(check(item, { valores, resposta: 1 }).feedback).toContain('o dia de hoje')
+  })
+
+  test('o sapo pula do 3 ao 10; a carta 7 decide e passa', () => {
+    const item = rodadaAntiga('b17.1')
     expect(faiscaGameHasCheckButton(item.config)).toBe(false)
     const before = stateOf(item, { day: 10 })
     const after = stateOf(item, { day: 10, pick: 7 })
@@ -139,8 +150,8 @@ describe('E17 Semanas e relógios', () => {
     })
   })
 
-  test('R1: 8 contou a casa de partida (acende o dia 3); 10 é o dia da festa', () => {
-    const item = at(17, 0)
+  test('8 contou a casa de partida (acende o dia 3); 10 é o dia da festa', () => {
+    const item = rodadaAntiga('b17.1')
     const eight = check(item, { day: 10, pick: 8 })
     expect(eight).toMatchObject({
       result: 'not_yet',
@@ -152,8 +163,8 @@ describe('E17 Semanas e relógios', () => {
     expect(ten.marks).toEqual(['carta-10', 'dia-10'])
   })
 
-  test('R1: o sapo não sai do mês nem volta antes de hoje', () => {
-    const item = at(17, 0)
+  test('o sapo não sai do mês nem volta antes de hoje', () => {
+    const item = rodadaAntiga('b17.1')
     expect(() => parseFaiscaGameState(item.config, stateOf(item, { day: 2 }))).toThrow()
     expect(() => parseFaiscaGameState(item.config, stateOf(item, { day: 31 }))).toThrow()
     expect(() => parseFaiscaGameState(item.config, stateOf(item, { pick: 9 }))).toThrow()

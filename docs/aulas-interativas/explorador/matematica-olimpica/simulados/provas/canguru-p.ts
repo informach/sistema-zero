@@ -15,6 +15,7 @@ export const ADAPTADO_CANGURU_P: ProvaDoExplorador = {
     {
       tema: 'Centenas: dez dezenas viram uma centena',
       aula: 1,
+      treino: { nivel: 'intermediario', jogo: 19, rodada: 3 },
       pontos: 3,
       enunciado: 'Um número tem 3 centenas, 12 dezenas e 5 unidades. Qual é esse número?',
       figura: {
@@ -38,6 +39,7 @@ export const ADAPTADO_CANGURU_P: ProvaDoExplorador = {
     {
       tema: 'Contar dentro de um padrão',
       aula: 2,
+      treino: { nivel: 'intermediario', jogo: 2, rodada: 1 },
       pontos: 3,
       enunciado:
         'Os enfeites se repetem: estrela, estrela, lua. Nos 15 primeiros enfeites, quantas estrelas há?',
@@ -66,6 +68,7 @@ export const ADAPTADO_CANGURU_P: ProvaDoExplorador = {
     {
       tema: 'Comparar medidas na régua',
       aula: 5,
+      treino: { nivel: 'basico', jogo: 5, rodada: 3 },
       pontos: 3,
       enunciado:
         'Na régua, a fita azul vai do 2 ao 9 e a amarela vai do 4 ao 13. Quantos centímetros a amarela tem a mais que a azul?',
@@ -96,34 +99,36 @@ export const ADAPTADO_CANGURU_P: ProvaDoExplorador = {
     {
       tema: 'Ler um gráfico de barras',
       aula: 8,
+      treino: { nivel: 'basico', jogo: 8, rodada: 3 },
       pontos: 3,
       enunciado:
-        'O gráfico mostra quantos livros cada criança leu. Quem leu o dobro de livros da Debinha?',
+        'O gráfico mostra quantos livros cada um leu. Quem leu o dobro de livros de Debinha?',
       figura: {
         desenho: 'cp-barras',
         titulo: 'O gráfico dos livros',
         descricao:
-          'Um gráfico de barras deitadas, com marcas de 0 a 10. Ana leu 6 livros, Dedé leu 7, Debinha leu 3 e Bia leu 9.',
+          'Um gráfico de barras deitadas, com marcas de 0 a 10. Júlio leu 6 livros, Dedé leu 7, Debinha leu 3 e Helena leu 9.',
         valores: {
-          nomes: ['Ana', 'Dedé', 'Debinha', 'Bia'],
+          nomes: ['Júlio', 'Dedé', 'Debinha', 'Helena'],
           quantos: [6, 7, 3, 9],
           ate: 10,
           legenda: 'livros lidos',
         },
       },
-      alternativas: ['Dedé', 'Bia', 'ninguém', 'Debinha', 'Ana'],
+      alternativas: ['Dedé', 'Helena', 'ninguém', 'Debinha', 'Júlio'],
       certa: 4,
       porques: {
-        0: 'O Dedé leu 7. O dobro de 3 é 6.',
-        1: 'A Bia leu 9: é o triplo de 3, não o dobro.',
-        2: 'Olhe a barra da Ana: ela chega no 6, que é 3 + 3.',
-        3: 'A Debinha leu 3. O dobro é de outra criança.',
+        0: 'Dedé leu 7. O dobro de 3 é 6.',
+        1: 'Helena leu 9: é o triplo de 3, não o dobro.',
+        2: 'Olhe a barra de Júlio: ela chega no 6, que é 3 + 3.',
+        3: 'Debinha leu 3. Procure quem leu o dobro disso.',
       },
-      comoPensar: 'A Debinha leu 3. O dobro de 3 é 3 + 3 = 6. Quem leu 6 foi a Ana.',
+      comoPensar: 'Debinha leu 3. O dobro de 3 é 3 + 3 = 6. Quem leu 6 foi Júlio.',
     },
     {
       tema: 'O que se vê de cima',
       aula: 3,
+      treino: { nivel: 'intermediario', jogo: 3, rodada: 3 },
       pontos: 3,
       enunciado: 'Olhando esta construção bem de cima, quantos quadrados você vê?',
       figura: {
@@ -152,6 +157,7 @@ export const ADAPTADO_CANGURU_P: ProvaDoExplorador = {
     {
       tema: 'Virar à direita e à esquerda',
       aula: 6,
+      treino: { nivel: 'basico', jogo: 6, rodada: 2 },
       pontos: 3,
       enunciado:
         'O robô olha para a direita. Ele vira à esquerda, vira à esquerda de novo e depois vira à direita. Para onde ele olha agora?',
@@ -182,6 +188,7 @@ export const ADAPTADO_CANGURU_P: ProvaDoExplorador = {
     {
       tema: 'Números com cartas, sem repetir',
       aula: 7,
+      treino: { nivel: 'intermediario', jogo: 7, rodada: 1 },
       pontos: 3,
       enunciado:
         'Com as cartas 1, 3 e 5, a Debinha forma números de dois algarismos, sem repetir carta. Quantos números diferentes ela pode formar?',
@@ -205,6 +212,7 @@ export const ADAPTADO_CANGURU_P: ProvaDoExplorador = {
     {
       tema: 'A unidade de medida',
       aula: 16,
+      treino: { nivel: 'basico', jogo: 16, rodada: 3 },
       pontos: 3,
       enunciado:
         'A mesa mede 6 palmos do papai. Um palmo do papai é do tamanho de 2 palmos do Dedé. Quantos palmos do Dedé mede a mesa?',
@@ -228,55 +236,57 @@ export const ADAPTADO_CANGURU_P: ProvaDoExplorador = {
     },
     // 9–16 · 4 pontos
     {
-      tema: 'Caminhos que passam por um ponto',
-      aula: 10,
+      tema: 'Juntar tudo e repartir',
+      aula: 23,
+      treino: { nivel: 'avancado', jogo: 23, rodada: 3 },
       pontos: 4,
       enunciado:
-        'Andando só para a direita ou para cima, quantos caminhos vão da casa até a escola passando pela padaria?',
+        'Três amigos compraram 5 pacotes com 6 figurinhas cada. Eles vão repartir tudo igualmente. Quantas figurinhas cada um recebe?',
       figura: {
-        desenho: 'cp-malha',
-        titulo: 'As ruas até a escola',
-        descricao:
-          'Uma malha de ruas com 3 quadras para a direita e 2 para cima. A casa fica embaixo, à esquerda, e a escola em cima, à direita. A padaria fica na esquina uma quadra à direita e uma para cima da casa.',
-        valores: { colunas: 3, linhas: 2, passa: [1, 1] },
+        desenho: 'ano-pacotes',
+        titulo: 'Os pacotes e os amigos',
+        descricao: 'Cinco pacotes, cada um com o número 6, e três crianças embaixo.',
+        valores: { pacotes: 5, cada: 6, amigos: 3 },
       },
-      alternativas: ['10', '6', '5', '3', '2'],
-      certa: 1,
+      alternativas: ['11', '30', '10', '15', '6'],
+      certa: 2,
       porques: {
-        0: '10 são todos os caminhos, até os que não passam pela padaria.',
-        2: 'Somou 2 e 3. Cada caminho até a padaria continua de 3 jeitos.',
-        3: '3 são só os caminhos da padaria até a escola.',
-        4: '2 são só os caminhos da casa até a padaria.',
+        0: 'Somou 5 e 6. São 5 pacotes de 6.',
+        1: '30 é o total. Falta repartir entre os três.',
+        3: 'Repartiu entre 2. São 3 amigos.',
+        4: '6 é o que vem em um pacote.',
       },
       comoPensar:
-        'Até a padaria há 2 caminhos. Da padaria até a escola há 3. Cada um dos 2 continua pelos 3: 3 + 3 = 6.',
+        '5 pacotes de 6 são 30 figurinhas. Repartidas entre 3 amigos, são 10 para cada um: 10 + 10 + 10 = 30.',
     },
     {
-      tema: 'Quando as luzes piscam juntas',
-      aula: 12,
+      tema: 'Voltar a hora no relógio',
+      aula: 28,
+      treino: { nivel: 'avancado', jogo: 28, rodada: 1 },
       pontos: 4,
       enunciado:
-        'A luz vermelha pisca a cada 4 segundos e a verde, a cada 6. Agora piscaram juntas. Daqui a quantos segundos vão piscar juntas de novo?',
+        'O relógio mostra a hora de agora. O filme acabou há meia hora. A que horas o filme acabou?',
       figura: {
-        desenho: 'cp-piscas',
-        titulo: 'Os segundos de cada luz',
+        desenho: 'ano-relogio',
+        titulo: 'A hora de agora',
         descricao:
-          'A luz vermelha pisca nos segundos 0, 4, 8 e assim por diante. A verde pisca nos segundos 0, 6 e assim por diante. A pergunta: juntas de novo?',
-        valores: { a: 4, b: 6, mostraA: 2, mostraB: 1, nomeA: 'vermelha', nomeB: 'verde' },
+          'Um relógio de ponteiros. O ponteiro pequeno passou um pouco do 4. O ponteiro grande está no 3.',
+        valores: { h: 4, m: 15 },
       },
-      alternativas: ['24', '10', '2', '12', '8'],
+      alternativas: ['4:45', '3:15', '4:00', '3:45', '3:30'],
       certa: 3,
       porques: {
-        0: 'No 24 elas piscam juntas, mas antes disso já piscaram juntas uma vez.',
-        1: 'Somou 4 e 6. Continue as duas listas até achar um número igual.',
-        2: '2 é a diferença entre 4 e 6.',
-        4: 'No 8 só a vermelha pisca. A verde pisca no 6 e no 12.',
+        0: 'Andou meia hora para a frente. O filme acabou antes de agora.',
+        1: 'Voltou uma hora inteira. Meia hora são 30 minutos.',
+        2: 'Voltou só 15 minutos. Meia hora são 30.',
+        4: 'Voltou 45 minutos. Meia hora são 30.',
       },
-      comoPensar: 'A vermelha pisca no 4, 8, 12. A verde, no 6, 12. O primeiro número igual é 12.',
+      comoPensar: 'O relógio marca 4:15. Volte 15 minutos: 4:00. Faltam voltar mais 15: 3:45.',
     },
     {
       tema: 'Grupos iguais e o que sobra',
       aula: 15,
+      treino: { nivel: 'basico', jogo: 15, rodada: 3 },
       pontos: 4,
       enunciado:
         'Há 40 ovos para guardar em caixas de 6. Quantas caixas são necessárias para guardar todos os ovos?',
@@ -299,31 +309,40 @@ export const ADAPTADO_CANGURU_P: ProvaDoExplorador = {
         '6, 12, 18, 24, 30, 36: são 6 caixas cheias e sobram 4 ovos. Eles vão numa 7ª caixa.',
     },
     {
-      tema: 'Garantir no pior caso',
-      aula: 13,
+      tema: 'Linhas e colunas sem repetir',
+      aula: 32,
+      treino: { nivel: 'avancado', jogo: 32, rodada: 2 },
       pontos: 4,
       enunciado:
-        'Numa caixa há 4 luvas da mão direita e 4 da esquerda. Sem olhar, quantas luvas é preciso tirar para ter certeza de formar um par?',
+        'Cada linha e cada coluna tem um sol, uma lua e uma estrela. O que vai no lugar do ponto de interrogação?',
       figura: {
-        desenho: 'cp-luvas',
-        titulo: 'A caixa de luvas',
-        descricao: 'Uma caixa com 8 luvas iguais misturadas: 4 da mão direita e 4 da esquerda.',
-        valores: { direita: 4, esquerda: 4 },
+        desenho: 'ano-latino',
+        titulo: 'O quadro das figuras',
+        descricao:
+          'Um quadro de 3 linhas e 3 colunas. Primeira linha: sol e duas casas vazias. Segunda linha: lua e duas casas vazias. Terceira linha: casa vazia, sol e o ponto de interrogação.',
+        valores: { casas: ['sol', '-', '-', 'lua', '-', '-', '-', 'sol', '?'] },
       },
-      alternativas: ['2', '3', '5', '8', '4'],
-      certa: 2,
+      alternativas: [
+        { texto: 'sol', forma: 'sol' },
+        { texto: 'lua', forma: 'lua' },
+        { texto: 'estrela', forma: 'estrela' },
+        { texto: 'nuvem', forma: 'nuvem' },
+        'não dá para saber',
+      ],
+      certa: 1,
       porques: {
-        0: 'Com 2, podem sair duas da mesma mão.',
-        1: 'Com 3, podem sair três da mesma mão.',
-        3: 'Com 8 dá certo, mas dá com menos.',
-        4: 'Com 4, podem sair as 4 da mesma mão.',
+        0: 'O sol já está nessa linha.',
+        2: 'A estrela vai na primeira casa dessa linha: a coluna já tem sol e lua.',
+        3: 'A nuvem não está no jogo.',
+        4: 'Dá, sim. Comece pela primeira coluna: só falta uma figura.',
       },
       comoPensar:
-        'No pior caso, saem primeiro as 4 da mesma mão. A 5ª luva só pode ser da outra mão e forma o par.',
+        'Na primeira coluna há sol e lua: embaixo vai a estrela. A última linha fica com estrela, sol e, no lugar da pergunta, a lua.',
     },
     {
       tema: 'O que é certeza e o que só pode ser',
       aula: 13,
+      treino: { nivel: 'intermediario', jogo: 14, rodada: 2 },
       pontos: 4,
       enunciado:
         'Quatro torres têm alturas diferentes. Cada uma tem 3, 4, 5 ou 6 cubos. Qual frase é verdadeira com certeza?',
@@ -354,6 +373,7 @@ export const ADAPTADO_CANGURU_P: ProvaDoExplorador = {
     {
       tema: 'O dia da semana no mês',
       aula: 17,
+      treino: { nivel: 'basico', jogo: 17, rodada: 3 },
       pontos: 4,
       enunciado: 'O mês começou numa quarta-feira. Em que dia da semana cai o dia 20 desse mês?',
       figura: {
@@ -375,30 +395,34 @@ export const ADAPTADO_CANGURU_P: ProvaDoExplorador = {
         'Os dias 1, 8 e 15 são quartas. Depois do 15: quinta 16, sexta 17, sábado 18, domingo 19 e segunda 20.',
     },
     {
-      tema: 'Tirar abrindo a centena e a dezena',
-      aula: 21,
+      tema: 'O outro lado do espelho',
+      aula: 27,
+      treino: { nivel: 'basico', jogo: 27, rodada: 1 },
       pontos: 4,
-      enunciado: 'O álbum tem lugar para 203 figurinhas. Bia já colou 78. Quantas faltam?',
+      enunciado:
+        'A linha rosa é um espelho. Com o outro lado completo, quantos quadradinhos pintados encostam no espelho, contando os dois lados?',
       figura: {
-        desenho: 'ano-conta',
-        titulo: 'A conta do álbum',
-        descricao: 'Uma conta armada: 203 menos 78. O resultado é um ponto de interrogação.',
-        valores: { a: 203, b: 78, sinal: '-' },
+        desenho: 'ano-espelho',
+        titulo: 'A metade da figura',
+        descricao:
+          'Uma malha com um espelho em pé no meio. Do lado esquerdo há 8 quadradinhos pintados em 4 fileiras. De cima para baixo: 1 que encosta no espelho; 3, com o último encostado no espelho; 2 longe do espelho; 2, com o último encostado no espelho. O lado direito está vazio.',
+        valores: { colunas: 4, linhas: 4, pintadas: [3, 5, 6, 7, 8, 9, 14, 15] },
       },
-      alternativas: ['135', '275', '225', '281', '125'],
+      alternativas: ['3', '8', '16', '4', '6'],
       certa: 4,
       porques: {
-        0: 'Abriu a dezena e esqueceu que ficou uma a menos.',
-        1: 'Em cada casa, tirou o menor do maior. É o 78 que sai do 203.',
-        2: 'Abriu a centena e esqueceu que ficou uma a menos.',
-        3: 'Somou. Faltar é tirar o que já foi colado.',
+        0: '3 são só os deste lado. O espelho repete os 3 do outro lado.',
+        1: '8 são todos os pintados deste lado, até os que ficam longe do espelho.',
+        2: '16 é a figura inteira. Conte só os que encostam no espelho.',
+        3: 'São 4 fileiras, mas uma delas não chega até o espelho.',
       },
       comoPensar:
-        'De 78 até 80 são 2. De 80 até 200 são 120. De 200 até 203 são 3. 2 + 120 + 3 = 125.',
+        'Deste lado, 3 quadradinhos encostam no espelho. Do outro lado, os 3 repetidos também encostam. 3 + 3 = 6.',
     },
     {
       tema: 'Área com um canto recortado',
       aula: 11,
+      treino: { nivel: 'basico', jogo: 11, rodada: 3 },
       pontos: 4,
       enunciado:
         'Uma folha quadriculada tem 4 fileiras de 6 quadradinhos. Recortaram um canto de 2 fileiras de 2 quadradinhos. Quantos quadradinhos sobraram?',
@@ -424,6 +448,7 @@ export const ADAPTADO_CANGURU_P: ProvaDoExplorador = {
     {
       tema: 'Contar sem esquecer, com um par proibido',
       aula: 7,
+      treino: { nivel: 'intermediario', jogo: 7, rodada: 3 },
       pontos: 5,
       enunciado:
         'Cada cartão tem um símbolo numa moldura. Há 3 símbolos e 4 molduras. A lua não pode ir na moldura vermelha. Quantos cartões diferentes dá para fazer?',
@@ -452,34 +477,36 @@ export const ADAPTADO_CANGURU_P: ProvaDoExplorador = {
     {
       tema: 'Quem fala a verdade',
       aula: 32,
+      treino: { nivel: 'intermediario', jogo: 32, rodada: 3 },
       pontos: 5,
       enunciado:
-        'Uma destas crianças comeu o bolo. Ana: "Não fui eu." Beto: "Foi Caio." Caio: "Não fui eu." Só um dos três diz a verdade. Quem comeu?',
+        'Um dos cinco escondeu a bola. Debinha: "Não fui eu." Dedé: "Foi Debinha." Zappy: "Foi Dedé." Dois dizem a verdade e um mente. Quem escondeu?',
       figura: {
         desenho: 'ano-baloes',
-        titulo: 'O que cada criança diz',
+        titulo: 'O que cada um diz',
         descricao:
-          'Três balões de fala. Ana diz: não fui eu. Beto diz: foi Caio. Caio diz: não fui eu. Duda e Eva não dizem nada.',
+          'Três balões de fala. Debinha diz: não fui eu. Dedé diz: foi Debinha. Zappy diz: foi Dedé. Helena e Júlio não dizem nada.',
         valores: {
-          nomes: ['Ana', 'Beto', 'Caio'],
-          falas: ['Não fui eu.', 'Foi Caio.', 'Não fui eu.'],
-          calados: ['Duda', 'Eva'],
+          nomes: ['Debinha', 'Dedé', 'Zappy'],
+          falas: ['Não fui eu.', 'Foi Debinha.', 'Foi Dedé.'],
+          calados: ['Helena', 'Júlio'],
         },
       },
-      alternativas: ['Beto', 'Caio', 'Ana', 'Duda', 'Eva'],
+      alternativas: ['Debinha', 'Zappy', 'Dedé', 'Helena', 'Júlio'],
       certa: 2,
       porques: {
-        0: 'Se fosse Beto, Ana e Caio diriam a verdade. Só um pode.',
-        1: 'Se fosse Caio, Ana e Beto diriam a verdade. Só um pode.',
-        3: 'Se fosse Duda, Ana e Caio diriam a verdade. Só um pode.',
-        4: 'Se fosse Eva, Ana e Caio diriam a verdade. Só um pode.',
+        0: 'Se fosse Debinha, só Dedé diria a verdade. São dois.',
+        1: 'Se fosse Zappy, só Debinha diria a verdade. São dois.',
+        3: 'Se fosse Helena, só Debinha diria a verdade. São dois.',
+        4: 'Se fosse Júlio, só Debinha diria a verdade. São dois.',
       },
       comoPensar:
-        'Beto e Caio dizem o contrário um do outro: um deles é quem diz a verdade. Então Ana mentiu, e foi Ana.',
+        'Dedé e Zappy dizem nomes diferentes: um deles mente. Então Debinha diz a verdade, e não foi ela. Quem mente é Dedé. Zappy diz a verdade: foi Dedé.',
     },
     {
       tema: 'O triplo e a troca na balança',
       aula: 9,
+      treino: { nivel: 'intermediario', jogo: 9, rodada: 3 },
       pontos: 5,
       enunciado:
         'Um abacaxi pesa o mesmo que 3 maçãs. Uma melancia pesa o mesmo que 2 abacaxis e 1 maçã. Quantas maçãs pesam o mesmo que a melancia?',
@@ -508,7 +535,8 @@ export const ADAPTADO_CANGURU_P: ProvaDoExplorador = {
     },
     {
       tema: 'Toques e intervalos',
-      aula: 17,
+      aula: 12,
+      treino: { nivel: 'avancado', jogo: 12, rodada: 3 },
       pontos: 5,
       enunciado:
         'Da 1ª à 3ª badalada do sino passam 4 segundos, sempre com o mesmo intervalo. Quantos segundos passam da 1ª à 6ª badalada?',
@@ -533,6 +561,7 @@ export const ADAPTADO_CANGURU_P: ProvaDoExplorador = {
     {
       tema: 'O código das figuras',
       aula: 14,
+      treino: { nivel: 'intermediario', jogo: 14, rodada: 3 },
       pontos: 5,
       enunciado:
         'Figuras iguais valem números iguais. Três luas valem 12. Uma lua e dois sóis valem 10. Quanto vale um sol?',
@@ -557,61 +586,58 @@ export const ADAPTADO_CANGURU_P: ProvaDoExplorador = {
         'Três luas valem 12: cada lua vale 4. Tirando a lua dos 10, os dois sóis valem 6. Cada sol vale 3.',
     },
     {
-      tema: 'Linhas e colunas sem repetir',
-      aula: 32,
+      tema: 'Garantir no pior caso',
+      aula: 13,
+      treino: { nivel: 'basico', jogo: 13, rodada: 3 },
       pontos: 5,
       enunciado:
-        'Cada linha e cada coluna tem um sol, uma lua e uma estrela. O que vai no lugar do ponto de interrogação?',
+        'Numa caixa há 4 luvas da mão direita e 4 da esquerda. Sem olhar, quantas luvas é preciso tirar para ter certeza de formar um par?',
       figura: {
-        desenho: 'ano-latino',
-        titulo: 'O quadro das figuras',
-        descricao:
-          'Um quadro de 3 linhas e 3 colunas. Primeira linha: sol e duas casas vazias. Segunda linha: lua e duas casas vazias. Terceira linha: casa vazia, sol e o ponto de interrogação.',
-        valores: { casas: ['sol', '-', '-', 'lua', '-', '-', '-', 'sol', '?'] },
+        desenho: 'cp-luvas',
+        titulo: 'A caixa de luvas',
+        descricao: 'Uma caixa com 8 luvas iguais misturadas: 4 da mão direita e 4 da esquerda.',
+        valores: { direita: 4, esquerda: 4 },
       },
-      alternativas: [
-        { texto: 'sol', forma: 'sol' },
-        { texto: 'lua', forma: 'lua' },
-        { texto: 'estrela', forma: 'estrela' },
-        { texto: 'nuvem', forma: 'nuvem' },
-        'não dá para saber',
-      ],
-      certa: 1,
-      porques: {
-        0: 'O sol já está nessa linha.',
-        2: 'A estrela vai na primeira casa dessa linha: a coluna já tem sol e lua.',
-        3: 'A nuvem não está no jogo.',
-        4: 'Dá, sim. Comece pela primeira coluna: só falta uma figura.',
-      },
-      comoPensar:
-        'Na primeira coluna há sol e lua: embaixo vai a estrela. A última linha fica com estrela, sol e, no lugar da pergunta, a lua.',
-    },
-    {
-      tema: 'Juntar tudo e repartir',
-      aula: 23,
-      pontos: 5,
-      enunciado:
-        'Três amigos compraram 5 pacotes com 6 figurinhas cada. Eles vão repartir tudo igualmente. Quantas figurinhas cada um recebe?',
-      figura: {
-        desenho: 'ano-pacotes',
-        titulo: 'Os pacotes e os amigos',
-        descricao: 'Cinco pacotes, cada um com o número 6, e três crianças embaixo.',
-        valores: { pacotes: 5, cada: 6, amigos: 3 },
-      },
-      alternativas: ['11', '30', '10', '15', '6'],
+      alternativas: ['2', '3', '5', '8', '4'],
       certa: 2,
       porques: {
-        0: 'Somou 5 e 6. São 5 pacotes de 6.',
-        1: '30 é o total. Falta repartir entre os três.',
-        3: 'Repartiu entre 2. São 3 amigos.',
-        4: '6 é o que vem em um pacote.',
+        0: 'Com 2, podem sair duas da mesma mão.',
+        1: 'Com 3, podem sair três da mesma mão.',
+        3: 'Com 8 dá certo, mas dá com menos.',
+        4: 'Com 4, podem sair as 4 da mesma mão.',
       },
       comoPensar:
-        '5 pacotes de 6 são 30 figurinhas. Repartidas entre 3 amigos, são 10 para cada um: 10 + 10 + 10 = 30.',
+        'No pior caso, saem primeiro as 4 da mesma mão. A 5ª luva só pode ser da outra mão e forma o par.',
+    },
+    {
+      tema: 'Caminhos que desviam de uma esquina',
+      aula: 10,
+      treino: { nivel: 'avancado', jogo: 10, rodada: 2 },
+      pontos: 5,
+      enunciado:
+        'Há uma obra numa esquina, e ninguém passa por ela. Andando só para a direita ou para cima, quantos caminhos vão da casa até a escola?',
+      figura: {
+        desenho: 'cp-malha',
+        titulo: 'As ruas até a escola',
+        descricao:
+          'Uma malha de ruas com 3 quadras para a direita e 2 para cima. A casa fica embaixo, à esquerda, e a escola em cima, à direita. A obra fica na esquina uma quadra à direita e uma para cima da casa.',
+        valores: { colunas: 3, linhas: 2, passa: [1, 1], parada: 'obra' },
+      },
+      alternativas: ['10', '4', '6', '3', '2'],
+      certa: 1,
+      porques: {
+        0: '10 são todos os caminhos, até os que passam pela obra.',
+        2: '6 são os caminhos que passam pela obra. Eles não valem.',
+        3: 'Contou só os que começam para a direita. Um começa para cima.',
+        4: 'Contou só os das beiradas. Há ruas no meio também.',
+      },
+      comoPensar:
+        'Quem começa para a direita anda 2 quadras antes de subir: daí há 3 caminhos. Quem começa para cima sobe tudo e só depois vira: 1 caminho. 3 + 1 = 4.',
     },
     {
       tema: 'Dois passos: tirar a diferença e repartir',
       aula: 4,
+      treino: { nivel: 'basico', jogo: 4, rodada: 2 },
       pontos: 5,
       enunciado:
         'O Dedé tem 6 figurinhas a mais que a Debinha. Juntos, eles têm 20. Quantas figurinhas tem o Dedé?',

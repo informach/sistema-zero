@@ -182,7 +182,7 @@ const games = [
       {
         accepted: [1],
         hint: 'O tempo passou. Alguma ficha entrou ou saiu?',
-        explanation: 'As quatro continuam lá. Nesta caixa não há rendimento.',
+        explanation: 'As quatro continuam lá. Esta caixa só guarda. Ela não dá ficha a mais.',
       },
       {
         accepted: [4],
@@ -301,8 +301,8 @@ const games = [
       },
       {
         accepted: [3],
-        hint: 'Num título público, siga a seta até o prédio do governo.',
-        explanation: 'Quem recebe pelo título público é o governo. Ele combina a devolução.',
+        hint: 'No título público, siga a seta até o prédio do governo.',
+        explanation: 'No título público, quem pede emprestado é o governo. É ele quem devolve.',
       },
     ],
   },

@@ -159,7 +159,7 @@ describe('catálogo do Explorador Avançado, acampamento 1', () => {
       [1, 1, 0, 'Seis seria sem o zero. O zero não pode ir na frente.'],
       [2, 2, 0, 'O 23 vem logo depois: é círculo.'],
       [3, 2, 0, 'Cabem 4: as peças têm 8 cubinhos.'],
-      [4, 1, 0, 'Somou 6 + 4: o Téo entrou duas vezes.'],
+      [4, 1, 0, 'Somou 6 + 4: o Dedé entrou duas vezes.'],
     ]
     for (const [number, right, wrong, why] of cases) {
       const item = at(number, 2)

@@ -7,6 +7,7 @@ import {
 import type { FaiscaCatalogRound } from '@sistemazero/core/activity-games/catalog'
 import { EXPLORADOR_I2_ACTIVITIES } from '@sistemazero/core/activity-games/catalog-explorador-i2'
 import { evaluateFaiscaGame } from '@sistemazero/core/activity-games/evaluate'
+import { rodadaAntiga } from '../../../core/tests/fixtures/explorador-rodadas-antigas'
 import { exploradorCardFigure } from '../../src/components/activity-library/games/explorador'
 import { I2_PACE } from '../../src/components/activity-library/games/explorador/i2-comum'
 import {
@@ -143,7 +144,7 @@ async function expectStill(item: FaiscaCatalogRound) {
 // ── I05 · A fita do metro e o troco ──────────────────────────────────────────────────────
 
 test('I05 R1: as duas fitas no metro, depois quanto falta até o 100', async () => {
-  const item = round(5, 0)
+  const item = rodadaAntiga('i5.1')
   const game = await mount(item)
   game.noDots()
   expect(exploradorCardFigure(item.config)).toBeNull()

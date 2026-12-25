@@ -9,7 +9,7 @@ import type { FaiscaPagina } from './paginas'
 export const EXPLORADOR_BASICO_PAGINAS: Readonly<Record<number, FaiscaPagina>> = {
   1: {
     fala: 'Na loja, as figurinhas vão em envelopes de dez. Vamos arrumar?',
-    rodadas: ['Guarde de 10 em 10', 'Dê figurinhas até ficar igual', 'Cartão A–E'],
+    rodadas: ['Dê um palpite e conte', 'Dê figurinhas até ficar igual', 'Cartão A–E'],
     ajudar: [
       'Antes de escolher o número, pergunte: “Quantos envelopes fechados? E quantas soltas?”.',
       'Se passar do número na rodada 2, deixe a criança devolver sozinha. Errar e voltar faz parte.',
@@ -22,7 +22,7 @@ export const EXPLORADOR_BASICO_PAGINAS: Readonly<Record<number, FaiscaPagina>> =
   },
   2: {
     fala: 'O trem tem um pedaço que se repete. Você descobre o que vem depois?',
-    rodadas: ['Complete o trem', 'O sapo pula de 5 em 5', 'Cartão A–E'],
+    rodadas: ['Complete o trem', 'O sapo volta de 5 em 5', 'Cartão A–E'],
     ajudar: [
       'Peça para a criança dizer o pedaço que recomeça em voz alta, como uma música.',
       'O botão “Marcar blocos” ajuda a ver o pedaço; não marque por ela.',
@@ -48,7 +48,7 @@ export const EXPLORADOR_BASICO_PAGINAS: Readonly<Record<number, FaiscaPagina>> =
   },
   4: {
     fala: 'Desenhar a história ajuda a pensar. Vamos montar as barras?',
-    rodadas: ['Quantas balas o Beto tem?', 'Juntos têm 12', 'Cartão A–E'],
+    rodadas: ['Quantas balas Dedé tem?', 'Juntos têm 12', 'Cartão A–E'],
     ajudar: [
       'Peça para a criança contar a história com as barras, apontando cada parte.',
       'Pergunte: “Onde fica a parte a mais?”.',
@@ -174,8 +174,8 @@ export const EXPLORADOR_BASICO_PAGINAS: Readonly<Record<number, FaiscaPagina>> =
     ],
   },
   14: {
-    fala: 'Cada símbolo esconde um número, sempre o mesmo. Descubra o código!',
-    rodadas: ['Os saquinhos de estrela', 'O cofre das três pistas', 'Cartão A–E'],
+    fala: 'Cada símbolo esconde um valor, sempre o mesmo. Descubra o código!',
+    rodadas: ['A roleta das letras', 'O cofre das três pistas', 'Cartão A–E'],
     ajudar: [
       'Pergunte: “Qual pista dá para resolver primeiro?”.',
       'Lembre que o mesmo símbolo vale sempre o mesmo número.',
@@ -211,7 +211,7 @@ export const EXPLORADOR_BASICO_PAGINAS: Readonly<Record<number, FaiscaPagina>> =
   },
   17: {
     fala: 'O sapinho pula um dia de cada vez no calendário. Quantos dias faltam?',
-    rodadas: ['Até a festa', 'Meia hora no relógio', 'Cartão A–E'],
+    rodadas: ['Ontem, hoje e amanhã', 'Meia hora no relógio', 'Cartão A–E'],
     ajudar: [
       'Pergunte: “O dia de hoje conta como pulo?”.',
       'No relógio, mostre o arco que pinta o tempo que passou.',
@@ -283,7 +283,7 @@ export const EXPLORADOR_INTERMEDIARIO_PAGINAS: Readonly<Record<number, FaiscaPag
   },
   4: {
     fala: 'Estas histórias têm dois passos. Primeiro um, depois o outro. Vamos desenhar?',
-    rodadas: ['Quem está no meio?', 'Primeiro o Téo', 'Cartão A–E'],
+    rodadas: ['Quem está no meio?', 'Primeiro o Dedé', 'Cartão A–E'],
     ajudar: [
       'Peça para a criança dizer qual é o primeiro passo antes de mexer.',
       'Pergunte: “Essa resposta é a do meio do caminho ou a do fim?”.',
@@ -292,8 +292,8 @@ export const EXPLORADOR_INTERMEDIARIO_PAGINAS: Readonly<Record<number, FaiscaPag
     observar: ['Resolve a primeira etapa e para?', 'Conta o Dedé ou a Debinha como “entre”?'],
   },
   5: {
-    fala: 'Um metro tem cem centímetros. Hoje a gente mede fitas e confere um troco!',
-    rodadas: ['Juntas dão 1 metro?', 'Confira o troco', 'Cartão A–E'],
+    fala: 'Um real tem cem centavos, e um metro tem cem centímetros. Vamos pagar e medir?',
+    rodadas: ['Pague 7 reais e 50', 'Confira o troco', 'Cartão A–E'],
     ajudar: [
       'Pergunte: “Onde a primeira fita termina? A segunda começa ali?”.',
       'No troco, contem subindo do preço até a nota, como na lojinha.',
@@ -482,7 +482,7 @@ export const EXPLORADOR_AVANCADO_PAGINAS: Readonly<Record<number, FaiscaPagina>>
   },
   3: {
     fala: 'Quantos cubos precisa para essa vista? O Dedé acha que sabe. Será?',
-    rodadas: ['Vale sempre?', 'Invente o seu', 'Cartão A–E'],
+    rodadas: ['Está certo?', 'Invente o seu', 'Cartão A–E'],
     ajudar: [
       'Com blocos ou caixinhas: montem uma torre que, de frente, pareça 2 e 2 usando o menor número de peças.',
       'Na hora do porquê, deixe a criança escolher sozinha; se errar, leiam a frase de novo e olhem o material juntos.',
@@ -496,7 +496,7 @@ export const EXPLORADOR_AVANCADO_PAGINAS: Readonly<Record<number, FaiscaPagina>>
   },
   4: {
     fala: 'Na fila, quem é contado duas vezes? Depois você inventa um problema.',
-    rodadas: ['Vale sempre?', 'Invente o seu', 'Cartão A–E'],
+    rodadas: ['Está certo?', 'Invente o seu', 'Cartão A–E'],
     ajudar: [
       'Em fila no corredor: “Você é a 3ª daqui e a 4ª de lá. Quantos somos?”. Depois a criança inventa uma pergunta para vocês.',
       'Na hora do porquê, deixe a criança escolher sozinha; se errar, leiam a frase de novo e olhem o material juntos.',
@@ -510,7 +510,7 @@ export const EXPLORADOR_AVANCADO_PAGINAS: Readonly<Record<number, FaiscaPagina>>
   },
   5: {
     fala: 'Duas medidas diferentes da mesma mesa: alguém errou? Vamos medir!',
-    rodadas: ['Vale sempre?', 'Invente o seu', 'Cartão A–E'],
+    rodadas: ['Está certo?', 'Invente o seu', 'Cartão A–E'],
     ajudar: [
       'Meçam a mesma mesa com palmos de cada pessoa da casa e comparem os números.',
       'Na hora do porquê, deixe a criança escolher sozinha; se errar, leiam a frase de novo e olhem o material juntos.',
@@ -524,7 +524,7 @@ export const EXPLORADOR_AVANCADO_PAGINAS: Readonly<Record<number, FaiscaPagina>>
   },
   6: {
     fala: 'Girar e espelhar a bota: a ordem muda o resultado? Descubra!',
-    rodadas: ['Vale sempre?', 'Preveja o longe', 'Cartão A–E'],
+    rodadas: ['Está certo?', 'Preveja o longe', 'Cartão A–E'],
     ajudar: [
       'Com um sapato de verdade e um espelho: girem e espelhem em ordens diferentes e comparem.',
       'Na hora do porquê, deixe a criança escolher sozinha; se errar, leiam a frase de novo e olhem o material juntos.',
@@ -552,7 +552,7 @@ export const EXPLORADOR_AVANCADO_PAGINAS: Readonly<Record<number, FaiscaPagina>>
   },
   8: {
     fala: 'Nivelar as torres ou pegar a do meio? Uma planta enorme vai aparecer!',
-    rodadas: ['Vale sempre?', 'Preveja o longe', 'Cartão A–E'],
+    rodadas: ['Nivele as plantas', 'O meio no termômetro', 'Cartão A–E'],
     ajudar: [
       'Com pilhas de moedas de alturas diferentes: deixem todas iguais (nivelar) e depois achem a do meio.',
       'Na hora do porquê, deixe a criança escolher sozinha; se errar, leiam a frase de novo e olhem o material juntos.',
@@ -561,7 +561,7 @@ export const EXPLORADOR_AVANCADO_PAGINAS: Readonly<Record<number, FaiscaPagina>>
     observar: [
       'Nivela passando um cubo de cada vez?',
       'Confunde a nivelada com a do meio?',
-      'Prevê o 115 sem calcular?',
+      'No termômetro, conta os graus dos dois lados até o meio?',
     ],
   },
   9: {
@@ -593,22 +593,22 @@ export const EXPLORADOR_AVANCADO_PAGINAS: Readonly<Record<number, FaiscaPagina>>
     ],
   },
   11: {
-    fala: 'O triângulo é metade do retângulo? E o triângulo torto?',
-    rodadas: ['Prove que acabou', 'Vale sempre?', 'Cartão A–E'],
+    fala: 'Dá para cortar o retângulo ao meio de muitos jeitos. As metades têm o mesmo tamanho?',
+    rodadas: ['Prove que acabou', 'Uma em cima da outra', 'Cartão A–E'],
     ajudar: [
-      'Recortem um retângulo de papel na diagonal e encaixem as duas partes. Depois um triângulo torto.',
+      'Na rodada 2, pergunte: “A parte que sobrou de um lado cabe na parte que falta do outro?”.',
       'Na hora do porquê, deixe a criança escolher sozinha; se errar, leiam a frase de novo e olhem o material juntos.',
       'A Dica ajuda sem dar a resposta; usar a Dica fica registrado como ajuda.',
     ],
     observar: [
       'Conta só quadradinhos inteiros?',
       'Encaixa as duas metades?',
-      'Acredita que “torto” muda a área?',
+      'Acha que mudar a forma muda o tamanho?',
     ],
   },
   12: {
     fala: 'O sino toca 7 vezes: quanto tempo passa? Conte os espaços!',
-    rodadas: ['Vale sempre?', 'Preveja o longe', 'Cartão A–E'],
+    rodadas: ['Está certo?', 'Preveja o longe', 'Cartão A–E'],
     ajudar: [
       'Batam palmas: 5 palmas têm quantos espacinhos? E 10? Contem juntos.',
       'Na hora do porquê, deixe a criança escolher sozinha; se errar, leiam a frase de novo e olhem o material juntos.',
@@ -631,7 +631,7 @@ export const EXPLORADOR_AVANCADO_PAGINAS: Readonly<Record<number, FaiscaPagina>>
     ],
   },
   14: {
-    fala: 'Patas, cartões e idades: prove que só uma resposta serve.',
+    fala: 'Patas, cartões e números ímpares: prove que só uma resposta serve.',
     rodadas: ['Prove que acabou', 'Vale sempre?', 'Cartão A–E'],
     ajudar: [
       'Desenhe três pessoas, uma sem óculos. Isso basta para refutar a frase “todas usam óculos”?',
@@ -646,7 +646,7 @@ export const EXPLORADOR_AVANCADO_PAGINAS: Readonly<Record<number, FaiscaPagina>>
   },
   15: {
     fala: 'Pode sobrar 3 balas repartindo de 3 em 3? Descubra qual resto pode.',
-    rodadas: ['Vale sempre?', 'Prove que acabou', 'Cartão A–E'],
+    rodadas: ['Está certo?', 'Prove que acabou', 'Cartão A–E'],
     ajudar: [
       'Repartam balas em saquinhos de 4 e vejam quais sobras aparecem. Sobrar 4 pode?',
       'Na hora do porquê, deixe a criança escolher sozinha; se errar, leiam a frase de novo e olhem o material juntos.',
@@ -660,7 +660,7 @@ export const EXPLORADOR_AVANCADO_PAGINAS: Readonly<Record<number, FaiscaPagina>>
   },
   16: {
     fala: 'Medida grande, número pequeno: qual jarra é maior de verdade?',
-    rodadas: ['Preveja o longe', 'Vale sempre?', 'Cartão A–E'],
+    rodadas: ['Preveja o longe', 'Está certo?', 'Cartão A–E'],
     ajudar: [
       'Encham uma garrafa com copinhos e depois com canecas. Qual número é maior? Por quê?',
       'Na hora do porquê, deixe a criança escolher sozinha; se errar, leiam a frase de novo e olhem o material juntos.',
@@ -673,7 +673,7 @@ export const EXPLORADOR_AVANCADO_PAGINAS: Readonly<Record<number, FaiscaPagina>>
   },
   17: {
     fala: 'De 28 de abril a 3 de maio: quantos dias? Conte os pulos!',
-    rodadas: ['Vale sempre?', 'Preveja o longe', 'Cartão A–E'],
+    rodadas: ['Está certo?', 'Preveja o longe', 'Cartão A–E'],
     ajudar: [
       'No calendário da cozinha: “Faltam quantos dias para o aniversário?”. Contem os pulos juntos.',
       'Na hora do porquê, deixe a criança escolher sozinha; se errar, leiam a frase de novo e olhem o material juntos.',

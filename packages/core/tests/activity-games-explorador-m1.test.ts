@@ -27,6 +27,7 @@ import {
   ActivityInteractionDefinitionSchema,
   toLearnerActivityInteraction,
 } from '../src/activity-interactions'
+import { rodadaAntiga } from './fixtures/explorador-rodadas-antigas'
 
 const at = (number: number, index: number): FaiscaCatalogRound => {
   const item = EXPLORADOR_M1_ACTIVITIES.find((entry) => entry.number === number)?.rounds[index]
@@ -209,11 +210,11 @@ describe('E01 A loja de figurinhas', () => {
     })
     expect(check(item, { tens: 1, ones: 2 })).toMatchObject({
       result: 'not_yet',
-      feedback: 'A Debinha tem 38. O Dedé tem 42. Ainda falta.',
+      feedback: 'Debinha tem 38. Dedé tem 42. Ainda falta.',
     })
     expect(check(item, { tens: 2, ones: 0 })).toMatchObject({
       result: 'not_yet',
-      feedback: 'Passou! Agora a Debinha tem 46. Toque numa peça dela para devolver.',
+      feedback: 'Passou! Agora Debinha tem 46. Toque numa peça dela para devolver.',
     })
     expect(() => check(item, { tens: 4 })).toThrow()
   })
@@ -263,8 +264,32 @@ describe('E02 O trem que se repete', () => {
     expect(() => check(item, { wagons: ['bola', ...right.slice(1)] })).toThrow()
   })
 
-  test('R2: 20 e 30 nos buracos; o 16 treme na hora e diz o porquê', () => {
+  test('R2: o sapo volta do 40 ao 0; 30 e 15 nos buracos, e a conta é para trás', () => {
     const item = at(2, 1)
+    expect(decides(item, {}, { holes: [30, null] })).toBe(false)
+    expect(decides(item, {}, { holes: [31, null] })).toBe(true)
+    expect(check(item, { holes: [30, 15] })).toMatchObject({
+      result: 'passed',
+      feedback: item.solution.explanation,
+    })
+    expect(check(item, { holes: [31, null] })).toMatchObject({
+      result: 'not_yet',
+      marks: ['buraco-0', 'carta-31'],
+    })
+    expect(check(item, { holes: [31, null] }).feedback).toContain('Volte cinco a partir do 35.')
+    expect(check(item, { holes: [15, 30] }).feedback).toContain('Volte cinco a partir do 35.')
+  })
+
+  test('R1 do jogo 1: o palpite vem antes das cartas, e qualquer palpite serve', () => {
+    const item = at(1, 0)
+    const packed = [10, 10, 10, 4]
+    for (const palpite of [10, 30, 100])
+      expect(check(item, { packed, palpite, answer: 34 }).result).toBe('passed')
+    expect(check(item, { packed, palpite: 30, answer: 34 }).feedback).toContain('palpite')
+  })
+
+  test('a reta para a frente: 20 e 30 nos buracos; o 16 treme na hora e diz o porquê', () => {
+    const item = rodadaAntiga('b2.2')
     expect(faiscaGameHasCheckButton(item.config)).toBe(false)
     expect(decides(item, {}, { holes: [20, null] })).toBe(false)
     expect(decides(item, {}, { holes: [16, null] })).toBe(true)
@@ -367,46 +392,46 @@ describe('E03 Gira, olha e reconhece', () => {
 })
 
 describe('E04 Desenhe a história', () => {
-  test('R1: Beto com 11; 3 é só a parte a mais; 5, 8 e 13 dizem onde olhar', () => {
+  test('R1: o Dedé com 11; 3 é só a parte a mais; 5, 8 e 13 dizem onde olhar', () => {
     const item = at(4, 0)
     expect(faiscaGameHasCheckButton(item.config)).toBe(true)
     expect(check(item, { count: 11 })).toMatchObject({
       result: 'passed',
-      feedback: 'Isso! As 8 da Ana e mais 3: Beto tem 11.',
+      feedback: 'Isso! As 8 de Debinha e mais 3: Dedé tem 11.',
     })
     expect(check(item, { count: 3 })).toMatchObject({
       result: 'not_yet',
-      feedback: 'Três é só a parte a mais. Beto também tem as oito!',
+      feedback: 'Três é só a parte a mais. Dedé também tem as oito!',
       marks: ['oito'],
     })
     expect(check(item, { count: 5 })).toMatchObject({
-      feedback: 'Beto tem MAIS que a Ana: a faixa dele passa da dela.',
+      feedback: 'Dedé tem MAIS que Debinha: a faixa dele passa da dela.',
       marks: ['linha'],
     })
     expect(check(item, { count: 8 })).toMatchObject({
-      feedback: 'Agora Beto tem o mesmo que a Ana. Ele tem 3 a mais!',
+      feedback: 'Agora Dedé tem o mesmo que Debinha. Ele tem 3 a mais!',
     })
     expect(check(item, { count: 10 })).toMatchObject({
-      feedback: 'Depois da linha da Ana, Beto tem só 2. Faltam.',
+      feedback: 'Depois da linha de Debinha, Dedé tem só 2. Faltam.',
       marks: ['mais'],
     })
     expect(check(item, { count: 13 })).toMatchObject({
-      feedback: 'Passou! Depois da linha da Ana, Beto tem 5. Toque numa bala para devolver.',
+      feedback: 'Passou! Depois da linha de Debinha, Dedé tem 5. Toque numa bala para devolver.',
     })
     expect(() => check(item, { count: 15 })).toThrow()
   })
 
-  test('R2: a Ana com 5 bate no 12 e já confere; passar avisa', () => {
+  test('R2: a Debinha com 5 bate no 12 e já confere; passar avisa', () => {
     const item = at(4, 1)
     expect(decides(item, { count: 4 }, { count: 5 })).toBe(true)
     expect(decides(item, { count: 5 }, { count: 6 })).toBe(false)
     expect(check(item, { count: 5 })).toMatchObject({
       result: 'passed',
-      feedback: 'Isso! Ana tem 5, Beto tem 7. Juntos, 12.',
+      feedback: 'Isso! Debinha tem 5, Dedé tem 7. Juntos, 12.',
     })
     expect(check(item, { count: 3 })).toMatchObject({
       result: 'not_yet',
-      feedback: 'Juntos têm 8. Ainda não chegou no 12. Ponha mais na Ana.',
+      feedback: 'Juntos têm 8. Ainda não chegou no 12. Ponha mais balas para Debinha.',
     })
     expect(check(item, { count: 6 })).toMatchObject({
       feedback: 'Passou de 12. Toque no menos.',

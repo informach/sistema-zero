@@ -84,7 +84,9 @@ export function vilaSteps(scene: ReturnType<typeof vilaScene>) {
     case 'notes':
       return x + y
     case 'change':
-      return x - y
+      return 2
+    case 'order':
+      return x
     case 'split':
       return y + z
     case 'half':
@@ -155,9 +157,16 @@ export function vilaBoard(config: VilaConfig, play: VilaPlay) {
       valid = valid && a <= x && b <= y
       ready = a === x && b === y
       break
-    case 'change':
-      valid = valid && a <= 3 && a + 2 * b <= 4
-      ready = a + 2 * b === steps
+    case 'change': {
+      // Troco com notas: `z` é o valor da nota pequena e `p[3]`, o da grande.
+      const troco = a * z + b * (p[3] ?? 0)
+      valid = valid && troco <= x
+      ready = troco === x - y
+      break
+    }
+    case 'order':
+      valid = valid && b === 0 && a <= x
+      ready = a === x
       break
     case 'split':
       valid =

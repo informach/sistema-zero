@@ -19,6 +19,8 @@ const nomes: Record<string, string> = {
   'stamp-ball': 'Desenho da bola',
   'voice-kite': 'Áudio da pipa',
   lock: 'Fechar o cofre',
+  'boots-flower': 'Botas e portão da flor',
+  'stamp-star': 'Desenho da estrela',
 }
 function option(id: string) {
   const label = nomes[id]
@@ -68,31 +70,38 @@ export function atividadeAvancada(row: readonly string[]) {
   }
   switch (kind) {
     case 'bridge':
-      return choice('wait-cross', ['cross', 'wait-cross'])
+      return choice('wait-cross', ['cross', 'wait-cross', 'swim'], prompt, { swim: cues.deep })
     case 'compare':
       return dupla('bridge', 'sand', 'flag')
     case 'repair':
       return choice('safe', ['cross', 'safe'], 'A ponte subiu. Como mudar só a travessia?')
     case 'weather':
-      return choice('hat', ['boots', 'hat'])
+      return choice('hat', ['boots', 'hat', 'gloves'], prompt, { gloves: cues.gloves })
     case 'rain':
       return choice(
         'umbrella-flower',
-        ['umbrella-sun', 'umbrella-flower', 'hat-flower'],
+        ['umbrella-sun', 'umbrella-flower', 'hat-flower', 'boots-flower'],
         'Chove e há uma poça no portão do sol. Como chegar sem se molhar?',
-        { 'umbrella-sun': cues.checkSun },
+        { 'umbrella-sun': cues.checkSun, 'boots-flower': cues.bootsRain },
       )
     case 'gates':
       return dupla('flower', 'sun', 'bia')
     case 'visit':
     case 'order':
-    case 'fix':
       return {
         ...common,
         kind: 'ordering',
         prompt: 'Organize os passos para entrar depois que a Debinha abrir a porta.',
         config: { steps: ['enter', 'wait', 'bell'].map(option) },
         solution: { mode: 'exact', order: ['bell', 'wait', 'enter'], explanation },
+      }
+    case 'fix':
+      return {
+        ...common,
+        kind: 'ordering',
+        prompt: 'Organize os passos para entrar na casa da Debinha e fechar a porta.',
+        config: { steps: ['close', 'enter', 'wait', 'bell'].map(option) },
+        solution: { mode: 'exact', order: ['bell', 'wait', 'enter', 'close'], explanation },
       }
     case 'gesture':
       return dupla(
@@ -116,15 +125,23 @@ export function atividadeAvancada(row: readonly string[]) {
         { stay: cues.leave, 'match-stay': cues.leave },
       )
     case 'stamp':
-      return choice('kite', ['ball', 'kite'])
+      return choice('kite', ['ball', 'kite', 'star'], prompt, { star: cues.notStar })
     case 'voice':
-      return choice('ball', ['kite', 'ball'])
+      return choice('ball', ['kite', 'star', 'ball'], prompt, { star: cues.voiceStar })
     case 'choose':
-      return choice('stamp-kite', ['voice-kite', 'stamp-kite', 'stamp-ball'], prompt, {
-        'stamp-ball': 'Essa é a bola. Procure a pipa.',
-      })
+      return choice(
+        'stamp-kite',
+        ['voice-kite', 'stamp-kite', 'stamp-ball', 'stamp-star'],
+        prompt,
+        {
+          'stamp-ball': cues.notBall,
+          'stamp-star': cues.notStar,
+        },
+      )
     case 'safe':
-      return choice('picture', ['name', 'picture'])
+      return choice('picture', ['name', 'picture', 'address'], prompt, {
+        address: cues.showsHome,
+      })
     case 'lock':
       return dupla('address', 'name', 'lock')
     case 'ask':

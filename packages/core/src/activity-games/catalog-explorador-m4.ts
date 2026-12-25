@@ -1,4 +1,5 @@
 import type { FaiscaCatalogActivity, FaiscaCatalogRound } from './catalog'
+import { rodadaDoAno, textos } from './explorador/ano-rodadas'
 import { EXPLORADOR_BASICO_STOPS } from './explorador-basico'
 import type { FaiscaCardOption, FaiscaGameConfig, FaiscaGameSolution } from './schemas'
 
@@ -21,6 +22,13 @@ const round = (
   config,
   solution,
 })
+
+/** Uma rodada com o quadro do conteúdo do ano, dentro de um jogo de 1 a 18. */
+const doAno = (
+  prompt: string,
+  hint: string | readonly string[],
+  { config, solution }: ReturnType<typeof rodadaDoAno>,
+) => round(prompt, hint, config, solution)
 
 const numbers = (...values: number[]): FaiscaCardOption[] =>
   values.map((value) => ({ kind: 'numero', value }))
@@ -130,24 +138,25 @@ export const EXPLORADOR_M4_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
   {
     ...stop(14, 'o-codigo-dos-simbolos'),
     rounds: [
-      round(
-        'Estrela mais estrela dá 14. Reparta os 14 cubos nos dois saquinhos de estrela.',
-        'Os dois saquinhos são estrelas: ponha o mesmo número em cada um. Toque no saquinho para escolher onde vão os cubos.',
-        {
-          mechanic: 'codigo',
-          stage: 'objeto',
-          symbols: ['estrela', 'lua'],
-          clues: [
-            { terms: [0, 0], total: 14 },
-            { terms: [0, 1], total: 11 },
-          ],
-          cubes: [14, 12],
-        },
-        {
-          mechanic: 'codigo',
-          values: [7, 4],
-          explanation: 'A lua vale 4! Sete e quatro dão onze.',
-        },
+      doAno(
+        'Na roleta, 1 é A, 2 é B, 3 é L e 4 é O. Que palavra é 2, 4, 3, 1?',
+        [
+          'Ache o número 2 na roleta. Que letra está com ele?',
+          'Comece pela letra L. Que número está com ela na roleta?',
+        ],
+        rodadaDoAno(
+          { tipo: 'ordenar', itens: textos('A', 'B', 'L', 'O'), roleta: [2, 4, 3, 1] },
+          'Isso! O código 2, 4, 3, 1 é BOLA. E LOBO é 3, 4, 2, 4: a letra O aparece duas vezes.',
+          {
+            certo: [1, 3, 2, 0],
+            depois: 'O código escreveu BOLA. Agora faça o contrário: que código escreve LOBO?',
+            cartas: [
+              ['3, 4, 2, 1', 'Esse escreve LOBA. Olhe a última letra.'],
+              ['3, 4, 2, 4', ''],
+              ['4, 2, 4, 3', 'Esse começa com O. LOBO começa com L.'],
+            ],
+          },
+        ),
       ),
       round(
         'Cada símbolo vale sempre o mesmo. Mude os valores até as três pistas ficarem verdes.',

@@ -9,6 +9,7 @@ import {
   faiscaGameHasCheckButton,
   isExploradorGame,
   isFaiscaGameAnswered,
+  leituraDasCartas,
 } from '@sistemazero/core/activity-games'
 import { ArrowLeft, Check, Lightbulb, RotateCcw, Star, ToyBrick } from 'lucide-react'
 import {
@@ -558,6 +559,9 @@ function GameStage({
                     ...(passed ? [] : [pergunta]),
                     ...(faiscaGameClaim(config) && !state.verdict ? [LEITURA_DA_PLACA] : []),
                     ...(card && !toy && !passed ? [leituraDoCartao(config, card)] : []),
+                    ...(config.mechanic === 'pergunta' && !passed
+                      ? [leituraDasCartas(config)]
+                      : []),
                   ]
                 : [balloon]
             }

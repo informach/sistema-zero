@@ -1747,7 +1747,7 @@
                       "mechanic": "decisoes",
                       "accepted": [1],
                       "hint": "O tempo passou. Alguma ficha entrou ou saiu?",
-                      "explanation": "As quatro continuam lá. Nesta caixa não há rendimento."
+                      "explanation": "As quatro continuam lá. Esta caixa só guarda. Ela não dá ficha a mais."
                     }
                   }
                 },
@@ -2577,7 +2577,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Dois empréstimos começam com quatro fichas cada.",
+        "startingInstructions": "Quem empresta fica sem as fichas por um tempo. No dia combinado, elas voltam com mais uma.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -2805,7 +2805,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Debinha emprestou fichas ao governo num título público.",
+        "startingInstructions": "O governo cuida da rua, da escola e do hospital. Para fazer uma ponte, ele pede fichas emprestadas.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -2916,7 +2916,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Mostre quem recebe no novo combinado.",
-                    "hints": ["Num título público, siga a seta até o prédio do governo."],
+                    "hints": ["No título público, siga a seta até o prédio do governo."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "decisoes",
@@ -2926,8 +2926,8 @@
                     "solution": {
                       "mechanic": "decisoes",
                       "accepted": [3],
-                      "hint": "Num título público, siga a seta até o prédio do governo.",
-                      "explanation": "Quem recebe pelo título público é o governo. Ele combina a devolução."
+                      "hint": "No título público, siga a seta até o prédio do governo.",
+                      "explanation": "No título público, quem pede emprestado é o governo. É ele quem devolve."
                     }
                   }
                 },
@@ -3033,7 +3033,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Uma ação é um pedacinho de uma empresa.",
+        "startingInstructions": "A padaria foi dividida em pedacinhos iguais. Debinha comprou um. Esse pedacinho se chama ação.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -3489,7 +3489,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Quem compra uma ação fica dono de um pedacinho da empresa.",
+        "startingInstructions": "Quem empresta recebe de volta. Quem compra um pedacinho da padaria vira dono junto.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,

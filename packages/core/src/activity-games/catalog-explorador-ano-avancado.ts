@@ -299,11 +299,37 @@ const JOGOS: readonly (readonly [string, readonly RodadaEscrita[]])[] = [
     'heranca-das-moedas',
     [
       [
-        'Reparta 36 bolinhas em 4 partes iguais.',
-        'Use o botão de uma para cada parte.',
+        'Que valores dá para pagar com este dinheiro, sem receber troco?',
+        [
+          'Comece com uma nota só. Depois junte duas e, por fim, as três.',
+          'Conte também 1, 2 e 5 reais: cada um usa uma peça só.',
+        ],
         rodadaDoAno(
-          { tipo: 'partes', figura: 'bolinha', total: 36, partes: 4 },
-          'Isso! 36 dividido por 4 dá 9. E 4 vezes 9 são 36.',
+          {
+            tipo: 'separar',
+            itens: textos('3 reais', '4 reais', '6 reais', '7 reais', '8 reais', '9 reais'),
+            destinos: textos('dá para pagar', 'não dá'),
+            pistas: ['Você tem: uma nota de 5 reais, uma nota de 2 reais e uma moeda de 1 real.'],
+          },
+          'Isso! Dá para pagar 1, 2, 3, 5, 6, 7 e 8 reais: são 7 valores.',
+          {
+            certo: [0, 1, 0, 0, 0, 1],
+            porItem: [
+              '2 mais 1 são 3.',
+              'Com 2 e 1 dá 3. O próximo valor já usa a nota de 5.',
+              '5 mais 1 são 6.',
+              '5 mais 2 são 7.',
+              '5 mais 2 mais 1 são 8.',
+              'As três peças juntas somam 8.',
+            ],
+            depois: 'De 1 até 8 reais, quantos valores diferentes dá para pagar?',
+            cartas: [
+              ['3', 'Três são as peças. Elas também podem se juntar.'],
+              ['4', 'Faltou contar 1, 2 e 5 reais, com uma peça só.'],
+              ['7', ''],
+              ['8', 'O 4 não dá para pagar.'],
+            ],
+          },
         ),
       ],
       [
@@ -351,14 +377,6 @@ const JOGOS: readonly (readonly [string, readonly RodadaEscrita[]])[] = [
     'mapa-do-terreno',
     [
       [
-        'O terreno tem 12 quadrados iguais. Pinte a terça parte.',
-        'Reparta 12 em 3 partes iguais.',
-        rodadaDoAno(
-          { tipo: 'pintar', forma: 'malha', partes: 12, alvo: 4, colunas: 4 },
-          'Isso! 4 quadrados são a terça parte de 12.',
-        ),
-      ],
-      [
         'São 20 quadrados. Pinte a décima parte deles.',
         ['Reparta 20 em 10 partes iguais.', 'Quantas vezes esse pedaço cabe no inteiro?'],
         rodadaDoAno(
@@ -372,6 +390,14 @@ const JOGOS: readonly (readonly [string, readonly RodadaEscrita[]])[] = [
               ['a quarta parte', 'A quarta parte de 20 são 5. Duas décimas partes são 4.'],
             ],
           },
+        ),
+      ],
+      [
+        'O terreno tem 12 quadrados. Pinte a terça parte. Depois, pinte a metade do que sobrou.',
+        'Reparta os 12 em 3 partes iguais e pinte uma. Conte quantos sobraram.',
+        rodadaDoAno(
+          { tipo: 'pintar', forma: 'malha', partes: 12, alvo: 8, colunas: 4 },
+          'Isso! A terça parte de 12 são 4. Sobraram 8, e a metade de 8 são 4. Ao todo, 8 pintados.',
         ),
       ],
       [
@@ -400,10 +426,10 @@ const JOGOS: readonly (readonly [string, readonly RodadaEscrita[]])[] = [
     'torre-do-arquiteto',
     [
       [
-        'Quatro caixas abertas. Leve cada uma ao sólido que ela forma.',
+        'Prisma tem duas faces iguais, uma em cada ponta, e lados retangulares. Quais caixas abertas formam um prisma?',
         [
           'Comece pelas que têm círculo ou triângulo.',
-          'Olhe um de cada vez: tem parte redonda? Termina numa ponta?',
+          'Conte a face de cima, a de baixo e as que ficam em volta.',
         ],
         rodadaDoAno(
           {
@@ -413,19 +439,25 @@ const JOGOS: readonly (readonly [string, readonly RodadaEscrita[]])[] = [
               'planta-cubo',
               'planta-piramide',
               'planta-paralelepipedo',
+              'planta-cone',
             ),
-            destinos: figuras('piramide', 'paralelepipedo', 'cilindro', 'cubo'),
-            unico: true,
+            destinos: textos('forma um prisma', 'não forma'),
           },
-          'Isso! O prisma tem duas faces iguais, uma em cima e outra embaixo, e só faces planas.',
+          'Isso! O cubo e o bloco retangular são prismas, e cada um tem 6 faces.',
           {
-            certo: [2, 3, 0, 1],
-            depois:
-              'Prisma tem duas faces iguais, uma em cada ponta, e lados retangulares. Quais destes são prismas?',
+            certo: [1, 0, 1, 0, 1],
+            porItem: [
+              'Este tem círculos. O prisma só tem faces planas com lados retos.',
+              'Quadrado também é retângulo. As duas pontas são iguais.',
+              'Os triângulos se juntam numa ponta só.',
+              'As duas pontas são iguais e os lados são retângulos.',
+              'Este tem um círculo e termina numa ponta.',
+            ],
+            depois: 'Os dois prismas são o cubo e o bloco retangular. Quantas faces tem cada um?',
             cartas: [
-              ['cubo e bloco retangular', ''],
-              ['cone e cilindro', 'O prisma não tem parte redonda.'],
-              ['pirâmide e cone', 'Eles terminam numa ponta. O prisma, não.'],
+              ['4', 'Quatro ficam em volta. Conte também a de cima e a de baixo.'],
+              ['6', ''],
+              ['8', 'Oito são os vértices, os cantos.'],
             ],
           },
         ),
@@ -571,17 +603,20 @@ const JOGOS: readonly (readonly [string, readonly RodadaEscrita[]])[] = [
         ),
       ],
       [
-        'Dobrei o papel na linha deitada e fiz 3 furos. Marque os outros.',
-        ['Conte as casas até a dobra.', 'Com uma dobra, 3 furos viram 6. E com mais uma dobra?'],
+        'Dobrei o papel duas vezes, nas duas linhas, e fiz 3 furos. Marque todos os outros.',
+        [
+          'Leve cada furo para o outro lado da linha em pé. Depois leve todos para baixo.',
+          'Uma dobra faz 2 camadas. Duas fazem 4. E três?',
+        ],
         rodadaDoAno(
-          { tipo: 'malha', modo: 'dobra', colunas: 6, linhas: 6, modelo: [1, 9, 16], eixo: 'h' },
-          'Isso! Duas dobras fazem 4 camadas: 3 vezes 4 são 12.',
+          { tipo: 'malha', modo: 'dobra', colunas: 6, linhas: 6, modelo: [1, 6, 14], eixo: 'vh' },
+          'Isso! As camadas dobram a cada vez: 2, 4, 8. Um furo atravessa as 8.',
           {
-            depois: 'E se o papel fosse dobrado duas vezes, com 3 furos?',
+            depois: 'E com três dobras e um furo só? Quantos furos aparecem?',
             cartas: [
-              ['6', 'Seis é com uma dobra só.'],
-              ['9', 'Duas dobras fazem 4 camadas, não 3.'],
-              ['12', ''],
+              ['3', 'Três são as dobras. O furo atravessa todas as camadas.'],
+              ['6', 'As camadas não somam 2 de cada vez. Elas dobram.'],
+              ['8', ''],
             ],
           },
         ),
@@ -697,7 +732,7 @@ const JOGOS: readonly (readonly [string, readonly RodadaEscrita[]])[] = [
       [
         'Iguale a balança: 3 quilos e 250 gramas.',
         [
-          'Quatro pesos de 250 gramas formam 1 quilo.',
+          'Dois pesos de 500 gramas formam 1 quilo. Quantos formam 3 quilos?',
           'São 2 gramas. Junte os miligramas de cada um.',
         ],
         rodadaDoAno(
@@ -706,7 +741,7 @@ const JOGOS: readonly (readonly [string, readonly RodadaEscrita[]])[] = [
             desenho: 'balanca',
             alvo: 3250,
             rotulo: '3 kg e 250 g',
-            pecas: pecas([1000, '1 kg'], [250, '250 g']),
+            pecas: pecas([500, '500 g'], [250, '250 g']),
           },
           'Isso! 1 grama tem 1000 miligramas: 2 gramas são 2000 miligramas.',
           {
@@ -721,23 +756,23 @@ const JOGOS: readonly (readonly [string, readonly RodadaEscrita[]])[] = [
         ),
       ],
       [
-        'Encha o balde de 3 litros com potes de 500 mL.',
+        'Encha o balde de 2 litros e meio com potes de 500 mL.',
         ['Dois potes fazem 1 litro.', 'Em cada pote de 500 mL cabem 2 copos de 250 mL.'],
         rodadaDoAno(
           {
             tipo: 'medidas',
             desenho: 'jarra',
-            alvo: 3000,
-            rotulo: '3 L',
+            alvo: 2500,
+            rotulo: '2 L e meio',
             pecas: pecas([500, '500 mL']),
           },
-          'Isso! O copo é a metade do pote: precisa do dobro, 12.',
+          'Isso! O copo é a metade do pote: precisa do dobro, 10.',
           {
-            depois: 'Foram 6 potes de 500 mL. E com copos de 250 mL?',
+            depois: 'Foram 5 potes de 500 mL. E com copos de 250 mL?',
             cartas: [
               ['3', 'O copo é menor. Precisa de mais copos.'],
-              ['8', 'Dois copos valem um pote. São 6 potes.'],
-              ['12', ''],
+              ['7', 'Dois copos valem um pote. São 5 potes.'],
+              ['10', ''],
             ],
           },
         ),
@@ -873,21 +908,27 @@ const JOGOS: readonly (readonly [string, readonly RodadaEscrita[]])[] = [
         ),
       ],
       [
-        'Monte o gráfico das frutas. Depois pense no que mudaria.',
-        ['Conte uma fruta de cada vez.', 'Some 3 só na coluna da banana.'],
+        'A turma marcou o tempo de 20 dias. Conte e monte o gráfico.',
+        [
+          'Toque num dia para marcar que já contou.',
+          'Compare a coluna do sol com o total de dias.',
+        ],
         rodadaDoAno(
           {
             tipo: 'pesquisa',
-            categorias: figuras('maca', 'banana', 'uva'),
-            respostas: respostasDa([7, 4, 9]),
+            categorias: textos('sol', 'chuva', 'nublado'),
+            respostas: respostasDa([10, 6, 4]),
           },
-          'Isso! A banana iria de 4 para 7: empata com a maçã e não passa a uva.',
+          'Isso! Foram 10 dias de sol em 20. É a metade.',
           {
-            depois: 'Se mais 3 votarem em banana, o que acontece?',
+            depois: 'Foram 20 dias ao todo. Que parte dos dias teve sol?',
             cartas: [
-              ['empata com a maçã', ''],
-              ['passa a uva', 'A uva tem 9. A banana chega a 7.'],
-              ['continua em último sozinha', 'Compare a banana nova com a maçã.'],
+              ['a metade', ''],
+              [
+                'a terça parte',
+                'A terça parte são 3 partes iguais. Junte chuva e nublado e compare.',
+              ],
+              ['a décima parte', 'Dez é o número de dias de sol. Compare com os 20.'],
             ],
           },
         ),
@@ -925,26 +966,26 @@ const JOGOS: readonly (readonly [string, readonly RodadaEscrita[]])[] = [
     'tribunal-das-pistas',
     [
       [
-        'Descubra o bicho de cada criança.',
+        'Descubra o bicho de cada um.',
         'Procure a pista que só serve para um bicho.',
         rodadaDoAno(
           {
             tipo: 'separar',
-            itens: textos('Ana', 'Beto', 'Caio', 'Duda'),
+            itens: textos('Debinha', 'Dedé', 'Júlio', 'Helena'),
             destinos: figuras('gato', 'cachorro', 'peixe', 'passaro'),
             pistas: [
-              'Os bichos de Ana e Caio não voam nem nadam.',
-              'O bicho do Caio mia.',
-              'Duda não tem peixe.',
+              'Os bichos de Debinha e de Júlio não voam nem nadam.',
+              'O bicho de Júlio mia.',
+              'Helena não tem peixe.',
             ],
             unico: true,
           },
-          'Isso! Caio tem o gato, Ana o cachorro, Duda o passarinho e Beto o peixe.',
+          'Isso! Júlio tem o gato, Debinha o cachorro, Helena o passarinho e Dedé o peixe.',
           {
             certo: [1, 2, 0, 3],
             porItem: [
-              'Não voa, não nada, e o gato é do Caio.',
-              'Duda não tem peixe. Então de quem é?',
+              'Não voa, não nada, e o gato é de Júlio.',
+              'Helena não tem peixe. Então de quem é?',
               'Que bicho mia?',
               'Não é o peixe. Sobrou qual?',
             ],

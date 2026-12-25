@@ -212,7 +212,7 @@ export const PAGINAS_AVANCADAS: Readonly<Record<number, FaiscaPagina>> = {
     ],
   },
   '12': {
-    fala: 'Dois empréstimos começam com quatro fichas cada.',
+    fala: 'Quem empresta fica sem as fichas por um tempo. No dia combinado, elas voltam com mais uma.',
     rodadas: [
       'Toque nos dois combinados e veja o dia de cada um.',
       'Toque nos dois combinados. Veja o dia em que cada um devolve.',
@@ -228,7 +228,7 @@ export const PAGINAS_AVANCADAS: Readonly<Record<number, FaiscaPagina>> = {
     ],
   },
   '13': {
-    fala: 'Debinha emprestou fichas ao governo num título público.',
+    fala: 'O governo cuida da rua, da escola e do hospital. Para fazer uma ponte, ele pede fichas emprestadas.',
     rodadas: [
       'Siga a seta do título e veja quem recebeu.',
       'Leve a ficha a quem pediu desta vez.',
@@ -244,7 +244,7 @@ export const PAGINAS_AVANCADAS: Readonly<Record<number, FaiscaPagina>> = {
     ],
   },
   '14': {
-    fala: 'Uma ação é um pedacinho de uma empresa.',
+    fala: 'A padaria foi dividida em pedacinhos iguais. Debinha comprou um. Esse pedacinho se chama ação.',
     rodadas: [
       'Teste dois caminhos para a ação de cinco.',
       'Veja o preço de hoje e teste o que pode vir depois.',
@@ -276,7 +276,7 @@ export const PAGINAS_AVANCADAS: Readonly<Record<number, FaiscaPagina>> = {
     ],
   },
   '16': {
-    fala: 'Quem compra uma ação fica dono de um pedacinho da empresa.',
+    fala: 'Quem empresta recebe de volta. Quem compra um pedacinho da padaria vira dono junto.',
     rodadas: [
       'A ação custou cinco. Teste os dois caminhos dela.',
       'Compare o caminho de três e o de sete.',

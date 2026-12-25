@@ -721,7 +721,14 @@ function AlternativaCorrigida({
       <li aria-label={nome} className="flex flex-col items-center gap-[3px]" style={{ width: 62 }}>
         <div
           className="relative grid place-items-center"
-          style={{ width: 62, height: 52, borderRadius: 14, ...caixa }}
+          // O valor desce um pouco: "R$ 12" ocupa a largura toda e ficaria embaixo da letra.
+          style={{
+            width: 62,
+            height: 52,
+            borderRadius: 14,
+            paddingTop: alternativa.visual ? 6 : 16,
+            ...caixa,
+          }}
         >
           {letra}
           <ConteudoDaAlternativa alternativa={alternativa} tamanho={30} fonte={22} largura={58} />
@@ -785,17 +792,22 @@ export function TelaCorrecao({
   treino: string | null
   onTreinar: (href: string) => void
 }>) {
-  const emFrase = alternativasEmFrase(questao.alternativas)
+  // "R$ 120,00" não cabe na ficha estreita: vai em linha, com a letra ao lado do valor.
+  const emFrase =
+    alternativasEmFrase(questao.alternativas) ||
+    questao.alternativas.some(({ label }) => label.startsWith('R$'))
   const corDaSua = !correcao.escolha ? T.cinza : correcao.acertou ? T.verdeEscuro : T.vermelhoEscuro
   const alternativas = (
     <ul
       aria-label="Alternativas"
       className={
-        retrato && !emFrase && !questao.emFrases
-          ? 'm-0 flex list-none justify-between p-0'
-          : 'm-0 flex list-none flex-col p-0'
+        !retrato || questao.emFrases
+          ? 'm-0 flex list-none flex-col p-0'
+          : emFrase
+            ? 'm-0 grid list-none grid-cols-[repeat(auto-fit,minmax(230px,1fr))] p-0'
+            : 'm-0 flex list-none justify-between p-0'
       }
-      style={{ gap: retrato && !questao.emFrases ? 4 : 6 }}
+      style={{ gap: retrato && !questao.emFrases ? (emFrase ? 10 : 4) : 6 }}
     >
       {questao.alternativas.map((alternativa) => (
         <AlternativaCorrigida

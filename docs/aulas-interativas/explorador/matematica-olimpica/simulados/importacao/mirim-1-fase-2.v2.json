@@ -268,7 +268,7 @@
                 },
                 "learning": {
                   "skillKey": "explorador-aula-18",
-                  "problemFamilyKey": "simulado-explorador:mirim-1-fase-2",
+                  "problemFamilyKey": "simulado-explorador:mirim-1-fase-2:treino-intermediario-01",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.mirim-1-fase-2.v2.1"
@@ -361,7 +361,7 @@
                 },
                 "learning": {
                   "skillKey": "explorador-aula-02",
-                  "problemFamilyKey": "simulado-explorador:mirim-1-fase-2",
+                  "problemFamilyKey": "simulado-explorador:mirim-1-fase-2:treino-basico-02",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.mirim-1-fase-2.v2.2"
@@ -440,7 +440,7 @@
                 },
                 "learning": {
                   "skillKey": "explorador-aula-26",
-                  "problemFamilyKey": "simulado-explorador:mirim-1-fase-2",
+                  "problemFamilyKey": "simulado-explorador:mirim-1-fase-2:treino-basico-26",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.mirim-1-fase-2.v2.3"
@@ -456,7 +456,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na fila, a Ana é a 3ª da frente e a Bia é a 4ª de trás. Entre as duas há 2 crianças. Quantas crianças há na fila?",
+                    "prompt": "Na fila, Debinha é a 3ª da frente e Dedé é o 4º de trás. Entre os dois há 2 crianças. Quantas crianças há na fila?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
@@ -492,20 +492,20 @@
                       "feedbackByChoiceId": {
                         "blank": "Ficou em branco.",
                         "a": "Somou 3 e 4 e esqueceu as 2 crianças do meio.",
-                        "b": "Faltou uma. Conte: 2, a Ana, 2, a Bia e mais 3.",
-                        "c": "Contou uma das meninas duas vezes.",
-                        "d": "Contou a Ana e a Bia duas vezes."
+                        "b": "Faltou uma. Conte: 2, Debinha, 2, Dedé e mais 3.",
+                        "c": "Contou um dos dois duas vezes.",
+                        "d": "Contou Debinha e Dedé duas vezes."
                       },
-                      "explanation": "Antes da Ana há 2 crianças. Depois vêm a Ana, 2 crianças, a Bia e mais 3 atrás dela: 2 + 1 + 2 + 1 + 3 = 9."
+                      "explanation": "Antes de Debinha há 2 crianças. Depois vêm Debinha, 2 crianças, Dedé e mais 3 atrás dele: 2 + 1 + 2 + 1 + 3 = 9."
                     },
                     "figure": {
                       "kind": "explorador",
                       "title": "A fila",
-                      "description": "Uma fila com a primeira criança, reticências, a Ana, duas crianças, a Bia, reticências e a última criança. A Ana é a 3ª da frente e a Bia é a 4ª de trás.",
+                      "description": "Uma fila com a primeira criança, reticências, Debinha, duas crianças, Dedé, reticências e a última criança. Debinha é a 3ª da frente e Dedé é o 4º de trás.",
                       "desenho": "fila-duas-pistas",
                       "valores": {
-                        "nomeA": "Ana",
-                        "nomeB": "Bia",
+                        "nomeA": "Debinha",
+                        "nomeB": "Dedé",
                         "frente": 3,
                         "entre": 2,
                         "tras": 4
@@ -515,7 +515,7 @@
                 },
                 "learning": {
                   "skillKey": "explorador-aula-04",
-                  "problemFamilyKey": "simulado-explorador:mirim-1-fase-2",
+                  "problemFamilyKey": "simulado-explorador:mirim-1-fase-2:treino-intermediario-04",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.mirim-1-fase-2.v2.4"
@@ -531,30 +531,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A Lia comprou um lanche de 37 reais e pagou com uma nota de 50 reais. Quanto ela recebeu de troco?",
+                    "prompt": "A Debinha comprou um lanche de 28 reais e pagou com uma nota de 50 reais. Quanto ela recebeu de troco?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "a",
-                          "label": "3"
+                          "label": "2"
                         },
                         {
                           "id": "b",
-                          "label": "10"
+                          "label": "20"
                         },
                         {
                           "id": "c",
-                          "label": "13"
+                          "label": "22"
                         },
                         {
                           "id": "d",
-                          "label": "27"
+                          "label": "32"
                         },
                         {
                           "id": "e",
-                          "label": "87"
+                          "label": "78"
                         },
                         {
                           "id": "blank",
@@ -566,20 +566,20 @@
                       "answerId": "c",
                       "feedbackByChoiceId": {
                         "blank": "Ficou em branco.",
-                        "a": "Só completou até 40. Ainda faltam 10 até 50.",
-                        "b": "Só contou do 40 ao 50. Faltou do 37 ao 40.",
-                        "d": "Tirou 0 de 7 em vez de completar. Do 37 ao 50 são 13.",
-                        "e": "Somou o preço e a nota. Troco é o que falta do 37 até o 50."
+                        "a": "Só completou até 30. Ainda faltam 20 até 50.",
+                        "b": "Só contou do 30 ao 50. Faltou do 28 ao 30.",
+                        "d": "Contou uma dezena a mais. Do 30 ao 50 são só 20.",
+                        "e": "Somou o preço e a nota. Troco é o que falta do 28 até o 50."
                       },
-                      "explanation": "Complete até a nota: do 37 ao 40 são 3, do 40 ao 50 são 10. O troco é 3 + 10 = 13 reais."
+                      "explanation": "Complete até a nota: do 28 ao 30 são 2, do 30 ao 50 são 20. O troco é 2 + 20 = 22 reais."
                     },
                     "figure": {
                       "kind": "explorador",
                       "title": "O preço e a nota",
-                      "description": "Uma etiqueta de preço com 37 reais e uma nota de 50 reais. Embaixo, a pergunta: troco.",
+                      "description": "Uma etiqueta de preço com 28 reais e uma nota de 50 reais. Embaixo, a pergunta: troco.",
                       "desenho": "troco-nota",
                       "valores": {
-                        "preco": 37,
+                        "preco": 28,
                         "nota": 50
                       }
                     }
@@ -587,7 +587,7 @@
                 },
                 "learning": {
                   "skillKey": "explorador-aula-05",
-                  "problemFamilyKey": "simulado-explorador:mirim-1-fase-2",
+                  "problemFamilyKey": "simulado-explorador:mirim-1-fase-2:treino-intermediario-05",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.mirim-1-fase-2.v2.5"
@@ -603,7 +603,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Havia 18 uvas. Caio comeu a metade. Depois, Ana comeu a terça parte das que sobraram. Quantas uvas ficaram?",
+                    "prompt": "Havia 18 uvas. Dedé comeu a metade. Depois, Debinha comeu a terça parte das que sobraram. Quantas uvas ficaram?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
@@ -638,10 +638,10 @@
                       "answerId": "a",
                       "feedbackByChoiceId": {
                         "blank": "Ficou em branco.",
-                        "b": "3 é o que a Ana comeu.",
-                        "c": "9 é o que sobrou depois do Caio. Falta tirar as da Ana.",
-                        "d": "Tirou só as 3 da Ana. O Caio também comeu.",
-                        "e": "Tirou a terça parte das 18 e esqueceu a metade do Caio."
+                        "b": "3 é o que Debinha comeu.",
+                        "c": "9 é o que sobrou depois de Dedé. Falta tirar as de Debinha.",
+                        "d": "Tirou só as 3 de Debinha. Dedé também comeu.",
+                        "e": "Tirou a terça parte das 18 e esqueceu a metade de Dedé."
                       },
                       "explanation": "A metade de 18 é 9: sobraram 9. A terça parte de 9 é 3: 9 menos 3 são 6."
                     },
@@ -659,7 +659,7 @@
                 },
                 "learning": {
                   "skillKey": "explorador-aula-24",
-                  "problemFamilyKey": "simulado-explorador:mirim-1-fase-2",
+                  "problemFamilyKey": "simulado-explorador:mirim-1-fase-2:treino-avancado-24",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.mirim-1-fase-2.v2.6"
@@ -730,7 +730,7 @@
                 },
                 "learning": {
                   "skillKey": "explorador-aula-32",
-                  "problemFamilyKey": "simulado-explorador:mirim-1-fase-2",
+                  "problemFamilyKey": "simulado-explorador:mirim-1-fase-2:treino-avancado-19",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.mirim-1-fase-2.v2.7"
@@ -803,7 +803,7 @@
                 },
                 "learning": {
                   "skillKey": "explorador-aula-08",
-                  "problemFamilyKey": "simulado-explorador:mirim-1-fase-2",
+                  "problemFamilyKey": "simulado-explorador:mirim-1-fase-2:treino-intermediario-31",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.mirim-1-fase-2.v2.8"
@@ -876,7 +876,7 @@
                 },
                 "learning": {
                   "skillKey": "explorador-aula-09",
-                  "problemFamilyKey": "simulado-explorador:mirim-1-fase-2",
+                  "problemFamilyKey": "simulado-explorador:mirim-1-fase-2:treino-intermediario-09",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.mirim-1-fase-2.v2.9"
@@ -928,28 +928,28 @@
                       "feedbackByChoiceId": {
                         "blank": "Ficou em branco.",
                         "a": "Cinco são os amigos. Conte os pares que se cumprimentam.",
-                        "b": "Contou cada aperto duas vezes: Ana com Beto é o mesmo que Beto com Ana.",
-                        "d": "Faltaram pares. Conte uma criança de cada vez.",
-                        "e": "4 são só os apertos da Ana."
+                        "b": "Contou cada aperto duas vezes: Debinha com Dedé é o mesmo que Dedé com Debinha.",
+                        "d": "Faltaram pares. Conte um amigo de cada vez.",
+                        "e": "4 são só os apertos de Debinha."
                       },
-                      "explanation": "Ana aperta 4 mãos. Beto ainda aperta 3, Caio 2 e Duda 1. São 4 + 3 + 2 + 1 = 10."
+                      "explanation": "Debinha aperta 4 mãos. Dedé ainda aperta 3, Zappy 2 e Helena 1. São 4 + 3 + 2 + 1 = 10."
                     },
                     "figure": {
                       "kind": "explorador",
                       "title": "Os cinco amigos",
-                      "description": "Cinco crianças em fila: Ana, Beto, Caio, Duda e Eva.",
+                      "description": "Cinco amigos em fila: Debinha, Dedé, Zappy, Helena e Júlio.",
                       "desenho": "ano-baloes",
                       "valores": {
                         "nomes": [],
                         "falas": [],
-                        "calados": ["Ana", "Beto", "Caio", "Duda", "Eva"]
+                        "calados": ["Debinha", "Dedé", "Zappy", "Helena", "Júlio"]
                       }
                     }
                   }
                 },
                 "learning": {
                   "skillKey": "explorador-aula-07",
-                  "problemFamilyKey": "simulado-explorador:mirim-1-fase-2",
+                  "problemFamilyKey": "simulado-explorador:mirim-1-fase-2:treino-avancado-32",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.mirim-1-fase-2.v2.10"
@@ -965,30 +965,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma folha é dobrada ao meio e depois ao meio de novo. Com ela dobrada, fazemos 1 furo. Quantos furos aparecem quando abrimos a folha?",
+                    "prompt": "Uma folha é dobrada ao meio e depois ao meio de novo. Com ela dobrada, fazemos 2 furos. Quantos furos aparecem quando abrimos a folha?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "a",
-                          "label": "2"
-                        },
-                        {
-                          "id": "b",
                           "label": "4"
                         },
                         {
-                          "id": "c",
-                          "label": "1"
-                        },
-                        {
-                          "id": "d",
+                          "id": "b",
                           "label": "8"
                         },
                         {
+                          "id": "c",
+                          "label": "2"
+                        },
+                        {
+                          "id": "d",
+                          "label": "16"
+                        },
+                        {
                           "id": "e",
-                          "label": "3"
+                          "label": "6"
                         },
                         {
                           "id": "blank",
@@ -1001,27 +1001,27 @@
                       "feedbackByChoiceId": {
                         "blank": "Ficou em branco.",
                         "a": "Desfez uma dobra só. A folha tem 2 dobras.",
-                        "c": "1 é o furo na folha dobrada. Abra as dobras.",
+                        "c": "2 são os furos na folha dobrada. Abra as dobras.",
                         "d": "Dobrou uma vez a mais: 2 dobras fazem 4 camadas.",
-                        "e": "Somou. Cada dobra dobra o número de furos."
+                        "e": "Somou 4 camadas e 2 furos. Cada furo atravessa as 4 camadas."
                       },
-                      "explanation": "Duas dobras deixam 4 camadas de papel. O furo atravessa as 4: ao abrir, aparecem 4 furos."
+                      "explanation": "Duas dobras deixam 4 camadas de papel. Cada furo atravessa as 4. São 2 furos: 4 + 4 = 8."
                     },
                     "figure": {
                       "kind": "explorador",
                       "title": "Dobrar e furar",
-                      "description": "Uma folha quadrada, dobrada ao meio e depois ao meio de novo. Na folha dobrada, 1 furo. Depois, a seta de abrir e um ponto de interrogação.",
+                      "description": "Uma folha quadrada, dobrada ao meio e depois ao meio de novo. Na folha dobrada, 2 furos. Depois, a seta de abrir e um ponto de interrogação.",
                       "desenho": "papel-dobrado",
                       "valores": {
                         "dobras": 2,
-                        "furos": 1
+                        "furos": 2
                       }
                     }
                   }
                 },
                 "learning": {
-                  "skillKey": "explorador-aula-11",
-                  "problemFamilyKey": "simulado-explorador:mirim-1-fase-2",
+                  "skillKey": "explorador-aula-27",
+                  "problemFamilyKey": "simulado-explorador:mirim-1-fase-2:treino-intermediario-27",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.mirim-1-fase-2.v2.11"
@@ -1093,7 +1093,7 @@
                 },
                 "learning": {
                   "skillKey": "explorador-aula-12",
-                  "problemFamilyKey": "simulado-explorador:mirim-1-fase-2",
+                  "problemFamilyKey": "simulado-explorador:mirim-1-fase-2:treino-intermediario-12",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.mirim-1-fase-2.v2.12"
@@ -1109,14 +1109,14 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A jarra tem 2 litros de suco. Cada copo leva 250 mililitros. Quantos copos cheios dá para servir?",
+                    "prompt": "A jarra tem 3 litros de suco. Cada copo leva 500 mililitros. Quantos copos cheios dá para servir?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "a",
-                          "label": "4"
+                          "label": "3"
                         },
                         {
                           "id": "b",
@@ -1124,15 +1124,15 @@
                         },
                         {
                           "id": "c",
-                          "label": "6"
+                          "label": "5"
                         },
                         {
                           "id": "d",
-                          "label": "8"
+                          "label": "6"
                         },
                         {
                           "id": "e",
-                          "label": "10"
+                          "label": "12"
                         },
                         {
                           "id": "blank",
@@ -1144,28 +1144,28 @@
                       "answerId": "d",
                       "feedbackByChoiceId": {
                         "blank": "Ficou em branco.",
-                        "a": "4 copos gastam só 1 litro. São 2 litros.",
-                        "b": "2 são os litros, não os copos.",
-                        "c": "6 copos gastam 1 litro e meio. Ainda sobra suco.",
-                        "e": "10 copos pedem mais que 2 litros."
+                        "a": "3 são os litros, não os copos.",
+                        "b": "2 copos gastam só 1 litro. São 3 litros.",
+                        "c": "5 copos gastam 2 litros e meio. Ainda sobra suco.",
+                        "e": "12 copos pedem 6 litros."
                       },
-                      "explanation": "1 litro são 1000 mililitros. Dá para 4 copos: 250 + 250 + 250 + 250 = 1000. Com 2 litros são 8 copos."
+                      "explanation": "1 litro são 1000 mililitros. Dá para 2 copos: 500 + 500 = 1000. Com 3 litros são 2 + 2 + 2 = 6 copos."
                     },
                     "figure": {
                       "kind": "explorador",
                       "title": "A jarra e o copo",
-                      "description": "Uma jarra com a etiqueta 2 L e um copo com a etiqueta 250 mL.",
+                      "description": "Uma jarra com a etiqueta 3 L e um copo com a etiqueta 500 mL.",
                       "desenho": "ano-jarra",
                       "valores": {
-                        "litros": 2,
-                        "copo": 250
+                        "litros": 3,
+                        "copo": 500
                       }
                     }
                   }
                 },
                 "learning": {
                   "skillKey": "explorador-aula-29",
-                  "problemFamilyKey": "simulado-explorador:mirim-1-fase-2",
+                  "problemFamilyKey": "simulado-explorador:mirim-1-fase-2:treino-intermediario-29",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.mirim-1-fase-2.v2.13"
@@ -1181,26 +1181,26 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Cada figura vale um número. Estrela mais estrela dá 10. Estrela mais lua dá 8. Lua mais sol dá 9. Quanto vale o sol?",
+                    "prompt": "Cada figura vale um número. Estrela mais estrela dá 12. Estrela mais lua dá 11. Lua mais sol dá 9. Quanto vale o sol?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "a",
-                          "label": "6"
+                          "label": "4"
                         },
                         {
                           "id": "b",
-                          "label": "3"
-                        },
-                        {
-                          "id": "c",
                           "label": "5"
                         },
                         {
+                          "id": "c",
+                          "label": "6"
+                        },
+                        {
                           "id": "d",
-                          "label": "4"
+                          "label": "3"
                         },
                         {
                           "id": "e",
@@ -1216,21 +1216,21 @@
                       "answerId": "a",
                       "feedbackByChoiceId": {
                         "blank": "Ficou em branco.",
-                        "b": "3 é a lua.",
-                        "c": "5 é a estrela.",
-                        "d": "Usou a estrela no lugar da lua: 5 + 4 = 9.",
+                        "b": "5 é a lua.",
+                        "c": "6 é a estrela.",
+                        "d": "Usou a estrela no lugar da lua: 6 + 3 = 9.",
                         "e": "9 é o total da última pista."
                       },
-                      "explanation": "Estrela mais estrela dá 10: a estrela vale 5. A lua vale 3, porque 5 + 3 = 8. E o sol vale 6, porque 3 + 6 = 9."
+                      "explanation": "Estrela mais estrela dá 12: a estrela vale 6. A lua vale 5, porque 6 + 5 = 11. E o sol vale 4, porque 5 + 4 = 9."
                     },
                     "figure": {
                       "kind": "explorador",
                       "title": "As pistas do código",
-                      "description": "Três pistas: estrela mais estrela é igual a 10; estrela mais lua é igual a 8; lua mais sol é igual a 9. Ao lado, a pergunta: sol é igual a quanto?",
+                      "description": "Três pistas: estrela mais estrela é igual a 12; estrela mais lua é igual a 11; lua mais sol é igual a 9. Ao lado, a pergunta: sol é igual a quanto?",
                       "desenho": "codigo-pistas",
                       "valores": {
                         "pistas": ["estrela", "estrela", "estrela", "lua", "lua", "sol"],
-                        "totais": [10, 8, 9],
+                        "totais": [12, 11, 9],
                         "pergunta": "sol"
                       }
                     }
@@ -1238,7 +1238,7 @@
                 },
                 "learning": {
                   "skillKey": "explorador-aula-14",
-                  "problemFamilyKey": "simulado-explorador:mirim-1-fase-2",
+                  "problemFamilyKey": "simulado-explorador:mirim-1-fase-2:treino-basico-14",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.mirim-1-fase-2.v2.14"
@@ -1310,7 +1310,7 @@
                 },
                 "learning": {
                   "skillKey": "explorador-aula-28",
-                  "problemFamilyKey": "simulado-explorador:mirim-1-fase-2",
+                  "problemFamilyKey": "simulado-explorador:mirim-1-fase-2:treino-avancado-28",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.mirim-1-fase-2.v2.15"
@@ -1364,12 +1364,12 @@
             "explorador-aula-07",
             "explorador-aula-08",
             "explorador-aula-09",
-            "explorador-aula-11",
             "explorador-aula-12",
             "explorador-aula-14",
             "explorador-aula-18",
             "explorador-aula-24",
             "explorador-aula-26",
+            "explorador-aula-27",
             "explorador-aula-28",
             "explorador-aula-29",
             "explorador-aula-32"

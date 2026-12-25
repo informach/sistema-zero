@@ -7,6 +7,7 @@ import {
 import type { FaiscaCatalogRound } from '@sistemazero/core/activity-games/catalog'
 import { EXPLORADOR_V2_ACTIVITIES } from '@sistemazero/core/activity-games/catalog-explorador-v2'
 import { evaluateFaiscaGame } from '@sistemazero/core/activity-games/evaluate'
+import { rodadaAntiga } from '../../../core/tests/fixtures/explorador-rodadas-antigas'
 import { exploradorCardFigure } from '../../src/components/activity-library/games/explorador'
 import {
   PedidoDaVez,
@@ -492,8 +493,8 @@ test('V08 R1 (contraexemplo): nivelar, a planta que cresce, os dois botões e o 
   await game.close()
 })
 
-test('V08 R2 (vale sempre): +10 na maior duas vezes e a do meio com 115', async () => {
-  const item = round(8, 1)
+test('V08 R2 (de antes): +10 na maior duas vezes e a do meio com 115', async () => {
+  const item = rodadaAntiga('a8.2')
   const game = await mount(item)
   game.noDots()
   expect(game.container.querySelector('[aria-label="Nivelada: 9"]')).not.toBeNull()
@@ -519,8 +520,8 @@ test('V08 R2 (vale sempre): +10 na maior duas vezes e a do meio com 115', async 
   await game.close()
 })
 
-test('V08 R3: o cartão das notas e o brinquedo da fila', async () => {
-  const item = round(8, 2)
+test('V08 R3 (de antes): o cartão das notas e o brinquedo da fila', async () => {
+  const item = rodadaAntiga('a8.3')
   expectCard(item, 2, 0, '15 é a nivelada, não a do meio.')
   await expectStill(item)
   const toy = await mount(item, 'toy')
@@ -554,7 +555,9 @@ test('no celular em pé, as 12 rodadas desenham o retrato do protótipo e jogam 
   try {
     for (const number of [5, 6, 7, 8])
       for (const index of [0, 1, 2]) {
-        const item = round(number, index)
+        // As rodadas 2 e 3 do jogo 8 agora são quadros do conteúdo do ano; aqui vale a peça de antes.
+        const item =
+          number === 8 && index ? rodadaAntiga(index === 1 ? 'a8.2' : 'a8.3') : round(number, index)
         const game = await mount(item, index === 2 ? 'toy' : 'play')
         game.noDots()
         expect(game.buttons().length).toBeGreaterThan(0)

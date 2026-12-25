@@ -440,7 +440,7 @@ test('V18 R2: “Não vale” só libera a malha', async () => {
   await game.close()
 })
 
-test('V18 R3: o cartão (3) e o álbum do brinquedo com 12 quadradinhos', async () => {
+test('V18 R3: o cartão e o álbum do brinquedo com 24 quadradinhos', async () => {
   const item = round(18, 2)
   expectCard(item, 2, 0, 'Contou deitado e em pé como diferentes.')
   const still = await mount(item, 'still')
@@ -452,18 +452,20 @@ test('V18 R3: o cartão (3) e o álbum do brinquedo com 12 quadradinhos', async 
   await toy.tap('Guardar no álbum')
   for (let i = 0; i < 3; i++) await toy.tap('Largura mais um')
   await toy.tap('Guardar no álbum')
-  expect(toy.state().play).toMatchObject({ album: ['1x12', '3x4'] })
-  for (let i = 0; i < 8; i++) await toy.tap('Largura mais um')
+  expect(toy.state().play).toMatchObject({ album: ['1x24', '4x6'] })
+  for (let i = 0; i < 2; i++) await toy.tap('Largura mais um')
   await toy.tap('Guardar no álbum')
-  expect(toy.said.at(-1)).toBe('Esse é o 1 por 12 deitado: é o mesmo.')
-  for (let i = 0; i < 7; i++) await toy.tap('Largura menos um')
+  expect(toy.said.at(-1)).toBe('Esse é o 4 por 6 deitado: é o mesmo.')
+  await toy.tap('Largura menos um')
   await toy.tap('Guardar no álbum')
   expect(toy.said.at(-1)).toBe('Não fecha: sobra quadradinho.')
   for (let i = 0; i < 3; i++) await toy.tap('Largura menos um')
   await toy.tap('Guardar no álbum')
-  expect(toy.state().play).toMatchObject({ album: ['1x12', '3x4', '2x6'] })
+  await toy.tap('Largura mais um')
+  await toy.tap('Guardar no álbum')
+  expect(toy.state().play).toMatchObject({ album: ['1x24', '4x6', '2x12', '3x8'] })
   expect(toy.said.at(-1)).toBe(
-    'Três retângulos: 1 por 12, 2 por 6 e 3 por 4! Volte ao cartão e escolha.',
+    'Quatro retângulos: 1 por 24, 2 por 12, 3 por 8 e 4 por 6! Volte ao cartão e escolha.',
   )
   await toy.close()
 })

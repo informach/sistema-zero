@@ -63,7 +63,7 @@
           "Lógica, raciocínio e resolver problemas: pergunte como ela pensou depois de cada rodada."
         ],
         "professionalGuidance": [
-          "R1 objeto: 34 figurinhas soltas viram 3 envelopes de 10 + 4; escolher 34 (43 = trocou; 7 = contou grupos). R2 desenho: dar barras e bolinhas até Debinha ter tanto quanto Dedé (42). R3 cartão: 4 dezenas e 13 unidades → 53 (413 = juntou os números).",
+          "R1 objeto: dar um palpite (perto de 10, de 30 ou de 100; todo palpite vale) e contar: 34 figurinhas soltas viram 3 envelopes de 10 + 4; escolher 34 (43 = trocou; 7 = contou grupos). R2 desenho: dar barras e bolinhas até Debinha ter tanto quanto Dedé (42). R3 cartão: 4 dezenas e 13 unidades → 53 (413 = juntou os números).",
           "Objetivo olímpico: valor posicional com troca (Mirim 1).",
           "Observe: contou de 10 em 10 ou de 1 em 1?"
         ],
@@ -95,7 +95,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Quantas figurinhas há na mesa? Guarde de 10 em 10 nos envelopes e depois escolha o número.",
+                    "prompt": "Quantas figurinhas há na mesa? Dê um palpite. Depois guarde de 10 em 10 e escolha o número.",
                     "hints": [
                       "Toque nas figurinhas: elas vão para o envelope aberto. Cada envelope fecha com 10."
                     ],
@@ -105,7 +105,8 @@
                       "stage": "objeto",
                       "loose": 34,
                       "envelopes": 4,
-                      "options": [34, 43, 7, 30]
+                      "options": [34, 43, 7, 30],
+                      "palpite": [10, 30, 100]
                     },
                     "solution": {
                       "mechanic": "figurinhas",
@@ -146,7 +147,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Dedé tem 42 figurinhas. Debinha tem 26. Dê figurinhas da loja para a Debinha até ela ter o mesmo que o Dedé.",
+                    "prompt": "Dedé tem 42 figurinhas. Debinha tem 26. Dê figurinhas da loja para Debinha até ela ter o mesmo que Dedé.",
                     "hints": ["Dê primeiro os pacotes de dez. Depois as soltas."],
                     "kind": "faisca_game",
                     "config": {
@@ -347,7 +348,7 @@
           "Lógica, raciocínio e resolver problemas: pergunte como ela pensou depois de cada rodada."
         ],
         "professionalGuidance": [
-          "R1 objeto: completar os vagões 7–12 com o bloco estrela, bola, bola. R2 desenho: sapo na reta de 5 em 5 (20 e 30; 16 = de um em um). R3 cartão: estrela, bola, quadrado → vagão 12 é quadrado.",
+          "R1 objeto: completar os vagões 7–12 com o bloco estrela, bola, bola. R2 desenho: o sapo volta na reta de 5 em 5, do 40 até o 0 (30 e 15; 31 e 14 = voltou só um). R3 cartão: estrela, bola, quadrado → vagão 12 é quadrado.",
           "Objetivo olímpico: posição numa sequência que se repete.",
           "Observe: usou “Marcar blocos”?"
         ],
@@ -414,22 +415,23 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O sapo pula de 5 em 5. Arraste as cartas para os buracos.",
-                    "hints": ["Conte cinco risquinhos a partir do 15."],
+                    "prompt": "O sapo volta de 5 em 5, do 40 até o 0. Arraste as cartas para os buracos.",
+                    "hints": ["Conte cinco risquinhos para trás, a partir do 35."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "trem",
                       "stage": "desenho",
                       "line": {
                         "step": 5,
-                        "end": 30,
-                        "hidden": [20, 30]
+                        "end": 40,
+                        "hidden": [30, 15],
+                        "volta": true
                       },
-                      "options": [20, 16, 30, 26]
+                      "options": [15, 31, 30, 14]
                     },
                     "solution": {
                       "mechanic": "trem",
-                      "explanation": "Isso! 5, 10, 15, 20, 25, 30. De cinco em cinco!"
+                      "explanation": "Isso! 40, 35, 30, 25, 20, 15, 10, 5, 0. Voltando de cinco em cinco!"
                     }
                   }
                 },
@@ -942,7 +944,7 @@
           "Lógica, raciocínio e resolver problemas: pergunte como ela pensou depois de cada rodada."
         ],
         "professionalGuidance": [
-          "R1 objeto: Ana 8, Beto 3 a mais → 11 (3 = só a parte a mais). R2 desenho: juntos 12, Beto 2 a mais → Ana 5, Beto 7. R3 cartão: duas caixas iguais + 4 = 12 → 4.",
+          "R1 objeto: Debinha 8, Dedé 3 a mais → 11 (3 = só a parte a mais). R2 desenho: juntos 12, Dedé 2 a mais → Debinha 5, Dedé 7. R3 cartão: duas caixas iguais + 4 = 12 → 4.",
           "Objetivo olímpico: problemas com barras, base da álgebra sem letras.",
           "Observe: alinhou as barras no mesmo começo?"
         ],
@@ -974,8 +976,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Ana tem 8 balas. Beto tem 3 a mais. Dê balas ao Beto.",
-                    "hints": ["Ponha balas no Beto até a linha da Ana. Depois, mais 3."],
+                    "prompt": "Debinha tem 8 balas. Dedé tem 3 a mais. Dê balas a Dedé.",
+                    "hints": ["Dê balas a Dedé até a linha de Debinha. Depois, mais 3."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "historia",
@@ -987,7 +989,7 @@
                     "solution": {
                       "mechanic": "historia",
                       "answer": 11,
-                      "explanation": "Isso! As 8 da Ana e mais 3: Beto tem 11."
+                      "explanation": "Isso! As 8 de Debinha e mais 3: Dedé tem 11."
                     }
                   }
                 },
@@ -1009,8 +1011,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Juntos têm 12 balas. Beto tem 2 a mais que a Ana. Quantas tem cada um?",
-                    "hints": ["Toque no mais e no menos da Ana. Olhe a linha do 12."],
+                    "prompt": "Juntos têm 12 balas. Dedé tem 2 a mais que Debinha. Quantas tem cada um?",
+                    "hints": ["Toque no mais e no menos de Debinha. Olhe a linha do 12."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "historia",
@@ -1022,7 +1024,7 @@
                     "solution": {
                       "mechanic": "historia",
                       "answer": 5,
-                      "explanation": "Isso! Ana tem 5, Beto tem 7. Juntos, 12."
+                      "explanation": "Isso! Debinha tem 5, Dedé tem 7. Juntos, 12."
                     }
                   }
                 },
@@ -3799,7 +3801,7 @@
         ],
         "skillsPracticed": ["raciocinar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Cada símbolo esconde um número, sempre o mesmo. Descubra o código!",
+        "startingInstructions": "Cada símbolo esconde um valor, sempre o mesmo. Descubra o código!",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -3809,7 +3811,7 @@
           "Lógica, raciocínio e resolver problemas: pergunte como ela pensou depois de cada rodada."
         ],
         "professionalGuidance": [
-          "R1 objeto: estrela + estrela = 14 → 7; estrela + lua = 11 → 4, repartindo cubos. R2 desenho: o cofre com 3 pistas (■ 3, ▲ 4, ● 2). R3 cartão: ♥ + ♥ = 10, ♥ + ★ = 8 → 3.",
+          "R1 objeto (2 etapas): roleta com 1 = A, 2 = B, 3 = L, 4 = O; o código 2, 4, 3, 1 → BOLA; e LOBO → 3, 4, 2, 4. R2 desenho: o cofre com 3 pistas (■ 3, ▲ 4, ● 2). R3 cartão: ♥ + ♥ = 10, ♥ + ★ = 8 → 3.",
           "Objetivo olímpico: lógica de símbolos, cada um com um valor só.",
           "Observe: começou pela pista certa?"
         ],
@@ -3841,31 +3843,45 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Estrela mais estrela dá 14. Reparta os 14 cubos nos dois saquinhos de estrela.",
+                    "prompt": "Na roleta, 1 é A, 2 é B, 3 é L e 4 é O. Que palavra é 2, 4, 3, 1?",
                     "hints": [
-                      "Os dois saquinhos são estrelas: ponha o mesmo número em cada um. Toque no saquinho para escolher onde vão os cubos."
+                      "Ache o número 2 na roleta. Que letra está com ele?",
+                      "Comece pela letra L. Que número está com ela na roleta?"
                     ],
                     "kind": "faisca_game",
                     "config": {
-                      "mechanic": "codigo",
-                      "stage": "objeto",
-                      "symbols": ["estrela", "lua"],
-                      "clues": [
-                        {
-                          "terms": [0, 0],
-                          "total": 14
-                        },
-                        {
-                          "terms": [0, 1],
-                          "total": 11
-                        }
-                      ],
-                      "cubes": [14, 12]
+                      "mechanic": "aula_exp_ano",
+                      "quadro": {
+                        "tipo": "ordenar",
+                        "itens": [
+                          {
+                            "texto": "A"
+                          },
+                          {
+                            "texto": "B"
+                          },
+                          {
+                            "texto": "L"
+                          },
+                          {
+                            "texto": "O"
+                          }
+                        ],
+                        "roleta": [2, 4, 3, 1]
+                      },
+                      "depois": "O código escreveu BOLA. Agora faça o contrário: que código escreve LOBO?",
+                      "cartas": ["3, 4, 2, 1", "3, 4, 2, 4", "4, 2, 4, 3"]
                     },
                     "solution": {
-                      "mechanic": "codigo",
-                      "values": [7, 4],
-                      "explanation": "A lua vale 4! Sete e quatro dão onze."
+                      "mechanic": "aula_exp_ano",
+                      "certo": [1, 3, 2, 0],
+                      "resposta": 1,
+                      "porques": [
+                        "Esse escreve LOBA. Olhe a última letra.",
+                        "",
+                        "Esse começa com O. LOBO começa com L."
+                      ],
+                      "explanation": "Isso! O código 2, 4, 3, 1 é BOLA. E LOBO é 3, 4, 2, 4: a letra O aparece duas vezes."
                     }
                   }
                 },
@@ -4691,7 +4707,7 @@
           "Lógica, raciocínio e resolver problemas: pergunte como ela pensou depois de cada rodada."
         ],
         "professionalGuidance": [
-          "R1 objeto: do dia 3 ao dia 10 = 7 pulos do sapo (8 = contou a casa de partida). R2 desenho: 9h30 + meia hora = 10h, com o arco do tempo. R3 cartão: quarta + 9 dias → sexta.",
+          "R1 objeto (2 etapas): “Ontem foi terça”: a fita anteontem, ontem, hoje, amanhã e depois de amanhã; e do dia 3 ao dia 10 → 7 dias (8 = contou o dia de hoje). R2 desenho: 9h30 + meia hora = 10h, com o arco do tempo. R3 cartão: quarta + 9 dias → sexta.",
           "Objetivo olímpico: calendário e duração.",
           "Observe: contou o dia de hoje?"
         ],
@@ -4723,35 +4739,73 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Hoje é terça, dia 3. A festa é no dia 10. Quantos dias faltam? Faça o sapo pular.",
-                    "hints": ["Conte só os pulos do sapo, não a casa de onde ele sai."],
+                    "prompt": "Ontem foi terça. Leve cada dia da semana para o lugar dele.",
+                    "hints": [
+                      "Comece pela terça: ela vai em “ontem”. Que dia vem depois dela?",
+                      "Conte os dias que ainda vão passar: do 3 para o 4 é um dia."
+                    ],
                     "kind": "faisca_game",
                     "config": {
-                      "mechanic": "calendario",
-                      "stage": "objeto",
-                      "calendar": {
-                        "days": 30,
-                        "firstWeekday": 0,
-                        "today": 3,
-                        "party": 10
+                      "mechanic": "aula_exp_ano",
+                      "quadro": {
+                        "tipo": "separar",
+                        "itens": [
+                          {
+                            "texto": "quarta"
+                          },
+                          {
+                            "texto": "sexta"
+                          },
+                          {
+                            "texto": "segunda"
+                          },
+                          {
+                            "texto": "quinta"
+                          },
+                          {
+                            "texto": "terça"
+                          }
+                        ],
+                        "destinos": [
+                          {
+                            "texto": "anteontem"
+                          },
+                          {
+                            "texto": "ontem"
+                          },
+                          {
+                            "texto": "hoje"
+                          },
+                          {
+                            "texto": "amanhã"
+                          },
+                          {
+                            "texto": "depois de amanhã"
+                          }
+                        ],
+                        "pistas": ["Ontem foi terça."],
+                        "unico": true
                       },
-                      "question": "Quantos dias até a festa?",
-                      "options": [7, 8, 10]
+                      "depois": "Hoje é quarta, dia 3. A festa é no dia 10. Quantos dias faltam?",
+                      "cartas": ["7", "8", "10"]
                     },
                     "solution": {
-                      "mechanic": "calendario",
-                      "answer": 7,
-                      "whys": [
-                        {
-                          "value": 8,
-                          "text": "Contou a casa de partida. Conte só os pulos."
-                        },
-                        {
-                          "value": 10,
-                          "text": "Dez é o dia da festa. Conte os pulos do 3 até o 10."
-                        }
+                      "mechanic": "aula_exp_ano",
+                      "certo": [2, 4, 0, 3, 1],
+                      "porItem": [
+                        "Ontem foi terça. Que dia vem logo depois da terça?",
+                        "Depois de amanhã é o segundo dia depois de hoje.",
+                        "Anteontem é o dia antes de ontem.",
+                        "Amanhã é o dia que vem logo depois de hoje.",
+                        "A pista diz onde fica a terça."
                       ],
-                      "explanation": "Sete pulos: caiu na terça de novo!"
+                      "resposta": 0,
+                      "porques": [
+                        "",
+                        "Contou o dia de hoje. Conte só os dias que faltam.",
+                        "Dez é o dia da festa. Conte do 3 até o 10."
+                      ],
+                      "explanation": "Isso! Faltam 7 dias. Uma semana tem 7 dias: a festa também cai na quarta."
                     }
                   }
                 },
@@ -5261,7 +5315,7 @@
           "Lógica, raciocínio e resolver problemas: pergunte como ela pensou depois de cada rodada."
         ],
         "professionalGuidance": [
-          "R1: Monte 134 com placas, barras e cubinhos. → Isso! 100 mais 30 mais 4: cento e trinta e quatro. R2: Toque nos números do menor para o maior. → Isso! 102, 120, 201, 210. A casa das centenas decide primeiro. R3: Há 2 centenas e 15 unidades. Que número é? → Isso! 10 unidades viram 1 dezena. Ficam 2 centenas, 1 dezena e 5 unidades: 215.",
+          "R1: Monte 134 com placas, barras e cubinhos. → Isso! 100 mais 30 mais 4: cento e trinta e quatro. R2: Toque nos números do menor para o maior. → Isso! 102, 120, 201, 210. Cento e vinte se escreve 120. R3: Há 2 centenas e 15 unidades. Que número é? → Isso! 10 unidades viram 1 dezena. Ficam 2 centenas, 1 dezena e 5 unidades: 215.",
           "Objetivo olímpico: valor de cada algarismo e ordem dos números (EF02MA01 a 03, EF03MA01 e 02); maior número com cartões e soma dos algarismos na OBMEP Mirim 1.",
           "Observe: Diz quanto o algarismo vale na casa dele ou só o nome do algarismo? Compara pela casa que vale mais ou pelo último algarismo?"
         ],
@@ -5330,7 +5384,9 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Toque nos números do menor para o maior.",
-                    "hints": ["Olhe primeiro a casa das centenas. Se empatar, vá para as dezenas."],
+                    "hints": [
+                      "Cento e vinte tem 1 centena e 2 dezenas. Olhe primeiro as centenas."
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "aula_exp_ano",
@@ -5344,7 +5400,7 @@
                             "texto": "102"
                           },
                           {
-                            "texto": "120"
+                            "texto": "cento e vinte"
                           },
                           {
                             "texto": "201"
@@ -5355,7 +5411,7 @@
                     "solution": {
                       "mechanic": "aula_exp_ano",
                       "certo": [1, 2, 3, 0],
-                      "explanation": "Isso! 102, 120, 201, 210. A casa das centenas decide primeiro."
+                      "explanation": "Isso! 102, 120, 201, 210. Cento e vinte se escreve 120."
                     }
                   }
                 },
@@ -5809,7 +5865,7 @@
         ],
         "skillsPracticed": ["raciocinar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Esta máquina troca dez unidades por uma dezena. Vamos somar com ela?",
+        "startingInstructions": "Dez unidades viram uma dezena, e o valor não muda. Vamos trocar?",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -5819,7 +5875,7 @@
           "Lógica, raciocínio e resolver problemas: pergunte como ela pensou depois de cada rodada."
         ],
         "professionalGuidance": [
-          "R1: 27 mais 15. Troque 10 unidades por 1 dezena. → Isso! 7 mais 5 dá 12: fica 2 e vai 1 dezena. São 42. R2: De 43, tire 18. Abra 1 dezena para tirar as 8 unidades. → Isso! 13 menos 8 dá 5, e 3 dezenas menos 1 dão 2. Ficam 25. R3: A Debinha tinha 36 figurinhas e ganhou 28. Com quantas ela ficou? → Isso! 6 mais 8 dá 14: fica 4 e vai 1 dezena. São 64.",
+          "R1: Troque a nota de 10 reais por moedas e notas menores, sem mudar o valor. → Isso! Mudaram as notas e as moedas. O valor continua 10 reais. R2: 27 mais 15. Troque 10 unidades por 1 dezena. → Isso! 7 mais 5 dá 12: fica 2 e vai 1 dezena. São 42. R3: O Dedé tinha 43 figurinhas e deu 18. Com quantas ele ficou? → Isso! 13 menos 8 dá 5, e 3 dezenas menos 1 dão 2. Ficam 25.",
           "Objetivo olímpico: adição e subtração com troca, conferência e estimativa (EF02MA05 e 06, EF03MA03, 05 e 06); problemas de uma e de duas contas na Mirim 1 e no Canguru P.",
           "Observe: Troca dez unidades por uma dezena ou escreve dois algarismos numa casa só? Quando falta unidade para tirar, abre uma dezena ou inverte os algarismos?"
         ],
@@ -5846,6 +5902,56 @@
               {
                 "key": "rodada-1",
                 "title": "Rodada 1",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Troque a nota de 10 reais por moedas e notas menores, sem mudar o valor.",
+                    "hints": ["Ponha uma nota de 5 reais. Quanto falta para 10?"],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "aula_exp_ano",
+                      "quadro": {
+                        "tipo": "medidas",
+                        "desenho": "dinheiro",
+                        "alvo": 10,
+                        "rotulo": "10 reais",
+                        "pecas": [
+                          {
+                            "valor": 5,
+                            "rotulo": "5 reais"
+                          },
+                          {
+                            "valor": 2,
+                            "rotulo": "2 reais"
+                          },
+                          {
+                            "valor": 1,
+                            "rotulo": "1 real"
+                          }
+                        ]
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "aula_exp_ano",
+                      "explanation": "Isso! Mudaram as notas e as moedas. O valor continua 10 reais."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "operacoes",
+                  "problemFamilyKey": "mo:jogo:maquina-de-trocar",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.explorador.jogo.basic.21:1"
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Rodada 2",
                 "learnerDocument": null,
                 "workspace": {
                   "kind": "interactive",
@@ -5879,47 +5985,6 @@
                   "problemFamilyKey": "mo:jogo:maquina-de-trocar",
                   "purpose": "independent-practice",
                   "domain": "common",
-                  "sourceItemId": "mo.explorador.jogo.basic.21:1"
-                },
-                "criterionKeys": ["rodada-1"],
-                "assets": []
-              },
-              {
-                "key": "rodada-2",
-                "title": "Rodada 2",
-                "learnerDocument": null,
-                "workspace": {
-                  "kind": "interactive",
-                  "interaction": {
-                    "version": 1,
-                    "prompt": "De 43, tire 18. Abra 1 dezena para tirar as 8 unidades.",
-                    "hints": ["Depois de abrir há 13 unidades. Tire 8 delas e 1 dezena."],
-                    "kind": "faisca_game",
-                    "config": {
-                      "mechanic": "aula_exp_ano",
-                      "quadro": {
-                        "tipo": "blocos",
-                        "inicio": [0, 0, 4, 3],
-                        "alvo": 25,
-                        "casas": 2,
-                        "conta": {
-                          "a": 43,
-                          "b": 18,
-                          "op": "-"
-                        }
-                      }
-                    },
-                    "solution": {
-                      "mechanic": "aula_exp_ano",
-                      "explanation": "Isso! 13 menos 8 dá 5, e 3 dezenas menos 1 dão 2. Ficam 25."
-                    }
-                  }
-                },
-                "learning": {
-                  "skillKey": "operacoes",
-                  "problemFamilyKey": "mo:jogo:maquina-de-trocar",
-                  "purpose": "independent-practice",
-                  "domain": "common",
                   "sourceItemId": "mo.explorador.jogo.basic.21:2"
                 },
                 "criterionKeys": ["rodada-2"],
@@ -5933,59 +5998,59 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A Debinha tinha 36 figurinhas e ganhou 28. Com quantas ela ficou?",
-                    "hints": ["Junte as unidades: passou de 10?"],
+                    "prompt": "O Dedé tinha 43 figurinhas e deu 18. Com quantas ele ficou?",
+                    "hints": ["Não dá para tirar 8 de 3. Abra 1 dezena em 10 unidades."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "aula_exp_ano",
                       "quadro": {
                         "tipo": "blocos",
-                        "inicio": [0, 0, 5, 14],
-                        "alvo": 64,
+                        "inicio": [0, 0, 4, 3],
+                        "alvo": 25,
                         "casas": 2,
                         "conta": {
-                          "a": 36,
-                          "b": 28,
-                          "op": "+"
+                          "a": 43,
+                          "b": 18,
+                          "op": "-"
                         }
                       },
                       "card": {
                         "options": [
                           {
                             "kind": "numero",
-                            "value": 8
+                            "value": 15
                           },
                           {
                             "kind": "numero",
-                            "value": 54
+                            "value": 25
                           },
                           {
                             "kind": "numero",
-                            "value": 63
+                            "value": 26
                           },
                           {
                             "kind": "numero",
-                            "value": 64
+                            "value": 35
                           },
                           {
                             "kind": "numero",
-                            "value": 514
+                            "value": 61
                           }
                         ],
-                        "toyPrompt": "Troque 10 unidades por 1 dezena e leia a conta."
+                        "toyPrompt": "Abra 1 dezena. Depois tire 8 unidades e 1 dezena."
                       }
                     },
                     "solution": {
                       "mechanic": "aula_exp_ano",
-                      "explanation": "Isso! 6 mais 8 dá 14: fica 4 e vai 1 dezena. São 64.",
+                      "explanation": "Isso! 13 menos 8 dá 5, e 3 dezenas menos 1 dão 2. Ficam 25.",
                       "card": {
-                        "answer": 3,
+                        "answer": 1,
                         "reasons": [
-                          "Ela ganhou figurinhas. A quantidade aumenta.",
-                          "Esqueceu a dezena da troca.",
-                          "Confira 6 mais 8.",
+                          "Tirou 1 dezena a mais.",
                           "",
-                          "Pôs 14 numa casa só."
+                          "Confira 13 menos 8.",
+                          "Esqueceu que abriu 1 dezena.",
+                          "Ele deu figurinhas. A quantidade diminui."
                         ]
                       }
                     }
@@ -6712,7 +6777,7 @@
           "Lógica, raciocínio e resolver problemas: pergunte como ela pensou depois de cada rodada."
         ],
         "professionalGuidance": [
-          "R1: A pizza tem 2 partes iguais. Pinte a metade. → Isso! Duas metades formam a pizza inteira. R2: Agora são 4 partes iguais. Pinte a quarta parte da pizza. → Isso! 4 quartas partes formam a pizza inteira. Duas formam a metade. R3: Uma barra tem 12 quadrinhos. Caio comeu a terça parte. Quantos quadrinhos ele comeu? → Isso! 12 em 3 partes iguais dá 4 em cada uma.",
+          "R1: A pizza tem 2 partes iguais. Pinte a metade. → Isso! Duas metades formam a pizza inteira. R2: Agora são 4 partes iguais. Pinte a quarta parte da pizza. → Isso! 4 quartas partes formam a pizza inteira. Duas formam a metade. R3: Uma barra tem 12 quadrinhos. Dedé comeu a terça parte. Quantos quadrinhos ele comeu? → Isso! 12 em 3 partes iguais dá 4 em cada uma.",
           "Objetivo olímpico: metade, terça, quarta, quinta e décima parte de um inteiro e de uma coleção (EF03MA09); metade e um terço no Canguru P.",
           "Observe: Acha que a quarta parte é maior que a metade porque 4 é maior que 2? Numa coleção, reparte antes de contar a parte?"
         ],
@@ -6823,7 +6888,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma barra tem 12 quadrinhos. Caio comeu a terça parte. Quantos quadrinhos ele comeu?",
+                    "prompt": "Uma barra tem 12 quadrinhos. Dedé comeu a terça parte. Quantos quadrinhos ele comeu?",
                     "hints": ["Reparta os 12 em 3 partes iguais."],
                     "kind": "faisca_game",
                     "config": {
@@ -7675,7 +7740,7 @@
           "Lógica, raciocínio e resolver problemas: pergunte como ela pensou depois de cada rodada."
         ],
         "professionalGuidance": [
-          "R1: A linha rosa é o espelho. Pinte o outro lado. → Isso! Cada casa fica à mesma distância da linha. R2: O papel foi dobrado e furado uma vez. Marque o furo do outro lado. → Isso! Duas camadas, dois furos. R3: Qual letra fica igual quando olhamos no espelho em pé? → Isso! Os dois lados do A são iguais: ele tem um eixo de simetria no meio.",
+          "R1: A linha rosa é o espelho. Pinte o outro lado. → Isso! Cada casa fica à mesma distância da linha. R2: A Debinha colou três figuras no vidro. O Dedé está do outro lado. Toque nas figuras na ordem que ele vê. → Isso! Do outro lado, a esquerda vira direita. Quem está no meio fica no meio. R3: Qual letra fica igual quando olhamos no espelho em pé? → Isso! Os dois lados do A são iguais: ele tem um eixo de simetria no meio.",
           "Objetivo olímpico: reflexão, translação e papel dobrado (EF03MA16); espelho, dobra e furo na Mirim 1 e no Canguru P.",
           "Observe: Copia o desenho para o lado em vez de virar? Lembra que o furo atravessa todas as camadas do papel?"
         ],
@@ -7745,34 +7810,42 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O papel foi dobrado e furado uma vez. Marque o furo do outro lado.",
+                    "prompt": "A Debinha colou três figuras no vidro. O Dedé está do outro lado. Toque nas figuras na ordem que ele vê.",
                     "hints": [
-                      "O furo atravessou as duas camadas.",
-                      "Conte os furos dos dois lados da dobra."
+                      "Toque em Ver do outro lado. Que figura aparece primeiro?",
+                      "Olhe os dois lados do vidro. Uma das figuras não saiu do lugar."
                     ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "aula_exp_ano",
                       "quadro": {
-                        "tipo": "malha",
-                        "modo": "dobra",
-                        "colunas": 6,
-                        "linhas": 4,
-                        "modelo": [7],
-                        "eixo": "v"
+                        "tipo": "ordenar",
+                        "itens": [
+                          {
+                            "figura": "lua"
+                          },
+                          {
+                            "figura": "peixe"
+                          },
+                          {
+                            "figura": "flor"
+                          }
+                        ],
+                        "vidro": true
                       },
-                      "depois": "Um furo no papel dobrado ao meio vira quantos furos?",
-                      "cartas": ["1", "2", "4"]
+                      "depois": "Qual figura está no mesmo lugar dos dois lados do vidro?",
+                      "cartas": ["a lua", "o peixe", "a flor"]
                     },
                     "solution": {
                       "mechanic": "aula_exp_ano",
+                      "certo": [2, 1, 0],
                       "resposta": 1,
                       "porques": [
-                        "E a outra camada do papel?",
+                        "De um lado ela é a primeira. Do outro, é a última.",
                         "",
-                        "Para 4 furos, o papel seria dobrado duas vezes."
+                        "De um lado ela é a última. Do outro, é a primeira."
                       ],
-                      "explanation": "Isso! Duas camadas, dois furos."
+                      "explanation": "Isso! Do outro lado, a esquerda vira direita. Quem está no meio fica no meio."
                     }
                   }
                 },
@@ -8243,7 +8316,7 @@
           "Lógica, raciocínio e resolver problemas: pergunte como ela pensou depois de cada rodada."
         ],
         "professionalGuidance": [
-          "R1: Encha a jarra até a marca de 1 litro e meio. → Isso! 1 litro mais 500 mililitros. R2: Ponha pesos até igualar 1 quilo. → Isso! 1 quilo são 1000 gramas. R3: Qual unidade é boa para medir a água de um copo? → Isso! Quanto cabe se mede em litros. Para pouca água, em mililitros.",
+          "R1: Encha a jarra até a marca de 1 litro e meio. → Isso! Muita água se mede em litros. Pouca água, em mililitros. R2: Ponha pesos até igualar 1 quilo. → Isso! 1 quilo são 1000 gramas. R3: O que serve para medir o tempo do banho? → Isso! O relógio conta os minutos: ele mede o tempo.",
           "Objetivo olímpico: comprimento, capacidade e massa com as unidades usuais (EF02MA16 e 17, EF03MA17 a 21); km, m, cm, kg e g no Canguru P.",
           "Observe: Escolhe a unidade que combina com o que está medindo? Põe tudo na mesma unidade antes de comparar?"
         ],
@@ -8276,7 +8349,10 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Encha a jarra até a marca de 1 litro e meio.",
-                    "hints": ["Meio litro são 500 mL."],
+                    "hints": [
+                      "Meio litro são 500 mL.",
+                      "Para pouca água, a medida é menor que o litro."
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "aula_exp_ano",
@@ -8295,11 +8371,19 @@
                             "rotulo": "500 mL"
                           }
                         ]
-                      }
+                      },
+                      "depois": "Encheu a jarra! E a água de um copo pequeno? Qual medida é boa para ela?",
+                      "cartas": ["quilômetros", "quilos", "mililitros"]
                     },
                     "solution": {
                       "mechanic": "aula_exp_ano",
-                      "explanation": "Isso! 1 litro mais 500 mililitros."
+                      "resposta": 2,
+                      "porques": [
+                        "O quilômetro mede distâncias.",
+                        "O quilo mede o peso das coisas.",
+                        ""
+                      ],
+                      "explanation": "Isso! Muita água se mede em litros. Pouca água, em mililitros."
                     }
                   }
                 },
@@ -8374,63 +8458,86 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual unidade é boa para medir a água de um copo?",
-                    "hints": ["Água de copo: a pergunta é quanto cabe."],
+                    "prompt": "O que serve para medir o tempo do banho?",
+                    "hints": ["O tempo passa em minutos. O que mostra os minutos?"],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "aula_exp_ano",
                       "quadro": {
-                        "tipo": "medidas",
-                        "desenho": "jarra",
-                        "alvo": 200,
-                        "rotulo": "1 copo",
-                        "pecas": [
+                        "tipo": "separar",
+                        "itens": [
                           {
-                            "valor": 100,
-                            "rotulo": "100 mL"
+                            "texto": "régua"
                           },
                           {
-                            "valor": 50,
-                            "rotulo": "50 mL"
+                            "texto": "balança"
+                          },
+                          {
+                            "texto": "relógio"
+                          },
+                          {
+                            "texto": "jarra com marcas"
                           }
-                        ]
+                        ],
+                        "destinos": [
+                          {
+                            "texto": "tamanho"
+                          },
+                          {
+                            "texto": "peso"
+                          },
+                          {
+                            "texto": "tempo"
+                          },
+                          {
+                            "texto": "quanto cabe"
+                          }
+                        ],
+                        "unico": true
                       },
                       "card": {
                         "options": [
                           {
                             "kind": "texto",
-                            "label": "quilômetro"
+                            "label": "régua"
                           },
                           {
                             "kind": "texto",
-                            "label": "quilo"
+                            "label": "balança"
                           },
                           {
                             "kind": "texto",
-                            "label": "centímetro"
+                            "label": "jarra com marcas"
                           },
                           {
                             "kind": "texto",
-                            "label": "hora"
+                            "label": "termômetro"
                           },
                           {
                             "kind": "texto",
-                            "label": "mililitro"
+                            "label": "relógio"
                           }
                         ],
-                        "toyPrompt": "Encha o copo e leia o que está escrito nas medidas."
+                        "toyPrompt": "Leve cada instrumento ao que ele mede."
                       }
                     },
                     "solution": {
                       "mechanic": "aula_exp_ano",
-                      "explanation": "Isso! Quanto cabe se mede em litros. Para pouca água, em mililitros.",
+                      "certo": [0, 1, 2, 3],
+                      "porItem": [
+                        "A régua tem centímetros.",
+                        "A balança mostra quilos e gramas.",
+                        "O relógio mostra horas e minutos.",
+                        "A jarra tem litros e mililitros."
+                      ],
+                      "explanation": "Isso! O relógio conta os minutos: ele mede o tempo.",
                       "card": {
                         "answer": 4,
                         "reasons": [
-                          "O quilômetro mede distâncias.",
-                          "O quilo mede o peso das coisas.",
-                          "O centímetro mede o tamanho.",
-                          "A hora mede o tempo.",
+                          "A régua mede o tamanho.",
+                          "A balança mede o peso.",
+                          "A jarra mede quanto cabe.",
+                          "O termômetro mede se está quente ou frio.",
                           ""
                         ]
                       }
@@ -8833,7 +8940,7 @@
           "Lógica, raciocínio e resolver problemas: pergunte como ela pensou depois de cada rodada."
         ],
         "professionalGuidance": [
-          "R1: A turma respondeu: gato ou cachorro? Monte o gráfico. → Isso! 4 para o gato e 5 para o cachorro. R2: Qual é a sua fruta preferida? Conte as respostas e monte o gráfico. → Isso! A banana apareceu 5 vezes: é a maior frequência. R3: No gráfico, 4 votos são de bola, 6 de livro e 3 de desenho. Cada criança votou uma vez. Quantas votaram? → Isso! 4 mais 6 mais 3 são 13 crianças.",
+          "R1: Em que mês cada criança faz aniversário? Conte as respostas e monte o gráfico. → Isso! Depois de maio vem junho. O ano tem 12 meses. R2: Qual é a sua fruta preferida? Conte as respostas e monte o gráfico. → Isso! A banana apareceu 5 vezes: é a maior frequência. R3: No gráfico, 4 votos são de bola, 6 de livro e 3 de desenho. Cada criança votou uma vez. Quantas votaram? → Isso! 4 mais 6 mais 3 são 13 crianças.",
           "Objetivo olímpico: coletar, organizar e ler dados em tabelas e gráficos (EF02MA22 e 23, EF03MA26 a 28); gráfico e “a mais” na Mirim 1.",
           "Observe: Conta cada resposta uma vez só? Separa “quantos” de “quantos a mais”?"
         ],
@@ -8865,8 +8972,11 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A turma respondeu: gato ou cachorro? Monte o gráfico.",
-                    "hints": ["Toque numa resposta para marcar que já contou."],
+                    "prompt": "Em que mês cada criança faz aniversário? Conte as respostas e monte o gráfico.",
+                    "hints": [
+                      "Toque numa resposta para marcar que já contou.",
+                      "Diga os meses em ordem: março, abril, maio…"
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "aula_exp_ano",
@@ -8874,18 +8984,29 @@
                         "tipo": "pesquisa",
                         "categorias": [
                           {
-                            "figura": "gato"
+                            "texto": "março"
                           },
                           {
-                            "figura": "cachorro"
+                            "texto": "abril"
+                          },
+                          {
+                            "texto": "maio"
                           }
                         ],
-                        "respostas": [0, 1, 1, 0, 1, 0, 1, 0, 1]
-                      }
+                        "respostas": [0, 1, 2, 0, 2, 0, 2, 0, 1]
+                      },
+                      "depois": "Que mês vem logo depois de maio?",
+                      "cartas": ["junho", "julho", "abril"]
                     },
                     "solution": {
                       "mechanic": "aula_exp_ano",
-                      "explanation": "Isso! 4 para o gato e 5 para o cachorro."
+                      "resposta": 0,
+                      "porques": [
+                        "",
+                        "Julho vem depois de junho. Falta um mês no meio.",
+                        "Abril vem antes de maio."
+                      ],
+                      "explanation": "Isso! Depois de maio vem junho. O ano tem 12 meses."
                     }
                   }
                 },

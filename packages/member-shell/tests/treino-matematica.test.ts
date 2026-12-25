@@ -22,7 +22,10 @@ test('o jogo escrito na questão dá o botão, o nível e a posição do endere�
   expect(jogoDoTreino('construtor', { level: 'basico', game: 8 })?.titulo).toStartWith('jogo 08 · ')
   // Sem destino, faixa sem estes mapas ou jogo que não existe: nada (vale o jogo da aula).
   expect(jogoDoTreino('realizador', undefined)).toBeNull()
-  expect(jogoDoTreino('explorador', { level: 'basico', game: 1 })).toBeNull()
+  expect(jogoDoTreino('faisca', { level: 'basico', game: 1 })).toBeNull()
+  expect(jogoDoTreino('explorador', { level: 'avancado', game: 21 })?.titulo).toStartWith(
+    'jogo 21 do Avançado · ',
+  )
   expect(jogoDoTreino('realizador', { level: 'basico', game: 26 })).toBeNull()
 })
 

@@ -434,7 +434,7 @@ const perimetro = defineExplorador(
       const area = config.area
       if (!area) return [['area'], 'Faltam os quadradinhos.']
       const n = perimetroRetangulos(area).length
-      if (n < 2 || n > 3) return [['area'], 'O álbum tem lugar para 2 ou 3 retângulos.']
+      if (n < 2 || n > 4) return [['area'], 'O álbum tem lugar para 2, 3 ou 4 retângulos.']
       if (config.stage === 'objeto') {
         if (!config.aviso) return [['aviso'], 'O objeto tem a frase da Debinha.']
         return null

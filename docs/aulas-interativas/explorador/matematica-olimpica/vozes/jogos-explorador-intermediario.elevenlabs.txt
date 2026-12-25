@@ -34,11 +34,11 @@
 
 [cheerful, celebrating voice] Seis blocos dão 18 vagões e 6 estrelas. O 19 é mais uma: 7!
 
-[warm, playful voice] Em cada jogada, o sapo pula 10 e escorrega 2. O Dedé diz: depois de 4 jogadas, ele está no 40. Está certo?
+[warm, playful voice] Em cada jogada, o sapo pula 10 e escorrega 2. O Dedé diz: depois de 4 jogadas, ele está no 32. Está certo?
 
 [gentle, encouraging voice] Uma jogada é ir 10 e voltar 2.
 
-[cheerful, celebrating voice] Cada jogada anda 8. Quatro jogadas: 32. O Dedé esqueceu os escorregões!
+[cheerful, celebrating voice] Cada jogada anda 8. Quatro jogadas: 32. O Dedé acertou!
 
 [warm, playful voice] Estrela, bola, quadrado se repetem. Em qual vagão há um quadrado?
 
@@ -94,11 +94,13 @@
 
 [cheerful, celebrating voice] Três de um lado, quatro do outro: sobram 8 no meio.
 
-[warm, playful voice] A Lia tem 35 figurinhas. O Téo tem 12 a mais que ela. Primeiro monte a barra do Téo.
+[warm, playful voice] A Debinha tem 35 figurinhas. O Dedé tem 12 a mais que ela. Primeiro monte a barra do Dedé.
 
-[gentle, encouraging voice] Primeiro descubra quanto o Téo tem.
+[gentle, encouraging voice] Primeiro descubra quanto o Dedé tem.
 
-[cheerful, celebrating voice] Primeiro o Téo: 47. Depois juntos: 82.
+[gentle, encouraging voice] Junte primeiro as dezenas das duas barras. Depois, as unidades.
+
+[cheerful, celebrating voice] Primeiro o Dedé: 47. Depois juntos: 82.
 
 [warm, playful voice] Três caixas iguais e mais 5 balas somam 26 balas. Quantas balas há em cada caixa?
 
@@ -118,17 +120,19 @@
 
 [cheerful, celebrating voice] Isso! 26 menos 5 dá 21. Repartindo em 3 caixas: 7 em cada.
 
-[warm, playful voice] Ponha as duas fitas no metro. As duas juntas chegam a 1 metro? Quanto falta?
+[warm, playful voice] Pague 7 reais e 50 centavos com estas notas e moedas.
 
-[gentle, encouraging voice] Ponha a azul no zero e a rosa logo depois dela.
+[gentle, encouraging voice] Comece pela nota de 5 reais. Quanto ainda falta?
 
-[cheerful, celebrating voice] Juntas medem 83. Do 83 até o 100 faltam 17 centímetros.
+[gentle, encouraging voice] Junte 50 centavos e mais 50 centavos. Quanto dá?
 
-[warm, playful voice] O lanche custa 37 reais. A Debinha pagou com 50. O Dedé, no caixa, deu 23 de troco. Está certo?
+[cheerful, celebrating voice] Isso! 100 centavos formam 1 real: são 2 moedas de 50 centavos.
+
+[warm, playful voice] O lanche custa 37 reais. A Debinha pagou com 50. O Dedé, no caixa, deu 13 de troco. Está certo?
 
 [gentle, encouraging voice] Complete primeiro até o 40.
 
-[cheerful, celebrating voice] Três até o 40, dez até o 50: o troco é 13 reais, não 23.
+[cheerful, celebrating voice] Três até o 40, dez até o 50: o troco é 13 reais. O Dedé acertou!
 
 [warm, playful voice] Uma fita mede 3 metros. Outra mede 335 centímetros. Quantos centímetros uma tem a mais?
 
@@ -140,7 +144,7 @@
 
 [gentle, encouraging voice] Fez 335 menos 3. Mas 3 metros são 300 centímetros!
 
-[gentle, encouraging voice] De 300 até 335 são 35.
+[gentle, encouraging voice] De 335 até 400 são 65. Mas 3 metros são 300 centímetros.
 
 [gentle, encouraging voice] Somou. A pergunta é quanto uma tem a mais.
 
@@ -210,6 +214,8 @@
 
 [warm, playful voice] Ponha cada ficha na tabela: a camiseta diz a turma, a fruta diz a coluna.
 
+[gentle, encouraging voice] Olhe a camiseta para achar a turma. Depois procure a coluna da fruta.
+
 [gentle, encouraging voice] Some cada coluna antes de comparar.
 
 [cheerful, celebrating voice] Banana 6, maçã 4: a banana ganhou por 2.
@@ -247,6 +253,8 @@
 [warm, playful voice] Os sacos são iguais. Tire o mesmo dos dois lados até sobrar um saco sozinho.
 
 [gentle, encouraging voice] Primeiro tire um saco de cada lado.
+
+[gentle, encouraging voice] O saco sozinho pesa o mesmo que os cubos do outro prato. Conte os cubos.
 
 [cheerful, celebrating voice] Tirei um saco e cinco cubos de cada lado: um saco vale 7.
 
@@ -304,11 +312,11 @@
 
 [cheerful, celebrating voice] Um furo na dobra dupla vira um só, no meio. O outro vira quatro!
 
-[warm, playful voice] De um retângulo de 8 por 5, cortei um pedaço de 3 por 2. A Debinha diz que sobraram 40. Está certo?
+[warm, playful voice] De um retângulo de 8 por 5, cortei um pedaço de 3 por 2. A Debinha diz que sobraram 34. Está certo?
 
 [gentle, encouraging voice] Conte as fileiras de 8.
 
-[cheerful, celebrating voice] Cinco fileiras de 8 são 40. Menos o pedaço de 6: 34.
+[cheerful, celebrating voice] Cinco fileiras de 8 são 40. Menos o pedaço de 6: 34. A Debinha acertou!
 
 [warm, playful voice] Dobro a folha ao meio duas vezes e corto um triângulo assim. Quando abro, como fica?
 
@@ -368,6 +376,8 @@
 
 [gentle, encouraging voice] Espalhe igual: 3 em cada.
 
+[gentle, encouraging voice] Cada caixa já tem 3. Onde a próxima bola pode cair?
+
 [cheerful, celebrating voice] Com 9 dá para espalhar 3 em cada. A 10ª sempre faz uma caixa com 4.
 
 [warm, playful voice] Com 5 caixas, quantas bolas garantem que alguma caixa fique com pelo menos 4?
@@ -384,7 +394,7 @@
 
 [gentle, encouraging voice] Quatro bolas podem ir para caixas diferentes.
 
-[gentle, encouraging voice] Passou: com 16 já é certo.
+[gentle, encouraging voice] Com 21 funciona, mas dá com menos.
 
 [cheerful, celebrating voice] Isso! Com 15, cada caixa pode ficar com 3. A 16ª faz uma caixa com 4.
 
@@ -502,7 +512,7 @@
 
 [gentle, encouraging voice] Das 8h35 às 9h são 25 minutos, não 15.
 
-[gentle, encouraging voice] Conte de novo: 25 até as 9h, 60 até as 10h, mais 10.
+[gentle, encouraging voice] Passou. Das 8h35 às 10h35 já são 120 minutos, e ela termina antes.
 
 [gentle, encouraging voice] Olhou só os minutos.
 
@@ -517,6 +527,8 @@
 [warm, playful voice] Com 12 quadradinhos, faça todos os retângulos. Mude a largura e guarde cada um no álbum.
 
 [gentle, encouraging voice] Tente larguras 1, 2, 3…
+
+[gentle, encouraging voice] Compare quantos palitos cada retângulo do álbum tem em volta.
 
 [cheerful, celebrating voice] Contornos 26, 16 e 14. O 3 por 4 é o menor, e não falta nenhum!
 
@@ -568,11 +580,11 @@
 
 [cheerful, celebrating voice] Isso! 12 dezenas são 1 centena e 2 dezenas. Fica 824.
 
-[warm, playful voice] Leve o pino até o 730.
+[warm, playful voice] Sem fazer a conta exata: 287 mais 104 fica mais perto de 300, de 400 ou de 500? Leve o pino até lá.
 
-[gentle, encouraging voice] Primeiro os saltos de 100, depois os de 10.
+[gentle, encouraging voice] 287 é quase 300. E 104 é quase quanto?
 
-[cheerful, celebrating voice] Isso! 7 saltos de 100 e 3 de 10.
+[cheerful, celebrating voice] Isso! 287 é quase 300 e 104 é quase 100. Juntos ficam perto de 400.
 
 [warm, playful voice] Monte três contas de menos diferentes que dão 50.
 
@@ -608,6 +620,8 @@
 
 [gentle, encouraging voice] A centena vira 10 dezenas. Abra uma delas em 10 unidades.
 
+[gentle, encouraging voice] Junte o que saiu com o que sobrou. Tem que voltar ao 203.
+
 [cheerful, celebrating voice] Isso! 203 menos 85 são 118. E 118 mais 85 volta para 203.
 
 [warm, playful voice] A biblioteca tinha 245 livros. Chegaram 138 e depois 27 foram emprestados. Quantos ficaram?
@@ -637,6 +651,8 @@
 [warm, playful voice] Monte 4 vezes 3.
 
 [gentle, encouraging voice] Quatro fileiras com 3 em cada uma.
+
+[gentle, encouraging voice] 8 fileiras são duas vezes 4 fileiras.
 
 [cheerful, celebrating voice] Isso! O dobro de fileiras dá o dobro do total: 24.
 
@@ -668,9 +684,11 @@
 
 [gentle, encouraging voice] O total vem primeiro. Depois, em quantas partes repartir.
 
+[gentle, encouraging voice] Junte as 5 partes iguais. Tem que voltar ao 30.
+
 [cheerful, celebrating voice] Isso! 5 vezes 6 são 30. Então 30 dividido por 5 é 6.
 
-[warm, playful voice] Téo tinha 18 livros e deu a terça parte. Com quantos ele ficou?
+[warm, playful voice] O Dedé tinha 18 livros e deu a terça parte. Com quantos ele ficou?
 
 [warm, clear voice, reading options slowly] A, seis. B, nove. C, doze. D, 15. E, 21.
 
@@ -696,11 +714,13 @@
 
 [warm, playful voice] Agora a mesma barra tem 10 partes iguais. Pinte a décima parte.
 
+[gentle, encouraging voice] Décima parte: uma das dez partes iguais.
+
 [gentle, encouraging voice] Mais partes na mesma barra: cada uma fica maior ou menor?
 
 [cheerful, celebrating voice] Isso! A quinta parte é maior. Cortar em mais partes deixa cada uma menor.
 
-[warm, playful voice] Um livro tem 20 páginas. Ana leu a quarta parte. Quantas páginas faltam?
+[warm, playful voice] Um livro tem 20 páginas. Debinha leu a quarta parte. Quantas páginas faltam?
 
 [warm, clear voice, reading options slowly] A, quatro. B, cinco. C, dez. D, 15. E, 16.
 
@@ -727,6 +747,8 @@
 [warm, playful voice] Só faces planas ou com parte redonda? Separe os sólidos.
 
 [gentle, encouraging voice] Passe o dedo em volta. Ele faz curva?
+
+[gentle, encouraging voice] Conte a base e depois os triângulos em volta dela.
 
 [cheerful, celebrating voice] Isso! A pirâmide de base quadrada tem 4 triângulos e 1 quadrado: 5 faces.
 
@@ -758,6 +780,8 @@
 
 [gentle, encouraging voice] Leve uma casa por vez, sempre com o mesmo caminho.
 
+[gentle, encouraging voice] Compare as duas: o tamanho e a forma mudaram?
+
 [cheerful, celebrating voice] Isso! Deslizar não muda lados nem cantos: as figuras são congruentes.
 
 [warm, playful voice] Quantos lados têm, juntos, 2 triângulos e 1 trapézio?
@@ -787,6 +811,8 @@
 [warm, playful voice] Dobrei o papel ao meio e fiz 3 furos. Marque os furos do outro lado.
 
 [gentle, encouraging voice] Conte as casas de cada furo até a dobra.
+
+[gentle, encouraging voice] Conte os furos dos dois lados da dobra.
 
 [cheerful, celebrating voice] Isso! Cada furo aparece duas vezes: 3 viram 6.
 
@@ -818,35 +844,41 @@
 
 [gentle, encouraging voice] O ponteiro pequeno está quase no 5. O grande está no 10.
 
+[gentle, encouraging voice] Depois do meio-dia, tire 12 das horas.
+
 [cheerful, celebrating voice] Isso! 16 horas são 4 da tarde: depois do meio-dia, some 12.
 
-[warm, playful voice] O trem sai às 9:40 e a viagem dura 35 minutos. A que horas ele chega?
+[warm, playful voice] O trem da noite sai às 21 horas e chega às 7 horas da manhã. Quantas horas dura a viagem?
 
-[warm, clear voice, reading options slowly] A, 9:75. B, 9:35. C, 10:05. D, 10:15. E, 10:35.
+[warm, clear voice, reading options slowly] A, sete. B, dez. C, onze. D, 14. E, 28.
 
-[warm, playful voice] Ande 35 minutos, de 5 em 5.
+[warm, playful voice] O relógio marca 21 horas, 9 da noite. Ande de 1 em 1 hora até as 7 e conte.
 
-[gentle, encouraging voice] De 9:40 até as 10 faltam 20 minutos. Quanto resta dos 35?
+[gentle, encouraging voice] Conte primeiro das 21 horas até a meia-noite. Depois, da meia-noite até as 7.
 
-[gentle, encouraging voice] Depois de 60 minutos, a hora vira.
+[gentle, encouraging voice] Sete horas é só depois da meia-noite.
 
-[gentle, encouraging voice] O trem chega depois de sair.
+[gentle, encouraging voice] Contou também a hora da saída. Conte só as horas que passam.
 
-[gentle, encouraging voice] Andou só 25 minutos.
+[gentle, encouraging voice] Fez 21 menos 7. O trem anda para a frente e passa da meia-noite.
 
-[gentle, encouraging voice] Contou os 35 a partir das 10.
+[gentle, encouraging voice] Somou 21 e 7. Conte as horas que passam.
 
-[cheerful, celebrating voice] Isso! 20 minutos até as 10:00 e mais 15: 10:15.
+[cheerful, celebrating voice] Isso! Das 21 até a meia-noite são 3 horas. Da meia-noite até as 7, mais 7. São 10 horas.
 
 [warm, playful voice] Iguale a balança: 2 quilos e 500 gramas.
 
 [gentle, encouraging voice] Meio quilo são 500 gramas.
 
-[cheerful, celebrating voice] Isso! 1 grama tem 1000 miligramas. O sal de um biscoito é tão pouco que vem em miligramas.
+[gentle, encouraging voice] Um quilo tem 1000 gramas. E dois quilos?
+
+[cheerful, celebrating voice] Isso! 2 quilos são 2000 gramas. Com mais 500, são 2500 gramas.
 
 [warm, playful voice] Junte fitas até ficar do tamanho de 5 centímetros.
 
-[gentle, encouraging voice] Cada centímetro tem 10 milímetros.
+[gentle, encouraging voice] Junte uma fita de cada vez, até chegar ao fim da medida.
+
+[gentle, encouraging voice] Cada centímetro tem 10 milímetros. Conte de 10 em 10.
 
 [cheerful, celebrating voice] Isso! 5 centímetros são 50 milímetros.
 
@@ -878,7 +910,9 @@
 
 [gentle, encouraging voice] Menos chance não é nenhuma.
 
-[cheerful, celebrating voice] Isso! Improvável quase nunca acontece. Impossível não pode acontecer.
+[gentle, encouraging voice] Conte as bolas de cada cor.
+
+[cheerful, celebrating voice] Isso! Há mais bolas azuis. Com 99 azuis e 1 verde, sair a verde seria improvável: quase nunca acontece.
 
 [warm, playful voice] Jogo um dado de 6 faces. O que é mais provável?
 
@@ -902,11 +936,15 @@
 
 [gentle, encouraging voice] Siga a linha do peixe e a coluna do 3º ano até elas se encontrarem.
 
+[gentle, encouraging voice] Ache os dois números na coluna do 3º ano. Quanto falta de um para o outro?
+
 [cheerful, celebrating voice] Isso! No 3º ano, 7 menos 4: são 3 a mais para o cachorro.
 
 [warm, playful voice] A turma votou na fruta do lanche. Monte o gráfico.
 
-[gentle, encouraging voice] Não escolheu banana: escolheu outra fruta.
+[gentle, encouraging voice] Conte uma fruta de cada vez.
+
+[gentle, encouraging voice] Não escolheu banana: escolheu outra fruta. Some as outras.
 
 [cheerful, celebrating voice] Isso! 6 mais 5: 11 crianças não escolheram banana.
 
@@ -928,32 +966,34 @@
 
 [cheerful, celebrating voice] Isso! De 4 até 8 faltam 4.
 
-[warm, playful voice] Cada criança rega a horta num dia. Descubra o dia de cada uma.
+[warm, playful voice] Quem chegou primeiro à festa? Toque nos nomes, na ordem em que chegaram.
 
-[gentle, encouraging voice] Comece por quem foi antes de todos.
+[gentle, encouraging voice] Ninguém chegou antes de uma delas. Leia as pistas e procure quem é.
 
-[cheerful, celebrating voice] Isso! Ana na segunda, Duda na terça, Beto na quarta e Caio na quinta.
+[cheerful, celebrating voice] Isso! Helena chegou primeiro. Depois vieram Dedé, Debinha e Zappy.
 
 [warm, playful voice] Trace o caminho da entrada até a saída. Passe pelo bebedouro e pela mesa.
 
 [gentle, encouraging voice] Toque num quadradinho vizinho de cada vez e desvie das árvores.
 
+[gentle, encouraging voice] Comece no bebedouro e ande até a mesa. Para que lados você foi?
+
 [cheerful, celebrating voice] Isso! Os pontos de referência ajudam a explicar o caminho para outra pessoa.
 
-[warm, playful voice] Ana: “Foi o Beto.” Beto: “Não fui eu.” Caio: “Não fui eu.” Só um disse a verdade. Quem comeu o bolo?
+[warm, playful voice] Debinha: “Foi Dedé.” Dedé: “Não fui eu.” Zappy: “Não fui eu.” Só um disse a verdade. Quem comeu o bolo?
 
-[warm, clear voice, reading options slowly] A, Ana. B, Beto. C, Caio. D, os três juntos. E, não dá para saber.
+[warm, clear voice, reading options slowly] A, Debinha. B, Dedé. C, Zappy. D, os três juntos. E, não dá para saber.
 
-[warm, playful voice] Suponha que foi o Caio e separe as três frases. Quantas são verdade?
+[warm, playful voice] Suponha que foi Zappy e separe as três frases. Quantas são verdade?
 
 [gentle, encouraging voice] Suponha que foi cada um e conte as frases verdadeiras.
 
-[gentle, encouraging voice] Então Beto e Caio diriam a verdade: seriam dois.
+[gentle, encouraging voice] Então Dedé e Zappy diriam a verdade: seriam dois.
 
-[gentle, encouraging voice] Então Ana e Caio diriam a verdade: seriam dois.
+[gentle, encouraging voice] Então Debinha e Zappy diriam a verdade: seriam dois.
 
 [gentle, encouraging voice] As frases falam de uma pessoa só.
 
 [gentle, encouraging voice] Teste um por um. Só um caso deixa uma verdade.
 
-[cheerful, celebrating voice] Isso! Se foi o Caio, só a frase do Beto é verdade.
+[cheerful, celebrating voice] Isso! Se foi Zappy, só a frase de Dedé é verdade.

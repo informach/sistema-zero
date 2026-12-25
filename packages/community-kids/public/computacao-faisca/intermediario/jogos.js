@@ -81,30 +81,6 @@ function seaArt(phone) {
   return svg('0 0 1200 600', s, 'art')
 }
 const frame = (body, cl = '') => svg('0 0 100 100', body, cl)
-// A Debinha (n = 1) tem dois coques, como nas outras telas. Com n = 2, a pessoa adulta.
-function friend(x, y, s, n = 0) {
-  const hair = n ? '#512f31' : '#363057',
-    skin = n ? '#9b5836' : '#ffba7f'
-  return g(
-    x,
-    y,
-    s,
-    (n === 1 ? ball(-45, -70, 22, hair) + ball(46, -70, 22, hair) : '') +
-      ball(-38, -36, 23, hair) +
-      ball(39, -36, 23, hair) +
-      ball(0, -18, 59, hair) +
-      path('M-56 77Q-55 25 0 24Q55 25 56 77Z', n ? '#ffc132' : '#8466ec') +
-      ball(0, -8, 50, skin) +
-      el(-23, -48, 32, 19, hair) +
-      el(19, -51, 34, 24, hair) +
-      (n === 1 ? ball(-34, -58, 6, '#f57868') + ball(35, -58, 6, '#f57868') : '') +
-      ball(-19, -10, 5, ink) +
-      ball(19, -10, 5, ink) +
-      line('M-9 7Q0 16 9 7', ink, 4) +
-      el(-30, 2, 8, 4, '#f57868') +
-      el(30, 2, 8, 4, '#f57868'),
-  )
-}
 const violet = '#7542db',
   sky = '#97ddff',
   orange = '#ff8845'
@@ -324,7 +300,7 @@ function house(ok, lamp) {
     rect(170, 130, 144, 170, 12, '#f8924c') +
     rect(178, 139, 128, 161, 7, ok ? '#4a3681' : '#ac562a') +
     (ok
-      ? friend(241, 227, 0.9, 1) + rect(178, 294, 129, 11, 1, '#ffe6a3')
+      ? inteira(278, 298, 146, 1)
       : rect(187, 148, 110, 152, 5, '#ca6f36') +
         rect(197, 158, 90, 61, 6, '#9fdffa') +
         ball(275, 245, 9, yellow)) +
@@ -343,9 +319,9 @@ function room(support, height, walk) {
       rect(216, 292, 49, 24, 11, red) +
       rect(335, 292, 49, 24, 11, red) +
       friend(299, 149, 1.25, 1) +
-      line('M255 203L190 152L169 94M343 203L408 152L429 94', '#9b5836', 22) +
-      ball(169, 93, 15, '#9b5836') +
-      ball(429, 93, 15, '#9b5836') +
+      line('M255 203L190 152L169 94M343 203L408 152L429 94', '#edb38b', 22) +
+      ball(169, 93, 15, '#edb38b') +
+      ball(429, 93, 15, '#edb38b') +
       g(136, 216, 0.75, symbol('ball')) +
       g(448, 175, 0.88, symbol('kite'))
     )
@@ -367,7 +343,7 @@ function room(support, height, walk) {
     line('M209 188H289V253', '#2660c1', 35) +
     rect(272, 247, 59, 25, 11, red) +
     friend(210, 113, 1.04, 1) +
-    line('M240 156L283 176L342 172', '#9b5836', 19) +
+    line('M240 156L283 176L342 172', '#edb38b', 19) +
     rect(354, 187, 17, 128, 5, '#ab6551') +
     rect(519, 187, 17, 128, 5, '#ab6551') +
     rect(334, 175, 222, 20, 6, orange) +
@@ -442,8 +418,8 @@ function farArt() {
     beacon(482, 162, 0.64) +
     bush(528, 269, 1.8) +
     friend(159, 235, 1.12, 1) +
-    line('M188 262L253 231L213 172', '#9b5836', 17) +
-    line('M179 177L218 177', '#9b5836', 16)
+    line('M188 262L253 231L213 172', '#edb38b', 17) +
+    line('M179 177L218 177', '#edb38b', 16)
   )
 }
 function ringing() {

@@ -1,6 +1,7 @@
 'use client'
 import { type EtapaDoPlano, NOMES_DO_PLANO } from '@sistemazero/core/activity-games'
 import { ArrowRight } from 'lucide-react'
+import { ROSTO_DA_FAMILIA } from '../rostos-da-familia'
 import { FaiscaFinArt } from './faisca-fin-art'
 
 type Peca = EtapaDoPlano['scene'][number]
@@ -152,54 +153,9 @@ const extras = {
       />
     </g>
   ),
-  lia: (
-    <g>
-      <path d="M20 112Q20 82 60 80T100 112Z" fill="#f9669f" />
-      <path d="M50 72h20v12q-10 8-20 0Z" fill="#b06f45" />
-      <circle cx="24" cy="34" r="19" fill="#5a3527" />
-      <circle cx="96" cy="34" r="19" fill="#5a3527" />
-      <circle cx="60" cy="46" r="37" fill="#5a3527" />
-      <circle cx="60" cy="52" r="29" fill="#c98254" />
-      <path d="M29 50Q28 18 60 16T91 50Q78 44 70 30 54 46 29 50Z" fill="#5a3527" />
-      <circle cx="49" cy="55" r="4.5" fill="#0f1a33" />
-      <circle cx="71" cy="55" r="4.5" fill="#0f1a33" />
-      <ellipse cx="41" cy="64" rx="5" ry="3" fill="#ef6a6a" opacity=".5" />
-      <ellipse cx="79" cy="64" rx="5" ry="3" fill="#ef6a6a" opacity=".5" />
-      <path d="M53 65q7 7 14 0" stroke="#5c2316" />
-      <path d="M30 20 14 9v22zm0 0 16-11v22z" fill="#ffc928" />
-      <circle cx="30" cy="20" r="5" fill="#ef9a12" />
-    </g>
-  ),
-  protegida: (
-    <g>
-      <path d="M10 112 22 82Q6 62 20 34 32 6 60 6T100 34Q114 62 98 82L110 112Z" fill="#ffcf3f" />
-      <path d="M60 6Q88 6 100 34 114 62 98 82L110 112H60Z" fill="#f2b526" />
-      <circle cx="60" cy="50" r="34" fill="#5a3527" />
-      <circle cx="60" cy="54" r="28" fill="#c98254" />
-      <path d="M31 50Q32 22 60 22T89 50Q78 44 70 32 54 46 31 50Z" fill="#5a3527" />
-      <circle cx="49" cy="56" r="4.5" fill="#0f1a33" />
-      <circle cx="71" cy="56" r="4.5" fill="#0f1a33" />
-      <path d="M53 66q7 7 14 0" stroke="#5c2316" />
-      <path d="M60 90v22" stroke="#c98a0c" />
-      <path d="M13 12 7 25M114 14l-6 13M7 50 3 60M117 62l-5 12" stroke="#38a3f5" strokeWidth="6" />
-    </g>
-  ),
-  leo: (
-    <g>
-      <path d="M20 112Q20 82 60 80T100 112Z" fill="#4f8df5" />
-      <path d="M50 72h20v12q-10 8-20 0Z" fill="#e8ad75" />
-      <circle cx="60" cy="48" r="35" fill="#7a4327" />
-      <circle cx="60" cy="54" r="29" fill="#ffd0a0" />
-      <circle cx="49" cy="56" r="4.5" fill="#0f1a33" />
-      <circle cx="71" cy="56" r="4.5" fill="#0f1a33" />
-      <ellipse cx="41" cy="65" rx="5" ry="3" fill="#fb7185" opacity=".55" />
-      <ellipse cx="79" cy="65" rx="5" ry="3" fill="#fb7185" opacity=".55" />
-      <path d="M53 66q7 7 14 0" stroke="#8c3a22" />
-      <path d="M24 38Q24 6 60 6T96 38Z" fill="#2f6bea" />
-      <path d="M52 34h54q6 0 6 5t-6 5H52Z" fill="#1c4cb8" />
-      <circle cx="60" cy="8" r="5" fill="#ffc928" />
-    </g>
-  ),
+  lia: <image href={ROSTO_DA_FAMILIA.Debinha} width={120} height={120} />,
+  protegida: <image href="/ilustra/debinha-flat-capa.webp" width={120} height={120} />,
+  leo: <image href={ROSTO_DA_FAMILIA.Dedé} width={120} height={120} />,
   chuva: (
     <g>
       <path d="M36 84l-8 18m33-18-8 18m33-18-8 18" stroke="#38a3f5" strokeWidth={8} />

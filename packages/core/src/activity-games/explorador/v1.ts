@@ -1003,7 +1003,7 @@ export const DUASVEZES_PALAVRAS: Readonly<
 const acontece = z.enum(['chegam', 'saem'])
 
 /**
- * Fila (objeto e brinquedo do cartão): crianças em fila e uma delas marcada (a Debinha, o Téo),
+ * Fila (objeto e brinquedo do cartão): crianças em fila e uma delas marcada (a Debinha, o Dedé),
  * contada da esquerda; “+ criança” e “− criança” mudam a fila pela direita até ela ficar na
  * posição pedida da direita. No objeto, o Dedé diz que é só somar (“Vale sempre” / “Não vale”);
  * com a fila certa vêm as cartas e, com a certa, o porquê. História (desenho): a criança monta um
@@ -1014,7 +1014,7 @@ const duasvezesConfig = z
   .strictObject({
     mechanic: z.literal('duasvezes'),
     stage: xstage,
-    /** Fila: quem está marcada (a Debinha, com a foto, ou o Téo, só em texto). */
+    /** Fila: quem está marcada (a Debinha, com a foto, ou o Dedé, só em texto; a chave é `teo`). */
     quem: z.enum(['debinha', 'teo']).optional(),
     /** Fila: quantas crianças no começo, o lugar dela da esquerda e o lugar pedido da direita. */
     fila: xint(2, 14).optional(),
@@ -1063,7 +1063,7 @@ type DuasvezesConfig = z.infer<typeof duasvezesConfig>
 /** Quem está marcada na fila: o nome com o artigo e a terminação do ordinal. */
 export function duasvezesQuem(config: DuasvezesConfig) {
   return config.quem === 'teo'
-    ? { nome: 'o Téo', Nome: 'O Téo', o: 'º' }
+    ? { nome: 'o Dedé', Nome: 'O Dedé', o: 'º' }
     : { nome: 'a Debinha', Nome: 'A Debinha', o: 'ª' }
 }
 

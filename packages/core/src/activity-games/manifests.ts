@@ -76,17 +76,17 @@ const TEAM: Record<number, readonly [string, string, string]> = {
     'Observe quantas vezes a criança executa antes de conferir e se ela compara os dois caminhos contando as setas.',
   ],
   7: [
-    'A criança escolhe uma peça, toca numa casa do quadro e gira quando precisa (também pode arrastar ou usar as setas do teclado). Rodadas: 2 dominós num quadrado 2×2, L e quadradinho, e L, dominó que precisa girar e quadradinho num retângulo 3×2.',
+    'A criança escolhe uma peça, toca numa casa do quadro e gira quando precisa (também pode arrastar ou usar as setas do teclado). Rodadas, sempre com duas peças: 2 dominós num quadrado 2×2; L e quadradinho no mesmo quadrado; e um quadrado 3×3, em que a peça de 3 casas precisa girar para entrar no buraco da outra.',
     'Objetivo olímpico: “qual peça completa a figura”, frequente no Canguru Pré-Ecolier.',
     'Observe os giros antes do primeiro encaixe e o tipo de erro que a conferência marca: buraco, peça em cima de peça ou pedaço para fora.',
   ],
   8: [
-    'Botões levam cada cobrinha até a parede; com as duas encostadas, os blocos aparecem numerados. Rodadas: qual é maior, quantos blocos a mais, e a pegadinha da cobrinha que “vai mais longe” mas é menor.',
+    'Botões levam cada cobrinha até a parede; com as duas encostadas, os blocos aparecem numerados. Rodadas: qual cobrinha é maior; onde cabe mais água, contando copos (a jarra enche 4 e o balde enche 6); e a pegadinha da cobrinha que “vai mais longe” mas é menor, com quantos blocos a mais.',
     'Objetivo olímpico: comparar medidas a partir da mesma origem e diferença como “blocos que sobram”, base da subtração por comparação (OBMEP Mirim, Canguru nível P).',
     'Observe se a criança escolhe a maior antes ou depois de alinhar, e o que diz quando o alinhamento contraria o que parecia.',
   ],
   9: [
-    'A criança toca numa figura e depois numa casinha (ou arrasta) e pode trocar de lugar à vontade; a conferência marca só as que estão fora. Rodadas: a plantinha, o dia do Zappy e a borboleta com um intruso (o pintinho).',
+    'A criança toca numa figura e depois numa casinha (ou arrasta) e pode trocar de lugar à vontade; a conferência marca só as que estão fora. Rodadas: o dia do Zappy (manhã, meio-dia, tarde e noite); a borboleta com um intruso (o pintinho); e o relógio que mostra três horas, com os ponteiros trocados como armadilha.',
     'Objetivo olímpico: separar o que é relevante do que distrai, habilidade cobrada desde o nível mais baixo das olimpíadas.',
     'Observe se a criança conta a história em voz alta para ordenar e se deixa o intruso de fora sem precisar de dica.',
   ],
@@ -101,12 +101,12 @@ const TEAM: Record<number, readonly [string, string, string]> = {
     'Observe se a resposta muda depois das tiradas: a criança precisa entender que um resultado não muda o que é possível.',
   ],
   12: [
-    'A criança explica desenhando: rodinhas em volta das figuras ou linhas ligando os pares (também pode tocar nas figuras e no botão de rodinha). O jogo lê o desenho: quantas figuras em cada rodinha e quais bichinhos foram ligados.',
-    'Objetivo olímpico: divisão com resto e correspondência um a um, base de muitas questões de Canguru; na terceira rodada os peixinhos estão espalhados para parecer que são mais.',
+    'A criança explica desenhando: rodinhas em volta das figuras ou linhas ligando os pares (também pode tocar nas figuras e no botão de rodinha). O jogo lê o desenho: quantas figuras em cada rodinha e quais bichinhos foram ligados. A rodada 2 é a leitura de um gráfico de votos (gato 4, cachorro 3, coelho 5).',
+    'Objetivo olímpico: grupos iguais, leitura de gráfico e correspondência um a um, base de muitas questões de Canguru; na terceira rodada os peixinhos estão espalhados para parecer que são mais.',
     'Observe se a criança faz as rodinhas do tamanho pedido e se confia no pareamento mais do que na impressão do espaço ocupado.',
   ],
   13: [
-    'Cubos em 3D leve (CSS, sem biblioteca). A torre só gira quando a criança arrasta ou toca nos botões; Separar afasta e numera os cubinhos para a contagem um a um. Rodadas: torre de 4, escada de 6 e cubo 2×2×2 com um faltando atrás.',
+    'Cubos em 3D leve (CSS, sem biblioteca). A torre só gira quando a criança arrasta ou toca nos botões; Separar afasta e numera os cubinhos para a contagem um a um. Rodadas: torre de 4; a barra de dez com três soltos (13, contra 31 e 4); e cubo 2×2×2 com um faltando atrás.',
     'Objetivo olímpico: contagem de blocos escondidos, muito comum no Canguru.',
     'Observe se a criança conta só o que vê ou procura os cubinhos de baixo e de trás antes de responder.',
   ],
@@ -303,9 +303,9 @@ const TEAM_INTERMEDIARIO: Record<number, readonly [string, string, string]> = {
     'Observe se a criança passa a contar de dois em dois e se responde “quantos faltam” pelos lugares vazios, sem recontar tudo.',
   ],
   2: [
-    'A criança prevê com uma carta e depois vê a viagem; em cada parada gente entra e sai. Rodadas: 3 com +2 e −1; 4 com +3 e −3 na mesma parada e depois +1 (a carta 8 é a armadilha de somar tudo); cartão “no fim 6, entraram 2: quantas antes?”, com o botão Voltar o filme.',
+    'A criança prevê com uma carta e depois vê a viagem; em cada parada gente entra e sai. Rodadas: 3 com +2 e −1; o ônibus número 5, com duas pessoas dentro (o número como nome, contra o ônibus 3 com cinco pessoas); cartão “no fim 6, entraram 2: quantas antes?”, com o botão Voltar o filme.',
     'Objetivo olímpico: estado, transformação e estado inicial (trabalhar de trás para frente), presente na OBMEP Mirim e no Canguru.',
-    'Observe se a criança ignora a parada que entra e sai o mesmo e se, no cartão, desfaz a mudança em vez de somar de novo.',
+    'Observe se a criança separa o número do ônibus de quantas pessoas há dentro e se, no cartão, desfaz a mudança em vez de somar de novo.',
   ],
   3: [
     'Uma balancinha travada mostra que uma melancia pesa como três maçãs. A criança põe e tira maçãs da cesta no prato direito até a balança ficar reta. Rodadas: 1 melancia (3); melancia e 2 maçãs (5); cartão com 2 melancias (6).',
@@ -338,14 +338,14 @@ const TEAM_INTERMEDIARIO: Record<number, readonly [string, string, string]> = {
     'Observe se a criança cai na pegadinha de comparar só os números (6 > 4) e se conta os pedacinhos do caminho torto sem pular nenhum.',
   ],
   9: [
-    'Roda com os sete dias: a criança anda com o Zappy (botões ou arrastar) e toca no dia. Rodadas: segunda e daqui a 2 dias (quarta); sexta e daqui a 3 (segunda, a roda dá a volta); cartão “ontem foi domingo: que dia vai ser amanhã?”.',
+    'Roda com os sete dias: a criança anda com o Zappy (botões ou arrastar) e toca no dia. Rodadas: sexta e daqui a 3 dias (segunda, a roda dá a volta); o calendário do mês, do dia 5 para daqui a 3 dias (dia 8); cartão “ontem foi domingo: que dia vai ser amanhã?”.',
     'Objetivo olímpico: contagem cíclica e referências de tempo (ontem, hoje, amanhã), frequentes na OBMEP Mirim.',
     'Observe se a criança volta ao domingo depois do sábado e se, no cartão, descobre o “hoje” antes de contar.',
   ],
   10: [
-    'Três casas (azul, amarela, verde) e três bichos; as pistas acendem verde ou vermelho conforme a arrumação. Rodadas: uma pista afirmativa e uma com NÃO; duas pistas com NÃO (“não mora nas pontas”); cartão “Ana > Bia > Caio: quem é o mais baixo?”, com a fila das alturas no brinquedo.',
-    'Objetivo olímpico: lógica de atribuição com negação e transitividade, presente no Canguru e na OBMEP Mirim.',
-    'Observe se a criança usa as pistas com NÃO para eliminar lugares e se junta as duas comparações no cartão.',
+    'Três casas (azul, amarela, verde) e três bichos; as pistas acendem verde ou vermelho conforme a arrumação. Rodadas: o gato na casa amarela e o coelho à direita dele; o presente que não tem ponta e fica em pé sem rolar (a lata, contra o chapéu de festa e a bola); cartão “Debinha > Dedé > Zappy: quem é o mais baixo?”, com a fila das alturas no brinquedo.',
+    'Objetivo olímpico: posição (direita e esquerda), sólidos pelas características, negação e transitividade, presente no Canguru e na OBMEP Mirim.',
+    'Observe se a criança usa a pista com NÃO para eliminar um objeto e se junta as duas comparações no cartão.',
   ],
   11: [
     'Saquinhos transparentes de estrelas e luas. Rodadas: em qual de dois saquinhos é mais fácil tirar estrela (pode sortear para ver); arrumar o saquinho para estrela e lua terem a mesma chance; cartão “quantas tirar para ter certeza da estrela?”, com o brinquedo de tirar e “E se der azar?”.',
@@ -358,7 +358,7 @@ const TEAM_INTERMEDIARIO: Record<number, readonly [string, string, string]> = {
     'Observe se a criança fixa um chapéu e troca as camisetas e se percebe na tabela onde falta foto; a armadilha do cartão é somar 3 + 2.',
   ],
   13: [
-    'Construção de cubinhos em CSS 3D que gira; os buracos da caixa aparecem tracejados e a criança pode pôr cubinhos neles. Rodadas: cubo 2×2×2 com 6 (faltam 2); bloco 3×2×2 com 8 (faltam 4, um atrás); cartão com 5 cubinhos (faltam 3).',
+    'Construção de cubinhos em CSS 3D que gira; os buracos da caixa aparecem tracejados e a criança pode pôr cubinhos neles. Rodadas: a parede de 10 cubinhos com 6 (faltam 4 para dez); bloco 3×2×2 com 8 (faltam 4, um atrás); cartão com 5 cubinhos (faltam 3).',
     'Objetivo olímpico: visualização espacial e contagem do que falta, inclusive o escondido, frequente no Canguru.',
     'Observe se a criança gira para procurar buracos atrás e se usa “o cubão tem 8” para calcular o que falta.',
   ],
@@ -368,7 +368,7 @@ const INTERMEDIARIO: Level = {
   difficulty: 'intermediate',
   team: TEAM_INTERMEDIARIO,
   rationale:
-    'Duas condições combinadas em rodadas crescentes; a terceira é um cartão de desafio com cinco alternativas, no formato das olimpíadas.',
+    'Duas condições combinadas em rodadas crescentes; a terceira é um cartão de desafio com três alternativas, no formato das olimpíadas.',
   prerequisites: (activity) => {
     const basico = FAISCA_BASICO_ACTIVITIES.find((item) => item.number === activity.number)
     return basico
@@ -376,7 +376,7 @@ const INTERMEDIARIO: Level = {
       : ['Nenhum: a primeira rodada apresenta a ideia.']
   },
   supports:
-    'Voz do Zappy, figuras grandes, cartas de bolinhas, cartão com cinco alternativas lidas em voz alta, brinquedo para testar e alternativa por toque para todo arraste.',
+    'Voz do Zappy, figuras grandes, cartas de bolinhas, cartão com três alternativas lidas em voz alta, brinquedo para testar e alternativa por toque para todo arraste.',
 }
 
 export const FAISCA_INTERMEDIARIO_LIBRARY_KEY = 'matematica-faisca-intermediario'
@@ -393,7 +393,7 @@ export function createFaiscaIntermediarioManifest(): ActivityManifest {
       slug: FAISCA_INTERMEDIARIO_LIBRARY_KEY,
       title: 'Matemática · Faísca · Intermediário',
       description:
-        '13 jogos para 5 e 6 anos que juntam duas condições: contar de dois em dois, trocas, padrões longe da vista, espelho, caminhos com paradas, medidas, dias da semana, pistas, chance e combinações. A terceira rodada é um cartão de desafio com cinco alternativas, lidas pelo Zappy.',
+        '13 jogos para 5 e 6 anos que juntam duas condições: contar de dois em dois, trocas, padrões longe da vista, espelho, caminhos com paradas, medidas, dias da semana, pistas, chance e combinações. A terceira rodada é um cartão de desafio com três alternativas, lidas pelo Zappy.',
       curriculumFramework: null,
     },
     activities: FAISCA_INTERMEDIARIO_ACTIVITIES.map((activity) =>
@@ -445,12 +445,12 @@ const TEAM_AVANCADO: Record<number, readonly [string, string, string]> = {
     'Observe se a criança conta as marcas ou os pulinhos e se separa “quantos quadradinhos” de “quanto mede a volta”.',
   ],
   9: [
-    'Faixa de dias com luas entre eles (as noites). Rodadas: de quinta até segunda, quantas noites (4); marcar os dois dias vizinhos do sábado, um antes e um depois (sexta e domingo); cartão “ontem foi sexta: que dia é depois de amanhã?” (segunda).',
-    'Objetivo olímpico: contar intervalos e não pontos, e procurar todas as respostas possíveis, frequentes na OBMEP Mirim.',
-    'Observe se a criança conta as luas (noites) e não os dias, e se procura dos dois lados do sábado.',
+    'Faixa de dias com luas entre eles (as noites). Rodadas: de quinta até segunda, quantas noites (4); dois meses depois de março (maio); cartão “ontem foi sexta: que dia é depois de amanhã?” (segunda).',
+    'Objetivo olímpico: contar intervalos e não pontos, em dias e em meses, frequente na OBMEP Mirim.',
+    'Observe se a criança conta as luas (noites) e não os dias, e se diz os meses em ordem.',
   ],
   10: [
-    'Perguntas aos monstrinhos e casas com pistas. Rodadas: achar o monstrinho do Zappy com no máximo 2 perguntas (uma delas não tira ninguém); o Zappy diz que uma pista basta e a criança mostra dois jeitos que cumprem a pista; cartão das cadeiras “Lia no meio, Téo longe da janela: quem fica perto da janela?” (Bia).',
+    'Perguntas aos monstrinhos e casas com pistas. Rodadas: achar o monstrinho do Zappy com no máximo 2 perguntas (uma delas não tira ninguém); o Zappy diz que uma pista basta e a criança mostra dois jeitos que cumprem a pista; cartão das cadeiras “Debinha no meio, Dedé longe da janela: quem fica perto da janela?” (Zappy).',
     'Objetivo olímpico: escolher boas perguntas, perceber quando falta informação e eliminar com negação, presentes no Canguru e na OBMEP Mirim.',
     'Observe se a criança escolhe perguntas que tiram vários de uma vez e se aceita que “dois jeitos” quer dizer que falta pista.',
   ],
@@ -554,12 +554,12 @@ const AREAS_EXPLORADOR: Record<number, Area> = {
 /** Orientação da equipe do Explorador · Básico: as rodadas, o objetivo olímpico e o que observar. */
 const TEAM_EXPLORADOR: Record<number, readonly [string, string, string]> = {
   1: [
-    'R1 objeto: 34 figurinhas soltas viram 3 envelopes de 10 + 4; escolher 34 (43 = trocou; 7 = contou grupos). R2 desenho: dar barras e bolinhas até Debinha ter tanto quanto Dedé (42). R3 cartão: 4 dezenas e 13 unidades → 53 (413 = juntou os números).',
+    'R1 objeto: dar um palpite (perto de 10, de 30 ou de 100; todo palpite vale) e contar: 34 figurinhas soltas viram 3 envelopes de 10 + 4; escolher 34 (43 = trocou; 7 = contou grupos). R2 desenho: dar barras e bolinhas até Debinha ter tanto quanto Dedé (42). R3 cartão: 4 dezenas e 13 unidades → 53 (413 = juntou os números).',
     'Objetivo olímpico: valor posicional com troca (Mirim 1).',
     'Observe: contou de 10 em 10 ou de 1 em 1?',
   ],
   2: [
-    'R1 objeto: completar os vagões 7–12 com o bloco estrela, bola, bola. R2 desenho: sapo na reta de 5 em 5 (20 e 30; 16 = de um em um). R3 cartão: estrela, bola, quadrado → vagão 12 é quadrado.',
+    'R1 objeto: completar os vagões 7–12 com o bloco estrela, bola, bola. R2 desenho: o sapo volta na reta de 5 em 5, do 40 até o 0 (30 e 15; 31 e 14 = voltou só um). R3 cartão: estrela, bola, quadrado → vagão 12 é quadrado.',
     'Objetivo olímpico: posição numa sequência que se repete.',
     'Observe: usou “Marcar blocos”?',
   ],
@@ -569,7 +569,7 @@ const TEAM_EXPLORADOR: Record<number, readonly [string, string, string]> = {
     'Observe: deixou o quadrado girado de fora?',
   ],
   4: [
-    'R1 objeto: Ana 8, Beto 3 a mais → 11 (3 = só a parte a mais). R2 desenho: juntos 12, Beto 2 a mais → Ana 5, Beto 7. R3 cartão: duas caixas iguais + 4 = 12 → 4.',
+    'R1 objeto: Debinha 8, Dedé 3 a mais → 11 (3 = só a parte a mais). R2 desenho: juntos 12, Dedé 2 a mais → Debinha 5, Dedé 7. R3 cartão: duas caixas iguais + 4 = 12 → 4.',
     'Objetivo olímpico: problemas com barras, base da álgebra sem letras.',
     'Observe: alinhou as barras no mesmo começo?',
   ],
@@ -619,7 +619,7 @@ const TEAM_EXPLORADOR: Record<number, readonly [string, string, string]> = {
     'Observe: confundiu “pode vir” com “é certo”?',
   ],
   14: [
-    'R1 objeto: estrela + estrela = 14 → 7; estrela + lua = 11 → 4, repartindo cubos. R2 desenho: o cofre com 3 pistas (■ 3, ▲ 4, ● 2). R3 cartão: ♥ + ♥ = 10, ♥ + ★ = 8 → 3.',
+    'R1 objeto (2 etapas): roleta com 1 = A, 2 = B, 3 = L, 4 = O; o código 2, 4, 3, 1 → BOLA; e LOBO → 3, 4, 2, 4. R2 desenho: o cofre com 3 pistas (■ 3, ▲ 4, ● 2). R3 cartão: ♥ + ♥ = 10, ♥ + ★ = 8 → 3.',
     'Objetivo olímpico: lógica de símbolos, cada um com um valor só.',
     'Observe: começou pela pista certa?',
   ],
@@ -634,7 +634,7 @@ const TEAM_EXPLORADOR: Record<number, readonly [string, string, string]> = {
     'Observe: escolheu a jarra alta sem medir?',
   ],
   17: [
-    'R1 objeto: do dia 3 ao dia 10 = 7 pulos do sapo (8 = contou a casa de partida). R2 desenho: 9h30 + meia hora = 10h, com o arco do tempo. R3 cartão: quarta + 9 dias → sexta.',
+    'R1 objeto (2 etapas): “Ontem foi terça”: a fita anteontem, ontem, hoje, amanhã e depois de amanhã; e do dia 3 ao dia 10 → 7 dias (8 = contou o dia de hoje). R2 desenho: 9h30 + meia hora = 10h, com o arco do tempo. R3 cartão: quarta + 9 dias → sexta.',
     'Objetivo olímpico: calendário e duração.',
     'Observe: contou o dia de hoje?',
   ],
@@ -707,12 +707,12 @@ const TEAM_EXPLORADOR_INTERMEDIARIO: Record<number, readonly [string, string, st
     'Observe: Entende que a fileira de trás pode se esconder? Conta os cubos que não aparecem?',
   ],
   4: [
-    'Duas ideias: posição pelos dois lados + o que fica entre; a mais + juntos; partes iguais + resto. R1 objeto (2 etapas): Fila de 15: Dedé é o 3º da esquerda, Debinha a 4ª da direita. Quantos entre eles? → 8. R2 desenho (2 etapas): Lia tem 35, Téo tem 12 a mais. Monta a barra do Téo (47) e depois junta → 82. R3 cartão (2 etapas): Três caixas iguais e mais 5 balas somam 26 → 7 em cada.',
+    'Duas ideias: posição pelos dois lados + o que fica entre; a mais + juntos; partes iguais + resto. R1 objeto (2 etapas): Fila de 15: Dedé é o 3º da esquerda, Debinha a 4ª da direita. Quantos entre eles? → 8. R2 desenho (2 etapas): Debinha tem 35, Dedé tem 12 a mais. Monta a barra do Dedé (47) e depois junta → 82. R3 cartão (2 etapas): Três caixas iguais e mais 5 balas somam 26 → 7 em cada.',
     'Objetivo olímpico: Fila contada pelos dois lados; barras com partes iguais.',
     'Observe: Resolve a primeira etapa e para? Conta o Dedé ou a Debinha como “entre”?',
   ],
   5: [
-    'Duas ideias: juntar medidas + completar até 1 metro; troco = completar até a nota. R1 objeto (2 etapas): Encaixa duas fitas (45 e 38 cm) no metro: juntas 83, faltam 17 para 1 metro. R2 desenho (conferir): Lanche de 37 pago com 50; o Dedé deu 23 de troco. Ela completa com moedas na reta → 13. R3 cartão (2 etapas): 3 metros e 335 centímetros: quanto uma tem a mais? → 35.',
+    'Duas ideias: pagar com notas, moedas e centavos; troco = completar até a nota. R1 objeto (2 etapas): Paga 7 reais e 50 centavos e diz quantas moedas de 50 centavos formam 1 real → 2. R2 desenho (conferir): Lanche de 37 pago com 50; o Dedé deu 13 de troco. Ela completa com moedas na reta e confirma. R3 cartão (2 etapas): 3 metros e 335 centímetros: quanto uma tem a mais? → 35.',
     'Objetivo olímpico: Comparar medidas em unidades diferentes; troco por complemento.',
     'Observe: Troca 3 metros por 300 centímetros antes de comparar? Completa o troco pelo 40?',
   ],
@@ -845,7 +845,7 @@ const TEAM_EXPLORADOR_AVANCADO: Record<number, readonly [string, string, string]
     'Observe: Aceita a frase do Dedé sem testar? Entende que uma torre esconde a casa vazia atrás? Tira os cubos que não aparecem?',
   ],
   4: [
-    'A ideia vale sempre: quem está nas duas contagens entra uma vez só; uma história inventada precisa dar a resposta pedida. R1 objeto (contraexemplo): A Debinha é a 5ª da esquerda e a 7ª da direita. O Dedé diz 12; ela monta a fila e acha 11. R2 desenho (inventar): Inventa dois problemas diferentes (pratos, carro ou caixa) cuja resposta seja 8. R3 cartão (vale sempre): O Téo é o 6º da esquerda e o 4º da direita: quantos na fila? → 9.',
+    'A ideia vale sempre: quem está nas duas contagens entra uma vez só; uma história inventada precisa dar a resposta pedida. R1 objeto (contraexemplo): A Debinha é a 5ª da esquerda e a 7ª da direita. O Dedé diz 12; ela monta a fila e acha 11. R2 desenho (inventar): Inventa dois problemas diferentes (pratos, carro ou caixa) cuja resposta seja 8. R3 cartão (vale sempre): O Dedé é o 6º da esquerda e o 4º da direita: quantos na fila? → 9.',
     'Objetivo olímpico: Fila contada pelos dois lados (a pessoa contada duas vezes).',
     'Observe: Soma as duas posições? Escolhe "contada duas vezes"? No problema inventado, ajusta o número até dar 8?',
   ],
@@ -865,9 +865,9 @@ const TEAM_EXPLORADOR_AVANCADO: Record<number, readonly [string, string, string]
     'Observe: Organiza pela primeira letra? Diz "4 vezes 4" esquecendo que não repete? Vê que sem ordem é a metade?',
   ],
   8: [
-    'A ideia vale sempre: uma medida muito grande puxa a nivelada e quase não mexe na do meio. R1 objeto (contraexemplo): Nivela as torres 5, 7 e 12 (8). A de 12 vira 36: a nivelada vai a 16 e a do meio fica 7. R2 desenho (vale sempre): A maior coluna cresce de 10 em 10 e a do meio não sai do 9. Com 115? → 9. R3 cartão (vale sempre): Notas 6, 8, 10, 12 e 39: a do meio? → 10.',
+    'A ideia vale sempre: uma medida muito grande puxa a nivelada e quase não mexe na do meio. R1 objeto (contraexemplo): Nivela as torres 5, 7 e 12 (8). A de 12 vira 36: a nivelada vai a 16 e a do meio fica 7. R2 desenho (2 etapas): Termômetro com 18 graus de manhã e 26 à tarde: o número bem no meio é 22, e a temperatura subiu 8. R3 cartão: 9, 2 e 7 reais juntos e repartidos igual → 6 para cada um (7 = o do meio).',
     'Objetivo olímpico: Medidas de centro (para a equipe: média e mediana).',
-    'Observe: Nivela passando um cubo de cada vez? Confunde a nivelada com a do meio? Prevê o 115 sem calcular?',
+    'Observe: Nivela passando um cubo de cada vez? Confunde a nivelada com a do meio? No termômetro, conta os graus dos dois lados?',
   ],
   9: [
     'A ideia vale sempre: se a maior tem o triplo e passar algumas deixa iguais, a menor tem exatamente as que passaram. R1 objeto (contraexemplo): A Debinha diz que passar 5 sempre iguala. Ela acha um caso que não dá (4 e 12) e o único que dá (5 e 15). R2 desenho (vale sempre): Nas barras, passar uma barra iguala: a barra vale o que passou. Passando 6: Debinha 6, Dedé 18. R3 cartão (vale sempre): Passando 2, ficam iguais: quantas no maior? → 6.',
@@ -880,9 +880,9 @@ const TEAM_EXPLORADOR_AVANCADO: Record<number, readonly [string, string, string]
     'Observe: Soma as chegadas e as saídas em vez de combinar? Preenche as esquinas na ordem? Tira os que passam do total?',
   ],
   11: [
-    'A ideia vale sempre: o triângulo com a mesma base e altura de um retângulo tem metade da área, reto ou torto. R1 objeto (prova): Corta o retângulo 4 × 3 na diagonal e encaixa um triângulo no outro: cada um tem 6. R2 desenho (contraexemplo): O Dedé diz que o triângulo torto tem outra área. Ela corta pela ponta, vira as metades e mostra 6. R3 cartão (vale sempre): Retângulo de 20 quadradinhos: o triângulo de mesma base e altura? → 10.',
+    'A ideia vale sempre: um retângulo cortado ao meio dá duas metades do mesmo tamanho, com qualquer forma (EF03MA21). R1 objeto (prova): Corta o retângulo 4 × 3 na diagonal e encaixa um triângulo no outro: cada um tem 6. R2 desenho (2 etapas): Põe uma metade em cima da outra: sobra 1 quadradinho de cada uma, então as duas ocupam o mesmo lugar. R3 cartão: Qual pedaço é a metade do retângulo de 4 por 3? → o de 6 quadradinhos.',
     'Objetivo olímpico: Área por decomposição e composição.',
-    'Observe: Conta só quadradinhos inteiros? Encaixa as duas metades? Acredita que "torto" muda a área?',
+    'Observe: Conta só quadradinhos inteiros? Encaixa as duas metades? Acha que mudar a forma muda o tamanho?',
   ],
   12: [
     'A ideia vale sempre: entre N toques há N − 1 intervalos, com 7, com 8 ou com 100. R1 objeto (contraexemplo): O Dedé diz 7 × 3 = 21 segundos. Ela toca o sino 7 vezes, conta 6 intervalos e acha 18. R2 desenho (vale sempre): Na tabela, os intervalos são sempre um a menos: 100 toques → 99; 8 toques de 4 em 4 → 28. R3 cartão (vale sempre): 5 toques, 6 segundos entre eles: quanto tempo? → 24.',
@@ -895,7 +895,7 @@ const TEAM_EXPLORADOR_AVANCADO: Record<number, readonly [string, string, string]
     'Observe: Faz o papel do Azar espalhando? Entende que uma a menos não garante? Generaliza "pior caso mais um"?',
   ],
   14: [
-    'A ideia vale sempre: tentar com organização mostra que só uma resposta serve; para derrubar um "todo", basta um caso. R1 objeto (prova): 5 animais e 14 patas: acha 2 cachorros e a tabela mostra que só esse dá (de 2 em 2 patas). R2 desenho (contraexemplo): A Debinha diz "todo triângulo é listrado". Ela vira os cartões e acha um triângulo liso. R3 cartão (prova): Irmãos com 12 anos juntos, um 4 a mais: o mais novo? → 4.',
+    'A ideia vale sempre: tentar com organização mostra que só uma resposta serve; para derrubar um "todo", basta um caso. R1 objeto (prova): 5 animais e 14 patas: acha 2 cachorros e a tabela mostra que só esse dá (de 2 em 2 patas). R2 desenho (contraexemplo): A Debinha diz "todo triângulo é listrado". Ela vira os cartões e acha um triângulo liso. R3 cartão (vale sempre): Soma de dois números ímpares → sempre par.',
     'Objetivo olímpico: Problemas de tentativa organizada; lógica com "todo" e "algum".',
     'Observe: Testa ao acaso ou de um em um? Procura entre os círculos? Acha que precisa que todos sejam lisos?',
   ],
@@ -915,7 +915,7 @@ const TEAM_EXPLORADOR_AVANCADO: Record<number, readonly [string, string, string]
     'Observe: Conta as datas ou os pulos? Lembra que abril tem 30? Para no fim do mês antes de seguir?',
   ],
   18: [
-    'A ideia vale sempre: para saber que é o menor, é preciso olhar todos; tirar um pedaço nem sempre diminui o contorno. R1 objeto (prova): Com 18 quadradinhos, guarda 1 × 18, 2 × 9 e 3 × 6 e prova que o 3 × 6 (contorno 18) é o menor. R2 desenho (contraexemplo): O Dedé diz que tirar um quadradinho sempre diminui o contorno. Ela tira um do canto: continua 14. R3 cartão (prova): Com 12 quadradinhos, quantos retângulos diferentes? → 3.',
+    'A ideia vale sempre: para saber que é o menor, é preciso olhar todos; tirar um pedaço nem sempre diminui o contorno. R1 objeto (prova): Com 18 quadradinhos, guarda 1 × 18, 2 × 9 e 3 × 6 e prova que o 3 × 6 (contorno 18) é o menor. R2 desenho (contraexemplo): O Dedé diz que tirar um quadradinho sempre diminui o contorno. Ela tira um do canto: continua 14. R3 cartão (prova): Com 24 quadradinhos, quantos retângulos diferentes? → 4.',
     'Objetivo olímpico: Otimização com verificação de todos os casos.',
     'Observe: Para no primeiro que acha? Testa larguras em ordem? Acredita que tirar sempre diminui?',
   ],

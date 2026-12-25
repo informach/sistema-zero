@@ -7,6 +7,7 @@ import {
 import type { FaiscaCatalogRound } from '@sistemazero/core/activity-games/catalog'
 import { EXPLORADOR_V4_ACTIVITIES } from '@sistemazero/core/activity-games/catalog-explorador-v4'
 import { evaluateFaiscaGame } from '@sistemazero/core/activity-games/evaluate'
+import { rodadaAntiga } from '../../../core/tests/fixtures/explorador-rodadas-antigas'
 import { exploradorCardFigure } from '../../src/components/activity-library/games/explorador'
 import {
   PedidoDaVez,
@@ -353,8 +354,8 @@ test('V14 R2: a placa; círculo e triângulo listrado não derrubam; o liso derr
   await outra.close()
 })
 
-test('V14 R3: o cartão (4) e o brinquedo das idades', async () => {
-  const item = round(14, 2)
+test('V14 R3 (de antes): o cartão (4) e o brinquedo das idades', async () => {
+  const item = rodadaAntiga('a14.3')
   expectCard(item, 2, 0, '6 e 6 somam 12, mas aí ninguém é mais velho.')
   await expectStill(item)
   const toy = await mount(item, 'toy')

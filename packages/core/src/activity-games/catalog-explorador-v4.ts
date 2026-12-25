@@ -1,4 +1,5 @@
 import type { FaiscaCatalogActivity, FaiscaCatalogRound } from './catalog'
+import { rodadaDoAno, textos } from './explorador/ano-rodadas'
 import { EXPLORADOR_AVANCADO_STOPS } from './explorador-avancado'
 import type { FaiscaCardOption, FaiscaGameConfig, FaiscaGameSolution } from './schemas'
 
@@ -23,6 +24,13 @@ const round = (
   config,
   solution,
 })
+
+/** Uma rodada com o quadro do conteúdo do ano, dentro de um jogo de 1 a 18. */
+const doAno = (
+  prompt: string,
+  hint: string | readonly string[],
+  { config, solution }: ReturnType<typeof rodadaDoAno>,
+) => round(prompt, hint, config, solution)
 
 const numbers = (...values: number[]): FaiscaCardOption[] =>
   values.map((value) => ({ kind: 'numero', value }))
@@ -235,34 +243,39 @@ export const EXPLORADOR_V4_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
           explanation: 'Um caso derruba o “todo”. Não precisa que todos sejam lisos!',
         },
       ),
-      round(
-        'Dois irmãos têm juntos 12 anos. Um tem 4 anos a mais que o outro. Quantos anos tem o mais novo?',
-        'Tire os 4 a mais: os 8 que sobram se dividem em 2.',
-        {
-          mechanic: 'provar',
-          stage: 'brinquedo',
-          total: 12,
-          diferenca: 4,
-          card: {
-            options: numbers(6, 8, 4, 2, 5),
-            toyPrompt:
-              'Mude a idade do mais novo. O mais velho tem sempre 4 a mais. Quando juntos dão 12?',
+      doAno(
+        'O Dedé somou dois números ímpares. Como é o resultado?',
+        'Teste com números pequenos: 1 mais 1, 3 mais 1, 3 mais 5.',
+        rodadaDoAno(
+          {
+            tipo: 'separar',
+            itens: textos('3 + 5', '7 + 1', '9 + 3', '1 + 1'),
+            destinos: textos('par', 'ímpar'),
           },
-        },
-        {
-          mechanic: 'provar',
-          explanation: 'Isso! O mais novo tem 4 e o mais velho, 8.',
-          card: {
-            answer: 2,
-            reasons: [
-              '6 e 6 somam 12, mas aí ninguém é mais velho.',
-              '8 é o mais velho.',
-              '',
-              'Com 2 e 6 a diferença é 4, mas somam só 8.',
-              '5 e 7 somam 12, mas a diferença é 2.',
+          'Isso! Cada ímpar tem um que sobra dos pares. Juntando os dois que sobram, forma mais um par.',
+          {
+            certo: [0, 0, 0, 0],
+            porItem: [
+              '3 mais 5 são 8. Dá para formar pares sem sobrar?',
+              '7 mais 1 são 8. Dá para formar pares sem sobrar?',
+              '9 mais 3 são 12. Dá para formar pares sem sobrar?',
+              '1 mais 1 são 2. É um par.',
             ],
+            cartao: {
+              brinquedo: 'Faça cada conta e leve para par ou para ímpar.',
+              opcoes: [
+                ['sempre ímpar', '3 mais 5 são 8. O 8 é par.'],
+                [
+                  'às vezes par, às vezes ímpar',
+                  'Procure uma soma de dois ímpares que dê ímpar. Achou?',
+                ],
+                ['sempre maior que 10', '1 mais 1 são 2.'],
+                ['sempre par', ''],
+                ['sempre 8', '9 mais 3 são 12.'],
+              ],
+            },
           },
-        },
+        ),
       ),
     ],
   },

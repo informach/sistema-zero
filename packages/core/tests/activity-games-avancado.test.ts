@@ -32,6 +32,7 @@ import {
   toLearnerActivityInteraction,
 } from '../src/activity-interactions'
 import { evaluateActivityInteraction } from '../src/activity-interactions/evaluate'
+import { rodadaAntigaDaFaisca } from './fixtures/faisca-rodadas-antigas'
 
 const at = (number: number, index: number): FaiscaCatalogRound => {
   const item = FAISCA_AVANCADO_ACTIVITIES.find((entry) => entry.number === number)?.rounds[index]
@@ -437,7 +438,7 @@ describe('Ilha 3: tempo, pistas e todas as chances', () => {
     expect(check(nights, { answer: 5 }).feedback).toBe(
       'Cinco são os dias, contando hoje. Conte as luas!',
     )
-    const near = at(9, 1)
+    const near = rodadaAntigaDaFaisca('a9.2')
     expect(check(near, { marked: [4, 6] }).result).toBe('passed')
     expect(check(near, { marked: [3] }).feedback).toBe('Quinta não fica do lado do sábado.')
     expect(check(near, { marked: [4] }, { done: 1 }).feedback).toBe(
@@ -590,7 +591,7 @@ describe('quando o Avançado responde', () => {
       ),
     ).toBe(true)
 
-    const near = at(9, 1)
+    const near = rodadaAntigaDaFaisca('a9.2')
     const nearStart = createFaiscaGameState(near.config)
     expect(faiscaGameDecides(near.config, nearStart, stateOf(near, { marked: [4] }))).toBe(false)
     expect(faiscaGameDecides(near.config, nearStart, stateOf(near, { marked: [3] }))).toBe(true)

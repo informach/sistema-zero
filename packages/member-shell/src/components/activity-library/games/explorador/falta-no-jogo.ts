@@ -7,7 +7,7 @@ const FALTA: Partial<Record<FaiscaGameConfig['mechanic'], Falta>> = {
   figurinhas: 'Falta dar figurinhas para a Debinha.',
   trem: 'Falta pôr uma figura no vagão vazio.',
   formas: 'Falta levar uma forma para a caixa.',
-  historia: { objeto: 'Falta dar balas ao Beto.', desenho: 'Falta mudar o número de balas.' },
+  historia: { objeto: 'Falta dar balas para Dedé.', desenho: 'Falta mudar o número de balas.' },
   grafico: 'Falta pôr uma figurinha na linha da banana.',
   pesos: { objeto: 'Falta tirar um cubo do prato.', desenho: 'Falta pôr uma laranja no prato.' },
   cobrir: 'Falta pôr uma peça no retângulo.',
@@ -43,6 +43,7 @@ const FALTA: Partial<Record<FaiscaGameConfig['mechanic'], Falta>> = {
 const FALTA_NO_QUADRO = {
   blocos: 'Falta mexer nos blocos.',
   ordenar: 'Falta tocar no primeiro número.',
+  sobrepor: 'Falta levar uma figura para cima da outra.',
   reta: 'Falta mover o pino na reta.',
   contas: 'Falta montar uma conta.',
   grupos: 'Falta montar o primeiro grupo.',
@@ -66,6 +67,10 @@ export function faltaNoExplorador(config: FaiscaGameConfig): string {
   if (config.mechanic === 'aula_exp_ano') {
     const { quadro } = config
     if (quadro.tipo === 'reta' && quadro.mostraAlvo) return 'Falta fazer o sapo saltar.'
+    if (quadro.tipo === 'reta' && quadro.desenho) return 'Falta mexer no termômetro.'
+    if (quadro.tipo === 'ordenar' && quadro.roleta) return 'Falta tocar na primeira letra.'
+    if (quadro.tipo === 'ordenar' && quadro.vidro) return 'Falta tocar na primeira figura.'
+    if (quadro.tipo === 'ordenar' && quadro.pistas) return 'Falta tocar em quem vem primeiro.'
     if (quadro.tipo === 'malha' && quadro.modo === 'dobra') return 'Falta marcar um furo.'
     if (quadro.tipo === 'planta' && quadro.modo === 'caminho') return 'Falta traçar o caminho.'
     return FALTA_NO_QUADRO[quadro.tipo as keyof typeof FALTA_NO_QUADRO] ?? 'Falta mexer no jogo.'

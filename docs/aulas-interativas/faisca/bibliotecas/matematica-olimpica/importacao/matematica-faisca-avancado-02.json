@@ -2342,9 +2342,9 @@
           "Lógica, raciocínio e resolver problemas: pergunte como ela pensou depois de cada rodada."
         ],
         "professionalGuidance": [
-          "Faixa de dias com luas entre eles (as noites). Rodadas: de quinta até segunda, quantas noites (4); marcar os dois dias vizinhos do sábado, um antes e um depois (sexta e domingo); cartão “ontem foi sexta: que dia é depois de amanhã?” (segunda).",
-          "Objetivo olímpico: contar intervalos e não pontos, e procurar todas as respostas possíveis, frequentes na OBMEP Mirim.",
-          "Observe se a criança conta as luas (noites) e não os dias, e se procura dos dois lados do sábado."
+          "Faixa de dias com luas entre eles (as noites). Rodadas: de quinta até segunda, quantas noites (4); dois meses depois de março (maio); cartão “ontem foi sexta: que dia é depois de amanhã?” (segunda).",
+          "Objetivo olímpico: contar intervalos e não pontos, em dias e em meses, frequente na OBMEP Mirim.",
+          "Observe se a criança conta as luas (noites) e não os dias, e se diz os meses em ordem."
         ],
         "variants": [
           {
@@ -2420,19 +2420,54 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O passeio é num dia vizinho do sábado: um dia antes ou um dia depois. Toque nos dois dias que podem ser.",
-                    "hints": ["Ache o sábado. Olhe o dia antes dele e o dia depois dele."],
+                    "prompt": "Estamos em março. A festa é daqui a dois meses. Em que mês é a festa?",
+                    "hints": ["Depois de março vem abril. E depois?"],
                     "kind": "faisca_game",
                     "config": {
-                      "mechanic": "noites",
-                      "days": [1, 2, 3, 4, 5, 6, 0, 1],
-                      "ask": "vizinhos",
-                      "today": 5
+                      "mechanic": "pergunta",
+                      "cena": {
+                        "quadros": [
+                          {
+                            "tipo": "mes",
+                            "numero": 3
+                          }
+                        ],
+                        "setas": true,
+                        "falta": true
+                      },
+                      "cartas": [
+                        {
+                          "fala": "Abril.",
+                          "desenho": {
+                            "tipo": "mes",
+                            "numero": 4
+                          }
+                        },
+                        {
+                          "fala": "Maio.",
+                          "desenho": {
+                            "tipo": "mes",
+                            "numero": 5
+                          }
+                        },
+                        {
+                          "fala": "Janeiro.",
+                          "desenho": {
+                            "tipo": "mes",
+                            "numero": 1
+                          }
+                        }
+                      ]
                     },
                     "solution": {
-                      "mechanic": "noites",
-                      "answer": 0,
-                      "explanation": "Isso! Sexta vem um dia antes do sábado. Domingo vem um dia depois."
+                      "mechanic": "pergunta",
+                      "certa": 1,
+                      "porques": [
+                        "Abril é daqui a um mês. Ande mais um.",
+                        "",
+                        "Janeiro já passou. A festa ainda vai chegar: ande para a frente."
+                      ],
+                      "explanation": "Isso! Abril, maio: dois meses depois de março é maio."
                     }
                   }
                 },
@@ -2619,7 +2654,7 @@
           "Lógica, raciocínio e resolver problemas: pergunte como ela pensou depois de cada rodada."
         ],
         "professionalGuidance": [
-          "Perguntas aos monstrinhos e casas com pistas. Rodadas: achar o monstrinho do Zappy com no máximo 2 perguntas (uma delas não tira ninguém); o Zappy diz que uma pista basta e a criança mostra dois jeitos que cumprem a pista; cartão das cadeiras “Lia no meio, Téo longe da janela: quem fica perto da janela?” (Bia).",
+          "Perguntas aos monstrinhos e casas com pistas. Rodadas: achar o monstrinho do Zappy com no máximo 2 perguntas (uma delas não tira ninguém); o Zappy diz que uma pista basta e a criança mostra dois jeitos que cumprem a pista; cartão das cadeiras “Debinha no meio, Dedé longe da janela: quem fica perto da janela?” (Zappy).",
           "Objetivo olímpico: escolher boas perguntas, perceber quando falta informação e eliminar com negação, presentes no Canguru e na OBMEP Mirim.",
           "Observe se a criança escolhe perguntas que tiram vários de uma vez e se aceita que “dois jeitos” quer dizer que falta pista."
         ],
@@ -2771,21 +2806,21 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Lia está no meio. Téo não está perto da janela. Quem está perto da janela?",
-                    "hints": ["Ponha a Lia no meio primeiro. Onde o Téo pode sentar?"],
+                    "prompt": "Debinha está no meio. Dedé não está perto da janela. Quem está perto da janela?",
+                    "hints": ["Ponha Debinha no meio primeiro. Onde Dedé pode sentar?"],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "casas",
                       "mode": "cadeiras",
-                      "items": ["teo", "lia", "bia"],
+                      "items": ["dede", "debinha", "zappy"],
                       "clues": [
                         {
-                          "item": "lia",
+                          "item": "debinha",
                           "rule": "em",
                           "slot": 1
                         },
                         {
-                          "item": "teo",
+                          "item": "dede",
                           "rule": "nao_em",
                           "slot": 0
                         }
@@ -2794,40 +2829,40 @@
                         "options": [
                           {
                             "kind": "pessoas",
-                            "ids": ["lia"]
+                            "ids": ["debinha"]
                           },
                           {
                             "kind": "pessoas",
-                            "ids": ["teo"]
+                            "ids": ["dede"]
                           },
                           {
                             "kind": "pessoas",
-                            "ids": ["bia"]
+                            "ids": ["zappy"]
                           },
                           {
                             "kind": "pessoas",
-                            "ids": ["teo", "bia"]
+                            "ids": ["dede", "zappy"]
                           },
                           {
                             "kind": "pessoas",
                             "ids": []
                           }
                         ],
-                        "toyPrompt": "Sente as três crianças seguindo as pistas."
+                        "toyPrompt": "Sente os três seguindo as pistas."
                       }
                     },
                     "solution": {
                       "mechanic": "casas",
                       "slots": [2, 1, 0],
-                      "explanation": "Isso! A Lia no meio, o Téo longe da janela. Sobra a Bia perto da janela.",
+                      "explanation": "Isso! Debinha no meio, Dedé longe da janela. Sobra Zappy perto da janela.",
                       "card": {
                         "answer": 2,
                         "reasons": [
-                          "A Lia está no meio.",
-                          "O Téo não está perto da janela.",
+                          "Debinha está no meio.",
+                          "Dedé não está perto da janela.",
                           "",
-                          "O Téo não pode: a pista diz que ele não está perto da janela.",
-                          "Dá sim: só sobra uma cadeira para a Bia."
+                          "Dedé não pode: a pista diz que ele não está perto da janela.",
+                          "Dá sim: só sobra uma cadeira para Zappy."
                         ]
                       }
                     }

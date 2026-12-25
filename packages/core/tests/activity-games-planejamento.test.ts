@@ -102,9 +102,9 @@ test('as 51 rodadas validam no servidor, sem gabarito no conteúdo infantil', ()
       expect(isFaiscaGameAnswered(config, start)).toBe(false)
       expect(evaluateFaiscaGame(config, solution, start).result).toBe('not_yet')
       if (config.card) {
-        expect(config.card.options).toHaveLength(5)
+        expect(config.card.options).toHaveLength(3)
         const recados = new Set<string>()
-        for (let choice = 0; choice < 5; choice++) {
+        for (let choice = 0; choice < 3; choice++) {
           const end = { ...start, choice, tested: true }
           expect(faiscaGameDecides(config, start, end)).toBe(false)
           const conferida = evaluateFaiscaGame(config, solution, end)
@@ -113,7 +113,7 @@ test('as 51 rodadas validam no servidor, sem gabarito no conteúdo infantil', ()
           expect(round.hints).not.toContain(conferida.feedback)
         }
         // Cada alternativa tem o seu recado.
-        expect(recados.size).toBe(5)
+        expect(recados.size).toBe(3)
         continue
       }
       for (const [i, rule] of solution.rules.entries())

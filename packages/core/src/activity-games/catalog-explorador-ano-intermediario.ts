@@ -70,20 +70,20 @@ const JOGOS: readonly (readonly [string, readonly RodadaEscrita[]])[] = [
     'estrada-dos-numeros',
     [
       [
-        'Leve o pino até o 730.',
-        'Primeiro os saltos de 100, depois os de 10.',
+        'Sem fazer a conta exata: 287 mais 104 fica mais perto de 300, de 400 ou de 500? Leve o pino até lá.',
+        '287 é quase 300. E 104 é quase quanto?',
         rodadaDoAno(
           {
             tipo: 'reta',
             min: 0,
-            max: 1000,
+            max: 600,
             marcas: 100,
             inicio: 0,
-            alvo: 730,
-            saltos: [100, 10],
+            alvo: 400,
+            saltos: [100],
             mostraAlvo: false,
           },
-          'Isso! 7 saltos de 100 e 3 de 10.',
+          'Isso! 287 é quase 300 e 104 é quase 100. Juntos ficam perto de 400.',
         ),
       ],
       [
@@ -276,7 +276,7 @@ const JOGOS: readonly (readonly [string, readonly RodadaEscrita[]])[] = [
           {
             tipo: 'problema',
             partes: historia(
-              ['A pirata Lia', 'O pirata Téo', 'A pirata Bia'],
+              ['A pirata Debinha', 'O pirata Dedé', 'O pirata Zappy'],
               'repartiu',
               ['5', '30'],
               ['moedas', 'pérolas', 'conchas'],
@@ -306,7 +306,7 @@ const JOGOS: readonly (readonly [string, readonly RodadaEscrita[]])[] = [
         ),
       ],
       [
-        'Téo tinha 18 livros e deu a terça parte. Com quantos ele ficou?',
+        'O Dedé tinha 18 livros e deu a terça parte. Com quantos ele ficou?',
         'Reparta em 3 montes. Ele deu só um deles.',
         rodadaDoAno(
           { tipo: 'partes', figura: 'livro', total: 18, partes: 3 },
@@ -357,7 +357,7 @@ const JOGOS: readonly (readonly [string, readonly RodadaEscrita[]])[] = [
         ),
       ],
       [
-        'Um livro tem 20 páginas. Ana leu a quarta parte. Quantas páginas faltam?',
+        'Um livro tem 20 páginas. Debinha leu a quarta parte. Quantas páginas faltam?',
         'Ache a quarta parte e veja o que sobra.',
         rodadaDoAno(
           { tipo: 'pintar', forma: 'malha', partes: 20, alvo: 5, colunas: 5 },
@@ -635,27 +635,28 @@ const JOGOS: readonly (readonly [string, readonly RodadaEscrita[]])[] = [
         ),
       ],
       [
-        'O trem sai às 9:40 e a viagem dura 35 minutos. A que horas ele chega?',
-        'De 9:40 até as 10 faltam 20 minutos. Quanto resta dos 35?',
+        'O trem da noite sai às 21 horas e chega às 7 horas da manhã. Quantas horas dura a viagem?',
+        'Conte primeiro das 21 horas até a meia-noite. Depois, da meia-noite até as 7.',
         rodadaDoAno(
           {
             tipo: 'relogio',
             modo: 'ponteiros',
-            inicio: 580,
-            alvo: 615,
-            passo: 5,
+            inicio: 1260,
+            alvo: 420,
+            passo: 30,
             mostraAlvo: false,
           },
-          'Isso! 20 minutos até as 10:00 e mais 15: 10:15.',
+          'Isso! Das 21 até a meia-noite são 3 horas. Da meia-noite até as 7, mais 7. São 10 horas.',
           {
             cartao: {
-              brinquedo: 'Ande 35 minutos, de 5 em 5.',
+              brinquedo:
+                'O relógio marca 21 horas, 9 da noite. Ande de 1 em 1 hora até as 7 e conte.',
               opcoes: [
-                ['9:75', 'Depois de 60 minutos, a hora vira.'],
-                ['9:35', 'O trem chega depois de sair.'],
-                ['10:05', 'Andou só 25 minutos.'],
-                ['10:15', ''],
-                ['10:35', 'Contou os 35 a partir das 10.'],
+                [7, 'Sete horas é só depois da meia-noite.'],
+                [10, ''],
+                [11, 'Contou também a hora da saída. Conte só as horas que passam.'],
+                [14, 'Fez 21 menos 7. O trem anda para a frente e passa da meia-noite.'],
+                [28, 'Somou 21 e 7. Conte as horas que passam.'],
               ],
             },
           },
@@ -889,28 +890,25 @@ const JOGOS: readonly (readonly [string, readonly RodadaEscrita[]])[] = [
     'clube-dos-detetives',
     [
       [
-        'Cada criança rega a horta num dia. Descubra o dia de cada uma.',
-        'Comece por quem foi antes de todos.',
+        'Quem chegou primeiro à festa? Toque nos nomes, na ordem em que chegaram.',
+        'Ninguém chegou antes de uma delas. Leia as pistas e procure quem é.',
         rodadaDoAno(
           {
-            tipo: 'separar',
-            itens: textos('Ana', 'Beto', 'Caio', 'Duda'),
-            destinos: textos('segunda', 'terça', 'quarta', 'quinta'),
+            tipo: 'ordenar',
+            itens: textos('Debinha', 'Dedé', 'Zappy', 'Helena'),
             pistas: [
-              'Ana regou antes de todos.',
-              'Duda regou no dia seguinte ao da Ana.',
-              'Beto não regou na quinta.',
+              'Debinha chegou depois de Dedé e antes de Zappy.',
+              'Helena chegou antes de Dedé.',
             ],
-            unico: true,
           },
-          'Isso! Ana na segunda, Duda na terça, Beto na quarta e Caio na quinta.',
+          'Isso! Helena chegou primeiro. Depois vieram Dedé, Debinha e Zappy.',
           {
-            certo: [0, 2, 3, 1],
+            certo: [3, 1, 0, 2],
             porItem: [
-              'Quem vem antes de todos fica no primeiro dia.',
-              'Beto não fica na quinta. Que outro dia sobrou?',
-              'Caio fica com o dia que sobrou.',
-              'O dia seguinte ao da Ana.',
+              'Debinha chegou depois de Dedé e antes de Zappy.',
+              'Helena chegou antes de Dedé. E Debinha, depois dele.',
+              'Debinha chegou antes de Zappy.',
+              'Helena chegou antes de Dedé.',
             ],
           },
         ),
@@ -953,23 +951,23 @@ const JOGOS: readonly (readonly [string, readonly RodadaEscrita[]])[] = [
         ),
       ],
       [
-        'Ana: “Foi o Beto.” Beto: “Não fui eu.” Caio: “Não fui eu.” Só um disse a verdade. Quem comeu o bolo?',
+        'Debinha: “Foi Dedé.” Dedé: “Não fui eu.” Zappy: “Não fui eu.” Só um disse a verdade. Quem comeu o bolo?',
         'Suponha que foi cada um e conte as frases verdadeiras.',
         rodadaDoAno(
           {
             tipo: 'separar',
-            itens: textos('Ana: “Foi o Beto.”', 'Beto: “Não fui eu.”', 'Caio: “Não fui eu.”'),
+            itens: textos('Debinha: “Foi Dedé.”', 'Dedé: “Não fui eu.”', 'Zappy: “Não fui eu.”'),
             destinos: textos('verdade', 'mentira'),
           },
-          'Isso! Se foi o Caio, só a frase do Beto é verdade.',
+          'Isso! Se foi Zappy, só a frase de Dedé é verdade.',
           {
             certo: [1, 0, 1],
             cartao: {
-              brinquedo: 'Suponha que foi o Caio e separe as três frases. Quantas são verdade?',
+              brinquedo: 'Suponha que foi Zappy e separe as três frases. Quantas são verdade?',
               opcoes: [
-                ['Ana', 'Então Beto e Caio diriam a verdade: seriam dois.'],
-                ['Beto', 'Então Ana e Caio diriam a verdade: seriam dois.'],
-                ['Caio', ''],
+                ['Debinha', 'Então Dedé e Zappy diriam a verdade: seriam dois.'],
+                ['Dedé', 'Então Debinha e Zappy diriam a verdade: seriam dois.'],
+                ['Zappy', ''],
                 ['os três juntos', 'As frases falam de uma pessoa só.'],
                 ['não dá para saber', 'Teste um por um. Só um caso deixa uma verdade.'],
               ],

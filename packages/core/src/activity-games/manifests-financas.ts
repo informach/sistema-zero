@@ -32,9 +32,9 @@ const SKILL_OF_ISLAND: Partial<Record<FaiscaFinCatalogActivity['island'], string
 /** Orientação da equipe: o que o jogo faz, o objetivo (rumo à OLITEF) e o que observar. */
 const TEAM: Record<number, readonly [string, string, string]> = {
   1: [
-    'A criança arrasta (ou toca na moedinha e depois na fruta) uma moedinha por fruta e paga no botão Pagar. Rodadas: trocar quatro moedinhas e contar quantas frutas (4); o pedido da vovó, duas maçãs e uma banana com cinco moedinhas (sobram 2); pão, suco e maçã com três moedinhas, com o pirulito fora da lista.',
+    'A criança arrasta (ou toca na moedinha e depois na fruta) uma moedinha por fruta e paga no botão Pagar. Rodadas: trocar quatro moedinhas e contar quantas frutas (4); a nota de dois reais vale quantas moedas de um real (2); pão, suco e duas maçãs com seis moedinhas, com o pirulito fora da lista (sobram 2).',
     'Objetivo: a troca e a correspondência um a um, primeira ideia de dinheiro como meio de troca. Base das questões de compra e troco da OLITEF e da OBMEP Mirim.',
-    'Observe se a criança passa uma moedinha de cada vez e se para quando a lista acaba. Na rodada 2, veja se conta a sobra sem recontar tudo.',
+    'Observe se a criança passa uma moedinha de cada vez e se para quando a lista acaba. Na rodada 3, veja se conta a sobra sem recontar tudo.',
   ],
   2: [
     'Prateleira com preços em bolinhas: a criança põe na sacola e paga. Rodadas: duas coisas diferentes que cabem em cinco moedinhas (o bolo de quatro só cabe com a maçã); suco e maçã com quatro moedinhas (sobra 1); quatro moedinhas, com a bola de quatro como armadilha (só bolo e pirulito cabem).',
@@ -47,9 +47,9 @@ const TEAM: Record<number, readonly [string, string, string]> = {
     'Querer não é errado: observe se a criança justifica pela situação. Pergunte por que deixou o brinquedo de fora.',
   ],
   4: [
-    'O mesmo produto nas barracas do Sol e da Lua, com preços diferentes. Rodadas: um suco (Lua mais barata); suco e pão, cada um mais barato numa barraca (gasta 4 de 6); maçã, suco e pão com cinco moedinhas e a pergunta da sobra (1).',
+    'O mesmo produto nas barracas do Sol e da Lua, com preços diferentes. Rodadas: um suco (Lua mais barata); o menor preço entre 21, 12 e 19 reais, com barras de dez (12); maçã, suco e pão com cinco moedinhas e a pergunta da sobra (1).',
     'Objetivo: comparar preços e escolher onde comprar, com o troco como verificação. Tema recorrente na OLITEF (pesquisa de preço).',
-    'Observe se a criança compara os dois preços antes de tocar e se, na rodada 2, escolhe a barraca de cada coisa separadamente.',
+    'Observe se a criança compara os dois preços antes de tocar e se, na rodada 3, escolhe a barraca de cada coisa separadamente.',
   ],
   5: [
     'O cofrinho dia a dia: a cada dia chegam moedinhas e a criança guarda ou gasta numa tentação. Rodadas: bola de seis com duas por dia; carrinho de três com uma por dia e o sorvete no caminho; prever com cartas em quantos dias a bola cabe (3).',

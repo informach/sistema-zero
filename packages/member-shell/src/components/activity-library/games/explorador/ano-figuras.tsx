@@ -254,6 +254,15 @@ const DESENHOS: Readonly<Record<AnoFigura, ReactNode>> = {
     </>
   ),
   bolinha: <BolaArte cor="#38bdf8" className="size-full" />,
+  moeda: (
+    <>
+      <circle cx="50" cy="50" r="42" fill="#fde68a" stroke="#b98100" strokeWidth="6" />
+      <circle cx="50" cy="50" r="28" fill="#e2e8f0" stroke="#b98100" strokeWidth="4" />
+      <text x="50" y="62" textAnchor="middle" fontSize="36" fontWeight="800" fill="#0f172a">
+        1
+      </text>
+    </>
+  ),
   flor: (
     <>
       <path d="M50 58v36" stroke="#3a9d4c" strokeWidth="6" strokeLinecap="round" />
@@ -441,6 +450,7 @@ export const ANO_NOME: Readonly<Record<AnoFigura, string>> = {
   uva: 'uva',
   laranja: 'laranja',
   bolinha: 'bolinha',
+  moeda: 'moeda de 1 real',
   flor: 'flor',
   lapis: 'lápis',
   meia: 'meia',

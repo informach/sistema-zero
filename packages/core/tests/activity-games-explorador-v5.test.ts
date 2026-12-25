@@ -105,7 +105,7 @@ describe('catálogo do Explorador Avançado, acampamento 5', () => {
     const cases = [
       [17, 1, 0, '4 são as datas: 29, 30, 1 e 2. Os dias são os pulos.'],
       [18, 2, 0, 'Contou deitado e em pé como diferentes.'],
-      [18, 2, 4, 'Com largura 5 sobra quadradinho: não fecha.'],
+      [18, 2, 4, 'Com largura 5 sobram quadradinhos: não fecha.'],
     ] as const
     for (const [number, right, wrong, why] of cases) {
       const item = at(number, 2)
@@ -377,9 +377,11 @@ describe('V18 · Ninguém tem contorno menor', () => {
     })
   })
 
-  test('R3: o brinquedo é o álbum com 12 quadradinhos', () => {
+  test('R3: o brinquedo é o álbum com 24 quadradinhos', () => {
     const item = at(18, 2)
-    expect(check(item, { album: ['1x12', '2x6', '3x4'] })).toMatchObject({ result: 'not_yet' })
+    expect(check(item, { album: ['1x24', '2x12', '3x8', '4x6'] })).toMatchObject({
+      result: 'not_yet',
+    })
     expect(() => check(item, { achei: true })).toThrow()
     const solution = item.solution as { card: { answer: number; reasons: readonly string[] } }
     expect(

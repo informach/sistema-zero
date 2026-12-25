@@ -22,6 +22,7 @@ import {
   evaluateActivityInteraction,
   isActivityInteractionAnswered,
 } from '../src/activity-interactions/evaluate'
+import { rodadaAntigaDaFaisca } from './fixtures/faisca-rodadas-antigas'
 
 type Point = [number, number]
 
@@ -214,6 +215,9 @@ function solvedPlay(item: FaiscaCatalogRound): FaiscaGamePlay {
         more: solution.more ?? null,
       }
     }
+    case 'pergunta':
+      if (solution.mechanic !== 'pergunta') break
+      return { mechanic: 'pergunta', carta: solution.certa }
     case 'cubos3d':
       if (solution.mechanic !== 'cubos3d') break
       return { mechanic: 'cubos3d', answer: solution.answer }
@@ -343,7 +347,7 @@ describe('erros típicos recebem devolutiva e marcas', () => {
   })
 
   test('montagem: sobreposição e peça sem girar', () => {
-    const item = find('duas-pecas-um-quadrado', 2)
+    const item = rodadaAntigaDaFaisca('b7.3')
     const overlap = run(item, {
       mechanic: 'montagem',
       placed: [
@@ -354,6 +358,20 @@ describe('erros típicos recebem devolutiva e marcas', () => {
     })
     expect(overlap.result).toBe('not_yet')
     expect(overlap.marks).toContain('celula-1,0')
+  })
+
+  test('montagem: o quadrado de nove casas pede girar a segunda peça', () => {
+    const item = find('duas-pecas-um-quadrado', 2)
+    if (item.config.mechanic !== 'montagem') throw new Error('mecânica')
+    expect(item.config.pieces).toHaveLength(2)
+    expect(item.config.pieces.map(({ cells }) => cells.length)).toEqual([6, 3])
+    const verde = { id: 'verde', x: 0, y: 0, turns: 0 }
+    for (const x of [0, 1, 2])
+      for (const y of [0, 1, 2])
+        expect(
+          run(item, { mechanic: 'montagem', placed: [verde, { id: 'roxa', x, y, turns: 0 }] })
+            .result,
+        ).toBe('not_yet')
   })
 
   test('medir: a pegadinha da cobrinha que vai mais longe', () => {
@@ -367,7 +385,7 @@ describe('erros típicos recebem devolutiva e marcas', () => {
   })
 
   test('sequência: o intruso é marcado', () => {
-    const item = find('o-que-vem-primeiro', 2)
+    const item = find('o-que-vem-primeiro', 1)
     const result = run(item, {
       mechanic: 'sequencia',
       slots: ['ovos', 'lagarta', 'pintinho', 'borboleta'],
@@ -406,7 +424,7 @@ describe('erros típicos recebem devolutiva e marcas', () => {
   })
 
   test('desenho: rodinha com quantidade errada é marcada', () => {
-    const item = find('mostre-do-seu-jeito', 1)
+    const item = rodadaAntigaDaFaisca('b12.2')
     if (item.config.mechanic !== 'desenho') throw new Error('mecânica')
     const points = item.config.items.slice(0, 2).map((entry) => [entry.x, entry.y] as Point)
     const result = run(item, {
@@ -498,8 +516,9 @@ describe('trilha pública do Básico', () => {
     for (const [index, activity] of FAISCA_BASICO_ACTIVITIES.entries()) {
       const stop = FAISCA_BASICO_STOPS[index]
       if (!stop) throw new Error(`parada ${index + 1} ausente`)
-      const mechanics = new Set(activity.rounds.map((round) => round.config.mechanic))
-      expect(mechanics.size).toBe(1)
+      // A rodada de assunto do 1º ano sem brinquedo próprio é uma pergunta com três cartas.
+      for (const { config } of activity.rounds)
+        expect([stop.mechanic, 'pergunta']).toContain(config.mechanic)
       expect(stop).toEqual({
         number: activity.number,
         title: activity.title,

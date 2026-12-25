@@ -1,14 +1,14 @@
-[warm, playful voice] Lia trouxe moedas para comprar o lanche.
+[warm, playful voice] Debinha trouxe moedas para comprar o lanche.
 
-[warm, playful voice] Lia pagou o suco com uma nota de cinco. E o troco?
+[warm, playful voice] O lanche custa 8 reais. Debinha pagou com uma nota de 20. E o troco?
 
 [warm, playful voice] Escolha um lanche sem gastar o dinheiro da volta.
 
-[warm, playful voice] O dinheiro ajuda a trocar e a comparar preços. Duas moedas de 50 centavos valem 1 real. Quatro de 25 centavos também.
+[warm, playful voice] O dinheiro ajuda a trocar e a comparar preços. O real é o dinheiro do Brasil. Duas moedas de 50 centavos valem 1 real. Quatro de 25 centavos também.
 
 [warm, playful voice] Coloque a maçã na cesta e veja a carteira.
 
-[warm, playful voice] Lia pagou a maçã. Quantas moedas sobraram na carteira?
+[warm, playful voice] Debinha pagou a maçã. Quantas moedas sobraram na carteira?
 
 [warm, playful voice] 4
 
@@ -20,15 +20,19 @@
 
 [warm, playful voice] Você trocou 2 moedas pelo lanche. Ficaram 4 na carteira.
 
-[warm, playful voice] O suco custa 2. Lia pagou com 5. Monte o troco.
+[warm, playful voice] O lanche custa 8 reais. Debinha pagou com 20. Monte o troco com as notas.
 
 [warm, playful voice] Qual é o valor do troco?
 
-[warm, playful voice] 2
+[warm, playful voice] 12
 
-[warm, playful voice] Junte o preço e o troco. A soma precisa dar cinco.
+[warm, playful voice] 8
 
-[warm, playful voice] A nota vale cinco. Duas moedas pagam o suco. As outras três voltam como troco.
+[warm, playful voice] 20
+
+[warm, playful voice] Comece no 8, que é o preço. Conte até chegar a 20.
+
+[warm, playful voice] 20 menos 8 dá 12. O troco tem 12 reais: uma nota de 10 e uma de 2.
 
 [warm, playful voice] Leve 2 itens. Guarde pelo menos 2 moedas para voltar.
 
@@ -42,7 +46,7 @@
 
 [warm, playful voice] Você escolheu dois itens e ainda tem dinheiro para voltar.
 
-[warm, playful voice] Lia vai pagar a padaria. Vamos acompanhar as duas contas.
+[warm, playful voice] Debinha vai pagar a padaria. Vamos acompanhar as duas contas.
 
 [warm, playful voice] A padaria já tinha dinheiro antes do Pix.
 
@@ -50,23 +54,23 @@
 
 [warm, playful voice] O saldo é o que há na conta. O Pix leva dinheiro entre contas de bancos ou de outras instituições. Antes de enviar, confira o nome de quem vai receber.
 
-[warm, playful voice] Envie 2 moedas da conta de Lia à padaria.
+[warm, playful voice] Envie 2 moedas da conta de Debinha à padaria.
 
-[warm, playful voice] Quanto ficou com Lia?
+[warm, playful voice] Quanto ficou com Debinha?
 
-[warm, playful voice] Lia enviou moedas. Conte só as que continuam na conta dela.
+[warm, playful voice] Debinha enviou moedas. Conte só as que continuam na conta dela.
 
-[warm, playful voice] Lia ficou com 4 e a padaria com 2. O Pix moveu o dinheiro entre contas.
+[warm, playful voice] Debinha ficou com 4 e a padaria com 2. O Pix moveu o dinheiro entre contas.
 
-[warm, playful voice] Envie 3 moedas da conta de Lia à padaria.
+[warm, playful voice] Envie 3 moedas da conta de Debinha à padaria.
 
 [warm, playful voice] Quanto a padaria tem agora?
 
 [warm, playful voice] Conte as moedas que já estavam na padaria e as que chegaram.
 
-[warm, playful voice] Lia ficou com 5 e a padaria com 4. O Pix moveu o dinheiro entre contas.
+[warm, playful voice] Debinha ficou com 5 e a padaria com 4. O Pix moveu o dinheiro entre contas.
 
-[warm, playful voice] Envie 4 moedas da conta de Lia à padaria.
+[warm, playful voice] Envie 4 moedas da conta de Debinha à padaria.
 
 [warm, playful voice] Quanto há nas duas contas juntas?
 
@@ -74,27 +78,25 @@
 
 [warm, playful voice] 11
 
-[warm, playful voice] 8
-
 [warm, playful voice] 9
 
 [warm, playful voice] Nenhuma moeda sumiu. Junte as duas contas.
 
-[warm, playful voice] Lia ficou com 3 e a padaria com 6. O Pix moveu o dinheiro entre contas.
+[warm, playful voice] Debinha ficou com 3 e a padaria com 6. O Pix moveu o dinheiro entre contas.
 
-[warm, playful voice] Lia vai passear. O que levar depende do dia.
+[warm, playful voice] Debinha vai passear. O que levar depende do dia.
 
-[warm, playful voice] Lia recebeu dois recados antes do passeio.
+[warm, playful voice] Debinha recebeu dois recados antes do passeio.
 
 [warm, playful voice] A previsão do tempo mudou. O que vai na mochila?
 
-[warm, playful voice] O que faz falta muda com a situação. Uma propaganda pode dar vontade de comprar. O que ajuda Lia agora?
+[warm, playful voice] O que faz falta muda com a situação. Uma propaganda pode dar vontade de comprar. O que ajuda Debinha agora?
 
 [warm, playful voice] Tempo de hoje
 
 [warm, playful voice] A chuva começou no caminho.
 
-[warm, playful voice] Plano de Lia
+[warm, playful voice] Plano de Debinha
 
 [warm, playful voice] Jogar bola ao chegar ao parque.
 
@@ -122,13 +124,13 @@
 
 [warm, playful voice] As duas pistas conferem. Capa. Começou a chover. Bola. É hora do futebol.
 
-[warm, playful voice] Confira o tempo e o plano de Lia.
+[warm, playful voice] Confira o tempo e o plano de Debinha.
 
-[warm, playful voice] Lia quer jogar bola. Começou a chover. O que a mantém seca?
+[warm, playful voice] Debinha quer jogar bola. Começou a chover. O que a mantém seca?
 
 [warm, playful voice] As duas
 
-[warm, playful voice] Pense no que Lia precisa fazer agora.
+[warm, playful voice] Pense no que Debinha precisa fazer agora.
 
 [warm, playful voice] A capa protege da chuva. A bola ajuda no jogo. A necessidade muda com a situação.
 
@@ -147,6 +149,8 @@
 [warm, playful voice] Junte a venda ao início. Retire só o custo dos copos.
 
 [warm, playful voice] Havia 3. Entraram 4 e saíram 2. Restaram 5 moedas.
+
+[warm, playful voice] 2
 
 [warm, playful voice] Havia 5. Entraram 2 e saíram 4. Restaram 3 moedas.
 
@@ -178,7 +182,7 @@
 
 [warm, playful voice] Nas duas lojas cada maçã custa 3. Deu empate.
 
-[warm, playful voice] Lia quer uma bicicleta. Parte do valor já está no cofre.
+[warm, playful voice] Debinha quer uma bicicleta. Parte do valor já está no cofre.
 
 [warm, playful voice] O cofre começa com menos moedas.
 
@@ -242,7 +246,7 @@
 
 [warm, playful voice] Oito fichas em quatro grupos iguais dão duas em cada um. Então 25% de 8 é 2.
 
-[warm, playful voice] A loja deu 25% de desconto num brinquedo de 8 moedas.
+[warm, playful voice] O brinquedo custa 8 moedas. A etiqueta diz: 25% de desconto.
 
 [warm, playful voice] Agora um brinquedo de 10 moedas vai subir 10%.
 
@@ -250,21 +254,21 @@
 
 [warm, playful voice] Um desconto tira parte do preço. O próximo aumento usa o preço que ficou. 10% é uma de dez partes iguais.
 
-[warm, playful voice] Aplique o desconto de 25% ao preço da vitrine.
+[warm, playful voice] 25% é uma de quatro partes iguais. Reparta 8 em quatro partes. Depois aplique a etiqueta.
+
+[warm, playful voice] Quantas moedas saíram do preço?
+
+[warm, playful voice] Reparta as 8 moedas em quatro grupos iguais. Quantas ficam em um grupo?
+
+[warm, playful voice] 25% de 8 é 2. Saíram 2 moedas e o preço ficou em 6.
+
+[warm, playful voice] 10% é uma de dez partes iguais. Reparta 10 em dez partes. Depois aplique a etiqueta.
 
 [warm, playful voice] Qual é o preço final?
 
-[warm, playful voice] 25% é uma de quatro partes iguais. Uma parte de 8 vale 2.
-
-[warm, playful voice] 25% de 8 é 2. O preço foi de 8 para 6.
-
-[warm, playful voice] Aplique o aumento de 10% ao preço da vitrine.
-
-[warm, playful voice] 12
-
 [warm, playful voice] 13
 
-[warm, playful voice] 10% é uma de dez partes iguais. Uma parte de 10 vale 1.
+[warm, playful voice] Reparta as 10 moedas em dez grupos iguais. Junte mais um grupo ao preço.
 
 [warm, playful voice] 10% de 10 é 1. O preço foi de 10 para 11.
 
@@ -278,9 +282,9 @@
 
 [warm, playful voice] Agora o primeiro grupo tem três moedas.
 
-[warm, playful voice] Vamos acompanhar uma rodada a mais de juros simples.
+[warm, playful voice] Debinha emprestou 10 moedas. O juro simples é de 10% ao mês.
 
-[warm, playful voice] Nos juros simples, o acréscimo de cada período usa o valor do começo.
+[warm, playful voice] Juro é o que se paga a mais por usar dinheiro emprestado. No juro simples, a conta usa sempre o valor do começo: entra o mesmo tanto em cada mês.
 
 [warm, playful voice] Toque em Avançar rodada 2 vezes. Veja: entram sempre 2 moedas.
 
@@ -294,11 +298,13 @@
 
 [warm, playful voice] Sempre entraram 3. O total chegou a 9.
 
-[warm, playful voice] Toque em Avançar rodada 3 vezes. Veja: entram sempre 2 moedas.
+[warm, playful voice] 10% de 10 é 1. Avance duas vezes. Cada vez é um mês.
 
-[warm, playful voice] Quantas moedas há depois de 3 rodadas?
+[warm, playful voice] Quantas moedas Debinha recebe depois de 2 meses?
 
-[warm, playful voice] Sempre entraram 2. O total chegou a 8.
+[warm, playful voice] Uma de dez partes iguais de 10 é 1. Some essa parte em cada mês.
+
+[warm, playful voice] 10% de 10 é 1. Em dois meses entraram 2. O total chegou a 12.
 
 [warm, playful voice] Nos juros compostos, o que cresceu passa a fazer parte do grupo.
 
@@ -318,6 +324,8 @@
 
 [warm, playful voice] Toque em Avançar rodada 3 vezes. Veja: entra o mesmo tanto que já está lá.
 
+[warm, playful voice] Quantas moedas há depois de 3 rodadas?
+
 [warm, playful voice] 18
 
 [warm, playful voice] 14
@@ -330,7 +338,7 @@
 
 [warm, playful voice] O saldo dobrou em cada rodada. Chegou a 16.
 
-[warm, playful voice] Léo viu uma prestação pequena. Vamos descobrir o custo inteiro.
+[warm, playful voice] Dedé viu uma prestação pequena. Vamos descobrir o custo inteiro.
 
 [warm, playful voice] Agora são três meses de pagamentos.
 
@@ -358,7 +366,7 @@
 
 [warm, playful voice] O pão e o suco mudaram de preço.
 
-[warm, playful voice] Lia vai comprar a mesma cesta no mês seguinte.
+[warm, playful voice] Debinha vai comprar a mesma cesta no mês seguinte.
 
 [warm, playful voice] A cesta é um exemplo. Para medir a inflação, observamos muitos preços ao longo do tempo. Um pão sozinho não basta.
 
@@ -380,61 +388,59 @@
 
 [warm, playful voice] A cesta passou de 8 para 6. Para medir inflação, observamos muitos preços ao longo do tempo.
 
-[warm, playful voice] O Banco Central tem um grupo que decide a meta da taxa básica de juros.
+[warm, playful voice] O Banco Central tem um grupo que decide a meta da Selic, a principal taxa de juros do Brasil.
 
 [warm, playful voice] O jornal da vila misturou o nome do grupo e o da taxa.
 
-[warm, playful voice] Chegou uma notícia sobre a taxa básica de juros.
+[warm, playful voice] O Copom aumentou a meta da Selic. O empréstimo da vila também mudou.
 
-[warm, playful voice] O Copom faz parte do Banco Central. Ele define a meta da Selic, que serve de referência para os juros.
-
-[warm, playful voice] Dentro do Banco Central
-
-[warm, playful voice] O Copom se reúne para decidir a meta.
-
-[warm, playful voice] Selic
-
-[warm, playful voice] É a taxa básica de juros.
+[warm, playful voice] Selic é a principal taxa de juros do Brasil. O Copom é o grupo do Banco Central que decide a meta dela. Quando a Selic sobe, pegar dinheiro emprestado costuma ficar mais caro.
 
 [warm, playful voice] Copom
 
-[warm, playful voice] Grupo do Banco Central que decide a meta.
+[warm, playful voice] Decidiu aumentar a meta da Selic.
 
-[warm, playful voice] Taxa básica de juros do Brasil.
+[warm, playful voice] Empréstimo
+
+[warm, playful voice] Antes o juro era de 3 moedas. Agora é de 4.
+
+[warm, playful voice] Selic
+
+[warm, playful voice] Grupo do Banco Central que decide a meta da Selic.
+
+[warm, playful voice] Principal taxa de juros do Brasil.
 
 [warm, playful voice] Quem se reúne para decidir?
 
 [warm, playful voice] Qual taxa tem a meta decidida?
 
-[warm, playful voice] Leia de novo: “Grupo do Banco Central que decide a meta”. Qual placa combina?
+[warm, playful voice] Leia de novo: “Grupo do Banco Central que decide a meta da Selic”. Qual placa combina?
 
-[warm, playful voice] Você ligou as duas placas! Copom. Grupo do Banco Central que decide a meta. Selic. Taxa básica de juros do Brasil.
+[warm, playful voice] Você ligou as duas placas! Copom. Grupo do Banco Central que decide a meta da Selic. Selic. Principal taxa de juros do Brasil.
 
 [warm, playful voice] Leia o recado de novo: “Quem se reúne para decidir?”. Qual carimbo combina?
 
 [warm, playful voice] As duas pistas conferem. Copom. Quem se reúne para decidir? Selic. Qual taxa tem a meta decidida?
 
-[warm, playful voice] Abra os dois cartões. Um deles conta onde a meta é decidida.
+[warm, playful voice] Abra os dois cartões. Veja o que mudou no juro do empréstimo.
 
-[warm, playful voice] Uma notícia diz que a meta da Selic mudou. Quem decidiu a nova meta?
+[warm, playful voice] A Selic subiu. Pegar dinheiro emprestado ficou como?
 
-[warm, playful voice] A loja
+[warm, playful voice] Mais barato
 
-[warm, playful voice] O Copom
+[warm, playful voice] Mais caro
 
-[warm, playful voice] O mercado da vila
+[warm, playful voice] O juro é o que se paga a mais. Compare 3 moedas com 4 moedas.
 
-[warm, playful voice] Procure o grupo que se reúne no Banco Central.
+[warm, playful voice] O juro passou de 3 para 4 moedas. Quando a Selic sobe, o empréstimo costuma ficar mais caro.
 
-[warm, playful voice] O Copom decide a meta da Selic. O preço de cada loja é outra decisão.
-
-[warm, playful voice] O PIB mede o valor do que foi produzido para uso final em um lugar e período.
+[warm, playful voice] O PIB é o valor de tudo o que o país produz em um ano. O que foi feito antes não entra de novo.
 
 [warm, playful voice] Uma pipa nova e uma bola usada chegaram à feira.
 
 [warm, playful voice] O jornal quer contar só o que a vila produziu hoje.
 
-[warm, playful voice] O PIB soma o valor de bens e serviços finais produzidos em um lugar e período. Ele não mostra como a renda se divide.
+[warm, playful voice] PIB é o valor de tudo o que o país produz em um ano. Ele não mostra como esse valor se divide entre as pessoas.
 
 [warm, playful voice] Pão feito hoje
 
@@ -472,15 +478,15 @@
 
 [warm, playful voice] O pão acrescenta 4. A bola já existia. O PIB sozinho não conta como as pessoas vivem.
 
-[warm, playful voice] Lia quer uma pipa. Ela pode separar parte do que ganhou.
+[warm, playful voice] Debinha quer uma pipa. Ela pode separar parte do que ganhou.
 
-[warm, playful voice] Lia quer um lanche hoje e uma pipa depois.
+[warm, playful voice] Debinha quer um lanche hoje e uma pipa depois.
 
-[warm, playful voice] Lia separou parte da mesada. O que isso nos conta?
+[warm, playful voice] Debinha separou parte da mesada. O que isso nos conta?
 
-[warm, playful voice] Poupar é guardar para depois. Investir é aplicar recursos com um objetivo. O resultado pode variar.
+[warm, playful voice] Poupar é guardar para depois. Investir é pôr o dinheiro para tentar crescer. Ele pode crescer ou diminuir.
 
-[warm, playful voice] Pote de Lia
+[warm, playful voice] Pote de Debinha
 
 [warm, playful voice] Três fichas ficaram para depois.
 
@@ -508,9 +514,9 @@
 
 [warm, playful voice] As duas pistas conferem. Poupar. Separar duas fichas para a pipa. Gastar. Pagar pelo lanche de hoje.
 
-[warm, playful voice] Abra os dois cartões. Veja o pote de Lia e o rendimento.
+[warm, playful voice] Abra os dois cartões. Veja o pote de Debinha e o rendimento.
 
-[warm, playful voice] Lia guardou três fichas em casa. O que ela já fez?
+[warm, playful voice] Debinha guardou três fichas em casa. O que ela já fez?
 
 [warm, playful voice] Poupou
 
@@ -520,9 +526,9 @@
 
 [warm, playful voice] Observe se ela separou algo para depois.
 
-[warm, playful voice] Poupar é separar. Investir é aplicar recursos buscando um resultado, com regras e riscos.
+[warm, playful voice] Poupar é separar para depois. Investir é outra coisa: é pôr o dinheiro para tentar crescer, e isso tem riscos.
 
-[warm, playful voice] Lia precisa das fichas no dia marcado. Algumas caixas ficam fechadas até depois.
+[warm, playful voice] Debinha precisa das fichas no dia marcado. Algumas caixas ficam fechadas até depois.
 
 [warm, playful voice] A festa foi adiantada. Confira os dias de abertura.
 
@@ -550,17 +556,17 @@
 
 [warm, playful voice] Na renda fixa, a regra do rendimento aparece logo no começo.
 
-[warm, playful voice] Lia recebeu duas regras de rendimento.
+[warm, playful voice] Debinha recebeu duas regras de rendimento.
 
 [warm, playful voice] Antes de assinar, procure o que já está combinado.
 
-[warm, playful voice] Prefixada já está decidida. Pós-fixada segue um número, como o CDI. Híbrida junta as duas. Renda fixa também tem riscos.
+[warm, playful voice] Na prefixada, a taxa já está decidida. A pós-fixada segue um número, como o CDI, a taxa de juros dos empréstimos entre bancos. A híbrida junta as duas.
 
-[warm, playful voice] Papel de Lia
+[warm, playful voice] Papel de Debinha
 
 [warm, playful voice] A taxa foi escrita no começo.
 
-[warm, playful voice] Papel de Léo
+[warm, playful voice] Papel de Dedé
 
 [warm, playful voice] A regra segue um índice que pode mudar.
 
@@ -596,7 +602,7 @@
 
 [warm, playful voice] Procure o que os dois contratos informam desde o começo.
 
-[warm, playful voice] A regra é conhecida. O valor pode depender de um índice e há risco de quem deve não pagar.
+[warm, playful voice] A regra é conhecida no começo. O valor final pode mudar, e quem recebeu o dinheiro pode não pagar.
 
 [warm, playful voice] Os índices ajudam a observar mudanças nos preços.
 
@@ -604,17 +610,15 @@
 
 [warm, playful voice] Dois índices do mesmo mês deram resultados diferentes.
 
-[warm, playful voice] IPCA e IGP-M medem preços de formas diferentes. Selic e CDI são referências de juros.
+[warm, playful voice] Inflação é quando os preços sobem. O IPCA mede os preços do que as famílias compram. O IGP-M junta também preços de fábricas e de obras.
 
 [warm, playful voice] IPCA
 
-[warm, playful voice] Pesquisa gastos de consumo das famílias.
+[warm, playful voice] Mede os preços do que as famílias compram.
 
 [warm, playful voice] IGP-M
 
 [warm, playful voice] Junta também preços das fábricas e das obras.
-
-[warm, playful voice] Acompanha preços do consumo das famílias.
 
 [warm, playful voice] Junta preços de fábricas, de lojas e de obras.
 
@@ -622,13 +626,13 @@
 
 [warm, playful voice] Pesquisa com fábricas e obras.
 
-[warm, playful voice] Leia de novo: “Acompanha preços do consumo das famílias”. Qual placa combina?
+[warm, playful voice] Leia de novo: “Mede os preços do que as famílias compram”. Qual placa combina?
 
-[warm, playful voice] Você ligou as duas placas! IPCA. Acompanha preços do consumo das famílias. IGP-M. Junta preços de fábricas, de lojas e de obras.
+[warm, playful voice] Você ligou as duas placas! IPCA. Mede os preços do que as famílias compram. IGP-M. Junta preços de fábricas, de lojas e de obras.
 
 [warm, playful voice] Leia o recado de novo: “Pesquisa de preços para famílias”. Qual carimbo combina?
 
-[warm, playful voice] O IPCA olha as compras das famílias. O IGP-M olha também fábricas e obras.
+[warm, playful voice] As duas pistas conferem. IPCA. Pesquisa de preços para famílias. IGP-M. Pesquisa com fábricas e obras.
 
 [warm, playful voice] Abra os dois cartões. Veja quais preços cada índice pesquisa.
 
@@ -642,45 +646,45 @@
 
 [warm, playful voice] Veja quais preços entram em cada pesquisa.
 
-[warm, playful voice] Os dois medem inflação com métodos e grupos de preços diferentes. O CDI serve de referência para juros.
+[warm, playful voice] Os dois medem a inflação, mas olham grupos de preços diferentes.
 
 [warm, playful voice] Uma atitude e uma conta podem ter nomes parecidos.
 
-[warm, playful voice] Compare o que Lia fez com o produto oferecido no banco.
+[warm, playful voice] Compare o que Debinha fez com a conta oferecida no banco.
 
-[warm, playful voice] Lia escolheu um envelope para guardar a mesada.
+[warm, playful voice] Debinha escolheu um envelope para guardar a mesada.
 
-[warm, playful voice] Poupar é uma ação. A poupança é uma aplicação. O rendimento segue regras ligadas à Selic e à Taxa Referencial.
+[warm, playful voice] Poupar é guardar uma parte para depois. Poupança é uma conta do banco em que o dinheiro rende todo mês.
 
 [warm, playful voice] Envelope
 
-[warm, playful voice] Lia separou parte da mesada.
+[warm, playful voice] Debinha separou parte da mesada.
 
 [warm, playful voice] Caderneta
 
-[warm, playful voice] É uma aplicação. É preciso abrir uma conta de poupança.
+[warm, playful voice] É preciso abrir uma conta de poupança no banco.
 
 [warm, playful voice] Poupança
 
 [warm, playful voice] Separar para usar depois.
 
-[warm, playful voice] Aplicação com regras de rendimento.
+[warm, playful voice] Conta do banco em que o dinheiro rende.
 
 [warm, playful voice] Guardar fichas num pote.
 
-[warm, playful voice] Caderneta aberta numa instituição.
+[warm, playful voice] Caderneta aberta no banco.
 
 [warm, playful voice] Leia de novo: “Separar para usar depois”. Qual placa combina?
 
-[warm, playful voice] Você ligou as duas placas! Poupar. Separar para usar depois. Poupança. Aplicação com regras de rendimento.
+[warm, playful voice] Você ligou as duas placas! Poupar. Separar para usar depois. Poupança. Conta do banco em que o dinheiro rende.
 
 [warm, playful voice] Leia o recado de novo: “Guardar fichas num pote”. Qual carimbo combina?
 
-[warm, playful voice] As duas pistas conferem. Poupar. Guardar fichas num pote. Poupança. Caderneta aberta numa instituição.
+[warm, playful voice] As duas pistas conferem. Poupar. Guardar fichas num pote. Poupança. Caderneta aberta no banco.
 
 [warm, playful voice] Abra os dois cartões. Um fala do envelope. O outro fala da caderneta.
 
-[warm, playful voice] Lia separou parte da mesada num envelope. O que sabemos?
+[warm, playful voice] Debinha separou parte da mesada num envelope. O que sabemos?
 
 [warm, playful voice] Ela abriu uma conta
 
@@ -690,91 +694,91 @@
 
 [warm, playful voice] Procure a diferença entre fazer algo e abrir um produto.
 
-[warm, playful voice] Lia poupou. Dá para poupar mesmo sem ter uma caderneta de poupança.
+[warm, playful voice] Debinha poupou. Dá para poupar mesmo sem ter uma caderneta de poupança.
 
-[warm, playful voice] Em um título público federal, alguém empresta e o Tesouro recebe.
+[warm, playful voice] O governo pede dinheiro emprestado. Quem empresta recebe um papel: o título público.
 
 [warm, playful voice] Há duas pessoas nessa história. Quem ficou de pagar?
 
 [warm, playful voice] A compra foi pela internet. Vamos seguir o dinheiro.
 
-[warm, playful voice] Quem compra um título público empresta ao Tesouro Nacional. O Tesouro Direto é o programa para comprar esses títulos pela internet.
+[warm, playful voice] Título público é um empréstimo que você faz ao governo. O Tesouro Nacional recebe o dinheiro e depois devolve. O Tesouro Direto é o programa para comprar esses títulos pela internet.
 
 [warm, playful voice] Tesouro Direto
 
-[warm, playful voice] Lia usou esse caminho para comprar o título.
+[warm, playful voice] É o programa que Debinha usou para comprar o título.
 
 [warm, playful voice] Tesouro Nacional
 
-[warm, playful voice] Emitiu o título e vai pagar a dívida.
+[warm, playful voice] Recebeu o dinheiro e vai devolver.
 
 [warm, playful voice] Quem empresta
 
-[warm, playful voice] Compra o título com seus recursos.
+[warm, playful voice] Compra o título com o seu dinheiro.
 
-[warm, playful voice] Recebe e assume o compromisso.
+[warm, playful voice] Recebe o dinheiro e promete devolver.
 
-[warm, playful voice] Lia comprou um título público.
+[warm, playful voice] Debinha comprou um título público.
 
-[warm, playful voice] Representa o governo federal nessa dívida.
+[warm, playful voice] Cuida do dinheiro do governo.
 
-[warm, playful voice] Leia de novo: “Compra o título com seus recursos”. Qual placa combina?
+[warm, playful voice] Leia de novo: “Compra o título com o seu dinheiro”. Qual placa combina?
 
-[warm, playful voice] Você ligou as duas placas! Quem empresta. Compra o título com seus recursos. Tesouro Nacional. Recebe e assume o compromisso.
+[warm, playful voice] Você ligou as duas placas! Quem empresta. Compra o título com o seu dinheiro. Tesouro Nacional. Recebe o dinheiro e promete devolver.
 
-[warm, playful voice] Leia o recado de novo: “Lia comprou um título público”. Qual carimbo combina?
+[warm, playful voice] Leia o recado de novo: “Debinha comprou um título público”. Qual carimbo combina?
 
-[warm, playful voice] As duas pistas conferem. Quem empresta. Lia comprou um título público. Tesouro Nacional. Representa o governo federal nessa dívida.
+[warm, playful voice] As duas pistas conferem. Quem empresta. Debinha comprou um título público. Tesouro Nacional. Cuida do dinheiro do governo.
 
 [warm, playful voice] Abra os dois cartões. Veja o que o Tesouro Direto faz e o que o Tesouro Nacional faz.
 
-[warm, playful voice] Lia comprou um título pelo Tesouro Direto. Quem vai devolver o dinheiro?
+[warm, playful voice] Debinha comprou um título pelo Tesouro Direto. Quem vai devolver o dinheiro?
 
 [warm, playful voice] O celular
 
-[warm, playful voice] Lia
+[warm, playful voice] Debinha
 
 [warm, playful voice] Separe o caminho da compra de quem recebeu o empréstimo.
 
-[warm, playful voice] O Tesouro Nacional recebeu o empréstimo e devolve o dinheiro. O Tesouro Direto é o caminho da compra.
+[warm, playful voice] O Tesouro Nacional recebeu o empréstimo e devolve o dinheiro. O Tesouro Direto é o programa da compra.
 
-[warm, playful voice] CDB é um papel que registra um empréstimo ao banco que o emitiu.
+[warm, playful voice] CDB é um empréstimo que você faz ao banco.
 
-[warm, playful voice] Chegaram dois recibos. Quem emitiu cada um?
+[warm, playful voice] Chegaram dois recibos. Quem vai devolver o dinheiro de cada um?
 
 [warm, playful voice] O nome do aplicativo é diferente do nome do banco.
 
-[warm, playful voice] No CDB, quem recebe o empréstimo é o banco que emite o papel. Na debênture, quem recebe é uma empresa.
+[warm, playful voice] CDB: empréstimo que você faz ao banco. Debênture: empréstimo que você faz a uma empresa. Quem recebeu o dinheiro é quem devolve.
 
 [warm, playful voice] Aplicativo
 
-[warm, playful voice] Mostra títulos de vários bancos.
+[warm, playful voice] Mostra CDBs de vários bancos.
 
 [warm, playful voice] Banco Sol
 
-[warm, playful voice] Emitiu o CDB que Lia comprou.
+[warm, playful voice] Recebe o dinheiro do CDB que Debinha comprou.
 
-[warm, playful voice] Banco emissor
+[warm, playful voice] Banco
 
 [warm, playful voice] Recebe o dinheiro de um CDB.
 
-[warm, playful voice] Recebe o dinheiro de um título público federal.
+[warm, playful voice] Recebe o dinheiro de um título público.
 
-[warm, playful voice] Emitiu o CDB de Lia.
+[warm, playful voice] Vai devolver o CDB de Debinha.
 
-[warm, playful voice] Emitiu o título público de Léo.
+[warm, playful voice] Vai devolver o título público de Dedé.
 
 [warm, playful voice] Leia de novo: “Recebe o dinheiro de um CDB”. Qual placa combina?
 
-[warm, playful voice] Você ligou as duas placas! Banco emissor. Recebe o dinheiro de um CDB. Tesouro Nacional. Recebe o dinheiro de um título público federal.
+[warm, playful voice] Você ligou as duas placas! Banco. Recebe o dinheiro de um CDB. Tesouro Nacional. Recebe o dinheiro de um título público.
 
-[warm, playful voice] Leia o recado de novo: “Emitiu o CDB de Lia”. Qual carimbo combina?
+[warm, playful voice] Leia o recado de novo: “Vai devolver o CDB de Debinha”. Qual carimbo combina?
 
-[warm, playful voice] As duas pistas conferem. Banco emissor. Emitiu o CDB de Lia. Tesouro Nacional. Emitiu o título público de Léo.
+[warm, playful voice] As duas pistas conferem. Banco. Vai devolver o CDB de Debinha. Tesouro Nacional. Vai devolver o título público de Dedé.
 
 [warm, playful voice] Abra os dois cartões. Veja o que o aplicativo faz e o que o Banco Sol faz.
 
-[warm, playful voice] O aplicativo mostra um CDB do Banco Sol. A quem Lia empresta ao comprar esse CDB?
+[warm, playful voice] O aplicativo mostra um CDB do Banco Sol. A quem Debinha empresta ao comprar esse CDB?
 
 [warm, playful voice] Ao aplicativo
 
@@ -782,45 +786,43 @@
 
 [warm, playful voice] Ao Banco Sol
 
-[warm, playful voice] Veja o nome de quem emitiu o papel.
+[warm, playful voice] Veja o nome de quem recebeu o dinheiro.
 
-[warm, playful voice] O banco que emite o CDB recebe o empréstimo e assume a obrigação de pagar.
+[warm, playful voice] O Banco Sol recebeu o empréstimo. É ele que promete devolver o dinheiro.
 
-[warm, playful voice] Uma proteção pode ter condições e um limite de valor.
+[warm, playful voice] O FGC protege o dinheiro de quem guardou no banco. Essa proteção tem regras e limite.
 
-[warm, playful voice] O escudo tem regras para cada produto.
+[warm, playful voice] Chegaram dois recados. Em qual deles o escudo do FGC ajuda?
 
 [warm, playful voice] Há mais fichas do que espaços no escudo.
 
-[warm, playful voice] O FGC é uma proteção com regras. Elas dizem quais produtos entram, quais instituições participam e até quanto ele cobre.
+[warm, playful voice] FGC é o Fundo Garantidor de Créditos. Se o banco quebrar, ele devolve o dinheiro da poupança e do CDB, até um limite.
 
-[warm, playful voice] Produto aceito
+[warm, playful voice] Limite do escudo
 
 [warm, playful voice] O escudo protege até cinco fichas.
 
-[warm, playful voice] Depósito
+[warm, playful voice] A família guardou sete fichas.
 
-[warm, playful voice] A família colocou sete fichas.
+[warm, playful voice] Protegido
 
-[warm, playful voice] Coberto
+[warm, playful voice] Sem proteção
 
-[warm, playful voice] Fora da cobertura
+[warm, playful voice] Poupança e CDB: o FGC protege, até um limite.
 
-[warm, playful voice] O produto e a instituição atendem às regras.
+[warm, playful voice] Ações e fundos: o FGC não protege.
 
-[warm, playful voice] O produto não está na lista.
+[warm, playful voice] O banco quebrou. O dinheiro estava na poupança.
 
-[warm, playful voice] Dentro do limite e das regras.
+[warm, playful voice] O preço da ação caiu na bolsa.
 
-[warm, playful voice] Produto excluído pelo regulamento.
+[warm, playful voice] Leia de novo: “Poupança e CDB: o FGC protege, até um limite”. Qual placa combina?
 
-[warm, playful voice] Leia de novo: “O produto e a instituição atendem às regras”. Qual placa combina?
+[warm, playful voice] Você ligou as duas placas! Protegido. Poupança e CDB: o FGC protege, até um limite. Sem proteção. Ações e fundos: o FGC não protege.
 
-[warm, playful voice] Você ligou as duas placas! Coberto. O produto e a instituição atendem às regras. Fora da cobertura. O produto não está na lista.
+[warm, playful voice] Leia o recado de novo: “O banco quebrou. O dinheiro estava na poupança”. Qual carimbo combina?
 
-[warm, playful voice] Leia o recado de novo: “Dentro do limite e das regras”. Qual carimbo combina?
-
-[warm, playful voice] As duas pistas conferem. Coberto. Dentro do limite e das regras. Fora da cobertura. Produto excluído pelo regulamento.
+[warm, playful voice] As duas pistas conferem. Protegido. O banco quebrou. O dinheiro estava na poupança. Sem proteção. O preço da ação caiu na bolsa.
 
 [warm, playful voice] Confira o limite do escudo e o que foi depositado.
 
@@ -828,69 +830,67 @@
 
 [warm, playful voice] Cubra cinco das sete fichas. Conte as outras.
 
-[warm, playful voice] Duas ficam fora do limite do jogo. Na vida real, confira produto, instituição, limites e condições.
+[warm, playful voice] O escudo cobre cinco das sete fichas. Duas ficam de fora. O FGC protege até um limite.
 
 [warm, playful voice] A loja pode pedir emprestado ou receber um novo sócio.
 
 [warm, playful voice] Uma loja pode pedir emprestado ou ter um novo sócio.
 
-[warm, playful voice] Lia comprou uma pequena parte de uma loja.
+[warm, playful voice] Debinha comprou uma pequena parte de uma loja.
 
-[warm, playful voice] Quem compra uma ação vira sócio. O preço sobe e desce: isso é renda variável. A empresa pode repartir lucros como dividendos.
-
-[warm, playful voice] Empréstimo
+[warm, playful voice] Ação é um pedacinho de uma empresa. Quem compra vira sócio. O preço sobe e desce: isso é renda variável. A empresa pode repartir o lucro com os sócios. Essa parte do lucro se chama dividendo.
 
 [warm, playful voice] Há um compromisso de devolver o dinheiro.
 
 [warm, playful voice] Ação
 
-[warm, playful voice] O dono tem uma parte da empresa.
+[warm, playful voice] É um pedacinho da empresa. Pode render dividendo, uma parte do lucro.
 
 [warm, playful voice] Dívida
 
 [warm, playful voice] Tem uma promessa de pagamento.
 
-[warm, playful voice] É uma pequena parte da empresa.
+[warm, playful voice] É um pedacinho da empresa.
 
 [warm, playful voice] Vai devolver o valor combinado.
 
-[warm, playful voice] Lia virou sócia da empresa.
+[warm, playful voice] Debinha virou sócia da empresa.
 
 [warm, playful voice] Leia de novo: “Tem uma promessa de pagamento”. Qual placa combina?
 
-[warm, playful voice] Você ligou as duas placas! Dívida. Tem uma promessa de pagamento. Ação. É uma pequena parte da empresa.
+[warm, playful voice] Você ligou as duas placas! Dívida. Tem uma promessa de pagamento. Ação. É um pedacinho da empresa.
 
 [warm, playful voice] Leia o recado de novo: “Vai devolver o valor combinado”. Qual carimbo combina?
 
-[warm, playful voice] As duas pistas conferem. Dívida. Vai devolver o valor combinado. Ação. Lia virou sócia da empresa.
+[warm, playful voice] As duas pistas conferem. Dívida. Vai devolver o valor combinado. Ação. Debinha virou sócia da empresa.
 
 [warm, playful voice] Abra os dois cartões. Um fala de empréstimo. O outro fala de ação.
 
-[warm, playful voice] Lia comprou uma ação. O que ela passou a ter?
+[warm, playful voice] Debinha comprou uma ação. O que ela passou a ter?
 
 [warm, playful voice] Uma promessa de lucro
 
 [warm, playful voice] Um empréstimo
 
-[warm, playful voice] Uma participação
+[warm, playful voice] Um pedacinho da loja
 
 [warm, playful voice] Abra o cartão da ação e leia o que o dono tem.
 
-[warm, playful voice] Uma ação dá participação na empresa. Pode ganhar ou perder valor.
+[warm, playful voice] A ação é um pedacinho da loja. O preço pode subir ou cair. Quando há lucro, ele pode ser repartido em dividendos.
 
-[warm, playful voice] Um lugar para negociar e uma medida para acompanhar.
+[warm, playful voice] A bolsa tem um lugar para comprar e vender ações e um placar para acompanhar.
 
-[warm, playful voice] Uma placa mostra onde negociar. A outra mede o resultado.
+[warm, playful voice] Uma placa mostra onde comprar ações. A outra é o placar.
 
 [warm, playful voice] O placar subiu. O que aconteceu em cada loja?
 
-[warm, playful voice] A B3 organiza negociações. O Ibovespa mostra como foi um conjunto de ações. Cada uma pode seguir um caminho.
+[warm, playful voice] A B3 é a bolsa do Brasil. O Ibovespa é um placar: mostra se um grupo de ações subiu ou caiu. Cada ação pode seguir outro caminho.
 
-[warm, playful voice] Loja de Lia
+[warm, playful voice] Loja de Debinha
 
 [warm, playful voice] A ação subiu três moedas.
 
-[warm, playful voice] Loja de Léo
+[warm, playful voice] Loja de Dedé
 
 [warm, playful voice] A ação caiu uma moeda.
 
@@ -898,21 +898,21 @@
 
 [warm, playful voice] Ibovespa
 
-[warm, playful voice] Instituição que organiza mercados.
+[warm, playful voice] A bolsa do Brasil, onde se compram e vendem ações.
 
-[warm, playful voice] Índice de um conjunto de ações.
+[warm, playful voice] O placar de um grupo de ações.
 
-[warm, playful voice] Lugar para negociar ações.
+[warm, playful voice] Lugar para comprar e vender ações.
 
-[warm, playful voice] Medida do desempenho da carteira.
+[warm, playful voice] Mostra se o grupo subiu ou caiu.
 
-[warm, playful voice] Leia de novo: “Instituição que organiza mercados”. Qual placa combina?
+[warm, playful voice] Leia de novo: “A bolsa do Brasil, onde se compram e vendem ações”. Qual placa combina?
 
-[warm, playful voice] Você ligou as duas placas! B3. Instituição que organiza mercados. Ibovespa. Índice de um conjunto de ações.
+[warm, playful voice] Você ligou as duas placas! B3. A bolsa do Brasil, onde se compram e vendem ações. Ibovespa. O placar de um grupo de ações.
 
-[warm, playful voice] Leia o recado de novo: “Lugar para negociar ações”. Qual carimbo combina?
+[warm, playful voice] Leia o recado de novo: “Lugar para comprar e vender ações”. Qual carimbo combina?
 
-[warm, playful voice] As duas pistas conferem. B3. Lugar para negociar ações. Ibovespa. Medida do desempenho da carteira.
+[warm, playful voice] As duas pistas conferem. B3. Lugar para comprar e vender ações. Ibovespa. Mostra se o grupo subiu ou caiu.
 
 [warm, playful voice] Abra as duas lojas e compare as mudanças.
 
@@ -922,11 +922,11 @@
 
 [warm, playful voice] Só as baratas
 
-[warm, playful voice] Um índice acompanha um conjunto. Pense nas partes.
+[warm, playful voice] O placar olha um grupo de ações. Veja cada loja: as duas subiram?
 
-[warm, playful voice] O índice pode subir com algumas ações em queda. A B3 é a instituição.
+[warm, playful voice] O placar pode subir com algumas ações em queda. O Ibovespa mostra o grupo, não cada loja.
 
-[warm, playful voice] A loja mandou uma mensagem. Lia vai olhar os detalhes com calma.
+[warm, playful voice] A loja mandou uma mensagem. Debinha vai olhar os detalhes com calma.
 
 [warm, playful voice] A oferta pequena se repete por vários meses.
 
@@ -962,15 +962,15 @@
 
 [warm, playful voice] Com os mesmos números, podemos descobrir coisas diferentes.
 
-[warm, playful voice] Lia quer saber só quanto saiu da carteira.
+[warm, playful voice] Debinha quer saber só quanto saiu da carteira.
 
-[warm, playful voice] Lia sabe o gasto e a sobra. Quanto tinha antes?
+[warm, playful voice] Debinha sabe o gasto e a sobra. Quanto tinha antes?
 
 [warm, playful voice] Releia a pergunta. Aponte os dados que importam. No final, volte ao que deixou em dúvida.
 
 [warm, playful voice] Descubra a sobra. Abra as pistas.
 
-[warm, playful voice] Quantas moedas Lia ainda tem na carteira?
+[warm, playful voice] Quantas moedas Debinha ainda tem na carteira?
 
 [warm, playful voice] Procure se a pergunta pede o começo, a saída ou o que ficou.
 
@@ -984,11 +984,11 @@
 
 [warm, playful voice] Descubra quanto saiu e quanto sobrou.
 
-[warm, playful voice] Quanto Lia tinha antes de gastar?
+[warm, playful voice] Quanto Debinha tinha antes de gastar?
 
 [warm, playful voice] Some as moedas que ficaram e as que saíram.
 
-[warm, playful voice] Lia gastou quatro e ficou com cinco. Antes da compra, tinha nove.
+[warm, playful voice] Debinha gastou quatro e ficou com cinco. Antes da compra, tinha nove.
 
 [warm, playful voice] Há equipes diferentes para acompanhar cada área do mercado.
 
@@ -996,7 +996,7 @@
 
 [warm, playful voice] Chegou uma dúvida sobre o mercado de ações.
 
-[warm, playful voice] O Banco Central supervisiona bancos. A CVM cuida do mercado de ações e de outros investimentos. A Susep cuida dos seguros. A Previc cuida de alguns planos de aposentadoria.
+[warm, playful voice] O Banco Central confere se os bancos seguem as regras. A CVM cuida das ações e de outros investimentos. A Susep cuida dos seguros. A Previc cuida de alguns planos de aposentadoria.
 
 [warm, playful voice] Susep e Previc
 
@@ -1008,21 +1008,21 @@
 
 [warm, playful voice] Banco Central
 
-[warm, playful voice] Supervisiona bancos.
+[warm, playful voice] Confere se os bancos seguem as regras.
 
-[warm, playful voice] Cuida do mercado de ações e de outros investimentos.
+[warm, playful voice] Cuida das ações e de outros investimentos.
 
-[warm, playful voice] Acompanha instituições bancárias.
+[warm, playful voice] O assunto é um banco.
 
-[warm, playful voice] Supervisiona o mercado de ações.
+[warm, playful voice] O assunto é uma ação da bolsa.
 
-[warm, playful voice] Leia de novo: “Supervisiona bancos”. Qual placa combina?
+[warm, playful voice] Leia de novo: “Confere se os bancos seguem as regras”. Qual placa combina?
 
-[warm, playful voice] Você ligou as duas placas! Banco Central. Supervisiona bancos. CVM. Cuida do mercado de ações e de outros investimentos.
+[warm, playful voice] Você ligou as duas placas! Banco Central. Confere se os bancos seguem as regras. CVM. Cuida das ações e de outros investimentos.
 
-[warm, playful voice] Leia o recado de novo: “Acompanha instituições bancárias”. Qual carimbo combina?
+[warm, playful voice] Leia o recado de novo: “O assunto é um banco”. Qual carimbo combina?
 
-[warm, playful voice] As duas pistas conferem. Banco Central. Acompanha instituições bancárias. CVM. Supervisiona o mercado de ações.
+[warm, playful voice] As duas pistas conferem. Banco Central. O assunto é um banco. CVM. O assunto é uma ação da bolsa.
 
 [warm, playful voice] Abra os dois cartões. Veja de que assunto cada grupo cuida.
 
@@ -1034,67 +1034,61 @@
 
 [warm, playful voice] Volte aos dois cartões. Procure o que mostra uma ação.
 
-[warm, playful voice] A CVM cuida do mercado de ações e de outros investimentos. Cada supervisor tem seu campo.
+[warm, playful voice] A CVM cuida das ações e de outros investimentos. Cada grupo tem o seu assunto.
 
 [warm, playful voice] Um nome curto pode apontar uma regra diferente.
 
 [warm, playful voice] Cada sigla é uma pista para entender a regra.
 
-[warm, playful voice] Um novo recibo traz as letras T e R.
+[warm, playful voice] Debinha e Dedé guardaram o mesmo valor. As regras são diferentes.
 
-[warm, playful voice] Cada sigla aponta uma referência. A TR, a Taxa Referencial, é um número que entra na conta da poupança. Descubra a referência da regra antes de comparar dois rendimentos.
+[warm, playful voice] CDI é a taxa de juros dos empréstimos entre bancos. 100% do CDI é ele inteiro. 50% do CDI é a metade. TR é a Taxa Referencial. Ela entra na conta da poupança.
 
-[warm, playful voice] Letra T
+[warm, playful voice] 100% do CDI
 
-[warm, playful voice] A primeira palavra é taxa.
+[warm, playful voice] Debinha ganhou 10 moedas.
 
-[warm, playful voice] Letra R
+[warm, playful voice] 50% do CDI
 
-[warm, playful voice] A segunda palavra vem de referência.
+[warm, playful voice] Dedé guardou o mesmo valor. Ele recebe a metade.
 
 [warm, playful voice] CDI
 
-[warm, playful voice] Referência para juros.
+[warm, playful voice] Taxa de juros dos empréstimos entre bancos.
 
-[warm, playful voice] Índice de inflação.
+[warm, playful voice] Um banco emprestou a outro banco.
 
-[warm, playful voice] Regra ligada aos juros entre bancos.
+[warm, playful voice] O preço da cesta de compras mudou.
 
-[warm, playful voice] Mudança de preços para as famílias.
+[warm, playful voice] Leia de novo: “Taxa de juros dos empréstimos entre bancos”. Qual placa combina?
 
-[warm, playful voice] Leia de novo: “Referência para juros”. Qual placa combina?
+[warm, playful voice] Você ligou as duas placas! CDI. Taxa de juros dos empréstimos entre bancos. IPCA. Mede os preços do que as famílias compram.
 
-[warm, playful voice] Você ligou as duas placas! CDI. Referência para juros. IPCA. Índice de inflação.
+[warm, playful voice] Leia o recado de novo: “Um banco emprestou a outro banco”. Qual carimbo combina?
 
-[warm, playful voice] Leia o recado de novo: “Regra ligada aos juros entre bancos”. Qual carimbo combina?
+[warm, playful voice] As duas pistas conferem. CDI. Um banco emprestou a outro banco. IPCA. O preço da cesta de compras mudou.
 
-[warm, playful voice] As duas pistas conferem. CDI. Regra ligada aos juros entre bancos. IPCA. Mudança de preços para as famílias.
+[warm, playful voice] Abra os dois cartões. Compare 100% com 50% do CDI.
 
-[warm, playful voice] Abra as duas letras e junte as palavras.
+[warm, playful voice] Quantas moedas Dedé ganhou com 50% do CDI?
 
-[warm, playful voice] O que significa TR?
+[warm, playful voice] 50
 
-[warm, playful voice] Troca rápida
+[warm, playful voice] 50% é a metade. Reparta as 10 moedas de Debinha em dois grupos iguais.
 
-[warm, playful voice] Total recebido
+[warm, playful voice] 50% é a metade. A metade de 10 é 5. Dedé ganhou 5 moedas.
 
-[warm, playful voice] Taxa Referencial
+[warm, playful voice] Na poupança, dá para tirar o dinheiro em qualquer dia. O rendimento só entra no dia do aniversário.
 
-[warm, playful voice] Junte a palavra do primeiro cartão com a do segundo.
+[warm, playful voice] Debinha quer sacar antes do aniversário da poupança.
 
-[warm, playful voice] TR é Taxa Referencial. CDI e IPCA têm outras funções.
+[warm, playful voice] Dá para tirar o dinheiro hoje. E o rendimento de amanhã?
 
-[warm, playful voice] Na poupança, o dia do saque e o do crédito do rendimento podem ser diferentes.
-
-[warm, playful voice] Lia quer sacar antes do aniversário da poupança.
-
-[warm, playful voice] O dinheiro está disponível. E o rendimento do ciclo?
-
-[warm, playful voice] Na poupança, o dia em que dá para sacar e a data do crédito de rendimento podem ser diferentes.
+[warm, playful voice] Saque é tirar o dinheiro da conta. Aniversário da poupança é o dia do mês em que o rendimento entra. Quem tira tudo antes fica sem o rendimento daquele mês.
 
 [warm, playful voice] Hoje
 
-[warm, playful voice] Lia retirou todo o dinheiro da poupança.
+[warm, playful voice] Debinha retirou todo o dinheiro da poupança.
 
 [warm, playful voice] Amanhã
 
@@ -1104,31 +1098,31 @@
 
 [warm, playful voice] Aniversário
 
-[warm, playful voice] Tirar dinheiro disponível.
+[warm, playful voice] Tirar o dinheiro da conta.
 
-[warm, playful voice] Data do crédito do ciclo da poupança.
+[warm, playful voice] Dia do mês em que o rendimento entra.
 
-[warm, playful voice] Lia tirou dinheiro hoje.
+[warm, playful voice] Debinha tirou dinheiro hoje.
 
-[warm, playful voice] O ciclo se completa amanhã.
+[warm, playful voice] O rendimento entra amanhã.
 
-[warm, playful voice] Leia de novo: “Tirar dinheiro disponível”. Qual placa combina?
+[warm, playful voice] Leia de novo: “Tirar o dinheiro da conta”. Qual placa combina?
 
-[warm, playful voice] Você ligou as duas placas! Saque. Tirar dinheiro disponível. Aniversário. Data do crédito do ciclo da poupança.
+[warm, playful voice] Você ligou as duas placas! Saque. Tirar o dinheiro da conta. Aniversário. Dia do mês em que o rendimento entra.
 
-[warm, playful voice] Leia o recado de novo: “Lia tirou dinheiro hoje”. Qual carimbo combina?
+[warm, playful voice] Leia o recado de novo: “Debinha tirou dinheiro hoje”. Qual carimbo combina?
 
-[warm, playful voice] As duas pistas conferem. Saque. Lia tirou dinheiro hoje. Aniversário. O ciclo se completa amanhã.
+[warm, playful voice] As duas pistas conferem. Saque. Debinha tirou dinheiro hoje. Aniversário. O rendimento entra amanhã.
 
-[warm, playful voice] Abra os dois cartões. Veja o que Lia fez hoje e o que seria amanhã.
+[warm, playful voice] Abra os dois cartões. Veja o que Debinha fez hoje e o que seria amanhã.
 
-[warm, playful voice] Lia recebe o rendimento do ciclo que ficou incompleto?
+[warm, playful voice] Debinha tirou tudo hoje. O rendimento de amanhã vai entrar?
 
 [warm, playful voice] Sempre em dobro
 
-[warm, playful voice] Observe se o ciclo já terminou.
+[warm, playful voice] O aniversário é amanhã. Hoje ainda ficou dinheiro na conta?
 
-[warm, playful voice] Poder sacar hoje não garante o rendimento do ciclo ainda incompleto.
+[warm, playful voice] Ela tirou tudo antes do aniversário. O rendimento desse mês não entra.
 
 [warm, playful voice] Cada título tem uma regra. Observe o que pode mudar.
 
@@ -1136,7 +1130,7 @@
 
 [warm, playful voice] Um terceiro título traz o sinal de mais.
 
-[warm, playful voice] O Prefixado tem taxa definida. O Tesouro Selic acompanha a Selic. O IPCA mais junta duas partes. Os cartões mostram quais.
+[warm, playful voice] No Prefixado, a taxa já fica decidida. O Tesouro Selic acompanha a Selic. O IPCA mais junta duas partes. Os cartões mostram quais.
 
 [warm, playful voice] Acompanha a inflação.
 
@@ -1148,21 +1142,21 @@
 
 [warm, playful voice] Tesouro Selic
 
-[warm, playful voice] Taxa definida no início.
+[warm, playful voice] A taxa já fica decidida na compra.
 
 [warm, playful voice] Acompanha a taxa Selic.
 
-[warm, playful voice] Tem taxa combinada até o fim.
+[warm, playful voice] A taxa é a mesma até o fim.
 
-[warm, playful voice] Varia com a referência de juros.
+[warm, playful voice] Se a Selic muda, o ganho muda.
 
-[warm, playful voice] Leia de novo: “Taxa definida no início”. Qual placa combina?
+[warm, playful voice] Leia de novo: “A taxa já fica decidida na compra”. Qual placa combina?
 
-[warm, playful voice] Você ligou as duas placas! Prefixado. Taxa definida no início. Tesouro Selic. Acompanha a taxa Selic.
+[warm, playful voice] Você ligou as duas placas! Prefixado. A taxa já fica decidida na compra. Tesouro Selic. Acompanha a taxa Selic.
 
-[warm, playful voice] Leia o recado de novo: “Tem taxa combinada até o fim”. Qual carimbo combina?
+[warm, playful voice] Leia o recado de novo: “A taxa é a mesma até o fim”. Qual carimbo combina?
 
-[warm, playful voice] As duas pistas conferem. Prefixado. Tem taxa combinada até o fim. Tesouro Selic. Varia com a referência de juros.
+[warm, playful voice] As duas pistas conferem. Prefixado. A taxa é a mesma até o fim. Tesouro Selic. Se a Selic muda, o ganho muda.
 
 [warm, playful voice] Abra os dois cartões. Veja o que é o IPCA e o que quer dizer o sinal de mais.
 
@@ -1176,7 +1170,7 @@
 
 [warm, playful voice] O IPCA acompanha preços. O sinal de mais indica outra parte.
 
-[warm, playful voice] IPCA+ combina a variação do IPCA com uma taxa definida. Vender antes do vencimento pode mudar o resultado.
+[warm, playful voice] O IPCA+ junta a inflação e uma taxa definida. Quem vende antes do fim pode receber outro valor.
 
 [warm, playful voice] Alguns títulos pagam uma renda mensal por vários anos depois da data escolhida.
 
@@ -1220,13 +1214,13 @@
 
 [warm, playful voice] O Educa+ distribui pagamentos por cinco anos. O RendA+ continua por vinte.
 
-[warm, playful voice] Tesouro Reserva e Tesouro Selic têm condições próprias. Confira os avisos.
+[warm, playful voice] Tesouro Reserva e Tesouro Selic têm regras diferentes. Confira os avisos.
 
 [warm, playful voice] Apareceu um aviso de manutenção.
 
 [warm, playful voice] A família precisa saber se pode retirar agora.
 
-[warm, playful voice] Tesouro Reserva e Tesouro Selic têm condições próprias. Confira horários e pausas de manutenção antes de contar com o dinheiro.
+[warm, playful voice] Tesouro Reserva e Tesouro Selic têm regras diferentes. Confira os horários e as pausas antes de contar com o dinheiro.
 
 [warm, playful voice] Aviso de hoje
 
@@ -1240,17 +1234,17 @@
 
 [warm, playful voice] Manutenção
 
-[warm, playful voice] A janela de acesso está aberta.
+[warm, playful voice] O serviço está aberto agora.
 
-[warm, playful voice] O serviço tem uma pausa.
+[warm, playful voice] O serviço está em pausa.
 
 [warm, playful voice] O sistema aceita o pedido agora.
 
 [warm, playful voice] O aviso pede para voltar depois.
 
-[warm, playful voice] Leia de novo: “A janela de acesso está aberta”. Qual placa combina?
+[warm, playful voice] Leia de novo: “O serviço está aberto agora”. Qual placa combina?
 
-[warm, playful voice] Você ligou as duas placas! Disponível. A janela de acesso está aberta. Manutenção. O serviço tem uma pausa.
+[warm, playful voice] Você ligou as duas placas! Disponível. O serviço está aberto agora. Manutenção. O serviço está em pausa.
 
 [warm, playful voice] Leia o recado de novo: “O sistema aceita o pedido agora”. Qual carimbo combina?
 
@@ -1258,129 +1252,127 @@
 
 [warm, playful voice] Abra os dois avisos do Tesouro Reserva.
 
-[warm, playful voice] O Tesouro Reserva tem acesso amplo. Isso garante que nunca haverá uma pausa?
+[warm, playful voice] O Tesouro Reserva abre em muitos horários. Isso garante que nunca haverá uma pausa?
 
 [warm, playful voice] Só em feriados
 
 [warm, playful voice] Leia os avisos daquele produto.
 
-[warm, playful voice] Há janelas de manutenção. Confira as regras do título usado e o horário.
+[warm, playful voice] Pode haver uma pausa para manutenção. Confira as regras do título e o horário.
 
-[warm, playful voice] LCI e LCA são títulos ligados a setores diferentes.
+[warm, playful voice] LCI e LCA são empréstimos que você faz ao banco. O banco usa o dinheiro de jeitos diferentes.
 
-[warm, playful voice] As letras finais dão pistas sobre o setor.
+[warm, playful voice] A última letra dá uma pista: I de imóvel e A de agro, que é o campo.
 
-[warm, playful voice] Lia comprou um título ligado a imóveis. E a casa?
+[warm, playful voice] Debinha comprou uma LCI. E a casa?
 
-[warm, playful voice] LCI e LCA são títulos de instituições financeiras. Um se liga ao crédito imobiliário e outro ao agronegócio.
-
-[warm, playful voice] Letra de crédito
-
-[warm, playful voice] É um título ligado ao crédito para imóveis.
-
-[warm, playful voice] Comprar uma casa
-
-[warm, playful voice] É adquirir o próprio imóvel.
+[warm, playful voice] LCI: o banco usa o dinheiro em empréstimos para casas. LCA: o banco usa o dinheiro em empréstimos para o campo.
 
 [warm, playful voice] LCI
 
+[warm, playful voice] Você empresta ao banco. Ele empresta para quem compra casas.
+
+[warm, playful voice] Comprar uma casa
+
+[warm, playful voice] A casa passa a ser de quem comprou.
+
 [warm, playful voice] LCA
 
-[warm, playful voice] Crédito imobiliário.
+[warm, playful voice] O banco usa o dinheiro em empréstimos para casas.
 
-[warm, playful voice] Crédito do agronegócio.
+[warm, playful voice] O banco usa o dinheiro em empréstimos para o campo.
 
-[warm, playful voice] Financiamento ligado a imóveis.
+[warm, playful voice] Ajudou uma família a comprar a casa.
 
-[warm, playful voice] Financiamento ligado ao campo.
+[warm, playful voice] Ajudou uma fazenda a plantar.
 
-[warm, playful voice] Leia de novo: “Crédito imobiliário”. Qual placa combina?
+[warm, playful voice] Leia de novo: “O banco usa o dinheiro em empréstimos para casas”. Qual placa combina?
 
-[warm, playful voice] Você ligou as duas placas! LCI. Crédito imobiliário. LCA. Crédito do agronegócio.
+[warm, playful voice] Você ligou as duas placas! LCI. O banco usa o dinheiro em empréstimos para casas. LCA. O banco usa o dinheiro em empréstimos para o campo.
 
-[warm, playful voice] Leia o recado de novo: “Financiamento ligado a imóveis”. Qual carimbo combina?
+[warm, playful voice] Leia o recado de novo: “Ajudou uma família a comprar a casa”. Qual carimbo combina?
 
-[warm, playful voice] As duas pistas conferem. LCI. Financiamento ligado a imóveis. LCA. Financiamento ligado ao campo.
+[warm, playful voice] As duas pistas conferem. LCI. Ajudou uma família a comprar a casa. LCA. Ajudou uma fazenda a plantar.
 
-[warm, playful voice] Abra os dois cartões. Um fala da letra de crédito. O outro fala da casa.
+[warm, playful voice] Abra os dois cartões. Um fala da LCI. O outro fala da casa.
 
-[warm, playful voice] Ao comprar uma LCI, Lia vira dona de uma casa?
+[warm, playful voice] Ao comprar uma LCI, Debinha vira dona de uma casa?
 
 [warm, playful voice] Só se morar nela
 
-[warm, playful voice] Uma letra de crédito é um título financeiro.
+[warm, playful voice] Na LCI, Debinha empresta dinheiro. Quem empresta recebe uma casa ou o dinheiro de volta?
 
-[warm, playful voice] A LCI é ligada ao crédito imobiliário. Ela não dá a propriedade de uma casa.
+[warm, playful voice] A LCI é um empréstimo ao banco. A casa é de quem comprou a casa.
 
-[warm, playful voice] Duas letras trocadas mudam a instituição do nosso exemplo.
+[warm, playful voice] Uma letra trocada muda quem recebe o dinheiro.
 
-[warm, playful voice] Os recibos vieram de instituições diferentes.
+[warm, playful voice] Dois recibos chegaram. Quem recebeu o dinheiro de cada um?
 
 [warm, playful voice] A cooperativa enviou um aviso de proteção.
 
-[warm, playful voice] O RDC é um depósito cooperativo. No exemplo, o RDB é bancário. O FGCoop protege, até um limite, os depósitos que a regra dele diz, nas cooperativas que fazem parte dele.
+[warm, playful voice] RDC: depósito numa cooperativa de crédito, um grupo de pessoas que se juntam para guardar e emprestar dinheiro. RDB: depósito num banco. O FGCoop protege depósitos das cooperativas, até um limite.
 
 [warm, playful voice] RDC
 
-[warm, playful voice] É um recibo de depósito da cooperativa.
+[warm, playful voice] É o recibo de um depósito na cooperativa.
 
 [warm, playful voice] RDB
 
-[warm, playful voice] Neste exemplo, é um recibo do banco.
+[warm, playful voice] É o recibo de um depósito no banco.
 
-[warm, playful voice] Depósito em cooperativa de crédito.
+[warm, playful voice] Depósito numa cooperativa de crédito.
 
-[warm, playful voice] Depósito bancário neste exemplo.
+[warm, playful voice] Depósito num banco.
 
-[warm, playful voice] Recibo de depósito cooperativo.
+[warm, playful voice] A cooperativa recebeu o dinheiro.
 
-[warm, playful voice] Recibo de depósito do banco.
+[warm, playful voice] O banco recebeu o dinheiro.
 
-[warm, playful voice] Leia de novo: “Depósito em cooperativa de crédito”. Qual placa combina?
+[warm, playful voice] Leia de novo: “Depósito numa cooperativa de crédito”. Qual placa combina?
 
-[warm, playful voice] Você ligou as duas placas! RDC. Depósito em cooperativa de crédito. RDB. Depósito bancário neste exemplo.
+[warm, playful voice] Você ligou as duas placas! RDC. Depósito numa cooperativa de crédito. RDB. Depósito num banco.
 
-[warm, playful voice] Leia o recado de novo: “Recibo de depósito cooperativo”. Qual carimbo combina?
+[warm, playful voice] Leia o recado de novo: “A cooperativa recebeu o dinheiro”. Qual carimbo combina?
 
-[warm, playful voice] As duas pistas conferem. RDC. Recibo de depósito cooperativo. RDB. Recibo de depósito do banco.
+[warm, playful voice] As duas pistas conferem. RDC. A cooperativa recebeu o dinheiro. RDB. O banco recebeu o dinheiro.
 
-[warm, playful voice] O FGCoop protege, até um limite, os depósitos que estão na regra dele. Abra os recibos.
+[warm, playful voice] O FGCoop protege depósitos das cooperativas, até um limite. Abra os recibos.
 
 [warm, playful voice] Qual recibo veio da cooperativa?
 
 [warm, playful voice] Procure o cartão das pessoas reunidas na cooperativa.
 
-[warm, playful voice] Aqui o RDC é cooperativo. A proteção pelo FGCoop depende das regras.
+[warm, playful voice] O RDC é da cooperativa. O FGCoop protege esse depósito, até um limite.
 
-[warm, playful voice] No mesmo aplicativo podem aparecer produtos com proteções diferentes.
+[warm, playful voice] O mesmo aplicativo pode vender um CDB e uma ação. A proteção é igual?
 
-[warm, playful voice] Uma instituição oferece dois produtos diferentes.
+[warm, playful voice] Um banco vende dois investimentos diferentes.
 
-[warm, playful voice] Duas aplicações estão na mesma vitrine.
+[warm, playful voice] O CDB e a ação estão na mesma vitrine.
 
-[warm, playful voice] O FGC cobre certos depósitos, dentro das regras. Uma ação continua sem essa garantia mesmo na vitrine de um banco.
+[warm, playful voice] FGC é o Fundo Garantidor de Créditos. Se o banco quebrar, ele devolve alguns depósitos, até um limite. A ação fica sem essa proteção, mesmo na vitrine de um banco.
 
 [warm, playful voice] CDB
 
-[warm, playful voice] Pode entrar na proteção do FGC se cumprir as regras.
+[warm, playful voice] O FGC protege o CDB que segue as regras, até um limite.
 
-[warm, playful voice] Não tem a garantia do FGC.
+[warm, playful voice] Não tem a proteção do FGC.
 
-[warm, playful voice] Pode ter cobertura do FGC nas condições previstas.
+[warm, playful voice] O FGC protege, até um limite.
 
-[warm, playful voice] Não tem a garantia ordinária do FGC.
+[warm, playful voice] O FGC não protege.
 
-[warm, playful voice] Depósito a prazo de banco associado.
+[warm, playful voice] Empréstimo que você faz ao banco.
 
-[warm, playful voice] Participação numa empresa.
+[warm, playful voice] Pedacinho de uma empresa.
 
-[warm, playful voice] Leia de novo: “Pode ter cobertura do FGC nas condições previstas”. Qual placa combina?
+[warm, playful voice] Leia de novo: “O FGC protege, até um limite”. Qual placa combina?
 
-[warm, playful voice] Você ligou as duas placas! CDB. Pode ter cobertura do FGC nas condições previstas. Ação. Não tem a garantia ordinária do FGC.
+[warm, playful voice] Você ligou as duas placas! CDB. O FGC protege, até um limite. Ação. O FGC não protege.
 
-[warm, playful voice] Leia o recado de novo: “Depósito a prazo de banco associado”. Qual carimbo combina?
+[warm, playful voice] Leia o recado de novo: “Empréstimo que você faz ao banco”. Qual carimbo combina?
 
-[warm, playful voice] As duas pistas conferem. CDB. Depósito a prazo de banco associado. Ação. Participação numa empresa.
+[warm, playful voice] As duas pistas conferem. CDB. Empréstimo que você faz ao banco. Ação. Pedacinho de uma empresa.
 
 [warm, playful voice] Abra os dois cartões. Veja o que vale para o CDB e o que vale para a ação.
 
@@ -1388,45 +1380,45 @@
 
 [warm, playful voice] Depende do aplicativo
 
-[warm, playful voice] Confira o produto e a instituição, além da vitrine.
+[warm, playful voice] Leia os dois cartões. O FGC protege os dois?
 
-[warm, playful voice] O FGC tem regras e limites. Estar no mesmo aplicativo não dá a mesma cobertura.
+[warm, playful voice] O FGC protege o CDB, até um limite. A ação fica de fora. Estar no mesmo aplicativo não muda isso.
 
-[warm, playful voice] Um fundo junta recursos. Abra a carteira para ver os investimentos.
+[warm, playful voice] Um fundo junta o dinheiro de muita gente. Abra a carteira para ver onde ele põe o dinheiro.
 
-[warm, playful voice] O que os fundos têm dentro da carteira?
+[warm, playful voice] Onde cada fundo põe o dinheiro?
 
 [warm, playful voice] Dois nomes parecidos podem esconder escolhas diferentes.
 
-[warm, playful voice] O FII se liga ao setor imobiliário. O Fiagro se liga às cadeias do agronegócio. Cada fundo escolhe onde aplicar o dinheiro.
+[warm, playful voice] FII: fundo ligado a prédios e lojas. Fiagro: fundo ligado ao campo. Um fundo junta o dinheiro de muita gente.
 
 [warm, playful voice] Fundo A
 
-[warm, playful voice] O dinheiro vai para imóveis.
+[warm, playful voice] O dinheiro vai para prédios e lojas.
 
 [warm, playful voice] Fundo B
 
-[warm, playful voice] A carteira está ligada ao campo.
+[warm, playful voice] O dinheiro vai para o campo.
 
 [warm, playful voice] FII
 
 [warm, playful voice] Fiagro
 
-[warm, playful voice] Ativos ligados a imóveis.
+[warm, playful voice] Fundo ligado a prédios e lojas.
 
-[warm, playful voice] Ativos das cadeias do agronegócio.
+[warm, playful voice] Fundo ligado ao campo.
 
-[warm, playful voice] Carteira com prédios para aluguel.
+[warm, playful voice] O dinheiro vai para prédios de aluguel.
 
-[warm, playful voice] Carteira ligada à produção rural.
+[warm, playful voice] O dinheiro vai para fazendas.
 
-[warm, playful voice] Leia de novo: “Ativos ligados a imóveis”. Qual placa combina?
+[warm, playful voice] Leia de novo: “Fundo ligado a prédios e lojas”. Qual placa combina?
 
-[warm, playful voice] Você ligou as duas placas! FII. Ativos ligados a imóveis. Fiagro. Ativos das cadeias do agronegócio.
+[warm, playful voice] Você ligou as duas placas! FII. Fundo ligado a prédios e lojas. Fiagro. Fundo ligado ao campo.
 
-[warm, playful voice] Leia o recado de novo: “Carteira com prédios para aluguel”. Qual carimbo combina?
+[warm, playful voice] Leia o recado de novo: “O dinheiro vai para prédios de aluguel”. Qual carimbo combina?
 
-[warm, playful voice] As duas pistas conferem. FII. Carteira com prédios para aluguel. Fiagro. Carteira ligada à produção rural.
+[warm, playful voice] As duas pistas conferem. FII. O dinheiro vai para prédios de aluguel. Fiagro. O dinheiro vai para fazendas.
 
 [warm, playful voice] Abra os dois cartões. Veja para onde vai o dinheiro de cada fundo.
 
@@ -1440,15 +1432,15 @@
 
 [warm, playful voice] Confira o que há dentro de cada fundo.
 
-[warm, playful voice] A carteira e as regras mostram os ativos e a proposta de cada fundo.
+[warm, playful voice] A carteira mostra onde o fundo põe o dinheiro. O nome sozinho não conta tudo.
 
-[warm, playful voice] Os papéis podem acompanhar uma medida ou representar outro ativo.
+[warm, playful voice] Um papel pode seguir um placar ou representar algo de outro país.
 
-[warm, playful voice] Um fundo e um certificado chegaram à vila.
+[warm, playful voice] Um fundo e um papel chegaram à vila.
 
-[warm, playful voice] Dois fundos acompanham índices diferentes.
+[warm, playful voice] Dois fundos têm ETF no nome.
 
-[warm, playful voice] O ETF busca seguir um índice. Um BDR é um certificado negociado no Brasil que representa um ativo do exterior.
+[warm, playful voice] ETF: fundo que segue um índice, como o Ibovespa. BDR: papel vendido aqui que representa algo de outro país.
 
 [warm, playful voice] ETF de ações
 
@@ -1456,27 +1448,27 @@
 
 [warm, playful voice] ETF de renda fixa
 
-[warm, playful voice] Segue um grupo de títulos de dívida.
+[warm, playful voice] Segue um grupo de títulos.
 
 [warm, playful voice] ETF
 
 [warm, playful voice] BDR
 
-[warm, playful voice] Fundo que busca seguir um índice.
+[warm, playful voice] Fundo que segue um índice, como o Ibovespa.
 
-[warm, playful voice] Certificado que representa ativo do exterior.
+[warm, playful voice] Papel vendido aqui que representa algo de outro país.
 
-[warm, playful voice] Acompanha uma cesta de ativos.
+[warm, playful voice] Segue o placar de um grupo de ações.
 
-[warm, playful voice] Negociado no Brasil e ligado ao exterior.
+[warm, playful voice] Representa uma empresa de fora do Brasil.
 
-[warm, playful voice] Leia de novo: “Fundo que busca seguir um índice”. Qual placa combina?
+[warm, playful voice] Leia de novo: “Fundo que segue um índice, como o Ibovespa”. Qual placa combina?
 
-[warm, playful voice] Você ligou as duas placas! ETF. Fundo que busca seguir um índice. BDR. Certificado que representa ativo do exterior.
+[warm, playful voice] Você ligou as duas placas! ETF. Fundo que segue um índice, como o Ibovespa. BDR. Papel vendido aqui que representa algo de outro país.
 
-[warm, playful voice] Leia o recado de novo: “Acompanha uma cesta de ativos”. Qual carimbo combina?
+[warm, playful voice] Leia o recado de novo: “Segue o placar de um grupo de ações”. Qual carimbo combina?
 
-[warm, playful voice] As duas pistas conferem. ETF. Acompanha uma cesta de ativos. BDR. Negociado no Brasil e ligado ao exterior.
+[warm, playful voice] As duas pistas conferem. ETF. Segue o placar de um grupo de ações. BDR. Representa uma empresa de fora do Brasil.
 
 [warm, playful voice] Abra os dois cartões. Veja o que cada fundo segue.
 
@@ -1484,11 +1476,11 @@
 
 [warm, playful voice] Faltam dados
 
-[warm, playful voice] Procure qual índice cada fundo tenta acompanhar.
+[warm, playful voice] Leia o que cada fundo segue. É a mesma coisa?
 
-[warm, playful voice] ETFs podem seguir índices diferentes. O BDR representa um ativo do exterior.
+[warm, playful voice] Cada ETF segue um índice. Aqui um segue ações e o outro segue títulos.
 
-[warm, playful voice] Lia vendeu a ação e também recebeu uma parte dos ganhos da empresa.
+[warm, playful voice] Debinha vendeu a ação e também recebeu uma parte dos ganhos da empresa.
 
 [warm, playful voice] O preço caiu, mas também houve uma distribuição.
 
@@ -1498,7 +1490,7 @@
 
 [warm, playful voice] Receba a venda e depois a distribuição.
 
-[warm, playful voice] Lia pagou 5 pela ação. Juntando a venda e a distribuição, ela ganhou, empatou ou perdeu?
+[warm, playful voice] Debinha pagou 5 pela ação. Juntando a venda e a distribuição, ela ganhou, empatou ou perdeu?
 
 [warm, playful voice] Ganhou
 
@@ -1510,11 +1502,11 @@
 
 [warm, playful voice] Recebeu 6 no total. Tinha pago 5. Custos, quando existem, também contam.
 
-[warm, playful voice] Lia pagou 6 pela ação. Juntando a venda e a distribuição, ela ganhou, empatou ou perdeu?
+[warm, playful voice] Debinha pagou 6 pela ação. Juntando a venda e a distribuição, ela ganhou, empatou ou perdeu?
 
 [warm, playful voice] Recebeu 6 no total. Tinha pago 6. Custos, quando existem, também contam.
 
-[warm, playful voice] Lia pagou 7 pela ação. Juntando a venda e a distribuição, ela ganhou, empatou ou perdeu?
+[warm, playful voice] Debinha pagou 7 pela ação. Juntando a venda e a distribuição, ela ganhou, empatou ou perdeu?
 
 [warm, playful voice] Recebeu 5 no total. Tinha pago 7. Custos, quando existem, também contam.
 

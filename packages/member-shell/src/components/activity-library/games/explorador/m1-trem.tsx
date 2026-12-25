@@ -430,7 +430,7 @@ function Sapo() {
 }
 
 function Reta({ config, play, disabled, marks, onPlay, onSay }: ExploradorGameProps<'trem'>) {
-  const line = config.line ?? { step: 5, end: 30, hidden: [] }
+  const line: NonNullable<typeof config.line> = config.line ?? { step: 5, end: 30, hidden: [] }
   const options = config.options ?? []
   const holes = play.holes ?? []
   const errado = (i: number) => marks.has(`buraco-${i}`)
@@ -452,7 +452,7 @@ function Reta({ config, play, disabled, marks, onPlay, onSay }: ExploradorGamePr
     }
     onPlay({ ...play, holes: holes.map((item, k) => (k === i ? null : item)) })
   }
-  /** O toque leva a carta para o buraco vazio (ou o que tremeu) mais à esquerda. */
+  /** O toque leva a carta para o primeiro buraco vazio (ou o que tremeu), na ordem dos pulos. */
   const alvo = holes.findIndex((value, i) => value === null || errado(i))
   const drag = useFaiscaDrag((item, target) => {
     if (target.startsWith('buraco-')) colocar(Number(item.slice(6)), Number(target.slice(7)))
@@ -466,9 +466,14 @@ function Reta({ config, play, disabled, marks, onPlay, onSay }: ExploradorGamePr
     const i = line.hidden.indexOf(n)
     return i < 0 || holes[i] === n
   }
-  let ate = 0
-  while (ate < line.end && sabe(ate + line.step)) ate += line.step
-  const arcoAceso = line.hidden.find((_, i) => errado(i))
+  // Na volta, o sapo sai do fim da reta e pula para trás.
+  let ate = line.volta ? line.end : 0
+  if (line.volta) while (ate > 0 && sabe(ate - line.step)) ate -= line.step
+  else while (ate < line.end && sabe(ate + line.step)) ate += line.step
+  /** O pulo que chega ao buraco errado, pelo número maior das duas pontas. */
+  const buracoErrado = line.hidden.find((_, i) => errado(i))
+  const arcoAceso =
+    buracoErrado !== undefined && line.volta ? buracoErrado + line.step : buracoErrado
   const passos = arcoAceso === undefined ? [] : Array.from({ length: line.step }, (_, j) => j + 1)
 
   // Deitada (computador), uma reta só. Em pé (celular), a reta quebra no meio em dois trechos:
@@ -557,7 +562,7 @@ function Reta({ config, play, disabled, marks, onPlay, onSay }: ExploradorGamePr
             const a = X(n - line.step, t)
             const b = X(n, t)
             const aceso = arcoAceso === n
-            const feito = n <= ate
+            const feito = line.volta ? n - line.step >= ate : n <= ate
             return (
               <path
                 key={n}
@@ -580,7 +585,12 @@ function Reta({ config, play, disabled, marks, onPlay, onSay }: ExploradorGamePr
                   aria-hidden="true"
                   className="fg-pop"
                   style={{
-                    ...em(X(arcoAceso - line.step + j, t) - bola / 2, Yt(t) - 50, bola, bola),
+                    ...em(
+                      X(line.volta ? arcoAceso - j : arcoAceso - line.step + j, t) - bola / 2,
+                      Yt(t) - 50,
+                      bola,
+                      bola,
+                    ),
                     ...BALOO,
                     borderRadius: '50%',
                     background: COR.amarelo,

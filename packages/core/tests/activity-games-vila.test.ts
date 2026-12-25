@@ -16,6 +16,7 @@ import {
   VILA_MISSOES as basicMissions,
   VILA_AVANCADO,
   VILA_INTERMEDIARIO,
+  vilaBoard,
   vilaScene,
   vilaTitle,
 } from '../src/activity-games/vila'
@@ -179,10 +180,12 @@ test('avançado · notas, reserva e comparação entre os casos da segunda e da 
   const config = { mechanic: 'vila', tier: 'avancado', game: 1, round: 3 } as const
   const state = createFaiscaGameState(config)
   if (state.play.mechanic !== 'vila') throw new Error('Esperava um tabuleiro da Vila.')
-  const play = { ...state.play, a: 4, b: 1 }
+  const play = { ...state.play, a: 3, b: 1 }
   expect(parseFaiscaGameState(config, { ...state, play }).play).toEqual(play)
   expect(() => parseFaiscaGameState(config, { ...state, play: { ...play, a: 6, b: 0 } })).toThrow()
-  expect(() => parseFaiscaGameState(config, { ...state, play: { ...play, answer: 0 } })).toThrow()
+  expect(() =>
+    parseFaiscaGameState(config, { ...state, play: { ...play, a: 2, answer: 0 } }),
+  ).toThrow()
   expect(() =>
     parseFaiscaGameState({ ...config, game: 4 }, { ...state, play: { ...play, a: 0, b: 1 } }),
   ).toThrow()
@@ -228,6 +231,43 @@ const RODADAS = NIVEIS.flatMap(([tier, cenas, jogos]) =>
   ),
 )
 
+test('vila · Do sal ao Pix monta a fila do mais antigo ao mais novo', () => {
+  const config = { mechanic: 'vila', tier: 'intermediario', game: 1, round: 2 } as const
+  const state = createFaiscaGameState(config)
+  if (state.play.mechanic !== 'vila') throw new Error('Esperava um tabuleiro da Vila.')
+  const meio = { ...state.play, a: 3 }
+  expect(parseFaiscaGameState(config, { ...state, play: meio }).play).toEqual(meio)
+  expect(vilaBoard(config, meio)).toEqual({ valid: true, decided: false, ready: false })
+  expect(vilaBoard(config, { ...meio, a: 5, answer: 1 }).ready).toBe(true)
+  expect(vilaBoard(config, { ...meio, answer: 1 }).valid).toBe(false)
+  expect(vilaBoard(config, { ...meio, b: 1 }).valid).toBe(false)
+  const cena = vilaScene(config)
+  expect('cards' in cena && cena.cards?.map((c) => c[1])).toEqual([
+    'Troca direta',
+    'Moeda de metal',
+    'Nota de papel',
+    'Cartão',
+    'Pix',
+  ])
+})
+
+test('vila · o troco de 20 vale com qualquer combinação de notas que feche a conta', () => {
+  const config = { mechanic: 'vila', game: 1, round: 2 } as const
+  const state = createFaiscaGameState(config)
+  if (state.play.mechanic !== 'vila') throw new Error('Esperava um tabuleiro da Vila.')
+  const troco = (a: number, b: number) =>
+    vilaBoard(config, {
+      ...(state.play as typeof state.play & { mechanic: 'vila' }),
+      a,
+      b,
+      answer: 0,
+    })
+  expect(troco(1, 1).ready).toBe(true)
+  expect(troco(6, 0).ready).toBe(true)
+  expect(troco(5, 0).ready).toBe(false)
+  expect(troco(0, 2).ready).toBe(false)
+})
+
 test('vila · cada resposta errada tem um recado só dela e o segundo passo é outro', () => {
   for (const { cena, lugar, mesa, solution } of RODADAS) {
     if (mesa.answer < 0) continue
@@ -254,13 +294,16 @@ test('vila · a conta do acerto fecha e o "?" só esconde rodada que existe', ()
     const partes = antes.replaceAll('−', '-').split(' ')
     let total = Number(partes[0])
     for (let i = 1; i < partes.length; i += 2)
-      total += (partes[i] === '-' ? -1 : 1) * Number(partes[i + 1])
+      total =
+        partes[i] === '÷'
+          ? total / Number(partes[i + 1])
+          : total + (partes[i] === '-' ? -1 : 1) * Number(partes[i + 1])
     expect(`${lugar.tier} ${lugar.game}.${lugar.round} ${total}`).toBe(
       `${lugar.tier} ${lugar.game}.${lugar.round} ${depois}`,
     )
   }
   expect(contas).toBeGreaterThan(90)
-  expect(new Set(RODADAS.filter((r) => vilaSegredo(r.lugar)).map((r) => r.cena)).size).toBe(88)
+  expect(new Set(RODADAS.filter((r) => vilaSegredo(r.lugar)).map((r) => r.cena)).size).toBe(86)
 })
 
 test('vila · o botão diz o que falta com o nome da coisa', () => {

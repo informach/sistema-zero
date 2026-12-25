@@ -111,7 +111,12 @@ function doAno(config: Ano): RoteiroDaDemonstracao {
       const [maior] = quadro.pecas
       if (!maior) return { exemplo: config, passos: [] }
       return {
-        exemplo: com({ alvo: maior.valor * 2, rotulo: DOBRO[maior.rotulo] ?? maior.rotulo }),
+        exemplo: com(
+          // No dinheiro, uma nota só já dá o exemplo; as rodadas pedem outros valores.
+          quadro.desenho === 'dinheiro'
+            ? { alvo: maior.valor, rotulo: maior.rotulo }
+            : { alvo: maior.valor * 2, rotulo: DOBRO[maior.rotulo] ?? maior.rotulo },
+        ),
         passos: [toca(/^Pôr: /, 'Toque no mais para pôr.')],
       }
     }
@@ -145,6 +150,31 @@ function doAno(config: Ano): RoteiroDaDemonstracao {
         exemplo: com({ quantos: 5 }),
         passos: [toca('Formar um par', 'Toque aqui: dois ficam juntos.')],
       }
+    case 'ordenar':
+      return quadro.roleta
+        ? {
+            // Outra palavra e outra roleta: L é 1, O é 2, S é 3.
+            exemplo: soQuadro({
+              tipo: 'ordenar',
+              itens: [{ texto: 'L' }, { texto: 'O' }, { texto: 'S' }],
+              roleta: [3, 2, 1],
+            }),
+            passos: [
+              toca('S', 'O código começa com 3. Na roleta, 3 é o S.'),
+              toca('O', 'Depois vem o 2. É a letra O.'),
+            ],
+          }
+        : {
+            exemplo: soQuadro({
+              tipo: 'ordenar',
+              itens: [{ texto: 'Júlio' }, { texto: 'Helena' }],
+              pistas: ['Helena chegou antes de Júlio.'],
+            }),
+            passos: [
+              toca('Helena', 'A pista diz quem chegou antes. Toque nela primeiro.'),
+              toca('Júlio', 'Depois, toque em quem chegou em seguida.'),
+            ],
+          }
     default:
       return { exemplo: config, passos: [] }
   }
@@ -188,7 +218,7 @@ export const DEMONSTRACOES_DO_EXPLORADOR: RoteirosPorMecanica = {
   }),
   historia: (config) => ({
     exemplo: { ...config, first: 4, more: 2 },
-    passos: [toca(/^Pote de balas/, 'Toque no pote: Beto ganha uma bala.')],
+    passos: [toca(/^Pote de balas/, 'Toque no pote: Dedé ganha uma bala.')],
   }),
   fitas: (config) => ({
     exemplo: {

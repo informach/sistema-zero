@@ -80,30 +80,6 @@ function seaArt(phone) {
   return svg('0 0 1200 600', s, 'art')
 }
 const frame = (body, cl = '') => svg('0 0 100 100', body, cl)
-// A Debinha (n = 1) tem dois coques, como nas outras telas. Com n = 2, a pessoa adulta.
-function friend(x, y, s, n = 0) {
-  const hair = n ? '#512f31' : '#363057',
-    skin = n ? '#9b5836' : '#ffba7f'
-  return g(
-    x,
-    y,
-    s,
-    (n === 1 ? ball(-45, -70, 22, hair) + ball(46, -70, 22, hair) : '') +
-      ball(-38, -36, 23, hair) +
-      ball(39, -36, 23, hair) +
-      ball(0, -18, 59, hair) +
-      path('M-56 77Q-55 25 0 24Q55 25 56 77Z', n ? '#ffc132' : '#8466ec') +
-      ball(0, -8, 50, skin) +
-      el(-23, -48, 32, 19, hair) +
-      el(19, -51, 34, 24, hair) +
-      (n === 1 ? ball(-34, -58, 6, '#f57868') + ball(35, -58, 6, '#f57868') : '') +
-      ball(-19, -10, 5, ink) +
-      ball(19, -10, 5, ink) +
-      line('M-9 7Q0 16 9 7', ink, 4) +
-      el(-30, 2, 8, 4, '#f57868') +
-      el(30, 2, 8, 4, '#f57868'),
-  )
-}
 const violet = '#7542db',
   sky = '#97ddff',
   orange = '#ff8845'
@@ -206,7 +182,7 @@ function house(ok, lamp) {
     rect(170, 130, 144, 170, 12, '#f8924c') +
     rect(178, 139, 128, 161, 7, ok ? '#4a3681' : '#ac562a') +
     (ok
-      ? friend(241, 227, 0.9, 1) + rect(178, 294, 129, 11, 1, '#ffe6a3')
+      ? inteira(278, 298, 146, 1)
       : rect(187, 148, 110, 152, 5, '#ca6f36') +
         rect(197, 158, 90, 61, 6, '#9fdffa') +
         ball(275, 245, 9, yellow)) +
@@ -247,6 +223,36 @@ function symbol(k) {
         path('M28 22H72L60 43L51 51L69 76H30L49 51L39 40Z', '#ffae22') +
         rect(14, 7, 72, 13, 6, violet) +
         rect(14, 78, 72, 13, 6, violet)
+      )
+    case 'swim':
+      return (
+        ball(38, 38, 17, '#ffba7f') +
+        path('M20 36Q20 17 38 17T56 36Q47 28 38 28T20 36Z', '#2165da') +
+        ring('M55 52Q70 38 86 50', '#ffba7f', 10) +
+        ring('M6 66q11 -9 22 0t22 0t22 0t22 0M6 84q11 -9 22 0t22 0t22 0t22 0', '#24b9e7', 9)
+      )
+    case 'gloves':
+      return [0, 1]
+        .map((i) =>
+          g(
+            i ? 98 : 2,
+            0,
+            1,
+            '<g transform="scale(' +
+              (i ? -1 : 1) +
+              ' 1)">' +
+              path('M8 74V36Q8 14 22 14T36 36V44Q44 32 46 46Q46 58 36 66V74Z', red, '#a82f42', 3) +
+              rect(5, 72, 34, 15, 6, yellow) +
+              '</g>',
+          ),
+        )
+        .join('')
+    case 'close':
+      return (
+        rect(14, 5, 72, 90, 5, navy) +
+        rect(22, 12, 56, 83, 4, orange) +
+        rect(31, 21, 38, 26, 5, '#9fdffa') +
+        ball(68, 60, 6, yellow)
       )
     case 'flag':
       return ring('M28 13V90', navy, 8) + path('M31 12L91 32L31 55Z', red) + el(29, 89, 23, 5, navy)
@@ -390,11 +396,10 @@ function walker(x, y, motion = '', gear = '') {
       motion ? 0 : x,
       motion ? 0 : y,
       1,
-      (gear === 'umbrella' ? g(-85, -197, 1.54, symbol('umbrella')) : '') +
-        el(0, 0, 38, 8, '#3b335131') +
-        line('M-14 -29V-8M14 -29V-8', navy, 12) +
-        friend(0, -69, 0.64) +
-        (gear === 'hat' ? g(-49, -151, 0.94, symbol('hat')) : ''),
+      el(0, -2, 26, 7, '#3b335131') +
+        inteira(0, 0, 144) +
+        (gear === 'umbrella' ? g(-38, -204, 1.15, symbol('umbrella')) : '') +
+        (gear === 'hat' ? g(-24, -165, 0.52, symbol('hat')) : ''),
     ) +
     '</g>'
   )
@@ -514,21 +519,19 @@ function garden(s = {}, t = 'rain') {
       el(142, 244, 68, 23, '#3ba7eb') +
       el(145, 239, 52, 14, '#75d6fa') +
       line('M135 235L115 237', white, 5)
-  b +=
-    el(302, 158, 35, 7, '#3b335131') +
-    line('M290 129V154M314 129V154', navy, 11) +
-    friend(302, 81, 0.72, 1)
+  b += el(302, 144, 28, 6, '#3b335131') + inteira(302, 146, 130, 1)
   if (s.arrived)
     return b + (s.used?.at(-1) === 'sun' ? walker(227, 162) : walker(384, 208, '', s.eq))
   return b + walker(303, 310, s.motion === 'sun' ? d1 : s.motion === 'flower' ? d2 : '', s.eq)
 }
 function doorway(s = {}) {
-  const open = s.phase >= 2
+  // No plano de quatro passos, a pessoa entra e a porta fecha.
+  const open = s.phase === 2 || s.phase === 3
   return (
     house(open, s.phase > 0) +
     sign(403, 212, 'bell', 0.79) +
     (s.phase === 1 ? line('M341 194Q323 218 341 238M465 194Q485 218 465 238', violet, 8) : '') +
-    walker(open && s.phase === 3 ? 261 : 113, 317)
+    (s.phase === 4 ? '' : walker(s.phase === 3 ? 214 : 113, s.phase === 3 ? 300 : 317))
   )
 }
 function displaySign(x, y, k, size = 1, css = '') {
@@ -568,14 +571,8 @@ function signals(s = {}, t = 'decode') {
     else b += displaySign(329, 157, s.drawing, 1.14, t === 'draw' ? 'inkDrop' : '')
   }
   const x = on ? 177 : 478,
-    y = on ? 227 : 226,
-    scale = on ? 0.66 : 0.87
-  b += g(
-    x,
-    y,
-    scale,
-    el(0, 107, 57, 11, '#164f5d30') + line('M-19 68V100M19 68V100', navy, 16) + friend(0, 0, 1, 1),
-  )
+    y = on ? 296 : 324
+  b += el(x, y - 2, 34, 8, '#164f5d30') + inteira(x, y, on ? 158 : 182, 1)
   if (t === 'gesture' && s.gesture)
     b += displaySign(345, 137, s.gesture, 1.25, s.gesture === 'hand' ? 'waveA' : 'popA')
   if (t !== 'gesture' && !on)
@@ -788,12 +785,26 @@ function finish() {
   window.scrollTo(0, 0)
 }
 const kind = () => row()[0],
-  plan = ['bell', 'wait', 'enter']
+  // O último plano do sino tem mais um passo: fechar a porta.
+  plano = () => ['bell', 'wait', 'enter', ...(kind() === 'fix' ? ['close'] : [])],
+  trocado = ['bell', 'enter', 'wait', 'close']
+// O recado de cada engano. O engano mais comum da rodada fica na linha dela, no roteiro.
+const enganos = {
+  bridge: { swim: cues.deep },
+  weather: { gloves: cues.gloves },
+  rain: { boots: cues.bootsRain },
+  stamp: { star: cues.notStar },
+  voice: { star: cues.voiceStar },
+  choose: { ball: cues.notBall, star: cues.notStar },
+  safe: { address: cues.showsHome },
+  lock: { ball: cues.toy },
+}
+const engano = (k) => enganos[kind()]?.[k] ?? row()[4]
 const resultLine = () => (kind() === 'voice' && !initial.narracao ? cues.silentWin : row()[3])
 const failedStep = (s = state) => {
-  if (s.miss === 0) return s.picks[0] === 'wait' ? cues.noRing : cues.tooSoon
+  if (s.miss === 0) return s.picks[0] === 'enter' ? cues.tooSoon : cues.noRing
   if (s.miss === 1) return s.picks[1] === 'bell' ? cues.doubleBell : cues.fixDoor
-  return cues.goInside
+  return s.picks[2] === 'close' ? cues.stillOut : cues.goInside
 }
 const hasInk = () => ['stamp', 'choose'].includes(kind()) && state.card && !state.printed
 const needsDemo = () =>
@@ -810,7 +821,7 @@ function start(resume = false) {
   state = {
     r,
     used: [],
-    picks: t === 'fix' ? ['bell', 'enter', 'wait'] : [],
+    picks: t === 'fix' ? [...trocado] : [],
     phase: 0,
     focus: -1,
     at: -1,
@@ -827,17 +838,17 @@ function start(resume = false) {
     if (resume && d && d.r === r && Array.isArray(d.used) && Array.isArray(d.picks)) {
       const safe = (k) => typeof k === 'string' && Object.hasOwn(label, k)
       state.used = d.used.filter(safe)
-      state.picks = d.picks.filter((k) => plan.includes(k)).slice(0, 3)
+      state.picks = d.picks.filter((k) => plano().includes(k)).slice(0, plano().length)
       for (const key of ['started', 'down', 'halt', 'read', 'tested', 'arrived', 'printed'])
         state[key] = !!d[key]
       for (const key of ['eq', 'mode', 'card', 'path']) if (safe(d[key])) state[key] = d[key]
       if (t === 'gesture' && ['hand', 'clap'].includes(d.gesture)) state.gesture = d.gesture
       if (t === 'draw' && ['star', 'leaf'].includes(d.drawing)) state.drawing = d.drawing
-      if (t === 'fix' && state.picks.length !== 3) state.picks = ['bell', 'enter', 'wait']
+      if (t === 'fix' && state.picks.length !== 4) state.picks = [...trocado]
       if (t === 'order' && state.picks.length < 3) state.tested = false
-      if (t === 'visit' && [1, 2].includes(d.phase)) state.picks = plan.slice(0, d.phase)
+      if (t === 'visit' && [1, 2].includes(d.phase)) state.picks = plano().slice(0, d.phase)
       if ([1, 2].includes(d.phase)) state.phase = d.phase
-      if ([0, 1, 2].includes(d.miss)) state.miss = d.miss
+      if ([0, 1, 2, 3].includes(d.miss)) state.miss = d.miss
     }
     save()
   }
@@ -1017,7 +1028,7 @@ function controls() {
     t = kind()
   switch (t) {
     case 'bridge':
-      return s.down ? deck('cross') : deck('cross', 'wait')
+      return s.down ? deck('cross') : deck('cross', 'wait', 'swim')
     case 'compare':
       return deck('bridge', 'sand')
     case 'repair':
@@ -1029,19 +1040,19 @@ function controls() {
             ? doIt(label.go)
             : s.down
               ? deck('cross')
-              : deck('wait', 'sand'))
+              : deck('wait', 'cross', 'sand'))
       )
     case 'weather':
-      return deck('boots', 'hat')
+      return deck('boots', 'hat', 'gloves')
     case 'rain':
-      return s.eq ? deck('sun', 'flower') : deck('umbrella', 'hat')
+      return s.eq ? deck('sun', 'flower') : deck('boots', 'umbrella', 'hat')
     case 'gates':
       return deck('flower', 'sun')
     case 'visit':
-      return s.correct ? strip(plan) : deck('enter', 'bell', 'wait')
+      return s.correct ? strip(plano()) : deck('enter', 'bell', 'wait')
     case 'order':
       return s.correct
-        ? strip(plan)
+        ? strip(plano())
         : strip(
             [0, 1, 2].map((i) => s.picks[i]),
             true,
@@ -1049,7 +1060,7 @@ function controls() {
             (s.picks.length < 3 || s.focus >= 0 ? deck('enter', 'wait', 'bell') : doIt(cues.check))
     case 'fix':
       return s.correct
-        ? strip(plan)
+        ? strip(plano())
         : strip(s.picks, s.tested) + (s.focus < 0 ? doIt(cues.check) : '')
     case 'gesture':
       return deck('clap', 'hand') + (s.gesture ? doIt(cues.showGesture, 'hand', 'demo') : '')
@@ -1071,7 +1082,7 @@ function controls() {
         icon('arrow-right') +
         tile('exit') +
         '</div>' +
-        (s.correct ? '' : s.read ? deck('stay', 'exit') : deck('leaf', 'star'))
+        (s.correct ? '' : s.read ? deck('stay', 'exit', 'wait') : deck('leaf', 'sun', 'star'))
       )
     case 'stamp':
     case 'voice':
@@ -1083,7 +1094,7 @@ function controls() {
             (initial.narracao ? icon('volume-2') + ' Ouça e escolha' : 'Escolha o convite') +
             '</div>'
           : '') +
-        deck(...(t === 'voice' ? ['kite', 'ball'] : ['ball', 'kite'])) +
+        deck(...(t === 'voice' ? ['kite', 'star', 'ball'] : ['ball', 'kite', 'star'])) +
         (s.card
           ? hasInk()
             ? doIt(cues.tapBoard, 'hand', 'demo')
@@ -1091,9 +1102,9 @@ function controls() {
           : '')
       )
     case 'safe':
-      return deck('name', 'picture')
+      return deck('name', 'picture', 'address')
     case 'lock':
-      return deck('address', 'picture', 'name')
+      return deck('address', 'picture', 'ball', 'name')
     case 'ask':
       return s.halt
         ? deck('adult')
@@ -1152,7 +1163,7 @@ function stageContent() {
       ? 'Ponte levantada.'
       : 'Ponte baixa.') + (s.arrived ? ' Chegou à bandeira.' : ''),
     t === 'rain' ? 'Chuva. Poça no caminho do sol.' : 'Sol e caminhos secos.',
-    s.phase >= 2 ? 'Porta aberta.' : 'Porta fechada.',
+    s.phase === 2 || s.phase === 3 ? 'Porta aberta.' : 'Porta fechada.',
     s.correct
       ? 'Debinha na saída.'
       : s.read
@@ -1354,18 +1365,18 @@ async function testOrder() {
   busy = true
   s.tested = true
   tone = ''
-  for (let i = 0; i < 3; i++) {
+  for (let i = 0; i < plano().length; i++) {
     s.at = i
     render()
     await wait(450)
     if (n !== seq) return
-    if (s.picks[i] !== plan[i]) {
+    if (s.picks[i] !== plano()[i]) {
       s.miss = i
       s.at = -1
       return fail(failedStep())
     }
     s.phase++
-    soundEffect(['bell', 'knock', 'foot'][i])
+    soundEffect(['bell', 'knock', 'foot', 'knock'][i])
     render()
     await wait(490)
     if (n !== seq) return
@@ -1439,7 +1450,7 @@ function handle(action) {
   }
   s.bad = ''
   s.changed = true
-  const wrong = (message = row()[4]) => {
+  const wrong = (message = engano(k)) => {
     s.bad = k
     fail(message)
   }
@@ -1486,7 +1497,7 @@ function handle(action) {
       s.bad = s.card
       s.card = ''
       s.printed = false
-      return fail(row()[4])
+      return fail(engano(s.bad))
     }
     return success()
   }
@@ -1504,7 +1515,7 @@ function handle(action) {
         s.miss = -1
         return travel('sand')
       }
-      if (!s.down) return wrong()
+      if (!s.down || k === 'swim') return wrong()
       return travel('bridge')
     case 'compare':
     case 'gates':
@@ -1516,7 +1527,7 @@ function handle(action) {
       s.eq = k
       return t === 'weather' ? success() : goOn()
     case 'visit':
-      if (k !== plan[s.phase])
+      if (k !== plano()[s.phase])
         return wrong(s.phase === 1 ? cues.waiting : s.phase === 2 ? cues.retryOpen : row()[4])
       s.picks.push(k)
       soundEffect(['bell', 'knock', 'foot'][s.phase++])
@@ -1556,7 +1567,7 @@ function handle(action) {
     case 'safe':
       return k === 'picture' ? success() : wrong()
     case 'lock':
-      if (k === 'picture') return wrong()
+      if (k === 'picture' || k === 'ball') return wrong()
       s.used.push(k)
       soundEffect('knock')
       return s.used.length === 2 ? success() : goOn()

@@ -48,6 +48,27 @@ const white = '#fff',
   red = '#f45858',
   leaf = '#16aa72',
   navy = '#293d66'
+// As pessoas das cenas, com o desenho oficial: Dedé, Debinha (n = 1) e Helena (n = 2), a adulta
+// de confiança. `friend` é a cabeça e os ombros, para cartões e janelas.
+const PESSOAS = [
+  ['dede', 114],
+  ['debinha', 158],
+  ['helena', 131],
+]
+function friend(x, y, s, n = 0) {
+  const [nome, largura] = PESSOAS[n]
+  return g(
+    x,
+    y,
+    s,
+    `<image href="${images[nome]}" x="${-largura / 2}" y="-83" width="${largura}" height="160"/>`,
+  )
+}
+/** Dedé ou Debinha (n = 1) de corpo inteiro, com os pés em (x, y). */
+function inteira(x, y, altura, n = 0) {
+  const largura = altura * (n ? 247 / 640 : 192 / 640)
+  return `<image href="${images[n ? 'debinhaInteira' : 'dedeInteiro']}" x="${x - largura / 2}" y="${y - altura}" width="${largura}" height="${altura}"/>`
+}
 function pine(x, y, s = 1, c = 0) {
   const b = ['#0c875e', '#009388', '#347dcc'][c],
     h = ['#58ce83', '#45c79b', '#58c6d9'][c]

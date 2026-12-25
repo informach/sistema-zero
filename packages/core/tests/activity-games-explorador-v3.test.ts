@@ -27,6 +27,11 @@ import {
   ActivityInteractionDefinitionSchema,
   toLearnerActivityInteraction,
 } from '../src/activity-interactions'
+import {
+  mecanicasDaParada,
+  passosDasRodadas,
+  rodadaAntiga,
+} from './fixtures/explorador-rodadas-antigas'
 
 const at = (number: number, index: number): FaiscaCatalogRound => {
   const item = EXPLORADOR_V3_ACTIVITIES.find((entry) => entry.number === number)?.rounds[index]
@@ -84,12 +89,8 @@ describe('catálogo do Explorador Avançado, acampamento 3', () => {
       expect(activity.island).toBe(3)
       expect(activity.skill).toBe(stop?.skill ?? '')
       expect(activity.home).toBe(stop?.home ?? '')
-      expect(activity.rounds.map((item) => item.config.mechanic)).toEqual(
-        Array(3).fill(stop?.mechanic),
-      )
-      expect(
-        activity.rounds.map((item) => ('stage' in item.config ? item.config.stage : '')),
-      ).toEqual(['objeto', 'desenho', 'brinquedo'])
+      expect(mecanicasDaParada(activity.rounds, stop?.mechanic)).toBe(true)
+      expect(passosDasRodadas(activity.rounds)).toEqual(['objeto', 'desenho', 'brinquedo'])
       expect(activity.rounds[2].config.card).toBeDefined()
       expect(activity.rounds[0].config.card).toBeUndefined()
       expect(activity.rounds[1].config.card).toBeUndefined()
@@ -133,6 +134,7 @@ describe('catálogo do Explorador Avançado, acampamento 3', () => {
   test('o cartão que não bate com o brinquedo é recusado', () => {
     for (const activity of EXPLORADOR_V3_ACTIVITIES) {
       const card = activity.rounds[2]
+      if (card.config.mechanic === 'aula_exp_ano') continue
       const solution = card.solution as unknown as { card: { answer: number; reasons: string[] } }
       expect(solution.card.reasons).toHaveLength(5)
       const wrong = {
@@ -442,8 +444,24 @@ describe('V11 Metade do retângulo', () => {
     invalid(item, { contados: 13 })
   })
 
-  test('R2 contraexemplo: “Vale sempre” devolve o engano; cortar, virar os dois e a carta 6', () => {
+  test('R2: uma metade em cima da outra; sobra 1 quadradinho de cada uma', () => {
     const item = at(11, 1)
+    expect(check(item, { valores: [5, 1], resposta: 2 })).toMatchObject({ result: 'passed' })
+    expect(check(item, { valores: [4, 1] })).toMatchObject({ result: 'not_yet' })
+    expect(check(item, { valores: [5, 1], resposta: 0 }).feedback).toContain('amarelo')
+    // A figura não sai da malha.
+    expect(() => parseFaiscaGameState(item.config, stateOf(item, { valores: [6, 1] }))).toThrow()
+  })
+
+  test('R3: só um dos pedaços tem metade dos 12 quadradinhos', () => {
+    const item = at(11, 2)
+    const casas = item.config.card?.options.map((o) => (o.kind === 'figura' ? o.cells.length : 0))
+    expect(casas).toEqual([5, 7, 6, 8, 4])
+    expectCard(item, 2, 0, 'A cruz tem 5 quadradinhos. Falta 1 para a metade.')
+  })
+
+  test('o triângulo torto: “Vale sempre” devolve o engano; cortar, virar os dois e a carta 6', () => {
+    const item = rodadaAntiga('a11.2')
     expect(JSON.stringify(item.config)).toContain(
       'mesmo torto, este triângulo é a metade do retângulo.',
     )
@@ -484,8 +502,8 @@ describe('V11 Metade do retângulo', () => {
     invalid(item, { veredito: 'errado', porque: 1 })
   })
 
-  test('R3: o cartão (10) e o brinquedo do 5 × 4', () => {
-    const item = at(11, 2)
+  test('o cartão do triângulo (10) e o brinquedo do 5 × 4', () => {
+    const item = rodadaAntiga('a11.3')
     expectCard(item, 2, 0, 'Esse é o retângulo inteiro.')
     expect(() =>
       parseFaiscaGameState(item.config, stateOf(item, { cortou: true, virou: [true, true] })),

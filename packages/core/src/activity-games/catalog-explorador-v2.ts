@@ -1,4 +1,5 @@
 import type { FaiscaCatalogActivity, FaiscaCatalogRound } from './catalog'
+import { rodadaDoAno, textos } from './explorador/ano-rodadas'
 import { EXPLORADOR_AVANCADO_STOPS } from './explorador-avancado'
 import type { FaiscaCardOption, FaiscaGameConfig, FaiscaGameSolution } from './schemas'
 
@@ -22,6 +23,13 @@ const round = (
   config,
   solution,
 })
+
+/** Uma rodada com o quadro do conteúdo do ano, dentro de um jogo de 1 a 18. */
+const doAno = (
+  prompt: string,
+  hint: string | readonly string[],
+  { config, solution }: ReturnType<typeof rodadaDoAno>,
+) => round(prompt, hint, config, solution)
 
 const numbers = (...values: number[]): FaiscaCardOption[] =>
   values.map((value) => ({ kind: 'numero', value }))
@@ -346,55 +354,65 @@ export const EXPLORADOR_V2_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
           explanation: 'A nivelada pulou de 8 para 16. A do meio ficou 7!',
         },
       ),
-      round(
-        'Cinco plantas. A nivelada é 9 e a do meio é 9. Toque em +10 na maior e olhe as plaquinhas.',
-        'Olhe a plaquinha da do meio cada vez que a maior cresce.',
-        {
-          mechanic: 'nivelar',
-          stage: 'desenho',
-          plantas: [4, 6, 9, 11, 15],
-          mais: 10,
-          toques: 2,
-          maior: 115,
-          options: [9, 29, 115, 11],
-        },
-        {
-          mechanic: 'nivelar',
-          whys: whys(
-            [29, '29 seria a nivelada. A pergunta é a do meio.'],
-            [115, 'Essa é a maior: fica no fim da fila.'],
-            [11, '11 é a quarta da fila. A do meio é a terceira.'],
-          ),
-          explanation: 'Por maior que seja a última, a do meio continua 9.',
-        },
+      doAno(
+        'De manhã fez 18 graus. À tarde, 26. Leve o termômetro até o número bem no meio dos dois.',
+        [
+          'Ande um grau para cima do 18 e um para baixo do 26, até os dois se encontrarem.',
+          'Comece no 18 e conte os graus até o 26.',
+        ],
+        rodadaDoAno(
+          {
+            tipo: 'reta',
+            desenho: 'termometro',
+            min: 10,
+            max: 30,
+            marcas: 5,
+            inicio: 10,
+            alvo: 22,
+            saltos: [5, 1],
+            mostraAlvo: false,
+            pontos: [
+              { valor: 18, nome: 'de manhã' },
+              { valor: 26, nome: 'à tarde' },
+            ],
+          },
+          'Isso! De 18 até 26 são 8 graus. O meio fica 4 graus acima do 18: no 22.',
+          {
+            depois: 'O meio é 22 graus. Quantos graus a temperatura subiu da manhã até a tarde?',
+            cartas: [
+              ['4', 'Quatro é só até o meio. Vá do 18 até o 26.'],
+              ['8', ''],
+              ['44', 'Somou os dois. Subir é ir do 18 até o 26.'],
+            ],
+          },
+        ),
       ),
-      round(
-        'As notas foram 6, 8, 10, 12 e 39. Pondo em ordem, qual é a do meio?',
-        'Ponha as notas da menor para a maior. A do meio é a terceira.',
-        {
-          mechanic: 'nivelar',
-          stage: 'brinquedo',
-          notas: [12, 39, 6, 10, 8],
-          card: {
-            options: numbers(15, 39, 10, 12, 8),
-            toyPrompt:
-              'Ponha as notas nos lugares, da menor para a maior. Depois toque no lugar do meio.',
+      doAno(
+        'A Debinha tem 9 reais, o Dedé tem 2 e o Zappy tem 7. Eles juntam e repartem igual. Quanto cada um recebe?',
+        'Primeiro junte o dinheiro dos três. Depois reparta em 3 partes iguais.',
+        rodadaDoAno(
+          { tipo: 'partes', figura: 'moeda', total: 18, partes: 3 },
+          'Isso! 9 mais 2 mais 7 são 18 reais. 18 repartido em 3 dá 6 para cada um.',
+          {
+            cartao: {
+              cena: {
+                fileiras: [
+                  textos('Debinha: 9 reais'),
+                  textos('Dedé: 2 reais'),
+                  textos('Zappy: 7 reais'),
+                ],
+              },
+              brinquedo: 'Aqui estão todas as moedas juntas. Reparta entre os três.',
+              opcoes: [
+                [3, 'Três são os amigos. A pergunta é sobre os reais.'],
+                [6, ''],
+                [7, 'Sete é o que o Zappy tinha. Junte tudo antes de repartir.'],
+                [9, 'Nove é o que a Debinha tinha. Junte tudo antes de repartir.'],
+                [18, 'Esse é o dinheiro dos três juntos. Falta repartir.'],
+              ],
+            },
           },
-        },
-        {
-          mechanic: 'nivelar',
-          explanation: 'Isso! Em ordem, a do meio é 10.',
-          card: {
-            answer: 2,
-            reasons: reasons(
-              '15 é a nivelada, não a do meio.',
-              '39 é a maior: fica no fim da fila.',
-              '',
-              '12 é a quarta da fila. A do meio é a terceira.',
-              '8 é a segunda. Conte: são cinco notas.',
-            ),
-          },
-        },
+        ),
       ),
     ],
   },

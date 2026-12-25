@@ -28,22 +28,45 @@ async function pagina<T>(buscar: Buscar, url: string, ler: (body: unknown) => T)
 }
 
 /**
- * Os jogos do Explorador Básico que a criança alcança, por aula (`aula → ficha do jogo`), para o
- * "Treinar: jogo NN" da correção do simulado. A biblioteca é a que tem SÓ jogos da trilha pública
- * do Explorador Básico (as 32 paradas, uma por aula do curso), reconhecidos pelo título, como no
- * mapa da biblioteca. Nada achado (sem a biblioteca, rede caída) = `{}`: o botão some.
+ * Os jogos de Matemática do Explorador que a criança alcança nos níveis pedidos, para o "Treinar: jogo
+ * NN" da correção. Aqui cada jogo é uma atividade com ficha própria: a biblioteca de um nível é a que
+ * tem SÓ jogos da trilha dele, reconhecidos pelo título, como no mapa. A posição é a de `chaveDoJogo`;
+ * os do Básico têm também o número sozinho, para a prova antiga, que não traz o destino. Nível que a
+ * criança não alcança fica de fora: o botão some.
  */
-export async function jogosDoExploradorBasico(
-  buscar: Buscar = sessionFetch,
+async function jogosDoExplorador(
+  niveis: readonly NivelDeMatematica[],
+  buscar: Buscar,
 ): Promise<Readonly<Record<number, string>>> {
-  const trilha = faiscaTrilha('explorador', 'basico')
+  const bibliotecas = await bibliotecasDaCrianca(buscar)
+  const achados = await Promise.all(
+    [...new Set(niveis)].map(async (nivel) => {
+      const pontos = ({ title }: { title: string }) =>
+        Number(/explorador/i.test(title)) * 2 + Number(NOME_DO_NIVEL[nivel].test(title))
+      const jogos = await jogosDaTrilha(
+        nivel,
+        [...bibliotecas].sort((a, b) => pontos(b) - pontos(a)),
+        buscar,
+      )
+      return Object.entries(jogos).flatMap(([numero, endereco]) => {
+        const n = Number(numero)
+        const doNivel = [chaveDoJogo(nivel, n), endereco] as const
+        return nivel === 'basico' ? [[n, endereco] as const, doNivel] : [doNivel]
+      })
+    }),
+  )
+  return Object.fromEntries(achados.flat())
+}
+
+/** `jogo → ficha`, da primeira biblioteca que só tem jogos da trilha do nível; nenhuma = `{}`. */
+async function jogosDaTrilha(
+  nivel: NivelDeMatematica,
+  bibliotecas: readonly { libraryId: string }[],
+  buscar: Buscar,
+): Promise<Readonly<Record<number, string>>> {
+  const trilha = faiscaTrilha('explorador', nivel)
   if (!trilha) return {}
   const porTitulo = new Map(trilha.stops.map((stop) => [stop.title, stop.number]))
-  const bibliotecas = await bibliotecasDaCrianca(buscar)
-  // As que dizem "Explorador" no nome primeiro: costuma bastar uma leitura.
-  bibliotecas.sort(
-    (a, b) => Number(/explorador/i.test(b.title)) - Number(/explorador/i.test(a.title)),
-  )
   for (const biblioteca of bibliotecas) {
     const jogos: Record<number, string> = {}
     let acervo: ActivityCatalogueCursor | null = null
@@ -114,9 +137,12 @@ function acervoDoCatalogo(catalogo: Catalogo): AcervoDoMapa {
   }
 }
 
+/** As faixas cujo nível é um mapa só (`?jogo=NN`); no Explorador cada jogo tem a sua ficha. */
+type FaixaComCatalogo = Exclude<FaixaComTreino, 'explorador'>
+
 /** Os catálogos dos mapas de Matemática (os de `niveis.ts`), carregados só quando a prova pede. */
 const CATALOGOS: Readonly<
-  Record<FaixaComTreino, Readonly<Record<NivelDeMatematica, () => Promise<AcervoDoMapa>>>>
+  Record<FaixaComCatalogo, Readonly<Record<NivelDeMatematica, () => Promise<AcervoDoMapa>>>>
 > = {
   construtor: {
     // O Básico do Construtor é reconhecido só pelos títulos, como no mapa.
@@ -200,7 +226,7 @@ const CATALOGOS: Readonly<
   },
 }
 
-const NOME_DA_FAIXA: Readonly<Record<FaixaComTreino, RegExp>> = {
+const NOME_DA_FAIXA: Readonly<Record<FaixaComCatalogo, RegExp>> = {
   construtor: /construtor/i,
   inventor: /inventor/i,
   arquiteto: /arquiteto/i,
@@ -215,16 +241,18 @@ const NOME_DO_NIVEL: Readonly<Record<NivelDeMatematica, RegExp>> = {
 
 /**
  * Os jogos de Matemática que a pessoa alcança nos níveis pedidos (os que a correção usa), para o
- * "Treinar: jogo NN" do Construtor ao Realizador. A posição é a do jogo escrito na questão
+ * "Treinar: jogo NN" do Explorador ao Realizador. A posição é a do jogo escrito na questão
  * (`chaveDoJogo`: nível e número); os do Básico têm também o número sozinho, que a prova sem destino
  * acha pela aula. Cada nível é uma biblioteca, reconhecida como no mapa (o acervo inteiro), e o
- * endereço é o dela com `?jogo=NN`. Nível que a pessoa não alcança fica de fora: o botão some.
+ * endereço é o dela com `?jogo=NN` (no Explorador, o da ficha do jogo). Nível que a pessoa não
+ * alcança fica de fora: o botão some.
  */
 export async function jogosDeMatematica(
   faixa: FaixaComTreino,
   niveis: readonly NivelDeMatematica[] = ['basico'],
   buscar: Buscar = sessionFetch,
 ): Promise<Readonly<Record<number, string>>> {
+  if (faixa === 'explorador') return jogosDoExplorador(niveis, buscar)
   const bibliotecas = await bibliotecasDaCrianca(buscar)
   const achados = await Promise.all(
     [...new Set(niveis)].map(async (nivel) => {

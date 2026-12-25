@@ -117,7 +117,7 @@
           },
           {
             "key": "questao-09",
-            "statement": "Questão 9: Caminhos que passam por um ponto.",
+            "statement": "Questão 9: Juntar tudo e repartir.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -125,7 +125,7 @@
           },
           {
             "key": "questao-10",
-            "statement": "Questão 10: Quando as luzes piscam juntas.",
+            "statement": "Questão 10: Voltar a hora no relógio.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -141,7 +141,7 @@
           },
           {
             "key": "questao-12",
-            "statement": "Questão 12: Garantir no pior caso.",
+            "statement": "Questão 12: Linhas e colunas sem repetir.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -165,7 +165,7 @@
           },
           {
             "key": "questao-15",
-            "statement": "Questão 15: Tirar abrindo a centena e a dezena.",
+            "statement": "Questão 15: O outro lado do espelho.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -221,7 +221,7 @@
           },
           {
             "key": "questao-22",
-            "statement": "Questão 22: Linhas e colunas sem repetir.",
+            "statement": "Questão 22: Garantir no pior caso.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -229,7 +229,7 @@
           },
           {
             "key": "questao-23",
-            "statement": "Questão 23: Juntar tudo e repartir.",
+            "statement": "Questão 23: Caminhos que desviam de uma esquina.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -350,7 +350,7 @@
                 },
                 "learning": {
                   "skillKey": "explorador-aula-01",
-                  "problemFamilyKey": "simulado-explorador:adaptado-canguru-p:3pts",
+                  "problemFamilyKey": "simulado-explorador:adaptado-canguru-p:treino-intermediario-19:3pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.adaptado-canguru-p.v2.1"
@@ -423,7 +423,7 @@
                 },
                 "learning": {
                   "skillKey": "explorador-aula-02",
-                  "problemFamilyKey": "simulado-explorador:adaptado-canguru-p:3pts",
+                  "problemFamilyKey": "simulado-explorador:adaptado-canguru-p:treino-intermediario-02:3pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.adaptado-canguru-p.v2.2"
@@ -495,7 +495,7 @@
                 },
                 "learning": {
                   "skillKey": "explorador-aula-05",
-                  "problemFamilyKey": "simulado-explorador:adaptado-canguru-p:3pts",
+                  "problemFamilyKey": "simulado-explorador:adaptado-canguru-p:treino-basico-05:3pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.adaptado-canguru-p.v2.3"
@@ -511,7 +511,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O gráfico mostra quantos livros cada criança leu. Quem leu o dobro de livros da Debinha?",
+                    "prompt": "O gráfico mostra quantos livros cada um leu. Quem leu o dobro de livros de Debinha?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
@@ -522,7 +522,7 @@
                         },
                         {
                           "id": "b",
-                          "label": "Bia"
+                          "label": "Helena"
                         },
                         {
                           "id": "c",
@@ -534,7 +534,7 @@
                         },
                         {
                           "id": "e",
-                          "label": "Ana"
+                          "label": "Júlio"
                         },
                         {
                           "id": "blank",
@@ -546,20 +546,20 @@
                       "answerId": "e",
                       "feedbackByChoiceId": {
                         "blank": "Ficou em branco.",
-                        "a": "O Dedé leu 7. O dobro de 3 é 6.",
-                        "b": "A Bia leu 9: é o triplo de 3, não o dobro.",
-                        "c": "Olhe a barra da Ana: ela chega no 6, que é 3 + 3.",
-                        "d": "A Debinha leu 3. O dobro é de outra criança."
+                        "a": "Dedé leu 7. O dobro de 3 é 6.",
+                        "b": "Helena leu 9: é o triplo de 3, não o dobro.",
+                        "c": "Olhe a barra de Júlio: ela chega no 6, que é 3 + 3.",
+                        "d": "Debinha leu 3. Procure quem leu o dobro disso."
                       },
-                      "explanation": "A Debinha leu 3. O dobro de 3 é 3 + 3 = 6. Quem leu 6 foi a Ana."
+                      "explanation": "Debinha leu 3. O dobro de 3 é 3 + 3 = 6. Quem leu 6 foi Júlio."
                     },
                     "figure": {
                       "kind": "explorador",
                       "title": "O gráfico dos livros",
-                      "description": "Um gráfico de barras deitadas, com marcas de 0 a 10. Ana leu 6 livros, Dedé leu 7, Debinha leu 3 e Bia leu 9.",
+                      "description": "Um gráfico de barras deitadas, com marcas de 0 a 10. Júlio leu 6 livros, Dedé leu 7, Debinha leu 3 e Helena leu 9.",
                       "desenho": "cp-barras",
                       "valores": {
-                        "nomes": ["Ana", "Dedé", "Debinha", "Bia"],
+                        "nomes": ["Júlio", "Dedé", "Debinha", "Helena"],
                         "quantos": [6, 7, 3, 9],
                         "ate": 10,
                         "legenda": "livros lidos"
@@ -569,7 +569,7 @@
                 },
                 "learning": {
                   "skillKey": "explorador-aula-08",
-                  "problemFamilyKey": "simulado-explorador:adaptado-canguru-p:3pts",
+                  "problemFamilyKey": "simulado-explorador:adaptado-canguru-p:treino-basico-08:3pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.adaptado-canguru-p.v2.4"
@@ -640,7 +640,7 @@
                 },
                 "learning": {
                   "skillKey": "explorador-aula-03",
-                  "problemFamilyKey": "simulado-explorador:adaptado-canguru-p:3pts",
+                  "problemFamilyKey": "simulado-explorador:adaptado-canguru-p:treino-intermediario-03:3pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.adaptado-canguru-p.v2.5"
@@ -732,7 +732,7 @@
                 },
                 "learning": {
                   "skillKey": "explorador-aula-06",
-                  "problemFamilyKey": "simulado-explorador:adaptado-canguru-p:3pts",
+                  "problemFamilyKey": "simulado-explorador:adaptado-canguru-p:treino-basico-06:3pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.adaptado-canguru-p.v2.6"
@@ -805,7 +805,7 @@
                 },
                 "learning": {
                   "skillKey": "explorador-aula-07",
-                  "problemFamilyKey": "simulado-explorador:adaptado-canguru-p:3pts",
+                  "problemFamilyKey": "simulado-explorador:adaptado-canguru-p:treino-intermediario-07:3pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.adaptado-canguru-p.v2.7"
@@ -879,7 +879,7 @@
                 },
                 "learning": {
                   "skillKey": "explorador-aula-16",
-                  "problemFamilyKey": "simulado-explorador:adaptado-canguru-p:3pts",
+                  "problemFamilyKey": "simulado-explorador:adaptado-canguru-p:treino-basico-16:3pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.adaptado-canguru-p.v2.8"
@@ -895,30 +895,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Andando só para a direita ou para cima, quantos caminhos vão da casa até a escola passando pela padaria?",
+                    "prompt": "Três amigos compraram 5 pacotes com 6 figurinhas cada. Eles vão repartir tudo igualmente. Quantas figurinhas cada um recebe?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "a",
-                          "label": "10"
+                          "label": "11"
                         },
                         {
                           "id": "b",
-                          "label": "6"
+                          "label": "30"
                         },
                         {
                           "id": "c",
-                          "label": "5"
+                          "label": "10"
                         },
                         {
                           "id": "d",
-                          "label": "3"
+                          "label": "15"
                         },
                         {
                           "id": "e",
-                          "label": "2"
+                          "label": "6"
                         },
                         {
                           "id": "blank",
@@ -927,32 +927,32 @@
                       ]
                     },
                     "solution": {
-                      "answerId": "b",
+                      "answerId": "c",
                       "feedbackByChoiceId": {
                         "blank": "Ficou em branco.",
-                        "a": "10 são todos os caminhos, até os que não passam pela padaria.",
-                        "c": "Somou 2 e 3. Cada caminho até a padaria continua de 3 jeitos.",
-                        "d": "3 são só os caminhos da padaria até a escola.",
-                        "e": "2 são só os caminhos da casa até a padaria."
+                        "a": "Somou 5 e 6. São 5 pacotes de 6.",
+                        "b": "30 é o total. Falta repartir entre os três.",
+                        "d": "Repartiu entre 2. São 3 amigos.",
+                        "e": "6 é o que vem em um pacote."
                       },
-                      "explanation": "Até a padaria há 2 caminhos. Da padaria até a escola há 3. Cada um dos 2 continua pelos 3: 3 + 3 = 6."
+                      "explanation": "5 pacotes de 6 são 30 figurinhas. Repartidas entre 3 amigos, são 10 para cada um: 10 + 10 + 10 = 30."
                     },
                     "figure": {
                       "kind": "explorador",
-                      "title": "As ruas até a escola",
-                      "description": "Uma malha de ruas com 3 quadras para a direita e 2 para cima. A casa fica embaixo, à esquerda, e a escola em cima, à direita. A padaria fica na esquina uma quadra à direita e uma para cima da casa.",
-                      "desenho": "cp-malha",
+                      "title": "Os pacotes e os amigos",
+                      "description": "Cinco pacotes, cada um com o número 6, e três crianças embaixo.",
+                      "desenho": "ano-pacotes",
                       "valores": {
-                        "colunas": 3,
-                        "linhas": 2,
-                        "passa": [1, 1]
+                        "pacotes": 5,
+                        "cada": 6,
+                        "amigos": 3
                       }
                     }
                   }
                 },
                 "learning": {
-                  "skillKey": "explorador-aula-10",
-                  "problemFamilyKey": "simulado-explorador:adaptado-canguru-p:4pts",
+                  "skillKey": "explorador-aula-23",
+                  "problemFamilyKey": "simulado-explorador:adaptado-canguru-p:treino-avancado-23:4pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.adaptado-canguru-p.v2.9"
@@ -968,30 +968,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A luz vermelha pisca a cada 4 segundos e a verde, a cada 6. Agora piscaram juntas. Daqui a quantos segundos vão piscar juntas de novo?",
+                    "prompt": "O relógio mostra a hora de agora. O filme acabou há meia hora. A que horas o filme acabou?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "a",
-                          "label": "24"
+                          "label": "4:45"
                         },
                         {
                           "id": "b",
-                          "label": "10"
+                          "label": "3:15"
                         },
                         {
                           "id": "c",
-                          "label": "2"
+                          "label": "4:00"
                         },
                         {
                           "id": "d",
-                          "label": "12"
+                          "label": "3:45"
                         },
                         {
                           "id": "e",
-                          "label": "8"
+                          "label": "3:30"
                         },
                         {
                           "id": "blank",
@@ -1003,32 +1003,28 @@
                       "answerId": "d",
                       "feedbackByChoiceId": {
                         "blank": "Ficou em branco.",
-                        "a": "No 24 elas piscam juntas, mas antes disso já piscaram juntas uma vez.",
-                        "b": "Somou 4 e 6. Continue as duas listas até achar um número igual.",
-                        "c": "2 é a diferença entre 4 e 6.",
-                        "e": "No 8 só a vermelha pisca. A verde pisca no 6 e no 12."
+                        "a": "Andou meia hora para a frente. O filme acabou antes de agora.",
+                        "b": "Voltou uma hora inteira. Meia hora são 30 minutos.",
+                        "c": "Voltou só 15 minutos. Meia hora são 30.",
+                        "e": "Voltou 45 minutos. Meia hora são 30."
                       },
-                      "explanation": "A vermelha pisca no 4, 8, 12. A verde, no 6, 12. O primeiro número igual é 12."
+                      "explanation": "O relógio marca 4:15. Volte 15 minutos: 4:00. Faltam voltar mais 15: 3:45."
                     },
                     "figure": {
                       "kind": "explorador",
-                      "title": "Os segundos de cada luz",
-                      "description": "A luz vermelha pisca nos segundos 0, 4, 8 e assim por diante. A verde pisca nos segundos 0, 6 e assim por diante. A pergunta: juntas de novo?",
-                      "desenho": "cp-piscas",
+                      "title": "A hora de agora",
+                      "description": "Um relógio de ponteiros. O ponteiro pequeno passou um pouco do 4. O ponteiro grande está no 3.",
+                      "desenho": "ano-relogio",
                       "valores": {
-                        "a": 4,
-                        "b": 6,
-                        "mostraA": 2,
-                        "mostraB": 1,
-                        "nomeA": "vermelha",
-                        "nomeB": "verde"
+                        "h": 4,
+                        "m": 15
                       }
                     }
                   }
                 },
                 "learning": {
-                  "skillKey": "explorador-aula-12",
-                  "problemFamilyKey": "simulado-explorador:adaptado-canguru-p:4pts",
+                  "skillKey": "explorador-aula-28",
+                  "problemFamilyKey": "simulado-explorador:adaptado-canguru-p:treino-avancado-28:4pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.adaptado-canguru-p.v2.10"
@@ -1100,7 +1096,7 @@
                 },
                 "learning": {
                   "skillKey": "explorador-aula-15",
-                  "problemFamilyKey": "simulado-explorador:adaptado-canguru-p:4pts",
+                  "problemFamilyKey": "simulado-explorador:adaptado-canguru-p:treino-basico-15:4pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.adaptado-canguru-p.v2.11"
@@ -1111,733 +1107,6 @@
               {
                 "key": "questao-12",
                 "title": "Questão 12",
-                "learnerDocument": null,
-                "workspace": {
-                  "kind": "interactive",
-                  "interaction": {
-                    "version": 1,
-                    "prompt": "Numa caixa há 4 luvas da mão direita e 4 da esquerda. Sem olhar, quantas luvas é preciso tirar para ter certeza de formar um par?",
-                    "hints": [],
-                    "kind": "choice",
-                    "config": {
-                      "choices": [
-                        {
-                          "id": "a",
-                          "label": "2"
-                        },
-                        {
-                          "id": "b",
-                          "label": "3"
-                        },
-                        {
-                          "id": "c",
-                          "label": "5"
-                        },
-                        {
-                          "id": "d",
-                          "label": "8"
-                        },
-                        {
-                          "id": "e",
-                          "label": "4"
-                        },
-                        {
-                          "id": "blank",
-                          "label": "Deixar esta questão em branco"
-                        }
-                      ]
-                    },
-                    "solution": {
-                      "answerId": "c",
-                      "feedbackByChoiceId": {
-                        "blank": "Ficou em branco.",
-                        "a": "Com 2, podem sair duas da mesma mão.",
-                        "b": "Com 3, podem sair três da mesma mão.",
-                        "d": "Com 8 dá certo, mas dá com menos.",
-                        "e": "Com 4, podem sair as 4 da mesma mão."
-                      },
-                      "explanation": "No pior caso, saem primeiro as 4 da mesma mão. A 5ª luva só pode ser da outra mão e forma o par."
-                    },
-                    "figure": {
-                      "kind": "explorador",
-                      "title": "A caixa de luvas",
-                      "description": "Uma caixa com 8 luvas iguais misturadas: 4 da mão direita e 4 da esquerda.",
-                      "desenho": "cp-luvas",
-                      "valores": {
-                        "direita": 4,
-                        "esquerda": 4
-                      }
-                    }
-                  }
-                },
-                "learning": {
-                  "skillKey": "explorador-aula-13",
-                  "problemFamilyKey": "simulado-explorador:adaptado-canguru-p:4pts",
-                  "purpose": "assessment",
-                  "domain": "common",
-                  "sourceItemId": "exam.mo.adaptado-canguru-p.v2.12"
-                },
-                "criterionKeys": ["questao-12"],
-                "assets": []
-              },
-              {
-                "key": "questao-13",
-                "title": "Questão 13",
-                "learnerDocument": null,
-                "workspace": {
-                  "kind": "interactive",
-                  "interaction": {
-                    "version": 1,
-                    "prompt": "Quatro torres têm alturas diferentes. Cada uma tem 3, 4, 5 ou 6 cubos. Qual frase é verdadeira com certeza?",
-                    "hints": [],
-                    "kind": "choice",
-                    "config": {
-                      "choices": [
-                        {
-                          "id": "a",
-                          "label": "Duas torres têm 4 cubos."
-                        },
-                        {
-                          "id": "b",
-                          "label": "A maior torre tem 5 cubos."
-                        },
-                        {
-                          "id": "c",
-                          "label": "A primeira torre tem 3 cubos."
-                        },
-                        {
-                          "id": "d",
-                          "label": "As quatro juntas têm 20 cubos."
-                        },
-                        {
-                          "id": "e",
-                          "label": "Uma das torres tem 5 cubos."
-                        },
-                        {
-                          "id": "blank",
-                          "label": "Deixar esta questão em branco"
-                        }
-                      ]
-                    },
-                    "solution": {
-                      "answerId": "e",
-                      "feedbackByChoiceId": {
-                        "blank": "Ficou em branco.",
-                        "a": "As alturas são todas diferentes. Nenhuma se repete.",
-                        "b": "São quatro alturas diferentes, de 3 a 6. A maior tem 6.",
-                        "c": "Pode ser, mas não é certeza. A de 3 pode estar em outro lugar.",
-                        "d": "3 + 4 + 5 + 6 são 18."
-                      },
-                      "explanation": "São quatro torres diferentes e só quatro alturas: 3, 4, 5 e 6. Cada altura aparece uma vez. Então uma delas tem 5 cubos."
-                    },
-                    "figure": {
-                      "kind": "explorador",
-                      "title": "As torres escondidas",
-                      "description": "Quatro torres cobertas por panos, cada uma com um ponto de interrogação. Em cima está escrito: alturas diferentes, de 3 a 6 cubos.",
-                      "desenho": "ano-torres",
-                      "valores": {
-                        "torres": 4,
-                        "legenda": "Alturas diferentes: 3 a 6 cubos"
-                      }
-                    }
-                  }
-                },
-                "learning": {
-                  "skillKey": "explorador-aula-13",
-                  "problemFamilyKey": "simulado-explorador:adaptado-canguru-p:4pts",
-                  "purpose": "assessment",
-                  "domain": "common",
-                  "sourceItemId": "exam.mo.adaptado-canguru-p.v2.13"
-                },
-                "criterionKeys": ["questao-13"],
-                "assets": []
-              },
-              {
-                "key": "questao-14",
-                "title": "Questão 14",
-                "learnerDocument": null,
-                "workspace": {
-                  "kind": "interactive",
-                  "interaction": {
-                    "version": 1,
-                    "prompt": "O mês começou numa quarta-feira. Em que dia da semana cai o dia 20 desse mês?",
-                    "hints": [],
-                    "kind": "choice",
-                    "config": {
-                      "choices": [
-                        {
-                          "id": "a",
-                          "label": "terça"
-                        },
-                        {
-                          "id": "b",
-                          "label": "segunda"
-                        },
-                        {
-                          "id": "c",
-                          "label": "quarta"
-                        },
-                        {
-                          "id": "d",
-                          "label": "domingo"
-                        },
-                        {
-                          "id": "e",
-                          "label": "sexta"
-                        },
-                        {
-                          "id": "blank",
-                          "label": "Deixar esta questão em branco"
-                        }
-                      ]
-                    },
-                    "solution": {
-                      "answerId": "b",
-                      "feedbackByChoiceId": {
-                        "blank": "Ficou em branco.",
-                        "a": "Contou 20 dias depois do dia 1. Do dia 1 ao dia 20 são 19 dias.",
-                        "c": "Quarta cai nos dias 1, 8, 15 e 22.",
-                        "d": "Domingo é o dia 19. Faltou um dia.",
-                        "e": "Sexta é o dia 17. Faltam 3 dias."
-                      },
-                      "explanation": "Os dias 1, 8 e 15 são quartas. Depois do 15: quinta 16, sexta 17, sábado 18, domingo 19 e segunda 20."
-                    },
-                    "figure": {
-                      "kind": "explorador",
-                      "title": "A primeira semana do mês",
-                      "description": "Os dias da semana de segunda a domingo. O dia 1 é uma quarta; quinta é 2, sexta é 3, sábado é 4 e domingo é 5. Depois, reticências e a pergunta: dia 20?",
-                      "desenho": "cp-mes",
-                      "valores": {
-                        "comeca": "qua",
-                        "pergunta": "dia 20: ?"
-                      }
-                    }
-                  }
-                },
-                "learning": {
-                  "skillKey": "explorador-aula-17",
-                  "problemFamilyKey": "simulado-explorador:adaptado-canguru-p:4pts",
-                  "purpose": "assessment",
-                  "domain": "common",
-                  "sourceItemId": "exam.mo.adaptado-canguru-p.v2.14"
-                },
-                "criterionKeys": ["questao-14"],
-                "assets": []
-              },
-              {
-                "key": "questao-15",
-                "title": "Questão 15",
-                "learnerDocument": null,
-                "workspace": {
-                  "kind": "interactive",
-                  "interaction": {
-                    "version": 1,
-                    "prompt": "O álbum tem lugar para 203 figurinhas. Bia já colou 78. Quantas faltam?",
-                    "hints": [],
-                    "kind": "choice",
-                    "config": {
-                      "choices": [
-                        {
-                          "id": "a",
-                          "label": "135"
-                        },
-                        {
-                          "id": "b",
-                          "label": "275"
-                        },
-                        {
-                          "id": "c",
-                          "label": "225"
-                        },
-                        {
-                          "id": "d",
-                          "label": "281"
-                        },
-                        {
-                          "id": "e",
-                          "label": "125"
-                        },
-                        {
-                          "id": "blank",
-                          "label": "Deixar esta questão em branco"
-                        }
-                      ]
-                    },
-                    "solution": {
-                      "answerId": "e",
-                      "feedbackByChoiceId": {
-                        "blank": "Ficou em branco.",
-                        "a": "Abriu a dezena e esqueceu que ficou uma a menos.",
-                        "b": "Em cada casa, tirou o menor do maior. É o 78 que sai do 203.",
-                        "c": "Abriu a centena e esqueceu que ficou uma a menos.",
-                        "d": "Somou. Faltar é tirar o que já foi colado."
-                      },
-                      "explanation": "De 78 até 80 são 2. De 80 até 200 são 120. De 200 até 203 são 3. 2 + 120 + 3 = 125."
-                    },
-                    "figure": {
-                      "kind": "explorador",
-                      "title": "A conta do álbum",
-                      "description": "Uma conta armada: 203 menos 78. O resultado é um ponto de interrogação.",
-                      "desenho": "ano-conta",
-                      "valores": {
-                        "a": 203,
-                        "b": 78,
-                        "sinal": "-"
-                      }
-                    }
-                  }
-                },
-                "learning": {
-                  "skillKey": "explorador-aula-21",
-                  "problemFamilyKey": "simulado-explorador:adaptado-canguru-p:4pts",
-                  "purpose": "assessment",
-                  "domain": "common",
-                  "sourceItemId": "exam.mo.adaptado-canguru-p.v2.15"
-                },
-                "criterionKeys": ["questao-15"],
-                "assets": []
-              },
-              {
-                "key": "questao-16",
-                "title": "Questão 16",
-                "learnerDocument": null,
-                "workspace": {
-                  "kind": "interactive",
-                  "interaction": {
-                    "version": 1,
-                    "prompt": "Uma folha quadriculada tem 4 fileiras de 6 quadradinhos. Recortaram um canto de 2 fileiras de 2 quadradinhos. Quantos quadradinhos sobraram?",
-                    "hints": [],
-                    "kind": "choice",
-                    "config": {
-                      "choices": [
-                        {
-                          "id": "a",
-                          "label": "20"
-                        },
-                        {
-                          "id": "b",
-                          "label": "24"
-                        },
-                        {
-                          "id": "c",
-                          "label": "4"
-                        },
-                        {
-                          "id": "d",
-                          "label": "22"
-                        },
-                        {
-                          "id": "e",
-                          "label": "10"
-                        },
-                        {
-                          "id": "blank",
-                          "label": "Deixar esta questão em branco"
-                        }
-                      ]
-                    },
-                    "solution": {
-                      "answerId": "a",
-                      "feedbackByChoiceId": {
-                        "blank": "Ficou em branco.",
-                        "b": "24 é a folha inteira, antes do recorte.",
-                        "c": "4 é o pedaço recortado.",
-                        "d": "Tirou só 2. O canto de 2 por 2 tem 4 quadradinhos.",
-                        "e": "Somou os lados, 6 e 4. A área conta os quadradinhos de dentro."
-                      },
-                      "explanation": "A folha tem 4 fileiras de 6: 6 + 6 + 6 + 6 = 24 quadradinhos. O canto tem 2 fileiras de 2: 4. Sobram 20."
-                    },
-                    "figure": {
-                      "kind": "explorador",
-                      "title": "A folha recortada",
-                      "description": "Uma folha de 6 quadradinhos de comprimento e 4 de altura. No canto de cima, à direita, um pedaço de 2 por 2 quadradinhos foi recortado.",
-                      "desenho": "cp-recorte",
-                      "valores": {
-                        "colunas": 6,
-                        "linhas": 4,
-                        "corteColunas": 2,
-                        "corteLinhas": 2
-                      }
-                    }
-                  }
-                },
-                "learning": {
-                  "skillKey": "explorador-aula-11",
-                  "problemFamilyKey": "simulado-explorador:adaptado-canguru-p:4pts",
-                  "purpose": "assessment",
-                  "domain": "common",
-                  "sourceItemId": "exam.mo.adaptado-canguru-p.v2.16"
-                },
-                "criterionKeys": ["questao-16"],
-                "assets": []
-              },
-              {
-                "key": "questao-17",
-                "title": "Questão 17",
-                "learnerDocument": null,
-                "workspace": {
-                  "kind": "interactive",
-                  "interaction": {
-                    "version": 1,
-                    "prompt": "Cada cartão tem um símbolo numa moldura. Há 3 símbolos e 4 molduras. A lua não pode ir na moldura vermelha. Quantos cartões diferentes dá para fazer?",
-                    "hints": [],
-                    "kind": "choice",
-                    "config": {
-                      "choices": [
-                        {
-                          "id": "a",
-                          "label": "12"
-                        },
-                        {
-                          "id": "b",
-                          "label": "11"
-                        },
-                        {
-                          "id": "c",
-                          "label": "7"
-                        },
-                        {
-                          "id": "d",
-                          "label": "9"
-                        },
-                        {
-                          "id": "e",
-                          "label": "8"
-                        },
-                        {
-                          "id": "blank",
-                          "label": "Deixar esta questão em branco"
-                        }
-                      ]
-                    },
-                    "solution": {
-                      "answerId": "b",
-                      "feedbackByChoiceId": {
-                        "blank": "Ficou em branco.",
-                        "a": "Esqueceu que a lua não vai na moldura vermelha.",
-                        "c": "Somou 3 e 4. Cada símbolo vai com cada moldura.",
-                        "d": "Tirou a moldura vermelha de todos. Só a lua não pode ir nela.",
-                        "e": "Tirou a lua de todas as molduras. Ela só não vai na vermelha."
-                      },
-                      "explanation": "A estrela e o sol vão nas 4 molduras: 8 cartões. A lua vai em 3 molduras: mais 3. São 11."
-                    },
-                    "figure": {
-                      "kind": "explorador",
-                      "title": "Símbolos e molduras",
-                      "description": "Três símbolos: estrela, lua e sol. Quatro molduras: vermelha, azul, verde e amarela. Embaixo, a lua na moldura vermelha, riscada: não pode.",
-                      "desenho": "cp-molduras",
-                      "valores": {
-                        "simbolos": ["estrela", "lua", "sol"],
-                        "molduras": ["vermelha", "azul", "verde", "amarela"],
-                        "proibido": ["lua", "vermelha"]
-                      }
-                    }
-                  }
-                },
-                "learning": {
-                  "skillKey": "explorador-aula-07",
-                  "problemFamilyKey": "simulado-explorador:adaptado-canguru-p:5pts",
-                  "purpose": "assessment",
-                  "domain": "common",
-                  "sourceItemId": "exam.mo.adaptado-canguru-p.v2.17"
-                },
-                "criterionKeys": ["questao-17"],
-                "assets": []
-              },
-              {
-                "key": "questao-18",
-                "title": "Questão 18",
-                "learnerDocument": null,
-                "workspace": {
-                  "kind": "interactive",
-                  "interaction": {
-                    "version": 1,
-                    "prompt": "Uma destas crianças comeu o bolo. Ana: \"Não fui eu.\" Beto: \"Foi Caio.\" Caio: \"Não fui eu.\" Só um dos três diz a verdade. Quem comeu?",
-                    "hints": [],
-                    "kind": "choice",
-                    "config": {
-                      "choices": [
-                        {
-                          "id": "a",
-                          "label": "Beto"
-                        },
-                        {
-                          "id": "b",
-                          "label": "Caio"
-                        },
-                        {
-                          "id": "c",
-                          "label": "Ana"
-                        },
-                        {
-                          "id": "d",
-                          "label": "Duda"
-                        },
-                        {
-                          "id": "e",
-                          "label": "Eva"
-                        },
-                        {
-                          "id": "blank",
-                          "label": "Deixar esta questão em branco"
-                        }
-                      ]
-                    },
-                    "solution": {
-                      "answerId": "c",
-                      "feedbackByChoiceId": {
-                        "blank": "Ficou em branco.",
-                        "a": "Se fosse Beto, Ana e Caio diriam a verdade. Só um pode.",
-                        "b": "Se fosse Caio, Ana e Beto diriam a verdade. Só um pode.",
-                        "d": "Se fosse Duda, Ana e Caio diriam a verdade. Só um pode.",
-                        "e": "Se fosse Eva, Ana e Caio diriam a verdade. Só um pode."
-                      },
-                      "explanation": "Beto e Caio dizem o contrário um do outro: um deles é quem diz a verdade. Então Ana mentiu, e foi Ana."
-                    },
-                    "figure": {
-                      "kind": "explorador",
-                      "title": "O que cada criança diz",
-                      "description": "Três balões de fala. Ana diz: não fui eu. Beto diz: foi Caio. Caio diz: não fui eu. Duda e Eva não dizem nada.",
-                      "desenho": "ano-baloes",
-                      "valores": {
-                        "nomes": ["Ana", "Beto", "Caio"],
-                        "falas": ["Não fui eu.", "Foi Caio.", "Não fui eu."],
-                        "calados": ["Duda", "Eva"]
-                      }
-                    }
-                  }
-                },
-                "learning": {
-                  "skillKey": "explorador-aula-32",
-                  "problemFamilyKey": "simulado-explorador:adaptado-canguru-p:5pts",
-                  "purpose": "assessment",
-                  "domain": "common",
-                  "sourceItemId": "exam.mo.adaptado-canguru-p.v2.18"
-                },
-                "criterionKeys": ["questao-18"],
-                "assets": []
-              },
-              {
-                "key": "questao-19",
-                "title": "Questão 19",
-                "learnerDocument": null,
-                "workspace": {
-                  "kind": "interactive",
-                  "interaction": {
-                    "version": 1,
-                    "prompt": "Um abacaxi pesa o mesmo que 3 maçãs. Uma melancia pesa o mesmo que 2 abacaxis e 1 maçã. Quantas maçãs pesam o mesmo que a melancia?",
-                    "hints": [],
-                    "kind": "choice",
-                    "config": {
-                      "choices": [
-                        {
-                          "id": "a",
-                          "label": "6"
-                        },
-                        {
-                          "id": "b",
-                          "label": "4"
-                        },
-                        {
-                          "id": "c",
-                          "label": "3"
-                        },
-                        {
-                          "id": "d",
-                          "label": "5"
-                        },
-                        {
-                          "id": "e",
-                          "label": "7"
-                        },
-                        {
-                          "id": "blank",
-                          "label": "Deixar esta questão em branco"
-                        }
-                      ]
-                    },
-                    "solution": {
-                      "answerId": "e",
-                      "feedbackByChoiceId": {
-                        "blank": "Ficou em branco.",
-                        "a": "Trocou os 2 abacaxis por 6 maçãs, mas esqueceu a maçã que já estava lá.",
-                        "b": "Somou 3 e 1. São 2 abacaxis, e cada um vale 3 maçãs.",
-                        "c": "3 maçãs pesam só um abacaxi.",
-                        "d": "Somou 2 e 3. Troque cada abacaxi por 3 maçãs."
-                      },
-                      "explanation": "Troque cada abacaxi por 3 maçãs: 3 + 3 = 6. Com a maçã que já estava lá, são 7 maçãs."
-                    },
-                    "figure": {
-                      "kind": "explorador",
-                      "title": "Duas balanças em equilíbrio",
-                      "description": "Duas balanças equilibradas. Na 1ª, um abacaxi de um lado e 3 maçãs do outro. Na 2ª, uma melancia de um lado e 2 abacaxis e 1 maçã do outro.",
-                      "desenho": "cp-duas-balancas",
-                      "valores": {
-                        "esquerda1": ["abacaxi"],
-                        "direita1": ["maca", "maca", "maca"],
-                        "esquerda2": ["melancia"],
-                        "direita2": ["abacaxi", "abacaxi", "maca"]
-                      }
-                    }
-                  }
-                },
-                "learning": {
-                  "skillKey": "explorador-aula-09",
-                  "problemFamilyKey": "simulado-explorador:adaptado-canguru-p:5pts",
-                  "purpose": "assessment",
-                  "domain": "common",
-                  "sourceItemId": "exam.mo.adaptado-canguru-p.v2.19"
-                },
-                "criterionKeys": ["questao-19"],
-                "assets": []
-              },
-              {
-                "key": "questao-20",
-                "title": "Questão 20",
-                "learnerDocument": null,
-                "workspace": {
-                  "kind": "interactive",
-                  "interaction": {
-                    "version": 1,
-                    "prompt": "Da 1ª à 3ª badalada do sino passam 4 segundos, sempre com o mesmo intervalo. Quantos segundos passam da 1ª à 6ª badalada?",
-                    "hints": [],
-                    "kind": "choice",
-                    "config": {
-                      "choices": [
-                        {
-                          "id": "a",
-                          "label": "8"
-                        },
-                        {
-                          "id": "b",
-                          "label": "12"
-                        },
-                        {
-                          "id": "c",
-                          "label": "6"
-                        },
-                        {
-                          "id": "d",
-                          "label": "10"
-                        },
-                        {
-                          "id": "e",
-                          "label": "5"
-                        },
-                        {
-                          "id": "blank",
-                          "label": "Deixar esta questão em branco"
-                        }
-                      ]
-                    },
-                    "solution": {
-                      "answerId": "d",
-                      "feedbackByChoiceId": {
-                        "blank": "Ficou em branco.",
-                        "a": "Dobrou os 4 segundos. Mas 3 badaladas têm só 2 intervalos.",
-                        "b": "Deu 2 segundos para cada badalada. O tempo fica entre elas: são 5 intervalos.",
-                        "c": "6 é o número de badaladas.",
-                        "e": "5 são os intervalos. Cada um dura 2 segundos."
-                      },
-                      "explanation": "Da 1ª à 3ª há 2 intervalos em 4 segundos: cada um dura 2. Da 1ª à 6ª há 5 intervalos: 10 segundos."
-                    },
-                    "figure": {
-                      "kind": "explorador",
-                      "title": "As badaladas do sino",
-                      "description": "Uma linha do tempo com três sinos igualmente espaçados: a 1ª badalada no segundo 0 e a 3ª no segundo 4. Embaixo, a pergunta: da 1ª à 6ª badalada?",
-                      "desenho": "cp-badaladas",
-                      "valores": {
-                        "toques": 3,
-                        "segundos": 4,
-                        "pergunta": 6
-                      }
-                    }
-                  }
-                },
-                "learning": {
-                  "skillKey": "explorador-aula-17",
-                  "problemFamilyKey": "simulado-explorador:adaptado-canguru-p:5pts",
-                  "purpose": "assessment",
-                  "domain": "common",
-                  "sourceItemId": "exam.mo.adaptado-canguru-p.v2.20"
-                },
-                "criterionKeys": ["questao-20"],
-                "assets": []
-              },
-              {
-                "key": "questao-21",
-                "title": "Questão 21",
-                "learnerDocument": null,
-                "workspace": {
-                  "kind": "interactive",
-                  "interaction": {
-                    "version": 1,
-                    "prompt": "Figuras iguais valem números iguais. Três luas valem 12. Uma lua e dois sóis valem 10. Quanto vale um sol?",
-                    "hints": [],
-                    "kind": "choice",
-                    "config": {
-                      "choices": [
-                        {
-                          "id": "a",
-                          "label": "3"
-                        },
-                        {
-                          "id": "b",
-                          "label": "6"
-                        },
-                        {
-                          "id": "c",
-                          "label": "4"
-                        },
-                        {
-                          "id": "d",
-                          "label": "5"
-                        },
-                        {
-                          "id": "e",
-                          "label": "7"
-                        },
-                        {
-                          "id": "blank",
-                          "label": "Deixar esta questão em branco"
-                        }
-                      ]
-                    },
-                    "solution": {
-                      "answerId": "a",
-                      "feedbackByChoiceId": {
-                        "blank": "Ficou em branco.",
-                        "b": "6 são os dois sóis juntos. Cada um vale a metade.",
-                        "c": "4 é o valor da lua.",
-                        "d": "Dividiu 10 ao meio, mas a lua também está nessa conta.",
-                        "e": "Com o sol valendo 7, uma lua e dois sóis passariam de 10."
-                      },
-                      "explanation": "Três luas valem 12: cada lua vale 4. Tirando a lua dos 10, os dois sóis valem 6. Cada sol vale 3."
-                    },
-                    "figure": {
-                      "kind": "explorador",
-                      "title": "As contas com figuras",
-                      "description": "Três contas: lua mais lua mais lua é igual a 12; lua mais sol mais sol é igual a 10; sol é igual a ponto de interrogação.",
-                      "desenho": "cp-codigo",
-                      "valores": {
-                        "contas": ["lua lua lua = 12", "lua sol sol = 10", "sol = ?"]
-                      }
-                    }
-                  }
-                },
-                "learning": {
-                  "skillKey": "explorador-aula-14",
-                  "problemFamilyKey": "simulado-explorador:adaptado-canguru-p:5pts",
-                  "purpose": "assessment",
-                  "domain": "common",
-                  "sourceItemId": "exam.mo.adaptado-canguru-p.v2.21"
-                },
-                "criterionKeys": ["questao-21"],
-                "assets": []
-              },
-              {
-                "key": "questao-22",
-                "title": "Questão 22",
                 "learnerDocument": null,
                 "workspace": {
                   "kind": "interactive",
@@ -1914,7 +1183,734 @@
                 },
                 "learning": {
                   "skillKey": "explorador-aula-32",
-                  "problemFamilyKey": "simulado-explorador:adaptado-canguru-p:5pts",
+                  "problemFamilyKey": "simulado-explorador:adaptado-canguru-p:treino-avancado-32:4pts",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.adaptado-canguru-p.v2.12"
+                },
+                "criterionKeys": ["questao-12"],
+                "assets": []
+              },
+              {
+                "key": "questao-13",
+                "title": "Questão 13",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Quatro torres têm alturas diferentes. Cada uma tem 3, 4, 5 ou 6 cubos. Qual frase é verdadeira com certeza?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "Duas torres têm 4 cubos."
+                        },
+                        {
+                          "id": "b",
+                          "label": "A maior torre tem 5 cubos."
+                        },
+                        {
+                          "id": "c",
+                          "label": "A primeira torre tem 3 cubos."
+                        },
+                        {
+                          "id": "d",
+                          "label": "As quatro juntas têm 20 cubos."
+                        },
+                        {
+                          "id": "e",
+                          "label": "Uma das torres tem 5 cubos."
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "e",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "As alturas são todas diferentes. Nenhuma se repete.",
+                        "b": "São quatro alturas diferentes, de 3 a 6. A maior tem 6.",
+                        "c": "Pode ser, mas não é certeza. A de 3 pode estar em outro lugar.",
+                        "d": "3 + 4 + 5 + 6 são 18."
+                      },
+                      "explanation": "São quatro torres diferentes e só quatro alturas: 3, 4, 5 e 6. Cada altura aparece uma vez. Então uma delas tem 5 cubos."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "As torres escondidas",
+                      "description": "Quatro torres cobertas por panos, cada uma com um ponto de interrogação. Em cima está escrito: alturas diferentes, de 3 a 6 cubos.",
+                      "desenho": "ano-torres",
+                      "valores": {
+                        "torres": 4,
+                        "legenda": "Alturas diferentes: 3 a 6 cubos"
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "explorador-aula-13",
+                  "problemFamilyKey": "simulado-explorador:adaptado-canguru-p:treino-intermediario-14:4pts",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.adaptado-canguru-p.v2.13"
+                },
+                "criterionKeys": ["questao-13"],
+                "assets": []
+              },
+              {
+                "key": "questao-14",
+                "title": "Questão 14",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "O mês começou numa quarta-feira. Em que dia da semana cai o dia 20 desse mês?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "terça"
+                        },
+                        {
+                          "id": "b",
+                          "label": "segunda"
+                        },
+                        {
+                          "id": "c",
+                          "label": "quarta"
+                        },
+                        {
+                          "id": "d",
+                          "label": "domingo"
+                        },
+                        {
+                          "id": "e",
+                          "label": "sexta"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "b",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "Contou 20 dias depois do dia 1. Do dia 1 ao dia 20 são 19 dias.",
+                        "c": "Quarta cai nos dias 1, 8, 15 e 22.",
+                        "d": "Domingo é o dia 19. Faltou um dia.",
+                        "e": "Sexta é o dia 17. Faltam 3 dias."
+                      },
+                      "explanation": "Os dias 1, 8 e 15 são quartas. Depois do 15: quinta 16, sexta 17, sábado 18, domingo 19 e segunda 20."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "A primeira semana do mês",
+                      "description": "Os dias da semana de segunda a domingo. O dia 1 é uma quarta; quinta é 2, sexta é 3, sábado é 4 e domingo é 5. Depois, reticências e a pergunta: dia 20?",
+                      "desenho": "cp-mes",
+                      "valores": {
+                        "comeca": "qua",
+                        "pergunta": "dia 20: ?"
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "explorador-aula-17",
+                  "problemFamilyKey": "simulado-explorador:adaptado-canguru-p:treino-basico-17:4pts",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.adaptado-canguru-p.v2.14"
+                },
+                "criterionKeys": ["questao-14"],
+                "assets": []
+              },
+              {
+                "key": "questao-15",
+                "title": "Questão 15",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "A linha rosa é um espelho. Com o outro lado completo, quantos quadradinhos pintados encostam no espelho, contando os dois lados?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "3"
+                        },
+                        {
+                          "id": "b",
+                          "label": "8"
+                        },
+                        {
+                          "id": "c",
+                          "label": "16"
+                        },
+                        {
+                          "id": "d",
+                          "label": "4"
+                        },
+                        {
+                          "id": "e",
+                          "label": "6"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "e",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "3 são só os deste lado. O espelho repete os 3 do outro lado.",
+                        "b": "8 são todos os pintados deste lado, até os que ficam longe do espelho.",
+                        "c": "16 é a figura inteira. Conte só os que encostam no espelho.",
+                        "d": "São 4 fileiras, mas uma delas não chega até o espelho."
+                      },
+                      "explanation": "Deste lado, 3 quadradinhos encostam no espelho. Do outro lado, os 3 repetidos também encostam. 3 + 3 = 6."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "A metade da figura",
+                      "description": "Uma malha com um espelho em pé no meio. Do lado esquerdo há 8 quadradinhos pintados em 4 fileiras. De cima para baixo: 1 que encosta no espelho; 3, com o último encostado no espelho; 2 longe do espelho; 2, com o último encostado no espelho. O lado direito está vazio.",
+                      "desenho": "ano-espelho",
+                      "valores": {
+                        "colunas": 4,
+                        "linhas": 4,
+                        "pintadas": [3, 5, 6, 7, 8, 9, 14, 15]
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "explorador-aula-27",
+                  "problemFamilyKey": "simulado-explorador:adaptado-canguru-p:treino-basico-27:4pts",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.adaptado-canguru-p.v2.15"
+                },
+                "criterionKeys": ["questao-15"],
+                "assets": []
+              },
+              {
+                "key": "questao-16",
+                "title": "Questão 16",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma folha quadriculada tem 4 fileiras de 6 quadradinhos. Recortaram um canto de 2 fileiras de 2 quadradinhos. Quantos quadradinhos sobraram?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "20"
+                        },
+                        {
+                          "id": "b",
+                          "label": "24"
+                        },
+                        {
+                          "id": "c",
+                          "label": "4"
+                        },
+                        {
+                          "id": "d",
+                          "label": "22"
+                        },
+                        {
+                          "id": "e",
+                          "label": "10"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "a",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "b": "24 é a folha inteira, antes do recorte.",
+                        "c": "4 é o pedaço recortado.",
+                        "d": "Tirou só 2. O canto de 2 por 2 tem 4 quadradinhos.",
+                        "e": "Somou os lados, 6 e 4. A área conta os quadradinhos de dentro."
+                      },
+                      "explanation": "A folha tem 4 fileiras de 6: 6 + 6 + 6 + 6 = 24 quadradinhos. O canto tem 2 fileiras de 2: 4. Sobram 20."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "A folha recortada",
+                      "description": "Uma folha de 6 quadradinhos de comprimento e 4 de altura. No canto de cima, à direita, um pedaço de 2 por 2 quadradinhos foi recortado.",
+                      "desenho": "cp-recorte",
+                      "valores": {
+                        "colunas": 6,
+                        "linhas": 4,
+                        "corteColunas": 2,
+                        "corteLinhas": 2
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "explorador-aula-11",
+                  "problemFamilyKey": "simulado-explorador:adaptado-canguru-p:treino-basico-11:4pts",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.adaptado-canguru-p.v2.16"
+                },
+                "criterionKeys": ["questao-16"],
+                "assets": []
+              },
+              {
+                "key": "questao-17",
+                "title": "Questão 17",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Cada cartão tem um símbolo numa moldura. Há 3 símbolos e 4 molduras. A lua não pode ir na moldura vermelha. Quantos cartões diferentes dá para fazer?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "12"
+                        },
+                        {
+                          "id": "b",
+                          "label": "11"
+                        },
+                        {
+                          "id": "c",
+                          "label": "7"
+                        },
+                        {
+                          "id": "d",
+                          "label": "9"
+                        },
+                        {
+                          "id": "e",
+                          "label": "8"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "b",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "Esqueceu que a lua não vai na moldura vermelha.",
+                        "c": "Somou 3 e 4. Cada símbolo vai com cada moldura.",
+                        "d": "Tirou a moldura vermelha de todos. Só a lua não pode ir nela.",
+                        "e": "Tirou a lua de todas as molduras. Ela só não vai na vermelha."
+                      },
+                      "explanation": "A estrela e o sol vão nas 4 molduras: 8 cartões. A lua vai em 3 molduras: mais 3. São 11."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "Símbolos e molduras",
+                      "description": "Três símbolos: estrela, lua e sol. Quatro molduras: vermelha, azul, verde e amarela. Embaixo, a lua na moldura vermelha, riscada: não pode.",
+                      "desenho": "cp-molduras",
+                      "valores": {
+                        "simbolos": ["estrela", "lua", "sol"],
+                        "molduras": ["vermelha", "azul", "verde", "amarela"],
+                        "proibido": ["lua", "vermelha"]
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "explorador-aula-07",
+                  "problemFamilyKey": "simulado-explorador:adaptado-canguru-p:treino-intermediario-07:5pts",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.adaptado-canguru-p.v2.17"
+                },
+                "criterionKeys": ["questao-17"],
+                "assets": []
+              },
+              {
+                "key": "questao-18",
+                "title": "Questão 18",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um dos cinco escondeu a bola. Debinha: \"Não fui eu.\" Dedé: \"Foi Debinha.\" Zappy: \"Foi Dedé.\" Dois dizem a verdade e um mente. Quem escondeu?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "Debinha"
+                        },
+                        {
+                          "id": "b",
+                          "label": "Zappy"
+                        },
+                        {
+                          "id": "c",
+                          "label": "Dedé"
+                        },
+                        {
+                          "id": "d",
+                          "label": "Helena"
+                        },
+                        {
+                          "id": "e",
+                          "label": "Júlio"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "c",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "Se fosse Debinha, só Dedé diria a verdade. São dois.",
+                        "b": "Se fosse Zappy, só Debinha diria a verdade. São dois.",
+                        "d": "Se fosse Helena, só Debinha diria a verdade. São dois.",
+                        "e": "Se fosse Júlio, só Debinha diria a verdade. São dois."
+                      },
+                      "explanation": "Dedé e Zappy dizem nomes diferentes: um deles mente. Então Debinha diz a verdade, e não foi ela. Quem mente é Dedé. Zappy diz a verdade: foi Dedé."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "O que cada um diz",
+                      "description": "Três balões de fala. Debinha diz: não fui eu. Dedé diz: foi Debinha. Zappy diz: foi Dedé. Helena e Júlio não dizem nada.",
+                      "desenho": "ano-baloes",
+                      "valores": {
+                        "nomes": ["Debinha", "Dedé", "Zappy"],
+                        "falas": ["Não fui eu.", "Foi Debinha.", "Foi Dedé."],
+                        "calados": ["Helena", "Júlio"]
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "explorador-aula-32",
+                  "problemFamilyKey": "simulado-explorador:adaptado-canguru-p:treino-intermediario-32:5pts",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.adaptado-canguru-p.v2.18"
+                },
+                "criterionKeys": ["questao-18"],
+                "assets": []
+              },
+              {
+                "key": "questao-19",
+                "title": "Questão 19",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um abacaxi pesa o mesmo que 3 maçãs. Uma melancia pesa o mesmo que 2 abacaxis e 1 maçã. Quantas maçãs pesam o mesmo que a melancia?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "6"
+                        },
+                        {
+                          "id": "b",
+                          "label": "4"
+                        },
+                        {
+                          "id": "c",
+                          "label": "3"
+                        },
+                        {
+                          "id": "d",
+                          "label": "5"
+                        },
+                        {
+                          "id": "e",
+                          "label": "7"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "e",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "Trocou os 2 abacaxis por 6 maçãs, mas esqueceu a maçã que já estava lá.",
+                        "b": "Somou 3 e 1. São 2 abacaxis, e cada um vale 3 maçãs.",
+                        "c": "3 maçãs pesam só um abacaxi.",
+                        "d": "Somou 2 e 3. Troque cada abacaxi por 3 maçãs."
+                      },
+                      "explanation": "Troque cada abacaxi por 3 maçãs: 3 + 3 = 6. Com a maçã que já estava lá, são 7 maçãs."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "Duas balanças em equilíbrio",
+                      "description": "Duas balanças equilibradas. Na 1ª, um abacaxi de um lado e 3 maçãs do outro. Na 2ª, uma melancia de um lado e 2 abacaxis e 1 maçã do outro.",
+                      "desenho": "cp-duas-balancas",
+                      "valores": {
+                        "esquerda1": ["abacaxi"],
+                        "direita1": ["maca", "maca", "maca"],
+                        "esquerda2": ["melancia"],
+                        "direita2": ["abacaxi", "abacaxi", "maca"]
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "explorador-aula-09",
+                  "problemFamilyKey": "simulado-explorador:adaptado-canguru-p:treino-intermediario-09:5pts",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.adaptado-canguru-p.v2.19"
+                },
+                "criterionKeys": ["questao-19"],
+                "assets": []
+              },
+              {
+                "key": "questao-20",
+                "title": "Questão 20",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Da 1ª à 3ª badalada do sino passam 4 segundos, sempre com o mesmo intervalo. Quantos segundos passam da 1ª à 6ª badalada?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "8"
+                        },
+                        {
+                          "id": "b",
+                          "label": "12"
+                        },
+                        {
+                          "id": "c",
+                          "label": "6"
+                        },
+                        {
+                          "id": "d",
+                          "label": "10"
+                        },
+                        {
+                          "id": "e",
+                          "label": "5"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "d",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "Dobrou os 4 segundos. Mas 3 badaladas têm só 2 intervalos.",
+                        "b": "Deu 2 segundos para cada badalada. O tempo fica entre elas: são 5 intervalos.",
+                        "c": "6 é o número de badaladas.",
+                        "e": "5 são os intervalos. Cada um dura 2 segundos."
+                      },
+                      "explanation": "Da 1ª à 3ª há 2 intervalos em 4 segundos: cada um dura 2. Da 1ª à 6ª há 5 intervalos: 10 segundos."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "As badaladas do sino",
+                      "description": "Uma linha do tempo com três sinos igualmente espaçados: a 1ª badalada no segundo 0 e a 3ª no segundo 4. Embaixo, a pergunta: da 1ª à 6ª badalada?",
+                      "desenho": "cp-badaladas",
+                      "valores": {
+                        "toques": 3,
+                        "segundos": 4,
+                        "pergunta": 6
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "explorador-aula-12",
+                  "problemFamilyKey": "simulado-explorador:adaptado-canguru-p:treino-avancado-12:5pts",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.adaptado-canguru-p.v2.20"
+                },
+                "criterionKeys": ["questao-20"],
+                "assets": []
+              },
+              {
+                "key": "questao-21",
+                "title": "Questão 21",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Figuras iguais valem números iguais. Três luas valem 12. Uma lua e dois sóis valem 10. Quanto vale um sol?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "3"
+                        },
+                        {
+                          "id": "b",
+                          "label": "6"
+                        },
+                        {
+                          "id": "c",
+                          "label": "4"
+                        },
+                        {
+                          "id": "d",
+                          "label": "5"
+                        },
+                        {
+                          "id": "e",
+                          "label": "7"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "a",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "b": "6 são os dois sóis juntos. Cada um vale a metade.",
+                        "c": "4 é o valor da lua.",
+                        "d": "Dividiu 10 ao meio, mas a lua também está nessa conta.",
+                        "e": "Com o sol valendo 7, uma lua e dois sóis passariam de 10."
+                      },
+                      "explanation": "Três luas valem 12: cada lua vale 4. Tirando a lua dos 10, os dois sóis valem 6. Cada sol vale 3."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "As contas com figuras",
+                      "description": "Três contas: lua mais lua mais lua é igual a 12; lua mais sol mais sol é igual a 10; sol é igual a ponto de interrogação.",
+                      "desenho": "cp-codigo",
+                      "valores": {
+                        "contas": ["lua lua lua = 12", "lua sol sol = 10", "sol = ?"]
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "explorador-aula-14",
+                  "problemFamilyKey": "simulado-explorador:adaptado-canguru-p:treino-intermediario-14:5pts",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.adaptado-canguru-p.v2.21"
+                },
+                "criterionKeys": ["questao-21"],
+                "assets": []
+              },
+              {
+                "key": "questao-22",
+                "title": "Questão 22",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Numa caixa há 4 luvas da mão direita e 4 da esquerda. Sem olhar, quantas luvas é preciso tirar para ter certeza de formar um par?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "2"
+                        },
+                        {
+                          "id": "b",
+                          "label": "3"
+                        },
+                        {
+                          "id": "c",
+                          "label": "5"
+                        },
+                        {
+                          "id": "d",
+                          "label": "8"
+                        },
+                        {
+                          "id": "e",
+                          "label": "4"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "c",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "Com 2, podem sair duas da mesma mão.",
+                        "b": "Com 3, podem sair três da mesma mão.",
+                        "d": "Com 8 dá certo, mas dá com menos.",
+                        "e": "Com 4, podem sair as 4 da mesma mão."
+                      },
+                      "explanation": "No pior caso, saem primeiro as 4 da mesma mão. A 5ª luva só pode ser da outra mão e forma o par."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "A caixa de luvas",
+                      "description": "Uma caixa com 8 luvas iguais misturadas: 4 da mão direita e 4 da esquerda.",
+                      "desenho": "cp-luvas",
+                      "valores": {
+                        "direita": 4,
+                        "esquerda": 4
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "explorador-aula-13",
+                  "problemFamilyKey": "simulado-explorador:adaptado-canguru-p:treino-basico-13:5pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.adaptado-canguru-p.v2.22"
@@ -1930,30 +1926,30 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Três amigos compraram 5 pacotes com 6 figurinhas cada. Eles vão repartir tudo igualmente. Quantas figurinhas cada um recebe?",
+                    "prompt": "Há uma obra numa esquina, e ninguém passa por ela. Andando só para a direita ou para cima, quantos caminhos vão da casa até a escola?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
                           "id": "a",
-                          "label": "11"
-                        },
-                        {
-                          "id": "b",
-                          "label": "30"
-                        },
-                        {
-                          "id": "c",
                           "label": "10"
                         },
                         {
+                          "id": "b",
+                          "label": "4"
+                        },
+                        {
+                          "id": "c",
+                          "label": "6"
+                        },
+                        {
                           "id": "d",
-                          "label": "15"
+                          "label": "3"
                         },
                         {
                           "id": "e",
-                          "label": "6"
+                          "label": "2"
                         },
                         {
                           "id": "blank",
@@ -1962,32 +1958,33 @@
                       ]
                     },
                     "solution": {
-                      "answerId": "c",
+                      "answerId": "b",
                       "feedbackByChoiceId": {
                         "blank": "Ficou em branco.",
-                        "a": "Somou 5 e 6. São 5 pacotes de 6.",
-                        "b": "30 é o total. Falta repartir entre os três.",
-                        "d": "Repartiu entre 2. São 3 amigos.",
-                        "e": "6 é o que vem em um pacote."
+                        "a": "10 são todos os caminhos, até os que passam pela obra.",
+                        "c": "6 são os caminhos que passam pela obra. Eles não valem.",
+                        "d": "Contou só os que começam para a direita. Um começa para cima.",
+                        "e": "Contou só os das beiradas. Há ruas no meio também."
                       },
-                      "explanation": "5 pacotes de 6 são 30 figurinhas. Repartidas entre 3 amigos, são 10 para cada um: 10 + 10 + 10 = 30."
+                      "explanation": "Quem começa para a direita anda 2 quadras antes de subir: daí há 3 caminhos. Quem começa para cima sobe tudo e só depois vira: 1 caminho. 3 + 1 = 4."
                     },
                     "figure": {
                       "kind": "explorador",
-                      "title": "Os pacotes e os amigos",
-                      "description": "Cinco pacotes, cada um com o número 6, e três crianças embaixo.",
-                      "desenho": "ano-pacotes",
+                      "title": "As ruas até a escola",
+                      "description": "Uma malha de ruas com 3 quadras para a direita e 2 para cima. A casa fica embaixo, à esquerda, e a escola em cima, à direita. A obra fica na esquina uma quadra à direita e uma para cima da casa.",
+                      "desenho": "cp-malha",
                       "valores": {
-                        "pacotes": 5,
-                        "cada": 6,
-                        "amigos": 3
+                        "colunas": 3,
+                        "linhas": 2,
+                        "passa": [1, 1],
+                        "parada": "obra"
                       }
                     }
                   }
                 },
                 "learning": {
-                  "skillKey": "explorador-aula-23",
-                  "problemFamilyKey": "simulado-explorador:adaptado-canguru-p:5pts",
+                  "skillKey": "explorador-aula-10",
+                  "problemFamilyKey": "simulado-explorador:adaptado-canguru-p:treino-avancado-10:5pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.adaptado-canguru-p.v2.23"
@@ -2060,7 +2057,7 @@
                 },
                 "learning": {
                   "skillKey": "explorador-aula-04",
-                  "problemFamilyKey": "simulado-explorador:adaptado-canguru-p:5pts",
+                  "problemFamilyKey": "simulado-explorador:adaptado-canguru-p:treino-basico-04:5pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.adaptado-canguru-p.v2.24"
@@ -2125,8 +2122,9 @@
             "explorador-aula-15",
             "explorador-aula-16",
             "explorador-aula-17",
-            "explorador-aula-21",
             "explorador-aula-23",
+            "explorador-aula-27",
+            "explorador-aula-28",
             "explorador-aula-32"
           ],
           "prerequisiteKeys": [],

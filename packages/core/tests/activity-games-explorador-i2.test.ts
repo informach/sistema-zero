@@ -20,6 +20,11 @@ import {
   ActivityInteractionDefinitionSchema,
   toLearnerActivityInteraction,
 } from '../src/activity-interactions'
+import {
+  mecanicasDaParada,
+  passosDasRodadas,
+  rodadaAntiga,
+} from './fixtures/explorador-rodadas-antigas'
 
 const at = (number: number, index: number): FaiscaCatalogRound => {
   const item = EXPLORADOR_I2_ACTIVITIES.find((entry) => entry.number === number)?.rounds[index]
@@ -63,13 +68,8 @@ describe('catálogo do Explorador Intermediário, acampamento 2', () => {
       expect(activity.skill).toBe(stop?.skill ?? '')
       expect(activity.home).toBe(stop?.home ?? '')
       expect(activity.island as number).toBe(2)
-      expect(activity.rounds.map((item) => item.config.mechanic)).toEqual(
-        Array(3).fill(stop?.mechanic),
-      )
-      const stages = activity.rounds.map((item) =>
-        'stage' in item.config ? item.config.stage : null,
-      )
-      expect(stages).toEqual(['objeto', 'desenho', 'brinquedo'])
+      expect(mecanicasDaParada(activity.rounds, stop?.mechanic)).toBe(true)
+      expect(passosDasRodadas(activity.rounds)).toEqual(['objeto', 'desenho', 'brinquedo'])
       expect(activity.rounds[2].config.card).toBeDefined()
       expect(activity.rounds[0].config.card).toBeUndefined()
       expect(activity.rounds[1].config.card).toBeUndefined()
@@ -138,15 +138,31 @@ describe('catálogo do Explorador Intermediário, acampamento 2', () => {
     }
   })
 
-  test('nenhuma rodada tem o botão Conferir: confere no toque que decide', () => {
+  test('só o quadro do dinheiro tem o botão Conferir: o resto confere no toque que decide', () => {
     for (const activity of EXPLORADOR_I2_ACTIVITIES)
-      for (const item of activity.rounds) expect(faiscaGameHasCheckButton(item.config)).toBe(false)
+      for (const item of activity.rounds)
+        expect(faiscaGameHasCheckButton(item.config)).toBe(item.config.mechanic === 'aula_exp_ano')
   })
 })
 
 describe('I05 A fita do metro e o troco', () => {
-  test('R1 (2 etapas): as duas fitas no metro e o que falta até o 100', () => {
+  test('R1 (2 etapas): paga 7 reais e 50 centavos de qualquer jeito; 2 moedas de 50 formam 1 real', () => {
     const item = at(5, 0)
+    for (const valores of [
+      [1, 1, 0, 1, 0],
+      [0, 3, 1, 0, 2],
+      [1, 0, 2, 0, 2],
+    ])
+      expect(check(item, { valores, resposta: 0 })).toMatchObject({ result: 'passed' })
+    expect(check(item, { valores: [1, 1, 1, 0, 0] })).toMatchObject({
+      result: 'not_yet',
+      feedback: 'Passou de 7 reais e 50 centavos. Tire uma peça e tente outra.',
+    })
+    expect(check(item, { valores: [1, 1, 0, 1, 0], resposta: 1 }).feedback).toContain('25 centavos')
+  })
+
+  test('as duas fitas no metro e o que falta até o 100', () => {
+    const item = rodadaAntiga('i5.1')
     expect(valid(item, { postas: [0], answer: 17 })).toBe(false)
     expect(check(item, { postas: [0, 1], answer: 17 })).toMatchObject({
       result: 'passed',

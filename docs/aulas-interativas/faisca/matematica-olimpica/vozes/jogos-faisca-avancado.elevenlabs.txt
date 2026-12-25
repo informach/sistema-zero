@@ -1,10 +1,10 @@
-[warm, playful voice] Sete crianças vão na montanha-russa. Cada carrinho leva duas. Sente todas usando o MENOR número de carrinhos.
+[warm, playful voice] Sente as sete crianças. Cabem duas em cada carrinho. Use o menor número de carrinhos.
 
 [gentle, encouraging voice] Encha cada carrinho antes de usar outro.
 
 [cheerful, celebrating voice] Isso! Quatro carrinhos. Menos que isso, alguém fica de fora.
 
-[warm, playful voice] A fila de cima é mais comprida, então tem mais crianças. Acertei? Ligue os pares para conferir.
+[warm, playful voice] A fila de cima é mais comprida. Eu acho que ela tem mais crianças. Está certo?
 
 [gentle, encouraging voice] Toque numa criança de cima e numa de baixo para fazer um par.
 
@@ -28,7 +28,7 @@
 
 [cheerful, celebrating voice] Isso! Quatro carros: três cheios e um com a décima criança.
 
-[warm, playful voice] O elevador sai com 2 pessoas e para em 2 andares. Em cada andar, alguém entra ou sai. Faça ele chegar com 5. Depois, de OUTRO jeito.
+[warm, playful voice] O elevador saiu com duas pessoas. Faça ele chegar com cinco.
 
 [gentle, encouraging voice] Do 2 até o 5 faltam 3. Quantos entram em cada andar?
 
@@ -58,7 +58,7 @@
 
 [cheerful, celebrating voice] Isso! Havia sete. Desceram três: quatro. Subiram cinco: nove.
 
-[warm, playful voice] A melancia pesa como dois abacaxis. O abacaxi pesa como duas maçãs. Ponha maçãs até a balança ficar reta.
+[warm, playful voice] Olhe as duas balanças pequenas. Ponha maçãs até a balança grande ficar reta.
 
 [gentle, encouraging voice] Melancia vale dois abacaxis. E cada abacaxi vale duas maçãs.
 
@@ -70,7 +70,7 @@
 
 [cheerful, celebrating voice] Isso! Só três frutas: dois abacaxis e uma maçã.
 
-[warm, playful voice] A caixa grande pesa como duas médias. A média pesa como três pequenas. A grande pesa como quantas pequenas?
+[warm, playful voice] Olhe as duas balanças com cadeado. Quantas caixas pequenas pesam como a caixa grande?
 
 [warm, clear voice, reading options slowly] A, cinco. B, seis. C, três. D, dois. E, nove.
 
@@ -94,7 +94,9 @@
 
 [cheerful, celebrating voice] Isso! Sete: um em cima e um do lado a mais que a figura 3.
 
-[warm, playful voice] Invente um colar de 9 contas com um bloco de 3 que se repete, de duas cores. A 7ª conta tem que ser vermelha. Depois, invente OUTRO.
+[warm, playful voice] Pinte as três primeiras contas com duas cores. O colar repete sozinho.
+
+[gentle, encouraging voice] Escolha uma cor e toque em uma conta. Troque a cor antes da última.
 
 [gentle, encouraging voice] Conte 1, 2, 3, 1, 2, 3, 1. A 7ª é igual a qual conta do bloco?
 
@@ -118,7 +120,7 @@
 
 [cheerful, celebrating voice] Isso! Nove: 1, 3, 5, 7, 9. Cada figura ganha dois.
 
-[warm, playful voice] Quantos quadrados tem esta figura? Ponha a moldura em cada quadrado e guarde. Quando achar todos, aperte Achei todos.
+[warm, playful voice] Ache todos os quadrados, pequenos e grandes. Encaixe a moldura em cada um.
 
 [gentle, encouraging voice] Ponha a moldura pequena em cada casa. E a grande?
 
@@ -148,7 +150,7 @@
 
 [cheerful, celebrating voice] Isso! Oito: seis pequenos e dois grandes.
 
-[warm, playful voice] Meu programa leva para casa. Acertei? Aperte Voar e veja. Se não leva, troque SÓ UMA seta.
+[warm, playful voice] Olhe as setas que eu pus. Eu acho que elas me levam para casa. Está certo?
 
 [gentle, encouraging voice] Ande com o dedo seta por seta. Onde bate?
 
@@ -184,11 +186,11 @@
 
 [cheerful, celebrating voice] Dois jeitos diferentes! A mesma figura, outros dominós.
 
-[warm, playful voice] Dá para cobrir tudo com dominós. Acertei? Tente. Se não der, aperte Não dá!
+[warm, playful voice] A figura tem nove casas. Eu acho que não dá para cobrir tudo com dominós. Está certo?
 
 [gentle, encouraging voice] Cada dominó cobre duas casas. Conte de dois em dois: 2, 4, 6, 8... e 9?
 
-[cheerful, celebrating voice] Isso! Nove casas: dominó cobre de dois em dois. Sempre sobra uma.
+[cheerful, celebrating voice] Isso! Eu acertei: o dominó cobre de dois em dois. Com nove casas, sempre sobra uma.
 
 [warm, playful voice] Qual destas figuras NÃO dá para cobrir com dominós?
 
@@ -214,7 +216,7 @@
 
 [cheerful, celebrating voice] Isso! Do 3 ao 7 são 4 pulinhos. A fita mede 4.
 
-[warm, playful voice] As duas têm 4 quadradinhos, então a volta da formiga é igual. Acertei? Conte a volta e toque na figura de volta maior.
+[warm, playful voice] As duas figuras têm quatro quadradinhos. Eu acho que a volta das duas é igual. Está certo?
 
 [gentle, encouraging voice] Toque em cada lado da borda. A formiga conta a volta.
 
@@ -244,11 +246,11 @@
 
 [cheerful, celebrating voice] Isso! Quatro noites: de quinta para sexta, sábado, domingo e segunda.
 
-[warm, playful voice] O passeio é num dia vizinho do sábado: um dia antes ou um dia depois. Toque nos dois dias que podem ser.
+[warm, playful voice] Estamos em março. A festa é daqui a dois meses. Em que mês é a festa?
 
-[gentle, encouraging voice] Ache o sábado. Olhe o dia antes dele e o dia depois dele.
+[gentle, encouraging voice] Depois de março vem abril. E depois?
 
-[cheerful, celebrating voice] Isso! Sexta vem um dia antes do sábado. Domingo vem um dia depois.
+[cheerful, celebrating voice] Isso! Abril, maio: dois meses depois de março é maio.
 
 [warm, playful voice] Ontem foi sexta. Que dia vai ser depois de amanhã?
 
@@ -274,29 +276,29 @@
 
 [cheerful, celebrating voice] Isso! Com duas perguntas você achou o meu monstrinho.
 
-[warm, playful voice] Com essa pista já dá para saber onde cada um mora. Acertei? Mostre dois jeitos que cumprem a pista.
+[warm, playful voice] Só tem uma pista. Eu acho que dá para arrumar os bichos de mais de um jeito. Está certo?
 
 [gentle, encouraging voice] Ponha o gato na casa amarela ou na verde. Guarde. Depois troque.
 
-[cheerful, celebrating voice] Viu? Dois jeitos. Falta pista! Eu me enganei.
+[cheerful, celebrating voice] Isso! Eu acertei: a pista serve para mais de um jeito. Falta outra pista.
 
-[warm, playful voice] Lia está no meio. Téo não está perto da janela. Quem está perto da janela?
+[warm, playful voice] Debinha está no meio. Dedé não está perto da janela. Quem está perto da janela?
 
-[warm, clear voice, reading options slowly] A, Lia. B, Téo. C, Bia. D, Téo ou Bia. E, não dá para saber.
+[warm, clear voice, reading options slowly] A, Debinha. B, Dedé. C, Zappy. D, Dedé ou Zappy. E, não dá para saber.
 
-[warm, playful voice] Sente as três crianças seguindo as pistas.
+[warm, playful voice] Sente os três seguindo as pistas.
 
-[gentle, encouraging voice] Ponha a Lia no meio primeiro. Onde o Téo pode sentar?
+[gentle, encouraging voice] Ponha Debinha no meio primeiro. Onde Dedé pode sentar?
 
-[gentle, encouraging voice] A Lia está no meio.
+[gentle, encouraging voice] Debinha está no meio.
 
-[gentle, encouraging voice] O Téo não está perto da janela.
+[gentle, encouraging voice] Dedé não está perto da janela.
 
-[gentle, encouraging voice] O Téo não pode: a pista diz que ele não está perto da janela.
+[gentle, encouraging voice] Dedé não pode: a pista diz que ele não está perto da janela.
 
-[gentle, encouraging voice] Dá sim: só sobra uma cadeira para a Bia.
+[gentle, encouraging voice] Dá sim: só sobra uma cadeira para Zappy.
 
-[cheerful, celebrating voice] Isso! A Lia no meio, o Téo longe da janela. Sobra a Bia perto da janela.
+[cheerful, celebrating voice] Isso! Debinha no meio, Dedé longe da janela. Sobra Zappy perto da janela.
 
 [warm, playful voice] Monte uma caixa. A estrela TALVEZ saia. A lua NUNCA sai.
 
@@ -304,13 +306,13 @@
 
 [cheerful, celebrating voice] Isso! Duas caixas diferentes, as duas certas.
 
-[warm, playful voice] Na gaveta há três meias azuis e três vermelhas. Sem olhar, quantas tirar para ter CERTEZA de um par da mesma cor?
+[warm, playful voice] Olhe a gaveta. Vou tirar sem olhar. Quantas meias tiro para sair com certeza um par da mesma cor?
 
 [gentle, encouraging voice] Toque em: E se der azar? Veja as duas primeiras.
 
 [cheerful, celebrating voice] Isso! Três. Com azar, as duas primeiras são diferentes. A terceira faz par.
 
-[warm, playful voice] Na caixa há duas bolas vermelhas e três azuis. Sem olhar, quantas tirar para ter CERTEZA de pegar as duas cores?
+[warm, playful voice] Olhe a caixa. Vou tirar sem olhar. Quantas bolas tiro para sair com certeza uma de cada cor?
 
 [warm, clear voice, reading options slowly] A, dois. B, três. C, quatro. D, cinco. E, seis.
 
@@ -334,11 +336,11 @@
 
 [cheerful, celebrating voice] Seis bandeiras! A tabela encheu: são todas.
 
-[warm, playful voice] Achei todas as fotos diferentes! Acertei? Tire as fotos que faltam no meu álbum.
+[warm, playful voice] Olhe o meu álbum. Eu acho que ainda falta foto diferente. Está certo?
 
 [gentle, encouraging voice] Olhe quem está na frente em cada foto.
 
-[cheerful, celebrating voice] Isso! Faltavam duas fotos. Eu me enganei!
+[cheerful, celebrating voice] Isso! Eu acertei: faltavam duas fotos.
 
 [warm, playful voice] Quatro amigos. Cada um bate um toca-aqui com cada outro, uma vez. Quantos toca-aqui?
 

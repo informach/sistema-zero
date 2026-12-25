@@ -30,7 +30,7 @@ import { CartasV, PorqueNoPalco, RotuloV } from './v1-pecas'
  * bonequinhos; quando ela fica 7ª da direita a fila acende (o total não aparece como número) e vêm
  * as cartas; com 11, o porquê. R2: o montador de história (coisa, começo, chegam ou saem, quantos)
  * e o desenho; “Pronto” confere aqui (dados públicos) e guarda; dois problemas diferentes nos
- * números fecham a rodada. Brinquedo do cartão: a fila com o Téo fixo no 6º da esquerda.
+ * números fecham a rodada. Brinquedo do cartão: a fila com o Dedé fixo no 6º da esquerda.
  */
 export function FilaView(props: ExploradorGameProps<'duasvezes'>) {
   if (props.config.stage === 'desenho') return <Historia {...props} />
@@ -42,7 +42,6 @@ const W_CEL = 366
 const H = 552
 const ANEL_ON = `0 0 0 4px ${COR.amarelo}, 0 6px 0 4px ${COR.amareloEscuro}`
 const ANEL_OFF = `0 0 0 3px ${COR.borda}, 0 6px 0 3px ${COR.bordaFundo}`
-const LARANJA = '#ff8a3d'
 const LARANJA_ESCURO = '#c2410c'
 
 /** O bonequinho da fila (cada um com o seu cabelo; a roupa diz quem já foi contado). */
@@ -83,7 +82,6 @@ const FILA = {
     kw: 74,
     kh: 90,
     bs: 30,
-    kfs: 16,
     nfs: 18,
     pfs: 18,
     pos: (i: number) => ({ x: 25 + i * 79, y: 244 }),
@@ -106,7 +104,6 @@ const FILA = {
     kw: 40,
     kh: 56,
     bs: 22,
-    kfs: 11,
     nfs: 13,
     pfs: 13,
     pos: (i: number) => ({ x: 19 + (i % 7) * 48, y: i < 7 ? 96 : 220 }),
@@ -207,7 +204,7 @@ function Fila({
         role="listitem"
         aria-label={
           eu
-            ? `${teo ? 'Téo' : 'Debinha'}: ${esqN}${Q.o} da esquerda e ${dirN}${Q.o} da direita`
+            ? `${teo ? 'Dedé' : 'Debinha'}: ${esqN}${Q.o} da esquerda e ${dirN}${Q.o} da direita`
             : `Criança ${esqN}`
         }
       >
@@ -226,32 +223,16 @@ function Fila({
                 : 'none',
           }}
         >
-          {eu && !teo ? (
+          {eu ? (
             <img
-              src="/ilustra/debinha-flat.webp"
+              src={`/ilustra/${teo ? 'dede' : 'debinha'}-flat.webp`}
               alt=""
               draggable={false}
               className="size-full select-none object-cover object-top"
             />
           ) : (
-            <Boneco indice={i} roupa={eu ? LARANJA : certo ? COR.amarelo : '#7ea0ee'} />
+            <Boneco indice={i} roupa={certo ? COR.amarelo : '#7ea0ee'} />
           )}
-          {eu && teo ? (
-            <span
-              style={{
-                ...BALOO,
-                position: 'absolute',
-                left: 0,
-                right: 0,
-                bottom: retrato ? 3 : 6,
-                textAlign: 'center',
-                fontSize: L.kfs,
-                color: '#fff',
-              }}
-            >
-              Téo
-            </span>
-          ) : null}
         </span>
         {i >= p ? (
           <span
@@ -841,11 +822,11 @@ function Historia({
 
 // ── Cartão (rodada 3) ────────────────────────────────────────────────────────────────────
 
-/** A figura do cartão: o Téo no meio da fila e as setas das duas contagens. */
+/** A figura do cartão: o Dedé no meio da fila e as setas das duas contagens. */
 export function FilaCartao({ lugar, direita }: Readonly<{ lugar: number; direita: number }>) {
   const [medida, retrato] = useRetrato()
-  const q = `Numa fila, o Téo é o ${lugar}º da esquerda e o ${direita}º da direita. Quantas crianças há na fila?`
-  const aria = `${q} Desenho: o Téo no meio da fila, com crianças dos dois lados, uma seta da esquerda até ele (${lugar}º) e outra da direita até ele (${direita}º).`
+  const q = `Numa fila, o Dedé é o ${lugar}º da esquerda e o ${direita}º da direita. Quantas crianças há na fila?`
+  const aria = `${q} Desenho: o Dedé no meio da fila, com crianças dos dois lados, uma seta da esquerda até ele (${lugar}º) e outra da direita até ele (${direita}º).`
   const algarismo = { fontFamily: "'Baloo 2', sans-serif", fontWeight: 800 } as const
   const kid = (x: number, y: number, w: number, h: number, cor: string, op = 1) => (
     <g
@@ -898,7 +879,7 @@ export function FilaCartao({ lugar, direita }: Readonly<{ lugar: number; direita
           {pontos(22, 132, 3, 9)}
           {kid(52, 100, 40, 56, '#7ea0ee', 0.55)}
           {kid(98, 100, 40, 56, '#7ea0ee', 0.55)}
-          {kid(151, 100, 40, 56, LARANJA)}
+          <image href="/ilustra/dede-flat.webp" x="146" y="98" width="50" height="62" />
           {kid(204, 100, 40, 56, '#7ea0ee', 0.55)}
           {kid(250, 100, 40, 56, '#7ea0ee', 0.55)}
           {pontos(302, 132, 3, 9)}
@@ -910,7 +891,7 @@ export function FilaCartao({ lugar, direita }: Readonly<{ lugar: number; direita
             fontSize="14"
             fill={LARANJA_ESCURO}
           >
-            Téo
+            Dedé
           </text>
           {seta(14, 160, 174, 80, 196, `${lugar}º da esquerda`, 14)}
           {seta(328, 182, 174, 262, 196, `${direita}º da direita`, 14)}
@@ -924,7 +905,7 @@ export function FilaCartao({ lugar, direita }: Readonly<{ lugar: number; direita
         {pontos(190, 166, 6, 18)}
         {kid(260, 118, 64, 88, '#7ea0ee', 0.55)}
         {kid(350, 118, 64, 88, '#7ea0ee', 0.55)}
-        {kid(520, 118, 64, 88, LARANJA)}
+        <image href="/ilustra/dede-flat.webp" x="507" y="114" width="90" height="100" />
         {kid(690, 118, 64, 88, '#7ea0ee', 0.55)}
         {kid(780, 118, 64, 88, '#7ea0ee', 0.55)}
         {pontos(878, 166, 6, 18)}
@@ -936,7 +917,7 @@ export function FilaCartao({ lugar, direita }: Readonly<{ lugar: number; direita
           fontSize="22"
           fill={LARANJA_ESCURO}
         >
-          Téo
+          Dedé
         </text>
         {seta(140, 540, 226, 340, 254, `${lugar}º da esquerda`, 22)}
         {seta(964, 564, 226, 764, 254, `${direita}º da direita`, 22)}

@@ -235,6 +235,11 @@ def math():
     counts = Counter()
     for band in BANDS:
         folder = ROOT / band / "matematica-olimpica/simulados"
+        # O Explorador ganhou as aulas do ano (19 a 32), que não estão na matriz da olimpíada.
+        lessons = {
+            int(f.name.split("-")[0])
+            for f in (folder.parent / "aulas").glob("[0-9][0-9]-*.roteiro.md")
+        }
         trials = read(folder / "percursos.json")
         if not trials:
             require(band == "faisca", band)
@@ -268,8 +273,7 @@ def math():
                         require(before[key] == after[key], (name, key, after["numero"]))
             for i, item in enumerate(items, 1):
                 require(
-                    item["numero"] == i
-                    and 1 <= item["aula"] <= sum(m["faixa"] == band for m in matrix),
+                    item["numero"] == i and item["aula"] in lessons,
                     (band, name, i),
                 )
                 require(

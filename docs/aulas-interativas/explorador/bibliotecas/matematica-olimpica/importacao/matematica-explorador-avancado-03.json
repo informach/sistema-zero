@@ -1000,7 +1000,7 @@
           "Lógica, raciocínio e resolver problemas: pergunte como ela pensou depois de cada rodada."
         ],
         "professionalGuidance": [
-          "A ideia vale sempre: quem está nas duas contagens entra uma vez só; uma história inventada precisa dar a resposta pedida. R1 objeto (contraexemplo): A Debinha é a 5ª da esquerda e a 7ª da direita. O Dedé diz 12; ela monta a fila e acha 11. R2 desenho (inventar): Inventa dois problemas diferentes (pratos, carro ou caixa) cuja resposta seja 8. R3 cartão (vale sempre): O Téo é o 6º da esquerda e o 4º da direita: quantos na fila? → 9.",
+          "A ideia vale sempre: quem está nas duas contagens entra uma vez só; uma história inventada precisa dar a resposta pedida. R1 objeto (contraexemplo): A Debinha é a 5ª da esquerda e a 7ª da direita. O Dedé diz 12; ela monta a fila e acha 11. R2 desenho (inventar): Inventa dois problemas diferentes (pratos, carro ou caixa) cuja resposta seja 8. R3 cartão (vale sempre): O Dedé é o 6º da esquerda e o 4º da direita: quantos na fila? → 9.",
           "Objetivo olímpico: Fila contada pelos dois lados (a pessoa contada duas vezes).",
           "Observe: Soma as duas posições? Escolhe \"contada duas vezes\"? No problema inventado, ajusta o número até dar 8?"
         ],
@@ -1140,8 +1140,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Numa fila, o Téo é o 6º da esquerda e o 4º da direita. Quantas crianças há na fila?",
-                    "hints": ["Conte da direita até o Téo. Ele conta nas duas pontas."],
+                    "prompt": "Numa fila, o Dedé é o 6º da esquerda e o 4º da direita. Quantas crianças há na fila?",
+                    "hints": ["Conte da direita até o Dedé. Ele conta nas duas pontas."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "duasvezes",
@@ -1173,19 +1173,19 @@
                             "value": 2
                           }
                         ],
-                        "toyPrompt": "O Téo é o 6º da esquerda. Use mais e menos até ele ficar 4º da direita."
+                        "toyPrompt": "O Dedé é o 6º da esquerda. Use mais e menos até ele ficar 4º da direita."
                       }
                     },
                     "solution": {
                       "mechanic": "duasvezes",
-                      "explanation": "Isso! O Téo está nas duas contagens: 6 + 4 − 1 = 9.",
+                      "explanation": "Isso! O Dedé está nas duas contagens: 6 + 4 − 1 = 9.",
                       "card": {
                         "answer": 1,
                         "reasons": [
-                          "Somou 6 + 4: o Téo entrou duas vezes.",
+                          "Somou 6 + 4: o Dedé entrou duas vezes.",
                           "",
-                          "O Téo entra uma vez, não duas a mais.",
-                          "Tirou o Téo duas vezes: ele está na fila.",
+                          "O Dedé entra uma vez, não duas a mais.",
+                          "Tirou o Dedé duas vezes: ele está na fila.",
                           "Dois é a diferença entre 6 e 4."
                         ]
                       }
@@ -2146,7 +2146,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Nivelar ou pegar a do meio",
-        "description": "Média e mediana sem conta: três rodadas para brincar, pensar e conferir.",
+        "description": "Repartir igual e achar o meio: três rodadas para brincar, pensar e conferir.",
         "objectives": [
           {
             "key": "jogar",
@@ -2192,9 +2192,9 @@
           "Lógica, raciocínio e resolver problemas: pergunte como ela pensou depois de cada rodada."
         ],
         "professionalGuidance": [
-          "A ideia vale sempre: uma medida muito grande puxa a nivelada e quase não mexe na do meio. R1 objeto (contraexemplo): Nivela as torres 5, 7 e 12 (8). A de 12 vira 36: a nivelada vai a 16 e a do meio fica 7. R2 desenho (vale sempre): A maior coluna cresce de 10 em 10 e a do meio não sai do 9. Com 115? → 9. R3 cartão (vale sempre): Notas 6, 8, 10, 12 e 39: a do meio? → 10.",
+          "A ideia vale sempre: uma medida muito grande puxa a nivelada e quase não mexe na do meio. R1 objeto (contraexemplo): Nivela as torres 5, 7 e 12 (8). A de 12 vira 36: a nivelada vai a 16 e a do meio fica 7. R2 desenho (2 etapas): Termômetro com 18 graus de manhã e 26 à tarde: o número bem no meio é 22, e a temperatura subiu 8. R3 cartão: 9, 2 e 7 reais juntos e repartidos igual → 6 para cada um (7 = o do meio).",
           "Objetivo olímpico: Medidas de centro (para a equipe: média e mediana).",
-          "Observe: Nivela passando um cubo de cada vez? Confunde a nivelada com a do meio? Prevê o 115 sem calcular?"
+          "Observe: Nivela passando um cubo de cada vez? Confunde a nivelada com a do meio? No termômetro, conta os graus dos dois lados?"
         ],
         "variants": [
           {
@@ -2287,35 +2287,47 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Cinco plantas. A nivelada é 9 e a do meio é 9. Toque em +10 na maior e olhe as plaquinhas.",
-                    "hints": ["Olhe a plaquinha da do meio cada vez que a maior cresce."],
+                    "prompt": "De manhã fez 18 graus. À tarde, 26. Leve o termômetro até o número bem no meio dos dois.",
+                    "hints": [
+                      "Ande um grau para cima do 18 e um para baixo do 26, até os dois se encontrarem.",
+                      "Comece no 18 e conte os graus até o 26."
+                    ],
                     "kind": "faisca_game",
                     "config": {
-                      "mechanic": "nivelar",
-                      "stage": "desenho",
-                      "plantas": [4, 6, 9, 11, 15],
-                      "mais": 10,
-                      "toques": 2,
-                      "maior": 115,
-                      "options": [9, 29, 115, 11]
+                      "mechanic": "aula_exp_ano",
+                      "quadro": {
+                        "tipo": "reta",
+                        "min": 10,
+                        "max": 30,
+                        "marcas": 5,
+                        "inicio": 10,
+                        "alvo": 22,
+                        "saltos": [5, 1],
+                        "mostraAlvo": false,
+                        "desenho": "termometro",
+                        "pontos": [
+                          {
+                            "valor": 18,
+                            "nome": "de manhã"
+                          },
+                          {
+                            "valor": 26,
+                            "nome": "à tarde"
+                          }
+                        ]
+                      },
+                      "depois": "O meio é 22 graus. Quantos graus a temperatura subiu da manhã até a tarde?",
+                      "cartas": ["4", "8", "44"]
                     },
                     "solution": {
-                      "mechanic": "nivelar",
-                      "whys": [
-                        {
-                          "value": 29,
-                          "text": "29 seria a nivelada. A pergunta é a do meio."
-                        },
-                        {
-                          "value": 115,
-                          "text": "Essa é a maior: fica no fim da fila."
-                        },
-                        {
-                          "value": 11,
-                          "text": "11 é a quarta da fila. A do meio é a terceira."
-                        }
+                      "mechanic": "aula_exp_ano",
+                      "resposta": 1,
+                      "porques": [
+                        "Quatro é só até o meio. Vá do 18 até o 26.",
+                        "",
+                        "Somou os dois. Subir é ir do 18 até o 26."
                       ],
-                      "explanation": "Por maior que seja a última, a do meio continua 9."
+                      "explanation": "Isso! De 18 até 26 são 8 graus. O meio fica 4 graus acima do 18: no 22."
                     }
                   }
                 },
@@ -2337,50 +2349,75 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "As notas foram 6, 8, 10, 12 e 39. Pondo em ordem, qual é a do meio?",
-                    "hints": ["Ponha as notas da menor para a maior. A do meio é a terceira."],
+                    "prompt": "A Debinha tem 9 reais, o Dedé tem 2 e o Zappy tem 7. Eles juntam e repartem igual. Quanto cada um recebe?",
+                    "hints": [
+                      "Primeiro junte o dinheiro dos três. Depois reparta em 3 partes iguais."
+                    ],
                     "kind": "faisca_game",
                     "config": {
-                      "mechanic": "nivelar",
-                      "stage": "brinquedo",
-                      "notas": [12, 39, 6, 10, 8],
+                      "mechanic": "aula_exp_ano",
+                      "quadro": {
+                        "tipo": "partes",
+                        "figura": "moeda",
+                        "total": 18,
+                        "partes": 3
+                      },
+                      "cena": {
+                        "fileiras": [
+                          [
+                            {
+                              "texto": "Debinha: 9 reais"
+                            }
+                          ],
+                          [
+                            {
+                              "texto": "Dedé: 2 reais"
+                            }
+                          ],
+                          [
+                            {
+                              "texto": "Zappy: 7 reais"
+                            }
+                          ]
+                        ]
+                      },
                       "card": {
                         "options": [
                           {
                             "kind": "numero",
-                            "value": 15
+                            "value": 3
                           },
                           {
                             "kind": "numero",
-                            "value": 39
+                            "value": 6
                           },
                           {
                             "kind": "numero",
-                            "value": 10
+                            "value": 7
                           },
                           {
                             "kind": "numero",
-                            "value": 12
+                            "value": 9
                           },
                           {
                             "kind": "numero",
-                            "value": 8
+                            "value": 18
                           }
                         ],
-                        "toyPrompt": "Ponha as notas nos lugares, da menor para a maior. Depois toque no lugar do meio."
+                        "toyPrompt": "Aqui estão todas as moedas juntas. Reparta entre os três."
                       }
                     },
                     "solution": {
-                      "mechanic": "nivelar",
-                      "explanation": "Isso! Em ordem, a do meio é 10.",
+                      "mechanic": "aula_exp_ano",
+                      "explanation": "Isso! 9 mais 2 mais 7 são 18 reais. 18 repartido em 3 dá 6 para cada um.",
                       "card": {
-                        "answer": 2,
+                        "answer": 1,
                         "reasons": [
-                          "15 é a nivelada, não a do meio.",
-                          "39 é a maior: fica no fim da fila.",
+                          "Três são os amigos. A pergunta é sobre os reais.",
                           "",
-                          "12 é a quarta da fila. A do meio é a terceira.",
-                          "8 é a segunda. Conte: são cinco notas."
+                          "Sete é o que o Zappy tinha. Junte tudo antes de repartir.",
+                          "Nove é o que a Debinha tinha. Junte tudo antes de repartir.",
+                          "Esse é o dinheiro dos três juntos. Falta repartir."
                         ]
                       }
                     }
@@ -3046,7 +3083,7 @@
       "contentVersion": 1,
       "content": {
         "title": "Metade do retângulo",
-        "description": "Área do triângulo por composição: três rodadas para brincar, pensar e conferir.",
+        "description": "Metades com formas diferentes: três rodadas para brincar, pensar e conferir.",
         "objectives": [
           {
             "key": "jogar",
@@ -3082,19 +3119,19 @@
         ],
         "skillsPracticed": ["raciocinar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "O triângulo é metade do retângulo? E o triângulo torto?",
+        "startingInstructions": "Dá para cortar o retângulo ao meio de muitos jeitos. As metades têm o mesmo tamanho?",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Recortem um retângulo de papel na diagonal e encaixem as duas partes. Depois um triângulo torto.",
+          "Recortem dois retângulos iguais ao meio, de jeitos diferentes. Ponham uma metade em cima da outra.",
           "Deixe a criança tocar e errar: o jogo mostra onde olhar de novo. Se ela pedir, toque em Dica juntos; não conte a resposta.",
           "Lógica, raciocínio e resolver problemas: pergunte como ela pensou depois de cada rodada."
         ],
         "professionalGuidance": [
-          "A ideia vale sempre: o triângulo com a mesma base e altura de um retângulo tem metade da área, reto ou torto. R1 objeto (prova): Corta o retângulo 4 × 3 na diagonal e encaixa um triângulo no outro: cada um tem 6. R2 desenho (contraexemplo): O Dedé diz que o triângulo torto tem outra área. Ela corta pela ponta, vira as metades e mostra 6. R3 cartão (vale sempre): Retângulo de 20 quadradinhos: o triângulo de mesma base e altura? → 10.",
+          "A ideia vale sempre: um retângulo cortado ao meio dá duas metades do mesmo tamanho, com qualquer forma (EF03MA21). R1 objeto (prova): Corta o retângulo 4 × 3 na diagonal e encaixa um triângulo no outro: cada um tem 6. R2 desenho (2 etapas): Põe uma metade em cima da outra: sobra 1 quadradinho de cada uma, então as duas ocupam o mesmo lugar. R3 cartão: Qual pedaço é a metade do retângulo de 4 por 3? → o de 6 quadradinhos.",
           "Objetivo olímpico: Área por decomposição e composição.",
-          "Observe: Conta só quadradinhos inteiros? Encaixa as duas metades? Acredita que \"torto\" muda a área?"
+          "Observe: Conta só quadradinhos inteiros? Encaixa as duas metades? Acha que mudar a forma muda o tamanho?"
         ],
         "variants": [
           {
@@ -3191,43 +3228,43 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O triângulo tem a base e a altura do retângulo. O Dedé diz: mesmo torto, ele é a metade. Está certo?",
+                    "prompt": "Cortei dois retângulos iguais ao meio, cada um de um jeito. Ponha uma metade em cima da outra.",
                     "hints": [
-                      "Corte o retângulo em dois pela linha da ponta.",
-                      "Corte na linha da ponta. Depois junte as duas metades."
+                      "Mova a figura amarela até cobrir o máximo da azul.",
+                      "Conte os quadradinhos que ficaram de fora em cada figura."
                     ],
                     "kind": "faisca_game",
                     "config": {
-                      "mechanic": "metade",
-                      "stage": "desenho",
-                      "base": 4,
-                      "altura": 3,
-                      "ponta": 1,
-                      "placa": {
-                        "quem": "dede",
-                        "texto": "mesmo torto, este triângulo é a metade do retângulo."
+                      "mechanic": "aula_exp_ano",
+                      "quadro": {
+                        "tipo": "sobrepor",
+                        "colunas": 8,
+                        "linhas": 5,
+                        "fixa": {
+                          "nome": "azul",
+                          "cor": "azul",
+                          "casas": [[0, 0], [1, 0], [0, 1], [1, 1], [0, 2], [1, 2]],
+                          "lugar": [5, 1]
+                        },
+                        "anda": {
+                          "nome": "amarela",
+                          "cor": "amarelo",
+                          "casas": [[0, 0], [1, 0], [2, 0], [0, 1], [1, 1], [0, 2]],
+                          "lugar": [0, 0]
+                        }
                       },
-                      "cartas": [6, 12, 4, 9]
+                      "depois": "Olhe o que ficou de fora. Qual das duas figuras ocupa mais lugar?",
+                      "cartas": ["a azul", "a amarela", "as duas ocupam o mesmo"]
                     },
                     "solution": {
-                      "mechanic": "metade",
-                      "agree": "Isso! Agora mostre: corte o retângulo na linha da ponta.",
-                      "falaCerta": true,
-                      "whys": [
-                        {
-                          "value": 12,
-                          "text": "12 é o retângulo todo."
-                        },
-                        {
-                          "value": 4,
-                          "text": "Some as duas metades: 1 e meio mais 4 e meio."
-                        },
-                        {
-                          "value": 9,
-                          "text": "9 é só o retângulo da direita."
-                        }
+                      "mechanic": "aula_exp_ano",
+                      "resposta": 2,
+                      "porques": [
+                        "Ficou 1 quadradinho azul de fora. Conte também o amarelo.",
+                        "Ficou 1 quadradinho amarelo de fora. Conte também o azul.",
+                        ""
                       ],
-                      "explanation": "Cada pedaço é metade do seu retângulo: o torto também tem 6. O Dedé acertou!"
+                      "explanation": "Isso! Sobra 1 quadradinho de cada uma. As duas têm 6: a forma mudou, o tamanho não."
                     }
                   }
                 },
@@ -3249,52 +3286,71 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um retângulo tem 20 quadradinhos. Com a mesma base e altura, qual é a área do triângulo?",
-                    "hints": ["O triângulo é a metade do retângulo."],
+                    "prompt": "Um retângulo tem 4 quadradinhos de um lado e 3 do outro. Qual pedaço é a metade dele?",
+                    "hints": [
+                      "Conte os quadradinhos do retângulo. Depois reparta em duas partes iguais."
+                    ],
                     "kind": "faisca_game",
                     "config": {
-                      "mechanic": "metade",
-                      "stage": "brinquedo",
-                      "base": 5,
-                      "altura": 4,
-                      "ponta": 3,
+                      "mechanic": "aula_exp_ano",
+                      "quadro": {
+                        "tipo": "pintar",
+                        "forma": "malha",
+                        "partes": 12,
+                        "alvo": 6,
+                        "colunas": 4
+                      },
                       "card": {
                         "options": [
                           {
-                            "kind": "numero",
-                            "value": 20
+                            "kind": "figura",
+                            "cells": [[1, 0], [0, 1], [1, 1], [2, 1], [1, 2]],
+                            "label": "a cruz"
                           },
                           {
-                            "kind": "numero",
-                            "value": 40
+                            "kind": "figura",
+                            "cells": [[0, 0], [2, 0], [0, 1], [2, 1], [0, 2], [1, 2], [2, 2]],
+                            "label": "a letra U"
                           },
                           {
-                            "kind": "numero",
-                            "value": 10
+                            "kind": "figura",
+                            "cells": [[0, 0], [1, 0], [0, 1], [1, 1], [2, 1], [3, 1]],
+                            "label": "o degrau"
                           },
                           {
-                            "kind": "numero",
-                            "value": 5
+                            "kind": "figura",
+                            "cells": [
+                              [0, 0],
+                              [1, 0],
+                              [2, 0],
+                              [3, 0],
+                              [0, 1],
+                              [1, 1],
+                              [2, 1],
+                              [3, 1]
+                            ],
+                            "label": "a faixa"
                           },
                           {
-                            "kind": "numero",
-                            "value": 15
+                            "kind": "figura",
+                            "cells": [[0, 0], [1, 0], [0, 1], [1, 1]],
+                            "label": "o quadrado"
                           }
                         ],
-                        "toyPrompt": "Corte na linha da ponta e vire os dois pedaços de fora."
+                        "toyPrompt": "Pinte metade do retângulo e conte os quadradinhos pintados."
                       }
                     },
                     "solution": {
-                      "mechanic": "metade",
-                      "explanation": "Isso! Mesma base e mesma altura: metade de 20, 10.",
+                      "mechanic": "aula_exp_ano",
+                      "explanation": "Isso! O retângulo tem 12 quadradinhos. A metade tem 6, mesmo com outra forma.",
                       "card": {
                         "answer": 2,
                         "reasons": [
-                          "Esse é o retângulo inteiro.",
-                          "Dobrou. O triângulo é a metade.",
+                          "A cruz tem 5 quadradinhos. Falta 1 para a metade.",
+                          "A letra U tem 7 quadradinhos. Passou da metade.",
                           "",
-                          "Cinco seria um quarto.",
-                          "Não é tirar 5: é a metade de 20."
+                          "A faixa tem 8 quadradinhos. São duas das três fileiras.",
+                          "O quadrado tem 4 quadradinhos. É a terça parte."
                         ]
                       }
                     }
@@ -4055,7 +4111,7 @@
         ],
         "skillsPracticed": ["raciocinar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Patas, cartões e idades: prove que só uma resposta serve.",
+        "startingInstructions": "Patas, cartões e números ímpares: prove que só uma resposta serve.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -4065,7 +4121,7 @@
           "Lógica, raciocínio e resolver problemas: pergunte como ela pensou depois de cada rodada."
         ],
         "professionalGuidance": [
-          "A ideia vale sempre: tentar com organização mostra que só uma resposta serve; para derrubar um \"todo\", basta um caso. R1 objeto (prova): 5 animais e 14 patas: acha 2 cachorros e a tabela mostra que só esse dá (de 2 em 2 patas). R2 desenho (contraexemplo): A Debinha diz \"todo triângulo é listrado\". Ela vira os cartões e acha um triângulo liso. R3 cartão (prova): Irmãos com 12 anos juntos, um 4 a mais: o mais novo? → 4.",
+          "A ideia vale sempre: tentar com organização mostra que só uma resposta serve; para derrubar um \"todo\", basta um caso. R1 objeto (prova): 5 animais e 14 patas: acha 2 cachorros e a tabela mostra que só esse dá (de 2 em 2 patas). R2 desenho (contraexemplo): A Debinha diz \"todo triângulo é listrado\". Ela vira os cartões e acha um triângulo liso. R3 cartão (vale sempre): Soma de dois números ímpares → sempre par.",
           "Objetivo olímpico: Problemas de tentativa organizada; lógica com \"todo\" e \"algum\".",
           "Observe: Testa ao acaso ou de um em um? Procura entre os círculos? Acha que precisa que todos sejam lisos?"
         ],
@@ -4244,51 +4300,80 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Dois irmãos têm juntos 12 anos. Um tem 4 anos a mais que o outro. Quantos anos tem o mais novo?",
-                    "hints": ["Tire os 4 a mais: os 8 que sobram se dividem em 2."],
+                    "prompt": "O Dedé somou dois números ímpares. Como é o resultado?",
+                    "hints": ["Teste com números pequenos: 1 mais 1, 3 mais 1, 3 mais 5."],
                     "kind": "faisca_game",
                     "config": {
-                      "mechanic": "provar",
-                      "stage": "brinquedo",
-                      "total": 12,
-                      "diferenca": 4,
+                      "mechanic": "aula_exp_ano",
+                      "quadro": {
+                        "tipo": "separar",
+                        "itens": [
+                          {
+                            "texto": "3 + 5"
+                          },
+                          {
+                            "texto": "7 + 1"
+                          },
+                          {
+                            "texto": "9 + 3"
+                          },
+                          {
+                            "texto": "1 + 1"
+                          }
+                        ],
+                        "destinos": [
+                          {
+                            "texto": "par"
+                          },
+                          {
+                            "texto": "ímpar"
+                          }
+                        ]
+                      },
                       "card": {
                         "options": [
                           {
-                            "kind": "numero",
-                            "value": 6
+                            "kind": "texto",
+                            "label": "sempre ímpar"
                           },
                           {
-                            "kind": "numero",
-                            "value": 8
+                            "kind": "texto",
+                            "label": "às vezes par, às vezes ímpar"
                           },
                           {
-                            "kind": "numero",
-                            "value": 4
+                            "kind": "texto",
+                            "label": "sempre maior que 10"
                           },
                           {
-                            "kind": "numero",
-                            "value": 2
+                            "kind": "texto",
+                            "label": "sempre par"
                           },
                           {
-                            "kind": "numero",
-                            "value": 5
+                            "kind": "texto",
+                            "label": "sempre 8"
                           }
                         ],
-                        "toyPrompt": "Mude a idade do mais novo. O mais velho tem sempre 4 a mais. Quando juntos dão 12?"
+                        "toyPrompt": "Faça cada conta e leve para par ou para ímpar."
                       }
                     },
                     "solution": {
-                      "mechanic": "provar",
-                      "explanation": "Isso! O mais novo tem 4 e o mais velho, 8.",
+                      "mechanic": "aula_exp_ano",
+                      "certo": [0, 0, 0, 0],
+                      "porItem": [
+                        "3 mais 5 são 8. Dá para formar pares sem sobrar?",
+                        "7 mais 1 são 8. Dá para formar pares sem sobrar?",
+                        "9 mais 3 são 12. Dá para formar pares sem sobrar?",
+                        "1 mais 1 são 2. É um par."
+                      ],
+                      "explanation": "Isso! Cada ímpar tem um que sobra dos pares. Juntando os dois que sobram, forma mais um par.",
                       "card": {
-                        "answer": 2,
+                        "answer": 3,
                         "reasons": [
-                          "6 e 6 somam 12, mas aí ninguém é mais velho.",
-                          "8 é o mais velho.",
+                          "3 mais 5 são 8. O 8 é par.",
+                          "Procure uma soma de dois ímpares que dê ímpar. Achou?",
+                          "1 mais 1 são 2.",
                           "",
-                          "Com 2 e 6 a diferença é 4, mas somam só 8.",
-                          "5 e 7 somam 12, mas a diferença é 2."
+                          "9 mais 3 são 12."
                         ]
                       }
                     }
@@ -5414,7 +5499,7 @@
           "Lógica, raciocínio e resolver problemas: pergunte como ela pensou depois de cada rodada."
         ],
         "professionalGuidance": [
-          "A ideia vale sempre: para saber que é o menor, é preciso olhar todos; tirar um pedaço nem sempre diminui o contorno. R1 objeto (prova): Com 18 quadradinhos, guarda 1 × 18, 2 × 9 e 3 × 6 e prova que o 3 × 6 (contorno 18) é o menor. R2 desenho (contraexemplo): O Dedé diz que tirar um quadradinho sempre diminui o contorno. Ela tira um do canto: continua 14. R3 cartão (prova): Com 12 quadradinhos, quantos retângulos diferentes? → 3.",
+          "A ideia vale sempre: para saber que é o menor, é preciso olhar todos; tirar um pedaço nem sempre diminui o contorno. R1 objeto (prova): Com 18 quadradinhos, guarda 1 × 18, 2 × 9 e 3 × 6 e prova que o 3 × 6 (contorno 18) é o menor. R2 desenho (contraexemplo): O Dedé diz que tirar um quadradinho sempre diminui o contorno. Ela tira um do canto: continua 14. R3 cartão (prova): Com 24 quadradinhos, quantos retângulos diferentes? → 4.",
           "Objetivo olímpico: Otimização com verificação de todos os casos.",
           "Observe: Para no primeiro que acha? Testa larguras em ordem? Acredita que tirar sempre diminui?"
         ],
@@ -5560,22 +5645,26 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Com 12 quadradinhos, quantos retângulos diferentes dá para montar? O deitado e o em pé contam como um.",
+                    "prompt": "Com 24 quadradinhos, quantos retângulos diferentes dá para montar? O deitado e o em pé contam como um.",
                     "hints": ["Tente larguras 1, 2, 3… O deitado conta como o em pé."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "perimetro",
                       "stage": "brinquedo",
-                      "area": 12,
+                      "area": 24,
                       "card": {
                         "options": [
                           {
                             "kind": "numero",
-                            "value": 6
+                            "value": 8
                           },
                           {
                             "kind": "numero",
-                            "value": 12
+                            "value": 24
+                          },
+                          {
+                            "kind": "numero",
+                            "value": 4
                           },
                           {
                             "kind": "numero",
@@ -5583,27 +5672,23 @@
                           },
                           {
                             "kind": "numero",
-                            "value": 2
-                          },
-                          {
-                            "kind": "numero",
-                            "value": 4
+                            "value": 5
                           }
                         ],
-                        "toyPrompt": "Mude a largura e guarde no álbum cada retângulo de 12 quadradinhos."
+                        "toyPrompt": "Mude a largura e guarde no álbum cada retângulo de 24 quadradinhos."
                       }
                     },
                     "solution": {
                       "mechanic": "perimetro",
-                      "explanation": "Isso! 1 por 12, 2 por 6 e 3 por 4: são 3.",
+                      "explanation": "Isso! 1 por 24, 2 por 12, 3 por 8 e 4 por 6: são 4.",
                       "card": {
                         "answer": 2,
                         "reasons": [
                           "Contou deitado e em pé como diferentes.",
-                          "12 são os quadradinhos.",
+                          "24 são os quadradinhos.",
                           "",
                           "Faltou um. Teste as larguras 1, 2, 3 e 4.",
-                          "Com largura 5 sobra quadradinho: não fecha."
+                          "Com largura 5 sobram quadradinhos: não fecha."
                         ]
                       }
                     }
@@ -6927,7 +7012,7 @@
           "Lógica, raciocínio e resolver problemas: pergunte como ela pensou depois de cada rodada."
         ],
         "professionalGuidance": [
-          "R1: Reparta 36 bolinhas em 4 partes iguais. → Isso! 36 dividido por 4 dá 9. E 4 vezes 9 são 36. R2: Reparta 27 estrelas em 3 partes iguais. → Isso! 27 cabe certinho. As outras 2 não dão uma para cada parte: sobram. R3: 5 crianças dividiram um pacote. Cada uma ganhou 8 biscoitos. E se fossem só 4 crianças? Quantos cada uma ganharia? → Isso! 5 vezes 8 são 40. 40 para 4 crianças dá 10.",
+          "R1: Que valores dá para pagar com este dinheiro, sem receber troco? → Isso! Dá para pagar 1, 2, 3, 5, 6, 7 e 8 reais: são 7 valores. R2: Reparta 27 estrelas em 3 partes iguais. → Isso! 27 cabe certinho. As outras 2 não dão uma para cada parte: sobram. R3: 5 crianças dividiram um pacote. Cada uma ganhou 8 biscoitos. E se fossem só 4 crianças? Quantos cada uma ganharia? → Isso! 5 vezes 8 são 40. 40 para 4 crianças dá 10.",
           "Objetivo olímpico: dividir em partes iguais, dobro, metade, triplo, terça parte e problema inventado (EF02MA08, EF03MA08 e 09); “ficou com a metade do que sobrou” na Mirim 1.",
           "Observe: As partes ficam iguais? Troca a quantidade de partes pela quantidade dentro de cada parte?"
         ],
@@ -6959,21 +7044,70 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Reparta 36 bolinhas em 4 partes iguais.",
-                    "hints": ["Use o botão de uma para cada parte."],
+                    "prompt": "Que valores dá para pagar com este dinheiro, sem receber troco?",
+                    "hints": [
+                      "Comece com uma nota só. Depois junte duas e, por fim, as três.",
+                      "Conte também 1, 2 e 5 reais: cada um usa uma peça só."
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "aula_exp_ano",
                       "quadro": {
-                        "tipo": "partes",
-                        "figura": "bolinha",
-                        "total": 36,
-                        "partes": 4
-                      }
+                        "tipo": "separar",
+                        "itens": [
+                          {
+                            "texto": "3 reais"
+                          },
+                          {
+                            "texto": "4 reais"
+                          },
+                          {
+                            "texto": "6 reais"
+                          },
+                          {
+                            "texto": "7 reais"
+                          },
+                          {
+                            "texto": "8 reais"
+                          },
+                          {
+                            "texto": "9 reais"
+                          }
+                        ],
+                        "destinos": [
+                          {
+                            "texto": "dá para pagar"
+                          },
+                          {
+                            "texto": "não dá"
+                          }
+                        ],
+                        "pistas": [
+                          "Você tem: uma nota de 5 reais, uma nota de 2 reais e uma moeda de 1 real."
+                        ]
+                      },
+                      "depois": "De 1 até 8 reais, quantos valores diferentes dá para pagar?",
+                      "cartas": ["3", "4", "7", "8"]
                     },
                     "solution": {
                       "mechanic": "aula_exp_ano",
-                      "explanation": "Isso! 36 dividido por 4 dá 9. E 4 vezes 9 são 36."
+                      "certo": [0, 1, 0, 0, 0, 1],
+                      "porItem": [
+                        "2 mais 1 são 3.",
+                        "Com 2 e 1 dá 3. O próximo valor já usa a nota de 5.",
+                        "5 mais 1 são 6.",
+                        "5 mais 2 são 7.",
+                        "5 mais 2 mais 1 são 8.",
+                        "As três peças juntas somam 8."
+                      ],
+                      "resposta": 2,
+                      "porques": [
+                        "Três são as peças. Elas também podem se juntar.",
+                        "Faltou contar 1, 2 e 5 reais, com uma peça só.",
+                        "",
+                        "O 4 não dá para pagar."
+                      ],
+                      "explanation": "Isso! Dá para pagar 1, 2, 3, 5, 6, 7 e 8 reais: são 7 valores."
                     }
                   }
                 },
@@ -7206,7 +7340,7 @@
           "Lógica, raciocínio e resolver problemas: pergunte como ela pensou depois de cada rodada."
         ],
         "professionalGuidance": [
-          "R1: O terreno tem 12 quadrados iguais. Pinte a terça parte. → Isso! 4 quadrados são a terça parte de 12. R2: São 20 quadrados. Pinte a décima parte deles. → Isso! A décima parte é 2. Duas décimas partes são 4, e 4 é a quinta parte de 20. R3: Uma barra tem 16 quadradinhos. Comi a metade e depois a metade do que sobrou. Quantos ficaram? → Isso! Ficaram 8 e, depois, 4. Comi 12.",
+          "R1: São 20 quadrados. Pinte a décima parte deles. → Isso! A décima parte é 2. Duas décimas partes são 4, e 4 é a quinta parte de 20. R2: O terreno tem 12 quadrados. Pinte a terça parte. Depois, pinte a metade do que sobrou. → Isso! A terça parte de 12 são 4. Sobraram 8, e a metade de 8 são 4. Ao todo, 8 pintados. R3: Uma barra tem 16 quadradinhos. Comi a metade e depois a metade do que sobrou. Quantos ficaram? → Isso! Ficaram 8 e, depois, 4. Comi 12.",
           "Objetivo olímpico: metade, terça, quarta, quinta e décima parte de um inteiro e de uma coleção (EF03MA09); metade e um terço no Canguru P.",
           "Observe: Acha que a quarta parte é maior que a metade porque 4 é maior que 2? Numa coleção, reparte antes de contar a parte?"
         ],
@@ -7233,43 +7367,6 @@
               {
                 "key": "rodada-1",
                 "title": "Rodada 1",
-                "learnerDocument": null,
-                "workspace": {
-                  "kind": "interactive",
-                  "interaction": {
-                    "version": 1,
-                    "prompt": "O terreno tem 12 quadrados iguais. Pinte a terça parte.",
-                    "hints": ["Reparta 12 em 3 partes iguais."],
-                    "kind": "faisca_game",
-                    "config": {
-                      "mechanic": "aula_exp_ano",
-                      "quadro": {
-                        "tipo": "pintar",
-                        "forma": "malha",
-                        "partes": 12,
-                        "alvo": 4,
-                        "colunas": 4
-                      }
-                    },
-                    "solution": {
-                      "mechanic": "aula_exp_ano",
-                      "explanation": "Isso! 4 quadrados são a terça parte de 12."
-                    }
-                  }
-                },
-                "learning": {
-                  "skillKey": "operacoes",
-                  "problemFamilyKey": "mo:jogo:mapa-do-terreno",
-                  "purpose": "independent-practice",
-                  "domain": "common",
-                  "sourceItemId": "mo.explorador.jogo.advanced.24:1"
-                },
-                "criterionKeys": ["rodada-1"],
-                "assets": []
-              },
-              {
-                "key": "rodada-2",
-                "title": "Rodada 2",
                 "learnerDocument": null,
                 "workspace": {
                   "kind": "interactive",
@@ -7302,6 +7399,45 @@
                         "A quarta parte de 20 são 5. Duas décimas partes são 4."
                       ],
                       "explanation": "Isso! A décima parte é 2. Duas décimas partes são 4, e 4 é a quinta parte de 20."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "operacoes",
+                  "problemFamilyKey": "mo:jogo:mapa-do-terreno",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.explorador.jogo.advanced.24:1"
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Rodada 2",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "O terreno tem 12 quadrados. Pinte a terça parte. Depois, pinte a metade do que sobrou.",
+                    "hints": [
+                      "Reparta os 12 em 3 partes iguais e pinte uma. Conte quantos sobraram."
+                    ],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "aula_exp_ano",
+                      "quadro": {
+                        "tipo": "pintar",
+                        "forma": "malha",
+                        "partes": 12,
+                        "alvo": 8,
+                        "colunas": 4
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "aula_exp_ano",
+                      "explanation": "Isso! A terça parte de 12 são 4. Sobraram 8, e a metade de 8 são 4. Ao todo, 8 pintados."
                     }
                   }
                 },
@@ -7488,7 +7624,7 @@
           "Lógica, raciocínio e resolver problemas: pergunte como ela pensou depois de cada rodada."
         ],
         "professionalGuidance": [
-          "R1: Quatro caixas abertas. Leve cada uma ao sólido que ela forma. → Isso! O prisma tem duas faces iguais, uma em cima e outra embaixo, e só faces planas. R2: Quantos vértices tem cada sólido? Vértice é o canto onde as arestas se encontram. → Isso! O cubo tem 4 arestas em cima, 4 embaixo e 4 em pé: 12. R3: No dado, duas faces opostas somam 7. A face de cima mostra 2. Que número está embaixo? → Isso! 2 mais 5 são 7. O 5 está embaixo.",
+          "R1: Prisma tem duas faces iguais, uma em cada ponta, e lados retangulares. Quais caixas abertas formam um prisma? → Isso! O cubo e o bloco retangular são prismas, e cada um tem 6 faces. R2: Quantos vértices tem cada sólido? Vértice é o canto onde as arestas se encontram. → Isso! O cubo tem 4 arestas em cima, 4 embaixo e 4 em pé: 12. R3: No dado, duas faces opostas somam 7. A face de cima mostra 2. Que número está embaixo? → Isso! 2 mais 5 são 7. O 5 está embaixo.",
           "Objetivo olímpico: sólidos, faces e planificação (EF02MA14, EF03MA13 e 14); dado, blocos e pirâmides na Mirim 1 e no Canguru P.",
           "Observe: Reconhece o sólido pelas faces ou só pelo objeto? Conta também as faces escondidas atrás e embaixo?"
         ],
@@ -7520,10 +7656,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Quatro caixas abertas. Leve cada uma ao sólido que ela forma.",
+                    "prompt": "Prisma tem duas faces iguais, uma em cada ponta, e lados retangulares. Quais caixas abertas formam um prisma?",
                     "hints": [
                       "Comece pelas que têm círculo ou triângulo.",
-                      "Olhe um de cada vez: tem parte redonda? Termina numa ponta?"
+                      "Conte a face de cima, a de baixo e as que ficam em volta."
                     ],
                     "kind": "faisca_game",
                     "config": {
@@ -7542,37 +7678,40 @@
                           },
                           {
                             "figura": "planta-paralelepipedo"
+                          },
+                          {
+                            "figura": "planta-cone"
                           }
                         ],
                         "destinos": [
                           {
-                            "figura": "piramide"
+                            "texto": "forma um prisma"
                           },
                           {
-                            "figura": "paralelepipedo"
-                          },
-                          {
-                            "figura": "cilindro"
-                          },
-                          {
-                            "figura": "cubo"
+                            "texto": "não forma"
                           }
-                        ],
-                        "unico": true
+                        ]
                       },
-                      "depois": "Prisma tem duas faces iguais, uma em cada ponta, e lados retangulares. Quais destes são prismas?",
-                      "cartas": ["cubo e bloco retangular", "cone e cilindro", "pirâmide e cone"]
+                      "depois": "Os dois prismas são o cubo e o bloco retangular. Quantas faces tem cada um?",
+                      "cartas": ["4", "6", "8"]
                     },
                     "solution": {
                       "mechanic": "aula_exp_ano",
-                      "certo": [2, 3, 0, 1],
-                      "resposta": 0,
-                      "porques": [
-                        "",
-                        "O prisma não tem parte redonda.",
-                        "Eles terminam numa ponta. O prisma, não."
+                      "certo": [1, 0, 1, 0, 1],
+                      "porItem": [
+                        "Este tem círculos. O prisma só tem faces planas com lados retos.",
+                        "Quadrado também é retângulo. As duas pontas são iguais.",
+                        "Os triângulos se juntam numa ponta só.",
+                        "As duas pontas são iguais e os lados são retângulos.",
+                        "Este tem um círculo e termina numa ponta."
                       ],
-                      "explanation": "Isso! O prisma tem duas faces iguais, uma em cima e outra embaixo, e só faces planas."
+                      "resposta": 1,
+                      "porques": [
+                        "Quatro ficam em volta. Conte também a de cima e a de baixo.",
+                        "",
+                        "Oito são os vértices, os cantos."
+                      ],
+                      "explanation": "Isso! O cubo e o bloco retangular são prismas, e cada um tem 6 faces."
                     }
                   }
                 },
@@ -8161,7 +8300,7 @@
           "Lógica, raciocínio e resolver problemas: pergunte como ela pensou depois de cada rodada."
         ],
         "professionalGuidance": [
-          "R1: A água é um espelho deitado. Pinte o reflexo. → Isso! Em cima virou embaixo, e as distâncias ficaram iguais. R2: Dobrei o papel na linha deitada e fiz 3 furos. Marque os outros. → Isso! Duas dobras fazem 4 camadas: 3 vezes 4 são 12. R3: A letra F ficou na frente de um espelho em pé. Como ela aparece? → Isso! Os braços trocam de lado, e o de cima continua em cima.",
+          "R1: A água é um espelho deitado. Pinte o reflexo. → Isso! Em cima virou embaixo, e as distâncias ficaram iguais. R2: Dobrei o papel duas vezes, nas duas linhas, e fiz 3 furos. Marque todos os outros. → Isso! As camadas dobram a cada vez: 2, 4, 8. Um furo atravessa as 8. R3: A letra F ficou na frente de um espelho em pé. Como ela aparece? → Isso! Os braços trocam de lado, e o de cima continua em cima.",
           "Objetivo olímpico: reflexão, translação e papel dobrado (EF03MA16); espelho, dobra e furo na Mirim 1 e no Canguru P.",
           "Observe: Copia o desenho para o lado em vez de virar? Lembra que o furo atravessa todas as camadas do papel?"
         ],
@@ -8231,10 +8370,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Dobrei o papel na linha deitada e fiz 3 furos. Marque os outros.",
+                    "prompt": "Dobrei o papel duas vezes, nas duas linhas, e fiz 3 furos. Marque todos os outros.",
                     "hints": [
-                      "Conte as casas até a dobra.",
-                      "Com uma dobra, 3 furos viram 6. E com mais uma dobra?"
+                      "Leve cada furo para o outro lado da linha em pé. Depois leve todos para baixo.",
+                      "Uma dobra faz 2 camadas. Duas fazem 4. E três?"
                     ],
                     "kind": "faisca_game",
                     "config": {
@@ -8244,21 +8383,21 @@
                         "modo": "dobra",
                         "colunas": 6,
                         "linhas": 6,
-                        "modelo": [1, 9, 16],
-                        "eixo": "h"
+                        "modelo": [1, 6, 14],
+                        "eixo": "vh"
                       },
-                      "depois": "E se o papel fosse dobrado duas vezes, com 3 furos?",
-                      "cartas": ["6", "9", "12"]
+                      "depois": "E com três dobras e um furo só? Quantos furos aparecem?",
+                      "cartas": ["3", "6", "8"]
                     },
                     "solution": {
                       "mechanic": "aula_exp_ano",
                       "resposta": 2,
                       "porques": [
-                        "Seis é com uma dobra só.",
-                        "Duas dobras fazem 4 camadas, não 3.",
+                        "Três são as dobras. O furo atravessa todas as camadas.",
+                        "As camadas não somam 2 de cada vez. Elas dobram.",
                         ""
                       ],
-                      "explanation": "Isso! Duas dobras fazem 4 camadas: 3 vezes 4 são 12."
+                      "explanation": "Isso! As camadas dobram a cada vez: 2, 4, 8. Um furo atravessa as 8."
                     }
                   }
                 },
@@ -8752,7 +8891,7 @@
           "Lógica, raciocínio e resolver problemas: pergunte como ela pensou depois de cada rodada."
         ],
         "professionalGuidance": [
-          "R1: Iguale a balança: 3 quilos e 250 gramas. → Isso! 1 grama tem 1000 miligramas: 2 gramas são 2000 miligramas. R2: Encha o balde de 3 litros com potes de 500 mL. → Isso! O copo é a metade do pote: precisa do dobro, 12. R3: Uma trilha tem 2 quilômetros. A Debinha já andou 1 quilômetro e 400 metros. Quantos metros faltam? → Isso! 2000 menos 1400 são 600 metros.",
+          "R1: Iguale a balança: 3 quilos e 250 gramas. → Isso! 1 grama tem 1000 miligramas: 2 gramas são 2000 miligramas. R2: Encha o balde de 2 litros e meio com potes de 500 mL. → Isso! O copo é a metade do pote: precisa do dobro, 10. R3: Uma trilha tem 2 quilômetros. A Debinha já andou 1 quilômetro e 400 metros. Quantos metros faltam? → Isso! 2000 menos 1400 são 600 metros.",
           "Objetivo olímpico: comprimento, capacidade e massa com as unidades usuais (EF02MA16 e 17, EF03MA17 a 21); km, m, cm, kg e g no Canguru P.",
           "Observe: Escolhe a unidade que combina com o que está medindo? Põe tudo na mesma unidade antes de comparar?"
         ],
@@ -8786,7 +8925,7 @@
                     "version": 1,
                     "prompt": "Iguale a balança: 3 quilos e 250 gramas.",
                     "hints": [
-                      "Quatro pesos de 250 gramas formam 1 quilo.",
+                      "Dois pesos de 500 gramas formam 1 quilo. Quantos formam 3 quilos?",
                       "São 2 gramas. Junte os miligramas de cada um."
                     ],
                     "kind": "faisca_game",
@@ -8799,8 +8938,8 @@
                         "rotulo": "3 kg e 250 g",
                         "pecas": [
                           {
-                            "valor": 1000,
-                            "rotulo": "1 kg"
+                            "valor": 500,
+                            "rotulo": "500 g"
                           },
                           {
                             "valor": 250,
@@ -8841,7 +8980,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Encha o balde de 3 litros com potes de 500 mL.",
+                    "prompt": "Encha o balde de 2 litros e meio com potes de 500 mL.",
                     "hints": [
                       "Dois potes fazem 1 litro.",
                       "Em cada pote de 500 mL cabem 2 copos de 250 mL."
@@ -8852,8 +8991,8 @@
                       "quadro": {
                         "tipo": "medidas",
                         "desenho": "jarra",
-                        "alvo": 3000,
-                        "rotulo": "3 L",
+                        "alvo": 2500,
+                        "rotulo": "2 L e meio",
                         "pecas": [
                           {
                             "valor": 500,
@@ -8861,18 +9000,18 @@
                           }
                         ]
                       },
-                      "depois": "Foram 6 potes de 500 mL. E com copos de 250 mL?",
-                      "cartas": ["3", "8", "12"]
+                      "depois": "Foram 5 potes de 500 mL. E com copos de 250 mL?",
+                      "cartas": ["3", "7", "10"]
                     },
                     "solution": {
                       "mechanic": "aula_exp_ano",
                       "resposta": 2,
                       "porques": [
                         "O copo é menor. Precisa de mais copos.",
-                        "Dois copos valem um pote. São 6 potes.",
+                        "Dois copos valem um pote. São 5 potes.",
                         ""
                       ],
-                      "explanation": "Isso! O copo é a metade do pote: precisa do dobro, 12."
+                      "explanation": "Isso! O copo é a metade do pote: precisa do dobro, 10."
                     }
                   }
                 },
@@ -9372,7 +9511,7 @@
           "Lógica, raciocínio e resolver problemas: pergunte como ela pensou depois de cada rodada."
         ],
         "professionalGuidance": [
-          "R1: Quantas crianças do 2º ano escolheram bola? Toque no número da tabela. → Isso! No 3º ano, o livro apareceu 9 vezes: é a maior frequência. R2: Monte o gráfico das frutas. Depois pense no que mudaria. → Isso! A banana iria de 4 para 7: empata com a maçã e não passa a uva. R3: No gráfico, cada desenho vale 2 votos. A maçã tem 5 desenhos e a uva tem 3. Quantos votos a maçã tem a mais? → Isso! 2 desenhos a mais, cada um vale 2: são 4 votos.",
+          "R1: Quantas crianças do 2º ano escolheram bola? Toque no número da tabela. → Isso! No 3º ano, o livro apareceu 9 vezes: é a maior frequência. R2: A turma marcou o tempo de 20 dias. Conte e monte o gráfico. → Isso! Foram 10 dias de sol em 20. É a metade. R3: No gráfico, cada desenho vale 2 votos. A maçã tem 5 desenhos e a uva tem 3. Quantos votos a maçã tem a mais? → Isso! 2 desenhos a mais, cada um vale 2: são 4 votos.",
           "Objetivo olímpico: coletar, organizar e ler dados em tabelas e gráficos (EF02MA22 e 23, EF03MA26 a 28); gráfico e “a mais” na Mirim 1.",
           "Observe: Conta cada resposta uma vez só? Separa “quantos” de “quantos a mais”?"
         ],
@@ -9468,8 +9607,11 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Monte o gráfico das frutas. Depois pense no que mudaria.",
-                    "hints": ["Conte uma fruta de cada vez.", "Some 3 só na coluna da banana."],
+                    "prompt": "A turma marcou o tempo de 20 dias. Conte e monte o gráfico.",
+                    "hints": [
+                      "Toque num dia para marcar que já contou.",
+                      "Compare a coluna do sol com o total de dias."
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "aula_exp_ano",
@@ -9477,29 +9619,29 @@
                         "tipo": "pesquisa",
                         "categorias": [
                           {
-                            "figura": "maca"
+                            "texto": "sol"
                           },
                           {
-                            "figura": "banana"
+                            "texto": "chuva"
                           },
                           {
-                            "figura": "uva"
+                            "texto": "nublado"
                           }
                         ],
-                        "respostas": [0, 0, 0, 1, 2, 2, 2, 0, 0, 1, 1, 2, 2, 2, 0, 0, 1, 2, 2, 2]
+                        "respostas": [0, 0, 0, 0, 1, 1, 2, 0, 0, 0, 1, 1, 2, 2, 0, 0, 0, 1, 1, 2]
                       },
-                      "depois": "Se mais 3 votarem em banana, o que acontece?",
-                      "cartas": ["empata com a maçã", "passa a uva", "continua em último sozinha"]
+                      "depois": "Foram 20 dias ao todo. Que parte dos dias teve sol?",
+                      "cartas": ["a metade", "a terça parte", "a décima parte"]
                     },
                     "solution": {
                       "mechanic": "aula_exp_ano",
                       "resposta": 0,
                       "porques": [
                         "",
-                        "A uva tem 9. A banana chega a 7.",
-                        "Compare a banana nova com a maçã."
+                        "A terça parte são 3 partes iguais. Junte chuva e nublado e compare.",
+                        "Dez é o número de dias de sol. Compare com os 20."
                       ],
-                      "explanation": "Isso! A banana iria de 4 para 7: empata com a maçã e não passa a uva."
+                      "explanation": "Isso! Foram 10 dias de sol em 20. É a metade."
                     }
                   }
                 },
@@ -9724,7 +9866,7 @@
           "Lógica, raciocínio e resolver problemas: pergunte como ela pensou depois de cada rodada."
         ],
         "professionalGuidance": [
-          "R1: Descubra o bicho de cada criança. → Isso! Caio tem o gato, Ana o cachorro, Duda o passarinho e Beto o peixe. R2: Complete o quadro. Em cada linha e em cada coluna, cada figura aparece uma vez só. → Isso! Cada casa que você fechou abriu a próxima. Nada se repete. R3: Quatro times jogam um campeonato. Cada time joga uma vez com cada um dos outros. Quantos jogos há? → Isso! 4 vezes 3 são 12, mas cada jogo foi contado duas vezes: são 6.",
+          "R1: Descubra o bicho de cada um. → Isso! Júlio tem o gato, Debinha o cachorro, Helena o passarinho e Dedé o peixe. R2: Complete o quadro. Em cada linha e em cada coluna, cada figura aparece uma vez só. → Isso! Cada casa que você fechou abriu a próxima. Nada se repete. R3: Quatro times jogam um campeonato. Cada time joga uma vez com cada um dos outros. Quantos jogos há? → Isso! 4 vezes 3 são 12, mas cada jogo foi contado duas vezes: são 6.",
           "Objetivo olímpico: dedução por pistas, planta e trajeto (EF02MA12 e 13, EF03MA12), par e ímpar, ordem e verdade ou mentira: os clássicos de lógica da Mirim 1 e do Canguru P.",
           "Observe: Confere todas as pistas no fim? Diz por que as outras respostas não servem?"
         ],
@@ -9756,7 +9898,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Descubra o bicho de cada criança.",
+                    "prompt": "Descubra o bicho de cada um.",
                     "hints": ["Procure a pista que só serve para um bicho."],
                     "kind": "faisca_game",
                     "config": {
@@ -9765,16 +9907,16 @@
                         "tipo": "separar",
                         "itens": [
                           {
-                            "texto": "Ana"
+                            "texto": "Debinha"
                           },
                           {
-                            "texto": "Beto"
+                            "texto": "Dedé"
                           },
                           {
-                            "texto": "Caio"
+                            "texto": "Júlio"
                           },
                           {
-                            "texto": "Duda"
+                            "texto": "Helena"
                           }
                         ],
                         "destinos": [
@@ -9792,9 +9934,9 @@
                           }
                         ],
                         "pistas": [
-                          "Os bichos de Ana e Caio não voam nem nadam.",
-                          "O bicho do Caio mia.",
-                          "Duda não tem peixe."
+                          "Os bichos de Debinha e de Júlio não voam nem nadam.",
+                          "O bicho de Júlio mia.",
+                          "Helena não tem peixe."
                         ],
                         "unico": true
                       }
@@ -9803,12 +9945,12 @@
                       "mechanic": "aula_exp_ano",
                       "certo": [1, 2, 0, 3],
                       "porItem": [
-                        "Não voa, não nada, e o gato é do Caio.",
-                        "Duda não tem peixe. Então de quem é?",
+                        "Não voa, não nada, e o gato é de Júlio.",
+                        "Helena não tem peixe. Então de quem é?",
                         "Que bicho mia?",
                         "Não é o peixe. Sobrou qual?"
                       ],
-                      "explanation": "Isso! Caio tem o gato, Ana o cachorro, Duda o passarinho e Beto o peixe."
+                      "explanation": "Isso! Júlio tem o gato, Debinha o cachorro, Helena o passarinho e Dedé o peixe."
                     }
                   }
                 },

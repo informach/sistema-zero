@@ -377,24 +377,6 @@
                                 "icon": "sorvete"
                               }
                             ]
-                          },
-                          {
-                            "kind": "compra",
-                            "label": "Bolo",
-                            "pieces": [
-                              {
-                                "icon": "bolo"
-                              }
-                            ]
-                          },
-                          {
-                            "kind": "compra",
-                            "label": "Pão",
-                            "pieces": [
-                              {
-                                "icon": "pao"
-                              }
-                            ]
                           }
                         ],
                         "toyPrompt": "Qual fruta cabe com o bolo se usarmos as quatro moedinhas?"
@@ -409,9 +391,7 @@
                         "reasons": [
                           "A banana custa duas. Com o bolo, passa das quatro.",
                           "",
-                          "O sorvete é um doce. Procure uma fruta.",
-                          "O bolo já está na compra. Procure uma fruta.",
-                          "O pão não é uma fruta."
+                          "O sorvete é um doce. Procure uma fruta."
                         ]
                       }
                     }
@@ -852,10 +832,6 @@
                         "options": [
                           {
                             "kind": "numero",
-                            "value": 0
-                          },
-                          {
-                            "kind": "numero",
                             "value": 1
                           },
                           {
@@ -865,10 +841,6 @@
                           {
                             "kind": "numero",
                             "value": 3
-                          },
-                          {
-                            "kind": "numero",
-                            "value": 4
                           }
                         ],
                         "toyPrompt": "Se levar só uma maçã de uma moedinha e pagar a viagem, quantas sobram?"
@@ -879,13 +851,11 @@
                       "rules": [],
                       "explanation": "Uma para a maçã e três para a viagem. Sobrou uma.",
                       "card": {
-                        "answer": 1,
+                        "answer": 0,
                         "reasons": [
-                          "Zero é quando leva duas maçãs. Aqui é uma só.",
                           "",
                           "Duas é o que fica depois da viagem. A maçã também custa uma.",
-                          "Três é o preço da viagem. A pergunta é quanto sobra.",
-                          "Quatro é tudo o que gastou. A pergunta é quanto sobra."
+                          "Três é o preço da viagem. A pergunta é quanto sobra."
                         ]
                       }
                     }
@@ -1329,19 +1299,11 @@
                           },
                           {
                             "kind": "numero",
-                            "value": 2
+                            "value": 1
                           },
                           {
                             "kind": "numero",
                             "value": 4
-                          },
-                          {
-                            "kind": "numero",
-                            "value": 3
-                          },
-                          {
-                            "kind": "numero",
-                            "value": 1
                           }
                         ],
                         "toyPrompt": "Se passar todas as três e pagar o suco, quanto fica na conta?"
@@ -1352,13 +1314,11 @@
                       "rules": [],
                       "explanation": "Havia quatro na conta. O suco custou três. Ficou uma.",
                       "card": {
-                        "answer": 4,
+                        "answer": 1,
                         "reasons": [
                           "Zero é quando passa só o que falta. Aqui passaram as três.",
-                          "Conte de novo. Havia uma na conta e entraram três.",
-                          "Quatro é a conta antes de pagar o suco.",
-                          "Três é o preço do suco. A pergunta é quanto fica na conta.",
-                          ""
+                          "",
+                          "Quatro é a conta antes de pagar o suco."
                         ]
                       }
                     }
@@ -1793,24 +1753,6 @@
                           },
                           {
                             "kind": "compra",
-                            "label": "Guarda-chuva",
-                            "pieces": [
-                              {
-                                "icon": "guardachuva"
-                              }
-                            ]
-                          },
-                          {
-                            "kind": "compra",
-                            "label": "Bola",
-                            "pieces": [
-                              {
-                                "icon": "bola"
-                              }
-                            ]
-                          },
-                          {
-                            "kind": "compra",
                             "label": "Passagem",
                             "pieces": [
                               {
@@ -1820,10 +1762,10 @@
                           },
                           {
                             "kind": "compra",
-                            "label": "Carteira",
+                            "label": "Bola",
                             "pieces": [
                               {
-                                "icon": "carteira"
+                                "icon": "bola"
                               }
                             ]
                           }
@@ -1839,10 +1781,8 @@
                         "answer": 2,
                         "reasons": [
                           "A Debinha já tem capa. Agora ela quer brincar.",
-                          "O guarda-chuva protege da chuva. Agora ela quer brincar.",
-                          "",
                           "A passagem paga a volta. Escolha também o brinquedo.",
-                          "A carteira guarda as moedinhas. Ela não é brinquedo."
+                          ""
                         ]
                       }
                     }
@@ -2248,15 +2188,7 @@
                           },
                           {
                             "kind": "numero",
-                            "value": 4
-                          },
-                          {
-                            "kind": "numero",
                             "value": 5
-                          },
-                          {
-                            "kind": "numero",
-                            "value": 6
                           }
                         ],
                         "toyPrompt": "Na barraca azul, quantas moedinhas vão para o suco e a entrega juntos?"
@@ -2267,13 +2199,11 @@
                       "rules": [],
                       "explanation": "O total é cinco. O preço do suco era só uma parte.",
                       "card": {
-                        "answer": 3,
+                        "answer": 2,
                         "reasons": [
                           "Duas é só o preço do suco. Junte também a entrega.",
                           "Três é só a entrega. Junte também o suco.",
-                          "Quatro é pouco. Conte de novo o suco e a entrega.",
-                          "",
-                          "Seis é tudo o que há na carteira. A pergunta é da barraca azul."
+                          ""
                         ]
                       }
                     }
@@ -2744,19 +2674,11 @@
                           },
                           {
                             "kind": "numero",
-                            "value": 2
-                          },
-                          {
-                            "kind": "numero",
-                            "value": 3
-                          },
-                          {
-                            "kind": "numero",
                             "value": 1
                           },
                           {
                             "kind": "numero",
-                            "value": 4
+                            "value": 3
                           }
                         ],
                         "toyPrompt": "Se comprar o grupo de três mais barato, quanto sobra das seis moedinhas?"
@@ -2767,13 +2689,11 @@
                       "rules": [],
                       "explanation": "As três custam cinco. Das seis, sobra uma.",
                       "card": {
-                        "answer": 3,
+                        "answer": 1,
                         "reasons": [
                           "Esse é o grupo que custa seis. Outro grupo de três maçãs custa menos.",
-                          "Esse grupo só tem duas maçãs. Precisamos de três.",
-                          "Três é o número de maçãs. A pergunta é quanto sobra.",
                           "",
-                          "Quatro é o preço de duas maçãs. A pergunta é quanto sobra."
+                          "Três é o número de maçãs. A pergunta é quanto sobra."
                         ]
                       }
                     }
@@ -3199,7 +3119,7 @@
                         "options": [
                           {
                             "kind": "numero",
-                            "value": 0
+                            "value": 1
                           },
                           {
                             "kind": "numero",
@@ -3208,14 +3128,6 @@
                           {
                             "kind": "numero",
                             "value": 3
-                          },
-                          {
-                            "kind": "numero",
-                            "value": 4
-                          },
-                          {
-                            "kind": "numero",
-                            "value": 1
                           }
                         ],
                         "toyPrompt": "Há três no cofrinho. Se guardar mais duas, quantas faltarão para a bola?"
@@ -3226,13 +3138,11 @@
                       "rules": [],
                       "explanation": "Cinco no cofrinho. Falta só uma para chegar a seis.",
                       "card": {
-                        "answer": 4,
+                        "answer": 0,
                         "reasons": [
-                          "Com mais duas, o cofrinho ainda não chega a seis.",
+                          "",
                           "Duas é o que você vai guardar. A pergunta é quanto ainda falta.",
-                          "Três é o que faltava antes de guardar as duas.",
-                          "Quatro é muito. Conte os espaços depois de guardar as duas.",
-                          ""
+                          "Três é o que faltava antes de guardar as duas."
                         ]
                       }
                     }
@@ -3661,15 +3571,6 @@
                           },
                           {
                             "kind": "compra",
-                            "label": "Maçã",
-                            "pieces": [
-                              {
-                                "icon": "maca"
-                              }
-                            ]
-                          },
-                          {
-                            "kind": "compra",
                             "label": "Bolo",
                             "pieces": [
                               {
@@ -3679,19 +3580,10 @@
                           },
                           {
                             "kind": "compra",
-                            "label": "Pipa",
+                            "label": "Maçã",
                             "pieces": [
                               {
-                                "icon": "pipa"
-                              }
-                            ]
-                          },
-                          {
-                            "kind": "compra",
-                            "label": "Carteira",
-                            "pieces": [
-                              {
-                                "icon": "carteira"
+                                "icon": "maca"
                               }
                             ]
                           }
@@ -3704,13 +3596,11 @@
                       "rules": [],
                       "explanation": "A maçã custa uma. Depois da pipa ainda sobra uma.",
                       "card": {
-                        "answer": 1,
+                        "answer": 2,
                         "reasons": [
                           "O pão e a pipa gastam as cinco. Não fica nenhuma livre.",
-                          "",
                           "Com o bolo sobram só duas. A pipa custa três.",
-                          "A pipa não é lanche. Procure um lanche.",
-                          "A carteira guarda as moedinhas. Procure um lanche."
+                          ""
                         ]
                       }
                     }
@@ -4267,23 +4157,15 @@
                         "options": [
                           {
                             "kind": "numero",
+                            "value": 0
+                          },
+                          {
+                            "kind": "numero",
                             "value": 1
                           },
                           {
                             "kind": "numero",
                             "value": 2
-                          },
-                          {
-                            "kind": "numero",
-                            "value": 3
-                          },
-                          {
-                            "kind": "numero",
-                            "value": 0
-                          },
-                          {
-                            "kind": "numero",
-                            "value": 4
                           }
                         ],
                         "toyPrompt": "Se o suco custar três e a pipa também, quanto ficará livre?"
@@ -4294,13 +4176,11 @@
                       "rules": [],
                       "explanation": "Três para cada destino usam todas as seis.",
                       "card": {
-                        "answer": 3,
+                        "answer": 0,
                         "reasons": [
-                          "Uma era a sobra de antes. Agora o suco custa três.",
-                          "Duas é a sobra quando cada um leva duas. Agora são três para cada.",
-                          "Três é a sobra depois do suco. A pipa também custa três.",
                           "",
-                          "Quatro é muito. O suco e a pipa levam três cada um."
+                          "Uma era a sobra de antes. Agora o suco custa três.",
+                          "Duas é a sobra quando cada um leva duas. Agora são três para cada."
                         ]
                       }
                     }
@@ -4780,31 +4660,11 @@
                         "options": [
                           {
                             "kind": "compra",
-                            "label": "Só a caixa A",
-                            "pieces": [
-                              {
-                                "icon": "bau",
-                                "value": 3
-                              }
-                            ]
-                          },
-                          {
-                            "kind": "compra",
                             "label": "Só a caixa B",
                             "pieces": [
                               {
                                 "icon": "bau",
                                 "value": 5
-                              }
-                            ]
-                          },
-                          {
-                            "kind": "compra",
-                            "label": "Só a caixa C",
-                            "pieces": [
-                              {
-                                "icon": "bau",
-                                "value": 4
                               }
                             ]
                           },
@@ -4844,11 +4704,9 @@
                       "rules": [],
                       "explanation": "A caixa B tem cinco e a C tem quatro. As duas pagam o bolo!",
                       "card": {
-                        "answer": 4,
+                        "answer": 2,
                         "reasons": [
-                          "A caixa A só tem três moedinhas. O bolo custa quatro.",
                           "A caixa B serve. Veja se outra também serve.",
-                          "A caixa C serve. Veja se outra também serve.",
                           "Uma das caixas não paga o bolo. Conte as moedinhas de cada uma.",
                           ""
                         ]
@@ -5258,20 +5116,6 @@
                         "options": [
                           {
                             "kind": "compra",
-                            "label": "Só o A",
-                            "pieces": [
-                              {
-                                "icon": "emprestimo",
-                                "value": 3
-                              },
-                              {
-                                "icon": "dia",
-                                "value": 4
-                              }
-                            ]
-                          },
-                          {
-                            "kind": "compra",
                             "label": "Só o B",
                             "pieces": [
                               {
@@ -5281,6 +5125,15 @@
                               {
                                 "icon": "dia",
                                 "value": 1
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "compra",
+                            "label": "Ninguém ainda",
+                            "pieces": [
+                              {
+                                "icon": "ninguem"
                               }
                             ]
                           },
@@ -5297,30 +5150,6 @@
                                 "value": 3
                               }
                             ]
-                          },
-                          {
-                            "kind": "compra",
-                            "label": "Ninguém ainda",
-                            "pieces": [
-                              {
-                                "icon": "ninguem"
-                              }
-                            ]
-                          },
-                          {
-                            "kind": "compra",
-                            "label": "Os três",
-                            "pieces": [
-                              {
-                                "icon": "emprestimo"
-                              },
-                              {
-                                "icon": "emprestimo"
-                              },
-                              {
-                                "icon": "emprestimo"
-                              }
-                            ]
                           }
                         ],
                         "toyPrompt": "Hoje é o dia dois. Quem já devolveu as três moedinhas?"
@@ -5331,13 +5160,11 @@
                       "rules": [],
                       "explanation": "Ninguém ainda! O B já devolveu, mas foram só duas moedinhas.",
                       "card": {
-                        "answer": 3,
+                        "answer": 1,
                         "reasons": [
-                          "O A devolve três, mas só no dia quatro.",
                           "O B já devolveu, mas foram só duas.",
-                          "O C devolve três, mas só no dia três.",
                           "",
-                          "Hoje é o dia dois. Só um deles já devolveu."
+                          "O C devolve três, mas só no dia três."
                         ]
                       }
                     }
@@ -5445,7 +5272,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "A Debinha pode emprestar as moedinhas. Ela precisa delas de volta para a feira.",
+        "startingInstructions": "Quem empresta fica sem as moedinhas por um tempo. No dia combinado, elas voltam.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -5829,34 +5656,6 @@
                           },
                           {
                             "kind": "compra",
-                            "label": "Só o B",
-                            "pieces": [
-                              {
-                                "icon": "emprestimo",
-                                "value": 2
-                              },
-                              {
-                                "icon": "dia",
-                                "value": 3
-                              }
-                            ]
-                          },
-                          {
-                            "kind": "compra",
-                            "label": "Só o C",
-                            "pieces": [
-                              {
-                                "icon": "emprestimo",
-                                "value": 1
-                              },
-                              {
-                                "icon": "dia",
-                                "value": 2
-                              }
-                            ]
-                          },
-                          {
-                            "kind": "compra",
                             "label": "A e B",
                             "pieces": [
                               {
@@ -5893,11 +5692,9 @@
                       "rules": [],
                       "explanation": "O A devolve as duas no dia quatro. O B devolve as duas no dia três. Os dois servem!",
                       "card": {
-                        "answer": 3,
+                        "answer": 1,
                         "reasons": [
                           "O A serve. Veja se outro também serve.",
-                          "O B serve. Veja se outro também serve.",
-                          "O C devolve só uma moedinha. Ela precisa de duas.",
                           "",
                           "Um deles devolve só uma moedinha. Olhe os três de novo."
                         ]
@@ -6007,7 +5804,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Num título público, a pessoa empresta ao governo.",
+        "startingInstructions": "O governo cuida da rua, da escola e do hospital. Para fazer uma ponte, ele pede moedinhas emprestadas.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -6049,7 +5846,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O governo pediu uma moedinha emprestada. Leve a moedinha da Debinha até ele.",
+                    "prompt": "O governo pediu uma moedinha emprestada. Esse empréstimo se chama título público. Leve a moedinha da Debinha até o governo.",
                     "hints": [
                       "Procure o prédio do governo.",
                       "Quem pede emprestado é quem devolve."
@@ -6060,7 +5857,7 @@
                       "steps": [
                         {
                           "mode": "transferir",
-                          "ask": "O governo pediu uma moedinha emprestada. Leve a moedinha da Debinha até ele.",
+                          "ask": "Leve a moedinha da Debinha até o governo.",
                           "scene": [
                             {
                               "icon": "moeda"
@@ -6162,7 +5959,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Agora chegou o dia de devolver o empréstimo do título público. Qual caminho mostra a devolução para a Debinha?",
+                    "prompt": "Chegou o dia combinado. O governo devolve a moedinha e mais uma, porque a Debinha esperou. Qual caminho mostra a devolução para a Debinha?",
                     "hints": ["A Debinha emprestou. Na volta a moedinha chega até ela."],
                     "kind": "faisca_game",
                     "config": {
@@ -6328,6 +6125,15 @@
                         "options": [
                           {
                             "kind": "compra",
+                            "label": "Governo",
+                            "pieces": [
+                              {
+                                "icon": "governo"
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "compra",
                             "label": "Debinha",
                             "pieces": [
                               {
@@ -6343,33 +6149,6 @@
                                 "icon": "bolsa"
                               }
                             ]
-                          },
-                          {
-                            "kind": "compra",
-                            "label": "Governo",
-                            "pieces": [
-                              {
-                                "icon": "governo"
-                              }
-                            ]
-                          },
-                          {
-                            "kind": "compra",
-                            "label": "Cofrinho",
-                            "pieces": [
-                              {
-                                "icon": "cofrinho"
-                              }
-                            ]
-                          },
-                          {
-                            "kind": "compra",
-                            "label": "Dedé",
-                            "pieces": [
-                              {
-                                "icon": "leo"
-                              }
-                            ]
                           }
                         ],
                         "toyPrompt": "A Debinha comprou um título público. Quem combinou devolver a moedinha?"
@@ -6380,13 +6159,11 @@
                       "rules": [],
                       "explanation": "O governo recebeu o empréstimo da Debinha e combinou devolver.",
                       "card": {
-                        "answer": 2,
+                        "answer": 0,
                         "reasons": [
-                          "A Debinha emprestou. Ela vai receber de volta.",
-                          "Na bolsa as pessoas trocam ações. Aqui foi um empréstimo.",
                           "",
-                          "No cofrinho a moedinha só fica guardada.",
-                          "O Dedé não entrou neste empréstimo."
+                          "A Debinha emprestou. Ela vai receber de volta.",
+                          "Na bolsa as pessoas trocam ações. Aqui foi um empréstimo."
                         ]
                       }
                     }
@@ -6494,7 +6271,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Uma ação representa uma pequena parte de uma empresa.",
+        "startingInstructions": "A padaria foi dividida em pedacinhos iguais. A Debinha comprou um. Esse pedacinho se chama ação.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -6536,7 +6313,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Quanto pode valer essa parte? Teste os dois caminhos.",
+                    "prompt": "Se a padaria vende muito pão, a ação pode valer mais. Se vende pouco, pode valer menos. Quanto pode valer a ação? Teste os dois caminhos.",
                     "hints": [
                       "Toque nos dois caminhos e compare com cinco.",
                       "Algum dos dois preços ficou menor do que cinco?"
@@ -6547,7 +6324,7 @@
                       "steps": [
                         {
                           "mode": "comparar",
-                          "ask": "Quanto pode valer essa parte? Teste os dois caminhos.",
+                          "ask": "Quanto pode valer a ação? Teste os dois caminhos.",
                           "scene": [
                             {
                               "icon": "acao",
@@ -6793,14 +6570,6 @@
                         "options": [
                           {
                             "kind": "numero",
-                            "value": 2
-                          },
-                          {
-                            "kind": "numero",
-                            "value": 3
-                          },
-                          {
-                            "kind": "numero",
                             "value": 4
                           },
                           {
@@ -6820,10 +6589,8 @@
                       "rules": [],
                       "explanation": "Cinco menos uma são quatro. Esse é o caminho da queda.",
                       "card": {
-                        "answer": 2,
+                        "answer": 0,
                         "reasons": [
-                          "De cinco para duas, a queda é de três. Aqui caiu só uma.",
-                          "De cinco para três, a queda é de duas. Aqui caiu só uma.",
                           "",
                           "Cinco é o preço de ontem. Assim não caiu nada.",
                           "Seis é mais do que cinco. Assim o preço subiu."
@@ -6976,7 +6743,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Leve a ação da Debinha para a bolsa.",
+                    "prompt": "A ação é um pedacinho da padaria. A Debinha quer vender a dela. Leve a ação da Debinha para a bolsa.",
                     "hints": [
                       "Procure o painel com a seta que sobe e desce.",
                       "Quem compra dá as moedinhas e fica com a ação.",
@@ -7287,24 +7054,6 @@
                           },
                           {
                             "kind": "compra",
-                            "label": "Governo",
-                            "pieces": [
-                              {
-                                "icon": "governo"
-                              }
-                            ]
-                          },
-                          {
-                            "kind": "compra",
-                            "label": "Bolsa",
-                            "pieces": [
-                              {
-                                "icon": "bolsa"
-                              }
-                            ]
-                          },
-                          {
-                            "kind": "compra",
                             "label": "Dedé",
                             "pieces": [
                               {
@@ -7314,10 +7063,10 @@
                           },
                           {
                             "kind": "compra",
-                            "label": "Cofrinho",
+                            "label": "Bolsa",
                             "pieces": [
                               {
-                                "icon": "cofrinho"
+                                "icon": "bolsa"
                               }
                             ]
                           }
@@ -7330,13 +7079,11 @@
                       "rules": [],
                       "explanation": "A ação é do Dedé. Agora ela vale uma moedinha a menos.",
                       "card": {
-                        "answer": 3,
+                        "answer": 1,
                         "reasons": [
                           "A Debinha vendeu a ação e ficou com as moedinhas.",
-                          "O governo não entrou nesta troca.",
-                          "A bolsa é o lugar da troca. Ela não comprou a ação.",
                           "",
-                          "O cofrinho guarda moedinhas. Ele não comprou a ação."
+                          "A bolsa é o lugar da troca. Ela não comprou a ação."
                         ]
                       }
                     }
@@ -7444,7 +7191,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Vamos comparar um empréstimo e uma pequena parte da loja.",
+        "startingInstructions": "Quem empresta recebe de volta. Quem compra um pedacinho da loja vira dono junto.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -7598,7 +7345,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A Debinha quer ter um pedacinho de uma loja. Ela sabe que o preço pode mudar. O que representa uma pequena parte da loja?",
+                    "prompt": "A Debinha quer ter um pedacinho de uma loja. Ela sabe que o preço pode mudar. O que é um pedacinho da loja?",
                     "hints": ["Procure a parte da loja que pode mudar de preço."],
                     "kind": "faisca_game",
                     "config": {
@@ -7606,7 +7353,7 @@
                       "steps": [
                         {
                           "mode": "comparar",
-                          "ask": "O que representa uma pequena parte da loja?",
+                          "ask": "O que é um pedacinho da loja?",
                           "scene": [
                             {
                               "icon": "lia"
@@ -7634,7 +7381,7 @@
                               ],
                               "label": "B",
                               "effect": "Participação",
-                              "speech": "A ação representa uma parte da loja. Pode subir ou cair."
+                              "speech": "A ação é um pedacinho da loja. O preço pode subir ou cair."
                             },
                             {
                               "pieces": [
@@ -7658,7 +7405,7 @@
                           "hint": "Procure a parte da loja que pode mudar de preço.",
                           "enganos": [
                             "Ainda não. O empréstimo tem devolução combinada.",
-                            "Ainda não. A ação representa uma parte da loja. Pode subir ou cair.",
+                            "Ainda não. A ação é um pedacinho da loja. O preço pode subir ou cair.",
                             "Ainda não. Guardar no cofrinho não dá uma parte da loja."
                           ]
                         }
@@ -7721,7 +7468,7 @@
                               ],
                               "label": "B",
                               "effect": "Participação",
-                              "speech": "A ação representa uma parte da loja. Pode subir ou cair."
+                              "speech": "A ação é um pedacinho da loja. O preço pode subir ou cair."
                             },
                             {
                               "pieces": [
@@ -7758,24 +7505,6 @@
                           },
                           {
                             "kind": "compra",
-                            "label": "Moedinha",
-                            "pieces": [
-                              {
-                                "icon": "moeda"
-                              }
-                            ]
-                          },
-                          {
-                            "kind": "compra",
-                            "label": "Bolsa",
-                            "pieces": [
-                              {
-                                "icon": "bolsa"
-                              }
-                            ]
-                          },
-                          {
-                            "kind": "compra",
                             "label": "Empréstimo",
                             "pieces": [
                               {
@@ -7792,12 +7521,10 @@
                       "rules": [],
                       "explanation": "No empréstimo se combina a devolução. Na ação o preço pode variar.",
                       "card": {
-                        "answer": 4,
+                        "answer": 2,
                         "reasons": [
                           "No cofrinho você guarda a sua moedinha. Ninguém combina devolver.",
                           "A ação é um pedacinho da loja. O preço dela pode mudar.",
-                          "A moedinha é o dinheiro. A pergunta é onde há um combinado.",
-                          "Na bolsa as pessoas trocam ações.",
                           ""
                         ]
                       }
@@ -8332,24 +8059,6 @@
                                 "icon": "maca"
                               }
                             ]
-                          },
-                          {
-                            "kind": "compra",
-                            "label": "Bola sem lanche",
-                            "pieces": [
-                              {
-                                "icon": "bola"
-                              }
-                            ]
-                          },
-                          {
-                            "kind": "compra",
-                            "label": "Só o suco",
-                            "pieces": [
-                              {
-                                "icon": "suco"
-                              }
-                            ]
                           }
                         ],
                         "toyPrompt": "Que plano com brinquedo e lanche deixa uma moedinha livre depois da entrada?"
@@ -8364,9 +8073,7 @@
                         "reasons": [
                           "Bola e suco gastam as seis. Não sobra para a entrada.",
                           "",
-                          "Bola e maçã custam cinco. Com a entrada, não fica nenhuma livre.",
-                          "Neste plano não tem lanche.",
-                          "Neste plano não tem brinquedo."
+                          "Bola e maçã custam cinco. Com a entrada, não fica nenhuma livre."
                         ]
                       }
                     }

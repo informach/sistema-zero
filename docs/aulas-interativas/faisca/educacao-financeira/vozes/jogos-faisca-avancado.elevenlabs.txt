@@ -516,7 +516,7 @@
 
 [gentle, encouraging voice] O tempo passou. Alguma ficha entrou ou saiu?
 
-[cheerful, celebrating voice] As quatro continuam lá. Nesta caixa não há rendimento.
+[cheerful, celebrating voice] As quatro continuam lá. Esta caixa só guarda. Ela não dá ficha a mais.
 
 [warm, playful voice] Guarde as duas e abra a caixa depois.
 
@@ -746,7 +746,7 @@
 
 [cheerful, celebrating voice] Só as quatro de A estão livres. As seis de B precisam esperar.
 
-[warm, playful voice] Dois empréstimos começam com quatro fichas cada.
+[warm, playful voice] Quem empresta fica sem as fichas por um tempo. No dia combinado, elas voltam com mais uma.
 
 [warm, playful voice] Toque nos dois combinados e veja o dia de cada um.
 
@@ -814,7 +814,7 @@
 
 [cheerful, celebrating voice] Os dois prazos servem. B combina devolver seis em vez de cinco.
 
-[warm, playful voice] Debinha emprestou fichas ao governo num título público.
+[warm, playful voice] O governo cuida da rua, da escola e do hospital. Para fazer uma ponte, ele pede fichas emprestadas.
 
 [warm, playful voice] Siga a seta do título e veja quem recebeu.
 
@@ -836,7 +836,7 @@
 
 [warm, playful voice] Leve a ficha a quem pediu desta vez.
 
-[warm, playful voice] Antes era o governo. Agora é o banco que pede emprestado.
+[warm, playful voice] O governo já devolveu, com uma ficha a mais. Agora é o banco que pede emprestado.
 
 [warm, playful voice] Quem deve devolver agora?
 
@@ -878,11 +878,11 @@
 
 [warm, playful voice] Veja onde a ficha chegou.
 
-[gentle, encouraging voice] Num título público, siga a seta até o prédio do governo.
+[gentle, encouraging voice] No título público, siga a seta até o prédio do governo.
 
-[cheerful, celebrating voice] Quem recebe pelo título público é o governo. Ele combina a devolução.
+[cheerful, celebrating voice] No título público, quem pede emprestado é o governo. É ele quem devolve.
 
-[warm, playful voice] Uma ação é um pedacinho de uma empresa.
+[warm, playful voice] A padaria foi dividida em pedacinhos iguais. Debinha comprou um. Esse pedacinho se chama ação.
 
 [warm, playful voice] Teste dois caminhos para a ação de cinco.
 
@@ -1014,7 +1014,7 @@
 
 [cheerful, celebrating voice] Pagou cinco. Receberia três. A diferença é de duas fichas.
 
-[warm, playful voice] Quem compra uma ação fica dono de um pedacinho da empresa.
+[warm, playful voice] Quem empresta recebe de volta. Quem compra um pedacinho da padaria vira dono junto.
 
 [warm, playful voice] A ação custou cinco. Teste os dois caminhos dela.
 
@@ -1056,7 +1056,7 @@
 
 [warm, playful voice] Veja o valor combinado e os dois caminhos da ação.
 
-[warm, playful voice] Debinha pode emprestar quatro fichas ou comprar uma ação.
+[warm, playful voice] Debinha pode emprestar quatro fichas ou comprar uma ação. Quem empresta e espera recebe uma a mais.
 
 [warm, playful voice] Quem emprestou espera receber quantas fichas?
 

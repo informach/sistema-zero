@@ -571,7 +571,7 @@ test('o avaliador admite as ordens livres, mas exige os passos do sino e as deci
   const answers = [
     ['wait-cross', ['sand', 'bridge', 'flag'], 'safe'],
     ['hat', 'umbrella-flower', ['sun', 'flower', 'bia']],
-    [door, door, door],
+    [door, door, [...door, 'close']],
     [['hand', 'clap', 'show'], ['leaf', 'star', 'print'], 'match-exit'],
     ['kite', 'ball', 'stamp-kite'],
     ['picture', ['name', 'address', 'lock'], 'adult'],
@@ -592,10 +592,10 @@ test('o avaliador admite as ordens livres, mas exige os passos do sino e as deci
         for (const option of def.config.choices)
           if (option.id !== expected) expect(verify(option.id)).toBe('not_yet')
       } else {
-        const [a, b, c] = expected as [string, string, string]
-        expect(verify([b, a, c])).toBe(i === 2 ? 'not_yet' : 'passed')
-        expect(verify([a, c, b])).toBe('not_yet')
-        expect(() => resposta(step, [a, b, b])).toThrow()
+        const [a, b, c, ...resto] = expected as [string, string, string, ...string[]]
+        expect(verify([b, a, c, ...resto])).toBe(i === 2 ? 'not_yet' : 'passed')
+        expect(verify([a, c, b, ...resto])).toBe('not_yet')
+        expect(() => resposta(step, [a, b, b, ...resto])).toThrow()
       }
     }
   }

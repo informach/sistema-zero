@@ -19,8 +19,8 @@ const ESPECIAIS: Readonly<Record<string, Readonly<Record<string, string>>>> = {
   },
   'b44.1': { Sim: 'No caminho A, o preço caiu de 5 para 4.' },
   'i1.1': {
-    Nada: 'Léo trocou a maçã por uma das ofertas. Veja o que ficou na mão dele.',
-    Pão: 'Léo não quis o pão. Ele queria suco.',
+    Nada: 'Dedé trocou a maçã por uma das ofertas. Veja o que ficou na mão dele.',
+    Pão: 'Dedé não quis o pão. Ele queria suco.',
   },
   'i5.1': {
     '3': 'Faltou juntar a entrega de A, que custa 1.',
@@ -79,15 +79,15 @@ const ESPECIAIS: Readonly<Record<string, Readonly<Record<string, string>>>> = {
     Empate: 'Antes cabiam 5 pães. Agora cabem 4.',
   },
   'i23.1': {
-    'Só cair': 'Olhe também o caminho B: ele foi de 5 para 6.',
-    'Só subir': 'Olhe também o caminho A: ele foi de 5 para 4.',
+    'Só cair': 'Olhe também o caminho B: ele foi de 6 para 8.',
+    'Só subir': 'Olhe também o caminho A: ele foi de 6 para 5.',
   },
   'i23.2': {
-    A: 'Em A, o preço foi de 5 para 7. Isso é ganho.',
-    Ambos: 'Em A, o preço foi de 5 para 7. Isso é ganho.',
+    A: 'Em A, o preço foi de 6 para 9. Isso é ganho.',
+    Ambos: 'Em A, o preço foi de 6 para 9. Isso é ganho.',
   },
   'i23.3': {
-    Sim: 'No caminho B, o preço caiu de 5 para 4.',
+    Sim: 'No caminho B, o preço caiu de 6 para 4.',
     'Só amanhã': 'Ninguém sabe o preço de amanhã. No caminho B, ele caiu.',
   },
   'i25.1': {
@@ -120,39 +120,39 @@ const ESPECIAIS: Readonly<Record<string, Readonly<Record<string, string>>>> = {
   },
   'i38.2': {
     'Perda de 1': 'Você olhou só a venda. Falta juntar a distribuição de 1.',
-    'Ganho de 1': 'A distribuição foi de 1, mas a venda deu menos do que Lia pagou.',
+    'Ganho de 1': 'A distribuição foi de 1, mas a venda deu menos do que Debinha pagou.',
   },
   'i38.3': {
-    'Ganho de 9': 'O 9 é tudo o que Lia recebeu. Ela tinha pago 8.',
+    'Ganho de 9': 'O 9 é tudo o que Debinha recebeu. Ela tinha pago 8.',
     'Perda de 2': 'Você olhou só a venda. Falta juntar a distribuição de 3.',
   },
   'i40.1': {
     Iguais: 'Na primeira vez entrou o mesmo tanto. Olhe a segunda vez.',
-    Azul: 'O azul ganha sempre 2. Olhe quanto o verde ganhou na segunda vez.',
+    Azul: 'O azul ganha sempre 4. Olhe quanto o verde ganhou na segunda vez.',
   },
   'i40.2': {
-    '6': 'As duas trilhas tinham 6 depois da primeira vez. Olhe o fim.',
-    '12': 'Esse é o total do verde. Falta comparar com o do azul.',
+    '10': 'As duas trilhas tinham 10 depois da primeira vez. Olhe o fim.',
+    '20': 'Esse é o total do verde. Falta comparar com o do azul.',
   },
   'i40.3': {
-    '2': 'As duas trilhas começaram com 2. Olhe o fim.',
-    '4': 'As duas trilhas tinham 4 depois da primeira vez. Olhe o fim.',
+    '1': 'As duas trilhas começaram com 1. Olhe o fim.',
+    '5': 'Esse é o total do azul. Falta comparar com o do verde.',
   },
   'i44.1': {
-    'Os dois': 'O caminho A foi de 5 para 4. Ele terminou abaixo.',
-    A: 'O caminho A foi de 5 para 4. Ele terminou abaixo.',
+    'Os dois': 'O caminho A foi de 8 para 7. Ele terminou abaixo.',
+    A: 'O caminho A foi de 8 para 7. Ele terminou abaixo.',
   },
   'i44.2': {
-    Empate: 'Uma mudança foi de 6 para 3. A outra foi de 6 para 7. Os tamanhos são diferentes.',
-    'Alta de 1': 'A alta foi de 6 para 7. Compare com a queda, que foi de 6 para 3.',
+    Empate: 'Uma mudança foi de 7 para 4. A outra foi de 7 para 9. Os tamanhos são diferentes.',
+    'Alta de 2': 'A alta foi de 7 para 9. Compare com a queda, que foi de 7 para 4.',
   },
   'i44.3': {
-    'Após uma alta': 'Depois da alta ainda pode vir queda. O caminho B foi de 6 para 3.',
-    Sempre: 'No caminho B, o preço caiu de 6 para 3.',
+    'Após uma alta': 'Depois da alta ainda pode vir queda. O caminho B foi de 8 para 5.',
+    Sempre: 'No caminho B, o preço caiu de 8 para 5.',
   },
   'a1.3': {
-    'Só o valor': 'O valor é 10 antes e 10 depois.',
-    'Os dois': 'O valor é 10 antes e 10 depois. Ele não mudou.',
+    '5': 'Cinco notas de 5 somam 25. Passou de 20.',
+    '2': 'Duas notas de 5 somam 10. Ainda não chega a 20.',
   },
   'a4.1': {
     '4': 'Essa é a reserva. A pergunta é quanto falta para a compra.',
@@ -203,16 +203,16 @@ const ESPECIAIS: Readonly<Record<string, Readonly<Record<string, string>>>> = {
     Empate: 'As duas parcelas de 4 somam 8. À vista custa 7.',
   },
   'a11.2': {
-    Nada: 'Pagando 7, ficam só 3 moedas. Lia quer guardar 4.',
-    '2 moedas': 'Pagando 7, ficam 3 moedas. Lia quer guardar 4.',
+    Nada: 'Pagando 7, ficam só 3 reais. Debinha quer guardar 4.',
+    '2 reais': 'Pagando 7, ficam 3 reais. Debinha quer guardar 4.',
   },
   'a11.3': {
-    'Faltam 4': 'O 4 é a reserva. Tirando a reserva, ficam 7 moedas.',
-    'Falta 1': 'Tirando a reserva de 4, ficam 7 moedas. A compra custa 7.',
+    'Faltam 4': 'O 4 é a reserva. Tirando a reserva, ficam 7 reais.',
+    'Falta 1': 'Tirando a reserva de 4, ficam 7 reais. A compra custa 7.',
   },
   'a12.2': {
     '5': 'Esses são os pães de antes. A pergunta é quantos a menos.',
-    '2': 'Esses são os pães de agora. A pergunta é quantos a menos.',
+    '3': 'Esses são os pães de agora. A pergunta é quantos a menos.',
   },
   'a14.1': {
     Diminuiu: 'Foram 4 pães antes e 4 pães depois.',
@@ -227,56 +227,129 @@ const ESPECIAIS: Readonly<Record<string, Readonly<Record<string, string>>>> = {
     'Só o preço': 'A quantidade também mudou: foi de 4 para 5 pães.',
   },
   'a23.2': {
-    'Caminho B': 'No caminho B, Lia vende por 4 o que custou 5.',
-    'Nos dois': 'No caminho B, Lia vende por 4 o que custou 5.',
+    Debinha: 'Debinha tinha as 6 moedas na padaria. Compare com Dedé.',
+    'Perderam igual': 'Debinha tinha 6 moedas na padaria. Dedé tinha 2.',
   },
   'a23.3': {
-    'Sim, sempre': 'No caminho A, o preço caiu de 5 para 3.',
-    'Só por ser sócio': 'Lia é sócia e, no caminho A, o preço caiu de 5 para 3.',
+    'Sim, sempre': 'No caminho A, o preço caiu de 10 para 6.',
+    'Só por ser sócio': 'Debinha é sócia e, no caminho A, o preço caiu de 10 para 6.',
   },
   'a29.1': {
     '6': 'Esse é o saldo do fim. Ele junta o começo e o depósito.',
-    '2': 'Essas 2 moedas são o depósito. Foi Lia quem pôs.',
+    '2': 'Essas 2 moedas são o depósito. Foi Debinha quem pôs.',
   },
   'a29.2': {
-    '3': 'Entraram 3 moedas, mas 2 delas foram o depósito de Lia.',
+    '3': 'Entraram 3 moedas, mas 2 delas foram o depósito de Debinha.',
     '7': 'Esse é o saldo do fim. Ele junta o começo e as entradas.',
   },
   'a29.3': {
     'Ganhou 1': 'O saldo foi de 4 para 7 por causa do depósito de 3.',
-    'Ganhou 3': 'As 3 moedas foram o depósito. Foi Lia quem pôs.',
+    'Ganhou 3': 'As 3 moedas foram o depósito. Foi Debinha quem pôs.',
   },
   'a40.1': {
-    Azul: 'A azul soma 2 por vez: 2, 4, 6.',
-    Empate: 'As duas passam pelo 4 na primeira vez. Olhe a segunda.',
+    Azul: 'A azul soma 1 por vez: 2, 3, 4.',
+    Empate: 'As duas passam pelo 2 na primeira vez. Olhe a terceira.',
   },
   'a40.2': {
-    '12': 'Esse é o fim da verde. A pergunta é sobre a azul.',
-    '6': 'Esse é o ponto da azul depois da primeira vez. Falta a segunda.',
+    '20': 'Esse é o fim da verde. A pergunta é sobre a azul.',
+    '9': 'Esse é o ponto da azul depois da primeira vez. Falta a segunda.',
   },
   'a40.3': {
     'Ficaram iguais': 'Uma trilha soma 3 e a outra dobra. Compare os dois fins.',
     'Só no fim': 'No fim, a azul tem 10 e a verde tem 16.',
   },
   'a41.3': {
-    Igual: 'Agora cabem 8 pães. Compare com 10.',
-    '2 a mais': 'Agora cabem 8 pães. Compare com 10.',
+    Igual: 'Agora cabem 5 pães. Compare com 6.',
+    '1 a mais': 'Agora cabem 5 pães. Compare com 6.',
   },
   'a43.2': {
-    '16': 'A entrega é cobrada uma vez só, mesmo com dois pacotes.',
-    '12': 'Esses são só os dois pacotes. Falta a entrega.',
+    'Não, gasta mais': 'Com 2 pacotes, a entrega entra na conta: 14 mais 8. Com 3 pacotes são 21.',
+    'Dá empate': 'Com 2 pacotes, a entrega entra na conta: 14 mais 8. Com 3 pacotes são 21.',
   },
   'a44.1': {
-    Empata: 'Lia pagou 5 e vendeu por 4. Os valores são diferentes.',
-    'Ganha 1': 'Lia pagou 5 e vendeu por 4. Voltou menos do que ela pagou.',
+    Empata: 'Debinha pagou 9 e vendeu por 6. Os valores são diferentes.',
+    'Ganha 3': 'Debinha pagou 9 e vendeu por 6. Voltou menos do que ela pagou.',
   },
   'a44.2': {
-    'Ganha 7': 'O 7 é o preço da venda. Lia tinha pago 6.',
-    'Perde 3': 'Essa é a queda do caminho A. A pergunta é sobre vender por 7.',
+    'Ganha 12': 'O 12 é o preço da venda. Debinha tinha pago 8.',
+    'Perde 3': 'Essa é a queda do caminho A. A pergunta é sobre vender por 12.',
   },
   'a44.3': {
-    'Ganho certo': 'No caminho B, o preço caiu de 6 para 3.',
-    'Preço igual': 'O caminho A foi para 7 e o B foi para 3.',
+    'Ganho certo': 'No caminho B, o preço caiu de 8 para 5.',
+    'Preço igual': 'O caminho A foi para 12 e o B foi para 5.',
+  },
+  'b8.1': {
+    '6': 'Esse é o preço que ficou. A pergunta é quantas moedas saíram.',
+    '4': 'Essa é a metade de 8. 25% é uma de quatro partes iguais.',
+  },
+  'b8.2': {
+    '12': 'Você juntou 2 partes. 10% é uma só das dez partes iguais.',
+    '13': 'Você juntou 3 partes. 10% é uma só das dez partes iguais.',
+  },
+  'b8.3': {
+    '8': 'O preço caiu 4 e subiu só 2. Ele não voltou ao começo.',
+    '4': 'Esse é o preço depois da primeira etiqueta. Falta a segunda.',
+    '5': 'A segunda etiqueta junta a metade de 4. Confira essa metade.',
+    '7': 'A segunda etiqueta junta a metade de 4. Confira essa metade.',
+  },
+  'b9.3': {
+    '11': 'Esse é o total depois do primeiro mês. Falta o segundo.',
+    '20': 'Esse é o dobro de 10. Com 10%, entra só uma de dez partes iguais.',
+    '10': 'Esse é o valor do começo. Falta somar o juro de cada mês.',
+    '13': 'Passou. Foram só 2 meses, e em cada um entra a mesma parte.',
+  },
+  'b13.3': {
+    'Mais barato': 'Antes o juro era de 3 moedas. Agora é de 4.',
+    Igual: 'Antes o juro era de 3 moedas. Agora é de 4.',
+  },
+  'b28.3': {
+    '10': 'Essas são as moedas de Debinha, com 100%. Dedé tem 50%.',
+    '50': 'O 50 é a porcentagem. A pergunta é quantas moedas.',
+  },
+  'i1.2': {
+    'O cartão': 'O cartão veio depois das moedas de metal e das notas.',
+    'O Pix': 'O Pix é o mais novo da fila. A pergunta é sobre o começo.',
+  },
+  'i11.2': {
+    'Todas no primeiro mês': 'O cartão diz que uma pessoa recebe por mês.',
+    'Só quem paga mais':
+      'No grupo, cada pessoa paga um pouco por mês. Ninguém passa na frente por isso.',
+  },
+  'i13.2': {
+    'Mais caro': 'O juro era de 4 moedas. Agora é de 3.',
+    Igual: 'O juro era de 4 moedas. Agora é de 3.',
+  },
+  'i24.2': {
+    Ibovespa: 'O Ibovespa é o placar. A pergunta é sobre o lugar onde se compram ações.',
+    Copom: 'O Copom decide a meta da Selic. A pergunta é sobre a bolsa.',
+  },
+  'a9.2': {
+    '22': 'Esse é o total depois do primeiro mês. Falta o segundo.',
+    '4': 'Esse é só o que entrou. Falta juntar as 20 moedas do começo.',
+  },
+  'a19.2': {
+    'É sempre fixo': 'Com a Selic mais baixa, o ganho deixa de ser fixo.',
+    'Só muda no aniversário': 'No aniversário o ganho entra. A regra depende da Selic.',
+  },
+  'a19.3': {
+    'Ficou fixo': 'O ganho é fixo com a Selic alta. Ela baixou.',
+    'Parou de render': 'A poupança continua rendendo. O que mudou foi a regra.',
+  },
+  'a28.2': {
+    '8': 'Essas são as moedas de Debinha, com 100%. Dedé tem 50%.',
+    '50': 'O 50 é a porcentagem. A pergunta é quantas moedas.',
+  },
+  'a28.3': {
+    '12': 'Essas são as marcas da régua inteira. A pergunta é a diferença.',
+    '50': 'O 50 é a porcentagem. A pergunta é quantas marcas.',
+  },
+  'a35.2': {
+    'Como dois': 'Os nomes são diferentes, mas o grupo é o mesmo.',
+    'Como nenhum': 'Os dois são bancos. Olhe de que grupo eles são.',
+  },
+  'a35.3': {
+    'Como um': 'O Banco Sol é do grupo Vila. O Banco Mar é do grupo Praia.',
+    'Como três': 'São só dois bancos. Olhe de que grupo é cada um.',
   },
 }
 
@@ -329,24 +402,25 @@ function numero(cena: VilaCena, lugar: VilaLugar, marcou: number, certo: number)
     case 'change':
       return diz(
         [
-          [y, 'Esse é o preço do suco. O troco é o que volta para Lia.'],
-          [x, 'Esse é o valor da nota de Lia. O troco é só o que volta.'],
+          [y, 'Esse é o preço do lanche. O troco é o que volta para Debinha.'],
+          [x, 'Esse é o valor da nota de Debinha. O troco é só o que volta.'],
         ],
         '',
       )
     case 'pix':
-      if (lugar.round === 1) return `Da conta de Lia saíram ${z} moedas. Conte só as que ficaram.`
+      if (lugar.round === 1)
+        return `Da conta de Debinha saíram ${z} moedas. Conte só as que ficaram.`
       if (lugar.round === 2)
         return diz(
           [
-            [x - z, 'Esse é o tanto que ficou com Lia. A pergunta é sobre a padaria.'],
+            [x - z, 'Esse é o tanto que ficou com Debinha. A pergunta é sobre a padaria.'],
             [z, `Esse é o valor do Pix. A padaria já tinha ${moedas(y)}.`],
           ],
           '',
         )
       return diz(
         [
-          [x, 'Essa era só a conta de Lia no começo. Falta juntar a da padaria.'],
+          [x, 'Essa era só a conta de Debinha no começo. Falta juntar a da padaria.'],
           [x + z, 'O Pix não é dinheiro novo. Ele só mudou de conta.'],
         ],
         'Esse não é o total das duas contas. Conte as duas fileiras de moedas.',
@@ -408,7 +482,7 @@ function numero(cena: VilaCena, lugar: VilaLugar, marcou: number, certo: number)
         return lugar.round === 3
           ? 'Compare os dois fins: 8 fichas no azul e 16 no verde.'
           : 'Olhe quantas fichas o verde já tinha antes da segunda rodada.'
-      const entra = basico ? x : z
+      const entra = basico ? z || x : z
       if (lugar.game === 10)
         return passou
           ? 'Passou. O verde dobra o que já tem, uma vez em cada rodada.'
@@ -449,7 +523,7 @@ function numero(cena: VilaCena, lugar: VilaLugar, marcou: number, certo: number)
         lugar.round === 1
           ? [
               [y, 'Essas são as moedas que saíram. A pergunta é quanto ficou.'],
-              [x, 'Esse é o tanto do começo. Depois Lia gastou uma parte.'],
+              [x, 'Esse é o tanto do começo. Depois Debinha gastou uma parte.'],
             ]
           : lugar.round === 2
             ? [
@@ -457,8 +531,8 @@ function numero(cena: VilaCena, lugar: VilaLugar, marcou: number, certo: number)
                 [x - y, 'Esse é o tanto que ficou. A pergunta é quanto saiu.'],
               ]
             : [
-                [y, 'Esse é só o gasto. Antes de gastar, Lia tinha mais.'],
-                [x - y, 'Esse é o tanto que ficou. Antes de gastar, Lia tinha mais.'],
+                [y, 'Esse é só o gasto. Antes de gastar, Debinha tinha mais.'],
+                [x - y, 'Esse é o tanto que ficou. Antes de gastar, Debinha tinha mais.'],
               ],
         '',
       )
@@ -513,7 +587,7 @@ function palavra(cena: VilaCena, lugar: VilaLugar, marcou: string): string {
       return `Em A, o pedido custa ${Math.ceil(x / 2) * pacote + y}. Em B, custa ${x * avulsa}.`
     }
     case 'income':
-      return `Lia pagou ${x} e recebeu ${y + z}, juntando as duas entradas.`
+      return `Debinha pagou ${x} e recebeu ${y + z}, juntando as duas entradas.`
     case 'path': {
       // A rodada pede o caminho da queda: o outro subiu.
       const subiu = y > x ? 0 : 1

@@ -119,13 +119,18 @@
                         {
                           "id": "wait-cross",
                           "label": "Esperar a ponte baixar e atravessar"
+                        },
+                        {
+                          "id": "swim",
+                          "label": "Nadar"
                         }
                       ]
                     },
                     "solution": {
                       "answerId": "wait-cross",
                       "feedbackByChoiceId": {
-                        "cross": "Ainda tem um vão no meio da ponte."
+                        "cross": "Ainda tem um vão no meio da ponte.",
+                        "swim": "O rio é fundo. Procure um jeito de passar por cima."
                       },
                       "explanation": "Você esperou a ponte baixar e atravessou!"
                     }
@@ -351,13 +356,18 @@
                         {
                           "id": "hat",
                           "label": "Boné"
+                        },
+                        {
+                          "id": "gloves",
+                          "label": "Luvas"
                         }
                       ]
                     },
                     "solution": {
                       "answerId": "hat",
                       "feedbackByChoiceId": {
-                        "boots": "As botas protegem os pés. E a cabeça?"
+                        "boots": "As botas protegem os pés. E a cabeça?",
+                        "gloves": "As luvas protegem as mãos. E a cabeça?"
                       },
                       "explanation": "Com o boné, o rosto fica na sombra!"
                     }
@@ -390,6 +400,10 @@
                         {
                           "id": "hat-flower",
                           "label": "Boné e portão da flor"
+                        },
+                        {
+                          "id": "boots-flower",
+                          "label": "Botas e portão da flor"
                         }
                       ]
                     },
@@ -397,7 +411,8 @@
                       "answerId": "umbrella-flower",
                       "feedbackByChoiceId": {
                         "umbrella-sun": "O portão do sol tem uma poça. Onde o chão está seco?",
-                        "hat-flower": "O boné deixa os ombros na chuva."
+                        "hat-flower": "O boné deixa os ombros na chuva.",
+                        "boots-flower": "As botas protegem os pés. E a cabeça?"
                       },
                       "explanation": "Você se protegeu e passou longe da poça!"
                     }
@@ -534,13 +549,13 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "A criança faz o papel de Debinha e segue as figuras. Primeiro toca o sino, espera a porta abrir e entra. Depois pode inverter duas figuras e testar de novo.",
+          "A criança faz o papel de Debinha e segue as figuras. Primeiro toca o sino, espera a porta abrir e entra. Na última rodada, também fecha a porta. Depois pode inverter duas figuras e testar de novo.",
           "A criança reconhece onde a sequência parou e usa as figuras para explicar o plano?"
         ],
         "professionalGuidance": [
           "Criar, executar e reorganizar uma sequência de ações. Depois da experiência, dar o nome de algoritmo ao plano de passos.",
           "A criança reconhece onde a sequência parou e usa as figuras para explicar o plano?",
-          "A criança faz o papel de Debinha e segue as figuras. Primeiro toca o sino, espera a porta abrir e entra. Depois pode inverter duas figuras e testar de novo."
+          "A criança faz o papel de Debinha e segue as figuras. Primeiro toca o sino, espera a porta abrir e entra. Na última rodada, também fecha a porta. Depois pode inverter duas figuras e testar de novo."
         ],
         "variants": [
           {
@@ -644,11 +659,15 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Organize os passos para entrar depois que a Debinha abrir a porta.",
+                    "prompt": "Organize os passos para entrar na casa da Debinha e fechar a porta.",
                     "hints": ["A porta precisa abrir antes de você entrar."],
                     "kind": "ordering",
                     "config": {
                       "steps": [
+                        {
+                          "id": "close",
+                          "label": "Fechar"
+                        },
                         {
                           "id": "enter",
                           "label": "Entrar"
@@ -665,7 +684,7 @@
                     },
                     "solution": {
                       "mode": "exact",
-                      "order": ["bell", "wait", "enter"],
+                      "order": ["bell", "wait", "enter", "close"],
                       "explanation": "Esse plano de passos se chama algoritmo!"
                     }
                   }
@@ -1045,13 +1064,18 @@
                         {
                           "id": "kite",
                           "label": "Pipa"
+                        },
+                        {
+                          "id": "star",
+                          "label": "Estrela"
                         }
                       ]
                     },
                     "solution": {
                       "answerId": "kite",
                       "feedbackByChoiceId": {
-                        "ball": "Essa é a bola. Procure a pipa."
+                        "ball": "Essa é a bola. Procure a pipa.",
+                        "star": "Essa é a estrela. Procure a pipa."
                       },
                       "explanation": "A turma viu a pipa no desenho!"
                     }
@@ -1078,6 +1102,10 @@
                           "label": "Pipa"
                         },
                         {
+                          "id": "star",
+                          "label": "Estrela"
+                        },
+                        {
                           "id": "ball",
                           "label": "Bola"
                         }
@@ -1086,7 +1114,8 @@
                     "solution": {
                       "answerId": "ball",
                       "feedbackByChoiceId": {
-                        "kite": "Esse recado fala da pipa. E a bola?"
+                        "kite": "Esse recado fala da pipa. E a bola?",
+                        "star": "Esse recado fala das estrelas. E a bola?"
                       },
                       "explanation": "A turma ouviu o convite para jogar bola!"
                     }
@@ -1119,6 +1148,10 @@
                         {
                           "id": "stamp-ball",
                           "label": "Desenho da bola"
+                        },
+                        {
+                          "id": "stamp-star",
+                          "label": "Desenho da estrela"
                         }
                       ]
                     },
@@ -1126,7 +1159,8 @@
                       "answerId": "stamp-kite",
                       "feedbackByChoiceId": {
                         "voice-kite": "Sem som, a turma não ouve o recado.",
-                        "stamp-ball": "Essa é a bola. Procure a pipa."
+                        "stamp-ball": "Essa é a bola. Procure a pipa.",
+                        "stamp-star": "Essa é a estrela. Procure a pipa."
                       },
                       "explanation": "Com o desenho, todos viram o convite!"
                     }
@@ -1274,13 +1308,18 @@
                         {
                           "id": "picture",
                           "label": "Desenho"
+                        },
+                        {
+                          "id": "address",
+                          "label": "Endereço"
                         }
                       ]
                     },
                     "solution": {
                       "answerId": "picture",
                       "feedbackByChoiceId": {
-                        "name": "Esse cartão mostra o seu nome."
+                        "name": "Esse cartão mostra o seu nome.",
+                        "address": "Esse cartão mostra onde você mora."
                       },
                       "explanation": "Só o desenho foi para o mural!"
                     }

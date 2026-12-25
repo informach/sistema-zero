@@ -13,6 +13,7 @@ export const MIRIM_1_FASE_2: ProvaDoExplorador = {
     {
       tema: 'Maior número com cartas e zero',
       aula: 18,
+      treino: { nivel: 'intermediario', jogo: 1, rodada: 3 },
       enunciado:
         'Com as três cartas 4, 0 e 7, usando todas, qual é o maior número que dá para formar?',
       figura: {
@@ -36,6 +37,7 @@ export const MIRIM_1_FASE_2: ProvaDoExplorador = {
     {
       tema: 'Posição longe num padrão',
       aula: 2,
+      treino: { nivel: 'basico', jogo: 2, rodada: 3 },
       enunciado: 'As contas se repetem: estrela, lua, sol, coração. Qual é a conta número 18?',
       figura: {
         desenho: 'colar',
@@ -63,6 +65,7 @@ export const MIRIM_1_FASE_2: ProvaDoExplorador = {
     {
       tema: 'As figuras de 4 lados',
       aula: 26,
+      treino: { nivel: 'basico', jogo: 26, rodada: 2 },
       enunciado: 'Quantas destas figuras têm 4 lados?',
       figura: {
         desenho: 'ano-figuras-planas',
@@ -95,54 +98,57 @@ export const MIRIM_1_FASE_2: ProvaDoExplorador = {
     {
       tema: 'Fila com duas pistas',
       aula: 4,
+      treino: { nivel: 'intermediario', jogo: 4, rodada: 1 },
       enunciado:
-        'Na fila, a Ana é a 3ª da frente e a Bia é a 4ª de trás. Entre as duas há 2 crianças. Quantas crianças há na fila?',
+        'Na fila, Debinha é a 3ª da frente e Dedé é o 4º de trás. Entre os dois há 2 crianças. Quantas crianças há na fila?',
       figura: {
         desenho: 'fila-duas-pistas',
         titulo: 'A fila',
         descricao:
-          'Uma fila com a primeira criança, reticências, a Ana, duas crianças, a Bia, reticências e a última criança. A Ana é a 3ª da frente e a Bia é a 4ª de trás.',
-        valores: { nomeA: 'Ana', nomeB: 'Bia', frente: 3, entre: 2, tras: 4 },
+          'Uma fila com a primeira criança, reticências, Debinha, duas crianças, Dedé, reticências e a última criança. Debinha é a 3ª da frente e Dedé é o 4º de trás.',
+        valores: { nomeA: 'Debinha', nomeB: 'Dedé', frente: 3, entre: 2, tras: 4 },
       },
       alternativas: ['7', '8', '10', '11', '9'],
       certa: 4,
       porques: {
         0: 'Somou 3 e 4 e esqueceu as 2 crianças do meio.',
-        1: 'Faltou uma. Conte: 2, a Ana, 2, a Bia e mais 3.',
-        2: 'Contou uma das meninas duas vezes.',
-        3: 'Contou a Ana e a Bia duas vezes.',
+        1: 'Faltou uma. Conte: 2, Debinha, 2, Dedé e mais 3.',
+        2: 'Contou um dos dois duas vezes.',
+        3: 'Contou Debinha e Dedé duas vezes.',
       },
       comoPensar:
-        'Antes da Ana há 2 crianças. Depois vêm a Ana, 2 crianças, a Bia e mais 3 atrás dela: 2 + 1 + 2 + 1 + 3 = 9.',
+        'Antes de Debinha há 2 crianças. Depois vêm Debinha, 2 crianças, Dedé e mais 3 atrás dele: 2 + 1 + 2 + 1 + 3 = 9.',
     },
     {
       tema: 'Troco completando até a nota',
       aula: 5,
+      treino: { nivel: 'intermediario', jogo: 5, rodada: 2 },
       enunciado:
-        'A Lia comprou um lanche de 37 reais e pagou com uma nota de 50 reais. Quanto ela recebeu de troco?',
+        'A Debinha comprou um lanche de 28 reais e pagou com uma nota de 50 reais. Quanto ela recebeu de troco?',
       figura: {
         desenho: 'troco-nota',
         titulo: 'O preço e a nota',
         descricao:
-          'Uma etiqueta de preço com 37 reais e uma nota de 50 reais. Embaixo, a pergunta: troco.',
-        valores: { preco: 37, nota: 50 },
+          'Uma etiqueta de preço com 28 reais e uma nota de 50 reais. Embaixo, a pergunta: troco.',
+        valores: { preco: 28, nota: 50 },
       },
-      alternativas: ['3', '10', '13', '27', '87'],
+      alternativas: ['2', '20', '22', '32', '78'],
       certa: 2,
       porques: {
-        0: 'Só completou até 40. Ainda faltam 10 até 50.',
-        1: 'Só contou do 40 ao 50. Faltou do 37 ao 40.',
-        3: 'Tirou 0 de 7 em vez de completar. Do 37 ao 50 são 13.',
-        4: 'Somou o preço e a nota. Troco é o que falta do 37 até o 50.',
+        0: 'Só completou até 30. Ainda faltam 20 até 50.',
+        1: 'Só contou do 30 ao 50. Faltou do 28 ao 30.',
+        3: 'Contou uma dezena a mais. Do 30 ao 50 são só 20.',
+        4: 'Somou o preço e a nota. Troco é o que falta do 28 até o 50.',
       },
       comoPensar:
-        'Complete até a nota: do 37 ao 40 são 3, do 40 ao 50 são 10. O troco é 3 + 10 = 13 reais.',
+        'Complete até a nota: do 28 ao 30 são 2, do 30 ao 50 são 20. O troco é 2 + 20 = 22 reais.',
     },
     {
       tema: 'A metade e a terça parte',
       aula: 24,
+      treino: { nivel: 'avancado', jogo: 24, rodada: 2 },
       enunciado:
-        'Havia 18 uvas. Caio comeu a metade. Depois, Ana comeu a terça parte das que sobraram. Quantas uvas ficaram?',
+        'Havia 18 uvas. Dedé comeu a metade. Depois, Debinha comeu a terça parte das que sobraram. Quantas uvas ficaram?',
       figura: {
         desenho: 'ano-uvas',
         titulo: 'As uvas do começo',
@@ -152,16 +158,17 @@ export const MIRIM_1_FASE_2: ProvaDoExplorador = {
       alternativas: ['6', '3', '9', '15', '12'],
       certa: 0,
       porques: {
-        1: '3 é o que a Ana comeu.',
-        2: '9 é o que sobrou depois do Caio. Falta tirar as da Ana.',
-        3: 'Tirou só as 3 da Ana. O Caio também comeu.',
-        4: 'Tirou a terça parte das 18 e esqueceu a metade do Caio.',
+        1: '3 é o que Debinha comeu.',
+        2: '9 é o que sobrou depois de Dedé. Falta tirar as de Debinha.',
+        3: 'Tirou só as 3 de Debinha. Dedé também comeu.',
+        4: 'Tirou a terça parte das 18 e esqueceu a metade de Dedé.',
       },
       comoPensar: 'A metade de 18 é 9: sobraram 9. A terça parte de 9 é 3: 9 menos 3 são 6.',
     },
     {
       tema: 'Um número por três pistas',
       aula: 32,
+      treino: { nivel: 'avancado', jogo: 19, rodada: 3 },
       enunciado:
         'O número é ímpar. Ele fica entre 20 e 30. A soma dos algarismos dele é 9. Que número é esse?',
       figura: {
@@ -185,6 +192,7 @@ export const MIRIM_1_FASE_2: ProvaDoExplorador = {
     {
       tema: 'Tabela de duas entradas',
       aula: 8,
+      treino: { nivel: 'intermediario', jogo: 31, rodada: 1 },
       enunciado:
         'A tabela mostra os votos da turma. Quantas crianças a mais escolheram cachorro do que gato?',
       figura: {
@@ -214,6 +222,7 @@ export const MIRIM_1_FASE_2: ProvaDoExplorador = {
     {
       tema: 'Balança com troca',
       aula: 9,
+      treino: { nivel: 'intermediario', jogo: 9, rodada: 3 },
       enunciado:
         'Uma estrela pesa o mesmo que 3 bolas. Uma bola pesa o mesmo que 2 corações. Quantos corações pesam o mesmo que uma estrela?',
       figura: {
@@ -243,51 +252,54 @@ export const MIRIM_1_FASE_2: ProvaDoExplorador = {
     {
       tema: 'Cada um com cada um',
       aula: 7,
+      treino: { nivel: 'avancado', jogo: 32, rodada: 3 },
       enunciado:
         'Cinco amigos se encontraram. Cada um deu um aperto de mão em cada um dos outros, uma vez só. Quantos apertos de mão foram?',
       figura: {
         desenho: 'ano-baloes',
         titulo: 'Os cinco amigos',
-        descricao: 'Cinco crianças em fila: Ana, Beto, Caio, Duda e Eva.',
-        valores: { nomes: [], falas: [], calados: ['Ana', 'Beto', 'Caio', 'Duda', 'Eva'] },
+        descricao: 'Cinco amigos em fila: Debinha, Dedé, Zappy, Helena e Júlio.',
+        valores: { nomes: [], falas: [], calados: ['Debinha', 'Dedé', 'Zappy', 'Helena', 'Júlio'] },
       },
       alternativas: ['5', '20', '10', '8', '4'],
       certa: 2,
       porques: {
         0: 'Cinco são os amigos. Conte os pares que se cumprimentam.',
-        1: 'Contou cada aperto duas vezes: Ana com Beto é o mesmo que Beto com Ana.',
-        3: 'Faltaram pares. Conte uma criança de cada vez.',
-        4: '4 são só os apertos da Ana.',
+        1: 'Contou cada aperto duas vezes: Debinha com Dedé é o mesmo que Dedé com Debinha.',
+        3: 'Faltaram pares. Conte um amigo de cada vez.',
+        4: '4 são só os apertos de Debinha.',
       },
       comoPensar:
-        'Ana aperta 4 mãos. Beto ainda aperta 3, Caio 2 e Duda 1. São 4 + 3 + 2 + 1 = 10.',
+        'Debinha aperta 4 mãos. Dedé ainda aperta 3, Zappy 2 e Helena 1. São 4 + 3 + 2 + 1 = 10.',
     },
     {
       tema: 'Dobrar e furar o papel',
-      aula: 11,
+      aula: 27,
+      treino: { nivel: 'intermediario', jogo: 27, rodada: 3 },
       enunciado:
-        'Uma folha é dobrada ao meio e depois ao meio de novo. Com ela dobrada, fazemos 1 furo. Quantos furos aparecem quando abrimos a folha?',
+        'Uma folha é dobrada ao meio e depois ao meio de novo. Com ela dobrada, fazemos 2 furos. Quantos furos aparecem quando abrimos a folha?',
       figura: {
         desenho: 'papel-dobrado',
         titulo: 'Dobrar e furar',
         descricao:
-          'Uma folha quadrada, dobrada ao meio e depois ao meio de novo. Na folha dobrada, 1 furo. Depois, a seta de abrir e um ponto de interrogação.',
-        valores: { dobras: 2, furos: 1 },
+          'Uma folha quadrada, dobrada ao meio e depois ao meio de novo. Na folha dobrada, 2 furos. Depois, a seta de abrir e um ponto de interrogação.',
+        valores: { dobras: 2, furos: 2 },
       },
-      alternativas: ['2', '4', '1', '8', '3'],
+      alternativas: ['4', '8', '2', '16', '6'],
       certa: 1,
       porques: {
         0: 'Desfez uma dobra só. A folha tem 2 dobras.',
-        2: '1 é o furo na folha dobrada. Abra as dobras.',
+        2: '2 são os furos na folha dobrada. Abra as dobras.',
         3: 'Dobrou uma vez a mais: 2 dobras fazem 4 camadas.',
-        4: 'Somou. Cada dobra dobra o número de furos.',
+        4: 'Somou 4 camadas e 2 furos. Cada furo atravessa as 4 camadas.',
       },
       comoPensar:
-        'Duas dobras deixam 4 camadas de papel. O furo atravessa as 4: ao abrir, aparecem 4 furos.',
+        'Duas dobras deixam 4 camadas de papel. Cada furo atravessa as 4. São 2 furos: 4 + 4 = 8.',
     },
     {
       tema: 'Figura que cresce',
       aula: 12,
+      treino: { nivel: 'intermediario', jogo: 12, rodada: 1 },
       enunciado:
         'Com palitos, a figura cresce assim: 1 triângulo, depois 2, depois 3, sempre lado a lado. Quantos palitos tem a figura com 6 triângulos?',
       figura: {
@@ -311,55 +323,58 @@ export const MIRIM_1_FASE_2: ProvaDoExplorador = {
     {
       tema: 'Litros e mililitros',
       aula: 29,
+      treino: { nivel: 'intermediario', jogo: 29, rodada: 3 },
       enunciado:
-        'A jarra tem 2 litros de suco. Cada copo leva 250 mililitros. Quantos copos cheios dá para servir?',
+        'A jarra tem 3 litros de suco. Cada copo leva 500 mililitros. Quantos copos cheios dá para servir?',
       figura: {
         desenho: 'ano-jarra',
         titulo: 'A jarra e o copo',
-        descricao: 'Uma jarra com a etiqueta 2 L e um copo com a etiqueta 250 mL.',
-        valores: { litros: 2, copo: 250 },
+        descricao: 'Uma jarra com a etiqueta 3 L e um copo com a etiqueta 500 mL.',
+        valores: { litros: 3, copo: 500 },
       },
-      alternativas: ['4', '2', '6', '8', '10'],
+      alternativas: ['3', '2', '5', '6', '12'],
       certa: 3,
       porques: {
-        0: '4 copos gastam só 1 litro. São 2 litros.',
-        1: '2 são os litros, não os copos.',
-        2: '6 copos gastam 1 litro e meio. Ainda sobra suco.',
-        4: '10 copos pedem mais que 2 litros.',
+        0: '3 são os litros, não os copos.',
+        1: '2 copos gastam só 1 litro. São 3 litros.',
+        2: '5 copos gastam 2 litros e meio. Ainda sobra suco.',
+        4: '12 copos pedem 6 litros.',
       },
       comoPensar:
-        '1 litro são 1000 mililitros. Dá para 4 copos: 250 + 250 + 250 + 250 = 1000. Com 2 litros são 8 copos.',
+        '1 litro são 1000 mililitros. Dá para 2 copos: 500 + 500 = 1000. Com 3 litros são 2 + 2 + 2 = 6 copos.',
     },
     {
       tema: 'Código com pistas',
       aula: 14,
+      treino: { nivel: 'basico', jogo: 14, rodada: 3 },
       enunciado:
-        'Cada figura vale um número. Estrela mais estrela dá 10. Estrela mais lua dá 8. Lua mais sol dá 9. Quanto vale o sol?',
+        'Cada figura vale um número. Estrela mais estrela dá 12. Estrela mais lua dá 11. Lua mais sol dá 9. Quanto vale o sol?',
       figura: {
         desenho: 'codigo-pistas',
         titulo: 'As pistas do código',
         descricao:
-          'Três pistas: estrela mais estrela é igual a 10; estrela mais lua é igual a 8; lua mais sol é igual a 9. Ao lado, a pergunta: sol é igual a quanto?',
+          'Três pistas: estrela mais estrela é igual a 12; estrela mais lua é igual a 11; lua mais sol é igual a 9. Ao lado, a pergunta: sol é igual a quanto?',
         valores: {
           pistas: ['estrela', 'estrela', 'estrela', 'lua', 'lua', 'sol'],
-          totais: [10, 8, 9],
+          totais: [12, 11, 9],
           pergunta: 'sol',
         },
       },
-      alternativas: ['6', '3', '5', '4', '9'],
+      alternativas: ['4', '5', '6', '3', '9'],
       certa: 0,
       porques: {
-        1: '3 é a lua.',
-        2: '5 é a estrela.',
-        3: 'Usou a estrela no lugar da lua: 5 + 4 = 9.',
+        1: '5 é a lua.',
+        2: '6 é a estrela.',
+        3: 'Usou a estrela no lugar da lua: 6 + 3 = 9.',
         4: '9 é o total da última pista.',
       },
       comoPensar:
-        'Estrela mais estrela dá 10: a estrela vale 5. A lua vale 3, porque 5 + 3 = 8. E o sol vale 6, porque 3 + 6 = 9.',
+        'Estrela mais estrela dá 12: a estrela vale 6. A lua vale 5, porque 6 + 5 = 11. E o sol vale 4, porque 5 + 4 = 9.',
     },
     {
       tema: 'A hora em que começou',
       aula: 28,
+      treino: { nivel: 'avancado', jogo: 28, rodada: 1 },
       enunciado:
         'O filme durou 50 minutos e acabou na hora do relógio, de tarde. A que horas ele começou?',
       figura: {

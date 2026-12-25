@@ -13,6 +13,8 @@ type Plano = {
   lesson?: string
   /** `dicas`: o próximo passo de cada parte, quando a rodada tem mais de uma. */
   first: Rodada & {
+    /** O pedaço da historinha que abre a rodada, antes da pergunta. */
+    context?: string
     dicas?: string[]
     steps: EtapaDoPlano[]
     rules: { accepted: number[][]; hint: string }[]
@@ -154,16 +156,12 @@ const planos: Plano[] = [
         { kind: 'compra', label: 'Banana', pieces: [{ icon: 'banana' }] },
         { kind: 'compra', label: 'Maçã', pieces: [{ icon: 'maca' }] },
         { kind: 'compra', label: 'Sorvete', pieces: [{ icon: 'sorvete' }] },
-        { kind: 'compra', label: 'Bolo', pieces: [{ icon: 'bolo' }] },
-        { kind: 'compra', label: 'Pão', pieces: [{ icon: 'pao' }] },
       ],
       right: 1,
       enganos: [
         'A banana custa duas. Com o bolo, passa das quatro.',
         '',
         'O sorvete é um doce. Procure uma fruta.',
-        'O bolo já está na compra. Procure uma fruta.',
-        'O pão não é uma fruta.',
       ],
       hint: 'O bolo custa três. Qual das frutas custa uma?',
       win: 'Só a maçã custa uma moedinha e completa a compra.',
@@ -302,19 +300,15 @@ const planos: Plano[] = [
       },
       ask: 'Se levar só uma maçã de uma moedinha e pagar a viagem, quantas sobram?',
       alt: [
-        { kind: 'numero', value: 0 },
         { kind: 'numero', value: 1 },
         { kind: 'numero', value: 2 },
         { kind: 'numero', value: 3 },
-        { kind: 'numero', value: 4 },
       ],
-      right: 1,
+      right: 0,
       enganos: [
-        'Zero é quando leva duas maçãs. Aqui é uma só.',
         '',
         'Duas é o que fica depois da viagem. A maçã também custa uma.',
         'Três é o preço da viagem. A pergunta é quanto sobra.',
-        'Quatro é tudo o que gastou. A pergunta é quanto sobra.',
       ],
       hint: 'Comece com cinco. Tire três e depois uma.',
       win: 'Uma para a maçã e três para a viagem. Sobrou uma.',
@@ -429,18 +423,14 @@ const planos: Plano[] = [
       ask: 'Se passar todas as três e pagar o suco, quanto fica na conta?',
       alt: [
         { kind: 'numero', value: 0 },
-        { kind: 'numero', value: 2 },
-        { kind: 'numero', value: 4 },
-        { kind: 'numero', value: 3 },
         { kind: 'numero', value: 1 },
+        { kind: 'numero', value: 4 },
       ],
-      right: 4,
+      right: 1,
       enganos: [
         'Zero é quando passa só o que falta. Aqui passaram as três.',
-        'Conte de novo. Havia uma na conta e entraram três.',
-        'Quatro é a conta antes de pagar o suco.',
-        'Três é o preço do suco. A pergunta é quanto fica na conta.',
         '',
+        'Quatro é a conta antes de pagar o suco.',
       ],
       hint: 'Some uma às três. Tire o preço do suco.',
       win: 'Havia quatro na conta. O suco custou três. Ficou uma.',
@@ -568,18 +558,14 @@ const planos: Plano[] = [
       ask: 'Se a Debinha já tiver capa, o que pode comprar para brincar e ainda pagar a volta?',
       alt: [
         { kind: 'compra', label: 'Capa', pieces: [{ icon: 'capa' }] },
-        { kind: 'compra', label: 'Guarda-chuva', pieces: [{ icon: 'guardachuva' }] },
-        { kind: 'compra', label: 'Bola', pieces: [{ icon: 'bola' }] },
         { kind: 'compra', label: 'Passagem', pieces: [{ icon: 'onibus' }] },
-        { kind: 'compra', label: 'Carteira', pieces: [{ icon: 'carteira' }] },
+        { kind: 'compra', label: 'Bola', pieces: [{ icon: 'bola' }] },
       ],
       right: 2,
       enganos: [
         'A Debinha já tem capa. Agora ela quer brincar.',
-        'O guarda-chuva protege da chuva. Agora ela quer brincar.',
-        '',
         'A passagem paga a volta. Escolha também o brinquedo.',
-        'A carteira guarda as moedinhas. Ela não é brinquedo.',
+        '',
       ],
       hint: 'A proteção já está resolvida. Procure o brinquedo.',
       win: 'Com a bola e a passagem, ainda sobra uma.',
@@ -669,17 +655,13 @@ const planos: Plano[] = [
       alt: [
         { kind: 'numero', value: 2 },
         { kind: 'numero', value: 3 },
-        { kind: 'numero', value: 4 },
         { kind: 'numero', value: 5 },
-        { kind: 'numero', value: 6 },
       ],
-      right: 3,
+      right: 2,
       enganos: [
         'Duas é só o preço do suco. Junte também a entrega.',
         'Três é só a entrega. Junte também o suco.',
-        'Quatro é pouco. Conte de novo o suco e a entrega.',
         '',
-        'Seis é tudo o que há na carteira. A pergunta é da barraca azul.',
       ],
       hint: 'Na azul o suco custa duas. A entrega leva mais três.',
       win: 'O total é cinco. O preço do suco era só uma parte.',
@@ -809,18 +791,14 @@ const planos: Plano[] = [
       ask: 'Se comprar o grupo de três mais barato, quanto sobra das seis moedinhas?',
       alt: [
         { kind: 'numero', value: 0 },
-        { kind: 'numero', value: 2 },
-        { kind: 'numero', value: 3 },
         { kind: 'numero', value: 1 },
-        { kind: 'numero', value: 4 },
+        { kind: 'numero', value: 3 },
       ],
-      right: 3,
+      right: 1,
       enganos: [
         'Esse é o grupo que custa seis. Outro grupo de três maçãs custa menos.',
-        'Esse grupo só tem duas maçãs. Precisamos de três.',
-        'Três é o número de maçãs. A pergunta é quanto sobra.',
         '',
-        'Quatro é o preço de duas maçãs. A pergunta é quanto sobra.',
+        'Três é o número de maçãs. A pergunta é quanto sobra.',
       ],
       hint: 'Olhe o grupo com três maçãs e uma delas por uma moedinha.',
       win: 'As três custam cinco. Das seis, sobra uma.',
@@ -927,19 +905,15 @@ const planos: Plano[] = [
       step: null,
       ask: 'Há três no cofrinho. Se guardar mais duas, quantas faltarão para a bola?',
       alt: [
-        { kind: 'numero', value: 0 },
+        { kind: 'numero', value: 1 },
         { kind: 'numero', value: 2 },
         { kind: 'numero', value: 3 },
-        { kind: 'numero', value: 4 },
-        { kind: 'numero', value: 1 },
       ],
-      right: 4,
+      right: 0,
       enganos: [
-        'Com mais duas, o cofrinho ainda não chega a seis.',
+        '',
         'Duas é o que você vai guardar. A pergunta é quanto ainda falta.',
         'Três é o que faltava antes de guardar as duas.',
-        'Quatro é muito. Conte os espaços depois de guardar as duas.',
-        '',
       ],
       hint: 'Junte duas às três. Compare com o preço da bola.',
       win: 'Cinco no cofrinho. Falta só uma para chegar a seis.',
@@ -1076,18 +1050,14 @@ const planos: Plano[] = [
       ask: 'Qual lanche deixa uma moedinha livre depois de pagar a pipa de três?',
       alt: [
         { kind: 'compra', label: 'Pão', pieces: [{ icon: 'pao' }] },
-        { kind: 'compra', label: 'Maçã', pieces: [{ icon: 'maca' }] },
         { kind: 'compra', label: 'Bolo', pieces: [{ icon: 'bolo' }] },
-        { kind: 'compra', label: 'Pipa', pieces: [{ icon: 'pipa' }] },
-        { kind: 'compra', label: 'Carteira', pieces: [{ icon: 'carteira' }] },
+        { kind: 'compra', label: 'Maçã', pieces: [{ icon: 'maca' }] },
       ],
-      right: 1,
+      right: 2,
       enganos: [
         'O pão e a pipa gastam as cinco. Não fica nenhuma livre.',
-        '',
         'Com o bolo sobram só duas. A pipa custa três.',
-        'A pipa não é lanche. Procure um lanche.',
-        'A carteira guarda as moedinhas. Procure um lanche.',
+        '',
       ],
       hint: 'Você precisa deixar quatro na carteira antes de pagar a pipa.',
       win: 'A maçã custa uma. Depois da pipa ainda sobra uma.',
@@ -1292,19 +1262,15 @@ const planos: Plano[] = [
       },
       ask: 'Se o suco custar três e a pipa também, quanto ficará livre?',
       alt: [
+        { kind: 'numero', value: 0 },
         { kind: 'numero', value: 1 },
         { kind: 'numero', value: 2 },
-        { kind: 'numero', value: 3 },
-        { kind: 'numero', value: 0 },
-        { kind: 'numero', value: 4 },
       ],
-      right: 3,
+      right: 0,
       enganos: [
+        '',
         'Uma era a sobra de antes. Agora o suco custa três.',
         'Duas é a sobra quando cada um leva duas. Agora são três para cada.',
-        'Três é a sobra depois do suco. A pipa também custa três.',
-        '',
-        'Quatro é muito. O suco e a pipa levam três cada um.',
       ],
       hint: 'O novo preço do suco é três. A pipa custa três também.',
       win: 'Três para cada destino usam todas as seis.',
@@ -1475,9 +1441,7 @@ const planos: Plano[] = [
       },
       ask: 'A festa é no dia cinco e o bolo custa quatro. Que caixas servem?',
       alt: [
-        { kind: 'compra', label: 'Só a caixa A', pieces: [{ icon: 'bau', value: 3 }] },
         { kind: 'compra', label: 'Só a caixa B', pieces: [{ icon: 'bau', value: 5 }] },
-        { kind: 'compra', label: 'Só a caixa C', pieces: [{ icon: 'bau', value: 4 }] },
         {
           kind: 'compra',
           label: 'As três',
@@ -1489,11 +1453,9 @@ const planos: Plano[] = [
           pieces: [{ icon: 'bau' }, { icon: 'bau' }],
         },
       ],
-      right: 4,
+      right: 2,
       enganos: [
-        'A caixa A só tem três moedinhas. O bolo custa quatro.',
         'A caixa B serve. Veja se outra também serve.',
-        'A caixa C serve. Veja se outra também serve.',
         'Uma das caixas não paga o bolo. Conte as moedinhas de cada uma.',
         '',
       ],
@@ -1621,20 +1583,13 @@ const planos: Plano[] = [
       alt: [
         {
           kind: 'compra',
-          label: 'Só o A',
-          pieces: [
-            { icon: 'emprestimo', value: 3 },
-            { icon: 'dia', value: 4 },
-          ],
-        },
-        {
-          kind: 'compra',
           label: 'Só o B',
           pieces: [
             { icon: 'emprestimo', value: 2 },
             { icon: 'dia', value: 1 },
           ],
         },
+        { kind: 'compra', label: 'Ninguém ainda', pieces: [{ icon: 'ninguem' }] },
         {
           kind: 'compra',
           label: 'Só o C',
@@ -1643,21 +1598,9 @@ const planos: Plano[] = [
             { icon: 'dia', value: 3 },
           ],
         },
-        { kind: 'compra', label: 'Ninguém ainda', pieces: [{ icon: 'ninguem' }] },
-        {
-          kind: 'compra',
-          label: 'Os três',
-          pieces: [{ icon: 'emprestimo' }, { icon: 'emprestimo' }, { icon: 'emprestimo' }],
-        },
       ],
-      right: 3,
-      enganos: [
-        'O A devolve três, mas só no dia quatro.',
-        'O B já devolveu, mas foram só duas.',
-        'O C devolve três, mas só no dia três.',
-        '',
-        'Hoje é o dia dois. Só um deles já devolveu.',
-      ],
+      right: 1,
+      enganos: ['O B já devolveu, mas foram só duas.', '', 'O C devolve três, mas só no dia três.'],
       hint: 'Veja quem devolve até o dia dois. Depois conte as moedinhas dele.',
       win: 'Ninguém ainda! O B já devolveu, mas foram só duas moedinhas.',
     },
@@ -1846,22 +1789,6 @@ const planos: Plano[] = [
         },
         {
           kind: 'compra',
-          label: 'Só o B',
-          pieces: [
-            { icon: 'emprestimo', value: 2 },
-            { icon: 'dia', value: 3 },
-          ],
-        },
-        {
-          kind: 'compra',
-          label: 'Só o C',
-          pieces: [
-            { icon: 'emprestimo', value: 1 },
-            { icon: 'dia', value: 2 },
-          ],
-        },
-        {
-          kind: 'compra',
           label: 'A e B',
           pieces: [
             { icon: 'emprestimo', value: 2 },
@@ -1874,11 +1801,9 @@ const planos: Plano[] = [
           pieces: [{ icon: 'emprestimo' }, { icon: 'emprestimo' }, { icon: 'emprestimo' }],
         },
       ],
-      right: 3,
+      right: 1,
       enganos: [
         'O A serve. Veja se outro também serve.',
-        'O B serve. Veja se outro também serve.',
-        'O C devolve só uma moedinha. Ela precisa de duas.',
         '',
         'Um deles devolve só uma moedinha. Olhe os três de novo.',
       ],
@@ -1893,11 +1818,12 @@ const planos: Plano[] = [
     slug: 'autoral-titulos-publicos',
     objective: 'Identificar quem recebeu um empréstimo no desenho de um título público.',
     first: {
+      context: 'O governo pediu uma moedinha emprestada. Esse empréstimo se chama título público.',
       dicas: ['Procure o prédio do governo.', 'Quem pede emprestado é quem devolve.'],
       steps: [
         {
           mode: 'transferir',
-          ask: 'O governo pediu uma moedinha emprestada. Leve a moedinha da Debinha até ele.',
+          ask: 'Leve a moedinha da Debinha até o governo.',
           scene: [{ icon: 'moeda' }],
           options: [
             {
@@ -1971,25 +1897,22 @@ const planos: Plano[] = [
       accepted: [[1]],
       hint: 'A Debinha emprestou. Na volta a moedinha chega até ela.',
       win: 'Na devolução a moedinha faz o caminho de volta.',
-      context: 'Agora chegou o dia de devolver o empréstimo do título público.',
+      context:
+        'Chegou o dia combinado. O governo devolve a moedinha e mais uma, porque a Debinha esperou.',
     },
     challenge: {
       step: null,
       ask: 'A Debinha comprou um título público. Quem combinou devolver a moedinha?',
       alt: [
+        { kind: 'compra', label: 'Governo', pieces: [{ icon: 'governo' }] },
         { kind: 'compra', label: 'Debinha', pieces: [{ icon: 'lia' }] },
         { kind: 'compra', label: 'Bolsa', pieces: [{ icon: 'bolsa' }] },
-        { kind: 'compra', label: 'Governo', pieces: [{ icon: 'governo' }] },
-        { kind: 'compra', label: 'Cofrinho', pieces: [{ icon: 'cofrinho' }] },
-        { kind: 'compra', label: 'Dedé', pieces: [{ icon: 'leo' }] },
       ],
-      right: 2,
+      right: 0,
       enganos: [
+        '',
         'A Debinha emprestou. Ela vai receber de volta.',
         'Na bolsa as pessoas trocam ações. Aqui foi um empréstimo.',
-        '',
-        'No cofrinho a moedinha só fica guardada.',
-        'O Dedé não entrou neste empréstimo.',
       ],
       hint: 'Siga a seta da devolução até descobrir de onde a moedinha sai.',
       win: 'O governo recebeu o empréstimo da Debinha e combinou devolver.',
@@ -2002,6 +1925,8 @@ const planos: Plano[] = [
     slug: 'autoral-acoes',
     objective: 'Perceber que o valor de uma participação pode aumentar ou diminuir.',
     first: {
+      context:
+        'Se a padaria vende muito pão, a ação pode valer mais. Se vende pouco, pode valer menos.',
       dicas: [
         'Toque nos dois caminhos e compare com cinco.',
         'Algum dos dois preços ficou menor do que cinco?',
@@ -2009,7 +1934,7 @@ const planos: Plano[] = [
       steps: [
         {
           mode: 'comparar',
-          ask: 'Quanto pode valer essa parte? Teste os dois caminhos.',
+          ask: 'Quanto pode valer a ação? Teste os dois caminhos.',
           scene: [{ icon: 'acao', value: 5 }],
           options: [
             {
@@ -2084,16 +2009,12 @@ const planos: Plano[] = [
       step: null,
       ask: 'Se a ação valia cinco ontem, qual preço mostra uma queda de uma moedinha?',
       alt: [
-        { kind: 'numero', value: 2 },
-        { kind: 'numero', value: 3 },
         { kind: 'numero', value: 4 },
         { kind: 'numero', value: 5 },
         { kind: 'numero', value: 6 },
       ],
-      right: 2,
+      right: 0,
       enganos: [
-        'De cinco para duas, a queda é de três. Aqui caiu só uma.',
-        'De cinco para três, a queda é de duas. Aqui caiu só uma.',
         '',
         'Cinco é o preço de ontem. Assim não caiu nada.',
         'Seis é mais do que cinco. Assim o preço subiu.',
@@ -2109,6 +2030,7 @@ const planos: Plano[] = [
     slug: 'autoral-bolsa',
     objective: 'Distinguir o que é negociado do ambiente organizado de negociação.',
     first: {
+      context: 'A ação é um pedacinho da padaria. A Debinha quer vender a dela.',
       dicas: [
         'Procure o painel com a seta que sobe e desce.',
         'Quem compra dá as moedinhas e fica com a ação.',
@@ -2230,18 +2152,14 @@ const planos: Plano[] = [
       ask: 'O Dedé comprou a ação da Debinha. Depois, o preço caiu para quatro. De quem é a ação agora?',
       alt: [
         { kind: 'compra', label: 'Debinha', pieces: [{ icon: 'lia' }] },
-        { kind: 'compra', label: 'Governo', pieces: [{ icon: 'governo' }] },
-        { kind: 'compra', label: 'Bolsa', pieces: [{ icon: 'bolsa' }] },
         { kind: 'compra', label: 'Dedé', pieces: [{ icon: 'leo' }] },
-        { kind: 'compra', label: 'Cofrinho', pieces: [{ icon: 'cofrinho' }] },
+        { kind: 'compra', label: 'Bolsa', pieces: [{ icon: 'bolsa' }] },
       ],
-      right: 3,
+      right: 1,
       enganos: [
         'A Debinha vendeu a ação e ficou com as moedinhas.',
-        'O governo não entrou nesta troca.',
-        'A bolsa é o lugar da troca. Ela não comprou a ação.',
         '',
-        'O cofrinho guarda moedinhas. Ele não comprou a ação.',
+        'A bolsa é o lugar da troca. Ela não comprou a ação.',
       ],
       hint: 'Quem comprou continua com a ação no outro dia.',
       win: 'A ação é do Dedé. Agora ela vale uma moedinha a menos.',
@@ -2303,7 +2221,7 @@ const planos: Plano[] = [
       step: {
         mode: 'comparar',
         scene: [{ icon: 'lia' }, { icon: 'loja' }],
-        ask: 'O que representa uma pequena parte da loja?',
+        ask: 'O que é um pedacinho da loja?',
         options: [
           {
             pieces: [{ icon: 'emprestimo' }],
@@ -2315,7 +2233,7 @@ const planos: Plano[] = [
             pieces: [{ icon: 'acao' }],
             label: 'B',
             effect: 'Participação',
-            speech: 'A ação representa uma parte da loja. Pode subir ou cair.',
+            speech: 'A ação é um pedacinho da loja. O preço pode subir ou cair.',
           },
           {
             pieces: [{ icon: 'cofrinho' }],
@@ -2336,16 +2254,12 @@ const planos: Plano[] = [
       alt: [
         { kind: 'compra', label: 'Cofrinho', pieces: [{ icon: 'cofrinho' }] },
         { kind: 'compra', label: 'Ação', pieces: [{ icon: 'acao' }] },
-        { kind: 'compra', label: 'Moedinha', pieces: [{ icon: 'moeda' }] },
-        { kind: 'compra', label: 'Bolsa', pieces: [{ icon: 'bolsa' }] },
         { kind: 'compra', label: 'Empréstimo', pieces: [{ icon: 'emprestimo' }] },
       ],
-      right: 4,
+      right: 2,
       enganos: [
         'No cofrinho você guarda a sua moedinha. Ninguém combina devolver.',
         'A ação é um pedacinho da loja. O preço dela pode mudar.',
-        'A moedinha é o dinheiro. A pergunta é onde há um combinado.',
-        'Na bolsa as pessoas trocam ações.',
         '',
       ],
       hint: 'Quem pede emprestado combina devolver.',
@@ -2499,16 +2413,12 @@ const planos: Plano[] = [
         { kind: 'compra', label: 'Bola e suco', pieces: [{ icon: 'bola' }, { icon: 'suco' }] },
         { kind: 'compra', label: 'Pipa e maçã', pieces: [{ icon: 'pipa' }, { icon: 'maca' }] },
         { kind: 'compra', label: 'Bola e maçã', pieces: [{ icon: 'bola' }, { icon: 'maca' }] },
-        { kind: 'compra', label: 'Bola sem lanche', pieces: [{ icon: 'bola' }] },
-        { kind: 'compra', label: 'Só o suco', pieces: [{ icon: 'suco' }] },
       ],
       right: 1,
       enganos: [
         'Bola e suco gastam as seis. Não sobra para a entrada.',
         '',
         'Bola e maçã custam cinco. Com a entrada, não fica nenhuma livre.',
-        'Neste plano não tem lanche.',
-        'Neste plano não tem brinquedo.',
       ],
       hint: 'Separe a entrada e mais uma livre. O plano completo pode custar quatro.',
       win: 'Pipa e maçã custam quatro. Com a entrada são cinco. Sobra uma.',
@@ -2533,7 +2443,7 @@ export const PLANOS_FINANCEIROS = planos.map(
       objective,
       rounds: [
         {
-          prompt: initial.ask,
+          prompt: first.context ? `${first.context} ${initial.ask}` : initial.ask,
           hints: first.dicas ?? [first.hint],
           config: { mechanic, steps: first.steps },
           solution: { mechanic, rules: first.rules, explanation: first.win },

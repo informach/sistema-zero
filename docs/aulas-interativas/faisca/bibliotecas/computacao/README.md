@@ -41,9 +41,13 @@ Cada percurso tem 18 rodadas. O último jogo tem duas variantes de três etapas.
 | Cuidado | Aviso à turma | Experimenta carimbo e mensagem de voz. Escolhe um aviso visual quando a turma está sem som. | EF01CO06 |
 | Cuidado | Meu nome fica comigo | Separa o desenho dos dados pessoais e pede ajuda a um adulto de confiança antes de responder. | EF01CO07 |
 
-São 18 rodadas. A criança pode tocar nas figuras grandes ou diretamente em partes da cena. O jogo não exige leitura, gravação ou envio de dados pessoais. Sem narração, o convite tem apoio visual. As mensagens e o mural são simulados.
+São 18 rodadas. O tamanho cresce em relação aos outros níveis: as escolhas têm três figuras, cada engano com o seu recado, e o último plano do sino tem quatro passos, com dois fora do lugar. A criança pode tocar nas figuras grandes ou diretamente em partes da cena. O jogo não exige leitura, gravação ou envio de dados pessoais. Sem narração, o convite tem apoio visual. As mensagens e o mural são simulados.
 
 Na ponte, no jardim e no cofre, as duas primeiras ações podem trocar de lugar. Em Sinal de saída, a primeira posição registra a figura escolhida, a segunda guarda a alternativa e a última confirma o gesto ou o carimbo. O Kids recupera as escolhas das etapas concluídas na conta. A última rodada usa os sinais da própria criança.
+
+## Pessoas das cenas
+
+Debinha, Dedé e Helena (a adulta de confiança) usam o desenho oficial, igual ao dos vídeos. Os arquivos vêm de `scripts/cursos/estudio/ilustra-das-atividades.ts` e entram no documento isolado pela `tela.ts`. `friend` desenha a cabeça e os ombros, `inteira` a pessoa em pé.
 
 ## Cadastro e conferência
 

@@ -379,7 +379,7 @@ test('I04 R1: as etiquetas nos lugares (a ponta errada diz o porquê) e 8 entre 
   await game.close()
 })
 
-test('I04 R2 (2 etapas): a barra do Téo chega a 47, juntar e escolher 82', async () => {
+test('I04 R2 (2 etapas): a barra do Dedé chega a 47, juntar e escolher 82', async () => {
   const game = await mount(round(4, 1))
   game.noDots()
   await game.taps('Barra de 10', 2)
@@ -387,26 +387,26 @@ test('I04 R2 (2 etapas): a barra do Téo chega a 47, juntar e escolher 82', asyn
   expect(game.said.at(-1)).toBe('21')
   expect(game.evaluate()).toMatchObject({
     result: 'not_yet',
-    feedback: 'O Téo tem MAIS: a barra dele passa da Lia.',
+    feedback: 'O Dedé tem MAIS: a barra dele passa da Debinha.',
     marks: ['teo'],
   })
-  await game.tap('Barra do Téo com 21')
+  await game.tap('Barra do Dedé com 21')
   expect(game.state().play).toMatchObject({ teo: [10, 10] })
   await game.taps('Barra de 10', 2)
   await game.taps('Quadradinho de 1', 7)
-  expect(game.said.at(-1)).toBe('O Téo tem 47! Agora junte as barras.')
+  expect(game.said.at(-1)).toBe('O Dedé tem 47! Agora junte as barras.')
   await game.tap('Juntar as barras')
-  expect(game.said.at(-1)).toBe('Uma barra só: a Lia e o Téo juntos.')
+  expect(game.said.at(-1)).toBe('Uma barra só: a Debinha e o Dedé juntos.')
   expect(game.pedido()).toBe('Quantas figurinhas os dois têm juntos?')
   await game.tap('47')
   expect(game.evaluate()).toMatchObject({
     result: 'not_yet',
-    feedback: 'Esse é só o Téo. A pergunta é dos dois juntos.',
+    feedback: 'Esse é só o Dedé. A pergunta é dos dois juntos.',
   })
   await game.tap('82')
   expect(game.evaluate()).toMatchObject({
     result: 'passed',
-    feedback: 'Primeiro o Téo: 47. Depois juntos: 82.',
+    feedback: 'Primeiro o Dedé: 47. Depois juntos: 82.',
   })
   await game.close()
 })

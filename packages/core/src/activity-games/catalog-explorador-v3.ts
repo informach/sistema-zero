@@ -1,4 +1,5 @@
 import type { FaiscaCatalogActivity, FaiscaCatalogRound } from './catalog'
+import { rodadaDoAno } from './explorador/ano-rodadas'
 import { EXPLORADOR_AVANCADO_STOPS } from './explorador-avancado'
 import type { FaiscaCardOption, FaiscaGameConfig, FaiscaGameSolution } from './schemas'
 
@@ -22,6 +23,13 @@ const round = (
   config,
   solution,
 })
+
+/** Uma rodada com o quadro do conteúdo do ano, dentro de um jogo de 1 a 18. */
+const doAno = (
+  prompt: string,
+  hint: string | readonly string[],
+  { config, solution }: ReturnType<typeof rodadaDoAno>,
+) => round(prompt, hint, config, solution)
 
 const numbers = (...values: number[]): FaiscaCardOption[] =>
   values.map((value) => ({ kind: 'numero', value }))
@@ -252,65 +260,139 @@ export const EXPLORADOR_V3_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
           explanation: 'Dois triângulos iguais fazem o retângulo de 12: cada um tem 6.',
         },
       ),
-      round(
-        'O triângulo tem a base e a altura do retângulo. O Dedé diz: mesmo torto, ele é a metade. Está certo?',
+      doAno(
+        'Cortei dois retângulos iguais ao meio, cada um de um jeito. Ponha uma metade em cima da outra.',
         [
-          'Corte o retângulo em dois pela linha da ponta.',
-          'Corte na linha da ponta. Depois junte as duas metades.',
+          'Mova a figura amarela até cobrir o máximo da azul.',
+          'Conte os quadradinhos que ficaram de fora em cada figura.',
         ],
-        {
-          mechanic: 'metade',
-          stage: 'desenho',
-          base: 4,
-          altura: 3,
-          ponta: 1,
-          placa: {
-            quem: 'dede',
-            texto: 'mesmo torto, este triângulo é a metade do retângulo.',
+        rodadaDoAno(
+          {
+            tipo: 'sobrepor',
+            colunas: 8,
+            linhas: 5,
+            fixa: {
+              nome: 'azul',
+              cor: 'azul',
+              casas: [
+                [0, 0],
+                [1, 0],
+                [0, 1],
+                [1, 1],
+                [0, 2],
+                [1, 2],
+              ],
+              lugar: [5, 1],
+            },
+            anda: {
+              nome: 'amarela',
+              cor: 'amarelo',
+              casas: [
+                [0, 0],
+                [1, 0],
+                [2, 0],
+                [0, 1],
+                [1, 1],
+                [0, 2],
+              ],
+              lugar: [0, 0],
+            },
           },
-          cartas: [6, 12, 4, 9],
-        },
-        {
-          mechanic: 'metade',
-          agree: 'Isso! Agora mostre: corte o retângulo na linha da ponta.',
-          falaCerta: true,
-          whys: [
-            { value: 12, text: '12 é o retângulo todo.' },
-            { value: 4, text: 'Some as duas metades: 1 e meio mais 4 e meio.' },
-            { value: 9, text: '9 é só o retângulo da direita.' },
-          ],
-          explanation:
-            'Cada pedaço é metade do seu retângulo: o torto também tem 6. O Dedé acertou!',
-        },
-      ),
-      round(
-        'Um retângulo tem 20 quadradinhos. Com a mesma base e altura, qual é a área do triângulo?',
-        'O triângulo é a metade do retângulo.',
-        {
-          mechanic: 'metade',
-          stage: 'brinquedo',
-          base: 5,
-          altura: 4,
-          ponta: 3,
-          card: {
-            options: numbers(20, 40, 10, 5, 15),
-            toyPrompt: 'Corte na linha da ponta e vire os dois pedaços de fora.',
-          },
-        },
-        {
-          mechanic: 'metade',
-          explanation: 'Isso! Mesma base e mesma altura: metade de 20, 10.',
-          card: {
-            answer: 2,
-            reasons: [
-              'Esse é o retângulo inteiro.',
-              'Dobrou. O triângulo é a metade.',
-              '',
-              'Cinco seria um quarto.',
-              'Não é tirar 5: é a metade de 20.',
+          'Isso! Sobra 1 quadradinho de cada uma. As duas têm 6: a forma mudou, o tamanho não.',
+          {
+            depois: 'Olhe o que ficou de fora. Qual das duas figuras ocupa mais lugar?',
+            cartas: [
+              ['a azul', 'Ficou 1 quadradinho azul de fora. Conte também o amarelo.'],
+              ['a amarela', 'Ficou 1 quadradinho amarelo de fora. Conte também o azul.'],
+              ['as duas ocupam o mesmo', ''],
             ],
           },
-        },
+        ),
+      ),
+      doAno(
+        'Um retângulo tem 4 quadradinhos de um lado e 3 do outro. Qual pedaço é a metade dele?',
+        'Conte os quadradinhos do retângulo. Depois reparta em duas partes iguais.',
+        rodadaDoAno(
+          { tipo: 'pintar', forma: 'malha', partes: 12, alvo: 6, colunas: 4 },
+          'Isso! O retângulo tem 12 quadradinhos. A metade tem 6, mesmo com outra forma.',
+          {
+            cartao: {
+              brinquedo: 'Pinte metade do retângulo e conte os quadradinhos pintados.',
+              opcoes: [
+                [
+                  {
+                    label: 'a cruz',
+                    cells: [
+                      [1, 0],
+                      [0, 1],
+                      [1, 1],
+                      [2, 1],
+                      [1, 2],
+                    ],
+                  },
+                  'A cruz tem 5 quadradinhos. Falta 1 para a metade.',
+                ],
+                [
+                  {
+                    label: 'a letra U',
+                    cells: [
+                      [0, 0],
+                      [2, 0],
+                      [0, 1],
+                      [2, 1],
+                      [0, 2],
+                      [1, 2],
+                      [2, 2],
+                    ],
+                  },
+                  'A letra U tem 7 quadradinhos. Passou da metade.',
+                ],
+                [
+                  {
+                    label: 'o degrau',
+                    cells: [
+                      [0, 0],
+                      [1, 0],
+                      [0, 1],
+                      [1, 1],
+                      [2, 1],
+                      [3, 1],
+                    ],
+                  },
+                  '',
+                ],
+                [
+                  {
+                    label: 'a faixa',
+                    cells: [
+                      [0, 0],
+                      [1, 0],
+                      [2, 0],
+                      [3, 0],
+                      [0, 1],
+                      [1, 1],
+                      [2, 1],
+                      [3, 1],
+                    ],
+                  },
+                  'A faixa tem 8 quadradinhos. São duas das três fileiras.',
+                ],
+                [
+                  {
+                    label: 'o quadrado',
+                    cells: [
+                      [0, 0],
+                      [1, 0],
+                      [0, 1],
+                      [1, 1],
+                    ],
+                  },
+                  'O quadrado tem 4 quadradinhos. É a terça parte.',
+                ],
+              ],
+            },
+          },
+        ),
       ),
     ],
   },

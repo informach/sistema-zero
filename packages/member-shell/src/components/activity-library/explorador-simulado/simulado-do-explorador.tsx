@@ -422,20 +422,36 @@ function Player({
           {recado}
         </p>
       ) : null}
-      <div className={retrato ? 'flex flex-col gap-3' : 'flex items-end justify-between gap-4'}>
-        <ZappyDoSimulado
-          fala={fala}
-          retrato={retrato}
-          expressao={
-            tela === 'resultado'
-              ? 'celebrating'
-              : tela === 'correcao' && !corr?.acertou
-                ? 'thinking'
-                : 'happy'
-          }
-        />
+      {/* Tela deitada e baixa: o balão fica ao lado dos botões, para eles não saírem da tela. */}
+      <div
+        className={
+          retrato
+            ? 'flex flex-col gap-3 landscape:min-[48rem]:flex-row landscape:min-[48rem]:items-center'
+            : 'flex items-end justify-between gap-4'
+        }
+      >
+        <div className="min-w-0 landscape:min-[48rem]:flex-1">
+          <ZappyDoSimulado
+            fala={fala}
+            retrato={retrato}
+            expressao={
+              tela === 'resultado'
+                ? 'celebrating'
+                : tela === 'correcao' && !corr?.acertou
+                  ? 'thinking'
+                  : 'happy'
+            }
+          />
+        </div>
         {botoes ? (
-          <div className="flex items-center" style={{ gap: retrato ? 10 : 14 }}>
+          <div
+            className={
+              retrato
+                ? 'flex items-center landscape:min-[48rem]:w-[48%]'
+                : 'flex shrink-0 items-center'
+            }
+            style={{ gap: retrato ? 10 : 14 }}
+          >
             {botoes}
           </div>
         ) : null}

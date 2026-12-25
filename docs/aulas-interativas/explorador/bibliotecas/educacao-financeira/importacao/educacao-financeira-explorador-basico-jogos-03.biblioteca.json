@@ -53,12 +53,12 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Lia trouxe moedas para comprar o lanche.",
+        "startingInstructions": "Debinha trouxe moedas para comprar o lanche.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "O dinheiro ajuda a trocar e a comparar preços. Duas moedas de 50 centavos valem 1 real. Quatro de 25 centavos também.",
+          "O dinheiro ajuda a trocar e a comparar preços. O real é o dinheiro do Brasil. Duas moedas de 50 centavos valem 1 real. Quatro de 25 centavos também.",
           "Mostre uma escolha e peça à criança que a mude e confira o resultado."
         ],
         "professionalGuidance": [
@@ -136,8 +136,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O suco custa 2. Lia pagou com 5. Monte o troco.",
-                    "hints": ["Junte o preço e o troco. A soma precisa dar cinco."],
+                    "prompt": "O lanche custa 8 reais. Debinha pagou com 20. Monte o troco com as notas.",
+                    "hints": ["Comece no 8, que é o preço. Conte até chegar a 20."],
                     "kind": "faisca_game",
                     "config": { "mechanic": "vila", "game": 1, "round": 2 },
                     "solution": {
@@ -149,21 +149,21 @@
                           "b": 1,
                           "c": 0,
                           "links": [-1, -1],
-                          "answer": 2,
+                          "answer": 0,
                           "idea": -1
                         },
                         {
                           "mechanic": "vila",
-                          "a": 3,
+                          "a": 6,
                           "b": 0,
                           "c": 0,
                           "links": [-1, -1],
-                          "answer": 2,
+                          "answer": 0,
                           "idea": -1
                         }
                       ],
-                      "explanation": "A nota vale cinco. Duas moedas pagam o suco. As outras três voltam como troco.",
-                      "hint": "Junte o preço e o troco. A soma precisa dar cinco."
+                      "explanation": "20 menos 8 dá 12. O troco tem 12 reais: uma nota de 10 e uma de 2.",
+                      "hint": "Comece no 8, que é o preço. Conte até chegar a 20."
                     }
                   }
                 },
@@ -308,7 +308,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Lia vai pagar a padaria. Vamos acompanhar as duas contas.",
+        "startingInstructions": "Debinha vai pagar a padaria. Vamos acompanhar as duas contas.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -351,8 +351,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Envie 2 moedas da conta de Lia à padaria.",
-                    "hints": ["Lia enviou moedas. Conte só as que continuam na conta dela."],
+                    "prompt": "Envie 2 moedas da conta de Debinha à padaria.",
+                    "hints": ["Debinha enviou moedas. Conte só as que continuam na conta dela."],
                     "kind": "faisca_game",
                     "config": { "mechanic": "vila", "game": 2, "round": 1 },
                     "solution": {
@@ -368,8 +368,8 @@
                           "idea": -1
                         }
                       ],
-                      "explanation": "Lia ficou com 4 e a padaria com 2. O Pix moveu o dinheiro entre contas.",
-                      "hint": "Lia enviou moedas. Conte só as que continuam na conta dela."
+                      "explanation": "Debinha ficou com 4 e a padaria com 2. O Pix moveu o dinheiro entre contas.",
+                      "hint": "Debinha enviou moedas. Conte só as que continuam na conta dela."
                     }
                   }
                 },
@@ -391,7 +391,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Envie 3 moedas da conta de Lia à padaria.",
+                    "prompt": "Envie 3 moedas da conta de Debinha à padaria.",
                     "hints": ["Conte as moedas que já estavam na padaria e as que chegaram."],
                     "kind": "faisca_game",
                     "config": { "mechanic": "vila", "game": 2, "round": 2 },
@@ -408,7 +408,7 @@
                           "idea": -1
                         }
                       ],
-                      "explanation": "Lia ficou com 5 e a padaria com 4. O Pix moveu o dinheiro entre contas.",
+                      "explanation": "Debinha ficou com 5 e a padaria com 4. O Pix moveu o dinheiro entre contas.",
                       "hint": "Conte as moedas que já estavam na padaria e as que chegaram."
                     }
                   }
@@ -431,7 +431,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Envie 4 moedas da conta de Lia à padaria.",
+                    "prompt": "Envie 4 moedas da conta de Debinha à padaria.",
                     "hints": ["Nenhuma moeda sumiu. Junte as duas contas."],
                     "kind": "faisca_game",
                     "config": { "mechanic": "vila", "game": 2, "round": 3 },
@@ -448,7 +448,7 @@
                           "idea": -1
                         }
                       ],
-                      "explanation": "Lia ficou com 3 e a padaria com 6. O Pix moveu o dinheiro entre contas.",
+                      "explanation": "Debinha ficou com 3 e a padaria com 6. O Pix moveu o dinheiro entre contas.",
                       "hint": "Nenhuma moeda sumiu. Junte as duas contas."
                     }
                   }
@@ -508,7 +508,7 @@
       "key": "olitef-explorador-basico-autoral-necessidades",
       "contentVersion": 3,
       "content": {
-        "title": "A mochila de Lia · Vila das Moedas",
+        "title": "A mochila de Debinha · Vila das Moedas",
         "description": "Comparar necessidades, desejos, contexto e influência da publicidade sem moralizar o consumo.",
         "objectives": [
           {
@@ -520,7 +520,7 @@
         "criteria": [
           {
             "key": "rodada-1",
-            "statement": "Resolver a rodada 1 de A mochila de Lia.",
+            "statement": "Resolver a rodada 1 de A mochila de Debinha.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -528,7 +528,7 @@
           },
           {
             "key": "rodada-2",
-            "statement": "Resolver a rodada 2 de A mochila de Lia.",
+            "statement": "Resolver a rodada 2 de A mochila de Debinha.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -536,7 +536,7 @@
           },
           {
             "key": "rodada-3",
-            "statement": "Resolver a rodada 3 de A mochila de Lia.",
+            "statement": "Resolver a rodada 3 de A mochila de Debinha.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -545,12 +545,12 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Lia vai passear. O que levar depende do dia.",
+        "startingInstructions": "Debinha vai passear. O que levar depende do dia.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "O que faz falta muda com a situação. Uma propaganda pode dar vontade de comprar. O que ajuda Lia agora?",
+          "O que faz falta muda com a situação. Uma propaganda pode dar vontade de comprar. O que ajuda Debinha agora?",
           "Mostre uma escolha e peça à criança que a mude e confira o resultado."
         ],
         "professionalGuidance": [
@@ -668,8 +668,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Confira o tempo e o plano de Lia.",
-                    "hints": ["Pense no que Lia precisa fazer agora."],
+                    "prompt": "Confira o tempo e o plano de Debinha.",
+                    "hints": ["Pense no que Debinha precisa fazer agora."],
                     "kind": "faisca_game",
                     "config": { "mechanic": "vila", "game": 3, "round": 3 },
                     "solution": {
@@ -686,7 +686,7 @@
                         }
                       ],
                       "explanation": "A capa protege da chuva. A bola ajuda no jogo. A necessidade muda com a situação.",
-                      "hint": "Pense no que Lia precisa fazer agora."
+                      "hint": "Pense no que Debinha precisa fazer agora."
                     }
                   }
                 },
@@ -1254,7 +1254,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Lia quer uma bicicleta. Parte do valor já está no cofre.",
+        "startingInstructions": "Debinha quer uma bicicleta. Parte do valor já está no cofre.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -1728,7 +1728,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Um preço pode mudar mais de uma vez.",
+        "startingInstructions": "O brinquedo custa 8 moedas. A etiqueta diz: 25% de desconto.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -1771,8 +1771,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Aplique o desconto de 25% ao preço da vitrine.",
-                    "hints": ["25% é uma de quatro partes iguais. Uma parte de 8 vale 2."],
+                    "prompt": "25% é uma de quatro partes iguais. Reparta 8 em quatro partes. Depois aplique a etiqueta.",
+                    "hints": [
+                      "Reparta as 8 moedas em quatro grupos iguais. Quantas ficam em um grupo?"
+                    ],
                     "kind": "faisca_game",
                     "config": { "mechanic": "vila", "game": 8, "round": 1 },
                     "solution": {
@@ -1784,12 +1786,12 @@
                           "b": 0,
                           "c": 0,
                           "links": [-1, -1],
-                          "answer": 2,
+                          "answer": 0,
                           "idea": -1
                         }
                       ],
-                      "explanation": "25% de 8 é 2. O preço foi de 8 para 6.",
-                      "hint": "25% é uma de quatro partes iguais. Uma parte de 8 vale 2."
+                      "explanation": "25% de 8 é 2. Saíram 2 moedas e o preço ficou em 6.",
+                      "hint": "Reparta as 8 moedas em quatro grupos iguais. Quantas ficam em um grupo?"
                     }
                   }
                 },
@@ -1811,8 +1813,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Aplique o aumento de 10% ao preço da vitrine.",
-                    "hints": ["10% é uma de dez partes iguais. Uma parte de 10 vale 1."],
+                    "prompt": "10% é uma de dez partes iguais. Reparta 10 em dez partes. Depois aplique a etiqueta.",
+                    "hints": [
+                      "Reparta as 10 moedas em dez grupos iguais. Junte mais um grupo ao preço."
+                    ],
                     "kind": "faisca_game",
                     "config": { "mechanic": "vila", "game": 8, "round": 2 },
                     "solution": {
@@ -1829,7 +1833,7 @@
                         }
                       ],
                       "explanation": "10% de 10 é 1. O preço foi de 10 para 11.",
-                      "hint": "10% é uma de dez partes iguais. Uma parte de 10 vale 1."
+                      "hint": "Reparta as 10 moedas em dez grupos iguais. Junte mais um grupo ao preço."
                     }
                   }
                 },
@@ -1968,7 +1972,7 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Nos juros simples, o acréscimo de cada período usa o valor do começo.",
+          "Juro é o que se paga a mais por usar dinheiro emprestado. No juro simples, a conta usa sempre o valor do começo: entra o mesmo tanto em cada mês.",
           "Mostre uma escolha e peça à criança que a mude e confira o resultado."
         ],
         "professionalGuidance": [
@@ -2090,10 +2094,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Toque em Avançar rodada 3 vezes. Veja: entram sempre 2 moedas.",
-                    "hints": [
-                      "Entra sempre o mesmo tanto. Conte o começo e o que entrou em cada rodada."
-                    ],
+                    "prompt": "10% de 10 é 1. Avance duas vezes. Cada vez é um mês.",
+                    "hints": ["Uma de dez partes iguais de 10 é 1. Some essa parte em cada mês."],
                     "kind": "faisca_game",
                     "config": { "mechanic": "vila", "game": 9, "round": 3 },
                     "solution": {
@@ -2101,7 +2103,7 @@
                       "accepted": [
                         {
                           "mechanic": "vila",
-                          "a": 3,
+                          "a": 2,
                           "b": 0,
                           "c": 0,
                           "links": [-1, -1],
@@ -2109,8 +2111,8 @@
                           "idea": -1
                         }
                       ],
-                      "explanation": "Sempre entraram 2. O total chegou a 8.",
-                      "hint": "Entra sempre o mesmo tanto. Conte o começo e o que entrou em cada rodada."
+                      "explanation": "10% de 10 é 1. Em dois meses entraram 2. O total chegou a 12.",
+                      "hint": "Uma de dez partes iguais de 10 é 1. Some essa parte em cada mês."
                     }
                   }
                 },
@@ -2443,7 +2445,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Léo viu uma prestação pequena. Vamos descobrir o custo inteiro.",
+        "startingInstructions": "Dedé viu uma prestação pequena. Vamos descobrir o custo inteiro.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -2917,12 +2919,12 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "O Banco Central tem um grupo que decide a meta da taxa básica de juros.",
+        "startingInstructions": "O Banco Central tem um grupo que decide a meta da Selic, a principal taxa de juros do Brasil.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "O Copom faz parte do Banco Central. Ele define a meta da Selic, que serve de referência para os juros.",
+          "Selic é a principal taxa de juros do Brasil. O Copom é o grupo do Banco Central que decide a meta dela. Quando a Selic sobe, pegar dinheiro emprestado costuma ficar mais caro.",
           "Mostre uma escolha e peça à criança que a mude e confira o resultado."
         ],
         "professionalGuidance": [
@@ -2962,7 +2964,7 @@
                     "version": 1,
                     "prompt": "Leia cada frase. Leve a placa para a frase que combina.",
                     "hints": [
-                      "Leia de novo: “Grupo do Banco Central que decide a meta”. Qual placa combina?"
+                      "Leia de novo: “Grupo do Banco Central que decide a meta da Selic”. Qual placa combina?"
                     ],
                     "kind": "faisca_game",
                     "config": { "mechanic": "vila", "game": 13, "round": 1 },
@@ -2979,8 +2981,8 @@
                           "idea": -1
                         }
                       ],
-                      "explanation": "Você ligou as duas placas! Copom. Grupo do Banco Central que decide a meta. Selic. Taxa básica de juros do Brasil.",
-                      "hint": "Leia de novo: “Grupo do Banco Central que decide a meta”. Qual placa combina?"
+                      "explanation": "Você ligou as duas placas! Copom. Grupo do Banco Central que decide a meta da Selic. Selic. Principal taxa de juros do Brasil.",
+                      "hint": "Leia de novo: “Grupo do Banco Central que decide a meta da Selic”. Qual placa combina?"
                     }
                   }
                 },
@@ -3044,8 +3046,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Abra os dois cartões. Um deles conta onde a meta é decidida.",
-                    "hints": ["Procure o grupo que se reúne no Banco Central."],
+                    "prompt": "Abra os dois cartões. Veja o que mudou no juro do empréstimo.",
+                    "hints": ["O juro é o que se paga a mais. Compare 3 moedas com 4 moedas."],
                     "kind": "faisca_game",
                     "config": { "mechanic": "vila", "game": 13, "round": 3 },
                     "solution": {
@@ -3061,8 +3063,8 @@
                           "idea": -1
                         }
                       ],
-                      "explanation": "O Copom decide a meta da Selic. O preço de cada loja é outra decisão.",
-                      "hint": "Procure o grupo que se reúne no Banco Central."
+                      "explanation": "O juro passou de 3 para 4 moedas. Quando a Selic sobe, o empréstimo costuma ficar mais caro.",
+                      "hint": "O juro é o que se paga a mais. Compare 3 moedas com 4 moedas."
                     }
                   }
                 },
@@ -3158,12 +3160,12 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "O PIB mede o valor do que foi produzido para uso final em um lugar e período.",
+        "startingInstructions": "O PIB é o valor de tudo o que o país produz em um ano. O que foi feito antes não entra de novo.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "O PIB soma o valor de bens e serviços finais produzidos em um lugar e período. Ele não mostra como a renda se divide.",
+          "PIB é o valor de tudo o que o país produz em um ano. Ele não mostra como esse valor se divide entre as pessoas.",
           "Mostre uma escolha e peça à criança que a mude e confira o resultado."
         ],
         "professionalGuidance": [
@@ -3397,12 +3399,12 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Lia quer uma pipa. Ela pode separar parte do que ganhou.",
+        "startingInstructions": "Debinha quer uma pipa. Ela pode separar parte do que ganhou.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Poupar é guardar para depois. Investir é aplicar recursos com um objetivo. O resultado pode variar.",
+          "Poupar é guardar para depois. Investir é pôr o dinheiro para tentar crescer. Ele pode crescer ou diminuir.",
           "Mostre uma escolha e peça à criança que a mude e confira o resultado."
         ],
         "professionalGuidance": [
@@ -3522,7 +3524,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Abra os dois cartões. Veja o pote de Lia e o rendimento.",
+                    "prompt": "Abra os dois cartões. Veja o pote de Debinha e o rendimento.",
                     "hints": ["Observe se ela separou algo para depois."],
                     "kind": "faisca_game",
                     "config": { "mechanic": "vila", "game": 15, "round": 3 },
@@ -3539,7 +3541,7 @@
                           "idea": -1
                         }
                       ],
-                      "explanation": "Poupar é separar. Investir é aplicar recursos buscando um resultado, com regras e riscos.",
+                      "explanation": "Poupar é separar para depois. Investir é outra coisa: é pôr o dinheiro para tentar crescer, e isso tem riscos.",
                       "hint": "Observe se ela separou algo para depois."
                     }
                   }
@@ -3636,7 +3638,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Lia precisa das fichas no dia marcado. Algumas caixas ficam fechadas até depois.",
+        "startingInstructions": "Debinha precisa das fichas no dia marcado. Algumas caixas ficam fechadas até depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -3884,7 +3886,7 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Prefixada já está decidida. Pós-fixada segue um número, como o CDI. Híbrida junta as duas. Renda fixa também tem riscos.",
+          "Na prefixada, a taxa já está decidida. A pós-fixada segue um número, como o CDI, a taxa de juros dos empréstimos entre bancos. A híbrida junta as duas.",
           "Mostre uma escolha e peça à criança que a mude e confira o resultado."
         ],
         "professionalGuidance": [
@@ -4023,7 +4025,7 @@
                           "idea": -1
                         }
                       ],
-                      "explanation": "A regra é conhecida. O valor pode depender de um índice e há risco de quem deve não pagar.",
+                      "explanation": "A regra é conhecida no começo. O valor final pode mudar, e quem recebeu o dinheiro pode não pagar.",
                       "hint": "Procure o que os dois contratos informam desde o começo."
                     }
                   }
@@ -4125,7 +4127,7 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "IPCA e IGP-M medem preços de formas diferentes. Selic e CDI são referências de juros.",
+          "Inflação é quando os preços sobem. O IPCA mede os preços do que as famílias compram. O IGP-M junta também preços de fábricas e de obras.",
           "Mostre uma escolha e peça à criança que a mude e confira o resultado."
         ],
         "professionalGuidance": [
@@ -4165,7 +4167,7 @@
                     "version": 1,
                     "prompt": "Leia cada frase. Leve a placa para a frase que combina.",
                     "hints": [
-                      "Leia de novo: “Acompanha preços do consumo das famílias”. Qual placa combina?"
+                      "Leia de novo: “Mede os preços do que as famílias compram”. Qual placa combina?"
                     ],
                     "kind": "faisca_game",
                     "config": { "mechanic": "vila", "game": 18, "round": 1 },
@@ -4182,8 +4184,8 @@
                           "idea": -1
                         }
                       ],
-                      "explanation": "Você ligou as duas placas! IPCA. Acompanha preços do consumo das famílias. IGP-M. Junta preços de fábricas, de lojas e de obras.",
-                      "hint": "Leia de novo: “Acompanha preços do consumo das famílias”. Qual placa combina?"
+                      "explanation": "Você ligou as duas placas! IPCA. Mede os preços do que as famílias compram. IGP-M. Junta preços de fábricas, de lojas e de obras.",
+                      "hint": "Leia de novo: “Mede os preços do que as famílias compram”. Qual placa combina?"
                     }
                   }
                 },
@@ -4224,7 +4226,7 @@
                           "idea": -1
                         }
                       ],
-                      "explanation": "O IPCA olha as compras das famílias. O IGP-M olha também fábricas e obras.",
+                      "explanation": "As duas pistas conferem. IPCA. Pesquisa de preços para famílias. IGP-M. Pesquisa com fábricas e obras.",
                       "hint": "Leia o recado de novo: “Pesquisa de preços para famílias”. Qual carimbo combina?"
                     }
                   }
@@ -4264,7 +4266,7 @@
                           "idea": -1
                         }
                       ],
-                      "explanation": "Os dois medem inflação com métodos e grupos de preços diferentes. O CDI serve de referência para juros.",
+                      "explanation": "Os dois medem a inflação, mas olham grupos de preços diferentes.",
                       "hint": "Veja quais preços entram em cada pesquisa."
                     }
                   }
@@ -4366,7 +4368,7 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Poupar é uma ação. A poupança é uma aplicação. O rendimento segue regras ligadas à Selic e à Taxa Referencial.",
+          "Poupar é guardar uma parte para depois. Poupança é uma conta do banco em que o dinheiro rende todo mês.",
           "Mostre uma escolha e peça à criança que a mude e confira o resultado."
         ],
         "professionalGuidance": [
@@ -4421,7 +4423,7 @@
                           "idea": -1
                         }
                       ],
-                      "explanation": "Você ligou as duas placas! Poupar. Separar para usar depois. Poupança. Aplicação com regras de rendimento.",
+                      "explanation": "Você ligou as duas placas! Poupar. Separar para usar depois. Poupança. Conta do banco em que o dinheiro rende.",
                       "hint": "Leia de novo: “Separar para usar depois”. Qual placa combina?"
                     }
                   }
@@ -4463,7 +4465,7 @@
                           "idea": -1
                         }
                       ],
-                      "explanation": "As duas pistas conferem. Poupar. Guardar fichas num pote. Poupança. Caderneta aberta numa instituição.",
+                      "explanation": "As duas pistas conferem. Poupar. Guardar fichas num pote. Poupança. Caderneta aberta no banco.",
                       "hint": "Leia o recado de novo: “Guardar fichas num pote”. Qual carimbo combina?"
                     }
                   }
@@ -4503,7 +4505,7 @@
                           "idea": -1
                         }
                       ],
-                      "explanation": "Lia poupou. Dá para poupar mesmo sem ter uma caderneta de poupança.",
+                      "explanation": "Debinha poupou. Dá para poupar mesmo sem ter uma caderneta de poupança.",
                       "hint": "Procure a diferença entre fazer algo e abrir um produto."
                     }
                   }
@@ -4600,12 +4602,12 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Em um título público federal, alguém empresta e o Tesouro recebe.",
+        "startingInstructions": "O governo pede dinheiro emprestado. Quem empresta recebe um papel: o título público.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Quem compra um título público empresta ao Tesouro Nacional. O Tesouro Direto é o programa para comprar esses títulos pela internet.",
+          "Título público é um empréstimo que você faz ao governo. O Tesouro Nacional recebe o dinheiro e depois devolve. O Tesouro Direto é o programa para comprar esses títulos pela internet.",
           "Mostre uma escolha e peça à criança que a mude e confira o resultado."
         ],
         "professionalGuidance": [
@@ -4645,7 +4647,7 @@
                     "version": 1,
                     "prompt": "Leia cada frase. Leve a placa para a frase que combina.",
                     "hints": [
-                      "Leia de novo: “Compra o título com seus recursos”. Qual placa combina?"
+                      "Leia de novo: “Compra o título com o seu dinheiro”. Qual placa combina?"
                     ],
                     "kind": "faisca_game",
                     "config": { "mechanic": "vila", "game": 20, "round": 1 },
@@ -4662,8 +4664,8 @@
                           "idea": -1
                         }
                       ],
-                      "explanation": "Você ligou as duas placas! Quem empresta. Compra o título com seus recursos. Tesouro Nacional. Recebe e assume o compromisso.",
-                      "hint": "Leia de novo: “Compra o título com seus recursos”. Qual placa combina?"
+                      "explanation": "Você ligou as duas placas! Quem empresta. Compra o título com o seu dinheiro. Tesouro Nacional. Recebe o dinheiro e promete devolver.",
+                      "hint": "Leia de novo: “Compra o título com o seu dinheiro”. Qual placa combina?"
                     }
                   }
                 },
@@ -4687,7 +4689,7 @@
                     "version": 1,
                     "prompt": "Escolha um carimbo para cada recado.",
                     "hints": [
-                      "Leia o recado de novo: “Lia comprou um título público”. Qual carimbo combina?"
+                      "Leia o recado de novo: “Debinha comprou um título público”. Qual carimbo combina?"
                     ],
                     "kind": "faisca_game",
                     "config": { "mechanic": "vila", "game": 20, "round": 2 },
@@ -4704,8 +4706,8 @@
                           "idea": -1
                         }
                       ],
-                      "explanation": "As duas pistas conferem. Quem empresta. Lia comprou um título público. Tesouro Nacional. Representa o governo federal nessa dívida.",
-                      "hint": "Leia o recado de novo: “Lia comprou um título público”. Qual carimbo combina?"
+                      "explanation": "As duas pistas conferem. Quem empresta. Debinha comprou um título público. Tesouro Nacional. Cuida do dinheiro do governo.",
+                      "hint": "Leia o recado de novo: “Debinha comprou um título público”. Qual carimbo combina?"
                     }
                   }
                 },
@@ -4744,7 +4746,7 @@
                           "idea": -1
                         }
                       ],
-                      "explanation": "O Tesouro Nacional recebeu o empréstimo e devolve o dinheiro. O Tesouro Direto é o caminho da compra.",
+                      "explanation": "O Tesouro Nacional recebeu o empréstimo e devolve o dinheiro. O Tesouro Direto é o programa da compra.",
                       "hint": "Separe o caminho da compra de quem recebeu o empréstimo."
                     }
                   }
@@ -4841,12 +4843,12 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "CDB é um papel que registra um empréstimo ao banco que o emitiu.",
+        "startingInstructions": "CDB é um empréstimo que você faz ao banco.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "No CDB, quem recebe o empréstimo é o banco que emite o papel. Na debênture, quem recebe é uma empresa.",
+          "CDB: empréstimo que você faz ao banco. Debênture: empréstimo que você faz a uma empresa. Quem recebeu o dinheiro é quem devolve.",
           "Mostre uma escolha e peça à criança que a mude e confira o resultado."
         ],
         "professionalGuidance": [
@@ -4901,7 +4903,7 @@
                           "idea": -1
                         }
                       ],
-                      "explanation": "Você ligou as duas placas! Banco emissor. Recebe o dinheiro de um CDB. Tesouro Nacional. Recebe o dinheiro de um título público federal.",
+                      "explanation": "Você ligou as duas placas! Banco. Recebe o dinheiro de um CDB. Tesouro Nacional. Recebe o dinheiro de um título público.",
                       "hint": "Leia de novo: “Recebe o dinheiro de um CDB”. Qual placa combina?"
                     }
                   }
@@ -4926,7 +4928,7 @@
                     "version": 1,
                     "prompt": "Escolha um carimbo para cada recado.",
                     "hints": [
-                      "Leia o recado de novo: “Emitiu o CDB de Lia”. Qual carimbo combina?"
+                      "Leia o recado de novo: “Vai devolver o CDB de Debinha”. Qual carimbo combina?"
                     ],
                     "kind": "faisca_game",
                     "config": { "mechanic": "vila", "game": 21, "round": 2 },
@@ -4943,8 +4945,8 @@
                           "idea": -1
                         }
                       ],
-                      "explanation": "As duas pistas conferem. Banco emissor. Emitiu o CDB de Lia. Tesouro Nacional. Emitiu o título público de Léo.",
-                      "hint": "Leia o recado de novo: “Emitiu o CDB de Lia”. Qual carimbo combina?"
+                      "explanation": "As duas pistas conferem. Banco. Vai devolver o CDB de Debinha. Tesouro Nacional. Vai devolver o título público de Dedé.",
+                      "hint": "Leia o recado de novo: “Vai devolver o CDB de Debinha”. Qual carimbo combina?"
                     }
                   }
                 },
@@ -4967,7 +4969,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Abra os dois cartões. Veja o que o aplicativo faz e o que o Banco Sol faz.",
-                    "hints": ["Veja o nome de quem emitiu o papel."],
+                    "hints": ["Veja o nome de quem recebeu o dinheiro."],
                     "kind": "faisca_game",
                     "config": { "mechanic": "vila", "game": 21, "round": 3 },
                     "solution": {
@@ -4983,8 +4985,8 @@
                           "idea": -1
                         }
                       ],
-                      "explanation": "O banco que emite o CDB recebe o empréstimo e assume a obrigação de pagar.",
-                      "hint": "Veja o nome de quem emitiu o papel."
+                      "explanation": "O Banco Sol recebeu o empréstimo. É ele que promete devolver o dinheiro.",
+                      "hint": "Veja o nome de quem recebeu o dinheiro."
                     }
                   }
                 },
@@ -5080,12 +5082,12 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Uma proteção pode ter condições e um limite de valor.",
+        "startingInstructions": "O FGC protege o dinheiro de quem guardou no banco. Essa proteção tem regras e limite.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "O FGC é uma proteção com regras. Elas dizem quais produtos entram, quais instituições participam e até quanto ele cobre.",
+          "FGC é o Fundo Garantidor de Créditos. Se o banco quebrar, ele devolve o dinheiro da poupança e do CDB, até um limite.",
           "Mostre uma escolha e peça à criança que a mude e confira o resultado."
         ],
         "professionalGuidance": [
@@ -5125,7 +5127,7 @@
                     "version": 1,
                     "prompt": "Leia cada frase. Leve a placa para a frase que combina.",
                     "hints": [
-                      "Leia de novo: “O produto e a instituição atendem às regras”. Qual placa combina?"
+                      "Leia de novo: “Poupança e CDB: o FGC protege, até um limite”. Qual placa combina?"
                     ],
                     "kind": "faisca_game",
                     "config": { "mechanic": "vila", "game": 22, "round": 1 },
@@ -5142,8 +5144,8 @@
                           "idea": -1
                         }
                       ],
-                      "explanation": "Você ligou as duas placas! Coberto. O produto e a instituição atendem às regras. Fora da cobertura. O produto não está na lista.",
-                      "hint": "Leia de novo: “O produto e a instituição atendem às regras”. Qual placa combina?"
+                      "explanation": "Você ligou as duas placas! Protegido. Poupança e CDB: o FGC protege, até um limite. Sem proteção. Ações e fundos: o FGC não protege.",
+                      "hint": "Leia de novo: “Poupança e CDB: o FGC protege, até um limite”. Qual placa combina?"
                     }
                   }
                 },
@@ -5167,7 +5169,7 @@
                     "version": 1,
                     "prompt": "Escolha um carimbo para cada recado.",
                     "hints": [
-                      "Leia o recado de novo: “Dentro do limite e das regras”. Qual carimbo combina?"
+                      "Leia o recado de novo: “O banco quebrou. O dinheiro estava na poupança”. Qual carimbo combina?"
                     ],
                     "kind": "faisca_game",
                     "config": { "mechanic": "vila", "game": 22, "round": 2 },
@@ -5184,8 +5186,8 @@
                           "idea": -1
                         }
                       ],
-                      "explanation": "As duas pistas conferem. Coberto. Dentro do limite e das regras. Fora da cobertura. Produto excluído pelo regulamento.",
-                      "hint": "Leia o recado de novo: “Dentro do limite e das regras”. Qual carimbo combina?"
+                      "explanation": "As duas pistas conferem. Protegido. O banco quebrou. O dinheiro estava na poupança. Sem proteção. O preço da ação caiu na bolsa.",
+                      "hint": "Leia o recado de novo: “O banco quebrou. O dinheiro estava na poupança”. Qual carimbo combina?"
                     }
                   }
                 },
@@ -5224,7 +5226,7 @@
                           "idea": -1
                         }
                       ],
-                      "explanation": "Duas ficam fora do limite do jogo. Na vida real, confira produto, instituição, limites e condições.",
+                      "explanation": "O escudo cobre cinco das sete fichas. Duas ficam de fora. O FGC protege até um limite.",
                       "hint": "Cubra cinco das sete fichas. Conte as outras."
                     }
                   }
@@ -5326,7 +5328,7 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Quem compra uma ação vira sócio. O preço sobe e desce: isso é renda variável. A empresa pode repartir lucros como dividendos.",
+          "Ação é um pedacinho de uma empresa. Quem compra vira sócio. O preço sobe e desce: isso é renda variável. A empresa pode repartir o lucro com os sócios. Essa parte do lucro se chama dividendo.",
           "Mostre uma escolha e peça à criança que a mude e confira o resultado."
         ],
         "professionalGuidance": [
@@ -5381,7 +5383,7 @@
                           "idea": -1
                         }
                       ],
-                      "explanation": "Você ligou as duas placas! Dívida. Tem uma promessa de pagamento. Ação. É uma pequena parte da empresa.",
+                      "explanation": "Você ligou as duas placas! Dívida. Tem uma promessa de pagamento. Ação. É um pedacinho da empresa.",
                       "hint": "Leia de novo: “Tem uma promessa de pagamento”. Qual placa combina?"
                     }
                   }
@@ -5423,7 +5425,7 @@
                           "idea": -1
                         }
                       ],
-                      "explanation": "As duas pistas conferem. Dívida. Vai devolver o valor combinado. Ação. Lia virou sócia da empresa.",
+                      "explanation": "As duas pistas conferem. Dívida. Vai devolver o valor combinado. Ação. Debinha virou sócia da empresa.",
                       "hint": "Leia o recado de novo: “Vai devolver o valor combinado”. Qual carimbo combina?"
                     }
                   }
@@ -5463,7 +5465,7 @@
                           "idea": -1
                         }
                       ],
-                      "explanation": "Uma ação dá participação na empresa. Pode ganhar ou perder valor.",
+                      "explanation": "A ação é um pedacinho da loja. O preço pode subir ou cair. Quando há lucro, ele pode ser repartido em dividendos.",
                       "hint": "Abra o cartão da ação e leia o que o dono tem."
                     }
                   }
@@ -5560,12 +5562,12 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Um lugar para negociar e uma medida para acompanhar.",
+        "startingInstructions": "A bolsa tem um lugar para comprar e vender ações e um placar para acompanhar.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "A B3 organiza negociações. O Ibovespa mostra como foi um conjunto de ações. Cada uma pode seguir um caminho.",
+          "A B3 é a bolsa do Brasil. O Ibovespa é um placar: mostra se um grupo de ações subiu ou caiu. Cada ação pode seguir outro caminho.",
           "Mostre uma escolha e peça à criança que a mude e confira o resultado."
         ],
         "professionalGuidance": [
@@ -5605,7 +5607,7 @@
                     "version": 1,
                     "prompt": "Leia cada frase. Leve a placa para a frase que combina.",
                     "hints": [
-                      "Leia de novo: “Instituição que organiza mercados”. Qual placa combina?"
+                      "Leia de novo: “A bolsa do Brasil, onde se compram e vendem ações”. Qual placa combina?"
                     ],
                     "kind": "faisca_game",
                     "config": { "mechanic": "vila", "game": 24, "round": 1 },
@@ -5622,8 +5624,8 @@
                           "idea": -1
                         }
                       ],
-                      "explanation": "Você ligou as duas placas! B3. Instituição que organiza mercados. Ibovespa. Índice de um conjunto de ações.",
-                      "hint": "Leia de novo: “Instituição que organiza mercados”. Qual placa combina?"
+                      "explanation": "Você ligou as duas placas! B3. A bolsa do Brasil, onde se compram e vendem ações. Ibovespa. O placar de um grupo de ações.",
+                      "hint": "Leia de novo: “A bolsa do Brasil, onde se compram e vendem ações”. Qual placa combina?"
                     }
                   }
                 },
@@ -5647,7 +5649,7 @@
                     "version": 1,
                     "prompt": "Escolha um carimbo para cada recado.",
                     "hints": [
-                      "Leia o recado de novo: “Lugar para negociar ações”. Qual carimbo combina?"
+                      "Leia o recado de novo: “Lugar para comprar e vender ações”. Qual carimbo combina?"
                     ],
                     "kind": "faisca_game",
                     "config": { "mechanic": "vila", "game": 24, "round": 2 },
@@ -5664,8 +5666,8 @@
                           "idea": -1
                         }
                       ],
-                      "explanation": "As duas pistas conferem. B3. Lugar para negociar ações. Ibovespa. Medida do desempenho da carteira.",
-                      "hint": "Leia o recado de novo: “Lugar para negociar ações”. Qual carimbo combina?"
+                      "explanation": "As duas pistas conferem. B3. Lugar para comprar e vender ações. Ibovespa. Mostra se o grupo subiu ou caiu.",
+                      "hint": "Leia o recado de novo: “Lugar para comprar e vender ações”. Qual carimbo combina?"
                     }
                   }
                 },
@@ -5688,7 +5690,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Abra as duas lojas e compare as mudanças.",
-                    "hints": ["Um índice acompanha um conjunto. Pense nas partes."],
+                    "hints": ["O placar olha um grupo de ações. Veja cada loja: as duas subiram?"],
                     "kind": "faisca_game",
                     "config": { "mechanic": "vila", "game": 24, "round": 3 },
                     "solution": {
@@ -5704,8 +5706,8 @@
                           "idea": -1
                         }
                       ],
-                      "explanation": "O índice pode subir com algumas ações em queda. A B3 é a instituição.",
-                      "hint": "Um índice acompanha um conjunto. Pense nas partes."
+                      "explanation": "O placar pode subir com algumas ações em queda. O Ibovespa mostra o grupo, não cada loja.",
+                      "hint": "O placar olha um grupo de ações. Veja cada loja: as duas subiram?"
                     }
                   }
                 },
@@ -5801,7 +5803,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "A loja mandou uma mensagem. Lia vai olhar os detalhes com calma.",
+        "startingInstructions": "A loja mandou uma mensagem. Debinha vai olhar os detalhes com calma.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -6178,7 +6180,7 @@
                           "idea": -1
                         }
                       ],
-                      "explanation": "Lia gastou quatro e ficou com cinco. Antes da compra, tinha nove.",
+                      "explanation": "Debinha gastou quatro e ficou com cinco. Antes da compra, tinha nove.",
                       "hint": "Some as moedas que ficaram e as que saíram."
                     }
                   }
@@ -6280,7 +6282,7 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "O Banco Central supervisiona bancos. A CVM cuida do mercado de ações e de outros investimentos. A Susep cuida dos seguros. A Previc cuida de alguns planos de aposentadoria.",
+          "O Banco Central confere se os bancos seguem as regras. A CVM cuida das ações e de outros investimentos. A Susep cuida dos seguros. A Previc cuida de alguns planos de aposentadoria.",
           "Mostre uma escolha e peça à criança que a mude e confira o resultado."
         ],
         "professionalGuidance": [
@@ -6319,7 +6321,9 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Leia cada frase. Leve a placa para a frase que combina.",
-                    "hints": ["Leia de novo: “Supervisiona bancos”. Qual placa combina?"],
+                    "hints": [
+                      "Leia de novo: “Confere se os bancos seguem as regras”. Qual placa combina?"
+                    ],
                     "kind": "faisca_game",
                     "config": { "mechanic": "vila", "game": 27, "round": 1 },
                     "solution": {
@@ -6335,8 +6339,8 @@
                           "idea": -1
                         }
                       ],
-                      "explanation": "Você ligou as duas placas! Banco Central. Supervisiona bancos. CVM. Cuida do mercado de ações e de outros investimentos.",
-                      "hint": "Leia de novo: “Supervisiona bancos”. Qual placa combina?"
+                      "explanation": "Você ligou as duas placas! Banco Central. Confere se os bancos seguem as regras. CVM. Cuida das ações e de outros investimentos.",
+                      "hint": "Leia de novo: “Confere se os bancos seguem as regras”. Qual placa combina?"
                     }
                   }
                 },
@@ -6360,7 +6364,7 @@
                     "version": 1,
                     "prompt": "Escolha um carimbo para cada recado.",
                     "hints": [
-                      "Leia o recado de novo: “Acompanha instituições bancárias”. Qual carimbo combina?"
+                      "Leia o recado de novo: “O assunto é um banco”. Qual carimbo combina?"
                     ],
                     "kind": "faisca_game",
                     "config": { "mechanic": "vila", "game": 27, "round": 2 },
@@ -6377,8 +6381,8 @@
                           "idea": -1
                         }
                       ],
-                      "explanation": "As duas pistas conferem. Banco Central. Acompanha instituições bancárias. CVM. Supervisiona o mercado de ações.",
-                      "hint": "Leia o recado de novo: “Acompanha instituições bancárias”. Qual carimbo combina?"
+                      "explanation": "As duas pistas conferem. Banco Central. O assunto é um banco. CVM. O assunto é uma ação da bolsa.",
+                      "hint": "Leia o recado de novo: “O assunto é um banco”. Qual carimbo combina?"
                     }
                   }
                 },
@@ -6417,7 +6421,7 @@
                           "idea": -1
                         }
                       ],
-                      "explanation": "A CVM cuida do mercado de ações e de outros investimentos. Cada supervisor tem seu campo.",
+                      "explanation": "A CVM cuida das ações e de outros investimentos. Cada grupo tem o seu assunto.",
                       "hint": "Volte aos dois cartões. Procure o que mostra uma ação."
                     }
                   }
@@ -6517,7 +6521,7 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Cada sigla aponta uma referência. A TR, a Taxa Referencial, é um número que entra na conta da poupança. Descubra a referência da regra antes de comparar dois rendimentos.",
+          "CDI é a taxa de juros dos empréstimos entre bancos. 100% do CDI é ele inteiro. 50% do CDI é a metade. TR é a Taxa Referencial. Ela entra na conta da poupança.",
           "Mostre uma escolha e peça à criança que a mude e confira o resultado."
         ],
         "professionalGuidance": [
@@ -6556,7 +6560,9 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Leia cada frase. Leve a placa para a frase que combina.",
-                    "hints": ["Leia de novo: “Referência para juros”. Qual placa combina?"],
+                    "hints": [
+                      "Leia de novo: “Taxa de juros dos empréstimos entre bancos”. Qual placa combina?"
+                    ],
                     "kind": "faisca_game",
                     "config": { "mechanic": "vila", "game": 28, "round": 1 },
                     "solution": {
@@ -6572,8 +6578,8 @@
                           "idea": -1
                         }
                       ],
-                      "explanation": "Você ligou as duas placas! CDI. Referência para juros. IPCA. Índice de inflação.",
-                      "hint": "Leia de novo: “Referência para juros”. Qual placa combina?"
+                      "explanation": "Você ligou as duas placas! CDI. Taxa de juros dos empréstimos entre bancos. IPCA. Mede os preços do que as famílias compram.",
+                      "hint": "Leia de novo: “Taxa de juros dos empréstimos entre bancos”. Qual placa combina?"
                     }
                   }
                 },
@@ -6597,7 +6603,7 @@
                     "version": 1,
                     "prompt": "Escolha um carimbo para cada recado.",
                     "hints": [
-                      "Leia o recado de novo: “Regra ligada aos juros entre bancos”. Qual carimbo combina?"
+                      "Leia o recado de novo: “Um banco emprestou a outro banco”. Qual carimbo combina?"
                     ],
                     "kind": "faisca_game",
                     "config": { "mechanic": "vila", "game": 28, "round": 2 },
@@ -6614,8 +6620,8 @@
                           "idea": -1
                         }
                       ],
-                      "explanation": "As duas pistas conferem. CDI. Regra ligada aos juros entre bancos. IPCA. Mudança de preços para as famílias.",
-                      "hint": "Leia o recado de novo: “Regra ligada aos juros entre bancos”. Qual carimbo combina?"
+                      "explanation": "As duas pistas conferem. CDI. Um banco emprestou a outro banco. IPCA. O preço da cesta de compras mudou.",
+                      "hint": "Leia o recado de novo: “Um banco emprestou a outro banco”. Qual carimbo combina?"
                     }
                   }
                 },
@@ -6637,8 +6643,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Abra as duas letras e junte as palavras.",
-                    "hints": ["Junte a palavra do primeiro cartão com a do segundo."],
+                    "prompt": "Abra os dois cartões. Compare 100% com 50% do CDI.",
+                    "hints": [
+                      "50% é a metade. Reparta as 10 moedas de Debinha em dois grupos iguais."
+                    ],
                     "kind": "faisca_game",
                     "config": { "mechanic": "vila", "game": 28, "round": 3 },
                     "solution": {
@@ -6650,12 +6658,12 @@
                           "b": 1,
                           "c": 0,
                           "links": [-1, -1],
-                          "answer": 2,
+                          "answer": 1,
                           "idea": -1
                         }
                       ],
-                      "explanation": "TR é Taxa Referencial. CDI e IPCA têm outras funções.",
-                      "hint": "Junte a palavra do primeiro cartão com a do segundo."
+                      "explanation": "50% é a metade. A metade de 10 é 5. Dedé ganhou 5 moedas.",
+                      "hint": "50% é a metade. Reparta as 10 moedas de Debinha em dois grupos iguais."
                     }
                   }
                 },
@@ -6749,12 +6757,12 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Na poupança, o dia do saque e o do crédito do rendimento podem ser diferentes.",
+        "startingInstructions": "Na poupança, dá para tirar o dinheiro em qualquer dia. O rendimento só entra no dia do aniversário.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Na poupança, o dia em que dá para sacar e a data do crédito de rendimento podem ser diferentes.",
+          "Saque é tirar o dinheiro da conta. Aniversário da poupança é o dia do mês em que o rendimento entra. Quem tira tudo antes fica sem o rendimento daquele mês.",
           "Mostre uma escolha e peça à criança que a mude e confira o resultado."
         ],
         "professionalGuidance": [
@@ -6793,7 +6801,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Leia cada frase. Leve a placa para a frase que combina.",
-                    "hints": ["Leia de novo: “Tirar dinheiro disponível”. Qual placa combina?"],
+                    "hints": ["Leia de novo: “Tirar o dinheiro da conta”. Qual placa combina?"],
                     "kind": "faisca_game",
                     "config": { "mechanic": "vila", "game": 29, "round": 1 },
                     "solution": {
@@ -6809,8 +6817,8 @@
                           "idea": -1
                         }
                       ],
-                      "explanation": "Você ligou as duas placas! Saque. Tirar dinheiro disponível. Aniversário. Data do crédito do ciclo da poupança.",
-                      "hint": "Leia de novo: “Tirar dinheiro disponível”. Qual placa combina?"
+                      "explanation": "Você ligou as duas placas! Saque. Tirar o dinheiro da conta. Aniversário. Dia do mês em que o rendimento entra.",
+                      "hint": "Leia de novo: “Tirar o dinheiro da conta”. Qual placa combina?"
                     }
                   }
                 },
@@ -6834,7 +6842,7 @@
                     "version": 1,
                     "prompt": "Escolha um carimbo para cada recado.",
                     "hints": [
-                      "Leia o recado de novo: “Lia tirou dinheiro hoje”. Qual carimbo combina?"
+                      "Leia o recado de novo: “Debinha tirou dinheiro hoje”. Qual carimbo combina?"
                     ],
                     "kind": "faisca_game",
                     "config": { "mechanic": "vila", "game": 29, "round": 2 },
@@ -6851,8 +6859,8 @@
                           "idea": -1
                         }
                       ],
-                      "explanation": "As duas pistas conferem. Saque. Lia tirou dinheiro hoje. Aniversário. O ciclo se completa amanhã.",
-                      "hint": "Leia o recado de novo: “Lia tirou dinheiro hoje”. Qual carimbo combina?"
+                      "explanation": "As duas pistas conferem. Saque. Debinha tirou dinheiro hoje. Aniversário. O rendimento entra amanhã.",
+                      "hint": "Leia o recado de novo: “Debinha tirou dinheiro hoje”. Qual carimbo combina?"
                     }
                   }
                 },
@@ -6874,8 +6882,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Abra os dois cartões. Veja o que Lia fez hoje e o que seria amanhã.",
-                    "hints": ["Observe se o ciclo já terminou."],
+                    "prompt": "Abra os dois cartões. Veja o que Debinha fez hoje e o que seria amanhã.",
+                    "hints": ["O aniversário é amanhã. Hoje ainda ficou dinheiro na conta?"],
                     "kind": "faisca_game",
                     "config": { "mechanic": "vila", "game": 29, "round": 3 },
                     "solution": {
@@ -6891,8 +6899,8 @@
                           "idea": -1
                         }
                       ],
-                      "explanation": "Poder sacar hoje não garante o rendimento do ciclo ainda incompleto.",
-                      "hint": "Observe se o ciclo já terminou."
+                      "explanation": "Ela tirou tudo antes do aniversário. O rendimento desse mês não entra.",
+                      "hint": "O aniversário é amanhã. Hoje ainda ficou dinheiro na conta?"
                     }
                   }
                 },
@@ -6991,7 +6999,7 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "O Prefixado tem taxa definida. O Tesouro Selic acompanha a Selic. O IPCA mais junta duas partes. Os cartões mostram quais.",
+          "No Prefixado, a taxa já fica decidida. O Tesouro Selic acompanha a Selic. O IPCA mais junta duas partes. Os cartões mostram quais.",
           "Mostre uma escolha e peça à criança que a mude e confira o resultado."
         ],
         "professionalGuidance": [
@@ -7030,7 +7038,9 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Leia cada frase. Leve a placa para a frase que combina.",
-                    "hints": ["Leia de novo: “Taxa definida no início”. Qual placa combina?"],
+                    "hints": [
+                      "Leia de novo: “A taxa já fica decidida na compra”. Qual placa combina?"
+                    ],
                     "kind": "faisca_game",
                     "config": { "mechanic": "vila", "game": 30, "round": 1 },
                     "solution": {
@@ -7046,8 +7056,8 @@
                           "idea": -1
                         }
                       ],
-                      "explanation": "Você ligou as duas placas! Prefixado. Taxa definida no início. Tesouro Selic. Acompanha a taxa Selic.",
-                      "hint": "Leia de novo: “Taxa definida no início”. Qual placa combina?"
+                      "explanation": "Você ligou as duas placas! Prefixado. A taxa já fica decidida na compra. Tesouro Selic. Acompanha a taxa Selic.",
+                      "hint": "Leia de novo: “A taxa já fica decidida na compra”. Qual placa combina?"
                     }
                   }
                 },
@@ -7071,7 +7081,7 @@
                     "version": 1,
                     "prompt": "Escolha um carimbo para cada recado.",
                     "hints": [
-                      "Leia o recado de novo: “Tem taxa combinada até o fim”. Qual carimbo combina?"
+                      "Leia o recado de novo: “A taxa é a mesma até o fim”. Qual carimbo combina?"
                     ],
                     "kind": "faisca_game",
                     "config": { "mechanic": "vila", "game": 30, "round": 2 },
@@ -7088,8 +7098,8 @@
                           "idea": -1
                         }
                       ],
-                      "explanation": "As duas pistas conferem. Prefixado. Tem taxa combinada até o fim. Tesouro Selic. Varia com a referência de juros.",
-                      "hint": "Leia o recado de novo: “Tem taxa combinada até o fim”. Qual carimbo combina?"
+                      "explanation": "As duas pistas conferem. Prefixado. A taxa é a mesma até o fim. Tesouro Selic. Se a Selic muda, o ganho muda.",
+                      "hint": "Leia o recado de novo: “A taxa é a mesma até o fim”. Qual carimbo combina?"
                     }
                   }
                 },
@@ -7128,7 +7138,7 @@
                           "idea": -1
                         }
                       ],
-                      "explanation": "IPCA+ combina a variação do IPCA com uma taxa definida. Vender antes do vencimento pode mudar o resultado.",
+                      "explanation": "O IPCA+ junta a inflação e uma taxa definida. Quem vende antes do fim pode receber outro valor.",
                       "hint": "O IPCA acompanha preços. O sinal de mais indica outra parte."
                     }
                   }
@@ -7460,12 +7470,12 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Tesouro Reserva e Tesouro Selic têm condições próprias. Confira os avisos.",
+        "startingInstructions": "Tesouro Reserva e Tesouro Selic têm regras diferentes. Confira os avisos.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Tesouro Reserva e Tesouro Selic têm condições próprias. Confira horários e pausas de manutenção antes de contar com o dinheiro.",
+          "Tesouro Reserva e Tesouro Selic têm regras diferentes. Confira os horários e as pausas antes de contar com o dinheiro.",
           "Mostre uma escolha e peça à criança que a mude e confira o resultado."
         ],
         "professionalGuidance": [
@@ -7504,9 +7514,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Leia cada frase. Leve a placa para a frase que combina.",
-                    "hints": [
-                      "Leia de novo: “A janela de acesso está aberta”. Qual placa combina?"
-                    ],
+                    "hints": ["Leia de novo: “O serviço está aberto agora”. Qual placa combina?"],
                     "kind": "faisca_game",
                     "config": { "mechanic": "vila", "game": 32, "round": 1 },
                     "solution": {
@@ -7522,8 +7530,8 @@
                           "idea": -1
                         }
                       ],
-                      "explanation": "Você ligou as duas placas! Disponível. A janela de acesso está aberta. Manutenção. O serviço tem uma pausa.",
-                      "hint": "Leia de novo: “A janela de acesso está aberta”. Qual placa combina?"
+                      "explanation": "Você ligou as duas placas! Disponível. O serviço está aberto agora. Manutenção. O serviço está em pausa.",
+                      "hint": "Leia de novo: “O serviço está aberto agora”. Qual placa combina?"
                     }
                   }
                 },
@@ -7604,7 +7612,7 @@
                           "idea": -1
                         }
                       ],
-                      "explanation": "Há janelas de manutenção. Confira as regras do título usado e o horário.",
+                      "explanation": "Pode haver uma pausa para manutenção. Confira as regras do título e o horário.",
                       "hint": "Leia os avisos daquele produto."
                     }
                   }
@@ -7699,12 +7707,12 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "LCI e LCA são títulos ligados a setores diferentes.",
+        "startingInstructions": "LCI e LCA são empréstimos que você faz ao banco. O banco usa o dinheiro de jeitos diferentes.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "LCI e LCA são títulos de instituições financeiras. Um se liga ao crédito imobiliário e outro ao agronegócio.",
+          "LCI: o banco usa o dinheiro em empréstimos para casas. LCA: o banco usa o dinheiro em empréstimos para o campo.",
           "Mostre uma escolha e peça à criança que a mude e confira o resultado."
         ],
         "professionalGuidance": [
@@ -7743,7 +7751,9 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Leia cada frase. Leve a placa para a frase que combina.",
-                    "hints": ["Leia de novo: “Crédito imobiliário”. Qual placa combina?"],
+                    "hints": [
+                      "Leia de novo: “O banco usa o dinheiro em empréstimos para casas”. Qual placa combina?"
+                    ],
                     "kind": "faisca_game",
                     "config": { "mechanic": "vila", "game": 33, "round": 1 },
                     "solution": {
@@ -7759,8 +7769,8 @@
                           "idea": -1
                         }
                       ],
-                      "explanation": "Você ligou as duas placas! LCI. Crédito imobiliário. LCA. Crédito do agronegócio.",
-                      "hint": "Leia de novo: “Crédito imobiliário”. Qual placa combina?"
+                      "explanation": "Você ligou as duas placas! LCI. O banco usa o dinheiro em empréstimos para casas. LCA. O banco usa o dinheiro em empréstimos para o campo.",
+                      "hint": "Leia de novo: “O banco usa o dinheiro em empréstimos para casas”. Qual placa combina?"
                     }
                   }
                 },
@@ -7784,7 +7794,7 @@
                     "version": 1,
                     "prompt": "Escolha um carimbo para cada recado.",
                     "hints": [
-                      "Leia o recado de novo: “Financiamento ligado a imóveis”. Qual carimbo combina?"
+                      "Leia o recado de novo: “Ajudou uma família a comprar a casa”. Qual carimbo combina?"
                     ],
                     "kind": "faisca_game",
                     "config": { "mechanic": "vila", "game": 33, "round": 2 },
@@ -7801,8 +7811,8 @@
                           "idea": -1
                         }
                       ],
-                      "explanation": "As duas pistas conferem. LCI. Financiamento ligado a imóveis. LCA. Financiamento ligado ao campo.",
-                      "hint": "Leia o recado de novo: “Financiamento ligado a imóveis”. Qual carimbo combina?"
+                      "explanation": "As duas pistas conferem. LCI. Ajudou uma família a comprar a casa. LCA. Ajudou uma fazenda a plantar.",
+                      "hint": "Leia o recado de novo: “Ajudou uma família a comprar a casa”. Qual carimbo combina?"
                     }
                   }
                 },
@@ -7824,8 +7834,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Abra os dois cartões. Um fala da letra de crédito. O outro fala da casa.",
-                    "hints": ["Uma letra de crédito é um título financeiro."],
+                    "prompt": "Abra os dois cartões. Um fala da LCI. O outro fala da casa.",
+                    "hints": [
+                      "Na LCI, Debinha empresta dinheiro. Quem empresta recebe uma casa ou o dinheiro de volta?"
+                    ],
                     "kind": "faisca_game",
                     "config": { "mechanic": "vila", "game": 33, "round": 3 },
                     "solution": {
@@ -7841,8 +7853,8 @@
                           "idea": -1
                         }
                       ],
-                      "explanation": "A LCI é ligada ao crédito imobiliário. Ela não dá a propriedade de uma casa.",
-                      "hint": "Uma letra de crédito é um título financeiro."
+                      "explanation": "A LCI é um empréstimo ao banco. A casa é de quem comprou a casa.",
+                      "hint": "Na LCI, Debinha empresta dinheiro. Quem empresta recebe uma casa ou o dinheiro de volta?"
                     }
                   }
                 },
@@ -7936,12 +7948,12 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Duas letras trocadas mudam a instituição do nosso exemplo.",
+        "startingInstructions": "Uma letra trocada muda quem recebe o dinheiro.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "O RDC é um depósito cooperativo. No exemplo, o RDB é bancário. O FGCoop protege, até um limite, os depósitos que a regra dele diz, nas cooperativas que fazem parte dele.",
+          "RDC: depósito numa cooperativa de crédito, um grupo de pessoas que se juntam para guardar e emprestar dinheiro. RDB: depósito num banco. O FGCoop protege depósitos das cooperativas, até um limite.",
           "Mostre uma escolha e peça à criança que a mude e confira o resultado."
         ],
         "professionalGuidance": [
@@ -7981,7 +7993,7 @@
                     "version": 1,
                     "prompt": "Leia cada frase. Leve a placa para a frase que combina.",
                     "hints": [
-                      "Leia de novo: “Depósito em cooperativa de crédito”. Qual placa combina?"
+                      "Leia de novo: “Depósito numa cooperativa de crédito”. Qual placa combina?"
                     ],
                     "kind": "faisca_game",
                     "config": { "mechanic": "vila", "game": 34, "round": 1 },
@@ -7998,8 +8010,8 @@
                           "idea": -1
                         }
                       ],
-                      "explanation": "Você ligou as duas placas! RDC. Depósito em cooperativa de crédito. RDB. Depósito bancário neste exemplo.",
-                      "hint": "Leia de novo: “Depósito em cooperativa de crédito”. Qual placa combina?"
+                      "explanation": "Você ligou as duas placas! RDC. Depósito numa cooperativa de crédito. RDB. Depósito num banco.",
+                      "hint": "Leia de novo: “Depósito numa cooperativa de crédito”. Qual placa combina?"
                     }
                   }
                 },
@@ -8023,7 +8035,7 @@
                     "version": 1,
                     "prompt": "Escolha um carimbo para cada recado.",
                     "hints": [
-                      "Leia o recado de novo: “Recibo de depósito cooperativo”. Qual carimbo combina?"
+                      "Leia o recado de novo: “A cooperativa recebeu o dinheiro”. Qual carimbo combina?"
                     ],
                     "kind": "faisca_game",
                     "config": { "mechanic": "vila", "game": 34, "round": 2 },
@@ -8040,8 +8052,8 @@
                           "idea": -1
                         }
                       ],
-                      "explanation": "As duas pistas conferem. RDC. Recibo de depósito cooperativo. RDB. Recibo de depósito do banco.",
-                      "hint": "Leia o recado de novo: “Recibo de depósito cooperativo”. Qual carimbo combina?"
+                      "explanation": "As duas pistas conferem. RDC. A cooperativa recebeu o dinheiro. RDB. O banco recebeu o dinheiro.",
+                      "hint": "Leia o recado de novo: “A cooperativa recebeu o dinheiro”. Qual carimbo combina?"
                     }
                   }
                 },
@@ -8063,7 +8075,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O FGCoop protege, até um limite, os depósitos que estão na regra dele. Abra os recibos.",
+                    "prompt": "O FGCoop protege depósitos das cooperativas, até um limite. Abra os recibos.",
                     "hints": ["Procure o cartão das pessoas reunidas na cooperativa."],
                     "kind": "faisca_game",
                     "config": { "mechanic": "vila", "game": 34, "round": 3 },
@@ -8080,7 +8092,7 @@
                           "idea": -1
                         }
                       ],
-                      "explanation": "Aqui o RDC é cooperativo. A proteção pelo FGCoop depende das regras.",
+                      "explanation": "O RDC é da cooperativa. O FGCoop protege esse depósito, até um limite.",
                       "hint": "Procure o cartão das pessoas reunidas na cooperativa."
                     }
                   }
@@ -8175,12 +8187,12 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "No mesmo aplicativo podem aparecer produtos com proteções diferentes.",
+        "startingInstructions": "O mesmo aplicativo pode vender um CDB e uma ação. A proteção é igual?",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "O FGC cobre certos depósitos, dentro das regras. Uma ação continua sem essa garantia mesmo na vitrine de um banco.",
+          "FGC é o Fundo Garantidor de Créditos. Se o banco quebrar, ele devolve alguns depósitos, até um limite. A ação fica sem essa proteção, mesmo na vitrine de um banco.",
           "Mostre uma escolha e peça à criança que a mude e confira o resultado."
         ],
         "professionalGuidance": [
@@ -8219,9 +8231,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Leia cada frase. Leve a placa para a frase que combina.",
-                    "hints": [
-                      "Leia de novo: “Pode ter cobertura do FGC nas condições previstas”. Qual placa combina?"
-                    ],
+                    "hints": ["Leia de novo: “O FGC protege, até um limite”. Qual placa combina?"],
                     "kind": "faisca_game",
                     "config": { "mechanic": "vila", "game": 35, "round": 1 },
                     "solution": {
@@ -8237,8 +8247,8 @@
                           "idea": -1
                         }
                       ],
-                      "explanation": "Você ligou as duas placas! CDB. Pode ter cobertura do FGC nas condições previstas. Ação. Não tem a garantia ordinária do FGC.",
-                      "hint": "Leia de novo: “Pode ter cobertura do FGC nas condições previstas”. Qual placa combina?"
+                      "explanation": "Você ligou as duas placas! CDB. O FGC protege, até um limite. Ação. O FGC não protege.",
+                      "hint": "Leia de novo: “O FGC protege, até um limite”. Qual placa combina?"
                     }
                   }
                 },
@@ -8262,7 +8272,7 @@
                     "version": 1,
                     "prompt": "Escolha um carimbo para cada recado.",
                     "hints": [
-                      "Leia o recado de novo: “Depósito a prazo de banco associado”. Qual carimbo combina?"
+                      "Leia o recado de novo: “Empréstimo que você faz ao banco”. Qual carimbo combina?"
                     ],
                     "kind": "faisca_game",
                     "config": { "mechanic": "vila", "game": 35, "round": 2 },
@@ -8279,8 +8289,8 @@
                           "idea": -1
                         }
                       ],
-                      "explanation": "As duas pistas conferem. CDB. Depósito a prazo de banco associado. Ação. Participação numa empresa.",
-                      "hint": "Leia o recado de novo: “Depósito a prazo de banco associado”. Qual carimbo combina?"
+                      "explanation": "As duas pistas conferem. CDB. Empréstimo que você faz ao banco. Ação. Pedacinho de uma empresa.",
+                      "hint": "Leia o recado de novo: “Empréstimo que você faz ao banco”. Qual carimbo combina?"
                     }
                   }
                 },
@@ -8303,7 +8313,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Abra os dois cartões. Veja o que vale para o CDB e o que vale para a ação.",
-                    "hints": ["Confira o produto e a instituição, além da vitrine."],
+                    "hints": ["Leia os dois cartões. O FGC protege os dois?"],
                     "kind": "faisca_game",
                     "config": { "mechanic": "vila", "game": 35, "round": 3 },
                     "solution": {
@@ -8319,8 +8329,8 @@
                           "idea": -1
                         }
                       ],
-                      "explanation": "O FGC tem regras e limites. Estar no mesmo aplicativo não dá a mesma cobertura.",
-                      "hint": "Confira o produto e a instituição, além da vitrine."
+                      "explanation": "O FGC protege o CDB, até um limite. A ação fica de fora. Estar no mesmo aplicativo não muda isso.",
+                      "hint": "Leia os dois cartões. O FGC protege os dois?"
                     }
                   }
                 },
@@ -8414,12 +8424,12 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Um fundo junta recursos. Abra a carteira para ver os investimentos.",
+        "startingInstructions": "Um fundo junta o dinheiro de muita gente. Abra a carteira para ver onde ele põe o dinheiro.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "O FII se liga ao setor imobiliário. O Fiagro se liga às cadeias do agronegócio. Cada fundo escolhe onde aplicar o dinheiro.",
+          "FII: fundo ligado a prédios e lojas. Fiagro: fundo ligado ao campo. Um fundo junta o dinheiro de muita gente.",
           "Mostre uma escolha e peça à criança que a mude e confira o resultado."
         ],
         "professionalGuidance": [
@@ -8458,7 +8468,9 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Leia cada frase. Leve a placa para a frase que combina.",
-                    "hints": ["Leia de novo: “Ativos ligados a imóveis”. Qual placa combina?"],
+                    "hints": [
+                      "Leia de novo: “Fundo ligado a prédios e lojas”. Qual placa combina?"
+                    ],
                     "kind": "faisca_game",
                     "config": { "mechanic": "vila", "game": 36, "round": 1 },
                     "solution": {
@@ -8474,8 +8486,8 @@
                           "idea": -1
                         }
                       ],
-                      "explanation": "Você ligou as duas placas! FII. Ativos ligados a imóveis. Fiagro. Ativos das cadeias do agronegócio.",
-                      "hint": "Leia de novo: “Ativos ligados a imóveis”. Qual placa combina?"
+                      "explanation": "Você ligou as duas placas! FII. Fundo ligado a prédios e lojas. Fiagro. Fundo ligado ao campo.",
+                      "hint": "Leia de novo: “Fundo ligado a prédios e lojas”. Qual placa combina?"
                     }
                   }
                 },
@@ -8499,7 +8511,7 @@
                     "version": 1,
                     "prompt": "Escolha um carimbo para cada recado.",
                     "hints": [
-                      "Leia o recado de novo: “Carteira com prédios para aluguel”. Qual carimbo combina?"
+                      "Leia o recado de novo: “O dinheiro vai para prédios de aluguel”. Qual carimbo combina?"
                     ],
                     "kind": "faisca_game",
                     "config": { "mechanic": "vila", "game": 36, "round": 2 },
@@ -8516,8 +8528,8 @@
                           "idea": -1
                         }
                       ],
-                      "explanation": "As duas pistas conferem. FII. Carteira com prédios para aluguel. Fiagro. Carteira ligada à produção rural.",
-                      "hint": "Leia o recado de novo: “Carteira com prédios para aluguel”. Qual carimbo combina?"
+                      "explanation": "As duas pistas conferem. FII. O dinheiro vai para prédios de aluguel. Fiagro. O dinheiro vai para fazendas.",
+                      "hint": "Leia o recado de novo: “O dinheiro vai para prédios de aluguel”. Qual carimbo combina?"
                     }
                   }
                 },
@@ -8556,7 +8568,7 @@
                           "idea": -1
                         }
                       ],
-                      "explanation": "A carteira e as regras mostram os ativos e a proposta de cada fundo.",
+                      "explanation": "A carteira mostra onde o fundo põe o dinheiro. O nome sozinho não conta tudo.",
                       "hint": "Confira o que há dentro de cada fundo."
                     }
                   }
@@ -8651,12 +8663,12 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Os papéis podem acompanhar uma medida ou representar outro ativo.",
+        "startingInstructions": "Um papel pode seguir um placar ou representar algo de outro país.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "O ETF busca seguir um índice. Um BDR é um certificado negociado no Brasil que representa um ativo do exterior.",
+          "ETF: fundo que segue um índice, como o Ibovespa. BDR: papel vendido aqui que representa algo de outro país.",
           "Mostre uma escolha e peça à criança que a mude e confira o resultado."
         ],
         "professionalGuidance": [
@@ -8696,7 +8708,7 @@
                     "version": 1,
                     "prompt": "Leia cada frase. Leve a placa para a frase que combina.",
                     "hints": [
-                      "Leia de novo: “Fundo que busca seguir um índice”. Qual placa combina?"
+                      "Leia de novo: “Fundo que segue um índice, como o Ibovespa”. Qual placa combina?"
                     ],
                     "kind": "faisca_game",
                     "config": { "mechanic": "vila", "game": 37, "round": 1 },
@@ -8713,8 +8725,8 @@
                           "idea": -1
                         }
                       ],
-                      "explanation": "Você ligou as duas placas! ETF. Fundo que busca seguir um índice. BDR. Certificado que representa ativo do exterior.",
-                      "hint": "Leia de novo: “Fundo que busca seguir um índice”. Qual placa combina?"
+                      "explanation": "Você ligou as duas placas! ETF. Fundo que segue um índice, como o Ibovespa. BDR. Papel vendido aqui que representa algo de outro país.",
+                      "hint": "Leia de novo: “Fundo que segue um índice, como o Ibovespa”. Qual placa combina?"
                     }
                   }
                 },
@@ -8738,7 +8750,7 @@
                     "version": 1,
                     "prompt": "Escolha um carimbo para cada recado.",
                     "hints": [
-                      "Leia o recado de novo: “Acompanha uma cesta de ativos”. Qual carimbo combina?"
+                      "Leia o recado de novo: “Segue o placar de um grupo de ações”. Qual carimbo combina?"
                     ],
                     "kind": "faisca_game",
                     "config": { "mechanic": "vila", "game": 37, "round": 2 },
@@ -8755,8 +8767,8 @@
                           "idea": -1
                         }
                       ],
-                      "explanation": "As duas pistas conferem. ETF. Acompanha uma cesta de ativos. BDR. Negociado no Brasil e ligado ao exterior.",
-                      "hint": "Leia o recado de novo: “Acompanha uma cesta de ativos”. Qual carimbo combina?"
+                      "explanation": "As duas pistas conferem. ETF. Segue o placar de um grupo de ações. BDR. Representa uma empresa de fora do Brasil.",
+                      "hint": "Leia o recado de novo: “Segue o placar de um grupo de ações”. Qual carimbo combina?"
                     }
                   }
                 },
@@ -8779,7 +8791,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Abra os dois cartões. Veja o que cada fundo segue.",
-                    "hints": ["Procure qual índice cada fundo tenta acompanhar."],
+                    "hints": ["Leia o que cada fundo segue. É a mesma coisa?"],
                     "kind": "faisca_game",
                     "config": { "mechanic": "vila", "game": 37, "round": 3 },
                     "solution": {
@@ -8795,8 +8807,8 @@
                           "idea": -1
                         }
                       ],
-                      "explanation": "ETFs podem seguir índices diferentes. O BDR representa um ativo do exterior.",
-                      "hint": "Procure qual índice cada fundo tenta acompanhar."
+                      "explanation": "Cada ETF segue um índice. Aqui um segue ações e o outro segue títulos.",
+                      "hint": "Leia o que cada fundo segue. É a mesma coisa?"
                     }
                   }
                 },
@@ -8890,7 +8902,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Lia vendeu a ação e também recebeu uma parte dos ganhos da empresa.",
+        "startingInstructions": "Debinha vendeu a ação e também recebeu uma parte dos ganhos da empresa.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -9843,7 +9855,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Lia precisa das fichas no dia marcado. Algumas caixas ficam fechadas até depois.",
+        "startingInstructions": "Debinha precisa das fichas no dia marcado. Algumas caixas ficam fechadas até depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,

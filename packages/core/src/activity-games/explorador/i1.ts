@@ -29,7 +29,7 @@ import {
  * Cada mecânica entra nas quatro listas do fim (o nome, a configuração, a jogada e a solução) e
  * na lógica. As listas ficam `as const` para os tipos das uniões em `../schemas` saírem certos.
  * As contas que a tela também precisa (a mesa da fábrica, a vista de frente, a fila contada pelos
- * dois lados, a barra do Téo) ficam exportadas aqui: são públicas e não dependem da solução.
+ * dois lados, a barra do Dedé) ficam exportadas aqui: são públicas e não dependem da solução.
  *
  * Passos a mais: a placa “conferir” (`xplaca` na config, o veredito na jogada: “Está certo”
  * decide e devolve o porquê; “Não está” libera o material), os dois jeitos (`xachados` na jogada)
@@ -739,7 +739,7 @@ const vistas = defineExplorador(
 /**
  * Fila (objeto): crianças em fila; o Dedé é contado da esquerda e a Debinha da direita; as duas
  * etiquetas vão para os lugares (a 1ª etapa, conferida no brinquedo) e depois a criança conta
- * quem está entre eles. Barras (desenho): a barra da Lia e a do Téo (“tem N a mais”), montada com
+ * quem está entre eles. Barras (desenho): a barra da Debinha e a do Dedé (“tem N a mais”), montada com
  * peças de 10 e de 1 (1ª etapa, com Conferir); depois juntar e escolher. Brinquedo do cartão:
  * caixas iguais (mudam juntas) e as balas soltas, até a marca do total.
  */
@@ -751,7 +751,7 @@ const doispassosConfig = z
     line: xint(5, 20).optional(),
     dede: xint(1, 20).optional(),
     debinha: xint(1, 20).optional(),
-    /** Barras: quanto a Lia tem e quanto o Téo tem a mais. */
+    /** Barras: quanto a Debinha tem e quanto o Dedé tem a mais. */
     lia: xint(1, 59).optional(),
     more: xint(1, 30).optional(),
     /** Brinquedo: as caixas iguais, as balas soltas e o total. */
@@ -768,7 +768,7 @@ const doispassosPlay = z
     mechanic: z.literal('doispassos'),
     /** Fila: onde está cada etiqueta (índice da criança, da esquerda). */
     tags: z.strictObject({ dede: lugar, debinha: lugar }).readonly().optional(),
-    /** Barras: as peças da barra do Téo (10 e 1), na ordem em que entraram. */
+    /** Barras: as peças da barra do Dedé (10 e 1), na ordem em que entraram. */
     teo: z
       .array(z.union([z.literal(10), z.literal(1)]))
       .max(30)
@@ -804,20 +804,20 @@ export function doispassosAchou(config: DoispassosConfig, play: DoispassosPlay):
   return play.tags?.dede === alvo.dede && play.tags?.debinha === alvo.debinha
 }
 
-/** A barra do Téo (a soma das peças). */
+/** A barra do Dedé (a soma das peças). */
 export const doispassosTeo = (play: DoispassosPlay) =>
   (play.teo ?? []).reduce<number>((sum, value) => sum + value, 0)
 
-/** O porquê da barra do Téo, conferida com os dados públicos (a 1ª etapa das barras). */
+/** O porquê da barra do Dedé, conferida com os dados públicos (a 1ª etapa das barras). */
 export function doispassosTeoErro(config: DoispassosConfig, teo: number): string | null {
   const lia = config.lia ?? 0
   const more = config.more ?? 0
   if (teo === lia + more) return null
-  if (!teo) return 'Monte a barra do Téo com as peças de 10 e de 1.'
-  if (teo < lia) return 'O Téo tem MAIS: a barra dele passa da Lia.'
-  if (teo === lia) return `Assim o Téo fica igual à Lia. Ele tem ${more} a mais.`
-  if (teo < lia + more) return `Ainda falta: o Téo tem ${more} a mais que a Lia.`
-  return `Passou: são só ${more} a mais que a Lia.`
+  if (!teo) return 'Monte a barra do Dedé com as peças de 10 e de 1.'
+  if (teo < lia) return 'O Dedé tem MAIS: a barra dele passa da Debinha.'
+  if (teo === lia) return `Assim o Dedé fica igual à Debinha. Ele tem ${more} a mais.`
+  if (teo < lia + more) return `Ainda falta: o Dedé tem ${more} a mais que a Debinha.`
+  return `Passou: são só ${more} a mais que a Debinha.`
 }
 
 const doispassos = defineExplorador(
@@ -849,7 +849,7 @@ const doispassos = defineExplorador(
       if (config.stage === 'desenho')
         return config.lia && config.more
           ? null
-          : [['lia'], 'As barras precisam da Lia e de quanto o Téo tem a mais.']
+          : [['lia'], 'As barras precisam da Debinha e de quanto o Dedé tem a mais.']
       if (!config.line || !config.dede || !config.debinha)
         return [['line'], 'A fila precisa das crianças e dos dois lugares.']
       const { dede, debinha } = doispassosLugares(config)
@@ -885,9 +885,9 @@ const doispassos = defineExplorador(
         if (dede !== null && dede === debinha) return 'As duas etiquetas no mesmo lugar.'
       }
       if (config.stage === 'desenho') {
-        if (doispassosTeo(play) > 59) return 'A barra do Téo não cabe.'
+        if (doispassosTeo(play) > 59) return 'A barra do Dedé não cabe.'
         if (play.juntou && doispassosTeoErro(config, doispassosTeo(play)))
-          return 'Só junta com a barra do Téo pronta.'
+          return 'Só junta com a barra do Dedé pronta.'
       }
       return null
     },
@@ -902,9 +902,9 @@ const doispassos = defineExplorador(
       if (config.stage === 'desenho' && answer === null) {
         const teo = doispassosTeo(play)
         const erro = doispassosTeoErro(config, teo)
-        if (erro) return xnotYet(erro, `Téo com ${teo}.`, ['teo'])
+        if (erro) return xnotYet(erro, `Dedé com ${teo}.`, ['teo'])
         if (!play.juntou)
-          return xnotYet(`O Téo tem ${teo}. Agora toque em Juntar as barras.`, `Téo com ${teo}.`)
+          return xnotYet(`O Dedé tem ${teo}. Agora toque em Juntar as barras.`, `Dedé com ${teo}.`)
         return xnotYet('Escolha nas cartas quantas eles têm juntos.', 'Sem carta.')
       }
       if (config.stage === 'objeto' && answer === null)

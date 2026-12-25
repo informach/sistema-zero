@@ -284,7 +284,7 @@ export const PAGINAS_FINANCEIRAS: Readonly<Record<number, FaiscaPagina>> = {
     ],
   },
   '12': {
-    fala: 'A Debinha pode emprestar as moedinhas. Ela precisa delas de volta para a feira.',
+    fala: 'Quem empresta fica sem as moedinhas por um tempo. No dia combinado, elas voltam.',
     rodadas: ['Comparar devoluções', 'Antes da feira', 'Cartão de desafio'],
     ajudar: [
       'Confira o dia de devolver. O valor é o mesmo.',
@@ -296,7 +296,7 @@ export const PAGINAS_FINANCEIRAS: Readonly<Record<number, FaiscaPagina>> = {
     ],
   },
   '13': {
-    fala: 'Num título público, a pessoa empresta ao governo.',
+    fala: 'O governo cuida da rua, da escola e do hospital. Para fazer uma ponte, ele pede moedinhas emprestadas.',
     rodadas: ['Entender o título público', 'O caminho de volta', 'Cartão de desafio'],
     ajudar: [
       'Veja quem pediu a moedinha emprestada. Quem pede emprestado devolve.',
@@ -308,7 +308,7 @@ export const PAGINAS_FINANCEIRAS: Readonly<Record<number, FaiscaPagina>> = {
     ],
   },
   '14': {
-    fala: 'Uma ação representa uma pequena parte de uma empresa.',
+    fala: 'A padaria foi dividida em pedacinhos iguais. A Debinha comprou um. Esse pedacinho se chama ação.',
     rodadas: ['Observar a variação', 'Mesmo preço', 'Cartão de desafio'],
     ajudar: [
       'Compare cada resultado com as cinco moedinhas do começo.',
@@ -332,7 +332,7 @@ export const PAGINAS_FINANCEIRAS: Readonly<Record<number, FaiscaPagina>> = {
     ],
   },
   '16': {
-    fala: 'Vamos comparar um empréstimo e uma pequena parte da loja.',
+    fala: 'Quem empresta recebe de volta. Quem compra um pedacinho da loja vira dono junto.',
     rodadas: ['Distinguir empréstimo e ação', 'Participar da loja', 'Cartão de desafio'],
     ajudar: [
       'Emprestar tem combinado de devolução. Uma ação pode mudar de valor.',

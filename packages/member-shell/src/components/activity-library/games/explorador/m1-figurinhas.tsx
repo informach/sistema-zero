@@ -100,6 +100,10 @@ function Loja({
 
   function guardar(id: number, alvo: number) {
     if (disabled || guardadas.includes(id)) return
+    if (config.palpite && play.palpite == null) {
+      onSay('Primeiro o seu palpite. Toque num dos números.')
+      return
+    }
     if (alvo < 0) {
       onSay('Todos os envelopes estão cheios!')
       return
@@ -237,6 +241,27 @@ function Loja({
       </button>
     )
   }
+  /** Antes de contar vem o palpite (“perto de quantas?”); com ele dado, entram as cartas. */
+  const semPalpite = Boolean(config.palpite) && play.palpite == null
+  const palpites = (largura: number, altura: number, fonte: number) => (
+    <div className="flex flex-col gap-2">
+      <span style={{ ...NUNITO, fontSize: 24, color: COR.noite }}>Seu palpite: perto de…</span>
+      <CartasDeAlgarismo
+        options={config.palpite ?? []}
+        value={null}
+        disabled={disabled}
+        marks={marks}
+        label="Seu palpite: perto de quantas?"
+        onPick={(palpite) => {
+          onPlay({ ...play, palpite })
+          onSay(`Seu palpite: perto de ${palpite}. Agora guarde de 10 em 10 e confira.`)
+        }}
+        largura={largura}
+        altura={altura}
+        fonte={fonte}
+      />
+    </div>
+  )
   const cartas = (largura: number, altura: number, fonte: number) => (
     <CartasDeAlgarismo
       options={config.options ?? []}
@@ -282,7 +307,11 @@ function Loja({
           {packed.map((count, k) =>
             envelope(count, k, em(8 + k * (envW + 10), envY, envW, 74), 28),
           )}
-          {temCartas ? <div style={em(8, cartasY)}>{cartas(cartaW, 74, 40)}</div> : null}
+          {temCartas ? (
+            <div style={em(8, cartasY)}>
+              {semPalpite ? palpites(cartaW, 52, 32) : cartas(cartaW, 74, 40)}
+            </div>
+          ) : null}
         </Quadro>
       </div>
     )
@@ -316,7 +345,9 @@ function Loja({
             {packed.map((count, k) => envelope(count, k, { height: envH - 6 }, 40))}
           </div>
           {temCartas ? (
-            <div style={em(6, envRows * (envH + 18) + 8)}>{cartas(98, 100, 46)}</div>
+            <div style={em(6, envRows * (envH + 18) + 8)}>
+              {semPalpite ? palpites(120, 84, 42) : cartas(98, 100, 46)}
+            </div>
           ) : null}
         </Quadro>
       </Cena>
@@ -386,7 +417,7 @@ function Comparar({
     onPlay({ ...play, ...next })
     const agora = have + next.tens * 10 + next.ones
     if (agora > goal)
-      onSay(`Passou! Agora a Debinha tem ${agora}. Toque numa peça dela para devolver.`)
+      onSay(`Passou! Agora Debinha tem ${agora}. Toque numa peça dela para devolver.`)
   }
   const dar = (barra: boolean) => mudar(barra ? { tens: tens + 1, ones } : { tens, ones: ones + 1 })
   const devolver = (barra: boolean) =>

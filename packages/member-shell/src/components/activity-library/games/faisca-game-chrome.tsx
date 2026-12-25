@@ -138,7 +138,11 @@ export function FaiscaGameBar({
           </span>
           {plano && (
             <span className="hidden text-sm font-extrabold sm:block">
-              Faísca · Nível {stop.avancado ? 'avançado' : 'intermediário'}
+              Faísca
+              {/* Fora da trilha (o desafio final) não há nível. */}
+              {stop.number === null
+                ? ''
+                : ` · Nível ${stop.avancado ? 'avançado' : 'intermediário'}`}
             </span>
           )}
         </span>
@@ -221,6 +225,8 @@ export function FaiscaGameBar({
         className={cn(
           FAISCA_OUVIR_BARRA,
           !inGame && '!bg-white hover:!bg-white shadow-[0_6px_0_var(--fg-ilha-linha,#cfe0ff)]',
+          // Seis rodadas (o desafio final) no tablet: o Ouvir fica só com o ícone, como no celular.
+          (rounds?.length ?? 0) > 3 && 'max-lg:w-14 max-lg:px-0 max-lg:[&>span]:sr-only',
         )}
       />
     </div>

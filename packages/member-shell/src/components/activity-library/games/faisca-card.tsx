@@ -12,7 +12,9 @@ import {
   isExploradorGame,
 } from '@sistemazero/core/activity-games'
 import { cn } from '../../../lib/cn'
+import { ZappyStill } from '../../lesson-ui/mascot'
 import { ZappyOuvirButton } from '../../zappy-ouvir-button'
+import { BICHO } from './av-c-comum'
 import { BEAD_HEX } from './counting-games'
 import { FiguraDoAno } from './explorador/ano-figuras'
 import { Dots, FAISCA_DAY_STYLE, FAISCA_PERSON_STYLE } from './faisca-game-kit'
@@ -20,7 +22,7 @@ import { FiguraPlano, PecasPlano } from './plano-pecas'
 
 /**
  * Cartão de desafio (rodada 3 do Intermediário): a figura parada vem de quem chama; aqui ficam as
- * cinco alternativas de A a E, no formato das provas. Uma escolha por vez; a certa só o servidor
+ * alternativas de A a E (três na Faísca até o Intermediário), no formato das provas. Uma escolha por vez; a certa só o servidor
  * sabe. Toda alternativa é um botão grande, com o nome falado no `aria-label` e no Ouvir.
  */
 export function FaiscaCardOptions({
@@ -43,7 +45,9 @@ export function FaiscaCardOptions({
   if (!card) return null
   return (
     <fieldset className="@container/cartao flex flex-col gap-3" disabled={disabled}>
-      <legend className="sr-only">Escolha uma alternativa, de A até E</legend>
+      <legend className="sr-only">
+        Escolha uma alternativa, de A até {FAISCA_CARD_LETTERS[card.options.length - 1]}
+      </legend>
       <div className="flex justify-end">
         <ZappyOuvirButton
           textos={[leituraDoCartao(config, card)]}
@@ -51,7 +55,12 @@ export function FaiscaCardOptions({
           style={alvoDoOuvir ? { height: alvoDoOuvir, minWidth: alvoDoOuvir } : undefined}
         />
       </div>
-      <div className="grid grid-cols-3 gap-2 @min-[34rem]/cartao:grid-cols-5 sm:gap-3">
+      <div
+        className={cn(
+          'grid grid-cols-3 gap-2 sm:gap-3',
+          card.options.length > 3 && '@min-[34rem]/cartao:grid-cols-5',
+        )}
+      >
         {card.options.map((option, index) => {
           const letter = FAISCA_CARD_LETTERS[index] ?? ''
           const chosen = choice === index
@@ -94,6 +103,34 @@ export function leituraDoCartao(
   card: NonNullable<FaiscaGameConfig['card']>,
 ): string {
   return faiscaCardReading(card, eitherOf(config))
+}
+
+/** O rosto de quem está na fila ou na cadeira. */
+function Rosto({ item, size }: Readonly<{ item: keyof typeof FAISCA_PERSON_STYLE; size: number }>) {
+  if (item === 'zappy')
+    return (
+      <span style={{ width: size, height: size }}>
+        <ZappyStill className="size-full" />
+      </span>
+    )
+  if (item === 'debinha' || item === 'dede')
+    return <FiguraPlano icon={item === 'debinha' ? 'lia' : 'leo'} size={size} />
+  const Bicho = BICHO[item as keyof typeof BICHO]
+  if (Bicho)
+    return (
+      <span style={{ width: size, height: size }}>
+        <Bicho className="size-full" />
+      </span>
+    )
+  const person = FAISCA_PERSON_STYLE[item]
+  return (
+    <span
+      className="flex size-9 items-center justify-center rounded-full text-lg font-black text-white sm:size-12 sm:text-xl"
+      style={{ background: person.color }}
+    >
+      {person.initial}
+    </span>
+  )
 }
 
 /** Nas cadeiras (Avançado), duas pessoas na mesma alternativa se leem “A ou B”. */
@@ -156,8 +193,15 @@ function OptionDrawing({
     case 'pessoas': {
       if (!option.ids.length)
         return (
-          <span className="text-5xl font-black text-violet-400" aria-hidden="true">
-            ?
+          <span className="flex flex-col items-center" aria-hidden="true">
+            <span className="text-3xl font-black text-violet-400">?</span>
+            {config.mechanic === 'casas' ? (
+              <span className="flex items-center">
+                {config.items.map((item) => (
+                  <Rosto key={item} item={item} size={34} />
+                ))}
+              </span>
+            ) : null}
           </span>
         )
       return (
@@ -172,12 +216,7 @@ function OptionDrawing({
                   </span>
                 ) : null}
                 <span className="flex flex-col items-center">
-                  <span
-                    className="flex size-9 items-center justify-center rounded-full text-lg font-black text-white sm:size-12 sm:text-xl"
-                    style={{ background: person.color }}
-                  >
-                    {person.initial}
-                  </span>
+                  <Rosto item={item} size={option.ids.length > 1 ? 44 : 68} />
                   <span className="text-xs font-bold text-slate-600 sm:text-sm">{person.name}</span>
                 </span>
               </span>
@@ -189,11 +228,12 @@ function OptionDrawing({
     case 'casa': {
       const columns = config.mechanic === 'caminho' ? config.columns : 1
       const rows = config.mechanic === 'caminho' ? config.rows : 1
+      const quantas = config.card?.options.length ?? 5
       const size = 14
       return (
         <svg
           viewBox={`0 0 ${columns * size} ${rows * size}`}
-          className="h-16 w-auto max-w-full"
+          className={cn('w-auto max-w-full', quantas > 3 ? 'h-16' : 'h-24')}
           aria-hidden="true"
         >
           {Array.from({ length: columns * rows }, (_, index) => {

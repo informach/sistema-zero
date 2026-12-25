@@ -123,7 +123,9 @@ async function jogar({ nome, config, solution }: Rodada) {
       for (let n = 0; n < 60 && v()[0] !== alvo[0]; n++) {
         const falta = (alvo[0] ?? 0) - (v()[0] ?? 0)
         const salto = saltos.find((s) => s <= Math.abs(falta)) ?? saltos.at(-1)
-        await toque(`${falta > 0 ? 'Andar' : 'Voltar'} ${salto}`)
+        const [mais, menos] =
+          quadro.desenho === 'termometro' ? ['Subir', 'Descer'] : ['Andar', 'Voltar']
+        await toque(`${falta > 0 ? mais : menos} ${salto}`)
       }
       break
     }
@@ -200,6 +202,8 @@ async function jogar({ nome, config, solution }: Rodada) {
     case 'ordenar': {
       const nomes = botoes()
         .map((b) => b.getAttribute('aria-label') ?? '')
+        // O botão do vidro só vira a janela; as figuras vêm depois dele.
+        .filter((label) => label !== 'Ver do outro lado')
         .slice(0, quadro.itens.length)
       expect(new Set(nomes).size, `${nome}: itens com o mesmo nome`).toBe(nomes.length)
       for (const i of alvo) await toque(nomes[i] ?? '')
@@ -233,6 +237,20 @@ async function jogar({ nome, config, solution }: Rodada) {
         await toque(opcoes[i]?.[n] ?? '', `[aria-label="Pedaço ${i + 1} da história"]`)
       break
     }
+    case 'sobrepor': {
+      const [x = 0, y = 0] = alvo
+      const eixos = [
+        [x - (v()[0] ?? 0), 'direita', 'esquerda'],
+        [y - (v()[1] ?? 0), 'baixo', 'cima'],
+      ] as const
+      for (const [falta, mais, menos] of eixos) {
+        const seta = botoes()
+          .map((b) => b.getAttribute('aria-label') ?? '')
+          .find((label) => label.toLowerCase().includes(falta > 0 ? mais : menos))
+        await vezes(Math.abs(falta), seta ?? '')
+      }
+      break
+    }
     case 'mostra':
       break
   }
@@ -263,6 +281,34 @@ async function jogar({ nome, config, solution }: Rodada) {
 test('as aulas 19 a 32 e os terceiros momentos jogam só com toques', async () => {
   expect(doCurso).toHaveLength(47)
   for (const r of doCurso) await jogar(r)
+}, 60_000)
+
+test('os quadros do conteúdo do ano nos jogos 1 a 18 jogam só com toques', async () => {
+  const rodadas = (
+    [
+      ['basico', EXPLORADOR_BASICO_ACTIVITIES],
+      ['intermediario', EXPLORADOR_INTERMEDIARIO_ACTIVITIES],
+      ['avancado', EXPLORADOR_AVANCADO_ACTIVITIES],
+    ] as const
+  ).flatMap(([nivel, jogos]) =>
+    jogos
+      .filter((jogo) => jogo.number < 19)
+      .flatMap((jogo) =>
+        jogo.rounds.map((r, i) => ({ nome: `${nivel} ${jogo.number}.${i + 1}`, ...r })),
+      )
+      .filter((r) => r.config.mechanic === 'aula_exp_ano'),
+  )
+  expect(rodadas.map((r) => r.nome)).toEqual([
+    'basico 14.1',
+    'basico 17.1',
+    'intermediario 5.1',
+    'avancado 8.2',
+    'avancado 8.3',
+    'avancado 11.2',
+    'avancado 11.3',
+    'avancado 14.3',
+  ])
+  for (const r of rodadas) await jogar(r)
 }, 60_000)
 
 for (const [nivel, jogos] of [

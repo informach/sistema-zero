@@ -25,6 +25,7 @@ import {
   QuadroReta,
   QuadroSaco,
   QuadroSeparar,
+  QuadroSobrepor,
   QuadroTabela,
 } from './ano-quadros'
 import { BALOO, COR, SOMBRA_BOTAO, SOMBRA_CERTO, SOMBRA_ERRADO } from './m1-pecas'
@@ -41,6 +42,7 @@ const QUADROS: Readonly<{ [T in QuadroDoAno['tipo']]: (props: PropsDoQuadro<T>) 
   separar: QuadroSeparar,
   malha: QuadroMalha,
   ordenar: QuadroOrdenar,
+  sobrepor: QuadroSobrepor,
   saco: QuadroSaco,
   pesquisa: QuadroPesquisa,
   tabela: QuadroTabela,

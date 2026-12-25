@@ -281,7 +281,18 @@ function Retangulos({
     }
   }
 
-  const AL = L.alb
+  // Com quatro retângulos, os lugares do álbum estreitam para caber na mesma fila.
+  const quatro = todos.length > 3
+  const espaco = quatro ? 6 : L.alb.gap
+  const AL = {
+    ...L.alb,
+    gap: espaco,
+    w: quatro
+      ? Math.floor((3 * L.alb.w + 2 * L.alb.gap - espaco * (todos.length - 1)) / todos.length)
+      : L.alb.w,
+  }
+  const mini = Math.min(L.mini, Math.floor(((AL.w - 6) / area) * 2) / 2)
+  const letra = quatro ? { afs1: retrato ? 16 : 22, afs2: retrato ? 12 : 16 } : L
   const album = todos.map((_, j) => {
     const key = play.album[j]
     const x = AL.x + j * (AL.w + AL.gap)
@@ -318,8 +329,8 @@ function Retangulos({
         </button>
       )
     const [a, b] = perimetroLados(key)
-    const mw = b * L.mini
-    const mh = a * L.mini
+    const mw = b * mini
+    const mh = a * mini
     const mx = (AL.w - mw) / 2
     const my = L.my - mh
     const repetido = alerta === `rep:${key}`
@@ -345,7 +356,7 @@ function Retangulos({
             key={i}
             aria-hidden="true"
             style={{
-              ...em(mx + (i % b) * L.mini, my + Math.floor(i / b) * L.mini, L.mini, L.mini),
+              ...em(mx + (i % b) * mini, my + Math.floor(i / b) * mini, mini, mini),
               boxSizing: 'border-box',
               background: AMARELO,
               boxShadow: `inset 0 0 0 1px ${AMARELO_BORDA}`,
@@ -354,13 +365,13 @@ function Retangulos({
         ))}
         <span
           className="text-center"
-          style={{ ...BALOO, ...em(0, L.at1, AL.w), fontSize: L.afs1, color: TINTA }}
+          style={{ ...BALOO, ...em(0, L.at1, AL.w), fontSize: letra.afs1, color: TINTA }}
         >
           {a} por {b}
         </span>
         <span
           className="text-center"
-          style={{ ...NUNITO, ...em(0, L.at2, AL.w), fontSize: L.afs2, color: M5_COR.funda }}
+          style={{ ...NUNITO, ...em(0, L.at2, AL.w), fontSize: letra.afs2, color: M5_COR.funda }}
         >
           contorno {p}
         </span>
@@ -849,13 +860,16 @@ const SOLTOS_12 = {
 function soltos(area: number, retrato: boolean): (readonly [number, number, number])[] {
   if (area === 12) return [...(retrato ? SOLTOS_12.retrato : SOLTOS_12.largo)]
   const porLinha = Math.ceil(area / 2)
-  const passo = retrato ? 300 / porLinha : 480 / porLinha
-  const x0 = retrato ? 24 : 312
+  const muitos = area > 18
+  const passo = retrato ? 300 / porLinha : (muitos ? 800 : 480) / porLinha
+  const x0 = retrato ? 24 : muitos ? 152 : 312
   return Array.from({ length: area }, (_, i) => {
     const linha = i < porLinha ? 0 : 1
     const k = linha ? i - porLinha : i
     const x = Math.round(x0 + k * passo + (linha ? passo / 2 : 0))
-    const y = retrato ? (linha ? 170 : 104) + (k % 2) * 14 : (linha ? 194 : 110) + (k % 2) * 30
+    const y = retrato
+      ? (linha ? 170 : 104) + (k % 2) * 14
+      : (linha ? 194 : 110) + (k % 2) * (muitos ? 14 : 30)
     return [x, y, ((i * 7) % 25) - 12] as const
   })
 }
@@ -869,7 +883,7 @@ function PerimetroFigura({ config }: Readonly<{ config: Config }>) {
   const W = retrato ? 342 : 1104
   const Y = retrato ? 69 : 75
   const H = (retrato ? 236 : 262) - Y
-  const s = retrato ? 30 : 48
+  const s = area > 18 ? (retrato ? 19 : 46) : retrato ? 30 : 48
   return (
     <div ref={medida} className="overflow-hidden">
       <svg

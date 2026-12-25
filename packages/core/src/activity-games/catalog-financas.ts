@@ -73,28 +73,39 @@ export const FAISCA_FINANCAS_BASICO_ACTIVITIES: readonly FaiscaFinCatalogActivit
         },
       ),
       round(
-        'A vovó pediu duas maçãs e uma banana. Compre só o pedido e conte o que sobrou.',
-        'Olhe a lista da vovó: duas maçãs e uma banana. Depois conte as moedinhas que ficaram.',
+        'Esta nota vale dois reais. Ela vale quantas moedas de um real?',
+        'Cada moeda vale um real. Junte moedas até dar dois reais.',
         {
-          mechanic: 'mercado',
-          coins: 5,
-          goal: 'pedido',
-          order: ['maca', 'banana', 'maca'],
-          items: [
-            { id: 'maca', product: 'maca', price: 1 },
-            { id: 'banana', product: 'banana', price: 1 },
+          mechanic: 'pergunta',
+          cena: {
+            quadros: [{ tipo: 'figuras', itens: [{ figura: 'nota-de-dois' }] }],
+            setas: true,
+            falta: true,
+          },
+          cartas: [
+            {
+              fala: 'Uma moeda.',
+              desenho: { tipo: 'figuras', itens: [{ figura: 'moeda-de-um' }] },
+            },
+            {
+              fala: 'Duas moedas.',
+              desenho: { tipo: 'figuras', itens: [{ figura: 'moeda-de-um', quantas: 2 }] },
+            },
+            {
+              fala: 'Três moedas.',
+              desenho: { tipo: 'figuras', itens: [{ figura: 'moeda-de-um', quantas: 3 }] },
+            },
           ],
-          ask: 'sobra',
-          options: [1, 2, 3],
-          theme: 'feira',
         },
         {
-          mechanic: 'mercado',
-          whys: whys(
-            [1, 'Foram três frutas, três moedinhas. Das cinco, quantas ficaram?'],
-            [3, 'Conte as frutas da sacola: foram três moedinhas para a barraca.'],
-          ),
-          explanation: 'Três frutas custam três moedinhas. Das cinco, sobram duas.',
+          mechanic: 'pergunta',
+          certa: 1,
+          porques: [
+            'Uma moeda vale só um real. A nota vale dois.',
+            '',
+            'Três moedas valem três reais. É mais do que a nota.',
+          ],
+          explanation: 'Isso! Uma nota de dois reais vale duas moedas de um real.',
         },
       ),
       round(
@@ -313,23 +324,26 @@ export const FAISCA_FINANCAS_BASICO_ACTIVITIES: readonly FaiscaFinCatalogActivit
         },
       ),
       round(
-        'Agora você precisa de um suco e um pão. Onde comprar cada um?',
-        'Compare cada coisa separado: o suco num lugar, o pão no outro.',
+        'A mesma bola custa vinte e um, doze ou dezenove reais. Qual é o menor preço?',
+        'Olhe primeiro as barras de dez. Se empatar, olhe os soltos.',
         {
-          mechanic: 'mercado',
-          coins: 6,
-          goal: 'sobrar',
-          order: ['suco', 'pao'],
-          items: [
-            { id: 'suco-sol', product: 'suco', price: 3, stall: 'sol' },
-            { id: 'pao-sol', product: 'pao', price: 2, stall: 'sol' },
-            { id: 'suco-lua', product: 'suco', price: 2, stall: 'lua' },
-            { id: 'pao-lua', product: 'pao', price: 3, stall: 'lua' },
+          mechanic: 'pergunta',
+          cena: { quadros: [{ tipo: 'figuras', itens: [{ figura: 'bola' }] }] },
+          cartas: [
+            { fala: 'Vinte e um reais.', desenho: { tipo: 'numero', valor: 21 } },
+            { fala: 'Doze reais.', desenho: { tipo: 'numero', valor: 12 } },
+            { fala: 'Dezenove reais.', desenho: { tipo: 'numero', valor: 19 } },
           ],
         },
         {
-          mechanic: 'mercado',
-          explanation: 'Suco na Lua (dois) e pão no Sol (dois): quatro moedinhas, sobram duas.',
+          mechanic: 'pergunta',
+          certa: 1,
+          porques: [
+            'Vinte e um tem duas barras de dez. Procure um preço com uma barra só.',
+            '',
+            'Dezenove tem uma barra e nove soltos. Outro preço tem menos soltos.',
+          ],
+          explanation: 'Isso! Doze é o menor preço: uma barra de dez e só dois soltos.',
         },
       ),
       round(

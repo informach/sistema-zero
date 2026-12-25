@@ -36,7 +36,7 @@ A maçã usa uma moedinha e o bolo usa as outras três.
 
 Aqui tem maçã e sorvete. E o bolo?
 
-A, Banana. B, Maçã. C, Sorvete. D, Bolo. E, Pão.
+A, Banana. B, Maçã. C, Sorvete.
 
 [gentle, encouraging voice] O bolo custa três. Qual das frutas custa uma?
 
@@ -86,7 +86,7 @@ Se levar duas maçãs, não sobra nada.
 
 Com banana, gastamos duas no lanche e três para voltar.
 
-A, zero. B, um. C, dois. D, três. E, quatro.
+A, um. B, dois. C, três.
 
 [gentle, encouraging voice] Comece com cinco. Tire três e depois uma.
 
@@ -136,7 +136,7 @@ Com mais duas, a conta fica com três. Dá certinho.
 
 Com mais três, a conta fica com quatro. Sobra uma na conta.
 
-A, zero. B, dois. C, quatro. D, três. E, um.
+A, zero. B, um. C, quatro.
 
 [gentle, encouraging voice] Some uma às três. Tire o preço do suco.
 
@@ -184,7 +184,7 @@ A capa custa quatro. E a Debinha já está protegida.
 
 Três para o guarda-chuva e uma para voltar. Faltou o brinquedo.
 
-A, Capa. B, Guarda-chuva. C, Bola. D, Passagem. E, Carteira.
+A, Capa. B, Passagem. C, Bola.
 
 [gentle, encouraging voice] A proteção já está resolvida. Procure o brinquedo.
 
@@ -224,7 +224,7 @@ Na azul, duas mais três. Sobra uma.
 
 Na rosa, cinco mais uma. Não sobra nada.
 
-A, dois. B, três. C, quatro. D, cinco. E, seis.
+A, dois. B, três. C, cinco.
 
 [gentle, encouraging voice] Na azul o suco custa duas. A entrega leva mais três.
 
@@ -272,7 +272,7 @@ Três por seis. A carteira fica vazia.
 
 Três por cinco. Sobra uma moedinha.
 
-A, zero. B, dois. C, três. D, um. E, quatro.
+A, zero. B, um. C, três.
 
 [gentle, encouraging voice] Olhe o grupo com três maçãs e uma delas por uma moedinha.
 
@@ -320,7 +320,7 @@ Três e três são seis. A meta ficou completa.
 
 Três e uma são quatro. Faltam duas.
 
-A, zero. B, dois. C, três. D, quatro. E, um.
+A, um. B, dois. C, três.
 
 [gentle, encouraging voice] Junte duas às três. Compare com o preço da bola.
 
@@ -368,7 +368,7 @@ Pão e pipa gastam todas as cinco.
 
 Com o bolo a carteira não dá para a pipa.
 
-A, Pão. B, Maçã. C, Bolo. D, Pipa. E, Carteira.
+A, Pão. B, Bolo. C, Maçã.
 
 [gentle, encouraging voice] Você precisa deixar quatro na carteira antes de pagar a pipa.
 
@@ -436,7 +436,7 @@ A pipa está paga. O suco precisa de mais uma.
 
 Três para o suco e três para a pipa. Veja a carteira vazia.
 
-A, um. B, dois. C, três. D, zero. E, quatro.
+A, zero. B, um. C, dois.
 
 [gentle, encouraging voice] O novo preço do suco é três. A pipa custa três também.
 
@@ -486,7 +486,7 @@ Abriu no dia quatro e tem cinco. Dá para o bolo.
 
 Abriu no dia dois e tem quatro. Dá para o bolo.
 
-A, Só a caixa A. B, Só a caixa B. C, Só a caixa C. D, As três. E, Caixas B e C.
+A, Só a caixa B. B, As três. C, Caixas B e C.
 
 [gentle, encouraging voice] No dia cinco as três já abriram. Agora conte as moedinhas de cada uma.
 
@@ -526,13 +526,13 @@ Já devolveu no dia um, mas foram só duas.
 
 Devolve as três só no dia três. Ainda não chegou.
 
-A, Só o A. B, Só o B. C, Só o C. D, Ninguém ainda. E, Os três.
+A, Só o B. B, Ninguém ainda. C, Só o C.
 
 [gentle, encouraging voice] Veja quem devolve até o dia dois. Depois conte as moedinhas dele.
 
 [cheerful, celebrating voice] Ninguém ainda! O B já devolveu, mas foram só duas moedinhas.
 
-[warm, playful voice] A Debinha pode emprestar as moedinhas. Ela precisa delas de volta para a feira.
+[warm, playful voice] Quem empresta fica sem as moedinhas por um tempo. No dia combinado, elas voltam.
 
 [warm, playful voice] A feira é no dia três. Qual combinado devolve as moedinhas a tempo?
 
@@ -576,15 +576,17 @@ Devolve as duas no dia três. Dá tempo!
 
 Devolve só uma no dia dois. Falta uma.
 
-A, Só o A. B, Só o B. C, Só o C. D, A e B. E, Os três.
+A, Só o A. B, A e B. C, Os três.
 
 [gentle, encouraging voice] O dia quatro também vale. Conte as moedinhas de cada combinado.
 
 [cheerful, celebrating voice] O A devolve as duas no dia quatro. O B devolve as duas no dia três. Os dois servem!
 
-[warm, playful voice] Num título público, a pessoa empresta ao governo.
+[warm, playful voice] O governo cuida da rua, da escola e do hospital. Para fazer uma ponte, ele pede moedinhas emprestadas.
 
-[warm, playful voice] O governo pediu uma moedinha emprestada. Leve a moedinha da Debinha até ele.
+[warm, playful voice] O governo pediu uma moedinha emprestada. Esse empréstimo se chama título público. Leve a moedinha da Debinha até o governo.
+
+Leve a moedinha da Debinha até o governo.
 
 A moedinha foi para o cofrinho.
 
@@ -602,7 +604,7 @@ Governo
 
 [cheerful, celebrating voice] A Debinha emprestou ao governo. O governo combinou devolver!
 
-[warm, playful voice] Agora chegou o dia de devolver o empréstimo do título público. Qual caminho mostra a devolução para a Debinha?
+[warm, playful voice] Chegou o dia combinado. O governo devolve a moedinha e mais uma, porque a Debinha esperou. Qual caminho mostra a devolução para a Debinha?
 
 Qual caminho mostra a devolução para a Debinha?
 
@@ -624,15 +626,17 @@ Do governo para a Debinha é a devolução.
 
 Da Debinha para o cofrinho é guardar.
 
-A, Debinha. B, Bolsa. C, Governo. D, Cofrinho. E, Dedé.
+A, Governo. B, Debinha. C, Bolsa.
 
 [gentle, encouraging voice] Siga a seta da devolução até descobrir de onde a moedinha sai.
 
 [cheerful, celebrating voice] O governo recebeu o empréstimo da Debinha e combinou devolver.
 
-[warm, playful voice] Uma ação representa uma pequena parte de uma empresa.
+[warm, playful voice] A padaria foi dividida em pedacinhos iguais. A Debinha comprou um. Esse pedacinho se chama ação.
 
-[warm, playful voice] Quanto pode valer essa parte? Teste os dois caminhos.
+[warm, playful voice] Se a padaria vende muito pão, a ação pode valer mais. Se vende pouco, pode valer menos. Quanto pode valer a ação? Teste os dois caminhos.
+
+Quanto pode valer a ação? Teste os dois caminhos.
 
 O preço caiu para quatro.
 
@@ -672,7 +676,7 @@ Seis é mais que cinco. Subiu uma.
 
 Cinco é igual a cinco. O valor não mudou.
 
-A, dois. B, três. C, quatro. D, cinco. E, seis.
+A, quatro. B, cinco. C, seis.
 
 [gentle, encouraging voice] Comece em cinco e retire uma.
 
@@ -680,7 +684,9 @@ A, dois. B, três. C, quatro. D, cinco. E, seis.
 
 [warm, playful voice] Esta bolsa não é de carregar. É o lugar onde as pessoas compram e vendem ações.
 
-[warm, playful voice] Leve a ação da Debinha para a bolsa.
+[warm, playful voice] A ação é um pedacinho da padaria. A Debinha quer vender a dela. Leve a ação da Debinha para a bolsa.
+
+Leve a ação da Debinha para a bolsa.
 
 A ação foi para o governo.
 
@@ -728,13 +734,13 @@ A Debinha vendeu a ação por cinco.
 
 A bolsa é o lugar da troca.
 
-A, Debinha. B, Governo. C, Bolsa. D, Dedé. E, Cofrinho.
+A, Debinha. B, Dedé. C, Bolsa.
 
 [gentle, encouraging voice] Quem comprou continua com a ação no outro dia.
 
 [cheerful, celebrating voice] A ação é do Dedé. Agora ela vale uma moedinha a menos.
 
-[warm, playful voice] Vamos comparar um empréstimo e uma pequena parte da loja.
+[warm, playful voice] Quem empresta recebe de volta. Quem compra um pedacinho da loja vira dono junto.
 
 [warm, playful voice] Empréstimo ou ação? Em qual deles alguém combina devolver a moedinha?
 
@@ -754,13 +760,13 @@ Não
 
 [cheerful, celebrating voice] O empréstimo tem devolução combinada. O preço da ação pode mudar!
 
-[warm, playful voice] A Debinha quer ter um pedacinho de uma loja. Ela sabe que o preço pode mudar. O que representa uma pequena parte da loja?
+[warm, playful voice] A Debinha quer ter um pedacinho de uma loja. Ela sabe que o preço pode mudar. O que é um pedacinho da loja?
 
-O que representa uma pequena parte da loja?
+O que é um pedacinho da loja?
 
 O empréstimo tem devolução combinada.
 
-A ação representa uma parte da loja. Pode subir ou cair.
+A ação é um pedacinho da loja. O preço pode subir ou cair.
 
 Guardar no cofrinho não dá uma parte da loja.
 
@@ -772,11 +778,11 @@ Guardar no cofrinho não dá uma parte da loja.
 
 O empréstimo tem devolução combinada.
 
-A ação representa uma parte da loja. Pode subir ou cair.
+A ação é um pedacinho da loja. O preço pode subir ou cair.
 
 Guardar no cofrinho não dá uma parte da loja.
 
-A, Cofrinho. B, Ação. C, Moedinha. D, Bolsa. E, Empréstimo.
+A, Cofrinho. B, Ação. C, Empréstimo.
 
 [gentle, encouraging voice] Quem pede emprestado combina devolver.
 
@@ -836,7 +842,7 @@ Pipa, maçã e ingresso gastam cinco. Conte a sobra.
 
 Bola, maçã e ingresso usam todas as moedinhas.
 
-A, Bola e suco. B, Pipa e maçã. C, Bola e maçã. D, Bola sem lanche. E, Só o suco.
+A, Bola e suco. B, Pipa e maçã. C, Bola e maçã.
 
 [gentle, encouraging voice] Separe a entrada e mais uma livre. O plano completo pode custar quatro.
 

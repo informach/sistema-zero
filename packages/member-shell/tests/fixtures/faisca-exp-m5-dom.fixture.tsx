@@ -7,6 +7,7 @@ import {
 import type { FaiscaCatalogRound } from '@sistemazero/core/activity-games/catalog'
 import { EXPLORADOR_M5_ACTIVITIES } from '@sistemazero/core/activity-games/catalog-explorador-m5'
 import { evaluateFaiscaGame } from '@sistemazero/core/activity-games/evaluate'
+import { rodadaAntiga } from '../../../core/tests/fixtures/explorador-rodadas-antigas'
 import { exploradorCardFigure } from '../../src/components/activity-library/games/explorador'
 import {
   PedidoDaVez,
@@ -120,9 +121,10 @@ function expectCard(item: FaiscaCatalogRound, right: number, wrong: number, why:
 // ── E17 · Semanas e relógios ─────────────────────────────────────────────────────────────
 
 test('E17 R1: o sapo pula do 3 ao 10 e a carta 7 passa; 8 contou a casa de partida', async () => {
-  const game = await mount(round(17, 0))
+  const item = rodadaAntiga('b17.1')
+  const game = await mount(item)
   game.noDots()
-  expect(exploradorCardFigure(round(17, 0).config)).toBeNull()
+  expect(exploradorCardFigure(item.config)).toBeNull()
   for (let i = 0; i < 6; i++) await game.tap('Pular um dia')
   // Tocar na casa seguinte também pula; tocar longe, o Zappy explica.
   await game.tap('Dia 10,')

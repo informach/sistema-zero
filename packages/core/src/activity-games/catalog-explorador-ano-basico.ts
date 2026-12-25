@@ -28,10 +28,10 @@ const JOGOS: readonly (readonly [string, readonly RodadaEscrita[]])[] = [
       ],
       [
         'Toque nos números do menor para o maior.',
-        'Olhe primeiro a casa das centenas. Se empatar, vá para as dezenas.',
+        'Cento e vinte tem 1 centena e 2 dezenas. Olhe primeiro as centenas.',
         rodadaDoAno(
-          { tipo: 'ordenar', itens: textos('210', '102', '120', '201') },
-          'Isso! 102, 120, 201, 210. A casa das centenas decide primeiro.',
+          { tipo: 'ordenar', itens: textos('210', '102', 'cento e vinte', '201') },
+          'Isso! 102, 120, 201, 210. Cento e vinte se escreve 120.',
           { certo: [1, 2, 3, 0] },
         ),
       ],
@@ -120,6 +120,20 @@ const JOGOS: readonly (readonly [string, readonly RodadaEscrita[]])[] = [
     'maquina-de-trocar',
     [
       [
+        'Troque a nota de 10 reais por moedas e notas menores, sem mudar o valor.',
+        'Ponha uma nota de 5 reais. Quanto falta para 10?',
+        rodadaDoAno(
+          {
+            tipo: 'medidas',
+            desenho: 'dinheiro',
+            alvo: 10,
+            rotulo: '10 reais',
+            pecas: pecas([5, '5 reais'], [2, '2 reais'], [1, '1 real']),
+          },
+          'Isso! Mudaram as notas e as moedas. O valor continua 10 reais.',
+        ),
+      ],
+      [
         '27 mais 15. Troque 10 unidades por 1 dezena.',
         'Toque em Trocar 10, na casa das unidades.',
         rodadaDoAno(
@@ -134,8 +148,8 @@ const JOGOS: readonly (readonly [string, readonly RodadaEscrita[]])[] = [
         ),
       ],
       [
-        'De 43, tire 18. Abra 1 dezena para tirar as 8 unidades.',
-        'Depois de abrir há 13 unidades. Tire 8 delas e 1 dezena.',
+        'O Dedé tinha 43 figurinhas e deu 18. Com quantas ele ficou?',
+        'Não dá para tirar 8 de 3. Abra 1 dezena em 10 unidades.',
         rodadaDoAno(
           {
             tipo: 'blocos',
@@ -145,29 +159,15 @@ const JOGOS: readonly (readonly [string, readonly RodadaEscrita[]])[] = [
             conta: { a: 43, b: 18, op: '-' },
           },
           'Isso! 13 menos 8 dá 5, e 3 dezenas menos 1 dão 2. Ficam 25.',
-        ),
-      ],
-      [
-        'A Debinha tinha 36 figurinhas e ganhou 28. Com quantas ela ficou?',
-        'Junte as unidades: passou de 10?',
-        rodadaDoAno(
-          {
-            tipo: 'blocos',
-            inicio: [0, 0, 5, 14],
-            alvo: 64,
-            casas: 2,
-            conta: { a: 36, b: 28, op: '+' },
-          },
-          'Isso! 6 mais 8 dá 14: fica 4 e vai 1 dezena. São 64.',
           {
             cartao: {
-              brinquedo: 'Troque 10 unidades por 1 dezena e leia a conta.',
+              brinquedo: 'Abra 1 dezena. Depois tire 8 unidades e 1 dezena.',
               opcoes: [
-                [8, 'Ela ganhou figurinhas. A quantidade aumenta.'],
-                [54, 'Esqueceu a dezena da troca.'],
-                [63, 'Confira 6 mais 8.'],
-                [64, ''],
-                [514, 'Pôs 14 numa casa só.'],
+                [15, 'Tirou 1 dezena a mais.'],
+                [25, ''],
+                [26, 'Confira 13 menos 8.'],
+                [35, 'Esqueceu que abriu 1 dezena.'],
+                [61, 'Ele deu figurinhas. A quantidade diminui.'],
               ],
             },
           },
@@ -338,7 +338,7 @@ const JOGOS: readonly (readonly [string, readonly RodadaEscrita[]])[] = [
         ),
       ],
       [
-        'Uma barra tem 12 quadrinhos. Caio comeu a terça parte. Quantos quadrinhos ele comeu?',
+        'Uma barra tem 12 quadrinhos. Dedé comeu a terça parte. Quantos quadrinhos ele comeu?',
         'Reparta os 12 em 3 partes iguais.',
         rodadaDoAno(
           { tipo: 'pintar', forma: 'malha', partes: 12, alvo: 4, colunas: 4 },
@@ -531,17 +531,21 @@ const JOGOS: readonly (readonly [string, readonly RodadaEscrita[]])[] = [
         ),
       ],
       [
-        'O papel foi dobrado e furado uma vez. Marque o furo do outro lado.',
-        ['O furo atravessou as duas camadas.', 'Conte os furos dos dois lados da dobra.'],
+        'A Debinha colou três figuras no vidro. O Dedé está do outro lado. Toque nas figuras na ordem que ele vê.',
+        [
+          'Toque em Ver do outro lado. Que figura aparece primeiro?',
+          'Olhe os dois lados do vidro. Uma das figuras não saiu do lugar.',
+        ],
         rodadaDoAno(
-          { tipo: 'malha', modo: 'dobra', colunas: 6, linhas: 4, modelo: [7], eixo: 'v' },
-          'Isso! Duas camadas, dois furos.',
+          { tipo: 'ordenar', itens: figuras('lua', 'peixe', 'flor'), vidro: true },
+          'Isso! Do outro lado, a esquerda vira direita. Quem está no meio fica no meio.',
           {
-            depois: 'Um furo no papel dobrado ao meio vira quantos furos?',
+            certo: [2, 1, 0],
+            depois: 'Qual figura está no mesmo lugar dos dois lados do vidro?',
             cartas: [
-              ['1', 'E a outra camada do papel?'],
-              ['2', ''],
-              ['4', 'Para 4 furos, o papel seria dobrado duas vezes.'],
+              ['a lua', 'De um lado ela é a primeira. Do outro, é a última.'],
+              ['o peixe', ''],
+              ['a flor', 'De um lado ela é a última. Do outro, é a primeira.'],
             ],
           },
         ),
@@ -643,7 +647,7 @@ const JOGOS: readonly (readonly [string, readonly RodadaEscrita[]])[] = [
     [
       [
         'Encha a jarra até a marca de 1 litro e meio.',
-        'Meio litro são 500 mL.',
+        ['Meio litro são 500 mL.', 'Para pouca água, a medida é menor que o litro.'],
         rodadaDoAno(
           {
             tipo: 'medidas',
@@ -652,7 +656,15 @@ const JOGOS: readonly (readonly [string, readonly RodadaEscrita[]])[] = [
             rotulo: '1 L e meio',
             pecas: pecas([1000, '1 L'], [500, '500 mL']),
           },
-          'Isso! 1 litro mais 500 mililitros.',
+          'Isso! Muita água se mede em litros. Pouca água, em mililitros.',
+          {
+            depois: 'Encheu a jarra! E a água de um copo pequeno? Qual medida é boa para ela?',
+            cartas: [
+              ['quilômetros', 'O quilômetro mede distâncias.'],
+              ['quilos', 'O quilo mede o peso das coisas.'],
+              ['mililitros', ''],
+            ],
+          },
         ),
       ],
       [
@@ -681,26 +693,32 @@ const JOGOS: readonly (readonly [string, readonly RodadaEscrita[]])[] = [
         ),
       ],
       [
-        'Qual unidade é boa para medir a água de um copo?',
-        'Água de copo: a pergunta é quanto cabe.',
+        'O que serve para medir o tempo do banho?',
+        'O tempo passa em minutos. O que mostra os minutos?',
         rodadaDoAno(
           {
-            tipo: 'medidas',
-            desenho: 'jarra',
-            alvo: 200,
-            rotulo: '1 copo',
-            pecas: pecas([100, '100 mL'], [50, '50 mL']),
+            tipo: 'separar',
+            itens: textos('régua', 'balança', 'relógio', 'jarra com marcas'),
+            destinos: textos('tamanho', 'peso', 'tempo', 'quanto cabe'),
+            unico: true,
           },
-          'Isso! Quanto cabe se mede em litros. Para pouca água, em mililitros.',
+          'Isso! O relógio conta os minutos: ele mede o tempo.',
           {
+            certo: [0, 1, 2, 3],
+            porItem: [
+              'A régua tem centímetros.',
+              'A balança mostra quilos e gramas.',
+              'O relógio mostra horas e minutos.',
+              'A jarra tem litros e mililitros.',
+            ],
             cartao: {
-              brinquedo: 'Encha o copo e leia o que está escrito nas medidas.',
+              brinquedo: 'Leve cada instrumento ao que ele mede.',
               opcoes: [
-                ['quilômetro', 'O quilômetro mede distâncias.'],
-                ['quilo', 'O quilo mede o peso das coisas.'],
-                ['centímetro', 'O centímetro mede o tamanho.'],
-                ['hora', 'A hora mede o tempo.'],
-                ['mililitro', ''],
+                ['régua', 'A régua mede o tamanho.'],
+                ['balança', 'A balança mede o peso.'],
+                ['jarra com marcas', 'A jarra mede quanto cabe.'],
+                ['termômetro', 'O termômetro mede se está quente ou frio.'],
+                ['relógio', ''],
               ],
             },
           },
@@ -762,15 +780,26 @@ const JOGOS: readonly (readonly [string, readonly RodadaEscrita[]])[] = [
     'jornal-da-turma',
     [
       [
-        'A turma respondeu: gato ou cachorro? Monte o gráfico.',
-        'Toque numa resposta para marcar que já contou.',
+        'Em que mês cada criança faz aniversário? Conte as respostas e monte o gráfico.',
+        [
+          'Toque numa resposta para marcar que já contou.',
+          'Diga os meses em ordem: março, abril, maio…',
+        ],
         rodadaDoAno(
           {
             tipo: 'pesquisa',
-            categorias: figuras('gato', 'cachorro'),
-            respostas: respostasDa([4, 5]),
+            categorias: textos('março', 'abril', 'maio'),
+            respostas: respostasDa([4, 2, 3]),
           },
-          'Isso! 4 para o gato e 5 para o cachorro.',
+          'Isso! Depois de maio vem junho. O ano tem 12 meses.',
+          {
+            depois: 'Que mês vem logo depois de maio?',
+            cartas: [
+              ['junho', ''],
+              ['julho', 'Julho vem depois de junho. Falta um mês no meio.'],
+              ['abril', 'Abril vem antes de maio.'],
+            ],
+          },
         ),
       ],
       [

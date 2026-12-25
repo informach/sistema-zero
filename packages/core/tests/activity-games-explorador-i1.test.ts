@@ -115,7 +115,7 @@ describe('catálogo do Explorador Intermediário, acampamento 1', () => {
     ).toBe('A alternativa certa do cartão não corresponde ao brinquedo.')
   })
 
-  test('ninguém tem botão Conferir, menos as barras do Téo (I04 R2)', () => {
+  test('ninguém tem botão Conferir, menos as barras do Dedé (I04 R2)', () => {
     for (const activity of EXPLORADOR_I1_ACTIVITIES)
       activity.rounds.forEach((item, index) => {
         expect(faiscaGameHasCheckButton(item.config)).toBe(activity.number === 4 && index === 1)
@@ -313,28 +313,30 @@ describe('I04 · Histórias em dois passos', () => {
     expect(() => check(item, { tags: { dede: 3, debinha: 3 } })).toThrow()
   })
 
-  test('R2 (2 etapas): a barra do Téo é conferida (47) e depois juntos dá 82', () => {
+  test('R2 (2 etapas): a barra do Dedé é conferida (47) e depois juntos dá 82', () => {
     const item = at(4, 1)
     if (item.config.mechanic !== 'doispassos') throw new Error('mecânica')
-    expect(doispassosTeoErro(item.config, 21)).toBe('O Téo tem MAIS: a barra dele passa da Lia.')
+    expect(doispassosTeoErro(item.config, 21)).toBe(
+      'O Dedé tem MAIS: a barra dele passa da Debinha.',
+    )
     expect(check(item, { teo: [10, 10, 1] })).toMatchObject({
       result: 'not_yet',
-      feedback: 'O Téo tem MAIS: a barra dele passa da Lia.',
+      feedback: 'O Dedé tem MAIS: a barra dele passa da Debinha.',
       marks: ['teo'],
     })
     expect(check(item, { teo: [10, 10, 10, 1, 1, 1, 1, 1] })).toMatchObject({
-      feedback: 'Assim o Téo fica igual à Lia. Ele tem 12 a mais.',
+      feedback: 'Assim o Dedé fica igual à Debinha. Ele tem 12 a mais.',
     })
     const teo = [10, 10, 10, 10, 1, 1, 1, 1, 1, 1, 1]
     expect(check(item, { teo })).toMatchObject({
-      feedback: 'O Téo tem 47. Agora toque em Juntar as barras.',
+      feedback: 'O Dedé tem 47. Agora toque em Juntar as barras.',
     })
     expect(check(item, { teo, juntou: true, answer: 47 })).toMatchObject({
-      feedback: 'Esse é só o Téo. A pergunta é dos dois juntos.',
+      feedback: 'Esse é só o Dedé. A pergunta é dos dois juntos.',
     })
     expect(check(item, { teo, juntou: true, answer: 82 })).toMatchObject({
       result: 'passed',
-      feedback: 'Primeiro o Téo: 47. Depois juntos: 82.',
+      feedback: 'Primeiro o Dedé: 47. Depois juntos: 82.',
     })
     expect(() => check(item, { teo: [10], juntou: true })).toThrow()
   })

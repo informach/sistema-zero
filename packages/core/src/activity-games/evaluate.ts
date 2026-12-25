@@ -374,13 +374,8 @@ export function evaluateFaiscaGame(
       return ok(`Você usou ${play.a} no almoço e ${play.b} na meta. Sobraram duas moedas.`, summary)
     if (scene.mode === 'split' && config.round === 3)
       return ok(`Você usou ${play.a} no almoço e ${play.b} na meta. Sobraram cinco.`, summary)
-    if (scene.mode === 'change')
-      return ok(
-        play.b
-          ? 'Uma moeda de dois e uma de um formam três de troco.'
-          : 'Troco conferido! Três moedas de um valem três.',
-        summary,
-      )
+    if (scene.mode === 'change' && !play.b)
+      return ok('Troco conferido! Seis notas de 2 valem 12 reais.', summary)
     return ok(done, summary)
   }
   // Explorador: cada mecânica confere a sua jogada.
@@ -1057,6 +1052,11 @@ export function evaluateFaiscaGame(
     const card = `carta-${play.answer}`
     if (config.target) {
       const missing = faiscaCubesMissing(config)
+      // Uma parede de um cubinho só não tem “atrás”: girar esconderia os buracos.
+      if (play.answer < missing && config.target[2] === 1)
+        return notYet('Tem mais buraco! Conte os tracejados outra vez.', `Carta ${play.answer}.`, [
+          card,
+        ])
       return play.answer < missing
         ? notYet('Tem mais buraco! Vou girar para você ver atrás.', `Carta ${play.answer}.`, [
             card,

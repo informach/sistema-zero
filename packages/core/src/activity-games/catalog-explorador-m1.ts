@@ -111,12 +111,13 @@ export const EXPLORADOR_M1_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
     slug: 'a-loja-de-figurinhas',
     rounds: [
       round(
-        'Quantas figurinhas há na mesa? Guarde de 10 em 10 nos envelopes e depois escolha o número.',
+        'Quantas figurinhas há na mesa? Dê um palpite. Depois guarde de 10 em 10 e escolha o número.',
         'Toque nas figurinhas: elas vão para o envelope aberto. Cada envelope fecha com 10.',
         {
           mechanic: 'figurinhas',
           stage: 'objeto',
           loose: 34,
+          palpite: [10, 30, 100],
           envelopes: 4,
           options: [34, 43, 7, 30],
         },
@@ -132,7 +133,7 @@ export const EXPLORADOR_M1_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
         },
       ),
       round(
-        'Dedé tem 42 figurinhas. Debinha tem 26. Dê figurinhas da loja para a Debinha até ela ter o mesmo que o Dedé.',
+        'Dedé tem 42 figurinhas. Debinha tem 26. Dê figurinhas da loja para Debinha até ela ter o mesmo que Dedé.',
         'Dê primeiro os pacotes de dez. Depois as soltas.',
         {
           mechanic: 'figurinhas',
@@ -200,15 +201,18 @@ export const EXPLORADOR_M1_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
         },
       ),
       round(
-        'O sapo pula de 5 em 5. Arraste as cartas para os buracos.',
-        'Conte cinco risquinhos a partir do 15.',
+        'O sapo volta de 5 em 5, do 40 até o 0. Arraste as cartas para os buracos.',
+        'Conte cinco risquinhos para trás, a partir do 35.',
         {
           mechanic: 'trem',
           stage: 'desenho',
-          line: { step: 5, end: 30, hidden: [20, 30] },
-          options: [20, 16, 30, 26],
+          line: { step: 5, end: 40, hidden: [30, 15], volta: true },
+          options: [15, 31, 30, 14],
         },
-        { mechanic: 'trem', explanation: 'Isso! 5, 10, 15, 20, 25, 30. De cinco em cinco!' },
+        {
+          mechanic: 'trem',
+          explanation: 'Isso! 40, 35, 30, 25, 20, 15, 10, 5, 0. Voltando de cinco em cinco!',
+        },
       ),
       round(
         'Estrela, bola, quadrado se repetem. Que figura está no vagão 12?',
@@ -332,23 +336,23 @@ export const EXPLORADOR_M1_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
     slug: 'desenhe-a-historia',
     rounds: [
       round(
-        'Ana tem 8 balas. Beto tem 3 a mais. Dê balas ao Beto.',
-        'Ponha balas no Beto até a linha da Ana. Depois, mais 3.',
+        'Debinha tem 8 balas. Dedé tem 3 a mais. Dê balas a Dedé.',
+        'Dê balas a Dedé até a linha de Debinha. Depois, mais 3.',
         { mechanic: 'historia', stage: 'objeto', first: 8, more: 3, max: 14 },
         {
           mechanic: 'historia',
           answer: 11,
-          explanation: 'Isso! As 8 da Ana e mais 3: Beto tem 11.',
+          explanation: 'Isso! As 8 de Debinha e mais 3: Dedé tem 11.',
         },
       ),
       round(
-        'Juntos têm 12 balas. Beto tem 2 a mais que a Ana. Quantas tem cada um?',
-        'Toque no mais e no menos da Ana. Olhe a linha do 12.',
+        'Juntos têm 12 balas. Dedé tem 2 a mais que Debinha. Quantas tem cada um?',
+        'Toque no mais e no menos de Debinha. Olhe a linha do 12.',
         { mechanic: 'historia', stage: 'desenho', total: 12, more: 2, max: 10 },
         {
           mechanic: 'historia',
           answer: 5,
-          explanation: 'Isso! Ana tem 5, Beto tem 7. Juntos, 12.',
+          explanation: 'Isso! Debinha tem 5, Dedé tem 7. Juntos, 12.',
         },
       ),
       round(

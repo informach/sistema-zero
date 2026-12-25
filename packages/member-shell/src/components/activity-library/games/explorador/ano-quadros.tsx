@@ -3,6 +3,7 @@
 import {
   CASAS_DO_ANO,
   type CenaDoAno,
+  casasNoLugar,
   type QuadroDoAno,
   relogioDigital,
   valorDosBlocos,
@@ -318,7 +319,7 @@ function Dinheiro({ rotulo }: Readonly<{ rotulo: string }>) {
         width: moeda ? 66 : 104,
         height: moeda ? 66 : 56,
         borderRadius: moeda ? 99 : 10,
-        fontSize: moeda ? 15 : 22,
+        fontSize: moeda ? (/centavo/.test(rotulo) ? 13 : 15) : 22,
         textAlign: 'center',
         color: COR.tinta,
         background: moeda ? '#fde68a' : '#bbf7d0',
@@ -734,7 +735,103 @@ export function QuadroBlocos({ q, v, travado, parado, marks, mudar }: PropsDoQua
 
 // ── Reta numérica ───────────────────────────────────────────────────────────────────────────
 
-export function QuadroReta({ q, v, travado, parado, marks, mudar }: PropsDoQuadro<'reta'>) {
+/** A reta em pé, com os graus: sobe quando esquenta, desce quando esfria. */
+function Termometro({ q, v, travado, parado, marks, mudar }: PropsDoQuadro<'reta'>) {
+  const lugar = v[0] ?? q.min
+  const y = (n: number) => 278 - ((n - q.min) / (q.max - q.min)) * 250
+  const marcas = Array.from(
+    { length: Math.floor((q.max - q.min) / q.marcas) + 1 },
+    (_, i) => q.min + i * q.marcas,
+  )
+  const cor = marks.has('pino') ? COR.vermelhoEscuro : COR.vermelho
+  return (
+    <div className="flex w-full flex-wrap items-center justify-center gap-6">
+      <svg
+        viewBox="0 0 420 356"
+        className="h-auto w-[25rem] max-w-full"
+        role="img"
+        aria-label={`Termômetro de ${q.min} até ${q.max} graus, marcando ${lugar}${(q.pontos ?? []).map((p) => `. ${p.nome}: ${p.valor}`).join('')}`}
+      >
+        <path
+          d="M184 32a26 26 0 0 1 52 0v248a42 42 0 1 1-52 0z"
+          fill="#fff"
+          stroke={COR.tinta}
+          strokeWidth="6"
+        />
+        <circle cx="210" cy="308" r="27" fill={cor} />
+        <rect
+          x="198"
+          y={y(lugar)}
+          width="24"
+          height={308 - y(lugar)}
+          rx="6"
+          fill={cor}
+          style={{ transition: 'all .3s' }}
+        />
+        {marcas.map((n) => (
+          <g key={n}>
+            <path d={`M244 ${y(n)}h20`} stroke={COR.tinta} strokeWidth="4" strokeLinecap="round" />
+            <text x="274" y={y(n) + 9} style={{ ...BALOO, fontSize: 26, fill: COR.tinta }}>
+              {n}
+            </text>
+          </g>
+        ))}
+        {(q.pontos ?? []).map((p) => (
+          <g key={p.nome}>
+            <path
+              d={`M176 ${y(p.valor)}h-24`}
+              stroke={COR.ilha}
+              strokeWidth="5"
+              strokeLinecap="round"
+            />
+            <text
+              x="144"
+              y={y(p.valor) + 8}
+              textAnchor="end"
+              style={{ ...BALOO, fontSize: 24, fill: COR.ilhaEscura }}
+            >
+              {p.nome}
+            </text>
+          </g>
+        ))}
+      </svg>
+      <div className="flex flex-col items-center gap-3">
+        <output
+          aria-label={`O termômetro marca ${lugar} graus`}
+          style={{ ...BALOO, fontSize: 40, color: COR.tinta }}
+        >
+          {lugar} graus
+        </output>
+        {parado
+          ? null
+          : q.saltos.map((s) => (
+              <div key={s} className="flex gap-3">
+                <Botao
+                  label={`Descer ${s}`}
+                  claro
+                  disabled={travado || lugar - s < q.min}
+                  onClick={() => mudar([lugar - s])}
+                >
+                  ↓ {s}
+                </Botao>
+                <Botao
+                  label={`Subir ${s}`}
+                  disabled={travado || lugar + s > q.max}
+                  onClick={() => mudar([lugar + s])}
+                >
+                  ↑ {s}
+                </Botao>
+              </div>
+            ))}
+      </div>
+    </div>
+  )
+}
+
+export function QuadroReta(props: PropsDoQuadro<'reta'>) {
+  return props.q.desenho === 'termometro' ? <Termometro {...props} /> : <RetaDeitada {...props} />
+}
+function RetaDeitada({ q, v, travado, parado, marks, mudar }: PropsDoQuadro<'reta'>) {
   const lugar = v[0] ?? q.min
   const x = (n: number) => 50 + ((n - q.min) / (q.max - q.min)) * 900
   const marcas = Array.from(
@@ -1084,7 +1181,8 @@ export function Pistas({ pistas }: Readonly<{ pistas: readonly string[] }>) {
             key={pista}
             style={{ ...BALOO, fontWeight: 700, fontSize: 21, lineHeight: 1.25, color: COR.tinta }}
           >
-            {i + 1}. {pista}
+            {pistas.length > 1 ? `${i + 1}. ` : ''}
+            {pista}
           </li>
         ))}
       </ol>
@@ -1154,7 +1252,12 @@ export function QuadroSeparar({ q, v, travado, parado, marks, mudar }: PropsDoQu
             // biome-ignore lint/suspicious/noArrayIndexKey: grupos na ordem
             key={d}
             data-fg-drop={d}
-            className="flex min-w-44 flex-1 flex-col items-center gap-2 p-2"
+            // Cinco lugares em fila (anteontem… depois de amanhã) cabem no tablet em pé.
+            className={
+              q.destinos.length > 4
+                ? 'flex min-w-32 flex-1 flex-col items-center gap-2 p-2'
+                : 'flex min-w-44 flex-1 flex-col items-center gap-2 p-2'
+            }
             style={{
               maxWidth: 330,
               borderRadius: 24,
@@ -1182,9 +1285,126 @@ export function QuadroSeparar({ q, v, travado, parado, marks, mudar }: PropsDoQu
   )
 }
 
+/** As figuras coladas no vidro da janela; o botão leva o olho para o outro lado. */
+function Vidro({ itens }: Readonly<{ itens: readonly Item[] }>) {
+  const [fora, virar] = useState(false)
+  const vistos = fora ? itens.map((_, i) => itens[itens.length - 1 - i] ?? {}) : itens
+  return (
+    <div className="flex flex-col items-center gap-3">
+      <div
+        role="img"
+        aria-label={`${fora ? 'Por fora' : 'Por dentro'} da janela, da esquerda para a direita: ${vistos.map(nomeDoItem).join(', ')}`}
+        className="flex items-center gap-4"
+        style={{
+          padding: '18px 22px',
+          borderRadius: 16,
+          background: fora ? '#c9e8ff' : '#eaf5ff',
+          border: '12px solid #d98f45',
+        }}
+      >
+        {vistos.map((item, i) => (
+          <span
+            // biome-ignore lint/suspicious/noArrayIndexKey: as figuras na ordem do vidro
+            key={i}
+            style={{ transform: fora ? 'scaleX(-1)' : undefined }}
+          >
+            <DesenhoDoItem item={item} lado={74} />
+          </span>
+        ))}
+      </div>
+      <Legenda>{fora ? 'Do lado de fora' : 'Do lado de dentro'}</Legenda>
+      <Botao label="Ver do outro lado" claro disabled={false} onClick={() => virar(!fora)}>
+        Ver do outro lado
+      </Botao>
+    </div>
+  )
+}
+
+/** A roleta: cada fatia tem um número e uma letra; embaixo, o código que a criança troca. */
+function Roleta({
+  itens,
+  codigo,
+  quantas,
+}: Readonly<{ itens: readonly Item[]; codigo: readonly number[]; quantas: number }>) {
+  const n = itens.length
+  const em = (i: number, raio: number) => {
+    const r = ((i / n) * 360 - 90) * (Math.PI / 180)
+    return [120 + raio * Math.cos(r), 120 + raio * Math.sin(r)] as const
+  }
+  const cores = Object.values(HEX)
+  return (
+    <div className="flex flex-wrap items-center justify-center gap-6">
+      <svg
+        viewBox="0 0 240 240"
+        className="h-auto w-60 max-w-full"
+        role="img"
+        aria-label={`Roleta: ${itens.map((item, i) => `${i + 1} é ${nomeDoItem(item)}`).join(', ')}`}
+      >
+        {itens.map((item, i) => {
+          const [x1, y1] = em(i - 0.5, 112)
+          const [x2, y2] = em(i + 0.5, 112)
+          const [nx, ny] = em(i, 88)
+          const [tx, ty] = em(i, 48)
+          return (
+            <g key={nomeDoItem(item)}>
+              <path
+                d={`M120 120L${x1} ${y1}A112 112 0 0 1 ${x2} ${y2}Z`}
+                fill={cores[i % cores.length]}
+                stroke={COR.tinta}
+                strokeWidth="4"
+              />
+              <circle cx={nx} cy={ny} r="16" fill="#fff" stroke={COR.tinta} strokeWidth="3" />
+              <text
+                x={nx}
+                y={ny + 8}
+                textAnchor="middle"
+                style={{ ...BALOO, fontSize: 23, fill: COR.tinta }}
+              >
+                {i + 1}
+              </text>
+              <text
+                x={tx}
+                y={ty + 13}
+                textAnchor="middle"
+                style={{ ...BALOO, fontSize: 40, fill: COR.tinta }}
+              >
+                {nomeDoItem(item)}
+              </text>
+            </g>
+          )
+        })}
+      </svg>
+      <div className="flex gap-2" role="img" aria-label={`Código: ${codigo.join(', ')}`}>
+        {codigo.map((numero, i) => (
+          <span
+            key={numero}
+            style={{
+              ...BALOO,
+              display: 'grid',
+              placeItems: 'center',
+              width: 60,
+              height: 68,
+              borderRadius: 16,
+              fontSize: 36,
+              color: COR.tinta,
+              background: i === quantas ? COR.amareloClaro : '#fff',
+              boxShadow: `inset 0 0 0 3px ${i === quantas ? COR.amarelo : COR.borda}`,
+            }}
+          >
+            {numero}
+          </span>
+        ))}
+      </div>
+    </div>
+  )
+}
+
 export function QuadroOrdenar({ q, v, travado, parado, marks, mudar }: PropsDoQuadro<'ordenar'>) {
   return (
     <div className="flex w-full flex-wrap items-center justify-center gap-5">
+      {q.pistas ? <Pistas pistas={q.pistas} /> : null}
+      {q.vidro ? <Vidro itens={q.itens} /> : null}
+      {q.roleta ? <Roleta itens={q.itens} codigo={q.roleta} quantas={v.length} /> : null}
       {q.folhas ? (
         <svg
           viewBox="-4 -4 388 288"
@@ -1278,8 +1498,8 @@ export function QuadroOrdenar({ q, v, travado, parado, marks, mudar }: PropsDoQu
 export function QuadroMalha({ q, v, travado, marks, mudar }: PropsDoQuadro<'malha'>) {
   const furo = q.modo === 'dobra'
   const lado = Math.min(76, 560 / q.colunas, 330 / q.linhas)
-  const eixoV = q.modo !== 'deslizar' && q.eixo === 'v'
-  const eixoH = q.modo !== 'deslizar' && q.eixo === 'h'
+  const eixoV = q.modo !== 'deslizar' && q.eixo !== 'h'
+  const eixoH = q.modo !== 'deslizar' && q.eixo !== 'v'
   return (
     <div className="flex justify-center">
       <div
@@ -1336,31 +1556,102 @@ export function QuadroMalha({ q, v, travado, marks, mudar }: PropsDoQuadro<'malh
             </button>
           )
         })}
-        {eixoV || eixoH ? (
+        {eixoV ? (
           <span
             aria-hidden="true"
             style={{
               position: 'absolute',
               pointerEvents: 'none',
-              ...(eixoV
-                ? {
-                    left: '50%',
-                    top: -12,
-                    bottom: -12,
-                    borderLeft: `6px ${furo ? 'dashed' : 'solid'} ${COR.rosa}`,
-                    marginLeft: -3,
-                  }
-                : {
-                    top: '50%',
-                    left: -12,
-                    right: -12,
-                    borderTop: `6px ${furo ? 'dashed' : 'solid'} ${COR.rosa}`,
-                    marginTop: -3,
-                  }),
+              left: '50%',
+              top: -12,
+              bottom: -12,
+              borderLeft: `6px ${furo ? 'dashed' : 'solid'} ${COR.rosa}`,
+              marginLeft: -3,
+            }}
+          />
+        ) : null}
+        {eixoH ? (
+          <span
+            aria-hidden="true"
+            style={{
+              position: 'absolute',
+              pointerEvents: 'none',
+              top: '50%',
+              left: -12,
+              right: -12,
+              borderTop: `6px ${furo ? 'dashed' : 'solid'} ${COR.rosa}`,
+              marginTop: -3,
             }}
           />
         ) : null}
       </div>
+    </div>
+  )
+}
+
+// ── Sobrepor ────────────────────────────────────────────────────────────────────────────────
+
+/** Uma figura parada e outra que anda por cima dela: o que as duas cobrem fica roxo. */
+export function QuadroSobrepor({ q, v, travado, parado, mudar }: PropsDoQuadro<'sobrepor'>) {
+  const [x, y] = [v[0] ?? 0, v[1] ?? 0]
+  const fixa = casasNoLugar(q, q.fixa.casas, q.fixa.lugar) ?? []
+  const anda = casasNoLugar(q, q.anda.casas, [x, y]) ?? []
+  const lado = Math.min(64, 560 / q.colunas, 330 / q.linhas)
+  const vai = (dx: number, dy: number, seta: string, para: string) => {
+    const cabe = x + dx >= 0 && y + dy >= 0 && casasNoLugar(q, q.anda.casas, [x + dx, y + dy])
+    return (
+      <Botao
+        label={`Levar para ${para}`}
+        disabled={travado || !cabe}
+        onClick={() => mudar([x + dx, y + dy])}
+      >
+        {seta}
+      </Botao>
+    )
+  }
+  return (
+    <div className="flex w-full flex-wrap items-center justify-center gap-6">
+      <div
+        role="img"
+        aria-label={`Malha com a figura ${q.fixa.nome} e a figura ${q.anda.nome}. ${anda.filter((casa) => fixa.includes(casa)).length} quadradinhos cobertos.`}
+        className="grid"
+        style={{
+          width: `min(${lado * q.colunas + 8}px, 78vw)`,
+          gridTemplateColumns: `repeat(${q.colunas}, 1fr)`,
+          border: `4px solid ${COR.tinta}`,
+          borderRadius: 12,
+          background: '#fff',
+        }}
+      >
+        {Array.from({ length: q.colunas * q.linhas }, (_, i) => {
+          const [a, b] = [fixa.includes(i), anda.includes(i)]
+          return (
+            <span
+              // biome-ignore lint/suspicious/noArrayIndexKey: casas fixas da malha
+              key={i}
+              style={{
+                aspectRatio: '1',
+                border: `1.5px solid ${COR.borda}`,
+                background:
+                  a && b ? HEX.roxo : a ? HEX[q.fixa.cor] : b ? HEX[q.anda.cor] : 'transparent',
+              }}
+            />
+          )
+        })}
+      </div>
+      {parado ? null : (
+        <div className="grid grid-cols-3 gap-2">
+          <span />
+          {vai(0, -1, '↑', 'cima')}
+          <span />
+          {vai(-1, 0, '←', 'a esquerda')}
+          <span />
+          {vai(1, 0, '→', 'a direita')}
+          <span />
+          {vai(0, 1, '↓', 'baixo')}
+          <span />
+        </div>
+      )}
     </div>
   )
 }

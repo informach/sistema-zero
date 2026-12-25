@@ -308,9 +308,9 @@ export const EXPLORADOR_I1_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
         },
       ),
       round(
-        'A Lia tem 35 figurinhas. O Téo tem 12 a mais que ela. Primeiro monte a barra do Téo.',
+        'A Debinha tem 35 figurinhas. O Dedé tem 12 a mais que ela. Primeiro monte a barra do Dedé.',
         [
-          'Primeiro descubra quanto o Téo tem.',
+          'Primeiro descubra quanto o Dedé tem.',
           'Junte primeiro as dezenas das duas barras. Depois, as unidades.',
         ],
         {
@@ -324,11 +324,11 @@ export const EXPLORADOR_I1_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
           mechanic: 'doispassos',
           answer: 82,
           whys: [
-            { value: 47, text: 'Esse é só o Téo. A pergunta é dos dois juntos.' },
-            { value: 70, text: 'Juntou duas Lias: o Téo tem 12 a mais.' },
-            { value: 59, text: 'O Téo também tem os 35 da Lia, além dos 12.' },
+            { value: 47, text: 'Esse é só o Dedé. A pergunta é dos dois juntos.' },
+            { value: 70, text: 'Contou 35 duas vezes. O Dedé tem 12 a mais que a Debinha.' },
+            { value: 59, text: 'O Dedé tem 35 e mais 12. Aqui ele só entrou com uma parte.' },
           ],
-          explanation: 'Primeiro o Téo: 47. Depois juntos: 82.',
+          explanation: 'Primeiro o Dedé: 47. Depois juntos: 82.',
         },
       ),
       round(

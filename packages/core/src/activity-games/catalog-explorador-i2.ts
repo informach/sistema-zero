@@ -1,4 +1,5 @@
 import type { FaiscaCatalogActivity, FaiscaCatalogRound } from './catalog'
+import { pecas, rodadaDoAno } from './explorador/ano-rodadas'
 import { EXPLORADOR_INTERMEDIARIO_STOPS } from './explorador-intermediario'
 import type { FaiscaCardOption, FaiscaGameConfig, FaiscaGameSolution } from './schemas'
 
@@ -24,6 +25,13 @@ const round = (
   solution,
 })
 
+/** Uma rodada com o quadro do conteúdo do ano, dentro de um jogo de 1 a 18. */
+const doAno = (
+  prompt: string,
+  hint: string | readonly string[],
+  { config, solution }: ReturnType<typeof rodadaDoAno>,
+) => round(prompt, hint, config, solution)
+
 const numbers = (...values: number[]): FaiscaCardOption[] =>
   values.map((value) => ({ kind: 'numero', value }))
 
@@ -45,30 +53,36 @@ export const EXPLORADOR_I2_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
     ...stop(5),
     slug: 'a-fita-do-metro-e-o-troco',
     rounds: [
-      round(
-        'Ponha as duas fitas no metro. As duas juntas chegam a 1 metro? Quanto falta?',
+      doAno(
+        'Pague 7 reais e 50 centavos com estas notas e moedas.',
         [
-          'Ponha a azul no zero e a rosa logo depois dela.',
-          'Primeiro vá do 83 até o 90. Depois, até o 100.',
+          'Comece pela nota de 5 reais. Quanto ainda falta?',
+          'Junte 50 centavos e mais 50 centavos. Quanto dá?',
         ],
-        {
-          mechanic: 'metro',
-          stage: 'objeto',
-          fitas: [
-            { cor: 'azul', cm: 45 },
-            { cor: 'rosa', cm: 38 },
-          ],
-          options: [17, 83, 27, 7],
-        },
-        {
-          mechanic: 'metro',
-          whys: whys(
-            [83, 'Oitenta e três é o que as fitas medem. Falta do 83 até o 100.'],
-            [27, 'Do 83 até o 90 são 7; do 90 até o 100, mais 10.'],
-            [7, 'Faltou o pedaço do 90 até o 100.'],
-          ),
-          explanation: 'Juntas medem 83. Do 83 até o 100 faltam 17 centímetros.',
-        },
+        rodadaDoAno(
+          {
+            tipo: 'medidas',
+            desenho: 'dinheiro',
+            alvo: 750,
+            rotulo: '7 reais e 50 centavos',
+            pecas: pecas(
+              [500, '5 reais'],
+              [200, '2 reais'],
+              [100, '1 real'],
+              [50, '50 centavos'],
+              [25, '25 centavos'],
+            ),
+          },
+          'Isso! 100 centavos formam 1 real: são 2 moedas de 50 centavos.',
+          {
+            depois: 'Quantas moedas de 50 centavos formam 1 real?',
+            cartas: [
+              ['2', ''],
+              ['4', 'Quatro são as moedas de 25 centavos.'],
+              ['50', 'Cinquenta é o valor de uma moeda. Conte as moedas.'],
+            ],
+          },
+        ),
       ),
       round(
         'O lanche custa 37 reais. A Debinha pagou com 50. O Dedé, no caixa, deu 13 de troco. Está certo?',

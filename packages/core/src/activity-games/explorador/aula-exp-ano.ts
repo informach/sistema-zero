@@ -44,6 +44,9 @@ export const DESENHOS_DA_PLANTA = [
   'parede',
 ] as const
 const nomeDaPlanta = { nome: curto, desenho: z.enum(DESENHOS_DA_PLANTA) }
+const ponto = z.tuple([xint(0, 11), xint(0, 6)]).readonly()
+/** Uma figura de quadradinhos, contada a partir do canto dela. */
+const casinhas = z.array(ponto).min(2).max(12).refine(xunique).readonly()
 const quatro = z.tuple([xint(0, 9), xint(0, 19), xint(0, 19), xint(0, 19)]).readonly()
 
 const quadro = z.discriminatedUnion('tipo', [
@@ -98,6 +101,15 @@ const quadro = z.discriminatedUnion('tipo', [
     alvo: xint(0, 9999),
     saltos: z.array(xint(1, 1000)).min(1).max(3).refine(xunique).readonly(),
     mostraAlvo: z.boolean(),
+    /** A mesma reta em pé, com os graus: o termômetro (Mirim 1). */
+    desenho: z.literal('termometro').optional(),
+    /** Lugares com nome que a pergunta já deu (“de manhã”, 18). */
+    pontos: z
+      .array(z.strictObject({ valor: xint(0, 9999), nome: curto }).readonly())
+      .min(1)
+      .max(3)
+      .readonly()
+      .optional(),
   }),
   /** Grupos iguais em fileiras. */
   z.strictObject({
@@ -125,18 +137,18 @@ const quadro = z.discriminatedUnion('tipo', [
   z.strictObject({
     tipo: z.literal('separar'),
     itens,
-    destinos: z.array(item).min(2).max(4).readonly(),
+    destinos: z.array(item).min(2).max(5).readonly(),
     pistas: z.array(xshortText).min(1).max(4).readonly().optional(),
     unico: z.boolean().optional(),
   }),
-  /** A malha: o espelho, a figura que desliza ou os furos do papel dobrado. */
+  /** A malha: o espelho, a figura que desliza ou os furos do papel dobrado (`vh`: duas vezes). */
   z.strictObject({
     tipo: z.literal('malha'),
     modo: z.enum(['espelho', 'deslizar', 'dobra']),
     colunas: xint(3, 10),
     linhas: xint(2, 6),
     modelo: casas,
-    eixo: z.enum(['v', 'h']).optional(),
+    eixo: z.enum(['v', 'h', 'vh']).optional(),
     desloca: z
       .tuple([xint(-9, 9), xint(-5, 5)])
       .readonly()
@@ -163,6 +175,22 @@ const quadro = z.discriminatedUnion('tipo', [
       .max(6)
       .readonly()
       .optional(),
+    pistas: z.array(xshortText).min(1).max(4).readonly().optional(),
+    /** As figuras estão coladas num vidro, nesta ordem: a criança dá a ordem de quem vê por trás. */
+    vidro: z.literal(true).optional(),
+    /** A roleta: o item 1 é o número 1, o item 2 é o número 2… e este é o código a trocar. */
+    roleta: z.array(xint(1, 8)).min(3).max(8).refine(xunique).readonly().optional(),
+  }),
+  /**
+   * Comparar o lugar que duas figuras ocupam pondo uma em cima da outra (EF03MA21). A jogada é a
+   * casa do canto da figura que anda: `[x, y]`. Está certo quando não dá para cobrir mais.
+   */
+  z.strictObject({
+    tipo: z.literal('sobrepor'),
+    colunas: xint(4, 12),
+    linhas: xint(3, 7),
+    fixa: z.strictObject({ nome: curto, cor, casas: casinhas, lugar: ponto }).readonly(),
+    anda: z.strictObject({ nome: curto, cor, casas: casinhas, lugar: ponto }).readonly(),
   }),
   /** Encher o saco para a frase ficar verdadeira. */
   z.strictObject({
@@ -344,6 +372,16 @@ type Falta = Readonly<{ fala: string; marks?: readonly string[] }>
 export const CASAS_DO_ANO = ['milhar', 'centena', 'dezena', 'unidade'] as const
 const CASAS_NO_PLURAL = ['milhares', 'centenas', 'dezenas', 'unidades'] as const
 const PESO = [1000, 100, 10, 1] as const
+const LUGAR = [
+  'primeira',
+  'segunda',
+  'terceira',
+  'quarta',
+  'quinta',
+  'sexta',
+  'sétima',
+  'oitava',
+] as const
 /** Quanto vale o que está nas casas do material de base dez. */
 export const valorDosBlocos = (v: readonly number[]) =>
   PESO.reduce<number>((total, peso, i) => total + peso * (v[i] ?? 0), 0)
@@ -360,19 +398,54 @@ export function alvoDaMalha(q: Malha): readonly number[] | null {
   for (const casa of q.modelo) {
     const x = casa % q.colunas
     const y = Math.floor(casa / q.colunas)
-    let nx = x
-    let ny = y
-    if (q.modo === 'deslizar') {
-      nx = x + (q.desloca?.[0] ?? 0)
-      ny = y + (q.desloca?.[1] ?? 0)
-    } else if (q.eixo === 'h') ny = q.linhas - 1 - y
-    else nx = q.colunas - 1 - x
-    if (nx < 0 || ny < 0 || nx >= q.colunas || ny >= q.linhas) return null
-    const nova = ny * q.colunas + nx
-    if (q.modelo.includes(nova)) return null
-    saida.push(nova)
+    const [vx, vy] = [q.colunas - 1 - x, q.linhas - 1 - y]
+    const novas: (readonly [number, number])[] =
+      q.modo === 'deslizar'
+        ? [[x + (q.desloca?.[0] ?? 0), y + (q.desloca?.[1] ?? 0)]]
+        : q.eixo === 'h'
+          ? [[x, vy]]
+          : q.eixo === 'vh'
+            ? [
+                [vx, y],
+                [x, vy],
+                [vx, vy],
+              ]
+            : [[vx, y]]
+    for (const [nx, ny] of novas) {
+      if (nx < 0 || ny < 0 || nx >= q.colunas || ny >= q.linhas) return null
+      const nova = ny * q.colunas + nx
+      if (q.modelo.includes(nova) || saida.includes(nova)) return null
+      saida.push(nova)
+    }
   }
   return saida.sort((a, b) => a - b)
+}
+
+type Sobrepor = Extract<QuadroDoAno, { tipo: 'sobrepor' }>
+/** As casas da figura que anda, no lugar `[x, y]`; `null` se ela sai da malha. */
+export function casasNoLugar(
+  q: Pick<Sobrepor, 'colunas' | 'linhas'>,
+  casas: readonly (readonly [number, number])[],
+  [x, y]: readonly [number, number],
+): readonly number[] | null {
+  if (casas.some(([cx, cy]) => x + cx >= q.colunas || y + cy >= q.linhas)) return null
+  return casas.map(([cx, cy]) => (y + cy) * q.colunas + x + cx)
+}
+/** Quantas casas uma figura cobre da outra com a que anda em `[x, y]`; -1 fora da malha. */
+function cobertas(q: Sobrepor, x: number, y: number): number {
+  const fixa = casasNoLugar(q, q.fixa.casas, q.fixa.lugar)
+  const anda = casasNoLugar(q, q.anda.casas, [x, y])
+  return fixa && anda ? anda.filter((casa) => fixa.includes(casa)).length : -1
+}
+/** O lugar que mais cobre (o primeiro, da esquerda para a direita, de cima para baixo). */
+function melhorLugar(q: Sobrepor): readonly [x: number, y: number, casas: number] {
+  let melhor: readonly [number, number, number] = [0, 0, -1]
+  for (let y = 0; y < q.linhas; y++)
+    for (let x = 0; x < q.colunas; x++) {
+      const n = cobertas(q, x, y)
+      if (n > melhor[2]) melhor = [x, y, n]
+    }
+  return melhor
 }
 
 type Planta = Extract<QuadroDoAno, { tipo: 'planta' }>
@@ -509,6 +582,8 @@ function inicial(q: QuadroDoAno): number[] {
     }
     case 'planta':
       return (q.modo === 'montar' && q.pecas?.map(() => -1)) || []
+    case 'sobrepor':
+      return [...q.anda.lugar]
     case 'contas':
       return Array.from({ length: q.quantas * 2 }, () => 0)
     case 'problema':
@@ -545,6 +620,8 @@ function impossivel(q: QuadroDoAno, v: readonly number[]): boolean {
       return lista(q.colunas * q.linhas, 59) || v.some((x) => q.modelo.includes(x))
     case 'ordenar':
       return lista(q.itens.length, q.itens.length)
+    case 'sobrepor':
+      return v.length !== 2 || cobertas(q, v[0] ?? 0, v[1] ?? 0) < 0
     case 'saco':
       return cada(q.cores.length, 0, q.total)
     case 'pesquisa':
@@ -728,15 +805,36 @@ function falta(
     case 'ordenar': {
       if (v.length < q.itens.length) return { fala: 'Toque em todas, na ordem.', marks: ['ordem'] }
       const errado = v.findIndex((qual, i) => qual !== s.certo?.[i])
-      return errado < 0
-        ? null
-        : {
-            fala: q.folhas
-              ? 'Olhe onde uma folha tapa a outra: a que está inteira está por cima.'
-              : 'A ordem mudou em algum lugar. Compare uma com a vizinha.',
-            marks: [`item-${v[errado]}`],
-          }
+      if (errado < 0) return null
+      const marks = [`item-${v[errado]}`]
+      if (q.folhas)
+        return {
+          fala: 'Olhe onde uma folha tapa a outra: a que está inteira está por cima.',
+          marks,
+        }
+      if (q.vidro)
+        return {
+          fala: 'Quem vê por trás troca os lados: a figura da ponta direita aparece na esquerda.',
+          marks,
+        }
+      if (q.roleta)
+        return {
+          fala: `Olhe a roleta: a ${LUGAR[errado]} letra é a do número ${q.roleta[errado]}.`,
+          marks,
+        }
+      return {
+        fala:
+          s.porItem?.[v[errado] ?? 0] ||
+          (q.pistas
+            ? 'Leia as pistas de novo. Uma delas não combina com esta ordem.'
+            : 'A ordem mudou em algum lugar. Compare uma com a vizinha.'),
+        marks,
+      }
     }
+    case 'sobrepor':
+      return cobertas(q, v[0] ?? 0, v[1] ?? 0) === melhorLugar(q)[2]
+        ? null
+        : { fala: 'Ainda dá para cobrir mais. Leve uma figura bem em cima da outra.', marks: [] }
     case 'saco': {
       const total = soma(v)
       if (total !== q.total)
@@ -955,6 +1053,8 @@ export function jogadaCertaDoAno(
       return q.categorias.map((_, i) => q.respostas.filter((r) => r === i).length)
     case 'pares':
       return [Math.floor(q.quantos / 2)]
+    case 'sobrepor':
+      return melhorLugar(q).slice(0, 2)
     case 'latino':
       return completos(q, 1)[0] ?? null
     case 'planta': {
@@ -1023,7 +1123,19 @@ const logica = defineExplorador(
           return [['quadro'], 'Diga o eixo do espelho ou para onde a figura desliza.']
         if (q.modelo.some((casa) => casa >= q.colunas * q.linhas) || !alvoDaMalha(q))
           return [['quadro'], 'O desenho e a resposta precisam caber na malha, sem se cruzar.']
+        if (q.eixo === 'vh' && q.modo !== 'dobra')
+          return [['quadro', 'eixo'], 'Só o papel se dobra duas vezes.']
       }
+      if (q.tipo === 'sobrepor') {
+        if (
+          !casasNoLugar(q, q.fixa.casas, q.fixa.lugar) ||
+          !casasNoLugar(q, q.anda.casas, q.anda.lugar)
+        )
+          return [['quadro'], 'As duas figuras precisam caber na malha.']
+        if (q.fixa.cor === q.anda.cor) return [['quadro'], 'Cada figura tem a sua cor.']
+      }
+      if (q.tipo === 'reta' && q.pontos?.some(({ valor }) => valor < q.min || valor > q.max))
+        return [['quadro', 'pontos'], 'O lugar com nome precisa caber na reta.']
       if (
         q.tipo === 'reta' &&
         (q.min >= q.max || [q.inicio, q.alvo].some((n) => n < q.min || n > q.max))
@@ -1054,6 +1166,15 @@ const logica = defineExplorador(
       if (q.tipo === 'ordenar' && q.folhas) {
         if (q.folhas.length !== q.itens.length || !xunique(q.folhas.map((f) => f.item)))
           return [['quadro'], 'Cada folha da pilha é um item.']
+      }
+      if (q.tipo === 'ordenar') {
+        if ([q.folhas, q.vidro, q.roleta].filter(Boolean).length > 1)
+          return [['quadro'], 'Só um desenho por vez: as folhas, o vidro ou a roleta.']
+        if (
+          q.roleta &&
+          (q.roleta.length !== q.itens.length || q.roleta.some((n) => n > q.itens.length))
+        )
+          return [['quadro', 'roleta'], 'O código usa uma vez cada número da roleta.']
       }
       if (
         q.tipo === 'blocos' &&
@@ -1097,6 +1218,11 @@ const logica = defineExplorador(
         if (q.unico && !xunique(s.certo)) return 'Cada peça vai para um lugar diferente.'
       } else if (q.tipo === 'ordenar') {
         if (s.certo?.length !== q.itens.length || !xunique(s.certo)) return 'Diga a ordem certa.'
+        const ultimo = q.itens.length - 1
+        if (q.vidro && s.certo.some((qual, i) => qual !== ultimo - i))
+          return 'Por trás do vidro, a ordem é ao contrário.'
+        if (q.roleta && s.certo.some((qual, i) => qual !== (q.roleta?.[i] ?? 0) - 1))
+          return 'A ordem certa é a do código da roleta.'
       } else if (q.tipo === 'tabela') {
         if (s.certo?.length !== 2) return 'Diga a linha e a coluna certas.'
       } else if (s.certo) return 'Este quadro calcula a própria resposta.'

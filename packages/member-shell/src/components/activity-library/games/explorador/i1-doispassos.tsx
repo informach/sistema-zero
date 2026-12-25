@@ -19,8 +19,8 @@ import type { ExploradorGameProps } from './tipos'
  * I04 · Histórias em dois passos (protótipo `I04-DoisPassos`, largo e celular). R1: a fila de
  * crianças (no celular, 3 linhas de 5 ligadas pela trilha) e as etiquetas do Dedé e da
  * Debinha: arrastar (ou tocar e tocar) para os lugares; tocar numa criança conta a partir da ponta
- * mais perto. Com os dois certos, quem está entre acende e as cartas aparecem. R2: a barra da Lia
- * e a do Téo, montada com peças de 10 e de 1 (tocar na barra do Téo devolve a última); com a barra
+ * mais perto. Com os dois certos, quem está entre acende e as cartas aparecem. R2: a barra da Debinha
+ * e a do Dedé, montada com peças de 10 e de 1 (tocar na barra do Dedé devolve a última); com a barra
  * certa, “Juntar as barras” e as cartas. Brinquedo do cartão: caixas iguais com − e +.
  */
 export function DoisPassosView(props: ExploradorGameProps<'doispassos'>) {
@@ -388,7 +388,7 @@ function Fila({
   )
 }
 
-// ── R2: as barras da Lia e do Téo ────────────────────────────────────────────────────────
+// ── R2: as barras da Debinha e do Dedé ────────────────────────────────────────────────────────
 
 const BARRAS = {
   largo: {
@@ -476,19 +476,19 @@ function Barras({
     if (parado || pronto) return
     if (tot + v > 59) return onSay('Não cabe mais na barra.')
     onPlay({ ...play, teo: [...teo, v] })
-    if (tot + v === lia + more) onSay(`O Téo tem ${lia + more}! Agora junte as barras.`)
+    if (tot + v === lia + more) onSay(`O Dedé tem ${lia + more}! Agora junte as barras.`)
     else onSay(String(tot + v))
   }
   function tirarPeca() {
     if (parado) return
-    if (pronto) return onSay(`A barra do Téo já está pronta: ${tot}.`)
-    if (!teo.length) return onSay('Toque nas peças para montar a barra do Téo.')
+    if (pronto) return onSay(`A barra do Dedé já está pronta: ${tot}.`)
+    if (!teo.length) return onSay('Toque nas peças para montar a barra do Dedé.')
     onPlay({ ...play, teo: teo.slice(0, -1) })
   }
   function juntar() {
     if (parado) return
     onPlay({ ...play, juntou: true })
-    onSay('Uma barra só: a Lia e o Téo juntos.')
+    onSay('Uma barra só: a Debinha e o Dedé juntos.')
   }
   const drag = useFaiscaDrag((item, target) => {
     if (target === 'teo' && (item === 'dez' || item === 'um')) porPeca(item === 'dez' ? 10 : 1)
@@ -544,30 +544,30 @@ function Barras({
           tamanho={L.fl}
           cor={COR.azulEscuro}
           style={{ ...BALOO, ...em(8, 78) }}
-        >{`Lia: ${lia}`}</RotuloI>,
+        >{`Debinha: ${lia}`}</RotuloI>,
         <RotuloI
           key="t"
           tamanho={L.fl}
           cor={pronto ? COR.verdeEscuro : '#c2410c'}
           style={{ ...BALOO, ...em(8, 142) }}
-        >{`Téo: ${tot}`}</RotuloI>,
+        >{`Dedé: ${tot}`}</RotuloI>,
       ]
     : [
         <RotuloI
           key="l"
           tamanho={L.fl}
           cor={COR.azulEscuro}
-          style={{ ...BALOO, ...em(28, L.lb + 8) }}
+          style={{ ...BALOO, ...em(12, L.lb + 8) }}
         >
-          Lia
+          Debinha
         </RotuloI>,
         <RotuloI
           key="t"
           tamanho={L.fl}
           cor={pronto ? COR.verdeEscuro : '#c2410c'}
-          style={{ ...BALOO, ...em(28, L.tr + L.trh / 2 - 13), zIndex: 5 }}
+          style={{ ...BALOO, ...em(12, L.tr + L.trh / 2 - 13), zIndex: 5 }}
         >
-          Téo
+          Dedé
         </RotuloI>,
         <RotuloI
           key="l2"
@@ -611,8 +611,8 @@ function Barras({
         type="button"
         aria-label={
           id === 'dez'
-            ? 'Barra de 10: toque para pôr na barra do Téo'
-            : 'Quadradinho de 1: toque para pôr na barra do Téo'
+            ? 'Barra de 10: toque para pôr na barra do Dedé'
+            : 'Quadradinho de 1: toque para pôr na barra do Dedé'
         }
         disabled={parado}
         onPointerDown={b.onPointerDown}
@@ -662,7 +662,7 @@ function Barras({
         <button
           type="button"
           data-fg-drop="teo"
-          aria-label={`Barra do Téo com ${tot}. Toque para tirar a última peça.`}
+          aria-label={`Barra do Dedé com ${tot}. Toque para tirar a última peça.`}
           disabled={parado}
           onClick={tirarPeca}
           className={cn(acesoTeo && 'fg-wrong')}
@@ -707,7 +707,7 @@ function Barras({
         {pronto ? null : (
           <>
             <RotuloI tamanho={retrato ? 15 : 19} style={em(B.x, B.ty)}>
-              Toque ou arraste para a barra do Téo:
+              Toque ou arraste para a barra do Dedé:
             </RotuloI>
             {banco}
           </>

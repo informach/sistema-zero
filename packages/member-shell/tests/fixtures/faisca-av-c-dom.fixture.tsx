@@ -7,6 +7,7 @@ import {
 import type { FaiscaCatalogRound } from '@sistemazero/core/activity-games/catalog'
 import { FAISCA_AVANCADO_ACTIVITIES } from '@sistemazero/core/activity-games/catalog-avancado'
 import { evaluateFaiscaGame } from '@sistemazero/core/activity-games/evaluate'
+import { rodadaAntigaDaFaisca } from '../../../core/tests/fixtures/faisca-rodadas-antigas'
 import { AVC_RITMO } from '../../src/components/activity-library/games/av-c-comum'
 import { avCardFigureC } from '../../src/components/activity-library/games/av-jogos-c'
 import { FaiscaGameFields } from '../../src/components/activity-library/games/faisca-game-fields'
@@ -143,8 +144,8 @@ test('09 R1: conta as quatro luas e escolhe 4; a lua fora e a carta dos dias', a
   await game.close()
 })
 
-test('09 R2: os dois vizinhos do sábado; o dia errado e o Achei cedo', async () => {
-  const game = await mount(round(9, 1))
+test('09 R2 (de antes): os dois vizinhos do sábado; o dia errado e o Achei cedo', async () => {
+  const game = await mount(rodadaAntigaDaFaisca('a9.2'))
   await game.tap('Sábado')
   expect(game.said.at(-1)).toBe('No sábado não é. O passeio é um dia antes ou um dia depois.')
   await game.tap('Sexta')
@@ -266,7 +267,7 @@ test('10 R3: o cartão das cadeiras e o brinquedo das pistas', async () => {
   await expectStill(item)
   const toy = await mount(item, 'toy')
   const sentar = async (cadeiras: readonly string[]) => {
-    for (const [i, nome] of ['Téo', 'Lia', 'Bia'].entries()) {
+    for (const [i, nome] of ['Dedé', 'Debinha', 'Zappy'].entries()) {
       if (slotOf(toy.state())[i] !== null) await toy.tap(nome)
       await toy.tap(nome)
       await toy.tap(`Cadeira ${cadeiras[i]}`)

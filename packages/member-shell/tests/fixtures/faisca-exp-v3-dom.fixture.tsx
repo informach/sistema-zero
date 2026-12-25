@@ -7,6 +7,7 @@ import {
 import type { FaiscaCatalogRound } from '@sistemazero/core/activity-games/catalog'
 import { EXPLORADOR_V3_ACTIVITIES } from '@sistemazero/core/activity-games/catalog-explorador-v3'
 import { evaluateFaiscaGame } from '@sistemazero/core/activity-games/evaluate'
+import { rodadaAntiga } from '../../../core/tests/fixtures/explorador-rodadas-antigas'
 import { exploradorCardFigure } from '../../src/components/activity-library/games/explorador'
 import {
   PedidoDaVez,
@@ -373,8 +374,8 @@ test('V11 R1: conta, corta na diagonal, vira, escolhe 6 e o porquê', async () =
   await game.close()
 })
 
-test('V11 R2: “Não vale”, corta na linha da ponta, vira os dois e escolhe 6', async () => {
-  const item = round(11, 1)
+test('V11 R2 (de antes): “Não vale”, corta na linha da ponta, vira os dois e escolhe 6', async () => {
+  const item = rodadaAntiga('a11.2')
   const game = await mount(item)
   game.noDots()
   await game.tap('Retângulo com o triângulo torto')
@@ -397,8 +398,8 @@ test('V11 R2: “Não vale”, corta na linha da ponta, vira os dois e escolhe 6
   await game.close()
 })
 
-test('V11 R2: “Vale sempre” devolve o engano do Dedé', async () => {
-  const item = round(11, 1)
+test('V11 R2 (de antes): “Vale sempre” devolve o engano do Dedé', async () => {
+  const item = rodadaAntiga('a11.2')
   const game = await mount(item)
   await game.tap('Está certo')
   expect(game.evaluate()).toMatchObject({
@@ -411,8 +412,8 @@ test('V11 R2: “Vale sempre” devolve o engano do Dedé', async () => {
   await game.close()
 })
 
-test('V11 R3: o cartão (10) e o brinquedo do 5 × 4', async () => {
-  const item = round(11, 2)
+test('V11 R3 (de antes): o cartão (10) e o brinquedo do 5 × 4', async () => {
+  const item = rodadaAntiga('a11.3')
   expectCard(item, 2, 0, 'Esse é o retângulo inteiro.')
   await expectStill(item)
   const toy = await mount(item, 'toy')

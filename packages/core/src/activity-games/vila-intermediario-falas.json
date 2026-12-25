@@ -1,7 +1,7 @@
 {
   "trade": [
-    "Veja o que Léo quer receber.",
-    "Ofereça o pão e veja o que Léo responde.",
+    "Veja o que Dedé quer receber.",
+    "Ofereça o pão e veja o que Dedé responde.",
     "Agora ofereça as moedas e compare."
   ],
   "bag": [
@@ -46,8 +46,8 @@
   ],
   "half": [
     "Observe o pote com as fichas.",
-    "Selecione o pote de Lia.",
-    "Uma ficha passou para Léo. Veja os dois lados."
+    "Selecione o pote de Debinha.",
+    "Uma ficha passou para Dedé. Veja os dois lados."
   ],
   "discount": [
     "Comece pelo preço da loja.",
@@ -103,5 +103,10 @@
     "O cofre já tinha moedas.",
     "O primeiro ganho se juntou ao saldo.",
     "Agora compare os ganhos com o saldo final."
+  ],
+  "order": [
+    "Procure o que veio primeiro.",
+    "Ontem veio primeiro. Ele ganhou o número 1.",
+    "Hoje veio depois. A fila ficou pronta."
   ]
 }

@@ -223,28 +223,28 @@ export const EXPLORADOR_V5_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
         },
       ),
       round(
-        'Com 12 quadradinhos, quantos retângulos diferentes dá para montar? O deitado e o em pé contam como um.',
+        'Com 24 quadradinhos, quantos retângulos diferentes dá para montar? O deitado e o em pé contam como um.',
         'Tente larguras 1, 2, 3… O deitado conta como o em pé.',
         {
           mechanic: 'perimetro',
           stage: 'brinquedo',
-          area: 12,
+          area: 24,
           card: {
-            options: numbers(6, 12, 3, 2, 4),
-            toyPrompt: 'Mude a largura e guarde no álbum cada retângulo de 12 quadradinhos.',
+            options: numbers(8, 24, 4, 3, 5),
+            toyPrompt: 'Mude a largura e guarde no álbum cada retângulo de 24 quadradinhos.',
           },
         },
         {
           mechanic: 'perimetro',
-          explanation: 'Isso! 1 por 12, 2 por 6 e 3 por 4: são 3.',
+          explanation: 'Isso! 1 por 24, 2 por 12, 3 por 8 e 4 por 6: são 4.',
           card: {
             answer: 2,
             reasons: reasons(
               'Contou deitado e em pé como diferentes.',
-              '12 são os quadradinhos.',
+              '24 são os quadradinhos.',
               '',
               'Faltou um. Teste as larguras 1, 2, 3 e 4.',
-              'Com largura 5 sobra quadradinho: não fecha.',
+              'Com largura 5 sobram quadradinhos: não fecha.',
             ),
           },
         },

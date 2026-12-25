@@ -36,6 +36,7 @@ import { evaluateActivityInteraction } from '../src/activity-interactions/evalua
 import { diagnoseActivityDraft } from '../src/activity-library'
 import { materializeActivityManifestContent } from '../src/activity-manifests/conversion'
 import { parseActivityManifestJson } from '../src/activity-manifests/schemas'
+import { rodadaAntigaDaFaisca } from './fixtures/faisca-rodadas-antigas'
 
 const at = (number: number, index: number): FaiscaCatalogRound => {
   const item = FAISCA_FINANCAS_BASICO_ACTIVITIES.find((entry) => entry.number === number)?.rounds[
@@ -140,7 +141,7 @@ describe('mercado', () => {
   })
 
   test('o pedido da vovó e a sobra', () => {
-    const item = at(1, 1)
+    const item = rodadaAntigaDaFaisca('f1.2')
     passes(item, { cart: ['maca', 'maca', 'banana'], answer: 2 })
     expect(notYet(item, { cart: ['maca', 'banana'], answer: null })).toContain('Falta')
     notYet(item, { cart: ['maca', 'maca', 'banana', 'banana'], answer: null })
@@ -176,8 +177,9 @@ describe('mercado', () => {
   test('duas barracas: só a mais barata deixa sobrar mais', () => {
     passes(at(4, 0), { cart: ['suco-lua'] })
     expect(notYet(at(4, 0), { cart: ['suco-sol'] })).toContain('sobrar')
-    passes(at(4, 1), { cart: ['suco-lua', 'pao-sol'] })
-    notYet(at(4, 1), { cart: ['suco-lua', 'pao-lua'] })
+    const cadaUma = rodadaAntigaDaFaisca('f4.2')
+    passes(cadaUma, { cart: ['suco-lua', 'pao-sol'] })
+    notYet(cadaUma, { cart: ['suco-lua', 'pao-lua'] })
     passes(at(4, 2), { cart: ['maca-lua', 'suco-sol', 'pao-sol'], answer: 1 })
     notYet(at(4, 2), { cart: ['maca-lua', 'suco-sol', 'pao-sol'], answer: 0 })
     passes(at(9, 1), { cart: ['banana-lua', 'banana-lua'], answer: 2 })
@@ -244,7 +246,7 @@ describe('quando confere', () => {
   test('os potes têm botão; mercado decide na carta; mochila ao encher', () => {
     expect(faiscaGameHasCheckButton(at(7, 0).config)).toBe(true)
     expect(faiscaGameHasCheckButton(at(1, 0).config)).toBe(false)
-    const mercado = at(1, 1)
+    const mercado = rodadaAntigaDaFaisca('f1.2')
     expect(
       faiscaGameDecides(
         mercado.config,

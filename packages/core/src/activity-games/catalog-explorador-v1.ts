@@ -422,8 +422,8 @@ export const EXPLORADOR_V1_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
         { mechanic: 'duasvezes', explanation: 'Dois problemas, a mesma resposta: 8.' },
       ),
       round(
-        'Numa fila, o Téo é o 6º da esquerda e o 4º da direita. Quantas crianças há na fila?',
-        'Conte da direita até o Téo. Ele conta nas duas pontas.',
+        'Numa fila, o Dedé é o 6º da esquerda e o 4º da direita. Quantas crianças há na fila?',
+        'Conte da direita até o Dedé. Ele conta nas duas pontas.',
         {
           mechanic: 'duasvezes',
           stage: 'brinquedo',
@@ -433,19 +433,19 @@ export const EXPLORADOR_V1_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
           direita: 4,
           card: {
             options: numbers(10, 9, 11, 8, 2),
-            toyPrompt: 'O Téo é o 6º da esquerda. Use mais e menos até ele ficar 4º da direita.',
+            toyPrompt: 'O Dedé é o 6º da esquerda. Use mais e menos até ele ficar 4º da direita.',
           },
         },
         {
           mechanic: 'duasvezes',
-          explanation: 'Isso! O Téo está nas duas contagens: 6 + 4 − 1 = 9.',
+          explanation: 'Isso! O Dedé está nas duas contagens: 6 + 4 − 1 = 9.',
           card: {
             answer: 1,
             reasons: reasons(
-              'Somou 6 + 4: o Téo entrou duas vezes.',
+              'Somou 6 + 4: o Dedé entrou duas vezes.',
               '',
-              'O Téo entra uma vez, não duas a mais.',
-              'Tirou o Téo duas vezes: ele está na fila.',
+              'O Dedé entra uma vez, não duas a mais.',
+              'Tirou o Dedé duas vezes: ele está na fila.',
               'Dois é a diferença entre 6 e 4.',
             ),
           },

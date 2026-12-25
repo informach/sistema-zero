@@ -40,7 +40,7 @@
 
 [cheerful, celebrating voice] Balança reta! Quatro de cada lado.
 
-[warm, playful voice] Passe maçãs de um prato para o outro até a balança ficar reta.
+[warm, playful voice] Agora tem mais maçãs! Deixe a balança reta de novo.
 
 [gentle, encouraging voice] Passe uma de cada vez e olhe a balança.
 
@@ -118,11 +118,11 @@
 
 [cheerful, celebrating voice] Isso! A peça grande e o quadradinho cobriram tudo.
 
-[warm, playful voice] Três peças! Uma precisa girar. Toque nela.
+[warm, playful voice] Agora o quadrado é grande. Cubra com as duas peças. Se precisar, gire uma delas.
 
-[gentle, encouraging voice] A peça roxa fica em pé. Toque nela para girar.
+[gentle, encouraging voice] Ponha a peça verde primeiro. Olhe o buraco que sobra. Gire a roxa até ficar igual a ele.
 
-[cheerful, celebrating voice] Isso! A peça roxa girou e ficou em pé.
+[cheerful, celebrating voice] Isso! Duas peças formaram um quadrado grande.
 
 [warm, playful voice] Encoste as duas cobrinhas na parede. Qual é a maior?
 
@@ -130,11 +130,11 @@
 
 [cheerful, celebrating voice] Isso! A laranja tem sete blocos, a verde tem cinco.
 
-[warm, playful voice] Encoste as duas na parede. Quantos blocos a laranja tem a mais?
+[warm, playful voice] A jarra cheia enche quatro copos. O balde cheio enche seis copos. Onde cabe mais água?
 
-[gentle, encouraging voice] Conte os blocos que sobram na laranja.
+[gentle, encouraging voice] Conte os copos da jarra. Depois conte os copos do balde.
 
-[cheerful, celebrating voice] Isso! Sobram dois blocos na laranja.
+[cheerful, celebrating voice] Isso! O balde enche seis copos, a jarra enche quatro. No balde cabe mais.
 
 [warm, playful voice] Qual cobrinha é maior? Olhe bem! Depois encoste as duas na parede.
 
@@ -142,13 +142,7 @@
 
 [cheerful, celebrating voice] Isso! A verde ia mais longe, mas a laranja é maior: tem dois blocos a mais.
 
-[warm, playful voice] Conte a história da plantinha. Toque na figura que vem primeiro. Depois toque na casinha 1.
-
-[gentle, encouraging voice] O que vem primeiro: a sementinha ou a flor?
-
-[cheerful, celebrating voice] Isso! Semente, broto, planta e flor.
-
-[warm, playful voice] Arrume o dia do Zappy: do amanhecer até a noite.
+[warm, playful voice] Arrume o dia do Zappy, do amanhecer até a noite. Toque na figura que vem primeiro. Depois toque na casinha 1.
 
 [gentle, encouraging voice] O dia começa quando o sol nasce. O Zappy está tomando café. Ache essa figura.
 
@@ -159,6 +153,12 @@
 [gentle, encouraging voice] Do ovinho na folha sai uma lagarta. Que figura vem depois dela?
 
 [cheerful, celebrating voice] Isso! Ovinhos, lagarta, casulo e borboleta. O pintinho é de outra história.
+
+[warm, playful voice] São três horas: hora do lanche. O ponteiro pequeno mostra a hora. Qual relógio mostra três horas?
+
+[gentle, encouraging voice] Ache o número três no relógio. O ponteiro pequeno e rosa aponta para ele.
+
+[cheerful, celebrating voice] Isso! O ponteiro pequeno está no três e o grande no doze: três horas.
 
 [warm, playful voice] Quem é o monstrinho escondido? Ele é verde e tem chifres. Toque para riscar quem não é.
 
@@ -190,27 +190,27 @@
 
 [cheerful, celebrating voice] Isso! Pode sair estrela, e pode sair lua.
 
-[warm, playful voice] Arrume o saquinho para ter certeza de que vai sair estrela. Toque para tirar ou pôr de volta.
+[warm, playful voice] Deixe o saquinho de um jeito que só saia estrela.
 
 [gentle, encouraging voice] Toque nas luas para tirar do saquinho.
 
 [cheerful, celebrating voice] Isso! Sem luas no saquinho, só pode sair estrela.
 
-[warm, playful voice] Faça rodinhas em volta das maçãs: cada rodinha com 2 maçãs.
+[warm, playful voice] Toque em duas maçãs para fazer uma rodinha. Se quiser, desenhe com o dedo.
 
-[gentle, encouraging voice] Faça uma roda em volta de 2 maçãs. Depois mais 2...
+[gentle, encouraging voice] Escolha duas maçãs. Depois mais duas, até acabar.
 
 [cheerful, celebrating voice] Isso! Três rodinhas de duas maçãs.
 
-[warm, playful voice] Agora faça rodinhas de 3 estrelas. Quantas vão sobrar?
+[warm, playful voice] Os amigos votaram no bicho preferido. Cada carinha é um voto. Qual bicho teve mais votos?
 
-[gentle, encouraging voice] Faça rodas em volta de 3 estrelas.
+[gentle, encouraging voice] Olhe a coluna mais alta. Se quiser, conte as carinhas de cada bicho.
 
-[cheerful, celebrating voice] Isso! Duas rodinhas de três, e sobrou uma estrela.
+[cheerful, celebrating voice] Isso! O coelho teve cinco votos. A coluna dele é a mais alta.
 
-[warm, playful voice] Tem mais gatinhos ou mais peixinhos? Ligue cada gatinho a um peixinho com uma linha.
+[warm, playful voice] Tem mais gatinhos ou mais peixinhos? Ligue cada gatinho a um peixinho.
 
-[gentle, encouraging voice] Risque uma linha de um gatinho até um peixinho.
+[gentle, encouraging voice] Toque em um gatinho e depois em um peixinho.
 
 [cheerful, celebrating voice] Isso! Um gatinho ficou sem peixe: tem mais gatinhos, mesmo os peixes ocupando mais espaço.
 
@@ -220,11 +220,11 @@
 
 [cheerful, celebrating voice] Isso! Três embaixo e um em cima: quatro cubinhos.
 
-[warm, playful voice] Uma escada! Quantos cubinhos foram usados?
+[warm, playful voice] Uma barra tem dez cubinhos. Quantos cubinhos tem aqui ao todo?
 
-[gentle, encouraging voice] Tem cubinhos embaixo dos degraus! Gire ou separe.
+[gentle, encouraging voice] A barra já tem dez. Conte os soltos a partir dela: onze, doze…
 
-[cheerful, celebrating voice] Isso! Três, mais dois, mais um: seis cubinhos.
+[cheerful, celebrating voice] Isso! Dez da barra e mais três soltos: treze cubinhos.
 
 [warm, playful voice] Um cubão! Quantos cubinhos tem? Cuidado com o que está escondido.
 

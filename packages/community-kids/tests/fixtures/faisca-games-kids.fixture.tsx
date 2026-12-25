@@ -429,7 +429,7 @@ test('Aprender abre a mesma trilha de 13 jogos com progresso, revisão e volta �
   )
 })
 
-test('o Intermediário abre com o que a parada treina, o cartão A–E e o jogo do Básico para rever', async () => {
+test('o Intermediário abre com o que a parada treina, o cartão de desafio e o jogo do Básico para rever', async () => {
   const onibus = FAISCA_INTERMEDIARIO_ACTIVITIES[1] as never
   network((url) =>
     url.includes('/tentativas?')
@@ -438,7 +438,7 @@ test('o Intermediário abre com o que a parada treina, o cartão A–E e o jogo 
   )
   render(<ActivitySheet {...props} />)
   await screen.findByRole('button', { name: 'Vamos!' })
-  expect(screen.getByLabelText(/Cartão A–E/)).toBeTruthy()
+  expect(screen.getByLabelText(/Cartão de desafio/)).toBeTruthy()
   // Na abertura há dois: na barra (computador) e embaixo (celular).
   fireEvent.click(screen.getAllByRole('button', { name: 'Para o adulto' })[0] as HTMLElement)
   const adulto = screen.getByRole('dialog', { name: 'Para o adulto' })

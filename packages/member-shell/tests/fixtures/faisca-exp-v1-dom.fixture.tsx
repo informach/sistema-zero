@@ -586,21 +586,21 @@ test('V04 R2 (inventar): o problema que dá 11, o que sai demais, o repetido e d
   await game.close()
 })
 
-test('V04 R3: o cartão (9) e a fila do Téo', async () => {
+test('V04 R3: o cartão (9) e a fila do Dedé', async () => {
   const item = round(4, 2)
-  expectCard(item, 1, 0, 'Somou 6 + 4: o Téo entrou duas vezes.')
+  expectCard(item, 1, 0, 'Somou 6 + 4: o Dedé entrou duas vezes.')
   await expectStill(item)
   const toy = await mount(item, 'toy')
   toy.noDots()
   expect(
-    toy.container.querySelector('[aria-label="Téo: 6º da esquerda e 2º da direita"]'),
+    toy.container.querySelector('[aria-label="Dedé: 6º da esquerda e 2º da direita"]'),
   ).not.toBeNull()
   await toy.tap('Sai uma criança pela direita')
-  expect(toy.said.at(-1)).toBe('O Téo é o 1º da direita.')
+  expect(toy.said.at(-1)).toBe('O Dedé é o 1º da direita.')
   await toy.tap('Sai uma criança pela direita')
-  expect(toy.said.at(-1)).toBe('O Téo fica na fila: não dá para tirar mais.')
+  expect(toy.said.at(-1)).toBe('O Dedé fica na fila: não dá para tirar mais.')
   await toy.taps('Entra uma criança pela direita', 2)
-  expect(toy.said.at(-1)).toBe('O Téo é o 3º da direita.')
+  expect(toy.said.at(-1)).toBe('O Dedé é o 3º da direita.')
   await toy.tap('Entra uma criança pela direita')
   expect(toy.said.at(-1)).toBe('Nove crianças! Volte ao cartão e escolha.')
   expect(toy.state().play).toMatchObject({ n: 9 })

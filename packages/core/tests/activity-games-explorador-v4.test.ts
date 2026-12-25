@@ -32,6 +32,11 @@ import {
   ActivityInteractionDefinitionSchema,
   toLearnerActivityInteraction,
 } from '../src/activity-interactions'
+import {
+  mecanicasDaParada,
+  passosDasRodadas,
+  rodadaAntiga,
+} from './fixtures/explorador-rodadas-antigas'
 
 const at = (number: number, index: number): FaiscaCatalogRound => {
   const item = EXPLORADOR_V4_ACTIVITIES.find((entry) => entry.number === number)?.rounds[index]
@@ -103,13 +108,8 @@ describe('catálogo do Explorador Avançado, acampamento 4', () => {
       expect(activity.skill).toBe(stop?.skill ?? '')
       expect(activity.home).toBe(stop?.home ?? '')
       expect(activity.island as number).toBe(stop?.island ?? 0)
-      expect(activity.rounds.map((item) => item.config.mechanic)).toEqual(
-        Array(3).fill(stop?.mechanic),
-      )
-      const stages = activity.rounds.map((item) =>
-        'stage' in item.config ? item.config.stage : null,
-      )
-      expect(stages).toEqual(['objeto', 'desenho', 'brinquedo'])
+      expect(mecanicasDaParada(activity.rounds, stop?.mechanic)).toBe(true)
+      expect(passosDasRodadas(activity.rounds)).toEqual(['objeto', 'desenho', 'brinquedo'])
       expect(activity.rounds[2].config.card).toBeDefined()
       expect(activity.rounds[0].config.card).toBeUndefined()
       expect(activity.rounds[1].config.card).toBeUndefined()
@@ -145,7 +145,6 @@ describe('catálogo do Explorador Avançado, acampamento 4', () => {
   test('o cartão: a certa passa e a errada devolve o porquê (e convida a testar)', () => {
     const cases = [
       [13, 1, 2, 'Com 8 dá 4 e 4: nenhuma tem 5.'],
-      [14, 2, 0, '6 e 6 somam 12, mas aí ninguém é mais velho.'],
       [15, 2, 4, '12 são dois grupos inteiros.'],
       [16, 2, 3, '2 de 200 g são 400 g: faltam 200.'],
     ] as const
@@ -266,6 +265,18 @@ describe('V13 O pior caso das caixas', () => {
 })
 
 describe('V14 Pistas que se provam', () => {
+  test('R3: ímpar mais ímpar é sempre par', () => {
+    const item = at(14, 2)
+    const start = createFaiscaGameState(item.config)
+    for (let a = 1; a < 20; a += 2) for (let b = 1; b < 20; b += 2) expect((a + b) % 2).toBe(0)
+    expect(evaluateFaiscaGame(item.config, item.solution, { ...start, choice: 3 })).toMatchObject({
+      result: 'passed',
+    })
+    expect(
+      evaluateFaiscaGame(item.config, item.solution, { ...start, choice: 0 }).feedback,
+    ).toContain('O 8 é par.')
+  })
+
   test('R1: as patas do quintal; com 14, a tabela; cheia, o porquê', () => {
     const item = at(14, 0)
     if (item.config.mechanic !== 'provar') throw new Error('mecânica')
@@ -365,7 +376,7 @@ describe('V14 Pistas que se provam', () => {
   })
 
   test('o brinquedo das idades: 4 e 8 somam 12', () => {
-    const item = at(14, 2)
+    const item = rodadaAntiga('a14.3')
     expect(toy(item, { novo: 3 })).toMatchObject({ result: 'not_yet' })
     expect(toy(item, { novo: 4 })).toMatchObject({ result: 'passed' })
     expect(valid(item, { novo: 7 })).toBe(false)

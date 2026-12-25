@@ -1,4 +1,5 @@
 import type { FaiscaCatalogActivity, FaiscaCatalogRound } from './catalog'
+import { rodadaDoAno, textos } from './explorador/ano-rodadas'
 import { EXPLORADOR_BASICO_STOPS } from './explorador-basico'
 import type { FaiscaCardOption, FaiscaGameConfig, FaiscaGameSolution } from './schemas'
 
@@ -11,10 +12,22 @@ import type { FaiscaCardOption, FaiscaGameConfig, FaiscaGameSolution } from './s
  */
 const round = (
   prompt: string,
-  hint: string,
+  hint: string | readonly string[],
   config: FaiscaGameConfig,
   solution: FaiscaGameSolution,
-): FaiscaCatalogRound => ({ prompt, hints: [hint], config, solution })
+): FaiscaCatalogRound => ({
+  prompt,
+  hints: typeof hint === 'string' ? [hint] : hint,
+  config,
+  solution,
+})
+
+/** Uma rodada com o quadro do conteúdo do ano, dentro de um jogo de 1 a 18. */
+const doAno = (
+  prompt: string,
+  hint: string | readonly string[],
+  { config, solution }: ReturnType<typeof rodadaDoAno>,
+) => round(prompt, hint, config, solution)
 
 const numbers = (...values: number[]): FaiscaCardOption[] =>
   values.map((value) => ({ kind: 'numero', value }))
@@ -42,25 +55,38 @@ export const EXPLORADOR_M5_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
     ...stop(17),
     slug: 'semanas-e-relogios',
     rounds: [
-      round(
-        'Hoje é terça, dia 3. A festa é no dia 10. Quantos dias faltam? Faça o sapo pular.',
-        'Conte só os pulos do sapo, não a casa de onde ele sai.',
-        {
-          mechanic: 'calendario',
-          stage: 'objeto',
-          calendar: { ...MES, today: 3, party: 10 },
-          question: 'Quantos dias até a festa?',
-          options: [7, 8, 10],
-        },
-        {
-          mechanic: 'calendario',
-          answer: 7,
-          whys: whys(
-            [8, 'Contou a casa de partida. Conte só os pulos.'],
-            [10, 'Dez é o dia da festa. Conte os pulos do 3 até o 10.'],
-          ),
-          explanation: 'Sete pulos: caiu na terça de novo!',
-        },
+      doAno(
+        'Ontem foi terça. Leve cada dia da semana para o lugar dele.',
+        [
+          'Comece pela terça: ela vai em “ontem”. Que dia vem depois dela?',
+          'Conte os dias que ainda vão passar: do 3 para o 4 é um dia.',
+        ],
+        rodadaDoAno(
+          {
+            tipo: 'separar',
+            itens: textos('quarta', 'sexta', 'segunda', 'quinta', 'terça'),
+            destinos: textos('anteontem', 'ontem', 'hoje', 'amanhã', 'depois de amanhã'),
+            pistas: ['Ontem foi terça.'],
+            unico: true,
+          },
+          'Isso! Faltam 7 dias. Uma semana tem 7 dias: a festa também cai na quarta.',
+          {
+            certo: [2, 4, 0, 3, 1],
+            porItem: [
+              'Ontem foi terça. Que dia vem logo depois da terça?',
+              'Depois de amanhã é o segundo dia depois de hoje.',
+              'Anteontem é o dia antes de ontem.',
+              'Amanhã é o dia que vem logo depois de hoje.',
+              'A pista diz onde fica a terça.',
+            ],
+            depois: 'Hoje é quarta, dia 3. A festa é no dia 10. Quantos dias faltam?',
+            cartas: [
+              ['7', ''],
+              ['8', 'Contou o dia de hoje. Conte só os dias que faltam.'],
+              ['10', 'Dez é o dia da festa. Conte do 3 até o 10.'],
+            ],
+          },
+        ),
       ),
       round(
         'A aula começa às 9h30 e dura meia hora. Gire o ponteiro grande. Que horas termina?',

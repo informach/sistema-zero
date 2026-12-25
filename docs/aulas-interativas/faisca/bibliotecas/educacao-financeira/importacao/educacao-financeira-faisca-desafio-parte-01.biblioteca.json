@@ -84,13 +84,13 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Veja a situação. Você pode ouvir e mostrar sua escolha.",
+        "startingInstructions": "São seis histórias, uma de cada vez. Ouça, olhe o desenho e toque numa carta. Pode tentar quantas vezes quiser.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Leitura, apontar, fala ou ditado com a decisão de quem aprende.",
-          "Dados do caso permanecem disponíveis; apoio motor não decide a resposta."
+          "A criança faz sozinha: o Zappy lê a pergunta, as cartas e a dica.",
+          "Pode parar e voltar depois. Não tem nota nem tempo."
         ],
         "professionalGuidance": [
           "Observe a relação que foi compreendida e os apoios utilizados. Uma explicação aberta requer revisão; não recebe nota automática.",
@@ -144,7 +144,7 @@
             "title": "Desafio das pequenas escolhas",
             "modality": "interactive",
             "interactionPolicy": {
-              "mode": "practice"
+              "mode": "mastery"
             },
             "audience": "home",
             "devices": ["desktop", "tablet", "phone"],
@@ -169,84 +169,82 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Dedé tem 7 fichas. Ele coloca 2 na caixa da feira. Quantas ficam na mesa?",
-                    "hints": [],
-                    "kind": "choice",
+                    "kind": "faisca_game",
+                    "prompt": "O Dedé tem seis moedinhas. Ele compra um suco e um pão. Quantas sobram?",
+                    "hints": ["Pague o suco primeiro. Depois pague o pão. Conte o que ficou."],
                     "config": {
-                      "choices": [
+                      "mechanic": "planejamento",
+                      "steps": [
                         {
-                          "id": "opcao-1",
-                          "label": "7 fichas."
-                        },
-                        {
-                          "id": "opcao-2",
-                          "label": "5 fichas."
-                        },
-                        {
-                          "id": "opcao-3",
-                          "label": "2 fichas."
+                          "mode": "escolha",
+                          "ask": "O Dedé tem seis moedinhas. Ele compra um suco e um pão. Quantas sobram?",
+                          "scene": [
+                            {
+                              "icon": "leo"
+                            },
+                            {
+                              "icon": "carteira",
+                              "value": 6
+                            },
+                            {
+                              "icon": "suco",
+                              "value": 3
+                            },
+                            {
+                              "icon": "pao",
+                              "value": 1
+                            }
+                          ],
+                          "options": [
+                            {
+                              "pieces": [
+                                {
+                                  "icon": "moeda",
+                                  "value": 4
+                                }
+                              ],
+                              "label": "Quatro",
+                              "effect": "Quatro",
+                              "speech": "Quatro."
+                            },
+                            {
+                              "pieces": [
+                                {
+                                  "icon": "moeda",
+                                  "value": 3
+                                }
+                              ],
+                              "label": "Três",
+                              "effect": "Três",
+                              "speech": "Três."
+                            },
+                            {
+                              "pieces": [
+                                {
+                                  "icon": "moeda",
+                                  "value": 2
+                                }
+                              ],
+                              "label": "Duas",
+                              "effect": "Duas",
+                              "speech": "Duas."
+                            }
+                          ]
                         }
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-2",
-                      "explanation": "Separe as 2 que foram para a caixa. Conte as que ficaram na mesa.",
-                      "feedbackByChoiceId": {
-                        "opcao-1": "Separe as 2 que foram para a caixa. Conte as que ficaram na mesa.",
-                        "opcao-2": "Separe as 2 que foram para a caixa. Conte as que ficaram na mesa.",
-                        "opcao-3": "Separe as 2 que foram para a caixa. Conte as que ficaram na mesa."
-                      }
-                    },
-                    "figure": {
-                      "kind": "illustration",
-                      "title": "Veja as informações",
-                      "description": "Dedé tem 7 fichas. Ele coloca 2 na caixa da feira. Quantas ficam na mesa?",
-                      "width": 600,
-                      "height": 180,
-                      "elements": [
+                      "mechanic": "planejamento",
+                      "explanation": "Isso! O suco leva três e o pão leva uma. De seis, sobram duas.",
+                      "rules": [
                         {
-                          "shape": "rect",
-                          "origin": [10, 10],
-                          "width": 580,
-                          "height": 75,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [24, 37],
-                          "text": "Na mesa no começo",
-                          "size": 21,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [24, 68],
-                          "text": "7 fichas",
-                          "size": 25,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [10, 95],
-                          "width": 580,
-                          "height": 75,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [24, 122],
-                          "text": "Foram para a caixa",
-                          "size": 21,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [24, 153],
-                          "text": "2 fichas",
-                          "size": 25,
-                          "color": "ink"
+                          "accepted": [[2]],
+                          "hint": "Pague o suco primeiro. Depois pague o pão. Conte o que ficou.",
+                          "enganos": [
+                            "Quatro é o que ele gastou. A pergunta é quanto sobra.",
+                            "Três sobram depois do suco. Falta pagar o pão.",
+                            "Isso! O suco leva três e o pão leva uma. De seis, sobram duas."
+                          ]
                         }
                       ]
                     }
@@ -270,84 +268,81 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A mesma borracha custa 4 fichas na banca azul e 6 na verde. Qual banca pede menos fichas?",
-                    "hints": [],
-                    "kind": "choice",
+                    "kind": "faisca_game",
+                    "prompt": "O Dedé quer um suco. Qual compra gasta menos moedinhas?",
+                    "hints": ["A entrega também custa. Junte o suco com a entrega."],
                     "config": {
-                      "choices": [
+                      "mechanic": "planejamento",
+                      "steps": [
                         {
-                          "id": "opcao-1",
-                          "label": "As duas pedem igual."
-                        },
-                        {
-                          "id": "opcao-2",
-                          "label": "Azul."
-                        },
-                        {
-                          "id": "opcao-3",
-                          "label": "Verde."
+                          "mode": "escolha",
+                          "ask": "O Dedé quer um suco. Qual compra gasta menos moedinhas?",
+                          "scene": [
+                            {
+                              "icon": "leo"
+                            },
+                            {
+                              "icon": "suco"
+                            }
+                          ],
+                          "options": [
+                            {
+                              "pieces": [
+                                {
+                                  "icon": "suco",
+                                  "value": 2
+                                },
+                                {
+                                  "icon": "moto",
+                                  "value": 3
+                                }
+                              ],
+                              "label": "Suco de duas e entrega de três",
+                              "effect": "Suco de duas e entrega de três",
+                              "speech": "Suco de duas e entrega de três."
+                            },
+                            {
+                              "pieces": [
+                                {
+                                  "icon": "suco",
+                                  "value": 4
+                                }
+                              ],
+                              "label": "Suco de quatro, sem entrega",
+                              "effect": "Suco de quatro, sem entrega",
+                              "speech": "Suco de quatro, sem entrega."
+                            },
+                            {
+                              "pieces": [
+                                {
+                                  "icon": "suco",
+                                  "value": 3
+                                },
+                                {
+                                  "icon": "moto",
+                                  "value": 3
+                                }
+                              ],
+                              "label": "Suco de três e entrega de três",
+                              "effect": "Suco de três e entrega de três",
+                              "speech": "Suco de três e entrega de três."
+                            }
+                          ]
                         }
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-2",
-                      "explanation": "Compare 4 fichas com 6. A banca azul pede menos.",
-                      "feedbackByChoiceId": {
-                        "opcao-1": "Compare 4 fichas com 6. A banca azul pede menos.",
-                        "opcao-2": "Compare 4 fichas com 6. A banca azul pede menos.",
-                        "opcao-3": "Compare 4 fichas com 6. A banca azul pede menos."
-                      }
-                    },
-                    "figure": {
-                      "kind": "illustration",
-                      "title": "Veja as informações",
-                      "description": "A mesma borracha custa 4 fichas na banca azul e 6 na verde. Qual banca pede menos fichas?",
-                      "width": 600,
-                      "height": 180,
-                      "elements": [
+                      "mechanic": "planejamento",
+                      "explanation": "Isso! Quatro é menos que cinco e menos que seis.",
+                      "rules": [
                         {
-                          "shape": "rect",
-                          "origin": [10, 10],
-                          "width": 580,
-                          "height": 75,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [24, 37],
-                          "text": "Banca azul",
-                          "size": 21,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [24, 68],
-                          "text": "4 fichas",
-                          "size": 25,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [10, 95],
-                          "width": 580,
-                          "height": 75,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [24, 122],
-                          "text": "Banca verde",
-                          "size": 21,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [24, 153],
-                          "text": "6 fichas",
-                          "size": 25,
-                          "color": "ink"
+                          "accepted": [[1]],
+                          "hint": "A entrega também custa. Junte o suco com a entrega.",
+                          "enganos": [
+                            "Duas do suco e três da entrega: são cinco. Tem outra que gasta menos.",
+                            "Isso! Quatro é menos que cinco e menos que seis.",
+                            "Três do suco e três da entrega: são seis. É a que gasta mais."
+                          ]
                         }
                       ]
                     }
@@ -371,84 +366,75 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Debinha quer encher um cartão com 5 adesivos. Já colou 2. Quantos ainda faltam?",
-                    "hints": [],
-                    "kind": "choice",
+                    "kind": "faisca_game",
+                    "prompt": "A bola custa seis moedinhas. O cofrinho já tem duas. Quantas faltam?",
+                    "hints": ["Comece no dois e conte até o seis. Quantas moedinhas você contou?"],
                     "config": {
-                      "choices": [
+                      "mechanic": "planejamento",
+                      "steps": [
                         {
-                          "id": "opcao-1",
-                          "label": "5 adesivos."
-                        },
-                        {
-                          "id": "opcao-2",
-                          "label": "3 adesivos."
-                        },
-                        {
-                          "id": "opcao-3",
-                          "label": "2 adesivos."
+                          "mode": "escolha",
+                          "ask": "A bola custa seis moedinhas. O cofrinho já tem duas. Quantas faltam?",
+                          "scene": [
+                            {
+                              "icon": "bola",
+                              "value": 6
+                            },
+                            {
+                              "icon": "cofrinho",
+                              "value": 2
+                            }
+                          ],
+                          "options": [
+                            {
+                              "pieces": [
+                                {
+                                  "icon": "moeda",
+                                  "value": 4
+                                }
+                              ],
+                              "label": "Quatro",
+                              "effect": "Quatro",
+                              "speech": "Quatro."
+                            },
+                            {
+                              "pieces": [
+                                {
+                                  "icon": "moeda",
+                                  "value": 2
+                                }
+                              ],
+                              "label": "Duas",
+                              "effect": "Duas",
+                              "speech": "Duas."
+                            },
+                            {
+                              "pieces": [
+                                {
+                                  "icon": "moeda",
+                                  "value": 6
+                                }
+                              ],
+                              "label": "Seis",
+                              "effect": "Seis",
+                              "speech": "Seis."
+                            }
+                          ]
                         }
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-2",
-                      "explanation": "Mostre 5 espaços no papel e cubra 2. Conte os espaços livres.",
-                      "feedbackByChoiceId": {
-                        "opcao-1": "Mostre 5 espaços no papel e cubra 2. Conte os espaços livres.",
-                        "opcao-2": "Mostre 5 espaços no papel e cubra 2. Conte os espaços livres.",
-                        "opcao-3": "Mostre 5 espaços no papel e cubra 2. Conte os espaços livres."
-                      }
-                    },
-                    "figure": {
-                      "kind": "illustration",
-                      "title": "Veja as informações",
-                      "description": "Debinha quer encher um cartão com 5 adesivos. Já colou 2. Quantos ainda faltam?",
-                      "width": 600,
-                      "height": 180,
-                      "elements": [
+                      "mechanic": "planejamento",
+                      "explanation": "Isso! Duas e mais quatro são seis.",
+                      "rules": [
                         {
-                          "shape": "rect",
-                          "origin": [10, 10],
-                          "width": 580,
-                          "height": 75,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [24, 37],
-                          "text": "Espaços no cartão",
-                          "size": 21,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [24, 68],
-                          "text": "5",
-                          "size": 25,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [10, 95],
-                          "width": 580,
-                          "height": 75,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [24, 122],
-                          "text": "Adesivos já colados",
-                          "size": 21,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [24, 153],
-                          "text": "2",
-                          "size": 25,
-                          "color": "ink"
+                          "accepted": [[0]],
+                          "hint": "Comece no dois e conte até o seis. Quantas moedinhas você contou?",
+                          "enganos": [
+                            "Isso! Duas e mais quatro são seis.",
+                            "Duas já estão no cofrinho. Conte só as que faltam.",
+                            "Seis é o preço da bola. O cofrinho já tem duas."
+                          ]
                         }
                       ]
                     }
@@ -472,84 +458,86 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Precisamos da ficha hoje. Uma caixa abre hoje. A outra só abre amanhã. Qual caixa ajuda agora?",
-                    "hints": [],
-                    "kind": "choice",
+                    "kind": "faisca_game",
+                    "prompt": "O suco custa duas moedinhas. A conta do cartão está vazia. O que a Debinha faz para pagar?",
+                    "hints": ["O cartão só paga com o dinheiro que está na conta."],
                     "config": {
-                      "choices": [
+                      "mechanic": "planejamento",
+                      "steps": [
                         {
-                          "id": "opcao-1",
-                          "label": "A que abre hoje."
-                        },
-                        {
-                          "id": "opcao-2",
-                          "label": "As duas abrem agora."
-                        },
-                        {
-                          "id": "opcao-3",
-                          "label": "A que abre amanhã."
+                          "mode": "escolha",
+                          "ask": "O suco custa duas moedinhas. A conta do cartão está vazia. O que a Debinha faz para pagar?",
+                          "scene": [
+                            {
+                              "icon": "lia"
+                            },
+                            {
+                              "icon": "suco",
+                              "value": 2
+                            },
+                            {
+                              "icon": "cartao"
+                            },
+                            {
+                              "icon": "conta",
+                              "value": 0
+                            }
+                          ],
+                          "options": [
+                            {
+                              "pieces": [
+                                {
+                                  "icon": "cartao"
+                                }
+                              ],
+                              "label": "Passa o cartão assim mesmo",
+                              "effect": "Passa o cartão assim mesmo",
+                              "speech": "Passa o cartão assim mesmo."
+                            },
+                            {
+                              "pieces": [
+                                {
+                                  "icon": "moeda",
+                                  "value": 2
+                                },
+                                {
+                                  "icon": "conta"
+                                }
+                              ],
+                              "label": "Põe duas moedinhas na conta",
+                              "effect": "Põe duas moedinhas na conta",
+                              "speech": "Põe duas moedinhas na conta."
+                            },
+                            {
+                              "pieces": [
+                                {
+                                  "icon": "moeda",
+                                  "value": 1
+                                },
+                                {
+                                  "icon": "conta"
+                                }
+                              ],
+                              "label": "Põe uma moedinha na conta",
+                              "effect": "Põe uma moedinha na conta",
+                              "speech": "Põe uma moedinha na conta."
+                            }
+                          ]
                         }
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-1",
-                      "explanation": "Escolha a caixa pelo momento em que a ficha é necessária.",
-                      "feedbackByChoiceId": {
-                        "opcao-1": "Escolha a caixa pelo momento em que a ficha é necessária.",
-                        "opcao-2": "Escolha a caixa pelo momento em que a ficha é necessária.",
-                        "opcao-3": "Escolha a caixa pelo momento em que a ficha é necessária."
-                      }
-                    },
-                    "figure": {
-                      "kind": "illustration",
-                      "title": "Veja as informações",
-                      "description": "Precisamos da ficha hoje. Uma caixa abre hoje. A outra só abre amanhã. Qual caixa ajuda agora?",
-                      "width": 600,
-                      "height": 180,
-                      "elements": [
+                      "mechanic": "planejamento",
+                      "explanation": "Isso! Com duas moedinhas na conta, o cartão paga o suco.",
+                      "rules": [
                         {
-                          "shape": "rect",
-                          "origin": [10, 10],
-                          "width": 580,
-                          "height": 75,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [24, 37],
-                          "text": "Caixa A",
-                          "size": 21,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [24, 68],
-                          "text": "Abre hoje",
-                          "size": 25,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [10, 95],
-                          "width": 580,
-                          "height": 75,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [24, 122],
-                          "text": "Caixa B",
-                          "size": 21,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [24, 153],
-                          "text": "Abre amanhã",
-                          "size": 25,
-                          "color": "ink"
+                          "accepted": [[1]],
+                          "hint": "O cartão só paga com o dinheiro que está na conta.",
+                          "enganos": [
+                            "O cartão usa o dinheiro da conta. Ela está vazia.",
+                            "Isso! Com duas moedinhas na conta, o cartão paga o suco.",
+                            "O suco custa duas. Com uma só, ainda falta."
+                          ]
                         }
                       ]
                     }
@@ -573,84 +561,73 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O lanche acabou e a turma está com fome. A turma só pode pegar uma coisa. O que ajuda a resolver isso agora?",
-                    "hints": [],
-                    "kind": "choice",
+                    "kind": "faisca_game",
+                    "prompt": "A Debinha comprou um título público. Ela emprestou uma moedinha ao governo. Quem combinou devolver?",
+                    "hints": ["Quem pega emprestado é quem devolve."],
                     "config": {
-                      "choices": [
+                      "mechanic": "planejamento",
+                      "steps": [
                         {
-                          "id": "opcao-1",
-                          "label": "Um brinquedo."
-                        },
-                        {
-                          "id": "opcao-2",
-                          "label": "Um lanche."
-                        },
-                        {
-                          "id": "opcao-3",
-                          "label": "Uma fita para enfeitar."
+                          "mode": "escolha",
+                          "ask": "A Debinha comprou um título público. Ela emprestou uma moedinha ao governo. Quem combinou devolver?",
+                          "scene": [
+                            {
+                              "icon": "lia"
+                            },
+                            {
+                              "icon": "moeda"
+                            },
+                            {
+                              "icon": "governo"
+                            }
+                          ],
+                          "options": [
+                            {
+                              "pieces": [
+                                {
+                                  "icon": "governo"
+                                }
+                              ],
+                              "label": "O governo",
+                              "effect": "O governo",
+                              "speech": "O governo."
+                            },
+                            {
+                              "pieces": [
+                                {
+                                  "icon": "lia"
+                                }
+                              ],
+                              "label": "A Debinha",
+                              "effect": "A Debinha",
+                              "speech": "A Debinha."
+                            },
+                            {
+                              "pieces": [
+                                {
+                                  "icon": "loja"
+                                }
+                              ],
+                              "label": "A loja",
+                              "effect": "A loja",
+                              "speech": "A loja."
+                            }
+                          ]
                         }
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-2",
-                      "explanation": "Pense no que resolve a fome agora.",
-                      "feedbackByChoiceId": {
-                        "opcao-1": "Pense no que resolve a fome agora.",
-                        "opcao-2": "Pense no que resolve a fome agora.",
-                        "opcao-3": "Pense no que resolve a fome agora."
-                      }
-                    },
-                    "figure": {
-                      "kind": "illustration",
-                      "title": "Veja as informações",
-                      "description": "O lanche acabou e a turma está com fome. A turma só pode pegar uma coisa. O que ajuda a resolver isso agora?",
-                      "width": 600,
-                      "height": 180,
-                      "elements": [
+                      "mechanic": "planejamento",
+                      "explanation": "Isso! O governo pegou a moedinha emprestada. Ele combinou devolver.",
+                      "rules": [
                         {
-                          "shape": "rect",
-                          "origin": [10, 10],
-                          "width": 580,
-                          "height": 75,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [24, 37],
-                          "text": "O que aconteceu",
-                          "size": 21,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [24, 68],
-                          "text": "A turma está com fome",
-                          "size": 25,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [10, 95],
-                          "width": 580,
-                          "height": 75,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [24, 122],
-                          "text": "A escolha",
-                          "size": 21,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [24, 153],
-                          "text": "Uma coisa",
-                          "size": 25,
-                          "color": "ink"
+                          "accepted": [[0]],
+                          "hint": "Quem pega emprestado é quem devolve.",
+                          "enganos": [
+                            "Isso! O governo pegou a moedinha emprestada. Ele combinou devolver.",
+                            "A Debinha emprestou. Ela vai receber de volta.",
+                            "A loja não entrou neste empréstimo."
+                          ]
                         }
                       ]
                     }
@@ -674,84 +651,98 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na brincadeira de loja, uma pessoa recebe as fichas do pagamento. Quem fica com menos fichas depois da compra?",
-                    "hints": [],
-                    "kind": "choice",
+                    "kind": "faisca_game",
+                    "prompt": "Um pedacinho da padaria se chama ação. O que o preço da ação pode fazer?",
+                    "hints": ["Pense na padaria. Num dia ela vende muito. No outro, vende pouco."],
                     "config": {
-                      "choices": [
+                      "mechanic": "planejamento",
+                      "steps": [
                         {
-                          "id": "opcao-1",
-                          "label": "Quem recebeu."
-                        },
-                        {
-                          "id": "opcao-2",
-                          "label": "Quem pagou."
-                        },
-                        {
-                          "id": "opcao-3",
-                          "label": "Ninguém mudou."
+                          "mode": "escolha",
+                          "ask": "Um pedacinho da padaria se chama ação. O que o preço da ação pode fazer?",
+                          "scene": [
+                            {
+                              "icon": "loja"
+                            },
+                            {
+                              "icon": "acao",
+                              "value": 2
+                            }
+                          ],
+                          "options": [
+                            {
+                              "pieces": [
+                                {
+                                  "icon": "acao",
+                                  "value": 2
+                                },
+                                {
+                                  "icon": "acao",
+                                  "value": 3
+                                },
+                                {
+                                  "icon": "acao",
+                                  "value": 4
+                                }
+                              ],
+                              "label": "Só subir",
+                              "effect": "Só subir",
+                              "speech": "Só subir."
+                            },
+                            {
+                              "pieces": [
+                                {
+                                  "icon": "acao",
+                                  "value": 2
+                                },
+                                {
+                                  "icon": "acao",
+                                  "value": 2
+                                },
+                                {
+                                  "icon": "acao",
+                                  "value": 2
+                                }
+                              ],
+                              "label": "Ficar sempre igual",
+                              "effect": "Ficar sempre igual",
+                              "speech": "Ficar sempre igual."
+                            },
+                            {
+                              "pieces": [
+                                {
+                                  "icon": "acao",
+                                  "value": 2
+                                },
+                                {
+                                  "icon": "acao",
+                                  "value": 4
+                                },
+                                {
+                                  "icon": "acao",
+                                  "value": 1
+                                }
+                              ],
+                              "label": "Subir e descer",
+                              "effect": "Subir e descer",
+                              "speech": "Subir e descer."
+                            }
+                          ]
                         }
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-2",
-                      "explanation": "Passe uma ficha da mão de quem pagou para a mão de quem recebeu.",
-                      "feedbackByChoiceId": {
-                        "opcao-1": "Passe uma ficha da mão de quem pagou para a mão de quem recebeu.",
-                        "opcao-2": "Passe uma ficha da mão de quem pagou para a mão de quem recebeu.",
-                        "opcao-3": "Passe uma ficha da mão de quem pagou para a mão de quem recebeu."
-                      }
-                    },
-                    "figure": {
-                      "kind": "illustration",
-                      "title": "Veja as informações",
-                      "description": "Na brincadeira de loja, uma pessoa recebe as fichas do pagamento. Quem fica com menos fichas depois da compra?",
-                      "width": 600,
-                      "height": 180,
-                      "elements": [
+                      "mechanic": "planejamento",
+                      "explanation": "Isso! O preço da ação pode subir e pode descer.",
+                      "rules": [
                         {
-                          "shape": "rect",
-                          "origin": [10, 10],
-                          "width": 580,
-                          "height": 75,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [24, 37],
-                          "text": "Cliente",
-                          "size": 21,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [24, 68],
-                          "text": "Entrega fichas",
-                          "size": 25,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [10, 95],
-                          "width": 580,
-                          "height": 75,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [24, 122],
-                          "text": "Loja",
-                          "size": 21,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [24, 153],
-                          "text": "Recebe fichas",
-                          "size": 25,
-                          "color": "ink"
+                          "accepted": [[2]],
+                          "hint": "Pense na padaria. Num dia ela vende muito. No outro, vende pouco.",
+                          "enganos": [
+                            "Se a padaria vender pouco, o preço pode descer.",
+                            "O preço muda. Ele não fica parado.",
+                            "Isso! O preço da ação pode subir e pode descer."
+                          ]
                         }
                       ]
                     }
@@ -774,7 +765,7 @@
             "title": "Desafio das pequenas escolhas",
             "modality": "interactive",
             "interactionPolicy": {
-              "mode": "practice"
+              "mode": "mastery"
             },
             "audience": "professional",
             "devices": ["desktop", "tablet", "phone"],
@@ -799,84 +790,82 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Dedé tem 7 fichas. Ele coloca 2 na caixa da feira. Quantas ficam na mesa?",
-                    "hints": [],
-                    "kind": "choice",
+                    "kind": "faisca_game",
+                    "prompt": "O Dedé tem seis moedinhas. Ele compra um suco e um pão. Quantas sobram?",
+                    "hints": ["Pague o suco primeiro. Depois pague o pão. Conte o que ficou."],
                     "config": {
-                      "choices": [
+                      "mechanic": "planejamento",
+                      "steps": [
                         {
-                          "id": "opcao-1",
-                          "label": "7 fichas."
-                        },
-                        {
-                          "id": "opcao-2",
-                          "label": "5 fichas."
-                        },
-                        {
-                          "id": "opcao-3",
-                          "label": "2 fichas."
+                          "mode": "escolha",
+                          "ask": "O Dedé tem seis moedinhas. Ele compra um suco e um pão. Quantas sobram?",
+                          "scene": [
+                            {
+                              "icon": "leo"
+                            },
+                            {
+                              "icon": "carteira",
+                              "value": 6
+                            },
+                            {
+                              "icon": "suco",
+                              "value": 3
+                            },
+                            {
+                              "icon": "pao",
+                              "value": 1
+                            }
+                          ],
+                          "options": [
+                            {
+                              "pieces": [
+                                {
+                                  "icon": "moeda",
+                                  "value": 4
+                                }
+                              ],
+                              "label": "Quatro",
+                              "effect": "Quatro",
+                              "speech": "Quatro."
+                            },
+                            {
+                              "pieces": [
+                                {
+                                  "icon": "moeda",
+                                  "value": 3
+                                }
+                              ],
+                              "label": "Três",
+                              "effect": "Três",
+                              "speech": "Três."
+                            },
+                            {
+                              "pieces": [
+                                {
+                                  "icon": "moeda",
+                                  "value": 2
+                                }
+                              ],
+                              "label": "Duas",
+                              "effect": "Duas",
+                              "speech": "Duas."
+                            }
+                          ]
                         }
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-2",
-                      "explanation": "Separe as 2 que foram para a caixa. Conte as que ficaram na mesa.",
-                      "feedbackByChoiceId": {
-                        "opcao-1": "Separe as 2 que foram para a caixa. Conte as que ficaram na mesa.",
-                        "opcao-2": "Separe as 2 que foram para a caixa. Conte as que ficaram na mesa.",
-                        "opcao-3": "Separe as 2 que foram para a caixa. Conte as que ficaram na mesa."
-                      }
-                    },
-                    "figure": {
-                      "kind": "illustration",
-                      "title": "Veja as informações",
-                      "description": "Dedé tem 7 fichas. Ele coloca 2 na caixa da feira. Quantas ficam na mesa?",
-                      "width": 600,
-                      "height": 180,
-                      "elements": [
+                      "mechanic": "planejamento",
+                      "explanation": "Isso! O suco leva três e o pão leva uma. De seis, sobram duas.",
+                      "rules": [
                         {
-                          "shape": "rect",
-                          "origin": [10, 10],
-                          "width": 580,
-                          "height": 75,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [24, 37],
-                          "text": "Na mesa no começo",
-                          "size": 21,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [24, 68],
-                          "text": "7 fichas",
-                          "size": 25,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [10, 95],
-                          "width": 580,
-                          "height": 75,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [24, 122],
-                          "text": "Foram para a caixa",
-                          "size": 21,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [24, 153],
-                          "text": "2 fichas",
-                          "size": 25,
-                          "color": "ink"
+                          "accepted": [[2]],
+                          "hint": "Pague o suco primeiro. Depois pague o pão. Conte o que ficou.",
+                          "enganos": [
+                            "Quatro é o que ele gastou. A pergunta é quanto sobra.",
+                            "Três sobram depois do suco. Falta pagar o pão.",
+                            "Isso! O suco leva três e o pão leva uma. De seis, sobram duas."
+                          ]
                         }
                       ]
                     }
@@ -900,84 +889,81 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A mesma borracha custa 4 fichas na banca azul e 6 na verde. Qual banca pede menos fichas?",
-                    "hints": [],
-                    "kind": "choice",
+                    "kind": "faisca_game",
+                    "prompt": "O Dedé quer um suco. Qual compra gasta menos moedinhas?",
+                    "hints": ["A entrega também custa. Junte o suco com a entrega."],
                     "config": {
-                      "choices": [
+                      "mechanic": "planejamento",
+                      "steps": [
                         {
-                          "id": "opcao-1",
-                          "label": "As duas pedem igual."
-                        },
-                        {
-                          "id": "opcao-2",
-                          "label": "Azul."
-                        },
-                        {
-                          "id": "opcao-3",
-                          "label": "Verde."
+                          "mode": "escolha",
+                          "ask": "O Dedé quer um suco. Qual compra gasta menos moedinhas?",
+                          "scene": [
+                            {
+                              "icon": "leo"
+                            },
+                            {
+                              "icon": "suco"
+                            }
+                          ],
+                          "options": [
+                            {
+                              "pieces": [
+                                {
+                                  "icon": "suco",
+                                  "value": 2
+                                },
+                                {
+                                  "icon": "moto",
+                                  "value": 3
+                                }
+                              ],
+                              "label": "Suco de duas e entrega de três",
+                              "effect": "Suco de duas e entrega de três",
+                              "speech": "Suco de duas e entrega de três."
+                            },
+                            {
+                              "pieces": [
+                                {
+                                  "icon": "suco",
+                                  "value": 4
+                                }
+                              ],
+                              "label": "Suco de quatro, sem entrega",
+                              "effect": "Suco de quatro, sem entrega",
+                              "speech": "Suco de quatro, sem entrega."
+                            },
+                            {
+                              "pieces": [
+                                {
+                                  "icon": "suco",
+                                  "value": 3
+                                },
+                                {
+                                  "icon": "moto",
+                                  "value": 3
+                                }
+                              ],
+                              "label": "Suco de três e entrega de três",
+                              "effect": "Suco de três e entrega de três",
+                              "speech": "Suco de três e entrega de três."
+                            }
+                          ]
                         }
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-2",
-                      "explanation": "Compare 4 fichas com 6. A banca azul pede menos.",
-                      "feedbackByChoiceId": {
-                        "opcao-1": "Compare 4 fichas com 6. A banca azul pede menos.",
-                        "opcao-2": "Compare 4 fichas com 6. A banca azul pede menos.",
-                        "opcao-3": "Compare 4 fichas com 6. A banca azul pede menos."
-                      }
-                    },
-                    "figure": {
-                      "kind": "illustration",
-                      "title": "Veja as informações",
-                      "description": "A mesma borracha custa 4 fichas na banca azul e 6 na verde. Qual banca pede menos fichas?",
-                      "width": 600,
-                      "height": 180,
-                      "elements": [
+                      "mechanic": "planejamento",
+                      "explanation": "Isso! Quatro é menos que cinco e menos que seis.",
+                      "rules": [
                         {
-                          "shape": "rect",
-                          "origin": [10, 10],
-                          "width": 580,
-                          "height": 75,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [24, 37],
-                          "text": "Banca azul",
-                          "size": 21,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [24, 68],
-                          "text": "4 fichas",
-                          "size": 25,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [10, 95],
-                          "width": 580,
-                          "height": 75,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [24, 122],
-                          "text": "Banca verde",
-                          "size": 21,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [24, 153],
-                          "text": "6 fichas",
-                          "size": 25,
-                          "color": "ink"
+                          "accepted": [[1]],
+                          "hint": "A entrega também custa. Junte o suco com a entrega.",
+                          "enganos": [
+                            "Duas do suco e três da entrega: são cinco. Tem outra que gasta menos.",
+                            "Isso! Quatro é menos que cinco e menos que seis.",
+                            "Três do suco e três da entrega: são seis. É a que gasta mais."
+                          ]
                         }
                       ]
                     }
@@ -1001,84 +987,75 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Debinha quer encher um cartão com 5 adesivos. Já colou 2. Quantos ainda faltam?",
-                    "hints": [],
-                    "kind": "choice",
+                    "kind": "faisca_game",
+                    "prompt": "A bola custa seis moedinhas. O cofrinho já tem duas. Quantas faltam?",
+                    "hints": ["Comece no dois e conte até o seis. Quantas moedinhas você contou?"],
                     "config": {
-                      "choices": [
+                      "mechanic": "planejamento",
+                      "steps": [
                         {
-                          "id": "opcao-1",
-                          "label": "5 adesivos."
-                        },
-                        {
-                          "id": "opcao-2",
-                          "label": "3 adesivos."
-                        },
-                        {
-                          "id": "opcao-3",
-                          "label": "2 adesivos."
+                          "mode": "escolha",
+                          "ask": "A bola custa seis moedinhas. O cofrinho já tem duas. Quantas faltam?",
+                          "scene": [
+                            {
+                              "icon": "bola",
+                              "value": 6
+                            },
+                            {
+                              "icon": "cofrinho",
+                              "value": 2
+                            }
+                          ],
+                          "options": [
+                            {
+                              "pieces": [
+                                {
+                                  "icon": "moeda",
+                                  "value": 4
+                                }
+                              ],
+                              "label": "Quatro",
+                              "effect": "Quatro",
+                              "speech": "Quatro."
+                            },
+                            {
+                              "pieces": [
+                                {
+                                  "icon": "moeda",
+                                  "value": 2
+                                }
+                              ],
+                              "label": "Duas",
+                              "effect": "Duas",
+                              "speech": "Duas."
+                            },
+                            {
+                              "pieces": [
+                                {
+                                  "icon": "moeda",
+                                  "value": 6
+                                }
+                              ],
+                              "label": "Seis",
+                              "effect": "Seis",
+                              "speech": "Seis."
+                            }
+                          ]
                         }
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-2",
-                      "explanation": "Mostre 5 espaços no papel e cubra 2. Conte os espaços livres.",
-                      "feedbackByChoiceId": {
-                        "opcao-1": "Mostre 5 espaços no papel e cubra 2. Conte os espaços livres.",
-                        "opcao-2": "Mostre 5 espaços no papel e cubra 2. Conte os espaços livres.",
-                        "opcao-3": "Mostre 5 espaços no papel e cubra 2. Conte os espaços livres."
-                      }
-                    },
-                    "figure": {
-                      "kind": "illustration",
-                      "title": "Veja as informações",
-                      "description": "Debinha quer encher um cartão com 5 adesivos. Já colou 2. Quantos ainda faltam?",
-                      "width": 600,
-                      "height": 180,
-                      "elements": [
+                      "mechanic": "planejamento",
+                      "explanation": "Isso! Duas e mais quatro são seis.",
+                      "rules": [
                         {
-                          "shape": "rect",
-                          "origin": [10, 10],
-                          "width": 580,
-                          "height": 75,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [24, 37],
-                          "text": "Espaços no cartão",
-                          "size": 21,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [24, 68],
-                          "text": "5",
-                          "size": 25,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [10, 95],
-                          "width": 580,
-                          "height": 75,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [24, 122],
-                          "text": "Adesivos já colados",
-                          "size": 21,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [24, 153],
-                          "text": "2",
-                          "size": 25,
-                          "color": "ink"
+                          "accepted": [[0]],
+                          "hint": "Comece no dois e conte até o seis. Quantas moedinhas você contou?",
+                          "enganos": [
+                            "Isso! Duas e mais quatro são seis.",
+                            "Duas já estão no cofrinho. Conte só as que faltam.",
+                            "Seis é o preço da bola. O cofrinho já tem duas."
+                          ]
                         }
                       ]
                     }
@@ -1102,84 +1079,86 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Precisamos da ficha hoje. Uma caixa abre hoje. A outra só abre amanhã. Qual caixa ajuda agora?",
-                    "hints": [],
-                    "kind": "choice",
+                    "kind": "faisca_game",
+                    "prompt": "O suco custa duas moedinhas. A conta do cartão está vazia. O que a Debinha faz para pagar?",
+                    "hints": ["O cartão só paga com o dinheiro que está na conta."],
                     "config": {
-                      "choices": [
+                      "mechanic": "planejamento",
+                      "steps": [
                         {
-                          "id": "opcao-1",
-                          "label": "A que abre hoje."
-                        },
-                        {
-                          "id": "opcao-2",
-                          "label": "As duas abrem agora."
-                        },
-                        {
-                          "id": "opcao-3",
-                          "label": "A que abre amanhã."
+                          "mode": "escolha",
+                          "ask": "O suco custa duas moedinhas. A conta do cartão está vazia. O que a Debinha faz para pagar?",
+                          "scene": [
+                            {
+                              "icon": "lia"
+                            },
+                            {
+                              "icon": "suco",
+                              "value": 2
+                            },
+                            {
+                              "icon": "cartao"
+                            },
+                            {
+                              "icon": "conta",
+                              "value": 0
+                            }
+                          ],
+                          "options": [
+                            {
+                              "pieces": [
+                                {
+                                  "icon": "cartao"
+                                }
+                              ],
+                              "label": "Passa o cartão assim mesmo",
+                              "effect": "Passa o cartão assim mesmo",
+                              "speech": "Passa o cartão assim mesmo."
+                            },
+                            {
+                              "pieces": [
+                                {
+                                  "icon": "moeda",
+                                  "value": 2
+                                },
+                                {
+                                  "icon": "conta"
+                                }
+                              ],
+                              "label": "Põe duas moedinhas na conta",
+                              "effect": "Põe duas moedinhas na conta",
+                              "speech": "Põe duas moedinhas na conta."
+                            },
+                            {
+                              "pieces": [
+                                {
+                                  "icon": "moeda",
+                                  "value": 1
+                                },
+                                {
+                                  "icon": "conta"
+                                }
+                              ],
+                              "label": "Põe uma moedinha na conta",
+                              "effect": "Põe uma moedinha na conta",
+                              "speech": "Põe uma moedinha na conta."
+                            }
+                          ]
                         }
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-1",
-                      "explanation": "Escolha a caixa pelo momento em que a ficha é necessária.",
-                      "feedbackByChoiceId": {
-                        "opcao-1": "Escolha a caixa pelo momento em que a ficha é necessária.",
-                        "opcao-2": "Escolha a caixa pelo momento em que a ficha é necessária.",
-                        "opcao-3": "Escolha a caixa pelo momento em que a ficha é necessária."
-                      }
-                    },
-                    "figure": {
-                      "kind": "illustration",
-                      "title": "Veja as informações",
-                      "description": "Precisamos da ficha hoje. Uma caixa abre hoje. A outra só abre amanhã. Qual caixa ajuda agora?",
-                      "width": 600,
-                      "height": 180,
-                      "elements": [
+                      "mechanic": "planejamento",
+                      "explanation": "Isso! Com duas moedinhas na conta, o cartão paga o suco.",
+                      "rules": [
                         {
-                          "shape": "rect",
-                          "origin": [10, 10],
-                          "width": 580,
-                          "height": 75,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [24, 37],
-                          "text": "Caixa A",
-                          "size": 21,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [24, 68],
-                          "text": "Abre hoje",
-                          "size": 25,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [10, 95],
-                          "width": 580,
-                          "height": 75,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [24, 122],
-                          "text": "Caixa B",
-                          "size": 21,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [24, 153],
-                          "text": "Abre amanhã",
-                          "size": 25,
-                          "color": "ink"
+                          "accepted": [[1]],
+                          "hint": "O cartão só paga com o dinheiro que está na conta.",
+                          "enganos": [
+                            "O cartão usa o dinheiro da conta. Ela está vazia.",
+                            "Isso! Com duas moedinhas na conta, o cartão paga o suco.",
+                            "O suco custa duas. Com uma só, ainda falta."
+                          ]
                         }
                       ]
                     }
@@ -1203,84 +1182,73 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O lanche acabou e a turma está com fome. A turma só pode pegar uma coisa. O que ajuda a resolver isso agora?",
-                    "hints": [],
-                    "kind": "choice",
+                    "kind": "faisca_game",
+                    "prompt": "A Debinha comprou um título público. Ela emprestou uma moedinha ao governo. Quem combinou devolver?",
+                    "hints": ["Quem pega emprestado é quem devolve."],
                     "config": {
-                      "choices": [
+                      "mechanic": "planejamento",
+                      "steps": [
                         {
-                          "id": "opcao-1",
-                          "label": "Um brinquedo."
-                        },
-                        {
-                          "id": "opcao-2",
-                          "label": "Um lanche."
-                        },
-                        {
-                          "id": "opcao-3",
-                          "label": "Uma fita para enfeitar."
+                          "mode": "escolha",
+                          "ask": "A Debinha comprou um título público. Ela emprestou uma moedinha ao governo. Quem combinou devolver?",
+                          "scene": [
+                            {
+                              "icon": "lia"
+                            },
+                            {
+                              "icon": "moeda"
+                            },
+                            {
+                              "icon": "governo"
+                            }
+                          ],
+                          "options": [
+                            {
+                              "pieces": [
+                                {
+                                  "icon": "governo"
+                                }
+                              ],
+                              "label": "O governo",
+                              "effect": "O governo",
+                              "speech": "O governo."
+                            },
+                            {
+                              "pieces": [
+                                {
+                                  "icon": "lia"
+                                }
+                              ],
+                              "label": "A Debinha",
+                              "effect": "A Debinha",
+                              "speech": "A Debinha."
+                            },
+                            {
+                              "pieces": [
+                                {
+                                  "icon": "loja"
+                                }
+                              ],
+                              "label": "A loja",
+                              "effect": "A loja",
+                              "speech": "A loja."
+                            }
+                          ]
                         }
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-2",
-                      "explanation": "Pense no que resolve a fome agora.",
-                      "feedbackByChoiceId": {
-                        "opcao-1": "Pense no que resolve a fome agora.",
-                        "opcao-2": "Pense no que resolve a fome agora.",
-                        "opcao-3": "Pense no que resolve a fome agora."
-                      }
-                    },
-                    "figure": {
-                      "kind": "illustration",
-                      "title": "Veja as informações",
-                      "description": "O lanche acabou e a turma está com fome. A turma só pode pegar uma coisa. O que ajuda a resolver isso agora?",
-                      "width": 600,
-                      "height": 180,
-                      "elements": [
+                      "mechanic": "planejamento",
+                      "explanation": "Isso! O governo pegou a moedinha emprestada. Ele combinou devolver.",
+                      "rules": [
                         {
-                          "shape": "rect",
-                          "origin": [10, 10],
-                          "width": 580,
-                          "height": 75,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [24, 37],
-                          "text": "O que aconteceu",
-                          "size": 21,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [24, 68],
-                          "text": "A turma está com fome",
-                          "size": 25,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [10, 95],
-                          "width": 580,
-                          "height": 75,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [24, 122],
-                          "text": "A escolha",
-                          "size": 21,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [24, 153],
-                          "text": "Uma coisa",
-                          "size": 25,
-                          "color": "ink"
+                          "accepted": [[0]],
+                          "hint": "Quem pega emprestado é quem devolve.",
+                          "enganos": [
+                            "Isso! O governo pegou a moedinha emprestada. Ele combinou devolver.",
+                            "A Debinha emprestou. Ela vai receber de volta.",
+                            "A loja não entrou neste empréstimo."
+                          ]
                         }
                       ]
                     }
@@ -1304,84 +1272,98 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na brincadeira de loja, uma pessoa recebe as fichas do pagamento. Quem fica com menos fichas depois da compra?",
-                    "hints": [],
-                    "kind": "choice",
+                    "kind": "faisca_game",
+                    "prompt": "Um pedacinho da padaria se chama ação. O que o preço da ação pode fazer?",
+                    "hints": ["Pense na padaria. Num dia ela vende muito. No outro, vende pouco."],
                     "config": {
-                      "choices": [
+                      "mechanic": "planejamento",
+                      "steps": [
                         {
-                          "id": "opcao-1",
-                          "label": "Quem recebeu."
-                        },
-                        {
-                          "id": "opcao-2",
-                          "label": "Quem pagou."
-                        },
-                        {
-                          "id": "opcao-3",
-                          "label": "Ninguém mudou."
+                          "mode": "escolha",
+                          "ask": "Um pedacinho da padaria se chama ação. O que o preço da ação pode fazer?",
+                          "scene": [
+                            {
+                              "icon": "loja"
+                            },
+                            {
+                              "icon": "acao",
+                              "value": 2
+                            }
+                          ],
+                          "options": [
+                            {
+                              "pieces": [
+                                {
+                                  "icon": "acao",
+                                  "value": 2
+                                },
+                                {
+                                  "icon": "acao",
+                                  "value": 3
+                                },
+                                {
+                                  "icon": "acao",
+                                  "value": 4
+                                }
+                              ],
+                              "label": "Só subir",
+                              "effect": "Só subir",
+                              "speech": "Só subir."
+                            },
+                            {
+                              "pieces": [
+                                {
+                                  "icon": "acao",
+                                  "value": 2
+                                },
+                                {
+                                  "icon": "acao",
+                                  "value": 2
+                                },
+                                {
+                                  "icon": "acao",
+                                  "value": 2
+                                }
+                              ],
+                              "label": "Ficar sempre igual",
+                              "effect": "Ficar sempre igual",
+                              "speech": "Ficar sempre igual."
+                            },
+                            {
+                              "pieces": [
+                                {
+                                  "icon": "acao",
+                                  "value": 2
+                                },
+                                {
+                                  "icon": "acao",
+                                  "value": 4
+                                },
+                                {
+                                  "icon": "acao",
+                                  "value": 1
+                                }
+                              ],
+                              "label": "Subir e descer",
+                              "effect": "Subir e descer",
+                              "speech": "Subir e descer."
+                            }
+                          ]
                         }
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-2",
-                      "explanation": "Passe uma ficha da mão de quem pagou para a mão de quem recebeu.",
-                      "feedbackByChoiceId": {
-                        "opcao-1": "Passe uma ficha da mão de quem pagou para a mão de quem recebeu.",
-                        "opcao-2": "Passe uma ficha da mão de quem pagou para a mão de quem recebeu.",
-                        "opcao-3": "Passe uma ficha da mão de quem pagou para a mão de quem recebeu."
-                      }
-                    },
-                    "figure": {
-                      "kind": "illustration",
-                      "title": "Veja as informações",
-                      "description": "Na brincadeira de loja, uma pessoa recebe as fichas do pagamento. Quem fica com menos fichas depois da compra?",
-                      "width": 600,
-                      "height": 180,
-                      "elements": [
+                      "mechanic": "planejamento",
+                      "explanation": "Isso! O preço da ação pode subir e pode descer.",
+                      "rules": [
                         {
-                          "shape": "rect",
-                          "origin": [10, 10],
-                          "width": 580,
-                          "height": 75,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [24, 37],
-                          "text": "Cliente",
-                          "size": 21,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [24, 68],
-                          "text": "Entrega fichas",
-                          "size": 25,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [10, 95],
-                          "width": 580,
-                          "height": 75,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [24, 122],
-                          "text": "Loja",
-                          "size": 21,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [24, 153],
-                          "text": "Recebe fichas",
-                          "size": 25,
-                          "color": "ink"
+                          "accepted": [[2]],
+                          "hint": "Pense na padaria. Num dia ela vende muito. No outro, vende pouco.",
+                          "enganos": [
+                            "Se a padaria vender pouco, o preço pode descer.",
+                            "O preço muda. Ele não fica parado.",
+                            "Isso! O preço da ação pode subir e pode descer."
+                          ]
                         }
                       ]
                     }

@@ -77,10 +77,22 @@ export async function carregarTela(signal: AbortSignal, nivel: Nivel = 'basico')
     url(path + 'Baloo2.woff2'),
     url(path + 'Nunito.woff2'),
     Promise.all(
-      ['happy', 'speaking', 'thinking', 'celebrating'].map(async (name) => [
-        name,
-        await url('/zappy/' + name + '.webp'),
-      ]),
+      [
+        ...['happy', 'speaking', 'thinking', 'celebrating'].map((name) => [
+          name,
+          '/zappy/' + name + '.webp',
+        ]),
+        ...(ilhasDoFaisca
+          ? [
+              ...['debinha', 'dede', 'helena'].map((nome) => [
+                nome,
+                '/ilustra/' + nome + '-flat-busto.webp',
+              ]),
+              ['debinhaInteira', '/ilustra/debinha-flat.webp'],
+              ['dedeInteiro', '/ilustra/dede-flat.webp'],
+            ]
+          : []),
+      ].map(async ([name, arquivo]) => [name, await url(arquivo)]),
     ),
     text('roteiro.json'),
     text('icons.json'),

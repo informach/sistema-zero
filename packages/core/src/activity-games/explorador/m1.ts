@@ -92,6 +92,8 @@ const figurinhasConfig = z
       .optional(),
     /** Loja da R1: as cartas do número. */
     options: xoptions.optional(),
+    /** Loja da R1: antes de contar, “perto de quantas?” (EF02MA02). Palpite não erra. */
+    palpite: z.array(xint(1, 999)).min(2).max(4).refine(xunique).readonly().optional(),
     card: card.optional(),
   })
   .readonly()
@@ -102,6 +104,8 @@ const figurinhasPlay = z
     packed: z.array(xint(0, 10)).max(6).readonly().optional(),
     /** Loja: a carta escolhida. */
     answer: xint(0, 999).nullable().optional(),
+    /** Loja com palpite: o que a criança achou antes de contar. */
+    palpite: xint(1, 999).nullable().optional(),
     /** Comparar: pacotes de dez e soltas que a criança deu. */
     tens: xint(0, 5).optional(),
     ones: xint(0, 12).optional(),
@@ -120,6 +124,15 @@ const figurinhasSolution = z
   .readonly()
 type FigurinhasConfig = z.infer<typeof figurinhasConfig>
 type FigurinhasPlay = z.infer<typeof figurinhasPlay>
+
+/** O que o Zappy diz do palpite, depois da conta: qual das três quantidades ficava mais perto. */
+function doPalpite(config: FigurinhasConfig, play: FigurinhasPlay, total: number): string {
+  if (!config.palpite || play.palpite == null) return ''
+  const perto = config.palpite.reduce((a, b) => (Math.abs(b - total) < Math.abs(a - total) ? b : a))
+  return play.palpite === perto
+    ? ` Seu palpite foi bom: ${total} é perto de ${perto}.`
+    : ` Seu palpite foi ${play.palpite}. Agora você viu: ${total} é perto de ${perto}.`
+}
 
 /** Quanto a criança da direita tem depois de ganhar (comparar). */
 export function figurinhasTotal(config: FigurinhasConfig, play: FigurinhasPlay): number {
@@ -153,6 +166,8 @@ const figurinhas = defineExplorador(
       if (full >= config.envelopes) return [['full'], 'Falta um envelope aberto.']
       if (config.stage === 'objeto' && !config.options?.length)
         return [['options'], 'A loja da R1 escolhe o número nas cartas.']
+      if (config.palpite && config.stage !== 'objeto')
+        return [['palpite'], 'O palpite só vai na loja da R1.']
       return null
     },
     solutionIssue(config, solution) {
@@ -177,6 +192,7 @@ const figurinhas = defineExplorador(
         mechanic: 'figurinhas',
         packed: Array.from({ length: config.envelopes ?? 1 }, (_, i) => (i < full ? 10 : 0)),
         answer: null,
+        ...(config.palpite ? { palpite: null } : {}),
       }
     },
     playIssue(config, play) {
@@ -199,6 +215,8 @@ const figurinhas = defineExplorador(
       if (stored > (config.loose ?? 0)) return 'Mais figurinhas do que havia na mesa.'
       if (play.answer != null && !config.options?.includes(play.answer))
         return 'Carta desconhecida.'
+      if (play.palpite != null && !config.palpite?.includes(play.palpite))
+        return 'Palpite desconhecido.'
       return null
     },
     answered(config, play) {
@@ -212,19 +230,20 @@ const figurinhas = defineExplorador(
         if (total === goal) return xok(solution.explanation, `Igualou em ${total}.`)
         if (total < goal)
           return xnotYet(
-            `A Debinha tem ${total}. O Dedé tem ${goal}. Ainda falta.`,
+            `Debinha tem ${total}. Dedé tem ${goal}. Ainda falta.`,
             `Ficou com ${total}.`,
             ['debinha'],
           )
         return xnotYet(
-          `Passou! Agora a Debinha tem ${total}. Toque numa peça dela para devolver.`,
+          `Passou! Agora Debinha tem ${total}. Toque numa peça dela para devolver.`,
           `Passou: ${total}.`,
           ['debinha'],
         )
       }
       const answer = play.answer ?? null
       if (answer === null) return xnotYet('Escolha o número nas cartas.', 'Sem carta.')
-      if (answer === solution.answer) return xok(solution.explanation, `Carta ${answer}.`)
+      if (answer === solution.answer)
+        return xok(`${solution.explanation}${doPalpite(config, play, answer)}`, `Carta ${answer}.`)
       const why = solution.whys?.find((item) => item.value === answer)?.text
       const tens = Math.floor(solution.answer / 10)
       // Trocou dezenas e unidades (43, 7): os envelopes acendem; esqueceu as soltas (30): elas.
@@ -281,6 +300,8 @@ const tremConfig = z
         step: xint(1, 10),
         end: xint(10, 100),
         hidden: z.array(xint(1, 100)).min(1).max(4).refine(xunique).readonly(),
+        /** O sapo sai do fim e volta até o zero: a sequência que diminui (EF02MA09). */
+        volta: z.literal(true).optional(),
       })
       .readonly()
       .optional(),
@@ -348,6 +369,8 @@ const trem = defineExplorador(
         if (!line || !config.options) return [['line'], 'A reta precisa do pulo e das cartas.']
         if (line.hidden.some((value) => value % line.step || value > line.end))
           return [['line', 'hidden'], 'Os buracos ficam nos pulos do sapo.']
+        if (line.volta && line.end % line.step)
+          return [['line', 'end'], 'Para voltar, o fim da reta também é um pulo do sapo.']
         if (line.hidden.some((value) => !config.options?.includes(value)))
           return [['options'], 'Cada buraco precisa da sua carta.']
         if (config.options.length > 4) return [['options'], 'No máximo quatro cartas.']
@@ -416,11 +439,13 @@ const trem = defineExplorador(
         if (wrong >= 0) {
           const value = holes[wrong] ?? 0
           const target = line.hidden[wrong] ?? 0
-          const count = `Conte ${word(line.step)} a partir do ${target - line.step}.`
+          const count = line.volta
+            ? `Volte ${word(line.step)} a partir do ${target + line.step}.`
+            : `Conte ${word(line.step)} a partir do ${target - line.step}.`
           const feedback =
             value % line.step
               ? `O sapo pula de ${word(line.step)} em ${word(line.step)}, não de um em um. ${count}`
-              : value > target
+              : value > target === !line.volta
                 ? `Esse vem depois. ${count}`
                 : `Esse vem antes. ${count}`
           return xnotYet(feedback, `Pôs ${value} no lugar do ${target}.`, [
@@ -837,17 +862,17 @@ const formas = defineExplorador(
 // ── E04 Desenhe a história ───────────────────────────────────────────────────────────────
 
 /**
- * Faixas (objeto): Ana tem `first`; Beto tem `more` a mais; a criança dá balas ao Beto do pote.
- * Barras (desenho): juntos têm `total` e Beto tem `more` a mais; a criança ajusta a Ana.
+ * Faixas (objeto): Debinha tem `first`; Dedé tem `more` a mais; a criança dá balas ao Dedé do pote.
+ * Barras (desenho): juntos têm `total` e Dedé tem `more` a mais; a criança ajusta a Debinha.
  * Caixas (brinquedo do cartão): `boxes` caixas iguais e `loose` balas soltas somam `total`.
  */
 const historiaConfig = z
   .strictObject({
     mechanic: z.literal('historia'),
     stage: xstage,
-    /** Faixas: as balas da Ana. */
+    /** Faixas: as balas da Debinha. */
     first: xint(1, 12).optional(),
-    /** Faixas e barras: quantas o Beto tem a mais. */
+    /** Faixas e barras: quantas o Dedé tem a mais. */
     more: xint(1, 10).optional(),
     /** Barras e caixas: o total de balas. */
     total: xint(2, 22).optional(),
@@ -855,7 +880,7 @@ const historiaConfig = z
     loose: xint(0, 12).optional(),
     /** Caixas: quantas caixas iguais. */
     boxes: xint(2, 3).optional(),
-    /** O fim do controle (a faixa do Beto, a Ana, a caixa). */
+    /** O fim do controle (a faixa do Dedé, a Debinha, a caixa). */
     max: xint(2, 16),
     card: card.optional(),
   })
@@ -863,14 +888,14 @@ const historiaConfig = z
 const historiaPlay = z
   .strictObject({
     mechanic: z.literal('historia'),
-    /** Faixas: as balas do Beto. Barras: as da Ana. Caixas: as de cada caixa. */
+    /** Faixas: as balas do Dedé. Barras: as da Debinha. Caixas: as de cada caixa. */
     count: xint(0, 16),
   })
   .readonly()
 const historiaSolution = z
   .strictObject({
     mechanic: z.literal('historia'),
-    /** Faixas: as balas do Beto. Barras: as da Ana. Caixas: as de cada caixa. */
+    /** Faixas: as balas do Dedé. Barras: as da Debinha. Caixas: as de cada caixa. */
     answer: xint(0, 16),
     explanation: xexplanation,
     card: cardSolution.optional(),
@@ -890,7 +915,7 @@ function historiaExpected(config: HistoriaConfig): number | null {
   return rest > 0 && rest % boxes === 0 ? rest / boxes : null
 }
 
-/** O que as barras juntas dão: Ana + Beto (desenho) ou as caixas + as soltas (brinquedo). */
+/** O que as barras juntas dão: Debinha + Dedé (desenho) ou as caixas + as soltas (brinquedo). */
 export function historiaSum(config: HistoriaConfig, count: number): number {
   if (config.stage === 'desenho') return count * 2 + (config.more ?? 0)
   if (config.stage === 'brinquedo') return count * (config.boxes ?? 2) + (config.loose ?? 0)
@@ -911,9 +936,9 @@ const historia = defineExplorador(
       const kind = cardKindIssue(config.card?.options, 'numero', 'O cartão das balas usa números.')
       if (kind) return kind
       if (config.stage === 'objeto' && (config.first === undefined || config.more === undefined))
-        return [['first'], 'As faixas precisam da Ana e de quanto o Beto tem a mais.']
+        return [['first'], 'As faixas precisam da Debinha e de quanto o Dedé tem a mais.']
       if (config.stage === 'desenho' && (config.total === undefined || config.more === undefined))
-        return [['total'], 'As barras precisam do total e de quanto o Beto tem a mais.']
+        return [['total'], 'As barras precisam do total e de quanto o Dedé tem a mais.']
       if (
         config.stage === 'brinquedo' &&
         (config.total === undefined || config.loose === undefined)
@@ -939,34 +964,36 @@ const historia = defineExplorador(
       if (config.stage !== 'objeto' && play.count < 1) return 'O controle começa no 1.'
       return null
     },
-    // O controle começa no 1 (desenho, brinquedo); a faixa do Beto, vazia (objeto).
+    // O controle começa no 1 (desenho, brinquedo); a faixa do Dedé, vazia (objeto).
     answered: (config, play) => play.count > (config.stage === 'objeto' ? 0 : 1),
     evaluate(config, solution, play) {
       const n = play.count
       if (config.stage === 'objeto') {
         const first = config.first ?? 0
         const more = config.more ?? 0
-        const summary = `Beto com ${n}.`
+        const summary = `Dedé com ${n}.`
         if (n === solution.answer) return xok(solution.explanation, summary)
-        if (n === 0) return xnotYet('Dê balas ao Beto. Toque no pote.', summary)
+        if (n === 0) return xnotYet('Dê balas a Dedé. Toque no pote.', summary)
         if (n === more)
           return xnotYet(
-            `${capital(word(more))} é só a parte a mais. Beto também tem as ${word(first)}!`,
+            `${capital(word(more))} é só a parte a mais. Dedé também tem as ${word(first)}!`,
             summary,
             ['oito'],
           )
         if (n < first)
-          return xnotYet('Beto tem MAIS que a Ana: a faixa dele passa da dela.', summary, ['linha'])
+          return xnotYet('Dedé tem MAIS que Debinha: a faixa dele passa da dela.', summary, [
+            'linha',
+          ])
         if (n === first)
-          return xnotYet(`Agora Beto tem o mesmo que a Ana. Ele tem ${more} a mais!`, summary, [
+          return xnotYet(`Agora Dedé tem o mesmo que Debinha. Ele tem ${more} a mais!`, summary, [
             'linha',
           ])
         if (n < first + more)
-          return xnotYet(`Depois da linha da Ana, Beto tem só ${n - first}. Faltam.`, summary, [
+          return xnotYet(`Depois da linha de Debinha, Dedé tem só ${n - first}. Faltam.`, summary, [
             'mais',
           ])
         return xnotYet(
-          `Passou! Depois da linha da Ana, Beto tem ${n - first}. Toque numa bala para devolver.`,
+          `Passou! Depois da linha de Debinha, Dedé tem ${n - first}. Toque numa bala para devolver.`,
           summary,
           ['mais'],
         )
@@ -978,7 +1005,7 @@ const historia = defineExplorador(
         return xnotYet(`Passou de ${total}. Toque no menos.`, `Juntos ${sum}.`, ['passou'])
       return xnotYet(
         config.stage === 'desenho'
-          ? `Juntos têm ${sum}. Ainda não chegou no ${total}. Ponha mais na Ana.`
+          ? `Juntos têm ${sum}. Ainda não chegou no ${total}. Ponha mais balas para Debinha.`
           : `Juntos dá ${sum}. Ainda não chegou no ${total}.`,
         `Juntos ${sum}.`,
         ['falta'],

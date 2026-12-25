@@ -13,7 +13,9 @@ import { jogosDeMatematica } from '../src/lib/simulado-treino'
 const uuid = (prefix: string, n: number) =>
   `${prefix.padEnd(8, '0')}-0000-4000-8000-${String(n).padStart(12, '0')}`
 
-type Faixa = (typeof FAIXAS_COM_TREINO)[number]
+type Faixa = Exclude<(typeof FAIXAS_COM_TREINO)[number], 'explorador'>
+/** No Explorador cada jogo tem a sua ficha: conferido em `explorador-simulado.test.ts`. */
+const FAIXAS = FAIXAS_COM_TREINO.filter((faixa): faixa is Faixa => faixa !== 'explorador')
 type Nivel = (typeof NIVEIS_DE_MATEMATICA)[number]
 /** O nome do mapa em `niveis.ts`; o Construtor não tem prefixo, e o Básico dele só tem títulos. */
 const mapaDe = (faixa: Faixa, nivel: Nivel) =>
@@ -100,7 +102,7 @@ function rede(acervos: Record<string, [string, string][]>) {
 const biblioteca = (faixa: Faixa, nivel: Nivel) => `Matemática · ${NOMES[faixa]} · ${NOMES[nivel]}`
 
 test('uma função para as cinco faixas: o endereço de cada jogo dos três níveis', async () => {
-  for (const faixa of FAIXAS_COM_TREINO) {
+  for (const faixa of FAIXAS) {
     const acervos = Object.fromEntries(
       NIVEIS_DE_MATEMATICA.map((nivel) => [biblioteca(faixa, nivel), acervoDe(faixa, nivel)]),
     )

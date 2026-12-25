@@ -124,7 +124,7 @@ export const FAISCA_INTERMEDIARIO_ACTIVITIES: readonly FaiscaCatalogActivity[] =
           question: 'total',
           options: [8, 10, 12],
           card: {
-            options: numbers(5, 7, 8, 10, 12),
+            options: numbers(5, 7, 10),
             toyPrompt: 'Dê duas minhocas para cada filhote. Depois conte as minhocas nos ninhos.',
           },
         },
@@ -133,13 +133,11 @@ export const FAISCA_INTERMEDIARIO_ACTIVITIES: readonly FaiscaCatalogActivity[] =
           answer: 10,
           explanation: 'Isso! Dez minhocas: duas, quatro, seis, oito, dez.',
           card: {
-            answer: 3,
+            answer: 2,
             reasons: reasons(
               'Cinco dá uma minhoca para cada. Cada um come duas!',
               'Com sete, ainda tem filhote com fome.',
-              'Com oito, um filhote fica com fome.',
               '',
-              'Com doze, sobram minhocas.',
             ),
           },
         },
@@ -174,23 +172,40 @@ export const FAISCA_INTERMEDIARIO_ACTIVITIES: readonly FaiscaCatalogActivity[] =
         },
       ),
       round(
-        'Na parada 1, entram três e saem três. Quantas pessoas no fim?',
-        'Na parada 1, entram três e saem três. Mudou alguma coisa?',
+        'O ônibus da Debinha é o número cinco. Toque no ônibus dela.',
+        'O número do ônibus fica na bolinha da frente. Não é quantas pessoas tem dentro.',
         {
-          mechanic: 'barquinho',
-          theme: 'onibus',
-          start: 4,
-          stops: [
-            { in: 3, out: 3 },
-            { in: 1, out: 0 },
+          mechanic: 'pergunta',
+          cena: {
+            quadros: [
+              { tipo: 'figuras', itens: [{ figura: 'debinha' }] },
+              { tipo: 'numero', valor: 5, so: true },
+            ],
+          },
+          cartas: [
+            {
+              fala: 'Ônibus número três, com cinco pessoas.',
+              desenho: { tipo: 'onibus', numero: 3, pessoas: 5 },
+            },
+            {
+              fala: 'Ônibus número cinco, com duas pessoas.',
+              desenho: { tipo: 'onibus', numero: 5, pessoas: 2 },
+            },
+            {
+              fala: 'Ônibus número dois, com quatro pessoas.',
+              desenho: { tipo: 'onibus', numero: 2, pessoas: 4 },
+            },
           ],
-          options: [4, 5, 7, 8],
         },
         {
-          mechanic: 'barquinho',
-          answer: 5,
-          explanation:
-            'Isso! Entraram três e saíram três: continuou quatro. Depois entrou um: cinco.',
+          mechanic: 'pergunta',
+          certa: 1,
+          porques: [
+            'Esse tem cinco pessoas dentro. Mas o número dele é três.',
+            '',
+            'O número desse é dois. Olhe a bolinha da frente.',
+          ],
+          explanation: 'Isso! Aqui o cinco é o nome do ônibus. Não diz quantas pessoas tem dentro.',
         },
       ),
       round(
@@ -204,7 +219,7 @@ export const FAISCA_INTERMEDIARIO_ACTIVITIES: readonly FaiscaCatalogActivity[] =
           stops: [{ in: 2, out: 0 }],
           options: [2, 4, 6],
           card: {
-            options: numbers(2, 4, 6, 8, 3),
+            options: numbers(4, 6, 8),
             toyPrompt: 'Aperte Voltar o filme e veja as duas pessoas saírem. Quantas ficam?',
           },
         },
@@ -213,13 +228,11 @@ export const FAISCA_INTERMEDIARIO_ACTIVITIES: readonly FaiscaCatalogActivity[] =
           answer: 4,
           explanation: 'Isso! Eram quatro: quatro e mais duas dão seis.',
           card: {
-            answer: 1,
+            answer: 0,
             reasons: reasons(
-              'Dois são os que entraram. E quantas já estavam lá?',
               '',
               'Seis é o fim da viagem. E antes?',
               'Oito seria depois de entrar mais duas.',
-              'Volte o filme: tire só as duas que entraram.',
             ),
           },
         },
@@ -259,7 +272,7 @@ export const FAISCA_INTERMEDIARIO_ACTIVITIES: readonly FaiscaCatalogActivity[] =
           right: 0,
           basket: 9,
           card: {
-            options: numbers(2, 3, 5, 6, 9),
+            options: numbers(3, 5, 6),
             toyPrompt: 'Ponha maçãs no prato até a balança ficar reta.',
           },
         },
@@ -267,13 +280,11 @@ export const FAISCA_INTERMEDIARIO_ACTIVITIES: readonly FaiscaCatalogActivity[] =
           mechanic: 'balanca',
           explanation: 'Isso! Seis maçãs: três e mais três.',
           card: {
-            answer: 3,
+            answer: 2,
             reasons: reasons(
-              'Dois é o número de melancias. Cada uma vale três maçãs.',
               'Três maçãs equilibram uma melancia só.',
               'Cinco ainda é leve. Conte de três em três.',
               '',
-              'Nove seria para três melancias.',
             ),
           },
         },
@@ -330,7 +341,7 @@ export const FAISCA_INTERMEDIARIO_ACTIVITIES: readonly FaiscaCatalogActivity[] =
           cut: false,
           train: { wagons: 9, countOf: 'azul' },
           card: {
-            options: numbers(3, 4, 5, 6, 9),
+            options: numbers(3, 6, 9),
             toyPrompt: 'Toque no túnel para abrir. Depois toque em cada lua para contar.',
           },
         },
@@ -339,11 +350,9 @@ export const FAISCA_INTERMEDIARIO_ACTIVITIES: readonly FaiscaCatalogActivity[] =
           block: ['amarelo', 'azul', 'azul'],
           explanation: 'Isso! Seis luas: duas em cada pedaço, três pedaços.',
           card: {
-            answer: 3,
+            answer: 1,
             reasons: reasons(
               'Três são os sóis. E as luas?',
-              'Quatro é pouco. Cada pedaço tem duas luas.',
-              'Quase! Conte de novo, pedaço por pedaço.',
               '',
               'Nove são todos os vagões, com os sóis.',
             ),
@@ -424,13 +433,6 @@ export const FAISCA_INTERMEDIARIO_ACTIVITIES: readonly FaiscaCatalogActivity[] =
                 kind: 'folha',
                 marks: [
                   { shape: 'bola', x: 2, y: 0 },
-                  { shape: 'triangulo_direita', x: 0, y: 2 },
-                ],
-              },
-              {
-                kind: 'folha',
-                marks: [
-                  { shape: 'bola', x: 2, y: 0 },
                   { shape: 'bola', x: 5, y: 0 },
                   { shape: 'triangulo_direita', x: 0, y: 2 },
                   { shape: 'triangulo_direita', x: 3, y: 2 },
@@ -449,18 +451,7 @@ export const FAISCA_INTERMEDIARIO_ACTIVITIES: readonly FaiscaCatalogActivity[] =
                 kind: 'folha',
                 marks: [
                   { shape: 'bola', x: 2, y: 0 },
-                  { shape: 'bola', x: 0, y: 0 },
                   { shape: 'triangulo_direita', x: 0, y: 2 },
-                  { shape: 'triangulo_direita', x: 2, y: 2 },
-                ],
-              },
-              {
-                kind: 'folha',
-                marks: [
-                  { shape: 'bola', x: 2, y: 0 },
-                  { shape: 'triangulo_esquerda', x: 3, y: 0 },
-                  { shape: 'triangulo_direita', x: 0, y: 2 },
-                  { shape: 'bola', x: 5, y: 2 },
                 ],
               },
             ],
@@ -471,13 +462,11 @@ export const FAISCA_INTERMEDIARIO_ACTIVITIES: readonly FaiscaCatalogActivity[] =
           mechanic: 'espelho',
           explanation: 'Isso! Cada furo aparece dos dois lados, como num espelho.',
           card: {
-            answer: 2,
+            answer: 1,
             reasons: reasons(
-              'Ao abrir, o outro lado também foi furado!',
               'Esse foi copiado igual. No espelho fica virado.',
               '',
-              'Os furos ficaram todos de um lado só.',
-              'Olhe bem: a bolinha e o triângulo trocaram de lugar.',
+              'Ao abrir, o outro lado também foi furado!',
             ),
           },
         },
@@ -549,11 +538,9 @@ export const FAISCA_INTERMEDIARIO_ACTIVITIES: readonly FaiscaCatalogActivity[] =
           given: ['right', 'right', 'up', 'up', 'right'],
           card: {
             options: [
+              { kind: 'casa', x: 3, y: 0 },
               { kind: 'casa', x: 2, y: 0 },
               { kind: 'casa', x: 3, y: 4 },
-              { kind: 'casa', x: 3, y: 0 },
-              { kind: 'casa', x: 4, y: 0 },
-              { kind: 'casa', x: 3, y: 1 },
             ],
             toyPrompt: 'As setas já estão prontas. Aperte Voar e veja onde o Zappy para.',
           },
@@ -561,15 +548,13 @@ export const FAISCA_INTERMEDIARIO_ACTIVITIES: readonly FaiscaCatalogActivity[] =
         {
           mechanic: 'caminho',
           goal: 'reach',
-          explanation: 'Isso! Ele para na casa C.',
+          explanation: 'Isso! Ele para na casa A.',
           card: {
-            answer: 2,
+            answer: 0,
             reasons: reasons(
+              '',
               'Falta a última seta para a direita!',
               'A seta para cima sobe, não desce.',
-              '',
-              'Conte de novo as setas para a direita: são três.',
-              'São duas setas para cima, não uma.',
             ),
           },
         },
@@ -662,19 +647,15 @@ export const FAISCA_INTERMEDIARIO_ACTIVITIES: readonly FaiscaCatalogActivity[] =
           blocked: square(1, 1, 4, 4).filter((cell) => !isHole(cell)),
           spare: true,
           pieces: [
-            { id: 'a', cells: T_PIECE, color: 'rosa' },
             { id: 'b', cells: J_PIECE, color: 'azul' },
-            { id: 'c', cells: S_PIECE, color: 'amarelo' },
             { id: 'd', cells: L_PIECE, color: 'laranja' },
-            { id: 'e', cells: P_PIECE, color: 'roxo' },
+            { id: 'a', cells: T_PIECE, color: 'rosa' },
           ],
           card: {
             options: [
-              { kind: 'peca', cells: T_PIECE, color: 'rosa' },
               { kind: 'peca', cells: J_PIECE, color: 'azul' },
-              { kind: 'peca', cells: S_PIECE, color: 'amarelo' },
               { kind: 'peca', cells: L_PIECE, color: 'laranja' },
-              { kind: 'peca', cells: P_PIECE, color: 'roxo' },
+              { kind: 'peca', cells: T_PIECE, color: 'rosa' },
             ],
             toyPrompt: 'Arraste as peças até o buraco. Toque na peça para girar.',
           },
@@ -684,13 +665,11 @@ export const FAISCA_INTERMEDIARIO_ACTIVITIES: readonly FaiscaCatalogActivity[] =
           reference: [HOLE_POSE],
           explanation: 'Isso! A peça laranja só precisava girar.',
           card: {
-            answer: 3,
+            answer: 1,
             reasons: reasons(
-              'O T tem uma ponta no meio. O buraco não tem.',
               'Essa é a peça espelhada. Girar não deixa ela igual ao buraco.',
-              'O zigue-zague não forma o L do buraco.',
               '',
-              'Essa tem cinco quadradinhos. O buraco tem quatro.',
+              'O T tem uma ponta no meio. O buraco não tem.',
             ),
           },
         },
@@ -755,16 +734,6 @@ export const FAISCA_INTERMEDIARIO_ACTIVITIES: readonly FaiscaCatalogActivity[] =
           askBeforeAligning: false,
           trails: [
             {
-              id: 'a',
-              color: 'azul',
-              points: [0, 1, 2, 3, 4, 5].map((x) => ({ x, y: 2 })),
-            },
-            {
-              id: 'b',
-              color: 'laranja',
-              points: [0, 1, 2, 3, 4, 5, 6].map((x) => ({ x, y: 1 })),
-            },
-            {
               id: 'c',
               color: 'verde',
               points: [
@@ -779,6 +748,11 @@ export const FAISCA_INTERMEDIARIO_ACTIVITIES: readonly FaiscaCatalogActivity[] =
               ],
             },
             {
+              id: 'b',
+              color: 'laranja',
+              points: [0, 1, 2, 3, 4, 5, 6].map((x) => ({ x, y: 1 })),
+            },
+            {
               id: 'd',
               color: 'rosa',
               points: [
@@ -791,35 +765,21 @@ export const FAISCA_INTERMEDIARIO_ACTIVITIES: readonly FaiscaCatalogActivity[] =
                 { x: 3, y: 3 },
               ],
             },
-            {
-              id: 'e',
-              color: 'roxo',
-              points: [
-                { x: 1, y: 3 },
-                { x: 2, y: 3 },
-                { x: 3, y: 3 },
-                { x: 3, y: 2 },
-                { x: 3, y: 1 },
-                { x: 3, y: 0 },
-              ],
-            },
           ],
           card: {
-            options: ['a', 'b', 'c', 'd', 'e'].map((id) => ({ kind: 'trilha', id })),
+            options: ['c', 'b', 'd'].map((id) => ({ kind: 'trilha', id })),
             toyPrompt: 'Toque em cada caminho. A formiga conta os pedacinhos.',
           },
         },
         {
           mechanic: 'medir',
-          explanation: 'Isso! O caminho C tem sete pedacinhos.',
+          explanation: 'Isso! O caminho A tem sete pedacinhos.',
           card: {
-            answer: 2,
+            answer: 0,
             reasons: reasons(
-              'O A tem cinco pedacinhos.',
-              'O B é retinho e parece maior, mas tem seis pedacinhos.',
               '',
-              'O D tem seis pedacinhos.',
-              'O E tem cinco pedacinhos.',
+              'O B é retinho e parece maior, mas tem seis pedacinhos.',
+              'O C tem seis pedacinhos.',
             ),
           },
         },
@@ -835,23 +795,36 @@ export const FAISCA_INTERMEDIARIO_ACTIVITIES: readonly FaiscaCatalogActivity[] =
     home: 'Os dias andam em roda: depois de sábado vem domingo de novo. Pergunte: se ontem foi domingo, que dia é amanhã?',
     rounds: [
       round(
-        'Hoje é segunda. A natação é daqui a dois dias. Toque no dia da natação.',
-        'Ande com o Zappy duas vezes e veja onde ele para.',
-        { mechanic: 'roda', start: 1, label: 'hoje', steps: 2 },
-        {
-          mechanic: 'roda',
-          answer: 3,
-          explanation: 'Isso! De segunda, dois dias depois: terça, quarta.',
-        },
-      ),
-      round(
         'Hoje é sexta. A festa é daqui a três dias. Toque no dia da festa.',
-        'Depois do sábado vem o domingo. A roda continua!',
+        'Ande com o Zappy três vezes e veja onde ele para. Depois do sábado vem o domingo.',
         { mechanic: 'roda', start: 5, label: 'hoje', steps: 3 },
         {
           mechanic: 'roda',
           answer: 1,
           explanation: 'Isso! Sábado, domingo, segunda. A semana dá a volta!',
+        },
+      ),
+      round(
+        'Hoje é dia cinco: ele está pintado no calendário. O passeio é daqui a três dias. Que dia vai ser?',
+        'Comece no dia depois do cinco e ande três dias. Não conte o dia de hoje.',
+        {
+          mechanic: 'pergunta',
+          cena: { quadros: [{ tipo: 'calendario', dias: 30, comeca: 3, hoje: 5 }] },
+          cartas: [
+            { fala: 'Dia três.', desenho: { tipo: 'numero', valor: 3, so: true } },
+            { fala: 'Dia sete.', desenho: { tipo: 'numero', valor: 7, so: true } },
+            { fala: 'Dia oito.', desenho: { tipo: 'numero', valor: 8, so: true } },
+          ],
+        },
+        {
+          mechanic: 'pergunta',
+          certa: 2,
+          porques: [
+            'Três é quantos dias faltam. Em que dia você chega?',
+            'Sete é daqui a dois dias. Ande mais um.',
+            '',
+          ],
+          explanation: 'Isso! Seis, sete, oito: o passeio é no dia oito.',
         },
       ),
       round(
@@ -863,7 +836,7 @@ export const FAISCA_INTERMEDIARIO_ACTIVITIES: readonly FaiscaCatalogActivity[] =
           label: 'ontem',
           steps: 2,
           card: {
-            options: [0, 1, 2, 3, 6].map((day) => ({ kind: 'dia', day })),
+            options: [1, 2, 3].map((day) => ({ kind: 'dia', day })),
             toyPrompt: 'O Zappy está no domingo, que foi ontem. Ande e toque no dia de amanhã.',
           },
         },
@@ -872,14 +845,8 @@ export const FAISCA_INTERMEDIARIO_ACTIVITIES: readonly FaiscaCatalogActivity[] =
           answer: 2,
           explanation: 'Isso! Ontem domingo, hoje segunda, amanhã terça.',
           card: {
-            answer: 2,
-            reasons: reasons(
-              'Domingo foi ontem!',
-              'Segunda é hoje! E amanhã?',
-              '',
-              'Quarta é depois de amanhã.',
-              'Sábado foi antes de ontem.',
-            ),
+            answer: 1,
+            reasons: reasons('Segunda é hoje! E amanhã?', '', 'Quarta é depois de amanhã.'),
           },
         },
       ),
@@ -895,76 +862,80 @@ export const FAISCA_INTERMEDIARIO_ACTIVITIES: readonly FaiscaCatalogActivity[] =
     rounds: [
       round(
         'Cada bicho mora numa casa. Ouça as pistas e leve cada um para a sua casa.',
-        'Comece pela pista que diz certinho onde o bicho mora.',
+        'Comece pelo gato. Depois siga a seta: ela mostra a direita.',
         {
           mechanic: 'casas',
           mode: 'casas',
           items: ['gato', 'cachorro', 'coelho'],
           clues: [
             { item: 'gato', rule: 'em', slot: 1 },
-            { item: 'coelho', rule: 'nao_em', slot: 2 },
+            { item: 'coelho', rule: 'direita', other: 'gato' },
           ],
         },
         {
           mechanic: 'casas',
-          slots: [1, 2, 0],
-          explanation: 'Isso! O gato na amarela. O coelho não podia na verde: foi para a azul.',
+          slots: [1, 0, 2],
+          explanation: 'Isso! O gato na amarela. O coelho à direita dele, na verde. Sobrou a azul.',
         },
       ),
       round(
-        'Agora as duas pistas dizem NÃO. Onde cada bicho pode morar?',
-        'Nas pontas ficam a azul e a verde. Onde o cachorro pode morar?',
+        'Tem um presente na casinha. Ele não tem ponta. Em pé, ele fica parado, sem rolar. O que é?',
+        'Tire primeiro o que tem ponta. Do que sobrou, qual fica em pé sem rolar?',
         {
-          mechanic: 'casas',
-          mode: 'casas',
-          items: ['coelho', 'gato', 'cachorro'],
-          clues: [
-            { item: 'cachorro', rule: 'nao_pontas' },
-            { item: 'gato', rule: 'nao_em', slot: 2 },
+          mechanic: 'pergunta',
+          cena: { quadros: [{ tipo: 'figuras', itens: [{ figura: 'casa' }] }], falta: true },
+          cartas: [
+            {
+              fala: 'O chapéu de festa.',
+              desenho: { tipo: 'figuras', itens: [{ figura: 'chapeu-de-festa' }] },
+            },
+            { fala: 'A bola.', desenho: { tipo: 'figuras', itens: [{ figura: 'bola' }] } },
+            { fala: 'A lata.', desenho: { tipo: 'figuras', itens: [{ figura: 'lata' }] } },
           ],
         },
         {
-          mechanic: 'casas',
-          slots: [2, 0, 1],
+          mechanic: 'pergunta',
+          certa: 2,
+          porques: [
+            'O chapéu de festa tem uma ponta em cima. O presente não tem ponta.',
+            'A bola não tem ponta, mas rola para todo lado.',
+            '',
+          ],
           explanation:
-            'Isso! O cachorro no meio. O gato não na verde: azul. Sobrou a verde para o coelho.',
+            'Isso! A lata não tem ponta e fica parada em pé. A forma dela se chama cilindro.',
         },
       ),
       round(
-        'Ana é mais alta que Bia. Bia é mais alta que Caio. Quem é o mais baixo?',
+        'Debinha é mais alta que Dedé. Dedé é mais alto que Zappy. Quem é o mais baixo?',
         'Quem é mais alta que todo mundo? Comece por ela.',
         {
           mechanic: 'casas',
           mode: 'fila',
-          items: ['caio', 'ana', 'bia'],
+          items: ['zappy', 'debinha', 'dede'],
           clues: [
-            { item: 'ana', rule: 'antes', other: 'bia' },
-            { item: 'bia', rule: 'antes', other: 'caio' },
+            { item: 'debinha', rule: 'antes', other: 'dede' },
+            { item: 'dede', rule: 'antes', other: 'zappy' },
           ],
           card: {
             options: [
-              { kind: 'pessoas', ids: ['ana'] },
-              { kind: 'pessoas', ids: ['bia'] },
-              { kind: 'pessoas', ids: ['caio'] },
-              { kind: 'pessoas', ids: ['bia', 'caio'] },
-              { kind: 'pessoas', ids: [] },
+              { kind: 'pessoas', ids: ['debinha'] },
+              { kind: 'pessoas', ids: ['dede'] },
+              { kind: 'pessoas', ids: ['zappy'] },
             ],
-            toyPrompt:
-              'Ponha as três crianças em fila, da mais alta para a mais baixa. Use as pistas.',
+            toyPrompt: 'Ponha os três em fila, do mais alto para o mais baixo. Use as pistas.',
           },
         },
         {
           mechanic: 'casas',
           slots: [2, 0, 1],
-          explanation: 'Isso! O Caio é o mais baixo. Ana passa a Bia, e a Bia passa o Caio.',
+          explanation:
+            'Isso! Zappy é o mais baixo. Debinha é maior que Dedé, e Dedé é maior que Zappy.',
           card: {
             answer: 2,
             reasons: reasons(
-              'A Ana é a mais alta de todas!',
-              'A Bia é mais alta que o Caio.',
+              'Debinha é a mais alta de todos!',
+              'Dedé ganha de alguém. Quem é mais baixo que ele?',
               '',
-              'A pista diz que a Bia é MAIS alta que o Caio.',
-              'Dá sim! Junte as duas pistas.',
             ),
           },
         },
@@ -1022,7 +993,7 @@ export const FAISCA_INTERMEDIARIO_ACTIVITIES: readonly FaiscaCatalogActivity[] =
           questions: [],
           draws: 4,
           card: {
-            options: numbers(1, 2, 3, 4, 5),
+            options: numbers(1, 3, 4),
             toyPrompt: 'Tire sem olhar, uma de cada vez. E se der azar?',
           },
         },
@@ -1031,13 +1002,11 @@ export const FAISCA_INTERMEDIARIO_ACTIVITIES: readonly FaiscaCatalogActivity[] =
           answers: [],
           explanation: 'Isso! Quatro. Mesmo com azar, as três luas saem e a quarta é a estrela.',
           card: {
-            answer: 3,
+            answer: 2,
             reasons: reasons(
               'Com uma só, pode sair lua!',
-              'Com duas, podem sair duas luas.',
               'E se as três primeiras forem luas?',
               '',
-              'Cinco não dá: só tem quatro coisas no saquinho.',
             ),
           },
         },
@@ -1089,7 +1058,7 @@ export const FAISCA_INTERMEDIARIO_ACTIVITIES: readonly FaiscaCatalogActivity[] =
           rows: ['morango', 'chocolate', 'menta'],
           columns: ['granulado', 'calda'],
           card: {
-            options: numbers(3, 5, 6, 8, 9),
+            options: numbers(3, 5, 6),
             toyPrompt: 'Monte cada sorvete e tire uma foto. O álbum mostra quantos são.',
           },
         },
@@ -1102,8 +1071,6 @@ export const FAISCA_INTERMEDIARIO_ACTIVITIES: readonly FaiscaCatalogActivity[] =
               'Três são só os sabores.',
               'Três mais dois conta as coisas, não os sorvetes.',
               '',
-              'Oito é demais: tem sorvete repetido.',
-              'Nove é demais: só tem duas coberturas.',
             ),
           },
         },
@@ -1119,25 +1086,25 @@ export const FAISCA_INTERMEDIARIO_ACTIVITIES: readonly FaiscaCatalogActivity[] =
     home: 'Contar o que falta, inclusive o escondido, pede imaginar o espaço. Montem um cubo com blocos e tirem alguns: quantos faltam?',
     rounds: [
       round(
-        'Quantos cubinhos faltam para virar um cubão? Os buracos estão tracejados.',
+        'Aqui cabem dez cubinhos. Já tem seis. Quantos faltam para dez?',
         'Olhe os buracos tracejados. Ponha um cubinho em cada.',
         {
           mechanic: 'cubos3d',
-          target: [2, 2, 2],
+          target: [5, 2, 1],
           cubes: [
             [0, 0, 0],
             [1, 0, 0],
-            [0, 0, 1],
-            [1, 0, 1],
-            [0, 1, 1],
-            [1, 1, 1],
+            [2, 0, 0],
+            [3, 0, 0],
+            [4, 0, 0],
+            [0, 1, 0],
           ],
-          options: [1, 2, 3],
+          options: [3, 4, 5],
         },
         {
           mechanic: 'cubos3d',
-          answer: 2,
-          explanation: 'Isso! O cubão tem oito. Tinha seis: faltavam dois.',
+          answer: 4,
+          explanation: 'Isso! Seis e mais quatro são dez.',
         },
       ),
       round(
@@ -1179,7 +1146,7 @@ export const FAISCA_INTERMEDIARIO_ACTIVITIES: readonly FaiscaCatalogActivity[] =
           ],
           options: [2, 3, 4],
           card: {
-            options: numbers(2, 3, 4, 5, 7),
+            options: numbers(2, 3, 5),
             toyPrompt: 'Gire e ponha um cubinho em cada buraco. Conte quantos você pôs.',
           },
         },
@@ -1192,9 +1159,7 @@ export const FAISCA_INTERMEDIARIO_ACTIVITIES: readonly FaiscaCatalogActivity[] =
             reasons: reasons(
               'Olhe a camada de cima: tem mais buraco.',
               '',
-              'Já tem um cubinho em cima, lá no fundo.',
               'Cinco é quantos já tem.',
-              'Sete faltaria se tivesse só um.',
             ),
           },
         },

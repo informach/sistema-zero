@@ -1,0 +1,335 @@
+{
+  "b2.2": {
+    "prompt": "O sapo pula de 5 em 5. Arraste as cartas para os buracos.",
+    "hints": ["Conte cinco risquinhos a partir do 15."],
+    "config": {
+      "mechanic": "trem",
+      "stage": "desenho",
+      "line": {
+        "step": 5,
+        "end": 30,
+        "hidden": [20, 30]
+      },
+      "options": [20, 16, 30, 26]
+    },
+    "solution": {
+      "mechanic": "trem",
+      "explanation": "Isso! 5, 10, 15, 20, 25, 30. De cinco em cinco!"
+    }
+  },
+  "b14.1": {
+    "prompt": "Estrela mais estrela dá 14. Reparta os 14 cubos nos dois saquinhos de estrela.",
+    "hints": [
+      "Os dois saquinhos são estrelas: ponha o mesmo número em cada um. Toque no saquinho para escolher onde vão os cubos."
+    ],
+    "config": {
+      "mechanic": "codigo",
+      "stage": "objeto",
+      "symbols": ["estrela", "lua"],
+      "clues": [
+        {
+          "terms": [0, 0],
+          "total": 14
+        },
+        {
+          "terms": [0, 1],
+          "total": 11
+        }
+      ],
+      "cubes": [14, 12]
+    },
+    "solution": {
+      "mechanic": "codigo",
+      "values": [7, 4],
+      "explanation": "A lua vale 4! Sete e quatro dão onze."
+    }
+  },
+  "b17.1": {
+    "prompt": "Hoje é terça, dia 3. A festa é no dia 10. Quantos dias faltam? Faça o sapo pular.",
+    "hints": ["Conte só os pulos do sapo, não a casa de onde ele sai."],
+    "config": {
+      "mechanic": "calendario",
+      "stage": "objeto",
+      "calendar": {
+        "days": 30,
+        "firstWeekday": 0,
+        "today": 3,
+        "party": 10
+      },
+      "question": "Quantos dias até a festa?",
+      "options": [7, 8, 10]
+    },
+    "solution": {
+      "mechanic": "calendario",
+      "answer": 7,
+      "whys": [
+        {
+          "value": 8,
+          "text": "Contou a casa de partida. Conte só os pulos."
+        },
+        {
+          "value": 10,
+          "text": "Dez é o dia da festa. Conte os pulos do 3 até o 10."
+        }
+      ],
+      "explanation": "Sete pulos: caiu na terça de novo!"
+    }
+  },
+  "i5.1": {
+    "prompt": "Ponha as duas fitas no metro. As duas juntas chegam a 1 metro? Quanto falta?",
+    "hints": [
+      "Ponha a azul no zero e a rosa logo depois dela.",
+      "Primeiro vá do 83 até o 90. Depois, até o 100."
+    ],
+    "config": {
+      "mechanic": "metro",
+      "stage": "objeto",
+      "fitas": [
+        {
+          "cor": "azul",
+          "cm": 45
+        },
+        {
+          "cor": "rosa",
+          "cm": 38
+        }
+      ],
+      "options": [17, 83, 27, 7]
+    },
+    "solution": {
+      "mechanic": "metro",
+      "whys": [
+        {
+          "value": 83,
+          "text": "Oitenta e três é o que as fitas medem. Falta do 83 até o 100."
+        },
+        {
+          "value": 27,
+          "text": "Do 83 até o 90 são 7; do 90 até o 100, mais 10."
+        },
+        {
+          "value": 7,
+          "text": "Faltou o pedaço do 90 até o 100."
+        }
+      ],
+      "explanation": "Juntas medem 83. Do 83 até o 100 faltam 17 centímetros."
+    }
+  },
+  "a8.2": {
+    "prompt": "Cinco plantas. A nivelada é 9 e a do meio é 9. Toque em +10 na maior e olhe as plaquinhas.",
+    "hints": ["Olhe a plaquinha da do meio cada vez que a maior cresce."],
+    "config": {
+      "mechanic": "nivelar",
+      "stage": "desenho",
+      "plantas": [4, 6, 9, 11, 15],
+      "mais": 10,
+      "toques": 2,
+      "maior": 115,
+      "options": [9, 29, 115, 11]
+    },
+    "solution": {
+      "mechanic": "nivelar",
+      "whys": [
+        {
+          "value": 29,
+          "text": "29 seria a nivelada. A pergunta é a do meio."
+        },
+        {
+          "value": 115,
+          "text": "Essa é a maior: fica no fim da fila."
+        },
+        {
+          "value": 11,
+          "text": "11 é a quarta da fila. A do meio é a terceira."
+        }
+      ],
+      "explanation": "Por maior que seja a última, a do meio continua 9."
+    }
+  },
+  "a8.3": {
+    "prompt": "As notas foram 6, 8, 10, 12 e 39. Pondo em ordem, qual é a do meio?",
+    "hints": ["Ponha as notas da menor para a maior. A do meio é a terceira."],
+    "config": {
+      "mechanic": "nivelar",
+      "stage": "brinquedo",
+      "notas": [12, 39, 6, 10, 8],
+      "card": {
+        "options": [
+          {
+            "kind": "numero",
+            "value": 15
+          },
+          {
+            "kind": "numero",
+            "value": 39
+          },
+          {
+            "kind": "numero",
+            "value": 10
+          },
+          {
+            "kind": "numero",
+            "value": 12
+          },
+          {
+            "kind": "numero",
+            "value": 8
+          }
+        ],
+        "toyPrompt": "Ponha as notas nos lugares, da menor para a maior. Depois toque no lugar do meio."
+      }
+    },
+    "solution": {
+      "mechanic": "nivelar",
+      "explanation": "Isso! Em ordem, a do meio é 10.",
+      "card": {
+        "answer": 2,
+        "reasons": [
+          "15 é a nivelada, não a do meio.",
+          "39 é a maior: fica no fim da fila.",
+          "",
+          "12 é a quarta da fila. A do meio é a terceira.",
+          "8 é a segunda. Conte: são cinco notas."
+        ]
+      }
+    }
+  },
+  "a11.2": {
+    "prompt": "O triângulo tem a base e a altura do retângulo. O Dedé diz: mesmo torto, ele é a metade. Está certo?",
+    "hints": [
+      "Corte o retângulo em dois pela linha da ponta.",
+      "Corte na linha da ponta. Depois junte as duas metades."
+    ],
+    "config": {
+      "mechanic": "metade",
+      "stage": "desenho",
+      "base": 4,
+      "altura": 3,
+      "ponta": 1,
+      "placa": {
+        "quem": "dede",
+        "texto": "mesmo torto, este triângulo é a metade do retângulo."
+      },
+      "cartas": [6, 12, 4, 9]
+    },
+    "solution": {
+      "mechanic": "metade",
+      "agree": "Isso! Agora mostre: corte o retângulo na linha da ponta.",
+      "falaCerta": true,
+      "whys": [
+        {
+          "value": 12,
+          "text": "12 é o retângulo todo."
+        },
+        {
+          "value": 4,
+          "text": "Some as duas metades: 1 e meio mais 4 e meio."
+        },
+        {
+          "value": 9,
+          "text": "9 é só o retângulo da direita."
+        }
+      ],
+      "explanation": "Cada pedaço é metade do seu retângulo: o torto também tem 6. O Dedé acertou!"
+    }
+  },
+  "a11.3": {
+    "prompt": "Um retângulo tem 20 quadradinhos. Com a mesma base e altura, qual é a área do triângulo?",
+    "hints": ["O triângulo é a metade do retângulo."],
+    "config": {
+      "mechanic": "metade",
+      "stage": "brinquedo",
+      "base": 5,
+      "altura": 4,
+      "ponta": 3,
+      "card": {
+        "options": [
+          {
+            "kind": "numero",
+            "value": 20
+          },
+          {
+            "kind": "numero",
+            "value": 40
+          },
+          {
+            "kind": "numero",
+            "value": 10
+          },
+          {
+            "kind": "numero",
+            "value": 5
+          },
+          {
+            "kind": "numero",
+            "value": 15
+          }
+        ],
+        "toyPrompt": "Corte na linha da ponta e vire os dois pedaços de fora."
+      }
+    },
+    "solution": {
+      "mechanic": "metade",
+      "explanation": "Isso! Mesma base e mesma altura: metade de 20, 10.",
+      "card": {
+        "answer": 2,
+        "reasons": [
+          "Esse é o retângulo inteiro.",
+          "Dobrou. O triângulo é a metade.",
+          "",
+          "Cinco seria um quarto.",
+          "Não é tirar 5: é a metade de 20."
+        ]
+      }
+    }
+  },
+  "a14.3": {
+    "prompt": "Dois irmãos têm juntos 12 anos. Um tem 4 anos a mais que o outro. Quantos anos tem o mais novo?",
+    "hints": ["Tire os 4 a mais: os 8 que sobram se dividem em 2."],
+    "config": {
+      "mechanic": "provar",
+      "stage": "brinquedo",
+      "total": 12,
+      "diferenca": 4,
+      "card": {
+        "options": [
+          {
+            "kind": "numero",
+            "value": 6
+          },
+          {
+            "kind": "numero",
+            "value": 8
+          },
+          {
+            "kind": "numero",
+            "value": 4
+          },
+          {
+            "kind": "numero",
+            "value": 2
+          },
+          {
+            "kind": "numero",
+            "value": 5
+          }
+        ],
+        "toyPrompt": "Mude a idade do mais novo. O mais velho tem sempre 4 a mais. Quando juntos dão 12?"
+      }
+    },
+    "solution": {
+      "mechanic": "provar",
+      "explanation": "Isso! O mais novo tem 4 e o mais velho, 8.",
+      "card": {
+        "answer": 2,
+        "reasons": [
+          "6 e 6 somam 12, mas aí ninguém é mais velho.",
+          "8 é o mais velho.",
+          "",
+          "Com 2 e 6 a diferença é 4, mas somam só 8.",
+          "5 e 7 somam 12, mas a diferença é 2."
+        ]
+      }
+    }
+  }
+}

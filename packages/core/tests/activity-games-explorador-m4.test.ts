@@ -15,6 +15,11 @@ import {
   isFaiscaGameAnswered,
   parseFaiscaGameState,
 } from '../src/activity-games/schemas'
+import {
+  mecanicasDaParada,
+  passosDasRodadas,
+  rodadaAntiga,
+} from './fixtures/explorador-rodadas-antigas'
 
 const at = (number: number, index: number): FaiscaCatalogRound => {
   const item = EXPLORADOR_M4_ACTIVITIES.find((entry) => entry.number === number)?.rounds[index]
@@ -41,15 +46,8 @@ describe('catálogo do acampamento 4', () => {
       expect(activity.island as number).toBe(stop?.island ?? 0)
       expect(activity.skill).toBe(stop?.skill ?? '')
       expect(activity.home).toBe(stop?.home ?? '')
-      expect(activity.rounds[0].config.mechanic).toBe(stop?.mechanic ?? 'semolhar')
-      expect(activity.rounds.map((item) => item.config.mechanic)).toEqual(
-        Array(3).fill(stop?.mechanic),
-      )
-      expect(activity.rounds.map((item) => 'stage' in item.config && item.config.stage)).toEqual([
-        'objeto',
-        'desenho',
-        'brinquedo',
-      ])
+      expect(mecanicasDaParada(activity.rounds, stop?.mechanic)).toBe(true)
+      expect(passosDasRodadas(activity.rounds)).toEqual(['objeto', 'desenho', 'brinquedo'])
       expect(activity.rounds[2].config.card).toBeDefined()
       expect(activity.rounds[0].config.card).toBeUndefined()
       expect(activity.rounds[1].config.card).toBeUndefined()
@@ -178,8 +176,18 @@ describe('E13 Tirar sem olhar', () => {
 })
 
 describe('E14 O código dos símbolos', () => {
-  test('R1: 7 em cada saquinho e 4 na lua', () => {
+  test('R1: a roleta troca 2, 4, 3, 1 por BOLA; depois, o código de LOBO', () => {
     const item = at(14, 0)
+    expect(check(item, { valores: [1, 3, 2, 0], resposta: 1 })).toMatchObject({ result: 'passed' })
+    expect(check(item, { valores: [1, 3, 0, 2] })).toMatchObject({
+      result: 'not_yet',
+      feedback: 'Olhe a roleta: a terceira letra é a do número 3.',
+    })
+    expect(check(item, { valores: [1, 3, 2, 0], resposta: 0 }).feedback).toContain('LOBA')
+  })
+
+  test('os cubos nos saquinhos: 7 em cada estrela e 4 na lua', () => {
+    const item = rodadaAntiga('b14.1')
     expect(faiscaGameHasCheckButton(item.config)).toBe(true)
     expect(check(item, { split: [7, 7], values: [0, 4] })).toMatchObject({ result: 'passed' })
     expect(check(item, { split: [8, 6], values: [0, 0] })).toMatchObject({

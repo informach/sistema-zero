@@ -9,7 +9,11 @@ import type { CenaDoAno, QuadroDoAno } from './aula-exp-ano'
  */
 export type Alternativa = readonly [resposta: string, porque: string]
 export type AlternativaDoCartao = readonly [
-  resposta: number | string | Readonly<{ label: string; figura: AnoFigura; gira?: number }>,
+  resposta:
+    | number
+    | string
+    | Readonly<{ label: string; figura: AnoFigura; gira?: number }>
+    | Readonly<{ label: string; cells: readonly (readonly [number, number])[] }>,
   porque: string,
 ]
 type Extra = Readonly<{
@@ -40,7 +44,9 @@ const opcao = (resposta: AlternativaDoCartao[0]): FaiscaCardOption =>
       : { kind: 'texto', label: String(resposta) }
     : typeof resposta === 'string'
       ? { kind: 'texto', label: resposta }
-      : { kind: 'texto', ...resposta }
+      : 'cells' in resposta
+        ? { kind: 'figura', ...resposta }
+        : { kind: 'texto', ...resposta }
 
 export function rodadaDoAno(
   quadro: QuadroDoAno,

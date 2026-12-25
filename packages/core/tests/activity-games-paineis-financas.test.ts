@@ -47,12 +47,12 @@ const CONTAS: Record<string, Record<number, string[]>> = {
     35: ['segunda'],
   },
   'arquiteto avancado': {
+    // guardar R$ 300 por mês no lugar dos R$ 200 do caso
+    28: ['300'],
     // "na segunda consulta"
     32: ['segunda'],
   },
   'visionario intermediario': {
-    // 16% de dois totais possíveis
-    14: ['240', '300', '38,4', '48'],
     // dia 60 mais 1 ou 7 dias
     16: ['1', '61', '67', '7'],
     // a duração do RendA+
@@ -63,12 +63,16 @@ const CONTAS: Record<string, Record<number, string[]>> = {
     32: ['1,04', '1,06', '4%', '6%', '7,12%', '9,18%'],
     // "a segunda posição"
     35: ['segunda'],
-    // limite livre possível e o que passa dele
-    37: ['20', '40'],
+    // o que sobra do salário depois do ônibus e do almoço
+    31: ['1.200'],
   },
   'visionario avancado': {
     // "na segunda consulta"
     32: ['segunda'],
+    // o rendimento das contas da aposentadoria
+    33: ['0,5%'],
+    // de R$ 100 para R$ 94
+    38: ['6'],
   },
   'realizador intermediario': {
     // exemplo de cesta, escrito como exemplo
@@ -83,8 +87,12 @@ const CONTAS: Record<string, Record<number, string[]>> = {
     31: ['16'],
     // o fator de uma das inflações possíveis
     32: ['1,05'],
+    // 20 parcelas de R$ 300
+    37: ['6.000'],
   },
   'realizador avancado': {
+    // a 4ª rodada, antes da 5ª que a pergunta pede
+    28: ['4'],
     // "na segunda consulta"
     32: ['segunda'],
   },

@@ -11,28 +11,9 @@ export const MIRIM_1_FASE_1: ProvaDoExplorador = {
   pausas: [5, 10],
   questoes: [
     {
-      tema: 'Centenas e o valor de cada casa',
-      aula: 1,
-      enunciado: 'Um número tem 5 centenas, 4 dezenas e 2 unidades. Qual é esse número?',
-      figura: {
-        desenho: 'centenas',
-        titulo: 'Quadrados, barras e pontos',
-        descricao: 'Cinco quadrados de 100, quatro barras de 10 e dois pontos de 1.',
-        valores: { centenas: 5, dezenas: 4, unidades: 2 },
-      },
-      alternativas: ['542', '524', '452', '11', '5042'],
-      certa: 0,
-      porques: {
-        1: 'Trocou dezenas e unidades: as 4 dezenas valem 40.',
-        2: 'Trocou centenas e dezenas: são 5 centenas, 500.',
-        3: 'Somou os algarismos. Cada um vale conforme a casa.',
-        4: 'Tem um zero a mais: 500 + 40 + 2 dá 542.',
-      },
-      comoPensar: 'Cinco quadrados de 100, quatro barras de 10 e dois pontos: 500 + 40 + 2 = 542.',
-    },
-    {
       tema: 'O número que falta',
-      aula: 15,
+      aula: 21,
+      treino: { nivel: 'avancado', jogo: 21, rodada: 3 },
       enunciado: 'Que número falta? 5 mais o número escondido dá 9.',
       figura: {
         desenho: 'escondido',
@@ -51,8 +32,30 @@ export const MIRIM_1_FASE_1: ProvaDoExplorador = {
       comoPensar: 'Do 5 até o 9: 6, 7, 8, 9. Faltam 4.',
     },
     {
+      tema: 'Centenas e o valor de cada casa',
+      aula: 1,
+      treino: { nivel: 'basico', jogo: 19, rodada: 1 },
+      enunciado: 'Um número tem 5 centenas, 4 dezenas e 2 unidades. Qual é esse número?',
+      figura: {
+        desenho: 'centenas',
+        titulo: 'Quadrados, barras e pontos',
+        descricao: 'Cinco quadrados de 100, quatro barras de 10 e dois pontos de 1.',
+        valores: { centenas: 5, dezenas: 4, unidades: 2 },
+      },
+      alternativas: ['542', '524', '452', '11', '5042'],
+      certa: 0,
+      porques: {
+        1: 'Trocou dezenas e unidades: as 4 dezenas valem 40.',
+        2: 'Trocou centenas e dezenas: são 5 centenas, 500.',
+        3: 'Somou os algarismos. Cada um vale conforme a casa.',
+        4: 'Tem um zero a mais: 500 + 40 + 2 dá 542.',
+      },
+      comoPensar: 'Cinco quadrados de 100, quatro barras de 10 e dois pontos: 500 + 40 + 2 = 542.',
+    },
+    {
       tema: 'O colar que se repete',
       aula: 2,
+      treino: { nivel: 'basico', jogo: 2, rodada: 3 },
       enunciado: 'As contas se repetem: estrela, lua, sol. Qual é a conta número 11?',
       figura: {
         desenho: 'colar',
@@ -80,6 +83,7 @@ export const MIRIM_1_FASE_1: ProvaDoExplorador = {
     {
       tema: 'A cor com mais chance',
       aula: 30,
+      treino: { nivel: 'basico', jogo: 30, rodada: 3 },
       enunciado: 'Dedé vai tirar uma bola deste saco sem olhar. Qual cor tem mais chance de sair?',
       figura: {
         desenho: 'ano-saco',
@@ -101,6 +105,7 @@ export const MIRIM_1_FASE_1: ProvaDoExplorador = {
     {
       tema: 'Medir com a régua',
       aula: 5,
+      treino: { nivel: 'basico', jogo: 5, rodada: 2 },
       enunciado: 'O lápis está em cima da régua. Quantos centímetros ele mede?',
       figura: {
         desenho: 'regua',
@@ -122,6 +127,7 @@ export const MIRIM_1_FASE_1: ProvaDoExplorador = {
     {
       tema: 'Ler o gráfico de desenhos',
       aula: 8,
+      treino: { nivel: 'basico', jogo: 8, rodada: 2 },
       enunciado: 'Cada desenho vale 2 votos. Quantos votos a banana teve a mais que a maçã?',
       figura: {
         desenho: 'pictograma',
@@ -146,15 +152,16 @@ export const MIRIM_1_FASE_1: ProvaDoExplorador = {
     },
     {
       tema: 'A vista do outro lado',
-      aula: 3,
+      aula: 27,
+      treino: { nivel: 'basico', jogo: 27, rodada: 2 },
       enunciado:
-        'Bia colou três figuras no vidro da janela. De dentro, ela vê esta ordem. Dedé está do lado de fora. Que ordem ele vê, da esquerda para a direita?',
+        'Debinha colou três figuras no vidro da janela. De dentro, ela vê esta ordem. Dedé está do lado de fora. Que ordem ele vê, da esquerda para a direita?',
       figura: {
         desenho: 'ano-vidro',
         titulo: 'As figuras no vidro',
         descricao:
-          'Uma janela vista de dentro, com três figuras no vidro. Da esquerda para a direita: sol, estrela e coração. A Bia está do lado de dentro.',
-        valores: { formas: ['sol', 'estrela', 'coracao'], nome: 'Bia' },
+          'Uma janela vista de dentro, com três figuras no vidro. Da esquerda para a direita: sol, estrela e coração. A Debinha está do lado de dentro.',
+        valores: { formas: ['sol', 'estrela', 'coracao'], nome: 'Debinha' },
       },
       alternativas: [
         'sol, estrela, coração',
@@ -165,7 +172,7 @@ export const MIRIM_1_FASE_1: ProvaDoExplorador = {
       ],
       certa: 3,
       porques: {
-        0: 'Essa é a ordem que a Bia vê, do lado de dentro.',
+        0: 'Essa é a ordem que a Debinha vê, do lado de dentro.',
         1: 'A estrela está no meio. Ela continua no meio para os dois.',
         2: 'As pontas trocaram, mas a estrela precisa ficar no meio.',
         4: 'O sol fica na ponta direita para quem está fora.',
@@ -176,6 +183,7 @@ export const MIRIM_1_FASE_1: ProvaDoExplorador = {
     {
       tema: 'Girar um quarto de volta',
       aula: 6,
+      treino: { nivel: 'intermediario', jogo: 6, rodada: 3 },
       enunciado:
         'A seta aponta para cima. A cada passo, ela gira um quarto de volta para a direita. Para onde ela aponta depois de 6 passos?',
       figura: {
@@ -204,6 +212,7 @@ export const MIRIM_1_FASE_1: ProvaDoExplorador = {
     {
       tema: 'A caixa aberta e o sólido que ela forma',
       aula: 25,
+      treino: { nivel: 'basico', jogo: 25, rodada: 3 },
       enunciado:
         'A Debinha abriu uma caixa e viu este papel. Que sólido ele forma quando dobra de novo?',
       figura: {
@@ -227,6 +236,7 @@ export const MIRIM_1_FASE_1: ProvaDoExplorador = {
     {
       tema: 'A figura inteira no espelho',
       aula: 27,
+      treino: { nivel: 'basico', jogo: 27, rodada: 1 },
       enunciado:
         'A linha rosa é um espelho. Quantos quadradinhos pintados a figura terá depois de completar o outro lado?',
       figura: {
@@ -250,6 +260,7 @@ export const MIRIM_1_FASE_1: ProvaDoExplorador = {
     {
       tema: 'Grupos iguais',
       aula: 22,
+      treino: { nivel: 'basico', jogo: 22, rodada: 3 },
       enunciado: 'Na festa há 6 mesas como esta. Quantas crianças cabem sentadas ao todo?',
       figura: {
         desenho: 'ano-mesas',
@@ -271,6 +282,7 @@ export const MIRIM_1_FASE_1: ProvaDoExplorador = {
     {
       tema: 'O relógio de ponteiros e a duração',
       aula: 28,
+      treino: { nivel: 'basico', jogo: 17, rodada: 2 },
       enunciado:
         'O desenho animado começa na hora do relógio e dura 30 minutos. A que horas ele acaba?',
       figura: {
@@ -293,6 +305,7 @@ export const MIRIM_1_FASE_1: ProvaDoExplorador = {
     {
       tema: 'Partes que se comparam',
       aula: 4,
+      treino: { nivel: 'basico', jogo: 4, rodada: 2 },
       enunciado:
         'Três caixas têm 12 peças juntas. A segunda tem o dobro da primeira. A terceira tem 2 a mais que a segunda. Quantas peças há na terceira?',
       figura: {
@@ -323,6 +336,7 @@ export const MIRIM_1_FASE_1: ProvaDoExplorador = {
     {
       tema: 'Duas compras que se comparam',
       aula: 14,
+      treino: { nivel: 'basico', jogo: 14, rodada: 3 },
       enunciado: 'Os cadernos têm o mesmo preço, e os lápis também. Quanto custa um caderno?',
       figura: {
         desenho: 'ano-compras',
@@ -345,6 +359,7 @@ export const MIRIM_1_FASE_1: ProvaDoExplorador = {
     {
       tema: 'Ontem, hoje e amanhã',
       aula: 17,
+      treino: { nivel: 'basico', jogo: 17, rodada: 1 },
       enunciado: 'Anteontem foi domingo. Que dia da semana será depois de amanhã?',
       figura: {
         desenho: 'ano-dias',

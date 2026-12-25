@@ -8,9 +8,9 @@ import { BALOO, COR, em, Frase, MaisMenos, NUNITO, Quadro, useRetrato } from './
 import type { ExploradorGameProps } from './tipos'
 
 /**
- * E04 · Desenhe a história (protótipo `E04-Historia`). As faixas (R1): Ana tem as dela; a criança
- * dá balas ao Beto tocando no pote (ou arrastando uma bala) e devolve tocando nelas. As barras
- * (R2): o mais e o menos mudam a Ana; Beto e “juntos” acompanham até a linha do total. As caixas
+ * E04 · Desenhe a história (protótipo `E04-Historia`). As faixas (R1): Debinha tem as dela; a criança
+ * dá balas ao Dedé tocando no pote (ou arrastando uma bala) e devolve tocando nelas. As barras
+ * (R2): o mais e o menos mudam a Debinha; Dedé e “juntos” acompanham até a linha do total. As caixas
  * (brinquedo do cartão): as caixas iguais mudam juntas, com as soltas, até a linha do total.
  */
 export function HistoriaView(props: ExploradorGameProps<'historia'>) {
@@ -155,7 +155,7 @@ function Trecho({
   )
 }
 
-/** A linha tracejada (o fim da Ana, o total). */
+/** A linha tracejada (o fim de Debinha, o total). */
 function Linha({
   x,
   y,
@@ -219,7 +219,7 @@ function Faixas({ config, play, disabled, marks, onPlay, onSay }: ExploradorGame
   function dar() {
     if (disabled) return
     if (n >= max) {
-      onSay('A faixa do Beto está cheia!')
+      onSay('A faixa de Dedé está cheia!')
       return
     }
     onPlay({ ...play, count: n + 1 })
@@ -236,7 +236,7 @@ function Faixas({ config, play, disabled, marks, onPlay, onSay }: ExploradorGame
   const [medida, retrato] = useRetrato()
 
   /**
-   * Em pé (celular): as faixas quebram em linhas de 7 casas, em pares (Ana em cima, Beto embaixo),
+   * Em pé (celular): as faixas quebram em linhas de 7 casas, em pares (Debinha em cima, Dedé embaixo),
    * para as casas continuarem alinhadas; o pote fica embaixo.
    */
   function faixasEmPe() {
@@ -271,7 +271,7 @@ function Faixas({ config, play, disabled, marks, onPlay, onSay }: ExploradorGame
           // biome-ignore lint/suspicious/noArrayIndexKey: o par de linhas é a posição
           <div key={p}>
             <span style={{ ...em(x0, parY(p)), ...NUNITO, fontSize: 20, color: ROSA_ESCURO }}>
-              {p === 0 ? `Ana · ${first}` : 'Ana'}
+              {p === 0 ? `Debinha · ${first}` : 'Debinha'}
             </span>
             <Faixa
               x={x0}
@@ -284,12 +284,12 @@ function Faixas({ config, play, disabled, marks, onPlay, onSay }: ExploradorGame
             <span
               style={{ ...em(x0, betoY(p) - 22), ...NUNITO, fontSize: 20, color: COR.azulEscuro }}
             >
-              {p === 0 ? `Beto · ${n}` : 'Beto'}
+              {p === 0 ? `Dedé · ${n}` : 'Dedé'}
             </span>
             <div
               data-fg-drop="beto"
               role="group"
-              aria-label={`Faixa do Beto: ${n} ${n === 1 ? 'bala' : 'balas'}`}
+              aria-label={`Faixa de Dedé: ${n} ${n === 1 ? 'bala' : 'balas'}`}
               style={em(x0, betoY(p), Math.min(POR, max - p * POR) * UP, 60)}
             >
               <Faixa
@@ -308,7 +308,7 @@ function Faixas({ config, play, disabled, marks, onPlay, onSay }: ExploradorGame
                   <button
                     key={c}
                     type="button"
-                    aria-label="Bala do Beto. Toque para devolver ao pote."
+                    aria-label="Bala de Dedé. Toque para devolver ao pote."
                     disabled={disabled}
                     onClick={devolver}
                     className={cn(c === n - 1 && 'fg-pop')}
@@ -333,7 +333,7 @@ function Faixas({ config, play, disabled, marks, onPlay, onSay }: ExploradorGame
         ))}
         {Array.from({ length: first }, (_, c) => (
           <span
-            // biome-ignore lint/suspicious/noArrayIndexKey: as balas da Ana são iguais
+            // biome-ignore lint/suspicious/noArrayIndexKey: as balas da Debinha são iguais
             key={c}
             aria-hidden="true"
             style={{
@@ -375,13 +375,13 @@ function Faixas({ config, play, disabled, marks, onPlay, onSay }: ExploradorGame
           y={anaY(fimP) - 10}
           h={160}
           cor={linha || oito ? ROSA_ESCURO : ROSA_LINHA}
-          rotulo="fim da Ana"
+          rotulo="fim de Debinha"
           rotuloY={betoY(fimP) + 62}
           brilha={linha}
         />
         <button
           type="button"
-          aria-label="Pote de balas. Toque para dar uma bala ao Beto."
+          aria-label="Pote de balas. Toque para dar uma bala a Dedé."
           disabled={disabled}
           onPointerDown={pote.onPointerDown}
           onPointerMove={pote.onPointerMove}
@@ -416,7 +416,7 @@ function Faixas({ config, play, disabled, marks, onPlay, onSay }: ExploradorGame
           </span>
         ) : null}
         <Frase tamanho={24} style={em(x0 + 136, poteY + 24, W - x0 - 150)}>
-          Toque no pote ou arraste uma bala para o Beto.
+          Toque no pote ou arraste uma bala para Dedé.
         </Frase>
       </Quadro>
     )
@@ -426,11 +426,11 @@ function Faixas({ config, play, disabled, marks, onPlay, onSay }: ExploradorGame
   return (
     <div ref={medida}>
       <Quadro largura={1152} altura={552}>
-        <Nome y={94}>Ana</Nome>
+        <Nome y={94}>Debinha</Nome>
         <Faixa x={X1} y={84} w={largura} h={70} u={U} borda="#f6b6d2" />
         {Array.from({ length: first }, (_, i) => (
           <span
-            // biome-ignore lint/suspicious/noArrayIndexKey: as balas da Ana são iguais
+            // biome-ignore lint/suspicious/noArrayIndexKey: as balas da Debinha são iguais
             key={i}
             aria-hidden="true"
             style={{
@@ -456,11 +456,11 @@ function Faixas({ config, play, disabled, marks, onPlay, onSay }: ExploradorGame
           {first}
         </span>
 
-        <Nome y={198}>Beto</Nome>
+        <Nome y={198}>Dedé</Nome>
         <div
           data-fg-drop="beto"
           role="group"
-          aria-label={`Faixa do Beto: ${n} ${n === 1 ? 'bala' : 'balas'}`}
+          aria-label={`Faixa de Dedé: ${n} ${n === 1 ? 'bala' : 'balas'}`}
           style={{ ...em(X1, 188, largura, 70) }}
         >
           <Faixa x={0} y={0} w={largura} h={70} u={U} borda={COR.azulLinha} />
@@ -469,10 +469,10 @@ function Faixas({ config, play, disabled, marks, onPlay, onSay }: ExploradorGame
             const ruim = mais && i >= first + more
             return (
               <button
-                // biome-ignore lint/suspicious/noArrayIndexKey: as balas do Beto são iguais
+                // biome-ignore lint/suspicious/noArrayIndexKey: as balas do Dedé são iguais
                 key={i}
                 type="button"
-                aria-label="Bala do Beto. Toque para devolver ao pote."
+                aria-label="Bala de Dedé. Toque para devolver ao pote."
                 disabled={disabled}
                 onClick={devolver}
                 className={cn(i === n - 1 && 'fg-pop')}
@@ -527,14 +527,14 @@ function Faixas({ config, play, disabled, marks, onPlay, onSay }: ExploradorGame
           y={72}
           h={200}
           cor={linha || oito ? ROSA_ESCURO : ROSA_LINHA}
-          rotulo="fim da Ana"
+          rotulo="fim de Debinha"
           rotuloY={272}
           brilha={linha}
         />
 
         <button
           type="button"
-          aria-label="Pote de balas. Toque para dar uma bala ao Beto."
+          aria-label="Pote de balas. Toque para dar uma bala a Dedé."
           disabled={disabled}
           onPointerDown={pote.onPointerDown}
           onPointerMove={pote.onPointerMove}
@@ -559,7 +559,7 @@ function Faixas({ config, play, disabled, marks, onPlay, onSay }: ExploradorGame
           </span>
         ) : null}
         <Frase tamanho={28} style={em(368, 388, 420)}>
-          Toque no pote ou arraste uma bala para o Beto.
+          Toque no pote ou arraste uma bala para Dedé.
         </Frase>
       </Quadro>
     </div>
@@ -829,10 +829,10 @@ function Barras({
     const cortesJuntos = cortes(0, soma)
     return (
       <Quadro largura={W} altura={H}>
-        {rotulo('Ana', yAna - 22)}
+        {rotulo('Debinha', yAna - 22)}
         {faixaP(yAna, 50, config.max, '#f6b6d2', 'ana')}
         {filaP(0, k, yAna, 50, ROSA, 'ana')}
-        {rotulo('Beto', yBeto - 22)}
+        {rotulo('Dedé', yBeto - 22)}
         {faixaP(yBeto, 50, config.max + more, COR.azulLinha, 'beto')}
         {filaP(0, k, yBeto, 50, COR.azul, 'beto')}
         {filaP(k, more, yBeto, 50, COR.amarelo, 'mais')}
@@ -876,7 +876,7 @@ function Barras({
           rotuloY={yJuntos - 36}
           brilha={passou}
         />
-        {mm('Ana:', yMM)}
+        {mm('Debinha:', yMM)}
       </Quadro>
     )
   }
@@ -958,10 +958,10 @@ function Barras({
   return (
     <div ref={medida}>
       <Quadro largura={1152} altura={552}>
-        <Nome y={86}>Ana</Nome>
+        <Nome y={86}>Debinha</Nome>
         <Faixa x={X2} y={84} w={largura} h={52} u={U} borda="#f6b6d2" />
         {fila(k, X2, 84, U, ROSA, 'ana')}
-        <Nome y={166}>Beto</Nome>
+        <Nome y={166}>Dedé</Nome>
         <Faixa x={X2} y={164} w={largura} h={52} u={U} borda={COR.azulLinha} />
         {fila(k, X2, 164, U, COR.azul, 'beto')}
         {fila(more, X2 + k * U, 164, U, COR.amarelo, 'mais')}
@@ -1001,7 +1001,7 @@ function Barras({
         />
         <div style={controle}>
           <MaisMenos
-            nome="Ana:"
+            nome="Debinha:"
             valor={k}
             disabled={disabled}
             onMenos={() => ajustar(-1)}

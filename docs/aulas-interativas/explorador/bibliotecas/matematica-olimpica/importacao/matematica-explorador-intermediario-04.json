@@ -985,7 +985,7 @@
           "Lógica, raciocínio e resolver problemas: pergunte como ela pensou depois de cada rodada."
         ],
         "professionalGuidance": [
-          "Duas ideias: posição pelos dois lados + o que fica entre; a mais + juntos; partes iguais + resto. R1 objeto (2 etapas): Fila de 15: Dedé é o 3º da esquerda, Debinha a 4ª da direita. Quantos entre eles? → 8. R2 desenho (2 etapas): Lia tem 35, Téo tem 12 a mais. Monta a barra do Téo (47) e depois junta → 82. R3 cartão (2 etapas): Três caixas iguais e mais 5 balas somam 26 → 7 em cada.",
+          "Duas ideias: posição pelos dois lados + o que fica entre; a mais + juntos; partes iguais + resto. R1 objeto (2 etapas): Fila de 15: Dedé é o 3º da esquerda, Debinha a 4ª da direita. Quantos entre eles? → 8. R2 desenho (2 etapas): Debinha tem 35, Dedé tem 12 a mais. Monta a barra do Dedé (47) e depois junta → 82. R3 cartão (2 etapas): Três caixas iguais e mais 5 balas somam 26 → 7 em cada.",
           "Objetivo olímpico: Fila contada pelos dois lados; barras com partes iguais.",
           "Observe: Resolve a primeira etapa e para? Conta o Dedé ou a Debinha como “entre”?"
         ],
@@ -1067,9 +1067,9 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A Lia tem 35 figurinhas. O Téo tem 12 a mais que ela. Primeiro monte a barra do Téo.",
+                    "prompt": "A Debinha tem 35 figurinhas. O Dedé tem 12 a mais que ela. Primeiro monte a barra do Dedé.",
                     "hints": [
-                      "Primeiro descubra quanto o Téo tem.",
+                      "Primeiro descubra quanto o Dedé tem.",
                       "Junte primeiro as dezenas das duas barras. Depois, as unidades."
                     ],
                     "kind": "faisca_game",
@@ -1086,18 +1086,18 @@
                       "whys": [
                         {
                           "value": 47,
-                          "text": "Esse é só o Téo. A pergunta é dos dois juntos."
+                          "text": "Esse é só o Dedé. A pergunta é dos dois juntos."
                         },
                         {
                           "value": 70,
-                          "text": "Juntou duas Lias: o Téo tem 12 a mais."
+                          "text": "Contou 35 duas vezes. O Dedé tem 12 a mais que a Debinha."
                         },
                         {
                           "value": 59,
-                          "text": "O Téo também tem os 35 da Lia, além dos 12."
+                          "text": "O Dedé tem 35 e mais 12. Aqui ele só entrou com uma parte."
                         }
                       ],
-                      "explanation": "Primeiro o Téo: 47. Depois juntos: 82."
+                      "explanation": "Primeiro o Dedé: 47. Depois juntos: 82."
                     }
                   }
                 },
@@ -1235,7 +1235,7 @@
       "contentVersion": 1,
       "content": {
         "title": "A fita do metro e o troco",
-        "description": "Metro, centímetro e troco: três rodadas para brincar, pensar e conferir.",
+        "description": "Reais e centavos, troco e centímetros: três rodadas para brincar, pensar e conferir.",
         "objectives": [
           {
             "key": "jogar",
@@ -1271,7 +1271,7 @@
         ],
         "skillsPracticed": ["raciocinar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Um metro tem cem centímetros. Hoje a gente mede fitas e confere um troco!",
+        "startingInstructions": "Um real tem cem centavos, e um metro tem cem centímetros. Vamos pagar e medir?",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -1281,7 +1281,7 @@
           "Lógica, raciocínio e resolver problemas: pergunte como ela pensou depois de cada rodada."
         ],
         "professionalGuidance": [
-          "Duas ideias: juntar medidas + completar até 1 metro; troco = completar até a nota. R1 objeto (2 etapas): Encaixa duas fitas (45 e 38 cm) no metro: juntas 83, faltam 17 para 1 metro. R2 desenho (conferir): Lanche de 37 pago com 50; o Dedé deu 23 de troco. Ela completa com moedas na reta → 13. R3 cartão (2 etapas): 3 metros e 335 centímetros: quanto uma tem a mais? → 35.",
+          "Duas ideias: pagar com notas, moedas e centavos; troco = completar até a nota. R1 objeto (2 etapas): Paga 7 reais e 50 centavos e diz quantas moedas de 50 centavos formam 1 real → 2. R2 desenho (conferir): Lanche de 37 pago com 50; o Dedé deu 13 de troco. Ela completa com moedas na reta e confirma. R3 cartão (2 etapas): 3 metros e 335 centímetros: quanto uma tem a mais? → 35.",
           "Objetivo olímpico: Comparar medidas em unidades diferentes; troco por complemento.",
           "Observe: Troca 3 metros por 300 centímetros antes de comparar? Completa o troco pelo 40?"
         ],
@@ -1313,44 +1313,54 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Ponha as duas fitas no metro. As duas juntas chegam a 1 metro? Quanto falta?",
+                    "prompt": "Pague 7 reais e 50 centavos com estas notas e moedas.",
                     "hints": [
-                      "Ponha a azul no zero e a rosa logo depois dela.",
-                      "Primeiro vá do 83 até o 90. Depois, até o 100."
+                      "Comece pela nota de 5 reais. Quanto ainda falta?",
+                      "Junte 50 centavos e mais 50 centavos. Quanto dá?"
                     ],
                     "kind": "faisca_game",
                     "config": {
-                      "mechanic": "metro",
-                      "stage": "objeto",
-                      "fitas": [
-                        {
-                          "cor": "azul",
-                          "cm": 45
-                        },
-                        {
-                          "cor": "rosa",
-                          "cm": 38
-                        }
-                      ],
-                      "options": [17, 83, 27, 7]
+                      "mechanic": "aula_exp_ano",
+                      "quadro": {
+                        "tipo": "medidas",
+                        "desenho": "dinheiro",
+                        "alvo": 750,
+                        "rotulo": "7 reais e 50 centavos",
+                        "pecas": [
+                          {
+                            "valor": 500,
+                            "rotulo": "5 reais"
+                          },
+                          {
+                            "valor": 200,
+                            "rotulo": "2 reais"
+                          },
+                          {
+                            "valor": 100,
+                            "rotulo": "1 real"
+                          },
+                          {
+                            "valor": 50,
+                            "rotulo": "50 centavos"
+                          },
+                          {
+                            "valor": 25,
+                            "rotulo": "25 centavos"
+                          }
+                        ]
+                      },
+                      "depois": "Quantas moedas de 50 centavos formam 1 real?",
+                      "cartas": ["2", "4", "50"]
                     },
                     "solution": {
-                      "mechanic": "metro",
-                      "whys": [
-                        {
-                          "value": 83,
-                          "text": "Oitenta e três é o que as fitas medem. Falta do 83 até o 100."
-                        },
-                        {
-                          "value": 27,
-                          "text": "Do 83 até o 90 são 7; do 90 até o 100, mais 10."
-                        },
-                        {
-                          "value": 7,
-                          "text": "Faltou o pedaço do 90 até o 100."
-                        }
+                      "mechanic": "aula_exp_ano",
+                      "resposta": 0,
+                      "porques": [
+                        "",
+                        "Quatro são as moedas de 25 centavos.",
+                        "Cinquenta é o valor de uma moeda. Conte as moedas."
                       ],
-                      "explanation": "Juntas medem 83. Do 83 até o 100 faltam 17 centímetros."
+                      "explanation": "Isso! 100 centavos formam 1 real: são 2 moedas de 50 centavos."
                     }
                   }
                 },
@@ -5723,7 +5733,7 @@
           "Lógica, raciocínio e resolver problemas: pergunte como ela pensou depois de cada rodada."
         ],
         "professionalGuidance": [
-          "R1: Leve o pino até o 730. → Isso! 7 saltos de 100 e 3 de 10. R2: Monte três contas de menos diferentes que dão 50. → Isso! 100 menos 50 é igual a 90 menos 40: os dois números diminuem 10, e a diferença fica igual. R3: Que número fica bem no meio do caminho entre 200 e 400? → Isso! De 300 até 200 são 100, e de 300 até 400 também.",
+          "R1: Sem fazer a conta exata: 287 mais 104 fica mais perto de 300, de 400 ou de 500? Leve o pino até lá. → Isso! 287 é quase 300 e 104 é quase 100. Juntos ficam perto de 400. R2: Monte três contas de menos diferentes que dão 50. → Isso! 100 menos 50 é igual a 90 menos 40: os dois números diminuem 10, e a diferença fica igual. R3: Que número fica bem no meio do caminho entre 200 e 400? → Isso! De 300 até 200 são 100, e de 300 até 400 também.",
           "Objetivo olímpico: número e lugar na reta, vizinhos, estimativa e contas diferentes com o mesmo resultado (EF02MA02, EF03MA04 e 11); distância e meio do caminho no Canguru P.",
           "Observe: Usa primeiro o salto grande e depois o pequeno? Olha de quanto em quanto vão as marcas antes de começar?"
         ],
@@ -5755,25 +5765,25 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Leve o pino até o 730.",
-                    "hints": ["Primeiro os saltos de 100, depois os de 10."],
+                    "prompt": "Sem fazer a conta exata: 287 mais 104 fica mais perto de 300, de 400 ou de 500? Leve o pino até lá.",
+                    "hints": ["287 é quase 300. E 104 é quase quanto?"],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "aula_exp_ano",
                       "quadro": {
                         "tipo": "reta",
                         "min": 0,
-                        "max": 1000,
+                        "max": 600,
                         "marcas": 100,
                         "inicio": 0,
-                        "alvo": 730,
-                        "saltos": [100, 10],
+                        "alvo": 400,
+                        "saltos": [100],
                         "mostraAlvo": false
                       }
                     },
                     "solution": {
                       "mechanic": "aula_exp_ano",
-                      "explanation": "Isso! 7 saltos de 100 e 3 de 10."
+                      "explanation": "Isso! 287 é quase 300 e 104 é quase 100. Juntos ficam perto de 400."
                     }
                   }
                 },
@@ -6731,7 +6741,7 @@
           "Lógica, raciocínio e resolver problemas: pergunte como ela pensou depois de cada rodada."
         ],
         "professionalGuidance": [
-          "R1: Reparta 24 estrelas em 4 partes iguais. Cada uma é a quarta parte. → Isso! A quarta parte de 24 é 6. R2: Invente um problema para a conta 30 dividido por 5. → Isso! 5 vezes 6 são 30. Então 30 dividido por 5 é 6. R3: Téo tinha 18 livros e deu a terça parte. Com quantos ele ficou? → Isso! A terça parte é 6. De 18, saem 6 e ficam 12.",
+          "R1: Reparta 24 estrelas em 4 partes iguais. Cada uma é a quarta parte. → Isso! A quarta parte de 24 é 6. R2: Invente um problema para a conta 30 dividido por 5. → Isso! 5 vezes 6 são 30. Então 30 dividido por 5 é 6. R3: O Dedé tinha 18 livros e deu a terça parte. Com quantos ele ficou? → Isso! A terça parte é 6. De 18, saem 6 e ficam 12.",
           "Objetivo olímpico: dividir em partes iguais, dobro, metade, triplo, terça parte e problema inventado (EF02MA08, EF03MA08 e 09); “ficou com a metade do que sobrou” na Mirim 1.",
           "Observe: As partes ficam iguais? Troca a quantidade de partes pela quantidade dentro de cada parte?"
         ],
@@ -6811,7 +6821,7 @@
                         "tipo": "problema",
                         "partes": [
                           {
-                            "opcoes": ["A pirata Lia", "O pirata Téo", "A pirata Bia"]
+                            "opcoes": ["A pirata Debinha", "O pirata Dedé", "O pirata Zappy"]
                           },
                           {
                             "texto": "repartiu"
@@ -6877,7 +6887,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Téo tinha 18 livros e deu a terça parte. Com quantos ele ficou?",
+                    "prompt": "O Dedé tinha 18 livros e deu a terça parte. Com quantos ele ficou?",
                     "hints": ["Reparta em 3 montes. Ele deu só um deles."],
                     "kind": "faisca_game",
                     "config": {
@@ -7041,7 +7051,7 @@
           "Lógica, raciocínio e resolver problemas: pergunte como ela pensou depois de cada rodada."
         ],
         "professionalGuidance": [
-          "R1: A barra tem 5 partes iguais. Pinte a quinta parte. → Isso! Cinco quintas partes formam a barra inteira. R2: Agora a mesma barra tem 10 partes iguais. Pinte a décima parte. → Isso! A quinta parte é maior. Cortar em mais partes deixa cada uma menor. R3: Um livro tem 20 páginas. Ana leu a quarta parte. Quantas páginas faltam? → Isso! A quarta parte de 20 é 5. Faltam 15.",
+          "R1: A barra tem 5 partes iguais. Pinte a quinta parte. → Isso! Cinco quintas partes formam a barra inteira. R2: Agora a mesma barra tem 10 partes iguais. Pinte a décima parte. → Isso! A quinta parte é maior. Cortar em mais partes deixa cada uma menor. R3: Um livro tem 20 páginas. Debinha leu a quarta parte. Quantas páginas faltam? → Isso! A quarta parte de 20 é 5. Faltam 15.",
           "Objetivo olímpico: metade, terça, quarta, quinta e décima parte de um inteiro e de uma coleção (EF03MA09); metade e um terço no Canguru P.",
           "Observe: Acha que a quarta parte é maior que a metade porque 4 é maior que 2? Numa coleção, reparte antes de contar a parte?"
         ],
@@ -7152,7 +7162,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um livro tem 20 páginas. Ana leu a quarta parte. Quantas páginas faltam?",
+                    "prompt": "Um livro tem 20 páginas. Debinha leu a quarta parte. Quantas páginas faltam?",
                     "hints": ["Ache a quarta parte e veja o que sobra."],
                     "kind": "faisca_game",
                     "config": {
@@ -8268,7 +8278,7 @@
           "Lógica, raciocínio e resolver problemas: pergunte como ela pensou depois de cada rodada."
         ],
         "professionalGuidance": [
-          "R1: Faça o relógio de ponteiros marcar 8:35. → Isso! 7 pulos de 5 minutos: o ponteiro grande fica no 7. R2: É de tarde. Leia os ponteiros e acerte o relógio digital. → Isso! 16 horas são 4 da tarde: depois do meio-dia, some 12. R3: O trem sai às 9:40 e a viagem dura 35 minutos. A que horas ele chega? → Isso! 20 minutos até as 10:00 e mais 15: 10:15.",
+          "R1: Faça o relógio de ponteiros marcar 8:35. → Isso! 7 pulos de 5 minutos: o ponteiro grande fica no 7. R2: É de tarde. Leia os ponteiros e acerte o relógio digital. → Isso! 16 horas são 4 da tarde: depois do meio-dia, some 12. R3: O trem da noite sai às 21 horas e chega às 7 horas da manhã. Quantas horas dura a viagem? → Isso! Das 21 até a meia-noite são 3 horas. Da meia-noite até as 7, mais 7. São 10 horas.",
           "Objetivo olímpico: relógio de ponteiros e digital, duração e segundos (EF02MA19, EF03MA22 e 23); hora e duração na Mirim 1 e no Canguru P.",
           "Observe: Lê o 5 do ponteiro grande como 5 minutos ou como 25? Ao passar de 60 minutos, muda a hora?"
         ],
@@ -8383,56 +8393,58 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O trem sai às 9:40 e a viagem dura 35 minutos. A que horas ele chega?",
-                    "hints": ["De 9:40 até as 10 faltam 20 minutos. Quanto resta dos 35?"],
+                    "prompt": "O trem da noite sai às 21 horas e chega às 7 horas da manhã. Quantas horas dura a viagem?",
+                    "hints": [
+                      "Conte primeiro das 21 horas até a meia-noite. Depois, da meia-noite até as 7."
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "aula_exp_ano",
                       "quadro": {
                         "tipo": "relogio",
                         "modo": "ponteiros",
-                        "inicio": 580,
-                        "alvo": 615,
-                        "passo": 5,
+                        "inicio": 1260,
+                        "alvo": 420,
+                        "passo": 30,
                         "mostraAlvo": false
                       },
                       "card": {
                         "options": [
                           {
-                            "kind": "texto",
-                            "label": "9:75"
+                            "kind": "numero",
+                            "value": 7
                           },
                           {
-                            "kind": "texto",
-                            "label": "9:35"
+                            "kind": "numero",
+                            "value": 10
                           },
                           {
-                            "kind": "texto",
-                            "label": "10:05"
+                            "kind": "numero",
+                            "value": 11
                           },
                           {
-                            "kind": "texto",
-                            "label": "10:15"
+                            "kind": "numero",
+                            "value": 14
                           },
                           {
-                            "kind": "texto",
-                            "label": "10:35"
+                            "kind": "numero",
+                            "value": 28
                           }
                         ],
-                        "toyPrompt": "Ande 35 minutos, de 5 em 5."
+                        "toyPrompt": "O relógio marca 21 horas, 9 da noite. Ande de 1 em 1 hora até as 7 e conte."
                       }
                     },
                     "solution": {
                       "mechanic": "aula_exp_ano",
-                      "explanation": "Isso! 20 minutos até as 10:00 e mais 15: 10:15.",
+                      "explanation": "Isso! Das 21 até a meia-noite são 3 horas. Da meia-noite até as 7, mais 7. São 10 horas.",
                       "card": {
-                        "answer": 3,
+                        "answer": 1,
                         "reasons": [
-                          "Depois de 60 minutos, a hora vira.",
-                          "O trem chega depois de sair.",
-                          "Andou só 25 minutos.",
+                          "Sete horas é só depois da meia-noite.",
                           "",
-                          "Contou os 35 a partir das 10."
+                          "Contou também a hora da saída. Conte só as horas que passam.",
+                          "Fez 21 menos 7. O trem anda para a frente e passa da meia-noite.",
+                          "Somou 21 e 7. Conte as horas que passam."
                         ]
                       }
                     }
@@ -9463,7 +9475,7 @@
           "Lógica, raciocínio e resolver problemas: pergunte como ela pensou depois de cada rodada."
         ],
         "professionalGuidance": [
-          "R1: Cada criança rega a horta num dia. Descubra o dia de cada uma. → Isso! Ana na segunda, Duda na terça, Beto na quarta e Caio na quinta. R2: Trace o caminho da entrada até a saída. Passe pelo bebedouro e pela mesa. → Isso! Os pontos de referência ajudam a explicar o caminho para outra pessoa. R3: Ana: “Foi o Beto.” Beto: “Não fui eu.” Caio: “Não fui eu.” Só um disse a verdade. Quem comeu o bolo? → Isso! Se foi o Caio, só a frase do Beto é verdade.",
+          "R1: Quem chegou primeiro à festa? Toque nos nomes, na ordem em que chegaram. → Isso! Helena chegou primeiro. Depois vieram Dedé, Debinha e Zappy. R2: Trace o caminho da entrada até a saída. Passe pelo bebedouro e pela mesa. → Isso! Os pontos de referência ajudam a explicar o caminho para outra pessoa. R3: Debinha: “Foi Dedé.” Dedé: “Não fui eu.” Zappy: “Não fui eu.” Só um disse a verdade. Quem comeu o bolo? → Isso! Se foi Zappy, só a frase de Dedé é verdade.",
           "Objetivo olímpico: dedução por pistas, planta e trajeto (EF02MA12 e 13, EF03MA12), par e ímpar, ordem e verdade ou mentira: os clássicos de lógica da Mirim 1 e do Canguru P.",
           "Observe: Confere todas as pistas no fim? Diz por que as outras respostas não servem?"
         ],
@@ -9495,59 +9507,45 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Cada criança rega a horta num dia. Descubra o dia de cada uma.",
-                    "hints": ["Comece por quem foi antes de todos."],
+                    "prompt": "Quem chegou primeiro à festa? Toque nos nomes, na ordem em que chegaram.",
+                    "hints": [
+                      "Ninguém chegou antes de uma delas. Leia as pistas e procure quem é."
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "aula_exp_ano",
                       "quadro": {
-                        "tipo": "separar",
+                        "tipo": "ordenar",
                         "itens": [
                           {
-                            "texto": "Ana"
+                            "texto": "Debinha"
                           },
                           {
-                            "texto": "Beto"
+                            "texto": "Dedé"
                           },
                           {
-                            "texto": "Caio"
+                            "texto": "Zappy"
                           },
                           {
-                            "texto": "Duda"
-                          }
-                        ],
-                        "destinos": [
-                          {
-                            "texto": "segunda"
-                          },
-                          {
-                            "texto": "terça"
-                          },
-                          {
-                            "texto": "quarta"
-                          },
-                          {
-                            "texto": "quinta"
+                            "texto": "Helena"
                           }
                         ],
                         "pistas": [
-                          "Ana regou antes de todos.",
-                          "Duda regou no dia seguinte ao da Ana.",
-                          "Beto não regou na quinta."
-                        ],
-                        "unico": true
+                          "Debinha chegou depois de Dedé e antes de Zappy.",
+                          "Helena chegou antes de Dedé."
+                        ]
                       }
                     },
                     "solution": {
                       "mechanic": "aula_exp_ano",
-                      "certo": [0, 2, 3, 1],
+                      "certo": [3, 1, 0, 2],
                       "porItem": [
-                        "Quem vem antes de todos fica no primeiro dia.",
-                        "Beto não fica na quinta. Que outro dia sobrou?",
-                        "Caio fica com o dia que sobrou.",
-                        "O dia seguinte ao da Ana."
+                        "Debinha chegou depois de Dedé e antes de Zappy.",
+                        "Helena chegou antes de Dedé. E Debinha, depois dele.",
+                        "Debinha chegou antes de Zappy.",
+                        "Helena chegou antes de Dedé."
                       ],
-                      "explanation": "Isso! Ana na segunda, Duda na terça, Beto na quarta e Caio na quinta."
+                      "explanation": "Isso! Helena chegou primeiro. Depois vieram Dedé, Debinha e Zappy."
                     }
                   }
                 },
@@ -9670,7 +9668,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Ana: “Foi o Beto.” Beto: “Não fui eu.” Caio: “Não fui eu.” Só um disse a verdade. Quem comeu o bolo?",
+                    "prompt": "Debinha: “Foi Dedé.” Dedé: “Não fui eu.” Zappy: “Não fui eu.” Só um disse a verdade. Quem comeu o bolo?",
                     "hints": ["Suponha que foi cada um e conte as frases verdadeiras."],
                     "kind": "faisca_game",
                     "config": {
@@ -9679,13 +9677,13 @@
                         "tipo": "separar",
                         "itens": [
                           {
-                            "texto": "Ana: “Foi o Beto.”"
+                            "texto": "Debinha: “Foi Dedé.”"
                           },
                           {
-                            "texto": "Beto: “Não fui eu.”"
+                            "texto": "Dedé: “Não fui eu.”"
                           },
                           {
-                            "texto": "Caio: “Não fui eu.”"
+                            "texto": "Zappy: “Não fui eu.”"
                           }
                         ],
                         "destinos": [
@@ -9701,15 +9699,15 @@
                         "options": [
                           {
                             "kind": "texto",
-                            "label": "Ana"
+                            "label": "Debinha"
                           },
                           {
                             "kind": "texto",
-                            "label": "Beto"
+                            "label": "Dedé"
                           },
                           {
                             "kind": "texto",
-                            "label": "Caio"
+                            "label": "Zappy"
                           },
                           {
                             "kind": "texto",
@@ -9720,18 +9718,18 @@
                             "label": "não dá para saber"
                           }
                         ],
-                        "toyPrompt": "Suponha que foi o Caio e separe as três frases. Quantas são verdade?"
+                        "toyPrompt": "Suponha que foi Zappy e separe as três frases. Quantas são verdade?"
                       }
                     },
                     "solution": {
                       "mechanic": "aula_exp_ano",
                       "certo": [1, 0, 1],
-                      "explanation": "Isso! Se foi o Caio, só a frase do Beto é verdade.",
+                      "explanation": "Isso! Se foi Zappy, só a frase de Dedé é verdade.",
                       "card": {
                         "answer": 2,
                         "reasons": [
-                          "Então Beto e Caio diriam a verdade: seriam dois.",
-                          "Então Ana e Caio diriam a verdade: seriam dois.",
+                          "Então Dedé e Zappy diriam a verdade: seriam dois.",
+                          "Então Debinha e Zappy diriam a verdade: seriam dois.",
                           "",
                           "As frases falam de uma pessoa só.",
                           "Teste um por um. Só um caso deixa uma verdade."

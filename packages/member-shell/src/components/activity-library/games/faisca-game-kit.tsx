@@ -133,8 +133,11 @@ export const FAISCA_DAY_STYLE = [
   { short: 'SÁB', name: 'sábado', color: '#8b5cf6' },
 ] as const
 
-/** Crianças da fila e bichos das casas: cor do crachá e nome falado. */
+/** Crianças da fila e bichos das casas: cor do crachá e nome falado (a família não usa crachá). */
 export const FAISCA_PERSON_STYLE = {
+  debinha: { name: 'Debinha', color: '#f9669f', initial: '' },
+  dede: { name: 'Dedé', color: '#4f8df5', initial: '' },
+  zappy: { name: 'Zappy', color: '#8b5cf6', initial: '' },
   ana: { name: 'Ana', color: '#ec4899', initial: 'A' },
   bia: { name: 'Bia', color: '#8b5cf6', initial: 'B' },
   caio: { name: 'Caio', color: '#0ea5e9', initial: 'C' },

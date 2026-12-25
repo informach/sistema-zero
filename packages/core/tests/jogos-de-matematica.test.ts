@@ -1,6 +1,7 @@
 import { expect, test } from 'bun:test'
 import { readdirSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
+import { FAISCA_TRAILS } from '../src/activity-games'
 import {
   FAIXAS_COM_TREINO,
   familyWithoutTraining,
@@ -32,7 +33,25 @@ type Mapa = {
 }
 const json = (caminho: string) => JSON.parse(readFileSync(caminho, 'utf8'))
 const mapaDe = (faixa: string, nivel: string): Mapa =>
-  json(resolve(docs, faixa, 'bibliotecas/matematica-olimpica', `mapa-${nivel}.json`))
+  faixa === 'explorador'
+    ? mapaDoExplorador(nivel)
+    : json(resolve(docs, faixa, 'bibliotecas/matematica-olimpica', `mapa-${nivel}.json`))
+/** No Explorador o mapa é a trilha: cada jogo é uma atividade de três rodadas. */
+const mapaDoExplorador = (nivel: string): Mapa => {
+  const trilha = FAISCA_TRAILS.find((t) => t.perfil === 'explorador' && t.level === nivel)
+  return {
+    jogos: [...(trilha?.stops ?? [])]
+      .sort((a, b) => a.number - b.number)
+      .map(({ number, title }) => ({
+        numero: number,
+        titulo: title,
+        rodadas: [1, 2, 3].map((r) => [{ chave: CHAVE(nivel, number), etapa: r }]),
+      })),
+  }
+}
+const NIVEL_NA_CHAVE: Record<string, string> = { basico: 'basic', intermediario: 'intermediate' }
+const CHAVE = (nivel: string, numero: number) =>
+  `mo.explorador.jogo.${NIVEL_NA_CHAVE[nivel] ?? 'advanced'}.${String(numero).padStart(2, '0')}`
 
 test('os títulos dos jogos são os dos mapas, na ordem', () => {
   for (const faixa of FAIXAS_COM_TREINO)
@@ -95,7 +114,7 @@ test('o destino sai da família da questão; prova sem destino, de outra matéri
     'simulado-realizador:base:treino-basico-00',
     'simulado-realizador:base:treino-basico-77',
     'simulado-realizador:base:treino-facil-07',
-    'simulado-explorador:mirim-1-fase-1:treino-basico-07',
+    'simulado-faisca:desafio:treino-basico-07',
     'mo:ciclo:basic:treino-basico-07',
     null,
   ])

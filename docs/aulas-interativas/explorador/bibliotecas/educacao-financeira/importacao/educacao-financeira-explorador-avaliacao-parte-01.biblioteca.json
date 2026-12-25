@@ -44,7 +44,7 @@
         "criteria": [
           {
             "key": "criterio-1",
-            "statement": "Conferir a resposta e a relação com os dados da etapa 1.",
+            "statement": "Troco com cédulas",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -52,7 +52,7 @@
           },
           {
             "key": "criterio-2",
-            "statement": "Conferir a resposta e a relação com os dados da etapa 2.",
+            "statement": "Senha e código são segredo",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -60,7 +60,7 @@
           },
           {
             "key": "criterio-3",
-            "statement": "Conferir a resposta e a relação com os dados da etapa 3.",
+            "statement": "Quanto sobra",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -68,7 +68,7 @@
           },
           {
             "key": "criterio-4",
-            "statement": "Conferir a resposta e a relação com os dados da etapa 4.",
+            "statement": "Preços que sobem",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -76,7 +76,7 @@
           },
           {
             "key": "criterio-5",
-            "statement": "Conferir a resposta e a relação com os dados da etapa 5.",
+            "statement": "Desconto de 10%",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -84,7 +84,7 @@
           },
           {
             "key": "criterio-6",
-            "statement": "Conferir a resposta e a relação com os dados da etapa 6.",
+            "statement": "O que a Selic faz",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -92,7 +92,7 @@
           },
           {
             "key": "criterio-7",
-            "statement": "Conferir a resposta e a relação com os dados da etapa 7.",
+            "statement": "Semanas até a meta",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -100,7 +100,7 @@
           },
           {
             "key": "criterio-8",
-            "statement": "Conferir a resposta e a relação com os dados da etapa 8.",
+            "statement": "Juro simples",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -108,7 +108,7 @@
           },
           {
             "key": "criterio-9",
-            "statement": "Conferir a resposta e a relação com os dados da etapa 9.",
+            "statement": "Aniversário da poupança",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -116,7 +116,7 @@
           },
           {
             "key": "criterio-10",
-            "statement": "Conferir a resposta e a relação com os dados da etapa 10.",
+            "statement": "Tesouro Direto",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -124,7 +124,7 @@
           },
           {
             "key": "criterio-11",
-            "statement": "Conferir a resposta e a relação com os dados da etapa 11.",
+            "statement": "Taxa prefixada",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -132,7 +132,7 @@
           },
           {
             "key": "criterio-12",
-            "statement": "Conferir a resposta e a relação com os dados da etapa 12.",
+            "statement": "Parte do CDI",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -140,7 +140,7 @@
           },
           {
             "key": "criterio-13",
-            "statement": "Conferir a resposta e a relação com os dados da etapa 13.",
+            "statement": "O que o FGC protege",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -148,7 +148,7 @@
           },
           {
             "key": "criterio-14",
-            "statement": "Conferir a resposta e a relação com os dados da etapa 14.",
+            "statement": "Dividendo",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -156,7 +156,7 @@
           },
           {
             "key": "criterio-15",
-            "statement": "Conferir a resposta e a relação com os dados da etapa 15.",
+            "statement": "O que o Ibovespa mostra",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -289,11 +289,11 @@
                       "answerId": "opcao-3",
                       "explanation": "De 13 até 20 faltam 7 reais. Uma cédula de 5 e uma de 2 valem 7.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "De 13 até 20 faltam 7 reais. Uma cédula de 5 e uma de 2 valem 7.",
-                        "opcao-2": "De 13 até 20 faltam 7 reais. Uma cédula de 5 e uma de 2 valem 7.",
+                        "opcao-1": "Três cédulas de 2 valem 6. Falta 1 real.",
+                        "opcao-2": "Uma de 5 e duas de 2 valem 9. Passou 2 reais.",
                         "opcao-3": "De 13 até 20 faltam 7 reais. Uma cédula de 5 e uma de 2 valem 7.",
-                        "opcao-4": "De 13 até 20 faltam 7 reais. Uma cédula de 5 e uma de 2 valem 7.",
-                        "opcao-5": "De 13 até 20 faltam 7 reais. Uma cédula de 5 e uma de 2 valem 7.",
+                        "opcao-4": "Uma de 2 e uma moeda de 1 valem 3. Ainda falta.",
+                        "opcao-5": "Uma cédula de 10 passa do troco.",
                         "blank": "Ficou em branco."
                       }
                     }
@@ -303,7 +303,7 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v3-1:peso-3",
+                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v3-1:peso-3:missao-01",
                   "purpose": "assessment",
                   "domain": "olitef",
                   "sourceItemId": "olitef-explorador-simulado-autoral-v3-q01"
@@ -350,13 +350,13 @@
                     },
                     "solution": {
                       "answerId": "opcao-4",
-                      "explanation": "Um código pode dar acesso à conta. A mensagem deve ser conferida por outro caminho.",
+                      "explanation": "O código abre a sua conta. Quem pede código em troca de prêmio quer enganar.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "Um código pode dar acesso à conta. A mensagem deve ser conferida por outro caminho.",
-                        "opcao-2": "Um código pode dar acesso à conta. A mensagem deve ser conferida por outro caminho.",
-                        "opcao-3": "Um código pode dar acesso à conta. A mensagem deve ser conferida por outro caminho.",
-                        "opcao-4": "Um código pode dar acesso à conta. A mensagem deve ser conferida por outro caminho.",
-                        "opcao-5": "Um código pode dar acesso à conta. A mensagem deve ser conferida por outro caminho.",
+                        "opcao-1": "Apagar a mensagem não apaga o código que já foi enviado.",
+                        "opcao-2": "Nenhuma parte do código pode ser enviada.",
+                        "opcao-3": "O desenho da empresa pode ser copiado. O link pode ser um golpe.",
+                        "opcao-4": "O código abre a sua conta. Quem pede código em troca de prêmio quer enganar.",
+                        "opcao-5": "O código já abre a sua conta. Não é preciso saber o nome.",
                         "blank": "Ficou em branco."
                       }
                     }
@@ -366,7 +366,7 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v3-2:peso-3",
+                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v3-2:peso-3:missao-25",
                   "purpose": "assessment",
                   "domain": "olitef",
                   "sourceItemId": "olitef-explorador-simulado-autoral-v3-q02"
@@ -413,13 +413,13 @@
                     },
                     "solution": {
                       "answerId": "opcao-5",
-                      "explanation": "Os dois pagamentos somam 14. O saldo é de 9 reais.",
+                      "explanation": "O papel e a tinta somam 14 reais. 23 menos 14 dá 9.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "Os dois pagamentos somam 14. O saldo é de 9 reais.",
-                        "opcao-2": "Os dois pagamentos somam 14. O saldo é de 9 reais.",
-                        "opcao-3": "Os dois pagamentos somam 14. O saldo é de 9 reais.",
-                        "opcao-4": "Os dois pagamentos somam 14. O saldo é de 9 reais.",
-                        "opcao-5": "Os dois pagamentos somam 14. O saldo é de 9 reais.",
+                        "opcao-1": "Esse é o total que Dedé gastou: 8 mais 6.",
+                        "opcao-2": "Você tirou só a tinta: 23 menos 6. Falta tirar o papel.",
+                        "opcao-3": "Você tirou só o papel: 23 menos 8. Falta tirar a tinta.",
+                        "opcao-4": "Esse é o dinheiro que ele tinha antes de comprar.",
+                        "opcao-5": "O papel e a tinta somam 14 reais. 23 menos 14 dá 9.",
                         "blank": "Ficou em branco."
                       }
                     }
@@ -429,7 +429,7 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v3-3:peso-3",
+                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v3-3:peso-3:missao-04",
                   "purpose": "assessment",
                   "domain": "olitef",
                   "sourceItemId": "olitef-explorador-simulado-autoral-v3-q03"
@@ -476,13 +476,13 @@
                     },
                     "solution": {
                       "answerId": "opcao-5",
-                      "explanation": "O IPCA acompanha muitos preços juntos. O PIB conta a produção, e a Selic é uma taxa de juros.",
+                      "explanation": "O IPCA mede os preços do que as famílias compram. Quando eles sobem, é a inflação.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "O IPCA acompanha muitos preços juntos. O PIB conta a produção, e a Selic é uma taxa de juros.",
-                        "opcao-2": "O IPCA acompanha muitos preços juntos. O PIB conta a produção, e a Selic é uma taxa de juros.",
-                        "opcao-3": "O IPCA acompanha muitos preços juntos. O PIB conta a produção, e a Selic é uma taxa de juros.",
-                        "opcao-4": "O IPCA acompanha muitos preços juntos. O PIB conta a produção, e a Selic é uma taxa de juros.",
-                        "opcao-5": "O IPCA acompanha muitos preços juntos. O PIB conta a produção, e a Selic é uma taxa de juros.",
+                        "opcao-1": "A Selic é a principal taxa de juros do Brasil.",
+                        "opcao-2": "O PIB é o valor de tudo o que o país produz em um ano.",
+                        "opcao-3": "O Ibovespa é o placar de um grupo de ações.",
+                        "opcao-4": "O CDI é a taxa de juros dos empréstimos entre bancos.",
+                        "opcao-5": "O IPCA mede os preços do que as famílias compram. Quando eles sobem, é a inflação.",
                         "blank": "Ficou em branco."
                       }
                     }
@@ -492,7 +492,7 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v3-4:peso-3",
+                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v3-4:peso-3:missao-18",
                   "purpose": "assessment",
                   "domain": "olitef",
                   "sourceItemId": "olitef-explorador-simulado-autoral-v3-q04"
@@ -539,13 +539,13 @@
                     },
                     "solution": {
                       "answerId": "opcao-1",
-                      "explanation": "Divida 30 em dez partes iguais. Cada parte vale 3 reais, e uma parte sai do preço.",
+                      "explanation": "Reparta 30 em dez partes iguais. Cada parte vale 3 reais. 30 menos 3 dá 27.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "Divida 30 em dez partes iguais. Cada parte vale 3 reais, e uma parte sai do preço.",
-                        "opcao-2": "Divida 30 em dez partes iguais. Cada parte vale 3 reais, e uma parte sai do preço.",
-                        "opcao-3": "Divida 30 em dez partes iguais. Cada parte vale 3 reais, e uma parte sai do preço.",
-                        "opcao-4": "Divida 30 em dez partes iguais. Cada parte vale 3 reais, e uma parte sai do preço.",
-                        "opcao-5": "Divida 30 em dez partes iguais. Cada parte vale 3 reais, e uma parte sai do preço.",
+                        "opcao-1": "Reparta 30 em dez partes iguais. Cada parte vale 3 reais. 30 menos 3 dá 27.",
+                        "opcao-2": "Esse é o desconto. A pergunta é quanto se paga.",
+                        "opcao-3": "Você tirou 10 reais. 10% é uma de dez partes iguais do preço.",
+                        "opcao-4": "Você juntou o desconto. Ele sai do preço.",
+                        "opcao-5": "Esse é o preço sem o desconto.",
                         "blank": "Ficou em branco."
                       }
                     }
@@ -555,7 +555,7 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v3-5:peso-4",
+                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v3-5:peso-4:missao-08",
                   "purpose": "assessment",
                   "domain": "olitef",
                   "sourceItemId": "olitef-explorador-simulado-autoral-v3-q05"
@@ -602,13 +602,13 @@
                     },
                     "solution": {
                       "answerId": "opcao-3",
-                      "explanation": "A Selic serve de referência para os juros. Quando ela sobe, os empréstimos costumam ficar mais caros.",
+                      "explanation": "A Selic é a principal taxa de juros do Brasil. Quando ela sobe, os empréstimos costumam ficar mais caros.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "A Selic serve de referência para os juros. Quando ela sobe, os empréstimos costumam ficar mais caros.",
-                        "opcao-2": "A Selic serve de referência para os juros. Quando ela sobe, os empréstimos costumam ficar mais caros.",
-                        "opcao-3": "A Selic serve de referência para os juros. Quando ela sobe, os empréstimos costumam ficar mais caros.",
-                        "opcao-4": "A Selic serve de referência para os juros. Quando ela sobe, os empréstimos costumam ficar mais caros.",
-                        "opcao-5": "A Selic serve de referência para os juros. Quando ela sobe, os empréstimos costumam ficar mais caros.",
+                        "opcao-1": "A Selic mexe primeiro nos juros. Os preços não caem todos de uma vez.",
+                        "opcao-2": "É o contrário. Quando a Selic sobe, os juros costumam subir também.",
+                        "opcao-3": "A Selic é a principal taxa de juros do Brasil. Quando ela sobe, os empréstimos costumam ficar mais caros.",
+                        "opcao-4": "A dívida continua. Quem pegou emprestado precisa devolver.",
+                        "opcao-5": "A Selic muda os juros. Ela não põe dinheiro na carteira.",
                         "blank": "Ficou em branco."
                       }
                     }
@@ -618,7 +618,7 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v3-6:peso-4",
+                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v3-6:peso-4:missao-13",
                   "purpose": "assessment",
                   "domain": "olitef",
                   "sourceItemId": "olitef-explorador-simulado-autoral-v3-q06"
@@ -665,13 +665,13 @@
                     },
                     "solution": {
                       "answerId": "opcao-4",
-                      "explanation": "Faltam 16 reais. Conte de 4 em 4 até chegar lá.",
+                      "explanation": "De 12 até 28 faltam 16 reais. Conte de 4 em 4: 4, 8, 12, 16. São 4 semanas.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "Faltam 16 reais. Conte de 4 em 4 até chegar lá.",
-                        "opcao-2": "Faltam 16 reais. Conte de 4 em 4 até chegar lá.",
-                        "opcao-3": "Faltam 16 reais. Conte de 4 em 4 até chegar lá.",
-                        "opcao-4": "Faltam 16 reais. Conte de 4 em 4 até chegar lá.",
-                        "opcao-5": "Faltam 16 reais. Conte de 4 em 4 até chegar lá.",
+                        "opcao-1": "Em 7 semanas entram 28 reais. Mas Dedé já tinha 12.",
+                        "opcao-2": "Em 3 semanas entram 12 reais. Dedé chega a 24. Ainda falta.",
+                        "opcao-3": "Em 5 semanas entram 20 reais. Dedé chega a 32. Passou.",
+                        "opcao-4": "De 12 até 28 faltam 16 reais. Conte de 4 em 4: 4, 8, 12, 16. São 4 semanas.",
+                        "opcao-5": "O 12 é o dinheiro que ele já tem. A pergunta é quantas semanas.",
                         "blank": "Ficou em branco."
                       }
                     }
@@ -681,7 +681,7 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v3-7:peso-5",
+                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v3-7:peso-5:missao-06",
                   "purpose": "assessment",
                   "domain": "olitef",
                   "sourceItemId": "olitef-explorador-simulado-autoral-v3-q07"
@@ -728,13 +728,13 @@
                     },
                     "solution": {
                       "answerId": "opcao-5",
-                      "explanation": "O juro simples é sempre igual: 10 reais por mês. Em 2 meses, são 20 reais a mais.",
+                      "explanation": "10% de 100 é 10. São 10 reais em cada mês. 100 mais 10 mais 10 dá 120.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "O juro simples é sempre igual: 10 reais por mês. Em 2 meses, são 20 reais a mais.",
-                        "opcao-2": "O juro simples é sempre igual: 10 reais por mês. Em 2 meses, são 20 reais a mais.",
-                        "opcao-3": "O juro simples é sempre igual: 10 reais por mês. Em 2 meses, são 20 reais a mais.",
-                        "opcao-4": "O juro simples é sempre igual: 10 reais por mês. Em 2 meses, são 20 reais a mais.",
-                        "opcao-5": "O juro simples é sempre igual: 10 reais por mês. Em 2 meses, são 20 reais a mais.",
+                        "opcao-1": "Esse é o total depois de 1 mês. São 2 meses.",
+                        "opcao-2": "No juro simples, os dois meses têm o mesmo juro: 10 e 10.",
+                        "opcao-3": "Você juntou o 2 dos meses. O juro é de 10 reais por mês.",
+                        "opcao-4": "Esse é só o juro dos 2 meses. Falta devolver os 100 reais.",
+                        "opcao-5": "10% de 100 é 10. São 10 reais em cada mês. 100 mais 10 mais 10 dá 120.",
                         "blank": "Ficou em branco."
                       }
                     }
@@ -744,7 +744,7 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v3-8:peso-5",
+                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v3-8:peso-5:missao-09",
                   "purpose": "assessment",
                   "domain": "olitef",
                   "sourceItemId": "olitef-explorador-simulado-autoral-v3-q08"
@@ -791,13 +791,13 @@
                     },
                     "solution": {
                       "answerId": "opcao-1",
-                      "explanation": "Na poupança, o rendimento chega no dia do aniversário. No dia 20, um mês ainda não tinha passado.",
+                      "explanation": "Na poupança, o rendimento entra no dia do aniversário. No dia 20, um mês ainda não tinha passado.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "Na poupança, o rendimento chega no dia do aniversário. No dia 20, um mês ainda não tinha passado.",
-                        "opcao-2": "Na poupança, o rendimento chega no dia do aniversário. No dia 20, um mês ainda não tinha passado.",
-                        "opcao-3": "Na poupança, o rendimento chega no dia do aniversário. No dia 20, um mês ainda não tinha passado.",
-                        "opcao-4": "Na poupança, o rendimento chega no dia do aniversário. No dia 20, um mês ainda não tinha passado.",
-                        "opcao-5": "Na poupança, o rendimento chega no dia do aniversário. No dia 20, um mês ainda não tinha passado.",
+                        "opcao-1": "Na poupança, o rendimento entra no dia do aniversário. No dia 20, um mês ainda não tinha passado.",
+                        "opcao-2": "Passaram só 15 dias. Um ano tem 12 meses.",
+                        "opcao-3": "O rendimento ainda não tinha entrado. O dinheiro guardado é da família.",
+                        "opcao-4": "O mês ainda não tinha terminado. O rendimento entraria no dia 5 do outro mês.",
+                        "opcao-5": "Na poupança, dá para tirar todo o dinheiro guardado.",
                         "blank": "Ficou em branco."
                       }
                     }
@@ -807,7 +807,7 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma02",
-                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v3-9:peso-3",
+                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v3-9:peso-3:missao-29",
                   "purpose": "assessment",
                   "domain": "olitef",
                   "sourceItemId": "olitef-explorador-simulado-autoral-v3-q09"
@@ -854,13 +854,13 @@
                     },
                     "solution": {
                       "answerId": "opcao-2",
-                      "explanation": "Título público é um empréstimo para o governo. No CDB, o empréstimo é para o banco.",
+                      "explanation": "Título público é um empréstimo que você faz ao governo. O Tesouro Nacional recebe o dinheiro e depois devolve.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "Título público é um empréstimo para o governo. No CDB, o empréstimo é para o banco.",
-                        "opcao-2": "Título público é um empréstimo para o governo. No CDB, o empréstimo é para o banco.",
-                        "opcao-3": "Título público é um empréstimo para o governo. No CDB, o empréstimo é para o banco.",
-                        "opcao-4": "Título público é um empréstimo para o governo. No CDB, o empréstimo é para o banco.",
-                        "opcao-5": "Título público é um empréstimo para o governo. No CDB, o empréstimo é para o banco.",
+                        "opcao-1": "Quem empresta para um banco compra um CDB.",
+                        "opcao-2": "Título público é um empréstimo que você faz ao governo. O Tesouro Nacional recebe o dinheiro e depois devolve.",
+                        "opcao-3": "O depósito na cooperativa se chama RDC.",
+                        "opcao-4": "Na bolsa se compram e vendem ações. Ela não é quem recebe esse empréstimo.",
+                        "opcao-5": "Quem empresta para uma empresa compra uma debênture.",
                         "blank": "Ficou em branco."
                       }
                     }
@@ -870,7 +870,7 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma02",
-                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v3-10:peso-3",
+                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v3-10:peso-3:missao-20",
                   "purpose": "assessment",
                   "domain": "olitef",
                   "sourceItemId": "olitef-explorador-simulado-autoral-v3-q10"
@@ -919,11 +919,11 @@
                       "answerId": "opcao-3",
                       "explanation": "Na prefixada, o número já está decidido no começo. Os outros combinados seguem um número que pode mudar.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "Na prefixada, o número já está decidido no começo. Os outros combinados seguem um número que pode mudar.",
-                        "opcao-2": "Na prefixada, o número já está decidido no começo. Os outros combinados seguem um número que pode mudar.",
+                        "opcao-1": "A metade do CDI também muda quando o CDI muda.",
+                        "opcao-2": "A Selic pode mudar. Esse combinado segue a Selic.",
                         "opcao-3": "Na prefixada, o número já está decidido no começo. Os outros combinados seguem um número que pode mudar.",
-                        "opcao-4": "Na prefixada, o número já está decidido no começo. Os outros combinados seguem um número que pode mudar.",
-                        "opcao-5": "Na prefixada, o número já está decidido no começo. Os outros combinados seguem um número que pode mudar.",
+                        "opcao-4": "Os 5% estão decididos, mas o IPCA pode mudar. Esse é o híbrido.",
+                        "opcao-5": "O CDI pode mudar. Esse combinado segue o CDI.",
                         "blank": "Ficou em branco."
                       }
                     }
@@ -933,7 +933,7 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma02",
-                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v3-11:peso-3",
+                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v3-11:peso-3:missao-17",
                   "purpose": "assessment",
                   "domain": "olitef",
                   "sourceItemId": "olitef-explorador-simulado-autoral-v3-q11"
@@ -980,13 +980,13 @@
                     },
                     "solution": {
                       "answerId": "opcao-2",
-                      "explanation": "Cinquenta por cento é a metade. A metade de 40 é 20.",
+                      "explanation": "50% é a metade. A metade de 40 é 20.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "Cinquenta por cento é a metade. A metade de 40 é 20.",
-                        "opcao-2": "Cinquenta por cento é a metade. A metade de 40 é 20.",
-                        "opcao-3": "Cinquenta por cento é a metade. A metade de 40 é 20.",
-                        "opcao-4": "Cinquenta por cento é a metade. A metade de 40 é 20.",
-                        "opcao-5": "Cinquenta por cento é a metade. A metade de 40 é 20.",
+                        "opcao-1": "Você repartiu 40 em quatro partes. 50% é uma de duas partes iguais.",
+                        "opcao-2": "50% é a metade. A metade de 40 é 20.",
+                        "opcao-3": "Você juntou 40 e 50. O 50 é a porcentagem.",
+                        "opcao-4": "Esse é o ganho de Debinha, com 100% do CDI.",
+                        "opcao-5": "O 50 é a porcentagem. A pergunta é quantos reais.",
                         "blank": "Ficou em branco."
                       }
                     }
@@ -996,7 +996,7 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma02",
-                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v3-12:peso-4",
+                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v3-12:peso-4:missao-28",
                   "purpose": "assessment",
                   "domain": "olitef",
                   "sourceItemId": "olitef-explorador-simulado-autoral-v3-q12"
@@ -1043,13 +1043,13 @@
                     },
                     "solution": {
                       "answerId": "opcao-4",
-                      "explanation": "O FGC protege a poupança e o CDB, até um limite. A debênture e a ação ficam de fora.",
+                      "explanation": "Se o banco quebrar, o FGC devolve o dinheiro da poupança e do CDB, até um limite.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "O FGC protege a poupança e o CDB, até um limite. A debênture e a ação ficam de fora.",
-                        "opcao-2": "O FGC protege a poupança e o CDB, até um limite. A debênture e a ação ficam de fora.",
-                        "opcao-3": "O FGC protege a poupança e o CDB, até um limite. A debênture e a ação ficam de fora.",
-                        "opcao-4": "O FGC protege a poupança e o CDB, até um limite. A debênture e a ação ficam de fora.",
-                        "opcao-5": "O FGC protege a poupança e o CDB, até um limite. A debênture e a ação ficam de fora.",
+                        "opcao-1": "As duas são de empresas. O FGC protege dinheiro guardado em bancos.",
+                        "opcao-2": "O CDB tem proteção. A debênture é um empréstimo a uma empresa e fica de fora.",
+                        "opcao-3": "A poupança tem proteção. A ação é um pedacinho de uma empresa e fica de fora.",
+                        "opcao-4": "Se o banco quebrar, o FGC devolve o dinheiro da poupança e do CDB, até um limite.",
+                        "opcao-5": "A debênture e a ação não têm a proteção do FGC.",
                         "blank": "Ficou em branco."
                       }
                     }
@@ -1059,7 +1059,7 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma02",
-                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v3-13:peso-5",
+                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v3-13:peso-5:missao-22",
                   "purpose": "assessment",
                   "domain": "olitef",
                   "sourceItemId": "olitef-explorador-simulado-autoral-v3-q13"
@@ -1106,13 +1106,13 @@
                     },
                     "solution": {
                       "answerId": "opcao-2",
-                      "explanation": "Dividendo é a parte do lucro que a empresa divide entre os donos. Ele não é garantido.",
+                      "explanation": "Quem tem uma ação é dono de um pedacinho da empresa. A parte do lucro que ele recebe se chama dividendo.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "Dividendo é a parte do lucro que a empresa divide entre os donos. Ele não é garantido.",
-                        "opcao-2": "Dividendo é a parte do lucro que a empresa divide entre os donos. Ele não é garantido.",
-                        "opcao-3": "Dividendo é a parte do lucro que a empresa divide entre os donos. Ele não é garantido.",
-                        "opcao-4": "Dividendo é a parte do lucro que a empresa divide entre os donos. Ele não é garantido.",
-                        "opcao-5": "Dividendo é a parte do lucro que a empresa divide entre os donos. Ele não é garantido.",
+                        "opcao-1": "Desconto é o que sai do preço de uma compra.",
+                        "opcao-2": "Quem tem uma ação é dono de um pedacinho da empresa. A parte do lucro que ele recebe se chama dividendo.",
+                        "opcao-3": "Empréstimo se devolve. Essa ficha é de Debinha.",
+                        "opcao-4": "Parcela é uma parte de um pagamento.",
+                        "opcao-5": "Troco é o que volta quando se paga a mais.",
                         "blank": "Ficou em branco."
                       }
                     }
@@ -1122,7 +1122,7 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma03",
-                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v3-14:peso-3",
+                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v3-14:peso-3:missao-23",
                   "purpose": "assessment",
                   "domain": "olitef",
                   "sourceItemId": "olitef-explorador-simulado-autoral-v3-q14"
@@ -1172,10 +1172,10 @@
                       "explanation": "O Ibovespa é como o placar de um grupo de ações. O grupo pode subir mesmo com alguma ação em queda.",
                       "feedbackByChoiceId": {
                         "opcao-1": "O Ibovespa é como o placar de um grupo de ações. O grupo pode subir mesmo com alguma ação em queda.",
-                        "opcao-2": "O Ibovespa é como o placar de um grupo de ações. O grupo pode subir mesmo com alguma ação em queda.",
-                        "opcao-3": "O Ibovespa é como o placar de um grupo de ações. O grupo pode subir mesmo com alguma ação em queda.",
-                        "opcao-4": "O Ibovespa é como o placar de um grupo de ações. O grupo pode subir mesmo com alguma ação em queda.",
-                        "opcao-5": "O Ibovespa é como o placar de um grupo de ações. O grupo pode subir mesmo com alguma ação em queda.",
+                        "opcao-2": "O Ibovespa mostra o preço das ações. Ele não conta o lucro de cada empresa.",
+                        "opcao-3": "O placar olha o grupo. Alguma ação pode ter caído.",
+                        "opcao-4": "O preço das ações pode cair amanhã.",
+                        "opcao-5": "Quem mede os preços das compras é o IPCA.",
                         "blank": "Ficou em branco."
                       }
                     }
@@ -1185,7 +1185,7 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma03",
-                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v3-15:peso-3",
+                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v3-15:peso-3:missao-24",
                   "purpose": "assessment",
                   "domain": "olitef",
                   "sourceItemId": "olitef-explorador-simulado-autoral-v3-q15"
@@ -1258,11 +1258,11 @@
                       "answerId": "opcao-3",
                       "explanation": "De 13 até 20 faltam 7 reais. Uma cédula de 5 e uma de 2 valem 7.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "De 13 até 20 faltam 7 reais. Uma cédula de 5 e uma de 2 valem 7.",
-                        "opcao-2": "De 13 até 20 faltam 7 reais. Uma cédula de 5 e uma de 2 valem 7.",
+                        "opcao-1": "Três cédulas de 2 valem 6. Falta 1 real.",
+                        "opcao-2": "Uma de 5 e duas de 2 valem 9. Passou 2 reais.",
                         "opcao-3": "De 13 até 20 faltam 7 reais. Uma cédula de 5 e uma de 2 valem 7.",
-                        "opcao-4": "De 13 até 20 faltam 7 reais. Uma cédula de 5 e uma de 2 valem 7.",
-                        "opcao-5": "De 13 até 20 faltam 7 reais. Uma cédula de 5 e uma de 2 valem 7.",
+                        "opcao-4": "Uma de 2 e uma moeda de 1 valem 3. Ainda falta.",
+                        "opcao-5": "Uma cédula de 10 passa do troco.",
                         "blank": "Ficou em branco."
                       }
                     }
@@ -1272,7 +1272,7 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v3-1:peso-3",
+                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v3-1:peso-3:missao-01",
                   "purpose": "assessment",
                   "domain": "olitef",
                   "sourceItemId": "olitef-explorador-simulado-autoral-v3-q01"
@@ -1319,13 +1319,13 @@
                     },
                     "solution": {
                       "answerId": "opcao-4",
-                      "explanation": "Um código pode dar acesso à conta. A mensagem deve ser conferida por outro caminho.",
+                      "explanation": "O código abre a sua conta. Quem pede código em troca de prêmio quer enganar.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "Um código pode dar acesso à conta. A mensagem deve ser conferida por outro caminho.",
-                        "opcao-2": "Um código pode dar acesso à conta. A mensagem deve ser conferida por outro caminho.",
-                        "opcao-3": "Um código pode dar acesso à conta. A mensagem deve ser conferida por outro caminho.",
-                        "opcao-4": "Um código pode dar acesso à conta. A mensagem deve ser conferida por outro caminho.",
-                        "opcao-5": "Um código pode dar acesso à conta. A mensagem deve ser conferida por outro caminho.",
+                        "opcao-1": "Apagar a mensagem não apaga o código que já foi enviado.",
+                        "opcao-2": "Nenhuma parte do código pode ser enviada.",
+                        "opcao-3": "O desenho da empresa pode ser copiado. O link pode ser um golpe.",
+                        "opcao-4": "O código abre a sua conta. Quem pede código em troca de prêmio quer enganar.",
+                        "opcao-5": "O código já abre a sua conta. Não é preciso saber o nome.",
                         "blank": "Ficou em branco."
                       }
                     }
@@ -1335,7 +1335,7 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v3-2:peso-3",
+                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v3-2:peso-3:missao-25",
                   "purpose": "assessment",
                   "domain": "olitef",
                   "sourceItemId": "olitef-explorador-simulado-autoral-v3-q02"
@@ -1382,13 +1382,13 @@
                     },
                     "solution": {
                       "answerId": "opcao-5",
-                      "explanation": "Os dois pagamentos somam 14. O saldo é de 9 reais.",
+                      "explanation": "O papel e a tinta somam 14 reais. 23 menos 14 dá 9.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "Os dois pagamentos somam 14. O saldo é de 9 reais.",
-                        "opcao-2": "Os dois pagamentos somam 14. O saldo é de 9 reais.",
-                        "opcao-3": "Os dois pagamentos somam 14. O saldo é de 9 reais.",
-                        "opcao-4": "Os dois pagamentos somam 14. O saldo é de 9 reais.",
-                        "opcao-5": "Os dois pagamentos somam 14. O saldo é de 9 reais.",
+                        "opcao-1": "Esse é o total que Dedé gastou: 8 mais 6.",
+                        "opcao-2": "Você tirou só a tinta: 23 menos 6. Falta tirar o papel.",
+                        "opcao-3": "Você tirou só o papel: 23 menos 8. Falta tirar a tinta.",
+                        "opcao-4": "Esse é o dinheiro que ele tinha antes de comprar.",
+                        "opcao-5": "O papel e a tinta somam 14 reais. 23 menos 14 dá 9.",
                         "blank": "Ficou em branco."
                       }
                     }
@@ -1398,7 +1398,7 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v3-3:peso-3",
+                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v3-3:peso-3:missao-04",
                   "purpose": "assessment",
                   "domain": "olitef",
                   "sourceItemId": "olitef-explorador-simulado-autoral-v3-q03"
@@ -1445,13 +1445,13 @@
                     },
                     "solution": {
                       "answerId": "opcao-5",
-                      "explanation": "O IPCA acompanha muitos preços juntos. O PIB conta a produção, e a Selic é uma taxa de juros.",
+                      "explanation": "O IPCA mede os preços do que as famílias compram. Quando eles sobem, é a inflação.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "O IPCA acompanha muitos preços juntos. O PIB conta a produção, e a Selic é uma taxa de juros.",
-                        "opcao-2": "O IPCA acompanha muitos preços juntos. O PIB conta a produção, e a Selic é uma taxa de juros.",
-                        "opcao-3": "O IPCA acompanha muitos preços juntos. O PIB conta a produção, e a Selic é uma taxa de juros.",
-                        "opcao-4": "O IPCA acompanha muitos preços juntos. O PIB conta a produção, e a Selic é uma taxa de juros.",
-                        "opcao-5": "O IPCA acompanha muitos preços juntos. O PIB conta a produção, e a Selic é uma taxa de juros.",
+                        "opcao-1": "A Selic é a principal taxa de juros do Brasil.",
+                        "opcao-2": "O PIB é o valor de tudo o que o país produz em um ano.",
+                        "opcao-3": "O Ibovespa é o placar de um grupo de ações.",
+                        "opcao-4": "O CDI é a taxa de juros dos empréstimos entre bancos.",
+                        "opcao-5": "O IPCA mede os preços do que as famílias compram. Quando eles sobem, é a inflação.",
                         "blank": "Ficou em branco."
                       }
                     }
@@ -1461,7 +1461,7 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v3-4:peso-3",
+                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v3-4:peso-3:missao-18",
                   "purpose": "assessment",
                   "domain": "olitef",
                   "sourceItemId": "olitef-explorador-simulado-autoral-v3-q04"
@@ -1508,13 +1508,13 @@
                     },
                     "solution": {
                       "answerId": "opcao-1",
-                      "explanation": "Divida 30 em dez partes iguais. Cada parte vale 3 reais, e uma parte sai do preço.",
+                      "explanation": "Reparta 30 em dez partes iguais. Cada parte vale 3 reais. 30 menos 3 dá 27.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "Divida 30 em dez partes iguais. Cada parte vale 3 reais, e uma parte sai do preço.",
-                        "opcao-2": "Divida 30 em dez partes iguais. Cada parte vale 3 reais, e uma parte sai do preço.",
-                        "opcao-3": "Divida 30 em dez partes iguais. Cada parte vale 3 reais, e uma parte sai do preço.",
-                        "opcao-4": "Divida 30 em dez partes iguais. Cada parte vale 3 reais, e uma parte sai do preço.",
-                        "opcao-5": "Divida 30 em dez partes iguais. Cada parte vale 3 reais, e uma parte sai do preço.",
+                        "opcao-1": "Reparta 30 em dez partes iguais. Cada parte vale 3 reais. 30 menos 3 dá 27.",
+                        "opcao-2": "Esse é o desconto. A pergunta é quanto se paga.",
+                        "opcao-3": "Você tirou 10 reais. 10% é uma de dez partes iguais do preço.",
+                        "opcao-4": "Você juntou o desconto. Ele sai do preço.",
+                        "opcao-5": "Esse é o preço sem o desconto.",
                         "blank": "Ficou em branco."
                       }
                     }
@@ -1524,7 +1524,7 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v3-5:peso-4",
+                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v3-5:peso-4:missao-08",
                   "purpose": "assessment",
                   "domain": "olitef",
                   "sourceItemId": "olitef-explorador-simulado-autoral-v3-q05"
@@ -1571,13 +1571,13 @@
                     },
                     "solution": {
                       "answerId": "opcao-3",
-                      "explanation": "A Selic serve de referência para os juros. Quando ela sobe, os empréstimos costumam ficar mais caros.",
+                      "explanation": "A Selic é a principal taxa de juros do Brasil. Quando ela sobe, os empréstimos costumam ficar mais caros.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "A Selic serve de referência para os juros. Quando ela sobe, os empréstimos costumam ficar mais caros.",
-                        "opcao-2": "A Selic serve de referência para os juros. Quando ela sobe, os empréstimos costumam ficar mais caros.",
-                        "opcao-3": "A Selic serve de referência para os juros. Quando ela sobe, os empréstimos costumam ficar mais caros.",
-                        "opcao-4": "A Selic serve de referência para os juros. Quando ela sobe, os empréstimos costumam ficar mais caros.",
-                        "opcao-5": "A Selic serve de referência para os juros. Quando ela sobe, os empréstimos costumam ficar mais caros.",
+                        "opcao-1": "A Selic mexe primeiro nos juros. Os preços não caem todos de uma vez.",
+                        "opcao-2": "É o contrário. Quando a Selic sobe, os juros costumam subir também.",
+                        "opcao-3": "A Selic é a principal taxa de juros do Brasil. Quando ela sobe, os empréstimos costumam ficar mais caros.",
+                        "opcao-4": "A dívida continua. Quem pegou emprestado precisa devolver.",
+                        "opcao-5": "A Selic muda os juros. Ela não põe dinheiro na carteira.",
                         "blank": "Ficou em branco."
                       }
                     }
@@ -1587,7 +1587,7 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v3-6:peso-4",
+                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v3-6:peso-4:missao-13",
                   "purpose": "assessment",
                   "domain": "olitef",
                   "sourceItemId": "olitef-explorador-simulado-autoral-v3-q06"
@@ -1634,13 +1634,13 @@
                     },
                     "solution": {
                       "answerId": "opcao-4",
-                      "explanation": "Faltam 16 reais. Conte de 4 em 4 até chegar lá.",
+                      "explanation": "De 12 até 28 faltam 16 reais. Conte de 4 em 4: 4, 8, 12, 16. São 4 semanas.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "Faltam 16 reais. Conte de 4 em 4 até chegar lá.",
-                        "opcao-2": "Faltam 16 reais. Conte de 4 em 4 até chegar lá.",
-                        "opcao-3": "Faltam 16 reais. Conte de 4 em 4 até chegar lá.",
-                        "opcao-4": "Faltam 16 reais. Conte de 4 em 4 até chegar lá.",
-                        "opcao-5": "Faltam 16 reais. Conte de 4 em 4 até chegar lá.",
+                        "opcao-1": "Em 7 semanas entram 28 reais. Mas Dedé já tinha 12.",
+                        "opcao-2": "Em 3 semanas entram 12 reais. Dedé chega a 24. Ainda falta.",
+                        "opcao-3": "Em 5 semanas entram 20 reais. Dedé chega a 32. Passou.",
+                        "opcao-4": "De 12 até 28 faltam 16 reais. Conte de 4 em 4: 4, 8, 12, 16. São 4 semanas.",
+                        "opcao-5": "O 12 é o dinheiro que ele já tem. A pergunta é quantas semanas.",
                         "blank": "Ficou em branco."
                       }
                     }
@@ -1650,7 +1650,7 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v3-7:peso-5",
+                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v3-7:peso-5:missao-06",
                   "purpose": "assessment",
                   "domain": "olitef",
                   "sourceItemId": "olitef-explorador-simulado-autoral-v3-q07"
@@ -1697,13 +1697,13 @@
                     },
                     "solution": {
                       "answerId": "opcao-5",
-                      "explanation": "O juro simples é sempre igual: 10 reais por mês. Em 2 meses, são 20 reais a mais.",
+                      "explanation": "10% de 100 é 10. São 10 reais em cada mês. 100 mais 10 mais 10 dá 120.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "O juro simples é sempre igual: 10 reais por mês. Em 2 meses, são 20 reais a mais.",
-                        "opcao-2": "O juro simples é sempre igual: 10 reais por mês. Em 2 meses, são 20 reais a mais.",
-                        "opcao-3": "O juro simples é sempre igual: 10 reais por mês. Em 2 meses, são 20 reais a mais.",
-                        "opcao-4": "O juro simples é sempre igual: 10 reais por mês. Em 2 meses, são 20 reais a mais.",
-                        "opcao-5": "O juro simples é sempre igual: 10 reais por mês. Em 2 meses, são 20 reais a mais.",
+                        "opcao-1": "Esse é o total depois de 1 mês. São 2 meses.",
+                        "opcao-2": "No juro simples, os dois meses têm o mesmo juro: 10 e 10.",
+                        "opcao-3": "Você juntou o 2 dos meses. O juro é de 10 reais por mês.",
+                        "opcao-4": "Esse é só o juro dos 2 meses. Falta devolver os 100 reais.",
+                        "opcao-5": "10% de 100 é 10. São 10 reais em cada mês. 100 mais 10 mais 10 dá 120.",
                         "blank": "Ficou em branco."
                       }
                     }
@@ -1713,7 +1713,7 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma01",
-                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v3-8:peso-5",
+                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v3-8:peso-5:missao-09",
                   "purpose": "assessment",
                   "domain": "olitef",
                   "sourceItemId": "olitef-explorador-simulado-autoral-v3-q08"
@@ -1760,13 +1760,13 @@
                     },
                     "solution": {
                       "answerId": "opcao-1",
-                      "explanation": "Na poupança, o rendimento chega no dia do aniversário. No dia 20, um mês ainda não tinha passado.",
+                      "explanation": "Na poupança, o rendimento entra no dia do aniversário. No dia 20, um mês ainda não tinha passado.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "Na poupança, o rendimento chega no dia do aniversário. No dia 20, um mês ainda não tinha passado.",
-                        "opcao-2": "Na poupança, o rendimento chega no dia do aniversário. No dia 20, um mês ainda não tinha passado.",
-                        "opcao-3": "Na poupança, o rendimento chega no dia do aniversário. No dia 20, um mês ainda não tinha passado.",
-                        "opcao-4": "Na poupança, o rendimento chega no dia do aniversário. No dia 20, um mês ainda não tinha passado.",
-                        "opcao-5": "Na poupança, o rendimento chega no dia do aniversário. No dia 20, um mês ainda não tinha passado.",
+                        "opcao-1": "Na poupança, o rendimento entra no dia do aniversário. No dia 20, um mês ainda não tinha passado.",
+                        "opcao-2": "Passaram só 15 dias. Um ano tem 12 meses.",
+                        "opcao-3": "O rendimento ainda não tinha entrado. O dinheiro guardado é da família.",
+                        "opcao-4": "O mês ainda não tinha terminado. O rendimento entraria no dia 5 do outro mês.",
+                        "opcao-5": "Na poupança, dá para tirar todo o dinheiro guardado.",
                         "blank": "Ficou em branco."
                       }
                     }
@@ -1776,7 +1776,7 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma02",
-                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v3-9:peso-3",
+                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v3-9:peso-3:missao-29",
                   "purpose": "assessment",
                   "domain": "olitef",
                   "sourceItemId": "olitef-explorador-simulado-autoral-v3-q09"
@@ -1823,13 +1823,13 @@
                     },
                     "solution": {
                       "answerId": "opcao-2",
-                      "explanation": "Título público é um empréstimo para o governo. No CDB, o empréstimo é para o banco.",
+                      "explanation": "Título público é um empréstimo que você faz ao governo. O Tesouro Nacional recebe o dinheiro e depois devolve.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "Título público é um empréstimo para o governo. No CDB, o empréstimo é para o banco.",
-                        "opcao-2": "Título público é um empréstimo para o governo. No CDB, o empréstimo é para o banco.",
-                        "opcao-3": "Título público é um empréstimo para o governo. No CDB, o empréstimo é para o banco.",
-                        "opcao-4": "Título público é um empréstimo para o governo. No CDB, o empréstimo é para o banco.",
-                        "opcao-5": "Título público é um empréstimo para o governo. No CDB, o empréstimo é para o banco.",
+                        "opcao-1": "Quem empresta para um banco compra um CDB.",
+                        "opcao-2": "Título público é um empréstimo que você faz ao governo. O Tesouro Nacional recebe o dinheiro e depois devolve.",
+                        "opcao-3": "O depósito na cooperativa se chama RDC.",
+                        "opcao-4": "Na bolsa se compram e vendem ações. Ela não é quem recebe esse empréstimo.",
+                        "opcao-5": "Quem empresta para uma empresa compra uma debênture.",
                         "blank": "Ficou em branco."
                       }
                     }
@@ -1839,7 +1839,7 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma02",
-                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v3-10:peso-3",
+                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v3-10:peso-3:missao-20",
                   "purpose": "assessment",
                   "domain": "olitef",
                   "sourceItemId": "olitef-explorador-simulado-autoral-v3-q10"
@@ -1888,11 +1888,11 @@
                       "answerId": "opcao-3",
                       "explanation": "Na prefixada, o número já está decidido no começo. Os outros combinados seguem um número que pode mudar.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "Na prefixada, o número já está decidido no começo. Os outros combinados seguem um número que pode mudar.",
-                        "opcao-2": "Na prefixada, o número já está decidido no começo. Os outros combinados seguem um número que pode mudar.",
+                        "opcao-1": "A metade do CDI também muda quando o CDI muda.",
+                        "opcao-2": "A Selic pode mudar. Esse combinado segue a Selic.",
                         "opcao-3": "Na prefixada, o número já está decidido no começo. Os outros combinados seguem um número que pode mudar.",
-                        "opcao-4": "Na prefixada, o número já está decidido no começo. Os outros combinados seguem um número que pode mudar.",
-                        "opcao-5": "Na prefixada, o número já está decidido no começo. Os outros combinados seguem um número que pode mudar.",
+                        "opcao-4": "Os 5% estão decididos, mas o IPCA pode mudar. Esse é o híbrido.",
+                        "opcao-5": "O CDI pode mudar. Esse combinado segue o CDI.",
                         "blank": "Ficou em branco."
                       }
                     }
@@ -1902,7 +1902,7 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma02",
-                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v3-11:peso-3",
+                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v3-11:peso-3:missao-17",
                   "purpose": "assessment",
                   "domain": "olitef",
                   "sourceItemId": "olitef-explorador-simulado-autoral-v3-q11"
@@ -1949,13 +1949,13 @@
                     },
                     "solution": {
                       "answerId": "opcao-2",
-                      "explanation": "Cinquenta por cento é a metade. A metade de 40 é 20.",
+                      "explanation": "50% é a metade. A metade de 40 é 20.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "Cinquenta por cento é a metade. A metade de 40 é 20.",
-                        "opcao-2": "Cinquenta por cento é a metade. A metade de 40 é 20.",
-                        "opcao-3": "Cinquenta por cento é a metade. A metade de 40 é 20.",
-                        "opcao-4": "Cinquenta por cento é a metade. A metade de 40 é 20.",
-                        "opcao-5": "Cinquenta por cento é a metade. A metade de 40 é 20.",
+                        "opcao-1": "Você repartiu 40 em quatro partes. 50% é uma de duas partes iguais.",
+                        "opcao-2": "50% é a metade. A metade de 40 é 20.",
+                        "opcao-3": "Você juntou 40 e 50. O 50 é a porcentagem.",
+                        "opcao-4": "Esse é o ganho de Debinha, com 100% do CDI.",
+                        "opcao-5": "O 50 é a porcentagem. A pergunta é quantos reais.",
                         "blank": "Ficou em branco."
                       }
                     }
@@ -1965,7 +1965,7 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma02",
-                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v3-12:peso-4",
+                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v3-12:peso-4:missao-28",
                   "purpose": "assessment",
                   "domain": "olitef",
                   "sourceItemId": "olitef-explorador-simulado-autoral-v3-q12"
@@ -2012,13 +2012,13 @@
                     },
                     "solution": {
                       "answerId": "opcao-4",
-                      "explanation": "O FGC protege a poupança e o CDB, até um limite. A debênture e a ação ficam de fora.",
+                      "explanation": "Se o banco quebrar, o FGC devolve o dinheiro da poupança e do CDB, até um limite.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "O FGC protege a poupança e o CDB, até um limite. A debênture e a ação ficam de fora.",
-                        "opcao-2": "O FGC protege a poupança e o CDB, até um limite. A debênture e a ação ficam de fora.",
-                        "opcao-3": "O FGC protege a poupança e o CDB, até um limite. A debênture e a ação ficam de fora.",
-                        "opcao-4": "O FGC protege a poupança e o CDB, até um limite. A debênture e a ação ficam de fora.",
-                        "opcao-5": "O FGC protege a poupança e o CDB, até um limite. A debênture e a ação ficam de fora.",
+                        "opcao-1": "As duas são de empresas. O FGC protege dinheiro guardado em bancos.",
+                        "opcao-2": "O CDB tem proteção. A debênture é um empréstimo a uma empresa e fica de fora.",
+                        "opcao-3": "A poupança tem proteção. A ação é um pedacinho de uma empresa e fica de fora.",
+                        "opcao-4": "Se o banco quebrar, o FGC devolve o dinheiro da poupança e do CDB, até um limite.",
+                        "opcao-5": "A debênture e a ação não têm a proteção do FGC.",
                         "blank": "Ficou em branco."
                       }
                     }
@@ -2028,7 +2028,7 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma02",
-                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v3-13:peso-5",
+                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v3-13:peso-5:missao-22",
                   "purpose": "assessment",
                   "domain": "olitef",
                   "sourceItemId": "olitef-explorador-simulado-autoral-v3-q13"
@@ -2075,13 +2075,13 @@
                     },
                     "solution": {
                       "answerId": "opcao-2",
-                      "explanation": "Dividendo é a parte do lucro que a empresa divide entre os donos. Ele não é garantido.",
+                      "explanation": "Quem tem uma ação é dono de um pedacinho da empresa. A parte do lucro que ele recebe se chama dividendo.",
                       "feedbackByChoiceId": {
-                        "opcao-1": "Dividendo é a parte do lucro que a empresa divide entre os donos. Ele não é garantido.",
-                        "opcao-2": "Dividendo é a parte do lucro que a empresa divide entre os donos. Ele não é garantido.",
-                        "opcao-3": "Dividendo é a parte do lucro que a empresa divide entre os donos. Ele não é garantido.",
-                        "opcao-4": "Dividendo é a parte do lucro que a empresa divide entre os donos. Ele não é garantido.",
-                        "opcao-5": "Dividendo é a parte do lucro que a empresa divide entre os donos. Ele não é garantido.",
+                        "opcao-1": "Desconto é o que sai do preço de uma compra.",
+                        "opcao-2": "Quem tem uma ação é dono de um pedacinho da empresa. A parte do lucro que ele recebe se chama dividendo.",
+                        "opcao-3": "Empréstimo se devolve. Essa ficha é de Debinha.",
+                        "opcao-4": "Parcela é uma parte de um pagamento.",
+                        "opcao-5": "Troco é o que volta quando se paga a mais.",
                         "blank": "Ficou em branco."
                       }
                     }
@@ -2091,7 +2091,7 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma03",
-                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v3-14:peso-3",
+                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v3-14:peso-3:missao-23",
                   "purpose": "assessment",
                   "domain": "olitef",
                   "sourceItemId": "olitef-explorador-simulado-autoral-v3-q14"
@@ -2141,10 +2141,10 @@
                       "explanation": "O Ibovespa é como o placar de um grupo de ações. O grupo pode subir mesmo com alguma ação em queda.",
                       "feedbackByChoiceId": {
                         "opcao-1": "O Ibovespa é como o placar de um grupo de ações. O grupo pode subir mesmo com alguma ação em queda.",
-                        "opcao-2": "O Ibovespa é como o placar de um grupo de ações. O grupo pode subir mesmo com alguma ação em queda.",
-                        "opcao-3": "O Ibovespa é como o placar de um grupo de ações. O grupo pode subir mesmo com alguma ação em queda.",
-                        "opcao-4": "O Ibovespa é como o placar de um grupo de ações. O grupo pode subir mesmo com alguma ação em queda.",
-                        "opcao-5": "O Ibovespa é como o placar de um grupo de ações. O grupo pode subir mesmo com alguma ação em queda.",
+                        "opcao-2": "O Ibovespa mostra o preço das ações. Ele não conta o lucro de cada empresa.",
+                        "opcao-3": "O placar olha o grupo. Alguma ação pode ter caído.",
+                        "opcao-4": "O preço das ações pode cair amanhã.",
+                        "opcao-5": "Quem mede os preços das compras é o IPCA.",
                         "blank": "Ficou em branco."
                       }
                     }
@@ -2154,7 +2154,7 @@
                 "assets": [],
                 "learning": {
                   "skillKey": "educacao-financeira-ma03",
-                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v3-15:peso-3",
+                  "problemFamilyKey": "simulado-explorador:educacao-financeira:avaliacao-reservada-explorador-v3-15:peso-3:missao-24",
                   "purpose": "assessment",
                   "domain": "olitef",
                   "sourceItemId": "olitef-explorador-simulado-autoral-v3-q15"

@@ -1,172 +1,259 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
-import type { z } from 'zod'
-import type { ActivityIllustrationElementSchema } from '../../../../../packages/core/src/activity-interactions/figures'
+import type { ActivityInteractionDefinition } from '../../../../../packages/core/src/activity-interactions'
 import { ActivityManifestSchema } from '../../../../../packages/core/src/activity-manifests'
 import { formatarJson } from '../../../../aulas-interativas-tecnico/qa/formatar-json'
 
-type Elemento = z.infer<typeof ActivityIllustrationElementSchema>
-type Cor = Elemento['color']
-
-const bolinha = (x: number, y: number, color: Cor = 'blue'): Elemento => ({
-  shape: 'circle',
-  center: [x, y],
-  radius: 18,
-  color,
-  outline: false,
-})
-const caixa = (
-  x: number,
-  y: number,
-  width: number,
-  height: number,
-  color: Cor = 'ink',
-  outline = true,
-): Elemento => ({
-  shape: 'rect',
-  origin: [x, y],
-  width,
-  height,
-  color,
-  outline,
-})
-const legenda = (x: number, y: number, text: string): Elemento => ({
-  shape: 'text',
-  origin: [x, y],
-  text,
-  size: 24,
-  color: 'ink',
-})
-const fila = (n: number, x: number, y: number, color: Cor = 'blue'): Elemento[] =>
-  Array.from({ length: n }, (_, i) => bolinha(x + 46 * i, y, color))
-
-const situacoes = [
-  {
-    id: 'contar',
-    title: 'Fichas para brincar',
-    skill: 'f-contar',
-    prompt: 'Quantas fichas há no tapete?',
-    description: 'Uma fila tem quatro fichas e a fila de baixo tem três.',
-    elements: [...fila(4, 140, 62), ...fila(3, 140, 121)],
-    options: ['6 fichas', '7 fichas', '8 fichas'],
-    correct: 1,
-    hint: 'Aponte para uma ficha de cada vez. Continue a contar na segunda fila.',
-    explanation: 'Depois de contar quatro na primeira fila, conte cinco, seis e sete na segunda.',
-  },
-  {
-    id: 'comparar',
-    title: 'Bandejas de peças',
-    skill: 'f-contar',
-    prompt: 'Qual bandeja tem mais peças?',
-    description: 'A bandeja A tem cinco peças. A bandeja B tem quatro peças mais espaçadas.',
-    elements: [
-      legenda(20, 59, 'A'),
-      caixa(60, 20, 350, 64),
-      ...fila(5, 105, 52),
-      legenda(20, 140, 'B'),
-      caixa(60, 101, 350, 64),
-      ...[105, 186, 267, 348].map((x) => bolinha(x, 133, 'teal')),
-    ],
-    options: ['Bandeja A', 'Bandeja B', 'As duas têm a mesma quantidade'],
-    correct: 0,
-    hint: 'Imagine um par com uma peça de cada bandeja. Em qual sobra uma?',
-    explanation:
-      'A tem cinco e B tem quatro. Depois de formar os pares, sobra uma peça na bandeja A.',
-  },
-  {
-    id: 'juntar',
-    title: 'Duas cestas',
-    skill: 'f-operar',
-    prompt: 'Vamos juntar as bolinhas das duas cestas. Quantas ficam juntas?',
-    description: 'Uma cesta tem três bolinhas. A outra tem duas.',
-    elements: [
-      caixa(36, 42, 170, 95),
-      ...fila(3, 75, 90, 'teal'),
-      caixa(257, 42, 130, 95),
-      ...fila(2, 298, 90, 'amber'),
-    ],
-    options: ['3 bolinhas', '4 bolinhas', '5 bolinhas'],
-    correct: 2,
-    hint: 'Conte as três da primeira cesta e continue com as da outra.',
-    explanation: 'Três bolinhas e mais duas fazem cinco bolinhas.',
-  },
-  {
-    id: 'padrao',
-    title: 'Bandeirinhas em fila',
-    skill: 'f-padrao',
-    prompt: 'Veja as formas que se repetem. O que vem no espaço vazio?',
-    description:
-      'Círculo, quadrado e quadrado. Círculo, quadrado e quadrado. Depois, um espaço vazio.',
-    elements: [
-      bolinha(32, 87),
-      caixa(70, 69, 36, 36, 'teal', false),
-      caixa(126, 69, 36, 36, 'teal', false),
-      bolinha(200, 87),
-      caixa(238, 69, 36, 36, 'teal', false),
-      caixa(294, 69, 36, 36, 'teal', false),
-      caixa(348, 59, 56, 56),
-      legenda(369, 96, '?'),
-    ],
-    options: ['Círculo', 'Quadrado', 'Triângulo'],
-    correct: 0,
-    hint: 'Aponte os dois grupos de três formas. Com que forma cada grupo começa?',
-    explanation:
-      'Cada grupo começa com um círculo. Depois dos dois quadrados, começa outro grupo com um círculo.',
-  },
-  {
-    id: 'posicao',
-    title: 'A fila dos brinquedos',
-    skill: 'f-caminho',
-    prompt: 'Qual forma está entre o triângulo e o quadrado?',
-    description: 'Na fila, da esquerda para a direita, há triângulo, círculo e quadrado.',
-    elements: [
-      {
-        shape: 'polygon',
-        points: [
-          [74, 126],
-          [101, 61],
-          [128, 126],
-        ],
-        color: 'amber',
-        outline: false,
-      },
-      { shape: 'circle', center: [210, 92], radius: 24, color: 'blue', outline: false },
-      caixa(294, 66, 52, 52, 'teal', false),
-    ],
-    options: ['Círculo', 'Triângulo', 'Quadrado'],
-    correct: 0,
-    hint: 'Mostre as duas formas das pontas. Agora procure o que ficou no meio.',
-    explanation: 'O círculo está no meio. Ele tem o triângulo de um lado e o quadrado do outro.',
-  },
-  {
-    id: 'completar',
-    title: 'Lugares na mesa',
-    skill: 'f-operar',
-    prompt: 'Há lugar para oito fichas. Já colocamos cinco. Quantas faltam para encher a mesa?',
-    description:
-      'O tabuleiro tem duas filas com quatro lugares cada. A primeira fila está cheia e há uma ficha na segunda.',
-    elements: [
-      ...[35, 112].flatMap((y) => [54, 135, 216, 297].map((x) => caixa(x, y, 52, 52))),
-      ...[80, 161, 242, 323].map((x) => bolinha(x, 61, 'violet')),
-      bolinha(80, 138, 'violet'),
-    ],
-    options: ['2 fichas', '4 fichas', '3 fichas'],
-    correct: 2,
-    hint: 'Passe o dedo só nos lugares que ainda estão vazios.',
-    explanation: 'Há três lugares vazios. Colocando uma ficha em cada lugar, a mesa fica cheia.',
-  },
-] satisfies {
+type Interacao = Extract<ActivityInteractionDefinition, { kind: 'faisca_game' }>
+type Situacao = Readonly<{
   id: string
   title: string
   skill: string
   prompt: string
-  description: string
-  elements: Elemento[]
-  options: string[]
-  correct: number
   hint: string
-  explanation: string
-}[]
+  config: Interacao['config']
+  solution: Interacao['solution']
+}>
+
+/**
+ * Seis histórias da feira, na tela dos jogos da Faísca: uma pergunta por vez, o desenho grande e três
+ * cartas que o Zappy lê. Cinco usam brinquedos que a criança já conhece da biblioteca e abrem o
+ * "Testar". Os números não repetem nenhuma rodada dos três níveis.
+ */
+const situacoes: readonly Situacao[] = [
+  {
+    id: 'contar',
+    title: 'O trenzinho da feira',
+    skill: 'f-contar',
+    prompt:
+      'Nove crianças vão passear. Cabem duas em cada carrinho. Quantos carrinhos levam todo mundo?',
+    hint: 'Conte de dois em dois. A criança que sobra também precisa de um carrinho.',
+    config: {
+      mechanic: 'ninhos',
+      theme: 'carrinhos',
+      birds: 9,
+      nests: 6,
+      perNest: 2,
+      question: 'minimo',
+      card: {
+        options: [
+          { kind: 'numero', value: 4 },
+          { kind: 'numero', value: 5 },
+          { kind: 'numero', value: 9 },
+        ],
+        toyPrompt: 'Sente as nove crianças. Cabem duas em cada carrinho.',
+      },
+    },
+    solution: {
+      mechanic: 'ninhos',
+      answer: 5,
+      explanation: 'Isso! Quatro carrinhos levam oito. O quinto leva quem sobrou.',
+      card: {
+        answer: 1,
+        reasons: [
+          'Em quatro carrinhos cabem oito. Falta uma criança.',
+          '',
+          'Nove são as crianças. Cada carrinho leva duas.',
+        ],
+      },
+    },
+  },
+  {
+    id: 'comparar',
+    title: 'A balança da feira',
+    skill: 'f-operar',
+    prompt:
+      'Um prato tem oito maçãs. O outro tem duas. Quantas maçãs passam para o outro prato para a balança ficar reta?',
+    hint: 'Passe uma maçã por vez e olhe os dois pratos.',
+    config: {
+      mechanic: 'balanca',
+      left: 8,
+      right: 2,
+      card: {
+        options: [
+          { kind: 'numero', value: 6 },
+          { kind: 'numero', value: 2 },
+          { kind: 'numero', value: 3 },
+        ],
+        toyPrompt: 'Passe maçãs de um prato para o outro até a balança ficar reta.',
+      },
+    },
+    solution: {
+      mechanic: 'balanca',
+      explanation: 'Isso! Passam três. Cada prato fica com cinco maçãs.',
+      card: {
+        answer: 2,
+        reasons: [
+          'Seis é o que um prato tem a mais. Se passar tudo, o outro lado fica pesado.',
+          'Passando duas, fica seis de um lado e quatro do outro.',
+          '',
+        ],
+      },
+    },
+  },
+  {
+    id: 'juntar',
+    title: 'O caminho da pipoca',
+    skill: 'f-caminho',
+    prompt:
+      'O Zappy vai buscar pipoca. As setas dizem: cima, direita, direita, direita, cima. Onde está a pipoca?',
+    hint: 'Ponha o dedo no Zappy e ande uma casa para cada seta.',
+    config: {
+      mechanic: 'caminho',
+      columns: 6,
+      rows: 4,
+      start: { x: 1, y: 3 },
+      rocks: [{ x: 2, y: 3 }],
+      maxCommands: 5,
+      given: ['up', 'right', 'right', 'right', 'up'],
+      card: {
+        options: [
+          { kind: 'casa', x: 4, y: 1 },
+          { kind: 'casa', x: 4, y: 2 },
+          { kind: 'casa', x: 3, y: 1 },
+        ],
+        toyPrompt: 'As setas já estão prontas. Aperte Voar e veja onde o Zappy para.',
+      },
+    },
+    solution: {
+      mechanic: 'caminho',
+      goal: 'reach',
+      explanation: 'Isso! Uma casa para cima, três para a direita e mais uma para cima.',
+      card: {
+        answer: 0,
+        reasons: [
+          '',
+          'Falta andar a última seta, para cima.',
+          'São três setas para a direita. Você andou duas.',
+        ],
+      },
+    },
+  },
+  {
+    id: 'padrao',
+    title: 'O dia da feira',
+    skill: 'f-tempo',
+    prompt: 'Hoje é quinta. A feira volta daqui a quatro dias. Em que dia ela volta?',
+    hint: 'Hoje não conta. Ande quatro dias, começando na sexta.',
+    config: {
+      mechanic: 'roda',
+      start: 4,
+      label: 'hoje',
+      steps: 4,
+      card: {
+        options: [
+          { kind: 'dia', day: 0 },
+          { kind: 'dia', day: 1 },
+          { kind: 'dia', day: 2 },
+        ],
+        toyPrompt: 'O Zappy está na quinta. Ande quatro dias e toque no dia da feira.',
+      },
+    },
+    solution: {
+      mechanic: 'roda',
+      answer: 1,
+      explanation: 'Isso! Sexta, sábado, domingo, segunda. A feira volta na segunda.',
+      card: {
+        answer: 1,
+        reasons: [
+          'Domingo é daqui a três dias. Hoje não conta.',
+          '',
+          'Terça é daqui a cinco dias.',
+        ],
+      },
+    },
+  },
+  {
+    id: 'posicao',
+    title: 'O saquinho da sorte',
+    skill: 'f-chance',
+    prompt:
+      'O Zappy vai tirar sem olhar. A estrela talvez saia. A lua nunca sai. Qual é o saquinho?',
+    hint: 'Se a lua nunca sai, ela não pode estar no saquinho.',
+    config: {
+      mechanic: 'pergunta',
+      cena: {
+        quadros: [
+          { tipo: 'figuras', selo: 'talvez', itens: [{ figura: 'estrela' }] },
+          { tipo: 'figuras', selo: 'nunca', itens: [{ figura: 'lua' }] },
+        ],
+      },
+      cartas: [
+        {
+          fala: 'Saquinho com estrelas e luas.',
+          desenho: {
+            tipo: 'figuras',
+            saquinho: true,
+            itens: [
+              { figura: 'estrela', quantas: 2 },
+              { figura: 'lua', quantas: 2 },
+            ],
+          },
+        },
+        {
+          fala: 'Saquinho com estrelas e bolas.',
+          desenho: {
+            tipo: 'figuras',
+            saquinho: true,
+            itens: [
+              { figura: 'estrela', quantas: 2 },
+              { figura: 'bola', quantas: 2 },
+            ],
+          },
+        },
+        {
+          fala: 'Saquinho só com bolas.',
+          desenho: { tipo: 'figuras', saquinho: true, itens: [{ figura: 'bola', quantas: 4 }] },
+        },
+      ],
+    },
+    solution: {
+      mechanic: 'pergunta',
+      certa: 1,
+      porques: [
+        'Neste tem lua. Então ela pode sair.',
+        '',
+        'Neste não tem estrela. Então ela nunca sai.',
+      ],
+      explanation:
+        'Isso! Tem estrela e tem bola: a estrela talvez saia. Não tem lua: ela nunca sai.',
+    },
+  },
+  {
+    id: 'completar',
+    title: 'O lanche da feira',
+    skill: 'f-pistas',
+    prompt:
+      'Três bichos vão lanchar. O gato está no meio. O coelho não está perto da janela. Quem está perto da janela?',
+    hint: 'Ponha o gato no meio. Depois veja onde o coelho pode ficar.',
+    config: {
+      mechanic: 'casas',
+      mode: 'cadeiras',
+      items: ['coelho', 'gato', 'cachorro'],
+      clues: [
+        { item: 'gato', rule: 'em', slot: 1 },
+        { item: 'coelho', rule: 'nao_em', slot: 0 },
+      ],
+      card: {
+        options: [
+          { kind: 'pessoas', ids: ['gato'] },
+          { kind: 'pessoas', ids: ['coelho'] },
+          { kind: 'pessoas', ids: ['cachorro'] },
+        ],
+        toyPrompt: 'Ponha os três bichos nas cadeiras. Siga as pistas.',
+      },
+    },
+    solution: {
+      mechanic: 'casas',
+      slots: [2, 1, 0],
+      explanation: 'Isso! O gato fica no meio e o coelho, longe da janela. Sobra o cachorro.',
+      card: {
+        answer: 2,
+        reasons: ['O gato está no meio.', 'A pista diz que o coelho não está perto da janela.', ''],
+      },
+    },
+  },
+]
 
 export const slug = 'matematica-faisca-desafio-final'
 const title = 'A feira das brincadeiras'
@@ -175,7 +262,7 @@ const objective =
 const namespace = 'sistemazero.matematica.olimpica'
 const supports = [
   'Ouvir, apontar ou falar. Um adulto pode tocar na escolha indicada pela criança.',
-  'Usar fichas ou desenhar para pensar.',
+  'Abrir o Testar para mexer no brinquedo antes de escolher.',
 ]
 const steps = situacoes.map((q) => ({
   key: q.id,
@@ -185,27 +272,11 @@ const steps = situacoes.map((q) => ({
     kind: 'interactive',
     interaction: {
       version: 1,
-      kind: 'choice',
+      kind: 'faisca_game',
       prompt: q.prompt,
       hints: [q.hint],
-      figure: {
-        kind: 'illustration',
-        title: q.title,
-        description: q.description,
-        width: 420,
-        height: 180,
-        elements: q.elements,
-      },
-      config: { choices: q.options.map((label, index) => ({ id: 'opcao-' + (index + 1), label })) },
-      solution: {
-        answerId: 'opcao-' + (q.correct + 1),
-        explanation: q.explanation,
-        feedbackByChoiceId: Object.fromEntries(
-          q.options.flatMap((_, index) =>
-            index === q.correct ? [] : [['opcao-' + (index + 1), q.hint]],
-          ),
-        ),
-      },
+      config: q.config,
+      solution: q.solution,
     },
   },
   criterionKeys: [q.id],
@@ -257,7 +328,7 @@ export const manifesto = ActivityManifestSchema.parse({
         skillsPracticed: ['planejar', 'testar'],
         curricularReferences: [],
         startingInstructions:
-          'Vamos à feira das brincadeiras! Ouça uma história de cada vez. Olhe o desenho e mostre sua escolha. Você pode pedir uma pista e tentar de novo.',
+          'Vamos à feira das brincadeiras! São seis histórias, uma de cada vez. Ouça, olhe o desenho e toque numa carta. Pode tentar quantas vezes quiser.',
         playtestProcedure: [],
         homeGuide: null,
         professionalGuide: null,
@@ -270,7 +341,7 @@ export const manifesto = ActivityManifestSchema.parse({
           suggestedAges: { from: 5, to: 6 },
           ageBand: 'faisca',
           primaryArea: 'ma-contagem-numeracao',
-          secondaryAreas: ['ma-operacoes-calculo', 'ma-padroes-igualdade'],
+          secondaryAreas: ['ma-localizacao-caminhos', 'pc-logica-decisoes'],
           learningArea: 'matematica',
         },
         learning: {
@@ -286,11 +357,11 @@ export const manifesto = ActivityManifestSchema.parse({
           key: audience === 'home' ? 'familia' : 'educador',
           title,
           modality: 'interactive',
-          interactionPolicy: { mode: 'practice' },
+          interactionPolicy: { mode: 'mastery' },
           audience,
           devices: ['desktop', 'tablet', 'phone'],
           format: 'solve',
-          authorialContribution: 'Mostrar a escolha e explicar com fala, desenho ou fichas.',
+          authorialContribution: 'Mostrar a escolha e contar como pensou.',
           requiredChanges: [],
           baseline: null,
           solution: null,

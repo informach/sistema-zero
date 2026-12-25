@@ -10,12 +10,19 @@ export { rotaComputacao } from './explorador/aula-computacao'
 export {
   CASAS_DO_ANO,
   type CenaDoAno,
+  casasNoLugar,
   DESENHOS_DA_PLANTA,
   jogadaCertaDoAno,
   type QuadroDoAno,
   relogioDigital,
   valorDosBlocos,
 } from './explorador/aula-exp-ano'
+export {
+  type DesenhoDaPergunta,
+  FIGURAS_DA_PERGUNTA,
+  type FiguraDaPergunta,
+  leituraDasCartas,
+} from './explorador/pergunta'
 export * from './explorador-avancado'
 export * from './explorador-basico'
 export * from './explorador-intermediario'

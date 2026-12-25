@@ -485,6 +485,7 @@ export const DEMONSTRACOES_DA_FAISCA: RoteirosPorMecanica = {
                 [1, 0, 0],
               ],
               target: [2, 2, 1],
+              options: [1, 2, 3],
             },
             passos: [
               toca('Girar para a direita', 'Toque aqui para girar.', 1000),

@@ -10,7 +10,7 @@ import type { Correcao } from './modelo'
 import { chaveDoJogo, type JogoDeComputacao, type NivelDoJogo } from './treino-computacao'
 
 /**
- * "Treinar" na correção dos simulados de Matemática, do Construtor ao Realizador: o nível e o jogo
+ * "Treinar" na correção dos simulados de Matemática, do Explorador ao Realizador: o nível e o jogo
  * que a própria questão escreve (`trainingGame`, só depois da entrega). A prova de antes, sem o
  * destino, segue pelo jogo do Básico da aula.
  */
