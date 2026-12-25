@@ -148,6 +148,8 @@ export const CAMPAIGN_KERNEL_DIFFERENCES: readonly string[] = [
   'Pisada em inimigo, casco e estrela não existem nas regras online desta etapa.',
   'O teto de velocidade do kernel vale para o vetor inteiro (a campanha limita só a queda, a 900 px/s): numa queda reta, o kernel deixa cair até 903,7 px/s.',
   'A entrada do kernel vale no tick em que chega; por isso o andar é reenviado a cada tick.',
+  'Na aventura da partida não há vidas nem forma: encostar nos espinhos, cair da fase ou acabar o tempo devolve o herói ao ponto de retorno dele, com a velocidade que tinha.',
+  'Contato (medido pela controller-parity): o resolvedor de peças da campanha só vê a peça de baixo depois de 1 px, então o herói parado afunda até 0,87 px e sai de uma borda já caindo; na emenda de duas peças às vezes é empurrado até 1 px; numa quina, sobe quando falta menos de um passo para passar do topo. O kernel usa caixas contínuas e, num pouso rápido, o CCD para o corpo no toque (até ~1,4 px de andar a menos).',
 ]
 
 /** Unidades e eixos do Jogo 2D Avançado: 16 px por unidade, y para baixo, origem no centro. */

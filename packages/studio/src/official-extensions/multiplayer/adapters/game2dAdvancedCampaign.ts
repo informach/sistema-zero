@@ -48,35 +48,24 @@ import {
 const limits = MULTIPLAYER_LIMITS_V1
 const PX = GAME_2D_ADVANCED_PIXELS_PER_UNIT
 
-/** Prefixo reservado às definições, ações, campos e fases que a aventura cria. */
-export const CAMPAIGN_RULE_PREFIX = 'aventura-'
-export const CAMPAIGN_HERO_DEFINITION = 'aventura-heroi'
-export const CAMPAIGN_MOVE_ACTION = 'aventura-andar'
-export const CAMPAIGN_COIN_DEFINITION = 'aventura-moeda'
-export const CAMPAIGN_GEM_DEFINITION = 'aventura-gema'
-export const CAMPAIGN_PLATFORM_DEFINITION = 'aventura-plataforma'
-export const CAMPAIGN_COINS_GLOBAL = 'aventura-moedas'
-export const CAMPAIGN_GEMS_GLOBAL = 'aventura-gemas'
-/** O herói volta aqui (o começo da fase ou o último ponto de retorno que ele tocou). */
-export const CAMPAIGN_RETURN_X = 'retorno-x'
-export const CAMPAIGN_RETURN_Y = 'retorno-y'
-export const CAMPAIGN_TAKEN_FIELD = 'pego'
+export * from './game2dAdvancedCampaignIds'
 
-/** A fase das regras de cada fase da aventura (a posição na ordem em que a criança definiu). */
-export const campaignPhaseId = (index: number) => `${CAMPAIGN_RULE_PREFIX}fase-${index + 1}`
-
-/**
- * A distância, em tiles, entre o começo de duas fases no mundo do kernel: a fase mais larga (512)
- * mais o vão da queda mais longa (a fase mais alta, 512) cabem dentro dela, e a tela acha a fase
- * pelo número, sem nenhum dado a mais (`campaignStageOffset`).
- */
-export const CAMPAIGN_STAGE_STRIDE = 600
-export const campaignStageOffset = (index: number) => index * CAMPAIGN_STAGE_STRIDE
-/** A posição da fase na aventura a partir do id da fase das regras; -1 se não for da aventura. */
-export function campaignStageIndex(phaseId: string): number {
-  const match = /^aventura-fase-([1-9][0-9]?)$/.exec(phaseId)
-  return match ? Number(match[1]) - 1 : -1
-}
+import {
+  CAMPAIGN_COIN_DEFINITION,
+  CAMPAIGN_COINS_GLOBAL,
+  CAMPAIGN_GEM_DEFINITION,
+  CAMPAIGN_GEMS_GLOBAL,
+  CAMPAIGN_HERO_DEFINITION,
+  CAMPAIGN_MOVE_ACTION,
+  CAMPAIGN_PLATFORM_DEFINITION,
+  CAMPAIGN_RETURN_X,
+  CAMPAIGN_RETURN_Y,
+  CAMPAIGN_RULE_PREFIX,
+  CAMPAIGN_STAGE_STRIDE,
+  CAMPAIGN_TAKEN_FIELD,
+  campaignPhaseId,
+  campaignStageOffset,
+} from './game2dAdvancedCampaignIds'
 
 /** O que a aventura declarou no projeto (só literais, lidos pelo compilador). */
 export interface CampaignDeclaration {

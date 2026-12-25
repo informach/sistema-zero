@@ -65,8 +65,18 @@ export interface GameKitNativePresentation {
   follow(binding: GameKitNativeEntityBinding): () => void
   /** O executor invalida toda referência nativa antiga. */
   reset(): void
+  /**
+   * A aventura na partida (MP-35): as fases na ordem em que o projeto definiu (a mesma do
+   * compilador) e a fase que a partida mostra. Mostrar para a aventura local; `hide` não a religa.
+   */
+  readonly campaign: GameKitNativeCampaign
   /** Revoga os vínculos desta entrega sem apagar os personagens do projeto. */
   dispose(): void
+}
+export interface GameKitNativeCampaign {
+  stages(): readonly Readonly<{ id: string; width: number; height: number }>[]
+  show(index: number): boolean
+  hide(): void
 }
 /** Instalado pelo bootstrap oficial antes do motor e retirado antes do código autoral. */
 export interface GameKitNativeHostBootstrap {
