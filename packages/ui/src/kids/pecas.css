@@ -7881,6 +7881,348 @@
     right: 5px;
     left: auto;
   }
+
+  /* ── A tela do jogo das bibliotecas: barra, fala, palco e pé ── */
+  .kz-jogo {
+    container: kz-jogo / inline-size;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-height: 100%;
+    background: var(--sz-ground);
+    color: var(--sz-ink);
+  }
+  .kz-jogo > .kz-barra {
+    position: relative;
+    z-index: 1;
+  }
+  .kz-jogo__corpo {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: calc(var(--fx-vao) * 0.6);
+    min-width: 0;
+    padding: calc(var(--fx-vao) * 0.6) calc(var(--fx-vao) * 0.8);
+  }
+  .kz-jogo__na-barra {
+    display: contents;
+  }
+  .kz-jogo__no-pe {
+    display: none;
+  }
+  .kz-barra__meio {
+    display: flex;
+    flex: 1;
+    justify-content: center;
+    min-width: 0;
+  }
+  .kz-barra__acoes {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: calc(var(--fx-vao) * 0.35);
+  }
+
+  .kz-rodadas {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.625rem;
+  }
+  .kz-rodadas__qual {
+    font-weight: 900;
+    font-size: var(--fx-apoio);
+    white-space: nowrap;
+  }
+  :is([data-band="faisca"], [data-band="explorador"]) .kz-rodadas__qual {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .kz-rodadas__fila {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    min-height: calc(var(--fx-toque) * 0.8);
+    padding: 3px;
+    border-radius: 999px;
+    background: var(--sz-ground);
+  }
+  .kz-rodadas__fila > .kz-estrelas {
+    padding-inline: calc(var(--fx-toque) * 0.22);
+  }
+  .kz-rodadas__uma {
+    display: grid;
+    width: max(2.75rem, calc(var(--fx-toque) * 0.78));
+    height: max(2.75rem, calc(var(--fx-toque) * 0.78));
+    padding: 0;
+    place-items: center;
+    border: 0;
+    border-radius: 999px;
+    background: none;
+    color: inherit;
+    font: inherit;
+    font-size: var(--fx-apoio);
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .kz-rodadas__uma[aria-current] {
+    background: var(--sz-card);
+    box-shadow: inset 0 0 0 3px var(--sz-action);
+  }
+  .kz-rodadas__uma:disabled {
+    cursor: default;
+  }
+
+  .kz-palco {
+    position: relative;
+    display: flex;
+    flex: 1;
+    min-width: 0;
+    min-height: 22.5rem;
+    overflow: hidden;
+  }
+  .kz-palco__lugar,
+  .kz-palco__fundo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+  .kz-palco__frente {
+    position: relative;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    justify-content: center;
+    gap: calc(var(--fx-vao) * 0.7);
+    min-width: 0;
+    padding: calc(var(--fx-vao) * 0.9);
+  }
+  .kz-palco__frente[data-solto] {
+    padding: 0;
+  }
+
+  .kz-pe-do-jogo {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: calc(var(--fx-vao) * 0.5);
+    padding: calc(var(--fx-vao) * 0.5) calc(var(--fx-vao) * 0.8);
+    background: var(--sz-card);
+    box-shadow: 0 -2px 0 var(--sz-line);
+  }
+  .kz-pe-do-jogo__acao {
+    display: flex;
+    gap: calc(var(--fx-vao) * 0.5);
+    margin-inline-start: auto;
+  }
+
+  @container kz-jogo (width < 56.25rem) {
+    .kz-jogo__na-barra {
+      display: none;
+    }
+    .kz-jogo__no-pe {
+      display: contents;
+    }
+    .kz-jogo__no-pe > * {
+      order: 1;
+    }
+    .kz-pe-do-jogo__acao {
+      order: 2;
+    }
+    .kz-barra--do-jogo .kz-placa__faixa {
+      display: none;
+    }
+  }
+  /* No celular as rodadas descem para baixo da barra e o pé vira uma grade de dois. */
+  @container kz-jogo (width < 40rem) {
+    .kz-jogo > .kz-barra,
+    .kz-jogo__corpo,
+    .kz-pe-do-jogo {
+      padding-inline: 0.875rem;
+    }
+    .kz-barra--do-jogo {
+      flex-wrap: wrap;
+    }
+    .kz-barra--do-jogo > .kz-placa {
+      flex: 0 1 auto;
+      max-width: calc(100% - 2 * var(--fx-toque) - var(--fx-vao));
+    }
+    .kz-barra--do-jogo .kz-placa__lugar {
+      display: none;
+    }
+    .kz-barra__acoes {
+      margin-inline-start: auto;
+    }
+    .kz-barra__meio {
+      flex: 1 1 100%;
+      order: 1;
+    }
+    .kz-barra__meio:empty {
+      display: none;
+    }
+    .kz-palco__frente:not([data-solto]) {
+      padding: calc(var(--fx-vao) * 0.5);
+    }
+    .kz-pe-do-jogo {
+      gap: 0.75rem;
+    }
+    .kz-pe-do-jogo > .kz-botao,
+    .kz-jogo__no-pe > .kz-botao,
+    .kz-pe-do-jogo__acao {
+      flex: 1 1 calc(50% - 0.375rem);
+      min-width: 0;
+    }
+    .kz-jogo__no-pe > :first-child {
+      order: 0;
+    }
+    .kz-pe-do-jogo__acao > .kz-botao {
+      flex: 1;
+    }
+  }
+
+  [data-band="faisca"] .kz-jogo__adulto {
+    width: var(--fx-toque);
+    height: var(--fx-toque);
+    padding: 0;
+    border-radius: var(--fx-raio);
+  }
+  [data-band="faisca"] .kz-jogo__adulto > span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  @container kz-jogo (width < 40rem) {
+    .kz-jogo__adulto {
+      width: var(--fx-toque);
+      height: var(--fx-toque);
+      padding: 0;
+      border-radius: var(--fx-raio);
+    }
+    .kz-jogo__adulto > span {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+  }
+
+  /* ── O alto do mapa: o convite, os níveis e o que a biblioteca tem a mais ── */
+  .kz-conta-do-mapa,
+  .kz-conta-do-mapa > b {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
+    font-weight: 900;
+    font-size: var(--fx-texto);
+    white-space: nowrap;
+  }
+  .kz-conta-do-mapa {
+    gap: calc(var(--fx-vao) * 0.8);
+  }
+  .kz-conta-do-mapa > .kz-conta-do-mapa__materia {
+    display: none;
+  }
+  .kz-conta-do-mapa__final {
+    display: flex;
+    color: var(--kz-laranja);
+  }
+  .kz-conta-do-mapa__final > svg {
+    width: var(--fx-icone);
+    height: var(--fx-icone);
+  }
+  .kz-alto-do-mapa {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--fx-vao) * 0.6);
+    padding: calc(var(--fx-vao) * 0.8) var(--fx-margem) 0;
+  }
+  .kz-alto-do-mapa > div {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: calc(var(--fx-icone) * 0.6);
+  }
+  .kz-alto-do-mapa__niveis {
+    margin-inline-start: auto;
+  }
+  .kz-jogo > .kz-mapa {
+    align-self: center;
+  }
+  .kz-pe-do-mapa {
+    display: flex;
+    justify-content: center;
+    padding: 0 1rem calc(var(--fx-margem) * 1.1);
+  }
+  @container kz-jogo (width < 56.25rem) {
+    .kz-alto-do-mapa {
+      padding-inline: 1.5rem;
+    }
+  }
+  @container kz-jogo (width < 40rem) {
+    .kz-conta-do-mapa > .kz-conta-do-mapa__materia {
+      display: inline;
+    }
+    .kz-alto-do-mapa {
+      gap: 0.75rem;
+      padding: 0.875rem 1rem 0;
+    }
+    .kz-alto-do-mapa > div {
+      gap: 0.75rem;
+    }
+    .kz-alto-do-mapa > div > * {
+      flex: 1 1 100%;
+      margin-inline: 0;
+    }
+    /* Os botões a mais vão de dois em dois; o que sobra sozinho ocupa a linha. */
+    .kz-alto-do-mapa > div + div > .kz-botao {
+      flex-basis: calc(50% - 0.375rem);
+    }
+  }
+
+  /* Faísca: sem faixas brancas. A barra e o pé ficam soltos no fundo, e o pé vai no meio. */
+  [data-band="faisca"] .kz-jogo > .kz-barra,
+  [data-band="faisca"] .kz-pe-do-jogo {
+    background: none;
+    box-shadow: none;
+  }
+  [data-band="faisca"] .kz-jogo .kz-rodadas__fila {
+    background: var(--sz-card);
+    box-shadow: 0 0 0 var(--fx-contorno) var(--sz-line);
+  }
+  [data-band="faisca"] .kz-pe-do-jogo {
+    justify-content: center;
+    padding-top: 0;
+  }
+  [data-band="faisca"] .kz-pe-do-jogo__acao {
+    margin-inline-start: 0;
+  }
+  @container kz-jogo (width < 40rem) {
+    [data-band="faisca"] .kz-barra--do-jogo {
+      flex-wrap: nowrap;
+      justify-content: space-between;
+    }
+    [data-band="faisca"] .kz-barra--do-jogo > .kz-placa {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+    [data-band="faisca"] .kz-barra__meio {
+      flex: 1;
+      order: 0;
+    }
+  }
 }
 
 /*

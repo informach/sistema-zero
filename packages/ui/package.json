@@ -28,6 +28,10 @@
     "./kids/galeria/host": "./src/kids/galeria/host.ts",
     "./kids/galeria/nomes": "./src/kids/galeria/nomes.ts",
     "./kids/mapa": "./src/kids/mapa/index.ts",
+    "./kids/jogo": "./src/kids/jogo/index.ts",
+    "./kids/moldura": "./src/kids/moldura/index.ts",
+    "./kids/moldura/codigo": "./src/kids/moldura/gerada/codigo.ts",
+    "./kids/moldura/regras": "./src/kids/moldura/gerada/regras.ts",
     "./kids/regua": "./src/kids/regua.ts",
     "./kids/regua.css": "./src/kids/regua.css",
     "./kids/pecas.css": "./src/kids/pecas.css",
@@ -39,6 +43,7 @@
     "test": "bun test tests",
     "tokens:gen": "bun run scripts/gen-palettes.ts",
     "regua:gen": "bun run scripts/gen-regua.ts",
+    "moldura:gen": "bun run scripts/gen-moldura.ts",
     "pecas:amostra": "bun run scripts/pecas-amostra.ts",
     "check": "biome check .",
     "check:fix": "biome check --write ."
