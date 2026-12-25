@@ -16,7 +16,7 @@
         "jogo": 4,
         "caso": "mo.visionario.medidas-unidades.intermediate.2"
       },
-      "prompt": "Um vídeo de 2 minutos ocupa 150 MB. Quantos GB ocupam 40 horas de vídeo na mesma qualidade? Use 1 GB = 1000 MB.",
+      "prompt": "Um vídeo de 2 minutos ocupa 150 MB. Quantos GB ocupam 40 horas de vídeo na mesma qualidade? Use 1 GB = 1.000 MB.",
       "correctChoice": "C",
       "answer": "180 GB"
     },
@@ -30,9 +30,9 @@
         "jogo": 10,
         "caso": "recorrencias-5#1"
       },
-      "prompt": "Um aplicativo tem 1000 usuários. No plano B, o número cresce 20% ao mês sobre o total. Quantos usuários terá daqui a 3 meses?",
+      "prompt": "Um aplicativo tem 1.000 usuários. No plano B, o número cresce 20% ao mês sobre o total. Quantos usuários terá daqui a 3 meses?",
       "correctChoice": "A",
-      "answer": "1728"
+      "answer": "1.728"
     },
     {
       "numero": 3,
@@ -88,7 +88,7 @@
       },
       "prompt": "Uma senha tem 4 dígitos diferentes, de 0 a 9, e termina em número par. Quantas senhas assim existem?",
       "correctChoice": "B",
-      "answer": "2520"
+      "answer": "2.520"
     },
     {
       "numero": 7,
@@ -116,7 +116,7 @@
       },
       "prompt": "Numa escala, cada nível a mais significa 10 vezes mais energia. Um sinal de nível 7 tem quantas vezes a energia de um de nível 4?",
       "correctChoice": "A",
-      "answer": "1000"
+      "answer": "1.000"
     },
     {
       "numero": 9,
@@ -156,7 +156,7 @@
         "jogo": 12,
         "caso": "mo.visionario.sistemas.basic.2"
       },
-      "prompt": "Uma loja vende camisetas a R$ 30 e bonés a R$ 20. Num dia vendeu 45 peças e faturou R$ 1150. Quantos bonés vendeu?",
+      "prompt": "Uma loja vende camisetas a R$ 30 e bonés a R$ 20. Num dia vendeu 45 peças e faturou R$ 1.150. Quantos bonés vendeu?",
       "correctChoice": "E",
       "answer": "20"
     },
@@ -212,7 +212,7 @@
         "jogo": 5,
         "caso": "recorrencias-3#7"
       },
-      "prompt": "Uma dívida de R$ 1000 cresce 10% ao mês sobre o total. Em quantos meses ela passa a ser mais que o dobro do valor inicial?",
+      "prompt": "Uma dívida de R$ 1.000 cresce 10% ao mês sobre o total. Em quantos meses ela passa a ser mais que o dobro do valor inicial?",
       "correctChoice": "B",
       "answer": "8"
     },

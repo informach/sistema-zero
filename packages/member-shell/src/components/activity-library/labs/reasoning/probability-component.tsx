@@ -10,6 +10,7 @@ import {
   probabilityOutcomes,
   simulateProbability,
 } from '@sistemazero/core/activity-labs/client/reasoning/probability'
+import { casoDoVisionario } from '@sistemazero/core/activity-labs/client/visionario'
 import type { LabToolProps } from '@sistemazero/core/activity-labs/types'
 import { Button } from '@sistemazero/ui/button'
 import { CardsTool } from './cards-component'
@@ -36,6 +37,8 @@ export function ProbabilityTool({
     return <DiceTool launch={launch} state={raw} onChange={onChange} hideResults={hideResults} />
   const state = parseProbability(launch, raw)
   const definition = probabilityDefinition(launch)
+  // No caso próprio do Visionário, o prêmio é a pergunta.
+  const premioPerguntado = definition.event === 'gain' && !!casoDoVisionario(launch)
   const outcomes = probabilityOutcomes(launch, state)
   const model = probabilityModel(launch, state)
   const sample = simulateProbability(launch, state)
@@ -102,12 +105,14 @@ export function ProbabilityTool({
       </p>
       {definition.event === 'gain' && (
         <Controls>
-          <MoneyField
-            label="Prêmio se saírem duas vermelhas"
-            cents={state.prizeCents}
-            max={10000}
-            onChange={(prizeCents) => onChange({ ...state, prizeCents })}
-          />
+          {!premioPerguntado && (
+            <MoneyField
+              label="Prêmio se saírem duas vermelhas"
+              cents={state.prizeCents}
+              max={10000}
+              onChange={(prizeCents) => onChange({ ...state, prizeCents })}
+            />
+          )}
           <MoneyField
             label="Entrada paga em toda rodada"
             cents={state.ticketCents}
@@ -172,6 +177,7 @@ export function ProbabilityTool({
           Modelo teórico: {model.favorable} favoráveis em {model.total} resultados da condição ={' '}
           {fraction(model.favorable, model.total)} = {decimal(model.probability * 100)}%.{' '}
           {definition.event === 'gain' &&
+            !premioPerguntado &&
             `Ganho médio teórico: ${money(model.probability * state.prizeCents - state.ticketCents)} por rodada.`}
         </Stat>
       )}

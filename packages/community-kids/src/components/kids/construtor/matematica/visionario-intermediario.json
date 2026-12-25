@@ -4261,5 +4261,124 @@
     "etapa": 2,
     "tipo": "justification",
     "transferencia": false
+  },
+  {
+    "id": "e8d83030-50aa-5892-890d-00c589cb7365",
+    "atividade": "Intermediário · Desafio 167",
+    "etapa": 0,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "9c85760e-5304-5d24-9bba-2242221c1a93",
+    "atividade": "Intermediário · Desafio 168",
+    "etapa": 0,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "8ac06a32-9fc6-5fb5-a964-bbeb5d5a05bf",
+    "atividade": "Intermediário · Desafio 169",
+    "etapa": 0,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "c6a67cdb-f882-5d04-8d67-fd19fddee140",
+    "atividade": "Intermediário · Desafio 170",
+    "etapa": 0,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "7eb1dc2b-ca68-5e4b-8c32-1e515e619807",
+    "atividade": "Intermediário · Desafio 171",
+    "etapa": 0,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "9eb7633a-4b30-5cf4-b725-b2673fa08d5e",
+    "atividade": "Intermediário · Desafio 172",
+    "etapa": 0,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "eb4f5ba0-a68a-50c3-b0c3-3512a4143dd6",
+    "atividade": "Intermediário · Desafio 173",
+    "etapa": 0,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "aa887bed-930f-50ee-8e8e-2b63ab03d7d1",
+    "atividade": "Intermediário · Desafio 174",
+    "etapa": 0,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "0651a38b-0bc6-5ee3-bcf4-38f76a8f785e",
+    "atividade": "Intermediário · Desafio 175",
+    "etapa": 0,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "1d76717c-15f3-510d-b3d0-5a3b69d0323f",
+    "atividade": "Intermediário · Desafio 176",
+    "etapa": 0,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "e1fab8b5-6e1e-50e5-a2ff-f790bcdb98e5",
+    "atividade": "Intermediário · Desafio 177",
+    "etapa": 0,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "f8e93e0f-cd5e-5875-8188-a632c382987f",
+    "atividade": "Intermediário · Desafio 178",
+    "etapa": 0,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "170683dc-e5ba-5fe2-bf53-2b983ca0ac6b",
+    "atividade": "Intermediário · Desafio 179",
+    "etapa": 0,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "e1a7a340-69ce-58aa-af72-81056bb94e6f",
+    "atividade": "Intermediário · Desafio 180",
+    "etapa": 0,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "1226d1b7-c19f-5052-88b6-3eafb4750818",
+    "atividade": "Intermediário · Desafio 181",
+    "etapa": 0,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "725fd8a0-3554-52d4-abcf-aebbc34636a6",
+    "atividade": "Intermediário · Desafio 182",
+    "etapa": 0,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "01dec6d5-093e-5d5e-93d3-ea3e48e497b0",
+    "atividade": "Intermediário · Desafio 183",
+    "etapa": 0,
+    "tipo": "numeric",
+    "transferencia": false
   }
 ]

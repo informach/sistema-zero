@@ -8404,5 +8404,380 @@ const quadros = {
       regua('u', 'x', x, 0, 9),
     )
   },
+  fluxoRepete: ([a]) => {
+    const v = [a]
+    while (v.at(-1) > 1) v.push(v.at(-1) % 2 ? 3 * v.at(-1) + 1 : v.at(-1) / 2)
+    const k = S.k ?? 0,
+      n = v[k]
+    return panel(
+      'Siga a cor, uma repetição por vez',
+      fluxoDe('n = ' + n, 'n é par?', 'n ÷ 2', '3 × n + 1', n === 1 ? null : n % 2) +
+        linhas(
+          ['Já passou por', v.slice(0, k + 1).join(', ')],
+          ['Repetições', k === v.length - 1 ? fecha(k) : k],
+        ),
+      row(
+        btn('← Voltar', 'edit({k:' + (k - 1) + '})', false, k ? '' : 'disabled'),
+        btn('Repetir', 'edit({k:' + (k + 1) + '})', false, k < v.length - 1 ? '' : 'disabled'),
+      ),
+    )
+  },
+  somaAlgarismos: ([a]) => {
+    const v = [a]
+    while (v.at(-1) > 9) v.push(sum([...String(v.at(-1))].map(Number)))
+    const fim = v.length - 1
+    return rodaPrograma(
+      'Uma volta de cada vez',
+      ['n = ' + milhar(a), 'enquanto n > 9', 'n = soma dos algarismos de n', 'mostre n'],
+      v.map((n, i) => [i ? (i === fim ? 3 : 2) : 0, ['n', i === fim ? fecha(n) : milhar(n)]]),
+    )
+  },
+  tartaruga: ([n]) =>
+    testar(
+      'Teste um giro',
+      'Giro',
+      60,
+      10,
+      90,
+      (g) => {
+        const P = [[0, 0]]
+        for (let i = 0; i < n; i++) {
+          const r = (g * i * Math.PI) / 180,
+            [x, y] = P.at(-1)
+          P.push([x + Math.cos(r), y - Math.sin(r)])
+        }
+        const xs = P.map((p) => p[0]),
+          ys = P.map((p) => p[1]),
+          u = Math.min(
+            340 / (Math.max(...xs) - Math.min(...xs) || 1),
+            160 / (Math.max(...ys) - Math.min(...ys) || 1),
+            60,
+          ),
+          X = (x) => 200 + (x - (Math.max(...xs) + Math.min(...xs)) / 2) * u,
+          Y = (y) => 95 + (y - (Math.max(...ys) + Math.min(...ys)) / 2) * u
+        return (
+          svg(
+            P.slice(1)
+              .map((p, i) => line(X(P[i][0]), Y(P[i][1]), X(p[0]), Y(p[1]), teal, 4))
+              .join('') +
+              point(X(P[0][0]), Y(P[0][1]), 6, blue) +
+              point(X(P.at(-1)[0]), Y(P.at(-1)[1]), 6, pink),
+          ) +
+          linhas(
+            ['Giros somados', milhar(n * g) + '° · volta inteira 360°'],
+            n * g === 360 ? 'O fim chegou no começo.' : 'O fim ainda não caiu no começo.',
+          )
+        )
+      },
+      10,
+    ),
+  estrelaGiro: ([n, , g]) =>
+    testar(
+      'Dê um passo de cada vez',
+      'Passos',
+      0,
+      0,
+      n,
+      (k) => {
+        const P = [[0, 0]]
+        for (let i = 0; i < k; i++) {
+          const r = (g * i * Math.PI) / 180,
+            [x, y] = P.at(-1)
+          P.push([x + 150 * Math.cos(r), y - 150 * Math.sin(r)])
+        }
+        return (
+          svg(
+            P.slice(1)
+              .map((p, i) => line(125 + P[i][0], 100 + P[i][1], 125 + p[0], 100 + p[1], teal, 4))
+              .join('') + point(125 + P.at(-1)[0], 100 + P.at(-1)[1], 6, pink),
+          ) + linhas(['Graus girados', milhar(k * g) + ' · cada volta tem 360'])
+        )
+      },
+      1,
+      false,
+    ),
+  bolasCaixa: ([, a, b, c]) =>
+    contaCasas(
+      'Quantas bolas cabem em cada direção?',
+      ['Em ' + a + ' cm', 'Em ' + b + ' cm', 'Em ' + c + ' cm'],
+      12,
+    ),
+  planilhaCaixa: ([l]) =>
+    testar(
+      'Mude a célula A2',
+      'A2',
+      1,
+      1,
+      l / 2 - 1,
+      (x) =>
+        tabelaDe(
+          ['', 'A', 'B', 'C'],
+          [
+            ['1', 'Corte', 'Fundo', 'Volume'],
+            ['2', x, l - 2 * x, milhar(x * (l - 2 * x) ** 2)],
+          ],
+        ) + linhas(['Fórmula em B2', '= ' + l + ' - 2 * A2'], ['Fórmula em C2', '= A2 * B2 * B2']),
+    ),
+  cantoCortado: () => {
+    const k = S.k ?? 0,
+      A = [120, 60],
+      f = ([x, y]) => x + ',' + y,
+      q = [A, [230, 60], [230, 170], [120, 170]],
+      t = [
+        [170, 20],
+        [280, 20],
+        [280, 130],
+      ],
+      viz = [q[0], t[1], q[2]]
+    return panel(
+      'O canto rosa e os três vizinhos dele',
+      svg(
+        '<polygon points="' +
+          q.map(f).join(' ') +
+          '" fill="#dbe8f7" stroke="' +
+          blue +
+          '" stroke-width="3"/>' +
+          '<polygon points="' +
+          [q[0], t[0], t[1], q[1]].map(f).join(' ') +
+          '" fill="#eaf2fb" stroke="' +
+          blue +
+          '" stroke-width="3"/>' +
+          '<polygon points="' +
+          [q[1], t[1], t[2], q[2]].map(f).join(' ') +
+          '" fill="#cfe0f3" stroke="' +
+          blue +
+          '" stroke-width="3"/>' +
+          (k === 2
+            ? '<polygon points="' +
+              viz.map(f).join(' ') +
+              '" fill="' +
+              gold +
+              '" fill-opacity=".75" stroke="' +
+              pink +
+              '" stroke-width="4"/>'
+            : '') +
+          (k ? viz.map((p) => point(p[0], p[1], 7, teal)).join('') : '') +
+          (k < 2 ? point(230, 60, 8, pink) : ''),
+      ),
+      toggleRow('k', ['Um canto', 'Os 3 vizinhos', 'O corte'], k),
+    )
+  },
+  cortePiramide: ([l, h, d]) =>
+    testar(
+      'Desça o corte',
+      'Distância da ponta',
+      9,
+      0,
+      h,
+      (x) => {
+        const y = 16 + (150 * x) / h,
+          w = (110 * x) / h
+        return (
+          svg(
+            '<polygon points="200,16 90,166 310,166" fill="' +
+              blue +
+              '" fill-opacity=".2" stroke="' +
+              blue +
+              '" stroke-width="3"/>' +
+              line(200 - w, y, 200 + w, y, pink, 5) +
+              txt(200, 184, l + ' cm'),
+          ) +
+          linhas(
+            ['Parte da altura', x + ' de ' + h],
+            [
+              'Lado do corte',
+              x === d ? fecha(milhar((l * x) / h)) : milhar(Number(((l * x) / h).toFixed(2))),
+            ],
+          )
+        )
+      },
+      1,
+      false,
+    ),
+  cruzCubos: () =>
+    testar(
+      'Cole um cubo de cada vez no do meio',
+      'Cubos',
+      1,
+      1,
+      5,
+      (k) =>
+        blocks(3, 3, 1, [
+          0,
+          k > 3 ? 4 : 0,
+          0,
+          k > 1 ? 2 : 0,
+          1,
+          k > 2 ? 3 : 0,
+          0,
+          k > 4 ? 2 : 0,
+          0,
+        ]) + linhas(['Faces coladas', 2 * (k - 1)]),
+      1,
+      false,
+    ),
+  blocoTinta: ([a, b, c]) =>
+    testar(
+      'Cada quadradinho é um cubinho da camada',
+      'Camada',
+      1,
+      1,
+      a,
+      (z) =>
+        matrix(
+          c,
+          b * c,
+          (k) => {
+            const x = k % c,
+              y = Math.floor(k / c),
+              f =
+                (x === 0 ? 1 : 0) +
+                (x === c - 1 ? 1 : 0) +
+                (y === 0 ? 1 : 0) +
+                (y === b - 1 ? 1 : 0) +
+                (z === 1 ? 1 : 0) +
+                (z === a ? 1 : 0)
+            return '<b>' + f + '</b>'
+          },
+          34,
+        ) +
+        linhas(
+          'O número diz quantas faces dele têm tinta.',
+          z === 1
+            ? 'Esta é a camada de cima.'
+            : z === a
+              ? 'Esta é a camada de baixo.'
+              : 'Esta é uma camada do meio.',
+        ),
+      1,
+      false,
+    ),
+  pecasVistas: () => {
+    const k = S.k ?? 0,
+      quad = (x, c) => box(x - 45, 45, 90, 90, c),
+      bola = (x, c) => circle(x, 90, 45, c),
+      tri = (x, c) =>
+        '<polygon points="' + [x, 45, x - 48, 135, x + 48, 135].join(' ') + '" fill="' + c + '"/>',
+      [f, l, c] = [
+        [quad, quad, quad],
+        [bola, bola, bola],
+        [quad, quad, bola],
+        [tri, tri, bola],
+      ][k]
+    return panel(
+      'Veja a peça de três lados',
+      svg(
+        f(75, teal) +
+          l(200, blue) +
+          c(325, gold) +
+          txt(75, 170, 'De frente') +
+          txt(200, 170, 'De lado') +
+          txt(325, 170, 'De cima'),
+      ),
+      toggleRow('k', ['Cubo', 'Esfera', 'Cilindro', 'Cone'], k),
+    )
+  },
+  duasVistas: () => {
+    const k = S.k ?? 0,
+      v = range(4).map((i) => S['c' + i] ?? 1),
+      F = [Math.max(v[0], v[2]), Math.max(v[1], v[3])],
+      L = [Math.max(v[0], v[1]), Math.max(v[2], v[3])]
+    return panel(
+      'Monte a pilha e confira as vistas',
+      blocks(
+        2,
+        2,
+        3,
+        range(12).map((i) => (v[i % 4] > Math.floor(i / 4) ? (i % 4) + 1 : 0)),
+      ) +
+        linhas(
+          ['De frente', F.join(' e ') + ' · meta 2 e 3'],
+          ['De lado', L.join(' e ') + ' · meta 3 e 1'],
+        ),
+      toggleRow(
+        'k',
+        ['Fundo, esquerda', 'Fundo, direita', 'Frente, esquerda', 'Frente, direita'],
+        k,
+      ) + regua('c' + k, 'Cubos nesta torre', v[k], 0, 3),
+    )
+  },
+  mercator: () =>
+    testar(
+      'Suba do Equador para o polo',
+      'Latitude',
+      0,
+      0,
+      75,
+      (g) => {
+        const e = 1 / Math.cos((g * Math.PI) / 180)
+        return (
+          svg(
+            box(66, 72, 36, 36, blue) +
+              txt(84, 180, 'No globo') +
+              box(270 - 18 * e, 90 - 18 * e, 36 * e, 36 * e, pink) +
+              txt(270, 180, 'No mapa'),
+          ) +
+          linhas(
+            ['Estica a largura', milhar(Number(e.toFixed(2))) + (g ? ' vezes' : ' vez')],
+            ['Estica a altura', milhar(Number(e.toFixed(2))) + (g ? ' vezes' : ' vez')],
+          )
+        )
+      },
+      15,
+      false,
+    ),
+  coneGlobo: ([lat]) =>
+    testar(
+      'Suba do Equador para o polo',
+      'Latitude',
+      10,
+      10,
+      80,
+      (g) => {
+        const r = (g * Math.PI) / 180,
+          a = (lat * Math.PI) / 180,
+          R = 60,
+          cx = 120,
+          cy = 112,
+          ponta = cy - R / Math.sin(a),
+          y = cy - R * Math.sin(r),
+          base = cy + 8,
+          W = (base - ponta) * Math.tan(a)
+        return (
+          svg(
+            circle(cx, cy, R, blue) +
+              line(cx, ponta, cx - W, base, gold, 4) +
+              line(cx, ponta, cx + W, base, gold, 4) +
+              line(cx - R * Math.cos(r), y, cx + R * Math.cos(r), y, pink, 4) +
+              txt(cx, 186, 'Cone em volta do globo'),
+          ) +
+          linhas(
+            ['Volta no globo', milhar(Number(Math.cos(r).toFixed(2)))],
+            ['Volta no cone', milhar(Number((((y - ponta) * Math.tan(a)) / R).toFixed(2)))],
+          )
+        )
+      },
+      10,
+      false,
+    ),
+  regraNavio: ([lat, , cm, km]) => {
+    const k = S.k ?? 0
+    return panel(
+      'O mesmo trecho em duas latitudes',
+      tabelaDe(
+        ['', 'No mapa', 'De verdade'],
+        [
+          ['No Equador', cm + ' cm', milhar(cm * km) + ' km'],
+          ['Na latitude ' + lat + '°', cm + ' cm', k ? 'a metade' : '·'],
+        ],
+      ) +
+        linhas(
+          k
+            ? 'O mapa esticou 2 vezes. De verdade, é menos.'
+            : 'O mapa mostra os dois do mesmo tamanho.',
+        ),
+      toggleRow('k', ['O que o mapa mostra', 'O que ele esticou'], k),
+    )
+  },
 }
 // —— Fim dos quadros das rodadas novas ——

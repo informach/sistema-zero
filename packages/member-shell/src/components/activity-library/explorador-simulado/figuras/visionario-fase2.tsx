@@ -76,7 +76,7 @@ function CartaoDoMes({
         strokeWidth={3}
       />
       <Txt x={x + 46} y={y + 35} size={26}>
-        {String(Math.round(valor * 100) / 100).replace('.', ',')}
+        {valor.toLocaleString('pt-BR', { maximumFractionDigits: 2 })}
       </Txt>
       <Txt x={x + 46} y={y + 55} size={14} fill={CINZA} weight={700}>
         {moeda}
@@ -421,7 +421,7 @@ function Video({ v }: Readonly<{ v: Valores }>) {
               strokeWidth={3}
             />
             <Txt x={x + 32} y={base - h - 10} size={20}>
-              {String(inicio * 2 ** d)}
+              {(inicio * 2 ** d).toLocaleString('pt-BR')}
             </Txt>
             <Txt x={x + 32} y={base + 26} size={18} fill={CINZA} weight={700}>
               {`dia ${d}`}

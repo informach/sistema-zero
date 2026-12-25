@@ -170,8 +170,8 @@
         {
           "item": "c",
           "pontos": 10,
-          "pergunta": "Em que dia o modelo passa de 200 milhões? Faz sentido? No dia 12, previa 409 600, e o vídeo teve 220.700. Onde ele falha?",
-          "sampleResponse": "O que o modelo prevê: Pelo modelo, o vídeo passa de 200 milhões no dia 21: 100 × 2²¹ = 209.715 200, cerca de 210 milhões. No dia 20 seriam 104.857.600.\nPor que deixa de valer: Não faz sentido. O vídeo não tem como ser visto mais vezes do que há pessoas para ver, e quem já viu deixa de trazer gente nova: o crescimento desacelera. No dia 12, o vídeo teve 220 700, pouco mais da metade dos 409.600 do modelo.\nO que eu mudaria: Eu poria um teto: um modelo que começa dobrando e fica cada vez mais lento perto de um limite, como 500 mil. E conferiria a previsão com os dados do vídeo, dia a dia, ajustando o teto."
+          "pergunta": "Em que dia o modelo passa de 200 milhões? Faz sentido? No dia 12, previa 409.600, e o vídeo teve 220.700. Onde ele falha?",
+          "sampleResponse": "O que o modelo prevê: Pelo modelo, o vídeo passa de 200 milhões no dia 21: 100 × 2²¹ = 209.715.200, cerca de 210 milhões. No dia 20 seriam 104.857.600.\nPor que deixa de valer: Não faz sentido. O vídeo não tem como ser visto mais vezes do que há pessoas para ver, e quem já viu deixa de trazer gente nova: o crescimento desacelera. No dia 12, o vídeo teve 220.700, pouco mais da metade dos 409.600 do modelo.\nO que eu mudaria: Eu poria um teto: um modelo que começa dobrando e fica cada vez mais lento perto de um limite, como 500 mil. E conferiria a previsão com os dados do vídeo, dia a dia, ajustando o teto."
         }
       ]
     },

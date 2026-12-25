@@ -1,6 +1,4 @@
 function initialBoard() {
-  // 22.1 abre fora da linha que derruba a frase: achar essa linha é a tarefa.
-  if (D.i === 53) return { ...D.lab, p: true, q: !!D.transfer }
   // O visor do 3.2 começa em outros números: a conta não é a do robô do 3.1.
   if (D.i === 32)
     return {
@@ -804,14 +802,37 @@ const reais = (c) => 'R$ ' + (c % 100 ? (c / 100).toFixed(2).replace('.', ',') :
 /** As duas falas de 22.2 na linha marcada: o que a linha diz e o que a fala dá. */
 const falas = ({ p, q }) =>
   D.i === 42
-    ? [
-        ['Helena', p, 'eu sempre minto', !p],
-        ['Júlio', q, 'Helena fala a verdade', p],
-      ]
-    : [
-        ['Helena', p, 'Júlio mente', !q],
-        ['Júlio', q, 'nós dois mentimos', !p && !q],
-      ]
+    ? D.transfer
+      ? [
+          ['Helena', p, 'eu sempre falo a verdade', p],
+          ['Júlio', q, 'Helena mente', !p],
+        ]
+      : [
+          ['Helena', p, 'eu sempre minto', !p],
+          ['Júlio', q, 'Helena fala a verdade', p],
+        ]
+    : D.transfer
+      ? [
+          ['Helena', p, 'Júlio fala a verdade', q],
+          ['Júlio', q, 'só um de nós mente', p !== q],
+        ]
+      : [
+          ['Helena', p, 'Júlio mente', !q],
+          ['Júlio', q, 'nós dois mentimos', !p && !q],
+        ]
+const combina = (s) => falas(s).every(([, dito, , fala]) => dito === fala)
+const linhasVF = () => [true, false].flatMap((p) => [true, false].map((q) => ({ p, q })))
+/** As contas da frase de 22.1 na linha marcada, até o começo e o fim do último “se, então”. */
+const fraseVF = ({ p, q }) =>
+  D.transfer
+    ? {
+        nome: '((P ou Q) e P) → não Q',
+        um: ['P ou Q', p || q],
+        dois: ['(P ou Q) e P', p],
+        fim: ['não Q', !q],
+      }
+    : { nome: '((P → Q) e Q) → P', um: ['P → Q', !p || q], dois: ['(P → Q) e Q', q], fim: ['P', p] }
+const fraseVale = (s) => !fraseVF(s).dois[1] || fraseVF(s).fim[1]
 /** O valor que o servidor espera. Número, lista de números, pares ou texto. */
 function labValue(s) {
   const { a, b, c } = s
@@ -873,7 +894,7 @@ function labValue(s) {
     case 29:
       return sum(range(s.count).map((k) => sumTerm(s, k + 1)))
     case 30:
-      return 2 ** s.disks - 1
+      return D.transfer ? 3 ** s.disks - 1 : 2 ** s.disks - 1
     case 31:
     case 32:
       return mod(s.n - s.other, s.step) ? 'não' : 'sim'
@@ -893,14 +914,19 @@ function labValue(s) {
     case 38:
       return countCases(s).length
     case 39:
-      return 1 - urna(s).nenhuma
+      return D.transfer ? urna(s).duas + urna(s).nenhuma : 1 - urna(s).nenhuma
     case 40:
-      return (urna(s).duas * s.prizeCents - s.ticketCents) / 100
+      return D.transfer
+        ? s.ticketCents / urna(s).duas / 100
+        : (urna(s).duas * s.prizeCents - s.ticketCents) / 100
     case 42:
+      if (D.transfer) return linhasVF().filter(combina).length
+      return combina(s) ? 'Verdadeiro' : 'Falso'
     case 54:
-      return falas(s).every(([, dito, , fala]) => dito === fala) ? 'Verdadeiro' : 'Falso'
+      if (D.transfer) return ['Os dois', 'Só Helena', 'Só Júlio', 'Ninguém'][+s.q + 2 * s.p]
+      return combina(s) ? 'Verdadeiro' : 'Falso'
     case 53:
-      return !((!s.p || s.q) && s.q) || s.p ? 'Verdadeiro' : 'Falso'
+      return fraseVale(s) ? 'Verdadeiro' : 'Falso'
   }
   return null
 }
@@ -1050,12 +1076,14 @@ function labQuestion(s) {
               : t(1) + ' + ' + t(2) + ' + … + ' + t(n)) +
             '?'
     }
-    case 30:
-      return s.disks === 1
-        ? 'Leve o disco para a haste 3. Qual é o menor número de movimentos?'
-        : 'Leve a torre de ' +
-            s.disks +
-            ' discos para a haste 3. Qual é o menor número de movimentos?'
+    case 30: {
+      const leve = s.disks === 1 ? 'Leve o disco' : 'Leve a torre de ' + s.disks + ' discos'
+      return (
+        (D.transfer ? 'Agora cada disco só pode ir para a haste do lado. ' : '') +
+        leve +
+        ' para a haste 3. Qual é o menor número de movimentos?'
+      )
+    }
     case 33:
       return 'Qual é o resto de ' + s.n + alto(s.exponent) + ' na divisão por ' + s.modulus + '?'
     case 34:
@@ -1093,15 +1121,23 @@ function labQuestion(s) {
         s.balls +
         ' fichas iguais em ' +
         s.boxes +
-        ' caixas. Quantas divisões diferentes há? Uma caixa pode ficar vazia.'
+        ' caixas. Quantas divisões diferentes há? ' +
+        (s.minimum ? 'Nenhuma caixa pode ficar vazia.' : 'Uma caixa pode ficar vazia.')
       )
     case 39:
       return (
         'Saem duas fichas, e a primeira ' +
         (s.replacement ? 'volta' : 'não volta') +
-        ' para a urna. Qual é a chance de sair pelo menos uma vermelha?'
+        ' para a urna. Qual é a chance de ' +
+        (D.transfer ? 'as duas terem a mesma cor?' : 'sair pelo menos uma vermelha?')
       )
     case 40:
+      if (D.transfer)
+        return (
+          'A rodada custa ' +
+          reais(s.ticketCents) +
+          '. O prêmio só sai com duas vermelhas. Que prêmio, em reais, deixa o ganho médio em zero?'
+        )
       return (
         'A rodada custa ' +
         reais(s.ticketCents) +
@@ -1334,6 +1370,20 @@ function labHints(s) {
     }
     case 30: {
       const d = s.disks
+      if (D.transfer)
+        return d === 1
+          ? [
+              'O disco não pode pular a haste do meio.',
+              'Leve o disco para a haste 2 e depois para a haste 3.',
+            ]
+          : [
+              'O disco ' + d + ' precisa passar pela haste 2. Onde ficam os menores enquanto isso?',
+              'Os menores atravessam a torre 3 vezes, com ' +
+                (3 ** (d - 1) - 1) +
+                ' movimentos em cada uma. O disco ' +
+                d +
+                ' anda duas vezes.',
+            ]
       return d === 1
         ? ['Há um disco só, e nada em cima dele.', 'Leve o disco direto para a haste 3.']
         : [
@@ -1444,6 +1494,15 @@ function labHints(s) {
       ]
     }
     case 38:
+      if (s.minimum)
+        return [
+          'Ponha 1 ficha em cada caixa. Quantas sobram para dividir?',
+          'Sobram ' +
+            (s.balls - s.boxes) +
+            ' fichas. De quantos jeitos elas entram nas ' +
+            s.boxes +
+            ' caixas?',
+        ]
       return [
         'Ponha as ' +
           s.balls +
@@ -1458,25 +1517,44 @@ function labHints(s) {
       ]
     case 39: {
       const u = urna(s)
+      if (D.transfer)
+        return [
+          'A mesma cor pode ser duas vermelhas ou duas azuis. Qual é a chance de cada uma?',
+          'Duas vermelhas: ' + u.vermelhas + '. Duas azuis: ' + u.azuis + '. Some as duas chances.',
+        ]
       return [
         'O contrário é não sair nenhuma vermelha. Qual é a chance de a primeira ser azul?',
         'Duas azuis: ' + u.azuis + '. Tire esse valor de 1.',
       ]
     }
     case 40: {
-      const u = urna(s)
+      const u = urna(s),
+        preco = dec(s.ticketCents / 100)
       return [
         'Qual é a chance de saírem duas vermelhas? Faça ' + u.vermelhas + '.',
-        'A chance é ' +
-          u.chance +
-          '. Multiplique por ' +
-          dec(s.prizeCents / 100) +
-          ' e tire ' +
-          dec(s.ticketCents / 100) +
-          '.',
+        D.transfer
+          ? 'A chance é ' +
+            u.chance +
+            '. O prêmio vezes ' +
+            u.chance +
+            ' precisa dar ' +
+            preco +
+            '. Que prêmio é esse?'
+          : 'A chance é ' +
+            u.chance +
+            '. Multiplique por ' +
+            dec(s.prizeCents / 100) +
+            ' e tire ' +
+            preco +
+            '.',
       ]
     }
     case 42:
+      if (D.transfer)
+        return [
+          'Quem mente também diria “eu sempre falo a verdade”?',
+          'A fala de Helena combina em todas as linhas. Em quais a de Júlio combina?',
+        ]
       return [
         'Na linha marcada, Helena ' +
           (s.p ? 'fala a verdade' : 'mente') +
@@ -1487,11 +1565,21 @@ function labHints(s) {
           : 'Se ela mente sempre, “eu sempre minto” é verdade. Quem mente diria uma verdade?',
       ]
     case 53:
+      if (D.transfer)
+        return [
+          'A frase toda só é falsa quando o começo é verdadeiro e o “não Q” do fim é falso.',
+          '“Não Q” é falso quando Q é verdadeiro. Que valor de P deixa o começo verdadeiro?',
+        ]
       return [
         'P → Q só é falsa quando P é verdadeiro e Q é falso.',
         'A frase toda só é falsa quando o começo é verdadeiro e o P do fim é falso.',
       ]
     case 54:
+      if (D.transfer)
+        return [
+          'Se Helena fala a verdade, Júlio também fala. Nessa linha, “só um de nós mente” é verdade?',
+          'Então Helena mente, e a fala dela é falsa. O que isso diz de Júlio?',
+        ]
       return [
         'Na linha marcada, Júlio ' +
           (s.q ? 'fala a verdade' : 'mente') +
@@ -1915,7 +2003,11 @@ function labMiss(s) {
     case 30: {
       const d = s.disks
       return diga(
-        [x === v + 1, 'Falta tirar 1: são ' + 2 ** d + ' menos 1.'],
+        [
+          D.transfer && x === 2 ** d - 1,
+          'Essa é a conta da regra antiga. Aqui o disco não pula a haste do meio.',
+        ],
+        [x === v + 1, 'Falta tirar 1: são ' + (v + 1) + ' menos 1.'],
         [
           x > v,
           x === s.moves.length
@@ -1926,9 +2018,9 @@ function labMiss(s) {
           x > 0 && x < v,
           'Com ' +
             x +
-            ' não dá. Conte os movimentos dos menores antes e depois do disco ' +
-            d +
-            '.',
+            (D.transfer
+              ? ' não dá. O disco ' + d + ' anda duas vezes. E os menores?'
+              : ' não dá. Conte os movimentos dos menores antes e depois do disco ' + d + '.'),
         ],
       )
     }
@@ -2025,10 +2117,15 @@ function labMiss(s) {
             ' divisões. Marque todas ou limpe as marcas.',
         ],
         [x === k ** n, 'Assim cada ficha seria diferente das outras. Elas são iguais.'],
-        [
-          x === ((n - 1) * (n - 2)) / 2,
-          'Você deixou de fora as divisões com caixa vazia. Elas contam.',
-        ],
+        s.minimum
+          ? [
+              x === countCases({ balls: n, boxes: k, minimum: 0 }).length,
+              'Você contou também as divisões com caixa vazia. Aqui nenhuma pode ficar vazia.',
+            ]
+          : [
+              x === ((n - 1) * (n - 2)) / 2,
+              'Você deixou de fora as divisões com caixa vazia. Elas contam.',
+            ],
         [x === n * k, 'Multiplicar não conta as divisões. Fixe a caixa A e veja o que sobra.'],
         [
           x === s.selected.length && x > 0 && x < v,
@@ -2042,6 +2139,26 @@ function labMiss(s) {
         igual = (y) => Math.abs(x - y) < 0.005
       if (texto.includes('%') || Math.abs(x - 100 * v) < 0.6)
         return 'Esse valor está em porcentagem. Escreva de 0 a 1, ou em fração.'
+      const volta = s.replacement
+        ? 'A primeira ficha volta. Na segunda vez há ' + u.n + ' fichas de novo.'
+        : 'A primeira ficha não volta. Na segunda vez há ' + u.m + ' fichas.'
+      if (D.transfer)
+        return diga(
+          [x > 1, 'Uma chance nunca passa de 1.'],
+          [igual(v), ''],
+          [igual(u.duas), 'Essa é a chance de duas vermelhas. Falta somar a de duas azuis.'],
+          [igual(u.nenhuma), 'Essa é a chance de duas azuis. Falta somar a de duas vermelhas.'],
+          [igual(1 - v), 'Essa é a chance de saírem duas cores diferentes.'],
+          [
+            igual(1 - u.nenhuma),
+            'Essa é a chance de pelo menos uma vermelha. Aqui as duas têm a mesma cor.',
+          ],
+          [
+            igual(u.duas * u.nenhuma),
+            'Os dois casos não acontecem juntos. Some as chances em vez de multiplicar.',
+          ],
+          [igual(o.duas + o.nenhuma), volta],
+        )
       return diga(
         [x > 1, 'Uma chance nunca passa de 1.'],
         [igual(v), ''],
@@ -2050,12 +2167,7 @@ function labMiss(s) {
         [igual(u.um), 'Essa é a chance em uma retirada. São duas.'],
         [igual(v - u.duas), 'Falta o caso em que as duas são vermelhas.'],
         [igual(2 * u.um), 'Somar conta duas vezes o caso em que as duas são vermelhas.'],
-        [
-          igual(1 - o.nenhuma),
-          s.replacement
-            ? 'A primeira ficha volta. Na segunda vez há ' + u.n + ' fichas de novo.'
-            : 'A primeira ficha não volta. Na segunda vez há ' + u.m + ' fichas.',
-        ],
+        [igual(1 - o.nenhuma), volta],
       )
     }
     case 40: {
@@ -2064,6 +2176,28 @@ function labMiss(s) {
         premio = s.prizeCents / 100,
         preco = s.ticketCents / 100,
         igual = (y) => Math.abs(x - y) < 0.005
+      if (D.transfer)
+        return diga(
+          [igual(v), ''],
+          [
+            igual(preco),
+            'Com esse prêmio, quem ganha só recebe o preço de volta. E as rodadas em que se perde?',
+          ],
+          [igual(preco / u.um), 'Você usou a chance de uma vermelha. São precisas duas.'],
+          [igual(v - preco), 'Falta contar o preço da rodada premiada, que também foi pago.'],
+          [
+            igual(preco * u.duas),
+            'O prêmio vezes a chance precisa dar o preço. Você multiplicou o preço.',
+          ],
+          [
+            igual(preco / o.duas),
+            s.replacement
+              ? 'A primeira ficha volta. Na segunda vez há ' + u.n + ' fichas de novo.'
+              : 'A primeira ficha não volta. Na segunda vez há ' + u.m + ' fichas.',
+          ],
+          [x < v, 'Com esse prêmio, a média fica abaixo de zero: quem joga perde.'],
+          [x > v, 'Com esse prêmio, a média fica acima de zero: quem joga ganha.'],
+        )
       return diga(
         [igual(v), ''],
         [igual(u.duas * premio), 'Falta tirar o preço da rodada, que é pago sempre.'],
@@ -2088,6 +2222,21 @@ function labMiss(s) {
     }
     case 42:
     case 54: {
+      if (D.transfer && D.i === 42)
+        return diga(
+          [
+            x === 0,
+            'Quem fala a verdade pode dizer “eu sempre falo a verdade”. Procure uma linha que combina.',
+          ],
+          [x === 1, 'Há mais de uma linha que combina. Confira as outras.'],
+          [x === 3, 'Uma dessas linhas não serve. Confira a fala de Júlio em cada uma.'],
+          [x === 4, 'A fala de Júlio não combina em todas as linhas. Confira uma por uma.'],
+          [x > 4, 'São só 4 linhas no quadro.'],
+        )
+      if (D.transfer)
+        return texto === 'ninguém'
+          ? 'Na linha marcada há F, e F quer dizer que a pessoa mente.'
+          : 'A linha marcada tem F para Helena e F para Júlio.'
       if (texto === 'falso')
         return 'Confira as duas falas: cada uma dá o que a linha diz de quem falou.'
       const [quem, dito, fala, da] = falas(s).find(([, q, , r]) => q !== r) || falas(s)[0]
@@ -2103,7 +2252,9 @@ function labMiss(s) {
     }
     case 53:
       return texto === 'verdadeiro'
-        ? 'Nesta linha, (P → Q) e Q é verdadeiro, e o P do fim é falso. Verdadeiro → falso dá o quê?'
+        ? D.transfer
+          ? 'Nesta linha, (P ou Q) e P é verdadeiro, e o “não Q” do fim é falso. Verdadeiro → falso dá o quê?'
+          : 'Nesta linha, (P → Q) e Q é verdadeiro, e o P do fim é falso. Verdadeiro → falso dá o quê?'
         : ''
   }
   return ''
@@ -2303,7 +2454,7 @@ function labForm(s) {
       34: intervalo,
       35: 'Número, sem inversa ou fora do domínio.',
       39: 'Fração ou decimal de 0 a 1',
-      40: 'Em reais. Perda leva o sinal −',
+      40: D.transfer ? 'Em reais' : 'Em reais. Perda leva o sinal −',
     }[D.i] ?? (options.length ? 'Escolha sua resposta.' : 'Sua resposta')
   )
 }
@@ -2421,6 +2572,8 @@ function tileBoard() {
 }
 function moveH(j) {
   if (S.from == null || S.from === j) return edit({ from: S.from === j ? null : j })
+  if (D.transfer && Math.abs(j - S.from) > 1)
+    return msg('Agora o disco só pode ir para a haste do lado.')
   const moves = [...S.moves, { from: S.from, to: j }]
   try {
     hanoiTowers({ ...S, moves })
@@ -2475,7 +2628,7 @@ function tower() {
       '+ Disco',
       'edit({disks:S.disks+1,moves:[],from:null})',
       false,
-      S.disks >= 6 ? 'disabled' : '',
+      S.disks >= (D.transfer ? 4 : 6) ? 'disabled' : '',
     ),
     btn(
       'Desfazer',
@@ -2586,7 +2739,7 @@ function sampleBag() {
   for (let t = 0; t < 50; t++) {
     const first = Math.random() * n < r,
       second = Math.random() * (rep ? n : n - 1) < r - (!rep && first ? 1 : 0)
-    if (D.i === 39 ? first || second : first && second) hit++
+    if (D.i === 40 ? first && second : D.transfer ? first === second : first || second) hit++
   }
   edit({ sample: { total: total + 50, hit } })
 }
@@ -2999,6 +3152,8 @@ function laboratory(i) {
     )
   if (i === 39 || i === 40) {
     const k = s.sample
+    if (i === 40 && D.transfer && !urna(s).duas)
+      ready = 'Nesta urna nunca saem duas vermelhas. Ponha mais uma ficha vermelha.'
     return tool(
       'Saem duas · a primeira ' + (s.replacement ? 'volta' : 'não volta'),
       row(
@@ -3012,11 +3167,20 @@ function laboratory(i) {
         ),
       ) +
         (i === 40
-          ? noteV('Prêmio ' + reais(s.prizeCents) + '　Preço da rodada ' + reais(s.ticketCents))
+          ? noteV(
+              'Prêmio ' +
+                (D.transfer ? '?' : reais(s.prizeCents)) +
+                '　Preço da rodada ' +
+                reais(s.ticketCents),
+            )
           : '') +
         noteV(
           k
-            ? (i === 40 ? 'Duas vermelhas' : 'Pelo menos uma vermelha') +
+            ? (i === 40
+                ? 'Duas vermelhas'
+                : D.transfer
+                  ? 'Duas da mesma cor'
+                  : 'Pelo menos uma vermelha') +
                 ' em ' +
                 k.hit +
                 ' de ' +
@@ -5069,10 +5233,12 @@ function truthModel(i) {
     v = (b) => (b ? 'V' : 'F'),
     frase = i === 53,
     [a, b] = frase ? ['P', 'Q'] : ['Helena', 'Júlio']
-  if (frase && !(q && !p))
+  if (frase && fraseVale(S))
     ready = 'Nesta linha a frase dá verdadeiro. Procure uma linha em que ela dá falso.'
+  if (i === 54 && D.transfer && !combina(S))
+    ready = 'Nesta linha uma das falas não combina com quem falou. Procure outra linha.'
   return tool(
-    frase ? '((P → Q) e Q) → P' : 'Quem fala a verdade e quem mente?',
+    frase ? fraseVF(S).nome : 'Quem fala a verdade e quem mente?',
     vmGrid(
       2,
       [true, false].flatMap((x) =>
@@ -5086,7 +5252,7 @@ function truthModel(i) {
       ),
     ) +
       (frase
-        ? calc(['P → Q', v(!p || q)], ['(P → Q) e Q', v((!p || q) && q)], ['P', v(p)])
+        ? calc(...[fraseVF(S).um, fraseVF(S).dois, fraseVF(S).fim].map(([a, b]) => [a, v(b)]))
         : calc(
             ...falas(S).map(([quem, , fala, da]) => [
               (quem === 'Helena' ? 'Helena' : 'Júlio') + ' · “' + fala + '”',
@@ -5095,7 +5261,9 @@ function truthModel(i) {
           )) +
       noteV(
         frase
-          ? 'Compare (P → Q) e Q com o P do fim.'
+          ? D.transfer
+            ? 'Compare (P ou Q) e P com o “não Q” do fim.'
+            : 'Compare (P → Q) e Q com o P do fim.'
           : 'Cada fala precisa dar o mesmo V ou F de quem falou.',
       ) +
       noteV(
@@ -5776,5 +5944,236 @@ const quadros = {
       1,
       false,
     ),
+  maiorDado: ([alvo]) =>
+    testar(
+      'Cada casa é um par dos dois dados',
+      'Maior número',
+      1,
+      1,
+      6,
+      (x) =>
+        matrix(
+          6,
+          36,
+          (h) => {
+            const a = (h % 6) + 1,
+              b = Math.floor(h / 6) + 1
+            return Math.max(a, b) === x ? '<b>' + a + '·' + b + '</b>' : '<span>·</span>'
+          },
+          34,
+        ) +
+        linhas(
+          ['Pares em que o maior é ' + x, x === alvo ? fecha(2 * x - 1) : 2 * x - 1],
+          ['Pares ao todo', 36],
+        ),
+      1,
+      false,
+    ),
+  moedaDado: () => {
+    const k = S.k ?? 0
+    return panel(
+      'Primeiro a moeda, depois o resto',
+      tabelaDe(
+        ['Moeda', 'Depois', 'Resultados'],
+        [
+          ['Cara · 1/2', 'dado', k ? '1, 2, 3, 4, 5, 6' : '·'],
+          ['Coroa · 1/2', 'outra moeda', k ? 'cara, coroa' : '·'],
+        ],
+      ) +
+        linhas(
+          k
+            ? 'A metade de cada linha se divide por igual entre os resultados dela.'
+            : 'Cada linha acontece na metade das vezes.',
+        ),
+      toggleRow('k', ['Só a moeda', 'Os dois passos'], k),
+    )
+  },
+  duasMaquinas: () => {
+    const k = S.k ?? 0
+    return panel(
+      'Pense em 1.000 peças',
+      tabelaDe(
+        ['', 'Peças', 'Com defeito'],
+        [
+          ['1ª máquina', 600, k ? '2% de 600' : '·'],
+          ['2ª máquina', 400, k ? '5% de 400' : '·'],
+        ],
+      ) + linhas(['Peças com defeito', fecha('32 em 1.000')]),
+      toggleRow('k', ['Só as peças', 'As com defeito'], k),
+    )
+  },
+  tresPortas: () => {
+    const k = S.k ?? 0,
+      abre = k === 1 ? 2 : 1
+    return panel(
+      'Você escolheu a porta 1. Onde está o prêmio?',
+      svg(
+        range(3)
+          .map(
+            (i) =>
+              box(50 + i * 110, 24, 80, 120, S.w && i === abre ? '#e3e8f2' : i ? blue : pink) +
+              txt(90 + i * 110, 166, 'Porta ' + (i + 1)) +
+              (i === k ? circle(90 + i * 110, 84, 20, gold) : '') +
+              (S.w && i === abre ? txt(90 + i * 110, 88, 'vazia') : ''),
+          )
+          .join(''),
+      ) +
+        linhas(
+          S.w
+            ? k
+              ? 'Trocando, você ganha.'
+              : 'Trocando, você perde.'
+            : 'Abra uma porta vazia para ver a troca.',
+        ),
+      toggleRow('k', ['Prêmio na 1', 'Prêmio na 2', 'Prêmio na 3'], k) +
+        row(
+          btn(S.w ? 'Fechar a porta' : 'Abrir uma porta vazia', 'edit({w:' + (S.w ? 0 : 1) + '})'),
+        ),
+    )
+  },
+  planilhaMedia: () => {
+    const k = S.k ?? 0,
+      L = [
+        [100, 0.2],
+        [50, 0.3],
+        [0, 0.5],
+      ]
+    return panel(
+      'Uma linha da planilha por vez',
+      tabelaDe(
+        ['', 'A · ganho', 'B · chance', 'A * B'],
+        L.map(([g, p], i) => [i + 1, g, milhar(p), i < k ? milhar(g * p) : '·']),
+      ) + linhas(['C1 soma a última coluna', fecha(35)]),
+      row(
+        btn('← Voltar', 'edit({k:' + (k - 1) + '})', false, k ? '' : 'disabled'),
+        btn('Próxima linha', 'edit({k:' + (k + 1) + '})', false, k < 3 ? '' : 'disabled'),
+      ),
+    )
+  },
+  cemClientes: () => {
+    const k = S.k ?? 0
+    return panel(
+      'Pense em 100 clientes',
+      matrix(20, 100, (h) => (k && h < 5 ? '<b>●</b>' : '<span>●</span>'), 17) +
+        linhas(k ? ['A empresa paga', '5 × R$ 2.000'] : ['A empresa recebe', '100 × R$ 160']),
+      toggleRow('k', ['O que ela recebe', 'O que ela paga'], k),
+    )
+  },
+  cascaCubo: ([n]) => {
+    const k = S.k ?? 0,
+      u = 160 / n
+    return panel(
+      'Uma camada do meio, vista de cima',
+      svg(
+        range(n)
+          .map((y) =>
+            range(n)
+              .map((x) =>
+                box(
+                  120 + x * u,
+                  14 + y * u,
+                  u - 1.5,
+                  u - 1.5,
+                  k && x > 0 && y > 0 && x < n - 1 && y < n - 1 ? '#dfe7f5' : pink,
+                ),
+              )
+              .join(''),
+          )
+          .join(''),
+      ) +
+        linhas(
+          k
+            ? 'Os claros não têm tinta. Nas camadas de cima e de baixo, todos têm.'
+            : ['Cada camada', n + ' × ' + n + ' cubinhos'],
+        ),
+      toggleRow('k', ['A camada', 'Quem tem tinta'], k),
+    )
+  },
+  umaFace: ([alvo]) =>
+    testar(
+      'Teste o tamanho do cubo',
+      'Cubinhos na aresta',
+      3,
+      2,
+      10,
+      (n) => {
+        const u = 150 / n
+        return (
+          svg(
+            range(n)
+              .map((y) =>
+                range(n)
+                  .map((x) =>
+                    box(
+                      125 + x * u,
+                      14 + y * u,
+                      u - 2,
+                      u - 2,
+                      x > 0 && y > 0 && x < n - 1 && y < n - 1 ? gold : '#b9c8e2',
+                    ),
+                  )
+                  .join(''),
+              )
+              .join(''),
+          ) + linhas(['Com 1 face pintada, nas 6 faces', 6 * (n - 2) ** 2 + ' · meta ' + alvo])
+        )
+      },
+      1,
+      false,
+    ),
+  esticaMapa: () =>
+    testar(
+      'Mude a latitude',
+      'Latitude',
+      0,
+      0,
+      75,
+      (g) => {
+        const e = 1 / Math.cos((g * Math.PI) / 180),
+          h = D.guarda ? 1 / e : e,
+          t = (x) => milhar(Number(x.toFixed(2))),
+          meta = g === D.alvo
+        return (
+          svg(
+            box(76, 72, 36, 36, blue) +
+              txt(94, 180, 'No globo') +
+              box(280 - 18 * e, 90 - 18 * h, 36 * e, 36 * h, pink) +
+              txt(280, 180, 'No mapa'),
+          ) +
+          linhas(
+            ['Largura', '× ' + t(e)],
+            ['Altura', D.guarda ? (meta ? fecha('× ' + t(h)) : '× ' + t(h)) : '× ' + t(h)],
+            ['Área', D.guarda ? '× 1' : meta ? fecha('× ' + t(e * h)) : '× ' + t(e * h)],
+          )
+        )
+      },
+      15,
+      false,
+    ),
+  rotaPolo: () => {
+    const k = S.k ?? 0
+    return panel(
+      'Duas cidades na mesma latitude',
+      svg(
+        circle(200, 95, 82, blue) +
+          '<circle cx="200" cy="95" r="50" fill="none" stroke="#8594ad" stroke-width="2"/>' +
+          point(200, 95, 4, gold) +
+          txt(200, 84, 'polo') +
+          point(157, 120, 7, teal) +
+          point(243, 120, 7, teal) +
+          (k
+            ? line(157, 120, 243, 120, pink, 5)
+            : '<path d="M157 120A50 50 0 0 0 243 120" fill="none" stroke="' +
+              pink +
+              '" stroke-width="5"/>'),
+      ) +
+        linhas(
+          k
+            ? 'O caminho mais curto passa por dentro, mais perto do polo.'
+            : 'Ficar na mesma latitude dá uma volta maior.',
+        ),
+      toggleRow('k', ['Pela mesma latitude', 'O mais curto'], k),
+    )
+  },
 }
 // —— Fim dos quadros das rodadas novas ——

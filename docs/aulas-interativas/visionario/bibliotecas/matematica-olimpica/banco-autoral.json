@@ -8032,5 +8032,1483 @@
     "variant": 1,
     "usage": "practice",
     "referenceLabel": "Avançado · Desafio 94"
+  },
+  {
+    "topic": "operacoes",
+    "prompt": "Quanto é 98 × 15? Pense no 98 como 100 − 2.",
+    "answer": "1470",
+    "value": 1470,
+    "kind": "numeric",
+    "solution": "100 × 15 = 1.500. Tirando 2 × 15 = 30, ficam 1.470.",
+    "hints": [
+      "Quanto é 100 × 15?",
+      "100 × 15 conta 2 grupos de 15 a mais. Quanto é preciso tirar?"
+    ],
+    "unit": null,
+    "id": "mo.visionario.operacoes.basic.5",
+    "band": "visionario",
+    "difficulty": "basic",
+    "variant": 5,
+    "usage": "practice",
+    "referenceLabel": "Básico · Desafio 173"
+  },
+  {
+    "topic": "planilha",
+    "prompt": "Numa planilha, a célula A2 tem 35 e a B2 tem 24. A célula C2 tem a fórmula = A2 * B2. Que número aparece em C2?",
+    "answer": "840",
+    "value": 840,
+    "kind": "numeric",
+    "solution": "35 × 20 = 700 e 35 × 4 = 140. Juntos, 840.",
+    "hints": [
+      "Na planilha, o sinal * quer dizer vezes. Que conta a fórmula faz?",
+      "A conta é 35 × 24. Faça 35 × 20 e depois 35 × 4."
+    ],
+    "unit": null,
+    "id": "mo.visionario.planilha.basic.1",
+    "band": "visionario",
+    "difficulty": "basic",
+    "variant": 1,
+    "usage": "practice",
+    "referenceLabel": "Básico · Desafio 174"
+  },
+  {
+    "topic": "repeticao-combinatoria",
+    "prompt": "Quantas senhas de 3 casas usam só os números 1 e 2? Eles podem se repetir.",
+    "answer": "8",
+    "value": 8,
+    "kind": "numeric",
+    "solution": "Cada casa tem 2 escolhas: 2 × 2 × 2 = 8.",
+    "hints": [
+      "Quantas escolhas há para a 1ª casa? E para a 2ª?",
+      "São 2 escolhas em cada uma das 3 casas. Multiplique."
+    ],
+    "unit": null,
+    "id": "mo.visionario.repeticao-combinatoria.basic.2",
+    "band": "visionario",
+    "difficulty": "basic",
+    "variant": 2,
+    "usage": "practice",
+    "referenceLabel": "Básico · Desafio 175"
+  },
+  {
+    "topic": "repeticao-combinatoria",
+    "prompt": "Trocando de lugar as letras de OVO, quantas palavras diferentes dá para formar? Elas não precisam existir.",
+    "answer": "3",
+    "value": 3,
+    "kind": "numeric",
+    "solution": "O V pode ficar em 3 casas, e os O ocupam as outras: VOO, OVO e OOV. São 3.",
+    "hints": [
+      "Em quantas casas o V pode ficar?",
+      "Escolhida a casa do V, os dois O ocupam as outras. Muda alguma coisa se trocar um O pelo outro?"
+    ],
+    "unit": null,
+    "id": "mo.visionario.repeticao-combinatoria.basic.3",
+    "band": "visionario",
+    "difficulty": "basic",
+    "variant": 3,
+    "usage": "practice",
+    "referenceLabel": "Básico · Desafio 176"
+  },
+  {
+    "topic": "repeticao-combinatoria",
+    "prompt": "Você põe em fila 3 fichas azuis e 2 rosas. As da mesma cor são iguais. Quantas filas diferentes dá para montar?",
+    "answer": "10",
+    "value": 10,
+    "kind": "numeric",
+    "solution": "Escolha as 2 casas das rosas: 5 × 4 ÷ 2 = 10. As azuis ficam com as outras casas.",
+    "hints": [
+      "A fila tem 5 casas. Escolha só as casas das fichas rosas. As azuis ficam com o resto.",
+      "São 5 casas para uma rosa e 4 para a outra. Mas 1ª e 2ª é a mesma escolha que 2ª e 1ª."
+    ],
+    "unit": null,
+    "id": "mo.visionario.repeticao-combinatoria.basic.4",
+    "band": "visionario",
+    "difficulty": "basic",
+    "variant": 4,
+    "usage": "practice",
+    "referenceLabel": "Básico · Desafio 177"
+  },
+  {
+    "topic": "coordenadas",
+    "prompt": "A está em (1, 2) e B está em (4, 6). Qual é a distância de A até B em linha reta?",
+    "answer": "5",
+    "value": 5,
+    "kind": "numeric",
+    "solution": "O x anda 3 e o y anda 4. 3² + 4² = 25, e a raiz de 25 é 5.",
+    "hints": [
+      "De A até B, quanto o x anda? E o y?",
+      "O x anda 3 e o y anda 4. Eles são os catetos de um triângulo retângulo."
+    ],
+    "unit": null,
+    "id": "mo.visionario.coordenadas.basic.5",
+    "band": "visionario",
+    "difficulty": "basic",
+    "variant": 5,
+    "usage": "practice",
+    "referenceLabel": "Básico · Desafio 178"
+  },
+  {
+    "topic": "coordenadas",
+    "prompt": "M(5, 4) é o ponto médio de AB. A está em (2, 1). Qual é o x de B?",
+    "answer": "8",
+    "value": 8,
+    "kind": "numeric",
+    "solution": "De A até M, o x anda 5 − 2 = 3. De M até B, anda mais 3: 5 + 3 = 8.",
+    "hints": [
+      "Quanto o x anda de A até M?",
+      "De A até M o x anda 3. De M até B ele anda a mesma medida."
+    ],
+    "unit": null,
+    "id": "mo.visionario.coordenadas.basic.6",
+    "band": "visionario",
+    "difficulty": "basic",
+    "variant": 6,
+    "usage": "practice",
+    "referenceLabel": "Básico · Desafio 179"
+  },
+  {
+    "topic": "gavetas",
+    "prompt": "Chegaram 6 mensagens em 5 dias. Em qualquer caso, sempre há um dia com pelo menos quantas mensagens?",
+    "answer": "2",
+    "value": 2,
+    "kind": "numeric",
+    "solution": "Com 1 por dia, cabem 5 mensagens. A 6ª faz um dia ter pelo menos 2.",
+    "hints": [
+      "Tente pôr no máximo 1 mensagem em cada dia. Cabem todas?",
+      "Com 1 por dia, cabem 5. E a 6ª mensagem?"
+    ],
+    "unit": null,
+    "id": "mo.visionario.gavetas.basic.5",
+    "band": "visionario",
+    "difficulty": "basic",
+    "variant": 5,
+    "usage": "practice",
+    "referenceLabel": "Básico · Desafio 180"
+  },
+  {
+    "topic": "gavetas",
+    "prompt": "Escolha 8 números inteiros quaisquer. Sempre há pelo menos quantos com o mesmo resto na divisão por 3?",
+    "answer": "3",
+    "value": 3,
+    "kind": "numeric",
+    "solution": "Os restos são 0, 1 e 2. Com 2 números em cada, cabem 6. Como são 8, algum resto tem pelo menos 3.",
+    "hints": [
+      "Quais restos podem aparecer na divisão por 3? Eles são as gavetas.",
+      "Os restos são 0, 1 e 2. Com 2 números em cada, quantos cabem?"
+    ],
+    "unit": null,
+    "id": "mo.visionario.gavetas.basic.6",
+    "band": "visionario",
+    "difficulty": "basic",
+    "variant": 6,
+    "usage": "practice",
+    "referenceLabel": "Básico · Desafio 181"
+  },
+  {
+    "topic": "gavetas",
+    "prompt": "Quantas pessoas é preciso reunir para ter certeza de duas nascidas no mesmo dia do mês, de 1 a 31?",
+    "answer": "32",
+    "value": 32,
+    "kind": "numeric",
+    "solution": "São 31 dias. Com 31 pessoas, todas podem ter dias diferentes. A 32ª repete um.",
+    "hints": [
+      "Quantas pessoas cabem com um dia diferente para cada uma?",
+      "Com 31 pessoas, todas podem ter dias diferentes. E mais uma?"
+    ],
+    "unit": null,
+    "id": "mo.visionario.gavetas.basic.7",
+    "band": "visionario",
+    "difficulty": "basic",
+    "variant": 7,
+    "usage": "practice",
+    "referenceLabel": "Básico · Desafio 182"
+  },
+  {
+    "topic": "gavetas",
+    "prompt": "Uma prova só dá nota A, B ou C. Quantos alunos garantem que 6 tirem a mesma nota?",
+    "answer": "16",
+    "value": 16,
+    "kind": "numeric",
+    "solution": "Com 15 alunos, dá para ter 5 em cada nota. O 16º faz uma nota chegar a 6.",
+    "hints": [
+      "Qual é o maior número de alunos sem nenhuma nota chegar a 6?",
+      "Com 5 em cada nota, são 15 alunos. E mais um?"
+    ],
+    "unit": null,
+    "id": "mo.visionario.gavetas.basic.8",
+    "band": "visionario",
+    "difficulty": "basic",
+    "variant": 8,
+    "usage": "practice",
+    "referenceLabel": "Básico · Desafio 183"
+  },
+  {
+    "topic": "condicional",
+    "prompt": "Dois dados foram lançados, e a soma deu 4. Qual é a chance de os dois números serem iguais? Responda com uma fração.",
+    "answer": "1/3",
+    "value": 0.3333333333333333,
+    "kind": "numeric",
+    "solution": "Os pares que somam 4 são 1 e 3, 2 e 2, 3 e 1. Só um tem números iguais: 1/3.",
+    "hints": [
+      "Escreva os pares que somam 4, com o primeiro e o segundo dado.",
+      "São 3 pares: 1 e 3, 2 e 2, 3 e 1. Em quantos os números são iguais?"
+    ],
+    "unit": null,
+    "id": "mo.visionario.condicional.basic.2",
+    "band": "visionario",
+    "difficulty": "basic",
+    "variant": 2,
+    "usage": "practice",
+    "referenceLabel": "Básico · Desafio 184"
+  },
+  {
+    "topic": "condicional",
+    "prompt": "24 alunos estudam inglês, e 10 deles também estudam espanhol. Um aluno de inglês é sorteado. Qual é a chance de ele estudar espanhol? Responda com uma fração.",
+    "answer": "5/12",
+    "value": 0.4166666666666667,
+    "kind": "numeric",
+    "solution": "São 24 alunos no sorteio, e 10 servem: 10/24 = 5/12.",
+    "hints": [
+      "Quantos alunos podem ser sorteados?",
+      "São 24 no sorteio, e 10 deles servem. Escreva a fração."
+    ],
+    "unit": null,
+    "id": "mo.visionario.condicional.basic.3",
+    "band": "visionario",
+    "difficulty": "basic",
+    "variant": 3,
+    "usage": "practice",
+    "referenceLabel": "Básico · Desafio 185"
+  },
+  {
+    "topic": "condicional",
+    "prompt": "De 100 mensagens, 30 são spam. Um filtro marca 24 das 30 que são spam e 6 das 70 que não são. Uma mensagem foi marcada. Qual é a chance de ela ser spam?",
+    "answer": "0.8",
+    "value": 0.8,
+    "kind": "numeric",
+    "solution": "Foram marcadas 24 + 6 = 30, e 24 são spam. A chance é 24/30 = 0,8, que é 80%.",
+    "hints": [
+      "A mensagem foi marcada. Quantas mensagens o filtro marcou ao todo?",
+      "Ele marcou 24 + 6 = 30. Destas, quantas são spam?"
+    ],
+    "unit": null,
+    "id": "mo.visionario.condicional.basic.4",
+    "band": "visionario",
+    "difficulty": "basic",
+    "variant": 4,
+    "usage": "practice",
+    "referenceLabel": "Básico · Desafio 186"
+  },
+  {
+    "topic": "programa",
+    "prompt": "Um programa diz: se a idade é maior ou igual a 16 e tem convite, mostre “entra”. Para quem ele mostra “entra”?",
+    "answer": "16 anos, com convite",
+    "value": null,
+    "kind": "choice",
+    "solution": "16 é igual a 16, então a idade serve. E há convite. As duas partes são verdadeiras.",
+    "hints": [
+      "O “e” pede as duas partes verdadeiras. Confira a idade e o convite de cada pessoa.",
+      "“Maior ou igual a 16” também aceita quem tem 16."
+    ],
+    "unit": null,
+    "id": "mo.visionario.programa.basic.1",
+    "band": "visionario",
+    "difficulty": "basic",
+    "variant": 1,
+    "usage": "practice",
+    "referenceLabel": "Básico · Desafio 187",
+    "choices": [
+      "17 anos, sem convite",
+      "16 anos, com convite",
+      "15 anos, com convite",
+      "14 anos, sem convite"
+    ]
+  },
+  {
+    "topic": "programa",
+    "prompt": "Um programa diz: se chove ou venta, feche a janela. Em que dia a janela continua aberta?",
+    "answer": "Não chove nem venta",
+    "value": null,
+    "kind": "choice",
+    "solution": "Com “ou”, a janela só fica aberta quando as duas partes são falsas: não chove nem venta.",
+    "hints": [
+      "Com “ou”, basta uma parte verdadeira para a janela fechar.",
+      "A janela só continua aberta se as duas partes forem falsas."
+    ],
+    "unit": null,
+    "id": "mo.visionario.programa.basic.2",
+    "band": "visionario",
+    "difficulty": "basic",
+    "variant": 2,
+    "usage": "practice",
+    "referenceLabel": "Básico · Desafio 188",
+    "choices": [
+      "Chove, mas não venta",
+      "Não chove, mas venta",
+      "Chove e venta",
+      "Não chove nem venta"
+    ]
+  },
+  {
+    "topic": "fluxograma",
+    "prompt": "Um fluxograma pergunta: n é par? No “sim”, ele divide n por 2. No “não”, ele faz 3 × n + 1. Com n = 7, que número sai?",
+    "answer": "22",
+    "value": 22,
+    "kind": "numeric",
+    "solution": "7 não é par. Pelo caminho do “não”, 3 × 7 + 1 = 22.",
+    "hints": ["7 é par? Escolha o caminho.", "7 não é par. Siga o “não”: 3 vezes 7, mais 1."],
+    "unit": null,
+    "id": "mo.visionario.fluxograma.basic.1",
+    "band": "visionario",
+    "difficulty": "basic",
+    "variant": 1,
+    "usage": "practice",
+    "referenceLabel": "Básico · Desafio 189"
+  },
+  {
+    "topic": "logica",
+    "prompt": "“Se o cartão é triangular, ele é listrado.” Um cartão é liso. O que dá para concluir?",
+    "answer": "Ele não é triangular",
+    "value": null,
+    "kind": "choice",
+    "solution": "Todo cartão triangular é listrado. Este não é listrado, então não é triangular.",
+    "hints": [
+      "Imagine que o cartão liso é triangular. A frase deixa?",
+      "Todo cartão triangular é listrado. Este não é listrado."
+    ],
+    "unit": null,
+    "id": "mo.visionario.logica.basic.2",
+    "band": "visionario",
+    "difficulty": "basic",
+    "variant": 2,
+    "usage": "practice",
+    "referenceLabel": "Básico · Desafio 190",
+    "choices": [
+      "Ele é triangular",
+      "Ele não é triangular",
+      "Ele é quadrado",
+      "Não dá para concluir nada"
+    ]
+  },
+  {
+    "topic": "logica",
+    "prompt": "Qual frase é o contrário exato de “todo cartão listrado é triangular”?",
+    "answer": "Existe um cartão listrado que não é triangular",
+    "value": null,
+    "kind": "choice",
+    "solution": "Um só cartão listrado que não é triangular já derruba o “todo”.",
+    "hints": [
+      "Que cartão, sozinho, derruba a frase?",
+      "O cartão que derruba a frase é listrado e não é triangular."
+    ],
+    "unit": null,
+    "id": "mo.visionario.logica.basic.3",
+    "band": "visionario",
+    "difficulty": "basic",
+    "variant": 3,
+    "usage": "practice",
+    "referenceLabel": "Básico · Desafio 191",
+    "choices": [
+      "Nenhum cartão listrado é triangular",
+      "Todo cartão triangular é listrado",
+      "Existe um cartão listrado que não é triangular",
+      "Existe um cartão liso que é triangular"
+    ]
+  },
+  {
+    "topic": "invariante",
+    "prompt": "Um monte tem 15 peças. Você tira 2 de cada vez, até não dar mais. Quantas peças sobram?",
+    "answer": "1",
+    "value": 1,
+    "kind": "numeric",
+    "solution": "7 duplas levam 14 peças. De 15, sobra 1.",
+    "hints": [
+      "Quantas duplas dá para tirar de 15?",
+      "São 7 duplas, que levam 14 peças. O que fica?"
+    ],
+    "unit": null,
+    "id": "mo.visionario.invariante.basic.2",
+    "band": "visionario",
+    "difficulty": "basic",
+    "variant": 2,
+    "usage": "practice",
+    "referenceLabel": "Básico · Desafio 192"
+  },
+  {
+    "topic": "invariante",
+    "prompt": "Os números 1, 2, 3, 4 e 5 estão no quadro. Você apaga dois e escreve a soma deles, até sobrar um só. Que número sobra?",
+    "answer": "15",
+    "value": 15,
+    "kind": "numeric",
+    "solution": "Trocar dois números pela soma deles não muda o total: 1 + 2 + 3 + 4 + 5 = 15.",
+    "hints": [
+      "Some todos os números antes e depois de uma troca. O que muda?",
+      "A soma de todos não muda. No fim, ela está num número só."
+    ],
+    "unit": null,
+    "id": "mo.visionario.invariante.basic.3",
+    "band": "visionario",
+    "difficulty": "basic",
+    "variant": 3,
+    "usage": "practice",
+    "referenceLabel": "Básico · Desafio 193"
+  },
+  {
+    "topic": "programa",
+    "prompt": "Um programa começa com n = 20. Enquanto n é maior que 3, ele tira 3 de n. Que valor de n ele mostra no fim?",
+    "answer": "2",
+    "value": 2,
+    "kind": "numeric",
+    "solution": "n passa por 20, 17, 14, 11, 8, 5 e 2. Como 2 não é maior que 3, ele para.",
+    "hints": [
+      "Faça as primeiras voltas: 20, 17, 14… Quando ele para?",
+      "Com n = 5, ele ainda tira 3, porque 5 é maior que 3."
+    ],
+    "unit": null,
+    "id": "mo.visionario.programa.basic.3",
+    "band": "visionario",
+    "difficulty": "basic",
+    "variant": 3,
+    "usage": "practice",
+    "referenceLabel": "Básico · Desafio 194"
+  },
+  {
+    "topic": "programa",
+    "prompt": "Um programa pede um número, soma 5, dobra o resultado e mostra 34. Que número entrou?",
+    "answer": "12",
+    "value": 12,
+    "kind": "numeric",
+    "solution": "34 ÷ 2 = 17, e 17 − 5 = 12.",
+    "hints": [
+      "Volte de trás para a frente. Qual foi o último passo?",
+      "Antes de dobrar, era 17. E antes de somar 5?"
+    ],
+    "unit": null,
+    "id": "mo.visionario.programa.basic.4",
+    "band": "visionario",
+    "difficulty": "basic",
+    "variant": 4,
+    "usage": "practice",
+    "referenceLabel": "Básico · Desafio 195"
+  },
+  {
+    "topic": "planilha",
+    "prompt": "Numa planilha, a célula B2 tem a fórmula = 3 * A2 + 8 e mostra 50. Que número está na célula A2?",
+    "answer": "14",
+    "value": 14,
+    "kind": "numeric",
+    "solution": "50 − 8 = 42, e 42 ÷ 3 = 14.",
+    "hints": [
+      "O sinal * quer dizer vezes. A fórmula multiplica por 3 e depois soma 8. O que você desfaz primeiro?",
+      "50 − 8 = 42, que é 3 vezes A2."
+    ],
+    "unit": null,
+    "id": "mo.visionario.planilha.basic.2",
+    "band": "visionario",
+    "difficulty": "basic",
+    "variant": 2,
+    "usage": "practice",
+    "referenceLabel": "Básico · Desafio 196"
+  },
+  {
+    "topic": "polinomio",
+    "prompt": "Qual é o grau de (x² + 1)(x³ − x)? O grau é o maior expoente depois da multiplicação.",
+    "answer": "5",
+    "value": 5,
+    "kind": "numeric",
+    "solution": "O maior expoente vem de x² × x³ = x⁵. O grau é 5.",
+    "hints": [
+      "Que termo de cada parêntese tem o maior expoente?",
+      "Multiplique x² por x³. O que acontece com os expoentes?"
+    ],
+    "unit": null,
+    "id": "mo.visionario.polinomio.basic.5",
+    "band": "visionario",
+    "difficulty": "basic",
+    "variant": 5,
+    "usage": "practice",
+    "referenceLabel": "Básico · Desafio 197"
+  },
+  {
+    "topic": "polinomio",
+    "prompt": "Multiplique (x + 2)(x² − 5x + 1). Que número fica na frente do x²?",
+    "answer": "-3",
+    "value": -3,
+    "kind": "numeric",
+    "solution": "x × (−5x) = −5x² e 2 × x² = 2x². Juntos, −3x².",
+    "hints": [
+      "Quais multiplicações dão x²? Procure as duas.",
+      "x × (−5x) = −5x² e 2 × x² = 2x². Junte os dois."
+    ],
+    "unit": null,
+    "id": "mo.visionario.polinomio.basic.6",
+    "band": "visionario",
+    "difficulty": "basic",
+    "variant": 6,
+    "usage": "practice",
+    "referenceLabel": "Básico · Desafio 198"
+  },
+  {
+    "topic": "inducao",
+    "prompt": "Quanto dá 1 + 2 + 3 + … + 10?",
+    "answer": "55",
+    "value": 55,
+    "kind": "numeric",
+    "solution": "São 5 pares, e cada um soma 11: 5 × 11 = 55.",
+    "hints": [
+      "Junte o primeiro com o último: 1 + 10. Depois 2 + 9. Quanto dá cada par?",
+      "São 5 pares, e cada um soma 11."
+    ],
+    "unit": null,
+    "id": "mo.visionario.inducao.basic.5",
+    "band": "visionario",
+    "difficulty": "basic",
+    "variant": 5,
+    "usage": "practice",
+    "referenceLabel": "Básico · Desafio 199"
+  },
+  {
+    "topic": "programa",
+    "prompt": "Um programa começa com s = 0. Para k de 1 até 6, ele soma 2 × k em s. Quanto vale s no fim?",
+    "answer": "42",
+    "value": 42,
+    "kind": "numeric",
+    "solution": "Entram 2, 4, 6, 8, 10 e 12. A soma é 42.",
+    "hints": [
+      "Com k = 1 entra 2. Com k = 2 entra 4. O que entra depois?",
+      "Some tudo o que entra: 2 + 4 + 6 + 8 + 10 + 12."
+    ],
+    "unit": null,
+    "id": "mo.visionario.programa.basic.5",
+    "band": "visionario",
+    "difficulty": "basic",
+    "variant": 5,
+    "usage": "practice",
+    "referenceLabel": "Básico · Desafio 200"
+  },
+  {
+    "topic": "programa",
+    "prompt": "Um programa começa com n = 3 e repete 4 vezes: dobra n e tira 1. Quanto vale n no fim?",
+    "answer": "33",
+    "value": 33,
+    "kind": "numeric",
+    "solution": "n passa por 3, 5, 9, 17 e 33.",
+    "hints": [
+      "Na 1ª volta, o dobro de 3 é 6. Tirando 1, n passa a valer 5. E na 2ª volta?",
+      "Depois de 2 voltas, n vale 9. Faltam mais 2."
+    ],
+    "unit": null,
+    "id": "mo.visionario.programa.basic.6",
+    "band": "visionario",
+    "difficulty": "basic",
+    "variant": 6,
+    "usage": "practice",
+    "referenceLabel": "Básico · Desafio 201"
+  },
+  {
+    "topic": "inducao",
+    "prompt": "Para n inteiro, 2ⁿ é maior que n² sempre, a partir de um certo n. Qual é esse primeiro n?",
+    "answer": "5",
+    "value": 5,
+    "kind": "numeric",
+    "solution": "Com n = 4 há empate: 16 e 16. Com n = 5, 32 é maior que 25, e daí em diante a frase sempre vale.",
+    "hints": [
+      "Teste n = 1, 2, 3 e 4. Em quais a frase falha?",
+      "Com n = 4, os dois lados dão 16. Teste o próximo."
+    ],
+    "unit": null,
+    "id": "mo.visionario.inducao.basic.6",
+    "band": "visionario",
+    "difficulty": "basic",
+    "variant": 6,
+    "usage": "practice",
+    "referenceLabel": "Básico · Desafio 202"
+  },
+  {
+    "topic": "circulo",
+    "prompt": "A área de um círculo é 49π. Qual é o raio dele?",
+    "answer": "7",
+    "value": 7,
+    "kind": "numeric",
+    "solution": "raio × raio = 49, então o raio é 7.",
+    "hints": [
+      "A área é π vezes o raio ao quadrado. Que parte da conta é o 49?",
+      "Que número vezes ele mesmo dá 49?"
+    ],
+    "unit": null,
+    "id": "mo.visionario.circulo.basic.5",
+    "band": "visionario",
+    "difficulty": "basic",
+    "variant": 5,
+    "usage": "practice",
+    "referenceLabel": "Básico · Desafio 203"
+  },
+  {
+    "topic": "circulo",
+    "prompt": "O raio de um círculo fica 3 vezes maior. A volta dele fica quantas vezes maior?",
+    "answer": "3",
+    "value": 3,
+    "kind": "numeric",
+    "solution": "A volta passa de 2 × 1 × π para 2 × 3 × π. Ela fica 3 vezes maior.",
+    "hints": [
+      "A volta é 2 × raio × π. O que muda na conta?",
+      "Compare o círculo de raio 1 com o de raio 3: 2 × 1 × π e 2 × 3 × π."
+    ],
+    "unit": null,
+    "id": "mo.visionario.circulo.basic.6",
+    "band": "visionario",
+    "difficulty": "basic",
+    "variant": 6,
+    "usage": "practice",
+    "referenceLabel": "Básico · Desafio 204"
+  },
+  {
+    "topic": "circulo",
+    "prompt": "Um círculo de raio 5 cm está dentro de um quadrado e encosta nos 4 lados. Quantos cm² tem o quadrado?",
+    "answer": "100",
+    "value": 100,
+    "kind": "numeric",
+    "solution": "O lado mede 2 × 5 = 10 cm, e 10 × 10 = 100 cm².",
+    "hints": [
+      "O diâmetro do círculo tem a mesma medida do lado do quadrado. Quanto é?",
+      "O diâmetro mede 10 cm. Qual é a área de um quadrado de lado 10?"
+    ],
+    "unit": null,
+    "id": "mo.visionario.circulo.basic.7",
+    "band": "visionario",
+    "difficulty": "basic",
+    "variant": 7,
+    "usage": "practice",
+    "referenceLabel": "Básico · Desafio 205"
+  },
+  {
+    "topic": "circulo",
+    "prompt": "Um arco de 60° fica num círculo de raio 12 cm. O arco mede k × π cm. Quanto vale k?",
+    "answer": "4",
+    "value": 4,
+    "kind": "numeric",
+    "solution": "A volta inteira mede 24π cm. 60° é 1/6 dela: 24π ÷ 6 = 4π cm.",
+    "hints": [
+      "A volta inteira mede 2 × 12 × π. Que parte da volta são 60°?",
+      "60° é 1/6 de 360°. Quanto é 24π dividido por 6?"
+    ],
+    "unit": null,
+    "id": "mo.visionario.circulo.basic.8",
+    "band": "visionario",
+    "difficulty": "basic",
+    "variant": 8,
+    "usage": "practice",
+    "referenceLabel": "Básico · Desafio 206"
+  },
+  {
+    "topic": "circulo",
+    "prompt": "De um quadrado de lado 10 cm sai o maior círculo possível. Quantos cm² sobram? Use π ≈ 3,14.",
+    "answer": "21.5",
+    "value": 21.5,
+    "kind": "numeric",
+    "solution": "O quadrado tem 100 cm², e o círculo, 3,14 × 25 = 78,5 cm². Sobram 21,5 cm².",
+    "hints": [
+      "Que raio tem o maior círculo que cabe no quadrado?",
+      "O raio é 5 cm. O círculo tem 3,14 × 25 = 78,5 cm²."
+    ],
+    "unit": null,
+    "id": "mo.visionario.circulo.basic.9",
+    "band": "visionario",
+    "difficulty": "basic",
+    "variant": 9,
+    "usage": "practice",
+    "referenceLabel": "Básico · Desafio 207"
+  },
+  {
+    "topic": "trigonometria",
+    "prompt": "Num triângulo retângulo, o lado maior mede 20 cm, e um ângulo mede 30°. Quantos cm mede o cateto em frente a ele?",
+    "answer": "10",
+    "value": 10,
+    "kind": "numeric",
+    "solution": "20 × sen 30° = 20 × 1/2 = 10 cm.",
+    "hints": [
+      "O seno é o cateto em frente dividido pelo lado maior.",
+      "sen 30° vale 1/2. O cateto é a metade do lado maior."
+    ],
+    "unit": null,
+    "id": "mo.visionario.trigonometria.basic.5",
+    "band": "visionario",
+    "difficulty": "basic",
+    "variant": 5,
+    "usage": "practice",
+    "referenceLabel": "Básico · Desafio 208"
+  },
+  {
+    "topic": "trigonometria",
+    "prompt": "Os raios do sol fazem 45° com o chão. A sombra de um poste mede 12 m. Quantos metros tem o poste?",
+    "answer": "12",
+    "value": 12,
+    "kind": "numeric",
+    "solution": "tan 45° = 1, então o poste mede o mesmo que a sombra: 12 m.",
+    "hints": [
+      "O poste e a sombra são os dois catetos. Qual conta usa os dois?",
+      "A tangente é o poste dividido pela sombra, e tan 45° = 1."
+    ],
+    "unit": null,
+    "id": "mo.visionario.trigonometria.basic.6",
+    "band": "visionario",
+    "difficulty": "basic",
+    "variant": 6,
+    "usage": "practice",
+    "referenceLabel": "Básico · Desafio 209"
+  },
+  {
+    "topic": "trigonometria",
+    "prompt": "Um losango tem lado de 10 cm e um ângulo de 30°. Quantos cm² ele tem?",
+    "answer": "50",
+    "value": 50,
+    "kind": "numeric",
+    "solution": "A altura é 10 × sen 30° = 5 cm. A área é 10 × 5 = 50 cm².",
+    "hints": [
+      "A área é a base vezes a altura. A altura é 10 × sen 30°.",
+      "sen 30° vale 1/2, então a altura é 5 cm."
+    ],
+    "unit": null,
+    "id": "mo.visionario.trigonometria.basic.7",
+    "band": "visionario",
+    "difficulty": "basic",
+    "variant": 7,
+    "usage": "practice",
+    "referenceLabel": "Básico · Desafio 210"
+  },
+  {
+    "topic": "trigonometria",
+    "prompt": "Dois lados de um triângulo medem 5 e 16 e formam um ângulo de 120°. Quanto mede o lado em frente a esse ângulo?",
+    "answer": "19",
+    "value": 19,
+    "kind": "numeric",
+    "solution": "25 + 256 + 80 = 361, e a raiz de 361 é 19.",
+    "hints": [
+      "Lei dos cossenos: 5² + 16² − 2 × 5 × 16 × cos 120°. Que sinal tem cos 120°?",
+      "cos 120° vale −1/2. A conta fica 25 + 256 + 80."
+    ],
+    "unit": null,
+    "id": "mo.visionario.trigonometria.basic.8",
+    "band": "visionario",
+    "difficulty": "basic",
+    "variant": 8,
+    "usage": "practice",
+    "referenceLabel": "Básico · Desafio 211"
+  },
+  {
+    "topic": "cubos",
+    "prompt": "Uma caixa tem 2 camadas de cubos. Cada camada tem 3 fileiras de 4 cubos. Quantos cubos há?",
+    "answer": "24",
+    "value": 24,
+    "kind": "numeric",
+    "solution": "Cada camada tem 3 × 4 = 12 cubos. Em 2 camadas, 24.",
+    "hints": ["Quantos cubos há numa camada?", "São 3 × 4 = 12 em cada camada. E nas 2?"],
+    "unit": null,
+    "id": "mo.visionario.cubos.basic.5",
+    "band": "visionario",
+    "difficulty": "basic",
+    "variant": 5,
+    "usage": "practice",
+    "referenceLabel": "Básico · Desafio 212"
+  },
+  {
+    "topic": "cubos",
+    "prompt": "De um cubo de 3 por 3 por 3 cubinhos saíram os cubinhos de todos os cantos. Quantos cubinhos ficaram?",
+    "answer": "19",
+    "value": 19,
+    "kind": "numeric",
+    "solution": "O cubo tem 27 cubinhos e 8 cantos: 27 − 8 = 19.",
+    "hints": [
+      "Quantos cubinhos tem o cubo inteiro? E quantos cantos ele tem?",
+      "São 27 cubinhos e 8 cantos."
+    ],
+    "unit": null,
+    "id": "mo.visionario.cubos.basic.6",
+    "band": "visionario",
+    "difficulty": "basic",
+    "variant": 6,
+    "usage": "practice",
+    "referenceLabel": "Básico · Desafio 213"
+  },
+  {
+    "topic": "cubos",
+    "prompt": "Um cubo de 3 por 3 por 3 cubinhos perde um cubinho de canto. Quantos quadradinhos aparecem por fora agora?",
+    "answer": "54",
+    "value": 54,
+    "kind": "numeric",
+    "solution": "O cubo mostra 6 × 9 = 54. O canto leva 3 quadradinhos, e o buraco mostra outros 3. Continuam 54.",
+    "hints": [
+      "Quantos quadradinhos o cubo inteiro mostra? São 6 faces.",
+      "São 6 × 9 = 54. Quantos saem com o cubinho? E quantos aparecem no buraco?"
+    ],
+    "unit": null,
+    "id": "mo.visionario.cubos.basic.7",
+    "band": "visionario",
+    "difficulty": "basic",
+    "variant": 7,
+    "usage": "practice",
+    "referenceLabel": "Básico · Desafio 214"
+  },
+  {
+    "topic": "vistas",
+    "prompt": "De frente, uma peça parece um triângulo. De cima, parece um círculo. Que peça é?",
+    "answer": "Cone",
+    "value": null,
+    "kind": "choice",
+    "solution": "O cone termina em ponta e tem a base redonda. De frente, triângulo. De cima, círculo.",
+    "hints": [
+      "Quais dessas peças parecem um triângulo de frente?",
+      "O cone e a pirâmide parecem triângulos de frente. Qual tem a base redonda?"
+    ],
+    "unit": null,
+    "id": "mo.visionario.vistas.basic.1",
+    "band": "visionario",
+    "difficulty": "basic",
+    "variant": 1,
+    "usage": "practice",
+    "referenceLabel": "Básico · Desafio 215",
+    "choices": ["Cilindro", "Esfera", "Pirâmide de base quadrada", "Cone"]
+  },
+  {
+    "topic": "vistas",
+    "prompt": "Quatro cubos colados formam um L: 3 em fila e 1 ao lado da ponta. Quantos quadradinhos aparecem por fora, contando os de baixo?",
+    "answer": "18",
+    "value": 18,
+    "kind": "numeric",
+    "solution": "Soltos, são 4 × 6 = 24. Os 3 encontros escondem 6: 24 − 6 = 18.",
+    "hints": [
+      "Quatro cubos soltos mostram 4 × 6 quadradinhos. Quantos ficam colados?",
+      "São 3 encontros, e cada um esconde 2 quadradinhos."
+    ],
+    "unit": null,
+    "id": "mo.visionario.vistas.basic.2",
+    "band": "visionario",
+    "difficulty": "basic",
+    "variant": 2,
+    "usage": "practice",
+    "referenceLabel": "Básico · Desafio 216"
+  },
+  {
+    "topic": "vistas",
+    "prompt": "Quatro torres de cubos formam um quadrado. No fundo, da esquerda para a direita, elas têm 2 e 3 cubos. Na frente, têm 3 e 1. Quantos quadradinhos mostra a vista de frente?",
+    "answer": "6",
+    "value": 6,
+    "kind": "numeric",
+    "solution": "Na esquerda, a mais alta tem 3. Na direita, a do fundo tem 3. A vista mostra 3 + 3 = 6.",
+    "hints": [
+      "De frente, a torre da frente esconde a de trás. Qual é a mais alta em cada coluna?",
+      "Na esquerda, a mais alta tem 3. E na direita, qual é a mais alta?"
+    ],
+    "unit": null,
+    "id": "mo.visionario.vistas.basic.3",
+    "band": "visionario",
+    "difficulty": "basic",
+    "variant": 3,
+    "usage": "practice",
+    "referenceLabel": "Básico · Desafio 217"
+  },
+  {
+    "topic": "projecoes",
+    "prompt": "Para fazer um mapa cilíndrico, um cilindro envolve o globo e encosta no Equador. Onde esse mapa mostra o tamanho certo?",
+    "answer": "Perto do Equador",
+    "value": null,
+    "kind": "choice",
+    "solution": "O cilindro encosta no globo no Equador. Ali a volta do globo e a largura do mapa são iguais.",
+    "hints": [
+      "Mude a latitude no quadro. A latitude diz o quanto um lugar está longe do Equador.",
+      "Compare a volta no globo com a largura no mapa. Onde as duas são iguais?"
+    ],
+    "unit": null,
+    "id": "mo.visionario.projecoes.basic.1",
+    "band": "visionario",
+    "difficulty": "basic",
+    "variant": 1,
+    "usage": "practice",
+    "referenceLabel": "Básico · Desafio 218",
+    "choices": [
+      "Perto dos polos",
+      "Perto do Equador",
+      "No mapa inteiro",
+      "No meio, entre o Equador e os polos"
+    ]
+  },
+  {
+    "topic": "projecoes",
+    "prompt": "Num mapa cilíndrico comum, a África e a Groenlândia parecem iguais. A África tem 30 milhões de km², e a Groenlândia, 2 milhões. A África é quantas vezes maior?",
+    "answer": "15",
+    "value": 15,
+    "kind": "numeric",
+    "solution": "30 ÷ 2 = 15. O mapa estica a Groenlândia, que fica perto do polo.",
+    "hints": ["Quantas Groenlândias cabem na África?", "Divida 30 milhões por 2 milhões."],
+    "unit": null,
+    "id": "mo.visionario.projecoes.basic.2",
+    "band": "visionario",
+    "difficulty": "basic",
+    "variant": 2,
+    "usage": "practice",
+    "referenceLabel": "Básico · Desafio 219"
+  },
+  {
+    "topic": "projecoes",
+    "prompt": "No mapa cilíndrico, toda volta do globo ganha a largura do Equador. Na latitude 60°, a volta de verdade é metade da do Equador. Quantas vezes a largura aparece esticada?",
+    "answer": "2",
+    "value": 2,
+    "kind": "numeric",
+    "solution": "Metade da volta vira a volta inteira: a largura aparece 2 vezes maior.",
+    "hints": [
+      "No globo, a volta a 60° é metade. No mapa, ela ocupa a largura toda.",
+      "Metade do Equador vira um Equador inteiro. Quantas vezes cresceu?"
+    ],
+    "unit": null,
+    "id": "mo.visionario.projecoes.basic.3",
+    "band": "visionario",
+    "difficulty": "basic",
+    "variant": 3,
+    "usage": "practice",
+    "referenceLabel": "Básico · Desafio 220"
+  },
+  {
+    "topic": "fluxograma",
+    "prompt": "Um fluxograma divide n por 2 quando n é par e faz 3 × n + 1 quando é ímpar. Ele repete até n chegar a 1. Começando em 6, quantas vezes ele repete?",
+    "answer": "8",
+    "value": 8,
+    "kind": "numeric",
+    "solution": "6, 3, 10, 5, 16, 8, 4, 2 e 1. São 8 passagens.",
+    "hints": [
+      "Siga os números: 6, 3, 10… Qual vem depois do 10?",
+      "Depois do 10 vêm 5, 16 e 8. Continue até o 1 e conte as passagens."
+    ],
+    "unit": null,
+    "id": "mo.visionario.fluxograma.intermediate.1",
+    "band": "visionario",
+    "difficulty": "intermediate",
+    "variant": 1,
+    "usage": "practice",
+    "referenceLabel": "Intermediário · Desafio 167"
+  },
+  {
+    "topic": "programa",
+    "prompt": "Um programa troca o número pela soma dos seus algarismos e repete enquanto ele for maior que 9. Começando em 987.654, que número ele mostra no fim?",
+    "answer": "3",
+    "value": 3,
+    "kind": "numeric",
+    "solution": "9 + 8 + 7 + 6 + 5 + 4 = 39, 3 + 9 = 12 e 1 + 2 = 3. É também o resto de 987.654 na divisão por 9.",
+    "hints": [
+      "Quanto dá 9 + 8 + 7 + 6 + 5 + 4?",
+      "A soma dá 39, que ainda é maior que 9. Some os algarismos de novo."
+    ],
+    "unit": null,
+    "id": "mo.visionario.programa.intermediate.1",
+    "band": "visionario",
+    "difficulty": "intermediate",
+    "variant": 1,
+    "usage": "practice",
+    "referenceLabel": "Intermediário · Desafio 168"
+  },
+  {
+    "topic": "programa",
+    "prompt": "Um programa desenha uma figura fechada: repete 9 vezes “ande 5 e gire um pouco”, sempre o mesmo giro. Quantos graus tem cada giro?",
+    "answer": "40",
+    "value": 40,
+    "kind": "numeric",
+    "solution": "Ao fechar, os giros somam 360°. Cada um tem 360 ÷ 9 = 40°.",
+    "hints": [
+      "Quando a figura fecha, a seta deu uma volta inteira. Quantos graus somam os giros?",
+      "Os 9 giros somam 360°. Quanto tem cada um?"
+    ],
+    "unit": null,
+    "id": "mo.visionario.programa.intermediate.2",
+    "band": "visionario",
+    "difficulty": "intermediate",
+    "variant": 2,
+    "usage": "practice",
+    "referenceLabel": "Intermediário · Desafio 169"
+  },
+  {
+    "topic": "programa",
+    "prompt": "Um programa desenha uma estrela: repete 5 vezes “ande 10 e gire 144°”. Quantas voltas inteiras a seta dá até fechar?",
+    "answer": "2",
+    "value": 2,
+    "kind": "numeric",
+    "solution": "5 × 144° = 720°, e 720 ÷ 360 = 2 voltas.",
+    "hints": [
+      "Quantos graus a seta gira nos 5 passos?",
+      "5 × 144 = 720. Quantas vezes 360 cabe em 720?"
+    ],
+    "unit": null,
+    "id": "mo.visionario.programa.intermediate.3",
+    "band": "visionario",
+    "difficulty": "intermediate",
+    "variant": 3,
+    "usage": "practice",
+    "referenceLabel": "Intermediário · Desafio 170"
+  },
+  {
+    "topic": "espacial",
+    "prompt": "Bolas de raio 2 cm vão numa caixa de 8 × 8 × 12 cm, em fileiras e camadas alinhadas. Quantas bolas cabem?",
+    "answer": "12",
+    "value": 12,
+    "kind": "numeric",
+    "solution": "Cada bola ocupa 4 cm. Cabem 2 × 2 × 3 = 12.",
+    "hints": [
+      "Quantos centímetros uma bola ocupa de um lado ao outro?",
+      "Cada bola ocupa 4 cm. Quantas cabem em 8, em 8 e em 12 cm?"
+    ],
+    "unit": null,
+    "id": "mo.visionario.espacial.intermediate.5",
+    "band": "visionario",
+    "difficulty": "intermediate",
+    "variant": 5,
+    "usage": "practice",
+    "referenceLabel": "Intermediário · Desafio 171"
+  },
+  {
+    "topic": "planilha",
+    "prompt": "Uma planilha testa caixas sem tampa feitas de uma folha de 20 × 20 cm. Ela corta um quadrado de lado x em cada canto e dobra. Com x inteiro, que x dá o maior volume?",
+    "answer": "3",
+    "value": 3,
+    "kind": "numeric",
+    "solution": "x = 2 dá 512, x = 3 dá 14 × 14 × 3 = 588, e x = 4 dá 576. O maior é com x = 3.",
+    "hints": [
+      "O fundo tem lado 20 − 2x, e a altura é x. Teste x = 2.",
+      "x = 2 dá 16 × 16 × 2 = 512 cm³. Compare com x = 3 e x = 4."
+    ],
+    "unit": null,
+    "id": "mo.visionario.planilha.intermediate.1",
+    "band": "visionario",
+    "difficulty": "intermediate",
+    "variant": 1,
+    "usage": "practice",
+    "referenceLabel": "Intermediário · Desafio 172"
+  },
+  {
+    "topic": "espacial",
+    "prompt": "Escolha um canto de um cubo. Um plano corta o cubo passando pelos 3 cantos vizinhos dele. Que figura aparece no corte?",
+    "answer": "Um triângulo de lados iguais",
+    "value": null,
+    "kind": "choice",
+    "solution": "O corte tem 3 lados, e cada um é a diagonal de uma face. As diagonais são iguais.",
+    "hints": [
+      "Quantas faces do cubo o plano corta?",
+      "Cada lado do corte é a diagonal de uma face. As faces são iguais."
+    ],
+    "unit": null,
+    "id": "mo.visionario.espacial.intermediate.6",
+    "band": "visionario",
+    "difficulty": "intermediate",
+    "variant": 6,
+    "usage": "practice",
+    "referenceLabel": "Intermediário · Desafio 173",
+    "choices": [
+      "Um quadrado",
+      "Um triângulo retângulo",
+      "Um triângulo de lados iguais",
+      "Um hexágono"
+    ]
+  },
+  {
+    "topic": "espacial",
+    "prompt": "Uma pirâmide de altura 9 cm tem base quadrada de lado 12 cm. Um corte paralelo à base passa a 3 cm da ponta. Quantos cm mede o lado do corte?",
+    "answer": "4",
+    "value": 4,
+    "kind": "numeric",
+    "solution": "3 cm é 1/3 de 9 cm. O lado do corte é 12 ÷ 3 = 4 cm.",
+    "hints": [
+      "3 cm é que parte da altura toda?",
+      "É 1/3 da altura. O lado do corte também é 1/3 do lado da base."
+    ],
+    "unit": null,
+    "id": "mo.visionario.espacial.intermediate.7",
+    "band": "visionario",
+    "difficulty": "intermediate",
+    "variant": 7,
+    "usage": "practice",
+    "referenceLabel": "Intermediário · Desafio 174"
+  },
+  {
+    "topic": "cubos",
+    "prompt": "Um cubo ganha outro colado em cada um dos 4 lados, formando uma cruz deitada. Quantas faces aparecem por fora, contando as de baixo?",
+    "answer": "22",
+    "value": 22,
+    "kind": "numeric",
+    "solution": "Soltos, são 5 × 6 = 30. Os 4 encontros escondem 8: 30 − 8 = 22.",
+    "hints": [
+      "São 5 cubos. Quantas faces eles têm soltos?",
+      "São 30 faces soltas. Cada um dos 4 encontros esconde 2."
+    ],
+    "unit": null,
+    "id": "mo.visionario.cubos.intermediate.5",
+    "band": "visionario",
+    "difficulty": "intermediate",
+    "variant": 5,
+    "usage": "practice",
+    "referenceLabel": "Intermediário · Desafio 175"
+  },
+  {
+    "topic": "cubos",
+    "prompt": "Um bloco de 3 × 4 × 5 cubinhos foi pintado por fora. Quantos cubinhos ficaram sem tinta?",
+    "answer": "6",
+    "value": 6,
+    "kind": "numeric",
+    "solution": "Sem a casca, sobra um bloco de 1 × 2 × 3 = 6.",
+    "hints": [
+      "Tire a casca. Quanto sobra em cada medida?",
+      "Cada medida perde 2: sobram 1, 2 e 3."
+    ],
+    "unit": null,
+    "id": "mo.visionario.cubos.intermediate.6",
+    "band": "visionario",
+    "difficulty": "intermediate",
+    "variant": 6,
+    "usage": "practice",
+    "referenceLabel": "Intermediário · Desafio 176"
+  },
+  {
+    "topic": "cubos",
+    "prompt": "Um cubo foi pintado por fora e cortado em 125 cubinhos iguais. Quantos cubinhos têm exatamente 2 faces pintadas?",
+    "answer": "36",
+    "value": 36,
+    "kind": "numeric",
+    "solution": "125 = 5 × 5 × 5. Cada aresta tem 5 − 2 = 3 deles: 12 × 3 = 36.",
+    "hints": [
+      "Quantos cubinhos há em cada aresta do cubo grande?",
+      "São 5 por aresta. Tirando as pontas, sobram 3 em cada uma das 12 arestas."
+    ],
+    "unit": null,
+    "id": "mo.visionario.cubos.intermediate.7",
+    "band": "visionario",
+    "difficulty": "intermediate",
+    "variant": 7,
+    "usage": "practice",
+    "referenceLabel": "Intermediário · Desafio 177"
+  },
+  {
+    "topic": "vistas",
+    "prompt": "De frente e de lado, uma peça parece um quadrado. De cima, parece um círculo. Que peça é?",
+    "answer": "Um cilindro",
+    "value": null,
+    "kind": "choice",
+    "solution": "O cilindro com a altura igual ao diâmetro mostra um quadrado de frente e de lado, e um círculo de cima.",
+    "hints": [
+      "Que peças têm a base redonda?",
+      "Entre as de base redonda, qual tem os lados retos quando vista de frente?"
+    ],
+    "unit": null,
+    "id": "mo.visionario.vistas.intermediate.1",
+    "band": "visionario",
+    "difficulty": "intermediate",
+    "variant": 1,
+    "usage": "practice",
+    "referenceLabel": "Intermediário · Desafio 178",
+    "choices": ["Um cubo", "Uma esfera", "Um cilindro", "Um cone"]
+  },
+  {
+    "topic": "vistas",
+    "prompt": "Quatro torres de cubos formam um quadrado. De frente, as colunas têm 2 e 3 cubos. De lado, a fileira do fundo tem 3 e a da frente tem 1. Quantos cubos há, no máximo?",
+    "answer": "7",
+    "value": 7,
+    "kind": "numeric",
+    "solution": "No fundo, 2 e 3. Na frente, 1 e 1. São 2 + 3 + 1 + 1 = 7.",
+    "hints": [
+      "Cada torre está numa coluna e numa fileira. Ela não passa da menor das duas alturas.",
+      "No fundo cabem 2 e 3. E na frente, onde o limite é 1?"
+    ],
+    "unit": null,
+    "id": "mo.visionario.vistas.intermediate.2",
+    "band": "visionario",
+    "difficulty": "intermediate",
+    "variant": 2,
+    "usage": "practice",
+    "referenceLabel": "Intermediário · Desafio 179"
+  },
+  {
+    "topic": "vistas",
+    "prompt": "Agora use o menor número de cubos. De frente, as colunas têm 2 e 3. De lado, a fileira do fundo tem 3 e a da frente tem 1. Uma casa pode ficar vazia. Quantos cubos bastam?",
+    "answer": "6",
+    "value": 6,
+    "kind": "numeric",
+    "solution": "A torre de 3 serve para as duas vistas. Somando a de 2 no fundo e 1 cubo na frente, bastam 3 + 2 + 1 = 6.",
+    "hints": [
+      "Que torre mostra o 3 nas duas vistas ao mesmo tempo?",
+      "A torre de 3 fica no fundo, à direita. Faltam a coluna de 2 e a fileira da frente."
+    ],
+    "unit": null,
+    "id": "mo.visionario.vistas.intermediate.3",
+    "band": "visionario",
+    "difficulty": "intermediate",
+    "variant": 3,
+    "usage": "practice",
+    "referenceLabel": "Intermediário · Desafio 180"
+  },
+  {
+    "topic": "projecoes",
+    "prompt": "O mapa de Mercator estica igual para os lados e para cima, cada vez mais perto dos polos. O que ele deforma?",
+    "answer": "O tamanho das terras",
+    "value": null,
+    "kind": "choice",
+    "solution": "Esticando igual nos dois sentidos, os ângulos ficam certos, mas as terras perto dos polos parecem grandes demais.",
+    "hints": [
+      "Suba a latitude no quadro. O quadrado muda de forma ou de tamanho?",
+      "Ele continua quadrado, só que maior. O que isso faz com as terras perto dos polos?"
+    ],
+    "unit": null,
+    "id": "mo.visionario.projecoes.intermediate.1",
+    "band": "visionario",
+    "difficulty": "intermediate",
+    "variant": 1,
+    "usage": "practice",
+    "referenceLabel": "Intermediário · Desafio 181",
+    "choices": ["Os ângulos", "O tamanho das terras", "A ordem norte e sul", "Nada"]
+  },
+  {
+    "topic": "projecoes",
+    "prompt": "Para fazer um mapa cônico, um cone cobre o globo e encosta nele na latitude 40°. Onde esse mapa mostra o tamanho certo?",
+    "answer": "Perto da latitude 40°",
+    "value": null,
+    "kind": "choice",
+    "solution": "O cone encosta no globo na latitude 40°. Ali a volta do globo e a do cone são iguais.",
+    "hints": [
+      "No quadro, compare a volta no globo com a volta no cone.",
+      "As duas são iguais só onde o cone encosta no globo."
+    ],
+    "unit": null,
+    "id": "mo.visionario.projecoes.intermediate.2",
+    "band": "visionario",
+    "difficulty": "intermediate",
+    "variant": 2,
+    "usage": "practice",
+    "referenceLabel": "Intermediário · Desafio 182",
+    "choices": ["Perto do Equador", "Perto da latitude 40°", "Perto do polo", "No mapa inteiro"]
+  },
+  {
+    "topic": "projecoes",
+    "prompt": "No mapa de Mercator, 1 cm no Equador vale 400 km. Na latitude 60°, ele estica a largura 2 vezes. Um navio anda 10 cm no mapa, sempre a 60°. Quantos km são?",
+    "answer": "2000",
+    "value": 2000,
+    "kind": "numeric",
+    "solution": "No Equador seriam 10 × 400 = 4.000 km. A 60° é a metade: 2.000 km.",
+    "hints": [
+      "No Equador, quantos km seriam 10 cm?",
+      "Seriam 4.000 km. A 60°, o mapa esticou 2 vezes. A distância de verdade é maior ou menor?"
+    ],
+    "unit": null,
+    "id": "mo.visionario.projecoes.intermediate.3",
+    "band": "visionario",
+    "difficulty": "intermediate",
+    "variant": 3,
+    "usage": "practice",
+    "referenceLabel": "Intermediário · Desafio 183"
+  },
+  {
+    "topic": "probabilidade",
+    "prompt": "Dois dados são lançados. Qual é a chance de o maior número ser 4? Responda com uma fração.",
+    "answer": "7/36",
+    "value": 0.19444444444444445,
+    "kind": "numeric",
+    "solution": "16 pares vão até 4, e 9 vão até 3: 16 − 9 = 7 têm o 4 como maior. A chance é 7/36.",
+    "hints": [
+      "Em quantos dos 36 pares os dois números vão só até 4?",
+      "São 16 pares até 4. Tire os 9 que vão só até 3."
+    ],
+    "unit": null,
+    "id": "mo.visionario.probabilidade.advanced.2",
+    "band": "visionario",
+    "difficulty": "advanced",
+    "variant": 2,
+    "usage": "practice",
+    "referenceLabel": "Avançado · Desafio 95"
+  },
+  {
+    "topic": "probabilidade",
+    "prompt": "Você lança uma moeda. Se der cara, lança um dado. Se der coroa, lança outra moeda. Qual é a chance de sair 6 no dado? Responda com uma fração.",
+    "answer": "1/12",
+    "value": 0.08333333333333333,
+    "kind": "numeric",
+    "solution": "1/2 de chance de dar cara, vezes 1/6 de sair 6: 1/12.",
+    "hints": [
+      "Qual é a chance de chegar ao dado?",
+      "É 1/2. Depois, a chance do 6 é 1/6. Multiplique."
+    ],
+    "unit": null,
+    "id": "mo.visionario.probabilidade.advanced.3",
+    "band": "visionario",
+    "difficulty": "advanced",
+    "variant": 3,
+    "usage": "practice",
+    "referenceLabel": "Avançado · Desafio 96"
+  },
+  {
+    "topic": "probabilidade",
+    "prompt": "Uma fábrica tem duas máquinas. A 1ª faz 60% das peças, e 2% delas saem com defeito. A 2ª faz o resto, e 5% saem com defeito. Que porcentagem das peças tem defeito?",
+    "answer": "3.2",
+    "value": 3.2,
+    "kind": "numeric",
+    "solution": "Em 1.000 peças, 12 com defeito são da 1ª e 20 da 2ª. São 32 em 1.000, ou 3,2%.",
+    "hints": [
+      "Pense em 1.000 peças. Quantas vêm de cada máquina?",
+      "São 600 e 400. Quanto é 2% de 600? E 5% de 400?"
+    ],
+    "unit": null,
+    "id": "mo.visionario.probabilidade.advanced.4",
+    "band": "visionario",
+    "difficulty": "advanced",
+    "variant": 4,
+    "usage": "practice",
+    "referenceLabel": "Avançado · Desafio 97"
+  },
+  {
+    "topic": "condicional",
+    "prompt": "Um prêmio está atrás de uma de 3 portas. Você escolhe uma. O apresentador, que sabe onde ele está, abre outra porta, vazia. Trocando de porta, qual é a chance de ganhar? Responda com uma fração.",
+    "answer": "2/3",
+    "value": 0.6666666666666666,
+    "kind": "numeric",
+    "solution": "A primeira escolha erra em 2 dos 3 casos. Nesses, trocar leva ao prêmio: 2/3.",
+    "hints": [
+      "Sem trocar, em quantos dos 3 casos você ganha?",
+      "Quando a primeira escolha erra, a porta que sobra tem o prêmio. Qual é a chance de errar a primeira?"
+    ],
+    "unit": null,
+    "id": "mo.visionario.condicional.advanced.2",
+    "band": "visionario",
+    "difficulty": "advanced",
+    "variant": 2,
+    "usage": "practice",
+    "referenceLabel": "Avançado · Desafio 98"
+  },
+  {
+    "topic": "planilha",
+    "prompt": "Numa planilha, a coluna A tem os ganhos 100, 50 e 0. A coluna B tem as chances 0,2, 0,3 e 0,5. A célula C1 soma A * B de cada linha. Que número ela mostra?",
+    "answer": "35",
+    "value": 35,
+    "kind": "numeric",
+    "solution": "100 × 0,2 = 20, 50 × 0,3 = 15 e 0 × 0,5 = 0. A soma é 35, o ganho médio.",
+    "hints": [
+      "O sinal * quer dizer vezes. Quanto dá a 1ª linha, 100 × 0,2?",
+      "A 1ª linha dá 20, e a 2ª, 50 × 0,3. Some as três."
+    ],
+    "unit": null,
+    "id": "mo.visionario.planilha.advanced.1",
+    "band": "visionario",
+    "difficulty": "advanced",
+    "variant": 1,
+    "usage": "practice",
+    "referenceLabel": "Avançado · Desafio 99"
+  },
+  {
+    "topic": "planilha",
+    "prompt": "A chance de um celular de R$ 2.000 ser roubado num ano é 5%. O seguro custa R$ 160 por ano e paga o celular. Em média, quantos reais a empresa ganha por cliente?",
+    "answer": "60",
+    "value": 60,
+    "kind": "numeric",
+    "solution": "Em média, ela paga 5% de 2.000 = 100 reais. 160 − 100 = 60 reais.",
+    "hints": [
+      "Em 100 clientes, quantos têm o celular roubado? Quanto a empresa paga?",
+      "Ela paga 5 × 2.000 e recebe 100 × 160. Divida a diferença por 100."
+    ],
+    "unit": null,
+    "id": "mo.visionario.planilha.advanced.2",
+    "band": "visionario",
+    "difficulty": "advanced",
+    "variant": 2,
+    "usage": "practice",
+    "referenceLabel": "Avançado · Desafio 100"
+  },
+  {
+    "topic": "cubos",
+    "prompt": "Um cubo de 10 × 10 × 10 cubinhos foi pintado por fora. Quantos cubinhos têm pelo menos uma face pintada?",
+    "answer": "488",
+    "value": 488,
+    "kind": "numeric",
+    "solution": "Sem a casca, sobram 8 × 8 × 8 = 512. Com tinta são 1.000 − 512 = 488.",
+    "hints": [
+      "Conte primeiro os que não têm tinta. Que cubo sobra sem a casca?",
+      "Sem a casca, sobra um cubo de 8 × 8 × 8. Tire do total."
+    ],
+    "unit": null,
+    "id": "mo.visionario.cubos.advanced.2",
+    "band": "visionario",
+    "difficulty": "advanced",
+    "variant": 2,
+    "usage": "practice",
+    "referenceLabel": "Avançado · Desafio 101"
+  },
+  {
+    "topic": "cubos",
+    "prompt": "Um cubo foi pintado por fora e cortado em cubinhos iguais. 96 deles têm só 1 face pintada. Quantos cubinhos há ao todo?",
+    "answer": "216",
+    "value": 216,
+    "kind": "numeric",
+    "solution": "96 ÷ 6 = 16 por face, que é 4 × 4. Com a borda, a aresta tem 6: 6 × 6 × 6 = 216.",
+    "hints": [
+      "Esses 96 estão espalhados por 6 faces iguais. Quantos em cada uma?",
+      "São 16 por face, num quadrado de 4 × 4. Junte a borda para achar a aresta."
+    ],
+    "unit": null,
+    "id": "mo.visionario.cubos.advanced.3",
+    "band": "visionario",
+    "difficulty": "advanced",
+    "variant": 3,
+    "usage": "practice",
+    "referenceLabel": "Avançado · Desafio 102"
+  },
+  {
+    "topic": "projecoes",
+    "prompt": "Na latitude 45°, o mapa de Mercator multiplica a largura e a altura por √2. Por quanto ele multiplica a área?",
+    "answer": "2",
+    "value": 2,
+    "kind": "numeric",
+    "solution": "√2 × √2 = 2. A área aparece dobrada.",
+    "hints": ["A área é largura vezes altura. As duas mudam.", "Quanto é √2 × √2?"],
+    "unit": null,
+    "id": "mo.visionario.projecoes.advanced.1",
+    "band": "visionario",
+    "difficulty": "advanced",
+    "variant": 1,
+    "usage": "practice",
+    "referenceLabel": "Avançado · Desafio 103"
+  },
+  {
+    "topic": "projecoes",
+    "prompt": "Um mapa cilíndrico guarda as áreas. Na latitude 60°, ele multiplica a largura por 2. Por quanto ele multiplica a altura? Responda com uma fração.",
+    "answer": "0.5",
+    "value": 0.5,
+    "kind": "numeric",
+    "solution": "Para a área ficar igual, 2 × 1/2 = 1. A altura cai pela metade, e as terras ficam achatadas.",
+    "hints": [
+      "Para a área não mudar, o que a altura precisa fazer quando a largura dobra?",
+      "2 vezes que número dá 1?"
+    ],
+    "unit": null,
+    "id": "mo.visionario.projecoes.advanced.2",
+    "band": "visionario",
+    "difficulty": "advanced",
+    "variant": 2,
+    "usage": "practice",
+    "referenceLabel": "Avançado · Desafio 104"
+  },
+  {
+    "topic": "projecoes",
+    "prompt": "Duas cidades estão na mesma latitude, no norte. No mapa de Mercator, a reta entre elas segue essa latitude. Como aparece nele o caminho mais curto do globo?",
+    "answer": "Como uma curva que sobe para o polo",
+    "value": null,
+    "kind": "choice",
+    "solution": "No globo, o caminho mais curto passa mais perto do polo. No mapa, ele vira uma curva que sobe.",
+    "hints": [
+      "Olhe o globo pelo polo. De que lado passa o caminho mais curto?",
+      "Ele passa mais perto do polo que a linha da latitude. Para que lado isso fica no mapa?"
+    ],
+    "unit": null,
+    "id": "mo.visionario.projecoes.advanced.3",
+    "band": "visionario",
+    "difficulty": "advanced",
+    "variant": 3,
+    "usage": "practice",
+    "referenceLabel": "Avançado · Desafio 105",
+    "choices": [
+      "Como essa mesma reta",
+      "Como uma curva que desce para o Equador",
+      "Como uma curva que sobe para o polo",
+      "Não dá para desenhar nesse mapa"
+    ]
   }
 ]

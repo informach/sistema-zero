@@ -2,6 +2,7 @@
 // Adaptado de informach/informach-apps, Missão Saber, e26917c48774e10cd3587b060056de831790f597.
 import { z } from 'zod'
 import type { ToolLaunch, ToolModule } from '../types'
+import { cenaDoVisionario, linhaDoVisionario } from '../visionario'
 import { ensureMode } from './common'
 import { matchingTool } from './matching'
 import { processTool } from './processes'
@@ -248,6 +249,8 @@ export function logicDefinition(launch: ToolLaunch) {
   return definition
 }
 export function proofScene(launch: ToolLaunch): ProofScene {
+  const propria = cenaDoVisionario(launch)
+  if (propria) return propria
   const shift = launch.variant
   if (launch.mode === 'inducao-somas-desigualdades' && shift === 1)
     return {
@@ -462,6 +465,8 @@ export function orderValid(launch: ToolLaunch, order: readonly string[]) {
         order.indexOf('Raposa') < order.indexOf('Gato')
 }
 export function truthValue(launch: ToolLaunch, p: boolean, q: boolean, r: boolean) {
+  const propria = linhaDoVisionario(launch, p, q)
+  if (propria !== undefined) return propria
   switch (launch.mode) {
     case 'conectivos-basicos':
       return launch.variant === 0 ? p && q : p || q
@@ -513,20 +518,41 @@ export function counterexample(launch: ToolLaunch, value: number) {
     valid: divisor !== null,
   }
 }
-export function quantifierChoices(launch: ToolLaunch) {
-  return launch.mode === 'quantificadores'
-    ? [
-        'Nenhum aluno resolveu um problema',
-        'Existe um aluno que não resolveu nenhum problema',
-        'Todos resolveram todos os problemas',
-        'Existe um problema que ninguém resolveu',
-      ]
-    : [
-        'Nenhum aluno resolveu nenhum problema',
-        'Todos resolveram pelo menos um problema',
-        'Para cada aluno, existe um problema que ele não resolveu',
-        'Existe um problema que ninguém resolveu',
-      ]
+/** Cada variante nega outra frase: a segunda troca quem é “todo” e quem é “existe”. */
+const quantifierOptions: Readonly<Record<string, readonly (readonly string[])[]>> = {
+  quantificadores: [
+    [
+      'Nenhum aluno resolveu um problema',
+      'Existe um aluno que não resolveu nenhum problema',
+      'Todos resolveram todos os problemas',
+      'Existe um problema que ninguém resolveu',
+    ],
+    [
+      'Todos os alunos resolveram todos os problemas',
+      'Cada aluno resolveu pelo menos um problema',
+      'Cada problema foi resolvido por pelo menos um aluno',
+      'Nenhum aluno resolveu nenhum problema',
+    ],
+  ],
+  'quantificadores-negacao': [
+    [
+      'Nenhum aluno resolveu nenhum problema',
+      'Todos resolveram pelo menos um problema',
+      'Para cada aluno, existe um problema que ele não resolveu',
+      'Existe um problema que ninguém resolveu',
+    ],
+    [
+      'Nenhum aluno resolveu nenhum problema',
+      'Todos os alunos resolveram pelo menos um problema',
+      'Para cada aluno, existe um problema que ele não resolveu',
+      'Para cada problema, existe um aluno que não o resolveu',
+    ],
+  ],
+}
+export function quantifierChoices(launch: ToolLaunch): string[] {
+  const choices = quantifierOptions[launch.mode]?.[launch.variant]
+  if (!choices) throw new Error('Negação não definida.')
+  return [...choices]
 }
 const deductionTool: ToolModule = {
   family: 'L15',

@@ -1192,7 +1192,7 @@
                         },
                         "activity": {
                           "title": "Distribuir objetos iguais",
-                          "prompt": "De quantos jeitos dá para dividir fichas iguais nas caixas? Uma caixa pode ficar vazia.",
+                          "prompt": "De quantos jeitos dá para dividir fichas iguais nas caixas? Nenhuma caixa pode ficar vazia.",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Descreva como organizou a contagem e por que nenhum caso foi repetido ou esquecido.",
@@ -1200,9 +1200,9 @@
                         },
                         "initialState": {
                           "kind": "distribution",
-                          "balls": 5,
+                          "balls": 6,
                           "boxes": 3,
-                          "minimum": 0,
+                          "minimum": 1,
                           "selected": []
                         }
                       }
@@ -1314,7 +1314,7 @@
                         },
                         "activity": {
                           "title": "Distribuir objetos iguais",
-                          "prompt": "De quantos jeitos dá para dividir fichas iguais nas caixas? Uma caixa pode ficar vazia.",
+                          "prompt": "De quantos jeitos dá para dividir fichas iguais nas caixas? Nenhuma caixa pode ficar vazia.",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Descreva como organizou a contagem e por que nenhum caso foi repetido ou esquecido.",
@@ -1322,9 +1322,9 @@
                         },
                         "initialState": {
                           "kind": "distribution",
-                          "balls": 5,
+                          "balls": 6,
                           "boxes": 3,
-                          "minimum": 0,
+                          "minimum": 1,
                           "selected": []
                         }
                       }
@@ -1517,7 +1517,7 @@
                       "launch": {
                         "family": "L13",
                         "mode": "uniao-complemento-independencia",
-                        "grade": 11,
+                        "grade": 12,
                         "variant": 0
                       },
                       "activity": {
@@ -1543,12 +1543,12 @@
                         "launch": {
                           "family": "L13",
                           "mode": "uniao-complemento-independencia",
-                          "grade": 11,
+                          "grade": 12,
                           "variant": 1
                         },
                         "activity": {
                           "title": "Pelo menos uma, pela união ou pelo complemento",
-                          "prompt": "Saem duas fichas da urna. Qual é a chance de sair pelo menos uma vermelha?",
+                          "prompt": "Saem duas fichas da urna. Qual é a chance de as duas terem a mesma cor?",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -1647,7 +1647,7 @@
                       "launch": {
                         "family": "L13",
                         "mode": "uniao-complemento-independencia",
-                        "grade": 11,
+                        "grade": 12,
                         "variant": 0
                       },
                       "activity": {
@@ -1673,12 +1673,12 @@
                         "launch": {
                           "family": "L13",
                           "mode": "uniao-complemento-independencia",
-                          "grade": 11,
+                          "grade": 12,
                           "variant": 1
                         },
                         "activity": {
                           "title": "Pelo menos uma, pela união ou pelo complemento",
-                          "prompt": "Saem duas fichas da urna. Qual é a chance de sair pelo menos uma vermelha?",
+                          "prompt": "Saem duas fichas da urna. Qual é a chance de as duas terem a mesma cor?",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -1885,7 +1885,7 @@
                       "launch": {
                         "family": "L13",
                         "mode": "valor-esperado-e-risco",
-                        "grade": 11,
+                        "grade": 12,
                         "variant": 0
                       },
                       "activity": {
@@ -1911,16 +1911,16 @@
                         "launch": {
                           "family": "L13",
                           "mode": "valor-esperado-e-risco",
-                          "grade": 11,
+                          "grade": 12,
                           "variant": 1
                         },
                         "activity": {
                           "title": "Resultado médio e resultado de uma rodada",
-                          "prompt": "A rodada é paga sempre. Se saírem duas vermelhas, há um prêmio. Quanto se ganha, em média, por rodada?",
+                          "prompt": "A rodada é paga sempre, e o prêmio só sai com duas vermelhas. Que prêmio, em reais, deixa o ganho médio em zero?",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
-                          "answerLabel": "Ganho líquido esperado em R$",
+                          "answerLabel": "Prêmio em R$",
                           "answerHint": "Aceita valor negativo; use reais, sem precisar escrever R$.",
                           "inputSymbols": ["decimal", "fraction", "negative"]
                         },
@@ -2015,7 +2015,7 @@
                       "launch": {
                         "family": "L13",
                         "mode": "valor-esperado-e-risco",
-                        "grade": 11,
+                        "grade": 12,
                         "variant": 0
                       },
                       "activity": {
@@ -2041,16 +2041,16 @@
                         "launch": {
                           "family": "L13",
                           "mode": "valor-esperado-e-risco",
-                          "grade": 11,
+                          "grade": 12,
                           "variant": 1
                         },
                         "activity": {
                           "title": "Resultado médio e resultado de uma rodada",
-                          "prompt": "A rodada é paga sempre. Se saírem duas vermelhas, há um prêmio. Quanto se ganha, em média, por rodada?",
+                          "prompt": "A rodada é paga sempre, e o prêmio só sai com duas vermelhas. Que prêmio, em reais, deixa o ganho médio em zero?",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
-                          "answerLabel": "Ganho líquido esperado em R$",
+                          "answerLabel": "Prêmio em R$",
                           "answerHint": "Aceita valor negativo; use reais, sem precisar escrever R$.",
                           "inputSymbols": ["decimal", "fraction", "negative"]
                         },
@@ -2253,7 +2253,7 @@
                       "launch": {
                         "family": "L15",
                         "mode": "argumento-completo",
-                        "grade": 10,
+                        "grade": 12,
                         "variant": 0
                       },
                       "activity": {
@@ -2273,7 +2273,7 @@
                         "launch": {
                           "family": "L15",
                           "mode": "argumento-completo",
-                          "grade": 10,
+                          "grade": 12,
                           "variant": 1
                         },
                         "activity": {
@@ -2295,14 +2295,14 @@
                       "engineVersion": "missao-saber-labs-e26917c-v1",
                       "explanation": "Sua investigação foi registrada. Compare a montagem e o novo caso com os pontos para reflexão.",
                       "rubric": [
-                        "Declarar um inteiro arbitrário",
-                        "Cobrir todos os casos do domínio",
-                        "Conectar cada etapa à conclusão"
+                        "Você usou uma letra para um inteiro qualquer, e não um número só?",
+                        "Você falou do caso par e do caso ímpar?",
+                        "Você disse por que um fator par já basta?"
                       ],
                       "transferRubric": [
-                        "Declarar um inteiro arbitrário",
-                        "Cobrir todos os casos do domínio",
-                        "Conectar cada etapa à conclusão"
+                        "Você escreveu o ímpar com uma letra, como 2k + 1?",
+                        "Você abriu o quadrado inteiro?",
+                        "Você disse por que par mais 1 é ímpar?"
                       ]
                     },
                     "provenance": {
@@ -2371,7 +2371,7 @@
                       "launch": {
                         "family": "L15",
                         "mode": "argumento-completo",
-                        "grade": 10,
+                        "grade": 12,
                         "variant": 0
                       },
                       "activity": {
@@ -2391,7 +2391,7 @@
                         "launch": {
                           "family": "L15",
                           "mode": "argumento-completo",
-                          "grade": 10,
+                          "grade": 12,
                           "variant": 1
                         },
                         "activity": {
@@ -2413,14 +2413,14 @@
                       "engineVersion": "missao-saber-labs-e26917c-v1",
                       "explanation": "Sua investigação foi registrada. Compare a montagem e o novo caso com os pontos para reflexão.",
                       "rubric": [
-                        "Declarar um inteiro arbitrário",
-                        "Cobrir todos os casos do domínio",
-                        "Conectar cada etapa à conclusão"
+                        "Você usou uma letra para um inteiro qualquer, e não um número só?",
+                        "Você falou do caso par e do caso ímpar?",
+                        "Você disse por que um fator par já basta?"
                       ],
                       "transferRubric": [
-                        "Declarar um inteiro arbitrário",
-                        "Cobrir todos os casos do domínio",
-                        "Conectar cada etapa à conclusão"
+                        "Você escreveu o ímpar com uma letra, como 2k + 1?",
+                        "Você abriu o quadrado inteiro?",
+                        "Você disse por que par mais 1 é ímpar?"
                       ]
                     },
                     "provenance": {
@@ -2591,7 +2591,7 @@
                       "launch": {
                         "family": "L15",
                         "mode": "auto-referencia",
-                        "grade": 12,
+                        "grade": 11,
                         "variant": 0
                       },
                       "activity": {
@@ -2613,17 +2613,16 @@
                         "launch": {
                           "family": "L15",
                           "mode": "auto-referencia",
-                          "grade": 12,
+                          "grade": 11,
                           "variant": 1
                         },
                         "activity": {
                           "title": "Uma fala sobre quem a diz",
-                          "prompt": "Helena diz “eu sempre minto”. Júlio diz “Helena fala a verdade”. As falas combinam com a linha marcada: verdadeiro ou falso?",
+                          "prompt": "Helena diz “eu sempre falo a verdade”. Júlio diz “Helena mente”. Em quantas das 4 linhas as duas falas combinam?",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
-                          "answerLabel": "Sua conclusão",
-                          "choices": ["Verdadeiro", "Falso"]
+                          "answerLabel": "Quantidade de linhas"
                         },
                         "initialState": {
                           "kind": "truth",
@@ -2713,7 +2712,7 @@
                       "launch": {
                         "family": "L15",
                         "mode": "auto-referencia",
-                        "grade": 12,
+                        "grade": 11,
                         "variant": 0
                       },
                       "activity": {
@@ -2735,17 +2734,16 @@
                         "launch": {
                           "family": "L15",
                           "mode": "auto-referencia",
-                          "grade": 12,
+                          "grade": 11,
                           "variant": 1
                         },
                         "activity": {
                           "title": "Uma fala sobre quem a diz",
-                          "prompt": "Helena diz “eu sempre minto”. Júlio diz “Helena fala a verdade”. As falas combinam com a linha marcada: verdadeiro ou falso?",
+                          "prompt": "Helena diz “eu sempre falo a verdade”. Júlio diz “Helena mente”. Em quantas das 4 linhas as duas falas combinam?",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
-                          "answerLabel": "Sua conclusão",
-                          "choices": ["Verdadeiro", "Falso"]
+                          "answerLabel": "Quantidade de linhas"
                         },
                         "initialState": {
                           "kind": "truth",
@@ -2943,7 +2941,7 @@
                       "launch": {
                         "family": "L15",
                         "mode": "base-e-passo",
-                        "grade": 11,
+                        "grade": 12,
                         "variant": 0
                       },
                       "activity": {
@@ -2963,7 +2961,7 @@
                         "launch": {
                           "family": "L15",
                           "mode": "base-e-passo",
-                          "grade": 11,
+                          "grade": 12,
                           "variant": 1
                         },
                         "activity": {
@@ -2985,16 +2983,16 @@
                       "engineVersion": "missao-saber-labs-e26917c-v1",
                       "explanation": "Sua investigação foi registrada. Compare a montagem e o novo caso com os pontos para reflexão.",
                       "rubric": [
-                        "Verificar a base n = 1",
-                        "Usar a hipótese apenas para n",
-                        "Demonstrar o passo n → n + 1",
-                        "Explicitar o domínio n ≥ 1"
+                        "Você mostrou que a regra vale para n = 1?",
+                        "Você supôs a regra só para n, e não para todos?",
+                        "Você mostrou que somar 2n + 1 leva ao caso seguinte?",
+                        "Você disse a partir de que n a regra vale?"
                       ],
                       "transferRubric": [
-                        "Verificar a base n = 1",
-                        "Usar a hipótese apenas para n",
-                        "Demonstrar o passo n → n + 1",
-                        "Explicitar o domínio n ≥ 1"
+                        "Você mostrou que a regra vale para n = 1?",
+                        "Você supôs a regra só para n, e não para todos?",
+                        "Você mostrou que somar 2(n + 1) leva ao caso seguinte?",
+                        "Você disse a partir de que n a regra vale?"
                       ]
                     },
                     "provenance": {
@@ -3063,7 +3061,7 @@
                       "launch": {
                         "family": "L15",
                         "mode": "base-e-passo",
-                        "grade": 11,
+                        "grade": 12,
                         "variant": 0
                       },
                       "activity": {
@@ -3083,7 +3081,7 @@
                         "launch": {
                           "family": "L15",
                           "mode": "base-e-passo",
-                          "grade": 11,
+                          "grade": 12,
                           "variant": 1
                         },
                         "activity": {
@@ -3105,16 +3103,16 @@
                       "engineVersion": "missao-saber-labs-e26917c-v1",
                       "explanation": "Sua investigação foi registrada. Compare a montagem e o novo caso com os pontos para reflexão.",
                       "rubric": [
-                        "Verificar a base n = 1",
-                        "Usar a hipótese apenas para n",
-                        "Demonstrar o passo n → n + 1",
-                        "Explicitar o domínio n ≥ 1"
+                        "Você mostrou que a regra vale para n = 1?",
+                        "Você supôs a regra só para n, e não para todos?",
+                        "Você mostrou que somar 2n + 1 leva ao caso seguinte?",
+                        "Você disse a partir de que n a regra vale?"
                       ],
                       "transferRubric": [
-                        "Verificar a base n = 1",
-                        "Usar a hipótese apenas para n",
-                        "Demonstrar o passo n → n + 1",
-                        "Explicitar o domínio n ≥ 1"
+                        "Você mostrou que a regra vale para n = 1?",
+                        "Você supôs a regra só para n, e não para todos?",
+                        "Você mostrou que somar 2(n + 1) leva ao caso seguinte?",
+                        "Você disse a partir de que n a regra vale?"
                       ]
                     },
                     "provenance": {
@@ -3291,7 +3289,7 @@
                       "launch": {
                         "family": "L15",
                         "mode": "casos-e-absurdo",
-                        "grade": 11,
+                        "grade": 12,
                         "variant": 0
                       },
                       "activity": {
@@ -3311,7 +3309,7 @@
                         "launch": {
                           "family": "L15",
                           "mode": "casos-e-absurdo",
-                          "grade": 11,
+                          "grade": 12,
                           "variant": 1
                         },
                         "activity": {
@@ -3333,14 +3331,14 @@
                       "engineVersion": "missao-saber-labs-e26917c-v1",
                       "explanation": "Sua investigação foi registrada. Compare a montagem e o novo caso com os pontos para reflexão.",
                       "rubric": [
-                        "Declarar a suposição",
-                        "Construir outro racional positivo",
-                        "Identificar a contradição exata"
+                        "Você começou supondo que a menor fração existe?",
+                        "Você mostrou outra fração positiva, menor que ela?",
+                        "Você disse por que isso derruba a suposição?"
                       ],
                       "transferRubric": [
-                        "Declarar a suposição",
-                        "Construir outro racional positivo",
-                        "Identificar a contradição exata"
+                        "Você começou supondo que a soma é uma fração?",
+                        "Você deixou o √2 sozinho num dos lados?",
+                        "Você disse por que isso derruba a suposição?"
                       ]
                     },
                     "provenance": {
@@ -3409,7 +3407,7 @@
                       "launch": {
                         "family": "L15",
                         "mode": "casos-e-absurdo",
-                        "grade": 11,
+                        "grade": 12,
                         "variant": 0
                       },
                       "activity": {
@@ -3429,7 +3427,7 @@
                         "launch": {
                           "family": "L15",
                           "mode": "casos-e-absurdo",
-                          "grade": 11,
+                          "grade": 12,
                           "variant": 1
                         },
                         "activity": {
@@ -3451,14 +3449,14 @@
                       "engineVersion": "missao-saber-labs-e26917c-v1",
                       "explanation": "Sua investigação foi registrada. Compare a montagem e o novo caso com os pontos para reflexão.",
                       "rubric": [
-                        "Declarar a suposição",
-                        "Construir outro racional positivo",
-                        "Identificar a contradição exata"
+                        "Você começou supondo que a menor fração existe?",
+                        "Você mostrou outra fração positiva, menor que ela?",
+                        "Você disse por que isso derruba a suposição?"
                       ],
                       "transferRubric": [
-                        "Declarar a suposição",
-                        "Construir outro racional positivo",
-                        "Identificar a contradição exata"
+                        "Você começou supondo que a soma é uma fração?",
+                        "Você deixou o √2 sozinho num dos lados?",
+                        "Você disse por que isso derruba a suposição?"
                       ]
                     },
                     "provenance": {
@@ -3635,7 +3633,7 @@
                       "launch": {
                         "family": "L15",
                         "mode": "escrever-prova",
-                        "grade": 11,
+                        "grade": 12,
                         "variant": 0
                       },
                       "activity": {
@@ -3655,7 +3653,7 @@
                         "launch": {
                           "family": "L15",
                           "mode": "escrever-prova",
-                          "grade": 11,
+                          "grade": 12,
                           "variant": 1
                         },
                         "activity": {
@@ -3677,14 +3675,14 @@
                       "engineVersion": "missao-saber-labs-e26917c-v1",
                       "explanation": "Sua investigação foi registrada. Compare a montagem e o novo caso com os pontos para reflexão.",
                       "rubric": [
-                        "Declarar um inteiro arbitrário",
-                        "Cobrir todos os casos do domínio",
-                        "Conectar cada etapa à conclusão"
+                        "Você usou uma letra para um inteiro qualquer?",
+                        "Você falou do caso par e do caso ímpar?",
+                        "Você disse por que não falta nenhum caso?"
                       ],
                       "transferRubric": [
-                        "Declarar um inteiro arbitrário",
-                        "Cobrir todos os casos do domínio",
-                        "Conectar cada etapa à conclusão"
+                        "Você separou os dois restos possíveis de n?",
+                        "Você abriu os dois quadrados?",
+                        "Você disse por que não falta nenhum caso?"
                       ]
                     },
                     "provenance": {
@@ -3753,7 +3751,7 @@
                       "launch": {
                         "family": "L15",
                         "mode": "escrever-prova",
-                        "grade": 11,
+                        "grade": 12,
                         "variant": 0
                       },
                       "activity": {
@@ -3773,7 +3771,7 @@
                         "launch": {
                           "family": "L15",
                           "mode": "escrever-prova",
-                          "grade": 11,
+                          "grade": 12,
                           "variant": 1
                         },
                         "activity": {
@@ -3795,14 +3793,14 @@
                       "engineVersion": "missao-saber-labs-e26917c-v1",
                       "explanation": "Sua investigação foi registrada. Compare a montagem e o novo caso com os pontos para reflexão.",
                       "rubric": [
-                        "Declarar um inteiro arbitrário",
-                        "Cobrir todos os casos do domínio",
-                        "Conectar cada etapa à conclusão"
+                        "Você usou uma letra para um inteiro qualquer?",
+                        "Você falou do caso par e do caso ímpar?",
+                        "Você disse por que não falta nenhum caso?"
                       ],
                       "transferRubric": [
-                        "Declarar um inteiro arbitrário",
-                        "Cobrir todos os casos do domínio",
-                        "Conectar cada etapa à conclusão"
+                        "Você separou os dois restos possíveis de n?",
+                        "Você abriu os dois quadrados?",
+                        "Você disse por que não falta nenhum caso?"
                       ]
                     },
                     "provenance": {
@@ -3979,7 +3977,7 @@
                       "launch": {
                         "family": "L15",
                         "mode": "inducao",
-                        "grade": 11,
+                        "grade": 12,
                         "variant": 0
                       },
                       "activity": {
@@ -3999,7 +3997,7 @@
                         "launch": {
                           "family": "L15",
                           "mode": "inducao",
-                          "grade": 11,
+                          "grade": 12,
                           "variant": 1
                         },
                         "activity": {
@@ -4021,14 +4019,14 @@
                       "engineVersion": "missao-saber-labs-e26917c-v1",
                       "explanation": "Sua investigação foi registrada. Compare a montagem e o novo caso com os pontos para reflexão.",
                       "rubric": [
-                        "Identificar base e hipótese",
-                        "Acrescentar o termo n + 1",
-                        "Fatorar sem supor o resultado desejado"
+                        "Você mostrou que a regra vale para n = 1?",
+                        "Você somou n + 1 ao que já estava suposto?",
+                        "Você fez a conta até chegar a (n + 1)(n + 2)/2?"
                       ],
                       "transferRubric": [
-                        "Identificar base e hipótese",
-                        "Acrescentar o termo n + 1",
-                        "Fatorar sem supor o resultado desejado"
+                        "Você mostrou que a regra vale para n = 1?",
+                        "Você somou 2ⁿ⁺¹ ao que já estava suposto?",
+                        "Você disse por que duas vezes 2ⁿ⁺¹ é 2ⁿ⁺²?"
                       ]
                     },
                     "provenance": {
@@ -4097,7 +4095,7 @@
                       "launch": {
                         "family": "L15",
                         "mode": "inducao",
-                        "grade": 11,
+                        "grade": 12,
                         "variant": 0
                       },
                       "activity": {
@@ -4117,7 +4115,7 @@
                         "launch": {
                           "family": "L15",
                           "mode": "inducao",
-                          "grade": 11,
+                          "grade": 12,
                           "variant": 1
                         },
                         "activity": {
@@ -4139,14 +4137,14 @@
                       "engineVersion": "missao-saber-labs-e26917c-v1",
                       "explanation": "Sua investigação foi registrada. Compare a montagem e o novo caso com os pontos para reflexão.",
                       "rubric": [
-                        "Identificar base e hipótese",
-                        "Acrescentar o termo n + 1",
-                        "Fatorar sem supor o resultado desejado"
+                        "Você mostrou que a regra vale para n = 1?",
+                        "Você somou n + 1 ao que já estava suposto?",
+                        "Você fez a conta até chegar a (n + 1)(n + 2)/2?"
                       ],
                       "transferRubric": [
-                        "Identificar base e hipótese",
-                        "Acrescentar o termo n + 1",
-                        "Fatorar sem supor o resultado desejado"
+                        "Você mostrou que a regra vale para n = 1?",
+                        "Você somou 2ⁿ⁺¹ ao que já estava suposto?",
+                        "Você disse por que duas vezes 2ⁿ⁺¹ é 2ⁿ⁺²?"
                       ]
                     },
                     "provenance": {
@@ -4323,7 +4321,7 @@
                       "launch": {
                         "family": "L15",
                         "mode": "inducao-quadrados",
-                        "grade": 11,
+                        "grade": 12,
                         "variant": 0
                       },
                       "activity": {
@@ -4343,7 +4341,7 @@
                         "launch": {
                           "family": "L15",
                           "mode": "inducao-quadrados",
-                          "grade": 11,
+                          "grade": 12,
                           "variant": 1
                         },
                         "activity": {
@@ -4365,16 +4363,16 @@
                       "engineVersion": "missao-saber-labs-e26917c-v1",
                       "explanation": "Sua investigação foi registrada. Compare a montagem e o novo caso com os pontos para reflexão.",
                       "rubric": [
-                        "Conferir a base",
-                        "Separar hipótese e conclusão",
-                        "Somar o quadrado do sucessor",
-                        "Justificar a fatoração"
+                        "Você mostrou que a regra vale para n = 1?",
+                        "Você supôs a regra só para n?",
+                        "Você somou (n + 1)² ao que já estava suposto?",
+                        "Você mostrou como a conta chega à regra de n + 1?"
                       ],
                       "transferRubric": [
-                        "Conferir a base",
-                        "Separar hipótese e conclusão",
-                        "Somar o quadrado do sucessor",
-                        "Justificar a fatoração"
+                        "Você mostrou que a regra vale para n = 1?",
+                        "Você supôs a regra só para n?",
+                        "Você somou (n + 1)³ ao que já estava suposto?",
+                        "Você mostrou como a conta chega à regra de n + 1?"
                       ]
                     },
                     "provenance": {
@@ -4443,7 +4441,7 @@
                       "launch": {
                         "family": "L15",
                         "mode": "inducao-quadrados",
-                        "grade": 11,
+                        "grade": 12,
                         "variant": 0
                       },
                       "activity": {
@@ -4463,7 +4461,7 @@
                         "launch": {
                           "family": "L15",
                           "mode": "inducao-quadrados",
-                          "grade": 11,
+                          "grade": 12,
                           "variant": 1
                         },
                         "activity": {
@@ -4485,16 +4483,16 @@
                       "engineVersion": "missao-saber-labs-e26917c-v1",
                       "explanation": "Sua investigação foi registrada. Compare a montagem e o novo caso com os pontos para reflexão.",
                       "rubric": [
-                        "Conferir a base",
-                        "Separar hipótese e conclusão",
-                        "Somar o quadrado do sucessor",
-                        "Justificar a fatoração"
+                        "Você mostrou que a regra vale para n = 1?",
+                        "Você supôs a regra só para n?",
+                        "Você somou (n + 1)² ao que já estava suposto?",
+                        "Você mostrou como a conta chega à regra de n + 1?"
                       ],
                       "transferRubric": [
-                        "Conferir a base",
-                        "Separar hipótese e conclusão",
-                        "Somar o quadrado do sucessor",
-                        "Justificar a fatoração"
+                        "Você mostrou que a regra vale para n = 1?",
+                        "Você supôs a regra só para n?",
+                        "Você somou (n + 1)³ ao que já estava suposto?",
+                        "Você mostrou como a conta chega à regra de n + 1?"
                       ]
                     },
                     "provenance": {
@@ -4677,7 +4675,7 @@
                       "launch": {
                         "family": "L15",
                         "mode": "inducao-somas-desigualdades",
-                        "grade": 11,
+                        "grade": 12,
                         "variant": 0
                       },
                       "activity": {
@@ -4697,7 +4695,7 @@
                         "launch": {
                           "family": "L15",
                           "mode": "inducao-somas-desigualdades",
-                          "grade": 11,
+                          "grade": 12,
                           "variant": 1
                         },
                         "activity": {
@@ -4719,17 +4717,17 @@
                       "engineVersion": "missao-saber-labs-e26917c-v1",
                       "explanation": "Sua investigação foi registrada. Compare a montagem e o novo caso com os pontos para reflexão.",
                       "rubric": [
-                        "Verificar a base n = 1",
-                        "Usar a hipótese apenas para n",
-                        "Demonstrar o passo n → n + 1",
-                        "Explicitar o domínio n ≥ 1"
+                        "Você mostrou que a regra vale para n = 1?",
+                        "Você supôs a regra só para n?",
+                        "Você achou n³ + 2n dentro da conta do caso seguinte?",
+                        "Você disse por que a soma dos dois pedaços se divide por 3?"
                       ],
                       "transferRubric": [
-                        "Verificar a base",
-                        "Usar a hipótese somente para n",
-                        "Justificar o sinal do multiplicador",
-                        "Comparar 2n + 2 com n + 2 usando o domínio",
-                        "Concluir o caso n + 1"
+                        "Você mostrou que a regra vale para n = 1?",
+                        "Você supôs a regra só para n?",
+                        "Você disse por que pode multiplicar os dois lados por 2?",
+                        "Você comparou 2n + 2 com n + 2?",
+                        "Você chegou à regra de n + 1?"
                       ]
                     },
                     "provenance": {
@@ -4798,7 +4796,7 @@
                       "launch": {
                         "family": "L15",
                         "mode": "inducao-somas-desigualdades",
-                        "grade": 11,
+                        "grade": 12,
                         "variant": 0
                       },
                       "activity": {
@@ -4818,7 +4816,7 @@
                         "launch": {
                           "family": "L15",
                           "mode": "inducao-somas-desigualdades",
-                          "grade": 11,
+                          "grade": 12,
                           "variant": 1
                         },
                         "activity": {
@@ -4840,17 +4838,17 @@
                       "engineVersion": "missao-saber-labs-e26917c-v1",
                       "explanation": "Sua investigação foi registrada. Compare a montagem e o novo caso com os pontos para reflexão.",
                       "rubric": [
-                        "Verificar a base n = 1",
-                        "Usar a hipótese apenas para n",
-                        "Demonstrar o passo n → n + 1",
-                        "Explicitar o domínio n ≥ 1"
+                        "Você mostrou que a regra vale para n = 1?",
+                        "Você supôs a regra só para n?",
+                        "Você achou n³ + 2n dentro da conta do caso seguinte?",
+                        "Você disse por que a soma dos dois pedaços se divide por 3?"
                       ],
                       "transferRubric": [
-                        "Verificar a base",
-                        "Usar a hipótese somente para n",
-                        "Justificar o sinal do multiplicador",
-                        "Comparar 2n + 2 com n + 2 usando o domínio",
-                        "Concluir o caso n + 1"
+                        "Você mostrou que a regra vale para n = 1?",
+                        "Você supôs a regra só para n?",
+                        "Você disse por que pode multiplicar os dois lados por 2?",
+                        "Você comparou 2n + 2 com n + 2?",
+                        "Você chegou à regra de n + 1?"
                       ]
                     },
                     "provenance": {
@@ -5027,7 +5025,7 @@
                       "launch": {
                         "family": "L15",
                         "mode": "justificar",
-                        "grade": 10,
+                        "grade": 12,
                         "variant": 0
                       },
                       "activity": {
@@ -5047,7 +5045,7 @@
                         "launch": {
                           "family": "L15",
                           "mode": "justificar",
-                          "grade": 10,
+                          "grade": 12,
                           "variant": 1
                         },
                         "activity": {
@@ -5069,14 +5067,14 @@
                       "engineVersion": "missao-saber-labs-e26917c-v1",
                       "explanation": "Sua investigação foi registrada. Compare a montagem e o novo caso com os pontos para reflexão.",
                       "rubric": [
-                        "Operar nos dois lados",
-                        "Justificar divisor não nulo",
-                        "Explicar reversibilidade"
+                        "Você escreveu a divisão com o quociente e o resto?",
+                        "Você disse por que o resto é só um número?",
+                        "Você explicou por que trocou x por 2?"
                       ],
                       "transferRubric": [
-                        "Operar nos dois lados",
-                        "Justificar divisor não nulo",
-                        "Explicar reversibilidade"
+                        "Você escreveu a divisão com o quociente e o resto?",
+                        "Você mostrou que P(3) é o resto?",
+                        "Você usou que P(3) é 0?"
                       ]
                     },
                     "provenance": {
@@ -5145,7 +5143,7 @@
                       "launch": {
                         "family": "L15",
                         "mode": "justificar",
-                        "grade": 10,
+                        "grade": 12,
                         "variant": 0
                       },
                       "activity": {
@@ -5165,7 +5163,7 @@
                         "launch": {
                           "family": "L15",
                           "mode": "justificar",
-                          "grade": 10,
+                          "grade": 12,
                           "variant": 1
                         },
                         "activity": {
@@ -5187,14 +5185,14 @@
                       "engineVersion": "missao-saber-labs-e26917c-v1",
                       "explanation": "Sua investigação foi registrada. Compare a montagem e o novo caso com os pontos para reflexão.",
                       "rubric": [
-                        "Operar nos dois lados",
-                        "Justificar divisor não nulo",
-                        "Explicar reversibilidade"
+                        "Você escreveu a divisão com o quociente e o resto?",
+                        "Você disse por que o resto é só um número?",
+                        "Você explicou por que trocou x por 2?"
                       ],
                       "transferRubric": [
-                        "Operar nos dois lados",
-                        "Justificar divisor não nulo",
-                        "Explicar reversibilidade"
+                        "Você escreveu a divisão com o quociente e o resto?",
+                        "Você mostrou que P(3) é o resto?",
+                        "Você usou que P(3) é 0?"
                       ]
                     },
                     "provenance": {
@@ -5365,7 +5363,7 @@
                       "launch": {
                         "family": "L15",
                         "mode": "prova",
-                        "grade": 11,
+                        "grade": 12,
                         "variant": 0
                       },
                       "activity": {
@@ -5385,7 +5383,7 @@
                         "launch": {
                           "family": "L15",
                           "mode": "prova",
-                          "grade": 11,
+                          "grade": 12,
                           "variant": 1
                         },
                         "activity": {
@@ -5407,14 +5405,14 @@
                       "engineVersion": "missao-saber-labs-e26917c-v1",
                       "explanation": "Sua investigação foi registrada. Compare a montagem e o novo caso com os pontos para reflexão.",
                       "rubric": [
-                        "Demonstrar colinearidade",
-                        "Comparar os dois deslocamentos",
-                        "Incluir segmentos horizontais, verticais e oblíquos"
+                        "Você calculou quanto se anda de A até M?",
+                        "Você comparou com o caminho de M até B?",
+                        "Você disse que M está na mesma reta de A e B?"
                       ],
                       "transferRubric": [
-                        "Demonstrar colinearidade",
-                        "Comparar os dois deslocamentos",
-                        "Incluir segmentos horizontais, verticais e oblíquos"
+                        "Você calculou o caminho de M até N?",
+                        "Você comparou com o caminho de Q até P?",
+                        "Você disse por que isso faz um paralelogramo?"
                       ]
                     },
                     "provenance": {
@@ -5483,7 +5481,7 @@
                       "launch": {
                         "family": "L15",
                         "mode": "prova",
-                        "grade": 11,
+                        "grade": 12,
                         "variant": 0
                       },
                       "activity": {
@@ -5503,7 +5501,7 @@
                         "launch": {
                           "family": "L15",
                           "mode": "prova",
-                          "grade": 11,
+                          "grade": 12,
                           "variant": 1
                         },
                         "activity": {
@@ -5525,14 +5523,14 @@
                       "engineVersion": "missao-saber-labs-e26917c-v1",
                       "explanation": "Sua investigação foi registrada. Compare a montagem e o novo caso com os pontos para reflexão.",
                       "rubric": [
-                        "Demonstrar colinearidade",
-                        "Comparar os dois deslocamentos",
-                        "Incluir segmentos horizontais, verticais e oblíquos"
+                        "Você calculou quanto se anda de A até M?",
+                        "Você comparou com o caminho de M até B?",
+                        "Você disse que M está na mesma reta de A e B?"
                       ],
                       "transferRubric": [
-                        "Demonstrar colinearidade",
-                        "Comparar os dois deslocamentos",
-                        "Incluir segmentos horizontais, verticais e oblíquos"
+                        "Você calculou o caminho de M até N?",
+                        "Você comparou com o caminho de Q até P?",
+                        "Você disse por que isso faz um paralelogramo?"
                       ]
                     },
                     "provenance": {
@@ -5709,7 +5707,7 @@
                       "launch": {
                         "family": "L15",
                         "mode": "provas-geometricas",
-                        "grade": 11,
+                        "grade": 12,
                         "variant": 0
                       },
                       "activity": {
@@ -5729,7 +5727,7 @@
                         "launch": {
                           "family": "L15",
                           "mode": "provas-geometricas",
-                          "grade": 11,
+                          "grade": 12,
                           "variant": 1
                         },
                         "activity": {
@@ -5751,14 +5749,14 @@
                       "engineVersion": "missao-saber-labs-e26917c-v1",
                       "explanation": "Sua investigação foi registrada. Compare a montagem e o novo caso com os pontos para reflexão.",
                       "rubric": [
-                        "Declarar a construção auxiliar",
-                        "Citar a relação de paralelas",
-                        "Evitar usar medidas de um único desenho como prova"
+                        "Você traçou a reta paralela ao lado BC?",
+                        "Você disse por que os ângulos de B e de C aparecem em A?",
+                        "Você explicou para qualquer triângulo, e não para um só?"
                       ],
                       "transferRubric": [
-                        "Declarar a construção auxiliar",
-                        "Citar a relação de paralelas",
-                        "Evitar usar medidas de um único desenho como prova"
+                        "Você ligou C ao centro do círculo?",
+                        "Você disse por que os lados OA, OB e OC são iguais?",
+                        "Você somou os ângulos do triângulo grande?"
                       ]
                     },
                     "provenance": {
@@ -5827,7 +5825,7 @@
                       "launch": {
                         "family": "L15",
                         "mode": "provas-geometricas",
-                        "grade": 11,
+                        "grade": 12,
                         "variant": 0
                       },
                       "activity": {
@@ -5847,7 +5845,7 @@
                         "launch": {
                           "family": "L15",
                           "mode": "provas-geometricas",
-                          "grade": 11,
+                          "grade": 12,
                           "variant": 1
                         },
                         "activity": {
@@ -5869,14 +5867,14 @@
                       "engineVersion": "missao-saber-labs-e26917c-v1",
                       "explanation": "Sua investigação foi registrada. Compare a montagem e o novo caso com os pontos para reflexão.",
                       "rubric": [
-                        "Declarar a construção auxiliar",
-                        "Citar a relação de paralelas",
-                        "Evitar usar medidas de um único desenho como prova"
+                        "Você traçou a reta paralela ao lado BC?",
+                        "Você disse por que os ângulos de B e de C aparecem em A?",
+                        "Você explicou para qualquer triângulo, e não para um só?"
                       ],
                       "transferRubric": [
-                        "Declarar a construção auxiliar",
-                        "Citar a relação de paralelas",
-                        "Evitar usar medidas de um único desenho como prova"
+                        "Você ligou C ao centro do círculo?",
+                        "Você disse por que os lados OA, OB e OC são iguais?",
+                        "Você somou os ângulos do triângulo grande?"
                       ]
                     },
                     "provenance": {
@@ -6053,7 +6051,7 @@
                       "launch": {
                         "family": "L15",
                         "mode": "revisar-prova",
-                        "grade": 11,
+                        "grade": 12,
                         "variant": 0
                       },
                       "activity": {
@@ -6073,7 +6071,7 @@
                         "launch": {
                           "family": "L15",
                           "mode": "revisar-prova",
-                          "grade": 11,
+                          "grade": 12,
                           "variant": 1
                         },
                         "activity": {
@@ -6095,14 +6093,14 @@
                       "engineVersion": "missao-saber-labs-e26917c-v1",
                       "explanation": "Sua investigação foi registrada. Compare a montagem e o novo caso com os pontos para reflexão.",
                       "rubric": [
-                        "Apontar o passo exato",
-                        "Verificar as condições de cada operação sob a hipótese",
-                        "Explicar por que as etapas anteriores não autorizam essa passagem"
+                        "Você apontou a linha que divide por a − b?",
+                        "Você disse quanto vale a − b nesta conta?",
+                        "Você disse por que não dá para dividir por esse número?"
                       ],
                       "transferRubric": [
-                        "Apontar o passo exato",
-                        "Verificar as condições de cada operação sob a hipótese",
-                        "Explicar por que as etapas anteriores não autorizam essa passagem"
+                        "Você apontou a linha que divide por a − b?",
+                        "Você disse quanto vale a − b nesta conta?",
+                        "Você disse por que não dá para dividir por esse número?"
                       ]
                     },
                     "provenance": {
@@ -6171,7 +6169,7 @@
                       "launch": {
                         "family": "L15",
                         "mode": "revisar-prova",
-                        "grade": 11,
+                        "grade": 12,
                         "variant": 0
                       },
                       "activity": {
@@ -6191,7 +6189,7 @@
                         "launch": {
                           "family": "L15",
                           "mode": "revisar-prova",
-                          "grade": 11,
+                          "grade": 12,
                           "variant": 1
                         },
                         "activity": {
@@ -6213,14 +6211,14 @@
                       "engineVersion": "missao-saber-labs-e26917c-v1",
                       "explanation": "Sua investigação foi registrada. Compare a montagem e o novo caso com os pontos para reflexão.",
                       "rubric": [
-                        "Apontar o passo exato",
-                        "Verificar as condições de cada operação sob a hipótese",
-                        "Explicar por que as etapas anteriores não autorizam essa passagem"
+                        "Você apontou a linha que divide por a − b?",
+                        "Você disse quanto vale a − b nesta conta?",
+                        "Você disse por que não dá para dividir por esse número?"
                       ],
                       "transferRubric": [
-                        "Apontar o passo exato",
-                        "Verificar as condições de cada operação sob a hipótese",
-                        "Explicar por que as etapas anteriores não autorizam essa passagem"
+                        "Você apontou a linha que divide por a − b?",
+                        "Você disse quanto vale a − b nesta conta?",
+                        "Você disse por que não dá para dividir por esse número?"
                       ]
                     },
                     "provenance": {
@@ -6391,7 +6389,7 @@
                       "launch": {
                         "family": "L15",
                         "mode": "validade-falacias",
-                        "grade": 12,
+                        "grade": 11,
                         "variant": 0
                       },
                       "activity": {
@@ -6413,12 +6411,12 @@
                         "launch": {
                           "family": "L15",
                           "mode": "validade-falacias",
-                          "grade": 12,
+                          "grade": 11,
                           "variant": 1
                         },
                         "activity": {
                           "title": "Uma conclusão pode não seguir",
-                          "prompt": "Ache uma linha em que ((P → Q) e Q) → P dá falso. Depois diga o valor da frase nessa linha.",
+                          "prompt": "Ache uma linha em que ((P ou Q) e P) → não Q dá falso. Depois diga o valor da frase nessa linha.",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -6513,7 +6511,7 @@
                       "launch": {
                         "family": "L15",
                         "mode": "validade-falacias",
-                        "grade": 12,
+                        "grade": 11,
                         "variant": 0
                       },
                       "activity": {
@@ -6535,12 +6533,12 @@
                         "launch": {
                           "family": "L15",
                           "mode": "validade-falacias",
-                          "grade": 12,
+                          "grade": 11,
                           "variant": 1
                         },
                         "activity": {
                           "title": "Uma conclusão pode não seguir",
-                          "prompt": "Ache uma linha em que ((P → Q) e Q) → P dá falso. Depois diga o valor da frase nessa linha.",
+                          "prompt": "Ache uma linha em que ((P ou Q) e P) → não Q dá falso. Depois diga o valor da frase nessa linha.",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -6737,7 +6735,7 @@
                       "launch": {
                         "family": "L15",
                         "mode": "verdade-mentira",
-                        "grade": 12,
+                        "grade": 11,
                         "variant": 0
                       },
                       "activity": {
@@ -6759,17 +6757,17 @@
                         "launch": {
                           "family": "L15",
                           "mode": "verdade-mentira",
-                          "grade": 12,
+                          "grade": 11,
                           "variant": 1
                         },
                         "activity": {
                           "title": "As falas combinam com os falantes?",
-                          "prompt": "Helena diz “Júlio mente”. Júlio diz “nós dois mentimos”. As falas combinam com a linha marcada: verdadeiro ou falso?",
+                          "prompt": "Helena diz “Júlio fala a verdade”. Júlio diz “só um de nós mente”. Ache a linha em que as duas falas combinam. Quem mente?",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
-                          "answerLabel": "Sua conclusão",
-                          "choices": ["Verdadeiro", "Falso"]
+                          "answerLabel": "Quem mente",
+                          "choices": ["Só Helena", "Só Júlio", "Os dois", "Ninguém"]
                         },
                         "initialState": {
                           "kind": "truth",
@@ -6859,7 +6857,7 @@
                       "launch": {
                         "family": "L15",
                         "mode": "verdade-mentira",
-                        "grade": 12,
+                        "grade": 11,
                         "variant": 0
                       },
                       "activity": {
@@ -6881,17 +6879,17 @@
                         "launch": {
                           "family": "L15",
                           "mode": "verdade-mentira",
-                          "grade": 12,
+                          "grade": 11,
                           "variant": 1
                         },
                         "activity": {
                           "title": "As falas combinam com os falantes?",
-                          "prompt": "Helena diz “Júlio mente”. Júlio diz “nós dois mentimos”. As falas combinam com a linha marcada: verdadeiro ou falso?",
+                          "prompt": "Helena diz “Júlio fala a verdade”. Júlio diz “só um de nós mente”. Ache a linha em que as duas falas combinam. Quem mente?",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
-                          "answerLabel": "Sua conclusão",
-                          "choices": ["Verdadeiro", "Falso"]
+                          "answerLabel": "Quem mente",
+                          "choices": ["Só Helena", "Só Júlio", "Os dois", "Ninguém"]
                         },
                         "initialState": {
                           "kind": "truth",

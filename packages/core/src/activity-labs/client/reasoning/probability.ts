@@ -2,6 +2,7 @@
 // Adaptado de informach/informach-apps, Missão Saber, e26917c48774e10cd3587b060056de831790f597.
 import { z } from 'zod'
 import type { ToolLaunch, ToolModule } from '../types'
+import { casoDoVisionario } from '../visionario'
 import { cardsTool } from './cards'
 import { ensureMode } from './common'
 import { diceTool } from './dice'
@@ -17,7 +18,7 @@ export const probabilitySchema = z
   })
   .strict()
 export type ProbabilityState = z.infer<typeof probabilitySchema>
-type Event = 'red' | 'both-red' | 'one-red' | 'any-red' | 'conditional' | 'gain'
+type Event = 'red' | 'both-red' | 'one-red' | 'any-red' | 'same-color' | 'conditional' | 'gain'
 export const probabilityDefinitions: Record<
   string,
   {
@@ -88,6 +89,8 @@ export function probabilityDefinition(launch: ToolLaunch) {
   ensureMode(launch, 'L13', Object.keys(probabilityDefinitions))
   const definition = probabilityDefinitions[launch.mode]
   if (!definition) throw new Error('Modelo de probabilidade não publicado.')
+  if (definition.event === 'any-red' && casoDoVisionario(launch))
+    return { ...definition, event: 'same-color' as const }
   return definition
 }
 export function parseProbability(launch: ToolLaunch, raw: unknown) {
@@ -140,7 +143,9 @@ export function probabilityOutcomes(launch: ToolLaunch, state: ProbabilityState)
                 ? reds === 1
                 : event === 'any-red'
                   ? reds >= 1
-                  : reds === 2,
+                  : event === 'same-color'
+                    ? reds !== 1
+                    : reds === 2,
         }
       }),
   )

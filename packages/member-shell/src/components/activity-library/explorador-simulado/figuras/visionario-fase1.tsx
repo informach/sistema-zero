@@ -83,7 +83,7 @@ function DesenhoUnidadesEOrdemDe(): ReactNode {
         fontSize="20"
         fill="#46536e"
       >
-        1 GB = 1000 MB
+        1 GB = 1.000 MB
       </text>
     </>
   )
@@ -188,7 +188,7 @@ function DesenhoCrescerPorAcrescimoOu(): ReactNode {
         fontSize="22"
         fill="#0f1a33"
       >
-        hoje: 1000 usuários
+        hoje: 1.000 usuários
       </text>
       <text
         x="260"
@@ -886,7 +886,7 @@ function DesenhoEscalaDePotenciasDe(): ReactNode {
   )
 }
 
-/** Questão 9: O maior possível. */
+/** Questão 17: O maior possível. */
 function DesenhoOMaiorPossivel(): ReactNode {
   return (
     <>
@@ -1325,7 +1325,7 @@ function DesenhoDuasCondicoesAoMesmo(): ReactNode {
         fontSize="24"
         fill="#0f1a33"
       >
-        45 peças, R$ 1150
+        45 peças, R$ 1.150
       </text>
       <text
         x="260"
@@ -1409,7 +1409,7 @@ function DesenhoVolumeDoCone(): ReactNode {
   )
 }
 
-/** Questão 13: O que não muda. */
+/** Questão 19: O que não muda. */
 function DesenhoOQueNaoMuda(): ReactNode {
   return (
     <>
@@ -2160,7 +2160,7 @@ function DesenhoSeEntao(): ReactNode {
         fontSize="22"
         fill="#0f1a33"
       >
-        Ana
+        Debinha
       </text>
       <text
         x="83"
@@ -2192,7 +2192,7 @@ function DesenhoSeEntao(): ReactNode {
         fontSize="22"
         fill="#0f1a33"
       >
-        Bia
+        Dedé
       </text>
       <text
         x="201"
@@ -2224,7 +2224,7 @@ function DesenhoSeEntao(): ReactNode {
         fontSize="22"
         fill="#0f1a33"
       >
-        Caio
+        Helena
       </text>
       <text
         x="319"
@@ -2256,7 +2256,7 @@ function DesenhoSeEntao(): ReactNode {
         fontSize="22"
         fill="#0f1a33"
       >
-        Davi
+        Júlio
       </text>
       <text
         x="437"
@@ -2297,7 +2297,7 @@ function DesenhoJurosSobreJuros(): ReactNode {
         fontSize="20"
         fill="#46536e"
       >
-        R$ 1000, juros de 10% ao mês sobre o total
+        R$ 1.000, juros de 10% ao mês sobre o total
       </text>
       <rect
         x="60"
@@ -2493,7 +2493,7 @@ function DesenhoRaizesDeUmPolinomio(): ReactNode {
   )
 }
 
-/** Questão 17: Chance contando pares. */
+/** Questão 9: Chance contando pares. */
 function DesenhoChanceContandoPares(): ReactNode {
   return (
     <>
@@ -2631,7 +2631,7 @@ function DesenhoContarPorTamanho(): ReactNode {
   )
 }
 
-/** Questão 19: Um contraexemplo. */
+/** Questão 13: Um contraexemplo. */
 function DesenhoUmContraexemplo(): ReactNode {
   return (
     <>
@@ -2654,7 +2654,7 @@ function DesenhoUmContraexemplo(): ReactNode {
         fontSize="22"
         fill="#6d3bf5"
       >
-        Bruno: “n² + n + 41 é primo
+        Júlio: “n² + n + 41 é primo
       </text>
       <text
         x="260"

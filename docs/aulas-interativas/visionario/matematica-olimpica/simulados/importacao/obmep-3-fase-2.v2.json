@@ -239,7 +239,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma dívida começa em 1000 reais. Plano A, juros simples: mais 120 reais por mês. Plano B, juros compostos: mais 10% da dívida anterior.\n\na) No plano B, quanto é a dívida no mês 2?",
+                    "prompt": "Uma dívida começa em 1.000 reais. Plano A, juros simples: mais 120 reais por mês. Plano B, juros compostos: mais 10% da dívida anterior.\n\na) No plano B, quanto é a dívida no mês 2?",
                     "hints": [],
                     "kind": "numeric",
                     "config": {
@@ -255,7 +255,7 @@
                       "misreads": [
                         {
                           "value": 1200,
-                          "feedback": "Somou 100 reais nos dois meses, como nos juros simples. No mês 2, os 10% são de 1100, a dívida do mês anterior: 110 reais.",
+                          "feedback": "Somou 100 reais nos dois meses, como nos juros simples. No mês 2, os 10% são de 1.100, a dívida do mês anterior: 110 reais.",
                           "kind": "relation"
                         },
                         {
@@ -269,16 +269,16 @@
                           "kind": "question"
                         }
                       ],
-                      "explanation": "Siga mês a mês. Mês 1: 10% de 1000 são 100, e a dívida vai a 1100. Mês 2: 10% de 1100 são 110, e a dívida vai a 1210 reais. Os juros cresceram porque incidem também sobre os 100 do mês 1.",
+                      "explanation": "Siga mês a mês. Mês 1: 10% de 1.000 são 100, e a dívida vai a 1.100. Mês 2: 10% de 1.100 são 110, e a dívida vai a 1.210 reais. Os juros cresceram porque incidem também sobre os 100 do mês 1.",
                       "alternatePath": {
                         "label": "pelo fator",
-                        "text": "Somar 10% é multiplicar por 1,1. Dois meses: 1000 × 1,1 × 1,1 = 1000 × 1,21 = 1210 reais."
+                        "text": "Somar 10% é multiplicar por 1,1. Dois meses: 1.000 × 1,1 × 1,1 = 1.000 × 1,21 = 1.210 reais."
                       }
                     },
                     "figure": {
                       "kind": "explorador",
                       "title": "Os dois planos, mês a mês",
-                      "description": "Duas fileiras de cartões, uma por plano. Plano A, juros simples: 1000 reais no mês 0, uma seta com mais 120 e 1120 no mês 1. Plano B, juros compostos: 1000 no mês 0, uma seta com mais 10% e 1100 no mês 1. O mês 2 dos dois planos está em branco, com um ponto de interrogação.",
+                      "description": "Duas fileiras de cartões, uma por plano. Plano A, juros simples: 1.000 reais no mês 0, uma seta com mais 120 e 1.120 no mês 1. Plano B, juros compostos: 1.000 no mês 0, uma seta com mais 10% e 1.100 no mês 1. O mês 2 dos dois planos está em branco, com um ponto de interrogação.",
                       "desenho": "vf2-juros",
                       "valores": {
                         "inicial": "1000",
@@ -307,7 +307,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma dívida começa em 1000 reais. Plano A, juros simples: mais 120 reais por mês. Plano B, juros compostos: mais 10% da dívida anterior.\n\nb) Em que mês a dívida do plano B passa a ser maior que a do plano A?",
+                    "prompt": "Uma dívida começa em 1.000 reais. Plano A, juros simples: mais 120 reais por mês. Plano B, juros compostos: mais 10% da dívida anterior.\n\nb) Em que mês a dívida do plano B passa a ser maior que a do plano A?",
                     "hints": [],
                     "kind": "numeric",
                     "config": {
@@ -323,7 +323,7 @@
                       "misreads": [
                         {
                           "value": 3,
-                          "feedback": "No mês 3, o que o plano B soma (121 reais) passa os 120 do A. Mas a dívida B ainda é menor: 1331 contra 1360. Ela só passa a A no mês 5.",
+                          "feedback": "No mês 3, o que o plano B soma (121 reais) passa os 120 do A. Mas a dívida B ainda é menor: 1.331 contra 1.360. Ela só passa a A no mês 5.",
                           "kind": "relation"
                         },
                         {
@@ -333,11 +333,11 @@
                         },
                         {
                           "value": 1610,
-                          "feedback": "Essa é a dívida do plano B no mês 5 (1610,51 reais). A pergunta é em que mês ela passa a do A.",
+                          "feedback": "Essa é a dívida do plano B no mês 5 (1.610,51 reais). A pergunta é em que mês ela passa a do A.",
                           "kind": "question"
                         }
                       ],
-                      "explanation": "Faça a tabela. Plano A: 1120, 1240, 1360, 1480, 1600. Plano B (arredondando): 1100, 1210, 1331, 1464, 1611. Nos meses 1 a 4, A é maior; no mês 5, B tem 1610,51 e A, 1600. É o mês 5.",
+                      "explanation": "Faça a tabela. Plano A: 1.120, 1.240, 1.360, 1.480, 1.600. Plano B (arredondando): 1.100, 1.210, 1.331, 1.464, 1.611. Nos meses 1 a 4, A é maior; no mês 5, B tem 1.610,51 e A, 1.600. É o mês 5.",
                       "alternatePath": {
                         "label": "pela diferença",
                         "text": "Acompanhe A − B: 20, 30, 29, 16 e, no mês 5, −10,51. O que B soma por mês passa os 120 de A no mês 3, mas B ainda leva dois meses para tirar o atraso."
@@ -346,7 +346,7 @@
                     "figure": {
                       "kind": "explorador",
                       "title": "Os dois planos, mês a mês",
-                      "description": "Duas fileiras de cartões, uma por plano. Plano A, juros simples: 1000 reais no mês 0, uma seta com mais 120 e 1120 no mês 1. Plano B, juros compostos: 1000 no mês 0, uma seta com mais 10% e 1100 no mês 1. O mês 2 dos dois planos está em branco, com um ponto de interrogação.",
+                      "description": "Duas fileiras de cartões, uma por plano. Plano A, juros simples: 1.000 reais no mês 0, uma seta com mais 120 e 1.120 no mês 1. Plano B, juros compostos: 1.000 no mês 0, uma seta com mais 10% e 1.100 no mês 1. O mês 2 dos dois planos está em branco, com um ponto de interrogação.",
                       "desenho": "vf2-juros",
                       "valores": {
                         "inicial": "1000",
@@ -375,7 +375,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma dívida começa em 1000 reais. Plano A, juros simples: mais 120 reais por mês. Plano B, juros compostos: mais 10% da dívida anterior.\n\nc) Regra dos 70: a x% ao mês, a dívida dobra em cerca de 70 ÷ x meses. Vale sempre?",
+                    "prompt": "Uma dívida começa em 1.000 reais. Plano A, juros simples: mais 120 reais por mês. Plano B, juros compostos: mais 10% da dívida anterior.\n\nc) Regra dos 70: a x% ao mês, a dívida dobra em cerca de 70 ÷ x meses. Vale sempre?",
                     "hints": [],
                     "kind": "justification",
                     "config": {
@@ -397,25 +397,25 @@
                       ]
                     },
                     "solution": {
-                      "sampleResponse": "O que eu afirmo: Não vale para qualquer taxa. A regra dos 70 acerta bem com taxas pequenas e erra muito com taxas grandes.\nUm caso que a contraria: A 70% ao mês, a regra diz que a dívida dobra em 70 ÷ 70 = 1 mês. Mas 1000 reais viram 1700 no 1º mês: não dobrou. Só passa do dobro no 2º mês, com 2890. A regra é uma aproximação feita para taxas pequenas; com taxas grandes, a dívida cresce aos saltos, um por mês, e 70 ÷ x deixa de acompanhar.\nOnde ela acerta: A 10% ao mês, a regra dá 7 meses, e a conta dá 1949 reais no mês 7 e 2144 no mês 8: dobra entre os dois, perto de 7. A 1% ao mês, dá 70 meses, e 1,01 elevado a 70 é cerca de 2,007: quase exato.",
+                      "sampleResponse": "O que eu afirmo: Não vale para qualquer taxa. A regra dos 70 acerta bem com taxas pequenas e erra muito com taxas grandes.\nUm caso que a contraria: A 70% ao mês, a regra diz que a dívida dobra em 70 ÷ 70 = 1 mês. Mas 1.000 reais viram 1.700 no 1º mês: não dobrou. Só passa do dobro no 2º mês, com 2.890. A regra é uma aproximação feita para taxas pequenas; com taxas grandes, a dívida cresce aos saltos, um por mês, e 70 ÷ x deixa de acompanhar.\nOnde ela acerta: A 10% ao mês, a regra dá 7 meses, e a conta dá 1.949 reais no mês 7 e 2.144 no mês 8: dobra entre os dois, perto de 7. A 1% ao mês, dá 70 meses, e 1,01 elevado a 70 é cerca de 2,007: quase exato.",
                       "rubric": [
                         "10 pontos: Responde que não vale para qualquer taxa, dá um contraexemplo com conta (uma taxa grande, como 70% ou 100%) e confere que a regra acerta numa taxa pequena (10% ou 1%).",
                         "6 pontos: Dá um contraexemplo com conta, mas não mostra onde a regra serve; ou diz que ela só serve para taxas pequenas sem calcular nenhum caso em que falha.",
                         "2 pontos: Só diz que não vale (ou que \"é aproximada\"), sem nenhuma taxa calculada.",
                         "0 ponto: Em branco, ou afirma que vale para qualquer taxa."
                       ],
-                      "explanation": "O que eu afirmo: Não vale para qualquer taxa. A regra dos 70 acerta bem com taxas pequenas e erra muito com taxas grandes.\nUm caso que a contraria: A 70% ao mês, a regra diz que a dívida dobra em 70 ÷ 70 = 1 mês. Mas 1000 reais viram 1700 no 1º mês: não dobrou. Só passa do dobro no 2º mês, com 2890. A regra é uma aproximação feita para taxas pequenas; com taxas grandes, a dívida cresce aos saltos, um por mês, e 70 ÷ x deixa de acompanhar.\nOnde ela acerta: A 10% ao mês, a regra dá 7 meses, e a conta dá 1949 reais no mês 7 e 2144 no mês 8: dobra entre os dois, perto de 7. A 1% ao mês, dá 70 meses, e 1,01 elevado a 70 é cerca de 2,007: quase exato.",
+                      "explanation": "O que eu afirmo: Não vale para qualquer taxa. A regra dos 70 acerta bem com taxas pequenas e erra muito com taxas grandes.\nUm caso que a contraria: A 70% ao mês, a regra diz que a dívida dobra em 70 ÷ 70 = 1 mês. Mas 1.000 reais viram 1.700 no 1º mês: não dobrou. Só passa do dobro no 2º mês, com 2.890. A regra é uma aproximação feita para taxas pequenas; com taxas grandes, a dívida cresce aos saltos, um por mês, e 70 ÷ x deixa de acompanhar.\nOnde ela acerta: A 10% ao mês, a regra dá 7 meses, e a conta dá 1.949 reais no mês 7 e 2.144 no mês 8: dobra entre os dois, perto de 7. A 1% ao mês, dá 70 meses, e 1,01 elevado a 70 é cerca de 2,007: quase exato.",
                       "alternatePath": {
                         "label": "com logaritmo",
                         "text": "Dobrar pede (1 + x/100)ⁿ = 2, ou n = log 2 ÷ log(1 + x/100). A 10%: 0,301 ÷ 0,041 ≈ 7,3 meses, e a regra diz 7. A 70%: 0,301 ÷ 0,230 ≈ 1,3 mês, e a regra diz 1. Só para x pequeno log(1 + x/100) fica perto de 0,0043 × x, e a conta vira cerca de 70 ÷ x."
                       },
                       "variation": {
                         "prompt": "E se, no plano A, a dívida subisse 150 reais por mês?",
-                        "answer": "O plano B passaria o A só no mês 9: 2357,95 contra 2350 (no mês 8, 2143,59 contra 2200). Um acréscimo fixo maior só adia: o fator sempre acaba passando a soma fixa."
+                        "answer": "O plano B passaria o A só no mês 9: 2.357,95 contra 2.350 (no mês 8, 2.143,59 contra 2.200). Um acréscimo fixo maior só adia: o fator sempre acaba passando a soma fixa."
                       },
                       "comparison": {
                         "answers": [
-                          "Vale. Testei a 10%: a regra diz 7 meses, e no mês 7 a dívida é 1949, quase o dobro. A 5%: diz 14 meses, e 1,05 elevado a 14 dá cerca de 1,98. Funciona.",
+                          "Vale. Testei a 10%: a regra diz 7 meses, e no mês 7 a dívida é 1.949, quase o dobro. A 5%: diz 14 meses, e 1,05 elevado a 14 dá cerca de 1,98. Funciona.",
                           "Não vale para qualquer taxa. A 100% ao mês, a regra diz 0,7 mês, mas a dívida só dobra no fim do 1º mês. A 10%, ela serve: diz 7 meses, e a dívida dobra entre o mês 7 e o 8."
                         ],
                         "better": 1,
@@ -433,7 +433,7 @@
                     "figure": {
                       "kind": "explorador",
                       "title": "Os dois planos, mês a mês",
-                      "description": "Duas fileiras de cartões, uma por plano. Plano A, juros simples: 1000 reais no mês 0, uma seta com mais 120 e 1120 no mês 1. Plano B, juros compostos: 1000 no mês 0, uma seta com mais 10% e 1100 no mês 1. O mês 2 dos dois planos está em branco, com um ponto de interrogação.",
+                      "description": "Duas fileiras de cartões, uma por plano. Plano A, juros simples: 1.000 reais no mês 0, uma seta com mais 120 e 1.120 no mês 1. Plano B, juros compostos: 1.000 no mês 0, uma seta com mais 10% e 1.100 no mês 1. O mês 2 dos dois planos está em branco, com um ponto de interrogação.",
                       "desenho": "vf2-juros",
                       "valores": {
                         "inicial": "1000",
@@ -1124,7 +1124,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um vídeo teve 100 visualizações no dia 0. Um modelo diz que as visualizações dobram a cada dia.\n\nb) Pelo modelo, em que dia o vídeo passa de 100 000 visualizações?",
+                    "prompt": "Um vídeo teve 100 visualizações no dia 0. Um modelo diz que as visualizações dobram a cada dia.\n\nb) Pelo modelo, em que dia o vídeo passa de 100.000 visualizações?",
                     "hints": [],
                     "kind": "numeric",
                     "config": {
@@ -1140,24 +1140,24 @@
                       "misreads": [
                         {
                           "value": 17,
-                          "feedback": "Procurou 2ⁿ acima de 100 000 e esqueceu que o vídeo começa com 100. Basta 2ⁿ passar de 1000.",
+                          "feedback": "Procurou 2ⁿ acima de 100.000 e esqueceu que o vídeo começa com 100. Basta 2ⁿ passar de 1.000.",
                           "kind": "relation"
                         },
                         {
                           "value": 1000,
-                          "feedback": "Esse é quantas vezes o número precisa crescer: 100 000 ÷ 100. A pergunta é em que dia isso acontece.",
+                          "feedback": "Esse é quantas vezes o número precisa crescer: 100.000 ÷ 100. A pergunta é em que dia isso acontece.",
                           "kind": "question"
                         },
                         {
                           "value": 11,
-                          "feedback": "Contou o dia 0 como o dia 1. Na tabela, 102 400 aparece no dia 10, e no dia 9 são 51 200.",
+                          "feedback": "Contou o dia 0 como o dia 1. Na tabela, 102.400 aparece no dia 10, e no dia 9 são 51.200.",
                           "kind": "cases"
                         }
                       ],
-                      "explanation": "Continue a tabela: dia 4, 1600; 5, 3200; 6, 6400; 7, 12 800; 8, 25 600; 9, 51 200; 10, 102 400. Passa de 100 000 no dia 10.",
+                      "explanation": "Continue a tabela: dia 4, 1.600; 5, 3.200; 6, 6.400; 7, 12.800; 8, 25.600; 9, 51.200; 10, 102.400. Passa de 100.000 no dia 10.",
                       "alternatePath": {
                         "label": "por potências de 2",
-                        "text": "100 × 2ⁿ passa de 100 000 quando 2ⁿ passa de 1000. Como 2⁹ = 512 e 2¹⁰ = 1024, é o dia 10."
+                        "text": "100 × 2ⁿ passa de 100.000 quando 2ⁿ passa de 1.000. Como 2⁹ = 512 e 2¹⁰ = 1.024, é o dia 10."
                       }
                     },
                     "figure": {
@@ -1190,7 +1190,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um vídeo teve 100 visualizações no dia 0. Um modelo diz que as visualizações dobram a cada dia.\n\nc) Em que dia o modelo passa de 200 milhões? Faz sentido? No dia 12, previa 409 600, e o vídeo teve 220 700. Onde ele falha?",
+                    "prompt": "Um vídeo teve 100 visualizações no dia 0. Um modelo diz que as visualizações dobram a cada dia.\n\nc) Em que dia o modelo passa de 200 milhões? Faz sentido? No dia 12, previa 409.600, e o vídeo teve 220.700. Onde ele falha?",
                     "hints": [],
                     "kind": "justification",
                     "config": {
@@ -1212,17 +1212,17 @@
                       ]
                     },
                     "solution": {
-                      "sampleResponse": "O que o modelo prevê: Pelo modelo, o vídeo passa de 200 milhões no dia 21: 100 × 2²¹ = 209 715 200, cerca de 210 milhões. No dia 20 seriam 104 857 600.\nPor que deixa de valer: Não faz sentido. O vídeo não tem como ser visto mais vezes do que há pessoas para ver, e quem já viu deixa de trazer gente nova: o crescimento desacelera. No dia 12, o vídeo teve 220 700, pouco mais da metade dos 409 600 do modelo.\nO que eu mudaria: Eu poria um teto: um modelo que começa dobrando e fica cada vez mais lento perto de um limite, como 500 mil. E conferiria a previsão com os dados do vídeo, dia a dia, ajustando o teto.",
+                      "sampleResponse": "O que o modelo prevê: Pelo modelo, o vídeo passa de 200 milhões no dia 21: 100 × 2²¹ = 209.715.200, cerca de 210 milhões. No dia 20 seriam 104.857.600.\nPor que deixa de valer: Não faz sentido. O vídeo não tem como ser visto mais vezes do que há pessoas para ver, e quem já viu deixa de trazer gente nova: o crescimento desacelera. No dia 12, o vídeo teve 220.700, pouco mais da metade dos 409.600 do modelo.\nO que eu mudaria: Eu poria um teto: um modelo que começa dobrando e fica cada vez mais lento perto de um limite, como 500 mil. E conferiria a previsão com os dados do vídeo, dia a dia, ajustando o teto.",
                       "rubric": [
                         "10 pontos: Chega ao dia 21, explica por que o modelo deixa de valer (o público é limitado; o crescimento desacelera) e propõe um ajuste.",
                         "6 pontos: Chega ao dia 21 e diz que não faz sentido sem explicar o limite; ou explica o limite sem a conta.",
                         "2 pontos: Só diz que não faz sentido, sem conta nem motivo.",
                         "0 ponto: Em branco, ou aceita o modelo como está."
                       ],
-                      "explanation": "O que o modelo prevê: Pelo modelo, o vídeo passa de 200 milhões no dia 21: 100 × 2²¹ = 209 715 200, cerca de 210 milhões. No dia 20 seriam 104 857 600.\nPor que deixa de valer: Não faz sentido. O vídeo não tem como ser visto mais vezes do que há pessoas para ver, e quem já viu deixa de trazer gente nova: o crescimento desacelera. No dia 12, o vídeo teve 220 700, pouco mais da metade dos 409 600 do modelo.\nO que eu mudaria: Eu poria um teto: um modelo que começa dobrando e fica cada vez mais lento perto de um limite, como 500 mil. E conferiria a previsão com os dados do vídeo, dia a dia, ajustando o teto.",
+                      "explanation": "O que o modelo prevê: Pelo modelo, o vídeo passa de 200 milhões no dia 21: 100 × 2²¹ = 209.715.200, cerca de 210 milhões. No dia 20 seriam 104.857.600.\nPor que deixa de valer: Não faz sentido. O vídeo não tem como ser visto mais vezes do que há pessoas para ver, e quem já viu deixa de trazer gente nova: o crescimento desacelera. No dia 12, o vídeo teve 220.700, pouco mais da metade dos 409.600 do modelo.\nO que eu mudaria: Eu poria um teto: um modelo que começa dobrando e fica cada vez mais lento perto de um limite, como 500 mil. E conferiria a previsão com os dados do vídeo, dia a dia, ajustando o teto.",
                       "alternatePath": {
                         "label": "com logaritmo",
-                        "text": "100 × 2ⁿ > 200 000 000 pede 2ⁿ > 2 000 000, ou seja, n > log₂ 2 000 000 ≈ 20,9: o dia 21."
+                        "text": "100 × 2ⁿ > 200.000.000 pede 2ⁿ > 2.000.000, ou seja, n > log₂ 2.000.000 ≈ 20,9: o dia 21."
                       },
                       "variation": {
                         "prompt": "E se o modelo dissesse que as visualizações triplicam a cada dia?",

@@ -71,14 +71,14 @@ export const CANGURU_S: ProvaDoVisionario = {
       treino: { nivel: 'basico', jogo: 2, caso: 'mo.visionario.trocas-posicionais.basic.4' },
       pontos: 3,
       enunciado:
-        'Uma bicicleta custa R$ 1000 à vista. A prazo: R$ 500 de entrada e R$ 550 um mês depois. Qual é a taxa de juros ao mês?',
+        'Uma bicicleta custa R$ 1.000 à vista. A prazo: R$ 500 de entrada e R$ 550 um mês depois. Qual é a taxa de juros ao mês?',
       figura: {
         desenho: 'vcs-parcelas',
         titulo: 'À vista ou a prazo',
         descricao:
-          'À esquerda, a bicicleta por R$ 1000 à vista. À direita, a prazo: R$ 500 de entrada hoje e R$ 550 daqui a um mês. Embaixo, a taxa ao mês com um ponto de interrogação.',
+          'À esquerda, a bicicleta por R$ 1.000 à vista. À direita, a prazo: R$ 500 de entrada hoje e R$ 550 daqui a um mês. Embaixo, a taxa ao mês com um ponto de interrogação.',
         valores: {
-          vista: 'R$ 1000',
+          vista: 'R$ 1.000',
           entrada: 'R$ 500 hoje',
           parcela: 'R$ 550 em 1 mês',
           pergunta: 'juros ao mês: ?',
@@ -87,14 +87,14 @@ export const CANGURU_S: ProvaDoVisionario = {
       alternativas: ['10%', '5%', 'cerca de 4,8%', '110%', '0%: não há juros'],
       certa: 0,
       porques: {
-        1: 'Dividiu os R$ 50 de juros pelos R$ 1000 do preço. Depois da entrada, a dívida é R$ 500.',
-        2: 'Dividiu os R$ 50 pelo total pago, R$ 1050. A taxa é sobre o que se deve.',
+        1: 'Dividiu os R$ 50 de juros pelos R$ 1.000 do preço. Depois da entrada, a dívida é R$ 500.',
+        2: 'Dividiu os R$ 50 pelo total pago, R$ 1.050. A taxa é sobre o que se deve.',
         3: '110% é quanto a parcela vale perto da dívida (550 ÷ 500), não os juros.',
-        4: 'Conferiu só por alto: 500 + 550 = 1050, R$ 50 a mais que à vista.',
+        4: 'Conferiu só por alto: 500 + 550 = 1.050, R$ 50 a mais que à vista.',
       },
       tipos: { 1: 'relacao', 2: 'relacao', 3: 'pergunta', 4: 'testar' },
       comoPensar:
-        'Depois da entrada, quem compra a prazo fica devendo 1000 − 500 = R$ 500. Um mês depois paga R$ 550: R$ 50 a mais. R$ 50 de R$ 500 é 1/10, ou 10% ao mês.',
+        'Depois da entrada, quem compra a prazo fica devendo 1.000 − 500 = R$ 500. Um mês depois paga R$ 550: R$ 50 a mais. R$ 50 de R$ 500 é 1/10, ou 10% ao mês.',
       outroCaminho: {
         rotulo: 'em símbolos',
         texto: '500 · (1 + i) = 550 → 1 + i = 1,1 → i = 10%.',
@@ -238,11 +238,11 @@ export const CANGURU_S: ProvaDoVisionario = {
       },
       tipos: { 0: 'relacao', 2: 'casos', 3: 'testar', 4: 'relacao' },
       comoPensar:
-        'Siga as dobras: 1, 2, 4, 8, 16… camadas. Depois de 10 dobras são 2¹⁰ = 1024 camadas. 1024 × 0,1 mm = 102,4 mm, cerca de 10 cm.',
+        'Siga as dobras: 1, 2, 4, 8, 16… camadas. Depois de 10 dobras são 2¹⁰ = 1.024 camadas. 1.024 × 0,1 mm = 102,4 mm, cerca de 10 cm.',
       outroCaminho: {
         rotulo: 'pela PG',
         texto:
-          'As espessuras formam uma PG de razão 2: aₙ = 0,1 · 2ⁿ mm. a₁₀ = 0,1 · 1024 = 102,4 mm. Pelo atalho 2¹⁰ ≈ 1000: cerca de 100 mm.',
+          'As espessuras formam uma PG de razão 2: aₙ = 0,1 · 2ⁿ mm. a₁₀ = 0,1 · 1.024 = 102,4 mm. Pelo atalho 2¹⁰ ≈ 1.000: cerca de 100 mm.',
       },
       eSe: {
         pergunta: 'E com 20 dobras?',
@@ -381,7 +381,7 @@ export const CANGURU_S: ProvaDoVisionario = {
       },
       tipos: { 0: 'casos', 1: 'relacao', 2: 'relacao', 4: 'testar' },
       comoPensar:
-        'Comece por um caso que dá para conferir: 2¹⁰ = 1024 ≈ 10³. Então 2⁵⁰ = (2¹⁰)⁵ ≈ (10³)⁵ = 10¹⁵, um pouco mais (1,024⁵ ≈ 1,13). 1,13 × 10¹⁵ tem 16 algarismos.',
+        'Comece por um caso que dá para conferir: 2¹⁰ = 1.024 ≈ 10³. Então 2⁵⁰ = (2¹⁰)⁵ ≈ (10³)⁵ = 10¹⁵, um pouco mais (1,024⁵ ≈ 1,13). 1,13 × 10¹⁵ tem 16 algarismos.',
       outroCaminho: {
         rotulo: 'pelo logaritmo',
         texto:
@@ -592,17 +592,17 @@ export const CANGURU_S: ProvaDoVisionario = {
           'Uma maquete pequena de 3 kg ao lado do contorno de um prédio grande, fora de escala, com a escala 1 : 100 e a massa do prédio em interrogação.',
         valores: { massa: '3 kg', escala: 'escala 1 : 100', pergunta: '? t' },
       },
-      alternativas: ['3 000 t', '0,3 t', '30 t', '300 t', '3 000 000 t'],
+      alternativas: ['3.000 t', '0,3 t', '30 t', '300 t', '3.000.000 t'],
       certa: 0,
       porques: {
         1: 'Multiplicou por 100, a escala do comprimento. A massa acompanha o volume.',
         2: 'Multiplicou por 100², a escala da área.',
-        3: 'Contou um fator 10 a menos: 100³ é 1 000 000.',
-        4: 'Achou 3 000 000 e esqueceu que o resultado estava em quilos: são 3 000 t.',
+        3: 'Contou um fator 10 a menos: 100³ é 1.000.000.',
+        4: 'Achou 3.000.000 e esqueceu que o resultado estava em quilos: são 3.000 t.',
       },
       tipos: { 1: 'relacao', 2: 'relacao', 3: 'casos', 4: 'testar' },
       comoPensar:
-        'Pense num cubinho da maquete de 1 cm: no prédio, ele vira um cubo de 100 cm de lado, que tem 100 × 100 × 100 = 1 000 000 cubinhos. A massa também é multiplicada por 1 000 000: 3 000 000 kg = 3 000 t.',
+        'Pense num cubinho da maquete de 1 cm: no prédio, ele vira um cubo de 100 cm de lado, que tem 100 × 100 × 100 = 1.000.000 cubinhos. A massa também é multiplicada por 1.000.000: 3.000.000 kg = 3.000 t.',
       outroCaminho: {
         rotulo: 'pela razão de semelhança',
         texto:
@@ -610,10 +610,10 @@ export const CANGURU_S: ProvaDoVisionario = {
       },
       eSe: {
         pergunta: 'E na escala 1 : 50?',
-        resposta: '375 t: 3 kg × 50³ = 375 000 kg.',
+        resposta: '375 t: 3 kg × 50³ = 375.000 kg.',
       },
       estimativa: {
-        faixas: ['menos de 100 t', '100 a 10 000 t', 'mais de 10 000 t'],
+        faixas: ['menos de 100 t', '100 a 10.000 t', 'mais de 10.000 t'],
         certa: 1,
       },
     },
@@ -631,7 +631,7 @@ export const CANGURU_S: ProvaDoVisionario = {
           'Uma circunferência com 8 pontos marcados e um quadrilátero de exemplo com vértices em quatro deles.',
         valores: { pontos: 8, exemplo: [0, 2, 3, 6], pergunta: 'quantos quadriláteros?' },
       },
-      alternativas: ['1680', '56', '32', '70', '35'],
+      alternativas: ['1.680', '56', '32', '70', '35'],
       certa: 3,
       porques: {
         0: 'Contou a ordem dos vértices: 8 · 7 · 6 · 5. Os mesmos 4 pontos formam um só quadrilátero.',
@@ -641,7 +641,7 @@ export const CANGURU_S: ProvaDoVisionario = {
       },
       tipos: { 0: 'relacao', 1: 'pergunta', 2: 'relacao', 4: 'casos' },
       comoPensar:
-        'Cada escolha de 4 pontos dá exatamente um quadrilátero. Com ordem, são 8 · 7 · 6 · 5 = 1680; cada grupo de 4 aparece 4! = 24 vezes nessa conta: 1680 ÷ 24 = 70.',
+        'Cada escolha de 4 pontos dá exatamente um quadrilátero. Com ordem, são 8 · 7 · 6 · 5 = 1.680; cada grupo de 4 aparece 4! = 24 vezes nessa conta: 1.680 ÷ 24 = 70.',
       outroCaminho: {
         rotulo: 'por um ponto',
         texto: 'Separe os que usam o ponto 1 e os que não usam: C(7, 3) + C(7, 4) = 35 + 35 = 70.',
@@ -805,7 +805,7 @@ export const CANGURU_S: ProvaDoVisionario = {
       certa: 4,
       porques: {
         0: 'Usou a pesquisa do site: quem responde lá gosta de jogos e não é da escola. Amostra maior não corrige quem foi escolhido.',
-        1: 'Juntou as duas pesquisas (8 030 de 10 200). Misturar a amostra viciada com a sorteada estraga a sorteada.',
+        1: 'Juntou as duas pesquisas (8.030 de 10.200). Misturar a amostra viciada com a sorteada estraga a sorteada.',
         2: 'Fez a média de 80% e 15%. O site não fala da escola.',
         3: 'Leu 30 alunos como 30%. São 30 de 200.',
       },
@@ -889,14 +889,14 @@ export const CANGURU_S: ProvaDoVisionario = {
       ],
       certa: 0,
       porques: {
-        1: 'No B, multiplicou 1,5 por 20. Multiplicar por 1,5 a cada ano é 1,5²⁰ ≈ 3 325.',
+        1: 'No B, multiplicou 1,5 por 20. Multiplicar por 1,5 a cada ano é 1,5²⁰ ≈ 3.325.',
         2: '5,5 m também é impossível: o modelo A acerta o 1º ano, mas não vale por 20 anos.',
         3: 'No A, esqueceu os 50 cm do nascimento: 25 × 20 = 500 cm.',
         4: '1,75 m é a altura que se espera de verdade, não o que os modelos preveem.',
       },
       tipos: { 1: 'relacao', 2: 'testar', 3: 'casos', 4: 'pergunta' },
       comoPensar:
-        'Calcule alguns anos. A: 50, 75, 100, 125… aos 20, 50 + 25 · 20 = 550 cm = 5,5 m. B: 50, 75, 112,5, 168,75… aos 20, 50 · 1,5²⁰ ≈ 166 000 cm, cerca de 1,7 km. Os dois acertam o 1º ano e erram longe dele.',
+        'Calcule alguns anos. A: 50, 75, 100, 125… aos 20, 50 + 25 · 20 = 550 cm = 5,5 m. B: 50, 75, 112,5, 168,75… aos 20, 50 · 1,5²⁰ ≈ 166.000 cm, cerca de 1,7 km. Os dois acertam o 1º ano e erram longe dele.',
       outroCaminho: {
         rotulo: 'pelo limite do modelo',
         texto:
@@ -926,17 +926,17 @@ export const CANGURU_S: ProvaDoVisionario = {
           'Três pinos e uma torre de discos no primeiro, do maior embaixo ao menor em cima. Ao lado, a regra: a₁ = 1 e aₙ₊₁ = 2aₙ + 1; para 10 discos, um ponto de interrogação.',
         valores: { discos: 5, regra: ['a₁ = 1', 'aₙ₊₁ = 2aₙ + 1'], pergunta: 'a₁₀ = ?' },
       },
-      alternativas: ['1024', '19', '1023', '511', '2047'],
+      alternativas: ['1.024', '19', '1.023', '511', '2.047'],
       certa: 2,
       porques: {
         0: 'Viu o padrão 2ⁿ e esqueceu o − 1: 1, 3, 7, 15 ficam 1 abaixo de 2, 4, 8, 16.',
         1: 'Supôs que cresce de 2 em 2 (1, 3, 5…). Pela regra, a₃ = 7: faltou testar.',
         3: 'Parou em 9 discos: a₉ = 511.',
-        4: 'Contou um disco a mais: a₁₁ = 2047.',
+        4: 'Contou um disco a mais: a₁₁ = 2.047.',
       },
       tipos: { 0: 'relacao', 1: 'testar', 3: 'casos', 4: 'casos' },
       comoPensar:
-        'Calcule os primeiros: 1, 3, 7, 15, 31. Cada um é 1 a menos que uma potência de 2: aₙ = 2ⁿ − 1. Para 10 discos, 2¹⁰ − 1 = 1023. Confira seguindo a regra até o fim: …, 255, 511, 1023.',
+        'Calcule os primeiros: 1, 3, 7, 15, 31. Cada um é 1 a menos que uma potência de 2: aₙ = 2ⁿ − 1. Para 10 discos, 2¹⁰ − 1 = 1.023. Confira seguindo a regra até o fim: …, 255, 511, 1.023.',
       outroCaminho: {
         rotulo: 'somando 1',
         texto:
@@ -944,7 +944,7 @@ export const CANGURU_S: ProvaDoVisionario = {
       },
       eSe: {
         pergunta: 'E se a regra fosse aₙ₊₁ = 2aₙ + 2, com a₁ = 2?',
-        resposta: '2046: aₙ + 2 dobra a cada passo, começando em 4, e a₁₀ = 2¹¹ − 2.',
+        resposta: '2.046: aₙ + 2 dobra a cada passo, começando em 4, e a₁₀ = 2¹¹ − 2.',
       },
     },
     {

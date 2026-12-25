@@ -31,7 +31,7 @@
         "jogo": 2,
         "caso": "mo.visionario.trocas-posicionais.basic.4"
       },
-      "prompt": "Uma bicicleta custa R$ 1000 à vista. A prazo: R$ 500 de entrada e R$ 550 um mês depois. Qual é a taxa de juros ao mês?",
+      "prompt": "Uma bicicleta custa R$ 1.000 à vista. A prazo: R$ 500 de entrada e R$ 550 um mês depois. Qual é a taxa de juros ao mês?",
       "correctChoice": "A",
       "answer": "10%",
       "points": 3
@@ -243,7 +243,7 @@
       },
       "prompt": "A maquete maciça de um prédio, na escala 1 : 100, usa 3 kg de gesso. Quantas toneladas teria o prédio, se fosse maciço do mesmo gesso?",
       "correctChoice": "A",
-      "answer": "3 000 t",
+      "answer": "3.000 t",
       "points": 4
     },
     {
@@ -363,7 +363,7 @@
       },
       "prompt": "Na Torre de Hanói, mover n discos exige aₙ movimentos, com a₁ = 1 e aₙ₊₁ = 2aₙ + 1. Quantos movimentos exigem 10 discos?",
       "correctChoice": "C",
-      "answer": "1023",
+      "answer": "1.023",
       "points": 5
     },
     {

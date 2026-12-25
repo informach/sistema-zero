@@ -4,9 +4,9 @@ import { expect, test } from 'bun:test'
 import {
   faltaNaMesa,
   montarFala,
+  painelDoAcerto,
   parteFeita,
   pistaDaMesa,
-  semRepetir,
 } from '../src/components/activity-library/games/construtor-financeira/fala-das-maiores'
 
 const mesa = {
@@ -125,6 +125,14 @@ test('a dica das fichas aponta o próximo passo e não lista as fichas', () => {
 })
 
 test('a lição do acerto não repete a resposta que já está no balão', () => {
-  expect(semRepetir('R$ 10. Foram R$ 80 de R$ 90.', 'R$ 10.')).toBe('Foram R$ 80 de R$ 90.')
-  expect(semRepetir('Foram R$ 80 de R$ 90.', 'R$ 10.')).toBe('Foram R$ 80 de R$ 90.')
+  const why = 'R$ 10.',
+    success = 'As três pistas têm explicação.'
+  const painel = (conclusion: string, segunda = true) =>
+    painelDoAcerto({ conclusion, why: segunda ? why : '', success }, segunda, 'A ideia do tema.')
+  expect(painel('R$ 10. Foram R$ 80 de R$ 90.')).toBe('Foram R$ 80 de R$ 90.')
+  expect(painel('Foram R$ 80 de R$ 90.')).toBe('Foram R$ 80 de R$ 90.')
+  // Sem segunda pergunta, a lição já está inteira no balão.
+  expect(painel('Foram R$ 80 de R$ 90.', false)).toBe('A ideia do tema.')
+  expect(painel(why)).toBe('A ideia do tema.')
+  expect(painel(success)).toBe('A ideia do tema.')
 })

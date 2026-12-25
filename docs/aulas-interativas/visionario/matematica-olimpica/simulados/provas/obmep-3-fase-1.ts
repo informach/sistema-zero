@@ -21,21 +21,21 @@ export const OBMEP_3_FASE_1: ProvaDoVisionario = {
         caso: 'mo.visionario.medidas-unidades.intermediate.2',
       },
       enunciado:
-        'Um vídeo de 2 minutos ocupa 150 MB. Quantos GB ocupam 40 horas de vídeo na mesma qualidade? Use 1 GB = 1000 MB.',
+        'Um vídeo de 2 minutos ocupa 150 MB. Quantos GB ocupam 40 horas de vídeo na mesma qualidade? Use 1 GB = 1.000 MB.',
       figura: {
         desenho: 'vf1-unidades-e-ordem-de',
         titulo: 'Unidades e ordem de grandeza',
         descricao:
-          'Um vídeo de 2 minutos com 150 MB, e 40 horas de vídeo em GB a descobrir; 1 GB vale 1000 MB.',
+          'Um vídeo de 2 minutos com 150 MB, e 40 horas de vídeo em GB a descobrir; 1 GB vale 1.000 MB.',
         valores: {},
       },
-      alternativas: ['360 GB', '6 GB', '180 GB', '3 GB', '180 000 GB'],
+      alternativas: ['360 GB', '6 GB', '180 GB', '3 GB', '180.000 GB'],
       certa: 2,
       porques: {
         '0': 'Contou 150 MB por minuto. São 150 MB a cada 2 minutos.',
         '1': 'Tratou cada hora como um vídeo de 2 minutos: 40 × 150 MB.',
         '3': 'Misturou horas e minutos: 40 ÷ 2 = 20 vídeos.',
-        '4': 'Esse número está em MB. Falta dividir por 1000.',
+        '4': 'Esse número está em MB. Falta dividir por 1.000.',
       },
       tipos: {
         '0': 'relacao',
@@ -44,18 +44,18 @@ export const OBMEP_3_FASE_1: ProvaDoVisionario = {
         '4': 'testar',
       },
       comoPensar:
-        'Em 40 horas cabem 40 × 60 ÷ 2 = 1200 vídeos de 2 minutos. 1200 × 150 MB = 180 000 MB = 180 GB.',
+        'Em 40 horas cabem 40 × 60 ÷ 2 = 1.200 vídeos de 2 minutos. 1.200 × 150 MB = 180.000 MB = 180 GB.',
       outroCaminho: {
         rotulo: 'por minuto',
         texto:
-          '150 MB em 2 minutos são 75 MB por minuto. 40 horas são 2400 minutos: 2400 × 75 = 180 000 MB = 180 GB.',
+          '150 MB em 2 minutos são 75 MB por minuto. 40 horas são 2.400 minutos: 2.400 × 75 = 180.000 MB = 180 GB.',
       },
       eSe: {
-        pergunta: 'E se usarmos 1 GB = 1024 MB, como alguns aparelhos?',
-        resposta: 'Cerca de 176 GB: 180 000 ÷ 1024 ≈ 175,8.',
+        pergunta: 'E se usarmos 1 GB = 1.024 MB, como alguns aparelhos?',
+        resposta: 'Cerca de 176 GB: 180.000 ÷ 1.024 ≈ 175,8.',
       },
       estimativa: {
-        faixas: ['menos de 10 GB', '10 a 1000 GB', 'mais de 1000 GB'],
+        faixas: ['menos de 10 GB', '10 a 1.000 GB', 'mais de 1.000 GB'],
         certa: 1,
       },
     },
@@ -64,21 +64,21 @@ export const OBMEP_3_FASE_1: ProvaDoVisionario = {
       aula: 7,
       treino: { nivel: 'avancado', jogo: 10, caso: 'recorrencias-5#1' },
       enunciado:
-        'Um aplicativo tem 1000 usuários. No plano B, o número cresce 20% ao mês sobre o total. Quantos usuários terá daqui a 3 meses?',
+        'Um aplicativo tem 1.000 usuários. No plano B, o número cresce 20% ao mês sobre o total. Quantos usuários terá daqui a 3 meses?',
       figura: {
         desenho: 'vf1-crescer-por-acrescimo-ou',
         titulo: 'Crescer por acréscimo ou por fator',
         descricao:
-          'Dois planos: A soma 300 usuários por mês; B cresce 20% ao mês sobre o total. Hoje são 1000 usuários.',
+          'Dois planos: A soma 300 usuários por mês; B cresce 20% ao mês sobre o total. Hoje são 1.000 usuários.',
         valores: {},
       },
-      alternativas: ['1728', '1600', '1440', '1900', '2074'],
+      alternativas: ['1.728', '1.600', '1.440', '1.900', '2.074'],
       certa: 0,
       porques: {
-        '1': 'Somou 20% de 1000 em cada mês: isso é crescer por acréscimo, não por fator.',
+        '1': 'Somou 20% de 1.000 em cada mês: isso é crescer por acréscimo, não por fator.',
         '2': 'Parou no 2º mês.',
-        '3': '1900 é o plano A.',
-        '4': 'Contou um mês a mais: 1000 × 1,2⁴.',
+        '3': '1.900 é o plano A.',
+        '4': 'Contou um mês a mais: 1.000 × 1,2⁴.',
       },
       tipos: {
         '1': 'relacao',
@@ -87,17 +87,17 @@ export const OBMEP_3_FASE_1: ProvaDoVisionario = {
         '4': 'casos',
       },
       comoPensar:
-        'Mês a mês: 1000 → 1200 → 1440 → 1728. A cada mês, o aumento é 20% do que já existe, e por isso cresce.',
+        'Mês a mês: 1.000 → 1.200 → 1.440 → 1.728. A cada mês, o aumento é 20% do que já existe, e por isso cresce.',
       outroCaminho: {
         rotulo: 'em símbolos',
-        texto: '1000 · 1,2³ = 1000 · 1,728 = 1728.',
+        texto: '1.000 · 1,2³ = 1.000 · 1,728 = 1.728.',
       },
       eSe: {
         pergunta: 'E daqui a 6 meses?',
-        resposta: 'Cerca de 2986: depois de 3 meses o fator é 1,728; depois de 6, 1,728² ≈ 2,986.',
+        resposta: 'Cerca de 2.986: depois de 3 meses o fator é 1,728; depois de 6, 1,728² ≈ 2,986.',
       },
       estimativa: {
-        faixas: ['menos de 1500', '1500 a 2000', 'mais de 2000'],
+        faixas: ['menos de 1.500', '1.500 a 2.000', 'mais de 2.000'],
         certa: 1,
       },
       investigue: {
@@ -261,7 +261,7 @@ export const OBMEP_3_FASE_1: ProvaDoVisionario = {
         descricao: 'Quatro casas para dígitos de 0 a 9 sem repetir; a última precisa ser par.',
         valores: {},
       },
-      alternativas: ['5040', '2520', '5000', '2296', '504'],
+      alternativas: ['5.040', '2.520', '5.000', '2.296', '504'],
       certa: 1,
       porques: {
         '0': 'Contou todas, sem exigir que termine em par.',
@@ -276,18 +276,18 @@ export const OBMEP_3_FASE_1: ProvaDoVisionario = {
         '4': 'casos',
       },
       comoPensar:
-        'Escolha primeiro o último: 5 pares. Sobram 9, 8 e 7 opções para as outras casas: 5 × 9 × 8 × 7 = 2520.',
+        'Escolha primeiro o último: 5 pares. Sobram 9, 8 e 7 opções para as outras casas: 5 × 9 × 8 × 7 = 2.520.',
       outroCaminho: {
         rotulo: 'por simetria',
         texto:
-          'Sem a condição são 10 × 9 × 8 × 7 = 5040. Metade dos dígitos são pares, e cada um tem a mesma chance de ficar no fim: 5040 ÷ 2 = 2520.',
+          'Sem a condição são 10 × 9 × 8 × 7 = 5.040. Metade dos dígitos são pares, e cada um tem a mesma chance de ficar no fim: 5.040 ÷ 2 = 2.520.',
       },
       eSe: {
         pergunta: 'E se os dígitos pudessem se repetir?',
-        resposta: '5000: 10 × 10 × 10 × 5.',
+        resposta: '5.000: 10 × 10 × 10 × 5.',
       },
       estimativa: {
-        faixas: ['menos de 1000', '1000 a 4000', 'mais de 4000'],
+        faixas: ['menos de 1.000', '1.000 a 4.000', 'mais de 4.000'],
         certa: 1,
       },
     },
@@ -304,7 +304,7 @@ export const OBMEP_3_FASE_1: ProvaDoVisionario = {
           'Filas que crescem: 12 lugares na 1ª, depois 15, 18 e assim por diante, em 20 filas.',
         valores: {},
       },
-      alternativas: ['69', '1620', '840', '810', '1380'],
+      alternativas: ['69', '1.620', '840', '810', '1.380'],
       certa: 3,
       porques: {
         '0': '69 são os lugares só da última fila.',
@@ -326,10 +326,10 @@ export const OBMEP_3_FASE_1: ProvaDoVisionario = {
       },
       eSe: {
         pergunta: 'E com 30 filas?',
-        resposta: '1665: a 30ª fila tem 99 lugares, e (12 + 99) · 30 ÷ 2 = 1665.',
+        resposta: '1.665: a 30ª fila tem 99 lugares, e (12 + 99) · 30 ÷ 2 = 1.665.',
       },
       estimativa: {
-        faixas: ['menos de 500', '500 a 1000', 'mais de 1000'],
+        faixas: ['menos de 500', '500 a 1.000', 'mais de 1.000'],
         certa: 1,
       },
     },
@@ -346,7 +346,7 @@ export const OBMEP_3_FASE_1: ProvaDoVisionario = {
           'Uma reta com os níveis de 1 a 9; os níveis 4 e 7 estão marcados. Cada nível a mais é 10 vezes mais energia.',
         valores: {},
       },
-      alternativas: ['1000', '3', '30', '1,75', '10 000'],
+      alternativas: ['1.000', '3', '30', '1,75', '10.000'],
       certa: 0,
       porques: {
         '1': 'Subtraiu os níveis. A escala conta fatores, não diferenças.',
@@ -361,7 +361,7 @@ export const OBMEP_3_FASE_1: ProvaDoVisionario = {
         '4': 'casos',
       },
       comoPensar:
-        'De 4 para 5: × 10. De 5 para 6: × 10. De 6 para 7: × 10. Três degraus: 10 × 10 × 10 = 1000.',
+        'De 4 para 5: × 10. De 5 para 6: × 10. De 6 para 7: × 10. Três degraus: 10 × 10 × 10 = 1.000.',
       outroCaminho: {
         rotulo: 'em símbolos',
         texto: '10⁷ ÷ 10⁴ = 10³: a diferença dos níveis é o logaritmo da razão.',
@@ -461,11 +461,11 @@ export const OBMEP_3_FASE_1: ProvaDoVisionario = {
       aula: 31,
       treino: { nivel: 'basico', jogo: 12, caso: 'mo.visionario.sistemas.basic.2' },
       enunciado:
-        'Uma loja vende camisetas a R$ 30 e bonés a R$ 20. Num dia vendeu 45 peças e faturou R$ 1150. Quantos bonés vendeu?',
+        'Uma loja vende camisetas a R$ 30 e bonés a R$ 20. Num dia vendeu 45 peças e faturou R$ 1.150. Quantos bonés vendeu?',
       figura: {
         desenho: 'vf1-duas-condicoes-ao-mesmo',
         titulo: 'Duas condições ao mesmo tempo',
-        descricao: 'Camiseta a 30 reais, boné a 20 reais; 45 peças vendidas e 1150 reais no dia.',
+        descricao: 'Camiseta a 30 reais, boné a 20 reais; 45 peças vendidas e 1.150 reais no dia.',
         valores: {},
       },
       alternativas: ['25', '22,5', '57,5', '35', '20'],
@@ -473,8 +473,8 @@ export const OBMEP_3_FASE_1: ProvaDoVisionario = {
       porques: {
         '0': '25 são as camisetas.',
         '1': 'Dividiu as peças ao meio sem olhar o faturamento.',
-        '2': 'Dividiu 1150 por 20, como se tudo fosse boné.',
-        '3': 'Usou R$ 1000 em vez de R$ 1150.',
+        '2': 'Dividiu 1.150 por 20, como se tudo fosse boné.',
+        '3': 'Usou R$ 1.000 em vez de R$ 1.150.',
       },
       tipos: {
         '0': 'pergunta',
@@ -483,13 +483,13 @@ export const OBMEP_3_FASE_1: ProvaDoVisionario = {
         '3': 'testar',
       },
       comoPensar:
-        'Se as 45 fossem bonés, seriam R$ 900. Faltam R$ 250, e cada camiseta no lugar de um boné soma R$ 10: 25 camisetas e 20 bonés. Confira: 750 + 400 = 1150.',
+        'Se as 45 fossem bonés, seriam R$ 900. Faltam R$ 250, e cada camiseta no lugar de um boné soma R$ 10: 25 camisetas e 20 bonés. Confira: 750 + 400 = 1.150.',
       outroCaminho: {
         rotulo: 'em símbolos',
-        texto: 'c + b = 45 e 30c + 20b = 1150 → c = 25 e b = 20.',
+        texto: 'c + b = 45 e 30c + 20b = 1.150 → c = 25 e b = 20.',
       },
       eSe: {
-        pergunta: 'E se o faturamento fosse R$ 1000?',
+        pergunta: 'E se o faturamento fosse R$ 1.000?',
         resposta: '35 bonés e 10 camisetas: faltariam só R$ 100 para os R$ 900.',
       },
       estimativa: {
@@ -558,7 +558,7 @@ export const OBMEP_3_FASE_1: ProvaDoVisionario = {
         '1': 'Com n = 10 dá 151, que é primo.',
         '2': 'Com n = 20 dá 461, que é primo.',
         '3': 'Com n = 30 dá 971, que é primo.',
-        '4': 'Com n = 39 dá 1601, que é primo.',
+        '4': 'Com n = 39 dá 1.601, que é primo.',
       },
       tipos: {
         '1': 'testar',
@@ -567,7 +567,7 @@ export const OBMEP_3_FASE_1: ProvaDoVisionario = {
         '4': 'testar',
       },
       comoPensar:
-        'Teste n = 40: 1600 + 40 + 41 = 1681 = 41 × 41. Um caso basta para derrubar “para todo n”.',
+        'Teste n = 40: 1.600 + 40 + 41 = 1.681 = 41 × 41. Um caso basta para derrubar “para todo n”.',
       outroCaminho: {
         rotulo: 'olhando a forma',
         texto: 'Com n = 40: n² + n + 41 = 40 · 41 + 41 = 41 · 41. A forma já mostra o fator 41.',
@@ -621,19 +621,19 @@ export const OBMEP_3_FASE_1: ProvaDoVisionario = {
       aula: 9,
       treino: { nivel: 'intermediario', jogo: 5, caso: 'recorrencias-3#7' },
       enunciado:
-        'Uma dívida de R$ 1000 cresce 10% ao mês sobre o total. Em quantos meses ela passa a ser mais que o dobro do valor inicial?',
+        'Uma dívida de R$ 1.000 cresce 10% ao mês sobre o total. Em quantos meses ela passa a ser mais que o dobro do valor inicial?',
       figura: {
         desenho: 'vf1-juros-sobre-juros',
         titulo: 'Juros sobre juros',
         descricao:
-          'Colunas de uma dívida que começa em 1000 reais e cresce 10% ao mês: 1100, 1210, 1331 e assim por diante.',
+          'Colunas de uma dívida que começa em 1.000 reais e cresce 10% ao mês: 1.100, 1.210, 1.331 e assim por diante.',
         valores: {},
       },
       alternativas: ['10', '8', '7', '20', '9'],
       certa: 1,
       porques: {
-        '0': 'Usou juros simples: 10% de 1000 a cada mês.',
-        '2': 'No 7º mês a dívida é R$ 1949: ainda não passou de R$ 2000.',
+        '0': 'Usou juros simples: 10% de 1.000 a cada mês.',
+        '2': 'No 7º mês a dívida é R$ 1.949: ainda não passou de R$ 2.000.',
         '3': 'Dividiu 2 por 0,1.',
         '4': 'Contou o mês de partida como o 1º.',
       },
@@ -644,7 +644,7 @@ export const OBMEP_3_FASE_1: ProvaDoVisionario = {
         '4': 'casos',
       },
       comoPensar:
-        'Mês a mês: 1100, 1210, 1331, 1464, 1611, 1772, 1949, 2144. No 8º mês passa de R$ 2000.',
+        'Mês a mês: 1.100, 1.210, 1.331, 1.464, 1.611, 1.772, 1.949, 2.144. No 8º mês passa de R$ 2.000.',
       outroCaminho: {
         rotulo: 'pela regra dos 70',
         texto:
@@ -652,7 +652,7 @@ export const OBMEP_3_FASE_1: ProvaDoVisionario = {
       },
       eSe: {
         pergunta: 'E com juros simples de 10% ao mês?',
-        resposta: 'No 10º mês chega exatamente a R$ 2000; passa no 11º.',
+        resposta: 'No 10º mês chega exatamente a R$ 2.000; passa no 11º.',
       },
       estimativa: {
         faixas: ['menos de 6', '6 a 12', 'mais de 12'],

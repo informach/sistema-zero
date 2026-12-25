@@ -3013,18 +3013,18 @@ const quadros = {
     ),
   gavetasMin: ([g, alvo]) =>
     testar(
-      'Espalhe os livros o máximo que der',
-      'Livros',
+      'Espalhe o máximo que der',
+      D.nomes?.[0] ?? 'Livros',
       g,
       0,
       20,
       (n) =>
         cols(
           range(g).map((k) => Math.floor(n / g) + (k < n % g ? 1 : 0)),
-          range(g).map((k) => 'Caixa ' + (k + 1)),
+          range(g).map((k) => D.nomes?.[k + 1] ?? 'Caixa ' + (k + 1)),
           0,
           true,
-        ) + linhas(['Meta em alguma caixa', alvo]),
+        ) + linhas([D.nomes ? 'Meta em alguma nota' : 'Meta em alguma caixa', alvo]),
     ),
   parteTodo: ([a, t]) =>
     testar(
@@ -4236,6 +4236,623 @@ const quadros = {
           txt(x - (b * u) / 2 - 16, y - (a * u * e) / 2 - 10, D.falta === h ? fecha(h) : h),
       ) + linhas(['Oposto e hipotenusa', 'Vizinho e hipotenusa', 'Oposto e vizinho'][k]),
       toggleRow('k', ['Seno', 'Cosseno', 'Tangente'], k),
+    )
+  },
+  quaseCem: ([a, b]) =>
+    testar(
+      'Comece com 100 grupos e tire',
+      'Grupos tirados',
+      0,
+      0,
+      5,
+      (x) =>
+        svg(
+          fitaPartes([
+            [100 - x, 100 - x + ' grupos de ' + b, teal],
+            [x, '', '#d5dbe8'],
+          ]),
+        ) +
+        linhas([100 - x + ' × ' + b, 100 - x === a ? fecha(milhar(a * b)) : milhar((100 - x) * b)]),
+      1,
+      false,
+    ),
+  planilhaVezes: ([a, b]) =>
+    testar(
+      'A célula C2 faz a conta sozinha',
+      'B2',
+      10,
+      0,
+      30,
+      (x) =>
+        tabelaDe(
+          ['', 'A', 'B', 'C'],
+          [
+            ['1', 'Preço', 'Quantidade', 'Total'],
+            ['2', a, x, x === b ? fecha(milhar(a * b)) : milhar(a * x)],
+          ],
+        ) + linhas(['Fórmula em C2', '= A2 * B2']),
+      1,
+      false,
+    ),
+  tresCasas: () =>
+    contaCasas('Quantas escolhas em cada casa?', ['1ª casa', '2ª casa', '3ª casa'], 5),
+  casaDoV: () => {
+    const m = [...(S.marks || [])].sort()
+    return panel(
+      'Marque uma casa para o V',
+      marcar(['1ª', '2ª', '3ª']) +
+        linhas(
+          m.length
+            ? [
+                'Com o V nela',
+                m
+                  .map((k) =>
+                    range(3)
+                      .map((i) => (i === k ? 'V' : 'O'))
+                      .join(''),
+                  )
+                  .join(' · '),
+              ]
+            : 'As outras casas ficam com os O.',
+        ),
+    )
+  },
+  filaFichas: () => {
+    const m = S.marks || []
+    return panel(
+      'Marque as casas das fichas rosas',
+      svg(
+        range(5)
+          .map((k) => circle(60 + 70 * k, 95, 27, m.includes(k) ? pink : blue))
+          .join(''),
+      ) +
+        linhas(m.length === 2 ? 'Esta é uma das filas.' : 'Casas marcadas · ' + m.length + ' de 2'),
+      marcar(['1ª', '2ª', '3ª', '4ª', '5ª']),
+    )
+  },
+  doisPontos: ([a, b, c, d]) => {
+    const k = S.k ?? 0
+    return panel(
+      'De A até B em linha reta',
+      gradeDe(
+        0,
+        8,
+        (X, Y) =>
+          (k ? line(X(a), Y(b), X(c), Y(b), blue, 4) + line(X(c), Y(b), X(c), Y(d), teal, 4) : '') +
+          line(X(a), Y(b), X(c), Y(d), pink, 4) +
+          point(X(a), Y(b), 6, pink) +
+          point(X(c), Y(d), 6, pink) +
+          txt(X(a) - 12, Y(b) + 4, 'A') +
+          txt(X(c) + 12, Y(d) + 4, 'B'),
+      ) + (k ? linhas(['Para a direita', c - a], ['Para cima', d - b]) : ''),
+      toggleRow('k', ['Só a distância', 'Com os dois lados'], k),
+    )
+  },
+  outraPonta: ([m, n, a, b]) =>
+    testar(
+      'Mude o x de B',
+      'x de B',
+      6,
+      0,
+      10,
+      (x) =>
+        gradeDe(
+          0,
+          10,
+          (X, Y) =>
+            line(X(a), Y(b), X(x), Y(2 * n - b), blue, 3) +
+            point(X(a), Y(b), 6, blue) +
+            point(X(x), Y(2 * n - b), 6, blue) +
+            point(X(m), Y(n), 7, pink) +
+            txt(X(a) - 12, Y(b) + 4, 'A') +
+            txt(X(x) + 12, Y(2 * n - b) + 4, 'B') +
+            txt(X(m) + 14, Y(n) + 12, 'M'),
+        ) + linhas(['Meio entre ' + a + ' e ' + x, milhar((a + x) / 2) + ' · meta ' + m]),
+    ),
+  diasDoMes: () =>
+    testar(
+      'Cada pessoa num dia livre',
+      'Pessoas',
+      20,
+      0,
+      40,
+      (x) =>
+        matrix(8, 31, (h) => (h < x ? '<b>' + (h + 1) + '</b>' : '<span>·</span>'), 34) +
+        linhas(
+          x > 31
+            ? 'Os dias acabaram. Alguém repete um dia.'
+            : x === 31
+              ? 'Todos os dias têm uma pessoa. Ninguém repetiu.'
+              : 'Dias livres · ' + (31 - x),
+        ),
+      1,
+      false,
+    ),
+  turmaIngles: ([n, m]) => {
+    const k = S.k ?? 0
+    return panel(
+      'Só quem estuda inglês',
+      matrix(8, n, (h) => (k && h < m ? '<b>E</b>' : '<span>●</span>'), 34) +
+        linhas(k ? 'E: também estuda espanhol.' : 'Qualquer um destes pode ser sorteado.'),
+      toggleRow('k', ['Quem está no sorteio', 'Quem também faz espanhol'], k),
+    )
+  },
+  filtroSpam: () => {
+    const k = S.k ?? 0
+    return panel(
+      'O que já se sabe da mensagem?',
+      tabelaDe(
+        ['', 'Marcada', 'Não marcada'],
+        [
+          ['Spam', 24, k ? '·' : 6],
+          ['Não é spam', 6, k ? '·' : 64],
+        ],
+      ) + linhas(k ? ['Ainda possíveis', '24 + 6'] : ['Ao todo', 100]),
+      toggleRow('k', ['As 100 mensagens', 'Só as marcadas'], k),
+    )
+  },
+  programaE: () => {
+    const v = S.v ?? 14,
+      k = S.k ?? 0
+    return panel(
+      'Teste cada parte',
+      codigoDe(['se idade ≥ 16 e tem convite', 'mostre “entra”']) +
+        linhas(
+          ['idade ≥ 16', v >= 16 ? 'verdadeira' : 'falsa'],
+          ['tem convite', k ? 'verdadeira' : 'falsa'],
+        ),
+      regua('v', 'Idade', v, 10, 20) + toggleRow('k', ['Sem convite', 'Com convite'], k),
+    )
+  },
+  programaOu: () => {
+    const k = S.k ?? 0,
+      w = S.w ?? 0
+    return panel(
+      'Teste cada parte',
+      codigoDe(['se chove ou venta', 'feche a janela']) +
+        linhas(['chove', k ? 'verdadeira' : 'falsa'], ['venta', w ? 'verdadeira' : 'falsa']),
+      toggleRow('k', ['Não chove', 'Chove'], k) + toggleRow('w', ['Não venta', 'Venta'], w),
+    )
+  },
+  fluxoPar: () =>
+    testar(
+      'Mude o n e siga a cor',
+      'n',
+      4,
+      1,
+      12,
+      (x) =>
+        fluxoDe('n = ' + x, 'n é par?', 'n ÷ 2', '3 × n + 1', x % 2) +
+        linhas(['Sai', x === D.alvo ? fecha(3 * x + 1) : x % 2 ? 3 * x + 1 : x / 2]),
+      1,
+      false,
+    ),
+  cartoes: () => {
+    const k = S.k ?? 0,
+      liso = k % 2,
+      tri = k < 2
+    return panel(
+      'Escolha um cartão',
+      svg(
+        '<defs><pattern id="stripe" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="12" fill="' +
+          teal +
+          '"/></pattern></defs>' +
+          (tri
+            ? '<polygon points="200,20 103,166 297,166"'
+            : '<rect x="125" y="22" width="150" height="150"') +
+          ' fill="' +
+          (liso ? '#e3ebf5' : 'url(#stripe)') +
+          '" stroke="' +
+          blue +
+          '" stroke-width="4"/>',
+      ) + noteV(D.nota),
+      toggleRow(
+        'k',
+        ['Triângulo listrado', 'Triângulo liso', 'Quadrado listrado', 'Quadrado liso'],
+        k,
+      ),
+    )
+  },
+  tiraDois: ([n]) =>
+    testar(
+      'Tire 2 de cada vez',
+      'Vezes',
+      0,
+      0,
+      Math.floor(n / 2),
+      (k) =>
+        row(
+          range(n)
+            .map(
+              (i) =>
+                '<span class="tokenV ' +
+                (i < 2 * k ? 'dim' : '') +
+                '">' +
+                (i < 2 * k ? '·' : '●') +
+                '</span>',
+            )
+            .join(''),
+        ) + linhas(n - 2 * k > 1 ? 'Ainda dá para tirar 2.' : 'Não dá mais para tirar 2.'),
+      1,
+      false,
+    ),
+  apagaSoma: () => {
+    const v = S.lista ?? D.ns,
+      m = S.marks || [],
+      nova = m.length === 2 ? [...v.filter((_, i) => !m.includes(i)), sum(m.map((i) => v[i]))] : v
+    return panel(
+      'Escolha dois números e troque pela soma',
+      marcar(v) +
+        linhas(v.length > 1 ? ['Soma de todos agora', fecha(sum(v))] : 'Sobrou um número só.'),
+      row(
+        btn(
+          'Trocar pela soma',
+          'edit({lista:[' + nova + '],marks:[]})',
+          false,
+          m.length === 2 ? '' : 'disabled',
+        ),
+        btn(
+          'Começar de novo',
+          'edit({lista:null,marks:[]})',
+          false,
+          v.length < D.ns.length ? '' : 'disabled',
+        ),
+      ),
+    )
+  },
+  enquantoTira: ([a, lim, t]) => {
+    const v = [a]
+    while (v.at(-1) > lim) v.push(v.at(-1) - t)
+    const fim = v.length - 1
+    return rodaPrograma(
+      'Uma volta de cada vez',
+      ['n = ' + a, 'enquanto n > ' + lim, 'n = n − ' + t, 'mostre n'],
+      v.map((n, i) => [i ? (i === fim ? 3 : 2) : 0, ['n', i === fim ? fecha(n) : n]]),
+    )
+  },
+  programaVolta: ([a, , alvo]) =>
+    testar(
+      'Teste um número no programa',
+      'Entra',
+      5,
+      0,
+      20,
+      (x) =>
+        codigoDe(['peça x', 'x = x + ' + a, 'x = 2 × x', 'mostre x']) +
+        linhas(['Mostra', 2 * (x + a) + ' · meta ' + alvo]),
+    ),
+  planilhaVolta: ([a, b, alvo]) =>
+    testar(
+      'Teste um número na célula A2',
+      'A2',
+      5,
+      0,
+      30,
+      (x) =>
+        tabelaDe(
+          ['', 'A', 'B'],
+          [
+            ['1', 'Entra', 'Sai'],
+            ['2', x, a * x + b],
+          ],
+        ) + linhas(['Fórmula em B2', '= ' + a + ' * A2 + ' + b], ['Meta em B2', alvo]),
+    ),
+  casasProduto: () => {
+    const [L, C, P] = D.casas,
+      n = L.length * C.length
+    return testar(
+      'Abra uma casa de cada vez',
+      'Casas abertas',
+      0,
+      0,
+      n,
+      (k) =>
+        tabelaDe(
+          ['×', ...C],
+          L.map((l, i) => [l, ...C.map((_, j) => (i * C.length + j < k ? P[i][j] : '·'))]),
+        ) + noteV(D.nota),
+      1,
+      false,
+    )
+  },
+  somaDobros: () => {
+    const v = range(7).map((k) => k * (k + 1))
+    return rodaPrograma(
+      'Uma volta de cada vez',
+      ['s = 0', 'para k de 1 até 6', 's = s + 2 × k', 'mostre s'],
+      v.map((s, k) => [k ? 2 : 0, ['k', k || '·'], ['s', k === 6 ? fecha(s) : s]]),
+    )
+  },
+  dobraTira: () => {
+    const v = [3]
+    while (v.length < 5) v.push(2 * v.at(-1) - 1)
+    return rodaPrograma(
+      'Uma volta de cada vez',
+      ['n = 3', 'repita 4 vezes', 'n = 2 × n − 1', 'mostre n'],
+      v.map((n, k) => [k ? 2 : 0, ['Voltas', k], ['n', k === 4 ? fecha(n) : n]]),
+    )
+  },
+  potenciaQuadrado: () =>
+    testar(
+      'Compare os dois lados',
+      'n',
+      0,
+      0,
+      8,
+      (n) =>
+        cols([2 ** n, n * n], ['2 elevado a ' + n, n + ' ao quadrado'], 0) +
+        linhas(
+          2 ** n > n * n
+            ? 'Com este n, a frase vale.'
+            : 2 ** n === n * n
+              ? 'Deu empate. A frase não vale.'
+              : 'Com este n, a frase não vale.',
+        ),
+      1,
+      false,
+    ),
+  voltaCresce: () => {
+    const r = (S.k ?? 0) + 1
+    return panel(
+      'Compare a volta e a área',
+      svg(
+        range(3)
+          .map((k) => circle(200, 95, 28 * (k + 1), k + 1 === r ? pink : '#c9d2e3'))
+          .join(''),
+      ) + linhas(['Volta', '2 × ' + r + ' × π'], ['Área', r + ' × ' + r + ' × π']),
+      toggleRow('k', ['Raio 1', 'Raio 2', 'Raio 3'], r - 1),
+    )
+  },
+  circuloDentro: ([r]) => {
+    const k = S.k ?? 0
+    return panel(
+      'O círculo encosta nos 4 lados',
+      svg(
+        box(115, 10, 170, 170, '#f7e2b0') +
+          circle(200, 95, 84, blue) +
+          line(k ? 115 : 200, 95, 285, 95, pink, 4) +
+          txt(k ? 200 : 242, 86, k ? 'diâmetro' : r + ' cm'),
+      ),
+      toggleRow('k', ['Raio', 'Diâmetro'], k),
+    )
+  },
+  arcosNaVolta: ([g]) =>
+    testar(
+      'Junte arcos iguais',
+      'Arcos',
+      1,
+      1,
+      8,
+      (k) => svg(setorDe(Math.min(360, g * k))) + linhas(['Graus', g * k + ' · volta inteira 360']),
+      1,
+      false,
+    ),
+  sobraQuadrado: ([l]) => {
+    const k = S.k ?? 0
+    return panel(
+      'Cada parte da conta',
+      svg(
+        box(115, 10, 170, 170, k === 1 ? '#e3e8f2' : gold) +
+          (k ? '<circle cx="200" cy="95" r="85" fill="' + (k === 1 ? blue : 'white') + '"/>' : ''),
+      ) +
+        linhas(
+          k
+            ? k === 1
+              ? ['Círculo', '3,14 × ' + l / 2 + ' × ' + l / 2]
+              : ['Sobra', 'quadrado − círculo']
+            : ['Quadrado', l + ' × ' + l],
+        ),
+      toggleRow('k', ['Quadrado', 'Círculo', 'Sobra'], k),
+    )
+  },
+  anguloSobe: ([h, alvo]) =>
+    testar(
+      'Mude o ângulo',
+      'Ângulo',
+      60,
+      15,
+      75,
+      (g) => {
+        const r = (g * Math.PI) / 180,
+          X = 90 + 170 * Math.cos(r),
+          Y = 178 - 170 * Math.sin(r)
+        return (
+          svg(
+            line(90, 178, X, 178, blue, 4) +
+              line(X, 178, X, Y, pink, 5) +
+              line(90, 178, X, Y, gold, 4) +
+              txt((90 + X) / 2 - 16, (178 + Y) / 2 - 8, h),
+          ) +
+          linhas([
+            'Cateto rosa',
+            g === alvo ? fecha(milhar(h / 2)) : milhar(Number((h * Math.sin(r)).toFixed(1))),
+          ])
+        )
+      },
+      15,
+      false,
+    ),
+  sombraPoste: ([g, s]) =>
+    testar(
+      'Mude a altura do sol',
+      'Ângulo',
+      30,
+      30,
+      60,
+      (a) => {
+        const h = 90 * Math.tan((a * Math.PI) / 180)
+        return (
+          svg(
+            line(60, 178, 340, 178, '#8594ad', 3) +
+              line(130, 178, 130, 178 - h, teal, 6) +
+              line(130, 178, 220, 178, blue, 6) +
+              line(130, 178 - h, 220, 178, gold, 3) +
+              txt(178, 168, s + ' m'),
+          ) +
+          linhas([
+            'Poste',
+            a === g
+              ? fecha(s + ' m')
+              : milhar(Number((s * Math.tan((a * Math.PI) / 180)).toFixed(1))) + ' m',
+          ])
+        )
+      },
+      15,
+      false,
+    ),
+  losango: ([l, alvo]) =>
+    testar(
+      'Abra e feche o losango',
+      'Ângulo',
+      90,
+      15,
+      90,
+      (g) => {
+        const r = (g * Math.PI) / 180,
+          x = 140 * Math.cos(r),
+          y = 140 * Math.sin(r)
+        return (
+          svg(
+            poly([90, 170, 230, 170, 230 + x, 170 - y, 90 + x, 170 - y].join(' '), teal) +
+              line(90 + x, 170, 90 + x, 170 - y, pink, 3),
+          ) +
+          linhas(
+            ['Base', l + ' cm'],
+            [
+              'Altura',
+              g === alvo
+                ? l + ' × sen ' + g + '°'
+                : milhar(Number((l * Math.sin(r)).toFixed(1))) + ' cm',
+            ],
+          )
+        )
+      },
+      15,
+      false,
+    ),
+  camadasCaixa: ([c, f, q]) => {
+    const k = S.k ?? 0
+    return panel(
+      'Uma camada de cada vez',
+      blocks(q, f, k + 1) + linhas(['Cubos por camada', f + ' × ' + q]),
+      toggleRow(
+        'k',
+        range(c).map((i) => (i ? i + 1 + ' camadas' : '1 camada')),
+        k,
+      ),
+    )
+  },
+  semCantos: () => {
+    const k = S.k ?? 0,
+      ponta = (v) => v === 0 || v === 2,
+      sai = (i) => {
+        const x = i % 3,
+          y = Math.floor(i / 3) % 3,
+          z = Math.floor(i / 9)
+        return D.alvo === 1 ? x === 2 && y === 2 && z === 2 : ponta(x) && ponta(y) && ponta(z)
+      }
+    return panel(
+      'Tire e compare',
+      blocks(
+        3,
+        3,
+        3,
+        range(27).map((i) => (k && sai(i) ? 0 : 1)),
+      ) + noteV(k ? D.nota : 'Cada face tem 3 × 3 quadradinhos.'),
+      toggleRow('k', ['Cubo inteiro', D.alvo === 1 ? 'Sem um canto' : 'Sem os cantos'], k),
+    )
+  },
+  solidosVistas: () => {
+    const k = S.k ?? 0,
+      tri = '<polygon points="110,40 55,150 165,150" fill="' + teal + '"/>',
+      frente = [tri, box(65, 40, 90, 110, teal), circle(110, 95, 52, teal), tri][k],
+      cima =
+        k === 3
+          ? box(240, 45, 100, 100, gold) +
+            line(240, 45, 340, 145, blue, 2) +
+            line(340, 45, 240, 145, blue, 2)
+          : circle(290, 95, 52, gold) + (k ? '' : point(290, 95, 4, blue))
+    return panel(
+      'Veja a peça de frente e de cima',
+      svg(frente + cima + txt(110, 178, 'De frente') + txt(290, 178, 'De cima')),
+      toggleRow('k', ['Cone', 'Cilindro', 'Esfera', 'Pirâmide'], k),
+    )
+  },
+  pecaEmL: () =>
+    testar(
+      'Cole um cubo de cada vez',
+      'Cubos',
+      1,
+      1,
+      4,
+      (k) =>
+        blocks(3, 2, 1, [1, k > 1 ? 2 : 0, k > 2 ? 3 : 0, k > 3 ? 4 : 0, 0, 0]) +
+        linhas(['Faces coladas', 2 * (k - 1)]),
+      1,
+      false,
+    ),
+  torresVista: ([a, b, c, d]) => {
+    const k = S.k ?? 0,
+      h = [a, b, c, d]
+    return panel(
+      'Quatro torres de cubos',
+      k
+        ? tabelaDe(
+            ['', 'Esquerda', 'Direita'],
+            [
+              ['Fundo', a, b],
+              ['Frente', c, d],
+            ],
+          ) + noteV('De frente, uma torre pode esconder a de trás.')
+        : blocks(
+            2,
+            2,
+            3,
+            range(12).map((i) => (h[i % 4] > Math.floor(i / 4) ? (i % 4) + 1 : 0)),
+          ) + noteV('No desenho, a frente é o lado esquerdo.'),
+      toggleRow('k', ['Desenho', 'Alturas'], k),
+    )
+  },
+  cilindroGlobo: () =>
+    testar(
+      'Suba do Equador para o polo',
+      'Latitude',
+      0,
+      0,
+      75,
+      (g) => {
+        const c = Math.cos((g * Math.PI) / 180)
+        return (
+          globoMapa(g) +
+          linhas(
+            ['Volta no globo', Math.round(100 * c) + '% da volta do Equador'],
+            ['Largura no mapa', '100%'],
+            D.alvo
+              ? [
+                  'Esticou',
+                  g === D.alvo
+                    ? fecha(milhar(Number((1 / c).toFixed(2))) + ' vezes')
+                    : milhar(Number((1 / c).toFixed(2))) + (g ? ' vezes' : ' vez'),
+                ]
+              : '',
+          )
+        )
+      },
+      15,
+      false,
+    ),
+  duasTerras: () => {
+    const k = S.k ?? 0,
+      l = k ? 28 : 104
+    return panel(
+      'O mesmo par de terras',
+      svg(
+        box(80, 36, 110, 110, gold) +
+          box(290 - l / 2, 91 - l / 2, l, l, teal) +
+          txt(135, 170, 'África') +
+          txt(290, 170, 'Groenlândia'),
+      ) + linhas(k ? 'No globo, cada uma tem o seu tamanho.' : 'No mapa, as duas parecem iguais.'),
+      toggleRow('k', ['No mapa', 'No globo'], k),
     )
   },
 }

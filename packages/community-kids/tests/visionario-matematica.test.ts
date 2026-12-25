@@ -2,6 +2,7 @@ import { describe, expect, test } from 'bun:test'
 import { readdir, readFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import { runInNewContext } from 'node:vm'
+import { proofScene } from '@sistemazero/core/activity-labs/client/reasoning/logic'
 import { getActivityLabEngine } from '@sistemazero/core/activity-labs/engine/registry'
 import advanced from '../src/components/kids/construtor/matematica/visionario-avancado.json'
 
@@ -214,6 +215,9 @@ test('Visionário Avançado: o valor que o laboratório calcula é o que o servi
        options = d.o
        S = initialBoard(k, true)
        if (d.i === 37) S.positions = S.positions.map((_, j) => j % S.boxes)
+       // 22.1 e 22.2, no novo caso, pedem primeiro a linha certa no quadro.
+       if (d.transfer && d.i === 53) S.p = S.q = true
+       if (d.transfer && d.i === 54) S.p = S.q = false
        const v = labValue(S)
        return v === null ? [] : [[k, {
          state: Object.fromEntries(Object.keys(d.lab).map((key) => [key, S[key]])),
@@ -232,6 +236,56 @@ test('Visionário Avançado: o valor que o laboratório calcula é o que o servi
     checked++
   }
   expect(checked).toBeGreaterThan(40)
+})
+
+test('Visionário Avançado: a prova que a tela mostra é a que o servidor guarda', async () => {
+  type Launch = Parameters<typeof proofScene>[0]
+  type Scene = {
+    claim: string
+    cards: string[]
+    givenSteps?: string[]
+    examples: string[]
+    rubric: string[]
+  }
+  const folder = resolve(
+    import.meta.dirname,
+    '../../../docs/aulas-interativas/visionario/bibliotecas/matematica-olimpica/importacao',
+  )
+  const labs = new Map<string, { launch: Launch; rubric: string[] }[]>()
+  for (const name of await readdir(folder)) {
+    if (!name.startsWith('matematica-visionario-avancado')) continue
+    const { activities } = JSON.parse(await readFile(resolve(folder, name), 'utf8'))
+    for (const { content } of activities) {
+      const lab = content.variants[0].steps[0].workspace.interaction
+      if (lab?.kind !== 'lab') continue
+      labs.set(content.title, [
+        { launch: lab.config.launch, rubric: lab.solution.rubric },
+        { launch: lab.config.transfer.launch, rubric: lab.solution.transferRubric },
+      ])
+    }
+  }
+  const scenes = run<(Scene | null)[]>(
+    await scripts('visionario-avancado', 'visionario-intermediario'),
+    `return data.map((d) => d.scene ?? null)`,
+  )
+  let checked = 0
+  for (const [caso, scene] of scenes.entries()) {
+    const link = advanced[caso]
+    if (!scene || !link) continue
+    const lab = labs.get(link.atividade)?.[Number(link.transferencia)]
+    if (!lab) throw new Error(`Falta a prova do caso ${caso}.`)
+    const servidor = proofScene(lab.launch)
+    expect({ caso, claim: servidor.claim, cards: servidor.cards }).toEqual({
+      caso,
+      claim: scene.claim,
+      cards: scene.cards,
+    })
+    expect(servidor.givenSteps).toEqual(scene.givenSteps)
+    expect(scene.examples.map((_, n) => servidor.example(n + 1))).toEqual(scene.examples)
+    expect({ caso, rubric: lab.rubric }).toEqual({ caso, rubric: scene.rubric })
+    checked++
+  }
+  expect(checked).toBe(22)
 })
 
 test('Visionário Avançado escreve as contas sem “1x”, “0x” nem “+ (−3)”', async () => {

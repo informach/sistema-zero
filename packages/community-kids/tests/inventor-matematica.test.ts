@@ -1,4 +1,5 @@
 import { expect, test } from 'bun:test'
+import { createHash } from 'node:crypto'
 import { readFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import { runInNewContext } from 'node:vm'
@@ -39,6 +40,35 @@ import { PLAYER_IDS, playerView } from './fixtures/activity-player-view'
 const docs = resolve(import.meta.dirname, '../../../docs/aulas-interativas')
 const read = (band: string, path: string) =>
   readFile(resolve(docs, band.toLowerCase(), 'bibliotecas/matematica-olimpica', path), 'utf8')
+
+const NAMESPACE = 'sistemazero.matematica.olimpica'
+/** O id que a importação dá a cada atividade (`stableUuid` do members), igual em todo ambiente. */
+function importId(library: string, key: string) {
+  const stable = (value: string) => {
+    const hash = createHash('sha256').update(`activity-manifest-v1:${value}`).digest('hex')
+    const variant = ((Number.parseInt(hash[16]!, 16) & 3) | 8).toString(16)
+    return `${hash.slice(0, 8)}-${hash.slice(8, 12)}-5${hash.slice(13, 16)}-${variant}${hash.slice(17, 20)}-${hash.slice(20, 32)}`
+  }
+  return stable(`activity:${stable(`library:${NAMESPACE}:${library}`)}:${NAMESPACE}:${key}`)
+}
+
+type Registered = { key: string; activityId: string }
+/** O recibo do staging e, com o id da importação, as atividades que ele ainda não tem. */
+async function catalogItems(folder: string, slug: string, parts: number): Promise<Registered[]> {
+  const library = `matematica-${folder}-${slug}`
+  const items: Registered[] = JSON.parse(
+    await read(folder, 'cadastro-staging.json'),
+  ).libraries.find((l: { slug: string }) => l.slug === library).items
+  for (const { key, activityId } of items)
+    if (key.startsWith(`mo.${folder}.`)) expect(importId(library, key)).toBe(activityId)
+  const known = new Set(items.map(({ key }) => key))
+  const added: Registered[] = []
+  for (let part = 1; part <= parts; part++)
+    for (const { key } of JSON.parse(await read(folder, `importacao/${library}-0${part}.json`))
+      .activities)
+      if (!known.has(key)) added.push({ key, activityId: importId(library, key) })
+  return [...items, ...added]
+}
 
 function expectedBand(folder: string) {
   if (folder === 'realizador') return 'Realizador'
@@ -152,8 +182,8 @@ for (const { level, name, slug, parts, cases, activities, stages, labs, pieces }
     slug: 'avancado',
     parts: 5,
     cases: visionaryAdvanced,
-    activities: 150,
-    stages: 307,
+    activities: 161,
+    stages: 318,
     labs: 37,
     pieces: [
       [0, 1, 3, 4, 6, 7, 9, 12, 15, 16, 17],
@@ -170,8 +200,8 @@ for (const { level, name, slug, parts, cases, activities, stages, labs, pieces }
     slug: 'intermediario',
     parts: 8,
     cases: visionaryIntermediate,
-    activities: 270,
-    stages: 609,
+    activities: 287,
+    stages: 626,
     labs: 54,
     pieces: [
       [5, 6, 7, 8, 15, 16, 17],
@@ -185,10 +215,10 @@ for (const { level, name, slug, parts, cases, activities, stages, labs, pieces }
     level: 'visionario-basico',
     name: 'Básico',
     slug: 'basico',
-    parts: 6,
+    parts: 7,
     cases: visionary,
-    activities: 194,
-    stages: 244,
+    activities: 242,
+    stages: 292,
     labs: 9,
     pieces: [
       [2, 5, 11, 20, 23, 26],
@@ -220,11 +250,9 @@ for (const { level, name, slug, parts, cases, activities, stages, labs, pieces }
   const band = expectedBand(folder)
   const readMap = (file: string) => read(folder, file)
   test(`as ${activities} atividades do ${band} ${name} abrem o mapa somente com o catálogo completo`, async () => {
-    const receipt = JSON.parse(await readMap('cadastro-staging.json')).libraries.find(
-      (l: { slug: string }) => l.slug === 'matematica-' + folder + '-' + slug,
-    )
+    const registered = await catalogItems(folder, slug, parts)
     const titles = new Map(cases.map((c) => [c.id, c.atividade]))
-    const items = receipt.items.map(({ activityId }: { activityId: string }) => ({
+    const items = registered.map(({ activityId }) => ({
       activityId,
       title: titles.get(activityId),
     })) as ActivityCataloguePage['items']
@@ -242,7 +270,7 @@ for (const { level, name, slug, parts, cases, activities, stages, labs, pieces }
       )
     } else
       expect(new Set(titles.values()).size).toBe(
-        cases === visionaryIntermediate ? 255 : cases === visionaryAdvanced ? 149 : activities,
+        cases === visionaryIntermediate ? 272 : cases === visionaryAdvanced ? 160 : activities,
       )
     expect(possibleConstructorLibrary(items.slice(0, 20))).toBe(true)
     expect(isConstructorLibrary(items.slice(0, 20))).toBe(false)
@@ -252,11 +280,9 @@ for (const { level, name, slug, parts, cases, activities, stages, labs, pieces }
   const gameCount = cases === visionaryIntermediate ? 35 : 25
   test(`${gameCount} jogos do ${band} ${name} cobrem as ${stages} etapas publicadas e preservam o contrato nativo`, async () => {
     const map = JSON.parse(await readMap('mapa-' + slug + '.json'))
-    const receipt = JSON.parse(await readMap('cadastro-staging.json')).libraries.find(
-      (l: { slug: string }) => l.slug === map.biblioteca,
-    )
-    const ids = new Map<string, string>(
-      receipt.items.map((x: { key: string; activityId: string }) => [x.key, x.activityId]),
+    expect(map.biblioteca).toBe('matematica-' + folder + '-' + slug)
+    const ids = new Map(
+      (await catalogItems(folder, slug, parts)).map((x) => [x.key, x.activityId] as const),
     )
     const links = new Map<number, { chave: string; etapa: number; transferencia: boolean }>()
     expect(map.jogos.length).toBe(gameCount)
@@ -710,7 +736,7 @@ test('Visionário Avançado distingue a tabela-verdade de uma prova autoavaliada
         answer: 'Verdadeiro',
         pieces: [],
         helped: false,
-        labState: { p: false, q: true, r: false },
+        labState: { p: true, q: true, r: false },
       }
       expect((await session.submit(attempt)).passed).toBe(false)
       expect(saved).toHaveLength(0)
@@ -821,9 +847,9 @@ for (const [level, name, cases] of [
 for (const [level, name, total] of [
   ['inventor-intermediario', 'Inventor Intermediário', 436],
   ['arquiteto-avancado', 'Arquiteto Avançado', 275],
-  ['visionario-avancado', 'Visionário Avançado', 307],
-  ['visionario-intermediario', 'Visionário Intermediário', 609],
-  ['visionario-basico', 'Visionário Básico', 244],
+  ['visionario-avancado', 'Visionário Avançado', 318],
+  ['visionario-intermediario', 'Visionário Intermediário', 626],
+  ['visionario-basico', 'Visionário Básico', 292],
   ['realizador-basico', 'Realizador Básico', 200],
   ['realizador-intermediario', 'Realizador Intermediário', 194],
   ['realizador-avancado', 'Realizador Avançado', 110],

@@ -76,9 +76,9 @@
         "jogo": 8,
         "caso": "equacoes-em-2#5"
       },
-      "prompt": "Um prêmio de R$ 9 000 é dividido entre três jogadores. Debinha recebe o dobro de Dedé, e Helena recebe R$ 600 a mais que Dedé. Quanto recebe Dedé?",
+      "prompt": "Um prêmio de R$ 9.000 é dividido entre três jogadores. Debinha recebe o dobro de Dedé, e Helena recebe R$ 600 a mais que Dedé. Quanto recebe Dedé?",
       "correctChoice": "E",
-      "answer": "R$ 2 100",
+      "answer": "R$ 2.100",
       "points": 3
     },
     {
@@ -241,7 +241,7 @@
         "jogo": 5,
         "caso": "recorrencias-3#6"
       },
-      "prompt": "No banco de um jogo, 2 000 moedas rendem 10% ao mês. Em 3 meses, quanto os juros compostos rendem a mais que os juros simples?",
+      "prompt": "No banco de um jogo, 2.000 moedas rendem 10% ao mês. Em 3 meses, quanto os juros compostos rendem a mais que os juros simples?",
       "correctChoice": "E",
       "answer": "62 moedas",
       "points": 4
@@ -286,7 +286,7 @@
         "jogo": 7,
         "caso": "equacoes-em-4#5"
       },
-      "prompt": "Uma colônia tem 1 000 bactérias e dobra a cada 20 minutos. Em quanto tempo ela chega a 64 000 bactérias?",
+      "prompt": "Uma colônia tem 1.000 bactérias e dobra a cada 20 minutos. Em quanto tempo ela chega a 64.000 bactérias?",
       "correctChoice": "D",
       "answer": "2 h",
       "points": 4

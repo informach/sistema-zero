@@ -1300,4 +1300,80 @@ function tresCada(n) {
       P.map((p, i) => point(p[0], p[1], 9, n % 2 && i === n - 1 ? pink : teal)).join(''),
   )
 }
+/** Programa em linhas. A linha da vez leva a seta. */
+const codigoDe = (programa, vez = -1) =>
+  tabelaDe(
+    ['', 'Programa'],
+    programa.map((t, i) => [i === vez ? '▶' : i + 1, i === vez ? '<b>' + t + '</b>' : t]),
+  )
+/** Anda pelo programa. Cada passo é [linha da vez, [rótulo, valor], …]. */
+function rodaPrograma(cap, programa, passos) {
+  const k = S.k ?? 0,
+    [vez, ...mostra] = passos[k]
+  return panel(
+    cap,
+    codigoDe(programa, vez) + linhas(...mostra),
+    row(
+      btn('← Voltar', 'edit({k:' + (k - 1) + '})', false, k ? '' : 'disabled'),
+      btn(
+        'Próximo passo',
+        'edit({k:' + (k + 1) + '})',
+        false,
+        k < passos.length - 1 ? '' : 'disabled',
+      ),
+    ),
+  )
+}
+/** Fluxograma de uma pergunta só. `lado`: 0 segue o “sim”, 1 segue o “não”. */
+function fluxoDe(entra, pergunta, sim, nao, lado) {
+  const cor = (i) => (i === lado ? pink : '#8594ad'),
+    seta = (x, y, c) =>
+      '<polygon points="' + [x - 6, y - 9, x + 6, y - 9, x, y].join(' ') + '" fill="' + c + '"/>',
+    casa = (x, y, w, t, c) =>
+      box(x, y, w, 30, '#eef2fa') + line(x, y + 30, x + w, y + 30, c, 3) + txt(x + w / 2, y + 20, t)
+  return svg(
+    casa(140, 4, 120, entra, blue) +
+      line(200, 34, 200, 48, blue, 3) +
+      seta(200, 54, blue) +
+      '<polygon points="200,54 300,88 200,122 100,88" fill="#fff3cf" stroke="' +
+      gold +
+      '" stroke-width="3"/>' +
+      txt(200, 93, pergunta) +
+      line(100, 88, 70, 88, cor(0), 3) +
+      line(70, 88, 70, 142, cor(0), 3) +
+      seta(70, 150, cor(0)) +
+      txt(84, 80, 'sim') +
+      line(300, 88, 330, 88, cor(1), 3) +
+      line(330, 88, 330, 142, cor(1), 3) +
+      seta(330, 150, cor(1)) +
+      txt(316, 80, 'não') +
+      casa(10, 152, 130, sim, cor(0)) +
+      casa(260, 152, 130, nao, cor(1)),
+  )
+}
+/** O globo e o mapa feito num cilindro encostado no Equador. A linha rosa é a volta na latitude dada. */
+function globoMapa(lat) {
+  const g = (lat * Math.PI) / 180,
+    r = 70 * Math.cos(g),
+    y = 100 - 70 * Math.sin(g),
+    m = 100 - 38 * Math.log(Math.tan(Math.PI / 4 + g / 2))
+  return svg(
+    circle(95, 100, 70, blue) +
+      '<ellipse cx="95" cy="100" rx="70" ry="12" fill="none" stroke="#8594ad" stroke-width="2"/>' +
+      '<ellipse cx="95" cy="' +
+      y +
+      '" rx="' +
+      r +
+      '" ry="' +
+      r * 0.17 +
+      '" fill="none" stroke="' +
+      pink +
+      '" stroke-width="4"/>' +
+      box(210, 18, 170, 164, '#e6eefb') +
+      line(210, 100, 380, 100, '#8594ad', 2) +
+      line(210, m, 380, m, pink, 4) +
+      txt(95, 20, 'Globo') +
+      txt(295, 12, 'Mapa'),
+  )
+}
 // —— Fim das peças dos quadros das rodadas novas ——

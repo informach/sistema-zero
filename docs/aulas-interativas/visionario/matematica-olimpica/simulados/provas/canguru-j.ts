@@ -29,17 +29,17 @@ export const CANGURU_J: ProvaDoVisionario = {
           'Uma ciclista com o velocímetro marcando 18 km/h e um relógio marcando 1 minuto. A distância em metros está com um ponto de interrogação.',
         valores: { velocidade: '18 km/h', tempo: '1 min', pergunta: 'em 1 min: ? m' },
       },
-      alternativas: ['5 m', '1 080 m', '300 m', '0,3 m', '18 000 m'],
+      alternativas: ['5 m', '1.080 m', '300 m', '0,3 m', '18.000 m'],
       certa: 2,
       porques: {
         0: '5 m é o que ela anda em 1 segundo, não em 1 minuto.',
-        1: 'Multiplicou 18 000 m por 60. Em 1 minuto ela anda 1/60 do que anda em 1 hora.',
+        1: 'Multiplicou 18.000 m por 60. Em 1 minuto ela anda 1/60 do que anda em 1 hora.',
         3: 'Achou 0,3 e esqueceu que estava em km: 0,3 km são 300 m.',
-        4: '18 000 m é o que ela anda em 1 hora.',
+        4: '18.000 m é o que ela anda em 1 hora.',
       },
       tipos: { 0: 'pergunta', 1: 'relacao', 3: 'testar', 4: 'pergunta' },
       comoPensar:
-        'Em 1 hora ela anda 18 km = 18 000 m. 1 hora tem 60 minutos: 18 000 ÷ 60 = 300 m por minuto. Confira a ordem de grandeza: a pé se andam uns 80 m por minuto; de bicicleta, algumas centenas.',
+        'Em 1 hora ela anda 18 km = 18.000 m. 1 hora tem 60 minutos: 18.000 ÷ 60 = 300 m por minuto. Confira a ordem de grandeza: a pé se andam uns 80 m por minuto; de bicicleta, algumas centenas.',
       outroCaminho: {
         rotulo: 'por segundo',
         texto: '18 km/h ÷ 3,6 = 5 m/s. Em 60 segundos: 5 × 60 = 300 m.',
@@ -48,7 +48,7 @@ export const CANGURU_J: ProvaDoVisionario = {
         pergunta: 'E se ela pedalasse a 36 km/h?',
         resposta: '600 m: o dobro da velocidade dá o dobro da distância no mesmo minuto.',
       },
-      estimativa: { faixas: ['menos de 50 m', 'de 50 a 1 000 m', 'mais de 1 000 m'], certa: 1 },
+      estimativa: { faixas: ['menos de 50 m', 'de 50 a 1.000 m', 'mais de 1.000 m'], certa: 1 },
     },
     {
       tema: 'Substituir numa expressão',
@@ -162,32 +162,32 @@ export const CANGURU_J: ProvaDoVisionario = {
       treino: { nivel: 'intermediario', jogo: 8, caso: 'equacoes-em-2#5' },
       pontos: 3,
       enunciado:
-        'Um prêmio de R$ 9 000 é dividido entre três jogadores. Debinha recebe o dobro de Dedé, e Helena recebe R$ 600 a mais que Dedé. Quanto recebe Dedé?',
+        'Um prêmio de R$ 9.000 é dividido entre três jogadores. Debinha recebe o dobro de Dedé, e Helena recebe R$ 600 a mais que Dedé. Quanto recebe Dedé?',
       figura: {
         desenho: 'vcj-premio',
         titulo: 'O prêmio em barras',
         descricao:
-          'Três barras: Dedé com uma parte, Debinha com duas partes iguais à de Dedé e Helena com uma parte e mais R$ 600. As três juntas dão R$ 9 000.',
-        valores: { total: 'R$ 9 000', nomes: ['Dedé', 'Debinha', 'Helena'], extra: '+ R$ 600' },
+          'Três barras: Dedé com uma parte, Debinha com duas partes iguais à de Dedé e Helena com uma parte e mais R$ 600. As três juntas dão R$ 9.000.',
+        valores: { total: 'R$ 9.000', nomes: ['Dedé', 'Debinha', 'Helena'], extra: '+ R$ 600' },
       },
-      alternativas: ['R$ 2 250', 'R$ 3 000', 'R$ 2 400', 'R$ 4 200', 'R$ 2 100'],
+      alternativas: ['R$ 2.250', 'R$ 3.000', 'R$ 2.400', 'R$ 4.200', 'R$ 2.100'],
       certa: 4,
       porques: {
-        0: 'Dividiu 9 000 por 4 sem tirar antes os R$ 600 de Helena.',
+        0: 'Dividiu 9.000 por 4 sem tirar antes os R$ 600 de Helena.',
         1: 'Dividiu igualmente entre os três. As partes são diferentes.',
-        2: 'Somou os R$ 600 em vez de tirar: 9 600 ÷ 4.',
-        3: 'R$ 4 200 é a parte de Debinha, o dobro da de Dedé.',
+        2: 'Somou os R$ 600 em vez de tirar: 9.600 ÷ 4.',
+        3: 'R$ 4.200 é a parte de Debinha, o dobro da de Dedé.',
       },
       tipos: { 0: 'relacao', 1: 'relacao', 2: 'relacao', 3: 'pergunta' },
       comoPensar:
-        'Desenhe barras: Dedé é uma barra, Debinha são duas, Helena é uma barra e mais 600. São 4 barras e 600: 4 barras = 8 400, e cada barra vale 2 100. Confira: 2 100 + 4 200 + 2 700 = 9 000.',
+        'Desenhe barras: Dedé é uma barra, Debinha são duas, Helena é uma barra e mais 600. São 4 barras e 600: 4 barras = 8.400, e cada barra vale 2.100. Confira: 2.100 + 4.200 + 2.700 = 9.000.',
       outroCaminho: {
         rotulo: 'em símbolos',
-        texto: 'd + 2d + (d + 600) = 9 000 → 4d = 8 400 → d = 2 100.',
+        texto: 'd + 2d + (d + 600) = 9.000 → 4d = 8.400 → d = 2.100.',
       },
       eSe: {
-        pergunta: 'E se o prêmio fosse de R$ 12 000?',
-        resposta: 'R$ 2 850: 4d = 12 000 − 600 = 11 400.',
+        pergunta: 'E se o prêmio fosse de R$ 12.000?',
+        resposta: 'R$ 2.850: 4d = 12.000 − 600 = 11.400.',
       },
     },
     {
@@ -349,7 +349,7 @@ export const CANGURU_J: ProvaDoVisionario = {
           pergunta: 'tempo: ?',
         },
       },
-      alternativas: ['8,3 s', '5 000 s', '500 s', '2 × 10⁻³ s', '4,5 × 10¹⁹ s'],
+      alternativas: ['8,3 s', '5.000 s', '500 s', '2 × 10⁻³ s', '4,5 × 10¹⁹ s'],
       certa: 2,
       porques: {
         0: 'Achou 500 s, dividiu por 60 e esqueceu que 8,3 são minutos.',
@@ -567,35 +567,35 @@ export const CANGURU_J: ProvaDoVisionario = {
       treino: { nivel: 'intermediario', jogo: 5, caso: 'recorrencias-3#6' },
       pontos: 4,
       enunciado:
-        'No banco de um jogo, 2 000 moedas rendem 10% ao mês. Em 3 meses, quanto os juros compostos rendem a mais que os juros simples?',
+        'No banco de um jogo, 2.000 moedas rendem 10% ao mês. Em 3 meses, quanto os juros compostos rendem a mais que os juros simples?',
       figura: {
         desenho: 'vcj-banco',
         titulo: 'O banco do jogo',
         descricao:
-          'Um cofre do jogo com 2 000 moedas e a taxa de 10% ao mês. Duas colunas, juros simples e juros compostos, ao longo de 3 meses; a diferença está com um ponto de interrogação.',
-        valores: { inicio: '2 000 moedas', taxa: '10% ao mês', meses: 3 },
+          'Um cofre do jogo com 2.000 moedas e a taxa de 10% ao mês. Duas colunas, juros simples e juros compostos, ao longo de 3 meses; a diferença está com um ponto de interrogação.',
+        valores: { inicio: '2.000 moedas', taxa: '10% ao mês', meses: 3 },
       },
-      alternativas: ['20 moedas', 'nada: rendem igual', '662 moedas', '2 662 moedas', '62 moedas'],
+      alternativas: ['20 moedas', 'nada: rendem igual', '662 moedas', '2.662 moedas', '62 moedas'],
       certa: 4,
       porques: {
-        0: 'Parou no 2º mês: 2 420 contra 2 400.',
-        1: 'Nos compostos, os 10% valem sobre o total, que cresce; nos simples, sempre sobre 2 000.',
+        0: 'Parou no 2º mês: 2.420 contra 2.400.',
+        1: 'Nos compostos, os 10% valem sobre o total, que cresce; nos simples, sempre sobre 2.000.',
         2: '662 moedas é quanto os compostos rendem, não a diferença.',
-        3: '2 662 é o total depois de 3 meses nos compostos.',
+        3: '2.662 é o total depois de 3 meses nos compostos.',
       },
       tipos: { 0: 'casos', 1: 'relacao', 2: 'pergunta', 3: 'pergunta' },
       comoPensar:
-        'Mês a mês, nos compostos: 2 000 → 2 200 → 2 420 → 2 662. Nos simples, são 200 por mês: 2 600. A diferença é 2 662 − 2 600 = 62 moedas, os juros dos juros.',
+        'Mês a mês, nos compostos: 2.000 → 2.200 → 2.420 → 2.662. Nos simples, são 200 por mês: 2.600. A diferença é 2.662 − 2.600 = 62 moedas, os juros dos juros.',
       outroCaminho: {
         rotulo: 'em símbolos',
-        texto: '2 000 · 1,1³ − 2 000 · (1 + 3 · 0,1) = 2 662 − 2 600 = 62.',
+        texto: '2.000 · 1,1³ − 2.000 · (1 + 3 · 0,1) = 2.662 − 2.600 = 62.',
       },
       eSe: {
         pergunta: 'E em 4 meses?',
-        resposta: 'Cerca de 128 moedas: 2 928,20 contra 2 800.',
+        resposta: 'Cerca de 128 moedas: 2.928,20 contra 2.800.',
       },
       estimativa: {
-        faixas: ['menos de 100 moedas', 'de 100 a 1 000 moedas', 'mais de 1 000 moedas'],
+        faixas: ['menos de 100 moedas', 'de 100 a 1.000 moedas', 'mais de 1.000 moedas'],
         certa: 0,
       },
       investigue: {
@@ -680,33 +680,33 @@ export const CANGURU_J: ProvaDoVisionario = {
       treino: { nivel: 'intermediario', jogo: 7, caso: 'equacoes-em-4#5' },
       pontos: 4,
       enunciado:
-        'Uma colônia tem 1 000 bactérias e dobra a cada 20 minutos. Em quanto tempo ela chega a 64 000 bactérias?',
+        'Uma colônia tem 1.000 bactérias e dobra a cada 20 minutos. Em quanto tempo ela chega a 64.000 bactérias?',
       figura: {
         desenho: 'vcj-colonia',
         titulo: 'A colônia que dobra',
         descricao:
-          'Uma placa com a colônia: começa com 1 000 bactérias, dobra a cada 20 minutos e deve chegar a 64 000. O tempo está com um ponto de interrogação.',
-        valores: { inicio: '1 000', fim: '64 000', regra: 'dobra a cada 20 min' },
+          'Uma placa com a colônia: começa com 1.000 bactérias, dobra a cada 20 minutos e deve chegar a 64.000. O tempo está com um ponto de interrogação.',
+        valores: { inicio: '1.000', fim: '64.000', regra: 'dobra a cada 20 min' },
       },
       alternativas: ['6 min', '1 h 40 min', '21 h', '2 h', '36 min'],
       certa: 3,
       porques: {
         0: '6 é o número de dobras, não de minutos.',
-        1: 'Contou 5 dobras: 2⁵ = 32, e 32 000 ainda não é 64 000.',
-        2: 'Somou 1 000 a cada 20 minutos: isso é crescer por acréscimo, não por fator.',
+        1: 'Contou 5 dobras: 2⁵ = 32, e 32.000 ainda não é 64.000.',
+        2: 'Somou 1.000 a cada 20 minutos: isso é crescer por acréscimo, não por fator.',
         4: 'Usou o logaritmo de base 10: log 64 ≈ 1,8. As dobras contam o expoente de 2.',
       },
       tipos: { 0: 'pergunta', 1: 'casos', 2: 'relacao', 4: 'relacao' },
       comoPensar:
-        'Dobre e conte: 1 000, 2 000, 4 000, 8 000, 16 000, 32 000, 64 000. São 6 dobras de 20 minutos: 120 minutos, 2 horas.',
+        'Dobre e conte: 1.000, 2.000, 4.000, 8.000, 16.000, 32.000, 64.000. São 6 dobras de 20 minutos: 120 minutos, 2 horas.',
       outroCaminho: {
         rotulo: 'pelo logaritmo',
         texto:
-          '64 000 ÷ 1 000 = 64 = 2⁶, então o número de dobras é log₂ 64 = 6. 6 × 20 = 120 min.',
+          '64.000 ÷ 1.000 = 64 = 2⁶, então o número de dobras é log₂ 64 = 6. 6 × 20 = 120 min.',
       },
       eSe: {
-        pergunta: 'E para chegar a 1 024 000 bactérias?',
-        resposta: '3 h 20 min: 1 024 = 2¹⁰, 10 dobras de 20 minutos.',
+        pergunta: 'E para chegar a 1.024.000 bactérias?',
+        resposta: '3 h 20 min: 1.024 = 2¹⁰, 10 dobras de 20 minutos.',
       },
       estimativa: {
         faixas: ['menos de 1 hora', 'de 1 a 5 horas', 'mais de 5 horas'],
@@ -794,7 +794,7 @@ export const CANGURU_J: ProvaDoVisionario = {
         desenho: 'vcj-frase',
         titulo: 'A frase de Debinha',
         descricao:
-          'Debinha e um balão com a frase: se a e b são irracionais, então a + b é irracional. Embaixo, a pergunta: qual par derruba a frase?',
+          'Um balão com a frase de Debinha: se a e b são irracionais, então a + b é irracional. Embaixo, a pergunta: qual par derruba a frase?',
         valores: {
           nome: 'Debinha',
           linhas: ['Se a e b são irracionais,', 'então a + b é irracional.'],
@@ -944,10 +944,10 @@ export const CANGURU_J: ProvaDoVisionario = {
         desenho: 'vcj-falas',
         titulo: 'As três falas',
         descricao:
-          'Debinha, Dedé e Helena, cada um com um balão: Debinha diz “Dedé mente.”, Dedé diz “Helena mente.” e Helena diz “Os 2 mentem.”. Embaixo, a pergunta: quem diz a verdade?',
+          'Três balões, cada um com o nome de quem fala: Debinha diz “Dedé mente.”, Dedé diz “Helena mente.” e Helena diz “Os dois mentem.”. Embaixo, a pergunta: quem diz a verdade?',
         valores: {
           nomes: ['Debinha', 'Dedé', 'Helena'],
-          falas: ['Dedé mente.', 'Helena mente.', 'Os 2 mentem.'],
+          falas: ['Dedé mente.', 'Helena mente.', 'Os dois mentem.'],
           regra: 'quem diz a verdade?',
         },
       },
@@ -1064,17 +1064,17 @@ export const CANGURU_J: ProvaDoVisionario = {
           regra: '+ R$ 1 → − 10 ingressos',
         },
       },
-      alternativas: ['R$ 20', 'R$ 22,50', 'R$ 25', 'R$ 27,50', 'R$ 7 562,50'],
+      alternativas: ['R$ 20', 'R$ 22,50', 'R$ 25', 'R$ 27,50', 'R$ 7.562,50'],
       certa: 1,
       porques: {
-        0: 'Não testou: com R$ 21, a receita já sobe de R$ 7 500 para 290 × 26 = R$ 7 540.',
+        0: 'Não testou: com R$ 21, a receita já sobe de R$ 7.500 para 290 × 26 = R$ 7.540.',
         2: 'R$ 25 seria o melhor preço sem a pipoca. Com ela, perder uma pessoa custa mais.',
         3: 'R$ 27,50 é o que cada pessoa gasta ao todo, com a pipoca. A pergunta é o preço do ingresso.',
-        4: 'R$ 7 562,50 é a maior receita, não o preço.',
+        4: 'R$ 7.562,50 é a maior receita, não o preço.',
       },
       tipos: { 0: 'testar', 2: 'relacao', 3: 'pergunta', 4: 'pergunta' },
       comoPensar:
-        'Cada pessoa deixa o preço do ingresso e mais R$ 5. R$ 20 → 300 × 25 = 7 500; R$ 25 → 250 × 30 = 7 500. Os dois empatam, e a receita é simétrica: o máximo fica no meio, R$ 22,50.',
+        'Cada pessoa deixa o preço do ingresso e mais R$ 5. R$ 20 → 300 × 25 = 7.500; R$ 25 → 250 × 30 = 7.500. Os dois empatam, e a receita é simétrica: o máximo fica no meio, R$ 22,50.',
       outroCaminho: {
         rotulo: 'em símbolos',
         texto:

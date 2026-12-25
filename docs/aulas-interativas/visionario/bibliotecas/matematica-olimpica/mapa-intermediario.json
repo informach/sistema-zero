@@ -308,6 +308,12 @@
         ],
         [
           {
+            "chave": "mo.visionario.fluxograma.intermediate.1",
+            "etapa": 1,
+            "caso": 609,
+            "transferencia": false
+          },
+          {
             "chave": "mo.visionario.invariante.intermediate.1",
             "etapa": 1,
             "caso": 45,
@@ -317,6 +323,12 @@
             "chave": "mo.visionario.quadrados-magicos.intermediate.1",
             "etapa": 1,
             "caso": 46,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.programa.intermediate.1",
+            "etapa": 1,
+            "caso": 610,
             "transferencia": false
           }
         ]
@@ -3422,6 +3434,12 @@
         ],
         [
           {
+            "chave": "mo.visionario.programa.intermediate.2",
+            "etapa": 1,
+            "caso": 611,
+            "transferencia": false
+          },
+          {
             "chave": "geometria-plana-4",
             "etapa": 9,
             "caso": 512,
@@ -3431,6 +3449,12 @@
             "chave": "geometria-plana-4",
             "etapa": 10,
             "caso": 513,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.programa.intermediate.3",
+            "etapa": 1,
+            "caso": 612,
             "transferencia": false
           }
         ]
@@ -4061,6 +4085,18 @@
             "etapa": 1,
             "caso": 603,
             "transferencia": true
+          },
+          {
+            "chave": "mo.visionario.espacial.intermediate.5",
+            "etapa": 1,
+            "caso": 613,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.planilha.intermediate.1",
+            "etapa": 1,
+            "caso": 614,
+            "transferencia": false
           }
         ],
         [
@@ -4075,6 +4111,18 @@
             "etapa": 1,
             "caso": 605,
             "transferencia": true
+          },
+          {
+            "chave": "mo.visionario.espacial.intermediate.6",
+            "etapa": 1,
+            "caso": 615,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.espacial.intermediate.7",
+            "etapa": 1,
+            "caso": 616,
+            "transferencia": false
           }
         ]
       ],
@@ -4090,6 +4138,24 @@
             "etapa": 1,
             "caso": 606,
             "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.cubos.intermediate.5",
+            "etapa": 1,
+            "caso": 617,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.cubos.intermediate.6",
+            "etapa": 1,
+            "caso": 618,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.cubos.intermediate.7",
+            "etapa": 1,
+            "caso": 619,
+            "transferencia": false
           }
         ],
         [
@@ -4098,6 +4164,24 @@
             "etapa": 2,
             "caso": 607,
             "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.vistas.intermediate.1",
+            "etapa": 1,
+            "caso": 620,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.vistas.intermediate.2",
+            "etapa": 1,
+            "caso": 621,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.vistas.intermediate.3",
+            "etapa": 1,
+            "caso": 622,
+            "transferencia": false
           }
         ],
         [
@@ -4105,6 +4189,24 @@
             "chave": "mo.visionario.oficina-pecas.intermediate",
             "etapa": 3,
             "caso": 608,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.projecoes.intermediate.1",
+            "etapa": 1,
+            "caso": 623,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.projecoes.intermediate.2",
+            "etapa": 1,
+            "caso": 624,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.projecoes.intermediate.3",
+            "etapa": 1,
+            "caso": 625,
             "transferencia": false
           }
         ]

@@ -1,6 +1,8 @@
 // Adaptado de informach/informach-apps, Missão Saber, e26917c48774e10cd3587b060056de831790f597.
 import { z } from 'zod'
+import { linhaDoVisionario } from '../../client/visionario'
 import type { ToolLaunch, ToolModule } from '../types'
+import { provaDoVisionario } from '../visionario'
 import { activity, choiceAssessment, ensureMode, numberAssessment, openAssessment } from './common'
 import { matchingTool } from './matching'
 import { processTool } from './processes'
@@ -247,6 +249,8 @@ export function logicDefinition(launch: ToolLaunch) {
 }
 
 export function proofScene(launch: ToolLaunch): ProofScene {
+  const propria = provaDoVisionario(launch)
+  if (propria) return propria
   const shift = launch.variant
   if (launch.mode === 'inducao-somas-desigualdades' && shift === 1)
     return {
@@ -540,6 +544,8 @@ export function orderValid(launch: ToolLaunch, order: readonly string[]) {
         order.indexOf('Raposa') < order.indexOf('Gato')
 }
 export function truthValue(launch: ToolLaunch, p: boolean, q: boolean, r: boolean) {
+  const propria = linhaDoVisionario(launch, p, q)
+  if (propria !== undefined) return propria
   switch (launch.mode) {
     case 'conectivos-basicos':
       return launch.variant === 0 ? p && q : p || q
@@ -591,20 +597,64 @@ export function counterexample(launch: ToolLaunch, value: number) {
     valid: divisor !== null,
   }
 }
-export function quantifierChoices(launch: ToolLaunch) {
-  return launch.mode === 'quantificadores'
-    ? [
+/** Cada variante nega outra frase: a segunda troca quem é “todo” e quem é “existe”. */
+const quantifierCases: Readonly<
+  Record<string, readonly { question: string; choices: readonly string[]; expected: number }[]>
+> = {
+  quantificadores: [
+    {
+      question: 'Qual frase nega corretamente “Todos os alunos resolveram pelo menos um problema”?',
+      choices: [
         'Nenhum aluno resolveu um problema',
         'Existe um aluno que não resolveu nenhum problema',
         'Todos resolveram todos os problemas',
         'Existe um problema que ninguém resolveu',
-      ]
-    : [
+      ],
+      expected: 1,
+    },
+    {
+      question: 'Qual frase nega corretamente “Existe um problema que ninguém resolveu”?',
+      choices: [
+        'Todos os alunos resolveram todos os problemas',
+        'Cada aluno resolveu pelo menos um problema',
+        'Cada problema foi resolvido por pelo menos um aluno',
+        'Nenhum aluno resolveu nenhum problema',
+      ],
+      expected: 2,
+    },
+  ],
+  'quantificadores-negacao': [
+    {
+      question:
+        'Qual frase nega “Existe um aluno que resolveu todos os problemas”? O universo de alunos e de problemas não é vazio.',
+      choices: [
         'Nenhum aluno resolveu nenhum problema',
         'Todos resolveram pelo menos um problema',
         'Para cada aluno, existe um problema que ele não resolveu',
         'Existe um problema que ninguém resolveu',
-      ]
+      ],
+      expected: 2,
+    },
+    {
+      question:
+        'Qual frase nega “Existe um problema que todos os alunos resolveram”? O universo de alunos e de problemas não é vazio.',
+      choices: [
+        'Nenhum aluno resolveu nenhum problema',
+        'Todos os alunos resolveram pelo menos um problema',
+        'Para cada aluno, existe um problema que ele não resolveu',
+        'Para cada problema, existe um aluno que não o resolveu',
+      ],
+      expected: 3,
+    },
+  ],
+}
+function quantifierCase(launch: ToolLaunch) {
+  const found = quantifierCases[launch.mode]?.[launch.variant]
+  if (!found) throw new Error('Negação não definida.')
+  return found
+}
+export function quantifierChoices(launch: ToolLaunch): string[] {
+  return [...quantifierCase(launch).choices]
 }
 export function summarizeLogic(launch: ToolLaunch, state: LogicState) {
   if (state.kind === 'order')
@@ -637,7 +687,7 @@ const deductionTool: ToolModule = {
     const scene = definition.kind === 'proof' ? proofScene(launch) : null
     return activity({
       title: definition.title,
-      prompt: `${definition.question}${scene ? ` ${scene.claim}` : ''}${launch.mode === 'conectivos-basicos' ? ` Avalie P ${launch.variant === 0 ? 'e' : 'ou'} Q na linha selecionada.` : ''}${launch.mode === 'conjectura-ou-teorema' ? ` Expressão: n² ${launch.variant === 0 ? '+' : '−'} n + 41.` : ''}${launch.mode === 'contraexemplos-primos' ? (launch.variant === 0 ? ' Afirmação: todo inteiro positivo ímpar é primo.' : ' Afirmação: todo número primo é ímpar.') : ''}`,
+      prompt: `${definition.kind === 'quantifier' ? quantifierCase(launch).question : definition.question}${scene ? ` ${scene.claim}` : ''}${launch.mode === 'conectivos-basicos' ? ` Avalie P ${launch.variant === 0 ? 'e' : 'ou'} Q na linha selecionada.` : ''}${launch.mode === 'conjectura-ou-teorema' ? ` Expressão: n² ${launch.variant === 0 ? '+' : '−'} n + 41.` : ''}${launch.mode === 'contraexemplos-primos' ? (launch.variant === 0 ? ' Afirmação: todo inteiro positivo ímpar é primo.' : ' Afirmação: todo número primo é ímpar.') : ''}`,
       initialState: logicInitial(launch),
       answerLabel: scene
         ? 'Seu argumento (revise com a rubrica)'
@@ -665,7 +715,8 @@ const deductionTool: ToolModule = {
         'Troque cada letra pelo valor dela na linha escolhida e resolva por partes, começando pelos parênteses.',
       )
     if (state.kind === 'quantifier') {
-      const expected = quantifierChoices(launch)[launch.mode === 'quantificadores' ? 1 : 2]
+      const { choices, expected: index } = quantifierCase(launch)
+      const expected = choices[index]
       if (!expected) throw new Error('Negação não definida.')
       return choiceAssessment(
         answer,

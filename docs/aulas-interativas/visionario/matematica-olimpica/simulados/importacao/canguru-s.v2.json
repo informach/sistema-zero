@@ -438,7 +438,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma bicicleta custa R$ 1000 à vista. A prazo: R$ 500 de entrada e R$ 550 um mês depois. Qual é a taxa de juros ao mês?",
+                    "prompt": "Uma bicicleta custa R$ 1.000 à vista. A prazo: R$ 500 de entrada e R$ 550 um mês depois. Qual é a taxa de juros ao mês?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
@@ -476,12 +476,12 @@
                       "answerId": "a",
                       "feedbackByChoiceId": {
                         "blank": "Ficou em branco.",
-                        "b": "Dividiu os R$ 50 de juros pelos R$ 1000 do preço. Depois da entrada, a dívida é R$ 500.",
-                        "c": "Dividiu os R$ 50 pelo total pago, R$ 1050. A taxa é sobre o que se deve.",
+                        "b": "Dividiu os R$ 50 de juros pelos R$ 1.000 do preço. Depois da entrada, a dívida é R$ 500.",
+                        "c": "Dividiu os R$ 50 pelo total pago, R$ 1.050. A taxa é sobre o que se deve.",
                         "d": "110% é quanto a parcela vale perto da dívida (550 ÷ 500), não os juros.",
-                        "e": "Conferiu só por alto: 500 + 550 = 1050, R$ 50 a mais que à vista."
+                        "e": "Conferiu só por alto: 500 + 550 = 1.050, R$ 50 a mais que à vista."
                       },
-                      "explanation": "Depois da entrada, quem compra a prazo fica devendo 1000 − 500 = R$ 500. Um mês depois paga R$ 550: R$ 50 a mais. R$ 50 de R$ 500 é 1/10, ou 10% ao mês.",
+                      "explanation": "Depois da entrada, quem compra a prazo fica devendo 1.000 − 500 = R$ 500. Um mês depois paga R$ 550: R$ 50 a mais. R$ 50 de R$ 500 é 1/10, ou 10% ao mês.",
                       "errorKindByChoiceId": {
                         "b": "relation",
                         "c": "relation",
@@ -501,10 +501,10 @@
                     "figure": {
                       "kind": "explorador",
                       "title": "À vista ou a prazo",
-                      "description": "À esquerda, a bicicleta por R$ 1000 à vista. À direita, a prazo: R$ 500 de entrada hoje e R$ 550 daqui a um mês. Embaixo, a taxa ao mês com um ponto de interrogação.",
+                      "description": "À esquerda, a bicicleta por R$ 1.000 à vista. À direita, a prazo: R$ 500 de entrada hoje e R$ 550 daqui a um mês. Embaixo, a taxa ao mês com um ponto de interrogação.",
                       "desenho": "vcs-parcelas",
                       "valores": {
-                        "vista": "R$ 1000",
+                        "vista": "R$ 1.000",
                         "entrada": "R$ 500 hoje",
                         "parcela": "R$ 550 em 1 mês",
                         "pergunta": "juros ao mês: ?"
@@ -838,7 +838,7 @@
                         "d": "Achou 102,4 e leu em centímetros. A folha está em milímetros: 102,4 mm ≈ 10 cm.",
                         "e": "Somou uma folha a cada dobra (1,1 mm). Dobrar junta a pilha toda com ela mesma."
                       },
-                      "explanation": "Siga as dobras: 1, 2, 4, 8, 16… camadas. Depois de 10 dobras são 2¹⁰ = 1024 camadas. 1024 × 0,1 mm = 102,4 mm, cerca de 10 cm.",
+                      "explanation": "Siga as dobras: 1, 2, 4, 8, 16… camadas. Depois de 10 dobras são 2¹⁰ = 1.024 camadas. 1.024 × 0,1 mm = 102,4 mm, cerca de 10 cm.",
                       "errorKindByChoiceId": {
                         "a": "relation",
                         "c": "cases",
@@ -847,7 +847,7 @@
                       },
                       "alternatePath": {
                         "label": "pela PG",
-                        "text": "As espessuras formam uma PG de razão 2: aₙ = 0,1 · 2ⁿ mm. a₁₀ = 0,1 · 1024 = 102,4 mm. Pelo atalho 2¹⁰ ≈ 1000: cerca de 100 mm."
+                        "text": "As espessuras formam uma PG de razão 2: aₙ = 0,1 · 2ⁿ mm. a₁₀ = 0,1 · 1.024 = 102,4 mm. Pelo atalho 2¹⁰ ≈ 1.000: cerca de 100 mm."
                       },
                       "variation": {
                         "prompt": "E com 20 dobras?",
@@ -1190,7 +1190,7 @@
                         "c": "Calculou 2 × 50 = 100, que tem 3 algarismos. 2⁵⁰ é o 2 multiplicado por ele mesmo 50 vezes.",
                         "e": "Usou 2³ ≈ 10 (50 ÷ 3 ≈ 17). Mas 2³ = 8: a conta passa do valor."
                       },
-                      "explanation": "Comece por um caso que dá para conferir: 2¹⁰ = 1024 ≈ 10³. Então 2⁵⁰ = (2¹⁰)⁵ ≈ (10³)⁵ = 10¹⁵, um pouco mais (1,024⁵ ≈ 1,13). 1,13 × 10¹⁵ tem 16 algarismos.",
+                      "explanation": "Comece por um caso que dá para conferir: 2¹⁰ = 1.024 ≈ 10³. Então 2⁵⁰ = (2¹⁰)⁵ ≈ (10³)⁵ = 10¹⁵, um pouco mais (1,024⁵ ≈ 1,13). 1,13 × 10¹⁵ tem 16 algarismos.",
                       "errorKindByChoiceId": {
                         "a": "cases",
                         "b": "relation",
@@ -1694,7 +1694,7 @@
                       "choices": [
                         {
                           "id": "a",
-                          "label": "3 000 t"
+                          "label": "3.000 t"
                         },
                         {
                           "id": "b",
@@ -1710,7 +1710,7 @@
                         },
                         {
                           "id": "e",
-                          "label": "3 000 000 t"
+                          "label": "3.000.000 t"
                         },
                         {
                           "id": "blank",
@@ -1718,7 +1718,7 @@
                         }
                       ],
                       "estimate": {
-                        "bands": ["menos de 100 t", "100 a 10 000 t", "mais de 10 000 t"]
+                        "bands": ["menos de 100 t", "100 a 10.000 t", "mais de 10.000 t"]
                       }
                     },
                     "solution": {
@@ -1727,10 +1727,10 @@
                         "blank": "Ficou em branco.",
                         "b": "Multiplicou por 100, a escala do comprimento. A massa acompanha o volume.",
                         "c": "Multiplicou por 100², a escala da área.",
-                        "d": "Contou um fator 10 a menos: 100³ é 1 000 000.",
-                        "e": "Achou 3 000 000 e esqueceu que o resultado estava em quilos: são 3 000 t."
+                        "d": "Contou um fator 10 a menos: 100³ é 1.000.000.",
+                        "e": "Achou 3.000.000 e esqueceu que o resultado estava em quilos: são 3.000 t."
                       },
-                      "explanation": "Pense num cubinho da maquete de 1 cm: no prédio, ele vira um cubo de 100 cm de lado, que tem 100 × 100 × 100 = 1 000 000 cubinhos. A massa também é multiplicada por 1 000 000: 3 000 000 kg = 3 000 t.",
+                      "explanation": "Pense num cubinho da maquete de 1 cm: no prédio, ele vira um cubo de 100 cm de lado, que tem 100 × 100 × 100 = 1.000.000 cubinhos. A massa também é multiplicada por 1.000.000: 3.000.000 kg = 3.000 t.",
                       "errorKindByChoiceId": {
                         "b": "relation",
                         "c": "relation",
@@ -1743,7 +1743,7 @@
                       },
                       "variation": {
                         "prompt": "E na escala 1 : 50?",
-                        "answer": "375 t: 3 kg × 50³ = 375 000 kg."
+                        "answer": "375 t: 3 kg × 50³ = 375.000 kg."
                       },
                       "estimateBand": 1
                     },
@@ -1785,7 +1785,7 @@
                       "choices": [
                         {
                           "id": "a",
-                          "label": "1680"
+                          "label": "1.680"
                         },
                         {
                           "id": "b",
@@ -1818,7 +1818,7 @@
                         "c": "Multiplicou 8 por 4.",
                         "e": "Fixou um dos pontos: C(7, 3) = 35 conta só os quadriláteros que usam esse ponto."
                       },
-                      "explanation": "Cada escolha de 4 pontos dá exatamente um quadrilátero. Com ordem, são 8 · 7 · 6 · 5 = 1680; cada grupo de 4 aparece 4! = 24 vezes nessa conta: 1680 ÷ 24 = 70.",
+                      "explanation": "Cada escolha de 4 pontos dá exatamente um quadrilátero. Com ordem, são 8 · 7 · 6 · 5 = 1.680; cada grupo de 4 aparece 4! = 24 vezes nessa conta: 1.680 ÷ 24 = 70.",
                       "errorKindByChoiceId": {
                         "a": "relation",
                         "b": "question",
@@ -2186,7 +2186,7 @@
                       "feedbackByChoiceId": {
                         "blank": "Ficou em branco.",
                         "a": "Usou a pesquisa do site: quem responde lá gosta de jogos e não é da escola. Amostra maior não corrige quem foi escolhido.",
-                        "b": "Juntou as duas pesquisas (8 030 de 10 200). Misturar a amostra viciada com a sorteada estraga a sorteada.",
+                        "b": "Juntou as duas pesquisas (8.030 de 10.200). Misturar a amostra viciada com a sorteada estraga a sorteada.",
                         "c": "Fez a média de 80% e 15%. O site não fala da escola.",
                         "d": "Leu 30 alunos como 30%. São 30 de 200."
                       },
@@ -2367,12 +2367,12 @@
                       "answerId": "a",
                       "feedbackByChoiceId": {
                         "blank": "Ficou em branco.",
-                        "b": "No B, multiplicou 1,5 por 20. Multiplicar por 1,5 a cada ano é 1,5²⁰ ≈ 3 325.",
+                        "b": "No B, multiplicou 1,5 por 20. Multiplicar por 1,5 a cada ano é 1,5²⁰ ≈ 3.325.",
                         "c": "5,5 m também é impossível: o modelo A acerta o 1º ano, mas não vale por 20 anos.",
                         "d": "No A, esqueceu os 50 cm do nascimento: 25 × 20 = 500 cm.",
                         "e": "1,75 m é a altura que se espera de verdade, não o que os modelos preveem."
                       },
-                      "explanation": "Calcule alguns anos. A: 50, 75, 100, 125… aos 20, 50 + 25 · 20 = 550 cm = 5,5 m. B: 50, 75, 112,5, 168,75… aos 20, 50 · 1,5²⁰ ≈ 166 000 cm, cerca de 1,7 km. Os dois acertam o 1º ano e erram longe dele.",
+                      "explanation": "Calcule alguns anos. A: 50, 75, 100, 125… aos 20, 50 + 25 · 20 = 550 cm = 5,5 m. B: 50, 75, 112,5, 168,75… aos 20, 50 · 1,5²⁰ ≈ 166.000 cm, cerca de 1,7 km. Os dois acertam o 1º ano e erram longe dele.",
                       "errorKindByChoiceId": {
                         "b": "relation",
                         "c": "test",
@@ -2427,7 +2427,7 @@
                       "choices": [
                         {
                           "id": "a",
-                          "label": "1024"
+                          "label": "1.024"
                         },
                         {
                           "id": "b",
@@ -2435,7 +2435,7 @@
                         },
                         {
                           "id": "c",
-                          "label": "1023"
+                          "label": "1.023"
                         },
                         {
                           "id": "d",
@@ -2443,7 +2443,7 @@
                         },
                         {
                           "id": "e",
-                          "label": "2047"
+                          "label": "2.047"
                         },
                         {
                           "id": "blank",
@@ -2458,9 +2458,9 @@
                         "a": "Viu o padrão 2ⁿ e esqueceu o − 1: 1, 3, 7, 15 ficam 1 abaixo de 2, 4, 8, 16.",
                         "b": "Supôs que cresce de 2 em 2 (1, 3, 5…). Pela regra, a₃ = 7: faltou testar.",
                         "d": "Parou em 9 discos: a₉ = 511.",
-                        "e": "Contou um disco a mais: a₁₁ = 2047."
+                        "e": "Contou um disco a mais: a₁₁ = 2.047."
                       },
-                      "explanation": "Calcule os primeiros: 1, 3, 7, 15, 31. Cada um é 1 a menos que uma potência de 2: aₙ = 2ⁿ − 1. Para 10 discos, 2¹⁰ − 1 = 1023. Confira seguindo a regra até o fim: …, 255, 511, 1023.",
+                      "explanation": "Calcule os primeiros: 1, 3, 7, 15, 31. Cada um é 1 a menos que uma potência de 2: aₙ = 2ⁿ − 1. Para 10 discos, 2¹⁰ − 1 = 1.023. Confira seguindo a regra até o fim: …, 255, 511, 1.023.",
                       "errorKindByChoiceId": {
                         "a": "relation",
                         "b": "test",
@@ -2473,7 +2473,7 @@
                       },
                       "variation": {
                         "prompt": "E se a regra fosse aₙ₊₁ = 2aₙ + 2, com a₁ = 2?",
-                        "answer": "2046: aₙ + 2 dobra a cada passo, começando em 4, e a₁₀ = 2¹¹ − 2."
+                        "answer": "2.046: aₙ + 2 dobra a cada passo, começando em 4, e a₁₀ = 2¹¹ − 2."
                       }
                     },
                     "figure": {

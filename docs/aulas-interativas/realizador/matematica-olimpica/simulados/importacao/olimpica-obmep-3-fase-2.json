@@ -255,7 +255,7 @@
                       "misreads": [
                         {
                           "value": 1200,
-                          "feedback": "Somou 100 reais nos dois meses, como nos juros simples. No mês 2, os 10% são de 1100, a dívida do mês anterior: 110 reais.",
+                          "feedback": "Somou 100 reais nos dois meses, como nos juros simples. No mês 2, os 10% são de 1.100, a dívida do mês anterior: 110 reais.",
                           "kind": "relation"
                         },
                         {
@@ -334,11 +334,11 @@
                         },
                         {
                           "value": 1610,
-                          "feedback": "Essa é a dívida do plano B no mês 5 (1610,51 reais). A pergunta é em que mês ela passa a do A.",
+                          "feedback": "Essa é a dívida do plano B no mês 5 (1.610,51 reais). A pergunta é em que mês ela passa a do A.",
                           "kind": "question"
                         }
                       ],
-                      "explanation": "Faça a tabela. Plano A: 1120, 1240, 1360, 1480, 1.600. Plano B (arredondando): 1100, 1210, 1331, 1464, 1.611. Nos meses 1 a 4, A é maior; no mês 5, B tem 1610,51 e A, 1.600. É o mês 5.",
+                      "explanation": "Faça a tabela. Plano A: 1.120, 1.240, 1.360, 1.480, 1.600. Plano B (arredondando): 1.100, 1.210, 1.331, 1.464, 1.611. Nos meses 1 a 4, A é maior; no mês 5, B tem 1.610,51 e A, 1.600. É o mês 5.",
                       "alternatePath": {
                         "label": "pela diferença",
                         "text": "Acompanhe A − B: 20, 30, 29, 16 e, no mês 5, −10,51. O que B soma por mês passa os 120 de A no mês 3, mas B ainda leva dois meses para tirar o atraso."
@@ -413,11 +413,11 @@
                       },
                       "variation": {
                         "prompt": "E se, no plano A, a dívida subisse 150 reais por mês?",
-                        "answer": "O plano B passaria o A só no mês 9: 2357,95 contra 2.350 (no mês 8, 2143,59 contra 2.200). Um acréscimo fixo maior só adia: o fator sempre acaba passando a soma fixa."
+                        "answer": "O plano B passaria o A só no mês 9: 2.357,95 contra 2.350 (no mês 8, 2.143,59 contra 2.200). Um acréscimo fixo maior só adia: o fator sempre acaba passando a soma fixa."
                       },
                       "comparison": {
                         "answers": [
-                          "Vale. Testei a 10%: a regra diz 7 meses, e no mês 7 a dívida é 1949, quase o dobro. A 5%: diz 14 meses, e 1,05 elevado a 14 dá cerca de 1,98. Funciona.",
+                          "Vale. Testei a 10%: a regra diz 7 meses, e no mês 7 a dívida é 1.949, quase o dobro. A 5%: diz 14 meses, e 1,05 elevado a 14 dá cerca de 1,98. Funciona.",
                           "Não vale para qualquer taxa. A 100% ao mês, a regra diz 0,7 mês, mas a dívida só dobra no fim do 1º mês. A 10%, ela serve: diz 7 meses, e a dívida dobra entre o mês 7 e o 8."
                         ],
                         "better": 1,
@@ -1170,7 +1170,7 @@
                       "explanation": "Continue a tabela: dia 4, 1.600; 5, 3.200; 6, 6.400; 7, 12.800; 8, 25.600; 9, 51.200; 10, 102.400. Passa de 100.000 no dia 10.",
                       "alternatePath": {
                         "label": "por potências de 2",
-                        "text": "100 × 2ⁿ passa de 100.000 quando 2ⁿ passa de 1.000. Como 2⁹ = 512 e 2¹⁰ = 1024, é o dia 10."
+                        "text": "100 × 2ⁿ passa de 100.000 quando 2ⁿ passa de 1.000. Como 2⁹ = 512 e 2¹⁰ = 1.024, é o dia 10."
                       },
                       "whereItAppears": "Ao ler projeções de crescimento acelerado, como a de seguidores ou de vendas, e perceber quando o modelo deixa de valer."
                     },
@@ -1204,7 +1204,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um vídeo teve 100 visualizações no dia 0. Um modelo diz que as visualizações dobram a cada dia.\n\nc) Em que dia o modelo passa de 200 milhões? Faz sentido? No dia 12, previa 409 600, e o vídeo teve 220.700. Onde ele falha?",
+                    "prompt": "Um vídeo teve 100 visualizações no dia 0. Um modelo diz que as visualizações dobram a cada dia.\n\nc) Em que dia o modelo passa de 200 milhões? Faz sentido? No dia 12, previa 409.600, e o vídeo teve 220.700. Onde ele falha?",
                     "hints": [],
                     "kind": "justification",
                     "config": {
@@ -1226,17 +1226,17 @@
                       ]
                     },
                     "solution": {
-                      "sampleResponse": "O que o modelo prevê: Pelo modelo, o vídeo passa de 200 milhões no dia 21: 100 × 2²¹ = 209.715 200, cerca de 210 milhões. No dia 20 seriam 104.857.600.\nPor que deixa de valer: Não faz sentido. O vídeo não tem como ser visto mais vezes do que há pessoas para ver, e quem já viu deixa de trazer gente nova: o crescimento desacelera. No dia 12, o vídeo teve 220 700, pouco mais da metade dos 409.600 do modelo.\nO que eu mudaria: Eu poria um teto: um modelo que começa dobrando e fica cada vez mais lento perto de um limite, como 500 mil. E conferiria a previsão com os dados do vídeo, dia a dia, ajustando o teto.",
+                      "sampleResponse": "O que o modelo prevê: Pelo modelo, o vídeo passa de 200 milhões no dia 21: 100 × 2²¹ = 209.715.200, cerca de 210 milhões. No dia 20 seriam 104.857.600.\nPor que deixa de valer: Não faz sentido. O vídeo não tem como ser visto mais vezes do que há pessoas para ver, e quem já viu deixa de trazer gente nova: o crescimento desacelera. No dia 12, o vídeo teve 220.700, pouco mais da metade dos 409.600 do modelo.\nO que eu mudaria: Eu poria um teto: um modelo que começa dobrando e fica cada vez mais lento perto de um limite, como 500 mil. E conferiria a previsão com os dados do vídeo, dia a dia, ajustando o teto.",
                       "rubric": [
                         "10 pontos: Chega ao dia 21, explica por que o modelo deixa de valer (o público é limitado; o crescimento desacelera) e propõe um ajuste.",
                         "6 pontos: Chega ao dia 21 e diz que não faz sentido sem explicar o limite; ou explica o limite sem a conta.",
                         "2 pontos: Só diz que não faz sentido, sem conta nem motivo.",
                         "0 ponto: Em branco, ou aceita o modelo como está."
                       ],
-                      "explanation": "O que o modelo prevê: Pelo modelo, o vídeo passa de 200 milhões no dia 21: 100 × 2²¹ = 209.715 200, cerca de 210 milhões. No dia 20 seriam 104.857.600.\nPor que deixa de valer: Não faz sentido. O vídeo não tem como ser visto mais vezes do que há pessoas para ver, e quem já viu deixa de trazer gente nova: o crescimento desacelera. No dia 12, o vídeo teve 220 700, pouco mais da metade dos 409.600 do modelo.\nO que eu mudaria: Eu poria um teto: um modelo que começa dobrando e fica cada vez mais lento perto de um limite, como 500 mil. E conferiria a previsão com os dados do vídeo, dia a dia, ajustando o teto.",
+                      "explanation": "O que o modelo prevê: Pelo modelo, o vídeo passa de 200 milhões no dia 21: 100 × 2²¹ = 209.715.200, cerca de 210 milhões. No dia 20 seriam 104.857.600.\nPor que deixa de valer: Não faz sentido. O vídeo não tem como ser visto mais vezes do que há pessoas para ver, e quem já viu deixa de trazer gente nova: o crescimento desacelera. No dia 12, o vídeo teve 220.700, pouco mais da metade dos 409.600 do modelo.\nO que eu mudaria: Eu poria um teto: um modelo que começa dobrando e fica cada vez mais lento perto de um limite, como 500 mil. E conferiria a previsão com os dados do vídeo, dia a dia, ajustando o teto.",
                       "alternatePath": {
                         "label": "com logaritmo",
-                        "text": "100 × 2ⁿ > 200.000.000 pede 2ⁿ > 2.000 000, ou seja, n > log₂ 2.000.000 ≈ 20,9: o dia 21."
+                        "text": "100 × 2ⁿ > 200.000.000 pede 2ⁿ > 2.000.000, ou seja, n > log₂ 2.000.000 ≈ 20,9: o dia 21."
                       },
                       "variation": {
                         "prompt": "E se o modelo dissesse que as visualizações triplicam a cada dia?",

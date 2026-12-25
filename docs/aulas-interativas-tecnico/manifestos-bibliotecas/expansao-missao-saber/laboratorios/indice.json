@@ -241,8 +241,8 @@
     },
     {
       "path": "bibliotecas/missao-saber-laboratorios-arquiteto-02.json",
-      "bytes": 983388,
-      "sha256": "a9ac98a422796e1d4170d1467441c331464109c0a3a3f9355e84b56179dd975b",
+      "bytes": 983460,
+      "sha256": "35790496047932e96ec8a85e24f2a659f3f5e44cc7c8999d423ab9cf26118a75",
       "activityKeys": [
         "laboratorio.l12.senhas-e-restricoes",
         "laboratorio.l12.filas-com-bloco",

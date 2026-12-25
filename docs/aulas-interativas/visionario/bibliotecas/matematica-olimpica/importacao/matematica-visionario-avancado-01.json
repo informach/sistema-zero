@@ -23915,7 +23915,7 @@
                       "launch": {
                         "family": "L09",
                         "mode": "torres-de-hanoi",
-                        "grade": 11,
+                        "grade": 12,
                         "variant": 0
                       },
                       "activity": {
@@ -23937,12 +23937,12 @@
                         "launch": {
                           "family": "L09",
                           "mode": "torres-de-hanoi",
-                          "grade": 11,
+                          "grade": 12,
                           "variant": 1
                         },
                         "activity": {
                           "title": "Uma torre, dois subproblemas",
-                          "prompt": "Leve a torre para a haste 3, sem pôr um disco maior sobre um menor. Qual é o menor número de movimentos?",
+                          "prompt": "Leve a torre da haste 1 para a haste 3. Agora cada disco só pode ir para a haste do lado. Qual é o menor número de movimentos?",
                           "prediction": "O que você acha que vai acontecer? Faça uma previsão antes de mexer.",
                           "observation": "Mude uma coisa de cada vez. O que mudou? O que permaneceu igual?",
                           "explanationPrompt": "Como a representação ajuda a explicar sua resposta?",
@@ -23952,7 +23952,7 @@
                         },
                         "initialState": {
                           "kind": "hanoi",
-                          "disks": 4,
+                          "disks": 2,
                           "moves": []
                         }
                       }
@@ -24037,7 +24037,7 @@
                       "launch": {
                         "family": "L09",
                         "mode": "torres-de-hanoi",
-                        "grade": 11,
+                        "grade": 12,
                         "variant": 0
                       },
                       "activity": {
@@ -24059,12 +24059,12 @@
                         "launch": {
                           "family": "L09",
                           "mode": "torres-de-hanoi",
-                          "grade": 11,
+                          "grade": 12,
                           "variant": 1
                         },
                         "activity": {
                           "title": "Uma torre, dois subproblemas",
-                          "prompt": "Leve a torre para a haste 3, sem pôr um disco maior sobre um menor. Qual é o menor número de movimentos?",
+                          "prompt": "Leve a torre da haste 1 para a haste 3. Agora cada disco só pode ir para a haste do lado. Qual é o menor número de movimentos?",
                           "prediction": "O que você acha que vai acontecer? Faça uma previsão antes de mexer.",
                           "observation": "Mude uma coisa de cada vez. O que mudou? O que permaneceu igual?",
                           "explanationPrompt": "Como a representação ajuda a explicar sua resposta?",
@@ -24074,7 +24074,7 @@
                         },
                         "initialState": {
                           "kind": "hanoi",
-                          "disks": 4,
+                          "disks": 2,
                           "moves": []
                         }
                       }
