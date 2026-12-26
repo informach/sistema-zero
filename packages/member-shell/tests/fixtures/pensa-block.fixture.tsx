@@ -82,7 +82,7 @@ for (const band of AGE_BANDS) {
         })
       expect(container.querySelector('h1')?.textContent).toBe('Começo do professor')
       expect(container.textContent).toContain('Este quadro está em modo de visualização.')
-      // O nome só se lê, e nenhuma ferramenta do quadro atende.
+      // O nome só se lê, e nenhuma ferramenta que muda o quadro atende.
       const abertos = Array.from(
         container.querySelectorAll('input:not([disabled], [hidden]), textarea:not([disabled])'),
         (campo) => campo.outerHTML.replace(/class="[^"]*"/, ''),
@@ -94,7 +94,9 @@ for (const band of AGE_BANDS) {
         ),
       )
       expect(ferramentas.length).toBeGreaterThan(0)
-      expect(ferramentas.every((ferramenta) => ferramenta.disabled)).toBe(true)
+      // "Ver lista" e "Encontrar" só leem.
+      const ligadas = ferramentas.filter((botao) => !botao.disabled).map((b) => b.textContent)
+      expect(ligadas.filter((nome) => nome !== 'Ver lista' && nome !== 'Encontrar')).toEqual([])
       expect(
         Array.from(container.querySelectorAll('button')).some((button) =>
           button.textContent?.includes('Enviar quadro'),
