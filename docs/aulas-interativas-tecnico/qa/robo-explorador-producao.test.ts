@@ -22,12 +22,16 @@ type Passo = { em: number; x: number; y: number }
 /** Onde a peça aparece, em ordem. A mão e o toque são uma peça só, que espera fora do quadro (y 1400) entre uma vez e outra. */
 const vezes = (p: Peca) =>
   [{ x: p.x, y: p.y }, ...((p.mover ?? []) as Passo[])].filter(({ y }) => y < 1400)
-function pecas(parte: number): Peca[] {
+function receita(parte: number): {
+  pecas: Peca[]
+  situacoes: { acao: string; ilustracao: string }[]
+} {
   const arquivo = `${CURSO_DOS_VIDEOS}-a01-p0${parte}.json`
   return JSON.parse(
     readFileSync(resolve(raiz, 'art/aulas/receitas', CURSO_DOS_VIDEOS, arquivo), 'utf8'),
-  ).pecas
+  )
 }
+const pecas = (parte: number) => receita(parte).pecas
 
 // O bloco da gaveta e as casas do palco têm o lugar conferido na captura; aqui basta o alvo do toque.
 const BLOCO = [122, 89, 304, 80]
@@ -161,6 +165,14 @@ describe('O robô explorador · da narração até o toque no player', () => {
     expect(robo[5]!.x).toBe(robo[4]!.x)
     const dedo = passos(/^mao/)
     for (const passo of robo) expect(dedo.some((d) => Math.abs(d.em - passo.em) < 0.02)).toBe(true)
+  })
+  test('cada situação aponta para uma ilustração que está na cena', () => {
+    for (const parte of [1, 2, 3, 4, 5]) {
+      const { pecas: lista, situacoes } = receita(parte)
+      expect(situacoes.length).toBeGreaterThan(0)
+      const ids = new Set(lista.map((p) => p.id))
+      expect(situacoes.filter((s) => !ids.has(s.ilustracao))).toEqual([])
+    }
   })
   test('a mão é sempre a que toca na tela, com os dedos atrás do indicador', () => {
     for (const parte of [1, 2, 3, 4, 5]) {

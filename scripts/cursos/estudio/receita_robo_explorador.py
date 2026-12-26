@@ -680,7 +680,7 @@ def parte2():
     c.faixa((round(p[1][1] + 1, 3), 1), (round(p[3][1] + 1, 3), 2), (round(p[5][1] + .1, 3), 3), (round(roda + .05, 3), 0))
     c.corta((vira, 'H'), (t.i(f[0], -.08), *BLOCOS), (t.i(f[4], -.08), *SETAS_1), (t.i(f[6], -.08), *PALCO), c.verifica(t))
     k.gesto('helena', round(vira + .3, 3), 'apresentar', 1.3)
-    k.r['situacoes'] = [dict(acao='escolher a seta que manda o robô para cima', ilustracao=c.ids[-1])]
+    k.r['situacoes'] = [dict(acao='escolher a seta que manda o robô para cima', ilustracao=next(p['id'] for p in k.r['pecas'] if p['arte'].endswith(B_CIMA)))]
     k.fechar(ID + '2')
 
 
