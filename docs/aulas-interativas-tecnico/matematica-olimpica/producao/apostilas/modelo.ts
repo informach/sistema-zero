@@ -47,8 +47,8 @@ const dado = (arquivo: string) =>
   `data:font/woff2;base64,${readFileSync(resolve(COMUM, 'fontes', arquivo)).toString('base64')}`
 
 /**
- * Texto seguro para o HTML, com `**negrito**`. O valor fica na mesma linha do "R$", e o milhar, na do resto
- * do número. Notação:
+ * Texto seguro para o HTML, com `**negrito**`. O valor fica na mesma linha do "R$", o milhar, na do resto do
+ * número, e a pontuação, na da fração. Notação:
  * `x^{2}`, `a_{n}`, `√{50}` e a fração em pé `{{3|4}}`.
  */
 export const t = (texto: string) =>
@@ -64,10 +64,10 @@ export const t = (texto: string) =>
     .replace(/\^\{([^{}]*)\}/g, (_, s) => `<sup>${s}</sup>`)
     .replace(/_\{([^{}]*)\}/g, (_, s) => `<sub>${s}</sub>`)
     .replace(/√\{([^{}]*)\}/g, (_, s) => `<span class="raiz">√<i>${s}</i></span>`)
-    .replace(
-      /\{\{([^{}|]*)\|([^{}|]*)\}\}/g,
-      (_, a, b) => `<span class="fra"><i>${a}</i><i>${b}</i></span>`,
-    )
+    .replace(/\{\{([^{}|]*)\|([^{}|]*)\}\}((?:<\/b>)?)([.,;:?!”)]*)/g, (_, a, b, fecha, ponto) => {
+      const fra = `<span class="fra"><i>${a}</i><i>${b}</i></span>`
+      return (ponto ? `<span class="junto">${fra}${ponto}</span>` : fra) + fecha
+    })
 export const ps = (l: string[]) => l.map((x) => `<p>${t(x)}</p>`).join('')
 
 export const css = `
@@ -84,7 +84,7 @@ svg{display:block;width:100%;height:100%}
 .pagina:last-child{break-after:auto}
 .rodape{position:absolute;left:14mm;right:14mm;bottom:7mm;display:flex;justify-content:space-between;font-size:8.8pt;font-weight:700;color:#5d6a83}
 sup,sub{font-size:.7em;line-height:0}
-.raiz{white-space:nowrap}.raiz i{font-style:normal;border-top:.09em solid;padding:0 .08em}
+.raiz,.junto{white-space:nowrap}.raiz i{font-style:normal;border-top:.09em solid;padding:0 .08em}
 .fra{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.02;font-size:.82em;margin:0 .12em}
 .fra i{font-style:normal;padding:0 .2em}.fra i+i{border-top:.09em solid}
 .explorador{font-size:13.2pt}.faisca{font-size:16.5pt;line-height:1.36}.construtor{font-size:12.8pt}.inventor{font-size:12.2pt}.arquiteto{font-size:11.6pt}.visionario,.realizador{font-size:11.2pt}

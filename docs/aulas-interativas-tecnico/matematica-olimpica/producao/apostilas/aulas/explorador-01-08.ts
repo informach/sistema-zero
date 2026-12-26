@@ -34,6 +34,7 @@ import {
   txt,
   unidade,
 } from '../pecas'
+import { emPe } from '../pecas-faisca'
 
 const D = 'dede-crianca' as const
 const B = 'debinha-crianca' as const
@@ -198,12 +199,12 @@ export const aulas: AulaDoAluno[] = [
       {
         t: 'Entre os números ficam os saltos',
         antes: [
-          'Debinha sobe a escada de 2 em 2 degraus. Ela começa no degrau 1. Depois pisa no 3, no 5 e no 7. **Quantos pulos ela deu?**',
+          'Debinha inventou um jogo. O sapinho pula de 2 em 2 degraus na escada de brinquedo. Ele começa no 1. Depois pula para o 3, o 5 e o 7. **Quantos pulos ele deu?**',
         ],
         fig: desenho(
           640,
           200,
-          'Escada de sete degraus com Debinha no degrau 1 e três pulos: do 1 ao 3, do 3 ao 5 e do 5 ao 7',
+          'Escada de sete degraus com um sapinho no degrau 1 e três pulos: do 1 ao 3, do 3 ao 5 e do 5 ao 7',
           ...Array.from(
             { length: 7 },
             (_, i) =>
@@ -213,16 +214,23 @@ export const aulas: AulaDoAluno[] = [
                 e: 2,
               }) + txt(143 + i * 66, 194 - i * 18, i + 1, { t: 18 }),
           ),
-          rosto(B, 60, 150, 34, 'coralClaro'),
+          rosto(B, 52, 164, 34, 'coralClaro'),
+          emPe('clube-sapo', 143, 172, 46),
           ...[0, 1, 2].map(
             (i) =>
-              seta(145 + i * 132, 164 - i * 36, 271 + i * 132, 128 - i * 36, { curva: 26, e: 4 }) +
-              circ(200 + i * 132, 104 - i * 36, 14, { c: 'azul' }) +
-              txt(200 + i * 132, 111 - i * 36, i + 1, { c: 'papel' }),
+              seta(
+                (i ? 145 : 168) + i * 132,
+                (i ? 164 : 140) - i * 36,
+                271 + i * 132,
+                128 - i * 36,
+                { curva: 26, e: 4 },
+              ) +
+              circ((i ? 200 : 216) + i * 132, (i ? 104 : 88) - i * 36, 14, { c: 'azul' }) +
+              txt((i ? 200 : 216) + i * 132, (i ? 111 : 95) - i * 36, i + 1, { c: 'papel' }),
           ),
         ),
         depois: [
-          'O degrau 1 é onde ela já estava. Ele não é um pulo. Conte só os pulos: do 1 ao 3, do 3 ao 5 e do 5 ao 7. **São 3 pulos.**',
+          'O sapinho já estava no degrau 1. Isso não é um pulo. Conte só os pulos: do 1 ao 3, do 3 ao 5 e do 5 ao 7. **São 3 pulos.**',
           'Entre 4 números cabem 3 pulos: sempre um a menos.',
         ],
       },
@@ -314,7 +322,7 @@ export const aulas: AulaDoAluno[] = [
     ],
   },
   {
-    titulo: 'Reconhecer formas em qualquer posição',
+    titulo: 'Os cubinhos escondidos',
     assunto: 'Formas',
     ideia: 'Num bloco de cubinhos, alguns ficam escondidos. Conte por camadas.',
     partes: [
@@ -495,7 +503,7 @@ export const aulas: AulaDoAluno[] = [
     ],
   },
   {
-    titulo: 'Desenhar a relação que importa',
+    titulo: 'O pedaço que falta',
     assunto: 'Problemas',
     ideia: 'Um desenho de barras mostra o que falta e o que é igual.',
     partes: [
