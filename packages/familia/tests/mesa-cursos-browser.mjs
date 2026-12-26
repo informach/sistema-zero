@@ -249,7 +249,19 @@ await runFamiliaComponentBrowser(
           assert.ok(secoes.indexOf('Meus cursos') < secoes.indexOf('Trilhas para você'))
           await main.getByRole('heading', { name: 'Minha lista' }).waitFor()
           await main.getByRole('heading', { name: 'A trilha das crianças' }).waitFor()
-          await main.getByRole('link', { name: 'Abrir o guia da faixa de Theo' }).waitFor()
+          const guia = main.getByRole('link', { name: 'Abrir o guia da faixa de Theo' })
+          await guia.waitFor()
+          // O botão pode ir para a próxima linha. A faixa não deve partir no meio da palavra.
+          const linhasDaFaixa = await guia.evaluate((link) => {
+            const texto = link.previousElementSibling.lastChild
+            const inicio = texto.textContent.indexOf('Explorador')
+            if (inicio < 0) return 0
+            const range = document.createRange()
+            range.setStart(texto, inicio)
+            range.setEnd(texto, inicio + 'Explorador'.length)
+            return range.getClientRects().length
+          })
+          assert.equal(linhasDaFaixa, 1, onde)
           const todos = main.locator('#todos-os-cursos')
           await todos.getByRole('heading', { name: 'Todos os cursos' }).waitFor()
           await todos.getByText('Sem acesso').waitFor()
