@@ -1,6 +1,8 @@
 """Direção complementar por ID. O texto, as respostas e as chaves de origem permanecem na pasta editorial."""
 import hashlib,json,re,unicodedata,os
 from pathlib import Path
+from shutil import which
+from subprocess import PIPE, run
 from tempfile import NamedTemporaryFile
 from time import sleep
 from direcao import infantil
@@ -20,6 +22,18 @@ def publish_json(path, data):
    if json.dumps(json.loads(current),ensure_ascii=False,indent=2)+'\n'==content:return
   except json.JSONDecodeError:
    pass
+ # Uma edição de roteiro altera o JSON inteiro. Formate só a direção versionada
+ # que mudou, antes da troca atômica. O catálogo de trabalho continua independente.
+ biome=root/'node_modules/@biomejs/biome/bin/biome'
+ runtime=which('node') or which('bun')
+ if path.parent==dest and biome.is_file() and runtime:
+  formatted=run(
+   [runtime,str(biome),'format','--stdin-file-path='+path.relative_to(root).as_posix()],
+   cwd=root,input=content.encode('utf8'),stdout=PIPE,check=True,
+  ).stdout.decode('utf8')
+  if json.loads(formatted)!=json.loads(content):
+   raise ValueError(f'O formatador alterou a direção de {path.name}')
+  content=formatted
  with NamedTemporaryFile(dir=path.parent,suffix='.tmp',delete=False) as stream:
   temp=Path(stream.name)
  try:

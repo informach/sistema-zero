@@ -88,6 +88,7 @@ const ROTEIRO = [
 await runKidsComponentBrowser(
   {
     entry: 'tests/fixtures/oficinas-browser.tsx',
+    emPartes: true,
     artifacts: 'oficinas',
     sessionId: '33333333-3333-4333-8333-333333333333',
     api: (_req, _url, send) => send({ error: { code: 'NOT_USED' } }, 404),

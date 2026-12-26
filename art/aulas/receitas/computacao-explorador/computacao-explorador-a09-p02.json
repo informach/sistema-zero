@@ -1,0 +1,427 @@
+{
+  "versao": 1,
+  "cenario": "clube-sala",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 235,
+      "y": 133,
+      "escala": 1.14
+    },
+    {
+      "id": "dede-crianca",
+      "x": 1699,
+      "y": 210,
+      "escala": 0.94,
+      "de": "Hoje o Dedé",
+      "ate": "a gente usa uma gravação"
+    },
+    {
+      "id": "debinha-crianca",
+      "x": 570,
+      "y": 287,
+      "escala": 0.83,
+      "de": "A Debinha tirou",
+      "ate": "Na foto dá"
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "clube-reg-cinco",
+      "id": "lembrar-numero",
+      "x": 607,
+      "y": 285,
+      "escala": 1.04,
+      "ate": "Hoje o Dedé"
+    },
+    {
+      "arte": "clube-reg-ovos",
+      "id": "lembrar-etiqueta",
+      "x": 902,
+      "y": 342,
+      "escala": 1,
+      "ate": "Hoje o Dedé"
+    },
+    {
+      "arte": "clube-reg-festa",
+      "id": "festa",
+      "x": 683,
+      "y": 212,
+      "escala": 1,
+      "de": "Hoje o Dedé",
+      "ate": "uma foto do bolo"
+    },
+    {
+      "arte": "clube-reg-foto",
+      "id": "foto",
+      "x": 683,
+      "y": 212,
+      "escala": 1,
+      "de": "uma foto do bolo",
+      "ate": "a gente usa uma gravação"
+    },
+    {
+      "arte": "clube-reg-gravacao",
+      "id": "gravacao",
+      "x": 716,
+      "y": 240,
+      "escala": 1.35,
+      "de": "a gente usa uma gravação",
+      "ate": {
+        "fala": "A foto guarda a imagem",
+        "offset": 0.26,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-reg-som",
+      "id": "pulso-0",
+      "x": 1227,
+      "y": 274,
+      "escala": 1,
+      "de": {
+        "fala": "Escute as palmas da festa",
+        "offset": 0.25,
+        "vez": 1,
+        "fim": true
+      },
+      "ate": {
+        "fala": "Escute as palmas da festa",
+        "offset": 0.53,
+        "vez": 1,
+        "fim": true
+      },
+      "seca": true,
+      "junto": true
+    },
+    {
+      "arte": "clube-reg-som",
+      "id": "pulso-1",
+      "x": 1227,
+      "y": 274,
+      "escala": 1,
+      "de": {
+        "fala": "Escute as palmas da festa",
+        "offset": 0.6699999999999999,
+        "vez": 1,
+        "fim": true
+      },
+      "ate": {
+        "fala": "Escute as palmas da festa",
+        "offset": 0.95,
+        "vez": 1,
+        "fim": true
+      },
+      "seca": true,
+      "junto": true
+    },
+    {
+      "arte": "clube-reg-som",
+      "id": "pulso-2",
+      "x": 1227,
+      "y": 274,
+      "escala": 1,
+      "de": {
+        "fala": "Escute as palmas da festa",
+        "offset": 1.0899999999999999,
+        "vez": 1,
+        "fim": true
+      },
+      "ate": {
+        "fala": "Escute as palmas da festa",
+        "offset": 1.37,
+        "vez": 1,
+        "fim": true
+      },
+      "seca": true,
+      "junto": true
+    },
+    {
+      "arte": "clube-reg-foto",
+      "id": "foto-pequena",
+      "x": 485,
+      "y": 345,
+      "escala": 0.52,
+      "de": {
+        "fala": "A foto guarda a imagem",
+        "offset": 0.26,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Agora ouça"
+    },
+    {
+      "arte": "clube-reg-gravacao",
+      "id": "ouvir",
+      "x": 927,
+      "y": 345,
+      "escala": 0.81,
+      "de": "A gravação guarda",
+      "ate": "Agora ouça"
+    },
+    {
+      "arte": "clube-reg-quantos",
+      "id": "quantos",
+      "x": 1279,
+      "y": 345,
+      "escala": 0.93,
+      "de": "E o número diz",
+      "ate": {
+        "fala": "O número com a etiqueta velas",
+        "offset": 0.26,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-reg-doze",
+      "id": "doze",
+      "x": 1279,
+      "y": 345,
+      "escala": 0.93,
+      "de": {
+        "fala": "O número com a etiqueta velas",
+        "offset": 0.26,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Agora ouça"
+    },
+    {
+      "arte": "clube-duas-escolhas",
+      "id": "duas-escolhas",
+      "x": 554,
+      "y": 422,
+      "escala": 1,
+      "de": "Agora ouça"
+    },
+    {
+      "arte": "clube-reg-sabia",
+      "id": "sabia",
+      "x": 1082,
+      "y": 360,
+      "escala": 2.07,
+      "de": "Agora ouça"
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "helena",
+      "plano": "medio-da-professora",
+      "zoom": 1.36,
+      "centroX": 721,
+      "centroY": 406,
+      "entradaS": 0,
+      "saidaS": 0,
+      "ate": "Hoje o Dedé"
+    },
+    {
+      "alvo": "foto",
+      "plano": "detalhe",
+      "zoom": 1.9,
+      "centroX": 1059,
+      "centroY": 449,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "A foto guarda o que",
+      "ate": "Na foto dá",
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca", "debinha-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "gravacao",
+      "plano": "detalhe",
+      "zoom": 1.44,
+      "centroX": 960,
+      "centroY": 478,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "a gente usa uma gravação",
+      "ate": {
+        "fala": "A foto guarda a imagem",
+        "offset": 0.26,
+        "vez": 1,
+        "fim": false
+      },
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca", "debinha-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "doze",
+      "plano": "detalhe",
+      "zoom": 1.48,
+      "centroX": 1030,
+      "centroY": 460,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "O número com a etiqueta velas",
+        "offset": 0.26,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Agora ouça",
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca", "debinha-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "helena",
+      "plano": "medio-da-professora",
+      "zoom": 1.27,
+      "centroX": 777,
+      "centroY": 478,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Agora ouça"
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "um número",
+        "offset": 0.49,
+        "vez": 1,
+        "fim": false
+      },
+      "pose": "apresentar",
+      "segundos": 1.65
+    },
+    {
+      "ator": "dede-crianca",
+      "em": {
+        "fala": "Hoje o Dedé",
+        "offset": 0.39,
+        "vez": 1,
+        "fim": false
+      },
+      "pose": "comemorar",
+      "segundos": 1.55
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": {
+        "fala": "A Debinha tirou",
+        "offset": 0.45,
+        "vez": 1,
+        "fim": false
+      },
+      "pose": "apresentar",
+      "segundos": 1.74
+    },
+    {
+      "ator": "helena",
+      "em": "Na foto dá",
+      "pose": "escuta",
+      "segundos": 2.35,
+      "junto": true
+    },
+    {
+      "ator": "helena",
+      "em": "qual registro ajuda",
+      "pose": "escuta",
+      "segundos": 2.1,
+      "junto": true
+    },
+    {
+      "ator": "helena",
+      "em": "Agora ouça",
+      "pose": "apresentar",
+      "segundos": 1.7
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Observar o aniversário do Dedé.",
+      "ilustracao": "festa"
+    },
+    {
+      "acao": "Descobrir o que ficou na foto.",
+      "ilustracao": "foto"
+    },
+    {
+      "acao": "Ouvir a gravação das palmas.",
+      "ilustracao": "gravacao"
+    },
+    {
+      "acao": "Conferir o número de velas.",
+      "ilustracao": "doze"
+    },
+    {
+      "acao": "Ouvir o canto antes de escolher um registro.",
+      "ilustracao": "sabia"
+    }
+  ],
+  "dialogos": [],
+  "som": {
+    "ambiente": "jardim",
+    "volume": 0.38,
+    "efeitos": [
+      {
+        "em": {
+          "fala": "Escute as palmas da festa",
+          "offset": 0.25,
+          "vez": 1,
+          "fim": true
+        },
+        "efeito": "palma-do-jogo",
+        "volume": 0.49,
+        "junto": true
+      },
+      {
+        "em": {
+          "fala": "Escute as palmas da festa",
+          "offset": 0.6699999999999999,
+          "vez": 1,
+          "fim": true
+        },
+        "efeito": "palma-do-jogo",
+        "volume": 0.49,
+        "junto": true
+      },
+      {
+        "em": {
+          "fala": "Escute as palmas da festa",
+          "offset": 1.0899999999999999,
+          "vez": 1,
+          "fim": true
+        },
+        "efeito": "palma-do-jogo",
+        "volume": 0.49,
+        "junto": true
+      },
+      {
+        "em": {
+          "fala": "Agora ouça o canto do sabiá",
+          "offset": 0.23,
+          "vez": 1,
+          "fim": true
+        },
+        "efeito": "passarinho",
+        "volume": 0.84,
+        "junto": true
+      }
+    ]
+  },
+  "tratamentoVoz": {
+    "sha256": "4be1012afaff1390f912a7a2c441a1da8146b369963b6af706de77cf1ff3e774",
+    "tempos": [[18.21, 18.21], [19.14, 18.72], [19.19, 19.16], [19.46, 19.46]]
+  }
+}

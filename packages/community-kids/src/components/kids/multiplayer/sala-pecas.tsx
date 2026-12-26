@@ -18,8 +18,13 @@ export const BOTAO =
 export const BOTAO_CTA = 'border-primary bg-primary text-primary-foreground'
 export const BOTAO_PERIGO = 'border-(--sz-estado-erro)/40 text-(--sz-estado-erro)'
 
+/**
+ * O topo tem 64 px no computador e no tablet. No celular, o que não cabe numa linha desce para a
+ * segunda (o apelido e o "Sair" do convidado, o "Ajuda" e o "Sair da sala" da sala), sem a página
+ * rolar para o lado (MP-57: 396 px de conteúdo num celular de 375 px).
+ */
 const TOPO =
-  'flex h-16 flex-none items-center gap-3 bg-[var(--sz-kids-navy,#012c73)] px-6 text-white'
+  'flex min-h-16 flex-none flex-wrap items-center gap-x-3 gap-y-1 bg-[var(--sz-kids-navy,#012c73)] px-6 py-2 text-white max-sm:px-4'
 const BOTAO_TOPO =
   'inline-flex min-h-11 items-center gap-2 rounded-xl px-3.5 font-extrabold text-[0.94rem] outline-none focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-white'
 

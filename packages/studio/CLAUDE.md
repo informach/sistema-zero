@@ -936,6 +936,14 @@ com120s e o job com20min. O fluxo padrão local continua build+preview no mesmo 
   (MP-22, `e2e-runtime/python-turtle-online.spec.ts`).
 - `@sistemazero/studio/multiplayer-saved-project`: as regras do projeto salvo compiladas no
   servidor (o mesmo compilador, descritor e kernel do laboratório; sem DOM; só JavaScript).
+- Lote B do passo 3 (25/12/2026, `docs/qa/multiplayer/PASSO3-ONLINE-LOTE-B-20261225.md`): os cinco
+  motores JavaScript online em ação (queda da borda e fim do direito com a tela aberta) e em turnos
+  ficam em `e2e/multiplayer-editor-online-modes.spec.ts` (job `multiplayer-online-modos`); os
+  `project.ts` dos ensaios do laboratório aceitam o modo das regras no argumento. O host do navegador
+  (`multiplayer-client/src/host.ts`) acaba como `access-ended` quando a sala recusa a vaga com código
+  de direito antes de encerrar, e manda de novo, na volta de uma queda, a última intenção de cada
+  movimento. Nos turnos, a soltura fora da vez é recusada pelo kernel e a velocidade fica (defeito
+  registrado no recibo; o ensaio aperta a seta a partir do personagem parado).
 
 ## Pygame Zero na partida: a execução protegida do Actor (23/12/2026)
 

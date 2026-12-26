@@ -51,3 +51,45 @@ A sequência passa de selecionar pistas a ordenar passos, repetir, negar e divid
 ## Conferência das falas dos convidados
 
 Comparei os trechos com voz às pausas de boca nos pacotes reabertos das aulas 1 a 6. Ajustei as marcações de fonemas nas aulas 1, 4 e 5 e substituí MP4, legenda e pacote das três. O detector também sinaliza pausas de 240 ms com som para escuta antes da entrega. Mantive as gravações originais.
+
+## 7 · Aparelho ou programa?
+
+- No computador do Dedé mudam os programas e as peças continuam no lugar. A mesma horta aparece na foto da Debinha e na galeria. No mercado o leitor identifica o código e o computador procura o preço.
+- O convite de cada parte explica as duas escolhas. A criança pinta um cartaz, planeja a gravação de um convite e escolhe o que usar na horta e no caixa. Antes, a última fala voltava ao cartaz.
+- No jogo, os desenhos do cartaz e do convite mudam depois da seleção. O teste explorador-aparelhos.spec.ts em 390 × 844 errou e corrigiu cada uma das seis escolhas e chegou à conclusão da aula.
+- Conferi os sons e o movimento da boca ao entrar e sair a voz do Zappy. Corrigi o começo de “O mouse!” que entrava na pausa. Reabri o pacote com um EdAula e três EdSVG e verifiquei os 92 quadros de diálogo. MP4 com 5.428 quadros a 30 fps, −18,3 LUFS e pico de −2,4 dB. As duas emendas têm 3,22 s de silêncio. Entrega verificada por hash, aguardando validação editorial.
+
+## 8 · O caminho do sinal
+
+- Dedé aperta o 3 na demonstração e durante a pausa. Conferi o contato do dedo nos dois momentos. O visor muda, a porta abre e a imagem da TV troca com o controle. Na cozinha, a Helena aperta o botão. Conferi a contagem, o apito depois da palavra e a Debinha lendo. No computador as setas distinguem a entrada da saída.
+- Cada parte termina com a tarefa certa. A letra A aparece, a campainha toca e a impressora entrega a flor. O jogo mostra os mesmos desenhos e a leitura em voz alta acompanha a etapa. Em explorador-sinal.spec.ts verifiquei cada erro, recuperação e conclusão. O botão Tocar sino só aparece após acertar as escolhas e dispara os dois sons. A regressão da aula 7 passou.
+- A conferência anterior à renderização agora indica os avisos da montagem que impediriam a exportação. Reabri o EdAula e três EdSVG, conferi os 102 quadros da fala do Zappy e escutei as trocas de voz e pausas. O MP4 tem 5.126 quadros, −18,2 LUFS, pico de −2,6 dB e 3,26 e 3,21 s de silêncio nas emendas. Entrega conferida por hash, aguardando validação editorial.
+
+## 9 · Os registros da horta
+
+- O cinco do bilhete vira cinco ovos ou cinco dias. A criança conta as folhas e escolhe a etiqueta. O ramo, o sabiá e a grade do coração vêm da atividade. O teste explorador-registros.spec.ts passou no celular simulado com erro, pista e correção nas seis escolhas, inclusive a inversão de mês e dia.
+- A foto guarda a imagem das doze velas. A gravação toca três palmas. Conferi os dois intervalos de escuta, sem fala sobre as palmas ou o canto ilustrativo do pássaro. Ajustei a risada antes de “Não dá”, a palavra “foto” antes da pausa e a boca do Dedé em “meu” e “ovos”.
+- A lupa aproxima os pixels do bolo. Os números trocam de lugar mantendo os rótulos do calendário. Ao mudar o pixel, a data permanece. O convite à atividade preserva os campos a preencher.
+- Reabri o EdAula e os três EdSVG. Conferi 80 quadros de diálogo, amostras da montagem e o MP4 de 181 s a 30 fps, −18,5 LUFS, pico −2,5 dBTP e intervalos entre partes de 3,18 e 3,24 s.
+
+## 10 · Salvei, e agora?
+
+- Três garrafinhas trocam de lugar com suas etiquetas. O exemplo se repete na pasta do computador, com o nome junto de cada arquivo. Na segunda parte o original continua visível enquanto o gato da cópia ganha o chapéu.
+- A atividade usa novas ilustrações compartilhadas com o vídeo. O mural só mostra a prévia após Testar. No vídeo, o mesmo bolo aparece parado e dança. A demonstração final destaca os três lugares e Testar na posição do jogo, sem entregar a combinação. Os caminhos de Sol e Estrela passaram em explorador-arquivos.spec.ts, inclusive as pistas e a segunda tentativa após um erro.
+- Retirei a entrada duplicada da pergunta da Debinha e corrigi os tempos das bocas. Regravei a parte 3 por uma pronúncia ambígua. Escutei as trocas, conferi 184 quadros de diálogo e reabri o EdAula e três EdSVG. MP4 com 178,13 s, 30 fps, −18,3 LUFS, pico −2,4 dBTP e intervalos entre partes de 3,14 e 3,28 s.
+
+## 11 · Detetives da pesquisa
+
+- No vídeo, Dedé pergunta pela tartaruga e a criança distingue o bolo de um resultado útil. A pergunta sobre o coelho agora aparece antes do palpite da máquina no jogo. A Helena demonstra os dois joinhas em plano próximo. Depois de conferir o pinguim no guia, Helena e Debinha fazem o joinha para baixo.
+- A busca simulada final tem os dois botões no lugar. A página azul aparece primeiro e a verde depois. Conferi essa passagem no MP4. O teste explorador-pesquisa.spec.ts abriu as buscas na ordem inversa, verificou o bloqueio até a segunda, trocou textos e imagens nas duas páginas, percorreu seis erros com recuperação e concluiu a aula.
+- Reabri o EdAula com três EdSVG, conferi 142 quadros de diálogo e escutei as emendas. MP4 de 169,6 s a 30 fps, −18,3 LUFS, pico −2,5 dBTP. Os dois cortes têm 3,17 e 3,22 s de silêncio.
+
+## 12 · O mural é de todos
+
+- A Debinha pergunta ao Dedé antes de compartilhar. O gesto de recusa, a pasta fechada e a alternativa da foto do bolo aparecem em sequência. O jogo usa uma colega diferente e permite praticar o respeito à resposta dela. O vídeo e o jogo compartilham o retrato da colega.
+- A mensagem inesperada pede o endereço no exemplo e a senha na atividade. O pedido é ilustrado, sem caixa de texto. Helena e Dedé mostram a palma durante o ensaio. A tela da galeria deixa claro que fechar uma janela pode manter a conta aberta. O botão Sair aparece dentro dela. Conferimos as orientações com os guias [Internet Segura](https://internetsegura.br/pdf/guias/guia-internet-segura-grafica.pdf#page=16) e [Cartilha de Segurança para Internet](https://cartilha.cert.br/livro/cartilha-seguranca-internet.pdf#page=77).
+- O teste explorador-mural.spec.ts percorreu as seis escolhas, incluindo correção e conclusão. Ouvi a troca com a Debinha e os cortes do MP4. Duração de 178,17 s a 30 fps, −18,3 LUFS e pico −2,6 dBTP. Cortes de 3,24 e 3,20 s. Reabri o EdAula com três EdSVG e conferi os 76 quadros de diálogo.
+
+## Verificação do curso
+
+As 12 aulas entregues têm MP4, legenda em português e ZIP correspondente à mesma montagem. Conferi os hashes dos 12 pares e contei 32 EdSVG nos pacotes. O teste dos controles das 12 aulas passou, assim como os 17 testes de navegador do Explorador, incluindo as atividades de Computação. Falta observar o uso com crianças.

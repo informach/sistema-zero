@@ -13,9 +13,9 @@ Fonte de produção. Depois dos três vídeos, a criança participa da seção F
 **Fala para ElevenLabs:**
 
 ```text
-[upbeat, welcoming voice] Nas nossas brincadeiras, a ficha faz de conta que é dinheiro. Mas qual é o dinheiro de verdade que fica na carteira da avó de Debinha? As de papel são as cédulas, e o número diz quanto cada uma vale: dois, cinco, dez, vinte, cinquenta, cem e duzentos reais.
+[upbeat, welcoming voice] Nas nossas brincadeiras, a ficha faz de conta que é dinheiro. Mas qual é o dinheiro de verdade que fica na carteira da avó de Debinha? No Brasil, a gente usa o real. As de papel são as cédulas. Veja algumas delas: dois, cinco, dez, vinte, cinquenta, cem e duzentos reais.
 
-[curious] As de metal são as moedas. Tem a de um real e tem as de centavos: cinco, dez, vinte e cinco e cinquenta. O centavo é um pedacinho do real, e cem centavos juntos valem um real. Então a moeda maior é sempre a que vale mais? Calma, Zappy: quem diz o valor é o número escrito nela, e não o tamanho.
+[curious] As de metal são as moedas. Aqui tem uma de um real e algumas de centavos: cinco, dez, vinte e cinco e cinquenta. O centavo é um pedacinho do real, e cem centavos juntos valem um real. Então a moeda maior é sempre a que vale mais? Calma, Zappy: quem diz o valor é o número escrito nela, e não o tamanho.
 
 [engaging, energetic, conversational voice] Olha só: duas moedas de cinquenta centavos valem um real. E quantas moedas de vinte e cinco centavos valem um real? Mostre nos dedos. Quatro! Vinte e cinco, cinquenta, setenta e cinco, cem. Muda a quantidade de moedas, e o valor é o mesmo.
 ```
@@ -44,7 +44,7 @@ Fonte de produção. Depois dos três vídeos, a criança participa da seção F
 
 **Clipe:** `olitef-explorador-fundamentos-a02-p03`
 
-**Na tela:** No "Na padaria, Dedé leu os preços nas etiquetas", vitrine da padaria com três etiquetas viradas: a do pão, a do suco e a da bala. Dedé olha de perto; Helena entra pela esquerda. No "um R, um cifrão e o número seis", a etiqueta do pão vira e se escreve aos poucos, uma peça por palavra falada: R, cifrão e 6. No "querem dizer reais", o R e o cifrão ganham contorno, com a palavra reais embaixo. No "Na etiqueta do suco", a etiqueta do suco vira: R$ 2,50. No "O que fica antes da vírgula são os reais", o 2 desce para um lugar com moedas de 1 real, e o 50 desce para um lugar com uma moeda de 50 centavos; a vírgula fica no meio. No "Quanto custa o suco? Diga em voz alta.", a etiqueta R$ 2,50 parada, com as duas partes acesas. Pausa de 4 s. No "Dois reais e cinquenta centavos!", as duas moedas de 1 real e a de 50 centavos acendem, uma por vez. No "Nela está escrito zero vírgula cinquenta", a etiqueta da bala vira: R$ 0,50, com uma moeda de 50 centavos ao lado. No "Agora é a sua vez!", as três etiquetas voltam a ficar viradas; ao lado, moedas soltas e o lugar do troco vazio.
+**Na tela:** No "Na padaria, Dedé leu os preços nas etiquetas", vitrine da padaria com três etiquetas viradas: a do pão, a do suco e a da bala. Dedé olha de perto; Helena entra pela esquerda. No "um R, um cifrão e o número seis", a etiqueta do pão vira e se escreve aos poucos, uma peça por palavra falada: R, cifrão e 6. No "querem dizer reais", o R e o cifrão ganham contorno, com a palavra reais embaixo. No "Na etiqueta do suco", a etiqueta do suco vira: R$ 2,50. No "O que fica antes da vírgula são os reais", o 2 desce para um lugar com moedas de 1 real, e o 50 desce para um lugar com uma moeda de 50 centavos; a vírgula fica no meio. No "Quanto custa o suco? Diga em voz alta.", a etiqueta R$ 2,50 parada, com as duas partes acesas. Pausa de 4 s. No "Dois reais e cinquenta centavos!", as duas moedas de 1 real e a de 50 centavos acendem, uma por vez. No "Nela está escrito zero vírgula cinquenta", a etiqueta da bala vira: R$ 0,50, com uma moeda de 50 centavos ao lado. No "Agora é a sua vez!", os grupos de moedas e os dois valores aparecem sem as ligações. Em seguida, as fichas da padaria e o espaço do troco. Por último, os valores e as etiquetas.
 
 **Fala para ElevenLabs:**
 
@@ -53,5 +53,5 @@ Fonte de produção. Depois dos três vídeos, a criança participa da seção F
 
 [curious] Na etiqueta do suco tem o R, o cifrão, um dois, uma vírgula e um cinquenta. O que fica antes da vírgula são os reais, e o que fica depois são os centavos. Quanto custa o suco? Diga em voz alta. Dois reais e cinquenta centavos!
 
-[engaging, energetic, conversational voice] E a bala? Nela está escrito zero vírgula cinquenta. Zero reais, então são só os centavos: cinquenta centavos, a metade de um real. Agora é a sua vez! Troque moedas que valem o mesmo, monte o troco do pão e leia as etiquetas.
+[engaging, energetic, conversational voice] E a bala? Nela está escrito zero vírgula cinquenta. Zero reais, então são só os centavos: cinquenta centavos, a metade de um real. Agora é a sua vez! Toque num grupo de moedas e no valor que elas formam. Depois, separe o troco do pão. Por último, toque em cada preço e na etiqueta que combina com ele.
 ```

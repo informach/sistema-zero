@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 190 167"><rect
+        x="4"
+        y="4"
+        width="182"
+        height="159"
+        rx="12"
+        fill="#fff"
+        stroke="#26395b"
+        stroke-width="6"
+      />
+      <rect x="14" y="14" width="162" height="132" rx="7" fill="#a5defa" />
+      <path d="M15 146V121Q70 91 175 117V146Z" fill="#64bd89" />
+      <path d="M48 146Q52 114 95 114Q139 114 142 146Z" fill="#894fdb" />
+      <path d="M87 110V121Q95 132 104 121V110" fill="#a65a3d" />
+      <g fill="#3f2434">
+        <circle cx="48" cy="46" r="23" />
+        <circle cx="142" cy="46" r="23" />
+        <circle cx="95" cy="71" r="48" />
+      </g>
+      <g fill="#bf734b">
+        <circle cx="58" cy="89" r="11" />
+        <circle cx="132" cy="89" r="11" />
+        <path d="M58 78Q82 75 97 54Q111 75 132 78C142 134 48 134 58 78Z" />
+      </g>
+      <ellipse cx="80" cy="88" rx="4.4" ry="6" fill="#241c37" />
+      <ellipse cx="111" cy="88" rx="4.4" ry="6" fill="#241c37" />
+      <path
+        d="M88 103Q95 107 102 103"
+        stroke="#612b30"
+        stroke-width="4"
+        stroke-linecap="round"
+        fill="none"
+      />
+      <path
+        d="M54 65Q64 45 76 42M113 42Q132 51 135 65"
+        stroke="#ffcd44"
+        stroke-width="6"
+        fill="none"
+        stroke-linecap="round"
+      /></svg>

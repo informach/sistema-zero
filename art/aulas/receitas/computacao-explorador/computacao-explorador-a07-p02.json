@@ -1,0 +1,424 @@
+{
+  "versao": 1,
+  "cenario": "clube-sala",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 235,
+      "y": 133,
+      "escala": 1.14
+    },
+    {
+      "id": "debinha-crianca",
+      "x": 1685,
+      "y": 219,
+      "escala": 0.94,
+      "de": "Quando a Debinha",
+      "ate": "Agora imagine"
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "clube-foto-tablet",
+      "id": "inicial",
+      "x": 600,
+      "y": 225,
+      "escala": 1,
+      "de": "Vamos juntar",
+      "ate": "Quando a Debinha"
+    },
+    {
+      "arte": "clube-foto-camera",
+      "id": "abrir-camera",
+      "x": 855,
+      "y": 354,
+      "escala": 0.83,
+      "de": "Vamos juntar",
+      "ate": "Quando a Debinha"
+    },
+    {
+      "arte": "clube-foto-horta",
+      "id": "canteiros",
+      "x": 540,
+      "y": 207,
+      "escala": 1.4,
+      "de": "Quando a Debinha",
+      "ate": "ela usa"
+    },
+    {
+      "arte": "clube-foto-verso",
+      "id": "traseira",
+      "x": 600,
+      "y": 225,
+      "escala": 1,
+      "de": "ela usa",
+      "ate": "A câmera capta"
+    },
+    {
+      "arte": "clube-foto-foco",
+      "id": "olhinho",
+      "x": 602,
+      "y": 227,
+      "escala": 1,
+      "de": "parece um olhinho",
+      "ate": "A câmera capta"
+    },
+    {
+      "arte": "clube-foto-tablet",
+      "id": "visor-fotos",
+      "x": 600,
+      "y": 225,
+      "escala": 1,
+      "de": "A câmera capta",
+      "ate": "A gente precisa"
+    },
+    {
+      "arte": "clube-foto-horta",
+      "id": "captura",
+      "x": 657,
+      "y": 284,
+      "escala": 1,
+      "de": "A câmera capta",
+      "ate": "O programa de fotos guarda"
+    },
+    {
+      "arte": "clube-foto-galeria",
+      "id": "miniatura",
+      "x": 685,
+      "y": 334,
+      "escala": 0.92,
+      "de": "O programa de fotos guarda",
+      "ate": {
+        "fala": "abrir a foto",
+        "offset": 0.16,
+        "vez": 1,
+        "fim": false
+      },
+      "mover": [
+        {
+          "em": "guarda a foto",
+          "x": 966,
+          "y": 334,
+          "duracao": 0.78,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "clube-foto-horta",
+      "id": "aberta",
+      "x": 657,
+      "y": 284,
+      "escala": 1,
+      "de": "abrir a foto",
+      "ate": "A gente precisa"
+    },
+    {
+      "arte": "clube-foto-camera",
+      "id": "par-camera",
+      "x": 551,
+      "y": 341,
+      "escala": 1.22,
+      "de": "A gente precisa",
+      "ate": "O teclado recebe"
+    },
+    {
+      "arte": "clube-foto-galeria",
+      "id": "par-programa",
+      "x": 1070,
+      "y": 319,
+      "escala": 1.24,
+      "de": "A gente precisa",
+      "ate": "O teclado recebe"
+    },
+    {
+      "arte": "clube-pc-teclas",
+      "id": "digitar",
+      "x": 466,
+      "y": 406,
+      "escala": 0.67,
+      "de": "O teclado recebe",
+      "ate": "Onde fica"
+    },
+    {
+      "arte": "clube-foto-mic",
+      "id": "som-convite",
+      "x": 860,
+      "y": 305,
+      "escala": 0.89,
+      "de": "O microfone",
+      "ate": "Onde fica"
+    },
+    {
+      "arte": "clube-foto-tablet",
+      "id": "tela-toque",
+      "x": 1133,
+      "y": 361,
+      "escala": 0.48,
+      "de": "a tela do tablet",
+      "ate": "Onde fica"
+    },
+    {
+      "arte": "clube-foto-toque",
+      "id": "toque",
+      "x": 1280,
+      "y": 438,
+      "escala": 0.66,
+      "de": "o toque do dedo",
+      "ate": "Onde fica"
+    },
+    {
+      "arte": "clube-foto-tablet",
+      "id": "identificar-frente",
+      "x": 442,
+      "y": 321,
+      "escala": 0.68,
+      "de": "Onde fica",
+      "ate": "E qual é o trabalho"
+    },
+    {
+      "arte": "clube-foto-verso",
+      "id": "identificar-costas",
+      "x": 991,
+      "y": 321,
+      "escala": 0.68,
+      "de": "Onde fica",
+      "ate": "E qual é o trabalho"
+    },
+    {
+      "arte": "clube-foto-foco",
+      "id": "lente",
+      "x": 992,
+      "y": 321,
+      "escala": 0.68,
+      "de": "Aqui",
+      "ate": "E qual é o trabalho"
+    },
+    {
+      "arte": "clube-foto-tablet",
+      "id": "pergunta",
+      "x": 600,
+      "y": 225,
+      "escala": 1,
+      "de": "E qual é o trabalho",
+      "ate": "Agora imagine"
+    },
+    {
+      "arte": "clube-foto-galeria",
+      "id": "galeria",
+      "x": 813,
+      "y": 335,
+      "escala": 0.96,
+      "de": "E qual é o trabalho",
+      "ate": {
+        "fala": "Guardar a foto",
+        "offset": 0.24,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-foto-horta",
+      "id": "guardada",
+      "x": 657,
+      "y": 284,
+      "escala": 1,
+      "de": {
+        "fala": "Guardar a foto",
+        "offset": 0.24,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Agora imagine"
+    },
+    {
+      "arte": "clube-duas-escolhas",
+      "id": "duas-escolhas",
+      "x": 556,
+      "y": 402,
+      "escala": 1,
+      "de": "Agora imagine"
+    },
+    {
+      "arte": "clube-convite-voz",
+      "id": "convite-voz",
+      "x": 1081,
+      "y": 332,
+      "escala": 1.15,
+      "de": "Agora imagine"
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "helena",
+      "plano": "medio-da-professora",
+      "zoom": 2.22,
+      "centroX": 951,
+      "centroY": 307,
+      "entradaS": 0,
+      "saidaS": 0,
+      "ate": "Vamos juntar",
+      "compor": [
+        {
+          "ids": ["helena"],
+          "dx": 722,
+          "dy": -66,
+          "escala": 1
+        }
+      ]
+    },
+    {
+      "alvo": "traseira",
+      "plano": "detalhe",
+      "zoom": 1.68,
+      "centroX": 852,
+      "centroY": 412,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "ela usa",
+      "ate": "A câmera capta",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "visor-fotos",
+      "plano": "detalhe",
+      "zoom": 1.88,
+      "centroX": 960,
+      "centroY": 450,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "A câmera capta",
+      "ate": "A gente precisa",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "identificar-costas",
+      "plano": "detalhe",
+      "zoom": 1.78,
+      "centroX": 1190,
+      "centroY": 477,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Aqui",
+      "ate": "E qual é o trabalho",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "helena",
+      "plano": "medio-da-professora",
+      "zoom": 1.32,
+      "centroX": 775,
+      "centroY": 440,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Agora imagine"
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "debinha-crianca",
+      "em": "Quando a Debinha",
+      "pose": "apresentar",
+      "segundos": 1.8
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": "abrir a foto",
+      "pose": "comemorar",
+      "segundos": 1.5
+    },
+    {
+      "ator": "helena",
+      "em": "A gente precisa",
+      "pose": "apresentar",
+      "segundos": 1.95
+    },
+    {
+      "ator": "helena",
+      "em": "olhinho que capta",
+      "pose": "escuta",
+      "segundos": 2.15,
+      "junto": true
+    },
+    {
+      "ator": "helena",
+      "em": "E qual é o trabalho",
+      "pose": "pensar",
+      "segundos": 1.8
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": {
+        "fala": "Guardar a foto",
+        "offset": 0.23,
+        "vez": 1,
+        "fim": false
+      },
+      "pose": "comemorar",
+      "segundos": 1.4
+    },
+    {
+      "ator": "helena",
+      "em": "Agora imagine",
+      "pose": "apresentar",
+      "segundos": 2
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Ver a horta da Debinha.",
+      "ilustracao": "canteiros"
+    },
+    {
+      "acao": "Identificar a lente.",
+      "ilustracao": "olhinho"
+    },
+    {
+      "acao": "Guardar a foto na galeria.",
+      "ilustracao": "miniatura"
+    },
+    {
+      "acao": "Reabrir a foto.",
+      "ilustracao": "aberta"
+    },
+    {
+      "acao": "Reconhecer a peça que recebe o som.",
+      "ilustracao": "som-convite"
+    },
+    {
+      "acao": "Planejar um convite falado.",
+      "ilustracao": "convite-voz"
+    }
+  ],
+  "dialogos": [],
+  "som": {
+    "ambiente": "jardim",
+    "volume": 0.38,
+    "efeitos": [
+      {
+        "em": "A câmera capta a imagem",
+        "efeito": "madeira",
+        "volume": 0.15
+      }
+    ]
+  }
+}
