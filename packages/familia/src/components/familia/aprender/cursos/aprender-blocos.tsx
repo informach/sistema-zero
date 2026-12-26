@@ -27,7 +27,7 @@ import type { BandTrackCard, LearnCourse } from '@/lib/learn-shelves'
 
 /**
  * Os blocos do Aprender (Mesa da família, lote 4, prancha Aprender): "Continue assistindo",
- * "Trilhas para você", as capas de "Meus cursos", "Minha lista" e a tabela de "Todos os
+ * as capas de "Meus cursos", "Trilhas para você", "Minha lista" e a tabela de "Todos os
  * cursos". Só desenho: os dados chegam lidos (`AprenderData`), e o que falha diz que falhou.
  */
 

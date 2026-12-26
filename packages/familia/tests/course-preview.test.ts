@@ -1,6 +1,6 @@
 import { expect, test } from 'bun:test'
 import { FAMILY_STANDALONE_COURSES } from '@sistemazero/core/course/family-standalone-courses'
-import { loginMetadata, publicCourseCover } from '../src/lib/course-preview'
+import { loginMetadata, presentFamilyCourse, publicCourseCover } from '../src/lib/course-preview'
 
 const origin = 'https://familia.example.test'
 test('cada link de curso usa sua capa pública, sem expor dados da sessão', async () => {
@@ -29,4 +29,30 @@ test('a prévia do login não reflete o endereço recebido nem identifica um cur
     expect(JSON.stringify(og)).not.toContain(next)
   }
   expect(loginMetadata(undefined, undefined)).toEqual({ title: 'Entrar' })
+})
+
+test('a oferta, o catálogo e a aula usam o mesmo título sem alterar a matrícula ou a autoria', () => {
+  const slug = 'educacao-financeira-realizador-responsaveis'
+  const card = {
+    courseSlug: slug,
+    title: 'Título editorial',
+    coverImageUrl: null,
+    hasAccess: false,
+  }
+  const detail = {
+    slug,
+    title: card.title,
+    coverImageUrl: '/capa.png',
+    progress: { completedLessons: 2 },
+  }
+  const title = 'Educação financeira em família'
+  expect(presentFamilyCourse(card)).toEqual({
+    ...card,
+    title,
+    coverImageUrl: publicCourseCover(slug),
+  })
+  expect(presentFamilyCourse(detail)).toEqual({ ...detail, title })
+  expect(card.title).toBe('Título editorial')
+  const other = { ...card, courseSlug: 'curso-antigo' }
+  expect(presentFamilyCourse(other)).toBe(other)
 })
