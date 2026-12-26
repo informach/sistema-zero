@@ -217,6 +217,9 @@ export const MESA_DAS_FINANCAS = `
 .bags > .on { box-shadow: none; color: var(--sz-ink); }
 .receipts { width: min(100%, 30rem); }
 .cards, .duo, .parts { width: min(100%, 40rem); }
+/* O valor de cada data fica inteiro: "R$" nunca se separa do número. */
+.timeline { width: min(100%, 30rem); }
+:is(.timeline, .journey) b { white-space: nowrap; }
 .receipts button { flex-direction: column; }
 .choices {
   display: flex;
@@ -251,5 +254,8 @@ export const MESA_DAS_FINANCAS = `
 @media (width < 40rem) {
   #inside { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
   #work, .side { padding: 0.875rem; }
+  /* Três fichas na largura do celular: a margem delas dá lugar à palavra comprida. */
+  .cards { gap: 0.375rem; }
+  .cards > button { padding-inline: 0.25rem; }
 }
 `
