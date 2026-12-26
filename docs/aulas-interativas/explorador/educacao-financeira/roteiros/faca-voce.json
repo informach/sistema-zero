@@ -1100,11 +1100,11 @@
         "rever": "A família de Dedé guardou dinheiro na poupança no dia 5 e olhou o calendário até o aniversário. Avance uma coluna por vez.",
         "config": {
           "leituras": [
-            "A família guardou fichas na poupança no dia 5. A ficha a mais chega no próximo dia 5. Se tirar tudo no dia 20, o que a família leva? Só o que guardou ou O que guardou e a ficha a mais.",
+            "Guardou em 5 de março. O próximo dia 5 é em abril. Veja quando a ficha extra chega. Se tirar tudo no dia 20, o que a família leva? Só o que guardou ou O que guardou e a ficha a mais.",
             "Não, só no banco ou Sim, é guardar para depois."
           ],
           "figura": "calendar",
-          "consulta": "A família guardou fichas na poupança no dia 5. A ficha a mais chega no próximo dia 5.",
+          "consulta": "Guardou em 5 de março. O próximo dia 5 é em abril. Veja quando a ficha extra chega.",
           "painel": {
             "tipo": "quadro",
             "colunas": ["Dia 5", "Dia 20", "Próximo dia 5"],
@@ -1115,7 +1115,7 @@
             "pergunta": "Se tirar tudo no dia 20, o que a família leva?",
             "opcoes": ["Só o que guardou", "O que guardou e a ficha a mais"],
             "narracao": [
-              "A família guardou fichas na poupança no dia 5. A ficha a mais chega no próximo dia 5. Dia 5. Pode tirar? Sim. Ficha a mais, Ainda não.",
+              "Guardou em 5 de março. O próximo dia 5 é em abril. Veja quando a ficha extra chega. Dia 5. Pode tirar? Sim. Ficha a mais, Ainda não.",
               "Dia 20. Pode tirar? Sim. Ficha a mais, Ainda não.",
               "Próximo dia 5. Pode tirar? Sim. Ficha a mais, Chegou. Se tirar tudo no dia 20, o que a família leva? Só o que guardou ou O que guardou e a ficha a mais."
             ]
@@ -1131,7 +1131,7 @@
       },
       {
         "cena": 28,
-        "prompt": "Leve cada plano para o combinado certo.",
+        "prompt": "Toque no plano e no combinado com o mesmo prazo.",
         "hints": [
           "Qual plano está mais perto de hoje?",
           "Siga a seta do vídeo: para onde vai o dinheiro?"
@@ -1139,21 +1139,25 @@
         "rever": "A família de Debinha emprestou para o governo. Um combinado era curto e o outro, comprido. Toque num cartão e depois no grupo.",
         "config": {
           "leituras": [
-            "A família comprou títulos públicos. O combinado curto volta em 1 ano. O comprido volta em 10 anos. Cartões. Viagem do ano que vem, Festa daqui a 10 anos. Grupos. Combinado comprido, Combinado curto.",
-            "A escola ou A família ou O Tesouro Nacional."
+            "A família vai esperar o prazo dos títulos. Curto dura 1 ano. Comprido dura 10 anos. Cartões. Viagem daqui a 1 ano, Festa daqui a 10 anos. Grupos. Combinado comprido, Combinado curto.",
+            "O dinheiro saiu da família e foi para o cofre do governo. A escola, a família ou o Tesouro Nacional?"
           ],
           "figura": "treasury",
-          "consulta": "A família comprou títulos públicos. O combinado curto volta em 1 ano. O comprido volta em 10 anos.",
+          "consulta": "A família vai esperar o prazo dos títulos. Curto dura 1 ano. Comprido dura 10 anos.",
           "painel": {
             "tipo": "pares",
-            "itens": ["Viagem do ano que vem", "Festa daqui a 10 anos"],
+            "itens": ["Viagem daqui a 1 ano", "Festa daqui a 10 anos"],
             "destinos": ["Combinado comprido", "Combinado curto"],
-            "figuras": ["car", "cake"]
+            "figuras": ["car", "cake"],
+            "mudanca": {
+              "consulta": "Siga a seta que sai da família. Quem recebeu o empréstimo?",
+              "figura": "caminhoTesouro"
+            }
           },
           "respostas": ["A escola", "A família", "O Tesouro Nacional"]
         },
         "inicio": [1, 0],
-        "ajuste": "O dinheiro precisa voltar antes do plano acontecer. Olhe os anos.",
+        "ajuste": "Junte o plano de um ano ao prazo de um ano. Procure também o par de dez anos.",
         "depois": "Nos dois combinados, quem recebeu o dinheiro emprestado?",
         "fim": 2,
         "tente": "O dinheiro saiu da família. Siga a seta até o fim.",
@@ -1183,7 +1187,7 @@
           "respostas": ["Trocar", "Gastar", "Investir"]
         },
         "inicio": [2, 0, 1],
-        "ajuste": "Siga a seta do dinheiro em cada cartão, da família até o fim.",
+        "ajuste": "O cofrinho fica em casa. A poupança é do banco. Quem recebe no título público?",
         "depois": "A família põe o dinheiro num título, para tentar ganhar um pouco mais. Que nome isso tem?",
         "fim": 2,
         "tente": "Ela não comprou nada para usar. Colocou o dinheiro para tentar ganhar mais.",

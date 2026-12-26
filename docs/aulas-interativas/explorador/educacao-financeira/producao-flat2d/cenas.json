@@ -4929,7 +4929,7 @@
     {
       "clipe": "olitef-explorador-fundamentos-a14-p01",
       "aula": 14,
-      "duracaoEstimadaS": 58,
+      "duracaoEstimadaS": 63,
       "elenco": ["helena", "debinha-crianca", "dede-crianca", "zappy"],
       "cenario": "casa-calendario",
       "objetos": [
@@ -5080,7 +5080,7 @@
     {
       "clipe": "olitef-explorador-fundamentos-a14-p02",
       "aula": 14,
-      "duracaoEstimadaS": 79,
+      "duracaoEstimadaS": 100,
       "elenco": ["helena", "debinha-crianca"],
       "cenario": "rua-governo",
       "objetos": [

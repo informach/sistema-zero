@@ -690,11 +690,11 @@ A cesta tem pão, leite e fruta. Qual número acompanha preços?
 
 O IPCA acompanha uma cesta de muitos preços. A Selic e o CDI contam juros.
 
-A família guardou fichas na poupança no dia 5. A ficha a mais chega no próximo dia 5. Se tirar tudo no dia 20, o que a família leva? Só o que guardou ou O que guardou e a ficha a mais.
+Guardou em 5 de março. O próximo dia 5 é em abril. Veja quando a ficha extra chega. Se tirar tudo no dia 20, o que a família leva? Só o que guardou ou O que guardou e a ficha a mais.
 
 Não, só no banco ou Sim, é guardar para depois.
 
-A família guardou fichas na poupança no dia 5. A ficha a mais chega no próximo dia 5. Dia 5. Pode tirar? Sim. Ficha a mais, Ainda não.
+Guardou em 5 de março. O próximo dia 5 é em abril. Veja quando a ficha extra chega. Dia 5. Pode tirar? Sim. Ficha a mais, Ainda não.
 
 Dia 20. Pode tirar? Sim. Ficha a mais, Ainda não.
 
@@ -716,11 +716,11 @@ Debinha guarda fichas no cofrinho dela. Isso é guardar para depois?
 
 Poupar é guardar para depois, em casa ou no banco. Na poupança do banco, a ficha a mais só chega no aniversário.
 
-A família comprou títulos públicos. O combinado curto volta em 1 ano. O comprido volta em 10 anos. Cartões. Viagem do ano que vem, Festa daqui a 10 anos. Grupos. Combinado comprido, Combinado curto.
+A família vai esperar o prazo dos títulos. Curto dura 1 ano. Comprido dura 10 anos. Cartões. Viagem daqui a 1 ano, Festa daqui a 10 anos. Grupos. Combinado comprido, Combinado curto.
 
-A escola ou A família ou O Tesouro Nacional.
+O dinheiro saiu da família e foi para o cofre do governo. A escola, a família ou o Tesouro Nacional?
 
-Leve cada plano para o combinado certo.
+Toque no plano e no combinado com o mesmo prazo.
 
 Qual plano está mais perto de hoje?
 
@@ -728,7 +728,7 @@ Siga a seta do vídeo: para onde vai o dinheiro?
 
 A família de Debinha emprestou para o governo. Um combinado era curto e o outro, comprido. Toque num cartão e depois no grupo.
 
-O dinheiro precisa voltar antes do plano acontecer. Olhe os anos.
+Junte o plano de um ano ao prazo de um ano. Procure também o par de dez anos.
 
 Nos dois combinados, quem recebeu o dinheiro emprestado?
 
@@ -748,7 +748,7 @@ O título público é um empréstimo. Para quem?
 
 Debinha guarda no cofrinho, a poupança fica no banco, e o título público empresta para o governo. Toque num cartão e depois no grupo.
 
-Siga a seta do dinheiro em cada cartão, da família até o fim.
+O cofrinho fica em casa. A poupança é do banco. Quem recebe no título público?
 
 A família põe o dinheiro num título, para tentar ganhar um pouco mais. Que nome isso tem?
 
@@ -1336,7 +1336,7 @@ Não, só no banco
 
 Sim, é guardar para depois
 
-Viagem do ano que vem
+Viagem daqui a 1 ano
 
 Festa daqui a 10 anos
 

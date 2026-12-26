@@ -1,0 +1,807 @@
+{
+  "versao": 1,
+  "cenario": "clube-vila-rua",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 222,
+      "y": 135,
+      "escala": 1.1
+    },
+    {
+      "id": "debinha-crianca",
+      "x": 1656,
+      "y": 185,
+      "escala": 1.06,
+      "de": "Emprestar é outro",
+      "ate": "No calendário toque"
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "clube-vila-dois-bancos",
+      "id": "dois-bancos",
+      "x": 567,
+      "y": 272,
+      "escala": 1.83,
+      "de": "Emprestar é outro",
+      "ate": "Pense na escola"
+    },
+    {
+      "arte": "clube-vila-bem-school",
+      "id": "bem-school",
+      "x": 450,
+      "y": 457,
+      "escala": 2.31,
+      "de": "Pense na escola",
+      "ate": "As famílias podem"
+    },
+    {
+      "arte": "clube-vila-saude-rua",
+      "id": "saude-rua",
+      "x": 813,
+      "y": 462,
+      "escala": 1.16,
+      "de": "posto de saúde",
+      "ate": "As famílias podem"
+    },
+    {
+      "arte": "clube-vila-pracinha",
+      "id": "pracinha",
+      "x": 1147,
+      "y": 515,
+      "escala": 1.13,
+      "de": "pracinha da Vila",
+      "ate": "As famílias podem"
+    },
+    {
+      "arte": "clube-vila-treasury",
+      "id": "treasury",
+      "x": 830,
+      "y": 143,
+      "escala": 2.05,
+      "de": "Quem cuida",
+      "ate": "As famílias podem"
+    },
+    {
+      "arte": "clube-vila-nome-titulo",
+      "id": "nome-titulo",
+      "x": 695,
+      "y": 163,
+      "escala": 1,
+      "de": "esse combinado",
+      "ate": "Siga a seta"
+    },
+    {
+      "arte": "clube-vila-familia-casa",
+      "id": "familia-casa",
+      "x": 465,
+      "y": 342,
+      "escala": 1.16,
+      "de": "As famílias podem",
+      "ate": "Tem combinado curto"
+    },
+    {
+      "arte": "clube-vila-cofre-governo",
+      "id": "cofre-governo",
+      "x": 1236,
+      "y": 222,
+      "escala": 1.24,
+      "de": "título público",
+      "ate": "Tem combinado curto"
+    },
+    {
+      "arte": "clube-vila-bem-paper",
+      "id": "bem-paper",
+      "x": 830,
+      "y": 336,
+      "escala": 1.8,
+      "de": "esse combinado",
+      "ate": "Siga a seta"
+    },
+    {
+      "arte": "clube-vila-via-ponta",
+      "id": "via-ponta",
+      "x": 694,
+      "y": 421,
+      "escala": 1,
+      "de": "Siga a seta",
+      "ate": "No combinado tem",
+      "junto": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "junto com a Debinha",
+            "offset": 0.22,
+            "vez": 1,
+            "fim": true
+          },
+          "x": 769,
+          "y": 396,
+          "duracao": 0.52,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "junto com a Debinha",
+            "offset": 0.75,
+            "vez": 1,
+            "fim": true
+          },
+          "x": 844,
+          "y": 371,
+          "duracao": 0.52,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "junto com a Debinha",
+            "offset": 1.28,
+            "vez": 1,
+            "fim": true
+          },
+          "x": 919,
+          "y": 346,
+          "duracao": 0.52,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "junto com a Debinha",
+            "offset": 1.81,
+            "vez": 1,
+            "fim": true
+          },
+          "x": 994,
+          "y": 321,
+          "duracao": 0.52,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "junto com a Debinha",
+            "offset": 2.3400000000000003,
+            "vez": 1,
+            "fim": true
+          },
+          "x": 1069,
+          "y": 296,
+          "duracao": 0.52,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "junto com a Debinha",
+            "offset": 2.8700000000000006,
+            "vez": 1,
+            "fim": true
+          },
+          "x": 1144,
+          "y": 271,
+          "duracao": 0.52,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-via-trecho",
+      "id": "traco-0",
+      "x": 697,
+      "y": 448,
+      "escala": 1,
+      "de": {
+        "fala": "junto com a Debinha",
+        "offset": 0.44,
+        "vez": 1,
+        "fim": true
+      },
+      "ate": "No combinado tem",
+      "junto": true
+    },
+    {
+      "arte": "clube-vila-via-trecho",
+      "id": "traco-1",
+      "x": 772,
+      "y": 423,
+      "escala": 1,
+      "de": {
+        "fala": "junto com a Debinha",
+        "offset": 0.9299999999999999,
+        "vez": 1,
+        "fim": true
+      },
+      "ate": "No combinado tem",
+      "junto": true
+    },
+    {
+      "arte": "clube-vila-via-trecho",
+      "id": "traco-2",
+      "x": 847,
+      "y": 398,
+      "escala": 1,
+      "de": {
+        "fala": "junto com a Debinha",
+        "offset": 1.42,
+        "vez": 1,
+        "fim": true
+      },
+      "ate": "No combinado tem",
+      "junto": true
+    },
+    {
+      "arte": "clube-vila-via-trecho",
+      "id": "traco-3",
+      "x": 922,
+      "y": 373,
+      "escala": 1,
+      "de": {
+        "fala": "junto com a Debinha",
+        "offset": 1.91,
+        "vez": 1,
+        "fim": true
+      },
+      "ate": "No combinado tem",
+      "junto": true
+    },
+    {
+      "arte": "clube-vila-via-trecho",
+      "id": "traco-4",
+      "x": 997,
+      "y": 348,
+      "escala": 1,
+      "de": {
+        "fala": "junto com a Debinha",
+        "offset": 2.4,
+        "vez": 1,
+        "fim": true
+      },
+      "ate": "No combinado tem",
+      "junto": true
+    },
+    {
+      "arte": "clube-vila-via-trecho",
+      "id": "traco-5",
+      "x": 1072,
+      "y": 323,
+      "escala": 1,
+      "de": {
+        "fala": "junto com a Debinha",
+        "offset": 2.89,
+        "vez": 1,
+        "fim": true
+      },
+      "ate": "No combinado tem",
+      "junto": true
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "coin",
+      "x": 541,
+      "y": 345,
+      "escala": 1.03,
+      "de": "O dinheiro sai",
+      "ate": "nessa data",
+      "mover": [
+        {
+          "em": "sai da família",
+          "x": 1291,
+          "y": 273,
+          "duracao": 2.37,
+          "arco": 26
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-nome-tesouro",
+      "id": "nome-tesouro",
+      "x": 780,
+      "y": 664,
+      "escala": 1,
+      "de": "que se chama Tesouro",
+      "ate": "No combinado tem"
+    },
+    {
+      "arte": "clube-vila-calendar",
+      "id": "calendar",
+      "x": 891,
+      "y": 200,
+      "escala": 1.19,
+      "de": "No combinado tem",
+      "ate": "Colocar o dinheiro"
+    },
+    {
+      "arte": "clube-vila-via-volta",
+      "id": "via-volta",
+      "x": 761,
+      "y": 426,
+      "escala": 1,
+      "de": "nessa data",
+      "ate": "Tem combinado curto"
+    },
+    {
+      "arte": "clube-vila-dinheiro-volta",
+      "id": "dinheiro-volta",
+      "x": 1277,
+      "y": 260,
+      "escala": 1,
+      "de": "nessa data",
+      "ate": "Tem combinado curto",
+      "mover": [
+        {
+          "em": "o dinheiro volta",
+          "x": 517,
+          "y": 362,
+          "duracao": 1.68,
+          "arco": 17
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-nome-investir",
+      "id": "nome-investir",
+      "x": 762,
+      "y": 637,
+      "escala": 1,
+      "de": "se chama investir",
+      "ate": "Tem combinado curto"
+    },
+    {
+      "arte": "clube-vila-prazo-investir-0",
+      "id": "prazo-investir-0",
+      "x": 481,
+      "y": 258,
+      "escala": 1,
+      "de": "Tem combinado curto",
+      "ate": "Agora é a sua vez"
+    },
+    {
+      "arte": "clube-vila-prazo-investir-1",
+      "id": "prazo-investir-1",
+      "x": 481,
+      "y": 526,
+      "escala": 1,
+      "de": "tem combinado comprido",
+      "ate": "Agora é a sua vez"
+    },
+    {
+      "arte": "clube-vila-bem-car",
+      "id": "bem-car",
+      "x": 1197,
+      "y": 105,
+      "escala": 1.35,
+      "de": "Para uma viagem",
+      "ate": "Agora é a sua vez",
+      "mover": [
+        {
+          "em": {
+            "fala": "O curto",
+            "offset": 0.27,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 758,
+          "y": 207,
+          "duracao": 0.87,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-tela-meses-0",
+      "id": "tela-meses-0",
+      "x": 568,
+      "y": 176,
+      "escala": 1,
+      "de": "No calendário toque",
+      "ate": "Depois em Próximo",
+      "seca": true
+    },
+    {
+      "arte": "clube-vila-tela-meses-1",
+      "id": "tela-meses-1",
+      "x": 568,
+      "y": 176,
+      "escala": 1,
+      "de": "Depois em Próximo",
+      "ate": "Compare as duas",
+      "seca": true
+    },
+    {
+      "arte": "clube-vila-tela-meses-2",
+      "id": "tela-meses-2",
+      "x": 568,
+      "y": 176,
+      "escala": 1,
+      "de": "Compare as duas",
+      "ate": "Em seguida",
+      "seca": true
+    },
+    {
+      "arte": "clube-vila-tela-planos",
+      "id": "tela-planos",
+      "x": 574,
+      "y": 157,
+      "escala": 1,
+      "de": "Em seguida",
+      "ate": "Por fim toque",
+      "seca": true
+    },
+    {
+      "arte": "clube-vila-tela-lugares",
+      "id": "tela-lugares",
+      "x": 575,
+      "y": 116,
+      "escala": 1,
+      "de": "Por fim toque",
+      "seca": true
+    },
+    {
+      "arte": "clube-vila-cerca-etapa",
+      "id": "primeiro-toque",
+      "x": 741,
+      "y": 606,
+      "escala": 1,
+      "de": "toque em Dia vinte",
+      "ate": "Depois em Próximo"
+    },
+    {
+      "arte": "clube-vila-cerca-etapa",
+      "id": "segundo-toque",
+      "x": 741,
+      "y": 515,
+      "escala": 1,
+      "de": {
+        "fala": "Depois em Próximo",
+        "offset": 0.24,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Compare as duas"
+    },
+    {
+      "arte": "clube-vila-cerca-dois-planos",
+      "id": "cerca-dois-planos",
+      "x": 601,
+      "y": 174,
+      "escala": 1,
+      "de": "Em seguida",
+      "ate": "e no combinado"
+    },
+    {
+      "arte": "clube-vila-regiao-grupos",
+      "id": "regiao-grupos",
+      "x": 598,
+      "y": 380,
+      "escala": 1,
+      "de": "e no combinado",
+      "ate": "Por fim toque"
+    },
+    {
+      "arte": "clube-vila-cerca-lugares",
+      "id": "cerca-lugares",
+      "x": 676,
+      "y": 130,
+      "escala": 1,
+      "de": "Por fim toque",
+      "ate": "e no lugar"
+    },
+    {
+      "arte": "clube-vila-cerca-tres-lugares",
+      "id": "cerca-tres-lugares",
+      "x": 597,
+      "y": 418,
+      "escala": 1,
+      "de": "e no lugar",
+      "ate": "Quando terminar"
+    },
+    {
+      "arte": "clube-vila-cerca-confirma",
+      "id": "cerca-confirma",
+      "x": 810,
+      "y": 750,
+      "escala": 1,
+      "de": "Quando terminar"
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "helena",
+      "plano": "medio-da-professora",
+      "zoom": 2.22,
+      "centroX": 951,
+      "centroY": 307,
+      "entradaS": 0,
+      "saidaS": 0,
+      "ate": "Emprestar é outro",
+      "compor": [
+        {
+          "ids": ["helena"],
+          "dx": 722,
+          "dy": -66,
+          "escala": 1
+        }
+      ]
+    },
+    {
+      "alvo": "tela-meses-0",
+      "plano": "detalhe",
+      "zoom": 1.27,
+      "centroX": 960,
+      "centroY": 499,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "No calendário toque",
+      "ate": "Depois em Próximo",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "tela-meses-1",
+      "plano": "detalhe",
+      "zoom": 1.27,
+      "centroX": 960,
+      "centroY": 499,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Depois em Próximo",
+      "ate": "Compare as duas",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "tela-meses-2",
+      "plano": "detalhe",
+      "zoom": 1.27,
+      "centroX": 960,
+      "centroY": 499,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Compare as duas",
+      "ate": "Em seguida",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "tela-planos",
+      "plano": "detalhe",
+      "zoom": 1.24,
+      "centroX": 960,
+      "centroY": 499,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Em seguida",
+      "ate": "Por fim toque",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "tela-lugares",
+      "plano": "detalhe",
+      "zoom": 1.12,
+      "centroX": 960,
+      "centroY": 499,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Por fim toque",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": "Pense na escola",
+      "pose": "apresentar",
+      "segundos": 1.73
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": {
+        "fala": "junto com a Debinha",
+        "offset": 0.49,
+        "vez": 1,
+        "fim": true
+      },
+      "pose": "apresentar",
+      "alvo": "traco-0",
+      "junto": true
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": {
+        "fala": "junto com a Debinha",
+        "offset": 0.98,
+        "vez": 1,
+        "fim": true
+      },
+      "pose": "apresentar",
+      "alvo": "traco-1",
+      "junto": true
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": {
+        "fala": "junto com a Debinha",
+        "offset": 1.47,
+        "vez": 1,
+        "fim": true
+      },
+      "pose": "apresentar",
+      "alvo": "traco-2",
+      "junto": true
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": {
+        "fala": "junto com a Debinha",
+        "offset": 1.96,
+        "vez": 1,
+        "fim": true
+      },
+      "pose": "apresentar",
+      "alvo": "traco-3",
+      "junto": true
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": {
+        "fala": "junto com a Debinha",
+        "offset": 2.45,
+        "vez": 1,
+        "fim": true
+      },
+      "pose": "apresentar",
+      "alvo": "traco-4",
+      "junto": true
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": {
+        "fala": "junto com a Debinha",
+        "offset": 2.9400000000000004,
+        "vez": 1,
+        "fim": true
+      },
+      "pose": "apresentar",
+      "alvo": "traco-5",
+      "junto": true
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": {
+        "fala": "junto com a Debinha",
+        "offset": 3.53,
+        "vez": 1,
+        "fim": true
+      },
+      "pose": "apresentar",
+      "segundos": 0.54,
+      "alvo": "via-ponta",
+      "junto": true
+    },
+    {
+      "ator": "helena",
+      "em": "Siga a seta",
+      "pose": "escuta",
+      "segundos": 5.49,
+      "junto": true
+    },
+    {
+      "ator": "helena",
+      "em": "Para uma viagem",
+      "pose": "escuta",
+      "segundos": 5.73,
+      "junto": true
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": "qual deles serve",
+      "pose": "pensar",
+      "segundos": 4.31,
+      "junto": true
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "O curto",
+        "offset": 0.27,
+        "vez": 1,
+        "fim": false
+      },
+      "pose": "apresentar",
+      "segundos": 2.09,
+      "alvo": "prazo-investir-0"
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": {
+        "fala": "O curto",
+        "offset": 0.27,
+        "vez": 1,
+        "fim": false
+      },
+      "pose": "comemorar",
+      "segundos": 1.19
+    },
+    {
+      "ator": "helena",
+      "em": "Agora é a sua vez",
+      "pose": "apresentar",
+      "segundos": 1.38
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Uma escola pública atende as famílias.",
+      "ilustracao": "bem-school"
+    },
+    {
+      "acao": "O posto de saúde e a praça completam a rua.",
+      "ilustracao": "saude-rua"
+    },
+    {
+      "acao": "Um título registra o combinado.",
+      "ilustracao": "bem-paper"
+    },
+    {
+      "acao": "Debinha acompanha o trajeto da casa para o Tesouro.",
+      "ilustracao": "via-ponta"
+    },
+    {
+      "acao": "Ao vencer, o dinheiro volta com juros.",
+      "ilustracao": "dinheiro-volta"
+    },
+    {
+      "acao": "A viagem combina com o prazo de um ano.",
+      "ilustracao": "bem-car"
+    },
+    {
+      "acao": "A criança avança para o dia vinte.",
+      "ilustracao": "tela-meses-0"
+    },
+    {
+      "acao": "O plano e o prazo formam uma dupla.",
+      "ilustracao": "tela-planos"
+    },
+    {
+      "acao": "Os três cartões têm destinos diferentes.",
+      "ilustracao": "tela-lugares"
+    }
+  ],
+  "dialogos": [],
+  "som": {
+    "ambiente": "jardim",
+    "volume": 0.38,
+    "efeitos": []
+  },
+  "tratamentoVoz": {
+    "sha256": "0c161fc97bdb71a65573d6f4dbda21dca335d65565247f319a915822b2f7c403",
+    "tempos": [[26.34, 26.34], [27.14, 27.39], [27.8, 27.81], [28.42, 28.42]]
+  }
+}
