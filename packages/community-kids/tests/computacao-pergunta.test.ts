@@ -32,12 +32,9 @@ for (const nivel of NIVEIS)
   test(`faisca ${nivel}: toda figura do "Veja como joga" tem nome`, async () => {
     const t = abrirTela('faisca', nivel, {})
     for (let g = 0; g < t.roteiro.games.length; g++) {
-      if (t.naMoldura) t.responder({ type: 'jogar', jogo: g })
-      else t.botao(`open:${g}`)?.click()
+      t.responder({ type: 'jogar', jogo: g })
       await t.esperar()
-      const figuras = (
-        t.page.querySelector('.demo .opcoes') ?? t.page.querySelector('.intro .roundList')
-      )?.children[0]?.textContent
+      const figuras = t.page.querySelector('.demo .opcoes')?.children[0]?.textContent
       expect({ jogo: g + 1, figuras: !!figuras, semNome: semNome(t) }).toEqual({
         jogo: g + 1,
         figuras: true,

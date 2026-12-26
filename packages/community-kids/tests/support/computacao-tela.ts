@@ -5,7 +5,7 @@ import { CODIGO_DA_MOLDURA } from '@sistemazero/ui/kids/moldura/codigo'
 import { prepararEstudio } from '../../src/components/kids/computacao/estudio'
 import { textosDoJogo } from '../../src/components/kids/computacao/falas'
 import { prepararMissao } from '../../src/components/kids/computacao/pacote'
-import { naTelaComum, roteiroDaTela } from '../../src/components/kids/computacao/tela'
+import { roteiroDaTela } from '../../src/components/kids/computacao/tela'
 
 // Abre os jogos de Computação como a `tela.ts` monta o iframe, sem navegador, mídia nem conta.
 const pasta = resolve(import.meta.dirname, '../../public')
@@ -48,13 +48,12 @@ export function abrirTela(
   const base = 'computacao-' + faixa + '/'
   const local = base + (nivel === 'basico' && NA_RAIZ.includes(faixa) ? '' : nivel + '/')
   const nome = faixa === 'faisca' ? nivel : (`${faixa}-${nivel}` as const)
-  const naMoldura = naTelaComum(nome)
   const roteiro = roteiroDaTela(JSON.parse(ler(local + 'roteiro.json')), nome)
   // Os três níveis do Realizador dividem os desenhos e o jogo.
   const dosJogos = faixa === 'realizador' ? base : local
   const icons = JSON.parse(ler(dosJogos + 'icons.json').replace(/^\uFEFF/, ''))
   const fala = ler('computacao-comum/fala.js')
-  const comum = naMoldura ? ler('computacao-comum/tela.js') : ''
+  const comum = ler('computacao-comum/tela.js')
   const rodadas =
     faixa === 'inventor' ||
     faixa === 'realizador' ||
@@ -88,9 +87,7 @@ export function abrirTela(
     innerWidth: 1280,
     innerHeight: 800,
   }
-  const moldura = naMoldura
-    ? `${CODIGO_DA_MOLDURA};moldura.imagens={zappy:{},helena:'',cena:{zappy:'',quem:[]}};moldura.onde=onde`
-    : ''
+  const moldura = `${CODIGO_DA_MOLDURA};moldura.imagens={zappy:{},helena:'',cena:{zappy:'',quem:[]}};moldura.onde=onde`
   const roteiros = [moldura, fala, comum, rodadas, ilhas, jogos, 'return (codigo) => eval(codigo)']
   const correr = runInNewContext(
     `(()=>{${roteiros.join('\n')}
@@ -165,24 +162,19 @@ export function abrirTela(
     responder(data: unknown) {
       port.onmessage?.({ data })
     },
-    naMoldura,
     /** O recado do Zappy de agora e, no `tipo`, se é dica, quase ou certa. */
     recado() {
-      const caixa =
-        page.querySelector('main .kz-balao [role="status"]') ??
-        page.querySelector('main span > span[role="status"]') ??
-        page.querySelector('main #feedback')
-      const marcado = naMoldura ? caixa?.closest('.kz-balao__caixa') : caixa
-      return { texto: caixa?.textContent ?? '', tipo: marcado?.getAttribute('data-resposta') }
+      const recado = page.querySelector('main .kz-balao [role="status"]')
+      const caixa = recado?.closest('.kz-balao__caixa')
+      return { texto: recado?.textContent ?? '', tipo: caixa?.getAttribute('data-resposta') }
     },
     /** A pergunta da rodada, sem o recado. */
     pergunta() {
-      const balao = page.querySelector('main .kz-balao__texto')
-      const recado = page.querySelector('main span > span[role="status"]')
-      if (!balao && !recado) return page.querySelector('main .prompt')?.textContent ?? ''
-      const caixa = (balao ?? recado?.parentElement)?.cloneNode(true) as HTMLElement
-      caixa.querySelector('[role="status"]')?.remove()
-      return caixa.textContent ?? ''
+      const balao = page.querySelector('main .kz-balao__texto')?.cloneNode(true) as
+        | HTMLElement
+        | undefined
+      balao?.querySelector('[role="status"]')?.remove()
+      return balao?.textContent ?? ''
     },
     botao(acao: string) {
       return page.querySelector<HTMLButtonElement>(
@@ -205,20 +197,11 @@ export async function sairDoJogo(tela: Tela) {
 
 /** Do mapa até a rodada, pelo caminho da criança. */
 export async function abrirRodada(tela: Tela, faixa: Faixa, jogo: number) {
-  // Na tela comum o mapa é da plataforma: é ela que diz qual jogo abrir.
-  if (tela.naMoldura) {
-    tela.responder({ type: 'jogar', jogo })
-    await tela.esperar()
-    // Na Faísca a rodada vem depois do "Veja como joga".
-    if (faixa !== 'faisca') return
-    tela.botao('play')?.click()
-    return tela.esperar()
-  }
-  const abrir = [
-    ...tela.page.querySelectorAll<HTMLButtonElement>('main [data-go],main [data-action]'),
-  ].find((b) => ['open:' + jogo, 'open' + jogo].includes(b.dataset.go ?? b.dataset.action ?? ''))
-  if (!abrir) throw Error('sem o botão do jogo ' + (jogo + 1))
-  abrir.click()
-  if (faixa === 'faisca') tela.botao('play')?.click()
+  // O mapa é da plataforma: é ela que diz qual jogo abrir.
+  tela.responder({ type: 'jogar', jogo })
+  await tela.esperar()
+  // Na Faísca a rodada vem depois do "Veja como joga".
+  if (faixa !== 'faisca') return
+  tela.botao('play')?.click()
   await tela.esperar()
 }

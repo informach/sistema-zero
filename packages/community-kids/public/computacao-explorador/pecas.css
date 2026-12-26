@@ -82,6 +82,14 @@
   outline-offset: 2px;
 }
 
+/* Lado a lado no tablet, o plano fica estreito: as quatro peças vão de duas em duas. */
+[data-lado] .choices:has(> :nth-child(4):last-child) {
+  flex-wrap: wrap;
+}
+[data-lado] .choices:has(> :nth-child(4):last-child) > .pickable {
+  flex-basis: 40%;
+}
+
 /* ── Peças de uma linha só, com a figura ao lado do nome ── */
 .pickable.deitada {
   flex-direction: row;

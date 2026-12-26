@@ -1,10 +1,9 @@
 /**
- * Os mapas de Computação que já jogam na tela comum (`public/computacao-comum/tela.js`): a plataforma
+ * Os mapas de Computação na tela comum (`public/computacao-comum/tela.js`): a plataforma
  * desenha o mapa com o que o jogo conta, e o jogo abre, desfaz, mostra as janelas dele e termina.
  * As perguntas, as respostas e a voz de cada rodada são conferidas em `computacao-pergunta.test.ts`.
  */
 import { describe, expect, test } from 'bun:test'
-import { naTelaComum } from '@/components/kids/computacao/tela'
 import {
   abrirRodada,
   abrirTela,
@@ -15,11 +14,7 @@ import {
   type Tela,
 } from '../support/computacao-tela'
 
-const niveis = FAIXAS.flatMap((faixa) =>
-  NIVEIS.map((nivel): [Faixa, Nivel] => [faixa, nivel]).filter(([, nivel]) =>
-    naTelaComum(faixa === 'faisca' ? nivel : `${faixa}-${nivel}`),
-  ),
-)
+const niveis = FAIXAS.flatMap((faixa) => NIVEIS.map((nivel): [Faixa, Nivel] => [faixa, nivel]))
 const abrir = async (faixa: Faixa, nivel: Nivel, jogo?: number, stars = 0) => {
   const tela = abrirTela(faixa, nivel, { stars })
   if (jogo === undefined) await tela.esperar()

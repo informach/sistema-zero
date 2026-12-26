@@ -175,21 +175,24 @@ function fileiras(itens: readonly Item[], colunas: number, solo: boolean): Item[
   return linhas
 }
 
+/** Na Faísca e no celular a parada mostra as estrelas, sem o nome das rodadas. */
+const semRodadas = (lugares: PedidoDoMapa['lugares']) =>
+  lugares.map((lugar) => ({
+    ...lugar,
+    paradas: lugar.paradas.map((parada) => ({ ...parada, rodadas: undefined })),
+  }))
+
 /**
  * O mapa das bibliotecas, um só para as três matérias e as sete faixas: mudam as paradas, o lugar
  * desenhado, a medida da faixa e a largura da tela. Nada aqui toca no DOM.
  */
 export function montarMapa(pedido: PedidoDoMapa): MapaMontado {
-  if (pedido.banda === 'faisca') return montarMapaDaFaisca(pedido)
+  if (pedido.banda === 'faisca')
+    return montarMapaDaFaisca({ ...pedido, lugares: semRodadas(pedido.lugares) })
   const { banda, materia, largura: W, fim = null, agora, abertos = [] } = pedido
   const { parada: P, apoio, cartao, zappy } = pedido.medidas ?? medidasDoMapa(banda)
   const celular = W < MAPA_DE_CELULAR
-  const lugares = celular
-    ? pedido.lugares.map((l) => ({
-        ...l,
-        paradas: l.paradas.map((p) => ({ ...p, rodadas: undefined })),
-      }))
-    : pedido.lugares
+  const lugares = celular ? semRodadas(pedido.lugares) : pedido.lugares
   const solo = !lugares[0]?.nome
   const maiorIlha = Math.max(...lugares.map((l) => l.paradas.length))
   const ultima = lugares.at(-1)

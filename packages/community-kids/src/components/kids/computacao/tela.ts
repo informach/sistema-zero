@@ -43,12 +43,6 @@ export const ROSTOS: Partial<Record<Nivel, readonly string[]>> = {
   'visionario-intermediario': ['debinha-visionario', 'dede-visionario', 'helena'],
 }
 
-/** Os níveis que já jogam na tela comum (`computacao-comum/tela.js`), com as peças do design system. */
-export const naTelaComum = (nivel: Nivel) =>
-  /^((basico|intermediario|avancado)$|inventor-|arquiteto-|visionario-|explorador-|construtor-|realizador-)/.test(
-    nivel,
-  )
-
 // Como nos mapas de Matemática, o pai lê os recursos locais. O iframe mantém
 // origem opaca e recebe somente os dados dos jogos e uma porta privada.
 export async function carregarTela(signal: AbortSignal, nivel: Nivel = 'basico') {
@@ -88,7 +82,6 @@ export async function carregarTela(signal: AbortSignal, nivel: Nivel = 'basico')
     'construtor-intermediario': '/computacao-construtor/intermediario/',
   }
   const pasta = pastas[nivel]
-  const naMoldura = naTelaComum(nivel)
   const text = async (name: string) => {
     const comum = nivel.startsWith('realizador-') && name !== 'roteiro.json'
     return (await resource((comum ? '/computacao-realizador/' : pasta) + name)).text()
@@ -119,7 +112,7 @@ export async function carregarTela(signal: AbortSignal, nivel: Nivel = 'basico')
     estudo,
   ] = await Promise.all([
     // O que os níveis da mesma faixa têm em comum.
-    naMoldura && nivel.startsWith('explorador-')
+    nivel.startsWith('explorador-')
       ? resource(pastas['explorador-basico'] + 'pecas.css').then((r) => r.text())
       : nivel.startsWith('construtor-')
         ? resource(pastas['construtor-basico'] + 'pecas.css').then((r) => r.text())
@@ -159,8 +152,8 @@ export async function carregarTela(signal: AbortSignal, nivel: Nivel = 'basico')
     text('roteiro.json'),
     text('icons.json'),
     resource('/computacao-comum/fala.js').then((r) => r.text()),
-    !naMoldura ? '' : resource('/computacao-comum/tela.js').then((r) => r.text()),
-    !naMoldura ? '' : resource('/computacao-comum/palco.css').then((r) => r.text()),
+    resource('/computacao-comum/tela.js').then((r) => r.text()),
+    resource('/computacao-comum/palco.css').then((r) => r.text()),
     !comRodadas ? '' : resource('/computacao-comum/rodadas.js').then((r) => r.text()),
     !ilhasDoFaisca ? '' : resource(path + 'ilhas.js').then((r) => r.text()),
     text(!ilhasDoFaisca ? 'jogos.js?v=fala' : 'jogos.js?v=ilhas-fala'),
@@ -193,12 +186,12 @@ export async function carregarTela(signal: AbortSignal, nivel: Nivel = 'basico')
   )
   falas.add(roteiroDoMapa.title)
   const faixa = faixaDeComputacao(nivel)
-  const moldura = naMoldura ? await imagensDaMoldura(faixa, signal) : null
+  const moldura = await imagensDaMoldura(faixa, signal)
   const config = JSON.stringify({
     estudo: estudo?.dados,
     arquivo: missao?.dados,
-    images: { ...Object.fromEntries(images), ...(moldura && { helena: moldura.helena }) },
-    cena: moldura?.cena,
+    images: { ...Object.fromEntries(images), helena: moldura.helena },
+    cena: moldura.cena,
     idade: AGE_BAND_DEFINITIONS[faixa].ageLabel,
     onde: {
       materia: 'computacao',
@@ -208,17 +201,16 @@ export async function carregarTela(signal: AbortSignal, nivel: Nivel = 'basico')
     roteiro: roteiroDoMapa,
     icons: JSON.parse(icons),
   }).replaceAll('<', '\\u003c')
-  if (naMoldura)
-    return {
-      falas,
-      pacote: missao?.pacote,
-      material: estudo?.material,
-      html: documentoDoJogo({
-        faixa,
-        letras: { baloo, nunito },
-        css: `${palco}\n@layer nivel {\n${[style, extra].join('\n')}\n}`,
-        corpo: '<main></main><dialog></dialog>',
-        codigo: `window.addEventListener('message',event=>{
+  return {
+    falas,
+    pacote: missao?.pacote,
+    material: estudo?.material,
+    html: documentoDoJogo({
+      faixa,
+      letras: { baloo, nunito },
+      css: `${palco}\n@layer nivel {\n${[style, extra].join('\n')}\n}`,
+      corpo: '<main></main><dialog></dialog>',
+      codigo: `window.addEventListener('message',event=>{
 if(event.source!==parent||!event.ports[0])return
 const port=event.ports[0],initial=event.data
 const {images,cena,idade,onde,roteiro,icons,arquivo,estudo}=${config}
@@ -228,26 +220,6 @@ ${rodadas}
 ${ilhas}
 ${jogos}
 },{once:true})`,
-      }),
-    }
-  const html = `<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
- <style id="fontes">@font-face{font-family:Baloo;src:url(${baloo});font-weight:200 1000;font-display:swap}
- @font-face{font-family:Nunito;src:url(${nunito});font-weight:200 1000;font-display:swap}
- </style><style>${style}
-${extra}</style></head><body><main></main><dialog></dialog><script>
- window.addEventListener('message',event=>{
- if(event.source!==parent||!event.ports[0])return
- const port=event.ports[0],initial=event.data
- const {images,roteiro,icons,arquivo,estudo}=${config}
- ${fala}
- ${rodadas}
- ${ilhas}
- ${jogos}
- // O "Treinar" do simulado: com o mapa pronto, abre o jogo pedido.
- const pedido=initial.jogo,alvo=Number.isInteger(pedido)&&document.querySelector('[data-go="open:'+pedido+'"],[data-go="review:'+pedido+'"],[data-action="open'+pedido+'"]')
- // Jogo já vencido abre para jogar de novo, e não no resumo dele.
- if(alvo){if(alvo.dataset.go)alvo.dataset.go='open:'+pedido;alvo.click()}
- },{once:true})
- </script></body></html>`
-  return { html, falas, pacote: missao?.pacote, material: estudo?.material }
+    }),
+  }
 }
