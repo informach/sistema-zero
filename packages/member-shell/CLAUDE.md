@@ -1753,18 +1753,19 @@ vitrine Kids). `listParentCourses` e `listParentCatalog` sempre pedem
 
 ## Player: etapas da criança, faixa do Zappy e Contar (Jogo de Treino, Etapa 3, 05/12/2026)
 
-`activity-player.tsx`, pelo canvas do Jogo de Treino, sem copy nova de promessa:
-- **Alto**: `ACTIVITY_FORMAT_LABELS[format]` e `activityLevelsLabel(levels)` (sem ficha, só o formato).
-- **Etapas**: as cinco `stage` do progresso viram quatro (`PHASE_OF`: explorar e construir são
-  "Construir"; depois Conferir, Jogar, Fechar). Só aparecem as que têm passo; o botão leva ao primeiro
-  passo pendente da etapa. Etapa com um passo só leva o título no nome ("2. Jogar: Jogar o que
-  criou"); com mais de um, a lista "Passos de <etapa>" aparece embaixo.
-- **Faixa do Zappy** (`data-activity-guidance`): o primeiro item de `view.missing` da etapa, com a
-  MESMA frase do "Ainda falta" (`missingText`), ou "Esta etapa já está feita."; "Ouvir" é o
-  `ZappyOuvirButton` (some sem voz). Só com a tentativa aberta.
+`activity-player.tsx` só escolhe a tela (25/12/2026): `games/partida-do-jogo.tsx` quando todas as etapas
+são rodadas de jogo e veio `game`; senão `atividade/atividade-em-etapas.tsx`. As duas são a `TelaDoJogo` do
+design system (`@sistemazero/ui/kids/jogo`): barra, balão, palco e pé. A prop `atividade` (faixa, voltar,
+sair, falar) é obrigatória.
+- **Etapas** (`tela.tsx`): um passo, um botão na barra, chamado "N. Etapa: título, feita". Até o Inventor
+  os nomes são Montar, Jogar e Contar; atividade só de responder usa "Parte N".
+- **Balão** (`data-activity-guidance`): o que falta na etapa; a devolutiva do Conferir entra no mesmo balão
+  (`role="status"` com `data-resposta`).
 - **Contar**: com `workspace.statements`, cartões `aria-pressed` e "Ou conte com as suas palavras";
   o relato junta as escolhidas NA ORDEM DA AUTORIA e o texto, uma por linha. O texto livre cai para
-  `REFLECTION_TEXT_WITH_STATEMENTS_MAX` para tudo caber no `PARTICIPATION_STATEMENT_MAX`.
+  `TETO_DO_TEXTO_COM_FRASES` para tudo caber no `PARTICIPATION_STATEMENT_MAX`.
+- **Janelas** (`avisos.tsx`): falta uma parte, recomeçar, fim, sair sem guardar e "Você mexeu em outro lugar"
+  (relê o que está guardado; se não der, a janela continua aberta).
 
 ## Partida contada pelo jogo (Jogo de Treino, Etapa 3, 05/12/2026)
 
@@ -1991,7 +1992,7 @@ o produto de instituições. A futura "Escola" será um sistema próprio, feito 
 `HubMyModerationView` exige reportsState=protected_hold e reports vazio. `ModerationNotices` recusa resposta antiga que contenha relatos e mostra somente remoções próprias, motivos públicos e recursos. Não exibe desfecho/texto/contagem de denúncias nem botão por mera existência de relato. O estado é genérico do serviço legado; não revela situação individual.
 ## Player de atividades (P1-11, 03/12/2026)
 
-- `components/activity-library/`: `activity-player.tsx` (etapas, estados, faltas, concluir),
+- `components/activity-library/`: `activity-player.tsx` e `atividade/` (etapas, estados, faltas, concluir),
   `activity-player-api.tsx` (cliente do BFF; `.tsx` por causa do export `./components/*`) e
   `activity-studio-workspace.tsx` (Estúdio real com persistência pelo BFF e revisão esperada;
   player isolado no jogar). Sem XP, posto ou ranking na tela. Pinta, Molda e Pensa ainda não

@@ -8143,8 +8143,8 @@
     .kz-pe-do-jogo > .kz-botao,
     .kz-jogo__no-pe > .kz-botao,
     .kz-pe-do-jogo__acao {
-      flex: 1 1 calc(50% - 0.375rem);
-      /* A palavra que não cabe na metade leva o botão para a linha toda. */
+      /* Dois por linha. Uma palavra comprida toma o lugar da curta e, sem lugar, a linha toda. */
+      flex: 1 1 40%;
       min-width: min-content;
     }
     .kz-pe-do-jogo .kz-botao {

@@ -444,12 +444,11 @@ Canvas D4LynS8T4XhUbqWrAtQAgj; a cópia (geradores e uma foto por prancha) fica 
 ## Os estados da Faísca: espera, falha e vazio (16/12/2026)
 
 - Canvas "Estados da Faísca: carregando, falha e vazio" (artifact 1t5kPR3mT9q13eN72TsHiz). A espera e
-  a falha saíram daqui (seção "Esperas e falhas"). Em `components/kids/faisca/faisca-estados.tsx`
-  ficaram `FaiscaPedacoNaoVeio` (cartão com botão; sem `tentarDeNovo`, relê a página), `FaiscaVazio` e
-  `FaiscaVerMais`, até as telas que os usam passarem para as peças do design system.
+  a falha saíram daqui (seção "Esperas e falhas"); vazio e "não veio" são o `Recado` e o `AvisoDeFalha`
+  do design system nas sete faixas.
 - `useFaixaDosEstados()` responde só o desenho (faisca a inventor) para quem muda o texto pela faixa.
 - ⚠️ O Ouvir dos estados só lê frases fixas (vão ao serviço de voz); nunca nome de criação.
-- Testes: `tests/faisca-estados.test.tsx` e `tests/embedded-app-loading.test.tsx`.
+- Teste: `tests/embedded-app-loading.test.tsx`.
 
 ## Criar e Minhas criações, nas sete faixas (25/12/2026)
 
@@ -862,11 +861,12 @@ O responsável usa só o Sistema Zero Família. ⚠️ Vence as seções mais ab
 
 ## Jogar a atividade: etapas, Zappy e Contar (Jogo de Treino, 05/12/2026)
 
-O player (member-shell) mostra o formato e o nível no alto, as quatro etapas (Construir, Conferir,
-Jogar, Fechar; o "Ver o exemplo" é passo do Construir), a faixa do Zappy com o que falta na etapa
-("Ouvir") e, no Contar com frases de autoria, os cartões. ⚠️ Botão de etapa com um passo só se chama
-"N. Etapa: título do passo"; com mais de um, os passos aparecem embaixo ("1 · Ver o exemplo").
-Teste: `tests/activity-player-stages.test.tsx`.
+A ficha (`components/kids/bibliotecas/ficha-da-atividade.tsx`) e a tentativa são a mesma tela dos jogos
+(`TelaDoJogo` do design system): barra com as etapas, balão do Zappy com o que falta, palco e pé. As
+etapas são Montar, Jogar e Contar até o Inventor e Construir, Jogar e Contar do Arquiteto em diante;
+atividade só de responder usa "Parte 1, 2…". ⚠️ O botão de etapa se chama "N. Etapa: título, feita".
+Concluir com algo faltando abre "Falta só…" e leva até lá. Testes: `tests/activity-player-stages.test.tsx`
+e, no navegador, `node tests/activity-player-browser.mjs` (cinco larguras).
 
 ## Jogar a atividade: o Jogo de Treino conta a partida (05/12/2026)
 

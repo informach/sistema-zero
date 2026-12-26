@@ -536,7 +536,8 @@ test('start from B stays busy when an older A refusal finishes', async () => {
     await old.promise
   })
   expect(screen.queryByText('Private refusal A') === null).toBe(true)
-  expect(screen.getByRole('button', { name: /Começar/ }).hasAttribute('disabled')).toBe(true)
+  // Começando, o botão fica parado e diz "Abrindo".
+  expect(screen.getByRole('button', { name: 'Abrindo' }).getAttribute('aria-disabled')).toBe('true')
   await act(async () => {
     current.resolve(Response.json({ attempt: { id: 'B-current-attempt' } }))
     await current.promise
@@ -594,7 +595,11 @@ for (const kind of ['join', 'start'] as const) {
       await old.promise
     })
     expect(pushes).toEqual([])
-    expect(button().hasAttribute('disabled')).toBe(true)
+    const ocupado =
+      kind === 'join'
+        ? button().hasAttribute('disabled')
+        : screen.queryByRole('button', { name: 'Abrindo' }) !== null
+    expect(ocupado).toBe(true)
     await act(async () => {
       latest.resolve(Response.json({ attempt: { id: 'latest-A' } }))
       await latest.promise

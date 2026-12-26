@@ -1,55 +1,27 @@
 /*
- * Apresentação das faixas Faísca (5–6 anos) e Explorador (7–8 anos), propostas visuais de
- * 11/12/2026 (canvas "Faísca: proposta visual…" e "Explorador: proposta visual…"). Só as peças
- * `fx-*`, usadas pelos componentes de `components/kids/faisca/` e `components/kids/explorador/`
- * quando `bandVisual()` responde uma dessas faixas. As outras faixas não carregam nenhuma destas
- * classes. O Explorador usa as mesmas peças um passo menores (os modificadores `--ex`) e o
- * Construtor mais um passo (`--co`).
+ * As peças `fx-*` que ainda aparecem DENTRO da aula do Explorador, do Construtor (`--co`) e do
+ * Inventor (`--in`). As telas da plataforma são do design system (`@sistemazero/ui/kids`): classe
+ * nova não entra aqui.
  *
  * Cores: só os tokens da paleta (`--sz-*`, gerados em `ui/src/styles/palettes/community.css`) e
  * as identidades das ferramentas e das gavetas que já existem. Dentro de `@layer components`
  * para as utilitárias do Tailwind continuarem vencendo (ver o CLAUDE.md do pacote).
  *
- * As primitivas (`fx-bloco`, `fx-peca`, `fx-balao`, `fx-botao`, `fx-ouvir`, `fx-carta`, a espera)
- * moram em `@sistemazero/ui/faixa-faisca.css` desde 18/12/2026 (a galeria do Estúdio da Faísca as
- * usa); o `globals.css` importa aquele antes deste.
+ * O `fx-botao` e a `fx-carta` moram em `@sistemazero/ui/faixa-faisca.css`; o `globals.css` importa
+ * aquele antes deste.
  */
 @layer components {
-  .fx-botao--ex {
-    min-height: 3.625rem;
-    padding: 0 1.625rem;
-    border-radius: 1.125rem;
-    font-size: 1.25rem;
-  }
-  .fx-botao--ex.fx-botao--g {
-    min-height: 4.375rem;
-    padding: 0 2.25rem;
-    border-radius: 1.375rem;
-    font-size: 1.5rem;
-  }
   .fx-botao--co {
     min-height: 3.25rem;
     padding: 0 1.375rem;
     border-radius: 1rem;
     font-size: 1.125rem;
   }
-  .fx-botao--co.fx-botao--g {
-    min-height: 3.875rem;
-    padding: 0 2rem;
-    border-radius: 1.25rem;
-    font-size: 1.3125rem;
-  }
   .fx-botao--in {
     min-height: 3.125rem;
     padding: 0 1.25rem;
     border-radius: 0.9375rem;
     font-size: 1.0625rem;
-  }
-  .fx-botao--in.fx-botao--g {
-    min-height: 3.625rem;
-    padding: 0 1.75rem;
-    border-radius: 1.125rem;
-    font-size: 1.25rem;
   }
 
   /* O quadro A fazer / Fazendo / Feito do Construtor: três colunas de tarefas. */
@@ -129,11 +101,10 @@
 }
 
 /* ============================================================
-   A TELA DE JOGO DA FAÍSCA (canvas "A tela é o jogo", 15/12/2026): enquanto a abertura, as
-   rodadas ou o fim de um jogo estão abertos (`FaiscaTelaDeJogo` marca o <html>), o menu do Kids
-   sai: a barra da esquerda, a de cima e a de abas do celular. O aviso de tempo de uso, as festas
-   e a faixa do suporte ficam fora da linha do menu e continuam aparecendo. Fora de camada, para
-   vencer as utilitárias do `<main>` (a reserva da barra do celular).
+   A FERRAMENTA ABERTA (Pinta, Molda e Estúdio da Faísca e do Explorador): enquanto o editor está
+   aberto (`useFaiscaToolHost` marca o <html>), o menu do Kids sai. O aviso de tempo de uso, as
+   festas e a faixa do suporte continuam aparecendo. Fora de camada, para vencer as utilitárias do
+   `<main>`. Tela da plataforma não usa: nelas o menu fica sempre à vista no computador.
    ============================================================ */
 html[data-faisca-tela-cheia] .kids-shell-row > :not(:has(> main)),
 html[data-faisca-tela-cheia] .kids-shell-row > :has(> main) > :not(main) {
