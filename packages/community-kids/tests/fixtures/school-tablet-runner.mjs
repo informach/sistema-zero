@@ -169,16 +169,20 @@ export async function captureWidths(page, artifacts, assertFonts, name) {
       .waitForFunction(() => document.documentElement.scrollWidth <= innerWidth, undefined, {
         timeout: 3000,
       })
-      .catch(() => {})
-    const sobra = await page.evaluate(() =>
-      document.documentElement.scrollWidth <= innerWidth
-        ? []
-        : [...document.querySelectorAll('body *')]
-            .filter((parte) => parte.getBoundingClientRect().right > innerWidth + 1)
-            .slice(0, 8)
-            .map((parte) => `${parte.tagName} ${parte.getAttribute('class') ?? ''}`.slice(0, 120)),
-    )
-    assert.deepEqual(sobra, [], `rolagem lateral em ${name} com ${width}px`)
+      .catch((error) => {
+        if (error.name !== 'TimeoutError') throw error
+      })
+    // A rolagem pode vir de texto ou pseudoelementos, mesmo sem uma caixa fora da janela.
+    const sobra = await page.evaluate(() => {
+      const pixels = document.documentElement.scrollWidth - innerWidth
+      if (pixels <= 0) return null
+      const partes = [...document.querySelectorAll('body *')]
+        .filter((parte) => parte.getBoundingClientRect().right > innerWidth)
+        .slice(0, 8)
+        .map((parte) => `${parte.tagName} ${parte.getAttribute('class') ?? ''}`.slice(0, 120))
+      return { pixels, partes }
+    })
+    assert.equal(sobra, null, `rolagem lateral em ${name} com ${width}px: ${JSON.stringify(sobra)}`)
     await page.screenshot({
       path: join(artifacts, `${name}-${width}.png`),
       fullPage: true,

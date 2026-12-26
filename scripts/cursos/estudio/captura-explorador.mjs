@@ -30,6 +30,14 @@ const CURSOS = {
     partes: ['passo-1', 'passo-2', 'passo-3', 'do-seu-jeito'],
     comEnvio: 'do-seu-jeito',
     gavetas: ['Quando', 'Mover', 'Som'],
+    /** Os toques da aula: o lugar de cada bloco na gaveta, onde o primeiro cai na mesa e o recado de quantas mudanças. */
+    encaixa: [
+      ['Quando', 'sz_frame_cv_comecar', 'comecar'],
+      ['Mover', 'sz_cv_andar', 'andar'],
+      ['Mover', 'sz_cv_andar'],
+      ['Som', 'sz_cv_som', 'som'],
+      ['Mover', 'sz_cv_pular', 'pular'],
+    ],
     /** Cada programa mostra os blocos num estado. O menu abre no bloco Andar de número `n` (0 é o primeiro). */
     programas: [
       { nome: 'um', codigo: robo([anda('direita', 1)]), menus: [['setas-1', 0, 0]] },
@@ -115,6 +123,7 @@ const FORA = [
 const navegador = await chromium.launch()
 async function pagina(busca, projeto = true) {
   const p = await navegador.newPage({ viewport: TELA, hasTouch: true })
+  p.setDefaultTimeout(12000)
   await p.goto(`${base}/?${new URLSearchParams(busca)}`, { timeout: 60000 })
   const pronta = projeto ? p.getByRole('treeitem').first() : p.locator('iframe').first()
   await pronta.waitFor({ timeout: 60000 })
@@ -169,6 +178,14 @@ const expandir = async (p) => {
     )
       cartao = cartao.parentElement
     cartao?.setAttribute('data-cartao', '')
+    // O nome comprido acaba em reticências na tela: o desenho lê o texto, e ele precisa acabar igual.
+    for (const el of document.querySelectorAll('[data-estudio] *')) {
+      const no = el.childNodes.length === 1 && el.firstChild.nodeType === 3 ? el.firstChild : null
+      if (!no || getComputedStyle(el).textOverflow !== 'ellipsis') continue
+      const inteiro = no.data
+      for (let n = inteiro.length; n && el.scrollWidth > el.clientWidth; n--)
+        no.data = `${inteiro.slice(0, n - 1).trimEnd()}...`
+    }
   })
 }
 const lugar = async (alvo) => {
@@ -210,7 +227,7 @@ async function daParte(curso, c, parte) {
   await parar(p)
   pecas[`base-${parte}`] = await ler(p, {
     seletor: '[data-estudio]',
-    fora: [...FORA, '.sz-pro-pill'],
+    fora: [...FORA, '[data-sz-selo-do-jogo]'],
     recortar: ['[data-lista]', '[data-cartao]'],
   })
   pecas['botao-verificar'] = await lugar(p.getByRole('button', { name: 'Verificar projeto' }))
@@ -218,22 +235,29 @@ async function daParte(curso, c, parte) {
     pecas['botao-enviar'] = await lugar(p.getByRole('button', { name: 'Enviar meu projeto' }))
     await p.getByRole('button', { name: 'Enviar meu projeto' }).tap()
     await p.waitForTimeout(700)
-    await p
-      .locator('[role="dialog"]')
-      .filter({ hasText: 'Enviar o seu projeto?' })
-      .last()
-      .evaluate((el) => el.setAttribute('data-janela', ''))
+    const janela = p.getByRole('dialog').filter({ hasText: 'Enviar o seu projeto?' }).last()
+    await janela.evaluate((el) => el.setAttribute('data-janela', ''))
+    // O convite cinza da caixinha não é texto da página: entra por cima dela, no mesmo lugar.
+    await p.locator('#studio-teacher-message').evaluate((el) => {
+      const c = getComputedStyle(el)
+      const r = el.getBoundingClientRect()
+      const convite = document.createElement('div')
+      convite.textContent = el.placeholder
+      convite.style.cssText = `position:fixed;margin:0;white-space:nowrap;font:${c.font};line-height:${c.lineHeight};color:${getComputedStyle(el, '::placeholder').color}`
+      el.closest('[data-janela]').append(convite)
+      const { x, y } = convite.getBoundingClientRect()
+      const [px, py] = [c.borderLeftWidth, c.borderTopWidth].map(Number.parseFloat)
+      convite.style.translate = `${r.x + px + Number.parseFloat(c.paddingLeft) - x}px ${r.y + py + Number.parseFloat(c.paddingTop) - y}px`
+    })
     pecas.envio = await ler(p, { seletor: '[data-janela]' })
-    pecas['pergunta-do-envio'] = await lugar(
-      p.locator('[role="dialog"] label[for="studio-teacher-message"]'),
-    )
+    pecas['pergunta-do-envio'] = await lugar(janela.getByText('Como foi montar o seu jogo?'))
     pecas['caixa-do-envio'] = await lugar(p.locator('#studio-teacher-message'))
     pecas['botao-confirmar'] = await lugar(
-      p.locator('[role="dialog"]').getByRole('button', { name: 'Enviar', exact: true }),
+      janela.getByRole('button', { name: 'Enviar', exact: true }),
     )
   }
   if (parte === c.partes[0]) {
-    pecas['selo-parado'] = await ler(p, { seletor: '.sz-pro-pill' })
+    pecas['selo-parado'] = await ler(p, { seletor: '[data-sz-selo-do-jogo]' })
     pecas.palco = await palco(p)
     // A mãozinha do Estúdio fica de fora: no vídeo quem toca é a mão da professora.
     pecas.fantasma = await ler(p, {
@@ -244,8 +268,8 @@ async function daParte(curso, c, parte) {
       pecas[`botao-${nome}`] = await lugar(quadro(p).locator('button').nth(i))
     await quadro(p).locator('button').first().click({ force: true })
     await p.waitForTimeout(500)
-    pecas['selo-rodando'] = await ler(p, { seletor: '.sz-pro-pill' })
-    pecas.lixeira = await lugar(p.locator('.blocklyTrash').first())
+    pecas['selo-rodando'] = await ler(p, { seletor: '[data-sz-selo-do-jogo]' })
+    pecas.lixeira = await lugar(p.getByRole('button', { name: 'Lixeira', exact: true }))
     for (const g of c.gavetas) {
       await p.getByRole('treeitem', { name: g, exact: true }).tap()
       await p.waitForTimeout(450)
@@ -371,10 +395,36 @@ async function porToques(curso, { parte, passos }) {
   await p.close()
   return pecas
 }
+/** Toca nos blocos como a criança: guarda onde cada um mora na gaveta e o recado que muda a cada toque. */
+async function daMesa(curso, c) {
+  const pecas = {}
+  const p = await pagina({ curso, parte: c.partes[0] })
+  await expandir(p)
+  pecas.cena = await lugar(quadro(p).locator('.sz-palco__cena'))
+  pecas['aviso-0'] = await ler(p, { seletor: '[data-sz-uma-mudanca]' })
+  for (const [i, [gaveta, bloco, nome]] of c.encaixa.entries()) {
+    const { indice } = await abrirGaveta(p, gaveta)
+    const alvo = p.locator('.blocklyFlyout').nth(indice).locator(`g.${bloco}`).first()
+    if (nome) pecas[`pega-${nome}`] = await lugar(alvo.locator('.blocklyPath').first())
+    await alvo.tap({ position: { x: 60, y: 40 } })
+    await p.waitForTimeout(800)
+    if (!i) {
+      // A gaveta fechada guarda cópias dos blocos: vale só o da mesa.
+      const naMesa = p.locator(
+        `xpath=//*[contains(@class,"${bloco}")][not(ancestor::*[contains(@class,"blocklyFlyout")])]/*[contains(@class,"blocklyPath")]`,
+      )
+      pecas.entrada = await lugar(naMesa.first())
+    }
+    pecas[`aviso-${i + 1}`] = await ler(p, { seletor: '[data-sz-uma-mudanca]' })
+  }
+  await p.close()
+  return pecas
+}
 async function doPronto(curso, c) {
   const p = await pagina({ curso, parte: c.pronto }, false)
   await p.waitForTimeout(900)
   const pecas = { pronto: await palco(p) }
+  pecas['cena-pronta'] = await lugar(quadro(p).locator('canvas').first())
   pecas['pronto-rodar'] = await lugar(quadro(p).locator('button').first())
   await p.close()
   return pecas
@@ -386,6 +436,7 @@ for (const [curso, c] of Object.entries(CURSOS)) {
   const lidas = await Promise.all([
     ...c.partes.map((parte) => daParte(curso, c, parte)),
     doPronto(curso, c),
+    ...(c.encaixa ? [daMesa(curso, c)] : []),
   ])
   lidas.push(...(await Promise.all(c.programas.map((x) => doPrograma(curso, x)))))
   if (c.toques) lidas.push(await porToques(curso, c.toques))

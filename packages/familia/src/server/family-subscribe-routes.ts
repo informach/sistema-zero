@@ -5,7 +5,7 @@ import { shell } from './shell-context'
 const PATH = '/funnel/internal/family-account'
 
 /**
- * Assinatura do pacote (`/conta/assinar`), biblioteca avulsa (`/conta/biblioteca`) e ingresso da
+ * Assinatura do pacote (`/conta/assinar`) e ingresso da
  * oficina (`/conta/oficina`) pela conta, com a sessão e o gateway do shell.
  */
 export const familySubscribe = createFamilySubscribeRoutes({
@@ -20,10 +20,6 @@ export const familySubscribe = createFamilySubscribeRoutes({
     }),
   status: (body) =>
     shell.gateway.gatewayFetch(`${PATH}/subscribe-status`, { method: 'POST', body }),
-  libraryOffers: (body) =>
-    shell.gateway.gatewayFetch(`${PATH}/library-offers`, { method: 'POST', body }),
-  libraryQuote: (body) =>
-    shell.gateway.gatewayFetch(`${PATH}/library-quote`, { method: 'POST', body }),
   workshopQuote: (body) =>
     shell.gateway.gatewayFetch(`${PATH}/workshop-quote`, { method: 'POST', body }),
   // Como o pedido da assinatura: Members, Auth e Payments na mesma ida; o Gateway espera até 45 s.

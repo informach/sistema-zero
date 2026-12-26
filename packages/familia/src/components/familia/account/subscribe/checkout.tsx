@@ -40,18 +40,11 @@ import {
 } from '@/lib/family-subscribe'
 import { OrderStatus } from './order-status'
 
-/**
- * As peças do pagamento pela conta, comuns à assinatura do pacote (`/conta/assinar`) e à
- * biblioteca avulsa (`/conta/biblioteca`): quem paga, Pix ou cartão tokenizado na Efí, o aceite
- * dos termos e o pedido (envio, repetição sem resposta com a MESMA chave e acompanhamento). As
- * duas telas mandam o pedido para a mesma porta (`/api/familia/conta/assinatura/pedido|estado`).
- */
-
 /** Os campos com 44 px de alvo no mínimo e a letra do texto (o `h-9` do `ui` dá 40 px aqui). */
 const CAMPO = 'h-11 rounded-[10px] bg-card text-base'
 
 export const ORDER_BASE = '/api/familia/conta/assinatura'
-/** Os pedidos pela conta: a assinatura (e a biblioteca) ou o ingresso da oficina. */
+/** Os pedidos pela conta: assinatura, perfil extra ou oficina. */
 export type CheckoutOrderBody =
   | FamilyAccountSubscribeOrderRequest
   | FamilyAccountExtraOrderRequest
@@ -69,7 +62,7 @@ export function Section({
   id?: string
   /**
    * O passo numerado do Assinar (Mesa da família, lote 6, prancha `Assinar`): o número na bolinha
-   * marinho ao lado do título. Sem ele, o cartão de sempre (biblioteca, oficina).
+   * marinho ao lado do título. Sem ele, o cartão de sempre (oficina).
    */
   step?: number
   children: ReactNode

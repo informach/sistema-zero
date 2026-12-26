@@ -36,45 +36,74 @@ const atuacao = (linha: LinhaDaCena): string =>
 
 export const cenasDosVideos = () => cenasDosClipes(CURSO_DOS_VIDEOS, CLIPES)
 
-/** O `cenas.json` de uma trilha (a do Explorador usa a mesma forma). */
-export function cenasDosClipes(curso: string, lista: readonly ClipeDaAula[]) {
+const palavras = (texto: string) => texto.toLowerCase().match(/[\p{L}\p{N}_]+/gu) ?? []
+
+/**
+ * Em qual das vezes que a frase aparece na fala a linha está. A frase curta também pode aparecer antes, dentro de outra:
+ * o "duas..." da contagem vem depois do "duas pegadas", e a pausa caía no lugar errado.
+ */
+export function ocorrencias(clipe: ClipeDaAula) {
+  const texto = palavras(clipe.linhas.map((linha) => linha.ancora).join(' '))
+  let inicio = 0
+  return clipe.linhas.map((linha) => {
+    const frase = palavras(linha.ancora)
+    let vezes = 1
+    for (let i = 0; i < inicio; i++)
+      if (frase.length && frase.every((palavra, j) => texto[i + j] === palavra)) vezes++
+    inicio += frase.length
+    return vezes > 1 ? { ocorrencia: vezes } : {}
+  })
+}
+
+/** O `cenas.json` de uma trilha (a do Explorador usa a mesma forma e marca a vez de cada frase repetida). */
+export function cenasDosClipes(
+  curso: string,
+  lista: readonly ClipeDaAula[],
+  vezes: (clipe: ClipeDaAula) => { ocorrencia?: number }[] = () => [],
+) {
   return {
     curso,
     versao: 1,
-    clipes: lista.map((clipe) => ({
-      clipe: clipe.id,
-      aula: clipe.aula,
-      titulo: clipe.titulo,
-      duracaoEstimadaS: duracaoEstimada(clipe),
-      elenco: clipe.elenco,
-      cenario: clipe.cenario,
-      objetos: clipe.objetos,
-      planos: clipe.linhas.map((linha) => ({
-        ancora: linha.ancora,
-        plano: semAcento(linha.plano),
-        ...(linha.alvo ? { alvo: linha.alvo } : {}),
-      })),
-      eventos: clipe.linhas.flatMap((linha) => [
-        ...linha.poses.map(([alvo, pose, pausaS, junto]) => ({
+    clipes: lista.map((clipe) => {
+      const vez = vezes(clipe)
+      return {
+        clipe: clipe.id,
+        aula: clipe.aula,
+        titulo: clipe.titulo,
+        duracaoEstimadaS: duracaoEstimada(clipe),
+        elenco: clipe.elenco,
+        cenario: clipe.cenario,
+        objetos: clipe.objetos,
+        planos: clipe.linhas.map((linha, i) => ({
           ancora: linha.ancora,
-          alvo,
-          pose,
-          ...(pausaS ? { pausaS } : {}),
-          ...(junto ? { junto } : {}),
+          ...vez[i],
+          plano: semAcento(linha.plano),
+          ...(linha.alvo ? { alvo: linha.alvo } : {}),
         })),
-        ...(linha.muda
-          ? [
-              {
-                ancora: linha.ancora,
-                alvo: linha.muda[0],
-                mecanismo: linha.muda[1],
-                detalhe: linha.imagem.replace(/\*\*/g, ''),
-              },
-            ]
-          : []),
-      ]),
-      terminaEm: clipe.terminaEm,
-    })),
+        eventos: clipe.linhas.flatMap((linha, i) => [
+          ...linha.poses.map(([alvo, pose, pausaS, junto]) => ({
+            ancora: linha.ancora,
+            ...vez[i],
+            alvo,
+            pose,
+            ...(pausaS ? { pausaS } : {}),
+            ...(junto ? { junto } : {}),
+          })),
+          ...(linha.muda
+            ? [
+                {
+                  ancora: linha.ancora,
+                  ...vez[i],
+                  alvo: linha.muda[0],
+                  mecanismo: linha.muda[1],
+                  detalhe: linha.imagem.replace(/\*\*/g, ''),
+                },
+              ]
+            : []),
+        ]),
+        terminaEm: clipe.terminaEm,
+      }
+    }),
   }
 }
 

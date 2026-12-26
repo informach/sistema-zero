@@ -6,7 +6,7 @@
   "blocks": [
     {
       "key": "video-1",
-      "plannedVideo": "Título: A linha de giz\n\nComparar uma quantidade fixa com a regra de parar em um sinal.\n\nVídeo ainda não gravado. Fala integral: computacao-explorador-a04-p01"
+      "plannedVideo": "Título: O trem do clube\n\nComparar uma quantidade fixa com a regra de parar em um sinal.\n\nVídeo ainda não gravado. Fala integral: computacao-explorador-a04-p01"
     },
     {
       "key": "video-2",
@@ -26,20 +26,20 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "Uma regra conta os passos. A outra pergunta antes de cada passo: já cheguei?",
+              "rever": "Andar 3 faz três passos. Até a bandeira confere a casa antes de cada passo.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Faça o trem parar na bandeira. Escolha a regra e preveja os passos.",
+                "prompt": "Pare na bandeira. Escolha a regra e marque quantos passos o trem vai dar.",
                 "hints": [
                   "Imagine o trem andando com cada regra. Onde ele para?",
-                  "Conte os espaços entre o trem e a bandeira."
+                  "Comece na casa seguinte à do trem. Conte até a casa da bandeira."
                 ],
                 "config": {
                   "mechanic": "aula_exp_computacao",
                   "cena": "parada",
-                  "historia": "No pátio do clube, a Debinha desenhou uma linha de giz no chão, e a brincadeira é parar bem em cima dela. O Dedé tentou uma regra. “Eu chego na linha com três passos!” Do lugar dele, deu certo. Mas depois ele começou mais perto da linha, deu os mesmos três passos e passou do ponto! Contar passos só funciona quando a gente sabe a distância antes. Existe outra regra: antes de cada passo, perguntar se já chegou na linha. Se ainda não chegou, dar um passo. Se já chegou, parar. Faça junto com a gente: fique em pé e, antes de cada passinho, pergunte baixinho: já cheguei? Muito bem! Essa regra para no lugar certo, de perto ou de longe. É assim que você anda até a porta de casa: ninguém conta os passos, a gente olha e para quando chega.",
-                  "titulo": "A linha de giz"
+                  "historia": "Oi! Hoje você vai ser maquinista do trem do clube! A missão é parar na casa da bandeira. Cada vez que o trem muda de casa, ele dá um passo. Qual é o plano, Dedé? “Eu vou mandar o trem andar três passos!” Um, dois, três. Parou bem na bandeira! Agora a bandeira ficou pertinho. Se o trem andar três passos de novo, onde vai parar? Olha só! Um, dois, três. Passou da bandeira! Vamos tentar outra regra. Antes de andar, o trem pergunta: já estou na bandeira? Ainda não. Ele anda uma casa e pergunta de novo. Cheguei? Sim! Então para. Agora a bandeira mudou. Escolha a regra: andar três ou até a bandeira. Marque quantos passos você acha que o trem vai dar. Toque em Testar e veja onde ele para.",
+                  "titulo": "O trem do clube"
                 },
                 "solution": {
                   "mechanic": "aula_exp_computacao",
@@ -54,11 +54,11 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "A regra que pergunta serve em qualquer lugar, perto ou longe, como encher o copo até a marca.",
+              "rever": "Antes de dar o primeiro passo, confira a casa de partida.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "A bandeira está na partida. Faça o trem parar lá.",
+                "prompt": "A bandeira mudou de lugar. Escolha a regra e marque quantos passos o trem vai dar.",
                 "hints": [
                   "Com cada regra, o trem sai do lugar?",
                   "Se já chegou, precisa sair do lugar?"
@@ -66,7 +66,7 @@
                 "config": {
                   "mechanic": "aula_exp_computacao",
                   "cena": "partida",
-                  "historia": "Perguntar antes de cada passo faz a gente parar no lugar certo. Agora a Debinha apaga a linha e desenha outra num lugar novo. “E se ela der os mesmos três passos de antes?” Com a linha nova não dá, Zappy. A regra de contar três passos precisa ser trocada toda vez que a linha muda. Já a regra que pergunta continua servindo. É como encher o copo até a marca: no copo pequeno ou no grande, você olha antes de pôr mais um pouco. Desta vez, a linha ficou pertinho, a um passo só da Debinha. Se ela contar três passos, o que acontece? Ela passa do ponto! E, com a regra que pergunta, quantos passos ela dá? Mostre nos dedos. Um só! Ela deu um passo, perguntou, viu a linha e parou. Agora é a sua vez! Veja onde está a bandeira e escolha a regra para o trem parar nela.",
+                  "historia": "Oi! Lembra do trem do clube? A missão é parar na bandeira. A Debinha escolheu a regra até a bandeira. “E se a bandeira estiver lá no fim?” Vamos descobrir, Zappy! Acompanhe o trem com o dedo e conte cada mudança de casa. Três passos! Antes de cada passo, o trem olhou se já estava na bandeira. Quando chegou, parou. E se o trem já começar na casa da bandeira? Pense um pouquinho. Ele precisa sair do lugar? Repare na primeira casa. O trem e a bandeira estão juntos. Lembre que a regra até a bandeira olha antes mesmo do primeiro passo. Agora escolha a regra, marque quantos passos você acha que o trem vai dar e toque em Testar. Veja se ele termina na casa da bandeira!",
                   "titulo": "Já chegamos?"
                 },
                 "solution": {
@@ -87,7 +87,7 @@
   "sections": [
     {
       "key": "parte-1",
-      "title": "A linha de giz",
+      "title": "O trem do clube",
       "objective": "Comparar uma quantidade fixa com a regra de parar em um sinal.",
       "intent": "explanation",
       "blockKeys": ["video-1"],

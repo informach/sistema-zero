@@ -15,13 +15,13 @@ export default async function AssessmentsPage({
   if (!session) redirect('/login')
   const { libraryId } = await params
   if (!IdentityUuidSchema.safeParse(libraryId).success) notFound()
-  const frase = 'Responda no seu ritmo. Você vê o resultado depois de encerrar.'
+  const frase = 'Responda no seu ritmo. O resultado aparece quando você entregar.'
   return (
     <KidsBand tone="creme" innerClassName="flex flex-col gap-(--fx-vao)">
       <AltoDaPagina
-        titulo="Diagnósticos e simulados"
+        titulo="Simulados"
         frase={frase}
-        fala={['Diagnósticos e simulados.', frase]}
+        fala={['Simulados.', frase]}
         voltar={{ href: `/bibliotecas/${libraryId}`, label: 'Voltar para a biblioteca' }}
       />
       <ListaDeAvaliacoes

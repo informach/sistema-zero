@@ -1,0 +1,395 @@
+{
+  "versao": 1,
+  "cenario": "clube-sala",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 235,
+      "y": 133,
+      "escala": 1.14
+    },
+    {
+      "id": "debinha-crianca",
+      "x": 1661,
+      "y": 242,
+      "escala": 0.98,
+      "de": "Olha os dois balões",
+      "ate": "Agora é a sua vez"
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "clube-balao-r",
+      "id": "vermelho",
+      "x": 574,
+      "y": 289,
+      "escala": 0.88,
+      "de": "Olha os dois balões",
+      "ate": "Depois troque",
+      "pulsar": ["o vermelho é grande"]
+    },
+    {
+      "arte": "clube-balao-a",
+      "id": "azul",
+      "x": 1110,
+      "y": 420,
+      "escala": 0.56,
+      "de": "Olha os dois balões",
+      "ate": "Depois troque",
+      "pulsar": ["azul é pequeno"]
+    },
+    {
+      "arte": "clube-fala-maior",
+      "id": "comparar",
+      "x": 489,
+      "y": 163,
+      "escala": 0.91,
+      "de": "Primeiro eu digo",
+      "ate": "Depois troque"
+    },
+    {
+      "arte": "clube-fala-negar",
+      "id": "negacao",
+      "x": 575,
+      "y": 64,
+      "escala": 0.75,
+      "de": "Agora escute",
+      "ate": "Primeiro confira"
+    },
+    {
+      "arte": "clube-cartao-v",
+      "id": "maior",
+      "x": 857,
+      "y": 743,
+      "escala": 0.79,
+      "de": {
+        "fala": "Para cima É verdadeiro",
+        "offset": 0.31,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Agora escute"
+    },
+    {
+      "arte": "clube-cartao-f",
+      "id": "resposta",
+      "x": 857,
+      "y": 743,
+      "escala": 0.79,
+      "de": {
+        "fala": "Para baixo O vermelho",
+        "offset": 0.31,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Quando ouvir"
+    },
+    {
+      "arte": "clube-negacao",
+      "id": "troca",
+      "x": 846,
+      "y": 141,
+      "escala": 0.87,
+      "de": "Depois troque",
+      "ate": "Agora é a sua vez"
+    },
+    {
+      "arte": "clube-inversao",
+      "id": "inverter",
+      "x": 873,
+      "y": 465,
+      "escala": 1,
+      "de": "Depois troque",
+      "ate": "Agora é a sua vez"
+    },
+    {
+      "arte": "clube-cartao-v",
+      "id": "sinal-v0",
+      "x": 521,
+      "y": 375,
+      "escala": 1.17,
+      "de": "Depois troque",
+      "ate": "e o falso vira"
+    },
+    {
+      "arte": "clube-cartao-v",
+      "id": "sinal-v1",
+      "x": 1060,
+      "y": 375,
+      "escala": 1.17,
+      "de": "e o falso vira",
+      "ate": "Agora é a sua vez"
+    },
+    {
+      "arte": "clube-cartao-f",
+      "id": "sinal-f0",
+      "x": 1060,
+      "y": 375,
+      "escala": 1.17,
+      "de": "Depois troque",
+      "ate": "e o falso vira"
+    },
+    {
+      "arte": "clube-cartao-f",
+      "id": "sinal-f1",
+      "x": 521,
+      "y": 375,
+      "escala": 1.17,
+      "de": "e o falso vira",
+      "ate": "Agora é a sua vez"
+    },
+    {
+      "arte": "clube-caixa-do-robo",
+      "id": "caixa",
+      "x": 636,
+      "y": 85,
+      "escala": 2.23,
+      "de": "Agora é a sua vez",
+      "ate": "Depois faça"
+    },
+    {
+      "arte": "clube-fala-robo",
+      "id": "frase-um",
+      "x": 559,
+      "y": 465,
+      "escala": 0.75,
+      "de": "Agora é a sua vez",
+      "ate": "A frase vai mudar"
+    },
+    {
+      "arte": "clube-fala-robo-nao",
+      "id": "frase-dois",
+      "x": 559,
+      "y": 465,
+      "escala": 0.75,
+      "de": "A frase vai mudar",
+      "ate": "Depois faça"
+    },
+    {
+      "arte": "clube-cartao-v",
+      "id": "botao-v",
+      "x": 594,
+      "y": 597,
+      "escala": 1.17,
+      "de": "Agora é a sua vez",
+      "pulsar": ["Toque em verdadeiro"]
+    },
+    {
+      "arte": "clube-cartao-f",
+      "id": "botao-f",
+      "x": 1010,
+      "y": 597,
+      "escala": 1.17,
+      "de": "Agora é a sua vez",
+      "pulsar": ["ou falso"]
+    },
+    {
+      "arte": "clube-duas-torres",
+      "id": "torres",
+      "x": 709,
+      "y": 126,
+      "escala": 1.22,
+      "de": "Depois faça"
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "helena",
+      "plano": "medio-da-professora",
+      "zoom": 2.22,
+      "centroX": 951,
+      "centroY": 307,
+      "entradaS": 0,
+      "saidaS": 0,
+      "ate": "Olha os dois balões",
+      "compor": [
+        {
+          "ids": ["helena"],
+          "dx": 722,
+          "dy": -66,
+          "escala": 1
+        }
+      ]
+    },
+    {
+      "alvo": "comparar",
+      "plano": "comparacao",
+      "zoom": 1.25,
+      "centroX": 960,
+      "centroY": 451,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Primeiro confira",
+      "ate": "Depois troque",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "inverter",
+      "plano": "comparacao",
+      "zoom": 1.34,
+      "centroX": 960,
+      "centroY": 443,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Depois troque",
+      "ate": "Agora é a sua vez",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "debinha-crianca",
+      "em": "Olha os dois balões",
+      "pose": "apresentar",
+      "segundos": 1.61,
+      "alvo": "azul"
+    },
+    {
+      "ator": "helena",
+      "em": "Joinha para cima",
+      "pose": "escuta",
+      "segundos": 1.75,
+      "junto": true
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": {
+        "fala": "Joinha para cima",
+        "offset": 0.18,
+        "vez": 1,
+        "fim": true
+      },
+      "pose": "pensar",
+      "segundos": 2.25,
+      "junto": true
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": {
+        "fala": "Para cima É verdadeiro",
+        "offset": 0.28,
+        "vez": 1,
+        "fim": false
+      },
+      "pose": "joinha-cima",
+      "segundos": 1.43
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Para cima É verdadeiro",
+        "offset": 0.27,
+        "vez": 1,
+        "fim": false
+      },
+      "pose": "joinha-cima",
+      "segundos": 1.42
+    },
+    {
+      "ator": "helena",
+      "em": "como fica o joinha",
+      "pose": "escuta",
+      "segundos": 1.75,
+      "junto": true
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": {
+        "fala": "como fica o joinha",
+        "offset": 0.18,
+        "vez": 1,
+        "fim": true
+      },
+      "pose": "pensar",
+      "segundos": 2.25,
+      "junto": true
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": {
+        "fala": "Para baixo O vermelho",
+        "offset": 0.28,
+        "vez": 1,
+        "fim": false
+      },
+      "pose": "joinha-baixo",
+      "segundos": 1.43
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Para baixo O vermelho",
+        "offset": 0.27,
+        "vez": 1,
+        "fim": false
+      },
+      "pose": "joinha-baixo",
+      "segundos": 1.42
+    },
+    {
+      "ator": "helena",
+      "em": "Quando ouvir",
+      "pose": "pensar",
+      "segundos": 1.88
+    },
+    {
+      "ator": "helena",
+      "em": "Agora é a sua vez",
+      "pose": "apresentar",
+      "segundos": 1.36,
+      "alvo": "caixa"
+    },
+    {
+      "ator": "helena",
+      "em": "Depois faça",
+      "pose": "apresentar",
+      "segundos": 1.41,
+      "alvo": "torres"
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Comparar os tamanhos dos dois balões.",
+      "ilustracao": "vermelho"
+    },
+    {
+      "acao": "Ressaltar o começo da frase.",
+      "ilustracao": "negacao"
+    },
+    {
+      "acao": "Inverter a avaliação da frase original.",
+      "ilustracao": "inverter"
+    },
+    {
+      "acao": "Localizar o robô e os botões.",
+      "ilustracao": "caixa"
+    },
+    {
+      "acao": "Preparar a comparação das torres sem sugerir a resposta.",
+      "ilustracao": "torres"
+    }
+  ],
+  "dialogos": [],
+  "som": {
+    "ambiente": "jardim",
+    "volume": 0.38,
+    "efeitos": []
+  },
+  "tratamentoVoz": {
+    "sha256": "7468f7e569f819a35a83ee2539773295ead026069a5af360bbb81ed254a94f77",
+    "tempos": [[27.09, 27.09], [27.96, 27.69], [28.27, 28.27]]
+  }
+}

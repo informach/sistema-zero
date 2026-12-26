@@ -1,4 +1,7 @@
+import { resolve } from 'node:path'
 import { expect, type Locator, type Page, test } from '@playwright/test'
+import { createPinnedThreeModuleResolver } from '../../studio-runtime/runtime/check-javascript-modules.mjs'
+import runtime from '../../studio-runtime/runtime/package.json' with { type: 'json' }
 import type { AtalhosDoEnsaio } from './fixtures/client'
 
 async function abrirOPinta(page: Page) {
@@ -117,8 +120,9 @@ test('o desenho do Pinta da aula entra no jogo do Estúdio', async ({ page }) =>
 
   // 6. Redesenhar: um dente a mais, Enviar de novo, e o jogo traz a chave nova ao abrir a aula.
   await page.getByRole('button', { name: 'Anterior' }).click()
-  // Navigation first saves the current editor; wait for the new part before targeting its button.
-  await expect(page.getByRole('heading', { level: 1 })).toContainText('Desenhe a sua chave')
+  // O editor também tem um título acessível com o nome do arquivo. Aguarde o da parte da aula.
+  const tituloDoDesenho = page.getByRole('heading', { level: 1, name: 'Desenhe a sua chave' })
+  await expect(tituloDoDesenho).toBeVisible()
   await expect(page.getByRole('img', { name: 'Área de desenho' })).toBeVisible()
   await page.getByRole('button', { name: 'Expandir' }).click()
   await page.getByRole('button', { name: 'Retângulo', exact: true }).click()
@@ -137,7 +141,7 @@ test('o desenho do Pinta da aula entra no jogo do Estúdio', async ({ page }) =>
   await expect(page.getByText(/^Desenho enviado!/)).toBeVisible({ timeout: 30_000 })
   await page.reload()
   // A aula reabre onde a criança estava (a parte do desenho).
-  await expect(page.getByRole('heading', { level: 1 })).toContainText('Desenhe a sua chave')
+  await expect(tituloDoDesenho).toBeVisible()
   await proxima.click()
   await expect(page.locator('.blocklySvg').first()).toBeVisible({ timeout: 60_000 })
   await page.getByRole('button', { name: 'Mais opções' }).click()
@@ -237,6 +241,21 @@ test('a peça do Molda da aula entra no jogo do Estúdio', async ({ page }) => {
   const errors: string[] = []
   page.on('pageerror', (error) => errors.push(error.message))
   await page.setViewportSize({ width: 1440, height: 900 })
+
+  // A prévia e o verificador precisam da mesma versão do Three, mesmo sem acesso ao CDN.
+  const three = await createPinnedThreeModuleResolver(
+    resolve(import.meta.dirname, '../../studio/node_modules/three'),
+    runtime.dependencies.three,
+  )
+  await page.route('https://esm.sh/three@**', async (route) => {
+    const module = await three(new URL(route.request().url()))
+    if (!module) return route.abort()
+    await route.fulfill({
+      body: module.bytes,
+      contentType: module.type,
+      headers: { 'access-control-allow-origin': '*' },
+    })
+  })
 
   // 1. A Aula 1: a oficina abre (o palco 3D em WebGL), a criança junta uma caixa e um cone e envia.
   await page.goto('/?curso=peca&aula=1')
@@ -432,7 +451,9 @@ test('a nave desenhada no Pinta da aula entra animada no jogo', async ({ page })
   await page.goto('/?curso=jeito&aula=02')
   await jogarOJogoPronto(page)
   await fazerAsDescobertas(page)
-  await expect(page.getByRole('heading', { level: 1 })).toContainText('Confira e envie a nave')
+  await expect(
+    page.getByRole('heading', { level: 1, name: 'Confira e envie a nave' }),
+  ).toBeVisible()
   await abrirOPinta(page)
   await expect(page.getByRole('button', { name: 'voando: quadro 2' })).toBeVisible()
   await expect(page.getByRole('button', { name: 'voando: quadro 1' })).toHaveAttribute(
@@ -456,7 +477,7 @@ test('a nave desenhada no Pinta da aula entra animada no jogo', async ({ page })
   await page.goto('/?curso=jeito&aula=03')
   await jogarOJogoPronto(page)
   await fazerAsDescobertas(page)
-  await expect(page.getByRole('heading', { level: 1 })).toContainText('O ritmo do motor')
+  await expect(page.getByRole('heading', { level: 1, name: 'O ritmo do motor' })).toBeVisible()
   await abrirOPinta(page)
   await page.getByRole('button', { name: 'voando: quadro 2' }).click()
   await expect(page.getByRole('button', { name: 'voando: quadro 2' })).toHaveAttribute(
@@ -480,7 +501,7 @@ test('a nave desenhada no Pinta da aula entra animada no jogo', async ({ page })
   await page.goto('/?curso=jeito&aula=06')
   await jogarOJogoPronto(page)
   await fazerAsDescobertas(page)
-  await expect(page.getByRole('heading', { level: 1 })).toContainText('A nave animada')
+  await expect(page.getByRole('heading', { level: 1, name: 'A nave animada' })).toBeVisible()
   await expect(page.locator('.blocklySvg').first()).toBeVisible({ timeout: 60_000 })
   await page.getByRole('button', { name: 'Mais opções' }).click()
   await page.getByRole('button', { name: 'Imagens', exact: true }).click()
@@ -531,7 +552,9 @@ test('a nave desenhada no Pinta da aula entra animada no jogo', async ({ page })
 
   // 5. Os blocos do gabarito com os materiais da criança, numa página sem o Estúdio montado.
   await page.goto('/?curso=jeito&aula=03')
-  await expect(page.getByRole('heading', { level: 1 })).toBeVisible({ timeout: 30_000 })
+  await expect(page.getByRole('heading', { level: 1, name: 'O ritmo do motor' })).toBeVisible({
+    timeout: 30_000,
+  })
   await ensaio(page, 'blocosDoGabarito', 'aula-06')
   await page.goto('/?curso=jeito&aula=06')
   await expect(page.locator('.blocklySvg').first()).toBeVisible({ timeout: 60_000 })

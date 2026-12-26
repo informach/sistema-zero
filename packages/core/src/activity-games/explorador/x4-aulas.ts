@@ -219,9 +219,9 @@ export const X4_AULAS: AulasExploradorDoGrupo = {
       },
     },
     {
-      prompt: 'Quantos dias faltam para a festa? Ande uma casa por toque.',
+      prompt: 'Toque em +1 dia até a festa. Depois escolha quantos dias você avançou.',
       hints: [
-        'Toque em +1 dia até chegar na festa.',
+        'Comece no dia 3. O primeiro toque leva você ao dia 4.',
         'Conte só os movimentos: a casa de partida não conta.',
       ],
       rever: 'No vídeo: a casa de hoje não conta, porque a Debinha já está nela.',
@@ -237,7 +237,7 @@ export const X4_AULAS: AulasExploradorDoGrupo = {
       solution: {
         mechanic: 'aula_exp_tempo',
         resposta: 9,
-        whys: [{ value: 10, text: 'A casa de partida não é um movimento.' }],
+        whys: [{ value: 10, text: 'Comece no dia 3 sem contar. Conte um quando chegar ao dia 4.' }],
         explanation: 'Isso! Do dia 3 ao dia 12 são 9 movimentos.',
       },
     },

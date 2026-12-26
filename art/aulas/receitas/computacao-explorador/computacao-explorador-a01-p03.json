@@ -1,0 +1,519 @@
+{
+  "versao": 1,
+  "cenario": "clube-sala",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 230,
+      "y": 142,
+      "escala": 1.14
+    },
+    {
+      "id": "debinha-crianca",
+      "x": 1680,
+      "y": 254,
+      "escala": 1.02,
+      "de": "Olha os brinquedos",
+      "ate": "Agora é a sua vez"
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "clube-caixa",
+      "id": "caixa",
+      "x": 655,
+      "y": 540,
+      "escala": 1,
+      "de": "A Debinha quer",
+      "ate": "Os brinquedos são"
+    },
+    {
+      "arte": "clube-carro",
+      "id": "carro",
+      "x": 444,
+      "y": 136,
+      "escala": 1.22,
+      "de": "um carrinho",
+      "ate": "Os brinquedos são",
+      "mover": [
+        {
+          "em": {
+            "fala": "Dois o carrinho",
+            "offset": 0.14,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 745,
+          "y": 430,
+          "duracao": 0.63,
+          "arco": 70
+        },
+        {
+          "em": {
+            "fala": "Agora a Debinha muda",
+            "offset": 0.12,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 444,
+          "y": 136,
+          "duracao": 0.68,
+          "arco": 65
+        }
+      ]
+    },
+    {
+      "arte": "clube-barco",
+      "id": "barco",
+      "x": 715,
+      "y": 136,
+      "escala": 1.22,
+      "de": "um barco",
+      "ate": "Os brinquedos são"
+    },
+    {
+      "arte": "clube-bicicleta",
+      "id": "bicicleta",
+      "x": 986,
+      "y": 136,
+      "escala": 1.22,
+      "de": "uma bicicleta",
+      "ate": "Os brinquedos são",
+      "mover": [
+        {
+          "em": {
+            "fala": "Dois o carrinho",
+            "offset": 0.72,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 975,
+          "y": 430,
+          "duracao": 0.63,
+          "arco": 70
+        },
+        {
+          "em": {
+            "fala": "Agora a Debinha muda",
+            "offset": 0.12,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 986,
+          "y": 136,
+          "duracao": 0.68,
+          "arco": 65
+        }
+      ]
+    },
+    {
+      "arte": "clube-pipa",
+      "id": "pipa",
+      "x": 1257,
+      "y": 136,
+      "escala": 1.22,
+      "de": "e uma pipa",
+      "ate": "Os brinquedos são",
+      "mover": [
+        {
+          "em": {
+            "fala": "a pipa os brinquedos",
+            "offset": 0.23,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 880,
+          "y": 427,
+          "duracao": 0.88,
+          "arco": 108
+        }
+      ]
+    },
+    {
+      "arte": "clube-frente",
+      "id": "frente",
+      "x": 656,
+      "y": 655,
+      "escala": 1,
+      "de": "A Debinha quer",
+      "ate": "Os brinquedos são",
+      "frente": true
+    },
+    {
+      "arte": "clube-rodas",
+      "id": "rodas",
+      "x": 437,
+      "y": 523,
+      "escala": 1,
+      "de": "só os que têm roda",
+      "ate": "na caixa só o que voa"
+    },
+    {
+      "arte": "clube-asas",
+      "id": "asas",
+      "x": 437,
+      "y": 523,
+      "escala": 1,
+      "de": "na caixa só o que voa",
+      "ate": "Os brinquedos são"
+    },
+    {
+      "arte": "clube-circulos",
+      "id": "circulos",
+      "x": 745,
+      "y": 430,
+      "escala": 1.22,
+      "de": "a cor não importa",
+      "ate": "Agora a Debinha muda",
+      "frente": true
+    },
+    {
+      "arte": "clube-circulos",
+      "id": "rodas-bike",
+      "x": 975,
+      "y": 418,
+      "escala": 1.22,
+      "de": "a cor não importa",
+      "ate": "Agora a Debinha muda",
+      "frente": true
+    },
+    {
+      "arte": "clube-caixa",
+      "id": "base-rodas",
+      "x": 419,
+      "y": 449,
+      "escala": 0.78,
+      "de": "Os brinquedos são",
+      "ate": "Agora é a sua vez"
+    },
+    {
+      "arte": "clube-rodas",
+      "id": "regra-rodas",
+      "x": 557,
+      "y": 143,
+      "escala": 1.13,
+      "de": "Os brinquedos são",
+      "ate": "Agora é a sua vez"
+    },
+    {
+      "arte": "clube-frente",
+      "id": "aba-rodas",
+      "x": 419,
+      "y": 520,
+      "escala": 0.78,
+      "de": "Os brinquedos são",
+      "ate": "Agora é a sua vez",
+      "frente": true
+    },
+    {
+      "arte": "clube-caixa",
+      "id": "base-asas",
+      "x": 1009,
+      "y": 449,
+      "escala": 0.78,
+      "de": "Os brinquedos são",
+      "ate": "Agora é a sua vez"
+    },
+    {
+      "arte": "clube-asas",
+      "id": "regra-asas",
+      "x": 1147,
+      "y": 143,
+      "escala": 1.13,
+      "de": "Os brinquedos são",
+      "ate": "Agora é a sua vez"
+    },
+    {
+      "arte": "clube-frente",
+      "id": "aba-asas",
+      "x": 1009,
+      "y": 520,
+      "escala": 0.78,
+      "de": "Os brinquedos são",
+      "ate": "Agora é a sua vez",
+      "frente": true
+    },
+    {
+      "arte": "clube-carro",
+      "id": "fim-carro",
+      "x": 456,
+      "y": 341,
+      "escala": 1,
+      "de": "Os brinquedos são",
+      "ate": "Agora é a sua vez"
+    },
+    {
+      "arte": "clube-bicicleta",
+      "id": "fim-bicicleta",
+      "x": 675,
+      "y": 341,
+      "escala": 1,
+      "de": "Os brinquedos são",
+      "ate": "Agora é a sua vez"
+    },
+    {
+      "arte": "clube-pipa",
+      "id": "fim-pipa",
+      "x": 1152,
+      "y": 341,
+      "escala": 1,
+      "de": "Os brinquedos são",
+      "ate": "Agora é a sua vez"
+    },
+    {
+      "arte": "clube-atividade",
+      "id": "atividade",
+      "x": 542,
+      "y": 63,
+      "escala": 1,
+      "de": "Agora é a sua vez",
+      "ate": "No fim descubra"
+    },
+    {
+      "arte": "clube-ponte",
+      "id": "ponte",
+      "x": 674,
+      "y": 566,
+      "escala": 1,
+      "de": "Agora é a sua vez",
+      "ate": "No fim descubra",
+      "pulsar": ["Toque em duas pistas"]
+    },
+    {
+      "arte": "clube-barraca",
+      "id": "barraca",
+      "x": 964,
+      "y": 566,
+      "escala": 1,
+      "de": "Agora é a sua vez",
+      "ate": "No fim descubra",
+      "pulsar": ["Toque em duas pistas"]
+    },
+    {
+      "arte": "clube-flor",
+      "id": "flor",
+      "x": 1254,
+      "y": 566,
+      "escala": 1,
+      "de": "Agora é a sua vez",
+      "ate": "No fim descubra",
+      "pulsar": ["Toque em duas pistas"]
+    },
+    {
+      "arte": "clube-testar",
+      "id": "testar",
+      "x": 1167,
+      "y": 749,
+      "escala": 1,
+      "de": "Agora é a sua vez",
+      "ate": "No fim descubra",
+      "pulsar": ["em Testar"]
+    },
+    {
+      "arte": "clube-veiculos",
+      "id": "veiculos",
+      "x": 559,
+      "y": 256,
+      "escala": 1,
+      "de": "No fim descubra"
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "helena",
+      "plano": "medio-da-professora",
+      "zoom": 2.22,
+      "centroX": 951,
+      "centroY": 307,
+      "entradaS": 0,
+      "saidaS": 0,
+      "ate": "Olha os brinquedos",
+      "compor": [
+        {
+          "ids": ["helena"],
+          "dx": 722,
+          "dy": -66,
+          "escala": 1
+        }
+      ]
+    },
+    {
+      "alvo": "caixa",
+      "plano": "comparacao",
+      "zoom": 1.32,
+      "centroX": 970,
+      "centroY": 462,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Quantos vão",
+      "ate": "Agora a Debinha muda",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "caixa",
+      "plano": "conjunto",
+      "zoom": 1.32,
+      "centroX": 970,
+      "centroY": 462,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "na caixa só o que voa",
+      "ate": "Os brinquedos são",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "regra-rodas",
+      "plano": "comparacao",
+      "zoom": 1.34,
+      "centroX": 967,
+      "centroY": 428,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Os brinquedos são",
+      "ate": "Agora é a sua vez",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "atividade",
+      "plano": "superior",
+      "zoom": 1.18,
+      "centroX": 1095,
+      "centroY": 475,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Olhe a praça",
+      "ate": "No fim descubra",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": 1.8,
+      "pose": "apresentar",
+      "segundos": 1.4
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": "A Debinha quer",
+      "pose": "apresentar",
+      "segundos": 1.4
+    },
+    {
+      "ator": "helena",
+      "em": "Quantos vão",
+      "pose": "e-agora",
+      "segundos": 1.4
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": "a cor não importa",
+      "pose": "apresentar",
+      "segundos": 1.4
+    },
+    {
+      "ator": "helena",
+      "em": "Quem entra",
+      "pose": "e-agora",
+      "segundos": 1
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": "Os brinquedos são",
+      "pose": "comemorar",
+      "segundos": 1.6
+    },
+    {
+      "ator": "helena",
+      "em": "Agora é a sua vez",
+      "pose": "apresentar",
+      "segundos": 1.4
+    },
+    {
+      "ator": "helena",
+      "em": "No fim descubra",
+      "pose": "e-agora",
+      "segundos": 1.4
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Comparar os brinquedos pelo que têm em comum.",
+      "ilustracao": "rodas"
+    },
+    {
+      "acao": "Trocar a regra sem trocar os brinquedos.",
+      "ilustracao": "asas"
+    },
+    {
+      "acao": "Mostrar o bilhete vazio e como testar duas pistas.",
+      "ilustracao": "atividade"
+    },
+    {
+      "acao": "Antecipar os três veículos sem destacar a resposta.",
+      "ilustracao": "veiculos"
+    }
+  ],
+  "dialogos": [],
+  "som": {
+    "ambiente": "jardim",
+    "volume": 0.38,
+    "efeitos": [
+      {
+        "em": "A Debinha quer",
+        "efeito": "madeira",
+        "volume": 0.16
+      },
+      {
+        "em": {
+          "fala": "Dois o carrinho",
+          "offset": 1.02,
+          "vez": 1,
+          "fim": false
+        },
+        "efeito": "madeira",
+        "volume": 0.16
+      },
+      {
+        "em": {
+          "fala": "Dois o carrinho",
+          "offset": 1.46,
+          "vez": 1,
+          "fim": false
+        },
+        "efeito": "madeira",
+        "volume": 0.16
+      },
+      {
+        "em": "na caixa só o que voa",
+        "efeito": "tecido",
+        "volume": 0.16
+      }
+    ]
+  }
+}

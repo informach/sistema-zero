@@ -32,7 +32,6 @@ export const FAMILIA_ROUTES = {
   compras: '/conta/compras',
   // Assinar o pacote, fora da moldura (Mesa da família, lote 6: grupo de rotas `(checkout)`).
   assinar: '/conta/assinar',
-  bibliotecaAvulsa: '/conta/biblioteca',
   ingressoDeOficina: '/conta/oficina',
   conviteDeOficina: '/convite/oficina',
   ajuda: '/ajuda',
@@ -103,10 +102,6 @@ export const responsaveisHref = (profileId: string) =>
  */
 export const assinarHref = (de?: string | null) =>
   de ? `${FAMILIA_ROUTES.assinar}?${new URLSearchParams({ de })}` : FAMILIA_ROUTES.assinar
-
-/** A compra de uma biblioteca avulsa, na condição escolhida na vitrine. */
-export const bibliotecaAvulsaHref = (item: { libraryId: string; slug: string }, plano: string) =>
-  `${FAMILIA_ROUTES.bibliotecaAvulsa}?${new URLSearchParams({ biblioteca: item.libraryId, slug: item.slug, plano })}`
 
 /** O ingresso de uma turma à venda (a vaga é reservada na cotação, não aqui). */
 export const ingressoDeOficinaHref = (cohortId: string, faixa?: string | null) =>

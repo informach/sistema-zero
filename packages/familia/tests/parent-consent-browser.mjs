@@ -247,7 +247,7 @@ try {
     )
   })
   await new Promise((done) => server.listen(0, '127.0.0.1', done))
-  browser = await chromium.launch({ headless: true })
+  browser = await chromium.launch({ headless: true, executablePath: process.env.QA_CHROMIUM_PATH })
   page = await browser.newPage({ viewport: { width: 1024, height: 1000 } })
   page.setDefaultTimeout(15000)
   page.on('pageerror', (cause) => {

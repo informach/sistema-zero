@@ -334,7 +334,7 @@ export const oRoboExplorador: FalasDoCurso = {
       ve(
         'Conte comigo: uma...',
         'palco-floresta',
-        'O dedo toca na primeira casa à direita do robô, na fileira de cima. O número 1 aparece nela.',
+        'O dedo toca na casa onde o robô parou, a primeira à direita do começo, na fileira de cima. O número 1 aparece nela.',
         1,
       ),
       ve('duas...', 'palco-floresta', 'O dedo toca na segunda casa. O número 2 aparece.', 1),
@@ -510,7 +510,7 @@ export const oRoboExplorador: FalasDoCurso = {
       'Olhe primeiro como eu faço.',
       CALMA,
       comeco(
-        'Para mudar alguém de lugar, o jogo precisa parar. Eu toco em Começo, o botão azul com a setinha que volta.',
+        'Para mudar alguém de lugar, o jogo precisa parar. Eu toco em Começo, o botão com a setinha que volta.',
         'O jogo para, e o robô volta para a primeira casa.',
       ),
       ve(
@@ -545,7 +545,7 @@ export const oRoboExplorador: FalasDoCurso = {
       ve(
         'Conte comigo: uma...',
         'palco-floresta',
-        'O robô de volta à primeira casa. O dedo toca na primeira casa da fileira de cima, e o número 1 aparece.',
+        'A mão tocou em Começo, e o robô está de volta à primeira casa. O dedo toca na primeira casa depois dele, na fileira de cima, e o número 1 aparece.',
         1,
       ),
       ve('duas...', 'palco-floresta', 'O dedo toca na segunda casa. O número 2 aparece.', 1),
@@ -567,7 +567,10 @@ export const oRoboExplorador: FalasDoCurso = {
       roda('Agora ele chegou!', 'robo', 'O robô no foguete, com um contorno. As palmas tocam.'),
       ...vez(
         'O número volta para o 4, e o foguete volta ao primeiro lugar, como no jogo da criança.',
-        comeco('Toque em Começo, o botão azul.', 'O robô está na primeira casa.'),
+        comeco(
+          'Toque em Começo, o botão com a setinha que volta.',
+          'O robô está na primeira casa.',
+        ),
         ve(
           'Leve o foguete com o dedo para a casa que você quiser.',
           'foguete',
@@ -605,8 +608,8 @@ export const oRoboExplorador: FalasDoCurso = {
         toca(
           'Toque no Pular, o bloco da seta para cima com um risquinho embaixo.',
           'Pular',
-          'Ele encaixa embaixo do Som.',
-          NOVO,
+          'Ele encaixa embaixo do Som. Depois, a mão toca em Rodar: o robô chega ao foguete, as palmas tocam, e ele pula.',
+          7.5,
         ),
         ...ENVIO,
         ALEGRE,

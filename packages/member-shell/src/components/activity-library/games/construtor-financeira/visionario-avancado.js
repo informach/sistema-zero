@@ -17,7 +17,7 @@ export const stylesVA = `
 #library .axisVA b{color:#2253ce}
 #library .quizVA{display:grid;gap:10px}
 #library.vision .quizVA button{justify-content:start;text-align:left}
-#library .quizVA input{font:900 20px Nunito;border:2px solid #a4bceb;border-radius:12px;width:9em;max-width:100%;padding:10px;color:#16345c}
+#library .quizVA input{font:900 20px var(--font-nunito,Nunito),sans-serif;border:2px solid #a4bceb;border-radius:12px;width:9em;max-width:100%;padding:10px;color:#16345c}
 #library.vision .active{background:#2055dc;color:white;border-color:#1543b4;box-shadow:0 3px #1543b4}
 #library.vision .rooms button{flex:1}
 #library.vision .filmLoss{background:#eaf1ff;border-radius:13px;font-weight:900;padding:10px 14px;flex-wrap:wrap}

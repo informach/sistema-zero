@@ -1,0 +1,502 @@
+{
+  "versao": 1,
+  "cenario": "clube-sala",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 235,
+      "y": 133,
+      "escala": 1.14
+    },
+    {
+      "id": "debinha-crianca",
+      "x": 1656,
+      "y": 260,
+      "escala": 0.95,
+      "de": "A Debinha escolheu",
+      "ate": "E se o trem já"
+    },
+    {
+      "id": "zappy",
+      "x": 600,
+      "y": 122,
+      "escala": 0.65,
+      "de": {
+        "fala": "E se a bandeira estiver",
+        "offset": -0.41,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Acompanhe o trem"
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "clube-trem-ate",
+      "id": "regra",
+      "x": 790,
+      "y": 99,
+      "escala": 1,
+      "de": "A Debinha escolheu",
+      "ate": "Agora escolha a regra"
+    },
+    {
+      "arte": "clube-trilhos",
+      "id": "acompanhar",
+      "x": 462,
+      "y": 327,
+      "escala": 1,
+      "de": "A missão é parar",
+      "ate": "E se o trem já"
+    },
+    {
+      "arte": "clube-bandeirinha",
+      "id": "acompanhar-alvo",
+      "x": 1265,
+      "y": 371,
+      "escala": 0.93,
+      "de": "E se a bandeira estiver",
+      "ate": "E se o trem já"
+    },
+    {
+      "arte": "clube-passo-1",
+      "id": "acompanhar-n1",
+      "x": 782,
+      "y": 700,
+      "escala": 1,
+      "de": {
+        "fala": "conte cada mudança de casa",
+        "offset": 0.39,
+        "vez": 1,
+        "fim": true
+      },
+      "ate": "E se o trem já",
+      "junto": true
+    },
+    {
+      "arte": "clube-passo-2",
+      "id": "acompanhar-n2",
+      "x": 1025,
+      "y": 700,
+      "escala": 1,
+      "de": {
+        "fala": "conte cada mudança de casa",
+        "offset": 1.53,
+        "vez": 1,
+        "fim": true
+      },
+      "ate": "E se o trem já",
+      "junto": true
+    },
+    {
+      "arte": "clube-passo-3",
+      "id": "acompanhar-n3",
+      "x": 1268,
+      "y": 700,
+      "escala": 1,
+      "de": {
+        "fala": "conte cada mudança de casa",
+        "offset": 2.68,
+        "vez": 1,
+        "fim": true
+      },
+      "ate": "E se o trem já",
+      "junto": true
+    },
+    {
+      "arte": "clube-locomotiva",
+      "id": "acompanhar-trem",
+      "x": 500,
+      "y": 478,
+      "escala": 1,
+      "de": "A missão é parar",
+      "ate": "E se o trem já",
+      "mover": [
+        {
+          "em": {
+            "fala": "conte cada mudança de casa",
+            "offset": 0.39,
+            "vez": 1,
+            "fim": true
+          },
+          "x": 743,
+          "y": 478,
+          "duracao": 0.43,
+          "arco": 5
+        },
+        {
+          "em": {
+            "fala": "conte cada mudança de casa",
+            "offset": 1.53,
+            "vez": 1,
+            "fim": true
+          },
+          "x": 986,
+          "y": 478,
+          "duracao": 0.43,
+          "arco": 5
+        },
+        {
+          "em": {
+            "fala": "conte cada mudança de casa",
+            "offset": 2.68,
+            "vez": 1,
+            "fim": true
+          },
+          "x": 1229,
+          "y": 478,
+          "duracao": 0.43,
+          "arco": 5
+        }
+      ],
+      "junto": true
+    },
+    {
+      "arte": "clube-pergunta",
+      "id": "confere-0",
+      "x": 546,
+      "y": 439,
+      "escala": 0.67,
+      "de": {
+        "fala": "Antes de cada passo",
+        "offset": 0.0,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Quando chegou"
+    },
+    {
+      "arte": "clube-pergunta",
+      "id": "confere-1",
+      "x": 789,
+      "y": 439,
+      "escala": 0.67,
+      "de": {
+        "fala": "Antes de cada passo",
+        "offset": 0.98,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Quando chegou"
+    },
+    {
+      "arte": "clube-pergunta",
+      "id": "confere-2",
+      "x": 1032,
+      "y": 439,
+      "escala": 0.67,
+      "de": {
+        "fala": "Antes de cada passo",
+        "offset": 1.96,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Quando chegou"
+    },
+    {
+      "arte": "clube-festa",
+      "id": "fim-viagem",
+      "x": 1211,
+      "y": 211,
+      "escala": 1,
+      "de": "Quando chegou",
+      "ate": "E se o trem já"
+    },
+    {
+      "arte": "clube-trilhos",
+      "id": "inicio",
+      "x": 462,
+      "y": 327,
+      "escala": 1,
+      "de": "E se o trem já",
+      "ate": "Agora escolha a regra"
+    },
+    {
+      "arte": "clube-bandeirinha",
+      "id": "inicio-alvo",
+      "x": 536,
+      "y": 371,
+      "escala": 0.93,
+      "de": "E se o trem já",
+      "ate": "Agora escolha a regra"
+    },
+    {
+      "arte": "clube-locomotiva",
+      "id": "inicio-trem",
+      "x": 500,
+      "y": 478,
+      "escala": 1,
+      "de": "E se o trem já",
+      "ate": "Agora escolha a regra",
+      "mover": []
+    },
+    {
+      "arte": "clube-ja-cheguei",
+      "id": "onde",
+      "x": 461,
+      "y": 235,
+      "escala": 0.75,
+      "de": "Repare na primeira",
+      "ate": "Agora escolha a regra"
+    },
+    {
+      "arte": "clube-trilhos",
+      "id": "estacoes",
+      "x": 491,
+      "y": 61,
+      "escala": 0.94,
+      "de": "Agora escolha a regra"
+    },
+    {
+      "arte": "clube-aqui",
+      "id": "aqui",
+      "x": 510,
+      "y": 98,
+      "escala": 0.94,
+      "de": "Agora escolha a regra"
+    },
+    {
+      "arte": "clube-bandeirinha",
+      "id": "destino",
+      "x": 561,
+      "y": 102,
+      "escala": 0.86,
+      "de": "Agora escolha a regra"
+    },
+    {
+      "arte": "clube-locomotiva",
+      "id": "maquina",
+      "x": 526,
+      "y": 203,
+      "escala": 0.94,
+      "de": "Agora escolha a regra"
+    },
+    {
+      "arte": "clube-painel-trem",
+      "id": "painel",
+      "x": 491,
+      "y": 409,
+      "escala": 0.94,
+      "de": "Agora escolha a regra"
+    },
+    {
+      "arte": "clube-trem-andar",
+      "id": "tres",
+      "x": 532,
+      "y": 489,
+      "escala": 0.94,
+      "de": "Agora escolha a regra"
+    },
+    {
+      "arte": "clube-trem-ate",
+      "id": "ate",
+      "x": 969,
+      "y": 489,
+      "escala": 0.94,
+      "de": "Agora escolha a regra"
+    },
+    {
+      "arte": "clube-ver-como",
+      "id": "ver-como",
+      "x": 638,
+      "y": 798,
+      "escala": 0.76,
+      "de": "Agora escolha a regra"
+    },
+    {
+      "arte": "clube-testar",
+      "id": "botao",
+      "x": 1058,
+      "y": 798,
+      "escala": 0.76,
+      "de": "Agora escolha a regra",
+      "pulsar": ["toque em Testar"]
+    },
+    {
+      "arte": "clube-realce-trem",
+      "id": "escolher",
+      "x": 516,
+      "y": 475,
+      "escala": 0.94,
+      "de": "Agora escolha a regra",
+      "ate": "marque quantos"
+    },
+    {
+      "arte": "clube-realce-trem",
+      "id": "quantidade",
+      "x": 516,
+      "y": 673,
+      "escala": 0.94,
+      "de": "marque quantos",
+      "ate": "toque em Testar"
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "helena",
+      "plano": "medio-da-professora",
+      "zoom": 2.22,
+      "centroX": 951,
+      "centroY": 307,
+      "entradaS": 0,
+      "saidaS": 0,
+      "ate": "A missão é parar",
+      "compor": [
+        {
+          "ids": ["helena"],
+          "dx": 722,
+          "dy": -66,
+          "escala": 1
+        }
+      ]
+    },
+    {
+      "alvo": "acompanhar",
+      "plano": "detalhe",
+      "zoom": 1.31,
+      "centroX": 962,
+      "centroY": 470,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Antes de cada passo",
+      "ate": "E se o trem já",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca", "zappy"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "inicio-alvo",
+      "plano": "detalhe",
+      "zoom": 1.56,
+      "centroX": 870,
+      "centroY": 433,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Repare na primeira",
+      "ate": "Agora escolha a regra",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca", "zappy"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "painel",
+      "plano": "superior",
+      "zoom": 1.12,
+      "centroX": 971,
+      "centroY": 493,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "marque quantos",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca", "zappy"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "debinha-crianca",
+      "em": "A Debinha escolheu",
+      "pose": "apresentar",
+      "segundos": 1.43,
+      "alvo": "regra"
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": {
+        "fala": "conte cada mudança de casa",
+        "offset": 0.25,
+        "vez": 1,
+        "fim": true
+      },
+      "pose": "apresentar",
+      "segundos": 3.51,
+      "alvo": "acompanhar-alvo",
+      "junto": true
+    },
+    {
+      "ator": "helena",
+      "em": "conte cada mudança de casa",
+      "pose": "escuta",
+      "segundos": 2.59,
+      "junto": true
+    },
+    {
+      "ator": "helena",
+      "em": "Ele precisa sair",
+      "pose": "escuta",
+      "segundos": 2.28,
+      "junto": true
+    },
+    {
+      "ator": "helena",
+      "em": "Agora escolha a regra",
+      "pose": "apresentar",
+      "segundos": 1.46,
+      "alvo": "painel"
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Contar as mudanças de casa durante a pausa.",
+      "ilustracao": "acompanhar"
+    },
+    {
+      "acao": "Observar a casa antes de sair do lugar.",
+      "ilustracao": "inicio"
+    },
+    {
+      "acao": "Escolher a regra e o número de passos.",
+      "ilustracao": "painel"
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "zappy",
+      "fala": "E se a bandeira estiver lá no fim?",
+      "tomada": "fala-zappy-exp-comp-4",
+      "retiming": [
+        [0, 0],
+        [0.1, 0.09],
+        [0.17, 0.24],
+        [0.47, 0.25],
+        [0.5, 0.33],
+        [0.82, 0.84],
+        [1.4, 1.32],
+        [1.52, 1.51],
+        [1.73, 1.55],
+        [1.77, 1.7],
+        [2.11, 2.11]
+      ]
+    }
+  ],
+  "som": {
+    "ambiente": "jardim",
+    "volume": 0.38,
+    "efeitos": []
+  },
+  "tratamentoVoz": {
+    "sha256": "23224d144669d61428d565c07299ba9300fcad6ebef3b702bb7f3de10c10ec5c",
+    "tempos": [
+      [6.86, 6.86],
+      [7.15, 7.57],
+      [7.24, 7.68],
+      [8.07, 8.07],
+      [15.15, 15.15],
+      [15.8, 15.44],
+      [15.87, 15.87]
+    ]
+  }
+}

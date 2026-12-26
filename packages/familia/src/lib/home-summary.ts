@@ -66,11 +66,18 @@ export function falhaFrase(children: readonly ResumoCrianca[]): string | null {
 }
 
 /** A linha de quem não tem criança: o curso em andamento. */
-export function cursoFrase(course: { hasNextLesson: boolean; courseCount: number }): string {
+export function cursoFrase(course: {
+  hasNextLesson: boolean
+  courseCount: number
+  incomplete?: boolean
+}): string {
+  if (course.incomplete && !course.courseCount)
+    return 'Não foi possível consultar todos os seus cursos.'
   if (course.hasNextLesson) return 'Seu curso continua de onde você parou.'
+  if (course.courseCount === 1) return 'Seu curso está disponível para você estudar no seu ritmo.'
   return course.courseCount > 0
-    ? 'Escolha um curso para continuar de onde parou.'
-    : 'Assim que sua compra for confirmada, seus cursos aparecem aqui.'
+    ? 'Escolha um dos seus cursos para começar.'
+    : 'Encontre cursos para estudar no seu ritmo em Aprender.'
 }
 
 /**

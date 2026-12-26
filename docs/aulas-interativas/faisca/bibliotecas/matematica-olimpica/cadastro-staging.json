@@ -1,6 +1,6 @@
 {
   "environment": "staging",
-  "checkedAt": "2026-12-12T21:02:35.710148+00:00",
+  "checkedAt": "2026-12-26T01:19:34.168Z",
   "libraries": [
     {
       "id": "7624225d-d74a-5402-bf15-0573b3faedf0",
@@ -9,167 +9,102 @@
       "profile": "faisca",
       "kind": "bibliotecas",
       "state": "published",
-      "version": 2,
+      "version": 5,
       "testUrl": "https://admin-staging-f8fe.up.railway.app/admin/bibliotecas/biblioteca/7624225d-d74a-5402-bf15-0573b3faedf0/testar",
       "files": [
-        {
-          "path": "docs/aulas-interativas/faisca/bibliotecas/matematica-olimpica/importacao/matematica-faisca-avancado-01.json",
-          "sourceInputHash": "392bba2676a04325c8389e4cf6005634d657deeeae2d5d04e5d3f0e1a8b41c7a"
-        }
+        "docs/aulas-interativas/faisca/bibliotecas/matematica-olimpica/importacao/matematica-faisca-avancado-02.json"
       ],
       "items": [
         {
-          "key": "mo.faisca.f-contar.advanced.1",
-          "activityId": "d520307b-9d5a-52f0-b93c-0159e531da85",
-          "draftId": "f67019aa-fd2e-597b-833d-eb9accf1b72f",
-          "previewId": "612395e5-69e2-4cf8-8168-bebfa914fa66",
-          "draftVersion": 1,
-          "revisionId": "c6d96fa1-9012-4ced-89a0-e051f710b905",
-          "reviewId": "413c9cab-2531-4977-87cd-ac9071d2f1c5"
+          "key": "mo.faisca.jogo.advanced.01",
+          "activityId": "79309aac-0c25-50ba-b035-44a619c5ad29",
+          "draftId": "f1fb869d-25b2-5fd4-bffa-2a610b8b6f57",
+          "draftVersion": 3,
+          "revisionId": "782e6a5d-5a24-4096-aa04-745d906b2c4f"
         },
         {
-          "key": "mo.faisca.f-contar.advanced.2",
-          "activityId": "92d6e6c1-57d9-5c94-992d-9d1a0bb1efe2",
-          "draftId": "1fd66e11-5b3c-5d01-98c4-d0157c06b7c9",
-          "previewId": "a9ca74ad-a8b1-45fb-95a3-be49255f5522",
-          "draftVersion": 1,
-          "revisionId": "66ce0448-16ae-48ad-ae1d-06259f23aa7e",
-          "reviewId": "1b8ca300-341a-4bea-b98e-0d204f7df6c2"
+          "key": "mo.faisca.jogo.advanced.02",
+          "activityId": "87f7a982-500d-5b9f-89dd-8d1b67bd0002",
+          "draftId": "1bfd3f9f-a9ec-5845-9691-d31ec1a116c0",
+          "draftVersion": 2,
+          "revisionId": "7adb16df-ed17-4c9b-b91c-954f60dca790"
         },
         {
-          "key": "mo.faisca.f-contar.advanced.3",
-          "activityId": "847bbebf-0a3b-5b66-a3eb-508da0d502a2",
-          "draftId": "56fb5002-2e07-5260-a01c-bc5176567920",
-          "previewId": "a1207848-e93d-40aa-8c98-5300afb18b07",
-          "draftVersion": 1,
-          "revisionId": "10ea6e6d-9006-47e3-af51-e58e5412a435",
-          "reviewId": "65a439d7-0cf1-4563-8925-a3d44785c9b4"
+          "key": "mo.faisca.jogo.advanced.03",
+          "activityId": "91fcd62e-19f6-51c6-b709-b2ba6f9b4874",
+          "draftId": "d4b3e48a-cc00-5a45-8e37-e773075d7952",
+          "draftVersion": 2,
+          "revisionId": "02aa3814-f184-40c8-864c-efd03bb1eff4"
         },
         {
-          "key": "mo.faisca.f-contar.advanced.4",
-          "activityId": "ce383031-c7df-512e-8d3d-684801312a7c",
-          "draftId": "4c45fa92-781e-5b18-a753-b8e825fb79cd",
-          "previewId": "b6be713b-62ea-4cfe-bb38-6ccf03bbb52d",
-          "draftVersion": 1,
-          "revisionId": "078f82ff-bee5-47f3-a467-f801ef7109db",
-          "reviewId": "4f564fb4-14cd-4467-b3d8-99ed6dea9446"
+          "key": "mo.faisca.jogo.advanced.04",
+          "activityId": "f939b743-bda0-5e22-9f58-b901737794be",
+          "draftId": "7ad30845-7997-56c3-b082-ee779e480a92",
+          "draftVersion": 2,
+          "revisionId": "70d8e5b2-9334-4d25-bd34-d1cde536ad21"
         },
         {
-          "key": "mo.faisca.f-operar.advanced.1",
-          "activityId": "50bff012-93c8-5570-ae92-46e64de285b2",
-          "draftId": "ef3dea26-56a9-546a-92d9-564952c031c1",
-          "previewId": "6dad34c1-d52b-4af9-9dd6-304c70ed68fe",
-          "draftVersion": 1,
-          "revisionId": "d53f2422-1990-4eb6-ae98-c606123e721d",
-          "reviewId": "6bdca6bd-9121-40f9-91de-387a67672190"
+          "key": "mo.faisca.jogo.advanced.05",
+          "activityId": "f1d1ec11-a207-53e7-867b-115978f92918",
+          "draftId": "fabdf5ec-ed3e-59c4-a271-4137c842bde9",
+          "draftVersion": 2,
+          "revisionId": "37c4e7a9-04f7-489e-9ef2-4e747a69af07"
         },
         {
-          "key": "mo.faisca.f-operar.advanced.2",
-          "activityId": "a46582d4-30ae-58ee-934d-31116480f96a",
-          "draftId": "215293b5-c6a3-55dc-a3e9-48684c61da80",
-          "previewId": "ccfbf35b-a74e-4e17-b01e-579a38693781",
-          "draftVersion": 1,
-          "revisionId": "fa022b01-0d3f-4cea-8dd7-547328125524",
-          "reviewId": "a0b42661-3bc4-4c79-987a-bd814bb5ef01"
+          "key": "mo.faisca.jogo.advanced.06",
+          "activityId": "6ef0e1dd-328d-5a0b-876e-2104388fa6cf",
+          "draftId": "3b536b2b-1864-5e2c-810d-74773fc3bd26",
+          "draftVersion": 3,
+          "revisionId": "de702afd-8d13-49aa-9937-96fbbc0a1a82"
         },
         {
-          "key": "mo.faisca.f-operar.advanced.3",
-          "activityId": "83d61cfd-93ed-57fe-9ec8-6d5d915b7fd7",
-          "draftId": "2f6130ec-2e32-5072-b8c0-3c6eecd7b1b0",
-          "previewId": "31aa56ce-28ef-4a1e-9938-647f6f0af119",
-          "draftVersion": 1,
-          "revisionId": "7f3f79b7-2ab2-43f3-8b5a-5f66f19da7a2",
-          "reviewId": "8b66ab04-7cc5-4765-bfa7-d4ed88a6bf30"
+          "key": "mo.faisca.jogo.advanced.07",
+          "activityId": "940e7c4a-5801-5e87-895a-08b48b549a12",
+          "draftId": "275b628b-ccdc-5de5-90fa-1ea4b46c0c23",
+          "draftVersion": 3,
+          "revisionId": "e8734555-c51c-4acd-b8bd-f0a1155f41aa"
         },
         {
-          "key": "mo.faisca.f-operar.advanced.4",
-          "activityId": "01efd4fb-b1a9-525e-96ae-56969b3da975",
-          "draftId": "4433419f-0c35-5e03-874d-38b2a1435769",
-          "previewId": "e75ec591-63eb-42e4-8dde-a8ba45292b5d",
-          "draftVersion": 1,
-          "revisionId": "f7db620e-c71b-4221-bb6a-fa303534beff",
-          "reviewId": "e6d24d82-5b80-4b0d-ac9d-87f961bc5969"
+          "key": "mo.faisca.jogo.advanced.08",
+          "activityId": "396289e5-b4c4-5887-a9ef-467bb1b02d0f",
+          "draftId": "9bca654c-9732-55e1-b036-6afcf3a3c4c6",
+          "draftVersion": 3,
+          "revisionId": "ad367164-2173-4504-a4f9-f65e05655187"
         },
         {
-          "key": "mo.faisca.f-padrao.advanced.1",
-          "activityId": "c67fcb29-d1cb-5e06-b805-65b173132e47",
-          "draftId": "e1a78de7-3ac0-5ad5-b502-95a35607f2a6",
-          "previewId": "31d4adfa-12f3-4572-bd16-228cc4975225",
-          "draftVersion": 1,
-          "revisionId": "899c5f13-b39d-4cac-85ed-9f8e34f52952",
-          "reviewId": "59eddcbc-3aa7-4168-9a13-1f0d1c6bdda8"
+          "key": "mo.faisca.jogo.advanced.09",
+          "activityId": "a55b2010-9924-5f35-8b4a-ff6fbce7a5dc",
+          "draftId": "7d27c836-3ef5-5fbd-83a7-3805d3920b63",
+          "draftVersion": 2,
+          "revisionId": "5be19c51-48fd-44a2-bf18-ca9d7ce5dcd0"
         },
         {
-          "key": "mo.faisca.f-forma.advanced.1",
-          "activityId": "4964145e-bd5f-5094-bcee-f3de043ef5c8",
-          "draftId": "dffea434-1d63-5754-b243-ae431391c779",
-          "previewId": "b3b18b6e-1040-4b6a-9bfa-0019d1fe9f4a",
-          "draftVersion": 1,
-          "revisionId": "c9a1177f-a9da-4b4a-bda7-522494adf637",
-          "reviewId": "0b564677-d816-4e6f-ba04-10a631b4f819"
+          "key": "mo.faisca.jogo.advanced.10",
+          "activityId": "589e8b4a-7345-53d0-90b9-97d91c0584d7",
+          "draftId": "114a1b9f-c8ce-5564-9def-296c6fc88d20",
+          "draftVersion": 3,
+          "revisionId": "2e90eb82-d931-481e-b80e-0a1b91209c74"
         },
         {
-          "key": "mo.faisca.f-caminho.advanced.1",
-          "activityId": "950ec99c-7d77-5219-b58a-401657342b37",
-          "draftId": "8995a72c-899a-5efd-8b7c-5e8011e5073b",
-          "previewId": "8ba49190-a0ec-4f95-a787-883feaaf67ca",
-          "draftVersion": 1,
-          "revisionId": "e433fd48-cadf-47d1-8a16-a4c5bb7f6048",
-          "reviewId": "852b2e19-56dc-4b99-90d6-d1cac064aa8f"
+          "key": "mo.faisca.jogo.advanced.11",
+          "activityId": "ac65c1ba-2e7f-5178-99bd-7343d0385ec2",
+          "draftId": "ee48a9fe-15f6-5194-bba5-5409345ab3e0",
+          "draftVersion": 2,
+          "revisionId": "28e96c38-acfa-4e8b-ba45-0af9f1546028"
         },
         {
-          "key": "mo.faisca.f-medida.advanced.1",
-          "activityId": "ca4771ea-ea7f-58b7-8b17-a647c0d23955",
-          "draftId": "459c2ca2-6bc8-5c01-be66-5c9e9c9a0894",
-          "previewId": "75a5c0e3-7b50-4f63-9247-6ad7279f7022",
-          "draftVersion": 1,
-          "revisionId": "248e692b-1787-43ac-99d0-0f98a8a2b909",
-          "reviewId": "a9761eb6-6762-497d-be8f-40ca7425877d"
+          "key": "mo.faisca.jogo.advanced.12",
+          "activityId": "2c9cd797-960e-5bce-bf0f-bf856386dc8d",
+          "draftId": "2bb8dd29-7c0f-5976-8a1e-fb2623289a85",
+          "draftVersion": 3,
+          "revisionId": "242c54b5-da72-4b95-9461-3cfc15b76bca"
         },
         {
-          "key": "mo.faisca.f-pistas.advanced.1",
-          "activityId": "607a2d4f-6b4a-56b7-bd18-c83de6621e4e",
-          "draftId": "43d3171e-7461-53c5-9303-e58d3b80a277",
-          "previewId": "1fecb91b-32ab-4353-8477-ccce8c9997ea",
+          "key": "mo.faisca.jogo.advanced.13",
+          "activityId": "727b9419-0a9a-5f97-a73a-524db19bbee9",
+          "draftId": "7d430bac-6165-544a-baec-1512287cc8e5",
           "draftVersion": 1,
-          "revisionId": "c54668ad-938b-4382-9b57-4c60e19a085c",
-          "reviewId": "8f446b4d-dae0-4f18-b65d-38608aa39217"
-        },
-        {
-          "key": "mo.faisca.f-chance.advanced.1",
-          "activityId": "48ce0a41-520b-5fdb-82f9-79829d426cea",
-          "draftId": "24cddefe-5dc4-5e0b-8790-90e01238780c",
-          "previewId": "58f1e296-0928-42ea-b9d2-147534cb6277",
-          "draftVersion": 1,
-          "revisionId": "b416b623-85ad-44fb-a8f6-6e5876bbd13d",
-          "reviewId": "1e1307db-6702-43e8-8263-ef7a05ce72f1"
-        },
-        {
-          "key": "mo.faisca.f-tempo.advanced.1",
-          "activityId": "7f7d3831-7edb-5795-b488-33e87bbc6fe4",
-          "draftId": "1c5476b5-8d48-5052-8c09-e2a387382fc0",
-          "previewId": "ee76ae6e-5c71-48e5-bc7f-05e33b7eb23e",
-          "draftVersion": 1,
-          "revisionId": "664cbcff-6544-4a19-a831-162e4d094523",
-          "reviewId": "5bbec58a-2c4e-4426-8422-0c6a791bb51c"
-        },
-        {
-          "key": "mo.faisca.f-montagem.advanced.1",
-          "activityId": "a08fb3b2-9b0b-58d4-af98-053f5d047abc",
-          "draftId": "62c75450-9b8e-518a-b7bd-0a2c44b3676d",
-          "previewId": "e05052ef-b522-4a6c-9d3b-5a9cfd05b891",
-          "draftVersion": 1,
-          "revisionId": "ccf02784-57ff-46fa-b994-4d3460701ade",
-          "reviewId": "61290d6c-004c-442e-bfdd-d53210644544"
-        },
-        {
-          "key": "mo.faisca.oficina-pecas.advanced",
-          "activityId": "735c1dcb-35d3-53bf-a5dc-419cac6561d6",
-          "draftId": "7f40ebe4-f033-505a-8f0e-b3342e7f8dbd",
-          "previewId": "93afa952-0ea9-4adb-bcae-00e49ffab55c",
-          "draftVersion": 1,
-          "revisionId": "964d2aac-dbae-49ba-aba5-19e09a7a8028",
-          "reviewId": "1dae4e46-9847-4c47-b84c-8b9bb79fa7c3"
+          "revisionId": "62267bd4-ba5d-4c67-9001-1ee999f7a3b3"
         }
       ]
     },
@@ -180,221 +115,102 @@
       "profile": "faisca",
       "kind": "bibliotecas",
       "state": "published",
-      "version": 2,
+      "version": 5,
       "testUrl": "https://admin-staging-f8fe.up.railway.app/admin/bibliotecas/biblioteca/fda490ac-6249-5dcd-bdbb-7949e62a3c0d/testar",
       "files": [
-        {
-          "path": "docs/aulas-interativas/faisca/bibliotecas/matematica-olimpica/importacao/matematica-faisca-basico-01.json",
-          "sourceInputHash": "3c3d81f466bcde49841c0a55b632bae1f1de29f5eaabcf5dbe2b7c138828aaa3"
-        }
+        "docs/aulas-interativas/faisca/bibliotecas/matematica-olimpica/importacao/matematica-faisca-basico-02.json"
       ],
       "items": [
         {
-          "key": "mo.faisca.f-contar.basic.1",
-          "activityId": "b9923f01-6d46-58f4-96cd-69ca6d734385",
-          "draftId": "df476f5d-b14a-5c4c-bcc8-0ffda7b03625",
-          "previewId": "bcc3f30d-f9b1-46ec-b988-2cbed2b95b34",
-          "draftVersion": 1,
-          "revisionId": "c0286093-2689-4d15-be30-2b06e87f20ae",
-          "reviewId": "990a6e52-9c89-4767-815f-35132cf426f9"
+          "key": "mo.faisca.jogo.basic.01",
+          "activityId": "1866cd33-7aad-50d9-aa98-b675be9f089c",
+          "draftId": "a15b04ad-83a0-5e61-805a-9c549cbbd95d",
+          "draftVersion": 2,
+          "revisionId": "9cf4695e-e4c6-4eec-ac09-28492537ad5d"
         },
         {
-          "key": "mo.faisca.f-contar.basic.2",
-          "activityId": "68b35a65-1a7a-5324-a8a1-f35da3875bde",
-          "draftId": "4bf98603-adf3-5d99-853f-b29bbbfabb6f",
-          "previewId": "40e2feb5-b985-4006-b4d4-57942eb18413",
-          "draftVersion": 1,
-          "revisionId": "4e779cf5-ae58-474d-a876-2545b1221a74",
-          "reviewId": "4aadee09-b3f3-422d-bf3f-83a00ac515c3"
+          "key": "mo.faisca.jogo.basic.02",
+          "activityId": "b39e92ad-08d8-598a-9402-91d858d4ece1",
+          "draftId": "7888a356-a8d4-5bed-9aab-0d59ae82384f",
+          "draftVersion": 3,
+          "revisionId": "497edd30-7e38-4e20-9632-b9b0a2499660"
         },
         {
-          "key": "mo.faisca.f-contar.basic.3",
-          "activityId": "9720d6e8-ce84-5a2a-bbf4-f8682a3ba4fe",
-          "draftId": "4f3997c9-9e95-5c53-84f0-6aa35578a48a",
-          "previewId": "b29ce6f4-e6ed-4964-bc0b-a8bd351d44f0",
-          "draftVersion": 1,
-          "revisionId": "a0cfe969-edb5-49d4-8bd7-c69c15e28736",
-          "reviewId": "7f8f6675-6514-40b9-b301-b019f800b4f4"
+          "key": "mo.faisca.jogo.basic.03",
+          "activityId": "be04f6cd-0c1d-5804-8c15-e5c46c5dd6b8",
+          "draftId": "d52c33ac-023e-581e-83d2-699d2cb3476f",
+          "draftVersion": 3,
+          "revisionId": "a2d8f6e2-cd18-407b-8c05-d6e94aa12675"
         },
         {
-          "key": "mo.faisca.f-contar.basic.4",
-          "activityId": "2629dbe2-e0dd-5515-8aae-f1a554229833",
-          "draftId": "f50ebda9-9443-5699-9f2d-213296e2b18d",
-          "previewId": "f2bf02e4-3faa-4886-a3f6-87a09bb18dfc",
-          "draftVersion": 1,
-          "revisionId": "d5df5c4a-2400-463a-93a6-aaa966cb629b",
-          "reviewId": "dee2c3fb-8384-4970-ad9e-8b57cef75049"
+          "key": "mo.faisca.jogo.basic.04",
+          "activityId": "393393ff-e007-56c0-b35b-be9ffd7617b9",
+          "draftId": "f3392da6-6140-5f8d-89ed-9449d839ee33",
+          "draftVersion": 3,
+          "revisionId": "d3359654-101c-4d8e-83d8-e4c7bfd42e58"
         },
         {
-          "key": "mo.faisca.f-operar.basic.1",
-          "activityId": "3a656255-4991-5480-a534-ab075e01dacf",
-          "draftId": "3197c9cf-35a0-5db5-970a-8dfe3cb1754a",
-          "previewId": "26920ca7-2dfc-4630-98c0-3ec5a583259f",
-          "draftVersion": 1,
-          "revisionId": "9b8a6b19-a8b6-436e-a1a9-fd3c4f78fa9d",
-          "reviewId": "730ceea5-216e-40f8-8e08-4e01ce53daf2"
+          "key": "mo.faisca.jogo.basic.05",
+          "activityId": "146e477f-1f34-5991-a8fe-1875e46db4ef",
+          "draftId": "0b2acc01-9c1e-5666-8c78-ed8178fb1b29",
+          "draftVersion": 4,
+          "revisionId": "abf50bb8-f3c8-4b71-9598-7623f445770a"
         },
         {
-          "key": "mo.faisca.f-operar.basic.2",
-          "activityId": "4b62bff9-9b22-58be-914b-9b53b66154b2",
-          "draftId": "7e387c4e-a287-57c0-ba30-3a065b8fa23a",
-          "previewId": "bab49edb-412c-48f4-b1d8-d3787d276298",
-          "draftVersion": 1,
-          "revisionId": "9e9b1306-b3ab-4b2b-905a-52157f798816",
-          "reviewId": "14d6d3a5-3596-4525-88a1-35995dd4e92f"
+          "key": "mo.faisca.jogo.basic.06",
+          "activityId": "6023dbf1-8873-54fe-8276-62ab091dd30e",
+          "draftId": "e571ce6a-2cc4-5b14-ad81-8638292fd205",
+          "draftVersion": 2,
+          "revisionId": "5d983354-3d1b-43d2-b1de-372b6449b31e"
         },
         {
-          "key": "mo.faisca.f-operar.basic.3",
-          "activityId": "eb5308b0-90cd-5f31-9f29-631ceb1634e4",
-          "draftId": "2fe24508-6262-565a-bf93-75e8a53aca3f",
-          "previewId": "6c089645-2a4a-427c-a860-ea25dc0bdd8d",
-          "draftVersion": 1,
-          "revisionId": "eb24c73d-f506-489c-a776-5d07e0a203c6",
-          "reviewId": "bf37d688-814a-4a91-a01b-e5eb39884f76"
+          "key": "mo.faisca.jogo.basic.07",
+          "activityId": "524430fb-0e84-5a8d-81bd-1a4ecf5424b3",
+          "draftId": "34d03634-f9af-5327-ac44-399c72363d7c",
+          "draftVersion": 3,
+          "revisionId": "341f2397-f74b-4518-a18d-bf7d26c1c952"
         },
         {
-          "key": "mo.faisca.f-operar.basic.4",
-          "activityId": "8f9fe0f4-5e5f-5c9a-9770-56ff57c30e4a",
-          "draftId": "1a2952eb-6d76-5d1e-bee6-e7a627054a0a",
-          "previewId": "8e321fbb-6328-4e9e-a91d-db03941978bf",
-          "draftVersion": 1,
-          "revisionId": "ddc248af-257f-4457-b477-26b133c3e313",
-          "reviewId": "07039c90-eaac-4672-8101-900846a7a56e"
+          "key": "mo.faisca.jogo.basic.08",
+          "activityId": "b31bdde8-29e5-56ae-a68b-6d0aaab77aa6",
+          "draftId": "08e3b34a-785c-5111-b6ad-7135ef11d417",
+          "draftVersion": 4,
+          "revisionId": "4643ddb0-b6b5-481c-9942-36c51655e24c"
         },
         {
-          "key": "mo.faisca.f-padrao.basic.1",
-          "activityId": "4f3f78e5-97ef-5e8f-88c8-b488cc2dbb53",
-          "draftId": "1249deba-d8aa-5560-b1ba-f25b77f6bae1",
-          "previewId": "c677e7bf-6597-4cd8-ac4a-9e54820f675c",
-          "draftVersion": 1,
-          "revisionId": "b3b27c91-784f-4e57-bde6-8713f0bbcd50",
-          "reviewId": "8836965c-e436-4819-934f-a04c8b79d35e"
+          "key": "mo.faisca.jogo.basic.09",
+          "activityId": "4604e1f1-9fca-51ac-8a96-e87d42692eb5",
+          "draftId": "7d9f1ad1-8424-50c5-8063-5dbeade1875d",
+          "draftVersion": 3,
+          "revisionId": "b8aa49ed-7513-4146-ab74-1edd01888ec3"
         },
         {
-          "key": "mo.faisca.f-forma.basic.1",
-          "activityId": "39760070-8bbd-5215-8834-45c0bab5650f",
-          "draftId": "5e4f2c08-27df-5baf-bdec-1cadfb52c66e",
-          "previewId": "32131afd-e8de-464f-868e-885c5a7d0b3a",
-          "draftVersion": 1,
-          "revisionId": "761dbfec-427b-434b-bac4-3d0b9c6d2780",
-          "reviewId": "c54333f4-0fea-472f-96f8-f95a4bd8b326"
+          "key": "mo.faisca.jogo.basic.10",
+          "activityId": "c8836315-c2eb-5c52-9d3f-348c6a48a99f",
+          "draftId": "510f20d6-1cf7-5a5f-bf06-c8f09dab9b22",
+          "draftVersion": 2,
+          "revisionId": "1cd1ed92-c085-4385-8247-81f43f429a6e"
         },
         {
-          "key": "mo.faisca.f-caminho.basic.1",
-          "activityId": "75ec3952-064d-5b18-b441-74e909e23a16",
-          "draftId": "1e1795d9-37eb-5853-8a80-7a77ea59a648",
-          "previewId": "5b76bd00-67b1-4528-a906-de9dacc13250",
-          "draftVersion": 1,
-          "revisionId": "2aeb8115-1bbf-4b6a-9fef-79aba4f5a00e",
-          "reviewId": "c7799d8c-3c17-4d1d-8477-29d273700309"
+          "key": "mo.faisca.jogo.basic.11",
+          "activityId": "52cee165-2957-58c2-a3b8-3eda5255898f",
+          "draftId": "8cc85d87-8be7-5392-887b-12bb3af07651",
+          "draftVersion": 4,
+          "revisionId": "7dac332a-3a07-4bba-97b5-fea52db6d01f"
         },
         {
-          "key": "mo.faisca.f-caminho.basic.2",
-          "activityId": "c832b6e6-a50d-59bb-8256-bd9b412ff4f4",
-          "draftId": "72c0eef6-8526-57ed-8878-2d2158d08a33",
-          "previewId": "f894c121-dfc1-4bfd-91b8-656d4665cd49",
-          "draftVersion": 1,
-          "revisionId": "c127f72f-8ede-4797-b233-123dbcfa0327",
-          "reviewId": "5175ccbb-d5f0-4783-9014-a6086929888a"
+          "key": "mo.faisca.jogo.basic.12",
+          "activityId": "e5d22ea0-a6ad-57dd-bb31-61b0fcada055",
+          "draftId": "52ca59e8-6005-596e-a67a-f0fe0698ee95",
+          "draftVersion": 3,
+          "revisionId": "8cbc56e3-676d-46ec-8b60-c9e72542fee4"
         },
         {
-          "key": "mo.faisca.f-caminho.basic.3",
-          "activityId": "5ec4c3d4-fd6c-5fe6-b0ce-d2c030f2dc25",
-          "draftId": "4b268a32-1ccb-5b45-9d1a-747ef14bb235",
-          "previewId": "2073cb1b-5ee1-4e87-817e-90bb015d1faf",
-          "draftVersion": 1,
-          "revisionId": "66c8fa08-cb78-403f-a6d9-61be13e741dc",
-          "reviewId": "09698151-29b0-426a-a723-926d553b49eb"
-        },
-        {
-          "key": "mo.faisca.f-caminho.basic.4",
-          "activityId": "a4857c0f-6f1f-5fcc-b584-a9fc3e0d92f9",
-          "draftId": "aed15270-6373-5372-8534-f2ae4ff0468a",
-          "previewId": "8e557e89-3493-4c4f-b0cd-4d7bbc2d8e21",
-          "draftVersion": 1,
-          "revisionId": "a344acf3-1ddc-483c-a0fb-176de10f72a7",
-          "reviewId": "23db739f-36c2-4f11-bb69-283aa4f897bb"
-        },
-        {
-          "key": "mo.faisca.f-medida.basic.1",
-          "activityId": "7cfeabae-dfa3-594b-a742-99e301086691",
-          "draftId": "96536b5f-0da0-514f-b6f9-5ff897e80d70",
-          "previewId": "df2cce5e-fed6-4819-9071-d95a5dd6c89a",
-          "draftVersion": 1,
-          "revisionId": "e03e3c48-466a-4ada-b4f3-b3c2a4925c2d",
-          "reviewId": "a4e305a1-1de0-4822-9650-2553226219c7"
-        },
-        {
-          "key": "mo.faisca.f-medida.basic.2",
-          "activityId": "4848fe00-4bdd-5649-83a3-0d27fd9788ad",
-          "draftId": "24d8e9a3-45c4-59ad-8591-ee3d776ca29d",
-          "previewId": "e0a88d05-039e-4de2-9ea6-64b2e72d9ce8",
-          "draftVersion": 1,
-          "revisionId": "9c028df6-edd3-4670-a15b-dd4ad29e5190",
-          "reviewId": "722ace0d-f8e2-4fca-9603-34a32c9b2819"
-        },
-        {
-          "key": "mo.faisca.f-medida.basic.3",
-          "activityId": "fd3965cc-0a5c-5b6b-a3ee-9367ffc6c2a0",
-          "draftId": "2df0ec0c-954c-5379-a90f-0b796b8f1860",
-          "previewId": "cbc0e4b2-9eee-4dff-b7b7-3a9af83dd64c",
-          "draftVersion": 1,
-          "revisionId": "dc6622af-4b0f-48a4-8b5e-93b56457818b",
-          "reviewId": "755d49a5-446e-42bb-9817-e362fb2159ec"
-        },
-        {
-          "key": "mo.faisca.f-medida.basic.4",
-          "activityId": "6963cbae-a371-5225-9e03-f070732186cf",
-          "draftId": "c04dac57-5231-5bdb-857c-9d55a0256950",
-          "previewId": "2aa6e880-238c-41f2-83a9-6ab1bfa36647",
-          "draftVersion": 1,
-          "revisionId": "c634fd48-b5e7-4316-a2f5-84eead0ea231",
-          "reviewId": "b3e74892-4047-4660-9dd1-d5a0a9c9a5ef"
-        },
-        {
-          "key": "mo.faisca.f-pistas.basic.1",
-          "activityId": "b6bf3fb7-1482-579c-9d0b-a194526cd1ba",
-          "draftId": "f0c0941b-1008-591b-9466-f30f2c6e45ed",
-          "previewId": "31140e63-c9f9-4234-9de4-ffd94cb4c542",
-          "draftVersion": 1,
-          "revisionId": "2e39fa77-eba9-43f1-856a-fc0ff5dc52cd",
-          "reviewId": "30f43bc7-194b-4a7f-a4ea-e79f641dd3f0"
-        },
-        {
-          "key": "mo.faisca.f-chance.basic.1",
-          "activityId": "457088a7-2d11-51ac-8e44-d680501202e8",
-          "draftId": "304e61d3-e6e3-5d8d-bb43-95be26f7ab1d",
-          "previewId": "ba31da0f-e6b4-43b9-a780-50d3e1c01c85",
-          "draftVersion": 1,
-          "revisionId": "b19329cc-07dc-4649-bd05-3b22926046ee",
-          "reviewId": "44f8a505-5042-4156-933f-75aad36fd21a"
-        },
-        {
-          "key": "mo.faisca.f-tempo.basic.1",
-          "activityId": "5174a8ac-82ec-5c77-8fba-bcf6dc9d0b84",
-          "draftId": "3b194ab0-0552-5dff-a61b-e934d3d87343",
-          "previewId": "ed10673b-3523-4682-99f6-2df115c32913",
-          "draftVersion": 1,
-          "revisionId": "e8ec5017-a285-4e3f-b380-0a8ac03a2581",
-          "reviewId": "c4d6d003-41fc-4b82-bdae-e9daf168dc89"
-        },
-        {
-          "key": "mo.faisca.f-montagem.basic.1",
-          "activityId": "0c50525a-c711-5be5-a431-12d7d6c36f21",
-          "draftId": "ba0cd2be-cb8e-51d7-a9b4-c5394d7f8da2",
-          "previewId": "f5b1b4cc-a067-473b-a72f-c23967013b6e",
-          "draftVersion": 1,
-          "revisionId": "df2a3d12-35cd-4481-abbe-31a20aa9ab82",
-          "reviewId": "d10b6587-a089-4602-95a9-02b53a53369d"
-        },
-        {
-          "key": "mo.faisca.oficina-pecas.basic",
-          "activityId": "17e38fe0-dc63-52b9-9e44-8ab7cad35951",
-          "draftId": "93d385f9-0ecf-5b34-b7a7-29bdf3301d85",
-          "previewId": "0d753c4c-e5e7-48c4-af97-f463d01635de",
-          "draftVersion": 1,
-          "revisionId": "952c31b9-8bbb-494e-9860-8486b9de6c3c",
-          "reviewId": "caab4c9b-bb67-450f-9cad-50472d623d7a"
+          "key": "mo.faisca.jogo.basic.13",
+          "activityId": "181c5997-3072-5ddf-b2ab-6e9c3a1bdc4f",
+          "draftId": "90db9feb-a995-5300-8b7c-b0b423f2420b",
+          "draftVersion": 4,
+          "revisionId": "63411c3a-efb3-460c-9f2c-287f741f04f3"
         }
       ]
     },
@@ -405,194 +221,124 @@
       "profile": "faisca",
       "kind": "bibliotecas",
       "state": "published",
-      "version": 2,
+      "version": 5,
       "testUrl": "https://admin-staging-f8fe.up.railway.app/admin/bibliotecas/biblioteca/0ca87dac-986b-59fb-8030-bdd49a04d9b4/testar",
       "files": [
-        {
-          "path": "docs/aulas-interativas/faisca/bibliotecas/matematica-olimpica/importacao/matematica-faisca-intermediario-01.json",
-          "sourceInputHash": "26983cc6876509ca3b38d69c6ad247b7150dc40727ec8ecfa02facce745d51b6"
-        }
+        "docs/aulas-interativas/faisca/bibliotecas/matematica-olimpica/importacao/matematica-faisca-intermediario-02.json"
       ],
       "items": [
         {
-          "key": "mo.faisca.f-contar.intermediate.1",
-          "activityId": "1951b3cd-0fcf-536a-85a1-186323198399",
-          "draftId": "37162d78-6fda-5858-ac79-b1b940273d58",
-          "previewId": "d17ea89f-c1cf-4aaf-a477-b02f1538b0b5",
-          "draftVersion": 1,
-          "revisionId": "2ea819d0-9647-46e2-82f9-11e82f67be47",
-          "reviewId": "cae86d2c-a395-47aa-b494-25aa48abbb35"
+          "key": "mo.faisca.jogo.intermediate.01",
+          "activityId": "e807484d-67a3-5d4c-b55a-68c68e586094",
+          "draftId": "29b14939-1c2e-518c-8def-7b0c73cf2d29",
+          "draftVersion": 3,
+          "revisionId": "c720e458-3af8-4a30-bf1b-9e739c42b535"
         },
         {
-          "key": "mo.faisca.f-contar.intermediate.2",
-          "activityId": "62be2cdd-4556-5528-ae61-7e6bb9c45876",
-          "draftId": "0f92038a-49b9-54e9-a630-836a1e62a88f",
-          "previewId": "f5b0e432-d3e4-4cec-a53c-d041d72f04e2",
-          "draftVersion": 1,
-          "revisionId": "862935e8-977c-477a-97cf-10c64574e20e",
-          "reviewId": "70132613-4fb8-4fa4-b1c8-4210d7d1d49f"
+          "key": "mo.faisca.jogo.intermediate.02",
+          "activityId": "07c24d97-0d38-5343-baa3-b19928732347",
+          "draftId": "8dccee02-9571-556a-8d41-590b2d5ae1c4",
+          "draftVersion": 3,
+          "revisionId": "00e26849-75a7-40ca-9f7f-c29584f352b8"
         },
         {
-          "key": "mo.faisca.f-contar.intermediate.3",
-          "activityId": "6cd8b5ad-e0f1-5211-8364-b7a67a967d7b",
-          "draftId": "0d4c257e-ace9-58cf-a4f4-fff328d3f760",
-          "previewId": "9f648a43-fda5-48a8-973e-f4a594b4d914",
-          "draftVersion": 1,
-          "revisionId": "efc4b517-496a-48b5-9e47-50c9fbdcd2a4",
-          "reviewId": "cf3136a4-4b4b-424c-a7ef-ac404a954bc7"
+          "key": "mo.faisca.jogo.intermediate.03",
+          "activityId": "2f03d8e9-8134-5f4d-8de5-38a597ad582a",
+          "draftId": "3c074482-4a1f-5baa-a0ae-406a7dd76e70",
+          "draftVersion": 3,
+          "revisionId": "23f548f7-9da0-4cc2-a2c2-e6cfe4da4ba3"
         },
         {
-          "key": "mo.faisca.f-contar.intermediate.4",
-          "activityId": "6d5f5a91-337a-5762-a966-0d12930e599b",
-          "draftId": "c3c17f53-b6a4-56a5-8587-8d19cfbb2745",
-          "previewId": "dc1308a1-314d-410d-bbf1-f218d6e6971b",
-          "draftVersion": 1,
-          "revisionId": "b0beb7f6-94e6-4d64-ba10-8db208e939fe",
-          "reviewId": "8ef7636e-c4a7-46d4-a772-84f4e61c7332"
+          "key": "mo.faisca.jogo.intermediate.04",
+          "activityId": "ee651771-9ea1-5781-9ab8-17341a98d172",
+          "draftId": "a0711861-06dd-5436-af7f-a6ef16a3273f",
+          "draftVersion": 3,
+          "revisionId": "07bf55bd-5eab-477e-bf6a-89788122ea20"
         },
         {
-          "key": "mo.faisca.f-operar.intermediate.1",
-          "activityId": "5e655ddc-2317-57bf-97ad-93f37bb73d96",
-          "draftId": "bc8fd137-6ffe-5500-934a-d3c1432db9f4",
-          "previewId": "b2e1dc36-2600-4614-ad95-1360eee6d5d6",
-          "draftVersion": 1,
-          "revisionId": "f0b5c1ed-6be2-4fac-95a3-e88a4eeb9658",
-          "reviewId": "a02e2aeb-2d2e-48f7-bca1-6563a22f04df"
+          "key": "mo.faisca.jogo.intermediate.05",
+          "activityId": "368c880a-ec21-5895-ac15-c718a276062b",
+          "draftId": "6af1a1b2-8ead-5314-88eb-07e15555b1ba",
+          "draftVersion": 3,
+          "revisionId": "cd238c2f-5531-4c52-bf15-caf17d15ed3a"
         },
         {
-          "key": "mo.faisca.f-operar.intermediate.2",
-          "activityId": "743419aa-f46a-5593-abf7-253662b02a81",
-          "draftId": "145717fa-5b9b-545f-8ca5-e407ceeacc05",
-          "previewId": "83a365aa-efc8-45a6-b428-72a8c03c72fc",
-          "draftVersion": 1,
-          "revisionId": "84e71fdc-8f9f-4fb4-ad8f-506a76a2f349",
-          "reviewId": "acc12fa4-a9b3-4999-8a80-e1d134e8e6fd"
+          "key": "mo.faisca.jogo.intermediate.06",
+          "activityId": "8bf627ca-61af-5b73-8de5-2c01f32efab3",
+          "draftId": "1c517c5a-2f7a-5c52-8a93-ac5c39f9d9e3",
+          "draftVersion": 3,
+          "revisionId": "770fa328-e2e0-4f1e-90a9-54421d7c5032"
         },
         {
-          "key": "mo.faisca.f-operar.intermediate.3",
-          "activityId": "865a9525-0d1d-53e4-b52f-e6a4b14f6abe",
-          "draftId": "7107aac0-7f5e-5ee6-868b-152554b95c92",
-          "previewId": "97a77ec0-df7b-4114-b920-3b8d08bd6663",
-          "draftVersion": 1,
-          "revisionId": "2847a2ed-8b65-4a0e-9256-2934f6ce4eea",
-          "reviewId": "0628c300-322f-4c30-a629-e64a94719fcb"
+          "key": "mo.faisca.jogo.intermediate.07",
+          "activityId": "c3a2f63e-2c35-5421-a52d-f006690c2c25",
+          "draftId": "2f98a2c5-7763-558b-b913-9bd39ef656ea",
+          "draftVersion": 3,
+          "revisionId": "717fb6bd-5762-4188-bc90-6b1bced6b9bc"
         },
         {
-          "key": "mo.faisca.f-operar.intermediate.4",
-          "activityId": "d40baf4a-6786-5737-98fc-d7e06d5a6f07",
-          "draftId": "33dcc1d8-0cdf-543d-b2ab-b4cec6e90a06",
-          "previewId": "1c756c19-124f-4701-a456-d7c28e13a37b",
-          "draftVersion": 1,
-          "revisionId": "207503fb-5d83-42b4-807a-d96c9daf7655",
-          "reviewId": "ade530c5-d296-4bdf-8cfb-6379478c17b6"
+          "key": "mo.faisca.jogo.intermediate.08",
+          "activityId": "dc9e7d54-5403-5a81-9a75-1db1f5d67d7e",
+          "draftId": "91c72b77-5f40-5a4c-9b62-1097a2ecd9d7",
+          "draftVersion": 3,
+          "revisionId": "11d609f6-d64d-43ca-bb1f-7f5dde9dfaa7"
         },
         {
-          "key": "mo.faisca.f-padrao.intermediate.1",
-          "activityId": "c39321c6-52e9-5779-bacf-1f1d740d00de",
-          "draftId": "846b62bb-924d-5f87-a542-6c0c73773731",
-          "previewId": "588fa156-eb87-48fb-acec-d1f2924c4273",
-          "draftVersion": 1,
-          "revisionId": "9b2b5775-e1e4-41dc-8643-abcb98d3d475",
-          "reviewId": "48f3b60b-18a5-4787-84b0-62322567d76f"
+          "key": "mo.faisca.jogo.intermediate.09",
+          "activityId": "96f5cf15-8788-5334-b20b-4eecbd86166b",
+          "draftId": "333c8cc8-2e8b-57b8-9603-c68ff2e440f8",
+          "draftVersion": 3,
+          "revisionId": "887b2b8a-27f8-44f3-a121-10308e1ad30a"
         },
         {
-          "key": "mo.faisca.f-padrao.intermediate.2",
-          "activityId": "5f3275a2-489e-5b51-ba6f-a7fe27ec128b",
-          "draftId": "fba9cdd0-8f44-5a56-ba44-6d69db7df97f",
-          "previewId": "6e627db9-cc87-40ba-b775-55745f2a980b",
-          "draftVersion": 1,
-          "revisionId": "e62188da-1e39-4ead-9931-02d9649d078d",
-          "reviewId": "f8205e89-4065-4e90-a41f-50d7504730ca"
+          "key": "mo.faisca.jogo.intermediate.10",
+          "activityId": "b8c9ba04-a843-5c05-9feb-c4da78b3d87f",
+          "draftId": "5884b77f-c7d1-53fc-a44d-c7848bba02a0",
+          "draftVersion": 3,
+          "revisionId": "c3379f60-1a52-40e2-8caf-600401653777"
         },
         {
-          "key": "mo.faisca.f-padrao.intermediate.3",
-          "activityId": "71919072-e908-57cf-85ec-f34c11e175d6",
-          "draftId": "086a782a-0b9a-5c25-868d-a4d4dba044fd",
-          "previewId": "7bfa6aaa-35fc-46c9-b0a4-139c0ebb7eae",
-          "draftVersion": 1,
-          "revisionId": "2175c59f-4cea-4c3d-86bf-db71954e7b3e",
-          "reviewId": "cda3493f-09f2-4ab4-85c3-d196f52e5b56"
+          "key": "mo.faisca.jogo.intermediate.11",
+          "activityId": "b06e810f-2c9f-5b34-b7c1-4099fc2c2c59",
+          "draftId": "01c472ca-f673-5c13-beeb-805209998105",
+          "draftVersion": 3,
+          "revisionId": "09d08969-00d0-41ef-b850-c3b30f2a214d"
         },
         {
-          "key": "mo.faisca.f-padrao.intermediate.4",
-          "activityId": "593d2518-aac4-5ec9-b08c-545d6fd1471c",
-          "draftId": "7564c622-2291-520c-bd6d-ee987bdc6f65",
-          "previewId": "ebfc1a40-fb41-4d59-8ca3-d364ab806f48",
-          "draftVersion": 1,
-          "revisionId": "475b0150-913d-41cc-9370-40e6466257c3",
-          "reviewId": "8a75b4b5-d120-44cf-ad39-98357935aa43"
+          "key": "mo.faisca.jogo.intermediate.12",
+          "activityId": "85b5d5e5-7226-5517-a85a-08676dfd657f",
+          "draftId": "877a8949-d403-5d27-a344-9f265386e8cd",
+          "draftVersion": 3,
+          "revisionId": "4b642f0b-aaf2-49e8-ad89-fbbadff5d459"
         },
         {
-          "key": "mo.faisca.f-forma.intermediate.1",
-          "activityId": "c0fb1a7c-34f6-50e1-aef8-815f22a8d2bc",
-          "draftId": "d5b2750d-48c1-5ce5-840d-5fa9d2dca301",
-          "previewId": "9193a5ba-8001-441a-b95a-b5cc974eecf6",
-          "draftVersion": 1,
-          "revisionId": "de6268ce-8546-407d-9d2d-9bfaf0ace4dd",
-          "reviewId": "7d392ca3-2cc8-4df1-8575-737993f2b60d"
-        },
+          "key": "mo.faisca.jogo.intermediate.13",
+          "activityId": "7a47500a-f8e6-5521-8054-87a52b0a880f",
+          "draftId": "ac99cac9-81f1-500f-8770-46600a89119f",
+          "draftVersion": 3,
+          "revisionId": "64a86f67-d976-4007-8a5c-96e8af26ea29"
+        }
+      ]
+    },
+    {
+      "id": "69cf80bc-3574-5436-ae97-baba93890f17",
+      "slug": "matematica-faisca-desafio-final",
+      "title": "Matemática · Faísca · Desafio final",
+      "profile": "faisca",
+      "kind": "desafios",
+      "state": "published",
+      "version": 4,
+      "testUrl": "https://admin-staging-f8fe.up.railway.app/admin/bibliotecas/biblioteca/69cf80bc-3574-5436-ae97-baba93890f17/testar",
+      "files": [
+        "docs/aulas-interativas/faisca/matematica-olimpica/desafios/importacao/matematica-faisca-desafio-final.json"
+      ],
+      "items": [
         {
-          "key": "mo.faisca.f-caminho.intermediate.1",
-          "activityId": "1895c226-1abc-5ff8-a152-8667f5d91036",
-          "draftId": "4b18bf54-0041-54c3-9d1f-6e2fff6d85af",
-          "previewId": "52302470-17ba-45c5-a36c-932726863bac",
-          "draftVersion": 1,
-          "revisionId": "334c9046-b625-4f58-aa70-3e09f015590e",
-          "reviewId": "63fe733b-8856-45ea-9a92-1ae264b865d8"
-        },
-        {
-          "key": "mo.faisca.f-medida.intermediate.1",
-          "activityId": "633f1682-f5fe-54c1-9c14-624a10821f76",
-          "draftId": "7ae45346-9ac3-514e-9777-0cef70466225",
-          "previewId": "69124b54-55e5-4677-959e-6010256477b4",
-          "draftVersion": 1,
-          "revisionId": "20e62fd2-d5fd-4295-aac6-be1b0ac98eca",
-          "reviewId": "4e2f89a1-e601-40d5-b3c0-952506069dd5"
-        },
-        {
-          "key": "mo.faisca.f-pistas.intermediate.1",
-          "activityId": "7a04efad-dab1-5802-9020-6eca5848bc64",
-          "draftId": "7b1bb828-afd9-5780-bb3e-5d4cac59c518",
-          "previewId": "ebadb019-594d-4ec8-94b6-72fe386449e9",
-          "draftVersion": 1,
-          "revisionId": "46070ae6-20a8-4fee-9b70-7520aa78fae7",
-          "reviewId": "c0e20e35-de22-42ad-91fd-93aa6eef9011"
-        },
-        {
-          "key": "mo.faisca.f-chance.intermediate.1",
-          "activityId": "96ca15a1-8f93-55c3-94ac-054583195e1b",
-          "draftId": "102aad52-8f39-56e8-b5f2-ca7c946be48c",
-          "previewId": "6a5804eb-622f-4b45-8145-e4d63c3d4990",
-          "draftVersion": 1,
-          "revisionId": "a662b9a3-6d03-4a15-b600-90faf1dd2e78",
-          "reviewId": "5b6f95dd-95cc-4f9c-8c2b-cdb195cbafc1"
-        },
-        {
-          "key": "mo.faisca.f-tempo.intermediate.1",
-          "activityId": "d0f6ee01-7a60-5226-91eb-3dd841ba214d",
-          "draftId": "ffeca313-5839-5a6a-aaaa-ff84613e5d95",
-          "previewId": "76272ecd-a59c-40b8-9d43-c99d14f1a97f",
-          "draftVersion": 1,
-          "revisionId": "62cdf806-b477-430e-989c-963a0ae0fac2",
-          "reviewId": "c11c6ebf-1728-4f1a-b2a1-aa2f974370a0"
-        },
-        {
-          "key": "mo.faisca.f-montagem.intermediate.1",
-          "activityId": "62f52c7f-c59b-5a86-9afc-1b85d99a3fab",
-          "draftId": "103369df-0cb7-5b59-a18d-5373ecc06454",
-          "previewId": "0ce9e9f1-dc80-4dae-bad2-ee571c3b4f43",
-          "draftVersion": 1,
-          "revisionId": "cb77b89b-ce4a-42ab-a40a-a5e1f4f1992d",
-          "reviewId": "79f80fa1-ffcd-49b5-a6e6-4cb57d0c8493"
-        },
-        {
-          "key": "mo.faisca.oficina-pecas.intermediate",
-          "activityId": "419706de-cc9a-58d6-98d0-4cf18bb83430",
-          "draftId": "c6b2ebf3-6262-5133-8240-64aa6484585b",
-          "previewId": "704ee0ab-3bc6-42df-a83e-65927a24f788",
-          "draftVersion": 1,
-          "revisionId": "84313462-0c83-4f3c-b3cc-db2a188885b3",
-          "reviewId": "2f3849d7-80d7-45a9-88c2-6a2594bd57ec"
+          "key": "matematica-faisca-desafio-final",
+          "activityId": "b4099122-1c9e-5d63-a272-df842f59c0ab",
+          "draftId": "08b8e08e-a8a4-5f8e-b54c-ba49792b3f7c",
+          "draftVersion": 3,
+          "revisionId": "a9d3986a-5744-471c-8932-93d500722cc9"
         }
       ]
     }

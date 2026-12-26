@@ -134,6 +134,7 @@ assert.deepEqual(
   [
     'f53c45b632b72b800916840432781e6a1ddd6d1af76d5aec5f87fef2ae556519',
     '5cc54dbe3b41a559b3d7674b6ef1064c92c3737717e4f342516fc83f63d387f9',
+    'cfd7250ab7e06d3e4c365f1034c3d8bd34b7f8f918fa2a7a21e4d4af8ebccdb3',
   ],
 )
 assert.ok(readJournal().some((row) => row.tag === '0202_talented_loners'))

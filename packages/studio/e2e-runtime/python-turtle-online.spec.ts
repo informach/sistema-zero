@@ -388,12 +388,19 @@ test('o executor da rodada antiga do Turtle não muda a partida nova no servidor
   await expect(online(a.page).locator('details pre')).toHaveText('protocol')
   expect(a.sent.inputs).toBe(inputs)
   // Na tela de `b`, a tartaruga 1 não andou para a direita (ou já saiu com a saída de `a`).
+  // Com a saída de `a`, a tela da rodada pode trocar no documento de `b`: o quadro que saiu
+  // conta como tartaruga ausente, e a fase de `b` logo abaixo confere que ela segue na partida.
   for (let sample = 0; sample < 5; sample++) {
-    const seen = await centroid(secondB, 1)
+    const seen = await centroid(secondB, 1).catch((erro: unknown) => {
+      if (secondB.isDetached()) return null
+      throw erro
+    })
     if (seen) expect(seen.x).toBeLessThan(after.x + 1)
     await b.page.waitForTimeout(300)
   }
   await expectPhase(b, 'playing', 1_000)
-  await online(b.page).getByRole('button', { name: 'Sair da sala' }).click()
+  // Quem ficou assume a sala. Só sair deixava a partida sem anfitrião até expirar e
+  // prendia a vaga da dupla nos próximos ensaios.
+  await online(b.page).getByRole('button', { name: 'Encerrar a sala' }).click()
   await expectPhase(b, 'closed')
 })

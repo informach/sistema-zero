@@ -278,7 +278,7 @@
     "casos": [
       {
         "cena": 7,
-        "prompt": "Abra as colunas e compare os totais.",
+        "prompt": "Toque em Entrega e depois em Total. Qual loja cobra menos?",
         "hints": [
           "Avance até aparecer o total em reais.",
           "Sem a entrega, olhe só a coluna do preço."
@@ -591,7 +591,7 @@
       },
       {
         "cena": 16,
-        "prompt": "Avance para hoje e compare as maçãs.",
+        "prompt": "Toque em Hoje. Compare quantas maçãs as mesmas dez fichas compram.",
         "hints": ["Leia a linha de baixo.", "Pense nos outros preços da feira."],
         "rever": "Com as mesmas dez fichas, Dedé separou um grupo de fichas para cada maçã. Avance uma coluna por vez.",
         "config": {
@@ -1358,7 +1358,7 @@
     "casos": [
       {
         "cena": 33,
-        "prompt": "Abra o final e compare com o começo.",
+        "prompt": "Toque em Depois. Compare o preço da ação no frio e no verão.",
         "hints": [
           "Compare o número de cada linha com as dez do começo.",
           "Lembre da sorveteria no verão e no frio."
@@ -1495,7 +1495,7 @@
     "casos": [
       {
         "cena": 37,
-        "prompt": "Abra o frete e compare os totais.",
+        "prompt": "Toque em Frete e depois em Total. Compare as duas lojas.",
         "hints": ["Veja o que a entrega acrescentou.", "Desconfie de quem exige segredo e pressa."],
         "rever": "Com a avó, Debinha olhou o frete antes de correr atrás do anúncio. Avance uma coluna por vez.",
         "config": {

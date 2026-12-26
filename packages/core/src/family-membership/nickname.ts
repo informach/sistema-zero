@@ -14,7 +14,7 @@ export const ADULT_NICKNAME_MAX = 24
 export const FAMILY_WELCOME_AUDIENCES = ['just_me', 'me_and_child_now', 'child_later'] as const
 export type FamilyWelcomeAudience = (typeof FAMILY_WELCOME_AUDIENCES)[number]
 
-/** Como a resposta aparece para a pessoa. `child_later` é legado: não é mais oferecido. */
+/** Como a resposta aparece para a pessoa. */
 export const FAMILY_WELCOME_AUDIENCE_LABELS: Readonly<Record<FamilyWelcomeAudience, string>> = {
   just_me: 'Aprender e criar',
   me_and_child_now: 'Acompanhar uma criança',
@@ -29,20 +29,27 @@ export const FAMILY_WELCOME_AUDIENCE_LABELS: Readonly<Record<FamilyWelcomeAudien
 export const FAMILY_WELCOME_PURPOSES = ['aprender', 'criar', 'acompanhar'] as const
 export type FamilyWelcomePurpose = (typeof FAMILY_WELCOME_PURPOSES)[number]
 
-/** O que fica gravado: quem marca acompanhar uma criança vai cadastrá-la; os outros, só para si. */
+/** O que fica gravado: só adia o cadastro quem marcou acompanhar e pediu para fazer depois. */
 export function welcomeAudienceForPurposes(
   purposes: ReadonlySet<FamilyWelcomePurpose>,
+  timing?: FamilyWelcomeAudience | null,
 ): FamilyWelcomeAudience | null {
   if (purposes.size === 0) return null
-  return purposes.has('acompanhar') ? 'me_and_child_now' : 'just_me'
+  if (!purposes.has('acompanhar')) return 'just_me'
+  return timing === 'child_later' ? 'child_later' : 'me_and_child_now'
 }
 
 /** A resposta gravada de volta nas marcações (quem volta às boas-vindas vê o que escolheu). */
 export function purposesForWelcomeAudience(
   audience: FamilyWelcomeAudience | null,
+  saved?: readonly FamilyWelcomePurpose[],
 ): Set<FamilyWelcomePurpose> {
-  if (audience === 'me_and_child_now') return new Set(['aprender', 'acompanhar'])
-  if (audience === 'just_me' || audience === 'child_later') return new Set(['aprender'])
+  if (saved?.length) return new Set(saved)
+  // Contas anteriores à gravação das escolhas ordenadas também podem ter adiado.
+
+  if (audience === 'me_and_child_now' || audience === 'child_later')
+    return new Set(['aprender', 'acompanhar'])
+  if (audience === 'just_me') return new Set(['aprender'])
   return new Set()
 }
 

@@ -43,7 +43,7 @@ import defaultCases from './visionario-pratica.json'
 
 const same = (a, b) => a.join() === b.join()
 const styles = `
-.evo,.prices,.deadlines,.splitset,.target,.tradeZone,.bags{width:100%;color:#152b4f;font:850 clamp(14px,1.28vw,19px)/1.2 Nunito;position:relative}
+.evo,.prices,.deadlines,.splitset,.target,.tradeZone,.bags{width:100%;color:#152b4f;font:850 clamp(14px,1.28vw,19px)/1.2 var(--font-nunito,Nunito),sans-serif;position:relative}
 .evo>div:first-child,.target>div:first-child,.bookBuy,.moneyRail,.bags,.prices,.splitset>div,.deadlines>div,.soldGoods,.soldGoods>div{display:flex;align-items:center;gap:8px;justify-content:space-between}
 .evo>div:first-child b,.deadlines b{color:var(--dark)}.evo strong,.deadlines strong{color:#006b55}
 .evo>svg{width:100%;height:clamp(102px,15vh,167px);display:block;overflow:visible}
@@ -69,7 +69,7 @@ const styles = `
 
 #play .evo>svg{height:auto;max-height:13.6vh}
 #play .evo{width:min(100%,54vh);margin:0 auto}
-.trial{padding:14px;background:var(--paper);border:1px solid var(--edge);border-radius:18px;display:grid;gap:10px;text-align:center;color:#15294f;font:800 17px/1.25 Nunito}
+.trial{padding:14px;background:var(--paper);border:1px solid var(--edge);border-radius:18px;display:grid;gap:10px;text-align:center;color:#15294f;font:800 17px/1.25 var(--font-nunito,Nunito),sans-serif}
 .trial section,.trial .adjust{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:9px}
 .trial .adjust{grid-template-columns:auto 1fr auto}
 .trial p{margin:0!important;font-size:15px!important;color:#334968}
@@ -122,7 +122,7 @@ const styles = `
 #library .sourcesLab{display:grid;gap:12px}
 #library .sourcesLab section,.savedCase{padding:14px;border-radius:16px;background:var(--paper);border:1px solid var(--edge);text-align:left}
 #library .sourcesLab section>small{display:block;font-weight:900;color:var(--dark);margin-bottom:8px;font-size:15px}
-#library .sourcesLab p,#library .savedCase p{margin:12px 0 0;font:800 17px/1.28 Nunito;color:#243857}
+#library .sourcesLab p,#library .savedCase p{margin:12px 0 0;font:800 17px/1.28 var(--font-nunito,Nunito),sans-serif;color:#243857}
 #library .filePick{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 #library .filePick button{border-radius:12px;margin:0;padding:6px;min-height:44px;font-size:16px;line-height:1.12}
 #library .filePick button.active{background:var(--berry);border-color:var(--berry);color:white}

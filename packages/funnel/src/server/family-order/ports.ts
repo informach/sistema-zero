@@ -4,10 +4,6 @@ import type {
   ComponentFulfillmentReceipt,
   EarlyExitAcceptanceRecord,
   FamilyExtraRefusalCode,
-  FamilyLibraryOfferList,
-  FamilyLibraryOfferLookupRequest,
-  FamilyLibraryOfferLookupView,
-  FamilyLibraryOfferPageQuery,
   LicenseEarlyEndCommand,
   LicenseEarlyEndReceipt,
   PartialRefundCommand,
@@ -220,12 +216,6 @@ export interface FamilyPackageCatalog {
       coverage: FamilyQuoteCoverage
     }>,
   ): Promise<FamilyPricingQuote>
-  /**
-   * A vitrine das bibliotecas avulsas (ofertas `family_v2` ativas de cada biblioteca selecionada,
-   * com mensal e 12 meses). Lista vazia é resposta de verdade; Catalog fora = indisponível.
-   */
-  libraryOffers(query: FamilyLibraryOfferPageQuery): Promise<FamilyLibraryOfferList>
-  libraryOffer(input: FamilyLibraryOfferLookupRequest): Promise<FamilyLibraryOfferLookupView>
 }
 /**
  * O Pix de uma cobrança única do pedido, lido do Payments para a família pagar pela conta

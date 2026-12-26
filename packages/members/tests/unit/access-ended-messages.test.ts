@@ -334,7 +334,7 @@ describe('SendAccessEndedMessagesService', () => {
     })
     expect(messaging.sent[1]).toMatchObject({
       templateKey: 'gift-bonus-days-adult',
-      variables: { link: 'https://app.test/cursos' },
+      variables: { link: 'https://app.test/aprender' },
     })
     expect(sent.has(`e-1|${expiresOnKey(expiresAt)}|gift_bonus_days`)).toBe(true)
   })

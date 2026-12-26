@@ -226,6 +226,7 @@ export const recipe = z.strictObject({
                 'comemorar',
                 'pular',
                 'bater-asas',
+                'pulo-com-a-mao',
                 'vestir-meia',
                 'calcar-tenis',
                 'joinha-cima',
@@ -444,9 +445,11 @@ export function prepare(e: Entry, r: Recipe, out: string, draft: boolean) {
     stops,
     draft ? (e.c.duracaoEstimadaS ?? Math.max(5, e.texto.split(/\s+/).length / 2.5)) : undefined,
     r.dialogos,
-    isSpark(e) && !!e.c.duracaoEstimadaS,
+    (isSpark(e) || (e.faixa === 'explorador' && !CURSOS_DA_CENA_VIVA.includes(e.curso))) &&
+      !!e.c.duracaoEstimadaS,
     margin,
     e.curso === 'olitef-faisca-fundamentos' ||
+      e.faixa === 'explorador' ||
       CURSOS_DA_CENA_VIVA.includes(e.curso) ||
       (e.curso === 'matematica-olimpica-faisca' && e.c.aula >= 3),
     r.tratamentoVoz,
@@ -981,7 +984,7 @@ export function prepare(e: Entry, r: Recipe, out: string, draft: boolean) {
       if (g.pose === 'pular' && (!g.segundos || g.segundos < 0.55))
         throw Error('Reserve ao menos 0,55 s para o gesto pular')
       if (g.pose === 'palma') cue('palma', t, r.som.palma, g.junto)
-      if (['bater-asas', 'vestir-meia', 'calcar-tenis'].includes(g.pose)) {
+      if (['bater-asas', 'pulo-com-a-mao', 'vestir-meia', 'calcar-tenis'].includes(g.pose)) {
         if (!g.segundos || g.segundos < 1)
           throw Error('Reserve ao menos um segundo para o gesto ' + g.pose)
         check(t - 0.22, t + g.segundos, g.ator, g.junto)

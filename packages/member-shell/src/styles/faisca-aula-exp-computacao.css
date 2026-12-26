@@ -215,14 +215,27 @@
   width: 36px;
   height: 36px;
 }
-.ix-mapa > div:has(span) > svg,
-.ix-clube .ix-trem span:has(svg + svg) svg:first-child {
+.ix-clube .ix-mapa > div:has(> .ix-bot) > svg {
   position: absolute;
   top: -12px;
   right: 0;
   width: 28px;
   height: 28px;
   z-index: 2;
+}
+.ix-clube .ix-trem span[data-passou="true"] {
+  background: #ffe3a4;
+}
+.ix-clube .ix-trem span[data-aqui="true"] {
+  background: #fff6d7;
+  box-shadow: inset 0 0 0 3px #315ae5;
+}
+.ix-clube .ix-trem span > svg:first-child:not(.ix-trenzinho) {
+  position: absolute;
+  top: 3px;
+  width: 29px;
+  height: 29px;
+  stroke-width: 2.6;
 }
 .ix-clube .ix-trem {
   width: 100%;
@@ -234,10 +247,13 @@
   border-radius: 20px;
 }
 .ix-clube .ix-trem span {
+  height: 91px;
   background: #f8fdff;
   border-bottom: 6px double #507aa7;
 }
 .ix-clube .ix-trem svg.ix-trenzinho {
+  align-self: end;
+  margin-bottom: 3px;
   width: min(58px, 92%);
   height: auto;
   animation: ix-aparece 0.3s both;
@@ -391,30 +407,13 @@
   fill: #81da93;
   color: #19785f;
 }
-.ix-caixa {
-  display: flex;
-  align-items: end;
-  gap: 18px;
+.ix-clube .ix-desenho > .ix-caixa {
+  width: min(100%, 300px);
+  height: auto;
 }
-.ix-caixa > div {
-  position: relative;
-  display: grid;
-  place-items: center;
-  border: 5px solid #8e4f24;
-  width: 122px;
-  height: 95px;
-  border-radius: 15px;
-  background: #f8bf71;
-}
-.ix-caixa > div:after {
-  content: "";
-  position: absolute;
-  bottom: 0;
-  width: 100%;
-  height: 32%;
-  background: #e8923d;
-  border-top: 4px solid #8e4f24;
-  z-index: 2;
+.ix-clube .ix-paisagem:is([data-cena="fora"], [data-cena="dentro"], [data-cena="torres"]) {
+  font-weight: 700;
+  line-height: 1.4;
 }
 .ix-clube .ix-trilha {
   align-items: center;
@@ -441,81 +440,43 @@
   padding: 12px;
   border-radius: 14px;
 }
-.ix-palco {
-  position: relative;
-  width: 100%;
-  height: 158px;
-}
 .ix-paisagem:is([data-cena="mar"], [data-cena="ceu"]) {
   padding: 0;
 }
-.ix-palco[data-fundo="mar"] {
-  background: linear-gradient(#ace4fc 74%, #4daed7 74%);
-}
-.ix-palco[data-fundo="vazio"] {
-  background: #dde8f7;
-}
-.ix-palco svg,
-.ix-balao {
-  position: absolute;
-}
-.ix-sol {
-  right: 10%;
-  top: 16%;
-  width: 48px;
-  height: 48px;
-  fill: #ffdd59;
-  color: #b96c18;
-}
-.ix-nuvem {
-  left: 22%;
-  top: 16%;
-  fill: white;
-  color: #5296c2;
-  width: 80px;
-  height: 50px;
-}
-.ix-navio {
-  left: 10%;
-  bottom: 14%;
-  height: 62px;
-  width: 62px;
-  color: #173460;
-  fill: #ff9862;
-}
-.ix-balao {
-  left: 46%;
-  bottom: 17%;
-  background: #ff7189;
-  border: 4px solid #822e4c;
-  border-radius: 55% 55% 50% 50%;
-  width: 49px;
-  height: 55px;
-}
-.ix-balao:after {
-  content: "";
-  position: absolute;
-  left: 9px;
-  bottom: -19px;
-  width: 24px;
-  height: 16px;
-  background: #ffbe6c;
-  border: 3px solid #86451d;
+.ix-clube .ix-desenho > .ix-teatro {
+  width: min(100%, 450px);
+  height: auto;
 }
 [data-fim="true"] .ix-navio {
-  animation: ix-navegar 2s ease-in-out both;
+  transform: translateX(208px);
+  animation: ix-navegar 1.9s ease-in-out both;
 }
 [data-fim="true"] .ix-balao {
+  transform: translateY(-78px);
   animation: ix-subir 1.6s ease-out both;
 }
 @keyframes ix-navegar {
+  from {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(104px, -5px);
+  }
   to {
-    left: 68%;
+    transform: translate(208px, 0);
   }
 }
 @keyframes ix-subir {
+  from {
+    transform: translate(0, 0);
+  }
   to {
-    bottom: 59%;
+    transform: translate(0, -78px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-fim="true"] :is(.ix-navio, .ix-balao) {
+    animation: none;
   }
 }
 @keyframes ix-aparece {

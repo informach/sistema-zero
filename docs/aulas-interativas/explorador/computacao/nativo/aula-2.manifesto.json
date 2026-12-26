@@ -33,12 +33,12 @@
                 "prompt": "Leve o robô até a bandeira com três setas.",
                 "hints": [
                   "Ponha o dedo no robô e conte as casas até a bandeira.",
-                  "Quantas casas o robô precisa subir? E quantas andar para o lado?"
+                  "Quantas casas o robô precisa subir? E quantas precisa andar para a direita?"
                 ],
                 "config": {
                   "mechanic": "aula_exp_computacao",
                   "cena": "entrega",
-                  "historia": "No clube, a gente brinca de robô: o Dedé é o robô e faz exatamente o que mandam, nem mais nem menos. “Robô, anda um pouquinho!” E olha só: ele foi andando até bater na parede! Um pouquinho não diz quanto. Por isso o robô do clube só entende setas, e cada seta vale uma casa do chão. A ponta da seta mostra para onde ele vai. Agora o Dedé quer chegar à cesta de bolas. Mostre o caminho com o dedo no ar, junto com a Debinha, uma casa de cada vez. Três casas: duas para a frente e uma para o lado! Será que dá para chegar começando pelo lado? Dá, sim! A ordem das setas mudou, e ele chegou à mesma cesta. Um lugar pode ter mais de um caminho.",
+                  "historia": "No clube, a gente brinca de robô: o Dedé é o robô e faz exatamente o que mandam, nem mais nem menos. “Robô, anda um pouquinho!” E olha só: ele foi andando até bater na parede! Um pouquinho não diz quanto. Por isso o robô do clube só entende setas, e cada seta vale uma casa do chão. A ponta da seta mostra para onde ele vai. Aqui, a seta para cima faz o Dedé subir uma casa. A outra leva o Dedé uma casa para a direita. Agora o Dedé quer chegar à cesta de bolas. Ponha o dedo no Dedé. Que caminho você faria até a cesta? Mostre com o dedo, uma casa de cada vez. Três casas: duas para cima e uma para a direita! Será que dá para chegar começando pela direita? Dá, sim! Uma para a direita e duas para cima. A ordem das setas mudou, e ele chegou à mesma cesta. Um lugar pode ter mais de um caminho.",
                   "titulo": "Passos de robô"
                 },
                 "solution": {
@@ -66,7 +66,7 @@
                 "config": {
                   "mechanic": "aula_exp_computacao",
                   "cena": "obra",
-                  "historia": "Cada seta leva o robô para a casa do lado ou da frente. Só que hoje alguém deixou uma caixa de brinquedos bem no meio do chão. A Debinha mostrou as mesmas setas de antes, e o Dedé começou a andar: uma casa, e na segunda, opa, parou na frente da caixa. “Então eu jogo o plano inteiro fora e começo de novo?” Calma, Zappy, não precisa. A gente segue o plano seta por seta, com o dedo, até achar a primeira que não deu certo. Aponte a seta em que o robô parou. A segunda! A primeira funcionou e pode ficar. E o que você mudaria para ele passar longe da caixa? Dá para trocar a ordem: depois da primeira casa, ele vai para o lado e só então segue em frente. Chegou à cesta! Agora é a sua vez! Leve o robô até a bandeira com três setas.",
+                  "historia": "Cada seta leva o robô uma casa. O Dedé vai até a cesta. Mas hoje alguém deixou uma caixa de brinquedos no caminho. A Debinha mostrou as mesmas setas de antes, e lá foi ele: deu um passo e... opa, parou! “Então eu jogo o plano inteiro fora e começo de novo?” Calma, Zappy, não precisa. A gente segue o plano seta por seta, até achar o erro. Aponte a seta em que o robô parou. A segunda! A primeira fica. E o que você mudaria para ele passar longe da caixa? Dá para trocar a ordem: sobe, vai para a direita e sobe. Chegou à cesta! Agora é a sua vez! Leve o robô até a bandeira. Toque em Direita ou Cima até colocar três setas. Toque em Testar. Depois, aparece uma pedra. Teste as setas que já estão lá. Troque a seta marcada e teste de novo!",
                   "titulo": "A caixa no caminho"
                 },
                 "solution": {

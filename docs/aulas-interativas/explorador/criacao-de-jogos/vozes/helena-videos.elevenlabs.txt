@@ -80,7 +80,7 @@
 
 [reassuring, encouraging voice] Olhe primeiro como eu faço.
 
-[confident, clear, unhurried voice] Para mudar alguém de lugar, o jogo precisa parar. Eu toco em Começo, o botão azul com a setinha que volta. Agora eu ponho o dedo no foguete, levo até outra casa e solto. Eu vou deixar nesta casa.
+[confident, clear, unhurried voice] Para mudar alguém de lugar, o jogo precisa parar. Eu toco em Começo, o botão com a setinha que volta. Agora eu ponho o dedo no foguete, levo até outra casa e solto. Eu vou deixar nesta casa.
 
 [interested, animated voice] Mas, no seu jogo, você pode escolher a casa que quiser!
 
@@ -94,7 +94,7 @@
 
 [pleased, lively voice] Agora ele chegou!
 
-[upbeat, encouraging voice] Agora é a sua vez! Toque em Começo, o botão azul. Leve o foguete com o dedo para a casa que você quiser. Pode ser a mesma casa que eu escolhi ou outra. Aperte Rodar, o botão verde.
+[upbeat, encouraging voice] Agora é a sua vez! Toque em Começo, o botão com a setinha que volta. Leve o foguete com o dedo para a casa que você quiser. Pode ser a mesma casa que eu escolhi ou outra. Aperte Rodar, o botão verde.
 
 [reassuring, encouraging voice] Se ele não chegar, conte as casas até o foguete. Depois, mude o número do segundo Andar. Se o foguete ficou lá em cima, a seta do último Andar também precisa mudar. Rode de novo!
 
@@ -710,7 +710,7 @@
 
 [interested, animated voice] Falta saber quantas casas são. No alto é difícil de contar.
 
-[confident, clear, unhurried voice] Eu toco em Começo, o botão azul.
+[confident, clear, unhurried voice] Eu toco em Começo, o botão branco com a setinha que volta.
 
 [interested, animated voice] Agora, sim! A gente conta a partir do foguete. Conte comigo: uma... duas... três... quatro!
 
@@ -718,7 +718,7 @@
 
 [pleased, lively voice] Ele passou por cima do cachorro e parou em cima da estrela! As bolinhas brancas na mesa mostram o caminho que ele fez.
 
-[upbeat, encouraging voice] Agora é a sua vez! Abra a gaveta azul, a da seta. Toque no Andar, o das pegadas. Toque em Começo, o botão azul. Conte as casas do foguete até a estrela. Toque no número do segundo Andar. Escolha o quatro. Aperte Rodar, o botão verde. O foguete parou em cima da estrela? Toque em Verificar projeto.
+[upbeat, encouraging voice] Agora é a sua vez! Abra a gaveta azul, a da seta. Toque no Andar, o das pegadas. Toque em Começo, o botão branco com a setinha que volta. Conte as casas do foguete até a estrela. Toque no número do segundo Andar. Escolha o quatro. Aperte Rodar, o botão verde. O foguete parou em cima da estrela? Toque em Verificar projeto.
 
 [long pause]
 
@@ -756,7 +756,7 @@
 
 [pleased, lively voice] Missão completa! Agora você vai mudar a estrela de lugar e consertar o voo. Olhe primeiro como eu faço.
 
-[confident, clear, unhurried voice] Para mexer na mesa, o jogo precisa parar. Eu toco em Começo, o botão azul com a setinha que volta. Eu ponho o dedo na estrela e levo uma casa para a frente. No seu jogo, você pode escolher a casa que quiser!
+[confident, clear, unhurried voice] Para mexer na mesa, o jogo precisa parar. Eu toco em Começo, o botão branco com a setinha que volta. Eu ponho o dedo na estrela e levo uma casa para a frente. No seu jogo, você pode escolher a casa que quiser!
 
 [curious] Os blocos continuam iguais. O foguete ainda acerta a estrela?
 
@@ -770,7 +770,7 @@
 
 [reassuring, encouraging voice] Quando não dá certo, a gente olha onde ele parou, muda uma coisa e testa outra vez. Se quiser um desafio extra, faça sinos tocarem antes da subida, como uma contagem. O Tocar mora na gaveta rosa.
 
-[upbeat, encouraging voice] Agora é a sua vez! Toque em Começo, o botão azul. Leve a estrela com o dedo para a casa que você quiser. Pode ser a mesma casa que eu escolhi ou outra. Aperte Rodar e veja onde o foguete para.
+[upbeat, encouraging voice] Agora é a sua vez! Toque em Começo, o botão branco com a setinha que volta. Leve a estrela com o dedo para a casa que você quiser. Pode ser a mesma casa que eu escolhi ou outra. Aperte Rodar e veja onde o foguete para.
 
 [reassuring, encouraging voice] Se ele não chegar, falta um pedaço do caminho.
 

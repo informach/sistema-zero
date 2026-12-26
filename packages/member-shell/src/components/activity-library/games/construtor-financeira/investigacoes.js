@@ -63,7 +63,7 @@ export const investigationStyles = `
 #play .meterTitle:has(.monthKey){width:100%;padding-inline:4px;gap:12px}
 #play .contrastLab .legend,#library .contrastLab .legend{display:flex;gap:4px;align-items:center;justify-content:space-between;font-size:clamp(14px,1.06vw,18px);flex-wrap:wrap}
 #play .contrastLab .legend b:only-child{color:#50309f}
-#play .chart,#library .chart{margin:auto;height:clamp(96px,14.5vh,150px);font:800 13px Nunito,sans-serif;max-width:100%}
+#play .chart,#library .chart{margin:auto;height:clamp(96px,14.5vh,150px);font:800 13px var(--font-nunito,Nunito),sans-serif;max-width:100%}
 #library .chart{height:150px}
 #play .resultFile{background:var(--paper);border-color:var(--edge);font-size:clamp(17px,1.48vw,22px)}
 #play .resultFile div{border-color:var(--edge);color:var(--dark)}

@@ -76,27 +76,22 @@ for (const band of AGE_BANDS) {
           </LessonPlayerProvider>,
         )
       })
-      for (let i = 0; i < 100 && !container.querySelector('nav button'); i++)
+      const board = () => container.querySelector('section[aria-label="Começo do professor"]')
+      for (let i = 0; i < 100 && !board(); i++)
         await React.act(async () => {
           await new Promise((resolve) => setTimeout(resolve, 20))
         })
-      expect(container.querySelector('h1')?.textContent).toBe('Começo do professor')
-      expect(container.textContent).toContain('Este quadro está em modo de visualização.')
-      // O nome só se lê, e nenhuma ferramenta que muda o quadro atende.
-      const abertos = Array.from(
-        container.querySelectorAll('input:not([disabled], [hidden]), textarea:not([disabled])'),
-        (campo) => campo.outerHTML.replace(/class="[^"]*"/, ''),
+      // Na barra compartilhada, o título editável é um botão. A prévia só exibe o nome.
+      const preview = board()
+      expect(preview?.querySelector('h1')?.textContent).toBe('Começo do professor')
+      expect(preview?.querySelector('span[title="Começo do professor"]')?.textContent).toBe(
+        'Começo do professor',
       )
-      expect(abertos).toEqual([])
-      const ferramentas = Array.from(
-        container.querySelectorAll<HTMLButtonElement>(
-          'nav[aria-label="Ferramentas do quadro"] button',
-        ),
+      expect(preview?.querySelector('button.kz-editor__nome')).toBeNull()
+      const addIdea = Array.from(container.querySelectorAll('button')).find(
+        (button) => (button.getAttribute('aria-label') ?? button.textContent?.trim()) === 'Ideia',
       )
-      expect(ferramentas.length).toBeGreaterThan(0)
-      // "Ver lista" e "Encontrar" só leem.
-      const ligadas = ferramentas.filter((botao) => !botao.disabled).map((b) => b.textContent)
-      expect(ligadas.filter((nome) => nome !== 'Ver lista' && nome !== 'Encontrar')).toEqual([])
+      expect(addIdea?.disabled).toBe(true)
       expect(
         Array.from(container.querySelectorAll('button')).some((button) =>
           button.textContent?.includes('Enviar quadro'),

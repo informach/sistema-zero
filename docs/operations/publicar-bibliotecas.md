@@ -19,7 +19,8 @@ leva só as telas: **texto e questão novos aparecem depois de importar e public
 São milhares de atividades, e o gateway aceita 20 publicações por minuto: conte umas 3 horas e meia para
 4 mil. O roteiro já segura o ritmo (`comRitmo`). Numa aba em segundo plano o Chrome atrasa os relógios:
 deixe a aba à vista ou, melhor, use `publicar-bibliotecas.mjs`, na mesma pasta: ele roda no Node, abre uma
-aba só dele no Chrome já logado (com porta de depuração) e pode parar e recomeçar.
+aba só dele no Chrome já logado (com porta de depuração) e pode parar e recomeçar. Se o Chrome
+descartar essa aba por falta de memória, ele abre outra e repete o mesmo pedido.
 
 No fim, rode `node docs/aulas-interativas-tecnico/qa/recibo-das-bibliotecas.mjs lista.json`: ele só lê o
 Admin, confere se cada atividade dos arquivos está publicada com o título certo e se nenhuma que saiu

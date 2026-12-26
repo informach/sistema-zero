@@ -19,7 +19,8 @@ from json_editorial import salvar_json
 TELA = (1366, 965)
 MEDIDAS = A.RAIZ / 'scripts/cursos/estudio/explorador-medidas.json'
 CAPTURA = A.RAIZ / '.cache/estudio-aulas/explorador.json'
-# O primeiro bloco tocado na gaveta entra aqui; no projeto aberto, ele encosta no canto da mesa.
+# O primeiro bloco tocado na gaveta entra aqui; no projeto aberto, ele encosta no canto da mesa. A captura com a peça
+# `entrada` traz o lugar medido, e a com a peça `cena`, o do cenário: os números fixos são os da tela de antes de 25/12/2026.
 ENTRADA = (168, 184)
 A.PREFIXO = 'explorador-cv-'
 MESA_COR = '#e9eef6'
@@ -48,26 +49,37 @@ def lixeira(x, y):
 
 
 def gerar(slug, pecas):
+    novo = 'cena' in pecas
     m = {'cena': CENA, 'cena-pronta': CENA_PRONTA}
+    for nome in m:
+        if nome in pecas:
+            c = pecas[nome]
+            m[nome] = [round(c['x'], 2), round(c['y'], 2), round(c['w'] / A.PALCO[0], 5)]
     comeco = next(c for n, c in pecas.items() if n.startswith('bloco-um-0'))
     x0, y0, *_ = A.contorno(comeco['d'][0])
     # A coluna larga das gavetas empurra a mesa junto.
     folga = max(0, pecas['escolhida-Quando']['w'] - 72)
     dx, dy = ENTRADA[0] + folga - x0, ENTRADA[1] - y0
+    if 'entrada' in pecas:
+        dx, dy = (pecas['entrada'][k] - v for k, v in (('x', x0 + 1), ('y', y0 + 1)))
     for nome, c in pecas.items():
         inteiro = f'{slug}-{A.simples(nome)}'
         solto = nome.split('-')[0] in ('bloco', 'menu', 'campo', 'item')
         if not c:
             raise SystemExit(f'Peça sem desenho: {nome}')
+        if nome in m:
+            continue
         if not c['d']:
             m[inteiro] = [round(v, 2) for v in (c['x'] + dx * solto, c['y'] + dy * solto, c['w'], c['h'])]
         elif nome.startswith('base-'):
             i, mesa = caixa_da_mesa(c['d'])
             if mesa:
                 x, y, w, h = (mesa[k] for k in 'xywh')
+                if novo:        # a bancada passa por baixo da barra, das gavetas e do jogo: os pontinhos só aparecem no meio
+                    x, y, w = pecas['gaveta-Quando']['x'], pecas['gaveta-Quando']['y'], pecas['cena']['x'] - pecas['gaveta-Quando']['x'] - 18
                 pontos = ''.join(f'M{a} {b}h.01' for b in range(round(y) + 15, round(min(y + h, TELA[1])), 24) for a in range(round(x) + 20, round(x + w), 24))
                 c['d'].insert(i + 1, dict(t='path', a=dict(d=pontos), fill='none', stroke='#d3dcea', sw=1.6, cap='round', join='miter', dash=None, op=1, m=[1, 0, 0, 1, 0, 0]))
-            A.da_tela(inteiro, c, m, caixa=(0, 0, *TELA), depois=lixeira(669, 680))
+            A.da_tela(inteiro, c, m, caixa=(0, 0, *TELA), depois='' if novo else lixeira(669, 680))
         elif nome.startswith('gaveta-'):
             # Aberta, a gaveta ganha o anel azul em volta do quadrado dela, na coluna.
             q = pecas['escolhida-' + nome.split('-', 1)[1]]
@@ -80,6 +92,9 @@ def gerar(slug, pecas):
             # O painel não traz o fundo dele: sem isso, o nome do personagem de antes aparece por baixo do novo.
             fundo = f'<rect x="{A.n(c["x"])}" y="{A.n(c["y"])}" width="{A.n(c["w"])}" height="{A.n(c["h"])}" fill="#1b2547"/>'
             A.da_tela(inteiro, c, m, antes=fundo)
+        elif nome == 'envio' and novo:
+            # A sombra da janela passa um pouco da borda de baixo.
+            A.da_tela(inteiro, c, m, caixa=(c['x'], c['y'], c['w'], c['h'] + 10))
         elif nome in ('palco', 'pronto'):
             fundo = [q for q in c['d'] if q['t'] == 'caixa' and q['w'] > 500]
             c['d'] = [*fundo[:1], fundo[-1], *[q for q in c['d'] if q not in fundo]]

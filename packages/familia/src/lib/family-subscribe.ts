@@ -1,6 +1,4 @@
-import { ActivityLibrarySlugSchema } from '@sistemazero/core/activity-library'
 import type {
-  FamilyAccountLibraryQuoteView,
   FamilyAccountSubscribeOrderRequest,
   FamilyAccountSubscribeOrderView,
   FamilyAccountSubscribeQuoteView,
@@ -20,30 +18,9 @@ import { phoneDigits } from '@sistemazero/ui/phone'
 type Quote = FamilyAccountSubscribeQuoteView
 type Order = FamilyAccountSubscribeOrderView
 export type CourseCreditOption = Quote['courseCredits'][number]
-/** O que o aceite e a garantia precisam de cada parte: vale para o pacote e para a biblioteca. */
+/** O que o aceite e a garantia precisam de cada parte do pedido. */
 type TermsComponent = Pick<Quote['components'][number], 'componentId' | 'terms' | 'guaranteeDays'>
 export type CheckoutTerms = { components: readonly TermsComponent[] }
-/** A biblioteca avulsa é UMA parte: o mesmo aceite e a mesma garantia do pacote. */
-export const libraryTerms = (quote: FamilyAccountLibraryQuoteView): CheckoutTerms => ({
-  components: [quote.component],
-})
-
-/**
- * A biblioteca escolhida na vitrine (`/conta/biblioteca?biblioteca=&slug=&plano=`): só navegação.
- * O funil confere de novo que ela está à venda naquela condição e que a família ainda não a tem.
- */
-export function readLibraryPurchase(params: {
-  biblioteca?: unknown
-  slug?: unknown
-  plano?: unknown
-}): { libraryId: string; slug: string; plano: FamilyPackagePlan } | null {
-  const { biblioteca, slug, plano } = params
-  if (typeof biblioteca !== 'string' || !UUID.test(biblioteca)) return null
-  const parsedSlug = ActivityLibrarySlugSchema.safeParse(slug)
-  if (!parsedSlug.success || typeof plano !== 'string' || !isFamilyPackagePlan(plano)) return null
-  return { libraryId: biblioteca.toLowerCase(), slug: parsedSlug.data, plano }
-}
-
 /** A condição vinda da porta (`?plano=`); sem ou desconhecida, começa no mensal. */
 export function readSubscribePlan(raw: unknown): FamilyPackagePlan {
   const value = Array.isArray(raw) ? raw[0] : raw
@@ -329,7 +306,7 @@ const PHASE_COPY: Record<OrderPhase, { title: string; text: string }> = {
   },
   done: {
     title: 'Assinatura liberada',
-    text: 'Tudo certo. A assinatura da família já está valendo.',
+    text: 'Sua assinatura inclui o Família e o Kids. Você pode começar pelos seus cursos e cadastrar as crianças agora ou mais tarde.',
   },
   review: {
     title: 'A equipe está conferindo o seu pedido',
@@ -345,11 +322,7 @@ const PHASE_COPY: Record<OrderPhase, { title: string; text: string }> = {
   },
 }
 
-/**
- * O que o pedido compra: o pacote (`/conta/assinar`), uma biblioteca avulsa (`/conta/biblioteca`)
- * ou o ingresso de uma oficina (`/conta/oficina`).
- */
-export type OrderKind = 'subscription' | 'library' | 'workshop' | 'workshop-group' | 'extra'
+export type OrderKind = 'subscription' | 'workshop' | 'workshop-group' | 'extra'
 
 /** A criança extra depois de assinar (Mesa da família, lote 6: Compras › Crianças extras). */
 const EXTRA_PHASE_COPY: Partial<Record<OrderPhase, { title: string; text: string }>> = {
@@ -378,17 +351,6 @@ const WORKSHOP_PHASE_COPY: Partial<Record<OrderPhase, { title: string; text: str
   },
 }
 
-const LIBRARY_PHASE_COPY: Partial<Record<OrderPhase, { title: string; text: string }>> = {
-  activating: {
-    title: 'Pagamento confirmado',
-    text: 'Estamos liberando a biblioteca na conta da família. Pode deixar esta tela aberta.',
-  },
-  done: {
-    title: 'Biblioteca liberada',
-    text: 'Tudo certo. A biblioteca da família já está valendo.',
-  },
-}
-
 const WORKSHOP_GROUP_PHASE_COPY: Partial<Record<OrderPhase, { title: string; text: string }>> = {
   activating: {
     title: 'Pagamento confirmado',
@@ -404,18 +366,15 @@ const WORKSHOP_GROUP_PHASE_COPY: Partial<Record<OrderPhase, { title: string; tex
   },
 }
 
+const copyByKind: Record<OrderKind, Partial<typeof PHASE_COPY>> = {
+  subscription: PHASE_COPY,
+  workshop: WORKSHOP_PHASE_COPY,
+  'workshop-group': WORKSHOP_GROUP_PHASE_COPY,
+  extra: EXTRA_PHASE_COPY,
+}
+
 export function phaseCopy(kind: OrderKind, phase: OrderPhase): { title: string; text: string } {
-  const own =
-    kind === 'library'
-      ? LIBRARY_PHASE_COPY[phase]
-      : kind === 'workshop'
-        ? WORKSHOP_PHASE_COPY[phase]
-        : kind === 'workshop-group'
-          ? WORKSHOP_GROUP_PHASE_COPY[phase]
-          : kind === 'extra'
-            ? EXTRA_PHASE_COPY[phase]
-            : undefined
-  return own ?? PHASE_COPY[phase]
+  return copyByKind[kind][phase] ?? PHASE_COPY[phase]
 }
 
 /** A turma escolhida na vitrine das oficinas (`/conta/oficina?turma=`): só navegação. */

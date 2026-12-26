@@ -104,10 +104,8 @@ await runKidsComponentBrowser(
   },
   async ({ novaPagina, origin, artifacts }) => {
     const falhas = []
-    const conferir = async (page, faixa) => {
-      for (const [tela, cena, nome, quais, { vista, abrir, tocar = [], ate } = {}] of ROTEIROS) {
-        if (so && !so.includes(tela)) continue
-        if (quais && !quais.includes(faixa)) continue
+    const conferir = async (page, faixa, roteiros) => {
+      for (const [tela, cena, nome, , { vista, abrir, tocar = [], ate } = {}] of roteiros) {
         for (const [medida, largura, altura] of TELAS) {
           if (ate && largura > ate) continue
           try {
@@ -232,11 +230,23 @@ await runKidsComponentBrowser(
     // Três faixas por vez, cada uma na sua página: uma por vez passava de 50 minutos no CI.
     const fila = FAIXAS.filter((faixa) => !soFaixa || soFaixa.includes(faixa))
     const seguir = async () => {
-      const page = await novaPagina()
-      page.setDefaultTimeout(8000)
       for (let faixa = fila.shift(); faixa; faixa = fila.shift()) {
         const antes = Date.now()
-        await conferir(page, faixa)
+        const roteiros = ROTEIROS.filter(
+          ([tela, , , quais]) => (!so || so.includes(tela)) && (!quais || quais.includes(faixa)),
+        )
+        // Cada navegação monta a aplicação inteira. Libera o contexto a cada quatro cenas
+        // para não acumular centenas de documentos em três abas simultâneas no CI.
+        const porPagina = 4
+        for (let i = 0; i < roteiros.length; i += porPagina) {
+          const page = await novaPagina()
+          try {
+            page.setDefaultTimeout(8000)
+            await conferir(page, faixa, roteiros.slice(i, i + porPagina))
+          } finally {
+            await page.context().close()
+          }
+        }
         console.log(`${faixa}: ${Math.round((Date.now() - antes) / 1000)} s`)
       }
     }

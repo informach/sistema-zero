@@ -14,7 +14,6 @@ import {
 } from './account-authority'
 import type { AccountCourseCredit } from './account-course-credit'
 import type { AccountExtra } from './account-extra'
-import type { AccountLibrary } from './account-library'
 import type { AccountSubscribe } from './account-subscribe'
 import { familyOrderErrorResponse } from './http-errors'
 import type { RecurringRiders } from './recurring-riders'
@@ -56,9 +55,7 @@ export type AccountSession = Readonly<{ email: string | null }>
  * `course-credit-authorization-revoke` ("Se quem contrata for o outro adulto, o titular autoriza
  * o uso do benefício"). Assinatura do pacote pela conta ("Um único pacote, vendido por duas
  * portas"): `subscribe-quote` (a cotação), `subscribe-order` (o pedido, Pix ou cartão, com o
- * crédito do curso aceito) e `subscribe-status` (acompanhar o pedido e pagar o Pix). Biblioteca
- * avulsa ("avulsos para não assinantes"): `library-offers` (a vitrine) e `library-quote` (a
- * cotação); o pedido e o estado são os da assinatura. Ingresso da oficina oficial (Etapa 4):
+ * crédito do curso aceito) e `subscribe-status` (acompanhar o pedido e pagar o Pix). Ingresso da oficina oficial (Etapa 4):
  * `workshop-quote` (reserva a vaga da criança e mostra o texto) e `workshop-order` (o pedido, Pix ou
  * cartão); o estado é o `subscribe-status`. Criança extra depois de assinar (Mesa da família, lote
  * 6): `extra-quote` e `extra-order`, só para quem paga a assinatura e com login recente; o estado é
@@ -81,7 +78,6 @@ export function familyAccountActions(
       | 'workshopGroupQuoteForAccount'
       | 'workshopGroupOrderForAccount'
     >
-    library: Pick<AccountLibrary, 'offersForAccount' | 'quoteForAccount'>
     /** A desistência da turma exclusiva no prazo (ausente: a ação não existe). */
     withdrawals?: Pick<WorkshopWithdrawals, 'withdrawForAccount'>
     /** A criança extra depois de assinar (ausente: as ações não existem). */
@@ -132,13 +128,6 @@ export function familyAccountActions(
     'subscribe-status': {
       run: (accountId, body, authority) =>
         deps.subscribe.statusForAccount(accountId, body, authority),
-    },
-    'library-offers': {
-      run: (accountId, body, authority) =>
-        deps.library.offersForAccount(accountId, body, authority),
-    },
-    'library-quote': {
-      run: (accountId, body, authority) => deps.library.quoteForAccount(accountId, body, authority),
     },
     'workshop-quote': {
       run: (accountId, body, authority) =>

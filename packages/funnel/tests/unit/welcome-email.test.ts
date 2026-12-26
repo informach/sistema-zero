@@ -166,7 +166,9 @@ describe('makeSendWelcome (boas-vindas de 1º acesso: e-mail + WhatsApp)', () =>
     await makeSendWelcome({ gateway: gw.gateway, communityUrl: COMMUNITY_URL, repo })(lead)
 
     expect(gw.calls.messages[0]?.input.templateKey).toBe('challenge-access-approved-adult')
-    expect(gw.calls.messages[0]?.input.variables?.link).toBe(`${COMMUNITY_URL}/cursos`)
+    expect(gw.calls.messages[0]?.input.variables?.link).toBe(
+      `${COMMUNITY_URL}/login?next=%2Faprender`,
+    )
     expect(gw.calls.messages[0]?.input.variables?.acao).toBe('Entrar e abrir o Desafio')
   })
 
@@ -241,7 +243,7 @@ describe('makeSendWelcome (boas-vindas de 1º acesso: e-mail + WhatsApp)', () =>
     expect(gw.calls.messages[0]?.input.channel).toBe('email')
   })
 
-  test('comprador RECORRENTE (is_new=false) → new-access SEM token, link p/ /cursos (e-mail + WhatsApp)', async () => {
+  test('comprador RECORRENTE (is_new=false) → new-access SEM token, volta para Aprender (e-mail + WhatsApp)', async () => {
     const { repo } = createFakeRepo()
     const gw = createFakeGateway()
     const lead = await registeredLead(repo, { isNew: false, userId: 'user-existing' })
@@ -251,7 +253,7 @@ describe('makeSendWelcome (boas-vindas de 1º acesso: e-mail + WhatsApp)', () =>
     // Já tem credenciais → NÃO pede token de senha.
     expect(gw.calls.passwordTokens).toHaveLength(0)
     expect(gw.calls.messages).toHaveLength(2)
-    const link = `${COMMUNITY_URL}/cursos`
+    const link = `${COMMUNITY_URL}/login?next=%2Faprender`
 
     const email = gw.calls.messages[0]
     expect(email?.input.templateKey).toBe('new-access')
@@ -283,7 +285,9 @@ describe('makeSendWelcome (boas-vindas de 1º acesso: e-mail + WhatsApp)', () =>
 
     expect(gw.calls.passwordTokens).toHaveLength(0)
     expect(gw.calls.messages[0]?.input.templateKey).toBe('kids-new-access')
-    expect(gw.calls.messages[0]?.input.variables?.link).toBe(`${COMMUNITY_URL}/minha-familia`)
+    expect(gw.calls.messages[0]?.input.variables?.link).toBe(
+      `${COMMUNITY_URL}/login?next=%2Fminha-familia`,
+    )
   })
 
   describe('curso para pais (a pessoa assiste, sem criança nem aparelho)', () => {
@@ -347,7 +351,7 @@ describe('makeSendWelcome (boas-vindas de 1º acesso: e-mail + WhatsApp)', () =>
       )
     })
 
-    test('Messaging sem a chave nova → kids-new-access com o mesmo link do curso', async () => {
+    test('Messaging sem a chave nova → new-access adulto com o mesmo link do curso', async () => {
       const { repo } = createFakeRepo()
       const gw = createFakeGateway()
       const sent: Array<{ templateKey: string; link?: string; key: string }> = []
@@ -376,9 +380,9 @@ describe('makeSendWelcome (boas-vindas de 1º acesso: e-mail + WhatsApp)', () =>
 
       expect(sent.map((s) => s.templateKey)).toEqual([
         'parents-course-access',
-        'kids-new-access',
+        'new-access',
         'parents-course-access',
-        'kids-new-access',
+        'new-access',
       ])
       expect(new Set(sent.map((s) => s.link))).toEqual(new Set([courseLink]))
     })
@@ -452,7 +456,7 @@ describe('makeSendWelcome (boas-vindas de 1º acesso: e-mail + WhatsApp)', () =>
         'new-access',
       ])
       expect(new Set(messaging.sent.map((m) => m.link))).toEqual(
-        new Set([`${COMMUNITY_URL}/minha-familia`]),
+        new Set([`${COMMUNITY_URL}/login?next=%2Fminha-familia`]),
       )
     })
 

@@ -492,7 +492,7 @@ Pranchas `Bibliotecas`, `Oficinas`, `Certificados` e `Percurso`; divergências e
   percurso continua o `CourseCollectionPreview` (só `listMyCourses`).
 - **Bibliotecas** (`learn/libraries/libraries-client.tsx`): chips "Olhando para" na cor da faixa
   (a página lê `getChildBandsReadonly` e passa `bands`, que também dispensa a leitura do resumo),
-  ladrilhos com "Incluído na sua assinatura"/"Avulsa" (`access`), a primeira biblioteca já aberta,
+  ladrilhos com "Incluído na sua assinatura" (`access`), a primeira biblioteca já aberta,
   tabela (nível, idade sugerida e "Para <nome>": as colunas somem sem `suggestedAges` ou
   `learnerProgress`), a ficha ao lado do `lg` (a primeira atividade já aberta; no celular, abaixo da
   tabela) com o guia (`GuidePanel semResumo`), e "Meus experimentos" em linhas.
@@ -918,7 +918,7 @@ Telas F1 a F7 do canvas. Documento: `docs/implantacao/escola/README.md`, seção
   encontro e total, e "Comprar o ingresso" (`ingressoDeOficinaHref` → `/conta/oficina?turma=`).
   Turma cheia fica sem o botão. Sem turma à venda, nada aparece.
 - **Compra** (`app/(app)/conta/oficina/page.tsx` + `WorkshopPurchaseClient`): mesma régua do
-  `/conta/biblioteca` (`readOwnCheckout`, `FamilySubscribeSetup`, `?pedido=` retoma). A família
+  `/conta/assinar` (`readOwnCheckout`, `FamilySubscribeSetup`, `?pedido=` retoma). A família
   escolhe a criança (diretório da família do member-shell) e "Reservar a vaga" faz a cotação: a
   vaga fica guardada para aquela criança (o resumo diz até quando). Cada criança tem a própria
   operação; voltar a ela devolve a MESMA reserva. O texto do ingresso aparece inteiro, com
@@ -1077,43 +1077,7 @@ armadilhas: `member-shell/CLAUDE.md` e `core/CLAUDE.md` (`allowExtensions` restr
 
 ## Oferta familiar única (24/12/2026)
 
-A aba Bibliotecas informa a inclusão na assinatura. O endereço antigo redireciona para a assinatura sem aproveitar os parâmetros da compra anterior. Só a Escola de Pais mantém compra avulsa por seis meses. Ver [regra e roteiro de promoção](../../docs/cursos-avulsos.md).
-
-## Histórico anterior a 24/12/2026 · Biblioteca avulsa pela conta: a vitrine e `/conta/biblioteca` (proposta Família, 05/12/2026)
-
-"Avulsos para não assinantes." Na aba Bibliotecas de atividades, depois das bibliotecas da
-criança, `LibraryOffers` (`components/familia/learn/libraries/library-offers.tsx`, só na sessão
-regular própria, `isOwnCheckoutSession` de `server/own-checkout.ts`) lê a vitrine da conta: um
-cartão por biblioteca com um link por condição à venda (`bibliotecaAvulsaHref` →
-`/conta/biblioteca?biblioteca=&slug=&plano=`). Assinante com o catálogo inteiro vê só "Incluído na
-sua assinatura". A busca e o botão "Ver mais bibliotecas" percorrem páginas limitadas, sem teto
-global nem fetch-all. Erro (inclusive venda fechada, `FAMILY_COMMERCE_ENABLED`) aparece com
-repetição explícita; não vira catálogo vazio. Página vazia com continuação mantém o botão.
-Viewer/SID original, busca e instância de leitura isolam páginas e ACKs tardios.
-- **Página** (`app/(app)/conta/biblioteca/page.tsx`): mesma régua de quem compra do `/conta/assinar`
-  (`readOwnCheckout`, que também preenche nome e telefone), `readLibraryPurchase` (UUID, slug pelo
-  `ActivityLibrarySlugSchema`, `mensal|anual`; fora disso, "Escolha a biblioteca"), `?pedido=` retoma
-  e `FamilySubscribeSetup` antes da primeira compra (a frase agora diz "Antes de comprar").
-- **Tela** (`LibraryPurchaseClient`): cotação da escolha, resumo com a garantia, quem paga, Pix ou
-  cartão, "Li e aceito os termos da compra" e "Comprar e pagar R$ X". A recusa da cotação ("Incluído
-  na sua assinatura.", "Esta biblioteca não está à venda nesta condição.") troca o formulário pela
-  frase, "Tentar de novo" e "Voltar às bibliotecas". O pedido vai à MESMA porta da assinatura
-  (`/api/familia/conta/assinatura/pedido|estado`) com `courseCredit: null`; `OrderStatus` com
-  `kind="library"` diz "Biblioteca liberada" e leva às bibliotecas.
-- **Sem duplicar o pagamento:** `components/familia/account/subscribe/checkout.tsx` tem as peças
-  comuns às duas compras (`Section`, `Choice`, `PayerSection`, `PaymentSection`, `TermsAcceptance`,
-  `useEfiCard`, `useCheckoutOrder` com a repetição pela MESMA chave e `OrderProgress`). O
-  `SubscribeClient` só guarda o que é da assinatura (condição, extras, crédito do curso). Nas regras,
-  `acceptancesOf`/`termsDocuments`/`guaranteeText` recebem `CheckoutTerms` (`libraryTerms` adapta a
-  cotação da biblioteca) e `phaseCopy(kind, fase)` substitui o `PHASE_COPY` exportado.
-- **BFF**: `POST /api/familia/conta/bibliotecas/{vitrine,cotacao}` (`libraryOffers`/`libraryQuote`
-  de `createFamilySubscribeRoutes`) → Gateway `/funnel/internal/family-account/library-offers|
-  library-quote`, com as mesmas recusas da assinatura (401, 403, 409 `SESSION_CHANGED`, corpo estrito
-  `{limit?, q?, after?}` e `{libraryId, slug, plano}`, resposta conferida pelo Core). A página
-  é 20 por padrão, até 50; o cursor da conta está vinculado à conta, família e busca atuais.
-- Testes: `tests/library-purchase.test.tsx` (regras, vitrine e compra) e o bloco "biblioteca
-  avulsa" de `tests/family-subscribe.test.ts`; `tests/library-offers-pagination.test.ts` isola a
-  fixture de UI que alcança 103 bibliotecas, preserva as duas condições e recusa ACK de outra vida.
+A aba Bibliotecas informa a inclusão na assinatura. O antigo checkout separado foi retirado. Só a Escola de Pais mantém compra avulsa por seis meses. Ver [regra e roteiro de promoção](../../docs/cursos-avulsos.md).
 
 ## Bibliotecas: a ficha da atividade (Etapa 3, 05/12/2026)
 
@@ -2789,7 +2753,7 @@ parciais globais de Next nos testes para simplificar essa borda.
 Meus experimentos aparece fora do catálogo de novos inícios, com páginas privadas
 e requalificação na abertura. Demo fecha callbacks de sessão antiga; prazos já
 vencidos exigem refresh antes de renderizar edição/jogo. Exportação usa o projeto
-salvo no formato nativo. As cinco ações de assinatura/biblioteca no BFF exigem
+salvo no formato nativo. As ações de assinatura no BFF exigem
 viewer e SID do documento, inclusive quando a conta é a mesma e só o cookie mudou.
 
 

@@ -262,7 +262,10 @@ export const oFogueteNaMesa3d: FalasDoCurso = {
       VIVA,
       'Falta saber quantas casas são. No alto é difícil de contar.',
       CALMA,
-      comeco('Eu toco em Começo, o botão azul.', 'O foguete volta para a casa dele, na mesa.'),
+      comeco(
+        'Eu toco em Começo, o botão branco com a setinha que volta.',
+        'O foguete volta para a casa dele, na mesa.',
+      ),
       VIVA,
       'Agora, sim! A gente conta a partir do foguete.',
       ve(
@@ -301,7 +304,10 @@ export const oFogueteNaMesa3d: FalasDoCurso = {
         'O segundo Andar some, como na mesa da criança.',
         abre('Abra a gaveta azul, a da seta.', 'mover'),
         toca('Toque no Andar, o das pegadas.', 'Andar', 'Ele encaixa embaixo do primeiro Andar.'),
-        comeco('Toque em Começo, o botão azul.', 'O foguete volta para a casa dele, na mesa.'),
+        comeco(
+          'Toque em Começo, o botão branco com a setinha que volta.',
+          'O foguete volta para a casa dele, na mesa.',
+        ),
         ve(
           'Conte as casas do foguete até a estrela.',
           'palco-mesa-3d',
@@ -508,7 +514,7 @@ export const oFogueteNaMesa3d: FalasDoCurso = {
       'Agora você vai mudar a estrela de lugar e consertar o voo. Olhe primeiro como eu faço.',
       CALMA,
       comeco(
-        'Para mexer na mesa, o jogo precisa parar. Eu toco em Começo, o botão azul com a setinha que volta.',
+        'Para mexer na mesa, o jogo precisa parar. Eu toco em Começo, o botão branco com a setinha que volta.',
         'O jogo para, e o foguete volta para a primeira casa.',
       ),
       ve(
@@ -563,7 +569,10 @@ export const oFogueteNaMesa3d: FalasDoCurso = {
       'Se quiser um desafio extra, faça sinos tocarem antes da subida, como uma contagem. O Tocar mora na gaveta rosa.',
       ...vez(
         'O quarto Andar some, e a estrela volta ao primeiro lugar.',
-        comeco('Toque em Começo, o botão azul.', 'O foguete está na primeira casa.'),
+        comeco(
+          'Toque em Começo, o botão branco com a setinha que volta.',
+          'O foguete está na primeira casa.',
+        ),
         ve(
           'Leve a estrela com o dedo para a casa que você quiser.',
           'estrela',

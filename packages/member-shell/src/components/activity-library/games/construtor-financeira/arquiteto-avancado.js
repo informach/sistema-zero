@@ -11,9 +11,9 @@ export const advancedStyles = `.cashDesk .soldGoods>div{flex-direction:column;ga
 .reasonTools{display:flex;align-items:center;gap:10px}
 #work .reasonTools{flex-wrap:wrap;justify-content:center;gap:9px}
 #work .reasonTools button{margin:0;font-size:clamp(15px,1.3vw,19px);min-height:43px}
-#work #proofResult{display:grid;gap:4px;padding:10px 14px;border:1px solid #8fcfbb;background:#e4fbf3;border-radius:15px;color:#104e41;font:750 clamp(14px,1.14vw,18px)/1.24 Nunito;overflow-wrap:anywhere}
+#work #proofResult{display:grid;gap:4px;padding:10px 14px;border:1px solid #8fcfbb;background:#e4fbf3;border-radius:15px;color:#104e41;font:750 clamp(14px,1.14vw,18px)/1.24 var(--font-nunito,Nunito),sans-serif;overflow-wrap:anywhere}
 #work #proofResult b{color:#00624d;font-weight:950}
-#work .budgetX{padding:11px 15px;width:100%;background:#f3f7fe;border:1px solid #c6d6ed;border-radius:16px;color:#263c61;display:grid;gap:9px;font:800 clamp(15px,1.31vw,20px)/1.2 Nunito}
+#work .budgetX{padding:11px 15px;width:100%;background:#f3f7fe;border:1px solid #c6d6ed;border-radius:16px;color:#263c61;display:grid;gap:9px;font:800 clamp(15px,1.31vw,20px)/1.2 var(--font-nunito,Nunito),sans-serif}
 .budgetX>div,.budgetX .lineV,.guarantee>div+div>div>div{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .budgetX>div strong,.budgetX b{font-weight:950;color:#142749}
 #work .lineV{position:relative;width:100%;height:16px;border-radius:6px;background:#dce5f3;gap:0;justify-content:flex-start;isolation:isolate}
@@ -34,7 +34,7 @@ export const advancedStyles = `.cashDesk .soldGoods>div{flex-direction:column;ga
 .meterPair span{display:flex;justify-content:space-between;flex-wrap:wrap;gap:2px}
 #work .useful .lineV{height:12px}
 .useful>div+div{font-size:.88em}
-#work .optionsX button{display:grid;gap:1px;flex:1;padding:6px 7px;border-radius:12px;font:800 1em Nunito;min-width:0}
+#work .optionsX button{display:grid;gap:1px;flex:1;padding:6px 7px;border-radius:12px;font:800 1em var(--font-nunito,Nunito),sans-serif;min-width:0}
 #work .optionsX button.active{background:#e5f8f0;border:2px solid #0d7f65;box-shadow:0 3px #0d7f65;color:#04664e}
 #work .optionsX button small{color:#155743;font-size:.85em}
 #work .optionsX button.active.over{background:#fff2e7;border-color:#b24a21;box-shadow:0 3px #b24a21;color:#852f14}

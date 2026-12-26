@@ -92,7 +92,7 @@ mock.module('@/server/creative-tools', () => ({
 }))
 mock.module('@/server/session', () => ({ getSession: async () => ({ id: 'adulto' }) }))
 mock.module('@/server/family-children', () => ({
-  readFamilyChildren: async () => criancas,
+  readFamilyChildren: async () => (falha('diretorio') ? null : criancas),
   readFrameChildren: async () =>
     falha('frame')
       ? { temCrianca: true, criancas: [] }
@@ -166,6 +166,8 @@ mock.module('@/server/guardian-management', () => ({
   },
 }))
 mock.module('@/server/members', () => ({
+  listParentCourses: () => resposta('pais', { viewMode: 'study', courses: cursosPais }),
+  listParentCatalog: () => resposta('catalogoPais', { courses: [] }),
   listMyCourses: () =>
     falha('cursos')
       ? Promise.reject(new Error('rede'))
@@ -184,7 +186,10 @@ mock.module('@/server/members', () => ({
   getTeacherThreadsUnreadReadonly: () => resposta('unread', { count: 1 }),
   listCatalog: () => resposta('catalog', { courses: [{ courseId: 'c1', courseSlug: 'curso' }] }),
   listSavedCoursesReadonly: () => resposta('saved', { courses: [{ courseId: 'c1' }] }),
-  getMyCourse: () => resposta('detail', null),
+  getMyCourse: (slug: string, options?: { parents: boolean }) => {
+    detalhe = { slug, parents: options?.parents }
+    return resposta('detail', null)
+  },
   getCourseNextStepReadonly: () => resposta('nextStep', null),
   getProfileAllowanceReadonly: () => resposta('allowance', { maxProfiles: 3 }),
 }))
@@ -339,7 +344,11 @@ async function inicio(): Promise<Home> {
   return home
 }
 
+let cursosPais: unknown[] = []
+let detalhe: unknown
 function reset() {
+  cursosPais = []
+  detalhe = null
   falhar.clear()
   chamadas.length = 0
   criancas = [
@@ -603,4 +612,54 @@ test('o Hub distingue bloqueio explícito, erro de sessão e indisponibilidade p
   reset()
   falhar.add('channels')
   expect((await inicio()).community.state).toBe('falhou')
+})
+
+test('duas compras para responsáveis sem filhos aparecem e a aula em andamento usa a vitrine correta', async () => {
+  reset()
+  criancas = []
+  const item = {
+    accessReason: 'direct-purchase',
+    courseId: 'pais',
+    courseSlug: 'curso-para-pais',
+    title: 'Para mim',
+    progress: { completedLessons: 0, totalLessons: 3 },
+    continueLessonId: null,
+  }
+  cursosPais = [
+    item,
+    { ...item, courseId: 'outro', courseSlug: 'segundo', continueLessonId: 'aula2' },
+  ]
+  const home = await inicio()
+  expect(home.myCourses).toHaveLength(2)
+  expect(home.nextCourse?.courseId).toBe('outro')
+  expect(detalhe).toEqual({ slug: 'segundo', parents: true })
+  expect(home.temCrianca).toBe(false)
+  expect(home.escola).toBeNull()
+})
+
+test('diretório fora não sugere cadastrar de novo e não tira o curso do adulto', async () => {
+  reset()
+  falhar.add('diretorio')
+  cursos = [
+    {
+      courseId: 'a',
+      courseSlug: 'adulto',
+      progress: { completedLessons: 0, totalLessons: 2 },
+      continueLessonId: null,
+    },
+  ]
+  const home = await inicio()
+  expect(home.diretorioFalhou).toBe(true)
+  expect(home.vagaParaCrianca).toBe(false)
+  expect(home.nextCourse?.courseId).toBe('a')
+  expect(home.boasVindas).toBeNull()
+})
+
+test('a vitrine para responsáveis indisponível não prova que a família só tem a escola', async () => {
+  reset()
+  falhar.add('pais')
+  const home = await inicio()
+  expect(home.cursosParaPaisFalharam).toBe(true)
+  expect(home.escola).toBeNull()
+  expect(home.children).toHaveLength(2)
 })

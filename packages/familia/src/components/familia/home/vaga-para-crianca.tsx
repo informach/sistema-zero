@@ -13,15 +13,16 @@ const DISPENSADO = 'sz-familia:vaga-para-crianca-dispensada'
  * InicioSemCrianca): a única porta para a experiência com crianças, sem presumir que a pessoa tem
  * uma. "Dispensar este aviso" esconde o cartão neste aparelho; cadastrar continua em Minha família.
  */
-export function VagaParaCrianca() {
+export function VagaParaCrianca({ viewerId }: { viewerId?: string }) {
+  const chave = viewerId ? `${DISPENSADO}:${viewerId}` : null
   const [dispensado, setDispensado] = useState(false)
   useEffect(() => {
     try {
-      setDispensado(window.localStorage.getItem(DISPENSADO) === '1')
+      setDispensado(chave !== null && window.localStorage.getItem(chave) === '1')
     } catch {
       // Sem o armazenamento do navegador, o aviso continua à vista.
     }
-  }, [])
+  }, [chave])
   if (dispensado) return null
   return (
     <section aria-labelledby="vaga-para-crianca" className="sz-card-sm flex flex-col gap-2.5 p-5">
@@ -36,7 +37,7 @@ export function VagaParaCrianca() {
           onClick={() => {
             setDispensado(true)
             try {
-              window.localStorage.setItem(DISPENSADO, '1')
+              if (chave) window.localStorage.setItem(chave, '1')
             } catch {
               // Dispensado só nesta visita.
             }

@@ -36,7 +36,6 @@ import {
 import {
   acessoNaFicha,
   andamentoDaCrianca,
-  etiquetaDoAcesso,
   idadeSugerida,
   nivelCurto,
   tomDaBiblioteca,
@@ -430,7 +429,6 @@ function ViewerLibrariesClient({
             <ul className="m-0 grid list-none grid-cols-[repeat(auto-fill,minmax(min(100%,9rem),1fr))] gap-4 p-0 max-sm:gap-3">
               {libraries.page.items.map((item, index) => {
                 const on = item.libraryId === libraryId
-                const etiqueta = etiquetaDoAcesso(item.access)
                 return (
                   <li key={item.libraryId} className="flex">
                     <button
@@ -456,14 +454,9 @@ function ViewerLibrariesClient({
                         {item.label ? (
                           <span className="text-[0.85rem] text-muted-foreground">{item.label}</span>
                         ) : null}
-                        {etiqueta ? (
-                          <span
-                            className={cn(
-                              'sz-tag max-w-full whitespace-normal py-0.5',
-                              etiqueta.tom === 'ok' && 'sz-tag-ok',
-                            )}
-                          >
-                            {etiqueta.texto}
+                        {item.access === 'included' ? (
+                          <span className="sz-tag sz-tag-ok max-w-full whitespace-normal py-0.5">
+                            Incluído na sua assinatura
                           </span>
                         ) : null}
                       </span>
