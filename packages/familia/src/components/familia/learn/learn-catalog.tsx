@@ -41,8 +41,8 @@ const FILTROS: readonly { value: FiltroDeAcesso; label: string }[] = [
 
 /**
  * O Aprender (Mesa da família, lote 4, prancha Aprender): o cabeçalho azul com a busca, as cinco
- * abas, "Continue assistindo" (o curso largo com a anotação e o da coluna), "Trilhas para você",
- * "Meus cursos" em capas, "Minha lista" e "A trilha das crianças" lado a lado e a tabela
+ * abas, "Continue assistindo" (o curso largo com a anotação e o da coluna), "Meus cursos"
+ * em capas, "Trilhas para você", "Minha lista" e "A trilha das crianças" lado a lado e a tabela
  * "Todos os cursos" com os filtros em linha. A busca, o acesso e a ordem moram na URL
  * (`?q=&acesso=&ordem=`, o hook `useCatalogFilters`); com uma busca, os blocos de cima saem e fica
  * a tabela. A falha de cada leitura aparece no lugar dela, nunca como lista vazia.

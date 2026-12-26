@@ -7,6 +7,25 @@ export function publicCourseCover(slug: string): string | null {
   return standaloneFamilyCourse(slug) ? `/marca/cursos/${slug}.jpg` : null
 }
 
+type FamilyCourseCard = { title: string; coverImageUrl: string | null } & (
+  | { courseSlug: string }
+  | { slug: string }
+)
+
+/** Dados de apresentação apenas. Mantém a capa cadastrada e todos os direitos lidos do Members. */
+export function presentFamilyCourse<T extends FamilyCourseCard>(
+  course: T,
+): Omit<T, 'title' | 'coverImageUrl'> & Pick<FamilyCourseCard, 'title' | 'coverImageUrl'> {
+  const slug = 'courseSlug' in course ? course.courseSlug : course.slug
+  const offer = standaloneFamilyCourse(slug)
+  if (!offer) return course
+  return {
+    ...course,
+    title: offer.title,
+    coverImageUrl: course.coverImageUrl ?? publicCourseCover(slug),
+  }
+}
+
 export function loginMetadata(next: unknown, publicUrl: string | undefined): Metadata {
   const login = { title: 'Entrar' }
   if (!publicUrl || !URL.canParse(publicUrl)) return login

@@ -2,7 +2,6 @@ import type { AgeBand } from '@sistemazero/core/age-bands'
 import type { LearnerTrackItemView, LearnerTracksView } from '@sistemazero/core/band-tracks'
 import type { SavedCourseView } from '@sistemazero/core/learning-identity'
 import { isCourseDone } from '@/lib/course-levels'
-import { publicCourseCover } from '@/lib/course-preview'
 import type { CatalogCourseView, CourseProgress } from '@/lib/types'
 
 /**
@@ -39,12 +38,7 @@ export function learnCoursesOf(
     ...course,
     progress: byId.get(course.courseId)?.progress ?? null,
     continueLessonId: byId.get(course.courseId)?.continueLessonId ?? null,
-    ...(options.forParents
-      ? {
-          forParents: true,
-          coverImageUrl: course.coverImageUrl ?? publicCourseCover(course.courseSlug),
-        }
-      : {}),
+    ...(options.forParents ? { forParents: true } : {}),
   }))
 }
 
