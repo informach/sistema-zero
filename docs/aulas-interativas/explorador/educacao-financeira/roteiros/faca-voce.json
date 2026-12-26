@@ -76,7 +76,7 @@
             "tipo": "pares",
             "itens": ["Bola por livro", "Livro por 3 reais", "Lanche no Pix"],
             "destinos": ["Com dinheiro", "Escambo"],
-            "figuras": ["ball", "book", "phone"]
+            "figuras": ["bolaPorLivro", "livroPorFichas", "lanchePorPix"]
           },
           "respostas": ["Pix", "Escambo", "Troco"]
         },

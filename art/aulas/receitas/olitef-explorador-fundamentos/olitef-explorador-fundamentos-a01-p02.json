@@ -1,0 +1,909 @@
+{
+  "versao": 1,
+  "cenario": "clube-vila-rua",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 219,
+      "y": 134,
+      "escala": 1.12
+    },
+    {
+      "id": "debinha-crianca",
+      "x": 1679,
+      "y": 220,
+      "escala": 0.96,
+      "de": "Olha a conta",
+      "ate": "Quem guarda"
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "clube-vila-wallet",
+      "id": "wallet",
+      "x": 530,
+      "y": 325,
+      "escala": 2.38,
+      "ate": "Mas quando um adulto"
+    },
+    {
+      "arte": "clube-vila-shop",
+      "id": "shop",
+      "x": 1186,
+      "y": 244,
+      "escala": 3,
+      "ate": "Mas quando um adulto"
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "passa-0",
+      "x": 782,
+      "y": 472,
+      "escala": 0.8,
+      "ate": "Mas quando um adulto",
+      "mover": [
+        {
+          "em": {
+            "fala": "ver o dinheiro",
+            "offset": 0.0,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1233,
+          "y": 483,
+          "duracao": 0.93,
+          "arco": 128
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "passa-1",
+      "x": 873,
+      "y": 472,
+      "escala": 0.8,
+      "ate": "Mas quando um adulto",
+      "mover": [
+        {
+          "em": {
+            "fala": "ver o dinheiro",
+            "offset": 0.25,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1321,
+          "y": 483,
+          "duracao": 0.93,
+          "arco": 128
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "passa-2",
+      "x": 964,
+      "y": 472,
+      "escala": 0.8,
+      "ate": "Mas quando um adulto",
+      "mover": [
+        {
+          "em": {
+            "fala": "ver o dinheiro",
+            "offset": 0.5,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1409,
+          "y": 483,
+          "duracao": 0.93,
+          "arco": 128
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-avo",
+      "id": "vovo",
+      "x": 674,
+      "y": 228,
+      "escala": 1.28,
+      "de": "Mas quando um adulto",
+      "ate": "saiu de uma conta"
+    },
+    {
+      "arte": "clube-vila-pix",
+      "id": "pix",
+      "x": 996,
+      "y": 228,
+      "escala": 1.44,
+      "de": "Mas quando um adulto",
+      "ate": "saiu de uma conta"
+    },
+    {
+      "arte": "clube-vila-duvida",
+      "id": "duvida",
+      "x": 1380,
+      "y": 343,
+      "escala": 1.6,
+      "de": "nem aparece",
+      "ate": {
+        "fala": "Não sumiu",
+        "offset": 0.38,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "visivel",
+      "x": 1354,
+      "y": 324,
+      "escala": 1.64,
+      "de": {
+        "fala": "Não sumiu",
+        "offset": 0.38,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "saiu de uma conta"
+    },
+    {
+      "arte": "clube-vila-familia",
+      "id": "familia",
+      "x": 452,
+      "y": 357,
+      "escala": 1,
+      "de": "saiu de uma conta",
+      "ate": "O celular só"
+    },
+    {
+      "arte": "clube-vila-fluxo",
+      "id": "fluxo",
+      "x": 884,
+      "y": 469,
+      "escala": 0.9,
+      "de": "outra conta",
+      "ate": "O celular só"
+    },
+    {
+      "arte": "clube-vila-lanchonete",
+      "id": "lanchonete",
+      "x": 1089,
+      "y": 357,
+      "escala": 1,
+      "de": "outra conta",
+      "ate": "O celular só"
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "mudou",
+      "x": 473,
+      "y": 468,
+      "escala": 0.7,
+      "de": "saiu de uma conta",
+      "ate": "Olha a conta",
+      "mover": [
+        {
+          "em": "foi para outra",
+          "x": 1109,
+          "y": 468,
+          "duracao": 0.98,
+          "arco": 89
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-avo",
+      "id": "pessoa",
+      "x": 920,
+      "y": 188,
+      "escala": 0.67,
+      "de": "Olha a conta",
+      "ate": "Conte comigo"
+    },
+    {
+      "arte": "clube-vila-lancheira",
+      "id": "lancheira",
+      "x": 1167,
+      "y": 179,
+      "escala": 0.92,
+      "de": "O lanche do passeio",
+      "ate": "Quem guarda"
+    },
+    {
+      "arte": "clube-vila-pix",
+      "id": "aparelho",
+      "x": 791,
+      "y": 163,
+      "escala": 0.51,
+      "de": "a avó paga",
+      "ate": "Conte comigo"
+    },
+    {
+      "arte": "clube-vila-numero-0",
+      "id": "total-0",
+      "x": 910,
+      "y": 268,
+      "escala": 1,
+      "de": "uma duas",
+      "ate": "duas três"
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "ficha-0",
+      "x": 471,
+      "y": 469,
+      "escala": 0.7,
+      "de": "na conta tem dez",
+      "ate": "O celular só",
+      "mover": [
+        {
+          "em": "uma duas",
+          "x": 1108,
+          "y": 469,
+          "duracao": 0.53,
+          "arco": 110
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-numero-1",
+      "id": "total-1",
+      "x": 910,
+      "y": 268,
+      "escala": 1,
+      "de": "duas três",
+      "ate": "três quatro"
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "ficha-1",
+      "x": 546,
+      "y": 469,
+      "escala": 0.7,
+      "de": "na conta tem dez",
+      "ate": "O celular só",
+      "mover": [
+        {
+          "em": "duas três",
+          "x": 1183,
+          "y": 469,
+          "duracao": 0.53,
+          "arco": 110
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-numero-2",
+      "id": "total-2",
+      "x": 910,
+      "y": 268,
+      "escala": 1,
+      "de": "três quatro",
+      "ate": "quatro fichas"
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "ficha-2",
+      "x": 621,
+      "y": 469,
+      "escala": 0.7,
+      "de": "na conta tem dez",
+      "ate": "O celular só",
+      "mover": [
+        {
+          "em": "três quatro",
+          "x": 1258,
+          "y": 469,
+          "duracao": 0.53,
+          "arco": 110
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-numero-3",
+      "id": "total-3",
+      "x": 910,
+      "y": 268,
+      "escala": 1,
+      "de": "quatro fichas",
+      "ate": "chegam"
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "ficha-3",
+      "x": 696,
+      "y": 469,
+      "escala": 0.7,
+      "de": "na conta tem dez",
+      "ate": "O celular só",
+      "mover": [
+        {
+          "em": "quatro fichas",
+          "x": 1333,
+          "y": 469,
+          "duracao": 0.53,
+          "arco": 110
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "ficha-4",
+      "x": 771,
+      "y": 469,
+      "escala": 0.7,
+      "de": "na conta tem dez",
+      "ate": "O celular só"
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "ficha-5",
+      "x": 471,
+      "y": 554,
+      "escala": 0.7,
+      "de": "na conta tem dez",
+      "ate": "O celular só"
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "ficha-6",
+      "x": 546,
+      "y": 554,
+      "escala": 0.7,
+      "de": "na conta tem dez",
+      "ate": "O celular só"
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "ficha-7",
+      "x": 621,
+      "y": 554,
+      "escala": 0.7,
+      "de": "na conta tem dez",
+      "ate": "O celular só"
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "ficha-8",
+      "x": 696,
+      "y": 554,
+      "escala": 0.7,
+      "de": "na conta tem dez",
+      "ate": "O celular só"
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "ficha-9",
+      "x": 771,
+      "y": 554,
+      "escala": 0.7,
+      "de": "na conta tem dez",
+      "ate": "O celular só"
+    },
+    {
+      "arte": "clube-vila-bank",
+      "id": "bank",
+      "x": 871,
+      "y": 134,
+      "escala": 1.78,
+      "de": "Quem guarda",
+      "ate": "O celular só"
+    },
+    {
+      "arte": "clube-vila-bank",
+      "id": "banco",
+      "x": 1148,
+      "y": 239,
+      "escala": 2.75,
+      "de": "O celular só",
+      "ate": "Agora é a sua vez"
+    },
+    {
+      "arte": "clube-vila-pix",
+      "id": "ordem",
+      "x": 532,
+      "y": 193,
+      "escala": 1.19,
+      "de": "O celular só",
+      "ate": "Agora é a sua vez"
+    },
+    {
+      "arte": "clube-vila-fluxo",
+      "id": "envio",
+      "x": 848,
+      "y": 371,
+      "escala": 1,
+      "de": "O celular só",
+      "ate": "Agora é a sua vez"
+    },
+    {
+      "arte": "clube-vila-sigilo",
+      "id": "sigilo",
+      "x": 546,
+      "y": 383,
+      "escala": 1.17,
+      "de": "a senha quem digita",
+      "ate": "Agora é a sua vez"
+    },
+    {
+      "arte": "clube-vila-avo",
+      "id": "adulta",
+      "x": 1551,
+      "y": 262,
+      "escala": 1.18,
+      "de": "a senha quem digita",
+      "ate": "Agora é a sua vez"
+    },
+    {
+      "arte": "clube-vila-pagar",
+      "id": "pagar",
+      "x": 587,
+      "y": 184,
+      "escala": 1.09,
+      "de": "Agora é a sua vez",
+      "ate": "Depois pague"
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "amostra-ficha-0",
+      "x": 803,
+      "y": 422,
+      "escala": 0.632,
+      "de": "Agora é a sua vez",
+      "ate": "Depois pague",
+      "mover": [
+        {
+          "em": {
+            "fala": "toque nas fichas",
+            "offset": 0.17,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1112,
+          "y": 422,
+          "duracao": 0.36,
+          "arco": -56
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "amostra-ficha-1",
+      "x": 877,
+      "y": 422,
+      "escala": 0.632,
+      "de": "Agora é a sua vez",
+      "ate": "Depois pague",
+      "mover": [
+        {
+          "em": {
+            "fala": "toque nas fichas",
+            "offset": 0.54,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1186,
+          "y": 422,
+          "duracao": 0.36,
+          "arco": -56
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "amostra-ficha-2",
+      "x": 951,
+      "y": 422,
+      "escala": 0.632,
+      "de": "Agora é a sua vez",
+      "ate": "Depois pague",
+      "mover": [
+        {
+          "em": {
+            "fala": "toque nas fichas",
+            "offset": 0.91,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1260,
+          "y": 422,
+          "duracao": 0.36,
+          "arco": -56
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-cursor",
+      "id": "onde",
+      "x": 940,
+      "y": 559,
+      "escala": 0.54,
+      "de": "Primeiro toque",
+      "ate": {
+        "fala": "toque nas fichas",
+        "offset": 0.82,
+        "vez": 1,
+        "fim": false
+      },
+      "mover": [
+        {
+          "em": {
+            "fala": "Primeiro toque",
+            "offset": 0.43,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 837,
+          "y": 459,
+          "duracao": 0.49,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-saldo-4",
+      "id": "atualiza-0-0",
+      "x": 949,
+      "y": 343,
+      "escala": 1,
+      "de": {
+        "fala": "toque nas fichas",
+        "offset": 0.46,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "toque nas fichas",
+        "offset": 0.83,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-vila-saldo-1",
+      "id": "atualiza-0-1",
+      "x": 1407,
+      "y": 343,
+      "escala": 1,
+      "de": {
+        "fala": "toque nas fichas",
+        "offset": 0.46,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "toque nas fichas",
+        "offset": 0.83,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-vila-saldo-3",
+      "id": "atualiza-1-0",
+      "x": 949,
+      "y": 343,
+      "escala": 1,
+      "de": {
+        "fala": "toque nas fichas",
+        "offset": 0.8300000000000001,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "toque nas fichas",
+        "offset": 1.2,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-vila-saldo-2",
+      "id": "atualiza-1-1",
+      "x": 1407,
+      "y": 343,
+      "escala": 1,
+      "de": {
+        "fala": "toque nas fichas",
+        "offset": 0.8300000000000001,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "toque nas fichas",
+        "offset": 1.2,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-vila-saldo-2",
+      "id": "atualiza-2-0",
+      "x": 949,
+      "y": 343,
+      "escala": 1,
+      "de": {
+        "fala": "toque nas fichas",
+        "offset": 1.2,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Depois pague",
+      "seca": true
+    },
+    {
+      "arte": "clube-vila-saldo-3",
+      "id": "atualiza-2-1",
+      "x": 1407,
+      "y": 343,
+      "escala": 1,
+      "de": {
+        "fala": "toque nas fichas",
+        "offset": 1.2,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Depois pague",
+      "seca": true
+    },
+    {
+      "arte": "clube-vila-ok",
+      "id": "verificar",
+      "x": 926,
+      "y": 645,
+      "escala": 1.09,
+      "de": {
+        "fala": "toque nas fichas",
+        "offset": 0.35,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Depois pague"
+    },
+    {
+      "arte": "clube-vila-duvida",
+      "id": "resposta",
+      "x": 1046,
+      "y": 493,
+      "escala": 0.69,
+      "de": "responda à pergunta",
+      "ate": "Depois pague"
+    },
+    {
+      "arte": "clube-vila-moldura",
+      "id": "moldura",
+      "x": 909,
+      "y": 628,
+      "escala": 1.07,
+      "de": "Toque em Conferir",
+      "ate": "Depois pague"
+    },
+    {
+      "arte": "clube-vila-enviar",
+      "id": "enviar",
+      "x": 587,
+      "y": 184,
+      "escala": 1.09,
+      "de": "Depois pague",
+      "ate": "Por fim"
+    },
+    {
+      "arte": "clube-vila-escolher",
+      "id": "escolher",
+      "x": 555,
+      "y": 200,
+      "escala": 1.04,
+      "de": "Por fim"
+    },
+    {
+      "arte": "clube-vila-moldura",
+      "id": "exemplo",
+      "x": 580,
+      "y": 311,
+      "escala": 1,
+      "de": "toque num cartão",
+      "ate": "e no grupo"
+    },
+    {
+      "arte": "clube-vila-alvos",
+      "id": "alvos",
+      "x": 572,
+      "y": 543,
+      "escala": 1,
+      "de": "e no grupo",
+      "ate": "A troca usa"
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "familia",
+      "plano": "detalhe",
+      "zoom": 1.58,
+      "centroX": 968,
+      "centroY": 443,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Conte comigo",
+      "ate": "Quem guarda",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "pagar",
+      "plano": "detalhe",
+      "zoom": 1.52,
+      "centroX": 1058,
+      "centroY": 474,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Primeiro toque",
+      "ate": "Depois pague",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "enviar",
+      "plano": "detalhe",
+      "zoom": 1.52,
+      "centroX": 1058,
+      "centroY": 474,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Depois pague",
+      "ate": "Por fim",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "escolher",
+      "plano": "detalhe",
+      "zoom": 1.54,
+      "centroX": 1039,
+      "centroY": 472,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Por fim",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": 1.24,
+      "pose": "apresentar",
+      "segundos": 1.4
+    },
+    {
+      "ator": "helena",
+      "em": "Será que ele sumiu",
+      "pose": "escuta",
+      "segundos": 1.32,
+      "junto": true
+    },
+    {
+      "ator": "helena",
+      "em": "Agora é a sua vez",
+      "pose": "apresentar",
+      "segundos": 1.4
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Recordar o pagamento do livro.",
+      "ilustracao": "passa-0"
+    },
+    {
+      "acao": "Identificar o celular da avó.",
+      "ilustracao": "pix"
+    },
+    {
+      "acao": "Comparar as contas.",
+      "ilustracao": "familia"
+    },
+    {
+      "acao": "Acompanhar o Pix no exemplo.",
+      "ilustracao": "ficha-0"
+    },
+    {
+      "acao": "Distinguir o banco do celular.",
+      "ilustracao": "banco"
+    },
+    {
+      "acao": "Localizar as fichas e Conferir.",
+      "ilustracao": "pagar"
+    },
+    {
+      "acao": "Reconhecer a conta de brincadeira.",
+      "ilustracao": "enviar"
+    },
+    {
+      "acao": "Comparar os três cartões sem dar a resposta.",
+      "ilustracao": "escolher"
+    }
+  ],
+  "dialogos": [],
+  "som": {
+    "ambiente": "jardim",
+    "volume": 0.38,
+    "efeitos": [
+      {
+        "em": {
+          "fala": "uma duas",
+          "offset": 0.49,
+          "vez": 1,
+          "fim": false
+        },
+        "efeito": "madeira",
+        "volume": 0.118
+      },
+      {
+        "em": {
+          "fala": "duas três",
+          "offset": 0.49,
+          "vez": 1,
+          "fim": false
+        },
+        "efeito": "madeira",
+        "volume": 0.118
+      },
+      {
+        "em": {
+          "fala": "três quatro",
+          "offset": 0.49,
+          "vez": 1,
+          "fim": false
+        },
+        "efeito": "madeira",
+        "volume": 0.118
+      },
+      {
+        "em": {
+          "fala": "quatro fichas",
+          "offset": 0.49,
+          "vez": 1,
+          "fim": false
+        },
+        "efeito": "madeira",
+        "volume": 0.118
+      }
+    ]
+  },
+  "tratamentoVoz": {
+    "sha256": "c6df5538ae3f685fc7b619768f08ff3db79481d2738e95d7a57ae4260dad7f3f",
+    "tempos": [
+      [10.5, 10.5],
+      [11.5, 11.53],
+      [12.6, 12.08],
+      [12.77, 12.38],
+      [13, 12.66],
+      [13.11, 13.02],
+      [13.51, 13.51]
+    ]
+  }
+}

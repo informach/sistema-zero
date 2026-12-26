@@ -1,11 +1,11 @@
 # Educação financeira · Explorador · produção em flat 2D
 
-Quarenta e dois clipes em dezenove aulas (as aulas 2, 9, 15 e 16 têm três; as outras, dois), animados no EdiSVG e montados no EdiAula, seguindo o contrato de [STORYBOARD-EDISVG.md](../../../../propostas/aulas-animadas-2026-12-21/STORYBOARD-EDISVG.md) e a [proposta de aulas animadas](../../../../propostas/aulas-animadas-2026-12-21/index.html). Duração estimada pela fala: 2782 s no total, de 52 a 95 s por clipe, já com 3 a 7 s de pausas de participação em cada um.
+Quarenta e dois clipes em dezenove aulas (as aulas 2, 9, 15 e 16 têm três; as outras, dois), animados no EdiSVG e montados no EdiAula, seguindo o contrato de [STORYBOARD-EDISVG.md](../../../../propostas/aulas-animadas-2026-12-21/STORYBOARD-EDISVG.md) e a [proposta de aulas animadas](../../../../propostas/aulas-animadas-2026-12-21/index.html). Duração estimada pela fala: 2794 s no total, de 52 a 95 s por clipe, já com 3 a 7 s de pausas de participação em cada um.
 
 | Arquivo | Para que serve |
 | --- | --- |
 | [REVIEW.md](REVIEW.md) | Review pedagógico do curso e de cada aula, com o que foi corrigido na fonte |
-| [aula-01.storyboard.md](aula-01.storyboard.md) a [aula-19.storyboard.md](aula-19.storyboard.md) | Storyboard de cada aula, com os dois clipes, âncoras na fala, pausas e último quadro |
+| [aula-01.storyboard.md](aula-01.storyboard.md) a [aula-19.storyboard.md](aula-19.storyboard.md) | Storyboard de cada aula, com dois ou três clipes, âncoras na fala, pausas e último quadro |
 | [cenas.json](cenas.json) | Contrato de cena dos 42 clipes, para montar no EdiSVG |
 | [gerar_storyboards.py](gerar_storyboards.py) | Fonte dos storyboards, do `cenas.json` e dos lotes de voz do Zappy, do Dedé e da Debinha (`vozes/*-videos.elevenlabs.txt`): a cena, a atuação, as pausas e as falas de cada um, num só conjunto de dados |
 | [conferir.py](conferir.py) | Conferência dos roteiros, do `cenas.json` e dos storyboards, com as vozes (`zappy_no_video.py`) e as pausas (`pausas_no_video.py`) |
@@ -37,7 +37,7 @@ A Debinha diz uma frase curta com a própria voz em oito clipes (3.1, 8.1, 10.1,
 | `repouso`, `apresentar`, `apontar-d`, `apontar-e` | Helena, Debinha, Dedé | Existem as mãos de repouso, apresentar e apontar na vista frontal. Falta conferir o apontar com os dois braços. |
 | `escuta` | Helena, em todas as pausas e no fim de cada clipe | Falta desenhar. É a pose mais usada do curso. |
 | `pensar` | Helena, Debinha, Dedé | Falta desenhar (dedo no queixo, olhar para cima). |
-| `contar-dedos` | Helena e Debinha, nas contagens e nas pausas de brincar | Falta desenhar, com um a cinco dedos levantados. |
+| `contar-dedos` | Helena e Debinha, nas contagens e nas pausas de brincar | Na aula 1, use `mostrar-dois` na resposta e `pensar` durante a espera. Confira outras quantidades antes de gravar. |
 | `surpresa` | Helena (aulas 7 e 16), Debinha e Dedé | Falta desenhar. |
 | `comemorar` | Debinha e Dedé | Falta desenhar, em versão curta (punho para cima, meio pulo). |
 | Segurar objeto | Debinha (bola, carteira, jornal, cartões, pedacinho), Dedé (livro, fichas, bilhete, sacola), a avó (celular, cartão do título) | Falta a mão fechada segurando, com o objeto como peça separada. |

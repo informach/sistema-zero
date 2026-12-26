@@ -1,0 +1,53 @@
+import { expect, test } from '@playwright/test'
+
+test.use({ viewport: { width: 390, height: 844 }, hasTouch: true })
+test('O livro, o Pix e a troca sem dinheiro permitem rever cada escolha', async ({
+  page,
+}, info) => {
+  test.setTimeout(95000)
+  page.setDefaultTimeout(6500)
+  await page.goto('/faca-voce?manifesto=explorador/educacao-financeira/1')
+  const btn = (name: string) => page.getByRole('button', { name, exact: true })
+  const tap = (name: string) => btn(name).tap()
+  const see = (text: RegExp) => expect(page.getByText(text).first()).toBeVisible()
+  const shot = (name: string) => page.screenshot({ path: info.outputPath(`${name}.png`) })
+  const conferir = () => tap('Conferir')
+  const paga = async (n: number) => {
+    await expect(btn('Conferir')).toBeDisabled()
+    await tap('Mover ficha 1')
+    await tap('Devolver ficha 1')
+    await expect(btn('Conferir')).toBeDisabled()
+    for (let i = 1; i < n; i++) await tap(`Mover ficha ${i}`)
+    await conferir()
+    await expect(btn(`Mover ficha ${n}`)).toBeEnabled()
+    await tap(`Mover ficha ${n}`)
+    await conferir()
+  }
+  await expect(btn('Mover ficha 5')).toBeVisible()
+  await shot('livro')
+  await paga(3)
+  await see(/Agora Debinha quer/)
+  await tap('Dá para comprar')
+  await tap('Falta 1 ficha')
+  await tap('Agora outro caso')
+  await shot('pix')
+  await paga(4)
+  await see(/celular desligou/)
+  await tap('10 reais')
+  await tap('6 reais')
+  await tap('Agora um desafio')
+  await shot('troca')
+  for (const nome of ['Bola por livro', 'Livro por 3 reais', 'Lanche no Pix']) {
+    await tap(nome)
+    await tap('Com dinheiro')
+  }
+  await conferir()
+  await see(/No escambo/)
+  await page.locator('.ex-cartoes button').first().tap()
+  await tap('Escambo')
+  await conferir()
+  await see(/duas maçãs/)
+  await tap('Troco')
+  await tap('Escambo')
+  await see(/Com fichas, cédulas/)
+})
