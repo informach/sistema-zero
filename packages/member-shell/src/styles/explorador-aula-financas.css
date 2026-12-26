@@ -34,7 +34,7 @@
     font-size: 16px;
     color: #35577f;
   }
-  .ex-fin :is(.ex-acoes, .ex-opcoes, .ex-cartoes, .ex-fichas) {
+  .ex-fin :is(.ex-acoes, .ex-opcoes, .ex-cartoes, .ex-fichas, .ex-saldo) {
     flex-wrap: wrap;
   }
   .ex-fin button:not(.sz-zappy-ouvir) {
@@ -49,7 +49,7 @@
     overflow-wrap: anywhere;
     transition: background 0.18s;
   }
-  .ex-fin :is(button svg, header > img, .ex-cartoes img) {
+  .ex-fin :is(button svg, header > img, .ex-cartoes img, .ex-lados b) {
     flex: none;
   }
   .ex-fin button:focus-visible {
@@ -209,7 +209,6 @@
       padding: 6px;
     }
     .ex-fin .ex-saldo {
-      flex-wrap: wrap;
       gap: 4px;
     }
     .ex-fin .ex-lados:has(> :nth-child(3)) {
@@ -219,9 +218,6 @@
       min-height: 58px;
       flex-direction: row;
       justify-content: space-between;
-    }
-    .ex-fin .ex-lados:has(> :nth-child(3)) b {
-      flex: none;
     }
     .ex-fin .ex-opcoes button {
       flex: auto;
