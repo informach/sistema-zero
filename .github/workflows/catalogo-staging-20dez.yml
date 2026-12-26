@@ -1,4 +1,4 @@
-name: Inventário somente leitura de staging
+name: Conferência editorial exclusiva de staging
 on:
   push:
     branches: ['ops/catalogo-staging-20dez']
@@ -10,25 +10,40 @@ concurrency:
   cancel-in-progress: false
 jobs:
   catalogo:
-    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == '65d6055d66f19ab712d17427b33f6322dbe26265'
+    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == 'ac5b66d8c1a84895b013174a73a22397e9e1f7d4'
     runs-on: ubuntu-24.04
-    timeout-minutes: 22
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v5
         with:
           ref: 3c4c1dd6c41cf42b756fb9d8bba26f5c61f2dc1e
           persist-credentials: false
-          sparse-checkout-cone-mode: false
           sparse-checkout: |
             .github/actions/setup-railway
             .railway
             scripts/ci
             scripts/release
-            docs/aulas-interativas/**/*.json
-            docs/aulas-interativas-tecnico/**/*.json
-            docs/aulas-interativas-tecnico/qa/arquivos-para-publicar.py
+            docs/aulas-interativas/explorador
+            scripts/cursos/remoto
+            docs/aulas-interativas-tecnico/matematica-olimpica/producao
+      - uses: actions/checkout@v5
+        with:
+          path: antes
+          ref: a5d8c28d40e115dbc6c2f3230747d517edf4953d
+          persist-credentials: false
+          sparse-checkout: |
+            docs/aulas-interativas/explorador
+            docs/aulas-interativas/faisca/bibliotecas/matematica-olimpica/importacao
+      - uses: actions/checkout@v5
+        with:
+          path: novo
+          ref: 84e91e00754aa22c3b7622ebbb09792a8a13c002
+          persist-credentials: false
+          sparse-checkout: |
+            docs/aulas-interativas/explorador
+            docs/aulas-interativas/faisca/bibliotecas/matematica-olimpica/importacao
       - uses: ./.github/actions/setup-railway
-      - name: Comparar somente o catálogo publicado em staging
+      - name: Conferir a trilha de jogos do Explorador em staging
         env:
           RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
           RAILWAY_SSH_PRIVATE_KEY: ${{ secrets.RAILWAY_SSH_PRIVATE_KEY }}
@@ -48,7 +63,7 @@ jobs:
             }catch(e){
              output=String(e.stdout??'')
              const seconds=Number(String(e.stderr??'').match(/You are being ratelimited. Try again in (\d+) seconds/)?.[1])
-             if(!output&&seconds>0&&seconds<240&&retry<3){
+             if(!output&&seconds>0&&seconds<300&&retry<3){
                console.log('CATALOGO espera',seconds)
                execFileSync('sleep',[String(seconds+8)])
                return remote(cmd,input,retry+1)
@@ -88,51 +103,51 @@ jobs:
            return remote(cmd)
           }
           import {createHash} from 'node:crypto'
-          const list=JSON.parse(execFileSync('python3',['docs/aulas-interativas-tecnico/qa/arquivos-para-publicar.py'],{encoding:'utf8'}))
-          const expected={}
-          for (const {arquivo} of list) {
-           const {library:l,activities}=read(arquivo)
-           const b=expected[l.slug]??={title:l.learner?.title??l.title,rows:[]}
-           for(const a of activities)b.rows.push([a.sourceNamespace,a.key,a.contentVersion,a.content.title])
-          }
-          const count=Object.values(expected).reduce((s,v)=>s+v.rows.length,0)
-          if(count!==3965||Object.keys(expected).length!==122)throw Error('Confira a lista da revisão')
-          async function audit(p,expected){
-           const db=new Bun.SQL(process.env.DATABASE_URL,{max:1})
+
+          const source=readFileSync('scripts/cursos/remoto/cadastro.mjs','utf8').split('  const canon =')[0]+'  return assess(p,call)\n}\n'+assess.toString()
+          const course=payload=>request(source,async(p,payload)=>run({ambienteId:p.environmentId,ator:p.actorId,payload}),payload)
+          const dirGames=dir+'explorador/criacao-de-jogos/'
+          async function assess(p,call){
+           const {slug,lesson,old,current,phase,proof}=p.payload
+           let stage='início'
            try{
-           const rows=await db.begin('read only', async tx=>{
-            await tx`set local statement_timeout='15s'`
-            return tx`select l.slug,l.state,r.published_at as published,m.updated_at as imported,coalesce(l.learner->>'title',l.title) as visible,m.source_namespace as ns,m.source_key as key,m.content_version as v,r.title,r.id is not null as live, m.last_imported_sha256=r.content_sha256 as synced
-             from members.activity_libraries l
-             left join members.activities a on a.library_id=l.id
-             left join members.activity_manifest_activities m on m.library_id=l.id and m.activity_id=a.id
-             left join members.activity_revisions r on r.id=a.current_revision_id and r.activity_id=a.id
-             where l.slug in (select jsonb_array_elements_text(${JSON.stringify(Object.keys(expected))}::text::jsonb))`
-           })
-           const stats={lastPublication:Math.max(...rows.map(x=>Number(new Date(x.published)))),lastImport:Math.max(...rows.map(x=>Number(new Date(x.imported)))),recent:rows.filter(x=>new Date(x.published)>Date.now()-600000).length,libs:0,visible:0,published:0,sameTitle:0,sameVersion:0,synced:0,extras:0,delta:[]}
-           for(const [slug,b] of Object.entries(expected)){
-            const found=rows.filter(x=>x.slug===slug)
-            const active=found[0]?.state==='published'
-            const match=found[0]?.visible===b.title
-            const available=new Map(found.filter(x=>x.live).map(x=>[x.ns+'#'+x.key,x]))
-            let ok=0,missing=0,titles=0,ver=0,sync=0
-            for(const [ns,key,v,t] of b.rows){
-             const k=ns+'#'+key,x=available.get(k)
-             if(!x){missing++;continue}
-             ok++;available.delete(k)
-             if(x.title!==t)titles++
-             if(x.v!==v)ver++
-             if(!x.synced)sync++
-            }
-            const extra=found.filter(x=>x.live).length-ok
-            if(active)stats.libs++;if(match)stats.visible++
-            stats.published+=ok;stats.sameTitle+=ok-titles;stats.sameVersion+=ok-ver;stats.synced+=ok-sync;stats.extras+=extra
-            if(!active||!match||missing||titles||ver||sync||extra)stats.delta.push([slug,active,match,missing,titles,ver,sync,extra])
+           const check=(x,detail)=>{if(!x)throw Error(detail)}
+           const clean=x=>JSON.stringify(x,(k,v)=>v&&typeof v==='object'&&!Array.isArray(v)?Object.fromEntries(Object.entries(v).sort(([a],[b])=>a.localeCompare(b))):v)
+           const same=(a,b)=>clean(a)===clean(b)
+           const sha=x=>new Bun.CryptoHasher('sha256').update(clean(x)).digest('hex')
+           const video=b=>b.content.kind==='video'
+           const fixed=x=>({...x,plannedVideos:[],blocks:x.blocks.map(b=>video(b)?{...b,content:{kind:'video'}}:b)})
+           check(['matematica-olimpica-explorador','computacao-explorador','educacao-financeira-explorador'].includes(slug)&&lesson.startsWith(slug+'-'),'alvo')
+           const found=(await call('/courses?q='+slug+'&limit=100&offset=0')).items.filter(c=>c.slug===slug)
+           check(found.length===1,'curso')
+           const c=await call('/courses/'+found[0].id)
+           const marks=await call('/courses/'+c.id+'/band-markings')
+           check(c.status==='published'&&c.slug===slug&&c.audience==='kids'&&marks.ageBand==='explorador','faixa')
+           const ll=c.modules.flatMap(m=>m.lessons).filter(t=>t.slug===lesson)
+           check(ll.length===1&&ll[0].isPublished,'aula')
+           const path='/lessons/'+ll[0].id+'/draft'
+           const live=async()=>(await call(path+'/published')).document
+           let d=await call(path)
+           const pub=await live(),base=d.document
+           const status=doc=>{
+            const matches=which=>doc.blocks.filter(b=>same(b.content,which)).length===1
+            return matches(current)?'novo':matches(old)?'antigo':'distinto'
            }
-           return stats
-           }finally{await db.close()}
+           return {live:status(pub),draft:status(base),videos:pub.blocks.filter(video).length,canUndo:!!d.canUndoRestore}
+           }catch(e){return {error:stage}}
           }
-          const {delta,...stats}=request('',audit,expected)
-          console.log('QA25',JSON.stringify(stats))
-          for (const row of delta)console.log('D25',JSON.stringify(row))
+          const paths=["docs/aulas-interativas/explorador/computacao/nativo/aula-2.manifesto.json", "docs/aulas-interativas/explorador/computacao/nativo/aula-5.manifesto.json", "docs/aulas-interativas/explorador/educacao-financeira/nativo/aula-17.manifesto.json", "docs/aulas-interativas/explorador/educacao-financeira/nativo/aula-19.manifesto.json", "docs/aulas-interativas/explorador/educacao-financeira/nativo/aula-4.manifesto.json", "docs/aulas-interativas/explorador/educacao-financeira/nativo/aula-8.manifesto.json", "docs/aulas-interativas/explorador/matematica-olimpica/aulas/17-calendario.manifesto.json", "docs/aulas-interativas/explorador/matematica-olimpica/aulas/20-reta-dos-numeros.manifesto.json"]
+          let n=0
+          for(const file of paths){
+           const before=read('antes/'+file),after=read('novo/'+file)
+           const {courseSlug:slug,lessonSlug:lesson}=after
+           const get=o=>o.blocks.find(b=>b.key==='faca-voce').content
+           const old=get(before),current=get(after)
+           if(!old||!current||JSON.stringify(before).replace(JSON.stringify(old),JSON.stringify(current))!==JSON.stringify(after))throw Error('escopo')
+           const r=course({slug,lesson,old,current,phase:'ler'})
+           console.log('EX24 check',lesson,JSON.stringify(r))
+           if(r.live==='novo')n++
+           if(r.error)process.exitCode=1
+          }
+          console.log('EX24 total',paths.length,n)
           NODE
