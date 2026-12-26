@@ -152,7 +152,12 @@ export function AulaExpFinancas({ play, config, marks, disabled, onPlay, onDecid
         />
       </header>
       {novoGrupo && (
-        <img className="ex-novo-grupo" src={imagem(novoGrupo.figura)} alt="" draggable={false} />
+        <img
+          className="ex-novo-grupo max-h-[212px] w-full object-contain"
+          src={imagem(novoGrupo.figura)}
+          alt=""
+          draggable={false}
+        />
       )}
       {t.tipo === 'moedas' && !novoGrupo && (
         <div className="ex-lados">
