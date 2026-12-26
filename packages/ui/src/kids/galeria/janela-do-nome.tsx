@@ -23,6 +23,7 @@ export const NOME_EM_BRANCO = 'Escreva ou escolha um nome.'
 export function JanelaDoNome({
   ferramenta,
   comSugestoes,
+  comCancelar = false,
   titulo,
   frase,
   figura,
@@ -46,6 +47,7 @@ export function JanelaDoNome({
 }: {
   ferramenta: FerramentaDeCriar
   comSugestoes: boolean
+  comCancelar?: boolean
   titulo: string
   frase?: ReactNode
   figura?: ReactNode
@@ -182,7 +184,16 @@ export function JanelaDoNome({
         />
         {children}
         {falhou ? <AvisoDeFalha>{falhou}</AvisoDeFalha> : null}
-        {atual ? (
+        {atual && comCancelar ? (
+          <div className="kz-acoes">
+            <Botao papel="terminar" icone={icone} type="submit">
+              {botao}
+            </Botao>
+            <Botao papel="outro" onClick={onFechar}>
+              Agora não
+            </Botao>
+          </div>
+        ) : atual ? (
           <Botao papel="terminar" icone={icone} type="submit" cheio>
             {botao}
           </Botao>
