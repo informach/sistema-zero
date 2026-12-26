@@ -43,7 +43,7 @@ export function GavetaDeQuemVe({
       figuraEhZappy={false}
       onFechar={onFechar}
       acoes={(fechar) => (
-        <Botao papel="outro" icone={ArrowLeft} onClick={fechar}>
+        <Botao papel="outro" icone={ArrowLeft} cheio onClick={fechar}>
           Voltar ao resultado
         </Botao>
       )}

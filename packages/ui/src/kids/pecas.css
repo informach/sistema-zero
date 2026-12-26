@@ -967,6 +967,10 @@
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
     gap: calc(var(--fx-vao) * 0.6);
   }
+  /* Na gaveta, estreita, uma embaixo da outra. */
+  .kz-janela--gaveta .kz-escolhas--lado {
+    grid-template-columns: minmax(0, 1fr);
+  }
   .kz-escolhas--lado .kz-escolha {
     align-items: flex-start;
     gap: 0.7em;
@@ -8126,6 +8130,10 @@
     .kz-pe-do-jogo {
       gap: 0.75rem;
     }
+    .kz-pe-do-jogo > nav {
+      display: contents;
+    }
+    .kz-pe-do-jogo > nav > .kz-botao,
     .kz-pe-do-jogo > .kz-botao,
     .kz-jogo__no-pe > .kz-botao,
     .kz-pe-do-jogo__acao {
@@ -8138,6 +8146,7 @@
     .kz-pe-do-jogo__acao > .kz-botao {
       flex: 1;
     }
+    .kz-pe-do-jogo[data-em-pilha] > nav > .kz-botao,
     .kz-pe-do-jogo[data-em-pilha] > .kz-botao,
     .kz-pe-do-jogo[data-em-pilha] > .kz-pe-do-jogo__acao {
       flex-basis: 100%;
@@ -9019,6 +9028,13 @@
   .kz-folha--no-meio {
     justify-content: center;
   }
+  /* Só a altura do que tem dentro, no alto: a questão ao lado de uma correção comprida. */
+  .kz-folha--no-alto {
+    align-self: start;
+  }
+  .kz-folhas__pilha > .kz-linha > .kz-botao {
+    flex: none;
+  }
   /* Uma folha só, com a conversa no meio dela: a pausa, a segunda volta, o plano inteiro. */
   .kz-folha--conversa {
     width: 100%;
@@ -9047,9 +9063,6 @@
     flex: none;
     min-height: 0;
   }
-  .kz-riscavel[data-menor] > * {
-    max-width: 23.75rem;
-  }
   .kz-riscavel[data-riscando] {
     box-shadow: 0 0 0 4px var(--kz-rosa);
   }
@@ -9058,6 +9071,10 @@
     max-width: 32.5rem;
     max-height: 100%;
     margin-inline: auto;
+  }
+  .kz-riscavel[data-menor] > * {
+    max-width: 23.75rem;
+    max-height: max(9rem, 20dvh);
   }
   .kz-riscavel > [data-rabisco] {
     position: absolute;
@@ -9212,8 +9229,23 @@
     flex-direction: column;
     gap: calc(var(--fx-vao) * 0.45);
   }
+  /* Na tela inteira o nome do trecho fica na frente da fila, e as filas começam alinhadas. */
   .kz-plano[data-grande] {
-    gap: calc(var(--fx-vao) * 0.7);
+    display: grid;
+    grid-template-columns: max-content minmax(0, max-content);
+    justify-content: center;
+    align-items: center;
+    gap: calc(var(--fx-vao) * 0.5) calc(var(--fx-vao) * 0.8);
+  }
+  .kz-plano[data-grande] > .kz-plano__trecho {
+    display: contents;
+  }
+  .kz-plano[data-grande] .kz-plano__fila:only-child {
+    grid-column: 1 / -1;
+  }
+  .kz-janela .kz-plano__fila,
+  .kz-plano[data-grande] .kz-plano__fila:only-child {
+    justify-content: center;
   }
   .kz-plano__nome {
     display: flex;
@@ -9231,8 +9263,16 @@
   .kz-plano[data-grande] .kz-plano__fila {
     gap: 0.875rem;
   }
-  .kz-folha--conversa .kz-plano__fila {
-    justify-content: center;
+  .kz-plano[data-grande] .kz-plano__nome {
+    flex-direction: column;
+    gap: 0;
+    margin: 0;
+    color: inherit;
+    text-align: start;
+  }
+  .kz-plano[data-grande] .kz-plano__nome > :nth-child(2) {
+    color: var(--sz-ink-muted);
+    font-size: var(--fx-apoio);
   }
   .kz-questao {
     --kz-traco: color-mix(in oklab, var(--kz-cinza) 72%, #fff);
@@ -9371,6 +9411,9 @@
   }
   .kz-notas[data-colunas="10"] {
     grid-template-columns: repeat(10, max-content);
+  }
+  .kz-notas + .kz-apoio {
+    text-align: center;
   }
   .kz-nota[data-resposta="certa"] {
     background: var(--kz-certo-suave);
@@ -9614,7 +9657,12 @@
   .kz-tecla[data-tipo="palavra"] {
     font-size: var(--fx-apoio);
   }
+  .kz-tecla[data-tipo="palavra"] > svg {
+    width: 1.1em;
+    height: 1.1em;
+  }
   .kz-tecla > svg {
+    flex: none;
     width: calc(var(--fx-icone) * 0.9);
     height: calc(var(--fx-icone) * 0.9);
   }
@@ -9633,6 +9681,9 @@
   @container kz-jogo (width < 40rem) {
     .kz-folhas[data-divisao="fila"] {
       grid-template-columns: minmax(0, 1fr);
+    }
+    .kz-plano[data-grande] {
+      grid-template-columns: minmax(0, max-content);
     }
     .kz-notas[data-colunas="10"] {
       grid-template-columns: repeat(5, max-content);

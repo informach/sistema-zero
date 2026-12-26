@@ -171,6 +171,22 @@ describe('as peças da prova', () => {
     expect(teclas).toContain('aria-label="Apagar o último número"')
   })
 
+  test('o "=" da calculadora ocupa a linha inteira', () => {
+    const teclas = html(
+      <Teclas
+        rotulo="Calculadora"
+        colunas={5}
+        onTecla={() => {}}
+        teclas={[
+          { id: '1', rotulo: '1', conteudo: '1' },
+          { id: '=', rotulo: 'igual', conteudo: '=', larga: true },
+        ]}
+      />,
+    )
+    expect(teclas.match(/data-larga/g)).toHaveLength(1)
+    expect(teclas).toMatch(/aria-label="igual"[^>]*data-larga/)
+  })
+
   test('a folha com título é uma região com nome', () => {
     expect(html(<Folha titulo="Vale treinar">x</Folha>)).toMatch(
       /<section aria-labelledby="([^"]+)"[^>]*><h2 id="\1" class="kz-nome">Vale treinar/,

@@ -114,7 +114,7 @@ export function AberturaDaProva({
         <BalaoDaProva leitura={leitura} pose="happy" aviso={mensagem}>
           {convite}
         </BalaoDaProva>
-        <Lista juntas>
+        <Lista juntas emPar>
           {cartoes.map(([titulo, frase]) => {
             const [, icone, cor] = figuraDoCartao(titulo)
             return <Linha key={titulo} icone={icone} cor={cor} nome={titulo} frase={frase} />

@@ -78,6 +78,7 @@ export function ComATurma({ turma, children }: { turma: ReactNode; children: Rea
 export function Folha({
   titulo,
   noMeio = false,
+  noAlto = false,
   cresce = false,
   conversa = false,
   className,
@@ -85,6 +86,8 @@ export function Folha({
   ...resto
 }: {
   titulo?: ReactNode
+  /** Só a altura do que tem dentro, no alto da linha: a questão ao lado de uma correção comprida. */
+  noAlto?: boolean
   /** O conteúdo no meio da folha: as alternativas, a pausa. */
   noMeio?: boolean
   /** Fica com a altura que sobra na pilha: a folha da figura. */
@@ -102,6 +105,7 @@ export function Folha({
       className={clsx(
         'kz-carta kz-folha',
         noMeio && 'kz-folha--no-meio',
+        noAlto && 'kz-folha--no-alto',
         cresce && 'kz-folha--cresce',
         conversa && 'kz-folha--conversa',
         className,

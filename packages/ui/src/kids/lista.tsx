@@ -37,14 +37,28 @@ function Texto({ icone, cor = 'azul', figura, nome, frase, id }: TextoDaLinha & 
 /** Poucas coisas do mesmo assunto, uma embaixo da outra. */
 export function Lista({
   juntas = false,
+  emPar = false,
   className,
   children,
 }: {
   juntas?: boolean
+  /** Duas por linha quando cabem. */
+  emPar?: boolean
   className?: string
   children: ReactNode
 }) {
-  return <ul className={clsx('kz-lista', juntas && 'kz-lista--juntas', className)}>{children}</ul>
+  return (
+    <ul
+      className={clsx(
+        'kz-lista',
+        juntas && 'kz-lista--juntas',
+        emPar && 'kz-lista--em-par',
+        className,
+      )}
+    >
+      {children}
+    </ul>
+  )
 }
 
 /** Uma linha da `Lista`: só conta, ou leva a um lugar quando recebe `como` (link ou botão). */

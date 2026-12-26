@@ -15,6 +15,7 @@ import {
   type RefCallback,
   type RefObject,
   useCallback,
+  useEffect,
   useRef,
   useState,
 } from 'react'
@@ -36,6 +37,14 @@ export type TamanhoDaTela = 'grande' | 'medio' | 'celular'
 
 const COM_PLANO_AO_LADO = 1100
 const CELULAR = 640
+
+/** Cada tela e cada questão começam pelo alto, mesmo quando a anterior estava rolada. */
+function useComecarPeloAlto(chave: string | number) {
+  // biome-ignore lint/correctness/useExhaustiveDependencies: a chave é o que manda voltar ao alto
+  useEffect(() => {
+    window.scrollTo?.({ top: 0 })
+  }, [chave])
+}
 
 /** A largura medida na própria tela: o menu lateral também conta. Sem medida, é o computador. */
 export function useTamanhoDaTela(): readonly [
@@ -136,6 +145,7 @@ export function QuestaoDaVez({
   total: number
   tamanho: TamanhoDaTela
 }>) {
+  useComecarPeloAlto(questao)
   const texto = `Questão ${questao} de ${total}`
   return (
     <OndeEsta feito={questao} total={total} barrinha={tamanho !== 'grande'}>
@@ -180,6 +190,7 @@ export function TelaDaProva({
   children: ReactNode
 }>) {
   const [materia, cor] = MATERIA[materiaDaProva(simulado)]
+  useComecarPeloAlto(tela)
   return (
     <>
       <TelaDoJogo

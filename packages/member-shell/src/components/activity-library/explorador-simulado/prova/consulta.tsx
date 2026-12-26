@@ -46,7 +46,7 @@ export function FolhaDeConsulta({
       figuraEhZappy={false}
       onFechar={onFechar}
       acoes={(fechar) => (
-        <Botao papel="outro" icone={ArrowLeft} onClick={fechar}>
+        <Botao papel="outro" icone={ArrowLeft} cheio onClick={fechar}>
           Voltar à questão
         </Botao>
       )}

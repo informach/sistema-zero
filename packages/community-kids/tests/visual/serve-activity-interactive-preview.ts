@@ -55,7 +55,7 @@ const [bundle, styles] = await Promise.all([
     entrypoints: [resolve(import.meta.dir, 'activity-interactive-preview.tsx')],
     target: 'browser',
     minify: true,
-    define: { 'process.env.NODE_ENV': JSON.stringify('production') },
+    define: { 'process.env': '{"NODE_ENV":"production"}' },
     // A abertura e a trilha da Faísca usam next/link: fora do Next, um <a> comum basta.
     plugins: [
       {
@@ -248,7 +248,7 @@ const server = Bun.serve({
     if (path.startsWith('/marca/') && /^\/marca\/[a-z-]+\.svg$/.test(path))
       return new Response(Bun.file(resolve(app, `public${path}`)))
     // As ilustrações do Kids (o Dedé do mapa da expedição) e o Zappy parado, em flat 2D.
-    if (/^\/(ilustra|zappy)\/[a-zA-Z-]+\.webp$/.test(path))
+    if (/^\/(ilustra|zappy)\/(cenas\/)?[a-zA-Z-]+\.webp$/.test(path))
       return new Response(Bun.file(resolve(app, `public${path}`)))
     // As poses do Zappy e o baú aberto (chestOpen) preservam a caixa do nome do arquivo.
     if (/^\/edisvg\/[a-zA-Z]+\.[0-9a-f]+\.webp$/.test(path))

@@ -92,7 +92,7 @@ export function CorrecaoDaQuestao({
       </BalaoDaProva>
       <Palco lugar={lugar}>
         <Folhas>
-          <Folha noMeio>
+          <Folha noAlto>
             {questao.figura ? (
               <FiguraParaRiscar menor>
                 <FiguraDaProva figure={questao.figura} />

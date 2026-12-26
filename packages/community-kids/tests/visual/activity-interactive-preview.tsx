@@ -2,17 +2,22 @@ import type { ActivityPlayerView } from '@sistemazero/core/activity-attempts'
 import type { ASSESSMENT_PLAN_GOALS } from '@sistemazero/core/activity-learning'
 import { ActivityPlayer } from '@sistemazero/member-shell/components/activity-library/activity-player'
 import { createActivityPlayerApi } from '@sistemazero/member-shell/components/activity-library/activity-player-api'
+import type { ResumoDoSimulado } from '@sistemazero/member-shell/components/activity-library/explorador-simulado/api-do-realizador'
 import type { MidiaDaExplicacao } from '@sistemazero/member-shell/components/activity-library/explorador-simulado/midia-da-explicacao'
 import {
   AberturaDoSimulado,
   SimuladoDoExplorador,
 } from '@sistemazero/member-shell/components/activity-library/explorador-simulado/simulado-do-explorador'
-import { type CSSProperties, type ReactNode, useEffect, useMemo, useState } from 'react'
+import { Zappy } from '@sistemazero/member-shell/components/kids'
+import { PecasDoKids } from '@sistemazero/ui/kids'
+import { type ReactNode, useEffect, useMemo, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { MapaDasMissoes } from '../../src/components/kids/bibliotecas/mapa-das-missoes'
 import { AberturaDoJogoDaTrilha } from '../../src/components/kids/jogos/abertura'
 import { ComAsCores, jogoNaTrilha, mecanicaDoJogo } from '../../src/components/kids/jogos/na-trilha'
 import { partidaDoJogo } from '../../src/components/kids/jogos/partida'
+import { ChamarAdulto } from '../../src/components/kids/moldura/chamar-adulto'
+import { FamiliaNaFaixa } from '../../src/components/kids/moldura/familia-na-faixa'
 import { faiscaTrilhaDaBiblioteca } from '../../src/lib/faisca-biblioteca'
 
 const MAPA = { href: '#mapa', label: 'Voltar ao mapa' }
@@ -68,12 +73,6 @@ function FaiscaTela({ tela }: { tela: string }) {
   )
 }
 
-const CORES_DO_SIMULADO = {
-  '--fg-ilha': '#1b5cf3',
-  '--fg-ilha-escura': '#1343b8',
-  '--fg-ilha-clara': '#dde7fb',
-  '--fg-ilha-linha': '#a9c0f0',
-} as CSSProperties
 const JOGOS_DO_EXPLORADOR = Object.fromEntries(
   Array.from({ length: 32 }, (_, i) => [i + 1, `#jogo-${String(i + 1).padStart(2, '0')}`]),
 )
@@ -112,6 +111,24 @@ function midiaDaPrevia(view: ActivityPlayerView): MidiaDaExplicacao {
   }
 }
 
+/** Os links do resumo do Realizador na prévia: só na memória da página, com um token de mentira. */
+function resumoDaPrevia(): ResumoDoSimulado {
+  return {
+    ler: async () => {
+      throw new Error('A prévia não tem a página do resumo.')
+    },
+    links: async () => [],
+    criarLink: async (level) => ({
+      id: '9f000000-0000-4000-8000-000000000001',
+      level,
+      createdAt: new Date().toISOString(),
+      expiresAt: new Date(Date.now() + 30 * 86_400_000).toISOString(),
+      token: 'A'.repeat(43),
+    }),
+    desfazerLink: async () => {},
+  }
+}
+
 /** O plano da prova do Arquiteto e do Visionário na prévia: só na memória da página. */
 function planoDaPrevia(attemptId: string) {
   let atual = {
@@ -144,9 +161,7 @@ function planoDaPrevia(attemptId: string) {
  * `?simulado=visionario/exemplo` (com a 2ª fase em itens), `visionario/exemplo-objetiva` (com o
  * plano do dia), `visionario/obmep-3-fase-1`, …, na casca do Arquiteto no modo Visionário. O do
  * Realizador: `?simulado=realizador/exemplo` (e `realizador/exemplo-olimpica`, `realizador/intermediaria`
- * …), com o plano na memória da página e sem os links do resumo (só a frase de "Só você"). O
- * "Treinar" vai a
- * `#jogo-NN` e o "Sair" a `#saiu`.
+ * …), com o plano e os links do resumo na memória da página. O "Treinar" vai a `#jogo-NN` e o "Sair" a `#saiu`.
  */
 function SimuladoPreview() {
   const params = new URLSearchParams(location.search)
@@ -163,6 +178,7 @@ function SimuladoPreview() {
   }, [])
   const midia = useMemo(() => (view ? midiaDaPrevia(view) : undefined), [view])
   const plano = useMemo(() => (view ? planoDaPrevia(view.attempt.id) : undefined), [view])
+  const resumo = useMemo(resumoDaPrevia, [])
   if (erro) return <p role="alert">{erro}</p>
   if (!view) return <p>Preparando o simulado…</p>
   const sair = () => {
@@ -216,6 +232,7 @@ function SimuladoPreview() {
             ? plano
             : undefined
         }
+        resumo={faixa === 'realizador' ? resumo : undefined}
         enderecoDoResumo={faixa === 'realizador' ? '#resumo' : undefined}
         gravarFala={params.has('fala')}
         abrirTreino={(href) => {
@@ -223,14 +240,9 @@ function SimuladoPreview() {
         }}
       />
     )
-  // O Construtor e o Inventor desenham o chão e a barra de borda a borda (como a tela do Kids).
-  if (faixa !== 'explorador')
-    return (
-      <div className="flex min-h-dvh w-full" style={{ background: '#e9eef6' }}>
-        {tela}
-      </div>
-    )
-  return <ComAsCores cores={CORES_DO_SIMULADO}>{tela}</ComAsCores>
+  // A medida e a idade da família vêm da raiz, como no Kids; a prova ocupa a página inteira.
+  document.documentElement.dataset.band = faixa
+  return <div className="flex min-h-dvh w-full flex-col">{tela}</div>
 }
 
 /** Ensaio local: usa o player e o CSS reais. Nenhuma chamada ao ambiente publicado. */
@@ -315,4 +327,13 @@ function PlayerPreview() {
 }
 const root = document.getElementById('root')
 if (!root) throw new Error('A raiz da prévia não foi encontrada.')
-createRoot(root).render(<Preview />)
+// As mesmas peças que o `Providers` do Kids liga: a família, o Zappy animado e o Chamar um adulto.
+createRoot(root).render(
+  <PecasDoKids
+    chamarAdulto={({ cheio }) => <ChamarAdulto cheio={cheio} />}
+    zappy={(jeito) => <Zappy pose={jeito} />}
+    familia={(cena) => <FamiliaNaFaixa cena={cena} />}
+  >
+    <Preview />
+  </PecasDoKids>,
+)
