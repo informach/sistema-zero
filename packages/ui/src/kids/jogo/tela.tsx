@@ -1,6 +1,11 @@
 import { clsx } from 'clsx'
 import { Folder, Users } from 'lucide-react'
-import type { ComponentPropsWithoutRef, CSSProperties, ReactNode } from 'react'
+import type {
+  ComponentPropsWithoutRef,
+  ComponentPropsWithRef,
+  CSSProperties,
+  ReactNode,
+} from 'react'
 import { Barra } from '../biblioteca'
 import { Desenho } from '../icone'
 import type { Ligacao } from '../mapa'
@@ -27,7 +32,7 @@ export function TelaDoJogo({
   fala?: ReactNode
   pe?: ReactNode
   children: ReactNode
-} & Omit<ComponentPropsWithoutRef<'section'>, 'children'>) {
+} & Omit<ComponentPropsWithRef<'section'>, 'children'>) {
   return (
     <section {...resto} data-ouvir="sempre" className={clsx('kz-jogo', className)}>
       {barra}
@@ -165,6 +170,7 @@ export function Palco({
   children,
   ...resto
 }: {
+  noChao = false,
   lugar?: LugarDoPalco
   /** O `AvisoCurto` por cima das peças: o passo do exemplo, a rodada que voltou ao começo. */
   aviso?: ReactNode
@@ -176,13 +182,19 @@ export function Palco({
     <div {...resto} className={clsx('kz-carta kz-palco', className)} style={style}>
       {lugar ? (
         <span
+  /** As peças apoiadas embaixo, no chão do lugar: a turma na abertura e na pausa. */
+  noChao?: boolean
           className="kz-palco__lugar"
           aria-hidden
           // biome-ignore lint/security/noDangerouslySetInnerHtml: desenho fixo de `fundos.ts`
           dangerouslySetInnerHTML={{ __html: fundoDoPalco(lugar) }}
         />
       ) : null}
-      <div className="kz-palco__frente" data-solto={solto || undefined}>
+      <div
+        className="kz-palco__frente"
+        data-solto={solto || undefined}
+        data-no-chao={noChao || undefined}
+      >
         {children}
       </div>
       {aviso}
@@ -204,11 +216,14 @@ export function PeDoJogo({
   apoio?: ApoioDoJogo
   acao?: ReactNode
   children?: ReactNode
+  emPilha = false,
 }) {
   return (
-    <footer className="kz-pe-do-jogo">
+    <footer className="kz-pe-do-jogo" data-em-pilha={emPilha || undefined}>
       {dica}
       {apoio ? <span className="kz-jogo__no-pe">{apoio('pe')}</span> : null}
+  /** No celular, um botão por linha, com a ação primeiro: as pausas e o resultado da prova. */
+  emPilha?: boolean
       {children}
       {acao ? <span className="kz-pe-do-jogo__acao">{acao}</span> : null}
     </footer>

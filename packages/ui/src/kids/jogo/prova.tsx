@@ -9,8 +9,9 @@ import {
 } from 'react'
 import { Desenho } from '../icone'
 import { Ladrilho } from '../ladrilho'
+import { Progresso } from '../progresso'
 import type { CorDeFuncao } from '../regua'
-import type { Icone } from '../tipos'
+import { type Icone, tinta } from '../tipos'
 
 /**
  * As peças da prova (o simulado, a segunda fase, o diagnóstico), dentro da `TelaDoJogo`: as folhas
@@ -18,7 +19,7 @@ import type { Icone } from '../tipos'
  */
 
 /** Como as folhas dividem a linha no computador. No tablet e no celular elas se empilham. */
-export type DivisaoDasFolhas = 'iguais' | 'abertura' | 'plano' | 'resultado' | 'fila'
+export type DivisaoDasFolhas = 'uma' | 'iguais' | 'abertura' | 'plano' | 'resultado' | 'fila'
 
 export function Folhas({
   divisao = 'iguais',
@@ -36,10 +37,48 @@ export function Folhas({
   )
 }
 
+/** Uma coluna de folhas: a figura e a estimativa, o convite e os cartões da abertura. */
+export function Pilha({
+  noMeio = false,
+  cresce = false,
+  children,
+  ...resto
+}: {
+  noMeio?: boolean
+  cresce?: boolean
+  children: ReactNode
+} & Omit<ComponentPropsWithoutRef<'section'>, 'children'>) {
+  const Etiqueta = resto['aria-label'] ? 'section' : 'div'
+  return (
+    <Etiqueta
+      {...resto}
+      className={clsx(
+        'kz-folhas__pilha',
+        noMeio && 'kz-folha--no-meio',
+        cresce && 'kz-folha--cresce',
+      )}
+    >
+      {children}
+    </Etiqueta>
+  )
+}
+
+/** Uma folha com a turma ao lado, no chão do palco: a pausa. */
+export function ComATurma({ turma, children }: { turma: ReactNode; children: ReactNode }) {
+  return (
+    <div className="kz-com-a-turma">
+      {children}
+      {turma}
+    </div>
+  )
+}
+
 /** Uma folha branca sobre o palco. Com título, ela é uma parte da tela que tem nome. */
 export function Folha({
   titulo,
   noMeio = false,
+  cresce = false,
+  conversa = false,
   className,
   children,
   ...resto
@@ -47,6 +86,10 @@ export function Folha({
   titulo?: ReactNode
   /** O conteúdo no meio da folha: as alternativas, a pausa. */
   noMeio?: boolean
+  /** Fica com a altura que sobra na pilha: a folha da figura. */
+  cresce?: boolean
+  /** Uma folha só, com a conversa no meio dela: a pausa, a segunda volta, o plano inteiro. */
+  conversa?: boolean
   children: ReactNode
 } & Omit<ComponentPropsWithoutRef<'section'>, 'children'>) {
   const id = useId()
@@ -55,7 +98,13 @@ export function Folha({
     <Etiqueta
       aria-labelledby={titulo ? id : undefined}
       {...resto}
-      className={clsx('kz-carta kz-folha', noMeio && 'kz-folha--no-meio', className)}
+      className={clsx(
+        'kz-carta kz-folha',
+        noMeio && 'kz-folha--no-meio',
+        cresce && 'kz-folha--cresce',
+        conversa && 'kz-folha--conversa',
+        className,
+      )}
     >
       {titulo ? (
         <h2 id={id} className="kz-nome">
@@ -235,7 +284,8 @@ export function Pilulas<T extends string | number | null>({
 export type EstadoNoPlano = 'respondida' | 'conferida' | 'marcada' | 'pulada' | 'livre'
 
 export type QuestaoNoPlano = {
-  numero: number
+  /** Na segunda volta pode ser o item: "4b". */
+  numero: number | string
   estado: EstadoNoPlano
   atual?: boolean
   /** "Questão 3, respondida". */
@@ -311,6 +361,50 @@ export function PlanoDaProva({
   )
 }
 
+/** O palco com o plano da prova ao lado, do Construtor em diante, só no computador. */
+export function ComPlano({
+  titulo = 'Plano da prova',
+  plano,
+  children,
+}: {
+  titulo?: string
+  /** O `PlanoDaProva` e a legenda. Sem plano, o palco fica com a linha toda. */
+  plano?: ReactNode
+  children: ReactNode
+}) {
+  if (!plano) return children
+  return (
+    <div className="kz-com-plano">
+      {children}
+      <aside className="kz-carta kz-plano-ao-lado" aria-label={titulo}>
+        <h2 className="kz-nome">{titulo}</h2>
+        {plano}
+      </aside>
+    </div>
+  )
+}
+
+/** No meio da barra: a questão aberta. Fora do computador a barrinha entra no lugar do plano. */
+export function OndeEsta({
+  children,
+  feito,
+  total,
+  barrinha = false,
+}: {
+  /** "Trecho 2 de 3 · Questão 7 de 15". */
+  children: string
+  feito: number
+  total: number
+  barrinha?: boolean
+}) {
+  return (
+    <span className="kz-linha kz-onde">
+      <b>{children}</b>
+      {barrinha ? <Progresso feito={feito} total={total} rotulo={children} cor="azul" /> : null}
+    </span>
+  )
+}
+
 /** O que cada cor do plano quer dizer, só com os estados que a faixa tem. */
 export function LegendaDoPlano({
   itens,
@@ -334,7 +428,8 @@ export function LegendaDoPlano({
 }
 
 export type NotaDaQuestao = {
-  numero: number
+  /** Na segunda fase é o item: "2a". */
+  numero: number | string
   /** `null`: ainda sem nota (o item explicado, antes da revisão). */
   certa: boolean | null
   rotulo: string
@@ -371,6 +466,34 @@ export function NotasDaProva({
           )}
         </button>
       ))}
+    </div>
+  )
+}
+
+/** A festa de quem entregou, em cima do palco: a cena, o título e a conta dos acertos. */
+export function FestaDaProva({
+  cena,
+  titulo,
+  ouvir,
+  conta,
+  children,
+}: {
+  cena: ReactNode
+  titulo: ReactNode
+  ouvir?: ReactNode
+  /** "Acertou 9 de 15". */
+  conta: ReactNode
+  children?: ReactNode
+}) {
+  return (
+    <div className="kz-festa-da-prova">
+      {cena}
+      <span className="kz-linha">
+        <h2 className="kz-secao">{titulo}</h2>
+        {ouvir}
+      </span>
+      <p className="kz-festa-da-prova__conta">{conta}</p>
+      {children}
     </div>
   )
 }
@@ -413,6 +536,116 @@ export function TrechosFeitos({ feitos, total }: { feitos: number; total: number
         </li>
       ))}
     </ol>
+  )
+}
+
+/**
+ * As notas de uma resposta explicada, cada uma com o que ela pede. Com `onEscolher`, a pessoa toca na
+ * linha que combina com a resposta dela.
+ */
+export function NotasPeloCriterio({
+  itens,
+  escolhida,
+  onEscolher,
+  rotulo,
+}: {
+  itens: readonly { id: string; nota: ReactNode; texto: ReactNode; rotulo?: string }[]
+  escolhida?: string | null
+  onEscolher?: (id: string) => void
+  /** "A sua nota para o item c". */
+  rotulo?: string
+}) {
+  if (!onEscolher)
+    return (
+      <ul className="kz-criterios">
+        {itens.map(({ id, nota, texto }) => (
+          <li key={id} className="kz-criterio">
+            <b className="kz-nome">{nota}</b>
+            <span>{texto}</span>
+          </li>
+        ))}
+      </ul>
+    )
+  return (
+    // biome-ignore lint/a11y/useSemanticElements: um grupo de botões que ligam e desligam
+    <div role="group" aria-label={rotulo} className="kz-criterios">
+      {itens.map((item) => (
+        <button
+          key={item.id}
+          type="button"
+          aria-label={item.rotulo}
+          aria-pressed={item.id === escolhida}
+          className="kz-carta kz-escolha kz-criterio"
+          onClick={() => onEscolher(item.id)}
+        >
+          <b className="kz-nome">{item.nota}</b>
+          <span>{item.texto}</span>
+        </button>
+      ))}
+    </div>
+  )
+}
+
+/** Um valor para mexer e ver o resto mudar: o nome, o valor de agora e a barra que desliza. */
+export function ValorParaMexer({
+  rotulo,
+  valor,
+  de,
+  ate,
+  onMexer,
+  ...resto
+}: {
+  rotulo: string
+  valor: number
+  de: number
+  ate: number
+  onMexer: (valor: number) => void
+} & Omit<ComponentPropsWithoutRef<'b'>, 'children'>) {
+  return (
+    <label className="kz-valor-para-mexer">
+      <span>{rotulo}:</span>
+      <b {...resto}>{valor}</b>
+      <input
+        type="range"
+        aria-label={rotulo}
+        min={de}
+        max={ate}
+        step={1}
+        value={valor}
+        onChange={(e) => {
+          const novo = Number(e.currentTarget.value)
+          if (Number.isFinite(novo)) onMexer(novo)
+        }}
+      />
+    </label>
+  )
+}
+
+/** Valores lado a lado, em barras: o nome, a barra e quanto dá. */
+export function BarrasDeValor({
+  itens,
+}: {
+  itens: readonly {
+    nome: string
+    valor: ReactNode
+    /** De 0 a 1. */
+    parte: number
+    cor: CorDeFuncao
+  }[]
+}) {
+  return (
+    <ul className="kz-barras">
+      {itens.map((item) => (
+        <li key={item.nome} data-barra="">
+          <span>{item.nome}</span>
+          <i
+            aria-hidden
+            style={{ ...tinta(item.cor), width: `${Math.round(item.parte * 100)}%` }}
+          />
+          <b>{item.valor}</b>
+        </li>
+      ))}
+    </ul>
   )
 }
 
