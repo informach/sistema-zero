@@ -291,7 +291,7 @@ const exemplos = (() => {
           5: 'A estrela com a moldura quadrada não vale. Tire esse par: 12 − 1 = 11 adesivos.',
         }[ate],
         desenho: () =>
-          tabelaDePares(SIMBOLOS.slice(0, 4).map(big), range(3).map(moldura), (r, c) =>
+          tabelaDePares(SIMBOLOS.slice(0, 4).map(big), range(3).map(formaDaCasa), (r, c) =>
             btn(
               ate > 4 && !r && !c ? '✗' : r < ate ? '✓' : '·',
               '',

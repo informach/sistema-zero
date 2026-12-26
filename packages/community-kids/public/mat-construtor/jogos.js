@@ -732,7 +732,7 @@ function tresEscolhas() {
             SIMBOLOS.slice(0, 3).map((t) =>
               big(t).replace('class=big', 'class=big style="color:' + cor + '"'),
             ),
-            range(3).map(moldura),
+            range(3).map(formaDaCasa),
             (r, c) => {
               const j = k * 9 + r * 3 + c
               return marca(
@@ -776,7 +776,7 @@ function combinacoes() {
         box(
           'Molduras',
           '<div class=pairGrid style="display:flex;gap:14px;justify-content:center">' +
-            rep(colunas, moldura) +
+            rep(colunas, formaDaCasa) +
             '</div>',
         ),
     }
