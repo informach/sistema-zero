@@ -136,12 +136,12 @@ export function OQueVaiFazer({
   )
 }
 
-/** O jogo que a pessoa montou, para jogar, e a conversa ao lado dele. */
+/** O jogo que a pessoa montou, para jogar, e a conversa ao lado dele, quando há. */
 export function JogoAoLado({ jogo, children }: { jogo: ReactNode; children: ReactNode }) {
   return (
-    <div className="kz-jogo-ao-lado">
+    <div className="kz-jogo-ao-lado" data-com-conversa={children ? '' : undefined}>
       <div>{jogo}</div>
-      <div className="kz-jogo-ao-lado__conversa">{children}</div>
+      {children ? <div className="kz-jogo-ao-lado__conversa">{children}</div> : null}
     </div>
   )
 }

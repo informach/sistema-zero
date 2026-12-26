@@ -2916,10 +2916,10 @@
     white-space: nowrap;
   }
   @media (width < 40rem) {
-    .kz-campo > .kz-linha:has(> .kz-botao) {
+    .kz-campo > .kz-linha:has(> :is(.kz-botao, [data-sz-voice-input])) {
       flex-wrap: wrap;
     }
-    .kz-campo > .kz-linha > .kz-botao {
+    .kz-campo > .kz-linha > :is(.kz-botao, [data-sz-voice-input]) {
       flex: 1 1 100%;
     }
   }
@@ -8093,8 +8093,10 @@
     .kz-barra--do-jogo {
       flex-wrap: wrap;
     }
+    /* Com pouco lugar são as ações que descem: o nome nunca quebra letra por letra. */
     .kz-barra--do-jogo > .kz-placa {
       flex: 1 1 0;
+      min-width: 8.5rem;
       max-width: max-content;
     }
     .kz-barra--do-jogo > .kz-placa .kz-ladrilho {
@@ -8104,6 +8106,9 @@
       display: none;
     }
     .kz-barra__acoes {
+      flex: 0 1 auto;
+      flex-wrap: wrap;
+      justify-content: flex-end;
       margin-inline-start: auto;
     }
     /* As rodadas saem da barra branca e ficam no chão da tela, embaixo dela. */
@@ -8138,7 +8143,12 @@
     .kz-jogo__no-pe > .kz-botao,
     .kz-pe-do-jogo__acao {
       flex: 1 1 calc(50% - 0.375rem);
-      min-width: 0;
+      /* A palavra que não cabe na metade leva o botão para a linha toda. */
+      min-width: min-content;
+    }
+    .kz-pe-do-jogo .kz-botao {
+      gap: 0.5rem;
+      padding-inline: 0.625rem;
     }
     .kz-jogo__no-pe > :first-child {
       order: 0;
@@ -8885,10 +8895,13 @@
 
   .kz-jogo-ao-lado {
     display: grid;
-    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr);
     align-items: center;
     gap: var(--fx-vao);
     width: 100%;
+  }
+  .kz-jogo-ao-lado[data-com-conversa] {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
   }
   .kz-jogo-ao-lado > div {
     min-width: 0;
@@ -8926,7 +8939,7 @@
   }
 
   /* As etapas têm palavra: sem lugar ao lado da placa, descem para uma linha só delas. */
-  @container kz-jogo (width < 64rem) {
+  @container kz-jogo (width < 72rem) {
     .kz-barra--do-jogo:has(.kz-etapas-na-barra) {
       flex-wrap: wrap;
     }
@@ -8941,7 +8954,7 @@
   }
   @container kz-jogo (width < 56.25rem) {
     .kz-ficha__carta[data-com-figura],
-    .kz-jogo-ao-lado {
+    .kz-jogo-ao-lado[data-com-conversa] {
       grid-template-columns: minmax(0, 1fr);
     }
     .kz-ficha__carta > .kz-palco {
