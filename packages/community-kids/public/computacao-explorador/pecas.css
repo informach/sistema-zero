@@ -1,0 +1,133 @@
+/* As peças dos três níveis de Computação do Explorador: o plano, as figuras de escolher e o prêmio do
+   fim. A `tela.ts` põe este arquivo antes do `style.css` de cada nível. */
+.ic {
+  flex: none;
+  width: 1.5em;
+  height: 1.5em;
+}
+.pic {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.pic text {
+  font-family: var(--font-display);
+}
+.board > * {
+  align-self: center;
+}
+
+/* ── O plano ── */
+.alto-do-plano {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+.slots,
+.choices {
+  display: flex;
+  justify-content: center;
+  gap: 0.75rem;
+}
+.slot,
+.pickable {
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: 0.3rem;
+  max-width: 9rem;
+  padding: 0.6rem 0.25rem;
+}
+.slot {
+  min-height: 5rem;
+}
+.slot > b {
+  position: absolute;
+  top: -0.6rem;
+  left: -0.4rem;
+  display: grid;
+  width: 1.6rem;
+  height: 1.6rem;
+  place-items: center;
+  border-radius: 999px;
+  font-size: 0.875rem;
+}
+.slot > :is(.ic, .pic),
+.pickable > :is(.ic, .pic) {
+  width: 2.4rem;
+  height: 2.4rem;
+}
+.slot > .ic,
+.pickable > .ic {
+  stroke-width: 2.2;
+}
+.pickable > .ic {
+  color: var(--kz-azul);
+}
+/* Quando só há o que escolher, as peças ficam grandes. */
+.controls > .choices:only-child > .pickable {
+  gap: 0.6rem;
+  min-height: 9rem;
+}
+.controls > .choices:only-child > .pickable > :is(.ic, .pic) {
+  width: 3.4rem;
+  height: 3.4rem;
+}
+.slot.escolhido {
+  outline: 4px solid var(--sz-action);
+  outline-offset: 2px;
+}
+.slot.aceso {
+  outline: 4px solid var(--kz-amarelo);
+  outline-offset: 2px;
+}
+
+/* ── Peças de uma linha só, com a figura ao lado do nome ── */
+.pickable.deitada {
+  flex-direction: row;
+  gap: 0.5rem;
+  max-width: none;
+  padding: 0.5rem 0.6rem;
+}
+.controls > .pickable {
+  flex: none;
+}
+.deitada > :is(.ic, .pic) {
+  width: 1.75rem;
+  height: 1.75rem;
+}
+
+/* ── Um nome e as peças dele ── */
+.grupo {
+  display: grid;
+  gap: 0.5rem;
+}
+.grupo .pickable {
+  max-width: none;
+}
+
+/* ── O que o teste conta, embaixo do desenho ── */
+.note {
+  display: flex;
+  align-items: center;
+  align-self: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.4rem 1rem;
+  border-radius: 999px;
+}
+
+.premio > .pic {
+  height: 7rem;
+}
+
+@media (width < 40rem) {
+  .slots,
+  .choices {
+    gap: 0.5rem;
+  }
+  .pickable.deitada {
+    gap: 0.35rem;
+    font-size: 0.9rem;
+  }
+}

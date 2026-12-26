@@ -138,7 +138,7 @@ for (const faixa of FAIXAS)
       expect([...new Set(defeitos)]).toEqual([])
     }, 60_000)
 
-for (const nivel of ['basico'] as const)
+for (const nivel of ['basico', 'intermediario'] as const)
   test(`explorador ${nivel}: a tela pergunta antes de sair e recebe quem volta`, async () => {
     const t = abrirTela('explorador', nivel, { stars: 1 })
     const janela = () => t.page.querySelector('dialog[open]')?.textContent ?? ''

@@ -1,92 +1,12 @@
 /* A Vila dos Comandos: tamanho e lugar das peças, e as cores do que é desenho (a rua, a tela do
-   computador, o tablet). Botões, cartas e contornos vêm do `computacao-comum/palco.css`. */
-.ic {
-  flex: none;
-  width: 1.5em;
-  height: 1.5em;
-}
-.pic {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-.pic text {
-  font-family: var(--font-display);
-}
-.board > * {
-  align-self: center;
-}
+   computador, o tablet). As peças de escolher e o plano vêm do `pecas.css`; botões, cartas e contornos,
+   do `computacao-comum/palco.css`. */
 
-/* ── O plano ── */
-.alto-do-plano {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-}
-.slots,
-.choices {
-  display: flex;
-  justify-content: center;
-  gap: 0.75rem;
-}
-.slot,
-.pickable {
-  flex: 1 1 0;
-  flex-direction: column;
-  gap: 0.3rem;
-  max-width: 9rem;
-  padding: 0.6rem 0.25rem;
-}
-.slot {
-  min-height: 5rem;
-}
-.slot > b {
-  position: absolute;
-  top: -0.6rem;
-  left: -0.4rem;
-  display: grid;
-  width: 1.6rem;
-  height: 1.6rem;
-  place-items: center;
-  border-radius: 999px;
-  font-size: 0.875rem;
-}
-.slot > :is(.ic, .pic),
-.pickable > :is(.ic, .pic) {
-  width: 2.4rem;
-  height: 2.4rem;
-}
-.slot > .ic,
-.pickable > .ic {
-  stroke-width: 2.2;
-}
+/* ── A rua do carteiro ── */
 .g0 :is(.slot, .pickable) > .ic {
   fill: currentColor;
   stroke-width: 1.6;
 }
-.pickable > .ic {
-  color: var(--kz-azul);
-}
-/* Quando só há o que escolher, as peças ficam grandes. */
-.controls > .choices:only-child > .pickable {
-  gap: 0.6rem;
-  min-height: 9rem;
-}
-.controls > .choices:only-child > .pickable > .ic {
-  width: 3.4rem;
-  height: 3.4rem;
-}
-.slot.escolhido {
-  outline: 4px solid var(--sz-action);
-  outline-offset: 2px;
-}
-.slot.aceso {
-  outline: 4px solid var(--kz-amarelo);
-  outline-offset: 2px;
-}
-
-/* ── A rua do carteiro ── */
 .street {
   position: relative;
   display: grid;
@@ -197,13 +117,6 @@ button.casa {
 .g2 .board > .pic {
   width: auto;
   height: min(52cqh, 16rem);
-}
-.g2 .note {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.5rem 1rem;
-  border-radius: 999px;
 }
 .track {
   position: relative;
@@ -455,10 +368,7 @@ button.mini {
   background: #fff;
 }
 
-/* ── No fim e na janela ── */
-.premio > .pic {
-  height: 7rem;
-}
+/* ── Na janela ── */
 .anotado {
   display: block;
   padding: 1.5rem;
@@ -482,8 +392,6 @@ button.mini {
   }
 }
 @media (width < 40rem) {
-  .slots,
-  .choices,
   .cards {
     gap: 0.5rem;
   }

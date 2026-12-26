@@ -1,6 +1,6 @@
 // A Vila dos Comandos: Computação do Explorador, básico. A tela em volta vem da
 // `computacao-comum/tela.js`; dados, imagens e o canal privado vêm do Kids.
-const { done, games, missions, stampNames, words, msg } = roteiro
+const { games, stampNames, words, msg } = roteiro
 
 // ── Os desenhos ──
 const svg = (v, stuff, cl = '') =>
@@ -1008,9 +1008,6 @@ function answer(game, round, { arr, stamp }) {
 }
 
 // O que este nível tem de seu na tela comum (`computacao-comum/tela.js`).
-const premio = () => [mailbox, paperMap, printer(2), stampArt(data.stamp), bird, temp][id]
-/** O recado do fim: o prêmio, a pergunta para conversar e a festa das dezoito estrelas. */
-const conquista = () => [...missions[id], ...(data.stars.every((n) => n === 3) ? [done] : [])]
 let registro = 'camera'
 Object.assign(nivel, {
   lugar: () => ['praca', 'praca', 'oficina', 'sala', 'praca', 'sala'][id],
@@ -1056,26 +1053,12 @@ Object.assign(nivel, {
     return true
   },
   foco: (antes) => (antes === 'pick:app' && id === 3 && r === 1 ? '.stampTap' : null),
-  festa: conquista,
-  carta() {
-    const [titulo, ...textos] = conquista()
-    return [
-      { cru: '<div class="do-jogo premio">' + art(premio()) + '</div>' },
-      { titulo },
-      ...textos.map((texto) => ({ texto })),
-    ]
-  },
-  paraPerguntar: (i) => missions[i][1],
+  premio: () => art([mailbox, paperMap, printer(2), stampArt(data.stamp), bird, temp][id]),
   adulto: {
     ...nivel.adulto,
-    ajuda:
-      'Antes de testar, convide a criança a apontar o que vai acontecer. Depois, peça que mostre uma mudança. Vale responder com gestos, fala ou desenho.',
-    guarda: 'As jogadas em andamento',
     bncc: false,
     notas: [
-      ...(initial.narracao
-        ? ['O botão Ouvir continua disponível com a narração automática desligada.']
-        : []),
+      ...nivel.adulto.notas,
       'EF02CO02 aparece aqui como introdução às sequências. A repetição contada fica para o intermediário.',
       'O tablet é uma simulação, sem acesso à câmera ou ao microfone.',
     ],
