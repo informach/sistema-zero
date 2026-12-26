@@ -19,8 +19,22 @@ export const CENA_VIVA_WAIT_FLAG_HINT = 'window.__szCenaVivaParado = "bandeira";
  */
 export const CENA_VIVA_EXPLORADOR_HINT = 'window.__szCenaVivaJeito = "explorador";'
 
+/** O palco com pouca altura (o celular deitado): os botões e as estrelas vão para os lados da cena. */
+export const CENA_DEITADA = '@media (max-height:330px) and (min-aspect-ratio:14/10)'
+
+/** O motor desenha o palco da Faísca com estilo inline: só com `!important` a folha o vence. */
+const FAISCA_DEITADA = `${CENA_DEITADA}{
+[data-sz-cena-viva]{flex-direction:row!important}
+[data-sz-cena-viva]>:first-child{display:contents!important}
+[data-sz-cena-viva]>:first-child>:first-child{flex:none;flex-direction:column;justify-content:center;gap:12px!important;padding:0 10px 6px 4px}
+[data-sz-cena-viva]>:first-child>[role=img]{order:2;flex:none;flex-direction:column;justify-content:center;padding:0 0 0 8px}
+}`
+
 /**
  * A dica do jeito da Faísca (L4 da proposta do canvas, F6, 15/12/2026): o mesmo guia do
  * Explorador (bloco aceso, Começo, Parar que deixa tudo onde está, rastro), sem os textos.
  */
-export const CENA_VIVA_FAISCA_HINT = 'window.__szCenaVivaJeito = "faisca";'
+export const CENA_VIVA_FAISCA_HINT =
+  'window.__szCenaVivaJeito = "faisca";(function(){var s=document.createElement("style");' +
+  `s.textContent=${JSON.stringify(FAISCA_DEITADA)};` +
+  '(document.head||document.documentElement).appendChild(s)})();'

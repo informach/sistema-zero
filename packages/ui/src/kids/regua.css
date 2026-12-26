@@ -432,3 +432,97 @@
     --fx-espera: 10.625rem;
   }
 }
+@media (height < 30rem) and (orientation: landscape) {
+  :root,
+  [data-band="faisca"] {
+    --fx-toque: 3.25rem;
+    --fx-toque-g: 3.75rem;
+    --fx-ouvir: 2.875rem;
+    --fx-ladrilho: 2.5rem;
+    --fx-icone: 1.5rem;
+    --fx-titulo: 1.875rem;
+    --fx-secao: 1.5rem;
+    --fx-vao: 0.875rem;
+    --fx-margem: 1rem;
+    --fx-zappy: 3.75rem;
+    --fx-espera: 8.125rem;
+  }
+  [data-band="explorador"] {
+    --fx-toque: 3rem;
+    --fx-toque-g: 3.375rem;
+    --fx-ouvir: 2.75rem;
+    --fx-ladrilho: 2.25rem;
+    --fx-icone: 1.375rem;
+    --fx-titulo: 1.75rem;
+    --fx-secao: 1.4375rem;
+    --fx-vao: 0.875rem;
+    --fx-margem: 1rem;
+    --fx-zappy: 3.75rem;
+    --fx-espera: 7.5rem;
+  }
+  [data-band="construtor"] {
+    --fx-toque: 2.875rem;
+    --fx-toque-g: 3.25rem;
+    --fx-ouvir: 2.75rem;
+    --fx-ladrilho: 2.125rem;
+    --fx-icone: 1.375rem;
+    --fx-titulo: 1.75rem;
+    --fx-secao: 1.375rem;
+    --fx-vao: 0.8125rem;
+    --fx-margem: 1rem;
+    --fx-zappy: 3.5rem;
+    --fx-espera: 7.5rem;
+  }
+  [data-band="inventor"] {
+    --fx-toque: 2.75rem;
+    --fx-toque-g: 3.125rem;
+    --fx-ouvir: 2.75rem;
+    --fx-ladrilho: 2rem;
+    --fx-icone: 1.25rem;
+    --fx-titulo: 1.625rem;
+    --fx-secao: 1.3125rem;
+    --fx-vao: 0.8125rem;
+    --fx-margem: 1rem;
+    --fx-zappy: 3.5rem;
+    --fx-espera: 6.875rem;
+  }
+  [data-band="arquiteto"] {
+    --fx-toque: 2.75rem;
+    --fx-toque-g: 3rem;
+    --fx-ouvir: 2.75rem;
+    --fx-ladrilho: 2rem;
+    --fx-icone: 1.25rem;
+    --fx-titulo: 1.625rem;
+    --fx-secao: 1.25rem;
+    --fx-vao: 0.75rem;
+    --fx-margem: 1rem;
+    --fx-zappy: 3.25rem;
+    --fx-espera: 6.875rem;
+  }
+  [data-band="visionario"] {
+    --fx-toque: 2.75rem;
+    --fx-toque-g: 3rem;
+    --fx-ouvir: 2.75rem;
+    --fx-ladrilho: 2rem;
+    --fx-icone: 1.25rem;
+    --fx-titulo: 1.625rem;
+    --fx-secao: 1.25rem;
+    --fx-vao: 0.75rem;
+    --fx-margem: 1rem;
+    --fx-zappy: 3.25rem;
+    --fx-espera: 6.875rem;
+  }
+  [data-band="realizador"] {
+    --fx-toque: 2.75rem;
+    --fx-toque-g: 3rem;
+    --fx-ouvir: 2.75rem;
+    --fx-ladrilho: 2rem;
+    --fx-icone: 1.25rem;
+    --fx-titulo: 1.625rem;
+    --fx-secao: 1.25rem;
+    --fx-vao: 0.75rem;
+    --fx-margem: 1rem;
+    --fx-zappy: 3rem;
+    --fx-espera: 6.875rem;
+  }
+}

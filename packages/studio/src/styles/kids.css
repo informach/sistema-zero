@@ -923,36 +923,99 @@
 
   /* Tela deitada e baixa, com o jogo numa parte só dele: quem entra e os cenários vão para o lado, e
      o palco fica com a altura toda. */
-  @container sz-jogo (width >= 43rem) and (height < 35rem) {
-    :is(.sz-jogo:not([data-maior]), .sz-jogo-escuro) {
-      & > :not(.sz-cena-arrumacao-slot):has(~ .sz-cena-arrumacao-slot) {
-        margin-inline-end: 42cqw;
+  @media not ((height < 30rem) and (orientation: landscape) and (width >= 40rem)) {
+    @container sz-jogo (width >= 43rem) and (height < 35rem) {
+      :is(.sz-jogo:not([data-maior]), .sz-jogo-escuro) {
+        & > :not(.sz-cena-arrumacao-slot):has(~ .sz-cena-arrumacao-slot) {
+          margin-inline-end: 42cqw;
+        }
+        & > .sz-cena-palco {
+          flex: 1 1 0;
+          height: auto;
+        }
+        & > .sz-cena-arrumacao-slot {
+          position: absolute;
+          inset-block: 0;
+          inset-inline-end: 0;
+          width: 42cqw;
+          margin: 0;
+          padding: 10px var(--sz-jogo-margem, 0) 12px;
+        }
       }
-      & > .sz-cena-palco {
-        flex: 1 1 0;
-        height: auto;
+      /* Quatro por linha: o nome cabe inteiro. */
+      .sz-jogo__parte > .sz-jogo__grade {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
       }
-      & > .sz-cena-arrumacao-slot {
-        position: absolute;
-        inset-block: 0;
-        inset-inline-end: 0;
-        width: 42cqw;
-        margin: 0;
-        padding: 10px var(--sz-jogo-margem, 0) 12px;
+      .sz-jogo__cartao {
+        font-size: 0.9375rem;
+      }
+      .sz-jogo__nome {
+        margin-inline: -5px;
+      }
+      .sz-jogo__quem {
+        display: none;
       }
     }
-    /* Quatro por linha: o nome cabe inteiro. */
-    .sz-jogo__parte > .sz-jogo__grade {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  /* O celular deitado: o palco fica com a altura toda à esquerda e o resto vai para uma coluna. */
+  @media (height < 30rem) and (orientation: landscape) and (width >= 40rem) {
+    :is(.sz-jogo, .sz-jogo-escuro) {
+      /* biome-ignore lint/complexity/noImportantStyles: a coluna de sempre vem de uma utilitária. */
+      display: grid !important;
+      grid-template-rows: auto repeat(3, minmax(0, auto)) minmax(0, 1fr);
+      grid-template-columns: minmax(0, 1fr) minmax(13.5rem, 27%);
+      column-gap: 8px;
+      padding: 8px 10px 8px 6px;
     }
-    .sz-jogo__cartao {
-      font-size: 0.9375rem;
+    .sz-jogo.sz-jogo {
+      --sz-jogo-margem: 3px;
     }
-    .sz-jogo__nome {
-      margin-inline: -5px;
+    :is(.sz-jogo, .sz-jogo-escuro) > * {
+      grid-column: 2;
+      min-width: 0;
+      min-height: 0;
+      margin: 0 0 8px;
+      padding: 0;
+      overflow-y: auto;
     }
-    .sz-jogo__quem {
+    :is(.sz-jogo, .sz-jogo-escuro) > :is(.sz-cena-palco, .sz-jogo__quadro).min-h-0 {
+      grid-row: 1 / span 5;
+      grid-column: 1;
+      height: auto;
+      margin: 0;
+      overflow: hidden;
+    }
+    :is(.sz-jogo, .sz-jogo-escuro) > .sz-cena-arrumacao-slot {
+      grid-row: 5;
+      /* biome-ignore lint/complexity/noImportantStyles: a altura mínima da arrumação é inline. */
+      min-height: 0 !important;
+      margin: 0;
+      padding: 3px;
+    }
+    :is(.sz-jogo, .sz-jogo-escuro) > .sz-cena-arrumacao-slot > .sz-cena-arrumacao {
+      padding: 0;
+    }
+    /* Na Faísca são dois botões ao lado: o estado fica só para o leitor de tela. */
+    .sz-jogo-escuro [data-sz-selo-do-jogo] {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+    /* A aba já diz "Jogo"; na coluna estreita ficam o estado e os botões. */
+    :is(.sz-jogo, .sz-jogo-escuro) > .sz-jogo__linha {
+      padding: 3px 3px 8px;
+      background: none;
+      overflow: visible;
+    }
+    :is(.sz-jogo, .sz-jogo-escuro) > .sz-jogo__linha > .kz-nome,
+    .sz-jogo > .sz-jogo__lembrete {
       display: none;
+    }
+    .sz-jogo__parte > .sz-jogo__grade {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
 
