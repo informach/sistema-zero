@@ -10,7 +10,7 @@ import {
   TelaDoJogo,
 } from '@sistemazero/ui/kids/jogo'
 import { ArrowLeft, ArrowRight, Eye, Pause, Play, RotateCcw } from 'lucide-react'
-import { type ReactNode, useEffect, useState } from 'react'
+import { type ComponentProps, type ReactNode, useEffect, useState } from 'react'
 import { AvisoCurto, Balao, Botao, BotaoComFigura } from '../../kids'
 
 /** O exemplo de uma rodada: o que o Zappy diz em cada passo e a cena que faz o passo no palco. */
@@ -73,6 +73,28 @@ export function useLargar(result: ActivityInteractionView | undefined) {
   const [largada, setLargada] = useState<string | null>(null)
   const quando = result?.recordedAt ?? null
   return [quando !== null && largada === quando, () => setLargada(quando)] as const
+}
+
+/** Resposta rápida não pisca na tela: a espera só aparece quando passa disto. */
+const ESPERA_MS = 500
+
+/** A fala do Zappy na rodada. Enquanto a resposta não volta, ele diz que está conferindo. */
+export function BalaoDaRodada({
+  tela,
+  ...balao
+}: Readonly<{ tela: TelaDoPlayer }> & ComponentProps<typeof Balao>) {
+  const [demorou, setDemorou] = useState(false)
+  useEffect(() => {
+    if (!tela.conferindo) return
+    const relogio = setTimeout(() => setDemorou(true), ESPERA_MS)
+    return () => {
+      clearTimeout(relogio)
+      setDemorou(false)
+    }
+  }, [tela.conferindo])
+  if (!demorou) return <Balao {...balao} />
+  const texto = 'Estou conferindo.'
+  return <Balao {...balao} pose="thinking" ouvir={[texto]} resposta={{ texto }} />
 }
 
 const menosMovimento = () =>

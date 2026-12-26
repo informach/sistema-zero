@@ -52,7 +52,7 @@ const { AttemptPlayer } = await import(
 
 const originalFetch = globalThis.fetch
 type Call = { url: string; method: string; body: unknown }
-function network(read: (call: Call) => Response) {
+function network(read: (call: Call) => Response | Promise<Response>) {
   const calls: Call[] = []
   globalThis.fetch = Object.assign(
     async (input: RequestInfo | URL, init?: RequestInit) => {
@@ -403,3 +403,22 @@ for (const status of [503, 409]) {
     }
   })
 }
+
+test('enquanto a resposta não volta, o Zappy diz que está conferindo', async () => {
+  let responder = (_: Response) => {}
+  network(({ method, url }) =>
+    method === 'POST' && url.endsWith('/interactions')
+      ? new Promise<Response>((ok) => {
+          responder = ok
+        })
+      : Response.json(gameView(0)),
+  )
+  render(<AttemptPlayer attemptId={PLAYER_IDS.attempt} />)
+  await screen.findByRole('group', { name: 'Rodadas' })
+  fireEvent.click(screen.getByRole('button', { name: '5' }))
+  await screen.findByText('Estou conferindo.', undefined, { timeout: 3000 })
+  // A pergunta continua no balão.
+  expect(screen.queryAllByText(barquinho.rounds[0]?.prompt ?? '').length).toBeGreaterThan(0)
+  responder(Response.json(gameView(1)))
+  await waitFor(() => expect(screen.queryByText('Estou conferindo.') === null).toBe(true))
+})

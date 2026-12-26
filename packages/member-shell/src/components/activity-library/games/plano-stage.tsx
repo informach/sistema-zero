@@ -18,7 +18,7 @@ import {
   ToyBrick,
 } from 'lucide-react'
 import { useEffect, useState } from 'react'
-import { Balao, BotaoComFigura } from '../../kids'
+import { BotaoComFigura } from '../../kids'
 import { ZappyStill } from '../../lesson-ui/mascot'
 import { ZappyOuvirButton } from '../../zappy-ouvir-button'
 import { FaiscaCardOptions, leituraDoCartao } from './faisca-card'
@@ -26,7 +26,14 @@ import { EstrelasQueSobem } from './faisca-game-kit'
 import type { GameStageProps } from './faisca-game-stage'
 import { exemploDoPlano, PlanoDemo, PlanoGame } from './plano-game'
 import { useRecadoDoErro } from './recado-do-erro'
-import { AcaoDaRodada, PeDaRodada, TelaDoExemplo, useLargar, VerComo } from './tela-do-jogo'
+import {
+  AcaoDaRodada,
+  BalaoDaRodada,
+  PeDaRodada,
+  TelaDoExemplo,
+  useLargar,
+  VerComo,
+} from './tela-do-jogo'
 
 const guidance = {
   cesta: 'Toque para colocar ou devolver.',
@@ -215,7 +222,8 @@ export function PlanoStage({
         aria-label="Jogo"
         barra={tela.barra()}
         fala={
-          <Balao
+          <BalaoDaRodada
+            tela={tela}
             largo
             pose={passed ? 'celebrating' : dito || seguiu ? 'speaking' : 'thinking'}
             antes={antes ? `✓ ${antes.ask}` : null}
@@ -226,7 +234,7 @@ export function PlanoStage({
             resposta={texto ? { tipo: tela.falha ? 'quase' : resposta, texto } : null}
           >
             {pergunta}
-          </Balao>
+          </BalaoDaRodada>
         }
         pe={
           <PeDaRodada

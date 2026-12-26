@@ -15,7 +15,7 @@ import { Palco, TelaDoJogo } from '@sistemazero/ui/kids/jogo'
 import { ArrowLeft, Check, Lightbulb, RotateCcw, ToyBrick } from 'lucide-react'
 import { type CSSProperties, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { cn } from '../../../lib/cn'
-import { AvisoCurto, Balao } from '../../kids'
+import { AvisoCurto } from '../../kids'
 import { ZappyStill } from '../../lesson-ui/mascot'
 import { ZappyOuvirButton } from '../../zappy-ouvir-button'
 import { AreaDoJogo } from './area-do-jogo'
@@ -44,6 +44,7 @@ import { PlanoStage } from './plano-stage'
 import { useRecadoDoErro } from './recado-do-erro'
 import {
   AcaoDaRodada,
+  BalaoDaRodada,
   PeDaRodada,
   TelaDoExemplo,
   type TelaDoPlayer,
@@ -487,7 +488,8 @@ function GameStage({
         aria-label="Jogo"
         barra={tela.barra(verComo)}
         fala={
-          <Balao
+          <BalaoDaRodada
+            tela={tela}
             largo
             pose={passed ? 'celebrating' : texto && !quase ? 'speaking' : 'thinking'}
             antes={etapa && !passed ? `✓ ${etapa.feita}` : null}
@@ -499,7 +501,7 @@ function GameStage({
             resposta={texto ? { tipo: tipoDaResposta, texto } : null}
           >
             {perguntaAVista}
-          </Balao>
+          </BalaoDaRodada>
         }
         pe={
           <PeDaRodada

@@ -121,6 +121,8 @@ export function ActivityInteractiveWorkspace({
   const queued = useRef<ActivityInteractionState | null>(null)
   /** O próprio jogo conferindo: o jogo segue na mão da criança, sem apagar. */
   const [checking, setChecking] = useState(false)
+  /** A resposta foi para a conferência. Guardar ou reler não é conferir. */
+  const [conferindo, setConferindo] = useState(false)
   /** Na tela do jogo: o que não chegou ao servidor e qual pedido repetir. */
   const [falha, setFalha] = useState<{
     qual: 'semInternet' | 'naoGuardou' | null
@@ -215,6 +217,7 @@ export function ActivityInteractiveWorkspace({
     if (pending.current?.key !== key) pending.current = { key, operationId: crypto.randomUUID() }
     inFlight.current = true
     if (played) setChecking(true)
+    setConferindo(action === 'submit')
     setAinda(false)
     setTentando(false)
     onBusy(true)
@@ -266,6 +269,7 @@ export function ActivityInteractiveWorkspace({
     } finally {
       inFlight.current = false
       setChecking(false)
+      setConferindo(false)
       onBusy(false)
     }
     const after = queued.current
@@ -380,7 +384,7 @@ export function ActivityInteractiveWorkspace({
           }}
           tela={{
             ...tela,
-            conferindo: busy,
+            conferindo,
             falha: falha ? { texto: falha.texto, tentar: repetir } : tela.falha,
           }}
         />

@@ -24,14 +24,20 @@ import {
   X,
 } from 'lucide-react'
 import { useEffect, useState } from 'react'
-import { Balao } from '../../kids'
 import { ZappyStill } from '../../lesson-ui/mascot'
 import { ZappyOuvirButton } from '../../zappy-ouvir-button'
 import { face, MesaDecisao, Progresso, sign } from './decisao-mesa'
 import { EstrelasQueSobem } from './faisca-game-kit'
 import type { GameStageProps } from './faisca-game-stage'
 import { useRecadoDoErro } from './recado-do-erro'
-import { AcaoDaRodada, PeDaRodada, TelaDoExemplo, useLargar, VerComo } from './tela-do-jogo'
+import {
+  AcaoDaRodada,
+  BalaoDaRodada,
+  PeDaRodada,
+  TelaDoExemplo,
+  useLargar,
+  VerComo,
+} from './tela-do-jogo'
 
 type Config = FaiscaGameConfigOf<'decisoes'>
 type PlayState = FaiscaGamePlayOf<'decisoes'>
@@ -496,7 +502,8 @@ export function DecisaoStage({
         aria-label="Jogo"
         barra={tela.barra()}
         fala={
-          <Balao
+          <BalaoDaRodada
+            tela={tela}
             largo
             pose={passed ? 'celebrating' : dito ? 'speaking' : 'thinking'}
             antes={antes}
@@ -515,7 +522,7 @@ export function DecisaoStage({
             }
           >
             {pergunta}
-          </Balao>
+          </BalaoDaRodada>
         }
         pe={
           <PeDaRodada
