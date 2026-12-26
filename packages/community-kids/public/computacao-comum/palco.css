@@ -339,7 +339,7 @@
     font-size: max(1rem, var(--fx-letra));
   }
 
-  .do-jogo input:read-only {
+  .do-jogo :is(input, textarea):read-only {
     background: var(--sz-ground-alt);
   }
 

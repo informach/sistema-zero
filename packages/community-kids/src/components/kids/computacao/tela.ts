@@ -45,7 +45,7 @@ export const ROSTOS: Partial<Record<Nivel, readonly string[]>> = {
 
 /** Os níveis que já jogam na tela comum (`computacao-comum/tela.js`), com as peças do design system. */
 export const naTelaComum = (nivel: Nivel) =>
-  /^(inventor-|arquiteto-|visionario-|explorador-|construtor-)/.test(nivel)
+  /^(inventor-|arquiteto-|visionario-|explorador-|construtor-|realizador-)/.test(nivel)
 
 // Como nos mapas de Matemática, o pai lê os recursos locais. O iframe mantém
 // origem opaca e recebe somente os dados dos jogos e uma porta privada.
@@ -89,7 +89,6 @@ export async function carregarTela(signal: AbortSignal, nivel: Nivel = 'basico')
   const naMoldura = naTelaComum(nivel)
   const text = async (name: string) => {
     const comum = nivel.startsWith('realizador-') && name !== 'roteiro.json'
-    if (comum && name === 'icons.json') return '{}'
     return (await resource((comum ? '/computacao-realizador/' : pasta) + name)).text()
   }
   async function url(path: string) {

@@ -74,18 +74,26 @@ describe.each(niveis)('Computação, %s %s', (faixa, nivel) => {
     const pecas = [...tela.page.querySelectorAll<HTMLButtonElement>('main .arena [data-go]')]
       .filter((b) => !b.disabled && b.dataset.go !== 'back')
       .map((b) => String(b.dataset.go))
+    const jogar = async (peca: string) => {
+      const campo = tela.page.querySelector<HTMLInputElement>('main .arena [data-campo]')
+      if (peca || !campo) return tocar(tela, peca)
+      // A rodada em que só se escreve: a jogada é preencher o primeiro campo.
+      campo.setAttribute('value', '7')
+      campo.dispatchEvent(new Event('input', { bubbles: true }))
+    }
     // A primeira peça que muda a montagem: há botões que só mostram, tocam ou abrem.
     let jogada = ''
     for (const peca of pecas) {
       if (montagem() !== doZero) break
       jogada = peca
-      await tocar(tela, peca)
+      await jogar(peca)
       if (tela.page.querySelector('dialog[open]')) await tocar(tela, 'close')
     }
+    if (!pecas.length) await jogar(jogada)
     expect(montagem()).not.toBe(doZero)
     await tocar(tela, 'back')
     expect(palco(tela)).toBe(inicio)
-    await tocar(tela, jogada)
+    await jogar(jogada)
     const montado = palco(tela)
     await tocar(tela, 'reset')
     expect(tela.page.querySelector('main .kz-aviso')?.textContent).toContain('voltou ao começo')

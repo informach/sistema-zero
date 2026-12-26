@@ -50,8 +50,9 @@ export function abrirTela(
   const nome = faixa === 'faisca' ? nivel : (`${faixa}-${nivel}` as const)
   const naMoldura = naTelaComum(nome)
   const roteiro = roteiroDaTela(JSON.parse(ler(local + 'roteiro.json')), nome)
-  const icons =
-    faixa === 'realizador' ? {} : JSON.parse(ler(local + 'icons.json').replace(/^\uFEFF/, ''))
+  // Os três níveis do Realizador dividem os desenhos e o jogo.
+  const dosJogos = faixa === 'realizador' ? base : local
+  const icons = JSON.parse(ler(dosJogos + 'icons.json').replace(/^\uFEFF/, ''))
   const fala = ler('computacao-comum/fala.js')
   const comum = naMoldura ? ler('computacao-comum/tela.js') : ''
   const rodadas =
@@ -62,7 +63,7 @@ export function abrirTela(
       ? ler('computacao-comum/rodadas.js')
       : ''
   const ilhas = faixa === 'faisca' ? ler(base + 'ilhas.js') : ''
-  const jogos = ler((faixa === 'realizador' ? base : local) + 'jogos.js')
+  const jogos = ler(dosJogos + 'jogos.js')
   const page = document.implementation.createHTMLDocument()
   page.documentElement.dataset.band = faixa
   page.body.innerHTML = '<main></main><dialog></dialog>'

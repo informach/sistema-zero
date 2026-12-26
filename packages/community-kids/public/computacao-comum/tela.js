@@ -88,6 +88,10 @@ const nivel = {
   lugar: () => 'lab',
   /** Os testes e as anotações, no pé e no fim. A faixa que não tem diário diz `false`. */
   diario: !pequenos,
+  /** No Realizador quem joga já é adulto: no lugar de "Para o adulto", o botão é "Meu registro". */
+  registro: false,
+  /** A ordem das paradas no mapa, quando não é a do roteiro. */
+  ordem: () => games.map((_, i) => i),
   /** Os botões do alto do palco: `[comando, nome, desenho]`. */
   noPalco: () => [],
   /** Os botões ao lado de "Próxima rodada", depois do acerto. */
@@ -230,8 +234,12 @@ let id = -1,
   /** A pessoa acabou de voltar a um jogo começado. */
   voltando = false
 const row = () => games[id].rounds[r]
-const after = (i) =>
-  games.map((_, j) => (i + 1 + j) % games.length).find((n) => data.stars[n] < 3) ?? -1
+/** A próxima parada do mapa que ainda tem estrela para ganhar. */
+const after = (i) => {
+  const ordem = nivel.ordem(),
+    daqui = ordem.indexOf(i) + 1
+  return [...ordem.slice(daqui), ...ordem.slice(0, daqui)].find((n) => data.stars[n] < 3) ?? -1
+}
 const temRodadas = (i) => typeof novas !== 'undefined' && novas.tem(i)
 const exemplo = () => games[id].exemplos[r]
 const engano = (t) =>
@@ -403,7 +411,7 @@ function pintar() {
                 liga: { 'data-go': 'exemplo' },
               },
             ],
-      adulto: { liga: { 'data-go': 'adult' }, desligado: parado },
+      adulto: { liga: { 'data-go': 'adult' }, desligado: parado, registro: nivel.registro },
       ...(fim
         ? { fim: { cena, ouvir: ouvir(), carta: nivel.carta() } }
         : {
