@@ -1,6 +1,6 @@
 import { BotaoDePainel } from '@sistemazero/ui/kids'
 import { ChevronDown, ChevronUp } from 'lucide-react'
-import type { JSX, ReactNode } from 'react'
+import { type JSX, type ReactNode, useLayoutEffect, useRef } from 'react'
 import { IconChevronDown, IconChevronUp } from '#ui'
 import { useT } from '../../studio/i18n'
 import { useTelaDoKids } from '../../studio/useTelaDoKids'
@@ -31,6 +31,26 @@ export function AbasDaGaveta<Aba extends string>({
 }): JSX.Element {
   const t = useT()
   const kids = useTelaDoKids()
+  const abaSelecionada = useRef<HTMLButtonElement>(null)
+  // Girar o celular ou abrir a gaveta pode deixar a aba ativa fora da faixa rolável.
+  useLayoutEffect(() => {
+    const aba = abaSelecionada.current
+    const lista = aba?.parentElement
+    if (!kids || !lista || !aba || aberta === 'closed') return
+    function enquadrar() {
+      if (!aba || !lista || lista.scrollWidth <= lista.clientWidth) return
+      const limites = lista.getBoundingClientRect()
+      const item = aba.getBoundingClientRect()
+      if (item.left < limites.left) lista.scrollLeft += item.left - limites.left
+      else if (item.right > limites.right) lista.scrollLeft += item.right - limites.right
+    }
+    enquadrar()
+    if (typeof ResizeObserver === 'undefined') return
+    const observador = new ResizeObserver(enquadrar)
+    observador.observe(lista)
+    observador.observe(aba)
+    return () => observador.disconnect()
+  }, [aberta, kids])
   const aVista = aberta !== 'closed'
   const abrir = t(aVista ? 'pro.dock.close' : 'pro.dock.open')
   return (
@@ -43,6 +63,7 @@ export function AbasDaGaveta<Aba extends string>({
         {abas.map((aba) => (
           <button
             key={aba}
+            ref={aberta === aba ? abaSelecionada : undefined}
             type="button"
             role="tab"
             id={`${id}-tab-${aba}`}

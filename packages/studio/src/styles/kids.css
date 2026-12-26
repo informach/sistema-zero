@@ -59,8 +59,27 @@
     background: var(--sz-card);
     color: var(--sz-ink);
   }
+  /* O aviso de erro pode ocupar duas linhas sem empurrar Tela cheia para fora do palco. */
+  .sz-jogo__linha > [data-sz-selo-do-jogo] {
+    min-width: 0;
+  }
   .sz-jogo__linha .kz-selo {
-    white-space: nowrap;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .sz-jogo__linha > .sz-jogo__acoes {
+    flex: none;
+  }
+  /* A gaveta de problemas também pode estar aberta no telefone. */
+  @container sz-jogo (height < 480px) {
+    .sz-jogo > .sz-conferir {
+      overflow-y: auto;
+      max-height: clamp(56px, 22cqh, 105px);
+      padding: 3px;
+    }
+  }
+  .sz-jogo > .sz-jogo__quadro > .sz-jogo__aviso {
+    align-items: safe center;
   }
   .sz-jogo__acoes {
     display: flex;
@@ -342,6 +361,20 @@
     height: 2.75rem;
     background: var(--sz-card);
     color: inherit;
+  }
+  @media (width < 440px) {
+    /* Deixa a aba visível e mantém o nome completo da ação para leitores de tela. */
+    .sz-gaveta__abrir.kz-painel-botao {
+      width: var(--fx-toque);
+      padding-inline: 0;
+    }
+    .sz-gaveta__abrir.kz-painel-botao > span {
+      position: absolute;
+      overflow: hidden;
+      width: 1px;
+      height: 1px;
+      clip-path: inset(50%);
+    }
   }
   .sz-gaveta__abrir.kz-painel-botao[aria-expanded="true"] {
     box-shadow:
