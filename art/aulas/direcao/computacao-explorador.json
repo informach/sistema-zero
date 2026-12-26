@@ -1750,148 +1750,105 @@
     {
       "clipe": "computacao-explorador-a04-p01",
       "aula": 4,
-      "titulo": "A linha de giz",
-      "duracaoEstimadaS": 59,
-      "elenco": ["helena", "dede-crianca", "debinha-crianca"],
-      "cenario": "patio-do-clube",
-      "objetos": [
-        "linha-de-giz",
-        "pegadas-numeradas",
-        "balao-ja-cheguei",
-        "duas-tentativas",
-        "porta-de-casa"
-      ],
+      "titulo": "O trem do clube",
+      "duracaoEstimadaS": 55,
+      "elenco": ["helena", "dede-crianca"],
+      "cenario": "estacao-do-clube",
+      "objetos": ["trem", "bandeira", "trilhos", "contador", "regra-tres", "regra-ate", "painel"],
       "planos": [
         {
-          "ancora": "a Debinha desenhou uma linha de giz no chão,",
-          "plano": "conjunto",
-          "transicao": "continuidade"
-        },
-        {
-          "ancora": "Eu chego na linha com três passos!",
-          "plano": "conjunto",
-          "transicao": "continuidade"
-        },
-        {
-          "ancora": "passou do ponto!",
-          "plano": "conjunto",
-          "transicao": "continuidade"
-        },
-        {
-          "ancora": "Contar passos só funciona quando a gente sabe a distância antes.",
-          "plano": "comparacao",
-          "transicao": "corte"
-        },
-        {
-          "ancora": "antes de cada passo, perguntar se já chegou na linha.",
-          "plano": "detalhe",
-          "alvo": "balao-ja-cheguei",
-          "transicao": "continuidade"
-        },
-        {
-          "ancora": "Se já chegou, parar.",
-          "plano": "conjunto",
-          "transicao": "continuidade"
-        },
-        {
-          "ancora": "pergunte baixinho: já cheguei?",
+          "ancora": "Hoje você vai ser maquinista",
           "plano": "medio-da-professora",
           "transicao": "continuidade"
         },
         {
-          "ancora": "Essa regra para no lugar certo, de perto ou de longe.",
+          "ancora": "A missão é parar",
+          "plano": "conjunto",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Eu vou mandar o trem andar três passos!",
+          "plano": "conjunto",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Parou bem na bandeira!",
+          "plano": "detalhe",
+          "alvo": "contador",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "onde vai parar?",
           "plano": "comparacao",
           "transicao": "corte"
         },
         {
-          "ancora": "É assim que você anda até a porta de casa:",
+          "ancora": "Passou da bandeira!",
+          "plano": "conjunto",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Antes de andar",
+          "plano": "detalhe",
+          "alvo": "regra-ate",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Agora a bandeira mudou.",
           "plano": "conjunto",
           "transicao": "continuidade"
         }
       ],
       "eventos": [
         {
-          "ancora": "a Debinha desenhou uma linha de giz no chão,",
-          "alvo": "linha-de-giz",
-          "mecanismo": "contorno-progressivo",
-          "detalhe": "Pátio de cimento; a Debinha termina de traçar uma linha de giz amarela, larga e tracejada nas pontas"
-        },
-        {
-          "ancora": "a Debinha desenhou uma linha de giz no chão,",
-          "alvo": "debinha-crianca",
+          "ancora": "Hoje você vai ser maquinista",
+          "alvo": "helena",
           "pose": "apresentar",
           "expressao": "satisfeita"
         },
         {
-          "ancora": "Eu chego na linha com três passos!",
-          "alvo": "pegadas-numeradas",
-          "mecanismo": "contar",
-          "detalhe": "O Dedé fala e depois dá três passos, um por vez; cada pegada acende com 1, 2 e 3, e ele para em cima da linha",
-          "manterOrigemVisivel": true
+          "ancora": "A missão é parar",
+          "alvo": "trem",
+          "mecanismo": "aparecer",
+          "detalhe": "Trem na primeira casa, bandeira na última. Cada passo muda uma casa"
         },
         {
-          "ancora": "Eu chego na linha com três passos!",
+          "ancora": "A missão é parar",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "Eu vou mandar o trem andar três passos!",
+          "alvo": "regra-tres",
+          "mecanismo": "aparecer",
+          "detalhe": "Dedé propõe a regra Andar 3"
+        },
+        {
+          "ancora": "Eu vou mandar o trem andar três passos!",
           "alvo": "dede-crianca",
           "pose": "falando",
           "expressao": "satisfeita"
         },
         {
-          "ancora": "passou do ponto!",
-          "alvo": "dede-crianca",
-          "mecanismo": "mover",
-          "detalhe": "O Dedé começa mais perto, dá três passos contados e para depois da linha; a linha pisca atrás dele",
+          "ancora": "Parou bem na bandeira!",
+          "alvo": "contador",
+          "mecanismo": "contar",
+          "detalhe": "O trem termina três avanços na casa da bandeira",
           "manterOrigemVisivel": true
         },
         {
-          "ancora": "passou do ponto!",
+          "ancora": "Parou bem na bandeira!",
           "alvo": "dede-crianca",
-          "pose": "surpresa",
-          "expressao": "duvida"
-        },
-        {
-          "ancora": "Contar passos só funciona quando a gente sabe a distância antes.",
-          "alvo": "duas-tentativas",
-          "mecanismo": "comparar-lado-a-lado",
-          "detalhe": "As duas tentativas lado a lado: na primeira o Dedé parou na linha, na segunda passou dela"
-        },
-        {
-          "ancora": "Contar passos só funciona quando a gente sabe a distância antes.",
-          "alvo": "helena",
-          "pose": "pensar",
-          "expressao": "duvida"
-        },
-        {
-          "ancora": "antes de cada passo, perguntar se já chegou na linha.",
-          "alvo": "balao-ja-cheguei",
-          "mecanismo": "aparecer",
-          "detalhe": "Balão com a linha e um ponto de interrogação acima do Dedé; ele olha para o chão antes de dar o passo"
-        },
-        {
-          "ancora": "antes de cada passo, perguntar se já chegou na linha.",
-          "alvo": "dede-crianca",
-          "pose": "pensar",
-          "expressao": "curiosa"
-        },
-        {
-          "ancora": "Se já chegou, parar.",
-          "alvo": "dede-crianca",
-          "mecanismo": "mover",
-          "detalhe": "O Dedé anda passo a passo, com o balão a cada passo, e para em cima da linha",
-          "manterOrigemVisivel": true
-        },
-        {
-          "ancora": "Se já chegou, parar.",
-          "alvo": "dede-crianca",
-          "pose": "repouso",
+          "pose": "comemorar",
           "expressao": "satisfeita"
         },
         {
-          "ancora": "pergunte baixinho: já cheguei?",
+          "ancora": "onde vai parar?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
           "pausaS": 4,
-          "junto": true,
           "espera": {
             "apos": "fim-da-ancora",
             "camara": "fixa",
@@ -1901,242 +1858,134 @@
           }
         },
         {
-          "ancora": "pergunte baixinho: já cheguei?",
-          "alvo": "dede-crianca",
-          "pose": "passinho",
-          "expressao": "satisfeita",
-          "junto": true
-        },
-        {
-          "ancora": "pergunte baixinho: já cheguei?",
-          "alvo": "debinha-crianca",
-          "pose": "passinho",
-          "expressao": "satisfeita",
-          "junto": true
-        },
-        {
-          "ancora": "Essa regra para no lugar certo, de perto ou de longe.",
-          "alvo": "duas-tentativas",
-          "mecanismo": "comparar-lado-a-lado",
-          "detalhe": "Dois Dedés, um longe e um perto da linha; os dois param em cima dela com o balão da pergunta"
-        },
-        {
-          "ancora": "Essa regra para no lugar certo, de perto ou de longe.",
-          "alvo": "helena",
-          "pose": "apresentar",
-          "expressao": "descoberta"
-        },
-        {
-          "ancora": "É assim que você anda até a porta de casa:",
-          "alvo": "porta-de-casa",
-          "mecanismo": "trajeto",
-          "detalhe": "A Debinha anda até uma porta, olhando para ela, e para na frente",
+          "ancora": "Passou da bandeira!",
+          "alvo": "trem",
+          "mecanismo": "mover",
+          "detalhe": "Três avanços deixam a bandeira para trás",
           "manterOrigemVisivel": true
         },
         {
-          "ancora": "É assim que você anda até a porta de casa:",
-          "alvo": "debinha-crianca",
+          "ancora": "Passou da bandeira!",
+          "alvo": "dede-crianca",
+          "pose": "surpresa",
+          "expressao": "duvida"
+        },
+        {
+          "ancora": "Antes de andar",
+          "alvo": "regra-ate",
+          "mecanismo": "aparecer",
+          "detalhe": "A pergunta aparece na partida e depois de um passo, ao chegar"
+        },
+        {
+          "ancora": "Antes de andar",
+          "alvo": "helena",
+          "pose": "pensar",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "Agora a bandeira mudou.",
+          "alvo": "painel",
+          "mecanismo": "aparecer",
+          "detalhe": "Outro alvo. Destaques na regra, no número de passos e em Testar"
+        },
+        {
+          "ancora": "Agora a bandeira mudou.",
+          "alvo": "helena",
           "pose": "apresentar",
           "expressao": "satisfeita"
         }
       ],
-      "terminaEm": "a Debinha parada na frente da porta, sem número nos passos; Helena sorri para a câmera",
+      "terminaEm": "o trem parado antes de testar e a bandeira na terceira casa",
       "origem": "docs/aulas-interativas/explorador/computacao/producao-flat2d/cenas.json",
-      "direcao": "a Debinha parada na frente da porta, sem número nos passos; Helena sorri para a câmera",
+      "direcao": "o trem parado antes de testar e a bandeira na terceira casa",
       "locutor": "helena"
     },
     {
       "clipe": "computacao-explorador-a04-p02",
       "aula": 4,
       "titulo": "Já chegamos?",
-      "duracaoEstimadaS": 63,
+      "duracaoEstimadaS": 57,
       "elenco": ["helena", "debinha-crianca", "zappy"],
-      "cenario": "patio-do-clube",
-      "objetos": [
-        "linha-de-giz",
-        "pano",
-        "cartao-tres-passos",
-        "cartao-ja-cheguei",
-        "copo-com-marca",
-        "balao-ja-cheguei",
-        "trilhos-do-trem"
-      ],
+      "cenario": "estacao-do-clube",
+      "objetos": ["trem", "bandeira", "trilhos", "contador", "regra-ate", "painel"],
       "planos": [
         {
-          "ancora": "Perguntar antes de cada passo",
-          "plano": "detalhe",
-          "alvo": "cartao-ja-cheguei",
+          "ancora": "Lembra do trem do clube?",
+          "plano": "medio-da-professora",
           "transicao": "continuidade"
         },
         {
-          "ancora": "a Debinha apaga a linha e desenha outra num lugar novo.",
+          "ancora": "A Debinha escolheu",
           "plano": "conjunto",
           "transicao": "continuidade"
         },
         {
-          "ancora": "E se ela der os mesmos três passos de antes?",
-          "plano": "proximo",
-          "alvo": "zappy",
-          "transicao": "continuidade"
-        },
-        {
-          "ancora": "A regra de contar três passos precisa ser trocada",
-          "plano": "detalhe",
-          "alvo": "cartao-tres-passos",
-          "transicao": "continuidade"
-        },
-        {
-          "ancora": "a regra que pergunta continua servindo.",
-          "plano": "detalhe",
-          "alvo": "cartao-ja-cheguei",
-          "transicao": "continuidade"
-        },
-        {
-          "ancora": "É como encher o copo até a marca:",
-          "plano": "detalhe",
-          "alvo": "copo-com-marca",
-          "transicao": "continuidade"
-        },
-        {
-          "ancora": "a linha ficou pertinho, a um passo só da Debinha.",
+          "ancora": "E se a bandeira estiver lá no fim?",
           "plano": "conjunto",
           "transicao": "continuidade"
         },
         {
-          "ancora": "o que acontece?",
+          "ancora": "conte cada mudança de casa.",
+          "plano": "conjunto",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Três passos!",
+          "plano": "detalhe",
+          "alvo": "contador",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "Ele precisa sair do lugar?",
           "plano": "comparacao",
           "transicao": "corte"
         },
         {
-          "ancora": "Ela passa do ponto!",
+          "ancora": "Agora escolha a regra",
           "plano": "conjunto",
-          "transicao": "continuidade"
-        },
-        {
-          "ancora": "Mostre nos dedos.",
-          "plano": "proximo",
-          "alvo": "balao-ja-cheguei",
-          "transicao": "continuidade"
-        },
-        {
-          "ancora": "Um só!",
-          "plano": "conjunto",
-          "transicao": "continuidade"
-        },
-        {
-          "ancora": "Agora é a sua vez!",
-          "plano": "medio-da-professora",
           "transicao": "continuidade"
         }
       ],
       "eventos": [
         {
-          "ancora": "Perguntar antes de cada passo",
-          "alvo": "cartao-ja-cheguei",
-          "mecanismo": "aparecer",
-          "detalhe": "O cartão com a linha e o ponto de interrogação, pequeno, ao lado da Helena"
-        },
-        {
-          "ancora": "Perguntar antes de cada passo",
+          "ancora": "Lembra do trem do clube?",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "satisfeita"
         },
         {
-          "ancora": "a Debinha apaga a linha e desenha outra num lugar novo.",
-          "alvo": "linha-de-giz",
-          "mecanismo": "troca-de-estado",
-          "detalhe": "A linha antiga some com um pano, e uma linha nova surge mais longe"
+          "ancora": "A Debinha escolheu",
+          "alvo": "regra-ate",
+          "mecanismo": "aparecer",
+          "detalhe": "Debinha mostra Até a bandeira"
         },
         {
-          "ancora": "a Debinha apaga a linha e desenha outra num lugar novo.",
+          "ancora": "A Debinha escolheu",
           "alvo": "debinha-crianca",
           "pose": "apresentar",
           "expressao": "satisfeita"
         },
         {
-          "ancora": "E se ela der os mesmos três passos de antes?",
+          "ancora": "E se a bandeira estiver lá no fim?",
+          "alvo": "bandeira",
+          "mecanismo": "aparecer",
+          "detalhe": "Zappy pergunta e a bandeira aparece na última casa"
+        },
+        {
+          "ancora": "E se a bandeira estiver lá no fim?",
           "alvo": "zappy",
           "pose": "falando",
           "expressao": "curiosa"
         },
         {
-          "ancora": "A regra de contar três passos precisa ser trocada",
-          "alvo": "cartao-tres-passos",
-          "mecanismo": "troca-de-estado",
-          "detalhe": "O cartão com três pegadas ganha um ponto de interrogação"
-        },
-        {
-          "ancora": "A regra de contar três passos precisa ser trocada",
-          "alvo": "helena",
-          "pose": "pensar",
-          "expressao": "duvida"
-        },
-        {
-          "ancora": "a regra que pergunta continua servindo.",
-          "alvo": "cartao-ja-cheguei",
-          "mecanismo": "contorno-progressivo",
-          "detalhe": "O cartão com a linha e o ponto de interrogação ganha um contorno"
-        },
-        {
-          "ancora": "a regra que pergunta continua servindo.",
-          "alvo": "helena",
-          "pose": "apresentar",
-          "expressao": "descoberta"
-        },
-        {
-          "ancora": "É como encher o copo até a marca:",
-          "alvo": "copo-com-marca",
-          "mecanismo": "barra-em-escala-fixa",
-          "detalhe": "Um copo com uma marca; a água sobe aos pouquinhos e para na marca. Depois, um copo maior: a água também para na marca dele"
-        },
-        {
-          "ancora": "É como encher o copo até a marca:",
-          "alvo": "helena",
-          "pose": "apresentar",
-          "expressao": "satisfeita"
-        },
-        {
-          "ancora": "a linha ficou pertinho, a um passo só da Debinha.",
-          "alvo": "linha-de-giz",
-          "mecanismo": "aparecer",
-          "detalhe": "A linha nova fica uma casa à frente da Debinha"
-        },
-        {
-          "ancora": "a linha ficou pertinho, a um passo só da Debinha.",
-          "alvo": "debinha-crianca",
-          "pose": "apresentar",
-          "expressao": "curiosa"
-        },
-        {
-          "ancora": "o que acontece?",
-          "alvo": "helena",
-          "pose": "escuta",
-          "expressao": "curiosa",
-          "pausaS": 3,
-          "espera": {
-            "apos": "fim-da-ancora",
-            "camara": "fixa",
-            "boca": "rest",
-            "revelar": false,
-            "somDeResposta": false
-          }
-        },
-        {
-          "ancora": "Ela passa do ponto!",
-          "alvo": "debinha-crianca",
+          "ancora": "conte cada mudança de casa.",
+          "alvo": "trem",
           "mecanismo": "mover",
-          "detalhe": "A Debinha dá três passos e para depois da linha",
+          "detalhe": "Debinha aponta para o trilho. O trem avança uma casa por vez",
           "manterOrigemVisivel": true
         },
         {
-          "ancora": "Ela passa do ponto!",
-          "alvo": "debinha-crianca",
-          "pose": "surpresa",
-          "expressao": "duvida"
-        },
-        {
-          "ancora": "Mostre nos dedos.",
+          "ancora": "conte cada mudança de casa.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
@@ -2151,41 +2000,55 @@
           }
         },
         {
-          "ancora": "Mostre nos dedos.",
+          "ancora": "conte cada mudança de casa.",
           "alvo": "debinha-crianca",
-          "pose": "pensar",
-          "expressao": "duvida",
+          "pose": "apresentar",
+          "expressao": "satisfeita",
           "junto": true
         },
         {
-          "ancora": "Um só!",
-          "alvo": "debinha-crianca",
-          "mecanismo": "mover",
-          "detalhe": "A Debinha dá um passo, o balão da pergunta aparece, e ela para em cima da linha",
+          "ancora": "Três passos!",
+          "alvo": "contador",
+          "mecanismo": "contar",
+          "detalhe": "Três marcas mostram o caminho percorrido",
           "manterOrigemVisivel": true
         },
         {
-          "ancora": "Um só!",
-          "alvo": "debinha-crianca",
-          "pose": "comemorar",
+          "ancora": "Três passos!",
+          "alvo": "helena",
+          "pose": "apresentar",
           "expressao": "satisfeita"
         },
         {
-          "ancora": "Agora é a sua vez!",
-          "alvo": "trilhos-do-trem",
-          "mecanismo": "aparecer",
-          "detalhe": "Helena volta ao primeiro plano; ao fundo, os trilhos do trem do clube com quatro estações e o trem parado"
+          "ancora": "Ele precisa sair do lugar?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 4,
+          "espera": {
+            "apos": "fim-da-ancora",
+            "camara": "fixa",
+            "boca": "rest",
+            "revelar": false,
+            "somDeResposta": false
+          }
         },
         {
-          "ancora": "Agora é a sua vez!",
+          "ancora": "Agora escolha a regra",
+          "alvo": "painel",
+          "mecanismo": "aparecer",
+          "detalhe": "Destaques na regra, nos passos e em Testar. A criança decide"
+        },
+        {
+          "ancora": "Agora escolha a regra",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "satisfeita"
         }
       ],
-      "terminaEm": "a Debinha em cima da linha e os trilhos do trem ao fundo, com o trem parado; Helena passa a vez",
+      "terminaEm": "o trem e a bandeira na mesma casa, sem resposta marcada",
       "origem": "docs/aulas-interativas/explorador/computacao/producao-flat2d/cenas.json",
-      "direcao": "a Debinha em cima da linha e os trilhos do trem ao fundo, com o trem parado; Helena passa a vez",
+      "direcao": "o trem e a bandeira na mesma casa, sem resposta marcada",
       "locutor": "helena"
     },
     {

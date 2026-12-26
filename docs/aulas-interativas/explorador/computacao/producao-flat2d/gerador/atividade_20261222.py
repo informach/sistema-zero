@@ -57,12 +57,13 @@ ATIVIDADE = {
         ajuste='Olhe o primeiro desenho do pedido e o do seu carimbo.',
     ),
     (4, 0): dict(
-        prompt='Faça o trem parar na bandeira. Escolha a regra e preveja os passos.',
+        prompt='Pare na bandeira. Escolha a regra e marque quantos passos o trem vai dar.',
         hints=['Imagine o trem andando com cada regra. Onde ele para?',
-               'Conte os espaços entre o trem e a bandeira.'],
+               'Comece na casa seguinte à do trem. Conte até a casa da bandeira.'],
         ajuste='Com três passos, o trem passou da bandeira. Qual regra para no lugar certo?',
     ),
     (4, 1): dict(
+        prompt='A bandeira mudou de lugar. Escolha a regra e marque quantos passos o trem vai dar.',
         hints=['Com cada regra, o trem sai do lugar?',
                'Se já chegou, precisa sair do lugar?'],
         ajuste='Com três passos, o trem sai da bandeira. Qual regra olha antes de andar?',

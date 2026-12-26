@@ -26,3 +26,10 @@ A sequência passa de selecionar pistas a ordenar passos, repetir, negar e divid
 - O convite passa de sol e nuvem a estrela e coração. A criança consegue localizar Carimbo, Batidas e Testar. A calculadora e o robô preparam o terceiro momento, sem mostrar qual comando usar. Corrigi o nome acessível dos carimbos e a leitura de um par no singular. O teste por toque explorador-prensa.spec.ts cobriu erro de ordem, erro de quantidade e comando trocado antes da conclusão.
 - Conferi a pergunta antes de “Com o sol” e a fala do Zappy aos 66,87 s. Os 76 quadros da participação passaram no teste de articulação. As quatro pausas de resposta começam aos 31,54 s, 45 s, 74,89 s e 95,66 s. A emenda de 55,83 s fica dentro de 3,20 s de silêncio.
 - O MP4 tem 3.682 quadros, −18,5 LUFS e pico verdadeiro de −2,6 dB. Verifiquei as cópias por hash e reabri um EdAula com dois EdSVG. Falta a validação editorial antes da publicação.
+
+## 4 · A hora de parar
+
+- O trem do clube substituiu a linha de giz. A mesma locomotiva da atividade demonstra a diferença entre contar três casas e verificar o destino antes de cada passo. Mudei a posição da bandeira entre o exemplo resolvido e a pergunta. No segundo vídeo, a Debinha aponta e os três avanços acontecem na pausa. A resolução do caso de zero passos fica para a criança.
+- No jogo, a bandeira tem espaço próprio acima da locomotiva. A casa atual e as já percorridas têm destaques distintos. A previsão fica ao lado da contagem realizada. O teste por toque explorador-trem.spec.ts cobriu erros de regra e de contagem, correção, posição da bandeira e conclusão dos dois momentos.
+- Conferi as emendas do Dedé e do Zappy, separei a entrada do Zappy da voz da Helena e corrigi o início de “Três passos” na saída da pausa. A conferência de boca passou nos 144 quadros dos dois convidados, inclusive nos dois EdSVG reabertos a partir do ZIP.
+- MP4 com 3.521 quadros, −18,3 LUFS e pico verdadeiro de −2,6 dB. O corte de 60,03 s tem 3,24 s de silêncio. A contagem da segunda parte dura 4,06 s. Cópias verificadas por hash. Aguarda validação editorial.

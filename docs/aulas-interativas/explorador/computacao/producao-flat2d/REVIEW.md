@@ -48,7 +48,9 @@ O vídeo 1 junta as duas habilidades numa ideia só, o comando da prensa: ela s�
 
 ### Aula 4 · A hora de parar (EF03CO02, EF02CO02)
 
-As duas regras da atividade (andar três e até a bandeira) são ensinadas com o corpo, na linha de giz do pátio: os três passos dão certo de um lugar e passam do ponto de outro, e a regra que pergunta "já cheguei?" antes de cada passo para no lugar certo, de perto ou de longe. A criança fica em pé e faz a pergunta antes de cada passinho. O vídeo 2 mostra por que a regra que pergunta serve em qualquer lugar (o copo enchido até a marca) e para no caso de borda, a linha embaixo dos pés, pedindo a previsão com os dedos sem confirmar. A resposta zero fica para a atividade. Título do vídeo 1: A linha de giz.
+No primeiro vídeo, O trem do clube, a criança acompanha o trem de casa em casa. O comando Andar 3 funciona na primeira viagem e passa da bandeira na segunda. O comando Até a bandeira verifica a posição antes de cada passo. A criança prevê o que acontecerá com a bandeira em uma posição diferente e testa sua ideia no jogo.
+
+O segundo vídeo, Já chegamos?, retoma a missão e pede que a criança acompanhe com o dedo os avanços do trem. O destino muda para a própria casa de partida. A primeira casa aparece em detalhe e a criança decide o que fazer. A resposta zero fica para o jogo.
 
 ### Aula 5 · Verdadeiro ou falso? (EF03CO01)
 

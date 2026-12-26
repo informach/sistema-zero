@@ -1258,7 +1258,7 @@ function Trem({ pos, meta }: { pos: number; meta: number }) {
       aria-label={'Trem na casa ' + (pos + 1) + ', bandeira na casa ' + (meta + 1)}
     >
       {[0, 1, 2, 3].map((i) => (
-        <span key={i}>
+        <span key={i} data-aqui={i === pos} data-passou={i > 0 && i < pos}>
           {i === meta && <Flag />}
           {i === pos && <Trenzinho />}
         </span>
@@ -1320,10 +1320,10 @@ function Laboratorio({ config, play, marks, disabled, onPlay, onDecide }: Props)
           conferir.current()
         } else rodar(etapa + 1)
       },
-      etapa === 1 ? 260 : 550,
+      total === 0 && trem ? 1100 : etapa === 1 ? 260 : 550,
     )
     return () => clearTimeout(id)
-  }, [etapa, total])
+  }, [etapa, total, trem])
   useEffect(() => {
     if (!demo) return
     const id = setTimeout(
@@ -1375,7 +1375,7 @@ function Laboratorio({ config, play, marks, disabled, onPlay, onDecide }: Props)
           <Trem pos={n} meta={meta} />
           {(etapa > 0 || fim || erro) && (
             <p className="ix-previsao" role="status">
-              Previsão • {p[1]}　 Passos dados • {n}
+              Você marcou {p[1]} • O trem deu {n} {n === 1 ? 'passo' : 'passos'}
             </p>
           )}
         </>

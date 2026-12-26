@@ -216,13 +216,19 @@
   height: 36px;
 }
 .ix-mapa > div:has(span) > svg,
-.ix-clube .ix-trem span:has(svg + svg) svg:first-child {
+.ix-clube .ix-trem span[data-passou="true"] {
+  background: #ffe3a4;
+}
+.ix-clube .ix-trem span[data-aqui="true"] {
+  background: #fff6d7;
+  box-shadow: inset 0 0 0 3px #315ae5;
+}
+.ix-clube .ix-trem span > svg:first-child:not(.ix-trenzinho) {
   position: absolute;
-  top: -12px;
-  right: 0;
-  width: 28px;
-  height: 28px;
-  z-index: 2;
+  top: 3px;
+  width: 29px;
+  height: 29px;
+  stroke-width: 2.6;
 }
 .ix-clube .ix-trem {
   width: 100%;
@@ -234,10 +240,13 @@
   border-radius: 20px;
 }
 .ix-clube .ix-trem span {
+  height: 91px;
   background: #f8fdff;
   border-bottom: 6px double #507aa7;
 }
 .ix-clube .ix-trem svg.ix-trenzinho {
+  align-self: end;
+  margin-bottom: 3px;
   width: min(58px, 92%);
   height: auto;
   animation: ix-aparece 0.3s both;
