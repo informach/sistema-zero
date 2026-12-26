@@ -159,6 +159,7 @@ test('documento guardado não transfere sessão de rede', () => {
 Se serialização existente usa outro nome público, adaptar helper local para esse nome, sem criar serializador paralelo de produção.
 - [ ] Rodar runner Studio; versionar esquema por migration canônica, manter backup antes da migração e rejeitar formato futuro preservando bytes originais. Configuração contém modo, descritor, regras e parâmetros pedagógicos permitidos; nunca pode aumentar limites globais.
 - [ ] Vincular revisão publicada a hashes de engine, adapter, kernel, regras, colisão e artefatos. Servidor recompila e valida antes de emitir recibo. Troca de motor exige migração explícita das referências; publicar r2 não altera salas r1. Migrar IDs de entidade de forma estável e detectável.
+  Em 26/12/2026: a troca de motor com migração explícita e estável dos ids, recusa do que não tem par e desfazer sem perda está feita ([recibo](../../../qa/multiplayer/MP-31-TROCA-DE-MOTOR-20261226.md)); o servidor já recompila antes do recibo e r2 não altera r1 ([Passo 3](../../../qa/multiplayer/PASSO3-MOTORES-ACEITE-20261224.md)). Falta guardar os hashes na publicação, que vem com o lançamento (dona).
 - [ ] Rodar fixtures classic/Python/Pro atuais e novas, publicação com corrida de revisão e hash adulterado. Verificar salvar/nuvem/duplicar/download/upload e que cópia do arquivo não herda autoria. Registrar MP-31 e comitar.
 
 ## MP-32 · Simulador local de quatro jogadores
