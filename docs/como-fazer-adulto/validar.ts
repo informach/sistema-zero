@@ -86,6 +86,13 @@ const PALAVRAS_PROIBIDAS: ReadonlyArray<{ padrao: RegExp; motivo: string }> = [
     padrao: new RegExp(PALAVRAS_DA_ESCOLA.source, 'giu'),
     motivo: 'rótulo anterior à linguagem comum',
   },
+  // Os rótulos de controle ficam entre asteriscos. Uma busca por "Mais" nas palavras-chave
+  // ou o botão "Mais opções" no Estúdio continuam válidos.
+  {
+    padrao:
+      /\*\*(?:Mais|Buscar no Como fazer|Voltar à parte|Salvar dados|Esqueci minha senha|Novo tópico|Rever e continuar|Participar do Desafio do mês)\*\*/gu,
+    motivo: 'controle antigo da área adulta. Confira o nome atual na tela do Família',
+  },
   // Só com maiúscula: o verbo "mostra" ("a tela mostra") continua valendo.
   {
     padrao: new RegExp(CONCORDANCIA_ERRADA.source, 'giu'),

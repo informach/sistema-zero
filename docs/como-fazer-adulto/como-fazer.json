@@ -51,7 +51,7 @@
     {
       "slug": "comunidade",
       "title": "Comunidade e oficinas",
-      "description": "Mural dos Criadores, Clube dos Criadores, Desafio do mês e oficinas ao vivo com a turma.",
+      "description": "Conversas entre adultos, Mural, Tema do mês, ranking e oficinas ao vivo.",
       "icon": "users",
       "tone": "marca",
       "position": 6
@@ -138,13 +138,13 @@
         "steps": [
           {
             "id": "destinos",
-            "title": "Escolha por onde começar",
-            "body": "Em **Início**, veja o que pode retomar. Se aparecer o convite de sete dias, use **Conhecer o presente** para ler as condições. O prazo só começa ao escolher **Ativar meus 7 dias**. Não há cobrança automática. No celular, procure também **Mais** para encontrar as outras opções."
+            "title": "Encontre o menu",
+            "body": "Em **Início**, veja o que pode retomar. No celular, use as abas de baixo para mudar de página. Clique na foto ou nas iniciais, no alto da tela, para ver os atalhos da conta e da ajuda. Para abrir a sua conta, escolha **Dados pessoais**."
           },
           {
             "id": "o-que-tem",
             "title": "Aprenda e crie",
-            "body": "Em **Aprender** ficam cursos, trilhas, bibliotecas, oficinas, certificados e seu percurso. Em **Criar**, abra as ferramentas disponíveis. Em **Comunidade**, conheça as publicações."
+            "body": "Em **Aprender**, encontre seus cursos, oficinas, certificados e percurso. Em **Criar**, veja as ferramentas disponíveis. Se o convite de sete dias aparecer no Início, leia as condições em **Conhecer o presente**. O prazo só começa ao escolher **Ativar meus 7 dias**. Não há cobrança automática."
           },
           {
             "id": "familia",
@@ -203,12 +203,12 @@
           {
             "id": "ler",
             "title": "Confira o histórico",
-            "body": "Veja suas atividades e os resultados disponíveis. Se o ranking aguarda a conferência do histórico, você pode continuar estudando."
+            "body": "Em **Esta semana**, veja os dias em que estudou. Em **Onde parei**, procure as suas anotações para retomar uma aula."
           },
           {
             "id": "voltar",
             "title": "Escolha a próxima atividade",
-            "body": "Volte a **Aprender**. Entre em **Cursos e trilhas** para retomar o curso ou abra **Bibliotecas de atividades** para praticar."
+            "body": "Volte a **Aprender** e abra **Cursos e trilhas** para retomar o curso. Se **Bibliotecas de atividades** estiver disponível, você também pode escolher uma atividade para praticar."
           }
         ],
         "related": [
@@ -306,16 +306,12 @@
           {
             "id": "abrir",
             "title": "Abra os Recados",
-            "body": "No computador, clique em **Recados**, no menu, logo abaixo de **Ajuda**. O número ao lado mostra quantos recados novos há. No celular, clique no envelope, no alto da tela.",
-            "imageUrl": "https://cdn.sistemazero.com.br/adulto/como-fazer/primeiros-ler-os-recados/abrir-cacc8928208b2fd7.webp",
-            "imageAlt": "Item Recados no menu da esquerda com o selo de recados novos destacado."
+            "body": "No computador, clique em **Recados**, acima de **Ajuda**. No celular, clique no envelope no alto da tela. Para ver os recados de uma criança, confira se escolheu o perfil dela."
           },
           {
             "id": "escolher",
             "title": "Escolha uma conversa",
-            "body": "Clique na conversa que você quer ler. A etiqueta mostra o assunto, como **Dúvida na aula**, **Entrega** ou **Comunidade**, e **Novo** marca o que você ainda não leu.",
-            "imageUrl": "https://cdn.sistemazero.com.br/adulto/como-fazer/primeiros-ler-os-recados/escolher-1b1413ca5535f657.webp",
-            "imageAlt": "Página Recados com a lista de conversas, cada uma com o ícone e a etiqueta do assunto, e uma conversa com o selo Novo destacada."
+            "body": "Escolha o assunto para filtrar as conversas. Por exemplo, **Dúvida na aula** ou **Projeto enviado**. Abra uma conversa para ler o que a equipe escreveu."
           },
           {
             "id": "responder",
@@ -327,9 +323,7 @@
           {
             "id": "voltar",
             "title": "Volte para a aula",
-            "body": "Quando a conversa nasceu de uma dúvida numa aula, o botão **Voltar à parte**, seguido do nome da parte, abre a parte da aula de que ela fala.",
-            "imageUrl": "https://cdn.sistemazero.com.br/adulto/como-fazer/primeiros-ler-os-recados/voltar-97164f2bfdae41bf.webp",
-            "imageAlt": "Cabeçalho de uma conversa do tipo Dúvida na aula com o botão Voltar à parte destacado."
+            "body": "Se a dúvida veio de uma aula, procure o link para abrir a aula na resposta da equipe ou no alto da conversa. Ele leva de volta à parte sobre a qual você perguntou."
           },
           {
             "id": "inicio",
@@ -371,9 +365,7 @@
           {
             "id": "buscar",
             "title": "Escreva o que você quer fazer",
-            "body": "No campo de busca, no alto da página, escreva uma ou duas palavras, como “senha” ou “certificado”, e clique em **Buscar no Como fazer**.",
-            "imageUrl": "https://cdn.sistemazero.com.br/adulto/como-fazer/primeiros-achar-um-passo-a-passo/buscar-e365bf3d4f45036d.webp",
-            "imageAlt": "Campo de busca claro no alto da página Ajuda com a palavra senha escrita e o botão Buscar no Como fazer destacado."
+            "body": "Em **Buscar na ajuda**, escreva uma ou duas palavras, como “senha” ou “certificado”. Os resultados aparecem enquanto você escreve. Clique no título que ajuda a resolver a sua dúvida."
           },
           {
             "id": "colecoes",
@@ -421,7 +413,7 @@
           {
             "id": "aumentar",
             "title": "Aumente o texto no Família",
-            "body": "Em **Conta**, abra **Como prefiro usar** e ligue **Texto maior**. No celular, toque na foto ou nas iniciais para achar essa opção. No computador, você também pode ampliar a página com Ctrl e a tecla de mais (+)."
+            "body": "Em **Conta**, abra **Como prefiro usar** e ligue **Texto maior**. No celular, clique na foto ou nas iniciais para encontrar **Como prefiro usar**. No computador, você também pode ampliar a página com Ctrl e a tecla de mais (+)."
           },
           {
             "id": "diminuir",
@@ -537,8 +529,8 @@
           },
           {
             "id": "fechado",
-            "title": "Se o curso ainda não abriu",
-            "body": "Se aparecer **Um passo antes deste curso**, o curso ainda não abriu na sua jornada. Clique em **Ver o que falta na trilha** para ver o que fazer antes."
+            "title": "Se o curso não abrir",
+            "body": "Se o curso não abrir, confira as orientações na tela. Em **Compras e assinatura**, veja o pagamento e o prazo de acesso. Se a compra não aparecer, confirme se entrou com o e-mail usado no pagamento e [fale com a equipe](/como-fazer/conta-abrir-chamado)."
           },
           {
             "id": "secoes",
@@ -991,8 +983,7 @@
           {
             "id": "de-novo",
             "title": "Baixe de novo quando quiser",
-            "body": "Volte à mesma aula e clique em **Baixar certificado (PDF)**. É sempre o mesmo certificado.",
-            "imageAlt": "Quadro do certificado com a frase Seu certificado está pronto! e o botão Baixar certificado (PDF) destacado."
+            "body": "Em **Aprender**, abra **Certificados**. Procure o curso concluído e clique em **Baixar PDF**. Se quiser compartilhar a confirmação, escolha **Copiar link de validação**."
           }
         ],
         "related": ["aula-concluir", "aula-baixar-materiais"]
@@ -1356,14 +1347,12 @@
           {
             "id": "abrir",
             "title": "Abra o Estúdio",
-            "body": "Clique em **Criar**, no menu da esquerda. No celular, **Criar** fica nas abas da parte de baixo da tela. No cartão do Estúdio, clique em **Abrir o Estúdio** ou só em **Abrir**. Se aparecer **Ainda não liberado**, o cartão explica o motivo logo abaixo, em **Por quê:**.",
-            "imageAlt": "Página Criar com o cartão do Estúdio e o botão Abrir o Estúdio destacado; à esquerda, Criar aceso no menu."
+            "body": "No computador, abra **Criar** e clique em **Abrir o Estúdio**. Se o acesso não estiver disponível, confira a orientação no cartão. Para uma atividade de curso, abra a própria aula."
           },
           {
             "id": "novo",
             "title": "Comece um projeto",
-            "body": "Na tela **Meus Jogos**, clique em **+ Novo projeto** ou no cartão **Novo projeto**.",
-            "imageAlt": "Tela Meus Jogos com o botão + Novo projeto destacado no alto e o cartão Novo projeto na grade."
+            "body": "Na galeria de jogos, escolha **Novo projeto**."
           },
           {
             "id": "nome",
@@ -1425,8 +1414,7 @@
           {
             "id": "enviar",
             "title": "Envie um arquivo",
-            "body": "Em **Imagens**, clique em **Enviar imagem** e escolha o arquivo no computador. Em **Sons**, use **Enviar som**. Esses botões aparecem quando o projeto permite enviar arquivos.",
-            "imageAlt": "Janela Materiais do jogo na aba Imagens com o botão Enviar imagem destacado."
+            "body": "Em **Imagens**, clique em **Enviar do computador** e escolha o arquivo. Em **Sons**, use **Enviar som**. Essas opções aparecem quando o projeto permite enviar arquivos."
           },
           {
             "id": "pinta",
@@ -1496,8 +1484,7 @@
           {
             "id": "avisos",
             "title": "Leia os avisos",
-            "body": "Se aparecer **Projeto importado, mas fique atento:**, leia o aviso e clique em **Entendi**.",
-            "imageAlt": "Janela Importação com o aviso Projeto importado, mas fique atento: e o botão Entendi destacado."
+            "body": "Se aparecer um aviso na importação, leia antes de continuar. Confira se o jogo funciona e guarde o arquivo original."
           },
           {
             "id": "formatos",
@@ -1645,8 +1632,7 @@
           {
             "id": "abrir",
             "title": "Abra o Pinta",
-            "body": "Clique em **Criar**, no menu da esquerda. No celular, **Criar** fica nas abas da parte de baixo da tela. No cartão do Pinta, clique em **Abrir o Pinta** ou só em **Abrir**. Na tela **Meus desenhos**, clique em **Criar novo**.",
-            "imageAlt": "Página Criar com o cartão do Pinta e o botão Abrir o Pinta destacado; à esquerda, Criar aceso no menu."
+            "body": "No computador, abra **Criar** e clique em **Abrir o Pinta**. Em **Meus desenhos**, escolha **Criar novo**."
           },
           {
             "id": "estilo",
@@ -1780,8 +1766,7 @@
           {
             "id": "galeria",
             "title": "Cuidado ao apagar da galeria",
-            "body": "Apagar um desenho em **Meus desenhos** é diferente de desfazer um traço. A janela **Apagar este desenho?** pede confirmação, e isso não dá para desfazer.",
-            "imageAlt": "Janela Apagar este desenho? com o botão Apagar destacado."
+            "body": "Em **Meus desenhos**, confira o nome e a imagem antes de confirmar que quer apagar um desenho inteiro. O botão de desfazer um traço não recupera um desenho apagado na galeria."
           }
         ],
         "related": ["pinta-primeiras-ferramentas", "pinta-criar-um-desenho"]
@@ -1845,8 +1830,7 @@
           {
             "id": "aula",
             "title": "No Estúdio da aula",
-            "body": "Dentro da aula, o Estúdio não mostra **Trazer do Pinta**. No Pinta, abra o desenho, clique em **Baixar**, deixe o tamanho em **×1** e escolha **Imagem (PNG)** num cenário ou **Quadro atual (PNG)** num personagem. Depois, no Estúdio da aula, abra **Mais opções** → **Materiais** → **Imagens** e clique em **Enviar imagem**.",
-            "imageAlt": "Estúdio de uma aula com a janela Materiais do jogo aberta na aba Imagens e o botão Enviar imagem destacado."
+            "body": "Se a aula não oferecer **Trazer do Pinta**, abra o desenho no Pinta e clique em **Baixar**. Com o tamanho **×1**, escolha **Imagem (PNG)** para um cenário ou **Quadro atual (PNG)** para um personagem. Se o envio estiver liberado, no Estúdio da aula abra **Mais opções** → **Materiais** → **Imagens** e escolha **Enviar do computador**."
           }
         ],
         "related": ["estudio-imagens-e-sons", "pinta-criar-um-desenho", "pinta-baixar-como-imagem"]
@@ -2057,8 +2041,7 @@
           {
             "id": "abrir",
             "title": "Abra o Pensa",
-            "body": "Clique em **Criar**, no menu da esquerda. No celular, **Criar** fica nas abas da parte de baixo da tela. No cartão do Pensa, clique em **Abrir**. Se o cartão mostrar **Ainda não liberado**, o motivo aparece logo abaixo, em **Por quê:**.",
-            "imageAlt": "Página Criar com o cartão do Pensa, o selo Disponível na sua conta e o botão Abrir destacado."
+            "body": "No computador, abra **Criar** e escolha **Abrir o Pensa**. Se o acesso ainda não estiver disponível, confira a orientação no cartão do Pensa."
           },
           {
             "id": "novo",
@@ -2400,8 +2383,7 @@
           {
             "id": "creditos",
             "title": "Fique de olho nos créditos",
-            "body": "Cada mensagem usa um crédito, e o contador no alto do Pensa mostra quanto resta. Quando aparecer **Os créditos de hoje acabaram**, a conversa espera, mas as missões continuam abrindo nas ferramentas. Veja [o consumo dos créditos](/como-fazer/conta-consumo-da-ia).",
-            "imageAlt": "Cartão Os créditos de hoje acabaram no Pensa, com o botão Ver o mapa das missões."
+            "body": "Cada pergunta ao Zappy usa um crédito. Registrar e organizar ideias no Pensa não gasta créditos. Quando os créditos acabarem, você pode continuar com o seu plano. Veja [como conferir os créditos](/como-fazer/conta-consumo-da-ia)."
           },
           {
             "id": "tropeco",
@@ -2558,8 +2540,7 @@
           {
             "id": "abrir",
             "title": "Abra o Molda",
-            "body": "Clique em **Criar**, no menu, e depois em **Abrir o Molda**, no cartão do Molda (às vezes o botão diz só **Abrir**). Na tela **Minhas criações 3D**, clique em **Criar novo**.",
-            "imageAlt": "Tela Minhas criações 3D do Molda com o botão Criar novo destacado no alto."
+            "body": "No computador, abra **Criar** e escolha **Abrir o Molda**. Em **Meus modelos**, clique em **Criar novo**."
           },
           {
             "id": "tipo",
@@ -2688,8 +2669,7 @@
           {
             "id": "escolher",
             "title": "Escolha a peça",
-            "body": "Abra seu modelo, clique na aba **Pintar** e depois na peça. À esquerda, embaixo das ferramentas, aparecem **Criar textura** e **Importar textura**.",
-            "imageAlt": "Coluna da esquerda da aba Pintar do Molda com os botões Criar textura e Importar textura destacados."
+            "body": "Abra seu modelo, clique na aba **Pintar** e escolha a peça. Procure **Criar textura** ou **Usar imagem**."
           },
           {
             "id": "criar",
@@ -2712,8 +2692,7 @@
           {
             "id": "importar",
             "title": "Ou use um desenho seu",
-            "body": "Clique em **Importar textura** e escolha uma imagem PNG ou JPEG, como um desenho feito no Pinta. Confira o nome e o tamanho na prévia e clique em **Importar e aplicar**.",
-            "imageAlt": "Janela Importar textura do Molda com a prévia da imagem e o botão Importar e aplicar destacado."
+            "body": "Clique em **Usar imagem** e escolha uma imagem PNG ou JPEG, como um desenho feito no Pinta. Confira a prévia e clique em **Importar e aplicar**."
           },
           {
             "id": "aviso",
@@ -2762,8 +2741,7 @@
           {
             "id": "reabrir",
             "title": "Abra de novo",
-            "body": "Em **Minhas criações 3D**, encontre a criação e clique na imagem dela para abrir.",
-            "imageAlt": "Galeria Minhas criações 3D com a imagem de uma criação destacada para abrir."
+            "body": "Em **Meus modelos**, encontre a criação e clique na imagem dela para abrir."
           },
           {
             "id": "copia",
@@ -2774,8 +2752,7 @@
           {
             "id": "importar",
             "title": "Traga a cópia de volta",
-            "body": "Na galeria, desça até o fim e clique em **Importar projeto**. Escolha o .molda.json ou o .zip. A cópia entra como criação nova, sem substituir as que você já tem.",
-            "imageAlt": "Fim da galeria do Molda com o botão Importar projeto destacado no cartão das criações guardadas."
+            "body": "Na galeria, clique em **Trazer um arquivo**. Escolha o arquivo .molda.json ou o .zip que você baixou. A cópia entra como criação nova, sem substituir as que você já tem."
           }
         ],
         "related": ["molda-montar-e-pintar", "molda-levar-para-o-estudio"]
@@ -2812,8 +2789,7 @@
           {
             "id": "extensao",
             "title": "Prepare o projeto 3D",
-            "body": "No Estúdio completo, abra o projeto. Para usar modelos e céus, clique em **Mais opções** → **O meu jogo** → **Extensões** e em **Instalar** numa extensão 3D. Texturas entram como imagens.",
-            "imageAlt": "Janela Extensões oficiais do Estúdio com uma extensão 3D e o botão Instalar destacado."
+            "body": "No Estúdio completo, abra seu projeto. Para usar modelos e céus, clique em **Mais opções** → **O meu jogo** → **Extensões**. Na extensão 3D, escolha **Pôr no meu jogo**. Texturas entram como imagens."
           },
           {
             "id": "trazer",
@@ -2931,8 +2907,7 @@
           {
             "id": "pronto",
             "title": "Experimente um movimento pronto",
-            "body": "Abra o modelo e clique na aba **Animar**. No painel da direita, clique em **Experimentar um movimento pronto**, escolha **Esta peça** ou **Modelo inteiro** e depois **Pular**, **Balançar** ou **Girar uma volta**.",
-            "imageAlt": "Painel de movimentos prontos do Molda com Modelo inteiro escolhido e os botões Pular, Balançar e Girar uma volta."
+            "body": "Abra o modelo e clique em **Animar**. Para experimentar um movimento pronto, escolha se vai mover uma peça ou o modelo inteiro. Experimente **Pular**, **Balançar** ou **Girar uma volta**."
           },
           {
             "id": "guardar",
@@ -3059,16 +3034,12 @@
           {
             "id": "abrir",
             "title": "Abra o Mural",
-            "body": "Clique em **Comunidade**, no menu, e no cartão **Mural dos Criadores**, com o link **Ver o Mural**. Abre a página **Mural dos Criadores**.",
-            "imageUrl": "https://cdn.sistemazero.com.br/adulto/como-fazer/comunidade-jogar-no-mural/abrir-fbb9a91d63907d65.webp",
-            "imageAlt": "Página Comunidade com os cartões Mural dos Criadores, Desafio do mês e Ranking e liga, e o cartão do Mural destacado."
+            "body": "Abra **Comunidade** e escolha **Mural**. Use **De adultos** para ver os jogos da comunidade adulta. Se o Mural estiver fechado para sua conta, confira **Compras e assinatura**."
           },
           {
             "id": "filtrar",
             "title": "Escolha o que ver",
-            "body": "Clique em **Novidades** para ver os jogos mais recentes ou em **Mais jogados** para ver os preferidos da comunidade. No mês de um desafio, o filtro **Desafio:**, seguido do tema, mostra os jogos dele.",
-            "imageUrl": "https://cdn.sistemazero.com.br/adulto/como-fazer/comunidade-jogar-no-mural/filtrar-e20488ff5d46ba2e.webp",
-            "imageAlt": "Faixa do Mural dos Criadores com os filtros Novidades, Mais jogados e Desafio, e Novidades marcado."
+            "body": "Escolha **Novidades** ou **Mais jogados**. Se aparecer o filtro com o tema do mês, clique nele para ver os jogos daquele tema."
           },
           {
             "id": "jogar",
@@ -3097,8 +3068,8 @@
       "collection": "comunidade",
       "position": 2,
       "draft": {
-        "title": "Como conversar no Clube dos Criadores",
-        "summary": "Leia os tópicos, comente e abra uma conversa nova.",
+        "title": "Como conversar com outras famílias",
+        "summary": "Escolha um canal, responda ou comece uma conversa entre adultos. Você também pode só ler.",
         "keywords": [
           "clube",
           "clube dos criadores",
@@ -3115,31 +3086,23 @@
         "steps": [
           {
             "id": "entrar",
-            "title": "Entre no Clube",
-            "body": "Clique em **Comunidade**, no menu. No cartão do Clube dos Criadores, clique em **Entrar** ou no nome de um canal.",
-            "imageUrl": "https://cdn.sistemazero.com.br/adulto/como-fazer/comunidade-conversar-no-clube/entrar-65e7eed1b43e2f55.webp",
-            "imageAlt": "Cartão do Clube dos Criadores na página Comunidade com o botão Entrar destacado e a lista de canais."
+            "title": "Abra as conversas",
+            "body": "Abra **Comunidade** e escolha **Conversas**. Esse espaço faz parte da assinatura. Para falar com a equipe sobre acesso, cobrança ou uma dúvida particular, use **Ajuda**."
           },
           {
             "id": "canal",
             "title": "Escolha um canal",
-            "body": "Cada canal é um assunto. Nos canais marcados com **Só a equipe publica**, só a equipe escreve, e **Novidades** mostra onde há mensagem nova.",
-            "imageUrl": "https://cdn.sistemazero.com.br/adulto/como-fazer/comunidade-conversar-no-clube/canal-d3536d4ebd51a28d.webp",
-            "imageAlt": "Lista de canais do Clube com um canal marcado Só a equipe publica e outro com o selo Novidades."
+            "body": "Escolha um canal e abra a conversa pelo título. Se quiser publicar, leia os combinados e veja se concorda com eles. Há canais em que só a equipe pode escrever."
           },
           {
             "id": "comentar",
-            "title": "Leia e comente",
-            "body": "Clique num tópico para ler a conversa. Em **Escreva um comentário**, escreva a sua mensagem e clique em **Comentar**.",
-            "imageUrl": "https://cdn.sistemazero.com.br/adulto/como-fazer/comunidade-conversar-no-clube/comentar-734f9b5d12018cd5.webp",
-            "imageAlt": "Tópico aberto no Clube com os comentários e o campo Escreva um comentário com o botão Comentar destacado."
+            "title": "Responda se quiser",
+            "body": "Para participar de uma conversa aberta, escreva em **Sua resposta** e clique em **Publicar resposta**. Não inclua nomes de crianças, escola, endereço ou outros dados que identifiquem alguém."
           },
           {
             "id": "novo",
             "title": "Abra uma conversa nova",
-            "body": "Clique em **Novo tópico**, preencha o **Título** e a mensagem e clique em **Publicar**.",
-            "imageUrl": "https://cdn.sistemazero.com.br/adulto/como-fazer/comunidade-conversar-no-clube/novo-bb024a176717574e.webp",
-            "imageAlt": "Formulário Novo tópico com o campo Título, a mensagem e o botão Publicar destacado."
+            "body": "Clique em **Nova conversa**. Confira o **Canal**, preencha **Título** e **Mensagem** e clique em **Publicar conversa**."
           },
           {
             "id": "aprovacao",
@@ -3150,9 +3113,7 @@
           {
             "id": "aparecer",
             "title": "Escolha como você aparece",
-            "body": "Com o perfil público desligado, as outras pessoas veem você como “Colega”. Para mudar, clique em **Alterar em Meu perfil**, no quadro **Como você aparece** da página Comunidade.",
-            "imageUrl": "https://cdn.sistemazero.com.br/adulto/como-fazer/comunidade-conversar-no-clube/aparecer-86bcbc6991adf2f6.webp",
-            "imageAlt": "Quadro Como você aparece da página Comunidade com o nome Colega, Perfil público desligado e o link Alterar em Meu perfil."
+            "body": "Em **Conta**, abra **Na comunidade**. Confira seu apelido e escolha se quer exibir seu perfil aos membros da comunidade. Para guardar a escolha, clique em **Salvar preferências**."
           }
         ],
         "related": ["comunidade-jogar-no-mural", "conta-mudar-nome-e-telefone"]
@@ -3163,8 +3124,8 @@
       "collection": "comunidade",
       "position": 3,
       "draft": {
-        "title": "Como participar do Desafio do mês",
-        "summary": "Veja o tema do mês e publique o seu jogo com a opção de participar marcada.",
+        "title": "Como participar do Tema do mês",
+        "summary": "Conheça a proposta, prepare o jogo e veja como incluí-lo no Mural. Participar é opcional.",
         "keywords": [
           "desafio",
           "desafio do mês",
@@ -3181,34 +3142,27 @@
           {
             "id": "tema",
             "title": "Veja o tema",
-            "body": "Clique em **Comunidade**, no menu, e no cartão **Desafio do mês**, com o link **Ver o desafio**. No Mural, o link **Ver o desafio do mês** leva ao mesmo lugar. A página mostra o tema e a descrição do mês.",
-            "imageUrl": "https://cdn.sistemazero.com.br/adulto/como-fazer/comunidade-desafio-do-mes/tema-d87c9d7ff3bce287.webp",
-            "imageAlt": "Página do Desafio do mês com a faixa amarela no alto, o nome do mês, o tema e a descrição."
+            "body": "Em **Comunidade**, escolha **Tema do mês**. Leia a proposta do mês e as orientações em **Como participar**."
           },
           {
             "id": "criar",
             "title": "Crie o jogo",
-            "body": "Clique em **Criar meu jogo**, logo abaixo do tema, para abrir o Estúdio. Pode ser um jogo novo ou a sua versão de um jogo do Mural.",
-            "imageAlt": "Página do Desafio do mês com os botões Criar meu jogo e Ver jogos do desafio, e Criar meu jogo destacado."
+            "body": "No computador, clique em **Abrir o Estúdio** se estiver disponível. Crie um jogo ou abra um que você ainda não publicou."
           },
           {
             "id": "marcar",
             "title": "Marque a opção ao publicar",
-            "body": "Na janela **Compartilhar no Mural dos Criadores**, marque **Participar do Desafio do mês**, seguido do tema, antes de clicar em **Publicar**. A opção aparece durante o mês do desafio.",
-            "imageAlt": "Janela Compartilhar no Mural dos Criadores com a caixa Participar do Desafio do mês marcada."
+            "body": "Em **Compartilhar**, marque **Participar do Tema do mês** e confira o nome do tema antes de [publicar no Mural](/como-fazer/comunidade-publicar-no-mural). Atualizar um jogo já publicado não muda o mês dele."
           },
           {
             "id": "conferir",
             "title": "Confira a sua participação",
-            "body": "Depois que o seu jogo entra, aparece **Participou neste mês** ao lado do nome do mês. Clique em **Ver jogos do desafio** para jogar os jogos das outras pessoas.",
-            "imageAlt": "Alto da página do Desafio do mês com o selo Participou neste mês e o botão Ver jogos do desafio destacado."
+            "body": "Volte a **Tema do mês** e procure **Participou neste mês**. Em **Prateleira do tema**, escolha **Ver todos** para conhecer outros jogos, quando houver."
           },
           {
             "id": "acesso",
-            "title": "Se o botão for outro",
-            "body": "Se aparecer **Consultar requisitos e acesso** no lugar de **Criar meu jogo**, clique nele para ver na sua jornada o que ainda falta.",
-            "imageUrl": "https://cdn.sistemazero.com.br/adulto/como-fazer/comunidade-desafio-do-mes/acesso-8293ecb010b44314.webp",
-            "imageAlt": "Página do Desafio do mês com o botão Consultar requisitos e acesso no lugar de Criar meu jogo."
+            "title": "Se o Estúdio não abrir",
+            "body": "O Tema do mês faz parte da assinatura. Se você tem apenas um curso avulso, continue seu curso em **Aprender**. Se esperava ter acesso, consulte **Compras e assinatura**."
           }
         ],
         "related": ["comunidade-publicar-no-mural", "comunidade-jogar-no-mural"]
@@ -3242,13 +3196,12 @@
           {
             "id": "preparar",
             "title": "Abra Oficinas ao vivo",
-            "body": "Em **Aprender**, escolha **Oficinas ao vivo**. Abra o encontro disponível para você."
+            "body": "Em **Aprender**, escolha **Oficinas ao vivo**. Veja as datas e os horários dos seus encontros. Para as oficinas das crianças, abra **Minha família** e procure **Fazer junto**."
           },
           {
             "id": "abrir",
             "title": "Abra a oficina",
-            "body": "Clique em **Oficinas**, no menu. No celular, clique em **Mais** e depois em **Oficinas ao vivo**. Em **Sua próxima oficina**, o botão é **Ver o encontro** até a sala abrir, 15 minutos antes do horário, e aí vira **Entrar na sala**. Antes do dia, **Adicionar à minha agenda** guarda o encontro no seu calendário.",
-            "imageAlt": "Página Oficinas com o destaque Sua próxima oficina, o horário e os botões Ver o encontro e Adicionar à minha agenda."
+            "body": "No cartão do próximo encontro, aguarde a abertura da sala. Confira o horário na tela. Quando **Entrar na sala** ficar disponível, clique para abrir."
           },
           {
             "id": "testar",
@@ -3278,7 +3231,7 @@
       "position": 5,
       "draft": {
         "title": "Como assistir à gravação de uma oficina",
-        "summary": "Encontre o encontro em Oficinas e abra a gravação dentro do prazo.",
+        "summary": "Procure encontros anteriores em Aprender e veja a gravação disponível para você.",
         "keywords": [
           "gravação",
           "rever",
@@ -3300,14 +3253,12 @@
           {
             "id": "prazo",
             "title": "Confira o prazo",
-            "body": "Cada encontro mostra até quando você pode rever e continuar. Depois dessa data, aparece **Prazo encerrado**.",
-            "imageAlt": "Cartão de um encontro passado com a frase Você pode rever e continuar até e a data, ao lado de um encontro com Prazo encerrado."
+            "body": "Em **Encontros anteriores**, procure o nome da oficina e a data. Se aparecer **Prazo encerrado**, a gravação já não está disponível."
           },
           {
             "id": "rever",
             "title": "Abra o encontro",
-            "body": "Clique em **Rever e continuar**. A gravação aparece no lugar da transmissão, junto com a aula daquele encontro.",
-            "imageAlt": "Sala de um encontro passado com a gravação no lugar da transmissão e a aula ao lado."
+            "body": "Clique em **Rever a gravação**. Se aparecer **Ver o encontro**, abra para consultar o que está disponível."
           },
           {
             "id": "pronta",
@@ -3351,20 +3302,17 @@
           {
             "id": "abrir",
             "title": "Encontre o ranking",
-            "body": "Abra **Comunidade** e procure o link para o ranking, quando disponível."
+            "body": "Abra **Comunidade** e clique em **Ranking, se quiser participar**. Você pode só consultar. Para escolher se quer aparecer, abra **Tema do mês** e procure **Ranking e liga**."
           },
           {
             "id": "geral",
             "title": "Veja o ranking geral",
-            "body": "Em **Ranking geral**, as pessoas aparecem pela soma de todo o XP, e o selo **Sua posição** mostra onde você está. A sua linha aparece como **Você**.",
-            "imageAlt": "Tabela Ranking geral com as colunas Nº, Participante e XP, o selo Sua posição e a linha Você destacada."
+            "body": "O **Ranking geral** soma a experiência do mês. Se o histórico ainda estiver em conferência, você pode continuar estudando normalmente."
           },
           {
             "id": "liga",
             "title": "Veja a sua liga da semana",
-            "body": "Em **Sua liga semanal**, aparece a sua liga, como **Liga Bronze**, e a sua posição nesta semana. A liga recomeça toda semana e junta pessoas num ritmo parecido com o seu.",
-            "imageUrl": "https://cdn.sistemazero.com.br/adulto/como-fazer/comunidade-ranking-e-liga/liga-87fa46cbf6947a78.webp",
-            "imageAlt": "Seção Sua liga semanal com o selo Liga Bronze e a frase Posição 3 nesta semana."
+            "body": "Quando seu plano incluir a liga, veja **Sua liga semanal**. Ela recomeça a cada semana e reúne pessoas com um ritmo de estudo parecido com o seu."
           },
           {
             "id": "linhas",
@@ -3486,7 +3434,7 @@
       "position": 2,
       "draft": {
         "title": "Como trocar a senha",
-        "summary": "Em Meu perfil, digite a senha atual e a nova.",
+        "summary": "Troque sua senha na Conta ou use o código por e-mail se ainda não tiver uma senha.",
         "keywords": [
           "senha",
           "trocar senha",
@@ -3502,7 +3450,7 @@
           {
             "id": "perfil",
             "title": "Abra Senha",
-            "body": "Abra **Conta** e escolha **Senha**. Se não lembrar a senha atual, use a recuperação na entrada."
+            "body": "Em **Conta**, abra **Senha**. Se você sempre entrou por código e quer uma senha, escolha **Criar senha pelo código do e-mail** e siga a confirmação. Se já tem senha, veja o próximo passo."
           },
           {
             "id": "preencher",
@@ -3521,9 +3469,7 @@
           {
             "id": "esqueci",
             "title": "Se esqueceu a senha atual",
-            "body": "Na tela **Entrar**, clique em **Esqueci minha senha**. Escreva o **E-mail da sua conta** e clique em **Enviar código**. Depois, digite o **Código de acesso**, a **Senha nova** e **Repita a senha nova**, e clique em **Salvar a senha nova**.",
-            "imageUrl": "https://cdn.sistemazero.com.br/adulto/como-fazer/conta-trocar-a-senha/esqueci-334a2db79a20a6e0.webp",
-            "imageAlt": "Tela Esqueci minha senha com os dois passos, o campo E-mail da sua conta e o botão Enviar código."
+            "body": "Na entrada, clique em **Esqueci a senha**. Informe o **E-mail da sua conta** e clique em **Enviar código**. Digite o **Código de acesso**, preencha **Senha nova** e **Repita a senha nova** e clique em **Salvar a senha nova**."
           }
         ],
         "related": ["conta-entrar-com-codigo", "conta-mudar-nome-e-telefone"]
@@ -3535,7 +3481,7 @@
       "position": 3,
       "draft": {
         "title": "Como mudar o nome e o telefone",
-        "summary": "Atualize os seus dados em Meu perfil.",
+        "summary": "Confira o nome do certificado e atualize o telefone em Conta.",
         "keywords": [
           "nome",
           "sobrenome",
@@ -3565,9 +3511,7 @@
           {
             "id": "salvar",
             "title": "Salve",
-            "body": "Clique em **Salvar dados** e espere o aviso **Dados salvos.**",
-            "imageUrl": "https://cdn.sistemazero.com.br/adulto/como-fazer/conta-mudar-nome-e-telefone/salvar-a55a8aa09afe8dfa.webp",
-            "imageAlt": "Botão Salvar dados destacado e o aviso Dados salvos."
+            "body": "Clique em **Salvar** e espere o aviso **Dados salvos.** Confira seu nome completo, pois é ele que aparece no certificado."
           },
           {
             "id": "comunidade",
@@ -3591,7 +3535,7 @@
       "position": 4,
       "draft": {
         "title": "Como escolher a cor da plataforma",
-        "summary": "Escolha uma das seis cores em Meu perfil.",
+        "summary": "Escolha uma das seis cores da sua conta para os botões e destaques.",
         "keywords": [
           "cor",
           "cores",
@@ -3615,16 +3559,12 @@
           {
             "id": "escolher",
             "title": "Escolha uma cor",
-            "body": "Clique num dos seis círculos: azul, turquesa, verde, laranja, rosa ou roxo. Os links, os selos e os destaques mudam na hora, e o botão principal continua amarelo, para você achar sempre.",
-            "imageUrl": "https://cdn.sistemazero.com.br/adulto/como-fazer/conta-escolher-a-cor/escolher-dcc2789d6f3e4169.webp",
-            "imageAlt": "Cartão Cor da plataforma com os seis círculos de cor e o verde marcado."
+            "body": "Escolha **Azul**, **Turquesa**, **Verde**, **Laranja**, **Rosa** ou **Roxo**. A cor dos botões e dos destaques muda. A moldura azul-marinho e as cores das crianças continuam iguais."
           },
           {
             "id": "guardar",
             "title": "Pronto, já está guardada",
-            "body": "A escolha é guardada sozinha, sem botão de salvar. Embaixo das cores aparece **Cor escolhida:** e o nome da cor.",
-            "imageUrl": "https://cdn.sistemazero.com.br/adulto/como-fazer/conta-escolher-a-cor/guardar-a642c879aa834cf1.webp",
-            "imageAlt": "Cartão Cor da plataforma com a frase Cor escolhida: Verde. embaixo dos círculos."
+            "body": "A cor escolhida fica com um contorno. A escolha é salva automaticamente."
           },
           {
             "id": "computador",
@@ -3662,7 +3602,7 @@
           {
             "id": "abrir",
             "title": "Abra seu avatar",
-            "body": "Abra **Conta**. No cartão com o seu nome, escolha **Criar meu avatar** ou **Editar meu avatar**."
+            "body": "No alto de **Conta**, clique na foto ou nas iniciais ao lado do seu nome. No celular, abra primeiro a foto ou as iniciais no alto da tela e escolha **Dados pessoais**."
           },
           {
             "id": "escolher",
@@ -3688,9 +3628,7 @@
           {
             "id": "foto",
             "title": "Tire a foto",
-            "body": "Clique em **Cabine de fotos**, escolha uma pose e clique em **Tirar foto**. Essa foto aparece no seu cartão do menu e na comunidade. Para sair, clique em **Voltar ao meu perfil** ou em **Voltar ao início**, conforme o caminho por onde você entrou.",
-            "imageUrl": "https://cdn.sistemazero.com.br/adulto/como-fazer/conta-montar-o-avatar/foto-94c79b3481dc3a52.webp",
-            "imageAlt": "Cabine de fotos com as poses, o avatar posando e o botão Tirar foto destacado."
+            "body": "Na **Cabine de fotos**, escolha uma pose e clique em **Tirar foto**. Confira a nova foto ao voltar à sua conta."
           }
         ],
         "related": ["conta-montar-o-espaco", "conta-escolher-a-cor"]
@@ -3720,9 +3658,7 @@
           {
             "id": "abrir",
             "title": "Abra o espaço",
-            "body": "Clique no cartão com a sua foto, no pé do menu, e depois em **Meu espaço 3D**.",
-            "imageUrl": "https://cdn.sistemazero.com.br/adulto/como-fazer/conta-montar-o-espaco/abrir-ebb8ab0f36f1f540.webp",
-            "imageAlt": "Menu do perfil aberto com o item Meu espaço 3D destacado."
+            "body": "No computador, clique no cartão com a sua foto ou iniciais, no pé do menu, e escolha **Meu espaço 3D**."
           },
           {
             "id": "itens",
@@ -3762,7 +3698,7 @@
       "position": 7,
       "draft": {
         "title": "Como ver quantos créditos ainda restam",
-        "summary": "Em Meu perfil, na parte Créditos e voz, veja quantos créditos do Zappy e do Pensa restam hoje e neste mês.",
+        "summary": "Confira os créditos em Conta e veja quando a ajuda do Zappy consome um crédito.",
         "keywords": [
           "ia",
           "inteligência artificial",
@@ -3783,7 +3719,7 @@
           {
             "id": "abrir",
             "title": "Confira seus créditos",
-            "body": "Em **Conta**, procure a opção de créditos e voz, quando disponível para você."
+            "body": "Em **Conta**, abra **Créditos e voz**, quando essa opção estiver disponível para você."
           },
           {
             "id": "ler",
@@ -3794,14 +3730,12 @@
           {
             "id": "conta",
             "title": "Saiba o que gasta",
-            "body": "Cada pergunta ao Zappy ou pedido ao Pensa usa um crédito. A descrição automática ao publicar no Mural também usa, assim como construir com o Zappy no modo Pro.",
-            "imageAlt": "Texto do cartão Créditos e voz que explica o que usa crédito."
+            "body": "Cada pergunta ao Zappy usa um crédito, inclusive na ajuda opcional do Pensa. Registrar e organizar ideias no Pensa não gasta créditos. A descrição automática ao publicar no Mural e a construção com o Zappy no modo Pro também usam créditos."
           },
           {
             "id": "acabou",
             "title": "Quando acabar",
-            "body": "Quando os créditos acabam, as ferramentas continuam abertas, só sem o Zappy e o Pensa até renovar.",
-            "imageAlt": "Aviso Os créditos de hoje acabaram no cartão Créditos e voz."
+            "body": "Se os créditos acabarem, você pode continuar organizando ideias no Pensa e criando sem a ajuda do Zappy. Confira na tela quando os créditos voltam."
           },
           {
             "id": "voz",
