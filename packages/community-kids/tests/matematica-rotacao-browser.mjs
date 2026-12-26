@@ -54,6 +54,51 @@ await runKidsComponentBrowser(
         assert.ok(resultado.excesso <= 1, `${onde} passou da largura`)
         assert.ok(resultado.sobreposicao <= 1, `${onde} o aviso Mais embaixo cobriu o pé do jogo`)
       }
+      if (nivel === 'realizador-basico') {
+        const abrir = jogo.getByRole('button', { name: 'Calculadora', exact: true })
+        const painel = jogo.getByRole('dialog', { name: 'Calculadora' })
+        await abrir.click()
+        for (const [width, height] of [
+          [1200, 900],
+          [768, 864],
+          [390, 684],
+          [320, 480],
+          [844, 234],
+        ]) {
+          await page.setViewportSize({ width, height })
+          const medidas = await painel.evaluate(async (el) => {
+            await new Promise((resolve) =>
+              requestAnimationFrame(() => requestAnimationFrame(() => resolve())),
+            )
+            const caixa = el.getBoundingClientRect()
+            return {
+              direita: Math.abs(innerWidth - caixa.right),
+              excesso: el.scrollWidth - el.clientWidth,
+              altura: el.scrollHeight - el.clientHeight,
+              menores: [...el.querySelectorAll('button')].filter(
+                (b) => b.offsetHeight < 44 || b.offsetWidth < 44,
+              ).length,
+            }
+          })
+          assert.ok(
+            medidas.direita <= 1 && medidas.excesso <= 1,
+            JSON.stringify({ width, medidas }),
+          )
+          if (height >= 480) assert.ok(medidas.altura <= 1, JSON.stringify({ width, medidas }))
+          assert.equal(medidas.menores, 0)
+        }
+        await painel.getByRole('button', { name: 'Voltar ao jogo' }).click()
+        await painel.waitFor({ state: 'hidden' })
+        await page.setViewportSize({ width: 390, height: 684 })
+        await abrir.click()
+        await page.keyboard.press('Escape')
+        await painel.waitFor({ state: 'hidden' })
+        await abrir.click()
+        for (const key of ['1', '8', '-', '3', 'Enter']) await page.keyboard.press(key)
+        assert.equal(await painel.locator('output').textContent(), '15')
+        await painel.getByRole('button', { name: 'Usar na resposta' }).click()
+        assert.equal(await jogo.locator('#num').inputValue(), '15')
+      }
       if (nivel === 'inventor') {
         await jogo.getByRole('button', { name: '4', exact: true }).click()
         for (const offline of [true, false]) {

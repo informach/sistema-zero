@@ -10,7 +10,10 @@ import {
   Zappy,
 } from '@sistemazero/member-shell/components/kids'
 import type { LessonHelpFormView } from '@sistemazero/member-shell/components/lesson-player-context'
-import { VoiceInputButton } from '@sistemazero/member-shell/components/voice-input/voice-input-button'
+import {
+  VistaDaGravacao,
+  VoiceInputButton,
+} from '@sistemazero/member-shell/components/voice-input/voice-input-button'
 import {
   Blocks,
   CircleHelp,
@@ -27,6 +30,7 @@ import { useId, useState } from 'react'
 import { ChamarAdulto } from './chamar-adulto'
 import { useFaixa } from './faixa'
 import { Familia } from './familia'
+import { GravandoNaAula } from './gravando'
 
 interface Motivo {
   readonly id: string
@@ -210,7 +214,7 @@ export function AjudaDaAula({
       }
       ouvir={comMotivos ? [titulo, ...motivos.map(({ texto }) => texto)] : [`${titulo}.`, pergunta]}
       onFechar={form.close}
-      className="kz-ajuda"
+      className="kz-ajuda kz-ajuda--aula"
       acoes={
         <>
           <Botao
@@ -256,7 +260,7 @@ export function AjudaDaAula({
           }
         />
       )}
-      {falar}
+      <VistaDaGravacao.Provider value={GravandoNaAula}>{falar}</VistaDaGravacao.Provider>
     </Janela>
   )
 }

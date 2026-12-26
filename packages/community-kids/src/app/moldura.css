@@ -920,3 +920,83 @@
     flex-direction: column;
   }
 }
+
+/* O campo permanece montado: ao parar, a fala volta à mesma caixa. */
+.kz-ajuda--pedido .kz-janela__miolo:has([data-sz-gravando]) > :not([data-sz-gravando]),
+.kz-ajuda--aula .kz-janela__miolo:has([data-sz-gravando]) > .kz-campo {
+  display: none;
+}
+.kz-ajuda [data-sz-gravando] {
+  width: 100%;
+}
+.kz-gravando-pedido {
+  display: grid;
+  justify-items: center;
+  gap: var(--fx-vao);
+  text-align: center;
+}
+.kz-gravando-pedido > p {
+  max-width: 29ch;
+}
+.kz-ajuda .kz-gravando-pedido .kz-ajuda__rosto {
+  margin-inline: auto;
+  width: calc(2 * var(--fx-toque));
+  height: calc(2 * var(--fx-toque));
+}
+.kz-gravando-aula {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(0.6 * var(--fx-vao));
+  border-radius: var(--fx-raio-carta);
+  padding: calc(0.7 * var(--fx-vao));
+  background: var(--sz-ground);
+  margin-bottom: var(--fx-vao);
+}
+.kz-gravando-aula > div {
+  flex: 1 1 12rem;
+  min-width: 0;
+}
+.kz-gravando-aula strong::before {
+  display: inline-block;
+  content: "";
+  width: 0.65em;
+  height: 0.65em;
+  margin-right: 0.5em;
+  background: var(--kz-vermelho);
+  border-radius: 50%;
+}
+.kz-ondas {
+  display: flex;
+  align-items: center;
+  gap: 0.22rem;
+  width: min(19rem, 100%);
+  height: var(--fx-toque);
+  color: var(--sz-action);
+}
+.kz-gravando-pedido .kz-ondas {
+  height: calc(1.6 * var(--fx-toque));
+}
+.kz-ondas > span {
+  flex: 1;
+  height: 12%;
+  background: currentColor;
+  border-radius: 1rem;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .kz-ondas > span {
+    transition: height 90ms linear;
+  }
+}
+@media (width < 40rem), (height < 42rem) {
+  /* As opções voltam ao parar. A gravação e o botão Parar ficam à vista. */
+  .kz-ajuda--aula:has([data-sz-gravando]) .kz-janela__miolo > :is(.kz-escolhas, .kz-janela__frase) {
+    display: none;
+  }
+  .kz-ajuda--aula:has([data-sz-gravando]) .kz-janela__titulo .kz-ajuda__rosto {
+    margin-inline-end: 0;
+  }
+  .kz-ajuda--aula:has([data-sz-gravando]) .kz-janela__miolo > .kz-acoes {
+    position: static;
+  }
+}

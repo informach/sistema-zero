@@ -29,6 +29,7 @@ export function Pergunta({
   falha,
   figura,
   larga = false,
+  aEsquerda,
   children,
 }: {
   titulo: string
@@ -54,6 +55,7 @@ export function Pergunta({
   figura?: ReactNode
   /** Duas colunas ou formulário. */
   larga?: boolean
+  aEsquerda?: boolean
   children?: ReactNode
 }) {
   const kids = usePecasDoKids()
@@ -68,6 +70,7 @@ export function Pergunta({
         figuraEhZappy={false}
         ouvir={<ZappyOuvirButton compacto textos={lidas} />}
         largura={larga ? 'larga' : 'comum'}
+        aEsquerda={aEsquerda}
         presa={fazendo}
         onFechar={onFechar}
         acoes={(fechar) => (

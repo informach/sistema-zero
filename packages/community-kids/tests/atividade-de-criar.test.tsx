@@ -93,8 +93,32 @@ describe('a outra versão', () => {
     const { view } = abrir('faisca', async () => {
       throw new Error('sem leitura')
     })
-    expect(view.getByRole('button', { name: /O daqui/ }).getAttribute('aria-pressed')).toBe('true')
+    expect(view.getByText('Qual destes é o seu?') !== null).toBe(true)
+    expect(view.getByRole('button', { name: 'Este' }).getAttribute('aria-pressed')).toBe('true')
+    fireEvent.click(view.getByRole('button', { name: 'Este outro' }))
+    expect(view.getByRole('button', { name: 'Este outro' }).getAttribute('aria-pressed')).toBe(
+      'true',
+    )
+    expect(view.getByRole('button', { name: 'É este' }) !== null).toBe(true)
     expect(view.getByRole('button', { name: 'Chamar um adulto' }) !== null).toBe(true)
+  })
+
+  test('a janela de versões usa a largura da proposta de cada faixa', () => {
+    for (const faixa of [
+      'faisca',
+      'explorador',
+      'construtor',
+      'inventor',
+      'arquiteto',
+      'visionario',
+      'realizador',
+    ] as const) {
+      const { view } = abrir(faixa)
+      expect(view.getByRole('dialog').classList.contains('kz-janela--larga')).toBe(
+        !['faisca', 'explorador', 'construtor'].includes(faixa),
+      )
+      view.unmount()
+    }
   })
 
   test('fora do Kids, a pergunta de sempre', () => {

@@ -1,10 +1,12 @@
 import { afterEach, beforeEach, describe, expect, test } from 'bun:test'
 import {
   juntarFala,
+  VistaDaGravacao,
   VoiceInputButton,
 } from '@sistemazero/member-shell/components/voice-input/voice-input-button'
 import { act, fireEvent, render, screen } from '@testing-library/react'
 import { useState } from 'react'
+import { GravandoNaAula, GravandoPedido } from '../src/components/kids/moldura/gravando'
 import {
   desinstalarMicrofone,
   esperar,
@@ -12,6 +14,7 @@ import {
   instalarMicrofone,
   microfone,
   parar,
+  quadros,
 } from './helpers/fake-microphone'
 
 /**
@@ -106,6 +109,56 @@ describe('juntarFala', () => {
 })
 
 describe('VoiceInputButton', () => {
+  test('em Recados, Falar de novo descarta a primeira gravação e preserva o texto digitado', async () => {
+    render(
+      <VistaDaGravacao.Provider value={GravandoPedido}>
+        <Caixa inicial="Oi equipe." />
+      </VistaDaGravacao.Provider>,
+    )
+    await falar(2)
+    const primeiro = estado.gravadores[0]
+    if (!primeiro) throw new Error('A gravação não começou.')
+    const concluir = primeiro.onstop
+    primeiro.onstop = null
+    await act(async () => {
+      fireEvent.click(screen.getByRole('button', { name: 'Falar de novo' }))
+      await esperar(0)
+    })
+    expect(estado.faixas[0]?.parada).toBe(true)
+    expect(estado.gravadores[1]?.state).toBe('recording')
+    act(() => {
+      concluir?.()
+      quadros(40)
+    })
+    expect(estado.envios).toHaveLength(0)
+    expect(caixa().value).toBe('Oi equipe.')
+    fireEvent.click(screen.getByRole('button', { name: 'Já falei' }))
+    await act(async () => {
+      await esperar(380)
+    })
+    expect(estado.envios).toHaveLength(1)
+    expect(caixa().value).toBe('Oi equipe. meu personagem não pula')
+    microfoneSolto()
+  })
+
+  test('na aula, Parar volta para a caixa e permite conferir antes de enviar', async () => {
+    render(
+      <VistaDaGravacao.Provider value={GravandoNaAula}>
+        <Caixa />
+      </VistaDaGravacao.Provider>,
+    )
+    await falar(2)
+    const pararAgora = screen.getByRole('button', { name: 'Parar' })
+    expect(document.activeElement === pararAgora).toBe(true)
+    fireEvent.click(pararAgora)
+    await act(async () => {
+      await esperar(380)
+    })
+    expect(caixa().value).toBe('meu personagem não pula')
+    expect(document.activeElement === caixa()).toBe(true)
+    microfoneSolto()
+  })
+
   test('sem gravador no navegador, o botão nem aparece', () => {
     Reflect.deleteProperty(window, 'MediaRecorder')
     render(<Caixa />)
