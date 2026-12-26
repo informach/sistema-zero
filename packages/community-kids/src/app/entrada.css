@@ -489,6 +489,19 @@
       align-self: stretch;
     }
   }
+  /* A foto e o alto-falante ficam juntos. A orientação usa a largura das casas do código. */
+  @media (width < 30rem) {
+    .kz-entrada__alto {
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .kz-entrada__alto > div {
+      order: 1;
+      flex-basis: 100%;
+      text-align: center;
+      overflow-wrap: anywhere;
+    }
+  }
   @media (prefers-reduced-motion: reduce) {
     .kz-entrada__cartao {
       transition: none;
