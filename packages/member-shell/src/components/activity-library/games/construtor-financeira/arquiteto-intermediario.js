@@ -80,6 +80,7 @@ const styles = `
 #trialRange{width:100%;accent-color:var(--berry);cursor:pointer;height:34px}
 .trial button{width:46px;height:44px;display:grid;place-items:center}
 .trial output{color:var(--dark);font-size:1.25em}
+@media(min-width:741px) and (max-width:820px){#play .evo{width:min(100%,405px)}#play .evo svg{max-height:95px}#play .evo{font-size:13px}}
 @media(max-width:740px){.trial{padding:10px;font-size:14px}.trial section{gap:4px}.trial .adjust output,.trial section span{font-size:1.08em}#work .evo{max-width:100%}}
 #play .controlsA.cmp1 .controlA,#play .controlsA.cmp1 .headline{align-items:center;justify-content:center}
 #play .controlsA.cmp1 .ticks{display:none!important}

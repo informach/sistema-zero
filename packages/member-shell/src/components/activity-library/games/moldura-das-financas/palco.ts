@@ -180,7 +180,8 @@ export const MESA_DAS_FINANCAS = `
 .do-jogo :is(small, .cap, figcaption) { font-size: max(0.875rem, 0.8em); }
 
 /* ── Botões, respostas e campos de dentro do jogo ── */
-.do-jogo button {
+/* A nota no caixa e o mês de um gráfico são o desenho do jogo: tocam, mas não têm cara de botão. */
+.do-jogo button:where(:not(.piece, .plot2 *, .columns *)) {
   min-width: 2.75rem;
   min-height: max(2.75rem, calc(var(--fx-toque) * 0.8));
   padding: 0.45em 0.9em;
@@ -196,7 +197,7 @@ export const MESA_DAS_FINANCAS = `
   cursor: pointer;
   touch-action: manipulation;
 }
-.do-jogo button:active:not(:disabled) { transform: translateY(2px); }
+.do-jogo button:active:not(:disabled, .plot2 *, .columns *) { transform: translateY(2px); }
 .do-jogo button:disabled {
   background: #dde5f0;
   color: #46536e;
@@ -213,6 +214,9 @@ export const MESA_DAS_FINANCAS = `
   color: var(--kz-azul);
 }
 .do-jogo button.active strong { color: inherit; }
+.bags > .on { box-shadow: none; color: var(--sz-ink); }
+.receipts { width: min(100%, 30rem); }
+.cards, .duo, .parts { width: min(100%, 40rem); }
 .receipts button { flex-direction: column; }
 .choices {
   display: flex;

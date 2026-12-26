@@ -8,12 +8,12 @@ const DESENHOS = '#inside :is(svg, img)'
 
 const menosMovimento = () => matchMedia('(prefers-reduced-motion: reduce)').matches
 
-/** Alguma palavra do botão parte no meio ("Depend-e")? */
-function partida(botao: HTMLElement): boolean {
-  const alcance = botao.ownerDocument.createRange()
-  const textos = botao.ownerDocument.createTreeWalker(botao, NodeFilter.SHOW_TEXT)
-  while (textos.nextNode()) {
-    const no = textos.currentNode as Text
+/** Alguma palavra parte no meio ("Depend-e")? */
+function partida(texto: HTMLElement): boolean {
+  const alcance = texto.ownerDocument.createRange()
+  const nos = texto.ownerDocument.createTreeWalker(texto, NodeFilter.SHOW_TEXT)
+  while (nos.nextNode()) {
+    const no = nos.currentNode as Text
     for (const { 0: palavra, index } of no.data.matchAll(/\p{L}{3,}/gu)) {
       alcance.setStart(no, index)
       alcance.setEnd(no, index + palavra.length)
@@ -24,22 +24,35 @@ function partida(botao: HTMLElement): boolean {
   return false
 }
 
+/** As fichas e os quadros que ficam lado a lado: o nome deles tem letra própria. */
+const FILAS = '.cards, .duo, .parts'
+
 /** Quando a maior palavra não cabe, a letra da fila inteira encolhe junto até caber. */
-function caberNaFila(area: HTMLElement) {
+function caberNaFila(
+  textos: Iterable<HTMLElement>,
+  filaDe: (texto: HTMLElement) => Element | null,
+) {
   const filas = new Map<Element | null, HTMLElement[]>()
-  for (const botao of area.querySelectorAll<HTMLElement>('button')) {
-    botao.style.removeProperty('font-size')
-    filas.set(botao.parentElement, [...(filas.get(botao.parentElement) ?? []), botao])
+  for (const texto of textos) {
+    texto.style.removeProperty('font-size')
+    const qual = filaDe(texto)
+    filas.set(qual, [...(filas.get(qual) ?? []), texto])
   }
   for (const fila of filas.values()) {
     let letra = Math.min(
-      ...fila.map((botao) => Number.parseFloat(getComputedStyle(botao).fontSize)),
+      ...fila.map((texto) => Number.parseFloat(getComputedStyle(texto).fontSize)),
     )
     while (letra > MENOR_LETRA && fila.some(partida)) {
       letra -= 1
-      for (const botao of fila) botao.style.fontSize = `${letra}px`
+      // O CSS do jogo marca o nome das fichas com `!important`.
+      for (const texto of fila) texto.style.setProperty('font-size', `${letra}px`, 'important')
     }
   }
+}
+const caberNasFilas = (area: HTMLElement) => {
+  // O nome primeiro: com ele inteiro, o resto do botão não precisa encolher.
+  caberNaFila(area.querySelectorAll(`:is(${FILAS}) strong`), (nome) => nome.closest(FILAS))
+  caberNaFila(area.querySelectorAll('button'), (botao) => botao.parentElement)
 }
 
 /**
@@ -107,7 +120,7 @@ export function acompanharOPalco({
   const assentar = () => {
     if (!palco.isConnected) return avisar()
     if (menorMedida) caberNaMedida(naTelinha() ? MENOR_NA_TELINHA : menorMedida)
-    caberNaFila(palco)
+    caberNasFilas(palco)
     moldura.classList.remove('apertado')
     const desenhos = Array.from(palco.querySelectorAll<HTMLElement | SVGElement>(DESENHOS)).filter(
       (desenho) => !desenho.closest('button'),
