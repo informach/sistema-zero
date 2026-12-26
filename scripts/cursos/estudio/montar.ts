@@ -726,9 +726,11 @@ export async function montar(id: string, plan?: Plan, previousDir?: string) {
         const pose = armPose(
           event.pose === 'comemorar' || event.pose === 'pular'
             ? 'maos-ao-alto'
-            : event.pose === 'dar-mao-d'
-              ? 'apontar-e'
-              : event.pose,
+            : event.pose === 'mao-direita'
+              ? 'repouso'
+              : event.pose === 'dar-mao-d'
+                ? 'apontar-e'
+                : event.pose,
           side,
           arm.transform.px,
           person,
@@ -765,6 +767,12 @@ export async function montar(id: string, plan?: Plan, previousDir?: string) {
           hand = event.pose === 'mao-pare' ? 'alto' : event.pose.slice('mostrar-'.length)
           shoulder = -63
           elbow = -112
+        }
+        // A direita anatômica de quem está de frente fica à esquerda da tela.
+        if (event.pose === 'mao-direita' && side === 'e') {
+          hand = 'alto'
+          shoulder = 63
+          elbow = 112
         }
         if (event.pose === 'dedos-andando' && side === 'd') {
           hand = 'passinhos'

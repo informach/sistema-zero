@@ -56,7 +56,7 @@ export async function render(
         throw Error('Som sem gesto no quadro ' + cue.quadro)
     for (const g of gestures) {
       const point = g.pose.startsWith('apontar-')
-      if (!point && !['palma', 'maos-ao-alto'].includes(g.pose)) continue
+      if (!point && !['palma', 'maos-ao-alto', 'mao-direita'].includes(g.pose)) continue
       const pose = evaluateAnimation(clip, g.quadro)
       const get = (name: string, prop: string) => {
         const n = nodes.get(g.actor + '-' + name)
@@ -65,7 +65,13 @@ export async function render(
       }
       for (const side of ['d', 'e']) {
         if (point && !g.pose.endsWith(side)) continue
-        const expected = point ? 'point' : g.pose === 'palma' ? 'palma' : 'alto'
+        const expected = point
+          ? 'point'
+          : g.pose === 'palma'
+            ? 'palma'
+            : g.pose === 'mao-direita' && side === 'd'
+              ? 'open'
+              : 'alto'
         for (const part of ['point', 'alto', 'palma', 'present', 'open']) {
           if (get(part + '-' + side, 'opacity') !== (part === expected ? 100 : 0))
             throw Error('Mão divergente de ' + g.pose + ' em ' + g.actor + ' no quadro ' + g.quadro)

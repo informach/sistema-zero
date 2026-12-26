@@ -1174,7 +1174,10 @@ export function QuadroPintar({ q, v, travado, marks, mudar }: PropsDoQuadro<'pin
 
 // ── Separar, ordenar e pistas ───────────────────────────────────────────────────────────────
 
-export function Pistas({ pistas }: Readonly<{ pistas: readonly string[] }>) {
+export function Pistas({
+  pistas,
+  compacto = false,
+}: Readonly<{ pistas: readonly string[]; compacto?: boolean }>) {
   // O palco encolhe em tela baixa: o Ouvir cresce na mesma medida e fica com 56 px no dedo.
   return (
     <div
@@ -1201,6 +1204,7 @@ export function Pistas({ pistas }: Readonly<{ pistas: readonly string[] }>) {
       <ZappyOuvirButton
         textos={[...pistas]}
         rotulo="Ouvir as pistas"
+        compacto={compacto}
         className="h-[var(--alvo-pistas)] min-w-[var(--alvo-pistas)]"
       />
     </div>
@@ -2217,13 +2221,13 @@ export function QuadroPlanta({ q, v, travado, parado, marks, mudar }: PropsDoQua
   const soltas = v.flatMap((casa, i) => (montar && casa < 0 ? [i] : []))
   return (
     <div className="flex w-full flex-col items-center gap-4">
-      {q.pistas ? <Pistas pistas={q.pistas} /> : null}
+      {q.pistas ? <Pistas pistas={q.pistas} compacto={montar} /> : null}
       {soltas.length && !parado ? (
         <div
           data-fg-drop="-1"
           role="group"
           aria-label="Peças da planta"
-          className="flex flex-wrap items-center justify-center gap-3"
+          className="flex w-full flex-wrap items-center justify-center gap-2"
         >
           {soltas.map((i) => {
             const peca = pecas[i]
@@ -2242,10 +2246,12 @@ export function QuadroPlanta({ q, v, travado, parado, marks, mudar }: PropsDoQua
                 style={{
                   ...drag.bind(String(i), travado).style,
                   ...BALOO,
-                  minWidth: 84,
-                  borderRadius: 18,
+                  minWidth: 60,
+                  padding: '6px 3px',
+                  width: 'min(21.5%, 90px)',
+                  borderRadius: 14,
                   touchAction: 'none',
-                  fontSize: 19,
+                  fontSize: 16,
                   color: COR.tinta,
                   background: naMao ? COR.amareloClaro : '#fff',
                   boxShadow: marks.has(`peca-${i}`)

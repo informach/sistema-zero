@@ -2545,7 +2545,7 @@
       "clipe": "video-6-ideia",
       "aula": 6,
       "titulo": "Passo a passo até o tesouro",
-      "duracaoEstimadaS": 64,
+      "duracaoEstimadaS": 69,
       "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -2573,13 +2573,13 @@
           "transicao": "continuidade"
         },
         {
-          "ancora": "Um desenho visto de cima também mostra uma casa: é a planta.",
+          "ancora": "Os quadradinhos também ajudam a desenhar um quarto visto de cima.",
           "plano": "superior",
           "alvo": "planta-do-quarto",
           "transicao": "corte"
         },
         {
-          "ancora": "Faça o caminho com o dedo no ar: três para a direita e dois para cima.",
+          "ancora": "De volta ao mapa do baú! Faça o caminho com o dedo no ar. Três para a direita e dois para cima.",
           "plano": "superior",
           "alvo": "caminho",
           "transicao": "corte"
@@ -2648,24 +2648,24 @@
           "pose": "comemorar"
         },
         {
-          "ancora": "Um desenho visto de cima também mostra uma casa: é a planta.",
+          "ancora": "Os quadradinhos também ajudam a desenhar um quarto visto de cima.",
           "alvo": "planta-do-quarto",
           "mecanismo": "aparecer",
           "detalhe": "O mapa do quintal desliza para o lado e aparece a planta de um quarto; a porta, a janela, a cama e a mesa acendem quando são faladas."
         },
         {
-          "ancora": "Faça o caminho com o dedo no ar: três para a direita e dois para cima.",
+          "ancora": "De volta ao mapa do baú! Faça o caminho com o dedo no ar. Três para a direita e dois para cima.",
           "alvo": "caminho",
           "mecanismo": "trajeto",
           "detalhe": "O caminho tracejado acende de novo, devagar.",
           "manterOrigemVisivel": true
         },
         {
-          "ancora": "Faça o caminho com o dedo no ar: três para a direita e dois para cima.",
+          "ancora": "De volta ao mapa do baú! Faça o caminho com o dedo no ar. Três para a direita e dois para cima.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
-          "pausaS": 3,
+          "pausaS": 4,
           "junto": true,
           "espera": {
             "apos": "fim-da-ancora",
@@ -2676,7 +2676,7 @@
           }
         },
         {
-          "ancora": "Faça o caminho com o dedo no ar: três para a direita e dois para cima.",
+          "ancora": "De volta ao mapa do baú! Faça o caminho com o dedo no ar. Três para a direita e dois para cima.",
           "alvo": "dede-crianca",
           "pose": "apontar-d",
           "expressao": "satisfeita",
@@ -2692,7 +2692,7 @@
       "clipe": "video-6-ideia-1",
       "aula": 6,
       "titulo": "A direita de quem está de frente",
-      "duracaoEstimadaS": 58,
+      "duracaoEstimadaS": 82,
       "elenco": ["helena", "debinha-crianca", "zappy"],
       "figurino": {
         "helena": "helena-aula",
@@ -2726,7 +2726,7 @@
           "transicao": "continuidade"
         },
         {
-          "ancora": "Agora é a sua vez, numa malha.",
+          "ancora": "Agora é a sua vez!",
           "plano": "medio-da-professora",
           "alvo": "palco-do-jogo",
           "transicao": "continuidade"
@@ -2769,12 +2769,12 @@
           "pose": "repouso"
         },
         {
-          "ancora": "A música diz: levanta a mão direita!",
+          "ancora": "Na dança, ela levanta a mão direita.",
           "alvo": "debinha-crianca",
-          "pose": "maos-ao-alto"
+          "pose": "mao-direita"
         },
         {
-          "ancora": "A música diz: levanta a mão direita!",
+          "ancora": "Na dança, ela levanta a mão direita.",
           "alvo": "helena",
           "pose": "apontar-d",
           "expressao": "atencao"
@@ -2788,7 +2788,7 @@
         {
           "ancora": "Ué, essa mão está do nosso lado esquerdo!",
           "alvo": "debinha-crianca",
-          "pose": "maos-ao-alto"
+          "pose": "mao-direita"
         },
         {
           "ancora": "Será que ela errou?",
@@ -2807,7 +2807,7 @@
         {
           "ancora": "Será que ela errou?",
           "alvo": "debinha-crianca",
-          "pose": "maos-ao-alto"
+          "pose": "mao-direita"
         },
         {
           "ancora": "Não errou, não!",
@@ -2818,13 +2818,13 @@
           "ancora": "Ela está de frente para nós, por isso a direita dela fica do lado contrário da nossa.",
           "alvo": "debinha-frente-e-costas",
           "mecanismo": "comparar",
-          "detalhe": "Lado a lado: a Debinha de frente e a mesma Debinha de costas, com uma seta na mão direita das duas."
+          "detalhe": "A mão direita da Debinha está à esquerda da tela. Uma seta mostra a nossa direita."
         },
         {
           "ancora": "Para achar a direita de alguém, imagine você no lugar dele, olhando para onde ele olha.",
           "alvo": "debinha",
           "mecanismo": "mover",
-          "detalhe": "A Debinha de costas gira e volta a ficar de frente.",
+          "detalhe": "O Dedé aparece de frente e de costas. A seta acompanha a mão direita.",
           "manterOrigemVisivel": true
         },
         {
@@ -2834,13 +2834,13 @@
           "expressao": "satisfeita"
         },
         {
-          "ancora": "Agora é a sua vez, numa malha.",
+          "ancora": "Agora é a sua vez!",
           "alvo": "palco-do-jogo",
           "mecanismo": "troca-estado",
           "detalhe": "Fusão para o palco do jogo da aula 6: a malha com a Debinha no canto e a estrela."
         },
         {
-          "ancora": "Agora é a sua vez, numa malha.",
+          "ancora": "Agora é a sua vez!",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "curiosa"
@@ -2869,7 +2869,7 @@
       "clipe": "video-6-conferir",
       "aula": 6,
       "titulo": "Olho no engano: a direita de quem?",
-      "duracaoEstimadaS": 54,
+      "duracaoEstimadaS": 55,
       "elenco": ["helena", "dede-crianca", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -2995,7 +2995,7 @@
           "pose": "comemorar"
         },
         {
-          "ancora": "Fique em pé, levante a mão direita e dê meia-volta: ela foi para o outro lado da sala!",
+          "ancora": "Levante a sua mão direita com o Dedé. Imagine que ele virou de costas. Agora, para que lado aponta a direita dele?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
@@ -3010,23 +3010,23 @@
           }
         },
         {
-          "ancora": "Fique em pé, levante a mão direita e dê meia-volta: ela foi para o outro lado da sala!",
+          "ancora": "Levante a sua mão direita com o Dedé. Imagine que ele virou de costas. Agora, para que lado aponta a direita dele?",
           "alvo": "dede-crianca",
           "pose": "mao-direita",
           "expressao": "satisfeita",
           "junto": true
         },
         {
-          "ancora": "Fique em pé, levante a mão direita e dê meia-volta: ela foi para o outro lado da sala!",
+          "ancora": "Levante a sua mão direita com o Dedé. Imagine que ele virou de costas. Agora, para que lado aponta a direita dele?",
           "alvo": "debinha-crianca",
           "pose": "mao-direita",
           "expressao": "satisfeita",
           "junto": true
         }
       ],
-      "terminaEm": "Dedé e Debinha frente a frente, com a seta da direita de cada um, enquanto quem assiste vira o corpo",
+      "terminaEm": "Dedé e Debinha frente a frente, com a seta da direita de cada um, enquanto quem assiste levanta a mão direita",
       "origem": "docs/aulas-interativas/explorador/matematica-olimpica/producao-flat2d/cenas.json",
-      "direcao": "Dedé e Debinha frente a frente, com a seta da direita de cada um, enquanto quem assiste vira o corpo",
+      "direcao": "Dedé e Debinha frente a frente, com a seta da direita de cada um, enquanto quem assiste levanta a mão direita",
       "locutor": "helena"
     },
     {

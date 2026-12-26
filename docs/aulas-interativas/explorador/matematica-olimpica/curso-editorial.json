@@ -1209,7 +1209,7 @@
         {
           "key": "ideia",
           "titulo": "Passo a passo até o tesouro",
-          "fala": "[upbeat, welcoming voice] O Dedé escondeu um baú no quintal e desenhou um mapa no piso de quadradinhos. [engaging, energetic, conversational voice] Do lugar dele até o baú, o caminho vai três quadradinhos para a direita e depois dois para cima. [curious] Quantos passos o Dedé dá até o baú? [short pause] [confident, clear, unhurried voice] Um passo é ir de um quadradinho para o vizinho. Para a direita: um, dois, três. Para cima: quatro, cinco. [pleased, lively voice] Cinco passos, e o quadradinho de onde ele saiu não conta. [engaging, energetic, conversational voice] Num caminho na malha, conte um passo por quadradinho e junte os passos de cada direção. Um desenho visto de cima também mostra uma casa: é a planta. A planta mostra a porta, a janela e os móveis. [upbeat, encouraging voice] Faça o caminho com o dedo no ar: três para a direita e dois para cima. [short pause] Três para a direita e dois para cima. São cinco passos.",
+          "fala": "[upbeat, welcoming voice] O Dedé escondeu um baú no quintal e desenhou um mapa no piso de quadradinhos. [engaging, energetic, conversational voice] Do lugar dele até o baú, o caminho vai três quadradinhos para a direita e depois dois para cima. [curious] Quantos passos o Dedé dá até o baú? [short pause] [confident, clear, unhurried voice] Um passo é ir de um quadradinho para o vizinho. Para a direita: um, dois, três. Para cima: quatro, cinco. [pleased, lively voice] Cinco passos, e o quadradinho de onde ele saiu não conta. [engaging, energetic, conversational voice] Num caminho na malha, conte um passo por quadradinho e junte os passos de cada direção. Os quadradinhos também ajudam a desenhar um quarto visto de cima. Esse desenho é a planta. A planta mostra a porta, a janela e os móveis. [upbeat, encouraging voice] De volta ao mapa do baú! Faça o caminho com o dedo no ar. Três para a direita e dois para cima. [short pause] Três para a direita e dois para cima. São cinco passos.",
           "naTela": [
             [
               "O Dedé escondeu um baú no quintal e desenhou um mapa no piso de quadradinhos.",
@@ -1233,19 +1233,19 @@
               "volta ao quintal; Dedé abre o baú"
             ],
             [
-              "Um desenho visto de cima também mostra uma casa: é a planta.",
+              "Os quadradinhos também ajudam a desenhar um quarto visto de cima.",
               "o mapa do quintal desliza para o lado e aparece a planta de um quarto; a porta, a janela, a cama e a mesa acendem quando são faladas"
             ],
             [
-              "Faça o caminho com o dedo no ar: três para a direita e dois para cima.",
-              "pausa de 3 s: o caminho tracejado acende de novo, devagar"
+              "De volta ao mapa do baú! Faça o caminho com o dedo no ar. Três para a direita e dois para cima.",
+              "pausa de 4 s: o caminho tracejado acende de novo, devagar"
             ]
           ]
         },
         {
           "key": "ideia-1",
           "titulo": "A direita de quem está de frente",
-          "fala": "[thoughtful] Num mapa, cada quadradinho vizinho é um passo. [upbeat, welcoming voice] A Debinha está ensaiando a dança da festa junina, de frente para nós. [engaging, energetic, conversational voice] A música diz: levanta a mão direita! E ela levanta esta mão aqui. [interested, animated voice] Ué, essa mão está do nosso lado esquerdo! [curious] Olha só, Zappy. Será que ela errou? [short pause] [pleased, lively voice] Não errou, não! [engaging, energetic, conversational voice] Ela está de frente para nós, por isso a direita dela fica do lado contrário da nossa. Para achar a direita de alguém, imagine você no lugar dele, olhando para onde ele olha. [upbeat, encouraging voice] Agora é a sua vez, numa malha. A Debinha precisa chegar até a estrela, um passo de cada vez. [curious] Quantos passos ela dá até a estrela? [short pause] [upbeat, encouraging voice] Siga o caminho e conte cada vez que a Debinha muda de casa.",
+          "fala": "[thoughtful] Num mapa, cada quadradinho vizinho é um passo. [upbeat, welcoming voice] A Debinha está ensaiando a dança da festa junina, de frente para nós. [engaging, energetic, conversational voice] Na dança, ela levanta a mão direita. Olhe a mão dela! [interested, animated voice] Ué, essa mão está do nosso lado esquerdo! [curious] Olha só, Zappy. Será que ela errou? [short pause] [pleased, lively voice] Não errou, não! [engaging, energetic, conversational voice] Ela está de frente para nós, por isso a direita dela fica do lado contrário da nossa. Para achar a direita de alguém, imagine você no lugar dele, olhando para onde ele olha. [upbeat, encouraging voice] Agora é a sua vez! Para levar a Debinha até a estrela, toque nas setas. Cada toque vale um passo. Pode ir para a direita ou para cima. [curious] Quantos passos ela dá até a estrela? [short pause] [upbeat, encouraging voice] Quando chegar, toque no número de passos. Depois, no cruzamento, escolha a seta que aponta para a direita do Dedé. Repare se ele está de frente ou de costas. Por último, monte a planta do quarto. Toque numa peça e depois num quadradinho. Ponha a porta e a janela na beirada. A mesa fica bem ao lado da cama, à direita. Depois toque em Conferir.",
           "naTela": [
             [
               "Num mapa, cada quadradinho vizinho é um passo.",
@@ -1256,7 +1256,7 @@
               "Debinha de frente para a câmera, no quintal enfeitado. Helena à esquerda"
             ],
             [
-              "A música diz: levanta a mão direita!",
+              "Na dança, ela levanta a mão direita.",
               "Debinha levanta a mão direita dela, que fica do lado esquerdo da tela"
             ],
             [
@@ -1267,14 +1267,14 @@
             ["Não errou, não!", "Debinha sorri"],
             [
               "Ela está de frente para nós, por isso a direita dela fica do lado contrário da nossa.",
-              "lado a lado: a Debinha de frente e a mesma Debinha de costas, com uma seta na mão direita das duas"
+              "a mão direita da Debinha está à esquerda da tela. Uma seta mostra a nossa direita"
             ],
             [
               "Para achar a direita de alguém, imagine você no lugar dele, olhando para onde ele olha.",
-              "a Debinha de costas gira e volta a ficar de frente"
+              "o Dedé aparece de frente e de costas. A seta acompanha a mão direita"
             ],
             [
-              "Agora é a sua vez, numa malha.",
+              "Agora é a sua vez!",
               "fusão para o palco do jogo da aula 6: a malha com a Debinha no canto e a estrela"
             ],
             ["Quantos passos ela dá até a estrela?", "pausa de 3 s: nenhum passo dado"]
@@ -1283,7 +1283,7 @@
         {
           "key": "conferir",
           "titulo": "Olho no engano: a direita de quem?",
-          "fala": "[upbeat, welcoming voice] Na praça, o Dedé está explicando o caminho para a Debinha, que vem andando na direção dele. [interested, animated voice] Debinha, vira para a direita! [thoughtful] Ele aponta para o escorregador, mas a Debinha vira para o lado da árvore. [curious] Por que a Debinha foi para o outro lado? [short pause] [reassuring, encouraging voice] O Dedé usou a direita dele. A Debinha virou para a direita dela. Como os dois estão de frente um para o outro, essas direitas ficam em lados contrários. [engaging, energetic, conversational voice] Então, quando a direita importa, combine de quem é a direita. [upbeat, encouraging voice] Fique em pé, levante a mão direita e dê meia-volta: ela foi para o outro lado da sala! [short pause] Sua mão direita continua sendo a direita, mesmo depois de virar.",
+          "fala": "[upbeat, welcoming voice] Na praça, o Dedé está explicando o caminho para a Debinha, que vem andando na direção dele. [interested, animated voice] Debinha, vira para a direita! [thoughtful] Ele aponta para o escorregador, mas a Debinha vira para o lado da árvore. [curious] Por que a Debinha foi para o outro lado? [short pause] [reassuring, encouraging voice] O Dedé usou a direita dele. A Debinha virou para a direita dela. Como os dois estão de frente um para o outro, essas direitas ficam em lados contrários. [engaging, energetic, conversational voice] Então, quando a direita importa, combine de quem é a direita. [upbeat, encouraging voice] Levante a sua mão direita com o Dedé. Imagine que ele virou de costas. Agora, para que lado aponta a direita dele? [short pause] Agora a direita dele está do mesmo lado que a sua!",
           "naTela": [
             [
               "Na praça, o Dedé está explicando o caminho para a Debinha, que vem andando na direção dele.",
@@ -1307,8 +1307,8 @@
               "volta à praça; os dois riem"
             ],
             [
-              "Fique em pé, levante a mão direita e dê meia-volta: ela foi para o outro lado da sala!",
-              "pausa de 3 s: ao lado das setas, o Dedé e a Debinha levantam a mão direita e dão meia-volta"
+              "Levante a sua mão direita com o Dedé. Imagine que ele virou de costas. Agora, para que lado aponta a direita dele?",
+              "pausa de 3 s: Dedé levanta a mão direita de frente e aparece de costas. A seta surge depois da pausa"
             ]
           ]
         }

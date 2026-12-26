@@ -41,3 +41,9 @@ A fonte das falas é `docs/aulas-interativas-tecnico/matematica-olimpica/produca
 - `regua_explorador.py` mostra o lápis do dois ao sete, o elevador e o Dedé acompanhando a contagem. Em vez de contar marcas, iluminamos os intervalos. A comparação das cordas mostra os 50 cm a mais. O fim da aula alinha as mãos a duas referências da mesa e indica o encontro entre o mindinho e o polegar.
 - A régua da atividade mostra só as marcas de centímetro. Demonstramos o toque na fita rosa, a ida até o zero, a troca de cada metro e a localização da sobra. O teste `explorador-regua.spec.ts` cobre toque, erro, correção, troca fora de ordem, repetição e arraste na tela larga. Passaram os 373 testes de Matemática.
 - No MP4 de 3 min 05,83 s em 1080p30, conferimos 63 legendas, 3,25 e 3,22 s de silêncio nas emendas e 153 quadros de diálogo com Zappy e Dedé após reabrir o ZIP com três EdiSVG. O volume ficou em −18,5 LUFS e o pico em −2,4 dBTP.
+
+## Aula 6 · Localizar, girar e mudar de perspectiva
+
+- Cada seta corresponde a uma casa vizinha. A criança pode antecipar o caminho, conferir a contagem e comparar a direita de quem está de frente com a de quem está de costas. A câmera mantém o cruzamento visível na ida à árvore e na volta. Separei os dois personagens para o cabelo da Debinha não cobrir o Dedé.
+- A mão direita de frente fica à esquerda de quem assiste. O vídeo e o jogo usam o mesmo Dedé de costas. O teste em tela de 390 × 844 passou pelo mapa, pelas duas orientações e pelo quarto. Testei colocar a mesa do lado errado e corrigir antes de conferir. Ampliei as peças, ajustei as pistas e o espaço do quarto.
+- Três partes em 3min10,07s. Ouvi as duas emendas de 3,17 e 3,20 s. São 68 legendas, −18,2 LUFS e pico de −2,4 dB. Reabri o pacote e conferi 149 quadros de diálogo do Zappy e do Dedé.
