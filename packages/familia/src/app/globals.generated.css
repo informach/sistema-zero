@@ -1,5 +1,5 @@
 /* Gerado por packages/ui/scripts/lesson-theme.mjs. Não editar.
- * Fontes SHA-256: d3aeeca50b32bd5d5055ff9c625fbe4650911951f35179bef8d72b68ea3c8aa2
+ * Fontes SHA-256: 6724201d78de6ff3674dc3a6f7267ec3ba076fa4246a5fa26d01c884912f72ca
  */
 @import "tailwindcss";
 /* Tokens + @theme do Estúdio DENTRO do pipeline Tailwind (registra as cores sz para o
@@ -1745,6 +1745,13 @@ html:has(.sz-app[data-embedded="true"] [data-sz-tool-notice]) :where(.sz-communi
   }
   :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .sz-capa .sz-kicker {
     color: color-mix(in oklab, var(--pen-cartao) 82%, var(--parte, var(--topo)));
+  }
+  :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .sz-capa:has(> img) .sz-kicker {
+    align-self: flex-start;
+    padding: calc(0.25 * var(--sz-community-rem, 1rem)) calc(0.6 * var(--sz-community-rem, 1rem));
+    border-radius: 999px;
+    background: var(--topo);
+    color: var(--pen-cartao);
   }
   :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .sz-capa :is(h2, h3) {
     color: var(--pen-cartao);

@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
+import { contrast, rgbToHex } from '../../ui/src/tokens/color.ts'
 import { aulaDeExemplo } from './fixtures/aprender-cursos-exemplo.ts'
 import { runFamiliaComponentBrowser } from './fixtures/familia-component-browser.mjs'
 
@@ -221,6 +222,29 @@ await runFamiliaComponentBrowser(
             await main.innerText(),
             /Escola de Pais|aula[s]? demonstrativa|compra avulsa|assinatura mensal/i,
           )
+          const capa = main
+            .getByRole('region', { name: 'Meus cursos' })
+            .locator('a.sz-capa')
+            .first()
+          const contraste = await capa.evaluate(async (link) => {
+            const foto = link.querySelector('img')
+            foto.loading = 'eager'
+            await foto.decode()
+            const selo = link.querySelector(':scope > span')
+            const legenda = link.querySelector('h3').parentElement
+            const estilo = getComputedStyle(selo)
+            return {
+              fundo: estilo.backgroundColor,
+              texto: estilo.color,
+              sombra: getComputedStyle(legenda, '::before').backgroundImage,
+            }
+          })
+          const opaca = (cor) => {
+            assert.match(cor, /^rgb\(/)
+            return rgbToHex(cor.match(/\d+/g).map((n) => Number(n) / 255))
+          }
+          assert.ok(contrast(opaca(contraste.fundo), opaca(contraste.texto)) >= 4.5)
+          assert.match(contraste.sombra, /linear-gradient/)
           const secoes = await main.locator('h2').allTextContents()
           assert.ok(secoes.indexOf('Meus cursos') < secoes.indexOf('Trilhas para você'))
           await main.getByRole('heading', { name: 'Minha lista' }).waitFor()
