@@ -8,6 +8,7 @@ import {
   type KernelSeed,
   MULTIPLAYER_LIMITS_V1 as limits,
   type MultiplayerErrorCode,
+  multiplayerActionChannel,
   type PlayerSlot,
   type PublicState,
   validateRules,
@@ -158,6 +159,8 @@ export class RoomAuthority {
   #state: PublicState | null = null
   #cursor = 0
   #lastServerSeq = new Map<PlayerSlot, number>()
+  /** O movimento (ação do canal de movimento) que cada vaga usou por último num quadro. */
+  #lastMovement = new Map<PlayerSlot, string>()
   #uplink: Uplink[] = []
   #backlog: UplinkCommand[] = []
   #lastTimeout: string | null = null
@@ -378,6 +381,62 @@ export class RoomAuthority {
     if (this.queuedInputs(slot) >= limits.maxQueuedInputsPerPlayer)
       throw new AuthorityError('RATE_LIMITED')
     this.#uplink.push({ kind: 'input', input })
+  }
+
+  /** A definição da ação de entrada, se ela vai pelo canal de movimento (só efeitos `control`). */
+  #movementAction(action: string) {
+    const rules = this.#validRules
+    const definition = rules.ok
+      ? rules.value.actions.find((item) => item.id === action && item.trigger === 'input')
+      : undefined
+    return definition && multiplayerActionChannel(definition) === 'movement' ? definition : null
+  }
+
+  /**
+   * MP-39 a 43: a conexão da vaga caiu e o lugar espera a volta. O controle grava a velocidade e a
+   * física a conserva até o próximo controle; a soltura da seta que a pessoa mandou logo antes de
+   * cair pode ter ido junto com o socket morto (a tela só descobre a queda depois), e o personagem
+   * correria sozinho a queda inteira. A sala solta por ela o movimento que a vaga usou por último
+   * (todos os valores zero: a mesma soltura que a tela manda ao soltar as teclas), com a sequência
+   * acima de tudo o que a vaga já mandou. Na volta, a tela reenvia a intenção que ainda vale.
+   */
+  releaseMovement(slot: PlayerSlot): void {
+    if (this.#status !== 'running' && this.#status !== 'paused') return
+    const seatEpoch = this.#seats.get(slot)
+    if (seatEpoch === undefined || !this.#state) return
+    const queued = this.#uplink.flatMap((item) =>
+      item.kind === 'input' && item.input.playerSlot === slot ? [item.input] : [],
+    )
+    // Sem movimento conhecido da vaga (a retomada só refaz os quadros depois do checkpoint), o
+    // único movimento das regras é o que ela pode estar segurando.
+    const movements = this.#validRules.ok
+      ? this.#validRules.value.actions.filter((item) => this.#movementAction(item.id))
+      : []
+    const action =
+      queued.findLast((input) => this.#movementAction(input.action))?.action ??
+      this.#lastMovement.get(slot) ??
+      (movements.length === 1 ? movements[0]?.id : undefined)
+    const definition = action ? this.#movementAction(action) : null
+    if (!definition) return
+    const values = definition.arguments.map(() => 0)
+    if (!decodeActionValues(definition.arguments, values).ok) return
+    const seq =
+      Math.max(this.#lastServerSeq.get(slot) ?? 0, ...queued.map((input) => input.seq)) + 1
+    // A soltura vale sobre o que a vaga ainda tinha na fila (no quadro, a maior sequência vence).
+    this.#uplink = this.#uplink.filter(
+      (item) => item.kind !== 'input' || item.input.playerSlot !== slot,
+    )
+    this.#uplink.push({
+      kind: 'input',
+      input: {
+        playerSlot: slot,
+        seatEpoch,
+        seq,
+        tick: this.#state.tick,
+        action: definition.id,
+        values,
+      },
+    })
   }
 
   /**
@@ -613,7 +672,10 @@ export class RoomAuthority {
             : null,
       })
     }
-    for (const input of inputs.values()) this.#lastServerSeq.set(input.playerSlot, input.seq)
+    for (const input of inputs.values()) {
+      this.#lastServerSeq.set(input.playerSlot, input.seq)
+      if (this.#movementAction(input.action)) this.#lastMovement.set(input.playerSlot, input.action)
+    }
     const events: KernelEvent[] = []
     const after = new Set(players)
     for (const slot of [...this.#pendingLeaves].sort()) {
@@ -673,6 +735,7 @@ export class RoomAuthority {
         if (this.#seats.delete(outcome.playerSlot))
           report.left.push({ slot: outcome.playerSlot, seatEpoch: outcome.seatEpoch })
         this.#lastServerSeq.delete(outcome.playerSlot)
+        this.#lastMovement.delete(outcome.playerSlot)
         this.#backlog = this.#backlog.filter((message) => message.slot !== outcome.playerSlot)
         this.#uplink = this.#uplink.filter((message) =>
           message.kind === 'input'
@@ -836,6 +899,7 @@ export class RoomAuthority {
     this.#state = null
     this.#cursor = 0
     this.#lastServerSeq = new Map()
+    this.#lastMovement = new Map()
     this.#lastTimeout = null
     this.#epochs = new Map(PLAYER_SLOTS.map((slot) => [slot, 1]))
     this.#roundSeed = null
@@ -961,7 +1025,10 @@ export class RoomAuthority {
       this.#frame(operationKey(owner, command.operationId), entry.seq)
       this.#cursor = Math.max(this.#cursor, command.cursor)
     }
-    for (const input of entry.frame.inputs) this.#lastServerSeq.set(input.playerSlot, input.seq)
+    for (const input of entry.frame.inputs) {
+      this.#lastServerSeq.set(input.playerSlot, input.seq)
+      if (this.#movementAction(input.action)) this.#lastMovement.set(input.playerSlot, input.action)
+    }
     for (const event of entry.frame.events)
       if (event.kind === 'turn-timeout')
         this.#lastTimeout = `${event.deadlineTick}:${event.expectedRevision}`

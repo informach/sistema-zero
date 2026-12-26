@@ -158,7 +158,7 @@ estado real do kernel contém somente o privado da própria vaga`, `members-host
 | Runner comum do harness | ver MP-33 | c |
 | Online nos três navegadores e pelo tablet da escola | `e2e-runtime/python-turtle-online.spec.ts`; `python-online-kids.spec.ts` | a |
 | Quatro telas, três modos e cem recomeços no navegador | `python-multiplayer-lab.spec.ts`, fora do CI | b |
-| Reconexão online | a volta em si provada (estados, vagas e quadros iguais); o ensaio reprova porque os personagens saem da área visível pela física das regras dos ensaios ([lote B](PASSO3-ONLINE-LOTE-B-20261225.md)) | b |
+| Reconexão online | `e2e-runtime/python-turtle-online.spec.ts` (queda da borda de 15 s, três navegadores); causa no servidor: a queda solta o movimento de quem caiu (`room-authority.test.ts`, `authoritative-room.test.ts`; [lote E](PASSO3-PYTHON-ONLINE-LOTE-E-20261226.md)) | a |
 | Toque | o Turtle não tem controles de toque (registrado na 4.1) | sd |
 
 ## MP-40 · Pygame Zero
@@ -169,7 +169,7 @@ estado real do kernel contém somente o privado da própria vaga`, `members-host
 | Fila limitada, sessão antiga, três modos e híbrido, replay, hooks preservados | `pythonPgzeroKernel.test.ts`; `backend.test.ts`; `pythonPgzeroInterpreter.test.ts` | a |
 | Online nos três navegadores e Kids | `python-pgzero-online.spec.ts`; `python-online-kids.spec.ts` | a |
 | Quatro telas, toque e cem ciclos no navegador | `python-pgzero-multiplayer.spec.ts`, fora do CI | b |
-| Reconexão online | idem MP-39 ([lote B](PASSO3-ONLINE-LOTE-B-20261225.md)) | b |
+| Reconexão online | `python-pgzero-online.spec.ts` (queda da borda de 15 s; [lote E](PASSO3-PYTHON-ONLINE-LOTE-E-20261226.md)) | a |
 | Runner comum | ver MP-33 | c |
 
 ## MP-41 · pygame-ce
@@ -179,7 +179,7 @@ estado real do kernel contém somente o privado da própria vaga`, `members-host
 | `quit` e reinício sem envio antigo; cem ciclos | `pythonPygameCycles.test.ts`; `pygame_installer_test.py` | a |
 | Placar e competição com colliders; surface/fonte/som nunca na rede; paridade | `pythonPygameKernel.test.ts`; `pythonPygameRuntimeBridge.test.ts`; `savedProjectRules.test.ts` | a |
 | FPS do `tick`, turnos e híbrido jogados, replay, reconexão | só a compilação das variantes | b |
-| Online nos três navegadores | `python-pygame-online.spec.ts` | a |
+| Online nos três navegadores, com a queda da borda de 15 s (reconexão online) | `python-pygame-online.spec.ts` ([lote E](PASSO3-PYTHON-ONLINE-LOTE-E-20261226.md)) | a |
 | Quatro telas e toque no navegador | sem spec | b |
 | Runner comum | ver MP-33 | c |
 
@@ -190,7 +190,7 @@ estado real do kernel contém somente o privado da própria vaga`, `members-host
 | Toque normalizado, câmera, texture/sound fora da rede, `end_drawing`, pausa, competição, 2D sem 3D | `pythonRaylibRuntimeBridge.test.ts`; `raylib/nativeAdoption.test.ts`; `raylib_installer_test.py`; `raylibNativeProtocol.test.ts` | a |
 | Resolução não muda a colisão | o teste varia FPS e câmera, não a resolução | b |
 | Turnos e híbrido jogados, reconexão, replay, resize | sem teste | b |
-| Sala online e quatro telas no Chromium e Firefox | `python-raylib-online.spec.ts`, `python-raylib-lab.spec.ts` | a |
+| Sala online (com a queda da borda de 15 s, 2D e 3D) e quatro telas | `python-raylib-online.spec.ts`, `python-raylib-lab.spec.ts` ([lote E](PASSO3-PYTHON-ONLINE-LOTE-E-20261226.md)) | a |
 | WebKit | os configs do Raylib não têm WebKit | b |
 | Runner comum | ver MP-33 | c |
 | Release `2026-12-24-multiplayer-raylib-1` no ar | preparada (run `51542058451`); deploy do Worker e catálogo do Members pendentes | d |
@@ -201,7 +201,7 @@ estado real do kernel contém somente o privado da própria vaga`, `members-host
 | --- | --- | --- |
 | Mesma chegada confirmada pelo kernel; eixos, unidades, controlador; respawn; privado | `pythonRaylibKernel.test.ts`; `pythonRaylibRuntimeBridge.test.ts`; `nativeAdoption.test.ts` | a |
 | Rampa e orientação; reconexão; replay; vez | sem teste | b |
-| Perda do contexto WebGL | frase em `raylib/renderer.ts`, sem teste | b |
+| Perda do contexto WebGL | `python-raylib-lab.spec.ts::a perda do WebGL…` com a frase do Raylib no detalhe; `session.test.ts` e `labSessionPython.test.ts` (ordem dos sinais; [lote E](PASSO3-PYTHON-ONLINE-LOTE-E-20261226.md)) | a |
 | Navegador | igual à MP-42 (WebKit sem config) | a / b |
 | Gráfico fora da thread de rede nativa | da MP-49 | sd (decisão 1) |
 | Runner comum e release | iguais à MP-42 | c / d |
@@ -237,6 +237,14 @@ O [lote A JS](PASSO3-JS-LOTE-A-20261225.md) fechou o respawn do Jogo 2D (MP-34),
 nos três motores 3D na partida (MP-36 a 38) e a sugestão na recusa do mundo grande demais (MP-38).
 O motor individual já tinha toque (editor, Mural, atividades, kits e o joystick do Mundo 3D); o que
 faltava era o toque da partida. Essas linhas saíram da tabela abaixo.
+
+## Lote E (26/12/2026)
+
+O [lote E](PASSO3-PYTHON-ONLINE-LOTE-E-20261226.md) fechou as três pendências do Python online: a queda sem consentimento solta o movimento de
+quem caiu no serviço de salas (a soltura da seta ia no socket morto e o personagem corria a queda
+inteira), o ensaio da queda voltou aos cinco motores Python, o descarte pelo dono não manda mais
+falha ao leitor do canal de arquivos (sem release nova) e a perda do WebGL para a partida com a frase
+do Raylib (a ordem do fechamento da ponte e do `failed` pela causa, sem espera por tempo).
 
 ## Lote C (25/12/2026)
 
@@ -276,5 +284,5 @@ pede colisor de malha e limites v2.
 | MP-36 a 38 | Cenário do Molda no kernel (colisor de malha, limites v2, módulo das cenas na prévia e na foto) | d (decisão de contrato), depois c | 40 h+ |
 | MP-38 | Ponte do Mundo 3D no kernel (o tabuleiro em arco; hoje recusada sobre a água) | c | 8 h |
 | MP-38 | Deploy do Worker com a foto do mundo | d | deploy |
-| MP-39 a 43 | Reconexão online: a volta está certa, falta a física das regras dos ensaios (personagens fora da tela; [lote B](PASSO3-ONLINE-LOTE-B-20261225.md)); perda do WebGL com a frase do Raylib; erro solto do canal de arquivos (release) | b | 8–12 h |
+| MP-39 a 43 | ~~Reconexão online, perda do WebGL com a frase do Raylib e erro solto do canal de arquivos~~ feitos no [lote E](PASSO3-PYTHON-ONLINE-LOTE-E-20261226.md); resta a mesma soltura na queda no pacote local (`multiplayer-python`, MP-49) | c | 3 h + MP-53 |
 | todos | Toque em aparelho real, conferência logada | d | aparelhos e conta de teste |

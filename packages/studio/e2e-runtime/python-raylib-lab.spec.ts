@@ -307,8 +307,11 @@ for (const engine of ['raylib2d', 'raylib3d'] as const) {
     await expect(status(page)).toHaveText(
       'Uma das quatro telas não conseguiu rodar o programa Python, e a partida de teste parou. Seu projeto foi preservado.',
     )
-    // O detalhe da equipe diz qual tela parou (a frase do Raylib fica na prévia individual).
-    await expect(page.locator('details pre')).toContainText('Jogador 1:')
+    // O detalhe da equipe diz qual tela parou e por quê, com a frase do Raylib: a ponte da sala
+    // fecha antes de a frase chegar (outra porta), e o fechamento não pode virar o motivo.
+    await expect(page.locator('details pre')).toContainText(
+      'Jogador 1: Error: A placa de vídeo perdeu o desenho do jogo. Rode o jogo de novo.',
+    )
     await info.attach(`${engine}-lab-webgl-lost`, {
       body: await page.screenshot({ fullPage: true }),
       contentType: 'image/png',

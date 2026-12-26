@@ -954,7 +954,7 @@
       "clipe": "video-3-ideia",
       "aula": 3,
       "titulo": "De cima aparece o escondido",
-      "duracaoEstimadaS": 56,
+      "duracaoEstimadaS": 58,
       "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -1101,7 +1101,7 @@
       "clipe": "video-3-ideia-1",
       "aula": 3,
       "titulo": "Cada torre tem a sua altura",
-      "duracaoEstimadaS": 62,
+      "duracaoEstimadaS": 77,
       "elenco": ["helena", "debinha-crianca", "zappy"],
       "figurino": {
         "helena": "helena-aula",
@@ -1277,7 +1277,7 @@
       "clipe": "video-3-conferir",
       "aula": 3,
       "titulo": "Olho no engano: o cubinho escondido",
-      "duracaoEstimadaS": 39,
+      "duracaoEstimadaS": 43,
       "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -1307,7 +1307,7 @@
           "alvo": "balao-7"
         },
         {
-          "ancora": "Aponte onde fica o bloquinho escondido.",
+          "ancora": "Aponte na camada de baixo o lugar do bloquinho que estava escondido.",
           "plano": "conjunto",
           "alvo": "escondido"
         }
@@ -1383,13 +1383,13 @@
           "pose": "comemorar"
         },
         {
-          "ancora": "Aponte onde fica o bloquinho escondido.",
+          "ancora": "Aponte na camada de baixo o lugar do bloquinho que estava escondido.",
           "alvo": "escondido",
           "mecanismo": "lugar-vazio",
           "detalhe": "O cubo de volta, visto do canto; o lugar do escondido pulsa de leve."
         },
         {
-          "ancora": "Aponte onde fica o bloquinho escondido.",
+          "ancora": "Aponte na camada de baixo o lugar do bloquinho que estava escondido.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
@@ -1397,7 +1397,7 @@
           "junto": true
         },
         {
-          "ancora": "Aponte onde fica o bloquinho escondido.",
+          "ancora": "Aponte na camada de baixo o lugar do bloquinho que estava escondido.",
           "alvo": "dede-crianca",
           "pose": "apontar-d",
           "expressao": "satisfeita",

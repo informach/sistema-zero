@@ -153,11 +153,26 @@ export interface LabPythonHost {
   ): void
 }
 
-/** A mesma execução, avisando quando a ponte da tela é anexada. */
+/**
+ * A mesma execução, avisando quando a ponte da tela é anexada e, com `released`, quando a ponte
+ * acaba com `disposed` antes de a execução ser revogada deste lado: foi a tela que soltou a partida
+ * (ela só faz isso ao falhar ou parar, e diz o motivo pelo canal da execução, outra porta). Revogada
+ * pela sala, pelo recomeço ou pela parada, a execução aborta antes de fechar a ponte.
+ */
 export function attachedExecution(
   execution: LocalMultiplayerExecution,
   attached: () => void,
+  released?: () => void,
 ): LocalMultiplayerExecution {
+  const inner = execution.sink
+  const sink = Object.freeze<LocalMultiplayerExecution['sink']>({
+    sendInput: (intent, signal) => inner.sendInput(intent, signal),
+    sendAction: (intent, signal) => inner.sendAction(intent, signal),
+    leave(reason, signal) {
+      if (reason === 'disposed' && !execution.signal.aborted) released?.()
+      return inner.leave(reason, signal)
+    },
+  })
   return Object.freeze({
     get context() {
       return execution.context
@@ -169,7 +184,7 @@ export function attachedExecution(
       return execution.initial
     },
     get sink() {
-      return execution.sink
+      return sink
     },
     get signal() {
       return execution.signal
@@ -498,6 +513,8 @@ export function createLabSession(deps: LabSessionDeps): LabSession {
       const controller = new AbortController()
       slotControllers.push(controller)
       let attached = false
+      /** A tela soltou a partida sozinha: a frase dela (`report`) é o motivo, mesmo depois. */
+      let released = false
       let mine: LocalMultiplayerExecution | null = null
       let refused: LabProblem | null = null
       let settle: { resolve(): void; reject(error: unknown): void } | null = null
@@ -513,7 +530,12 @@ export function createLabSession(deps: LabSessionDeps): LabSession {
         if (!attached) settle?.reject(problem)
         // A sala revogou esta execução (recomeço, fim): a tela encerra sozinha e não é falha; uma
         // revogação de outro motivo já para a partida pelo `closed`.
-        else if (mine && runs.includes(mine) && !mine.signal.aborted && !controller.signal.aborted)
+        else if (
+          mine &&
+          runs.includes(mine) &&
+          (released || !mine.signal.aborted) &&
+          !controller.signal.aborted
+        )
           void fail(problem)
       }
       const admission: PythonMultiplayerAdmission = {
@@ -542,14 +564,22 @@ export function createLabSession(deps: LabSessionDeps): LabSession {
             runs.push(execution)
             mine = execution
             void execution.closed.then((reason) => {
-              if (reason !== 'replaced' && runs.includes(execution))
+              // Solta pela tela, a partida espera a frase dela: o fechamento da ponte e o `failed`
+              // da execução vêm por portas diferentes, e o fechamento costuma chegar primeiro.
+              if (reason !== 'replaced' && runs.includes(execution) && !released)
                 void fail(new LabProblem('python-screen', `Jogador ${slot}: ${reason}`))
             })
             return {
-              execution: attachedExecution(execution, () => {
-                attached = true
-                settle?.resolve()
-              }),
+              execution: attachedExecution(
+                execution,
+                () => {
+                  attached = true
+                  settle?.resolve()
+                },
+                () => {
+                  released = true
+                },
+              ),
               declarationRules: rules.declarationRules,
               presentation: labPythonPresentation(python, rules.rules),
             }

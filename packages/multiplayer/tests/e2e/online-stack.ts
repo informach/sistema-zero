@@ -28,6 +28,14 @@
  * Auth, o código de acesso do aparelho da criança, o código do convidado e a aprovação do
  * responsável.
  *
+ * A criança abre a sala pelo app Kids (`MP_ONLINE_STACK_KIDS_STUDIO=1`, MP-57 parte 2, junto das telas
+ * da criança): o Members de mentira responde também às leituras do Estúdio da criança no app (o acesso,
+ * a faixa e as chaves dos pais, a paleta, as opções de criação, a cópia guardada do projeto e o tempo
+ * do dia, `KidsPlay` em `kids-family.ts`), e o bucket UGC do app é o armazenamento selado do ensaio.
+ * Uma segunda família (o Theo e a Nina) entra nas salas da Lia. As rotas `/ensaio/kids/*` também
+ * desligam a chave "Entrar em salas de jogo de outras pessoas" (com o aviso imediato do Members às
+ * salas, MP-25) e marcam o fim do tempo de hoje de uma criança.
+ *
  * Multiplayer na escola (`MP_ONLINE_STACK_SCHOOL=1`, junto das telas da criança, `school-class.ts`):
  * três alunos de verdade no Auth (o perfil da escola, o crachá, o tablet e a sessão do crachá), duas
  * turmas no serviço das escolas de mentira (a turma de agora e as ações da equipe pelo cliente real
@@ -48,6 +56,7 @@ import { gunzipSync } from 'node:zlib'
 import { studioContentFingerprint } from '@sistemazero/core/creations'
 import { STUDIO_SEALED_STORAGE_READER } from '@sistemazero/core/creations/studio-sealed-storage'
 import { MULTIPLAYER_LIMITS_V1 } from '@sistemazero/core/multiplayer'
+import { sendProfileRevocation } from '@sistemazero/core/multiplayer/profile-revocation'
 import { copyStudioProjectJson } from '@sistemazero/core/studio/project-json'
 import { createDisposableServices } from '../../../../scripts/multiplayer/disposable-services'
 import type { CallOpts, GatewayResponse } from '../../../member-shell/src/server/gateway'
@@ -73,7 +82,7 @@ import {
   startGateway,
 } from '../helpers/gateway-process'
 import { teamActor } from '../helpers/room-service'
-import { startRooms } from '../helpers/rooms-app'
+import { REVOCATION_TOKEN, startRooms } from '../helpers/rooms-app'
 import {
   type SealedProject,
   SIGNATURE,
@@ -85,6 +94,7 @@ import {
   type AuthService,
   guardianApproves,
   guestCode,
+  type KidsPlay,
   login,
   startAuth,
   startKidsApp,
@@ -121,6 +131,8 @@ const REVISION = 1
 const KIDS = process.env.MP_ONLINE_STACK_KIDS === '1'
 const kidsPort = Number(process.env.MP_ONLINE_STACK_KIDS_PORT ?? 5420)
 const kidsOrigin = `https://127.0.0.1:${kidsPort}`
+/** A criança abre a sala pelo app Kids (MP-57, parte 2): o Estúdio dela e a segunda família. */
+const KIDS_STUDIO = KIDS && process.env.MP_ONLINE_STACK_KIDS_STUDIO === '1'
 /** O Multiplayer na escola: os alunos do crachá, as turmas e a sala da turma (`school-class.ts`). */
 const SCHOOL = KIDS && process.env.MP_ONLINE_STACK_SCHOOL === '1'
 /** A aula e o bloco do Estúdio do rascunho da autora (o editor do ensaio os recebe na URL). */
@@ -251,11 +263,25 @@ RoomAuthority.prototype.receiveInput = function (this: RoomAuthority, slot, seat
 
 /** O R2 de mentira: as cópias seladas entram aqui quando o editor pede a sala. */
 const objects = new Map<string, Uint8Array>()
-const storage = startSealedStorage(objects)
+// A criança no app Kids: a leitura da cópia dela vem assinada pelo R2 do app.
+const storage = startSealedStorage(objects, { presigned: KIDS_STUDIO })
 cleanups.push(() => storage.stop())
 // O Python do analisador (MP-22), quando o ensaio é de um projeto Python.
 const pythonExecutable = process.env.STUDIO_MULTIPLAYER_PYTHON || undefined
 let auth: AuthService | null = null
+/**
+ * O que o Members de mentira lê por perfil no caso da criança que abre a sala (MP-57, parte 2). A
+ * cópia guardada do projeto dela é o mesmo projeto do laboratório que ela traz ao Estúdio, selado
+ * com o id que o editor deu, na conta (perfil) dela.
+ */
+const kidsPlay: KidsPlay | null = KIDS_STUDIO
+  ? {
+      hosts: new Set(),
+      participateOff: new Set(),
+      dayEnds: new Map(),
+      creationDownload: (profileId, itemId) => ticketOf(itemId, savedCopyOf(profileId, itemId)),
+    }
+  : null
 let members: Awaited<ReturnType<typeof startPlayMembers>> | null = null
 let kidsPython: Awaited<ReturnType<typeof startKidsPythonRuntime>> | null = null
 if (KIDS) {
@@ -276,7 +302,7 @@ if (KIDS) {
     const python = kidsPython
     cleanups.push(() => python.stop())
   }
-  members = await startPlayMembers(auth, kidsPython?.policy)
+  members = await startPlayMembers(auth, kidsPython?.policy, kidsPlay ?? undefined)
   const play = members
   cleanups.push(() => play.stop())
 }
@@ -452,14 +478,17 @@ const uploaded = new Map<
   { formatVersion: number; assets?: unknown[] } & Record<string, unknown>
 >()
 function savedCopy(actor: MultiplayerActor, itemId: string): SealedProject {
-  const known = saved.get(`${actor.subjectId}:${itemId}`)
+  return savedCopyOf(actor.subjectId, itemId)
+}
+function savedCopyOf(subjectId: string, itemId: string): SealedProject {
+  const known = saved.get(`${subjectId}:${itemId}`)
   if (known) return known
   const sealed = sealProject(
-    uploaded.get(`${actor.subjectId}:${itemId}`) ?? { ...labProject(), id: itemId },
-    { userId: actor.subjectId, audience: 'kids', itemId },
+    uploaded.get(`${subjectId}:${itemId}`) ?? { ...labProject(), id: itemId },
+    { userId: subjectId, audience: 'kids', itemId },
   )
   for (const [key, bytes] of sealed.objects) objects.set(key, bytes)
-  saved.set(`${actor.subjectId}:${itemId}`, sealed)
+  saved.set(`${subjectId}:${itemId}`, sealed)
   return sealed
 }
 
@@ -602,10 +631,46 @@ async function seedFamily(service: AuthService) {
   })
   return { guardian, childId, nickname, guests: [] as string[] }
 }
+/**
+ * MP-57 (parte 2): a segunda família, de OUTRA conta que a da Lia: o Theo e a Nina, cada um com o
+ * apelido público, entram na sala que a Lia abre pelo app Kids.
+ */
+const family2 = KIDS_STUDIO && auth ? await seedSecondFamily(auth) : null
+async function seedSecondFamily(service: AuthService) {
+  const guardian = await service.account({ role: 'customer', firstName: 'Responsável' })
+  const theo = await service.child({
+    accountId: guardian.id,
+    name: 'Theo',
+    publicNickname: 'cometa',
+  })
+  const nina = await service.child({
+    accountId: guardian.id,
+    name: 'Nina',
+    publicNickname: 'planeta',
+  })
+  return {
+    guardian,
+    children: {
+      theo: { id: theo, nickname: 'cometa' },
+      nina: { id: nina, nickname: 'planeta' },
+    },
+  }
+}
+// A Lia abre salas com os jogos que criou (a chave dos pais e a regra do editor).
+if (kidsPlay && family) kidsPlay.hosts.add(family.childId.toLowerCase())
 /** A sessão regular do responsável, pelo login de agora (a liberação do aparelho pede recente). */
 async function guardianAccess() {
   if (!family) throw new Error('Sem a família do ensaio.')
   return (await login(gateway.url, family.guardian, 'familia')).accessToken
+}
+/** A criança do ensaio pelo nome (`quem`), com a família dela. */
+function childNamed(who: string | null) {
+  if (!family) return null
+  if (who === null || who === 'lia' || who === 'crianca')
+    return { id: family.childId, nickname: family.nickname, guardian: family.guardian }
+  if (family2 && (who === 'theo' || who === 'nina'))
+    return { ...family2.children[who], guardian: family2.guardian }
+  return null
 }
 let kids: Awaited<ReturnType<typeof startKidsApp>> | null = null
 if (KIDS && auth) {
@@ -615,7 +680,11 @@ if (KIDS && auth) {
     auth,
     memberShellSecret: MEMBER_SHELL_SECRET,
     pythonFrameOrigins: kidsPython ? [kidsPython.origin] : [],
-    ...(s3 ? { storage: s3 } : {}),
+    ...(s3
+      ? { storage: s3 }
+      : KIDS_STUDIO
+        ? { sealedUgc: { endpoint: new URL(storage.base).origin, bucket: 'bucket' } }
+        : {}),
   })
   const app = kids
   cleanups.push(() => app.stop())
@@ -958,21 +1027,60 @@ async function kidsRoute(url: URL): Promise<Response> {
     if (url.pathname === '/ensaio/kids/crianca') {
       // O código de acesso deste aparelho, que o responsável gera no Auth: a criança o digita na
       // entrada do app Kids, e o app troca pela sessão de estudo (os cookies são do próprio app).
-      const code = await studyCode(gateway.url, await guardianAccess(), family.childId)
-      return Response.json({ origin: kids.origin, nickname: family.nickname, code })
+      const child = childNamed(url.searchParams.get('quem'))
+      if (!child) return new Response('quem', { status: 400 })
+      const guardian = (await login(gateway.url, child.guardian, 'familia')).accessToken
+      const code = await studyCode(gateway.url, guardian, child.id)
+      return Response.json({ origin: kids.origin, nickname: child.nickname, code })
     }
     if (url.pathname === '/ensaio/kids/convidado') {
-      const issued = await guestCode(gateway.url, await guardianAccess())
+      const number = Number(url.searchParams.get('numero') ?? '14')
+      if (!Number.isInteger(number) || number < 1 || number > 99)
+        return new Response('numero', { status: 400 })
+      const issued = await guestCode(gateway.url, await guardianAccess(), number)
       family.guests.push(issued.guestId)
-      return Response.json({ origin: kids.origin, nickname: issued.nickname, code: issued.code })
+      return Response.json({
+        origin: kids.origin,
+        nickname: issued.nickname,
+        code: issued.code,
+        id: issued.guestId,
+      })
     }
     if (url.pathname === '/ensaio/kids/responsavel/aprovar') {
       const who = url.searchParams.get('quem')
-      const profileId =
-        who === 'crianca' ? family.childId : who === 'convidado' ? family.guests.at(-1) : null
-      if (!profileId) return new Response('quem', { status: 400 })
-      const approved = await guardianApproves(gateway.url, await guardianAccess(), profileId)
+      if (who === 'convidado') {
+        const id = url.searchParams.get('id') ?? family.guests.at(-1)
+        if (!id || !family.guests.includes(id)) return new Response('id', { status: 400 })
+        const approved = await guardianApproves(gateway.url, await guardianAccess(), id)
+        return Response.json({ approved })
+      }
+      const child = childNamed(who)
+      if (!child) return new Response('quem', { status: 400 })
+      const guardian = (await login(gateway.url, child.guardian, 'familia')).accessToken
+      const approved = await guardianApproves(gateway.url, guardian, child.id)
       return Response.json({ approved })
+    }
+    // MP-57 (parte 2): o responsável desliga a chave "Entrar em salas de jogo de outras pessoas" da
+    // criança. Como o `ParentControlsService.save` do Members: grava e avisa as salas na hora.
+    if (url.pathname === '/ensaio/kids/responsavel/tirar-permissao' && kidsPlay) {
+      const child = childNamed(url.searchParams.get('quem'))
+      if (!child) return new Response('quem', { status: 400 })
+      kidsPlay.participateOff.add(child.id.toLowerCase())
+      const notified = await sendProfileRevocation(
+        { url: rooms.endpoint, token: REVOCATION_TOKEN },
+        { accountId: null, profileIds: [child.id], reason: 'parent_controls' },
+      )
+      if (!notified) throw new Error('O aviso imediato às salas não saiu.')
+      return Response.json({ notified })
+    }
+    // MP-57 (parte 2): o tempo de hoje da criança acaba daqui a `segundos` (o relógio do Members).
+    if (url.pathname === '/ensaio/kids/tempo' && kidsPlay) {
+      const child = childNamed(url.searchParams.get('quem'))
+      const seconds = Number(url.searchParams.get('segundos') ?? '')
+      if (!child || !Number.isInteger(seconds) || seconds < 1 || seconds > 3_600)
+        return new Response('quem ou segundos', { status: 400 })
+      kidsPlay.dayEnds.set(child.id.toLowerCase(), Date.now() + seconds * 1000)
+      return Response.json({ endsAt: kidsPlay.dayEnds.get(child.id.toLowerCase()) })
     }
   } catch (error) {
     console.error('[ensaio online] a rota das telas da criança falhou', error)

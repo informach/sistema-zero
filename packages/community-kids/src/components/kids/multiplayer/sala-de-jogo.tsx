@@ -19,6 +19,7 @@ import {
 } from '@sistemazero/studio/multiplayer-room'
 import { CircleHelp, Clock3, DoorOpen, Flag, LogOut, Wifi } from 'lucide-react'
 import { useEffect, useMemo, useRef, useState } from 'react'
+import { fraseDaRecusa } from './convite-api'
 import {
   Apoio,
   BOTAO,
@@ -42,9 +43,11 @@ type Janela = 'ajuda' | 'sair' | 'denunciar' | 'obrigado' | 'tempo' | null
 /**
  * Como a sala acabou para quem estava nela. Na escola, `escola-fechou` e `escola-tirou` (a escola
  * encerrou a sala ou tirou o aluno, prancha "Aluno: a escola tirou da sala"): nunca o motivo nem quem
- * fez.
+ * fez. `cheia` (MP-57): o pedido foi aprovado, mas os quatro lugares já estavam ocupados quando a
+ * pessoa chegou (a sala recusa o lugar com `PLAYER_LIMIT`); a frase é a da prancha "Criança: o
+ * convite não vale mais" para a sala cheia, nunca "você não está mais nesta sala" a quem nem entrou.
  */
-type Fim = 'fechou' | 'fora' | 'escola-fechou' | 'escola-tirou' | null
+type Fim = 'fechou' | 'fora' | 'cheia' | 'escola-fechou' | 'escola-tirou' | null
 
 const MOTIVOS = [
   ['unsafe-content', 'Apareceu algo que me deixou desconfortável'],
@@ -128,6 +131,9 @@ export function SalaDeJogo({
   const [enviando, setEnviando] = useState(false)
   const tela = useRef<HTMLDivElement | null>(null)
   const avisouTempo = useRef(false)
+  /** A conexão caiu e voltou: o leitor de tela ouve a volta, como ouviu o aviso da queda. */
+  const [voltou, setVoltou] = useState(false)
+  const caiu = useRef(false)
 
   const online = useMemo(
     () => comJogoGuardado(createMultiplayerOnlineAdapter(buscar, { base })),
@@ -243,7 +249,12 @@ export function SalaDeJogo({
     if (estado.phase !== 'failed' && estado.phase !== 'closed') return
     if (estado.phase === 'closed' && !estado.problem) return
     setJanela(null)
-    const comum: Fim = estado.problem?.code === 'ended' ? 'fechou' : 'fora'
+    const comum: Fim =
+      estado.problem?.code === 'ended'
+        ? 'fechou'
+        : estado.problem?.code === 'PLAYER_LIMIT'
+          ? 'cheia'
+          : 'fora'
     setFim(comum)
     if (!escola) return
     // Na escola: foi a escola que encerrou a sala ou tirou o aluno? (só isso; nunca o motivo)
@@ -264,6 +275,19 @@ export function SalaDeJogo({
       vivo = false
     }
   }, [estado.phase, estado.problem, escola, base, roomId, buscar])
+
+  // A volta depois da queda (o aviso "Voltando para a partida…" é anunciado pelo leitor de tela).
+  useEffect(() => {
+    if (estado.reconnecting) {
+      caiu.current = true
+      setVoltou(false)
+      return
+    }
+    if (caiu.current) {
+      caiu.current = false
+      setVoltou(true)
+    }
+  }, [estado.reconnecting])
 
   // O tempo do dia (a guarda do uso do Kids) ou, na escola, o tempo do tablet (o relógio do tablet
   // manda o fim da sessão do crachá): avisa 2 minutos antes e tira só a criança da sala.
@@ -334,10 +358,19 @@ export function SalaDeJogo({
   const nomeDe = (slot: number) =>
     slot === meuLugar ? 'Você' : (lugarDe(slot)?.label ?? `Jogador ${slot}`)
   const quemAbriu = info?.hostSlot ?? null
+  /**
+   * MP-57: o que o leitor de tela anuncia sem a pessoa pedir. Na espera, o "Na sala: …" da própria
+   * tela; na partida, que ela começou e, depois de uma queda, que a pessoa voltou para ela.
+   */
+  const anuncio =
+    jogando && !fim ? (voltou ? 'Você voltou para a partida.' : 'A partida começou.') : ''
 
   return (
     <div className="flex min-h-dvh flex-col bg-background text-foreground" data-sala-de-jogo="">
       <TopoSala jogo={jogo} onAjuda={() => setJanela('ajuda')} onSair={() => setJanela('sair')} />
+      <p role="status" className="sr-only" data-sala-anuncio="">
+        {anuncio}
+      </p>
       {jogando ? null : (
         <main className="flex flex-col items-center gap-6 px-6 py-10 sm:px-12">
           <div className="flex flex-col gap-1.5 text-center">
@@ -661,11 +694,14 @@ export function SalaDeJogo({
             titulo={
               fim === 'fechou' || fim === 'escola-fechou'
                 ? 'A sala fechou'
-                : fim === 'escola-tirou'
-                  ? 'Você não está mais nesta sala'
-                  : 'Você não está mais nesta sala.'
+                : fim === 'cheia'
+                  ? 'Desta vez não deu'
+                  : fim === 'escola-tirou'
+                    ? 'Você não está mais nesta sala'
+                    : 'Você não está mais nesta sala.'
             }
           >
+            {fim === 'cheia' ? <Frase>{fraseDaRecusa('sala-cheia')}</Frase> : null}
             {fim === 'fechou' ? (
               <>
                 <Frase>Quem abriu a sala encerrou a partida. Foi divertido jogar junto!</Frase>

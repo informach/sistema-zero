@@ -134,6 +134,9 @@ describe('a página do convite da sala', () => {
       await waitFor(() => expect(pedir.hasAttribute('disabled')).toBe(false))
       fireEvent.click(pedir)
       expect(await screen.findByText(frase)).toBeTruthy()
+      // MP-57: o foco vai para a janela da recusa (o leitor de tela anuncia "Desta vez não deu").
+      const janela = screen.getByRole('region', { name: 'Desta vez não deu' })
+      expect(document.activeElement === janela).toBe(true)
       cleanup()
     }
   })

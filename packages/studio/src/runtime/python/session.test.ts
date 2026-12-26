@@ -7,6 +7,7 @@ import {
   PYTHON_PROJECT_SPRITE_FRAME_FEATURE,
 } from '@sistemazero/core/studio/python-runtime-features'
 import { createStudioRuntimeRelease } from '@sistemazero/core/studio/runtime-catalog'
+import { createSandboxBridge } from '@sistemazero/multiplayer-client/bridge'
 import { authoringFixture } from '../../../../multiplayer-client/tests/support/authoring-fixture'
 import type { LocalMultiplayerExecution } from '../../official-extensions/multiplayer/bridge/localExecution'
 import { pythonEnvironmentFixture } from '../../state/fixtures/pythonEnvironment'
@@ -867,7 +868,17 @@ async function admissionFixture() {
     rules: kernel.rules,
     initial: kernel.initial,
     signal: executionScope.signal,
-    sink: { sendInput() {}, async sendAction() {}, async leave() {} },
+    sink: {
+      sendInput() {},
+      async sendAction() {},
+      // Como a execução local: o fim da ponte (a tela soltou a partida) revoga a participação.
+      async leave() {
+        if (ended) return
+        ended = true
+        executionScope.abort()
+        finish()
+      },
+    },
     closed,
     attach(bridge) {
       attached++
@@ -908,6 +919,7 @@ async function admissionFixture() {
     },
   }
   return {
+    kernel,
     request,
     scope,
     called: () => called,
@@ -959,6 +971,52 @@ test('a parent admission is invoked after the verified hello and adds exactly on
     const session = await f.prepared()
     expect(pythonTurtlePresentation(session)).toBeNull() // Never two presentation owners.
     await session.dispose()
+  } finally {
+    await admission.close()
+  }
+})
+
+test('o quadro que solta a partida antes da frase: a sessão falha com a frase do quadro, nunca com outra', async () => {
+  // A perda do WebGL do Raylib: o quadro fecha a ponte da sala (release `disposed`) e manda o
+  // `failed` com a frase pelo canal da execução, outra porta; o fechamento chega primeiro.
+  const admission = await admissionFixture()
+  try {
+    const f = await fixture(false, false, false, false, false, false, admission.request, true)
+    f.complete()
+    f.hello()
+    await f.admitted()
+    const session = await f.prepared()
+    const failures: string[] = []
+    session.subscribe((event) => {
+      if (event.type === 'failed') failures.push(event.message)
+    })
+    const transfer = f.transfers[0]
+    const channel = transfer?.ports[0]
+    const roomPort = transfer?.ports[2]
+    if (!transfer?.data || typeof transfer.data !== 'object' || !('challenge' in transfer.data))
+      throw new Error('Missing admitted frame initialization')
+    if (!channel || !roomPort) throw new Error('Missing frame ports')
+    const sandbox = await createSandboxBridge({
+      port: roomPort as MessagePort,
+      context: admission.kernel.context,
+      rules: admission.kernel.rules,
+    })
+    sandbox.dispose()
+    // A participação acabou pela soltura do quadro, e a frase ainda não chegou.
+    expect(await admission.waitClosed()).toBe('disposed')
+    await tick()
+    expect(failures).toEqual([])
+    const phrase = 'A placa de vídeo perdeu o desenho do jogo. Rode o jogo de novo.'
+    channel.postMessage({
+      protocol: 1,
+      challenge: transfer.data.challenge,
+      identity: session.identity,
+      sequence: 3,
+      type: 'event',
+      event: { type: 'failed', code: 'runtime-unavailable', message: phrase },
+    })
+    while (failures.length === 0) await tick()
+    expect(failures).toEqual([phrase])
   } finally {
     await admission.close()
   }

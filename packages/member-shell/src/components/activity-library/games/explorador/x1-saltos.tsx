@@ -364,7 +364,14 @@ function Reta({
               ...bound.style,
             }}
           >
-            <span key={pos} className={cn('block', cadeia.length > 0 && 'fg-salto-na-reta')}>
+            <span
+              key={pos}
+              className={cn(
+                'block',
+                cadeia.length > 0 &&
+                  'fg-salto-na-reta [--fg-altura-salto:-75px] motion-safe:animate-[fg-hop_0.46s_ease-in-out]',
+              )}
+            >
               <Sapo />
             </span>
           </button>

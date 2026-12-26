@@ -543,6 +543,71 @@ describe('host do navegador (MP-21): suspensão e volta da aba', () => {
     await session.close()
   })
 
+  test('MP-57: a rede de volta (o `online` da janela) acorda a volta que esperava a próxima tentativa', async () => {
+    // A página de verdade (`browserPageLifecycle`) numa janela de mentira: o teste dispara o evento.
+    const listeners = new Map<string, (event: { persisted?: boolean }) => void>()
+    const target = (prefix: string) => ({
+      addEventListener(type: string, listener: (event: { persisted?: boolean }) => void) {
+        listeners.set(`${prefix}:${type}`, listener)
+      },
+      removeEventListener(type: string) {
+        listeners.delete(`${prefix}:${type}`)
+      },
+    })
+    // A espera só acaba quando a sessão acaba: sem o acordar, a volta não sairia.
+    const r = rig({
+      lifecycle: browserPageLifecycle({
+        ...target('window'),
+        document: { ...target('document'), visibilityState: 'visible' },
+      }),
+      sleep: (_ms, signal) =>
+        new Promise<void>((resolve) => signal.addEventListener('abort', () => resolve())),
+    })
+    const session = await createHostSession(r.config)
+    r.connections[0]!.drop(1006)
+    await settle()
+    expect(session.status).toBe('reconnecting')
+    expect(r.admissions).toEqual([1])
+    listeners.get('window:online')?.({})
+    await settle()
+    await settle()
+    expect(r.admissions).toEqual([1, 2])
+    expect(session.status).toBe('connected')
+    await session.close()
+  })
+
+  test('MP-57: com a aba suspensa, a rede de volta não abre nada; a volta espera a aba voltar', async () => {
+    const p = page()
+    const r = rig({ lifecycle: p.lifecycle })
+    const session = await createHostSession(r.config)
+    p.emit('suspend')
+    await settle()
+    p.emit('online')
+    await settle()
+    await settle()
+    expect(r.admissions).toEqual([1])
+    expect(session.status).toBe('reconnecting')
+    p.emit('resume')
+    await settle()
+    await settle()
+    expect(r.admissions).toEqual([1, 2])
+    expect(session.status).toBe('connected')
+    await session.close()
+  })
+
+  test('MP-57: conectada, a rede de volta não abre outra conexão', async () => {
+    const p = page()
+    const r = rig({ lifecycle: p.lifecycle })
+    const session = await createHostSession(r.config)
+    p.emit('online')
+    await settle()
+    await settle()
+    expect(r.admissions).toEqual([1])
+    expect(r.connections).toHaveLength(1)
+    expect(session.status).toBe('connected')
+    await session.close()
+  })
+
   test('suspensa durante a volta, nada sai; ao voltar, sai uma admissão só', async () => {
     const p = page()
     const r = rig({ lifecycle: p.lifecycle })
@@ -574,7 +639,7 @@ describe('host do navegador (MP-21): suspensão e volta da aba', () => {
     expect(r.admissions).toEqual([1])
   })
 
-  test('a página do navegador: cache e congelamento suspendem; cache, retomada e aba visível voltam', () => {
+  test('a página do navegador: cache e congelamento suspendem; cache, retomada e aba visível voltam; a rede de volta acorda', () => {
     const listeners = new Map<string, (event: { persisted?: boolean }) => void>()
     const target = (prefix: string) => ({
       addEventListener(type: string, listener: (event: { persisted?: boolean }) => void) {
@@ -597,7 +662,8 @@ describe('host do navegador (MP-21): suspensão e volta da aba', () => {
     listeners.get('document:visibilitychange')?.({})
     doc.visibilityState = 'visible'
     listeners.get('document:visibilitychange')?.({})
-    expect(events).toEqual(['suspend', 'suspend', 'resume', 'resume', 'resume'])
+    listeners.get('window:online')?.({})
+    expect(events).toEqual(['suspend', 'suspend', 'resume', 'resume', 'resume', 'online'])
     stop()
     expect(listeners.size).toBe(0)
     // Fora do navegador (sem `window`), nada a escutar.

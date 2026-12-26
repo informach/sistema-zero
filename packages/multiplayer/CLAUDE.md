@@ -23,6 +23,14 @@ Serviço de salas das partidas (porta 3019). Visão geral e deploy no [README](R
   definida (para gerar, qualquer URL serve; não conecta). O `migrate.ts` próprio confere a ordem do
   journal e o HASH de cada migration já aplicada em `drizzle.multiplayer_migrations`: mudar o corpo
   de uma migration aplicada trava o deploy. Nunca escrever `when` à mão.
+- **Queda solta o movimento (MP-39 a 43, lote E do passo 3).** O controle grava a velocidade no
+  kernel e a física a conserva até o próximo controle. Na queda sem consentimento (`onLeave`), a
+  sala chama `RoomAuthority.releaseMovement(vaga)`: o último movimento da vaga (canal de movimento,
+  `multiplayerActionChannel`) com todos os valores zero, sequência acima de tudo o que a vaga
+  mandou, no próximo quadro (vai ao diário como qualquer entrada). Sem isso, a soltura da seta que
+  ia no socket morto se perdia e o personagem corria sozinho a queda inteira (no ensaio Python,
+  18 s fora da tela). Na volta, o host reenvia a intenção que ainda vale. O pacote local
+  (`multiplayer-python`, `sala.py`) ainda não faz o mesmo.
 - **Reserva de lugar com prazo.** `reserved` exige `reservation_id` e `reservation_until`; vencida,
   a pessoa sai (`left`) e o lugar volta. Quem já joga (`connected`) pode ter uma reserva de troca de
   conexão; vencida, só a reserva some, nunca o jogador. Novo ocupante avança a época do lugar.
@@ -490,6 +498,15 @@ Serviço de salas das partidas (porta 3019). Visão geral e deploy no [README](R
   (o `Host` assinado e o `Content-Length` passam intactos); e o serviço das escolas de mentira com
   a atividade e a liberação da aula (`tests/e2e/school-class.ts`). Nesse modo a borda manda todo
   `/members/*` ao Members das aulas, e a base das cópias do serviço de salas é o bucket do ensaio.
+- Ensaio dos aparelhos (MP-57, `studio/playwright.multiplayer-online-dispositivos.config.ts`, job
+  `multiplayer-dispositivos`): o modo das telas da criança mais `MP_ONLINE_STACK_KIDS_STUDIO=1`. A
+  criança (Lia) abre a sala pelo app Kids: o Members de mentira responde também às leituras do Estúdio
+  dela (`KidsPlay` em `kids-family.ts`: acesso, faixa e chaves dos pais, paleta, opções de criação, a
+  cópia guardada e o tempo do dia), e o bucket UGC do app é o armazenamento selado de mentira
+  (`R2_S3_ENDPOINT` em HTTP no loopback; ele aceita a leitura pré-assinada pelo app). Sobe uma
+  segunda família (Theo e Nina). `/ensaio/kids/responsavel/tirar-permissao` desliga a chave de entrar
+  em salas e manda o aviso imediato às salas (`sendProfileRevocation` com o `REVOCATION_TOKEN`, como
+  o `ParentControlsService.save`); `/ensaio/kids/tempo` marca o fim do tempo de hoje de uma criança.
 
 ## Em aberto
 

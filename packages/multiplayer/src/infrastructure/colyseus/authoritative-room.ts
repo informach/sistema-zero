@@ -511,6 +511,9 @@ export function createAuthoritativeRoomClass(deps: AuthoritativeRoomDeps) {
       }
       // Queda: o lugar e a época ficam guardados pelo prazo de reconexão (a volta passa de novo
       // pela reserva da borda, que conserva lugar e época). A varredura tira quem não voltar.
+      // MP-39 a 43: quem caiu não segura mais o movimento (a soltura pode ter ido com o socket).
+      if (runtime.authority.occupant(slot) === binding.identity)
+        runtime.authority.releaseMovement(slot)
       this.#waiting = true
       if (this.#droppedAt.size < ACK_WATCH_LIMIT) this.#droppedAt.set(profileId, now())
       await this.#persist({ kind: 'dropped', profileId, connection: binding.seat.connection })

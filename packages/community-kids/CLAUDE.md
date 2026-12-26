@@ -124,6 +124,13 @@ Pedido dela: "Mostre para um adulto o que você fez" não dizia como. A frase sa
   sala e a partida (`components/kids/multiplayer/sala-de-jogo.tsx`) com o jogo da SALA. O tempo
   do dia chega pelo evento `sz:usage-tempo` da `UsageGuard` (aviso a 2 min; acabou, só a criança
   sai).
+- MP-57 (26/12/2026): a sala que recusa o lugar por estar cheia (`PLAYER_LIMIT`, o pedido aprovado
+  quando os quatro lugares já tinham dono) mostra "Desta vez não deu" com a frase da sala cheia,
+  nunca "Você não está mais nesta sala." a quem nem entrou. O leitor de tela ouve a partida
+  (`[data-sala-anuncio]`, `role="status"` sempre montado: "A partida começou." e, depois da queda,
+  "Você voltou para a partida."), e a recusa do pedido (`JanelaDaSala` com `focar`) recebe o foco ao
+  aparecer. Teste: `tests/multiplayer-sala-anuncios.test.tsx`; no navegador, o ensaio
+  `studio/e2e/multiplayer-online-dispositivos.spec.ts`.
 - Convidado: `/convidado` e `/convidado/sala/<id>`, cookie PRÓPRIO `sz_kids_convidado`
   (`server/guest-play-routes.ts`) e rotas `/api/convidado/*` (`server/guest-play.ts`, lista
   fechada; o proxy não pede a prova da sessão do app nelas). Testes:
