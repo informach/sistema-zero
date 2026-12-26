@@ -174,7 +174,33 @@ const TELAS = [
     ['explorador'],
     abrir('Trazer um jogo', /^Tem um jogo num arquivo/),
   ],
-  ['estudio', 'cheia', 'EstudioNovo', JOVENS, abrir('Novo projeto', /^Novo projeto/), LARGURAS],
+  ...['EstudioNovo', 'EstudioTipos'].flatMap((nome) =>
+    TODAS.slice(2)
+      .filter((faixa) => nome !== 'EstudioTipos' || faixa !== 'realizador')
+      .map((faixa) => [
+        'estudio',
+        'cheia',
+        nome,
+        [faixa],
+        async (p) => {
+          await abrir('Novo projeto', /^Novo projeto/)(p)
+          const modal = p.getByRole('dialog').last()
+          if (['arquiteto', 'visionario', 'realizador'].includes(faixa))
+            await modal.getByRole('radio', { name: 'JavaScript' }).click()
+          await botao(modal, /^Jogo 2D/).waitFor()
+          if (nome === 'EstudioTipos') {
+            await botao(modal, /^Mais criações/).click()
+            await botao(modal, /^Em branco/).waitFor()
+            const pontos = await modal.locator('.kz-escolha .kz-nome').allTextContents()
+            if (pontos.slice(0, 4).join('|') !== 'Jogo 2D|Em branco|Cena Viva|Jogo de Treino')
+              throw new Error(`Pontos de partida fora de ordem: ${pontos.join(', ')}`)
+            await botao(modal, /^Cena Viva/).click()
+            await modal.getByRole('radio', { name: 'No palco 2D' }).waitFor()
+          }
+        },
+        LARGURAS,
+      ]),
+  ),
   [
     'estudio',
     'cheia',

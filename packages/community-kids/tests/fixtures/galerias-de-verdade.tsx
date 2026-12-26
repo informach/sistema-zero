@@ -33,8 +33,10 @@ import { findTemplate, type PintaTemplateId } from '../../../pinta/src/templates
 import { montarModeloDaCenaViva } from '../../../pinta/src/templates/cenaViva'
 import '../../../pinta/src/styles/pinta.css'
 import { creatorPedagogicalPresentation } from '@sistemazero/core/creator-tools'
+import { studioPresentationForTier } from '../../../member-shell/src/lib/studio-presentation'
 import { createEmptyProject } from '../../../studio/src/core/project'
 import { ProjectList } from '../../../studio/src/projects/ProjectList'
+import { pythonEnvironmentFixture } from '../../../studio/src/state/fixtures/pythonEnvironment'
 import { persistProject, setStorageNamespace } from '../../../studio/src/state/persistence'
 import { StudioHostChromeProvider } from '../../../studio/src/studio/host-chrome'
 
@@ -197,6 +199,21 @@ async function estudio(cena: string, faixa: AgeBand): Promise<ReactNode> {
           updatedAt: AGORA - (i + 1) * DIA,
         })
     }
+  // Conta de teste com as conquistas de cada prancha e sem abrir o interpretador.
+  const comCodigo = ['arquiteto', 'visionario', 'realizador'].includes(faixa)
+  const allowedExtensions = [
+    'cena-viva',
+    'jogo-de-treino',
+    'game-2d',
+    ...(faixa === 'construtor' ? [] : ['game-3d', 'world-3d']),
+    ...(comCodigo ? ['game-2d-advanced', 'game-3d-advanced'] : []),
+  ]
+  const python = comCodigo ? await pythonEnvironmentFixture('classic') : null
+  const contexto = python && {
+    catalog: python.environment.catalog,
+    runtime: python.project.runtime,
+    releaseStatus: 'active' as const,
+  }
   const ultimo = ids[ids.length - 1]
   return (
     <StudioHostChromeProvider value={chrome}>
@@ -209,7 +226,27 @@ async function estudio(cena: string, faixa: AgeBand): Promise<ReactNode> {
                 cenaVivaCreation: faixa,
                 allowedExtensions: ['cena-viva', 'game-2d', 'game-3d'],
               }
-            : {})}
+            : {
+                allowedExtensions,
+                extensionPresentation: studioPresentationForTier({
+                  allowedExtensions,
+                  presentationPolicy: { band: faixa, catalog: 'earned' },
+                }),
+                professional: comCodigo,
+                pythonCreation: contexto
+                  ? {
+                      environments: [
+                        {
+                          kind: 'classic' as const,
+                          key: contexto.runtime.manifestSha256,
+                          label: 'Python',
+                          context: contexto,
+                        },
+                      ],
+                      prepare: async () => contexto,
+                    }
+                  : undefined,
+              })}
           gameMarks={marcasDeMentira(cena === 'vazia' || !ultimo ? [] : [ultimo])}
         />
       </div>
