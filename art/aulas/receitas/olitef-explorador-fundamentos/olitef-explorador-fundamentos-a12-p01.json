@@ -1,0 +1,588 @@
+{
+  "versao": 1,
+  "cenario": "clube-vila-rua",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 222,
+      "y": 135,
+      "escala": 1.1
+    },
+    {
+      "id": "debinha-crianca",
+      "x": 1646,
+      "y": 181,
+      "escala": 1.06
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "clube-vila-time-da-vila",
+      "id": "time-da-vila",
+      "x": 453,
+      "y": 290,
+      "escala": 1.2,
+      "ate": "Ela abriu"
+    },
+    {
+      "arte": "clube-vila-bolavila",
+      "id": "bolavila",
+      "x": 1207,
+      "y": 472,
+      "escala": 1.73,
+      "ate": "Ela abriu",
+      "mover": [
+        {
+          "em": "bola de Debinha",
+          "x": 652,
+          "y": 512,
+          "duracao": 1.15,
+          "arco": 119
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-tresvila",
+      "id": "pagamento",
+      "x": 810,
+      "y": 378,
+      "escala": 1.36,
+      "de": "vai dar fichas",
+      "ate": "Ela abriu",
+      "mover": [
+        {
+          "em": "em troca",
+          "x": 1197,
+          "y": 406,
+          "duracao": 0.52,
+          "arco": 35
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-papel-0",
+      "id": "virado-0",
+      "x": 425,
+      "y": 278,
+      "escala": 1,
+      "de": "Ela abriu",
+      "ate": "No primeiro estão"
+    },
+    {
+      "arte": "clube-vila-papel-1",
+      "id": "virado-1",
+      "x": 791,
+      "y": 278,
+      "escala": 1,
+      "de": "Ela abriu",
+      "ate": "No primeiro estão"
+    },
+    {
+      "arte": "clube-vila-papel-2",
+      "id": "virado-2",
+      "x": 1157,
+      "y": 278,
+      "escala": 1,
+      "de": "Ela abriu",
+      "ate": "No primeiro estão"
+    },
+    {
+      "arte": "clube-vila-papel-1",
+      "id": "outro-papel",
+      "x": 792,
+      "y": 278,
+      "escala": 1,
+      "de": "No primeiro estão",
+      "ate": "No segundo bilhete"
+    },
+    {
+      "arte": "clube-vila-papel-2",
+      "id": "ultimo-papel",
+      "x": 1159,
+      "y": 278,
+      "escala": 1,
+      "de": "No primeiro estão",
+      "ate": "No segundo bilhete"
+    },
+    {
+      "arte": "clube-vila-contrato-0",
+      "id": "primeiro",
+      "x": 425,
+      "y": 278,
+      "escala": 1,
+      "de": "No primeiro estão",
+      "ate": "No segundo bilhete"
+    },
+    {
+      "arte": "clube-vila-previla",
+      "id": "fecho",
+      "x": 518,
+      "y": 635,
+      "escala": 1.32,
+      "de": "como se tivesse",
+      "ate": "No segundo bilhete"
+    },
+    {
+      "arte": "clube-vila-contrato-1",
+      "id": "segundo",
+      "x": 437,
+      "y": 274,
+      "escala": 1.09,
+      "de": "No segundo bilhete",
+      "ate": "No terceiro"
+    },
+    {
+      "arte": "clube-vila-rede-vila",
+      "id": "trave-0",
+      "x": 874,
+      "y": 239,
+      "escala": 1.78,
+      "de": "No segundo bilhete",
+      "ate": "Se não fizer"
+    },
+    {
+      "arte": "clube-vila-bolavila",
+      "id": "bola-gol-0",
+      "x": 938,
+      "y": 620,
+      "escala": 0.91,
+      "de": "No segundo bilhete",
+      "ate": "Se não fizer",
+      "mover": [
+        {
+          "em": {
+            "fala": "Se o time fizer",
+            "offset": 0.0,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 930,
+          "y": 285,
+          "duracao": 0.51,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-lugar-ficha",
+      "id": "onde-0",
+      "x": 911,
+      "y": 479,
+      "escala": 1.22,
+      "de": "quantas fichas",
+      "ate": {
+        "fala": "Duas",
+        "offset": 0.24,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "ganho-0",
+      "x": 911,
+      "y": 479,
+      "escala": 1.22,
+      "de": {
+        "fala": "Duas",
+        "offset": 0.24,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Se não fizer"
+    },
+    {
+      "arte": "clube-vila-rede-vila",
+      "id": "trave-1",
+      "x": 1134,
+      "y": 239,
+      "escala": 1.78,
+      "de": "No segundo bilhete",
+      "ate": "Se não fizer"
+    },
+    {
+      "arte": "clube-vila-bolavila",
+      "id": "bola-gol-1",
+      "x": 1198,
+      "y": 620,
+      "escala": 0.91,
+      "de": "No segundo bilhete",
+      "ate": "Se não fizer",
+      "mover": [
+        {
+          "em": {
+            "fala": "Se o time fizer",
+            "offset": 0.56,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1190,
+          "y": 285,
+          "duracao": 0.51,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-lugar-ficha",
+      "id": "onde-1",
+      "x": 1171,
+      "y": 479,
+      "escala": 1.22,
+      "de": "quantas fichas",
+      "ate": {
+        "fala": "Duas",
+        "offset": 0.24,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "ganho-1",
+      "x": 1171,
+      "y": 479,
+      "escala": 1.22,
+      "de": {
+        "fala": "Duas",
+        "offset": 0.48,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Se não fizer"
+    },
+    {
+      "arte": "clube-vila-sem-gols",
+      "id": "sem-gols",
+      "x": 1014,
+      "y": 252,
+      "escala": 1,
+      "de": "Se não fizer",
+      "ate": "Esse número pode"
+    },
+    {
+      "arte": "clube-vila-sem-fichas",
+      "id": "sem-fichas",
+      "x": 1014,
+      "y": 506,
+      "escala": 1,
+      "de": "ela não ganha",
+      "ate": "Esse número pode"
+    },
+    {
+      "arte": "clube-vila-poucos-gols",
+      "id": "poucos-gols",
+      "x": 1024,
+      "y": 243,
+      "escala": 2.5,
+      "de": "Esse número pode",
+      "ate": "como um ponteiro"
+    },
+    {
+      "arte": "clube-vila-posvila",
+      "id": "ponteiro-gols",
+      "x": 1024,
+      "y": 243,
+      "escala": 2.5,
+      "de": "como um ponteiro",
+      "ate": "No terceiro",
+      "seca": true
+    },
+    {
+      "arte": "clube-vila-contrato-2",
+      "id": "terceiro",
+      "x": 504,
+      "y": 257,
+      "escala": 1.19,
+      "de": "No terceiro",
+      "ate": "Os adultos também"
+    },
+    {
+      "arte": "clube-vila-previla",
+      "id": "parte-fixa",
+      "x": 1041,
+      "y": 272,
+      "escala": 1.34,
+      "de": "as duas coisas",
+      "ate": "E se o time não"
+    },
+    {
+      "arte": "clube-vila-posvila",
+      "id": "parte-gols",
+      "x": 1221,
+      "y": 272,
+      "escala": 1.34,
+      "de": "coisas juntas",
+      "ate": "E se o time não"
+    },
+    {
+      "arte": "clube-vila-sem-gols",
+      "id": "mesmo-sem-gol",
+      "x": 1036,
+      "y": 251,
+      "escala": 1,
+      "de": "E se o time não",
+      "ate": "Os adultos também"
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "base-0",
+      "x": 1036,
+      "y": 467,
+      "escala": 1.2,
+      "de": "duas fichas certas",
+      "ate": "Os adultos também"
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "base-1",
+      "x": 1183,
+      "y": 467,
+      "escala": 1.2,
+      "de": "duas fichas certas",
+      "ate": "Os adultos também"
+    },
+    {
+      "arte": "clube-vila-bank",
+      "id": "bank",
+      "x": 952,
+      "y": 251,
+      "escala": 2.78,
+      "de": "Os adultos também",
+      "ate": "Se a regra do ganho"
+    },
+    {
+      "arte": "clube-vila-wallet",
+      "id": "wallet",
+      "x": 559,
+      "y": 304,
+      "escala": 1.84,
+      "de": "Os adultos também",
+      "ate": "Se a regra do ganho"
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "emprestimo",
+      "x": 614,
+      "y": 340,
+      "escala": 1,
+      "de": "emprestar para",
+      "ate": "Se a regra do ganho",
+      "mover": [
+        {
+          "em": "emprestar para",
+          "x": 1030,
+          "y": 405,
+          "duracao": 0.75,
+          "arco": 78
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-contrato-0",
+      "id": "bilhete-0",
+      "x": 425,
+      "y": 278,
+      "escala": 1,
+      "de": "Se a regra do ganho",
+      "ate": "E quem prometeu"
+    },
+    {
+      "arte": "clube-vila-contrato-1",
+      "id": "bilhete-1",
+      "x": 791,
+      "y": 278,
+      "escala": 1,
+      "de": "Se a regra do ganho",
+      "ate": "E quem prometeu"
+    },
+    {
+      "arte": "clube-vila-contrato-2",
+      "id": "bilhete-2",
+      "x": 1157,
+      "y": 278,
+      "escala": 1,
+      "de": "Se a regra do ganho",
+      "ate": "E quem prometeu"
+    },
+    {
+      "arte": "clube-vila-regra-renda",
+      "id": "regra-renda",
+      "x": 731,
+      "y": 651,
+      "escala": 1,
+      "de": "o nome é",
+      "ate": "E quem prometeu"
+    },
+    {
+      "arte": "clube-vila-time-da-vila",
+      "id": "time-final",
+      "x": 519,
+      "y": 278,
+      "escala": 1.06,
+      "de": "E quem prometeu"
+    },
+    {
+      "arte": "clube-vila-sem-saldo",
+      "id": "sem-saldo",
+      "x": 1013,
+      "y": 323,
+      "escala": 1.19,
+      "de": "E quem prometeu"
+    },
+    {
+      "arte": "clube-vila-risco-bilhete",
+      "id": "risco-bilhete",
+      "x": 810,
+      "y": 615,
+      "escala": 1,
+      "de": "se chama risco"
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "primeiro",
+      "plano": "detalhe",
+      "zoom": 1.43,
+      "centroX": 969,
+      "centroY": 497,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "No primeiro estão",
+      "ate": "No segundo bilhete",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "terceiro",
+      "plano": "detalhe",
+      "zoom": 1.4,
+      "centroX": 945,
+      "centroY": 462,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "No terceiro",
+      "ate": "E se o time não",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "debinha-crianca",
+      "em": "Ela abriu",
+      "pose": "mostrar-tres",
+      "segundos": 1.28
+    },
+    {
+      "ator": "helena",
+      "em": "três fichas",
+      "pose": "mostrar-tres",
+      "segundos": 1.57
+    },
+    {
+      "ator": "helena",
+      "em": "quantas fichas",
+      "pose": "escuta",
+      "segundos": 4.2,
+      "junto": true
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": "quantas fichas",
+      "pose": "pensar",
+      "segundos": 4.07,
+      "junto": true
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": {
+        "fala": "Duas",
+        "offset": 0.24,
+        "vez": 1,
+        "fim": false
+      },
+      "pose": "mostrar-dois",
+      "segundos": 1.21
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Duas",
+        "offset": 0.24,
+        "vez": 1,
+        "fim": false
+      },
+      "pose": "mostrar-dois",
+      "segundos": 1.21
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": "Mesmo assim",
+      "pose": "mostrar-dois",
+      "segundos": 1.7
+    },
+    {
+      "ator": "helena",
+      "em": "O que fica fixo",
+      "pose": "apresentar",
+      "segundos": 2.1,
+      "alvo": "bilhete-0"
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": "pode não conseguir",
+      "pose": "e-agora",
+      "segundos": 2.1
+    },
+    {
+      "ator": "helena",
+      "em": "Essa chance",
+      "pose": "pensar",
+      "segundos": 2.18
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "A bola chega ao fundo da rede.",
+      "ilustracao": "bola-gol-0"
+    },
+    {
+      "acao": "Uma ficha por gol, depois da pausa.",
+      "ilustracao": "ganho-0"
+    },
+    {
+      "acao": "O combinado misto conserva duas fichas.",
+      "ilustracao": "mesmo-sem-gol"
+    },
+    {
+      "acao": "O dinheiro vai da carteira ao banco.",
+      "ilustracao": "emprestimo"
+    },
+    {
+      "acao": "Quem prometeu pode não ter o dinheiro na hora.",
+      "ilustracao": "sem-saldo"
+    }
+  ],
+  "dialogos": [],
+  "som": {
+    "ambiente": "jardim",
+    "volume": 0.38,
+    "efeitos": []
+  },
+  "tratamentoVoz": {
+    "sha256": "13914b9ef123da10b914bde32f5ff376b76ba9f6663ba9c3f7c03a0535cd20bd",
+    "tempos": [[24.57, 24.57], [24.94, 25.22], [25.01, 25.78], [26.22, 26.22]]
+  }
+}

@@ -606,11 +606,11 @@ A surpresa pode chegar amanhã. Que caixa ajuda?
 
 A surpresa não avisa o dia. Por isso, a reserva fica onde dá para usar logo: precisa de liquidez.
 
-O time vai dar fichas a Debinha. Veja o que cada bilhete combina. Cartões. Uma ficha por gol, Duas certas e uma por gol, Sempre três fichas. Grupos. Já decidido, Pode mudar, Os dois juntos.
+O time vai dar fichas a Debinha. Veja o que cada bilhete combina. Cartões. Uma ficha por gol, Duas certas e uma por gol, Sempre três fichas. Grupos. Sempre igual, Só por gol, Os dois juntos.
 
 Sim, sempre ou Não, algo pode dar errado.
 
-Leve cada bilhete para o grupo dele.
+Toque no bilhete e depois no grupo dele.
 
 Ache primeiro o bilhete que junta duas coisas.
 
@@ -626,7 +626,7 @@ O bilhete diz o que foi combinado. E se o time perder as fichas?
 
 O combinado mostra a regra. Mesmo assim, quem prometeu pode não conseguir pagar. Essa chance de dar errado se chama risco.
 
-Prefixada: já decidido. Pós-fixada: segue outro número. Híbrida: os dois. Cartões. Segue a Selic, 10% ao ano, já decidido, IPCA e mais 5% ao ano. Grupos. Prefixada, Pós-fixada, Híbrida.
+Prefixada: já decidido. Pós-fixada: segue outro número. Híbrida: os dois. Cartões. Segue a Selic, Taxa decidida antes, IPCA mais uma taxa já decidida. Grupos. Prefixada, Pós-fixada, Híbrida.
 
 A prefixada ou A pós-fixada ou Nenhuma delas.
 
@@ -1296,9 +1296,9 @@ Não, algo pode dar errado
 
 Segue a Selic
 
-10% ao ano, já decidido
+Taxa decidida antes
 
-IPCA e mais 5% ao ano
+IPCA mais uma taxa já decidida
 
 A prefixada
 
@@ -1379,8 +1379,6 @@ Desconto
 Renda fixa
 
 Frete
-
-Taxa decidida antes
 
 Segue os preços e soma mais
 

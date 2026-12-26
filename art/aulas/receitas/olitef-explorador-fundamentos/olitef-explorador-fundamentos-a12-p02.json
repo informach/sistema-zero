@@ -1,0 +1,604 @@
+{
+  "versao": 1,
+  "cenario": "clube-vila-rua",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 222,
+      "y": 135,
+      "escala": 1.1
+    },
+    {
+      "id": "debinha-crianca",
+      "x": 1646,
+      "y": 181,
+      "escala": 1.06,
+      "de": "Volte aos três"
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "clube-vila-contrato-0",
+      "id": "bilhete-0",
+      "x": 425,
+      "y": 278,
+      "escala": 1,
+      "de": "Volte aos três",
+      "ate": "O do cadeado"
+    },
+    {
+      "arte": "clube-vila-contrato-1",
+      "id": "bilhete-1",
+      "x": 791,
+      "y": 278,
+      "escala": 1,
+      "de": "Volte aos três",
+      "ate": "O do cadeado"
+    },
+    {
+      "arte": "clube-vila-contrato-2",
+      "id": "bilhete-2",
+      "x": 1157,
+      "y": 278,
+      "escala": 1,
+      "de": "Volte aos três",
+      "ate": "O do cadeado"
+    },
+    {
+      "arte": "clube-vila-contrato-0",
+      "id": "detalhe-0",
+      "x": 533,
+      "y": 207,
+      "escala": 1.23,
+      "de": "O do cadeado",
+      "ate": "O do ponteiro"
+    },
+    {
+      "arte": "clube-vila-renda-0",
+      "id": "nome-0",
+      "x": 528,
+      "y": 658,
+      "escala": 1.24,
+      "de": "é a renda fixa prefixada",
+      "ate": "O do ponteiro"
+    },
+    {
+      "arte": "clube-vila-contrato-1",
+      "id": "detalhe-1",
+      "x": 533,
+      "y": 207,
+      "escala": 1.23,
+      "de": "O do ponteiro",
+      "ate": "E o terceiro"
+    },
+    {
+      "arte": "clube-vila-renda-1",
+      "id": "nome-1",
+      "x": 528,
+      "y": 658,
+      "escala": 1.24,
+      "de": "é a pós-fixada",
+      "ate": "E o terceiro"
+    },
+    {
+      "arte": "clube-vila-contrato-2",
+      "id": "detalhe-2",
+      "x": 533,
+      "y": 207,
+      "escala": 1.23,
+      "de": "E o terceiro",
+      "ate": "Agora olhe"
+    },
+    {
+      "arte": "clube-vila-renda-2",
+      "id": "nome-2",
+      "x": 528,
+      "y": 658,
+      "escala": 1.24,
+      "de": "é a híbrida",
+      "ate": "Agora olhe"
+    },
+    {
+      "arte": "clube-vila-previla",
+      "id": "antes",
+      "x": 1097,
+      "y": 230,
+      "escala": 1.92,
+      "de": "O do cadeado",
+      "ate": "O do ponteiro"
+    },
+    {
+      "arte": "clube-vila-quando-antes",
+      "id": "quando-antes",
+      "x": 993,
+      "y": 489,
+      "escala": 1,
+      "de": "Pré quer dizer",
+      "ate": "O do ponteiro"
+    },
+    {
+      "arte": "clube-vila-poucos-gols",
+      "id": "poucos-gols",
+      "x": 1097,
+      "y": 230,
+      "escala": 1.92,
+      "de": "O do ponteiro",
+      "ate": "só depois do jogo"
+    },
+    {
+      "arte": "clube-vila-posvila",
+      "id": "depois",
+      "x": 1097,
+      "y": 230,
+      "escala": 1.92,
+      "de": "só depois do jogo",
+      "ate": "E o terceiro",
+      "seca": true
+    },
+    {
+      "arte": "clube-vila-quando-depois",
+      "id": "quando-depois",
+      "x": 993,
+      "y": 489,
+      "escala": 1,
+      "de": "Pós quer dizer",
+      "ate": "E o terceiro"
+    },
+    {
+      "arte": "clube-vila-hibridovila",
+      "id": "hibridovila",
+      "x": 1078,
+      "y": 271,
+      "escala": 2.02,
+      "de": "E o terceiro",
+      "ate": "uma mistura"
+    },
+    {
+      "arte": "clube-vila-salada-frutas",
+      "id": "salada-frutas",
+      "x": 1060,
+      "y": 153,
+      "escala": 1.22,
+      "de": "uma mistura",
+      "ate": "de duas frutas",
+      "mover": [
+        {
+          "em": "como um suco",
+          "x": 1060,
+          "y": 329,
+          "duracao": 0.67,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-juice",
+      "id": "juice",
+      "x": 1084,
+      "y": 356,
+      "escala": 2.32,
+      "de": "como um suco",
+      "ate": "Agora olhe"
+    },
+    {
+      "arte": "clube-vila-contrato-0",
+      "id": "bilhete-pergunta",
+      "x": 550,
+      "y": 224,
+      "escala": 1,
+      "de": "Agora olhe",
+      "ate": "No dinheiro dos adultos"
+    },
+    {
+      "arte": "clube-vila-varios-jogos",
+      "id": "varios-jogos",
+      "x": 945,
+      "y": 221,
+      "escala": 1,
+      "de": "Agora olhe",
+      "ate": "No dinheiro dos adultos"
+    },
+    {
+      "arte": "clube-vila-renda-0",
+      "id": "opcao-0",
+      "x": 412,
+      "y": 664,
+      "escala": 1,
+      "de": "com qualquer resultado",
+      "ate": "No dinheiro dos adultos"
+    },
+    {
+      "arte": "clube-vila-renda-1",
+      "id": "opcao-1",
+      "x": 791,
+      "y": 664,
+      "escala": 1,
+      "de": "com qualquer resultado",
+      "ate": "No dinheiro dos adultos"
+    },
+    {
+      "arte": "clube-vila-renda-2",
+      "id": "opcao-2",
+      "x": 1170,
+      "y": 664,
+      "escala": 1,
+      "de": "com qualquer resultado",
+      "ate": "No dinheiro dos adultos"
+    },
+    {
+      "arte": "clube-vila-cerca-nome",
+      "id": "cerca-nome",
+      "x": 400,
+      "y": 650,
+      "escala": 1,
+      "de": {
+        "fala": "Prefixada",
+        "offset": 0.25,
+        "vez": 2,
+        "fim": false
+      },
+      "ate": "No dinheiro dos adultos"
+    },
+    {
+      "arte": "clube-vila-golvila",
+      "id": "golvila",
+      "x": 985,
+      "y": 282,
+      "escala": 2.56,
+      "de": "No dinheiro dos adultos",
+      "ate": "Ele acompanha números"
+    },
+    {
+      "arte": "clube-vila-posvila",
+      "id": "acompanha",
+      "x": 566,
+      "y": 297,
+      "escala": 2.51,
+      "de": "No dinheiro dos adultos",
+      "ate": "Se a regra é seguir",
+      "mover": [
+        {
+          "em": "Ele acompanha números",
+          "x": 828,
+          "y": 273,
+          "duracao": 0.6,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-maestro-1",
+      "id": "maestro-1",
+      "x": 410,
+      "y": 227,
+      "escala": 0.88,
+      "de": "Ele acompanha números",
+      "ate": "E se a regra junta"
+    },
+    {
+      "arte": "clube-vila-selic",
+      "id": "selic",
+      "x": 431,
+      "y": 574,
+      "escala": 1,
+      "de": "Ele acompanha números",
+      "ate": "E se a regra junta"
+    },
+    {
+      "arte": "clube-vila-cestavila",
+      "id": "cestavila",
+      "x": 1120,
+      "y": 241,
+      "escala": 0.88,
+      "de": "Ele acompanha números",
+      "ate": "Se a regra é seguir"
+    },
+    {
+      "arte": "clube-vila-ipca",
+      "id": "ipca",
+      "x": 1150,
+      "y": 574,
+      "escala": 1,
+      "de": "Ele acompanha números",
+      "ate": "Se a regra é seguir"
+    },
+    {
+      "arte": "clube-vila-posvila",
+      "id": "segue-selic",
+      "x": 880,
+      "y": 285,
+      "escala": 2.43,
+      "de": "Se a regra é seguir",
+      "ate": "E se a regra junta"
+    },
+    {
+      "arte": "clube-vila-cestavila",
+      "id": "ipca-cesta",
+      "x": 465,
+      "y": 221,
+      "escala": 0.94,
+      "de": "E se a regra junta",
+      "ate": "Agora é a sua vez"
+    },
+    {
+      "arte": "clube-vila-ipca",
+      "id": "ipca-misto",
+      "x": 496,
+      "y": 554,
+      "escala": 1,
+      "de": "E se a regra junta",
+      "ate": "Agora é a sua vez"
+    },
+    {
+      "arte": "clube-vila-mais-taxas",
+      "id": "mais-taxas",
+      "x": 905,
+      "y": 408,
+      "escala": 1,
+      "de": "com uma taxa",
+      "ate": "Agora é a sua vez"
+    },
+    {
+      "arte": "clube-vila-previla",
+      "id": "taxa-acordada",
+      "x": 1129,
+      "y": 231,
+      "escala": 2,
+      "de": "com uma taxa",
+      "ate": "Agora é a sua vez"
+    },
+    {
+      "arte": "clube-vila-valor-fixo",
+      "id": "valor-fixo",
+      "x": 1020,
+      "y": 553,
+      "escala": 1,
+      "de": "com uma taxa",
+      "ate": "Agora é a sua vez"
+    },
+    {
+      "arte": "clube-vila-mesa-time-0",
+      "id": "mesa-time-0",
+      "x": 579,
+      "y": 156,
+      "escala": 1,
+      "de": "Toque num bilhete",
+      "ate": "No outro desafio",
+      "seca": true
+    },
+    {
+      "arte": "clube-vila-mesa-time-1",
+      "id": "mesa-time-1",
+      "x": 579,
+      "y": 156,
+      "escala": 1,
+      "de": "No outro desafio",
+      "seca": true
+    },
+    {
+      "arte": "clube-vila-grupos-tres",
+      "id": "grupos-tres",
+      "x": 585,
+      "y": 166,
+      "escala": 1,
+      "de": "Toque num bilhete",
+      "ate": "Depois toque no grupo"
+    },
+    {
+      "arte": "clube-vila-cerca-regras",
+      "id": "cerca-regras",
+      "x": 594,
+      "y": 443,
+      "escala": 1,
+      "de": "Depois toque no grupo",
+      "ate": "Quando separar"
+    },
+    {
+      "arte": "clube-vila-cerca-confirma",
+      "id": "cerca-confirma",
+      "x": 812,
+      "y": 735,
+      "escala": 1,
+      "de": "toque em Conferir",
+      "ate": "No outro desafio"
+    },
+    {
+      "arte": "clube-vila-grupos-tres",
+      "id": "pistas",
+      "x": 585,
+      "y": 166,
+      "escala": 1,
+      "de": "Procure as pistas"
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "helena",
+      "plano": "medio-da-professora",
+      "zoom": 2.22,
+      "centroX": 951,
+      "centroY": 307,
+      "entradaS": 0,
+      "saidaS": 0,
+      "ate": "Volte aos três",
+      "compor": [
+        {
+          "ids": ["helena"],
+          "dx": 722,
+          "dy": -66,
+          "escala": 1
+        }
+      ]
+    },
+    {
+      "alvo": "detalhe-0",
+      "plano": "detalhe",
+      "zoom": 1.32,
+      "centroX": 974,
+      "centroY": 483,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "O do cadeado",
+      "ate": "O do ponteiro",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "detalhe-1",
+      "plano": "detalhe",
+      "zoom": 1.32,
+      "centroX": 974,
+      "centroY": 483,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "O do ponteiro",
+      "ate": "E o terceiro",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "mesa-time-0",
+      "plano": "detalhe",
+      "zoom": 1.24,
+      "centroX": 960,
+      "centroY": 481,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Toque num bilhete",
+      "ate": "No outro desafio",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "mesa-time-1",
+      "plano": "detalhe",
+      "zoom": 1.24,
+      "centroX": 960,
+      "centroY": 481,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "No outro desafio",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "debinha-crianca",
+      "em": "é a híbrida",
+      "pose": "apresentar",
+      "segundos": 1.64,
+      "alvo": "detalhe-2"
+    },
+    {
+      "ator": "helena",
+      "em": "Qual é o nome",
+      "pose": "escuta",
+      "segundos": 3.89,
+      "junto": true
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": "Qual é o nome",
+      "pose": "pensar",
+      "segundos": 3.87,
+      "junto": true
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": {
+        "fala": "Prefixada",
+        "offset": 0.25,
+        "vez": 2,
+        "fim": false
+      },
+      "pose": "comemorar",
+      "segundos": 1.17
+    },
+    {
+      "ator": "helena",
+      "em": "Aí temos",
+      "pose": "apresentar",
+      "segundos": 1.45
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": "Agora é a sua vez",
+      "pose": "apresentar",
+      "segundos": 1.39
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "A taxa da prefixada foi definida antes.",
+      "ilustracao": "antes"
+    },
+    {
+      "acao": "A agulha muda de posição.",
+      "ilustracao": "depois"
+    },
+    {
+      "acao": "A mistura lembra o suco de duas frutas.",
+      "ilustracao": "salada-frutas"
+    },
+    {
+      "acao": "Três placares, o mesmo ganho.",
+      "ilustracao": "varios-jogos"
+    },
+    {
+      "acao": "A Selic é o índice do exemplo.",
+      "ilustracao": "segue-selic"
+    },
+    {
+      "acao": "Uma parte fixa se junta ao IPCA.",
+      "ilustracao": "valor-fixo"
+    },
+    {
+      "acao": "Primeiro o bilhete, depois o grupo e por último Conferir.",
+      "ilustracao": "mesa-time-0"
+    },
+    {
+      "acao": "Os três ícones voltam nos combinados.",
+      "ilustracao": "mesa-time-1"
+    }
+  ],
+  "dialogos": [],
+  "som": {
+    "ambiente": "jardim",
+    "volume": 0.38,
+    "efeitos": []
+  },
+  "tratamentoVoz": {
+    "sha256": "058b1b4be3b6728d326764188ff953bd0da51a889d405a09fc3c51bfc9b8dbe7",
+    "tempos": [
+      [37.11, 37.11],
+      [37.7, 37.52],
+      [38, 38.14],
+      [38.41, 38.45],
+      [38.76, 38.85],
+      [39.25, 39.68],
+      [40.09, 40.09]
+    ]
+  }
+}
