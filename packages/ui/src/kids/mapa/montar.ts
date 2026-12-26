@@ -19,6 +19,10 @@ import { elipse, flores, grupo, moita, nuvem, ondas, pinheiro, quadro } from './
 export const MAPA_DE_CELULAR = 640
 /** Abaixo disto as ilhas vêm duas a duas, ou uma a uma quando têm muitas paradas. */
 const MAPA_DE_TABLET = 900
+/** O Zappy do mapa não fica menor que isto. */
+const MENOR_ZAPPY = 44
+/** O número sai um pouco para fora da bola, à esquerda. */
+const SOBRA_DO_NUMERO = 6
 /** A folga em cima, dentro do desenho, para o lugar que passa da primeira ilha. */
 const ACIMA = 130
 /** Uma ilha com mais paradas que isto ocupa a fileira sozinha. */
@@ -392,15 +396,26 @@ export function montarMapa(pedido: PedidoDoMapa): MapaMontado {
           agora: eAgora,
         })
         if (!eAgora) return
-        const lado = solo
+        const cheio = solo
           ? Math.max(54, Math.min(zappy * 1.02, w / 2 - P / 2 - 10))
           : !celular && quantas > 7 && W < MAPA_DE_TABLET
             ? 60
             : zappy * (celular ? 0.9 : 1.02)
         const aDireita =
-          celular && solo ? x < W / 2 : x - P / 2 - lado - 4 < cx - w / 2 + (celular ? 2 : -14)
+          celular && solo ? x < W / 2 : x - P / 2 - cheio - 4 < cx - w / 2 + (celular ? 2 : -14)
+        // Entre duas paradas ele encolhe e, se ainda não couber, encosta na bola da parada dele: a
+        // bola e o número da vizinha ficam sempre à vista.
+        const perto = dentro.vagas.filter((v) => Math.abs(v.y - vaga.y) < P).map((v) => cx + v.x)
+        const comeco = aDireita ? x + P / 2 + 8 : x - P / 2 - 8
+        const limite = aDireita
+          ? Math.min(...perto.filter((v) => v > x)) - P / 2 - SOBRA_DO_NUMERO - 4
+          : Math.max(...perto.filter((v) => v < x)) + P / 2 + 4
+        const lado = Math.min(
+          cheio,
+          Math.max(MENOR_ZAPPY, aDireita ? limite - comeco : comeco - limite),
+        )
         ondeZappy = {
-          x: aDireita ? x + P / 2 + 8 : x - P / 2 - lado - 8,
+          x: aDireita ? Math.min(comeco, limite - lado) : Math.max(comeco - lado, limite),
           y: topo + P - lado,
           lado,
         }

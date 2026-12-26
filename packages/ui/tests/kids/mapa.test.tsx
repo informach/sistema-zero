@@ -8,6 +8,7 @@ import {
   MapaDaBiblioteca,
   type Materia,
   marcoDoLugar,
+  medidasDoMapa,
   montarMapa,
 } from '../../src/kids/mapa'
 
@@ -89,6 +90,45 @@ describe('montarMapa', () => {
         expect(zappy).not.toBeNull()
         expect((zappy?.x ?? -1) >= 0 && (zappy?.x ?? 0) + (zappy?.lado ?? 0) <= largura).toBe(true)
       }
+  })
+
+  test('o Zappy não cobre a bola nem o número da parada vizinha', () => {
+    const cobertas: string[] = []
+    for (const banda of AGE_BANDS.filter((b) => b !== 'faisca'))
+      for (const grupos of [...DAS_OUTRAS, [6, 7, 6, 6]])
+        for (const largura of LARGURAS)
+          for (const agora of [1, 2, 3, 4, 5, 6, 7]) {
+            const mapa = montarMapa({
+              banda,
+              materia: 'financas',
+              largura,
+              lugares: lugaresDe(grupos, agora - 1),
+              agora,
+            })
+            const zappy = mapa.zappy
+            const bola = medidasDoMapa(banda).parada
+            for (const p of mapa.paradas) {
+              // Na dele o Zappy pode encostar, sem passar do meio da bola.
+              if (p.agora) {
+                const meio = p.x + p.largura / 2
+                if (zappy && zappy.x < meio && zappy.x + zappy.lado > meio)
+                  cobertas.push(`${banda} ${grupos.length} em ${largura}: ${agora} em cima dele`)
+                continue
+              }
+              const esquerda = p.x + p.largura / 2 - bola / 2 - 6
+              if (
+                zappy &&
+                zappy.x < esquerda + bola + 6 &&
+                zappy.x + zappy.lado > esquerda &&
+                zappy.y < p.y + bola &&
+                zappy.y + zappy.lado > p.y
+              )
+                cobertas.push(
+                  `${banda} ${grupos.length} em ${largura}: ${agora} na ${p.parada.numero}`,
+                )
+            }
+          }
+    expect(cobertas).toEqual([])
   })
 
   test('no celular só a ilha de agora vem aberta; as outras são um botão com o nome', () => {
