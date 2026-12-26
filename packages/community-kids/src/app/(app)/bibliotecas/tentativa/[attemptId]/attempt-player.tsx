@@ -33,6 +33,7 @@ import { AtividadeNaoAbriu } from '@/components/kids/moldura/nao-abriu'
 import { usePlatformBand } from '@/components/kids/platform-supports'
 import { faixaDoSimuladoNaTela } from '@/components/kids/simulado/faixa'
 import { SimuladoNaTentativa } from '@/components/kids/simulado/tela'
+import { SimuladoTrocado } from '@/components/kids/simulado/trocado'
 import { bandTheme } from '@/lib/band-visual'
 
 /** Player da tentativa no Kids, sobre o BFF `/api/bibliotecas`. */
@@ -130,7 +131,11 @@ export function AttemptPlayer({
   // O segundo botão do resultado, em todas as faixas: a mesma prova de novo ou a outra forma dela.
   const outraProva = () =>
     acharOutraProva(api, view.attempt, (id) => router.push(enderecoDaTentativa(id, origin, 0)))
-  const faixaDaProva = simuladoAberto ? faixaDoSimuladoNaTela(view.content) : null
+  const ehSimulado = faixaDoSimuladoNaTela(view.content)
+  // A prova que o servidor fechou porque saiu outra no lugar: não há o que responder nela.
+  if (ehSimulado && view.attempt.state === 'blocked_by_policy')
+    return <SimuladoTrocado volta={daBiblioteca} />
+  const faixaDaProva = simuladoAberto ? ehSimulado : null
   if (faixaDaProva)
     return (
       <SimuladoNaTentativa
@@ -186,9 +191,12 @@ export function AttemptPlayer({
   // Os jogos em que cada rodada é uma etapa: a barra, a fala, o palco e o pé do design system.
   const mecanica = mecanicaDoJogo(view.content)
   if (mecanica) {
-    const voltar = origin ? daBiblioteca : { ...daBiblioteca, label: 'Voltar ao mapa' }
+    const { cores, desafio } = jogoNaTrilha(view.activityTitle, mecanica)
+    // O desafio final não tem mapa: quem chega sem ser pela trilha volta para a biblioteca.
+    const semOrigem = desafio ? 'Voltar para a biblioteca' : 'Voltar ao mapa'
+    const voltar = origin ? daBiblioteca : { ...daBiblioteca, label: semOrigem }
     return (
-      <ComAsCores cores={jogoNaTrilha(view.activityTitle, mecanica).cores}>
+      <ComAsCores cores={cores}>
         {player(
           voltar,
           partidaDoJogo(view, mecanica, {

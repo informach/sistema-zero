@@ -8024,6 +8024,30 @@
   .kz-rodadas__uma:disabled {
     cursor: default;
   }
+  /* O desafio final: o número da história no lugar da estrela. */
+  .kz-rodadas__numero {
+    display: grid;
+    width: 78%;
+    height: 78%;
+    place-items: center;
+    border-radius: 999px;
+    background: var(--sz-line);
+    font-weight: 900;
+  }
+  .kz-rodadas__numero > svg {
+    width: 56%;
+    height: 56%;
+  }
+  .kz-rodadas__numero[data-feita] {
+    background: var(--kz-amarelo);
+  }
+  .kz-rodadas__uma[aria-current] .kz-rodadas__numero:not([data-feita]) {
+    background: var(--sz-action);
+    color: #fff;
+  }
+  span.kz-rodadas__uma {
+    cursor: default;
+  }
 
   .kz-palco {
     position: relative;

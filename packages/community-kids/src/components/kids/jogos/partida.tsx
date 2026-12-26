@@ -17,6 +17,7 @@ export function partidaDoJogo(
   return {
     faixa: explorador ? 'explorador' : 'faisca',
     placa: jogo.placa,
+    desafio: jogo.desafio,
     lugar: jogo.lugar,
     exitLabel: voltar.label,
     onExit: sair,

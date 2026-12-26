@@ -658,6 +658,19 @@ export const DEMONSTRACOES_DA_FAISCA: RoteirosPorMecanica = {
       toca('Pôr uma moedinha no pote do lanche', 'Toque no mais. A moedinha vai para o pote!'),
     ],
   }),
+  // A mesma pergunta para todos: a jogada é escutar, olhar as cartas e tocar numa delas.
+  pergunta: () => ({
+    exemplo: {
+      mechanic: 'pergunta',
+      cena: { quadros: [{ tipo: 'figuras', itens: [{ figura: 'gato' }] }] },
+      cartas: [
+        { fala: 'A bola', desenho: { tipo: 'figuras', itens: [{ figura: 'bola' }] } },
+        { fala: 'O gato', desenho: { tipo: 'figuras', itens: [{ figura: 'gato' }] } },
+        { fala: 'A casa', desenho: { tipo: 'figuras', itens: [{ figura: 'casa' }] } },
+      ],
+    },
+    passos: [toca('O gato', 'Escute, olhe as cartas e toque na sua escolha.')],
+  }),
   planejamento: (config) => doPlano(config),
   decisoes: (config) => ({ exemplo: config, passos: daDecisao(cenaDecisao(config)) }),
 }

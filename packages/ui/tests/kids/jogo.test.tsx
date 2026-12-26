@@ -45,6 +45,23 @@ describe('a tela do jogo', () => {
     expect(html(<Rodadas feitas={[true, false, false]} />)).not.toContain('<button')
   })
 
+  test('no desafio final cada parte é uma história, com o número no lugar da estrela', () => {
+    const tela = html(
+      <Rodadas
+        historias
+        feitas={[true, false, false]}
+        agora={2}
+        abrir={(historia) => ({ 'data-go': `historia:${historia}` })}
+      />,
+    )
+    expect(tela).toContain('História 2 de 3')
+    expect(tela).toContain('aria-label="História 1, pronta"')
+    expect(tela).not.toContain('kz-estrela')
+    expect(html(<Rodadas historias feitas={[true, false, false]} />)).toContain(
+      'aria-label="1 de 3 histórias prontas"',
+    )
+  })
+
   test('Ver exemplo aparece uma vez na barra e uma vez no pé: a largura escolhe', () => {
     const apoio = (lugar: 'barra' | 'pe') => (lugar === 'pe' ? 'Exemplo' : 'Ver exemplo')
     expect(html(<BarraDoJogo voltar={null} placa={null} rodadas={null} apoio={apoio} />)).toContain(

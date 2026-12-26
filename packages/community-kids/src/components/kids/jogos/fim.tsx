@@ -14,7 +14,7 @@ import {
   Rodadas,
   TelaDoJogo,
 } from '@sistemazero/ui/kids/jogo'
-import { Info, Map as Mapa, RotateCcw } from 'lucide-react'
+import { ArrowLeft, Info, Map as Mapa, RotateCcw } from 'lucide-react'
 import Link from 'next/link'
 import { useState } from 'react'
 import { useProximaParada } from '../bibliotecas/proxima-parada'
@@ -25,6 +25,7 @@ import { AdultoDoJogo } from './adulto-do-jogo'
 import { jogoNaTrilha, nomeDoJogo } from './na-trilha'
 
 const FEZ_TUDO = 'Você fez o jogo todo!'
+const VENCEU_O_DESAFIO = 'Você venceu o desafio final!'
 const FIM_DO_CAMINHO = 'Você terminou todas as paradas deste mapa.'
 
 /** O fim do jogo: a festa no palco, o mapa, jogar de novo e a próxima parada em amarelo. */
@@ -56,6 +57,7 @@ export function FimDoJogoDaTrilha({
   const abre = proxima !== null && typeof proxima === 'object' ? proxima : null
   const frase = proxima === 'fim' ? FIM_DO_CAMINHO : undefined
   const mapa = { como: Link, href: voltar.href, prefetch: false, icone: Mapa } as const
+  const titulo = jogo.desafio ? VENCEU_O_DESAFIO : FEZ_TUDO
   return (
     <>
       <TelaDoJogo
@@ -66,7 +68,7 @@ export function FimDoJogoDaTrilha({
               <Voltar como={Link} href={voltar.href} prefetch={false} rotulo={voltar.label} />
             }
             placa={jogo.placa}
-            rodadas={<Rodadas feitas={content.steps.map(() => true)} />}
+            rodadas={<Rodadas feitas={content.steps.map(() => true)} historias={jogo.desafio} />}
           >
             <ParaOAdulto onClick={() => setAdulto(true)} />
           </BarraDoJogo>
@@ -74,7 +76,11 @@ export function FimDoJogoDaTrilha({
         pe={
           <PeDoJogo
             acao={
-              abre ? (
+              jogo.desafio ? (
+                <Botao {...mapa} papel="seguir" icone={ArrowLeft}>
+                  {voltar.label}
+                </Botao>
+              ) : abre ? (
                 <Botao
                   como={Link}
                   href={enderecoDaAtividade(libraryId, abre.item, de)}
@@ -90,7 +96,7 @@ export function FimDoJogoDaTrilha({
               ) : null
             }
           >
-            {abre || !proxima ? (
+            {!jogo.desafio && (abre || !proxima) ? (
               <Botao {...mapa} papel="outro" emPeNoCelular="Mapa">
                 Voltar ao mapa
               </Botao>
@@ -119,13 +125,13 @@ export function FimDoJogoDaTrilha({
         >
           <FimDoJogo
             cena={cenaDaVitoria(faixa, <Zappy pose="celebrating" />)}
-            titulo={FEZ_TUDO}
+            titulo={titulo}
             frase={frase}
             ouvir={
               <ZappyOuvirButton
                 compacto
                 textos={[
-                  FEZ_TUDO,
+                  titulo,
                   ...(frase ? [frase] : []),
                   ...(abre ? [`A próxima parada é ${nomeDoJogo(abre.nome)}.`] : []),
                 ]}

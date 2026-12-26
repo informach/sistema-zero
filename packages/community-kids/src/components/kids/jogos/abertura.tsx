@@ -44,6 +44,7 @@ const BOTAO = {
   deNovo: 'Jogar de novo',
   continuar: 'Continuar o jogo',
 } as const
+const QUANTAS: Record<number, string> = { 4: 'quatro', 5: 'cinco', 6: 'seis', 7: 'sete', 8: 'oito' }
 const chama = (tipo: keyof typeof BOTAO) =>
   `Agora é a sua vez! Toque em ${BOTAO[tipo].replace(/!$/, '')}!`
 
@@ -143,26 +144,32 @@ export function AberturaDoJogoDaTrilha({
   const ouviu = useRef(false)
   const abre = acao.tipo !== 'fechado' && acao.tipo !== 'mudou'
 
-  const convite = jogo.pagina?.fala ?? content.startingInstructions
+  const convite = jogo.desafio
+    ? `São ${QUANTAS[total] ?? total} histórias. Escute e mostre a sua escolha!`
+    : (jogo.pagina?.fala ?? content.startingInstructions)
   const parou = feitas.indexOf(false) + 1
-  // Na Faísca a fala é sempre a do jogo: a volta aparece no nome do botão.
+  // Na Faísca a fala é sempre a do jogo: a volta aparece no nome do botão. No desafio, a história em
+  // que a criança parou também é dita.
   const fala =
-    faisca || !abre || acao.tipo === 'comecar'
-      ? convite
-      : acao.tipo === 'deNovo'
-        ? 'Você já ganhou as três estrelas! Quer jogar mais uma vez?'
-        : parou > 1
-          ? `Você parou na rodada ${parou}. Vamos seguir?`
-          : 'O seu jogo está guardado. Vamos seguir?'
+    jogo.desafio && acao.tipo === 'continuar' && parou > 1
+      ? `Você parou na história ${parou}. Vamos seguir?`
+      : faisca || !abre || acao.tipo === 'comecar'
+        ? convite
+        : acao.tipo === 'deNovo'
+          ? 'Você já ganhou as três estrelas! Quer jogar mais uma vez?'
+          : parou > 1
+            ? `Você parou na rodada ${parou}. Vamos seguir?`
+            : 'O seu jogo está guardado. Vamos seguir?'
   const dita = abre && suaVez && !recado ? (roteiro ? chama(acao.tipo) : fala) : fala
 
+  const comRodadas = abre && (!faisca || (jogo.desafio && acao.tipo === 'continuar'))
   const barra = (
     <BarraDoJogo
       voltar={<Voltar como={Link} href={voltar.href} prefetch={false} rotulo={voltar.label} />}
       placa={jogo.placa}
-      rodadas={faisca || !abre ? null : <Rodadas feitas={feitas} />}
+      rodadas={comRodadas ? <Rodadas feitas={feitas} historias={jogo.desafio} /> : null}
     >
-      <ParaOAdulto comPalavra onClick={() => setAdulto(true)} />
+      <ParaOAdulto comPalavra={!(faisca && comRodadas)} onClick={() => setAdulto(true)} />
     </BarraDoJogo>
   )
   return (

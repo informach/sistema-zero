@@ -202,6 +202,10 @@ baixo), como o Criar; só a criação aberta recolhe. Quem diz é o `galleryNav`
 - **Diagnósticos e simulados** (`/bibliotecas/[libraryId]/avaliacoes`):
   `bibliotecas/lista-de-avaliacoes.tsx`. A frase de novidade é da faixa (`fraseDaNovidade`); o
   `ASSESSMENT_NOVELTY_TEXT` do core é o texto do adulto, na Família.
+- **Desafio final da Faísca** (`jogos/na-trilha.tsx`, `desafio`): o jogo de perguntas ou de escolhas
+  que fecha a trilha. Placa escura com o troféu, histórias numeradas (`Rodadas historias`), acerto no
+  balão com "Próxima história" no pé e "Você venceu o desafio final!" no fim. O nome vem do título.
+- **Prova que saiu do ar** (`blocked_by_policy`): `simulado/trocado.tsx`.
 
 ## O Simulado do Visionário no Kids (18/12/2026)
 

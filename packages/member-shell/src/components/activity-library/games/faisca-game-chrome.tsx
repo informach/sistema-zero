@@ -28,6 +28,11 @@ export type FaiscaGameChrome = Readonly<{
   /** Na Faísca as novidades da rodada chegam em janela; nas outras faixas, no balão. */
   faixa: AgeBand | null
   placa: ReactNode
+  /**
+   * O desafio final da Faísca: as partes são histórias, com número em vez de estrela. O acerto fica
+   * no balão e a "Próxima história", no pé, sem janela no meio.
+   */
+  desafio?: boolean
   /** O desenho atrás das peças. */
   lugar?: LugarDoPalco
   /** O nome do voltar ("Voltar ao mapa"). */
@@ -77,6 +82,7 @@ export function BarraDaPartida({
         <Rodadas
           feitas={rodadas}
           agora={agora}
+          historias={game.desafio}
           abrir={(rodada) => ({ onClick: () => abrir(rodada), disabled: desligada })}
         />
       }
@@ -86,6 +92,16 @@ export function BarraDaPartida({
     </BarraDoJogo>
   )
 }
+
+/** O botão que leva adiante, no pé e na janela da rodada ganha. */
+export const nomeDoAdiante = (ultima: boolean, desafio = false) =>
+  desafio
+    ? ultima
+      ? 'Terminar'
+      : 'Próxima história'
+    : ultima
+      ? 'Ver as estrelas'
+      : 'Próxima rodada'
 
 /** Na Faísca, cada rodada ganha para um instante: a estrela, o que o Zappy disse e o próximo passo. */
 export function RodadaGanha({
@@ -131,7 +147,7 @@ export function RodadaGanha({
             ocupado={ocupado && 'Guardando'}
             onClick={onProxima}
           >
-            {ultima ? 'Ver as estrelas' : 'Próxima rodada'}
+            {nomeDoAdiante(ultima)}
           </Botao>
           {conta ? (
             <Botao papel="outro" icone={Eye} disabled={ocupado} onClick={onFechar}>

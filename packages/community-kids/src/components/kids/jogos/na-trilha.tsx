@@ -7,6 +7,7 @@ import type { LearnerActivityContent } from '@sistemazero/core/activity-library'
 import { activityLearnerTitle } from '@sistemazero/core/activity-library/activity-title'
 import { Placa } from '@sistemazero/member-shell/components/kids'
 import { LugarDoJogo, type LugarDoPalco } from '@sistemazero/ui/kids/jogo'
+import { Trophy } from 'lucide-react'
 import type { CSSProperties, ReactNode } from 'react'
 import { faiscaParadaDoJogo } from '@/lib/faisca-biblioteca'
 import { MATERIAS, NOME_DO_NIVEL } from '../bibliotecas/dados'
@@ -60,6 +61,8 @@ export type JogoNaTrilha = Readonly<{
   /** A fala da abertura, o nome das rodadas e o texto do adulto. */
   pagina: FaiscaPagina | null
   nome: string
+  /** O desafio final da trilha da Faísca: histórias numeradas, sem mapa e sem próxima parada. */
+  desafio: boolean
   placa: ReactNode
   lugar?: LugarDoPalco
   cores: CSSProperties
@@ -69,8 +72,11 @@ export type JogoNaTrilha = Readonly<{
 export const nomeDoJogo = (titulo: string) =>
   activityLearnerTitle(titulo).replace(/ · Moedinhas e planos$/, '')
 
+const DESAFIO_FINAL = /^Desafio (final|das pequenas escolhas)\b/
+
 export function jogoNaTrilha(titulo: string, mecanica: FaiscaGameMechanic): JogoNaTrilha {
   const parada = faiscaParadaDoJogo(titulo, mecanica)
+  const desafio = !parada && DESAFIO_FINAL.test(titulo)
   const nome = nomeDoJogo(titulo)
   const nivel = parada?.trail.level ?? 'basico'
   const materia = nivel.startsWith('financas-') ? 'financas' : 'matematica'
@@ -83,8 +89,11 @@ export function jogoNaTrilha(titulo: string, mecanica: FaiscaGameMechanic): Jogo
     parada,
     pagina: parada && faiscaPagina(parada.trail.level, parada.stop.number, parada.trail.perfil),
     nome,
+    desafio,
     // Na Faísca a placa tem o número da parada; no Explorador, a matéria e o nível.
-    placa: explorador ? (
+    placa: desafio ? (
+      <Placa nome="Desafio final" cor="noite" icone={Trophy} />
+    ) : explorador ? (
       <Placa
         nome={nome}
         cor={cor}

@@ -1,5 +1,5 @@
 import { clsx } from 'clsx'
-import { Folder, Users } from 'lucide-react'
+import { Check, Folder, Users } from 'lucide-react'
 import type {
   ComponentPropsWithoutRef,
   ComponentPropsWithRef,
@@ -121,40 +121,62 @@ export function ParaOAdulto({
 
 /**
  * As três rodadas. A estrela leva à rodada dela; a de agora tem um aro. A frase "Rodada 2 de 3"
- * aparece do Construtor em diante.
+ * aparece do Construtor em diante. No desafio final cada parte é uma história, e o número dela entra
+ * no lugar da estrela.
  */
 export function Rodadas({
   feitas,
   agora = null,
+  historias = false,
   abrir,
 }: {
   /** Uma por rodada: já ganhou a estrela? */
   feitas: readonly boolean[]
+  historias?: boolean
   /** A rodada aberta, contando de 1. */
   agora?: number | null
   abrir?: (rodada: number) => Ligacao
 }) {
+  const nome = historias ? 'História' : 'Rodada'
+  const numero = (i: number) => (
+    <span className="kz-rodadas__numero" data-feita={feitas[i] || undefined}>
+      {feitas[i] ? <Desenho icone={Check} traco={4} /> : i + 1}
+    </span>
+  )
   return (
     <span className="kz-rodadas">
       {agora ? (
         <b className="kz-rodadas__qual">
-          Rodada {agora} de {feitas.length}
+          {nome} {agora} de {feitas.length}
         </b>
       ) : null}
       {abrir ? (
-        <span role="group" aria-label="Rodadas" className="kz-rodadas__fila">
+        <span role="group" aria-label={`${nome}s`} className="kz-rodadas__fila">
           {feitas.map((feita, i) => (
             <button
               // biome-ignore lint/suspicious/noArrayIndexKey: posição fixa da rodada
               key={i}
               type="button"
               {...abrir(i + 1)}
-              aria-label={`Rodada ${i + 1}${feita ? ', com estrela' : ''}`}
+              aria-label={`${nome} ${i + 1}${feita ? (historias ? ', pronta' : ', com estrela') : ''}`}
               aria-current={i + 1 === agora ? 'step' : undefined}
               className="kz-rodadas__uma"
             >
-              <Estrela cheia={feita} />
+              {historias ? numero(i) : <Estrela cheia={feita} />}
             </button>
+          ))}
+        </span>
+      ) : historias ? (
+        <span
+          role="img"
+          aria-label={`${feitas.filter(Boolean).length} de ${feitas.length} histórias prontas`}
+          className="kz-rodadas__fila"
+        >
+          {feitas.map((_, i) => (
+            // biome-ignore lint/suspicious/noArrayIndexKey: posição fixa da história
+            <span key={i} className="kz-rodadas__uma">
+              {numero(i)}
+            </span>
           ))}
         </span>
       ) : (

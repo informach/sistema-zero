@@ -13,6 +13,7 @@ import {
   BarraDaPartida,
   type FaiscaGameChrome,
   IrParaOMapa,
+  nomeDoAdiante,
   RodadaGanha,
   SairDoJogo,
 } from './faisca-game-chrome'
@@ -73,15 +74,16 @@ export function PartidaDoJogo({
   const restart = useRef<{ key: string; operationId: string } | null>(null)
   const doneBefore = useRef(new Set(view.steps.filter((s) => s.done).map((s) => s.stepId)))
   const naFaisca = game.faixa === 'faisca'
+  const { desafio = false } = game
 
   // Na Faísca, a rodada que acabou de passar abre a janela da estrela (não ao abrir uma tentativa já
-  // andada). Nas outras faixas a estrela aparece na barra e o balão conta.
+  // andada). No desafio e nas outras faixas, a barra marca a rodada e o balão conta.
   useEffect(() => {
     const now = view.steps.filter((entry) => entry.done).map((entry) => entry.stepId)
     const fresh = now.find((stepId) => !doneBefore.current.has(stepId))
     doneBefore.current = new Set(now)
-    if (fresh && naFaisca && estaAberta(view.attempt.state)) setWin(fresh)
-  }, [view.steps, view.attempt.state, naFaisca])
+    if (fresh && naFaisca && !desafio && estaAberta(view.attempt.state)) setWin(fresh)
+  }, [view.steps, view.attempt.state, naFaisca, desafio])
 
   // Quem parou e guardou volta jogando: a pausa da tela de jogo se desfaz sozinha ao abrir.
   // Só a pausa que veio na abertura. A que acabamos de gravar ao sair precisa permanecer.
@@ -147,7 +149,7 @@ export function PartidaDoJogo({
         ocupado={busy && allDone && 'Guardando'}
         onClick={allDone ? concluir : irParaAProxima}
       >
-        {allDone ? 'Ver as estrelas' : 'Próxima rodada'}
+        {nomeDoAdiante(allDone, desafio)}
       </Botao>
     )
   const tela: Omit<TelaDoPlayer, 'conferindo'> = {
@@ -225,9 +227,11 @@ export function PartidaDoJogo({
       ) : panel === 'sair' ? (
         <SairDoJogo
           frase={
-            naFaisca || allDone
-              ? 'O jogo fica guardado.'
-              : `O jogo fica guardado na rodada ${agora}.`
+            desafio
+              ? 'Suas histórias ficam guardadas.'
+              : naFaisca || allDone
+                ? 'O jogo fica guardado.'
+                : `O jogo fica guardado na rodada ${agora}.`
           }
           ocupado={busy}
           onFicar={() => setPanel(null)}
