@@ -1,22 +1,9 @@
 {
-  "documentos": 16,
-  "paginasPDF": 1431,
-  "paginasWord": 1431,
+  "documentos": 15,
+  "paginasPDF": 1405,
+  "paginasWord": 1405,
   "errors": 0,
   "resultados": [
-    {
-      "arquivo": "docs/aulas-interativas/faisca/matematica-olimpica/materiais/apostila.pdf",
-      "pdf": {
-        "paginas": 26,
-        "menorIntervaloRodapePt": 128.23,
-        "errors": []
-      },
-      "word": {
-        "paginas": 26,
-        "menorIntervaloRodapePt": 88.63,
-        "errors": []
-      }
-    },
     {
       "arquivo": "docs/aulas-interativas/explorador/matematica-olimpica/simulados/cadernos-de-prova.pdf",
       "pdf": {

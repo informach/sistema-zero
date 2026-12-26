@@ -1,12 +1,5 @@
 [
   {
-    "band": "faisca",
-    "stem": "apostila",
-    "html": "docs/aulas-interativas/faisca/matematica-olimpica/materiais/apostila.html",
-    "conteudo": "docs/aulas-interativas/faisca/matematica-olimpica/materiais/apostila.conteudo.json",
-    "output": "docs/aulas-interativas/faisca/matematica-olimpica/materiais/apostila.pdf"
-  },
-  {
     "band": "explorador",
     "stem": "cadernos-de-prova",
     "html": "docs/aulas-interativas/explorador/matematica-olimpica/simulados/cadernos-de-prova.html",

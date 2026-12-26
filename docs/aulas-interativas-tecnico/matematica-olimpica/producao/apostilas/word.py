@@ -287,6 +287,9 @@ class Livro:
                 for c, x, cor in zip(linha.cells, [i, a['titulo'], abre(i)], [forte, TINTA, forte]):
                     escreve(c.paragraphs[0], str(x), 11, True, cor, depois=0)
             return
+        # Com poucas aulas por página, o índice cresce para não ficar miúdo no alto da folha.
+        folga = len(d['aulas']) / len(d['indice']) < 24
+        letra, solta = (13.5, 6) if folga else (10.4, 0.6)
         for i, modulos in enumerate(d['indice']):
             self.titulo('O que tem em cada aula' + (' (continuação)' if i else ''), 'Heading 1', TINTA, nova=True, depois=4)
             linhas = []
@@ -297,12 +300,12 @@ class Livro:
                 linhas.append(('\tRespostas do “Sua vez”', d['respostasNa'], forte))
             for texto, pagina, cor in linhas:
                 if pagina is None:
-                    self.texto(texto, tam=12, negrito=True, tinta=cor, antes=4, depois=1, letra='Baloo 2')
+                    self.texto(texto, tam=letra + 1.6, negrito=True, tinta=cor, antes=10 if folga else 4, depois=3 if folga else 1, letra='Baloo 2')
                     continue
-                p = self.texto(texto, tam=10.4, negrito=True, tinta=TINTA, depois=0.6)
+                p = self.texto(texto, tam=letra, negrito=True, tinta=TINTA, depois=solta)
                 p.paragraph_format.tab_stops.add_tab_stop(Cm(0.9))
                 p.paragraph_format.tab_stops.add_tab_stop(Cm(LARGURA), WD_TAB_ALIGNMENT.RIGHT, WD_TAB_LEADER.DOTS)
-                escreve(p, f'\t{pagina}', 10.4, True, cor, depois=0.6)
+                escreve(p, f'\t{pagina}', letra, True, cor, depois=solta)
 
     def frente(self, a, n, forte, clara):
         e = self.menor.get(len(self.trechos), 1)
