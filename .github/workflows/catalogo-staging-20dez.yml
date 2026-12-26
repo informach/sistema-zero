@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   catalogo:
-    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == '7d8f8345de637954bdf34767f7f7e2dc68237f99'
+    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == '5631a7e85acd3735e450a314f2d88f6c8098f8db'
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
@@ -193,12 +193,67 @@ jobs:
            metrics.retirar=prev.blocks.filter(b=>b.action==='remove'||b.action==='retire').length
            metrics.secoes=prev.removedSections.length
            if(phase==='ler')return {...metrics,snapshot}
-           throw Error('leitura')
+           if(phase==='checar'){check(metrics.novo==='ok'&&metrics.publico,'pendente');return metrics}
+            check(phase==='publicar'&&proof===snapshot,'concorrencia')
+           check(same(base,was)||same(base,next),'originais')
+           const end=2
+           const qty=3
+           check(next.blocks.length===qty+1&&videos.length===qty&&next.blocks.every((b,i)=>i===end?b.content.kind==='interactive':video(b)),'estrutura')
+           check(same(fixed(was),fixed(pub))||same(fixed(next),fixed(pub)),'publico')
+           check(same({...was,title:next.title,blocks:was.blocks.map((b,i)=>i===end?next.blocks[i]:b)},next),'escopo')
+           check(same(pub.blocks.map(b=>b.id),next.blocks.map(b=>b.id)),'blocos')
+           const remanejamento=false
+           check(metrics.retirar===(remanejamento?2:0)&&metrics.secoes===(remanejamento?1:0),'troca')
+           check(metrics.ids===1&&videos.every(v=>same(v.content,videos[0].content)),'midia')
+           const id=new URL(videos[0].content.src).pathname.match(/^\/video\/(\d{6,12})$/)?.[1]
+           check(id,'vimeo')
+           const update=async(change)=>{
+            const r=await call(path,'PATCH',{change,operationId:crypto.randomUUID(),expectedRevision:d.revision})
+            const fresh=await call(path)
+            check(fresh.revision===r.revision,'concorrencia')
+            d=fresh
+           }
+           const apply=async target=>{
+            if(target.title!==d.document.title)await update({type:'metadata',title:target.title,slug:d.document.slug,estimatedMinutes:d.document.estimatedMinutes})
+            const order=x=>x.blocks.map(b=>b.id)
+            check(same(order(d.document),order(target))&&same(d.document.sections,target.sections),'ordem')
+            for(const b of target.blocks){
+             if(!same(b,d.document.blocks.find(x=>x.id===b.id))){
+              check(['interactive','video'].includes(b.content.kind),'tipo')
+              await update({type:'block',block:b})
+             }
+            }
+            if(!same(target.plannedVideos,d.document.plannedVideos))await update({type:'planned-videos',plannedVideos:target.plannedVideos})
+            check(same(d.document,target),'documento')
+           }
+           const goal=structuredClone(pub)
+           goal.title=next.title
+           goal.blocks[end]=next.blocks[end]
+           const expect=structuredClone(goal)
+           goal.plannedVideos=next.plannedVideos.map(v=>{
+            const idx=next.blocks.findIndex(b=>b.id===v.blockId)
+            check(idx>=0&&video(goal.blocks[idx]),'vinculo')
+            return {...v,blockId:goal.blocks[idx].id,videoId:id}
+           })
+           const command=()=>({operationId:crypto.randomUUID(),expectedRevision:d.revision,readyVideoIds:[id]})
+           try{
+             stage='preparar';await apply(goal)
+             stage='validar';const issues=await call(path+'/validate','POST',command())
+             check(Array.isArray(issues)&&!issues.length,'editorial')
+             stage='publicar';d=await call(path+'/publish','POST',command())
+           }finally{
+             const prior=stage;stage='rascunho';await apply(next);stage=prior
+           }
+           stage='confirmar'
+           check(same(await live(),expect)&&same((await call(path)).document,next),'final')
+           return {confirmed:true,v:metrics.n}
+
+
            }catch(e){const msg=String(e.message)
              const tokens=Array.from(new Set(msg.match(/(?:[A-Z][A-Z_]{4,}|[Aa]postila|arquivo|[Vv]ídeo|materia(?:is|l)|[Bb]loco|[Aa]nexo|certificado|[Rr]evisão|[Ss]eção|c[oó]digo|[Cc]urso|[Ll]ivro|[Aa]ula|[Aa]utor|qualifica[çc]|[Rr]ascunho|publicar|[Cc]onflito|[Tt]ipo|[Vv]inculad|[Hh]istórico|[Pp]rogresso|[Oo]brigatóri|[Qq]uiz|[Vv]ersão|[Ee]strutura|[Mm]ídia|[Rr]emov|[Tt]rocar|[Dd]uplicad|[Cc]ampo|[Ee]xcede|[Rr]eferência)/gu)??[])).slice(0,17)
              return {error:stage,tokens,detail:/^[a-z]{3,26}$/.test(e.message)?e.message:e.message.match(/ (\d{3}) /)?.[1]??e.name}}
           }
-          const phase='ler'
+          const phase='publicar'
           const paths=["docs/aulas-interativas/explorador/matematica-olimpica/aulas/10-caminhos.manifesto.json", "docs/aulas-interativas/explorador/matematica-olimpica/aulas/11-composicao-de-figuras.manifesto.json", "docs/aulas-interativas/explorador/matematica-olimpica/aulas/12-padroes-iniciais.manifesto.json"]
           const rows=[]
           for(const file of paths){
@@ -210,6 +265,21 @@ jobs:
            console.log('EX24 comparar',slug,lesson,JSON.stringify(result))
            if(result.error)process.exitCode=1
            else if(result.novo!=='ok'||!result.publico)rows.push({...row,proof:snapshot})
+          }
+          if(phase==='publicar'&&!process.exitCode){
+           for(const row of rows.reverse()){
+            const r=course({...row,phase})
+            console.log('EX24 publicar',row.slug,row.lesson,JSON.stringify(r))
+            if(!r.confirmed)process.exitCode=1
+           }
+          }
+          if(!process.exitCode){
+           for(const file of paths){
+            const old=read('antes/'+file),current=read('novo/'+file)
+            const result=course({slug:current.courseSlug,lesson:current.lessonSlug,old,current,phase:'checar'})
+            console.log('EX24 conferir',current.lessonSlug,JSON.stringify(result))
+            if(!result.publico||result.novo!=='ok')process.exitCode=1
+           }
           }
           console.log('EX24 total',paths.length,rows.length)
           NODE
