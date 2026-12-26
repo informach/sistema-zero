@@ -1,5 +1,5 @@
 import { clsx } from 'clsx'
-import { Check, RotateCcw } from 'lucide-react'
+import { ArrowRight, Check, RotateCcw } from 'lucide-react'
 import type { ComponentPropsWithoutRef, ReactNode } from 'react'
 import { Botao } from '../botao'
 import { Desenho } from '../icone'
@@ -52,12 +52,20 @@ export function AberturaDoJogo({
   )
 }
 
-/** "Veja como joga": o jogo de verdade numa tela pequena, que joga sozinho uma vez. */
+/** O que o botão da telinha faz ou, no jogo em texto, os atributos dele. */
+type AoTocar = (() => void) | Readonly<Record<string, unknown>>
+const aoTocar = (toque: AoTocar) => (typeof toque === 'function' ? { onClick: toque } : toque)
+
+/**
+ * "Veja como joga": o jogo de verdade numa tela pequena, que joga sozinho uma vez. Do Construtor em
+ * diante ela mostra um exemplo, e a pessoa passa os passos no tempo dela.
+ */
 export function Telinha({
   titulo = 'Veja como joga',
   legenda,
   lugar,
   deNovo,
+  proximo,
   className,
   children,
   ...resto
@@ -67,21 +75,25 @@ export function Telinha({
   legenda?: ReactNode
   /** O mesmo lugar do palco da rodada. */
   lugar?: LugarDoPalco
-  /** O que o "Ver de novo" faz ou, no jogo em texto, os atributos dele. */
-  deNovo: (() => void) | Readonly<Record<string, unknown>>
+  /** "Ver de novo". */
+  deNovo?: AoTocar
+  /** "Próximo passo", no lugar dele enquanto o exemplo não acabou. */
+  proximo?: AoTocar
   children: ReactNode
 } & Omit<ComponentPropsWithoutRef<'figure'>, 'children'>) {
   return (
     <figure {...resto} aria-label={titulo} className={clsx('kz-telinha', className)}>
       <figcaption className="kz-telinha__alto">
         <b className="kz-nome">{titulo}</b>
-        <Botao
-          {...(typeof deNovo === 'function' ? { onClick: deNovo } : deNovo)}
-          papel="outro"
-          icone={RotateCcw}
-        >
-          Ver de novo
-        </Botao>
+        {proximo ? (
+          <Botao {...aoTocar(proximo)} papel="outro" icone={ArrowRight} iconeNoFim>
+            Próximo passo
+          </Botao>
+        ) : deNovo ? (
+          <Botao {...aoTocar(deNovo)} papel="outro" icone={RotateCcw}>
+            Ver de novo
+          </Botao>
+        ) : null}
       </figcaption>
       <div className="kz-telinha__palco">
         <LugarAtras lugar={lugar} />

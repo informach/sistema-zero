@@ -470,6 +470,8 @@ export function mountFinance(element, host) {
     first = null,
     reason = -1,
     demo = false,
+    // Na primeira vez no jogo, o exemplo aparece na abertura, antes da rodada.
+    abrindo = false,
     saved,
     timer,
     record = '',
@@ -538,7 +540,8 @@ export function mountFinance(element, host) {
   function enter(j, i) {
     silence()
     clearTimeout(timer)
-    demo = false
+    demo = abrindo = false
+    const primeiraVez = range3.every((q) => !won(j, q) && !book.draft[j + '-' + q])
     n = j
     r = i ?? resume(n)
     m = modelOf(games[n - 1].rounds[r])
@@ -580,6 +583,7 @@ export function mountFinance(element, host) {
     host.onRound?.(r)
     paint()
     aoTopo()
+    if (primeiraVez && quadro) startDemo(true)
     if (!field) $('back').focus({ preventScroll: true })
   }
   function aoTopo() {
@@ -1016,6 +1020,7 @@ export function mountFinance(element, host) {
       telaDoQuadro({
         parte: partes.filter((inicio) => inicio <= n).length - 1,
         nome: DATA[n - 1][0],
+        crianca: true,
         caderno: inventor ? 'diario' : intermediate ? 'caderno' : undefined,
         rodada: r,
         nomesDasRodadas: levels,
@@ -1025,6 +1030,7 @@ export function mountFinance(element, host) {
           de: demoEnd() + 1,
           fala: reais(demoText()),
           pausado: paused,
+          abertura: abrindo,
         },
         temExemplo: !demo && phase === 'work',
         ganhou,
@@ -2082,9 +2088,10 @@ export function mountFinance(element, host) {
     if (a === 'voice' || a === 'prompt') return say(a === 'prompt' ? pergunta() : doBalao())
     if (a === 'endDemo') return endDemo(true)
     if (a === 'againDemo') {
-      const voice = narrated
+      const voice = narrated,
+        abertura = abrindo
       endDemo(false)
-      startDemo()
+      startDemo(abertura)
       if (voice) run('tell')
       return
     }
@@ -2286,7 +2293,7 @@ export function mountFinance(element, host) {
     const scene = games[n - 1].rounds[r]
     return modelOf({ ...scene, ...change, visual: { ...scene.visual, ...change.visual } })
   }
-  function startDemo() {
+  function startDemo(abertura = false) {
     saved = {
       S,
       first,
@@ -2302,7 +2309,8 @@ export function mountFinance(element, host) {
     }
     demo = true
     stage = 0
-    paused = false
+    // Na abertura quem passa os passos é a pessoa.
+    paused = abrindo = abertura
     narrated = false
     // O exemplo nunca passa pela resposta da rodada (tests/activity-games-exemplos-financas.test.ts
     // no core): ou para antes da decisão, ou roda num caso próprio, com outros números.
@@ -2454,7 +2462,7 @@ export function mountFinance(element, host) {
   function endDemo(redraw) {
     silence()
     clearTimeout(timer)
-    demo = false
+    demo = abrindo = false
     ;({ S, first, phase, historyList, msg, tone, reason, record, chosen, m } = saved)
     if (redraw) {
       paint()

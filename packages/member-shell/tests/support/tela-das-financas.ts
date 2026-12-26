@@ -20,3 +20,9 @@ export function lerTela(raiz: ShadowRoot | null) {
     temVerDeNovo: () => !!raiz?.querySelector('[data-do="againDemo"]'),
   }
 }
+
+/** Na primeira vez no jogo a abertura vem antes: o "Vamos!" dela leva à rodada. */
+export function passarAbertura(raiz: ShadowRoot | null) {
+  if (raiz?.querySelector('.kz-telinha'))
+    raiz.querySelector<HTMLElement>('[data-do="endDemo"]')?.click()
+}

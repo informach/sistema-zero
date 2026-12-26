@@ -67,7 +67,7 @@ async function abrir(tier: FinanceEdition, acao: string) {
 
 test('cada botão do mapa abre a janela dele, com título, e ela avisa quando fecha', async () => {
   const falhas: string[] = []
-  for (const [tier, acoes] of Object.entries(JANELAS) as [FinanceEdition, string[]][])
+  for (const [tier, acoes] of Object.entries(JANELAS) as [FinanceEdition, readonly string[]][])
     for (const acao of acoes) {
       const { janela, chamadas, raiz, sair } = await abrir(tier, acao)
       const onde = `${tier} ${acao}`

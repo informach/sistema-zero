@@ -60,14 +60,40 @@ describe.each(niveis)('Computação, %s %s', (faixa, nivel) => {
     expect(nomeNaBarra(tela)).toBe(nomes(tela)[1])
     const principal = 'main :is(.kz-pe-do-jogo__acao, .kz-abertura__acao) .kz-botao'
     expect(tela.page.querySelectorAll(principal).length).toBe(1)
-    // Na Faísca o jogo abre no "Veja como joga", e é o Vamos que começa a rodada.
-    if (faixa === 'faisca') await tocar(tela, 'play')
+    // Na primeira vez o jogo abre na abertura, e é o "Vamos!" que começa a rodada.
+    if (faixa !== 'explorador') await tocar(tela, 'play')
     await tocar(tela, 'map')
     if (tela.page.querySelector('dialog[open]')) await tocar(tela, 'map')
     const mapa = doTipo(tela, 'mapa').at(-1) as unknown as { ultima: number }
     expect(mapa.ultima).toBe(2)
     expect(tela.page.querySelector('main')?.hidden).toBe(true)
   })
+
+  if (faixa !== 'faisca' && faixa !== 'explorador')
+    test('a primeira vez abre com o exemplo e as rodadas; depois do "Vamos!", o jogo volta direto', async () => {
+      const tela = await abrir(faixa, nivel)
+      const naAbertura = () => !!tela.page.querySelector('main .kz-telinha')
+      tela.responder({ type: 'jogar', jogo: 0 })
+      await tela.esperar()
+      expect(naAbertura()).toBe(true)
+      expect(tela.recado().texto).toStartWith('Exemplo: ')
+      const rodadas = Array.from(
+        tela.page.querySelectorAll('.kz-nomes-das-rodadas li b'),
+        (b) => b.textContent,
+      )
+      expect(JSON.stringify(rodadas)).toBe(
+        String(tela.correr('JSON.stringify(games[0].rounds.map(([nome]) => nome))')),
+      )
+      expect(tela.page.querySelector('main .palco')?.hasAttribute('inert')).toBe(true)
+      expect(tela.botao('play')?.textContent).toBe('Vamos!')
+      await tocar(tela, 'play')
+      expect(naAbertura()).toBe(false)
+      expect(tela.page.querySelector('main .palco')?.hasAttribute('inert')).toBe(false)
+      await tocar(tela, 'map')
+      tela.responder({ type: 'jogar', jogo: 0 })
+      await tela.esperar()
+      expect(naAbertura()).toBe(false)
+    })
 
   test('Desfazer volta uma jogada, e também o Recomeçar', async () => {
     const tela = await abrir(faixa, nivel, 0)

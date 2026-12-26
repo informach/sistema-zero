@@ -741,15 +741,12 @@ function nextGame() {
   if (g < 0) menu()
   else resumeGame(g)
 }
-function worked() {
+/** Ver o exemplo conta como ajuda, igual à dica. */
+function exemploVisto() {
   book.aid ??= {}
   book.aid[id] = true
   book.examples ??= {}
   book.examples[id] = true
-  save()
-  const [name, q, math, ex] = workedData()
-  openBox(`<div class="workedR"><div class="labelR">${ui['book-open']} Exemplo resolvido</div><h2>${name}</h2><p><strong>1. Leia.</strong> ${q}</p><p><strong>2. Resolva.</strong></p><div class="calcExample">${math}</div><p><strong>3. Entenda.</strong> ${ex}</p>
- <div class="taskR"><strong>Agora, na sua atividade</strong><p>${esc(D.q)}</p>${firstHint() || D.hint}</div><div class="flex"><button class="voiceR" onclick="say(this.closest('.workedR').innerText.split('Ouvir exemplo')[0])">${ui['volume-2']} Ouvir exemplo</button><button class="primary" onclick="library.close()">Voltar à atividade</button></div></div>`)
 }
 function addSupports() {
   const side = get('question').parentElement

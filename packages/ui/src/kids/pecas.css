@@ -8718,6 +8718,14 @@
     background: var(--sz-card);
     color: var(--sz-ink);
   }
+  /* Do Construtor em diante a telinha é o palco da rodada, menor, só para olhar: quem acha o tamanho é
+     o `caberNaTelinha`. */
+  [data-band]:not([data-band="faisca"], [data-band="explorador"]) .kz-telinha__palco [data-fica] {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    zoom: 0.75;
+  }
   .kz-telinha__legenda {
     margin: 0;
     font-weight: 900;
@@ -8782,8 +8790,27 @@
       align-content: start;
     }
   }
-  /* No tablet as rodadas ficam lado a lado: a telinha e o botão continuam à vista. */
+  /* No tablet o Zappy fica ao lado do balão, as rodadas ficam lado a lado e a telinha pega o resto
+     da altura: ela e o botão continuam à vista. */
   @container kz-jogo (40rem <= width < 56.25rem) {
+    .kz-abertura,
+    [data-band="faisca"] .kz-abertura {
+      grid-template-rows: auto minmax(0, 1fr);
+      align-content: stretch;
+    }
+    .kz-abertura .kz-balao--cima {
+      flex-direction: row;
+      align-items: center;
+    }
+    [data-band] .kz-abertura .kz-balao--cima .kz-balao__caixa {
+      flex: 1;
+    }
+    [data-band] .kz-abertura .kz-balao--cima .kz-balao__caixa::before {
+      top: 50%;
+      left: -11px;
+      margin-top: -11px;
+      box-shadow: calc(var(--fx-contorno) * -1) var(--fx-contorno) 0 0 var(--sz-line);
+    }
     .kz-nomes-das-rodadas {
       flex-direction: row;
     }
@@ -8793,7 +8820,7 @@
       min-width: 0;
     }
     .kz-telinha__palco {
-      min-height: var(--kz-telinha, 34dvh);
+      min-height: var(--kz-telinha, min(34dvh, 15rem));
     }
     [data-band="faisca"] .kz-abertura .kz-balao > .kz-figura {
       width: calc(var(--fx-zappy) * 1.5);
@@ -8803,6 +8830,12 @@
   @container kz-jogo (width < 40rem) {
     .kz-telinha__palco {
       min-height: min(18rem, 30dvh);
+    }
+    /* Do Construtor em diante a lista das rodadas sai, para o "Vamos!" ficar perto. */
+    [data-band]:not([data-band="faisca"], [data-band="explorador"])
+      .kz-abertura__convite
+      > .kz-folha {
+      display: none;
     }
   }
   @media (prefers-reduced-motion: no-preference) {

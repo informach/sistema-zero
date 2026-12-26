@@ -17,7 +17,7 @@ const tela = {
   /** Depois da terceira estrela: a festa no lugar do palco. */
   fim: false,
   aviso: null,
-  /** O exemplo aberto: `{ passo, total, fala }`. */
+  /** O exemplo aberto: `{ passo, total, fala }`. Na primeira vez no jogo, com `abertura`. */
   exemplo: null,
   /** No Construtor, o outro caso da mesma rodada: `{ nome, caso }`. */
   maisUm: null,
@@ -72,6 +72,7 @@ function peDoJogo() {
         ? { nome: 'Próxima parada', papel: 'seguir', liga: { onclick: 'proximaParada()' } }
         : undefined,
     }
+  if (exemplo?.abertura) return {}
   if (exemplo)
     return {
       botoes: [
@@ -155,21 +156,15 @@ function peDoJogo() {
 function apoiosDaBarra() {
   if (tela.fim || tela.exemplo) return []
   const calculadora = typeof calculator === 'function'
-  const exemplo =
-    typeof exemplos !== 'undefined'
-      ? 'abrirExemplo()'
-      : typeof worked === 'function'
-        ? 'worked()'
-        : null
   return [
-    ...(exemplo && !ganhou()
+    ...(temExemplo && !ganhou()
       ? [
           {
             nome: 'Ver exemplo',
             nomeNoPe: 'Exemplo',
             papel: 'outro',
             icone: 'ver',
-            liga: { onclick: exemplo },
+            liga: { onclick: 'abrirExemplo()' },
           },
         ]
       : []),
@@ -258,30 +253,58 @@ function pintar() {
                   ],
             },
           }
-        : {
-            fala: {
-              zappy: exemplo ? moldura.imagens.zappy.speaking : jeitoDoZappy(),
-              pergunta: `<span id="normal" tabindex="-1">${limpo(exemplo ? exemplo.fala : perguntaDaTela())}</span>`,
-              resposta: exemplo
-                ? null
-                : resposta && {
-                    tipo: resposta.tipo,
-                    texto: `<span id="feedback">${limpo(resposta.texto)}</span>`,
-                  },
-              ouvir: ouvir('speak()'),
-            },
-            lugar: lugarDoJogo(),
-            palco: '<article data-fica></article>',
-            solto: true,
-            aviso: exemplo
-              ? { icone: 'ver', texto: `Exemplo, passo ${exemplo.passo + 1} de ${exemplo.total}` }
-              : tela.aviso,
-          }),
+        : exemplo?.abertura
+          ? abertura(exemplo)
+          : {
+              fala: {
+                zappy: exemplo ? moldura.imagens.zappy.speaking : jeitoDoZappy(),
+                pergunta: `<span id="normal" tabindex="-1">${limpo(exemplo ? exemplo.fala : perguntaDaTela())}</span>`,
+                resposta: exemplo
+                  ? null
+                  : resposta && {
+                      tipo: resposta.tipo,
+                      texto: `<span id="feedback">${limpo(resposta.texto)}</span>`,
+                    },
+                ouvir: ouvir('speak()'),
+              },
+              lugar: lugarDoJogo(),
+              palco: '<article data-fica></article>',
+              solto: true,
+              aviso: exemplo
+                ? { icone: 'ver', texto: `Exemplo, passo ${exemplo.passo + 1} de ${exemplo.total}` }
+                : tela.aviso,
+            }),
       ...peDoJogo(),
     }),
   )
   const vaga = get('tela').querySelector('article[data-fica]')
   if (vaga && vaga !== palco) vaga.replaceWith(palco)
+}
+
+/** A primeira vez no jogo: o convite, e o exemplo numa tela pequena. */
+function abertura({ passo, total, fala }) {
+  const ultimo = passo === total - 1
+  const { convite, abertura } = moldura.abertura({
+    crianca: /^(Construtor|Inventor)$/.test(moldura.onde.faixa),
+    vamos: { id: 'check', onclick: 'fecharExemplo()' },
+    telinha: {
+      palco: '<article data-fica></article>',
+      titulo: `Exemplo, passo ${passo + 1} de ${total}`,
+      legenda: limpo(fala),
+      ...(ultimo
+        ? { deNovo: { onclick: 'verPasso(0)' } }
+        : { proximo: { onclick: 'verPasso(1)' } }),
+    },
+  })
+  return {
+    fala: {
+      zappy: moldura.imagens.zappy.speaking,
+      pergunta: `<span id="normal" tabindex="-1">${convite}</span>`,
+      ouvir: ouvir('speak()'),
+    },
+    lugar: lugarDoJogo(),
+    abertura,
+  }
 }
 
 /** O que o Zappy responde. `como`: 1 ou nada quando ainda não deu, 2 ou `true` no acerto. */
@@ -305,7 +328,21 @@ function pedirDica() {
 // ── Ver exemplo ──
 // Um caso parecido, com outro número, resolvido em três passos. O desenho é o do próprio jogo: só
 // enquanto desenha, ele recebe o caso do exemplo; depois volta tudo o que era da criança. Por isso o
-// exemplo não muda a resposta nem a montagem dela. Cada nível guarda os seus no `exemplos.js`.
+// exemplo não muda a resposta nem a montagem dela. Cada nível guarda os seus no `exemplos.js`. No
+// Realizador o exemplo é escrito, um para cada pergunta: o caso e, depois, a conta explicada.
+const temExemplo = typeof exemplos !== 'undefined' || typeof workedData === 'function'
+function exemploDaVez() {
+  if (typeof exemplos !== 'undefined') return exemplos[game]
+  const [nome, q, conta, explica] = workedData()
+  const cartao = (resto = '') =>
+    `<div class="exemploEscrito"><h2>${limpo(nome)}</h2><p>${limpo(q)}</p>${resto}</div>`
+  return {
+    passos: [
+      { fala: 'Leia o caso e pense por onde começar.', quadro: cartao() },
+      { fala: explica, quadro: cartao(`<strong>${limpo(conta)}</strong>`) },
+    ],
+  }
+}
 
 /** Do Inventor ao Realizador, o desenho é o texto que `tool` (ou `desk`) devolve. */
 function desenhoDoExemplo(caso, passo) {
@@ -346,15 +383,15 @@ function desenhoDoExemploNoConstrutor(caso, passo) {
   }
 }
 function mostrarPasso(n) {
-  const { q, passos: partes, ...resto } = exemplos[game]
-  const caso = { q, passos: partes, ...resto }
-  const passo = partes[n]
+  const caso = exemploDaVez()
+  const passo = caso.passos[n]
   Object.assign(tela.exemplo, { passo: n, fala: passo.fala })
-  const quadro = (doConstrutor ? desenhoDoExemploNoConstrutor : desenhoDoExemplo)(caso, passo)
-  get('board').innerHTML = quadro
+  const desenho = doConstrutor ? desenhoDoExemploNoConstrutor : desenhoDoExemplo
+  get('board').innerHTML = passo.quadro ?? desenho(caso, passo)
   get('board').inert = true
   get('question').textContent = ''
-  get('instruction').textContent = q
+  // O exemplo escrito já traz a pergunta no quadro.
+  get('instruction').textContent = passo.quadro ? '' : caso.q
   get('answer').innerHTML = get('tray').innerHTML = ''
   pintar()
 }
@@ -364,19 +401,23 @@ function verPasso(para) {
   mostrarPasso(para ? Math.min(total - 1, Math.max(0, passo + para)) : 0)
   send({ type: 'stopNarration' })
 }
-function abrirExemplo() {
+function abrirExemplo(abertura = false) {
   if (tela.conferindo) return
-  // Ver o exemplo conta como ajuda, igual à dica.
-  if (doConstrutor) {
-    if (!won) helped = true
-    remember()
-  } else {
-    if (!win) S.helped = true
-    save()
+  // Ver o exemplo conta como ajuda, igual à dica. O da abertura não: ele aparece para todo mundo.
+  if (!abertura) {
+    if (doConstrutor) {
+      if (!won) helped = true
+      remember()
+    } else {
+      if (typeof exemploVisto === 'function') exemploVisto()
+      else if (!win) S.helped = true
+      save()
+    }
   }
   tela.exemplo = {
+    abertura,
     passo: 0,
-    total: exemplos[game].passos.length,
+    total: exemploDaVez().passos.length,
     // O que estava na tela volta quando o exemplo fecha.
     antes: { resposta: tela.resposta, aviso: tela.aviso, rolagem: palco.scrollTop },
   }
@@ -510,7 +551,11 @@ function receber({ data }) {
   else if (data?.type !== 'janela') result(data)
 }
 const abrirJogo = (numero) => {
-  if (Number.isInteger(numero) && games[numero - 1]) resumeGame(numero - 1)
+  const jogo = numero - 1
+  if (!Number.isInteger(numero) || !games[jogo]) return
+  const primeiraVez = !book.last[jogo] && !games[jogo].slice(1, 4).flat().some(complete)
+  resumeGame(jogo)
+  if (primeiraVez && temExemplo) abrirExemplo(true)
 }
 // O jogo pedido no endereço (`?jogo=NN`), depois que o nível leu a primeira mensagem.
 window.addEventListener('message', ({ source, data }) => {

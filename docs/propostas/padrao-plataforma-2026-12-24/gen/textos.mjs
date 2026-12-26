@@ -298,6 +298,7 @@ ${tabela(['Peça', 'Estreita', 'Celular'], [
   ['Mapa', 'Duas ilhas por linha, ou uma quando ela tem muitas paradas', 'Uma ilha por linha, com as paradas em duas colunas. Só a ilha da parada de agora fica aberta; as outras mostram o nome e quantas já foram, e abrem com um toque'],
   ['Convite do mapa', 'Igual', 'Ocupa a largura toda'],
   ['Palco do jogo', 'As duas colunas viram uma embaixo da outra. Se assim não couber, ficam lado a lado, menores: o palco escolhe o jeito que cabe', 'Igual. As peças encolhem até o alvo de 44; depois disso o palco rola para baixo, nunca para o lado'],
+  ['Abertura do jogo', 'O Zappy ao lado da fala, os nomes das rodadas lado a lado, e a telinha pega o resto da altura', 'A fala em cima, a telinha embaixo e o "Vamos!" no fim. Do Construtor em diante, os nomes das rodadas saem. O jogo diminui até caber inteiro na telinha'],
   ['Pé do jogo', 'Os apoios quebram em duas linhas se preciso; a ação fica no fim', 'Duas colunas de botões, todos com desenho e palavra; a ação fica por último, à direita ou na linha toda'],
   ['Lista de paradas', 'Uma coluna de lugares', 'Até o Explorador, os filtros ficam à vista em duas colunas; do Construtor em diante, viram um botão só, que abre a lista do aparelho'],
 ])}

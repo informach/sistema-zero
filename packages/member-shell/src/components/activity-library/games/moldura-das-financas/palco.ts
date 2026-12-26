@@ -85,6 +85,10 @@ export const TELA_DAS_FINANCAS = `
   #palco { padding: 0.75rem; overflow: visible; }
 }
 
+/* Na telinha da abertura fica só o brinquedo: o que ele mostra está escrito embaixo dela. */
+.kz-telinha #inside { grid-template-columns: minmax(0, 1fr); justify-items: center; }
+.kz-telinha .side { display: none; }
+
 /* ── As janelas que o jogo desenha ── */
 .kz-janela__titulo > .pic {
   flex: none;

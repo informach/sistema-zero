@@ -52,14 +52,39 @@ export type FimDeUmJogo = {
 export type AberturaDeUmJogo = {
   /** O nome de cada rodada, na ordem. Sem eles (Faísca), o Zappy fica em cima da fala. */
   nomes?: readonly string[]
-  /** O jogo de verdade numa tela pequena, que joga sozinho uma vez. */
-  telinha: { palco: string; legenda: string; deNovo: Liga }
+  /** O jogo de verdade numa tela pequena: joga sozinho uma vez ou mostra o exemplo, passo a passo. */
+  telinha: { palco: string; titulo?: string; legenda?: string; deNovo?: Liga; proximo?: Liga }
   /** "Vamos!", o único botão amarelo. */
   acao: BotaoDoJogo
   /** A telinha acabou: a mãozinha (um `<svg>`) aponta o botão. */
   chamando?: boolean
   mao?: string
 }
+
+/**
+ * A primeira vez num jogo, do Construtor em diante: o convite, os nomes das rodadas e o exemplo numa
+ * tela pequena, antes da primeira rodada. Depois disso o jogo abre onde a pessoa parou.
+ */
+export const aberturaComExemplo = <Telinha,>({
+  crianca,
+  vamos,
+  ...abertura
+}: {
+  /** No Construtor e no Inventor a frase é para criança. */
+  crianca: boolean
+  /** Os atributos do "Vamos!". */
+  vamos: Liga
+  nomes?: readonly string[]
+  /** Em Educação financeira ela vai sem o `palco`, que é o do próprio jogo. */
+  telinha: Telinha
+}): {
+  convite: string
+  abertura: Pick<AberturaDeUmJogo, 'nomes' | 'acao'> & { telinha: Telinha }
+} => ({
+  convite: crianca ? 'Veja o exemplo. Depois é a sua vez!' : 'Veja o exemplo antes de começar.',
+  abertura: { ...abertura, acao: { nome: 'Vamos!', papel: 'seguir', liga: vamos } },
+})
+
 export type Jogo = {
   onde: Onde
   nome: string
@@ -139,7 +164,13 @@ const AAbertura = ({
     chamando={chamando}
     mao={mao ? <Cru html={mao} /> : null}
     telinha={
-      <Telinha lugar={lugar} legenda={<Cru html={telinha.legenda} />} deNovo={telinha.deNovo}>
+      <Telinha
+        titulo={telinha.titulo}
+        lugar={lugar}
+        legenda={telinha.legenda ? <Cru html={telinha.legenda} /> : null}
+        deNovo={telinha.deNovo}
+        proximo={telinha.proximo}
+      >
         <Cru html={telinha.palco} />
       </Telinha>
     }

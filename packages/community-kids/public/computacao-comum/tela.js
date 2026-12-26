@@ -237,8 +237,8 @@ let id = -1,
   speaking = false,
   pending = null,
   saving = false,
-  /** A `nivel.abertura` está na tela. */
-  abrindo = false,
+  /** A abertura que está na tela: a do nível ou a do exemplo. */
+  abrindo = null,
   /** Depois da terceira estrela: a festa no lugar do palco. */
   fim = false,
   aviso = null,
@@ -412,7 +412,7 @@ function pintar() {
     numero: naFaisca ? id + 1 : undefined,
     voltar: { liga: { 'data-go': 'map' }, rotulo: 'Voltar ao mapa', desligado: saving },
   }
-  if (abrindo) moldura.por(root, moldura.tela({ ...barra, ...nivel.abertura.tela() }))
+  if (abrindo) moldura.por(root, moldura.tela({ ...barra, ...abrindo.tela() }))
   else pintarRodada(barra)
   const vaga = root.querySelector('[data-fica]')
   if (vaga && vaga !== palco) vaga.replaceWith(palco)
@@ -468,6 +468,7 @@ function render() {
   const antes = document.activeElement?.dataset.go
   pintar()
   const parado = busy || !!pending
+  palco.inert = abrindo === COM_EXEMPLO
   palco.className = 'do-jogo palco ' + nivel.cor() + ' ' + nivel.classe() + (s.won ? ' won' : '')
   const botoes = parado ? [] : nivel.noPalco()
   palco.innerHTML =
@@ -526,6 +527,12 @@ let jeito = { onde: '', qual: 0 }
 function fit() {
   const a = palco.querySelector('.arena')
   if (!a?.clientHeight) return
+  if (!pequenos) moldura.caber(palco)
+  if (abrindo === COM_EXEMPLO) {
+    a.style.removeProperty('--fit')
+    a.toggleAttribute('data-lado', a.clientWidth > a.clientHeight)
+    return moldura.caber(palco, a, ...a.children)
+  }
   if (innerWidth < 640 || innerWidth > innerHeight)
     return encaixar(a, innerWidth < innerHeight ? 0.9 : 0.8)
   // Na mesma rodada a arrumação só muda quando deixa de caber.
@@ -568,16 +575,63 @@ function persist() {
   save()
 }
 function enter(n) {
+  const primeiraVez = !data.stars[n] && !data.drafts[n]
   id = n
-  abrindo = !!nivel.abertura
-  if (!abrindo) return jogar()
-  fim = false
-  nivel.abertura.abrir()
+  if (nivel.abertura) {
+    abrindo = nivel.abertura
+    fim = false
+    return abrindo.abrir()
+  }
+  jogar(!pequenos && primeiraVez && games[n].exemplos ? COM_EXEMPLO : null)
+}
+/**
+ * A primeira vez num jogo, do Construtor em diante: o exemplo na fala do Zappy e a rodada 1 numa tela
+ * pequena, só para olhar. Depois disso o jogo abre onde a pessoa parou.
+ */
+const COM_EXEMPLO = {
+  tela() {
+    const { convite, abertura } = moldura.abertura({
+      crianca: /^(construtor|inventor)$/.test(document.documentElement.dataset.band),
+      vamos: { 'data-go': 'play' },
+      nomes: games[id].rounds.map(([nome]) => nome),
+      telinha: { titulo: 'A primeira rodada', palco: '<div data-fica></div>' },
+    })
+    return {
+      rodadas: {
+        feitas: [false, false, false],
+        agora: 1,
+        abrir: () => ({}),
+        fechada: () => true,
+      },
+      adulto: { liga: { 'data-go': 'adult' }, registro: nivel.registro },
+      fala: {
+        zappy: images.speaking,
+        pergunta: convite,
+        resposta: { tipo: 'dica', texto: exemplo() },
+        ouvir: ouvir(),
+      },
+      lugar: nivel.lugar(),
+      abertura,
+    }
+  },
+  comando(k) {
+    if (k === 'listen') {
+      if (speaking) hush()
+      else speak(exemplo())
+      return true
+    }
+    if (k !== 'play') return false
+    hush()
+    abrindo = null
+    render()
+    if (data.auto) speak(...narration(false))
+    return true
+  },
 }
 /** Abre a rodada em que a pessoa parou. */
-function jogar() {
+function jogar(abertura = null) {
   const d = data.drafts[id]
-  abrindo = false
+  abrindo = abertura
   voltando = !!d?.s || data.stars[id] % 3 > 0
   r = data.stars[id] % 3
   if (d && [0, 1, 2].includes(d.r) && d.r <= data.stars[id]) r = d.r
@@ -600,7 +654,7 @@ function start(estado, calada = false) {
   persist()
   render()
   if (keyboard) (palco.querySelector('.bad:enabled') || palco.querySelector('h2')).focus()
-  if (!calada && data.auto) speak(...narration(false))
+  if (!calada && data.auto) speak(...(abrindo ? [exemplo()] : narration(false)))
 }
 function log(ok, t) {
   if (!nivel.diario) return save()
@@ -705,7 +759,7 @@ function mexer(k, a, b) {
 function act(cmd) {
   const [k, a, b] = cmd.split(':')
   if (saving) return
-  if (abrindo && !modal.open && nivel.abertura.comando(k)) return
+  if (abrindo && !modal.open && abrindo.comando(k)) return
   if (k === 'listen') return speaking ? hush() : speak(...narration())
   if (modal.open) {
     hush()
@@ -823,7 +877,7 @@ function map() {
   hush()
   fecharJanelas()
   pending = null
-  abrindo = false
+  abrindo = null
   id = -1
   bad = ''
   s = {}

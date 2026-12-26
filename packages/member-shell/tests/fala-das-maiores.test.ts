@@ -20,6 +20,7 @@ import {
   parteFeita,
   pistaDaMesa,
 } from '../src/components/activity-library/games/construtor-financeira/fala-das-maiores'
+import { passarAbertura } from './support/tela-das-financas'
 
 const ligouOHappyDom = typeof document === 'undefined'
 beforeAll(() => {
@@ -194,6 +195,7 @@ for (const [tier, jogos] of edicoes)
           stop: () => {},
         })
         const root = element.shadowRoot
+        passarAbertura(root)
         const conferir = async (onde: string) => {
           await new Promise((pronto) => setTimeout(pronto, 0))
           const textos: string[] = []

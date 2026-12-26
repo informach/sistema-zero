@@ -29,7 +29,7 @@ import type {
   FinanceEdition,
   FinancePlay,
 } from '../src/components/activity-library/games/construtor-financeira/screen'
-import { lerTela, liso } from './support/tela-das-financas'
+import { lerTela, liso, passarAbertura } from './support/tela-das-financas'
 
 const ligouOHappyDom = typeof document === 'undefined'
 beforeAll(() => {
@@ -71,6 +71,7 @@ async function abrir(
     submit,
   })
   const root = element.shadowRoot as ShadowRoot
+  passarAbertura(root)
   const fechar = () => {
     abertas.delete(fechar)
     board.destroy()
@@ -222,6 +223,7 @@ for (const [tier, catalogo, jogos] of [
           },
         })
         const root = element.shadowRoot as ShadowRoot
+        passarAbertura(root)
         const toque = (acao: string) =>
           (root.querySelector(`[data-do="${acao}"]`) as HTMLElement | null)?.click()
         const { recado, balao, texto } = lerTela(root)

@@ -612,6 +612,8 @@ export function mountArquiteto(element, host, ART, baseStyles, escapeText) {
     first = null,
     reason = -1,
     demo = false,
+    // Na primeira vez no jogo, o exemplo aparece na abertura, antes da rodada.
+    abrindo = false,
     saved,
     timer,
     record = '',
@@ -760,7 +762,8 @@ export function mountArquiteto(element, host, ART, baseStyles, escapeText) {
   function enter(j, i) {
     silence()
     clearTimeout(timer)
-    demo = false
+    demo = abrindo = false
+    const primeiraVez = range3.every((q) => !won(j, q) && !book.draft[j + '-' + q])
     n = j
     r = i ?? resume(n)
     m = model(games[n - 1].rounds[r], n, r)
@@ -797,6 +800,7 @@ export function mountArquiteto(element, host, ART, baseStyles, escapeText) {
     host.onRound?.(r)
     paint()
     aoTopo()
+    if (primeiraVez && quadro) startDemo(true)
     if (!field) $('back').focus({ preventScroll: true })
   }
   function aoTopo() {
@@ -1443,7 +1447,13 @@ export function mountArquiteto(element, host, ART, baseStyles, escapeText) {
       rodada: r,
       nomesDasRodadas: levels,
       estrelas: range3.map((i) => won(n, i)),
-      exemplo: demo && { passo: stage + 1, de: 4, fala: demoText(), pausado: paused },
+      exemplo: demo && {
+        passo: stage + 1,
+        de: 4,
+        fala: demoText(),
+        pausado: paused,
+        abertura: abrindo,
+      },
       temExemplo: !demo && phase === 'work',
       ganhou: phase === 'win',
       segundaPergunta: phase === 'why',
@@ -2351,9 +2361,10 @@ export function mountArquiteto(element, host, ART, baseStyles, escapeText) {
       return say(a === 'prompt' ? fala.pergunta() : fala.partes())
     if (a === 'endDemo') return endDemo(true)
     if (a === 'againDemo') {
-      const voice = narrated
+      const voice = narrated,
+        abertura = abrindo
       endDemo(true)
-      startDemo()
+      startDemo(abertura)
       if (voice) run('tell')
       return
     }
@@ -2538,7 +2549,7 @@ export function mountArquiteto(element, host, ART, baseStyles, escapeText) {
   let paused = false,
     narrated = false
   const demoText = () => m.lines[stage]
-  function startDemo() {
+  function startDemo(abertura = false) {
     saved = {
       S,
       first,
@@ -2555,7 +2566,8 @@ export function mountArquiteto(element, host, ART, baseStyles, escapeText) {
     }
     demo = true
     stage = 0
-    paused = false
+    // Na abertura quem passa os passos é a pessoa.
+    paused = abrindo = abertura
     narrated = false
     if (m.curve) gapMode = true
     if (realizador && m.kind === 'pair') {
@@ -2628,7 +2640,7 @@ export function mountArquiteto(element, host, ART, baseStyles, escapeText) {
   function endDemo(redraw) {
     silence()
     clearTimeout(timer)
-    demo = false
+    demo = abrindo = false
     ;({ S, first, phase, historyList, msg, tone, reason, record, chosen, m, gapMode } = saved)
     if (redraw) {
       paint()
