@@ -687,7 +687,7 @@
       "clipe": "computacao-explorador-a02-p01",
       "aula": 2,
       "titulo": "Passos de robô",
-      "duracaoEstimadaS": 54,
+      "duracaoEstimadaS": 66,
       "elenco": ["helena", "dede-crianca", "debinha-crianca"],
       "cenario": "chao-do-clube",
       "objetos": [
@@ -726,15 +726,15 @@
           "plano": "superior"
         },
         {
-          "ancora": "junto com a Debinha, uma casa de cada vez.",
+          "ancora": "Mostre com o dedo, uma casa de cada vez.",
           "plano": "superior"
         },
         {
-          "ancora": "Três casas: duas para a frente e uma para o lado!",
+          "ancora": "Três casas: duas para cima e uma para a direita!",
           "plano": "superior"
         },
         {
-          "ancora": "Será que dá para chegar começando pelo lado?",
+          "ancora": "Será que dá para chegar começando pela direita?",
           "plano": "superior"
         },
         {
@@ -822,7 +822,7 @@
           "expressao": "curiosa"
         },
         {
-          "ancora": "junto com a Debinha, uma casa de cada vez.",
+          "ancora": "Mostre com o dedo, uma casa de cada vez.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
@@ -830,39 +830,39 @@
           "junto": true
         },
         {
-          "ancora": "junto com a Debinha, uma casa de cada vez.",
+          "ancora": "Mostre com o dedo, uma casa de cada vez.",
           "alvo": "dede-crianca",
           "pose": "apontar-d",
           "expressao": "satisfeita",
           "junto": true
         },
         {
-          "ancora": "junto com a Debinha, uma casa de cada vez.",
+          "ancora": "Mostre com o dedo, uma casa de cada vez.",
           "alvo": "debinha-crianca",
           "pose": "apontar-d",
           "expressao": "satisfeita",
           "junto": true
         },
         {
-          "ancora": "Três casas: duas para a frente e uma para o lado!",
+          "ancora": "Três casas: duas para cima e uma para a direita!",
           "alvo": "chao-quadriculado",
           "mecanismo": "trajeto",
           "detalhe": "As três casas acendem, uma por vez, até a cesta"
         },
         {
-          "ancora": "Três casas: duas para a frente e uma para o lado!",
+          "ancora": "Três casas: duas para cima e uma para a direita!",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "satisfeita"
         },
         {
-          "ancora": "Será que dá para chegar começando pelo lado?",
+          "ancora": "Será que dá para chegar começando pela direita?",
           "alvo": "cesta-de-bolas",
           "mecanismo": "lugar-vazio-pulsando",
           "detalhe": "A casa do Dedé e a cesta pulsam de leve; nada é desenhado entre elas"
         },
         {
-          "ancora": "Será que dá para chegar começando pelo lado?",
+          "ancora": "Será que dá para chegar começando pela direita?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
@@ -887,7 +887,7 @@
       "clipe": "computacao-explorador-a02-p02",
       "aula": 2,
       "titulo": "A caixa no caminho",
-      "duracaoEstimadaS": 61,
+      "duracaoEstimadaS": 62,
       "elenco": ["helena", "dede-crianca", "debinha-crianca", "zappy"],
       "cenario": "chao-do-clube",
       "objetos": [
@@ -915,7 +915,7 @@
           "alvo": "fila-de-setas"
         },
         {
-          "ancora": "uma casa, e na segunda, opa, parou",
+          "ancora": "deu um passo e... opa, parou!",
           "plano": "superior"
         },
         {
@@ -997,13 +997,13 @@
           "expressao": "satisfeita"
         },
         {
-          "ancora": "uma casa, e na segunda, opa, parou",
+          "ancora": "deu um passo e... opa, parou!",
           "alvo": "dede-crianca",
           "mecanismo": "mover",
           "detalhe": "O Dedé anda uma casa; na segunda seta, esbarra na caixa e para na frente dela"
         },
         {
-          "ancora": "uma casa, e na segunda, opa, parou",
+          "ancora": "deu um passo e... opa, parou!",
           "alvo": "dede-crianca",
           "pose": "surpresa",
           "expressao": "duvida"
@@ -1098,7 +1098,7 @@
           "ancora": "Agora é a sua vez!",
           "alvo": "tabuleiro-da-entrega",
           "mecanismo": "aparecer",
-          "detalhe": "Helena volta ao primeiro plano; ao fundo, o tabuleiro da entrega com o robô embaixo à esquerda e a bandeira em cima à direita, sem setas"
+          "detalhe": "Helena apresenta o tabuleiro de duas linhas com o robô embaixo à esquerda e a bandeira em cima à direita. Destaque os botões Direita, Cima e Testar na posição da atividade. Mostre a pedra e as setas iniciais do outro desafio, sem apontar o conserto"
         },
         {
           "ancora": "Agora é a sua vez!",

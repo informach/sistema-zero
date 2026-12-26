@@ -1083,6 +1083,30 @@ function percorrer(p: readonly number[], n: number, obra: boolean) {
   }
   return { vistos, pos, bateu, passos: vistos.length - 1 + Number(bateu) }
 }
+function Pedra() {
+  return (
+    <svg viewBox="0 0 64 64" aria-hidden="true">
+      <ellipse cx="32" cy="54" rx="30" ry="5" fill="#c1d6ac" />
+      <path d="M4 44 13 23 28 11 45 15 58 32 61 47 53 54H13L4 51Z" fill="#a3b2c9" />
+      <path d="M13 23 28 11 45 15 37 26 19 31Z" fill="#e1eaf4" />
+      <path d="M37 26 45 15 58 32 61 47 53 54H13L31 46Z" fill="#7485a3" />
+      <path
+        d="M4 44 13 23 28 11 45 15 58 32 61 47 53 54H13L4 51Z"
+        stroke="#2d4164"
+        strokeWidth="4"
+        strokeLinejoin="round"
+        fill="none"
+      />
+      <path
+        d="M15 38 20 31 27 29"
+        stroke="#d8e3f2"
+        strokeWidth="3"
+        fill="none"
+        strokeLinecap="round"
+      />
+    </svg>
+  )
+}
 function Caminho({ p, n, obra }: { p: readonly number[]; n: number; obra: boolean }) {
   const { vistos, pos, bateu } = percorrer(p, n, obra)
   return (
@@ -1102,7 +1126,7 @@ function Caminho({ p, n, obra }: { p: readonly number[]; n: number; obra: boolea
       {[0, 1, 2, 3, 4, 5].map((i) => (
         <div key={i} data-visitado={vistos.includes(i)} data-bateu={bateu && pos === i}>
           {i === 2 && <Flag />}
-          {i === 4 && obra && <Mountain />}
+          {i === 4 && obra && <Pedra />}
           {i === pos && <Robozinho />}
         </div>
       ))}
