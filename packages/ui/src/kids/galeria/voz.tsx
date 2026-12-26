@@ -53,7 +53,7 @@ function OuvirAparelho({ textos, rotulo = 'Ouvir' }: ExploradorOuvirProps) {
 }
 
 /** O `renderPlatformListen` que o bloco da aula entrega à ferramenta. */
-export type VozDaAula = (props: { textos: readonly string[]; rotulo: string }) => ReactNode
+export type VozDaAula = (props: { textos: string[]; rotulo: string }) => ReactNode
 
 /**
  * O Ouvir de dentro do Pinta, do Molda e do Pensa. Na página da ferramenta a voz é de quem a hospeda;
@@ -70,7 +70,7 @@ export function VozDaFerramenta({ daAula, children }: { daAula?: VozDaAula; chil
             ...casa,
             ouvir: (props: ExploradorOuvirProps) =>
               daAula && !props.textoLivre ? (
-                daAula({ textos: props.textos, rotulo: props.rotulo ?? 'Ouvir' })
+                daAula({ textos: [...props.textos], rotulo: props.rotulo ?? 'Ouvir' })
               ) : (
                 <OuvirAparelho {...props} />
               ),

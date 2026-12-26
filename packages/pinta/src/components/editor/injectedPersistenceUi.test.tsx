@@ -115,7 +115,7 @@ describe('o mesmo desenho mudou em outra janela', () => {
       ...memoria,
       persistAssets: async (assets, ...resto) => {
         if (conflitos-- <= 0) return memoria.persistAssets(assets, ...resto)
-        const copia = { ...(assets[0] as PintaAsset), id: 'copia', name: 'nave-copia' }
+        const copia = { ...(assets[0] as typeof nave), id: 'copia', name: 'nave-copia' }
         await memoria.persistAssets([copia])
         throw new PintaLocalConflictError(new Map([[nave.id, copia]]))
       },

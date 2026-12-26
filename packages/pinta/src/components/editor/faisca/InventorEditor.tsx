@@ -83,14 +83,7 @@ import { useArquivoVetorial } from './useArquivoVetorial'
 import { useCamadasVetoriais } from './useCamadasVetoriais'
 
 type Tarefa = 'desenhar' | 'animar' | 'conferir'
-type PainelDoInventor =
-  | 'plano'
-  | 'versoes'
-  | 'registro'
-  | 'arquivo'
-  | 'apoios'
-  | 'atalhos'
-  | 'referencia'
+type PainelDoInventor = (typeof PAINEIS)[number] | 'atalhos' | 'referencia'
 
 /** A frase do rodapé. `fixa` = frase da plataforma, sem texto da criança (pode ir para a voz). */
 interface Dica {
@@ -397,7 +390,7 @@ function InventorTela({
     fala(COPY.inventor.tarefaFala[next], true)
   }
 
-  function trocarPainel(next: PainelDoInventor): void {
+  function trocarPainel(next: (typeof PAINEIS)[number]): void {
     setPainel((atual) => (atual === next ? null : next))
   }
 

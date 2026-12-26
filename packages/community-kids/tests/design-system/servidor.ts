@@ -268,5 +268,5 @@ export function doServidorParaONavegador(
     conferir(modulo, achados)
     fila.push(...modulo.usados)
   }
-  return { achados: achados.toSorted(), modulos: vistos.size }
+  return { achados: achados.sort(), modulos: vistos.size }
 }
