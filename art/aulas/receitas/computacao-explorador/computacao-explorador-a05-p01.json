@@ -1,0 +1,415 @@
+{
+  "versao": 1,
+  "cenario": "clube-sala",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 235,
+      "y": 133,
+      "escala": 1.14
+    },
+    {
+      "id": "dede-crianca",
+      "x": 1663,
+      "y": 235,
+      "escala": 0.97,
+      "de": "Olha a sala"
+    },
+    {
+      "id": "zappy",
+      "x": 1481,
+      "y": 15,
+      "escala": 0.57,
+      "de": {
+        "fala": "Agora eu digo uma",
+        "offset": -0.54,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Faça o joinha",
+        "offset": -0.21,
+        "vez": 1,
+        "fim": false
+      }
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "clube-lente",
+      "id": "detetive",
+      "x": 761,
+      "y": 231,
+      "escala": 1.49,
+      "de": "Eu digo uma frase",
+      "ate": "Se a frase combina"
+    },
+    {
+      "arte": "clube-cartao-v",
+      "id": "certo",
+      "x": 581,
+      "y": 352,
+      "escala": 1.23,
+      "de": "Se a frase combina",
+      "ate": "Combinado assim"
+    },
+    {
+      "arte": "clube-cartao-f",
+      "id": "errado",
+      "x": 1032,
+      "y": 352,
+      "escala": 1.23,
+      "de": "Se a frase combina",
+      "ate": "Combinado assim"
+    },
+    {
+      "arte": "clube-cartao-v",
+      "id": "modelo-v",
+      "x": 579,
+      "y": 263,
+      "escala": 1.22,
+      "de": "Combinado assim",
+      "ate": "joinha para baixo é falso"
+    },
+    {
+      "arte": "clube-cartao-f",
+      "id": "modelo-f",
+      "x": 579,
+      "y": 263,
+      "escala": 1.22,
+      "de": "joinha para baixo é falso",
+      "ate": "Olha a sala"
+    },
+    {
+      "arte": "clube-tapetinho",
+      "id": "tapete-sala",
+      "x": 460,
+      "y": 649,
+      "escala": 1,
+      "de": "Olha a sala"
+    },
+    {
+      "arte": "clube-cesto-tras",
+      "id": "cestinha",
+      "x": 513,
+      "y": 453,
+      "escala": 1,
+      "de": "Olha a sala"
+    },
+    {
+      "arte": "clube-bola-listrada",
+      "id": "bola",
+      "x": 601,
+      "y": 328,
+      "escala": 0.95,
+      "de": "Olha a sala"
+    },
+    {
+      "arte": "clube-cesto-frente",
+      "id": "frente",
+      "x": 513,
+      "y": 488,
+      "escala": 1,
+      "de": "Olha a sala"
+    },
+    {
+      "arte": "clube-cadeira-urso",
+      "id": "urso",
+      "x": 1016,
+      "y": 277,
+      "escala": 1,
+      "de": "Olha a sala"
+    },
+    {
+      "arte": "clube-fala-bola",
+      "id": "pergunta-bola",
+      "x": 468,
+      "y": 116,
+      "escala": 0.94,
+      "de": "A bola está na cesta",
+      "ate": "Agora eu digo uma"
+    },
+    {
+      "arte": "clube-cartao-v",
+      "id": "resposta-bola",
+      "x": 857,
+      "y": 743,
+      "escala": 0.79,
+      "de": {
+        "fala": "É verdade Dá",
+        "offset": 0.31,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Agora eu digo uma"
+    },
+    {
+      "arte": "clube-fala-urso",
+      "id": "pergunta-urso",
+      "x": 433,
+      "y": 130,
+      "escala": 0.75,
+      "de": "Agora eu digo uma",
+      "ate": "Quem decide"
+    },
+    {
+      "arte": "clube-cartao-f",
+      "id": "resposta-urso",
+      "x": 857,
+      "y": 743,
+      "escala": 0.79,
+      "de": {
+        "fala": "Joinha para baixo O urso",
+        "offset": 0.31,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Quem decide"
+    },
+    {
+      "arte": "clube-lente",
+      "id": "lupa",
+      "x": 535,
+      "y": 230,
+      "escala": 0.7,
+      "de": "Detetive bom",
+      "mover": [
+        {
+          "em": {
+            "fala": "Detetive bom",
+            "offset": 0.19,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1291,
+          "y": 347,
+          "duracao": 1.88,
+          "arco": 110
+        }
+      ]
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "helena",
+      "plano": "medio-da-professora",
+      "zoom": 2.22,
+      "centroX": 951,
+      "centroY": 307,
+      "entradaS": 0,
+      "saidaS": 0,
+      "ate": "Eu digo uma frase",
+      "compor": [
+        {
+          "ids": [
+            "helena"
+          ],
+          "dx": 722,
+          "dy": -66,
+          "escala": 1
+        }
+      ]
+    },
+    {
+      "alvo": "helena",
+      "plano": "medio-da-professora",
+      "zoom": 1.93,
+      "centroX": 502,
+      "centroY": 366,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Combinado assim",
+      "ate": "Olha a sala"
+    },
+    {
+      "alvo": "urso",
+      "plano": "comparacao",
+      "zoom": 1.3,
+      "centroX": 960,
+      "centroY": 495,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "O urso está sentado",
+      "ate": "Quem decide",
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "dede-crianca",
+            "zappy"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": "Se a frase combina",
+      "pose": "apresentar",
+      "segundos": 1.56,
+      "alvo": "certo"
+    },
+    {
+      "ator": "helena",
+      "em": "Se não combina",
+      "pose": "apresentar",
+      "segundos": 1.51,
+      "alvo": "errado"
+    },
+    {
+      "ator": "helena",
+      "em": "joinha para cima",
+      "pose": "joinha-cima",
+      "segundos": 1.45
+    },
+    {
+      "ator": "helena",
+      "em": "joinha para baixo é falso",
+      "pose": "joinha-baixo",
+      "segundos": 1.34
+    },
+    {
+      "ator": "helena",
+      "em": "A bola está na cesta",
+      "pose": "escuta",
+      "segundos": 1.75,
+      "junto": true
+    },
+    {
+      "ator": "dede-crianca",
+      "em": {
+        "fala": "A bola está na cesta",
+        "offset": 0.18,
+        "vez": 1,
+        "fim": true
+      },
+      "pose": "pensar",
+      "segundos": 2.25,
+      "junto": true
+    },
+    {
+      "ator": "dede-crianca",
+      "em": {
+        "fala": "É verdade Dá",
+        "offset": 0.28,
+        "vez": 1,
+        "fim": false
+      },
+      "pose": "joinha-cima",
+      "segundos": 1.43
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "É verdade Dá",
+        "offset": 0.27,
+        "vez": 1,
+        "fim": false
+      },
+      "pose": "joinha-cima",
+      "segundos": 1.42
+    },
+    {
+      "ator": "helena",
+      "em": "Faça o joinha",
+      "pose": "escuta",
+      "segundos": 1.75,
+      "junto": true
+    },
+    {
+      "ator": "dede-crianca",
+      "em": {
+        "fala": "Faça o joinha",
+        "offset": 0.18,
+        "vez": 1,
+        "fim": true
+      },
+      "pose": "pensar",
+      "segundos": 2.25,
+      "junto": true
+    },
+    {
+      "ator": "dede-crianca",
+      "em": {
+        "fala": "Joinha para baixo O urso",
+        "offset": 0.28,
+        "vez": 1,
+        "fim": false
+      },
+      "pose": "joinha-baixo",
+      "segundos": 1.43
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Joinha para baixo O urso",
+        "offset": 0.27,
+        "vez": 1,
+        "fim": false
+      },
+      "pose": "joinha-baixo",
+      "segundos": 1.42
+    },
+    {
+      "ator": "helena",
+      "em": "Quem decide",
+      "pose": "apresentar",
+      "segundos": 2.03
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Investigar a frase antes de responder.",
+      "ilustracao": "detetive"
+    },
+    {
+      "acao": "Distinguir o visto e o xis.",
+      "ilustracao": "certo"
+    },
+    {
+      "acao": "Localizar a bola na cesta.",
+      "ilustracao": "bola"
+    },
+    {
+      "acao": "Conferir que o urso está na cadeira.",
+      "ilustracao": "urso"
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "zappy",
+      "fala": "Agora eu digo uma: o urso está na cesta!",
+      "tomada": "fala-zappy-exp-comp-5"
+    }
+  ],
+  "som": {
+    "ambiente": "jardim",
+    "volume": 0.38,
+    "efeitos": []
+  },
+  "tratamentoVoz": {
+    "sha256": "f5b56f241d0ff5ad3db1d205a01a8ea2458784034ae6bb82344721179ba2310f",
+    "tempos": [
+      [
+        24.8,
+        24.8
+      ],
+      [
+        26.41,
+        25.72
+      ],
+      [
+        26.5,
+        26.02
+      ],
+      [
+        26.81,
+        26.81
+      ]
+    ]
+  }
+}

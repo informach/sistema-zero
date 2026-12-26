@@ -1,0 +1,342 @@
+{
+  "versao": 1,
+  "cenario": "clube-sala",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 235,
+      "y": 133,
+      "escala": 1.14
+    },
+    {
+      "id": "dede-crianca",
+      "x": 1663,
+      "y": 235,
+      "escala": 0.97,
+      "de": "A bola está na cesta"
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "clube-negacao",
+      "id": "nao",
+      "x": 734,
+      "y": 355,
+      "escala": 1.81,
+      "de": "Agora presta atenção",
+      "ate": "A bola está na cesta",
+      "pulsar": [
+        "muda tudo não"
+      ]
+    },
+    {
+      "arte": "clube-tapetinho",
+      "id": "tapete-sala",
+      "x": 460,
+      "y": 649,
+      "escala": 1,
+      "de": "A bola está na cesta"
+    },
+    {
+      "arte": "clube-cesto-tras",
+      "id": "cestinha",
+      "x": 513,
+      "y": 453,
+      "escala": 1,
+      "de": "A bola está na cesta"
+    },
+    {
+      "arte": "clube-bola-listrada",
+      "id": "bola",
+      "x": 601,
+      "y": 328,
+      "escala": 0.95,
+      "de": "A bola está na cesta",
+      "mover": [
+        {
+          "em": "Ele tirou a bola",
+          "x": 707,
+          "y": 277,
+          "duracao": 0.49,
+          "arco": 31
+        },
+        {
+          "em": "colocou no chão",
+          "x": 1129,
+          "y": 485,
+          "duracao": 0.71,
+          "arco": 44
+        },
+        {
+          "em": {
+            "fala": "colocou no chão",
+            "offset": 0.75,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1190,
+          "y": 485,
+          "duracao": 0.39,
+          "arco": 33
+        }
+      ]
+    },
+    {
+      "arte": "clube-cesto-frente",
+      "id": "borda",
+      "x": 513,
+      "y": 488,
+      "escala": 1,
+      "de": "A bola está na cesta"
+    },
+    {
+      "arte": "clube-fala-bola",
+      "id": "afirmacao",
+      "x": 468,
+      "y": 116,
+      "escala": 0.94,
+      "de": "A bola está na cesta",
+      "ate": "Agora eu digo"
+    },
+    {
+      "arte": "clube-cartao-v",
+      "id": "primeira",
+      "x": 1124,
+      "y": 361,
+      "escala": 0.89,
+      "de": "isso é verdade",
+      "ate": "Agora eu digo"
+    },
+    {
+      "arte": "clube-fala-contrario",
+      "id": "negada",
+      "x": 468,
+      "y": 116,
+      "escala": 0.94,
+      "de": "Agora eu digo"
+    },
+    {
+      "arte": "clube-negacao",
+      "id": "palavra",
+      "x": 1112,
+      "y": 385,
+      "escala": 0.93,
+      "de": {
+        "fala": "bola não está",
+        "offset": 0.4,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Faça o joinha"
+    },
+    {
+      "arte": "clube-cartao-f",
+      "id": "falsa",
+      "x": 857,
+      "y": 743,
+      "escala": 0.79,
+      "de": {
+        "fala": "Para baixo Agora",
+        "offset": 0.31,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Só que o Dedé"
+    },
+    {
+      "arte": "clube-cartao-v",
+      "id": "verdadeira",
+      "x": 857,
+      "y": 743,
+      "escala": 0.79,
+      "de": {
+        "fala": "Para cima A frase",
+        "offset": 0.31,
+        "vez": 1,
+        "fim": false
+      }
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "helena",
+      "plano": "medio-da-professora",
+      "zoom": 2.22,
+      "centroX": 951,
+      "centroY": 307,
+      "entradaS": 0,
+      "saidaS": 0,
+      "ate": "Agora presta atenção",
+      "compor": [
+        {
+          "ids": [
+            "helena"
+          ],
+          "dx": 722,
+          "dy": -66,
+          "escala": 1
+        }
+      ]
+    },
+    {
+      "alvo": "negada",
+      "plano": "comparacao",
+      "zoom": 1.31,
+      "centroX": 958,
+      "centroY": 454,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Ela nem se mexeu",
+      "ate": "Faça o joinha",
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "dede-crianca"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": "Faça o joinha",
+      "pose": "escuta",
+      "segundos": 1.75,
+      "junto": true
+    },
+    {
+      "ator": "dede-crianca",
+      "em": {
+        "fala": "Faça o joinha",
+        "offset": 0.18,
+        "vez": 1,
+        "fim": true
+      },
+      "pose": "pensar",
+      "segundos": 2.25,
+      "junto": true
+    },
+    {
+      "ator": "dede-crianca",
+      "em": {
+        "fala": "Para baixo Agora",
+        "offset": 0.28,
+        "vez": 1,
+        "fim": false
+      },
+      "pose": "joinha-baixo",
+      "segundos": 1.43
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Para baixo Agora",
+        "offset": 0.27,
+        "vez": 1,
+        "fim": false
+      },
+      "pose": "joinha-baixo",
+      "segundos": 1.42
+    },
+    {
+      "ator": "helena",
+      "em": "Só que o Dedé",
+      "pose": "apresentar",
+      "segundos": 1.48
+    },
+    {
+      "ator": "dede-crianca",
+      "em": "Ele tirou a bola",
+      "pose": "apresentar",
+      "segundos": 1.42,
+      "alvo": "bola"
+    },
+    {
+      "ator": "helena",
+      "em": "E agora joinha",
+      "pose": "escuta",
+      "segundos": 1.75,
+      "junto": true
+    },
+    {
+      "ator": "dede-crianca",
+      "em": {
+        "fala": "E agora joinha",
+        "offset": 0.18,
+        "vez": 1,
+        "fim": true
+      },
+      "pose": "pensar",
+      "segundos": 2.25,
+      "junto": true
+    },
+    {
+      "ator": "dede-crianca",
+      "em": {
+        "fala": "Para cima A frase",
+        "offset": 0.28,
+        "vez": 1,
+        "fim": false
+      },
+      "pose": "joinha-cima",
+      "segundos": 1.43
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Para cima A frase",
+        "offset": 0.27,
+        "vez": 1,
+        "fim": false
+      },
+      "pose": "joinha-cima",
+      "segundos": 1.42
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Isolar a palavra que inverte o sentido.",
+      "ilustracao": "nao"
+    },
+    {
+      "acao": "Ver a bola dentro da cesta.",
+      "ilustracao": "afirmacao"
+    },
+    {
+      "acao": "Mudar a frase sem mover a bola.",
+      "ilustracao": "negada"
+    },
+    {
+      "acao": "Reavaliar a mesma frase com a bola no chão.",
+      "ilustracao": "bola"
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "dede-crianca",
+      "fala": "Agora a bola vai passear no chão!",
+      "tomada": "fala-dede-exp-comp-5"
+    }
+  ],
+  "som": {
+    "ambiente": "jardim",
+    "volume": 0.38,
+    "efeitos": [
+      {
+        "em": {
+          "fala": "colocou no chão",
+          "offset": 0.7,
+          "vez": 1,
+          "fim": false
+        },
+        "efeito": "madeira",
+        "volume": 0.12
+      }
+    ]
+  }
+}

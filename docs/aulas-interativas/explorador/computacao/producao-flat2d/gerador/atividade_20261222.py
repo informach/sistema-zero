@@ -70,16 +70,22 @@ ATIVIDADE = {
         tente='Quantos passos o trem dá se já começa na bandeira?',
     ),
     (5, 0): dict(
+        prompt='Olhe o robô e a caixa. Confira uma frase de cada vez.',
         ajuste='Olhe onde o robô está e leia a frase de novo.',
         tente='O robô não saiu do lugar. O que a palavra NÃO faz com a frase?',
     ),
     (5, 1): dict(
-        prompt='Olhe a nova cena. É verdade que o robô está dentro da caixa?',
+        prompt='O robô mudou de lugar. Confira as duas frases de novo.',
         hints=['Procure o robô. Ele está dentro ou fora da caixa?',
                'Apareceu a palavra “não”? Agora a frase diz o contrário.'],
         explanation='O robô ficou fora da caixa. Por isso é verdade que ele não está dentro dela.',
         ajuste='Olhe a caixa: o robô está lá dentro?',
         tente='Leia a frase com NÃO e olhe a cena de novo.',
+    ),
+    (5, 2): dict(
+        prompt='Compare as torres. Confira cada frase com atenção.',
+        ajuste='Conte os blocos de cada cor. Qual torre vai mais alto?',
+        tente='Esconda o começo “não é verdade que”. Confira o resto. Depois inverta a resposta.',
     ),
     (6, 0): dict(
         depois='Agora escolha como o barco se move.',

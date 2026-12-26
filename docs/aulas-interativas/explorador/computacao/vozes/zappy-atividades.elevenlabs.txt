@@ -132,11 +132,11 @@ A calculadora soma, e o robô avança. Cada máquina tem os seus comandos.
 
 Oi! Hoje você vai ser maquinista do trem do clube! A missão é parar na casa da bandeira. Cada vez que o trem muda de casa, ele dá um passo. Qual é o plano, Dedé? “Eu vou mandar o trem andar três passos!” Um, dois, três. Parou bem na bandeira! Agora a bandeira ficou pertinho. Se o trem andar três passos de novo, onde vai parar? Olha só! Um, dois, três. Passou da bandeira! Vamos tentar outra regra. Antes de andar, o trem pergunta: já estou na bandeira? Ainda não. Ele anda uma casa e pergunta de novo. Cheguei? Sim! Então para. Agora a bandeira mudou. Escolha a regra: andar três ou até a bandeira. Marque quantos passos você acha que o trem vai dar. Toque em Testar e veja onde ele para.
 
-Faça o trem parar na bandeira. Escolha a regra e preveja os passos.
+Pare na bandeira. Escolha a regra e marque quantos passos o trem vai dar.
 
 Imagine o trem andando com cada regra. Onde ele para?
 
-Conte os espaços entre o trem e a bandeira.
+Comece na casa seguinte à do trem. Conte até a casa da bandeira.
 
 Andar 3 faz três passos. Até a bandeira confere a casa antes de cada passo.
 
@@ -148,7 +148,7 @@ O trem andou duas casas. A bandeira fez o trem parar.
 
 Oi! Lembra do trem do clube? A missão é parar na bandeira. A Debinha escolheu a regra até a bandeira. “E se a bandeira estiver lá no fim?” Vamos descobrir, Zappy! Acompanhe o trem com o dedo e conte cada mudança de casa. Três passos! Antes de cada passo, o trem olhou se já estava na bandeira. Quando chegou, parou. E se o trem já começar na casa da bandeira? Pense um pouquinho. Ele precisa sair do lugar? Repare na primeira casa. O trem e a bandeira estão juntos. Lembre que a regra até a bandeira olha antes mesmo do primeiro passo. Agora escolha a regra, marque quantos passos você acha que o trem vai dar e toque em Testar. Veja se ele termina na casa da bandeira!
 
-A bandeira está na partida. Faça o trem parar lá.
+A bandeira mudou de lugar. Escolha a regra e marque quantos passos o trem vai dar.
 
 Com cada regra, o trem sai do lugar?
 
@@ -162,9 +162,9 @@ Quantos passos o trem dá se já começa na bandeira?
 
 Zero passos! O trem viu a bandeira antes de andar.
 
-Hoje a gente vai brincar de detetive da verdade. Eu digo uma frase sobre a cena, e você confere olhando. Se a frase combina com o que você vê, ela é verdadeira. Se não combina, ela é falsa. Combinado assim: joinha para cima é verdadeiro, joinha para baixo é falso. Olha a sala do clube. A bola está na cesta. É verdade! Dá para ver a bola lá dentro. “Agora eu digo uma: o urso está na cesta!” Vamos conferir, Zappy. Faça o joinha. Joinha para baixo! O urso está sentado na cadeira, então a frase é falsa. Quem decide se a frase é verdadeira não sou eu, é a cena. Detetive bom olha antes de responder.
+Oi! Hoje a gente vai brincar de detetive da verdade. Eu digo uma frase sobre a cena, e você confere olhando. Se a frase combina com o que você vê, ela é verdadeira. Se não combina, ela é falsa. Combinado assim: joinha para cima é verdadeiro, joinha para baixo é falso. Olha a sala do clube. Prepare o joinha para responder. A bola está na cesta. É verdade! Dá para ver a bola lá dentro. “Agora eu digo uma: o urso está na cesta!” Vamos conferir, Zappy. Faça o joinha. Joinha para baixo! O urso está sentado na cadeira, então a frase é falsa. Quem decide se a frase é verdadeira não sou eu, é a cena. Detetive bom olha antes de responder.
 
-O robô está na caixa. É verdade?
+Olhe o robô e a caixa. Confira uma frase de cada vez.
 
 Procure as bordas da caixa em volta do robô.
 
@@ -180,9 +180,9 @@ O robô não saiu do lugar. O que a palavra NÃO faz com a frase?
 
 A primeira frase era verdadeira. Com o não, ficou falsa.
 
-Para saber se uma frase é verdadeira, a gente olha a cena. Agora presta atenção numa palavra pequenininha que muda tudo: não. A bola está na cesta, e isso é verdade. Agora eu digo: a bola não está na cesta. Ela nem se mexeu, mas a frase passou a dizer o contrário. Faça o joinha. Para baixo! Agora é falso, porque a bola continua lá dentro. Só que o Dedé resolveu brincar. “Agora a bola vai passear no chão!” Ele tirou a bola da cesta e colocou no chão. A frase é a mesma: a bola não está na cesta. E agora, joinha para cima ou para baixo? Para cima! A frase com não ficou verdadeira. Quando a cena muda, a resposta também pode mudar.
+Oi, detetive! Para saber se uma frase é verdadeira, a gente olha a cena. Agora presta atenção numa palavra pequenininha que muda tudo: não. A bola está na cesta, e isso é verdade. Agora eu digo: a bola não está na cesta. Ela nem se mexeu, mas a frase passou a dizer o contrário. Faça o joinha. Para baixo! Agora é falso, porque a bola continua lá dentro. Só que o Dedé resolveu brincar. “Agora a bola vai passear no chão!” Ele tirou a bola da cesta e colocou no chão. A frase é a mesma: a bola não está na cesta. E agora, joinha para cima ou para baixo? Para cima! A frase com não ficou verdadeira. Quando a cena muda, a resposta também pode mudar.
 
-Olhe a nova cena. É verdade que o robô está dentro da caixa?
+O robô mudou de lugar. Confira as duas frases de novo.
 
 Procure o robô. Ele está dentro ou fora da caixa?
 
@@ -198,9 +198,9 @@ Leia a frase com NÃO e olhe a cena de novo.
 
 O robô ficou fora da caixa. Por isso é verdade que ele não está dentro dela.
 
-Com um não, a frase diz o contrário. Existe outro jeito de fazer isso. Olha os dois balões da Debinha: o vermelho é grande, e o azul é pequeno. Primeiro, eu digo assim: o balão vermelho é maior que o azul. Joinha para cima ou para baixo? Para cima! É verdadeiro. Agora escute o começo da frase: não é verdade que o balão vermelho é maior. E agora, como fica o joinha? Para baixo! O vermelho é maior, sim, então a frase nova é falsa. Quando ouvir não é verdade que, faça em duas partes. Primeiro, confira o resto da frase olhando a cena. Depois, troque: o verdadeiro vira falso, e o falso vira verdadeiro. Agora é a sua vez! Olhe onde está o robô e confira a frase.
+Oi! Uma frase com não diz o contrário. Olha os dois balões da Debinha: o vermelho é grande, e o azul é pequeno. Primeiro, eu digo assim: o balão vermelho é maior que o azul. Joinha para cima ou para baixo? Para cima! É verdadeiro. Agora escute o começo da frase: não é verdade que o balão vermelho é maior que o azul. E agora, como fica o joinha? Para baixo! O vermelho é maior, sim, então a frase nova é falsa. Quando ouvir não é verdade que, faça em duas partes. Primeiro, confira o resto da frase olhando a cena. Depois, troque: o verdadeiro vira falso, e o falso vira verdadeiro. Agora é a sua vez! Olhe o robô e a caixa. Toque em verdadeiro ou falso. A frase vai mudar. Confira de novo. Depois, faça o mesmo com as torres.
 
-A torre amarela é mais alta que a azul. Verdadeiro ou falso?
+Compare as torres. Confira cada frase com atenção.
 
 Conte os blocos de cada torre.
 
@@ -210,9 +210,9 @@ Para conferir não é verdade que, olhe a frase de dentro e depois troque a resp
 
 Não é verdade que a torre amarela é mais alta que a azul. E agora?
 
-Conte de novo: a amarela tem 3 blocos, e a azul tem 5.
+Conte os blocos de cada cor. Qual torre vai mais alto?
 
-A amarela não é mais alta. A frase diz isso mesmo. Então ela é verdadeira ou falsa?
+Esconda o começo “não é verdade que”. Confira o resto. Depois inverta a resposta.
 
 A torre azul é a mais alta. A frase era falsa e, com não é verdade que, ficou verdadeira.
 

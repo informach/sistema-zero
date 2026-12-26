@@ -407,30 +407,13 @@
   fill: #81da93;
   color: #19785f;
 }
-.ix-caixa {
-  display: flex;
-  align-items: end;
-  gap: 18px;
+.ix-clube .ix-desenho > .ix-caixa {
+  width: min(100%, 300px);
+  height: auto;
 }
-.ix-caixa > div {
-  position: relative;
-  display: grid;
-  place-items: center;
-  border: 5px solid #8e4f24;
-  width: 122px;
-  height: 95px;
-  border-radius: 15px;
-  background: #f8bf71;
-}
-.ix-caixa > div:after {
-  content: "";
-  position: absolute;
-  bottom: 0;
-  width: 100%;
-  height: 32%;
-  background: #e8923d;
-  border-top: 4px solid #8e4f24;
-  z-index: 2;
+.ix-clube .ix-paisagem:is([data-cena="fora"], [data-cena="dentro"], [data-cena="torres"]) {
+  font-weight: 700;
+  line-height: 1.4;
 }
 .ix-clube .ix-trilha {
   align-items: center;

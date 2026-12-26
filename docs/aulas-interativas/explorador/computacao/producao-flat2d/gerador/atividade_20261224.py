@@ -63,12 +63,12 @@ MOMENTO = {
         explanation='Primeiro, o grupo era de quem tem roda. A regra mudou para quem voa, e o avião entrou.',
     ),
     5: dict(
-        prompt='A torre amarela é mais alta que a azul. Verdadeiro ou falso?',
+        prompt='Compare as torres. Confira cada frase com atenção.',
         depois='Não é verdade que a torre amarela é mais alta que a azul. E agora?',
         hints=['Conte os blocos de cada torre.', 'Confira o resto da frase e depois troque a resposta.'],
         cena='torres', planos=[[1, 0]],
-        ajuste='Conte de novo: a amarela tem 3 blocos, e a azul tem 5.',
-        tente='A amarela não é mais alta. A frase diz isso mesmo. Então ela é verdadeira ou falsa?',
+        ajuste='Conte os blocos de cada cor. Qual torre vai mais alto?',
+        tente='Esconda o começo “não é verdade que”. Confira o resto. Depois inverta a resposta.',
         explanation='A torre azul é a mais alta. A frase era falsa e, com não é verdade que, ficou verdadeira.',
     ),
     7: dict(

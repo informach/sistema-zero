@@ -12,9 +12,9 @@ computacao-explorador-a04-p01
 
 **Na tela.** No "Hoje você vai ser maquinista", Helena acolhe a criança no centro. No "A missão é parar", trem na primeira casa, bandeira na última. Cada passo muda uma casa. No "Eu vou mandar o trem andar três passos!", Dedé propõe a regra Andar 3. No "Parou bem na bandeira!", o trem termina três avanços na casa da bandeira. No "onde vai parar?", o trem voltou à partida. A bandeira fica na segunda casa, e a cena espera. No "Passou da bandeira!", três avanços deixam a bandeira para trás. No "Antes de andar", a pergunta aparece na partida e depois de um passo, ao chegar. No "Agora a bandeira mudou.", outro alvo. Destaques na regra, no número de passos e em Testar. Plano a plano em [aula-4.storyboard.md](../producao-flat2d/aula-4.storyboard.md).
 
-**Faça você.** Faça o trem parar na bandeira. Escolha a regra e preveja os passos.
+**Faça você.** Pare na bandeira. Escolha a regra e marque quantos passos o trem vai dar.
 
-**Pistas.** Imagine o trem andando com cada regra. Onde ele para? Conte os espaços entre o trem e a bandeira.
+**Pistas.** Imagine o trem andando com cada regra. Onde ele para? Comece na casa seguinte à do trem. Conte até a casa da bandeira.
 
 ## Já chegamos?
 
@@ -24,7 +24,7 @@ computacao-explorador-a04-p02
 
 **Na tela.** No "Lembra do trem do clube?", Helena reapresenta a missão. No "A Debinha escolheu", Debinha mostra Até a bandeira. No "E se a bandeira estiver lá no fim?", zappy pergunta e a bandeira aparece na última casa. No "conte cada mudança de casa.", Debinha aponta para o trilho. O trem avança uma casa por vez, e a cena espera. No "Três passos!", três marcas mostram o caminho percorrido. No "Ele precisa sair do lugar?", a bandeira fica sobre o trem na primeira casa, e a cena espera. No "Agora escolha a regra", destaques na regra, nos passos e em Testar. A criança decide. Plano a plano em [aula-4.storyboard.md](../producao-flat2d/aula-4.storyboard.md).
 
-**Faça você.** A bandeira está na partida. Faça o trem parar lá.
+**Faça você.** A bandeira mudou de lugar. Escolha a regra e marque quantos passos o trem vai dar.
 
 **Pistas.** Com cada regra, o trem sai do lugar? Se já chegou, precisa sair do lugar?
 

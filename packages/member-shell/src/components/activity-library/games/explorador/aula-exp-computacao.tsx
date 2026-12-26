@@ -404,6 +404,55 @@ function CoracaoDePixels({ completo }: { completo: boolean }) {
     </svg>
   )
 }
+function RoboNaCaixa({ dentro }: { dentro: boolean }) {
+  return (
+    <svg
+      className="ix-caixa"
+      viewBox="0 0 292 159"
+      role="img"
+      aria-label={dentro ? 'Robô dentro da caixa' : 'Caixa vazia e robô ao lado'}
+      strokeLinejoin="round"
+      strokeLinecap="round"
+      strokeWidth="4"
+    >
+      <ellipse cx="146" cy="146" rx="137" ry="10" fill="#aad9ee" />
+      <g transform={dentro ? 'translate(56 0)' : 'translate(6 0)'} stroke="#804520">
+        <path d="M10 83L34 49H143L167 83V140H10Z" fill="#de823e" />
+        <path d="M34 49V83M143 49V83" fill="none" />
+        <path d="M10 83L34 49H143L167 83" stroke="#ffdb92" fill="none" strokeWidth="8" />
+      </g>
+      <g transform={dentro ? 'translate(92 5)' : 'translate(184 28)'} stroke="#203759">
+        <path
+          d="M36 94V108H23M68 94V108H81M21 74H8V94M83 74H96V94M52 20V7"
+          fill="none"
+          strokeWidth="9"
+        />
+        <circle cx="52" cy="6" r="6" fill="#ff7566" />
+        <rect x="22" y="58" width="60" height="40" rx="12" fill="#ffca48" />
+        <path d="M42 81H63" strokeWidth="7" stroke="#276ab9" />
+        <rect x="4" y="31" width="96" height="23" rx="9" fill="#fd9650" />
+        <rect x="13" y="16" width="78" height="51" rx="17" fill="#ffda62" />
+        <rect x="21" y="24" width="62" height="35" rx="13" fill="#203759" />
+        <path
+          d="M34 36V41M70 36V41M46 47Q52 54 58 47"
+          fill="none"
+          stroke="#a2ffff"
+          strokeWidth="5"
+        />
+      </g>
+      <g transform={dentro ? 'translate(56 0)' : 'translate(6 0)'} stroke="#804520">
+        <rect x="10" y="82" width="157" height="62" rx="6" fill="#ee9b4b" />
+        <path fill="#ffe0a1" d="M73 82H103V114L88 108L73 114Z" strokeWidth="3" />
+        <rect x="6" y="79" width="165" height="11" rx="5" fill="#ffce80" />
+        <path
+          d="M30 131V110M24 117L30 110L36 117M49 131V110M43 117L49 110L55 117"
+          fill="none"
+          strokeWidth="3"
+        />
+      </g>
+    </svg>
+  )
+}
 function Torres() {
   return (
     <svg
@@ -446,16 +495,7 @@ function CenaDupla({
   switch (c) {
     case 'dentro':
     case 'fora':
-      return (
-        <div
-          className="ix-caixa"
-          role="img"
-          aria-label={c === 'dentro' ? 'Robô dentro da caixa' : 'Caixa vazia e robô ao lado'}
-        >
-          <div>{c === 'dentro' && <Robozinho />}</div>
-          {c === 'fora' && <Robozinho />}
-        </div>
-      )
+      return <RoboNaCaixa dentro={c === 'dentro'} />
     case 'mar':
     case 'ceu':
       return (

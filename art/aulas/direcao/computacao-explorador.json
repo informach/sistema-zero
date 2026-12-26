@@ -2055,7 +2055,7 @@
       "clipe": "computacao-explorador-a05-p01",
       "aula": 5,
       "titulo": "Detetives da verdade",
-      "duracaoEstimadaS": 50,
+      "duracaoEstimadaS": 53,
       "elenco": ["helena", "dede-crianca", "zappy"],
       "cenario": "sala-do-clube",
       "objetos": ["lupa", "cartao-verdadeiro", "cartao-falso", "cesta", "bola", "cadeira", "urso"],
@@ -2191,6 +2191,7 @@
           "pose": "escuta",
           "expressao": "curiosa",
           "pausaS": 3,
+          "junto": true,
           "espera": {
             "apos": "fim-da-ancora",
             "camara": "fixa",
@@ -2198,6 +2199,13 @@
             "revelar": false,
             "somDeResposta": false
           }
+        },
+        {
+          "ancora": "A bola está na cesta.",
+          "alvo": "dede-crianca",
+          "pose": "pensar",
+          "expressao": "duvida",
+          "junto": true
         },
         {
           "ancora": "É verdade!",
@@ -2279,7 +2287,7 @@
       "clipe": "computacao-explorador-a05-p02",
       "aula": 5,
       "titulo": "A palavrinha não",
-      "duracaoEstimadaS": 53,
+      "duracaoEstimadaS": 54,
       "elenco": ["helena", "dede-crianca"],
       "cenario": "sala-do-clube",
       "objetos": [
@@ -2460,6 +2468,7 @@
           "pose": "escuta",
           "expressao": "curiosa",
           "pausaS": 3,
+          "junto": true,
           "espera": {
             "apos": "fim-da-ancora",
             "camara": "fixa",
@@ -2467,6 +2476,13 @@
             "revelar": false,
             "somDeResposta": false
           }
+        },
+        {
+          "ancora": "E agora, joinha para cima ou para baixo?",
+          "alvo": "dede-crianca",
+          "pose": "pensar",
+          "expressao": "duvida",
+          "junto": true
         },
         {
           "ancora": "Para cima!",
@@ -2504,7 +2520,7 @@
       "clipe": "computacao-explorador-a05-p03",
       "aula": 5,
       "titulo": "Não é verdade que",
-      "duracaoEstimadaS": 57,
+      "duracaoEstimadaS": 62,
       "elenco": ["helena", "debinha-crianca"],
       "cenario": "sala-do-clube",
       "objetos": [
@@ -2517,7 +2533,7 @@
       ],
       "planos": [
         {
-          "ancora": "a frase diz o contrário.",
+          "ancora": "Uma frase com não diz o contrário.",
           "plano": "medio-da-professora",
           "transicao": "continuidade"
         },
@@ -2527,7 +2543,7 @@
           "transicao": "continuidade"
         },
         {
-          "ancora": "o balão vermelho é maior que o azul.",
+          "ancora": "Primeiro, eu digo assim: o balão vermelho é maior que o azul.",
           "plano": "comparacao",
           "transicao": "corte"
         },
@@ -2544,7 +2560,7 @@
           "ocorrencia": 2
         },
         {
-          "ancora": "não é verdade que o balão vermelho é maior.",
+          "ancora": "não é verdade que o balão vermelho é maior que o azul.",
           "plano": "detalhe",
           "alvo": "cartao-nao-e-verdade",
           "transicao": "continuidade"
@@ -2580,13 +2596,13 @@
       ],
       "eventos": [
         {
-          "ancora": "a frase diz o contrário.",
+          "ancora": "Uma frase com não diz o contrário.",
           "alvo": "frase-desenhada",
           "mecanismo": "aparecer",
           "detalhe": "A frase da bola na cesta, com o cartão do não, pequena, ao lado da Helena"
         },
         {
-          "ancora": "a frase diz o contrário.",
+          "ancora": "Uma frase com não diz o contrário.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "satisfeita"
@@ -2604,13 +2620,13 @@
           "expressao": "satisfeita"
         },
         {
-          "ancora": "o balão vermelho é maior que o azul.",
+          "ancora": "Primeiro, eu digo assim: o balão vermelho é maior que o azul.",
           "alvo": "balao-vermelho",
           "mecanismo": "comparar-lado-a-lado",
           "detalhe": "Os dois balões lado a lado, com uma linha marcando a altura de cada um"
         },
         {
-          "ancora": "o balão vermelho é maior que o azul.",
+          "ancora": "Primeiro, eu digo assim: o balão vermelho é maior que o azul.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "atencao"
@@ -2621,6 +2637,7 @@
           "pose": "escuta",
           "expressao": "curiosa",
           "pausaS": 4,
+          "junto": true,
           "espera": {
             "apos": "fim-da-ancora",
             "camara": "fixa",
@@ -2628,6 +2645,13 @@
             "revelar": false,
             "somDeResposta": false
           }
+        },
+        {
+          "ancora": "Joinha para cima ou para baixo?",
+          "alvo": "debinha-crianca",
+          "pose": "pensar",
+          "expressao": "duvida",
+          "junto": true
         },
         {
           "ancora": "Para cima!",
@@ -2644,13 +2668,13 @@
           "ocorrencia": 2
         },
         {
-          "ancora": "não é verdade que o balão vermelho é maior.",
+          "ancora": "não é verdade que o balão vermelho é maior que o azul.",
           "alvo": "cartao-nao-e-verdade",
           "mecanismo": "aparecer",
           "detalhe": "Uma moldura com um x no canto entra em volta da frase desenhada; os balões não mudam"
         },
         {
-          "ancora": "não é verdade que o balão vermelho é maior.",
+          "ancora": "não é verdade que o balão vermelho é maior que o azul.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "atencao"
@@ -2661,6 +2685,7 @@
           "pose": "escuta",
           "expressao": "curiosa",
           "pausaS": 4,
+          "junto": true,
           "espera": {
             "apos": "fim-da-ancora",
             "camara": "fixa",
@@ -2668,6 +2693,13 @@
             "revelar": false,
             "somDeResposta": false
           }
+        },
+        {
+          "ancora": "como fica o joinha?",
+          "alvo": "debinha-crianca",
+          "pose": "pensar",
+          "expressao": "duvida",
+          "junto": true
         },
         {
           "ancora": "Para baixo!",
@@ -2711,7 +2743,7 @@
           "ancora": "Agora é a sua vez!",
           "alvo": "helena",
           "mecanismo": "aparecer",
-          "detalhe": "Helena volta ao primeiro plano; as duas cenas ficam ao fundo"
+          "detalhe": "Helena volta ao primeiro plano; o robô e a caixa aparecem com Verdadeiro e Falso. Depois entram as duas torres"
         },
         {
           "ancora": "Agora é a sua vez!",
@@ -2720,9 +2752,9 @@
           "expressao": "satisfeita"
         }
       ],
-      "terminaEm": "as duas cenas lado a lado, cada uma com o seu cartão; Helena passa a vez",
+      "terminaEm": "os dois cartões e as torres, sem marcar a resposta",
       "origem": "docs/aulas-interativas/explorador/computacao/producao-flat2d/cenas.json",
-      "direcao": "as duas cenas lado a lado, cada uma com o seu cartão; Helena passa a vez",
+      "direcao": "os dois cartões e as torres, sem marcar a resposta",
       "locutor": "helena"
     },
     {

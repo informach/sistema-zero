@@ -30,10 +30,10 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Faça o trem parar na bandeira. Escolha a regra e preveja os passos.",
+                "prompt": "Pare na bandeira. Escolha a regra e marque quantos passos o trem vai dar.",
                 "hints": [
                   "Imagine o trem andando com cada regra. Onde ele para?",
-                  "Conte os espaços entre o trem e a bandeira."
+                  "Comece na casa seguinte à do trem. Conte até a casa da bandeira."
                 ],
                 "config": {
                   "mechanic": "aula_exp_computacao",
@@ -58,7 +58,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "A bandeira está na partida. Faça o trem parar lá.",
+                "prompt": "A bandeira mudou de lugar. Escolha a regra e marque quantos passos o trem vai dar.",
                 "hints": [
                   "Com cada regra, o trem sai do lugar?",
                   "Se já chegou, precisa sair do lugar?"
