@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   catalogo:
-    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == 'b2fecd3ab638380c53286a1d95ad2ca46aa2c629'
+    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == '3e8b59d3b1851c3073021ac003b6841359f03b3c'
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
@@ -29,7 +29,7 @@ jobs:
       - uses: actions/checkout@v5
         with:
           path: antes
-          ref: 0f2b43726f673042c574fce211cd8125eaad2bd9
+          ref: 732b5901cbab659aeb8e055477eae852b6c636c5
           persist-credentials: false
           sparse-checkout: |
             docs/aulas-interativas/explorador
@@ -37,7 +37,7 @@ jobs:
       - uses: actions/checkout@v5
         with:
           path: novo
-          ref: 732b5901cbab659aeb8e055477eae852b6c636c5
+          ref: f9c181c8ad13ff25aa3f085b486a5efb395fa4bc
           persist-credentials: false
           sparse-checkout: |
             docs/aulas-interativas/explorador
@@ -117,7 +117,7 @@ jobs:
            const sha=x=>new Bun.CryptoHasher('sha256').update(clean(x)).digest('hex')
            const video=b=>b.content.kind==='video'
            const fixed=x=>({...x,plannedVideos:[],blocks:x.blocks.map(b=>video(b)?{...b,content:{kind:'video'}}:b)})
-           check(slug==='educacao-financeira-explorador'&&['educacao-financeira-explorador-aula-3','educacao-financeira-explorador-aula-4','educacao-financeira-explorador-aula-5','educacao-financeira-explorador-aula-6'].includes(lesson),'alvo')
+           check(slug==='educacao-financeira-explorador'&&['educacao-financeira-explorador-aula-7'].includes(lesson),'alvo')
            const found=(await call('/courses?q='+slug+'&limit=100&offset=0')).items.filter(c=>c.slug===slug)
            check(found.length===1,'curso')
            const c=await call('/courses/'+found[0].id)
@@ -271,7 +271,7 @@ jobs:
              return {error:stage,tokens,detail:/^[a-z]{3,26}$/.test(e.message)?e.message:e.message.match(/ (\d{3}) /)?.[1]??e.name}}
           }
           const phase='publicar'
-          const paths=["docs/aulas-interativas/explorador/educacao-financeira/nativo/aula-3.manifesto.json", "docs/aulas-interativas/explorador/educacao-financeira/nativo/aula-4.manifesto.json", "docs/aulas-interativas/explorador/educacao-financeira/nativo/aula-5.manifesto.json", "docs/aulas-interativas/explorador/educacao-financeira/nativo/aula-6.manifesto.json"]
+          const paths=["docs/aulas-interativas/explorador/educacao-financeira/nativo/aula-7.manifesto.json"]
           const rows=[]
           for(const file of paths){
            const old=read('antes/'+file),current=read('novo/'+file)
