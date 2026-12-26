@@ -13,6 +13,10 @@
     --kids-barra: 0px;
   }
 }
+/* Avisos acima da barra, só nas páginas que a exibem. */
+:root:has(.kids-menu.kz-menu--barra) {
+  --kz-pe-dos-avisos: var(--kids-barra);
+}
 /* A alça do menu e o pé da aula param onde o menu termina. */
 .kids-shell-row {
   --kids-menu-width: var(--fx-menu);
