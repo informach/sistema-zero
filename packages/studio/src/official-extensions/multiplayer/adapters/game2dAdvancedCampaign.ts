@@ -11,8 +11,10 @@
  *   e o fundo de todas fica no y = 0.
  * - CHÃO E PAREDES: as peças sólidas (`#` e `B`) viram caixas estáticas juntadas por linhas, sem
  *   atrito (o herói da campanha anda em velocidade constante), pelo `compileCollisionMap` do Core.
- * - HERÓI: um por vaga (`aventura-heroi`), com a física da campanha (`campaignKernelPhysics`).
- *   O andar e o pulo são a ação `aventura-andar` (x, pulo), a mesma assinatura das outras regras.
+ * - HERÓI: um por vaga (`aventura-heroi`), corpo de peças (`tile-platformer`): o kernel resolve o
+ *   herói contra as peças com o MESMO resolvedor da campanha (`tiles2d.rs`, lote C2 do passo 3),
+ *   com a física da campanha (`campaignKernelPhysics().adventureHero`). O andar e o pulo são a
+ *   ação `aventura-andar` (x, pulo), a mesma assinatura das outras regras.
  * - MOEDA e GEMA: quem encosta pega (`pego`), uma vez, e a conta vai para `aventura-moedas` /
  *   `aventura-gemas`.
  * - ESPINHOS (`^`), QUEDA para fora da fase e TEMPO da fase: o herói volta ao ponto de retorno
@@ -556,8 +558,8 @@ export async function withCampaignStages(
     {
       id: CAMPAIGN_HERO_DEFINITION,
       owner: 'player',
-      bodyKind: 'dynamic',
-      controller: 'platformer',
+      bodyKind: 'kinematic',
+      controller: 'tile-platformer',
       maxInstances: limits.playersPerRoom,
       fields: [CAMPAIGN_RETURN_X, CAMPAIGN_RETURN_Y].map((id) => ({
         id,
@@ -565,7 +567,7 @@ export async function withCampaignStages(
         valueType: NUMBER,
         initialValue: 0,
       })),
-      physics: body(false, { ...physics.hero }),
+      physics: body(false, { ...physics.adventureHero }),
       colliders: collider('aventura-heroi-forma'),
     },
   ]

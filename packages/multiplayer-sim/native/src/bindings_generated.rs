@@ -1,6 +1,6 @@
-// Gerado por gen-bindings.ts. Schema 3d9912442d35dc4c33fafa02ed393c084fb802cc5cec3d439b96060302c4e777; gerador 4923b7403e9d9c170ef2bbb08cfa9cd1d7fdc4d243ab9c548632f57e6384a94a. Não editar.
+// Gerado por gen-bindings.ts. Schema 906ccd76b7a3a1b1c49f95087a54ad085b40cea04fad6d72c5decc2cff648789; gerador 4923b7403e9d9c170ef2bbb08cfa9cd1d7fdc4d243ab9c548632f57e6384a94a. Não editar.
 use serde::{Deserialize, Serialize};
-pub const SCHEMA_HASH: &str = "3d9912442d35dc4c33fafa02ed393c084fb802cc5cec3d439b96060302c4e777";
+pub const SCHEMA_HASH: &str = "906ccd76b7a3a1b1c49f95087a54ad085b40cea04fad6d72c5decc2cff648789";
 pub const GENERATOR_HASH: &str = "4923b7403e9d9c170ef2bbb08cfa9cd1d7fdc4d243ab9c548632f57e6384a94a";
 pub const ABI_VERSION: u32 = 1;
 pub const ABI_BUFFER_BYTES: usize = 2097152;

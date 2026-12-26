@@ -112,9 +112,11 @@ describe('a aventura vira regras do kernel', () => {
     expect(layout.stages[1]!.offsetX).toBeGreaterThan(layout.stages[0]!.offsetX + 40)
     const hero = rules.entities.find((d) => d.id === CAMPAIGN_HERO_DEFINITION)!
     expect(hero.owner).toBe('player')
-    expect(hero.controller).toBe('platformer')
+    // O herói é um corpo de peças: o kernel resolve o contato com o resolvedor da campanha.
+    expect(hero.controller).toBe('tile-platformer')
+    expect(hero.bodyKind).toBe('kinematic')
     const physics = campaignKernelPhysics()
-    expect(hero.physics).toMatchObject({ ...physics.hero, friction: 0 })
+    expect(hero.physics).toMatchObject({ ...physics.adventureHero, friction: 0 })
     const heroes = rules.initialState.entities.filter(
       (e) => e.definitionId === CAMPAIGN_HERO_DEFINITION,
     )

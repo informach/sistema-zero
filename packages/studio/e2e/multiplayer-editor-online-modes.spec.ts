@@ -19,7 +19,8 @@ import {
  *   a tela da outra pessoa aberta, quem abriu a tira da sala: a partida dela acaba na hora, com o
  *   aviso de que ela não pode mais jogar ali, e a vaga fica vazia na tela de quem ficou.
  * - Em turnos (`turn-based`): o servidor passa a vez (90 ticks por vez); quem segura a seta só anda
- *   na própria vez e fica parado na vez da outra pessoa, e as duas telas mostram a mesma vez.
+ *   na própria vez e fica parado na vez da outra pessoa, também quando a vez passa com a seta
+ *   apertada e o personagem andando, e as duas telas mostram a mesma vez.
  */
 const repo = fileURLToPath(new URL('../../../', import.meta.url))
 const stack = `http://127.0.0.1:${process.env.MP_ONLINE_STACK_PORT ?? 5412}`
@@ -303,9 +304,10 @@ for (const [engineIndex, engine] of ENGINES.entries()) {
 
     // Fora da vez, a seta não anda: quem abriu começa a segurar a seta parada, logo que a vez passa
     // para a outra pessoa (o kernel recusa a entrada de quem não tem a vez). Quando a vez volta,
-    // o mesmo aperto anda. O aperto começa com o personagem parado: quem ainda anda quando a vez
-    // passa continua andando, porque a soltura fora da vez também é recusada (defeito do kernel
-    // registrado em docs/qa/multiplayer/PASSO3-ONLINE-LOTE-B-20261225.md).
+    // o mesmo aperto anda. Depois, com a seta AINDA apertada e o personagem andando, a vez passa de
+    // novo: o personagem para na vez da outra pessoa (o kernel solta o controle de quem perde a
+    // vez, lote C2 do passo 3; antes ele seguia andando a vez inteira do outro, como registrado em
+    // docs/qa/multiplayer/PASSO3-ONLINE-LOTE-B-20261225.md).
     // A tela grava a vez e a posição a cada 50 ms, e o instante em que a seta foi apertada nela:
     // a leitura fica na própria tela (o teste lê tudo de uma vez no fim), sem depender da demora
     // de cada leitura no navegador.
@@ -335,9 +337,10 @@ for (const [engineIndex, engine] of ENGINES.entries()) {
       )
     await a.page.keyboard.down('ArrowRight')
     try {
-      // A vez volta para quem abriu e o aperto continua por um segundo e meio dela.
+      // A vez volta para quem abriu, o aperto anda a vez inteira dela e, sem soltar, a vez passa
+      // para a outra pessoa: o aperto continua por um segundo e meio da vez da outra.
       await screenA.waitForFunction(
-        (own) => {
+        ([own, other]) => {
           const scope = window as unknown as {
             __amostras: { t: number; turn: number | null }[]
             __apertou: number | null
@@ -345,13 +348,14 @@ for (const [engineIndex, engine] of ENGINES.entries()) {
           // Só as amostras desde o aperto (as de antes são da vez anterior de quem abriu).
           const pressed = scope.__apertou
           if (pressed === null) return false
-          const first = scope.__amostras.find(
-            (sample) => sample.t >= pressed && sample.turn === own,
-          )
-          const last = scope.__amostras.at(-1)
-          return Boolean(first && last && last.turn === own && last.t - first.t > 1_500)
+          const samples = scope.__amostras.filter((sample) => sample.t >= pressed)
+          const firstOwn = samples.findIndex((sample) => sample.turn === own)
+          if (firstOwn < 0) return false
+          const passed = samples.slice(firstOwn).find((sample) => sample.turn === other)
+          const last = samples.at(-1)
+          return Boolean(passed && last && last.turn === other && last.t - passed.t > 1_500)
         },
-        slots[0],
+        [slots[0], slots[1]] as const,
         { timeout: 30_000, polling: 500 },
       )
     } finally {
@@ -369,7 +373,7 @@ for (const [engineIndex, engine] of ENGINES.entries()) {
     expect(recorded.pressed).not.toBeNull()
     const pressed = recorded.pressed ?? 0
     const samples = recorded.samples.filter((sample) => sample.t >= pressed)
-    const detail = JSON.stringify({ pressed, samples: samples.slice(0, 80) })
+    const detail = JSON.stringify({ pressed, samples: samples.slice(0, 200) })
     const firstOwn = samples.findIndex((sample) => sample.turn === slots[0])
     // Antes da própria vez: as amostras desde o aperto, todas na vez da outra pessoa, e o
     // personagem no lugar.
@@ -380,10 +384,28 @@ for (const [engineIndex, engine] of ENGINES.entries()) {
       detail,
     ).toBe(true)
     const still = Math.max(...waiting.map((sample) => Math.abs(sample.x - waiting[0]!.x)))
-    // Na própria vez, o mesmo aperto anda.
-    const walked = samples.at(-1)!.x - samples[firstOwn]!.x
+    // Na própria vez, o mesmo aperto anda, e ainda anda quando a vez passa.
+    const lastOwn = samples.findIndex(
+      (sample, index) => index > firstOwn && sample.turn !== slots[0],
+    )
+    expect(lastOwn, detail).toBeGreaterThan(firstOwn)
+    const own = samples.slice(firstOwn, lastOwn)
+    const walked = own.at(-1)!.x - own[0]!.x
     expect(walked, detail).toBeGreaterThan(0)
     expect(still, detail).toBeLessThan(walked * 0.05)
+    const ending = own.filter((sample) => sample.t >= own.at(-1)!.t - 500)
+    expect(ending.at(-1)!.x - ending[0]!.x, detail).toBeGreaterThan(walked * 0.05)
+    // A vez passou com a seta apertada: na vez da outra pessoa o personagem para. As amostras do
+    // primeiro meio segundo ficam de fora (a tela mostra a vez nova com o atraso da rede).
+    const handedOver = samples.slice(lastOwn)
+    expect(
+      handedOver.every((sample) => sample.turn === slots[1]),
+      detail,
+    ).toBe(true)
+    const settled = handedOver.filter((sample) => sample.t >= handedOver[0]!.t + 500)
+    expect(settled.length, detail).toBeGreaterThan(10)
+    const drift = Math.max(...settled.map((sample) => Math.abs(sample.x - settled[0]!.x)))
+    expect(drift, detail).toBeLessThan(walked * 0.05)
 
     await online(a.page).getByRole('button', { name: 'Encerrar a sala' }).click()
     await expectPhase(a, 'closed')

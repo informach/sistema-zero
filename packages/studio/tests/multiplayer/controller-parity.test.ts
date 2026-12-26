@@ -1,7 +1,8 @@
 /**
- * `controller-parity` (MP-35, lote C do passo 3): a trajetória do herói no kernel com a aventura
- * compilada é a da campanha individual do motor real, com as mesmas fases e as mesmas entradas,
- * a menos de 1 px da fase em todos os ticks, nos três modos. Ver `controllerParity.ts`.
+ * `controller-parity` (MP-35, lotes C e C2 do passo 3): a trajetória do herói no kernel com a
+ * aventura compilada é a da campanha individual do motor real, com as mesmas fases e as mesmas
+ * entradas, a menos de 1 px da fase em todos os ticks dos sete trechos (controle e contato: pouso,
+ * borda e quina), nos três modos. Ver `controllerParity.ts`.
  */
 
 import { describe, expect, test } from 'bun:test'
@@ -29,17 +30,18 @@ describe('controller-parity do Jogo 2D Avançado', () => {
       }
       for (const segment of report.segments) {
         expect(segment.travelledPx, segment.name).toBeGreaterThan(16)
-        if (segment.kind === 'controle') {
-          expect(segment.maxDx, segment.name).toBeLessThanOrEqual(CONTROLLER_PARITY_TOLERANCE_PX)
-          expect(segment.maxDy, segment.name).toBeLessThanOrEqual(CONTROLLER_PARITY_TOLERANCE_PX)
-        } else {
-          // O contato termina no mesmo chão; a diferença no caminho é relatada (recibo do lote C).
-          expect(
-            Math.abs(segment.end.campaign[1] - segment.end.kernel[1]),
-            segment.name,
-          ).toBeLessThanOrEqual(CONTROLLER_PARITY_TOLERANCE_PX)
-        }
+        expect(segment.maxDx, segment.name).toBeLessThanOrEqual(CONTROLLER_PARITY_TOLERANCE_PX)
+        expect(segment.maxDy, segment.name).toBeLessThanOrEqual(CONTROLLER_PARITY_TOLERANCE_PX)
       }
+      expect(report.segments.map((segment) => segment.kind)).toEqual([
+        'controle',
+        'controle',
+        'controle',
+        'controle',
+        'contato',
+        'contato',
+        'contato',
+      ])
       expect(report.passed).toBe(true)
     }, 120_000)
 })

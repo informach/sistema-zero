@@ -206,7 +206,7 @@ export function bunEnvironment(
                 {
                   name: 'controller-parity' as const,
                   passed: report.passed,
-                  detail: `tolerância ${report.tolerancePx} px no controle; ${segments}`,
+                  detail: `tolerância ${report.tolerancePx} px em todos os trechos (controle e contato); ${segments}`,
                 },
               ]
             },
