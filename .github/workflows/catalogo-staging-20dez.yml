@@ -1,0 +1,113 @@
+name: Conferência editorial exclusiva de staging
+on:
+  push:
+    branches: ['ops/catalogo-staging-20dez']
+    paths: ['.github/workflows/catalogo-staging-20dez.yml']
+permissions:
+  contents: read
+concurrency:
+  group: operacao-catalogo-staging-20dez
+  cancel-in-progress: false
+jobs:
+  catalogo:
+    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == '31caad46329a6d922d14dd5088043bde8aabc0c3'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: 3c4c1dd6c41cf42b756fb9d8bba26f5c61f2dc1e
+          persist-credentials: false
+          sparse-checkout: |
+            .github/actions/setup-railway
+            .railway
+            scripts/ci
+            scripts/release
+            docs/aulas-interativas/explorador
+            scripts/cursos/remoto
+            docs/aulas-interativas-tecnico/matematica-olimpica/producao
+      - uses: ./.github/actions/setup-railway
+      - name: Conferir as revisões publicadas da Missão Saber em staging
+        env:
+          RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
+          RAILWAY_SSH_PRIVATE_KEY: ${{ secrets.RAILWAY_SSH_PRIVATE_KEY }}
+          RAILWAY_SSH_KNOWN_HOSTS: ${{ secrets.RAILWAY_SSH_KNOWN_HOSTS }}
+        run: |
+          node --input-type=module <<'NODE'
+          import {execFileSync} from 'node:child_process'
+          import {prepareSsh} from './scripts/ci/kids-journey-rollout.mjs'
+          import {stagingJourney as target} from './scripts/release/kids-journey-targets.mjs'
+          function remote(cmd,input,retry=0){
+           const ssh=prepareSsh(process.env)
+           const env={HOME:process.env.HOME,PATH:process.env.PATH,RAILWAY_API_TOKEN:process.env.RAILWAY_TOKEN}
+           try{
+            let output=''
+            try{
+             output=execFileSync('railway',['ssh','-p',target.project,'-e',target.environment,'-s',target.members,'-i',ssh.identity,'--','bun','-e',cmd],{env,input,encoding:'utf8',stdio:["pipe","pipe","pipe"],timeout:170000,maxBuffer:10485760})
+            }catch(e){
+             output=String(e.stdout??'')
+             const seconds=Number(String(e.stderr??'').match(/You are being ratelimited. Try again in (\d+) seconds/)?.[1])
+             if(!output&&seconds>0&&seconds<300&&retry<3){
+               console.log('CATALOGO espera',seconds)
+               execFileSync('sleep',[String(seconds+8)])
+               return remote(cmd,input,retry+1)
+             }
+             const codes=(String(e.stderr??'')+' '+output).match(/rate limit|ECONNRESET|handshake|WebSocket|not found|timed out|closed|ssh connection|unavailable|too many|forbidden|cannot connect|unauthorized|permission denied|refused|no active|no running|service not|failed to|invalid|token expired|limit exceeded|broken pipe|connection reset|\b[45]\d\d\b/ig)||[]
+             if(!output.includes("SZ_CATALOGO=")) console.log('CATALOGO canal',JSON.stringify({status:e.status,signal:e.signal,codes:codes.slice(0,6),bytes:output.length,diagnostico:String(e.stderr??'').slice(0,310).split(/\s+/).map(x=>/^[a-zA-Z.:_-]{1,17}$/.test(x)?x:'*').join(' ')}))
+            }
+            const result=output.split(/\r?\n/).find(l=>l.startsWith('SZ_CATALOGO='))
+            if(!result)throw Error(output.match(/SZ_FALHA=[A-Za-z0-9_ ]{1,55}/)?.[0]??'Sem recibo de staging')
+            return JSON.parse(result.slice(12))
+           }finally{ssh.dispose()}
+          }
+
+          import {readFileSync} from 'node:fs'
+          import {gzipSync,gunzipSync} from 'node:zlib'
+          const read=f=>JSON.parse(readFileSync(f,'utf8'))
+          const dir='docs/aulas-interativas/'
+          const mail=execFileSync('git',['show','-s','--format=%ae','3c4c1dd6c41cf42b756fb9d8bba26f5c61f2dc1e'],{encoding:'utf8'}).trim().toLowerCase()
+          if(!mail.endsWith('@informach.com.br'))throw Error('Identidade não reconhecida')
+          async function verified(email){
+           const e=process.env
+           if(e.RAILWAY_ENVIRONMENT_ID!=='f634cff6-aafb-4804-8b69-172fad4e946e'||e.RAILWAY_PROJECT_ID!=='415d5a1c-5f75-432c-8445-b395d0977ce3'||e.RAILWAY_ENVIRONMENT_NAME!=='staging'||e.RAILWAY_SERVICE_NAME!=='members')throw Error('alvo')
+           const sql=new Bun.SQL(e.DATABASE_URL)
+           try{
+           const [row]=await sql.begin('read only',tx=>tx`select id from auth.users where email=${email} and status='active' and role in ('superadmin','admin')`)
+           if(!row)throw Error('Sem administrador ativo correspondente')
+           return {environmentId:e.RAILWAY_ENVIRONMENT_ID,actorId:row.id}
+           }finally{await sql.close()}
+          }
+          function request(source,fn,payload){
+           const body=JSON.stringify({payload,mail})
+           const cmd=source+'\n'+verified.toString()+'\nconst data=JSON.parse(new TextDecoder().decode(Bun.gunzipSync(Buffer.from("'+gzipSync(body).toString('base64')+'","base64"))));try{const p=await verified(data.mail);const result=await ('+fn.toString()+')(p,data.payload);console.log("SZ_CATALOGO="+JSON.stringify(result))}catch(e){console.log("SZ_FALHA="+(e.message==="Sem administrador ativo correspondente"?e.message:"Operacao recusada "+(e.code||"")));process.exitCode=1}'
+           if(Buffer.byteLength(cmd)>82000){
+             const b64=gzipSync(body).toString('base64')
+             return remote(cmd.replace('"'+b64+'"','(await Bun.stdin.text()).trim()'),b64)
+           }
+           return remote(cmd)
+          }
+          import {createHash} from 'node:crypto'
+
+          const keys=[["missao-saber-acervo-arquiteto", "informach.missao-saber.acervo", "equacoes-1", 103, 203], ["missao-saber-acervo-arquiteto", "informach.missao-saber.acervo", "equacoes-3", 103, 203], ["missao-saber-acervo-arquiteto", "informach.missao-saber.acervo", "restos-4", 103, 203], ["missao-saber-acervo-arquiteto", "informach.missao-saber.acervo", "contagem-casos-3", 103, 203], ["missao-saber-acervo-arquiteto", "informach.missao-saber.acervo", "logica-n2-1", 103, 203], ["missao-saber-acervo-arquiteto", "informach.missao-saber.acervo", "logica-n2-2", 103, 203], ["missao-saber-acervo-arquiteto", "informach.missao-saber.acervo", "logica-n2-3", 103, 203], ["missao-saber-acervo-arquiteto", "informach.missao-saber.acervo", "logica-n2-5", 103, 203], ["missao-saber-acervo-arquiteto", "informach.missao-saber.acervo", "investimentos-2", 103, 203], ["missao-saber-acervo-arquiteto", "informach.missao-saber.acervo", "contagem-casos-recuperacao-2", 103, 203], ["missao-saber-acervo-arquiteto", "informach.missao-saber.acervo", "logica-n2-recuperacao-1", 103, 203], ["missao-saber-acervo-construtor", "informach.missao-saber.acervo", "contagem-inicial-1", 103, 203], ["missao-saber-acervo-construtor", "informach.missao-saber.acervo", "contagem-inicial-2", 103, 203], ["missao-saber-acervo-construtor", "informach.missao-saber.acervo", "contagem-inicial-3", 103, 203], ["missao-saber-acervo-construtor", "informach.missao-saber.acervo", "contagem-inicial-5", 103, 203], ["missao-saber-acervo-construtor", "informach.missao-saber.acervo", "orientacao-espacial-1", 103, 203], ["missao-saber-acervo-construtor", "informach.missao-saber.acervo", "orientacao-espacial-5", 103, 203], ["missao-saber-acervo-construtor", "informach.missao-saber.acervo", "tempo-e-medidas-1", 103, 203], ["missao-saber-acervo-construtor", "informach.missao-saber.acervo", "tempo-e-medidas-2", 103, 203], ["missao-saber-acervo-construtor", "informach.missao-saber.acervo", "tempo-e-medidas-5", 103, 203], ["missao-saber-acervo-construtor", "informach.missao-saber.acervo", "balancas-3", 103, 203], ["missao-saber-acervo-construtor", "informach.missao-saber.acervo", "caminhos-4", 103, 203], ["missao-saber-acervo-construtor", "informach.missao-saber.acervo", "caminhos-5", 103, 203], ["missao-saber-acervo-construtor", "informach.missao-saber.acervo", "tabelas-2", 103, 203], ["missao-saber-acervo-construtor", "informach.missao-saber.acervo", "tabelas-4", 103, 203], ["missao-saber-acervo-construtor", "informach.missao-saber.acervo", "tabelas-5", 103, 203], ["missao-saber-acervo-construtor", "informach.missao-saber.acervo", "orientacao-espacial-recuperacao-2", 103, 203], ["missao-saber-acervo-explorador", "informach.missao-saber.acervo", "contar-e-comparar-1", 103, 203], ["missao-saber-acervo-explorador", "informach.missao-saber.acervo", "contar-e-comparar-2", 103, 203], ["missao-saber-acervo-explorador", "informach.missao-saber.acervo", "contar-e-comparar-3", 103, 203], ["missao-saber-acervo-explorador", "informach.missao-saber.acervo", "contar-e-comparar-4", 103, 203], ["missao-saber-acervo-explorador", "informach.missao-saber.acervo", "contar-e-comparar-5", 103, 203], ["missao-saber-acervo-explorador", "informach.missao-saber.acervo", "formas-e-posicoes-3", 103, 203], ["missao-saber-acervo-explorador", "informach.missao-saber.acervo", "sequencias-iniciais-2", 103, 203], ["missao-saber-acervo-explorador", "informach.missao-saber.acervo", "medir-e-comparar-1", 103, 203], ["missao-saber-acervo-explorador", "informach.missao-saber.acervo", "medir-e-comparar-3", 203, 303], ["missao-saber-acervo-explorador", "informach.missao-saber.acervo", "medir-e-comparar-4", 103, 203], ["missao-saber-acervo-explorador", "informach.missao-saber.acervo", "problemas-com-desenho-1", 103, 203], ["missao-saber-acervo-explorador", "informach.missao-saber.acervo", "problemas-com-desenho-3", 103, 203], ["missao-saber-acervo-explorador", "informach.missao-saber.acervo", "problemas-com-desenho-5", 103, 203], ["missao-saber-acervo-explorador", "informach.missao-saber.acervo", "contar-e-comparar-recuperacao-1", 103, 203], ["missao-saber-acervo-explorador", "informach.missao-saber.acervo", "formas-e-posicoes-recuperacao-2", 103, 203], ["missao-saber-acervo-explorador", "informach.missao-saber.acervo", "medir-e-comparar-recuperacao-2", 103, 203], ["missao-saber-acervo-explorador", "informach.missao-saber.acervo", "problemas-com-desenho-recuperacao-1", 103, 203], ["missao-saber-acervo-explorador", "informach.missao-saber.acervo", "problemas-com-desenho-recuperacao-2", 103, 203], ["missao-saber-acervo-inventor", "informach.missao-saber.acervo", "logica-1", 103, 203], ["missao-saber-acervo-inventor", "informach.missao-saber.acervo", "logica-3", 103, 203], ["missao-saber-acervo-inventor", "informach.missao-saber.acervo", "logica-4", 103, 203], ["missao-saber-acervo-inventor", "informach.missao-saber.acervo", "logica-5", 103, 203], ["missao-saber-acervo-inventor", "informach.missao-saber.acervo", "logica-recuperacao-2", 103, 203], ["missao-saber-acervo-visionario", "informach.missao-saber.acervo", "combinacoes-3", 103, 203], ["missao-saber-acervo-visionario", "informach.missao-saber.acervo", "probabilidade-em-2", 103, 203], ["missao-saber-acervo-visionario", "informach.missao-saber.acervo", "logica-em-3", 103, 203], ["missao-saber-acervo-visionario", "informach.missao-saber.acervo", "logica-em-4", 103, 203]]
+          const result=request('',async(p,keys)=>{
+           if(keys.length!==54||!keys.every(([lib,ns])=>lib.startsWith('missao-saber-acervo-')&&ns==='informach.missao-saber.acervo')) throw Error('escopo')
+           const db=new Bun.SQL(process.env.DATABASE_URL)
+           try{
+            const list=await db.begin('read only',tx=>tx`select l.slug,l.state,b.source_key as key,b.content_version as version,d.content_sha256=b.last_imported_sha256 as synced,r.content_sha256=d.content_sha256 as live,r.id is not null and w.revision_id is null as visible
+             from members.activity_libraries l join members.activities a on a.library_id=l.id
+             join members.activity_manifest_activities b on b.activity_id=a.id
+             left join members.activity_revisions r on r.id=a.current_revision_id
+             left join members.activity_revision_withdrawals w on w.revision_id=r.id
+             left join members.activity_drafts d on d.activity_id=a.id
+             where l.slug like 'missao-saber-acervo-%' and b.source_namespace='informach.missao-saber.acervo'`)
+            const totals={}
+            for(const [lib,ns,k,before,after] of keys){
+              const row=list.find(x=>x.slug===lib&&x.key===k)
+              const kind=!row?'missing':row.state!=='published'||!row.visible?'inactive':!row.synced||!row.live?'different':Number(row.version)===before?'prior':Number(row.version)===after?'current':'other'
+              totals[kind]=(totals[kind]??0)+1
+            }
+            return {totals}
+           }finally{await db.close()}
+          },keys)
+          console.log('MISSAO resultado',JSON.stringify(result))
+          NODE
