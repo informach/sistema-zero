@@ -7,7 +7,7 @@ import {
 } from '@sistemazero/core/activity-games/explorador/x3'
 import { useRef } from 'react'
 import { cn } from '../../../../lib/cn'
-import { BALOO, em } from './m1-pecas'
+import { BALOO, em, useRetrato } from './m1-pecas'
 import type { ExploradorGameProps } from './tipos'
 import {
   useX3Arrasto,
@@ -37,7 +37,6 @@ const T = X3_ROXO
 
 /** Onde fica a malha (o canto de cima à esquerda) e a galeria, na área do protótipo. */
 const X0 = 141
-const Y0 = 118
 const PALETA = ['#6d3bf5', '#ff8a3d', '#0f9a55', '#1b5cf3', '#c2410c', '#a3195b']
 const SETA_DIREITA = 'M5 12h12M12 6l6 6-6 6'
 const SETA_CIMA = 'M12 19V7M6 12l6-6 6 6'
@@ -66,10 +65,15 @@ export function CaminhosGame({
   onDecide,
   onSay,
 }: Props) {
+  const [ref, retrato] = useRetrato(740)
+  const galX = retrato ? 44 : 616
+  const galY = retrato ? 618 : 168
   const decide = onDecide ?? onPlay
   const parado = disabled || mode === 'still'
   const { direita, cima } = config
-  const G = Math.min(150, Math.floor(300 / Math.max(direita, cima)))
+  // Dê espaço ao número desenhado acima do trecho superior, abaixo do contador.
+  const Y0 = retrato ? 152 : 118
+  const G = Math.min(150, Math.floor((retrato ? 268 : 300) / Math.max(direita, cima)))
   const total = direita + cima
   const galeria = aulaExpCaminhosGaleria(play.feitos)
   const ultimo = play.feitos.at(-1)
@@ -208,323 +212,341 @@ export function CaminhosGame({
   }
 
   return (
-    <X3Prancha tema={T}>
-      <svg
-        aria-hidden="true"
-        width="1152"
-        height="552"
-        viewBox="0 0 1152 552"
-        style={{ ...em(0, 0), zIndex: 1 }}
-      >
-        {Array.from({ length: direita * cima }, (_, k) => {
-          const i = k % direita
-          const j = Math.floor(k / direita)
-          return (
-            <rect
-              key={`q-${i}-${j}`}
-              x={X0 + i * G + 16}
-              y={Y0 + j * G + 16}
-              width={G - 32}
-              height={G - 32}
-              rx="16"
-              fill={T.light}
-              opacity=".55"
-            />
-          )
-        })}
-        {Array.from({ length: cima + 1 }, (_, j) => (
-          <path
-            // biome-ignore lint/suspicious/noArrayIndexKey: as linhas da malha são fixas
-            key={`h-${j}`}
-            d={`M${X0} ${Y0 + j * G}H${X0 + direita * G}`}
-            stroke={T.edge}
-            strokeWidth="10"
-            strokeLinecap="round"
-          />
-        ))}
-        {Array.from({ length: direita + 1 }, (_, i) => (
-          <path
-            // biome-ignore lint/suspicious/noArrayIndexKey: as colunas da malha são fixas
-            key={`v-${i}`}
-            d={`M${X0 + i * G} ${Y0}V${Y0 + cima * G}`}
-            stroke={T.edge}
-            strokeWidth="10"
-            strokeLinecap="round"
-          />
-        ))}
-        <path d="M576 30 V520" stroke={T.edge} strokeWidth="3" strokeDasharray="8 8" />
-        {trilha.length > 1 ? (
-          <path
-            d={trilha.map((p, k) => `${k ? 'L' : 'M'}${px(p).join(' ')}`).join(' ')}
-            stroke={T.main}
-            strokeWidth="16"
-            fill="none"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-        ) : null}
-      </svg>
-      <X3Rotulo x={X0 - 44} y={Y0 + cima * G + 52} tamanho={20} cor={T.deep}>
-        partida
-      </X3Rotulo>
-      <div className="flex items-center gap-[10px]" style={{ ...em(56, 18), zIndex: 2 }}>
-        <span style={{ ...BALOO, fontSize: 24, color: T.deep }}>só vale</span>
-        {[SETA_DIREITA, SETA_CIMA].map((d) => (
-          <span
-            key={d}
-            aria-hidden="true"
-            className="grid place-items-center"
-            style={{ width: 52, height: 52, borderRadius: 14, background: X3_COR.verde }}
-          >
-            <svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true">
-              <path
-                d={d}
-                stroke="#fff"
-                strokeWidth="3.2"
-                fill="none"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
-          </span>
-        ))}
-      </div>
-
-      {Array.from({ length: (direita + 1) * (cima + 1) }, (_, k) => {
-        const i = k % (direita + 1)
-        const j = Math.floor(k / (direita + 1))
-        const [cx, cy] = px([i, j])
-        const noCaminho = trilha.some(([a, b]) => a === i && b === j)
-        const prox =
-          andando && ((i === fim[0] + 1 && j === fim[1]) || (i === fim[0] && j === fim[1] - 1))
-        const meta = i === direita && j === 0
-        const partida = i === 0 && j === cima
-        const errado = ruim === `${i}-${j}`
-        const nome = meta
-          ? 'Estrela'
-          : partida
-            ? 'Partida'
-            : `Ponto ${i} à direita e ${cima - j} acima`
-        return (
-          <button
-            key={`p-${i}-${j}`}
-            type="button"
-            aria-label={`${nome}${noCaminho ? ', no caminho' : prox ? ', pode ir' : ''}`}
-            disabled={parado}
-            onClick={() => tocar(i, j)}
-            className={cn('rounded-full border-0 p-0', errado && 'fg-wrong')}
-            style={{
-              ...em(cx - 38, cy - 38, 76, 76),
-              zIndex: 8,
-              cursor: parado ? 'default' : 'pointer',
-              background: errado
-                ? X3_COR.vermelhoClaro
-                : noCaminho
-                  ? T.main
-                  : meta
-                    ? X3_COR.creme
-                    : '#fff',
-              boxShadow: errado
-                ? `0 0 0 5px ${X3_COR.vermelho}`
-                : prox
-                  ? `0 0 0 6px ${X3_COR.amarelo}`
-                  : noCaminho
-                    ? `0 0 0 4px ${T.deep}`
-                    : `0 0 0 4px ${T.edge}`,
-            }}
-          />
-        )
-      })}
-      <svg
-        aria-hidden="true"
-        width="56"
-        height="56"
-        viewBox="0 0 24 24"
-        className="pointer-events-none"
-        style={{ ...em(X0 + direita * G - 28, Y0 - 28), zIndex: 9 }}
-      >
-        <path
-          d={X3_ESTRELA}
-          fill={X3_COR.amarelo}
-          stroke={X3_COR.amareloEscuro}
-          strokeWidth="1.2"
-        />
-      </svg>
-      {numeros.map((n) => (
-        <span
-          key={n.t}
-          aria-hidden="true"
-          className={cn(
-            'pointer-events-none grid place-items-center rounded-full',
-            marks.has('numeros') && 'fg-x3-pulsa',
-          )}
-          style={{
-            ...em(n.x, n.y, 44, 44),
-            ...BALOO,
-            background: X3_COR.tinta,
-            color: '#fff',
-            fontSize: 26,
-            zIndex: 9,
-          }}
-        >
-          {n.t}
-        </span>
-      ))}
-      <button
-        type="button"
-        aria-label="Lápis. Arraste até o próximo ponto."
-        disabled={parado}
-        {...drag.bind('lapis', parado || pergunta)}
-        onClick={drag.toque(() =>
-          onSay(
-            pergunta
-              ? 'Primeiro responda: quantos passos?'
-              : 'Toque no ponto ao lado, ou arraste o lápis até ele.',
-          ),
-        )}
-        className="grid place-items-center rounded-full border-0 bg-white p-0"
-        style={{
-          ...em(tx - 32 + (drag.arrasto?.dx ?? 0), ty - 32 + (drag.arrasto?.dy ?? 0), 64, 64),
-          boxShadow: `0 0 0 5px ${T.main}, 0 6px 0 5px ${T.step}`,
-          cursor: 'grab',
-          touchAction: 'none',
-          zIndex: 12,
-          transform: arrastando ? 'scale(1.12)' : undefined,
-          transition: arrastando ? 'none' : 'left .25s ease, top .25s ease',
-        }}
-      >
-        {LAPIS}
-      </button>
-
-      <X3Contador
-        rotulo="passos"
-        valor={pergunta ? '?' : String(play.atual.length)}
-        x={608}
-        y={24}
-        w={250}
-        h={92}
+    <div className="w-full min-w-0" ref={ref}>
+      <X3Prancha
         tema={T}
-        deitado
-      />
-      <button
-        type="button"
-        aria-label="Desfazer"
-        disabled={parado}
-        onClick={desfazer}
-        className="flex items-center justify-center gap-[10px] border-0 bg-white active:translate-y-1"
-        style={{
-          ...em(880, 28, 240, 84),
-          ...BALOO,
-          borderRadius: 24,
-          fontSize: 28,
-          color: X3_COR.tinta,
-          boxShadow: `0 0 0 3px ${T.edge}, 0 7px 0 3px ${T.edge}`,
-          cursor: parado ? 'default' : 'pointer',
-          zIndex: 10,
-        }}
+        largura={retrato ? 576 : undefined}
+        altura={retrato ? (pergunta ? 770 : config.meta > 3 ? 894 : 764) : undefined}
       >
-        <svg width="36" height="36" viewBox="0 0 24 24" aria-hidden="true">
+        <svg
+          aria-hidden="true"
+          width={retrato ? 576 : 1152}
+          height="552"
+          viewBox={retrato ? '0 0 576 552' : '0 0 1152 552'}
+          style={{ ...em(0, 0), zIndex: 1 }}
+        >
+          {Array.from({ length: direita * cima }, (_, k) => {
+            const i = k % direita
+            const j = Math.floor(k / direita)
+            return (
+              <rect
+                key={`q-${i}-${j}`}
+                x={X0 + i * G + 16}
+                y={Y0 + j * G + 16}
+                width={G - 32}
+                height={G - 32}
+                rx="16"
+                fill={T.light}
+                opacity=".55"
+              />
+            )
+          })}
+          {Array.from({ length: cima + 1 }, (_, j) => (
+            <path
+              // biome-ignore lint/suspicious/noArrayIndexKey: as linhas da malha são fixas
+              key={`h-${j}`}
+              d={`M${X0} ${Y0 + j * G}H${X0 + direita * G}`}
+              stroke={T.edge}
+              strokeWidth="10"
+              strokeLinecap="round"
+            />
+          ))}
+          {Array.from({ length: direita + 1 }, (_, i) => (
+            <path
+              // biome-ignore lint/suspicious/noArrayIndexKey: as colunas da malha são fixas
+              key={`v-${i}`}
+              d={`M${X0 + i * G} ${Y0}V${Y0 + cima * G}`}
+              stroke={T.edge}
+              strokeWidth="10"
+              strokeLinecap="round"
+            />
+          ))}
           <path
-            d="M9 7L4 12l5 5"
-            stroke="#0f1a33"
-            strokeWidth="2.6"
-            fill="none"
-            strokeLinecap="round"
-            strokeLinejoin="round"
+            d={retrato ? 'M28 520H548' : 'M576 30 V520'}
+            stroke={T.edge}
+            strokeWidth="3"
+            strokeDasharray="8 8"
           />
-          <path
-            d="M4 12h10a6 6 0 0 1 0 12h-2"
-            stroke="#0f1a33"
-            strokeWidth="2.6"
-            fill="none"
-            strokeLinecap="round"
-            transform="translate(0 -4)"
-          />
+          {trilha.length > 1 ? (
+            <path
+              d={trilha.map((p, k) => `${k ? 'L' : 'M'}${px(p).join(' ')}`).join(' ')}
+              stroke={T.main}
+              strokeWidth="16"
+              fill="none"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          ) : null}
         </svg>
-        Desfazer
-      </button>
-
-      <X3Rotulo x={612} y={132} tamanho={24} cor={T.deep}>
-        {config.cartas ? 'caminhos feitos' : 'galeria'}
-      </X3Rotulo>
-      {Array.from({ length: vagas }, (_, k) => {
-        const feito = mostraGaleria ? (galeria[k] ?? null) : null
-        const tremer = marks.has('repetido') && marks.has(`feito-${k}`) && feito !== null
-        const m = mini(feito)
-        return (
-          <span
-            // biome-ignore lint/suspicious/noArrayIndexKey: as vagas da galeria são fixas
-            key={k}
-            role="img"
-            aria-label={feito ? `Caminho ${k + 1} guardado` : `Vaga ${k + 1} vazia`}
-            className={cn(tremer ? 'fg-wrong' : feito ? 'fg-x3-chega' : undefined)}
-            style={{
-              ...em(616 + (k % 3) * 166, 168 + Math.floor(k / 3) * 128, 150, 112),
-              boxSizing: 'border-box',
-              borderRadius: 20,
-              background: feito ? '#fff' : 'rgba(255,255,255,.55)',
-              border: feito
-                ? `4px solid ${tremer ? X3_COR.vermelho : X3_COR.verde}`
-                : `3px dashed ${T.edge}`,
-              zIndex: 5,
-            }}
-          >
-            {feito ? (
-              <svg
-                width="144"
-                height="106"
-                viewBox="0 0 144 106"
-                aria-hidden="true"
-                style={em(0, 0)}
-              >
+        <X3Rotulo x={X0 - 44} y={Y0 + cima * G + 52} tamanho={retrato ? 28 : 20} cor={T.deep}>
+          partida
+        </X3Rotulo>
+        <div
+          className="flex items-center gap-[10px]"
+          style={{ ...em(retrato ? 25 : 56, 18), zIndex: 2 }}
+        >
+          <span style={{ ...BALOO, fontSize: 24, color: T.deep }}>só vale</span>
+          {[SETA_DIREITA, SETA_CIMA].map((d) => (
+            <span
+              key={d}
+              aria-hidden="true"
+              className="grid place-items-center"
+              style={{ width: 52, height: 52, borderRadius: 14, background: X3_COR.verde }}
+            >
+              <svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true">
                 <path
-                  d={m.grade}
-                  stroke={T.edge}
-                  strokeWidth="4"
-                  fill="none"
-                  strokeLinecap="round"
-                />
-                <path
-                  d={m.d}
-                  stroke={PALETA[k % PALETA.length]}
-                  strokeWidth="7"
+                  d={d}
+                  stroke="#fff"
+                  strokeWidth="3.2"
                   fill="none"
                   strokeLinecap="round"
                   strokeLinejoin="round"
                 />
               </svg>
-            ) : (
-              <span
-                aria-hidden="true"
-                className="absolute inset-0 grid place-items-center"
-                style={{ ...BALOO, fontSize: 44, color: T.edge }}
-              >
-                ?
-              </span>
-            )}
-          </span>
-        )
-      })}
+            </span>
+          ))}
+        </div>
 
-      {pergunta && config.cartas ? (
-        <>
-          <X3Rotulo x={612} y={292} cor={T.deep}>
-            Quantos passos?
-          </X3Rotulo>
-          <X3Cartas
-            opcoes={config.cartas}
-            escolha={play.resposta}
-            marks={marks}
-            certa={false}
-            disabled={parado}
-            onPick={(resposta) => decide({ ...play, resposta })}
-            tema={T}
-            x={616}
-            y={340}
-            rotulo="Quantos passos?"
+        {Array.from({ length: (direita + 1) * (cima + 1) }, (_, k) => {
+          const i = k % (direita + 1)
+          const j = Math.floor(k / (direita + 1))
+          const [cx, cy] = px([i, j])
+          const noCaminho = trilha.some(([a, b]) => a === i && b === j)
+          const prox =
+            andando && ((i === fim[0] + 1 && j === fim[1]) || (i === fim[0] && j === fim[1] - 1))
+          const meta = i === direita && j === 0
+          const partida = i === 0 && j === cima
+          const errado = ruim === `${i}-${j}`
+          const nome = meta
+            ? 'Estrela'
+            : partida
+              ? 'Partida'
+              : `Ponto ${i} à direita e ${cima - j} acima`
+          return (
+            <button
+              key={`p-${i}-${j}`}
+              type="button"
+              aria-label={`${nome}${noCaminho ? ', no caminho' : prox ? ', pode ir' : ''}`}
+              disabled={parado}
+              onClick={() => tocar(i, j)}
+              className={cn('rounded-full border-0 p-0', errado && 'fg-wrong')}
+              style={{
+                ...em(cx - 38, cy - 38, 76, 76),
+                zIndex: 8,
+                cursor: parado ? 'default' : 'pointer',
+                background: errado
+                  ? X3_COR.vermelhoClaro
+                  : noCaminho
+                    ? T.main
+                    : meta
+                      ? X3_COR.creme
+                      : '#fff',
+                boxShadow: errado
+                  ? `0 0 0 5px ${X3_COR.vermelho}`
+                  : prox
+                    ? `0 0 0 6px ${X3_COR.amarelo}`
+                    : noCaminho
+                      ? `0 0 0 4px ${T.deep}`
+                      : `0 0 0 4px ${T.edge}`,
+              }}
+            />
+          )
+        })}
+        <svg
+          aria-hidden="true"
+          width="56"
+          height="56"
+          viewBox="0 0 24 24"
+          className="pointer-events-none"
+          style={{ ...em(X0 + direita * G - 28, Y0 - 28), zIndex: 9 }}
+        >
+          <path
+            d={X3_ESTRELA}
+            fill={X3_COR.amarelo}
+            stroke={X3_COR.amareloEscuro}
+            strokeWidth="1.2"
           />
-        </>
-      ) : null}
-    </X3Prancha>
+        </svg>
+        {numeros.map((n) => (
+          <span
+            key={n.t}
+            aria-hidden="true"
+            className={cn(
+              'pointer-events-none grid place-items-center rounded-full',
+              marks.has('numeros') && 'fg-x3-pulsa',
+            )}
+            style={{
+              ...em(n.x, n.y, 44, 44),
+              ...BALOO,
+              background: X3_COR.tinta,
+              color: '#fff',
+              fontSize: 26,
+              zIndex: 9,
+            }}
+          >
+            {n.t}
+          </span>
+        ))}
+        {!pergunta && (
+          <button
+            type="button"
+            aria-label="Lápis. Arraste até o próximo ponto."
+            disabled={parado}
+            {...drag.bind('lapis', parado || pergunta)}
+            onClick={drag.toque(() =>
+              onSay(
+                pergunta
+                  ? 'Primeiro responda: quantos passos?'
+                  : 'Toque no ponto ao lado, ou arraste o lápis até ele.',
+              ),
+            )}
+            className="grid place-items-center rounded-full border-0 bg-white p-0"
+            style={{
+              ...em(tx - 32 + (drag.arrasto?.dx ?? 0), ty - 32 + (drag.arrasto?.dy ?? 0), 64, 64),
+              boxShadow: `0 0 0 5px ${T.main}, 0 6px 0 5px ${T.step}`,
+              cursor: 'grab',
+              touchAction: 'none',
+              zIndex: 12,
+              transform: arrastando ? 'scale(1.12)' : undefined,
+              transition: arrastando ? 'none' : 'left .25s ease, top .25s ease',
+            }}
+          >
+            {LAPIS}
+          </button>
+        )}
+
+        <X3Contador
+          rotulo="passos"
+          valor={pergunta ? '?' : String(play.atual.length)}
+          x={retrato ? 320 : 608}
+          y={retrato ? 12 : 24}
+          w={retrato ? 232 : 250}
+          h={retrato ? 70 : 92}
+          tema={T}
+          deitado
+        />
+        <button
+          type="button"
+          aria-label="Desfazer"
+          disabled={parado}
+          onClick={desfazer}
+          className="flex items-center justify-center gap-[10px] border-0 bg-white active:translate-y-1"
+          style={{
+            ...em(retrato ? 322 : 880, retrato ? 535 : 28, retrato ? 224 : 240, retrato ? 64 : 84),
+            ...BALOO,
+            borderRadius: 24,
+            fontSize: 28,
+            color: X3_COR.tinta,
+            boxShadow: `0 0 0 3px ${T.edge}, 0 7px 0 3px ${T.edge}`,
+            cursor: parado ? 'default' : 'pointer',
+            zIndex: 10,
+          }}
+        >
+          <svg width="36" height="36" viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M9 7L4 12l5 5"
+              stroke="#0f1a33"
+              strokeWidth="2.6"
+              fill="none"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+            <path
+              d="M4 12h10a6 6 0 0 1 0 12h-2"
+              stroke="#0f1a33"
+              strokeWidth="2.6"
+              fill="none"
+              strokeLinecap="round"
+              transform="translate(0 -4)"
+            />
+          </svg>
+          Desfazer
+        </button>
+
+        {(!retrato || mostraGaleria) && (
+          <X3Rotulo x={galX - 4} y={retrato ? 549 : 132} tamanho={retrato ? 28 : 24} cor={T.deep}>
+            {config.cartas ? 'caminhos feitos' : 'galeria'}
+          </X3Rotulo>
+        )}
+        {Array.from({ length: retrato && pergunta ? 0 : vagas }, (_, k) => {
+          const feito = mostraGaleria ? (galeria[k] ?? null) : null
+          const tremer = marks.has('repetido') && marks.has(`feito-${k}`) && feito !== null
+          const m = mini(feito)
+          return (
+            <span
+              // biome-ignore lint/suspicious/noArrayIndexKey: as vagas da galeria são fixas
+              key={k}
+              role="img"
+              aria-label={feito ? `Caminho ${k + 1} guardado` : `Vaga ${k + 1} vazia`}
+              className={cn(tremer ? 'fg-wrong' : feito ? 'fg-x3-chega' : undefined)}
+              style={{
+                ...em(galX + (k % 3) * 166, galY + Math.floor(k / 3) * 128, 150, 112),
+                boxSizing: 'border-box',
+                borderRadius: 20,
+                background: feito ? '#fff' : 'rgba(255,255,255,.55)',
+                border: feito
+                  ? `4px solid ${tremer ? X3_COR.vermelho : X3_COR.verde}`
+                  : `3px dashed ${T.edge}`,
+                zIndex: 5,
+              }}
+            >
+              {feito ? (
+                <svg
+                  width="144"
+                  height="106"
+                  viewBox="0 0 144 106"
+                  aria-hidden="true"
+                  style={em(0, 0)}
+                >
+                  <path
+                    d={m.grade}
+                    stroke={T.edge}
+                    strokeWidth="4"
+                    fill="none"
+                    strokeLinecap="round"
+                  />
+                  <path
+                    d={m.d}
+                    stroke={PALETA[k % PALETA.length]}
+                    strokeWidth="7"
+                    fill="none"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              ) : (
+                <span
+                  aria-hidden="true"
+                  className="absolute inset-0 grid place-items-center"
+                  style={{ ...BALOO, fontSize: 44, color: T.edge }}
+                >
+                  ?
+                </span>
+              )}
+            </span>
+          )
+        })}
+
+        {pergunta && config.cartas ? (
+          <>
+            <X3Rotulo x={retrato ? 28 : 612} y={retrato ? 549 : 292} cor={T.deep}>
+              Quantos passos?
+            </X3Rotulo>
+            <X3Cartas
+              opcoes={config.cartas}
+              escolha={play.resposta}
+              marks={marks}
+              certa={false}
+              disabled={parado}
+              onPick={(resposta) => decide({ ...play, resposta })}
+              tema={T}
+              x={retrato ? 75 : 616}
+              y={retrato ? 623 : 340}
+              rotulo="Quantos passos?"
+            />
+          </>
+        ) : null}
+      </X3Prancha>
+    </div>
   )
 }

@@ -66,3 +66,9 @@ A fonte das falas é `docs/aulas-interativas-tecnico/matematica-olimpica/produca
 - A balança inclina quando sai a primeira peça. Dedé abre os braços no mesmo nível e aponta para o abacaxi quando o prato desce. A caixa fechada pesa o mesmo que três bolinhas, sem supor o que há dentro dela.
 - A demonstração usa o roxo e o amarelo do jogo. Mostra a retirada de peças, a contagem, a vez das duas caixas e os controles das três somas, sem escolher as respostas. No celular os números e o resultado ficam na mesma linha. Os 26 testes de lógica e os dois testes de navegador em 390 × 844 e 1280 × 800 passaram, inclusive erro, correção e finalização.
 - Ouvi os 3min33,27s do MP4. Reposicionei os limites de “laranjas” e “Ele pode dizer isso?” para preservar a pergunta antes do silêncio. Conferi as seis pausas de participação, os cortes de 3,20 e 3,30 s e as 79 legendas. Áudio a −18,4 LUFS e pico de −2,6 dB. Reabri o EdAula com seus três EdSVG e verifiquei os 95 quadros do diálogo.
+
+## Aula 10 · Caminhos possíveis, curtos e permitidos
+
+- As três rotas do bairro mostram onde muda a curva. A mão segue o caminho laranja. No fim, Dedé conta cinco pontos e Helena marca os quatro intervalos do mesmo desenho.
+- Ampliei a atividade no celular, deixei a estrela e a contagem visíveis e esclareci como variar o percurso. Testei os seis caminhos, a repetição, desfazer e a rota da escola com o bebedouro em 390 × 844 e 1280 × 800. Passaram os dois testes no navegador e os 18 testes da lógica.
+- Ouvi o MP4 inteiro de 3min26,80s e reconferi a retomada da contagem e a troca com Dedé. Retirei um riso no tempo de resposta. Conferi as seis pausas, os cortes com 3,15 e 3,22 s e as 76 legendas. Áudio de −18,3 LUFS com pico de −2,6 dB. Reabri o EdAula e os três EdSVG e conferi os 139 quadros do diálogo.

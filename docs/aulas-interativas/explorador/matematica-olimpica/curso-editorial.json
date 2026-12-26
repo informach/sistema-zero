@@ -2128,29 +2128,32 @@
         {
           "key": "ideia",
           "titulo": "A curva não deixa mais longe",
-          "fala": "[upbeat, welcoming voice] O Dedé vai da casa dele até a padaria. [engaging, energetic, conversational voice] No mapa do bairro, ele pode andar dois quarteirões para a direita e um para cima, ou subir primeiro e depois ir para a direita. [curious] Qual dos dois caminhos é mais curto? [short pause] [confident, clear, unhurried voice] Vamos contar os quarteirões. No azul: um, dois, três. No laranja: um, dois, três. [pleased, lively voice] Os dois têm três quarteirões! [engaging, energetic, conversational voice] Fazer curva não deixa o caminho mais longo. O que conta é quantos quarteirões você anda. E para explicar um caminho, diga por onde você passa: primeiro a praça, depois a padaria. [upbeat, encouraging voice] Desenhe no ar o caminho que tem curva. [short pause] No caminho com curva também dá para contar um passo de cada vez.",
+          "fala": "[upbeat, welcoming voice] Oi! Hoje o Dedé vai comprar pão. Aqui é a casa dele, e ali fica a padaria. [engaging, energetic, conversational voice] Neste mapa, cada quarteirão mede o mesmo. De uma esquina até a próxima é um quarteirão. Pelo caminho azul, o Dedé anda dois para a direita e sobe um. Pelo laranja, ele sobe primeiro e depois anda dois para a direita. [curious] Será que ele anda mais por algum dos dois caminhos? [short pause] [confident, clear, unhurried voice] Vamos contar os quarteirões. No azul: um, dois, três. No laranja: um, dois, três. [pleased, lively voice] Os dois têm três quarteirões! [engaging, energetic, conversational voice] O Dedé fez a curva em lugares diferentes e andou a mesma distância. Para explicar um caminho, diga por onde você passa. Pelo laranja, o Dedé passa primeiro pela praça e depois chega à padaria. [upbeat, encouraging voice] Com o dedo, siga o caminho laranja junto com o Dedé. Suba um e vá dois para a direita. [short pause] Chegamos à padaria!",
           "naTela": [
+            ["Oi!", "Dedé na porta de casa, com a padaria lá no fundo. Helena à esquerda"],
             [
-              "O Dedé vai da casa dele até a padaria.",
-              "Dedé na porta de casa, com a padaria lá no fundo. Helena à esquerda"
-            ],
-            [
-              "No mapa do bairro, ele pode andar dois quarteirões para a direita e um para cima, ou subir primeiro e depois ir para a direita.",
+              "Neste mapa, cada quarteirão mede o mesmo.",
               "vista de cima desenhada para isso: as ruas em malha, a casa num canto e a padaria no outro; um caminho azul e depois um caminho laranja"
             ],
-            ["Qual dos dois caminhos é mais curto?", "pausa de 3 s: os dois caminhos parados"],
+            [
+              "Será que ele anda mais por algum dos dois caminhos?",
+              "pausa de 3 s: os dois caminhos parados"
+            ],
             [
               "Vamos contar os quarteirões.",
               "cada trecho acende no número falado, primeiro no azul, depois no laranja"
             ],
             ["Os dois têm três quarteirões!", "o 3 aparece em cada caminho"],
-            ["Fazer curva não deixa o caminho mais longo.", "volta à rua; Dedé chega à padaria"],
             [
-              "E para explicar um caminho, diga por onde você passa: primeiro a praça, depois a padaria.",
+              "O Dedé fez a curva em lugares diferentes e andou a mesma distância.",
+              "volta à rua; Dedé chega à padaria"
+            ],
+            [
+              "Para explicar um caminho, diga por onde você passa.",
               "no mapa, a praça e a padaria acendem quando são faladas, com o caminho parado"
             ],
             [
-              "Desenhe no ar o caminho que tem curva.",
+              "Com o dedo, siga o caminho laranja junto com o Dedé. Suba um e vá dois para a direita.",
               "pausa de 3 s: o caminho laranja acende de novo, devagar"
             ]
           ]
@@ -2158,19 +2161,19 @@
         {
           "key": "ideia-1",
           "titulo": "Todos os caminhos, sem esquecer nenhum",
-          "fala": "[thoughtful] Fazer curva não deixa o caminho mais longo. [upbeat, welcoming voice] A Debinha vai até a praça, andando dois quarteirões para a direita e um para cima, em qualquer ordem. [curious] Quantos caminhos diferentes ela pode fazer? [short pause] [engaging, energetic, conversational voice] Para não esquecer nenhum, eu penso em quando ela sobe: logo no começo, no meio ou no fim. E cada caminho que eu já testei fica guardado aqui do lado, para eu não repetir. [pleased, lively voice] São três caminhos, e todos têm três quarteirões. [upbeat, encouraging voice] Agora é a sua vez. Leve o lápis até a estrela, só para a direita ou para cima. [curious] Quantos passos tem o seu caminho? [short pause] [upbeat, encouraging voice] Conte cada vez que o lápis passa de uma casa para outra.",
+          "fala": "[thoughtful] No mapa do Dedé, dava para ir à padaria por dois caminhos do mesmo tamanho. Será que existe mais um? [upbeat, welcoming voice] A Debinha vai investigar. Ela também sai de casa e vai até a padaria. Só pode dar dois passos para a direita e um para cima. [curious] Quantos caminhos diferentes ela pode fazer? [short pause] [engaging, energetic, conversational voice] Ela pode subir logo no começo, no meio ou no fim. Olha o do meio! Primeiro ela vai para a direita, depois sobe, depois vai para a direita outra vez. E cada caminho que eu já testei fica guardado aqui do lado, para eu não repetir. [pleased, lively voice] São três caminhos, e todos têm três quarteirões. [upbeat, encouraging voice] Agora é a sua vez. O mapa do jogo tem uma rua a mais. Veja onde está o lápis. Toque no ponto vizinho, à direita ou acima. O lápis anda até lá. Continue assim até chegar à estrela. [curious] Para contar os passos, você vai contar os pontos ou os risquinhos? [short pause] [upbeat, encouraging voice] Cada risquinho entre dois pontos vale um passo. Escolha o número de passos e faça outro caminho, mudando a ordem. Na outra rodada, cada caminho novo ocupa uma vaga na galeria. Se repetir, olhe os que já fez e mude a hora de subir. O último mapa é da escola. Comece na seta verde. Toque num quadradinho vizinho por vez. Passe pelo bebedouro, onde tem a gota de água, e siga até a seta vermelha. Desvie das árvores e das mesas. Quando chegar, toque em Conferir.",
           "naTela": [
             [
-              "Fazer curva não deixa o caminho mais longo.",
+              "No mapa do Dedé, dava para ir à padaria por dois caminhos do mesmo tamanho.",
               "o desenho da ideia da parte 1, pequeno, ao lado da Helena"
             ],
             [
-              "A Debinha vai até a praça, andando dois quarteirões para a direita e um para cima, em qualquer ordem.",
-              "vista de cima do bairro: a casa da Debinha num canto e a praça no outro. Helena fala em voz"
+              "A Debinha vai investigar.",
+              "vista de cima do bairro: a casa da família num canto e a padaria no outro. Helena fala em voz"
             ],
             ["Quantos caminhos diferentes ela pode fazer?", "pausa de 3 s: nada se mexe"],
             [
-              "Para não esquecer nenhum, eu penso em quando ela sobe: logo no começo, no meio ou no fim.",
+              "Ela pode subir logo no começo, no meio ou no fim.",
               "três caminhos aparecem um de cada vez, cada um de uma cor: sobe no começo, sobe no meio, sobe no fim"
             ],
             [
@@ -2185,13 +2188,16 @@
               "Agora é a sua vez.",
               "fusão para o palco do jogo da aula 10: a malha de pontos com o lápis num canto e a estrela no outro"
             ],
-            ["Quantos passos tem o seu caminho?", "pausa de 3 s: nenhum risco desenhado"]
+            [
+              "Para contar os passos, você vai contar os pontos ou os risquinhos?",
+              "pausa de 3 s: o primeiro risco fica visível com seus dois pontos"
+            ]
           ]
         },
         {
           "key": "conferir",
           "titulo": "Olho no engano: bolinhas ou riscos?",
-          "fala": "[upbeat, welcoming voice] O Dedé desenhou um caminho na malha de pontos e contou os passos. [interested, animated voice] Um, dois, três, quatro, cinco: cinco passos! [curious] O que o Dedé contou? [short pause] [reassuring, encouraging voice] Ele contou as bolinhas, até a bolinha de onde saiu. Um passo é o risco entre duas bolinhas. [confident, clear, unhurried voice] Um, dois, três, quatro: quatro passos. [engaging, energetic, conversational voice] Então, num caminho, conte os riscos, e não as bolinhas. [upbeat, encouraging voice] Conte em voz alta os riscos do caminho do Dedé. [short pause] [pleased, lively voice] Quatro riscos, quatro passos!",
+          "fala": "[upbeat, welcoming voice] O Dedé desenhou um caminho na malha de pontos e contou os passos. [interested, animated voice] Um, dois, três, quatro, cinco: cinco passos! [curious] O Dedé contou os passos ou contou outra coisa? [short pause] [reassuring, encouraging voice] Ele contou as bolinhas, até a bolinha de onde saiu. Um passo é o risco entre duas bolinhas. [confident, clear, unhurried voice] Um, dois, três, quatro: quatro passos. [engaging, energetic, conversational voice] Então, num caminho, conte os riscos, e não as bolinhas. [upbeat, encouraging voice] Conte em voz alta os riscos do caminho do Dedé. [short pause] [pleased, lively voice] Quatro riscos, quatro passos!",
           "naTela": [
             [
               "O Dedé desenhou um caminho na malha de pontos e contou os passos.",
@@ -2201,7 +2207,7 @@
               "Um, dois, três, quatro, cinco: cinco passos!",
               "Dedé fala, tocando com o dedo cada bolinha do caminho na folha; as cinco bolinhas acendem, uma a cada número"
             ],
-            ["O que o Dedé contou?", "pausa de 3 s: nada se mexe"],
+            ["O Dedé contou os passos ou contou outra coisa?", "pausa de 3 s: nada se mexe"],
             [
               "Ele contou as bolinhas, até a bolinha de onde saiu.",
               "as bolinhas apagam e os riscos entre elas ganham contorno"

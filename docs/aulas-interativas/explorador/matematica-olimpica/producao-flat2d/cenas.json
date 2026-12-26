@@ -3845,7 +3845,7 @@
       "clipe": "video-10-ideia",
       "aula": 10,
       "titulo": "A curva não deixa mais longe",
-      "duracaoEstimadaS": 53,
+      "duracaoEstimadaS": 66,
       "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -3855,29 +3855,29 @@
       "objetos": ["quarteirao", "pino-do-dede", "padaria", "caminho-colorido"],
       "planos": [
         {
-          "ancora": "O Dedé vai da casa dele até a padaria.",
+          "ancora": "Oi!",
           "plano": "conjunto",
           "alvo": "cena"
         },
         {
-          "ancora": "No mapa do bairro, ele pode andar dois quarteirões para a direita e um para cima, ou subir primeiro e depois ir para a direita.",
+          "ancora": "Neste mapa, cada quarteirão mede o mesmo.",
           "plano": "superior",
           "alvo": "caminhos"
         },
         {
-          "ancora": "Fazer curva não deixa o caminho mais longo.",
+          "ancora": "O Dedé fez a curva em lugares diferentes e andou a mesma distância.",
           "plano": "conjunto",
           "alvo": "cena",
           "transicao": "corte"
         },
         {
-          "ancora": "E para explicar um caminho, diga por onde você passa: primeiro a praça, depois a padaria.",
+          "ancora": "Para explicar um caminho, diga por onde você passa.",
           "plano": "superior",
           "alvo": "pontos-de-referencia",
           "transicao": "corte"
         },
         {
-          "ancora": "Desenhe no ar o caminho que tem curva.",
+          "ancora": "Com o dedo, siga o caminho laranja junto com o Dedé. Suba um e vá dois para a direita.",
           "plano": "superior",
           "alvo": "caminho-laranja",
           "transicao": "corte"
@@ -3885,30 +3885,30 @@
       ],
       "eventos": [
         {
-          "ancora": "O Dedé vai da casa dele até a padaria.",
+          "ancora": "Oi!",
           "alvo": "cena",
           "mecanismo": "aparecer",
           "detalhe": "Dedé na porta de casa, com a padaria lá no fundo. Helena à esquerda."
         },
         {
-          "ancora": "O Dedé vai da casa dele até a padaria.",
+          "ancora": "Oi!",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "curiosa"
         },
         {
-          "ancora": "O Dedé vai da casa dele até a padaria.",
+          "ancora": "Oi!",
           "alvo": "dede-crianca",
           "pose": "repouso"
         },
         {
-          "ancora": "No mapa do bairro, ele pode andar dois quarteirões para a direita e um para cima, ou subir primeiro e depois ir para a direita.",
+          "ancora": "Neste mapa, cada quarteirão mede o mesmo.",
           "alvo": "caminhos",
           "mecanismo": "trajeto",
           "detalhe": "Vista de cima desenhada para isso: as ruas em malha, a casa num canto e a padaria no outro; um caminho azul e depois um caminho laranja."
         },
         {
-          "ancora": "Qual dos dois caminhos é mais curto?",
+          "ancora": "Será que ele anda mais por algum dos dois caminhos?",
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 3
@@ -3926,30 +3926,30 @@
           "detalhe": "O 3 aparece em cada caminho."
         },
         {
-          "ancora": "Fazer curva não deixa o caminho mais longo.",
+          "ancora": "O Dedé fez a curva em lugares diferentes e andou a mesma distância.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "satisfeita"
         },
         {
-          "ancora": "Fazer curva não deixa o caminho mais longo.",
+          "ancora": "O Dedé fez a curva em lugares diferentes e andou a mesma distância.",
           "alvo": "dede-crianca",
           "pose": "comemorar"
         },
         {
-          "ancora": "E para explicar um caminho, diga por onde você passa: primeiro a praça, depois a padaria.",
+          "ancora": "Para explicar um caminho, diga por onde você passa.",
           "alvo": "pontos-de-referencia",
           "mecanismo": "contorno",
           "detalhe": "No mapa, a praça e a padaria acendem quando são faladas, com o caminho parado."
         },
         {
-          "ancora": "Desenhe no ar o caminho que tem curva.",
+          "ancora": "Com o dedo, siga o caminho laranja junto com o Dedé. Suba um e vá dois para a direita.",
           "alvo": "caminho-laranja",
           "mecanismo": "trajeto",
           "detalhe": "O caminho laranja acende de novo, devagar."
         },
         {
-          "ancora": "Desenhe no ar o caminho que tem curva.",
+          "ancora": "Com o dedo, siga o caminho laranja junto com o Dedé. Suba um e vá dois para a direita.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
@@ -3957,7 +3957,7 @@
           "junto": true
         },
         {
-          "ancora": "Desenhe no ar o caminho que tem curva.",
+          "ancora": "Com o dedo, siga o caminho laranja junto com o Dedé. Suba um e vá dois para a direita.",
           "alvo": "dede-crianca",
           "pose": "apontar-d",
           "expressao": "satisfeita",
@@ -3970,7 +3970,7 @@
       "clipe": "video-10-ideia-1",
       "aula": 10,
       "titulo": "Todos os caminhos, sem esquecer nenhum",
-      "duracaoEstimadaS": 52,
+      "duracaoEstimadaS": 107,
       "elenco": ["helena", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -3987,12 +3987,12 @@
       ],
       "planos": [
         {
-          "ancora": "Fazer curva não deixa o caminho mais longo.",
+          "ancora": "No mapa do Dedé, dava para ir à padaria por dois caminhos do mesmo tamanho.",
           "plano": "medio",
           "alvo": "ideia-da-parte-1"
         },
         {
-          "ancora": "A Debinha vai até a praça, andando dois quarteirões para a direita e um para cima, em qualquer ordem.",
+          "ancora": "A Debinha vai investigar.",
           "plano": "superior",
           "alvo": "mapa"
         },
@@ -4003,29 +4003,29 @@
           "transicao": "fusao"
         },
         {
-          "ancora": "Quantos passos tem o seu caminho?",
+          "ancora": "Para contar os passos, você vai contar os pontos ou os risquinhos?",
           "plano": "conjunto",
           "alvo": "malha"
         }
       ],
       "eventos": [
         {
-          "ancora": "Fazer curva não deixa o caminho mais longo.",
+          "ancora": "No mapa do Dedé, dava para ir à padaria por dois caminhos do mesmo tamanho.",
           "alvo": "ideia-da-parte-1",
           "mecanismo": "aparecer",
           "detalhe": "O desenho da ideia da parte 1, pequeno, ao lado da Helena."
         },
         {
-          "ancora": "Fazer curva não deixa o caminho mais longo.",
+          "ancora": "No mapa do Dedé, dava para ir à padaria por dois caminhos do mesmo tamanho.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "satisfeita"
         },
         {
-          "ancora": "A Debinha vai até a praça, andando dois quarteirões para a direita e um para cima, em qualquer ordem.",
+          "ancora": "A Debinha vai investigar.",
           "alvo": "mapa",
           "mecanismo": "aparecer",
-          "detalhe": "Vista de cima do bairro: a casa da Debinha num canto e a praça no outro. Helena fala em voz."
+          "detalhe": "Vista de cima do bairro: a casa da família num canto e a padaria no outro. Helena fala em voz."
         },
         {
           "ancora": "Quantos caminhos diferentes ela pode fazer?",
@@ -4034,7 +4034,7 @@
           "pausaS": 3
         },
         {
-          "ancora": "Para não esquecer nenhum, eu penso em quando ela sobe: logo no começo, no meio ou no fim.",
+          "ancora": "Ela pode subir logo no começo, no meio ou no fim.",
           "alvo": "caminhos",
           "mecanismo": "trajeto",
           "detalhe": "Três caminhos aparecem um de cada vez, cada um de uma cor: sobe no começo, sobe no meio, sobe no fim."
@@ -4064,20 +4064,20 @@
           "expressao": "curiosa"
         },
         {
-          "ancora": "Quantos passos tem o seu caminho?",
+          "ancora": "Para contar os passos, você vai contar os pontos ou os risquinhos?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
           "pausaS": 3
         }
       ],
-      "terminaEm": "a malha do jogo com o lápis no começo e a estrela no outro canto, sem nenhum caminho feito"
+      "terminaEm": "o mapa da escola com as duas setas, o bebedouro e o botão Conferir"
     },
     {
       "clipe": "video-10-conferir",
       "aula": 10,
       "titulo": "Olho no engano: bolinhas ou riscos?",
-      "duracaoEstimadaS": 36,
+      "duracaoEstimadaS": 38,
       "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -4092,7 +4092,7 @@
           "alvo": "cena"
         },
         {
-          "ancora": "O que o Dedé contou?",
+          "ancora": "O Dedé contou os passos ou contou outra coisa?",
           "plano": "detalhe",
           "alvo": "caminho"
         },
@@ -4137,12 +4137,12 @@
           "pose": "falando"
         },
         {
-          "ancora": "O que o Dedé contou?",
+          "ancora": "O Dedé contou os passos ou contou outra coisa?",
           "alvo": "dede-crianca",
           "pose": "pensar"
         },
         {
-          "ancora": "O que o Dedé contou?",
+          "ancora": "O Dedé contou os passos ou contou outra coisa?",
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 3
