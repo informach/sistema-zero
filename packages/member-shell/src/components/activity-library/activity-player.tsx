@@ -6,7 +6,6 @@ import {
   type ActivityStage,
   PARTICIPATION_STATEMENT_MAX,
 } from '@sistemazero/core/activity-attempts'
-import { isExploradorGame } from '@sistemazero/core/activity-games'
 import {
   ACTIVITY_FORMAT_LABELS,
   ACTIVITY_REFLECTION_STATEMENT_MAX,
@@ -16,7 +15,8 @@ import {
 } from '@sistemazero/core/activity-library'
 import { activityLearnerTitle } from '@sistemazero/core/activity-library/activity-title'
 import { Button } from '@sistemazero/ui/button'
-import { ArrowRight, Star, Trophy } from 'lucide-react'
+import { TelaDoJogo } from '@sistemazero/ui/kids/jogo'
+import { ArrowRight, Info, Play, Star, Trophy } from 'lucide-react'
 import {
   type ComponentType,
   type ReactNode,
@@ -28,6 +28,7 @@ import {
 } from 'react'
 import { createMeasurementQueue, createStepTimer } from '../../lib/activity-measurement'
 import type { TrainingRound } from '../../lib/training-round'
+import { AvisoCurto, Botao, Recado } from '../kids'
 import { ZappyOuvirButton } from '../zappy-ouvir-button'
 import { ActivityInteractiveWorkspace } from './activity-interactive-workspace'
 import {
@@ -36,14 +37,16 @@ import {
   type SavedProject,
 } from './activity-player-api'
 import { ComputingAssessmentReview } from './computing-assessment-review'
-import { falaDaRodada } from './games/faisca-fala'
 import {
-  FaiscaAdultDrawer,
-  FaiscaExitDialog,
-  FaiscaGameBar,
+  AdultoDoJogo,
+  AvisoDoJogo,
+  BarraDaPartida,
   type FaiscaGameChrome,
-  FaiscaRoundWin,
+  IrParaOMapa,
+  RodadaGanha,
+  SairDoJogo,
 } from './games/faisca-game-chrome'
+import type { TelaDoPlayer } from './games/tela-do-jogo'
 
 export type ActivityWorkspaceProps = Readonly<{
   attemptId: string
@@ -220,9 +223,9 @@ export function ActivityPlayer({
   /** "Como você conferiu?" nas respostas (a faixa Arquiteto); ausente, como sempre. */
   comoConferiu?: { viewerId: string | null }
   /**
-   * A tela de jogo da Faísca (o Kids): com todas as etapas `faisca_game`, a barra de jogo, a festa
-   * de cada rodada, o Sair que guarda, a gaveta do adulto e a tela de fim no lugar do cabeçalho e
-   * do rodapé de atividade. Ausente, o modo jogo de sempre.
+   * A tela do jogo das bibliotecas (o Kids): com todas as etapas `faisca_game`, entram a barra, a
+   * fala, o palco e o pé do design system no lugar do cabeçalho e do rodapé de atividade. Ausente, o
+   * modo jogo de sempre.
    */
   game?: FaiscaGameChrome
 }>) {
@@ -241,6 +244,9 @@ export function ActivityPlayer({
   /** Tela de jogo: a gaveta do adulto ou o Sair abertos, e a rodada que acabou de virar estrela. */
   const [panel, setPanel] = useState<'adulto' | 'sair' | null>(null)
   const [win, setWin] = useState<string | null>(null)
+  const [novidadeVista, setNovidadeVista] = useState(false)
+  /** A partida já foi pausada para sair: a tela espera o mapa sem dizer que o jogo descansa. */
+  const [saindo, setSaindo] = useState(false)
   const restart = useRef<{ key: string; operationId: string } | null>(null)
   const doneBefore = useRef(new Set(initial.steps.filter((s) => s.done).map((s) => s.stepId)))
   const attempt = view.attempt
@@ -385,15 +391,6 @@ export function ActivityPlayer({
       (item) =>
         item.workspace.kind === 'interactive' && item.workspace.interaction.kind === 'faisca_game',
     )
-  /** Jogos do Explorador: no celular, os alvos da barra ficam com 56 px (os canvas do Explorador). */
-  const explorador =
-    gameMode &&
-    view.content.steps.every(
-      (item) =>
-        item.workspace.kind === 'interactive' &&
-        item.workspace.interaction.kind === 'faisca_game' &&
-        isExploradorGame(item.workspace.interaction.config),
-    )
   const rounds = phases.flatMap((group) => group.steps).sort((a, b) => a.index - b.index)
   const currentRound = rounds.find((entry) => entry.item.id === current)
   const nextRound = rounds.find((entry) => !entry.done && entry.item.id !== current)
@@ -425,15 +422,21 @@ export function ActivityPlayer({
     (item) => item.stepId === current && item.kind === 'learner_declaration' && item.criterionId,
   )
 
-  // A tela de jogo da Faísca: só com o host pedindo e com todas as etapas sendo rodadas de jogo.
+  const feedbackMode =
+    view.content.interactionPolicy?.mode === 'assessment' && attempt.state !== 'completed'
+      ? 'after_finish'
+      : 'immediate'
+  // A tela do jogo das bibliotecas: só com o host pedindo e com todas as etapas sendo rodadas de jogo.
   const faisca = gameMode && game ? game : null
-  // A rodada que acabou de passar no Conferir vira a festa (não ao abrir uma tentativa já andada).
+  const naFaisca = faisca?.faixa === 'faisca'
+  // Na Faísca, a rodada que acabou de passar abre a janela da estrela (não ao abrir uma tentativa já
+  // andada). Nas outras faixas a estrela aparece na barra e o balão conta.
   useEffect(() => {
     const now = view.steps.filter((entry) => entry.done).map((entry) => entry.stepId)
     const fresh = now.find((stepId) => !doneBefore.current.has(stepId))
     doneBefore.current = new Set(now)
-    if (fresh && faisca && OPEN.includes(view.attempt.state)) setWin(fresh)
-  }, [view.steps, view.attempt.state, faisca])
+    if (fresh && naFaisca && OPEN.includes(view.attempt.state)) setWin(fresh)
+  }, [view.steps, view.attempt.state, naFaisca])
   // Quem parou e guardou volta jogando: a pausa da tela de jogo se desfaz sozinha ao abrir.
   // Só a pausa que veio na abertura. A que acabamos de gravar ao sair precisa permanecer.
   const resumeOnOpen = useRef(initial.attempt.state === 'paused')
@@ -443,8 +446,7 @@ export function ActivityPlayer({
     void run(() => api.resume(attempt.id, attempt.version))
   }, [faisca, attempt.state, attempt.id, attempt.version, api, run])
   const roundsDone = rounds.filter((entry) => entry.done).length
-  const winIndex = win ? rounds.findIndex((entry) => entry.item.id === win) : -1
-  const winWorkspace = rounds[winIndex]?.item.workspace
+  const winWorkspace = rounds.find((entry) => entry.item.id === win)?.item.workspace
   const winInteraction = winWorkspace?.kind === 'interactive' ? winWorkspace.interaction : null
   const winState = view.interactions?.find((entry) => entry.stepId === win)?.state
   const winDecision =
@@ -455,10 +457,6 @@ export function ActivityPlayer({
       ? { config: winInteraction.config, play: winState.play }
       : undefined
   const allDone = rounds.length > 0 && roundsDone === rounds.length
-  const askedNow =
-    workspace?.kind === 'interactive'
-      ? workspace.interaction.prompt
-      : view.content.startingInstructions
   async function leave(chrome: FaiscaGameChrome) {
     if (busy) return
     // Uma jogada parcial só existe no aparelho. A pausa precisa da versão devolvida pelo salvamento.
@@ -469,99 +467,233 @@ export function ActivityPlayer({
     }
     const { id, version, state } = saved.attempt
     const shouldPause = OPEN.includes(state) && state !== 'paused'
+    if (shouldPause) setSaindo(true)
     const result = shouldPause ? await run(() => api.pause(id, version)) : saved
     setPanel(null)
     if (result) chrome.onExit()
+    else setSaindo(false)
   }
   if (faisca && attempt.state === 'completed')
+    return faisca.finish(view, {
+      busy,
+      error: message?.tone === 'error' ? message.text : null,
+      playAgain: async () => {
+        if (busy) return
+        // O servidor pode ter criado a nova tentativa antes de a resposta se perder.
+        const key = `${attempt.id}:${attempt.version}`
+        if (restart.current?.key !== key)
+          restart.current = { key, operationId: crypto.randomUUID() }
+        const { operationId } = restart.current
+        const next = await run(() => api.restart(attempt.id, attempt.version, operationId))
+        if (next) onRestarted?.(next.attempt.id)
+      },
+    })
+  // O andamento mudou em outra tela: relê a partida e a resposta guardada.
+  const seguirDeLa = async () => {
+    const next = await run(() => api.get(attempt.id))
+    if (!next) return
+    setReloadKey((value) => value + 1)
+    setInteractionDirty(false)
+  }
+  if (faisca && step && workspace?.kind === 'interactive') {
+    const concluir = async () => {
+      await run(() => api.complete(attempt.id, attempt.version))
+      setWin(null)
+    }
+    const irParaAProxima = () => {
+      setWin(null)
+      if (nextRound) setCurrent(nextRound.item.id)
+    }
+    const adiante =
+      !open || !currentRound?.done || (!allDone && !nextRound) ? undefined : (
+        <Botao
+          papel={naFaisca ? 'seguir' : 'terminar'}
+          icone={allDone ? Star : ArrowRight}
+          iconeNoFim={!allDone}
+          ocupado={busy && allDone && 'Guardando'}
+          onClick={allDone ? concluir : irParaAProxima}
+        >
+          {allDone ? 'Ver as estrelas' : 'Próxima rodada'}
+        </Botao>
+      )
+    const tela: Omit<TelaDoPlayer, 'conferindo'> = {
+      barra: (apoio) => (
+        <BarraDaPartida
+          game={faisca}
+          rodadas={rounds.map((entry) => entry.done)}
+          agora={rounds.findIndex((entry) => entry.item.id === current) + 1}
+          abrir={(rodada) => setCurrent(rounds[rodada - 1]?.item.id ?? current)}
+          desligada={busy || interactionDirty}
+          onSair={() => setPanel('sair')}
+          onAdulto={() => setPanel('adulto')}
+          apoio={apoio}
+        />
+      ),
+      lugar: faisca.lugar,
+      adiante,
+      falha: message?.tone === 'error' ? { texto: message.text } : null,
+      aviso:
+        view.revisionWithdrawn && !naFaisca ? (
+          <AvisoCurto icone={Info}>
+            Este jogo ganhou uma versão nova. Você continua nesta, com tudo o que já fez.
+          </AvisoCurto>
+        ) : undefined,
+      exemplo: faisca.exemplo,
+      comDesfazer: !naFaisca,
+    }
+    const descansando =
+      attempt.state === 'paused' && !busy && !saindo && !versionConflict && !resumeOnOpen.current
+    const encerrada = open
+      ? null
+      : attempt.state === 'blocked_by_policy'
+        ? ({
+            titulo: 'Este jogo foi trocado por um novo',
+            frase: 'As suas estrelas continuam guardadas.',
+          } as const)
+        : ({ titulo: 'Este jogo já terminou', frase: 'O que você fez continua guardado.' } as const)
+    if (encerrada)
+      return (
+        <TelaDoJogo barra={tela.barra()}>
+          <Recado
+            titulo={encerrada.titulo}
+            ouvir={[`${encerrada.titulo}.`, encerrada.frase]}
+            acoes={<IrParaOMapa game={faisca} />}
+          >
+            {encerrada.frase}
+          </Recado>
+        </TelaDoJogo>
+      )
     return (
-      <section className="flex flex-col gap-4" aria-labelledby="atividade-titulo">
-        <h1 id="atividade-titulo" className="sr-only">
-          {activityLearnerTitle(view.activityTitle)}
-        </h1>
-        {faisca.finish(view, {
-          busy,
-          error: message?.tone === 'error' ? message.text : null,
-          playAgain: async () => {
-            if (busy) return
-            // O servidor pode ter criado a nova tentativa antes de a resposta se perder.
-            const key = `${attempt.id}:${attempt.version}`
-            if (restart.current?.key !== key)
-              restart.current = { key, operationId: crypto.randomUUID() }
-            const { operationId } = restart.current
-            const next = await run(() => api.restart(attempt.id, attempt.version, operationId))
-            if (next) onRestarted?.(next.attempt.id)
-          },
-        })}
-      </section>
+      <>
+        <ActivityInteractiveWorkspace
+          key={`${attempt.id}:${step.id}:${reloadKey}`}
+          attemptId={attempt.id}
+          stepId={step.id}
+          expectedVersion={attempt.version}
+          interaction={workspace.interaction}
+          response={view.interactions?.find((item) => item.stepId === step.id)}
+          api={api}
+          readOnly={attempt.state === 'paused'}
+          feedbackMode={feedbackMode}
+          busy={busy}
+          onView={setView}
+          onBusy={setBusy}
+          onDirty={setInteractionDirty}
+          saveOnExit={saveOnExit}
+          tela={tela}
+          game={faisca}
+        />
+        {win ? (
+          <RodadaGanha
+            decisao={winDecision}
+            feitas={roundsDone}
+            total={rounds.length}
+            fala={view.interactions?.find((item) => item.stepId === win)?.feedback}
+            ocupado={busy}
+            onFechar={() => setWin(null)}
+            onProxima={allDone ? concluir : irParaAProxima}
+          />
+        ) : panel === 'sair' ? (
+          <SairDoJogo
+            frase={
+              naFaisca || allDone
+                ? 'O jogo fica guardado.'
+                : `O jogo fica guardado na rodada ${rounds.findIndex((entry) => entry.item.id === current) + 1}.`
+            }
+            ocupado={busy}
+            onFicar={() => setPanel(null)}
+            onSair={() => void leave(faisca)}
+          />
+        ) : panel === 'adulto' ? (
+          <AdultoDoJogo onFechar={() => setPanel(null)}>
+            {faisca.adult({ done: roundsDone, total: rounds.length })}
+          </AdultoDoJogo>
+        ) : versionConflict ? (
+          <AvisoDoJogo
+            qual="outroLugar"
+            acoes={
+              <Botao
+                papel="seguir"
+                icone={ArrowRight}
+                ocupado={busy && 'Abrindo'}
+                onClick={seguirDeLa}
+              >
+                Seguir de lá
+              </Botao>
+            }
+          />
+        ) : descansando ? (
+          <AvisoDoJogo
+            qual="descansando"
+            acoes={
+              <>
+                <Botao
+                  papel="seguir"
+                  icone={Play}
+                  onClick={() => run(() => api.resume(attempt.id, attempt.version))}
+                >
+                  Voltar a jogar
+                </Botao>
+                <IrParaOMapa game={faisca} />
+              </>
+            }
+          />
+        ) : view.revisionWithdrawn && naFaisca && !novidadeVista ? (
+          <AvisoDoJogo
+            qual="novidade"
+            acoes={
+              <Botao papel="seguir" icone={Play} onClick={() => setNovidadeVista(true)}>
+                Continuar
+              </Botao>
+            }
+          />
+        ) : null}
+      </>
     )
+  }
 
   return (
     <section className="flex flex-col gap-4" aria-labelledby="atividade-titulo">
-      {faisca ? (
-        <>
-          <h1 id="atividade-titulo" className="sr-only">
+      <header className="flex flex-wrap items-center gap-3">
+        <div className="flex flex-col">
+          <h1
+            id="atividade-titulo"
+            className={
+              interactive
+                ? 'sz-display text-3xl font-bold leading-tight sm:text-4xl'
+                : 'text-2xl font-semibold'
+            }
+          >
             {activityLearnerTitle(view.activityTitle)}
           </h1>
-          <FaiscaGameBar
-            title={activityLearnerTitle(view.activityTitle)}
-            stop={faisca.stop}
-            exitLabel={faisca.exitLabel}
-            onExit={() => setPanel('sair')}
-            onAdult={() => setPanel('adulto')}
-            listen={[falaDaRodada(askedNow)]}
-            rounds={rounds.map((entry) => ({
-              id: entry.item.id,
-              done: entry.done,
-              current: entry.item.id === current,
-            }))}
-            onSelect={setCurrent}
-            disabled={busy || interactionDirty}
-            alvosGrandes={explorador}
-          />
-        </>
-      ) : (
-        <header className="flex flex-wrap items-center gap-3">
-          <div className="flex flex-col">
-            <h1
-              id="atividade-titulo"
-              className={
-                interactive
-                  ? 'sz-display text-3xl font-bold leading-tight sm:text-4xl'
-                  : 'text-2xl font-semibold'
+          {subtitle ? <p className="text-sm text-muted-foreground">{subtitle}</p> : null}
+        </div>
+        <span
+          className="rounded-full border border-border px-3 py-1 text-sm"
+          data-state={attempt.state}
+        >
+          {chip}
+        </span>
+        <div className="ml-auto flex flex-wrap gap-2">
+          {helpAction}
+          {open ? (
+            <Button
+              variant="outline"
+              className={interactive ? 'min-h-11 rounded-full px-4' : undefined}
+              disabled={busy || (interactionDirty && attempt.state !== 'paused')}
+              onClick={() =>
+                run(() =>
+                  attempt.state === 'paused'
+                    ? api.resume(attempt.id, attempt.version)
+                    : api.pause(attempt.id, attempt.version),
+                )
               }
             >
-              {activityLearnerTitle(view.activityTitle)}
-            </h1>
-            {subtitle ? <p className="text-sm text-muted-foreground">{subtitle}</p> : null}
-          </div>
-          <span
-            className="rounded-full border border-border px-3 py-1 text-sm"
-            data-state={attempt.state}
-          >
-            {chip}
-          </span>
-          <div className="ml-auto flex flex-wrap gap-2">
-            {helpAction}
-            {open ? (
-              <Button
-                variant="outline"
-                className={interactive ? 'min-h-11 rounded-full px-4' : undefined}
-                disabled={busy || (interactionDirty && attempt.state !== 'paused')}
-                onClick={() =>
-                  run(() =>
-                    attempt.state === 'paused'
-                      ? api.resume(attempt.id, attempt.version)
-                      : api.pause(attempt.id, attempt.version),
-                  )
-                }
-              >
-                {attempt.state === 'paused' ? 'Continuar' : 'Pausar'}
-              </Button>
-            ) : null}
-          </div>
-        </header>
-      )}
+              {attempt.state === 'paused' ? 'Continuar' : 'Pausar'}
+            </Button>
+          ) : null}
+        </div>
+      </header>
 
       <ComputingAssessmentReview view={view} />
 
@@ -583,14 +715,6 @@ export function ActivityPlayer({
           {message.text}
         </p>
       ) : null}
-      {faisca && attempt.state === 'paused' && !busy && !versionConflict ? (
-        <Button
-          className="min-h-14 rounded-full"
-          onClick={() => run(() => api.resume(attempt.id, attempt.version))}
-        >
-          Retomar o jogo
-        </Button>
-      ) : null}
       {interactive && versionConflict ? (
         <div className="flex flex-wrap items-center gap-3 rounded-2xl border border-border bg-card p-4">
           <p className="min-w-0 flex-1 text-sm">
@@ -601,20 +725,14 @@ export function ActivityPlayer({
             className="min-h-11 rounded-full px-4"
             variant="outline"
             disabled={busy || interactionDirty}
-            onClick={async () => {
-              const next = await run(() => api.get(attempt.id))
-              if (next) {
-                setReloadKey((value) => value + 1)
-                setInteractionDirty(false)
-              }
-            }}
+            onClick={seguirDeLa}
           >
             Atualizar andamento
           </Button>
         </div>
       ) : null}
 
-      {gameMode && !faisca ? (
+      {gameMode ? (
         <nav aria-label="Rodadas" className="flex flex-wrap items-center justify-center gap-3">
           {rounds.map((entry, index) => (
             <button
@@ -686,11 +804,9 @@ export function ActivityPlayer({
       {step && progress ? (
         <div
           className={
-            faisca
-              ? 'flex min-w-0 flex-col gap-5'
-              : interactive
-                ? 'kids-carta flex min-w-0 flex-col gap-5 rounded-3xl bg-card p-4 text-card-foreground sm:p-7'
-                : 'flex flex-col gap-3 rounded-3xl border border-border p-4'
+            interactive
+              ? 'kids-carta flex min-w-0 flex-col gap-5 rounded-3xl bg-card p-4 text-card-foreground sm:p-7'
+              : 'flex flex-col gap-3 rounded-3xl border border-border p-4'
           }
         >
           <h2
@@ -740,22 +856,15 @@ export function ActivityPlayer({
               response={view.interactions?.find((item) => item.stepId === step.id)}
               api={api}
               readOnly={!open || attempt.state === 'paused'}
-              feedbackMode={
-                view.content.interactionPolicy?.mode === 'assessment' &&
-                attempt.state !== 'completed'
-                  ? 'after_finish'
-                  : 'immediate'
-              }
+              feedbackMode={feedbackMode}
               busy={busy}
               onView={setView}
               onBusy={setBusy}
               onDirty={setInteractionDirty}
-              saveOnExit={faisca ? saveOnExit : undefined}
               comoConferiu={comoConferiu}
-              preencherJogo={Boolean(faisca)}
             />
           ) : null}
-          {gameMode && currentRound?.done && nextRound && !win ? (
+          {gameMode && currentRound?.done && nextRound ? (
             <div className="flex justify-center">
               <Button
                 className="min-h-16 gap-2 rounded-full px-8 text-xl"
@@ -979,7 +1088,7 @@ export function ActivityPlayer({
         </div>
       ) : null}
 
-      {open && gameMode && view.missing.length === 0 && !interactionDirty && !win ? (
+      {open && gameMode && view.missing.length === 0 && !interactionDirty ? (
         <div className="flex flex-col items-center gap-3">
           <Button
             className="min-h-16 gap-2 rounded-full px-8 text-xl"
@@ -988,15 +1097,7 @@ export function ActivityPlayer({
               run(() => api.complete(attempt.id, attempt.version), 'Atividade concluída.')
             }
           >
-            {faisca ? (
-              <>
-                <Star className="size-7 fill-current" aria-hidden="true" /> Ver as estrelas
-              </>
-            ) : (
-              <>
-                <Trophy className="size-7" aria-hidden="true" /> Terminei!
-              </>
-            )}
+            <Trophy className="size-7" aria-hidden="true" /> Terminei!
           </Button>
         </div>
       ) : null}
@@ -1056,51 +1157,6 @@ export function ActivityPlayer({
               : 'Esta tentativa foi encerrada. O que você fez continua guardado.'}
         </p>
       )}
-      {faisca && win && winIndex >= 0 ? (
-        <FaiscaRoundWin
-          decision={winDecision}
-          round={winIndex + 1}
-          last={allDone}
-          message={view.interactions?.find((item) => item.stepId === win)?.feedback}
-          busy={busy}
-          onClose={() => setWin(null)}
-          onNext={() => {
-            setWin(null)
-            if (nextRound) setCurrent(nextRound.item.id)
-          }}
-          onFinish={async () => {
-            await run(() => api.complete(attempt.id, attempt.version))
-            setWin(null)
-          }}
-        />
-      ) : null}
-      {faisca && panel === 'sair' ? (
-        <FaiscaExitDialog
-          busy={busy}
-          onStay={() => setPanel(null)}
-          onLeave={() => void leave(faisca)}
-        />
-      ) : null}
-      {faisca && panel === 'adulto' ? (
-        <FaiscaAdultDrawer
-          onClose={() => setPanel(null)}
-          footer={
-            open ? (
-              <button
-                type="button"
-                className="fx-botao fx-botao--branco mt-2"
-                style={{ color: '#0f1a33' }}
-                disabled={busy}
-                onClick={() => void leave(faisca)}
-              >
-                Parar e guardar
-              </button>
-            ) : null
-          }
-        >
-          {faisca.adult({ done: roundsDone, total: rounds.length })}
-        </FaiscaAdultDrawer>
-      ) : null}
     </section>
   )
 }

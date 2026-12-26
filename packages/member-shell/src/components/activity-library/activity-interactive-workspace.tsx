@@ -14,15 +14,23 @@ import {
 import { isActivityLabAnswered } from '@sistemazero/core/activity-labs'
 import { isActivityPiecesAnswered } from '@sistemazero/core/activity-pieces'
 import { Button } from '@sistemazero/ui/button'
-import { CheckCircle2, Lightbulb, Save } from 'lucide-react'
+import { ArrowRight, CheckCircle2, Lightbulb, Save } from 'lucide-react'
 import { lazy, type Ref, Suspense, useEffect, useImperativeHandle, useRef, useState } from 'react'
 import { EsperaDaFaixa } from '../estados/estados-da-faixa'
+import { Botao } from '../kids'
 import { ZappyStill } from '../lesson-ui/mascot'
 import { VoiceInputButton } from '../voice-input/voice-input-button'
 import { ZappyOuvirButton } from '../zappy-ouvir-button'
 import { ActivityInteractionFields } from './activity-interaction-fields'
 import { type ActivityPlayerApi, ActivityRequestError } from './activity-player-api'
+import {
+  AvisoDoJogo,
+  ComUmAdulto,
+  type FaiscaGameChrome,
+  IrParaOMapa,
+} from './games/faisca-game-chrome'
 import { FaiscaGameStage } from './games/faisca-game-stage'
+import type { TelaDoPlayer } from './games/tela-do-jogo'
 
 const MathRepresentationBoard = lazy(() =>
   import('./math-representation-board').then((module) => ({
@@ -46,7 +54,8 @@ export function ActivityInteractiveWorkspace({
   saveOnExit,
   feedbackMode = 'immediate',
   comoConferiu,
-  preencherJogo = false,
+  tela,
+  game,
 }: Readonly<{
   attemptId: string
   stepId: string
@@ -66,8 +75,9 @@ export function ActivityInteractiveWorkspace({
    * junto da resposta de escolha, número ou padrão. Ausente, a área fica como sempre.
    */
   comoConferiu?: { viewerId: string | null }
-  /** A tela de jogo da Faísca (o Kids): a área do jogo vai até o fim da tela. */
-  preencherJogo?: boolean
+  /** A tela do jogo das bibliotecas no Kids. O que falha na rodada aparece nela. */
+  tela?: Omit<TelaDoPlayer, 'conferindo'>
+  game?: Pick<FaiscaGameChrome, 'faixa' | 'onExit'>
 }>) {
   const [state, setState] = useState<ActivityInteractionState>(
     () => response?.state ?? createActivityInteractionState(interaction),
@@ -101,6 +111,13 @@ export function ActivityInteractiveWorkspace({
   /** O próprio jogo conferindo: o jogo segue na mão da criança, sem apagar. */
   const [checking, setChecking] = useState(false)
   const [retryGame, setRetryGame] = useState(false)
+  /** Na tela do jogo: o que não chegou ao servidor e qual pedido repetir. */
+  const [falha, setFalha] = useState<{
+    qual: 'semInternet' | 'naoGuardou' | null
+    texto: string
+    repetir: 'save' | 'submit'
+    vista: boolean
+  } | null>(null)
   const disabled = readOnly || busy || conflict
   const delayedFeedback = feedbackMode === 'after_finish'
   const recordingExplanation = interaction.kind === 'justification'
@@ -160,6 +177,7 @@ export function ActivityInteractiveWorkspace({
     setDirty(true)
     onDirty(true)
     setError(null)
+    setFalha(null)
   }
 
   async function record(action: 'save' | 'submit', played?: ActivityInteractionState) {
@@ -186,6 +204,7 @@ export function ActivityInteractiveWorkspace({
     if (played) setChecking(true)
     onBusy(true)
     setError(null)
+    setFalha(null)
     let ok = false
     let confirmed: ActivityPlayerView | undefined
     try {
@@ -219,12 +238,17 @@ export function ActivityInteractiveWorkspace({
         setError(
           'Esta atividade mudou em outra tela. Sua resposta continua aqui. Reabra a atividade para carregar a versão guardada.',
         )
-      } else
+      } else {
         setError(
           failure instanceof ActivityRequestError
             ? failure.message
             : 'Não deu para guardar agora. Sua resposta continua aqui; tente de novo.',
         )
+        const { qual, texto } = falhaDaRodada(failure)
+        // Ao sair, o que não foi guardado é a jogada pela metade: a janela da estrela não cabe.
+        const semEstrela = action === 'save' && qual === 'naoGuardou'
+        setFalha({ qual: semEstrela ? null : qual, texto, repetir: action, vista: false })
+      }
     } finally {
       inFlight.current = false
       setChecking(false)
@@ -238,6 +262,26 @@ export function ActivityInteractiveWorkspace({
 
   // A saída usa o mesmo controle de versão, repetição e conflito do botão de guardar.
   useImperativeHandle(saveOnExit, () => () => record('save'))
+
+  /** A partida andou em outro lugar, e a criança segue daqui: a resposta dela vale na versão nova. */
+  async function ficarAqui() {
+    if (inFlight.current) return
+    inFlight.current = true
+    onBusy(true)
+    try {
+      const next = await api.get(attemptId)
+      version.current = next.attempt.version
+      pending.current = null
+      setConflict(false)
+      setError(null)
+      onView(next)
+    } catch (failure) {
+      setFalha({ ...falhaDaRodada(failure), repetir: 'submit', vista: false })
+    } finally {
+      inFlight.current = false
+      onBusy(false)
+    }
+  }
 
   async function reloadSaved() {
     if (inFlight.current) return
@@ -265,6 +309,7 @@ export function ActivityInteractiveWorkspace({
       setResult(saved)
       setDirty(supportChanged)
       setConflict(false)
+      setFalha(null)
       pending.current = null
       onDirty(supportChanged)
       onView(next)
@@ -306,44 +351,100 @@ export function ActivityInteractiveWorkspace({
     </>
   )
 
-  if (interaction.kind === 'faisca_game' && state.kind === 'faisca_game')
+  if (interaction.kind === 'faisca_game' && state.kind === 'faisca_game') {
+    const repetir = () =>
+      void (falha?.repetir === 'save' ? record('save') : record('submit', state))
+    const jogo = (
+      <FaiscaGameStage
+        stepId={stepId}
+        prompt={interaction.prompt}
+        hints={interaction.hints}
+        config={interaction.config}
+        state={state}
+        result={dirty ? undefined : result}
+        disabled={readOnly || conflict || (busy && !checking)}
+        readOnly={readOnly}
+        canCheck={!disabled && hasResponse}
+        delayed={delayedFeedback}
+        hintCount={hintCount}
+        onHint={() => {
+          setHintCount((value) => value + 1)
+          setWithSupport(true)
+          markDirty()
+        }}
+        onChange={(next) => {
+          setState(next)
+          markDirty()
+        }}
+        onReset={() => {
+          setRetryGame(false)
+          setState(createActivityInteractionState(interaction))
+          markDirty()
+        }}
+        onCheck={() => record('submit')}
+        onDecide={(next) => {
+          setState(next)
+          latest.current = next
+          markDirty()
+          void record('submit', next)
+        }}
+        tela={
+          tela && {
+            ...tela,
+            conferindo: busy,
+            falha: falha ? { texto: falha.texto, tentar: repetir } : tela.falha,
+          }
+        }
+      />
+    )
+    if (tela)
+      return (
+        <>
+          {jogo}
+          {conflict ? (
+            <AvisoDoJogo
+              qual="outroLugar"
+              acoes={
+                <>
+                  <Botao
+                    papel="seguir"
+                    icone={ArrowRight}
+                    ocupado={busy && 'Abrindo'}
+                    onClick={reloadSaved}
+                  >
+                    Seguir de lá
+                  </Botao>
+                  {game?.faixa === 'faisca' ? (
+                    <Botao papel="outro" disabled={busy} onClick={ficarAqui}>
+                      Ficar aqui
+                    </Botao>
+                  ) : null}
+                </>
+              }
+            />
+          ) : falha?.qual && !falha.vista && game?.faixa === 'faisca' ? (
+            <AvisoDoJogo
+              qual={falha.qual}
+              onFechar={() => setFalha({ ...falha, vista: true })}
+              acoes={
+                <>
+                  <Botao papel="denovo" onClick={repetir}>
+                    Tentar de novo
+                  </Botao>
+                  {falha.qual === 'semInternet' ? (
+                    <IrParaOMapa game={game} nome="Voltar ao mapa" />
+                  ) : (
+                    <ComUmAdulto />
+                  )}
+                </>
+              }
+            />
+          ) : null}
+        </>
+      )
     return (
       <div className="flex flex-col gap-4">
-        <FaiscaGameStage
-          stepId={stepId}
-          prompt={interaction.prompt}
-          hints={interaction.hints}
-          config={interaction.config}
-          state={state}
-          result={dirty ? undefined : result}
-          disabled={readOnly || conflict || (busy && !checking)}
-          readOnly={readOnly}
-          canCheck={!disabled && hasResponse}
-          delayed={delayedFeedback}
-          hintCount={hintCount}
-          onHint={() => {
-            setHintCount((value) => value + 1)
-            setWithSupport(true)
-            markDirty()
-          }}
-          onChange={(next) => {
-            setState(next)
-            markDirty()
-          }}
-          onReset={() => {
-            setRetryGame(false)
-            setState(createActivityInteractionState(interaction))
-            markDirty()
-          }}
-          onCheck={() => record('submit')}
-          onDecide={(next) => {
-            setState(next)
-            latest.current = next
-            markDirty()
-            void record('submit', next)
-          }}
-          preencher={preencherJogo}
-        />
+        {jogo}
         {problems}
         {retryGame && !readOnly && !conflict && hasResponse ? (
           <Button
@@ -356,6 +457,7 @@ export function ActivityInteractiveWorkspace({
         ) : null}
       </div>
     )
+  }
 
   return (
     <div className="flex flex-col gap-4">
@@ -587,6 +689,21 @@ export function ActivityInteractiveWorkspace({
       ) : null}
     </div>
   )
+}
+
+/** O que o Zappy diz quando a jogada não chegou ao servidor. O motivo do serviço vem como ele mandou. */
+function falhaDaRodada(failure: unknown) {
+  if (failure instanceof ActivityRequestError && failure.status === 0)
+    return {
+      qual: 'semInternet',
+      texto: 'Estamos sem internet. A sua resposta continua aqui.',
+    } as const
+  if (failure instanceof ActivityRequestError && failure.status < 500)
+    return { qual: null, texto: failure.message }
+  return {
+    qual: 'naoGuardou',
+    texto: 'Não consegui guardar. Vamos tentar de novo?',
+  } as const
 }
 
 /** A resposta com o "Como você conferiu?" junto (só nos tipos que o aceitam; vazio sai). */

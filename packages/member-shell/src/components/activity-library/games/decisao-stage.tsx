@@ -11,6 +11,7 @@ import {
   mesaDecisao,
   prontaDecisao,
 } from '@sistemazero/core/activity-games'
+import { Palco, TelaDoJogo } from '@sistemazero/ui/kids/jogo'
 import {
   ArrowLeft,
   ArrowRight,
@@ -20,15 +21,17 @@ import {
   Play,
   Pointer,
   RotateCcw,
-  Star,
   X,
 } from 'lucide-react'
 import { useEffect, useState } from 'react'
+import { Balao } from '../../kids'
 import { ZappyStill } from '../../lesson-ui/mascot'
 import { ZappyOuvirButton } from '../../zappy-ouvir-button'
 import { face, MesaDecisao, Progresso, sign } from './decisao-mesa'
+import { EstrelasQueSobem } from './faisca-game-kit'
 import type { GameStageProps } from './faisca-game-stage'
 import { useRecadoDoErro } from './recado-do-erro'
+import { AcaoDaRodada, PeDaRodada, TelaDoExemplo, useLargar, VerComo } from './tela-do-jogo'
 
 type Config = FaiscaGameConfigOf<'decisoes'>
 type PlayState = FaiscaGamePlayOf<'decisoes'>
@@ -80,6 +83,18 @@ function demoState(s: CenaDecisao, frame: number) {
         : undefined
   return { moves, highlight, selected: select && frame === 1 }
 }
+function MesaDoExemplo({ config, passo }: { config: Config; passo: number }) {
+  const scene = cenaDecisao(config)
+  return (
+    <MesaDecisao
+      scene={scene}
+      title={JOGOS_AVANCADOS[config.game - 1]?.scene ?? ''}
+      {...config}
+      {...demoState(scene, passo)}
+      disabled
+    />
+  )
+}
 export function DemoDecisao({ config }: { config: Config }) {
   const scene = cenaDecisao(config)
   const [frame, setFrame] = useState(0)
@@ -121,13 +136,7 @@ export function DemoDecisao({ config }: { config: Config }) {
         </button>
       </div>
       <div className="fp-demo-window" inert>
-        <MesaDecisao
-          scene={scene}
-          title={JOGOS_AVANCADOS[config.game - 1]?.scene ?? ''}
-          {...config}
-          {...demoState(scene, frame)}
-          disabled
-        />
+        <MesaDoExemplo config={config} passo={frame} />
       </div>
       <div className="fp-demo-caption">
         <button
@@ -379,9 +388,10 @@ export function DecisaoStage({
   onChange,
   onReset,
   onCheck,
-  preencher,
+  tela,
 }: GameStageProps & { config: Config }) {
   const [mode, show] = useState<Mode>('play')
+  const [largou, largar] = useLargar(result)
   const [dito, falar] = useState<{ texto: string; tipo?: 'dica' | 'quase' } | null>(null)
   const say = (texto: string | null, tipo?: 'dica' | 'quase') =>
     falar(texto === null ? null : { texto, tipo })
@@ -430,12 +440,118 @@ export function DecisaoStage({
     say(null)
     mark(false)
   }
+  function pedirDica() {
+    if (hintCount < hints.length) onHint()
+    // Antes de a mesa ficar pronta, o próximo passo é dela, e não da pergunta.
+    say(
+      faltaNaDecisao(scene, counts) ?? hints[Math.min(hintCount, hints.length - 1)] ?? null,
+      'dica',
+    )
+    mark(true)
+  }
+  function recomecar() {
+    reset(key + 1)
+    setMode(mode === 'practice' ? 'practice' : 'play')
+    if (mode !== 'practice') onReset()
+  }
+  function conferir() {
+    say(falta, 'quase')
+    if (!falta) onCheck()
+  }
+  const mesa = (
+    <Board
+      key={key}
+      {...{ config, play, mode, setMode, wrong, help }}
+      disabled={locked}
+      resolvida={passed}
+      say={(s) => {
+        say(s)
+        mark(false)
+      }}
+      onPlay={(next) => onChange({ ...state, play: next })}
+    />
+  )
+  if (tela && mode === 'demo')
+    return (
+      <TelaDoExemplo
+        tela={tela}
+        exemplo={{
+          falas: DEMOS_DECISOES[scene.demo],
+          tempo: 3200,
+          cena: ({ passo }) => (
+            <div className="fp-stage-main dec-shell">
+              <MesaDoExemplo config={config} passo={passo} />
+            </div>
+          ),
+        }}
+        onMinhaVez={() => setMode('play')}
+      />
+    )
+  if (tela) {
+    const quase = wrong && !largou && !dito
+    const texto = tela.falha?.texto ?? (dito || !wrong || quase ? recado : passo)
+    const dicaAberta = dito?.tipo === 'dica'
+    return (
+      <TelaDoJogo
+        aria-label="Jogo"
+        barra={tela.barra()}
+        fala={
+          <Balao
+            largo
+            pose={passed ? 'celebrating' : dito ? 'speaking' : 'thinking'}
+            antes={antes}
+            ouvir={[
+              ...(texto ? [texto] : []),
+              ...(passed || tela.falha
+                ? []
+                : segunda
+                  ? [pergunta, ...scene.options]
+                  : [scene.intro, pergunta]),
+            ]}
+            resposta={
+              texto
+                ? { tipo: tela.falha || quase ? 'quase' : largou ? dito?.tipo : resposta, texto }
+                : null
+            }
+          >
+            {pergunta}
+          </Balao>
+        }
+        pe={
+          <PeDaRodada
+            dica={
+              delayed || !hints.length
+                ? null
+                : { aberta: dicaAberta, onClick: () => (dicaAberta ? say(null) : pedirDica()) }
+            }
+            recomecar={recomecar}
+            desligado={locked}
+            acao={
+              <AcaoDaRodada
+                tela={tela}
+                passou={passed || readOnly}
+                quase={quase}
+                onTentar={largar}
+                desligado={disabled || (!falta && !canCheck)}
+                onConferir={mode === 'play' ? conferir : undefined}
+              />
+            }
+          >
+            {mode === 'practice' ? null : (
+              <VerComo comFigura disabled={locked} onClick={() => setMode('demo')} />
+            )}
+          </PeDaRodada>
+        }
+      >
+        <Palco lugar={tela.lugar} aviso={tela.aviso}>
+          <div className="fp-stage-main dec-shell">{mesa}</div>
+          {passed ? <EstrelasQueSobem /> : null}
+        </Palco>
+      </TelaDoJogo>
+    )
+  }
   return (
-    <section
-      className="fp-stage dec-stage"
-      style={!preencher ? { minHeight: 0 } : undefined}
-      aria-label="Jogo"
-    >
+    <section className="fp-stage dec-stage" style={{ minHeight: 0 }} aria-label="Jogo">
       <div className="fp-ask">
         <button type="button" aria-label="Mostrar a pergunta de novo" onClick={() => say(null)}>
           <ZappyStill
@@ -462,35 +578,8 @@ export function DecisaoStage({
         </div>
       </div>
       <div className="fp-stage-main dec-shell">
-        {mode === 'demo' ? (
-          <DemoDecisao config={config} />
-        ) : (
-          <Board
-            key={key}
-            {...{ config, play, mode, setMode, wrong, help }}
-            disabled={locked}
-            resolvida={passed}
-            say={(s) => {
-              say(s)
-              mark(false)
-            }}
-            onPlay={(next) => onChange({ ...state, play: next })}
-          />
-        )}
-        {passed && (
-          <div
-            className="fg-celebrate pointer-events-none absolute inset-0 flex items-center justify-center"
-            aria-hidden
-          >
-            {[0, 1, 2, 3, 4].map((n) => (
-              <Star
-                key={n}
-                className="fg-star absolute size-14 fill-yellow-300 text-yellow-500"
-                style={{ ['--fg-i' as string]: n }}
-              />
-            ))}
-          </div>
-        )}
+        {mode === 'demo' ? <DemoDecisao config={config} /> : mesa}
+        {passed && <EstrelasQueSobem />}
       </div>
       {!passed && !readOnly && (
         <div className="fp-footer">
@@ -506,36 +595,12 @@ export function DecisaoStage({
                 {guide}
               </span>
               {!delayed && hints.length > 0 && (
-                <button
-                  type="button"
-                  aria-label="Dica"
-                  disabled={disabled}
-                  onClick={() => {
-                    if (hintCount < hints.length) onHint()
-                    // Antes de a mesa ficar pronta, o próximo passo é dela, e não da pergunta.
-                    say(
-                      faltaNaDecisao(scene, counts) ??
-                        hints[Math.min(hintCount, hints.length - 1)] ??
-                        null,
-                      'dica',
-                    )
-                    mark(true)
-                  }}
-                >
+                <button type="button" aria-label="Dica" disabled={disabled} onClick={pedirDica}>
                   <Lightbulb color="#b45309" />
                   Pista
                 </button>
               )}
-              <button
-                type="button"
-                aria-label="Recomeçar"
-                disabled={disabled}
-                onClick={() => {
-                  reset(key + 1)
-                  setMode(mode === 'practice' ? 'practice' : 'play')
-                  if (mode !== 'practice') onReset()
-                }}
-              >
+              <button type="button" aria-label="Recomeçar" disabled={disabled} onClick={recomecar}>
                 <RotateCcw />
                 Reiniciar
               </button>
@@ -551,10 +616,7 @@ export function DecisaoStage({
                   type="button"
                   aria-label="Conferir"
                   disabled={disabled || (!falta && !canCheck)}
-                  onClick={() => {
-                    say(falta, 'quase')
-                    if (!falta) onCheck()
-                  }}
+                  onClick={conferir}
                 >
                   <Check />
                   Conferir
