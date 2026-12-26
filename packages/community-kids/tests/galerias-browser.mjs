@@ -19,6 +19,7 @@ const FAIXAS = [
   'visionario',
   'realizador',
 ]
+const DESDE_CONSTRUTOR = FAIXAS.slice(2)
 const botao = (nome) => (p) => p.getByRole('button', { name: nome, exact: true }).first().click()
 
 /** [ferramenta, cena, nome da foto, faixas, toques] */
@@ -44,7 +45,7 @@ const TELAS = [
         .click(),
   ],
   ['estudio', 'cheia', 'GalMais', FAIXAS, botao('Mais opções de O robô e o sapo')],
-  ['pinta', 'cheia', 'GalNome', ['construtor', 'arquiteto'], botao('Mudar o nome de O castelo')],
+  ['pinta', 'cheia', 'GalNome', DESDE_CONSTRUTOR, botao('Mudar o nome de O castelo')],
   [
     'pinta',
     'cheia',
@@ -66,13 +67,7 @@ const TELAS = [
     },
   ],
   ['pinta', 'cheia', 'GalTirei', ['construtor', 'realizador'], botao('Tirar daqui O castelo')],
-  [
-    'pinta',
-    'copia',
-    'GalCopiaNao',
-    ['construtor', 'realizador'],
-    botao('Fazer uma cópia de O castelo'),
-  ],
+  ['pinta', 'copia', 'GalCopiaNao', DESDE_CONSTRUTOR, botao('Fazer uma cópia de O castelo')],
   [
     'pinta',
     'cheia',
@@ -111,17 +106,17 @@ await runKidsComponentBrowser(
       fotos: process.argv.includes('--fotos'),
       pausa: 450,
       roteiros: TELAS.filter(
-        ([ferramenta, , nome]) => (!so || ferramenta === so) && (!soNome || nome === soNome),
+        ([ferramenta, , nome]) =>
+          (!so || ferramenta === so) && (!soNome || soNome.split(',').includes(nome)),
       ).flatMap(([ferramenta, cena, nome, faixas, toques]) =>
         faixas
           .filter((faixa) => !soFaixa || faixa === soFaixa)
           .map((faixa) => ({
             nome: `${nome}-${faixa}`,
             endereco: `faixa=${faixa}&ferramenta=${ferramenta}&cena=${cena}`,
-            larguras:
-              nome === 'GalTirei' || nome === 'GalCopiaNao'
-                ? [1440, 768, 390, '320x640', '844x390']
-                : undefined,
+            larguras: ['GalTirei', 'GalCopiaNao', 'GalNome', 'GalMais'].includes(nome)
+              ? [1440, 768, 390, '320x640', '844x390']
+              : undefined,
             toques,
           })),
       ),

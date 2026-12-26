@@ -24,16 +24,12 @@ export const Tijolos = (): JSX.Element => (
 )
 
 /** A folha em branco, com os quadradinhos que ela tem de lado. */
-export const Folha = ({ lado }: { lado: number }): JSX.Element => (
-  <Fundo
-    estilo={{
-      backgroundColor: '#fff',
-      backgroundImage:
-        'linear-gradient(#c9d4e6 1px, transparent 1px), linear-gradient(90deg, #c9d4e6 1px, transparent 1px)',
-      backgroundSize: `${100 / lado}% ${100 / lado}%`,
-    }}
-  />
-)
+export function Folha({ lado }: { lado: number }): JSX.Element {
+  const cor = lado > 32 ? '#dbe3f0' : '#c3cfe2'
+  const linhas = (angulo: number) =>
+    `repeating-linear-gradient(${angulo}deg, ${cor} 0 1px, transparent 1px ${100 / lado}%)`
+  return <Fundo estilo={{ background: `${linhas(0)}, ${linhas(90)}, #fff` }} />
+}
 
 /** O céu nas cores dele, de cima para baixo: "#4da3ff, #cfeaff". */
 export const CeuPintado = ({ cores }: { cores: string }): JSX.Element => (

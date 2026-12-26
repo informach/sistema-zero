@@ -203,6 +203,7 @@ export function ComecarUmModelo({
         <Escolhas
           rotulo={titulo}
           className="mld-folhas"
+          marcarFoto={false}
           opcoes={FOLHAS.map((folha) => ({
             id: String(folha.lado),
             texto: jovem ? `${folha.lado} × ${folha.lado}` : folha.nome,
@@ -232,6 +233,7 @@ export function ComecarUmModelo({
         <Escolhas
           rotulo={titulo}
           className="mld-ceus"
+          marcarFoto={false}
           opcoes={CEUS.map((algum) => ({
             id: algum.id,
             texto: nomeDo(algum),
