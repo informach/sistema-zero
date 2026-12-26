@@ -3909,7 +3909,7 @@
     {
       "clipe": "olitef-explorador-fundamentos-a11-p01",
       "aula": 11,
-      "duracaoEstimadaS": 53,
+      "duracaoEstimadaS": 54,
       "elenco": ["helena", "debinha-crianca"],
       "cenario": "mesa-cofrinho",
       "objetos": ["cofrinho", "ficha", "meme-cofrinho-cartola", "extrato-tres-linhas"],
@@ -4025,7 +4025,7 @@
     {
       "clipe": "olitef-explorador-fundamentos-a11-p02",
       "aula": 11,
-      "duracaoEstimadaS": 79,
+      "duracaoEstimadaS": 110,
       "elenco": ["helena", "dede-crianca"],
       "cenario": "caixas-calendario",
       "objetos": [
@@ -4221,7 +4221,7 @@
           "ancora": "se chama reserva de emergência",
           "alvo": "caixa-a-aberta",
           "mecanismo": "mover",
-          "detalhe": "Uma torneira pingando e um punhado de fichas ao lado, com o nome reserva de emergência; as fichas vão para a caixa A, a que já abre."
+          "detalhe": "Uma goteira no telhado e um punhado de fichas ao lado, com o nome reserva de emergência; as fichas vão para a caixa A, a que já abre."
         },
         {
           "ancora": "se chama reserva de emergência",
@@ -4233,7 +4233,7 @@
           "ancora": "Agora é a sua vez!",
           "alvo": "calendario-dias",
           "mecanismo": "troca de estado",
-          "detalhe": "O calendário volta para hoje, com as duas caixas fechadas e a seta de avançar."
+          "detalhe": "Mostrar as cinco fichas juntas, o destino do depósito e Conferir. Destacar Amanhã e Dia 5 e, no fim, os cartões e os dois grupos."
         },
         {
           "ancora": "Agora é a sua vez!",
@@ -4242,7 +4242,7 @@
           "expressao": "satisfeita"
         }
       ],
-      "terminaEm": "O calendário em hoje, as duas caixas fechadas e a seta de avançar; nada é escolhido."
+      "terminaEm": "Os cartões de planos e imprevistos e os dois grupos ainda vazios."
     },
     {
       "clipe": "olitef-explorador-fundamentos-a12-p01",

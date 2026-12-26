@@ -30,22 +30,26 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Passe para o depósito só as fichas que Debinha trouxe.",
+                "prompt": "Passe para Depósito novo só as fichas que Debinha trouxe. Depois, toque em Conferir.",
                 "hints": ["As três de antes já estavam no cofrinho.", "Quem trouxe a ficha nova?"],
                 "config": {
                   "mechanic": "aula_exp_financas",
                   "cena": 21,
                   "depois": "Se amanhã Debinha juntar mais uma ficha, de onde vem o aumento?",
                   "leituras": [
-                    "Debinha tinha 3 fichas e depositou mais 2. Não houve rendimento. De um lado, Saldo de antes. Do outro, Depósito novo.",
-                    "De um depósito ou De um rendimento."
+                    "Debinha tinha 3 fichas e depositou mais 2. Não houve rendimento. De um lado, Fichas juntas. Do outro, Depósito novo.",
+                    "Amanhã, Debinha traz outra ficha de casa. De um depósito ou De um rendimento."
                   ],
-                  "figura": "account",
+                  "figura": "pig",
                   "consulta": "Debinha tinha 3 fichas e depositou mais 2. Não houve rendimento.",
                   "painel": {
                     "tipo": "moedas",
                     "total": 5,
-                    "lados": ["Saldo de antes", "Depósito novo"]
+                    "lados": ["Fichas juntas", "Depósito novo"],
+                    "mudanca": {
+                      "consulta": "Amanhã, Debinha traz outra ficha de casa.",
+                      "figura": "fichaAmanha"
+                    }
                   },
                   "respostas": ["De um depósito", "De um rendimento"]
                 },
@@ -67,7 +71,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Avance os dias e ache a caixa que abre amanhã.",
+                "prompt": "Toque em Amanhã e depois em Dia 5. Quando cada caixa abre?",
                 "hints": [
                   "Compare as duas linhas: qual abre antes?",
                   "Leia as duas linhas da última coluna."
@@ -117,7 +121,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Separe as surpresas do plano que já tem dia.",
+                "prompt": "Toque num cartão e depois no grupo. É um plano ou um imprevisto?",
                 "hints": [
                   "Surpresa é o que ninguém marcou no calendário.",
                   "O passeio já tem dia marcado?"
@@ -127,16 +131,16 @@
                   "cena": 44,
                   "depois": "Em qual caixa a reserva de emergência precisa ficar?",
                   "leituras": [
-                    "Reserva de emergência é o dinheiro guardado para as surpresas. Cartões. Conserto da bicicleta, Passeio já marcado, Conserto do telhado. Grupos. Plano com dia marcado, Reserva de emergência.",
+                    "Um gasto imprevisto pega a gente de surpresa. Cartões. Pneu furou de repente, Passeio já marcado, Surgiu uma goteira. Grupos. Plano com dia marcado, Reserva de emergência.",
                     "Na que só abre em 10 anos ou Na que abre logo."
                   ],
                   "figura": "wallet",
-                  "consulta": "Reserva de emergência é o dinheiro guardado para as surpresas.",
+                  "consulta": "Um gasto imprevisto pega a gente de surpresa.",
                   "painel": {
                     "tipo": "pares",
-                    "itens": ["Conserto da bicicleta", "Passeio já marcado", "Conserto do telhado"],
+                    "itens": ["Pneu furou de repente", "Passeio já marcado", "Surgiu uma goteira"],
                     "destinos": ["Plano com dia marcado", "Reserva de emergência"],
-                    "figuras": ["bike", "calendar", "house"]
+                    "figuras": ["consertoVila", "calendar", "goteiraVila"]
                   },
                   "respostas": ["Na que só abre em 10 anos", "Na que abre logo"]
                 },

@@ -5,7 +5,7 @@
 A fala vem de `roteiros/curso.json` e não é reescrita aqui. Cada âncora é um trecho exato da fala; o tempo vem do áudio gerado. Texto na cena só em números, letras de loja e rótulos curtos (no mínimo 56 px, até seis palavras); a fala explica.
 
 ## Clipe olitef-explorador-fundamentos-a11-p01 · De onde veio o aumento?
-Duração estimada: 53 s (pela fala, com 4 s de pausas) · Elenco: Helena, Debinha criança · Cenário: mesa com o cofrinho e o extrato
+Duração estimada: 54 s (pela fala, com 4 s de pausas) · Elenco: Helena, Debinha criança · Cenário: mesa com o cofrinho e o extrato
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -24,7 +24,7 @@ Duração estimada: 53 s (pela fala, com 4 s de pausas) · Elenco: Helena, Debin
 **Acervo usado:** elenco `helena`, `debinha-crianca`; cenário `mesa-cofrinho`; objetos `cofrinho`, `ficha`, `meme-cofrinho-cartola`, `extrato-tres-linhas`. O que ainda falta desenhar está no [README](README.md).
 
 ## Clipe olitef-explorador-fundamentos-a11-p02 · Dá para usar a tempo?
-Duração estimada: 79 s (pela fala, com 3 s de pausas) · Elenco: Helena, Dedé criança · Cenário: mesa com as caixas A e B e a faixa de calendário
+Duração estimada: 110 s (pela fala, com 3 s de pausas) · Elenco: Helena, Dedé criança · Cenário: mesa com as caixas A e B e a faixa de calendário
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -40,13 +40,13 @@ Duração estimada: 79 s (pela fala, com 3 s de pausas) · Elenco: Helena, Dedé
 | 10 | “um líquido que corre fácil” | médio | Meme vetorial de 2 s: a água sai fácil de um copo inclinado, e as fichas saem da caixa A do mesmo jeito. | Helena `apontar-d`, expressão `descoberta` | caixas | comparação do dia a dia |
 | 11 | “A caixa A tem mais liquidez do que a caixa B” | comparação | As duas caixas lado a lado, uma aberta e a outra com o cadeado. | Helena `apontar-e`, expressão `atencao` | calendário | sintetizar |
 | 12 | “vale pensar no dia em que você vai usar” | comparação | O bilhete do passeio para sobre um dia do calendário e pisca uma vez. | Helena `apontar-d`, expressão `atencao`; Dedé `pensar` | caixas | guardar a ideia |
-| 13 | “se chama reserva de emergência” | comparação | Uma torneira pingando e um punhado de fichas ao lado, com o nome reserva de emergência; as fichas vão para a caixa A, a que já abre. | Helena `apontar-e`, expressão `atencao` | caixa B | nomear |
-| 14 | “Agora é a sua vez!” | comparação | O calendário volta para hoje, com as duas caixas fechadas e a seta de avançar. | Helena `apresentar`, expressão `satisfeita`, olhando para a câmera | tudo | passar a vez |
+| 13 | “se chama reserva de emergência” | comparação | Uma goteira no telhado e um punhado de fichas ao lado, com o nome reserva de emergência; as fichas vão para a caixa A, a que já abre. | Helena `apontar-e`, expressão `atencao` | caixa B | nomear |
+| 14 | “Agora é a sua vez!” | comparação | Mostrar as cinco fichas juntas, o destino do depósito e Conferir. Destacar Amanhã e Dia 5 e, no fim, os cartões e os dois grupos. | Helena `apresentar`, expressão `satisfeita`, olhando para a câmera | tudo | passar a vez |
 
 **Voz do Dedé:** “Oba, amanhã tem passeio!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Pausas de participação:** 1, somando 3 s. Nelas ninguém fala e nada se revela antes do fim; Helena fica em escuta, com a boca em repouso.
 
-**Último quadro:** O calendário em hoje, as duas caixas fechadas e a seta de avançar; nada é escolhido.
+**Último quadro:** Os cartões de planos e imprevistos e os dois grupos ainda vazios.
 
 **Acervo usado:** elenco `helena`, `dede-crianca`; cenário `caixas-calendario`; objetos `bilhete-passeio`, `caixa-a-aberta`, `caixa-b-cadeado`, `calendario-dias`, `ficha`, `meme-agua`. O que ainda falta desenhar está no [README](README.md).
