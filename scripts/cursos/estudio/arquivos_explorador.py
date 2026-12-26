@@ -35,7 +35,7 @@ def borboleta():
  return ob('M48 46C-5 -24 -7 51 19 57C-1 87 38 99 49 67C70 105 100 87 82 57C111 47 96 -17 48 46Z','#b288ff',4)+d(23,40,9,CREAM)+d(76,40,9,CREAM)+arc('M50 38L39 21M50 38L61 21',NAVY,4)+b(43,35,14,38,8,NAVY)
 def garrafa(t,a):
  return rect(80,26,102,82,19,'#23bbac')+rect(60,22,142,49,14,BLUE)+ob('M80 97Q26 116 26 166V387Q26 427 66 427H194Q234 427 234 387V166Q234 111 182 97Z',SKY)+arc('M47 183V152Q52 131 77 122',WHITE,11)+rect(18,191,224,175,23,CREAM,5)+g(a,77,202,1.06)+label(t,130,343,42,NAVY,187)
-for idx,(t,a) in enumerate([('Debinha',borboleta()),('Dedé',icon('Sol')),('Ana',icon('Flor'))]):s('garrafa-'+str(idx),garrafa(t,a),260,446)
+for idx,(t,a) in enumerate([('Debinha',borboleta()),('Dedé',icon('Sol')),('Helena',icon('Flor'))]):s('garrafa-'+str(idx),garrafa(t,a),260,446)
 s('foco',foco(262,196),262,196)
 s('caixa',rect(10,10,1000,218,30,'#d1703e')+rect(427,34,163,39,20,NAVY)+b(34,122,955,75,8,'#ffb768'),1020,239)
 def foguete():

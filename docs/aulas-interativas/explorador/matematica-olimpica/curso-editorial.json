@@ -5122,7 +5122,7 @@
         {
           "key": "aplicar",
           "titulo": "Quem fala a verdade",
-          "fala": "[thoughtful] Pistas, pares e agora frases: em tudo, a gente testa e tira o que não combina. [upbeat, welcoming voice] O Dedé escondeu um botão num destes três potes, e a Debinha vai achar. Só uma das placas é verdadeira. [engaging, energetic, conversational voice] Amarelo: o botão está aqui. Azul: o botão não está aqui. Roxo: o botão não está no amarelo. [curious] Em qual pote está o botão? [short pause] [confident, clear, unhurried voice] Eu testo um pote de cada vez. Botão no amarelo: a placa amarela e a azul são verdadeiras. São duas, não pode. Botão no roxo: a azul e a roxa são verdadeiras. São duas de novo, não pode. [pleased, lively voice] Botão no azul: só a placa roxa é verdadeira. Combinou! O botão está no azul. [engaging, energetic, conversational voice] Para saber quem fala a verdade, suponha um caso, confira todas as frases e veja se combina. [upbeat, encouraging voice] Agora é a sua vez, com duas pistas e três bichos: gato, cachorro e peixe. O bicho da Ana mora na água, e o do Beto não é o gato. [curious] Qual pista você usa primeiro? [short pause] [upbeat, encouraging voice] Comece pela pista que deixa uma única possibilidade.",
+          "fala": "[thoughtful] Pistas, pares e agora frases: em tudo, a gente testa e tira o que não combina. [upbeat, welcoming voice] O Dedé escondeu um botão num destes três potes, e a Debinha vai achar. Só uma das placas é verdadeira. [engaging, energetic, conversational voice] Amarelo: o botão está aqui. Azul: o botão não está aqui. Roxo: o botão não está no amarelo. [curious] Em qual pote está o botão? [short pause] [confident, clear, unhurried voice] Eu testo um pote de cada vez. Botão no amarelo: a placa amarela e a azul são verdadeiras. São duas, não pode. Botão no roxo: a azul e a roxa são verdadeiras. São duas de novo, não pode. [pleased, lively voice] Botão no azul: só a placa roxa é verdadeira. Combinou! O botão está no azul. [engaging, energetic, conversational voice] Para saber quem fala a verdade, suponha um caso, confira todas as frases e veja se combina. [upbeat, encouraging voice] Agora é a sua vez, com duas pistas e três bichos: gato, cachorro e peixe. O bicho da Debinha mora na água, e o do Dedé não é o gato. [curious] Qual pista você usa primeiro? [short pause] [upbeat, encouraging voice] Comece pela pista que deixa uma única possibilidade.",
           "naTela": [
             [
               "Pistas, pares e agora frases: em tudo, a gente testa e tira o que não combina.",
@@ -5155,7 +5155,7 @@
             ],
             [
               "Agora é a sua vez, com duas pistas e três bichos: gato, cachorro e peixe.",
-              "fusão para o palco do jogo da aula 32: a Ana, o Beto e o Caio de um lado e os três bichos do outro"
+              "fusão para o palco do jogo da aula 32: a Debinha, o Dedé e o Júlio de um lado e os três bichos do outro"
             ],
             ["Qual pista você usa primeiro?", "pausa de 3 s: ninguém sai do lugar"]
           ]
@@ -5171,10 +5171,10 @@
       "verificacao": {
         "topic": "ano",
         "kind": "justification",
-        "prompt": "Três amigos escolheram uma cor cada um: azul, verde e roxo. Ana não escolheu azul. Beto escolheu verde. Qual é a cor de cada um?",
-        "answer": "Beto: verde. Ana não ficou com azul nem com verde: é roxo. Caio ficou com azul.",
-        "solution": "Beto: verde. Ana não ficou com azul nem com verde: é roxo. Caio ficou com azul.",
-        "rubric": ["Usa primeiro a pista do Beto.", "Confere que cada cor ficou com uma pessoa."],
+        "prompt": "Debinha, Dedé e Júlio escolheram cores diferentes entre azul, verde e roxo. A Debinha não escolheu azul. O Dedé escolheu verde. Qual é a cor de cada um?",
+        "answer": "O Dedé ficou com o verde. A Debinha não escolheu azul e o verde já foi escolhido. Ela ficou com o roxo. Sobrou o azul para o Júlio.",
+        "solution": "O Dedé ficou com o verde. A Debinha não escolheu azul e o verde já foi escolhido. Ela ficou com o roxo. Sobrou o azul para o Júlio.",
+        "rubric": ["Usa primeiro a pista do Dedé.", "Confere que cada cor ficou com uma pessoa."],
         "hints": ["Mostre com desenho ou peças.", "Diga como você conferiu."]
       },
       "prerequisitos": "Ler pistas curtas, com ajuda para a leitura se precisar.",

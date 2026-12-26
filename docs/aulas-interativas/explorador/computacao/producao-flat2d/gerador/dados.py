@@ -675,9 +675,9 @@ CLIPES = [
             ('a gente põe um apelido.', 'detalhe', 'cartao-apelido', 'aparecer', 'O cartão de apelido mostra uma interrogação.', [(H, 'apresentar', 'satisfeita')], 'tablet', 'proteger as pistas', None, None),
             ('Raio Azul ou o seu nome e a sua escola?', 'comparacao', 'cartao-apelido', None, 'Os cartões mostram um raio azul e a escola.', [(H, 'escuta', 'curiosa')], 'tudo', 'escolher o apelido', 4, None),
             ('Raio Azul!', 'detalhe', 'cartao-apelido', 'troca-de-estado', 'Um visto confirma a escolha de Raio Azul.', [(DD, 'comemorar', 'satisfeita')], 'cofre', 'conferir', None, None),
-            ('Agora é a sua vez!', 'medio-da-professora', 'helena', 'aparecer', 'Aparecem o tablet da Ana e depois a pergunta sobre o apelido.', [(H, 'apresentar', 'satisfeita')], 'tablet', 'passar a vez', None, None),
+            ('Agora é a sua vez!', 'medio-da-professora', 'helena', 'aparecer', 'Aparecem o tablet da Debinha e depois a pergunta sobre o apelido.', [(H, 'apresentar', 'satisfeita')], 'tablet', 'passar a vez', None, None),
         ],
-        termina='o tablet com a conta da Ana e o espaço para o apelido, como no jogo',
+        termina='o tablet com a conta da Debinha e o espaço para o apelido, como no jogo',
         rever='Terminou de usar? Toque em Sair. No jogo, use um apelido que não conte quem você é.',
     ),
 ]

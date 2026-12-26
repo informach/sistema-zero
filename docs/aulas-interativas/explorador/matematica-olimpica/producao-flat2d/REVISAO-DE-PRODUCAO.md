@@ -33,7 +33,7 @@ A fonte das falas é `docs/aulas-interativas-tecnico/matematica-olimpica/produca
 ## Aula 4 · O pedaço que falta
 
 - `barras_explorador.py` alinha as barras com os adesivos e mostra Debinha acompanhando as três casas durante a pausa. Helena diz que os dois potes têm quantidades iguais. As três bolinhas soltas saem antes de repartir as dez restantes.
-- A demonstração reproduz as duas rodadas. O toque no cinco revela as opções verdes. O toque na peça azul de quatro libera as cartas. A tela de 390 px tem barras de 44 px de altura. A dica da corrida explica o sentido da seta e a resposta confirma quantas crianças ficam à frente da Lia.
+- A demonstração reproduz as duas rodadas. O toque no cinco revela as opções verdes. O toque na peça azul de quatro libera as cartas. A tela de 390 px tem barras de 44 px de altura. A dica da corrida explica o sentido da seta e a resposta confirma quantas crianças ficam à frente da Debinha.
 - `explorador-barras.spec.ts` verifica as escolhas curtas e compridas, o encaixe, a retirada, a corrida e a conclusão. Passaram os 373 testes de Matemática. Conferimos o MP4 de 2 min 49,73 s em 1080p30, os 61 trechos de legenda e os três EdiSVG do ZIP reaberto. Silêncios de 3,21 e 3,25 s nos cortes, volume de −18,4 LUFS e pico de −2,5 dBTP.
 
 ## Aula 5 · O que uma medida realmente conta

@@ -185,7 +185,7 @@ A pergunta desta vez foi se cada habilidade do 2º e do 3º ano é **ensinada e 
 
 | Aula | O que faltava | O que mudou |
 | --- | --- | --- |
-| 4 | Ordem numa fila, comum no Canguru | Desafio: em que lugar a Lia fica depois de passar três |
+| 4 | Ordem numa fila, comum no Canguru | Desafio: em que lugar a Debinha fica depois de passar três |
 | 7 | Quantias que dá para formar com três cédulas | Desafio: quais preços dá para pagar sem troco |
 | 11 | A palavra área (EF03MA21) | O nome entra no vídeo depois da contagem |
 | 12 | Fila que diminui e número que falta no meio (EF02MA09, EF02MA11, EF03MA10) | Frase no vídeo e desafio 40, 36, 32, ?, 24 |

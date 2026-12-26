@@ -2694,7 +2694,7 @@ export function createPaymentsClient(gw: GatewayModule) {
     ): Promise<GatewayResponse<MySubscriptionView>> {
       return gw.gatewayFetch(`/payments/my/family-subscriptions/${enc(id)}`, {
         method: 'DELETE',
-        ...(reason ? { body: { reason } } : {}),
+        body: reason ? { reason } : {},
       })
     },
 
@@ -2780,7 +2780,7 @@ export function createPaymentsClient(gw: GatewayModule) {
     ): Promise<GatewayResponse<MySubscriptionView>> {
       return gw.gatewayFetch(`/payments/my/subscriptions/${enc(id)}`, {
         method: 'DELETE',
-        ...(reason ? { body: { reason } } : {}),
+        body: reason ? { reason } : {},
       })
     },
 

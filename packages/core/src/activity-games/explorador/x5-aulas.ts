@@ -225,7 +225,7 @@ export const X5_AULAS: AulasExploradorDoGrupo = {
         {
           tipo: 'problema',
           partes: historia(
-            ['A Debinha', 'O Dedé', 'A Lia'],
+            ['A Debinha', 'O Dedé', 'A Helena'],
             'tinha',
             ['18 reais', '45 reais'],
             '.',
@@ -309,7 +309,7 @@ export const X5_AULAS: AulasExploradorDoGrupo = {
         {
           tipo: 'problema',
           partes: historia(
-            ['A Debinha', 'O Dedé', 'A Lia'],
+            ['A Debinha', 'O Dedé', 'A Helena'],
             'tem',
             ['2 potes', '6 potes'],
             'com',
@@ -407,7 +407,7 @@ export const X5_AULAS: AulasExploradorDoGrupo = {
         {
           tipo: 'problema',
           partes: historia(
-            ['A Debinha', 'O Dedé', 'A Lia'],
+            ['A Debinha', 'O Dedé', 'A Helena'],
             'repartiu',
             ['4', '20'],
             ['figurinhas', 'bolinhas', 'conchas'],
@@ -962,20 +962,20 @@ export const X5_AULAS: AulasExploradorDoGrupo = {
       ...rodadaDoAno(
         {
           tipo: 'separar',
-          itens: textos('Ana', 'Beto', 'Caio'),
+          itens: textos('Debinha', 'Dedé', 'Júlio'),
           destinos: figuras('gato', 'cachorro', 'peixe'),
-          pistas: ['O bicho da Ana mora na água.', 'O bicho do Beto não é o gato.'],
+          pistas: ['O bicho da Debinha mora na água.', 'O bicho do Dedé não é o gato.'],
           unico: true,
         },
-        'Isso! A pista 1 já dá o peixe à Ana. Para o Beto sobra o cachorro, e para o Caio, o gato.',
+        'Isso! O peixe é da Debinha. O Dedé não tem o gato, então fica com o cachorro. O gato é do Júlio.',
         {
           certo: [2, 1, 0],
           porItem: [
             'Que bicho mora na água?',
-            'O bicho do Beto não é o gato. E o peixe já tem quem cuide.',
+            'O bicho do Dedé não é o gato. E o peixe já tem quem cuide.',
             'Veja o bicho que sobrou.',
           ],
-          depois: 'Qual pista resolveu uma criança sozinha?',
+          depois: 'Qual pista já mostra o bicho de uma pessoa?',
           cartas: [
             ['pista 1', ''],
             ['pista 2', 'Ela só diz o que não é. Ainda ficam dois bichos.'],

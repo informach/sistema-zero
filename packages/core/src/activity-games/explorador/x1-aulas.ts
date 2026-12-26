@@ -203,10 +203,10 @@ export const X1_AULAS: AulasExploradorDoGrupo = {
     {
       nome: DESAFIO,
       prompt:
-        'Lia está em oitavo na corrida. Ela passa três crianças. Use as setas para mostrar onde ela ficou.',
+        'A Debinha está em oitavo na corrida. Ela passa três crianças. Use as setas para mostrar onde ela ficou.',
       hints: [
         'Do oitavo para o sétimo, o número diminui. Toque na seta para a esquerda.',
-        'Cada risquinho vale um lugar. Volte um lugar para cada criança que Lia passou.',
+        'Cada risquinho vale um lugar. Volte um lugar para cada criança que a Debinha passou.',
       ],
       rever: 'No vídeo: do seis até o nove: sete, oito, nove.',
       ...rodadaDoAno(
@@ -220,9 +220,9 @@ export const X1_AULAS: AulasExploradorDoGrupo = {
           saltos: [1],
           mostraAlvo: false,
         },
-        'Isso! Do oitavo ao quinto, Lia passou três crianças. Na frente dela ficaram quatro.',
+        'Isso! Do oitavo ao quinto, a Debinha passou três crianças. Na frente dela ficaram quatro.',
         {
-          depois: 'Lia ficou em 5º lugar. Quantas crianças ainda estão na frente dela?',
+          depois: 'A Debinha ficou em 5º lugar. Quantas crianças ainda estão na frente dela?',
           cartas: [
             ['3', 'Três são as que ela passou. Olhe os lugares antes do 5º.'],
             ['4', ''],

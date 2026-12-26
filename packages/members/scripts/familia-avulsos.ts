@@ -18,6 +18,10 @@ type Row = {
   granted: Date
   expiry: Date | null
   verified: boolean
+  ownerMatches: boolean
+  terms: string | null
+  charged: boolean
+  paidCents: string | null
   projected: boolean
   policy: { mode?: string; durationValue?: number; durationUnit?: string } | null
   starts: string | null
@@ -26,7 +30,10 @@ type Row = {
 
 function classify(row: Row) {
   if (row.child || isCourseGift(row.offer)) return { action: 'fora' } as const
-  if (!row.verified || !row.policy) return { action: 'revisar' } as const
+  // A oferta atual não prova o contrato vendido. Antes de encurtar uma matrícula,
+  // confrontar a conta, o preço liquidado e a versão dos termos da compra original.
+  if (!row.verified || !row.policy || !row.ownerMatches || !row.terms?.trim() || !row.charged)
+    return { action: 'revisar' } as const
   const start = row.starts ? new Date(row.starts) : row.granted
   if (
     !Number.isFinite(start.getTime()) ||
@@ -83,6 +90,12 @@ export async function reconcileCourses(
         e.expires_at as expiry, e.snapshot->'accessPolicy' as policy,
         e.snapshot->>'accessStartsAt' as starts, ${projected} as projected,
         (c.audience='kids' and c.learner='child') as child,
+        (lead.buyer_user_id=e.user_id::text) is true as "ownerMatches",
+        case when jsonb_typeof(l.offer_snapshot->'termsVersion')='string'
+          then l.offer_snapshot->>'termsVersion' end as terms,
+        p.amount_in_cents::text as "paidCents",
+        (p.currency='BRL' and l.offer_snapshot->>'currency'=p.currency
+          and l.offer_snapshot->>'chargedPriceCents'=p.amount_in_cents::text) is true as charged,
         (p.status='PAID' and p.paid_at is not null and p.subscription_id is null
           and p.amount_in_cents>0 and e.revoked_at is null
           and c.status='published' and e.snapshot->>'courseRef'=e.course_ref
@@ -93,8 +106,9 @@ export async function reconcileCourses(
           and (l.access_period_months is null or
             (e.snapshot#>>'{accessPolicy,durationUnit}'='months' and
              e.snapshot#>>'{accessPolicy,durationValue}'=l.access_period_months::text))
-          and (l.offer_snapshot is null or (
+          and (l.offer_snapshot is not null and (
             l.offer_snapshot->>'offerId'=o.id::text and l.offer_snapshot->>'pricingMode'='one_time'
+            and l.offer_snapshot->>'offerSlug'=o.slug
             and l.offer_snapshot->>'accessMode'=e.snapshot#>>'{accessPolicy,mode}'
             and (l.offer_snapshot->>'accessDurationValue') is not distinct from (e.snapshot#>>'{accessPolicy,durationValue}')
             and (l.offer_snapshot->>'accessDurationUnit') is not distinct from (e.snapshot#>>'{accessPolicy,durationUnit}')
@@ -104,6 +118,7 @@ export async function reconcileCourses(
       left join catalog.offers o on o.id=e.offer_id
       left join payments.payments p on p.id::text=e.source_id
       left join funil.lead_payments l on l.payment_id=p.id
+      left join funil.leads lead on lead.id=l.lead_id
       where e.status='active' and (e.expires_at is null or e.expires_at>now())
         and e.product_kind='course' and e.access_type='course'
         and e.source_kind='payment' and e.subscription_id is null
@@ -125,10 +140,18 @@ export async function reconcileCourses(
         fora: 0,
         semMatricula: Number(missing?.total),
         vencemNoCorte: 0,
+        titularNaoConfirmado: 0,
+        termosAusentes: 0,
+        valorNaoConfirmado: 0,
       }
       const plan = rows.map((row) => ({ row, decision: classify(row) }))
-      for (const { decision } of plan) {
+      for (const { row, decision } of plan) {
         counts[decision.action]++
+        if (decision.action === 'revisar') {
+          if (!row.ownerMatches) counts.titularNaoConfirmado++
+          if (!row.terms?.trim()) counts.termosAusentes++
+          if (!row.charged) counts.valorNaoConfirmado++
+        }
         if (decision.action === 'limitar' && decision.limit <= schema.instant)
           counts.vencemNoCorte++
       }
