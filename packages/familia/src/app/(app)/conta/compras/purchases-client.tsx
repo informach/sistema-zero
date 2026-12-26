@@ -116,7 +116,7 @@ function PaymentStatusChip({ status }: { status: string }) {
 }
 
 function SubscriptionStatusChip({ sub }: { sub: AssinaturaNaTela }) {
-  if (primeiroCicloEmConferencia(sub))
+  if (sub.status !== 'CANCELED' && primeiroCicloEmConferencia(sub))
     return <span className="sz-tag sz-tag-atencao">Pagamento em conferência</span>
   const { status } = sub
   const label = SUBSCRIPTION_STATUS_LABELS[status] ?? status
@@ -318,14 +318,16 @@ export function SubscriptionsSection({
       </div>
 
       {ativa ||
+      conferindo ||
       destaque.pause?.reminder ||
       destaque.cancelRequestedAt ||
       destaque.pendingOperation ? (
         <div className="flex flex-col gap-3 p-6 md:px-7">
           {conferindo ? (
             <p role="status">
-              Ainda não recebemos a confirmação do primeiro pagamento. Acompanhe a cobrança no
-              histórico abaixo antes de tentar assinar de novo.
+              {destaque.status === 'CANCELED'
+                ? 'A renovação foi cancelada. A primeira cobrança ainda está em análise. Acompanhe o resultado no histórico abaixo.'
+                : 'Ainda não recebemos a confirmação do primeiro pagamento. Acompanhe a cobrança no histórico abaixo antes de tentar assinar de novo.'}
             </p>
           ) : null}
           <SubscriptionOperationNotice operation={destaque.pendingOperation} />

@@ -1,7 +1,7 @@
 {
-  "documentos": 15,
-  "paginasPDF": 1405,
-  "paginasWord": 1405,
+  "documentos": 11,
+  "paginasPDF": 801,
+  "paginasWord": 801,
   "errors": 0,
   "resultados": [
     {
@@ -27,19 +27,6 @@
       "word": {
         "paginas": 33,
         "menorIntervaloRodapePt": 335.11,
-        "errors": []
-      }
-    },
-    {
-      "arquivo": "docs/aulas-interativas/construtor/matematica-olimpica/materiais/apostila.pdf",
-      "pdf": {
-        "paginas": 111,
-        "menorIntervaloRodapePt": 47.07,
-        "errors": []
-      },
-      "word": {
-        "paginas": 111,
-        "menorIntervaloRodapePt": 111.27,
         "errors": []
       }
     },
@@ -70,19 +57,6 @@
       }
     },
     {
-      "arquivo": "docs/aulas-interativas/inventor/matematica-olimpica/materiais/apostila.pdf",
-      "pdf": {
-        "paginas": 135,
-        "menorIntervaloRodapePt": 46.42,
-        "errors": []
-      },
-      "word": {
-        "paginas": 135,
-        "menorIntervaloRodapePt": 111.27,
-        "errors": []
-      }
-    },
-    {
       "arquivo": "docs/aulas-interativas/inventor/matematica-olimpica/simulados/cadernos-de-prova.pdf",
       "pdf": {
         "paginas": 32,
@@ -109,19 +83,6 @@
       }
     },
     {
-      "arquivo": "docs/aulas-interativas/arquiteto/matematica-olimpica/materiais/apostila.pdf",
-      "pdf": {
-        "paginas": 161,
-        "menorIntervaloRodapePt": 46.42,
-        "errors": []
-      },
-      "word": {
-        "paginas": 161,
-        "menorIntervaloRodapePt": 105.15,
-        "errors": []
-      }
-    },
-    {
       "arquivo": "docs/aulas-interativas/arquiteto/matematica-olimpica/simulados/cadernos-de-prova.pdf",
       "pdf": {
         "paginas": 51,
@@ -144,19 +105,6 @@
       "word": {
         "paginas": 90,
         "menorIntervaloRodapePt": 291.07,
-        "errors": []
-      }
-    },
-    {
-      "arquivo": "docs/aulas-interativas/visionario/matematica-olimpica/materiais/apostila.pdf",
-      "pdf": {
-        "paginas": 197,
-        "menorIntervaloRodapePt": 50.87,
-        "errors": []
-      },
-      "word": {
-        "paginas": 197,
-        "menorIntervaloRodapePt": 105.15,
         "errors": []
       }
     },

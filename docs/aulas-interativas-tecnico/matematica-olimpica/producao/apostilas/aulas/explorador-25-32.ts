@@ -1238,25 +1238,25 @@ export const aulas: AulaDoAluno[] = [
     lembre: 'Suponha um caso, confira todas as frases e veja se combina.',
     vez: [
       {
-        p: 'Ana, Beto e Caio escolheram uma cor cada um. Ana não escolheu azul. Beto escolheu verde. Qual é a cor de cada um?',
+        p: 'Debinha, Dedé e Zappy escolheram uma cor cada um. Debinha não escolheu azul. Dedé escolheu verde. Qual é a cor de cada um?',
         fig: desenho(
           640,
           116,
-          'Tabela vazia com Ana, Beto e Caio nas linhas e azul, verde e roxo nas colunas',
+          'Tabela vazia com Debinha, Dedé e Zappy nas linhas e azul, verde e roxo nas colunas',
           tabela(
             120,
             2,
             [100, 100, 100, 100],
             [
               ['', 'azul', 'verde', 'roxo'],
-              ['Ana', '', '', ''],
-              ['Beto', '', '', ''],
-              ['Caio', '', '', ''],
+              ['Debinha', '', '', ''],
+              ['Dedé', '', '', ''],
+              ['Zappy', '', '', ''],
             ],
             { h: 28, t: 17 },
           ),
         ),
-        r: 'Beto: verde. Ana não ficou com azul nem com verde: é roxo. Caio ficou com azul.',
+        r: 'Dedé: verde. Debinha não ficou com azul nem com verde: é roxo. Zappy ficou com azul.',
       },
       {
         p: 'O número 14 é par ou ímpar? E o 17?',

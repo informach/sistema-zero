@@ -4,7 +4,6 @@
  * Fonte: `packages/ui/src/kids/regua.ts`. Mudou lá, rode `bun run regua:gen` no `packages/ui`.
  * O `PlatformSupports` põe a faixa em `data-band` no <html>; o menu e a janela também a carregam. Sem
  * faixa (a entrada), valem as medidas da Faísca.
- * `--fx-cor` e `--fx-degrau` não são da régua: são a cor de cada peça antiga `fx-*`.
  */
 :root {
   --kz-amarelo: #ffc02e;
@@ -38,6 +37,38 @@
   --kz-estrela-vazia: #74829b;
   --kz-veu: #5d6880;
   --kz-acao-suave: #eef3ff;
+  --kz-branco: #fff;
+  --kz-preto: #000;
+  --kz-entrada-degrau: #0a1020;
+  --kz-menu-dias: #ff9d5c;
+  --kz-menu-xp: #8fb0ff;
+  --kz-dias: #a34700;
+  --kz-moedas: #8a6000;
+  --kz-noite-adulto: #3b4a6d;
+  --kz-noite-painel: #243152;
+  --kz-noite-contorno: #33415f;
+  --kz-personagem-fundo: #ffd9a6;
+  --kz-quarto-fundo: #dbe6f7;
+  --kz-medalha-contorno: #b3c0d4;
+  --kz-por-ganhar: #aebbd0;
+  --kz-certificado-fundo: #fffdf5;
+  --kz-liga-bronze: #9a5a26;
+  --kz-liga-ouro: #8f5e00;
+  --kz-liga-platina: #1f7482;
+  --kz-liga-diamante: #4a63d6;
+  --kz-podio-bronze: #e6a86c;
+  --kz-podio-prata: #cbd5e6;
+  --kz-etapa-aro: #d7dfeb;
+  --kz-etapa-feita: #7a4a00;
+  --kz-trilha-traco: #c9d5e6;
+  --kz-janela-veu: rgb(15 26 51 / 0.66);
+  --kz-janela-degrau: #26324c;
+  --kz-vidro-fino: rgb(255 255 255 / 0.1);
+  --kz-vidro: rgb(255 255 255 / 0.2);
+  --kz-vidro-forte: rgb(255 255 255 / 0.25);
+  --kz-vidro-estrela: rgb(255 255 255 / 0.7);
+  --kz-trilha-sombra: rgb(15 23 42 / 0.06);
+  --kz-entrada-sombra: rgb(0 0 0 / 0.22);
 }
 :root,
 [data-band="faisca"] {
@@ -73,8 +104,16 @@
   --fx-int-w: 6rem;
   --fx-int-h: 3.5rem;
   --fx-int-p: 5px;
+  --kz-altura-inicio: 25rem;
+  --kz-colunas-inicio: minmax(0, 1fr) minmax(0, 1.15fr);
+  --kz-altura-aprender: 25rem;
+  --kz-colunas-aprender: minmax(0, 1.25fr) minmax(0, 1fr);
+  --kz-altura-curso: 25rem;
+  --kz-colunas-curso: minmax(0, 1fr) minmax(0, 1.15fr);
 }
 [data-band="explorador"] {
+  --kz-altura-criar: 18.75rem;
+  --kz-arte-criar: 25rem;
   --fx-toque: 3.625rem;
   --fx-toque-g: 4.375rem;
   --fx-ouvir: 3.125rem;
@@ -107,8 +146,16 @@
   --fx-int-w: 5rem;
   --fx-int-h: 2.875rem;
   --fx-int-p: 5px;
+  --kz-altura-inicio: 20.625rem;
+  --kz-colunas-inicio: minmax(0, 1.05fr) minmax(0, 1.1fr);
+  --kz-altura-aprender: 21.875rem;
+  --kz-colunas-aprender: minmax(0, 1.15fr) minmax(0, 1fr);
+  --kz-altura-curso: 21.875rem;
+  --kz-colunas-curso: minmax(0, 1.15fr) minmax(0, 1fr);
 }
 [data-band="construtor"] {
+  --kz-altura-criar: 14.375rem;
+  --kz-arte-criar: 19.5rem;
   --fx-toque: 3.25rem;
   --fx-toque-g: 3.875rem;
   --fx-ouvir: 2.875rem;
@@ -141,8 +188,16 @@
   --fx-int-w: 4rem;
   --fx-int-h: 2.25rem;
   --fx-int-p: 4px;
+  --kz-altura-inicio: 18.75rem;
+  --kz-colunas-inicio: minmax(0, 1.05fr) minmax(0, 1.1fr);
+  --kz-altura-aprender: 19.75rem;
+  --kz-colunas-aprender: minmax(0, 1.15fr) minmax(0, 1fr);
+  --kz-altura-curso: 19.75rem;
+  --kz-colunas-curso: minmax(0, 1.15fr) minmax(0, 1fr);
 }
 [data-band="inventor"] {
+  --kz-altura-criar: 12.75rem;
+  --kz-arte-criar: 17.5rem;
   --fx-toque: 3.125rem;
   --fx-toque-g: 3.625rem;
   --fx-ouvir: 2.75rem;
@@ -175,6 +230,12 @@
   --fx-int-w: 4rem;
   --fx-int-h: 2.25rem;
   --fx-int-p: 4px;
+  --kz-altura-inicio: 17.5rem;
+  --kz-colunas-inicio: minmax(0, 1.05fr) minmax(0, 1.1fr);
+  --kz-altura-aprender: 18.5rem;
+  --kz-colunas-aprender: minmax(0, 1.15fr) minmax(0, 1fr);
+  --kz-altura-curso: 18.5rem;
+  --kz-colunas-curso: minmax(0, 1.15fr) minmax(0, 1fr);
 }
 [data-band="arquiteto"] {
   --fx-toque: 2.75rem;
@@ -209,6 +270,12 @@
   --fx-int-w: 3.25rem;
   --fx-int-h: 1.875rem;
   --fx-int-p: 3px;
+  --kz-altura-inicio: 14.375rem;
+  --kz-colunas-inicio: minmax(0, 1.05fr) minmax(0, 0.8fr);
+  --kz-altura-aprender: 15.375rem;
+  --kz-colunas-aprender: minmax(0, 1.15fr) minmax(0, 0.8fr);
+  --kz-altura-curso: 15.375rem;
+  --kz-colunas-curso: minmax(0, 1.15fr) minmax(0, 0.8fr);
 }
 [data-band="visionario"] {
   --fx-toque: 2.75rem;
@@ -243,6 +310,12 @@
   --fx-int-w: 3.25rem;
   --fx-int-h: 1.875rem;
   --fx-int-p: 3px;
+  --kz-altura-inicio: 14.375rem;
+  --kz-colunas-inicio: minmax(0, 1.05fr) minmax(0, 0.8fr);
+  --kz-altura-aprender: 15.375rem;
+  --kz-colunas-aprender: minmax(0, 1.15fr) minmax(0, 0.8fr);
+  --kz-altura-curso: 15.375rem;
+  --kz-colunas-curso: minmax(0, 1.15fr) minmax(0, 0.8fr);
 }
 [data-band="realizador"] {
   --fx-toque: 2.75rem;
@@ -277,6 +350,12 @@
   --fx-int-w: 3.25rem;
   --fx-int-h: 1.875rem;
   --fx-int-p: 3px;
+  --kz-altura-inicio: 14.375rem;
+  --kz-colunas-inicio: minmax(0, 1.05fr) minmax(0, 0.8fr);
+  --kz-altura-aprender: 15.375rem;
+  --kz-colunas-aprender: minmax(0, 1.15fr) minmax(0, 0.8fr);
+  --kz-altura-curso: 15.375rem;
+  --kz-colunas-curso: minmax(0, 1.15fr) minmax(0, 0.8fr);
 }
 /* "Botões maiores" (Apoios): o que se toca passa ao tamanho da faixa anterior. O atributo pode
    estar no mesmo elemento da faixa ou acima dela (o menu e as janelas). */

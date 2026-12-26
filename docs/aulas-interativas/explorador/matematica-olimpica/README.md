@@ -55,7 +55,7 @@ As aulas 1 a 18 ensinam os jeitos de pensar da olimpíada. As aulas 19 a 32 comp
 - [Apostila em Word](materiais/apostila.docx) · [PDF](materiais/apostila.pdf)
 - [Fonte editorial completa](curso-editorial.json)
 
-A apostila é um apoio opcional para o adulto e cobre as aulas 1 a 18. Ela sai do gerador completo, que também refaz as outras faixas, e ainda não foi refeita com as aulas 19 a 32.
+A apostila é um apoio opcional para a família e cobre as 32 aulas, com duas páginas por aula. Mudou uma aula? Corrija a página dela e refaça só esta apostila, como em [PRODUCAO-E-VALIDACAO.md](../../../aulas-interativas-tecnico/matematica-olimpica/PRODUCAO-E-VALIDACAO.md).
 
 ## Estado de produção
 

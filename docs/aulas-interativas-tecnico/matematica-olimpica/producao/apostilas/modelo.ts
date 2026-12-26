@@ -47,7 +47,8 @@ const dado = (arquivo: string) =>
   `data:font/woff2;base64,${readFileSync(resolve(COMUM, 'fontes', arquivo)).toString('base64')}`
 
 /**
- * Texto seguro para o HTML, com `**negrito**` e o valor sempre na mesma linha do "R$". Notação:
+ * Texto seguro para o HTML, com `**negrito**`. O valor fica na mesma linha do "R$", o milhar, na do resto do
+ * número, e a pontuação, na da fração. Notação:
  * `x^{2}`, `a_{n}`, `√{50}` e a fração em pé `{{3|4}}`.
  */
 export const t = (texto: string) =>
@@ -56,16 +57,19 @@ export const t = (texto: string) =>
     .replaceAll('<', '&lt;')
     .replaceAll('>', '&gt;')
     .replace(/R\$ (?=\d)/g, () => 'R$&nbsp;')
-    .replace(/(\d) (?=(?:cm|m|km|mm|g|kg|mg|mL|L|min|h)\b)/g, (_, n) => `${n}&nbsp;`)
-    .replace(/ ([+−×÷=]) (?=[\d(])/g, (_, s) => `&nbsp;${s}&nbsp;`)
+    .replace(/(?<!\d)(\d{1,3}) (?=\d{3}(?!\d))/g, (_, n) => `${n}&nbsp;`)
+    .replace(/(\d) (?=(?:cm|dm|m|km|mm|g|kg|mg|mL|L|min|h)\b)/g, (_, n) => `${n}&nbsp;`)
+    .replace(/ ([+−×÷=]) (?=[\d(…])/g, (_, s) => `&nbsp;${s}&nbsp;`)
+    .replaceAll(')(', ')&#8288;(')
     .replace(/\*\*(.+?)\*\*/g, (_, s) => `<b>${s}</b>`)
     .replace(/\^\{([^{}]*)\}/g, (_, s) => `<sup>${s}</sup>`)
     .replace(/_\{([^{}]*)\}/g, (_, s) => `<sub>${s}</sub>`)
     .replace(/√\{([^{}]*)\}/g, (_, s) => `<span class="raiz">√<i>${s}</i></span>`)
-    .replace(
-      /\{\{([^{}|]*)\|([^{}|]*)\}\}/g,
-      (_, a, b) => `<span class="fra"><i>${a}</i><i>${b}</i></span>`,
-    )
+    .replace(/\{\{([^{}|]*)\|([^{}|]*)\}\}((?:<\/b>)?)([.,;:?!”)]*)/g, (_, a, b, fecha, ponto) => {
+      const fra = `<span class="fra"><i>${a}</i><i>${b}</i></span>`
+      const fim = fecha ? `<span class="fim">${ponto}</span>` : ponto
+      return (ponto ? `<span class="junto">${fra}${fim}</span>` : fra) + fecha
+    })
 export const ps = (l: string[]) => l.map((x) => `<p>${t(x)}</p>`).join('')
 
 export const css = `
@@ -76,13 +80,13 @@ export const css = `
 html,body{margin:0}
 body{font-family:Nunito,Arial,sans-serif;text-rendering:geometricPrecision;color:#33405c;font-size:12.4pt;line-height:1.42;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 h1,h2,h3{font-family:'Baloo 2',Arial,sans-serif;color:#0f1a33;margin:0;line-height:1.12;font-weight:800}
-p{margin:0}b{color:#0f1a33}
+p{margin:0;text-wrap:pretty}b{color:#0f1a33}
 svg{display:block;width:100%;height:100%}
 .pagina{position:relative;contain:size;width:210mm;height:297mm;padding:13mm 14mm 17mm;break-after:page;overflow:hidden;display:flex;flex-direction:column;--forte:#1d5be8;--clara:#e6eeff}
 .pagina:last-child{break-after:auto}
 .rodape{position:absolute;left:14mm;right:14mm;bottom:7mm;display:flex;justify-content:space-between;font-size:8.8pt;font-weight:700;color:#5d6a83}
 sup,sub{font-size:.7em;line-height:0}
-.raiz{white-space:nowrap}.raiz i{font-style:normal;border-top:.09em solid;padding:0 .08em}
+.raiz,.junto{white-space:nowrap}.fim{font-weight:400}.raiz i{font-style:normal;border-top:.09em solid;padding:0 .08em}
 .fra{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.02;font-size:.82em;margin:0 .12em}
 .fra i{font-style:normal;padding:0 .2em}.fra i+i{border-top:.09em solid}
 .explorador{font-size:13.2pt}.faisca{font-size:16.5pt;line-height:1.36}.construtor{font-size:12.8pt}.inventor{font-size:12.2pt}.arquiteto{font-size:11.6pt}.visionario,.realizador{font-size:11.2pt}

@@ -80,18 +80,37 @@ function convite(livro: Livro, nome: Nome, a: AulaDoAluno, n: number) {
   return `Quer mais? Na biblioteca ${livro.bibliotecas![nivel]}, abra **${titulo}**${ponto(titulo)}`
 }
 
+/** A letra das respostas: menor nas faixas em que elas são mais compridas. */
+const LETRA_DAS_RESPOSTAS: Partial<Record<Nome, number>> = {
+  construtor: 11.5,
+  inventor: 11,
+  arquiteto: 10.6,
+  visionario: 10.6,
+  realizador: 10.6,
+}
 /** As respostas em páginas de duas colunas: cada página leva o que cabe, medido pelo texto. */
-function gruposDeRespostas(aulas: AulaDoAluno[], cabe: number) {
+function gruposDeRespostas(aulas: AulaDoAluno[], letra: number) {
   const grupos: [number, number][] = []
-  let soma = Number.POSITIVE_INFINITY
+  const linha = letra * 1.38 * 0.3528 // em milímetros
+  const letras = 580 / letra // por linha, numa coluna de 87 mm
+  let coluna = 2
+  let usado = 0
   for (const [i, a] of aulas.entries()) {
-    const linhas = 1.5 + a.vez.reduce((s, v) => s + Math.ceil((v.r.length + 3) / 46), 0)
-    if (soma + linhas > cabe) {
+    const tamanho = (r: string) => r.replace(/\*\*|[{}^_]/g, '').length + 3
+    const linhas = a.vez.reduce((s, v) => s + Math.ceil(tamanho(v.r) / letras), 0)
+    const altura = 9 + linhas * linha
+    // O alto da primeira página leva também o recado de antes das respostas.
+    if (usado + altura > (grupos.length > 1 ? 238 : 212)) {
+      coluna++
+      usado = 0
+    }
+    if (coluna > 1 || !grupos.length) {
       grupos.push([i + 1, i + 1])
-      soma = grupos.length === 1 ? 4 : 0
+      coluna = 0
+      usado = 0
     }
     grupos.at(-1)![1] = i + 1
-    soma += linhas
+    usado += altura
   }
   return grupos
 }
@@ -189,14 +208,15 @@ for (const nome of nomes) {
   const miolo = aulas.flatMap(({ a, n }) =>
     paginasDaAula(livro, nome, a, n, coresDa(n), `aula-${n}`),
   )
+  const letra = LETRA_DAS_RESPOSTAS[nome] ?? 12
   const fim = gruposDeRespostas(
     alunos.map((x) => x.a),
-    98,
+    letra,
   ).map(([x, y], i) =>
     pagina(
       '',
       base,
-      `<div class="topo menor"><div><h2 class="grande">Respostas do “Sua vez”</h2><small>Aulas ${alunos[x - 1]!.n} a ${alunos[y - 1]!.n}</small></div></div>${i ? '' : `<p class="ideia">${t(livro.antesDasRespostas ?? 'Resolva primeiro. Depois confira aqui. Se deu diferente, volte à aula e ache onde o caminho mudou.')}</p>`}<div class="respostas">${alunos
+      `<div class="topo menor"><div><h2 class="grande">Respostas do “Sua vez”</h2><small>Aulas ${alunos[x - 1]!.n} a ${alunos[y - 1]!.n}</small></div></div>${i ? '' : `<p class="ideia">${t(livro.antesDasRespostas ?? 'Resolva primeiro. Depois confira aqui. Se deu diferente, volte à aula e ache onde o caminho mudou.')}</p>`}<div class="respostas" style="font-size:${letra}pt">${alunos
         .slice(x - 1, y)
         .map(
           ({ a, n }) =>
