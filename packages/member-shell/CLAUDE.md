@@ -276,6 +276,27 @@ investigação do avançado no índice do gabarito).
   (abrir um fecha o outro); a faixa inteira acima dos momentos saiu. Medido na prévia: o fim do jogo
   fica a até 724 px em 1024 × 768 em todas as faixas.
 
+## A prova com as peças do design system (25/12/2026)
+
+As seis faixas do simulado (Explorador ao Realizador) usam uma tela só, a `TelaDaProva`, montada com
+`@sistemazero/ui/kids/jogo` (barra, balão, palco, pé, `Folhas`, `Alternativas`, `PlanoDaProva`). O
+menu do Kids fica à vista. As seções "A casca do …" logo abaixo valem pelo COMPORTAMENTO; os arquivos
+de desenho que elas citam (`telas*.tsx`, `pecas*.tsx`, `consulta-visionario.tsx`,
+`explicacao-inventor.tsx`, `simulado-do-construtor.tsx`) saíram.
+
+- `explorador-simulado/simulado-das-criancas.tsx` (Explorador e Construtor),
+  `simulado-do-inventor.tsx` e `simulado-do-arquiteto.tsx` (Arquiteto, Visionário e Realizador)
+  juntam estado e telas. `estado.tsx` e os `modelo*.tsx` são os de sempre.
+- `explorador-simulado/prova/`: `tela` (a moldura, `useTamanhoDaTela`: plano ao lado acima de 1100 px
+  da própria tela; abaixo disso ele vira uma tela e os apoios descem para o pé), `questao`, `itens` e
+  `explicacao` (o item c), `momentos` (abertura, pausa, segunda volta, plano inteiro, entrega e
+  resultado), `plano-da-pessoa`, `consulta` (a gaveta e a `CalculadoraDaProva`, que a sondagem também
+  usa), `correcao` e `assuntos`, `quem-ve` (a gaveta do que o adulto vê e do link do resumo), `erros`.
+- `calculadora-realizador.tsx` ficou só para os quadros de Educação financeira DENTRO das aulas, com o
+  desenho de quando elas foram gravadas.
+- Ver de perto: `ACTIVITY_PREVIEW_PORT=4329 bun tests/visual/serve-activity-interactive-preview.ts` no
+  community-kids, `/?simulado=<faixa>/exemplo` (`&entregue=1` abre no resultado).
+
 ## A casca do Realizador no player de prova (19/12/2026)
 
 - `SimuladoDoExplorador({faixa: 'realizador', resumo?, enderecoDoResumo?, questaoAberta?,

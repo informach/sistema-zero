@@ -187,6 +187,22 @@ baixo), como o Criar; só a criação aberta recolhe. Quem diz é o `galleryNav`
 `MainContainer` (altura até o `lg` na galeria) leem o mesmo. Testes: `tests/focus-mode.test.tsx` e
 `tests/moldura/menu.test.tsx`.
 
+## O simulado, os diagnósticos e a biblioteca sem mapa (25/12/2026)
+
+- **Simulado:** um par de componentes para as seis faixas, `components/kids/simulado/tela.tsx`
+  (`SimuladoNaTentativa` e `SimuladoNaFicha`), e um detector, `simulado/faixa.ts`
+  (`faixaDoSimuladoNaTela`). Os `<faixa>/simulado-tela.tsx` e a tela cheia (`useTelaCheia`) das
+  seções abaixo saíram; o resto delas vale. O desenho está no member-shell ("A prova com as peças do
+  design system"). A sondagem do Realizador (`realizador/sondagem.tsx`) usa as mesmas peças: a pessoa
+  marca a resposta e toca em Próxima.
+- **Biblioteca sem mapa** (`components/kids/bibliotecas/biblioteca-sem-mapa.tsx`): quando nenhum mapa
+  reconhece o acervo, os cartões da `ListaDeAtividades`, a mesma da etapa biblioteca da trilha
+  (`band-tracks/library-step.tsx`), com espera, vazia e "não veio". As estrelas vêm do `useEstrelas`;
+  sem resposta, somem. Uma prova (mais de quatro etapas) ganha uma estrela a cada terço.
+- **Diagnósticos e simulados** (`/bibliotecas/[libraryId]/avaliacoes`):
+  `bibliotecas/lista-de-avaliacoes.tsx`. A frase de novidade é da faixa (`fraseDaNovidade`); o
+  `ASSESSMENT_NOVELTY_TEXT` do core é o texto do adulto, na Família.
+
 ## O Simulado do Visionário no Kids (18/12/2026)
 
 - `components/kids/visionario/simulado.ts`: `ehSimuladoDoVisionario(content)` = faixa

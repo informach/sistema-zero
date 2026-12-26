@@ -19,20 +19,20 @@ export type { MidiaDaExplicacao } from './midia-da-explicacao'
 export type { PlanoDoSimulado } from './plano-do-simulado'
 
 /**
- * O player de prova (o simulado) do fim da trilha de Matemática. A faixa escolhe a casca:
- * - `explorador` (7 e 8 anos, padrão): fiel ao protótipo do canvas de 17/12/2026 (abertura,
- *   questão, pausa entre os trechos, as questões, resultado e correção), só questões de escolha,
- *   sem relógio na tela e sem teclado. O simulado final de Computação usa a mesma casca, num trecho
- *   só e com as alternativas em frases (24/12/2026);
- * - `construtor` (9 e 10 anos): a casca do Construtor (`simulado-do-construtor.tsx`), com o plano
- *   da prova, a bandeirinha, o rabisco na figura e a questão de número;
- * - `inventor` (11 e 12 anos): a casca do Inventor (`simulado-do-inventor.tsx`), com "Conferi" e
- *   "Vou verificar", o relógio escondido com o ritmo e a 2ª fase em itens (a, b e c explicado);
- * - `arquiteto` (13 e 14 anos): a casca do Arquiteto (`simulado-do-arquiteto.tsx`), com o plano
- *   (estratégia e meta, pela prop `plano`), riscar, "Conferi por", as duas voltas, a correção com
- *   dois caminhos e o item c em três partes com a nota da criança;
- * - `visionario` (15 a 17 anos): a casca do Arquiteto no modo Visionário, com a folha de consulta,
- *   a estimativa, pular com motivo, o plano do dia, o que o adulto vê e o Investigue;
+ * O player de prova (o simulado) do fim das trilhas. O desenho é um só (`prova/`, com as peças do
+ * design system); a faixa diz o que cada tela tem:
+ * - `explorador` (7 e 8 anos, padrão, `simulado-das-criancas.tsx`): abertura, questão, pausa entre
+ *   os trechos, as questões, resultado e correção; só questões de escolha, sem relógio na tela e sem
+ *   teclado;
+ * - `construtor` (9 e 10 anos, o mesmo arquivo): mais o plano da prova, a bandeirinha, o rabisco na
+ *   figura e a questão de número;
+ * - `inventor` (11 e 12 anos, `simulado-do-inventor.tsx`): "Conferi" e "Vou verificar", o relógio
+ *   escondido com o ritmo e a 2ª fase em itens (a, b e c explicado);
+ * - `arquiteto` (13 e 14 anos, `simulado-do-arquiteto.tsx`): o plano (estratégia e meta, pela prop
+ *   `plano`), riscar, "Conferi por", as duas voltas, a correção com dois caminhos e o item c em três
+ *   partes com a nota da criança;
+ * - `visionario` (15 a 17 anos): o do Arquiteto com a folha de consulta, a estimativa, pular com
+ *   motivo, o plano do dia, o que o adulto vê e o Investigue;
  * - `realizador` (18 anos ou mais): o Visionário com a calculadora, "Ler em partes", a meta
  *   opcional, "Onde isso aparece" e "Quem vê o seu resumo" (o link para quem acompanha).
  *
