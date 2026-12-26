@@ -1,5 +1,5 @@
 /* Gerado por packages/ui/scripts/lesson-theme.mjs. Não editar.
- * Fontes SHA-256: 2e6a3f6f86c35f6dcfbbad47907dd77e0cd7ff408e1b461e69954a3d59a5dcc2
+ * Fontes SHA-256: 694f4242bf348dae11e5d8a0da64558d74189ed61523c9908e7c054771bf9d05
  */
 @import "tailwindcss";
 /* A4: a aula da professora (Jornada do professor e trilhas da formação) usa as peças de aula do
@@ -3549,7 +3549,7 @@
 }
 
 /* Toast — contraste garantido em ambos os modos */
-:where(body:has(.sz-lesson-ui)) [data-sonner-toast] {
+:where(body:has(.sz-lesson-ui)) [data-sonner-toast]:not(.kz-aviso-no-canto) {
   background: var(--popover) !important;
   color: var(--popover-foreground) !important;
   border: 1px solid var(--border) !important;
