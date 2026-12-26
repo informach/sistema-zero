@@ -184,19 +184,19 @@ test('só com toques: escolha e número, bandeirinha, plano, pausa, rabisco, ent
   const interacoes = () => tentativa.chamadas.filter((c) => c.metodo === 'interact')
   const ultima = () => interacoes().at(-1)
 
-  // 1 · Abertura, com o plano da prova ao lado (vazio).
+  // 1 · Abertura: a placa com a matéria e a faixa, o convite e os cartões.
   expect(p.tela()).toBe('inicio')
-  expect(p.tem('Simulado do Construtor')).toBe(true)
+  expect(p.tem('Matemática · Construtor')).toBe(true)
   expect(p.tem('Hoje é dia de simulado')).toBe(true)
   expect(p.tem('6 questões, em 3 trechos de 2')).toBe(true)
   expect(p.tem('com alternativas ou com um número para escrever')).toBe(true)
   expect(p.tem('Marque para revisar depois')).toBe(true)
-  expect(p.plano()).toHaveLength(6)
-  expect(p.plano()[0]).toBe('Questão 1, sem resposta')
   await p.tocar('Começar o simulado')
 
-  // 2 · Escolha: tocar marca e salva.
+  // 2 · Escolha: tocar marca e salva. O plano da prova fica ao lado.
   expect(p.tela()).toBe('questao')
+  expect(p.plano()).toHaveLength(6)
+  expect(p.plano()[0]).toBe('Questão 1, sem resposta')
   expect(p.tem('Trecho 1 de 3 · Questão 1 de 6')).toBe(true)
   expect(p.botoes().filter((b) => /^[A-E]: /.test(p.nome(b)))).toHaveLength(5)
   await p.marcar(letraDe(certa(0)))
@@ -210,8 +210,7 @@ test('só com toques: escolha e número, bandeirinha, plano, pausa, rabisco, ent
   expect(p.tem('Marcada para revisar')).toBe(true)
   expect(p.tem('Guardei a bandeirinha. Ela aparece no plano da prova.')).toBe(true)
   expect(p.plano()[0]).toBe('Questão 1, respondida, marcada para revisar')
-  expect(p.container.querySelectorAll('aside [data-bolinha]')).toHaveLength(1)
-  expect(p.container.querySelector('[data-segmento="marcada"]') !== null).toBe(true)
+  expect(p.container.querySelectorAll('aside button[data-estado="marcada"]')).toHaveLength(1)
 
   // O rabisco: só do aparelho (nenhuma chamada), apaga e some ao trocar de questão.
   const antesDoRabisco = tentativa.chamadas.length
@@ -231,7 +230,7 @@ test('só com toques: escolha e número, bandeirinha, plano, pausa, rabisco, ent
   expect(p.container.querySelector('svg[data-rabisco="ligado"]') === null).toBe(true)
 
   // 3 · Número: o teclado da tela, até 4 algarismos; cada toque salva (a fila junta os toques).
-  expect(p.tem('Questão 2 de 6 · resposta com números')).toBe(true)
+  expect(p.tem('Questão 2 de 6')).toBe(true)
   expect(p.botoes().some((b) => /^[A-E]: /.test(p.nome(b)))).toBe(false)
   expect(p.visor()).toBe('?')
   await p.digitar('8912')
@@ -243,14 +242,14 @@ test('só com toques: escolha e número, bandeirinha, plano, pausa, rabisco, ent
   expect(p.visor()).toBe('?')
   await p.digitar('89')
   expect(p.visor()).toBe('89')
-  expect(p.tem('Guardado. Dá para mudar até entregar')).toBe(true)
+  expect(p.tem('Dá para mudar até entregar')).toBe(true)
   expect(ultima()).toMatchObject({ action: 'save', answer: '89' })
   await p.tocar('Guardar e seguir')
 
   // 4 · A pausa, com as marcadas.
   expect(p.tela()).toBe('pausa')
   expect(p.tem('Fim do trecho 1 de 3')).toBe(true)
-  expect(p.tem('2 de 6 questões já vistas')).toBe(true)
+  expect(p.tem('Você já passou por 2 das 6 questões.')).toBe(true)
   expect(p.tem('Você marcou 1 questão para revisar.')).toBe(true)
   await p.tocar('Continuar')
 
@@ -270,10 +269,9 @@ test('só com toques: escolha e número, bandeirinha, plano, pausa, rabisco, ent
   // 5 · O plano em tela cheia: respondida, pulada, sem resposta e a marcada.
   expect(p.tela()).toBe('revisar')
   expect(p.tem('O plano da prova')).toBe(true)
-  expect(p.tem('As com bolinha amarela você marcou para revisar.')).toBe(true)
+  expect(p.tem('As com bandeirinha você marcou para revisar.')).toBe(true)
   const mapa = p
     .botoes()
-    .filter((b) => !b.closest('aside'))
     .map(p.nome)
     .filter((n) => n.startsWith('Questão '))
   expect(mapa).toEqual([
@@ -284,18 +282,16 @@ test('só com toques: escolha e número, bandeirinha, plano, pausa, rabisco, ent
     'Questão 5, sem resposta',
     'Questão 6, sem resposta',
   ])
-  // Tocar abre a questão (a 6 pelo chip do plano ao lado).
-  const chip6 = p
-    .botoes()
-    .find((b) => b.closest('aside') && p.nome(b) === 'Questão 6, sem resposta')
-  await act(async () => chip6?.click())
+  // Tocar abre a questão.
+  await p.tocar('Questão 6, sem resposta')
   expect(p.tem('Trecho 3 de 3 · Questão 6 de 6')).toBe(true)
   await p.marcar(letraDe(certa(5)))
   await p.tocar('Ir para o plano')
 
   // Entregar: o aviso conta as que faltam e as marcadas.
   await p.tocar('Entregar o simulado')
-  expect(p.tem('Faltam 2 questões e 1 marcada para revisar. Quer entregar mesmo assim?')).toBe(true)
+  expect(p.tem('Quer entregar mesmo assim?')).toBe(true)
+  expect(p.tem('Faltam 2 questões e 1 marcada para revisar.')).toBe(true)
   await p.tocar('Entregar assim')
 
   // Cada questão uma vez: a escolha, o número, o branco de escolha e o de número (blank: true),
@@ -325,19 +321,17 @@ test('só com toques: escolha e número, bandeirinha, plano, pausa, rabisco, ent
   await p.tocar('Ver a correção')
   expect(p.tela()).toBe('correcao')
   expect(p.tem('Correção · Questão 2 de 6')).toBe(true)
-  expect(p.tem('A resposta:55')).toBe(true)
+  expect(p.tem('A resposta: 55')).toBe(true)
   expect(p.tem('Sua resposta:89. Somou as 17 em vez de tirar.')).toBe(true)
   expect(p.tem('Como pensar:Três caixas de 24 dão 72 figurinhas; tirando 17, ficam 55.')).toBe(true)
   await p.tocar('Treinar: jogo 18 · A encomenda das caixas')
   expect(abertos).toEqual(['#jogo-18'])
 
-  // A de número em branco, pelo plano ao lado: "ficou em branco" e a resposta com a unidade.
-  const chip5 = p
-    .botoes()
-    .find((b) => b.closest('aside') && p.nome(b) === 'Questão 5, vale treinar')
-  await act(async () => chip5?.click())
+  // A de número em branco, pelo resultado: "ficou em branco" e a resposta com a unidade.
+  await p.tocar('Resultado')
+  await p.tocar('Questão 5, vale treinar')
   expect(p.tem('Correção · Questão 5 de 6')).toBe(true)
-  expect(p.tem('A resposta:12 cm')).toBe(true)
+  expect(p.tem('A resposta: 12 cm')).toBe(true)
   expect(p.tem('Sua resposta:ficou em branco. Tudo bem.')).toBe(true)
   await p.tocar('Anterior')
   expect(p.tem('Correção · Questão 4 de 6')).toBe(true)
@@ -381,7 +375,7 @@ test('ao reabrir, o número e a bandeirinha voltam do servidor; a numérica cert
   expect(p3.tem('Acertou 3 de 6')).toBe(true)
   await p3.tocar('Questão 2, acertou')
   expect(p3.tem('Sua resposta:55, a certa!')).toBe(true)
-  expect(p3.tem('A resposta:55')).toBe(true)
+  expect(p3.tem('A resposta: 55')).toBe(true)
   expect(p3.botoes().some((b) => p3.nome(b).startsWith('Treinar'))).toBe(false)
   expect(entregue.chamadas.filter((c) => c.metodo !== 'get')).toHaveLength(0)
 })
@@ -426,7 +420,7 @@ test('Educação financeira: a errada leva à missão que treina o assunto', asy
   await p.desmontar()
 })
 
-test('no celular: o contador abre o plano; Revisar, Pular e Próxima embaixo', async () => {
+test('no celular: Plano, Revisar, Pular e Próxima embaixo, e o plano ocupa a tela', async () => {
   const largura = Object.getOwnPropertyDescriptor(HTMLElement.prototype, 'clientWidth')
   Object.defineProperty(HTMLElement.prototype, 'clientWidth', {
     configurable: true,
@@ -435,14 +429,14 @@ test('no celular: o contador abre o plano; Revisar, Pular e Próxima embaixo', a
   try {
     const tentativa = tentativaDoSimulado(publicacao)
     const p = await montar(tentativa.view(), tentativa.api, { pularAbertura: true })
-    expect(p.container.querySelector('[data-retrato]') !== null).toBe(true)
+    expect(p.container.querySelector('[data-tamanho="celular"]') !== null).toBe(true)
     expect(p.container.querySelector('aside') === null).toBe(true)
     expect(p.achar('Pular') !== undefined).toBe(true)
     await p.tocar('Revisar depois')
     expect(tentativa.chamadas.at(-1)?.support?.flagged).toBe(true)
-    await p.tocar('Questão 1 de 6. Ver o plano da prova')
+    await p.tocar('Plano')
     expect(p.tela()).toBe('revisar')
-    expect(p.tem('falta')).toBe(true)
+    expect(p.tem('Trecho 3')).toBe(true)
   } finally {
     if (largura) Object.defineProperty(HTMLElement.prototype, 'clientWidth', largura)
   }

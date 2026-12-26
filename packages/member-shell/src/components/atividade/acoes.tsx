@@ -1,10 +1,11 @@
 'use client'
 
 import { Button } from '@sistemazero/ui/button'
-import { Botao, BotaoDePainel, usePecasDoKids } from '@sistemazero/ui/kids'
+import { Botao, usePecasDoKids } from '@sistemazero/ui/kids'
 import { Spinner } from '@sistemazero/ui/spinner'
 import { type LucideIcon, Maximize2, Minimize2, Send } from 'lucide-react'
 import { EXPANDED_EXIT_ATTR, EXPANDED_EXIT_EDITOR, LessonVideoToggle } from '../lesson-video-float'
+import { BotaoDaBarra } from './botao'
 
 export interface AcaoDaAtividade {
   rotulo: string
@@ -44,24 +45,19 @@ export function AcoesDaAtividade({
   return (
     <>
       <LessonVideoToggle expanded={cheia} size="sm" />
-      {acoes.map(({ rotulo, icone: Icone, parada, onClick, ...resto }) => {
+      {acoes.map(({ rotulo, icone, parada, onClick, ...resto }) => {
         const saida = 'saida' in resto ? resto.saida : {}
-        return kids ? (
-          <BotaoDePainel key={rotulo} icone={Icone} disabled={parada} onClick={onClick} {...saida}>
-            {rotulo}
-          </BotaoDePainel>
-        ) : (
-          <Button
+        return (
+          <BotaoDaBarra
             key={rotulo}
-            variant="outline"
-            size="sm"
+            icone={icone}
+            pequeno
             disabled={parada}
             onClick={onClick}
             {...saida}
           >
-            <Icone className="size-4" />
             {rotulo}
-          </Button>
+          </BotaoDaBarra>
         )
       })}
       {enviar === null ? null : kids ? (

@@ -403,6 +403,8 @@ export function useSimulado({
   const [confirmar, setConfirmar] = useState(false)
   const [fala, setFala] = useState(inicio.fala)
   const [aviso, setAviso] = useState<string | null>(null)
+  /** A prova já foi entregue em outra tela: esta oferece seguir de lá. */
+  const [emOutroLugar, setEmOutroLugar] = useState(false)
   const [entrega, setEntrega] = useState<{ enviando: boolean; erro: string | null }>({
     enviando: false,
     erro: null,
@@ -678,9 +680,28 @@ export function useSimulado({
         if (!naoGuardadas.current.size && montado.current) setAviso(null)
       } catch {
         naoGuardadas.current.add(index)
-        if (montado.current) setAviso('Não deu para guardar agora. Sua resposta continua aqui.')
+        if (!montado.current) return
+        if (provaEncerrada(view.current)) setEmOutroLugar(true)
+        else setAviso('Não deu para guardar agora. Sua resposta continua aqui.')
       }
     })
+  }
+  /** O "Tentar de novo" do aviso: guarda outra vez o que ficou para trás. */
+  function guardarDeNovo() {
+    for (const index of [...naoGuardadas.current]) guardar(index)
+  }
+  /** Abre o resultado da prova entregue na outra tela. */
+  function seguirDeLa() {
+    setEmOutroLugar(false)
+    setAviso(null)
+    setConfirmar(false)
+    setEntrega({ enviando: false, erro: null })
+    noAparelho.current = null
+    guardarNoAparelho(chave, null)
+    naoGuardadas.current.clear()
+    setEncerrada(view.current)
+    setTela('resultado')
+    setFala(falas.resultado)
   }
 
   async function enviarTudo() {
@@ -721,6 +742,11 @@ export function useSimulado({
       setFala(falas.entregue)
     } catch {
       if (!montado.current) return
+      if (provaEncerrada(view.current)) {
+        setEntrega({ enviando: false, erro: null })
+        setEmOutroLugar(true)
+        return
+      }
       setEntrega({
         enviando: false,
         erro: 'Não deu para entregar agora. Suas respostas continuam aqui. Tente de novo.',
@@ -1111,6 +1137,9 @@ export function useSimulado({
     fala,
     setFala,
     aviso,
+    guardarDeNovo,
+    emOutroLugar,
+    seguirDeLa,
     entrega,
     saindo,
     treino,

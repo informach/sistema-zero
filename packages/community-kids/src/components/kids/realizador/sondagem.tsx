@@ -12,59 +12,101 @@ import {
   realizadorPlacementSuggestion,
 } from '@sistemazero/core/activity-learning/realizador-placement'
 import type { SondagemDoRealizador } from '@sistemazero/member-shell/components/activity-library/explorador-simulado/api-do-realizador'
-import { CalculadoraDoRealizador } from '@sistemazero/member-shell/components/activity-library/explorador-simulado/calculadora-realizador'
+import { CalculadoraDaProva } from '@sistemazero/member-shell/components/activity-library/explorador-simulado/prova/consulta'
+import { useTamanhoDaTela } from '@sistemazero/member-shell/components/activity-library/explorador-simulado/prova/tela'
 import {
-  BotaoC,
-  C,
-  CARTA,
-  SOMBRA_BRANCA,
-} from '@sistemazero/member-shell/components/activity-library/explorador-simulado/pecas-construtor'
-import { ZappyGrande } from '@sistemazero/member-shell/components/activity-library/explorador-simulado/pecas-inventor'
-import { useRetrato } from '@sistemazero/member-shell/components/activity-library/games/explorador/m1-pecas'
-import { EsperaDaFaixa } from '@sistemazero/member-shell/components/estados/estados-da-faixa'
+  Balao,
+  Botao,
+  BotaoComFigura,
+  Cartao,
+  type CorDeFuncao,
+  Escolhas,
+  Grade,
+  Janela,
+  Ladrilho,
+  Linha,
+  Placa,
+  Selo,
+  Voltar,
+} from '@sistemazero/member-shell/components/kids'
 import { ZappyOuvirButton } from '@sistemazero/member-shell/components/zappy-ouvir-button'
-import { type CSSProperties, type ReactNode, useEffect, useRef, useState } from 'react'
+import {
+  Alternativas,
+  BarraDoJogo,
+  Folha,
+  Folhas,
+  OndeEsta,
+  PeDoJogo,
+  Pilha,
+  TelaDoJogo,
+} from '@sistemazero/ui/kids/jogo'
+import {
+  ArrowLeft,
+  ArrowRight,
+  Calculator,
+  Check,
+  Flag,
+  GraduationCap,
+  House,
+  Lock,
+  type LucideIcon,
+  Medal,
+  RotateCcw,
+  Sparkles,
+  Star,
+  Target,
+} from 'lucide-react'
+import { type ReactNode, useEffect, useRef, useState } from 'react'
 
 /**
- * A sondagem do Realizador (canvas do simulado do Realizador, `gen-real/sondagem.py`): antes de
- * escolher a prova, o objetivo da pessoa e seis perguntas curtas (cinco iguais para todos e a
- * sexta ligada ao objetivo), com "Não sei ainda", a calculadora ao lado (no celular, por cima), o
- * Ouvir e o Voltar. Sugere um dos três percursos pela régua do core e deixa escolher outro. Não é
- * nota: grava só o objetivo, a sugestão e a escolha (`sondagem.gravar`), e leva à prova escolhida.
+ * A sondagem do Realizador: antes de escolher a prova, o objetivo da pessoa e seis perguntas curtas
+ * (cinco iguais para todos e a sexta ligada ao objetivo), com "Não sei ainda", a calculadora ao lado
+ * (no tablet e no celular, numa gaveta), o Ouvir e o Voltar. Sugere um dos três percursos pela régua
+ * do core e deixa escolher outro. Não é nota: grava só o objetivo, a sugestão e a escolha
+ * (`sondagem.gravar`), e leva à prova escolhida.
  */
 
 type Tela = 'objetivo' | 'item' | 'fim'
-const NAO_SEI = REALIZADOR_PLACEMENT_UNSURE
-const NAO_VAI = 'Não é nota e não vai para ninguém.'
+type Desenhado = readonly [LucideIcon, CorDeFuncao]
 
-const sel = (on: boolean): CSSProperties => ({
-  background: on ? C.sobre : '#fff',
-  color: on ? C.acaoEscura : C.tinta,
-  boxShadow: on ? `inset 0 0 0 2px ${C.acao}` : SOMBRA_BRANCA,
-})
-const chip = (retrato: boolean): CSSProperties => ({
-  minHeight: retrato ? 50 : 46,
-  border: 0,
-  borderRadius: 14,
-  padding: '0 14px',
-  fontWeight: 900,
-  fontSize: 16,
-  cursor: 'pointer',
-  textAlign: 'left',
-})
+const NAO_SEI = REALIZADOR_PLACEMENT_UNSURE
+const SEM_CERTO_OU_ERRADO =
+  'Sem tempo e sem certo ou errado na tela: a sondagem só sugere por onde começar.'
+
+const OBJETIVO: Readonly<Record<RealizadorObjective, Desenhado>> = {
+  base: [House, 'verde'],
+  dia: [Calculator, 'azul'],
+  prova: [GraduationCap, 'roxo'],
+  interesse: [Sparkles, 'laranja'],
+}
+const PERCURSO: Readonly<Record<RealizadorTrack, Desenhado>> = {
+  base: [House, 'verde'],
+  intermediaria: [Target, 'azul'],
+  olimpica: [Medal, 'roxo'],
+}
 const maiuscula = (t: string) => t.replace(/^./, (m) => m.toUpperCase())
 
-function Calculadora({ retrato }: Readonly<{ retrato: boolean }>) {
-  const [visor, setVisor] = useState('')
+/** O alto de cada tela: o Zappy diz o título e a frase, com o Ouvir. */
+function Alto({
+  pose,
+  titulo,
+  frase,
+  ouvir,
+}: Readonly<{ pose: 'speaking' | 'happy'; titulo: string; frase: string; ouvir: string }>) {
   return (
-    <div className="flex flex-col" style={{ ...CARTA, padding: 12, gap: 8 }}>
-      <div className="flex items-center justify-between" style={{ gap: 8 }}>
-        <b style={{ fontSize: 16 }}>Calculadora</b>
-        <span style={{ fontSize: 13, fontWeight: 700, color: C.cinza }}>usar é à vontade</span>
-      </div>
-      <CalculadoraDoRealizador visor={visor} onVisor={setVisor} retrato={retrato} grande />
-    </div>
+    <Balao largo pose={pose} ouvir={[ouvir]}>
+      <span>{titulo}</span>
+      <br />
+      <span className="kz-apoio">{frase}</span>
+    </Balao>
   )
+}
+
+/** O que cada resposta mostrou: acertou, vale ver de novo ou é por onde começar. */
+function oQueMostrou(resposta: number | undefined, certa: number): readonly [string, ...Desenhado] {
+  if (resposta === certa) return ['acertou esta', Check, 'verde']
+  if (resposta === NAO_SEI) return ['começar por aqui', Flag, 'cinza']
+  return ['vale ver de novo', RotateCcw, 'laranja']
 }
 
 export function SondagemDoRealizadorTela({
@@ -78,15 +120,15 @@ export function SondagemDoRealizadorTela({
   abrirProva: (percurso: RealizadorTrack) => void | Promise<void>
   onSair: () => void
 }>) {
-  const [ref, retrato] = useRetrato(900)
+  const [ref, tamanho] = useTamanhoDaTela()
   const [tela, setTela] = useState<Tela>('objetivo')
   const [objetivo, setObjetivo] = useState<RealizadorObjective | null>(null)
   const [i, setI] = useState(0)
-  const [respostas, setRespostas] = useState<number[]>([])
+  const [respostas, setRespostas] = useState<readonly (number | undefined)[]>([])
   const [semPerguntas, setSemPerguntas] = useState(false)
-  const [escolha, setEscolha] = useState<RealizadorTrack | null>(null)
-  const [indo, setIndo] = useState(false)
-  const [calcAberta, setCalcAberta] = useState(false)
+  const [indo, setIndo] = useState<RealizadorTrack | null>(null)
+  const [visor, setVisor] = useState('')
+  const [calculadora, setCalculadora] = useState(false)
   const mexeu = useRef(false)
   // O objetivo de antes, se já fez: só sugere (dá para trocar).
   useEffect(() => {
@@ -102,468 +144,293 @@ export function SondagemDoRealizadorTela({
       vivo = false
     }
   }, [sondagem])
+  // Cada tela e cada pergunta começam pelo alto.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: a troca é o que manda voltar ao alto
+  useEffect(() => {
+    window.scrollTo?.({ top: 0 })
+  }, [tela, i])
 
   const itens = realizadorPlacementItems(objetivo)
   const item = itens[i] ?? itens[0]!
   const sugerida =
-    tela === 'fim' && !semPerguntas ? realizadorPlacementSuggestion(objetivo, respostas) : null
-  const responder = (k: number) => {
-    const proximas = [...respostas]
-    proximas[i] = k
-    setRespostas(proximas)
-    setCalcAberta(false)
+    tela === 'fim' && !semPerguntas
+      ? realizadorPlacementSuggestion(
+          objetivo,
+          respostas.map((resposta) => resposta ?? NAO_SEI),
+        )
+      : null
+
+  function comecar(comPerguntas: boolean) {
+    setRespostas([])
+    setI(0)
+    setSemPerguntas(!comPerguntas)
+    setTela(comPerguntas ? 'item' : 'fim')
+  }
+  function marcar(resposta: number) {
+    setRespostas((antes) => itens.map((_, k) => (k === i ? resposta : antes[k])))
+  }
+  function seguir() {
     if (i + 1 < itens.length) setI(i + 1)
     else setTela('fim')
   }
+  function voltar() {
+    if (i === 0) setTela('objetivo')
+    else setI(i - 1)
+  }
   async function escolher(percurso: RealizadorTrack) {
     if (indo) return
-    setEscolha(percurso)
-    setIndo(true)
+    setIndo(percurso)
     // A escolha é só um registro: com a rede caída, a pessoa segue para a prova assim mesmo.
     await sondagem
       ?.gravar({ objective: objetivo, suggested: sugerida, chosen: percurso })
       .catch(() => undefined)
     await abrirProva(percurso)
-    setIndo(false)
+    setIndo(null)
   }
 
-  const ouvir: string[] =
-    tela === 'item'
-      ? [`${item.question} ${item.options.join('. ')}. Ou: não sei ainda.`]
-      : tela === 'fim'
-        ? [
-            `Sugestão: ${sugerida ? REALIZADOR_TRACK_TEXTS[sugerida].title : 'escolha pela descrição'}. Você escolhe.`,
-          ]
-        : [
-            `O que você quer com a Matemática agora? ${REALIZADOR_OBJECTIVES.map((o) => REALIZADOR_OBJECTIVE_LABELS[o]).join('. ')}.`,
-          ]
-  const botaoOuvir = (
-    <ZappyOuvirButton key={`${tela}:${i}`} textos={ouvir} compacto={retrato} rotulo="Ouvir" />
-  )
-  const naoVai = (
-    <span style={{ fontSize: retrato ? 13 : 14, fontWeight: 800, color: C.cinza }}>{NAO_VAI}</span>
-  )
-  const titulo = (texto: string, grande: number, pequeno: number): ReactNode => (
-    <h1
-      style={{
-        fontFamily: "var(--font-baloo, 'Baloo 2'), sans-serif",
-        fontSize: retrato ? pequeno : grande,
-        lineHeight: 1.05,
-        margin: 0,
-      }}
-    >
-      {texto}
-    </h1>
-  )
+  const contas = <CalculadoraDaProva visor={visor} onVisor={setVisor} />
 
   let corpo: ReactNode
-  if (tela === 'objetivo')
+  let pe: ReactNode = null
+  if (tela === 'objetivo') {
+    const pergunta = 'O que você quer com a Matemática agora?'
     corpo = (
-      <div className="flex flex-1" style={{ gap: 40 }}>
-        <div className="flex min-w-0 flex-1 flex-col" style={{ gap: retrato ? 12 : 16 }}>
-          {titulo('O que você quer com a Matemática agora?', 36, 28)}
-          <span style={{ fontSize: retrato ? 16 : 18, fontWeight: 700, color: C.cinza }}>
-            A resposta ajuda a sugerir a prova. Dá para mudar depois.
-          </span>
-          <div
-            role="group"
-            aria-label="Objetivo"
-            className="flex flex-col"
-            style={{ gap: 10, maxWidth: 560 }}
-          >
-            {REALIZADOR_OBJECTIVES.map((o) => (
-              <button
-                key={o}
-                type="button"
-                aria-pressed={objetivo === o}
-                onClick={() => {
-                  mexeu.current = true
-                  setObjetivo(o)
-                }}
-                className="active:translate-y-[3px]"
-                style={{ ...chip(retrato), ...sel(objetivo === o) }}
-              >
-                {REALIZADOR_OBJECTIVE_LABELS[o]}
-              </button>
-            ))}
-          </div>
-          <div
-            className="flex flex-col"
-            style={{ ...CARTA, padding: '14px 18px', maxWidth: 720, gap: 4 }}
-          >
-            <b style={{ fontSize: 17 }}>Depois, seis perguntas curtas</b>
-            <span style={{ fontSize: 15, fontWeight: 700, color: C.cinza, lineHeight: 1.4 }}>
-              Cinco iguais para todos e uma do seu objetivo. A calculadora fica ao lado e o Ouvir lê
-              a pergunta. "Não sei ainda" é uma resposta válida: só diz por onde começar.
-            </span>
-          </div>
-          {retrato ? naoVai : null}
-          <div className="flex-1" />
-          <div className={retrato ? 'flex flex-col' : 'flex'} style={{ gap: 12 }}>
-            <BotaoC
-              onClick={() => {
-                setRespostas([])
-                setI(0)
-                setSemPerguntas(false)
-                setTela('item')
-              }}
-              altura={56}
-              fonte={19}
-            >
+      <Pilha>
+        <Alto
+          key="objetivo"
+          pose="speaking"
+          titulo={pergunta}
+          frase="A resposta ajuda a sugerir a prova. Dá para mudar depois."
+          ouvir={`${pergunta} ${REALIZADOR_OBJECTIVES.map((o) => REALIZADOR_OBJECTIVE_LABELS[o]).join('. ')}.`}
+        />
+        <Escolhas
+          rotulo="Objetivo"
+          opcoes={REALIZADOR_OBJECTIVES.map((o) => {
+            const [icone, cor] = OBJETIVO[o]
+            return { id: o, texto: REALIZADOR_OBJECTIVE_LABELS[o], figura: { icone, cor } }
+          })}
+          escolhidas={objetivo ? [objetivo] : []}
+          onEscolher={(o) => {
+            mexeu.current = true
+            setObjetivo(o)
+          }}
+        />
+        <Folha titulo="Depois, seis perguntas curtas">
+          <p>
+            Cinco iguais para todos e uma do seu objetivo. A calculadora fica à mão e o Ouvir lê a
+            pergunta. “Não sei ainda” é uma resposta válida: só diz por onde começar.
+          </p>
+          <span className="kz-linha flex-wrap">
+            <Botao papel="seguir" onClick={() => comecar(true)}>
               Começar as perguntas
-            </BotaoC>
-            <BotaoC
-              tipo="branco"
-              onClick={() => {
-                setRespostas([])
-                setSemPerguntas(true)
-                setTela('fim')
-              }}
-              altura={retrato ? 52 : 56}
-              fonte={17}
-            >
+            </Botao>
+            <Botao papel="outro" onClick={() => comecar(false)}>
               Escolher a prova sem as perguntas
-            </BotaoC>
-          </div>
-        </div>
-        {retrato ? null : (
-          <div className="flex shrink-0 items-end justify-center" style={{ width: 220 }}>
-            <ZappyGrande tamanho={170} />
-          </div>
-        )}
-      </div>
+            </Botao>
+          </span>
+        </Folha>
+      </Pilha>
     )
-  else if (tela === 'item')
+  } else if (tela === 'item') {
+    const resposta = respostas[i]
     corpo = (
-      <div className="flex flex-1" style={{ gap: 36 }}>
-        <div className="flex min-w-0 flex-1 flex-col" style={{ gap: retrato ? 12 : 16 }}>
-          <div className="flex items-center" style={{ gap: 6 }}>
-            {itens.map((x, k) => (
-              <span
-                key={x.question}
-                aria-hidden="true"
-                style={{
-                  width: retrato ? 30 : 44,
-                  height: 10,
-                  borderRadius: 999,
-                  background: k < i ? C.acao : k === i ? C.tinta : C.vazio,
-                }}
-              />
-            ))}
-            <span data-contador="" style={{ marginLeft: 8, fontWeight: 900, color: C.cinza }}>
-              {`${i + 1} de ${itens.length}`}
-            </span>
-          </div>
-          <span
-            style={{
-              fontSize: 14,
-              fontWeight: 900,
-              color: C.acaoEscura,
-              textTransform: 'uppercase',
-              letterSpacing: '.06em',
-            }}
-          >
-            {i === itens.length - 1 ? `Do seu objetivo: ${item.topic.toLowerCase()}` : item.topic}
+      <Folhas divisao={tamanho === 'grande' ? 'abertura' : 'uma'}>
+        <Folha noAlto>
+          <Selo className="self-start">
+            {i === itens.length - 1
+              ? `Do seu objetivo: ${item.topic.toLowerCase()}`
+              : maiuscula(item.topic)}
+          </Selo>
+          <span className="kz-linha">
+            <h2 className="kz-secao min-w-0 flex-1">{item.question}</h2>
+            <ZappyOuvirButton
+              key={item.question}
+              textos={[`${item.question} ${item.options.join('. ')}. Ou: não sei ainda.`]}
+              compacto
+            />
           </span>
-          {titulo(item.question, 34, 24)}
-          <div
-            role="group"
-            aria-label="Alternativas"
-            className="flex flex-col"
-            style={{ gap: 10, maxWidth: 520 }}
-          >
-            {[
-              ...item.options.map((nome, k) => [k, nome] as const),
-              [NAO_SEI, 'Não sei ainda'] as const,
-            ].map(([k, nome]) => (
-              <button
-                key={nome}
-                type="button"
-                aria-pressed={respostas[i] === k}
-                onClick={() => responder(k)}
-                className="active:translate-y-[3px]"
-                style={{
-                  ...chip(retrato),
-                  minHeight: retrato ? 52 : 54,
-                  fontSize: retrato ? 17 : 20,
-                  ...sel(respostas[i] === k),
-                  ...(k === NAO_SEI && respostas[i] !== k ? { color: C.cinza } : {}),
-                }}
-              >
-                {nome}
-              </button>
-            ))}
-          </div>
-          <span
-            style={{
-              fontSize: retrato ? 14 : 15,
-              fontWeight: 700,
-              color: C.cinza,
-              lineHeight: 1.4,
-            }}
-          >
-            Sem tempo e sem certo ou errado na tela: a sondagem só sugere por onde começar.
-          </span>
-          <div className="flex-1" />
-          <div className="flex items-center" style={{ gap: 10 }}>
-            <BotaoC
-              tipo="branco"
-              altura={50}
-              fonte={17}
-              onClick={() => {
-                setCalcAberta(false)
-                if (i === 0) setTela('objetivo')
-                else setI(i - 1)
-              }}
-            >
-              Voltar
-            </BotaoC>
-            {retrato ? (
-              <BotaoC
-                tipo="branco"
-                altura={50}
-                fonte={17}
-                pressed={calcAberta}
-                onClick={() => setCalcAberta(!calcAberta)}
-                style={{ flex: 1 }}
-              >
-                {calcAberta ? 'Fechar a calculadora' : 'Calculadora'}
-              </BotaoC>
-            ) : (
-              botaoOuvir
-            )}
-          </div>
-        </div>
-        {retrato ? null : (
-          <div className="flex shrink-0 flex-col" style={{ width: 320, gap: 12 }}>
-            <Calculadora retrato={false} />
-            <span style={{ fontSize: 14, fontWeight: 700, color: C.cinza, lineHeight: 1.4 }}>
+          <Alternativas
+            itens={[
+              ...item.options.map((nome, k) => ({
+                id: String(k),
+                letra: 'ABCDE'[k],
+                rotulo: nome,
+                conteudo: nome,
+                escolhida: resposta === k,
+              })),
+              {
+                id: String(NAO_SEI),
+                rotulo: 'Não sei ainda',
+                conteudo: 'Não sei ainda',
+                escolhida: resposta === NAO_SEI,
+              },
+            ]}
+            onEscolher={(id) => marcar(Number(id))}
+          />
+          <p className="kz-apoio">{SEM_CERTO_OU_ERRADO}</p>
+        </Folha>
+        {tamanho === 'grande' ? (
+          <Folha noAlto titulo="Calculadora">
+            {contas}
+            <p className="kz-apoio">
               Vale fazer a conta, estimar ou usar a calculadora: do jeito que você faria fora daqui.
-            </span>
-          </div>
-        )}
-        {retrato && calcAberta ? (
-          <div
-            data-calculadora-por-cima=""
-            style={{
-              position: 'fixed',
-              left: 10,
-              right: 10,
-              bottom: 76,
-              zIndex: 20,
-              borderRadius: 22,
-              boxShadow: '0 10px 30px rgba(15,26,51,.25)',
-            }}
-          >
-            <Calculadora retrato />
-          </div>
+            </p>
+          </Folha>
         ) : null}
-      </div>
+      </Folhas>
     )
-  else {
-    const objetivoNome = objetivo ? REALIZADOR_OBJECTIVE_LABELS[objetivo] : null
+    pe = (
+      <PeDoJogo
+        acao={
+          <Botao papel="seguir" iconeNoFim disabled={resposta === undefined} onClick={seguir}>
+            Próxima
+          </Botao>
+        }
+      >
+        <Botao papel="outro" icone={ArrowLeft} onClick={voltar}>
+          Voltar
+        </Botao>
+        {tamanho === 'grande' ? null : (
+          <BotaoComFigura icone={Calculator} cor="laranja" onClick={() => setCalculadora(true)}>
+            Calculadora
+          </BotaoComFigura>
+        )}
+      </PeDoJogo>
+    )
+  } else {
+    const titulo = sugerida ? 'Uma sugestão para começar' : 'Escolha por onde começar'
     corpo = (
-      <div className="flex flex-1 flex-col" style={{ gap: retrato ? 10 : 14 }}>
-        {titulo(sugerida ? 'Uma sugestão para começar' : 'Escolha por onde começar', 34, 26)}
-        <span
-          style={{
-            fontSize: retrato ? 15 : 17,
-            fontWeight: 700,
-            color: C.cinza,
-            maxWidth: 900,
-            lineHeight: 1.4,
-          }}
-        >
-          {sugerida
-            ? `Pelas suas respostas${objetivoNome ? ` e pelo seu objetivo (${objetivoNome.toLowerCase()})` : ''}, a sugestão está marcada. Você escolhe: dá para começar por outra e trocar depois.`
-            : 'Sem as perguntas, escolha pela descrição. Dá para trocar depois.'}
-        </span>
-        <div
-          className="grid"
-          style={{
-            gridTemplateColumns: retrato ? '1fr' : 'repeat(3, minmax(0, 1fr))',
-            gap: retrato ? 10 : 14,
-          }}
-        >
-          {REALIZADOR_TRACKS.map((p) => {
-            const on = p === (escolha ?? sugerida)
-            const eSugerida = p === sugerida
+      <Pilha>
+        <Alto
+          key="fim"
+          pose="happy"
+          titulo={titulo}
+          frase={
+            sugerida
+              ? 'A escolha é sua, e dá para trocar depois.'
+              : 'Sem as perguntas, escolha pela descrição. Dá para trocar depois.'
+          }
+          ouvir={`Sugestão: ${sugerida ? REALIZADOR_TRACK_TEXTS[sugerida].title : 'escolha pela descrição'}. Você escolhe.`}
+        />
+        <Grade noTablet={1}>
+          {REALIZADOR_TRACKS.map((percurso) => {
+            const { title, text } = REALIZADOR_TRACK_TEXTS[percurso]
+            const [icone, cor] = PERCURSO[percurso]
+            const eSugerida = percurso === sugerida
             return (
-              <section
-                key={p}
-                aria-label={REALIZADOR_TRACK_TEXTS[p].title}
-                data-percurso={p}
-                data-sugerida={eSugerida ? '' : undefined}
-                className="flex flex-col"
-                style={{
-                  ...CARTA,
-                  padding: retrato ? '12px 14px' : '16px 18px',
-                  gap: retrato ? 6 : 8,
-                  boxShadow: eSugerida
-                    ? `0 0 0 3px ${C.verde}, 0 5px 0 3px ${C.verdeEscuro}`
-                    : CARTA.boxShadow,
-                }}
-              >
-                <div className="flex flex-wrap items-center" style={{ gap: 8 }}>
-                  <b
-                    style={{
-                      fontFamily: "var(--font-baloo, 'Baloo 2'), sans-serif",
-                      fontSize: retrato ? 21 : 24,
-                    }}
+              <li key={percurso}>
+                <Cartao
+                  como="section"
+                  aria-label={title}
+                  data-percurso={percurso}
+                  data-sugerida={eSugerida ? '' : undefined}
+                  className="flex h-full flex-col gap-[calc(var(--fx-vao)*0.6)]"
+                >
+                  <span className="kz-linha">
+                    <Ladrilho icone={icone} cor={cor} />
+                    {eSugerida ? (
+                      <Selo tipo="agora" icone={Star} className="ms-auto">
+                        Sugerida
+                      </Selo>
+                    ) : null}
+                  </span>
+                  <h2 className="kz-secao">{title}</h2>
+                  <p className="flex-1">{text}</p>
+                  <Botao
+                    papel={eSugerida ? 'seguir' : 'outro'}
+                    icone={ArrowRight}
+                    iconeNoFim
+                    cheio
+                    disabled={indo !== null && indo !== percurso}
+                    ocupado={indo === percurso ? 'Abrindo a prova' : false}
+                    aria-label={`${eSugerida || !sugerida ? 'Começar por esta' : 'Escolher esta'}: ${title}`}
+                    onClick={() => void escolher(percurso)}
                   >
-                    {REALIZADOR_TRACK_TEXTS[p].title}
-                  </b>
-                  {eSugerida ? (
-                    <span
-                      style={{
-                        fontSize: 13,
-                        fontWeight: 900,
-                        color: C.verdeEscuro,
-                        background: C.verdeClaro,
-                        borderRadius: 999,
-                        padding: '3px 10px',
-                      }}
-                    >
-                      Sugerida
-                    </span>
-                  ) : null}
-                </div>
-                <span
-                  style={{
-                    fontSize: retrato ? 14 : 15,
-                    fontWeight: 700,
-                    color: C.cinza,
-                    lineHeight: 1.4,
-                  }}
-                >
-                  {REALIZADOR_TRACK_TEXTS[p].text}
-                </span>
-                <div className="flex-1" />
-                <BotaoC
-                  tipo={on ? 'acao' : 'branco'}
-                  altura={48}
-                  fonte={16}
-                  pressed={escolha === p}
-                  disabled={indo}
-                  aria={`${escolha === p ? 'Escolhida' : 'Começar por esta'}: ${REALIZADOR_TRACK_TEXTS[p].title}`}
-                  onClick={() => void escolher(p)}
-                >
-                  {escolha === p ? 'Escolhida' : 'Começar por esta'}
-                </BotaoC>
-              </section>
+                    {eSugerida || !sugerida ? 'Começar por esta' : 'Escolher esta'}
+                  </Botao>
+                </Cartao>
+              </li>
             )
           })}
-        </div>
-        <div className="flex flex-col" style={{ ...CARTA, padding: '12px 16px', gap: 6 }}>
-          <b style={{ fontSize: 16 }}>O que as suas respostas mostraram</b>
-          <div className="flex flex-wrap" style={{ gap: 8 }} data-areas="">
-            {semPerguntas || !respostas.length ? (
-              <span
-                style={{
-                  fontSize: 14,
-                  fontWeight: 800,
-                  borderRadius: 999,
-                  padding: '5px 12px',
-                  background: C.trechoFundo,
-                  color: C.cinza,
-                }}
-              >
-                Sem as perguntas
-              </span>
-            ) : (
-              itens.map((x, k) => {
-                const certa = respostas[k] === x.answer
+        </Grade>
+        {semPerguntas ? null : (
+          <Pilha aria-label="O que as suas respostas mostraram">
+            <h2 className="kz-secao">O que as suas respostas mostraram</h2>
+            <Grade>
+              {itens.map((x, k) => {
+                const [frase, icone, cor] = oQueMostrou(respostas[k], x.answer)
                 return (
-                  <span
+                  <Linha
                     key={x.question}
-                    style={{
-                      fontSize: 14,
-                      fontWeight: 800,
-                      borderRadius: 999,
-                      padding: '5px 12px',
-                      background: certa ? C.verdeClaro : '#fff1dc',
-                      color: certa ? C.verdeEscuro : '#8a4b00',
-                    }}
-                  >
-                    {`${maiuscula(x.topic)}${certa ? ': acertou esta' : respostas[k] === NAO_SEI ? ': começar por aqui' : ': vale ver de novo'}`}
-                  </span>
+                    icone={icone}
+                    cor={cor}
+                    nome={maiuscula(x.topic)}
+                    frase={frase}
+                  />
                 )
-              })
-            )}
-          </div>
-          <span style={{ fontSize: 13, fontWeight: 700, color: C.cinza, lineHeight: 1.4 }}>
-            Fica só com você. O objetivo também ajuda o seu resumo a sugerir onde usar o que você
-            treinou.
-          </span>
-        </div>
-        {indo ? (
-          <EsperaDaFaixa ferramenta="atividade" lugar="linha" frase="Abrindo a prova" />
-        ) : null}
-      </div>
+              })}
+            </Grade>
+            <p className="kz-apoio">
+              Fica só com você. O objetivo também ajuda o seu resumo a sugerir onde usar o que você
+              treinou.
+            </p>
+          </Pilha>
+        )}
+      </Pilha>
     )
   }
 
   return (
-    <div
-      ref={ref}
-      data-sondagem-do-realizador={tela}
-      data-retrato={retrato ? '' : undefined}
-      className="flex w-full flex-col"
-      style={{ minHeight: '100dvh', background: C.chao, color: C.tinta }}
-    >
-      <header
-        className="flex items-center"
-        style={{
-          minHeight: retrato ? 64 : 72,
-          background: '#fff',
-          boxShadow: `0 2px 0 ${C.linha}`,
-          gap: retrato ? 8 : 14,
-          padding: retrato ? '0 10px' : '0 22px',
-        }}
-      >
-        <button
-          type="button"
-          aria-label="Sair"
-          onClick={onSair}
-          className="grid cursor-pointer place-items-center"
-          style={{
-            width: 46,
-            height: 46,
-            border: 0,
-            borderRadius: 14,
-            background: 'transparent',
-            color: C.cinza,
-            fontSize: 26,
-            fontWeight: 900,
-          }}
-        >
-          ×
-        </button>
-        <div className="flex min-w-0 flex-col" style={{ gap: 1 }}>
-          <span
-            style={{
-              fontWeight: 900,
-              fontSize: 12,
-              letterSpacing: '.08em',
-              textTransform: 'uppercase',
-              color: C.cinza,
-            }}
+    <>
+      <TelaDoJogo
+        ref={ref}
+        data-sondagem-do-realizador={tela}
+        barra={
+          <BarraDoJogo
+            rotulo="A sondagem"
+            voltar={<Voltar como="button" rotulo="Sair" onClick={onSair} />}
+            placa={
+              <Placa nome="Simulado de Matemática" lugar="Antes de escolher a prova" cor="azul" />
+            }
+            rodadas={
+              tela === 'item' ? (
+                <OndeEsta feito={i + 1} total={itens.length} barrinha={tamanho !== 'grande'}>
+                  {`Pergunta ${i + 1} de ${itens.length}`}
+                </OndeEsta>
+              ) : null
+            }
           >
-            Simulado do Realizador
-          </span>
-          <b style={{ fontSize: retrato ? 16 : 18, whiteSpace: 'nowrap' }}>
-            Antes de escolher a prova
-          </b>
-        </div>
-        <div className="flex-1" />
-        {retrato || tela !== 'item' ? (retrato ? botaoOuvir : naoVai) : naoVai}
-      </header>
-      <main
-        className="flex flex-1 flex-col"
-        style={{ padding: retrato ? '16px 16px 16px' : '36px 60px 40px' }}
+            {tamanho === 'grande' ? (
+              <Selo icone={Lock}>Não é nota e não vai para ninguém</Selo>
+            ) : null}
+          </BarraDoJogo>
+        }
+        pe={pe}
       >
+        {tamanho === 'grande' ? null : (
+          <Selo icone={Lock} className="self-start">
+            Não é nota e não vai para ninguém
+          </Selo>
+        )}
         {corpo}
-      </main>
-    </div>
+      </TelaDoJogo>
+      {calculadora && tela === 'item' ? (
+        <Janela
+          largura="gaveta"
+          titulo="Calculadora"
+          frase="Usar é à vontade."
+          ouvir={['Calculadora.', 'Use à vontade e depois volte à pergunta.']}
+          figura={<Ladrilho icone={Calculator} cor="laranja" />}
+          onFechar={() => setCalculadora(false)}
+          acoes={(fechar) => (
+            <Botao papel="outro" icone={ArrowLeft} cheio onClick={fechar}>
+              Voltar à pergunta
+            </Botao>
+          )}
+        >
+          {contas}
+        </Janela>
+      ) : null}
+    </>
   )
 }

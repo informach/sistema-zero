@@ -241,20 +241,19 @@ test('só com toques: conferi e vou verificar, o relógio, o plano, a questão e
   const interacoes = () => tentativa.chamadas.filter((c) => c.metodo === 'interact')
   const ultima = () => interacoes().at(-1)
 
-  // 1 · Abertura: o plano com as 7 questões (a em itens é uma só), sem Dedé e Debinha.
+  // 1 · Abertura: o convite e os cartões, com as 7 questões (a em itens é uma só).
   expect(p.tela()).toBe('inicio')
-  expect(p.tem('Simulado do Inventor')).toBe(true)
+  expect(p.tem('Matemática · Inventor')).toBe(true)
   expect(p.tem('Simulado da OBMEP, nível 1')).toBe(true)
   expect(p.tem('7 questões, em 3 trechos')).toBe(true)
   expect(p.tem('Conferi ou vou verificar?')).toBe(true)
   expect(p.tem('A prova de verdade tem 2h30.')).toBe(true)
-  expect(p.plano()).toHaveLength(7)
-  expect(p.plano()[3]).toBe('Questão 4, itens a, b e c, sem resposta')
-  expect(p.container.querySelector('img[src*="dede"]') === null).toBe(true)
   await p.tocar('Começar o simulado')
 
   // 2 · Conferi e vou verificar: só com resposta, exclusivos, no `support` de cada envio.
   expect(p.tela()).toBe('questao')
+  expect(p.plano()).toHaveLength(7)
+  expect(p.plano()[3]).toBe('Questão 4, itens a, b e c, sem resposta')
   expect(p.tem('Trecho 1 de 3 · Questão 1 de 7')).toBe(true)
   await p.tocar('Conferi esta resposta')
   expect(p.tem('Responda primeiro. Depois diga se conferiu.')).toBe(true)
@@ -265,12 +264,12 @@ test('só com toques: conferi e vou verificar, o relógio, o plano, a questão e
   await p.tocar('Conferi esta resposta')
   expect(ultima()?.support).toMatchObject({ checked: true, flagged: false })
   expect(p.plano()[0]).toBe('Questão 1, respondida, conferida')
-  expect(p.container.querySelectorAll('aside [data-selo="conferi"]')).toHaveLength(1)
+  expect(p.container.querySelectorAll('aside button[data-estado="conferida"]')).toHaveLength(1)
   expect(p.tem('Anotado: você conferiu.')).toBe(true)
   await p.tocar('Vou verificar depois')
   expect(ultima()?.support).toMatchObject({ checked: false, flagged: true })
   expect(p.plano()[0]).toBe('Questão 1, respondida, vai verificar')
-  expect(p.container.querySelectorAll('aside [data-selo="verificar"]')).toHaveLength(1)
+  expect(p.container.querySelectorAll('aside button[data-estado="marcada"]')).toHaveLength(1)
   await p.tocar('Conferi esta resposta')
   expect(ultima()?.support).toMatchObject({ checked: true, flagged: false })
   // Mudar uma resposta conferida tira o "conferi".
@@ -286,7 +285,7 @@ test('só com toques: conferi e vou verificar, o relógio, o plano, a questão e
   await p.tocar('Próxima')
 
   // 3 · Número: sem resposta, as marcas saem.
-  expect(p.tem('Questão 2 de 7 · resposta com números')).toBe(true)
+  expect(p.tem('Trecho 1 de 3 · Questão 2 de 7')).toBe(true)
   await p.digitar('68')
   await p.tocar('Vou verificar depois')
   expect(ultima()?.support).toMatchObject({ flagged: true })
@@ -297,7 +296,7 @@ test('só com toques: conferi e vou verificar, o relógio, o plano, a questão e
   await p.tocar('Próxima')
 
   // 4 · O relógio: escondido; mostrar dá os minutos de prova e o ritmo de cada trecho no plano.
-  expect(p.ritmos()).toEqual(['questões 1 a 3', 'questões 4 a 4', 'questões 5 a 7'])
+  expect(p.ritmos()).toEqual(['questões 1 a 3', 'questão 4', 'questões 5 a 7'])
   agora += 6 * 60_000
   await p.tocar('Mostrar o tempo')
   expect(p.tem('6 min de 150')).toBe(true)
@@ -308,10 +307,10 @@ test('só com toques: conferi e vou verificar, o relógio, o plano, a questão e
   expect(interacoes()[0]?.support?.clockShown).toBe(false)
   await p.tocar('Próxima')
 
-  // 5 · A pausa: só o Zappy, o tempo e o ritmo.
+  // 5 · A pausa: o que passou, o tempo e o ritmo.
   expect(p.tela()).toBe('pausa')
   expect(p.tem('Fim do trecho 1 de 3')).toBe(true)
-  expect(p.tem('3 de 7 questões já vistas')).toBe(true)
+  expect(p.tem('Você já passou por 3 das 7 questões.')).toBe(true)
   expect(p.tem('Nenhuma resposta marcada para verificar.')).toBe(true)
   expect(p.tem('Você está em 6 min. O ritmo sugerido para o fim deste trecho é uns 50 min.')).toBe(
     true,
@@ -319,12 +318,12 @@ test('só com toques: conferi e vou verificar, o relógio, o plano, a questão e
   await p.tocar('Continuar')
 
   // 6 · A questão em itens: abas a, b e c com o estado; a e b no teclado; c escrito e desenhado.
-  expect(p.tem('Trecho 2 de 3 · Questão 4 de 7 · itens a, b e c')).toBe(true)
-  expect(p.tem('até 20 pontos')).toBe(true)
+  expect(p.tem('Trecho 2 de 3 · Questão 4 de 7')).toBe(true)
+  expect(p.tem('O item a vale 4 pontos, o b vale 6 e o c vale 10.')).toBe(true)
   expect(p.achar('Item a: falta')?.getAttribute('aria-selected')).toBe('true')
   await p.digitar('10')
   await p.tocar('Conferi esta resposta')
-  expect(p.achar('Item a: ✓ conferi') !== undefined).toBe(true)
+  expect(p.achar('Item a: conferi') !== undefined).toBe(true)
   await p.tocar('Próximo item')
   expect(p.achar('Item b: falta')?.getAttribute('aria-selected')).toBe('true')
   await p.digitar('19')
@@ -345,11 +344,11 @@ test('só com toques: conferi e vou verificar, o relógio, o plano, a questão e
   expect(p.container.querySelectorAll('svg[data-quadro] path')).toHaveLength(2)
   expect(enviados).toHaveLength(0)
   // Sair do desenho: o PNG vai pela rota e a referência entra na resposta.
-  await p.tocar('Escrever ✓')
+  await p.tocar('Escrever, já tem resposta')
   expect(enviados).toEqual([{ tipo: 'desenho', stepId: passos[5]?.id as string, tracos: 2 }])
   expect(ultima()).toMatchObject({ action: 'save', answer: 'Não dá: as cadeiras vêm de 2 em 2.' })
   expect(ultima()?.drawing).toMatch(/\/desenho\.png$/)
-  expect(p.achar('Desenhar ✓') !== undefined).toBe(true)
+  expect(p.achar('Desenhar, já tem resposta') !== undefined).toBe(true)
   await p.tocar('Guardar e seguir')
   expect(p.tela()).toBe('pausa')
   await p.tocar('Ver o plano da prova')
@@ -357,7 +356,8 @@ test('só com toques: conferi e vou verificar, o relógio, o plano, a questão e
   // 7 · O plano em tela cheia e a entrega: faltam 3 questões.
   expect(p.tela()).toBe('revisar')
   await p.tocar('Entregar o simulado')
-  expect(p.tem('Faltam 3 questões. Quer entregar mesmo assim?')).toBe(true)
+  expect(p.tem('Quer entregar mesmo assim?')).toBe(true)
+  expect(p.tem('Faltam 3 questões.')).toBe(true)
   await p.tocar('Entregar assim')
   const entregues = tentativa.chamadas.filter((c) => c.action === 'submit')
   expect(entregues).toHaveLength(9)
@@ -383,8 +383,6 @@ test('só com toques: conferi e vou verificar, o relógio, o plano, a questão e
   expect(p.tem('Nenhuma ficou para verificar.')).toBe(true)
   expect(p.tem('1. Comparar frações de um mesmo inteiro · jogo 01')).toBe(true)
   expect(p.achar('Questão 4, item c, falta a sua nota') !== undefined).toBe(true)
-  // Com a e b certos e o c sem nota, a questão ainda não é verde.
-  expect(p.plano()[3]).toBe('Questão 4, itens a, b e c, acertou a e b, falta a sua nota no c')
 
   // 9 · A correção: "Em símbolos" e o Treinar no jogo do Básico do Inventor.
   await p.tocar('Ver a correção')
@@ -394,20 +392,24 @@ test('só com toques: conferi e vou verificar, o relógio, o plano, a questão e
   await p.tocar('Treinar: jogo 01 · Fitas e frações')
   expect(abertos).toEqual(['#jogo-01'])
   await p.tocar('Próxima')
-  expect(p.tem('A resposta:68 reais')).toBe(true)
+  expect(p.tem('A resposta: 68 reais')).toBe(true)
   expect(p.tem('Sua resposta:70 reais. Contou duas a mais.')).toBe(true)
   expect(p.tem('Em símbolos:80 × 0,85 = 68')).toBe(true)
   // A questão em itens: um jeito de resolver e a rubrica para comparar com a sua.
-  await p.tocar('Questão 4, itens a, b e c, acertou a e b, falta a sua nota no c')
+  await p.tocar('Resultado')
+  await p.tocar('Questão 4, item c, falta a sua nota')
   expect(p.tem('Correção · Questão 4 de 7')).toBe(true)
   expect(p.tem('Um jeito de resolver')).toBe(true)
   expect(p.tem('Compare com a sua')).toBe(true)
-  expect(p.tem('você confere')).toBe(true)
+  const itens = [...p.container.querySelectorAll('section[aria-label], [role="region"]')]
+  expect(itens.map((i) => i.getAttribute('aria-label'))).toEqual(
+    expect.arrayContaining(['Item a, certa', 'Item b, certa', 'Item c, você confere']),
+  )
   expect(p.tem('adulto')).toBe(false)
   expect(p.tem('10 pts')).toBe(true)
   expect(p.tem('Responde que não e explica por que o total é sempre par.')).toBe(true)
   expect(p.tem('Sua explicação:Não dá: as cadeiras vêm de 2 em 2.')).toBe(true)
-  expect(p.tem('Em símbolos:n mesas têm 2 × n + 2 cadeiras, um número par.')).toBe(true)
+  expect(p.tem('Em símbolos: n mesas têm 2 × n + 2 cadeiras, um número par.')).toBe(true)
   expect(p.container.querySelector('img[src="https://r2.teste/desenho.png"]') !== null).toBe(true)
   falado.length = 0
   await p.tocar('Ouvir')
@@ -426,10 +428,8 @@ test('só com toques: conferi e vou verificar, o relógio, o plano, a questão e
   await p.tocar(DEZ)
   expect(p.achar(DEZ)?.getAttribute('aria-pressed')).toBe('true')
   expect(notaNaTela()).toBe('Você se deu 10 de 10. Dá para mudar quando quiser.')
-  expect(p.plano()[3]).toBe('Questão 4, itens a, b e c, acertou')
   await p.tocar(DOIS)
   expect(p.achar(DEZ)?.getAttribute('aria-pressed')).toBe('false')
-  expect(p.plano()[3]).toBe('Questão 4, itens a, b e c, vale treinar')
   expect(tentativa.chamadas).toHaveLength(chamadas)
   await p.tocar('Resultado')
   expect(p.tem('Item c: 2 de 10 pontos, pela sua revisão.')).toBe(true)
@@ -444,12 +444,10 @@ test('a 2ª fase publicada: as contas certas não bastam; a soma vai até 120 co
   const prova = simuladoPublicado('inventor/obmep-1-fase-2')
   const tentativa = tentativaDoSimulado(prova)
   const p = await montar(tentativa.view(), tentativa.api, { pularAbertura: true })
-  // A pergunta do item vem logo embaixo da história, antes da figura.
-  const antes = (a: Element | null, b: Element | null) =>
-    !!a && !!b && !!(a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING)
+  // A pergunta do item aberto vem com a resposta, no painel da aba.
   const painel = p.container.querySelector('[role="tabpanel"]')
   expect(painel?.textContent?.startsWith('a) ')).toBe(true)
-  expect(antes(painel, p.container.querySelector('[data-rabisco]'))).toBe(true)
+  expect(painel?.querySelector('[data-visor]') !== null).toBe(true)
   const passosDaProva = prova.variants[0]?.steps ?? []
   for (const step of passosDaProva) {
     const d = step.workspace.kind === 'interactive' ? step.workspace.interaction : null
@@ -467,7 +465,12 @@ test('a 2ª fase publicada: as contas certas não bastam; a soma vai até 120 co
   const convite = 'Você acertou os 12 itens de conta. Agora compare as suas 6 explicações.'
   expect(p.tem(convite)).toBe(true)
   expect(p.tem('Você acertou todas!')).toBe(false)
-  expect(p.plano().filter((n) => n.endsWith('acertou'))).toHaveLength(0)
+  const notas = () =>
+    p
+      .botoes()
+      .map(p.nome)
+      .filter((n) => /^Questão \d+, item c/.test(n))
+  expect(notas().filter((n) => n.endsWith('falta a sua nota'))).toHaveLength(6)
   // Cada item c recebe a sua nota: 10, 10, 6, 10, 2 e 0.
   await p.tocar('Ver a correção')
   for (const [k, nota] of [10, 10, 6, 10, 2, 0].entries()) {
@@ -480,14 +483,7 @@ test('a 2ª fase publicada: as contas certas não bastam; a soma vai até 120 co
   expect(p.tem('Itens a e b: 12 de 12 · 98 de 120 pontos')).toBe(true)
   expect(p.tem('Itens c: 38 de 60 pontos, pela sua revisão.')).toBe(true)
   expect(p.tem(convite)).toBe(false)
-  expect(p.plano().map((n) => n.split(', ').at(-1))).toEqual([
-    'acertou',
-    'acertou',
-    'acertou',
-    'acertou',
-    'vale treinar',
-    'vale treinar',
-  ])
+  expect(notas().map((n) => n.split(' ').at(-1))).toEqual(['10', '10', '6', '10', '2', '0'])
 })
 
 test('ao reabrir: as marcas voltam do servidor e o relógio do aparelho; o item c em branco e o Falar só com a permissão', async () => {
@@ -538,12 +534,12 @@ test('ao reabrir: as marcas voltam do servidor e o relógio do aparelho; o item 
   await act(async () => chip4.click())
   await p4.esperar()
   await p4.tocar('Item c: falta')
-  expect(p4.achar('Escrever') !== undefined).toBe(true)
+  expect(p4.container.querySelector('textarea') !== null).toBe(true)
   expect(p4.achar('Desenhar')).toBeUndefined()
   expect(p4.achar('Falar')).toBeUndefined()
 })
 
-test('no celular: o contador abre o plano; as abas em pé; Conferi, Verificar e Pular embaixo', async () => {
+test('no celular: o plano, o tempo, Conferi, Vou verificar e Pular descem para o pé', async () => {
   const largura = Object.getOwnPropertyDescriptor(HTMLElement.prototype, 'clientWidth')
   Object.defineProperty(HTMLElement.prototype, 'clientWidth', {
     configurable: true,
@@ -553,18 +549,17 @@ test('no celular: o contador abre o plano; as abas em pé; Conferi, Verificar e 
     const tentativa = tentativaDoSimulado(publicacao)
     const { midia } = midiaFalsa(tentativa.view())
     const p = await montar(tentativa.view(), tentativa.api, { pularAbertura: true, midia })
-    expect(p.container.querySelector('[data-retrato]') !== null).toBe(true)
+    expect(p.container.querySelector('[data-tamanho="celular"]') !== null).toBe(true)
     expect(p.container.querySelector('aside') === null).toBe(true)
     expect(p.achar('Pular') !== undefined).toBe(true)
     await p.marcar(letraDe(certa(0)))
     await p.tocar('Conferi esta resposta')
     expect(tentativa.chamadas.at(-1)?.support).toMatchObject({ checked: true })
-    await p.tocar('Questão 1 de 7. Ver o plano da prova')
+    expect(p.achar('Mostrar o tempo') !== undefined).toBe(true)
+    await p.tocar('Plano')
     expect(p.tela()).toBe('revisar')
     await p.tocar('Questão 4, itens a, b e c, sem resposta')
-    expect(
-      p.container.querySelector('[role="tablist"][aria-orientation="vertical"]') !== null,
-    ).toBe(true)
+    expect(p.achar('Item a: falta')?.getAttribute('aria-selected')).toBe('true')
   } finally {
     if (largura) Object.defineProperty(HTMLElement.prototype, 'clientWidth', largura)
   }

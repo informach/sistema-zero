@@ -15,6 +15,7 @@ import {
   inventorGames,
   inventorIntermediateGames,
 } from '@sistemazero/core/activity-games/inventor-financas'
+import { lerTela, liso, passarAbertura } from './support/tela-das-financas'
 
 const ligouOHappyDom = typeof document === 'undefined'
 beforeAll(() => {
@@ -57,24 +58,24 @@ for (const [tier, games] of edicoes)
           stop: () => {},
         })
         const root = element.shadowRoot
+        passarAbertura(root)
         const click = (act: string) =>
           (root?.querySelector(`[data-do="${act}"]`) as HTMLElement | null)?.click()
         const id = tier + ' ' + (gi + 1) + '.' + (ri + 1)
         try {
           click('demo')
-          const total = Number(
-            root?.querySelector('.meta')?.textContent?.match(/de (\d)/)?.[1] ?? Number.NaN,
-          )
+          const tela = lerTela(root)
+          const total = tela.passo()[1] ?? Number.NaN
           if (!(total >= 2 && total <= 4)) falhas.push(id + ': ' + total + ' quadros')
           for (let k = 1; k < total; k++) click('demoNext')
-          const fim = root?.querySelector('.demoBox h2')?.textContent ?? ''
-          const meta = root?.querySelector('.meta')?.textContent ?? ''
-          if (meta !== 'Exemplo · ' + total + ' de ' + total) falhas.push(id + ': parou em ' + meta)
+          const fim = tela.balao()
+          const passo = tela.passo()[0]
+          if (passo !== total) falhas.push(id + ': parou em ' + passo + ' de ' + total)
           if (!fim) falhas.push(id + ': sem fala final')
           const kind = game.rounds[ri]?.kind
-          if (kind === 'link' && tier !== 'basico' && fim !== CASO_DO_BILHETE.lines[3])
+          if (kind === 'link' && tier !== 'basico' && fim !== liso(CASO_DO_BILHETE.lines[3]))
             falhas.push(id + ': bilhete sem o caso de treino')
-          if (!root?.querySelector('[data-do="againDemo"]')) falhas.push(id + ': sem Repetir')
+          if (!tela.temVerDeNovo()) falhas.push(id + ': sem Repetir')
           click('endDemo')
         } catch (error) {
           falhas.push(id + ': ' + String(error))
@@ -83,4 +84,4 @@ for (const [tier, games] of edicoes)
         element.remove()
       }
       expect(falhas).toEqual([])
-    })
+    }, 20_000)

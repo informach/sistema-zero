@@ -1,0 +1,249 @@
+'use client'
+
+import {
+  type ActivityPlayerView,
+  ActivityPlayerViewSchema,
+} from '@sistemazero/core/activity-attempts'
+import type { FaiscaGameMechanic } from '@sistemazero/core/activity-games'
+import type { LearnerActivityContent } from '@sistemazero/core/activity-library'
+import { AdultoDoJogo as GavetaDoAdulto } from '@sistemazero/member-shell/components/activity-library/games/faisca-game-chrome'
+import { MaoDaDemonstracao } from '@sistemazero/member-shell/components/activity-library/games/mao-da-demonstracao'
+import { Balao, Botao, Recado, Voltar } from '@sistemazero/member-shell/components/kids'
+import { ZappyOuvirButton } from '@sistemazero/member-shell/components/zappy-ouvir-button'
+import { sessionFetch } from '@sistemazero/member-shell/lib/session-fetch'
+import {
+  AberturaDoJogo,
+  BarraDoJogo,
+  Folha,
+  NomesDasRodadas,
+  ParaOAdulto,
+  Rodadas,
+  TelaDoJogo,
+} from '@sistemazero/ui/kids/jogo'
+import { Map as Mapa, RotateCcw } from 'lucide-react'
+import Link from 'next/link'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { ChamarAdulto } from '../moldura/chamar-adulto'
+import { AdultoDoJogo } from './adulto-do-jogo'
+import { DemonstracaoDoJogo } from './demonstracao'
+import { roteiroDaDemonstracao } from './demonstracoes'
+import { ComAsCores, jogoNaTrilha } from './na-trilha'
+
+/** O que o botão da abertura faz. */
+export type AcaoDaAbertura =
+  | { tipo: 'comecar'; ocupado: boolean; onClick: () => void }
+  /** As três estrelas já vieram, e a criança quer jogar outra vez. */
+  | { tipo: 'deNovo'; ocupado: boolean; onClick: () => void }
+  | { tipo: 'continuar'; tentativa: string; onClick: () => void }
+  /** O jogo foi trocado por um novo, e quem não tinha começado encontra o novo no mapa. */
+  | { tipo: 'mudou' }
+  | { tipo: 'fechado' }
+
+const BOTAO = {
+  comecar: 'Vamos!',
+  deNovo: 'Jogar de novo',
+  continuar: 'Continuar o jogo',
+} as const
+const QUANTAS: Record<number, string> = { 4: 'quatro', 5: 'cinco', 6: 'seis', 7: 'sete', 8: 'oito' }
+const chama = (tipo: keyof typeof BOTAO) =>
+  `Agora é a sua vez! Toque em ${BOTAO[tipo].replace(/!$/, '')}!`
+
+/** As rodadas prontas da partida aberta, para a criança ver onde parou. */
+function useRodadasFeitas(tentativa: string | null): readonly boolean[] | null {
+  const [feitas, setFeitas] = useState<readonly boolean[] | null>(null)
+  useEffect(() => {
+    if (!tentativa) return
+    const pedido = new AbortController()
+    void sessionFetch(`/api/bibliotecas/tentativas/${tentativa}`, {
+      cache: 'no-store',
+      signal: pedido.signal,
+    })
+      .then(async (resposta) => {
+        if (!resposta.ok) return
+        const view: ActivityPlayerView = ActivityPlayerViewSchema.parse(await resposta.json())
+        if (pedido.signal.aborted) return
+        setFeitas(
+          view.content.steps.map(({ id }) => view.steps.some((s) => s.stepId === id && s.done)),
+        )
+      })
+      // Sem o andamento, a abertura continua: só não diz a rodada.
+      .catch(() => undefined)
+    return () => pedido.abort()
+  }, [tentativa])
+  return feitas
+}
+
+function NaoAbre({ mudou, faisca, mapa }: { mudou: boolean; faisca: boolean; mapa: string }) {
+  const [titulo, frase] = mudou
+    ? faisca
+      ? ['Este jogo mudou de lugar', 'O novo está no mapa.']
+      : ['Este jogo foi trocado por um novo', 'As suas estrelas continuam guardadas.']
+    : ['Este jogo ainda não abre', 'Um adulto pode ver isso com você.']
+  return (
+    <Recado
+      titulo={titulo}
+      ouvir={[`${titulo}.`, frase]}
+      acoes={
+        <>
+          {mudou ? null : <ChamarAdulto />}
+          <Botao
+            como={Link}
+            href={mapa}
+            prefetch={false}
+            papel={mudou ? 'seguir' : 'outro'}
+            icone={Mapa}
+          >
+            {mudou ? 'Ir para o mapa' : 'Voltar ao mapa'}
+          </Botao>
+        </>
+      }
+    >
+      {frase}
+    </Recado>
+  )
+}
+
+/**
+ * A abertura de um jogo (revista em 24/12/2026, porque a criança tentava jogar na prévia e não via o
+ * "Vamos!"). O Zappy diz do que é o jogo, a telinha faz uma jogada de exemplo e o "Vamos!", logo
+ * embaixo, é o único botão amarelo: quando a telinha acaba, ele pulsa, a mãozinha aponta para ele e o
+ * Zappy chama.
+ */
+export function AberturaDoJogoDaTrilha({
+  content,
+  mecanica,
+  recado,
+  acao,
+  voltar,
+}: {
+  content: LearnerActivityContent
+  mecanica: FaiscaGameMechanic
+  /** Não deu para começar: o que o serviço disse. */
+  recado: string | null
+  acao: AcaoDaAbertura
+  voltar: { href: string; label: string }
+}) {
+  const [adulto, setAdulto] = useState(false)
+  const jogo = jogoNaTrilha(content.title, mecanica)
+  const faisca = jogo.parada?.trail.perfil !== 'explorador'
+  const total = content.steps.length
+  const guardadas = useRodadasFeitas(acao.tipo === 'continuar' ? acao.tentativa : null)
+  const feitas =
+    acao.tipo === 'deNovo'
+      ? content.steps.map(() => true)
+      : (guardadas ?? content.steps.map(() => false))
+  const primeira = content.steps[0]?.workspace
+  const config =
+    primeira?.kind === 'interactive' && primeira.interaction.kind === 'faisca_game'
+      ? primeira.interaction.config
+      : null
+  const roteiro = useMemo(() => config && roteiroDaDemonstracao(config), [config])
+  /** A telinha acabou (ou o jogo não tem uma): a hora de chamar para o botão. */
+  const [suaVez, setSuaVez] = useState(!roteiro)
+  const chamar = useCallback(() => setSuaVez(true), [])
+  const ouviu = useRef(false)
+  const abre = acao.tipo !== 'fechado' && acao.tipo !== 'mudou'
+
+  const convite = jogo.desafio
+    ? `São ${QUANTAS[total] ?? total} histórias. Escute e mostre a sua escolha!`
+    : (jogo.pagina?.fala ?? content.startingInstructions)
+  const parou = feitas.indexOf(false) + 1
+  // Na Faísca a fala é sempre a do jogo: a volta aparece no nome do botão. No desafio, a história em
+  // que a criança parou também é dita.
+  const fala =
+    jogo.desafio && acao.tipo === 'continuar' && parou > 1
+      ? `Você parou na história ${parou}. Vamos seguir?`
+      : faisca || !abre || acao.tipo === 'comecar'
+        ? convite
+        : acao.tipo === 'deNovo'
+          ? 'Você já ganhou as três estrelas! Quer jogar mais uma vez?'
+          : parou > 1
+            ? `Você parou na rodada ${parou}. Vamos seguir?`
+            : 'O seu jogo está guardado. Vamos seguir?'
+  const dita = abre && suaVez && !recado ? (roteiro ? chama(acao.tipo) : fala) : fala
+
+  const comRodadas = abre && (!faisca || (jogo.desafio && acao.tipo === 'continuar'))
+  const barra = (
+    <BarraDoJogo
+      voltar={<Voltar como={Link} href={voltar.href} prefetch={false} rotulo={voltar.label} />}
+      placa={jogo.placa}
+      rodadas={comRodadas ? <Rodadas feitas={feitas} historias={jogo.desafio} /> : null}
+    >
+      <ParaOAdulto comPalavra={!(faisca && comRodadas)} onClick={() => setAdulto(true)} />
+    </BarraDoJogo>
+  )
+  return (
+    <ComAsCores cores={jogo.cores}>
+      <TelaDoJogo
+        barra={barra}
+        onClickCapture={(event) => {
+          if ((event.target as Element).closest?.('.sz-zappy-ouvir')) ouviu.current = true
+        }}
+      >
+        {abre ? (
+          <AberturaDoJogo
+            chamando={suaVez}
+            mao={<MaoDaDemonstracao className="size-full drop-shadow" />}
+            convite={
+              <Balao
+                emCima={faisca}
+                pose={suaVez ? 'celebrating' : 'happy'}
+                ouvir={[
+                  fala,
+                  ...(roteiro?.passos.map((passo) => passo.fala) ?? []),
+                  chama(acao.tipo),
+                ]}
+                resposta={recado ? { tipo: 'quase', texto: recado } : null}
+              >
+                {dita}
+              </Balao>
+            }
+            telinha={
+              roteiro ? (
+                <DemonstracaoDoJogo roteiro={roteiro} lugar={jogo.lugar} onFim={chamar} />
+              ) : null
+            }
+            acao={
+              <Botao
+                papel="seguir"
+                grande
+                cheio
+                icone={acao.tipo === 'deNovo' ? RotateCcw : undefined}
+                ocupado={acao.tipo !== 'continuar' && acao.ocupado && 'Abrindo'}
+                onClick={acao.onClick}
+              >
+                {BOTAO[acao.tipo]}
+              </Botao>
+            }
+          >
+            {faisca ? null : (
+              <Folha titulo={`São ${total} rodadas`}>
+                <NomesDasRodadas
+                  nomes={content.steps.map(
+                    (step, i) => jogo.pagina?.rodadas[i] ?? step.title ?? `Rodada ${i + 1}`,
+                  )}
+                  feitas={feitas}
+                />
+              </Folha>
+            )}
+          </AberturaDoJogo>
+        ) : (
+          <NaoAbre mudou={acao.tipo === 'mudou'} faisca={faisca} mapa={voltar.href} />
+        )}
+      </TelaDoJogo>
+      {abre && suaVez && !ouviu.current ? (
+        // O convite sai na voz do Zappy uma vez, para quem ainda não lê (se o navegador deixar).
+        <ZappyOuvirButton textos={[chama(acao.tipo)]} falarAoAbrir className="!hidden" />
+      ) : null}
+      {adulto ? (
+        <GavetaDoAdulto onFechar={() => setAdulto(false)}>
+          <AdultoDoJogo
+            content={content}
+            mecanica={mecanica}
+            feitas={feitas.filter(Boolean).length}
+          />
+        </GavetaDoAdulto>
+      ) : null}
+    </ComAsCores>
+  )
+}

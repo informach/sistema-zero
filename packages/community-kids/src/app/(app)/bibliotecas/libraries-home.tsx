@@ -19,28 +19,29 @@ import {
   useCataloguePage,
 } from '@sistemazero/member-shell/components/activity-library/catalogue-page'
 import { EsperaDaFaixa } from '@sistemazero/member-shell/components/estados/estados-da-faixa'
+import {
+  AvisoDeFalha,
+  Botao,
+  Cartao,
+  Grade,
+  Recado,
+  TituloDaParte,
+} from '@sistemazero/member-shell/components/kids'
 import { sessionFetch as fetch } from '@sistemazero/member-shell/lib/session-fetch'
-import { Button } from '@sistemazero/ui/button'
-import { BookOpen, Users } from 'lucide-react'
+import { ChevronDown, Users } from 'lucide-react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useCallback, useLayoutEffect, useRef, useState } from 'react'
 import { z } from 'zod'
-import {
-  FAISCA_ATIVIDADES_ABRINDO,
-  FAISCA_ATIVIDADES_NAO_VIERAM,
-  FaiscaPedacoNaoVeio,
-  FaiscaVazio,
-  FaiscaVerMais,
-} from '@/components/kids/faisca/faisca-estados'
-import { KidsEmptyState } from '@/components/kids/kids-empty-state'
-import { useFaixaVisual } from '@/components/kids/moldura/faixa'
 import { NaoAbriu } from '@/components/kids/moldura/nao-abriu'
 import { ToDoList } from './to-do-list'
 
 type Home = {
   attempts: ActivityAttemptCard[]
 }
+const PARTE = 'flex flex-col gap-[calc(var(--fx-vao)*0.6)]'
+const SEM_BIBLIOTECA =
+  'Quando houver bibliotecas disponíveis para você, elas aparecem nesta página.'
 const OPEN = new Set(['created', 'in_progress', 'paused', 'ready_for_review'])
 
 /**
@@ -51,7 +52,6 @@ const libraryKey = (item: LearnerLibraryCard) => item.libraryId
 const pairKey = (item: SharedLearningSessionView) => item.id
 export function LibrariesHome({ subjectKey }: { subjectKey: string }) {
   const router = useRouter()
-  const faisca = useFaixaVisual() === 'faisca'
   const current = useRef<{
     subjectKey: string
     epoch: number
@@ -171,101 +171,74 @@ export function LibrariesHome({ subjectKey }: { subjectKey: string }) {
       />
     )
   if (!home || !catalog.page)
-    return (
-      <EsperaDaFaixa
-        ferramenta="mapa"
-        frase={faisca ? FAISCA_ATIVIDADES_ABRINDO : 'Abrindo as bibliotecas'}
-      />
-    )
+    return <EsperaDaFaixa ferramenta="mapa" frase="Abrindo as bibliotecas" />
   const continuing = home.attempts.filter((attempt) => OPEN.has(attempt.state))
   return (
-    <div className="flex flex-col gap-8">
-      {message ? (
-        <p role="alert" className="rounded-2xl border border-border p-3 text-sm">
-          {message}
-        </p>
-      ) : null}
-      <section aria-labelledby="acervo-titulo" className="flex flex-col gap-3">
-        <h2 id="acervo-titulo" className="text-xl font-semibold">
+    <div className="flex flex-col gap-(--fx-vao)">
+      {message ? <AvisoDeFalha>{message}</AvisoDeFalha> : null}
+      <section aria-labelledby="acervo-titulo" className={PARTE}>
+        <TituloDaParte id="acervo-titulo" ouvir={null}>
           Minhas bibliotecas
-        </h2>
+        </TituloDaParte>
         {catalog.page.items.length ? (
-          <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          <Grade>
             {catalog.page.items.map((library) => (
               <li key={library.libraryId}>
-                <Link
-                  prefetch={false}
-                  href={`/bibliotecas/${library.libraryId}`}
-                  className="kids-carta flex min-h-11 flex-col gap-1 p-4"
-                >
-                  {library.label ? <span className="text-sm">{library.label}</span> : null}
-                  <span className="font-semibold">{library.title}</span>
+                <Cartao como={Link} prefetch={false} href={`/bibliotecas/${library.libraryId}`}>
+                  {library.label ? <span className="kz-apoio">{library.label}</span> : null}
+                  <span className="kz-nome">{library.title}</span>
                   {library.description ? (
-                    <span className="text-sm">{library.description}</span>
+                    <span className="kz-apoio">{library.description}</span>
                   ) : null}
-                </Link>
+                </Cartao>
               </li>
             ))}
-          </ul>
+          </Grade>
         ) : catalog.page.hasMore ? (
-          faisca ? null : (
-            <p role="status">Ainda há bibliotecas para conferir.</p>
-          )
-        ) : faisca ? (
-          <FaiscaVazio frase="Ainda não tem biblioteca aqui." adulto />
+          <p role="status">Ainda há bibliotecas para conferir.</p>
         ) : (
-          <KidsEmptyState
-            icon={BookOpen}
-            title="Ainda não há biblioteca por aqui"
-            description="Quando houver bibliotecas disponíveis para você, elas aparecem nesta página."
-            tone="pausa"
-          />
+          <Recado
+            titulo="Ainda não há biblioteca por aqui"
+            ouvir={['Ainda não há biblioteca por aqui.', SEM_BIBLIOTECA]}
+          >
+            {SEM_BIBLIOTECA}
+          </Recado>
         )}
-        {catalog.error ? (
-          faisca ? (
-            <FaiscaPedacoNaoVeio
-              titulo={FAISCA_ATIVIDADES_NAO_VIERAM}
-              tentarDeNovo={() => void catalog.more()}
-              ouvir
-            />
-          ) : (
-            <p role="alert">{catalog.error}</p>
-          )
-        ) : null}
+        {catalog.error ? <AvisoDeFalha>{catalog.error}</AvisoDeFalha> : null}
         {catalog.page.hasMore ? (
-          faisca ? (
-            <FaiscaVerMais carregando={catalog.loading} onClick={() => void catalog.more()} />
-          ) : (
-            <Button disabled={catalog.loading} onClick={() => void catalog.more()}>
-              Ver mais bibliotecas
-            </Button>
-          )
+          <Botao
+            papel="outro"
+            icone={ChevronDown}
+            className="self-center"
+            disabled={catalog.loading}
+            onClick={() => void catalog.more()}
+          >
+            Ver mais bibliotecas
+          </Botao>
         ) : null}
       </section>
       <ToDoList subjectKey={subjectKey} />
       {continuing.length ? (
-        <section aria-labelledby="continuar-titulo" className="flex flex-col gap-3">
-          <h2 id="continuar-titulo" className="text-xl font-semibold">
+        <section aria-labelledby="continuar-titulo" className={PARTE}>
+          <TituloDaParte id="continuar-titulo" ouvir={null}>
             Continuar
-          </h2>
-          <ul className="grid gap-3 sm:grid-cols-2">
+          </TituloDaParte>
+          <Grade colunas={2}>
             {continuing.map((attempt) => (
               <li key={attempt.attemptId}>
-                <Link
+                <Cartao
+                  como={Link}
                   prefetch={false}
                   href={`/bibliotecas/tentativa/${attempt.attemptId}`}
-                  className="kids-carta flex min-h-11 flex-col gap-1 p-4"
                 >
-                  <span className="font-semibold">
-                    {activityLearnerTitle(attempt.activityTitle)}
-                  </span>
-                  <span className="text-sm">
+                  <span className="kz-nome">{activityLearnerTitle(attempt.activityTitle)}</span>
+                  <span className="kz-apoio">
                     {attempt.state === 'paused' ? 'Em pausa' : 'Em construção'}
                   </span>
-                </Link>
+                </Cartao>
               </li>
             ))}
-          </ul>
+          </Grade>
         </section>
       ) : null}
       <PairInvitations key={subjectKey} subjectKey={subjectKey} joining={joining} onJoin={join} />
@@ -301,37 +274,50 @@ function PairInvitations({
   )
 
   return (
-    <section aria-labelledby="duplas-titulo" className="flex flex-col gap-3">
-      <h2 id="duplas-titulo" className="text-xl font-semibold">
+    <section aria-labelledby="duplas-titulo" className={PARTE}>
+      <TituloDaParte id="duplas-titulo" ouvir={null}>
         Atividades em dupla
-      </h2>
-      <ul className="grid gap-3 sm:grid-cols-2">
+      </TituloDaParte>
+      <Grade colunas={2}>
         {pairs.page?.items.map((pair) => (
-          <li key={pair.id} className="kids-carta flex flex-col gap-2 p-4">
-            <span className="font-semibold">{activityLearnerTitle(pair.activityTitle)}</span>
-            <span className="text-sm">
+          <Cartao key={pair.id} como="li">
+            <span className="kz-nome">{activityLearnerTitle(pair.activityTitle)}</span>
+            <span className="kz-apoio">
               Cada um tem a sua parte. Quem estiver mexendo no projeto fica registrado.
             </span>
-            <Button disabled={joining === pair.id} onClick={() => onJoin(pair)}>
-              <Users aria-hidden className="size-4" /> Fazer em dupla
-            </Button>
-          </li>
+            <Botao
+              papel="outro"
+              icone={Users}
+              disabled={joining === pair.id}
+              onClick={() => onJoin(pair)}
+            >
+              Fazer em dupla
+            </Botao>
+          </Cartao>
         ))}
-      </ul>
+      </Grade>
       {pairs.error ? (
-        <div role="alert">
-          <p>{pairs.error}</p>
-          <Button onClick={() => void pairs.reload()}>Tentar ver as duplas novamente</Button>
-        </div>
+        <>
+          <AvisoDeFalha>{pairs.error}</AvisoDeFalha>
+          <Botao papel="denovo" className="self-start" onClick={() => void pairs.reload()}>
+            Tentar ver as duplas novamente
+          </Botao>
+        </>
       ) : null}
       {!pairs.page && !pairs.error ? <p role="status">Conferindo os convites de dupla...</p> : null}
       {pairs.page && !pairs.page.items.length && !pairs.page.hasMore ? (
         <p>Nenhum convite de dupla por aqui.</p>
       ) : null}
       {pairs.page?.hasMore ? (
-        <Button disabled={pairs.loading} onClick={() => void pairs.more()}>
+        <Botao
+          papel="outro"
+          icone={ChevronDown}
+          className="self-center"
+          disabled={pairs.loading}
+          onClick={() => void pairs.more()}
+        >
           Ver mais duplas
-        </Button>
+        </Botao>
       ) : null}
     </section>
   )

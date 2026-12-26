@@ -100,7 +100,7 @@ test('a tentativa abre na abertura do simulado; Começar vai à questão 1 e Sai
   const tentativa = tentativaDoSimulado(publicacao, { attemptId: PLAYER_IDS.attempt })
   bffDa(tentativa)
   render(<AttemptPlayer attemptId={PLAYER_IDS.attempt} />)
-  expect(await screen.findByText('Hoje é dia de simulado!')).toBeTruthy()
+  expect(await screen.findByText(/^Hoje é dia de simulado!/)).toBeTruthy()
   expect(screen.getByText('15 questões, em 3 trechos de 5')).toBeTruthy()
   // Nada do player comum (etapas, Pausar, Concluir).
   expect(screen.queryByRole('button', { name: 'Pausar' })).toBeNull()
@@ -175,7 +175,7 @@ const props = {
 test('a ficha é a abertura: Começar cria a tentativa e abre já na questão', async () => {
   const calls = ficha([])
   render(<ActivitySheet {...props} />)
-  expect(await screen.findByText('Hoje é dia de simulado!')).toBeTruthy()
+  expect(await screen.findByText(/^Hoje é dia de simulado!/)).toBeTruthy()
   expect(screen.queryByText('O que você vai fazer')).toBeNull()
   fireEvent.click(screen.getByRole('button', { name: 'Começar' }))
   for (let i = 0; i < 20 && !pushes.length; i++) await new Promise((ok) => setTimeout(ok, 5))

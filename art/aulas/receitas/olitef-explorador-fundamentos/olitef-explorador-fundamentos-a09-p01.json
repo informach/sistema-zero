@@ -1,0 +1,433 @@
+{
+  "versao": 1,
+  "cenario": "clube-vila-rua",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 222,
+      "y": 135,
+      "escala": 1.1
+    },
+    {
+      "id": "debinha-crianca",
+      "x": 1656,
+      "y": 197,
+      "escala": 1.04
+    },
+    {
+      "id": "zappy",
+      "x": 576,
+      "y": 220,
+      "escala": 0.74,
+      "de": "o sorvete ficou",
+      "ate": "O sorvete custava"
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "clube-vila-jornalvila",
+      "id": "jornalvila",
+      "x": 758,
+      "y": 218,
+      "escala": 2.64,
+      "ate": "O sorvete custava"
+    },
+    {
+      "arte": "clube-vila-sorvete-alta",
+      "id": "sorvete-alta",
+      "x": 518,
+      "y": 173,
+      "escala": 1,
+      "de": "O sorvete custava",
+      "ate": "É como encher"
+    },
+    {
+      "arte": "clube-vila-pao-igual",
+      "id": "pao-igual",
+      "x": 518,
+      "y": 462,
+      "escala": 1,
+      "de": "Mas olhe a padaria",
+      "ate": "É como encher"
+    },
+    {
+      "arte": "clube-vila-apple",
+      "id": "item-0",
+      "x": 585,
+      "y": 132,
+      "escala": 1.9,
+      "de": "comida",
+      "ate": "No mês passado",
+      "mover": [
+        {
+          "em": {
+            "fala": "comida",
+            "offset": 0.05,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 585,
+          "y": 288,
+          "duracao": 0.51,
+          "arco": 9
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-coat",
+      "id": "item-1",
+      "x": 781,
+      "y": 132,
+      "escala": 1.9,
+      "de": "roupa",
+      "ate": "No mês passado",
+      "mover": [
+        {
+          "em": {
+            "fala": "roupa",
+            "offset": 0.05,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 781,
+          "y": 304,
+          "duracao": 0.51,
+          "arco": 9
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-onibus",
+      "id": "item-2",
+      "x": 977,
+      "y": 132,
+      "escala": 1.9,
+      "de": "passagem de ônibus",
+      "ate": "No mês passado",
+      "mover": [
+        {
+          "em": {
+            "fala": "passagem de ônibus",
+            "offset": 0.05,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 977,
+          "y": 288,
+          "duracao": 0.51,
+          "arco": 9
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-remedio",
+      "id": "item-3",
+      "x": 1173,
+      "y": 132,
+      "escala": 1.9,
+      "de": "remédio",
+      "ate": "No mês passado",
+      "mover": [
+        {
+          "em": {
+            "fala": "remédio",
+            "offset": 0.05,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1173,
+          "y": 304,
+          "duracao": 0.51,
+          "arco": 9
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-frente-cesta",
+      "id": "frente-cesta",
+      "x": 555,
+      "y": 448,
+      "escala": 1.89,
+      "de": "É como encher",
+      "ate": "No mês passado"
+    },
+    {
+      "arte": "clube-vila-cesta-passado",
+      "id": "anterior-0",
+      "x": 461,
+      "y": 163,
+      "escala": 1,
+      "de": "No mês passado",
+      "ate": "No Brasil"
+    },
+    {
+      "arte": "clube-vila-cesta-atual",
+      "id": "agora-0",
+      "x": 974,
+      "y": 163,
+      "escala": 1,
+      "de": "Neste mês",
+      "ate": "No Brasil"
+    },
+    {
+      "arte": "clube-vila-cesta-passado",
+      "id": "anterior-1",
+      "x": 461,
+      "y": 163,
+      "escala": 1,
+      "de": "Na nossa brincadeira",
+      "ate": "Então quando o jornal"
+    },
+    {
+      "arte": "clube-vila-cesta-atual",
+      "id": "agora-1",
+      "x": 974,
+      "y": 163,
+      "escala": 1,
+      "de": "de cem para",
+      "ate": "Então quando o jornal"
+    },
+    {
+      "arte": "clube-vila-sobe-cesta",
+      "id": "sobe-cesta",
+      "x": 1023,
+      "y": 529,
+      "escala": 0.96,
+      "de": {
+        "fala": "Subiu",
+        "offset": 0.25,
+        "vez": 2,
+        "fim": false
+      },
+      "ate": "No Brasil"
+    },
+    {
+      "arte": "clube-vila-mapa-cidades",
+      "id": "mapa-cidades",
+      "x": 452,
+      "y": 138,
+      "escala": 1,
+      "de": "No Brasil",
+      "ate": "Na nossa brincadeira"
+    },
+    {
+      "arte": "clube-vila-cestavila",
+      "id": "cestavila",
+      "x": 1031,
+      "y": 245,
+      "escala": 0.99,
+      "de": "acompanha uma cesta",
+      "ate": "Na nossa brincadeira"
+    },
+    {
+      "arte": "clube-vila-ipca",
+      "id": "ipca",
+      "x": 1086,
+      "y": 542,
+      "escala": 1,
+      "de": "Ele se chama",
+      "ate": "Na nossa brincadeira"
+    },
+    {
+      "arte": "clube-vila-ibge",
+      "id": "ibge",
+      "x": 1086,
+      "y": 679,
+      "escala": 1,
+      "de": "É o IBGE",
+      "ate": "Na nossa brincadeira"
+    },
+    {
+      "arte": "clube-vila-mais-cinco",
+      "id": "mais-cinco",
+      "x": 695,
+      "y": 709,
+      "escala": 1,
+      "de": "subiu cinco por cento",
+      "ate": "Então quando o jornal"
+    },
+    {
+      "arte": "clube-vila-cestavila",
+      "id": "total-cesta",
+      "x": 671,
+      "y": 288,
+      "escala": 1.34,
+      "de": "Então quando o jornal"
+    },
+    {
+      "arte": "clube-vila-ice",
+      "id": "ice",
+      "x": 484,
+      "y": 361,
+      "escala": 1.34,
+      "de": "só do sorvete"
+    },
+    {
+      "arte": "clube-vila-bread",
+      "id": "bread",
+      "x": 1264,
+      "y": 367,
+      "escala": 1.34,
+      "de": "só do pão"
+    },
+    {
+      "arte": "clube-vila-ipca",
+      "id": "indice",
+      "x": 802,
+      "y": 654,
+      "escala": 1,
+      "de": "Ele fala da cesta"
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "sorvete-alta",
+      "plano": "detalhe",
+      "zoom": 1.58,
+      "centroX": 960,
+      "centroY": 457,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "o pão custava",
+      "ate": "Para saber",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca", "zappy"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "frente-cesta",
+      "plano": "detalhe",
+      "zoom": 1.41,
+      "centroX": 960,
+      "centroY": 440,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "É como encher",
+      "ate": "No mês passado",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca", "zappy"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": 0.32,
+      "pose": "apresentar",
+      "segundos": 2.12
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": "o sorvete ficou",
+      "pose": "cara-curiosa",
+      "segundos": 2.52
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": "Mas olhe a padaria",
+      "pose": "apontar-e",
+      "segundos": 2.29,
+      "alvo": "pao-igual"
+    },
+    {
+      "ator": "helena",
+      "em": "Para saber",
+      "pose": "apresentar",
+      "segundos": 2.33
+    },
+    {
+      "ator": "helena",
+      "em": "Ela subiu",
+      "pose": "escuta",
+      "segundos": 4.94,
+      "junto": true
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": "Ela subiu",
+      "pose": "pensar",
+      "segundos": 5.03,
+      "junto": true
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": {
+        "fala": "Subiu",
+        "offset": 0.25,
+        "vez": 2,
+        "fim": false
+      },
+      "pose": "comemorar",
+      "segundos": 1.04
+    },
+    {
+      "ator": "helena",
+      "em": "em várias cidades",
+      "pose": "apontar-d",
+      "segundos": 1.69,
+      "alvo": "mapa-cidades"
+    },
+    {
+      "ator": "helena",
+      "em": "Ele fala da cesta",
+      "pose": "apresentar",
+      "segundos": 1.65
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "O sorvete subiu e o pão não mudou.",
+      "ilustracao": "sorvete-alta"
+    },
+    {
+      "acao": "A cesta recebe quatro exemplos no instante em que são citados.",
+      "ilustracao": "frente-cesta"
+    },
+    {
+      "acao": "Compare os dois meses antes da resposta.",
+      "ilustracao": "agora-0"
+    },
+    {
+      "acao": "O índice considera famílias de várias cidades.",
+      "ilustracao": "mapa-cidades"
+    },
+    {
+      "acao": "A alta é de cinco reais em cem.",
+      "ilustracao": "mais-cinco"
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "zappy",
+      "fala": "Então isso já é inflação?",
+      "tomada": "fala-zappy-exp-fin-9-1",
+      "retiming": [
+        [0, 0],
+        [0.11, 0.11],
+        [0.24, 0.72],
+        [0.85, 0.86],
+        [1.22, 1.22],
+        [2.29, 2.39],
+        [2.71, 2.71]
+      ]
+    }
+  ],
+  "som": {
+    "ambiente": "jardim",
+    "volume": 0.38,
+    "efeitos": []
+  },
+  "tratamentoVoz": {
+    "sha256": "b0e9e48920bf6550acf0e6a7c9df3749aaf0c316d7649aa55152cdd4fa44532c",
+    "tempos": [[5.05, 5.05], [6, 5.42], [6.67, 6.53], [7.13, 7.25], [7.77, 7.77]]
+  }
+}

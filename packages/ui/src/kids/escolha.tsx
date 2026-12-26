@@ -241,7 +241,14 @@ export function Abas<T extends string>({
   className,
 }: {
   rotulo: string
-  abas: readonly { id: T; nome: string; icone?: Icone; figura?: ReactNode }[]
+  abas: readonly {
+    id: T
+    nome: string
+    icone?: Icone
+    figura?: ReactNode
+    /** O nome falado, quando o desenho da aba diz alguma coisa: "Item a: falta". */
+    dito?: string
+  }[]
   aberta: T
   onAbrir: (id: T) => void
   className?: string
@@ -258,6 +265,7 @@ export function Abas<T extends string>({
           key={aba.id}
           type="button"
           role="tab"
+          aria-label={aba.dito}
           aria-selected={aba.id === aberta}
           tabIndex={aba.id === aberta ? 0 : -1}
           onClick={() => onAbrir(aba.id)}

@@ -6373,19 +6373,11 @@ const data = [
   reasons = bridges.map((bridge, index) => [bridge[3], ...distractors[index]])
 const get = (id) => document.getElementById(id),
   range = (n) => Array.from({ length: n }, (_, j) => j),
-  islands = [
-    'Operações e tempo',
-    'Medidas e proporções',
-    'Escolhas e trajetos',
-    'Álgebra e padrões',
-    'Geometria e espaço',
-  ],
   library = get('library')
 let port,
   narracao = false,
   stored = true
 let book = { last: {}, done: {}, notes: {}, draft: {} },
-  mapY = 0,
   game = -1,
   id,
   D,
@@ -6409,6 +6401,7 @@ const complete = (k) => !!book.done[k],
 function save() {
   if (game >= 0 && id != null) book.draft[id] = { S, ans, review: !!review && !win }
   send({ type: 'save', book })
+  anotarPasso()
 }
 function send(message) {
   port.postMessage(message)
@@ -6418,21 +6411,10 @@ function say(text) {
 }
 function storageUnavailable() {
   stored = false
-  const message = get('storageStatus')
-  if (message)
-    message.textContent = 'O diário e os rascunhos ficam disponíveis apenas nesta sessão.'
 }
 
 function speak(one) {
   readQuestion(one)
-}
-function msg(s, p = 0) {
-  get('normal').textContent = D.q
-  const f = get('feedback')
-  f.hidden = s === D.q
-  f.textContent = f.hidden ? '' : s
-  f.className = p === 2 ? 'good' : ''
-  updateSpeech()
 }
 function repeatQ() {
   msg(D.q, 1)
@@ -6459,10 +6441,8 @@ function jump(j) {
   if (cases.includes(id)) return
   const k = cases.find((x) => !passed(x)) ?? cases[0]
   revisit(k)
-  get('progress').querySelectorAll('button')[j].focus({ preventScroll: true })
 }
 function resumeGame(g) {
-  if (!get('trail').hidden) mapY = get('trail').scrollTop
   game = g
   const session = book.retests[g]
   replay = !!session
@@ -6472,7 +6452,7 @@ function resumeGame(g) {
     first = all(g).includes(saved) && !passed(saved) ? saved : all(g).find((k) => !passed(k))
   if (first == null) {
     enter(all(g).at(-1))
-    diary(true)
+    mostrarFim()
   } else revisit(first)
 }
 function replayGame() {
@@ -6485,7 +6465,7 @@ function lastStep() {
   return all(game).every(passed)
 }
 function proceed() {
-  if (lastStep()) return diary(true)
+  if (lastStep()) return mostrarFim()
   const list = all(game)
   revisit(
     list
@@ -6514,32 +6494,16 @@ function enter(k, reset = false) {
   book.last[game] = { id }
   book.recent = [game]
   save()
-  get('trail').hidden = true
-  get('play').hidden = false
-  get('play').classList.remove('showMore')
-  document.body.dataset.theme = Math.floor(game / 5)
-  get('no').textContent = game + 1
-  get('nameTitle').textContent = games[game][0]
+  abrirTela()
   get('play').classList.remove('dense')
   repeatQ()
   draw()
   document.querySelector('article').scrollTop = 0
   if (review) get('answer').scrollIntoView({ block: 'nearest' })
-  mobileCheck()
-  get('normal').setAttribute('tabindex', '-1')
   get('normal').focus({ preventScroll: true })
 }
 function again() {
   resetTest()
-}
-function openBox(html) {
-  library.classList.remove('finalDone')
-  library.innerHTML =
-    '<div class="panel"><button class="dismiss" aria-label="Fechar" onclick="library.close()">×</button>' +
-    html +
-    '</div>'
-  library.showModal()
-  library.scrollTop = 0
 }
 
 function restoreBackup() {
@@ -6557,50 +6521,11 @@ function restoreTest(j) {
   enter(r.id)
   msg('Teste ' + letters[j] + ' reaberto. Você pode alterar os valores.')
 }
-function diary(end = false) {
-  book.notes[game] ??= {}
-  const n = book.notes[game]
-  openBox(
-    '<h2>' +
-      (end ? 'Desafio final' : 'Diário de testes') +
-      '</h2><p>' +
-      games[game][0] +
-      '</p>' +
-      (end ? '' : brief()) +
-      (end ? bridge() + '<details><summary>Consultar o diário de testes</summary>' : '') +
-      '<div id=records>' +
-      snapshots() +
-      '</div>' +
-      [
-        'O que quero testar e qual resultado espero?',
-        'O que mudei entre os testes?',
-        'Que evidência sustenta minha escolha? Que apoio usei?',
-      ]
-        .map(
-          (t, j) =>
-            '<label>' +
-            t +
-            '<textarea maxlength="750" oninput="book.notes[game][' +
-            j +
-            ']=this.value;save()">' +
-            esc(n[j]) +
-            '</textarea></label>',
-        )
-        .join('') +
-      '<small>Registro opcional neste navegador. Você também pode explicar em voz alta.</small>' +
-      (end ? '</details>' : '') +
-      reportLink() +
-      '<div class="flex"><button onclick="library.close();' +
-      (end ? 'menu()' : '') +
-      '">' +
-      (end ? 'Mapa' : 'Voltar ao teste') +
-      '</button>' +
-      (end ? '<button onclick="solveAgain()">Refazer</button>' : '') +
-      (end ? '<button class="purple" onclick="nextGame()">Próximo jogo →</button>' : '') +
-      '</div>',
-  )
-  if (end) syncFinal()
-}
+const perguntasDoDiario = () => [
+  'O que quero testar e qual resultado espero?',
+  'O que mudei entre os testes?',
+  'Que evidência sustenta minha escolha? Que apoio usei?',
+]
 function draw() {
   options = D.o
   ready = ''
@@ -6612,35 +6537,12 @@ function draw() {
   const r = rounds(game),
     idx = r.findIndex((a) => a.includes(id)),
     list = r[idx]
-  get('progress').innerHTML =
-    '<div class="stars" role="group" aria-label="Rodada ' +
-    (idx + 1) +
-    ' de 3">' +
-    r
-      .map(
-        (a, j) =>
-          '<button type="button" onclick="jump(' +
-          j +
-          ')" aria-label="Rodada ' +
-          (j + 1) +
-          (a.every(passed) ? ', concluída' : '') +
-          '" aria-current="' +
-          (idx === j ? 'step' : 'false') +
-          '" class="orb ' +
-          (idx === j ? 'current ' : '') +
-          (a.every(passed) ? 'won' : '') +
-          '"><svg viewBox="0 0 24 24"><path d="m12 2 3.1 6.4 7 1-5.1 5 1.2 7-6.2-3.3-6.2 3.3 1.2-7-5.1-5 7-1Z"/></svg></button>',
-      )
-      .join('<i></i>') +
-    '</div>'
   get('board').innerHTML = art
   get('board').inert = win || review
   get('play').dataset.topic = D.i
   get('board').classList.toggle('studyPairs', false)
   get('question').innerHTML =
-    '<span class="roundLabel">Rodada ' +
-    (idx + 1) +
-    ' de 3</span><span class="caseLabel">' +
+    '<span class="caseLabel">' +
     (D.transfer ? 'Novo caso' : 'Etapa') +
     ' ' +
     (list.indexOf(id) + 1) +
@@ -6699,7 +6601,7 @@ function draw() {
             '" oninput="ans=this.value;save()" onkeydown="if(event.key===\'Enter\')verify()">'
   get('play').classList.toggle('reviewMode', review && !win)
   get('play').classList.toggle('assembling', D.kind === 'pieces')
-  get('tray').innerHTML = '<button class="purple" onclick="diary()">✎ Diário de testes</button>'
+  get('tray').innerHTML = ''
   get('answer').classList.toggle(
     'long',
     !win && (item?.o || options).some((x) => x.length > (item?.o?.length === 3 ? 6 : 17)),
@@ -6712,18 +6614,7 @@ function draw() {
   upgrade()
   addSupports()
   fitBoard()
-  get('check').classList.toggle('advancing', win || review)
-  get('check').textContent = win
-    ? lastStep()
-      ? 'Desafio final →'
-      : 'Continuar →'
-    : review
-      ? 'Revisei'
-      : openQ() && !item
-        ? 'Comparar'
-        : 'Conferir'
-  get('check').setAttribute('aria-label', get('check').textContent.replace(' →', ''))
-  mobileCheck()
+  dizerAcao(win ? seguinte() : review ? 'Revisei' : openQ() && !item ? 'Comparar' : 'Conferir')
 }
 
 function edit(o) {
@@ -6751,7 +6642,6 @@ function choose(j) {
   save()
   draw()
   get('answer').children[j].focus({ preventScroll: true })
-  mobileCheck()
 }
 function showHint() {
   if (!win && !review) learnHint()
@@ -6764,7 +6654,7 @@ function number(x) {
   return +a / +b
 }
 function verify() {
-  if (get('play').inert) return
+  if (tela.conferindo) return
   if (win) return proceed()
   if (ready) return msg(ready)
   if (openQ()) {
@@ -6819,13 +6709,12 @@ function verify() {
       : []
   const answer =
     D.kind === 'numeric' ? normalizedAnswer() : openQ() ? textoEnviado() : String(ans).trim()
-  get('play').inert = true
-  get('check').textContent = 'Conferindo…'
+  travar(true)
   send({ type: 'submit', id, answer, pieces: placement, helped: !!book.aid?.[id] })
 }
 function result({ error, passed: accepted, feedback }) {
-  if (!get('play').inert) return
-  get('play').inert = false
+  if (!tela.conferindo) return
+  travar(false)
   if (error || !accepted) {
     draw()
     if (error) return msg('Não foi possível salvar. Confira a conexão e tente novamente.')

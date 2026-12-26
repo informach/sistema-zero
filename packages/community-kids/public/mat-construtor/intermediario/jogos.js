@@ -706,7 +706,6 @@ const SO_UM = {
     const sobra = 20 - 4.5 * s.n
     window.pagar = () => {
       if (sobra < 4.5) {
-        pose(1)
         return msg('O dinheiro que sobrou não paga outra volta.')
       }
       s.n++
@@ -1353,7 +1352,6 @@ function render() {
   } else if (i === 4) {
     window.maisCaixa = () => {
       if (n < 5) {
-        pose(1)
         return msg('Antes, reparta as 10 latas entre as 2 caixas.')
       }
       s.m = 1
@@ -1622,7 +1620,6 @@ function render() {
     window.par = (x, y) => {
       const t = recusa(x, y)
       if (t) {
-        pose(1)
         return msg(t)
       }
       toggle(x * c + y)
@@ -1692,7 +1689,6 @@ function render() {
       ]
     window.maisUm = () => {
       if (!fora || (!comVaga && fora < cabe)) {
-        pose(1)
         return msg(
           fora
             ? 'O que sobrou não enche mais ' + um + ' ' + nome + '.'
@@ -1780,7 +1776,6 @@ function render() {
       nome = 'pacote'
     window.formar = (t) => {
       if (7 * t > resta) {
-        pose(1)
         return msg(
           'Faltam adesivos para ' +
             (t > 1 ? 'mais ' + t + ' ' + nome + 's' : 'mais um ' + nome) +
@@ -1943,7 +1938,6 @@ function render() {
     window.andar = (j) => {
       const [u, t] = PASSOS[j]
       if (fechadas.includes(x + u + ',' + (y + t))) {
-        pose(1)
         return msg(
           i === 280
             ? 'Aí tem uma pedra. Tente outro lado.'
@@ -1965,7 +1959,6 @@ function render() {
       }
       change()
       if (fala) {
-        pose(1)
         msg(fala)
       }
     }
@@ -2144,7 +2137,6 @@ function render() {
       s.l = 1
       change()
       if (s.b.includes(novo)) {
-        pose(1)
         msg('Aqui tem a sua marca de giz: esse lado já deu em beco.')
       }
     }
@@ -2329,7 +2321,6 @@ function render() {
       ]
     window.trecho = (j) => {
       if (j > L) {
-        pose(1)
         return msg('Siga a ordem da viagem. Comece pela loja.')
       }
       if (j === L) s.a.push(j)
@@ -2412,7 +2403,6 @@ function render() {
       })
       window.lugarNaFila = (j) => {
         if (quem.some((_, t) => t !== vez && s.p[t] === j)) {
-          pose(1)
           return msg('Esse lugar já é de ' + nomes[j] + '.')
         }
         s.p[vez] = j
@@ -3305,7 +3295,6 @@ function render() {
                 (Math.floor(id / 3) % 2) - (Math.floor(p[0] / 3) % 2),
           )
         if (fora || cells.some((j) => s.pieces.some((u, l) => l !== s.pick && u?.includes(j)))) {
-          pose(1)
           return msg(
             fora
               ? 'A peça ' + (s.pick + 1) + ' sairia da caixa. Ponha a estrela em outra casa.'
@@ -3490,11 +3479,9 @@ function render() {
         alturas = base.map((t, j) => t + (s.v[j] || 0))
       window.subir = (j) => {
         if (i === 338 && alturas[j] >= 5) {
-          pose(1)
           return msg('Esta torre já tem 5.')
         }
         if (i === 340 && (!j || alturas[j] >= 9)) {
-          pose(1)
           return msg(
             j
               ? 'Compare com a torre do lado: basta 1 a mais.'
@@ -4571,7 +4558,6 @@ function render() {
     }
     window.porcao = (t) => {
       if (i === 379 && agora + t > total) {
-        pose(1)
         return msg('Este pacote inteiro não cabe mais.')
       }
       s.b.push(t)
@@ -4841,11 +4827,6 @@ function render() {
             : 'Faça as duas mudanças na ordem. A segunda usa só o que sobrou.'
     }
   }
-  pose(0)
-  stats()
-  check.classList.remove('passed')
-  check.innerText = trial ? 'Voltar ao cartão' : 'Conferir'
-  bulb.disabled = false
   board.inert = false
   answer.inert = false
   target = null
@@ -4865,7 +4846,7 @@ function render() {
       quase = (r) => enganos[r]
     }
   }
-  normal.innerText = q
+  pergunta = q
   question.innerText = cardMode
     ? 'Cartão de desafio'
     : trial
@@ -4915,8 +4896,7 @@ function render() {
     if (el.getAttribute('onclick')?.startsWith('toggle('))
       el.setAttribute('aria-pressed', el.classList.contains('on') ? 'true' : 'false')
   })
-  get('speech').scrollTop = 0
-  fit()
+  dizerAcao(trial ? 'Voltar ao cartão' : 'Conferir')
 }
 // Os números montados que o gabarito já explica. Nos outros, a tela aponta a primeira carta trocada.
 const EXPLICADOS = [3057, 7053, 5730, 7350, 7503, 24079, 97420, 40279]
@@ -4935,11 +4915,9 @@ function verify() {
   if (won) return next()
   const j = cardMode ? choice : picked
   if (!cardMode && need) {
-    pose(1)
     return msg(need)
   }
   if (options.length && j == null) {
-    pose(1)
     return msg('Falta escolher uma resposta.')
   }
   if (target != null && options.length && j !== target) return wrong(quase?.(options[j]))
@@ -4951,8 +4929,7 @@ function verify() {
     if (engano) return wrong(engano)
     answer = s.a.join('')
   }
-  get('play').inert = true
-  check.innerText = 'Conferindo…'
+  travar(true)
   send({
     type: 'submit',
     id: i,
@@ -4971,13 +4948,11 @@ function wrong(engano, passo) {
   erros++
   remember()
   get('op' + j)?.classList.add('bad')
-  pose(1)
   if (erros > 1 || !novo) fala.push(proxima([passo, ...dicas].filter(Boolean)))
   msg(fala.join(' '))
 }
 function result({ error, passed, feedback, lab }) {
-  get('play').inert = false
-  check.innerText = 'Conferir'
+  travar(false)
   if (error) return msg('Não consegui salvar. Confira a conexão e toque de novo.')
   if (!passed) return wrong(feedback)
   if (lab) activeLabs.add(i)
@@ -4989,11 +4964,10 @@ window.addEventListener('message', (event) => {
   port = event.ports[0]
   const { progress, completed, stored } = event.data
   narracao = event.data.narracao === true
-  get('audio').hidden = !narracao
   for (const id of event.data.labs ?? []) activeLabs.add(id)
   canSave = stored
   if (progress?.cases && progress.last) book = progress
   for (const id of completed) book.cases[id] = { ...book.cases[id], complete: true }
-  port.onmessage = (event) => result(event.data)
+  port.onmessage = receber
   menu()
 })

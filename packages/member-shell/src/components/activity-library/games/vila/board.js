@@ -16,11 +16,14 @@ import {
   vilaPasso,
   vilaSegredo,
 } from '@sistemazero/core/activity-games/vila-recados'
-import { libraryLearnerName } from '@sistemazero/core/activity-library/learner-names'
+import { abrirTela } from '../moldura-das-financas/tela'
 import { advancedStyles } from './advanced-styles'
 import figures from './art.json'
 import I from './icons.json'
 import { intermediateStyles } from './intermediate-styles'
+import { MESA_DA_VILA } from './mesa'
+import { adultoDaMissao, descoberta, guardadoNa, querParar, telaDaVila } from './moldura'
+import { guardarSilencioDaVila, vilaEmSilencio } from './preferencias'
 import { styles } from './styles'
 
 // O único HTML ilustrado vem do pacote do jogo, nunca da ficha ou de campos do aluno.
@@ -87,18 +90,41 @@ export function mountVila(element, host) {
     : districts
   const field = host.screen === 'field'
   element.toggleAttribute('data-field', field)
-  scope.innerHTML =
-    '<style>' +
-    styles +
-    (guided ? intermediateStyles : '') +
-    (advanced ? advancedStyles : '') +
-    '</style><div role="alert" id="alert"></div><main id="app"></main><slot></slot><dialog id="modal"></dialog><div id="sr" class="sr" aria-live="polite"></div>'
-  const $ = (s) => scope.querySelector(s),
-    root = $('#app'),
-    modal = $('#modal'),
-    star = I.Star,
-    arrow = I.ArrowRight
   const life = new AbortController()
+  const css = styles + (guided ? intermediateStyles : '') + (advanced ? advancedStyles : '')
+  /** Na aula a mesa continua como nos vídeos gravados; na biblioteca, a moldura é a de todos os jogos. */
+  const quadro = field
+    ? null
+    : abrirTela(scope, {
+        faixa: 'explorador',
+        nivel: host.tier ?? 'basico',
+        css,
+        mesa: MESA_DA_VILA,
+        menorMedida: 11,
+        artes: host.artes,
+        sinal: life.signal,
+      })
+  if (field)
+    scope.innerHTML =
+      '<style>' +
+      css +
+      '</style><div role="alert" id="alert"></div><main id="app"></main><dialog id="modal"></dialog><div id="sr" class="sr" aria-live="polite"></div>'
+  const $ = (s) => scope.querySelector(s),
+    root = quadro ? quadro.palco : $('#app'),
+    modal = quadro ? quadro.janela : $('#modal'),
+    arrow = I.ArrowRight
+  if (quadro)
+    $('#surface').insertAdjacentHTML(
+      'beforeend',
+      '<div id="sr" class="screenOnly" aria-live="polite"></div>',
+    )
+  /** O que deu errado ao guardar ou ao abrir a próxima missão. */
+  function avisar(texto, botao = '') {
+    const aviso = $(quadro ? '#notice' : '#alert')
+    aviso.textContent = texto
+    if (quadro) aviso.hidden = !texto
+    if (botao) aviso.insertAdjacentHTML('beforeend', botao)
+  }
   const listen = (on, type, fn) => on.addEventListener(type, fn, { signal: life.signal })
   const safe = (text) => {
     const node = document.createElement('span')
@@ -110,8 +136,18 @@ export function mountVila(element, host) {
     celebration = 'Rodada completa!'
   const art = (name, s = 48, alt = '') =>
     `<img src="${A[name]}" width="${s}" height="${s}" style="--s:${s}" alt="${alt}" data-art="${name}" draggable="false">`
+  /** Os botões que falam da rodada, e não do brinquedo, são os do design system. */
+  const peca = (a, cl) => {
+    const papel =
+      !quadro || a.startsWith('day')
+        ? ''
+        : { soft: 'branco', yellow: 'seguir', blueBtn: 'seguir', green: 'terminar' }[cl]
+    return papel
+      ? `kz-botao kz-botao--${a === 'predict' && cl === 'yellow' ? 'branco' : papel}`
+      : cl
+  }
   const button = (a, body, cl = '', label = '', extra = '') =>
-    `<button type="button" class="${cl}" data-a="${a}" ${label ? 'aria-label="' + label + '"' : ''} ${extra}>${body}</button>`
+    `<button type="button" class="${peca(a, cl)}" data-a="${a}" ${label ? 'aria-label="' + label + '"' : ''} ${extra}>${body}</button>`
   const list = (n, fn) => Array.from({ length: n }, (_, i) => fn(i)).join('')
   /** Nestes jogos o preço aparece como na loja, "R$ 6,00", e a fala diz "6 reais". */
   const reais = () =>
@@ -131,8 +167,7 @@ export function mountVila(element, host) {
   const prefs = {
     won: [...(host.progress?.won ?? [])],
     drafts: {},
-    area: host.progress?.area ?? 0,
-    quiet: false,
+    quiet: vilaEmSilencio(),
   }
   for (const [key, d] of Object.entries(host.progress?.drafts ?? {})) {
     prefs.drafts[key] = {
@@ -144,22 +179,17 @@ export function mountVila(element, host) {
       links: d.play ? [...d.play.links] : [-1, -1],
     }
   }
-  try {
-    prefs.quiet = sessionStorage.getItem('vila.silencio') === '1'
-  } catch {}
   function recentDraft(ids) {
     return ids
       .flatMap((id) => [0, 1, 2].map((level) => ({ id, level, d: prefs.drafts[id + '-' + level] })))
       .filter((e) => e.d)
       .sort((a, b) => b.d.touched - a.d.touched)[0]
   }
-  let pageNo = -1,
-    only = 'all',
-    returnTo = '',
-    area = prefs.area,
+  let returnTo = '',
+    area = 0,
     id = 1,
     level = 0,
-    view = 'map',
+    view = 'intro',
     v,
     g,
     r,
@@ -171,17 +201,16 @@ export function mountVila(element, host) {
     timer = 0,
     panel = '',
     snapshot,
+    // Só na biblioteca: a festa das três estrelas, a rodada que dá para trazer de volta e o cartão tocado.
+    festa = false,
+    guardado = null,
+    termo = -1,
     wasWrong = false,
     erros = 0,
     vistos = []
   const key = () => id + '-' + level,
     passed = (i, n) => prefs.won.includes(i + '-' + n),
     count = (i) => [0, 1, 2].filter((n) => passed(i, n)).length
-  function save() {
-    try {
-      sessionStorage.setItem('vila.silencio', prefs.quiet ? '1' : '0')
-    } catch {}
-  }
   function stop() {
     host.stop()
   }
@@ -193,38 +222,6 @@ export function mountVila(element, host) {
     $('#sr').textContent = t
     say(t)
   }
-  function stars(i) {
-    return (
-      '<span class="stars" aria-label="' +
-      count(i) +
-      ' de 3 estrelas">' +
-      list(3, (n) => '<i class="' + (passed(i, n) ? 'won' : '') + '">' + star + '</i>') +
-      '</span>'
-    )
-  }
-  function meter() {
-    return `<span class="meter" aria-label="${prefs.won.length} de 132 estrelas">${star}<span>${prefs.won.length} <small>/ 132</small></span></span>`
-  }
-  function controls() {
-    return (
-      button('adult', I.Users + '<span>Para o adulto</span>', 'white top', 'Para o adulto') +
-      button(
-        'mute',
-        prefs.quiet ? I.VolumeX : I.Volume2,
-        'white mute',
-        prefs.quiet ? 'Ativar som' : 'Silenciar',
-      ) +
-      button('hear', I.Volume2 + '<span>Ouvir</span>', 'yellow top', 'Ouvir de novo')
-    )
-  }
-  /** O nome que a criança lê neste mapa; a Vila das Moedas é o lugar dos três. */
-  const nome = libraryLearnerName(
-    'educacao-financeira-explorador-' +
-      (advanced ? 'avancado' : guided ? 'intermediario' : 'basico'),
-  )
-  function header() {
-    return `<header>${view === 'map' ? `${button('map', I.ArrowLeft, 'white back', host.exitLabel ?? 'Voltar às bibliotecas')}<div class="brand">${art('coin', 58)}<div><h1>${nome.title}</h1><small>Vila das Moedas · ${nome.label.split(' · ')[1]}</small></div></div><div class="spacer"></div>${meter()}` : `${button('map', I.ArrowLeft, 'white back', 'Voltar ao mapa')}<div class="brand gamebrand"><span>${art(g.icon, 46)}</span><div><h1>${g.title}</h1><small>${nome.title}</small></div></div><nav aria-label="Rodadas">${list(3, (i) => button('round:' + i, passed(id, i) ? star : i + 1, (i === level ? 'here ' : '') + (passed(id, i) ? 'done' : ''), 'Rodada ' + (i + 1) + ' · ' + roundNames[i], i === level ? 'aria-current="step"' : ''))}</nav>`}${controls()}</header>`
-  }
   /**
    * A pergunta fica no alto do balão o tempo todo, com o que já foi feito (✓) logo acima. O recado
    * (pista, acerto ou quase) entra embaixo, sem tirar a pergunta da tela.
@@ -233,64 +230,6 @@ export function mountVila(element, host) {
     const linhas = antes.map((linha) => '<div>' + small('✓ ' + linha) + '</div>').join('')
     const recado = aviso ? `<div role="status" data-resposta="${tipo}">${aviso}</div>` : ''
     return `<div class="guide">${art(pose, 83, 'Zappy')}<div class="bubble"><div>${linhas}<div>${t}</div>${recado}</div></div></div>`
-  }
-  function mission(i, chosen) {
-    const item = D[i - 1],
-      n = count(i),
-      pending = [0, 1, 2].some((k) => prefs.drafts[i + '-' + k])
-    return button(
-      'game:' + i,
-      `<span class="mini">${art(item.icon, 48)}</span><span><b>${item.title}</b>${stars(i)}${pending ? '<em>Continuar</em>' : n === 3 ? '<em>Concluída</em>' : ''}</span>${I.ChevronRight}`,
-      'mission ' + (chosen ? 'chosen' : ''),
-      item.title + ', ' + n + ' de 3 estrelas',
-    )
-  }
-  const portrait = () =>
-    matchMedia('(min-width:601px) and (max-width:1100px) and (orientation:portrait)').matches
-  function map() {
-    const z = areas[area],
-      pending = recentDraft(z[4]),
-      first = pending?.id ?? z[4].find((i) => count(i) < 3) ?? z[4][0]
-    const per = portrait()
-        ? 3
-        : innerWidth > 800
-          ? innerHeight >= 920
-            ? 4
-            : 3
-          : guided || innerWidth >= 601
-            ? 3
-            : 10,
-      pages = Math.ceil(z[4].length / per)
-    pageNo = Math.max(
-      0,
-      Math.min(pages - 1, pageNo < 0 ? Math.floor(z[4].indexOf(first) / per) : pageNo),
-    )
-    const slice = z[4].slice(pageNo * per, pageNo * per + per)
-    const target = slice.includes(first) ? first : (slice.find((i) => count(i) < 3) ?? slice[0])
-    return `<div class="layout"><section class="atlas" aria-label="Mapa da vila" style="background-image:url(${A.village})">
- ${button('all', I.ListFilter + 'Todas as missões', 'white directory')}
- ${areas
-   .map(([name, icon, x, y, ids, , color], i) => {
-     const total = ids.filter((k) => count(k) === 3).length
-     return button(
-       'zone:' + i,
-       `<span class="building">${art(icon, 92)}<b>${total === ids.length ? I.Check : i + 1}</b></span><span class="district">${name}</span><span class="dots">${ids.map((k) => '<i class="' + (count(k) === 3 ? 'full' : count(k) ? 'some' : '') + '"></i>').join('')}</span>`,
-       'zone ' + (area === i ? 'active' : ''),
-       name + ', ' + total + ' de ' + ids.length + ' missões completas',
-       `style="--x:${x / 9}%;--y:${y / 7.24}%;--c:${color}" aria-pressed="${area === i}"`,
-     )
-   })
-   .join('')}
- <span class="avatar" style="--x:${(z[2] + 104) / 9}%;--y:${(z[3] - 37) / 7.24}%">${art('zappy', 78)}</span>
- <div class="mapkey">${I.Compass} ${order.filter((i) => count(i) === 3).length} de 44 missões</div></section>
- <section class="card side" id="side" style="--c:${z[6]}">
- <div class="side-title"><div>${small('BAIRRO ' + (area + 1) + ' DE 6')}<h2>${z[0]}</h2></div>${art(z[1], 64)}</div>
- ${guide(z[5])}
- <div class="list-title">Missões <span>${z[4].filter((i) => count(i) === 3).length} / ${z[4].length}</span></div>
- <div class="track"><i style="width:${(100 * z[4].reduce((s, i) => s + count(i), 0)) / (z[4].length * 3)}%"></i></div>
- <div class="missions">${slice.map((i) => mission(i, i === target)).join('')}</div>
- <div class="mapfoot">${pages > 1 ? '<div class="pager">' + button('page:-1', I.ChevronLeft, 'soft', 'Missões anteriores', pageNo === 0 ? 'disabled' : '') + '<span aria-live="polite">' + (pageNo + 1) + ' / ' + pages + '</span>' + button('page:1', I.ChevronRight, 'soft', 'Mais missões', pageNo + 1 === pages ? 'disabled' : '') + '</div>' : ''}
- ${button('game:' + target, (recentDraft([target]) ? 'Retomar' : count(target) === 3 ? 'Repetir' : count(target) ? 'Continuar' : 'Vamos lá!') + arrow, 'green mainbtn', 'Abrir ' + D[target - 1].title)}</div></section></div>`
   }
   const basicDemos = {
     bag: [
@@ -642,6 +581,21 @@ export function mountVila(element, host) {
     ['clock', 'Ontem', 'Veio primeiro.'],
     ['calendar', 'Hoje', 'Veio depois.'],
   ]
+  /** Na biblioteca o passo, a frase e os botões do exemplo ficam na moldura; aqui, só a mesa. */
+  const soAMesa = (mesa) =>
+    `<section class="tutorial"><div class="screen" inert>${mesa}</div></section>`
+  /** O brinquedo e, embaixo, as respostas. Na biblioteca o brinquedo fica numa folha só dele. */
+  function montar(abre, topo, banca, respostas) {
+    const brinquedo = `<div class="topline">${topo}</div><div class="bench">${banca}</div>`
+    return quadro
+      ? `<div data-medida class="table ${abre}><div class="folha">${brinquedo}</div>${respostas}</div>`
+      : `<div class="table ${abre}>${brinquedo}${respostas}</div>`
+  }
+  /** Na aula o Desfazer mora na mesa; na biblioteca, no pé, com os outros. */
+  const desfazer = (w) =>
+    quadro
+      ? ''
+      : button('undo', I.Undo2 + 'Desfazer', 'soft miniBtn', '', w.history.length ? '' : 'disabled')
   function rehearsal() {
     const orig = r
     const values = advanced
@@ -726,6 +680,7 @@ export function mountVila(element, host) {
       demo === 2
         ? scene
         : scene.replace('data-a="' + aim[demo] + '"', 'data-point data-a="' + aim[demo] + '"')
+    if (quadro) return soAMesa(board)
     return `<section class="card tutorial"><div class="between"><h2>Veja como</h2><span class="training">${['trade', 'bag', 'split'].includes(m) ? 'Passo a passo' : 'Exemplo de treino'}</span>${button('run', running ? I.Pause + 'Pausar' : I.Play + (demo === 1 ? 'Continuar' : 'Assistir'), 'soft')}${button('again', I.RotateCcw + 'Ver de novo', 'soft')}</div><div class="screen" inert>${board}</div>
  <div class="captions">${button('prev', I.ArrowLeft, 'soft', 'Passo anterior', demo ? '' : 'disabled')}<div role="status">${text}<div class="steps">${list(3, (i) => '<i class="' + (i === demo ? 'active' : '') + '"></i>')}</div></div>${button('next', arrow, 'soft', 'Passo seguinte', demo === 2 ? 'disabled' : '')}</div></section>`
   }
@@ -755,11 +710,9 @@ export function mountVila(element, host) {
       operate(w, 0)
       if (demo === 2) operate(w, ['parts', 'grow'].includes(m) ? 0 : 1)
     }
+    if (quadro) return soAMesa(table(w, true, a))
     return `<section class="card tutorial"><div class="between"><h2>Veja como</h2>${button('run', running ? I.Pause + 'Pausar' : I.Play + 'Assistir', 'soft')}${button('again', I.RotateCcw + 'Ver de novo', 'soft')}</div><div class="screen" inert>${table(w, true, a)}</div>
  <div class="captions">${button('prev', I.ArrowLeft, 'soft', 'Passo anterior', demo ? '' : 'disabled')}<div role="status">${demoTexts[m][demo]}<div class="steps">${list(3, (i) => '<i class="' + (i === demo ? 'active' : '') + '"></i>')}</div></div>${button('next', arrow, 'soft', 'Passo seguinte', demo === 2 ? 'disabled' : '')}</div></section>`
-  }
-  function intro() {
-    return `<div class="intro"><section class="card story"><div class="awning"></div>${small('RODADA ' + (level + 1) + ' DE 3 · ' + roundNames[level].toUpperCase())}${art('ztalk', 110, 'Zappy')}<h2>${g.title}</h2><div class="bubble">${g.story[level]}</div><div class="sample">${art(g.icon, 61)}${art('coin', 50)}${art('flag', 60)}</div></section>${preview()}</div><div class="go"><div class="card levels">${roundNames.map((n, i) => button('round:' + i, star + (i + 1) + ' · ' + n, (level === i ? 'sel ' : '') + (passed(id, i) ? 'done' : ''))).join('')}</div>${button('start', (prefs.drafts[key()] ? 'Continuar' : passed(id, level) ? 'Jogar de novo' : 'Vamos!') + arrow, 'green mainbtn')}</div>`
   }
   function fresh() {
     return {
@@ -1170,16 +1123,14 @@ export function mountVila(element, host) {
         )
       })
       .join('')
-    return (
-      '<div class="table prior"><div class="topline">' +
-      row(art(g.icon, 46), '<b>O que mudou?</b>', flag(w.a + w.b + ' de 2', 'blue')) +
-      button('undo', I.Undo2 + 'Desfazer', 'soft miniBtn', '', w.history.length ? '' : 'disabled') +
-      '</div><div class="bench">' +
-      cards +
-      '</div><div class="response compare">' +
-      small(ready(w) ? 'Compare as duas pistas.' : 'Toque para ver o que mudou.') +
-      button('trial', I.ArrowLeft + 'Voltar ao desafio', 'yellow') +
-      '</div></div>'
+    return montar(
+      'prior"',
+      row(art(g.icon, 46), '<b>O que mudou?</b>', flag(w.a + w.b + ' de 2', 'blue')) + desfazer(w),
+      cards,
+      '<div class="response compare">' +
+        small(ready(w) ? 'Compare as duas pistas.' : 'Toque para ver o que mudou.') +
+        button('trial', I.ArrowLeft + 'Voltar ao desafio', 'yellow') +
+        '</div>',
     )
   }
   function labCompare() {
@@ -2180,14 +2131,12 @@ export function mountVila(element, host) {
       ].includes(m)
     )
       head += '<span class="stepnote">' + I.Lightbulb + g.story[level] + '</span>'
-    const undo = button(
-      'undo',
-      I.Undo2 + 'Desfazer',
-      'soft miniBtn',
-      '',
-      w.history.length && !tutorial ? '' : 'disabled',
+    return montar(
+      `${m} ${w.lab ? 'freeLab' : ''} ${tutorial ? 'demotable' : ''}" data-frame="${demo}" data-example="${demoType()}"`,
+      head + (tutorial || w.lab ? '' : desfazer(w)),
+      out,
+      tutorial ? '' : response(task),
     )
-    return `<div class="table ${m} ${w.lab ? 'freeLab' : ''} ${tutorial ? 'demotable' : ''}" data-frame="${demo}" data-example="${demoType()}"><div class="topline">${head}${tutorial || w.lab ? '' : undo}</div><div class="bench">${out}</div>${tutorial ? '' : response(task)}</div>`
   }
 
   function table(w, tutorial = false, sel = selected, practice = null) {
@@ -2697,14 +2646,12 @@ export function mountVila(element, host) {
       })
     }
 
-    const undo = button(
-      'undo',
-      I.Undo2 + 'Desfazer',
-      'soft miniBtn',
-      '',
-      w.history.length && !tutorial ? '' : 'disabled',
+    return montar(
+      `${m} ${tutorial ? 'demotable' : ''}" data-frame="${demo}" data-example="${demoType()}"`,
+      head + (tutorial ? '' : desfazer(w)),
+      out + (extra ? '<div class="extra">' + extra + '</div>' : ''),
+      tutorial ? '' : response(task),
     )
-    return `<div class="table ${m} ${tutorial ? 'demotable' : ''}" data-frame="${demo}" data-example="${demoType()}"><div class="topline">${head}${tutorial ? '' : undo}</div><div class="bench">${out}${extra ? '<div class="extra">' + extra + '</div>' : ''}</div>${tutorial ? '' : response(task)}</div>`
   }
 
   function response(task) {
@@ -2762,7 +2709,9 @@ export function mountVila(element, host) {
               : r.ask
   }
   function play() {
-    return `<section class="playing ${wasWrong ? 'wrong' : ''} ${v.predict ? 'predicting' : ''}">${guide(ask(), notice ? 'zlook' : 'ztalk', notice, noticeKind || 'dica', feito())}<div class="card toy">${table(v)}</div>
+    const abre = `<section class="playing ${wasWrong ? 'wrong' : ''} ${v.predict ? 'predicting' : ''}">`
+    if (quadro) return `${abre}${table(v)}</section>`
+    return `${abre}${guide(ask(), notice ? 'zlook' : 'ztalk', notice, noticeKind || 'dica', feito())}<div class="card toy">${table(v)}</div>
  <div class="tools"><span class="tip">${I.MousePointerClick} ${v.practice ? 'Experimente sem perder a escolha.' : v.prove ? (r.proofAsk ? 'Escolha e confira.' : 'Mostre por quê.') : v.predict ? 'O palpite não vale ponto.' : ready(v) && v.idea >= 0 ? 'Sua ideia era ' + r.opts[v.idea] + '. E agora?' : pair() ? 'Toque ou arraste.' : ready(v) ? 'Escolha e confira.' : 'Toque nas figuras para testar.'}</span>
  ${button('fact', I.BookOpen + 'Descoberta', 'white')}${button('hint', I.Lightbulb + 'Pista', 'white')}${button('reset', I.RotateCcw + 'Reiniciar', 'white')}${button('help', I.Play + 'Ver como', 'white')}${v.practice || v.predict ? '' : button('check', I.Check + 'Conferir', 'blueBtn primary')}</div></section>`
   }
@@ -3092,21 +3041,66 @@ export function mountVila(element, host) {
   }
 
   function win() {
-    const all = count(id) === 3,
-      other = [(level + 1) % 3, (level + 2) % 3, level].find((n) => !passed(id, n))
-    const next = host.noNext ? null : nextGame()
-    return `<section class="card win"><div class="row">${art('zwin', 124)}<div>${stars(id)}<h2>${prefs.won.length === 132 ? 'Vila completa!' : all ? 'Missão completa!' : 'Rodada ' + (level + 1) + ' completa!'}</h2></div></div>
- <div class="bubble">${victory()}</div>
- <div class="receipt">${receipt()}</div>
- <p>${all ? 'Você ganhou as três estrelas desta missão.' : 'Como descobriu? Mostre no desenho.'}</p>
- <div class="row">${button('replay', I.RotateCcw + 'Jogar de novo', 'white')}${button('continue', (all ? (next ? 'Próxima missão' : 'Ver a vila') : 'Rodada ' + (other + 1)) + arrow, 'blueBtn primary')}</div>
- <div class="row">${button('fact', I.Star + 'Minha descoberta', 'soft')}${button('map', I.Map + 'Voltar à vila', 'link')}</div></section>`
+    const sobra = count(id) < 3 ? '<p>Como descobriu? Mostre no desenho.</p>' : ''
+    return `<section class="win"><h2>Rodada ${level + 1} completa!</h2><div class="receipt">${receipt()}</div>${sobra}</section>`
+  }
+  /** O que o quadro mostra em volta da mesa. */
+  function naMoldura() {
+    const feitas = [0, 1, 2].map((n) => passed(id, n))
+    return telaDaVila({
+      nome: g.title,
+      bairro: area,
+      rodada: level,
+      nomesDasRodadas: roundNames,
+      estrelas: feitas,
+      presa: !!host.locked,
+      momento: momento(feitas.every(Boolean)),
+    })
+  }
+  function momento(todas) {
+    if (view === 'intro')
+      return {
+        em: 'abertura',
+        historia: g.story[level],
+        legenda: demoTexts[demoType()][demo],
+        chamando: !running,
+        acao: prefs.drafts[key()] ? 'Continuar' : passed(id, level) ? 'Jogar de novo' : 'Vamos!',
+      }
+    if (panel === 'demo')
+      return {
+        em: 'exemplo',
+        passo: demo + 1,
+        de: 3,
+        pausado: !running,
+        fala: demoTexts[demoType()][demo],
+      }
+    if (festa)
+      return {
+        em: 'festa',
+        frase: prefs.won.length === order.length * 3 ? 'Vila completa!' : undefined,
+        temProxima: !host.noNext && !!nextGame(),
+      }
+    if (view === 'win') return { em: 'ganhou', pergunta: r.q || r.ask, resposta: victory(), todas }
+    return {
+      em: 'rodada',
+      feito: feito(),
+      pergunta: ask(),
+      resposta: notice ? { tipo: noticeKind || 'dica', texto: notice } : null,
+      podeDesfazer: !!v.history.length && !v.prove && !v.predict && !v.lab,
+      recomecou: !!guardado,
+      teste: v.practice
+        ? { icone: 'laboratorio', texto: 'Experimente sem perder a escolha.' }
+        : v.predict
+          ? { icone: 'perguntar', texto: 'O palpite não vale ponto.' }
+          : undefined,
+    }
   }
   function nextGame() {
     const i = order.indexOf(id)
     return [...order.slice(i + 1), ...order.slice(0, i)].find((k) => count(k) < 3)
   }
   function remember() {
+    guardado = null
     if (view === 'play' && !v.practice) {
       changed()
       if (
@@ -3121,33 +3115,30 @@ export function mountVila(element, host) {
         v.touched = Date.now()
         prefs.drafts[key()] = v
       } else delete prefs.drafts[key()]
-      save()
     }
   }
   function render(top = false) {
     const focus = scope.activeElement?.dataset?.a
     const previous = new Map(
-      [...scope.querySelectorAll('#app [data-drag] img:first-child')].map((el) => [
+      [...root.querySelectorAll('[data-drag] img:first-child')].map((el) => [
         el.dataset.art,
         el.getBoundingClientRect(),
       ]),
     )
-    root.innerHTML =
-      (field ? '' : header()) +
-      (view === 'map' ? map() : view === 'intro' ? intro() : view === 'play' ? play() : win())
-    if (field) {
+    const naMesa = view === 'play' && !(quadro && panel === 'demo')
+    if (quadro) {
+      quadro.pintar(naMoldura(), view === 'win' ? win() : naMesa ? play() : preview())
+      root.inert = !!host.locked
+    } else {
+      root.innerHTML = play()
       if (!guided || level !== 2 || v.prove) root.querySelector('[data-a=check]')?.remove()
       root.querySelector('[data-a=hint]')?.remove()
+      if (host.locked)
+        root.querySelectorAll('.table button,.tools button').forEach((el) => {
+          el.disabled = true
+        })
     }
-    if (host.locked)
-      root.querySelectorAll('[data-a=start],.table button,.tools button').forEach((el) => {
-        el.disabled = true
-      })
-    if (host.completed || (view === 'win' && count(id) === 3))
-      root.querySelectorAll('nav button').forEach((el) => {
-        el.disabled = true
-      })
-    if (view === 'play' && (v.prove || v.predict || v.lab)) {
+    if (naMesa && (v.prove || v.predict || v.lab)) {
       if (advanced)
         root.querySelectorAll('.bench button').forEach((el) => {
           el.disabled = true
@@ -3160,14 +3151,14 @@ export function mountVila(element, host) {
     if (!top && focus)
       root.querySelector('[data-a="' + focus + '"]')?.focus({ preventScroll: true })
     if (top) {
-      element.scrollTop = 0
-      const h = root.querySelector(view === 'win' ? '.win h2' : 'h1')
+      if (quadro) root.scrollTop = $('#play').scrollTop = 0
+      const h = $(festa ? '.kz-fim h2' : '.win h2')
       if (h) {
         h.tabIndex = -1
         h.focus({ preventScroll: true })
       }
     } else if (!matchMedia('(prefers-reduced-motion:reduce)').matches)
-      scope.querySelectorAll('#app [data-drag] img:first-child').forEach((el) => {
+      root.querySelectorAll('[data-drag] img:first-child').forEach((el) => {
         const b = el.getBoundingClientRect(),
           a = previous.get(el.dataset.art)
         if (a && Math.hypot(a.x - b.x, a.y - b.y) > 45)
@@ -3180,15 +3171,8 @@ export function mountVila(element, host) {
           )
       })
     if (view === 'play' && !top && focus && !scope.activeElement) {
-      const next = root.querySelector(
-        '.response button:not(:disabled),[data-a="check"]:not(:disabled)',
-      )
+      const next = $('.response button:not(:disabled),[data-a="check"]:not(:disabled)')
       next?.focus({ preventScroll: true })
-    }
-    if (view === 'map' && $('.chosen')) {
-      const box = $('.missions')
-      if ($('.chosen').offsetTop - box.offsetTop > box.clientHeight - 60)
-        box.scrollTop = $('.chosen').offsetTop - box.offsetTop - 20
     }
   }
   function readAloud(force = false) {
@@ -3196,12 +3180,10 @@ export function mountVila(element, host) {
       panel === 'demo' || (view === 'intro' && force && demo > 0)
         ? demoTexts[demoType()][demo]
         : view === 'intro'
-          ? $('.story .bubble').textContent
-          : view === 'map'
-            ? areas[area][5]
-            : view === 'win'
-              ? victory()
-              : ask()
+          ? g.story[level]
+          : view === 'win'
+            ? victory()
+            : ask()
     let text = view === 'intro' && running && !panel && !force ? [t, demoTexts[demoType()][0]] : [t]
     const linhas = view === 'play' && !panel ? feito() : []
     if (view === 'play' && !panel) {
@@ -3259,7 +3241,8 @@ export function mountVila(element, host) {
     vistos = []
     v = fresh()
     running = !matchMedia('(prefers-reduced-motion:reduce)').matches
-    save()
+    festa = false
+    guardado = null
     if (direct) {
       start()
       return
@@ -3281,8 +3264,10 @@ export function mountVila(element, host) {
     v = (!clean && prefs.drafts[key()]) || fresh()
     v.mode = r.mode
     v.flip ??= Math.random() < 0.5
+    guardado = null
     if (host.completed) {
       view = 'win'
+      festa = true
       celebration = 'Você ganhou as três estrelas desta missão.'
     }
     render(true)
@@ -3304,13 +3289,15 @@ export function mountVila(element, host) {
     cancelFlights()
     demo = n
     running = auto && demo < 2
-    const screen = (panel === 'demo' ? modal : root).querySelector('.tutorial')
+    const onde = panel === 'demo' && !quadro ? modal : root
+    const screen = onde.querySelector('.tutorial')
     const product = '[data-drag] [data-art="' + (level === 1 ? 'juice' : 'apple') + '"]'
     const old = screen.querySelector(product)?.getBoundingClientRect(),
       focus = scope.activeElement?.dataset.a
     screen.outerHTML = preview()
-    const next = (panel === 'demo' ? modal : root).querySelector('.tutorial')
-    if (focus) {
+    const next = onde.querySelector('.tutorial')
+    quadro?.emVolta(naMoldura())
+    if (focus && !quadro) {
       let target = next.querySelector('[data-a="' + focus + '"]:not(:disabled)')
       if (!target && ['next', 'prev', 'again', 'run'].includes(focus))
         target = next.querySelector('[data-a="' + (demo === 2 ? 'again' : 'next') + '"]')
@@ -3598,39 +3585,78 @@ export function mountVila(element, host) {
     cancelFlights()
     clearTimeout(timer)
     stop()
+    const aberta = panel
     panel = ''
-    modal.close()
-    modal.innerHTML = ''
-    if (returnTo) root.querySelector('[data-a="' + returnTo + '"]')?.focus({ preventScroll: true })
+    if (quadro && aberta === 'demo') {
+      running = false
+      render()
+    } else {
+      modal.close()
+      modal.innerHTML = ''
+    }
+    if (returnTo) scope.querySelector('[data-a="' + returnTo + '"]')?.focus({ preventScroll: true })
   }
-  const helpText =
-    () => `<h2>Para o adulto</h2><p>Explorador · 7 a 8 anos. São 44 missões em seis bairros. As moedas das histórias são de brincadeira. As estrelas mostram o que foi concluído.</p>
- ${view !== 'map' ? `<div class="note"><b>${g.source}</b><p>${g.skill}</p>${advanced ? `<h3>Converse sobre a decisão</h3><p>${g.coach}</p>${button('coach', I.Volume2 + 'Ouvir a pergunta', 'white')}` : `<p>${r.hint}</p>`}</div>` : ''}
- <h3>Como acompanhar</h3><p>Peça à criança que mostre o que mudou. Se precisar, use as setas de “Ver como”. Quando aparecer “Quero prever”, convide a criança a comparar o palpite com o resultado. Nos casos com informações escondidas, deixe que investigue primeiro. ${guided ? 'Na terceira rodada, escolha uma resposta e uma pista para explicar. ' : ''}${advanced ? 'Em “Mudar valor”, teste outros preços, quantidades ou saldos. Em “Comparar pistas”, revele dois casos lado a lado. ' : ''}Um palpite diferente do resultado não tira estrelas.</p>
- <h3>Termos novos</h3><p>Leia os cartões junto com a criança. Ela pode consultar o modelo e ouvir as pistas. Não é necessário decorar as siglas. Taxas e crescimentos são exemplos simplificados, sem recomendação de investimento.</p>
- <h3>Progresso</h3><p>As estrelas acompanham as rodadas conferidas pelo Sistema Zero. Ao sair pela seta, a tentativa fica guardada.</p>`
+  const comoAcompanhar =
+    'Peça à criança que mostre o que mudou. Se precisar, use as setas de “Ver como”. Quando aparecer “Quero prever”, convide a criança a comparar o palpite com o resultado. Nos casos com informações escondidas, deixe que investigue primeiro. ' +
+    (guided ? 'Na terceira rodada, escolha uma resposta e uma pista para explicar. ' : '') +
+    (advanced
+      ? 'Em “Mudar valor”, teste outros preços, quantidades ou saldos. Em “Comparar pistas”, revele dois casos lado a lado. '
+      : '') +
+    'Um palpite diferente do resultado não tira estrelas.'
+  const cartoes = () =>
+    '<ul class="kz-lista">' +
+    g.dictionary
+      .map(
+        ([icon, nome, frase], i) =>
+          `<li>${button('vocab:' + i, art(icon, 50) + `<span><b class="kz-nome">${nome}</b><span class="kz-apoio">${frase}</span></span>` + I.Volume2, 'kz-carta kz-item cartao', 'Ouvir ' + nome + ', ' + frase, 'aria-pressed="' + (termo === i) + '"')}</li>`,
+      )
+      .join('') +
+    '</ul>'
+  /** As janelas da biblioteca, com as peças do design system. */
+  function janela(name) {
+    termo = -1
+    if (name === 'sair') return querParar(level + 1)
+    if (name === 'fact')
+      return descoberta({
+        titulo: g.title,
+        figuras: art(g.icon, 92) + art('zlook', 98),
+        cartoes: () => (guided ? cartoes() : ''),
+        frases: g.fact,
+      })
+    return adultoDaMissao({
+      helena: host.artes?.helena,
+      missao: g.title,
+      seAprende: `${g.source} ${g.skill}`,
+      comoAjudar: comoAcompanhar,
+      dica: r.hint,
+      conversa: advanced ? g.coach : undefined,
+      narrar: () => !prefs.quiet,
+    })
+  }
   function pop(name) {
     stop()
     clearTimeout(timer)
     if (!panel) returnTo = scope.activeElement?.dataset?.a || ''
     panel = name
-    if (name === 'all') {
-      only = 'all'
-    }
     if (name === 'demo') {
       demo = 0
       running = !matchMedia('(prefers-reduced-motion:reduce)').matches
     }
+    if (quadro) {
+      if (name === 'demo') {
+        render()
+        say(demoTexts[demoType()][0])
+        return schedule()
+      }
+      quadro.abrir(janela(name))
+      if (name === 'fact') say(g.fact)
+      if (name === 'sair') say(['Quer parar agora?', guardadoNa(level + 1)])
+      return
+    }
     const content =
       name === 'fact'
         ? `<h2>${g.title}</h2><div class="note">${guided ? '<div class="vocab">' + g.dictionary.map(([icon, label, desc], i) => button('vocab:' + i, art(icon, 50) + '<b>' + label + '</b><span>' + desc + '</span>' + I.Volume2, 'term', 'Ouvir ' + label + ', ' + desc, 'aria-pressed="false"')).join('') + '</div>' : row(art(g.icon, 92), art('zlook', 98))}<p>${g.fact}</p></div>${button('readFact', I.Volume2 + 'Ouvir', 'yellow')}`
-        : name === 'adult'
-          ? helpText()
-          : name === 'demo'
-            ? preview()
-            : name === 'all'
-              ? `<h2>Todas as missões</h2><p>${prefs.won.length} de 132 estrelas</p><input type="search" id="filter" aria-label="Buscar missão" placeholder="Buscar missão ou assunto">${filters()}<div id="results">${results('')}</div>`
-              : ''
+        : preview()
     modal.className = name
     modal.innerHTML = `<div class="pophead">${guided && name === 'demo' ? button('hear', I.Volume2 + 'Ouvir o passo', 'yellow') : ''}${button('close', I.X + (name === 'demo' ? 'Voltar ao jogo' : 'Fechar'), 'soft')}</div>${content}`
     modal.setAttribute('aria-label', modal.querySelector('h2')?.textContent || 'Ajuda')
@@ -3642,68 +3668,6 @@ export function mountVila(element, host) {
       say(demoTexts[demoType()][0])
       schedule()
     }
-  }
-  const tabs = [
-    ['all', 'Todas'],
-    ['draft', 'Em andamento'],
-    ['open', 'Por fazer'],
-    ['won', 'Concluídas'],
-  ]
-  function statusOf(i) {
-    return count(i) === 3 ? 'won' : count(i) || recentDraft([i]) ? 'draft' : 'open'
-  }
-  function filters() {
-    return (
-      '<div class="filters">' +
-      tabs
-        .map(([k, t]) =>
-          button(
-            'filter:' + k,
-            t + ' · ' + (k === 'all' ? 44 : order.filter((i) => statusOf(i) === k).length),
-            k === only ? 'blueBtn' : 'soft',
-            '',
-            'aria-pressed="' + (k === only) + '"',
-          ),
-        )
-        .join('') +
-      '</div>'
-    )
-  }
-  function results(search) {
-    const norm = (t) =>
-      t
-        .toLowerCase()
-        .normalize('NFD')
-        .replace(/[\u0300-\u036f]/g, '')
-    const html = areas
-      .map(([title, , , , ids]) => {
-        const choices = ids.filter(
-          (i) =>
-            (only === 'all' || statusOf(i) === only) &&
-            norm(
-              [
-                D[i - 1].title,
-                D[i - 1].source,
-                D[i - 1].terms ?? '',
-                D[i - 1].fact,
-                D[i - 1].skill,
-                D[i - 1].dictionary,
-                ...D[i - 1].rounds.flatMap((k) => [k.q, k.cards || '', k.opts]),
-                ...D[i - 1].story,
-                title,
-              ].join(' '),
-            ).includes(norm(search.trim())),
-        )
-        return choices.length
-          ? '<h3>' +
-              title +
-              '</h3><div class="directoryGrid">' +
-              choices.map((i) => mission(i, false)).join('') +
-              '</div>'
-          : ''
-      })
-      .join('')
-    return html || '<p>Nenhuma missão encontrada. Tente outro filtro ou nome.</p>'
   }
   function playState() {
     const { a, b, c, links, answer, idea, prove, why } = v.practice ? snapshot : v
@@ -3731,7 +3695,7 @@ export function mountVila(element, host) {
   }
   async function action(a) {
     if (busy || life.signal.aborted) return
-    $('#alert').textContent = ''
+    avisar('')
     busy = true
     try {
       const task = handle(a)
@@ -3741,11 +3705,10 @@ export function mountVila(element, host) {
       }
     } catch (e) {
       if (!life.signal.aborted) {
-        const alert = $('#alert')
-        alert.textContent =
-          e instanceof Error ? e.message : 'Não foi possível guardar. Tente de novo.'
-        if (e?.status === 409)
-          alert.insertAdjacentHTML('beforeend', button('reload', 'Recarregar', 'white'))
+        avisar(
+          e instanceof Error ? e.message : 'Não foi possível guardar. Tente de novo.',
+          e?.status === 409 ? button('reload', 'Recarregar', 'white') : '',
+        )
       }
     } finally {
       busy = false
@@ -3755,12 +3718,12 @@ export function mountVila(element, host) {
   function handle(a) {
     const [cmd, arg] = a.split(':'),
       i = Number(arg)
-    if (cmd === 'filter') {
-      only = arg
-      $('.filters').outerHTML = filters()
-      $('#results').innerHTML = results($('#filter').value)
-      modal.querySelector('[data-a="' + a + '"]').focus({ preventScroll: true })
-      return
+    if (quadro && ['vocab', 'coach', 'readFact', 'hear'].includes(cmd) && host.speaking())
+      return stop()
+    if (cmd === 'vocab' && quadro) {
+      termo = i
+      quadro.atualizar()
+      return say(g.dictionary[i].slice(1), true)
     }
     if (cmd === 'vocab') {
       const t = modal.querySelector('[data-a="' + a + '"]')
@@ -3772,7 +3735,7 @@ export function mountVila(element, host) {
 
     if (cmd === 'coach') return say(g.coach, true)
     if (cmd === 'readFact') return say(g.fact, true)
-    if (['adult', 'all', 'fact'].includes(cmd)) return pop(cmd)
+    if (['adult', 'fact'].includes(cmd)) return pop(cmd)
     if (cmd === 'close') {
       clearModal()
       if (view === 'intro' && running) schedule()
@@ -3780,49 +3743,21 @@ export function mountVila(element, host) {
     }
     if (cmd === 'mute') {
       prefs.quiet = !prefs.quiet
+      guardarSilencioDaVila(prefs.quiet)
       stop()
-      save()
-      render()
-      if (!prefs.quiet) readAloud(true)
-      return
+      return quadro?.atualizar()
     }
     if (cmd === 'hear') return readAloud(true)
-    if (cmd === 'page') {
-      pageNo += i
-      render()
-      if (guided && innerWidth <= 600)
-        $('#side').scrollIntoView({ block: 'nearest', behavior: 'instant' })
-      if (!scope.activeElement)
-        root.querySelector('.missions button')?.focus({ preventScroll: true })
-      return
-    }
-    if (cmd === 'map') {
+    // No meio da rodada a criança confirma: uma saída sem querer é comum nesta idade.
+    if (cmd === 'map' && quadro && view === 'play' && prefs.drafts[key()]) return pop('sair')
+    if (cmd === 'map' || cmd === 'leave') {
       stop()
       clearTimeout(timer)
       return flush().then(() => host.exit?.())
     }
-    if (cmd === 'zone') {
-      pageNo = -1
-      clearTimeout(timer)
-      stop()
-      view = 'map'
-      if (cmd === 'zone') area = i
-      save()
-      render(cmd === 'map')
-      if (cmd === 'zone') {
-        say(areas[area][5])
-        if (innerWidth <= 600) $('#side').scrollIntoView({ block: 'start', behavior: 'instant' })
-      }
-      return
-    }
     if (cmd === 'reload') {
       window.location.reload()
       return
-    }
-    if (cmd === 'game') {
-      stop()
-      if (panel) clearModal()
-      return host.open?.(i)
     }
     if (cmd === 'round')
       return flush().then(() => {
@@ -3841,6 +3776,11 @@ export function mountVila(element, host) {
           id,
           [(level + 1) % 3, (level + 2) % 3, level].find((n) => !passed(id, n)),
         )
+      if (quadro && !festa) {
+        festa = true
+        render(true)
+        return say('Você fez o jogo todo!')
+      }
       const next = nextGame()
       return next && !host.noNext ? host.open?.(next) : host.exit?.()
     }
@@ -3848,6 +3788,7 @@ export function mountVila(element, host) {
       clearTimeout(timer)
       running = false
       stop()
+      if (quadro) return quadro.emVolta(naMoldura())
       const el = (panel ? modal : root).querySelector('[data-a=run]')
       el.innerHTML = I.Play + 'Assistir'
       return
@@ -3891,11 +3832,11 @@ export function mountVila(element, host) {
           v.a = v.b = 1
         }
       } else {
+        if (quadro && prefs.drafts[key()]) guardado = { v, erros, vistos }
         v = fresh()
         erros = 0
         vistos = []
         delete prefs.drafts[key()]
-        save()
       }
       selected = -1
       notice = ''
@@ -3903,6 +3844,14 @@ export function mountVila(element, host) {
       changed()
       render()
       return readAloud()
+    }
+    if (cmd === 'undoReset' && guardado) {
+      ;({ v, erros, vistos } = guardado)
+      selected = -1
+      notice = ''
+      wasWrong = false
+      remember()
+      return render()
     }
     if (cmd === 'predict') {
       v.predict = !v.predict
@@ -4095,7 +4044,10 @@ export function mountVila(element, host) {
     readAloud()
   }
   async function submit() {
-    const reply = await host.submit(level, playState())
+    quadro?.conferindo(true)
+    const reply = await host
+      .submit(level, playState())
+      .finally(() => life.signal.aborted || quadro?.conferindo(false))
     if (life.signal.aborted || field) return
     dirty = false
     if (!reply.passed) {
@@ -4120,17 +4072,7 @@ export function mountVila(element, host) {
     say(celebration)
   }
   let drag = null,
-    suppress = false,
-    screenChange
-  listen(window, 'resize', () => {
-    clearTimeout(screenChange)
-    screenChange = setTimeout(() => {
-      if (view === 'map' && !panel) {
-        pageNo = -1
-        render()
-      }
-    }, 145)
-  })
+    suppress = false
   listen(scope, 'pointerdown', (e) => {
     if (e.button !== 0 || !e.isPrimary) return
     suppress = false
@@ -4144,7 +4086,7 @@ export function mountVila(element, host) {
     if (!drag || !e.isPrimary) return
     if (!drag.ghost && Math.hypot(e.clientX - drag.x, e.clientY - drag.y) > 7) {
       const ghost = drag.el.cloneNode(true)
-      ghost.className = 'ghost'
+      ghost.className = quadro ? 'ghost do-jogo' : 'ghost'
       ghost.removeAttribute('data-a')
       ghost.setAttribute('aria-hidden', 'true')
       ghost.tabIndex = -1
@@ -4155,7 +4097,7 @@ export function mountVila(element, host) {
         ghost.innerHTML = bill(r.p[side][val(v, side)])
         ghost.classList.add('noteGhost')
       }
-      scope.append(ghost)
+      ;(quadro ? $('#surface') : scope).append(ghost)
       drag.ghost = ghost
     }
     if (drag.ghost) {
@@ -4221,18 +4163,15 @@ export function mountVila(element, host) {
     e.preventDefault()
     action('close')
   }
-  modal.oninput = (e) => {
-    if (e.target.id === 'filter') $('#results').innerHTML = results(e.target.value)
-  }
 
-  if (host.screen === 'map') render()
-  else openMission(host.game, host.level, host.screen !== 'sheet')
-  return () => {
+  openMission(host.game, host.level, host.screen !== 'sheet')
+  const desmontar = () => {
     life.abort()
     clearTimeout(timer)
-    clearTimeout(screenChange)
     stop()
     if (modal.open) modal.close()
     scope.replaceChildren()
   }
+  /** A voz começou ou parou: o botão de ouvir acompanha. */
+  return Object.assign(desmontar, { voz: (falando) => quadro?.voz(falando) })
 }

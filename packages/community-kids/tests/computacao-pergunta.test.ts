@@ -2,21 +2,19 @@ import { expect, test } from 'bun:test'
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { runInNewContext } from 'node:vm'
-import { abrirRodada, abrirTela, FAIXAS, NIVEIS, type Tela } from './support/computacao-tela'
+import {
+  abrirRodada,
+  abrirTela,
+  FAIXAS,
+  NIVEIS,
+  sairDoJogo,
+  type Tela,
+} from './support/computacao-tela'
 
 // A pergunta não sai da tela, o recado vem embaixo dela, o botão da ação responde o que falta e a
 // voz lê a pergunta e o recado. Vale para toda rodada das sete faixas.
-const recadoDe = (t: Tela) =>
-  t.page.querySelector('main span > span[role="status"]') ?? t.page.querySelector('main #feedback')
 const vozDe = (t: Tela) => t.botao('listen') ?? t.botao('hear')
-function perguntaDe(t: Tela) {
-  const recado = recadoDe(t)
-  if (!recado) return ''
-  if (recado.id === 'feedback') return t.page.querySelector('main .prompt')?.textContent ?? ''
-  const caixa = recado.parentElement!.cloneNode(true) as HTMLElement
-  caixa.querySelector('[role="status"]')?.remove()
-  return caixa.textContent ?? ''
-}
+const parar = (t: Tela) => /Parar/.test(`${vozDe(t)?.textContent} ${vozDe(t)?.ariaLabel}`)
 /** Um nome que faltou aparece como "undefined" no que a criança lê ou no que o leitor de tela diz. */
 const semNome = (t: Tela) => {
   const main = t.page.querySelector('main')
@@ -34,9 +32,9 @@ for (const nivel of NIVEIS)
   test(`faisca ${nivel}: toda figura do "Veja como joga" tem nome`, async () => {
     const t = abrirTela('faisca', nivel, {})
     for (let g = 0; g < t.roteiro.games.length; g++) {
-      t.botao(`open:${g}`)?.click()
+      t.responder({ type: 'jogar', jogo: g })
       await t.esperar()
-      const figuras = t.page.querySelector('.intro .roundList')?.children[0]?.textContent
+      const figuras = t.page.querySelector('.demo .opcoes')?.children[0]?.textContent
       expect({ jogo: g + 1, figuras: !!figuras, semNome: semNome(t) }).toEqual({
         jogo: g + 1,
         figuras: true,
@@ -57,18 +55,18 @@ for (const faixa of FAIXAS)
           const onde = `${g + 1}.${r + 1} `
           const defeito = (texto: string) => defeitos.push(onde + texto)
           await abrirRodada(t, faixa, g)
-          const pergunta = perguntaDe(t)
+          const pergunta = t.pergunta()
           if (!pergunta) defeito('sem pergunta no balão')
           const conferir = (passo: string) => {
             if (semNome(t)) defeito('texto sem nome (undefined): ' + passo)
-            if (!perguntaDe(t).includes(pergunta)) defeito('a pergunta sumiu: ' + passo)
+            if (!t.pergunta().includes(pergunta)) defeito('a pergunta sumiu: ' + passo)
           }
           const ouvir = () => {
-            if (/Parar/.test(vozDe(t)?.textContent ?? '')) vozDe(t)?.click()
+            if (parar(t)) vozDe(t)?.click()
             const antes = t.enviadas.length
             vozDe(t)?.click()
             const lido = t.enviadas.slice(antes).find((m) => m.type === 'narrate')?.texts ?? []
-            const recado = recadoDe(t)?.textContent ?? ''
+            const recado = t.recado().texto
             // O pai pula o que não é texto do jogo (os números de uma tabela). A pergunta e o recado, não.
             const diz = lido.filter((x) => t.falas.has(x))
             if (!diz.some((x) => pergunta.includes(x))) defeito('a voz não leu a pergunta')
@@ -83,7 +81,7 @@ for (const faixa of FAIXAS)
             b.click()
             await t.esperar()
             conferir('botão')
-            if (!recadoDe(t)?.textContent && !t.enviadas.some((m) => m.type === 'submit'))
+            if (!t.recado().texto && !t.enviadas.some((m) => m.type === 'submit'))
               defeito('o botão não respondeu')
           }
           const salvou = () => t.enviadas.some((m) => m.type === 'submit' && m.game === g)
@@ -95,13 +93,13 @@ for (const faixa of FAIXAS)
           dica?.click()
           await t.esperar()
           conferir('dica')
-          if (recadoDe(t)?.getAttribute('data-resposta') !== 'dica') defeito('dica sem marca')
+          if (t.recado().tipo !== 'dica') defeito('dica sem marca')
           ouvir()
           if (faixa !== 'faisca') {
             t.botao('exemplo')?.click()
             await t.esperar()
             conferir('exemplo')
-            if (!/^Exemplo: /.test(recadoDe(t)?.textContent ?? '')) defeito('sem exemplo')
+            if (!/^Exemplo: /.test(t.recado().texto)) defeito('sem exemplo')
             ouvir()
           }
           // Mexe em tudo o que é da rodada e confere a cada passo, até acertar sem querer.
@@ -117,14 +115,12 @@ for (const faixa of FAIXAS)
             if (salvou()) break
             await apertar()
             if (salvou()) break
-            const recado = recadoDe(t)
-            const tipo = recado?.getAttribute('data-resposta')
+            const { texto: primeiro, tipo } = t.recado()
             if (tipo && !['dica', 'quase', 'certa'].includes(tipo)) defeito('marca ' + tipo)
             if (tipo === 'quase') {
-              const primeiro = recado!.textContent
               ouvir()
               await apertar()
-              if (t.botao('check') && !salvou() && recadoDe(t)?.textContent === primeiro)
+              if (t.botao('check') && !salvou() && t.recado().texto === primeiro)
                 defeito('o segundo erro repetiu: ' + primeiro)
             }
           }
@@ -134,14 +130,39 @@ for (const faixa of FAIXAS)
             t.responder({ game: g, round: envio.round, saved: true })
             await t.esperar()
             conferir('acerto')
-            if (recadoDe(t)?.getAttribute('data-resposta') !== 'certa') defeito('acerto sem marca')
+            if (t.recado().tipo !== 'certa') defeito('acerto sem marca')
           }
-          t.botao('map')?.click()
-          await t.esperar()
+          await sairDoJogo(t)
         }
       }
       expect([...new Set(defeitos)]).toEqual([])
     }, 60_000)
+
+for (const [faixa, nivel] of [
+  ['faisca', 'basico'],
+  ['faisca', 'intermediario'],
+  ['faisca', 'avancado'],
+  ['explorador', 'basico'],
+  ['explorador', 'intermediario'],
+  ['explorador', 'avancado'],
+] as const)
+  test(`${faixa} ${nivel}: a tela pergunta antes de sair e recebe quem volta`, async () => {
+    const t = abrirTela(faixa, nivel, { stars: 1 })
+    const janela = () => t.page.querySelector('dialog[open]')?.textContent ?? ''
+    await abrirRodada(t, faixa, 0)
+    expect(t.recado().texto).toBe('Você parou na rodada 2. Vamos seguir?')
+    expect(t.page.querySelector('main')?.textContent).not.toContain('Diário')
+    t.botao('map')?.click()
+    expect(janela()).toContain('Quer parar agora?')
+    expect(janela()).toContain('O jogo fica guardado na rodada 2.')
+    t.page.querySelector<HTMLButtonElement>('dialog [data-go="listen"]')?.click()
+    expect(t.enviadas.at(-1)?.texts?.every((x) => t.falas.has(x))).toBe(true)
+    // "Continuar jogando" fecha a janela e a rodada segue aberta.
+    t.page.querySelector<HTMLButtonElement>('dialog .kz-botao[data-go="close"]')?.click()
+    expect([janela(), !!t.botao('hint')]).toEqual(['', true])
+    expect(await sairDoJogo(t)).toBe(true)
+    expect(t.enviadas.at(-1)?.type).toBe('mapa')
+  })
 
 test('todo jogo tem um exemplo por rodada, com outro caso', () => {
   for (const faixa of FAIXAS.filter((f) => f !== 'faisca'))

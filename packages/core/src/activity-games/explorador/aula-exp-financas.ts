@@ -8,12 +8,19 @@ const nomes = z.array(xshortText).min(2).max(3).refine(xunique).readonly()
 const par = z.tuple([xshortText, xshortText]).readonly()
 const linha = z.array(xshortText).min(3).max(4).readonly()
 const figura = z.string().regex(/^[a-zA-Z]{1,30}$/)
+const novaFigura = z.strictObject({ consulta: xshortText, figura }).optional()
 const painel = z.discriminatedUnion('tipo', [
-  z.strictObject({ tipo: z.literal('moedas'), total: xint(2, 10), lados: par }),
+  z.strictObject({
+    tipo: z.literal('moedas'),
+    total: xint(2, 10),
+    lados: par,
+    mudanca: novaFigura,
+  }),
   z.strictObject({
     tipo: z.literal('pares'),
     itens: z.array(xshortText).min(2).max(4).refine(xunique).readonly(),
     destinos: nomes,
+    mudanca: novaFigura,
     /** Desenho de cada cartão, na ordem de `itens`. */
     figuras: z.array(figura).min(2).max(4).optional(),
   }),
@@ -22,6 +29,13 @@ const painel = z.discriminatedUnion('tipo', [
     colunas: nomes,
     narracao: z.array(xexplanation).min(2).max(3).readonly(),
     linhas: z.tuple([linha, linha]).readonly(),
+    /** A segunda pergunta pode mudar os dados sem revelar a resposta. */
+    mudanca: z
+      .strictObject({
+        consulta: xshortText,
+        linhas: z.tuple([linha, linha]).readonly(),
+      })
+      .optional(),
     pergunta: xshortText,
     opcoes: nomes,
   }),
@@ -89,7 +103,9 @@ const logica = defineExplorador(
       if (
         t.tipo === 'quadro' &&
         (t.narracao.length !== t.colunas.length ||
-          t.linhas.some((l) => l.length !== 1 + t.colunas.length))
+          [...t.linhas, ...(t.mudanca?.linhas ?? [])].some(
+            (l) => l.length !== 1 + t.colunas.length,
+          ))
       )
         return [['painel'], 'Cada coluna precisa de dois registros.']
       if (t.tipo === 'pares' && t.figuras && t.figuras.length !== t.itens.length)

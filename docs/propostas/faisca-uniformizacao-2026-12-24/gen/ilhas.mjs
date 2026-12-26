@@ -2,13 +2,13 @@
 import { readFileSync } from 'node:fs'
 import { RAIZ, COR, ic, estrelas, zap } from './lib.mjs'
 export const DADOS = JSON.parse(readFileSync(new URL('./mapas-dados.json', import.meta.url), 'utf8'))
-const PUB = RAIZ + '../../../packages/community-kids/public/computacao-faisca/'
-const base = readFileSync(PUB + 'ilhas.js', 'utf8').split('const root = ')[0]
+const PUB = new URL('./mapa-do-app/', import.meta.url).pathname.replace(/^\/(\w:)/, '$1')
+const base = readFileSync(PUB + 'ilhas.js', 'utf8')
 const pecas = 'svg,g,el,ball,rect,path,line,pine,bush,beacon,hut,tent,boat,clouds,waves,ground,flowers'
 const A = new Function('icons', 'images', `${base};return {${pecas}}`)({}, {})
 const { svg, g, el, ball, rect, path, line, pine, bush, beacon, hut, tent, boat, clouds, waves, ground, flowers } = A
 /** As três cenas de Computação saem inteiras do app, com os enfeites de cada nível. */
-const cenaComp = (d) => { const j = readFileSync(PUB + d + 'jogos.js', 'utf8'), corte = j.search(/\nfunction map\(\)/); return new Function('icons', 'images', `${base};data={drafts:[],stars:[]},initial={signs:{},drafts:[]},label={},roteiro={},games=[];${j.slice(0, corte)};return seaArt(false)`)({}, {}) }
+const cenaComp = (d) => { const j = readFileSync(PUB + d + 'jogos.js', 'utf8'); return new Function('icons', 'images', `${base};data={drafts:[],stars:[]},initial={signs:{},drafts:[]},label={},roteiro={},games=[];${j};return seaArt(false)`)({}, {}) }
 const S = '#193e6930', nv = '#293d66'
 /* ── Marcos novos, no traço dos que já existem ── */
 const arvore = (x, y, s) => g(x, y, s, el(0, 1, 56, 10, S) + path('M-9 0Q-4 -30 -10 -62H10Q5 -30 11 0Z', '#925b46') + line('M4 -46Q26 -54 34 -66', '#925b46', 9) + path('M-60 -84C-66 -112 -34 -128 -20 -122C-10 -148 32 -146 36 -120C64 -118 70 -84 46 -72Q0 -54 -44 -66Q-58 -70 -60 -84Z', '#1cab7b') + path('M-52 -88C-56 -108 -32 -120 -18 -112C-8 -136 22 -132 24 -112Q-10 -104 -52 -88Z', '#8dd758') + path('M16 -66H60Q58 -44 38 -44T16 -66Z', '#b5713f') + line('M20 -60H56M24 -52H52', '#7d4a2a', 3) + ball(38, -76, 13, '#36a3ee') + ball(33, -79, 3, nv) + path('M26 -76l-10 3 10 4Z', '#ffb324') + ball(-28, -94, 6, '#f45858') + ball(4, -84, 6, '#f45858'))

@@ -9,7 +9,7 @@ Duração estimada: 63 s (pela fala, com 7 s de pausas) · Elenco: Helena, Debin
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | “Debinha e Dedé vão dividir oito fichas da gincana da Vila” | conjunto | Mesa da gincana: oito fichas em fila no meio; à esquerda o cartão azul com um círculo, à direita o cartão verde com um triângulo. Debinha de um lado, Dedé do outro, os dois de colete de gincana. | Helena `apresentar`; Debinha e Dedé `curiosa` | mesa | situar |
+| 1 | “Debinha e Dedé vão dividir oito fichas da gincana da Vila” | conjunto | Mesa da gincana: oito fichas em fila no meio; à esquerda o cartão azul com um círculo, à direita o cartão verde com um triângulo. Debinha e Dedé apresentam os grupos. | Helena `apresentar`; Debinha e Dedé `curiosa` | mesa | situar |
 | 2 | “Como dá para dividir sem errar?” | superior | Fichas paradas no meio da mesa. **Pausa de 3 s.** | Helena `escuta` | tudo | participação: propor |
 | 3 | “Um jeito bom é dar uma ficha para cada lado” | superior | As fichas vão uma para cada lado, alternando; as de lados opostos ficam alinhadas em pares. | Helena sai do quadro | cartões | repartir |
 | 4 | “Pronto, quatro de cada lado” | superior | Cada grupo acende ficha por ficha. | sem personagem no quadro | pares | conferir |
@@ -18,7 +18,7 @@ Duração estimada: 63 s (pela fala, com 7 s de pausas) · Elenco: Helena, Debin
 | 7 | “depende de quantas fichas tem no todo” | superior | Um contorno envolve os dois grupos juntos, o todo. | Helena `pensar`, expressão `atencao` | grupos | o todo decide |
 | 8 | “Olha esta outra mesa, com seis fichas” | superior | Corte para outra mesa: seis fichas em fila no meio e os dois cartões, azul com círculo e verde com triângulo. | Dedé `apresentar`; Debinha `apontar-d` | cartões | outro todo |
 | 9 | “Mostre nos dedos.” | superior | As seis fichas em fila, sem se separar. **Pausa de 4 s.** | Helena `escuta`, expressão `curiosa`; Debinha e Dedé pensam junto, de mãos fechadas na frente: os dedos só abrem na resposta | tudo | brincar: mostrar a metade nos dedos |
-| 10 | “Três para cada lado” | superior | As fichas vão uma para cada lado, e cada grupo de três acende. | Helena `contar-dedos`, expressão `satisfeita`; Debinha e Dedé `comemorar` | cartões | conferir |
+| 10 | “Três para cada lado” | superior | As fichas vão uma para cada lado, e cada grupo de três acende. | Helena e as crianças mostram três dedos depois da pausa | cartões | conferir |
 
 **Voz do Zappy:** “Então a metade é sempre quatro?” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
@@ -29,7 +29,7 @@ Duração estimada: 63 s (pela fala, com 7 s de pausas) · Elenco: Helena, Debin
 **Acervo usado:** elenco `helena`, `debinha-crianca`, `dede-crianca`, `zappy`; cenário `mesa-gincana`; objetos `ficha`, `cartao-azul-circulo`, `cartao-verde-triangulo`. O que ainda falta desenhar está no [README](README.md).
 
 ## Clipe olitef-explorador-fundamentos-a05-p02 · O que a loja tirou do preço
-Duração estimada: 63 s (pela fala, com 3 s de pausas) · Elenco: Helena, Dedé criança · Cenário: vitrine da loja de brinquedos
+Duração estimada: 85 s (pela fala, com 3 s de pausas) · Elenco: Helena, Dedé criança · Cenário: vitrine da loja de brinquedos
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -42,12 +42,12 @@ Duração estimada: 63 s (pela fala, com 3 s de pausas) · Elenco: Helena, Dedé
 | 7 | “Duas fichas!” | superior | As dez fichas do preço de antes aparecem em duas fileiras de cinco. | Helena `contar-dedos`, expressão `satisfeita` | etiquetas | conferir |
 | 8 | “A gente separa oito de um lado” | superior | Oito fichas deslizam para a área do que Dedé paga, uma fileira por vez; as outras ficam na área do desconto, marcada por uma tesourinha. | Helena sai do quadro | etiquetas | separar |
 | 9 | “um é o que você paga, e o outro é o que sai do preço” | superior | A área do que se paga acende, depois a área do desconto. | Helena volta, `apontar-e` e depois `apontar-d` | fichas | nomear os dois grupos |
-| 10 | “Agora é a sua vez!” | conjunto | As dez fichas voltam a ficar juntas, com as duas áreas vazias ao lado do carrinho. | Helena `apresentar`, expressão `satisfeita`, olhando para a câmera | tudo | passar a vez |
+| 10 | “Agora é a sua vez!” | conjunto | Primeiro as oito fichas no azul. Mostrar uma indo ao verde, o botão Conferir e as duas extras. Depois, as dez fichas ficam no Preço a pagar. Destacar Desconto e voltar às dez fichas para a outra oferta. | Helena `apresentar`, expressão `satisfeita`, olhando para a câmera | tudo | passar a vez |
 
 **Voz do Dedé:** “Oba, o carrinho ficou mais barato!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Pausas de participação:** 1, somando 3 s. Nelas ninguém fala e nada se revela antes do fim; Helena fica em escuta, com a boca em repouso.
 
-**Último quadro:** Dez fichas juntas ao lado do carrinho, com as duas áreas vazias.
+**Último quadro:** Dez fichas do preço original e o carrinho, sem adiantar a metade.
 
 **Acervo usado:** elenco `helena`, `dede-crianca`; cenário `vitrine-brinquedos`; objetos `carrinho`, `ficha`, `cartaz-desconto`, `etiqueta`, `area-paga`, `area-desconto-tesoura`. O que ainda falta desenhar está no [README](README.md).

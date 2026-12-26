@@ -308,6 +308,14 @@ const nextConfig: NextConfig = {
         headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }],
       },
       {
+        // Ilustrações, marca e mapas também mudam sem mudar de nome. No dia, a tela usa o que já
+        // baixou; na semana seguinte, mostra a guardada e confere a nova por trás.
+        source: '/:pasta(ilustra|marca|mapas|jornada|kids)/:path*',
+        headers: [
+          { key: 'Cache-Control', value: 'public, max-age=86400, stale-while-revalidate=604800' },
+        ],
+      },
+      {
         // Áudios e moeda da pasta pública mudam
         // de conteúdo sem mudar de nome quando ela reexporta do editor — mesmo TTL.
         source: '/zappy/:path*',

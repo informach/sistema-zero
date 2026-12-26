@@ -19,14 +19,14 @@ Aprovado pela Helena em 24/12/2026: visual das sete faixas, lista do que muda de
 
 | Lote | O que entra | Situação |
 |---|---|---|
-| 1 | Régua das sete faixas, peças de base, Ouvir único, página de amostra e trava | pronto na branch `qa/padrao-plataforma-20261224` |
-| 2 | Moldura: menu, barra do celular, cabeçalho, janelas, Apoios, avisos, esperas, festas | pronto na branch `qa/padrao-plataforma-20261224`: menu, conta, Apoios, janelas, avisos, festas, baú, ajuda da aula, esperas, falhas e o alto das páginas |
-| 3 | Mural da Faísca e baú fora do limite | pronto na branch `qa/padrao-plataforma-20261224`: servidor, menu, baú e as telas do Mural, as mesmas para a Faísca e o Explorador |
-| 4 | Início, Aprender, trilha, curso e aula | pronto na branch `qa/padrao-plataforma-20261224`: as mesmas telas para as sete faixas, com o quiz, o certificado, a lista de aulas, a retomada e o fim da aula |
-| 5 | Bibliotecas: mapas, jogos, simulados | espera o aviso da sessão dos conteúdos |
-| 6 | Criar, galerias e dentro das ferramentas | em andamento na branch: Estúdio nas sete faixas, galerias das quatro ferramentas, a atividade "Crie" da aula e o Pinta, o Molda e o Pensa por dentro; falta conferir as três com as pranchas |
-| 7 | Meu espaço, Mural, Recados, ajuda e Oficinas | na branch `qa/padrao-plataforma-20261224`: as mesmas telas para as sete faixas, com o personagem, o quarto e a sala ao vivo; falta a conferência na staging |
-| 8 | Entrada, área fechada e limpeza final das peças antigas | entrada, falhas de entrada e tablet da escola prontos na branch; falta a limpeza final |
+| 1 | Régua das sete faixas, peças de base, Ouvir único, página de amostra e trava | na staging |
+| 2 | Moldura: menu, barra do celular, cabeçalho, janelas, Apoios, avisos, esperas, festas, falhas e o alto das páginas | na staging |
+| 3 | Mural da Faísca e baú fora do limite | na staging |
+| 4 | Início, Aprender, trilha, curso e aula, com o quiz, o certificado e o fim da aula | na staging |
+| 5 | Bibliotecas: mapas, jogos, desafios, atividades e simulados; depois, a abertura da primeira vez | na staging desde 26/12/2026 |
+| 6 | Criar, galerias e dentro das ferramentas | na staging |
+| 7 | Meu espaço, Mural, Recados, ajuda e Oficinas | na staging |
+| 8 | Entrada, área fechada e limpeza final das peças antigas | na staging; falta a limpeza final |
 
 ## O que já se sabe de cada lote
 
@@ -36,7 +36,7 @@ Aprovado pela Helena em 24/12/2026: visual das sete faixas, lista do que muda de
 - **4.** Telas em `community-kids/src/components/kids/{inicio,aprender,para-fazer,trilha,curso,aula}`, com as contas em `src/lib` (`inicio`, `aprender`, `trilha`, `curso`, `andamento-da-aula`) e o lugar de cada peça em `src/app/{aula,trilha}.css`. Voltaram o baú animado e o prazo de acesso do curso. Quem sai do fim da aula por um link deixa o fim na tela até a página trocar; a atualização do menu é da troca de página (`lesson-completion-refresh`). A prova de navegador é `tests/jornada-browser.mjs` (`--so`, `--faixa` e `--larguras` aceitam listas).
   Sem prancha, ficou como estava o palco de gravação (`KidsLessonProgress` e `LessonCelebration`).
   Na aula, o que falta, os objetivos e a ajuda ficam no pé, um caminho só, nas sete faixas (`OQueFalta`, `ObjetivosDoProjeto`).
-- **5.** Outra sessão está corrigindo os conteúdos dos jogos em `member-shell/src/components/activity-library`, `public/mat-construtor` e `public/computacao-*`. O design só entra ali depois do aviso dela, com o commit na staging. Combinado com ela: a pergunta fica fixa no balão do Zappy; a dica e o retorno entram embaixo, no mesmo balão; e o botão da ação não fica desligado: tocado antes da hora, diz o que falta. Estes arquivos ficam fora da trava até lá.
+- **5.** O mapa é um só, em React (`community-kids/src/components/kids/bibliotecas`), e os jogos entram num quadro ao lado do menu. A barra, a fala, o pé, as janelas e a abertura dos jogos em roteiro vêm da moldura (`ui/src/kids/moldura`); mexeu nela ou no `pecas.css`, rode `bun run moldura:gen` em `packages/ui`. Na primeira vez num jogo, do Construtor ao Realizador, o exemplo vem antes da primeira rodada (`moldura.abertura`), e `moldura.caber` encolhe o jogo até caber na telinha. A Computação do Explorador abre direto, por causa das aulas gravadas. Os conteúdos dos jogos são de outra sessão.
 - **6.** No Criar do Construtor em diante, com "Continuar" na tela, o "Novo projeto" do alto passa a branco: só um botão amarelo por tela. O Estúdio, o Pinta, o Molda e o Pensa ainda desenham o próprio Ouvir (`FaiscaListen`, `FaiscaZappy`, `pin-fx-ouvir`) e botões `fx-*`. As mesmas peças entram neles.
 - **7.** Telas em `community-kids/src/components/kids/{espaco,mural,clube,comunidade,recados,ajuda,oficinas}` e, no member-shell, `cosmetics/` e `live/kids/`. A comunidade adulta segue com as telas dela, sobre as mesmas regras. As provas são `convivio-browser`, `espaco-browser` e `oficinas-browser`. A sala ao vivo mantém o layout da aula (transmissão e atividade), e a conversa abre num painel ao lado; na prancha ela fica sempre aberta.
 
@@ -51,23 +51,29 @@ Aprovado pela Helena em 24/12/2026: visual das sete faixas, lista do que muda de
 ## Desempenho, antes e depois
 
 Medido na staging, em 1280×900, no perfil de criança de teste do Explorador, com a mesma conexão. O valor é o do
-meio de três vezes. "Antes" é a staging sem as telas novas; o Estúdio foi medido em 25/12/2026.
+meio de três vezes. "Antes" é a staging sem as telas novas; o Estúdio foi medido em 25/12/2026. "Depois" é a de 26/12/2026, com as
+telas e as bibliotecas novas (`e323915b53`).
 
-| Tela | Antes: servidor | Antes: maior imagem ou texto | Antes: página carregada | Depois |
+| Tela | Antes: servidor | Antes: maior imagem ou texto | Antes: página carregada | Depois: servidor / maior imagem ou texto / página |
 |---|---|---|---|---|
-| Início | 358 ms | 2.064 ms | 2.035 ms | a medir |
-| Criar | 361 ms | 1.472 ms | 1.455 ms | a medir |
-| Meus jogos | 374 ms | 960 ms | 1.040 ms | a medir |
-| Mural | 370 ms | 2.248 ms | 1.146 ms | a medir |
-| Meu espaço | 365 ms | 1.160 ms | 1.137 ms | a medir |
-| Biblioteca | 367 ms | 740 ms | 1.110 ms | a medir |
-| Trilha | 374 ms | 868 ms | 1.027 ms | a medir |
-| Aula com o Estúdio | 391 ms | 1.536 ms | 1.001 ms | a medir |
-| Curso | 360 ms | 460 ms | 906 ms | a medir |
+| Início | 358 ms | 2.064 ms | 2.035 ms | 395 ms / 1.996 ms / 1.971 ms |
+| Criar | 361 ms | 1.472 ms | 1.455 ms | 372 ms / 1.192 ms / 1.203 ms |
+| Meus jogos | 374 ms | 960 ms | 1.040 ms | 352 ms / 880 ms / 807 ms |
+| Mural | 370 ms | 2.248 ms | 1.146 ms | 395 ms / 2.568 ms / 1.048 ms |
+| Meu espaço | 365 ms | 1.160 ms | 1.137 ms | 354 ms / 776 ms / 1.066 ms |
+| Biblioteca | 367 ms | 740 ms | 1.110 ms | 399 ms / 1.148 ms / 1.130 ms |
+| Trilha | 374 ms | 868 ms | 1.027 ms | 379 ms / 712 ms / 854 ms |
+| Aula com o Estúdio | 391 ms | 1.536 ms | 1.001 ms | 346 ms / 1.708 ms / 1.137 ms |
+| Curso | 360 ms | 460 ms | 906 ms | 346 ms / 720 ms / 747 ms |
 
 | Estúdio | Antes | Depois |
 |---|---|---|
-| Lista de jogos pronta para tocar | 1.484 ms | a medir |
-| Do toque no jogo até a mesa de blocos (primeira vez) | 2.158 ms | a medir |
-| Do toque no jogo até a mesa de blocos (as outras) | 919 ms | a medir |
-| Código baixado até o editor abrir | 2.449 KB em 55 arquivos | a medir |
+| Lista de jogos pronta para tocar | 1.484 ms | 1.430 ms |
+| Do toque no jogo até a mesa de blocos (primeira vez) | 2.158 ms | 1.965 ms |
+| Do toque no jogo até a mesa de blocos (as outras) | 919 ms | 981 ms |
+| Código baixado até o editor abrir | 2.449 KB em 55 arquivos | 2.860 KB em 62 arquivos |
+
+| Bibliotecas, até a primeira parada pronta para tocar | Antes | Depois |
+|---|---|---|
+| Mapas de Matemática e Educação financeira | de 2,4 a 4,4 s | 1,3 s |
+| Mapa de Computação | de 2,4 a 4,4 s | de 1,8 a 2,2 s |

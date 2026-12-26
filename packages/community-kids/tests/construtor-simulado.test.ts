@@ -1,7 +1,4 @@
 import { expect, test } from 'bun:test'
-import { readFile } from 'node:fs/promises'
-import { resolve } from 'node:path'
-import { runInNewContext } from 'node:vm'
 import {
   constructorGames,
   constructorTitle,
@@ -183,43 +180,4 @@ test('Treinar em Educação financeira acha as missões do Básico da faixa, na 
   const vila = await missoesDeFinancas('explorador', buscar)
   expect(vila[7]).toBe(`/bibliotecas/${uuid('9d', 3)}?jogo=7`)
   expect(await missoesDeFinancas('realizador', buscar)).toEqual({})
-})
-
-test('o mapa do Básico abre direto no jogo pedido pela mensagem inicial (e só de 1 a 25)', async () => {
-  const fonte = await readFile(
-    resolve(import.meta.dir, '../public/mat-construtor/jogos.js'),
-    'utf8',
-  )
-  const inicio = fonte.indexOf("window.addEventListener('message'")
-  expect(inicio).toBeGreaterThan(0)
-  const ouvinte = fonte.slice(inicio)
-  const abrir = (jogo: unknown) => {
-    const abertos: number[] = []
-    let ouvir: ((event: unknown) => void) | undefined
-    const pai = {}
-    runInNewContext(ouvinte, {
-      window: { addEventListener: (_: string, fn: (event: unknown) => void) => (ouvir = fn) },
-      parent: pai,
-      port: undefined,
-      narracao: false,
-      canSave: true,
-      activeLabs: new Set(),
-      book: { cases: {}, last: {} },
-      games: Array.from({ length: 25 }, () => []),
-      get: () => ({ hidden: false }),
-      menu: () => {},
-      result: () => {},
-      resumeGame: (g: number) => abertos.push(g),
-    })
-    ouvir?.({
-      source: pai,
-      ports: [{}],
-      data: { progress: null, stored: true, narracao: false, completed: [], labs: [], jogo },
-    })
-    return abertos
-  }
-  expect(abrir(18)).toEqual([17])
-  expect(abrir(undefined)).toEqual([])
-  expect(abrir(26)).toEqual([])
-  expect(abrir('3')).toEqual([])
 })

@@ -13,6 +13,8 @@
     "./lib/*": "./src/lib/*.ts",
     "./components/ebook/*": "./src/components/ebook/*.tsx",
     "./components/*": "./src/components/*.tsx",
+    "./components/activity-library/games/construtor-financeira/guardado": "./src/components/activity-library/games/construtor-financeira/guardado.ts",
+    "./components/activity-library/games/vila/preferencias": "./src/components/activity-library/games/vila/preferencias.ts",
     "./components/billing/use-my-subscriptions": "./src/components/billing/use-my-subscriptions.ts",
     "./components/commerce/commerce-copy": "./src/components/commerce/commerce-copy.ts",
     "./routes": "./src/routes/index.ts",

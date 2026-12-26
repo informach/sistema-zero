@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { afterAll, expect, test } from 'bun:test'
 import { createHash } from 'node:crypto'
 import { readFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
@@ -37,8 +37,11 @@ import visionaryAdvanced from '../src/components/kids/construtor/matematica/visi
 import visionary from '../src/components/kids/construtor/matematica/visionario-basico.json'
 import visionaryIntermediate from '../src/components/kids/construtor/matematica/visionario-intermediario.json'
 import { PLAYER_IDS, playerView } from './fixtures/activity-player-view'
+import { abrirMapa, fecharMapa } from './support/mapa-de-matematica'
 
 const docs = resolve(import.meta.dirname, '../../../docs/aulas-interativas')
+afterAll(fecharMapa)
+
 const read = (band: string, path: string) =>
   readFile(resolve(docs, band.toLowerCase(), 'bibliotecas/matematica-olimpica', path), 'utf8')
 
@@ -794,9 +797,6 @@ for (const [level, name, cases] of [
     expect(levelNames[level]).toBe(name)
     const path = resolve(import.meta.dirname, '../public/mat-construtor', level)
     const source = await readFile(resolve(path, 'mapa.js'), 'utf8')
-    // O alto do mapa mostra o nome que a criança lê, que a página envia.
-    const title = folder === 'realizador' ? 'jogos.js' : 'mapa.js'
-    expect(await readFile(resolve(path, title), 'utf8')).toContain('<h1>${biblioteca.title}</h1>')
     expect(mathLibraryName(level).label).toMatch(/^Matemática · [123] de 3$/)
     expect(source).not.toContain('localStorage')
     const map = JSON.parse(await read(folder!, `mapa-${slug}.json`))
@@ -814,7 +814,7 @@ for (const [level, name, cases] of [
     }
     JSON.stringify({data,games,sent})
     `,
-      { document: { getElementById: () => ({}) } },
+      { document: { getElementById: () => ({}) }, tela: {}, travar() {} },
     )
     const { data, games, sent } = JSON.parse(snapshot) as {
       data: { kind: string; j: number; o: string[]; transfer?: boolean }[]
@@ -947,13 +947,10 @@ for (const [slug, level, cases, answer, fields] of [
   ['avancado', 'Avançado', realizadorAdvanced, 'Expliquei em voz alta', 5],
 ] as const) {
   test(`Realizador ${level} preserva os enunciados, oferece 55 exemplos e separa a conferência da resposta do desafio final`, async () => {
-    const path = resolve(import.meta.dirname, `../public/mat-construtor/realizador-${slug}`)
-    const scripts = await Promise.all(
-      ['mapa.js', 'desenhos.js', 'jogos.js'].map((name) => readFile(resolve(path, name), 'utf8')),
-    )
-    const snapshot = runInNewContext(
-      `${scripts.join('\n;\n')}
-    const sent = []
+    const { correr } = abrirMapa(
+      `realizador-${slug}`,
+      {},
+      `const sent = []
     port = {postMessage: message => sent.push(message)}
     game=0
     id=0
@@ -967,21 +964,10 @@ for (const [slug, level, cases, answer, fields] of [
     ans='${answer}'
     ready=''
     verify()
-    verify()
-    JSON.stringify({data,examples:walkR,bridges,reasons,sent,done:book.done})`,
-      {
-        document: {
-          getElementById: (() => {
-            const nodes = new Map()
-            return (id: string) => {
-              if (!nodes.has(id)) nodes.set(id, { insertAdjacentHTML() {} })
-              return nodes.get(id)
-            }
-          })(),
-          querySelector: () => ({ addEventListener() {} }),
-        },
-        window: { addEventListener() {} },
-      },
+    verify()`,
+    )
+    const snapshot = String(
+      correr('JSON.stringify({data,examples:walkR,bridges,reasons,sent,done:book.done})'),
     )
     const { data, examples, bridges, reasons, sent, done } = JSON.parse(snapshot) as {
       data: { t: string; q: string; kind: string; e?: string }[]

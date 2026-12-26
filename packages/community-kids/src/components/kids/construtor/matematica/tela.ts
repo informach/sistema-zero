@@ -1,5 +1,15 @@
 import type { LibraryLearnerPresentation } from '@sistemazero/core/activity-library'
 import { libraryLearnerName } from '@sistemazero/core/activity-library/learner-names'
+import type { AgeBand } from '@sistemazero/core/age-bands/vocabulary'
+import type { NivelDoMapa } from '../../bibliotecas/mapas'
+import {
+  documentoDoJogo,
+  imagensDaMoldura,
+  LETRAS,
+  lerComoDados,
+  lerTexto,
+  lerTodos,
+} from '../../bibliotecas/quadro/documento'
 
 const semAcento = (texto: string) => texto.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
 
@@ -57,6 +67,11 @@ export function mathBand(level: keyof typeof levelNames) {
   if (level.startsWith('arquiteto-')) return 'Arquiteto'
   return level.startsWith('inventor') ? 'Inventor' : 'Construtor'
 }
+/** A faixa e o nível deste mapa, com os nomes do design system. */
+export const faixaDaMatematica = (level: keyof typeof levelNames) =>
+  semAcento(mathBand(level)) as AgeBand
+export const nivelDaMatematica = (level: keyof typeof levelNames) =>
+  semAcento(levelNames[level]) as NivelDoMapa
 /** O nome que a criança lê neste mapa, com a matéria e a ordem ("Matemática · 1 de 3"). */
 export function mathLibraryName(level: keyof typeof levelNames): LibraryLearnerPresentation {
   const slug = `matematica-${semAcento(mathBand(level))}-${semAcento(levelNames[level])}`
@@ -69,76 +84,47 @@ export function mathLibraryName(level: keyof typeof levelNames): LibraryLearnerP
 export function mathDrawingLevel(level: keyof typeof levelNames) {
   return level === 'visionario-avancado' ? 'visionario-intermediario' : level
 }
-// O sandbox tem origem opaca. O documento pai carrega os recursos locais para
-// respeitar Cross-Origin-Resource-Policy: same-site sem liberar allow-same-origin.
+/**
+ * O documento de um dos 15 mapas. A barra, a fala, o pé e as janelas são as peças do design system
+ * (`moldura`); o que cada nível desenha fica no palco. Ver `bibliotecas/quadro/documento.ts`.
+ */
 export async function gameDocument(signal: AbortSignal, level: keyof typeof levelNames = 'basico') {
-  async function get(path: string) {
-    const response = await fetch(path, { signal })
-    if (!response.ok || response.redirected) throw new Error('Recurso indisponível.')
-    return response
-  }
-  async function asset(name: string) {
-    return (await get('/mat-construtor/' + name)).text()
-  }
-  async function mascot(name: string) {
-    const file = await (await get('/zappy/' + name + '.webp')).blob()
-    return new Promise<string>((resolve, reject) => {
-      const reader = new FileReader()
-      reader.onload = () => resolve(String(reader.result))
-      reader.onerror = () => reject(reader.error)
-      reader.readAsDataURL(file)
-    })
-  }
-  const band = mathBand(level)
-  const theme = level.startsWith('visionario-') ? 'visionario' : band.toLowerCase()
-  const prefix = level === 'basico' ? '' : level + '/'
-  const drawingLevel = mathDrawingLevel(level)
-  const common = drawingLevel === level ? prefix : drawingLevel + '/'
-  // Os três mapas do Realizador compartilham a tela base. Cada oficina tem seu próprio desenho.
-  const sharedStyle = band === 'Realizador' ? 'realizador-basico/' : common
-  const [
-    html,
-    css,
-    inventorCss,
-    sharedCss,
-    panelsCss,
-    extra,
-    map,
-    draw,
-    play,
-    examples,
-    comum,
-    images,
-  ] = await Promise.all([
-    asset('tela.html'),
-    asset('tela.css'),
-    band !== 'Construtor' ? asset('inventor/tela.css') : '',
-    sharedStyle !== prefix ? asset(sharedStyle + 'tela.css') : '',
-    level === 'realizador-avancado' ? asset('realizador-intermediario/tela.css') : '',
-    prefix && level !== 'inventor' ? asset(prefix + 'tela.css') : '',
-    asset(prefix + 'mapa.js'),
-    asset(common + 'desenhos.js'),
-    asset(prefix + 'jogos.js'),
-    exampleLevels.includes(level) ? asset(prefix + 'exemplos.js') : '',
-    asset('comum.js'),
-    band === 'Realizador' ? [] : Promise.all(['thinking', 'speaking', 'celebrating'].map(mascot)),
+  const arquivo = (nome: string) => lerTexto(`/mat-construtor/${nome}`, signal)
+  const faixa = faixaDaMatematica(level)
+  const pasta = level === 'basico' ? '' : `${level}/`
+  const nivelDoDesenho = mathDrawingLevel(level)
+  const desenho = nivelDoDesenho === level ? pasta : `${nivelDoDesenho}/`
+  // Os três mapas do Realizador compartilham a folha base. Cada oficina tem seu próprio desenho.
+  const estiloComum = faixa === 'realizador' ? 'realizador-basico/' : desenho
+  const [corpo, estilos, codigos, imagens, letras] = await Promise.all([
+    arquivo('tela.html'),
+    Promise.all([
+      arquivo('tela.css'),
+      faixa === 'construtor' ? '' : arquivo('inventor/tela.css'),
+      estiloComum === pasta ? '' : arquivo(`${estiloComum}tela.css`),
+      level === 'realizador-avancado' ? arquivo('realizador-intermediario/tela.css') : '',
+      pasta && level !== 'inventor' ? arquivo(`${pasta}tela.css`) : '',
+      arquivo('palco.css'),
+    ]),
+    Promise.all([
+      arquivo(`${pasta}mapa.js`),
+      arquivo(`${desenho}desenhos.js`),
+      arquivo(`${pasta}jogos.js`),
+      exampleLevels.includes(level) ? arquivo(`${pasta}exemplos.js`) : '',
+      arquivo('tela.js'),
+      arquivo('comum.js'),
+    ]),
+    imagensDaMoldura(faixa, signal),
+    lerTodos(LETRAS, lerComoDados, signal),
   ])
-  const biblioteca = mathLibraryName(level)
-  const code = [
-    `const pics=${JSON.stringify(images)},biblioteca=${JSON.stringify(biblioteca)};`,
-    map,
-    draw,
-    play,
-    examples,
-    comum,
-  ].join('\n;\n')
-  return html
-    .replaceAll('<!-- NOME -->', biblioteca.title)
-    .replaceAll('Para o adulto', band === 'Visionário' ? 'Revisar o plano' : 'Para o adulto')
-    .replace('data-band="construtor"', `data-band="${theme}"`)
-    .replace(
-      '<!-- ESTILOS -->',
-      () => `<style>${css}${inventorCss}${sharedCss}${panelsCss}${extra}</style>`,
-    )
-    .replace('<!-- JOGOS -->', () => `<script>${code}</script>`)
+  const onde = { materia: 'matematica', faixa: mathBand(level), nivel: levelNames[level] }
+  const inicio = `moldura.imagens=${JSON.stringify(imagens)};moldura.onde=${JSON.stringify(onde)};
+const biblioteca=${JSON.stringify(mathLibraryName(level))};`
+  return documentoDoJogo({
+    faixa,
+    letras,
+    css: estilos.join('\n'),
+    corpo,
+    codigo: [inicio, ...codigos].join('\n;\n'),
+  })
 }

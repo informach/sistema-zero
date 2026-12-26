@@ -19,6 +19,7 @@ import {
 } from '../src/components/kids/computacao/catalogo'
 import { conectar, resposta } from '../src/components/kids/computacao/tentativas'
 import { PLAYER_IDS as ids, playerView } from './fixtures/activity-player-view'
+import { abrirRodada, abrirTela, trechoDaResposta } from './support/computacao-tela'
 
 const dir = resolve(
   import.meta.dirname,
@@ -83,9 +84,11 @@ const js = readFileSync(
   resolve(import.meta.dirname, '../public/computacao-explorador/intermediario/jogos.js'),
   'utf8',
 )
-const encode = runInNewContext(
-  js.slice(js.indexOf('function answer('), js.indexOf('let pending')) + ';answer',
-) as (i: number, j: number, state: object) => string | string[]
+const encode = runInNewContext(trechoDaResposta(js) + ';answer') as (
+  i: number,
+  j: number,
+  state: object,
+) => string | string[]
 function verify(i: number, j: number, state: object, variant = 0) {
   const g = games[i]!,
     v = g.variants[variant]!
@@ -238,4 +241,16 @@ test('o painel do adulto distingue os níveis e confere a evidência de cada rod
     expect(lesson[4]).toBe('Manifesto')
     expect(lesson[5]).toEqual(roteiro.evidence[i]!)
   }
+})
+
+test('"Mostrar os passos devagar" fica guardado com o rascunho', async () => {
+  const t = abrirTela('explorador', 'intermediario', {})
+  await abrirRodada(t, 'explorador', 0)
+  t.botao('adult')?.click()
+  const chave = () =>
+    t.page.querySelector<HTMLButtonElement>('dialog[open] [data-go="slow"]') ?? undefined
+  expect(chave()?.getAttribute('aria-checked')).toBe('false')
+  chave()?.click()
+  expect(chave()?.getAttribute('aria-checked')).toBe('true')
+  expect(t.enviadas.at(-1)).toMatchObject({ type: 'draft', slow: true })
 })

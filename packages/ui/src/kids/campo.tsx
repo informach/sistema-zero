@@ -13,30 +13,38 @@ type Base = {
   className?: string
 }
 
+type PropsDoCampo = Base &
+  (
+    | ({ linhas: number } & Omit<ComponentPropsWithRef<'textarea'>, keyof Base | 'rows'>)
+    | ({ linhas?: undefined } & Omit<ComponentPropsWithRef<'input'>, keyof Base>)
+  )
+
 /** Recebe um nome, uma busca ou um recado. */
-export function Campo({
+export function Campo(props: PropsDoCampo) {
+  const id = useId()
+  return <CampoComId {...props} id={props.id ?? id} />
+}
+
+/** O mesmo campo para quem já tem o nome dele: a moldura dos jogos, que não é React. */
+export function CampoComId({
+  id,
   rotulo,
   ajuda,
   erro,
   lado,
   className,
   ...resto
-}: Base &
-  (
-    | ({ linhas: number } & Omit<ComponentPropsWithRef<'textarea'>, keyof Base | 'rows'>)
-    | ({ linhas?: undefined } & Omit<ComponentPropsWithRef<'input'>, keyof Base>)
-  )) {
-  const id = useId()
+}: PropsDoCampo & { id: string }) {
   const nota = erro || ajuda ? `${id}-nota` : undefined
   const comuns = {
-    id: resto.id ?? id,
+    id,
     'aria-invalid': erro ? true : undefined,
     'aria-describedby': nota,
     className: 'kz-campo__caixa',
   }
   return (
     <div className={clsx('kz-campo', className)}>
-      <label htmlFor={comuns.id}>{rotulo}</label>
+      <label htmlFor={id}>{rotulo}</label>
       <span className="kz-linha">
         {resto.linhas === undefined ? (
           <input {...(resto as ComponentPropsWithRef<'input'>)} {...comuns} />
@@ -63,19 +71,26 @@ export function Campo({
   )
 }
 
+type PropsDaLista = Pick<Base, 'rotulo' | 'ajuda' | 'className'> & ComponentPropsWithRef<'select'>
+
 /** Escolhe uma coisa de uma lista comprida, que não cabe em botões: a peça, a parte, o critério. */
-export function CampoDeLista({
+export function CampoDeLista(props: PropsDaLista) {
+  const id = useId()
+  return <CampoDeListaComId {...props} id={props.id ?? id} />
+}
+
+export function CampoDeListaComId({
+  id,
   rotulo,
   ajuda,
   className,
   ...resto
-}: Pick<Base, 'rotulo' | 'ajuda' | 'className'> & ComponentPropsWithRef<'select'>) {
-  const id = useId()
+}: PropsDaLista & { id: string }) {
   const nota = ajuda ? `${id}-nota` : undefined
   return (
     <div className={clsx('kz-campo', className)}>
-      <label htmlFor={resto.id ?? id}>{rotulo}</label>
-      <select {...resto} id={resto.id ?? id} aria-describedby={nota} className="kz-campo__caixa" />
+      <label htmlFor={id}>{rotulo}</label>
+      <select {...resto} id={id} aria-describedby={nota} className="kz-campo__caixa" />
       {nota ? (
         <span id={nota} className="kz-campo__ajuda">
           {ajuda}

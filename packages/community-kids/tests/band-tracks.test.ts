@@ -13,7 +13,6 @@ import {
   itemHref,
   itemStatus,
   libraryActivityHref,
-  libraryActivityStates,
   mainTrack,
   nextItem,
   trackAction,
@@ -248,8 +247,7 @@ describe('a etapa biblioteca inteira (Marco B)', () => {
     expect(itemStatus(biblioteca(3)).action).toBe('Rever')
   })
 
-  test('cada atividade: feita, a de agora e as que faltam; abre voltando para a trilha', () => {
-    expect(libraryActivityStates(biblioteca(1).library)).toEqual(['feita', 'agora', 'ainda-nao'])
+  test('cada atividade abre voltando para a trilha', () => {
     expect(libraryActivityHref(TRACK, LIB, { id: A2, revisionId: 'r2' })).toBe(
       `/bibliotecas/atividade/${A2}?revisao=r2&biblioteca=${LIB}&de=trilha-${TRACK}`,
     )

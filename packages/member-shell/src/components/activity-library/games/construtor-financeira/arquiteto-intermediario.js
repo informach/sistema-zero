@@ -7,13 +7,17 @@ import {
   visionarioIntermediateGames,
 } from '@sistemazero/core/activity-games/arquiteto-financas'
 import { libraryLearnerName } from '@sistemazero/core/activity-library/learner-names'
+import { adultoDasMaiores, diarioDeTestes, testesGuardados } from '../moldura-das-financas/diario'
+import { palcoDoQuadro, telaDoQuadro } from '../moldura-das-financas/quadro'
+import { abrirTela } from '../moldura-das-financas/tela'
 import IC from '../vila/icons.json'
-import { advancedChart, advancedStyles, mountSearch } from './arquiteto-avancado'
+import { advancedChart, advancedStyles } from './arquiteto-avancado'
 import {
   experiments as advancedExperiments,
   calculateAdvanced,
 } from './arquiteto-avancado-calculos'
 import { M, model, num, pct, readData } from './arquiteto-intermediario-calculos'
+import { nomeDoDiario, ondeFica } from './edicoes'
 import { usarEscalaDoJogo } from './escala-do-dinheiro'
 import {
   faltaNaMesa,
@@ -23,6 +27,7 @@ import {
   paraVoz,
   pistaDaMesa,
 } from './fala-das-maiores'
+import { chaveDoCaderno } from './guardado'
 import { realizadorStyles } from './realizador'
 import { mountAdultAdvanced, stylesRA } from './realizador-avancado'
 import { EXPERIMENTOS_RA } from './realizador-avancado-casos'
@@ -43,9 +48,6 @@ const styles = `
 .evo>div:first-child b,.deadlines b{color:var(--dark)}.evo strong,.deadlines strong{color:#006b55}
 .evo>svg{width:100%;height:clamp(102px,15vh,167px);display:block;overflow:visible}
 .evo{width:min(100%,60vh);margin:auto}
-.evo .dotSeek{position:absolute;inset:24px 0 0;display:flex;justify-content:space-between}
-#play .dotSeek button{min-width:0;flex:1;padding:0;box-shadow:none;border-radius:8px;opacity:1;background:transparent;border:0}
-#play .dotSeek button:hover,#play .dotSeek button:focus-visible{background:#397aff18}
 .prices>div,.target,.tradeZone,.deadlines,.splitset{border-radius:15px;padding:14px;background:#f5f8fe;border:1.5px solid #d3def2}
 .prices>div{flex:1;text-align:center;padding:12px 0}.prices>div:last-child{background:#e9faf5;border-color:#83cfbb}.prices svg{width:22px;color:var(--berry)}.prices b{display:block;font-size:1.3em;margin-top:6px}
 .soldGoods>div{flex:1;min-width:0}.soldGoods>div+div{border-left:1px solid #adbfdd;padding-left:12px}
@@ -60,7 +62,6 @@ const styles = `
 .bags{justify-content:center}.bags>div{display:grid;place-items:center;font-size:.85em;opacity:.25;min-width:16%;background:#d9e5fb;border-radius:10px;padding:4px}.bags .on{opacity:1;background:#e1f3ff}.bags .pic{width:37px;height:37px}
 .stamp{padding:2px 6px;border-radius:6px;background:var(--ground);color:var(--dark);margin-right:6px;font-weight:950}
 #work .outbars>div{grid-template-columns:minmax(186px,44%) 1fr}
-#trail .mapTop div:first-of-type strong{letter-spacing:.005em}
 @media(max-width:1000px){.soldGoods>div{flex-wrap:wrap;justify-content:center}.tradeZone .goods img{width:29px;height:29px}.tradeZone .goods{min-height:30px}.soldGoods b{white-space:nowrap}.tradeZone{padding:6px 8px}.evo>svg{height:auto}.prices{gap:3px}.prices svg{width:16px}.prices b{font-size:1.05em}}
 @media(max-width:740px){.splitset i{height:26px}.moneyRail i{height:22px}.moneyRail{gap:2px}.bags .pic{width:25px;height:25px}.bags{gap:4px}.tradeZone .goods img{width:25px;height:25px}.tradeZone .goods img+img{margin-left:-13px}.tradeZone{font-size:13px}.bookBuy .pic{height:25px;width:25px}.bookBuy{margin-top:6px;padding:3px 4px}.soldGoods{gap:4px}.soldGoods>div+div{padding-left:4px}.prices>div span{font-size:12px}.prices b{font-size:.98em}#work .outbars>div{grid-template-columns:minmax(150px,53%) 1fr}#work .outbars strong{font-size:14px}.evo{font-size:13px}}
 @media(prefers-reduced-motion:no-preference){.tradeZone .filled,.bags .on,.deadlines .credit{animation:aiRise .22s ease-out}@keyframes aiRise{from{transform:translateY(4px);opacity:.5}}}
@@ -79,13 +80,8 @@ const styles = `
 #trialRange{width:100%;accent-color:var(--berry);cursor:pointer;height:34px}
 .trial button{width:46px;height:44px;display:grid;place-items:center}
 .trial output{color:var(--dark);font-size:1.25em}
-@media(min-width:741px) and (max-width:820px){#play .evo{width:min(100%,405px)}#play .evo svg{max-height:95px}#play .evo{font-size:13px}#play .evo .dotSeek{inset:16px 0 0}}
+@media(min-width:741px) and (max-width:820px){#play .evo{width:min(100%,405px)}#play .evo svg{max-height:95px}#play .evo{font-size:13px}}
 @media(max-width:740px){.trial{padding:10px;font-size:14px}.trial section{gap:4px}.trial .adjust output,.trial section span{font-size:1.08em}#work .evo{max-width:100%}}
-
-
-#trail button.score{cursor:pointer;gap:5px;white-space:nowrap;min-width:0}
-#trail .score .down{font-size:17px;color:#28599a;line-height:1;margin-top:-6px}
-#trail .mapTop{gap:10px}
 #play .controlsA.cmp1 .controlA,#play .controlsA.cmp1 .headline{align-items:center;justify-content:center}
 #play .controlsA.cmp1 .ticks{display:none!important}
 #play .controlsA.cmp1 .headline{display:flex!important;flex-direction:column!important;gap:5px}
@@ -132,22 +128,13 @@ const styles = `
 #library .filePick button.active{background:var(--berry);border-color:var(--berry);color:white}
 #library .savedCase{margin-bottom:12px}
 #library .savedCase button{font-size:14px;padding:7px 10px;margin:12px 0 0}
-#library .stats2{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-#library .stats2>div{display:grid;gap:6px;background:#e6eeff;color:#16429f;padding:12px;text-align:center;border-radius:14px;font:850 16px var(--font-nunito,Nunito),sans-serif}
-#library .stats2>div:nth-child(2){background:#e0f7ed;color:#00614d}
-#library .stats2>div:nth-child(3){background:#f1e9ff;color:#582b98}
-#library .stats2 strong{font:850 22px var(--font-baloo,Baloo),sans-serif}
-#library .trackList h3{font:800 21px var(--font-baloo,Baloo),sans-serif;color:#15377d;margin:20px 0 10px}
-#library .trackList .trackRow{display:grid;grid-template-columns:34px 1fr auto;align-items:center;padding:7px 10px;gap:9px;min-height:48px;width:100%;border-radius:13px;text-align:left;font-size:16px;margin:9px 0}
-#library .trackRow b{background:#e6efff;color:#144ca4;display:grid;place-items:center;border-radius:9px;font-size:14px;min-height:30px}
-#library .trackRow strong{color:#905300}
 #library:has(.sourcesLab) .wordActions,#library .trialKeys{display:flex;justify-content:space-between;gap:8px}
 #library:has(.sourcesLab) .wordActions button,#library .trialKeys button{font-size:16px;padding:7px 12px;min-height:44px;flex:1}
 #library #trialRange{width:100%;max-width:none}
 @media(max-height:790px) and (min-width:741px){#play .cmp1 .headline .pic{height:51px!important}#play .cmp1 .controlA{gap:3px!important}#play .cmp1 .moveA button{min-height:38px!important}#play .chart2>section{margin-bottom:0}.plot2 svg,.chart2 .axisY{height:70px}}
-@media(max-width:900px){#trail .mapTop strong{font-size:11px}#play .pairResult section{font-size:15px;gap:4px;padding:7px 0}}
-@media(max-width:740px){#play .controlsA.cmp1 .headline .pic{height:43px}#play .controlsA.cmp1 .controlA{gap:6px;padding:8px}#play .controlsA.cmp1 .moveA button{min-width:38px;min-height:38px}#play .controlsA.cmp1 .headline strong{font-size:14px}#play .evo.chart2>div:first-child{font-size:13px}.chart2 .axisY{font-size:10px}#library .stats2{gap:4px}#library .stats2>div{padding:9px 2px;gap:3px;font-size:13px}#library .stats2 strong{font-size:17px}#library .trackList .trackRow{font-size:14px;gap:5px}#library .sourcesLab section{padding:10px}#library .filePick button,#library .sourcesLab p{font-size:15px}#library:has(.sourcesLab) .wordActions button,#library .trialKeys button{font-size:14px;padding:4px}#library:has(.sourcesLab) .wordActions svg,#library .trialKeys svg{display:none}#play .plot2 button{font-size:11px}#play .plot2 button span{width:20px}.moneyRail i{min-width:0}.moneyRail span{font-size:11px}.tradeZone b,.tradeZone small{font-size:12px}#trail .score .down{display:none}#play .cmp1 .controlA .moveA{gap:2px}}
-@media(max-width:365px){#trail .mapTop{gap:5px}#play .controlsA.cmp1 .moveA button{min-width:32px}#library .stats2>div{font-size:11px}#library .trackList .trackRow{grid-template-columns:25px 1fr auto}#library .sourcesLab section{padding:8px}#library .filePick button{font-size:13px}}
+@media(max-width:900px){#play .pairResult section{font-size:15px;gap:4px;padding:7px 0}}
+@media(max-width:740px){#play .controlsA.cmp1 .headline .pic{height:43px}#play .controlsA.cmp1 .controlA{gap:6px;padding:8px}#play .controlsA.cmp1 .moveA button{min-width:38px;min-height:38px}#play .controlsA.cmp1 .headline strong{font-size:14px}#play .evo.chart2>div:first-child{font-size:13px}.chart2 .axisY{font-size:10px}#library .sourcesLab section{padding:10px}#library .filePick button,#library .sourcesLab p{font-size:15px}#library:has(.sourcesLab) .wordActions button,#library .trialKeys button{font-size:14px;padding:4px}#library:has(.sourcesLab) .wordActions svg,#library .trialKeys svg{display:none}#play .plot2 button{font-size:11px}#play .plot2 button span{width:20px}.moneyRail i{min-width:0}.moneyRail span{font-size:11px}.tradeZone b,.tradeZone small{font-size:12px}#play .cmp1 .controlA .moveA{gap:2px}}
+@media(max-width:365px){#play .controlsA.cmp1 .moveA button{min-width:32px}#library .sourcesLab section{padding:8px}#library .filePick button{font-size:13px}}
 @media(prefers-reduced-motion:reduce){*{animation-duration:0s!important;transition:none!important;scroll-behavior:auto!important}}
 
 
@@ -218,8 +205,7 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
   }
   const life = new AbortController()
   const root = element.shadowRoot || element.attachShadow({ mode: 'open' })
-  root.innerHTML =
-    '<style>' +
+  const css =
     baseStyles +
     styles +
     (visionAdvanced
@@ -232,14 +218,21 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
         ? visionStyles + stylesVI + (realizador ? realizadorStyles + stylesRI : '')
         : advanced
           ? advancedStyles
-          : '') +
-    '</style><div id="surface"><main id="trail" hidden></main><main id="play" hidden></main><dialog id="library"></dialog><div id="notice" role="status" hidden></div></div>'
+          : '')
+  const field = host.screen === 'field'
+  if (field)
+    root.innerHTML =
+      '<style>' +
+      css +
+      '</style><div id="surface"><main id="play" hidden></main><dialog id="library"></dialog><div id="notice" role="status" hidden></div></div>'
+  const quadro = field
+    ? null
+    : abrirTela(root, { ...ondeFica(host.tier), css, artes: host.artes, sinal: life.signal })
+  const DIARIO = nomeDoDiario(host)
   manterValoresInteiros(root, life.signal)
   const frame = root.getElementById('surface')
-  const field = host.screen === 'field'
   if (field) frame.classList.add('field')
   const book = structuredClone(host.progress)
-  const scrolls = [0, 0]
   const listen = (target, event, handler) =>
     target.addEventListener(event, handler, { signal: life.signal })
   const notice = (t) => {
@@ -317,14 +310,16 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
   function syncProof() {
     if (logbook().verified && msg.startsWith(ANTES)) {
       msg = ''
-      $('speech').querySelector('[data-resposta]')?.remove()
+      if (field) $('speech').querySelector('[data-resposta]')?.remove()
     }
+    quadro?.emVolta(emVolta())
     if (adultAdvanced) return notebook.adult.syncProof()
     if (visionAdvanced) {
       const out = $('proofResult')
       if (!out) return
       const checked = logbook().verified
-      $('check').innerHTML = checked ? ico('Check') + ' Conferir' : ico('Search') + ' Investigar'
+      if (field)
+        $('check').innerHTML = checked ? ico('Check') + ' Conferir' : ico('Search') + ' Investigar'
       const e = logbook(),
         line = checked && !e.lastVerified ? e.previousCase : e.savedCase
       out.hidden = false
@@ -371,7 +366,7 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
     const b = $('library').querySelector('[data-do=capture]')
     b.textContent = 'Registrado ✓'
     b.setAttribute('aria-live', 'polite')
-    announceRead('Teste registrado no caderno.')
+    announceRead(`Teste registrado no ${DIARIO}.`)
   }
   function comparePanel() {
     if (adultAdvanced && r === 2) return notebook.adult.comparePanel()
@@ -408,76 +403,6 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
       ;(d.querySelector('.savedCase button') || $('hyp')).focus()
     }
     d.querySelector('.journal').prepend(s)
-  }
-  function openSummary() {
-    const d = $('library')
-    d.setAttribute('aria-label', 'Meu percurso')
-    const j = range(48)
-      .map((i) => 1 + i)
-      .filter((i) => count(i) !== 3)
-    const active = j.filter((i) => range3.some((r) => book.draft[i + '-' + r]) || count(i))
-    const todo = j.filter((i) => !active.includes(i))
-    const done = range(48)
-      .map((i) => i + 1)
-      .filter((i) => count(i) === 3)
-    function list(ids, t) {
-      if (!ids.length) return ''
-      return (
-        '<section><h3>' +
-        t +
-        ' · ' +
-        ids.length +
-        '</h3>' +
-        ids
-          .map((i) =>
-            btn(
-              'resumeGame:' + i,
-              '<b>' +
-                i +
-                '</b><span>' +
-                DATA[i - 1][0] +
-                '</span><strong aria-label="' +
-                count(i) +
-                ' de 3 estrelas">' +
-                range3.map((k) => (won(i, k) ? '★' : '☆')).join('') +
-                '</strong>',
-              'trackRow',
-            ),
-          )
-          .join('') +
-        '</section>'
-      )
-    }
-    d.innerHTML =
-      '<div class="wordTitle">' +
-      pic('ztalk') +
-      (realizador
-        ? '<div><small>Realizador · '
-        : vision
-          ? '<div><small>Visionário · '
-          : '<div><small>Arquiteto · ') +
-      (advanced ? 'Avançado' : 'Intermediário') +
-      '</small><h2 tabindex="-1" autofocus>Meu percurso</h2></div></div><div class="stats2">' +
-      levels
-        .map(
-          (k, i) =>
-            '<div><b>' +
-            k +
-            '</b><strong>' +
-            range(48).filter((j) => won(j + 1, i)).length +
-            ' / 48</strong></div>',
-        )
-        .join('') +
-      '</div><p>Escolha uma atividade para voltar à estrela em que parou.</p><div class="trackList">' +
-      list(active, 'Em andamento') +
-      list(todo, 'Para começar') +
-      list(done, 'Concluídas') +
-      '</div><div class="wordActions single">' +
-      btn('close', 'Voltar ao mapa', 'primary') +
-      '</div>'
-    if (advanced && !vision) mountSearch(d, active, done, { $, ico, games })
-    d.showModal()
-    d.scrollTop = 0
   }
   // O nome do botão da terceira estrela segue o que ele abre: o teste com o controle ou as fontes do caso.
   function temTeste() {
@@ -943,7 +868,7 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
     if (vision)
       d.querySelector('.wordActions').insertAdjacentHTML(
         'afterbegin',
-        btn('pixRecord', 'Registrar no caderno'),
+        btn('pixRecord', `Registrar no ${DIARIO}`),
       )
     $('credit').oninput = $('backVal').oninput = pixRefresh
     pixRefresh()
@@ -952,7 +877,7 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
   }
   function pixRefresh() {
     if (vision)
-      $('library').querySelector('[data-do=pixRecord]').textContent = 'Registrar no caderno'
+      $('library').querySelector('[data-do=pixRecord]').textContent = `Registrar no ${DIARIO}`
     const t = +$('credit').value
     $('backVal').max = t
     $('backVal').disabled = !t
@@ -1012,7 +937,7 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
         )
         .join('') +
       '</div><p id="fileStatus" role="status"></p><div class="wordActions">' +
-      btn('words', ico('BookOpen') + ' Caderno') +
+      btn('words', ico('BookOpen') + (field ? ' Caderno' : ' Diário')) +
       btn('close', 'Voltar ao caso', 'primary') +
       '</div>'
     function check() {
@@ -1051,76 +976,11 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
           : 'arquiteto-' + (advanced ? 'avancado' : 'intermediario')
   /** O nome que a criança lê, com a matéria e a ordem. */
   const nome = libraryLearnerName('educacao-financeira-' + mapa)
-  const groups = [
-    [1, 5, advanced ? 'Valor e consumo' : 'Feira e consumo'],
-    [6, 5, 'Metas e taxas'],
-    [11, 4, 'Crédito e preços'],
-    [15, 5, 'Poupar e investir'],
-    [20, 5, 'Ativos e riscos'],
-    [25, 4, 'Valor e decisão'],
-    [29, 5, 'Regras e prazos'],
-    [34, 4, 'Emissão e proteção'],
-    [38, 5, 'Carteiras e limites'],
-    [43, 6, 'Laboratórios'],
-  ]
-  // O Visionário e o Realizador têm jogos próprios (25/12/2026): as partes do mapa levam o nome dos assuntos.
-  const partesDaFaixa = {
-    'visionario-intermediario': [
-      'Valor e consumo',
-      'Salário, metas e juros',
-      'Crédito, preços e PIB',
-      'Poupar e investir',
-      'Ativos e riscos',
-      'Imposto e decisão',
-      'Regras e escolhas',
-      'Proteção e câmbio',
-      'Carteiras e contas de casa',
-      'Trabalho, cartão e negócios',
-    ],
-    'visionario-avancado': [
-      'Valor e receita',
-      'Metas, taxas e atrasos',
-      'Crédito e preços',
-      'Poupar e investir',
-      'Ativos e riscos',
-      'Custo e decisão',
-      'Risco e tempo',
-      'Proteção e desgaste',
-      'Cotas, dólar e prazos',
-      'Compras, títulos e golpes',
-    ],
-    'realizador-intermediario': [
-      'Compras e contas',
-      'Metas e juros',
-      'Crédito e preços',
-      'Poupar e investir',
-      'Ativos e riscos',
-      'Valor, oferta e imposto',
-      'Regras, dívida e prazos',
-      'Emissão e dívida',
-      'Carteiras e rescisão',
-      'INSS, Pix e aluguel',
-    ],
-    'realizador-avancado': [
-      'Valor e consumo',
-      'Metas e taxas',
-      'Crédito e preços',
-      'Poupar e investir',
-      'Ativos e riscos',
-      'Valor e decisão',
-      'Dívidas, regras e prazos',
-      'Proteção e aposentadoria',
-      'Carteiras e MEI',
-      'Previdência, INSS e crédito',
-    ],
-  }[host.tier]
-  partesDaFaixa?.forEach((nome, i) => {
-    groups[i][2] = nome
-  })
-  const pages = ['Fundamentos', 'Aplicações'],
-    levels = advanced
-      ? ['Investigar', 'Comparar', 'Defender']
-      : ['Explorar', 'Comparar', 'Argumentar']
+  // O jogo em que cada parte do mapa começa: ela dá a cor da tela.
+  const partes = [1, 6, 11, 15, 20, 25, 29, 34, 38, 43]
+  const levels = advanced
+    ? ['Investigar', 'Comparar', 'Defender']
+    : ['Explorar', 'Comparar', 'Argumentar']
   const btn = (act, body, cls = '', other = '') =>
     `<button data-do="${act}" class="${cls}" ${other}>${body}</button>`
   const title = (t) => `title="${t}" aria-label="${t}"`,
@@ -1134,7 +994,7 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
     if (adultAdvanced || proof)
       return (adultAdvanced ? logbook().verified : proof.readyRI())
         ? ''
-        : ANTES + 'registre as duas condições no caderno.'
+        : ANTES + `registre as duas condições no ${DIARIO}.`
     return visionAdvanced && !bonus && !logbook().verified
       ? ANTES + 'investigue a mudança e registre um teste.'
       : ''
@@ -1201,15 +1061,20 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
     r = 0,
     m,
     S,
-    tab = n > 24 ? 1 : 0,
     chosen = -1,
     historyList = [],
+    // Recomeçar tem volta: o que estava na mesa antes dele.
+    antes = null,
+    // Depois da terceira estrela, a festa no lugar do palco.
+    festa = false,
     phase = '',
     msg = '',
     tone = '',
     first = null,
     reason = -1,
     demo = false,
+    // Na primeira vez no jogo, o exemplo aparece na abertura, antes da rodada.
+    abrindo = false,
     saved,
     timer,
     record = '',
@@ -1310,24 +1175,7 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
     })
   }
 
-  function noteKey() {
-    return (
-      (realizador
-        ? adultAdvanced
-          ? 'zero.realizador.avancado.rodada.'
-          : 'zero.realizador.intermediario.rodada.'
-        : visionAdvanced
-          ? 'zero.visionario.avancado.rodada.'
-          : vision
-            ? 'zero.visionario.intermediario.rodada.'
-            : advanced
-              ? 'zero.arquiteto.avancado.'
-              : 'zero.arquiteto.intermediario.') +
-      host.attemptId +
-      '.' +
-      key()
-    )
-  }
+  const noteKey = () => chaveDoCaderno(host.tier, host.attemptId, key())
   function result(text) {
     phase = 'win'
     const [success, lesson, prediction, detail] = String(text || 'Estrela conquistada!')
@@ -1353,6 +1201,7 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
         b.setAttribute('aria-label', on ? 'Parar narração' : 'Ouvir instrução')
       }
     speaking = on
+    quadro?.voz(on)
     const reader = $('library').querySelector(
       '[data-do="readWord"],[data-do="readGuess"],[data-do="readFile"],[data-do="readTestVI"],[data-do^="speakProject"],[data-do="hearFilm"],[data-do="hearQuiz"]',
     )
@@ -1373,7 +1222,9 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
       reader.setAttribute('aria-label', label)
       reader.title = label
       reader.setAttribute('aria-pressed', String(on))
-    } else if (reader) reader.innerHTML = ico(on ? 'Pause' : 'Volume2') + (on ? ' Parar' : ' Ouvir')
+    } else if (reader && !reader.matches('.kz-ouvir'))
+      reader.innerHTML = ico(on ? 'Pause' : 'Volume2') + (on ? ' Parar' : ' Ouvir')
+    if (!field) return
     for (const k of root.querySelectorAll('[data-do="listen"]')) {
       k.innerHTML = ico(on ? 'Pause' : 'Volume2') + '<span>' + (on ? 'Parar' : 'Ouvir') + '</span>'
       k.setAttribute('aria-label', on ? 'Parar narração' : 'Ouvir')
@@ -1406,94 +1257,14 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
     audioUI(true)
     host.speak([texts].flat().filter(Boolean).map(paraVoz))
   }
-  const jump = (j) => groups.findIndex(([a, c]) => j >= a && j < a + c) % 5
-  function menu(t = tab) {
-    const returning = !$('play').hidden
-    if (!returning) scrolls[tab] = $('trail').scrollTop
-    silence()
-    if (demo) endDemo(false)
-    tab = t
-    frame.dataset.theme = 0
-    $('play').hidden = true
-    $('trail').hidden = false
-    const suggestion = notebook?.study?.suggest(book.last)
-    const focus =
-        suggestion?.game ??
-        ((book.last > 24 ? 1 : 0) === t && count(book.last) < 3
-          ? book.last
-          : range(24)
-              .map((i) => t * 24 + 1 + i)
-              .find((j) => count(j) < 3) || t * 24 + 1),
-      total = Object.keys(book.done).length,
-      ix = resume(focus)
-    $('trail').innerHTML =
-      `<div class="mapTop">${btn('map', ico('ArrowLeft'), 'exitMap', title(host.exitLabel ?? 'Voltar às bibliotecas'))}<div><strong>${nome.label}</strong><h1>${nome.title}</h1></div>
- ${btn(suggestion?.action ?? 'enter:' + focus, pic('ztalk') + '<span>' + (count(focus) === 3 ? 'Rever' : suggestion || book.draft[focus + '-' + ix] || count(focus) ? 'Continuar' : 'Começar') + ' · ' + focus + '<br><b>' + DATA[focus - 1][0] + '</b></span>' + ico('ArrowRight'), '', 'id="goMap"')}
- <button class="score" data-do="summaryMap" title="Meu percurso" aria-label="${total} / 144 estrelas · Meu percurso"><span>★</span> ${total} / 144 <span class="down">⌄</span></button>
- ${btn('listen', ico('Volume2') + '<span>Ouvir</span>', 'mapAudio', title('Ouvir o mapa'))}</div>
- <div class="tabs">${pages.map((label, i) => btn('page:' + i, ico(i ? (vision ? 'Star' : 'Search') : 'Home') + label + ' <small>' + (i ? '25 a 48' : '1 a 24') + '</small>', tab === i ? 'primary' : '', `aria-pressed="${i === tab}"`)).join('')}</div>
- <div class="isles">${groups
-   .slice(tab * 5, tab * 5 + 5)
-   .map(
-     (
-       [a, c, label],
-       k,
-     ) => `<section data-theme="${k}"><h2><span class="chapter">${String(k + 1 + 5 * tab).padStart(2, '0')}</span>${label}<span class="groupStars" aria-label="Estrelas do grupo">★ ${range(c).reduce((v, i) => v + count(a + i), 0)} / ${3 * c}</span></h2><div class="route" style="--len:${c}">
- <svg class="road" preserveAspectRatio="none" viewBox="0 0 ${20 * c} 100" aria-hidden="true"><path d="M10 56 Q20 20 30 40 T50 56 T70 40 T90 56 T110 40" fill="none" stroke="var(--edge)" stroke-width="5" stroke-linecap="round" stroke-dasharray="4 11" vector-effect="non-scaling-stroke"/></svg>
- ${range(c)
-   .map((i) => {
-     const j = a + i,
-       [label, icon] = DATA[j - 1]
-     return btn(
-       'enter:' + j,
-       `<span class="disc">${pic(icon)}<b>${j}</b><span class="mapStars">${range3.map((l) => '<i class="' + (won(j, l) ? 'earned' : '') + '">★</i>').join('')}</span></span><span>${label}</span>`,
-       'stop',
-       `aria-label="${j}. ${label}. ${count(j)} de 3 estrelas" ${j === focus ? 'aria-current="step"' : ''}`,
-     )
-   })
-   .join('')}</div></section>`,
-   )
-   .join('')}</div>`
-    if (vision)
-      $('trail')
-        .querySelector('.tabs')
-        .insertAdjacentHTML(
-          'beforeend',
-          btn('finder', ico('Search') + 'Buscar', 'vSearch') +
-            (realizador
-              ? btn('goalsR', ico('Compass') + 'Por objetivo') +
-                btn('reviewRI', ico('Target') + 'Revisão')
-              : '') +
-            (!adultAdvanced && visionAdvanced
-              ? btn(
-                  'reviewVA',
-                  ico('Target') + 'Revisão',
-                  'goReview',
-                  title('Revisão em 20 questões'),
-                )
-              : '') +
-            btn('projects', ico('BookOpen') + 'Meu projeto', 'vHub'),
-        )
-    notebook?.study?.map()
-    $('trail').scrollTop = scrolls[t]
-    if (total === 144) $('trail').querySelector('.score').classList.add('complete')
-    if (returning) {
-      const cur = $('trail').querySelector('.stop[data-do="enter:' + n + '"]')
-      cur?.focus({ preventScroll: true })
-      cur?.scrollIntoView({ block: 'nearest' })
-    } else if (root.activeElement !== document.body)
-      $('trail')
-        .querySelector('[data-do="page:' + t + '"]')
-        ?.focus({ preventScroll: true })
-  }
+  const tema = (j) => (partes.filter((inicio) => inicio <= j).length - 1) % 5
   function enter(j, i) {
     bonus = false
-    if (!$('trail').hidden) scrolls[tab] = $('trail').scrollTop
     silence()
     clearTimeout(timer)
-    demo = false
+    demo = abrindo = false
+    const primeiraVez = range3.every((q) => !won(j, q) && !book.draft[j + '-' + q])
     n = j
-    tab = n > 24 ? 1 : 0
     r = i ?? resume(n)
     m = model(
       games[n - 1].rounds[r],
@@ -1508,11 +1279,11 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
       vision && !advanced,
     )
     usarEscalaDoJogo(host.tier, m.kind, n)
-    exploring = false
+    exploring = festa = false
+    antes = null
     marks = []
     gapMode = !advanced && n === 44 && r === 1
-    frame.dataset.theme = jump(n)
-    $('trail').hidden = true
+    frame.dataset.theme = tema(n)
     $('play').hidden = false
     reset(false)
     const prev = book.draft[key()]
@@ -1568,8 +1339,13 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
     }
     host.onRound?.(r)
     paint()
-    $('play').scrollTop = 0
+    aoTopo()
+    if (primeiraVez && quadro) startDemo(true)
     if (!field) $('back').focus({ preventScroll: true })
+  }
+  function aoTopo() {
+    $('play').scrollTop = 0
+    if (quadro && $('palco')) $('palco').scrollTop = 0
   }
   function reset(draw = true) {
     chosen = reason = -1
@@ -2367,49 +2143,126 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
       '</b></div>'
     )
   }
-  function paint() {
-    if (vision) $('play').dataset.state = demo ? 'demo' : phase
-    const [board, extra] = bench(),
-      [name] = DATA[n - 1],
+  // O que fica na mesa: a montagem ou, na segunda pergunta, o caso que a pessoa conferiu.
+  const mesa = (board) =>
+    phase === 'why' ? evidence() : phase === 'win' && fala.segunda() ? summary() : board
+  const noExemplo = (extra) => '<div class="demoDetail" inert>' + extra + '</div>'
+  function lado(extra) {
+    const wonNow = phase === 'win',
+      isWhy = phase === 'why'
+    return proof?.gateRI()
+      ? proof.proofSide()
+      : isWhy
+        ? `<div class="choices" role="group" aria-label="${escapeText(m.ask).replaceAll('"', '&quot;')}">${reasons()
+            .map((v, i) => btn('why:' + i, v, bg(reason === i), pr(reason === i)))
+            .join('')}</div>`
+        : wonNow
+          ? `<h2>${Object.keys(book.done).length === 144 ? 'Mapa completo · 144 estrelas!' : count(n) === 3 ? 'Atividade completa!' : realizador ? 'Etapa concluída' : 'Você conseguiu!'}</h2><div>${painelDoAcerto(m, fala.segunda(), vocab[n][1])}</div>${prediction(true) || (['link', 'race', 'trade'].includes(m.kind) || m.turn || r === 2 ? '' : extra)}${btn('map', ico('Map') + ' Voltar ao mapa', 'example')}`
+          : `<h2>${m.goal}</h2>${extra}${r === 1 && !record && !msg ? btn('forecastPage', ico('BookOpen') + (logbook().guess ? ' Rever previsão' : ' Fazer previsão'), 'example predict') : ''}${record && record !== snapshot() && !['review', 'link', 'ledger', 'pair', 'inspect'].includes(m.kind) ? '<small class="previous">Última tentativa · ' + record + '</small>' : ''}`
+  }
+  /** Dentro de uma aula: a tela dos vídeos gravados. */
+  function paintNaAula(board, extra) {
+    const [name] = DATA[n - 1],
       wonNow = phase === 'win',
       isWhy = phase === 'why',
       pedido = isWhy ? forwardMsg() : ''
-    const active = root.activeElement?.dataset?.do,
-      scroll = $('play').scrollTop
     $('play').innerHTML = `<div class="top">
  ${btn('map', ico('ArrowLeft'), '', title('Voltar ao mapa') + ' id="back"')}
  <div class="identity"><span id="no">${n}</span><div class="labels"><span class="libraryName">${nome.title}</span><h1>${name}</h1></div></div>
  <div id="progress"><div class="stars">${range3.map((i) => (i ? '<i></i>' : '') + btn('level:' + i, ico('Star'), (won(n, i) ? 'won ' : '') + (i === r ? 'current' : ''), title('Estrela ' + (i + 1) + ' · ' + levels[i] + (won(n, i) ? ' · conquistada' : '')) + (i === r ? ' aria-current="step"' : ''))).join('')}</div></div>
  ${btn('adult', ico(realizador ? 'CircleHelp' : 'Users'), '', title(realizador ? 'Como praticar' : 'Para a família') + ' id="adultButton"')}${btn('listen', ico('Volume2') + '<span>Ouvir</span>', '', title('Ouvir a atividade') + ' id="audio"')}</div>
  <div class="talk">${btn('prompt', pic(wonNow ? 'zwin' : tone === 'warn' ? 'zlook' : 'ztalk'), '', title('Ouvir a missão'))}<div id="speech" class="${tone}" aria-live="off">${demo ? '<span>' + (innerWidth < 741 ? demoText() : m.q) + '</span>' : fala.balao()}${btn('voice', ico('Volume2'), '', title('Ouvir o Zappy') + ' id="readagain"')}</div></div>
- <article><div id="inside"><div id="work" data-phase="${phase}" ${!isWhy && (wonNow || demo) ? 'inert' : ''}>${isWhy ? evidence() : wonNow && fala.segunda() ? summary() : board}</div>
+ <article><div id="inside"><div id="work" data-phase="${phase}" ${!isWhy && (wonNow || demo) ? 'inert' : ''}>${mesa(board)}</div>
  <div class="side"><div class="meta">${demo ? 'Exemplo · ' + (stage + 1) + ' de 4' : wonNow ? '★ Estrela conquistada' : isWhy ? (pedido ? 'Investigar' : 'Segunda pergunta') : r + 1 + ' de 3 · ' + levels[r]}${!demo && !wonNow && !isWhy ? btn('demo', ico('Play') + ' Ver exemplo', 'example') : ''}</div>
- ${
-   demo
-     ? demoPanel() + '<div class="demoDetail" inert>' + extra + '</div>'
-     : proof?.gateRI()
-       ? proof.proofSide()
-       : isWhy
-         ? `<div class="choices" role="group" aria-label="${escapeText(m.ask).replaceAll('"', '&quot;')}">${reasons()
-             .map((v, i) => btn('why:' + i, v, bg(reason === i), pr(reason === i)))
-             .join('')}</div>`
-         : wonNow
-           ? `<h2>${Object.keys(book.done).length === 144 ? 'Mapa completo · 144 estrelas!' : count(n) === 3 ? 'Atividade completa!' : realizador ? 'Etapa concluída' : 'Você conseguiu!'}</h2><div>${painelDoAcerto(m, fala.segunda(), vocab[n][1])}</div>${prediction(true) || (['link', 'race', 'trade'].includes(m.kind) || m.turn || r === 2 ? '' : extra)}${btn('map', ico('Map') + ' Voltar ao mapa', 'example')}`
-           : `<h2>${m.goal}</h2>${extra}${r === 1 && !record && !msg ? btn('forecastPage', ico('BookOpen') + (logbook().guess ? ' Rever previsão' : ' Fazer previsão'), 'example predict') : ''}${record && record !== snapshot() && !['review', 'link', 'ledger', 'pair', 'inspect'].includes(m.kind) ? '<small class="previous">Última tentativa · ' + record + '</small>' : ''}`
-}</div></div></article>
+ ${demo ? demoPanel() + noExemplo(extra) : lado(extra)}</div></div></article>
  <div class="bottom">${demo ? btn('endDemo', 'Minha vez ' + ico('ArrowRight'), 'primary', 'id="check"') : btn('words', ico('BookOpen') + '<span class="labText">Caderno</span>', '', title('Caderno de investigação') + ' id="notebook"') + btn('hint', ico('Lightbulb'), '', title('Dica') + ' id="bulb"') + btn('restart', ico('RotateCcw'), '', title('Recomeçar') + ' id="retry"') + (!wonNow ? btn('undo', ico('Undo2'), '', title(isWhy ? 'Rever montagem' : 'Desfazer') + (historyList.length || isWhy ? '' : ' disabled')) : '') + btn(wonNow ? 'next' : 'check', wonNow ? nextLabel() + ' ' + ico('ArrowRight') : ico('Check') + ' Conferir', 'primary ' + (wonNow ? 'passed' : ''), 'id="check"')}</div>`
+  }
+  /** O botão principal diz o passo que falta: comparar, investigar ou conferir. */
+  function passoDaVez() {
+    if (exploring) return { nome: 'Voltar ao resultado', icone: 'voltar' }
+    if (proof?.gateRI()) return { nome: 'Comparar dados', icone: 'laboratorio', marca: 'data-pair' }
+    if (visionAdvanced && phase === 'why' && r === 2 && !logbook().verified)
+      return { nome: 'Investigar', icone: 'laboratorio' }
+    return null
+  }
+  /** Na biblioteca: o que o design system desenha em volta do palco. */
+  const emVolta = () =>
+    telaDoQuadro({
+      parte: partes.filter((inicio) => inicio <= n).length - 1,
+      nome: DATA[n - 1][0],
+      caderno: 'diario',
+      registro: realizador,
+      rodada: r,
+      nomesDasRodadas: levels,
+      estrelas: range3.map((i) => won(n, i)),
+      exemplo: demo && {
+        passo: stage + 1,
+        de: 4,
+        fala: falaDoExemplo(),
+        pausado: paused,
+        abertura: abrindo,
+      },
+      temExemplo: !demo && phase === 'work',
+      ganhou: phase === 'win',
+      segundaPergunta: phase === 'why',
+      ...fala.noQuadro(),
+      podeDesfazer: phase === 'why' || historyList.length > 0,
+      recomecou: !!antes && phase === 'work' && !msg && same(S, m.init),
+      semRecomecar: bonus,
+      acao: passoDaVez(),
+      fim: festa && {
+        temProxima: nextLabel() !== 'Ver mapa',
+        proxima: nextLabel() === 'Ver objetivo' ? 'Ver objetivo' : 'Próxima parada',
+      },
+    })
+  function pintarQuadro(board, extra) {
+    const ganhou = phase === 'win',
+      segunda = phase === 'why'
+    quadro.pintar(
+      emVolta(),
+      palcoDoQuadro({
+        fase: phase,
+        parado: !segunda && (ganhou || demo),
+        mesa: mesa(board),
+        rotulo: demo
+          ? 'Exemplo'
+          : exploring
+            ? 'Teste livre'
+            : ganhou
+              ? 'Estrela conquistada'
+              : segunda
+                ? forwardMsg()
+                  ? 'Investigar'
+                  : 'Segunda pergunta'
+                : levels[r],
+        lado: demo
+          ? '<h2>' + m.goal + '</h2>' + (vision ? viChange() : '') + noExemplo(extra)
+          : lado(extra),
+      }),
+    )
+  }
+  function paint() {
+    if (vision) $('play').dataset.state = demo ? 'demo' : phase
+    const [board, extra] = bench(),
+      wonNow = phase === 'win',
+      isWhy = phase === 'why'
+    const active = root.activeElement?.dataset?.do,
+      scroll = $('play').scrollTop
+    if (field) paintNaAula(board, extra)
+    else pintarQuadro(board, extra)
+    if (festa) return
     progressHint()
     if (field) {
       $('back').hidden = $('progress').hidden = true
       $('check').hidden = !demo && (!m.proof || isWhy)
       if (!demo && m.proof && !isWhy) $('check').textContent = 'Explicar'
     }
-    if (exploring && !demo) {
+    if (field && exploring && !demo) {
       $('check').textContent = 'Voltar ao resultado'
       $('play').querySelector('.meta').firstChild.textContent = 'Teste livre · ★ conquistada'
     }
 
-    if (wonNow) $('bulb').hidden = true
+    if (field && wonNow) $('bulb').hidden = true
     const side = root.querySelector('#play .side')
     if (!advanced && !demo && phase === 'work' && r === 1 && (n === 2 || n === 22)) {
       const extraBtn = btn(
@@ -2446,11 +2299,13 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
           'beforebegin',
           btn('practiceRI:' + n + ':' + r, 'Prática do tema', 'example'),
         )
-      row.insertAdjacentHTML(
-        'beforebegin',
-        btn('restart', ico('RotateCcw') + ' Refazer estrela', 'example replay'),
-      )
-      $('retry').hidden = true
+      // Com as três estrelas, "Jogar de novo" está na festa.
+      if (field || count(n) < 3)
+        row.insertAdjacentHTML(
+          'beforebegin',
+          btn('restart', ico('RotateCcw') + ' Refazer estrela', 'example replay'),
+        )
+      if (field) $('retry').hidden = true
     }
     if (
       !demo &&
@@ -2500,13 +2355,15 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
     }
     if (bonus && isWhy) {
       side.querySelector('.meta').firstChild.textContent = 'Outro cenário · ★ conquistada'
-      $('retry').hidden = true
+      if (field) $('retry').hidden = true
       side.insertAdjacentHTML('beforeend', btn('returnVI', 'Voltar ao resultado', 'example'))
     }
     if (proof?.gateRI()) {
-      $('check').hidden = false
-      $('check').innerHTML = ico('Search') + ' Comparar dados'
-      $('check').setAttribute('data-pair', '')
+      if (field) {
+        $('check').hidden = false
+        $('check').innerHTML = ico('Search') + ' Comparar dados'
+        $('check').setAttribute('data-pair', '')
+      }
     } else if (proof && isWhy && r === 2) {
       if (innerWidth < 741)
         $('work').innerHTML =
@@ -2571,7 +2428,7 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
     if (!demo && r === 1 && m.kind !== 'lab' && (historyList.length || !same(S, m.init))) {
       const entryPoint = root.querySelector('.predict')
       if (entryPoint) entryPoint.dataset.do = 'words'
-      if (entryPoint && (matchMedia('(max-width:740px)').matches || innerHeight >= 800))
+      if (entryPoint && (quadro || matchMedia('(max-width:740px)').matches || innerHeight >= 800))
         entryPoint.innerHTML = ico('BookOpen') + ' Anotar resultado'
       else entryPoint?.remove()
     }
@@ -2615,11 +2472,13 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
       const el = opened || find(active) || find(counterpart) || find(next) || find('endDemo')
       if (el && !el.closest('[inert]')) el.focus({ preventScroll: true })
     }
-    if (demo && stage === 3) {
+    if (field && demo && stage === 3) {
       const b = $('play').querySelector('[data-do="tell"]')
       b.innerHTML = ico('Volume2') + ' Ouvir'
       b.setAttribute('aria-label', 'Ouvir o último passo')
     }
+    // O mapa já está na barra e na festa: aqui ele só marcava o lugar dos outros botões.
+    if (quadro) side.querySelector('button[data-do=map]')?.remove()
     if (!demo && phase === 'win') {
       const actions = document.createElement('div')
       actions.className = 'endActions'
@@ -2661,7 +2520,7 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
       root.querySelector('.side h2')?.scrollIntoView({ block: 'nearest' })
     if (phase === 'win' && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
       root
-        .querySelector('.stars .current svg')
+        .querySelector('.stars .current svg, .kz-rodadas__uma[aria-current] svg')
         ?.animate(
           [
             { transform: 'scale(.7)' },
@@ -2673,6 +2532,15 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
     }
   }
 
+  /** Enquanto a resposta vai e volta, o botão diz "Conferindo". */
+  async function conferindo(pedir) {
+    quadro?.conferindo(true)
+    try {
+      return await pedir()
+    } finally {
+      quadro?.conferindo(false)
+    }
+  }
   function check() {
     if (proof?.gateRI()) return run('tryIt')
     if (visionAdvanced && phase === 'why' && r === 2 && !logbook().verified && !exploring)
@@ -2707,7 +2575,7 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
       clearTimeout(delay)
       await queue.catch(() => {})
       const play = makePlay(),
-        reply = await host.submit(r, play)
+        reply = await conferindo(() => host.submit(r, play))
       if (life.signal.aborted) return
       dirty = false
       marks = reply.marks || []
@@ -2775,6 +2643,7 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
       if ((vision || advanced) && demo && m.kind === 'review' && stage === 3) S[2] = 1
     }
     if (S.join() !== old.join()) {
+      antes = null
       historyList.push(old)
       if (historyList.length > 50) historyList.shift()
     }
@@ -3034,9 +2903,32 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
             .join('') +
           '</fieldset>'
         : ''
-    $('library').innerHTML =
-      `<div class="wordTitle">${pic(DATA[n - 1][1])}<div><small>Caderno de investigação · ${levels[r]}</small><h2 id="word" tabindex="-1" autofocus>${word}</h2></div></div><p>${definition}</p><div class="notepad">${example}</div><section class="journal">${phase === 'win' ? prediction(true) : prediction()}${checklist}<label for="hyp">Minha previsão ou explicação</label><small>Use dados fictícios. O texto fica nesta aba e não vale pontos.</small><textarea rows="2" maxlength="280" id="hyp" placeholder="${r === 2 ? 'Minha decisão foi… A evidência é… Eu mudaria se…' : n === 22 ? 'Quais condições eu verificaria e por quê?' : 'Se eu mudar… espero que… porque…'}"></textarea><div class="memo"><strong>${snapshot()}</strong>${btn('recordTest', 'Registrar teste', 'example')}</div><small class="keepTwo">Os dois últimos testes ficam aqui. Para comparar, mude só um dado.</small><ol id="savedTests" aria-label="Meus dois últimos testes" aria-live="polite"></ol><div id="compareNote" role="status"></div>${btn('clearTest', 'Excluir último teste', '', 'id="clearTest"')}</section><div class="wordActions">${btn('readWord', ico('Volume2') + ' Ouvir') + btn('close', 'Voltar', 'primary')}</div>`
-    $('library').setAttribute('aria-label', 'Caderno de investigação')
+    if (quadro)
+      quadro.abrir(
+        diarioDeTestes(() => ({
+          palavra: vocab[n],
+          rodada: r + 1 + ' · ' + levels[r],
+          previsao: prediction(phase === 'win'),
+          extra: checklist,
+          rotulo: 'Minha previsão ou explicação',
+          ajuda: 'Use dados fictícios. O texto fica nesta aba e não vale pontos.',
+          dica:
+            r === 2
+              ? 'Minha decisão foi… A evidência é… Eu mudaria se…'
+              : n === 22
+                ? 'Quais condições eu verificaria e por quê?'
+                : 'Se eu mudar… espero que… porque…',
+          texto: logbook().text,
+          testes: testesGuardados(logbook(), { aberta: phase === 'work', mesa: S }),
+          agora: snapshot(),
+          jaGuardado: logbook().trials?.at(-1)?.join() === S.join(),
+          nota: 'Os dois últimos testes ficam aqui. Para comparar, mude só um dado.',
+        })),
+      )
+    else
+      $('library').innerHTML =
+        `<div class="wordTitle">${pic(DATA[n - 1][1])}<div><small>Caderno de investigação · ${levels[r]}</small><h2 id="word" tabindex="-1" autofocus>${word}</h2></div></div><p>${definition}</p><div class="notepad">${example}</div><section class="journal">${phase === 'win' ? prediction(true) : prediction()}${checklist}<label for="hyp">Minha previsão ou explicação</label><small>Use dados fictícios. O texto fica nesta aba e não vale pontos.</small><textarea rows="2" maxlength="280" id="hyp" placeholder="${r === 2 ? 'Minha decisão foi… A evidência é… Eu mudaria se…' : n === 22 ? 'Quais condições eu verificaria e por quê?' : 'Se eu mudar… espero que… porque…'}"></textarea><div class="memo"><strong>${snapshot()}</strong>${btn('recordTest', 'Registrar teste', 'example')}</div><small class="keepTwo">Os dois últimos testes ficam aqui. Para comparar, mude só um dado.</small><ol id="savedTests" aria-label="Meus dois últimos testes" aria-live="polite"></ol><div id="compareNote" role="status"></div>${btn('clearTest', 'Excluir último teste', '', 'id="clearTest"')}</section><div class="wordActions">${btn('readWord', ico('Volume2') + ' Ouvir') + btn('close', 'Voltar', 'primary')}</div>`
+    if (field) $('library').setAttribute('aria-label', 'Caderno de investigação')
     for (const c of $('library').querySelectorAll('[data-audit]'))
       c.onchange = () => {
         logbook().audit ??= [false, false, false, false]
@@ -3081,6 +2973,7 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
       }
     }
     showTests()
+    if (!field) return
     $('library').showModal()
     $('library').scrollTop = 0
   }
@@ -3096,14 +2989,36 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
         ico('BookOpen') + (logbook().guess ? ' Rever previsão' : ' Fazer previsão')
   })
   function adult() {
+    if (quadro)
+      return quadro.abrir(
+        adultoDasMaiores({
+          registro: realizador,
+          helena: host.artes?.helena,
+          jogo: DATA[n - 1][0],
+          seAprende: DATA[n - 1][4].replace(
+            'Distinguir funções e condições: ',
+            'Investigue as condições de ',
+          ),
+          rodada: r,
+          nomeDaRodada: levels[r],
+          estrelas: count(n),
+          pergunta: m.ask,
+          noMapa:
+            'No mapa, toque em Todas as paradas para ver as atividades em andamento. Na pergunta final da terceira estrela, compare uma mudança ou consulte pistas e guarde a descoberta no diário. ',
+        }),
+      )
     const heading = realizador ? 'Como praticar' : 'Para a família'
     $('library').setAttribute('aria-label', heading)
     $('library').innerHTML =
-      `<h2>${heading}</h2><strong>${n}. ${DATA[n - 1][3]}</strong><p>${DATA[n - 1][4].replace('Distinguir funções e condições: ', 'Investigue as condições de ')}</p><p><b>${realizador ? 'Para pensar' : 'Para conversar'}</b><br>${r === 2 ? m.ask : r === 1 ? 'Que dado você mudou? O que seria preciso verificar fora desta simulação?' : 'Quais são as restrições? Existe outro jeito de cumprir o objetivo?'}</p><p>No caderno, registre uma previsão. Mude uma condição, guarde dois testes e compare. Vale mostrar, falar ou escrever a explicação.</p><p>No mapa, toque no total de estrelas para ver as atividades em andamento. Na pergunta final da terceira estrela, compare uma mudança ou consulte pistas e guarde a descoberta no caderno. A lâmpada dá uma pista, a seta curva desfaz e a seta circular recomeça o desafio. Nas simulações, use Guardar teste e mude um dado para comparar. Ouvir lê a atividade em voz alta.</p><small>Simulação educativa com valores fictícios. O texto livre do caderno fica nesta aba.</small>${btn('close', 'Voltar à atividade', 'primary')}`
+      `<h2>${heading}</h2><strong>${n}. ${DATA[n - 1][3]}</strong><p>${DATA[n - 1][4].replace('Distinguir funções e condições: ', 'Investigue as condições de ')}</p><p><b>${realizador ? 'Para pensar' : 'Para conversar'}</b><br>${r === 2 ? m.ask : r === 1 ? 'Que dado você mudou? O que seria preciso verificar fora desta simulação?' : 'Quais são as restrições? Existe outro jeito de cumprir o objetivo?'}</p><p>No caderno, registre uma previsão. Mude uma condição, guarde dois testes e compare. Vale mostrar, falar ou escrever a explicação.</p><p>No mapa, toque em Todas as paradas para ver as atividades em andamento. Na pergunta final da terceira estrela, compare uma mudança ou consulte pistas e guarde a descoberta no caderno. A lâmpada dá uma pista, a seta curva desfaz e a seta circular recomeça o desafio. Nas simulações, use Guardar teste e mude um dado para comparar. Ouvir lê a atividade em voz alta.</p><small>Simulação educativa com valores fictícios. O texto livre do caderno fica nesta aba.</small>${btn('close', 'Voltar à atividade', 'primary')}`
     $('library').showModal()
     $('library').scrollTop = 0
   }
   function showTests() {
+    if (quadro) {
+      quadro.atualizar()
+      return compareLog()
+    }
     $('savedTests').replaceChildren(
       ...logbook().tests.map((t, i) => {
         const li = document.createElement('li'),
@@ -3126,6 +3041,19 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
     $('compareNote').textContent = ''
     $('clearTest').hidden = !logbook().tests.length
     compareLog()
+  }
+  function guardarAntes() {
+    const entry = structuredClone(logbook())
+    antes = { S, first, phase, reason, historyList, msg, tone, record, gapMode, entry }
+  }
+  function desfazerRecomecar() {
+    if (!antes) return
+    book.entries[key()] = { ...antes.entry, text: logbook().text }
+    ;({ S, first, phase, reason, historyList, msg, tone, record, gapMode } = antes)
+    antes = null
+    keepCase()
+    save()
+    paint()
   }
   function run(str) {
     if (busy) return
@@ -3209,14 +3137,6 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
       return trialTools()
     }
     if (str === 'readFile' || str === 'capture') return
-    if (str === 'summaryMap') {
-      silence()
-      return openSummary()
-    }
-    if (str.startsWith('resumeGame:')) {
-      $('library').close()
-      return transact(() => host.open(+str.split(':')[1]))
-    }
     if (str === 'resetTry') return
     if (str.startsWith('forecast:') && phase === 'work') {
       const j = +str.slice(-1),
@@ -3251,16 +3171,17 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
       entry.trials?.pop()
       save()
       showTests()
-      $('library').querySelector('[data-do=recordTest]').textContent = 'Registrar teste'
+      if (field) $('library').querySelector('[data-do=recordTest]').textContent = 'Registrar teste'
       return
     }
     if (str === 'recordTest') {
       const same = !stash()
       showTests()
       save()
-      $('library').querySelector('[data-do="recordTest"]').textContent = same
-        ? 'Já registrado'
-        : 'Registrado ✓'
+      if (field)
+        $('library').querySelector('[data-do="recordTest"]').textContent = same
+          ? 'Já registrado'
+          : 'Registrado ✓'
       return
     }
     const [a, b, c] = str.split(':'),
@@ -3335,19 +3256,9 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
     }
     silence()
     if (a === 'map') return leave()
-    if (a === 'page') {
-      menu(i)
-      return $('trail')
-        .querySelector('[data-do="page:' + i + '"]')
-        .focus({ preventScroll: true })
-    }
-    if (a === 'enter') {
-      notebook?.study?.navigate(i)
-      return transact(() => host.open(i))
-    }
     if (a === 'level') {
       if (demo) endDemo(true)
-      if (i === r || field) return
+      if ((i === r && !festa) || field) return
       return transact(async () => {
         await flush()
         enter(n, i)
@@ -3382,14 +3293,6 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
     )
       return say(fala.partes())
     if (a === 'listen') {
-      if (realizador && !$('trail').hidden)
-        return say(
-          'No mapa, escolha uma atividade, um objetivo ou a revisão. Você também pode abrir seu projeto.',
-        )
-      if (!$('trail').hidden)
-        return say(
-          'Escolha uma atividade no mapa. Cada uma tem três estrelas. Você pode começar por qualquer uma.',
-        )
       return say(
         phase === 'why'
           ? [
@@ -3411,14 +3314,20 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
       return say(a === 'prompt' ? fala.pergunta() : fala.partes())
     if (a === 'endDemo') return endDemo(true)
     if (a === 'againDemo') {
-      const voice = narrated
+      const voice = narrated,
+        abertura = abrindo
       endDemo(false)
-      startDemo()
+      startDemo(abertura)
       if (voice) run('tell')
       return
     }
     if (demo) return
     if (a === 'demo') return startDemo()
+    if (a === 'next' && quadro && count(n) === 3 && !festa) {
+      festa = true
+      paint()
+      return root.querySelector('.kz-fim h2')?.focus({ preventScroll: true })
+    }
     if (a === 'next' && realizador && !host.noNext && count(n) === 3) {
       const next = notebook.study.routeNext()
       if (next) {
@@ -3468,7 +3377,7 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
       if (a === 'variant') $('play').scrollTop = 0
       else if (innerWidth < 741)
         root.querySelector('.pinCard')?.scrollIntoView({ block: 'nearest' })
-      announceRead('Teste guardado no caderno. Altere um dado para comparar.')
+      announceRead(`Teste guardado no ${DIARIO}. Altere um dado para comparar.`)
       return
     }
     if (a === 'unpin') {
@@ -3479,6 +3388,7 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
     }
     if (a === 'restart') {
       if (phase === 'win') return transact(() => host.restart())
+      guardarAntes()
       if (adultAdvanced && r === 2) notebook.adult.restore(0)
       if (visionAdvanced)
         logbook().verified = logbook().lastVerified = logbook().previousVerified = false
@@ -3489,9 +3399,10 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
       logbook().pin = false
       if (r === 1) logbook().guess = null
       reset()
-      $('play').scrollTop = 0
+      aoTopo()
       return
     }
+    if (a === 'undoRestart') return desfazerRecomecar()
     if (a === 'undo') {
       if (phase === 'why') {
         phase = 'work'
@@ -3602,7 +3513,7 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
   let paused = false,
     narrated = false
   const demoText = () => m.lines[stage]
-  function startDemo() {
+  function startDemo(abertura = false) {
     saved = {
       S,
       first,
@@ -3619,7 +3530,8 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
     }
     demo = true
     stage = 0
-    paused = false
+    // Na abertura quem passa os passos é a pessoa.
+    paused = abrindo = abertura
     narrated = false
     if (m.curve) gapMode = !visionAdvanced
     if (m.training && m.kind !== 'review') {
@@ -3659,7 +3571,7 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
   function showStep() {
     clearTimeout(timer)
     if (!demo) return
-    if (innerWidth < 741) $('speech').querySelector('span').textContent = demoText()
+    if (field && innerWidth < 741) $('speech').querySelector('span').textContent = demoText()
     $('announce').textContent = 'Exemplo. ' + demoText()
     if (narrated && !paused) {
       const step = stage
@@ -3692,7 +3604,7 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
   function endDemo(redraw) {
     silence()
     clearTimeout(timer)
-    demo = false
+    demo = abrindo = false
     ;({ S, first, phase, historyList, msg, tone, reason, record, chosen, m, gapMode } = saved)
     if (redraw) {
       paint()
@@ -3700,12 +3612,16 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
       $('play').querySelector('[data-do="demo"]')?.focus({ preventScroll: true })
     }
   }
+  const falaDoExemplo = () =>
+    advanced && m.kind === 'review' && stage === 0
+      ? 'Vamos testar duas frases e trocar a que não combina com os dados.'
+      : demoText()
   function demoPanel() {
     return `<div class="demoBox"><div class="demoHead"><div class="demoProgress">${range(4)
       .map((k) => '<i class="' + (k <= stage ? 'done' : '') + '"></i>')
       .join(
         '',
-      )}</div>${btn('tell', ico('Volume2') + (narrated ? ' Com voz' : ' Narrar'), narrated ? 'narrating' : '', pr(narrated) + title(narrated ? 'Com voz · Desligar narração do exemplo' : 'Narrar o exemplo passo a passo'))}</div><h2>${advanced && m.kind === 'review' && stage === 0 ? 'Vamos testar duas frases e trocar a que não combina com os dados.' : demoText()}</h2>${vision ? viChange() : ''}<div class="move demoKeys">${btn('demoPrev', ico('ChevronLeft'), '', title('Passo anterior') + (!stage ? ' disabled' : ''))}${btn(stage === 3 ? 'againDemo' : 'pauseDemo', stage === 3 ? ico('RotateCcw') + ' Repetir' : paused ? ico('Play') + ' Seguir' : ico('Pause') + ' Pausar')}${btn('demoNext', ico('ChevronRight'), '', title('Próximo passo') + (stage === 3 ? ' disabled' : ''))}</div></div>`
+      )}</div>${btn('tell', ico('Volume2') + (narrated ? ' Com voz' : ' Narrar'), narrated ? 'narrating' : '', pr(narrated) + title(narrated ? 'Com voz · Desligar narração do exemplo' : 'Narrar o exemplo passo a passo'))}</div><h2>${falaDoExemplo()}</h2>${vision ? viChange() : ''}<div class="move demoKeys">${btn('demoPrev', ico('ChevronLeft'), '', title('Passo anterior') + (!stage ? ' disabled' : ''))}${btn(stage === 3 ? 'againDemo' : 'pauseDemo', stage === 3 ? ico('RotateCcw') + ' Repetir' : paused ? ico('Play') + ' Seguir' : ico('Pause') + ' Pausar')}${btn('demoNext', ico('ChevronRight'), '', title('Próximo passo') + (stage === 3 ? ' disabled' : ''))}</div></div>`
   }
   listen(document, 'visibilitychange', () => {
     if (document.hidden) {
@@ -3768,11 +3684,12 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
   })
   listen(root, 'keydown', (e) => {
     if (!busy && e.key === 'Escape' && !$('library').open && !$('play').hidden)
-      demo ? endDemo(true) : leave()
+      demo && endDemo(true)
   })
   const proof =
     realizador && !adultAdvanced
       ? mountEvidence({
+          DIARIO,
           $,
           ico,
           logbook,
@@ -3806,7 +3723,6 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
           reason = -1
         },
         mountStudy: realizador ? mountStudy : undefined,
-        menu,
         current: () => ({ n, m, phase, exploring }),
         logbook,
         keepCase,
@@ -3838,10 +3754,11 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
   function syncVI() {
     if (notebook && host.attemptId) notebook.sync(key(), logbook())
   }
-  if (host.screen === 'map') {
-    menu()
-    if (host.warning)
-      notice('Não foi possível carregar todas as estrelas. Seu progresso continua salvo.')
+  if (host.screen === 'janela') {
+    listen($('library'), 'close', () => {
+      if (!$('library').open) host.onFechar()
+    })
+    run(host.acao)
   } else enter(host.game, host.level)
   return {
     audio(active, failed) {

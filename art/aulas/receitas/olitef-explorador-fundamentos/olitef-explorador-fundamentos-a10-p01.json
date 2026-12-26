@@ -1,0 +1,538 @@
+{
+  "versao": 1,
+  "cenario": "clube-vila-rua",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 222,
+      "y": 135,
+      "escala": 1.1
+    },
+    {
+      "id": "debinha-crianca",
+      "x": 1651,
+      "y": 197,
+      "escala": 1.07,
+      "de": "Hoje a Vila",
+      "ate": "E Dedé vendeu"
+    },
+    {
+      "id": "dede-crianca",
+      "x": 683,
+      "y": 181,
+      "escala": 1.08,
+      "de": "E Dedé vendeu",
+      "ate": "Pense no pão"
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "clube-vila-jornalvila",
+      "id": "jornalvila",
+      "x": 756,
+      "y": 178,
+      "escala": 2.1,
+      "ate": "Hoje a Vila"
+    },
+    {
+      "arte": "clube-vila-cestavila",
+      "id": "cestavila",
+      "x": 575,
+      "y": 583,
+      "escala": 0.92,
+      "ate": "Hoje a Vila"
+    },
+    {
+      "arte": "clube-vila-dial",
+      "id": "dial",
+      "x": 1096,
+      "y": 543,
+      "escala": 2.38,
+      "ate": "Hoje a Vila"
+    },
+    {
+      "arte": "clube-vila-padoca",
+      "id": "padoca",
+      "x": 493,
+      "y": 234,
+      "escala": 0.9,
+      "de": "Hoje a Vila",
+      "ate": "A padaria fez"
+    },
+    {
+      "arte": "clube-vila-consertovila",
+      "id": "consertovila",
+      "x": 1080,
+      "y": 256,
+      "escala": 1.49,
+      "de": "Hoje a Vila",
+      "ate": "A padaria fez"
+    },
+    {
+      "arte": "clube-vila-forno",
+      "id": "forno",
+      "x": 684,
+      "y": 218,
+      "escala": 1.39,
+      "de": "A padaria fez",
+      "ate": "a oficina consertou"
+    },
+    {
+      "arte": "clube-vila-bread",
+      "id": "quentinho",
+      "x": 788,
+      "y": 384,
+      "escala": 2.56,
+      "de": "A padaria fez",
+      "ate": "a oficina consertou",
+      "mover": [
+        {
+          "em": {
+            "fala": "A padaria fez",
+            "offset": 0.82,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1088,
+          "y": 369,
+          "duracao": 0.63,
+          "arco": 29
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-pao-vapor",
+      "id": "pao-vapor",
+      "x": 1161,
+      "y": 344,
+      "escala": 1,
+      "de": "pão quentinho",
+      "ate": "a oficina consertou"
+    },
+    {
+      "arte": "clube-vila-bicicletavila",
+      "id": "bicicletavila",
+      "x": 689,
+      "y": 265,
+      "escala": 1.82,
+      "de": "a oficina consertou",
+      "ate": "E Dedé vendeu"
+    },
+    {
+      "arte": "clube-vila-chave-roda",
+      "id": "chave-roda",
+      "x": 788,
+      "y": 207,
+      "escala": 1.18,
+      "de": "a oficina consertou",
+      "ate": "Minha bicicleta",
+      "mover": [
+        {
+          "em": {
+            "fala": "a oficina consertou",
+            "offset": 0.18,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 760,
+          "y": 375,
+          "duracao": 0.66,
+          "arco": 25
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-luz-oficina",
+      "id": "luz-oficina",
+      "x": 1132,
+      "y": 184,
+      "escala": 1.36,
+      "de": "Minha bicicleta",
+      "ate": "E Dedé vendeu"
+    },
+    {
+      "arte": "clube-vila-amigo",
+      "id": "amigo",
+      "x": 1267,
+      "y": 177,
+      "escala": 1.38,
+      "de": "E Dedé vendeu",
+      "ate": "Pense no pão"
+    },
+    {
+      "arte": "clube-vila-ball",
+      "id": "venda",
+      "x": 806,
+      "y": 360,
+      "escala": 1.63,
+      "de": {
+        "fala": "E Dedé vendeu",
+        "offset": 0.33,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Pense no pão",
+      "mover": [
+        {
+          "em": "a bola que ele",
+          "x": 1360,
+          "y": 430,
+          "duracao": 0.72,
+          "arco": 122
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-pegar-bola",
+      "id": "pegar-bola",
+      "x": 1352,
+      "y": 559,
+      "escala": 1,
+      "de": "E Dedé vendeu",
+      "ate": "Pense no pão"
+    },
+    {
+      "arte": "clube-vila-bread",
+      "id": "caso-0",
+      "x": 483,
+      "y": 318,
+      "escala": 2.06,
+      "de": "Pense no pão",
+      "ate": "Já o pão"
+    },
+    {
+      "arte": "clube-vila-consertovila",
+      "id": "caso-1",
+      "x": 826,
+      "y": 318,
+      "escala": 1.35,
+      "de": "Pense no pão",
+      "ate": "Já o pão"
+    },
+    {
+      "arte": "clube-vila-ball",
+      "id": "caso-2",
+      "x": 1169,
+      "y": 318,
+      "escala": 2.06,
+      "de": "Pense no pão",
+      "ate": "Já o pão"
+    },
+    {
+      "arte": "clube-vila-antes-ontem",
+      "id": "antes-ontem",
+      "x": 1108,
+      "y": 589,
+      "escala": 0.95,
+      "de": {
+        "fala": "A bola porque",
+        "offset": 0.26,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Já o pão"
+    },
+    {
+      "arte": "clube-vila-bread",
+      "id": "novo",
+      "x": 652,
+      "y": 343,
+      "escala": 2.2,
+      "de": "Já o pão",
+      "ate": "A bicicleta já existia"
+    },
+    {
+      "arte": "clube-vila-consertovila",
+      "id": "feito",
+      "x": 1109,
+      "y": 353,
+      "escala": 1.26,
+      "de": "Já o pão",
+      "ate": "A bicicleta já existia"
+    },
+    {
+      "arte": "clube-vila-bicicletavila",
+      "id": "usada",
+      "x": 577,
+      "y": 245,
+      "escala": 1.54,
+      "de": "A bicicleta já existia",
+      "ate": "O pão é uma coisa"
+    },
+    {
+      "arte": "clube-vila-antes-ontem",
+      "id": "velha",
+      "x": 645,
+      "y": 641,
+      "escala": 1,
+      "de": "A bicicleta já existia",
+      "ate": "O pão é uma coisa"
+    },
+    {
+      "arte": "clube-vila-chave-roda",
+      "id": "chave",
+      "x": 1091,
+      "y": 163,
+      "escala": 1.42,
+      "de": "O que a oficina fez",
+      "ate": "O pão é uma coisa",
+      "mover": [
+        {
+          "em": {
+            "fala": "O que a oficina fez",
+            "offset": 0.44,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 961,
+          "y": 392,
+          "duracao": 0.79,
+          "arco": 49
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-bread",
+      "id": "bem",
+      "x": 581,
+      "y": 253,
+      "escala": 2.34,
+      "de": "O pão é uma coisa",
+      "ate": "Quando os adultos"
+    },
+    {
+      "arte": "clube-vila-consertovila",
+      "id": "trabalho",
+      "x": 1019,
+      "y": 248,
+      "escala": 1.56,
+      "de": "O conserto é um serviço",
+      "ate": "Quando os adultos"
+    },
+    {
+      "arte": "clube-vila-servico",
+      "id": "servico",
+      "x": 981,
+      "y": 561,
+      "escala": 1,
+      "de": "O conserto é um serviço",
+      "ate": "Quando os adultos"
+    },
+    {
+      "arte": "clube-vila-produzido",
+      "id": "produzido",
+      "x": 480,
+      "y": 155,
+      "escala": 1,
+      "de": "Quando os adultos"
+    },
+    {
+      "arte": "clube-vila-bread",
+      "id": "produto",
+      "x": 552,
+      "y": 315,
+      "escala": 1.65,
+      "de": "valor das coisas",
+      "mover": [
+        {
+          "em": {
+            "fala": "valor das coisas",
+            "offset": 0.11,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 561,
+          "y": 278,
+          "duracao": 0.43,
+          "arco": 17
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-consertovila",
+      "id": "servico-feito",
+      "x": 868,
+      "y": 302,
+      "escala": 1,
+      "de": "e dos serviços",
+      "mover": [
+        {
+          "em": {
+            "fala": "e dos serviços",
+            "offset": 0.12,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 859,
+          "y": 278,
+          "duracao": 0.47,
+          "arco": 16
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-revenda",
+      "id": "revenda",
+      "x": 1206,
+      "y": 155,
+      "escala": 1,
+      "de": "Quando os adultos",
+      "ate": "E o PIB conta"
+    },
+    {
+      "arte": "clube-vila-ball",
+      "id": "usado",
+      "x": 1343,
+      "y": 340,
+      "escala": 1.5,
+      "de": "Quando os adultos",
+      "ate": "E o PIB conta"
+    },
+    {
+      "arte": "clube-vila-pib",
+      "id": "pib",
+      "x": 635,
+      "y": 590,
+      "escala": 1,
+      "de": "esse número se chama"
+    },
+    {
+      "arte": "clube-vila-casas-renda",
+      "id": "casas-renda",
+      "x": 1154,
+      "y": 277,
+      "escala": 1,
+      "de": "E o PIB conta"
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "forno",
+      "plano": "detalhe",
+      "zoom": 1.53,
+      "centroX": 990,
+      "centroY": 468,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "A padaria fez",
+      "ate": "a oficina consertou",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca", "dede-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": 0.39,
+      "pose": "apresentar",
+      "segundos": 1.44
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": "Minha bicicleta",
+      "pose": "comemorar",
+      "segundos": 1.91
+    },
+    {
+      "ator": "dede-crianca",
+      "em": "E Dedé vendeu",
+      "pose": "apresentar",
+      "segundos": 2.13
+    },
+    {
+      "ator": "helena",
+      "em": "O que só mudou",
+      "pose": "escuta",
+      "segundos": 4.41,
+      "junto": true
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "A bola porque",
+        "offset": 0.32,
+        "vez": 1,
+        "fim": false
+      },
+      "pose": "apontar-d",
+      "segundos": 1.45,
+      "alvo": "caso-2"
+    },
+    {
+      "ator": "helena",
+      "em": "A bicicleta já existia",
+      "pose": "apontar-d",
+      "segundos": 1.66,
+      "alvo": "usada"
+    },
+    {
+      "ator": "helena",
+      "em": "um trabalho",
+      "pose": "apresentar",
+      "segundos": 2.48
+    },
+    {
+      "ator": "helena",
+      "em": "esse número se chama",
+      "pose": "apontar-d",
+      "segundos": 2.05,
+      "alvo": "pib"
+    },
+    {
+      "ator": "helena",
+      "em": "não conta quanto",
+      "pose": "pensar",
+      "segundos": 2.25
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "A padaria assou pão.",
+      "ilustracao": "quentinho"
+    },
+    {
+      "acao": "A oficina consertou uma bicicleta que já existia.",
+      "ilustracao": "chave-roda"
+    },
+    {
+      "acao": "A bola de Dedé troca de dono.",
+      "ilustracao": "venda"
+    },
+    {
+      "acao": "O trabalho do dia inclui o pão e o conserto.",
+      "ilustracao": "produzido"
+    },
+    {
+      "acao": "O valor da produção não informa quanto cada família recebeu.",
+      "ilustracao": "casas-renda"
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "debinha-crianca",
+      "fala": "Minha bicicleta ficou novinha!",
+      "tomada": "fala-debinha-exp-fin-10-bike",
+      "retiming": [
+        [0, 0],
+        [0.09, 0.09],
+        [0.39, 0.41],
+        [1.13, 1.33],
+        [1.32, 1.78],
+        [2.49, 1.88],
+        [2.75, 2.86],
+        [3.11, 3.11]
+      ]
+    }
+  ],
+  "som": {
+    "ambiente": "jardim",
+    "volume": 0.38,
+    "efeitos": []
+  }
+}

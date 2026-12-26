@@ -5,6 +5,7 @@ import {
   FAIXAS,
   MARGEM_NO_TABLET,
   NO_CELULAR,
+  NO_CELULAR_DEITADO,
   type NomeDaMedida,
   REGUA,
 } from './regua'
@@ -30,6 +31,20 @@ function bloco(seletor: string, linhas: string[], recuo = ''): string {
 /** A entrada vem antes de a plataforma saber a faixa: sem `data-band`, valem as medidas da Faísca. */
 function daFaixa(faixa: (typeof FAIXAS)[number]): string {
   return faixa === 'faisca' ? `:root,\n[data-band="${faixa}"]` : `[data-band="${faixa}"]`
+}
+
+/** As medidas que mudam de valor num tamanho de tela, nas sete faixas. */
+function noTamanho(tela: string, medidas: typeof NO_CELULAR): string {
+  const blocos = FAIXAS.map((faixa, i) =>
+    bloco(
+      daFaixa(faixa),
+      (Object.entries(medidas) as [NomeDaMedida, readonly number[]][]).map(
+        ([nome, v]) => `${REGUA[nome].variavel}: ${valor(nome, v[i] ?? 0)};`,
+      ),
+      '  ',
+    ),
+  )
+  return `@media ${tela} {\n${blocos.join('\n')}\n}`
 }
 
 /** O `regua.css` inteiro. Só propriedades personalizadas, sem camada: vale em qualquer `data-band`. */
@@ -78,15 +93,7 @@ export function reguaCss(): string {
   partes.push(
     `@media (width < 64rem) {\n${bloco('[data-band]', [`--fx-margem: ${valor('margem', MARGEM_NO_TABLET)};`], '  ')}\n}`,
   )
-  const celular = FAIXAS.map((faixa, i) =>
-    bloco(
-      daFaixa(faixa),
-      (Object.entries(NO_CELULAR) as [NomeDaMedida, readonly number[]][]).map(
-        ([nome, v]) => `${REGUA[nome].variavel}: ${valor(nome, v[i] ?? 0)};`,
-      ),
-      '  ',
-    ),
-  )
-  partes.push(`@media (width < 40rem) {\n${celular.join('\n')}\n}`)
+  partes.push(noTamanho('(width < 40rem)', NO_CELULAR))
+  partes.push(noTamanho('(height < 30rem) and (orientation: landscape)', NO_CELULAR_DEITADO))
   return `${partes.join('\n')}\n`
 }

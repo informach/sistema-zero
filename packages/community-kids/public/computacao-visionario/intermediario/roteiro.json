@@ -453,7 +453,7 @@
         {
           "desenho": "conexao",
           "passos": 1,
-          "acao": "Executar",
+          "acao": "Testar",
           "grupos": [
             {
               "nome": "Que teste falta?",

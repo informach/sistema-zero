@@ -5,6 +5,7 @@ import { AppRouterContext } from 'next/dist/shared/lib/app-router-context.shared
 import { useMemo } from 'react'
 import { createRoot } from 'react-dom/client'
 import { playerView } from './activity-player-view'
+import { naTela } from './atividade-na-tela'
 
 const router = {
   back() {},
@@ -24,7 +25,7 @@ const PROJECT = JSON.stringify({
  */
 function FakeWorkspace({ onRevision }: { onRevision: (saved: never) => void }) {
   return (
-    <div className="flex flex-col gap-2 rounded-2xl border border-border p-4">
+    <div className="flex flex-1 flex-col items-center justify-center gap-2 p-4">
       <p>Editor do Estúdio (dublê da prova)</p>
       <button
         type="button"
@@ -37,15 +38,20 @@ function FakeWorkspace({ onRevision }: { onRevision: (saved: never) => void }) {
   )
 }
 function FakePlay({ title }: { title: string }) {
-  return <p className="rounded-2xl border border-border p-4">Jogo: {title}</p>
+  return (
+    <div className="grid aspect-video place-items-center rounded-2xl bg-(--sz-ground)">
+      Jogo: {title}
+    </div>
+  )
 }
 
 function Fixture() {
   const api = useMemo(() => createActivityPlayerApi('/api/bibliotecas'), [])
   return (
     <AppRouterContext.Provider value={router as never}>
-      <main className="mx-auto max-w-5xl space-y-6 p-4 sm:p-8">
+      <main className="flex min-h-dvh flex-col">
         <ActivityPlayer
+          atividade={{ ...naTela, falar: { viewerId: null } }}
           initial={playerView()}
           api={api}
           workspace={FakeWorkspace as never}

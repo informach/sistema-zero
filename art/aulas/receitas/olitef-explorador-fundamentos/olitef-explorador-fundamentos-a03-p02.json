@@ -1,0 +1,516 @@
+{
+  "versao": 1,
+  "cenario": "clube-vila-rua",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 207,
+      "y": 136,
+      "escala": 1.12
+    },
+    {
+      "id": "dede-crianca",
+      "x": 1656,
+      "y": 208,
+      "escala": 1.02,
+      "de": "Dedé ganhou",
+      "ate": "Agora é a sua vez"
+    },
+    {
+      "id": "zappy",
+      "x": 446,
+      "y": 224,
+      "escala": 0.67,
+      "de": {
+        "fala": "Ih as fichas",
+        "offset": -0.42,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Quantas fichas"
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "clube-vila-coin",
+      "id": "reais",
+      "x": 733,
+      "y": 236,
+      "escala": 3.01,
+      "ate": "Dedé ganhou"
+    },
+    {
+      "arte": "clube-vila-duvida",
+      "id": "duvida",
+      "x": 1115,
+      "y": 341,
+      "escala": 1.52,
+      "ate": "Dedé ganhou"
+    },
+    {
+      "arte": "clube-vila-avo",
+      "id": "avo",
+      "x": 775,
+      "y": 157,
+      "escala": 1.12,
+      "de": "Dedé ganhou",
+      "ate": "anotar tudo"
+    },
+    {
+      "arte": "clube-vila-wallet",
+      "id": "bolso",
+      "x": 586,
+      "y": 632,
+      "escala": 1.63,
+      "de": "Dedé ganhou",
+      "ate": "Agora é a sua vez"
+    },
+    {
+      "arte": "clube-vila-registro",
+      "id": "registro",
+      "x": 598,
+      "y": 123,
+      "escala": 1,
+      "de": "anotar tudo",
+      "ate": "Na volta"
+    },
+    {
+      "arte": "clube-vila-entrou",
+      "id": "entrou",
+      "x": 657,
+      "y": 200,
+      "escala": 1,
+      "de": "de um lado",
+      "ate": "O que entra também"
+    },
+    {
+      "arte": "clube-vila-saiu",
+      "id": "saiu",
+      "x": 1156,
+      "y": 201,
+      "escala": 1,
+      "de": "do outro o que saiu",
+      "ate": "O que entra também"
+    },
+    {
+      "arte": "clube-vila-receita",
+      "id": "receita",
+      "x": 635,
+      "y": 196,
+      "escala": 1,
+      "de": "O que entra também",
+      "ate": "Na volta"
+    },
+    {
+      "arte": "clube-vila-despesa",
+      "id": "despesa",
+      "x": 1094,
+      "y": 198,
+      "escala": 1,
+      "de": "o que sai se chama",
+      "ate": "Na volta"
+    },
+    {
+      "arte": "clube-vila-registro-oito",
+      "id": "registro-oito",
+      "x": 654,
+      "y": 325,
+      "escala": 1,
+      "de": "de um lado",
+      "ate": "Na volta"
+    },
+    {
+      "arte": "clube-vila-orcamento",
+      "id": "orcamento",
+      "x": 859,
+      "y": 58,
+      "escala": 0.81,
+      "de": "Esse plano",
+      "ate": "No passeio o lanche"
+    },
+    {
+      "arte": "clube-vila-pao",
+      "id": "lanche",
+      "x": 1071,
+      "y": 300,
+      "escala": 1,
+      "de": "No passeio o lanche",
+      "ate": "Na volta"
+    },
+    {
+      "arte": "clube-vila-juice",
+      "id": "bebida",
+      "x": 1082,
+      "y": 435,
+      "escala": 0.98,
+      "de": "depois o suco",
+      "ate": "Na volta"
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "passeio-0",
+      "x": 800,
+      "y": 681,
+      "escala": 0.74,
+      "de": "Dedé ganhou",
+      "ate": "Agora é a sua vez"
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "passeio-1",
+      "x": 885,
+      "y": 681,
+      "escala": 0.74,
+      "de": "Dedé ganhou",
+      "ate": "Agora é a sua vez"
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "passeio-2",
+      "x": 970,
+      "y": 681,
+      "escala": 0.74,
+      "de": "Dedé ganhou",
+      "ate": "Agora é a sua vez"
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "passeio-3",
+      "x": 1055,
+      "y": 681,
+      "escala": 0.74,
+      "de": "Dedé ganhou",
+      "ate": "Na volta",
+      "mover": [
+        {
+          "em": {
+            "fala": "custou três fichas",
+            "offset": 0.11,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1192,
+          "y": 316,
+          "duracao": 0.48,
+          "arco": 41
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "passeio-4",
+      "x": 1140,
+      "y": 681,
+      "escala": 0.74,
+      "de": "Dedé ganhou",
+      "ate": "Na volta",
+      "mover": [
+        {
+          "em": {
+            "fala": "custou três fichas",
+            "offset": 0.54,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1280,
+          "y": 316,
+          "duracao": 0.48,
+          "arco": 41
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "passeio-5",
+      "x": 1225,
+      "y": 681,
+      "escala": 0.74,
+      "de": "Dedé ganhou",
+      "ate": "Na volta",
+      "mover": [
+        {
+          "em": {
+            "fala": "custou três fichas",
+            "offset": 0.97,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1368,
+          "y": 316,
+          "duracao": 0.48,
+          "arco": 41
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "passeio-6",
+      "x": 1310,
+      "y": 681,
+      "escala": 0.74,
+      "de": "Dedé ganhou",
+      "ate": "Na volta",
+      "mover": [
+        {
+          "em": {
+            "fala": "custou mais duas",
+            "offset": 0.1,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1192,
+          "y": 452,
+          "duracao": 0.48,
+          "arco": 41
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "passeio-7",
+      "x": 1395,
+      "y": 681,
+      "escala": 0.74,
+      "de": "Dedé ganhou",
+      "ate": "Na volta",
+      "mover": [
+        {
+          "em": {
+            "fala": "custou mais duas",
+            "offset": 0.57,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1280,
+          "y": 452,
+          "duracao": 0.48,
+          "arco": 41
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-soma-cinco",
+      "id": "soma-cinco",
+      "x": 1061,
+      "y": 561,
+      "escala": 0.91,
+      "de": "cinco E as fichas",
+      "ate": "Na volta"
+    },
+    {
+      "arte": "clube-vila-grupo-saldo",
+      "id": "grupo-saldo",
+      "x": 791,
+      "y": 661,
+      "escala": 1,
+      "de": "E as fichas que ficaram",
+      "ate": "Agora é a sua vez"
+    },
+    {
+      "arte": "clube-vila-saldo",
+      "id": "saldo",
+      "x": 399,
+      "y": 572,
+      "escala": 0.79,
+      "de": "nome saldo",
+      "ate": "Agora é a sua vez"
+    },
+    {
+      "arte": "clube-vila-caderno",
+      "id": "caderno",
+      "x": 1093,
+      "y": 195,
+      "escala": 1.13,
+      "de": "Na volta",
+      "ate": "Agora é a sua vez"
+    },
+    {
+      "arte": "clube-vila-tempo-grupos",
+      "id": "tempo-grupos",
+      "x": 480,
+      "y": 220,
+      "escala": 1,
+      "de": "Agora é a sua vez",
+      "ate": "Depois toque nas fichas"
+    },
+    {
+      "arte": "clube-vila-gastos",
+      "id": "gastos",
+      "x": 480,
+      "y": 202,
+      "escala": 1,
+      "de": "Depois toque nas fichas",
+      "ate": "Por fim leve"
+    },
+    {
+      "arte": "clube-vila-termos",
+      "id": "termos",
+      "x": 480,
+      "y": 231,
+      "escala": 1,
+      "de": "Por fim leve"
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "registro",
+      "plano": "detalhe",
+      "zoom": 1.31,
+      "centroX": 1022,
+      "centroY": 446,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "anotar tudo",
+      "ate": {
+        "fala": "Ih as fichas",
+        "offset": -0.42,
+        "vez": 1,
+        "fim": false
+      },
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca", "zappy"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "tempo-grupos",
+      "plano": "detalhe",
+      "zoom": 1.46,
+      "centroX": 1029,
+      "centroY": 452,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Primeiro ajude",
+      "ate": "Depois toque nas fichas",
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca", "zappy"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "gastos",
+      "plano": "detalhe",
+      "zoom": 1.46,
+      "centroX": 1029,
+      "centroY": 444,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Depois toque nas fichas",
+      "ate": "Por fim leve",
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca", "zappy"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "termos",
+      "plano": "detalhe",
+      "zoom": 1.46,
+      "centroX": 1029,
+      "centroY": 459,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Por fim leve",
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca", "zappy"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": "Quantas fichas",
+      "pose": "escuta",
+      "segundos": 2.86,
+      "junto": true
+    },
+    {
+      "ator": "dede-crianca",
+      "em": "Quantas fichas",
+      "pose": "pensar",
+      "segundos": 2.82,
+      "junto": true
+    },
+    {
+      "ator": "dede-crianca",
+      "em": "Antes de comprar",
+      "pose": "pensar",
+      "segundos": 1.59
+    },
+    {
+      "ator": "helena",
+      "em": "Agora é a sua vez",
+      "pose": "apresentar",
+      "segundos": 1.63
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Reconhecer a origem das oito fichas.",
+      "ilustracao": "avo"
+    },
+    {
+      "acao": "Separar a entrada das saídas.",
+      "ilustracao": "registro"
+    },
+    {
+      "acao": "Preservar a anotação da receita.",
+      "ilustracao": "registro-oito"
+    },
+    {
+      "acao": "Pagar o lanche.",
+      "ilustracao": "lanche"
+    },
+    {
+      "acao": "Acrescentar o suco.",
+      "ilustracao": "bebida"
+    },
+    {
+      "acao": "Ver o que ficou.",
+      "ilustracao": "grupo-saldo"
+    },
+    {
+      "acao": "Retomar a chuva.",
+      "ilustracao": "tempo-grupos"
+    },
+    {
+      "acao": "Localizar as fichas de despesa.",
+      "ilustracao": "gastos"
+    },
+    {
+      "acao": "Distinguir os nomes.",
+      "ilustracao": "termos"
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "zappy",
+      "fala": "Ih, as fichas sumiram!",
+      "tomada": "fala-zappy-exp-fin-3",
+      "retiming": [[0, 0], [0.08, 0.08], [0.24, 0.48], [0.78, 0.78], [2.16, 2.16]]
+    }
+  ],
+  "som": {
+    "ambiente": "jardim",
+    "volume": 0.38,
+    "efeitos": []
+  },
+  "tratamentoVoz": {
+    "sha256": "ff69c8edb3790bdb4c8f721a444d57ce26cb6395f91776bca27fb50e9eecdfa5",
+    "tempos": [[30.52, 30.52], [30.93, 31.25], [31.02, 31.61], [31.96, 31.96]]
+  }
+}

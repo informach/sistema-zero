@@ -1,0 +1,266 @@
+/**
+ * O lugar do palco na tela dos jogos de Educação financeira, igual em todas as faixas, e o miolo das
+ * janelas. A barra, a fala, o pé e a festa vêm prontos de `@sistemazero/ui/kids/moldura`.
+ */
+export const TELA_DAS_FINANCAS = `
+/* As cores que os desenhos dos jogos usam. */
+#surface {
+  --berry: var(--kz-azul);
+  --dark: #0a2a7a;
+  --edge: #a9c4ff;
+  --shadow: #a9bfe9;
+  --paper: #f5f8ff;
+  --ground: #dde7fb;
+  --ink: var(--sz-ink);
+  --yellow: var(--kz-amarelo);
+  --folha: 0 0 0 var(--fx-contorno) var(--sz-line), 0 var(--fx-relevo) 0 var(--fx-contorno) var(--sz-card-step);
+  --escolhida: 0 0 0 calc(var(--fx-contorno) + 2px) var(--sz-action), 0 var(--fx-relevo) 0 calc(var(--fx-contorno) + 2px) var(--sz-action-step);
+}
+
+/* O pé fica sempre à vista: quem rola é o palco. Só numa tela muito baixa a página inteira rola. */
+#play {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  overflow: auto;
+}
+#tela { height: max(100%, 33rem); }
+#tela > .kz-jogo { height: 100%; }
+#tela :is(.kz-jogo__corpo, .kz-palco, .kz-palco__frente) { min-height: 0; }
+.kz-fim h2:focus { outline: none; }
+#palco {
+  flex: 1;
+  display: flex;
+  min-height: 0;
+  padding: calc(var(--fx-vao) * 0.8);
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+/* ── Quando o jogo é mais alto que o palco ── */
+.apertado #palco { padding-block: calc(var(--fx-vao) * 0.35); }
+#maisEmbaixo {
+  position: fixed;
+  z-index: 3;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+  translate: 0 -100%;
+}
+#maisEmbaixo > button {
+  margin-block-end: 0.75rem;
+  padding: 0.5em 1em;
+  border: 0;
+  border-radius: 999px;
+  background: var(--kz-noite);
+  color: #fff;
+  font-weight: 900;
+  font-size: var(--fx-apoio);
+  cursor: pointer;
+  pointer-events: auto;
+}
+/* A conexão caiu, a voz não veio: o recado passa por cima, embaixo do palco. */
+#notice {
+  position: fixed;
+  inset: auto 50% 1rem auto;
+  z-index: 18;
+  max-width: min(34rem, 90vw);
+  padding: 0.6em 1em;
+  border-radius: var(--fx-raio);
+  background: var(--kz-noite);
+  color: #fff;
+  font-weight: 800;
+  translate: 50% 0;
+  pointer-events: none;
+}
+
+@container kz-jogo (width < 56.25rem) {
+  #palco { padding: calc(var(--fx-vao) * 0.5); }
+}
+/* No celular uma folha fica embaixo da outra e quem rola é a tela inteira, com o pé no fim. */
+@media (width < 40rem) {
+  #tela { display: flex; flex-direction: column; height: auto; min-height: 100%; }
+  #tela > .kz-jogo { height: auto; }
+  #palco { padding: 0.75rem; overflow: visible; }
+}
+
+/* Na telinha da abertura fica só o brinquedo: o que ele mostra está escrito embaixo dela. */
+.kz-telinha #inside { grid-template-columns: minmax(0, 1fr); justify-items: center; }
+.kz-telinha .side { display: none; }
+
+/* ── As janelas que o jogo desenha ── */
+.kz-janela__titulo > .pic {
+  flex: none;
+  width: calc(var(--fx-ladrilho) * 1.4);
+  height: calc(var(--fx-ladrilho) * 1.4);
+  object-fit: contain;
+}
+.do-jogo.janela {
+  container: kz-jogo / inline-size;
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--fx-vao) * 0.6);
+  min-width: 0;
+}
+.kz-janela__miolo > .kz-ouvir { align-self: flex-start; }
+.palavra { display: flex; flex-direction: column; gap: 0.35em; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { animation: none !important; transition: none !important; }
+}
+`
+
+/**
+ * A mesa do Construtor ao Realizador, com as medidas e as cores do design system: a folha do
+ * brinquedo de um lado e a das respostas do outro. A da Vila das Moedas está em `vila/mesa.ts`.
+ */
+export const MESA_DAS_FINANCAS = `
+#inside {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  align-items: center;
+  gap: calc(var(--fx-vao) * 0.8);
+  width: 100%;
+  max-width: 84rem;
+  height: auto;
+  margin: auto;
+}
+#work, .side {
+  min-width: 0;
+  height: auto;
+  max-height: none;
+  padding: calc(var(--fx-vao) * 0.7);
+  overflow: visible;
+  border: 0;
+  border-radius: var(--fx-raio-carta);
+  background: var(--sz-card);
+  box-shadow: var(--folha);
+}
+#work {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--fx-vao) * 0.5);
+  font-weight: 800;
+  font-size: var(--fx-texto);
+  line-height: 1.25;
+  text-align: center;
+}
+.side {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: calc(var(--fx-vao) * 0.55);
+  font-size: var(--fx-texto);
+  line-height: 1.35;
+  text-align: start;
+}
+.side > :empty { display: none; }
+/* Enquanto falta investigar, não há resposta para escolher: fica só a folha do caso. */
+#inside:not(:has(> .side > :not(.meta, [hidden], :empty))) { grid-template-columns: minmax(0, 1fr); max-width: 52rem; }
+#inside:not(:has(> .side > :not(.meta, [hidden], :empty))) > .side { display: none; }
+.meta {
+  color: var(--sz-ink-muted);
+  font-family: inherit;
+  font-weight: 900;
+  font-size: var(--fx-apoio);
+  line-height: 1.25;
+}
+.side h2 {
+  color: var(--sz-ink);
+  font-family: inherit;
+  font-weight: 900;
+  font-size: var(--fx-letra);
+  line-height: 1.3;
+  letter-spacing: normal;
+  text-align: start;
+  text-wrap: pretty;
+}
+
+/* Nada menor que isto dentro do palco. */
+.do-jogo :is(small, .cap, figcaption) { font-size: max(0.875rem, 0.8em); }
+
+/* ── Botões, respostas e campos de dentro do jogo ── */
+/* A nota no caixa, a compra e o mês do gráfico são desenho do jogo: tocam, sem cara de botão. */
+.do-jogo button:where(:not(.piece, .goodsRemove, .plot2 *, .columns *)) {
+  min-width: 2.75rem;
+  min-height: max(2.75rem, calc(var(--fx-toque) * 0.8));
+  padding: 0.45em 0.9em;
+  border: 0;
+  border-radius: calc(var(--fx-raio) * 0.8);
+  background: var(--sz-card);
+  box-shadow: var(--folha);
+  color: var(--kz-azul);
+  font-family: inherit;
+  font-weight: 900;
+  font-size: var(--fx-texto);
+  line-height: 1.15;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.do-jogo button:active:not(:disabled, .plot2 *, .columns *) { transform: translateY(2px); }
+.do-jogo button:disabled {
+  background: #dde5f0;
+  color: #46536e;
+  opacity: 1;
+  cursor: default;
+}
+.do-jogo :is(button, input, textarea, select, summary):focus-visible {
+  outline: 3px solid var(--sz-ink);
+  outline-offset: 3px;
+}
+.do-jogo button.active {
+  background: var(--kz-acao-suave);
+  box-shadow: var(--escolhida);
+  color: var(--kz-azul);
+}
+.do-jogo button.active strong { color: inherit; }
+.bags > .on { box-shadow: none; color: var(--sz-ink); }
+.receipts { width: min(100%, 30rem); }
+.cards, .duo, .parts { width: min(100%, 40rem); }
+/* O valor de cada data fica inteiro: "R$" nunca se separa do número. */
+.timeline { width: min(100%, 30rem); }
+:is(.timeline, .journey) b { white-space: nowrap; }
+.receipts button { flex-direction: column; }
+.choices {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--fx-vao) * 0.45);
+}
+.choices > button {
+  width: 100%;
+  min-height: var(--fx-toque);
+  border-radius: var(--fx-raio);
+  color: var(--sz-ink);
+  font-weight: 800;
+  font-size: var(--fx-letra);
+  line-height: 1.25;
+  text-align: start;
+}
+.endActions, .labActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--fx-vao) * 0.45);
+}
+.side .example { display: inline-flex; align-items: center; justify-content: center; gap: 0.45em; font-size: var(--fx-apoio); }
+.side .example > svg { width: 1.25em; height: 1.25em; }
+
+.apertado :is(#work, .side) {
+  gap: calc(var(--fx-vao) * 0.3);
+  padding-block: calc(var(--fx-vao) * 0.4);
+}
+@container kz-jogo (width < 56.25rem) {
+  #inside { gap: calc(var(--fx-vao) * 0.5); }
+}
+@media (width < 40rem) {
+  #inside { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+  #work, .side { padding: 0.875rem; }
+  /* Três fichas na largura do celular: a margem delas dá lugar à palavra comprida. */
+  .cards { gap: 0.375rem; }
+  .cards > button { padding-inline: 0.25rem; }
+  .chart2 .axisY { font-size: 0.75rem; }
+}
+`

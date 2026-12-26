@@ -202,7 +202,7 @@
       "fases": ["Montar", "Achar o limite", "Testar com carga"],
       "telas": [
         {
-          "pergunta": "Um carrinho entrega peças e precisa parar antes da parede. O sensor mede a distância. Monte o programa. O valor de LIMITE fica para a próxima etapa.",
+          "pergunta": "Um carrinho entrega peças e precisa parar antes da parede. O sensor mede a distância. Monte o programa. O valor de LIMITE fica para a próxima rodada.",
           "desenho": "carrinho",
           "dica": "Para decidir, o carrinho precisa da medida. E a medida muda enquanto ele anda.",
           "ordem": {
@@ -225,7 +225,7 @@
             ]
           },
           "passos": 5,
-          "acao": "Executar",
+          "acao": "Testar",
           "ritmo": 600,
           "fim": "Ler, comparar e agir, sem parar de repetir. Um robô funciona assim: sensor, decisão e motor.",
           "evidencia": "Montar o programa de um robô que lê, compara e age."

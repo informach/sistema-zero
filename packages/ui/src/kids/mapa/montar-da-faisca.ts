@@ -20,7 +20,7 @@ const marco = (lugar: LugarDoMapa | undefined, x: number, y: number, s: number) 
 /** A última ilha é a de areia, quando ela tem uma parada só (Desafio 3D, Baú da Faísca). */
 const eAreia = (lugares: readonly LugarDoMapa[], i: number) =>
   i > 2 && i === lugares.length - 1 && lugares[i]?.paradas.length === 1
-const terraDaIlha = (lugares: readonly LugarDoMapa[], i: number): Terra =>
+export const terraDaIlha = (lugares: readonly LugarDoMapa[], i: number): Terra =>
   eAreia(lugares, i) ? AREIA : terraDoLugar(i)
 
 /** Matemática deitada: três ilhas de quatro paradas e a de areia embaixo, no meio. */

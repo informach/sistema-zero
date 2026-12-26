@@ -58,9 +58,6 @@
 .stacks button.on {
   background: #fbb936 !important;
 }
-.tape {
-  margin: 9px auto;
-}
 .ord button {
   text-align: left;
 }
@@ -77,10 +74,6 @@
 #board .lattice > * {
   min-width: 0;
   padding: 0;
-}
-#answer button {
-  white-space: normal;
-  overflow-wrap: anywhere;
 }
 @media (max-width: 600px) {
   .notebook {
@@ -188,10 +181,6 @@
   max-width: 5em;
   font-size: 16px;
 }
-#board .tape {
-  width: 100%;
-  min-width: 45%;
-}
 .field:focus-within {
   outline: 2px solid var(--berry);
 }
@@ -258,21 +247,6 @@
 #board .measure button:after {
   display: none;
 }
-#tray {
-  flex-wrap: wrap;
-  display: flex;
-  gap: 8px;
-  justify-content: center;
-}
-#tray .keep {
-  background: white;
-  color: var(--dark);
-  border: 2px solid var(--edge);
-  box-shadow: 0 4px var(--shadow);
-}
-#tray button {
-  font-size: 16px;
-}
 #board .beads {
   padding: 4px;
 }
@@ -287,26 +261,9 @@
   #board .measure .strip2 {
     margin: 3px auto;
   }
-  #tray button {
-    min-height: 36px;
-    font-size: 14px;
-    padding: 4px 8px;
-  }
   #board .beads .bead {
     width: 13px;
     height: 13px;
-  }
-  #play article {
-    padding: 10px 11px;
-  }
-  #inside {
-    gap: 9px;
-  }
-  .side {
-    gap: 8px;
-  }
-  #board {
-    gap: 8px;
   }
   #board .viz {
     padding: 9px;
@@ -322,15 +279,6 @@
   }
   #board .lattice[style="--n:9"] {
     max-width: 265px;
-  }
-}
-@media (max-width: 360px) {
-  #speech {
-    max-height: 32dvh;
-  }
-  #tray button {
-    font-size: 13px;
-    padding: 3px 6px;
   }
 }
 .term {
@@ -349,25 +297,9 @@
   gap: 5px;
   padding-block: 7px;
 }
-#play.dense #board {
-  gap: 6px;
-}
-#play.dense #inside {
-  gap: 7px;
-}
 @media (max-width: 740px) {
-  #play.dense #tray button.keep {
-    display: none;
-  }
-  #play.dense .side {
-    gap: 6px;
-  }
   #play.dense #board .cap {
     font-size: 16px;
-  }
-  #play.dense #speech {
-    font-size: 16px;
-    padding: 6px 9px;
   }
   #play.dense #board .boxitem:not(:has(.flex)) {
     padding: 3px 5px;
@@ -378,9 +310,6 @@
   }
   #play.dense #board .model {
     max-height: 14dvh;
-  }
-  #play.dense #board .flex {
-    gap: 5px;
   }
   #play.dense #board .bead {
     width: 22px;
@@ -393,24 +322,8 @@
   #play.dense .notebook > div {
     gap: 4px;
   }
-  #play.dense #answer button {
-    font-size: 17px;
-    min-height: 40px;
-  }
-  #play.dense #inside {
-    gap: 6px;
-  }
-  #play.dense #tray button {
-    min-height: 32px;
-  }
-  #play.dense article {
-    padding: 7px 9px;
-  }
   #play.dense #board .lattice[style="--n:6"] {
     max-width: 180px;
-  }
-  #play.dense #answer input {
-    padding: 7px;
   }
   #play.dense .ord {
     gap: 6px;
@@ -421,12 +334,6 @@
   }
 }
 @media (max-width: 370px) {
-  #play.dense #speech {
-    font-size: 15px;
-  }
-  #play.dense #board {
-    font-size: 14px;
-  }
   #play.dense #board .viz {
     padding: 6px;
     gap: 4px;
@@ -440,9 +347,6 @@
   }
   #play.dense #board .field {
     font-size: 13px;
-  }
-  #play.dense .side {
-    gap: 5px;
   }
 }
 #board .stacks button {
@@ -478,9 +382,3 @@
   }
 }
 /* Glifos matemáticos fora das fontes incorporadas (π e ⅓). */
-#speech {
-  font-family: Baloo, serif;
-}
-#board button {
-  font-family: Nunito, serif;
-}

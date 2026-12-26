@@ -41,6 +41,10 @@ import {
   valeTreinarNoConstrutor,
 } from '../src/components/activity-library/explorador-simulado/modelo-construtor'
 import {
+  textoDaSuaResposta,
+  textosDaAbertura,
+} from '../src/components/activity-library/explorador-simulado/modelo-explorador'
+import {
   textosDaAberturaDoInventor,
   valeTreinarNoInventor,
 } from '../src/components/activity-library/explorador-simulado/modelo-inventor-telas'
@@ -57,10 +61,6 @@ import {
   materiaDoResumo,
   ResumoDoRealizador,
 } from '../src/components/activity-library/explorador-simulado/resumo-do-realizador'
-import {
-  textoDaSuaResposta,
-  textosDaAbertura,
-} from '../src/components/activity-library/explorador-simulado/telas'
 import { tentativaDoSimulado } from './support/simulado-falso'
 
 test('a correção de Computação só aparece após a entrega e diferencia acerto de branco', () => {
@@ -118,7 +118,7 @@ test('a correção de Computação só aparece após a entrega e diferencia acer
   expect(simulado.questoes[1]?.tema).toBe('Repetir os passos')
   // Os desenhos das questões entram na tela da prova.
   expect(simulado.questoes.filter((q) => q.figura?.kind === 'illustration')).toHaveLength(6)
-  const abertura = textosDaAbertura(simulado, false)
+  const abertura = textosDaAbertura(simulado)
   expect(abertura.cartoes[0]).toEqual(['15 questões', 'Você vai no seu tempo.'])
   expect(abertura.relogio).toBe('Não tem relógio na tela. Leva uns 45 minutos.')
   expect(abertura.convite).not.toContain('olimpíada')

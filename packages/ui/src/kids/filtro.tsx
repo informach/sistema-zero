@@ -20,6 +20,7 @@ export function Filtro<T extends string>({
   aberta,
   onAbrir,
   emLista = false,
+  antes = '',
   className,
 }: {
   /** "Mostrar", "Ordem". */
@@ -29,6 +30,8 @@ export function Filtro<T extends string>({
   onAbrir: (id: T) => void
   /** Ao lado de outras abas: a lista do aparelho em qualquer largura. */
   emLista?: boolean
+  /** Na lista do aparelho, onde só a opção de agora aparece: "Nível: ". */
+  antes?: string
   className?: string
 }) {
   return (
@@ -42,6 +45,7 @@ export function Filtro<T extends string>({
         >
           {opcoes.map(({ id, nome }) => (
             <option key={id} value={id}>
+              {antes}
               {nome}
             </option>
           ))}

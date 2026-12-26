@@ -1,10 +1,10 @@
 [upbeat, welcoming voice] Debinha quer uma bicicleta de brinquedo. Na loja, ela custa seis fichas para pagar hoje, de uma vez. Isso se chama pagar à vista. Mas tem outro jeito: três parcelas de três fichas, uma por semana. Três fichas por semana é pouquinho! Mas quantas fichas vão sair até o fim?
 
-[confident, clear, unhurried voice] Vamos juntar as parcelas no calendário. Conte comigo: primeira semana, três. Segunda semana, mais três, seis. Terceira semana, mais três, nove. Pagando aos poucos, saem mais fichas do que pagando hoje.
+[confident, clear, unhurried voice] Vamos juntar as parcelas no calendário. Conte comigo: primeira semana, três. Segunda semana, mais três, seis. Terceira semana, mais três, nove. Nessa loja, pagando aos poucos, saem mais fichas do que pagando hoje. Em outra oferta, o total pode ser igual. Por isso, faça a conta.
 
 [thoughtful] E tem mais uma coisa: Debinha leva a bicicleta hoje, mas as próximas semanas já têm fichas combinadas para a loja. Parcela é um compromisso. Por isso, antes de parcelar, vale olhar quanto vai sair ao todo.
 
-[engaging, energetic, conversational voice] E o cartão de crédito? Com ele, a loja recebe, e a família paga depois, quando chega a conta do cartão, que se chama fatura. Então o cartão não é dinheiro a mais: é um pagamento que ainda vai chegar.
+[engaging, energetic, conversational voice] E o cartão de crédito? Com ele, a loja recebe, e a família paga depois, quando chega a conta do cartão, que se chama fatura. Dá até pra parcelar uma compra no cartão. Mas o cartão não é dinheiro a mais: é um pagamento que ainda vai chegar.
 
 [long pause]
 
@@ -12,4 +12,4 @@
 
 [curious] Meses depois, Dedé voltou com as mesmas dez fichas. Mesmas dez fichas, mesmas cinco maçãs! Olha a etiqueta, Zappy: agora cada maçã custa cinco. Com dez fichas, quantas maçãs ele leva? Só duas! O dinheiro é o mesmo, mas comprou menos: ele perdeu poder de compra.
 
-[upbeat, encouraging voice] Quando muitos preços sobem ao mesmo tempo, isso tem um nome: inflação. Agora é a sua vez! Compare a feira de antes com a de hoje e veja quando as dez fichas compravam mais.
+[upbeat, encouraging voice] Só o preço da maçã subiu? Então precisamos olhar os outros preços também. Quando os preços em geral sobem ao longo do tempo, isso tem um nome: inflação. Agora é a sua vez! Primeiro, junte as parcelas da bicicleta. A primeira semana já está na tela. Toque na segunda e depois na terceira. Quanto saiu ao todo? Na feira, toque em Hoje e compare quantas maçãs o Dedé pode levar. Por último, toque num cartão e depois no nome que combina com ele.

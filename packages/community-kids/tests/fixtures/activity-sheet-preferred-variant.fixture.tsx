@@ -60,7 +60,9 @@ test('82: preferência pede ficha real dessa variante e começo usa só o conte�
   render(<ActivitySheet {...props} initialVariantId={VARIANT2} />)
   const start = await screen.findByRole('button', { name: 'Começar' })
   expect(requests.some((r) => r.url.endsWith(`?variantId=${VARIANT2}`))).toBe(true)
-  expect(screen.getByRole('radio', { name: 'No tablet' })).toHaveProperty('checked', true)
+  expect(screen.getByRole('button', { name: 'No tablet' }).getAttribute('aria-pressed')).toBe(
+    'true',
+  )
   fireEvent.click(start)
   await waitFor(() => expect(pushes.length).toBe(1))
   expect(requests.at(-1)?.body).toMatchObject({
@@ -69,7 +71,7 @@ test('82: preferência pede ficha real dessa variante e começo usa só o conte�
     origin: { kind: 'family_library', libraryLicenseId: PLAYER_IDS.license },
   })
 })
-test('83 RED: trocar rádio não permite começar a variante anterior enquanto a ficha nova está em voo', async () => {
+test('83 RED: trocar a forma de fazer não permite começar a variante anterior enquanto a ficha nova está em voo', async () => {
   const late = Promise.withResolvers<Response>()
   let posts = 0,
     requested = false
@@ -87,18 +89,16 @@ test('83 RED: trocar rádio não permite começar a variante anterior enquanto a
   })
   render(<ActivitySheet {...props} />)
   const start = await screen.findByRole('button', { name: 'Começar' })
-  fireEvent.click(screen.getByRole('radio', { name: 'No tablet' }))
+  fireEvent.click(screen.getByRole('button', { name: 'No tablet' }))
   await waitFor(() => expect(requested).toBe(true))
   fireEvent.click(start)
   expect(posts).toBe(0)
-  expect(start).toHaveProperty('disabled', true)
+  expect(start.getAttribute('aria-disabled')).toBe('true')
   await act(async () => {
     late.resolve(Response.json(sheet(VARIANT2)))
     await late.promise
   })
-  await waitFor(() =>
-    expect(screen.getByRole('button', { name: 'Começar' })).toHaveProperty('disabled', false),
-  )
+  await waitFor(() => expect(screen.queryByRole('button', { name: 'Começar' }) !== null).toBe(true))
   fireEvent.click(screen.getByRole('button', { name: 'Começar' }))
   await waitFor(() => expect(posts).toBe(1))
 })
@@ -119,7 +119,7 @@ test('82: mudar preferência descarta ACK antigo sem trocar identidade nem renov
   fireEvent.click(await screen.findByRole('button', { name: 'Começar' }))
   await waitFor(() => expect(posts).toBe(1))
   view.rerender(<ActivitySheet {...props} initialVariantId={VARIANT2} />)
-  await screen.findByRole('radio', { name: 'No tablet' })
+  await screen.findByRole('button', { name: 'No tablet' })
   await act(async () => {
     late.resolve(Response.json({ attempt: { id: PLAYER_IDS.attempt } }))
     await late.promise
@@ -133,7 +133,7 @@ test('ficha substituída não inicia trabalho novo; tentativa pausada mantém se
       : Response.json(sheet(PLAYER_IDS.variant, true)),
   )
   const view = render(<ActivitySheet {...props} />)
-  await screen.findByText(/Esta versão foi substituída/)
+  await screen.findByText(/Esta atividade ganhou uma versão nova/)
   expect(screen.queryByRole('button', { name: 'Começar' }) === null).toBe(true)
   view.unmount()
   network((url) =>

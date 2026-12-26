@@ -1162,93 +1162,6 @@
     --unit: clamp(5px, 1.55cqw, 11px);
   }
 }
-
-.dec-win {
-  --fp-font: var(--font-baloo, "Baloo 2"), sans-serif;
-  --fp-blue: #1b5cf3;
-  position: fixed;
-  inset: clamp(92px, 14vh, 134px) 3vw 4vh;
-  z-index: 50;
-  overflow: auto;
-  background: white;
-  border-radius: 2rem;
-  box-shadow: 0 0 0 1.25rem #e9eef5;
-  color: #0f1a33;
-  font: 800 1.4rem / 1.1 var(--fp-font);
-}
-.dec-win [role="dialog"] {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  min-height: 100%;
-  text-align: center;
-  gap: clamp(10px, 2.5vh, 32px);
-  outline: none;
-  padding: 1.5rem;
-}
-.dec-victory,
-.dec-buttons,
-.dec-buttons button,
-.dec-reflect,
-.dec-receipt div {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 1rem;
-}
-.dec-victory {
-  font-size: clamp(1.85rem, 3.5vw, 3rem);
-  color: #087858;
-}
-.dec-win .fp-bubble {
-  flex: none;
-}
-.dec-reflect,
-.dec-win .sz-zappy-ouvir {
-  color: #1b5cf3;
-  font-size: 1.18rem;
-}
-.dec-receipt {
-  padding: 1.3rem 2.5rem;
-  background: #eef3fa;
-  max-width: 100%;
-  border-radius: 1.6rem;
-}
-.dec-win .dec-receipt small {
-  font:
-    900 1rem / 1.2 var(--font-nunito, Nunito),
-    sans-serif;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: #45597b;
-}
-.dec-win .dec-receipt strong {
-  font-size: 2rem;
-  display: block;
-  margin: 0.5rem auto;
-}
-.dec-receipt b {
-  border-radius: 50px;
-  background: #dbeaff;
-  padding: 0.3rem 0.85rem;
-}
-.dec-receipt b:last-child {
-  background: #cbf6de;
-}
-.dec-buttons button {
-  background: white;
-  min-height: 60px;
-  padding: 0.7rem 1.45rem;
-  box-shadow: 0 5px #bac8dc;
-  border-radius: 1.45rem;
-  cursor: pointer;
-}
-.dec-buttons button:last-child {
-  background: #1b5cf3;
-  color: white;
-  box-shadow: 0 5px #1542a7;
-}
 .dec-stage .fp-ask .sz-zappy-ouvir {
   box-shadow: none;
 }
@@ -1283,24 +1196,6 @@
   }
   .dec-stage {
     gap: 10px;
-  }
-}
-@media (max-width: 720px) {
-  .dec-win {
-    inset: 5vh 3vw;
-  }
-  .dec-win [role="dialog"] {
-    padding: 1rem;
-  }
-  .dec-buttons,
-  .dec-receipt div {
-    flex-wrap: wrap;
-  }
-  .dec-receipt {
-    padding: 1rem;
-  }
-  .dec-buttons button {
-    font-size: 1.2rem;
   }
 }
 
