@@ -11,6 +11,9 @@ Pedido dela: figuras fracas viraram flat 2D da família (cor chapada, sombra, br
   desenho, palavra e voz ("Com certeza", "Pode ser", "Não tem como"), depois a criança tira as peças e vê. São
   as mesmas três expressões em toda a biblioteca (core, manifesto e vozes): não volte a "impossível".
 - A demonstração da abertura ("Veja como joga") mora no Kids: CLAUDE.md do community-kids.
+- Quem aparece pelo nome num jogo ou numa prova tem o rosto oficial (`rostos-da-familia.ts`, `rostoDaFamilia(nome)`):
+  Debinha, Dedé, Helena, Júlio e Zappy. Nunca a inicial numa bolinha. Os arquivos saem de
+  `scripts/cursos/estudio/ilustra-das-atividades.ts`.
 
 ## O arraste das bibliotecas: vale o lugar da peça (24/12/2026)
 
@@ -300,6 +303,14 @@ de desenho que elas citam (`telas*.tsx`, `pecas*.tsx`, `consulta-visionario.tsx`
   `explicacao` (o item c), `momentos` (abertura, pausa, segunda volta, plano inteiro, entrega e
   resultado), `plano-da-pessoa`, `consulta` (a gaveta e a `CalculadoraDaProva`, que a sondagem também
   usa), `correcao` e `assuntos`, `quem-ve` (a gaveta do que o adulto vê e do link do resumo), `erros`.
+- **A entrega é um pedido só** (`submitAll`, chamado pelo `estado.tsx`): todas as respostas juntas, tudo ou nada; o
+  contrato está no core. Teste: `tests/simulado-entrega.test.ts`. O `interact` continua para guardar durante a prova.
+- **"Treinar" na correção:** em Matemática, o jogo que a questão escreve (`treino-matematica.tsx`; a prova antiga, sem
+  destino, segue pela aula); em Computação, o jogo que treina a habilidade da BNCC (`treino-computacao.tsx`,
+  `JOGOS_DE_COMPUTACAO`); em Educação financeira, a missão. O endereço vem do app (`treinos`), pela `chaveDoJogo` (nível e
+  número); sem endereço, o botão some.
+- **"Fazer de novo" ou "Fazer outra prova"** no resultado: `outra-prova.tsx`. A segunda prova é outra variante da mesma
+  atividade, nunca uma biblioteca à parte (na trilha ela viraria etapa obrigatória).
 - `calculadora-realizador.tsx` ficou só para os quadros de Educação financeira DENTRO das aulas, com o
   desenho de quando elas foram gravadas.
 - Ver de perto: `ACTIVITY_PREVIEW_PORT=4329 bun tests/visual/serve-activity-interactive-preview.ts` no
