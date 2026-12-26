@@ -3,14 +3,17 @@ import {
   copyFileSync,
   existsSync,
   mkdirSync,
+  mkdtempSync,
   readFileSync,
   renameSync,
+  rmSync,
   writeFileSync,
 } from 'node:fs'
+import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { EDISVG_APP } from '../lib/edisvg'
 import { refresh } from './catalogo'
-import { conferirPausas } from './conferir-pausas'
+import { conferirPausas, conferirRecortes } from './conferir-pausas'
 import { isSpark, sparkModel } from './faisca'
 import { read, save, sha, work } from './kit'
 import { remote, request, reuse } from './mcp'
@@ -128,7 +131,9 @@ export async function build(e: Entry, draft: boolean) {
   const existing = folder ? hash(join(folder, filename)) : null
   const plan = prepare(e, r, out, draft)
   if (!draft) {
-    for (const aviso of conferirPausas(plan.voice.pcm, plan.pauses)) console.warn(e.id, aviso)
+    const { falhas, avisos } = conferirRecortes(plan.voice.pcm, plan.pauses)
+    for (const aviso of [...falhas, ...avisos, ...conferirPausas(plan.voice.pcm, plan.pauses)])
+      console.warn(e.id, aviso)
   }
   await montar(e.key, plan, folder)
 
@@ -176,11 +181,50 @@ export function published(e: Entry) {
   )
     return path
 }
+// A união também verifica projetos já renderizados, inclusive de outra sessão.
+// Refaça só a voz em pasta temporária, sem mexer no editável nem chamar o TTS.
+export function validarPausas(e: Entry, folder: string) {
+  if (!e.c.eventos.some((v: any) => v.pausaS)) return
+  const tmp = mkdtempSync(join(tmpdir(), 'estudio-voz-'))
+  try {
+    const r = recipe.parse(JSON.parse(read(e.file)))
+    const { voice, pauses } = prepare(e, r, tmp, false)
+    for (const file of ['voz.mp3', 'pausas.json']) {
+      if (hash(join(folder, file)) !== hash(join(tmp, file)))
+        throw Error(
+          e.id + ' · ' + file + ' difere da montagem. Confira a versão da voz e as pausas.',
+        )
+    }
+    const { falhas, avisos } = conferirRecortes(voice.pcm, pauses)
+    avisos.push(...conferirPausas(voice.pcm, pauses))
+    if (falhas.length) throw Error([e.id, ...falhas].join('\n'))
+    if (!avisos.length) return
+    const assinatura = sha(JSON.stringify([e.id, sha(voice.pcm), pauses, avisos]))
+    const escutas: Record<string, string> = JSON.parse(
+      read(join(import.meta.dir, 'escutas-pausas.json')),
+    )
+    if (!escutas[assinatura]?.trim())
+      throw Error(
+        [
+          e.id,
+          ...avisos,
+          'Ouça ' +
+            join(folder, 'voz.mp3') +
+            ' e confira o original. Corrija o alinhamento se necessário. Para uma pausa confirmada como natural, documente a escuta em escutas-pausas.json. Assinatura ' +
+            assinatura,
+        ].join('\n'),
+      )
+  } finally {
+    rmSync(tmp, { recursive: true, force: true })
+  }
+}
+
 export async function film(e: Entry) {
   const { folder, state, dir } = paths(e, false)
   if (!folder || !available(e) || current(e, false).key !== state.hash)
     throw Error('Monte a revisão com a voz final antes de renderizar')
   if (state.avisos.length) throw Error(state.avisos.join(', '))
+  validarPausas(e, folder)
   const file = e.c.clipe + '.edisvg'
   const projectHash = hash(join(folder, file))
   const key = filmKey(folder, e)
@@ -288,6 +332,7 @@ if (import.meta.main) {
         'filme',
         'lote',
         'quadros',
+        'conferir-pausas',
       ].includes(cmd)
     )
       throw Error('Operação desconhecida')
@@ -306,6 +351,11 @@ if (import.meta.main) {
             throw Error('Informe aula e limite de créditos')
           if (cmd === 'voz') await build(e, true)
           target = await remote(e, cmd === 'voz' ? Number(rest[0]) : undefined)
+        } else if (cmd === 'conferir-pausas') {
+          const { folder } = paths(e, false)
+          if (!folder) throw Error('Monte o projeto com a voz final antes de conferir')
+          validarPausas(e, folder)
+          target = 'Verificação automática concluída. Ouça as pausas em ' + join(folder, 'voz.mp3')
         } else if (cmd === 'filme') target = await film(e)
         else if (cmd === 'filme-mudo') {
           const { folder } = paths(e, true)

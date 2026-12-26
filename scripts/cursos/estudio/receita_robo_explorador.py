@@ -799,6 +799,11 @@ def chegada(c, azul, andar, seta, baixo, rosa, som):
 def parte4():
     t = relogio(4)
     k = ClipeRobo()
+    # O alinhador dividiu "agora?" em 7,73 s. A respiração fica entre 8,04 e 8,39 s.
+    # As mesmas marcas em robo-explorador-tempos.json mantêm a câmera e o gesto em sincronia.
+    k.r['tratamentoVoz'] = dict(
+        sha256='b252d677dc8558deba558842de42b1fb581f7ce67a23b8e8af9c767aab6ba51b',
+        tempos=[[7.53, 7.53], [7.73, 8.2], [8.03, 8.43], [8.44, 8.59], [9.34, 9.34]])
     ja, vira = 'O nosso robô já para bem em cima do foguete.', t.i(VEZ, -.08)
     k.oi(t.i(ja, -.08))
     c = k.cena(t.i(ja, -.08), vira).montar('passo-3')
@@ -891,6 +896,14 @@ def parte5():
     t = relogio(5)
     festa, vira = t.i('este caminho quem planejou', -.08), t.i(VEZ, -.08)
     k = ClipeRobo(dict(id=DEDE, x=560, y=150, escala=1.12, de=round(festa - 2, 3)), dict(id=DEBINHA, x=1370, y=216, escala=1.08, de=round(festa - 2, 3)))
+    # A oclusão do T em "solto" parece silêncio. A sílaba termina antes da respiração de 19,91 a 20,19.
+    k.r['tratamentoVoz'] = dict(
+        sha256='07f68c511a41e3c92ed3126c76a10fc7b9b33b316fe1f40f34a840a7b3f710fb',
+        tempos=[[19.31,19.31],[19.71,19.91],[19.79,20.19],[19.83,20.37],
+                [19.88,20.49],[20.27,20.58],[20.89,20.89],
+                # A soltura do D de "verde" foi atribuída a "se". A respiração vem depois.
+                [62.46,62.46],[62.78,62.82],[62.79,62.90],[62.82,63.16],
+                [62.87,63.38],[62.99,63.47],[63.36,63.49],[63.66,63.66]])
     ja = 'O seu robô já chega ao foguete!'
     k.oi(t.i(ja, -.08))
     # Primeiro a Helena faz: o foguete vai para uma casa, o robô passa dele, ela conta e troca o número.

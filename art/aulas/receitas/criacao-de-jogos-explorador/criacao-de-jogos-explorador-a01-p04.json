@@ -738,7 +738,7 @@
       "y": 453.01,
       "escala": 0.8,
       "entrada": "fixa",
-      "de": 10.89,
+      "de": 11.36,
       "ate": 26.82,
       "frente": true,
       "seca": true,
@@ -2410,7 +2410,7 @@
     },
     {
       "ator": "helena",
-      "em": 7.83,
+      "em": 8.3,
       "pose": "cara-curiosa",
       "segundos": 2.5,
       "junto": true
@@ -2530,7 +2530,7 @@
       "saidaS": 0,
       "compor": [],
       "de": 5.66,
-      "ate": 10.74,
+      "ate": 11.21,
       "junto": true
     },
     {
@@ -2548,7 +2548,7 @@
           "firme": true
         }
       ],
-      "de": 10.74,
+      "de": 11.21,
       "ate": 14.44,
       "junto": true
     },
@@ -2900,5 +2900,9 @@
       "junto": true
     }
   ],
-  "esperaViva": true
+  "esperaViva": true,
+  "tratamentoVoz": {
+    "sha256": "b252d677dc8558deba558842de42b1fb581f7ce67a23b8e8af9c767aab6ba51b",
+    "tempos": [[7.53, 7.53], [7.73, 8.2], [8.03, 8.43], [8.44, 8.59], [9.34, 9.34]]
+  }
 }

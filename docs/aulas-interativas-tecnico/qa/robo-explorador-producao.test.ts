@@ -23,6 +23,7 @@ type Passo = { em: number; x: number; y: number }
 const vezes = (p: Peca) =>
   [{ x: p.x, y: p.y }, ...((p.mover ?? []) as Passo[])].filter(({ y }) => y < 1400)
 function receita(parte: number): {
+  tratamentoVoz?: { tempos: number[][] }
   pecas: Peca[]
   situacoes: { acao: string; ilustracao: string }[]
 } {
@@ -179,6 +180,19 @@ describe('O robô explorador · da narração até o toque no player', () => {
     expect(robo[5]!.x).toBe(robo[4]!.x)
     const dedo = passos(/^mao/)
     for (const passo of robo) expect(dedo.some((d) => Math.abs(d.em - passo.em) < 0.02)).toBe(true)
+  })
+  test('as pausas vêm depois de agora, solto e verde, no mesmo tempo da câmera', () => {
+    const tempos = JSON.parse(
+      readFileSync(resolve(raiz, 'scripts/cursos/estudio/robo-explorador-tempos.json'), 'utf8'),
+    )
+    for (const [parte, palavra, original, fim] of [
+      [4, 'agora', 7.73, 8.2],
+      [5, 'solto', 19.71, 19.91],
+      [5, 'verde', 62.82, 63.16],
+    ] as const) {
+      expect(receita(parte).tratamentoVoz?.tempos).toContainEqual([original, fim])
+      expect(tempos[parte].palavras).toContainEqual([palavra, expect.any(Number), fim])
+    }
   })
   test('cada situação aponta para uma ilustração que está na cena', () => {
     for (const parte of [1, 2, 3, 4, 5]) {
