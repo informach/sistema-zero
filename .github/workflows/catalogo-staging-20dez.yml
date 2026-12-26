@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   catalogo:
-    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == 'b09608ce056c048d3787d2f9ed6eace2cd933af5'
+    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == 'a95aed7555437936d47872bd0e9bda8cb2013131'
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
@@ -221,38 +221,45 @@ jobs:
             check(fresh.revision===r.revision,'concorrencia')
             d=fresh
            }
-           const media=async doc=>{
-            for(const b of doc.blocks.filter(video)){
-             const current=d.document.blocks.find(x=>x.id===b.id)
-             if(!same(current,b))await update({type:'block',block:b})
+           const apply=async target=>{
+            if(target.title!==d.document.title)await update({type:'metadata',title:target.title,slug:d.document.slug,estimatedMinutes:d.document.estimatedMinutes})
+            const order=x=>x.blocks.map(b=>b.id)
+            if(!same(order(d.document),order(target))){
+             const prefix=target.blocks.findIndex((b,i)=>b.id!==d.document.blocks[i]?.id)
+             const n=prefix<0?target.blocks.length:prefix
+             for(const b of d.document.blocks.slice(n).reverse())await update({type:'remove-block',blockId:b.id})
+             for(const b of target.blocks.slice(n))await update({type:'block',block:b,sectionId:target.sections.find(t=>t.blockIds.includes(b.id)).id})
             }
-            if(!same(doc.plannedVideos,d.document.plannedVideos))await update({type:'planned-videos',plannedVideos:doc.plannedVideos})
-            check(same(d.document,doc),'midias')
+            if(!same(d.document.sections,target.sections))await update({type:'structure',sections:target.sections})
+            for(const b of target.blocks){
+             if(!same(b,d.document.blocks.find(x=>x.id===b.id))){
+              check(['interactive','video'].includes(b.content.kind),'tipo')
+              await update({type:'block',block:b})
+             }
+            }
+            if(!same(target.plannedVideos,d.document.plannedVideos))await update({type:'planned-videos',plannedVideos:target.plannedVideos})
+            check(same(d.document,target),'documento')
            }
-           const goal=structuredClone(next)
-           for(const b of goal.blocks.filter(video))b.content=videos[0].content
-           for(const b of goal.plannedVideos)b.videoId=id
-           const expect={...goal,plannedVideos:[]}
+           check(same(base,next)&&same(base.blocks.map(b=>b.content.kind),pub.blocks.map(b=>b.content.kind)),'rascunho')
+           const goal=structuredClone(pub)
+           const original=goal.blocks.at(-1),replacement=next.blocks.at(-1)
+           check(original.id===replacement.id&&replacement.content.kind==='interactive'&&same(original,was.blocks.at(-1)),'escopo')
+           const expect=structuredClone(pub)
+           expect.blocks[3]=replacement
+           goal.blocks[3]=replacement
+           goal.plannedVideos=next.plannedVideos.map(v=>{
+            const idx=next.blocks.findIndex(b=>b.id===v.blockId)
+            check(idx>=0&&video(goal.blocks[idx]),'vinculo')
+            return {...v,blockId:goal.blocks[idx].id,videoId:id}
+           })
            const command=()=>({operationId:crypto.randomUUID(),expectedRevision:d.revision,readyVideoIds:[id]})
-           if(!same(next,base)){
-            stage='interacao'
-            const block=next.blocks.at(-1)
-            const original=base.blocks.at(-1)
-            check(block.content.kind==='interactive'&&original.id===block.id&&same({...base,blocks:[...base.blocks.slice(0,-1),block]},next),'escopo')
-            await update({type:'block',block})
-            check(same(next,d.document),'interacao')
-           }
-           if(!same(expect,pub)){
-            try{
-             stage='vincular';await media(goal)
+           try{
+             stage='preparar';await apply(goal)
              stage='validar';const issues=await call(path+'/validate','POST',command())
              check(Array.isArray(issues)&&!issues.length,'editorial')
              stage='publicar';d=await call(path+'/publish','POST',command())
-            }finally{
-             const prior=stage
-             stage='rascunho';await media(next)
-             stage=prior
-            }
+           }finally{
+             const prior=stage;stage='rascunho';await apply(next);stage=prior
            }
            stage='confirmar'
            check(same(await live(),expect)&&same((await call(path)).document,next),'final')
