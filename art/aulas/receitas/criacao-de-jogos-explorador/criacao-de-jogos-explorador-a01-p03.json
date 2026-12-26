@@ -2891,13 +2891,7 @@
       "centroY": 768.8,
       "entradaS": 0.85,
       "saidaS": 0,
-      "compor": [
-        {
-          "ids": ["helena"],
-          "ocultar": true,
-          "firme": true
-        }
-      ],
+      "compor": [],
       "de": 121.73,
       "junto": true
     }

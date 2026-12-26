@@ -4581,11 +4581,6 @@
           "ids": ["dede-inventor", "debinha-crianca"],
           "ocultar": true,
           "firme": true
-        },
-        {
-          "ids": ["helena"],
-          "ocultar": true,
-          "firme": true
         }
       ],
       "de": 141.73,

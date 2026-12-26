@@ -354,7 +354,8 @@ class ClipeRobo(Clipe):
                 x = min(x, math.floor((1920 - 960 / z) * 10) / 10)
                 for j, (t0, t1, alvo) in enumerate(self.alvos(c, de, ate, x, y, z)):
                     c.plano('proximo', alvo if alvo in self.comuns else alvo.rsplit('-', 1)[0], z, x, y, de=t0, ate=t1, entra=entra[0] if entra and not j else 0)
-                    if nome.startswith(ID):
+                    # No plano fechado sobraria uma pontinha da Helena. Quando a câmera sai da cena aberta, ela fica.
+                    if nome.startswith(ID) and (j or not entra):
                         c.planos[-1]['compor'].append(dict(ids=['helena'], ocultar=True, firme=True))
         Clipe.fechar(self, nome)
         # Os respiros da fala são para a ação terminar com calma. Nas perguntas de pensar, o montador continua recusando movimento.
