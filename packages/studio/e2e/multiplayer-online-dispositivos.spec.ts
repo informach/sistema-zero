@@ -27,8 +27,8 @@ import {
  * dois com toque, cada um na sua rede: a criança numa Wi-Fi boa e o convidado numa rede móvel fraca
  * (`fixtures/multiplayer-dispositivos/rede.ts`). A pessoa da equipe abre a sala no editor, num
  * computador. No meio da partida a rede da criança cai e volta: a sala segue com os outros e ela
- * volta ao mesmo lugar. O convidado passa por uma piscada da rede (3 s sem nada) sem cair. No
- * Chromium, a aba da criança também é suspensa e retomada. O tablet gira no meio da partida. Mede
+ * volta ao mesmo lugar. O convidado passa por uma piscada da rede (3 s sem nada) sem cair. A aba
+ * da criança é suspensa e retomada (os eventos do ciclo de vida da página). O tablet gira. Mede
  * o tempo até cada tela abrir e até a próxima ação, e passa o Axe nas telas da sala no toque.
  *
  * Cada navegador é um projeto, com os aparelhos dele: WebKit (iPad e iPhone), Chromium (tablet e
@@ -570,32 +570,29 @@ test('MP-57: a criança no tablet e o convidado no celular, com toque, em duas r
   await andar(kid, browserName, 'crianca_toque_depois_da_volta_ms')
   await expect(online(host.page)).toHaveAttribute('data-phase', 'playing')
 
-  // A aba suspensa e a volta (o tablet apaga a tela ou a criança troca de app). Só o Chromium
-  // congela a página de verdade pelo protocolo dele: a página recebe `freeze` e `resume` (contados
-  // aqui, para provar que a suspensão aconteceu) e a criança volta a jogar no mesmo lugar.
-  if (browserName === 'chromium') {
-    await kid.page.evaluate(() => {
-      const ciclo = { congelou: 0, voltou: 0 }
-      Reflect.set(window, '__cicloDaAba', ciclo)
-      document.addEventListener('freeze', () => ciclo.congelou++)
-      document.addEventListener('resume', () => ciclo.voltou++)
+  // A aba suspensa e a volta (o tablet apaga a tela ou a criança troca de app). O congelamento
+  // pelo protocolo do Chromium sem janela não entrega `freeze` nem `resume` à página (run
+  // 51871963957: 0 e 0), e os outros dois motores não têm como suspender. O teste manda à página os
+  // mesmos eventos do ciclo de vida que o navegador do aparelho manda (`freeze`, 3 s, `resume`): a
+  // sala solta o socket na suspensão, guarda o lugar e entra de novo na volta.
+  const socketsAntesDaAba = kid.rede.sockets()
+  await kid.page.evaluate(() => document.dispatchEvent(new Event('freeze')))
+  await kid.page.waitForTimeout(3_000)
+  inicio = performance.now()
+  await kid.page.evaluate(() => document.dispatchEvent(new Event('resume')))
+  await expect
+    .poll(() => kid.rede.sockets(), {
+      timeout: 30_000,
+      intervals: [20],
+      message: `a volta da aba abre um socket novo (fechamentos: ${JSON.stringify(kid.rede.fechamentos())})`,
     })
-    const cdp = await kid.page.context().newCDPSession(kid.page)
-    const socketsAntes = kid.rede.sockets()
-    await cdp.send('Page.setWebLifecycleState', { state: 'frozen' })
-    await host.page.waitForTimeout(3_000)
-    inicio = performance.now()
-    await cdp.send('Page.setWebLifecycleState', { state: 'active' })
-    const ciclo = await kid.page.evaluate(() => Reflect.get(window, '__cicloDaAba'))
-    expect(ciclo, 'a página foi suspensa e voltou').toEqual({ congelou: 1, voltou: 1 })
-    await expect(voltando).toBeHidden({ timeout: 30_000 })
-    const depoisDaAba = await screenOf(kid.page, 60_000)
-    expect((await facts(depoisDaAba)).slot, 'a aba volta ao mesmo lugar').toBe(vaga)
-    await andar(kid, browserName, 'crianca_toque_depois_da_aba_ms')
-    medir('crianca_aba_volta_ate_mover_ms', inicio)
-    medidas.crianca_aba_sockets_novos = kid.rede.sockets() - socketsAntes
-    await cdp.detach()
-  }
+    .toBeGreaterThan(socketsAntesDaAba)
+  medir('crianca_aba_volta_ate_socket_ms', inicio)
+  await expect(voltando).toBeHidden({ timeout: 30_000 })
+  const depoisDaAba = await screenOf(kid.page, 60_000)
+  expect((await facts(depoisDaAba)).slot, 'a aba volta ao mesmo lugar').toBe(vaga)
+  await andar(kid, browserName, 'crianca_toque_depois_da_aba_ms')
+  medir('crianca_aba_volta_ate_mover_ms', inicio)
 
   // A tela gira (o tablet deitado): a sala se ajeita na largura nova e o jogo segue no toque.
   const empe = kid.page.viewportSize()
