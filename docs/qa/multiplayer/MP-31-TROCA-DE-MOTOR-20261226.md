@@ -3,7 +3,8 @@
 Branch `feat/multiplayer-mp31-troca-de-motor-20261226` (worktree `D:/sz-mp-mp31-20261226`), base
 `origin/staging` `31cbbf1ac4`, com a `origin/staging` `74f8a75ca1` juntada por merge (`54fe008c0f`).
 Bun 1.3.11, Windows x64. Commits: `9d9a51aa32` (Core), `dd42e8b53b` (Estúdio), `908308e536` (só a
-versão do motor muda); o código provado é o de `908308e536`, e este recibo vem no commit seguinte.
+versão do motor muda), `4c105e10cc` (carregadores da cena 3D regenerados); a `origin/staging`
+`65f5d042a1` juntada depois (`dbc0ff1a7d`). Este recibo vem no commit seguinte.
 
 ## Levantamento: o que a MP-31 já tinha e o que faltava
 
@@ -123,7 +124,11 @@ Regressões, um arquivo por vez, antes e depois do merge da staging:
 
 Gerados: `bun run --cwd packages/studio-runtime gen:validation-profile` (o esquema do documento entra nos
 contratos Python do runtime: `python-playtest`, `python-sdk-curation`, `python-source-analysis` e a
-impressão do perfil); `check:validation-profile` verde depois do merge. O SDK do Multiplayer
+impressão do perfil); `check:validation-profile` verde depois do merge. O leitor das versões do registro
+também entra nos carregadores da cena 3D: `generate-scene3d-runtime.ts` regenerado (`4c105e10cc`; a primeira
+execução do CI, na ref `-a`, reprovou o `typecheck-0` por isso). Conferidos sem mudança:
+`check:multiplayer-bootstrap`, `check:pro-engine-copies`, `check:pinta-region-runtime`,
+`check:multiplayer-examples` e o `check:region-phaser` do Pinta. O SDK do Multiplayer
 (`multiplayer-client`) não usa o registro do documento, então o manifesto MP-53 não muda; motores,
 adaptadores e bootstraps também não mudaram.
 
