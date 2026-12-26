@@ -13,7 +13,6 @@ const so = process.argv
   ?.slice(5)
   .split(',')
 const TELAS = [
-  'porta',
   'familia',
   'quem',
   'dupla',
@@ -81,12 +80,14 @@ await runKidsComponentBrowser(
     for (const tela of TELAS)
       for (const largura of LARGURAS) {
         await abrir(tela, largura)
-        if (tela === 'porta' && largura >= 640) {
-          const linhas = await page
-            .locator('.kz-entrada__cartao')
-            .evaluateAll((cards) => cards.map((card) => card.getBoundingClientRect().top))
-          assert.equal(linhas.length, 2)
-          assert.equal(linhas[0], linhas[1], 'As opções de entrada devem caber na mesma linha')
+        if (['dupla', 'quem', 'codigo', 'prazo'].includes(tela)) {
+          const familia = page.getByRole('link', { name: /Sou responsável/ })
+          assert.equal(
+            await familia.getAttribute('href'),
+            tela === 'codigo' ? 'https://familia.example/login' : '/login/responsavel',
+          )
+          assert.equal(await page.getByText('Quem vai entrar?').count(), 0)
+          assert.equal(await page.getByRole('link', { name: 'Voltar', exact: true }).count(), 0)
         }
         await conferir(`${tela}-${largura}`)
       }

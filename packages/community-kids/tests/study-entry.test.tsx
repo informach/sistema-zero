@@ -88,6 +88,32 @@ describe('entrada da criança', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Tentar de novo' }))
     expect((screen.getByLabelText('Seu número secreto') as HTMLInputElement).value).toBe('')
   })
+  test('Voltar do PIN limpa os números e devolve o foco ao perfil sem trocar de página', async () => {
+    install(() => Response.json({ ok: true }))
+    await act(async () => {
+      render(
+        <StudentEntry
+          profiles={profiles.map((p) => ({ ...p, pinRequired: true }))}
+          destination="/cursos/cade/aulas/1"
+          familia="https://familia.example/login"
+        />,
+      )
+    })
+    const perfil = () => screen.getByRole('button', { name: /André/ })
+    fireEvent.click(perfil())
+    fireEvent.click(screen.getByRole('button', { name: '1' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Voltar' }))
+    expect(document.activeElement).toBe(perfil())
+    expect(screen.getByRole('link', { name: /Sou responsável/ }).getAttribute('href')).toBe(
+      'https://familia.example/login',
+    )
+    fireEvent.click(perfil())
+    expect(
+      (screen.getByLabelText('Seu número secreto', { selector: 'input' }) as HTMLInputElement)
+        .value,
+    ).toBe('')
+  })
+
   test('o teclado da tela digita e apaga, e tentativas demais pedem para esperar', async () => {
     install((path) =>
       path.endsWith('prepare')

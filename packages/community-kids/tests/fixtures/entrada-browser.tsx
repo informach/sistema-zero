@@ -11,7 +11,6 @@ import JogarNaoAbriu from '../../src/app/jogar/[id]/error'
 import { AjudaParaEntrar } from '../../src/components/kids/entrada/ajuda'
 import { ContaNoFamilia } from '../../src/components/kids/entrada/conta-no-familia'
 import { PortaDoKids } from '../../src/components/kids/entrada/porta'
-import { QuemVaiEntrar } from '../../src/components/kids/entrada/quem-vai-entrar'
 import { ProfilesUnavailable } from '../../src/components/kids/profiles-unavailable'
 import { StudentEntry } from '../../src/components/kids/student-entry'
 import { SupportProfileSelector } from '../../src/components/kids/support-profile-selector'
@@ -44,7 +43,6 @@ const CRIANCAS = [
   perfil(3, 'Maria Antonieta', { available: false }),
 ]
 const TELAS: Record<string, () => ReactNode> = {
-  porta: () => <QuemVaiEntrar crianca="/login/aluno" responsavel="https://familia.example/login" />,
   familia: () => (
     <ContaNoFamilia
       titulo="A conta do responsável agora fica no Sistema Zero Família"
@@ -75,7 +73,7 @@ const TELAS: Record<string, () => ReactNode> = {
     />
   ),
   quem: () => <StudentEntry profiles={CRIANCAS} />,
-  codigo: () => <StudentEntry profiles={[]} />,
+  codigo: () => <StudentEntry profiles={[]} familia="https://familia.example/login" />,
   ajuda: () => (
     <AjudaParaEntrar
       familia="https://familia.example/login"

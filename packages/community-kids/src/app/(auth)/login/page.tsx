@@ -1,27 +1,18 @@
 import { redirect } from 'next/navigation'
-import { QuemVaiEntrar } from '@/components/kids/entrada/quem-vai-entrar'
-import { entryLinks, entryRedirect } from '@/lib/entry-destination'
-import { familiaHref } from '@/server/familia-url'
+import { entryRedirect } from '@/lib/entry-destination'
 import { getSession } from '@/server/session'
+import { type ConsultaDeEntrada, EntradaDoCriador } from './entrada-do-criador'
 
 export const dynamic = 'force-dynamic'
 
-/**
- * A escolha de público é para quem ainda precisa ENTRAR. A sessão válida da criança segue direto
- * para a área dela (ou a aula do link). O responsável entra no Sistema Zero Família (proposta
- * Família #32, fase 1); sem o endereço dele configurado, o cartão abre `/login/responsavel`, que
- * explica onde fica. Serviço de sessão fora do ar não prende ninguém aqui: a escolha aparece.
- */
 export default async function LoginPage({
   searchParams,
 }: {
-  searchParams: Promise<{ next?: string | string[] }>
+  searchParams: Promise<ConsultaDeEntrada>
 }) {
-  const { next } = await searchParams
+  const query = await searchParams
   const session = await getSession().catch(() => null)
-  const target = entryRedirect(session, next)
+  const target = entryRedirect(session, query.next)
   if (target) redirect(target)
-  const links = entryLinks(next)
-  const parentHref = familiaHref('/login') ?? '/login/responsavel'
-  return <QuemVaiEntrar crianca={links.student} responsavel={parentHref} />
+  return <EntradaDoCriador query={query} />
 }

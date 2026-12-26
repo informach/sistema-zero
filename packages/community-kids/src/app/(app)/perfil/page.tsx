@@ -80,7 +80,7 @@ export default async function MeuEspacoPage() {
     naFaisca ? checkStudioAccessReadonly().catch(() => null) : null,
   ])
   const meu = perfil.status === 200 ? perfil.body.profile : null
-  // A sessão da conta (sem perfil) ou um perfil que sumiu volta para "Quem vai entrar?".
+  // A sessão da conta (sem perfil) ou um perfil que sumiu volta para a entrada do aluno.
   if (!meu || meu.id !== session.id) redirect('/perfis')
 
   const gamification = gam.status === 200 ? (gam.body ?? null) : null

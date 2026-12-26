@@ -127,14 +127,6 @@
     line-height: 1.08;
     overflow-wrap: anywhere;
   }
-  .kz-entrada__figura--noite {
-    background: var(--kz-noite);
-    color: var(--kz-branco);
-  }
-  .kz-entrada__figura > svg {
-    width: 50%;
-    height: 50%;
-  }
   .kz-entrada__etiqueta {
     display: inline-flex;
     align-items: center;
@@ -149,22 +141,6 @@
     height: 1.25rem;
     flex: none;
   }
-  /* "Quem vai entrar?": dois cartões largos, que no celular viram linhas. */
-  .kz-entrada__quem--dois > ul > li {
-    width: 25rem;
-  }
-  .kz-entrada__quem--dois .kz-entrada__cartao {
-    gap: 1.125rem;
-    padding: 1.875rem 1.25rem 1.75rem;
-    font-size: var(--fx-texto);
-  }
-  .kz-entrada__texto {
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-    min-width: 0;
-  }
-
   /* ── O cartão branco: o código, o número secreto, a ajuda e os recados ── */
   .kz-entrada__folha {
     display: flex;
@@ -397,6 +373,9 @@
     margin-top: -0.625rem;
   }
   .kz-entrada__pe > a {
+    text-align: center;
+    text-wrap: balance;
+    justify-content: center;
     display: inline-flex;
     align-items: center;
     gap: 0.55rem;
@@ -423,13 +402,10 @@
     outline-offset: 4px;
   }
 
-  /* Tablet em pé: os dois cartões cabem lado a lado. */
+  /* Reserva espaço para os perfis no tablet em pé. */
   @media (width < 64rem) {
     .kz-entrada {
       padding-inline: 1.5rem;
-    }
-    .kz-entrada__quem--dois > ul > li {
-      width: min(21.25rem, 50% - 0.875rem);
     }
   }
   /* Celular: a pergunta menor, dois rostos por linha e os botões um embaixo do outro. */
@@ -441,6 +417,14 @@
     .kz-entrada__quem .kz-entrada__pergunta .kz-titulo {
       font-size: 2.125rem;
     }
+    .kz-entrada__pe:has(.kz-entrada__familia) {
+      align-items: center;
+      flex-direction: column;
+    }
+    .kz-entrada__pe:has(.kz-entrada__familia) > a {
+      font-size: var(--fx-apoio);
+      padding-inline: 0.5rem;
+    }
     .kz-entrada__quem {
       gap: 1.625rem;
     }
@@ -450,7 +434,7 @@
     .kz-entrada__quem > ul > li {
       width: calc(50% - 0.4375rem);
     }
-    .kz-entrada__quem:not(.kz-entrada__quem--dois) > ul > li {
+    .kz-entrada__quem > ul > li {
       max-width: 10.625rem;
     }
     .kz-entrada__cartao[data-entry-focus] {
@@ -466,26 +450,6 @@
     }
     .kz-entrada__cartao .kz-titulo {
       font-size: 1.6875rem;
-    }
-    .kz-entrada__quem--dois > ul {
-      gap: 1.125rem;
-    }
-    .kz-entrada__quem--dois > ul > li {
-      width: 100%;
-    }
-    .kz-entrada__quem--dois .kz-entrada__cartao {
-      flex-direction: row;
-      gap: 1rem;
-      padding: 1.125rem;
-      font-size: var(--fx-apoio);
-      text-align: start;
-    }
-    .kz-entrada__quem--dois .kz-entrada__figura {
-      width: 5.75rem;
-      height: 5.75rem;
-    }
-    .kz-entrada__quem--dois .kz-titulo {
-      font-size: 1.5625rem;
     }
     .kz-entrada__folha {
       padding: 1.25rem;
