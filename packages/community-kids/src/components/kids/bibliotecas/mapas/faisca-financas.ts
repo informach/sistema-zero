@@ -1,5 +1,7 @@
 import { type MapasDaMateria, traco } from './tipos'
 
+// Os três níveis seguem os mesmos lugares, com os jogos mais difíceis a cada um: as construções
+// dizem em qual mapa a criança está.
 export default {
   basico: {
     lugares: [
@@ -62,7 +64,7 @@ export default {
     lugares: [
       {
         nome: 'Ilha das compras',
-        marco: 'feira',
+        marco: 'cesta',
         paradas: [
           { jogo: 1, icone: traco('M3 10h18l-2 9H5zM8 10l3-6M16 10l-3-6M9 14v2M15 14v2') },
           { jogo: 2, icone: traco('M3 5h18v14H3zM3 10h18M7 15h3') },
@@ -70,7 +72,7 @@ export default {
       },
       {
         nome: 'Ilha das escolhas',
-        marco: 'placas',
+        marco: 'balanca',
         paradas: [
           { jogo: 3, icone: traco('M3 8h7l-1-3H4zM14 8h7l-1-3h-5zM4 8v11h5V8M15 8v11h5V8') },
           {
@@ -89,7 +91,7 @@ export default {
       },
       {
         nome: 'Ilha dos planos',
-        marco: 'agenda',
+        marco: 'mural',
         paradas: [
           { jogo: 7, icone: traco('M3 9l9-6 9 6zM6 11v7M12 11v7M18 11v7M3 21h18') },
           { jogo: 8, icone: traco('M3 19V4M3 19h18M6 14l4-6 4 4 7-8') },
@@ -106,7 +108,7 @@ export default {
     lugares: [
       {
         nome: 'Ilha das compras',
-        marco: 'feira',
+        marco: 'mercado',
         paradas: [
           { jogo: 1, icone: traco('M3 10h18l-2 9H5zM8 10l3-6M16 10l-3-6M9 14v2M15 14v2') },
           { jogo: 2, icone: traco('M3 5h18v14H3zM3 10h18M7 15h3') },
@@ -114,7 +116,7 @@ export default {
       },
       {
         nome: 'Ilha das escolhas',
-        marco: 'placas',
+        marco: 'ponte',
         paradas: [
           { jogo: 3, icone: traco('M3 8h7l-1-3H4zM14 8h7l-1-3h-5zM4 8v11h5V8M15 8v11h5V8') },
           {
@@ -125,7 +127,7 @@ export default {
       },
       {
         nome: 'Ilha do cofrinho',
-        marco: 'cofrinho',
+        marco: 'banco',
         paradas: [
           { jogo: 5, icone: traco('M3 9h7v10H3zM14 9h7v10h-7M4 6h5M15 6h5') },
           { jogo: 6, icone: traco('M4 5h16v15H4zM4 10h16M8 3v4M16 3v4M9 15l2 2 4-4') },
@@ -133,7 +135,7 @@ export default {
       },
       {
         nome: 'Ilha dos planos',
-        marco: 'agenda',
+        marco: 'bolsa',
         paradas: [
           { jogo: 7, icone: traco('M3 9l9-6 9 6zM6 11v7M12 11v7M18 11v7M3 21h18') },
           { jogo: 8, icone: traco('M3 19V4M3 19h18M6 14l4-6 4 4 7-8') },
