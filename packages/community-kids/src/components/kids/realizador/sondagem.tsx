@@ -420,7 +420,6 @@ export function SondagemDoRealizadorTela({
           titulo="Calculadora"
           frase="Usar é à vontade."
           figura={<Ladrilho icone={Calculator} cor="laranja" />}
-          figuraEhZappy={false}
           onFechar={() => setCalculadora(false)}
           acoes={(fechar) => (
             <Botao papel="outro" icone={ArrowLeft} cheio onClick={fechar}>

@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { afterAll, expect, test } from 'bun:test'
 import { createHash } from 'node:crypto'
 import { readFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
@@ -37,9 +37,11 @@ import visionaryAdvanced from '../src/components/kids/construtor/matematica/visi
 import visionary from '../src/components/kids/construtor/matematica/visionario-basico.json'
 import visionaryIntermediate from '../src/components/kids/construtor/matematica/visionario-intermediario.json'
 import { PLAYER_IDS, playerView } from './fixtures/activity-player-view'
-import { abrirMapa } from './support/mapa-de-matematica'
+import { abrirMapa, fecharMapa } from './support/mapa-de-matematica'
 
 const docs = resolve(import.meta.dirname, '../../../docs/aulas-interativas')
+afterAll(fecharMapa)
+
 const read = (band: string, path: string) =>
   readFile(resolve(docs, band.toLowerCase(), 'bibliotecas/matematica-olimpica', path), 'utf8')
 

@@ -4,11 +4,13 @@
  * errado: quem fala é o `jogos.js` de cada nível, e uma conta com a medida de outro laboratório
  * derrubava a frase inteira. A criança errava e nada acontecia.
  */
-import { describe, expect, test } from 'bun:test'
+import { afterAll, describe, expect, test } from 'bun:test'
 import { readdirSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { getActivityLabEngine } from '@sistemazero/core/activity-labs/engine/registry'
-import { abrirMapa, type NivelDeMatematica } from './support/mapa-de-matematica'
+import { abrirMapa, fecharMapa, type NivelDeMatematica } from './support/mapa-de-matematica'
+
+afterAll(fecharMapa)
 
 const docs = resolve(
   import.meta.dirname,

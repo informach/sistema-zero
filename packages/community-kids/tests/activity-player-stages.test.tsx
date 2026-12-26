@@ -157,9 +157,12 @@ describe('player do Jogo de Treino', () => {
     expect(screen.queryByText('Etapa 2 de 3') !== null).toBe(true)
   })
   test('concluir abre a festa; recomeçar pergunta antes; sair volta para onde a pessoa estava', async () => {
-    const pronta = trainingView()
-    pronta.missing = []
-    pronta.steps = pronta.steps.map((step) => ({ ...step, done: true }))
+    const treino = trainingView()
+    const pronta = {
+      ...treino,
+      missing: [],
+      steps: treino.steps.map((step) => ({ ...step, done: true })),
+    }
     const calls = fakeFetch(({ url }) =>
       url.includes('/projetos/')
         ? Response.json({ revision: 1, project: {}, text: PROJECT_TEXT })

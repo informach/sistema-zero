@@ -206,12 +206,22 @@ test('o painel associa as evidências das onze habilidades ao intermediário', (
     }
 })
 
-test('em "Estudo com teclado", o botão diz o que falta: voltar a Ajuda ou ativar', () => {
-  const trecho = js.slice(js.indexOf('function clue()'), js.indexOf('function ready()'))
+test('em "Estudo com teclado", o Zappy diz o que falta: voltar a Ajuda ou ativar', () => {
+  const inicio = js.indexOf('function falta()')
+  const trecho = js.slice(inicio, js.indexOf('\n}\n', inicio) + 2)
   const falta = (cycled: boolean, tried: number) =>
-    runInNewContext(trecho + ';clue()', { mode: () => 15, marks: {}, s: { cycled, tried } })
-  expect(falta(false, 0)).toBe('Avance o foco até voltar a Ajuda')
-  expect(falta(false, 3)).toBe('Avance o foco até voltar a Ajuda')
-  expect(falta(true, 1)).toBe('Agora toque em Ativar')
-  expect(falta(true, 3)).toBe('')
+    runInNewContext(trecho + ';falta()', {
+      id: 5,
+      novas: { tem: () => false },
+      mode: () => 15,
+      marks: {},
+      sequences: {},
+      fala: { grupo: () => 'nada' },
+      root: { querySelector: () => null },
+      s: { cycled, tried },
+    })
+  expect(falta(false, 0)).toBe('Falta avançar o foco até voltar a Ajuda.')
+  expect(falta(false, 3)).toBe('Falta avançar o foco até voltar a Ajuda.')
+  expect(falta(true, 1)).toBe('Falta tocar em Ativar uma vez.')
+  expect(falta(true, 3)).toBe('nada')
 })

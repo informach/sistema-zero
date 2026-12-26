@@ -195,7 +195,7 @@ export async function carregarTela(signal: AbortSignal, nivel: Nivel = 'basico')
     idade: AGE_BAND_DEFINITIONS[faixa].ageLabel,
     onde: {
       materia: 'computacao',
-      faixa: AGE_BAND_DEFINITIONS[faixa].name,
+      faixa: AGE_BAND_DEFINITIONS[faixa].defaultName,
       nivel: NOME_DO_NIVEL[nivelDoMapa(nivel)],
     },
     roteiro: roteiroDoMapa,

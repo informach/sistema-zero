@@ -22,7 +22,7 @@ const router = {
   forward() {},
   refresh() {},
   hmrRefresh() {},
-  push() {},
+  push(_destino: string) {},
   replace() {},
   prefetch() {},
 }

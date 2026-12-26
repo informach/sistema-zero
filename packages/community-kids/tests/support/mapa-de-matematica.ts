@@ -28,6 +28,9 @@ export function roteirosDoNivel(nivel: NivelDeMatematica): string[] {
   ].map(lido)
 }
 
+/** O jogo usa o documento da prova: quem abre um mapa fecha no fim, para o arquivo seguinte. */
+export const fecharMapa = () => document.body.replaceChildren()
+
 export type RecadoDoJogo = { type: string; [campo: string]: unknown }
 
 /**

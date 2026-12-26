@@ -16,7 +16,7 @@ import {
   ordemDosJogos,
 } from '../src/components/kids/computacao/catalogo'
 import { resposta } from '../src/components/kids/computacao/tentativas'
-import { trechoDaResposta } from './support/computacao-tela'
+import { abrirTela, trechoDaResposta } from './support/computacao-tela'
 
 const dir = resolve(
   import.meta.dirname,
@@ -196,30 +196,18 @@ test('o painel associa as evidências das sete habilidades ao avançado', () => 
     }
 })
 
-test('ao anotar sem sinal, o foco volta à sonda mesmo sem controle numérico', () => {
-  const data: { experiments: { id: number; text: string }[] } = { experiments: [] }
-  let focused = false
-  const capture = runInNewContext(
-    js.slice(js.indexOf('function labMove('), js.lastIndexOf('restore()')) + ';labMove',
-    {
-      studio: { owner: 2, guess: '', signal: 1, outcome: 'Bomba desligada' },
-      data,
-      keyboard: true,
-      keepTrial: () => {},
-      show: () => {},
-      modal: {
-        querySelector: (selector: string) =>
-          selector.includes('aria-pressed')
-            ? {
-                focus: () => {
-                  focused = true
-                },
-              }
-            : null,
-      },
-    },
-  )
-  capture('capture')
-  expect(focused).toBe(true)
-  expect(data.experiments).toEqual([{ id: 2, text: 'Bomba desligada' }])
+test('ao anotar sem sinal, o teste vai para o diário e o foco continua na janela', async () => {
+  const tela = abrirTela('visionario', 'avancado', { stars: 3 })
+  await tela.esperar()
+  const { page, correr } = tela
+  correr('id = 2; jogar(); keyboard = true')
+  tela.botao('lab')?.click()
+  await tela.esperar()
+  const tocar = (go: string) =>
+    page.querySelector<HTMLButtonElement>(`dialog [data-go="${go}"]`)?.click()
+  tocar('signal:1')
+  expect(correr('studio.signal')).toBe(1)
+  tocar('capture')
+  expect(correr('JSON.stringify(data.experiments.map((x) => x.id))')).toBe('[2]')
+  expect(correr('!!document.activeElement.closest("dialog[open]")')).toBe(true)
 })
