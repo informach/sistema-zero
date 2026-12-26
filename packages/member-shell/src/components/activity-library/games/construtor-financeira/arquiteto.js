@@ -5,10 +5,10 @@ import {
 } from '@sistemazero/core/activity-games/arquiteto-financas'
 import { libraryLearnerName } from '@sistemazero/core/activity-library/learner-names'
 import { adultoDasMaiores, diarioDeTestes, testesGuardados } from '../moldura-das-financas/diario'
-import { palcoDoQuadro, telaDoQuadro } from '../moldura-das-financas/quadro'
+import { escolhasDaRodada, palcoDoQuadro, telaDoQuadro } from '../moldura-das-financas/quadro'
 import { abrirTela } from '../moldura-das-financas/tela'
 import IC from '../vila/icons.json'
-import { movimentoDoMes } from '../moldura-das-financas/recibos'
+import { movimentoDoMes, quadroDeValores } from '../moldura-das-financas/recibos'
 import { M, mil, model, num, pct, readData } from './arquiteto-calculos'
 import { cenaDaParada, nomeDoDiario, ondeFica } from './edicoes'
 import { usarEscalaDoJogo } from './escala-do-dinheiro'
@@ -567,6 +567,17 @@ export function mountArquiteto(element, host, ART, baseStyles, escapeText) {
   // Na segunda pergunta, o caso continua à vista (24/12/2026): o enunciado, o que a pessoa decidiu e o
   // resultado. Sem isso, a conta pedia números que já tinham saído da tela. A pergunta fica no balão.
   function casesCard() {
+    if (!field && n === 4 && r === 1 && phase === 'why' && m.kind === 'lab') {
+      const total = movimentos.reduce((soma, valor) => soma + valor, 0)
+      const [material, transporte] = m.values(S)
+      return quadroDeValores(
+        'O que você montou',
+        ['Saldo do mês', 'Material', 'Transporte'],
+        [total, -material, -transporte],
+        'Livre',
+        M,
+      ) + '<p>' + escapeText(m.q) + '</p>'
+    }
     const pair = m.kind === 'pair',
       right = (t) => '<b>' + ico('Check') + t + '</b>',
       text = (t) => '<p>' + t + '</p>'
@@ -1415,6 +1426,8 @@ export function mountArquiteto(element, host, ART, baseStyles, escapeText) {
     phase === 'why' ? evidence() : phase === 'win' && fala.segunda() ? summary() : board
   const noExemplo = (extra) => '<div class="demoDetail" inert>' + extra + '</div>'
   function lado(extra) {
+    if (!field && phase === 'why' && !(realizador && tools.proofDue()))
+      return escolhasDaRodada(m.ask, reasons(), reason)
     const wonNow = phase === 'win',
       isWhy = phase === 'why'
     return isWhy && realizador && tools.proofDue()
@@ -1506,7 +1519,7 @@ export function mountArquiteto(element, host, ART, baseStyles, escapeText) {
               : segunda
                 ? realizador && tools.proofDue()
                   ? 'Verificar o caso'
-                  : 'Segunda pergunta'
+                  : n === 4 && r === 1 ? 'O que muda?' : 'Segunda pergunta'
                 : levels[r],
         lado: demo ? '<h2>' + m.goal + '</h2>' + noExemplo(extra) : lado(extra),
       }),

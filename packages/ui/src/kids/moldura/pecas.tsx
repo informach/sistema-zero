@@ -5,6 +5,7 @@ import { Balao } from '../fala'
 import { AberturaDoJogo, NomesDasRodadas, Telinha } from '../jogo/abertura'
 import { FimDoJogo } from '../jogo/fim'
 import type { LugarDoPalco } from '../jogo/fundos'
+import { Alternativas } from '../jogo/prova'
 import {
   type ApoioDoJogo,
   BarraDoJogo,
@@ -341,3 +342,29 @@ export function TelaDeUmJogo({
 
 /** A mesma tela, em texto, para o `innerHTML` do jogo. */
 export const telaDoJogo = (jogo: Jogo) => emTexto(<TelaDeUmJogo {...jogo} />)
+
+/** A mesma lista da prova para quem recebe os cliques no palco do jogo. */
+export const alternativasDoJogo = (
+  rotulo: string,
+  respostas: readonly string[],
+  escolhida: number,
+  acao: (indice: number) => string,
+  className?: string,
+) =>
+  emTexto(
+    <Alternativas
+      className={className}
+      rotulo={rotulo}
+      itens={respostas.map((conteudo, i) => {
+        const letra = String.fromCharCode(65 + i)
+        return {
+          id: letra,
+          letra,
+          conteudo,
+          rotulo: `${letra}: ${conteudo}`,
+          escolhida: i === escolhida,
+          acao: acao(i),
+        }
+      })}
+    />,
+  )

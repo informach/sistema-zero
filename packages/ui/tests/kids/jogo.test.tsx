@@ -15,6 +15,7 @@ import {
   TelaDoMapa,
   Telinha,
 } from '../../src/kids/jogo'
+import { alternativasDoJogo } from '../../src/kids/moldura'
 
 describe('a tela do jogo', () => {
   test('barra, fala, palco e pé, nesta ordem', () => {
@@ -180,4 +181,23 @@ describe('a abertura do jogo', () => {
     expect(volta.match(/Feita/g)).toHaveLength(1)
     expect(volta).toMatch(/Melões<\/b><span class="kz-apoio">Você parou aqui/)
   })
+})
+
+test('as alternativas da rodada mantêm letras, ações e seleção ao virar HTML', () => {
+  const tela = alternativasDoJogo(
+    'Quanto sobrou?',
+    ['R$ 10', 'R$ 20', 'Menos de R$ 5'],
+    1,
+    (indice) => `why:${indice}`,
+    'choices',
+  )
+  expect(tela).toContain('aria-label="Quanto sobrou?"')
+  expect(tela).toContain('aria-label="B: R$ 20"')
+  expect(tela.match(/aria-pressed="true"/g)).toHaveLength(1)
+  expect(tela.match(/kz-alternativa__letra/g)).toHaveLength(3)
+  expect(tela.match(/data-do="why:\d"/g)).toEqual([
+    'data-do="why:0"',
+    'data-do="why:1"',
+    'data-do="why:2"',
+  ])
 })

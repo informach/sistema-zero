@@ -80,10 +80,25 @@ export function movimentoDoMes(
   parcelas: readonly number[],
   reais: (valor: number) => string,
 ) {
-  const nomes = ['Saldo no começo', ...lancamentos[faixa]]
+  return quadroDeValores(
+    'Movimento do mês',
+    ['Saldo no começo', ...lancamentos[faixa]],
+    parcelas,
+    'Saldo do mês',
+    reais,
+  )
+}
+
+export function quadroDeValores(
+  titulo: string,
+  nomes: readonly string[],
+  parcelas: readonly number[],
+  rotulo: string,
+  reais: (valor: number) => string = moeda.format,
+) {
   return emTexto(
     <div className="movimento">
-      <h2>Movimento do mês</h2>
+      <h2>{titulo}</h2>
       {parcelas.map((valor, i) => (
         <div key={nomes[i]} className={valor < 0 ? 'despesa' : 'receita'}>
           <Ladrilho icone={ReceiptText} cor={valor < 0 ? 'laranja' : 'verde'} />
@@ -95,7 +110,7 @@ export function movimentoDoMes(
         </div>
       ))}
       <div>
-        Saldo do mês <strong>{reais(parcelas.reduce((a, b) => a + b, 0))}</strong>
+        {rotulo} <strong>{reais(parcelas.reduce((a, b) => a + b, 0))}</strong>
       </div>
     </div>,
   )

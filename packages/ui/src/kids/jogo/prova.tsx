@@ -123,6 +123,8 @@ export function Folha({
 
 export type AlternativaDaProva = {
   id: string
+  /** Nos jogos sem React, o evento é delegado ao palco. */
+  acao?: string
   /** Sem letra é a "Deixar em branco": cinza e no meio. */
   letra?: string
   /** "A: 542": o que o leitor de tela diz e o que os testes procuram. */
@@ -135,7 +137,7 @@ export type AlternativaDaProva = {
 }
 
 /**
- * As alternativas, uma embaixo da outra. Sem `onEscolher` é a correção: a mesma lista, sem botões,
+ * As alternativas, uma embaixo da outra. Sem `onEscolher` nem ação delegada é a correção: a mesma lista, sem botões,
  * com o contorno e a bolinha da resposta.
  */
 export function Alternativas({
@@ -144,7 +146,9 @@ export function Alternativas({
   onRiscar,
   desligada = false,
   rotulo = 'Alternativas',
+  className,
 }: {
+  className?: string
   itens: readonly AlternativaDaProva[]
   onEscolher?: (id: string) => void
   /** Do Arquiteto em diante: riscar a que já descartou. */
@@ -167,7 +171,7 @@ export function Alternativas({
       <span className="kz-alternativa__texto">{a.conteudo}</span>
     </>
   )
-  if (!onEscolher)
+  if (!onEscolher && !itens.some((a) => a.acao))
     return (
       <ul className="kz-alternativas" aria-label={rotulo}>
         {itens.map((a) => (
@@ -184,7 +188,7 @@ export function Alternativas({
     )
   return (
     // biome-ignore lint/a11y/useSemanticElements: um grupo de botões que ligam e desligam
-    <div role="group" className="kz-alternativas" aria-label={rotulo}>
+    <div role="group" className={clsx('kz-alternativas', className)} aria-label={rotulo}>
       {itens.map((a) => {
         const botao = (
           <button
@@ -194,7 +198,8 @@ export function Alternativas({
             data-riscada={a.riscada ? '' : undefined}
             disabled={desligada}
             className={classe(a)}
-            onClick={() => onEscolher(a.id)}
+            data-do={a.acao}
+            onClick={onEscolher ? () => onEscolher(a.id) : undefined}
           >
             {dentro(a)}
           </button>

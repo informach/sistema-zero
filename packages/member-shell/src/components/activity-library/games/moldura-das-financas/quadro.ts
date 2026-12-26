@@ -1,4 +1,9 @@
-import { aberturaComExemplo, type BotaoDoJogo, type Liga } from '@sistemazero/ui/kids/moldura'
+import {
+  aberturaComExemplo,
+  alternativasDoJogo,
+  type BotaoDoJogo,
+  type Liga,
+} from '@sistemazero/ui/kids/moldura'
 import type { TelaDasFinancas } from './tela'
 
 const liga = (ato: string, id?: string): Liga => ({ 'data-do': ato, id })
@@ -245,3 +250,7 @@ export const palcoDoQuadro = ({
   lado: string
 }) =>
   `<div id="inside"><div id="work" data-phase="${fase}"${parado ? ' inert' : ''}>${mesa}</div><div class="side"><div class="meta">${rotulo}</div>${lado}</div></div>`
+
+/** A pergunta já está no balão. O grupo mantém o nome dela para a leitura em voz alta. */
+export const escolhasDaRodada = (pergunta: string, opcoes: readonly string[], escolhida: number) =>
+  alternativasDoJogo(pergunta, opcoes, escolhida, (i) => `why:${i}`, 'choices')

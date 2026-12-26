@@ -233,11 +233,13 @@ export const MESA_DAS_FINANCAS = `
   grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: stretch;
 }
-.mes .movimento {
+#inside .movimento {
+  width: 100%;
+  text-align: left;
   display: grid;
   gap: calc(var(--fx-vao) * 0.4);
 }
-.mes .movimento > div {
+#inside .movimento > div {
   display: flex;
   align-items: center;
   gap: 0.55em;
@@ -246,10 +248,10 @@ export const MESA_DAS_FINANCAS = `
   border-radius: var(--fx-raio);
   font-weight: 900;
 }
-.mes .movimento .kz-ladrilho { --kz-lado: 1.8em; }
-.mes .movimento strong { margin-left: auto; white-space: nowrap; }
-.mes .movimento .receita { background: color-mix(in srgb, var(--kz-verde) 12%, var(--sz-card)); }
-.mes .movimento .despesa { background: color-mix(in srgb, var(--kz-laranja) 11%, var(--sz-card)); }
+#inside .movimento .kz-ladrilho { --kz-lado: 1.8em; }
+#inside .movimento strong { margin-left: auto; white-space: nowrap; }
+#inside .movimento .receita { background: color-mix(in srgb, var(--kz-verde) 12%, var(--sz-card)); }
+#inside .movimento .despesa { background: color-mix(in srgb, var(--kz-laranja) 11%, var(--sz-card)); }
 #inside.mes #work {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -388,6 +390,9 @@ export const MESA_DAS_FINANCAS = `
   #inside:has(.listaRecibos) { grid-template-columns: minmax(0, 1fr); gap: var(--fx-vao); }
 }
 
+#inside:has(.movimento) .side:has(.choices) { justify-content: center; }
+#inside .movimento h2 { font-size: var(--fx-letra); margin: 0; }
+#inside .movimento + p { text-align: start; margin: 0; font-size: var(--fx-apoio); }
 .choices {
   display: flex;
   flex-direction: column;

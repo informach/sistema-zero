@@ -30,10 +30,10 @@ import {
   paraOAdulto,
   testesGuardados,
 } from '../moldura-das-financas/diario'
-import { palcoDoQuadro, telaDoQuadro } from '../moldura-das-financas/quadro'
+import { escolhasDaRodada, palcoDoQuadro, telaDoQuadro } from '../moldura-das-financas/quadro'
 import { abrirTela } from '../moldura-das-financas/tela'
 import images from '../vila/art.json'
-import { caixaDosRecibos } from '../moldura-das-financas/recibos'
+import { caixaDosRecibos, quadroDeValores } from '../moldura-das-financas/recibos'
 import IC from '../vila/icons.json'
 import { arquitetoStyles, mountArquiteto } from './arquiteto'
 import { mountInvestigation } from './arquiteto-intermediario'
@@ -912,6 +912,19 @@ export function mountFinance(element, host) {
   }
   // A segunda pergunta tem o caso à vista: o enunciado e o que a criança montou.
   function evidence() {
+    if (!field && n === 4 && r === 2 && phase === 'why') {
+      const resumo = (nomes, valores, rotulo) =>
+        quadroDeValores('O que você montou', nomes, valores, rotulo) + '<p>' + escapeText(m.q) + '</p>'
+      if ((host.tier ?? 'basico') === 'basico' && m.kind === 'ledger') {
+        const marcados = m.visual.arr.filter((_, i) => S[i])
+        return resumo(marcados.map((item) => item[1]), marcados.map((item) => item[0]), 'Caixa de hoje')
+      }
+      if (host.tier === 'inventor' && m.kind === 'compare') {
+        const [caixa, livre] = m.visual.rows.map((row, i) => row[3][S[i]])
+        if (Number.isFinite(caixa) && Number.isFinite(livre))
+          return resumo(['Caixa de abril', 'Vence em maio'], [caixa, livre - caixa], 'Depois de reservar')
+      }
+    }
     const linha = (t) => '<b>' + ico('Check') + t + '</b>'
     if (advanced) {
       const facts = m.evidence
@@ -998,6 +1011,8 @@ export function mountFinance(element, host) {
     extra +
     '</div>'
   function lado(extra) {
+    if (!field && phase === 'why')
+      return escolhasDaRodada(m.ask, reasons(), reason)
     const wonNow = phase === 'win'
     return phase === 'why'
       ? `<div class="choices" role="group" aria-label="${escapeText(m.ask).replaceAll('"', '&quot;')}">${reasons()
@@ -1069,7 +1084,7 @@ export function mountFinance(element, host) {
             : ganhou
               ? 'Estrela conquistada'
               : segundaPergunta
-                ? 'Segunda pergunta'
+                ? n === 4 && r === 2 && (!intermediate || host.tier === 'inventor') ? 'O que muda?' : 'Segunda pergunta'
                 : levels[r],
         lado: demo ? '<h2>' + m.goal + '</h2>' + noExemplo(extra) : caixa?.lado ?? lado(extra),
       }),
