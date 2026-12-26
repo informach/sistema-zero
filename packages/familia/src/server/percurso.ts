@@ -22,6 +22,7 @@ import {
 import { FALHOU, lido, type Read } from '@/lib/home-data'
 import { readFrameChildren } from '@/server/family-children'
 import { homeRequest } from '@/server/home'
+import { listParentCourses } from '@/server/members'
 import { isTeamAccount } from '@/server/own-account'
 import { getSession } from '@/server/session'
 import { shell } from '@/server/shell-context'
@@ -74,7 +75,7 @@ async function colecao(): Promise<Previa | MyCourseView[]> {
 
 /** Os cursos para responsáveis (a outra vitrine); `null` quando a leitura falha. */
 async function cursosParaResponsaveis(): Promise<MyCourseView[] | null> {
-  const reply = await shell.members.listParentCourses().catch(() => null)
+  const reply = await listParentCourses().catch(() => null)
   return studyCoursesOf(ok200(reply)) ?? null
 }
 

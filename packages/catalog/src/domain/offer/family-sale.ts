@@ -1,10 +1,10 @@
-import { parentSchoolCourse } from '@sistemazero/core/course/parent-school'
-import { isCourseGift, STANDALONE_COURSE_ACCESS } from '@sistemazero/core/course/standalone'
+import { standaloneFamilyCourse } from '@sistemazero/core/course/family-standalone-courses'
+import { hasStandaloneCourseTerm, isCourseGift } from '@sistemazero/core/course/standalone'
 import type { ProductAggregate } from '../product/product.aggregate'
 import type { ResolvedEntitlement } from '../services/resolve-entitlements'
 import type { OfferAggregate } from './offer.aggregate'
 
-/** O cadastro da Escola de Pais também é Kids. Só a venda direta do curso
+/** Os cursos avulsos do Família estão no catálogo Kids. Só a venda direta do curso
  * correspondente pode entregar um curso isolado, inclusive dentro de combos. */
 export function allowsCourseSale(
   product: ProductAggregate,
@@ -21,12 +21,10 @@ export function allowsCourseSale(
   const delivery = product.fulfillment
   return (
     offer.pricingMode === 'one_time' &&
-    offer.accessMode === STANDALONE_COURSE_ACCESS.accessMode &&
-    offer.accessDurationUnit === STANDALONE_COURSE_ACCESS.accessDurationUnit &&
-    offer.accessDurationValue === STANDALONE_COURSE_ACCESS.accessDurationValue &&
+    hasStandaloneCourseTerm(offer) &&
     delivery?.accessType === 'course' &&
     delivery.courseRef === product.sku &&
-    parentSchoolCourse(product.sku) !== undefined &&
+    standaloneFamilyCourse(product.sku) !== undefined &&
     courses.length === 1 &&
     courses[0]?.productId === product.id
   )

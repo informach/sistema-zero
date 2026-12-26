@@ -126,8 +126,7 @@ export const CURSO_PAIS_VILAO = {
       },
       {
         titulo: 'No Sistema Zero Família',
-        texto:
-          'O guia fica no Sistema Zero Família, em Aprender, na Escola de Pais, e termina com o certificado.',
+        texto: 'O guia fica no Sistema Zero Família, em Aprender, e termina com o certificado.',
       },
     ],
     imagem: apostila,
@@ -163,7 +162,7 @@ export const CURSO_PAIS_VILAO = {
       {
         pergunta: 'Onde eu assisto?',
         resposta:
-          'No Sistema Zero Família, em Aprender, na Escola de Pais. Você entra com o e-mail da compra e um código que chega nesse e-mail. Não precisa criar senha. Dá para assistir no computador ou no celular.',
+          'No Sistema Zero Família, em Aprender. Você entra com o e-mail da compra e um código que chega nesse e-mail. Não precisa criar senha. Dá para assistir no computador ou no celular.',
       },
       {
         pergunta: 'Quanto tempo leva?',
@@ -173,7 +172,7 @@ export const CURSO_PAIS_VILAO = {
       {
         pergunta: 'Já tenho conta no Sistema Zero. Preciso de outra?',
         resposta:
-          'Use no cadastro o mesmo e-mail da sua conta. O guia aparece no Sistema Zero Família, na Escola de Pais.',
+          'Use no cadastro o mesmo e-mail da sua conta. O guia aparece no Sistema Zero Família, em Aprender.',
       },
       {
         pergunta: 'Por quanto tempo fico com o guia?',

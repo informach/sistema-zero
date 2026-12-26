@@ -324,7 +324,7 @@ export function prazoDaOferta(
   )
 }
 
-/** Curso para pais: a página do curso no Sistema Zero Família (Aprender, Escola de Pais). */
+/** Curso para pais: a página do curso no Sistema Zero Família (Aprender). */
 export function cursoParaPaisHref(communityUrl: string, courseSlug: string): string {
   return `${communityUrl}/pais/cursos/${encodeURIComponent(courseSlug)}`
 }
@@ -335,7 +335,7 @@ export function cursoParaPaisHref(communityUrl: string, courseSlug: string): str
  * - o Cadê mantém a copy dele, só com o prazo e o Mural da oferta;
  * - curso para pais (`learner: 'parents'`; a área dos pais é o Sistema Zero Família): os dados
  *   são do pai ou da mãe, sem perfil do filho e sem Mural, e o próximo passo é abrir o curso em
- *   Aprender (Escola de Pais); no adulto a variante `pais` vale como `curso`;
+ *   Aprender; no adulto a variante `pais` vale como `curso`;
  * - guia (`/kids/vilao-em-aliado`, 21/11/2026): o curso para pais apresentado como "guia
  *   gratuito para pais"; é a variante `pais` com "guia" no lugar de "curso", sem chamar o guia de
  *   presente (nessa página, presente é a surpresa da última aula);
@@ -420,13 +420,13 @@ export function resgateCopy(
       ...copy.concluido,
       titulo: 'O seu curso está liberado',
       proximo:
-        'Entre no Sistema Zero Família com o código que chega no seu e-mail e abra o curso em Aprender, na Escola de Pais.',
+        'Entre no Sistema Zero Família com o código que chega no seu e-mail e abra o curso em Aprender.',
       entrar: 'Abrir o curso',
     },
     jaResgatado: {
       ...copy.jaResgatado,
       texto:
-        'Este e-mail já recebeu este curso. Entre com ele no Sistema Zero Família e abra o curso em Aprender, na Escola de Pais.',
+        'Este e-mail já recebeu este curso. Entre com ele no Sistema Zero Família e abra o curso em Aprender.',
     },
   }
   if (variante !== 'guia') return pais
@@ -445,7 +445,7 @@ export function resgateCopy(
       ...pais.concluido,
       titulo: 'O seu guia está liberado',
       proximo:
-        'Entre no Sistema Zero Família com o código que chega no seu e-mail e abra o guia em Aprender, na Escola de Pais.',
+        'Entre no Sistema Zero Família com o código que chega no seu e-mail e abra o guia em Aprender.',
       entrar: 'Abrir o guia',
       nota: dias
         ? 'O prazo conta do cadastro e não reinicia ao trocar a senha. O guia não gera cobrança.'
@@ -454,7 +454,7 @@ export function resgateCopy(
     jaResgatado: {
       ...pais.jaResgatado,
       titulo: 'Este e-mail já tem o guia',
-      texto: 'Entre com ele no Sistema Zero Família e abra o guia em Aprender, na Escola de Pais.',
+      texto: 'Entre com ele no Sistema Zero Família e abra o guia em Aprender.',
     },
   }
 }

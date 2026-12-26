@@ -1018,9 +1018,7 @@ segredo, o retorno do login e o BFF continuam valendo.
 Os cursos para pais (catálogo Kids, `learner: parents`) abrem aqui, com a sessão adulta própria.
 - **Aprender:** a página lê também `listParentCatalog()` e `listParentCourses()` (os dois com
   `audience=kids&learner=parents`). `learnCoursesOf(..., {forParents: true})` junta progresso e
-  "continuar"; `withParentCourses` os põe depois da vitrine adulta sem repetir. Ficam FORA das
-  trilhas 2D/3D (`trackCourses`) e formam a prateleira "Para pais" (`parentShelf`), depois das
-  trilhas editoriais. A busca e "Todos os cursos" incluem os dois. Fontes adulta e parental têm disponibilidade separada. Falha é explícita com repetição;
+  "continuar"; `withParentCourses` os põe depois da vitrine adulta sem repetir. A origem seleciona o serviço de leitura. Em Aprender, a retomada e Meus cursos vêm antes das trilhas. A prateleira mostra somente cursos com acesso. A busca e "Todos os cursos" incluem os dois. Fontes adulta e parental têm disponibilidade separada. Falha é explícita com repetição;
   a fonte disponível continua visível. Vazio só quando ambas foram conferidas. Progresso e
   retomada usam o ID imutável, não o slug.
 - **Curso e aula:** `courseReads` (`server/course-reads.ts`, sobre `createCourseReads` de
@@ -1077,7 +1075,7 @@ armadilhas: `member-shell/CLAUDE.md` e `core/CLAUDE.md` (`allowExtensions` restr
 
 ## Oferta familiar única (24/12/2026)
 
-A aba Bibliotecas informa a inclusão na assinatura. O antigo checkout separado foi retirado. Só a Escola de Pais mantém compra avulsa por seis meses. Ver [regra e roteiro de promoção](../../docs/cursos-avulsos.md).
+A aba Bibliotecas informa a inclusão na assinatura. O antigo checkout separado foi retirado. O catálogo de cursos com venda individual fica em `core/course/family-standalone-courses`. Ver [regra e roteiro de promoção](../../docs/cursos-avulsos.md).
 
 ## Bibliotecas: a ficha da atividade (Etapa 3, 05/12/2026)
 

@@ -90,8 +90,8 @@ describe('copy do curso da Vivianne', () => {
     expect(semPrazo).not.toMatch(/\d+ meses|1 ano/)
     expect(venda.oferta.garantia).toContain('7 dias de garantia')
     expect(comPreco(cursoAutismoVenda(null), 'R$ 67').oferta.garantia).toBeNull()
-    // A assinatura Kids inclui os cursos para pais.
-    expect(venda.duvidas.itens.at(-1)?.resposta).toContain('inclui os cursos para pais')
+    // Quem já assina consegue entrar sem comprar de novo.
+    expect(venda.duvidas.itens.at(-1)?.resposta).toContain('abra o curso em Aprender')
   })
 
   test('o modo presente não fala de preço', () => {
@@ -148,7 +148,7 @@ describe('funil do curso da Vivianne', () => {
     expect(termo).not.toContain('1 (um) ano')
     expect(termo).toContain('não substitui o acompanhamento da criança')
     expect(termo).not.toMatch(/vitalíc|sem prazo|\bguia\b|vilão/i)
-    expect(AUTISMO_FRUSTRACOES.legal.termsVersion).toBe('curso-autismo-2026-12-23')
+    expect(AUTISMO_FRUSTRACOES.legal.termsVersion).toBe('curso-autismo-2026-12-26')
   })
 
   test('a oferta despacha o corpo próprio e a página pública usa o funil', async () => {

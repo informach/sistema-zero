@@ -5,6 +5,19 @@ export const STANDALONE_COURSE_ACCESS = {
   accessDurationUnit: 'months',
 } as const
 
+/** Regra das novas ofertas. Uma compra antiga conserva o prazo mais curto do contrato. */
+export function hasStandaloneCourseTerm(offer: {
+  accessMode: string | null
+  accessDurationValue: number | null
+  accessDurationUnit: string | null
+}): boolean {
+  return (
+    offer.accessMode === STANDALONE_COURSE_ACCESS.accessMode &&
+    offer.accessDurationValue === STANDALONE_COURSE_ACCESS.accessDurationValue &&
+    offer.accessDurationUnit === STANDALONE_COURSE_ACCESS.accessDurationUnit
+  )
+}
+
 /** Ofertas exclusivas das campanhas, nunca elegíveis para uma cotação paga. */
 export function isCourseGift(slug: string): boolean {
   return (
