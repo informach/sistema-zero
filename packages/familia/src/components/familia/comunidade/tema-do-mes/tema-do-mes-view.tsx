@@ -172,8 +172,7 @@ function ComoParticipar({ dados }: { dados: TemaDados }) {
           <p className="m-0 flex items-start gap-2.5">
             <Lock aria-hidden className="mt-1 size-5 shrink-0 text-muted-foreground" />
             <span>
-              <b>O Tema do mês faz parte da assinatura do Sistema Zero Família.</b> A compra de um
-              curso avulso não inclui a Comunidade.
+              <b>O Tema do mês faz parte da assinatura do Sistema Zero Família.</b>
             </span>
           </p>
           <Link

@@ -15,6 +15,28 @@ MP-31, recibo `docs/qa/multiplayer/MP-31-TROCA-DE-MOTOR-20261226.md`:
   regras fica no Estúdio (`assertMultiplayerRecord`), que tem o validador das regras.
 - Mudar este arquivo muda o perfil de validação do studio-runtime (regenerar).
 
+## As bibliotecas e os simulados depois da revisão (25/12/2026)
+
+- **O nome que a criança lê** ("A Ilha dos Bichinhos") sai de `activity-library/learner-names.ts`
+  (`libraryLearnerName(slug)`), com o convite e a etiqueta. O `title` do manifesto é o nome interno, da equipe. Para
+  mudar: edite ali, rode `bun docs/aulas-interativas-tecnico/qa/nomes-das-bibliotecas.ts --gravar` e publique de novo.
+- **"Treinar" das provas** (`activity-games/jogos-de-matematica.ts`): a fonte da questão (`simulados/provas/*.ts`)
+  escreve o jogo, e o gerador o põe na família (`:treino-intermediario-07`; em Educação financeira, `:missao-07`). O
+  destino só sai do servidor na correção da prova entregue (`trainingGame`); para comparar provas, use
+  `familyWithoutTraining`. `JOGOS_DE_MATEMATICA` tem os títulos de cada mapa: jogo que muda de nome muda no mapa, no
+  manifesto e ali, e `tests/jogos-de-matematica.test.ts` confere.
+- **O retorno do erro em Educação financeira** tem duas linhas: o engano, com os números da mesa, e o próximo passo da
+  conta (`orientarArquiteto`). A tela mostra a primeira no primeiro erro e as duas do segundo em diante. O recado de
+  cada resposta errada da segunda pergunta está em `arquiteto-enganos.json`, `visionario-enganos.json` e
+  `realizador-enganos.json` (`enganoDaResposta`: nível, `jogo.rodada` e a resposta); na Faísca, em `decisoes-enganos.ts`,
+  e na Vila do Explorador, em `vila-enganos.ts`. Só o servidor importa esses arquivos.
+- **"Ver exemplo" nunca mostra a resposta da rodada.** Quando o gesto não cabe sem ela, o exemplo usa um caso próprio
+  (`exemplos-financas.ts`), e `tests/activity-games-exemplos-financas.test.ts` confere todas as rodadas.
+- **Campo novo na correção** (o esquema é estrito, e um app antigo recusa a correção inteira): primeiro no ar Members,
+  Kids, Família e Admin; só depois as provas que o usam.
+- O conteúdo das bibliotecas mora no banco: texto novo só aparece depois de importar e publicar no Admin
+  (`docs/operations/publicar-bibliotecas.md`).
+
 ## Jogo hospedado e artefato da sala: `multiplayer/hosted-play` e `studio/artifact-authorization` (24/12/2026)
 
 Contratos da MP-26 e da MP-27, pela recomendação aprovada de antemão pela dona (lista no recibo
@@ -157,7 +179,7 @@ do Visionário, em blocos por nível (`ESCALA_BASICO`, `ESCALA_INTERMEDIARIO`, `
 `SEM_ESCALA_*`, com o motivo: FGC, só percentuais, meses ou peças), `escalaDoLaboratorioDoRealizador` e
 `nivelDoRealizador`. ⚠️ Nunca a mesma escala do Visionário no mesmo jogo (os mesmos reais voltariam); os
 testes conferem. `orientarArquiteto` (`arquiteto-retorno.ts`) passa o retorno do laboratório `fin_realizador`
-pela escala, com `reaisNaEscala` do Visionário. Os casos, textos, exemplos e laboratórios dos
+(o engano e o próximo passo) pela escala, com `reaisNaEscala` do Visionário. Os casos, textos, exemplos e laboratórios dos
 `realizador*-cenas.json` e gabaritos saem dos registros
 `docs/aulas-interativas/realizador/educacao-financeira/producao-flat2d/*_{basico,intermediario,avancado}_20261222.*`
 (os laboratórios a partir dos retratos `laboratorios_base_<nível>_20261222.json`): NÃO edite à mão. Testes:
@@ -203,7 +225,7 @@ pela escala, com `reaisNaEscala` do Visionário. Os casos, textos, exemplos e la
 `escalaDoLaboratorio`, `nivelDoVisionario` e `reaisNaEscala(texto, k)` (cada "R$ 1.234,50" vezes k). Os
 laboratórios do Visionário usam as calculadoras do Arquiteto (member-shell) com os MESMOS valores nos
 controles (gabarito e avaliação iguais) e o dinheiro da tela, do Ouvir e do retorno k vezes maior.
-`orientarArquiteto` (`arquiteto-retorno.ts`) passa o texto do laboratório do `fin_visionario` pela escala;
+`orientarArquiteto` (`arquiteto-retorno.ts`) passa o engano e o próximo passo do `fin_visionario` pela escala;
 o Arquiteto e o Realizador não mudam. O conteúdo é do registro
 `docs/aulas-interativas/visionario/educacao-financeira/producao-flat2d/jogos_laboratorios_20261222.ts`
 (parte do retrato `laboratorios_base_20261222.json`; NÃO edite os laboratórios dos `visionario*-cenas.json`
@@ -858,6 +880,11 @@ bolinha de cada criança no menu do Família.
   o estado contra a configuração da revisão. `view.interactions?` traz a última resposta própria de
   cada etapa; `facts.interactions?` alimenta o requisito `interactive_response`. Salvar ou responder
   errado depois de um acerto invalida aquele acerto para conclusão; apoio não reduz mérito.
+- A prova é entregue num pedido só (25/12/2026): `SubmitActivityInteractionsCommandSchema`, pela mesma rota, com até 60
+  respostas em `items`, uma operação e uma versão. O servidor grava todas ou nenhuma, e repetir a entrega não grava de
+  novo. Só vale no modo `assessment`; nos jogos, cada etapa vai quando a criança a termina.
+- A lista de atividades de UMA biblioteca vem de 100 em 100 (`ACTIVITY_LIBRARY_ITEMS_PAGE_LIMIT`), porque o mapa só abre
+  com o acervo inteiro; as outras listas seguem com 20.
 - Política v1 continua lendo/concluindo projetos antigos. V2 aceita uma etapa e exige resposta
   conferida de cada desafio; reflexão continua declaração separada. Telemetria agregada não é usada
   como evidência de conclusão. Testes: `tests/activity-interactive-contracts.test.ts` e os testes

@@ -106,12 +106,15 @@ AULAS = {
 
  # ───────────── Aula 3 · camadas e colunas (jogo: aula_exp_vistas)
  3: dict(
+  titulo='Os cubinhos escondidos',
+  teoria='De frente, uma fila pode esconder outra. Olhe de cima para descobrir quantos cubinhos cabem numa camada cheia. Depois olhe de frente para contar as camadas. Se as torres tiverem alturas diferentes, conte cada uma e junte as quantidades.',
+  erro='Contar só os cubinhos visíveis ou imaginar que todas as torres têm a mesma altura.',
   objetivo='Contar os cubinhos de um bloco por camadas e por colunas, lembrando dos que ficam escondidos.',
   clipes=[
    C('De cima aparece o escondido', [H, D], 'sala-tapete', {D: 'dede-casa'},
      ['bloquinho-de-montar', 'muro-de-bloquinhos', 'numeral-grande', 'analogia-fila-de-pessoas'],
      'o muro de duas camadas visto de cima, com a camada de baixo marcada, enquanto quem assiste mostra nos dedos', [
-    F('w', 'O Dedé montou um muro com bloquinhos.', 'conjunto', 'Dedé sentado no tapete ao lado de um muro de bloquinhos visto de frente: uma fila de três. Helena à esquerda.', 'h:apresentar/curiosa d:sentado', 'muro', 'situar', 'aparecer', 'cena'),
+    F('w', 'O Dedé montou um muro com bloquinhos. Vamos descobrir quantos ele usou?', 'conjunto', 'Dedé sentado no tapete ao lado de um muro de bloquinhos visto de frente: uma fila de três. Helena à esquerda.', 'h:apresentar/curiosa d:sentado', 'muro', 'situar', 'aparecer', 'cena'),
     F('c', 'De frente, eu vejo três bloquinhos. Será que o muro só tem três?', 'conjunto', 'Nada se mexe.', 'h:escuta/curiosa d:pensar', 'tudo', 'prever', alvo='muro', pausa=3, ancora='Será que o muro só tem três?'),
     F('e', 'Vamos olhar de cima. Olha só: atrás da primeira fila tem outra fila igual, que de frente ficava escondida.', 'superior', 'Vista de cima desenhada para isso: duas filas de três; a fila de trás acende.', '', 'fila da frente', 'mostrar o escondido', 'troca-estado', 'fila-de-tras'),
     F('n', 'Uma fila de três e outra de três: seis bloquinhos nessa camada.', 'superior', 'Os bloquinhos acendem um a um com o numeral; o 6 fica grande.', '', 'bloquinhos contados', 'contar junto', 'contar', 'camada'),
@@ -134,7 +137,7 @@ AULAS = {
     F('p', 'Nove bloquinhos!', 'conjunto', 'O 9 ao lado das torres.', 'h:apresentar/satisfeita b:comemorar', 'tudo', 'mostrar o resultado', 'nenhum', 'cena'),
     F('u', 'Agora é a sua vez, com um bloco de cubinhos. Ele tem duas camadas, e em cada camada há duas filas de cinco cubinhos.', 'medio', 'Fusão para o palco do jogo da aula 3: o bloco de cubinhos, visto de frente.', 'h:apresentar/curiosa', 'palco', 'ponte', 'troca-estado', 'palco-do-jogo', transicao='fusao'),
     F('c', 'Quantos cubinhos tem uma camada?', 'conjunto', 'O bloco parado, sem números.', 'h:escuta/curiosa', 'tudo', 'passar a vez', alvo='bloco', pausa=3),
-    X('u', 'Conte uma fila e depois junte a outra da mesma camada.'),
+    X('u', 'Toque em de cima. Conte as duas filas e escolha o número de cubinhos de uma camada. Depois, toque em de frente. Quantas camadas você vê? Junte as camadas para descobrir o total. No desafio das torres, olhe de frente e toque em cada torre para contar.'),
    ]),
    C('Olho no engano: o cubinho escondido', [H, D], 'sala-tapete', {D: 'dede-casa'},
      ['cubo-de-bloquinhos', 'numeral-grande', 'vista-de-cima'],
@@ -145,13 +148,16 @@ AULAS = {
     F('r', 'O Dedé contou só o que aparece. Tem um bloquinho lá atrás, embaixo, que fica escondido.', 'detalhe', 'O cubo fica transparente por um instante e o bloquinho escondido pulsa.', '', 'os outros bloquinhos', 'explicar o engano', 'contorno', 'escondido'),
     F('n', 'Contando por camadas: quatro em cima e quatro embaixo, oito.', 'superior', 'As duas camadas acendem, uma de cada vez, com 4 e 4; o 8 aparece grande.', '', 'camadas', 'contar junto', 'contar', 'camadas'),
     F('e', 'Então, num bloco, conte por camadas, e não só o que você enxerga.', 'medio', 'O balão do 7 some; o Dedé sorri.', 'h:apresentar/satisfeita d:comemorar', 'o 8', 'nomear a ideia', 'troca-estado', 'balao-7'),
-    F('u', 'Aponte onde fica o bloquinho escondido.', 'conjunto', 'O cubo de volta, visto do canto; o lugar do escondido pulsa de leve.', 'h:escuta/atencao d:repouso', 'tudo', 'passar a vez', 'lugar-vazio', 'escondido', pausa=3, junto='apontar-d'),
-    X('u', 'O bloquinho escondido também ocupa espaço.'),
+    F('u', 'Aponte na camada de baixo o lugar do bloquinho que estava escondido.', 'conjunto', 'O cubo de volta, visto do canto; o lugar do escondido pulsa de leve.', 'h:escuta/atencao d:repouso', 'tudo', 'passar a vez', 'lugar-vazio', 'escondido', pausa=3, junto='apontar-d'),
+    X('u', 'Lá no fundo! Mesmo escondido, ele faz parte do cubo.'),
    ]),
   ]),
 
  # ───────────── Aula 4 · barras (jogo: aula_exp_barras)
  4: dict(
+  titulo='O pedaço que falta',
+  teoria='Comece as duas barras no mesmo lugar. O espaço que sobra mostra quanto falta para completar a menor. Se há dois potes com a mesma quantidade e algumas bolinhas soltas, separe as soltas e divida o resto igualmente entre os potes.',
+  erro='Desenhar barras iguais para quantidades diferentes ou dividir as bolinhas soltas junto com as dos potes.',
   objetivo='Desenhar barras alinhadas para achar a parte que falta e o valor de partes iguais.',
   clipes=[
    C('O pedaço que falta', [H, B], 'quarto-da-debinha', {B: 'debinha-casa'},
@@ -164,14 +170,14 @@ AULAS = {
     F('n', 'Do seis até o nove: sete, oito, nove. Faltam três.', 'detalhe', 'Três quadradinhos preenchem o pedaço vazio, um a cada número falado.', '', 'barra de cima', 'contar junto', 'contar', 'pedaco-vazio'),
     F('p', 'Três adesivos, e as duas barras ficam do mesmo tamanho.', 'detalhe', 'As barras alinhadas, do mesmo tamanho.', '', 'tudo', 'mostrar o resultado', 'nenhum', 'barras'),
     F('e', 'É como a barrinha de carregar do videogame: dá para ver quanto falta para encher.', 'proximo', 'Desenho de 2 a 3 s: uma barra de carregamento quase cheia, com o pedaço vazio no fim.', 'h:repouso/satisfeita', 'nada da cena principal', 'analogia', 'analogia', 'quadro-analogia', transicao='corte'),
-    F('u', 'Passe o dedo no ar pelo pedaço que faltava.', 'detalhe', 'Volta às barras; o pedaço completado pulsa.', 'h:escuta/atencao', 'tudo', 'passar a vez', 'contorno', 'pedaco-vazio', pausa=3, junto='apontar-d', transicao='corte'),
+    F('u', 'Passe o dedo no ar pelo pedaço que faltava.', 'detalhe', 'Volta às barras. Debinha acompanha com o dedo as três casas finais.', 'h:escuta/atencao', 'tudo', 'passar a vez', 'contorno', 'pedaco-vazio', pausa=3, junto='apontar-d', transicao='corte'),
     X('u', 'É o pedacinho de três que deixa as duas barras iguais.'),
    ]),
    C('Partes iguais e as soltas', [H, D], 'mesa-da-cozinha', {D: 'dede-casa'},
      ['pote', 'bolinha-de-gude', 'barra-em-escala', 'barra-do-jogo'],
      'o trilho de 8 com a barra de 5 fora dele e as peças 2, 3 e 4 ao lado, sem nenhuma encaixada', [
     F('t', 'Duas barras alinhadas no começo mostram o pedaço que falta.', 'medio', 'O desenho da ideia da parte 1, pequeno, ao lado da Helena.', 'h:apresentar/satisfeita', 'fundo', 'retomar a parte 1', 'aparecer', 'ideia-da-parte-1'),
-    F('w', 'O Dedé tem dois potes iguais de bolinhas de gude e mais três bolinhas soltas. Ao todo, são treze bolinhas.', 'conjunto', 'Dedé à mesa com dois potes fechados iguais e três bolinhas soltas. Helena à esquerda.', 'h:apresentar/curiosa d:sentado', 'potes', 'situar', 'aparecer', 'cena'),
+    F('w', 'O Dedé tem dois potes com a mesma quantidade de bolinhas de gude. E tem mais três bolinhas soltas. Ao todo, são treze bolinhas.', 'conjunto', 'Dedé à mesa com dois potes fechados iguais e três bolinhas soltas. Helena à esquerda.', 'h:apresentar/curiosa d:sentado', 'potes', 'situar', 'aparecer', 'cena'),
     F('c', 'Quantas bolinhas tem em cada pote?', 'conjunto', 'Nada se mexe.', 'h:escuta/curiosa d:pensar', 'tudo', 'prever', alvo='cena', pausa=3),
     F('e', 'No desenho, uma barra grande mostra as treze. Embaixo, um pedaço para cada pote, iguaizinhos, e um pedaço pequeno para as três soltas.', 'detalhe', 'Barra de 13 em cima; embaixo, dois pedaços iguais tracejados e um pedaço de 3, alinhados.', '', 'barras', 'desenhar a relação', 'barra', 'barras'),
     F('e', 'Primeiro eu tiro as três soltas. Sobram dez para os dois potes.', 'detalhe', 'O pedaço de 3 sai das duas barras; restam 10 em cima e os dois pedaços iguais embaixo.', '', 'pedaços iguais', 'tirar o que se conhece', 'mover', 'soltas'),
@@ -179,18 +185,18 @@ AULAS = {
     F('p', 'Cada pote tem cinco bolinhas. E, para conferir, cinco, mais cinco, mais três dá treze.', 'detalhe', 'As barras completas e alinhadas.', 'd:comemorar', 'tudo', 'mostrar o resultado', 'nenhum', 'barras'),
     F('u', 'Agora é a sua vez. A barra de cima tem oito, e a barra de baixo começa com cinco.', 'medio', 'Fusão para o palco do jogo da aula 4: o trilho de 8 e a barra de 5 fora dele.', 'h:apresentar/curiosa', 'palco', 'ponte', 'troca-estado', 'palco-do-jogo', transicao='fusao'),
     F('c', 'Qual peça completa a barra de baixo, sem passar e sem sobrar espaço?', 'conjunto', 'As peças 2, 3 e 4 ao lado; nenhuma se mexe.', 'h:escuta/curiosa', 'tudo', 'passar a vez', 'lugar-vazio', 'trilho', pausa=3),
-    X('u', 'Teste uma peça e veja se as duas barras terminam no mesmo lugar.'),
+    X('u', 'Toque na barra azul de cinco. Depois, toque na peça verde que completa a barra. No outro desafio, toque na peça azul de quatro para tirar as quatro unidades soltas. Quanto vale cada peça roxa?'),
    ]),
    C('Olho no engano: o desenho que não mostra', [H, D, B], 'mesa-da-cozinha', {D: 'dede-casa', B: 'debinha-casa'},
      ['folha-de-desenho', 'barra-em-escala', 'figurinha'],
-     'a barra da Debinha com o pedaço de três a mais em destaque, enquanto quem assiste mostra com as mãos', [
+     'a barra da Debinha com o pedaço de três a mais em destaque, enquanto quem assiste responde em voz alta', [
     F('w', 'A Debinha tem três figurinhas a mais que o Dedé, e o Dedé quis desenhar isso.', 'conjunto', 'Dedé e Debinha à mesa, com uma folha de desenho. Helena à esquerda.', 'h:apresentar/curiosa d:sentado b:sentado', 'mesa', 'situar', 'aparecer', 'cena'),
     F('t', 'Ele fez duas barras do mesmo tamanho, bem bonitas, com estrelinhas.', 'detalhe', 'Na folha, duas barras iguais enfeitadas com estrelinhas.', '', 'folha', 'mostrar o engano', 'aparecer', 'barras-iguais'),
     F('c', 'Esse desenho ajuda a resolver?', 'conjunto', 'Nada se mexe.', 'h:escuta/curiosa b:pensar d:repouso', 'tudo', 'prever', alvo='folha', pausa=3),
-    F('r', 'Ainda não, porque as barras iguais dizem que os dois têm o mesmo tanto. O desenho precisa mostrar a relação.', 'detalhe', 'As estrelinhas somem e as barras ficam lisas.', '', 'barras', 'explicar o engano', 'troca-estado', 'barras-iguais'),
+    F('r', 'Ainda não, porque as barras iguais dizem que os dois têm o mesmo tanto. Mas a Debinha tem três a mais!', 'detalhe', 'As estrelinhas somem e as barras ficam lisas.', '', 'barras', 'explicar o engano', 'troca-estado', 'barras-iguais'),
     F('e', 'Então a barra da Debinha fica mais comprida, alinhada no começo, com um pedaço de três a mais no fim.', 'detalhe', 'A barra de cima cresce e o pedaço de 3 a mais ganha contorno.', '', 'barra do Dedé', 'mostrar a relação', 'barra', 'pedaco-a-mais'),
-    F('e', 'Um bom desenho de matemática não precisa ser bonito. Ele precisa mostrar o que importa.', 'medio', 'As duas barras paradas; o Dedé faz cara de descoberta.', 'h:apresentar/satisfeita d:surpresa', 'barras', 'nomear a ideia', 'nenhum', 'cena'),
-    F('u', 'Mostre com as mãos, uma em cima da outra, qual barra é mais comprida.', 'medio', 'A cena parada nas barras.', 'h:escuta/atencao b:apontar-d', 'tudo', 'passar a vez', alvo='barras', pausa=3, junto='maos-paralelas'),
+    F('e', 'Viu como dá para enxergar as três figurinhas a mais?', 'medio', 'As duas barras paradas; o Dedé faz cara de descoberta.', 'h:apresentar/satisfeita d:surpresa', 'barras', 'nomear a ideia', 'nenhum', 'cena'),
+    F('u', 'De quem é a barra mais comprida? Diga o nome em voz alta.', 'medio', 'A cena parada nas barras.', 'h:escuta/atencao b:pensar', 'tudo', 'passar a vez', alvo='barras', pausa=3),
     X('p', 'A da Debinha!'),
    ]),
   ]),

@@ -76,11 +76,45 @@ export function assinaturasNaTela(
   return [...daFamilia, ...resto]
 }
 
+/**
+ * A operadora pode ativar a recorrência antes de confirmar a primeira cobrança.
+ * Só usamos esta distinção na apresentação. A liberação de acesso é do Members.
+ */
+export function primeiroCicloEmConferencia(
+  sub: Pick<MySubscriptionView, 'status' | 'cyclesCompleted' | 'lastChargeAt' | 'billing'>,
+): boolean {
+  return (
+    sub.status === 'ACTIVE' &&
+    sub.cyclesCompleted === 0 &&
+    !sub.lastChargeAt &&
+    !sub.billing?.paidPeriod &&
+    !sub.billing?.paidCycle
+  )
+}
+
+/** A compra anual à vista não gera uma recorrência. A seção ainda exige gestão da
+ * cobrança e o Funil valida o contrato da casa, o pagador e o limite antes de cotar. */
+export function podeIncluirExtra(sub: AssinaturaNaTela | null, lotado?: boolean): boolean {
+  if (lotado === false) return false
+  if (!sub?.daFamilia) return lotado === true
+  return Boolean(
+    sub.status === 'ACTIVE' &&
+      !sub.cancelRequestedAt &&
+      sub.podeTrocarCartao &&
+      !primeiroCicloEmConferencia(sub),
+  )
+}
+
 /** A do destaque marinho: a primeira ativa (a da família primeiro), senão a primeira. */
 export function assinaturaEmDestaque(
   assinaturas: readonly AssinaturaNaTela[],
 ): AssinaturaNaTela | null {
-  return assinaturas.find((item) => item.status === 'ACTIVE') ?? assinaturas[0] ?? null
+  return (
+    assinaturas.find((item) => item.status === 'ACTIVE' && !primeiroCicloEmConferencia(item)) ??
+    assinaturas.find(primeiroCicloEmConferencia) ??
+    assinaturas[0] ??
+    null
+  )
 }
 
 /** Onde pausar e cancelar: a rota da família ou a da própria assinatura. */

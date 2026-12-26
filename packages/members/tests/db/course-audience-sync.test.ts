@@ -497,6 +497,7 @@ describe.skipIf(!conn)('sincronização transacional de curso no Postgres', () =
     const f = await publicationFixture()
     const source = await f.repo.sourceForPromotion(f.source)
     const raw = JSON.parse(JSON.stringify(source))
+    expect(raw.course).not.toHaveProperty('trailBadge')
     expect(hash(readPublicationSource(parsePublicationSource(raw)))).toBe(hash(source))
     raw.modules[0].courseId = randomUUID()
     expect(() => parsePublicationSource(raw)).toThrow('grade')
@@ -539,7 +540,7 @@ describe.skipIf(!conn)('sincronização transacional de curso no Postgres', () =
     ]
     await f.db
       .update(courses)
-      .set({ metadata: { pedagogicalClassifications: targetClassifications } })
+      .set({ trailBadge: 'books', metadata: { pedagogicalClassifications: targetClassifications } })
       .where(eq(courses.id, f.target))
     // Different databases can legitimately have identical seeded IDs and slugs.
     source.course.id = f.target
@@ -626,6 +627,7 @@ describe.skipIf(!conn)('sincronização transacional de curso no Postgres', () =
     expect(verified.snapshot!.target.lessons[0]!.row.id).toBe(f.tl)
     const [classified] = await f.db.select().from(courses).where(eq(courses.id, f.target))
     expect(classified!.metadata?.pedagogicalClassifications).toEqual(targetClassifications)
+    expect(classified!.trailBadge).toBe('books')
 
     // O mesmo snapshot externo, com marcação própria, não a instala num novo destino.
     await f.db.delete(courses).where(eq(courses.id, f.target))
@@ -897,6 +899,7 @@ describe.skipIf(!conn)('sincronização transacional de curso no Postgres', () =
         allAges: true,
         primaryAreaSlug: 'arte',
         supportCourseId: f.target,
+        trailBadge: 'rocket',
         metadata: { pedagogicalClassifications: sourceClassifications },
       })
       .where(eq(courses.id, f.source))
@@ -905,7 +908,7 @@ describe.skipIf(!conn)('sincronização transacional de curso no Postgres', () =
     // A revisão local entre plano e aplicação deve sobreviver sem invalidar conteúdo/mídia.
     await f.db
       .update(courses)
-      .set({ metadata: { pedagogicalClassifications: targetClassifications } })
+      .set({ trailBadge: 'books', metadata: { pedagogicalClassifications: targetClassifications } })
       .where(eq(courses.id, f.target))
     expect(await executeCourseSync(f.db, preparedBeforeReview)).toMatchObject({
       applied: true,
@@ -918,10 +921,18 @@ describe.skipIf(!conn)('sincronização transacional de curso no Postgres', () =
         row?.allAges,
         row?.primaryAreaSlug,
         row?.supportCourseId,
+        row?.trailBadge,
         row?.metadata?.pedagogicalClassifications,
       ]
     }
-    expect(await marcas()).toEqual(['realizador', false, null, null, targetClassifications])
+    expect(await marcas()).toEqual([
+      'realizador',
+      false,
+      null,
+      null,
+      'books',
+      targetClassifications,
+    ])
     expect(await executeCourseSync(f.db, await prepared(f.request))).toMatchObject({
       applied: false,
       verified: true,
@@ -933,7 +944,7 @@ describe.skipIf(!conn)('sincronização transacional de curso no Postgres', () =
       applied: true,
       verified: true,
     })
-    expect(await marcas()).toEqual([null, false, null, null, undefined])
+    expect(await marcas()).toEqual([null, false, null, null, null, undefined])
   }, 30_000)
   test('cria o curso adulto ausente e não duplica numa nova execução', async () => {
     const f = await fixture()

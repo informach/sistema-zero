@@ -573,6 +573,8 @@ export function createFamilyOrderService(deps: FamilyOrderDeps) {
       if (!payer) return
       const read = readOrderSnapshot(detail.order)
       const metadata = {
+        // O comprador é o adulto tanto na recorrência quanto no pagamento único do anual.
+        billingAudienceSource: FAMILY_ORDER_BILLING_SOURCE,
         familyOrderId: charge.orderId,
         familyId: detail.order.familyId,
         chargeId: charge.id,
@@ -605,8 +607,6 @@ export function createFamilyOrderService(deps: FamilyOrderDeps) {
         send = () =>
           deps.payments.createSubscription({
             ...common,
-            // A regularização da base usa a carência da família no Payments.
-            metadata: { ...metadata, billingAudienceSource: FAMILY_ORDER_BILLING_SOURCE },
             intervalMonths,
             description: 'Sistema Zero — plano da família',
             card: recurringCard,

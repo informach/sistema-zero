@@ -23,6 +23,14 @@ Serviço de salas das partidas (porta 3019). Visão geral e deploy no [README](R
   definida (para gerar, qualquer URL serve; não conecta). O `migrate.ts` próprio confere a ordem do
   journal e o HASH de cada migration já aplicada em `drizzle.multiplayer_migrations`: mudar o corpo
   de uma migration aplicada trava o deploy. Nunca escrever `when` à mão.
+- **Queda solta o movimento (MP-39 a 43, lote E do passo 3).** O controle grava a velocidade no
+  kernel e a física a conserva até o próximo controle. Na queda sem consentimento (`onLeave`), a
+  sala chama `RoomAuthority.releaseMovement(vaga)`: o último movimento da vaga (canal de movimento,
+  `multiplayerActionChannel`) com todos os valores zero, sequência acima de tudo o que a vaga
+  mandou, no próximo quadro (vai ao diário como qualquer entrada). Sem isso, a soltura da seta que
+  ia no socket morto se perdia e o personagem corria sozinho a queda inteira (no ensaio Python,
+  18 s fora da tela). Na volta, o host reenvia a intenção que ainda vale. O pacote local
+  (`multiplayer-python`, `sala.py`) ainda não faz o mesmo.
 - **Reserva de lugar com prazo.** `reserved` exige `reservation_id` e `reservation_until`; vencida,
   a pessoa sai (`left`) e o lugar volta. Quem já joga (`connected`) pode ter uma reserva de troca de
   conexão; vencida, só a reserva some, nunca o jogador. Novo ocupante avança a época do lugar.

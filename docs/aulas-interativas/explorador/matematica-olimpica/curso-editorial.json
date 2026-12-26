@@ -509,15 +509,15 @@
     {
       "id": "formas-e-posicoes",
       "numero": 3,
-      "titulo": "Reconhecer formas em qualquer posição",
+      "titulo": "Os cubinhos escondidos",
       "assunto": "formas-e-posicoes",
-      "teoria": "Eu girei este quadrado. A ponta ficou para baixo, mas ele continua com os mesmos lados e cantos. Para reconhecer uma forma, olhe suas partes, não só sua posição. Um desenho pode mostrar apenas a frente de uma construção. Quando olhamos de cima ou do lado, aparecem outras informações. Primeiro faça uma previsão. Depois compare as vistas e mostre o que descobriu. Você pode apontar, desenhar ou montar com peças.",
-      "erro": "Contar somente o que aparece como se fosse o sólido inteiro ou identificar quadrado apenas quando a base está horizontal.",
+      "teoria": "De frente, uma fila pode esconder outra. Olhe de cima para descobrir quantos cubinhos cabem numa camada cheia. Depois olhe de frente para contar as camadas. Se as torres tiverem alturas diferentes, conte cada uma e junte as quantidades.",
+      "erro": "Contar só os cubinhos visíveis ou imaginar que todas as torres têm a mesma altura.",
       "partes": [
         {
           "key": "ideia",
           "titulo": "De cima aparece o escondido",
-          "fala": "[upbeat, welcoming voice] O Dedé montou um muro com bloquinhos. [curious] De frente, eu vejo três bloquinhos. Será que o muro só tem três? [short pause] [engaging, energetic, conversational voice] Vamos olhar de cima. Olha só: atrás da primeira fila tem outra fila igual, que de frente ficava escondida. [confident, clear, unhurried voice] Uma fila de três e outra de três: seis bloquinhos nessa camada. [engaging, energetic, conversational voice] É como uma fila de pessoas: de frente, você só vê quem está na frente. [curious] Agora o Dedé põe outra camada igual em cima. Quantos bloquinhos o muro tem? [short pause] [pleased, lively voice] Seis embaixo e seis em cima: doze. Contando por camadas, nenhum bloquinho escondido fica de fora. [upbeat, encouraging voice] Mostre nos dedos quantas camadas o muro tem. [short pause] Duas camadas. Uma embaixo e outra em cima.",
+          "fala": "[upbeat, welcoming voice] O Dedé montou um muro com bloquinhos. Vamos descobrir quantos ele usou? [curious] De frente, eu vejo três bloquinhos. Será que o muro só tem três? [short pause] [engaging, energetic, conversational voice] Vamos olhar de cima. Olha só: atrás da primeira fila tem outra fila igual, que de frente ficava escondida. [confident, clear, unhurried voice] Uma fila de três e outra de três: seis bloquinhos nessa camada. [engaging, energetic, conversational voice] É como uma fila de pessoas: de frente, você só vê quem está na frente. [curious] Agora o Dedé põe outra camada igual em cima. Quantos bloquinhos o muro tem? [short pause] [pleased, lively voice] Seis embaixo e seis em cima: doze. Contando por camadas, nenhum bloquinho escondido fica de fora. [upbeat, encouraging voice] Mostre nos dedos quantas camadas o muro tem. [short pause] Duas camadas. Uma embaixo e outra em cima.",
           "naTela": [
             [
               "O Dedé montou um muro com bloquinhos.",
@@ -553,7 +553,7 @@
         {
           "key": "ideia-1",
           "titulo": "Cada torre tem a sua altura",
-          "fala": "[thoughtful] Contar por camadas ajuda a achar os bloquinhos escondidos. [upbeat, welcoming voice] A Debinha fez três torres de bloquinhos na mesa: uma de dois, uma de três e uma de quatro. [curious] Quantos bloquinhos tem nas três torres juntas? [short pause] [interested, animated voice] Daqui de cima, as três torres parecem iguais! [engaging, energetic, conversational voice] Olha só, Zappy: de cima só aparece o topo, e o topo não diz a altura. De frente, a altura aparece. E cada torre tem a sua: não dá para contar todas como se fossem a mais alta. [confident, clear, unhurried voice] Conto cada torre e junto: dois, mais três, cinco, mais quatro, nove. [pleased, lively voice] Nove bloquinhos! [upbeat, encouraging voice] Agora é a sua vez, com um bloco de cubinhos. Ele tem duas camadas, e em cada camada há duas filas de cinco cubinhos. [curious] Quantos cubinhos tem uma camada? [short pause] [upbeat, encouraging voice] Conte uma fila e depois junte a outra da mesma camada.",
+          "fala": "[thoughtful] Contar por camadas ajuda a achar os bloquinhos escondidos. [upbeat, welcoming voice] A Debinha fez três torres de bloquinhos na mesa: uma de dois, uma de três e uma de quatro. [curious] Quantos bloquinhos tem nas três torres juntas? [short pause] [interested, animated voice] Daqui de cima, as três torres parecem iguais! [engaging, energetic, conversational voice] Olha só, Zappy: de cima só aparece o topo, e o topo não diz a altura. De frente, a altura aparece. E cada torre tem a sua: não dá para contar todas como se fossem a mais alta. [confident, clear, unhurried voice] Conto cada torre e junto: dois, mais três, cinco, mais quatro, nove. [pleased, lively voice] Nove bloquinhos! [upbeat, encouraging voice] Agora é a sua vez, com um bloco de cubinhos. Ele tem duas camadas, e em cada camada há duas filas de cinco cubinhos. [curious] Quantos cubinhos tem uma camada? [short pause] [upbeat, encouraging voice] Toque em de cima. Conte as duas filas e escolha o número de cubinhos de uma camada. Depois, toque em de frente. Quantas camadas você vê? Junte as camadas para descobrir o total. No desafio das torres, olhe de frente e toque em cada torre para contar.",
           "naTela": [
             [
               "Contar por camadas ajuda a achar os bloquinhos escondidos.",
@@ -591,7 +591,7 @@
         {
           "key": "conferir",
           "titulo": "Olho no engano: o cubinho escondido",
-          "fala": "[upbeat, welcoming voice] O Dedé montou um cubo de bloquinhos: duas camadas, e em cada uma duas filas de dois. [interested, animated voice] Eu contei e deu sete bloquinhos! [curious] Será que são sete mesmo? [short pause] [reassuring, encouraging voice] O Dedé contou só o que aparece. Tem um bloquinho lá atrás, embaixo, que fica escondido. [confident, clear, unhurried voice] Contando por camadas: quatro em cima e quatro embaixo, oito. [engaging, energetic, conversational voice] Então, num bloco, conte por camadas, e não só o que você enxerga. [upbeat, encouraging voice] Aponte onde fica o bloquinho escondido. [short pause] O bloquinho escondido também ocupa espaço.",
+          "fala": "[upbeat, welcoming voice] O Dedé montou um cubo de bloquinhos: duas camadas, e em cada uma duas filas de dois. [interested, animated voice] Eu contei e deu sete bloquinhos! [curious] Será que são sete mesmo? [short pause] [reassuring, encouraging voice] O Dedé contou só o que aparece. Tem um bloquinho lá atrás, embaixo, que fica escondido. [confident, clear, unhurried voice] Contando por camadas: quatro em cima e quatro embaixo, oito. [engaging, energetic, conversational voice] Então, num bloco, conte por camadas, e não só o que você enxerga. [upbeat, encouraging voice] Aponte na camada de baixo o lugar do bloquinho que estava escondido. [short pause] Lá no fundo! Mesmo escondido, ele faz parte do cubo.",
           "naTela": [
             [
               "O Dedé montou um cubo de bloquinhos: duas camadas, e em cada uma duas filas de dois.",
@@ -615,7 +615,7 @@
               "o balão do 7 some; o Dedé sorri"
             ],
             [
-              "Aponte onde fica o bloquinho escondido.",
+              "Aponte na camada de baixo o lugar do bloquinho que estava escondido.",
               "pausa de 3 s: o cubo de volta, visto do canto; o lugar do escondido pulsa de leve"
             ]
           ]
@@ -741,10 +741,10 @@
     {
       "id": "problemas-com-desenho",
       "numero": 4,
-      "titulo": "Desenhar a relação que importa",
+      "titulo": "O pedaço que falta",
       "assunto": "problemas-com-desenho",
-      "teoria": "A pergunta trouxe várias informações. Vamos desenhar só o que ajuda a entender. Uma marca pode valer uma peça; uma barra pode mostrar uma quantidade. Eu digo o que cada marca representa antes de usar o desenho. Se uma pessoa tem três peças a mais, deixo as barras alinhadas para ver a parte que sobra. Depois da conta, volto à história: essa resposta respeita tudo que foi contado?",
-      "erro": "Fazer um desenho decorativo que não representa a relação ou desfazer as operações na mesma ordem em que aconteceram.",
+      "teoria": "Comece as duas barras no mesmo lugar. O espaço que sobra mostra quanto falta para completar a menor. Se há dois potes com a mesma quantidade e algumas bolinhas soltas, separe as soltas e divida o resto igualmente entre os potes.",
+      "erro": "Desenhar barras iguais para quantidades diferentes ou dividir as bolinhas soltas junto com as dos potes.",
       "partes": [
         {
           "key": "ideia",
@@ -778,21 +778,21 @@
             ],
             [
               "Passe o dedo no ar pelo pedaço que faltava.",
-              "pausa de 3 s: volta às barras; o pedaço completado pulsa"
+              "pausa de 3 s: volta às barras. Debinha acompanha com o dedo as três casas finais"
             ]
           ]
         },
         {
           "key": "ideia-1",
           "titulo": "Partes iguais e as soltas",
-          "fala": "[thoughtful] Duas barras alinhadas no começo mostram o pedaço que falta. [upbeat, welcoming voice] O Dedé tem dois potes iguais de bolinhas de gude e mais três bolinhas soltas. Ao todo, são treze bolinhas. [curious] Quantas bolinhas tem em cada pote? [short pause] [engaging, energetic, conversational voice] No desenho, uma barra grande mostra as treze. Embaixo, um pedaço para cada pote, iguaizinhos, e um pedaço pequeno para as três soltas. Primeiro eu tiro as três soltas. Sobram dez para os dois potes. [confident, clear, unhurried voice] Dez repartido igual em dois: cinco e cinco. [pleased, lively voice] Cada pote tem cinco bolinhas. E, para conferir, cinco, mais cinco, mais três dá treze. [upbeat, encouraging voice] Agora é a sua vez. A barra de cima tem oito, e a barra de baixo começa com cinco. [curious] Qual peça completa a barra de baixo, sem passar e sem sobrar espaço? [short pause] [upbeat, encouraging voice] Teste uma peça e veja se as duas barras terminam no mesmo lugar.",
+          "fala": "[thoughtful] Duas barras alinhadas no começo mostram o pedaço que falta. [upbeat, welcoming voice] O Dedé tem dois potes com a mesma quantidade de bolinhas de gude. E tem mais três bolinhas soltas. Ao todo, são treze bolinhas. [curious] Quantas bolinhas tem em cada pote? [short pause] [engaging, energetic, conversational voice] No desenho, uma barra grande mostra as treze. Embaixo, um pedaço para cada pote, iguaizinhos, e um pedaço pequeno para as três soltas. Primeiro eu tiro as três soltas. Sobram dez para os dois potes. [confident, clear, unhurried voice] Dez repartido igual em dois: cinco e cinco. [pleased, lively voice] Cada pote tem cinco bolinhas. E, para conferir, cinco, mais cinco, mais três dá treze. [upbeat, encouraging voice] Agora é a sua vez. A barra de cima tem oito, e a barra de baixo começa com cinco. [curious] Qual peça completa a barra de baixo, sem passar e sem sobrar espaço? [short pause] [upbeat, encouraging voice] Toque na barra azul de cinco. Depois, toque na peça verde que completa a barra. No outro desafio, toque na peça azul de quatro para tirar as quatro unidades soltas. Quanto vale cada peça roxa?",
           "naTela": [
             [
               "Duas barras alinhadas no começo mostram o pedaço que falta.",
               "o desenho da ideia da parte 1, pequeno, ao lado da Helena"
             ],
             [
-              "O Dedé tem dois potes iguais de bolinhas de gude e mais três bolinhas soltas.",
+              "O Dedé tem dois potes com a mesma quantidade de bolinhas de gude.",
               "Dedé à mesa com dois potes fechados iguais e três bolinhas soltas. Helena à esquerda"
             ],
             ["Quantas bolinhas tem em cada pote?", "pausa de 3 s: nada se mexe"],
@@ -822,7 +822,7 @@
         {
           "key": "conferir",
           "titulo": "Olho no engano: o desenho que não mostra",
-          "fala": "[upbeat, welcoming voice] A Debinha tem três figurinhas a mais que o Dedé, e o Dedé quis desenhar isso. [thoughtful] Ele fez duas barras do mesmo tamanho, bem bonitas, com estrelinhas. [curious] Esse desenho ajuda a resolver? [short pause] [reassuring, encouraging voice] Ainda não, porque as barras iguais dizem que os dois têm o mesmo tanto. O desenho precisa mostrar a relação. [engaging, energetic, conversational voice] Então a barra da Debinha fica mais comprida, alinhada no começo, com um pedaço de três a mais no fim. Um bom desenho de matemática não precisa ser bonito. Ele precisa mostrar o que importa. [upbeat, encouraging voice] Mostre com as mãos, uma em cima da outra, qual barra é mais comprida. [short pause] [pleased, lively voice] A da Debinha!",
+          "fala": "[upbeat, welcoming voice] A Debinha tem três figurinhas a mais que o Dedé, e o Dedé quis desenhar isso. [thoughtful] Ele fez duas barras do mesmo tamanho, bem bonitas, com estrelinhas. [curious] Esse desenho ajuda a resolver? [short pause] [reassuring, encouraging voice] Ainda não, porque as barras iguais dizem que os dois têm o mesmo tanto. Mas a Debinha tem três a mais! [engaging, energetic, conversational voice] Então a barra da Debinha fica mais comprida, alinhada no começo, com um pedaço de três a mais no fim. Viu como dá para enxergar as três figurinhas a mais? [upbeat, encouraging voice] De quem é a barra mais comprida? Diga o nome em voz alta. [short pause] [pleased, lively voice] A da Debinha!",
           "naTela": [
             [
               "A Debinha tem três figurinhas a mais que o Dedé, e o Dedé quis desenhar isso.",
@@ -842,11 +842,11 @@
               "a barra de cima cresce e o pedaço de 3 a mais ganha contorno"
             ],
             [
-              "Um bom desenho de matemática não precisa ser bonito.",
+              "Viu como dá para enxergar as três figurinhas a mais?",
               "as duas barras paradas; o Dedé faz cara de descoberta"
             ],
             [
-              "Mostre com as mãos, uma em cima da outra, qual barra é mais comprida.",
+              "De quem é a barra mais comprida? Diga o nome em voz alta.",
               "pausa de 3 s: a cena parada nas barras"
             ]
           ]
@@ -980,7 +980,7 @@
         {
           "key": "ideia",
           "titulo": "Conte os espaços, não o número do fim",
-          "fala": "[upbeat, welcoming voice] A régua do Dedé quebrou bem no começo e agora ela começa no dois. [engaging, energetic, conversational voice] Ele pôs o lápis em cima: o lápis começa no dois e termina no sete. [curious] Quanto mede o lápis? [short pause] [interested, animated voice] Termina no sete, então mede sete! [engaging, energetic, conversational voice] Boa tentativa, Zappy. Mas o sete marca o fim do lápis, não o tamanho dele. [confident, clear, unhurried voice] Vamos contar os espaços entre o começo e o fim: um, dois, três, quatro, cinco. [pleased, lively voice] O lápis mede cinco centímetros. [engaging, energetic, conversational voice] É como subir do segundo ao sétimo andar no elevador: você sobe cinco andares, e não sete. [upbeat, encouraging voice] Passe o dedo no ar de um tracinho a outro, contando os espaços. [short pause] Cinco espaços. O primeiro tracinho só marca onde começar.",
+          "fala": "[upbeat, welcoming voice] A régua do Dedé quebrou bem no começo e agora ela começa no dois. [engaging, energetic, conversational voice] Ele pôs o lápis em cima: o lápis começa no dois e termina no sete. [curious] Cada espaço entre dois números vizinhos vale um centímetro. Quanto mede o lápis? [short pause] [interested, animated voice] Termina no sete, então mede sete! [engaging, energetic, conversational voice] Boa tentativa, Zappy. Mas o sete marca o fim do lápis, não o tamanho dele. [confident, clear, unhurried voice] Vamos contar os espaços entre o começo e o fim: um, dois, três, quatro, cinco. [pleased, lively voice] O lápis mede cinco centímetros. [engaging, energetic, conversational voice] É como subir do segundo ao sétimo andar no elevador: você sobe cinco andares, e não sete. [upbeat, encouraging voice] Comece no dois. Passe o dedo no ar até o sete, contando os espaços. [short pause] Cinco espaços. O primeiro tracinho só marca onde começar.",
           "naTela": [
             [
               "A régua do Dedé quebrou bem no começo e agora ela começa no dois.",
@@ -990,7 +990,10 @@
               "Ele pôs o lápis em cima: o lápis começa no dois e termina no sete.",
               "o lápis sobre a régua, com a ponta de trás no 2 e a ponta de grafite no 7"
             ],
-            ["Quanto mede o lápis?", "pausa de 3 s: nada se mexe"],
+            [
+              "Cada espaço entre dois números vizinhos vale um centímetro. Quanto mede o lápis?",
+              "pausa de 3 s: nada se mexe"
+            ],
             [
               "Termina no sete, então mede sete!",
               "o Zappy aparece no canto da mesa, longe do lápis e da régua, e fala"
@@ -1006,15 +1009,15 @@
               "desenho de 2 a 3 s: o painel do elevador com o 2 e o 7 acesos e cinco andares entre eles"
             ],
             [
-              "Passe o dedo no ar de um tracinho a outro, contando os espaços.",
-              "pausa de 3 s: volta à régua; os espaços acesos parados"
+              "Comece no dois. Passe o dedo no ar até o sete, contando os espaços.",
+              "pausa de 4 s: volta à régua; os espaços acesos parados"
             ]
           ]
         },
         {
           "key": "ideia-1",
           "titulo": "Mesma unidade para comparar",
-          "fala": "[thoughtful] Na régua, a gente conta os espaços entre o começo e o fim. [upbeat, welcoming voice] Na praça, a Debinha e o Dedé estão comparando as cordas de pular. [engaging, energetic, conversational voice] A da Debinha tem dois metros. A do Dedé tem cento e cinquenta centímetros. [curious] Qual corda é mais comprida? [short pause] [thoughtful] Cento e cinquenta parece muito mais que dois. Só que os números estão em unidades diferentes. [engaging, energetic, conversational voice] Um metro tem cem centímetros. Então dois metros têm duzentos centímetros. [pleased, lively voice] Agora sim: duzentos é mais que cento e cinquenta. A corda da Debinha é a mais comprida. [engaging, energetic, conversational voice] Para comparar medidas, deixe as duas na mesma unidade. [upbeat, encouraging voice] Agora é a sua vez, com uma fita em cima da régua. Ela começa no cinco e termina no oito. [curious] Quanto mede a fita? [short pause] [upbeat, encouraging voice] Conte os espaços da régua a partir do cinco.",
+          "fala": "[thoughtful] Na régua, a gente conta os espaços entre o começo e o fim. [upbeat, welcoming voice] Na praça, a Debinha e o Dedé estão comparando as cordas de pular. [engaging, energetic, conversational voice] A da Debinha tem dois metros. A do Dedé tem cento e cinquenta centímetros. [curious] Qual corda é mais comprida? [short pause] [thoughtful] Cento e cinquenta parece muito mais que dois. Só que os números estão em unidades diferentes. [engaging, energetic, conversational voice] Um metro tem cem centímetros. Então dois metros têm duzentos centímetros. [pleased, lively voice] Agora sim! A corda da Debinha é a mais comprida. De cento e cinquenta até duzentos, faltam cinquenta. Essa é a diferença, cinquenta centímetros. [engaging, energetic, conversational voice] Para comparar medidas, deixe as duas na mesma unidade. [upbeat, encouraging voice] Agora é a sua vez, com uma fita em cima da régua. Ela começa no cinco e termina no oito. [curious] Quanto mede a fita? [short pause] [upbeat, encouraging voice] Conte os espaços a partir do cinco e toque no cartão com a medida. Quando acertar, toque na fita rosa. Ela vai até o zero para você conferir. Depois, toque em cada metro da fita de cima. Quantos centímetros a fita de baixo tem a mais? Olhe o pedacinho amarelo e escolha um cartão.",
           "naTela": [
             [
               "Na régua, a gente conta os espaços entre o começo e o fim.",
@@ -1035,7 +1038,7 @@
               "cada metro da corda da Debinha vira uma barra de 100 cm; o 200 aparece"
             ],
             [
-              "Agora sim: duzentos é mais que cento e cinquenta.",
+              "Agora sim!",
               "as duas cordas esticadas lado a lado, na mesma escala, alinhadas no começo"
             ],
             [
@@ -1052,10 +1055,10 @@
         {
           "key": "conferir",
           "titulo": "Olho no engano: a mesa não cresceu",
-          "fala": "[upbeat, welcoming voice] O Dedé mediu a mesa com palmos e contou seis. A Helena mediu a mesma mesa e contou quatro. [interested, animated voice] A mesa ficou maior quando eu medi! [curious] A mesa cresceu? [short pause] [reassuring, encouraging voice] A mesa é a mesma. A mão do Dedé é menor, por isso cabem mais palmos dele. [engaging, energetic, conversational voice] Quando a unidade muda, o número da medida muda junto, mas o tamanho da mesa não. [upbeat, encouraging voice] Meça alguma coisa perto de você com o seu palmo e conte quantos cabem. [short pause] Cada palmo começa onde o anterior terminou.",
+          "fala": "[upbeat, welcoming voice] Abra bem a mão. Da ponta do dedão até a ponta do mindinho, temos um palmo. O Dedé mediu a mesa e contou seis palmos. Eu medi a mesma mesa e contei quatro. [interested, animated voice] A mesa ficou maior quando eu medi! [curious] A mesa cresceu? [short pause] [reassuring, encouraging voice] A mesa é a mesma. A mão do Dedé é menor, por isso cabem mais palmos dele. [engaging, energetic, conversational voice] Quando a unidade muda, o número da medida muda junto, mas o tamanho da mesa não. [upbeat, encouraging voice] Abra a mão como o Dedé. Na tela, acompanhe dois palmos com ele. [short pause] O segundo palmo começa bem onde o primeiro terminou. Sem deixar espaço.",
           "naTela": [
             [
-              "O Dedé mediu a mesa com palmos e contou seis.",
+              "Abra bem a mão.",
               "a mesa da cozinha; palmos desenhados sobre a borda, uma fila pequena do Dedé (6) e uma fila grande da Helena (4)"
             ],
             [
@@ -1072,8 +1075,8 @@
               "a mesa parada; o Dedé sorri"
             ],
             [
-              "Meça alguma coisa perto de você com o seu palmo e conte quantos cabem.",
-              "pausa de 3 s: a cena parada nos palmos"
+              "Abra a mão como o Dedé. Na tela, acompanhe dois palmos com ele.",
+              "pausa de 4 s: a mão do Dedé aberta. Os dois primeiros palmos se encaixam em sequência"
             ]
           ]
         }
@@ -1206,7 +1209,7 @@
         {
           "key": "ideia",
           "titulo": "Passo a passo até o tesouro",
-          "fala": "[upbeat, welcoming voice] O Dedé escondeu um baú no quintal e desenhou um mapa no piso de quadradinhos. [engaging, energetic, conversational voice] Do lugar dele até o baú, o caminho vai três quadradinhos para a direita e depois dois para cima. [curious] Quantos passos o Dedé dá até o baú? [short pause] [confident, clear, unhurried voice] Um passo é ir de um quadradinho para o vizinho. Para a direita: um, dois, três. Para cima: quatro, cinco. [pleased, lively voice] Cinco passos, e o quadradinho de onde ele saiu não conta. [engaging, energetic, conversational voice] Num caminho na malha, conte um passo por quadradinho e junte os passos de cada direção. Um desenho visto de cima também mostra uma casa: é a planta. A planta mostra a porta, a janela e os móveis. [upbeat, encouraging voice] Faça o caminho com o dedo no ar: três para a direita e dois para cima. [short pause] Três para a direita e dois para cima. São cinco passos.",
+          "fala": "[upbeat, welcoming voice] O Dedé escondeu um baú no quintal e desenhou um mapa no piso de quadradinhos. [engaging, energetic, conversational voice] Do lugar dele até o baú, o caminho vai três quadradinhos para a direita e depois dois para cima. [curious] Quantos passos o Dedé dá até o baú? [short pause] [confident, clear, unhurried voice] Um passo é ir de um quadradinho para o vizinho. Para a direita: um, dois, três. Para cima: quatro, cinco. [pleased, lively voice] Cinco passos, e o quadradinho de onde ele saiu não conta. [engaging, energetic, conversational voice] Num caminho na malha, conte um passo por quadradinho e junte os passos de cada direção. Os quadradinhos também ajudam a desenhar um quarto visto de cima. Esse desenho é a planta. A planta mostra a porta, a janela e os móveis. [upbeat, encouraging voice] De volta ao mapa do baú! Faça o caminho com o dedo no ar. Três para a direita e dois para cima. [short pause] Três para a direita e dois para cima. São cinco passos.",
           "naTela": [
             [
               "O Dedé escondeu um baú no quintal e desenhou um mapa no piso de quadradinhos.",
@@ -1230,19 +1233,19 @@
               "volta ao quintal; Dedé abre o baú"
             ],
             [
-              "Um desenho visto de cima também mostra uma casa: é a planta.",
+              "Os quadradinhos também ajudam a desenhar um quarto visto de cima.",
               "o mapa do quintal desliza para o lado e aparece a planta de um quarto; a porta, a janela, a cama e a mesa acendem quando são faladas"
             ],
             [
-              "Faça o caminho com o dedo no ar: três para a direita e dois para cima.",
-              "pausa de 3 s: o caminho tracejado acende de novo, devagar"
+              "De volta ao mapa do baú! Faça o caminho com o dedo no ar. Três para a direita e dois para cima.",
+              "pausa de 4 s: o caminho tracejado acende de novo, devagar"
             ]
           ]
         },
         {
           "key": "ideia-1",
           "titulo": "A direita de quem está de frente",
-          "fala": "[thoughtful] Num mapa, cada quadradinho vizinho é um passo. [upbeat, welcoming voice] A Debinha está ensaiando a dança da festa junina, de frente para nós. [engaging, energetic, conversational voice] A música diz: levanta a mão direita! E ela levanta esta mão aqui. [interested, animated voice] Ué, essa mão está do nosso lado esquerdo! [curious] Olha só, Zappy. Será que ela errou? [short pause] [pleased, lively voice] Não errou, não! [engaging, energetic, conversational voice] Ela está de frente para nós, por isso a direita dela fica do lado contrário da nossa. Para achar a direita de alguém, imagine você no lugar dele, olhando para onde ele olha. [upbeat, encouraging voice] Agora é a sua vez, numa malha. A Debinha precisa chegar até a estrela, um passo de cada vez. [curious] Quantos passos ela dá até a estrela? [short pause] [upbeat, encouraging voice] Siga o caminho e conte cada vez que a Debinha muda de casa.",
+          "fala": "[thoughtful] Num mapa, cada quadradinho vizinho é um passo. [upbeat, welcoming voice] A Debinha está ensaiando a dança da festa junina, de frente para nós. [engaging, energetic, conversational voice] Na dança, ela levanta a mão direita. Olhe a mão dela! [interested, animated voice] Ué, essa mão está do nosso lado esquerdo! [curious] Olha só, Zappy. Será que ela errou? [short pause] [pleased, lively voice] Não errou, não! [engaging, energetic, conversational voice] Ela está de frente para nós, por isso a direita dela fica do lado contrário da nossa. Para achar a direita de alguém, imagine você no lugar dele, olhando para onde ele olha. [upbeat, encouraging voice] Agora é a sua vez! Para levar a Debinha até a estrela, toque nas setas. Cada toque vale um passo. Pode ir para a direita ou para cima. [curious] Quantos passos ela dá até a estrela? [short pause] [upbeat, encouraging voice] Quando chegar, toque no número de passos. Depois, no cruzamento, escolha a seta que aponta para a direita do Dedé. Repare se ele está de frente ou de costas. Por último, monte a planta do quarto. Toque numa peça e depois num quadradinho. Ponha a porta e a janela na beirada. A mesa fica bem ao lado da cama, à direita. Depois toque em Conferir.",
           "naTela": [
             [
               "Num mapa, cada quadradinho vizinho é um passo.",
@@ -1253,7 +1256,7 @@
               "Debinha de frente para a câmera, no quintal enfeitado. Helena à esquerda"
             ],
             [
-              "A música diz: levanta a mão direita!",
+              "Na dança, ela levanta a mão direita.",
               "Debinha levanta a mão direita dela, que fica do lado esquerdo da tela"
             ],
             [
@@ -1264,14 +1267,14 @@
             ["Não errou, não!", "Debinha sorri"],
             [
               "Ela está de frente para nós, por isso a direita dela fica do lado contrário da nossa.",
-              "lado a lado: a Debinha de frente e a mesma Debinha de costas, com uma seta na mão direita das duas"
+              "a mão direita da Debinha está à esquerda da tela. Uma seta mostra a nossa direita"
             ],
             [
               "Para achar a direita de alguém, imagine você no lugar dele, olhando para onde ele olha.",
-              "a Debinha de costas gira e volta a ficar de frente"
+              "o Dedé aparece de frente e de costas. A seta acompanha a mão direita"
             ],
             [
-              "Agora é a sua vez, numa malha.",
+              "Agora é a sua vez!",
               "fusão para o palco do jogo da aula 6: a malha com a Debinha no canto e a estrela"
             ],
             ["Quantos passos ela dá até a estrela?", "pausa de 3 s: nenhum passo dado"]
@@ -1280,7 +1283,7 @@
         {
           "key": "conferir",
           "titulo": "Olho no engano: a direita de quem?",
-          "fala": "[upbeat, welcoming voice] Na praça, o Dedé está explicando o caminho para a Debinha, que vem andando na direção dele. [interested, animated voice] Debinha, vira para a direita! [thoughtful] Ele aponta para o escorregador, mas a Debinha vira para o lado da árvore. [curious] Por que a Debinha foi para o outro lado? [short pause] [reassuring, encouraging voice] O Dedé usou a direita dele. A Debinha virou para a direita dela. Como os dois estão de frente um para o outro, essas direitas ficam em lados contrários. [engaging, energetic, conversational voice] Então, quando a direita importa, combine de quem é a direita. [upbeat, encouraging voice] Fique em pé, levante a mão direita e dê meia-volta: ela foi para o outro lado da sala! [short pause] Sua mão direita continua sendo a direita, mesmo depois de virar.",
+          "fala": "[upbeat, welcoming voice] Na praça, o Dedé está explicando o caminho para a Debinha, que vem andando na direção dele. [interested, animated voice] Debinha, vira para a direita! [thoughtful] Ele aponta para o escorregador, mas a Debinha vira para o lado da árvore. [curious] Por que a Debinha foi para o outro lado? [short pause] [reassuring, encouraging voice] O Dedé usou a direita dele. A Debinha virou para a direita dela. Como os dois estão de frente um para o outro, essas direitas ficam em lados contrários. [engaging, energetic, conversational voice] Então, quando a direita importa, combine de quem é a direita. [upbeat, encouraging voice] Levante a sua mão direita com o Dedé. Imagine que ele virou de costas. Agora, para que lado aponta a direita dele? [short pause] Agora a direita dele está do mesmo lado que a sua!",
           "naTela": [
             [
               "Na praça, o Dedé está explicando o caminho para a Debinha, que vem andando na direção dele.",
@@ -1304,8 +1307,8 @@
               "volta à praça; os dois riem"
             ],
             [
-              "Fique em pé, levante a mão direita e dê meia-volta: ela foi para o outro lado da sala!",
-              "pausa de 3 s: ao lado das setas, o Dedé e a Debinha levantam a mão direita e dão meia-volta"
+              "Levante a sua mão direita com o Dedé. Imagine que ele virou de costas. Agora, para que lado aponta a direita dele?",
+              "pausa de 3 s: Dedé levanta a mão direita de frente e aparece de costas. A seta surge depois da pausa"
             ]
           ]
         }
@@ -1438,10 +1441,10 @@
         {
           "key": "ideia",
           "titulo": "Um sabor de cada vez",
-          "fala": "[upbeat, welcoming voice] A Debinha está na sorveteria. Tem dois sabores, morango e chocolate, e três coberturas: granulado, calda e confete. [curious] Com um sabor e uma cobertura, quantos sorvetes diferentes ela pode pedir? [short pause] [engaging, energetic, conversational voice] Para não esquecer nenhum, eu escolho um sabor e testo cada cobertura. [confident, clear, unhurried voice] Morango com granulado, morango com calda, morango com confete. Só depois troco o sabor: chocolate com granulado, chocolate com calda, chocolate com confete. [pleased, lively voice] Três, e mais três: seis sorvetes, e nenhum foi esquecido nem repetido. [engaging, energetic, conversational voice] Cada sabor ganha uma linha, e cada linha tem uma casa para cada cobertura. É como combinar roupa: cada camiseta pode ir com cada bermuda. [upbeat, encouraging voice] Mostre nos dedos quantos sorvetes cada sabor ganhou. [short pause] Três para cada sabor, um com cada cobertura.",
+          "fala": "[upbeat, welcoming voice] Oi! Vem à sorveteria com a Debinha! Ela pode escolher morango ou chocolate. Por cima, vai granulado, calda ou confete. [curious] Com um sabor e uma cobertura, quantos sorvetes diferentes ela pode pedir? [short pause] [engaging, energetic, conversational voice] Para não esquecer nenhum, eu escolho um sabor e testo cada cobertura. [confident, clear, unhurried voice] Morango com granulado, morango com calda, morango com confete. Só depois troco o sabor: chocolate com granulado, chocolate com calda, chocolate com confete. [pleased, lively voice] Três, e mais três: seis sorvetes, e nenhum foi esquecido nem repetido. [engaging, energetic, conversational voice] Cada sabor ganha uma linha, e cada linha tem uma casa para cada cobertura. É como combinar roupa: cada camiseta pode ir com cada bermuda. [upbeat, encouraging voice] Mostre nos dedos quantos sorvetes cada sabor ganhou. [short pause] Três para cada sabor, um com cada cobertura.",
           "naTela": [
             [
-              "A Debinha está na sorveteria.",
+              "Oi!",
               "balcão da sorveteria com dois potes de sorvete e três potinhos de cobertura; Debinha olhando. Helena à esquerda"
             ],
             [
@@ -1477,14 +1480,14 @@
         {
           "key": "ideia-1",
           "titulo": "A combinação que não vale",
-          "fala": "[thoughtful] Um sabor de cada vez, e nenhuma combinação fica esquecida. [upbeat, welcoming voice] O Dedé vai montar lanches com três pães e três recheios: queijo, presunto e banana. [thoughtful] Só que ele não gosta de pão doce com presunto. Essa combinação não vale. [curious] Quantos lanches diferentes ele pode montar? [short pause] [confident, clear, unhurried voice] Primeiro a tabela inteira, linha por linha: três, seis, nove casas. [engaging, energetic, conversational voice] Agora tiro só a casa do cadeado. Nove menos uma: oito lanches. [pleased, lively voice] Monte a tabela toda e tire só a combinação que não pode. [upbeat, encouraging voice] Agora é a sua vez. São cinco símbolos e três molduras. [curious] Quantos pares diferentes dá para fazer? [short pause] [upbeat, encouraging voice] Escolha um símbolo e combine com cada moldura. Depois passe para o outro símbolo.",
+          "fala": "[thoughtful] Um sabor de cada vez, e nenhuma combinação fica esquecida. [upbeat, welcoming voice] Agora o Dedé vai fazer um lanche. Tem pão francês, pão de forma e pão doce. Em cada um, ele pode pôr queijo, presunto ou banana. [thoughtful] Só que ele não gosta de pão doce com presunto. Essa combinação não vale. [curious] Quantos lanches diferentes ele pode montar? [short pause] [confident, clear, unhurried voice] Primeiro a tabela inteira, linha por linha: três, seis, nove casas. [engaging, energetic, conversational voice] Agora tiro só a casa do cadeado. Nove menos uma: oito lanches. [pleased, lively voice] Monte a tabela toda e tire só a combinação que não pode. [upbeat, encouraging voice] Agora é a sua vez. São cinco símbolos e três molduras. [curious] Quantos pares diferentes dá para fazer? [short pause] [upbeat, encouraging voice] Toque na estrela. Olha como ela aparece nas três molduras! Faça o mesmo com os outros símbolos. Conte os pares e escolha o número. [engaging, energetic, conversational voice] Na outra tabela, pule a casa do cadeado. Conte só os pares que valem. [upbeat, encouraging voice] No desafio, você vai combinar notas. Tem uma de dois reais, uma de cinco e uma de dez. Vamos testar um preço diferente. [curious] Dá para pagar seis reais sem precisar de troco? [short pause] [confident, clear, unhurried voice] Dois ou cinco, sozinhos, não chegam a seis. Juntos, já dão sete! E a nota de dez passa de seis até sozinha. [upbeat, encouraging voice] Então seis reais vai para o grupo não dá. Toque em cada preço e depois no grupo certo. A cada preço, você começa de novo com as três notas.",
           "naTela": [
             [
               "Um sabor de cada vez, e nenhuma combinação fica esquecida.",
               "o desenho da ideia da parte 1, pequeno, ao lado da Helena"
             ],
             [
-              "O Dedé vai montar lanches com três pães e três recheios: queijo, presunto e banana.",
+              "Agora o Dedé vai fazer um lanche.",
               "Dedé à mesa com três tipos de pão e três potes de recheio. Helena à esquerda"
             ],
             [
@@ -1505,13 +1508,22 @@
               "Agora é a sua vez.",
               "fusão para o palco do jogo da aula 7: a tabela com os cinco símbolos nas linhas e as três molduras nas colunas"
             ],
-            ["Quantos pares diferentes dá para fazer?", "pausa de 3 s: todas as casas vazias"]
+            ["Quantos pares diferentes dá para fazer?", "pausa de 3 s: todas as casas vazias"],
+            [
+              "Na outra tabela, pule a casa do cadeado.",
+              "o coração no quadrado tem cadeado. A linha completa só três pares"
+            ],
+            ["No desafio, você vai combinar notas.", "três notas na mesa e um preço de seis reais"],
+            [
+              "Dá para pagar seis reais sem precisar de troco?",
+              "pausa de 3 s: as três notas ficam paradas. Depois da previsão, o dois e o cinco formam sete. O dez sozinho também passa do preço"
+            ]
           ]
         },
         {
           "key": "conferir",
           "titulo": "Olho no engano: somar peças não conta roupas",
-          "fala": "[upbeat, welcoming voice] O Dedé vai viajar e separou três camisetas e duas bermudas. [interested, animated voice] Oba, dá para montar cinco roupas diferentes! [curious] Será que são cinco? [short pause] [reassuring, encouraging voice] Somar conta as peças, e não as roupas montadas. Cada camiseta pode ir com cada bermuda. [confident, clear, unhurried voice] Duas roupas para cada camiseta: dois, quatro, seis. [engaging, energetic, conversational voice] Então, quando cada coisa combina com cada outra, monte a tabela e conte as casas. [upbeat, encouraging voice] Diga em voz alta as duas roupas que a primeira camiseta pode formar. [short pause] [pleased, lively voice] Ela vai com uma bermuda e vai com a outra!",
+          "fala": "[upbeat, welcoming voice] O Dedé vai viajar e separou três camisetas e duas bermudas. [interested, animated voice] Oba, dá para montar cinco roupas diferentes! [curious] Será que são cinco? [short pause] [reassuring, encouraging voice] Somar conta as peças, e não as roupas montadas. Cada camiseta pode ir com cada bermuda. [confident, clear, unhurried voice] Duas roupas para cada camiseta: dois, quatro, seis. [engaging, energetic, conversational voice] Então, quando cada coisa combina com cada outra, monte a tabela e conte as casas. [upbeat, encouraging voice] Diga em voz alta as duas roupas que a primeira camiseta pode formar. [short pause] [pleased, lively voice] A camiseta amarela vai com a bermuda azul e também com a verde. Duas roupas diferentes!",
           "naTela": [
             [
               "O Dedé vai viajar e separou três camisetas e duas bermudas.",

@@ -1,5 +1,5 @@
 import { expect, test } from 'bun:test'
-import { conferirPausas } from './conferir-pausas'
+import { conferirPausas, conferirRecortes } from './conferir-pausas'
 
 test('Pega três estrelas · detecta o começo de Olha que vazou para a pausa', () => {
   const pcm = Buffer.alloc(5 * 96000)
@@ -25,4 +25,38 @@ test('preserva as bordas, pausas curtas e sons isolados sem acusar uma palavra',
       { start: 1, end: 4 },
     ]),
   ).toEqual([])
+})
+
+const espera = [{ start: 1, end: 4 }]
+test('Robô · pausa com miolo silencioso pode partir agora em duas sílabas', () => {
+  const pcm = Buffer.alloc(5 * 96000)
+  pcm.fill(17, 0, 96000)
+  pcm.fill(17, 4 * 96000)
+  expect(conferirPausas(pcm, espera)).toEqual([])
+  expect(conferirRecortes(pcm, espera).falhas).toHaveLength(1)
+})
+for (const [palavra, inicio, fim] of [
+  ['solto', 4.04, 4.12],
+  ['verde', 4.02, 4.18],
+] as const) {
+  test(
+    'Robô · destaca o final isolado de ' + palavra + ' mesmo com uma consoante silenciosa',
+    () => {
+      const pcm = Buffer.alloc(5 * 96000)
+      // Ruído de fundo muito fraco antes e depois da inserção.
+      for (let i = 0; i < pcm.length; i += 2) if (i < 96000 || i >= 384000) pcm.writeInt16LE(2, i)
+      pcm.fill(17, 0, 0.95 * 96000)
+      pcm.fill(17, Math.round(inicio * 96000), Math.round(fim * 96000))
+      pcm.fill(17, 4.5 * 96000)
+      expect(conferirRecortes(pcm, espera).avisos).toHaveLength(1)
+      const inverso = Buffer.from(pcm).swap16().reverse()
+      expect(conferirRecortes(inverso, espera).avisos).toHaveLength(1)
+    },
+  )
+}
+test('a fala termina e recomeça no respiro, sem cortar palavras', () => {
+  const pcm = Buffer.alloc(5 * 96000)
+  pcm.fill(17, 0, 0.92 * 96000)
+  pcm.fill(17, 4.08 * 96000)
+  expect(conferirRecortes(pcm, espera)).toEqual({ falhas: [], avisos: [] })
 })

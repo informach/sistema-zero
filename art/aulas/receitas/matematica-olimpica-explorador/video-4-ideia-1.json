@@ -1,0 +1,839 @@
+{
+  "versao": 1,
+  "cenario": "clube-sala",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 211,
+      "y": 152,
+      "escala": 1.11
+    },
+    {
+      "id": "dede-crianca",
+      "x": 1686,
+      "y": 209,
+      "escala": 1.07
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "clube-detetive-adesivos-9",
+      "id": "lembranca-nove",
+      "x": 500,
+      "y": 269,
+      "escala": 1,
+      "ate": "O Dedé tem"
+    },
+    {
+      "arte": "clube-detetive-adesivos-6",
+      "id": "lembranca-seis",
+      "x": 500,
+      "y": 466,
+      "escala": 1,
+      "ate": "O Dedé tem"
+    },
+    {
+      "arte": "clube-detetive-vazio",
+      "id": "falta",
+      "x": 1100,
+      "y": 466,
+      "escala": 1,
+      "de": "mostram",
+      "ate": "O Dedé tem"
+    },
+    {
+      "arte": "clube-detetive-pote-fechado",
+      "id": "vidro-0",
+      "x": 458,
+      "y": 295,
+      "escala": 1,
+      "de": "O Dedé tem",
+      "ate": {
+        "fala": "No desenho",
+        "offset": 0.24,
+        "vez": 1,
+        "fim": false
+      },
+      "pulsar": ["mesma quantidade"]
+    },
+    {
+      "arte": "clube-detetive-pote-fechado",
+      "id": "vidro-1",
+      "x": 805,
+      "y": 295,
+      "escala": 1,
+      "de": "O Dedé tem",
+      "ate": {
+        "fala": "No desenho",
+        "offset": 0.24,
+        "vez": 1,
+        "fim": false
+      },
+      "pulsar": ["mesma quantidade"]
+    },
+    {
+      "arte": "clube-detetive-gude",
+      "id": "solta-0",
+      "x": 1135,
+      "y": 541,
+      "escala": 1.03,
+      "de": "mais três bolinhas",
+      "ate": {
+        "fala": "No desenho",
+        "offset": 0.24,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-detetive-gude",
+      "id": "solta-1",
+      "x": 1233,
+      "y": 541,
+      "escala": 1.03,
+      "de": "mais três bolinhas",
+      "ate": {
+        "fala": "No desenho",
+        "offset": 0.24,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-detetive-gude",
+      "id": "solta-2",
+      "x": 1331,
+      "y": 541,
+      "escala": 1.03,
+      "de": "mais três bolinhas",
+      "ate": {
+        "fala": "No desenho",
+        "offset": 0.24,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-detetive-total-treze",
+      "id": "total",
+      "x": 873,
+      "y": 681,
+      "escala": 0.97,
+      "de": "são treze",
+      "ate": {
+        "fala": "No desenho",
+        "offset": 0.24,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-detetive-trilho-13ffb27a",
+      "id": "inteira",
+      "x": 440,
+      "y": 211,
+      "escala": 1,
+      "de": {
+        "fala": "No desenho",
+        "offset": 0.24,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Sobram dez",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-gude",
+      "id": "bola-0",
+      "x": 452,
+      "y": 127,
+      "escala": 0.68,
+      "de": "barra grande",
+      "ate": "Agora é a sua vez",
+      "mover": [
+        {
+          "em": "cinco e cinco",
+          "x": 452,
+          "y": 568,
+          "duracao": 0.6,
+          "arco": 18
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-gude",
+      "id": "bola-1",
+      "x": 532,
+      "y": 127,
+      "escala": 0.68,
+      "de": "barra grande",
+      "ate": "Agora é a sua vez",
+      "mover": [
+        {
+          "em": "cinco e cinco",
+          "x": 532,
+          "y": 568,
+          "duracao": 0.6,
+          "arco": 18
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-gude",
+      "id": "bola-2",
+      "x": 612,
+      "y": 127,
+      "escala": 0.68,
+      "de": "barra grande",
+      "ate": "Agora é a sua vez",
+      "mover": [
+        {
+          "em": "cinco e cinco",
+          "x": 612,
+          "y": 568,
+          "duracao": 0.6,
+          "arco": 18
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-gude",
+      "id": "bola-3",
+      "x": 692,
+      "y": 127,
+      "escala": 0.68,
+      "de": "barra grande",
+      "ate": "Agora é a sua vez",
+      "mover": [
+        {
+          "em": "cinco e cinco",
+          "x": 692,
+          "y": 568,
+          "duracao": 0.6,
+          "arco": 18
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-gude",
+      "id": "bola-4",
+      "x": 772,
+      "y": 127,
+      "escala": 0.68,
+      "de": "barra grande",
+      "ate": "Agora é a sua vez",
+      "mover": [
+        {
+          "em": "cinco e cinco",
+          "x": 772,
+          "y": 568,
+          "duracao": 0.6,
+          "arco": 18
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-gude",
+      "id": "bola-5",
+      "x": 852,
+      "y": 127,
+      "escala": 0.68,
+      "de": "barra grande",
+      "ate": "Agora é a sua vez",
+      "mover": [
+        {
+          "em": "cinco cada pote",
+          "x": 852,
+          "y": 568,
+          "duracao": 0.6,
+          "arco": 18
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-gude",
+      "id": "bola-6",
+      "x": 932,
+      "y": 127,
+      "escala": 0.68,
+      "de": "barra grande",
+      "ate": "Agora é a sua vez",
+      "mover": [
+        {
+          "em": "cinco cada pote",
+          "x": 932,
+          "y": 568,
+          "duracao": 0.6,
+          "arco": 18
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-gude",
+      "id": "bola-7",
+      "x": 1012,
+      "y": 127,
+      "escala": 0.68,
+      "de": "barra grande",
+      "ate": "Agora é a sua vez",
+      "mover": [
+        {
+          "em": "cinco cada pote",
+          "x": 1012,
+          "y": 568,
+          "duracao": 0.6,
+          "arco": 18
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-gude",
+      "id": "bola-8",
+      "x": 1092,
+      "y": 127,
+      "escala": 0.68,
+      "de": "barra grande",
+      "ate": "Agora é a sua vez",
+      "mover": [
+        {
+          "em": "cinco cada pote",
+          "x": 1092,
+          "y": 568,
+          "duracao": 0.6,
+          "arco": 18
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-gude",
+      "id": "bola-9",
+      "x": 1172,
+      "y": 127,
+      "escala": 0.68,
+      "de": "barra grande",
+      "ate": "Agora é a sua vez",
+      "mover": [
+        {
+          "em": "cinco cada pote",
+          "x": 1172,
+          "y": 568,
+          "duracao": 0.6,
+          "arco": 18
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-gude",
+      "id": "bola-10",
+      "x": 1252,
+      "y": 127,
+      "escala": 0.68,
+      "de": "barra grande",
+      "ate": "Agora é a sua vez",
+      "mover": [
+        {
+          "em": "Primeiro eu tiro",
+          "x": 1252,
+          "y": 677,
+          "duracao": 0.81,
+          "arco": 0
+        },
+        {
+          "em": "para conferir",
+          "x": 1252,
+          "y": 568,
+          "duracao": 0.6,
+          "arco": 5
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-gude",
+      "id": "bola-11",
+      "x": 1332,
+      "y": 127,
+      "escala": 0.68,
+      "de": "barra grande",
+      "ate": "Agora é a sua vez",
+      "mover": [
+        {
+          "em": "Primeiro eu tiro",
+          "x": 1332,
+          "y": 677,
+          "duracao": 0.81,
+          "arco": 0
+        },
+        {
+          "em": "para conferir",
+          "x": 1332,
+          "y": 568,
+          "duracao": 0.6,
+          "arco": 5
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-gude",
+      "id": "bola-12",
+      "x": 1412,
+      "y": 127,
+      "escala": 0.68,
+      "de": "barra grande",
+      "ate": "Agora é a sua vez",
+      "mover": [
+        {
+          "em": "Primeiro eu tiro",
+          "x": 1412,
+          "y": 677,
+          "duracao": 0.81,
+          "arco": 0
+        },
+        {
+          "em": "para conferir",
+          "x": 1412,
+          "y": 568,
+          "duracao": 0.6,
+          "arco": 5
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-trilho-5d8c8ff",
+      "id": "pergunta-0",
+      "x": 440,
+      "y": 428,
+      "escala": 1,
+      "de": "Embaixo um pedaço",
+      "ate": "cinco e cinco",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-trilho-58ee0b4",
+      "id": "contada-0",
+      "x": 440,
+      "y": 428,
+      "escala": 1,
+      "de": "cinco e cinco",
+      "ate": "Agora é a sua vez",
+      "seca": true,
+      "pulsar": ["conferir cinco"]
+    },
+    {
+      "arte": "clube-detetive-trilho-5d8c8ff",
+      "id": "pergunta-1",
+      "x": 840,
+      "y": 428,
+      "escala": 1,
+      "de": "Embaixo um pedaço",
+      "ate": "cinco cada pote",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-trilho-58ee0b4",
+      "id": "contada-1",
+      "x": 840,
+      "y": 428,
+      "escala": 1,
+      "de": "cinco cada pote",
+      "ate": "Agora é a sua vez",
+      "seca": true,
+      "pulsar": ["mais cinco mais"]
+    },
+    {
+      "arte": "clube-detetive-trilho-37fb0ff",
+      "id": "separadas",
+      "x": 1240,
+      "y": 428,
+      "escala": 1,
+      "de": "pedaço pequeno",
+      "ate": "Agora é a sua vez",
+      "mover": [
+        {
+          "em": "Primeiro eu tiro",
+          "x": 1240,
+          "y": 756,
+          "duracao": 0.81,
+          "arco": 0
+        },
+        {
+          "em": "para conferir",
+          "x": 1240,
+          "y": 428,
+          "duracao": 0.6,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-trilho-10ffb27a",
+      "id": "restantes",
+      "x": 440,
+      "y": 211,
+      "escala": 1,
+      "de": "Sobram dez",
+      "ate": "para conferir",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-trilho-13ffb27a",
+      "id": "confere",
+      "x": 440,
+      "y": 211,
+      "escala": 1,
+      "de": "para conferir",
+      "ate": "Agora é a sua vez",
+      "seca": true,
+      "pulsar": ["dá treze"]
+    },
+    {
+      "arte": "clube-detetive-mesa-trilho",
+      "id": "mesa",
+      "x": 386,
+      "y": 164,
+      "escala": 1,
+      "de": "Agora é a sua vez",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-trilho-8ffb27a",
+      "id": "oito",
+      "x": 613,
+      "y": 216,
+      "escala": 1,
+      "de": "Agora é a sua vez",
+      "ate": "No outro desafio"
+    },
+    {
+      "arte": "clube-detetive-espaco-trilho",
+      "id": "espaco-trilho",
+      "x": 613,
+      "y": 399,
+      "escala": 1,
+      "de": "Agora é a sua vez",
+      "ate": "No outro desafio"
+    },
+    {
+      "arte": "clube-detetive-limite-trilho",
+      "id": "alinha-oito",
+      "x": 1248,
+      "y": 196,
+      "escala": 1,
+      "de": "Agora é a sua vez",
+      "ate": "No outro desafio"
+    },
+    {
+      "arte": "clube-detetive-trilho-57fb0ff",
+      "id": "peca-cinco",
+      "x": 613,
+      "y": 605,
+      "escala": 1,
+      "de": "Agora é a sua vez",
+      "ate": "No outro desafio",
+      "mover": [
+        {
+          "em": "azul de cinco",
+          "x": 613,
+          "y": 399,
+          "duracao": 0.68,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "toque-cinco",
+      "x": 758,
+      "y": 694,
+      "escala": 0.92,
+      "de": {
+        "fala": "Toque na barra azul",
+        "offset": 0.26,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "depois toque",
+      "frente": true,
+      "mover": [
+        {
+          "em": "azul de cinco",
+          "x": 758,
+          "y": 488,
+          "duracao": 0.68,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-trilho-28ee0b4",
+      "id": "opcao-2",
+      "x": 540,
+      "y": 605,
+      "escala": 1,
+      "de": "depois toque",
+      "ate": "No outro desafio"
+    },
+    {
+      "arte": "clube-detetive-trilho-38ee0b4",
+      "id": "opcao-3",
+      "x": 746,
+      "y": 605,
+      "escala": 1,
+      "de": "depois toque",
+      "ate": "No outro desafio"
+    },
+    {
+      "arte": "clube-detetive-trilho-48ee0b4",
+      "id": "opcao-4",
+      "x": 1032,
+      "y": 605,
+      "escala": 1,
+      "de": "depois toque",
+      "ate": "No outro desafio"
+    },
+    {
+      "arte": "clube-detetive-trilho-12ffb27a",
+      "id": "doze",
+      "x": 473,
+      "y": 216,
+      "escala": 1,
+      "de": "No outro desafio",
+      "ate": "tirar as quatro",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-trilho-8ffb27a",
+      "id": "resto",
+      "x": 473,
+      "y": 216,
+      "escala": 1,
+      "de": "tirar as quatro",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-trilho-4d8c8ff",
+      "id": "roxa-0",
+      "x": 473,
+      "y": 399,
+      "escala": 1,
+      "de": "No outro desafio",
+      "pulsar": ["quanto vale cada"]
+    },
+    {
+      "arte": "clube-detetive-trilho-4d8c8ff",
+      "id": "roxa-1",
+      "x": 793,
+      "y": 399,
+      "escala": 1,
+      "de": "No outro desafio",
+      "pulsar": ["quanto vale cada"]
+    },
+    {
+      "arte": "clube-detetive-trilho-47fb0ff",
+      "id": "retira",
+      "x": 1113,
+      "y": 399,
+      "escala": 1,
+      "de": "No outro desafio",
+      "mover": [
+        {
+          "em": "para tirar",
+          "x": 1139,
+          "y": 601,
+          "duracao": 0.77,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "toque-quatro",
+      "x": 1212,
+      "y": 484,
+      "escala": 0.93,
+      "de": "toque na peça azul",
+      "ate": "tirar as quatro",
+      "frente": true
+    },
+    {
+      "arte": "clube-detetive-cubos-3",
+      "id": "escolha-3",
+      "x": 501,
+      "y": 606,
+      "escala": 0.99,
+      "de": "quatro unidades"
+    },
+    {
+      "arte": "clube-detetive-cubos-4",
+      "id": "escolha-4",
+      "x": 700,
+      "y": 606,
+      "escala": 0.99,
+      "de": "quatro unidades"
+    },
+    {
+      "arte": "clube-detetive-cubos-5",
+      "id": "escolha-5",
+      "x": 899,
+      "y": 606,
+      "escala": 0.99,
+      "de": "quatro unidades"
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "inteira",
+      "plano": "detalhe",
+      "zoom": 1.16,
+      "centroX": 960,
+      "centroY": 485,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "No desenho",
+        "offset": 0.24,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Sobram dez",
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "restantes",
+      "plano": "detalhe",
+      "zoom": 1.18,
+      "centroX": 960,
+      "centroY": 483,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Sobram dez",
+      "ate": "para conferir",
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "mesa",
+      "plano": "detalhe",
+      "zoom": 1.37,
+      "centroX": 955,
+      "centroY": 516,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "Toque na barra azul",
+        "offset": 0.26,
+        "vez": 1,
+        "fim": false
+      },
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": 0.2,
+      "pose": "apresentar",
+      "segundos": 2.2
+    },
+    {
+      "ator": "dede-crianca",
+      "em": "dois potes com",
+      "pose": "mostrar-dois",
+      "segundos": 2.39
+    },
+    {
+      "ator": "helena",
+      "em": "quantas bolinhas",
+      "pose": "escuta",
+      "segundos": 4.2,
+      "junto": true
+    },
+    {
+      "ator": "dede-crianca",
+      "em": "quantas bolinhas",
+      "pose": "pensar",
+      "segundos": 4.12,
+      "junto": true
+    },
+    {
+      "ator": "dede-crianca",
+      "em": "dá treze",
+      "pose": "apresentar",
+      "segundos": 1.27
+    },
+    {
+      "ator": "helena",
+      "em": "Agora é a sua vez",
+      "pose": "apresentar",
+      "segundos": 2.03,
+      "alvo": "oito"
+    },
+    {
+      "ator": "helena",
+      "em": "Qual peça completa",
+      "pose": "escuta",
+      "segundos": 5,
+      "junto": true
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Os potes têm a mesma quantidade de bolinhas.",
+      "ilustracao": "vidro-0"
+    },
+    {
+      "acao": "A barra de treze representa toda a coleção.",
+      "ilustracao": "inteira"
+    },
+    {
+      "acao": "Separar as soltas antes de repartir.",
+      "ilustracao": "separadas"
+    },
+    {
+      "acao": "Conferir os dois grupos de cinco e as três soltas.",
+      "ilustracao": "contada-0"
+    },
+    {
+      "acao": "Tocar na barra azul para revelar as opções verdes.",
+      "ilustracao": "peca-cinco"
+    },
+    {
+      "acao": "Separar o quatro e comparar os dois pedaços roxos.",
+      "ilustracao": "retira"
+    }
+  ],
+  "dialogos": [],
+  "som": {
+    "ambiente": "jardim",
+    "volume": 0.38,
+    "efeitos": [
+      {
+        "em": "cinco e cinco",
+        "efeito": "madeira",
+        "volume": 0.11
+      },
+      {
+        "em": "cinco cada pote",
+        "efeito": "madeira",
+        "volume": 0.11
+      }
+    ]
+  }
+}

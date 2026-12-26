@@ -1,6 +1,5 @@
 'use client'
 
-import { parentSchoolCourse } from '@sistemazero/core/course/parent-school'
 import { applyCatalogSort } from '@sistemazero/member-shell/lib/catalog-sort'
 import { BookOpen, Search, SearchX } from 'lucide-react'
 import { useRouter, useSearchParams } from 'next/navigation'
@@ -34,21 +33,16 @@ import { cn } from '@/lib/cn'
 import { type LearnCourse, savedShelf } from '@/lib/learn-shelves'
 import { useCatalogFilters } from '@/lib/use-catalog-filters'
 
-/** A frase do cabeçalho, a do Realizador (Guia de Perfis Pedagógicos). */
-const TITULO = 'Construa a partir do seu objetivo'
-const APOIO =
-  'Cada pessoa no seu ritmo. Comece por um curso, siga uma trilha ou retome de onde parou.'
-
 const FILTROS: readonly { value: FiltroDeAcesso; label: string }[] = [
   { value: 'todos', label: 'Todos' },
-  { value: 'liberados', label: 'Incluídos' },
+  { value: 'liberados', label: 'Meus cursos' },
   { value: 'lista', label: 'Na minha lista' },
 ]
 
 /**
  * O Aprender (Mesa da família, lote 4, prancha Aprender): o cabeçalho azul com a busca, as cinco
- * abas, "Continue assistindo" (o curso largo com a anotação e o da coluna), "Trilhas para você",
- * "Cursos para você" em capas, "Minha lista" e "A trilha das crianças" lado a lado e a tabela
+ * abas, "Continue assistindo" (o curso largo com a anotação e o da coluna), "Meus cursos"
+ * em capas, "Trilhas para você", "Minha lista" e "A trilha das crianças" lado a lado e a tabela
  * "Todos os cursos" com os filtros em linha. A busca, o acesso e a ordem moram na URL
  * (`?q=&acesso=&ordem=`, o hook `useCatalogFilters`); com uma busca, os blocos de cima saem e fica
  * a tabela. A falha de cada leitura aparece no lugar dela, nunca como lista vazia.
@@ -63,7 +57,6 @@ export function LearnCatalog({ data }: { data: AprenderData }) {
     if (abaAntiga) router.replace('/aprender?acesso=lista#todos-os-cursos', { scroll: false })
   }, [abaAntiga, router])
   const { filters, filtered, setFilter, clearFilters } = useCatalogFilters(data.courses)
-  const [pais, setPais] = useState(false)
   const [savedIds, setSavedIds] = useState<string[]>(() =>
     (data.saved ?? []).map((ref) => ref.courseId),
   )
@@ -87,16 +80,8 @@ export function LearnCatalog({ data }: { data: AprenderData }) {
   const acesso = filtroDeAcesso(searchParams.get('acesso'), searchParams.get('aba'))
   const ordem = ordemDosCursos(searchParams.get('ordem'))
   const linhas = useMemo(
-    () =>
-      applyCatalogSort(
-        filtrarPorAcesso(
-          pais ? filtered.filter((course) => course.forParents) : filtered,
-          acesso,
-          salvos,
-        ),
-        ordem,
-      ),
-    [filtered, acesso, salvos, ordem, pais],
+    () => applyCatalogSort(filtrarPorAcesso(filtered, acesso, salvos), ordem),
+    [filtered, acesso, salvos, ordem],
   )
   const busca = filters.q.trim()
   const vazio = data.catalogo === 'ok' && data.paraResponsaveis === 'ok' && !data.courses.length
@@ -107,8 +92,12 @@ export function LearnCatalog({ data }: { data: AprenderData }) {
         tone="aprender"
         icon={BookOpen}
         kicker="Aprender"
-        title={TITULO}
-        lead={APOIO}
+        title="Cursos e trilhas"
+        lead={
+          data.emAndamento.length
+            ? 'Continue de onde parou ou escolha algo novo para aprender.'
+            : 'Escolha um curso para começar ou explore as trilhas.'
+        }
         below={
           <div className="flex w-full min-w-0 max-w-[18rem] flex-col gap-1.5">
             <label htmlFor="buscar-curso" className="font-extrabold text-[0.85rem]">
@@ -141,45 +130,22 @@ export function LearnCatalog({ data }: { data: AprenderData }) {
             <NaoDeuParaLer parte="os cursos para responsáveis" />
           </section>
         ) : null}
-        {data.courses.some((c) => c.forParents) ? (
-          <section
-            id="escola-de-pais"
-            className="sz-card flex flex-wrap items-center justify-between gap-4 p-5"
-          >
-            <div className="min-w-0 flex-1 basis-72">
-              <h2 className="sz-h3">Escola de Pais</h2>
-              <p className="mt-1 text-muted-foreground">
-                Conheça as aulas demonstrativas. Cada compra avulsa dá acesso ao curso por seis
-                meses. A assinatura mensal ou anual inclui todos os cursos enquanto o plano estiver
-                ativo.
-              </p>
-            </div>
-            <button
-              className="sz-btn-outline max-sm:w-full"
-              type="button"
-              aria-pressed={pais}
-              onClick={() => setPais(!pais)}
-            >
-              {pais ? 'Ver todos os cursos' : 'Ver Escola de Pais'}
-            </button>
-          </section>
-        ) : null}
         {vazio ? (
           <section className="sz-card flex flex-col items-center gap-3 px-6 py-14 text-center">
             <BookOpen className="size-9 text-muted-foreground" aria-hidden />
             <p className="text-muted-foreground">Nenhum curso publicado ainda.</p>
           </section>
         ) : null}
-        {busca || pais ? null : (
+        {busca ? null : (
           <>
             <ContinueAssistindo itens={data.emAndamento} tons={tons} agora={agora} />
-            <TrilhasParaVoce trilhas={data.trilhas} />
             <CapasDoAprender
               cursos={cursosParaVoce(data.courses)}
               tons={tons}
               salvos={salvos}
               onSavedChange={onSavedChange}
             />
+            <TrilhasParaVoce trilhas={data.trilhas} />
             {data.courses.length || data.saved === null || data.criancas ? (
               <div className={cn('grid items-start gap-5', data.criancas && 'md:grid-cols-2')}>
                 <MinhaListaCartao lista={lista} tons={tons} falhou={data.saved === null} />
@@ -191,16 +157,13 @@ export function LearnCatalog({ data }: { data: AprenderData }) {
         {data.courses.length ? (
           <TodosOsCursos
             linhas={linhas}
-            total={pais ? data.courses.filter((c) => c.forParents).length : data.courses.length}
+            total={data.courses.length}
             tons={tons}
             busca={busca}
             acesso={acesso}
             ordem={ordem}
             setFilter={setFilter}
-            clearFilters={() => {
-              setPais(false)
-              clearFilters()
-            }}
+            clearFilters={clearFilters}
             primeiro={data.emAndamento[0]?.course.courseId ?? null}
           />
         ) : null}
@@ -311,7 +274,6 @@ function TodosOsCursos({
           </thead>
           <tbody className="max-md:flex max-md:flex-col">
             {linhas.map((course) => {
-              const demo = course.forParents ? parentSchoolCourse(course.courseSlug) : null
               const total = aulasDoCurso(course)
               return (
                 <tr
@@ -332,15 +294,6 @@ function TodosOsCursos({
                         {course.title}
                       </b>
                     </span>
-                    {demo ? (
-                      <details className="mt-1 max-w-prose">
-                        <summary className="cursor-pointer py-2 font-bold text-(--link)">
-                          Aula demonstrativa
-                        </summary>
-                        <h3 className="font-extrabold">{demo.sample}</h3>
-                        <p className="mt-1 leading-relaxed">{demo.example}</p>
-                      </details>
-                    ) : null}
                   </td>
                   {algumApresentador ? (
                     <td className="text-muted-foreground max-md:order-1">

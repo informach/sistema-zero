@@ -9,7 +9,6 @@ import {
   type LearnCourse,
   learnCoursesOf,
   nextTrackCourse,
-  parentShelf,
   readLearnTab,
   savedShelf,
   shelfCourseState,
@@ -236,12 +235,6 @@ describe('os cursos para pais no Aprender (#32)', () => {
     const repetido = { ...adulto, forParents: true }
     const all = withParentCourses([adulto, adulto], [pais, repetido, pais])
     expect(all.map((item) => item.courseId)).toEqual([adulto.courseId, pais.courseId])
-  })
-
-  test('formam a prateleira Cursos para você', () => {
-    const adulto = course({ track: '2d' })
-    const pais = { ...course(), forParents: true }
-    expect(parentShelf([adulto, pais])).toEqual([pais])
   })
 
   test('o rótulo do cartão é "Curso para você"', () => {

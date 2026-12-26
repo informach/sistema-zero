@@ -839,13 +839,15 @@ function RetaDeitada({ q, v, travado, parado, marks, mudar }: PropsDoQuadro<'ret
     (_, i) => q.min + i * q.marcas,
   )
   const salta = marcas.length > 11 ? 2 : 1
+  // Na reta curta, compense a redução do SVG em telas estreitas sem aproximar os algarismos.
+  const curta = q.min >= 0 && q.max <= 9 && q.marcas >= 1
   return (
-    <div className="flex w-full flex-col items-center gap-3">
+    <div className="@container flex w-full flex-col items-center gap-3">
       <svg
-        viewBox="0 0 1000 210"
+        viewBox={curta ? '0 0 1000 250' : '0 0 1000 210'}
         className="h-auto w-full max-w-[60rem]"
         role="img"
-        aria-label={`Reta numérica de ${q.min} até ${q.max}`}
+        aria-label={`Reta numérica de ${q.min} até ${q.max}, marcando ${lugar}`}
       >
         <path
           d="M20 140H980M966 126l16 14-16 14"
@@ -861,9 +863,13 @@ function RetaDeitada({ q, v, travado, parado, marks, mudar }: PropsDoQuadro<'ret
             {i % salta === 0 ? (
               <text
                 x={x(n)}
-                y="196"
+                y={curta ? 218 : 196}
                 textAnchor="middle"
-                style={{ ...BALOO, fontSize: 30, fill: COR.tinta }}
+                style={{
+                  ...BALOO,
+                  fontSize: curta ? 'clamp(30px, 96px - 10cqw, 64px)' : 30,
+                  fill: COR.tinta,
+                }}
               >
                 {n}
               </text>
@@ -1094,7 +1100,6 @@ export function QuadroPintar({ q, v, travado, marks, mudar }: PropsDoQuadro<'pin
           <circle cx="150" cy="150" r="148" fill="#d98f45" />
           <circle cx="150" cy="150" r="140" fill="#f0b368" />
           {Array.from({ length: q.partes }, (_, i) => (
-            // biome-ignore lint/a11y/useSemanticElements: uma fatia de SVG não pode ser <button>
             <path
               // biome-ignore lint/suspicious/noArrayIndexKey: fatias fixas
               key={i}
@@ -1169,7 +1174,10 @@ export function QuadroPintar({ q, v, travado, marks, mudar }: PropsDoQuadro<'pin
 
 // ── Separar, ordenar e pistas ───────────────────────────────────────────────────────────────
 
-export function Pistas({ pistas }: Readonly<{ pistas: readonly string[] }>) {
+export function Pistas({
+  pistas,
+  compacto = false,
+}: Readonly<{ pistas: readonly string[]; compacto?: boolean }>) {
   // O palco encolhe em tela baixa: o Ouvir cresce na mesma medida e fica com 56 px no dedo.
   return (
     <div
@@ -1196,6 +1204,7 @@ export function Pistas({ pistas }: Readonly<{ pistas: readonly string[] }>) {
       <ZappyOuvirButton
         textos={[...pistas]}
         rotulo="Ouvir as pistas"
+        compacto={compacto}
         className="h-[var(--alvo-pistas)] min-w-[var(--alvo-pistas)]"
       />
     </div>
@@ -1237,7 +1246,11 @@ export function QuadroSeparar({ q, v, travado, parado, marks, mudar }: PropsDoQu
               : `inset 0 0 0 3px ${COR.borda}, 0 4px 0 ${COR.bordaFundo}`,
         }}
       >
-        <DesenhoDoItem item={item} lado={64} />
+        {q.notas ? (
+          <span style={{ ...BALOO, fontSize: 19, color: COR.tinta }}>{item.texto}</span>
+        ) : (
+          <DesenhoDoItem item={item} lado={64} />
+        )}
       </button>
     )
   }
@@ -1245,6 +1258,32 @@ export function QuadroSeparar({ q, v, travado, parado, marks, mudar }: PropsDoQu
   return (
     <div className="flex w-full flex-col items-center gap-4">
       {q.pistas ? <Pistas pistas={q.pistas} /> : null}
+      {q.notas ? (
+        <div
+          className="flex gap-2"
+          role="img"
+          aria-label={`Notas disponíveis em reais: ${q.notas.join(', ')}`}
+        >
+          {q.notas.map((valor, i) => (
+            <span
+              // biome-ignore lint/suspicious/noArrayIndexKey: as cédulas permanecem na mesa
+              key={i}
+              style={{
+                ...BALOO,
+                fontSize: 21,
+                borderRadius: 8,
+                border: '3px solid currentColor',
+                color: valor === 2 ? '#155588' : valor === 5 ? '#6338aa' : '#9f3139',
+                background: valor === 2 ? '#b2e7fd' : valor === 5 ? '#e3d5ff' : '#ffcfbc',
+                padding: '5px 9px',
+                boxShadow: 'inset 0 0 0 3px #ffffffaa',
+              }}
+            >
+              R$ {valor}
+            </span>
+          ))}
+        </div>
+      ) : null}
       {soltos.length || !parado ? (
         <div
           data-fg-drop="-1"
@@ -1261,7 +1300,7 @@ export function QuadroSeparar({ q, v, travado, parado, marks, mudar }: PropsDoQu
             data-fg-drop={d}
             // Cinco lugares em fila (anteontem… depois de amanhã) cabem no tablet em pé.
             className={
-              q.destinos.length > 4
+              q.destinos.length > 4 || q.notas
                 ? 'flex min-w-32 flex-1 flex-col items-center gap-2 p-2'
                 : 'flex min-w-44 flex-1 flex-col items-center gap-2 p-2'
             }
@@ -1280,7 +1319,13 @@ export function QuadroSeparar({ q, v, travado, parado, marks, mudar }: PropsDoQu
               className="flex min-h-14 w-full cursor-pointer items-center justify-center border-0 p-2"
               style={{ borderRadius: 18, background: mao === null ? 'transparent' : COR.ilhaClara }}
             >
-              <DesenhoDoItem item={destino} lado={58} />
+              {q.notas ? (
+                <span style={{ ...BALOO, fontSize: 19, color: COR.tinta, lineHeight: 1.1 }}>
+                  {destino.texto}
+                </span>
+              ) : (
+                <DesenhoDoItem item={destino} lado={58} />
+              )}
             </button>
             <div className="flex min-h-20 flex-wrap items-center justify-center gap-2">
               {v.flatMap((onde, i) => (onde === d ? [peca(i)] : []))}
@@ -2212,13 +2257,13 @@ export function QuadroPlanta({ q, v, travado, parado, marks, mudar }: PropsDoQua
   const soltas = v.flatMap((casa, i) => (montar && casa < 0 ? [i] : []))
   return (
     <div className="flex w-full flex-col items-center gap-4">
-      {q.pistas ? <Pistas pistas={q.pistas} /> : null}
+      {q.pistas ? <Pistas pistas={q.pistas} compacto={montar} /> : null}
       {soltas.length && !parado ? (
         <div
           data-fg-drop="-1"
           role="group"
           aria-label="Peças da planta"
-          className="flex flex-wrap items-center justify-center gap-3"
+          className="flex w-full flex-wrap items-center justify-center gap-2"
         >
           {soltas.map((i) => {
             const peca = pecas[i]
@@ -2237,10 +2282,12 @@ export function QuadroPlanta({ q, v, travado, parado, marks, mudar }: PropsDoQua
                 style={{
                   ...drag.bind(String(i), travado).style,
                   ...BALOO,
-                  minWidth: 84,
-                  borderRadius: 18,
+                  minWidth: 60,
+                  padding: '6px 3px',
+                  width: 'min(21.5%, 90px)',
+                  borderRadius: 14,
                   touchAction: 'none',
-                  fontSize: 19,
+                  fontSize: 16,
                   color: COR.tinta,
                   background: naMao ? COR.amareloClaro : '#fff',
                   boxShadow: marks.has(`peca-${i}`)

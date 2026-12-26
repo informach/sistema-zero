@@ -330,7 +330,16 @@ Pedido dela: a mesa era 3D e os personagens prontos eram figuras planas em pé. 
   um personagem pronto da mesa 3D que o documento não trouxe. Quem mudar o formato do cabeçalho em `codec.ts` muda
   `separarArrumacao` junto. Toda troca de documento, de qualquer projeto, é coberta por uma foto do jogo que sai
   (`preview/trocaSemPiscar.ts`, `useTrocaSemPiscar.ts`), pedida já na edição. Prova: `e2e/cena-viva-sem-piscar.spec.ts`.
-- **"Uma mudança, um teste"** não conta escolher personagem nem o comentário do alto do código (`doJogo`), e
+- **O jogo só começa no Rodar (26/12/2026, pedido dela, só com `features.explorador` na Cena Viva):** o projeto
+  abre parado; mudar um bloco para o jogo com cada um onde está e NÃO refaz o documento
+  (`useCenaSemRecarga`, `montagem`); o Rodar ganha contorno amarelo e pulsa até o próximo teste. Regra no
+  `PreviewIframe` (`montaParado`), palco em `montagemDoPalco` (`palcoExplorador.ts`, mensagem `sz:cena-viva-montagem`).
+  Com o programa velho, o Rodar do palco não chama o motor: avisa o Estúdio, que abre o documento novo. A foto da
+  troca sai na edição e não vence enquanto o jogo está parado: tirada no Rodar, ela atrasava o começo. Rodar com o
+  jogo escondido traz o jogo já rodando (`uiStore.cenaRodarAoAbrir`). Faísca, player e site exportado não mudam.
+  O sinal do bloco no lugar é o quique do Encaixe (`snapFeedback.ts`), que o Explorador também tem.
+  ⚠️ O Rodar em destaque pulsa: no Playwright, `click({ force: true })`. Prova: `e2e/cena-viva-sem-piscar.spec.ts`.
+- **"Uma mudança, um teste"** não conta escolher personagem nem o comentário do alto do código (`codigoDoJogo`), e
   na aula (`features.extensions` desligado) só convida a rodar: a aula manda pôr dois ou três blocos antes.
 
 ## A trilha de jogos do Explorador na Cena Viva (23/12/2026)
@@ -812,7 +821,7 @@ palavra) e as palavras TAMBÉM na Faísca (antes a Faísca era só figura e voz)
   menu ao mostrar: a classe entra DEPOIS do `showEditor_` original, e o
   `.blocklyDropDownContent` precisa de `height:auto` (o Blockly grava a altura antiga inline).
   O numeral usa Arial (a "Baloo 2" sem aspas dentro do SVG caía em serifa).
-- **Encaixe** (A3, só Faísca): `blockly/snapFeedback.ts` quica o bloco encaixado pela criança
+- **Encaixe** (A3, Faísca e Explorador): `blockly/snapFeedback.ts` quica o bloco encaixado pela criança
   (`isUserSnap`: `BLOCK_MOVE` com `connect` e `recordUndo`; classe `sz-encaixe`, animação com
   `translate`, que soma ao `transform` do SVG, só sem `prefers-reduced-motion`), toca um "toc" pelo
   Web Audio só com o Estúdio com som (`useStudioExecution().muted`, lido na hora) e a lixeira ganha

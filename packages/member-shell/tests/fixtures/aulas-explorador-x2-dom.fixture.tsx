@@ -97,8 +97,11 @@ test('E05 M1: prever antes de medir; 8 acende os centímetros; 3 e a fita no zer
   // Os centímetros da fita acendem contando 1, 2, 3.
   expect(game.container.textContent).toContain('123')
   await game.tap('3')
-  expect(await game.check()).toMatchObject({ marks: ['etapa-2'] })
-  expect(game.container.textContent).toContain('até o zero')
+  expect(await game.check()).toMatchObject({
+    marks: ['etapa-2'],
+    feedback: 'Acertou! Toque na fita rosa para levar até o zero.',
+  })
+  expect(game.container.textContent).toContain('Toque na fita rosa')
   await game.tap('Fita do 5 ao 8. Toque ou arraste até o zero.')
   expect(game.state().play).toMatchObject({ fita: 0, resposta: 3 })
   expect(game.decided()).toBe(3)
@@ -106,14 +109,14 @@ test('E05 M1: prever antes de medir; 8 acende os centímetros; 3 e a fita no zer
   await game.close()
 })
 
-test('E05 M2: trocar os quatro metros por 100 cm; 431 treme os metros; 35 passa', async () => {
+test('E05 M2: trocar cada metro por 100 cm; 431 treme os metros; 35 passa', async () => {
   const game = await mount(momento(5, 2))
   await game.tap('Um metro')
   expect(game.said.at(-1)).toBe('100 centímetros.')
   await game.tap('100 centímetros')
   expect(game.said.at(-1)).toBe('Esse já virou 100 cm.')
   for (let k = 0; k < 3; k++) await game.tap('Um metro')
-  expect(game.said.at(-1)).toBe('4 m são 400 cm. Qual é a diferença?')
+  expect(game.said.at(-1)).toBe('A de cima tem 400 cm. Quantos centímetros a de baixo tem a mais?')
   expect(game.container.textContent).toContain('400 cm')
   expect(game.decided()).toBe(0)
   await game.tap('431')

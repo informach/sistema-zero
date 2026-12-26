@@ -126,58 +126,66 @@ export function FamilyProfileCreationClient({ parentId }: { parentId: string }) 
 
   async function execute(input: ProfileCommand) {
     await run(async (signal) => {
-      const local = journal(),
-        ref = commandRef(input)
+      const local = journal()
+      const ref = commandRef(input)
       if (!navigator.locks) throw { code: 'PROFILE_REQUEST_COORDINATION_UNAVAILABLE' }
-      const claimed = await claimProfileRequest({
+      // O localStorage de outra aba pode demorar a observar o registro. Mantenha
+      // a exclusão até a resposta do POST, inclusive se o recibo se perder.
+      await claimProfileRequest({
         journal: local,
         ref,
         allowed: view.kind === 'workspace' ? (view.profile?.requests ?? []) : [],
-        exclusive: (work) =>
-          navigator.locks.request(`sz:profile-requests:${parentId}`, { signal }, () => {
+        exclusive: async (work) =>
+          navigator.locks.request(`sz:profile-requests:${parentId}`, { signal }, async () => {
             signal.throwIfAborted()
-            return work()
+            if (!work()) return false
+            await sendCommand(input, ref, signal)
+            return true
           }),
       })
-      if (!claimed) {
-        await recover(signal)
-        return
-      }
-      frozen.current = input // Exact body, in memory only; never regenerated for retry.
-      try {
-        if (input.kind === 'create') {
-          const { familyId, ...body } = input.command
-          const receipt = FamilyProfilePreparationSchema.parse(
-            await apiSend<unknown>(
-              `/api/familia/familias/${familyId}/criancas`,
-              'POST',
-              body,
-              undefined,
-              { signal },
-            ),
-          )
-          if (receipt.requestId !== ref.requestId || receipt.familyId !== familyId)
-            throw new Error('Recibo de outro pedido.')
-        } else {
-          const { profileId, ...body } = input.command
-          const receipt = FamilyAdmissionViewSchema.parse(
-            await apiSend<unknown>(
-              `/api/familia/children/${profileId}/admissao/trocas`,
-              'POST',
-              body,
-              undefined,
-              { signal },
-            ),
-          )
-          if (receipt.profileId !== profileId) throw new Error('Admissão de outro perfil.')
-        }
-      } catch (cause) {
-        if (signal.aborted) return
-        // A rejected/lost HTTP response does not prove that the transaction had no effect.
-        setError(guardianErrorCode(cause))
-      }
+      signal.throwIfAborted()
       await recover(signal)
     })
+  }
+
+  async function sendCommand(
+    input: ProfileCommand,
+    ref: FamilyProfileRequestReference,
+    signal: AbortSignal,
+  ) {
+    frozen.current = input // Exact body, in memory only; never regenerated for retry.
+    try {
+      if (input.kind === 'create') {
+        const { familyId, ...body } = input.command
+        const receipt = FamilyProfilePreparationSchema.parse(
+          await apiSend<unknown>(
+            `/api/familia/familias/${familyId}/criancas`,
+            'POST',
+            body,
+            undefined,
+            { signal },
+          ),
+        )
+        if (receipt.requestId !== ref.requestId || receipt.familyId !== familyId)
+          throw new Error('Recibo de outro pedido.')
+      } else {
+        const { profileId, ...body } = input.command
+        const receipt = FamilyAdmissionViewSchema.parse(
+          await apiSend<unknown>(
+            `/api/familia/children/${profileId}/admissao/trocas`,
+            'POST',
+            body,
+            undefined,
+            { signal },
+          ),
+        )
+        if (receipt.profileId !== profileId) throw new Error('Admissão de outro perfil.')
+      }
+    } catch (cause) {
+      if (signal.aborted) return
+      // A rejected/lost HTTP response does not prove that the transaction had no effect.
+      setError(guardianErrorCode(cause))
+    }
   }
 
   async function acknowledge(ref: FamilyProfileRequestReference, signal: AbortSignal) {

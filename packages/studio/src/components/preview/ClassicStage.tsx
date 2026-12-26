@@ -19,7 +19,7 @@ import { useMeasuredWidth } from '../../hooks/useMeasuredWidth'
 import { useHighlightStoreApi } from '../../state/highlightStore'
 import { useProjectStore } from '../../state/projectStore'
 import { type ProRunActions, proRunLabelKey, useProRun, useProRunApi } from '../../state/proRun'
-import { useUIStore } from '../../state/uiStore'
+import { useUIStore, useUIStoreApi } from '../../state/uiStore'
 import { useStudioConfig } from '../../studio/config'
 import { useT } from '../../studio/i18n'
 import { useStudioLayout } from '../../studio/layoutContext'
@@ -331,10 +331,12 @@ export function useClassicStage(
   const previewConfigured = useStudioConfig().preview
   const observer = useProjectStore((s) => s.editingAccess === 'observer')
   const setPreviewRunning = useUIStore((s) => s.setPreviewRunning)
+  const ui = useUIStoreApi()
   useEffect(() => {
     if (showPreview || isNarrow || !previewConfigured) return
     const actions: ProRunActions = {
       run: () => {
+        ui.setState({ cenaRodarAoAbrir: true })
         setPreviewRunning(true)
         setShowPreview(true)
       },
@@ -344,7 +346,16 @@ export function useClassicStage(
     return () => {
       if (api.getState().actions === actions) api.getState().publish(null, null)
     }
-  }, [showPreview, isNarrow, previewConfigured, observer, api, setPreviewRunning, setShowPreview])
+  }, [
+    showPreview,
+    isNarrow,
+    previewConfigured,
+    observer,
+    api,
+    ui,
+    setPreviewRunning,
+    setShowPreview,
+  ])
   const phone = proLayoutTier(width) === 'phone'
   return {
     group,

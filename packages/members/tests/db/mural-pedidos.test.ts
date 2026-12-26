@@ -25,9 +25,10 @@ describe.skipIf(!accessRightsDatabaseUrl)('os pedidos do Mural no Postgres', () 
       agora: at(minute),
     })
 
+  // A preparação aplica todo o histórico em um banco descartável. Os testes mantêm o prazo padrão.
   beforeAll(async () => {
     database = await openAccessRightsDatabase()
-  })
+  }, 60_000)
   afterAll(async () => {
     await database?.connection.db.execute(
       sql`delete from members.mural_requests where profile_id = ${perfil}::uuid`,

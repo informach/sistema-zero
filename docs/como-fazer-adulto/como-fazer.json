@@ -86,7 +86,7 @@
           "parei",
           "começar",
           "começar agora",
-          "Escola de Pais"
+          "meus cursos"
         ],
         "steps": [
           {
@@ -97,7 +97,7 @@
           {
             "id": "curso",
             "title": "Encontre outro curso",
-            "body": "Em **Aprender**, escolha **Cursos e trilhas**. Para ver só os cursos de responsáveis, selecione **Ver Escola de Pais**. Digite parte do nome em **Buscar curso**. Para sair do filtro, escolha **Ver todos os cursos**."
+            "body": "Em **Aprender**, escolha **Cursos e trilhas**. Abra um dos seus cursos em **Meus cursos** ou digite parte do nome em **Buscar curso**. Para explorar o catálogo, vá até **Todos os cursos**."
           },
           {
             "id": "aula",

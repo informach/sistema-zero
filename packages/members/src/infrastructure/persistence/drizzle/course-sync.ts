@@ -53,6 +53,8 @@ function withoutDistribution<T extends object>(row: T): T {
     allAges: _allAges,
     primaryAreaSlug: _primaryAreaSlug,
     supportCourseId: _supportCourseId,
+    // O selo pertence à trilha local. A captura estrita não aceita o campo, nem mesmo nulo.
+    trailBadge: _trailBadge,
     // Lote FC1: a posição antiga na Jornada fica no banco como histórico e não viaja.
     careerSlot: _careerSlot,
     journeyRole: _journeyRole,
@@ -71,6 +73,7 @@ function withoutDistribution<T extends object>(row: T): T {
     allAges?: unknown
     primaryAreaSlug?: unknown
     supportCourseId?: unknown
+    trailBadge?: unknown
     careerSlot?: unknown
     journeyRole?: unknown
     publishedAt?: unknown

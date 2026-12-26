@@ -1,18 +1,18 @@
 # Criação de Jogos · Explorador · produção em flat 2D
 
-Os oito roteiros foram reescritos em 24/12/2026, com tudo explicado passo a passo. **O robô explorador foi refeito em 25/12/2026 com o roteiro novo e a tela nova do Estúdio (11 min 6 s). O vídeo da aula 1 de Cadê o pássaro? é anterior a essa revisão e precisa ser regravado.** O resto da trilha espera a gravação. Aqui está tudo o que ela pede: 51 clipes em 1173 planos, com o tempo estimado pela fala. Comece pelo [guia de produção e revisão](../../../../../scripts/cursos/estudio/REVISAO-DAS-AULAS.md) e pelo [contrato de storyboard](../../../../propostas/aulas-animadas-2026-12-21/STORYBOARD-EDISVG.md).
+Os oito roteiros foram reescritos em 24/12/2026, com tudo explicado passo a passo. **O robô explorador foi remontado em 26/12/2026 com o roteiro novo, a tela nova do Estúdio e o ritmo de conversa (8 min 58 s). O vídeo da aula 1 de Cadê o pássaro? é anterior a essa revisão e precisa ser regravado.** O resto da trilha espera a gravação. Aqui está tudo o que ela pede: 51 clipes em 1173 planos, com o tempo estimado pela fala. Comece pelo [guia de produção e revisão](../../../../../scripts/cursos/estudio/REVISAO-DAS-AULAS.md) e pelo [contrato de storyboard](../../../../propostas/aulas-animadas-2026-12-21/STORYBOARD-EDISVG.md).
 
 | Ordem | Curso | A ideia | Vídeos | Tempo estimado | Storyboard |
 | --- | --- | --- | --- | --- | --- |
-| 1 | O robô explorador | Um programa é uma lista de ordens. O robô faz uma por vez, de cima para baixo. | 5 | 12 min 37 s | [storyboard](o-robo-explorador.storyboard.md) |
-| 2 | Cadê o pássaro? | Cada personagem tem o seu programa. O toque em um não mexe no outro. | 6 | 13 min 42 s | [storyboard](cade-o-passaro.storyboard.md) |
-| 3 | O peixe vai e volta | O que está dentro do Repetir acontece de novo. O que está fora acontece uma vez. | 6 | 12 min 44 s | [storyboard](o-peixe-vai-e-volta.storyboard.md) |
-| 4 | Guarda-estrelas | O placar guarda um número. Cada regra do jogo muda esse número. | 7 | 14 min 00 s | [storyboard](guarda-estrelas.storyboard.md) |
-| 5 | Decola, foguete! | O programa pode fazer uma pergunta. Se a resposta é sim, ele faz o que está dentro. | 7 | 15 min 02 s | [storyboard](decola-foguete.storyboard.md) |
-| 6 | O resgate do sapo | Um personagem pode avisar o outro. Uma história grande é feita de pedaços pequenos. | 8 | 16 min 57 s | [storyboard](o-resgate-do-sapo.storyboard.md) |
-| 7 | O foguete na mesa 3D | Na mesa 3D existe a altura. Para pousar, o foguete desce o mesmo tanto que subiu. | 6 | 13 min 42 s | [storyboard](o-foguete-na-mesa-3d.storyboard.md) |
-| 8 | Meu jogo de explorador | Um jogo tem personagem, uma regra e um final. Para melhorar, mude uma coisa e teste. | 6 | 12 min 47 s | [storyboard](meu-jogo-de-explorador.storyboard.md) |
-| | **Total** | | **51** | **111 min 31 s** | |
+| 1 | O robô explorador | Um programa é uma lista de ordens. O robô faz uma por vez, de cima para baixo. | 5 | 10 min 02 s | [storyboard](o-robo-explorador.storyboard.md) |
+| 2 | Cadê o pássaro? | Cada personagem tem o seu programa. O toque em um não mexe no outro. | 6 | 10 min 37 s | [storyboard](cade-o-passaro.storyboard.md) |
+| 3 | O peixe vai e volta | O que está dentro do Repetir acontece de novo. O que está fora acontece uma vez. | 6 | 10 min 32 s | [storyboard](o-peixe-vai-e-volta.storyboard.md) |
+| 4 | Guarda-estrelas | O placar guarda um número. Cada regra do jogo muda esse número. | 7 | 10 min 51 s | [storyboard](guarda-estrelas.storyboard.md) |
+| 5 | Decola, foguete! | O programa pode fazer uma pergunta. Se a resposta é sim, ele faz o que está dentro. | 7 | 11 min 52 s | [storyboard](decola-foguete.storyboard.md) |
+| 6 | O resgate do sapo | Um personagem pode avisar o outro. Uma história grande é feita de pedaços pequenos. | 8 | 13 min 06 s | [storyboard](o-resgate-do-sapo.storyboard.md) |
+| 7 | O foguete na mesa 3D | Na mesa 3D existe a altura. Para pousar, o foguete desce o mesmo tanto que subiu. | 6 | 11 min 00 s | [storyboard](o-foguete-na-mesa-3d.storyboard.md) |
+| 8 | Meu jogo de explorador | Um jogo tem personagem, uma regra e um final. Para melhorar, mude uma coisa e teste. | 6 | 10 min 20 s | [storyboard](meu-jogo-de-explorador.storyboard.md) |
+| | **Total** | | **51** | **88 min 20 s** | |
 
 No estúdio de vídeo os oito formam um curso só, `criacao-de-jogos-explorador`, com o número de produção na ordem da tabela. Entregue um MP4 por aula, com 3 s entre as partes.
 
@@ -24,7 +24,7 @@ No estúdio de vídeo os oito formam um curso só, `criacao-de-jogos-explorador`
 - **A receita de cada bloco:** onde ele mora, como é, o que faz e o que mudou na mesa, com um gesto por frase e no máximo um bloco nunca visto por parte. Está nas [Diretrizes](../../../../aulas-interativas-tecnico/DIRETRIZES-PEDAGOGICAS.md#a-receita-para-explicar-um-bloco-direção-de-24122026).
 - **Direção:** a fala, a seta e o movimento dizem a mesma coisa. Quem demonstra dá um passo, para, e só então dá o próximo.
 - **Mudar alguém de lugar** pede o jogo parado: primeiro Começo, o botão branco com a setinha que volta, depois o dedo no personagem.
-- **Ritmo:** a fala segue normal, e a aula vai com calma. Depois de cada passo a fala para (*Tempo de ver*): a mão chega devagar, toca, e o resultado fica na tela antes do próximo passo. Abrir a gaveta e tocar no bloco são dois passos. Nunca mostre o passo seguinte com o anterior ainda acontecendo.
+- **Ritmo de conversa.** Explique uma ideia de cada vez. Mostre a mão chegando durante a fala e mantenha o resultado em quadro enquanto a professora o explica. Abra espaço sem voz quando a ação precisar terminar, a criança for pensar ou participar. Escute um trecho inteiro de montagem, inclusive a vez da criança.
 - **Pausas:** a pergunta termina, vem o silêncio, e só depois a resposta aparece. Na pausa de brincar, os personagens fazem o gesto junto com a criança.
 - **Botões:** Verificar projeto fica à direita na faixa Objetivos do projeto, embaixo do editor. Enviar meu projeto fica na barra de cima, ao lado de Reduzir. Eles nunca aparecem soltos.
 - **Quiz:** não tem vídeo. A página faz a pergunta, com o programa desenhado e uma figura por resposta.
@@ -63,7 +63,7 @@ A gravação de O robô explorador é o modelo: arte, câmera, mão e ritmo já 
 
 1. Tela do editor: suba o player com `PORT=5209 bun packages/community-kids/e2e-scenes/fixtures/aula-cena-viva/serve.ts`. Depois, `captura-explorador.mjs` extrai as gavetas, os blocos, os menus, o palco e as janelas, e `arte_explorador.py` grava as peças SVG e as medidas (`explorador-medidas.json`).
 2. Grave as falas de [vozes](../vozes/) e alinhe cada tomada com `alinha.py`, com um corte em cada pausa e com `--soltar`, que devolve à palavra o som que o alinhador marcou como silêncio (sem ele a boca fecha antes da hora). Confira o "Oi!" do começo: se ele sair com menos de 0,2 s, corte a tomada logo depois dele.
-3. Receita: parta de `receita_robo_explorador.py`, com a arte só daquele curso em um arquivo próprio, como `arte_robo_explorador.py`. Em `receita_cade_passaro.py` está o modelo do ritmo com calma: cada passo espera o tempo de ver, e a câmera e a mão só andam nele com `junto`. O EdiSVG aceita até 2.000 objetos por projeto e 4.000 vértices por traçado.
+3. Receita: parta de `receita_robo_explorador.py`, com a arte só daquele curso em um arquivo próprio, como `arte_robo_explorador.py`. Use o fim natural da frase para sincronizar destaques. Reserve a pausa de ação para o que ainda precisa terminar, como um percurso depois de Rodar. O EdiSVG aceita até 2.000 objetos por projeto e 4.000 vértices por traçado.
 4. Monte e renderize com `producao.ts`. Una com `bun scripts/cursos/estudio/entregar-cena-viva.ts <curso> <aula>`, que junta só os vídeos daquela aula e pula as partes que são quiz. Reveja o MP4 com `cortes.py` e `revisar-camera.ts`.
 5. Escreva o teste dos toques, como em `robo-explorador-producao.test.ts` e `cade-passaro-producao.test.ts`: cada toque cai dentro do controle que a fala cita.
 

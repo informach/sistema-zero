@@ -80,7 +80,7 @@ export function guiaPaisVenda(garantiaDias: number | null): GuiaPaisCopy & {
           return {
             ...item,
             resposta:
-              'Use na compra o mesmo e-mail da sua conta. O guia aparece no Sistema Zero Família, na Escola de Pais.',
+              'Use na compra o mesmo e-mail da sua conta. O guia aparece no Sistema Zero Família, em Aprender.',
           }
         return item
       }),
@@ -92,7 +92,7 @@ export function guiaPaisVenda(garantiaDias: number | null): GuiaPaisCopy & {
           ? {
               ...item,
               texto:
-                'O guia fica no Sistema Zero Família por 6 meses, em Aprender, na Escola de Pais, e termina com o certificado.',
+                'O guia fica no Sistema Zero Família por 6 meses, em Aprender, e termina com o certificado.',
             }
           : item,
       ),

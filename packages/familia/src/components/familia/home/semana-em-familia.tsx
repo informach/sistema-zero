@@ -222,11 +222,7 @@ export function SemanaEmFamilia({
                   : 'Os perfis já cadastrados poderão explorar os cursos, as bibliotecas e as ferramentas de criação do Kids.'}{' '}
                 Você acompanha as descobertas pelo Família e recebe uma sugestão por dia.
               </p>
-              <p>
-                As regras de idade e as autorizações continuam valendo. Na Escola de Pais, o
-                presente inclui apenas as demonstrações. Os cursos que você já tem continuam
-                disponíveis.
-              </p>
+              <p>Os cursos que você já tem continuam disponíveis em Aprender.</p>
               <p className="font-bold">
                 Uma vez por família, a partir da ativação. Sem cartão e sem cobrança automática.
               </p>

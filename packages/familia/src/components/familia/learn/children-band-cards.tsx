@@ -31,7 +31,7 @@ export function TrilhaDasCriancas({ criancas }: { criancas: Read<CriancaDaTrilha
           {criancas.value.map((crianca) => (
             <li key={crianca.id} className="flex flex-wrap items-center gap-x-3 gap-y-1">
               <ChildAvatar name={crianca.name} band={crianca.band} size="sm" />
-              <span className="min-w-0 flex-1 [overflow-wrap:anywhere]">
+              <span className="min-w-0 flex-[1_1_10rem] [overflow-wrap:anywhere]">
                 <b className="font-extrabold">{crianca.name}</b>
                 {crianca.band ? ` · Faixa ${names.label(crianca.band)}` : ''}
               </span>

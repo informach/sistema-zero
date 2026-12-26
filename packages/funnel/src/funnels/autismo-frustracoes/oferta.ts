@@ -63,15 +63,14 @@ export function cursoAutismoVenda(
             return {
               ...item,
               resposta:
-                'Use na compra o mesmo e-mail da sua conta. O curso aparece no Sistema Zero Família, na Escola de Pais.',
+                'Use na compra o mesmo e-mail da sua conta. O curso aparece no Sistema Zero Família, em Aprender.',
             }
           return item
         }),
-        // A assinatura Kids inclui os cursos para pais (decisão da dona, 25/11/2026).
+        // A assinatura do Família já inclui o curso.
         {
-          pergunta: 'Assino a Comunidade dos Criadores. Preciso comprar o curso?',
-          resposta:
-            'Não. A assinatura da Comunidade dos Criadores inclui os cursos para pais. Entre no Sistema Zero Família e abra o curso em Aprender, na Escola de Pais.',
+          pergunta: 'Já assino o Sistema Zero Família. Preciso comprar o curso?',
+          resposta: 'Não. Entre com o e-mail da sua assinatura e abra o curso em Aprender.',
         },
       ],
     },
@@ -81,7 +80,7 @@ export function cursoAutismoVenda(
         item.titulo === 'No Sistema Zero Família'
           ? {
               ...item,
-              texto: `O curso fica no Sistema Zero Família${prazo ? ` por ${prazo}` : ''}, em Aprender, na Escola de Pais, e termina com o certificado.`,
+              texto: `O curso fica no Sistema Zero Família${prazo ? ` por ${prazo}` : ''}, em Aprender, e termina com o certificado.`,
             }
           : item,
       ),

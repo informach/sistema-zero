@@ -45,13 +45,17 @@ import { criarTransporteDeCenas3D } from '../../core/scene3d/transporte'
 import { resolveCoverAsset } from '../../cover/coverAsset'
 import { rememberProjectSnapshot } from '../../cover/latestSnapshot'
 import { useDebounced } from '../../hooks/useDebounced'
-import { buildCenaArrumarRuntime } from '../../official-extensions/cena-viva/arrumacaoAoVivo'
+import {
+  buildCenaArrumarRuntime,
+  CENA_MONTAGEM,
+} from '../../official-extensions/cena-viva/arrumacaoAoVivo'
 import { preloadPlayModels } from '../../official-extensions/cena-viva/readyModels'
 import {
   CENA_VIVA_FAISCA_HINT,
   CENA_VIVA_HOLD_HINT,
 } from '../../official-extensions/cena-viva/stageHint'
 import {
+  codigoDoJogo,
   readCenaRunningLines,
   readCenaStageMessage,
 } from '../../official-extensions/cena-viva/stageRequests'
@@ -462,15 +466,33 @@ export function PreviewIframe(): JSX.Element {
   // F2 (proposta do canvas da Faísca, 15/12/2026): o palco está parado (o Parar do palco, ou o
   // documento que abriu parado depois de arrumar). A pílula diz "Parado" e o botão diz "Rodar".
   const [cenaHeld, setCenaHeld] = useState(false)
-  // Outro projeto abre como sempre (roda sozinho, sem "Parado").
-  // biome-ignore lint/correctness/useExhaustiveDependencies: `projectId` é só o GATILHO
-  useEffect(() => {
-    cenaHoldRef.current = false
-    setCenaHeld(false)
-  }, [projectId])
   // Lido pelo ouvinte de mensagens (que não refaz a cada render): o projeto usa a Cena Viva?
   const cenaInstalledRef = useRef(false)
   cenaInstalledRef.current = installedExtensions.some((extension) => extension.id === 'cena-viva')
+  // O Explorador monta com o jogo parado (26/12/2026, pedido dela): o projeto abre parado, mudar um
+  // bloco para o jogo e só o Rodar roda. Nas outras faixas o projeto abre rodando, sem "Parado".
+  const montaParado = explorador === true && cenaInstalledRef.current
+  const [porTestar, setPorTestar] = useState(false)
+  const codigoVisto = useRef({ projectId, codigo: '' })
+  // biome-ignore lint/correctness/useExhaustiveDependencies: `projectId` é só o GATILHO
+  useEffect(() => {
+    // Rodar com o jogo escondido traz o jogo de volta já rodando.
+    const parado = montaParado && !ui.getState().cenaRodarAoAbrir
+    cenaHoldRef.current = parado
+    setCenaHeld(parado)
+    setPorTestar(false)
+    codigoVisto.current = { projectId, codigo: codigoDoJogo(js) }
+  }, [projectId, montaParado])
+  useEffect(() => {
+    if (!montaParado) return
+    const codigo = codigoDoJogo(js)
+    const visto = codigoVisto.current
+    if (visto.projectId !== projectId || visto.codigo === codigo) return
+    codigoVisto.current = { projectId, codigo }
+    cenaHoldRef.current = true
+    setCenaHeld(true)
+    setPorTestar(true)
+  }, [montaParado, projectId, js])
   // Arrumar pelo painel do Estúdio (`CenaArrumacao`: pôr, tirar, escolher, trocar o cenário) também
   // não roda o programa: o documento seguinte abre parado, como ao arrumar no palco.
   useEffect(
@@ -500,14 +522,23 @@ export function PreviewIframe(): JSX.Element {
     handleRefresh()
   }
 
-  const handleRefresh = () => {
-    if (execution.editingAccess === 'observer') return
-    // Rodar roda: o próximo documento não abre parado, mesmo logo depois de arrumar o palco.
+  /** Rodar roda: nada fica parado, e conta como um teste no "Uma mudança, um teste". */
+  const cenaRodou = (codigo: string) => {
     cenaHoldRef.current = false
     setCenaHeld(false)
-    // E conta como um teste no "Uma mudança, um teste" do Explorador.
+    setPorTestar(false)
+    codigoVisto.current = { projectId, codigo: codigoDoJogo(codigo) }
     ui.setState((state) => ({ cenaRodadas: state.cenaRodadas + 1 }))
-    void preparation.run(() => {
+  }
+
+  const handleRefresh = () => {
+    if (execution.editingAccess === 'observer') return
+    // O próximo documento não abre parado, mesmo logo depois de arrumar o palco.
+    cenaHoldRef.current = false
+    setCenaHeld(false)
+    void preparation.run((project) => {
+      // De novo aqui: o que o editor ainda segurava acabou de descer e contaria como mudança.
+      cenaRodou(javaScriptProject(project)?.files['script.js'] ?? '')
       processStorageNow()
       markCurrentProjectStarted()
       setSourceVersion((version) => version + 1)
@@ -553,10 +584,26 @@ export function PreviewIframe(): JSX.Element {
     agora: js,
     assentado: settledJs,
     parado: cenaHoldRef,
+    montagem: montaParado,
     iframeRef,
     recarregar: () => rerenderPreview(),
   })
   const debouncedJs = cenaLive.documentJs
+  const { envelheceu } = cenaLive
+  // biome-ignore lint/correctness/useExhaustiveDependencies: o documento novo deixa de ser velho
+  const programaVelho = useMemo(
+    () => montaParado && envelheceu(js),
+    [montaParado, envelheceu, js, debouncedJs],
+  )
+  // O Rodar do palco roda o que está no documento. Com o programa velho (ou uma edição que o editor
+  // ainda segurava), quem roda é o Rodar da barra, com um documento novo.
+  const rodarDoPalcoRef = useRef(() => {})
+  rodarDoPalcoRef.current = () => {
+    if (montaParado) pendingEdits?.flush()
+    const codigo = javaScriptProject(projectStore.getState().project)?.files['script.js'] ?? ''
+    if (montaParado && envelheceu(codigo)) handleRefresh()
+    else cenaRodou(codigo)
+  }
   const debouncedIds = useDebounced(installedIds, 800, sourceIdentity)
   const debouncedExtraFiles = useDebounced(extraFiles, 800, sourceIdentity)
 
@@ -920,7 +967,10 @@ export function PreviewIframe(): JSX.Element {
     // A prévia pode montar já rodando com uma edição ainda não gravada (o Rodar do palco com o
     // jogo escondido, a troca Blocos ⇄ Ponte, o olho). Pela mesma preparação do Rodar: sem
     // edição pendente roda na hora, como antes; com ela, grava e só executa a revisão confirmada.
-    void preparation.run(() => setRenderNonce((n) => n + 1))
+    void preparation.run(() => {
+      ui.setState({ cenaRodarAoAbrir: false })
+      setRenderNonce((n) => n + 1)
+    })
   }, [
     projectId,
     previewRunning,
@@ -930,6 +980,7 @@ export function PreviewIframe(): JSX.Element {
     execution.editingAccess,
     setPreviewRunning,
     preparation,
+    ui,
   ])
 
   useEffect(() => {
@@ -1404,6 +1455,18 @@ export function PreviewIframe(): JSX.Element {
   const { arrumar } = cenaLive
   const documentoAberto = docIsLive && loadedSrcDoc === doc ? loadedSrcDoc : null
   useEffect(() => arrumar(documentoAberto), [arrumar, documentoAberto])
+  // O Explorador em montagem: o palco aberto para, sabe se o programa dele ficou velho e destaca o
+  // Rodar enquanto há mudança por testar (`palcoExplorador.ts`).
+  useEffect(() => {
+    if (!montaParado || documentoAberto === null) return
+    iframeRef.current?.contentWindow?.postMessage(
+      { type: CENA_MONTAGEM, parar: cenaHeld, velho: programaVelho, testar: porTestar },
+      '*',
+    )
+    // O bloco que estava aceso apaga: a linha dele já pode ser de outro bloco.
+    if (cenaHeld && porTestar && cenaHighlight.getState().cenaRunningLines.length)
+      cenaHighlight.setState({ cenaRunningLines: [] })
+  }, [montaParado, documentoAberto, cenaHeld, programaVelho, porTestar, cenaHighlight])
   // A foto da troca sai já na edição, enquanto ela assenta: a troca não espera por ela.
   const editPending =
     (trialJs ?? js) !== settledJs ||
@@ -1413,7 +1476,8 @@ export function PreviewIframe(): JSX.Element {
     extraFiles !== debouncedExtraFiles
   // biome-ignore lint/correctness/useExhaustiveDependencies: cada edição pede uma foto nova
   useEffect(() => {
-    if (editPending && docIsLive && loadedSrcDoc === doc && !cenaLive.soArrumacao()) swap.adiantar()
+    if (editPending && docIsLive && loadedSrcDoc === doc && !cenaLive.soArrumacao())
+      swap.adiantar(montaParado)
   }, [editPending, js, trialJs, html, css, installedIds, extraFiles])
 
   // Documento novo que não entra: o `srcDoc` mudou e o iframe não deu `load` dele em
@@ -1567,6 +1631,7 @@ export function PreviewIframe(): JSX.Element {
   }, [docIsLive, previewSecurity.heartbeatTimeoutMs])
 
   const swapReceive = swap.receber
+  const swapAdiantar = swap.adiantar
   const cenaLiveReceive = cenaLive.receber
   useEffect(() => {
     const handler = (ev: MessageEvent) => {
@@ -1649,16 +1714,17 @@ export function PreviewIframe(): JSX.Element {
         const projectId = projectIdRef.current
         if (!projectId || stage.projectId !== projectId || !cenaInstalledRef.current) return
         if (stage.request.acao === 'rodar') {
-          // O Rodar do palco: daqui em diante as edições voltam a rodar sozinhas.
-          cenaHoldRef.current = false
-          setCenaHeld(false)
-          ui.setState((state) => ({ cenaRodadas: state.cenaRodadas + 1 }))
+          // O Rodar do palco: daqui em diante as edições voltam a rodar sozinhas (no Explorador,
+          // não: a próxima mudança para o jogo).
+          rodarDoPalcoRef.current()
           return
         }
         if (stage.request.acao === 'parar') {
           // O Parar do palco: "Parado" no Estúdio, e as edições seguintes abrem paradas.
           cenaHoldRef.current = true
           setCenaHeld(true)
+          // O Começo pôs cada um na sua casa: a foto da próxima troca é esta.
+          if (explorador) swapAdiantar(true)
           return
         }
         // Sem o editor de blocos aberto (modo Código), arrumar não grava nada no projeto.
@@ -1694,7 +1760,17 @@ export function PreviewIframe(): JSX.Element {
     }
     window.addEventListener('message', handler)
     return () => window.removeEventListener('message', handler)
-  }, [pushLog, scheduleStorageFlush, shell, ui, cenaHighlight, swapReceive, cenaLiveReceive])
+  }, [
+    pushLog,
+    scheduleStorageFlush,
+    shell,
+    ui,
+    explorador,
+    cenaHighlight,
+    swapReceive,
+    swapAdiantar,
+    cenaLiveReceive,
+  ])
 
   // Descarrega o estado salvo pendente quando a aba/IDE fecha — a última jogada
   // antes de um F5 não pode se perder na janela do throttle. (O unmount/troca de

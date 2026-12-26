@@ -1322,6 +1322,125 @@ describe('PreviewIframe — o jeito do Explorador na Cena Viva', () => {
     await waitFor(() => expect(useProRun.getState().state?.held === undefined).toBe(true))
   })
 
+  it('no Explorador o jogo só roda no Rodar, e mudar um bloco volta à montagem', async () => {
+    const jogo = (casas: number, coluna = 1) => `SZCenaViva.runProject(function __szProjectRun() {
+  SZCenaViva.cena({
+    palco: "2d",
+    inicio: "pronta:praia",
+    elenco: [
+      { quem: "pronta:gato", coluna: ${coluna}, linha: 2 },
+    ],
+    roteiros: [
+      { quando: "comecar", quem: "pronta:gato", com: [], fazer: function (eu) { eu.andar("direita", ${casas}); } },
+    ],
+  });
+});
+`
+    const comCodigo = (js: string) =>
+      act(() => {
+        const atual = (useProjectStore.getState().project ?? cenaProject()) as Project
+        useProjectStore.setState({
+          project: { ...atual, files: { ...atual.files, 'script.js': js } },
+        })
+      })
+    const { STANDALONE_CONFIG, StudioConfigProvider } = await import('../../studio/config')
+    comCodigo(jogo(1))
+    render(
+      <StudioConfigProvider value={{ ...STANDALONE_CONFIG, explorador: true }}>
+        <PreviewIframe />
+      </StudioConfigProvider>,
+    )
+    const iframe = screen.getByTitle('Pré-visualização') as HTMLIFrameElement
+    const pedidos: { parar: boolean; velho: boolean; testar: boolean }[] = []
+    // O happy-dom troca a janela do iframe a cada documento: uma só, para ouvir os pedidos.
+    const palco = {
+      postMessage(data: { type?: string; parar: boolean; velho: boolean; testar: boolean }) {
+        if (data?.type === 'sz:cena-viva-montagem')
+          pedidos.push({ parar: data.parar, velho: data.velho, testar: data.testar })
+      },
+    } as unknown as Window
+    Object.defineProperty(iframe, 'contentWindow', { configurable: true, get: () => palco })
+    const rodarNoPalco = () =>
+      act(() => {
+        window.dispatchEvent(
+          new MessageEvent('message', {
+            source: palco,
+            origin: 'null',
+            data: { type: 'sz:cena-viva', projectId: 'project-preview', acao: 'rodar' },
+          }),
+        )
+      })
+    const parado = () => useProRun.getState().state?.held === true
+    // O código da criança entra no documento como `data:` (a CSP confere o hash dele).
+    const codigoDoDocumento = () =>
+      [...getPreviewSrcDoc().matchAll(/data:text\/javascript;base64,([A-Za-z0-9+/=]+)/g)]
+        .map((achado) => Buffer.from(achado[1] ?? '', 'base64').toString('utf8'))
+        .join('\n')
+    const documentoCom = async (trecho: string) => {
+      await waitFor(() => expect(codigoDoDocumento().includes(trecho)).toBe(true), {
+        timeout: 5000,
+      })
+      fireEvent.load(iframe)
+    }
+    const DICA = 'window.__szCenaVivaParado = true;</script>'
+
+    // Abre parado, sem destaque: ainda não há mudança para testar.
+    fireEvent.load(iframe)
+    await documentoCom('eu.andar("direita", 1)')
+    expect(getPreviewSrcDoc().includes(DICA)).toBe(true)
+    await waitFor(() => expect(parado()).toBe(true))
+    await waitFor(() =>
+      expect(pedidos.at(-1)).toEqual({ parar: true, velho: false, testar: false }),
+    )
+
+    // O Rodar do palco roda na hora, no documento que já está aberto.
+    const aberto = getPreviewSrcDoc()
+    rodarNoPalco()
+    await waitFor(() => expect(parado()).toBe(false))
+    expect(getPreviewSrcDoc() === aberto).toBe(true)
+
+    // Mudou um bloco: para, destaca o Rodar e NÃO troca o documento (cada um fica onde parou).
+    comCodigo(jogo(4))
+    await waitFor(() => expect(parado()).toBe(true))
+    expect(pedidos.at(-1)).toEqual({ parar: true, velho: true, testar: true })
+    await act(() => new Promise((resolve) => setTimeout(resolve, 1000)))
+    expect(getPreviewSrcDoc() === aberto).toBe(true)
+
+    // O Rodar do palco, agora, abre o documento novo, que já nasce rodando.
+    const rodadas = useUIStore.getState().cenaRodadas
+    rodarNoPalco()
+    await documentoCom('eu.andar("direita", 4)')
+    expect(getPreviewSrcDoc().includes(DICA)).toBe(false)
+    expect(parado()).toBe(false)
+    expect(useUIStore.getState().cenaRodadas).toBe(rodadas + 1)
+    await waitFor(() =>
+      expect(pedidos.at(-1)).toEqual({ parar: false, velho: false, testar: false }),
+    )
+
+    // Mudou o programa e a casa: o documento novo abre parado, com a arrumação de agora.
+    comCodigo(jogo(2, 3))
+    await documentoCom('coluna: 3')
+    expect(getPreviewSrcDoc().includes(DICA)).toBe(true)
+    await waitFor(() => expect(pedidos.at(-1)).toEqual({ parar: true, velho: false, testar: true }))
+  }, 20_000)
+
+  it('na Faísca o projeto abre rodando; no Explorador, só o Rodar com o jogo escondido', async () => {
+    const dica = '<script>window.__szCenaVivaParado = true;</script>'
+    await renderWith(false, true)
+    expect(getPreviewSrcDoc().includes(dica)).toBe(false)
+    expect(useProRun.getState().state?.held).toBeUndefined()
+    cleanup()
+    useUIStore.setState({ cenaRodarAoAbrir: true })
+    await renderWith(true)
+    expect(getPreviewSrcDoc().includes(dica)).toBe(false)
+    expect(useProRun.getState().state?.held).toBeUndefined()
+    // A marca vale uma vez: o próximo projeto abre parado.
+    expect(useUIStore.getState().cenaRodarAoAbrir).toBe(false)
+    cleanup()
+    await renderWith(true)
+    expect(getPreviewSrcDoc().includes(dica)).toBe(true)
+  })
+
   it('sem o jeito (as outras faixas), a dica não entra no documento', async () => {
     await renderWith(false)
     // O motor cita a dica (lê se ela existe); o que não pode entrar é o script que a define.

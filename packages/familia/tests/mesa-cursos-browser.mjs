@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
+import { contrast, rgbToHex } from '../../ui/src/tokens/color.ts'
 import { aulaDeExemplo } from './fixtures/aprender-cursos-exemplo.ts'
 import { runFamiliaComponentBrowser } from './fixtures/familia-component-browser.mjs'
 
@@ -216,15 +217,56 @@ await runFamiliaComponentBrowser(
           )
           await main.getByText('Você já fez 2 de 5').first().waitFor()
           await main.getByText('Ainda não começou').first().waitFor()
-          await main.getByRole('heading', { name: 'Cursos para você' }).waitFor()
+          await main.getByRole('heading', { name: 'Meus cursos' }).waitFor()
+          assert.doesNotMatch(
+            await main.innerText(),
+            /Escola de Pais|aula[s]? demonstrativa|compra avulsa|assinatura mensal/i,
+          )
+          const capa = main
+            .getByRole('region', { name: 'Meus cursos' })
+            .locator('a.sz-capa')
+            .first()
+          const contraste = await capa.evaluate(async (link) => {
+            const foto = link.querySelector('img')
+            foto.loading = 'eager'
+            await foto.decode()
+            const selo = link.querySelector(':scope > span')
+            const legenda = link.querySelector('h3').parentElement
+            const estilo = getComputedStyle(selo)
+            return {
+              fundo: estilo.backgroundColor,
+              texto: estilo.color,
+              sombra: getComputedStyle(legenda, '::before').backgroundImage,
+            }
+          })
+          const opaca = (cor) => {
+            assert.match(cor, /^rgb\(/)
+            return rgbToHex(cor.match(/\d+/g).map((n) => Number(n) / 255))
+          }
+          assert.ok(contrast(opaca(contraste.fundo), opaca(contraste.texto)) >= 4.5)
+          assert.match(contraste.sombra, /linear-gradient/)
+          const secoes = await main.locator('h2').allTextContents()
+          assert.ok(secoes.indexOf('Meus cursos') < secoes.indexOf('Trilhas para você'))
           await main.getByRole('heading', { name: 'Minha lista' }).waitFor()
           await main.getByRole('heading', { name: 'A trilha das crianças' }).waitFor()
-          await main.getByRole('link', { name: 'Abrir o guia da faixa de Theo' }).waitFor()
+          const guia = main.getByRole('link', { name: 'Abrir o guia da faixa de Theo' })
+          await guia.waitFor()
+          // O botão pode ir para a próxima linha. A faixa não deve partir no meio da palavra.
+          const linhasDaFaixa = await guia.evaluate((link) => {
+            const texto = link.previousElementSibling.lastChild
+            const inicio = texto.textContent.indexOf('Explorador')
+            if (inicio < 0) return 0
+            const range = document.createRange()
+            range.setStart(texto, inicio)
+            range.setEnd(texto, inicio + 'Explorador'.length)
+            return range.getClientRects().length
+          })
+          assert.equal(linhasDaFaixa, 1, onde)
           const todos = main.locator('#todos-os-cursos')
           await todos.getByRole('heading', { name: 'Todos os cursos' }).waitFor()
-          await todos.getByText('Faz parte do pacote da família').waitFor()
+          await todos.getByText('Sem acesso').waitFor()
           assert.equal(
-            await todos.getByRole('link', { name: /Ver o pacote/ }).getAttribute('href'),
+            await todos.getByRole('link', { name: /Ver opções/ }).getAttribute('href'),
             '/pacote?curso=tecnologia-avulso',
           )
           // A capa da prancha (escrita): os cursos para responsáveis primeiro.
@@ -405,6 +447,22 @@ await runFamiliaComponentBrowser(
             true,
           )
           if (largura === 390) {
+            await page.setViewportSize({ width: 320, height: 740 })
+            await semRolagemLateral(page, 'aula a 320px')
+            // Um rodapé fixo pode cortar um botão mesmo se a página inteira não rolar.
+            const acoes = page.locator('.sz-lesson-nav-inner button')
+            await acoes.first().waitFor()
+            const cortes = await acoes.evaluateAll((buttons) =>
+              buttons
+                .filter((button) => {
+                  const rect = button.getBoundingClientRect()
+                  return rect.right > innerWidth || rect.left < 0 || rect.height < 43.5
+                })
+                .map((button) => button.textContent),
+            )
+            assert.deepEqual(cortes, [])
+            await page.screenshot({ path: join(artifacts, 'aula-320.png') })
+            await page.setViewportSize({ width: 390, height: 844 })
             await lista.click()
             const painel = page.getByRole('complementary', { name: 'Aulas do curso' })
             await painel.getByText('4 de 7 concluídas').waitFor()

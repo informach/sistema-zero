@@ -1,0 +1,850 @@
+{
+  "versao": 1,
+  "cenario": "clube-sala",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 203,
+      "y": 144,
+      "escala": 1.13
+    },
+    {
+      "id": "debinha-crianca",
+      "x": 1662,
+      "y": 236,
+      "escala": 1.03,
+      "de": "A Debinha fez",
+      "ate": {
+        "fala": "Quantos bloquinhos tem",
+        "offset": 0.37,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "id": "zappy",
+      "x": 1670,
+      "y": 220,
+      "escala": 0.81,
+      "de": {
+        "fala": "torres juntas",
+        "offset": -0.38,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "De frente a altura"
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "clube-detetive-nivel",
+      "id": "lembrar-0",
+      "x": 688,
+      "y": 473,
+      "escala": 1,
+      "ate": "A Debinha fez"
+    },
+    {
+      "arte": "clube-detetive-nivel",
+      "id": "lembrar-1",
+      "x": 688,
+      "y": 201,
+      "escala": 1,
+      "ate": "A Debinha fez"
+    },
+    {
+      "arte": "clube-detetive-tabua",
+      "id": "apoio-inicial",
+      "x": 482,
+      "y": 698,
+      "escala": 1,
+      "de": "A Debinha fez",
+      "ate": {
+        "fala": "Daqui de cima",
+        "offset": 0.27,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-detetive-torre-2",
+      "id": "inicial-2",
+      "x": 587,
+      "y": 460,
+      "escala": 1.18,
+      "de": "uma de dois",
+      "ate": {
+        "fala": "Daqui de cima",
+        "offset": 0.27,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-detetive-tampa",
+      "id": "tampa-0",
+      "x": 587,
+      "y": 376,
+      "escala": 1.18,
+      "de": {
+        "fala": "Daqui de cima",
+        "offset": 0.27,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "De frente a altura"
+    },
+    {
+      "arte": "clube-detetive-torre-3",
+      "id": "inicial-3",
+      "x": 879,
+      "y": 342,
+      "escala": 1.18,
+      "de": "uma de três",
+      "ate": {
+        "fala": "Daqui de cima",
+        "offset": 0.27,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-detetive-tampa",
+      "id": "tampa-1",
+      "x": 879,
+      "y": 376,
+      "escala": 1.18,
+      "de": {
+        "fala": "Daqui de cima",
+        "offset": 0.27,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "De frente a altura"
+    },
+    {
+      "arte": "clube-detetive-torre-4",
+      "id": "inicial-4",
+      "x": 1171,
+      "y": 224,
+      "escala": 1.18,
+      "de": "uma de quatro",
+      "ate": {
+        "fala": "Daqui de cima",
+        "offset": 0.27,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-detetive-tampa",
+      "id": "tampa-2",
+      "x": 1171,
+      "y": 376,
+      "escala": 1.18,
+      "de": {
+        "fala": "Daqui de cima",
+        "offset": 0.27,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "De frente a altura"
+    },
+    {
+      "arte": "clube-detetive-tabua",
+      "id": "apoio-frontal",
+      "x": 482,
+      "y": 698,
+      "escala": 1,
+      "de": "De frente a altura",
+      "ate": "Agora é a sua"
+    },
+    {
+      "arte": "clube-detetive-torre-2",
+      "id": "frontal-2",
+      "x": 587,
+      "y": 460,
+      "escala": 1.18,
+      "de": "De frente a altura",
+      "ate": "Agora é a sua",
+      "pulsar": [
+        {
+          "fala": "junto dois",
+          "offset": 0,
+          "vez": 1,
+          "fim": false
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-cubos-2",
+      "id": "valor-torre-0",
+      "x": 587,
+      "y": 755,
+      "escala": 0.88,
+      "de": "junto dois",
+      "ate": "Agora é a sua"
+    },
+    {
+      "arte": "clube-detetive-torre-3",
+      "id": "frontal-3",
+      "x": 879,
+      "y": 342,
+      "escala": 1.18,
+      "de": "De frente a altura",
+      "ate": "Agora é a sua",
+      "pulsar": [
+        {
+          "fala": "mais três cinco",
+          "offset": 0,
+          "vez": 1,
+          "fim": false
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-cubos-3",
+      "id": "valor-torre-1",
+      "x": 879,
+      "y": 755,
+      "escala": 0.88,
+      "de": "mais três cinco",
+      "ate": "Agora é a sua"
+    },
+    {
+      "arte": "clube-detetive-torre-4",
+      "id": "frontal-4",
+      "x": 1171,
+      "y": 224,
+      "escala": 1.18,
+      "de": "De frente a altura",
+      "ate": "Agora é a sua",
+      "pulsar": [
+        {
+          "fala": "mais quatro nove",
+          "offset": 0,
+          "vez": 1,
+          "fim": false
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-cubos-4",
+      "id": "valor-torre-2",
+      "x": 1171,
+      "y": 755,
+      "escala": 0.88,
+      "de": "mais quatro nove",
+      "ate": "Agora é a sua"
+    },
+    {
+      "arte": "clube-detetive-cubos-5",
+      "id": "soma-5",
+      "x": 857,
+      "y": 168,
+      "escala": 1.04,
+      "de": "três cinco mais",
+      "ate": "mais quatro nove",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-cubos-9",
+      "id": "soma-9",
+      "x": 857,
+      "y": 168,
+      "escala": 1.04,
+      "de": "nove nove",
+      "ate": "Agora é a sua",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-vista-jogo",
+      "id": "jogo",
+      "x": 386,
+      "y": 188,
+      "escala": 1,
+      "de": "Agora é a sua",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-botao-bloco1",
+      "id": "vista-bloco-fase-0",
+      "x": 1085,
+      "y": 224,
+      "escala": 1,
+      "de": "Agora é a sua",
+      "ate": {
+        "fala": "Toque em de cima",
+        "offset": 0.65,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-botao-cima0",
+      "id": "vista-cima-fase-0",
+      "x": 1300,
+      "y": 224,
+      "escala": 1,
+      "de": "Agora é a sua",
+      "ate": {
+        "fala": "Toque em de cima",
+        "offset": 0.65,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-botao-frente0",
+      "id": "vista-frente-fase-0",
+      "x": 1085,
+      "y": 322,
+      "escala": 1,
+      "de": "Agora é a sua",
+      "ate": {
+        "fala": "Toque em de cima",
+        "offset": 0.65,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-botao-lado0",
+      "id": "vista-lado-fase-0",
+      "x": 1300,
+      "y": 322,
+      "escala": 1,
+      "de": "Agora é a sua",
+      "ate": {
+        "fala": "Toque em de cima",
+        "offset": 0.65,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-respostas-folha",
+      "id": "opcoes-0",
+      "x": 1083,
+      "y": 436,
+      "escala": 1,
+      "de": "Agora é a sua",
+      "ate": {
+        "fala": "Toque em de cima",
+        "offset": 0.65,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-completo",
+      "id": "figura-bloco-0",
+      "x": 539,
+      "y": 291,
+      "escala": 0.87,
+      "de": "Agora é a sua",
+      "ate": {
+        "fala": "Toque em de cima",
+        "offset": 0.65,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-botao-bloco0",
+      "id": "vista-bloco-fase-1",
+      "x": 1085,
+      "y": 224,
+      "escala": 1,
+      "de": {
+        "fala": "Toque em de cima",
+        "offset": 0.65,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Depois toque",
+        "offset": 0.9,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-botao-cima1",
+      "id": "vista-cima-fase-1",
+      "x": 1300,
+      "y": 224,
+      "escala": 1,
+      "de": {
+        "fala": "Toque em de cima",
+        "offset": 0.65,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Depois toque",
+        "offset": 0.9,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-botao-frente0",
+      "id": "vista-frente-fase-1",
+      "x": 1085,
+      "y": 322,
+      "escala": 1,
+      "de": {
+        "fala": "Toque em de cima",
+        "offset": 0.65,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Depois toque",
+        "offset": 0.9,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-botao-lado0",
+      "id": "vista-lado-fase-1",
+      "x": 1300,
+      "y": 322,
+      "escala": 1,
+      "de": {
+        "fala": "Toque em de cima",
+        "offset": 0.65,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Depois toque",
+        "offset": 0.9,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-respostas-folha",
+      "id": "opcoes-1",
+      "x": 1083,
+      "y": 436,
+      "escala": 1,
+      "de": {
+        "fala": "Toque em de cima",
+        "offset": 0.65,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Depois toque",
+        "offset": 0.9,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-cima",
+      "id": "figura-bloco-1",
+      "x": 553,
+      "y": 363,
+      "escala": 0.76,
+      "de": {
+        "fala": "Toque em de cima",
+        "offset": 0.65,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Depois toque",
+        "offset": 0.9,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-botao-bloco0",
+      "id": "vista-bloco-fase-2",
+      "x": 1085,
+      "y": 224,
+      "escala": 1,
+      "de": {
+        "fala": "Depois toque",
+        "offset": 0.9,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "No desafio das torres",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-botao-cima0",
+      "id": "vista-cima-fase-2",
+      "x": 1300,
+      "y": 224,
+      "escala": 1,
+      "de": {
+        "fala": "Depois toque",
+        "offset": 0.9,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "No desafio das torres",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-botao-frente1",
+      "id": "vista-frente-fase-2",
+      "x": 1085,
+      "y": 322,
+      "escala": 1,
+      "de": {
+        "fala": "Depois toque",
+        "offset": 0.9,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "No desafio das torres",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-botao-lado0",
+      "id": "vista-lado-fase-2",
+      "x": 1300,
+      "y": 322,
+      "escala": 1,
+      "de": {
+        "fala": "Depois toque",
+        "offset": 0.9,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "No desafio das torres",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-respostas-bloco",
+      "id": "opcoes-2",
+      "x": 1083,
+      "y": 436,
+      "escala": 1,
+      "de": {
+        "fala": "Depois toque",
+        "offset": 0.9,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "No desafio das torres",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-parede",
+      "id": "figura-bloco-2",
+      "x": 553,
+      "y": 363,
+      "escala": 0.76,
+      "de": {
+        "fala": "Depois toque",
+        "offset": 0.9,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "No desafio das torres",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-botao-colunas0",
+      "id": "vista-colunas-fase-3",
+      "x": 1085,
+      "y": 224,
+      "escala": 1,
+      "de": "No desafio das torres",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-botao-cima0",
+      "id": "vista-cima-fase-3",
+      "x": 1300,
+      "y": 224,
+      "escala": 1,
+      "de": "No desafio das torres",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-botao-frente1",
+      "id": "vista-frente-fase-3",
+      "x": 1085,
+      "y": 322,
+      "escala": 1,
+      "de": "No desafio das torres",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-respostas-torres",
+      "id": "opcoes-3",
+      "x": 1083,
+      "y": 436,
+      "escala": 1,
+      "de": "No desafio das torres",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "toque-cima",
+      "x": 1343,
+      "y": 264,
+      "escala": 0.85,
+      "de": {
+        "fala": "Toque em de cima",
+        "offset": 0.27,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Toque em de cima",
+        "offset": 1.33,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "toque-frente",
+      "x": 1115,
+      "y": 364,
+      "escala": 0.85,
+      "de": {
+        "fala": "Depois toque",
+        "offset": 0.39,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Depois toque",
+        "offset": 1.66,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-detetive-torre-4",
+      "id": "coluna-0",
+      "x": 599,
+      "y": 375,
+      "escala": 0.63,
+      "de": "No desafio das torres"
+    },
+    {
+      "arte": "clube-detetive-torre-5",
+      "id": "coluna-1",
+      "x": 695,
+      "y": 312,
+      "escala": 0.63,
+      "de": "No desafio das torres"
+    },
+    {
+      "arte": "clube-detetive-torre-6",
+      "id": "coluna-2",
+      "x": 791,
+      "y": 249,
+      "escala": 0.63,
+      "de": "No desafio das torres"
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "contar-torre",
+      "x": 614,
+      "y": 611,
+      "escala": 0.78,
+      "de": "toque em cada torre"
+    },
+    {
+      "arte": "clube-detetive-digito-1",
+      "id": "contado-0",
+      "x": 604,
+      "y": 564,
+      "escala": 0.54,
+      "de": {
+        "fala": "toque em cada torre",
+        "offset": 0.16,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-detetive-digito-2",
+      "id": "contado-1",
+      "x": 604,
+      "y": 501,
+      "escala": 0.54,
+      "de": {
+        "fala": "toque em cada torre",
+        "offset": 0.4,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-detetive-digito-3",
+      "id": "contado-2",
+      "x": 604,
+      "y": 438,
+      "escala": 0.54,
+      "de": {
+        "fala": "toque em cada torre",
+        "offset": 0.64,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-detetive-digito-4",
+      "id": "contado-3",
+      "x": 604,
+      "y": 375,
+      "escala": 0.54,
+      "de": {
+        "fala": "toque em cada torre",
+        "offset": 0.88,
+        "vez": 1,
+        "fim": false
+      }
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "frontal-3",
+      "plano": "detalhe",
+      "zoom": 1.4,
+      "centroX": 960,
+      "centroY": 517,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "De frente a altura",
+      "ate": "Agora é a sua",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca", "zappy"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "jogo",
+      "plano": "detalhe",
+      "zoom": 1.5,
+      "centroX": 954,
+      "centroY": 471,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "Toque em de cima",
+        "offset": 0.27,
+        "vez": 1,
+        "fim": false
+      },
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca", "zappy"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": 0.54,
+      "pose": "apresentar",
+      "segundos": 1.86
+    },
+    {
+      "ator": "helena",
+      "em": "Quantos bloquinhos tem",
+      "pose": "escuta",
+      "segundos": 3.54,
+      "junto": true
+    },
+    {
+      "ator": "helena",
+      "em": "Olha só",
+      "pose": "apresentar",
+      "segundos": 1.95
+    },
+    {
+      "ator": "helena",
+      "em": "Agora é a sua",
+      "pose": "apresentar",
+      "segundos": 1.47
+    },
+    {
+      "ator": "helena",
+      "em": "Quantos cubinhos tem",
+      "pose": "escuta",
+      "segundos": 2.83,
+      "junto": true
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "A Debinha apresenta três torres.",
+      "ilustracao": "inicial-4"
+    },
+    {
+      "acao": "Zappy vê só as faces de cima.",
+      "ilustracao": "tampa-0"
+    },
+    {
+      "acao": "A vista frontal revela três alturas.",
+      "ilustracao": "frontal-3"
+    },
+    {
+      "acao": "Localizar e tocar os controles de vista.",
+      "ilustracao": "jogo"
+    },
+    {
+      "acao": "Tocar na primeira coluna para contar.",
+      "ilustracao": "coluna-0"
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "zappy",
+      "fala": "Daqui de cima, as três torres parecem iguais!",
+      "tomada": "fala-zappy-exp-mat-3"
+    }
+  ],
+  "som": {
+    "ambiente": "jardim",
+    "volume": 0.38,
+    "efeitos": []
+  },
+  "tratamentoVoz": {
+    "sha256": "e6c8dd4087542b07b42cadd660be4721a722a8030b81aeadd3d91616661658d1",
+    "tempos": [
+      [17.02, 17.02],
+      [17.59, 17.51],
+      [17.62, 17.91],
+      [17.65, 18.12],
+      [18.27, 18.22],
+      [18.52, 18.52]
+    ]
+  }
+}

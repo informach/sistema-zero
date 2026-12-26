@@ -451,7 +451,11 @@ comando) e a leitura da criança `members-activity-suggestions-mine`. Teste:
 Em `subscription-recovery-routes.ts`: `payments-admin-recurring-amount-review` (GET
 `/payments/admin/recurring-amount-review`, 120/min) e `-detail` (GET `…/:id`, 30/min, o Payments
 lê a Efí na hora), papéis da equipe; `-resolve` (POST `…/:id/resolve`, só `superadmin`/`admin`,
-2 KiB, auditada, 30/min). Todas JWT `active`. Teste: `tests/unit/recovery-route-completeness.test.ts`.
+2 KiB, auditada, 30/min). Todas JWT `active`. A cada consulta ou resolução, Payments confirma a
+sessão regular do operador em `POST /auth/internal/own-regular-session`. Mantenha `payments`
+entre os consumidores dessa rota e `auth-early-exit-own-session` nas rotas do consumidor.
+A ausência da segunda permissão gera `HMAC_ROUTE_FORBIDDEN` e a tela recebe 503.
+Testes em `tests/unit/config.test.ts` e `tests/unit/recovery-route-completeness.test.ts`.
 
 ## Valor recorrente da base mensal (proposta Família, 04/12/2026)
 

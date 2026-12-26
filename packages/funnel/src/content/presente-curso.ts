@@ -14,7 +14,7 @@ import { cursoDoPresente } from './presente-resgate'
  * da oferta do presente (nome do curso, prazo e Mural); não há seções editoriais de um curso
  * específico. Duas variantes:
  * - `pais`: curso PARA PAIS (`learner: 'parents'`), um presente para o pai ou a mãe, sem Mural,
- *   sem perfil do filho; depois do cadastro, o curso fica no Sistema Zero Família, em Aprender (Escola de Pais);
+ *   sem perfil do filho; depois do cadastro, o curso fica no Sistema Zero Família, em Aprender;
  * - `curso`: outro curso de criança (Kids) ou adulto, com o nome e o prazo.
  * `PresenteCursoOferta.astro` renderiza todo texto visível a partir daqui.
  */
@@ -118,7 +118,7 @@ export function presenteCursoCopy(
           {
             titulo: 'No Sistema Zero Família',
             texto:
-              'Depois do cadastro, entre no Sistema Zero Família e abra o curso em Aprender, na Escola de Pais. Você assiste pelo navegador.',
+              'Depois do cadastro, entre no Sistema Zero Família e abra o curso em Aprender. Você assiste pelo navegador.',
           },
           gratuito,
         ],
@@ -127,7 +127,7 @@ export function presenteCursoCopy(
       resgatar: {
         etiqueta: 'Seu cadastro',
         titulo: 'Resgate o seu curso',
-        texto: `Cadastre a conta com os seus dados. Depois, entre no Sistema Zero Família e abra o curso em Aprender, na Escola de Pais.${prazoNoCadastro}`,
+        texto: `Cadastre a conta com os seus dados. Depois, entre no Sistema Zero Família e abra o curso em Aprender.${prazoNoCadastro}`,
       },
       barra,
       estados,

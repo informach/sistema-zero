@@ -1,4 +1,8 @@
-import { isCourseSale, STANDALONE_COURSE_ACCESS } from '@sistemazero/core/course/standalone'
+import {
+  hasStandaloneCourseTerm,
+  isCourseSale,
+  STANDALONE_COURSE_ACCESS,
+} from '@sistemazero/core/course/standalone'
 import type { Logger } from '@sistemazero/core/logging'
 import type { AccessDurationUnit, AccessMode } from '../../domain/offer/access-policy'
 import {
@@ -150,9 +154,7 @@ export async function assertActiveOfferDeliverable(
     offer.status !== 'archived' &&
     offer.status !== 'paused' &&
     isCourseSale(product.kind, offer.pricingMode, offer.slug) &&
-    (offer.accessMode !== STANDALONE_COURSE_ACCESS.accessMode ||
-      offer.accessDurationValue !== STANDALONE_COURSE_ACCESS.accessDurationValue ||
-      offer.accessDurationUnit !== STANDALONE_COURSE_ACCESS.accessDurationUnit)
+    !hasStandaloneCourseTerm(offer)
   ) {
     throw new ValidationError('A compra avulsa de curso exige acesso por 6 meses.')
   }

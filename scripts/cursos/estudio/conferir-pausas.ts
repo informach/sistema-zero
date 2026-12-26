@@ -25,3 +25,60 @@ export function conferirPausas(pcm: Buffer, pausas: { start: number; end: number
   }
   return avisos
 }
+
+// A montagem insere zeros no centro do intervalo entre palavras. O meio da
+// pausa pode estar perfeitamente limpo mesmo com uma sílaba partida nas pontas.
+export function conferirRecortes(pcm: Buffer, pausas: { start: number; end: number }[]) {
+  const falhas: string[] = []
+  const avisos: string[] = []
+  const n = Math.floor(pcm.length / 2)
+  const amostra = (i: number) => pcm.readInt16LE(i * 2)
+  const passo = hz / 100
+  const forte = (i: number, sentido: number) => {
+    let soma = 0
+    for (let j = 0; j < passo; j++, i += sentido) {
+      if (i < 0 || i >= n) return false
+      soma += amostra(i) ** 2
+    }
+    return soma / passo >= limite
+  }
+  // Um fim breve de palavra depois do corte, seguido da respiração real.
+  // Uma contagem também pode soar assim. Marcar para escuta, sem cortar a voz.
+  const isolada = (i: number, sentido: number) => {
+    let som = 0,
+      silencio = 0
+    for (let j = 0; j < 33; j++, i += sentido * passo) {
+      if (forte(i, sentido)) {
+        som++
+        silencio = 0
+      } else if (++silencio >= 15 && som >= 2) return true
+      if (j >= 10 && !som) return false
+    }
+    return false
+  }
+  for (const { start, end } of pausas) {
+    const centro = Math.round(((start + end) * hz) / 2)
+    let a = centro,
+      b = centro
+    if (centro < 0 || centro >= n) continue
+    // Não confundir zeros de uma respiração com os inseridos na montagem.
+    // A inserção é simétrica e nunca ultrapassa a pausa indicada.
+    const inicio = Math.max(0, Math.round(start * hz))
+    const fim = Math.min(n, Math.round(end * hz))
+    while (a > inicio && b < fim && amostra(a - 1) === 0 && amostra(b) === 0) {
+      a--
+      b++
+    }
+    if (b - a < 0.04 * hz) continue
+    const trecho = `Pausa de ${start.toFixed(2)} a ${end.toFixed(2)} s`
+    if (forte(a - 1, -1) && forte(b, 1))
+      falhas.push(
+        `${trecho} inserida em som contínuo. Confira o fim da palavra e o início da próxima na voz original.`,
+      )
+    else if (isolada(b, 1) || isolada(a - 1, -1))
+      avisos.push(
+        `${trecho} com som breve isolado na borda. Ouça a frase completa para descartar sílaba separada.`,
+      )
+  }
+  return { falhas, avisos }
+}

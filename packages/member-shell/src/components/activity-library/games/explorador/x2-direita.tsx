@@ -6,7 +6,7 @@ import {
   aulaExpDireitaDele,
   aulaExpDireitaPosicao,
 } from '@sistemazero/core/activity-games/explorador/x2'
-import { BALOO, COR, em } from './m1-pecas'
+import { BALOO, COR, em, useRetrato } from './m1-pecas'
 import type { ExploradorGameProps } from './tipos'
 import {
   useX2Treme,
@@ -74,6 +74,7 @@ function DireitaMalha({
   onSay,
 }: ExploradorGameProps<'aula_exp_direita'>) {
   const decide = onDecide ?? onPlay
+  const [ref, retrato] = useRetrato(660)
   const parado = disabled || mode === 'still'
   const colunas = config.colunas ?? 6
   const linhas = config.linhas ?? 4
@@ -146,201 +147,219 @@ function DireitaMalha({
   ]
 
   return (
-    <X2Area tema={T} label="A malha e a estrela">
-      <svg
-        aria-hidden="true"
-        width="1152"
-        height="552"
-        viewBox="0 0 1152 552"
-        style={{ ...em(0, 0), pointerEvents: 'none' }}
+    <div ref={ref} className="w-full min-w-0">
+      <X2Area
+        largura={retrato ? 668 : undefined}
+        altura={retrato ? (chegou ? 866 : 722) : undefined}
+        tema={T}
+        label="A malha e a estrela"
       >
-        {Array.from({ length: linhas * colunas }, (_, k) => (
-          <rect
-            // biome-ignore lint/suspicious/noArrayIndexKey: as casas da malha são fixas
-            key={k}
-            x={GX + (k % colunas) * CEL}
-            y={GY + Math.floor(k / colunas) * CEL}
-            width={CEL}
-            height={CEL}
-            fill="#fff"
-            stroke="#9cd1b5"
-            strokeWidth="3"
-          />
-        ))}
-        <rect
-          x={GX + 4}
-          y={GY + partida.l * CEL + 4}
-          width={CEL - 8}
-          height={CEL - 8}
-          rx="10"
-          fill="#bfe3cf"
-        />
-        <path
-          d={`M${GX + 18} ${GY + partida.l * CEL + 92} V${GY + partida.l * CEL + 14}`}
-          stroke="#5f4a2e"
-          strokeWidth="4"
-          strokeLinecap="round"
-        />
-        <path
-          d={`M${GX + 20} ${GY + partida.l * CEL + 14} L${GX + 46} ${GY + partida.l * CEL + 22} L${GX + 20} ${GY + partida.l * CEL + 32} Z`}
-          fill="#0f9a55"
-        />
-        <g transform={`translate(${estrela.x - 38} ${estrela.y - 38}) scale(3.2)`}>
-          <path
-            d={X2_ESTRELA}
-            fill="#ffc02e"
-            stroke="#b98100"
-            strokeWidth="1.2"
-            strokeLinejoin="round"
-          />
-        </g>
-        <path
-          d={`M${pontos.map((q) => `${q.x} ${q.y}`).join(' L')}`}
-          stroke="#ffc02e"
-          strokeWidth="10"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          fill="none"
-          opacity=".85"
-        />
-      </svg>
-      {rastro.map((q) => (
-        <span
-          key={q.n}
+        <svg
           aria-hidden="true"
-          className="grid place-items-center rounded-full"
-          style={{
-            ...BALOO,
-            ...em(q.x + 8, q.y - 48, 40, 40),
-            background: q.passo === 'cima' ? AZUL : T.main,
-            color: '#fff',
-            fontSize: 24,
-            zIndex: 5,
-            animation: q.pisca ? X2_PISCA : 'x2-aparece .3s ease both',
-          }}
+          width="1152"
+          height="552"
+          viewBox="0 0 1152 552"
+          style={{ ...em(0, 0), pointerEvents: 'none' }}
         >
-          {q.n}
-        </span>
-      ))}
-      <img
-        src={DEBINHA}
-        alt="Debinha"
-        draggable={false}
-        style={{
-          ...em(aqui.x - 35, aqui.y - 50, 70, 100),
-          objectFit: 'contain',
-          objectPosition: 'bottom',
-          zIndex: 6,
-          pointerEvents: 'none',
-          transition: 'left .3s ease, top .3s ease',
-          animation: treme === 'debinha' ? X2_TREME : undefined,
-        }}
-      />
-      {botoes.map((b) => (
-        <button
-          key={b.k}
-          type="button"
-          aria-label={b.nome}
-          disabled={parado}
-          onClick={() => passo(b.k)}
-          className="flex flex-col items-center justify-center border-0 p-0 active:translate-y-1"
-          style={{
-            ...X2_NUNITO,
-            ...em(b.x, 38, b.w, 112),
-            borderRadius: 28,
-            background: T.main,
-            color: '#fff',
-            boxShadow: `0 7px 0 ${T.deep}`,
-            fontSize: 18,
-            opacity: chegou ? 0.45 : 1,
-          }}
-        >
-          <Seta d={X2_SETAS[b.k]} cor="#fff" size={58} />
-          {b.txt}
-        </button>
-      ))}
-      <button
-        type="button"
-        aria-label="Desfazer o último passo"
-        disabled={parado}
-        onClick={desfazer}
-        className="flex flex-col items-center justify-center border-0 p-0 active:translate-y-1"
-        style={{
-          ...X2_NUNITO,
-          ...em(976, 38, 150, 112),
-          borderRadius: 28,
-          background: '#fff',
-          color: COR.tinta,
-          boxShadow: X2_ANEL_BRANCO,
-          fontSize: 18,
-        }}
-      >
-        <Seta d={X2_DESFAZER} cor={COR.tinta} size={58} />
-        desfazer
-      </button>
-      <div
-        role="img"
-        aria-label={`Os passos dados: ${play.passos.length}`}
-        className="flex items-center"
-        style={{
-          ...em(696, 184, 432, 92),
-          gap: 6,
-          padding: '0 12px',
-          boxSizing: 'border-box',
-          borderRadius: 24,
-          background: '#fff',
-          boxShadow: `0 0 0 3px ${T.edge}`,
-        }}
-      >
-        <span style={{ ...X2_NUNITO, fontSize: 18, marginRight: 2 }}>passos</span>
+          {Array.from({ length: linhas * colunas }, (_, k) => (
+            <rect
+              // biome-ignore lint/suspicious/noArrayIndexKey: as casas da malha são fixas
+              key={k}
+              x={GX + (k % colunas) * CEL}
+              y={GY + Math.floor(k / colunas) * CEL}
+              width={CEL}
+              height={CEL}
+              fill="#fff"
+              stroke="#9cd1b5"
+              strokeWidth="3"
+            />
+          ))}
+          <rect
+            x={GX + 4}
+            y={GY + partida.l * CEL + 4}
+            width={CEL - 8}
+            height={CEL - 8}
+            rx="10"
+            fill="#bfe3cf"
+          />
+          <path
+            d={`M${GX + 18} ${GY + partida.l * CEL + 92} V${GY + partida.l * CEL + 14}`}
+            stroke="#5f4a2e"
+            strokeWidth="4"
+            strokeLinecap="round"
+          />
+          <path
+            d={`M${GX + 20} ${GY + partida.l * CEL + 14} L${GX + 46} ${GY + partida.l * CEL + 22} L${GX + 20} ${GY + partida.l * CEL + 32} Z`}
+            fill="#0f9a55"
+          />
+          <g transform={`translate(${estrela.x - 38} ${estrela.y - 38}) scale(3.2)`}>
+            <path
+              d={X2_ESTRELA}
+              fill="#ffc02e"
+              stroke="#b98100"
+              strokeWidth="1.2"
+              strokeLinejoin="round"
+            />
+          </g>
+          <path
+            d={`M${pontos.map((q) => `${q.x} ${q.y}`).join(' L')}`}
+            stroke="#ffc02e"
+            strokeWidth="10"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            fill="none"
+            opacity=".85"
+          />
+        </svg>
         {rastro.map((q) => (
           <span
             key={q.n}
-            className="flex flex-col items-center justify-center"
+            aria-hidden="true"
+            className="grid place-items-center rounded-full"
             style={{
-              width: 50,
-              height: 64,
-              borderRadius: 14,
-              background: q.passo === 'cima' ? '#dde7fb' : '#d9efe4',
-              boxShadow: q.pisca ? '0 0 0 4px #ffc02e' : undefined,
-              animation: q.pisca ? X2_PISCA : undefined,
+              ...BALOO,
+              ...em(q.x + 8, q.y - 48, 40, 40),
+              background: q.passo === 'cima' ? AZUL : T.main,
+              color: '#fff',
+              fontSize: 24,
+              zIndex: 5,
+              animation: q.pisca ? X2_PISCA : 'x2-aparece .3s ease both',
             }}
           >
-            <svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true">
-              <path
-                d={X2_SETAS[q.passo]}
-                stroke={T.deep}
-                strokeWidth="3.2"
-                fill="none"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
-            <span style={{ ...BALOO, fontSize: 20, color: T.deep }}>{q.n}</span>
+            {q.n}
           </span>
         ))}
-      </div>
-      {chegou ? (
-        <>
-          <span
-            aria-hidden="true"
-            style={{ ...BALOO, ...em(698, 302), fontSize: 26, color: T.deep }}
-          >
-            Quantos passos?
-          </span>
-          <X2Cartas
-            opcoes={config.cartas ?? []}
-            escolha={play.resposta}
-            marks={marks}
-            certa={passou}
+        <img
+          src={DEBINHA}
+          alt="Debinha"
+          draggable={false}
+          style={{
+            ...em(aqui.x - 35, aqui.y - 50, 70, 100),
+            objectFit: 'contain',
+            objectPosition: 'bottom',
+            zIndex: 6,
+            pointerEvents: 'none',
+            transition: 'left .3s ease, top .3s ease',
+            animation: treme === 'debinha' ? X2_TREME : undefined,
+          }}
+        />
+        {botoes.map((b) => (
+          <button
+            key={b.k}
+            type="button"
+            aria-label={b.nome}
             disabled={parado}
-            onPick={(resposta) => decide({ ...play, resposta })}
-            tema={T}
-            style={{ left: 698, top: 352 }}
-          />
-        </>
-      ) : null}
-    </X2Area>
+            onClick={() => passo(b.k)}
+            className="flex flex-col items-center justify-center border-0 p-0 active:translate-y-1"
+            style={{
+              ...X2_NUNITO,
+              ...em(
+                retrato ? (b.k === 'dir' ? 40 : 239) : b.x,
+                retrato ? 481 : 38,
+                retrato ? 183 : b.w,
+                112,
+              ),
+              borderRadius: 28,
+              background: T.main,
+              color: '#fff',
+              boxShadow: `0 7px 0 ${T.deep}`,
+              fontSize: retrato ? 26 : 18,
+              opacity: chegou ? 0.45 : 1,
+            }}
+          >
+            <Seta d={X2_SETAS[b.k]} cor="#fff" size={58} />
+            {b.txt}
+          </button>
+        ))}
+        <button
+          type="button"
+          aria-label="Desfazer o último passo"
+          disabled={parado}
+          onClick={desfazer}
+          className="flex flex-col items-center justify-center border-0 p-0 active:translate-y-1"
+          style={{
+            ...X2_NUNITO,
+            ...em(retrato ? 438 : 976, retrato ? 481 : 38, retrato ? 183 : 150, 112),
+            borderRadius: 28,
+            background: '#fff',
+            color: COR.tinta,
+            boxShadow: X2_ANEL_BRANCO,
+            fontSize: retrato ? 26 : 18,
+          }}
+        >
+          <Seta d={X2_DESFAZER} cor={COR.tinta} size={58} />
+          desfazer
+        </button>
+        <div
+          role="img"
+          aria-label={`Os passos dados: ${play.passos.length}`}
+          className="flex items-center"
+          style={{
+            ...em(retrato ? 40 : 696, retrato ? 615 : 184, retrato ? 581 : 432, 92),
+            gap: 6,
+            padding: '0 12px',
+            boxSizing: 'border-box',
+            borderRadius: 24,
+            background: '#fff',
+            boxShadow: `0 0 0 3px ${T.edge}`,
+          }}
+        >
+          <span style={{ ...X2_NUNITO, fontSize: retrato ? 26 : 18, marginRight: 2 }}>passos</span>
+          {rastro.map((q) => (
+            <span
+              key={q.n}
+              className="flex flex-col items-center justify-center"
+              style={{
+                width: retrato ? 66 : 50,
+                height: 64,
+                borderRadius: 14,
+                background: q.passo === 'cima' ? '#dde7fb' : '#d9efe4',
+                boxShadow: q.pisca ? '0 0 0 4px #ffc02e' : undefined,
+                animation: q.pisca ? X2_PISCA : undefined,
+              }}
+            >
+              <svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d={X2_SETAS[q.passo]}
+                  stroke={T.deep}
+                  strokeWidth="3.2"
+                  fill="none"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+              <span style={{ ...BALOO, fontSize: retrato ? 30 : 20, color: T.deep }}>{q.n}</span>
+            </span>
+          ))}
+        </div>
+        {chegou ? (
+          <>
+            <span
+              aria-hidden="true"
+              style={{
+                ...BALOO,
+                ...em(retrato ? 24 : 698, retrato ? 758 : 302),
+                fontSize: 26,
+                color: T.deep,
+              }}
+            >
+              Quantos passos?
+            </span>
+            <X2Cartas
+              opcoes={config.cartas ?? []}
+              escolha={play.resposta}
+              marks={marks}
+              certa={passou}
+              disabled={parado}
+              onPick={(resposta) => decide({ ...play, resposta })}
+              tema={T}
+              largura={retrato ? 110 : 130}
+              style={{ left: retrato ? 259 : 698, top: retrato ? 728 : 352 }}
+            />
+          </>
+        ) : null}
+      </X2Area>
+    </div>
   )
 }
 
@@ -393,6 +412,7 @@ function DireitaDede({
   onDecide,
 }: ExploradorGameProps<'aula_exp_direita'>) {
   const decide = onDecide ?? onPlay
+  const [ref, retrato] = useRetrato(660)
   const parado = disabled || mode === 'still'
   const pedidos = config.pedidos ?? ['frente']
   const certaDe = (i: number) => aulaExpDireitaDele(pedidos[i] ?? 'frente')
@@ -407,7 +427,7 @@ function DireitaDede({
   const feitos = fim ? pedidos.length : atual
   const costas = olhar === 'costas'
   const verMao = marks.has('mao')
-  const mao = costas ? { x: 571, y: 269, tx: 644, ty: 236 } : { x: 525, y: 269, tx: 368, ty: 236 }
+  const mao = costas ? { x: 571, y: 269, tx: 644, ty: 216 } : { x: 525, y: 269, tx: 368, ty: 216 }
 
   function virar(k: AulaExpSeta) {
     if (parado || fim) return
@@ -415,141 +435,154 @@ function DireitaDede({
   }
 
   return (
-    <X2Area tema={T} label="O Dedé no cruzamento">
-      <svg
-        aria-hidden="true"
-        width="1152"
-        height="552"
-        viewBox="0 0 1152 552"
-        style={{ ...em(0, 0), pointerEvents: 'none' }}
+    <div ref={ref} className="w-full min-w-0">
+      <X2Area
+        largura={retrato ? 640 : undefined}
+        altura={retrato ? 580 : undefined}
+        tema={T}
+        label="O Dedé no cruzamento"
       >
-        <rect x="0" y={RY - 56} width="1152" height="112" fill="#9aa6b8" />
-        <rect x={CX - 56} y="0" width="112" height="552" fill="#9aa6b8" />
-        <path
-          d={`M0 ${RY} H${CX - 70} M${CX + 70} ${RY} H1152 M${CX} 0 V${RY - 70} M${CX} ${RY + 70} V552`}
-          stroke="#fff"
-          strokeWidth="5"
-          strokeDasharray="22 18"
-        />
-        <ellipse cx={CX} cy={RY + 8} rx="62" ry="22" fill="rgba(15,26,51,.18)" />
-        <SetaNoChao olhar={olhar} />
-        {fim ? (
-          <path
-            d={costas ? `M${CX} ${RY} H${CX + 180}` : `M${CX} ${RY} H${CX - 180}`}
-            stroke="#0f9a55"
-            strokeWidth="10"
-            strokeLinecap="round"
-            fill="none"
-            strokeDasharray="4 16"
-          />
-        ) : null}
-      </svg>
-      <img
-        src={costas ? DEDE_DE_COSTAS : DEDE}
-        alt={costas ? 'Dedé, de costas para nós' : 'Dedé, de frente para nós'}
-        draggable={false}
-        style={{
-          ...em(CX - Math.floor(DW / 2), DTOP, DW, DH),
-          objectFit: 'contain',
-          zIndex: 6,
-          pointerEvents: 'none',
-        }}
-      />
-      {verMao ? (
-        <>
-          <span
+        <div style={{ ...em(retrato ? -256 : 0, retrato ? 12 : 0, 1152, 552) }}>
+          <svg
             aria-hidden="true"
-            className="rounded-full"
+            width="1152"
+            height="552"
+            viewBox="0 0 1152 552"
+            style={{ ...em(0, 0), pointerEvents: 'none' }}
+          >
+            <rect x="0" y={RY - 56} width="1152" height="112" fill="#9aa6b8" />
+            <rect x={CX - 56} y="0" width="112" height="552" fill="#9aa6b8" />
+            <path
+              d={`M0 ${RY} H${CX - 70} M${CX + 70} ${RY} H1152 M${CX} 0 V${RY - 70} M${CX} ${RY + 70} V552`}
+              stroke="#fff"
+              strokeWidth="5"
+              strokeDasharray="22 18"
+            />
+            <ellipse cx={CX} cy={RY + 8} rx="62" ry="22" fill="rgba(15,26,51,.18)" />
+            <SetaNoChao olhar={olhar} />
+            {fim ? (
+              <path
+                d={costas ? `M${CX} ${RY} H${CX + 180}` : `M${CX} ${RY} H${CX - 180}`}
+                stroke="#0f9a55"
+                strokeWidth="10"
+                strokeLinecap="round"
+                fill="none"
+                strokeDasharray="4 16"
+              />
+            ) : null}
+          </svg>
+          <link rel="preload" as="image" href={DEDE_DE_COSTAS} />
+          <img
+            key={olhar}
+            src={costas ? DEDE_DE_COSTAS : DEDE}
+            loading="eager"
+            alt={costas ? 'Dedé, de costas para nós' : 'Dedé, de frente para nós'}
+            draggable={false}
             style={{
-              ...em(mao.x, mao.y, 56, 56),
-              boxShadow: '0 0 0 6px #ffc02e, 0 0 0 10px rgba(255,192,46,.35)',
-              zIndex: 7,
-              animation: 'x2-pulsa .8s ease-in-out 3',
+              ...em(CX - Math.floor(DW / 2), DTOP, DW, DH),
+              objectFit: 'contain',
+              zIndex: 6,
+              pointerEvents: 'none',
             }}
           />
-          <span
+          {verMao ? (
+            <>
+              <span
+                aria-hidden="true"
+                className="rounded-full"
+                style={{
+                  ...em(mao.x, mao.y, 56, 56),
+                  boxShadow: '0 0 0 6px #ffc02e, 0 0 0 10px rgba(255,192,46,.35)',
+                  zIndex: 7,
+                  animation: 'x2-pulsa .8s ease-in-out 3',
+                }}
+              />
+              <span
+                style={{
+                  ...BALOO,
+                  ...em(mao.tx, mao.ty, 140),
+                  textAlign: 'center',
+                  background: '#ffc02e',
+                  color: COR.tinta,
+                  borderRadius: 14,
+                  padding: '4px 0',
+                  fontSize: 24,
+                  zIndex: 7,
+                }}
+              >
+                direita dele
+              </span>
+            </>
+          ) : null}
+          <div
             style={{
-              ...BALOO,
-              ...em(mao.tx, mao.ty, 140),
-              textAlign: 'center',
-              background: '#ffc02e',
-              color: COR.tinta,
-              borderRadius: 14,
-              padding: '4px 0',
-              fontSize: 20,
-              zIndex: 7,
-            }}
-          >
-            direita dele
-          </span>
-        </>
-      ) : null}
-      <div
-        style={{
-          ...em(28, 22, 230),
-          borderRadius: 24,
-          background: '#fff',
-          boxShadow: `0 0 0 3px ${T.edge}, 0 6px 0 3px ${T.edge}`,
-          padding: '12px 14px',
-          boxSizing: 'border-box',
-          zIndex: 8,
-        }}
-      >
-        <div style={{ ...BALOO, fontSize: 28, lineHeight: 1.05, color: T.deep }}>
-          vira à direita DELE
-        </div>
-        <div className="flex" style={{ gap: 8, marginTop: 10 }}>
-          {pedidos.map((_, k) => (
-            <span
-              // biome-ignore lint/suspicious/noArrayIndexKey: os pedidos são fixos
-              key={k}
-              className="grid place-items-center rounded-full"
-              style={{
-                ...BALOO,
-                width: 40,
-                height: 40,
-                background: k < feitos ? X2_COR.certo : k === atual ? X2_COR.ouroClaro : '#eef2f7',
-                color: k < feitos ? '#fff' : COR.tinta,
-                boxShadow: k === atual && !fim ? '0 0 0 3px #ffc02e' : undefined,
-                fontSize: 22,
-              }}
-            >
-              {k + 1}
-            </span>
-          ))}
-        </div>
-      </div>
-      {(['cima', 'esq', 'dir', 'baixo'] as const).map((k) => {
-        const on = escolha === k
-        const ruim = on && marks.has(`seta-${k}`)
-        const ok = on && fim
-        const [x, y] = POS[k]
-        return (
-          <button
-            key={k}
-            type="button"
-            aria-label={NOME_SETA[k]}
-            aria-pressed={on}
-            disabled={parado}
-            onClick={() => virar(k)}
-            className="grid place-items-center border-0 p-0 active:translate-y-1"
-            style={{
-              ...em(x, y, 110, 96),
-              borderRadius: 28,
-              background: ok ? X2_COR.certoClaro : ruim ? COR.vermelhoClaro : '#fff',
-              boxShadow: ok ? X2_ANEL_CERTO : ruim ? X2_ANEL_ERRADO : X2_ANEL_BRANCO,
+              ...em(retrato ? 271 : 28, 22, 230),
+              borderRadius: 24,
+              background: '#fff',
+              boxShadow: `0 0 0 3px ${T.edge}, 0 6px 0 3px ${T.edge}`,
+              padding: '12px 14px',
+              boxSizing: 'border-box',
               zIndex: 8,
-              animation: ruim ? X2_TREME : undefined,
             }}
           >
-            <Seta
-              d={X2_SETAS[k]}
-              cor={ok ? X2_COR.certoEscuro : ruim ? COR.vermelho : COR.tinta}
-              size={62}
-            />
-          </button>
-        )
-      })}
-    </X2Area>
+            <div style={{ ...BALOO, fontSize: 28, lineHeight: 1.05, color: T.deep }}>
+              vira à direita DELE
+            </div>
+            <div className="flex" style={{ gap: 8, marginTop: 10 }}>
+              {pedidos.map((_, k) => (
+                <span
+                  // biome-ignore lint/suspicious/noArrayIndexKey: os pedidos são fixos
+                  key={k}
+                  className="grid place-items-center rounded-full"
+                  style={{
+                    ...BALOO,
+                    width: 40,
+                    height: 40,
+                    background:
+                      k < feitos ? X2_COR.certo : k === atual ? X2_COR.ouroClaro : '#eef2f7',
+                    color: k < feitos ? '#fff' : COR.tinta,
+                    boxShadow: k === atual && !fim ? '0 0 0 3px #ffc02e' : undefined,
+                    fontSize: 22,
+                  }}
+                >
+                  {k + 1}
+                </span>
+              ))}
+            </div>
+          </div>
+          {(['cima', 'esq', 'dir', 'baixo'] as const).map((k) => {
+            const on = escolha === k
+            const ruim = on && marks.has(`seta-${k}`)
+            const ok = on && fim
+            const [x, y] = POS[k]
+            return (
+              <button
+                key={k}
+                type="button"
+                aria-label={NOME_SETA[k]}
+                aria-pressed={on}
+                disabled={parado}
+                onClick={() => virar(k)}
+                className="grid place-items-center border-0 p-0 active:translate-y-1"
+                style={{
+                  ...em(x, y, 110, 96),
+                  borderRadius: 28,
+                  background: ok ? X2_COR.certoClaro : ruim ? COR.vermelhoClaro : '#fff',
+                  boxShadow: ok ? X2_ANEL_CERTO : ruim ? X2_ANEL_ERRADO : X2_ANEL_BRANCO,
+                  zIndex: 8,
+                  animation: ruim ? X2_TREME : undefined,
+                }}
+              >
+                <Seta
+                  d={X2_SETAS[k]}
+                  cor={ok ? X2_COR.certoEscuro : ruim ? COR.vermelho : COR.tinta}
+                  size={62}
+                />
+              </button>
+            )
+          })}
+        </div>
+      </X2Area>
+    </div>
   )
 }

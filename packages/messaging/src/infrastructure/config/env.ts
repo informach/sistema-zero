@@ -63,6 +63,12 @@ const EnvSchema = z
     // ── Provedores (opcionais no boot; o worker falha o envio se faltar) ────────
     SENDGRID_API_KEY: z.string().optional(),
     SENDGRID_WEBHOOK_PUBLIC_KEY: z.string().optional(),
+    // Isola um número de homologação sem consumir os demais itens da fila.
+    WA_TEST_RECIPIENT: z
+      .string()
+      .regex(/^[1-9][0-9]{9,14}$/)
+      .optional(),
+    RAILWAY_ENVIRONMENT_NAME: z.string().optional(),
     EVOLUTION_URL: z.string().url().optional(),
     EVOLUTION_API_KEY: z.string().optional(),
     // Destinatário dos ALERTAS operacionais (ex.: WhatsApp/instância desconectou). Vazio
@@ -132,6 +138,10 @@ const EnvSchema = z
     // Backoff de re-tentativa (full jitter exponencial).
     SEND_RETRY_BASE_MS: z.coerce.number().int().positive().default(30_000),
     SEND_RETRY_MAX_MS: z.coerce.number().int().positive().default(3_600_000),
+  })
+  .refine((e) => !e.WA_TEST_RECIPIENT || e.RAILWAY_ENVIRONMENT_NAME === 'staging', {
+    message: 'Destinatário de homologação permitido apenas em staging',
+    path: ['WA_TEST_RECIPIENT'],
   })
   .refine((e) => e.WA_MAX_DELAY_MS >= e.WA_MIN_DELAY_MS, {
     message: 'WA_MAX_DELAY_MS deve ser >= WA_MIN_DELAY_MS',

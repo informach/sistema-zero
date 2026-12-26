@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "./lesson-navigation.css";
 /* Tokens + @theme do Estúdio DENTRO do pipeline Tailwind (registra as cores sz para o
    @source GERAR as utilitárias bg-sz, text-sz, border-sz). Sem isto as classes do Studio
    ficam NO-OP e os modais e menus do editor de aula saem sem fundo nem cor (washed-out).
@@ -1722,6 +1723,13 @@ input[type="password"]::-webkit-strong-password-auto-fill-button {
   }
   .sz-capa .sz-kicker {
     color: color-mix(in oklab, var(--pen-cartao) 82%, var(--parte, var(--topo)));
+  }
+  .sz-capa:has(> img) .sz-kicker {
+    align-self: flex-start;
+    padding: 0.25rem 0.6rem;
+    border-radius: 999px;
+    background: var(--topo);
+    color: var(--pen-cartao);
   }
   .sz-capa :is(h2, h3) {
     color: var(--pen-cartao);

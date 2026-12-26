@@ -156,7 +156,7 @@ export const X1_AULAS: AulasExploradorDoGrupo = {
   // E04 · A barra da história
   4: [
     {
-      prompt: 'Leve a barra de 5 para o começo do trilho.',
+      prompt: 'Toque na barra azul de 5 para encaixar no trilho.',
       hints: [
         'Ponha a barra de 5 no começo. Depois veja quanto falta até o fim.',
         'A barra que completa enche o trilho até o fim, sem passar.',
@@ -174,7 +174,7 @@ export const X1_AULAS: AulasExploradorDoGrupo = {
       },
     },
     {
-      prompt: 'Quanto vale cada peça igual? Primeiro tire o 4 do trilho.',
+      prompt: 'Toque no 4 azul para tirar as quatro unidades soltas.',
       hints: [
         'Depois de tirar o 4, olhe o espaço que sobra para as duas peças.',
         'As duas peças iguais enchem o que sobrou, sem passar e sem sobrar.',
@@ -202,10 +202,11 @@ export const X1_AULAS: AulasExploradorDoGrupo = {
     // Pergunta clássica do Canguru: passar gente numa corrida.
     {
       nome: DESAFIO,
-      prompt: 'Oito crianças correm. Lia está em 8º lugar e passa 3. Leve o pino até o lugar dela.',
+      prompt:
+        'Lia está em oitavo na corrida. Ela passa três crianças. Use as setas para mostrar onde ela ficou.',
       hints: [
-        'Quem passa uma criança troca o 8º pelo 7º lugar.',
-        'Dê um passo para cada criança que ela passou.',
+        'Do oitavo para o sétimo, o número diminui. Toque na seta para a esquerda.',
+        'Cada risquinho vale um lugar. Volte um lugar para cada criança que Lia passou.',
       ],
       rever: 'No vídeo: do seis até o nove: sete, oito, nove.',
       ...rodadaDoAno(
@@ -219,7 +220,7 @@ export const X1_AULAS: AulasExploradorDoGrupo = {
           saltos: [1],
           mostraAlvo: false,
         },
-        'Isso! 8º, 7º, 6º, 5º. Quem passa anda para a frente, e o número do lugar diminui.',
+        'Isso! Do oitavo ao quinto, Lia passou três crianças. Na frente dela ficaram quatro.',
         {
           depois: 'Lia ficou em 5º lugar. Quantas crianças ainda estão na frente dela?',
           cartas: [

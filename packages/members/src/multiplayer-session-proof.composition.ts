@@ -30,6 +30,8 @@ const ProfilesBatchSchema = z.object({
     .max(100),
 })
 
+const TeamDirectorySchema = z.array(z.object({ id: z.uuid(), active: z.boolean() })).max(1)
+
 /**
  * As provas que a reconferência do Multiplayer pede ao Auth (Etapa 5.5):
  * - `sessions`: a sessão de quem ocupa um lugar, pelas mesmas perguntas que o resto do Members já
@@ -59,7 +61,34 @@ export function multiplayerSessionProof(env: Env, clock: () => Date, fetchImpl?:
         ...(fetchImpl ? { fetchImpl: fetchImpl as typeof fetch } : {}),
       })
     : null
+  async function proveAuthor(path: string, request: unknown): Promise<unknown> {
+    if (!env.AUTH_BASE_URL || !env.AUTH_INTERNAL_TOKEN?.trim())
+      throw new Error('Auth não configurado para a condição do autor.')
+    const url = new URL(path, env.AUTH_BASE_URL)
+    if (!['http:', 'https:'].includes(url.protocol)) throw new Error('URL do Auth inválida.')
+    const response = await (fetchImpl ?? fetch)(url, {
+      method: 'POST',
+      cache: 'no-store',
+      redirect: 'error',
+      headers: {
+        'content-type': 'application/json',
+        'x-internal-token': env.AUTH_INTERNAL_TOKEN,
+      },
+      body: JSON.stringify(request),
+      signal: AbortSignal.timeout(PROOF_TIMEOUT_MS),
+    })
+    if (response.status !== 200) throw new Error(`Auth respondeu ${response.status}.`)
+    return response.json()
+  }
   return {
+    // O diretório do Auth verifica o papel atual e o estado da conta. Descartamos os nomes.
+    async activeTeam(accountId: string): Promise<boolean> {
+      const id = z.uuid().parse(accountId).toLowerCase()
+      const [record] = TeamDirectorySchema.parse(
+        await proveAuthor('/auth/internal/staff-directory', { ids: [id] }),
+      )
+      return record?.id.toLowerCase() === id && record.active
+    },
     sessions: {
       async regular(input: { accountId: string; sessionId: string }): Promise<boolean> {
         const proof = await regular.read({
@@ -138,23 +167,9 @@ export function multiplayerSessionProof(env: Env, clock: () => Date, fetchImpl?:
     },
     async standing(input: SubjectStandingRequest): Promise<boolean> {
       const request = SubjectStandingRequestSchema.parse(input)
-      if (!env.AUTH_BASE_URL || !env.AUTH_INTERNAL_TOKEN?.trim())
-        throw new Error('Auth não configurado para a condição do autor.')
-      const url = new URL(SUBJECT_STANDING_PATH, env.AUTH_BASE_URL)
-      if (!['http:', 'https:'].includes(url.protocol)) throw new Error('URL do Auth inválida.')
-      const response = await (fetchImpl ?? fetch)(url, {
-        method: 'POST',
-        cache: 'no-store',
-        redirect: 'error',
-        headers: {
-          'content-type': 'application/json',
-          'x-internal-token': env.AUTH_INTERNAL_TOKEN,
-        },
-        body: JSON.stringify(request),
-        signal: AbortSignal.timeout(PROOF_TIMEOUT_MS),
-      })
-      if (response.status !== 200) throw new Error(`Auth respondeu ${response.status}.`)
-      const standing = SubjectStandingSchema.parse(await response.json())
+      const standing = SubjectStandingSchema.parse(
+        await proveAuthor(SUBJECT_STANDING_PATH, request),
+      )
       // A resposta tem de ser deste pedido, não de outro.
       if (JSON.stringify(standing.request) !== JSON.stringify(request))
         throw new Error('Resposta do Auth fora do pedido.')

@@ -306,6 +306,48 @@ dbTest(
 )
 
 dbTest(
+  'a queda de quem segurava a seta solta o movimento: o personagem não corre sozinho na queda',
+  async () => {
+    // MP-39 a 43: a soltura da seta foi com o socket que caiu. A sala solta por quem caiu; sem
+    // isso, o controle guardado na velocidade levava o personagem para fora da tela.
+    const harness = await rooms()
+    const { host, roomId, generation } = await openRoom(harness, race2d)
+    const two = new Player(harness)
+    for (const player of [host, two]) await player.join(roomId, generation)
+    await startMatch(host, [host, two])
+    const heroX = () =>
+      host.latest!.publicState.entities.find(
+        (entity) => entity.definitionId === 'hero' && entity.ownerSlot === two.slot,
+      )!.position[0]!
+    const start = heroX()
+    two.send(ROOM_CLIENT_MESSAGES.input, {
+      seq: 1,
+      tick: two.latest!.publicState.tick,
+      action: 'move',
+      values: [1, 0],
+    })
+    await until(() => heroX() > start + 0.5, 'andando com a seta segurada')
+    // Queda sem consentimento, com a seta ainda segurada (a soltura nunca saiu).
+    await two.room!.leave(false)
+    await until(() => two.closedWith !== null, 'queda')
+    // O personagem para: duas leituras em ticks diferentes no mesmo lugar...
+    let seen = { tick: -1, y: Number.NaN }
+    await until(() => {
+      const tick = host.latest!.publicState.tick
+      if (tick === seen.tick) return false
+      const still = heroX() === seen.y
+      seen = { tick, y: heroX() }
+      return still
+    }, 'o personagem de quem caiu parado')
+    // ...e segue parado 30 ticks depois, ainda sem a pessoa voltar.
+    const stoppedAt = seen
+    await until(() => host.latest!.publicState.tick >= stoppedAt.tick + 30, '30 ticks')
+    expect(heroX()).toBe(stoppedAt.y)
+  },
+  60_000,
+)
+
+dbTest(
   'pausa e retomada pelo anfitrião: nada anda pausado e ninguém cai',
   async () => {
     const harness = await rooms()

@@ -1483,6 +1483,11 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
         ['subscription', 9700],
         ['one_time', 19900 + 8990],
       ])
+      for (const call of ctx.payments.calls)
+        expect(call.metadata).toMatchObject({
+          billingAudienceSource: 'family-order-v1',
+          familyOrderId: order.orderId,
+        })
       const paidPlan = ctx.firstCycle()
       const paidOneTime = paymentEvents.oneTimePaid(
         ctx.payments.oneTime(),

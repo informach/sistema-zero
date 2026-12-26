@@ -3,12 +3,17 @@
 import { PendingPurchases } from '@sistemazero/member-shell/components/commerce/pending-purchases'
 import { ChevronRight } from 'lucide-react'
 import Link from 'next/link'
-import { type ReactNode, useCallback, useState } from 'react'
+import { type ReactNode, Suspense, use, useCallback, useState } from 'react'
 import { PurchasesClient, SubscriptionsSection } from '@/app/(app)/conta/compras/purchases-client'
 import { CourseCreditsSection } from '@/components/familia/account/course-credits-section'
 import { FamilyExtrasSection } from '@/components/familia/account/family-extras-section'
 import { FamilyScholarships } from '@/components/familia/account/family-scholarships'
-import type { AssinaturaNaTela, CriancaDaFamilia, CriancasNoPlano } from '@/lib/compras'
+import {
+  type AssinaturaNaTela,
+  type CriancaDaFamilia,
+  type CriancasNoPlano,
+  podeIncluirExtra,
+} from '@/lib/compras'
 import { FAMILIA_ROUTES } from '@/lib/familia-routes'
 import type { PayerForm } from '@/lib/family-subscribe'
 import { OrigemDasVagas } from './origem-das-vagas'
@@ -22,6 +27,8 @@ import { OrigemDasVagas } from './origem-das-vagas'
  * página inteira (a migalha e o título) mora aqui: a prova de navegador monta o mesmo componente.
  */
 export function ComprasView({
+  lotacao,
+  vagas,
   contaPropria,
   criancas,
   filhos,
@@ -30,6 +37,8 @@ export function ComprasView({
   escola,
   escolaDepois,
 }: {
+  lotacao?: Promise<boolean | undefined>
+  vagas?: ReactNode
   /** O `sub` da sessão regular própria; `null` em suporte, perfil e Kids. */
   contaPropria: string | null
   criancas: CriancasNoPlano | null
@@ -41,12 +50,6 @@ export function ComprasView({
 }) {
   const [destaque, setDestaque] = useState<AssinaturaNaTela | null>(null)
   const onDestaque = useCallback((item: AssinaturaNaTela | null) => setDestaque(item), [])
-  const podeIncluir = Boolean(
-    destaque?.daFamilia &&
-      destaque.status === 'ACTIVE' &&
-      !destaque.cancelRequestedAt &&
-      destaque.podeTrocarCartao,
-  )
 
   return (
     <div className="sz-page flex flex-col gap-6 pt-7 pb-16">
@@ -68,16 +71,20 @@ export function ComprasView({
         lerFamilia={contaPropria !== null}
         onDestaque={onDestaque}
       />
+      {contaPropria ? vagas : null}
       {escola}
       {contaPropria ? (
         <div className="grid items-start gap-5 lg:grid-cols-2">
           <OrigemDasVagas criancas={filhos} />
-          <FamilyExtrasSection
-            viewerId={contaPropria}
-            podeIncluir={podeIncluir}
-            initialPayer={initialPayer ?? undefined}
-            pedidoInicial={pedidoDaExtra}
-          />
+          <Suspense fallback={null}>
+            <ExtrasDoPacote
+              lotacao={lotacao}
+              destaque={destaque}
+              viewerId={contaPropria}
+              initialPayer={initialPayer ?? undefined}
+              pedidoInicial={pedidoDaExtra}
+            />
+          </Suspense>
         </div>
       ) : null}
       {contaPropria ? (
@@ -101,4 +108,20 @@ export function ComprasView({
       {escolaDepois}
     </div>
   )
+}
+
+/** Aguarda só esta seção, sem atrasar o histórico se a consulta de vagas demorar. */
+function ExtrasDoPacote({
+  lotacao,
+  destaque,
+  ...props
+}: {
+  lotacao?: Promise<boolean | undefined>
+  destaque: AssinaturaNaTela | null
+  viewerId: string
+  initialPayer?: PayerForm
+  pedidoInicial: string | null
+}) {
+  const lotado = lotacao ? use(lotacao) : undefined
+  return <FamilyExtrasSection {...props} podeIncluir={podeIncluirExtra(destaque, lotado)} />
 }
