@@ -215,7 +215,14 @@
   width: 36px;
   height: 36px;
 }
-.ix-mapa > div:has(span) > svg,
+.ix-clube .ix-mapa > div:has(> .ix-bot) > svg {
+  position: absolute;
+  top: -12px;
+  right: 0;
+  width: 28px;
+  height: 28px;
+  z-index: 2;
+}
 .ix-clube .ix-trem span[data-passou="true"] {
   background: #ffe3a4;
 }
