@@ -1,6 +1,6 @@
-[upbeat, welcoming voice] Nas nossas brincadeiras, a ficha faz de conta que é dinheiro. Mas qual é o dinheiro de verdade que fica na carteira da avó de Debinha? As de papel são as cédulas, e o número diz quanto cada uma vale: dois, cinco, dez, vinte, cinquenta, cem e duzentos reais.
+[upbeat, welcoming voice] Nas nossas brincadeiras, a ficha faz de conta que é dinheiro. Mas qual é o dinheiro de verdade que fica na carteira da avó de Debinha? No Brasil, a gente usa o real. As de papel são as cédulas. Veja algumas delas: dois, cinco, dez, vinte, cinquenta, cem e duzentos reais.
 
-[curious] As de metal são as moedas. Tem a de um real e tem as de centavos: cinco, dez, vinte e cinco e cinquenta. O centavo é um pedacinho do real, e cem centavos juntos valem um real. Então a moeda maior é sempre a que vale mais? Calma, Zappy: quem diz o valor é o número escrito nela, e não o tamanho.
+[curious] As de metal são as moedas. Aqui tem uma de um real e algumas de centavos: cinco, dez, vinte e cinco e cinquenta. O centavo é um pedacinho do real, e cem centavos juntos valem um real. Então a moeda maior é sempre a que vale mais? Calma, Zappy: quem diz o valor é o número escrito nela, e não o tamanho.
 
 [engaging, energetic, conversational voice] Olha só: duas moedas de cinquenta centavos valem um real. E quantas moedas de vinte e cinco centavos valem um real? Mostre nos dedos. Quatro! Vinte e cinco, cinquenta, setenta e cinco, cem. Muda a quantidade de moedas, e o valor é o mesmo.
 
@@ -18,4 +18,4 @@
 
 [curious] Na etiqueta do suco tem o R, o cifrão, um dois, uma vírgula e um cinquenta. O que fica antes da vírgula são os reais, e o que fica depois são os centavos. Quanto custa o suco? Diga em voz alta. Dois reais e cinquenta centavos!
 
-[engaging, energetic, conversational voice] E a bala? Nela está escrito zero vírgula cinquenta. Zero reais, então são só os centavos: cinquenta centavos, a metade de um real. Agora é a sua vez! Troque moedas que valem o mesmo, monte o troco do pão e leia as etiquetas.
+[engaging, energetic, conversational voice] E a bala? Nela está escrito zero vírgula cinquenta. Zero reais, então são só os centavos: cinquenta centavos, a metade de um real. Agora é a sua vez! Toque num grupo de moedas e no valor que elas formam. Depois, separe o troco do pão. Por último, toque em cada preço e na etiqueta que combina com ele.

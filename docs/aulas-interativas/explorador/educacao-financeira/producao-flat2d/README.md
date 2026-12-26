@@ -1,6 +1,6 @@
 # Educação financeira · Explorador · produção em flat 2D
 
-Quarenta e dois clipes em dezenove aulas (as aulas 2, 9, 15 e 16 têm três; as outras, dois), animados no EdiSVG e montados no EdiAula, seguindo o contrato de [STORYBOARD-EDISVG.md](../../../../propostas/aulas-animadas-2026-12-21/STORYBOARD-EDISVG.md) e a [proposta de aulas animadas](../../../../propostas/aulas-animadas-2026-12-21/index.html). Duração estimada pela fala: 2794 s no total, de 52 a 95 s por clipe, já com 3 a 7 s de pausas de participação em cada um.
+Quarenta e dois clipes em dezenove aulas (as aulas 2, 9, 15 e 16 têm três; as outras, dois), animados no EdiSVG e montados no EdiAula, seguindo o contrato de [STORYBOARD-EDISVG.md](../../../../propostas/aulas-animadas-2026-12-21/STORYBOARD-EDISVG.md) e a [proposta de aulas animadas](../../../../propostas/aulas-animadas-2026-12-21/index.html). Duração estimada pela fala: 2801 s no total, de 52 a 95 s por clipe, já com 3 a 7 s de pausas de participação em cada um.
 
 | Arquivo | Para que serve |
 | --- | --- |
@@ -37,7 +37,7 @@ A Debinha diz uma frase curta com a própria voz em oito clipes (3.1, 8.1, 10.1,
 | `repouso`, `apresentar`, `apontar-d`, `apontar-e` | Helena, Debinha, Dedé | Existem as mãos de repouso, apresentar e apontar na vista frontal. Falta conferir o apontar com os dois braços. |
 | `escuta` | Helena, em todas as pausas e no fim de cada clipe | Falta desenhar. É a pose mais usada do curso. |
 | `pensar` | Helena, Debinha, Dedé | Falta desenhar (dedo no queixo, olhar para cima). |
-| `contar-dedos` | Helena e Debinha, nas contagens e nas pausas de brincar | Na aula 1, use `mostrar-dois` na resposta e `pensar` durante a espera. Confira outras quantidades antes de gravar. |
+| `contar-dedos` | Helena e Debinha, nas contagens e nas pausas de brincar | Use `mostrar-dois` na resposta da aula 1, `mostrar-quatro` na aula 2 e `pensar` durante a espera. Confira outras quantidades antes de gravar. |
 | `surpresa` | Helena (aulas 7 e 16), Debinha e Dedé | Falta desenhar. |
 | `comemorar` | Debinha e Dedé | Falta desenhar, em versão curta (punho para cima, meio pulo). |
 | Segurar objeto | Debinha (bola, carteira, jornal, cartões, pedacinho), Dedé (livro, fichas, bilhete, sacola), a avó (celular, cartão do título) | Falta a mão fechada segurando, com o objeto como peça separada. |
@@ -131,26 +131,26 @@ A ficha é a peça central: a mesma arte em todos os clipes e a mesma do Faça v
 
 Nas aulas 1, 2, 3, 8, 9, 11, 14, 15 e 16 há um terceiro momento, **Agora um desafio** (cenas 39 a 47), que retoma o assunto com um caso novo. Nas aulas 2, 9, 15 e 16 ele vem do terceiro clipe: o preço com vírgula, quem decide a Selic, os três títulos da mesma loja e o escudo das cooperativas.
 
-O momento Como no vídeo refaz o que o primeiro clipe modela; o momento Agora outro caso começa no que o segundo clipe mostra e termina na pergunta com que ele para, sem a resposta.
+Em Como no vídeo, a criança experimenta o que viu. Em Agora outro caso, ela aplica a ideia a uma nova pergunta. Confira também a terceira cena nas linhas com três números. A ordem segue o manifesto, mesmo quando os números não são consecutivos.
 
 | Aula | Clipe 1 modela | Clipe 2 deixa para a criança | Cenas da atividade |
 | --- | --- | --- | --- |
-| 1 | Pagar o livro com três das cinco fichas | Quanto ficou na conta depois do lanche no Pix | 1 e 2 |
-| 2 | Moedas diferentes que valem 1 real | Montar o troco do pão e achar cédulas do mesmo valor | 3 e 4 |
-| 3 | Capa primeiro na chuva; com sol, a escolha muda | Passar o lanche e o suco para os gastos e achar o saldo | 5 e 6 |
+| 1 | Pagar o livro com três das cinco fichas | Quanto ficou na conta depois do lanche no Pix | 1, 2 e 39 |
+| 2 | Moedas diferentes que valem 1 real | Montar o troco do pão e achar cédulas do mesmo valor | 3, 4 e 40 |
+| 3 | Capa primeiro na chuva; com sol, a escolha muda | Passar o lanche e o suco para os gastos e achar o saldo | 5, 6 e 41 |
 | 4 | Preço com a entrega junto: a loja B custa menos | Em que semana o cofrinho enche | 7 e 8 |
 | 5 | Repartir em duas partes iguais; a metade muda com o todo | Separar o desconto do que se paga | 9 e 10 |
 | 6 | Inteiro, metade e uma de quatro partes no painel de cem | Tirar 10% de um preço de 10 reais | 11 e 12 |
 | 7 | Uma ficha de juro por rodada; a taxa é a regra | Quando o simples e os compostos deixam de empatar | 13 e 14 |
-| 8 | Três parcelas de três dão nove, mais que os seis de hoje | Quando as dez fichas compravam mais maçãs | 15 e 16 |
-| 9 | A inflação aparece na cesta inteira, não num preço só | O que a reunião do Copom mudou | 17 e 18 |
+| 8 | Três parcelas de três dão nove, mais que os seis de hoje | Quando as dez fichas compravam mais maçãs | 15, 16 e 42 |
+| 9 | A inflação aparece na cesta inteira, não num preço só | O que a reunião do Copom mudou | 17, 18 e 43 |
 | 10 | O que entra no PIB de hoje e o que já existia | Levar cada notícia para o IPCA, a Selic ou o PIB | 19 e 20 |
-| 11 | O aumento veio do depósito; o cofrinho não cria fichas | Qual caixa tem mais liquidez | 21 e 22 |
+| 11 | O aumento veio do depósito; o cofrinho não cria fichas | Qual caixa tem mais liquidez | 21, 22 e 44 |
 | 12 | O número já decidido, o que pode mudar e os dois juntos | Dar nome: prefixada, pós-fixada e híbrida | 23 e 24 |
 | 13 | 100% do CDI anda lado a lado; 50% é a metade | O número acompanha preços ou juros | 25 e 26 |
-| 14 | Tirar pode a qualquer dia; o rendimento chega no aniversário | O combinado curto e o comprido, e quem recebeu o dinheiro | 27 e 28 |
-| 15 | O Educa+ devolve mês a mês durante cinco anos | Quem devolve: o banco ou o governo | 29 e 30 |
-| 16 | Na debênture alguém devolve; o pedacinho faz de você um dos donos | Com o escudo do FGC ou sem ele, pela regra | 31 e 32 |
+| 14 | Tirar pode a qualquer dia; o rendimento chega no aniversário | O combinado curto e o comprido, e quem recebeu o dinheiro | 27, 28 e 45 |
+| 15 | O Educa+ devolve mês a mês durante cinco anos | Quem devolve: o banco ou o governo | 29, 30 e 46 |
+| 16 | Na debênture alguém devolve; o pedacinho faz de você um dos donos | Com o escudo do FGC ou sem ele, pela regra | 31, 32 e 47 |
 | 17 | O preço da ação pode subir ou cair | De onde vem o dividendo e quando ele não vem | 33 e 34 |
 | 18 | A bolsa é o lugar; renda fixa ou renda variável | O que é a B3 e o que é o Ibovespa | 35 e 36 |
 | 19 | Frete no total e parar diante do pedido de senha | Quanto saiu e, depois, a mesma mesa com outra pergunta | 37 e 38 |
