@@ -7,14 +7,20 @@ O [inventário](REVISAO-2026-12-25.md) conta 78 aulas em 11 cursos. Um vídeo de
 | [Computação](computacao/producao-flat2d/REVISAO-DE-PRODUCAO.md) | 12 | 1 a 12 entregues para validação |
 | [Matemática olímpica](matematica-olimpica/producao-flat2d/REVISAO-DE-PRODUCAO.md) | 32 | 1 a 6 entregues para validação |
 | [Educação financeira](educacao-financeira/producao-flat2d/REVISAO-DE-PRODUCAO.md) | 19 | 1 a 19 entregues para validação |
-| O robô explorador | 1 | [Ritmo revisto em 26/12](criacao-de-jogos/producao-flat2d/REVISAO-ROBO.md). Orientação de jogo ajustada na fonte |
-| Cadê o pássaro? | 2 | Regravar a 1 com o roteiro atual e produzir a 2 |
+| O robô explorador | 1 | [Ritmo e fala revistos em 26/12](criacao-de-jogos/producao-flat2d/REVISAO-ROBO.md). Orientação de jogo ajustada na fonte |
+| Cadê o pássaro? | 2 | Prévia de 24/12 arquivada no projeto de origem por excesso de pausas. Regravar a 1 com o roteiro atual e produzir a 2 |
 | O peixe vai e volta | 2 | A produzir |
 | Guarda estrelas | 2 | A produzir |
 | Decola foguete | 2 | A produzir |
 | O resgate do sapo | 2 | A produzir |
 | O foguete na mesa 3D | 2 | A produzir |
 | Meu jogo de explorador | 2 | A produzir |
+
+## Conferência da narração em 26/12
+
+Revisei as 38 aulas entregues. São 12 de Computação, 19 de Educação Financeira, 6 de Matemática e O robô explorador. Conferi as bordas das 205 pausas em 97 partes. Em O robô explorador, a versão “Fala revisada” substitui “Ritmo revisto”. Ouvi o MP4 corrigido inteiro. Nas demais aulas, a escuta desta revisão foi por trechos, cobrindo as pausas da montagem.
+
+Para cada nova aula, confira a voz isolada e ouça o MP4 inteiro. Siga a [conferência da narração](../../../scripts/cursos/estudio/REVISAO-DAS-AULAS.md#6-voz-boca-e-efeitos). O comando `bun scripts/cursos/estudio/producao.ts conferir-pausas criacao-de-jogos-explorador 1` verifica o áudio local de uma aula já montada. Troque o curso e o número para verificar outra.
 
 ## Retomada em outra máquina
 
