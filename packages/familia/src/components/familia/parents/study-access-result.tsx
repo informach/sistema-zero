@@ -60,8 +60,9 @@ export function AccessCodeResult({
   return (
     <div role="status" className="flex flex-col items-center gap-3 py-2 text-center">
       <p>
-        No aparelho de {name}, abra o Sistema Zero Kids{address ? ' neste endereço' : ''}, toque em{' '}
-        <strong>Eu sou criador(a)</strong> e digite este código:
+        No aparelho de {name}, abra o Sistema Zero Kids{address ? ' neste endereço' : ''}. Se
+        aparecerem perfis, toque em <strong>Tenho um código</strong>. Digite o código abaixo e toque
+        em <strong>Entrar</strong>.
       </p>
       <div
         aria-hidden="true"

@@ -162,8 +162,9 @@ describe('RedeemScholarshipService', () => {
     expect(email.variables.mural).toContain('Mural dos Criadores')
     // Curso da criança, conta nova: o próximo passo é o perfil e o aparelho do filho.
     expect(email.variables.orientacao).toStartWith(
-      'Depois de entrar como responsável, clique em “Adicionar criança”.',
+      'Em Minha família, abra o perfil da criança ou escolha “Adicionar uma criança”.',
     )
+    expect(email.variables.orientacao).toContain('Tenho um código')
     expect(email.variables.orientacao).not.toContain('já autorizou')
     expect(email.variables.link).toContain('/redefinir-senha?token=tok-abc')
     expect(send.idempotencyKey).toBe(`scholarship-welcome:${r.id}`)
@@ -301,7 +302,7 @@ describe('RedeemScholarshipService', () => {
     expect(email.variables.link).toBe('https://kids.sistemazero.com.br/pais/cursos/cade-todo-mundo')
     // Curso para pais: nada de perfil nem aparelho da criança.
     expect(email.variables.orientacao).toBe(
-      'Entre na área dos pais e abra o curso em Cursos para pais. O curso é para você assistir na sua conta, sem perfil de criança.',
+      'Entre no Sistema Zero Família e abra o curso em Aprender. Você pode assistir sem cadastrar uma criança.',
     )
   })
 

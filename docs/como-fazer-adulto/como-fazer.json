@@ -474,7 +474,7 @@
           {
             "id": "kids",
             "title": "Abra o Kids",
-            "body": "No aparelho da criança, abra o Sistema Zero Kids, clique em **Eu sou criador(a)** e digite o código do aparelho. Não use sua senha nem o código do seu e-mail. Para outra criança, repita os passos pelo perfil dela."
+            "body": "No aparelho da criança, abra o Sistema Zero Kids. Se aparecerem perfis, clique em **Tenho um código**. Digite o código do aparelho e clique em **Entrar**. Não use sua senha nem o código do seu e-mail. Para outra criança, repita os passos pelo perfil dela."
           },
           {
             "id": "semana",
