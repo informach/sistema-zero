@@ -37,6 +37,7 @@ import {
 } from './infrastructure/gateways/sendgrid/sendgrid.gateway'
 import { createLogger, type Logger } from './infrastructure/logging/logger'
 import { withSentryMirror } from './infrastructure/observability/sentry'
+import { reportWhatsAppStatus } from './infrastructure/observability/whatsapp-status'
 import { OutboxPoller } from './infrastructure/outbox/outbox-poller'
 import { PG_CHANNELS } from './infrastructure/persistence/drizzle/channels'
 import { createDbConnection, type DbConnection } from './infrastructure/persistence/drizzle/db'
@@ -262,6 +263,8 @@ export function createApplication(env: Env): Application {
     setConnection,
   })
 
+  const reportWhatsApp = () =>
+    reportWhatsAppStatus(metricsRepo, logger, Boolean(env.EVOLUTION_URL && env.EVOLUTION_API_KEY))
   let cleanupTimer: ReturnType<typeof setInterval> | null = null
 
   return {
@@ -282,6 +285,7 @@ export function createApplication(env: Env): Application {
             select pg_try_advisory_xact_lock(${RETENTION_ADVISORY_LOCK_KEY}::bigint) as locked
           `
           if (!row?.locked) return // outra réplica está limpando neste ciclo
+          void reportWhatsApp()
           const cutoff = new Date(Date.now() - env.RETENTION_DAYS * 24 * 60 * 60 * 1000)
           const messagesCutoff = new Date(
             Date.now() - env.MESSAGES_RETENTION_DAYS * 24 * 60 * 60 * 1000,
@@ -311,6 +315,7 @@ export function createApplication(env: Env): Application {
       // `::` = dual-stack (IPv4+IPv6) — necessário p/ o private networking do Railway.
       server.listen({ port: env.PORT, hostname: env.HOST })
       logger.info('http.listening', { port: env.PORT, host: env.HOST })
+      void reportWhatsApp()
     },
     async stop() {
       if (cleanupTimer) clearInterval(cleanupTimer)
