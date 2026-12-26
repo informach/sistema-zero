@@ -980,7 +980,7 @@
         {
           "key": "ideia",
           "titulo": "Conte os espaços, não o número do fim",
-          "fala": "[upbeat, welcoming voice] A régua do Dedé quebrou bem no começo e agora ela começa no dois. [engaging, energetic, conversational voice] Ele pôs o lápis em cima: o lápis começa no dois e termina no sete. [curious] Quanto mede o lápis? [short pause] [interested, animated voice] Termina no sete, então mede sete! [engaging, energetic, conversational voice] Boa tentativa, Zappy. Mas o sete marca o fim do lápis, não o tamanho dele. [confident, clear, unhurried voice] Vamos contar os espaços entre o começo e o fim: um, dois, três, quatro, cinco. [pleased, lively voice] O lápis mede cinco centímetros. [engaging, energetic, conversational voice] É como subir do segundo ao sétimo andar no elevador: você sobe cinco andares, e não sete. [upbeat, encouraging voice] Passe o dedo no ar de um tracinho a outro, contando os espaços. [short pause] Cinco espaços. O primeiro tracinho só marca onde começar.",
+          "fala": "[upbeat, welcoming voice] A régua do Dedé quebrou bem no começo e agora ela começa no dois. [engaging, energetic, conversational voice] Ele pôs o lápis em cima: o lápis começa no dois e termina no sete. [curious] Cada espaço entre dois números vizinhos vale um centímetro. Quanto mede o lápis? [short pause] [interested, animated voice] Termina no sete, então mede sete! [engaging, energetic, conversational voice] Boa tentativa, Zappy. Mas o sete marca o fim do lápis, não o tamanho dele. [confident, clear, unhurried voice] Vamos contar os espaços entre o começo e o fim: um, dois, três, quatro, cinco. [pleased, lively voice] O lápis mede cinco centímetros. [engaging, energetic, conversational voice] É como subir do segundo ao sétimo andar no elevador: você sobe cinco andares, e não sete. [upbeat, encouraging voice] Comece no dois. Passe o dedo no ar até o sete, contando os espaços. [short pause] Cinco espaços. O primeiro tracinho só marca onde começar.",
           "naTela": [
             [
               "A régua do Dedé quebrou bem no começo e agora ela começa no dois.",
@@ -990,7 +990,10 @@
               "Ele pôs o lápis em cima: o lápis começa no dois e termina no sete.",
               "o lápis sobre a régua, com a ponta de trás no 2 e a ponta de grafite no 7"
             ],
-            ["Quanto mede o lápis?", "pausa de 3 s: nada se mexe"],
+            [
+              "Cada espaço entre dois números vizinhos vale um centímetro. Quanto mede o lápis?",
+              "pausa de 3 s: nada se mexe"
+            ],
             [
               "Termina no sete, então mede sete!",
               "o Zappy aparece no canto da mesa, longe do lápis e da régua, e fala"
@@ -1006,15 +1009,15 @@
               "desenho de 2 a 3 s: o painel do elevador com o 2 e o 7 acesos e cinco andares entre eles"
             ],
             [
-              "Passe o dedo no ar de um tracinho a outro, contando os espaços.",
-              "pausa de 3 s: volta à régua; os espaços acesos parados"
+              "Comece no dois. Passe o dedo no ar até o sete, contando os espaços.",
+              "pausa de 4 s: volta à régua; os espaços acesos parados"
             ]
           ]
         },
         {
           "key": "ideia-1",
           "titulo": "Mesma unidade para comparar",
-          "fala": "[thoughtful] Na régua, a gente conta os espaços entre o começo e o fim. [upbeat, welcoming voice] Na praça, a Debinha e o Dedé estão comparando as cordas de pular. [engaging, energetic, conversational voice] A da Debinha tem dois metros. A do Dedé tem cento e cinquenta centímetros. [curious] Qual corda é mais comprida? [short pause] [thoughtful] Cento e cinquenta parece muito mais que dois. Só que os números estão em unidades diferentes. [engaging, energetic, conversational voice] Um metro tem cem centímetros. Então dois metros têm duzentos centímetros. [pleased, lively voice] Agora sim: duzentos é mais que cento e cinquenta. A corda da Debinha é a mais comprida. [engaging, energetic, conversational voice] Para comparar medidas, deixe as duas na mesma unidade. [upbeat, encouraging voice] Agora é a sua vez, com uma fita em cima da régua. Ela começa no cinco e termina no oito. [curious] Quanto mede a fita? [short pause] [upbeat, encouraging voice] Conte os espaços da régua a partir do cinco.",
+          "fala": "[thoughtful] Na régua, a gente conta os espaços entre o começo e o fim. [upbeat, welcoming voice] Na praça, a Debinha e o Dedé estão comparando as cordas de pular. [engaging, energetic, conversational voice] A da Debinha tem dois metros. A do Dedé tem cento e cinquenta centímetros. [curious] Qual corda é mais comprida? [short pause] [thoughtful] Cento e cinquenta parece muito mais que dois. Só que os números estão em unidades diferentes. [engaging, energetic, conversational voice] Um metro tem cem centímetros. Então dois metros têm duzentos centímetros. [pleased, lively voice] Agora sim! A corda da Debinha é a mais comprida. De cento e cinquenta até duzentos, faltam cinquenta. Essa é a diferença, cinquenta centímetros. [engaging, energetic, conversational voice] Para comparar medidas, deixe as duas na mesma unidade. [upbeat, encouraging voice] Agora é a sua vez, com uma fita em cima da régua. Ela começa no cinco e termina no oito. [curious] Quanto mede a fita? [short pause] [upbeat, encouraging voice] Conte os espaços a partir do cinco e toque no cartão com a medida. Quando acertar, toque na fita rosa. Ela vai até o zero para você conferir. Depois, toque em cada metro da fita de cima. Quantos centímetros a fita de baixo tem a mais? Olhe o pedacinho amarelo e escolha um cartão.",
           "naTela": [
             [
               "Na régua, a gente conta os espaços entre o começo e o fim.",
@@ -1035,7 +1038,7 @@
               "cada metro da corda da Debinha vira uma barra de 100 cm; o 200 aparece"
             ],
             [
-              "Agora sim: duzentos é mais que cento e cinquenta.",
+              "Agora sim!",
               "as duas cordas esticadas lado a lado, na mesma escala, alinhadas no começo"
             ],
             [
@@ -1052,10 +1055,10 @@
         {
           "key": "conferir",
           "titulo": "Olho no engano: a mesa não cresceu",
-          "fala": "[upbeat, welcoming voice] O Dedé mediu a mesa com palmos e contou seis. A Helena mediu a mesma mesa e contou quatro. [interested, animated voice] A mesa ficou maior quando eu medi! [curious] A mesa cresceu? [short pause] [reassuring, encouraging voice] A mesa é a mesma. A mão do Dedé é menor, por isso cabem mais palmos dele. [engaging, energetic, conversational voice] Quando a unidade muda, o número da medida muda junto, mas o tamanho da mesa não. [upbeat, encouraging voice] Meça alguma coisa perto de você com o seu palmo e conte quantos cabem. [short pause] Cada palmo começa onde o anterior terminou.",
+          "fala": "[upbeat, welcoming voice] Abra bem a mão. Da ponta do dedão até a ponta do mindinho, temos um palmo. O Dedé mediu a mesa e contou seis palmos. Eu medi a mesma mesa e contei quatro. [interested, animated voice] A mesa ficou maior quando eu medi! [curious] A mesa cresceu? [short pause] [reassuring, encouraging voice] A mesa é a mesma. A mão do Dedé é menor, por isso cabem mais palmos dele. [engaging, energetic, conversational voice] Quando a unidade muda, o número da medida muda junto, mas o tamanho da mesa não. [upbeat, encouraging voice] Abra a mão como o Dedé. Na tela, acompanhe dois palmos com ele. [short pause] O segundo palmo começa bem onde o primeiro terminou. Sem deixar espaço.",
           "naTela": [
             [
-              "O Dedé mediu a mesa com palmos e contou seis.",
+              "Abra bem a mão.",
               "a mesa da cozinha; palmos desenhados sobre a borda, uma fila pequena do Dedé (6) e uma fila grande da Helena (4)"
             ],
             [
@@ -1072,8 +1075,8 @@
               "a mesa parada; o Dedé sorri"
             ],
             [
-              "Meça alguma coisa perto de você com o seu palmo e conte quantos cabem.",
-              "pausa de 3 s: a cena parada nos palmos"
+              "Abra a mão como o Dedé. Na tela, acompanhe dois palmos com ele.",
+              "pausa de 4 s: a mão do Dedé aberta. Os dois primeiros palmos se encaixam em sequência"
             ]
           ]
         }

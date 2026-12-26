@@ -1787,7 +1787,7 @@
       "clipe": "video-5-ideia",
       "aula": 5,
       "titulo": "Conte os espaços, não o número do fim",
-      "duracaoEstimadaS": 53,
+      "duracaoEstimadaS": 58,
       "elenco": ["helena", "dede-crianca", "zappy"],
       "figurino": {
         "helena": "helena-aula",
@@ -1819,7 +1819,7 @@
           "transicao": "corte"
         },
         {
-          "ancora": "Passe o dedo no ar de um tracinho a outro, contando os espaços.",
+          "ancora": "Comece no dois. Passe o dedo no ar até o sete, contando os espaços.",
           "plano": "detalhe",
           "alvo": "espacos",
           "transicao": "corte"
@@ -1850,12 +1850,12 @@
           "detalhe": "O lápis sobre a régua, com a ponta de trás no 2 e a ponta de grafite no 7."
         },
         {
-          "ancora": "Quanto mede o lápis?",
+          "ancora": "Cada espaço entre dois números vizinhos vale um centímetro. Quanto mede o lápis?",
           "alvo": "dede-crianca",
           "pose": "pensar"
         },
         {
-          "ancora": "Quanto mede o lápis?",
+          "ancora": "Cada espaço entre dois números vizinhos vale um centímetro. Quanto mede o lápis?",
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 3
@@ -1901,15 +1901,15 @@
           "expressao": "satisfeita"
         },
         {
-          "ancora": "Passe o dedo no ar de um tracinho a outro, contando os espaços.",
+          "ancora": "Comece no dois. Passe o dedo no ar até o sete, contando os espaços.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
-          "pausaS": 3,
+          "pausaS": 4,
           "junto": true
         },
         {
-          "ancora": "Passe o dedo no ar de um tracinho a outro, contando os espaços.",
+          "ancora": "Comece no dois. Passe o dedo no ar até o sete, contando os espaços.",
           "alvo": "dede-crianca",
           "pose": "apontar-d",
           "expressao": "satisfeita",
@@ -1922,7 +1922,7 @@
       "clipe": "video-5-ideia-1",
       "aula": 5,
       "titulo": "Mesma unidade para comparar",
-      "duracaoEstimadaS": 61,
+      "duracaoEstimadaS": 82,
       "elenco": ["helena", "debinha-crianca", "dede-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -1954,7 +1954,7 @@
           "alvo": "unidades"
         },
         {
-          "ancora": "Agora sim: duzentos é mais que cento e cinquenta.",
+          "ancora": "Agora sim!",
           "plano": "comparacao",
           "alvo": "cordas"
         },
@@ -2056,7 +2056,7 @@
           "detalhe": "Cada metro da corda da Debinha vira uma barra de 100 cm; o 200 aparece."
         },
         {
-          "ancora": "Agora sim: duzentos é mais que cento e cinquenta.",
+          "ancora": "Agora sim!",
           "alvo": "cordas",
           "mecanismo": "comparar",
           "detalhe": "As duas cordas esticadas lado a lado, na mesma escala, alinhadas no começo."
@@ -2098,7 +2098,7 @@
       "clipe": "video-5-conferir",
       "aula": 5,
       "titulo": "Olho no engano: a mesa não cresceu",
-      "duracaoEstimadaS": 41,
+      "duracaoEstimadaS": 49,
       "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -2108,7 +2108,7 @@
       "objetos": ["palmo-desenhado", "numeral-grande"],
       "planos": [
         {
-          "ancora": "O Dedé mediu a mesa com palmos e contou seis.",
+          "ancora": "Abra bem a mão.",
           "plano": "conjunto",
           "alvo": "cena"
         },
@@ -2125,19 +2125,19 @@
       ],
       "eventos": [
         {
-          "ancora": "O Dedé mediu a mesa com palmos e contou seis.",
+          "ancora": "Abra bem a mão.",
           "alvo": "cena",
           "mecanismo": "aparecer",
           "detalhe": "A mesa da cozinha; palmos desenhados sobre a borda, uma fila pequena do Dedé (6) e uma fila grande da Helena (4)."
         },
         {
-          "ancora": "O Dedé mediu a mesa com palmos e contou seis.",
+          "ancora": "Abra bem a mão.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "curiosa"
         },
         {
-          "ancora": "O Dedé mediu a mesa com palmos e contou seis.",
+          "ancora": "Abra bem a mão.",
           "alvo": "dede-crianca",
           "pose": "apontar-d"
         },
@@ -2176,19 +2176,22 @@
           "pose": "comemorar"
         },
         {
-          "ancora": "Meça alguma coisa perto de você com o seu palmo e conte quantos cabem.",
+          "ancora": "Abra a mão como o Dedé. Na tela, acompanhe dois palmos com ele.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
-          "pausaS": 3
+          "pausaS": 4,
+          "junto": true
         },
         {
-          "ancora": "Meça alguma coisa perto de você com o seu palmo e conte quantos cabem.",
+          "ancora": "Abra a mão como o Dedé. Na tela, acompanhe dois palmos com ele.",
           "alvo": "dede-crianca",
-          "pose": "repouso"
+          "pose": "apontar-d",
+          "expressao": "satisfeita",
+          "junto": true
         }
       ],
-      "terminaEm": "a mesa com as duas medições lado a lado, enquanto quem assiste mede alguma coisa com o próprio palmo"
+      "terminaEm": "a mesa com os dois primeiros palmos do Dedé encostados, enquanto quem assiste abre a mão"
     },
     {
       "clipe": "video-6-ideia",
