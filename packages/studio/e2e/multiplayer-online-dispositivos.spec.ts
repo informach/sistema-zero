@@ -31,6 +31,11 @@ import {
  * da criança é suspensa e retomada (os eventos do ciclo de vida da página). O tablet gira. Mede
  * o tempo até cada tela abrir e até a próxima ação, e passa o Axe nas telas da sala no toque.
  *
+ * O segundo caso (MP-57, parte 2; o ensaio com `MP_ONLINE_STACK_KIDS_STUDIO=1`): a criança abre a sala
+ * pelo app Kids (o Estúdio dela, o projeto com o Multiplayer e a aba "Jogar junto"), quatro pessoas
+ * jogam e a quinta ouve que a sala está cheia; com a tela aberta, o responsável de uma criança tira
+ * a permissão de entrar em salas de outras pessoas e o tempo do dia de outra acaba.
+ *
  * Cada navegador é um projeto, com os aparelhos dele: WebKit (iPad e iPhone), Chromium (tablet e
  * celular Android) e Firefox (tablet e celular só pela tela e pelo toque: o Playwright não emula o
  * Firefox de celular).
@@ -171,8 +176,13 @@ async function ensaio<T>(path: string): Promise<T> {
 }
 
 async function guardianApproves(who: 'crianca' | 'convidado') {
+  await guardianApprovesSomeone(who)
+}
+
+/** O responsável de `quem` aprova o pedido que espera por ele (`convidado&id=` para um convidado). */
+async function guardianApprovesSomeone(quem: string) {
   const { approved } = await ensaio<{ approved: number }>(
-    `/ensaio/kids/responsavel/aprovar?quem=${who}`,
+    `/ensaio/kids/responsavel/aprovar?quem=${quem}`,
   )
   expect(approved).toBe(1)
 }
@@ -444,6 +454,8 @@ test('MP-57: a criança no tablet e o convidado no celular, com toque, em duas r
   await expect(
     visitor.page.getByRole('heading', { name: 'Este convite não vale mais' }),
   ).toBeVisible({ timeout: 60_000 })
+  // O leitor de tela: o foco vai para a janela da recusa, que ele anuncia pelo título.
+  await expect(visitor.page.getByRole('region', { name: 'Este convite não vale mais' })).toBeFocused()
   await semBarreiras(visitor.page, 'body', 'o convite que não vale, no celular')
   await cabeNaLargura(visitor.page, 'o convite que não vale, no celular')
   await visitor.page.getByRole('button', { name: 'Voltar' }).tap()
@@ -485,6 +497,8 @@ test('MP-57: a criança no tablet e o convidado no celular, com toque, em duas r
   await screenOf(visitor.page, 60_000)
   medir('convidado_partida_na_tela_ms', inicio)
   expect((await facts(kidScreen)).players).toBe(3)
+  // O leitor de tela ouve que a partida começou (a região viva da sala).
+  await expect(kid.page.locator('[data-sala-anuncio]')).toHaveText('A partida começou.')
   for (const [pessoa, onde] of [
     [kid, 'tablet'],
     [visitor, 'celular'],
@@ -564,6 +578,8 @@ test('MP-57: a criança no tablet e o convidado no celular, com toque, em duas r
   medir('crianca_rede_volta_ate_socket_ms', inicio)
   await expect(voltando).toBeHidden({ timeout: 60_000 })
   medir('crianca_rede_volta_ate_partida_ms', inicio)
+  // O leitor de tela ouve a volta (a região viva da sala), como ouviu o aviso da queda.
+  await expect(kid.page.locator('[data-sala-anuncio]')).toHaveText('Você voltou para a partida.')
   const kidScreenDepois = await screenOf(kid.page, 60_000)
   expect((await facts(kidScreenDepois)).slot, 'a criança volta ao mesmo lugar').toBe(vaga)
   expect((await facts(kidScreenDepois)).players).toBe(3)
@@ -629,4 +645,262 @@ test('MP-57: a criança no tablet e o convidado no celular, com toque, em duas r
   const resultado = { medidas, trafego }
   console.log(`[MP-57 medidas] ${JSON.stringify(resultado)}`)
   writeFileSync(testInfo.outputPath('medidas-mp57.json'), `${JSON.stringify(resultado, null, 2)}\n`)
+})
+
+/** O painel "Jogar junto" do editor da criança no app Kids (a sala que ela abre). */
+const jogarJunto = (page: Page) => page.locator('[data-multiplayer-online][data-variant="child"]')
+
+/**
+ * A criança entra no app Kids pela entrada de verdade, com o código de acesso deste aparelho: a
+ * escolha "Eu sou criador(a)", o código e "Entrar".
+ */
+async function entrarComCodigo(page: Page, codigo: string) {
+  await expect(page.getByRole('heading', { name: 'Quem vai entrar?' })).toBeVisible({
+    timeout: 30_000,
+  })
+  await page.getByRole('link', { name: /Eu sou criador\(a\)/ }).tap()
+  await page.getByLabel('Código de acesso').fill(codigo)
+  const entrar = page.getByRole('button', { name: 'Entrar', exact: true })
+  await expect(entrar).toBeEnabled({ timeout: 30_000 })
+  await entrar.tap()
+}
+
+/** A criança de outra família abre o link do convite, entra com o código dela e pede para entrar. */
+async function criancaPede(pessoa: Pessoa, origem: string, acesso: string, convite: string) {
+  const convidada = pessoa.page.getByRole('heading', { name: 'Você recebeu um convite para jogar' })
+  await pessoa.page.goto(`${origem}/sala#${convite}`)
+  await expect(convidada).toBeVisible({ timeout: 30_000 })
+  await pessoa.page.getByRole('link', { name: 'Entrar com a minha conta' }).tap()
+  await entrarComCodigo(pessoa.page, acesso)
+  await pessoa.page.waitForURL(`${origem}/sala`, { timeout: 30_000 })
+  await expect(convidada).toBeVisible({ timeout: 30_000 })
+  const pedir = pessoa.page.getByRole('button', { name: 'Pedir para entrar' })
+  await expect(pedir).toBeEnabled({ timeout: 30_000 })
+  await pedir.tap()
+  await expect(pessoa.page.getByRole('heading', { name: 'Pedido enviado' })).toBeVisible({
+    timeout: 30_000,
+  })
+}
+
+/** O convidado entra com o código dele, cola o link do convite e pede para entrar. */
+async function convidadoPede(
+  pessoa: Pessoa,
+  convidado: { origin: string; nickname: string; code: string },
+  convite: string,
+) {
+  await pessoa.page.goto(`${convidado.origin}/convidado#${convidado.code}`)
+  await expect(pessoa.page.getByRole('heading', { name: 'Entrar como convidado' })).toBeVisible({
+    timeout: 60_000,
+  })
+  await pessoa.page.getByRole('button', { name: 'Entrar', exact: true }).tap()
+  await expect(
+    pessoa.page.getByRole('heading', { name: `Oi, ${convidado.nickname}!` }),
+  ).toBeVisible({ timeout: 60_000 })
+  await pessoa.page.getByLabel('Convite').fill(`${convidado.origin}/sala#${convite}`)
+  await pessoa.page.getByRole('button', { name: 'Pedir para entrar' }).tap()
+  await expect(pessoa.page.getByRole('heading', { name: 'Pedido enviado' })).toBeVisible({
+    timeout: 60_000,
+  })
+}
+
+/** A criança anfitriã aprova o pedido de `apelido` no painel "Jogar junto" do editor dela. */
+async function anfitriaAprova(anfitria: Pessoa, apelido: string) {
+  const pedidos = jogarJunto(anfitria.page).locator('[data-online-requests]')
+  await expect(pedidos).toContainText(apelido, { timeout: 30_000 })
+  const linha = pedidos.locator('div').filter({ hasText: apelido }).last()
+  await linha.getByRole('button', { name: 'Aprovar' }).click()
+  await expect(pedidos).not.toContainText(apelido, { timeout: 30_000 })
+}
+
+/** O pedido aprovado leva à sala: "Você está na sala" e "Estou pronto" pelo toque. */
+async function naSala(pessoa: Pessoa, caminho: RegExp) {
+  await pessoa.page.waitForURL(caminho, { timeout: 60_000 })
+  await expect(pessoa.page.getByRole('heading', { name: 'Você está na sala' })).toBeVisible({
+    timeout: 60_000,
+  })
+}
+
+test('MP-57: a criança abre a sala pelo app Kids; quatro jogam, a quinta ouve que a sala está cheia; a permissão tirada e o tempo do dia com a tela aberta', async ({
+  browser,
+  browserName,
+}, testInfo) => {
+  test.setTimeout(600_000)
+  const aparelhos = APARELHOS[testInfo.project.name]
+  if (!aparelhos) throw new Error(`Projeto sem aparelhos: ${testInfo.project.name}`)
+  const medidasDaSala: Record<string, number | string> = { navegador: testInfo.project.name }
+  const medirAqui = (nome: string, inicio: number) => {
+    medidasDaSala[nome] = Math.round(performance.now() - inicio)
+  }
+
+  // A anfitriã: a criança no tablet deitado (o editor), na sessão de estudo dela no app Kids.
+  const lia = await ensaio<{ origin: string; nickname: string; code: string }>(
+    '/ensaio/kids/crianca?quem=lia',
+  )
+  const tabletDeitado: Aparelho = {
+    nome: `${aparelhos.tablet.nome}, deitado`,
+    opcoes: {
+      ...aparelhos.tablet.opcoes,
+      viewport: {
+        width: aparelhos.tablet.opcoes.viewport?.height ?? 1080,
+        height: aparelhos.tablet.opcoes.viewport?.width ?? 810,
+      },
+    },
+  }
+  const anfitria = await abrirAparelho(browser, tabletDeitado, REDE_BOA, 'anfitriã', 57_101)
+  await anfitria.page.goto(`${lia.origin}/login?next=%2Festudio`)
+  await entrarComCodigo(anfitria.page, lia.code)
+  await anfitria.page.waitForURL(`${lia.origin}/estudio`, { timeout: 60_000 })
+  // O projeto da criança com o Multiplayer: "Trazer um jogo" da galeria do Estúdio dela.
+  let inicio = performance.now()
+  await anfitria.page.locator('input[name="project-import-file"]').setInputFiles({
+    name: 'coleta.szproject.json',
+    mimeType: 'application/json',
+    buffer: Buffer.from(project),
+  })
+  await anfitria.page.getByRole('tab', { name: 'Jogar junto' }).click({ timeout: 60_000 })
+  medirAqui('anfitria_projeto_ate_jogar_junto_ms', inicio)
+  const painel = jogarJunto(anfitria.page)
+  await expect(painel).toBeVisible({ timeout: 30_000 })
+  inicio = performance.now()
+  await painel.getByRole('button', { name: 'Abrir a sala online' }).click()
+  await expect(painel).toHaveAttribute('data-phase', 'lobby', { timeout: 90_000 })
+  medirAqui('anfitria_sala_aberta_no_kids_ms', inicio)
+  const link = painel.locator('[data-online-invitation-link]')
+  await expect(link).toHaveAttribute('data-online-invitation-link', /\/sala#[A-Za-z0-9_-]{43}$/, {
+    timeout: 30_000,
+  })
+  const convite = ((await link.getAttribute('data-online-invitation-link')) ?? '').split('#')[1]
+  if (!convite) throw new Error('O convite da sala da criança não apareceu.')
+  await semBarreiras(anfitria.page, '[data-multiplayer-online]', 'o Jogar junto no tablet')
+
+  // Segunda pessoa: o convidado da família da anfitriã, no celular.
+  const g1 = await ensaio<{ origin: string; nickname: string; code: string; id: string }>(
+    '/ensaio/kids/convidado?numero=21',
+  )
+  const convidado1 = await abrirAparelho(browser, aparelhos.celular, REDE_BOA, 'convidado 1', 57_102)
+  await convidadoPede(convidado1, g1, convite)
+  await guardianApprovesSomeone(`convidado&id=${g1.id}`)
+  await anfitriaAprova(anfitria, g1.nickname)
+  await naSala(convidado1, /\/convidado\/sala\/[0-9a-f-]{36}\?g=\d+$/)
+
+  // Terceira e quarta: duas crianças de OUTRA família, cada uma no seu tablet. A Nina tem pouco
+  // tempo hoje (o responsável combinou): o fim do dia dela chega no meio da partida.
+  const theoAcesso = await ensaio<{ origin: string; nickname: string; code: string }>(
+    '/ensaio/kids/crianca?quem=theo',
+  )
+  const theo = await abrirAparelho(browser, aparelhos.tablet, REDE_BOA, 'Theo', 57_103)
+  await criancaPede(theo, theoAcesso.origin, theoAcesso.code, convite)
+  await guardianApprovesSomeone('theo')
+  await anfitriaAprova(anfitria, theoAcesso.nickname)
+  await naSala(theo, /\/sala\/[0-9a-f-]{36}\?g=\d+$/)
+
+  const ninaAcesso = await ensaio<{ origin: string; nickname: string; code: string }>(
+    '/ensaio/kids/crianca?quem=nina',
+  )
+  const nina = await abrirAparelho(browser, aparelhos.tablet, REDE_BOA, 'Nina', 57_104)
+  await criancaPede(nina, ninaAcesso.origin, ninaAcesso.code, convite)
+  await guardianApprovesSomeone('nina')
+  // O tempo de hoje da Nina: 150 s a partir de agora (o relógio do dia do Members do ensaio).
+  await ensaio('/ensaio/kids/tempo?quem=nina&segundos=150')
+  const fimDoDiaDaNina = performance.now() + 150_000
+  await anfitriaAprova(anfitria, ninaAcesso.nickname)
+  await naSala(nina, /\/sala\/[0-9a-f-]{36}\?g=\d+$/)
+  await nina.page.getByRole('button', { name: 'Estou pronto' }).tap()
+  await expect(painel.locator('[data-online-status]')).toContainText('Na sala: 4 de 4', {
+    timeout: 30_000,
+  })
+
+  // A quinta pessoa: outro convidado. O responsável deixa, quem abriu aprova, e a sala recusa o
+  // lugar: a frase clara de sala cheia, sem tela quebrada.
+  const g2 = await ensaio<{ origin: string; nickname: string; code: string; id: string }>(
+    '/ensaio/kids/convidado?numero=22',
+  )
+  const quinta = await abrirAparelho(browser, aparelhos.celular, REDE_BOA, 'quinta', 57_105)
+  await convidadoPede(quinta, g2, convite)
+  await guardianApprovesSomeone(`convidado&id=${g2.id}`)
+  await anfitriaAprova(anfitria, g2.nickname)
+  await quinta.page.waitForURL(/\/convidado\/sala\/[0-9a-f-]{36}\?g=\d+$/, { timeout: 60_000 })
+  const cheia = quinta.page.getByRole('dialog', { name: 'Desta vez não deu' })
+  await expect(cheia).toBeVisible({ timeout: 60_000 })
+  await expect(cheia).toContainText('Esta sala já tem quatro jogadores. Tente de novo mais tarde.')
+  await expect(cheia.getByRole('link', { name: 'Voltar' })).toBeVisible()
+  await semBarreiras(quinta.page, 'body', 'a sala cheia no celular')
+  await cabeNaLargura(quinta.page, 'a sala cheia no celular')
+  await expect(painel.locator('[data-online-status]')).toContainText('Na sala: 4 de 4')
+
+  // Todo mundo pronto; a anfitriã começa a partida pelo editor dela.
+  for (const pessoa of [convidado1, theo]) {
+    await expect(pessoa.page.getByRole('status').filter({ hasText: 'Na sala:' })).toContainText(
+      'Na sala: 4 de 4.',
+      { timeout: 60_000 },
+    )
+    await pessoa.page.getByRole('button', { name: 'Estou pronto' }).tap()
+  }
+  await painel.getByRole('button', { name: 'Estou pronto' }).click()
+  await expect(painel.locator('[data-online-status]')).toContainText('Prontos: 4', {
+    timeout: 60_000,
+  })
+  inicio = performance.now()
+  await painel.getByRole('button', { name: 'Começar a partida' }).click()
+  await expect(painel).toHaveAttribute('data-phase', 'playing', { timeout: 60_000 })
+  for (const [pessoa, nome] of [
+    [convidado1, 'convidado1'],
+    [theo, 'theo'],
+    [nina, 'nina'],
+  ] as const) {
+    const screen = await screenOf(pessoa.page, 60_000)
+    medirAqui(`${nome}_partida_na_tela_ms`, inicio)
+    expect((await facts(screen)).players, `${nome} vê os quatro na partida`).toBe(4)
+  }
+  // O leitor de tela ouve que a partida começou (a região viva da sala).
+  await expect(
+    convidado1.page.getByRole('status').filter({ hasText: 'A partida começou.' }),
+  ).toBeAttached({ timeout: 15_000 })
+  await andar(convidado1, browserName, 'convidado1_toque_ate_mover_ms')
+
+  // O responsável do Theo tira a permissão "Entrar em salas de jogo de outras pessoas" com a tela
+  // dele aberta: o Members avisa as salas na hora, a sala reconfere e tira só o Theo.
+  inicio = performance.now()
+  await ensaio('/ensaio/kids/responsavel/tirar-permissao?quem=theo')
+  const theoFora = theo.page.getByRole('dialog', { name: 'Você não está mais nesta sala.' })
+  await expect(theoFora).toBeVisible({ timeout: 30_000 })
+  medirAqui('theo_permissao_tirada_ate_aviso_ms', inicio)
+  await expect(theoFora.getByRole('link', { name: 'Voltar para o Estúdio' })).toBeVisible()
+  await semBarreiras(theo.page, 'body', 'a criança tirada pelo responsável, no tablet')
+  await cabeNaLargura(theo.page, 'a criança tirada pelo responsável, no tablet')
+  await expect(painel).toHaveAttribute('data-phase', 'playing')
+  await andar(convidado1, browserName, 'convidado1_toque_depois_da_permissao_ms')
+
+  // O tempo de hoje da Nina: o aviso de 2 minutos aparece na partida; no fim, só ela sai.
+  const tempo = nina.page.getByRole('alertdialog', { name: 'Seu tempo de hoje está acabando' })
+  await expect(tempo).toBeVisible({ timeout: Math.max(5_000, fimDoDiaDaNina - performance.now()) })
+  await expect(tempo).toContainText('Em 2 minutos você sai da sala. Os outros continuam jogando.')
+  await semBarreiras(nina.page, 'body', 'o aviso do tempo de hoje, no tablet')
+  await tempo.getByRole('button', { name: 'Entendi' }).tap()
+  await expect(tempo).toBeHidden()
+  // No fim do dia, o relógio da página fecha a área (a janela "O tempo de hoje acabou", com o resto
+  // da página parado) e a sala solta a Nina; a sala também tira o lugar dela no fim do direito.
+  const acabou = nina.page.getByRole('alertdialog', { name: /O tempo de hoje acabou|Por hoje é só/ })
+  await expect(acabou).toBeVisible({
+    timeout: Math.max(30_000, fimDoDiaDaNina - performance.now() + 30_000),
+  })
+  medidasDaSala.nina_fim_do_dia_ate_aviso_ms = Math.round(performance.now() - fimDoDiaDaNina)
+  await expect(acabou).toContainText('Seu trabalho está guardado.')
+  await semBarreiras(nina.page, 'body', 'o fim do tempo de hoje, no tablet')
+  await cabeNaLargura(nina.page, 'o fim do tempo de hoje, no tablet')
+  await expect(painel).toHaveAttribute('data-phase', 'playing')
+  await andar(convidado1, browserName, 'convidado1_toque_depois_do_tempo_ms')
+
+  // A anfitriã encerra: a sala fecha no celular do convidado.
+  inicio = performance.now()
+  await painel.getByRole('button', { name: 'Encerrar a sala' }).click()
+  await expect(convidado1.page.getByRole('heading', { name: 'A sala fechou' })).toBeVisible({
+    timeout: 60_000,
+  })
+  medirAqui('convidado1_sala_fechou_ms', inicio)
+  console.log(`[MP-57 parte 2 medidas] ${JSON.stringify(medidasDaSala)}`)
+  writeFileSync(
+    testInfo.outputPath('medidas-mp57-parte2.json'),
+    `${JSON.stringify(medidasDaSala, null, 2)}\n`,
+  )
 })

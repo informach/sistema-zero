@@ -131,7 +131,15 @@ export function savedProjectRequest(
 }
 
 /** O armazenamento privado de mentira (o R2 atrás dos endereços assinados), em loopback. */
-export function startSealedStorage(objects: Map<string, Uint8Array>) {
+/**
+ * O armazenamento selado de mentira. `presigned` (MP-57, parte 2): aceita também a leitura assinada
+ * pelo R2 do app Kids (o `r2PresignGetUgc` do member-shell, `X-Amz-Signature` entre os parâmetros),
+ * além da assinatura fixa do ensaio. A assinatura em si não é conferida aqui; sem ela, 403.
+ */
+export function startSealedStorage(
+  objects: Map<string, Uint8Array>,
+  options: { readonly presigned?: boolean } = {},
+) {
   const reads: string[] = []
   const server = Bun.serve({
     port: 0,
@@ -140,7 +148,10 @@ export function startSealedStorage(objects: Map<string, Uint8Array>) {
       const url = new URL(request.url)
       const key = decodeURIComponent(url.pathname.replace(/^\/bucket\//, ''))
       reads.push(key)
-      if (url.search !== `?${SIGNATURE}`) return new Response('sem assinatura', { status: 403 })
+      const signed =
+        url.search === `?${SIGNATURE}` ||
+        (options.presigned === true && url.searchParams.has('X-Amz-Signature'))
+      if (!signed) return new Response('sem assinatura', { status: 403 })
       const bytes = objects.get(key)
       return bytes
         ? new Response(new Uint8Array(bytes), { headers: { 'content-type': 'application/gzip' } })

@@ -29,6 +29,7 @@ import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { HOSTING_DECISIONS_PATH } from '@sistemazero/core/multiplayer/hosting-decision'
 import { PLAY_PEOPLE_PATH } from '@sistemazero/core/multiplayer/invitation'
+import type { UsageStatus } from '@sistemazero/core/usage-time'
 import postgres from 'postgres'
 import { migrateAuthDatabase } from '../../../auth/scripts/migrate'
 import { ProfileAggregate } from '../../../auth/src/domain/profile/profile.aggregate'
@@ -48,6 +49,7 @@ import { resolveStudioFreeActor } from '../../../members/src/interfaces/http/aut
 import { multiplayerHostingRoutes } from '../../../members/src/interfaces/http/routes/multiplayer-hosting.routes'
 import { studioMultiplayerRoomRuntimeRoutes } from '../../../members/src/interfaces/http/routes/studio-multiplayer-room-runtime.routes'
 import { multiplayerSessionProof } from '../../../members/src/multiplayer-session-proof.composition'
+import { SERVER_BLOCK_CATALOG } from '../../../studio/src/blockly/blockCatalog'
 import { availablePort, type GatewayAuth } from '../helpers/gateway-process'
 import type { S3Storage } from './s3-storage'
 
@@ -173,6 +175,118 @@ export async function startAuth(adminDatabaseUrl: string): Promise<AuthService> 
   }
 }
 
+/**
+ * MP-57 (parte 2): o que o ensaio muda no Members de mentira durante o caso, as mesmas leituras do
+ * banco do Members que já eram de mentira (o direito do editor, as chaves dos pais e o tempo do dia),
+ * agora por perfil:
+ * - `hosts`: as crianças que abrem sala pelo app Kids (a regra do editor e a chave "Abrir salas com
+ *   os jogos que criou");
+ * - `participateOff`: as crianças com a chave "Entrar em salas de jogo de outras pessoas" desligada
+ *   pelo responsável;
+ * - `dayEnds`: o fim do tempo de hoje de cada criança (ms do relógio); sem entrada, sem limite;
+ * - `creationDownload`: o bilhete da cópia guardada na nuvem do projeto da criança.
+ */
+export interface KidsPlay {
+  readonly hosts: Set<string>
+  readonly participateOff: Set<string>
+  readonly dayEnds: Map<string, number>
+  creationDownload(profileId: string, itemId: string): unknown
+}
+
+/**
+ * Os blocos que a criança anfitriã conquistou: os do Estúdio e os das duas extensões do jogo da sala
+ * (o Jogo 2D e o Multiplayer). A paleta do editor (`/studio/unlocks`) e a regra da sala (o direito do
+ * editor) usam a mesma lista, como no Members.
+ */
+const EARNED_BLOCKS = [
+  ...new Set(
+    SERVER_BLOCK_CATALOG.filter(
+      (entry) =>
+        entry.extension === null ||
+        entry.extension === 'game-2d' ||
+        entry.extension === 'multiplayer',
+    ).map((entry) => entry.type),
+  ),
+]
+
+/** O tempo de hoje de um perfil (a forma do `/members/usage/*`). */
+function usageOf(play: KidsPlay, profileId: string): UsageStatus {
+  const end = play.dayEnds.get(profileId)
+  if (end === undefined)
+    return {
+      todaySeconds: 0,
+      limitMinutes: null,
+      remainingSeconds: null,
+      warn: false,
+      blocked: false,
+      counted: true,
+    }
+  const remainingSeconds = Math.max(0, Math.floor((end - Date.now()) / 1000))
+  return {
+    todaySeconds: 0,
+    limitMinutes: 60,
+    remainingSeconds,
+    warn: false,
+    blocked: remainingSeconds === 0,
+    counted: true,
+  }
+}
+
+/**
+ * As leituras do Members que o app Kids faz para a criança abrir o Estúdio dela e a aba "Jogar
+ * junto" (a sessão de estudo, pela borda): o acesso ao Estúdio Completo, a faixa e as chaves dos
+ * pais, a paleta conquistada, as opções de criação, a cópia guardada do projeto e o tempo do dia.
+ * O resto do `/members/*` segue 404 (o app segue sem elas). `null`: a rota não é desta lista.
+ */
+function kidsStudioRead(play: KidsPlay, request: Request, path: string): Response | null {
+  const profileId = request.headers.get('x-auth-user-id')?.toLowerCase() ?? ''
+  if (request.method === 'GET' && path === '/members/access') {
+    const refs = (new URL(request.url).searchParams.get('refs') ?? '').split(',').filter(Boolean)
+    return Response.json({
+      access: Object.fromEntries(refs.map((ref) => [ref, ref === 'estudio-completo'])),
+    })
+  }
+  if (request.method === 'GET' && path === '/members/gamification/me')
+    return Response.json({
+      xp: 0,
+      streak: { current: 0, activeToday: false },
+      tools: { band: 'inventor', capabilities: ['studio', 'bridge'], upcoming: [], catalog: 'earned' },
+      parentControls: {
+        multiplayerHost: play.hosts.has(profileId),
+        multiplayerParticipate: !play.participateOff.has(profileId),
+      },
+    })
+  if (request.method === 'GET' && path === '/members/kids/platform-context')
+    return Response.json({ presentationBand: 'inventor', state: 'ready' })
+  if (request.method === 'GET' && path === '/members/studio/unlocks')
+    return Response.json({ blocks: EARNED_BLOCKS })
+  if (request.method === 'GET' && path === '/members/studio/free-options')
+    return Response.json({
+      legacyJavaScript: true,
+      catalog: null,
+      canCreatePro: false,
+      canCreateJavaScript: true,
+      canCreatePython: false,
+      pythonCuration: {},
+      pythonGrantedExtensionIds: [],
+    })
+  const download = /^\/members\/creations\/studio\/([^/]+)\/download$/.exec(path)
+  if (request.method === 'GET' && download) {
+    const ticket = profileId
+      ? play.creationDownload(profileId, decodeURIComponent(download[1] ?? ''))
+      : null
+    return ticket
+      ? Response.json(ticket)
+      : Response.json({ error: { code: 'NOT_FOUND' } }, { status: 404 })
+  }
+  if (
+    (request.method === 'GET' && path === '/members/usage/today') ||
+    (request.method === 'POST' && path === '/members/usage/heartbeat')
+  )
+    return Response.json(usageOf(play, profileId))
+  return null
+}
+
 export interface PlayMembers {
   readonly url: string
   readonly token: string
@@ -190,6 +304,7 @@ export interface PlayMembers {
 export async function startPlayMembers(
   auth: AuthService,
   runtimePolicy?: StudioRuntimePolicy,
+  play?: KidsPlay,
 ): Promise<PlayMembers> {
   const token = `token-da-regra-do-editor-do-ensaio-${randomUUID()}`
   const internalToken = `token-interno-do-members-do-ensaio-${randomUUID()}`
@@ -208,6 +323,12 @@ export async function startPlayMembers(
       // O direito do editor: a prévia da equipe cria sem fim de cobertura; o resto, não.
       freeStudio: {
         async executeWithWindow(actor) {
+          // MP-57 (parte 2): a criança anfitriã cria no Estúdio dela com os blocos que conquistou.
+          if (!actor.privileged && play?.hosts.has(actor.userId.toLowerCase()))
+            return {
+              access: { pro: false, modes: ['blocks', 'bridge'], blocks: EARNED_BLOCKS },
+              coverageEnd: null,
+            } as never
           if (!actor.privileged) throw new AccessDeniedError('Sem o Estúdio Completo no ensaio.')
           // A prévia da equipe tem o catálogo inteiro (`blocks: null`), como no editor.
           return {
@@ -218,9 +339,19 @@ export async function startPlayMembers(
       },
       // As chaves dos pais: participar ligado, hospedar desligado (a criança só entra).
       parentControls: {
-        forChild: async () => ({ multiplayerParticipate: true, multiplayerHost: false }) as never,
+        forChild: async (profileId: string) =>
+          ({
+            multiplayerParticipate: !play?.participateOff.has(profileId.toLowerCase()),
+            multiplayerHost: play?.hosts.has(profileId.toLowerCase()) === true,
+          }) as never,
       },
-      usage: { today: async () => ({ blocked: false, remainingSeconds: null }) },
+      usage: {
+        today: async (actor: { userId: string }) => {
+          if (!play) return { blocked: false, remainingSeconds: null }
+          const { blocked, remainingSeconds } = usageOf(play, actor.userId.toLowerCase())
+          return { blocked, remainingSeconds }
+        },
+      },
       clock: () => new Date(),
       resolveEdgeActor: resolveStudioFreeActor as never,
       sessions: { ...proof.sessions, guest: proof.guestSession },
@@ -251,6 +382,11 @@ export async function startPlayMembers(
       const path = new URL(request.url).pathname
       if (path === HOSTING_DECISIONS_PATH || path === PLAY_PEOPLE_PATH)
         return routes.handle(request)
+      // As leituras do app Kids passam pela borda, que injeta o token interno do Members.
+      if (play && request.headers.get('x-internal-token') === internalToken) {
+        const read = kidsStudioRead(play, request, path)
+        if (read) return read
+      }
       if (path !== '/members/internal/studio/multiplayer-room-runtime')
         return Response.json({ error: { code: 'NOT_FOUND' } }, { status: 404 })
       const response = await roomRuntime.handle(request)
@@ -391,6 +527,12 @@ export async function startKidsApp(input: {
    * por PUT assinado nele, e o BFF lê e assina a cópia da sala.
    */
   readonly storage?: S3Storage
+  /**
+   * MP-57 (parte 2): o bucket UGC é o armazenamento selado de mentira do ensaio (HTTP no loopback,
+   * `R2_S3_ENDPOINT`), onde mora a cópia guardada do projeto da criança: o BFF do app assina a
+   * leitura dela para a sala, e o serviço de salas só lê desse endereço.
+   */
+  readonly sealedUgc?: { readonly endpoint: string; readonly bucket: string }
 }): Promise<KidsApp> {
   const origin = `https://127.0.0.1:${input.publicPort}`
   const port = await availablePort()
@@ -427,7 +569,15 @@ export async function startKidsApp(input: {
             R2_UGC_BUCKET: input.storage.bucket,
             R2_S3_ENDPOINT: origin,
           }
-        : {}),
+        : input.sealedUgc
+          ? {
+              R2_ACCOUNT_ID: 'ensaio',
+              R2_ACCESS_KEY_ID: 'chave-do-ensaio',
+              R2_SECRET_ACCESS_KEY: 'segredo-do-ensaio',
+              R2_UGC_BUCKET: input.sealedUgc.bucket,
+              R2_S3_ENDPOINT: input.sealedUgc.endpoint,
+            }
+          : {}),
       ...(input.pythonFrameOrigins?.length
         ? { STUDIO_PYTHON_FRAME_ORIGINS: JSON.stringify(input.pythonFrameOrigins) }
         : {}),
@@ -584,13 +734,15 @@ export async function studyCode(
 export async function guestCode(
   gatewayUrl: string,
   guardianAccess: string,
+  /** O número do apelido montado (cada convidado da família com o seu). */
+  number = 14,
 ): Promise<{ readonly guestId: string; readonly nickname: string; readonly code: string }> {
   const created = await viaGateway<{ id?: string; nickname?: string }>(
     gatewayUrl,
     '/auth/family/guests',
     {
       bearer: guardianAccess,
-      body: { nickname: { animal: 'raposa', color: 'roxo', number: 14 } },
+      body: { nickname: { animal: 'raposa', color: 'roxo', number } },
     },
   )
   if ((created.status !== 200 && created.status !== 201) || !created.body?.id)

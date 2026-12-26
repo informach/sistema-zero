@@ -490,6 +490,15 @@ Serviço de salas das partidas (porta 3019). Visão geral e deploy no [README](R
   (o `Host` assinado e o `Content-Length` passam intactos); e o serviço das escolas de mentira com
   a atividade e a liberação da aula (`tests/e2e/school-class.ts`). Nesse modo a borda manda todo
   `/members/*` ao Members das aulas, e a base das cópias do serviço de salas é o bucket do ensaio.
+- Ensaio dos aparelhos (MP-57, `studio/playwright.multiplayer-online-dispositivos.config.ts`, job
+  `multiplayer-dispositivos`): o modo das telas da criança mais `MP_ONLINE_STACK_KIDS_STUDIO=1`. A
+  criança (Lia) abre a sala pelo app Kids: o Members de mentira responde também às leituras do Estúdio
+  dela (`KidsPlay` em `kids-family.ts`: acesso, faixa e chaves dos pais, paleta, opções de criação, a
+  cópia guardada e o tempo do dia), e o bucket UGC do app é o armazenamento selado de mentira
+  (`R2_S3_ENDPOINT` em HTTP no loopback; ele aceita a leitura pré-assinada pelo app). Sobe uma
+  segunda família (Theo e Nina). `/ensaio/kids/responsavel/tirar-permissao` desliga a chave de entrar
+  em salas e manda o aviso imediato às salas (`sendProfileRevocation` com o `REVOCATION_TOKEN`, como
+  o `ParentControlsService.save`); `/ensaio/kids/tempo` marca o fim do tempo de hoje de uma criança.
 
 ## Em aberto
 

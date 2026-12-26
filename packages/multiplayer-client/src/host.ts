@@ -95,8 +95,12 @@ export interface HostSession {
  * sem saída consentida (para a sala é uma queda: o lugar fica guardado pelo prazo de volta).
  * `resume`: a página voltou (`pageshow` do cache, `resume` ou a aba visível de novo); a volta pede
  * admissão NOVA na hora, sem esperar a próxima espera.
+ * `online` (MP-57): a rede do aparelho voltou (o evento `online` do navegador); a volta que esperava
+ * a próxima tentativa sai na hora. Antes, com a rede de volta, a criança via "Voltando para a
+ * partida…" por até 5 s (a espera entre as tentativas), 3,0 a 3,6 s no CI de 25/12/2026. A aba
+ * suspensa continua sem volta até retomar.
  */
-export type HostPageEvent = 'suspend' | 'resume'
+export type HostPageEvent = 'suspend' | 'resume' | 'online'
 
 export interface HostPageLifecycle {
   /** Escuta os eventos; devolve o desligamento (o host desliga ao acabar a sessão). */
@@ -131,7 +135,8 @@ function currentPage(): PageWindow | null {
 
 /**
  * O ciclo de vida da página do navegador: `pagehide` guardada e `freeze` suspendem; `pageshow` do
- * cache, `resume` e a aba visível de novo retomam. Fora do navegador, nenhum evento.
+ * cache, `resume` e a aba visível de novo retomam; o `online` da janela diz que a rede voltou. Fora
+ * do navegador, nenhum evento.
  */
 export function browserPageLifecycle(target: PageWindow | null = currentPage()): HostPageLifecycle {
   return {
@@ -149,7 +154,9 @@ export function browserPageLifecycle(target: PageWindow | null = currentPage()):
       const onVisibility = () => {
         if (doc?.visibilityState === 'visible') listener('resume')
       }
+      const onOnline = () => listener('online')
       target.addEventListener('pagehide', onPageHide)
+      target.addEventListener('online', onOnline)
       target.addEventListener('pageshow', onPageShow)
       doc?.addEventListener('freeze', onFreeze)
       doc?.addEventListener('resume', onResume)
@@ -157,6 +164,7 @@ export function browserPageLifecycle(target: PageWindow | null = currentPage()):
       return () => {
         target.removeEventListener('pagehide', onPageHide)
         target.removeEventListener('pageshow', onPageShow)
+        target.removeEventListener('online', onOnline)
         doc?.removeEventListener('freeze', onFreeze)
         doc?.removeEventListener('resume', onResume)
         doc?.removeEventListener('visibilitychange', onVisibility)
@@ -579,11 +587,16 @@ export async function createHostSession(config: HostSessionConfig): Promise<Host
 
   attach(await connect())
   // MP-21: suspensão e volta da aba. Suspensa, o socket fecha já (o lugar fica guardado pela sala) e
-  // nenhuma volta sai; de volta, a admissão nova sai na hora.
+  // nenhuma volta sai; de volta, a admissão nova sai na hora. MP-57: a rede de volta (`online`) acorda
+  // a espera da próxima tentativa, menos na aba suspensa (essa espera a aba voltar).
   const lifecycle = config.lifecycle === undefined ? browserPageLifecycle() : config.lifecycle
   if (lifecycle)
     stopLifecycle = lifecycle.subscribe((event) => {
       if (closing || done) return
+      if (event === 'online') {
+        if (!suspended) wake?.()
+        return
+      }
       if (event === 'suspend') {
         if (suspended) return
         suspended = true
