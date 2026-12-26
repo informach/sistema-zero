@@ -31,7 +31,20 @@ beforeEach(() => {
   Object.defineProperty(globalThis, 'IDBKeyRange', { value: IDBKeyRange, configurable: true })
   setProjectStorageNamespace(`mp31-motor-${crypto.randomUUID()}`)
 })
-afterEach(() => setProjectStorageNamespace(previousNamespace))
+/**
+ * Cada store aberto registra o projeto como aberto nesta página (`isProjectOpenAnywhere`): sem
+ * fechar, o próximo arquivo de teste com o mesmo projeto teria o restauro da nuvem recusado.
+ */
+const stores: ReturnType<typeof createProjectStore>[] = []
+function openStore(): ReturnType<typeof createProjectStore> {
+  const store = createProjectStore()
+  stores.push(store)
+  return store
+}
+afterEach(() => {
+  for (const store of stores.splice(0)) store.getState().unloadProject()
+  setProjectStorageNamespace(previousNamespace)
+})
 afterAll(() => {
   for (const [name, descriptor] of originals)
     if (descriptor) Object.defineProperty(globalThis, name, descriptor)
@@ -66,7 +79,7 @@ describe('o registro acompanha o motor que a loja pôs', () => {
     test(`${language}: troca, salva, reabre, leva no arquivo e volta sem perda`, async () => {
       const fixture = language === 'python' ? python : javascript
       const { record, document } = fixture
-      const store = createProjectStore()
+      const store = openStore()
       store.getState().hydrateProject((await prepareEditableStudioProject(document))!)
       const source = JSON.stringify(store.getState().project!.files)
 
@@ -100,7 +113,7 @@ describe('o registro acompanha o motor que a loja pôs', () => {
     })
 
   test('a recusa devolve a frase e não muda nada; quem só observa não troca', async () => {
-    const store = createProjectStore()
+    const store = openStore()
     store.getState().hydrateProject((await prepareEditableStudioProject(javascript.document))!)
     await replaceEngine(store, 'game-2d', 'game-3d')
     const before = store.getState().project

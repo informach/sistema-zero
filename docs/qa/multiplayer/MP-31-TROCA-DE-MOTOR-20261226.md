@@ -111,6 +111,12 @@ Testes que falharam antes e passam depois, um arquivo por vez (sandbox desligado
 | `packages/studio/src/core/multiplayer-engine-switch.test.ts` | falha (módulo da troca ausente); o caso "só a versão muda" falhou sem a correção de `908308e536` (10 passam, 1 falha) | 11 passam |
 | `packages/studio/src/state/multiplayerEngineSwitchFlows.test.ts` | não executado antes: escrito junto com a ação do store, que não existia (`switchMultiplayerEngine`) | 3 passam |
 
+Na suíte inteira do Estúdio (um processo para todos os arquivos), a primeira execução completa do CI
+(ref `-b`) reprovou o `ci-estudio`: o teste novo dos fluxos deixava os projetos da fixture abertos nos
+stores, e o arquivo seguinte (`multiplayerProjectFlows.test.ts`) tinha o restauro da nuvem recusado
+("Snapshot recusado: o projeto está aberto no editor."). Reproduzido aqui rodando os dois arquivos
+juntos; corrigido fechando cada store depois do teste (`unloadProject`); os dois juntos: 23 passam.
+
 Regressões, um arquivo por vez, antes e depois do merge da staging:
 
 - registro e fluxos do Multiplayer: `src/core/multiplayer-project.test.ts` (19),
