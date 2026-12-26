@@ -458,9 +458,9 @@ AULAS = {
             L('quem escolhe: o Copom ou a padaria?', 'comparação', 'De um lado, a mesa do Copom com o ponteiro; do outro, o padeiro com a etiqueta do pão em branco. **Pausa de 3 s.**', 'Helena `escuta`, expressão `curiosa`', 'tudo', 'participação: escolher', 'etiqueta-pao', 'lugar vazio pulsando', pose='escuta', pausa=3),
             L('A padaria!', 'comparação', 'O padeiro escreve o preço na etiqueta do pão.', 'Helena `apontar-e`, expressão `satisfeita`', 'mesa do Copom', 'conferir', 'etiqueta-pao', 'troca de estado', pose='apontar-e'),
             L('O IPCA mostra os preços, a Selic é a taxa, e o Copom decide a meta dela', 'comparação', 'Três desenhos entram um por vez, com o nome embaixo: a cesta com IPCA, o ponteiro com Selic e a mesa com Copom.', 'Helena `contar-dedos`, expressão `atencao`', 'tudo', 'juntar os três nomes', 'mesa-reuniao', 'contar', pose='contar-dedos'),
-            L('Agora é a sua vez!', 'comparação', 'Duas notícias em branco: uma com o desenho da cesta e outra com o do ponteiro.', 'Helena `apresentar`, expressão `satisfeita`, olhando para a câmera', 'tudo', 'passar a vez', 'jornal-vila', 'troca de estado', pose='apresentar'),
+            L('Agora é a sua vez!', 'comparação', 'Indicar Este mês e Depois em cada quadro do jornal e destacar os nomes e os grupos correspondentes.', 'Helena `apresentar`, expressão `satisfeita`, olhando para a câmera', 'tudo', 'passar a vez', 'jornal-vila', 'troca de estado', pose='apresentar'),
         ],
-        termina='Duas notícias em branco, uma com a cesta e outra com o ponteiro.'),
+        termina='Os três cartões de nomes e as três descrições, sem os pares prontos.'),
     }),
 10: dict(
     objetivo='Separar o que entra no PIB do que já existia e ligar cada notícia ao IPCA, à Selic ou ao PIB.',
