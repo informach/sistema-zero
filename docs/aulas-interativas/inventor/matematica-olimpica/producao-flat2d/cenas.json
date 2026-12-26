@@ -9646,10 +9646,10 @@
           "pose": "sentado"
         },
         {
-          "ancora": "Com esse atalho, ele chegou a três mil trezentos e setenta e quatro.",
+          "ancora": "Com esse atalho, ele chegou a três mil setecentos e trinta e quatro.",
           "alvo": "conta-do-dede",
           "mecanismo": "aparecer",
-          "detalhe": "Na metade esquerda, a conta armada do Dedé, coluna por coluna: 4, 3, 7 e 3; 3374 embaixo."
+          "detalhe": "Na metade esquerda, a conta armada do Dedé, coluna por coluna: 4, 3, 7 e 3; 3734 embaixo."
         },
         {
           "ancora": "A Debinha fez com as trocas, como no jogo das moedas, e chegou a dois mil duzentos e sessenta e seis.",
@@ -9667,7 +9667,7 @@
           "ancora": "Some o resultado com o que foi tirado: tem de voltar ao número de cima.",
           "alvo": "conferencia",
           "mecanismo": "comparar",
-          "detalhe": "Embaixo de cada conta, a soma de conferência: 3374 + 2736 = 6110, com um x vermelho; 2266 + 2736 = 5002, com um visto verde."
+          "detalhe": "Embaixo de cada conta, a soma de conferência: 3734 + 2736 = 6470, com um x vermelho; 2266 + 2736 = 5002, com um visto verde."
         },
         {
           "ancora": "O atalho do Dedé esqueceu que, em três casas, o número de cima era o menor.",

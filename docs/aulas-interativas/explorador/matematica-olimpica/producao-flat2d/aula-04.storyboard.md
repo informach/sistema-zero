@@ -1,6 +1,6 @@
 # Aula 4 · O pedaço que falta
 
-Desenhar barras alinhadas para achar a parte que falta e o valor de partes iguais. · Faça você: Toque na barra azul de 5 para encaixar no trilho. Depois, outro caso: Toque no 4 azul para tirar as quatro unidades soltas. No fim, para criar: Lia está em oitavo na corrida. Ela passa três crianças. Use as setas para mostrar onde ela ficou. · Ordem: vídeos 1 e 2, Faça você e vídeo 3 (o engano comum, que fecha a aula).
+Desenhar barras alinhadas para achar a parte que falta e o valor de partes iguais. · Faça você: Toque na barra azul de 5 para encaixar no trilho. Depois, outro caso: Toque no 4 azul para tirar as quatro unidades soltas. No fim, para criar: A Debinha está em oitavo na corrida. Ela passa três crianças. Use as setas para mostrar onde ela ficou. · Ordem: vídeos 1 e 2, Faça você e vídeo 3 (o engano comum, que fecha a aula).
 
 Fala completa e Na tela: [roteiro da aula](../aulas/04-problemas-com-desenho.roteiro.md). As âncoras abaixo são trechos literais dessa fala; o tempo de cada uma vem do áudio gerado. Nas pausas, a imagem fica parada, a Helena fica em `escuta` com a boca em repouso e nada se revela. Nos planos `detalhe`, `superior` e `comparacao`, a Helena sai do quadro e só a voz conduz.
 

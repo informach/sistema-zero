@@ -1,7 +1,7 @@
 [
   {
     "id": "problemas-com-desenho-1",
-    "version": 1,
+    "version": 2,
     "title": "Desenhar para entender",
     "skillId": "problemas-com-desenho",
     "objective": "Representar um problema com bolinhas ou tracinhos antes de fazer a conta.",
@@ -43,7 +43,7 @@
         "id": "problemas-com-desenho-1-2",
         "skillId": "problemas-com-desenho",
         "familyId": "problemas-com-desenho:learn:desenhar",
-        "prompt": "Para resolver 'Ana deu 2 balas para cada um de seus 5 amigos', o melhor desenho é:",
+        "prompt": "Para resolver 'Debinha deu 2 balas para cada um de seus 5 amigos', o melhor desenho é:",
         "explanation": "Um tracinho para cada amigo, 2 balas para cada.",
         "hints": [
           "Leia de novo: o que a pergunta quer saber?",
@@ -429,7 +429,7 @@
   },
   {
     "id": "problemas-com-desenho-3",
-    "version": 1,
+    "version": 2,
     "title": "Quem é maior? Quem vem antes?",
     "skillId": "problemas-com-desenho",
     "objective": "Comparar e ordenar pessoas e coisas com pistas, desenhando uma fila ou uma escada.",
@@ -445,28 +445,28 @@
         "id": "problemas-com-desenho-3-1",
         "skillId": "problemas-com-desenho",
         "familyId": "problemas-com-desenho:learn:ordenar",
-        "prompt": "Rui é mais alto que Bia. Bia é mais alta que Téo. Quem é o mais baixo?",
-        "explanation": "Rui, depois Bia, depois Téo.",
+        "prompt": "Dedé é mais alto que Debinha. Debinha é mais alta que Zappy. Quem é o mais baixo?",
+        "explanation": "Dedé, depois Debinha, depois Zappy.",
         "hints": [
           "Leia de novo: o que a pergunta quer saber?",
           "Lembre o que a missão explicou. Quando o problema compara pessoas (mais alto, mais velho, chegou antes), desenhe uma fila e coloque cada um no lugar certo, uma pista de cada vez.",
-          "Veja como se resolve. Rui, depois Bia, depois Téo."
+          "Veja como se resolve. Dedé, depois Debinha, depois Zappy."
         ],
         "purpose": "discovery",
         "domain": "mirim",
         "type": "choice",
-        "options": ["Téo", "Bia", "Rui"],
-        "answer": "Téo",
+        "options": ["Zappy", "Debinha", "Dedé"],
+        "answer": "Zappy",
         "misconceptions": {
-          "Rui": "Rui é o mais alto. Rui, depois Bia, depois Téo.",
-          "Bia": "Bia está no meio. Rui, depois Bia, depois Téo."
+          "Dedé": "Dedé é o mais alto. Dedé, depois Debinha, depois Zappy.",
+          "Debinha": "Debinha está no meio. Dedé, depois Debinha, depois Zappy."
         }
       },
       {
         "id": "problemas-com-desenho-3-2",
         "skillId": "problemas-com-desenho",
         "familyId": "problemas-com-desenho:learn:ordenar",
-        "prompt": "Numa corrida, Lia chegou em 2º lugar e Duda chegou logo depois dela. Em que lugar chegou Duda?",
+        "prompt": "Numa corrida, Debinha chegou em 2º lugar e Helena chegou logo depois dela. Em que lugar chegou Helena?",
         "explanation": "Logo depois do 2º é o 3º.",
         "hints": [
           "Leia de novo: o que a pergunta quer saber?",
@@ -484,7 +484,7 @@
         "misreads": [
           {
             "value": 1,
-            "feedback": "1º é antes de Lia; Duda chegou depois."
+            "feedback": "1º é antes de Debinha; Helena chegou depois."
           }
         ]
       },
@@ -492,37 +492,37 @@
         "id": "problemas-com-desenho-3-3",
         "skillId": "problemas-com-desenho",
         "familyId": "problemas-com-desenho:learn:ordenar",
-        "prompt": "Ana é mais velha que Caio. Caio é mais velho que Nina. Qual frase é verdadeira?",
-        "explanation": "Ana, depois Caio, depois Nina.",
+        "prompt": "Debinha é mais velha que Dedé. Dedé é mais velho que Zappy. Qual frase é verdadeira?",
+        "explanation": "Debinha, depois Dedé, depois Zappy.",
         "hints": [
           "Leia de novo: o que a pergunta quer saber?",
           "Lembre o que a missão explicou. Quando o problema compara pessoas (mais alto, mais velho, chegou antes), desenhe uma fila e coloque cada um no lugar certo, uma pista de cada vez.",
-          "Veja como se resolve. Ana, depois Caio, depois Nina."
+          "Veja como se resolve. Debinha, depois Dedé, depois Zappy."
         ],
         "purpose": "guided-practice",
         "domain": "mirim",
         "type": "choice",
         "options": [
-          "Ana é mais velha que Nina",
-          "Nina é mais velha que Ana",
-          "Caio é o mais velho"
+          "Debinha é mais velha que Zappy",
+          "Zappy é mais velho que Debinha",
+          "Dedé é o mais velho"
         ],
-        "answer": "Ana é mais velha que Nina",
+        "answer": "Debinha é mais velha que Zappy",
         "misconceptions": {
-          "Nina é mais velha que Ana": "Nina é a mais nova. Ana, depois Caio, depois Nina.",
-          "Caio é o mais velho": "Ana é mais velha que Caio. Ana, depois Caio, depois Nina."
+          "Zappy é mais velho que Debinha": "Zappy é o mais novo. Debinha, depois Dedé, depois Zappy.",
+          "Dedé é o mais velho": "Debinha é mais velha que Dedé. Debinha, depois Dedé, depois Zappy."
         }
       },
       {
         "id": "problemas-com-desenho-3-4",
         "skillId": "problemas-com-desenho",
         "familyId": "problemas-com-desenho:learn:ordenar",
-        "prompt": "Numa fila, há 3 crianças na frente do Beto e 2 atrás dele. Quantas crianças há na fila?",
-        "explanation": "3 + Beto + 2 = 6.",
+        "prompt": "Numa fila, há 3 crianças na frente de Dedé e 2 atrás dele. Quantas crianças há na fila?",
+        "explanation": "3 + Dedé + 2 = 6.",
         "hints": [
           "Leia de novo: o que a pergunta quer saber?",
           "Lembre o que a missão explicou. Quando o problema compara pessoas (mais alto, mais velho, chegou antes), desenhe uma fila e coloque cada um no lugar certo, uma pista de cada vez.",
-          "Veja como se resolve. 3 + Beto + 2 = 6."
+          "Veja como se resolve. 3 + Dedé + 2 = 6."
         ],
         "purpose": "guided-practice",
         "domain": "mirim",
@@ -535,7 +535,7 @@
         "misreads": [
           {
             "value": 5,
-            "feedback": "Esqueceu de contar o Beto."
+            "feedback": "Esqueceu de contar Dedé."
           }
         ]
       },
@@ -564,7 +564,7 @@
         "id": "problemas-com-desenho-3-6",
         "skillId": "problemas-com-desenho",
         "familyId": "problemas-com-desenho:learn:ordenar",
-        "prompt": "Pedro tem 7 anos. A irmã dele tem 3 anos a mais. Quantos anos tem a irmã?",
+        "prompt": "Dedé tem 7 anos. A prima dele tem 3 anos a mais. Quantos anos tem a prima?",
         "explanation": "7 + 3 = 10.",
         "hints": [
           "Leia de novo: o que a pergunta quer saber?",
@@ -611,7 +611,7 @@
         "id": "problemas-com-desenho-3-8",
         "skillId": "problemas-com-desenho",
         "familyId": "problemas-com-desenho:learn:ordenar",
-        "prompt": "Num prédio, Beto mora no 3º andar. Ana mora 2 andares acima dele. Em que andar mora Ana?",
+        "prompt": "Num prédio, Dedé mora no 3º andar. Debinha mora 2 andares acima dele. Em que andar mora Debinha?",
         "explanation": "3 + 2 = 5.",
         "hints": [
           "Leia de novo: o que a pergunta quer saber?",
@@ -674,7 +674,7 @@
         "id": "problemas-com-desenho-3-10",
         "skillId": "problemas-com-desenho",
         "familyId": "problemas-com-desenho:learn:argumentacao-1",
-        "prompt": "Explique como descobrir quantas crianças há numa fila com 3 na frente do Beto e 2 atrás.",
+        "prompt": "Explique como descobrir quantas crianças há numa fila com 3 na frente de Dedé e 2 atrás.",
         "explanation": "Uma boa explicação diz qual ideia você usou, mostra um exemplo ou uma conta e termina respondendo à pergunta.",
         "hints": [
           "Comece dizendo qual ideia você usou.",
@@ -694,7 +694,7 @@
           "Mostra um exemplo ou uma conta.",
           "Termina respondendo à pergunta."
         ],
-        "sampleResponse": "Desenho 3 bolinhas, depois o Beto, depois 2 bolinhas. Conto tudo: 3 + 1 + 2 = 6. Não posso esquecer do Beto, porque ele também está na fila."
+        "sampleResponse": "Desenho 3 bolinhas, depois Dedé, depois 2 bolinhas. Conto tudo: 3 + 1 + 2 = 6. Não posso esquecer de Dedé, porque ele também está na fila."
       }
     ]
   },
@@ -971,7 +971,7 @@
   },
   {
     "id": "problemas-com-desenho-5",
-    "version": 1,
+    "version": 2,
     "title": "Explicar a resposta",
     "skillId": "problemas-com-desenho",
     "objective": "Resolver problemas de mais de um passo e explicar com desenho ou frase como chegou à resposta.",
@@ -987,7 +987,7 @@
         "id": "problemas-com-desenho-5-1",
         "skillId": "problemas-com-desenho",
         "familyId": "problemas-com-desenho:learn:explicar",
-        "prompt": "Lia tinha 10 reais. Ganhou 5 da avó e gastou 8 num lanche. Com quanto ficou?",
+        "prompt": "Debinha tinha 10 reais. Ganhou 5 da avó e gastou 8 num lanche. Com quanto ficou?",
         "explanation": "10 + 5 = 15; 15 − 8 = 7.",
         "hints": [
           "Leia de novo: o que a pergunta quer saber?",
@@ -1111,12 +1111,12 @@
         "id": "problemas-com-desenho-5-6",
         "skillId": "problemas-com-desenho",
         "familyId": "problemas-com-desenho:learn:explicar",
-        "prompt": "Duda tem 8 anos e o irmão tem o dobro da idade dela. Daqui a 2 anos, quantos anos terá o irmão?",
-        "explanation": "O irmão tem 16; daqui a 2 anos, 18.",
+        "prompt": "Debinha tem 8 anos e o primo tem o dobro da idade dela. Daqui a 2 anos, quantos anos terá o primo?",
+        "explanation": "O primo tem 16; daqui a 2 anos, 18.",
         "hints": [
           "Leia de novo: o que a pergunta quer saber?",
           "Lembre o que a missão explicou. Alguns problemas têm dois passos: primeiro descobrir uma coisa, depois outra.",
-          "Veja como se resolve. O irmão tem 16; daqui a 2 anos, 18."
+          "Veja como se resolve. O primo tem 16; daqui a 2 anos, 18."
         ],
         "purpose": "guided-practice",
         "domain": "mirim",
@@ -1124,15 +1124,15 @@
         "options": ["10", "16", "18"],
         "answer": "18",
         "misconceptions": {
-          "10": "10 é a idade da Duda daqui a 2 anos. O irmão tem 16; daqui a 2 anos, 18.",
-          "16": "16 é a idade de hoje. O irmão tem 16; daqui a 2 anos, 18."
+          "10": "10 é a idade de Debinha daqui a 2 anos. O primo tem 16; daqui a 2 anos, 18.",
+          "16": "16 é a idade de hoje. O primo tem 16; daqui a 2 anos, 18."
         }
       },
       {
         "id": "problemas-com-desenho-5-7",
         "skillId": "problemas-com-desenho",
         "familyId": "problemas-com-desenho:learn:explicar",
-        "prompt": "Uma caixa tem 3 fileiras de 4 bombons. Joana comeu uma fileira inteira. Quantos bombons sobraram?",
+        "prompt": "Uma caixa tem 3 fileiras de 4 bombons. Debinha comeu uma fileira inteira. Quantos bombons sobraram?",
         "explanation": "12 bombons; uma fileira tem 4; 12 − 4 = 8.",
         "hints": [
           "Leia de novo: o que a pergunta quer saber?",
@@ -1220,7 +1220,7 @@
         "id": "problemas-com-desenho-5-10",
         "skillId": "problemas-com-desenho",
         "familyId": "problemas-com-desenho:learn:argumentacao-3",
-        "prompt": "Explique como você resolveu: 'Lia tinha 10 reais, ganhou 5 e gastou 8'.",
+        "prompt": "Explique como você resolveu: 'Debinha tinha 10 reais, ganhou 5 e gastou 8'.",
         "explanation": "Uma boa explicação diz qual ideia você usou, mostra um exemplo ou uma conta e termina respondendo à pergunta.",
         "hints": [
           "Comece dizendo qual ideia você usou.",
@@ -1246,7 +1246,7 @@
   },
   {
     "id": "problemas-com-desenho-recuperacao-1",
-    "version": 1,
+    "version": 2,
     "title": "Resolver com desenho: novo encontro 1",
     "skillId": "problemas-com-desenho",
     "objective": "Aplicar três estratégias em situações novas e observar o que já consegue resolver sem pistas.",
@@ -1304,12 +1304,12 @@
         "id": "problemas-com-desenho-recuperacao-1-3",
         "skillId": "problemas-com-desenho",
         "familyId": "problemas-com-desenho:learn:ordenar",
-        "prompt": "Uma fila tem 9 crianças. Ana é a quarta a partir da frente. Quantas estão depois dela?",
-        "explanation": "As posições 5 a 9 ficam depois de Ana: 5 crianças.",
+        "prompt": "Uma fila tem 9 crianças. Debinha é a quarta a partir da frente. Quantas estão depois dela?",
+        "explanation": "As posições 5 a 9 ficam depois de Debinha: 5 crianças.",
         "hints": [
           "Desenhe uma fila na direção pedida.",
           "A posição conta a própria pessoa; quem está depois não inclui essa pessoa.",
-          "As posições 5 a 9 ficam depois de Ana: 5 crianças."
+          "As posições 5 a 9 ficam depois de Debinha: 5 crianças."
         ],
         "purpose": "independent-practice",
         "domain": "mirim",
@@ -1325,7 +1325,7 @@
   },
   {
     "id": "problemas-com-desenho-recuperacao-2",
-    "version": 1,
+    "version": 2,
     "title": "Resolver com desenho: novo encontro 2",
     "skillId": "problemas-com-desenho",
     "objective": "Aplicar três estratégias em situações novas e observar o que já consegue resolver sem pistas.",
@@ -1383,7 +1383,7 @@
         "id": "problemas-com-desenho-recuperacao-2-3",
         "skillId": "problemas-com-desenho",
         "familyId": "problemas-com-desenho:learn:ordenar",
-        "prompt": "Numa fila, Rui tem 3 pessoas à frente e 4 atrás. Quantas pessoas há na fila, incluindo Rui?",
+        "prompt": "Numa fila, Dedé tem 3 pessoas à frente e 4 atrás. Quantas pessoas há na fila, incluindo Dedé?",
         "explanation": "3 + 1 + 4 = 8.",
         "hints": [
           "Desenhe uma fila na direção pedida.",

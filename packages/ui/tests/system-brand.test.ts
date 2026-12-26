@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test'
-import { existsSync, readdirSync, readFileSync } from 'node:fs'
+import { existsSync, lstatSync, readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { BRAND_APPS } from '../../../scripts/marca/gerar-icones'
 import {
@@ -63,7 +63,13 @@ describe('marca por área', () => {
   test('cada app serve a marca só da sua área, idêntica à canônica', () => {
     for (const { system, app } of BRAND_APPS) {
       const dir = join(ROOT, 'packages', app, 'public', 'marca')
-      expect(readdirSync(dir).sort()).toEqual(brandFilesOf(system).sort())
+      const expected = [...brandFilesOf(system)]
+      // Só o Família serve as capas públicas aqui. O teste de prévia confere o catálogo exato.
+      if (app === 'familia') {
+        expect(lstatSync(join(dir, 'cursos')).isDirectory()).toBe(true)
+        expected.push('cursos')
+      }
+      expect(readdirSync(dir).sort()).toEqual(expected.sort())
       for (const file of brandFilesOf(system))
         expect(readFileSync(join(dir, file)).equals(readFileSync(join(CANON, file)))).toBe(true)
       for (const icon of ['favicon-16x16.png', 'favicon-32x32.png', 'apple-touch-icon.png'])

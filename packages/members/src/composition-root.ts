@@ -2284,6 +2284,9 @@ export async function createApplication(env: Env): Promise<Application> {
         // 5.4: a sessão do convidado gratuito também é provada no Auth.
         sessions: { ...multiplayerProof.sessions, guest: multiplayerProof.guestSession },
         standing: multiplayerProof.standing,
+        ...(process.env.RAILWAY_ENVIRONMENT_NAME === 'staging'
+          ? { activeTeam: multiplayerProof.activeTeam }
+          : {}),
       }),
       token: env.MEMBERS_MULTIPLAYER_HOSTING_TOKEN,
       // 5.3b: o apelido público e a guarda de quem é de outra família, pelo mesmo token.

@@ -1,0 +1,27 @@
+/* O player compartilhado usa o tema da aula. Apenas o Família tem estes três
+   rótulos e esta barra inferior. Não dependa da largura do texto de uma aula. */
+.sz-app[data-lesson] .sz-lesson-nav-inner > div:last-child {
+  max-width: 100%;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+@media (max-width: 30rem) {
+  /* Anterior e ajuda lado a lado, avanço na linha seguinte. A ordem do foco
+     acompanha a leitura. O player mede a altura da barra para liberar o fim da aula. */
+  .sz-app[data-lesson] .sz-lesson-nav-inner > div {
+    display: contents;
+  }
+  .sz-app[data-lesson] .sz-lesson-sections .sz-lesson-nav-inner button {
+    min-width: 0;
+    min-height: 44px;
+    height: auto;
+    padding-inline: 0.5rem;
+    white-space: normal;
+    line-height: 1.25;
+  }
+  .sz-app[data-lesson] .sz-lesson-nav-inner > div:last-child > :last-child {
+    flex-basis: 100%;
+    justify-content: center;
+  }
+}

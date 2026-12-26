@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "./lesson-navigation.css";
 /* Tokens + @theme do Estúdio DENTRO do pipeline Tailwind (registra as cores sz para o
    @source GERAR as utilitárias bg-sz, text-sz, border-sz). Sem isto as classes do Studio
    ficam NO-OP e os modais e menus do editor de aula saem sem fundo nem cor (washed-out).

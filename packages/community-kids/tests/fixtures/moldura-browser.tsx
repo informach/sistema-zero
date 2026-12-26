@@ -1,4 +1,4 @@
-import { AGE_BAND_DEFINITIONS, AgeBandSchema } from '@sistemazero/core/age-bands'
+import { AgeBandSchema } from '@sistemazero/core/age-bands'
 import { Botao, PecasDoKids } from '@sistemazero/ui/kids'
 import { Plus } from 'lucide-react'
 import { AppRouterContext } from 'next/dist/shared/lib/app-router-context.shared-runtime'
@@ -9,41 +9,19 @@ import { FocusModeToggle } from '../../src/components/kids/focus-mode-toggle'
 import { KidsBand } from '../../src/components/kids/kids-band'
 import { MainContainer } from '../../src/components/kids/main-container'
 import { AltoDaPagina } from '../../src/components/kids/moldura/alto-da-pagina'
-import type { ContaDoMenu } from '../../src/components/kids/moldura/menu-da-conta'
 import { BarraDoCelular, TopoDoCelular } from '../../src/components/kids/moldura/menu-do-celular'
 import { MenuLateral } from '../../src/components/kids/moldura/menu-lateral'
 import { Numeros } from '../../src/components/kids/moldura/numeros'
 import { voltarPara } from '../../src/components/kids/nav'
 import { PlatformSupports } from '../../src/components/kids/platform-supports'
 import { KidsTeacherUnreadProvider } from '../../src/components/kids/teacher-unread-provider'
+import { contaDe } from './conta-do-menu'
 
 /** A moldura inteira (o menu do lado, o alto, a barra e a conta) em volta de uma página vazia. */
 const busca = new URLSearchParams(location.search)
 const faixa = AgeBandSchema.parse(busca.get('faixa'))
 const jogo = busca.has('jogo')
-const conta: ContaDoMenu = {
-  user: {
-    id: '11111111-1111-4111-8111-111111111111',
-    email: '',
-    firstName: faixa === 'realizador' ? 'Débora' : 'Debinha',
-    lastName: '',
-    role: 'customer',
-    status: 'active',
-    avatarUrl: null,
-    activeProfile: { accountId: '22222222-2222-4222-8222-222222222222', name: 'Debinha' },
-  },
-  gamification: {
-    xp: 1240,
-    streak: { current: 12, best: 20, activeToday: true },
-    badges: [],
-    level: null,
-    coins: { balance: 340 },
-    ranking: { position: 4, total: 80 },
-  } as unknown as ContaDoMenu['gamification'],
-  familiaHref: 'https://familia.example/minha-familia',
-  faixaNome: AGE_BAND_DEFINITIONS[faixa].defaultName,
-  faixa,
-}
+const conta = contaDe(faixa)
 const router = {
   back() {},
   forward() {},

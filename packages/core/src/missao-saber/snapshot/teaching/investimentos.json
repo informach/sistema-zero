@@ -217,7 +217,7 @@
   },
   {
     "id": "investimentos-2",
-    "version": 1,
+    "version": 2,
     "title": "Tempo e rendimento",
     "skillId": "investimentos",
     "objective": "Calcular o crescimento de um investimento ao longo de alguns períodos e o efeito de aportes.",
@@ -404,7 +404,7 @@
         "id": "investimentos-2-8",
         "skillId": "investimentos",
         "familyId": "investimentos:learn:aportes",
-        "prompt": "Duas pessoas guardam R$ 100 por mês a uma mesma taxa. Ana começou 5 anos antes de Bia, e as duas param no mesmo mês. Ao parar, Ana terá:",
+        "prompt": "Duas pessoas guardam R$ 100 por mês a uma mesma taxa. Helena começou 5 anos antes de Debinha, e as duas param no mesmo mês. Ao parar, Helena terá:",
         "explanation": "5 anos × 12 × 100 = 6.000 de aportes a mais, e esse dinheiro rendeu durante todo o período; por isso a diferença passa de R$ 6.000.",
         "hints": [
           "Separe os dados da pergunta antes de calcular.",
@@ -415,14 +415,14 @@
         "domain": "olitef",
         "type": "choice",
         "options": [
-          "Mais de R$ 6.000 a mais que Bia",
-          "O mesmo que Bia, porque a taxa é igual",
-          "Exatamente R$ 6.000 a mais que Bia"
+          "Mais de R$ 6.000 a mais que Debinha",
+          "O mesmo que Debinha, porque a taxa é igual",
+          "Exatamente R$ 6.000 a mais que Debinha"
         ],
-        "answer": "Mais de R$ 6.000 a mais que Bia",
+        "answer": "Mais de R$ 6.000 a mais que Debinha",
         "misconceptions": {
-          "Exatamente R$ 6.000 a mais que Bia": "Os 6.000 são só os aportes a mais; eles também renderam, então a diferença é maior. 5 anos × 12 × 100 = 6.000 de aportes a mais, e esse dinheiro rendeu durante todo o período; por isso a diferença passa de R$ 6.000.",
-          "O mesmo que Bia, porque a taxa é igual": "A taxa é a mesma, mas Ana aportou por mais tempo; mesma taxa por mais tempo acumula mais. 5 anos × 12 × 100 = 6.000 de aportes a mais, e esse dinheiro rendeu durante todo o período; por isso a diferença passa de R$ 6.000."
+          "Exatamente R$ 6.000 a mais que Debinha": "Os 6.000 são só os aportes a mais; eles também renderam, então a diferença é maior. 5 anos × 12 × 100 = 6.000 de aportes a mais, e esse dinheiro rendeu durante todo o período; por isso a diferença passa de R$ 6.000.",
+          "O mesmo que Debinha, porque a taxa é igual": "A taxa é a mesma, mas Helena aportou por mais tempo; mesma taxa por mais tempo acumula mais. 5 anos × 12 × 100 = 6.000 de aportes a mais, e esse dinheiro rendeu durante todo o período; por isso a diferença passa de R$ 6.000."
         }
       }
     ]

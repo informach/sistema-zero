@@ -51,11 +51,21 @@ export class DrizzleSubscriptionBillingRepository implements SubscriptionBilling
         status: subscriptions.status,
         cancelRequestedAt: subscriptions.cancelRequestedAt,
         observation: subscriptions.billingSchedule,
+        // A assinatura pode encerrar antes de a operadora responder. Usar o pagamento
+        // da mesma assinatura, consumidor e provedor, sem expor seu identificador.
+        firstChargePending: sql<boolean>`${subscriptions.cyclesCompleted}=0 and exists (
+          select 1 from ${payments} as charge
+          where charge.subscription_id=${subscriptions}.id
+            and charge.consumer_id=${subscriptions}.consumer_id
+            and charge.provider=${subscriptions}.provider
+            and charge.method='CREDIT_CARD' and charge.status='PENDING'
+        )`,
       })
       .from(subscriptions)
       .where(inArray(subscriptions.id, ids))
     for (const row of schedules) {
       const view = emptySubscriptionBilling()
+      if (row.firstChargePending) view.firstChargePending = true
       if (row.observation && row.status === 'ACTIVE' && !row.cancelRequestedAt) {
         const observation = readScheduleObservation(row.observation)
         const age = now.getTime() - new Date(observation.observedAt).getTime()

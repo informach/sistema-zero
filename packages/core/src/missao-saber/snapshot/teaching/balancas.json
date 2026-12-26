@@ -412,7 +412,7 @@
   },
   {
     "id": "balancas-3",
-    "version": 1,
+    "version": 2,
     "title": "Quem é mais pesado?",
     "skillId": "balancas",
     "objective": "Ordenar objetos pelo peso a partir de comparações duas a duas.",
@@ -517,21 +517,21 @@
         "id": "balancas-3-5",
         "skillId": "balancas",
         "familyId": "balancas:learn:ordenar",
-        "prompt": "Três amigos se pesaram em duplas: Ana e Bia juntas pesam 60 quilos, Bia e Caio juntos pesam 70 quilos, Ana e Caio juntos pesam 66 quilos. Quem é o mais pesado?",
-        "explanation": "Trocar Ana por Caio aumenta 10 quilos, então Caio pesa 10 a mais que Ana; trocar Ana por Bia (66 → 70) mostra que Bia pesa 4 a mais que Ana. Caio é o mais pesado.",
+        "prompt": "Três caixas foram pesadas em duplas: a azul e a verde juntas pesam 60 quilos, a verde e a amarela juntas pesam 70 quilos, a azul e a amarela juntas pesam 66 quilos. Qual é a mais pesada?",
+        "explanation": "Trocar a azul pela amarela aumenta 10 quilos, então a amarela pesa 10 a mais que a azul; trocar a azul pela verde (66 → 70) mostra que a verde pesa 4 a mais que a azul. A amarela é a mais pesada.",
         "hints": [
           "Leia de novo: o que a pergunta quer saber?",
           "Lembre o que a missão explicou. Com várias comparações de dois em dois, dá para colocar tudo em ordem.",
-          "Veja como se resolve. Trocar Ana por Caio aumenta 10 quilos, então Caio pesa 10 a mais que Ana; trocar Ana por Bia (66 → 70) mostra que Bia pesa 4 a mais que Ana. Caio é o mais pesado."
+          "Veja como se resolve. Trocar a azul pela amarela aumenta 10 quilos, então a amarela pesa 10 a mais que a azul; trocar a azul pela verde (66 → 70) mostra que a verde pesa 4 a mais que a azul. A amarela é a mais pesada."
         ],
         "purpose": "guided-practice",
         "domain": "canguru",
         "type": "choice",
-        "options": ["Ana", "Caio", "Bia"],
-        "answer": "Caio",
+        "options": ["A azul", "A amarela", "A verde"],
+        "answer": "A amarela",
         "misconceptions": {
-          "Ana": "Ana é a mais leve: as duplas com ela pesam menos. Trocar Ana por Caio aumenta 10 quilos, então Caio pesa 10 a mais que Ana; trocar Ana por Bia (66 → 70) mostra que Bia pesa 4 a mais que Ana. Caio é o mais pesado.",
-          "Bia": "Bia pesa 4 quilos a mais que Ana, mas Caio pesa 10 a mais. Trocar Ana por Caio aumenta 10 quilos, então Caio pesa 10 a mais que Ana; trocar Ana por Bia (66 → 70) mostra que Bia pesa 4 a mais que Ana. Caio é o mais pesado."
+          "A azul": "A azul é a mais leve: as duplas com ela pesam menos. Trocar a azul pela amarela aumenta 10 quilos, então a amarela pesa 10 a mais que a azul; trocar a azul pela verde (66 → 70) mostra que a verde pesa 4 a mais que a azul. A amarela é a mais pesada.",
+          "A verde": "A verde pesa 4 quilos a mais que a azul, mas a amarela pesa 10 a mais. Trocar a azul pela amarela aumenta 10 quilos, então a amarela pesa 10 a mais que a azul; trocar a azul pela verde (66 → 70) mostra que a verde pesa 4 a mais que a azul. A amarela é a mais pesada."
         }
       },
       {
@@ -580,7 +580,7 @@
         "id": "balancas-3-8",
         "skillId": "balancas",
         "familyId": "balancas:learn:ordenar",
-        "prompt": "Duda diz: 'o livro é mais pesado que o caderno, e o caderno é mais pesado que o livro'. O que há de errado?",
+        "prompt": "Debinha diz: 'o livro é mais pesado que o caderno, e o caderno é mais pesado que o livro'. O que há de errado?",
         "explanation": "Se A > B, então B não pode ser > A.",
         "hints": [
           "Leia de novo: o que a pergunta quer saber?",

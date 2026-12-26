@@ -1,7 +1,7 @@
 [
   {
     "id": "orientacao-espacial-1",
-    "version": 1,
+    "version": 2,
     "title": "Onde está?",
     "skillId": "orientacao-espacial",
     "objective": "Descrever posições com esquerda, direita, em cima, embaixo, entre e ao lado.",
@@ -38,12 +38,12 @@
         "id": "orientacao-espacial-1-2",
         "skillId": "orientacao-espacial",
         "familyId": "orientacao-espacial:learn:posicao",
-        "prompt": "Numa fila de 9 crianças, Tomás é o 4º da esquerda para a direita. Qual é a posição dele contando da direita para a esquerda?",
-        "explanation": "À direita de Tomás há 5 crianças; ele é o 6º pela direita. Conferindo: 4 + 6 = 9 + 1.",
+        "prompt": "Numa fila de 9 crianças, Dedé é o 4º da esquerda para a direita. Qual é a posição dele contando da direita para a esquerda?",
+        "explanation": "À direita de Dedé há 5 crianças; ele é o 6º pela direita. Conferindo: 4 + 6 = 9 + 1.",
         "hints": [
           "Leia de novo: o que a pergunta quer saber?",
           "Lembre o que a missão explicou. Para dizer onde algo está, usamos palavras de posição: à esquerda, à direita, em cima, embaixo, entre.",
-          "Veja como se resolve. À direita de Tomás há 5 crianças; ele é o 6º pela direita. Conferindo: 4 + 6 = 9 + 1."
+          "Veja como se resolve. À direita de Dedé há 5 crianças; ele é o 6º pela direita. Conferindo: 4 + 6 = 9 + 1."
         ],
         "purpose": "discovery",
         "domain": "common",
@@ -64,7 +64,7 @@
         "id": "orientacao-espacial-1-3",
         "skillId": "orientacao-espacial",
         "familyId": "orientacao-espacial:learn:posicao",
-        "prompt": "Ana está de frente para Bruno. Ana levanta a mão direita. Do ponto de vista de Bruno, a mão levantada está:",
+        "prompt": "Debinha está de frente para Dedé. Debinha levanta a mão direita. Do ponto de vista de Dedé, a mão levantada está:",
         "explanation": "Quando duas pessoas estão de frente, a direita de uma fica do lado da esquerda da outra.",
         "hints": [
           "Leia de novo: o que a pergunta quer saber?",
@@ -132,12 +132,12 @@
         "id": "orientacao-espacial-1-6",
         "skillId": "orientacao-espacial",
         "familyId": "orientacao-espacial:learn:posicao",
-        "prompt": "Luca olha para uma casa: a porta fica no meio, a janela azul à esquerda da porta e a janela verde à direita. Quem está dentro da casa, olhando para fora pela porta, vê a janela azul:",
-        "explanation": "De dentro, olhando para fora, a pessoa está virada ao contrário de Luca, então os lados trocam.",
+        "prompt": "Dedé olha para uma casa: a porta fica no meio, a janela azul à esquerda da porta e a janela verde à direita. Quem está dentro da casa, olhando para fora pela porta, vê a janela azul:",
+        "explanation": "De dentro, olhando para fora, a pessoa está virada ao contrário de Dedé, então os lados trocam.",
         "hints": [
           "Leia de novo: o que a pergunta quer saber?",
           "Lembre o que a missão explicou. Para dizer onde algo está, usamos palavras de posição: à esquerda, à direita, em cima, embaixo, entre.",
-          "Veja como se resolve. De dentro, olhando para fora, a pessoa está virada ao contrário de Luca, então os lados trocam."
+          "Veja como se resolve. De dentro, olhando para fora, a pessoa está virada ao contrário de Dedé, então os lados trocam."
         ],
         "purpose": "guided-practice",
         "domain": "common",
@@ -145,15 +145,15 @@
         "options": ["À sua esquerda", "À sua direita", "Atrás de si"],
         "answer": "À sua direita",
         "misconceptions": {
-          "À sua esquerda": "À esquerda é como Luca vê, de fora. De dentro, olhando para fora, a pessoa está virada ao contrário de Luca, então os lados trocam.",
-          "Atrás de si": "As janelas ficam na mesma parede da porta, não atrás. De dentro, olhando para fora, a pessoa está virada ao contrário de Luca, então os lados trocam."
+          "À sua esquerda": "À esquerda é como Dedé vê, de fora. De dentro, olhando para fora, a pessoa está virada ao contrário de Dedé, então os lados trocam.",
+          "Atrás de si": "As janelas ficam na mesma parede da porta, não atrás. De dentro, olhando para fora, a pessoa está virada ao contrário de Dedé, então os lados trocam."
         }
       },
       {
         "id": "orientacao-espacial-1-7",
         "skillId": "orientacao-espacial",
         "familyId": "orientacao-espacial:learn:posicao",
-        "prompt": "Em uma fila de 12 pessoas, Sara é a 5ª e Davi é o 9º, contando do mesmo lado. Quantas pessoas há entre os dois?",
+        "prompt": "Em uma fila de 12 pessoas, Debinha é a 5ª e Dedé é o 9º, contando do mesmo lado. Quantas pessoas há entre os dois?",
         "explanation": "Entre a 5ª e a 9ª estão a 6ª, a 7ª e a 8ª: 3 pessoas.",
         "hints": [
           "Leia de novo: o que a pergunta quer saber?",
@@ -171,7 +171,7 @@
         "misreads": [
           {
             "value": 4,
-            "feedback": "9 − 5 = 4 conta o Davi; entre os dois há 3."
+            "feedback": "9 − 5 = 4 conta Dedé; entre os dois há 3."
           }
         ]
       },
@@ -179,12 +179,12 @@
         "id": "orientacao-espacial-1-8",
         "skillId": "orientacao-espacial",
         "familyId": "orientacao-espacial:learn:posicao",
-        "prompt": "Numa mesa redonda com 6 lugares, seis amigos ocupam todos os lugares. Bia está de frente para Caio. Quantas pessoas há entre eles, de cada lado?",
-        "explanation": "Tirando Bia e Caio, sobram 4 amigos, 2 de cada lado.",
+        "prompt": "Numa mesa redonda com 6 lugares, seis amigos ocupam todos os lugares. Debinha está de frente para Dedé. Quantas pessoas há entre eles, de cada lado?",
+        "explanation": "Tirando Debinha e Dedé, sobram 4 amigos, 2 de cada lado.",
         "hints": [
           "Leia de novo: o que a pergunta quer saber?",
           "Lembre o que a missão explicou. Para dizer onde algo está, usamos palavras de posição: à esquerda, à direita, em cima, embaixo, entre.",
-          "Veja como se resolve. Tirando Bia e Caio, sobram 4 amigos, 2 de cada lado."
+          "Veja como se resolve. Tirando Debinha e Dedé, sobram 4 amigos, 2 de cada lado."
         ],
         "purpose": "independent-practice",
         "domain": "common",
@@ -192,8 +192,8 @@
         "options": ["1 de cada lado", "2 de cada lado", "3 de cada lado"],
         "answer": "2 de cada lado",
         "misconceptions": {
-          "3 de cada lado": "3 de cada lado daria 8 lugares. Tirando Bia e Caio, sobram 4 amigos, 2 de cada lado.",
-          "1 de cada lado": "1 de cada lado daria 4 lugares. Tirando Bia e Caio, sobram 4 amigos, 2 de cada lado."
+          "3 de cada lado": "3 de cada lado daria 8 lugares. Tirando Debinha e Dedé, sobram 4 amigos, 2 de cada lado.",
+          "1 de cada lado": "1 de cada lado daria 4 lugares. Tirando Debinha e Dedé, sobram 4 amigos, 2 de cada lado."
         }
       }
     ]
@@ -939,7 +939,7 @@
   },
   {
     "id": "orientacao-espacial-5",
-    "version": 1,
+    "version": 2,
     "title": "Mapas e instruções",
     "skillId": "orientacao-espacial",
     "objective": "Ler um mapa simples, seguir e criar instruções para chegar a um lugar.",
@@ -955,7 +955,7 @@
         "id": "orientacao-espacial-5-1",
         "skillId": "orientacao-espacial",
         "familyId": "orientacao-espacial:learn:mapa",
-        "prompt": "Num bairro de ruas retas, a escola fica 2 quarteirões ao norte e 3 a leste da casa de Iris. Se ela anda primeiro os 3 quarteirões a leste, para onde deve virar depois?",
+        "prompt": "Num bairro de ruas retas, a escola fica 2 quarteirões ao norte e 3 a leste da casa de Debinha. Se ela anda primeiro os 3 quarteirões a leste, para onde deve virar depois?",
         "explanation": "Olhando para o leste, o norte fica à esquerda.",
         "hints": [
           "Leia de novo: o que a pergunta quer saber?",
@@ -980,7 +980,7 @@
         "id": "orientacao-espacial-5-2",
         "skillId": "orientacao-espacial",
         "familyId": "orientacao-espacial:learn:mapa",
-        "prompt": "Da casa de Iris até a escola são 2 quarteirões ao norte e 3 a leste. Quantos quarteirões ela anda no mínimo, sem atalhos, seguindo as ruas?",
+        "prompt": "Da casa de Debinha até a escola são 2 quarteirões ao norte e 3 a leste. Quantos quarteirões ela anda no mínimo, sem atalhos, seguindo as ruas?",
         "explanation": "2 + 3 = 5 quarteirões, em qualquer ordem.",
         "hints": [
           "Leia de novo: o que a pergunta quer saber?",
@@ -1078,7 +1078,7 @@
         "id": "orientacao-espacial-5-6",
         "skillId": "orientacao-espacial",
         "familyId": "orientacao-espacial:learn:mapa",
-        "prompt": "Rui dá estas instruções: 'saia da porta, vire à direita e ande até a segunda rua'. Se a pessoa estiver de costas para a casa, vira para o lado errado. O que falta nas instruções?",
+        "prompt": "Dedé dá estas instruções: 'saia da porta, vire à direita e ande até a segunda rua'. Se a pessoa estiver de costas para a casa, vira para o lado errado. O que falta nas instruções?",
         "explanation": "Esquerda e direita dependem de para onde se olha.",
         "hints": [
           "Leia de novo: o que a pergunta quer saber?",
@@ -1296,7 +1296,7 @@
   },
   {
     "id": "orientacao-espacial-recuperacao-2",
-    "version": 1,
+    "version": 2,
     "title": "Localizar e mover: novo encontro 2",
     "skillId": "orientacao-espacial",
     "objective": "Aplicar três estratégias em situações novas e observar o que já consegue resolver sem pistas.",
@@ -1312,7 +1312,7 @@
         "id": "orientacao-espacial-recuperacao-2-1",
         "skillId": "orientacao-espacial",
         "familyId": "orientacao-espacial:learn:malha",
-        "prompt": "De uma marca no chão, Lia anda 6 passos para a frente, 2 para trás e 3 para a frente. Quantos passos à frente da marca ela termina?",
+        "prompt": "De uma marca no chão, Debinha anda 6 passos para a frente, 2 para trás e 3 para a frente. Quantos passos à frente da marca ela termina?",
         "explanation": "6 − 2 + 3 = 7.",
         "hints": [
           "Separe movimentos horizontais e verticais.",

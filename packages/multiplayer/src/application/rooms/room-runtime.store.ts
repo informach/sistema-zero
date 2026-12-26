@@ -1,4 +1,5 @@
 import { MULTIPLAYER_LIMITS_V1, type MultiplayerManifest } from '@sistemazero/core/multiplayer'
+import { TEAM_PREVIEW_HOSTING_POLICY_VERSION } from '@sistemazero/core/multiplayer/hosting-decision'
 import type { RoomOrigin } from '@sistemazero/core/multiplayer/room-origin'
 import type { SchoolRoomScope } from '@sistemazero/core/multiplayer/school-rooms'
 import { and, asc, desc, eq, gt, inArray, isNull, ne, or } from 'drizzle-orm'
@@ -113,6 +114,7 @@ const blobColumns = (row: {
 type Room = typeof rooms.$inferSelect
 
 export interface OpenedRoom {
+  readonly teamPreview?: true
   roomId: string
   generation: number
   authorProfileId: string
@@ -234,6 +236,9 @@ export class RoomRuntimeStore implements JournalStore {
         authorProfileId: room.authorProfileId,
         hostProfileId: room.hostProfileId,
         origin: roomOriginOf(room),
+        ...(room.policyVersion === TEAM_PREVIEW_HOSTING_POLICY_VERSION
+          ? { teamPreview: true as const }
+          : {}),
         manifest: room.manifest,
         rulesHash: room.rulesHash,
         kernelHash: room.kernelHash,
@@ -592,6 +597,9 @@ export class RoomRuntimeStore implements JournalStore {
           authorProfileId: claimed.authorProfileId,
           hostProfileId: claimed.hostProfileId,
           origin: roomOriginOf(claimed),
+          ...(claimed.policyVersion === TEAM_PREVIEW_HOSTING_POLICY_VERSION
+            ? { teamPreview: true as const }
+            : {}),
           manifest: claimed.manifest,
           rulesHash: claimed.rulesHash,
           kernelHash: claimed.kernelHash,

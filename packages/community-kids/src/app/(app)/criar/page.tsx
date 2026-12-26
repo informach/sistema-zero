@@ -76,7 +76,7 @@ export default async function CriarPage() {
     faixa === 'arquiteto' ? duvidasAbertas() : undefined,
   ])
   return (
-    <KidsBand tone="creme" innerClassName="flex flex-col gap-[calc(var(--fx-vao)*1.4)]">
+    <KidsBand tone="creme" innerClassName="flex flex-col gap-(--fx-vao)">
       {abertas[0] === 'estudio-completo' ? <StudioWarmup /> : null}
       <Criar
         frase={kidsPageCopy(faixa).create}

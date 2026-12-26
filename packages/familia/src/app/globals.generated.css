@@ -1,7 +1,8 @@
 /* Gerado por packages/ui/scripts/lesson-theme.mjs. Não editar.
- * Fontes SHA-256: 6724201d78de6ff3674dc3a6f7267ec3ba076fa4246a5fa26d01c884912f72ca
+ * Fontes SHA-256: b3fb9a18276cc47a24a6d2f6301fe60904dd522fc4f0329ee532c4bdee548af4
  */
 @import "tailwindcss";
+@import "./lesson-navigation.css";
 /* Tokens + @theme do Estúdio DENTRO do pipeline Tailwind (registra as cores sz para o
    @source GERAR as utilitárias bg-sz, text-sz, border-sz). Sem isto as classes do Studio
    ficam NO-OP e os modais e menus do editor de aula saem sem fundo nem cor (washed-out).

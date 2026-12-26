@@ -59,9 +59,9 @@ Duração estimada: 78 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 | 6 | “Botão no roxo: a azul e a roxa são verdadeiras.” | detalhe | O botão transparente passa ao pote roxo; as placas azul e roxa ganham um visto, a amarela um xis, e o teste sai da tabela. | só a voz da Helena | outros potes | testar o roxo |
 | 7 | “Botão no azul: só a placa roxa é verdadeira.” | detalhe | O botão transparente passa ao pote azul; só a placa roxa ganha um visto; o pote se abre com o botão dentro. | Debinha `comemorar` | outros potes | mostrar o resultado |
 | 8 | “Para saber quem fala a verdade, suponha um caso, confira todas as frases e veja se combina.” | medio | A tabela com os três testes, parada. | Helena `apresentar` (satisfeita) | desenho | nomear a ideia |
-| 9 | “Agora é a sua vez, com duas pistas e três bichos: gato, cachorro e peixe.” | medio (fusao) | Fusão para o palco do jogo da aula 32: a Ana, o Beto e o Caio de um lado e os três bichos do outro. | Helena `apresentar` (curiosa) | palco | ponte |
+| 9 | “Agora é a sua vez, com duas pistas e três bichos: gato, cachorro e peixe.” | medio (fusao) | Fusão para o palco do jogo da aula 32: a Debinha, o Dedé e o Júlio de um lado e os três bichos do outro. | Helena `apresentar` (curiosa) | palco | ponte |
 | 10 | “Qual pista você usa primeiro?” | conjunto | Ninguém sai do lugar. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
 
-**Último quadro:** a Ana, o Beto e o Caio do jogo longe dos três bichos, com as duas pistas à vista.
+**Último quadro:** a Debinha, o Dedé e o Júlio do jogo longe dos três bichos, com as duas pistas à vista.
 
 **Acervo usado:** `helena`, `dede-crianca`, `debinha-crianca`, cenário `sala-mesa`, objetos `pote-amarelo`, `pote-azul`, `pote-roxo`, `botao`, `placa-de-frase`, `tabela-de-pistas`, `bichos-do-jogo`. O que falta desenhar está no [README](README.md).

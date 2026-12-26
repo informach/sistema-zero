@@ -1,7 +1,7 @@
 [
   {
     "id": "contagem-inicial-1",
-    "version": 1,
+    "version": 2,
     "title": "Contar sem esquecer e sem repetir",
     "skillId": "contagem-inicial",
     "objective": "Contar objetos com uma ordem e contar de 2 em 2, de 5 em 5 e de 10 em 10.",
@@ -43,7 +43,7 @@
         "id": "contagem-inicial-1-2",
         "skillId": "contagem-inicial",
         "familyId": "contagem-inicial:learn:contar-em-grupos",
-        "prompt": "Lia contou os dedos de 4 mãos. Qual é a forma mais rápida de saber o total?",
+        "prompt": "Debinha contou os dedos de 4 mãos. Qual é a forma mais rápida de saber o total?",
         "explanation": "Cada mão tem 5 dedos; 4 mãos dão 20 dedos.",
         "hints": [
           "Leia de novo: o que a pergunta quer saber?",
@@ -94,7 +94,7 @@
         "id": "contagem-inicial-1-4",
         "skillId": "contagem-inicial",
         "familyId": "contagem-inicial:learn:contar-organizado",
-        "prompt": "Pedro quer contar as cadeiras de uma sala sem se perder. O que ele deve fazer?",
+        "prompt": "Dedé quer contar as cadeiras de uma sala sem se perder. O que ele deve fazer?",
         "explanation": "Uma ordem fixa evita pular ou repetir cadeiras.",
         "hints": [
           "Leia de novo: o que a pergunta quer saber?",
@@ -145,7 +145,7 @@
         "id": "contagem-inicial-1-6",
         "skillId": "contagem-inicial",
         "familyId": "contagem-inicial:learn:contar-em-grupos",
-        "prompt": "Ana contou as pernas de 4 cachorros e chegou a 16. Como ela pode conferir?",
+        "prompt": "Debinha contou as pernas de 4 cachorros e chegou a 16. Como ela pode conferir?",
         "explanation": "Cada cachorro tem 4 pernas; 4 grupos de 4 são 16.",
         "hints": [
           "Leia de novo: o que a pergunta quer saber?",
@@ -217,7 +217,7 @@
   },
   {
     "id": "contagem-inicial-2",
-    "version": 1,
+    "version": 2,
     "title": "Grupos e sobras",
     "skillId": "contagem-inicial",
     "objective": "Repartir uma quantidade em grupos iguais e descobrir quantos grupos se formam e o que sobra.",
@@ -233,7 +233,7 @@
         "id": "contagem-inicial-2-1",
         "skillId": "contagem-inicial",
         "familyId": "contagem-inicial:learn:repartir",
-        "prompt": "Bia tem 17 figurinhas e quer colar 5 em cada página. Quantas páginas ela completa?",
+        "prompt": "Debinha tem 17 figurinhas e quer colar 5 em cada página. Quantas páginas ela completa?",
         "explanation": "5, 10, 15: três páginas completas, e sobram 2 figurinhas.",
         "hints": [
           "Leia de novo: o que a pergunta quer saber?",
@@ -327,7 +327,7 @@
         "id": "contagem-inicial-2-5",
         "skillId": "contagem-inicial",
         "familyId": "contagem-inicial:learn:repartir",
-        "prompt": "Léo tem 26 balas e faz saquinhos de 8. Quantas balas sobram?",
+        "prompt": "Dedé tem 26 balas e faz saquinhos de 8. Quantas balas sobram?",
         "explanation": "3 saquinhos usam 24 balas; 26 − 24 = 2.",
         "hints": [
           "Leia de novo: o que a pergunta quer saber?",
@@ -353,7 +353,7 @@
         "id": "contagem-inicial-2-6",
         "skillId": "contagem-inicial",
         "familyId": "contagem-inicial:learn:repartir",
-        "prompt": "Marina tem 20 flores para 4 vasos iguais. Quantas flores vão em cada vaso?",
+        "prompt": "Debinha tem 20 flores para 4 vasos iguais. Quantas flores vão em cada vaso?",
         "explanation": "20 repartidas em 4 grupos iguais: 5 em cada.",
         "hints": [
           "Leia de novo: o que a pergunta quer saber?",
@@ -400,7 +400,7 @@
         "id": "contagem-inicial-2-8",
         "skillId": "contagem-inicial",
         "familyId": "contagem-inicial:learn:repartir",
-        "prompt": "João repartiu 18 bolinhas em grupos de 3 e depois em grupos de 6. Em qual caso formou mais grupos?",
+        "prompt": "Dedé repartiu 18 bolinhas em grupos de 3 e depois em grupos de 6. Em qual caso formou mais grupos?",
         "explanation": "Grupos de 3: 6 grupos. Grupos de 6: 3 grupos.",
         "hints": [
           "Leia de novo: o que a pergunta quer saber?",
@@ -425,7 +425,7 @@
   },
   {
     "id": "contagem-inicial-3",
-    "version": 1,
+    "version": 2,
     "title": "De quantas maneiras?",
     "skillId": "contagem-inicial",
     "objective": "Contar combinações simples com uma lista ou uma tabela.",
@@ -441,7 +441,7 @@
         "id": "contagem-inicial-3-1",
         "skillId": "contagem-inicial",
         "familyId": "contagem-inicial:learn:combinar",
-        "prompt": "Rui tem 2 camisetas (azul e verde) e 3 bermudas (preta, cinza e branca). De quantas maneiras ele pode se vestir?",
+        "prompt": "Dedé tem 2 camisetas (azul e verde) e 3 bermudas (preta, cinza e branca). De quantas maneiras ele pode se vestir?",
         "explanation": "Cada camiseta combina com as 3 bermudas: 3 + 3 = 6.",
         "hints": [
           "Leia de novo: o que a pergunta quer saber?",
@@ -514,12 +514,12 @@
         "id": "contagem-inicial-3-4",
         "skillId": "contagem-inicial",
         "familyId": "contagem-inicial:learn:combinar",
-        "prompt": "Três amigos, Ana, Bia e Caio, vão apertar as mãos uma vez cada dupla. Quantos apertos de mão acontecem?",
-        "explanation": "Ana e Bia, Ana e Caio, Bia e Caio: 3 duplas.",
+        "prompt": "Três pessoas, Debinha, Helena e Dedé, vão apertar as mãos uma vez cada dupla. Quantos apertos de mão acontecem?",
+        "explanation": "Debinha e Helena, Debinha e Dedé, Helena e Dedé: 3 duplas.",
         "hints": [
           "Leia de novo: o que a pergunta quer saber?",
           "Lembre o que a missão explicou. Para saber de quantas maneiras dá para combinar duas escolhas, junte cada opção de uma com todas as opções da outra.",
-          "Veja como se resolve. Ana e Bia, Ana e Caio, Bia e Caio: 3 duplas."
+          "Veja como se resolve. Debinha e Helena, Debinha e Dedé, Helena e Dedé: 3 duplas."
         ],
         "purpose": "guided-practice",
         "domain": "common",
@@ -527,8 +527,8 @@
         "options": ["6", "2", "3"],
         "answer": "3",
         "misconceptions": {
-          "2": "Faltou uma dupla: são 3 duplas diferentes. Ana e Bia, Ana e Caio, Bia e Caio: 3 duplas.",
-          "6": "6 conta cada aperto duas vezes; Ana com Bia é o mesmo aperto que Bia com Ana. Ana e Bia, Ana e Caio, Bia e Caio: 3 duplas."
+          "2": "Faltou uma dupla: são 3 duplas diferentes. Debinha e Helena, Debinha e Dedé, Helena e Dedé: 3 duplas.",
+          "6": "6 conta cada aperto duas vezes; Debinha com Helena é o mesmo aperto que Helena com Debinha. Debinha e Helena, Debinha e Dedé, Helena e Dedé: 3 duplas."
         }
       },
       {
@@ -963,7 +963,7 @@
   },
   {
     "id": "contagem-inicial-5",
-    "version": 1,
+    "version": 2,
     "title": "Contar para decidir",
     "skillId": "contagem-inicial",
     "objective": "Escolher a contagem certa em situações do dia a dia e explicar o resultado.",
@@ -1073,7 +1073,7 @@
         "id": "contagem-inicial-5-5",
         "skillId": "contagem-inicial",
         "familyId": "contagem-inicial:learn:decidir",
-        "prompt": "Uma escada tem 12 degraus. Duda sobe de 2 em 2 degraus. Quantos passos ela dá para chegar ao topo?",
+        "prompt": "Uma escada tem 12 degraus. Debinha sobe de 2 em 2 degraus. Quantos passos ela dá para chegar ao topo?",
         "explanation": "12 ÷ 2 = 6 passos.",
         "hints": [
           "Leia de novo: o que a pergunta quer saber?",
@@ -1120,12 +1120,12 @@
         "id": "contagem-inicial-5-7",
         "skillId": "contagem-inicial",
         "familyId": "contagem-inicial:learn:decidir",
-        "prompt": "Numa corrida, Téo chegou em 4º lugar e havia 5 pessoas atrás dele. Quantas pessoas correram?",
-        "explanation": "3 pessoas na frente, Téo e 5 atrás: 3 + 1 + 5 = 9.",
+        "prompt": "Numa corrida, Dedé chegou em 4º lugar e havia 5 pessoas atrás dele. Quantas pessoas correram?",
+        "explanation": "3 pessoas na frente, Dedé e 5 atrás: 3 + 1 + 5 = 9.",
         "hints": [
           "Leia de novo: o que a pergunta quer saber?",
           "Lembre o que a missão explicou. Em um problema de verdade, primeiro é preciso decidir o que contar: pessoas, grupos, espaços, maneiras.",
-          "Veja como se resolve. 3 pessoas na frente, Téo e 5 atrás: 3 + 1 + 5 = 9."
+          "Veja como se resolve. 3 pessoas na frente, Dedé e 5 atrás: 3 + 1 + 5 = 9."
         ],
         "purpose": "independent-practice",
         "domain": "common",
@@ -1138,7 +1138,7 @@
         "misreads": [
           {
             "value": 8,
-            "feedback": "Esqueceu de contar o próprio Téo."
+            "feedback": "Esqueceu de contar o próprio Dedé."
           }
         ]
       },

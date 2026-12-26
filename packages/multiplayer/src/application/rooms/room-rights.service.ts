@@ -1,4 +1,5 @@
 import type { MultiplayerErrorCode } from '@sistemazero/core/multiplayer'
+import { TEAM_PREVIEW_HOSTING_POLICY_VERSION } from '@sistemazero/core/multiplayer/hosting-decision'
 import type { HostingPolicy } from '../../domain/ports/hosting-policy.port'
 import type {
   PublicationVisibility,
@@ -118,7 +119,7 @@ export class RoomRightsService {
         origin: opened.origin,
         language: opened.manifest.engine.language,
         now,
-        ...(school ? { school } : {}),
+        ...(school ? { school } : opened.teamPreview ? { teamPreview: true } : {}),
       })
     } catch {
       return { kind: 'unavailable' }
@@ -127,6 +128,9 @@ export class RoomRightsService {
       return decision.reason === 'SERVICE_UNAVAILABLE'
         ? { kind: 'unavailable' }
         : { kind: 'denied', reason: 'access-ended' }
+    // A renovação não pode converter uma prévia em sala comum ou promover uma sala comum.
+    if ((decision.policyVersion === TEAM_PREVIEW_HOSTING_POLICY_VERSION) !== !!opened.teamPreview)
+      return { kind: 'denied', reason: 'access-ended' }
     // Um "permitido" que já vence agora não prova nada além do prazo atual.
     if (decision.accessEnd !== null && decision.accessEnd.getTime() <= now.getTime())
       return { kind: 'denied', reason: 'access-ended' }

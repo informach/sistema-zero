@@ -1,0 +1,488 @@
+{
+  "versao": 1,
+  "cenario": "clube-sala",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 229,
+      "y": 147,
+      "escala": 1.14
+    },
+    {
+      "id": "dede-crianca",
+      "x": 1677,
+      "y": 205,
+      "escala": 1.05
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "clube-detetive-cama-viagem",
+      "id": "cama",
+      "x": 512,
+      "y": 212,
+      "escala": 1,
+      "ate": {
+        "fala": "somar conta",
+        "offset": 0.3,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-blusa-0",
+      "id": "separada-0",
+      "x": 588,
+      "y": 367,
+      "escala": 1.46,
+      "de": {
+        "fala": "três camisetas",
+        "offset": 0.0,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "somar conta",
+        "offset": 0.3,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-detetive-blusa-1",
+      "id": "separada-1",
+      "x": 852,
+      "y": 367,
+      "escala": 1.46,
+      "de": {
+        "fala": "três camisetas",
+        "offset": 0.12,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "somar conta",
+        "offset": 0.3,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-detetive-blusa-2",
+      "id": "separada-2",
+      "x": 1116,
+      "y": 367,
+      "escala": 1.46,
+      "de": {
+        "fala": "três camisetas",
+        "offset": 0.24,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "somar conta",
+        "offset": 0.3,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-detetive-short-0",
+      "id": "avulsa-0",
+      "x": 719,
+      "y": 580,
+      "escala": 1.46,
+      "de": {
+        "fala": "duas bermudas",
+        "offset": 0.0,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "somar conta",
+        "offset": 0.3,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-detetive-short-1",
+      "id": "avulsa-1",
+      "x": 982,
+      "y": 580,
+      "escala": 1.46,
+      "de": {
+        "fala": "duas bermudas",
+        "offset": 0.15,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "somar conta",
+        "offset": 0.3,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-detetive-ideia-cinco",
+      "id": "ideia",
+      "x": 1164,
+      "y": 62,
+      "escala": 0.98,
+      "de": "montar cinco",
+      "ate": {
+        "fala": "somar conta",
+        "offset": 0.3,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-detetive-mala-pares",
+      "id": "mala",
+      "x": 542,
+      "y": 190,
+      "escala": 1,
+      "de": {
+        "fala": "somar conta",
+        "offset": 0.3,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-blusa-0",
+      "id": "modelo-0",
+      "x": 566,
+      "y": 339,
+      "escala": 0.94,
+      "de": {
+        "fala": "somar conta",
+        "offset": 0.3,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-blusa-1",
+      "id": "modelo-1",
+      "x": 566,
+      "y": 510,
+      "escala": 0.94,
+      "de": {
+        "fala": "somar conta",
+        "offset": 0.3,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-blusa-2",
+      "id": "modelo-2",
+      "x": 566,
+      "y": 681,
+      "escala": 0.94,
+      "de": {
+        "fala": "somar conta",
+        "offset": 0.3,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-short-0",
+      "id": "bermuda-0",
+      "x": 823,
+      "y": 195,
+      "escala": 0.78,
+      "de": {
+        "fala": "somar conta",
+        "offset": 0.3,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-short-1",
+      "id": "bermuda-1",
+      "x": 1107,
+      "y": 195,
+      "escala": 0.78,
+      "de": {
+        "fala": "somar conta",
+        "offset": 0.3,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-linha-roupa",
+      "id": "realce-0",
+      "x": 737,
+      "y": 324,
+      "escala": 1,
+      "de": "dois quatro",
+      "ate": "quatro seis",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-quantia-2",
+      "id": "total-0",
+      "x": 1330,
+      "y": 356,
+      "escala": 0.67,
+      "de": "dois quatro",
+      "ate": "monte a tabela",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-linha-roupa",
+      "id": "realce-1",
+      "x": 737,
+      "y": 495,
+      "escala": 1,
+      "de": "quatro seis",
+      "ate": "seis então",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-quantia-4",
+      "id": "total-1",
+      "x": 1330,
+      "y": 527,
+      "escala": 0.67,
+      "de": "quatro seis",
+      "ate": "monte a tabela",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-linha-roupa",
+      "id": "realce-2",
+      "x": 737,
+      "y": 666,
+      "escala": 1,
+      "de": "seis então",
+      "ate": "então quando",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-quantia-6",
+      "id": "total-2",
+      "x": 1330,
+      "y": 698,
+      "escala": 0.67,
+      "de": "seis então",
+      "ate": "monte a tabela",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-look-0-0",
+      "id": "par-roupa-0-0",
+      "x": 804,
+      "y": 330,
+      "escala": 0.92,
+      "de": "cada camiseta pode ir",
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-look-0-1",
+      "id": "par-roupa-0-1",
+      "x": 1088,
+      "y": 330,
+      "escala": 0.92,
+      "de": "cada bermuda",
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-look-1-0",
+      "id": "par-roupa-1-0",
+      "x": 804,
+      "y": 501,
+      "escala": 0.92,
+      "de": "quatro seis",
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-look-1-1",
+      "id": "par-roupa-1-1",
+      "x": 1088,
+      "y": 501,
+      "escala": 0.92,
+      "de": "quatro seis",
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-look-2-0",
+      "id": "par-roupa-2-0",
+      "x": 804,
+      "y": 672,
+      "escala": 0.92,
+      "de": "seis então",
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-look-2-1",
+      "id": "par-roupa-2-1",
+      "x": 1088,
+      "y": 672,
+      "escala": 0.92,
+      "de": "seis então",
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-linha-roupa",
+      "id": "linha-camiseta",
+      "x": 737,
+      "y": 324,
+      "escala": 1,
+      "de": "diga em voz alta",
+      "pulsar": ["primeira camiseta"]
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "aponta-look-0",
+      "x": 828,
+      "y": 454,
+      "escala": 0.92,
+      "de": "bermuda azul",
+      "ate": "também com a verde",
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "aponta-look-1",
+      "x": 1112,
+      "y": 454,
+      "escala": 0.92,
+      "de": "também com a verde",
+      "ate": "duas roupas diferentes",
+      "frente": true,
+      "seca": true
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "mala",
+      "plano": "detalhe",
+      "zoom": 1.44,
+      "centroX": 953,
+      "centroY": 510,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "somar conta",
+        "offset": 0.3,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "então quando",
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "dede-crianca",
+      "em": "oba",
+      "pose": "apresentar",
+      "segundos": 2.05,
+      "alvo": "cama"
+    },
+    {
+      "ator": "helena",
+      "em": "será que são cinco",
+      "pose": "pensar",
+      "segundos": 3.57,
+      "junto": true
+    },
+    {
+      "ator": "helena",
+      "em": "então quando",
+      "pose": "apresentar",
+      "segundos": 2.3,
+      "alvo": "mala"
+    },
+    {
+      "ator": "dede-crianca",
+      "em": "monte a tabela",
+      "pose": "apresentar",
+      "segundos": 1.57,
+      "alvo": "mala"
+    },
+    {
+      "ator": "helena",
+      "em": "diga em voz alta",
+      "pose": "escuta",
+      "segundos": 4.79,
+      "junto": true
+    },
+    {
+      "ator": "dede-crianca",
+      "em": "duas roupas diferentes",
+      "pose": "mostrar-dois",
+      "segundos": 1.68
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Dedé separa cinco peças em cima da cama.",
+      "ilustracao": "cama"
+    },
+    {
+      "acao": "A soma conta peças avulsas.",
+      "ilustracao": "ideia"
+    },
+    {
+      "acao": "Cada linha combina uma camiseta com duas bermudas.",
+      "ilustracao": "mala"
+    },
+    {
+      "acao": "A primeira linha mostra duas roupas com a camiseta amarela.",
+      "ilustracao": "linha-camiseta"
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "dede-crianca",
+      "fala": "Oba, dá para montar cinco roupas diferentes!",
+      "tomada": "fala-dede-exp-mat-7",
+      "retiming": [[0, 0], [0.52, 0.72], [0.78, 0.78], [1.05, 1.05]]
+    }
+  ],
+  "som": {
+    "ambiente": "jardim",
+    "volume": 0.38,
+    "efeitos": [
+      {
+        "em": "seis então",
+        "efeito": "madeira",
+        "volume": 0.15
+      }
+    ]
+  },
+  "tratamentoVoz": {
+    "sha256": "0ac73662104e955d77737dec68b9c16fe769ac7f4904c1dde769c3a0333101f7",
+    "tempos": [[4.4, 4.4], [5.4, 4.68], [5.47, 5.32], [5.63, 5.63]]
+  }
+}

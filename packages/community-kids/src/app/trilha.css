@@ -13,7 +13,7 @@
     border-radius: var(--fx-raio-carta);
     background: var(--kz-verde);
     box-shadow: 0 calc(var(--fx-relevo) + 1px) 0 var(--kz-verde-degrau);
-    color: #fff;
+    color: var(--kz-branco);
     font-weight: 800;
     font-size: var(--fx-texto);
     line-height: 1.35;
@@ -36,7 +36,7 @@
     gap: 0.5em;
     padding: 0.35em 1em;
     border-radius: 999px;
-    background: rgb(255 255 255 / 0.2);
+    background: var(--kz-vidro);
     font-weight: 900;
     font-size: max(0.8125rem, calc(var(--fx-apoio) * 0.8));
     letter-spacing: 0.05em;
@@ -66,14 +66,14 @@
     gap: 0.5rem;
   }
   .kz-trilha-alto__conta[data-estrelas] {
-    --kz-estrela-vazia: rgb(255 255 255 / 0.7);
+    --kz-estrela-vazia: var(--kz-vidro-estrela);
     --kz-estrela-lado: 2.375rem;
     flex: none;
     align-items: flex-end;
   }
   .kz-trilha-alto .kz-progresso__trilho {
     height: calc(var(--fx-ladrilho) * 0.4);
-    background: rgb(255 255 255 / 0.25);
+    background: var(--kz-vidro-forte);
   }
   @media (width < 40rem) {
     .kz-trilha-alto {
@@ -120,8 +120,8 @@
   /* ── O selo da etapa ── */
   .kz-etapa-selo {
     --kz-disco: var(--fx-selo);
-    --kz-aro: #d7dfeb;
-    --kz-aro-degrau: #aebbd0;
+    --kz-aro: var(--kz-etapa-aro);
+    --kz-aro-degrau: var(--kz-por-ganhar);
     position: relative;
     display: grid;
     flex: none;
@@ -136,7 +136,7 @@
     position: absolute;
     inset: 7%;
     border-radius: 50%;
-    background: #fff;
+    background: var(--kz-branco);
     content: "";
   }
   .kz-etapa-selo > :is(img, svg) {
@@ -186,14 +186,14 @@
     place-items: center;
     width: max(1.625rem, calc(var(--kz-disco) * 0.36));
     height: max(1.625rem, calc(var(--kz-disco) * 0.36));
-    border: max(3px, calc(var(--kz-disco) * 0.034)) solid #fff;
+    border: max(3px, calc(var(--kz-disco) * 0.034)) solid var(--kz-branco);
     border-radius: 50%;
     background: var(--kz-aro);
     box-shadow: 0 3px 0 var(--kz-aro-degrau);
-    color: #fff;
+    color: var(--kz-branco);
   }
   .kz-etapa-selo[data-estado="feita"] > .kz-etapa-selo__marca {
-    color: #7a4a00;
+    color: var(--kz-etapa-feita);
   }
   .kz-etapa-selo:not([data-estado]) > .kz-etapa-selo__marca {
     background: var(--sz-ink-muted);
@@ -349,7 +349,7 @@
     padding: 0.5em 0.95em;
     border-radius: 1rem;
     background: var(--sz-card);
-    box-shadow: 0 3px 0 rgb(15 23 42 / 0.06);
+    box-shadow: 0 3px 0 var(--kz-trilha-sombra);
     color: var(--sz-ink);
   }
   .kz-parada-nome__linha {
@@ -367,7 +367,7 @@
     padding: 2px 0.75em;
     border-radius: 999px;
     background: var(--kz-roxo);
-    color: #fff;
+    color: var(--kz-branco);
     font-weight: 800;
     font-size: 0.875rem;
     line-height: 1.4;
@@ -398,13 +398,13 @@
     left: 0;
     z-index: 0;
     fill: none;
-    stroke: #c9d5e6;
+    stroke: var(--kz-trilha-traco);
     stroke-linecap: round;
     stroke-linejoin: round;
     pointer-events: none;
   }
   .kz-caminho__faixa > path + path {
-    stroke: #fff;
+    stroke: var(--kz-branco);
   }
 
   /* ── O baú, parada do caminho ou linha da lista ── */
@@ -415,7 +415,7 @@
     place-items: center;
     width: var(--kz-bau-lado, var(--fx-selo));
     height: var(--kz-bau-lado, var(--fx-selo));
-    border: 2px dashed #b9c6d9;
+    border: 2px dashed var(--sz-card-step);
     border-radius: 50%;
     background: var(--sz-card);
     box-shadow: 0 3px 0 var(--sz-card-step);
@@ -547,12 +547,12 @@
     color: var(--kz-guardado-texto);
   }
   .kz-etapa-tipo--biblioteca {
-    background: color-mix(in srgb, var(--kz-roxo) 14%, #fff);
+    background: color-mix(in srgb, var(--kz-roxo) 14%, var(--kz-branco));
     color: var(--kz-roxo-degrau);
   }
   .kz-etapa-tipo--desafio {
     background: var(--kz-noite);
-    color: #fff;
+    color: var(--kz-branco);
   }
   /* ── As aulas do curso ── */
   .kz-aula-agora {

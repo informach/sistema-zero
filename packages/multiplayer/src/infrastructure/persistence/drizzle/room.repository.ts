@@ -1,4 +1,4 @@
-import { and, eq, inArray, lte } from 'drizzle-orm'
+import { and, eq, gt, inArray, lte, or } from 'drizzle-orm'
 import { rooms } from './schema'
 import { normalizedUuid, type RoomTransaction } from './transaction'
 
@@ -112,7 +112,15 @@ export class RoomRepository {
           eq(rooms.id, input.roomId),
           eq(rooms.generation, input.generation),
           eq(rooms.processId, input.processId),
-          inArray(rooms.status, ['lobby', 'running']),
+          // Durante a retomada o novo dono precisa gravar a prova antes de reabrir.
+          or(
+            inArray(rooms.status, ['lobby', 'running']),
+            and(
+              eq(rooms.status, 'recovering'),
+              gt(rooms.leaseUntil, input.now),
+              gt(rooms.recoveryDeadline, input.now),
+            ),
+          ),
         ),
       )
       .returning()

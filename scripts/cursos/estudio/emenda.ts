@@ -5,7 +5,6 @@ import { pathToFileURL } from 'node:url'
 import { EDISVG_APP } from '../lib/edisvg'
 import type { Entry } from './catalogo'
 import { read, sha, work } from './kit'
-import { recipe } from './receita'
 
 const HZ = 48000
 /** Volume em volta do corte, de 0 a 1, comparado com o ponto mais alto da tomada. */
@@ -21,7 +20,33 @@ export function volumeNoCorte(pcm: Buffer, segundo: number) {
 /** Acima disto há voz no corte. Pausas e finais de palavra ficam abaixo de 0,03. */
 export const VOZ_NO_CORTE = 0.04
 
+// Uma interjeição inteira pode ter sido marcada como pausa da voz guia.
+// Meça o intervalo preservado DEPOIS da limpeza, longe da palavra vizinha.
+export function falaNaPausa(pcm: Buffer, lado: 'antes' | 'depois', intervalo: number) {
+  const limite = Math.min(pcm.length / 2, Math.round(intervalo * HZ))
+  const janela = HZ / 100
+  let fortes = 0,
+    silencios = 0,
+    isolada = false
+  for (let i = 0; i + janela <= limite; i += janela) {
+    let soma = 0
+    for (let j = i; j < i + janela; j++) {
+      const pos = lado === 'antes' ? pcm.length - 2 - 2 * j : 2 * j
+      soma += pcm.readInt16LE(pos) ** 2
+    }
+    fortes = soma / janela > 655 ** 2 ? fortes + 1 : 0
+    if (fortes >= 9) isolada = true
+    // Se a voz alcança a palavra vizinha, pode ser o início de “Ah, Dedé!”.
+    // Só sinalize uma fala separada dela por ao menos 100 ms de silêncio.
+    silencios = soma / janela < 128 ** 2 ? silencios + 1 : 0
+    if (isolada && silencios >= 10) return true
+  }
+  return false
+}
+
 export async function emendasCortadas(e: Entry) {
+  // A validação de áudio PCM pode rodar sozinha. Só a montagem usa o repositório do ediSVG.
+  const { recipe } = await import('./receita')
   const r = recipe.parse(JSON.parse(read(e.file)))
   if (!r.dialogos.length) return []
   const { limparEmenda, tratarTomada } = await import('./voz')
@@ -29,16 +54,16 @@ export async function emendasCortadas(e: Entry) {
     pathToFileURL(join(EDISVG_APP, '../../packages/edi-speech/src/phones.ts')).href
   )
   const base = join(work, e.take)
-  const { phones, words } = alignment(JSON.parse(read(base + '.json')))
+  const { phones, words } = alignment(JSON.parse(read(`${base}.json`)))
   const raw = execFileSync(
     'ffmpeg',
-    ['-v', 'error', '-i', base + '.mp3', '-ar', `${HZ}`, '-ac', '1', '-f', 's16le', '-'],
+    ['-v', 'error', '-i', `${base}.mp3`, '-ar', `${HZ}`, '-ac', '1', '-f', 's16le', '-'],
     { maxBuffer: 64e6, windowsHide: true },
   )
   if (r.tratamentoVoz)
     tratarTomada(
       { raw, phones, words },
-      sha(await Bun.file(base + '.mp3').bytes()),
+      sha(await Bun.file(`${base}.mp3`).bytes()),
       r.tratamentoVoz,
     )
   const erros: string[] = []
@@ -51,19 +76,24 @@ export async function emendasCortadas(e: Entry) {
     const ate = Math.min(end + 0.09, (end + (depois?.start ?? raw.length / 2 / HZ)) / 2)
     const corte = (s: number) => Math.round(s * HZ) * 2
     const copia = (a: number, b?: number) => Buffer.from(raw.subarray(a, b))
+    const esquerda = copia(0, corte(de))
+    const direita = copia(corte(ate))
+    const intervaloAntes = de - (antes?.end ?? 0)
+    const intervaloDepois = (depois?.start ?? raw.length / 2 / HZ) - ate
+    const limpouAntes = limparEmenda(esquerda, 'antes', intervaloAntes)
+    const limpouDepois = limparEmenda(direita, 'depois', intervaloDepois)
     if (
-      antes &&
-      volumeNoCorte(raw, de) > VOZ_NO_CORTE &&
-      !limparEmenda(copia(0, corte(de)), 'antes', de - antes.end)
+      falaNaPausa(esquerda, 'antes', intervaloAntes) ||
+      falaNaPausa(direita, 'depois', intervaloDepois)
     )
+      erros.push(
+        `Possível voz guia na pausa junto a “${d.fala}” (${de.toFixed(2)}–${ate.toFixed(2)} s da tomada). Ouça a troca e confira o alinhamento.`,
+      )
+    if (antes && !limpouAntes && volumeNoCorte(raw, de) > VOZ_NO_CORTE)
       erros.push(
         `“${antes.text}”, antes de “${d.fala}”, sai cortada (${de.toFixed(2)} s da tomada)`,
       )
-    if (
-      depois &&
-      volumeNoCorte(raw, ate) > VOZ_NO_CORTE &&
-      !limparEmenda(copia(corte(ate)), 'depois', depois.start - ate)
-    )
+    if (depois && !limpouDepois && volumeNoCorte(raw, ate) > VOZ_NO_CORTE)
       erros.push(
         `“${depois.text}”, depois de “${d.fala}”, sai cortada (${ate.toFixed(2)} s da tomada)`,
       )

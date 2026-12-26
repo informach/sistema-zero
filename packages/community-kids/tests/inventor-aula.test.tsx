@@ -137,7 +137,7 @@ test('com a hipótese guardada, o teste só vai para o diário depois de uma mud
   view.rerender(
     <InventorInvestigacao {...props} verificacao={null} mudou aoMarcarMudanca={aoMarcarMudanca} />,
   )
-  expect(view.container.querySelector('[data-fx-teste-liberado]') !== null).toBe(true)
+  expect(view.container.querySelector('[data-teste-liberado]') !== null).toBe(true)
   view.rerender(
     <InventorInvestigacao
       {...props}

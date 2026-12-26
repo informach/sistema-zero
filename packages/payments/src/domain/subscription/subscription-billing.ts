@@ -19,6 +19,8 @@ export interface SubscriptionPaidCycleView {
 export interface SubscriptionBillingView {
   /** Projeção de leitura; a autoridade financeira é o CAS do Payment de origem. */
   fundingBusy?: boolean
+  /** Cancelar a renovação não resolve uma primeira cobrança ainda em análise. */
+  firstChargePending?: boolean
   nextExecution: string | null
   scheduleObservedAt: string | null
   paidPeriod: BillingPeriod | null

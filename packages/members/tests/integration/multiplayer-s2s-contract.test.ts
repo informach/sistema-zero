@@ -42,6 +42,7 @@ const asked: { path: string; status: number }[] = []
 let members: ReturnType<typeof Bun.serve>
 let membersUrl: URL
 
+let teamActive = true
 beforeAll(() => {
   const service = new MultiplayerHostingService({
     freeStudio: {
@@ -71,6 +72,8 @@ beforeAll(() => {
     resolveEdgeActor: resolveStudioFreeActor,
     sessions: { regular: async () => true, study: async () => true },
     standing: async () => true,
+    activeTeam: async (id) => id === ADULT && teamActive,
+    sleep: async () => {},
   })
   const people = new MultiplayerPlayPeopleService({
     publicNicknames: async (ids) =>
@@ -152,6 +155,35 @@ describe('MP-56: Multiplayer → Members (cliente real, rota real, HTTP de verda
     expect(decision.recheckAt?.getTime()).toBe(NOW.getTime() + 60 * 60_000)
   })
 
+  test('MP-24: a prévia Kids da própria conta reconfirma a equipe na retomada pelo contrato real', async () => {
+    const { policy: hosting } = policy()
+    const actor = actorFromGateway(
+      new Headers({
+        'x-auth-user-id': ADULT,
+        'x-auth-user-role': 'admin',
+        'x-auth-user-status': 'active',
+        'x-auth-regular-session-id': SESSION,
+      }),
+    )
+    const origin = { ...savedOf(ADULT), audience: 'kids' as const }
+    const input = { origin, language: 'javascript' as const, now: NOW }
+    expect(await hosting.authorizeRoom({ ...input, actor })).toMatchObject({
+      allowed: true,
+      policyVersion: 3,
+    })
+    expect(await hosting.authorizeContinuation({ ...input, teamPreview: true })).toMatchObject({
+      allowed: true,
+      policyVersion: 3,
+    })
+    teamActive = false
+    try {
+      expect(await hosting.authorizeContinuation({ ...input, teamPreview: true })).toMatchObject({
+        allowed: false,
+      })
+    } finally {
+      teamActive = true
+    }
+  })
   test('sem o Estúdio Completo, a sala não abre; o motivo do contrato chega ao serviço', async () => {
     const { policy: hosting } = policy()
     expect(

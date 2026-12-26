@@ -70,9 +70,8 @@ export function KidsBand({
     >
       <div
         className={cn(
-          // 48px de respiro vertical: o chip do cabeçalho e o primeiro cartão das faixas
-          // ficam a essa distância do topo nas telas-modelo (medido).
-          'mx-auto w-full px-(--fx-margem) py-10 md:py-12',
+          // As margens de cima e de baixo acompanham a mesma régua das laterais.
+          'mx-auto w-full px-(--fx-margem) pt-[calc(var(--fx-margem)*0.8)] pb-[calc(var(--fx-margem)*1.2)]',
           larga ? 'max-w-[85rem]' : 'max-w-(--kids-content-width)',
           innerClassName,
         )}

@@ -6,7 +6,7 @@ import {
   type AulaExpFruta,
   aulaExpGraficoTotal,
 } from '@sistemazero/core/activity-games/explorador/x2'
-import { BALOO, COR, em } from './m1-pecas'
+import { BALOO, COR, em, useRetrato } from './m1-pecas'
 import type { ExploradorGameProps } from './tipos'
 import {
   useX2Treme,
@@ -119,6 +119,9 @@ export function GraficoGame({
   onDecide,
   onSay,
 }: ExploradorGameProps<'aula_exp_grafico'>) {
+  const [ref, retrato] = useRetrato()
+  const dx = retrato ? -405 : 0
+  const dy = retrato ? 363 : 0
   const decide = onDecide ?? onPlay
   const parado = disabled || mode === 'still'
   const m1 = config.momento === 1
@@ -223,246 +226,260 @@ export function GraficoGame({
         }
 
   return (
-    <X2Area tema={T} label="A tabela e o gráfico das frutas">
-      <svg
-        aria-hidden="true"
-        width="1152"
-        height="552"
-        viewBox="0 0 1152 552"
-        style={{ ...em(0, 0), pointerEvents: 'none' }}
+    <div ref={ref} className="w-full min-w-0">
+      <X2Area
+        tema={T}
+        label="A tabela e o gráfico das frutas"
+        largura={retrato ? 714 : undefined}
+        altura={retrato ? 916 : undefined}
       >
-        <rect
-          x="420"
-          y="18"
-          width="458"
-          height="514"
-          rx="26"
-          fill="#fff"
-          stroke={T.edge}
-          strokeWidth="3"
-        />
-        {Array.from({ length: AULA_EXP_GRAFICO_MAX + 1 }, (_, k) => (
-          // biome-ignore lint/suspicious/noArrayIndexKey: as linhas da grade são fixas
-          <g key={k}>
-            <path
-              d={`M${BX[0] - 30} ${BASE - k * U} H${BX[2] + BW + 18}`}
-              stroke="#cfe3d8"
-              strokeWidth={k === 0 ? 3 : 2}
-            />
-            <text
-              x={BX[0] - 40}
-              y={BASE - k * U + 8}
-              textAnchor="end"
-              fontFamily="Nunito, sans-serif"
-              fontWeight="900"
-              fontSize="22"
-              fill="#46536e"
+        <svg
+          aria-hidden="true"
+          width="1152"
+          height="552"
+          viewBox="0 0 1152 552"
+          style={{ ...em(dx, dy), pointerEvents: 'none' }}
+        >
+          <rect
+            x="420"
+            y="18"
+            width="458"
+            height="514"
+            rx="26"
+            fill="#fff"
+            stroke={T.edge}
+            strokeWidth="3"
+          />
+          {Array.from({ length: AULA_EXP_GRAFICO_MAX + 1 }, (_, k) => (
+            // biome-ignore lint/suspicious/noArrayIndexKey: as linhas da grade são fixas
+            <g key={k}>
+              <path
+                d={`M${BX[0] - 30} ${BASE - k * U} H${BX[2] + BW + 18}`}
+                stroke="#cfe3d8"
+                strokeWidth={k === 0 ? 3 : 2}
+              />
+              <text
+                x={BX[0] - 40}
+                y={BASE - k * U + 8}
+                textAnchor="end"
+                fontFamily="Nunito, sans-serif"
+                fontWeight="900"
+                fontSize="22"
+                fill="#46536e"
+              >
+                {k}
+              </text>
+            </g>
+          ))}
+          {config.linhas.map((linha, i) => (
+            <g
+              key={linha.fruta}
+              transform={`translate(${(BX[i] ?? 0) + BW / 2 - 20} ${BASE + 6}) scale(.66)`}
             >
-              {k}
-            </text>
-          </g>
-        ))}
-        {config.linhas.map((linha, i) => (
-          <g
-            key={linha.fruta}
-            transform={`translate(${(BX[i] ?? 0) + BW / 2 - 20} ${BASE + 6}) scale(.66)`}
-          >
-            <Fruta fruta={linha.fruta} />
-          </g>
-        ))}
-      </svg>
-      {config.linhas.map((linha, i) => {
-        const viva = !m1 && i === chegam.linha && play.mais > 0
-        const somada = m1 && play.somadas.includes(i)
-        return (
-          <div
-            key={linha.fruta}
-            style={{
-              ...em(TX, LINHA_Y[i] ?? 0, TW, 100),
-              borderRadius: 22,
-              background: '#fff',
-              boxShadow:
-                somada || viva
-                  ? `0 0 0 4px ${X2_COR.certo}, 0 6px 0 4px ${X2_COR.certoEscuro}`
-                  : '0 0 0 3px #9cd1b5, 0 6px 0 3px #9cd1b5',
-              zIndex: 3,
-            }}
-          >
-            <svg width="66" height="66" viewBox="0 0 60 60" aria-hidden="true" style={em(14, 17)}>
               <Fruta fruta={linha.fruta} />
-            </svg>
-            <span style={{ ...X2_NUNITO, ...em(92, 36), fontSize: 24 }}>{nome(i)}</span>
-            <span
-              aria-live="polite"
+            </g>
+          ))}
+        </svg>
+        {config.linhas.map((linha, i) => {
+          const viva = !m1 && i === chegam.linha && play.mais > 0
+          const somada = m1 && play.somadas.includes(i)
+          return (
+            <div
+              key={linha.fruta}
               style={{
-                ...BALOO,
-                ...em(196, 8, 70),
-                textAlign: 'center',
-                fontSize: 62,
-                lineHeight: '84px',
-                color: T.deep,
-                animation: viva ? 'x2-pulsa .5s ease' : undefined,
+                ...em(TX, LINHA_Y[i] ?? 0, TW, 100),
+                borderRadius: 22,
+                background: '#fff',
+                boxShadow:
+                  somada || viva
+                    ? `0 0 0 4px ${X2_COR.certo}, 0 6px 0 4px ${X2_COR.certoEscuro}`
+                    : '0 0 0 3px #9cd1b5, 0 6px 0 3px #9cd1b5',
+                zIndex: 3,
               }}
             >
-              {valores[i]}
-            </span>
-            {!m1 && fase !== 'prever' ? (
-              <button
-                type="button"
-                aria-label={`Mais uma ${nome(i)}`}
-                disabled={parado}
-                onClick={() => maisUm(i)}
-                className="border-0 p-0 active:translate-y-1"
+              <svg width="66" height="66" viewBox="0 0 60 60" aria-hidden="true" style={em(14, 17)}>
+                <Fruta fruta={linha.fruta} />
+              </svg>
+              <span style={{ ...X2_NUNITO, ...em(92, 36), fontSize: 24 }}>{nome(i)}</span>
+              <span
+                aria-live="polite"
                 style={{
                   ...BALOO,
-                  ...em(278, 14, 86, 72),
-                  borderRadius: 20,
-                  background: T.main,
-                  color: '#fff',
-                  boxShadow: `0 6px 0 ${T.step}`,
-                  fontSize: 34,
-                  animation: treme === `mais-${i}` ? X2_TREME : undefined,
+                  ...em(196, 8, 70),
+                  textAlign: 'center',
+                  fontSize: 62,
+                  lineHeight: '84px',
+                  color: T.deep,
+                  animation: viva ? 'x2-pulsa .5s ease' : undefined,
                 }}
               >
-                +1
-              </button>
-            ) : null}
-          </div>
-        )
-      })}
-      <div
-        style={{
-          ...em(TX, 372, TW, 160),
-          borderRadius: 22,
-          background: !m1 && fase !== 'pergunta' ? '#eef2f7' : '#fff',
-          boxShadow: `0 0 0 3px ${T.edge}`,
-          zIndex: 3,
-        }}
-      >
-        <span style={{ ...X2_NUNITO, ...em(20, 14), fontSize: 22 }}>{total.nome}</span>
-        <span style={{ ...BALOO, ...em(20, 56, 250), fontSize: 30, color: '#46536e' }}>
-          {total.conta}
-        </span>
-        <span
-          aria-live="polite"
-          style={{
-            ...BALOO,
-            position: 'absolute',
-            right: 22,
-            top: 40,
-            fontSize: 76,
-            color: T.deep,
-            animation: marks.has('total') ? 'x2-pulsa .5s ease 2' : undefined,
-          }}
-        >
-          {total.valor}
-        </span>
-      </div>
-      {config.linhas.map((linha, i) => {
-        const h = (valores[i] ?? 0) * U
-        const somada = m1 && play.somadas.includes(i)
-        const prevista = !m1 && play.prevista === i && i === chegam.linha
-        const errada = marks.has(`barra-${i}`)
-        return (
-          <button
-            key={linha.fruta}
-            type="button"
-            aria-label={`Barra da ${nome(i)}`}
-            disabled={parado}
-            onClick={() => tocaBarra(i)}
-            className="border-0 p-0"
-            style={{
-              ...em(BX[i] ?? 0, BASE - h, BW, h),
-              borderRadius: '14px 14px 0 0',
-              background: COR_BARRA[linha.fruta],
-              boxShadow:
-                somada || prevista
-                  ? `0 0 0 5px ${X2_COR.certo}`
-                  : errada
-                    ? `0 0 0 5px ${COR.vermelho}`
-                    : '0 0 0 3px rgba(15,26,51,.25)',
-              zIndex: 4,
-              transition: 'top .45s ease, height .45s ease',
-              animation: treme === `barra-${i}` || errada ? X2_TREME : undefined,
-            }}
-          >
-            {somada || prevista ? <X2Certo style={{ left: 24, top: -58 }} /> : null}
-          </button>
-        )
-      })}
-      {!m1 && fase !== 'pergunta' ? (
+                {valores[i]}
+              </span>
+              {!m1 && fase !== 'prever' ? (
+                <button
+                  type="button"
+                  aria-label={`Mais uma ${nome(i)}`}
+                  disabled={parado}
+                  onClick={() => maisUm(i)}
+                  className="border-0 p-0 active:translate-y-1"
+                  style={{
+                    ...BALOO,
+                    ...(retrato ? em(273, 7, 94, 86) : em(278, 14, 86, 72)),
+                    borderRadius: 20,
+                    background: T.main,
+                    color: '#fff',
+                    boxShadow: `0 6px 0 ${T.step}`,
+                    fontSize: 34,
+                    animation: treme === `mais-${i}` ? X2_TREME : undefined,
+                  }}
+                >
+                  +1
+                </button>
+              ) : null}
+            </div>
+          )
+        })}
         <div
           style={{
-            ...em(896, 34, 230, 250),
-            borderRadius: 28,
-            background: '#fff',
-            boxShadow: '0 0 0 3px #ffc02e, 0 6px 0 3px #e8a317',
-            zIndex: 5,
+            ...em(retrato ? 421 : TX, retrato ? 34 : 372, retrato ? 270 : TW, 160),
+            borderRadius: 22,
+            background: !m1 && fase !== 'pergunta' ? '#eef2f7' : '#fff',
+            boxShadow: `0 0 0 3px ${T.edge}`,
+            zIndex: 3,
           }}
         >
-          <span style={{ ...X2_NUNITO, ...em(0, 16, 230), textAlign: 'center', fontSize: 22 }}>
-            chegaram
-          </span>
+          <span style={{ ...X2_NUNITO, ...em(20, 14), fontSize: 22 }}>{total.nome}</span>
           <span
             style={{
               ...BALOO,
-              ...em(0, 46, 230),
-              textAlign: 'center',
-              fontSize: 54,
-              color: T.deep,
+              ...em(16, 56, retrato ? 162 : 250),
+              fontSize: retrato ? 25 : 30,
+              color: '#46536e',
             }}
           >
-            {chegam.quantas}
+            {total.conta}
           </span>
-          {Array.from({ length: chegam.quantas }, (_, k) => (
-            <svg
-              // biome-ignore lint/suspicious/noArrayIndexKey: as frutas que chegam são fixas
-              key={k}
-              width="84"
-              height="84"
-              viewBox="0 0 60 60"
-              aria-hidden="true"
+          <span
+            aria-live="polite"
+            style={{
+              ...BALOO,
+              position: 'absolute',
+              right: retrato ? 16 : 22,
+              top: retrato ? 47 : 40,
+              fontSize: retrato ? 54 : 76,
+              color: T.deep,
+              animation: marks.has('total') ? 'x2-pulsa .5s ease 2' : undefined,
+            }}
+          >
+            {total.valor}
+          </span>
+        </div>
+        {config.linhas.map((linha, i) => {
+          const h = (valores[i] ?? 0) * U
+          const somada = m1 && play.somadas.includes(i)
+          const prevista = !m1 && play.prevista === i && i === chegam.linha
+          const errada = marks.has(`barra-${i}`)
+          return (
+            <button
+              key={linha.fruta}
+              type="button"
+              aria-label={`Barra da ${nome(i)}`}
+              disabled={parado}
+              onClick={() => tocaBarra(i)}
+              className="border-0 p-0"
               style={{
-                ...em(24 + k * 98 - (chegam.quantas > 2 ? 30 : 0), 124),
-                opacity: k < play.mais ? 0 : 1,
-                transition: 'opacity .5s ease',
+                ...em((BX[i] ?? 0) + dx, BASE + dy - h, BW, h),
+                borderRadius: '14px 14px 0 0',
+                background: COR_BARRA[linha.fruta],
+                boxShadow:
+                  somada || prevista
+                    ? `0 0 0 5px ${X2_COR.certo}`
+                    : errada
+                      ? `0 0 0 5px ${COR.vermelho}`
+                      : '0 0 0 3px rgba(15,26,51,.25)',
+                zIndex: 4,
+                transition: 'top .45s ease, height .45s ease',
+                animation: treme === `barra-${i}` || errada ? X2_TREME : undefined,
               }}
             >
-              <Fruta fruta={config.linhas[chegam.linha]?.fruta ?? 'banana'} />
-            </svg>
-          ))}
-        </div>
-      ) : null}
-      {fase === 'pergunta' ? (
-        <>
-          <span
-            aria-hidden="true"
+              {somada || prevista ? <X2Certo style={{ left: 24, top: -58 }} /> : null}
+            </button>
+          )
+        })}
+        {!m1 && fase !== 'pergunta' ? (
+          <div
             style={{
-              ...BALOO,
-              ...em(896, 38, 230),
-              textAlign: 'center',
-              fontSize: 28,
-              lineHeight: 1.1,
-              color: T.deep,
+              ...em(retrato ? 479 : 896, retrato ? 388 : 34, 230, 250),
+              borderRadius: 28,
+              background: '#fff',
+              boxShadow: '0 0 0 3px #ffc02e, 0 6px 0 3px #e8a317',
+              zIndex: 5,
             }}
           >
-            {m1 ? 'Qual é o total?' : 'E o total agora?'}
-          </span>
-          <X2Cartas
-            opcoes={config.cartas}
-            escolha={play.resposta}
-            marks={marks}
-            certa={passou}
-            disabled={parado}
-            onPick={(resposta) => decide({ ...play, resposta })}
-            tema={T}
-            coluna
-            largura={196}
-            altura={100}
-            style={{ left: 913, top: 124 }}
-          />
-        </>
-      ) : null}
-    </X2Area>
+            <span style={{ ...X2_NUNITO, ...em(0, 16, 230), textAlign: 'center', fontSize: 22 }}>
+              {play.mais ? (chegam.quantas - play.mais === 1 ? 'falta' : 'faltam') : 'chegaram'}
+            </span>
+            <span
+              style={{
+                ...BALOO,
+                ...em(0, 46, 230),
+                textAlign: 'center',
+                fontSize: 54,
+                color: T.deep,
+              }}
+            >
+              {chegam.quantas - play.mais}
+            </span>
+            {Array.from({ length: chegam.quantas }, (_, k) => (
+              <svg
+                // biome-ignore lint/suspicious/noArrayIndexKey: as frutas que chegam são fixas
+                key={k}
+                width="84"
+                height="84"
+                viewBox="0 0 60 60"
+                aria-hidden="true"
+                style={{
+                  ...em(24 + k * 98 - (chegam.quantas > 2 ? 30 : 0), 124),
+                  opacity: k < play.mais ? 0 : 1,
+                  transition: 'opacity .5s ease',
+                }}
+              >
+                <Fruta fruta={config.linhas[chegam.linha]?.fruta ?? 'banana'} />
+              </svg>
+            ))}
+          </div>
+        ) : null}
+        {fase === 'pergunta' ? (
+          <>
+            <span
+              aria-hidden="true"
+              style={{
+                ...BALOO,
+                ...em(retrato ? 479 : 896, retrato ? 397 : 38, 230),
+                textAlign: 'center',
+                fontSize: 28,
+                lineHeight: 1.1,
+                color: T.deep,
+              }}
+            >
+              {m1 ? 'Qual é o total?' : 'E o total agora?'}
+            </span>
+            <X2Cartas
+              opcoes={config.cartas}
+              escolha={play.resposta}
+              marks={marks}
+              certa={passou}
+              disabled={parado}
+              onPick={(resposta) => decide({ ...play, resposta })}
+              tema={T}
+              coluna
+              largura={196}
+              altura={100}
+              style={{ left: retrato ? 496 : 913, top: retrato ? 477 : 124 }}
+            />
+          </>
+        ) : null}
+      </X2Area>
+    </div>
   )
 }

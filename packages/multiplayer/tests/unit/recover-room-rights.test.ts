@@ -13,10 +13,11 @@ const ROOM = '0f1e2d3c-4b5a-4968-8776-a5b4c3d2e1f0'
 const KERNEL = 'k'.repeat(64)
 const NOW = Date.parse('2027-01-01T12:00:00Z')
 
-function setup(options: { accessEnd: number | null; recheck?: RightsRecheck }) {
+function setup(options: { teamPreview?: true; accessEnd: number | null; recheck?: RightsRecheck }) {
   const failed: string[] = []
   let journalRead = false
   const opened = {
+    teamPreview: options.teamPreview,
     roomId: ROOM,
     generation: 2,
     kernelHash: KERNEL,
@@ -72,6 +73,29 @@ function setup(options: { accessEnd: number | null; recheck?: RightsRecheck }) {
 }
 
 describe('retomada e o fim do direito', () => {
+  test('MP-24: a prévia exige prova nova antes de ler o diário, mesmo dentro do prazo', async () => {
+    for (const opt of [{}, { recheck: { kind: 'unavailable' as const } }]) {
+      const { service, failed, journalRead } = setup({
+        accessEnd: NOW + 600_000,
+        teamPreview: true,
+        ...opt,
+      })
+      expect((await service.recoverRoom(ROOM, 1)).status).toBe('closed')
+      expect(failed).toEqual(['access-ended'])
+      expect(journalRead()).toBe(false)
+    }
+    const { service, journalRead } = setup({
+      accessEnd: NOW + 600_000,
+      teamPreview: true,
+      recheck: {
+        kind: 'allowed',
+        accessEnd: new Date(NOW + 900_000),
+        recheckAt: new Date(NOW + 300_000),
+      },
+    })
+    await service.recoverRoom(ROOM, 1)
+    expect(journalRead()).toBe(true)
+  })
   test('passou de T durante a queda: fecha com access-ended, sem ler o diário', async () => {
     const { service, failed, journalRead } = setup({ accessEnd: NOW })
     expect(await service.recoverRoom(ROOM, 1)).toEqual({

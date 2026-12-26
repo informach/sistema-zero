@@ -49,7 +49,7 @@ createRoot(root).render(
           <main
             data-sz-pagina
             data-tela={tela}
-            className="flex h-dvh flex-col bg-background lg:pl-[17.5rem]"
+            className="flex h-dvh flex-col bg-background lg:pl-(--fx-menu)"
           >
             <CreatorPresentationProvider
               value={creatorPedagogicalPresentation(

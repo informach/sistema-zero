@@ -409,7 +409,7 @@
   },
   {
     "id": "contagem-casos-3",
-    "version": 1,
+    "version": 2,
     "title": "Arranjos e ordem",
     "skillId": "contagem-casos",
     "objective": "Contar filas e anagramas, com e sem restrições.",
@@ -519,12 +519,12 @@
         "id": "contagem-casos-3-5",
         "skillId": "contagem-casos",
         "familyId": "contagem-casos:learn:bloco-junto",
-        "prompt": "De quantas maneiras 4 pessoas podem sentar em fila se Ana e Beto querem ficar lado a lado?",
-        "explanation": "Junte Ana e Beto em um bloco: 3 blocos em 6 ordens, e o bloco tem 2 ordens internas: 6 × 2 = 12.",
+        "prompt": "De quantas maneiras 4 pessoas podem sentar em fila se Debinha e Dedé querem ficar lado a lado?",
+        "explanation": "Junte Debinha e Dedé em um bloco: 3 blocos em 6 ordens, e o bloco tem 2 ordens internas: 6 × 2 = 12.",
         "hints": [
           "Separe os dados da pergunta antes de calcular.",
           "Retome a ideia da missão. Quando a ordem importa, cada posição é uma etapa.",
-          "Confira cada etapa. Junte Ana e Beto em um bloco: 3 blocos em 6 ordens, e o bloco tem 2 ordens internas: 6 × 2 = 12."
+          "Confira cada etapa. Junte Debinha e Dedé em um bloco: 3 blocos em 6 ordens, e o bloco tem 2 ordens internas: 6 × 2 = 12."
         ],
         "purpose": "guided-practice",
         "domain": "common",
@@ -537,7 +537,7 @@
         "misreads": [
           {
             "value": 6,
-            "feedback": "Esqueceu que Ana e Beto podem trocar de lugar dentro do bloco."
+            "feedback": "Esqueceu que Debinha e Dedé podem trocar de lugar dentro do bloco."
           }
         ]
       },
@@ -670,7 +670,7 @@
           "Conecta a relação ao caso ou afirmação da atividade.",
           "Chega a uma conclusão explícita sem depender de autoridade ou opinião."
         ],
-        "sampleResponse": "Escolhendo em ordem há 5 × 4 = 20 possibilidades, mas a dupla Ana e Beto é a mesma que Beto e Ana. Cada dupla aparece 2 vezes na contagem ordenada, então o número de duplas é 20 ÷ 2 = 10."
+        "sampleResponse": "Escolhendo em ordem há 5 × 4 = 20 possibilidades, mas a dupla Debinha e Dedé é a mesma que Dedé e Debinha. Cada dupla aparece 2 vezes na contagem ordenada, então o número de duplas é 20 ÷ 2 = 10."
       }
     ]
   },
@@ -1284,7 +1284,7 @@
   },
   {
     "id": "contagem-casos-recuperacao-2",
-    "version": 1,
+    "version": 2,
     "title": "Contagem por casos: novo encontro 2",
     "skillId": "contagem-casos",
     "objective": "Aplicar três estratégias em situações novas e observar o que já consegue resolver sem pistas.",
@@ -1300,7 +1300,7 @@
         "id": "contagem-casos-recuperacao-2-1",
         "skillId": "contagem-casos",
         "familyId": "contagem-casos:learn:contagem-com-restricao",
-        "prompt": "Cinco pessoas diferentes disputam presidente e vice. Ana não pode ser presidente. Quantas duplas com cargos são possíveis?",
+        "prompt": "Cinco pessoas diferentes disputam presidente e vice. Debinha não pode ser presidente. Quantas duplas com cargos são possíveis?",
         "explanation": "Há 4 presidentes possíveis e, escolhido um, 4 vices: 16.",
         "hints": [
           "A restrição muda as opções de algumas posições.",

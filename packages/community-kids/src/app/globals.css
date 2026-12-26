@@ -36,10 +36,6 @@
 /* O design system no código: a régua das 7 faixas (`--fx-*`, em `[data-band]`) e as peças `kz-*`. */
 @import "@sistemazero/ui/kids/regua.css";
 @import "@sistemazero/ui/kids/pecas.css";
-/* A apresentação da Faísca (5–6 anos): peças `fx-*`, só nas telas dessa faixa. */
-/* As primitivas da Faísca (bloco, peça, balão, botão, Ouvir, carta, espera) moram no ui, para o
-   Estúdio desenhar as mesmas peças; o faisca.css vem depois (os modificadores por faixa). */
-@import "@sistemazero/ui/faixa-faisca.css";
 @import "./moldura.css";
 @import "./entrada.css";
 @import "./faisca.css";
@@ -47,7 +43,6 @@
 @import "./aula.css";
 @import "./arquiteto.css";
 @import "./trilha.css";
-@import "./explorador-aula.css";
 @import "./espaco.css";
 /* Componentes compartilhados (@sistemazero/ui + @sistemazero/member-shell) —
    o scanner do Tailwind v4 precisa VER as classes deles (sem isto renderizam pelados). */
@@ -79,40 +74,21 @@
 
    "Botões maiores" (`data-sz-large-controls`): os tokens da faixa sobem um degrau
    (`ui/src/kids/regua.css`) e as peças que medem por eles crescem junto, inclusive os controles das
-   ferramentas (`--sz-tool-hit`). Aqui ficam as peças com medida PRÓPRIA: cada uma vai ao toque da
-   faixa sem nunca ficar menor que a sua medida de sempre (`max()`), e a letra sobe 2px. Em camada,
-   para a utilitária de quem chama continuar valendo (era fora de camada e encolhia o `.fx-botao`
-   de 68px para 52px). O botão sem peça nenhuma ganha o toque da faixa com especificidade zero.
+   ferramentas (`--sz-tool-hit`). Aqui ficam os controles sem uma peça própria.
    ============================================================ */
 @layer components {
   :where([data-sz-large-controls="true"])
     :where(
       button,
-      a.sz-btn-gradient,
+      a.kz-botao,
       summary,
       select,
       input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="hidden"])
     ) {
     min-height: clamp(2.75rem, var(--fx-toque, 3.25rem), 4.25rem);
   }
-  :where([data-sz-large-controls="true"]) :where(button, a.sz-btn-gradient, select) {
+  :where([data-sz-large-controls="true"]) :where(button, a.kz-botao, select) {
     font-size: max(1rem, 1em);
-  }
-  [data-sz-large-controls="true"] .fx-botao {
-    min-height: max(var(--fx-toque, 4.25rem), 4.25rem);
-    font-size: calc(1.4rem + 2px);
-  }
-  [data-sz-large-controls="true"] .fx-botao.fx-botao--co {
-    min-height: max(var(--fx-toque, 3.25rem), 3.25rem);
-    font-size: calc(1.125rem + 2px);
-  }
-  [data-sz-large-controls="true"] .fx-botao.fx-botao--in {
-    min-height: max(var(--fx-toque, 3.125rem), 3.125rem);
-    font-size: calc(1.0625rem + 2px);
-  }
-  [data-sz-large-controls="true"] .aq-botao {
-    min-height: max(var(--fx-toque, 3.25rem), 3.25rem);
-    font-size: calc(1.0625rem + 2px);
   }
 }
 

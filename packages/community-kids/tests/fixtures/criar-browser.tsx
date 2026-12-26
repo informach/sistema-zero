@@ -21,6 +21,7 @@ import { Numeros } from '../../src/components/kids/moldura/numeros'
 import { PlatformSupports } from '../../src/components/kids/platform-supports'
 import type { CriacoesPorFerramenta } from '../../src/lib/criacoes-por-ferramenta'
 import type { AcervoItem } from '../../src/lib/home-data-read'
+import { PaginaComMenu } from './pagina-com-menu'
 
 /**
  * Criar, Minhas criações e as portas das ferramentas: `?faixa=<faixa>&tela=<criar|todas|ferramentas|
@@ -268,16 +269,15 @@ createRoot(root).render(
   <PecasDoKids>
     <AppRouterContext.Provider value={router}>
       <PlatformSupports band={faixa} viewerId={EU} readOnly={false}>
-        {/* O lugar do menu lateral no computador, para a página ter a largura do app. */}
-        <main data-sz-pagina data-tela={tela} className="min-h-dvh bg-background lg:pl-[17.5rem]">
+        <PaginaComMenu tela={tela} faixa={faixa} viewerId={EU} caminho="/criar">
           {tela === 'porta' ? (
             montar()
           ) : (
-            <KidsBand tone="creme" innerClassName="flex flex-col gap-[calc(var(--fx-vao)*1.4)]">
+            <KidsBand tone="creme" innerClassName="flex flex-col gap-(--fx-vao)">
               {montar()}
             </KidsBand>
           )}
-        </main>
+        </PaginaComMenu>
       </PlatformSupports>
     </AppRouterContext.Provider>
   </PecasDoKids>,

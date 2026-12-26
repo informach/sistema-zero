@@ -1,7 +1,7 @@
 [
   {
     "id": "medir-e-comparar-1",
-    "version": 1,
+    "version": 2,
     "title": "Maior, menor, mais comprido",
     "skillId": "medir-e-comparar",
     "objective": "Comparar comprimentos e medir com palmos, clipes e centímetros.",
@@ -43,7 +43,7 @@
         "id": "medir-e-comparar-1-2",
         "skillId": "medir-e-comparar",
         "familyId": "medir-e-comparar:learn:comprimento",
-        "prompt": "Ana mediu a mesa com o palmo e deu 8 palmos. O pai mediu e deu 5 palmos. Por que deu diferente?",
+        "prompt": "Debinha mediu a mesa com o palmo e deu 8 palmos. O pai mediu e deu 5 palmos. Por que deu diferente?",
         "explanation": "Unidades de tamanhos diferentes dão números diferentes.",
         "hints": [
           "Leia de novo: o que a pergunta quer saber?",
@@ -166,7 +166,7 @@
         "id": "medir-e-comparar-1-7",
         "skillId": "medir-e-comparar",
         "familyId": "medir-e-comparar:learn:comprimento",
-        "prompt": "Bia tem 120 centímetros de altura e Caio tem 115. Quantos centímetros Bia é mais alta?",
+        "prompt": "Debinha tem 120 centímetros de altura e Dedé tem 115. Quantos centímetros Debinha é mais alta?",
         "explanation": "120 − 115 = 5.",
         "hints": [
           "Leia de novo: o que a pergunta quer saber?",
@@ -421,7 +421,7 @@
   },
   {
     "id": "medir-e-comparar-3",
-    "version": 2,
+    "version": 3,
     "title": "Horas e dias",
     "skillId": "medir-e-comparar",
     "objective": "Ler horas cheias e meias horas e usar dias da semana e meses.",
@@ -552,7 +552,7 @@
         "id": "medir-e-comparar-3-6",
         "skillId": "medir-e-comparar",
         "familyId": "medir-e-comparar:learn:tempo",
-        "prompt": "Faltam 2 semanas para o aniversário da Lia. Quantos dias faltam?",
+        "prompt": "Faltam 2 semanas para o aniversário de Debinha. Quantos dias faltam?",
         "explanation": "7 + 7 = 14.",
         "hints": [
           "Leia de novo: o que a pergunta quer saber?",
@@ -683,7 +683,7 @@
   },
   {
     "id": "medir-e-comparar-4",
-    "version": 1,
+    "version": 2,
     "title": "Dinheiro de brincadeira",
     "skillId": "medir-e-comparar",
     "objective": "Somar moedas e notas, comparar preços e dar troco simples.",
@@ -699,7 +699,7 @@
         "id": "medir-e-comparar-4-1",
         "skillId": "medir-e-comparar",
         "familyId": "medir-e-comparar:learn:dinheiro",
-        "prompt": "Pedro tem 2 notas de 5 reais e 3 moedas de 1 real. Quantos reais ele tem?",
+        "prompt": "Dedé tem 2 notas de 5 reais e 3 moedas de 1 real. Quantos reais ele tem?",
         "explanation": "5 + 5 + 1 + 1 + 1 = 13.",
         "hints": [
           "Leia de novo: o que a pergunta quer saber?",
@@ -725,7 +725,7 @@
         "id": "medir-e-comparar-4-2",
         "skillId": "medir-e-comparar",
         "familyId": "medir-e-comparar:learn:dinheiro",
-        "prompt": "Um sorvete custa 4 reais. Lia paga com uma nota de 10 reais. Qual é o troco?",
+        "prompt": "Um sorvete custa 4 reais. Debinha paga com uma nota de 10 reais. Qual é o troco?",
         "explanation": "De 4 até 10 faltam 6.",
         "hints": [
           "Leia de novo: o que a pergunta quer saber?",
@@ -793,7 +793,7 @@
         "id": "medir-e-comparar-4-5",
         "skillId": "medir-e-comparar",
         "familyId": "medir-e-comparar:learn:dinheiro",
-        "prompt": "Rui tinha 20 reais e gastou 7. Quantos reais sobraram?",
+        "prompt": "Dedé tinha 20 reais e gastou 7. Quantos reais sobraram?",
         "explanation": "20 − 7 = 13.",
         "hints": [
           "Leia de novo: o que a pergunta quer saber?",
@@ -1295,7 +1295,7 @@
   },
   {
     "id": "medir-e-comparar-recuperacao-2",
-    "version": 1,
+    "version": 2,
     "title": "Medir e comparar: novo encontro 2",
     "skillId": "medir-e-comparar",
     "objective": "Aplicar três estratégias em situações novas e observar o que já consegue resolver sem pistas.",
@@ -1332,7 +1332,7 @@
         "id": "medir-e-comparar-recuperacao-2-2",
         "skillId": "medir-e-comparar",
         "familyId": "medir-e-comparar:learn:dinheiro",
-        "prompt": "Lia tem três moedas de R$ 1 e duas notas de R$ 5. Quantos reais tem ao todo?",
+        "prompt": "Debinha tem três moedas de R$ 1 e duas notas de R$ 5. Quantos reais tem ao todo?",
         "explanation": "3 + 10 = 13.",
         "hints": [
           "Some moedas e notas pelo valor de cada uma.",

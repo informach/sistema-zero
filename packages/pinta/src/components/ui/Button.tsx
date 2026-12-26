@@ -1,5 +1,5 @@
 import { useCreatorPresentation } from '@sistemazero/ui/creator-presentation'
-import { Instrumento, usePecasDoKids } from '@sistemazero/ui/kids'
+import { Botao, Instrumento, useDentroDaJanela, usePecasDoKids } from '@sistemazero/ui/kids'
 /**
  * Botão base do Pinta: alvos ≥44px (público kids), variantes por token
  * `pin-*`. CTA primário usa a pill "3D" de sombra dura (.pin-btn-3d, espelho
@@ -67,6 +67,25 @@ export function Button({
   /** React 19 entrega o `ref` como prop: ele segue no spread até o `<button>`. */
   ref?: Ref<HTMLButtonElement>
 }): JSX.Element {
+  const naJanela = useDentroDaJanela()
+  if (
+    naJanela &&
+    (variant === 'primary' ||
+      variant === 'danger' ||
+      (variant === 'outline' && props['aria-pressed'] == null))
+  ) {
+    return (
+      <Botao
+        {...props}
+        type={type ?? 'button'}
+        className={className}
+        icone={null}
+        papel={variant === 'primary' ? 'projeto' : variant === 'danger' ? 'tirar' : 'outro'}
+      >
+        {props.children}
+      </Botao>
+    )
+  }
   if (isPillVariant(variant)) {
     // A receita já traz foco, desabilitado e o toque; nada da base aqui.
     return (

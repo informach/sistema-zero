@@ -30,7 +30,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Quantos pares de símbolo e moldura dá para fazer? Monte cada um na tabela.",
+                "prompt": "Toque nos símbolos para completar as linhas. Quantos pares você fez?",
                 "hints": [
                   "Toque num símbolo: ele testa cada moldura. Depois troque o símbolo.",
                   "Conte os pares de uma linha. As outras linhas têm o mesmo tanto?"
@@ -66,7 +66,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "O par do cadeado não pode. Monte todos os outros pares.",
+                "prompt": "Complete as linhas. Quantos pares você fez sem a casa do cadeado?",
                 "hints": [
                   "Faça linha por linha. Pule só a casa do cadeado.",
                   "Conte os pares de cada linha."
@@ -99,11 +99,11 @@
             {
               "key": "desafio",
               "title": "Agora um desafio",
-              "rever": "No vídeo: eu escolho um sabor e testo cada cobertura. Só depois troco o sabor.",
+              "rever": "No vídeo: dois ou cinco, sozinhos, não chegam a seis. Juntos, já dão sete!",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Você tem uma nota de 2, uma de 5 e uma de 10. Que preços dá para pagar sem troco?",
+                "prompt": "Dá para pagar sem troco? Toque no preço e depois no grupo. Use cada nota só uma vez por preço.",
                 "hints": [
                   "Junte as notas duas a duas: 2 e 5, 2 e 10, 5 e 10.",
                   "Cada nota só pode ser usada uma vez."
@@ -112,6 +112,7 @@
                   "mechanic": "aula_exp_ano",
                   "quadro": {
                     "tipo": "separar",
+                    "notas": [2, 5, 10],
                     "itens": [
                       {
                         "texto": "7 reais"

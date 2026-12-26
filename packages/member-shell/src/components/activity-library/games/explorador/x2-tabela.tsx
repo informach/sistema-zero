@@ -8,7 +8,7 @@ import {
   aulaExpTabelaTotal,
 } from '@sistemazero/core/activity-games/explorador/x2'
 import type { ReactNode } from 'react'
-import { BALOO, COR, em } from './m1-pecas'
+import { BALOO, COR, em, useRetrato } from './m1-pecas'
 import type { ExploradorGameProps } from './tipos'
 import {
   useX2Treme,
@@ -130,15 +130,26 @@ export function TabelaGame({
   const passou = disabled && play.resposta === total
   const [treme, tremer] = useX2Treme()
   // As medidas do protótipo: 3 molduras em casas largas; 4, em casas mais estreitas.
-  const g = {
-    x0: 32,
-    top: 16,
-    cw: molduras.length <= 3 ? 150 : 108,
-    ch: simbolos.length >= 5 ? 78 : 96,
-    sw: 112,
-    hh: 66,
-    gap: 8,
-  }
+  const [ref, retrato] = useRetrato()
+  const g = retrato
+    ? {
+        x0: 12,
+        top: 10,
+        sw: 80,
+        hh: 54,
+        gap: 9,
+        cw: molduras.length === 3 ? 116 : 85,
+        ch: 78,
+      }
+    : {
+        x0: 32,
+        top: 16,
+        cw: molduras.length <= 3 ? 150 : 108,
+        ch: simbolos.length >= 5 ? 78 : 96,
+        sw: 112,
+        hh: 66,
+        gap: 8,
+      }
   const casaX = (j: number) => g.x0 + g.sw + g.gap + j * (g.cw + g.gap)
   const casaY = (i: number) => g.top + g.hh + g.gap + i * (g.ch + g.gap)
   const feita = (casa: number) => play.casas.includes(casa)
@@ -192,220 +203,256 @@ export function TabelaGame({
 
   const pz = Math.min(g.ch - 14, 66)
   return (
-    <X2Area tema={T} label="A tabela dos pares">
-      {molduras.map((m, j) => (
-        <div
-          key={m}
-          role="img"
-          aria-label={`Moldura ${NOME_MOLDURA[m]}`}
-          className="grid place-items-center"
-          style={{
-            ...em(casaX(j), g.top, g.cw, g.hh),
-            borderRadius: '18px 18px 8px 8px',
-            background: T.light,
-          }}
-        >
-          <svg width="50" height="50" viewBox="0 0 60 60" aria-hidden="true">
-            <Moldura m={m} cor={T.deep} w={5} />
-          </svg>
-        </div>
-      ))}
-      {simbolos.map((s, i) => {
-        const linhaCheia = molduras.every((_, j) => {
-          const casa = aulaExpTabelaCasa(config, i, j)
-          return casa === proibida || feita(casa)
-        })
-        const [d, fill, stroke] = SIMBOLO[s]
-        const icone = Math.min(60, g.ch - 14)
-        return (
-          <div key={s}>
-            <button
-              type="button"
-              aria-label={`Símbolo ${NOME_SIMBOLO[s]}: fazer a linha toda`}
-              disabled={parado}
-              onClick={() => tocaLinha(i)}
-              className="grid place-items-center border-0 p-0 active:translate-y-1"
-              style={{
-                ...em(g.x0, casaY(i), g.sw, g.ch),
-                borderRadius: '18px 8px 8px 18px',
-                background: linhaCheia ? '#d9efe4' : '#fff',
-                boxShadow: `0 0 0 3px ${T.edge}, 0 5px 0 3px ${T.edge}`,
-                zIndex: 5,
-                animation: treme === `linha-${i}` ? X2_TREME : undefined,
-              }}
-            >
-              <svg width={icone} height={icone} viewBox="0 0 24 24" aria-hidden="true">
-                <path d={d} fill={fill} stroke={stroke} strokeWidth="1.3" strokeLinejoin="round" />
-              </svg>
-            </button>
-            {molduras.map((m, j) => {
-              const casa = aulaExpTabelaCasa(config, i, j)
-              const on = feita(casa)
-              const ehUltima = casa === ultima
-              const vedada = casa === proibida
-              const pisca = vedada && marks.has('proibido')
-              const style = {
-                ...em(casaX(j), casaY(i), g.cw, g.ch),
-                borderRadius: 12,
-                zIndex: 4,
-                animation: treme === `casa-${casa}` ? X2_TREME : pisca ? X2_PISCA : undefined,
-              }
-              if (vedada)
+    <div ref={ref} className="w-full min-w-0">
+      <X2Area
+        tema={T}
+        label="A tabela dos pares"
+        largura={retrato ? 540 : undefined}
+        altura={retrato ? casaY(simbolos.length) + 126 : undefined}
+      >
+        {molduras.map((m, j) => (
+          <div
+            key={m}
+            role="img"
+            aria-label={`Moldura ${NOME_MOLDURA[m]}`}
+            className="grid place-items-center"
+            style={{
+              ...em(casaX(j), g.top, g.cw, g.hh),
+              borderRadius: '18px 18px 8px 8px',
+              background: T.light,
+            }}
+          >
+            <svg width="50" height="50" viewBox="0 0 60 60" aria-hidden="true">
+              <Moldura m={m} cor={T.deep} w={5} />
+            </svg>
+          </div>
+        ))}
+        {simbolos.map((s, i) => {
+          const linhaCheia = molduras.every((_, j) => {
+            const casa = aulaExpTabelaCasa(config, i, j)
+            return casa === proibida || feita(casa)
+          })
+          const [d, fill, stroke] = SIMBOLO[s]
+          const icone = Math.min(60, g.ch - 14)
+          return (
+            <div key={s}>
+              <button
+                type="button"
+                aria-label={`Símbolo ${NOME_SIMBOLO[s]}: fazer a linha toda`}
+                disabled={parado}
+                onClick={() => tocaLinha(i)}
+                className="grid place-items-center border-0 p-0 active:translate-y-1"
+                style={{
+                  ...em(g.x0, casaY(i), g.sw, g.ch),
+                  borderRadius: '18px 8px 8px 18px',
+                  background: linhaCheia ? '#d9efe4' : '#fff',
+                  boxShadow: `0 0 0 3px ${T.edge}, 0 5px 0 3px ${T.edge}`,
+                  zIndex: 5,
+                  animation: treme === `linha-${i}` ? X2_TREME : undefined,
+                }}
+              >
+                <svg width={icone} height={icone} viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d={d}
+                    fill={fill}
+                    stroke={stroke}
+                    strokeWidth="1.3"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              </button>
+              {molduras.map((m, j) => {
+                const casa = aulaExpTabelaCasa(config, i, j)
+                const on = feita(casa)
+                const ehUltima = casa === ultima
+                const vedada = casa === proibida
+                const pisca = vedada && marks.has('proibido')
+                const style = {
+                  ...em(casaX(j), casaY(i), g.cw, g.ch),
+                  borderRadius: 12,
+                  zIndex: 4,
+                  animation: treme === `casa-${casa}` ? X2_TREME : pisca ? X2_PISCA : undefined,
+                }
+                if (vedada)
+                  return (
+                    <button
+                      key={m}
+                      type="button"
+                      aria-label={`Par proibido: ${NOME_SIMBOLO[s]} no ${NOME_MOLDURA[m]}`}
+                      disabled={parado}
+                      onClick={() => tocaCasa(i, j)}
+                      className="grid place-items-center border-0 p-0"
+                      style={{
+                        ...style,
+                        background: COR.vermelhoClaro,
+                        boxShadow: '0 0 0 3px #e9a39d',
+                      }}
+                    >
+                      <svg
+                        width={g.cw - 8}
+                        height={g.ch - 8}
+                        viewBox={`0 0 ${g.cw - 8} ${g.ch - 8}`}
+                        aria-hidden="true"
+                      >
+                        <g
+                          opacity=".45"
+                          transform={`translate(${(g.cw - 8 - pz) / 2} ${(g.ch - 8 - pz) / 2}) scale(${pz / 60})`}
+                        >
+                          <Par s={s} m={m} />
+                        </g>
+                        <path
+                          d={`M14 12 L${g.cw - 22} ${g.ch - 20} M${g.cw - 22} 12 L14 ${g.ch - 20}`}
+                          stroke={COR.vermelho}
+                          strokeWidth="8"
+                          strokeLinecap="round"
+                        />
+                        <g transform={`translate(${g.cw - 40} ${g.ch - 42})`}>
+                          <rect
+                            x="2"
+                            y="12"
+                            width="26"
+                            height="20"
+                            rx="4"
+                            fill="#ffc02e"
+                            stroke={COR.tinta}
+                            strokeWidth="2.5"
+                          />
+                          <path
+                            d="M8 12 V8 a7 7 0 0 1 14 0 V12"
+                            stroke={COR.tinta}
+                            strokeWidth="3"
+                            fill="none"
+                          />
+                        </g>
+                      </svg>
+                    </button>
+                  )
                 return (
                   <button
                     key={m}
                     type="button"
-                    aria-label={`Par proibido: ${NOME_SIMBOLO[s]} no ${NOME_MOLDURA[m]}`}
+                    aria-label={`${NOME_SIMBOLO[s]} no ${NOME_MOLDURA[m]}`}
+                    aria-pressed={on}
                     disabled={parado}
                     onClick={() => tocaCasa(i, j)}
                     className="grid place-items-center border-0 p-0"
                     style={{
                       ...style,
-                      background: COR.vermelhoClaro,
-                      boxShadow: '0 0 0 3px #e9a39d',
+                      background: on ? '#f2faf6' : '#fff',
+                      boxShadow: ehUltima
+                        ? '0 0 0 4px #ffc02e'
+                        : on
+                          ? '0 0 0 3px #9cd1b5'
+                          : 'inset 0 0 0 3px #d6deea',
                     }}
                   >
-                    <svg
-                      width={g.cw - 8}
-                      height={g.ch - 8}
-                      viewBox={`0 0 ${g.cw - 8} ${g.ch - 8}`}
-                      aria-hidden="true"
-                    >
-                      <g
-                        opacity=".45"
-                        transform={`translate(${(g.cw - 8 - pz) / 2} ${(g.ch - 8 - pz) / 2}) scale(${pz / 60})`}
+                    {on ? (
+                      <svg
+                        width={pz}
+                        height={pz}
+                        viewBox="0 0 60 60"
+                        aria-hidden="true"
+                        style={{ animation: X2_APARECE }}
                       >
                         <Par s={s} m={m} />
-                      </g>
-                      <path
-                        d={`M14 12 L${g.cw - 22} ${g.ch - 20} M${g.cw - 22} 12 L14 ${g.ch - 20}`}
-                        stroke={COR.vermelho}
-                        strokeWidth="8"
-                        strokeLinecap="round"
-                      />
-                      <g transform={`translate(${g.cw - 40} ${g.ch - 42})`}>
-                        <rect
-                          x="2"
-                          y="12"
-                          width="26"
-                          height="20"
-                          rx="4"
-                          fill="#ffc02e"
-                          stroke={COR.tinta}
-                          strokeWidth="2.5"
-                        />
-                        <path
-                          d="M8 12 V8 a7 7 0 0 1 14 0 V12"
-                          stroke={COR.tinta}
-                          strokeWidth="3"
-                          fill="none"
-                        />
-                      </g>
-                    </svg>
+                      </svg>
+                    ) : null}
                   </button>
                 )
+              })}
+            </div>
+          )
+        })}
+        {marks.has('contas')
+          ? simbolos.map((s, i) => {
+              const n = molduras.filter(
+                (_, j) => aulaExpTabelaCasa(config, i, j) !== proibida,
+              ).length
               return (
-                <button
-                  key={m}
-                  type="button"
-                  aria-label={`${NOME_SIMBOLO[s]} no ${NOME_MOLDURA[m]}`}
-                  aria-pressed={on}
-                  disabled={parado}
-                  onClick={() => tocaCasa(i, j)}
-                  className="grid place-items-center border-0 p-0"
+                <span
+                  key={s}
+                  aria-hidden="true"
+                  className="grid place-items-center rounded-full"
                   style={{
-                    ...style,
-                    background: on ? '#f2faf6' : '#fff',
-                    boxShadow: ehUltima
-                      ? '0 0 0 4px #ffc02e'
-                      : on
-                        ? '0 0 0 3px #9cd1b5'
-                        : 'inset 0 0 0 3px #d6deea',
+                    ...BALOO,
+                    ...em(
+                      casaX(molduras.length) + (retrato ? 0 : 4),
+                      casaY(i) + (g.ch - 48) / 2,
+                      48,
+                      48,
+                    ),
+                    background: '#ffc02e',
+                    color: COR.tinta,
+                    fontSize: 28,
+                    zIndex: 6,
+                    animation: `x2-pulsa .6s ease-in-out ${(i * 0.25).toFixed(2)}s 2`,
                   }}
                 >
-                  {on ? (
-                    <svg
-                      width={pz}
-                      height={pz}
-                      viewBox="0 0 60 60"
-                      aria-hidden="true"
-                      style={{ animation: X2_APARECE }}
-                    >
-                      <Par s={s} m={m} />
-                    </svg>
-                  ) : null}
-                </button>
+                  {n}
+                </span>
               )
-            })}
-          </div>
-        )
-      })}
-      {marks.has('contas')
-        ? simbolos.map((s, i) => {
-            const n = molduras.filter((_, j) => aulaExpTabelaCasa(config, i, j) !== proibida).length
-            return (
-              <span
-                key={s}
-                aria-hidden="true"
-                className="grid place-items-center rounded-full"
-                style={{
-                  ...BALOO,
-                  ...em(casaX(molduras.length) + 4, casaY(i) + (g.ch - 48) / 2, 48, 48),
-                  background: '#ffc02e',
-                  color: COR.tinta,
-                  fontSize: 28,
-                  zIndex: 6,
-                  animation: `x2-pulsa .6s ease-in-out ${(i * 0.25).toFixed(2)}s 2`,
-                }}
-              >
-                {n}
-              </span>
-            )
-          })
-        : null}
-      <div
-        className="flex flex-col items-center justify-center"
-        style={{
-          ...em(696, 20, 420, 250),
-          gap: 6,
-          borderRadius: 28,
-          background: '#fff',
-          boxShadow: `0 0 0 3px ${T.edge}`,
-        }}
-      >
-        <span style={{ ...X2_NUNITO, fontSize: 20 }}>
-          {ultimoPar ? 'o par:' : 'toque numa casa'}
-        </span>
-        <svg width="170" height="170" viewBox="0 0 60 60" aria-hidden="true">
-          {ultimoPar ? <Par s={ultimoPar.s} m={ultimoPar.m} /> : null}
-        </svg>
-      </div>
-      {cheia ? (
-        <>
-          <span
-            aria-hidden="true"
-            style={{
-              ...BALOO,
-              ...em(696, 296, 420),
-              textAlign: 'center',
-              fontSize: 28,
-              color: T.deep,
-            }}
-          >
-            Quantos pares?
+            })
+          : null}
+        <div
+          className="flex items-center justify-center"
+          style={{
+            flexDirection: retrato ? 'row' : 'column',
+            ...(retrato ? em(12, casaY(simbolos.length) + 4, 516, 106) : em(696, 20, 420, 250)),
+            display: retrato && cheia ? 'none' : 'flex',
+            gap: 6,
+            borderRadius: 28,
+            background: '#fff',
+            boxShadow: `0 0 0 3px ${T.edge}`,
+          }}
+        >
+          <span style={{ ...X2_NUNITO, fontSize: retrato ? 26 : 24, color: T.deep }}>
+            {ultimoPar
+              ? `${maiuscula(NOME_SIMBOLO[ultimoPar.s])} no ${NOME_MOLDURA[ultimoPar.m]}`
+              : 'Toque em um símbolo'}
           </span>
-          <X2Cartas
-            opcoes={config.cartas}
-            escolha={play.resposta}
-            marks={marks}
-            certa={passou}
-            disabled={parado}
-            onPick={(resposta) => decide({ ...play, resposta })}
-            tema={T}
-            style={{ left: 698, top: 350 }}
-          />
-        </>
-      ) : null}
-    </X2Area>
+          {ultimoPar ? (
+            <svg
+              width={retrato ? 90 : 170}
+              height={retrato ? 90 : 170}
+              viewBox="0 0 60 60"
+              aria-hidden="true"
+            >
+              <Par s={ultimoPar.s} m={ultimoPar.m} />
+            </svg>
+          ) : null}
+        </div>
+        {cheia ? (
+          <>
+            <span
+              aria-hidden="true"
+              style={{
+                ...BALOO,
+                ...(retrato ? em(8, casaY(simbolos.length) + 18, 154) : em(696, 296, 420)),
+                lineHeight: 1.15,
+                textAlign: 'center',
+                fontSize: 28,
+                color: T.deep,
+              }}
+            >
+              Quantos pares?
+            </span>
+            <X2Cartas
+              opcoes={config.cartas}
+              escolha={play.resposta}
+              marks={marks}
+              certa={passou}
+              disabled={parado}
+              onPick={(resposta) => decide({ ...play, resposta })}
+              tema={T}
+              largura={retrato ? 104 : 130}
+              altura={retrato ? 90 : 110}
+              style={
+                retrato ? { left: 174, top: casaY(simbolos.length) + 10 } : { left: 698, top: 350 }
+              }
+            />
+          </>
+        ) : null}
+      </X2Area>
+    </div>
   )
 }

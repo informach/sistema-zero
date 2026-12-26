@@ -213,7 +213,7 @@
   },
   {
     "id": "tabelas-2",
-    "version": 1,
+    "version": 2,
     "title": "Totais e diferenças",
     "skillId": "tabelas",
     "objective": "Somar uma linha ou coluna, comparar totais e achar diferenças na tabela.",
@@ -276,12 +276,12 @@
         "id": "tabelas-2-3",
         "skillId": "tabelas",
         "familyId": "tabelas:learn:totais",
-        "prompt": "Pontos de um jogo em 3 rodadas: Ana 8, 6 e 9; Bia 7, 10 e 5. Quantos pontos Ana fez a mais que Bia no total?",
-        "explanation": "Ana: 23. Bia: 22. Diferença: 1.",
+        "prompt": "Pontos de um jogo em 3 rodadas: Debinha 8, 6 e 9; Helena 7, 10 e 5. Quantos pontos Debinha fez a mais que Helena no total?",
+        "explanation": "Debinha: 23. Helena: 22. Diferença: 1.",
         "hints": [
           "Leia de novo: o que a pergunta quer saber?",
           "Lembre o que a missão explicou. Somar uma linha diz o total daquele item; somar uma coluna diz o total daquela categoria.",
-          "Veja como se resolve. Ana: 23. Bia: 22. Diferença: 1."
+          "Veja como se resolve. Debinha: 23. Helena: 22. Diferença: 1."
         ],
         "purpose": "guided-practice",
         "domain": "mirim",
@@ -294,7 +294,7 @@
         "misreads": [
           {
             "value": 23,
-            "feedback": "23 é o total de Ana; a pergunta pede a diferença para Bia."
+            "feedback": "23 é o total de Debinha; a pergunta pede a diferença para Helena."
           }
         ]
       },
@@ -302,21 +302,21 @@
         "id": "tabelas-2-4",
         "skillId": "tabelas",
         "familyId": "tabelas:learn:totais",
-        "prompt": "Uma tabela de livros lidos: Caio 4 em março e 6 em abril; Duda 7 em março e 2 em abril. Quem leu mais nos dois meses?",
-        "explanation": "Caio: 4 + 6 = 10. Duda: 7 + 2 = 9.",
+        "prompt": "Uma tabela de livros lidos: Dedé 4 em março e 6 em abril; Debinha 7 em março e 2 em abril. Quem leu mais nos dois meses?",
+        "explanation": "Dedé: 4 + 6 = 10. Debinha: 7 + 2 = 9.",
         "hints": [
           "Leia de novo: o que a pergunta quer saber?",
           "Lembre o que a missão explicou. Somar uma linha diz o total daquele item; somar uma coluna diz o total daquela categoria.",
-          "Veja como se resolve. Caio: 4 + 6 = 10. Duda: 7 + 2 = 9."
+          "Veja como se resolve. Dedé: 4 + 6 = 10. Debinha: 7 + 2 = 9."
         ],
         "purpose": "guided-practice",
         "domain": "mirim",
         "type": "choice",
-        "options": ["Empataram", "Duda, porque leu 7 em março", "Caio, com 10 contra 9"],
-        "answer": "Caio, com 10 contra 9",
+        "options": ["Empataram", "Debinha, porque leu 7 em março", "Dedé, com 10 contra 9"],
+        "answer": "Dedé, com 10 contra 9",
         "misconceptions": {
-          "Duda, porque leu 7 em março": "Um mês bom não decide o total. Caio: 4 + 6 = 10. Duda: 7 + 2 = 9.",
-          "Empataram": "10 e 9 são diferentes. Caio: 4 + 6 = 10. Duda: 7 + 2 = 9."
+          "Debinha, porque leu 7 em março": "Um mês bom não decide o total. Dedé: 4 + 6 = 10. Debinha: 7 + 2 = 9.",
+          "Empataram": "10 e 9 são diferentes. Dedé: 4 + 6 = 10. Debinha: 7 + 2 = 9."
         }
       },
       {
@@ -700,7 +700,7 @@
   },
   {
     "id": "tabelas-4",
-    "version": 1,
+    "version": 2,
     "title": "Completar a tabela",
     "skillId": "tabelas",
     "objective": "Descobrir valores que faltam numa tabela usando totais e regras.",
@@ -945,7 +945,7 @@
         "id": "tabelas-4-10",
         "skillId": "tabelas",
         "familyId": "tabelas:learn:argumentacao-2",
-        "prompt": "Ana cresceu de 128 para 135 e Beto de 131 para 136. Explique por que Ana cresceu mais mesmo sendo mais baixa.",
+        "prompt": "Debinha cresceu de 128 para 135 e Dedé de 131 para 136. Explique por que Debinha cresceu mais mesmo sendo mais baixa.",
         "explanation": "Uma boa explicação diz qual ideia você usou, mostra um exemplo ou uma conta e termina respondendo à pergunta.",
         "hints": [
           "Comece dizendo qual ideia você usou.",
@@ -965,13 +965,13 @@
           "Mostra um exemplo ou uma conta.",
           "Termina respondendo à pergunta."
         ],
-        "sampleResponse": "Crescer é a diferença entre a altura de agora e a de antes. Ana: 135 − 128 = 7 centímetros. Beto: 136 − 131 = 5. Beto continua mais alto, mas Ana aumentou mais. Altura e crescimento são coisas diferentes."
+        "sampleResponse": "Crescer é a diferença entre a altura de agora e a de antes. Debinha: 135 − 128 = 7 centímetros. Dedé: 136 − 131 = 5. Dedé continua mais alto, mas Debinha aumentou mais. Altura e crescimento são coisas diferentes."
       }
     ]
   },
   {
     "id": "tabelas-5",
-    "version": 1,
+    "version": 2,
     "title": "Perguntas para a tabela",
     "skillId": "tabelas",
     "objective": "Responder perguntas que juntam mais de uma informação da tabela e julgar afirmações.",
@@ -987,21 +987,21 @@
         "id": "tabelas-5-1",
         "skillId": "tabelas",
         "familyId": "tabelas:learn:responder",
-        "prompt": "Tabela de altura em centímetros: Ana 128 no ano passado e 135 este ano; Beto 131 e 136. Quem cresceu mais?",
-        "explanation": "Ana: 135 − 128 = 7. Beto: 136 − 131 = 5.",
+        "prompt": "Tabela de altura em centímetros: Debinha 128 no ano passado e 135 este ano; Dedé 131 e 136. Quem cresceu mais?",
+        "explanation": "Debinha: 135 − 128 = 7. Dedé: 136 − 131 = 5.",
         "hints": [
           "Leia de novo: o que a pergunta quer saber?",
           "Lembre o que a missão explicou. Algumas perguntas precisam de mais de um número da tabela: comparar dois totais, achar quem cresceu mais, decidir se uma frase está certa.",
-          "Veja como se resolve. Ana: 135 − 128 = 7. Beto: 136 − 131 = 5."
+          "Veja como se resolve. Debinha: 135 − 128 = 7. Dedé: 136 − 131 = 5."
         ],
         "purpose": "discovery",
         "domain": "mirim",
         "type": "choice",
-        "options": ["Ana, 7 centímetros contra 5", "Empataram", "Beto, porque é o mais alto"],
-        "answer": "Ana, 7 centímetros contra 5",
+        "options": ["Debinha, 7 centímetros contra 5", "Empataram", "Dedé, porque é o mais alto"],
+        "answer": "Debinha, 7 centímetros contra 5",
         "misconceptions": {
-          "Beto, porque é o mais alto": "Ser o mais alto não é ter crescido mais. Ana: 135 − 128 = 7. Beto: 136 − 131 = 5.",
-          "Empataram": "7 e 5 são diferentes. Ana: 135 − 128 = 7. Beto: 136 − 131 = 5."
+          "Dedé, porque é o mais alto": "Ser o mais alto não é ter crescido mais. Debinha: 135 − 128 = 7. Dedé: 136 − 131 = 5.",
+          "Empataram": "7 e 5 são diferentes. Debinha: 135 − 128 = 7. Dedé: 136 − 131 = 5."
         }
       },
       {
@@ -1110,12 +1110,12 @@
         "id": "tabelas-5-6",
         "skillId": "tabelas",
         "familyId": "tabelas:learn:responder",
-        "prompt": "Tabela de idades: Ana 9, Bia 11, Caio 8, Duda 12. Daqui a 3 anos, qual será a soma das idades dos dois mais novos de hoje?",
-        "explanation": "Os mais novos são Caio (8) e Ana (9): daqui a 3 anos, 11 + 12 = 23.",
+        "prompt": "Tabela com a idade das árvores da praça, em anos: mangueira 9, jabuticabeira 11, pitangueira 8, goiabeira 12. Daqui a 3 anos, qual será a soma das idades das duas árvores mais novas de hoje?",
+        "explanation": "As mais novas são a pitangueira (8) e a mangueira (9): daqui a 3 anos, 11 + 12 = 23.",
         "hints": [
           "Leia de novo: o que a pergunta quer saber?",
           "Lembre o que a missão explicou. Algumas perguntas precisam de mais de um número da tabela: comparar dois totais, achar quem cresceu mais, decidir se uma frase está certa.",
-          "Veja como se resolve. Os mais novos são Caio (8) e Ana (9): daqui a 3 anos, 11 + 12 = 23."
+          "Veja como se resolve. As mais novas são a pitangueira (8) e a mangueira (9): daqui a 3 anos, 11 + 12 = 23."
         ],
         "purpose": "guided-practice",
         "domain": "mirim",
@@ -1128,7 +1128,7 @@
         "misreads": [
           {
             "value": 17,
-            "feedback": "17 é a soma de hoje; faltou somar 3 anos para cada um."
+            "feedback": "17 é a soma de hoje; faltou somar 3 anos para cada uma."
           }
         ]
       },

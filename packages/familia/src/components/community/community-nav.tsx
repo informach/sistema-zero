@@ -259,12 +259,19 @@ export function CommunityTopBar({
             aria-label="Início"
             className="flex shrink-0 items-center"
           >
-            <SystemLogo system="familia" surface="claro" priority className="w-[150px]" />
+            <SystemLogo
+              system="familia"
+              surface="claro"
+              priority
+              className="w-[150px] max-[440px]:w-[112px]"
+            />
           </Link>
         }
       >
         {gamification?.progress ? (
-          <StreakWidget gamification={gamification.progress} compact />
+          <div className="hidden min-[440px]:contents">
+            <StreakWidget gamification={gamification.progress} compact />
+          </div>
         ) : null}
         <Link
           href="/ajuda"

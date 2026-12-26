@@ -12,7 +12,7 @@ const fora = TELAS.filter((t) => !usadas.has(t.arq)).map((t) => t.arq); if (fora
 /* O Estúdio do Explorador inteiro numa página só, com o endereço da sugestão que a Helena aprovou (24/12/2026): é ali que ela confere como vai ficar.
    As pranchas saem das páginas 7, 7b e 9 desta faixa; o arquivo e o gerador de cada uma continuam os mesmos. */
 const JUNTO = { explorador: { id: 'sugestao', nome: '7c. Estúdio do Explorador, como vai ficar', depois: 'aula', fileiras: [
-  ['O Estúdio aberto em Criar', 'EdEstudio EdEstudioBlocos EdEstudioJogando'],
+  ['O Estúdio aberto em Criar', 'EdEstudio EdEstudioBlocos EdEstudioMudou EdEstudioJogando'],
   ['Dentro da aula, com o vídeo do lado', 'AulaEstudio ProjetoFalta ProjetoIsso'],
   ['Na aula, depois de tocar em Expandir: é a tela dos vídeos', 'GravaMesa GravaBlocos GravaRodando'],
   ['Verificar projeto, em tela cheia', 'GravaFalta GravaVerificou'],

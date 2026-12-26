@@ -90,6 +90,7 @@ export class SchoolHostingPolicy implements HostingPolicy {
   }
 
   async authorizeContinuation(input: {
+    readonly teamPreview?: true
     origin: SeatPolicyRoom['origin']
     language: 'javascript' | 'python'
     now: Date

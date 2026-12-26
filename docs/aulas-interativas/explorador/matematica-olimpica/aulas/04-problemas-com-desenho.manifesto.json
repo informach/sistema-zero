@@ -103,10 +103,10 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Lia está em oitavo na corrida. Ela passa três crianças. Use as setas para mostrar onde ela ficou.",
+                "prompt": "A Debinha está em oitavo na corrida. Ela passa três crianças. Use as setas para mostrar onde ela ficou.",
                 "hints": [
                   "Do oitavo para o sétimo, o número diminui. Toque na seta para a esquerda.",
-                  "Cada risquinho vale um lugar. Volte um lugar para cada criança que Lia passou."
+                  "Cada risquinho vale um lugar. Volte um lugar para cada criança que a Debinha passou."
                 ],
                 "config": {
                   "mechanic": "aula_exp_ano",
@@ -120,7 +120,7 @@
                     "saltos": [1],
                     "mostraAlvo": false
                   },
-                  "depois": "Lia ficou em 5º lugar. Quantas crianças ainda estão na frente dela?",
+                  "depois": "A Debinha ficou em 5º lugar. Quantas crianças ainda estão na frente dela?",
                   "cartas": ["3", "4", "5"]
                 },
                 "solution": {
@@ -131,7 +131,7 @@
                     "",
                     "O 5º lugar é o dela. Conte só quem está antes."
                   ],
-                  "explanation": "Isso! Do oitavo ao quinto, Lia passou três crianças. Na frente dela ficaram quatro."
+                  "explanation": "Isso! Do oitavo ao quinto, a Debinha passou três crianças. Na frente dela ficaram quatro."
                 }
               }
             }

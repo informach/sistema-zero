@@ -182,3 +182,28 @@ test('o histórico da família vai à rota própria do payments, sem o escopo na
     ['/payments/my', { query: { limit: 20, offset: 0 } }],
   ])
 })
+
+test('cancelar sem motivo aceita o stream vazio do proxy nas duas rotas sem ignorar JSON inválido', async () => {
+  const { routes, calls } = setup()
+  for (const route of [routes.paymentsMyFamilySubscription, routes.paymentsMySubscriptionCancel]) {
+    const empty = new Request('https://familia.example.invalid/api', {
+      method: 'DELETE',
+      headers: { 'content-type': 'application/json' },
+      body: new ReadableStream({
+        start(controller) {
+          controller.close()
+        },
+      }),
+    })
+    expect(empty.body).not.toBeNull()
+    expect(empty.headers.has('content-length')).toBe(false)
+    expect((await route.DELETE(empty, context())).status).toBe(200)
+    for (const value of ['{', ' ', 'null', ' '.repeat(1024) + '{}']) {
+      expect((await route.DELETE(request('DELETE', value), context())).status).toBe(400)
+    }
+  }
+  expect(calls).toEqual([
+    ['cancelFamilySubscription', [id, undefined]],
+    ['cancelMySubscription', [id, undefined]],
+  ])
+})

@@ -1,3 +1,4 @@
+import { JanelaDoEditor, useJanelaDoKids } from '@sistemazero/ui/kids'
 /**
  * Modal interno mínimo e acessível (cópia por valor do Dialog do Pinta): foco
  * vai para o card ao abrir (e volta ao acionador ao fechar), Esc fecha,
@@ -126,6 +127,7 @@ export function Dialog({
   const cardRef = useRef<HTMLDivElement>(null)
   const onCloseRef = useRef(onClose)
   const titleId = useId()
+  const kids = useJanelaDoKids()
 
   useEffect(() => {
     onCloseRef.current = onClose
@@ -162,6 +164,21 @@ export function Dialog({
   }, [open, returnFocusTo])
 
   if (!open) return null
+  if (kids)
+    return (
+      <JanelaDoEditor
+        ref={cardRef}
+        ferramenta="molda"
+        titulo={title}
+        id={titleId}
+        onFechar={onClose}
+        rotuloFechar={COPY.a11y.closeDialog}
+        aEsquerda
+        largura={spacious ? 'inteira' : wide ? 'larga' : 'comum'}
+      >
+        {children}
+      </JanelaDoEditor>
+    )
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-mld-scrim p-4">

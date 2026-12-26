@@ -136,6 +136,12 @@ const quadro = z.discriminatedUnion('tipo', [
   /** Levar cada item ao seu grupo. Com `pistas` e `unico`, vira o quadro de quem é quem. */
   z.strictObject({
     tipo: z.literal('separar'),
+    notas: z
+      .array(z.union([z.literal(2), z.literal(5), z.literal(10)]))
+      .min(1)
+      .max(3)
+      .readonly()
+      .optional(),
     itens,
     destinos: z.array(item).min(2).max(5).readonly(),
     pistas: z.array(xshortText).min(1).max(4).readonly().optional(),

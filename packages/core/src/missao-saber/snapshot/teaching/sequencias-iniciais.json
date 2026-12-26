@@ -209,7 +209,7 @@
   },
   {
     "id": "sequencias-iniciais-2",
-    "version": 1,
+    "version": 2,
     "title": "De 2 em 2, de 5 em 5",
     "skillId": "sequencias-iniciais",
     "objective": "Contar pulando de 2, de 5 e de 10 para a frente e para trás.",
@@ -366,7 +366,7 @@
         "id": "sequencias-iniciais-2-7",
         "skillId": "sequencias-iniciais",
         "familyId": "sequencias-iniciais:learn:pulos",
-        "prompt": "Rita guarda 5 moedas por dia. Depois de 6 dias, quantas moedas ela guardou?",
+        "prompt": "Debinha guarda 5 moedas por dia. Depois de 6 dias, quantas moedas ela guardou?",
         "explanation": "5, 10, 15, 20, 25, 30.",
         "hints": [
           "Leia de novo: o que a pergunta quer saber?",

@@ -1,7 +1,7 @@
 [
   {
     "id": "logica-n2-1",
-    "version": 1,
+    "version": 2,
     "title": "Verdade, mentira e contradição",
     "skillId": "logica-n2",
     "objective": "Testar hipóteses em frases de verdade e mentira até sobrar uma consistente.",
@@ -42,21 +42,21 @@
         "id": "logica-n2-1-2",
         "skillId": "logica-n2",
         "familyId": "logica-n2:learn:verdade-e-mentira",
-        "prompt": "Ana diz: 'Bia mente'. Bia diz: 'Ana e eu dizemos a verdade'. Quem diz a verdade?",
-        "explanation": "Se Bia dissesse a verdade, Ana também diria, mas Ana afirma que Bia mente: contradição. Então Bia mente e Ana acerta.",
+        "prompt": "Debinha diz: 'Helena mente'. Helena diz: 'Debinha e eu dizemos a verdade'. Quem diz a verdade?",
+        "explanation": "Se Helena dissesse a verdade, Debinha também diria, mas Debinha afirma que Helena mente: contradição. Então Helena mente e Debinha acerta.",
         "hints": [
           "Separe os dados da pergunta antes de calcular.",
           "Retome a ideia da missão. Quando alguém pode mentir, suponha uma hipótese e siga as consequências: se aparecer uma contradição, a hipótese cai.",
-          "Confira cada etapa. Se Bia dissesse a verdade, Ana também diria, mas Ana afirma que Bia mente: contradição. Então Bia mente e Ana acerta."
+          "Confira cada etapa. Se Helena dissesse a verdade, Debinha também diria, mas Debinha afirma que Helena mente: contradição. Então Helena mente e Debinha acerta."
         ],
         "purpose": "discovery",
         "domain": "canguru",
         "type": "choice",
-        "options": ["Só Bia", "Só Ana", "As duas"],
-        "answer": "Só Ana",
+        "options": ["Só Helena", "Só Debinha", "As duas"],
+        "answer": "Só Debinha",
         "misconceptions": {
-          "Só Bia": "Se só Bia dissesse a verdade, a frase dela exigiria que Ana também dissesse. Se Bia dissesse a verdade, Ana também diria, mas Ana afirma que Bia mente: contradição. Então Bia mente e Ana acerta.",
-          "As duas": "Se as duas dissessem a verdade, a frase de Ana seria falsa. Se Bia dissesse a verdade, Ana também diria, mas Ana afirma que Bia mente: contradição. Então Bia mente e Ana acerta."
+          "Só Helena": "Se só Helena dissesse a verdade, a frase dela exigiria que Debinha também dissesse. Se Helena dissesse a verdade, Debinha também diria, mas Debinha afirma que Helena mente: contradição. Então Helena mente e Debinha acerta.",
+          "As duas": "Se as duas dissessem a verdade, a frase de Debinha seria falsa. Se Helena dissesse a verdade, Debinha também diria, mas Debinha afirma que Helena mente: contradição. Então Helena mente e Debinha acerta."
         }
       },
       {
@@ -110,21 +110,21 @@
         "id": "logica-n2-1-5",
         "skillId": "logica-n2",
         "familyId": "logica-n2:learn:verdade-e-mentira",
-        "prompt": "Um detetive tem três suspeitos e sabe que exatamente um deles mente. Léo diz: 'Foi Max'. Max diz: 'Não fui eu'. Nina diz: 'Foi Léo'. Quem é o culpado?",
-        "explanation": "Léo e Max se contradizem, então o único mentiroso está entre eles e Nina fala a verdade: o culpado é Léo. Confere: Léo mente, Max e Nina falam a verdade.",
+        "prompt": "Um detetive tem três suspeitos e sabe que exatamente um deles mente. Dedé diz: 'Foi Júlio'. Júlio diz: 'Não fui eu'. Debinha diz: 'Foi Dedé'. Quem é o culpado?",
+        "explanation": "Dedé e Júlio se contradizem, então o único mentiroso está entre eles e Debinha fala a verdade: o culpado é Dedé. Confere: Dedé mente, Júlio e Debinha falam a verdade.",
         "hints": [
           "Separe os dados da pergunta antes de calcular.",
           "Retome a ideia da missão. Quando alguém pode mentir, suponha uma hipótese e siga as consequências: se aparecer uma contradição, a hipótese cai.",
-          "Confira cada etapa. Léo e Max se contradizem, então o único mentiroso está entre eles e Nina fala a verdade: o culpado é Léo. Confere: Léo mente, Max e Nina falam a verdade."
+          "Confira cada etapa. Dedé e Júlio se contradizem, então o único mentiroso está entre eles e Debinha fala a verdade: o culpado é Dedé. Confere: Dedé mente, Júlio e Debinha falam a verdade."
         ],
         "purpose": "guided-practice",
         "domain": "canguru",
         "type": "choice",
-        "options": ["Max", "Léo", "Nina"],
-        "answer": "Léo",
+        "options": ["Júlio", "Dedé", "Debinha"],
+        "answer": "Dedé",
         "misconceptions": {
-          "Max": "Se fosse Max, Max e Nina estariam mentindo: dois mentirosos. Léo e Max se contradizem, então o único mentiroso está entre eles e Nina fala a verdade: o culpado é Léo. Confere: Léo mente, Max e Nina falam a verdade.",
-          "Nina": "Se fosse Nina, Léo e Nina estariam mentindo: dois mentirosos. Léo e Max se contradizem, então o único mentiroso está entre eles e Nina fala a verdade: o culpado é Léo. Confere: Léo mente, Max e Nina falam a verdade."
+          "Júlio": "Se fosse Júlio, Júlio e Debinha estariam mentindo: dois mentirosos. Dedé e Júlio se contradizem, então o único mentiroso está entre eles e Debinha fala a verdade: o culpado é Dedé. Confere: Dedé mente, Júlio e Debinha falam a verdade.",
+          "Debinha": "Se fosse Debinha, Dedé e Debinha estariam mentindo: dois mentirosos. Dedé e Júlio se contradizem, então o único mentiroso está entre eles e Debinha fala a verdade: o culpado é Dedé. Confere: Dedé mente, Júlio e Debinha falam a verdade."
         }
       },
       {
@@ -206,7 +206,7 @@
   },
   {
     "id": "logica-n2-2",
-    "version": 1,
+    "version": 2,
     "title": "Tabelas de possibilidades",
     "skillId": "logica-n2",
     "objective": "Organizar pistas em uma tabela e eliminar até restar uma configuração.",
@@ -222,21 +222,21 @@
         "id": "logica-n2-2-1",
         "skillId": "logica-n2",
         "familyId": "logica-n2:learn:tabela-logica",
-        "prompt": "Três amigos, Caio, Duda e Eli, têm um cachorro, um gato e um peixe, um animal cada. Caio não tem o gato, Duda tem o peixe. Quem tem o gato?",
-        "explanation": "Duda tem o peixe; Caio não tem o gato, então tem o cachorro; sobra o gato para Eli.",
+        "prompt": "Três pessoas, Dedé, Debinha e Júlio, têm um cachorro, um gato e um peixe, um animal cada. Dedé não tem o gato, Debinha tem o peixe. Quem tem o gato?",
+        "explanation": "Debinha tem o peixe; Dedé não tem o gato, então tem o cachorro; sobra o gato para Júlio.",
         "hints": [
           "Separe os dados da pergunta antes de calcular.",
           "Retome a ideia da missão. Quando há várias pessoas e várias características, uma tabela com X e V evita esquecer pistas.",
-          "Confira cada etapa. Duda tem o peixe; Caio não tem o gato, então tem o cachorro; sobra o gato para Eli."
+          "Confira cada etapa. Debinha tem o peixe; Dedé não tem o gato, então tem o cachorro; sobra o gato para Júlio."
         ],
         "purpose": "discovery",
         "domain": "canguru",
         "type": "choice",
-        "options": ["Duda", "Caio", "Eli"],
-        "answer": "Eli",
+        "options": ["Debinha", "Dedé", "Júlio"],
+        "answer": "Júlio",
         "misconceptions": {
-          "Caio": "A pista diz que Caio não tem o gato. Duda tem o peixe; Caio não tem o gato, então tem o cachorro; sobra o gato para Eli.",
-          "Duda": "Duda tem o peixe. Duda tem o peixe; Caio não tem o gato, então tem o cachorro; sobra o gato para Eli."
+          "Dedé": "A pista diz que Dedé não tem o gato. Debinha tem o peixe; Dedé não tem o gato, então tem o cachorro; sobra o gato para Júlio.",
+          "Debinha": "Debinha tem o peixe. Debinha tem o peixe; Dedé não tem o gato, então tem o cachorro; sobra o gato para Júlio."
         }
       },
       {
@@ -264,21 +264,21 @@
         "id": "logica-n2-2-3",
         "skillId": "logica-n2",
         "familyId": "logica-n2:learn:tabela-logica",
-        "prompt": "Em uma corrida, Ana chegou antes de Bia, Bia não foi a última, e Caio chegou depois de Dani. Se são quatro corredores, quem chegou por último?",
-        "explanation": "Bia não é a última e Ana está antes dela; Caio está depois de Dani. Só Caio pode ser o último.",
+        "prompt": "Em uma corrida, Debinha chegou antes de Helena, Helena não foi a última, e Dedé chegou depois de Júlio. Se são quatro corredores, quem chegou por último?",
+        "explanation": "Helena não é a última e Debinha está antes dela; Dedé está depois de Júlio. Só Dedé pode ser o último.",
         "hints": [
           "Separe os dados da pergunta antes de calcular.",
           "Retome a ideia da missão. Quando há várias pessoas e várias características, uma tabela com X e V evita esquecer pistas.",
-          "Confira cada etapa. Bia não é a última e Ana está antes dela; Caio está depois de Dani. Só Caio pode ser o último."
+          "Confira cada etapa. Helena não é a última e Debinha está antes dela; Dedé está depois de Júlio. Só Dedé pode ser o último."
         ],
         "purpose": "guided-practice",
         "domain": "canguru",
         "type": "choice",
-        "options": ["Bia", "Caio", "Dani"],
-        "answer": "Caio",
+        "options": ["Helena", "Dedé", "Júlio"],
+        "answer": "Dedé",
         "misconceptions": {
-          "Bia": "A pista diz que Bia não foi a última. Bia não é a última e Ana está antes dela; Caio está depois de Dani. Só Caio pode ser o último.",
-          "Dani": "Dani chegou antes de Caio, então não é a última. Bia não é a última e Ana está antes dela; Caio está depois de Dani. Só Caio pode ser o último."
+          "Helena": "A pista diz que Helena não foi a última. Helena não é a última e Debinha está antes dela; Dedé está depois de Júlio. Só Dedé pode ser o último.",
+          "Júlio": "Júlio chegou antes de Dedé, então não é o último. Helena não é a última e Debinha está antes dela; Dedé está depois de Júlio. Só Dedé pode ser o último."
         }
       },
       {
@@ -353,33 +353,33 @@
         "id": "logica-n2-2-7",
         "skillId": "logica-n2",
         "familyId": "logica-n2:learn:tabela-logica",
-        "prompt": "Cinco pessoas sentam em uma mesa redonda. Ana está imediatamente à esquerda de Bia e imediatamente à direita de Caio. Quem está imediatamente à direita de Ana?",
-        "explanation": "'Ana à esquerda de Bia' significa que Bia está à direita de Ana; 'à direita de Caio' põe Caio à esquerda de Ana.",
+        "prompt": "Cinco pessoas sentam em uma mesa redonda. Debinha está imediatamente à esquerda de Helena e imediatamente à direita de Dedé. Quem está imediatamente à direita de Debinha?",
+        "explanation": "'Debinha à esquerda de Helena' significa que Helena está à direita de Debinha; 'à direita de Dedé' põe Dedé à esquerda de Debinha.",
         "hints": [
           "Separe os dados da pergunta antes de calcular.",
           "Retome a ideia da missão. Quando há várias pessoas e várias características, uma tabela com X e V evita esquecer pistas.",
-          "Confira cada etapa. 'Ana à esquerda de Bia' significa que Bia está à direita de Ana; 'à direita de Caio' põe Caio à esquerda de Ana."
+          "Confira cada etapa. 'Debinha à esquerda de Helena' significa que Helena está à direita de Debinha; 'à direita de Dedé' põe Dedé à esquerda de Debinha."
         ],
         "purpose": "independent-practice",
         "domain": "canguru",
         "type": "choice",
-        "options": ["Não dá para saber", "Bia", "Caio"],
-        "answer": "Bia",
+        "options": ["Não dá para saber", "Helena", "Dedé"],
+        "answer": "Helena",
         "misconceptions": {
-          "Caio": "Caio está à esquerda de Ana. 'Ana à esquerda de Bia' significa que Bia está à direita de Ana; 'à direita de Caio' põe Caio à esquerda de Ana.",
-          "Não dá para saber": "As duas pistas determinam os vizinhos de Ana. 'Ana à esquerda de Bia' significa que Bia está à direita de Ana; 'à direita de Caio' põe Caio à esquerda de Ana."
+          "Dedé": "Dedé está à esquerda de Debinha. 'Debinha à esquerda de Helena' significa que Helena está à direita de Debinha; 'à direita de Dedé' põe Dedé à esquerda de Debinha.",
+          "Não dá para saber": "As duas pistas determinam os vizinhos de Debinha. 'Debinha à esquerda de Helena' significa que Helena está à direita de Debinha; 'à direita de Dedé' põe Dedé à esquerda de Debinha."
         }
       },
       {
         "id": "logica-n2-2-8",
         "skillId": "logica-n2",
         "familyId": "logica-n2:learn:tabela-logica",
-        "prompt": "Em um torneio de 4 jogadores, cada um jogou contra os outros uma vez, sem empates. Ana venceu 3 partidas e Bia venceu 2. Quantas partidas Caio e Dani venceram juntos?",
-        "explanation": "São 6 partidas; 3 + 2 = 5 vitórias já contadas; sobra 1 para Caio e Dani juntos.",
+        "prompt": "Em um torneio de 4 jogadores, cada um jogou contra os outros uma vez, sem empates. Debinha venceu 3 partidas e Helena venceu 2. Quantas partidas Dedé e Júlio venceram juntos?",
+        "explanation": "São 6 partidas; 3 + 2 = 5 vitórias já contadas; sobra 1 para Dedé e Júlio juntos.",
         "hints": [
           "Separe os dados da pergunta antes de calcular.",
           "Retome a ideia da missão. Quando há várias pessoas e várias características, uma tabela com X e V evita esquecer pistas.",
-          "Confira cada etapa. São 6 partidas; 3 + 2 = 5 vitórias já contadas; sobra 1 para Caio e Dani juntos."
+          "Confira cada etapa. São 6 partidas; 3 + 2 = 5 vitórias já contadas; sobra 1 para Dedé e Júlio juntos."
         ],
         "purpose": "independent-practice",
         "domain": "canguru",
@@ -400,7 +400,7 @@
   },
   {
     "id": "logica-n2-3",
-    "version": 1,
+    "version": 2,
     "title": "Dedução em cadeia",
     "skillId": "logica-n2",
     "objective": "Encadear implicações e usar o que é impossível para achar o que é certo.",
@@ -441,7 +441,7 @@
         "id": "logica-n2-3-2",
         "skillId": "logica-n2",
         "familyId": "logica-n2:learn:encadear-implicacoes",
-        "prompt": "Sabe-se que: se Pedro estuda, passa; Pedro não passou. Então:",
+        "prompt": "Sabe-se que: se Dedé estuda, passa; Dedé não passou. Então:",
         "explanation": "Se tivesse estudado, teria passado; como não passou, não estudou.",
         "hints": [
           "Separe os dados da pergunta antes de calcular.",
@@ -452,13 +452,13 @@
         "domain": "canguru",
         "type": "choice",
         "options": [
-          "Pedro não estudou",
+          "Dedé não estudou",
           "Não dá para concluir nada",
-          "Pedro estudou, mas a prova era difícil"
+          "Dedé estudou, mas a prova era difícil"
         ],
-        "answer": "Pedro não estudou",
+        "answer": "Dedé não estudou",
         "misconceptions": {
-          "Pedro estudou, mas a prova era difícil": "A frase garante que estudar leva a passar; não passar exclui ter estudado. Se tivesse estudado, teria passado; como não passou, não estudou.",
+          "Dedé estudou, mas a prova era difícil": "A frase garante que estudar leva a passar; não passar exclui ter estudado. Se tivesse estudado, teria passado; como não passou, não estudou.",
           "Não dá para concluir nada": "A contrapositiva permite concluir. Se tivesse estudado, teria passado; como não passou, não estudou."
         }
       },
@@ -492,7 +492,7 @@
         "id": "logica-n2-3-4",
         "skillId": "logica-n2",
         "familyId": "logica-n2:learn:encadear-implicacoes",
-        "prompt": "Todos os alunos de uma turma que jogam xadrez também jogam damas. João joga damas. Podemos concluir que:",
+        "prompt": "Todos os alunos de uma turma que jogam xadrez também jogam damas. Dedé joga damas. Podemos concluir que:",
         "explanation": "A regra só diz que xadrez implica damas; damas não implica xadrez.",
         "hints": [
           "Separe os dados da pergunta antes de calcular.",
@@ -502,11 +502,11 @@
         "purpose": "guided-practice",
         "domain": "canguru",
         "type": "choice",
-        "options": ["João não joga xadrez", "João joga xadrez", "Nada sobre João jogar xadrez"],
-        "answer": "Nada sobre João jogar xadrez",
+        "options": ["Dedé não joga xadrez", "Dedé joga xadrez", "Nada sobre Dedé jogar xadrez"],
+        "answer": "Nada sobre Dedé jogar xadrez",
         "misconceptions": {
-          "João joga xadrez": "Jogar damas é consequência, não causa, de jogar xadrez. A regra só diz que xadrez implica damas; damas não implica xadrez.",
-          "João não joga xadrez": "Nada impede João de jogar os dois. A regra só diz que xadrez implica damas; damas não implica xadrez."
+          "Dedé joga xadrez": "Jogar damas é consequência, não causa, de jogar xadrez. A regra só diz que xadrez implica damas; damas não implica xadrez.",
+          "Dedé não joga xadrez": "Nada impede Dedé de jogar os dois. A regra só diz que xadrez implica damas; damas não implica xadrez."
         }
       },
       {
@@ -564,12 +564,12 @@
         "id": "logica-n2-3-7",
         "skillId": "logica-n2",
         "familyId": "logica-n2:learn:encadear-implicacoes",
-        "prompt": "Cinco amigos têm idades diferentes, entre 10 e 14 anos. Bia é mais velha que Caio e mais nova que Ana. Dani é a mais nova. Se Eli tem 12 anos, quantos anos tem Bia?",
-        "explanation": "Dani tem 10. Ana > Bia > Caio, com Eli em 12; as idades 11, 13 e 14 vão para Caio, Bia e Ana nessa ordem: Bia tem 13.",
+        "prompt": "Cinco plantas têm alturas diferentes: 10, 11, 12, 13 e 14 centímetros. A rosa é mais alta que o cravo e mais baixa que o lírio. A margarida é a mais baixa. Se a violeta tem 12 centímetros, quantos centímetros tem a rosa?",
+        "explanation": "A margarida tem 10. Lírio > rosa > cravo, com a violeta em 12; as alturas 11, 13 e 14 vão para o cravo, a rosa e o lírio, nessa ordem: a rosa tem 13.",
         "hints": [
           "Separe os dados da pergunta antes de calcular.",
           "Retome a ideia da missão. Uma pista leva a outra.",
-          "Confira cada etapa. Dani tem 10. Ana > Bia > Caio, com Eli em 12; as idades 11, 13 e 14 vão para Caio, Bia e Ana nessa ordem: Bia tem 13."
+          "Confira cada etapa. A margarida tem 10. Lírio > rosa > cravo, com a violeta em 12; as alturas 11, 13 e 14 vão para o cravo, a rosa e o lírio, nessa ordem: a rosa tem 13."
         ],
         "purpose": "independent-practice",
         "domain": "canguru",
@@ -582,7 +582,7 @@
         "misreads": [
           {
             "value": 12,
-            "feedback": "12 é a idade de Eli; as idades são todas diferentes."
+            "feedback": "12 é a altura da violeta; as alturas são todas diferentes."
           }
         ]
       },
@@ -941,7 +941,7 @@
   },
   {
     "id": "logica-n2-5",
-    "version": 1,
+    "version": 2,
     "title": "Lógica para argumentar",
     "skillId": "logica-n2",
     "objective": "Construir e avaliar argumentos com afirmações quantificadas e contraexemplos.",
@@ -1192,7 +1192,7 @@
         "id": "logica-n2-5-10",
         "skillId": "logica-n2",
         "familyId": "logica-n2:learn:argumentacao-3",
-        "prompt": "Mostre como resolver 'Ana diz que Bia mente; Bia diz que Caio mente; Caio diz que Ana e Bia mentem' testando hipóteses.",
+        "prompt": "Mostre como resolver 'Debinha diz que Helena mente; Helena diz que Dedé mente; Dedé diz que Debinha e Helena mentem' testando hipóteses.",
         "explanation": "Uma boa justificativa declara a relação usada, mostra um caso ou cálculo que a sustenta e termina respondendo exatamente ao que foi perguntado.",
         "hints": [
           "Declare primeiro a relação que você vai usar.",
@@ -1212,13 +1212,13 @@
           "Conecta a relação ao caso ou afirmação da atividade.",
           "Chega a uma conclusão explícita sem depender de autoridade ou opinião."
         ],
-        "sampleResponse": "Suponha que Ana diz a verdade: então Bia mente, logo Caio diz a verdade; mas Caio diz que Ana mente, contradição. Então Ana mente, ou seja, Bia diz a verdade; logo Caio mente, e de fato sua frase 'Ana e Bia mentem' é falsa porque Bia não mente. Resposta: só Bia diz a verdade."
+        "sampleResponse": "Suponha que Debinha diz a verdade: então Helena mente, logo Dedé diz a verdade; mas Dedé diz que Debinha mente, contradição. Então Debinha mente, ou seja, Helena diz a verdade; logo Dedé mente, e de fato sua frase 'Debinha e Helena mentem' é falsa porque Helena não mente. Resposta: só Helena diz a verdade."
       }
     ]
   },
   {
     "id": "logica-n2-recuperacao-1",
-    "version": 1,
+    "version": 2,
     "title": "Lógica e dedução: novo encontro 1",
     "skillId": "logica-n2",
     "objective": "Aplicar três estratégias em situações novas e observar o que já consegue resolver sem pistas.",
@@ -1234,25 +1234,25 @@
         "id": "logica-n2-recuperacao-1-1",
         "skillId": "logica-n2",
         "familyId": "logica-n2:learn:encadear-implicacoes",
-        "prompt": "Todo medalhista treinou. Todo participante que treinou registrou um diário. Nilo é medalhista e participante. O que segue?",
-        "explanation": "Medalhista implica treinamento; sendo participante que treinou, Nilo registrou o diário.",
+        "prompt": "Todo medalhista treinou. Todo participante que treinou registrou um diário. Dedé é medalhista e participante. O que segue?",
+        "explanation": "Medalhista implica treinamento; sendo participante que treinou, Dedé registrou o diário.",
         "hints": [
           "Use cada conclusão como possível condição da próxima regra.",
           "Não troque uma implicação pela sua inversa.",
-          "Medalhista implica treinamento; sendo participante que treinou, Nilo registrou o diário."
+          "Medalhista implica treinamento; sendo participante que treinou, Dedé registrou o diário."
         ],
         "purpose": "independent-practice",
         "domain": "canguru",
         "type": "choice",
         "options": [
           "Todo diário é de medalhista",
-          "Nilo não registrou diário",
-          "Nilo registrou um diário"
+          "Dedé não registrou diário",
+          "Dedé registrou um diário"
         ],
-        "answer": "Nilo registrou um diário",
+        "answer": "Dedé registrou um diário",
         "misconceptions": {
-          "Todo diário é de medalhista": "Esta alternativa não corresponde às condições da pergunta. Medalhista implica treinamento; sendo participante que treinou, Nilo registrou o diário.",
-          "Nilo não registrou diário": "Confira esta alternativa usando a relação pedida. Medalhista implica treinamento; sendo participante que treinou, Nilo registrou o diário."
+          "Todo diário é de medalhista": "Esta alternativa não corresponde às condições da pergunta. Medalhista implica treinamento; sendo participante que treinou, Dedé registrou o diário.",
+          "Dedé não registrou diário": "Confira esta alternativa usando a relação pedida. Medalhista implica treinamento; sendo participante que treinou, Dedé registrou o diário."
         }
       },
       {

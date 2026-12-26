@@ -86,12 +86,25 @@ def normalize(c):
    if e.get('mecanismo') in ('trajeto','copiar','mover','contar'):
     e['manterOrigemVisivel']=True
 somente_faisca=os.environ.get('EDISVG_SOMENTE_FAISCA')=='1'
+def rever_elenco(p):
+ # As etiquetas desenhadas em curvas no SVG também precisam de revisão visual.
+ nome=re.search(r'\b(?:Lia|Léo|Ana|Beto|Caio)\b',read(p))
+ if nome:
+  raise ValueError(f"{source(p)}: confira o personagem {nome[0]} antes de gravar o Explorador")
+
 # Os cursos de criação de jogos mostram o Estúdio em SVG: a direção de cada clipe está no próprio plano.
 for faixa,folder,edits in [*(('faisca',*item) for item in infantil.items()),('faisca','criacao-de-jogos',None),
                            *(('explorador',area,None) for area in ('criacao-de-jogos','computacao','matematica-olimpica','educacao-financeira'))]:
  if somente_faisca and faixa!='faisca':continue
  jogos=folder=='criacao-de-jogos'
  path=base/faixa/folder/'producao-flat2d/cenas.json'
+ if faixa=='explorador':
+  rever_elenco(path)
+  for pasta in ('aulas','roteiros'):
+   for p in (base/faixa/folder/pasta).glob('*.md'):
+    rever_elenco(p)
+  for p in (base/faixa/folder).rglob('*.manifesto.json'):
+   rever_elenco(p)
  doc=json.loads(read(path))
  for c,note in zip(doc['clipes'],edits or [c['terminaEm'] for c in doc['clipes']],strict=True):
   assert c['terminaEm'] and any(e.get('pausaS') for e in c['eventos'])

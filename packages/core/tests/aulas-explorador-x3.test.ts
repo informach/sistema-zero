@@ -174,7 +174,7 @@ describe('E10 · Os caminhos da malha', () => {
   test('M1: o 4 pede outro caminho (etapa-3); o mesmo é recusado; outro com curvas vence', () => {
     expect(check(m1, { feitos: ['RURU'], resposta: 4 })).toMatchObject({
       result: 'not_yet',
-      feedback: 'Isso, 4 passos! Agora faça outro caminho, com curvas.',
+      feedback: 'Isso, 4 passos! Agora mude a ordem dos passos e faça outro caminho.',
       marks: ['etapa-3'],
     })
     expect(check(m1, { feitos: ['RURU'], resposta: 4, atual: 'U' })).toMatchObject({
@@ -182,12 +182,12 @@ describe('E10 · Os caminhos da malha', () => {
     })
     expect(check(m1, { feitos: ['RURU', 'RURU'], resposta: 4 })).toMatchObject({
       result: 'not_yet',
-      feedback: 'Esse caminho você já fez. Faça outro, com curvas.',
+      feedback: 'Esse caminho já está guardado. Experimente subir em outro momento.',
       marks: ['etapa-3', 'repetido', 'feito-0'],
     })
     expect(check(m1, { feitos: ['RURU', 'RRUU'], resposta: 4 })).toMatchObject({
       result: 'passed',
-      feedback: 'Com curvas ou sem, são 4 passos: 2 para a direita e 2 para cima.',
+      feedback: 'Nos dois caminhos são 4 passos. Dois para a direita e dois para cima.',
     })
   })
 

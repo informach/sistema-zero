@@ -87,10 +87,12 @@ export const HostingDecisionRequestSchema = z.discriminatedUnion('purpose', [
   z.strictObject({
     purpose: z.literal('host'),
     author: HostingAuthorSchema,
+    /** Só na reconferência S2S de uma sala aberta com a regra de prévia. Exige nova prova no Auth. */
+    teamPreview: z.literal(true).optional(),
     language: z.enum(['javascript', 'python']),
     /**
      * Quem abre a sala, como a borda o identificou. `null` na reconferência do prazo (a sala já
-     * aberta pergunta de novo pelo autor, sem sessão viva): nunca vale como prévia da equipe.
+     * aberta pergunta de novo pelo autor, sem sessão viva): por si só não prova a prévia da equipe.
      */
     edge: HostingEdgeIdentitySchema.nullable(),
     session: RecheckSessionField,
@@ -119,6 +121,8 @@ export type HostingDecisionRequest = z.infer<typeof HostingDecisionRequestSchema
 
 /** Versão da regra "o direito do editor" gravada em cada sala (a da construção é 1). */
 export const EDITOR_RIGHTS_HOSTING_POLICY_VERSION = 2
+/** Prévia aberta pela equipe em staging. Salas comuns e versões antigas nunca viram prévias. */
+export const TEAM_PREVIEW_HOSTING_POLICY_VERSION = 3
 
 export const HOSTING_DENIAL_REASONS = [
   /**
@@ -156,8 +160,8 @@ export const HostingDecisionResponseSchema = z.discriminatedUnion('allowed', [
     accessEnd: z.iso.datetime({ offset: true }).nullable(),
     /**
      * Próxima reconferência (revogação, reembolso, chaves dos pais). Sem resposta nela, a sala
-     * segue até o `accessEnd` e tenta de novo; negada, acaba. `null` = não reconfere (prévia da
-     * equipe, que a reconferência sem sessão não reconhece).
+     * segue até o `accessEnd` e tenta de novo. Se negada, acaba. A prévia v3 exige ainda uma
+     * prova nova na retomada. `null` indica ausência de reconferência periódica.
      */
     recheckAt: z.iso.datetime({ offset: true }).nullable(),
     policyVersion: z.number().int().positive().max(Number.MAX_SAFE_INTEGER),

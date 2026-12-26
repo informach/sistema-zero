@@ -70,8 +70,8 @@ Duração estimada: 59 s (pela fala) · Elenco: Helena, Dedé criança, Debinha 
 | 9 | “a gente põe um apelido.” | detalhe | O cartão de apelido mostra uma interrogação. | Helena `apresentar` | tablet | proteger as pistas |
 | 10 | “Raio Azul ou o seu nome e a sua escola?” | comparação | Os cartões mostram um raio azul e a escola. **Pausa de 4 s.** | Helena `escuta`, boca em repouso | tudo | escolher o apelido |
 | 11 | “Raio Azul!” | detalhe | Um visto confirma a escolha de Raio Azul. | Dedé `comemorar` | cofre | conferir |
-| 12 | “Agora é a sua vez!” | médio da professora | Aparecem o tablet da Ana e depois a pergunta sobre o apelido. | Helena `apresentar` | tablet | passar a vez |
+| 12 | “Agora é a sua vez!” | médio da professora | Aparecem o tablet da Debinha e depois a pergunta sobre o apelido. | Helena `apresentar` | tablet | passar a vez |
 
-**Termina em:** o tablet com a conta da Ana e o espaço para o apelido, como no jogo.
+**Termina em:** o tablet com a conta da Debinha e o espaço para o apelido, como no jogo.
 
 **Acervo usado:** `helena`, `dede-crianca`, `debinha-crianca`; cenário `sala-do-clube`; objetos `tablet`, `desenhos-da-debinha`, `botao-sair`, `janela-fechada`, `cartao-apelido`, `cofre`.

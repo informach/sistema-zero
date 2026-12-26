@@ -1,8 +1,8 @@
 'use client'
 
 import { PedidoDeJogoDaCrianca } from '@sistemazero/member-shell/components/multiplayer-pedido'
-import { cn } from '@sistemazero/member-shell/lib/cn'
 import { sessionFetch } from '@sistemazero/member-shell/lib/session-fetch'
+import { Botao } from '@sistemazero/ui/kids'
 import { Gamepad2, Link2 } from 'lucide-react'
 import { useRouter } from 'next/navigation'
 import { useEffect, useState } from 'react'
@@ -18,8 +18,6 @@ import {
 } from './convite-api'
 import {
   Apoio,
-  BOTAO,
-  BOTAO_CTA,
   Botoes,
   Frase,
   JanelaDaSala,
@@ -150,9 +148,9 @@ export function ConviteDaSala({
             <Frase>{fraseDaRecusa(fase.motivo)}</Frase>
           )}
           <Botoes>
-            <a href={voltar} className={BOTAO}>
+            <Botao como="a" href={voltar} papel="outro">
               {convidado ? 'Voltar' : 'Voltar para o Estúdio'}
-            </a>
+            </Botao>
           </Botoes>
         </JanelaDaSala>
       </TelaDaSala>
@@ -176,28 +174,28 @@ export function ConviteDaSala({
           <>
             <Apoio>Para pedir para entrar, entre com a sua conta.</Apoio>
             <Botoes>
-              <a href="/login?next=%2Fsala" className={cn(BOTAO, BOTAO_CTA)}>
+              <Botao como="a" href="/login?next=%2Fsala" papel="projeto">
                 Entrar com a minha conta
-              </a>
-              <a href="/convidado" className={BOTAO}>
+              </Botao>
+              <Botao como="a" href="/convidado" papel="outro">
                 Entrar como convidado
-              </a>
+              </Botao>
             </Botoes>
           </>
         ) : (
           <Botoes>
-            <button
+            <Botao
               type="button"
-              className={cn(BOTAO, BOTAO_CTA)}
+              papel="projeto"
               disabled={fase.tipo !== 'convite'}
               aria-busy={fase.tipo === 'pedindo' || fase.tipo === 'lendo' || undefined}
               onClick={() => void pedir()}
             >
               Pedir para entrar
-            </button>
-            <a href={voltar} className={BOTAO}>
+            </Botao>
+            <Botao como="a" href={voltar} papel="outro">
               Agora não
-            </a>
+            </Botao>
           </Botoes>
         )}
       </JanelaDaSala>

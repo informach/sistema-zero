@@ -45,13 +45,13 @@
                     "tipo": "separar",
                     "itens": [
                       {
-                        "texto": "Ana"
+                        "texto": "Debinha"
                       },
                       {
-                        "texto": "Beto"
+                        "texto": "Dedé"
                       },
                       {
-                        "texto": "Caio"
+                        "texto": "Júlio"
                       }
                     ],
                     "destinos": [
@@ -65,10 +65,10 @@
                         "figura": "peixe"
                       }
                     ],
-                    "pistas": ["O bicho da Ana mora na água.", "O bicho do Beto não é o gato."],
+                    "pistas": ["O bicho da Debinha mora na água.", "O bicho do Dedé não é o gato."],
                     "unico": true
                   },
-                  "depois": "Qual pista resolveu uma criança sozinha?",
+                  "depois": "Qual pista já mostra o bicho de uma pessoa?",
                   "cartas": ["pista 1", "pista 2"]
                 },
                 "solution": {
@@ -76,12 +76,12 @@
                   "certo": [2, 1, 0],
                   "porItem": [
                     "Que bicho mora na água?",
-                    "O bicho do Beto não é o gato. E o peixe já tem quem cuide.",
+                    "O bicho do Dedé não é o gato. E o peixe já tem quem cuide.",
                     "Veja o bicho que sobrou."
                   ],
                   "resposta": 0,
                   "porques": ["", "Ela só diz o que não é. Ainda ficam dois bichos."],
-                  "explanation": "Isso! A pista 1 já dá o peixe à Ana. Para o Beto sobra o cachorro, e para o Caio, o gato."
+                  "explanation": "Isso! O peixe é da Debinha. O Dedé não tem o gato, então fica com o cachorro. O gato é do Júlio."
                 }
               }
             },

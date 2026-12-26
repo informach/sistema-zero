@@ -2,7 +2,8 @@
 
 import { InvitationCodeSchema } from '@sistemazero/core/multiplayer/invitation'
 import { PedidoDeJogoDaCrianca } from '@sistemazero/member-shell/components/multiplayer-pedido'
-import { cn } from '@sistemazero/member-shell/lib/cn'
+import { Botao } from '@sistemazero/ui/kids'
+
 import { KeyRound, Link2 } from 'lucide-react'
 import { useRouter } from 'next/navigation'
 import { type FormEvent, useEffect, useId, useState } from 'react'
@@ -14,16 +15,7 @@ import {
   pedirParaEntrar,
   type RecusaDoConvite,
 } from './convite-api'
-import {
-  Apoio,
-  BOTAO,
-  BOTAO_CTA,
-  Botoes,
-  Frase,
-  JanelaDaSala,
-  TelaDaSala,
-  TopoConvidado,
-} from './sala-pecas'
+import { Apoio, Botoes, Frase, JanelaDaSala, TelaDaSala, TopoConvidado } from './sala-pecas'
 
 /**
  * A entrada do convidado gratuito (MP-46, `/convidado`; pranchas "Convidado: entrar com o código" e
@@ -213,13 +205,13 @@ export function EntradaDoConvidado({ buscar = fetch as Buscar }: { buscar?: Busc
             <Frase>{fraseDaRecusa(fase.motivo)}</Frase>
           )}
           <Botoes>
-            <button
+            <Botao
               type="button"
-              className={BOTAO}
+              papel="outro"
               onClick={() => setFase({ tipo: 'convite', apelido: fase.apelido })}
             >
               Voltar
-            </button>
+            </Botao>
           </Botoes>
         </JanelaDaSala>
       </TelaDaSala>
@@ -253,9 +245,9 @@ export function EntradaDoConvidado({ buscar = fetch as Buscar }: { buscar?: Busc
               {erro}
             </p>
           ) : null}
-          <button type="submit" className={cn(BOTAO, BOTAO_CTA)} disabled={enviando}>
+          <Botao type="submit" papel="projeto" disabled={enviando}>
             Pedir para entrar
-          </button>
+          </Botao>
           <Apoio>
             Como convidado, você só joga nas salas para onde for chamado. Cursos, Estúdio e criações
             não aparecem aqui.
@@ -293,13 +285,9 @@ export function EntradaDoConvidado({ buscar = fetch as Buscar }: { buscar?: Busc
             {erro}
           </p>
         ) : null}
-        <button
-          type="submit"
-          className={cn(BOTAO, BOTAO_CTA)}
-          disabled={enviando || fase.tipo === 'lendo'}
-        >
+        <Botao type="submit" papel="projeto" disabled={enviando || fase.tipo === 'lendo'}>
           Entrar
-        </button>
+        </Botao>
         <Apoio>
           O código vale uma vez só, por 24 horas. Se o responsável mandou um link, é só abrir o link
           neste aparelho.

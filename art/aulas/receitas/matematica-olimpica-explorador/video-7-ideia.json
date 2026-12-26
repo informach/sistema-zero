@@ -1,0 +1,594 @@
+{
+  "versao": 1,
+  "cenario": "clube-sala",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 229,
+      "y": 147,
+      "escala": 1.14
+    },
+    {
+      "id": "debinha-crianca",
+      "x": 1661,
+      "y": 240,
+      "escala": 1.1,
+      "de": "ela pode escolher"
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "clube-detetive-sorveteria",
+      "id": "sorveteria",
+      "x": 490,
+      "y": 184,
+      "escala": 1,
+      "de": "ela pode escolher",
+      "ate": {
+        "fala": "para não esquecer",
+        "offset": 0.23,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-detetive-sabor-0",
+      "id": "sabor-0",
+      "x": 656,
+      "y": 315,
+      "escala": 1.71,
+      "de": {
+        "fala": "morango",
+        "offset": 0,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "para não esquecer",
+        "offset": 0.23,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-detetive-sabor-1",
+      "id": "sabor-1",
+      "x": 1018,
+      "y": 315,
+      "escala": 1.71,
+      "de": {
+        "fala": "chocolate",
+        "offset": 0,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "para não esquecer",
+        "offset": 0.23,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-detetive-doce-0",
+      "id": "doce-0",
+      "x": 589,
+      "y": 562,
+      "escala": 1.55,
+      "de": {
+        "fala": "granulado",
+        "offset": 0,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "para não esquecer",
+        "offset": 0.23,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-detetive-doce-1",
+      "id": "doce-1",
+      "x": 875,
+      "y": 562,
+      "escala": 1.55,
+      "de": {
+        "fala": "calda",
+        "offset": 0,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "para não esquecer",
+        "offset": 0.23,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-detetive-doce-2",
+      "id": "doce-2",
+      "x": 1161,
+      "y": 562,
+      "escala": 1.55,
+      "de": {
+        "fala": "confete",
+        "offset": 0,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "para não esquecer",
+        "offset": 0.23,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-detetive-cardapio",
+      "id": "sabores",
+      "x": 478,
+      "y": 216,
+      "escala": 1,
+      "de": {
+        "fala": "para não esquecer",
+        "offset": 0.23,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "como combinar",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-sabor-0",
+      "id": "sabores-s0",
+      "x": 501,
+      "y": 413,
+      "escala": 1,
+      "de": {
+        "fala": "para não esquecer",
+        "offset": 0.23,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "como combinar",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-sabor-1",
+      "id": "sabores-s1",
+      "x": 501,
+      "y": 630,
+      "escala": 1,
+      "de": {
+        "fala": "para não esquecer",
+        "offset": 0.23,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "como combinar",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-doce-0",
+      "id": "sabores-t0",
+      "x": 709,
+      "y": 240,
+      "escala": 0.97,
+      "de": {
+        "fala": "para não esquecer",
+        "offset": 0.23,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "como combinar",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-doce-1",
+      "id": "sabores-t1",
+      "x": 937,
+      "y": 240,
+      "escala": 0.97,
+      "de": {
+        "fala": "para não esquecer",
+        "offset": 0.23,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "como combinar",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-doce-2",
+      "id": "sabores-t2",
+      "x": 1165,
+      "y": 240,
+      "escala": 0.97,
+      "de": {
+        "fala": "para não esquecer",
+        "offset": 0.23,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "como combinar",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-linha-gelato",
+      "id": "primeira",
+      "x": 673,
+      "y": 368,
+      "escala": 1,
+      "de": "cada sabor ganha",
+      "ate": "cada linha tem",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-linha-gelato",
+      "id": "segunda",
+      "x": 673,
+      "y": 585,
+      "escala": 1,
+      "de": "cada linha tem",
+      "ate": "como combinar",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-gelato-0-0",
+      "id": "sabores-casca-00",
+      "x": 717,
+      "y": 379,
+      "escala": 1.09,
+      "de": "morango com granulado",
+      "ate": "como combinar"
+    },
+    {
+      "arte": "clube-detetive-gelato-0-1",
+      "id": "sabores-casca-01",
+      "x": 945,
+      "y": 379,
+      "escala": 1.09,
+      "de": "morango com calda",
+      "ate": "como combinar"
+    },
+    {
+      "arte": "clube-detetive-gelato-0-2",
+      "id": "sabores-casca-02",
+      "x": 1173,
+      "y": 379,
+      "escala": 1.09,
+      "de": "morango com confete",
+      "ate": "como combinar"
+    },
+    {
+      "arte": "clube-detetive-gelato-1-0",
+      "id": "sabores-casca-10",
+      "x": 717,
+      "y": 596,
+      "escala": 1.09,
+      "de": "chocolate com granulado",
+      "ate": "como combinar"
+    },
+    {
+      "arte": "clube-detetive-gelato-1-1",
+      "id": "sabores-casca-11",
+      "x": 945,
+      "y": 596,
+      "escala": 1.09,
+      "de": "chocolate com calda",
+      "ate": "como combinar"
+    },
+    {
+      "arte": "clube-detetive-gelato-1-2",
+      "id": "sabores-casca-12",
+      "x": 1173,
+      "y": 596,
+      "escala": 1.09,
+      "de": "chocolate com confete",
+      "ate": "como combinar"
+    },
+    {
+      "arte": "clube-detetive-quantia-3",
+      "id": "um-trio",
+      "x": 1362,
+      "y": 414,
+      "escala": 0.75,
+      "de": "três e mais",
+      "ate": "cada sabor ganha"
+    },
+    {
+      "arte": "clube-detetive-quantia-3",
+      "id": "outro-trio",
+      "x": 1362,
+      "y": 632,
+      "escala": 0.75,
+      "de": "mais três",
+      "ate": "cada sabor ganha"
+    },
+    {
+      "arte": "clube-detetive-quantia-6",
+      "id": "quantia-6",
+      "x": 877,
+      "y": 51,
+      "escala": 1,
+      "de": "seis sorvetes",
+      "ate": "cada sabor ganha"
+    },
+    {
+      "arte": "clube-detetive-armario",
+      "id": "armario",
+      "x": 525,
+      "y": 224,
+      "escala": 1,
+      "de": "como combinar",
+      "ate": "mostre nos dedos"
+    },
+    {
+      "arte": "clube-detetive-cardapio",
+      "id": "lembrete",
+      "x": 478,
+      "y": 216,
+      "escala": 1,
+      "de": "mostre nos dedos",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-sabor-0",
+      "id": "lembrete-s0",
+      "x": 501,
+      "y": 413,
+      "escala": 1,
+      "de": "mostre nos dedos",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-sabor-1",
+      "id": "lembrete-s1",
+      "x": 501,
+      "y": 630,
+      "escala": 1,
+      "de": "mostre nos dedos",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-doce-0",
+      "id": "lembrete-t0",
+      "x": 709,
+      "y": 240,
+      "escala": 0.97,
+      "de": "mostre nos dedos",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-doce-1",
+      "id": "lembrete-t1",
+      "x": 937,
+      "y": 240,
+      "escala": 0.97,
+      "de": "mostre nos dedos",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-doce-2",
+      "id": "lembrete-t2",
+      "x": 1165,
+      "y": 240,
+      "escala": 0.97,
+      "de": "mostre nos dedos",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-linha-gelato",
+      "id": "linha-um",
+      "x": 673,
+      "y": 368,
+      "escala": 1,
+      "de": "mostre nos dedos",
+      "pulsar": ["cada sabor ganhou"]
+    },
+    {
+      "arte": "clube-detetive-gelato-0-0",
+      "id": "lembrete-casca-00",
+      "x": 717,
+      "y": 379,
+      "escala": 1.09,
+      "de": "mostre nos dedos",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-gelato-0-1",
+      "id": "lembrete-casca-01",
+      "x": 945,
+      "y": 379,
+      "escala": 1.09,
+      "de": "mostre nos dedos",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-gelato-0-2",
+      "id": "lembrete-casca-02",
+      "x": 1173,
+      "y": 379,
+      "escala": 1.09,
+      "de": "mostre nos dedos",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-gelato-1-0",
+      "id": "lembrete-casca-10",
+      "x": 717,
+      "y": 596,
+      "escala": 1.09,
+      "de": "mostre nos dedos",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-gelato-1-1",
+      "id": "lembrete-casca-11",
+      "x": 945,
+      "y": 596,
+      "escala": 1.09,
+      "de": "mostre nos dedos",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-gelato-1-2",
+      "id": "lembrete-casca-12",
+      "x": 1173,
+      "y": 596,
+      "escala": 1.09,
+      "de": "mostre nos dedos",
+      "seca": true
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "helena",
+      "plano": "medio-da-professora",
+      "zoom": 2.22,
+      "centroX": 951,
+      "centroY": 307,
+      "entradaS": 0,
+      "saidaS": 0,
+      "ate": "ela pode escolher",
+      "compor": [
+        {
+          "ids": ["helena"],
+          "dx": 722,
+          "dy": -66,
+          "escala": 1
+        }
+      ]
+    },
+    {
+      "alvo": "sabores",
+      "plano": "detalhe",
+      "zoom": 1.52,
+      "centroX": 949,
+      "centroY": 509,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "para não esquecer",
+        "offset": 0.23,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "seis sorvetes",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "armario",
+      "plano": "detalhe",
+      "zoom": 1.48,
+      "centroX": 960,
+      "centroY": 511,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "como combinar",
+      "ate": "mostre nos dedos",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "morango",
+        "offset": 0,
+        "vez": 1,
+        "fim": false
+      },
+      "pose": "apresentar",
+      "segundos": 2.1,
+      "alvo": "sabor-0"
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": "quantos sorvetes diferentes",
+      "pose": "pensar",
+      "segundos": 2.13
+    },
+    {
+      "ator": "helena",
+      "em": "seis sorvetes",
+      "pose": "apresentar",
+      "segundos": 2.15,
+      "alvo": "quantia-6"
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": {
+        "fala": "sabor ganhou",
+        "offset": 0.17,
+        "vez": 1,
+        "fim": true
+      },
+      "pose": "mostrar-tres",
+      "segundos": 3.44,
+      "junto": true
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "três para cada",
+        "offset": 0.35,
+        "vez": 1,
+        "fim": false
+      },
+      "pose": "mostrar-tres",
+      "segundos": 2.38
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Debinha escolhe entre dois sabores e três coberturas.",
+      "ilustracao": "sorveteria"
+    },
+    {
+      "acao": "A primeira linha recebe todas as coberturas antes de trocar de sabor.",
+      "ilustracao": "sabores"
+    },
+    {
+      "acao": "Cada camiseta pode ir com cada bermuda.",
+      "ilustracao": "armario"
+    },
+    {
+      "acao": "Debinha mostra nos dedos quantas casquinhas há na primeira linha.",
+      "ilustracao": "lembrete"
+    }
+  ],
+  "dialogos": [],
+  "som": {
+    "ambiente": "jardim",
+    "volume": 0.38,
+    "efeitos": [
+      {
+        "em": "morango com confete",
+        "efeito": "madeira",
+        "volume": 0.16
+      },
+      {
+        "em": "chocolate com confete",
+        "efeito": "madeira",
+        "volume": 0.16
+      }
+    ]
+  }
+}

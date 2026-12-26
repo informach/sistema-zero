@@ -245,7 +245,7 @@ AULAS = {
    ]),
    C('Quem fala a verdade', [H, D, B], 'sala-mesa', {D: 'dede-casa', B: 'debinha-casa'},
      ['pote-amarelo', 'pote-azul', 'pote-roxo', 'botao', 'placa-de-frase', 'tabela-de-pistas', 'bichos-do-jogo'],
-     'a Ana, o Beto e o Caio do jogo longe dos três bichos, com as duas pistas à vista', [
+     'a Debinha, o Dedé e o Júlio do jogo longe dos três bichos, com as duas pistas à vista', [
     retomar('Pistas, pares e agora frases: em tudo, a gente testa e tira o que não combina.'),
     situar('O Dedé escondeu um botão num destes três potes, e a Debinha vai achar. Só uma das placas é verdadeira.', 'Dedé e Debinha à mesa com três potes fechados, amarelo, azul e roxo, cada um com uma placa.', 'd:sentado b:sentado', 'potes'),
     detalhe('e', 'Amarelo: o botão está aqui. Azul: o botão não está aqui. Roxo: o botão não está no amarelo.', 'As três placas em destaque, uma de cada vez, na ordem da fala.', 'potes', 'apresentar as placas', 'contorno', 'placas', ancora='Amarelo: o botão está aqui.'),
@@ -254,7 +254,7 @@ AULAS = {
     detalhe('n', 'Botão no roxo: a azul e a roxa são verdadeiras. São duas de novo, não pode.', 'O botão transparente passa ao pote roxo; as placas azul e roxa ganham um visto, a amarela um xis, e o teste sai da tabela.', 'outros potes', 'testar o roxo', 'mover', 'teste'),
     detalhe('p', 'Botão no azul: só a placa roxa é verdadeira. Combinou! O botão está no azul.', 'O botão transparente passa ao pote azul; só a placa roxa ganha um visto; o pote se abre com o botão dentro.', 'outros potes', 'mostrar o resultado', 'troca-estado', 'pote-azul', 'b:comemorar'),
     nomear('Para saber quem fala a verdade, suponha um caso, confira todas as frases e veja se combina.', 'A tabela com os três testes, parada.'),
-    ponte(32, 'Agora é a sua vez, com duas pistas e três bichos: gato, cachorro e peixe. O bicho da Ana mora na água, e o do Beto não é o gato.', 'a Ana, o Beto e o Caio de um lado e os três bichos do outro.'),
+    ponte(32, 'Agora é a sua vez, com duas pistas e três bichos: gato, cachorro e peixe. O bicho da Debinha mora na água, e o do Dedé não é o gato.', 'a Debinha, o Dedé e o Júlio de um lado e os três bichos do outro.'),
     passar('Qual pista você usa primeiro?', 'Ninguém sai do lugar.', 'pistas'),
     X('u', 'Comece pela pista que deixa uma única possibilidade.'),
    ]),

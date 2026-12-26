@@ -69,10 +69,7 @@ function medir() {
       .filter((el) => getComputedStyle(el, '::after').position !== 'absolute')
       .filter((el) => el.getBoundingClientRect().height < 43.5)
       .map(nomeDe),
-    amarelos: [
-      ...caixa.querySelectorAll('.kz-botao--seguir, .fx-botao:not(.fx-botao--branco)'),
-    ].filter((el) => visivel(el) && getComputedStyle(el).backgroundColor === 'rgb(255, 191, 46)')
-      .length,
+    amarelos: [...caixa.querySelectorAll('.kz-botao--seguir')].filter(visivel).length,
   }
 }
 

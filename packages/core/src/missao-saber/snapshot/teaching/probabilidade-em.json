@@ -205,7 +205,7 @@
   },
   {
     "id": "probabilidade-em-2",
-    "version": 1,
+    "version": 2,
     "title": "Contar para calcular",
     "skillId": "probabilidade-em",
     "objective": "Usar combinações e permutações no cálculo de probabilidades.",
@@ -268,7 +268,7 @@
         "id": "probabilidade-em-2-3",
         "skillId": "probabilidade-em",
         "familyId": "probabilidade-em:learn:contagem",
-        "prompt": "Cinco pessoas sentam em fila ao acaso. A probabilidade de Ana e Bia ficarem juntas é:",
+        "prompt": "Cinco pessoas sentam em fila ao acaso. A probabilidade de Debinha e Helena ficarem juntas é:",
         "explanation": "48 arrumações com as duas juntas entre 120: 48/120 = 2/5.",
         "hints": [
           "Separe os dados da pergunta antes de calcular.",

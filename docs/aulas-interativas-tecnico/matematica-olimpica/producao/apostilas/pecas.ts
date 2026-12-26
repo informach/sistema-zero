@@ -35,13 +35,31 @@ const cor = (c: Cor) => COR[c as keyof typeof COR] ?? c
 export const desenho = (w: number, h: number, alt: string, ...partes: string[]) =>
   `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${alt.replaceAll('"', '&quot;')}" xmlns="http://www.w3.org/2000/svg">${partes.join('')}</svg>`
 
-type Texto = { t?: number; c?: Cor; a?: 'start' | 'middle' | 'end'; p?: number; f?: 'titulo' }
+/** Potência `x^{2}`, índice `a_{n}` e raiz `√{50}` dentro do texto do desenho. */
+const notacao = (s: string, t: number) =>
+  s
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replace(/\^\{([^{}]*)\}/g, (_, e) => desvio(e, t, -0.36))
+    .replace(/_\{([^{}]*)\}/g, (_, e) => desvio(e, t, 0.2))
+    .replace(/√\{([^{}]*)\}/g, (_, e) => `√<tspan text-decoration="overline">${e}</tspan>`)
+/** Sobe ou desce um pedaço menor e volta à linha: o espaço de largura zero leva o texto de volta. */
+const desvio = (e: string, t: number, d: number) =>
+  `<tspan dy="${(t * d).toFixed(1)}" font-size="${(t * 0.7).toFixed(1)}">${e}</tspan><tspan dy="${(-t * d).toFixed(1)}">\u200b</tspan>`
+
+export type Texto = {
+  t?: number
+  c?: Cor
+  a?: 'start' | 'middle' | 'end'
+  p?: number
+  f?: 'titulo'
+}
 export const txt = (x: number, y: number, s: string | number, o: Texto = {}) =>
-  `<text x="${x}" y="${y}" text-anchor="${o.a ?? 'middle'}" font-family="${o.f ? 'Baloo 2' : 'Nunito'}" font-weight="${o.p ?? 800}" font-size="${o.t ?? 18}" fill="${cor(o.c ?? 'noite')}">${String(s).replaceAll('&', '&amp;').replaceAll('<', '&lt;')}</text>`
+  `<text x="${x}" y="${y}" text-anchor="${o.a ?? 'middle'}" font-family="${o.f ? 'Baloo 2' : 'Nunito'}" font-weight="${o.p ?? 800}" font-size="${o.t ?? 18}" fill="${cor(o.c ?? 'noite')}">${notacao(String(s), o.t ?? 18)}</text>`
 export const linhas = (x: number, y: number, ls: string[], o: Texto = {}) =>
   ls.map((l, i) => txt(x, y + i * (o.t ?? 18) * 1.25, l, o)).join('')
 
-type Forma = { c?: Cor; b?: Cor; e?: number; r?: number; tracejado?: boolean; op?: number }
+export type Forma = { c?: Cor; b?: Cor; e?: number; r?: number; tracejado?: boolean; op?: number }
 const borda = (o: Forma) =>
   `${o.b ? ` stroke="${cor(o.b)}" stroke-width="${o.e ?? 2}"` : ''}${o.tracejado ? ' stroke-dasharray="7 6"' : ''}${o.op ? ` opacity="${o.op}"` : ''}`
 export const ret = (x: number, y: number, w: number, h: number, o: Forma = {}) =>
@@ -131,7 +149,10 @@ export function etiqueta(
 
 // ── A família e o Zappy ─────────────────────────────────────────────────────────────────────────
 
-/** No Explorador, Dedé e Debinha são crianças; nos cursos de adultos, Dedé tem 12 anos (`dede-inventor`). */
+/**
+ * Dedé e Debinha crescem com a faixa: crianças do Faísca ao Construtor, depois `-inventor`,
+ * `-arquiteto` e `-visionario`. No Realizador, adultos, são André e Débora.
+ */
 export type Pessoa =
   | 'helena'
   | 'julio'
@@ -139,14 +160,27 @@ export type Pessoa =
   | 'debinha-crianca'
   | 'dede-inventor'
   | 'debinha-inventor'
+  | 'dede-arquiteto'
+  | 'debinha-arquiteto'
+  | 'dede-visionario'
+  | 'debinha-visionario'
+  | 'andre'
+  | 'debora'
   | 'zappy'
-const CABECA: Record<Pessoa, [number, number, number]> = {
+/** O centro e o raio do rosto dentro do boneco de corpo inteiro. */
+export const CABECA: Record<Pessoa, [number, number, number]> = {
   helena: [240, 142, 122],
   julio: [240, 134, 108],
   'dede-crianca': [240, 122, 112],
   'debinha-crianca': [240, 150, 132],
   'dede-inventor': [240, 134, 112],
   'debinha-inventor': [240, 148, 126],
+  'dede-arquiteto': [240, 134, 112],
+  'debinha-arquiteto': [240, 148, 126],
+  'dede-visionario': [240, 134, 112],
+  'debinha-visionario': [240, 148, 126],
+  andre: [240, 134, 108],
+  debora: [240, 142, 122],
   zappy: [240, 300, 150],
 }
 let recorte = 0

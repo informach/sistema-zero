@@ -259,58 +259,6 @@
   }
 }
 
-/* Os botões de ação da aula (Concluir aula, Tentar de novo, Enviar). */
-[data-sz-faixa] .sz-btn-gradient {
-  min-height: 3.25rem;
-  border-radius: 1.125rem;
-  background: var(--sz-action);
-  box-shadow: 0 4px 0 var(--sz-action-step);
-  font-weight: 900;
-}
-[data-sz-faixa="faisca"] .sz-btn-gradient {
-  min-height: 4rem;
-  border-radius: 1.25rem;
-  font-size: 1.25rem;
-}
-
-/* O cartão do aviso do vídeo. */
-[data-sz-faixa] .sz-lesson-video-gate-card {
-  border: 0;
-  border-radius: 1.5rem;
-  background: #fff;
-  box-shadow:
-    0 0 0 2px var(--sz-line),
-    0 5px 0 2px var(--sz-card-step);
-}
-
-/*
- * A pele da faixa nas telas comuns da plataforma (redesenho por faixa, 11/12/2026): onde uma tela
- * ainda usa as peças de sempre (cartões `kids-carta`, botões `sz-btn-gradient`),
- * elas ganham o desenho das faixas da proposta visual. Só nas páginas da plataforma
- * (`main[data-sz-pagina]`), nunca dentro dos editores, que têm o desenho deles.
- */
-html[data-sz-faixa-plataforma] [data-sz-pagina] .kids-carta {
-  border: 0;
-  border-radius: 1.75rem;
-  background: #fff;
-  box-shadow:
-    0 0 0 2px var(--sz-line),
-    0 5px 0 2px var(--sz-card-step);
-}
-html[data-sz-faixa-plataforma] [data-sz-pagina] .sz-btn-gradient:not(.sz-btn-contorno) {
-  /* O toque da faixa (`ui/src/kids/regua.css`): sobe um degrau com "Botões maiores". */
-  min-height: max(var(--fx-toque, 3.25rem), 3.25rem);
-  border-radius: 1.125rem;
-  background: var(--sz-action);
-  box-shadow: 0 4px 0 var(--sz-action-step);
-  font-weight: 900;
-}
-html[data-sz-faixa-plataforma="faisca"] [data-sz-pagina] .sz-btn-gradient {
-  min-height: max(var(--fx-toque, 4rem), 4rem);
-  border-radius: 1.25rem;
-  font-size: 1.25rem;
-}
-
 /* No celular estreito, o texto do Ouvir espremia a pergunta até sobrar uma
    palavra por linha. O ícone conserva o nome acessível e o alvo de toque. */
 @media (max-width: 389px) {

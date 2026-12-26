@@ -418,7 +418,7 @@
   },
   {
     "id": "logica-em-3",
-    "version": 1,
+    "version": 2,
     "title": "Quem diz a verdade?",
     "skillId": "logica-em",
     "objective": "Resolver problemas de verdadeiros e mentirosos testando hipóteses e buscando contradições.",
@@ -480,42 +480,42 @@
         "id": "logica-em-3-3",
         "skillId": "logica-em",
         "familyId": "logica-em:learn:verdade-mentira",
-        "prompt": "Exatamente uma de quatro pessoas quebrou um vaso, e só uma delas diz a verdade. Ana: 'foi a Bia'. Bia: 'foi o Dudu'. Caio: 'não fui eu'. Dudu: 'a Bia mentiu'. Quem quebrou o vaso?",
-        "explanation": "Bia e Dudu se contradizem, então um deles diz a verdade; como só há uma verdade, Ana e Caio mentem. Caio mentir ao dizer 'não fui eu' significa que foi ele.",
+        "prompt": "Exatamente uma de quatro pessoas quebrou um vaso, e só uma delas diz a verdade. Debinha: 'foi Helena'. Helena: 'foi Dedé'. Júlio: 'não fui eu'. Dedé: 'Helena mentiu'. Quem quebrou o vaso?",
+        "explanation": "Helena e Dedé se contradizem, então um deles diz a verdade; como só há uma verdade, Debinha e Júlio mentem. Júlio mentir ao dizer 'não fui eu' significa que foi ele.",
         "hints": [
           "Separe os dados da pergunta antes de calcular.",
           "Retome a ideia da missão. Em ilhas de cavaleiros (que sempre dizem a verdade) e patifes (que sempre mentem), cada frase vira uma restrição.",
-          "Confira cada etapa. Bia e Dudu se contradizem, então um deles diz a verdade; como só há uma verdade, Ana e Caio mentem. Caio mentir ao dizer 'não fui eu' significa que foi ele."
+          "Confira cada etapa. Helena e Dedé se contradizem, então um deles diz a verdade; como só há uma verdade, Debinha e Júlio mentem. Júlio mentir ao dizer 'não fui eu' significa que foi ele."
         ],
         "purpose": "guided-practice",
         "domain": "canguru",
         "type": "choice",
-        "options": ["Bia", "Caio", "Dudu"],
-        "answer": "Caio",
+        "options": ["Helena", "Júlio", "Dedé"],
+        "answer": "Júlio",
         "misconceptions": {
-          "Bia": "Se fosse a Bia, Ana, Caio e Dudu diriam a verdade: três verdades. Bia e Dudu se contradizem, então um deles diz a verdade; como só há uma verdade, Ana e Caio mentem. Caio mentir ao dizer 'não fui eu' significa que foi ele.",
-          "Dudu": "Se fosse o Dudu, Bia diria a verdade e Caio também: duas verdades. Bia e Dudu se contradizem, então um deles diz a verdade; como só há uma verdade, Ana e Caio mentem. Caio mentir ao dizer 'não fui eu' significa que foi ele."
+          "Helena": "Se fosse Helena, Debinha, Júlio e Dedé diriam a verdade: três verdades. Helena e Dedé se contradizem, então um deles diz a verdade; como só há uma verdade, Debinha e Júlio mentem. Júlio mentir ao dizer 'não fui eu' significa que foi ele.",
+          "Dedé": "Se fosse Dedé, Helena diria a verdade e Júlio também: duas verdades. Helena e Dedé se contradizem, então um deles diz a verdade; como só há uma verdade, Debinha e Júlio mentem. Júlio mentir ao dizer 'não fui eu' significa que foi ele."
         }
       },
       {
         "id": "logica-em-3-4",
         "skillId": "logica-em",
         "familyId": "logica-em:learn:verdade-mentira",
-        "prompt": "Três amigos: um sempre mente, dois sempre dizem a verdade. Ana: 'Bia mente'. Bia: 'Caio mente'. Caio: 'Ana diz a verdade'. Quem mente?",
-        "explanation": "Se Bia mente, Ana diz a verdade, Caio diz a verdade e confirma Ana: consistente. As outras hipóteses geram dois mentirosos.",
+        "prompt": "Três pessoas: uma sempre mente, e as outras duas sempre dizem a verdade. Debinha: 'Helena mente'. Helena: 'Dedé mente'. Dedé: 'Debinha diz a verdade'. Quem mente?",
+        "explanation": "Se Helena mente, Debinha diz a verdade, Dedé diz a verdade e confirma Debinha: consistente. As outras hipóteses geram dois mentirosos.",
         "hints": [
           "Separe os dados da pergunta antes de calcular.",
           "Retome a ideia da missão. Em ilhas de cavaleiros (que sempre dizem a verdade) e patifes (que sempre mentem), cada frase vira uma restrição.",
-          "Confira cada etapa. Se Bia mente, Ana diz a verdade, Caio diz a verdade e confirma Ana: consistente. As outras hipóteses geram dois mentirosos."
+          "Confira cada etapa. Se Helena mente, Debinha diz a verdade, Dedé diz a verdade e confirma Debinha: consistente. As outras hipóteses geram dois mentirosos."
         ],
         "purpose": "guided-practice",
         "domain": "canguru",
         "type": "choice",
-        "options": ["Caio", "Bia", "Ana"],
-        "answer": "Bia",
+        "options": ["Dedé", "Helena", "Debinha"],
+        "answer": "Helena",
         "misconceptions": {
-          "Ana": "Se Ana mentisse, Bia diria a verdade e Caio mentiria: dois mentirosos. Se Bia mente, Ana diz a verdade, Caio diz a verdade e confirma Ana: consistente. As outras hipóteses geram dois mentirosos.",
-          "Caio": "Se Caio mentisse, Ana mentiria também: dois mentirosos. Se Bia mente, Ana diz a verdade, Caio diz a verdade e confirma Ana: consistente. As outras hipóteses geram dois mentirosos."
+          "Debinha": "Se Debinha mentisse, Helena diria a verdade e Dedé mentiria: dois mentirosos. Se Helena mente, Debinha diz a verdade, Dedé diz a verdade e confirma Debinha: consistente. As outras hipóteses geram dois mentirosos.",
+          "Dedé": "Se Dedé mentisse, Debinha mentiria também: dois mentirosos. Se Helena mente, Debinha diz a verdade, Dedé diz a verdade e confirma Debinha: consistente. As outras hipóteses geram dois mentirosos."
         }
       },
       {
@@ -683,7 +683,7 @@
   },
   {
     "id": "logica-em-4",
-    "version": 1,
+    "version": 2,
     "title": "Deduzir em etapas",
     "skillId": "logica-em",
     "objective": "Organizar informações em tabelas de dupla entrada e deduzir por eliminação.",
@@ -699,33 +699,33 @@
         "id": "logica-em-4-1",
         "skillId": "logica-em",
         "familyId": "logica-em:learn:deducao",
-        "prompt": "Três amigos, Ana, Bruno e Caio, têm um gato, um cão e um peixe, um animal cada. Ana não tem o gato. Bruno tem o peixe. Quem tem o gato?",
-        "explanation": "Bruno tem o peixe; Ana não tem o gato; sobra Caio.",
+        "prompt": "Três pessoas, Debinha, Dedé e Júlio, têm um gato, um cão e um peixe, um animal cada. Debinha não tem o gato. Dedé tem o peixe. Quem tem o gato?",
+        "explanation": "Dedé tem o peixe; Debinha não tem o gato; sobra Júlio.",
         "hints": [
           "Separe os dados da pergunta antes de calcular.",
           "Retome a ideia da missão. Problemas de dedução com várias pessoas e atributos se resolvem com uma tabela: marque o que é certo, elimine o impossível e use cada nova certeza para eliminar mais.",
-          "Confira cada etapa. Bruno tem o peixe; Ana não tem o gato; sobra Caio."
+          "Confira cada etapa. Dedé tem o peixe; Debinha não tem o gato; sobra Júlio."
         ],
         "purpose": "discovery",
         "domain": "canguru",
         "type": "choice",
-        "options": ["Ana", "Caio", "Bruno"],
-        "answer": "Caio",
+        "options": ["Debinha", "Júlio", "Dedé"],
+        "answer": "Júlio",
         "misconceptions": {
-          "Ana": "O enunciado diz que Ana não tem o gato. Bruno tem o peixe; Ana não tem o gato; sobra Caio.",
-          "Bruno": "Bruno tem o peixe. Bruno tem o peixe; Ana não tem o gato; sobra Caio."
+          "Debinha": "O enunciado diz que Debinha não tem o gato. Dedé tem o peixe; Debinha não tem o gato; sobra Júlio.",
+          "Dedé": "Dedé tem o peixe. Dedé tem o peixe; Debinha não tem o gato; sobra Júlio."
         }
       },
       {
         "id": "logica-em-4-2",
         "skillId": "logica-em",
         "familyId": "logica-em:learn:deducao",
-        "prompt": "Quatro pessoas sentam em fila. Ana não está nas pontas. Bia está à direita de Ana, imediatamente. Caio está numa ponta. Dudu não está ao lado de Caio. Em que posição (1 a 4, da esquerda para a direita) está Ana?",
-        "explanation": "Se Ana estivesse em 3, Bia ficaria em 4, Caio em 1 e Dudu em 2, ao lado de Caio: proibido. Então Ana está em 2 e Bia em 3; Caio e Dudu ocupam as pontas, sem ficar lado a lado.",
+        "prompt": "Quatro pessoas sentam em fila. Debinha não está nas pontas. Helena está à direita de Debinha, imediatamente. Dedé está numa ponta. Júlio não está ao lado de Dedé. Em que posição (1 a 4, da esquerda para a direita) está Debinha?",
+        "explanation": "Se Debinha estivesse em 3, Helena ficaria em 4, Dedé em 1 e Júlio em 2, ao lado de Dedé: proibido. Então Debinha está em 2 e Helena em 3; Dedé e Júlio ocupam as pontas, sem ficar lado a lado.",
         "hints": [
           "Separe os dados da pergunta antes de calcular.",
           "Retome a ideia da missão. Problemas de dedução com várias pessoas e atributos se resolvem com uma tabela: marque o que é certo, elimine o impossível e use cada nova certeza para eliminar mais.",
-          "Confira cada etapa. Se Ana estivesse em 3, Bia ficaria em 4, Caio em 1 e Dudu em 2, ao lado de Caio: proibido. Então Ana está em 2 e Bia em 3; Caio e Dudu ocupam as pontas, sem ficar lado a lado."
+          "Confira cada etapa. Se Debinha estivesse em 3, Helena ficaria em 4, Dedé em 1 e Júlio em 2, ao lado de Dedé: proibido. Então Debinha está em 2 e Helena em 3; Dedé e Júlio ocupam as pontas, sem ficar lado a lado."
         ],
         "purpose": "discovery",
         "domain": "canguru",
@@ -738,7 +738,7 @@
         "misreads": [
           {
             "value": 3,
-            "feedback": "Com Ana em 3, Dudu acaba ao lado de Caio."
+            "feedback": "Com Debinha em 3, Júlio acaba ao lado de Dedé."
           }
         ]
       },
@@ -746,21 +746,21 @@
         "id": "logica-em-4-3",
         "skillId": "logica-em",
         "familyId": "logica-em:learn:deducao",
-        "prompt": "Numa corrida, Ana chegou antes de Bia, Caio chegou depois de Dudu, e Bia chegou antes de Dudu. Quem chegou por último?",
-        "explanation": "Ana < Bia < Dudu < Caio.",
+        "prompt": "Numa corrida, Debinha chegou antes de Helena, Dedé chegou depois de Júlio, e Helena chegou antes de Júlio. Quem chegou por último?",
+        "explanation": "Debinha < Helena < Júlio < Dedé.",
         "hints": [
           "Separe os dados da pergunta antes de calcular.",
           "Retome a ideia da missão. Problemas de dedução com várias pessoas e atributos se resolvem com uma tabela: marque o que é certo, elimine o impossível e use cada nova certeza para eliminar mais.",
-          "Confira cada etapa. Ana < Bia < Dudu < Caio."
+          "Confira cada etapa. Debinha < Helena < Júlio < Dedé."
         ],
         "purpose": "guided-practice",
         "domain": "canguru",
         "type": "choice",
-        "options": ["Caio", "Dudu", "Bia"],
-        "answer": "Caio",
+        "options": ["Dedé", "Júlio", "Helena"],
+        "answer": "Dedé",
         "misconceptions": {
-          "Dudu": "Caio chegou depois de Dudu. Ana < Bia < Dudu < Caio.",
-          "Bia": "Bia chegou antes de Dudu. Ana < Bia < Dudu < Caio."
+          "Júlio": "Dedé chegou depois de Júlio. Debinha < Helena < Júlio < Dedé.",
+          "Helena": "Helena chegou antes de Júlio. Debinha < Helena < Júlio < Dedé."
         }
       },
       {

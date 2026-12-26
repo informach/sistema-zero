@@ -9,6 +9,7 @@
 /* No Kids a aula não tem o alto do celular: o vídeo que acompanha a rolagem gruda no topo da tela. */
 .kids-aula {
   --sz-lesson-stage-top: 0.75rem;
+  background: var(--sz-ground);
 }
 
 /* ── O alto ── */
@@ -230,39 +231,39 @@ body:has(.kz-aula-resposta) .sz-lesson-nav-immersive {
 }
 
 /* ── O fim ── */
-.kz-fim[data-band="faisca"] {
+.kz-aula-fim[data-band="faisca"] {
   background: var(--sz-card);
 }
-.kz-fim__alto {
+.kz-aula-fim__alto {
   display: flex;
   align-items: center;
   gap: calc(var(--fx-vao) * 0.7);
   text-align: start;
 }
-.kz-fim__alto > .kz-figura {
+.kz-aula-fim__alto > .kz-figura {
   --kz-vezes: 1.4;
 }
-.kz-fim[data-band="faisca"] .kz-fim__alto {
+.kz-aula-fim[data-band="faisca"] .kz-aula-fim__alto {
   display: grid;
   grid-template-columns: auto auto;
   row-gap: calc(var(--fx-vao) * 0.5);
 }
-.kz-fim[data-band="faisca"] .kz-fim__alto > .kz-figura {
+.kz-aula-fim[data-band="faisca"] .kz-aula-fim__alto > .kz-figura {
   grid-column: 1 / -1;
   justify-self: center;
 }
-.kz-fim[data-band="faisca"] .kz-titulo {
+.kz-aula-fim[data-band="faisca"] .kz-titulo {
   color: var(--kz-quase-texto);
 }
-.kz-fim[data-band="faisca"] .kz-feitos {
+.kz-aula-fim[data-band="faisca"] .kz-feitos {
   max-width: 40rem;
 }
-.kz-fim__mural.kz-nota {
+.kz-aula-fim__mural.kz-nota {
   width: 100%;
   background: var(--kz-quase-suave);
   color: var(--kz-quase-texto);
 }
-.kz-fim__mural > .kz-nota__texto {
+.kz-aula-fim__mural > .kz-nota__texto {
   display: flex;
   flex: 1;
   flex-wrap: wrap;
@@ -277,10 +278,207 @@ body:has(.kz-aula-resposta) .sz-lesson-nav-immersive {
   width: 100%;
 }
 @media (width < 40rem) {
-  .kz-fim__alto,
-  .kz-fim[data-band="faisca"] .kz-fim__alto {
+  .kz-aula-fim__alto,
+  .kz-aula-fim[data-band="faisca"] .kz-aula-fim__alto {
     display: flex;
     flex-direction: column;
     text-align: center;
   }
+}
+
+/* A orientação se adapta à divisória da aula, inclusive com a lista de aulas aberta. */
+.kz-quadro-aula {
+  container: plano / inline-size;
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--fx-vao) * 0.55);
+  padding: calc(var(--fx-vao) * 0.65);
+  overflow-wrap: anywhere;
+  font-size: var(--fx-texto);
+  font-weight: 800;
+  line-height: 1.35;
+}
+.kz-quadro-aula h2 .kz-selo {
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+.kz-quadro-aula__colunas,
+.kz-quadro-aula__campos {
+  display: grid;
+  gap: 0.6em;
+}
+@container plano (width >= 26rem) {
+  .kz-quadro-aula__colunas {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .kz-quadro-aula__campos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.kz-passo-projeto {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7em;
+  padding: 0.6em 0.7em;
+  border-radius: var(--fx-raio);
+  background: var(--sz-ground);
+}
+.kz-passo-projeto[aria-current] {
+  background: var(--kz-quase-suave);
+  box-shadow: inset 0 0 0 3px var(--kz-amarelo);
+}
+.kz-passo-projeto__numero {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--fx-ladrilho);
+  aspect-ratio: 1;
+  border-radius: calc(var(--fx-ladrilho) * 0.3);
+  background: var(--sz-ground-alt);
+  color: var(--sz-ink);
+  font-weight: 900;
+}
+.kz-passo-projeto[aria-current] .kz-passo-projeto__numero {
+  background: var(--kz-amarelo);
+}
+.kz-rotulo-teste {
+  min-height: var(--fx-ouvir);
+  padding-inline: 0.8em;
+  font-size: var(--fx-apoio);
+}
+
+/* Cartões dos blocos que o player compartilha com outras áreas. */
+.kids-aula .sz-lesson-sections .sz-lesson-block,
+.kids-aula .sz-lesson-video-gate-card,
+[data-sz-pagina] .kids-carta {
+  --sz-activity-card-radius: var(--fx-raio-carta);
+  --sz-activity-card-padding: calc(var(--fx-vao) * 0.65);
+  border: 0;
+  border-radius: var(--fx-raio-carta);
+  background: var(--sz-card);
+  box-shadow:
+    0 0 0 var(--fx-contorno) var(--sz-line),
+    0 var(--fx-relevo) 0 var(--fx-contorno) var(--sz-card-step);
+}
+.kids-aula .sz-lesson-sections .sz-lesson-block {
+  padding: var(--sz-activity-card-padding);
+}
+.kids-aula .sz-lesson-sections .sz-lesson-block:has(.sz-lesson-materials[data-kids]) {
+  background: transparent;
+  box-shadow: none;
+  padding: 0;
+}
+.sz-lesson-materials[data-kids] {
+  container: materiais / inline-size;
+}
+.sz-lesson-materials[data-kids] .sz-lesson-materials-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--fx-vao);
+}
+@container materiais (width >= 36rem) {
+  .sz-lesson-materials[data-kids] .sz-lesson-materials-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.sz-lesson-materials[data-kids] .sz-lesson-material {
+  min-width: 0;
+  border-radius: var(--fx-raio-carta);
+  padding: calc(var(--fx-vao) * 0.5) calc(var(--fx-vao) * 0.5) calc(var(--fx-vao) * 0.7);
+  background: var(--sz-card);
+  box-shadow:
+    0 0 0 var(--fx-contorno) var(--sz-line),
+    0 var(--fx-relevo) 0 var(--fx-contorno) var(--sz-card-step);
+}
+.sz-lesson-materials[data-kids] .sz-lesson-material-action {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: calc(var(--fx-vao) * 0.5);
+  align-items: center;
+  flex: 1;
+  padding: 0;
+  border: 0;
+  border-radius: var(--fx-raio);
+  box-shadow: none;
+}
+.sz-lesson-materials[data-kids] .sz-lesson-material-action:focus-visible {
+  outline: 3px solid var(--sz-ink);
+  outline-offset: 4px;
+}
+.kz-material-capa {
+  display: flex;
+  grid-column: 1 / -1;
+  align-items: center;
+  justify-content: center;
+  gap: 4%;
+  aspect-ratio: 2;
+  padding: 5% 6%;
+  border-radius: calc(var(--fx-raio-carta) * 0.7);
+  background: var(--kz-acao-suave);
+  color: var(--sz-action);
+}
+.kz-material-capa > svg {
+  width: 28%;
+  height: 70%;
+}
+.kz-material-capa i {
+  width: 30%;
+  aspect-ratio: 0.9;
+  border: 0.45em solid var(--sz-card);
+  border-radius: calc(var(--fx-raio) * 0.55);
+  background: linear-gradient(
+    to bottom,
+    var(--sz-ground-alt) 63%,
+    var(--sz-card) 63% 70%,
+    var(--sz-card-step) 70% 76%,
+    var(--sz-card) 76% 83%,
+    var(--sz-card-step) 83% 89%,
+    var(--sz-card) 89%
+  );
+  box-shadow: 0 0 0 var(--fx-contorno) var(--sz-line);
+}
+.sz-lesson-materials[data-kids] .sz-lesson-material-label,
+.sz-lesson-materials[data-kids] .sz-lesson-materials-title {
+  color: var(--sz-ink);
+  font: 800 var(--fx-cartao) / 1.1 var(--font-display);
+  overflow-wrap: anywhere;
+}
+.sz-lesson-materials[data-kids]
+  :is(.sz-lesson-material-meta, .sz-lesson-material-required, .sz-lesson-material-note) {
+  font-size: var(--fx-apoio);
+  color: var(--sz-ink-muted);
+}
+.sz-lesson-materials[data-kids] .sz-lesson-material-icon {
+  width: var(--fx-ladrilho);
+  height: var(--fx-ladrilho);
+  border-radius: calc(var(--fx-ladrilho) * 0.3);
+  background: var(--sz-action);
+  box-shadow: 0 var(--fx-relevo) 0 var(--sz-action-step);
+}
+.sz-lesson-materials[data-kids] .sz-lesson-material-icon svg {
+  width: var(--fx-icone);
+  height: var(--fx-icone);
+}
+.sz-lesson-materials[data-kids] .sz-lesson-material-cta {
+  grid-column: 1 / -1;
+  align-self: end;
+  min-height: var(--fx-toque);
+  font-size: var(--fx-letra);
+  font-weight: 900;
+  border-radius: var(--fx-raio);
+  background: var(--sz-card);
+  box-shadow:
+    0 0 0 var(--fx-contorno) var(--sz-line),
+    0 var(--fx-relevo) 0 var(--fx-contorno) var(--sz-card-step);
+  color: var(--sz-ink);
+}
+.sz-lesson-materials[data-kids] .sz-lesson-material-action:active:not(:disabled) {
+  translate: 0;
+  box-shadow: none;
+}
+.sz-lesson-materials[data-kids]
+  .sz-lesson-material-action:active:not(:disabled)
+  .sz-lesson-material-cta {
+  translate: 0 var(--fx-relevo);
+  box-shadow: 0 0 0 var(--fx-contorno) var(--sz-line);
 }

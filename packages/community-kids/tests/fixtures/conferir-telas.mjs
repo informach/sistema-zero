@@ -114,8 +114,6 @@ function medir() {
       .filter((el) => !el.closest('[data-node-id]'))
       .filter((el) => alvo(el) < 43.5)
       .map(nomeDe),
-    amarelos: [...caixa.querySelectorAll('.kz-botao, .fx-botao')].filter(
-      (el) => visivel(el) && getComputedStyle(el).backgroundColor === 'rgb(255, 191, 46)',
-    ).length,
+    amarelos: [...caixa.querySelectorAll('.kz-botao--seguir')].filter(visivel).length,
   }
 }

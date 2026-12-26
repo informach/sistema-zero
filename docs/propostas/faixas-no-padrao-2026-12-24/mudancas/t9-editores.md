@@ -120,6 +120,7 @@ O tocador da animação existe no Arquiteto e no Visionário (`pinta-faixa/Arqui
 
 O desenho novo do Estúdio do Explorador foi escolhido em 24/12/2026 (`gen/estudio-explorador.mjs`, página "7c" do canvas do Explorador). Os vídeos dos oito cursos de jogos gravam essa tela e as falas citam cor, desenho e lugar.
 
+- **Pedido da Helena em 26/12/2026:** o jogo só começa no Rodar. Mudar um bloco para o jogo, com cada personagem onde está, e chama o Rodar com o contorno amarelo até a criança apertar. Por quê: a criança prevê, testa e observa, uma mudança de cada vez, em vez de ver o jogo recomeçar sozinho a cada bloco. Vale só no Explorador; Faísca, player e site exportado ficam como são.
 - Não mudam: as seis gavetas (cor, figura e nome), os blocos, os menus, a mesa, o palco, Rodar, Parar, Começo, Personagens, Cenários, Verificar projeto (azul) e Enviar meu projeto (azul).
 - Dentro da aula, nem a barra do alto muda.
 - No Estúdio livre, a barra do alto é a mesma das quatro ferramentas. Sem Ponte, sem Zappy e sem Modo Pro, que não são desta faixa.

@@ -1,0 +1,541 @@
+{
+  "versao": 1,
+  "cenario": "clube-sala",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 218,
+      "y": 145,
+      "escala": 1.11
+    },
+    {
+      "id": "dede-crianca",
+      "x": 1666,
+      "y": 195,
+      "escala": 1.1
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "clube-detetive-bairro-folha",
+      "id": "folha",
+      "x": 472,
+      "y": 120,
+      "escala": 1
+    },
+    {
+      "arte": "clube-detetive-bairro-bolinha-0",
+      "id": "bolinha-0",
+      "x": 620,
+      "y": 724,
+      "escala": 1,
+      "de": {
+        "fala": "um dois três",
+        "offset": 0,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "um passo é",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "conta-ponto-0",
+      "x": 608,
+      "y": 785,
+      "escala": 1,
+      "de": {
+        "fala": "um dois três",
+        "offset": 0,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "dois três",
+        "offset": 0,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-bairro-bolinha-1",
+      "id": "bolinha-1",
+      "x": 920,
+      "y": 724,
+      "escala": 1,
+      "de": {
+        "fala": "dois três",
+        "offset": 0,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "um passo é",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "conta-ponto-1",
+      "x": 908,
+      "y": 785,
+      "escala": 1,
+      "de": {
+        "fala": "dois três",
+        "offset": 0,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "três quatro",
+        "offset": 0,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-bairro-bolinha-2",
+      "id": "bolinha-2",
+      "x": 920,
+      "y": 464,
+      "escala": 1,
+      "de": {
+        "fala": "três quatro",
+        "offset": 0,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "um passo é",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "conta-ponto-2",
+      "x": 908,
+      "y": 525,
+      "escala": 1,
+      "de": {
+        "fala": "três quatro",
+        "offset": 0,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "quatro cinco",
+        "offset": 0,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-bairro-bolinha-3",
+      "id": "bolinha-3",
+      "x": 1220,
+      "y": 464,
+      "escala": 1,
+      "de": {
+        "fala": "quatro cinco",
+        "offset": 0,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "um passo é",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "conta-ponto-3",
+      "x": 1208,
+      "y": 525,
+      "escala": 1,
+      "de": {
+        "fala": "quatro cinco",
+        "offset": 0,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "cinco cinco",
+        "offset": 0,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-bairro-bolinha-4",
+      "id": "bolinha-4",
+      "x": 1220,
+      "y": 204,
+      "escala": 1,
+      "de": {
+        "fala": "cinco cinco",
+        "offset": 0,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "um passo é",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "conta-ponto-4",
+      "x": 1208,
+      "y": 265,
+      "escala": 1,
+      "de": {
+        "fala": "cinco cinco",
+        "offset": 0,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "o dedé contou",
+        "offset": 0,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-bairro-inicio",
+      "id": "inicio",
+      "x": 610,
+      "y": 714,
+      "escala": 1,
+      "de": "até a bolinha",
+      "ate": "um passo é"
+    },
+    {
+      "arte": "clube-detetive-bairro-entre",
+      "id": "entre",
+      "x": 693,
+      "y": 744,
+      "escala": 1,
+      "de": "o risco entre",
+      "ate": {
+        "fala": "um dois três",
+        "offset": 0,
+        "vez": 2,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-detetive-bairro-risco-0",
+      "id": "risco-0-volta-0",
+      "x": 653,
+      "y": 657,
+      "escala": 1,
+      "de": {
+        "fala": "um dois três",
+        "offset": 0,
+        "vez": 2,
+        "fim": false
+      },
+      "ate": "conte em voz",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-bairro-risco-0",
+      "id": "risco-0-volta-1",
+      "x": 653,
+      "y": 657,
+      "escala": 1,
+      "de": {
+        "fala": "caminho do dedé",
+        "offset": 0.21,
+        "vez": 1,
+        "fim": true
+      },
+      "seca": true,
+      "junto": true
+    },
+    {
+      "arte": "clube-detetive-bairro-risco-1",
+      "id": "risco-1-volta-0",
+      "x": 940,
+      "y": 494,
+      "escala": 1,
+      "de": {
+        "fala": "dois três",
+        "offset": 0,
+        "vez": 2,
+        "fim": false
+      },
+      "ate": "conte em voz",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-bairro-risco-1",
+      "id": "risco-1-volta-1",
+      "x": 940,
+      "y": 494,
+      "escala": 1,
+      "de": {
+        "fala": "caminho do dedé",
+        "offset": 0.85,
+        "vez": 1,
+        "fim": true
+      },
+      "seca": true,
+      "junto": true
+    },
+    {
+      "arte": "clube-detetive-bairro-risco-2",
+      "id": "risco-2-volta-0",
+      "x": 953,
+      "y": 397,
+      "escala": 1,
+      "de": {
+        "fala": "três quatro",
+        "offset": 0,
+        "vez": 2,
+        "fim": false
+      },
+      "ate": "conte em voz",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-bairro-risco-2",
+      "id": "risco-2-volta-1",
+      "x": 953,
+      "y": 397,
+      "escala": 1,
+      "de": {
+        "fala": "caminho do dedé",
+        "offset": 1.49,
+        "vez": 1,
+        "fim": true
+      },
+      "seca": true,
+      "junto": true
+    },
+    {
+      "arte": "clube-detetive-bairro-risco-3",
+      "id": "risco-3-volta-0",
+      "x": 1240,
+      "y": 234,
+      "escala": 1,
+      "de": {
+        "fala": "quatro",
+        "offset": 0,
+        "vez": 2,
+        "fim": false
+      },
+      "ate": "conte em voz",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-bairro-risco-3",
+      "id": "risco-3-volta-1",
+      "x": 1240,
+      "y": 234,
+      "escala": 1,
+      "de": {
+        "fala": "caminho do dedé",
+        "offset": 2.13,
+        "vez": 1,
+        "fim": true
+      },
+      "seca": true,
+      "junto": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "segue-riscos",
+      "x": 608,
+      "y": 759,
+      "escala": 1,
+      "de": {
+        "fala": "caminho do dedé",
+        "offset": 0.21,
+        "vez": 1,
+        "fim": true
+      },
+      "ate": {
+        "fala": "quatro riscos",
+        "offset": 0.22,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": true,
+      "junto": true,
+      "seca": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "caminho do dedé",
+            "offset": 0.21,
+            "vez": 1,
+            "fim": true
+          },
+          "x": 908,
+          "y": 759,
+          "duracao": 0.55,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "caminho do dedé",
+            "offset": 0.85,
+            "vez": 1,
+            "fim": true
+          },
+          "x": 908,
+          "y": 499,
+          "duracao": 0.55,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "caminho do dedé",
+            "offset": 1.49,
+            "vez": 1,
+            "fim": true
+          },
+          "x": 1208,
+          "y": 499,
+          "duracao": 0.55,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "caminho do dedé",
+            "offset": 2.13,
+            "vez": 1,
+            "fim": true
+          },
+          "x": 1208,
+          "y": 239,
+          "duracao": 0.55,
+          "arco": 0
+        }
+      ]
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "folha",
+      "plano": "detalhe",
+      "zoom": 1.29,
+      "centroX": 960,
+      "centroY": 515,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "ele contou as",
+      "ate": "então num caminho",
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": "desenhou",
+      "pose": "apresentar",
+      "segundos": 1.84,
+      "alvo": "folha"
+    },
+    {
+      "ator": "dede-crianca",
+      "em": {
+        "fala": "um dois três",
+        "offset": 0,
+        "vez": 1,
+        "fim": false
+      },
+      "pose": "apresentar",
+      "segundos": 4.36,
+      "alvo": "folha"
+    },
+    {
+      "ator": "dede-crianca",
+      "em": "o dedé contou",
+      "pose": "pensar",
+      "segundos": 2.25
+    },
+    {
+      "ator": "helena",
+      "em": "o dedé contou",
+      "pose": "e-agora",
+      "segundos": 2.23
+    },
+    {
+      "ator": "helena",
+      "em": "conte em voz",
+      "pose": "escuta",
+      "segundos": 4.9,
+      "junto": true
+    },
+    {
+      "ator": "dede-crianca",
+      "em": {
+        "fala": "caminho do dedé",
+        "offset": 0.21,
+        "vez": 1,
+        "fim": true
+      },
+      "pose": "apresentar",
+      "segundos": 2.8,
+      "alvo": "folha",
+      "junto": true
+    },
+    {
+      "ator": "dede-crianca",
+      "em": {
+        "fala": "quatro riscos",
+        "offset": 0.29,
+        "vez": 1,
+        "fim": false
+      },
+      "pose": "comemorar",
+      "segundos": 1.52
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Dedé conta cinco pontos.",
+      "ilustracao": "bolinha-4"
+    },
+    {
+      "acao": "O ponto de partida também entrou na conta.",
+      "ilustracao": "inicio"
+    },
+    {
+      "acao": "Helena conta quatro intervalos.",
+      "ilustracao": "risco-3-volta-0"
+    },
+    {
+      "acao": "A mão percorre os quatro passos com a criança.",
+      "ilustracao": "segue-riscos"
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "dede-crianca",
+      "fala": "Um, dois, três, quatro, cinco: cinco passos!",
+      "tomada": "fala-dede-exp-mat-10"
+    }
+  ],
+  "som": {
+    "ambiente": "jardim",
+    "volume": 0.38,
+    "efeitos": []
+  },
+  "tratamentoVoz": {
+    "sha256": "373cc7bf4ac6a0bdfbb36ac454bc8fa11d88638236d86c5b9d6f4f0d94ded2f0",
+    "silenciar": [[13.19, 13.92]]
+  }
+}

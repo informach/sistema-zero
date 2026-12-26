@@ -64,6 +64,7 @@ export class MembersHostingPolicy implements HostingPolicy {
   }
 
   async authorizeContinuation(input: {
+    readonly teamPreview?: true
     origin: RoomOrigin
     language: 'javascript' | 'python'
     now: Date
@@ -74,6 +75,7 @@ export class MembersHostingPolicy implements HostingPolicy {
         author: authorOf(input.origin),
         language: input.language,
         edge: null,
+        ...(input.teamPreview ? { teamPreview: true as const } : {}),
       },
       'host',
     )

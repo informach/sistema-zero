@@ -735,7 +735,7 @@ export function PainelMata(q: Painel) {
       return (
         <div className="mt-fontes">
           <span>Folhas · Uso autorizado com crédito à turma</span>
-          <span>Música · Uso autorizado com crédito à Lia</span>
+          <span>Música · Uso autorizado com crédito a Debinha</span>
           <span>Áudio · Permissão desconhecida</span>
           <span>
             {a} • {b}

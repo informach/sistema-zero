@@ -43,15 +43,15 @@ function Portas({ avatar }: { avatar: ReactNode }) {
         lugar="aprender"
         arte={
           <span className="flex items-center gap-2">
-            <span className="grid size-11 place-items-center rounded-xl bg-(--kz-amarelo) text-(--sz-ink) max-lg:hidden">
+            <span className="grid size-11 min-[86rem]:size-13 place-items-center rounded-xl bg-(--kz-amarelo) text-(--sz-ink) max-xl:hidden">
               <Check className="size-6" strokeWidth={3} />
             </span>
-            <i className="h-1.5 w-5 rounded-full bg-white/40 max-lg:hidden" />
-            <span className="grid size-18 place-items-center rounded-2xl bg-(--sz-action) text-white max-sm:size-16">
+            <i className="h-1.5 w-5 rounded-full bg-white/40 max-xl:hidden" />
+            <span className="grid size-18 min-[86rem]:size-22 place-items-center rounded-2xl bg-(--sz-action) text-white max-sm:size-16">
               <Play className="size-1/2" fill="currentColor" />
             </span>
-            <i className="h-1.5 w-5 rounded-full bg-white/40 max-lg:hidden" />
-            <span className="grid size-11 place-items-center rounded-xl bg-white/25 text-white max-lg:hidden">
+            <i className="h-1.5 w-5 rounded-full bg-white/40 max-xl:hidden" />
+            <span className="grid size-11 min-[86rem]:size-13 place-items-center rounded-xl bg-white/25 text-white max-xl:hidden">
               <Star className="size-6" fill="currentColor" />
             </span>
           </span>
@@ -61,11 +61,11 @@ function Portas({ avatar }: { avatar: ReactNode }) {
         lugar="criar"
         arte={
           <span className="grid grid-cols-2 gap-2.5">
-            {(['pinta', 'estudio-completo', 'molda', 'pensa'] as const).map((tool, i) => (
+            {(['pinta', 'molda', 'estudio-completo', 'pensa'] as const).map((tool, i) => (
               <span
                 key={tool}
                 className={cn(
-                  'grid size-15 place-items-center rounded-2xl bg-white max-sm:size-16',
+                  'grid size-15 xl:size-18 place-items-center rounded-2xl bg-white max-sm:size-16',
                   i > 1 && 'max-lg:hidden',
                 )}
               >
@@ -78,7 +78,7 @@ function Portas({ avatar }: { avatar: ReactNode }) {
       <PortaQueFala
         lugar="espaco"
         arte={
-          <span className="block size-32 overflow-hidden rounded-full border-[6px] border-white bg-white max-lg:size-20 max-lg:border-4 max-sm:size-16">
+          <span className="block size-32 xl:size-42 overflow-hidden rounded-full border-[6px] border-white bg-white max-lg:size-20 max-lg:border-4 max-sm:size-16">
             {avatar}
           </span>
         }

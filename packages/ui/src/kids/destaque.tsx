@@ -12,12 +12,14 @@ import { type Icone, tinta } from './tipos'
  */
 export function Destaque({
   id,
+  lugar,
   cor = 'azul',
   sobre,
   figura,
   ouvir,
   placas,
   titulo,
+  ouvirTitulo,
   nivel: Titulo = 'h2',
   arte,
   posicao,
@@ -27,6 +29,8 @@ export function Destaque({
 }: {
   /** O id do título, que dá nome ao bloco. */
   id: string
+  /** O espaço reservado à capa muda entre a retomada e as páginas de estudo. */
+  lugar?: 'inicio' | 'aprender' | 'curso'
   cor?: CorDeFuncao
   /** A linha de cima: "Você parou bem aqui!", "Curso · aula 3 de 5". */
   sobre?: ReactNode
@@ -36,6 +40,7 @@ export function Destaque({
   /** Os selos entre a linha de cima e o título. */
   placas?: ReactNode
   titulo: ReactNode
+  ouvirTitulo?: ReactNode
   nivel?: 'h1' | 'h2'
   /** O endereço da capa, ou uma figura pronta. Sem ela, o texto ocupa a linha inteira. */
   arte?: ReactNode
@@ -46,9 +51,15 @@ export function Destaque({
   acoes?: ReactNode
   className?: string
 }) {
+  const cabeca = (
+    <Titulo id={id} className="kz-secao kz-destaque__titulo">
+      {titulo}
+    </Titulo>
+  )
   return (
     <section
       aria-labelledby={id}
+      data-lugar={lugar}
       data-com-arte={arte ? true : undefined}
       className={clsx('kz-destaque', className)}
       style={tinta(cor)}
@@ -61,10 +72,16 @@ export function Destaque({
             {ouvir}
           </div>
         ) : null}
-        {placas ? <div className="kz-destaque__placas">{placas}</div> : null}
-        <Titulo id={id} className="kz-secao kz-destaque__titulo">
-          {titulo}
-        </Titulo>
+        {lugar !== 'curso' && placas ? <div className="kz-destaque__placas">{placas}</div> : null}
+        {ouvirTitulo ? (
+          <div className="kz-linha">
+            {cabeca}
+            {ouvirTitulo}
+          </div>
+        ) : (
+          cabeca
+        )}
+        {lugar === 'curso' && placas ? <div className="kz-destaque__placas">{placas}</div> : null}
         {children}
         {acoes ? <div className="kz-destaque__acoes">{acoes}</div> : null}
       </div>

@@ -16,10 +16,11 @@ test.skipIf(!accessRightsDatabaseUrl)(
       // Members real e as colunas lidas dos outros três serviços em banco descartável.
       await sql.unsafe(`
       create schema payments; create schema catalog; create schema funil;
-      create table payments.payments(id uuid primary key,status text,paid_at timestamptz,subscription_id uuid,amount_in_cents bigint);
+      create table payments.payments(id uuid primary key,status text,paid_at timestamptz,subscription_id uuid,amount_in_cents bigint,currency text);
       create table catalog.products(id uuid primary key,kind text);
       create table catalog.offers(id uuid primary key,slug text,product_id uuid,pricing_mode text);
-      create table funil.lead_payments(payment_id uuid primary key,offer_ref text,offer_snapshot jsonb,access_period_months integer);`)
+      create table funil.leads(id uuid primary key,buyer_user_id text);
+      create table funil.lead_payments(payment_id uuid primary key,offer_ref text,offer_snapshot jsonb,access_period_months integer,lead_id uuid);`)
       const buyer = randomUUID()
       async function insert(
         slug: string,
@@ -45,19 +46,25 @@ test.skipIf(!accessRightsDatabaseUrl)(
         }
         await sql`insert into catalog.products values(${product},'course')`
         await sql`insert into catalog.offers values(${offer},${slug},${product},'one_time')`
-        await sql`insert into payments.payments values(${payment},'PAID',${start.toISOString()},null,4700)`
+        await sql`insert into payments.payments values(${payment},'PAID',${start.toISOString()},null,4700,'BRL')`
         const contract = {
           offerId: offer,
+          offerSlug: slug,
+          termsVersion: 'v1',
+          chargedPriceCents: 4700,
+          currency: 'BRL',
           pricingMode: 'one_time',
           accessMode: policy.mode,
           accessDurationValue: months,
           accessDurationUnit: months === null ? null : 'months',
         }
-        await sql`insert into funil.lead_payments values(${payment},${slug},${sql.json(contract)},null)`
+        const lead = randomUUID()
+        await sql`insert into funil.leads values(${lead},${buyer})`
+        await sql`insert into funil.lead_payments values(${payment},${slug},${sql.json(contract)},null,${lead})`
         await sql`insert into members.courses(id,slug,title,status,audience,learner,created_at,updated_at) values(${randomUUID()},${slug},${slug},'published',${audience},${learner},now(),now())`
         await sql`insert into members.entitlements(id,user_id,product_id,product_kind,access_type,course_ref,source_kind,source_id,status,offer_id,snapshot,granted_at,expires_at,idempotency_key,created_at,updated_at)
         values(${id},${buyer},${product},'course','course',${slug},'payment',${payment},'active',${offer},${sql.json(snapshot)},${start.toISOString()},${start.toISOString()}::timestamptz+make_interval(months=>${months}::int),${id},now(),now())`
-        return { id, payment }
+        return { id, payment, lead, contract }
       }
       const first = await insert('curso-1', 12)
       const short = await insert('curso-2', 1)
@@ -88,6 +95,34 @@ test.skipIf(!accessRightsDatabaseUrl)(
       await sql`update funil.lead_payments set access_period_months=1 where payment_id=${first.payment}`
       expect((await reconcileCourses(sql, 'local')).revisar).toBe(1)
       await sql`update funil.lead_payments set access_period_months=null where payment_id=${first.payment}`
+      // Não limitar acesso da conta errada nem inferir o contrato pelo preço de hoje.
+      await sql`update funil.leads set buyer_user_id=${randomUUID()} where id=${first.lead}`
+      expect(await reconcileCourses(sql, 'local')).toMatchObject({
+        revisar: 1,
+        titularNaoConfirmado: 1,
+      })
+      await expect(reconcileCourses(sql, 'local', plan.digest)).rejects.toThrow('pendências')
+      await sql`update funil.leads set buyer_user_id=${buyer} where id=${first.lead}`
+      await sql`update funil.lead_payments set offer_snapshot=null where payment_id=${first.payment}`
+      expect(await reconcileCourses(sql, 'local')).toMatchObject({
+        revisar: 1,
+        termosAusentes: 1,
+        valorNaoConfirmado: 1,
+      })
+      await sql`update funil.lead_payments set offer_snapshot=${sql.json({ ...first.contract, termsVersion: '   ' })} where payment_id=${first.payment}`
+      expect(await reconcileCourses(sql, 'local')).toMatchObject({
+        revisar: 1,
+        termosAusentes: 1,
+        valorNaoConfirmado: 0,
+      })
+      await sql`update funil.lead_payments set offer_snapshot=${sql.json({ ...first.contract, chargedPriceCents: 4699 })} where payment_id=${first.payment}`
+      expect(await reconcileCourses(sql, 'local')).toMatchObject({
+        revisar: 1,
+        valorNaoConfirmado: 1,
+      })
+      await sql`update funil.lead_payments set offer_snapshot=${sql.json({ ...first.contract, termsVersion: 'v2' })} where payment_id=${first.payment}`
+      await expect(reconcileCourses(sql, 'local', plan.digest)).rejects.toThrow('Plano alterado')
+      await sql`update funil.lead_payments set offer_snapshot=${sql.json(first.contract)} where payment_id=${first.payment}`
       const current = await reconcileCourses(sql, 'local')
       expect(current.limitar).toBe(3)
       await expect(reconcileCourses(sql, 'local', current.digest)).rejects.toThrow(

@@ -1,7 +1,7 @@
 [
   {
     "id": "tempo-e-medidas-1",
-    "version": 1,
+    "version": 2,
     "title": "Horas e minutos",
     "skillId": "tempo-e-medidas",
     "objective": "Ler horas, calcular quanto tempo passou e a que horas algo termina.",
@@ -64,7 +64,7 @@
         "id": "tempo-e-medidas-1-3",
         "skillId": "tempo-e-medidas",
         "familyId": "tempo-e-medidas:learn:duracao",
-        "prompt": "Lia saiu de casa às 7 horas e 40 minutos e chegou à escola às 8 horas e 10 minutos. Quantos minutos durou o caminho?",
+        "prompt": "Debinha saiu de casa às 7 horas e 40 minutos e chegou à escola às 8 horas e 10 minutos. Quantos minutos durou o caminho?",
         "explanation": "De 7 h 40 até 8 h são 20 minutos; até 8 h 10, mais 10: 30 minutos.",
         "hints": [
           "Leia de novo: o que a pergunta quer saber?",
@@ -205,7 +205,7 @@
   },
   {
     "id": "tempo-e-medidas-2",
-    "version": 1,
+    "version": 2,
     "title": "Dias, semanas e meses",
     "skillId": "tempo-e-medidas",
     "objective": "Contar dias entre datas, usar semanas de 7 dias e ler um calendário.",
@@ -341,7 +341,7 @@
         "id": "tempo-e-medidas-2-6",
         "skillId": "tempo-e-medidas",
         "familyId": "tempo-e-medidas:learn:calendario",
-        "prompt": "Ana ficou doente de 12 a 15 de março, incluindo os dois dias. Quantos dias ela ficou doente?",
+        "prompt": "Debinha ficou doente de 12 a 15 de março, incluindo os dois dias. Quantos dias ela ficou doente?",
         "explanation": "12, 13, 14 e 15: 4 dias.",
         "hints": [
           "Leia de novo: o que a pergunta quer saber?",
@@ -951,7 +951,7 @@
   },
   {
     "id": "tempo-e-medidas-5",
-    "version": 1,
+    "version": 2,
     "title": "Medir para resolver",
     "skillId": "tempo-e-medidas",
     "objective": "Escolher a unidade e a conta certas em problemas com tempo, comprimento, peso e capacidade.",
@@ -1061,12 +1061,12 @@
         "id": "tempo-e-medidas-5-5",
         "skillId": "tempo-e-medidas",
         "familyId": "tempo-e-medidas:learn:resolver",
-        "prompt": "Uma corrida começa às 9 horas. Bia terminou 1 hora e 20 minutos depois; Caio terminou às 10 horas e 5 minutos. Quantos minutos antes de Bia Caio terminou?",
-        "explanation": "Bia terminou às 10 h 20; Caio às 10 h 05: 15 minutos antes.",
+        "prompt": "Uma corrida começa às 9 horas. Debinha terminou 1 hora e 20 minutos depois; Dedé terminou às 10 horas e 5 minutos. Quantos minutos antes de Debinha ele terminou?",
+        "explanation": "Debinha terminou às 10 h 20; Dedé às 10 h 05: 15 minutos antes.",
         "hints": [
           "Leia de novo: o que a pergunta quer saber?",
           "Lembre o que a missão explicou. Um problema de medida pede três decisões: que grandeza é (tempo, comprimento, peso, capacidade), que unidade usar e que conta fazer.",
-          "Veja como se resolve. Bia terminou às 10 h 20; Caio às 10 h 05: 15 minutos antes."
+          "Veja como se resolve. Debinha terminou às 10 h 20; Dedé às 10 h 05: 15 minutos antes."
         ],
         "purpose": "guided-practice",
         "domain": "common",
@@ -1079,7 +1079,7 @@
         "misreads": [
           {
             "value": 5,
-            "feedback": "5 são os minutos do horário de Caio; a diferença para 10 h 20 é 15."
+            "feedback": "5 são os minutos do horário de Dedé; a diferença para 10 h 20 é 15."
           }
         ]
       },

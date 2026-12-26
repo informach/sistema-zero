@@ -1,0 +1,996 @@
+{
+  "versao": 1,
+  "cenario": "clube-sala",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 225,
+      "y": 146,
+      "escala": 1.11
+    },
+    {
+      "id": "debinha-crianca",
+      "x": 1656,
+      "y": 219,
+      "escala": 1.06,
+      "de": "a debinha vai"
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "clube-detetive-bairro-bairro",
+      "id": "bairro",
+      "x": 445,
+      "y": 168,
+      "escala": 1,
+      "ate": "o mapa do jogo",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-bairro-casa",
+      "id": "casa",
+      "x": 475,
+      "y": 689,
+      "escala": 0.88,
+      "ate": "o mapa do jogo"
+    },
+    {
+      "arte": "clube-detetive-bairro-padaria",
+      "id": "padaria",
+      "x": 1283,
+      "y": 193,
+      "escala": 0.88,
+      "ate": "o mapa do jogo"
+    },
+    {
+      "arte": "clube-detetive-bairro-praca",
+      "id": "praca",
+      "x": 466,
+      "y": 205,
+      "escala": 0.88,
+      "ate": "o mapa do jogo"
+    },
+    {
+      "arte": "clube-detetive-bairro-relembra-azul-0",
+      "id": "relembra-azul-0",
+      "x": 628,
+      "y": 656,
+      "escala": 1,
+      "de": "dois caminhos",
+      "ate": "a debinha vai"
+    },
+    {
+      "arte": "clube-detetive-bairro-relembra-azul-1",
+      "id": "relembra-azul-1",
+      "x": 938,
+      "y": 656,
+      "escala": 1,
+      "de": "dois caminhos",
+      "ate": "a debinha vai"
+    },
+    {
+      "arte": "clube-detetive-bairro-relembra-azul-2",
+      "id": "relembra-azul-2",
+      "x": 1248,
+      "y": 346,
+      "escala": 1,
+      "de": "dois caminhos",
+      "ate": "a debinha vai"
+    },
+    {
+      "arte": "clube-detetive-bairro-relembra-laranja-0",
+      "id": "relembra-laranja-0",
+      "x": 628,
+      "y": 346,
+      "escala": 1,
+      "de": "dois caminhos",
+      "ate": "a debinha vai"
+    },
+    {
+      "arte": "clube-detetive-bairro-relembra-laranja-1",
+      "id": "relembra-laranja-1",
+      "x": 628,
+      "y": 346,
+      "escala": 1,
+      "de": "dois caminhos",
+      "ate": "a debinha vai"
+    },
+    {
+      "arte": "clube-detetive-bairro-relembra-laranja-2",
+      "id": "relembra-laranja-2",
+      "x": 938,
+      "y": 346,
+      "escala": 1,
+      "de": "dois caminhos",
+      "ate": "a debinha vai"
+    },
+    {
+      "arte": "clube-detetive-bairro-opcao-0",
+      "id": "opcao-0",
+      "x": 524,
+      "y": 95,
+      "escala": 1.48,
+      "de": "logo no começo",
+      "ate": {
+        "fala": "olha o do meio",
+        "offset": 0.33,
+        "vez": 1,
+        "fim": false
+      },
+      "pulsar": [
+        {
+          "fala": "logo no começo",
+          "offset": 0.28,
+          "vez": 1,
+          "fim": false
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-bairro-opcao-1",
+      "id": "opcao-1",
+      "x": 827,
+      "y": 95,
+      "escala": 1.48,
+      "de": "no meio",
+      "ate": {
+        "fala": "olha o do meio",
+        "offset": 0.33,
+        "vez": 1,
+        "fim": false
+      },
+      "pulsar": [
+        {
+          "fala": "no meio",
+          "offset": 0.28,
+          "vez": 1,
+          "fim": false
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-bairro-opcao-2",
+      "id": "opcao-2",
+      "x": 1130,
+      "y": 95,
+      "escala": 1.48,
+      "de": "ou no fim",
+      "ate": {
+        "fala": "olha o do meio",
+        "offset": 0.33,
+        "vez": 1,
+        "fim": false
+      },
+      "pulsar": [
+        {
+          "fala": "ou no fim",
+          "offset": 0.28,
+          "vez": 1,
+          "fim": false
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-bairro-meio-0",
+      "id": "meio-0",
+      "x": 628,
+      "y": 656,
+      "escala": 1,
+      "de": "primeiro ela vai",
+      "ate": "o mapa do jogo"
+    },
+    {
+      "arte": "clube-detetive-bairro-meio-1",
+      "id": "meio-1",
+      "x": 938,
+      "y": 346,
+      "escala": 1,
+      "de": "depois sobe",
+      "ate": "o mapa do jogo"
+    },
+    {
+      "arte": "clube-detetive-bairro-meio-2",
+      "id": "meio-2",
+      "x": 938,
+      "y": 346,
+      "escala": 1,
+      "de": "depois vai para",
+      "ate": "o mapa do jogo"
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "guia-debinha",
+      "x": 598,
+      "y": 673,
+      "escala": 1,
+      "de": "primeiro ela vai",
+      "ate": "cada caminho que",
+      "mover": [
+        {
+          "em": "primeiro ela vai",
+          "x": 908,
+          "y": 673,
+          "duracao": 0.76,
+          "arco": 0
+        },
+        {
+          "em": "depois sobe",
+          "x": 908,
+          "y": 363,
+          "duracao": 0.76,
+          "arco": 0
+        },
+        {
+          "em": "depois vai para",
+          "x": 1218,
+          "y": 363,
+          "duracao": 0.76,
+          "arco": 0
+        }
+      ],
+      "frente": true,
+      "junto": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-bairro-opcao-0",
+      "id": "arquivo-0",
+      "x": 1518,
+      "y": 147,
+      "escala": 1.83,
+      "de": {
+        "fala": "cada caminho que",
+        "offset": 0.0,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "agora é a sua"
+    },
+    {
+      "arte": "clube-detetive-bairro-tres-0",
+      "id": "tres-0",
+      "x": 1760,
+      "y": 235,
+      "escala": 1,
+      "de": {
+        "fala": "todos têm três",
+        "offset": 0.0,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "agora é a sua"
+    },
+    {
+      "arte": "clube-detetive-bairro-opcao-1",
+      "id": "arquivo-1",
+      "x": 1518,
+      "y": 395,
+      "escala": 1.83,
+      "de": {
+        "fala": "cada caminho que",
+        "offset": 0.68,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "agora é a sua"
+    },
+    {
+      "arte": "clube-detetive-bairro-tres-1",
+      "id": "tres-1",
+      "x": 1760,
+      "y": 483,
+      "escala": 1,
+      "de": {
+        "fala": "todos têm três",
+        "offset": 0.28,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "agora é a sua"
+    },
+    {
+      "arte": "clube-detetive-bairro-opcao-2",
+      "id": "arquivo-2",
+      "x": 1518,
+      "y": 643,
+      "escala": 1.83,
+      "de": {
+        "fala": "cada caminho que",
+        "offset": 1.36,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "agora é a sua"
+    },
+    {
+      "arte": "clube-detetive-bairro-tres-2",
+      "id": "tres-2",
+      "x": 1760,
+      "y": 731,
+      "escala": 1,
+      "de": {
+        "fala": "todos têm três",
+        "offset": 0.56,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "agora é a sua"
+    },
+    {
+      "arte": "clube-detetive-bairro-mapa-jogo",
+      "id": "mapa-jogo",
+      "x": 384,
+      "y": 255,
+      "escala": 1,
+      "de": "o mapa do jogo",
+      "ate": "o último mapa",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-bairro-titulo-feitos",
+      "id": "titulo-feitos",
+      "x": 991,
+      "y": 377,
+      "escala": 1,
+      "de": "o mapa do jogo",
+      "ate": "na outra rodada",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-bairro-titulo-galeria",
+      "id": "titulo-galeria",
+      "x": 991,
+      "y": 377,
+      "escala": 1,
+      "de": "na outra rodada",
+      "ate": "o último mapa",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-bairro-vaga",
+      "id": "vazia-0",
+      "x": 1000,
+      "y": 423,
+      "escala": 1,
+      "de": "o mapa do jogo",
+      "ate": "o último mapa",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-bairro-vaga",
+      "id": "vazia-1",
+      "x": 1166,
+      "y": 423,
+      "escala": 1,
+      "de": "o mapa do jogo",
+      "ate": "o último mapa",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-bairro-vaga",
+      "id": "vazia-2",
+      "x": 1332,
+      "y": 423,
+      "escala": 1,
+      "de": "na outra rodada",
+      "ate": "o último mapa",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-bairro-vaga",
+      "id": "vazia-3",
+      "x": 1000,
+      "y": 551,
+      "escala": 1,
+      "de": "na outra rodada",
+      "ate": "o último mapa",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-bairro-vaga",
+      "id": "vazia-4",
+      "x": 1166,
+      "y": 551,
+      "escala": 1,
+      "de": "na outra rodada",
+      "ate": "o último mapa",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-bairro-vaga",
+      "id": "vazia-5",
+      "x": 1332,
+      "y": 551,
+      "escala": 1,
+      "de": "na outra rodada",
+      "ate": "o último mapa",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-bairro-alvo",
+      "id": "alvo",
+      "x": 790,
+      "y": 338,
+      "escala": 1,
+      "de": "o mapa do jogo",
+      "ate": "o último mapa",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-bairro-vizinho",
+      "id": "viz-direita",
+      "x": 633,
+      "y": 631,
+      "escala": 1,
+      "de": "o mapa do jogo",
+      "ate": {
+        "fala": "lápis anda",
+        "offset": 0.25,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true,
+      "pulsar": ["vizinho à direita"]
+    },
+    {
+      "arte": "clube-detetive-bairro-vizinho",
+      "id": "viz-cima",
+      "x": 483,
+      "y": 481,
+      "escala": 1,
+      "de": "o mapa do jogo",
+      "ate": {
+        "fala": "lápis anda",
+        "offset": 0.25,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true,
+      "pulsar": ["ou acima"]
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "aqui-lapis",
+      "x": 473,
+      "y": 674,
+      "escala": 1,
+      "de": "veja onde está",
+      "ate": "toque no ponto",
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "aqui-direita",
+      "x": 623,
+      "y": 676,
+      "escala": 1,
+      "de": "ponto vizinho",
+      "ate": "ou acima",
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "aqui-cima",
+      "x": 473,
+      "y": 518,
+      "escala": 1,
+      "de": "ou acima",
+      "ate": "o lápis anda",
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-bairro-passada-0",
+      "id": "passada-0",
+      "x": 485,
+      "y": 461,
+      "escala": 1,
+      "de": "lápis anda",
+      "ate": "e faça outro",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-bairro-passada-1",
+      "id": "passada-1",
+      "x": 485,
+      "y": 461,
+      "escala": 1,
+      "de": "continue assim",
+      "ate": "e faça outro",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-bairro-passada-2",
+      "id": "passada-2",
+      "x": 635,
+      "y": 461,
+      "escala": 1,
+      "de": {
+        "fala": "continue assim",
+        "offset": 0.72,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "e faça outro",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-bairro-passada-3",
+      "id": "passada-3",
+      "x": 785,
+      "y": 311,
+      "escala": 1,
+      "de": {
+        "fala": "continue assim",
+        "offset": 1.38,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "e faça outro",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-bairro-lapis",
+      "id": "movendo",
+      "x": 485,
+      "y": 633,
+      "escala": 1,
+      "de": "o mapa do jogo",
+      "ate": {
+        "fala": "continue assim",
+        "offset": 1.71,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true,
+      "mover": [
+        {
+          "em": "lápis anda",
+          "x": 485,
+          "y": 483,
+          "duracao": 0.32,
+          "arco": 0
+        },
+        {
+          "em": "continue assim",
+          "x": 635,
+          "y": 483,
+          "duracao": 0.32,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "continue assim",
+            "offset": 0.72,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 785,
+          "y": 483,
+          "duracao": 0.32,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "continue assim",
+            "offset": 1.38,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 785,
+          "y": 333,
+          "duracao": 0.32,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-bairro-alvo",
+      "id": "estrela-acesa",
+      "x": 790,
+      "y": 338,
+      "escala": 1,
+      "de": {
+        "fala": "continue assim",
+        "offset": 1.69,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "e faça outro",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-bairro-pergunta",
+      "id": "pergunta",
+      "x": 994,
+      "y": 559,
+      "escala": 1,
+      "de": {
+        "fala": "continue assim",
+        "offset": 1.8,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "e faça outro",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-bairro-conta-0",
+      "id": "conta-0",
+      "x": 1144,
+      "y": 286,
+      "escala": 1,
+      "de": "o mapa do jogo",
+      "ate": "lápis anda",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-bairro-conta-1",
+      "id": "conta-1",
+      "x": 1144,
+      "y": 286,
+      "escala": 1,
+      "de": "lápis anda",
+      "ate": "continue assim",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-bairro-conta-2",
+      "id": "conta-2",
+      "x": 1144,
+      "y": 286,
+      "escala": 1,
+      "de": "continue assim",
+      "ate": {
+        "fala": "continue assim",
+        "offset": 0.72,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-bairro-conta-3",
+      "id": "conta-3",
+      "x": 1144,
+      "y": 286,
+      "escala": 1,
+      "de": {
+        "fala": "continue assim",
+        "offset": 0.72,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "continue assim",
+        "offset": 1.38,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-bairro-conta-4",
+      "id": "conta-4",
+      "x": 1144,
+      "y": 286,
+      "escala": 1,
+      "de": {
+        "fala": "continue assim",
+        "offset": 1.38,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "e faça outro",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-bairro-conta-5",
+      "id": "conta-5",
+      "x": 1144,
+      "y": 286,
+      "escala": 1,
+      "de": "e faça outro",
+      "ate": "o último mapa",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-bairro-lapis",
+      "id": "reinicio",
+      "x": 485,
+      "y": 633,
+      "escala": 1,
+      "de": "e faça outro",
+      "ate": "o último mapa",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-bairro-rota-a",
+      "id": "guardada",
+      "x": 1000,
+      "y": 423,
+      "escala": 1,
+      "de": "e faça outro",
+      "ate": "na outra rodada",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-bairro-rota-a",
+      "id": "primeira",
+      "x": 1000,
+      "y": 423,
+      "escala": 1,
+      "de": "cada caminho novo",
+      "ate": "o último mapa",
+      "seca": true,
+      "pulsar": ["se repetir"]
+    },
+    {
+      "arte": "clube-detetive-bairro-rota-b",
+      "id": "segunda",
+      "x": 1166,
+      "y": 423,
+      "escala": 1,
+      "de": "mude a hora",
+      "ate": "o último mapa",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-bairro-escola",
+      "id": "escola",
+      "x": 637,
+      "y": 187,
+      "escala": 1,
+      "de": "o último mapa",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-bairro-botao",
+      "id": "botao",
+      "x": 778,
+      "y": 755,
+      "escala": 1,
+      "de": "o último mapa",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-bairro-foco",
+      "id": "guia-0",
+      "x": 639,
+      "y": 549,
+      "escala": 1,
+      "de": "comece na seta",
+      "ate": "toque num quadradinho"
+    },
+    {
+      "arte": "clube-detetive-bairro-foco",
+      "id": "guia-1",
+      "x": 909,
+      "y": 369,
+      "escala": 1,
+      "de": "passe pelo bebedouro",
+      "ate": "e siga até"
+    },
+    {
+      "arte": "clube-detetive-bairro-foco",
+      "id": "guia-2",
+      "x": 1179,
+      "y": 189,
+      "escala": 1,
+      "de": "e siga até",
+      "ate": "desvie das"
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "piso-0",
+      "x": 731,
+      "y": 601,
+      "escala": 1,
+      "de": {
+        "fala": "toque num quadradinho",
+        "offset": 0.23,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "toque num quadradinho",
+        "offset": 0.72,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-bairro-piso",
+      "id": "marca-0",
+      "x": 736,
+      "y": 556,
+      "escala": 1,
+      "de": {
+        "fala": "toque num quadradinho",
+        "offset": 0.72,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "piso-1",
+      "x": 821,
+      "y": 601,
+      "escala": 1,
+      "de": {
+        "fala": "toque num quadradinho",
+        "offset": 0.94,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "toque num quadradinho",
+        "offset": 1.43,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-bairro-piso",
+      "id": "marca-1",
+      "x": 826,
+      "y": 556,
+      "escala": 1,
+      "de": {
+        "fala": "toque num quadradinho",
+        "offset": 1.43,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "conferir",
+      "x": 1043,
+      "y": 779,
+      "escala": 1,
+      "de": "toque em conferir",
+      "frente": true,
+      "seca": true
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "bairro",
+      "plano": "detalhe",
+      "zoom": 1.17,
+      "centroX": 960,
+      "centroY": 492,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "ela pode subir",
+        "offset": 0.32,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "olha o do meio",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "bairro",
+      "plano": "detalhe",
+      "zoom": 1.13,
+      "centroX": 1065,
+      "centroY": 510,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "cada caminho que",
+      "ate": "agora é a sua",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "mapa-jogo",
+      "plano": "detalhe",
+      "zoom": 1.47,
+      "centroX": 956,
+      "centroY": 535,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "o mapa do jogo",
+      "ate": "o último mapa",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "escola",
+      "plano": "detalhe",
+      "zoom": 1.36,
+      "centroX": 960,
+      "centroY": 529,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "o último mapa",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": "no mapa do dedé",
+      "pose": "apresentar",
+      "segundos": 2.16,
+      "alvo": "bairro"
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": "quantos caminhos diferentes",
+      "pose": "pensar",
+      "segundos": 2.14
+    },
+    {
+      "ator": "helena",
+      "em": "agora é a sua",
+      "pose": "apresentar",
+      "segundos": 1.58
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Debinha descobre o caminho que sobe no meio.",
+      "ilustracao": "meio-1"
+    },
+    {
+      "acao": "A galeria guarda cada rota.",
+      "ilustracao": "arquivo-2"
+    },
+    {
+      "acao": "O lápis vai de um ponto ao vizinho.",
+      "ilustracao": "movendo"
+    },
+    {
+      "acao": "Contar os riscos.",
+      "ilustracao": "pergunta"
+    },
+    {
+      "acao": "Da seta verde até a gota e depois até a seta vermelha.",
+      "ilustracao": "escola"
+    },
+    {
+      "acao": "Conferir a rota no fim.",
+      "ilustracao": "conferir"
+    }
+  ],
+  "dialogos": [],
+  "som": {
+    "ambiente": "jardim",
+    "volume": 0.38,
+    "efeitos": []
+  }
+}

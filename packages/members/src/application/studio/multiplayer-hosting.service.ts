@@ -8,6 +8,7 @@ import {
   type HostingEdgeIdentity,
   type HostingParticipant,
   type HostingSession,
+  TEAM_PREVIEW_HOSTING_POLICY_VERSION,
 } from '@sistemazero/core/multiplayer/hosting-decision'
 import type { SubjectStandingRequest } from '@sistemazero/core/multiplayer/subject-standing'
 import type { ParentControls } from '@sistemazero/core/parent-controls'
@@ -81,6 +82,8 @@ export class MultiplayerHostingService {
        * criança, perfil ativo e guarda vigente. Erro: o Auth não respondeu.
        */
       standing(input: SubjectStandingRequest): Promise<boolean>
+      /** Só em staging. Consulta o papel atual da conta no Auth, sem confiar no token antigo. */
+      activeTeam?(accountId: string): Promise<boolean>
       sleep?: (ms: number) => Promise<void>
     },
   ) {}
@@ -96,10 +99,29 @@ export class MultiplayerHostingService {
         ? this.decideGuest(request.participant, request.edge, request.session)
         : deny('session')
     const subject: HostingAuthor = { ...participant, audience: participant.audience }
-    const actor = this.actorOf(subject, request.edge)
-    if ('allowed' in actor) return actor
-    // Reconferência (5.5): a sala pela condição do autor; o lugar pela sessão de quem o ocupa.
-    if (request.edge === null && !(await this.stillHolds(request))) return deny('session')
+    const resolved = this.actorOf(subject, request.edge)
+    if ('allowed' in resolved) return resolved
+    const resumePreview = request.purpose === 'host' && request.teamPreview === true
+    const activeTeam = this.deps.activeTeam
+    if (resumePreview && (request.edge !== null || request.session !== undefined || !activeTeam))
+      return deny('session')
+    // Só a abertura pela equipe ou a reconferência de uma prévia já identificada no servidor.
+    // Nunca deduzimos privilégio de um prazo ausente ou de uma conta adulta ligada à criança.
+    const preview =
+      request.purpose === 'host' && activeTeam && (resumePreview || resolved.privileged)
+    if (preview) {
+      const check = async () => {
+        const [role, valid] = await Promise.all([
+          activeTeam(subject.accountId),
+          this.deps.standing(
+            subject.profileId === subject.accountId ? { ...subject, audience: 'adult' } : subject,
+          ),
+        ])
+        return role && valid
+      }
+      if (!(await this.confirmed(check))) return deny('session')
+    } else if (request.edge === null && !(await this.stillHolds(request))) return deny('session')
+    const actor = preview ? { ...resolved, privileged: true } : resolved
     // A criança fala pela própria sessão de estudante; a prévia da equipe não tem chave dos pais.
     const child = subject.audience === 'kids' && !actor.privileged
     // Abertura e entrada fora da sessão de estudo (5.5e): a borda confere só o token, que segue
@@ -108,7 +130,7 @@ export class MultiplayerHostingService {
     // pelo mesmo token. A prévia da equipe é sempre a conta adulta de quem a abre. Corre junto com
     // a regra do editor: as duas cabem no prazo do Multiplayer.
     const standing =
-      request.edge !== null && !child
+      request.edge !== null && !child && !preview
         ? this.deps.standing({
             accountId: subject.accountId,
             profileId: subject.accountId,
@@ -150,21 +172,22 @@ export class MultiplayerHostingService {
       if (usage.remainingSeconds !== null) ends.push(now + usage.remainingSeconds * 1000)
       accessEnd = new Date(Math.min(...ends))
     }
-    const recheckAt = actor.privileged
-      ? // A prévia da equipe não é reconhecida sem sessão: não reconfere.
-        null
-      : child
+    // A prévia também expira se o Auth parar de responder. Uma cobertura menor continua valendo.
+    if (preview)
+      accessEnd = new Date(Math.min(accessEnd?.getTime() ?? Infinity, now + CHILD_PROOF_TTL_MS))
+    const recheckAt =
+      preview || child
         ? now + CHILD_RECHECK_INTERVAL_MS
-        : request.purpose === 'host'
-          ? // Revogação e reembolso tiram a fonte antes do fim: a sala reconfere no teto.
-            now + HOSTING_RECHECK_INTERVAL_MS
-          : // O adulto participante não tem chave nem fonte, mas a conta e a sessão podem cair.
-            now + HOSTING_RECHECK_INTERVAL_MS
+        : actor.privileged
+          ? null
+          : now + HOSTING_RECHECK_INTERVAL_MS
     return {
       allowed: true,
       accessEnd: accessEnd?.toISOString() ?? null,
       recheckAt: recheckAt === null ? null : new Date(recheckAt).toISOString(),
-      policyVersion: EDITOR_RIGHTS_HOSTING_POLICY_VERSION,
+      policyVersion: preview
+        ? TEAM_PREVIEW_HOSTING_POLICY_VERSION
+        : EDITOR_RIGHTS_HOSTING_POLICY_VERSION,
       rightsEpoch: 0,
     }
   }
@@ -300,7 +323,7 @@ export class MultiplayerHostingService {
     if (subject.audience === 'adult' && subject.profileId !== subject.accountId)
       return deny('session')
     if (!edge)
-      // Reconferência de uma sala aberta: pela pessoa, sem prévia da equipe.
+      // A reconferência começa sem privilégios até o Auth provar a prévia.
       return {
         audience: subject.audience,
         userId: subject.profileId,

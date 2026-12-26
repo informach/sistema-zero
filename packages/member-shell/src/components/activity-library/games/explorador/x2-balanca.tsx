@@ -8,8 +8,7 @@ import {
   aulaExpBalancaRecusa,
   aulaExpBalancaValor,
 } from '@sistemazero/core/activity-games/explorador/x2'
-import { useState } from 'react'
-import { BALOO, COR, em } from './m1-pecas'
+import { BALOO, COR, em, useRetrato } from './m1-pecas'
 import type { ExploradorGameProps } from './tipos'
 import {
   useX2Arrasto,
@@ -33,8 +32,7 @@ import {
  */
 
 const T = X2_ROXO
-const PIV = { x: 576, y: 84 }
-const BRACO = 300
+const CENTRO = 576
 const QUEDA = 262
 const BRACO_COR = '#8b6cc4'
 
@@ -110,22 +108,26 @@ export function BalancaGame({
   onDecide,
   onSay,
 }: ExploradorGameProps<'aula_exp_balanca'>) {
+  const [ref, retrato] = useRetrato()
+  const largura = retrato ? 704 : CENTRO * 2
+  const piv = { x: largura / 2, y: retrato ? 102 : 84 }
+  const braco = retrato ? 174 : 300
+  const yFora = retrato ? 468 : 436
   const decide = onDecide ?? onPlay
   const parado = disabled || mode === 'still'
   const valor = aulaExpBalancaValor(config)
   const agora = aulaExpBalanca(config, play.fora)
   const passou = disabled && play.resposta === valor
   const montes = passou && config.incognita === 'caixa'
-  const [inclinou, setInclinou] = useState(0)
   const [treme, tremer] = useX2Treme()
   const pergunta = aulaExpBalancaPergunta(config)
 
   // O braço e os pratos (o lado mais pesado desce).
   const d = agora.esquerda - agora.direita
-  const ang = d === 0 ? 0 : -Math.sign(d) * Math.min(9, 4 + Math.abs(d) * 1.2)
-  const dy = BRACO * Math.sin((ang * Math.PI) / 180)
-  const prato = { esquerda: PIV.y - dy + QUEDA, direita: PIV.y + dy + QUEDA }
-  const cx = { esquerda: PIV.x - BRACO, direita: PIV.x + BRACO }
+  const ang = d === 0 ? 0 : -Math.sign(d) * Math.min(9, 4 + Math.abs(d) * 1.2) * (retrato ? 1.6 : 1)
+  const dy = braco * Math.sin((ang * Math.PI) / 180)
+  const prato = { esquerda: piv.y - dy + QUEDA, direita: piv.y + dy + QUEDA }
+  const cx = { esquerda: piv.x - braco, direita: piv.x + braco }
 
   // Onde fica cada peça que ainda está na balança.
   const pecas: Peca[] = []
@@ -217,22 +219,15 @@ export function BalancaGame({
       if (depois.pronto)
         onSay(
           config.incognita === 'grande'
-            ? `Igual de novo: um grande contra as pequenas. ${pergunta}`
-            : `Ficaram só as caixas de um lado. ${pergunta}`,
+            ? `Reta de novo! Conte as amarelas que ficaram no prato. ${pergunta}`
+            : `Divida as amarelas que ficaram em dois grupos iguais. ${pergunta}`,
         )
-      else onSay('Igual de novo! Continue: tire o mesmo dos dois lados.')
+      else onSay('Reta de novo! Tire mais uma amarela de cada lado.')
       return
     }
-    if (agora.igual) {
-      setInclinou((n) => n + 1)
-      onSay(
-        inclinou === 0
-          ? 'A balança inclinou. Tire o mesmo dos dois lados.'
-          : 'Inclinou. Agora tire do outro lado.',
-      )
-      return
-    }
-    onSay('Ainda inclinada. Continue desse lado.')
+    const retirar =
+      depois.direita > depois.esquerda || config.incognita === 'caixa' ? 'uma amarela' : 'uma roxa'
+    onSay(`A balança inclinou. Tire ${retirar} do prato que desceu.`)
   }
 
   const arrasto = useX2Arrasto((item, dx, dy2) => {
@@ -251,238 +246,250 @@ export function BalancaGame({
   const minis: { x: number; y: number; s: number; cor: string; key: number }[] = []
   for (const [lado, x0] of [
     ['esquerda', 16],
-    ['direita', 936],
+    ['direita', largura - 216],
   ] as const) {
     let x = x0 + 16
     for (const id of play.fora) {
       if (aulaExpBalancaLado(config, id) !== lado) continue
       const grande = id < config.quantas
       const s = grande ? 54 : 34
-      minis.push({ x, y: 528 - s, s, cor: grande ? '#6d3bf5' : '#ffc02e', key: id })
+      minis.push({ x, y: yFora + 92 - s, s, cor: grande ? '#6d3bf5' : '#ffc02e', key: id })
       x += s + 8
     }
   }
   const prontas = agora.pronto
 
   return (
-    <X2Area tema={T} label="A balança de pratos">
-      <svg
-        aria-hidden="true"
-        width="1152"
-        height="552"
-        viewBox="0 0 1152 552"
-        style={{ ...em(0, 0), pointerEvents: 'none' }}
+    <div ref={ref} className="w-full min-w-0">
+      <X2Area
+        tema={T}
+        label="A balança de pratos"
+        largura={largura}
+        altura={retrato ? 734 : undefined}
       >
-        <path
-          d={`M${PIV.x} ${PIV.y} V 400`}
-          stroke={T.step}
-          strokeWidth="20"
-          strokeLinecap="round"
-        />
-        <path
-          d={`M${PIV.x - 70} 432 H ${PIV.x + 70} L ${PIV.x + 40} 396 H ${PIV.x - 40} Z`}
-          fill={T.step}
-        />
-      </svg>
-      {[16, 936].map((x) => (
-        <div
-          key={x}
+        <svg
           aria-hidden="true"
-          style={{
-            ...em(x, 436, 200, 104),
-            borderRadius: 22,
-            background: '#fff',
-            boxShadow: `inset 0 0 0 3px ${T.light}`,
-            zIndex: 2,
-          }}
+          width={largura}
+          height="552"
+          viewBox={`0 0 ${largura} 552`}
+          style={{ ...em(0, 0), pointerEvents: 'none' }}
         >
-          <span style={{ ...X2_NUNITO, ...em(14, 8), fontSize: 18 }}>fora</span>
-        </div>
-      ))}
-      {(['esquerda', 'direita'] as const).map((lado) => (
-        <div
-          key={lado}
-          aria-hidden="true"
-          style={{
-            ...em(cx[lado] - 170, prato[lado] - QUEDA, 340, QUEDA + 26),
-            zIndex: 3,
-            pointerEvents: 'none',
-            transition: 'top .4s ease',
-          }}
-        >
-          <svg width="340" height={QUEDA + 26} viewBox={`0 0 340 ${QUEDA + 26}`} aria-hidden="true">
-            <path
-              d={`M170 0 L 12 ${QUEDA} M170 0 L 328 ${QUEDA}`}
-              stroke={BRACO_COR}
-              strokeWidth="4"
-            />
-            <path d={`M0 ${QUEDA} Q 170 ${QUEDA + 44} 340 ${QUEDA} Z`} fill={T.light} />
-            <path
-              d={`M0 ${QUEDA} L 340 ${QUEDA}`}
-              stroke={T.step}
-              strokeWidth="7"
-              strokeLinecap="round"
-            />
-          </svg>
-        </div>
-      ))}
-      <div
-        aria-hidden="true"
-        style={{
-          ...em(PIV.x - BRACO - 10, PIV.y - 9, 2 * BRACO + 20, 18),
-          borderRadius: 9,
-          background: BRACO_COR,
-          boxShadow: 'inset 0 -5px 0 #6b4f9e',
-          transform: `rotate(${ang.toFixed(1)}deg)`,
-          transition: 'transform .4s ease',
-          zIndex: 4,
-        }}
-      />
-      <span
-        aria-hidden="true"
-        className="rounded-full"
-        style={{
-          ...em(PIV.x - 14, PIV.y - 14, 28, 28),
-          background: '#ffc02e',
-          border: '4px solid #b98100',
-          boxSizing: 'border-box',
-          zIndex: 5,
-        }}
-      />
-      <span
-        role="status"
-        style={{
-          ...BALOO,
-          ...em(PIV.x - 110, 14, 220),
-          textAlign: 'center',
-          fontSize: 26,
-          color: agora.igual ? X2_COR.certoEscuro : COR.vermelho,
-          zIndex: 5,
-        }}
-      >
-        {agora.igual ? 'igual' : 'inclinada'}
-      </span>
-      {pecas.map((q) => {
-        const arrastando = arrasto.arrasto?.item === `peca-${q.id}`
-        const bind = arrasto.bind(`peca-${q.id}`, parado || prontas)
-        const pisca = marks.has('direita') && q.lado === 'direita'
-        const nome = { cubo: 'Peça pequena', grande: 'Peça grande', caixa: 'Caixa' }[q.tipo]
-        const texto =
-          q.tipo === 'caixa'
-            ? montes
-              ? String(valor)
-              : '?'
-            : q.tipo === 'grande' && passou
-              ? String(valor)
-              : ''
-        return (
-          <button
-            key={q.id}
-            type="button"
-            aria-label={`${nome}, prato da ${q.lado}${prontas ? '' : '. Toque para tirar.'}`}
-            disabled={parado}
-            onPointerDown={bind.onPointerDown}
-            onPointerMove={bind.onPointerMove}
-            onPointerUp={bind.onPointerUp}
-            onPointerCancel={bind.onPointerCancel}
-            onClick={arrasto.toque(() => tirar(q.id))}
-            className="border-0 bg-transparent p-0"
+          <path
+            d={`M${piv.x} ${piv.y} V 400`}
+            stroke={T.step}
+            strokeWidth="20"
+            strokeLinecap="round"
+          />
+          <path
+            d={`M${piv.x - 70} 432 H ${piv.x + 70} L ${piv.x + 40} 396 H ${piv.x - 40} Z`}
+            fill={T.step}
+          />
+        </svg>
+        {[16, largura - 216].map((x) => (
+          <div
+            key={x}
+            aria-hidden="true"
             style={{
-              ...em(
-                q.x + (arrastando ? (arrasto.arrasto?.dx ?? 0) : 0),
-                q.y + (arrastando ? (arrasto.arrasto?.dy ?? 0) : 0),
-                q.s,
-                q.s,
-              ),
-              borderRadius: 16,
-              zIndex: arrastando ? 50 : 20,
-              cursor: prontas ? 'default' : 'grab',
-              touchAction: 'none',
-              transform: arrastando ? 'scale(1.08)' : undefined,
-              transition: arrastando ? 'none' : 'left .4s ease, top .4s ease',
-              animation:
-                treme === `peca-${q.id}`
-                  ? X2_TREME
-                  : pisca
-                    ? 'x2-pulsa .6s ease-in-out 2'
-                    : undefined,
+              ...em(x, yFora, 200, 104),
+              borderRadius: 22,
+              background: '#fff',
+              boxShadow: `inset 0 0 0 3px ${T.light}`,
+              zIndex: 2,
             }}
           >
-            {q.tipo === 'cubo' ? <Cubo /> : q.tipo === 'grande' ? <Grande /> : <Caixa />}
-            {texto ? (
-              <span
-                aria-hidden="true"
-                style={{
-                  ...BALOO,
-                  ...em(0, q.tipo === 'caixa' ? 34 : 30, q.s),
-                  textAlign: 'center',
-                  fontSize: 42,
-                  color: '#fff',
-                  textShadow: `0 2px 0 ${COR.tinta}`,
-                  pointerEvents: 'none',
-                }}
-              >
-                {texto}
-              </span>
-            ) : null}
-          </button>
-        )
-      })}
-      {minis.map((m) => (
-        <span
-          key={m.key}
+            <span style={{ ...X2_NUNITO, ...em(14, 8), fontSize: retrato ? 27 : 21 }}>fora</span>
+          </div>
+        ))}
+        {(['esquerda', 'direita'] as const).map((lado) => (
+          <div
+            key={lado}
+            aria-hidden="true"
+            style={{
+              ...em(cx[lado] - 170, prato[lado] - QUEDA, 340, QUEDA + 26),
+              zIndex: 3,
+              pointerEvents: 'none',
+              transition: 'top .4s ease',
+            }}
+          >
+            <svg
+              width="340"
+              height={QUEDA + 26}
+              viewBox={`0 0 340 ${QUEDA + 26}`}
+              aria-hidden="true"
+            >
+              <path
+                d={`M170 0 L 12 ${QUEDA} M170 0 L 328 ${QUEDA}`}
+                stroke={BRACO_COR}
+                strokeWidth="4"
+              />
+              <path d={`M0 ${QUEDA} Q 170 ${QUEDA + 44} 340 ${QUEDA} Z`} fill={T.light} />
+              <path
+                d={`M0 ${QUEDA} L 340 ${QUEDA}`}
+                stroke={T.step}
+                strokeWidth="7"
+                strokeLinecap="round"
+              />
+            </svg>
+          </div>
+        ))}
+        <div
           aria-hidden="true"
           style={{
-            ...em(m.x, m.y, m.s, m.s),
-            borderRadius: 7,
-            background: m.cor,
-            boxShadow: `0 0 0 2px ${COR.tinta}`,
-            zIndex: 6,
-            pointerEvents: 'none',
-            animation: X2_APARECE,
+            ...em(piv.x - braco - 10, piv.y - 9, 2 * braco + 20, 18),
+            borderRadius: 9,
+            background: BRACO_COR,
+            boxShadow: 'inset 0 -5px 0 #6b4f9e',
+            transform: `rotate(${ang.toFixed(1)}deg)`,
+            transition: 'transform .4s ease',
+            zIndex: 4,
           }}
         />
-      ))}
-      {montes
-        ? Array.from({ length: config.quantas }, (_, h) => (
-            <span
-              // biome-ignore lint/suspicious/noArrayIndexKey: um monte por caixa
-              key={h}
-              aria-hidden="true"
-              className="grid place-items-center"
+        <span
+          aria-hidden="true"
+          className="rounded-full"
+          style={{
+            ...em(piv.x - 14, piv.y - 14, 28, 28),
+            background: '#ffc02e',
+            border: '4px solid #b98100',
+            boxSizing: 'border-box',
+            zIndex: 5,
+          }}
+        />
+        <span
+          role="status"
+          style={{
+            ...BALOO,
+            ...em(piv.x - 110, 14, 220),
+            textAlign: 'center',
+            fontSize: retrato ? 33 : 26,
+            color: agora.igual ? X2_COR.certoEscuro : COR.vermelho,
+            zIndex: 5,
+          }}
+        >
+          {agora.igual ? 'igual' : 'inclinada'}
+        </span>
+        {pecas.map((q) => {
+          const arrastando = arrasto.arrasto?.item === `peca-${q.id}`
+          const bind = arrasto.bind(`peca-${q.id}`, parado || prontas)
+          const pisca = marks.has('direita') && q.lado === 'direita'
+          const nome = { cubo: 'Peça amarela', grande: 'Peça roxa', caixa: 'Caixa' }[q.tipo]
+          const texto =
+            q.tipo === 'caixa'
+              ? montes
+                ? String(valor)
+                : '?'
+              : q.tipo === 'grande' && passou
+                ? String(valor)
+                : ''
+          return (
+            <button
+              key={q.id}
+              type="button"
+              aria-label={`${nome}, prato da ${q.lado}${prontas || q.tipo === 'caixa' ? '' : '. Toque para tirar.'}`}
+              disabled={parado}
+              onPointerDown={bind.onPointerDown}
+              onPointerMove={bind.onPointerMove}
+              onPointerUp={bind.onPointerUp}
+              onPointerCancel={bind.onPointerCancel}
+              onClick={arrasto.toque(() => tirar(q.id))}
+              className="border-0 bg-transparent p-0"
               style={{
-                ...BALOO,
                 ...em(
-                  cx.direita - (config.quantas * 152 - 32) / 2 + h * 152 + 30,
-                  prato.direita - 58 * Math.ceil(valor / 2) - 52,
-                  56,
-                  44,
+                  q.x + (arrastando ? (arrasto.arrasto?.dx ?? 0) : 0),
+                  q.y + (arrastando ? (arrasto.arrasto?.dy ?? 0) : 0),
+                  q.s,
+                  q.s,
                 ),
-                borderRadius: 14,
-                background: X2_COR.certo,
-                color: '#fff',
-                fontSize: 30,
-                zIndex: 9,
-                animation: X2_APARECE,
+                borderRadius: 16,
+                zIndex: arrastando ? 50 : 20,
+                cursor: prontas ? 'default' : 'grab',
+                touchAction: 'none',
+                transform: arrastando ? 'scale(1.08)' : undefined,
+                transition: arrastando ? 'none' : 'left .4s ease, top .4s ease',
+                animation:
+                  treme === `peca-${q.id}`
+                    ? X2_TREME
+                    : pisca
+                      ? 'x2-pulsa .6s ease-in-out 2'
+                      : undefined,
               }}
             >
-              {valor}
-            </span>
-          ))
-        : null}
-      {prontas ? (
-        <X2Cartas
-          opcoes={config.cartas}
-          escolha={play.resposta}
-          marks={marks}
-          certa={passou}
-          disabled={parado}
-          onPick={(resposta) => decide({ ...play, resposta })}
-          tema={T}
-          altura={96}
-          style={{ left: 363, top: 440 }}
-        />
-      ) : null}
-    </X2Area>
+              {q.tipo === 'cubo' ? <Cubo /> : q.tipo === 'grande' ? <Grande /> : <Caixa />}
+              {texto ? (
+                <span
+                  aria-hidden="true"
+                  style={{
+                    ...BALOO,
+                    ...em(0, q.tipo === 'caixa' ? 34 : 30, q.s),
+                    textAlign: 'center',
+                    fontSize: 42,
+                    color: '#fff',
+                    textShadow: `0 2px 0 ${COR.tinta}`,
+                    pointerEvents: 'none',
+                  }}
+                >
+                  {texto}
+                </span>
+              ) : null}
+            </button>
+          )
+        })}
+        {minis.map((m) => (
+          <span
+            key={m.key}
+            aria-hidden="true"
+            style={{
+              ...em(m.x, m.y, m.s, m.s),
+              borderRadius: 7,
+              background: m.cor,
+              boxShadow: `0 0 0 2px ${COR.tinta}`,
+              zIndex: 6,
+              pointerEvents: 'none',
+              animation: X2_APARECE,
+            }}
+          />
+        ))}
+        {montes
+          ? Array.from({ length: config.quantas }, (_, h) => (
+              <span
+                // biome-ignore lint/suspicious/noArrayIndexKey: um monte por caixa
+                key={h}
+                aria-hidden="true"
+                className="grid place-items-center"
+                style={{
+                  ...BALOO,
+                  ...em(
+                    cx.direita - (config.quantas * 152 - 32) / 2 + h * 152 + 30,
+                    prato.direita - 58 * Math.ceil(valor / 2) - 52,
+                    56,
+                    44,
+                  ),
+                  borderRadius: 14,
+                  background: X2_COR.certo,
+                  color: '#fff',
+                  fontSize: 30,
+                  zIndex: 9,
+                  animation: X2_APARECE,
+                }}
+              >
+                {valor}
+              </span>
+            ))
+          : null}
+        {prontas ? (
+          <X2Cartas
+            opcoes={config.cartas}
+            escolha={play.resposta}
+            marks={marks}
+            certa={passou}
+            disabled={parado}
+            onPick={(resposta) => decide({ ...play, resposta })}
+            tema={T}
+            altura={96}
+            style={{ left: piv.x - 213, top: retrato ? 596 : 440 }}
+          />
+        ) : null}
+      </X2Area>
+    </div>
   )
 }

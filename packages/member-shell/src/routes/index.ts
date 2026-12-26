@@ -1,7 +1,11 @@
 import { createHash } from 'node:crypto'
-import { EXIT_REASONS, type ExitReason } from '@sistemazero/core/business-metrics'
+import { EXIT_REASONS } from '@sistemazero/core/business-metrics'
 import { ConversationReceiptSchema } from '@sistemazero/core/conversations'
-import { RequestBodyTooLargeError, readJsonBodyWithLimit } from '@sistemazero/core/http'
+import {
+  RequestBodyTooLargeError,
+  readJsonBodyWithLimit,
+  readTextBodyWithLimit,
+} from '@sistemazero/core/http'
 import { IdentityUuidSchema } from '@sistemazero/core/identity'
 import {
   MarkCourseIdeaDoneBodySchema,
@@ -299,6 +303,18 @@ const TeacherReplyBody = z.strictObject({
 const invalidInput = () => NextResponse.json({ error: { code: 'INVALID_INPUT' } }, { status: 400 })
 /** O cancelamento pela conta aceita o motivo da saída, se a família quiser contar. */
 const CancelReasonBody = z.object({ reason: z.enum(EXIT_REASONS).optional() }).strict()
+
+// O proxy pode encaminhar um DELETE sem motivo como stream vazio e sem Content-Length.
+// Aceitar só a ausência de bytes. Se vier um corpo, validar o JSON inteiro e o limite.
+async function cancellationInput(req: Request) {
+  try {
+    const text = await readTextBodyWithLimit(req, 1024, req.signal)
+    return CancelReasonBody.parse(text === '' ? {} : JSON.parse(text))
+  } catch {
+    return null
+  }
+}
+
 /** Pausa mensal da família (proposta Família): lembrete em 30 ou 60 dias, nada mais. */
 const PauseSubscriptionBody = z
   .object({ reminderDays: z.union([z.literal(30), z.literal(60)]) })
@@ -1964,19 +1980,9 @@ export function createShellRoutes(deps: ShellRoutesDeps) {
       if (denied) return denied
       const { id } = await ctx.params
       if (!UUID_RE.test(id)) return invalidInput()
-      let reason: ExitReason | undefined
-      if (req.body && req.headers.get('content-length') !== '0') {
-        let input: unknown
-        try {
-          input = await readJsonBodyWithLimit(req, 1024, req.signal)
-        } catch {
-          return invalidInput()
-        }
-        const parsed = CancelReasonBody.safeParse(input)
-        if (!parsed.success) return invalidInput()
-        reason = parsed.data.reason
-      }
-      const { status, body } = await payments.cancelFamilySubscription(id, reason)
+      const input = await cancellationInput(req)
+      if (!input) return invalidInput()
+      const { status, body } = await payments.cancelFamilySubscription(id, input.reason)
       return NextResponse.json(body ?? { ok: status === 200 }, { status })
     },
   }
@@ -2117,20 +2123,9 @@ export function createShellRoutes(deps: ShellRoutesDeps) {
       if (denied) return denied
       const { id } = await ctx.params
       if (!UUID_RE.test(id)) return invalidInput()
-      // O motivo da saída é opcional (melhoria do admin, Lote 12): sem corpo, cancela como sempre.
-      let reason: ExitReason | undefined
-      if (req.body && req.headers.get('content-length') !== '0') {
-        let input: unknown
-        try {
-          input = await readJsonBodyWithLimit(req, 1024, req.signal)
-        } catch {
-          return invalidInput()
-        }
-        const parsed = CancelReasonBody.safeParse(input)
-        if (!parsed.success) return invalidInput()
-        reason = parsed.data.reason
-      }
-      const { status, body } = await payments.cancelMySubscription(id, reason)
+      const input = await cancellationInput(req)
+      if (!input) return invalidInput()
+      const { status, body } = await payments.cancelMySubscription(id, input.reason)
       return NextResponse.json(body ?? { ok: status === 200 }, { status })
     },
   }

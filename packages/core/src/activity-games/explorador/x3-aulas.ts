@@ -10,12 +10,12 @@ export const X3_AULAS: AulasExploradorDoGrupo = {
   // E10 · Os caminhos da malha
   10: [
     {
-      prompt: 'Desenhe um caminho do lápis até a estrela.',
+      prompt: 'Do lápis até a estrela, toque no ponto vizinho à direita ou acima.',
       hints: [
         'Toque no ponto ao lado: para a direita ou para cima.',
         'Cada risco entre dois pontos é um passo.',
       ],
-      rever: 'No vídeo: fazer curva não deixa o caminho mais longo.',
+      rever: 'No vídeo: neste mapa, cada quarteirão mede o mesmo.',
       config: {
         mechanic: 'aula_exp_caminhos',
         momento: 1,
@@ -39,20 +39,19 @@ export const X3_AULAS: AulasExploradorDoGrupo = {
             marca: 'numeros',
           },
         ],
-        proximo: 'Isso, 4 passos! Agora faça outro caminho, com curvas.',
-        repetido: 'Esse caminho você já fez. Faça outro, com curvas.',
-        explanation: 'Com curvas ou sem, são 4 passos: 2 para a direita e 2 para cima.',
+        proximo: 'Isso, 4 passos! Agora mude a ordem dos passos e faça outro caminho.',
+        repetido: 'Esse caminho já está guardado. Experimente subir em outro momento.',
+        explanation: 'Nos dois caminhos são 4 passos. Dois para a direita e dois para cima.',
       },
     },
     {
       // Adaptado: o roteiro pede 4 para a direita e 2 para cima (15 caminhos), longo demais.
-      prompt: 'Ache todos os caminhos diferentes até a estrela. Cada um vai para a galeria.',
+      prompt: 'Complete as seis vagas da galeria com caminhos diferentes até a estrela.',
       hints: [
         'Comece pelos caminhos que sobem primeiro. Depois os que sobem no meio.',
         'Cada caminho tem 2 passos para a direita e 2 para cima.',
       ],
-      rever:
-        'No vídeo: para não esquecer nenhum, eu penso em quando ela sobe: logo no começo, no meio ou no fim.',
+      rever: 'No vídeo: ela pode subir logo no começo, no meio ou no fim.',
       config: { mechanic: 'aula_exp_caminhos', momento: 2, direita: 2, cima: 2, meta: 6 },
       solution: {
         mechanic: 'aula_exp_caminhos',
@@ -62,9 +61,10 @@ export const X3_AULAS: AulasExploradorDoGrupo = {
     },
     // O trajeto com pontos de referência (EF03MA12 e EF02MA13).
     {
-      prompt: 'Trace o caminho da entrada até a saída da escola. Passe pelo bebedouro.',
+      prompt:
+        'Da seta verde, passe pela gota de água e chegue à seta vermelha. Toque em um quadradinho vizinho por vez.',
       hints: [
-        'Toque num quadradinho vizinho de cada vez. Não dá para atravessar as árvores.',
+        'Toque num quadradinho vizinho de cada vez. Desvie das árvores e das mesas.',
         'Chegue primeiro ao bebedouro. Depois procure a saída.',
       ],
       rever: 'No vídeo: para explicar um caminho, diga por onde você passa.',

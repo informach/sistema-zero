@@ -283,7 +283,7 @@ const escolhas: Record<EmPartes, readonly [Dupla, Dupla, string]> = {
       [LogOut, 'Sair da conta'],
     ],
     [
-      [UserRound, 'Ana Lima, Escola Sol'],
+      [UserRound, 'Meu nome e minha escola'],
       [Zap, 'Raio Azul'],
     ],
     'Você saiu e escolheu um apelido',
@@ -348,7 +348,7 @@ const LIDO: Partial<Record<EmPartes, readonly [string, string]>> = {
     'Leia primeiro o dia, depois o mês. O ano já está escrito.',
   ],
   sair: [
-    'O tablet da turma está com a conta da Ana aberta.',
+    'O tablet da turma está com a conta da Debinha aberta.',
     'Você saiu da conta. Agora o jogo pede um apelido.',
   ],
 }
@@ -1174,7 +1174,7 @@ function CenaDupla({
         <>
           <div className="ix-monitor ix-conta-aberta">
             {depois ? <LockKeyhole /> : <Picture />}
-            <span>{depois ? 'Você saiu' : 'Conta da Ana'}</span>
+            <span>{depois ? 'Você saiu' : 'Conta da Debinha'}</span>
           </div>
           {depois && (
             <div className="ix-livro">

@@ -13,7 +13,7 @@
     place-items: center;
     overflow: hidden;
     min-height: 13.5rem;
-    background: #ffd9a6;
+    background: var(--kz-personagem-fundo);
   }
   /* No celular o rosto é um círculo, para o nome e os botões ficarem perto do alto. */
   .kz-eu__personagem > img {
@@ -45,7 +45,7 @@
     justify-content: center;
     gap: calc(var(--fx-vao) * 0.5);
     padding: calc(var(--fx-vao) * 0.6);
-    background: #dbe6f7;
+    background: var(--kz-quarto-fundo);
   }
   .kz-eu__quarto > img {
     width: 100%;
@@ -53,12 +53,12 @@
     height: auto;
   }
   .kz-carta--cor .kz-selo--lembrete {
-    background: #fff;
+    background: var(--kz-branco);
     color: var(--sz-ink);
   }
   .kz-carta--cor .kz-selo:not([class*="kz-selo--"]) {
     background: var(--kz-degrau);
-    color: #fff;
+    color: var(--kz-branco);
   }
   @media (width < 40rem) {
     .kz-eu__nome > .kz-acoes:last-child,
@@ -155,7 +155,7 @@
     margin: 8px;
     border-radius: 50%;
     box-shadow:
-      0 0 0 8px #fff,
+      0 0 0 8px var(--kz-branco),
       0 calc(var(--fx-relevo) + 4px) 0 8px var(--kz-degrau);
   }
   .kz-eu-faisca__alto > div {
@@ -187,7 +187,7 @@
   }
   .kz-eu-faisca__conta {
     background: var(--kz-degrau);
-    color: #fff;
+    color: var(--kz-branco);
   }
   .kz-eu-faisca__conta > svg {
     width: 1.3em;
@@ -282,7 +282,7 @@
     height: calc(var(--fx-ladrilho) * 1.4);
     border-radius: 50%;
     background: var(--kz-verde);
-    color: #fff;
+    color: var(--kz-branco);
     font-family: var(--font-display);
     font-weight: 700;
     font-size: var(--fx-letra);
@@ -332,7 +332,7 @@
     width: 8rem;
     max-width: 100%;
     aspect-ratio: 1;
-    border: 0.625rem solid color-mix(in oklab, var(--kz-cor) 72%, #fff);
+    border: 0.625rem solid color-mix(in oklab, var(--kz-cor) 72%, var(--kz-branco));
     border-radius: 50%;
     background: var(--kz-cor);
     box-shadow: 0 var(--fx-relevo) 0 var(--sz-card-step);
@@ -348,13 +348,13 @@
     width: 8.5rem;
     max-width: 100%;
     aspect-ratio: 1;
-    border: 0.4375rem solid #fff;
+    border: 0.4375rem solid var(--kz-branco);
     border-radius: 50%;
     background: var(--kz-cor, var(--sz-ground-alt));
     box-shadow:
       0 0 0 2px var(--sz-line),
       0 calc(var(--fx-relevo) + 2px) 0 2px var(--sz-card-step);
-    color: #fff;
+    color: var(--kz-branco);
     object-fit: cover;
     transform: rotate(-4deg);
   }
@@ -368,10 +368,10 @@
   }
   .kz-medalhas > [data-falta] > span,
   .kz-adesivos > [data-falta] > span {
-    border: 4px dashed #b3c0d4;
+    border: 4px dashed var(--kz-medalha-contorno);
     background: var(--sz-ground);
     box-shadow: none;
-    color: #aebbd0;
+    color: var(--kz-por-ganhar);
     transform: none;
   }
 
@@ -432,7 +432,8 @@
     padding: calc(var(--fx-vao) * 1.1);
     border-radius: var(--fx-raio-carta);
     background: var(--kz-quase-suave);
-    box-shadow: 0 var(--fx-relevo) 0 color-mix(in oklab, var(--kz-amarelo-degrau) 45%, #fff);
+    box-shadow: 0 var(--fx-relevo) 0
+      color-mix(in oklab, var(--kz-amarelo-degrau) 45%, var(--kz-branco));
   }
   .kz-fogo > .kz-linha {
     gap: calc(var(--fx-vao) * 0.7);
@@ -631,7 +632,7 @@
     gap: 0.35em;
     padding: calc(var(--fx-vao) * 0.6);
     border-radius: calc(var(--fx-raio-carta) * 0.7);
-    background: #fffdf5;
+    background: var(--kz-certificado-fundo);
     box-shadow: inset 0 0 0 6px var(--kz-amarelo);
     text-align: center;
   }
@@ -760,7 +761,7 @@
     gap: 0.6em;
     padding: clamp(1.75rem, 5vw, 2.75rem) clamp(1.5rem, 5vw, 2.5rem);
     border-radius: calc(var(--fx-raio-carta) * 0.7);
-    background: #fffdf5;
+    background: var(--kz-certificado-fundo);
     box-shadow:
       inset 0 0 0 10px var(--kz-amarelo),
       inset 0 0 0 14px var(--sz-card),
@@ -801,19 +802,19 @@
   }
   /* ── Ranking e liga ── */
   [data-liga] {
-    --kz-cor: #5b6785;
+    --kz-cor: var(--kz-cinza);
   }
   [data-liga="bronze"] {
-    --kz-cor: #9a5a26;
+    --kz-cor: var(--kz-liga-bronze);
   }
   [data-liga="ouro"] {
-    --kz-cor: #8f5e00;
+    --kz-cor: var(--kz-liga-ouro);
   }
   [data-liga="platina"] {
-    --kz-cor: #1f7482;
+    --kz-cor: var(--kz-liga-platina);
   }
   [data-liga="diamante"] {
-    --kz-cor: #4a63d6;
+    --kz-cor: var(--kz-liga-diamante);
   }
   .kz-liga {
     display: flex;
@@ -823,12 +824,13 @@
     padding: calc(var(--fx-vao) * 0.9);
     border-radius: var(--fx-raio-carta);
     background: var(--kz-cor);
-    box-shadow: 0 calc(var(--fx-relevo) + 1px) 0 color-mix(in oklab, var(--kz-cor) 72%, #000);
-    color: #fff;
+    box-shadow: 0 calc(var(--fx-relevo) + 1px) 0
+      color-mix(in oklab, var(--kz-cor) 72%, var(--kz-preto));
+    color: var(--kz-branco);
   }
   .kz-liga > .kz-ladrilho {
     --kz-lado: calc(var(--fx-ladrilho) * 1.9);
-    background: #fff;
+    background: var(--kz-branco);
     color: var(--sz-ink);
   }
   .kz-liga > div {
@@ -1018,7 +1020,7 @@
     height: calc(var(--altura) * 0.85);
     margin-top: 0.3em;
     border-radius: 1.125rem 1.125rem 0 0;
-    background: #e6a86c;
+    background: var(--kz-podio-bronze);
     color: var(--sz-ink);
     font-family: var(--font-display);
     font-weight: 700;
@@ -1030,7 +1032,7 @@
   }
   .kz-podio li[data-lugar="2"] > .kz-podio__degrau {
     --altura: 6.875rem;
-    background: #cbd5e6;
+    background: var(--kz-podio-prata);
   }
   :is([data-band="faisca"], [data-band="explorador"]) .kz-podio__degrau {
     height: var(--altura);

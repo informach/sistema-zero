@@ -142,7 +142,7 @@ export const X2_AULAS: AulasExploradorDoGrupo = {
   // E07 · A tabela das combinações (aula 7, “Contar com organização”)
   7: [
     {
-      prompt: 'Quantos pares de símbolo e moldura dá para fazer? Monte cada um na tabela.',
+      prompt: 'Toque nos símbolos para completar as linhas. Quantos pares você fez?',
       hints: [
         'Toque num símbolo: ele testa cada moldura. Depois troque o símbolo.',
         'Conte os pares de uma linha. As outras linhas têm o mesmo tanto?',
@@ -169,7 +169,7 @@ export const X2_AULAS: AulasExploradorDoGrupo = {
       },
     },
     {
-      prompt: 'O par do cadeado não pode. Monte todos os outros pares.',
+      prompt: 'Complete as linhas. Quantos pares você fez sem a casa do cadeado?',
       hints: ['Faça linha por linha. Pule só a casa do cadeado.', 'Conte os pares de cada linha.'],
       rever: 'No vídeo: monte a tabela toda e tire só a combinação que não pode.',
       config: {
@@ -196,15 +196,17 @@ export const X2_AULAS: AulasExploradorDoGrupo = {
     // Pergunta clássica do Canguru: que somas dão certo com o que se tem.
     {
       nome: DESAFIO,
-      prompt: 'Você tem uma nota de 2, uma de 5 e uma de 10. Que preços dá para pagar sem troco?',
+      prompt:
+        'Dá para pagar sem troco? Toque no preço e depois no grupo. Use cada nota só uma vez por preço.',
       hints: [
         'Junte as notas duas a duas: 2 e 5, 2 e 10, 5 e 10.',
         'Cada nota só pode ser usada uma vez.',
       ],
-      rever: 'No vídeo: eu escolho um sabor e testo cada cobertura. Só depois troco o sabor.',
+      rever: 'No vídeo: dois ou cinco, sozinhos, não chegam a seis. Juntos, já dão sete!',
       ...rodadaDoAno(
         {
           tipo: 'separar',
+          notas: [2, 5, 10],
           itens: textos('7 reais', '9 reais', '12 reais', '13 reais', '15 reais'),
           destinos: textos('dá para pagar', 'não dá'),
         },
@@ -258,7 +260,7 @@ export const X2_AULAS: AulasExploradorDoGrupo = {
       },
     },
     {
-      prompt: 'Qual barra vai mudar com as frutas que chegaram? Toque nela.',
+      prompt: 'Chegaram duas bananas. Toque na barra que vai mudar.',
       hints: [
         'Leia o nome da fruta que chegou. Só a barra dela muda.',
         'Toque +1 uma vez para cada banana que chegou.',
@@ -289,13 +291,13 @@ export const X2_AULAS: AulasExploradorDoGrupo = {
   // E09 · A balança (aula 9, “Igualdades que se mantêm”)
   9: [
     {
-      prompt: 'Quanto vale um grande? Tire peças dos dois lados sem entortar a balança.',
+      prompt:
+        'Toque em uma peça roxa para tirar. Tire amarelas até a balança ficar reta. Quanto vale uma roxa?',
       hints: [
-        'Tire um grande. Depois tire pequenas do outro lado até a balança ficar reta.',
+        'Toque em uma amarela de cada vez no prato que desceu.',
         'Conte as pequenas que equilibram o grande.',
       ],
-      rever:
-        'No vídeo: se eu tiro um melão de um lado, preciso tirar a parte dele do outro lado, para a balança continuar reta.',
+      rever: 'No vídeo: a balança voltou a ficar reta porque eu tirei o mesmo peso dos dois lados.',
       config: {
         mechanic: 'aula_exp_balanca',
         momento: 1,
@@ -316,9 +318,10 @@ export const X2_AULAS: AulasExploradorDoGrupo = {
       },
     },
     {
-      prompt: 'Quanto vale cada caixa? Tire o mesmo dos dois lados.',
+      prompt:
+        'Tire uma amarela de cada lado até só ficarem as caixas nesse prato. Quanto vale cada caixa?',
       hints: [
-        'Tire uma pequena de um lado e uma do outro, até sobrar só as caixas.',
+        'As caixas ficam. Toque em uma peça amarela de cada lado.',
         'Reparta as pequenas que sobraram entre as duas caixas.',
       ],
       rever: 'No vídeo: se eu tiro uma peça igual de cada lado, a balança continua reta.',
@@ -343,7 +346,7 @@ export const X2_AULAS: AulasExploradorDoGrupo = {
     },
     // Contas diferentes com o mesmo resultado (EF03MA11).
     {
-      prompt: 'Monte três contas de mais diferentes. Todas precisam dar 12.',
+      prompt: 'Use + e − para montar três somas diferentes. Todas precisam dar 12.',
       hints: [
         'Comece com 10. Quanto falta para 12?',
         'Tire 1 do primeiro número e ponha 1 no segundo: o total não muda.',

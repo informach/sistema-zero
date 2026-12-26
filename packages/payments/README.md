@@ -66,9 +66,12 @@ dígito** do número simula o resultado:
 
 - **Validade:** qualquer data futura · **CVV:** 3 dígitos (4 para Amex).
 - **CPF** do titular: use um válido, ex. `529.982.247-25`.
-- Cobranças de homologação ficam entre **R$ 0,01 e R$ 10,00**.
-- **Pix em sandbox:** a cobrança é criada de verdade (QR/copia-e-cola reais), mas **não
-  compensa sozinha** — não há como "pagar" o QR de teste.
+- **Pix imediato em sandbox** segue a [faixa de simulação da Efí](https://dev.efipay.com.br/docs/api-pix/cobrancas-imediatas/).
+  De R$ 0,01 a R$ 10,00, a cobrança é confirmada automaticamente. Acima disso permanece
+  ativa. Nunca pague o QR Code de teste. Confira o valor e o identificador no detalhe da cobrança.
+  No ensaio de 26/12, R$ 1,00 passou de `ATIVA` a `CONCLUIDA` e a devolução a `DEVOLVIDO`.
+- Em assinaturas, `active` no contrato pode coexistir com `waiting` na cobrança do primeiro ciclo.
+  Conferir a liquidação antes de liberar acesso. Cancelar a renovação não estorna a primeira cobrança.
 - A tokenização do cartão (`payment_token`) é feita no **browser do consumidor** (ex.: o
   checkout do funil, via `payment-token-efi`); o payments recebe só o token. Ao testar o
   checkout ponta a ponta, mantenha o **adblock desligado** (o fingerprint antifraude da
