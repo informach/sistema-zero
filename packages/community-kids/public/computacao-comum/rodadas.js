@@ -358,7 +358,8 @@ const novas = (() => {
     responder,
     descrever,
     acao: () => tela().acao ?? 'Conferir',
-    icone: () => (tela().acao === 'Executar' ? 'play' : tela().acao ? 'send' : 'check'),
+    icone: () =>
+      /^(Testar|Executar)$/.test(tela().acao) ? 'play' : tela().acao ? 'send' : 'check',
   }
 })()
 // Peças de desenho das rodadas novas, sobre as do nível (`svg`, `rect`, `text`, `line`…).

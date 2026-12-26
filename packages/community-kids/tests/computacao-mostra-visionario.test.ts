@@ -16,6 +16,7 @@ import {
   ordemDosJogos,
 } from '../src/components/kids/computacao/catalogo'
 import { resposta } from '../src/components/kids/computacao/tentativas'
+import { trechoDaResposta } from './support/computacao-tela'
 
 const dir = resolve(
   import.meta.dirname,
@@ -83,10 +84,11 @@ const js = readFileSync(
   resolve(import.meta.dirname, '../public/computacao-visionario/avancado/jogos.js'),
   'utf8',
 )
-const encode = runInNewContext(
-  js.slice(js.indexOf('function answer('), js.indexOf('let pending')) + ';answer',
-  { answers: roteiro.answers, sequences: roteiro.sequences, numDefaults: { 2: [5, 9] } },
-) as (i: number, j: number, state: object) => string | string[]
+const encode = runInNewContext(trechoDaResposta(js) + ';answer', {
+  answers: roteiro.answers,
+  sequences: roteiro.sequences,
+  numDefaults: { 2: [5, 9] },
+}) as (i: number, j: number, state: object) => string | string[]
 function verify(i: number, j: number, state: object) {
   const g = games[i]!,
     v = g.variants[0]!

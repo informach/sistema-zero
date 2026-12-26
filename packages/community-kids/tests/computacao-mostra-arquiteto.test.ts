@@ -16,6 +16,7 @@ import {
   ordemDosJogos,
 } from '../src/components/kids/computacao/catalogo'
 import { resposta } from '../src/components/kids/computacao/tentativas'
+import { trechoDaResposta } from './support/computacao-tela'
 
 const dir = resolve(
   import.meta.dirname,
@@ -98,7 +99,7 @@ const rodadas = readFileSync(
 const encode = runInNewContext(
   rodadas +
     js.slice(js.indexOf('function pathOf('), js.indexOf('function graph(')) +
-    js.slice(js.indexOf('function answer('), js.indexOf('let pending')) +
+    trechoDaResposta(js) +
     ';answer',
   { tasks: roteiro.tasks, games: roteiro.games },
 ) as (i: number, j: number, state: object) => string | string[]

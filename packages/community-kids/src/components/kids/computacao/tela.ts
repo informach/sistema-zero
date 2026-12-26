@@ -31,6 +31,9 @@ export function roteiroDaTela<T extends object>(roteiro: T, nivel: Nivel) {
   return { ...roteiro, title, label }
 }
 
+/** Os níveis que já jogam na tela comum (`computacao-comum/tela.js`), com as peças do design system. */
+export const naTelaComum = (nivel: Nivel) => /^inventor-basico$/.test(nivel)
+
 // Como nos mapas de Matemática, o pai lê os recursos locais. O iframe mantém
 // origem opaca e recebe somente os dados dos jogos e uma porta privada.
 export async function carregarTela(signal: AbortSignal, nivel: Nivel = 'basico') {
@@ -70,6 +73,7 @@ export async function carregarTela(signal: AbortSignal, nivel: Nivel = 'basico')
     'construtor-intermediario': '/computacao-construtor/intermediario/',
   }
   const pasta = pastas[nivel]
+  const naMoldura = naTelaComum(nivel)
   const text = async (name: string) => {
     const comum = nivel.startsWith('realizador-') && name !== 'roteiro.json'
     if (comum && name === 'icons.json') return '{}'
@@ -94,6 +98,8 @@ export async function carregarTela(signal: AbortSignal, nivel: Nivel = 'basico')
     roteiro,
     icons,
     fala,
+    tela,
+    palco,
     rodadas,
     ilhas,
     jogos,
@@ -131,6 +137,8 @@ export async function carregarTela(signal: AbortSignal, nivel: Nivel = 'basico')
     text('roteiro.json'),
     text('icons.json'),
     resource('/computacao-comum/fala.js').then((r) => r.text()),
+    !naMoldura ? '' : resource('/computacao-comum/tela.js').then((r) => r.text()),
+    !naMoldura ? '' : resource('/computacao-comum/palco.css').then((r) => r.text()),
     !comRodadas ? '' : resource('/computacao-comum/rodadas.js').then((r) => r.text()),
     !ilhasDoFaisca ? '' : resource(path + 'ilhas.js').then((r) => r.text()),
     text(!ilhasDoFaisca ? 'jogos.js?v=fala' : 'jogos.js?v=ilhas-fala'),
@@ -148,7 +156,7 @@ export async function carregarTela(signal: AbortSignal, nivel: Nivel = 'basico')
     'Próxima parada',
     'O jogo mudou. Vamos refazer esta rodada?',
     'Não consegui guardar a estrela. Vamos tentar de novo?',
-    ...textosDoJogo(fala, rodadas, ilhas, jogos),
+    ...textosDoJogo(fala, tela, rodadas, ilhas, jogos),
   ])
   const missao =
     nivel === 'inventor-intermediario'
@@ -163,13 +171,13 @@ export async function carregarTela(signal: AbortSignal, nivel: Nivel = 'basico')
   )
   falas.add(roteiroDoMapa.title)
   const faixa = faixaDeComputacao(nivel)
-  const naMoldura = jogos.includes('moldura.tela(')
   const moldura = naMoldura ? await imagensDaMoldura(faixa, signal) : null
   const config = JSON.stringify({
     estudo: estudo?.dados,
     arquivo: missao?.dados,
     images: { ...Object.fromEntries(images), helena: moldura?.helena },
     cena: moldura?.cena,
+    idade: AGE_BAND_DEFINITIONS[faixa].ageLabel,
     onde: {
       materia: 'computacao',
       faixa: AGE_BAND_DEFINITIONS[faixa].name,
@@ -186,13 +194,14 @@ export async function carregarTela(signal: AbortSignal, nivel: Nivel = 'basico')
       html: documentoDoJogo({
         faixa,
         letras: { baloo, nunito },
-        css: [style, oficina, extra].join('\n'),
+        css: `${palco}\n@layer nivel {\n${[style, oficina, extra].join('\n')}\n}`,
         corpo: '<main></main><dialog></dialog>',
         codigo: `window.addEventListener('message',event=>{
 if(event.source!==parent||!event.ports[0])return
 const port=event.ports[0],initial=event.data
-const {images,cena,onde,roteiro,icons,arquivo,estudo}=${config}
+const {images,cena,idade,onde,roteiro,icons,arquivo,estudo}=${config}
 ${fala}
+${tela}
 ${rodadas}
 ${ilhas}
 ${jogos}

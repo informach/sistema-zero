@@ -1,0 +1,287 @@
+/* A casca do palco dos mapas de Computação, com as medidas e as cores do design system. A barra, a
+   fala, o pé e as janelas vêm da moldura (`@sistemazero/ui/kids/moldura`); aqui mora só o que fica
+   dentro do palco: o título da rodada e as duas cartas, a do brinquedo e a do plano. São três camadas:
+   `base` dá a forma de partida das peças, `nivel` (o `style.css` de cada nível, que a `tela.ts` põe)
+   ajusta tamanho e lugar, e `comum` fecha a aparência, que é uma só em todos. */
+
+@layer base, nivel, comum;
+
+@layer base {
+  .do-jogo button {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-width: 0;
+    min-height: 44px;
+    padding: 0.5rem 0.875rem;
+    border-radius: var(--fx-raio);
+  }
+  .do-jogo :is(button, input, textarea, select) {
+    font: inherit;
+    color: inherit;
+  }
+  .do-jogo :is(h2, h3, p) {
+    margin: 0;
+  }
+}
+
+@layer comum {
+  :root {
+    /* As cores que os desenhos e as peças dos jogos usam. */
+    --v: var(--kz-roxo);
+    --deep: var(--sz-ink);
+    --edge: var(--sz-line);
+    --shade: var(--sz-card-step);
+    --soft: var(--sz-ground-alt);
+    --ink: var(--sz-ink);
+    --gold: var(--kz-amarelo);
+    --contorno: 0 0 0 var(--fx-contorno) var(--sz-line);
+    --relevo: 0 var(--fx-relevo) 0 var(--fx-contorno) var(--sz-card-step);
+  }
+
+  /* O pé fica sempre à vista: quem rola é o palco. Só numa tela muito baixa a página inteira rola. */
+  main {
+    height: max(100dvh, 33rem);
+  }
+  main > .kz-jogo {
+    height: 100%;
+  }
+  main :is(.kz-jogo__corpo, .kz-palco) {
+    min-height: 0;
+  }
+  main .kz-palco__frente:has(> .contents > .palco) {
+    min-height: 0;
+  }
+
+  .palco {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: calc(var(--fx-vao) * 0.5);
+    min-height: 0;
+    padding: calc(var(--fx-vao) * 0.6) calc(var(--fx-vao) * 0.8);
+  }
+  /* O nome da rodada e, ao lado, o que ajuda a ver por dentro ("Passo a passo", "Simular"). */
+  .alto {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: calc(var(--fx-vao) * 0.5);
+  }
+  .alto > h2 {
+    padding: 0.35em 0.9em;
+    border-radius: 999px;
+    background: var(--sz-card);
+    box-shadow: var(--contorno);
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: var(--fx-cartao);
+    line-height: 1.2;
+  }
+  /* O foco vai para o título só para o leitor de tela. */
+  .alto > h2:focus,
+  .kz-fim h2:focus {
+    outline: none;
+  }
+
+  .arena {
+    container-type: size;
+    display: flex;
+    flex: 1;
+    align-items: safe center;
+    justify-content: safe center;
+    gap: calc(var(--fx-vao) * 0.8);
+    min-height: 0;
+    padding: 4px 4px calc(var(--fx-relevo) + 6px);
+    overflow: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+  }
+  .arena > :is(.board, .controls) {
+    display: flex;
+    flex: 1.15 1 0;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: center;
+    gap: min(2.4cqh, 0.9rem);
+    min-width: 0;
+    max-width: 44rem;
+    padding: 1rem;
+    border-radius: var(--fx-raio-carta);
+    background: var(--sz-card);
+    box-shadow: var(--contorno), var(--relevo);
+    font-weight: 800;
+    font-size: var(--fx-texto);
+    line-height: 1.25;
+    zoom: var(--fit, 1);
+  }
+  .arena > .controls {
+    flex-grow: 1;
+  }
+
+  /* ── As peças: aparência igual em todo nível ── */
+  .do-jogo button,
+  .do-jogo select {
+    border: 0;
+    background: var(--sz-card);
+    box-shadow: var(--contorno), var(--relevo);
+    color: var(--sz-ink);
+    font-family: inherit;
+    font-weight: 900;
+    line-height: 1.15;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .alto > button,
+  .do-jogo :is(.step, .main) {
+    color: var(--kz-azul);
+  }
+  .do-jogo button:active:enabled {
+    transform: translateY(2px);
+  }
+  .do-jogo button:disabled {
+    cursor: default;
+  }
+  .do-jogo button:disabled:not(.on, .filled, .used, .slot, .line, .right) {
+    background: #dde5f0;
+    color: #46536e;
+  }
+  .do-jogo :is(button, input, textarea, select, summary):focus-visible {
+    outline: 3px solid var(--sz-ink);
+    outline-offset: 3px;
+  }
+  .do-jogo button.on {
+    background: var(--kz-acao-suave);
+    color: var(--kz-azul);
+    box-shadow:
+      0 0 0 calc(var(--fx-contorno) + 2px) var(--sz-action),
+      0 var(--fx-relevo) 0 calc(var(--fx-contorno) + 2px) var(--sz-action-step);
+  }
+  .do-jogo button.used {
+    background: var(--kz-certo-suave);
+    color: var(--kz-certo-texto);
+  }
+  .do-jogo button.bad {
+    box-shadow:
+      0 0 0 calc(var(--fx-contorno) + 2px) var(--kz-laranja),
+      0 var(--fx-relevo) 0 calc(var(--fx-contorno) + 2px) var(--kz-laranja-degrau);
+  }
+  /* O lugar de cada passo do plano: vazio é tracejado, cheio é roxo claro com o número. */
+  .do-jogo button.slot {
+    background: #ede8fe;
+    box-shadow: none;
+    color: #3b1a8f;
+  }
+  .do-jogo button.slot.empty {
+    outline: 2px dashed var(--sz-field);
+    outline-offset: -2px;
+    background: none;
+    color: var(--sz-ink-muted);
+  }
+  .do-jogo button.slot.bad {
+    box-shadow: 0 0 0 3px var(--kz-laranja);
+  }
+  .do-jogo .slot > b {
+    background: var(--v);
+    color: #fff;
+  }
+  .do-jogo .slot.empty > b {
+    background: var(--sz-ground);
+    color: var(--sz-ink-muted);
+  }
+  .do-jogo .group {
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+  }
+  .do-jogo :is(.cap, .sub b, .group > b) {
+    color: var(--sz-ink);
+    font-family: var(--font-display);
+    font-weight: 800;
+  }
+  .do-jogo .sub span {
+    color: var(--sz-ink-muted);
+    font-weight: 700;
+  }
+  .do-jogo .note {
+    background: var(--sz-ground-alt);
+    color: var(--sz-ink);
+    font-weight: 700;
+  }
+  /* Nada menor que isto dentro do palco. */
+  .do-jogo :is(small, .cap, figcaption, .sub span) {
+    font-size: max(0.875rem, 0.85em);
+  }
+  .do-jogo :is(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea) {
+    border: 0;
+    border-radius: calc(var(--fx-raio) * 0.8);
+    background: var(--sz-card);
+    box-shadow: inset 0 0 0 max(var(--fx-contorno), 1.5px) var(--sz-field);
+    font-weight: 800;
+    font-size: max(1rem, var(--fx-letra));
+  }
+
+  /* ── O que cada nível põe numa janela ── */
+  .kz-janela .do-jogo {
+    display: flex;
+    flex-direction: column;
+    gap: 0.875rem;
+  }
+  .do-jogo.matrix {
+    flex: 1;
+  }
+  .matrix > iframe {
+    width: 100%;
+    height: 70dvh;
+    border: 0;
+    border-radius: var(--fx-raio);
+  }
+
+  @media (width < 56.25rem) {
+    .palco {
+      padding: calc(var(--fx-vao) * 0.5);
+    }
+  }
+  /* Em pé, o plano desce para baixo do brinquedo. */
+  @media (max-aspect-ratio: 1 / 1), (width < 40rem) {
+    .arena {
+      flex-direction: column;
+      gap: 0.875rem;
+    }
+    .arena > :is(.board, .controls) {
+      flex: none;
+      width: 100%;
+      max-width: none;
+    }
+  }
+  /* No celular o palco cresce com o jogo e é a tela inteira que rola, com o pé no fim. */
+  @media (width < 40rem) {
+    main {
+      height: auto;
+      min-height: 100dvh;
+    }
+    main > .kz-jogo {
+      height: auto;
+      min-height: 100dvh;
+    }
+    .palco {
+      padding: 0.625rem;
+    }
+    .arena {
+      container-type: inline-size;
+      overflow: visible;
+    }
+    .arena > :is(.board, .controls) {
+      padding: 0.875rem;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .do-jogo button:active:enabled {
+      transform: none;
+    }
+  }
+}

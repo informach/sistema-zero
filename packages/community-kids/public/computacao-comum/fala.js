@@ -43,22 +43,27 @@ const fala = (() => {
     return degraus[vez % degraus.length]
   }
   const semMarca = (t) => (t.startsWith(FEITA) ? t.slice(FEITA.length) : t)
-  /** O balão: as perguntas da rodada (uma ou duas) e, embaixo, o recado. */
-  function balao(perguntas, recado, tom) {
+  /** As perguntas da rodada (uma ou duas) e, à parte, o recado de agora com o tipo dele. */
+  function partes(perguntas, recado, tom) {
     const linhas = [].concat(perguntas)
     const texto = escrito(recado)
     const novo = texto && !linhas.some((t) => semMarca(t) === texto)
-    const tipo = novo && tipos[tom]
+    const tipo = (novo && tipos[tom]) || undefined
     // Acertou: quem jogar de novo recomeça do primeiro recado.
     if (tipo === 'certa') rodada = ''
+    return { pergunta: linhas.join('<br>'), resposta: novo ? { tipo, texto } : null }
+  }
+  /** O balão em texto, de quem ainda não usa a moldura. */
+  function balao(perguntas, recado, tom) {
+    const { pergunta, resposta } = partes(perguntas, recado, tom)
     return (
       '<span>' +
-      linhas.join('<br>') +
-      (novo ? '<br>' : '') +
+      pergunta +
+      (resposta ? '<br>' : '') +
       '<span role="status"' +
-      (tipo ? ' data-resposta="' + tipo + '"' : '') +
+      (resposta?.tipo ? ' data-resposta="' + resposta.tipo + '"' : '') +
       '>' +
-      (novo ? texto : '') +
+      (resposta?.texto ?? '') +
       '</span></span>'
     )
   }
@@ -119,6 +124,7 @@ const fala = (() => {
     return pedir()
   }
   return {
+    partes,
     balao,
     engano,
     escrito,
