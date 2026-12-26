@@ -118,10 +118,11 @@ motores) roda no CI: ver abaixo.
 ## Ensaio no navegador
 
 `packages/studio/e2e/multiplayer-editor-online-modes.spec.ts`, caso de turnos dos cinco motores: além
-do aperto que começa parado na vez do outro e anda na própria vez, a seta segue apertada até a vez
-passar de novo: o personagem ainda anda no fim da própria vez e, depois de meio segundo da vez da
-outra pessoa (o atraso da tela), fica parado. Roda no job `multiplayer-online-modos` (Chromium,
-Firefox e WebKit).
+do aperto que começa parado na vez do outro e anda na própria vez, quem abriu troca, ainda na própria
+vez, para a seta da esquerda (o personagem volta pelo caminho que andou, longe de qualquer parede) e
+a segura até a vez passar: o personagem ainda anda no fim da própria vez e, depois de meio segundo
+da vez da outra pessoa (o atraso da tela), fica parado por pelo menos 800 ms. Roda no job
+`multiplayer-online-modos` (Chromium, Firefox e WebKit).
 
 ## Arquivos gerados
 
@@ -179,5 +180,21 @@ sete trechos). `check:pro-engine-copies` e `check:validation-profile` sem difere
 - `qa/multiplayer-passo3c2-20261226-b` (`53892b3737`, run `51917741265`): o `multiplayer-kernel`
   construiu o candidato `ede89f6d…` (sourceHash `2121d181…`, duas compilações idênticas), versionado
   no commit seguinte. Cancelado; ref apagada.
-- `qa/multiplayer-passo3c2-20261226-c`: o SHA final, com a origin/staging `be46a8fe96` juntada por
-  merge e este recibo; o run e os jobs estão no relatório do lote.
+- `qa/multiplayer-passo3c2-20261226-c` (`a5c2acbef4`, com a origin/staging `be46a8fe96`, run
+  `51920711274`): 39 jobs verdes, entre eles `multiplayer-kernel` (o kernel `ede89f6d…` conferido),
+  `ci-estudio` (a `controller-parity`, a aventura e o `adapter-support.json`), `ci-multiplayer`
+  (kernel, cliente e paridade), os três `multiplayer-pacote-local-*`, `multiplayer-online-browser`,
+  `multiplayer-python-browser` e os e2e do Estúdio. Reprovaram: `ci-demais` (o Biome quebra o enum
+  do esquema em linhas; o hash do esquema não muda), `typecheck-0` (tipos dos dois testes novos do
+  kernel), `multiplayer-online-modos` (três casos de turnos, pelo próprio ensaio: no Mundo 3D do
+  WebKit o personagem andava a vez inteira e chegou ao fim do caminho antes de a vez passar, e nos
+  3D a tela grava menos de dez amostras por segundo; os outros 27 passaram, inclusive os de turnos
+  dos motores 2D), `ci-sandbox` (o checkout ficou parado 40 min; na staging o mesmo job passa em
+  11 min) e `ci-pacotes` (a trava do design system do community-kids, `trava.test.ts`, pela folha
+  `explorador-aula-financas.css` que cresceu na staging: a mesma falha na origin/staging
+  `d7d6dfb01d`, run `51920728336`, job `160527616465`). Os três primeiros foram corrigidos nos
+  commits seguintes; ref apagada.
+- `qa/multiplayer-passo3c2-20261226-d`: o SHA final, com a origin/staging `e1c9a15c92` juntada por
+  merge (o manifesto da MP-53 conflitou: fiquei com o lado do kernel novo e regravei com `--gravar`;
+  `check:adapter-support`, `check:multiplayer-bootstrap` e `check:pro-engine-copies` conferem); o
+  run e os jobs estão no relatório do lote.
