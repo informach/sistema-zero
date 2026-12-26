@@ -29,7 +29,7 @@ import {
 } from '../../kids'
 import { ZappyOuvirButton } from '../../zappy-ouvir-button'
 import type { MoradaRoomControls, ParteDaPeca, PecaEscolhida } from './morada-room-controls'
-import { CORES_DA_PECA } from './quarto-textos'
+import { CORES_DA_PECA, lugarDaPeca } from './quarto-textos'
 import { RoomShopThumbnail } from './room-shop-thumbnail'
 
 /** O painel da peça escolhida: o lugar, a cor, em cima de quê, e o pé com girar e tirar. */
@@ -42,18 +42,18 @@ interface PropsDaPeca {
 
 export function MexerNaPeca({ c, peca, faixa }: PropsDaPeca) {
   const faisca = faixa === 'faisca'
-  const como = peca.onde === 'wall' ? 'Arraste ou use os botões.' : 'Arraste ou use as setas.'
+  const como = peca.emCimaDe
+    ? lugarDaPeca(peca.emCimaDe)
+    : peca.onde === 'wall'
+      ? 'Arraste ou use os botões.'
+      : 'Arraste ou use as setas.'
   return (
     <>
       <div className="kz-item">
         <RoomShopThumbnail src={peca.figura} className="kz-item__peca" />
         <span className="kz-item__texto">
           <h2 className="kz-nome">{peca.nome}</h2>
-          {faisca ? null : (
-            <span className="kz-apoio">
-              {peca.emCimaDe ? `Está em cima de: ${peca.emCimaDe.toLowerCase()}.` : como}
-            </span>
-          )}
+          {faisca ? null : <span className="kz-apoio">{como}</span>}
         </span>
         <ZappyOuvirButton
           textos={faisca ? ['O que você quer fazer com esta peça?'] : ['A peça escolhida.', como]}

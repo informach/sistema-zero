@@ -1,6 +1,13 @@
 import { AGE_BAND_DEFINITIONS, isAgeBand } from '@sistemazero/core/age-bands'
 import { AVATAR_CATALOG, drawAvatar } from '@sistemazero/core/avatar'
-import { createMoradaHouse, MORADA_CATALOG, moradaPrice } from '@sistemazero/core/morada'
+import {
+  applyMoradaPlacement,
+  createMoradaHouse,
+  MORADA_CATALOG,
+  moradaPlace,
+  moradaPlaceOnSurface,
+  moradaPrice,
+} from '@sistemazero/core/morada'
 import { desde, Porta, Selo } from '@sistemazero/member-shell/components/kids'
 import type { StudioDrawer } from '@sistemazero/member-shell/server/studio-unlocks'
 import { PecasDoKids } from '@sistemazero/ui/kids'
@@ -74,6 +81,29 @@ const casa = {
   house: createMoradaHouse(),
   revision: 0,
   owned: Object.keys(MORADA_CATALOG.pieces).filter((id) => id.startsWith('trophy/')),
+}
+if (cena === 'parede' || cena === 'em-cima') {
+  const colocar = (peca: ReturnType<typeof moradaPlace>) => {
+    if (!peca.valid) throw new Error(peca.reason)
+    casa.house = applyMoradaPlacement(casa.house, peca)
+    casa.owned.push(peca.instance.pieceId)
+    return peca.instance.id
+  }
+  if (cena === 'parede') {
+    colocar(moradaPlace(casa.house, 'moveis/quadros/quadro_montanhas_entardecer', [-2, -3]))
+  } else {
+    const mesa = colocar(
+      moradaPlace(casa.house, 'moveis/mesas/mesa_centro_prateleira_madeira', [-2, 0]),
+    )
+    colocar(
+      moradaPlaceOnSurface(
+        casa.house,
+        'moveis/objetos/radio_portatil',
+        { parentId: mesa, slotId: 'slot_tampo' },
+        [-2, 0],
+      ),
+    )
+  }
 }
 let moedas = cena === 'sem-moedas' ? 5 : 250
 if (cena === 'primeira') localStorage.removeItem('sz:quarto:guia')

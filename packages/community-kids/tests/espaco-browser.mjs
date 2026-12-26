@@ -108,6 +108,13 @@ const mexer = depois(noQuarto, parte('No quarto'), async (p) => {
     .click()
   await botao(p, 'Tirar do quarto').waitFor()
 })
+const pecaEspecial = (nome, acao) =>
+  depois(noQuarto, parte('No quarto'), async (p) => {
+    const achar = p.getByRole('button', { name: new RegExp('^Achar: ' + nome) })
+    if (await achar.count()) await achar.click()
+    await p.getByRole('button', { name: new RegExp('^Mexer: ' + nome) }).click()
+    await botao(p, acao).waitFor()
+  })
 const comprar = depois(
   noQuarto,
   parte('Móveis'),
@@ -153,6 +160,8 @@ const DO_EXPLORADOR = [
   ...RANKING,
   ...PERSONAGEM,
   ...QUARTO,
+  ['quarto', 'parede', 'QuartoParede', pecaEspecial('Quadro de montanhas', 'Mais alto')],
+  ['quarto', 'em-cima', 'QuartoEmCima', pecaEspecial('Rádio portátil', 'Pôr no chão')],
 ]
 const COM_DIARIO = [
   ...DO_EXPLORADOR,
