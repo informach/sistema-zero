@@ -403,6 +403,8 @@ const config: GatewayConfigInput = {
               'messaging-message-suppress',
               'messaging-intent-suppress',
               FAMILY_PAUSE_RETURN_ROUTE_ID,
+              // Conferência de mensalidades: o Auth confirma a sessão do operador a cada leitura.
+              'auth-early-exit-own-session',
               // Mesa da família, lote 6: a família da conta e os contatos dos adultos (avisos).
               'auth-internal-family-commerce-authority',
               'auth-internal-users-emails',
