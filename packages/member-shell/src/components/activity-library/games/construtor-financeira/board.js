@@ -1,3 +1,4 @@
+import { graficoDeJuros } from '../moldura-das-financas/juros'
 import {
   advancedDemos,
   advancedGames,
@@ -1043,6 +1044,18 @@ export function mountFinance(element, host) {
     const ganhou = phase === 'win',
       segundaPergunta = phase === 'why',
       aviso = recado()
+    const juros = n === 10 && r === 0 && host.tier === 'inventor' && m.kind === 'growth' && !demo && phase === 'work'
+    if (juros) {
+      const { a, prev, opts, tax } = m.visual
+      const base = opts[S[0]]
+      const opcoes = opts.map((valor, i) =>
+        btn('set:0:' + i, cash(valor), bg(S[0] === i), pr(S[0] === i)),
+      ).join('')
+      board = graficoDeJuros([a, prev], 1, cash)
+      extra = `<h2>Qual é a base do mês 2?</h2><div class="choices">${opcoes}</div>` +
+        (base === undefined ? '' : `<div class="leituraJuros"><div>${tax}% de ${cash(base)}<strong>${cash(tax*base/100)}</strong></div></div>`) +
+        '<p>Teste outra base e compare o ganho.</p>'
+    }
     const caixa = temCaixa()
       ? caixaDosRecibos(m.visual.arr, S, inventor && r === 0 ? 'Caixa de março' : 'Caixa de hoje')
       : null
@@ -1054,6 +1067,7 @@ export function mountFinance(element, host) {
         caderno: inventor ? 'diario' : intermediate ? 'caderno' : undefined,
         rodada: r,
         ...cenaDaParada(host.tier, n, levels),
+        ...(n === 10 && r === 0 && m.kind === 'growth' ? { lugar: 'lab' } : {}),
         estrelas: range3.map((i) => won(n, i)),
         exemplo: demo && {
           passo: stage + 1,
@@ -1077,7 +1091,7 @@ export function mountFinance(element, host) {
         fase: phase,
         parado: !segundaPergunta && (ganhou || demo),
         mesa: caixa?.mesa ?? mesa(board),
-        rotulo: demo
+        rotulo: juros ? '' : demo
           ? 'Exemplo'
           : exploring
             ? 'Teste livre'
@@ -1086,7 +1100,7 @@ export function mountFinance(element, host) {
               : segundaPergunta
                 ? n === 4 && r === 2 && (!intermediate || host.tier === 'inventor') ? 'O que muda?' : 'Segunda pergunta'
                 : levels[r],
-        lado: demo ? '<h2>' + m.goal + '</h2>' + noExemplo(extra) : caixa?.lado ?? lado(extra),
+        lado: demo ? '<h2>' + m.goal + '</h2>' + noExemplo(extra) : juros ? extra : caixa?.lado ?? lado(extra),
       }),
     )
   }

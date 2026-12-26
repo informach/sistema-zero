@@ -337,6 +337,105 @@ export const MESA_DAS_FINANCAS = `
   #inside.mes .ticks { grid-row: 4; }
   #inside.mes .controlA .moveA { justify-content: space-between; }
 }
+/* A altura é proporcional ao saldo da rodada, inclusive ao arrastar a barra de meses. */
+.graficoJuros {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  gap: 0.75em;
+  text-align: left;
+  container: juros / inline-size;
+}
+#inside .graficoJuros h2 { font-size: var(--fx-letra); margin: 0; }
+.plotJuros {
+  display: flex;
+  position: relative;
+  height: clamp(12rem, 31dvh, 22rem);
+  margin: 1em 0 1.8em;
+  border-bottom: 2px solid var(--sz-ink);
+  font-size: var(--fx-apoio);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+.mesJuros {
+  display: flex;
+  align-items: end;
+  justify-content: center;
+  flex: 1;
+  position: relative;
+  min-width: 0;
+}
+.mesJuros > span { position: absolute; top: calc(100% + 0.5em); white-space: nowrap; }
+.colunaJuros {
+  width: 82%;
+  max-width: 9rem;
+  border-radius: var(--fx-raio) var(--fx-raio) 0 0;
+  background: var(--sz-action);
+  position: relative;
+}
+.mesJuros:first-child .colunaJuros { background: var(--sz-ink-muted); }
+.colunaJuros strong { display: block; padding-top: 0.6em; color: white; }
+.mesCurto { display: none; }
+.legendaJuros { color: var(--kz-laranja); text-align: right; }
+.metaJuros {
+  position: absolute;
+  width: 100%;
+  text-align: right;
+  color: var(--kz-laranja);
+  border-bottom: 2px dashed currentColor;
+}
+#inside:has(.graficoJuros) .controlsA { display: block; }
+#inside:has(.graficoJuros) .controlA {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  margin: 0;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  padding: 0;
+}
+#inside:has(.graficoJuros) .headline img { display: none; }
+#inside:has(.graficoJuros) .headline strong { font-size: var(--fx-texto); }
+#inside:has(.graficoJuros) .controlA .moveA { display: flex; justify-content: space-between; align-items: center; }
+#inside:has(.graficoJuros) .ticks { grid-row: 4; }
+#inside:has(.graficoJuros) .labRange { width: 100%; max-width: none; }
+#inside:has(.graficoJuros) .meta { color: var(--sz-ink); font-size: var(--fx-letra); }
+.leituraJuros { display: grid; gap: 0.35em; }
+.leituraJuros > div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.25em;
+  border-radius: var(--fx-raio);
+  padding: 0.45em;
+  background: var(--sz-ground);
+  font-weight: 800;
+}
+.leituraJuros strong { white-space: nowrap; }
+@container juros (width < 38rem) {
+  .plotJuros:has(.metaJuros) .colunaJuros {
+    display: grid;
+    place-items: center;
+    border-radius: 0.45em 0.45em 0 0;
+  }
+  .plotJuros:has(.metaJuros) .colunaJuros strong {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    padding: 0;
+    white-space: nowrap;
+    font-size: 0.875rem;
+  }
+  .plotJuros:has(.metaJuros) .mesJuros > span { display: none; }
+  .plotJuros:has(.metaJuros) .mesCurto {
+    display: block;
+    position: absolute;
+    top: calc(100% + 0.45em);
+    font-size: 0.875rem;
+  }
+}
+@container kz-jogo (width < 56.25rem) {
+  #inside:has(.graficoJuros) { grid-template-columns: minmax(0, 1fr); gap: var(--fx-vao); }
+}
 /* Recibos e extrato do caixa. A mesma fila funciona na demonstração e na rodada. */
 .listaRecibos, .extrato {
   display: grid;

@@ -1,3 +1,4 @@
+import { graficoDeJuros, leituraDeJuros } from '../moldura-das-financas/juros'
 import {
   arquitetoGames,
   realizadorGames,
@@ -970,6 +971,11 @@ export function mountArquiteto(element, host, ART, baseStyles, escapeText) {
       '</small></div>'
     )
   }
+  const mostrandoJuros = () => !field && !demo && phase === 'work' && n === 10 && r === 0
+  const graficoDoMes = () => {
+    const saldos = m.controls[0].values.map((_, i) => m.read([i])[3][1])
+    return graficoDeJuros(saldos, S[0], M, saldos[2])
+  }
   function labView() {
     const [x, y] = m.values(S)
     let [out, desc, a, b] = m.read(S)
@@ -1160,6 +1166,12 @@ export function mountArquiteto(element, host, ART, baseStyles, escapeText) {
         (r ? ico('ArrowRight') + '<b>Mês 2<br>' + (escondido ? '?' : M(220.5)) + '</b>' : '') +
         '</div>' +
         bars
+    if (mostrandoJuros()) {
+      return [
+        `<div class="controlsA">${cards}</div>${leituraDeJuros(x, a[2], M(b[1] - a[1]), b[2])}`,
+        more,
+      ]
+    }
     if (repartir()) {
       return [
         `<div class="controlsA">${cards}</div><div class="sumline" role="status">${out}</div>`,
@@ -1470,6 +1482,7 @@ export function mountArquiteto(element, host, ART, baseStyles, escapeText) {
       registro: realizador,
       rodada: r,
       ...cenaDaParada(host.tier, n, levels),
+        ...(n === 10 && r === 0 && m.kind === 'lab' ? { lugar: 'lab' } : {}),
       estrelas: range3.map((i) => won(n, i)),
       exemplo: demo && {
         passo: stage + 1,
@@ -1493,6 +1506,19 @@ export function mountArquiteto(element, host, ART, baseStyles, escapeText) {
   function pintarQuadro(board, extra) {
     const ganhou = phase === 'win',
       segunda = phase === 'why'
+    if (mostrandoJuros()) {
+      quadro.pintar(
+        emVolta(),
+        palcoDoQuadro({
+          fase: phase,
+          parado: false,
+          mesa: graficoDoMes(),
+          rotulo: 'Experimente',
+          lado: lado(board + extra),
+        }),
+      )
+      return
+    }
     if (repartir()) {
       const resumo = movimentoDoMes(host.tier, movimentos, M)
       quadro.pintar(
@@ -2520,8 +2546,11 @@ export function mountArquiteto(element, host, ART, baseStyles, escapeText) {
     S[i] = +el.value
     const tmp = document.createElement('div')
     tmp.innerHTML = labView()[0]
-    const old = $('work')
+    const old = mostrandoJuros() ? $('inside') : $('work')
+    if (mostrandoJuros()) tmp.insertAdjacentHTML('beforeend', graficoDoMes())
     for (const q of [
+      '.graficoJuros',
+      '.leituraJuros',
       '.aVisual',
       '.bill',
       '.timecase',

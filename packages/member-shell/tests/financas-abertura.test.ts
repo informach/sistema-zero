@@ -174,3 +174,26 @@ for (const [tier, total, livre] of [
     }
   })
 }
+
+for (const [tier, valor] of [
+  ['arquiteto', '242'],
+  ['visionario', '2.420'],
+  ['realizador', '968'],
+] as const) {
+  test(`${tier} · o gráfico acompanha o mês escolhido e usa a escala da atividade`, async () => {
+    const tela = await abrir(
+      tier,
+      { draft: { '10-0': { play: { values: [1], reason: -1, trials: [], guess: -1 } } } },
+      10,
+    )
+    try {
+      expect(tela.texto('.legendaJuros')).toBe(`Meta de R$ ${valor}`)
+      expect(tela.texto('.leituraJuros')).toContain('Base do mês 1')
+      tela.toque('inc:0:1')
+      expect(tela.texto('.leituraJuros')).toContain('Base do mês 2')
+      expect(tela.texto('.leituraJuros')).toContain(`Saldo final R$ ${valor}`)
+    } finally {
+      tela.fechar()
+    }
+  })
+}
