@@ -127,6 +127,19 @@
   }
 }
 
+/* O desenho repete a instrução. Preserve o texto e a leitura em voz alta. */
+@media (width < 23rem) {
+  .sz-lesson-nav-inner .kz-falta:has(> .kz-ouvir) > .kz-ladrilho {
+    display: none;
+  }
+  .sz-lesson-nav-inner .kz-falta:has(> .kz-ouvir) > .kz-falta__texto {
+    font-size: var(--fx-apoio);
+  }
+  .kids-aula .sz-lesson-video-gate-card .kz-botao--grande {
+    padding-inline: 0.6em;
+  }
+}
+
 /* ── A resposta da verificação, no lugar do pé ── */
 .kz-aula-resposta {
   position: fixed;
@@ -359,6 +372,41 @@ body:has(.kz-aula-resposta) .sz-lesson-nav-immersive {
   box-shadow:
     0 0 0 var(--fx-contorno) var(--sz-line),
     0 var(--fx-relevo) 0 var(--fx-contorno) var(--sz-card-step);
+}
+/* O aviso define a altura enquanto a atividade está bloqueada. O editor permanece
+   montado e recupera a altura natural quando o vídeo libera a atividade. */
+.kids-aula .sz-lesson-video-gate-host > [inert] {
+  contain: size;
+  overflow: clip;
+  min-height: 0;
+}
+.kids-aula .sz-lesson-sections .sz-lesson-video-gate {
+  align-items: center;
+  padding: calc(var(--fx-vao) * 0.8);
+}
+.kids-aula .sz-lesson-sections .sz-lesson-video-gate-card {
+  max-width: 30rem;
+  padding: calc(var(--fx-vao) * 0.9);
+  gap: calc(var(--fx-vao) * 0.5);
+  color: var(--sz-ink);
+}
+.kids-aula .sz-lesson-video-gate-mascot > * {
+  width: calc(var(--fx-zappy) * 1.2);
+  height: calc(var(--fx-zappy) * 1.2);
+}
+.kids-aula .sz-lesson-sections .sz-lesson-video-gate-title {
+  min-width: 0;
+  color: inherit;
+  font-size: var(--fx-secao);
+  font-weight: 900;
+  text-wrap: balance;
+}
+.kids-aula .sz-lesson-sections .sz-lesson-video-gate-text {
+  max-width: none;
+  color: inherit;
+  font-size: var(--fx-texto);
+  line-height: 1.35;
+  font-weight: 800;
 }
 .kids-aula .sz-lesson-sections .sz-lesson-block {
   padding: var(--sz-activity-card-padding);

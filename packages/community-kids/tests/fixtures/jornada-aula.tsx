@@ -1,4 +1,5 @@
 import type { AgeBand } from '@sistemazero/core/age-bands'
+import { videoCoverageAnswers } from '@sistemazero/core/learning'
 import { chaveDeVoz, roteiroDoZappy } from '@sistemazero/core/learning/scene'
 import { CertificateBlockView } from '@sistemazero/member-shell/components/certificate-block'
 import { Botao } from '@sistemazero/member-shell/components/kids'
@@ -6,6 +7,7 @@ import type { LessonGame } from '@sistemazero/member-shell/components/lesson-pla
 import { LessonPlayerProvider } from '@sistemazero/member-shell/components/lesson-player-context'
 import { LessonSections } from '@sistemazero/member-shell/components/lesson-sections'
 import { LessonQuiz } from '@sistemazero/member-shell/components/lesson-ui/quiz'
+import videoGateVoice from '@sistemazero/member-shell/lib/zappy-video-gate-voice.json'
 import { PathnameContext } from 'next/dist/shared/lib/hooks-client-context.shared-runtime'
 import type { ReactNode } from 'react'
 import { AltoDaAula } from '../../src/components/kids/aula/alto'
@@ -18,6 +20,7 @@ import { FocusModeToggle } from '../../src/components/kids/focus-mode-toggle'
 import { KidsLessonBlocks } from '../../src/components/kids/kids-lesson-blocks'
 import { KidsLessonCopy } from '../../src/components/kids/kids-lesson-copy'
 import { MainContainer } from '../../src/components/kids/main-container'
+import { KidsMascotAnimated } from '../../src/components/kids/mascot-animated'
 import { AjudaDaAula } from '../../src/components/kids/moldura/ajuda-da-aula'
 import { RetomarKids } from '../../src/components/kids/moldura/esperas'
 import { FaixaDaAula } from '../../src/components/kids/moldura/faixa'
@@ -383,7 +386,7 @@ function aulaDa(cena: string): LessonDetailView {
       },
     } as unknown as LessonDetailView
   }
-  if (cena !== 'video') return lesson
+  if (!['video', 'antes', 'faca'].includes(cena)) return lesson
   const video = {
     id: 'video-1',
     kind: 'video',
@@ -395,6 +398,55 @@ function aulaDa(cena: string): LessonDetailView {
       posterUrl: arte('c-estrelas'),
       durationSeconds: 90,
     },
+  }
+  if (cena === 'antes' || cena === 'faca') {
+    const antes = cena === 'antes'
+    const experimento = {
+      id: 'salto',
+      kind: 'interactive',
+      sortOrder: 1,
+      content: {
+        kind: 'interactive',
+        title: 'O salto',
+        instructions: 'Mexa no impulso.',
+        hints: [],
+        required: true,
+        activity: { type: 'experimentation', scene: 'impulse' },
+      },
+    }
+    const pendingItems = antes
+      ? [{ kind: 'VIDEO_GATE_NOT_WATCHED', text: 'Veja o vídeo até o fim (você já viu 40%)' }]
+      : [{ kind: 'LEARNING_GATE_INCOMPLETE', text: 'Termine o experimento.' }]
+    return {
+      ...lesson,
+      videoBeforeActivity: true,
+      blocks: [{ ...video, blockRevision: 'r1' }, experimento],
+      learningProgress: {
+        sectionId: 'parte-2',
+        blocks: [
+          {
+            blockId: video.id,
+            revision: 'r1',
+            hintsUsed: 0,
+            attemptsCount: 0,
+            result: null,
+            answers: videoCoverageAnswers({ duration: 90, ranges: [[0, antes ? 36 : 90]] }),
+            positionSeconds: null,
+            updatedAt: '2026-01-01T00:00:00.000Z',
+          },
+        ],
+      },
+      sections: partes.map((parte, i) => ({
+        ...parte,
+        blockIds: i === 1 ? [video.id, experimento.id] : [],
+      })),
+      sectionProgress: {
+        ...sectionProgress,
+        sections: sectionProgress.sections.map((parte, i) =>
+          i === 1 ? { ...parte, pendingItems } : i === 2 ? { ...parte, status: 'locked' } : parte,
+        ),
+      },
+    } as unknown as LessonDetailView
   }
   return {
     ...lesson,
@@ -423,6 +475,10 @@ function DentroDaAula({ faixa, cena }: { faixa: AgeBand; cena: string }): ReactN
             initialPositionSeconds: null,
             creatorBand: faixa,
             creatorZappyVoice: true,
+            videoGateMascot: (
+              <KidsMascotAnimated expression="happy" className="size-20 sm:size-24" />
+            ),
+            videoGateAudioUrl: videoGateVoice.url,
             renderHelpForm: (form) => <AjudaDaAula form={form} />,
           }}
         >

@@ -49,6 +49,28 @@ export function LessonVideoGate({
   const pecas = usePecasDoKids()
   const percent = Math.floor(gate.watchedFraction * 100)
   const videoBlockId = gate.videoBlockId
+  const titulo = (
+    <h3 id={titleId} className="sz-lesson-video-gate-title font-semibold text-xl">
+      {kids ? (
+        <>
+          {KIDS_VIDEO_GATE_COPY.title} {pecas ? null : <span aria-hidden>🎬</span>}
+        </>
+      ) : (
+        'Assista ao vídeo primeiro'
+      )}
+    </h3>
+  )
+  const ouvir =
+    kids && audioUrl ? (
+      <ZappyOuvirButton
+        // Trocar de parte encerra a fala sem remontar a atividade atrás do aviso.
+        key={sectionId}
+        textos={[KIDS_VIDEO_GATE_COPY.title, KIDS_VIDEO_GATE_COPY.text]}
+        audioUrl={audioUrl}
+        compacto={pecas}
+        rotulo="Ouvir a orientação"
+      />
+    ) : null
 
   return (
     // A mesma célula sobrepõe o aviso ao jogo e reserva a altura do maior dos dois.
@@ -68,36 +90,27 @@ export function LessonVideoGate({
             className="sz-lesson-video-gate-card sticky top-6 flex h-fit w-full max-w-md flex-col items-center gap-3 rounded-2xl border border-border bg-card p-6 text-center shadow-lg"
           >
             {kids && mascot ? <div className="sz-lesson-video-gate-mascot">{mascot}</div> : null}
-            <h3 id={titleId} className="sz-lesson-video-gate-title font-semibold text-xl">
-              {kids ? (
-                <>
-                  {KIDS_VIDEO_GATE_COPY.title} {pecas ? null : <span aria-hidden>🎬</span>}
-                </>
-              ) : (
-                'Assista ao vídeo primeiro'
-              )}
-            </h3>
+            {pecas ? (
+              <div className="kz-linha justify-center">
+                {titulo}
+                {ouvir}
+              </div>
+            ) : (
+              titulo
+            )}
             <p className="sz-lesson-video-gate-text text-muted-foreground">
               {kids
                 ? KIDS_VIDEO_GATE_COPY.text
                 : 'A atividade abre depois que você assistir ao vídeo uma vez.'}
             </p>
-            {kids && audioUrl ? (
-              <ZappyOuvirButton
-                // Trocar de parte encerra a fala sem remontar a atividade atrás do aviso.
-                key={sectionId}
-                textos={[KIDS_VIDEO_GATE_COPY.title, KIDS_VIDEO_GATE_COPY.text]}
-                audioUrl={audioUrl}
-                rotulo="Ouvir a orientação"
-              />
-            ) : null}
+            {pecas ? null : ouvir}
             {percent > 0 && pecas ? (
               <Progresso
                 feito={percent}
                 total={100}
                 rotulo="Quanto do vídeo você já viu"
                 conta={comConta ? `${percent}%` : null}
-                className="w-full max-w-sm"
+                className="w-full"
               />
             ) : percent > 0 ? (
               <p className="sz-lesson-video-gate-progress rounded-full bg-muted px-3 py-1 font-semibold text-sm">
@@ -107,7 +120,7 @@ export function LessonVideoGate({
               </p>
             ) : null}
             {pecas ? (
-              <Botao papel="seguir" icone={Play} onClick={() => onWatch(videoBlockId)}>
+              <Botao papel="seguir" grande icone={Play} onClick={() => onWatch(videoBlockId)}>
                 Ver o vídeo
               </Botao>
             ) : (

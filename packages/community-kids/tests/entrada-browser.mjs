@@ -3,7 +3,7 @@ import { join } from 'node:path'
 import { runKidsComponentBrowser } from './fixtures/kids-component-browser.mjs'
 
 /**
- * A entrada do Kids no Chromium, a mesma para todas as faixas: quem vai entrar, o código, o número
+ * A entrada do Kids no Chromium, a mesma para todas as faixas: os perfis salvos, o código, o número
  * secreto, a ajuda e os recados que abrem sem login. Confere que nada passa da largura, que não há imagem quebrada, um só botão
  * amarelo e alvos de 44px. `--fotos` guarda cada tela em `.cache/fase1-familias/entrada/`.
  */

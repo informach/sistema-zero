@@ -80,6 +80,8 @@ const ROTEIROS = [
   ['aula-trancada', 'cheia', 'AulaTrancada'],
   ['aula', 'cheia', 'Aula'],
   ['aula', 'video', 'AulaVideo'],
+  ['aula', 'antes', 'AulaVideoAntes'],
+  ['aula', 'faca', 'AulaFaca'],
   ['aula', 'breve', 'AulaBreve'],
   ['aula', 'material', 'AulaMaterial'],
   ['aula', 'ultima', 'AulaUltima'],
@@ -197,6 +199,30 @@ await runKidsComponentBrowser(
               .waitFor()
             // A espera só aparece depois de 0,4 s.
             await page.waitForTimeout(tela === 'retomada' ? 900 : 250)
+            if (cena === 'antes') {
+              const ver = page
+                .locator('.sz-lesson-video-gate')
+                .getByRole('button', { name: 'Ver o vídeo', exact: true })
+              await ver.waitFor()
+              if (largura >= 1280 && altura >= 850) {
+                const caixa = await ver.boundingBox()
+                assert.ok(
+                  caixa && caixa.y >= 0 && caixa.y + caixa.height <= altura,
+                  'Ver o vídeo ficou fora da tela',
+                )
+              } else {
+                await ver.evaluate((botao) =>
+                  botao.scrollIntoView({ block: 'center', behavior: 'instant' }),
+                )
+              }
+              await ver.click({ trial: true })
+              await page
+                .locator('.sz-lesson-video-gate-host [inert]')
+                .first()
+                .waitFor({ state: 'attached' })
+            }
+            if (cena === 'faca')
+              assert.equal(await page.locator('.sz-lesson-video-gate-card').count(), 0)
             if (cena === 'breve')
               await page
                 .getByText('Esta aula ainda está sendo preparada', { exact: true })

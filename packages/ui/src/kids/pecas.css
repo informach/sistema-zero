@@ -5727,6 +5727,11 @@
     --kz-lado: calc(var(--fx-ladrilho) * 0.85);
   }
   @media (width < 40rem) {
+    /* Anterior, a figura e Ouvir dividem a linha com a instrução no celular. */
+    .kz-falta:not([data-caminho]) .kz-falta__texto {
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
     .kz-falta__passos {
       --kz-lado: calc(var(--fx-ladrilho) * 0.8);
       flex: 0 1 auto;
