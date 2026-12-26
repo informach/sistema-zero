@@ -278,7 +278,3 @@ export const IrParaOMapa = ({
 
 /** "Chamar um adulto" só existe onde a plataforma o oferece (Faísca e Explorador). */
 export const ComUmAdulto = () => useChamarAdulto()?.({}) ?? null
-
-/** ⚠️ Só o simulado antigo do Explorador (`explorador-simulado/pecas.tsx`) ainda usa. Sai com ele. */
-export const FAISCA_OUVIR_BARRA =
-  'min-h-14 shrink-0 gap-2 !rounded-[1.1rem] !border-0 !bg-[#ffc02e] px-5 font-black !text-[#0f1a33] text-xl shadow-[0_6px_0_#b98100] hover:!bg-[#ffcb52] max-sm:w-14 max-sm:px-0 sm:min-h-[4.25rem] sm:[@media(max-height:800px)]:min-h-14 sm:!rounded-[1.4rem] [&>svg]:size-6 max-sm:[&>span]:sr-only'
