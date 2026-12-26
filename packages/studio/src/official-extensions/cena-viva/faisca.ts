@@ -147,6 +147,22 @@ export function cenaRegularCategory(
   }
 }
 
+/** A gaveta de outros blocos no quadrado colorido da Cena Viva; o desenho vem de `gavetas.css`. */
+function naCaraDaCena(
+  item: ToolboxConfiguration['contents'][number],
+): ToolboxConfiguration['contents'][number] {
+  if (item.kind !== 'category') return item
+  const { cssconfig } = item as ToolboxCategory
+  return {
+    ...item,
+    cssconfig: {
+      ...cssconfig,
+      row: 'blocklyToolboxCategory sz-cv-gaveta sz-cv-gaveta--outra',
+      label: `${cssconfig?.label ?? 'blocklyToolboxCategoryLabel'} sz-cv-gaveta-palavra`,
+    },
+  } as ToolboxConfiguration['contents'][number]
+}
+
 /**
  * A paleta do Explorador (24/12/2026): as gavetas da Cena Viva direto na coluna, sempre no mesmo
  * lugar. Saem a linha "Cena Viva", que só as escondia, o Pesquisar, "Blocos deste jogo", que
@@ -172,7 +188,7 @@ export function exploradorToolbox(toolbox: ToolboxConfiguration): ToolboxConfigu
     ...toolbox,
     contents: [
       ...drawers,
-      ...(others.length > 0 ? [...areas, ...others] : []),
+      ...(others.length > 0 ? [...areas, ...others].map(naCaraDaCena) : []),
     ] as ToolboxConfiguration['contents'],
   }
 }
