@@ -112,7 +112,7 @@ import { useCamadasVetoriais } from './useCamadasVetoriais'
 import { useVerMexer } from './verMexer'
 
 type Tarefa = 'desenhar' | 'comparar' | 'conferir' | 'estados'
-type PainelDoArquiteto = 'decisoes' | 'versoes' | 'arquivo' | 'apoios' | 'atalhos'
+type PainelDoArquiteto = (typeof PAINEIS)[number] | 'atalhos'
 
 /** A frase do rodapé. `fixa` = frase da plataforma, sem texto da criança (pode ir para a voz). */
 interface Dica {
@@ -535,9 +535,9 @@ function ArquitetoTela({
     fala(A.tarefaFala[next], true)
   }
 
-  function trocarPainel(next: PainelDoArquiteto): void {
+  function trocarPainel(next: (typeof PAINEIS)[number]): void {
     setPainel((atual) => (atual === next ? null : next))
-    if (next !== 'atalhos') fala(A.painelFala[next], true)
+    fala(A.painelFala[next], true)
   }
 
   // ── A ferramenta nova e o estudo ─────────────────────────────────────────

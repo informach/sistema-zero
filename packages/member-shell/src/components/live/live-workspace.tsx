@@ -1314,7 +1314,7 @@ function WorkspaceEditor({
         <ProjetoDoKids
           preparo={{
             carregando: pythonRuntime.loading,
-            erro: pythonRuntime.error,
+            erro: pythonRuntime.error ?? null,
             tentar: pythonRuntime.retry,
           }}
           guardado={saveStatus}

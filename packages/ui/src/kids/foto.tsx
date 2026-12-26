@@ -15,7 +15,7 @@ export function Foto({
   figura,
   className,
 }: {
-  src: string | null | undefined
+  src?: string | null
   /** Só quando a imagem conta algo que não está escrito ao lado. */
   alt?: string
   /** O desenho de quando ainda não há arte. */

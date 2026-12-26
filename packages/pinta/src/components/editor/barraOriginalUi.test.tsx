@@ -74,9 +74,9 @@ describe('o editor original com as peças do Kids', () => {
   })
 
   it('o mapa do Construtor: "Pronto!" guarda e volta, com tamanho e atalhos em "Mais opções"', async () => {
-    const pecas = createTilesetAsset({ name: 'pecas' })
+    const pecas = createTilesetAsset({ name: 'pecas', tileSize: 16 })
     const jogou: string[] = []
-    const mapa = createTilemapAsset({ name: 'ilha', tilesetId: pecas.id })
+    const mapa = createTilemapAsset({ name: 'ilha', tilesetId: pecas.id, cols: 4, rows: 3 })
     await abrir(
       mapa,
       'construtor',

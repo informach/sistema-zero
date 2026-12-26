@@ -5,7 +5,6 @@ import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-libra
 import { IDBFactory } from 'fake-indexeddb'
 import {
   createElement,
-  Fragment,
   forwardRef,
   type ReactElement,
   useEffect,
@@ -46,10 +45,13 @@ mock.module('../../../member-shell/node_modules/next/dynamic.js', () => ({
 }))
 const { LiveWorkspace } = await import('../../../member-shell/src/components/live/live-workspace')
 /** O projeto na comunidade adulta (sem moldura) e no Kids, com as peças do design system. */
-const COMUNIDADES = { adulto: Fragment, kids: PecasDoKids } as const
+const COMUNIDADES = {
+  adulto: (projeto: ReactElement) => projeto,
+  kids: (projeto: ReactElement) => createElement(PecasDoKids, null, projeto),
+}
 type Comunidade = keyof typeof COMUNIDADES
 const naComunidade = (comunidade: Comunidade, projeto: ReactElement) =>
-  render(createElement(COMUNIDADES[comunidade], null, projeto))
+  render(COMUNIDADES[comunidade](projeto))
 const originalFetch = globalThis.fetch
 const originalIdb = globalThis.indexedDB
 afterEach(() => {

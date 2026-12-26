@@ -175,7 +175,7 @@ import { proporcaoDaFolha } from './proporcaoDaFolha'
 import { VisionarioEditor } from './VisionarioEditor'
 
 /** Os painéis da barra do Construtor (um aberto por vez). */
-type PainelDoConstrutor = 'plano' | 'versoes' | 'apoios' | 'conferir' | 'vista'
+type PainelDoConstrutor = (typeof PAINEIS_DO_CONSTRUTOR)[number] | 'vista'
 
 const PAINEIS_DO_CONSTRUTOR = ['plano', 'versoes', 'conferir', 'apoios'] as const
 
@@ -1190,7 +1190,7 @@ function EditorDasFaixas({
   }
 
   // ── Construtor: o painel, as camadas, a vista, o plano, as versões e o conferir ──────────
-  function trocarPainel(next: PainelDoConstrutor): void {
+  function trocarPainel(next: (typeof PAINEIS_DO_CONSTRUTOR)[number]): void {
     setPainel((atual) => (atual === next ? null : next))
     if (next === 'conferir' && painel !== 'conferir') setRecado(COPY.construtor.conferirFala)
   }

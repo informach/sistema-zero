@@ -22,7 +22,7 @@ export function LibraryStep({
   trackId: string
   trackName: string
   item: LearnerTrackItemView
-  faixa: AgeBand
+  faixa: AgeBand | null
 }) {
   const library = item.library
   if (!library) return null
@@ -51,7 +51,7 @@ export function LibraryStep({
                 <div className="kz-etapa-linha__texto">
                   <h2 className="kz-nome">{titulo}</h2>
                 </div>
-                {desde(faixa, 'construtor') ? null : (
+                {desde(faixa ?? 'construtor', 'construtor') ? null : (
                   <ZappyOuvirButton textos={[titulo]} compacto />
                 )}
                 {feita ? (
