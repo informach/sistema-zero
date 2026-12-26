@@ -126,7 +126,9 @@ Gerados: `bun run --cwd packages/studio-runtime gen:validation-profile` (o esque
 contratos Python do runtime: `python-playtest`, `python-sdk-curation`, `python-source-analysis` e a
 impressão do perfil); `check:validation-profile` verde depois do merge. O leitor das versões do registro
 também entra nos carregadores da cena 3D: `generate-scene3d-runtime.ts` regenerado (`4c105e10cc`; a primeira
-execução do CI, na ref `-a`, reprovou o `typecheck-0` por isso). Conferidos sem mudança:
+execução do CI, na ref `-a`, reprovou o `typecheck-0` por isso) e, por ele, o contrato dos cenários do
+Pro no perfil do studio-runtime (`scene3d-pro.generated.mjs`, `gen:validation-profile` de novo, no commit
+deste recibo). Conferidos sem mudança:
 `check:multiplayer-bootstrap`, `check:pro-engine-copies`, `check:pinta-region-runtime`,
 `check:multiplayer-examples` e o `check:region-phaser` do Pinta. O SDK do Multiplayer
 (`multiplayer-client`) não usa o registro do documento, então o manifesto MP-53 não muda; motores,
