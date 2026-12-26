@@ -1,5 +1,5 @@
 """Detetives dos números e das formas. O que fica escondido em cada vista."""
-import json
+from json_editorial import salvar_json
 import re
 import clube_explorador as c
 from clube_explorador import (
@@ -13,7 +13,7 @@ def s(n,a,w=120,h=120):save('detetive-'+n,a,w,h)
 def put(n,x,y,k,de,ate,key=None,**opts):add('detetive-'+n,x,y,k,de,ate,key or n,**opts)
 def finish(parte,events):
  c.r['situacoes']=[dict(acao=t,ilustracao=k) for k,t in events]
- (DEST/f'video-3-{parte}.json').write_text(json.dumps(c.r,ensure_ascii=False,indent=2)+'\n','utf8')
+ salvar_json(DEST/f'video-3-{parte}.json',c.r)
 
 def inicia(atores):
  c.r=start(atores)

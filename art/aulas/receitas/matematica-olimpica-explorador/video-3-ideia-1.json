@@ -739,11 +739,7 @@
       "ate": "Agora é a sua",
       "compor": [
         {
-          "ids": [
-            "helena",
-            "debinha-crianca",
-            "zappy"
-          ],
+          "ids": ["helena", "debinha-crianca", "zappy"],
           "ocultar": true,
           "firme": true
         }
@@ -765,11 +761,7 @@
       },
       "compor": [
         {
-          "ids": [
-            "helena",
-            "debinha-crianca",
-            "zappy"
-          ],
+          "ids": ["helena", "debinha-crianca", "zappy"],
           "ocultar": true,
           "firme": true
         }
@@ -847,30 +839,12 @@
   "tratamentoVoz": {
     "sha256": "e6c8dd4087542b07b42cadd660be4721a722a8030b81aeadd3d91616661658d1",
     "tempos": [
-      [
-        17.02,
-        17.02
-      ],
-      [
-        17.59,
-        17.51
-      ],
-      [
-        17.62,
-        17.91
-      ],
-      [
-        17.65,
-        18.12
-      ],
-      [
-        18.27,
-        18.22
-      ],
-      [
-        18.52,
-        18.52
-      ]
+      [17.02, 17.02],
+      [17.59, 17.51],
+      [17.62, 17.91],
+      [17.65, 18.12],
+      [18.27, 18.22],
+      [18.52, 18.52]
     ]
   }
 }
