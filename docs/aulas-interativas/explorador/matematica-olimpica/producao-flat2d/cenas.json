@@ -69,7 +69,7 @@
           "ancora": "Oi, eu sou a Helena, e este é o curso Detetives dos números e das formas.",
           "alvo": "abertura",
           "mecanismo": "aparecer",
-          "detalhe": "Fundo claro do curso; Helena de frente, com o título “Detetives dos números e das formas” ao lado dela."
+          "detalhe": "Helena acena de frente no centro. A câmera abre para a figurinha, os brinquedos e a maçã da feira."
         },
         {
           "ancora": "Oi, eu sou a Helena, e este é o curso Detetives dos números e das formas.",
@@ -92,12 +92,12 @@
           "ancora": "Usa a lupa da cabeça, Zappy!",
           "alvo": "abertura",
           "mecanismo": "aparecer",
-          "detalhe": "Três desenhos aparecem um de cada vez, quando nomeados: um número grande embaixo de uma lupa; um mapa com um caminho tracejado; pecinhas de formas diferentes, soltas lado a lado."
+          "detalhe": "A lupa se desloca. Um número, o desenho de um caminho e as formas coloridas aparecem nessa ordem."
         },
         {
           "ancora": "Usa a lupa da cabeça, Zappy!",
           "alvo": "helena",
-          "pose": "apontar-d",
+          "pose": "apresentar",
           "expressao": "atencao"
         },
         {
@@ -109,18 +109,13 @@
           "ancora": "Primeiro a gente assiste, e depois é você quem brinca.",
           "alvo": "abertura",
           "mecanismo": "aparecer",
-          "detalhe": "Os três desenhos ficam pequenos em fila; ao lado, um vídeo e, depois dele, a tela do Faça você."
+          "detalhe": "Helena volta ao centro para convidar a criança a brincar."
         },
         {
           "ancora": "Primeiro a gente assiste, e depois é você quem brinca.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "satisfeita"
-        },
-        {
-          "ancora": "Primeiro a gente assiste, e depois é você quem brinca.",
-          "alvo": "zappy",
-          "pose": "saudacao"
         },
         {
           "ancora": "Vamos começar?",
@@ -138,7 +133,7 @@
           "ancora": "O Dedé coleciona figurinhas e espalhou todas na mesa da sala.",
           "alvo": "cena",
           "mecanismo": "aparecer",
-          "detalhe": "Dedé sentado à mesa com figurinhas soltas espalhadas e uma caixinha fechada ao lado. Helena em pé à esquerda."
+          "detalhe": "As figurinhas chegam à mesa entre Helena e Dedé."
         },
         {
           "ancora": "O Dedé coleciona figurinhas e espalhou todas na mesa da sala.",
@@ -149,7 +144,7 @@
         {
           "ancora": "O Dedé coleciona figurinhas e espalhou todas na mesa da sala.",
           "alvo": "dede-crianca",
-          "pose": "sentado"
+          "pose": "repouso"
         },
         {
           "ancora": "Como dá para contar mais rápido?",
@@ -167,7 +162,7 @@
           "ancora": "O Dedé faz montinhos de dez e prende cada um com um elástico.",
           "alvo": "montinhos",
           "mecanismo": "separar-juntar",
-          "detalhe": "Dez figurinhas deslizam para um montinho, uma de cada vez, e um elástico vermelho prende o montinho; depois forma-se outro igual."
+          "detalhe": "As dez figurinhas se organizam em duas filas, formam o maço e recebem um elástico amarelo."
         },
         {
           "ancora": "quando junta dez pacotes, eles cabem numa caixa de cem",
@@ -203,7 +198,7 @@
           "ancora": "É como dinheiro: uma nota de dez reais vale o mesmo que dez moedas de um real.",
           "alvo": "quadro-analogia",
           "mecanismo": "analogia",
-          "detalhe": "Desenho de 2 a 3 s no mesmo traço: uma nota de dez de um lado, dez moedas de um real em fila do outro e um sinal de igual entre elas."
+          "detalhe": "A nota de dez reais à esquerda e duas fileiras de cinco moedas à direita."
         },
         {
           "ancora": "É como dinheiro: uma nota de dez reais vale o mesmo que dez moedas de um real.",
@@ -215,7 +210,7 @@
           "ancora": "Mostre nos dedos quantos pacotes de dez o Dedé tem.",
           "alvo": "pacotes",
           "mecanismo": "contorno",
-          "detalhe": "Volta à coleção; os dois pacotes pulsam."
+          "detalhe": "Dois pacotes grandes no centro. Dedé mostra dois dedos durante a pausa."
         },
         {
           "ancora": "Mostre nos dedos quantos pacotes de dez o Dedé tem.",
@@ -233,7 +228,7 @@
           "junto": true
         }
       ],
-      "terminaEm": "os dois pacotes de dez pulsando enquanto quem assiste mostra nos dedos"
+      "terminaEm": "os dois pacotes, os dois dedos do Dedé e o total de vinte figurinhas"
     },
     {
       "clipe": "video-1-ideia-1",
@@ -316,7 +311,7 @@
           "ancora": "A Debinha e o Dedé estão jogando cartas: ganha quem formar o maior número com três cartas.",
           "alvo": "cena",
           "mecanismo": "aparecer",
-          "detalhe": "Debinha e Dedé sentados no tapete, de frente para nós, cada um com três cartas na mão. Helena à esquerda."
+          "detalhe": "Debinha e Dedé estão atrás da mesa com as três casas vazias de cada um. Helena está à esquerda."
         },
         {
           "ancora": "A Debinha e o Dedé estão jogando cartas: ganha quem formar o maior número com três cartas.",
@@ -327,12 +322,12 @@
         {
           "ancora": "A Debinha e o Dedé estão jogando cartas: ganha quem formar o maior número com três cartas.",
           "alvo": "debinha-crianca",
-          "pose": "sentado"
+          "pose": "repouso"
         },
         {
           "ancora": "A Debinha e o Dedé estão jogando cartas: ganha quem formar o maior número com três cartas.",
           "alvo": "dede-crianca",
-          "pose": "sentado"
+          "pose": "repouso"
         },
         {
           "ancora": "Os dois tiraram as mesmas cartas: um, três e seis.",
@@ -344,17 +339,17 @@
           "ancora": "A Debinha montou cento e trinta e seis.",
           "alvo": "dois-numeros",
           "mecanismo": "comparar",
-          "detalhe": "Lado a lado, na mesma escala: 136 embaixo da Debinha e 631 embaixo do Dedé, cada carta numa casa tracejada."
+          "detalhe": "Na mesa aparecem 136 diante da Debinha e 631 diante do Dedé."
         },
         {
           "ancora": "A Debinha montou cento e trinta e seis.",
           "alvo": "debinha-crianca",
-          "pose": "sentado"
+          "pose": "repouso"
         },
         {
           "ancora": "A Debinha montou cento e trinta e seis.",
           "alvo": "dede-crianca",
-          "pose": "sentado"
+          "pose": "repouso"
         },
         {
           "ancora": "Quem ganhou?",
@@ -392,19 +387,19 @@
           "ancora": "A casa da esquerda é a das centenas, e ela vale mais do que as outras duas juntas.",
           "alvo": "casa-das-centenas",
           "mecanismo": "contorno",
-          "detalhe": "A casa da esquerda dos dois números ganha contorno; embaixo do 6 aparecem seis caixas de cem e embaixo do 1, uma caixa de cem."
+          "detalhe": "A primeira casa dos dois números ganha contorno amarelo. O seis e o um pulsam quando citados."
         },
         {
           "ancora": "Por isso, para fazer o maior número, o cartão maior vai para a casa que vale mais.",
           "alvo": "carta-6",
           "mecanismo": "mover",
-          "detalhe": "Uma seta leva o 6 até a casa da esquerda."
+          "detalhe": "O seis desliza para a casa destacada à esquerda."
         },
         {
           "ancora": "Agora é a sua vez, com placas, barras e cubinhos.",
           "alvo": "palco-do-jogo",
           "mecanismo": "troca-estado",
-          "detalhe": "Fusão para o palco do jogo da aula 1; uma placa, uma barra e um cubinho aparecem com 100, 10 e 1 ao lado."
+          "detalhe": "Uma placa, uma barra e um cubinho com os valores 100, 10 e 1 abaixo."
         },
         {
           "ancora": "Agora é a sua vez, com placas, barras e cubinhos.",
@@ -438,7 +433,7 @@
           "pausaS": 3
         }
       ],
-      "terminaEm": "três casas vazias, o material e os cartões 2, 5 e 3 fora delas: a pergunta fica com quem assiste"
+      "terminaEm": "depois do primeiro toque guiado, três casas vazias e os cartões 4, 0 e 5 para a criança tentar sozinha"
     },
     {
       "clipe": "video-1-conferir",
@@ -474,7 +469,7 @@
           "ancora": "O Dedé está ajudando a arrumar a festa e contou as balas: quatro pacotes de dez e mais três balas soltas.",
           "alvo": "cena",
           "mecanismo": "aparecer",
-          "detalhe": "Mesa de festa com bexigas ao fundo; Dedé ao lado de quatro pacotinhos de dez balas e três balas soltas. Helena à esquerda."
+          "detalhe": "Bandeirinhas sobre a mesa. Dedé ao lado de quatro pacotes transparentes com dez balas em cada um e três balas soltas. Helena à esquerda."
         },
         {
           "ancora": "O Dedé está ajudando a arrumar a festa e contou as balas: quatro pacotes de dez e mais três balas soltas.",

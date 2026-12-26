@@ -8,3 +8,11 @@ A fonte das falas é `docs/aulas-interativas-tecnico/matematica-olimpica/produca
 - Uma pergunta sobre o 132 agora distingue as dezenas soltas das que já entraram na centena. Para doze flores, a criança mostra três grupos de quatro com três dedos.
 - Antes de gravar, comparar as instruções ao manifesto e jogar inclusive uma tentativa errada. Usar peças que a criança consiga contar, respeitar o tempo para ela pensar e reapresentar o problema se a parte começar em outro dia.
 - Para remontar, rodar o gerador da aula com Python em `scripts/cursos/estudio/` e seguir a receita do estúdio com o curso `matematica-olimpica-explorador`. O identificador do vídeo isolado pode se repetir entre faixas. Conferir o curso e a fala ao selecionar a gravação.
+
+## Aula 1 · Contar, comparar e transformar quantidades
+
+- Gerador `figurinhas_explorador.py`. Helena abre no centro. A lupa acompanha a fala do Zappy. Dez figurinhas se juntam, dez pacotes formam a caixa e cada algarismo de 124 aparece sob o grupo correspondente. Dedé mostra dois dedos durante a participação.
+- Debinha monta 136 e Dedé monta 631. A mesa fica à frente das pernas e o destaque nas centenas só aparece depois da pausa. No jogo, a criança vê um primeiro toque guiado e resolve o restante. Na festa, cada pacote permite contar dez balas. As três soltas ficam fora dos pacotes.
+- O teste `explorador-casas.spec.ts` erra uma dezena, preserva a centena, corrige para 532, tenta iniciar com zero e termina com 540. Em 390 px, material acima das casas, com cartões de 54 px. Em 1280 px, os dois painéis lado a lado.
+- O alinhamento de “detetive” começou tarde. Antecipamos o corte na gravação da Helena, ouvimos a entrada do Zappy e conferimos o diálogo do Dedé. Para respeitar os 2.000 objetos do EdiSVG, a parte escondida do maço de figurinhas usa só contornos.
+- Ajustamos a segunda ocorrência de “sete” do Dedé e verificamos os 84 quadros de diálogo dele e os 57 do Zappy no ZIP reaberto. O MP4 tem 3 min 50,2 s em 1080p30, −18,4 LUFS e pico de −2,5 dBTP. Os cortes em 103,67 e 179,60 s têm 3,20 e 3,21 s de silêncio. Conferimos as 82 legendas e reabrimos o EdAula com os três EdiSVG.
