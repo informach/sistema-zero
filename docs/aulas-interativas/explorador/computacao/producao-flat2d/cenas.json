@@ -2568,7 +2568,7 @@
       "clipe": "computacao-explorador-a06-p02",
       "aula": 6,
       "titulo": "Uma parte muda",
-      "duracaoEstimadaS": 49,
+      "duracaoEstimadaS": 59,
       "elenco": ["helena", "debinha-crianca", "dede-crianca"],
       "cenario": "teatro-de-bolso",
       "objetos": [
@@ -2590,7 +2590,7 @@
           "plano": "conjunto"
         },
         {
-          "ancora": "o sapo podia dormir em vez de pular.",
+          "ancora": "Ele imaginou o sapo dormindo em vez de pular.",
           "plano": "proximo",
           "alvo": "balao-sapo-dormindo"
         },
@@ -2609,12 +2609,12 @@
           "alvo": "sapo-de-papel"
         },
         {
-          "ancora": "o sapo patinando na neve.",
+          "ancora": "o sapo patinando numa pista de gelo.",
           "plano": "proximo",
           "alvo": "balao-sapo-patinando"
         },
         {
-          "ancora": "qual parte precisa trocar desta vez?",
+          "ancora": "o que precisa trocar desta vez?",
           "plano": "comparacao"
         },
         {
@@ -2656,13 +2656,13 @@
           "expressao": "satisfeita"
         },
         {
-          "ancora": "o sapo podia dormir em vez de pular.",
+          "ancora": "Ele imaginou o sapo dormindo em vez de pular.",
           "alvo": "balao-sapo-dormindo",
           "mecanismo": "aparecer",
           "detalhe": "O Dedé com um balão de pensamento: o sapo dormindo, com zzz"
         },
         {
-          "ancora": "o sapo podia dormir em vez de pular.",
+          "ancora": "Ele imaginou o sapo dormindo em vez de pular.",
           "alvo": "dede-crianca",
           "pose": "pensar",
           "expressao": "curiosa"
@@ -2699,19 +2699,19 @@
           "expressao": "satisfeita"
         },
         {
-          "ancora": "o sapo patinando na neve.",
+          "ancora": "o sapo patinando numa pista de gelo.",
           "alvo": "balao-sapo-patinando",
           "mecanismo": "aparecer",
           "detalhe": "A Debinha com um balão de pensamento: o sapo de patins e cachecol"
         },
         {
-          "ancora": "o sapo patinando na neve.",
+          "ancora": "o sapo patinando numa pista de gelo.",
           "alvo": "debinha-crianca",
           "pose": "pensar",
           "expressao": "curiosa"
         },
         {
-          "ancora": "qual parte precisa trocar desta vez?",
+          "ancora": "o que precisa trocar desta vez?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
@@ -2751,7 +2751,7 @@
           "ancora": "Agora é a sua vez!",
           "alvo": "teatro-de-bolso",
           "mecanismo": "aparecer",
-          "detalhe": "Helena volta ao primeiro plano; ao fundo, o palco vazio com a cortina aberta"
+          "detalhe": "No palco aparecem o barco e as escolhas de lugar. A estrela indica o destino da segunda escolha. Depois entra o balão"
         },
         {
           "ancora": "Agora é a sua vez!",

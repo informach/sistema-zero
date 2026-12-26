@@ -88,16 +88,17 @@ ATIVIDADE = {
         tente='Esconda o começo “não é verdade que”. Confira o resto. Depois inverta a resposta.',
     ),
     (6, 0): dict(
-        depois='Agora escolha como o barco se move.',
+        prompt='Monte a cena do barco. Onde ele pode navegar?',
+        depois='Que movimento leva o barco até a estrela do outro lado?',
         hints=['Busque a água.',
                'Depois do lugar, pense: como um barco anda?'],
         tente='Um barco consegue subir pelo ar? Mude o movimento.',
     ),
     (6, 1): dict(
-        prompt='Agora a peça é do balão. Onde ele viaja?',
-        depois='Escolha o movimento do balão.',
+        prompt='Agora monte a cena do balão. Onde ele pode voar?',
+        depois='Que movimento leva o balão até a estrela lá no alto?',
         hints=['Procure as nuvens.',
-               'Olhe onde o balão está no palco e onde ficam as nuvens.'],
+               'Compare a altura do balão com a da estrela.'],
     ),
     (7, 0): dict(
         hints=['Para desenhar com o dedo, o aparelho precisa de quê?',

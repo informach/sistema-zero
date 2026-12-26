@@ -453,6 +453,81 @@ function RoboNaCaixa({ dentro }: { dentro: boolean }) {
     </svg>
   )
 }
+function PalcoDeBolso({ mar, montado, fim }: { mar: boolean; montado: boolean; fim: boolean }) {
+  const inicio = mar ? 'Barco à esquerda' : 'Balão embaixo'
+  const chegada = mar ? 'Barco do outro lado do mar' : 'Balão no alto do céu'
+  return (
+    <svg
+      className="ix-teatro"
+      viewBox="0 0 320 176"
+      role="img"
+      aria-label={
+        fim
+          ? chegada
+          : inicio +
+            (montado ? (mar ? ', estrela à direita' : ', estrela no alto') : ', palco sem cenário')
+      }
+    >
+      <rect width="320" height="176" fill={montado ? '#99defa' : '#e7f0ff'} />
+      {montado && (
+        <g>
+          <g fill="#fff">
+            <path d="M35 53a12 12 0 0 1 1-24 21 21 0 0 1 40 4 10 10 0 1 1 2 20Z" />
+            <path d="M245 71a10 10 0 1 1 2-20 16 16 0 0 1 31 2 10 10 0 1 1 1 18Z" />
+          </g>
+          <circle cx="215" cy="34" r="21" fill="#fff0b7" />
+          <circle cx="215" cy="34" r="16" fill="#ffd051" />
+          {mar ? (
+            <g>
+              <path
+                fill="#389bcc"
+                d="M0 127Q20 115 40 127T80 127T120 127T160 127T200 127T240 127T280 127T320 127V176H0Z"
+              />
+              <path
+                d="M26 152q19 8 38 0m53 8q15 7 30 0m35-11q17 7 34 0m49 10q14 7 32 0"
+                stroke="#ddf9ff"
+                strokeWidth="5"
+                fill="none"
+                strokeLinecap="round"
+              />
+            </g>
+          ) : (
+            <path
+              fill="#c8f2ff"
+              d="M0 169Q9 122 64 140Q90 103 130 151Q219 120 238 135Q284 99 320 147V176H0Z"
+            />
+          )}
+          <path
+            className="ix-alvo-teatro"
+            transform={mar ? 'translate(264 107)' : 'translate(160 48)'}
+            d="M0-19L6-7L20-5L10 5L13 19L0 12L-13 19L-10 5L-20-5L-6-7Z"
+            fill="#ffdf5e"
+            stroke="#945022"
+            strokeWidth="3"
+            strokeLinejoin="round"
+          />
+        </g>
+      )}
+      <g stroke="#203759" strokeWidth="3.5" strokeLinejoin="round" strokeLinecap="round">
+        {mar ? (
+          <g className="ix-navio">
+            <path fill="#f66052" d="M14 118H98L84 138H29Z" />
+            <path fill="#ffce47" d="M54 118V55L77 64L54 70" />
+            <path fill="#fff" d="M47 74L22 111H47ZM60 78L88 111H60Z" />
+            <path fill="none" d="M38 127H72" stroke="#ffdf8a" />
+          </g>
+        ) : (
+          <g className="ix-balao">
+            <path d="M149 136L155 152H165L171 136" fill="none" />
+            <path d="M150 139C86 69 234 69 170 139Z" fill="#fa5e74" />
+            <path d="M156 139C132 69 188 69 164 139Z" fill="#ffcf54" strokeWidth="2.5" />
+            <rect x="150" y="150" width="20" height="13" rx="3" fill="#eda659" />
+          </g>
+        )}
+      </g>
+    </svg>
+  )
+}
 function Torres() {
   return (
     <svg
@@ -498,17 +573,7 @@ function CenaDupla({
       return <RoboNaCaixa dentro={c === 'dentro'} />
     case 'mar':
     case 'ceu':
-      return (
-        <div className="ix-palco" data-fundo={depois ? c : 'vazio'}>
-          {depois && (
-            <>
-              <Cloud className="ix-nuvem" />
-              <Sun className="ix-sol" />
-            </>
-          )}
-          {c === 'mar' ? <Ship className="ix-navio" /> : <span className="ix-balao" />}
-        </div>
-      )
+      return <PalcoDeBolso mar={c === 'mar'} montado={depois} fim={fim} />
     case 'folhas':
       return (
         <>

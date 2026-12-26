@@ -40,3 +40,10 @@ A sequência passa de selecionar pistas a ordenar passos, repetir, negar e divid
 - A mesma bola permanece na cesta quando muda a frase. Em seguida, a frase fica parada e a bola sai da cesta. A comparação dos balões mostra o que fazer quando a frase começa com “não é verdade que”. O final apresenta os botões, a mudança da frase e as torres.
 - A caixa ganhou fundo, borda e frente e o robô fica claramente dentro ou ao lado dela. O vídeo usa as formas da própria atividade. O teste explorador-verdade.spec.ts cobriu as seis decisões com erros e novas tentativas. Após integrar a correção da bandeira do mapa, os sete testes por toque das aulas 1 a 5 passaram juntos.
 - O pacote reabriu com um EdAula e três EdSVG. Conferi 163 quadros das falas do Zappy e do Dedé e ouvi as seis pausas. O MP4 tem 5.433 quadros, −18,4 LUFS e pico verdadeiro de −2,6 dB. Há 3,17 s de silêncio nas duas emendas, aos 56,23 s e 113,77 s. Arquivos de entrega conferidos por hash. Falta validação editorial.
+
+## 6 · Teatro de bolso
+
+- A criança vê a ideia completa e depois separa o lugar e o movimento. Na pausa, a Debinha faz dois saltos com a mão. O sapo demonstra o pulo depois. Na segunda parte ele adormece na lagoa, acorda na pista de gelo e patina. A fala leva em conta que ele estava dormindo.
+- O barco e o balão ganharam novas ilustrações. A estrela marca o destino e elimina a ambiguidade entre subir e atravessar. O teste explorador-teatro.spec.ts escolhe de propósito o cenário e o movimento errados, corrige e verifica se o desenho alcança as coordenadas da estrela.
+- Reajustei os fonemas da Debinha e a emenda antes de “As duas”. A primeira leitura automática deixava dois trechos falados com a boca em repouso. Após a revisão, a boca articula em 80 dos 82 quadros e a Helena não fala com ela. Reabri o ZIP com um EdAula e dois EdSVG.
+- MP4 de 3.424 quadros com áudio a −18,3 LUFS e pico de −2,6 dB. O corte de 51,50 s tem 3,16 s de silêncio. Cópias verificadas por hash. Aguarda validação editorial.

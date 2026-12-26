@@ -1,4 +1,6 @@
 /** Confere os EdSVG de uma aula antes de juntar os filmes. Não exige exportar o vídeo. */
+import { execFileSync } from 'node:child_process'
+import { existsSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { EDISVG_APP } from '../lib/edisvg'
@@ -36,12 +38,38 @@ for (const row of rows) {
     JSON.stringify(previstos.map((d: { ator: string }) => d.ator).sort())
   )
     throw Error(`Falta uma participação em ${row.id}`)
+  // O alinhador às vezes marca uma palavra inteira como silêncio. Cruze a pose com
+  // a energia do áudio real. Uma pausa respirada ou efeito de cena pede escuta.
+  const file = pacote
+    ? readdirSync(folder).find((name) => name.endsWith('-' + row.c.clipe + '.wav'))
+    : 'voz.mp3'
+  let voice: Buffer | undefined
+  if (falantes.length && file && existsSync(join(folder, file))) {
+    voice = execFileSync(
+      'ffmpeg',
+      ['-v', 'error', '-i', join(folder, file), '-ac', '1', '-ar', '12000', '-f', 's16le', '-'],
+      { maxBuffer: 32 * 1024 * 1024 },
+    )
+  }
   const ocupados = new Set<number>()
   for (const guest of elenco)
     for (const { from, to } of guest.lines) {
       if (!(0 <= from && from < to && to <= clip.frames))
         throw Error(`Intervalo inválido em ${row.id}`)
       let acao = 0
+      let quieta = 0
+      let audiveis = 0
+      const conferirFim = (t: number) => {
+        if (quieta >= clip.fps * 0.24 && audiveis >= quieta * 0.7)
+          console.warn(
+            row.c.clipe,
+            guest.actor,
+            'Ouvir trecho com som e boca em repouso',
+            ((t - quieta) / clip.fps).toFixed(2),
+            (t / clip.fps).toFixed(2),
+          )
+        quieta = audiveis = 0
+      }
       for (let t = from; t < to; t++) {
         const frame = evaluateAnimation(clip, t)
         if (ocupados.has(t)) throw Error(`${row.id} · falas simultâneas no quadro ${t}`)
@@ -50,9 +78,21 @@ for (const row of rows) {
           const opacity = frame.get(outro.targets.rest)?.opacity
           if (outro !== guest && opacity !== 100)
             throw Error(`${row.id} · outra boca ativa no quadro ${t}`)
-          if (outro === guest && opacity === 0) acao++
+          if (outro !== guest) continue
+          if (opacity === 0) {
+            acao++
+            conferirFim(t)
+          } else if (voice) {
+            quieta++
+            const a = Math.floor((t * 12000) / clip.fps)
+            const b = Math.min(Math.floor(((t + 1) * 12000) / clip.fps), voice.length / 2)
+            let rms = 0
+            for (let i = a; i < b; i++) rms += voice.readInt16LE(i * 2) ** 2
+            if (b > a && rms / (b - a) > (32768 * 10 ** (-34 / 20)) ** 2) audiveis++
+          }
         }
       }
+      conferirFim(to)
       if (!acao) throw Error(`${row.id} · boca parada de ${guest.actor}`)
       console.log(
         row.c.clipe,

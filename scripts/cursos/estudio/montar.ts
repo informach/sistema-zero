@@ -654,6 +654,37 @@ export async function montar(id: string, plan?: Plan, previousDir?: string) {
           fromClap = fromLift = false
           continue
         }
+        if (event.pose === 'pulo-com-a-mao') {
+          // O braço voltado ao palco imita dois saltos. A mão sobe, avança e pousa.
+          const actor = plan?.r.atores.find((a) => a.id === person)
+          const active = side === ((actor?.x ?? 0) < 960 ? 'd' : 'e')
+          const sign = side === 'd' ? -1 : 1
+          const span = event.seconds! - 0.27
+          const hops = Math.max(1, Math.round(span / 1.45))
+          for (const [i, part] of [arm, fore].entries()) {
+            const wave: Key[] = [[t - 0.22, prev[i]!]]
+            for (let j = 0; j < hops; j++) {
+              const start = t + (j * span) / hops
+              const len = span / hops
+              if (active) {
+                wave.push(
+                  [start, sign * (i ? 56 : 15)],
+                  [start + len * 0.36, sign * (i ? 82 : 35)],
+                  [start + len * 0.75, sign * (i ? 24 : 47)],
+                )
+              }
+            }
+            prev[i] = active ? sign * (i ? 56 : 15) : 0
+            wave.push([t + span, prev[i]!])
+            key(part.id, 'rotation', wave)
+          }
+          for (const shape of shapes)
+            key(node(person + '-' + shape + '-' + side).id, 'opacity', [
+              [t - 0.2, shape === 'open' ? 100 : 0],
+            ])
+          fromClap = fromLift = false
+          continue
+        }
         if (event.pose === 'bater-asas') {
           // Ombros abrem juntos. O antebraço acompanha com pequeno atraso.
           const span = event.seconds! - 0.27
