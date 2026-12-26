@@ -356,8 +356,7 @@
 }
 .ix-desenho > svg,
 .ix-arquivo svg,
-.ix-monitor svg,
-.ix-ramo svg {
+.ix-monitor svg {
   width: clamp(36px, 10cqw, 75px);
   height: auto;
   color: #195290;
@@ -400,12 +399,10 @@
   background: #fff9df;
   max-width: 360px;
 }
-.ix-ramo {
-  display: flex;
-}
-.ix-ramo svg {
-  fill: #81da93;
-  color: #19785f;
+.ix-clube .ix-desenho > .ix-horta {
+  width: min(51%, 166px);
+  height: auto;
+  max-height: 124px;
 }
 .ix-clube .ix-desenho > .ix-caixa {
   width: min(100%, 300px);
@@ -636,16 +633,22 @@
     #fff 6px 10px
   );
 }
-.ix-data {
+.ix-clube .ix-desenho .ix-data {
   display: flex;
-  gap: 8px;
+  gap: 6px;
+  flex-shrink: 0;
+  font-size: clamp(12px, 4.5cqw, 18px);
 }
-.ix-data span {
+.ix-clube .ix-data > span {
+  width: auto;
+  flex: none;
   display: grid;
   place-items: center;
   font-size: 0.85em;
 }
-.ix-data b {
+.ix-clube .ix-data b {
+  box-sizing: border-box;
+  width: max-content;
   min-width: 2.4em;
   padding: 8px 6px;
   border: 3px solid #395383;

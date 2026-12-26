@@ -341,14 +341,20 @@ const LIDO: Partial<Record<EmPartes, readonly [string, string]>> = {
     'Desenhe uma flor movendo a mão na mesa.',
     'A flor está pronta. Falta passar para o papel.',
   ],
-  formas: ['Falta um pixel no coração.', 'A data tem dia, mês e ano.'],
+  formas: [
+    'Falta um pixel no coração.',
+    'Leia primeiro o dia, depois o mês. O ano já está escrito.',
+  ],
   sair: [
     'O tablet da turma está com a conta da Ana aberta.',
     'O jogo pergunta: qual é o seu nome?',
   ],
 }
 /** "Livro • pelos" vira "Livro, pelos" na fala. */
-const falada = (texto: string) => texto.replace(' • ', ', ')
+const falada = (texto: string) => {
+  const data = /^(\d\d)\/(\d\d)$/.exec(texto)
+  return data ? `dia ${Number(data[1])} do mês ${Number(data[2])}` : texto.replace(' • ', ', ')
+}
 const ouvirEscolhas = (opcoes: readonly string[]) =>
   `Você pode escolher: ${opcoes.slice(0, -1).map(falada).join(', ')} ou ${falada(opcoes.at(-1) ?? '')}.`
 function Icone({ item }: { item: Escolha }) {
@@ -757,11 +763,30 @@ function CenaDupla({
     case 'folhas':
       return (
         <>
-          <div className="ix-ramo" role="img" aria-label="Ramo com três folhas">
-            <Leaf />
-            <Leaf />
-            <Leaf />
-          </div>
+          <svg
+            className="ix-horta"
+            viewBox="0 0 162 124"
+            role="img"
+            aria-label="Ramo com três folhas"
+          >
+            <path
+              d="M76 120Q88 76 69 50"
+              stroke="#875133"
+              strokeWidth="8"
+              fill="none"
+              strokeLinecap="round"
+            />
+            <g stroke="#0b674f" strokeWidth="4" strokeLinejoin="round">
+              <path d="M73 58Q34 50 41 5Q92 8 73 58Z" fill="#71d34d" />
+              <path d="M81 80Q77 22 151 28Q149 77 81 80Z" fill="#38b978" />
+              <path d="M80 102Q20 115 6 61Q61 49 80 102Z" fill="#8cda4f" />
+              <path
+                d="M75 57L56 24 M79 82L129 43 M80 101L30 73"
+                fill="none"
+                strokeLinecap="round"
+              />
+            </g>
+          </svg>
           {depois && (
             <>
               <ArrowRight />
@@ -773,7 +798,28 @@ function CenaDupla({
     case 'canto':
       return (
         <>
-          <Bird />
+          <svg className="ix-horta" viewBox="0 0 162 124" role="img" aria-label="Sabiá cantando">
+            <g stroke="#392e49" strokeWidth="4" strokeLinejoin="round" strokeLinecap="round">
+              <path d="M15 114L107 107" stroke="#895630" strokeWidth="10" />
+              <path d="M76 93L75 108L82 109 M94 90L96 106L103 107" fill="none" />
+              <path d="M66 74L21 108L11 100L43 62Z" fill="#814c44" />
+              <path
+                d="M37 70Q58 63 70 36C84 4 126 21 118 52Q120 99 82 99Q55 100 37 70Z"
+                fill="#a36542"
+              />
+              <path
+                d="M56 76Q77 67 86 49Q98 61 115 54Q118 95 85 96Q65 96 56 76"
+                fill="#fc8a34"
+                stroke="none"
+              />
+              <path d="M77 50Q56 44 35 75Q77 91 82 56" fill="#915335" />
+              <path d="M50 72Q65 70 74 61" stroke="#dea264" />
+              <path d="M116 35L138 35L119 43L135 48L117 50Z" fill="#ffc841" />
+              <circle cx="102" cy="36" r="6" fill="#342641" />
+              <circle cx="104" cy="34" r="2" fill="white" stroke="none" />
+              <path d="M134 24L140 15 M144 30L154 25 M147 41L157 42" stroke="#315bdf" />
+            </g>
+          </svg>
           {depois && (
             <>
               <ArrowRight />
@@ -888,7 +934,11 @@ function CenaDupla({
         <>
           <CoracaoDePixels completo={depois} />
           {depois && (
-            <div className="ix-data" role="img" aria-label="Espaços para o dia, o mês e o ano">
+            <div
+              className="ix-data"
+              role="img"
+              aria-label={fim ? 'Dia 5 do mês 8 de 2027' : 'Espaços para o dia e o mês de 2027'}
+            >
               {['dia', 'mês', 'ano'].map((parte, i) => (
                 <span key={parte}>
                   <b>{i === 2 ? '2027' : fim ? ['05', '08'][i] : '?'}</b>

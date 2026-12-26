@@ -4014,15 +4014,16 @@
         "baloes-de-pensamento",
         "etiqueta",
         "ovos",
-        "calendario"
+        "calendario",
+        "ramo"
       ],
       "planos": [
         {
-          "ancora": "na porta da geladeira do clube:",
+          "ancora": "na porta da geladeira do clube.",
           "plano": "conjunto"
         },
         {
-          "ancora": "podem ser ovos, dias para a festa ou amigos",
+          "ancora": "Podem ser ovos, dias para a festa ou amigos",
           "plano": "comparacao"
         },
         {
@@ -4031,7 +4032,7 @@
           "alvo": "bilhete-cinco"
         },
         {
-          "ancora": "O cinco é um dado,",
+          "ancora": "O cinco é um dado.",
           "plano": "detalhe",
           "alvo": "etiqueta"
         },
@@ -4040,51 +4041,51 @@
           "plano": "conjunto"
         },
         {
-          "ancora": "o Dedé escreveu do lado: ovos.",
+          "ancora": "vamos escrever ovos ao lado do cinco.",
           "plano": "detalhe",
           "alvo": "etiqueta"
         },
         {
-          "ancora": "tem cinco ovos na geladeira.",
+          "ancora": "Tem cinco ovos na geladeira.",
           "plano": "proximo",
           "alvo": "ovos"
         },
         {
-          "ancora": "o que o bilhete ia dizer?",
+          "ancora": "o que o cinco ia contar?",
           "plano": "detalhe",
           "alvo": "calendario"
         },
         {
-          "ancora": "Que faltam cinco dias",
+          "ancora": "Cinco dias!",
           "plano": "detalhe",
           "alvo": "calendario"
         },
         {
-          "ancora": "O número é o mesmo,",
+          "ancora": "Agora conte as folhas do ramo.",
           "plano": "comparacao"
         }
       ],
       "eventos": [
         {
-          "ancora": "na porta da geladeira do clube:",
+          "ancora": "na porta da geladeira do clube.",
           "alvo": "bilhete-cinco",
           "mecanismo": "aparecer",
-          "detalhe": "Geladeira com ímãs; preso nela, um bilhete com um 5 grande"
+          "detalhe": "Um bilhete preso à geladeira traz só o número 5"
         },
         {
-          "ancora": "na porta da geladeira do clube:",
+          "ancora": "na porta da geladeira do clube.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "curiosa"
         },
         {
-          "ancora": "podem ser ovos, dias para a festa ou amigos",
+          "ancora": "Podem ser ovos, dias para a festa ou amigos",
           "alvo": "baloes-de-pensamento",
           "mecanismo": "aparecer",
-          "detalhe": "Três balões aparecem um por vez em volta do 5: cinco ovos, um calendário com cinco dias marcados e cinco carinhas"
+          "detalhe": "Três exemplos ilustrados mostram ovos, dias e amigos"
         },
         {
-          "ancora": "podem ser ovos, dias para a festa ou amigos",
+          "ancora": "Podem ser ovos, dias para a festa ou amigos",
           "alvo": "helena",
           "pose": "pensar",
           "expressao": "duvida"
@@ -4097,13 +4098,13 @@
           "pausaS": 4
         },
         {
-          "ancora": "O cinco é um dado,",
+          "ancora": "O cinco é um dado.",
           "alvo": "etiqueta",
           "mecanismo": "lugar-vazio-pulsando",
-          "detalhe": "O 5 ganha um contorno; ao lado dele, um espaço vazio pulsa, à espera da etiqueta"
+          "detalhe": "Uma etiqueta vazia aparece ao lado do 5"
         },
         {
-          "ancora": "O cinco é um dado,",
+          "ancora": "O cinco é um dado.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "atencao"
@@ -4112,7 +4113,7 @@
           "ancora": "Esse bilhete é meu, eu contei os ovos!",
           "alvo": "dede-crianca",
           "mecanismo": "aparecer",
-          "detalhe": "O Dedé entra na cozinha com um lápis e fala, apontando para o bilhete"
+          "detalhe": "O Dedé entra e revela o que contou"
         },
         {
           "ancora": "Esse bilhete é meu, eu contei os ovos!",
@@ -4121,74 +4122,74 @@
           "expressao": "satisfeita"
         },
         {
-          "ancora": "o Dedé escreveu do lado: ovos.",
+          "ancora": "vamos escrever ovos ao lado do cinco.",
           "alvo": "etiqueta",
           "mecanismo": "aparecer",
-          "detalhe": "O Dedé escreve; ao lado do 5 aparece a palavra ovos com o desenho de um ovo"
+          "detalhe": "A palavra ovos entra na etiqueta"
         },
         {
-          "ancora": "o Dedé escreveu do lado: ovos.",
+          "ancora": "vamos escrever ovos ao lado do cinco.",
           "alvo": "dede-crianca",
           "pose": "apresentar",
           "expressao": "satisfeita"
         },
         {
-          "ancora": "tem cinco ovos na geladeira.",
+          "ancora": "Tem cinco ovos na geladeira.",
           "alvo": "ovos",
           "mecanismo": "contar",
-          "detalhe": "A porta da geladeira abre e cinco ovos acendem, um por vez"
+          "detalhe": "Os cinco ovos aparecem um por vez"
         },
         {
-          "ancora": "tem cinco ovos na geladeira.",
+          "ancora": "Tem cinco ovos na geladeira.",
           "alvo": "helena",
           "pose": "comemorar",
           "expressao": "satisfeita"
         },
         {
-          "ancora": "o que o bilhete ia dizer?",
+          "ancora": "o que o cinco ia contar?",
           "alvo": "calendario",
           "mecanismo": "troca-de-estado",
-          "detalhe": "A etiqueta troca para dias, com um calendário; nada mais muda"
+          "detalhe": "A etiqueta troca para dias. O bilhete espera"
         },
         {
-          "ancora": "o que o bilhete ia dizer?",
+          "ancora": "o que o cinco ia contar?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
           "pausaS": 3
         },
         {
-          "ancora": "Que faltam cinco dias",
+          "ancora": "Cinco dias!",
           "alvo": "calendario",
           "mecanismo": "contar",
-          "detalhe": "Cinco dias acendem no calendário, um por vez, até o desenho da festa"
+          "detalhe": "Cinco dias recebem uma marca no calendário"
         },
         {
-          "ancora": "Que faltam cinco dias",
+          "ancora": "Cinco dias!",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "satisfeita"
         },
         {
-          "ancora": "O número é o mesmo,",
-          "alvo": "etiqueta",
-          "mecanismo": "comparar-lado-a-lado",
-          "detalhe": "Os dois bilhetes lado a lado: 5 com ovos e 5 com dias"
+          "ancora": "Agora conte as folhas do ramo.",
+          "alvo": "ramo",
+          "mecanismo": "aparecer",
+          "detalhe": "A criança vê o mesmo ramo do jogo e dois lugares a completar"
         },
         {
-          "ancora": "O número é o mesmo,",
+          "ancora": "Agora conte as folhas do ramo.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "descoberta"
         }
       ],
-      "terminaEm": "os dois bilhetes lado a lado, um com ovos e o outro com dias; Helena sorri para a câmera"
+      "terminaEm": "ramo do jogo e os dois lugares a preencher"
     },
     {
       "clipe": "computacao-explorador-a09-p02",
       "aula": 9,
-      "titulo": "O bolo e a música",
-      "duracaoEstimadaS": 56,
+      "titulo": "O bolo e as palmas",
+      "duracaoEstimadaS": 55,
       "elenco": ["helena", "dede-crianca", "debinha-crianca"],
       "cenario": "sala-do-clube-em-festa",
       "objetos": [
@@ -4196,7 +4197,7 @@
         "chapeu-de-festa",
         "tablet",
         "foto-do-bolo",
-        "notas-musicais",
+        "palmas-da-festa",
         "gravador",
         "cartoes-foto-gravacao-numero",
         "etiqueta",
@@ -4209,39 +4210,44 @@
           "plano": "medio-da-professora"
         },
         {
-          "ancora": "Hoje é aniversário do Dedé,",
+          "ancora": "Hoje o Dedé faz doze anos.",
           "plano": "conjunto"
         },
         {
-          "ancora": "A Debinha tirou uma foto do bolo,",
+          "ancora": "A Debinha tirou uma foto do bolo.",
           "plano": "proximo",
           "alvo": "foto-do-bolo"
         },
         {
-          "ancora": "A foto guarda o que os olhos veem:",
+          "ancora": "A foto guarda o que os olhos veem.",
           "plano": "detalhe",
           "alvo": "foto-do-bolo"
         },
         {
-          "ancora": "o parabéns que todo mundo cantou?",
+          "ancora": "Na foto dá para ouvir as palmas da festa?",
           "plano": "conjunto"
         },
         {
-          "ancora": "a foto não toca música.",
+          "ancora": "Não dá.",
           "plano": "detalhe",
           "alvo": "foto-do-bolo"
         },
         {
-          "ancora": "a gente usa uma gravação,",
+          "ancora": "a gente usa uma gravação.",
           "plano": "detalhe",
           "alvo": "gravador"
         },
         {
-          "ancora": "Cada registro guarda uma coisa:",
+          "ancora": "Escute as palmas da festa!",
+          "plano": "detalhe",
+          "alvo": "gravador"
+        },
+        {
+          "ancora": "A foto guarda a imagem.",
           "plano": "comparacao"
         },
         {
-          "ancora": "qual registro é mais rápido?",
+          "ancora": "qual registro ajuda?",
           "plano": "detalhe",
           "alvo": "bolo-com-velas"
         },
@@ -4254,6 +4260,10 @@
           "ancora": "Dar um nome a cada registro",
           "plano": "detalhe",
           "alvo": "etiqueta"
+        },
+        {
+          "ancora": "Agora ouça o canto do sabiá!",
+          "plano": "medio-da-professora"
         }
       ],
       "eventos": [
@@ -4261,7 +4271,7 @@
           "ancora": "Um número com etiqueta é um registro.",
           "alvo": "etiqueta",
           "mecanismo": "aparecer",
-          "detalhe": "O bilhete do 5 com a etiqueta ovos, pequeno, ao lado da Helena"
+          "detalhe": "Helena relembra o registro"
         },
         {
           "ancora": "Um número com etiqueta é um registro.",
@@ -4270,86 +4280,94 @@
           "expressao": "satisfeita"
         },
         {
-          "ancora": "Hoje é aniversário do Dedé,",
+          "ancora": "Hoje o Dedé faz doze anos.",
           "alvo": "bolo-com-velas",
           "mecanismo": "aparecer",
-          "detalhe": "Sala do clube enfeitada; bolo com velas na mesa, o Dedé de chapéu de festa e a Debinha com o tablet"
+          "detalhe": "O bolo de aniversário aparece entre bandeirinhas"
         },
         {
-          "ancora": "Hoje é aniversário do Dedé,",
+          "ancora": "Hoje o Dedé faz doze anos.",
           "alvo": "dede-crianca",
           "pose": "comemorar",
           "expressao": "satisfeita"
         },
         {
-          "ancora": "A Debinha tirou uma foto do bolo,",
+          "ancora": "A Debinha tirou uma foto do bolo.",
           "alvo": "foto-do-bolo",
           "mecanismo": "aparecer",
-          "detalhe": "Clique: a foto do bolo aparece com moldura ao lado do tablet"
+          "detalhe": "Uma moldura envolve o bolo"
         },
         {
-          "ancora": "A Debinha tirou uma foto do bolo,",
+          "ancora": "A Debinha tirou uma foto do bolo.",
           "alvo": "debinha-crianca",
           "pose": "apresentar",
           "expressao": "satisfeita"
         },
         {
-          "ancora": "A foto guarda o que os olhos veem:",
+          "ancora": "A foto guarda o que os olhos veem.",
           "alvo": "foto-do-bolo",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "Um ícone de olho junto à foto; as cores do bolo e o chapéu ganham contorno"
+          "detalhe": "A câmera abre o plano para mostrar o chapéu do Dedé e as velas"
         },
         {
-          "ancora": "A foto guarda o que os olhos veem:",
+          "ancora": "A foto guarda o que os olhos veem.",
           "alvo": "helena",
           "pose": "apontar-d",
           "expressao": "atencao"
         },
         {
-          "ancora": "o parabéns que todo mundo cantou?",
+          "ancora": "Na foto dá para ouvir as palmas da festa?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
           "pausaS": 3
         },
         {
-          "ancora": "a foto não toca música.",
+          "ancora": "Não dá.",
           "alvo": "foto-do-bolo",
           "mecanismo": "troca-de-estado",
-          "detalhe": "As notas batem na moldura da foto e não entram; aparece um ponto de interrogação"
+          "detalhe": "Helena apresenta a diferença entre a foto e a gravação"
         },
         {
-          "ancora": "a foto não toca música.",
+          "ancora": "Não dá.",
           "alvo": "helena",
           "pose": "pensar",
           "expressao": "duvida"
         },
         {
-          "ancora": "a gente usa uma gravação,",
+          "ancora": "a gente usa uma gravação.",
           "alvo": "gravador",
           "mecanismo": "mover",
-          "detalhe": "Um gravador desenhado com ondas de som; as notas entram nele"
+          "detalhe": "O gravador reproduz as palmas"
         },
         {
-          "ancora": "a gente usa uma gravação,",
+          "ancora": "a gente usa uma gravação.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "descoberta"
         },
         {
-          "ancora": "Cada registro guarda uma coisa:",
-          "alvo": "cartoes-foto-gravacao-numero",
-          "mecanismo": "comparar-lado-a-lado",
-          "detalhe": "Três cartões lado a lado: foto com um olho, gravação com um ouvido e número com dedos contando"
+          "ancora": "Escute as palmas da festa!",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 1.6,
+          "junto": true
         },
         {
-          "ancora": "Cada registro guarda uma coisa:",
+          "ancora": "A foto guarda a imagem.",
+          "alvo": "cartoes-foto-gravacao-numero",
+          "mecanismo": "comparar-lado-a-lado",
+          "detalhe": "Foto, gravação e número aparecem lado a lado"
+        },
+        {
+          "ancora": "A foto guarda a imagem.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "satisfeita"
         },
         {
-          "ancora": "qual registro é mais rápido?",
+          "ancora": "qual registro ajuda?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
@@ -4359,7 +4377,7 @@
           "ancora": "O número, com a etiqueta velas!",
           "alvo": "cartoes-foto-gravacao-numero",
           "mecanismo": "contar",
-          "detalhe": "As velas do bolo acendem uma por vez, e o cartão do número ganha a etiqueta com o desenho de uma vela"
+          "detalhe": "O número de velas aparece com a etiqueta"
         },
         {
           "ancora": "O número, com a etiqueta velas!",
@@ -4377,22 +4395,36 @@
           "ancora": "Dar um nome a cada registro",
           "alvo": "etiqueta",
           "mecanismo": "aparecer",
-          "detalhe": "Etiquetas surgem embaixo da foto e da gravação, cada uma com um desenho: o bolo e as notas"
+          "detalhe": "A moldura destaca o nome da etiqueta"
         },
         {
           "ancora": "Dar um nome a cada registro",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "satisfeita"
+        },
+        {
+          "ancora": "Agora ouça o canto do sabiá!",
+          "alvo": "sabia",
+          "mecanismo": "aparecer",
+          "detalhe": "O sabiá canta ao lado de dois espaços para completar"
+        },
+        {
+          "ancora": "Agora ouça o canto do sabiá!",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "satisfeita",
+          "pausaS": 1.4,
+          "junto": true
         }
       ],
-      "terminaEm": "o número com a etiqueta velas ao lado do bolo"
+      "terminaEm": "o sabiá e as duas escolhas a fazer"
     },
     {
       "clipe": "computacao-explorador-a09-p03",
       "aula": 9,
       "titulo": "Quadradinhos e datas",
-      "duracaoEstimadaS": 59,
+      "duracaoEstimadaS": 56,
       "elenco": ["helena", "debinha-crianca"],
       "cenario": "sala-do-clube-em-festa",
       "objetos": [
@@ -4405,7 +4437,7 @@
       ],
       "planos": [
         {
-          "ancora": "guardam coisas diferentes.",
+          "ancora": "Cada registro tem seu jeito.",
           "plano": "medio-da-professora"
         },
         {
@@ -4414,7 +4446,7 @@
           "alvo": "lupa"
         },
         {
-          "ancora": "ela é feita de quadradinhos,",
+          "ancora": "ela é feita de quadradinhos.",
           "plano": "detalhe",
           "alvo": "quadradinhos-da-foto"
         },
@@ -4424,7 +4456,7 @@
           "alvo": "quadradinhos-da-foto"
         },
         {
-          "ancora": "sempre na mesma ordem:",
+          "ancora": "Primeiro o dia, depois o mês e por último o ano.",
           "plano": "detalhe",
           "alvo": "cartao-data"
         },
@@ -4443,7 +4475,7 @@
           "plano": "comparacao"
         },
         {
-          "ancora": "o que muda: a data ou a foto?",
+          "ancora": "a data ou a foto?",
           "plano": "comparacao"
         },
         {
@@ -4452,23 +4484,23 @@
           "alvo": "quadradinhos-da-foto"
         },
         {
-          "ancora": "A foto guarda cores,",
+          "ancora": "A data continua igual.",
           "plano": "comparacao"
         },
         {
-          "ancora": "Agora é a sua vez!",
+          "ancora": "Agora é sua vez!",
           "plano": "medio-da-professora"
         }
       ],
       "eventos": [
         {
-          "ancora": "guardam coisas diferentes.",
+          "ancora": "Cada registro tem seu jeito.",
           "alvo": "cartoes-foto-gravacao-numero",
           "mecanismo": "aparecer",
-          "detalhe": "Os três cartões da parte anterior, pequenos, ao lado da Helena"
+          "detalhe": "Helena retoma os registros da festa"
         },
         {
-          "ancora": "guardam coisas diferentes.",
+          "ancora": "Cada registro tem seu jeito.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "satisfeita"
@@ -4477,7 +4509,7 @@
           "ancora": "A Debinha olha a foto do bolo com uma lupa.",
           "alvo": "lupa",
           "mecanismo": "aparecer",
-          "detalhe": "A Debinha aproxima uma lupa da foto do bolo"
+          "detalhe": "A lupa se aproxima da fotografia"
         },
         {
           "ancora": "A Debinha olha a foto do bolo com uma lupa.",
@@ -4486,13 +4518,13 @@
           "expressao": "curiosa"
         },
         {
-          "ancora": "ela é feita de quadradinhos,",
+          "ancora": "ela é feita de quadradinhos.",
           "alvo": "quadradinhos-da-foto",
           "mecanismo": "troca-de-estado",
-          "detalhe": "Dentro da lupa, a cereja do bolo vira uma grade de quadradinhos coloridos"
+          "detalhe": "O bolo aparece ampliado, com a grade de pixels"
         },
         {
-          "ancora": "ela é feita de quadradinhos,",
+          "ancora": "ela é feita de quadradinhos.",
           "alvo": "debinha-crianca",
           "pose": "surpresa",
           "expressao": "descoberta"
@@ -4501,7 +4533,7 @@
           "ancora": "Eles se chamam pixels.",
           "alvo": "quadradinhos-da-foto",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "Um quadradinho ganha um contorno, e a palavra pixel aparece ao lado"
+          "detalhe": "Um quadradinho ganha um contorno"
         },
         {
           "ancora": "Eles se chamam pixels.",
@@ -4510,13 +4542,13 @@
           "expressao": "descoberta"
         },
         {
-          "ancora": "sempre na mesma ordem:",
+          "ancora": "Primeiro o dia, depois o mês e por último o ano.",
           "alvo": "cartao-data",
           "mecanismo": "contar",
-          "detalhe": "Três caixinhas em fila entram uma por vez: um sol para o dia, uma folha de calendário para o mês e um bolo para o ano"
+          "detalhe": "Os títulos das três caixas entram um a um"
         },
         {
-          "ancora": "sempre na mesma ordem:",
+          "ancora": "Primeiro o dia, depois o mês e por último o ano.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "satisfeita"
@@ -4525,7 +4557,7 @@
           "ancora": "no dia sete do mês quatro.",
           "alvo": "cartao-data",
           "mecanismo": "aparecer",
-          "detalhe": "As duas primeiras caixinhas recebem 07 e 04"
+          "detalhe": "Os números entram na ordem do calendário do clube"
         },
         {
           "ancora": "no dia sete do mês quatro.",
@@ -4544,7 +4576,7 @@
           "ancora": "Dia quatro do mês sete, outra data!",
           "alvo": "calendario",
           "mecanismo": "comparar-lado-a-lado",
-          "detalhe": "Dois calendários lado a lado, com dias diferentes marcados"
+          "detalhe": "Dia e mês ganham destaque em sequência"
         },
         {
           "ancora": "Dia quatro do mês sete, outra data!",
@@ -4553,7 +4585,7 @@
           "expressao": "satisfeita"
         },
         {
-          "ancora": "o que muda: a data ou a foto?",
+          "ancora": "a data ou a foto?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
@@ -4563,7 +4595,7 @@
           "ancora": "A foto!",
           "alvo": "quadradinhos-da-foto",
           "mecanismo": "troca-de-estado",
-          "detalhe": "Um quadradinho da cereja fica verde, e a foto grande ganha um pontinho verde"
+          "detalhe": "Um pixel troca de cor"
         },
         {
           "ancora": "A foto!",
@@ -4572,31 +4604,31 @@
           "expressao": "satisfeita"
         },
         {
-          "ancora": "A foto guarda cores,",
+          "ancora": "A data continua igual.",
           "alvo": "foto-do-bolo",
           "mecanismo": "comparar-lado-a-lado",
-          "detalhe": "A grade de cores de um lado e as três caixinhas do outro"
+          "detalhe": "O calendário permanece ao lado do bolo"
         },
         {
-          "ancora": "A foto guarda cores,",
+          "ancora": "A data continua igual.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "descoberta"
         },
         {
-          "ancora": "Agora é a sua vez!",
-          "alvo": "horta",
+          "ancora": "Agora é sua vez!",
+          "alvo": "calendario",
           "mecanismo": "aparecer",
-          "detalhe": "Helena volta ao primeiro plano; ao fundo, a horta do clube com um ramo e um sabiá num galho"
+          "detalhe": "O coração incompleto aparece ao lado das caixas do calendário da feira"
         },
         {
-          "ancora": "Agora é a sua vez!",
+          "ancora": "Agora é sua vez!",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "satisfeita"
         }
       ],
-      "terminaEm": "horta do clube ao fundo com o ramo e o sabiá, nenhum registro feito; Helena passa a vez"
+      "terminaEm": "o coração e as três caixas da data da feira"
     },
     {
       "clipe": "computacao-explorador-a10-p01",

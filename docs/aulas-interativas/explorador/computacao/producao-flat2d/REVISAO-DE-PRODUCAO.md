@@ -64,3 +64,10 @@ Comparei os trechos com voz às pausas de boca nos pacotes reabertos das aulas 1
 - Dedé aperta o 3 na demonstração e durante a pausa. Conferi o contato do dedo nos dois momentos. O visor muda, a porta abre e a imagem da TV troca com o controle. Na cozinha, a Helena aperta o botão. Conferi a contagem, o apito depois da palavra e a Debinha lendo. No computador as setas distinguem a entrada da saída.
 - Cada parte termina com a tarefa certa. A letra A aparece, a campainha toca e a impressora entrega a flor. O jogo mostra os mesmos desenhos e a leitura em voz alta acompanha a etapa. Em explorador-sinal.spec.ts verifiquei cada erro, recuperação e conclusão. O botão Tocar sino só aparece após acertar as escolhas e dispara os dois sons. A regressão da aula 7 passou.
 - A conferência anterior à renderização agora indica os avisos da montagem que impediriam a exportação. Reabri o EdAula e três EdSVG, conferi os 102 quadros da fala do Zappy e escutei as trocas de voz e pausas. O MP4 tem 5.126 quadros, −18,2 LUFS, pico de −2,6 dB e 3,26 e 3,21 s de silêncio nas emendas. Entrega conferida por hash, aguardando validação editorial.
+
+## 9 · Os registros da horta
+
+- O cinco do bilhete vira cinco ovos ou cinco dias. A criança conta as folhas e escolhe a etiqueta. O ramo, o sabiá e a grade do coração vêm da atividade. O teste explorador-registros.spec.ts passou no celular simulado com erro, pista e correção nas seis escolhas, inclusive a inversão de mês e dia.
+- A foto guarda a imagem das doze velas. A gravação toca três palmas. Conferi os dois intervalos de escuta, sem fala sobre as palmas ou o canto ilustrativo do pássaro. Ajustei a risada antes de “Não dá”, a palavra “foto” antes da pausa e a boca do Dedé em “meu” e “ovos”.
+- A lupa aproxima os pixels do bolo. Os números trocam de lugar mantendo os rótulos do calendário. Ao mudar o pixel, a data permanece. O convite à atividade preserva os campos a preencher.
+- Reabri o EdAula e os três EdSVG. Conferi 80 quadros de diálogo, amostras da montagem e o MP4 de 181 s a 30 fps, −18,5 LUFS, pico −2,5 dBTP e intervalos entre partes de 3,18 e 3,24 s.

@@ -360,7 +360,7 @@ O teclado manda letras: é entrada. Qual peça solta a folha pronta?
 
 O mouse é entrada: ele manda o movimento. A impressora é saída: ela traz o desenho.
 
-Olha o bilhete que apareceu na porta da geladeira do clube: só um número cinco, bem grande. Ninguém sabe cinco o quê: podem ser ovos, dias para a festa ou amigos que vêm amanhã. Pense numa ideia sua. Um número sozinho não conta a história inteira. O cinco é um dado, e só vira uma informação que todo mundo entende quando ganha uma etiqueta dizendo o que foi contado. “Esse bilhete é meu, eu contei os ovos!” Então o Dedé escreveu do lado: ovos. Agora ficou claro: tem cinco ovos na geladeira. E, se a etiqueta fosse dias, o que o bilhete ia dizer? Que faltam cinco dias para alguma coisa, como a festa! O número é o mesmo, e a etiqueta mudou a história.
+Oi! Olha o bilhete na porta da geladeira do clube. Está escrito só o número cinco. Cinco o quê? Podem ser ovos, dias para a festa ou amigos que vêm amanhã. Pense numa ideia sua. Dá para imaginar um monte de coisas! O cinco é um dado. Para entender o número, falta uma pista. “Esse bilhete é meu, eu contei os ovos!” Ah, Dedé! Então vamos escrever ovos ao lado do cinco. Agora ficou claro. Tem cinco ovos na geladeira. E se a etiqueta fosse dias, o que o cinco ia contar? Cinco dias! Pode ser o tempo que falta para a festa. Agora conte as folhas do ramo. Toque no registro que diz quantas são. Depois, escolha a etiqueta que diz o que você contou.
 
 Guarde quantas folhas o ramo tem.
 
@@ -378,7 +378,7 @@ Dias medem tempo. O que você contou?
 
 Três folhas! O número com a etiqueta conta a descoberta.
 
-Um número com etiqueta é um registro. E existem outros! Hoje é aniversário do Dedé, e o clube fez uma festa. A Debinha tirou uma foto do bolo, com as velas acesas. A foto guarda o que os olhos veem: as cores, o bolo, o chapéu do Dedé. Mas dá para ouvir, na foto, o parabéns que todo mundo cantou? Não dá, a foto não toca música. Para guardar um som, a gente usa uma gravação, que guarda o que os ouvidos escutam. Cada registro guarda uma coisa: a foto, o que se vê; a gravação, o que se ouve; o número, quanto tem. E, para contar a um amigo quantas velas tinha o bolo, qual registro é mais rápido? O número, com a etiqueta velas! Dar um nome a cada registro ajuda a achar depois.
+Um número com etiqueta é um registro. E existem outros! Hoje o Dedé faz doze anos. A Debinha tirou uma foto do bolo. A foto guarda o que os olhos veem. Olhe as velas, o bolo e o chapéu do Dedé. Na foto dá para ouvir as palmas da festa? Não dá. Para guardar um som, a gente usa uma gravação. Escute as palmas da festa! A foto guarda a imagem. A gravação guarda o som. E o número diz quanto tem. Para saber quantas velas estão no bolo, sem contar uma por uma, qual registro ajuda? O número, com a etiqueta velas! Dar um nome a cada registro ajuda a achar depois. Agora ouça o canto do sabiá! Escolha como guardar o canto dele. Depois, toque no nome de quem cantou.
 
 Guarde o canto do pássaro para ouvir depois.
 
@@ -396,7 +396,7 @@ A gravação veio do pássaro. Confira a etiqueta.
 
 Uma gravação guarda o canto. A etiqueta ajuda a encontrá-lo.
 
-A foto, a gravação e o número guardam coisas diferentes. E cada um é arrumado do seu jeito dentro do computador. A Debinha olha a foto do bolo com uma lupa. De bem perto, ela é feita de quadradinhos, e cada um tem uma cor. Eles se chamam pixels. De longe, a gente só vê o bolo! Já a data da festa usa três números, sempre na mesma ordem: o dia, o mês e o ano. A festa foi no dia sete do mês quatro. Se a gente trocar e escrever quatro e depois sete, que dia vira? Dia quatro do mês sete, outra data! E, se um pixel mudar de cor, o que muda: a data ou a foto? A foto! A foto guarda cores, e a data guarda números em ordem. Agora é a sua vez! Descubra como guardar quantas folhas o ramo tem.
+Cada registro tem seu jeito. A Debinha olha a foto do bolo com uma lupa. De bem perto, ela é feita de quadradinhos. Cada um tem uma cor. Eles se chamam pixels. De longe, a gente só vê o bolo! Já no calendário do clube, a gente escreve a data assim. Primeiro o dia, depois o mês e por último o ano. A festa foi no dia sete do mês quatro. Se eu trocar os dois primeiros números, que dia vira? Dia quatro do mês sete, outra data! E se um pixel mudar de cor, o que muda, a data ou a foto? A foto! A data continua igual. Agora é sua vez! Escolha a cor que falta no coração. Depois, marque a data da feira. Atenção, é dia cinco do mês oito. O dia vem primeiro.
 
 Falta um pixel no coração. Qual é a cor dele?
 
