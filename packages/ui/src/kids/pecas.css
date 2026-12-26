@@ -8139,13 +8139,15 @@
     clip-path: inset(50%);
   }
   @container kz-jogo (width < 40rem) {
-    .kz-jogo__adulto {
+    .kz-jogo__adulto,
+    .kz-telinha__alto > .kz-botao {
       width: var(--fx-toque);
       height: var(--fx-toque);
       padding: 0;
       border-radius: var(--fx-raio);
     }
-    .kz-jogo__adulto > span {
+    .kz-jogo__adulto > span,
+    .kz-telinha__alto > .kz-botao > span {
       position: absolute;
       width: 1px;
       height: 1px;
@@ -8587,7 +8589,7 @@
     box-shadow: none;
     color: #fff;
   }
-  @media (width >= 40rem) {
+  @container kz-jogo (width >= 40rem) {
     .kz-abertura .kz-balao > .kz-figura {
       width: calc(var(--fx-zappy) * 1.5);
       height: calc(var(--fx-zappy) * 1.5);
@@ -8616,12 +8618,28 @@
       grid-template-columns: minmax(0, 1fr);
       align-content: start;
     }
-    /* A telinha e o botão vêm logo depois do convite: a lista não os empurra para fora da tela. */
-    .kz-abertura > .kz-abertura__convite {
-      display: contents;
+  }
+  /* No tablet as rodadas ficam lado a lado: a telinha e o botão continuam à vista. */
+  @container kz-jogo (40rem <= width < 56.25rem) {
+    .kz-nomes-das-rodadas {
+      flex-direction: row;
     }
-    .kz-abertura .kz-folha {
-      order: 1;
+    .kz-nomes-das-rodadas > li {
+      flex: 1;
+      flex-wrap: wrap;
+      min-width: 0;
+    }
+    .kz-telinha__palco {
+      min-height: 34dvh;
+    }
+    [data-band="faisca"] .kz-abertura .kz-balao > .kz-figura {
+      width: calc(var(--fx-zappy) * 1.5);
+      height: calc(var(--fx-zappy) * 1.5);
+    }
+  }
+  @container kz-jogo (width < 40rem) {
+    .kz-telinha__palco {
+      min-height: min(18rem, 30dvh);
     }
   }
   @media (prefers-reduced-motion: no-preference) {
