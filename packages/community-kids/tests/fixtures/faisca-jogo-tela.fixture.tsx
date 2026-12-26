@@ -52,7 +52,7 @@ const { AttemptPlayer } = await import(
 
 const originalFetch = globalThis.fetch
 type Call = { url: string; method: string; body: unknown }
-function network(read: (call: Call) => Response) {
+function network(read: (call: Call) => Response | Promise<Response>) {
   const calls: Call[] = []
   globalThis.fetch = Object.assign(
     async (input: RequestInfo | URL, init?: RequestInit) => {
@@ -152,9 +152,11 @@ test('a rodada vira tela de jogo: barra com estrelas, festa, adulto na gaveta e 
     return Response.json(gameView(0))
   })
   render(<AttemptPlayer attemptId={PLAYER_IDS.attempt} />)
-  const rodadas = await screen.findByRole('navigation', { name: 'Rodadas' })
+  const rodadas = await screen.findByRole('group', { name: 'Rodadas' })
   expect(within(rodadas).getAllByRole('button')).toHaveLength(3)
-  expect(within(rodadas).getByRole('button', { name: 'Rodada 1, agora' })).toBeTruthy()
+  expect(within(rodadas).getByRole('button', { current: 'step' }).getAttribute('aria-label')).toBe(
+    'Rodada 1',
+  )
   // O cabeçalho de atividade sai: sem "Pausar", sem "Em andamento".
   expect(screen.queryByRole('button', { name: 'Pausar' })).toBeNull()
   expect(screen.queryByText('Em andamento')).toBeNull()
@@ -162,14 +164,17 @@ test('a rodada vira tela de jogo: barra com estrelas, festa, adulto na gaveta e 
   // Como no canvas: tocar a carta mostra os sapos pulando, conta junto e já responde.
   expect(screen.queryByRole('button', { name: 'Conferir' })).toBeNull()
   fireEvent.click(screen.getByRole('button', { name: '5' }))
-  const festa = await screen.findByRole('dialog', { name: 'Rodada 1 feita' })
-  // A festa fala a frase da rodada (a devolutiva do acerto), não uma frase de prêmio.
+  const festa = await screen.findByRole('dialog', { name: 'Você ganhou uma estrela!' })
+  // A festa fala também a frase da rodada (a devolutiva do acerto).
   expect(festa.textContent).toContain('Isso! Três e mais dois dá cinco sapos.')
-  expect(festa.textContent).not.toContain('Você ganhou uma estrela!')
   fireEvent.click(within(festa).getByRole('button', { name: 'Próxima rodada' }))
-  await waitFor(() => expect(screen.queryByRole('dialog', { name: 'Rodada 1 feita' })).toBeNull())
-  expect(screen.getByRole('button', { name: 'Rodada 1, feita' })).toBeTruthy()
-  expect(screen.getByRole('button', { name: 'Rodada 2, agora' })).toBeTruthy()
+  await waitFor(() =>
+    expect(screen.queryByRole('dialog', { name: 'Você ganhou uma estrela!' })).toBeNull(),
+  )
+  expect(screen.getByRole('button', { name: 'Rodada 1, com estrela' })).toBeTruthy()
+  expect(screen.getByRole('button', { current: 'step' }).getAttribute('aria-label')).toBe(
+    'Rodada 2',
+  )
 
   fireEvent.click(screen.getByRole('button', { name: 'Para o adulto' }))
   const adulto = screen.getByRole('dialog', { name: 'Para o adulto' })
@@ -177,9 +182,9 @@ test('a rodada vira tela de jogo: barra com estrelas, festa, adulto na gaveta e 
   expect(adulto.textContent).toContain('1 de 3 rodadas feitas')
   fireEvent.click(within(adulto).getByRole('button', { name: 'Fechar' }))
 
-  fireEvent.click(screen.getByRole('button', { name: 'Voltar ao mapa da trilha' }))
+  fireEvent.click(screen.getByRole('button', { name: 'Voltar ao mapa' }))
   const sair = screen.getByRole('dialog', { name: /Quer parar agora\?/ })
-  fireEvent.click(within(sair).getByRole('button', { name: 'Parar e guardar' }))
+  fireEvent.click(within(sair).getByRole('button', { name: 'Parar' }))
   await waitFor(() => expect(pushes).toEqual([`/bibliotecas/${PLAYER_IDS.library}`]))
   expect(calls.some((call) => call.method === 'POST' && call.url === `${attemptUrl}/pause`)).toBe(
     true,
@@ -197,8 +202,8 @@ test('uma pausa indisponível não sai do jogo e a nova tentativa só pausa', as
   })
   render(<AttemptPlayer attemptId={PLAYER_IDS.attempt} />)
   const parar = async () => {
-    fireEvent.click(await screen.findByRole('button', { name: 'Voltar ao mapa da trilha' }))
-    fireEvent.click(screen.getByRole('button', { name: 'Parar e guardar' }))
+    fireEvent.click(await screen.findByRole('button', { name: 'Voltar ao mapa' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Parar' }))
   }
   await parar()
   await screen.findByText('Não deu para pausar.')
@@ -229,7 +234,7 @@ for (const falhas of [1, 2]) {
       expect(enviados).toHaveLength(2)
       fireEvent.click(retry)
     }
-    await screen.findByRole('dialog', { name: 'Rodada 1 feita' }, { timeout: 4000 })
+    await screen.findByRole('dialog', { name: 'Você ganhou uma estrela!' }, { timeout: 4000 })
     expect(enviados).toHaveLength(falhas + 1)
     for (const body of enviados.slice(1)) expect(body).toEqual(enviados[0])
     expect(screen.queryByRole('button', { name: 'Tentar de novo' })).toBeNull()
@@ -250,18 +255,21 @@ test('a última estrela conclui e abre o fim com a próxima parada da trilha', a
   const restarts: unknown[] = []
   const calls = network(({ url, method, body }) => {
     if (url.includes('/acervo/')) return Response.json({ items, hasMore: false, nextCursor: null })
-    if (url === `/api/bibliotecas/tentativas?libraryId=${PLAYER_IDS.library}`)
-      return Response.json([
-        {
-          attemptId: id(101),
-          activityId: id(1),
-          libraryId: PLAYER_IDS.library,
-          activityTitle: 'x',
-          state: 'completed',
-          sharedSessionId: null,
-          updatedAt: '2026-12-15T00:00:00Z',
-        },
-      ])
+    if (url === '/api/bibliotecas')
+      return Response.json({
+        libraries: { items: [], hasMore: false, nextCursor: null },
+        attempts: [
+          {
+            attemptId: id(101),
+            activityId: id(1),
+            libraryId: PLAYER_IDS.library,
+            activityTitle: 'x',
+            state: 'completed',
+            sharedSessionId: null,
+            updatedAt: '2026-12-15T00:00:00Z',
+          },
+        ],
+      })
     if (method === 'POST' && url.endsWith('/complete'))
       return Response.json(gameView(3, 'completed'))
     if (method === 'POST' && url.endsWith('/restarts')) {
@@ -278,18 +286,15 @@ test('a última estrela conclui e abre o fim com a próxima parada da trilha', a
   fireEvent.click(await screen.findByRole('button', { name: 'Ver as estrelas' }))
   await screen.findByRole('heading', { name: 'Você fez o jogo todo!' })
   expect(calls.some((call) => call.method === 'POST' && call.url.endsWith('/complete'))).toBe(true)
-  const proxima = await screen.findByRole('link', { name: /Próxima parada · 3/ })
-  expect(proxima.textContent).toContain('A balança das maçãs')
+  const proxima = await screen.findByRole('link', { name: 'Próxima parada' })
   expect(proxima.getAttribute('href')).toBe(
     `/bibliotecas/atividade/${id(3)}?revisao=${PLAYER_IDS.revision}&biblioteca=${PLAYER_IDS.library}`,
   )
-  expect(screen.getByText('2 de 13 paradas')).toBeTruthy()
-  expect(screen.getByRole('link', { name: 'Voltar ao mapa' }).getAttribute('href')).toBe(
-    `/bibliotecas/${PLAYER_IDS.library}`,
-  )
+  for (const mapa of screen.getAllByRole('link', { name: 'Voltar ao mapa' }))
+    expect(mapa.getAttribute('href')).toBe(`/bibliotecas/${PLAYER_IDS.library}`)
   // Jogar de novo começa outra tentativa e vai direto à rodada 1 (sem passar pela abertura).
   fireEvent.click(screen.getByRole('button', { name: 'Jogar de novo' }))
-  expect((await screen.findByRole('alert')).textContent).toContain('Tente jogar de novo.')
+  await screen.findByText('Tente jogar de novo.')
   expect(pushes).toHaveLength(0)
   fireEvent.click(screen.getByRole('button', { name: 'Jogar de novo' }))
   await waitFor(() => expect(pushes).toEqual([`/bibliotecas/tentativa/${id(900)}`]))
@@ -305,12 +310,12 @@ test('um jogo guardado com Parar e guardar volta jogando', async () => {
       : Response.json(gameView(1, 'paused')),
   )
   render(<AttemptPlayer attemptId={PLAYER_IDS.attempt} />)
-  await screen.findByRole('navigation', { name: 'Rodadas' })
+  await screen.findByRole('group', { name: 'Rodadas' })
   await waitFor(() =>
     expect(calls.some((call) => call.method === 'POST' && call.url.endsWith('/resume'))).toBe(true),
   )
   // Ao reabrir, nenhuma festa da rodada que já estava feita.
-  expect(screen.queryByRole('dialog', { name: /feita/ })).toBeNull()
+  expect(screen.queryByRole('dialog', { name: /estrela/ })).toBeNull()
 })
 
 test('quem reabre uma partida pausada pode tentar retomar após indisponibilidade', async () => {
@@ -323,10 +328,12 @@ test('quem reabre uma partida pausada pode tentar retomar após indisponibilidad
   })
   render(<AttemptPlayer attemptId={PLAYER_IDS.attempt} />)
   await screen.findByText('Não deu para retomar.')
-  fireEvent.click(screen.getByRole('button', { name: 'Retomar o jogo' }))
-  await waitFor(() => expect(screen.queryByText('Retomar o jogo')).toBeNull())
+  fireEvent.click(screen.getByRole('button', { name: 'Voltar a jogar' }))
+  await waitFor(() => expect(screen.queryByText('O jogo está descansando')).toBeNull())
   expect(resumes).toBe(2)
-  expect(screen.getByRole('button', { name: 'Rodada 2, agora' })).toBeTruthy()
+  expect(screen.getByRole('button', { current: 'step' }).getAttribute('aria-label')).toBe(
+    'Rodada 2',
+  )
 })
 
 for (const status of [503, 409]) {
@@ -364,8 +371,8 @@ for (const status of [503, 409]) {
     render(<AttemptPlayer attemptId={PLAYER_IDS.attempt} />)
     fireEvent.click(await screen.findByRole('button', { name: 'Dica' }))
     const stop = () => {
-      fireEvent.click(screen.getByRole('button', { name: 'Voltar ao mapa da trilha' }))
-      fireEvent.click(screen.getByRole('button', { name: 'Parar e guardar' }))
+      fireEvent.click(screen.getByRole('button', { name: 'Voltar ao mapa' }))
+      fireEvent.click(screen.getByRole('button', { name: 'Parar' }))
     }
     stop()
     await waitFor(() => expect(drafts).toHaveLength(1))
@@ -378,18 +385,17 @@ for (const status of [503, 409]) {
     })
     expect(pauses).toHaveLength(0)
     expect(pushes).toHaveLength(0)
-    await screen.findByText(
-      status === 409 ? /Esta atividade mudou em outra tela/ : /Não deu para salvar a jogada/,
-    )
-    stop()
     if (status === 409) {
-      await waitFor(() =>
-        expect(Boolean(screen.queryByRole('dialog', { name: /Quer parar agora/ }))).toBe(false),
-      )
+      // A mesma partida andou em outro lugar: a decisão vem antes de sair.
+      const aviso = await screen.findByRole('dialog', { name: 'Você jogou em outro lugar' })
+      expect(within(aviso).getByRole('button', { name: 'Seguir de lá' })).toBeTruthy()
+      expect(Boolean(screen.queryByRole('dialog', { name: /Quer parar agora/ }))).toBe(false)
       expect(drafts).toHaveLength(1)
       expect(pauses).toHaveLength(0)
       expect(pushes).toHaveLength(0)
     } else {
+      await screen.findByText(/Não consegui guardar/)
+      stop()
       await waitFor(() => expect(pushes).toHaveLength(1))
       expect(drafts).toEqual([drafts[0], drafts[0]])
       expect(pauses).toHaveLength(1)
@@ -397,3 +403,22 @@ for (const status of [503, 409]) {
     }
   })
 }
+
+test('enquanto a resposta não volta, o Zappy diz que está conferindo', async () => {
+  let responder = (_: Response) => {}
+  network(({ method, url }) =>
+    method === 'POST' && url.endsWith('/interactions')
+      ? new Promise<Response>((ok) => {
+          responder = ok
+        })
+      : Response.json(gameView(0)),
+  )
+  render(<AttemptPlayer attemptId={PLAYER_IDS.attempt} />)
+  await screen.findByRole('group', { name: 'Rodadas' })
+  fireEvent.click(screen.getByRole('button', { name: '5' }))
+  await screen.findByText('Estou conferindo.', undefined, { timeout: 3000 })
+  // A pergunta continua no balão.
+  expect(screen.queryAllByText(barquinho.rounds[0]?.prompt ?? '').length).toBeGreaterThan(0)
+  responder(Response.json(gameView(1)))
+  await waitFor(() => expect(screen.queryByText('Estou conferindo.') === null).toBe(true))
+})

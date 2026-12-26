@@ -142,13 +142,13 @@ Chegaram 8 fichas. O lanche custou 3 e o suco, mais 2. De um lado, Saldo. Do out
 
 Sim, sobra 1 ou Não, falta 1.
 
-Passe o lanche e o suco para os gastos.
+Toque nas fichas que pagam o lanche e o suco.
 
 Uma compra de cada vez. Leia o preço de cada uma.
 
 Compare o saldo com o preço do caderno.
 
-Dedé anotou o que entrou e o que saiu. As fichas mudaram de coluna, uma de cada vez. Toque numa ficha para mudar de lado.
+Dedé anotou o que entrou e o que saiu. Toque numa ficha do saldo para passar aos gastos. Outro toque traz a ficha de volta.
 
 As duas compras contam. Junte o lanche e o suco nos gastos.
 
@@ -180,7 +180,7 @@ A mochila nova é um desejo: dá para querer e esperar. Necessidade é o que faz
 
 Duas caixas iguais de suco. Compare com a entrega. Onde o total é menor? Loja A ou Loja B.
 
-A, por 10 ou B, por 14 ou As duas empatam.
+Entrega grátis. Loja A, dez reais. Loja B, catorze reais. Qual custa menos? Ou elas empatam?
 
 Duas caixas iguais de suco. Compare com a entrega. Preço. Loja A, 10. Loja B, 14.
 
@@ -206,7 +206,7 @@ Com entrega, B custava dois reais a menos. Com frete grátis nas duas, A custa q
 
 O livro custa 6 fichas. Já há 2 no cofrinho. Dedé guarda mais 2 por semana. Quando Dedé alcança a meta? Hoje ou Na 1ª semana ou Na 2ª semana.
 
-Termina antes ou Leva mais uma semana.
+Na segunda semana, Dedé tem quatro fichas. Ele termina antes ou leva mais uma semana?
 
 O livro custa 6 fichas. Já há 2 no cofrinho. Dedé guarda mais 2 por semana. Hoje. Guardou, 2. Meta, 6.
 
@@ -214,7 +214,7 @@ O livro custa 6 fichas. Já há 2 no cofrinho. Dedé guarda mais 2 por semana. H
 
 2ª semana. Guardou, 6. Meta, 6. Quando Dedé alcança a meta? Hoje ou Na 1ª semana ou Na 2ª semana.
 
-Avance semana a semana até a meta.
+Toque na 1ª semana e depois na 2ª. Quando Dedé chega a 6 fichas?
 
 Procure dois números iguais na mesma coluna.
 
@@ -224,7 +224,7 @@ Dedé contou os lugares vazios do cofrinho e guardou fichas toda semana. Avance 
 
 Procure a coluna em que o guardado fica igual à meta.
 
-E se Dedé pular uma semana e depois continuar?
+Se Dedé não guardar nada na primeira semana, o que muda?
 
 O preço continua em seis. Um depósito ficou para depois.
 
@@ -232,11 +232,11 @@ São dois depósitos de duas fichas. Com uma pausa, Dedé chega às seis na terc
 
 Metade é uma de duas partes iguais. De um lado, Grupo azul. Do outro, Grupo verde.
 
-Duas no azul ou Duas no verde ou Uma de cada lado.
+Chegaram duas fichas. Duas no azul, duas no verde ou uma de cada lado?
 
-Divida as fichas em duas partes iguais.
+Toque nas fichas para passar do azul para o verde. Deixe os grupos iguais.
 
-Uma para a azul, uma para a verde, e de novo.
+Passe uma ficha por vez do grupo maior para o menor.
 
 Cada grupo precisa crescer igual.
 
@@ -252,7 +252,7 @@ Agora são cinco em cada lado. A metade de oito é quatro, e a metade de dez é 
 
 Antes eram 10 fichas. Na oferta, o brinquedo custa 8. De um lado, Preço a pagar. Do outro, Desconto.
 
-5 fichas ou 2 fichas ou 8 fichas.
+Metade de desconto sobre dez. Você paga cinco fichas, duas fichas ou oito fichas?
 
 Passe para o desconto só o que a loja tirou.
 
@@ -272,9 +272,9 @@ Na oferta, saem duas e você paga oito. Com metade de desconto, saem cinco e voc
 
 O painel tem 100 quadradinhos. Por cento quer dizer: de cada cem. Cartões. Uma de quatro partes, O painel inteiro, A metade. Grupos. 25%, 50%, 100%.
 
-25% ou 75% ou 100%.
+Cinquenta por cento em azul e mais vinte e cinco em laranja. Vinte e cinco, setenta e cinco ou cem por cento?
 
-Leve cada parte do painel para o número dela.
+Toque num cartão. Depois toque no número que combina com a parte pintada.
 
 O painel tem cem quadradinhos. Quantos cabem em cada parte?
 
@@ -292,7 +292,7 @@ Cinquenta com vinte e cinco dão setenta e cinco quadradinhos de cem: 75%. Ainda
 
 O jogo custa 10 reais e tem 10% de desconto. Cada ficha vale 1 real. De um lado, Preço a pagar. Do outro, Desconto.
 
-1 real ou 2 reais ou 10 reais.
+Vinte reais em dez grupos iguais. Um grupo vale um real, dois reais ou dez reais?
 
 Passe para o desconto só os 10% do preço.
 
@@ -314,13 +314,13 @@ Empréstimo de 10 fichas. A taxa é de 10% por rodada: 1 ficha de juro. Quanto f
 
 12 ou 14 ou 13.
 
-Empréstimo de 10 fichas. A taxa é de 10% por rodada: 1 ficha de juro. Início. Empréstimo, 10. A devolver, 10.
+Empréstimo de 10 fichas. A taxa é de 10% por rodada: 1 ficha de juro. Início. Pegou, 10. A devolver, 10.
 
-1ª. Empréstimo, 10. A devolver, 11.
+1ª. Pegou, 10. A devolver, 11.
 
-2ª. Empréstimo, 10. A devolver, 12. Quanto foi acrescentado em duas rodadas? 12 fichas ou 2 fichas ou 1 ficha.
+2ª. Pegou, 10. A devolver, 12. Quanto foi acrescentado em duas rodadas? 12 fichas ou 2 fichas ou 1 ficha.
 
-Avance as rodadas e conte só o juro.
+Toque na 1ª rodada e depois na 2ª. Conte só o juro.
 
 Compare o valor a devolver com as dez iniciais.
 
@@ -336,11 +336,11 @@ A taxa não muda. Olhe quanto entrou em cada rodada.
 
 Dez mais três dá treze. A cada rodada entra mais uma ficha, porque a taxa olha só para as dez do começo. Esse é o juro simples.
 
-No juro simples entra sempre igual: aqui, 2 por rodada. Nos juros compostos, o que já entrou também conta: aqui, o grupo dobra. Em qual rodada os totais ficaram diferentes? Na 1ª ou Na 2ª.
+Neste jogo a taxa é 100% por rodada. Em cima, some 2. Embaixo, dobre o total. Em qual rodada os totais ficaram diferentes? Na 1ª ou Na 2ª.
 
 Mais 2 ou Mais 4 ou Mais 8.
 
-No juro simples entra sempre igual: aqui, 2 por rodada. Nos juros compostos, o que já entrou também conta: aqui, o grupo dobra. Início. Simples, 2. Compostos, 2.
+Neste jogo a taxa é 100% por rodada. Em cima, some 2. Embaixo, dobre o total. Início. Simples, 2. Compostos, 2.
 
 1ª. Simples, 4. Compostos, 4.
 
@@ -366,13 +366,13 @@ A bicicleta custa 6 fichas para pagar hoje ou 3 parcelas de 3. Quanto custam as 
 
 3 ou 6 ou 9.
 
-A bicicleta custa 6 fichas para pagar hoje ou 3 parcelas de 3. 1ª. Pago até aqui, 3. Pagando hoje, 6.
+A bicicleta custa 6 fichas para pagar hoje ou 3 parcelas de 3. Primeira semana. Já pagou 3 fichas. À vista, 6 fichas.
 
-2ª. Pago até aqui, 6. Pagando hoje, 6.
+Segunda semana. Já pagou 6 fichas. À vista, 6 fichas.
 
-3ª. Pago até aqui, 9. Pagando hoje, 6. Quanto custam as parcelas juntas? 3 fichas ou 6 fichas ou 9 fichas.
+Terceira semana. Já pagou 9 fichas. À vista, 6 fichas. Quanto custam as parcelas juntas? 3 fichas ou 6 fichas ou 9 fichas.
 
-Avance parcela por parcela.
+Toque na 2ª semana e depois na 3ª. Veja quanto já foi pago.
 
 A primeira linha acumula os pagamentos.
 
@@ -412,11 +412,11 @@ A maçã mostra o que aconteceu com uma fruta. E os outros preços?
 
 As mesmas dez fichas compravam cinco maçãs, e hoje compram duas: elas perderam poder de compra. Para falar de inflação, a gente olha muitos preços, e não uma fruta só.
 
-A mesma compra pode ser paga de três jeitos. Cartões. Paga na fatura, Tudo hoje, de uma vez, Um pouco por mês. Grupos. À vista, Em parcelas, No cartão de crédito.
+Qual nome combina com cada pista? Cartões. Paga na fatura, Tudo hoje, de uma vez, Um pouco por mês. Grupos. À vista, Em parcelas, No cartão de crédito.
 
 Nunca, o cartão paga ou Quando chega a fatura ou Só quando o livro acaba.
 
-Ligue cada pagamento ao nome dele.
+Toque num cartão. Depois, toque no nome que combina com a pista.
 
 À vista é pagar tudo de uma vez.
 
@@ -432,15 +432,15 @@ A loja já recebeu. O que chega depois para a família?
 
 A loja recebe, e a família paga quando chega a fatura. O cartão não é dinheiro a mais.
 
-A cesta da brincadeira junta muitos preços: comida, roupa, ônibus e remédio. Qual linha mostra a inflação? Pão ou Cesta inteira.
+A cesta junta vários preços. O pão é só um deles. Qual linha mostra a inflação? Pão ou Cesta inteira.
 
 Só o preço do sorvete ou Um preço de cada loja ou O IPCA.
 
-A cesta da brincadeira junta muitos preços: comida, roupa, ônibus e remédio. Mês passado. Pão, 2 reais. Cesta inteira, 100 reais.
+A cesta junta vários preços. O pão é só um deles. Mês passado. Pão, 2 reais. Cesta inteira, 100 reais.
 
 Este mês. Pão, 2 reais. Cesta inteira, 105 reais. Qual linha mostra a inflação? Pão ou Cesta inteira.
 
-Avance do mês passado para este mês.
+Toque em Este mês. Compare as duas linhas.
 
 Um preço sozinho pode ficar parado. Olhe a outra linha.
 
@@ -456,15 +456,15 @@ A inflação aparece quando a gente olha muitos preços juntos. Que sigla faz is
 
 O pão ficou igual, mas a cesta passou de cem para cento e cinco reais. O IPCA é o número que acompanha uma cesta de muitos preços no Brasil.
 
-Notícia de brincadeira: o Copom se reuniu, e a meta da Selic subiu. O que a reunião mudou? A Selic ou O preço do pão.
+O Copom se reuniu na Vila. Compare os números antes e depois. O que a reunião mudou? A meta da Selic ou O preço do pão.
 
 Mais caro ou Mais barato ou De graça.
 
-Notícia de brincadeira: o Copom se reuniu, e a meta da Selic subiu. Antes. Selic, 10%. Pão, 2 reais.
+O Copom se reuniu na Vila. Compare os números antes e depois. Antes. Meta da Selic, 10%. Pão, 2 reais.
 
-Depois. Selic, 12%. Pão, 2 reais. O que a reunião mudou? A Selic ou O preço do pão.
+Depois. Meta da Selic, 12%. Pão, 2 reais. O que a reunião mudou? A meta da Selic ou O preço do pão.
 
-Avance a notícia e veja o que a reunião mudou.
+Toque em Depois. O que mudou com a reunião?
 
 Olhe uma linha de cada vez. O número ficou igual?
 
@@ -480,11 +480,11 @@ A Selic é a referência dos juros. Se ela sobe, para onde costumam ir os juros 
 
 Quando a Selic sobe, os juros dos empréstimos costumam subir também. Quem decide a meta é o Copom, do Banco Central. O preço do pão quem escolhe é a padaria.
 
-Três nomes do jornal: um dos preços, um da taxa e um do grupo. Cartões. Copom, IPCA, Selic. Grupos. Cesta de preços, Taxa básica de juros, Grupo que decide.
+O que cada nome significa? Cartões. Copom, IPCA, Selic. Grupos. Cesta de preços, Taxa básica de juros, Grupo que decide.
 
 Mais barato ou Mais caro ou De graça.
 
-Ligue cada nome ao que ele conta.
+Toque num nome do jornal e depois na frase que explica esse nome.
 
 O IPCA é o número da cesta.
 
@@ -500,11 +500,11 @@ Quando a Selic desce, os outros juros costumam ir para o mesmo lado.
 
 Com a Selic mais baixa, o empréstimo costuma ficar mais barato. De graça ele não fica: ainda tem juro.
 
-O PIB soma o que foi feito num tempo, coisas e serviços. A Vila trabalhou hoje. Cartões. Pão quentinho, Bola usada, Conserto da bicicleta. Grupos. Entra no PIB de hoje, Já existia.
+O que a Vila fez hoje? Cartões. Pão quentinho, Bola usada, Conserto da bicicleta. Grupos. Entra no PIB de hoje, Só mudou de dono.
 
 Sim, todas ganharam igual ou Não, o PIB não mostra isso.
 
-Separe o que entra no PIB de hoje.
+Toque em cada cartão e depois no grupo. No fim, toque em Conferir.
 
 Pergunte de cada cartão: isso foi feito hoje?
 
@@ -512,7 +512,7 @@ Pense em duas casas da Vila. Elas ganharam a mesma quantia?
 
 Na Vila, Debinha e Dedé viram o que foi feito hoje e o que já existia ontem. Toque num cartão e depois no grupo.
 
-Um dos cartões fala de algo que já estava pronto antes. Procure qual.
+A bicicleta já existia. E o conserto, foi feito quando? Procure também o que só trocou de dono.
 
 O PIB da Vila cresceu. Dá para saber quanto cada família ganhou?
 
@@ -520,11 +520,11 @@ O PIB conta o que foi feito. Ele mostra o dinheiro de cada casa?
 
 O pão e o conserto foram feitos hoje, e a bola já existia. O PIB conta o que foi produzido, mas não conta quanto cada família ganhou.
 
-IPCA acompanha preços. Selic é a taxa de referência dos juros. PIB conta a produção. Cartões. Os juros subiram, A Vila produziu mais, A cesta ficou mais cara. Grupos. IPCA, Selic, PIB.
+A notícia fala de juros, produção ou preços? Cartões. Os juros subiram, A Vila produziu mais, A cesta ficou mais cara. Grupos. IPCA, Selic, PIB.
 
 Não, são contas diferentes ou Sim, sempre.
 
-Leve cada notícia para o número dela.
+Toque na notícia e depois na sigla que combina com ela.
 
 Preços, juros ou produção? Decida isso antes da sigla.
 
@@ -540,11 +540,11 @@ Um número conta produção. O outro conta preços. Um responde pelo outro?
 
 Cada número responde a uma pergunta. O PIB fala do que foi produzido, e quem acompanha a cesta de preços é o IPCA.
 
-Debinha tinha 3 fichas e depositou mais 2. Não houve rendimento. De um lado, Saldo de antes. Do outro, Depósito novo.
+Debinha tinha 3 fichas e depositou mais 2. Não houve rendimento. De um lado, Fichas juntas. Do outro, Depósito novo.
 
-De um depósito ou De um rendimento.
+Amanhã, Debinha traz outra ficha de casa. De um depósito ou De um rendimento.
 
-Passe para o depósito só as fichas que Debinha trouxe.
+Passe para Depósito novo só as fichas que Debinha trouxe. Depois, toque em Conferir.
 
 As três de antes já estavam no cofrinho.
 
@@ -570,7 +570,7 @@ Amanhã. Caixa A, Abre. Caixa B, Fechada.
 
 Dia 5. Caixa A, Abre. Caixa B, Abre. Qual caixa tem mais liquidez? Caixa B ou Caixa A.
 
-Avance os dias e ache a caixa que abre amanhã.
+Toque em Amanhã e depois em Dia 5. Quando cada caixa abre?
 
 Compare as duas linhas: qual abre antes?
 
@@ -586,11 +586,11 @@ Confira cada caixa no dia 5.
 
 A caixa A tem mais liquidez, porque abre logo. No dia cinco, as duas servem. Antes de guardar, pense no dia em que vai usar.
 
-Reserva de emergência é o dinheiro guardado para as surpresas. Cartões. Conserto da bicicleta, Passeio já marcado, Conserto do telhado. Grupos. Plano com dia marcado, Reserva de emergência.
+Um gasto imprevisto pega a gente de surpresa. Cartões. Pneu furou de repente, Passeio já marcado, Surgiu uma goteira. Grupos. Plano com dia marcado, Reserva de emergência.
 
 Na que só abre em 10 anos ou Na que abre logo.
 
-Separe as surpresas do plano que já tem dia.
+Toque num cartão e depois no grupo. É um plano ou um imprevisto?
 
 Surpresa é o que ninguém marcou no calendário.
 
@@ -1222,7 +1222,7 @@ O IPCA
 
 Toque em Depois para abrir a próxima coluna.
 
-A Selic
+A meta da Selic
 
 O preço do pão
 
@@ -1276,9 +1276,11 @@ Só B
 
 As duas
 
+Pneu furou de repente
+
 Passeio já marcado
 
-Conserto do telhado
+Surgiu uma goteira
 
 Na que só abre em 10 anos
 
@@ -1317,6 +1319,8 @@ Toque em Combinado para abrir a próxima coluna.
 CDI
 
 Preço do pão
+
+A Selic
 
 O CDI
 

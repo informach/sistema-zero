@@ -435,7 +435,7 @@
         },
         {
           "desenho": "tempos",
-          "acao": "Executar",
+          "acao": "Testar",
           "passos": 5,
           "ordem": {
             "titulo": "Salas achadas",
@@ -644,7 +644,7 @@
       "telas": [
         {
           "desenho": "vagas",
-          "acao": "Executar",
+          "acao": "Testar",
           "passos": 7,
           "ordem": {
             "titulo": "Programa das vagas",
@@ -676,7 +676,7 @@
         },
         {
           "desenho": "previsao",
-          "acao": "Executar",
+          "acao": "Testar",
           "passos": 1,
           "grupos": [
             {
@@ -703,7 +703,7 @@
         },
         {
           "desenho": "recusados",
-          "acao": "Executar",
+          "acao": "Testar",
           "passos": 1,
           "grupos": [
             {

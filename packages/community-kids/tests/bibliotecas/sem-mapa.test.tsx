@@ -1,0 +1,174 @@
+import { afterAll, afterEach, describe, expect, test } from 'bun:test'
+import type { AgeBand } from '@sistemazero/core/age-bands'
+import { cleanup, fireEvent, render, screen } from '@testing-library/react'
+import { LibraryActivities } from '../../src/app/(app)/bibliotecas/[libraryId]/library-activities'
+import {
+  fraseDaNovidade,
+  ListaDeAvaliacoes,
+} from '../../src/components/kids/bibliotecas/lista-de-avaliacoes'
+import { naFaixa } from '../support/plataforma'
+import { fingirNavegacao } from '../support/rota'
+
+await fingirNavegacao({
+  usePathname: () => '/bibliotecas/b',
+  useRouter: () => ({ push() {}, refresh() {}, back() {} }),
+})
+
+/** A biblioteca sem mapa (cartões, vazia, não veio) e a página dos simulados. */
+const LIB = '9a1b2c3d-4e5f-4a6b-8c7d-0e1f2a3b4c5d'
+const id = (n: number) => `00000000-0000-4000-8000-${String(n).padStart(12, '0')}`
+const original = globalThis.fetch
+const responder = (como: (url: string) => Response) => {
+  globalThis.fetch = Object.assign(
+    async (entrada: Parameters<typeof fetch>[0]) =>
+      como(entrada instanceof Request ? entrada.url : String(entrada)),
+    { preconnect: original.preconnect },
+  )
+}
+afterEach(cleanup)
+afterAll(() => {
+  globalThis.fetch = original
+})
+
+const biblioteca = (faixa: AgeBand) =>
+  render(<LibraryActivities libraryId={LIB} subjectKey="ana" comAvaliacoes />, {
+    wrapper: naFaixa(faixa),
+  })
+const pagina = (items: readonly unknown[]) =>
+  Response.json({ items, hasMore: false, nextCursor: null })
+const atividade = (n: number, title: string) => ({
+  activityId: id(n),
+  revisionId: id(n + 50),
+  number: 1,
+  title,
+  publishedAt: '2026-12-25T00:00:00.000Z',
+  variants: [],
+  levels: null,
+  learningArea: 'matematica',
+})
+const prova = {
+  activityId: id(1),
+  revisionId: id(51),
+  variantId: id(61),
+  libraryId: LIB,
+  title: 'Avaliação reservada · Canguru E · 5º–6º anos',
+  mode: 'exam',
+  items: 24,
+  skillCount: 3,
+  estimatedMinutes: 100,
+  novelty: 'practice',
+}
+
+describe('a biblioteca sem mapa', () => {
+  test('os cartões têm o nome da matéria no alto e botões brancos; a prova ganha a página dela', async () => {
+    responder((url) =>
+      url.includes('/acervo/')
+        ? pagina([atividade(1, 'Canguru P · 3º–4º anos'), atividade(2, 'Mirim 1 · 1ª fase')])
+        : url.includes('/avaliacoes')
+          ? Response.json({ items: [prova], next: null })
+          : new Response('', { status: 503 }),
+    )
+    biblioteca('construtor')
+    await screen.findByRole('heading', { level: 1, name: 'Matemática' })
+    expect(screen.getByRole('heading', { level: 2, name: 'Canguru P' })).toBeDefined()
+    const ver = screen.getAllByRole('link', { name: /^Ver a atividade: / })
+    expect(ver).toHaveLength(2)
+    expect(document.querySelectorAll('.kz-botao--seguir')).toHaveLength(0)
+    const avaliacoes = await screen.findByRole('link', { name: 'Simulados' })
+    expect(avaliacoes.getAttribute('href')).toBe(`/bibliotecas/${LIB}/avaliacoes`)
+    // As tentativas não vieram: nenhuma estrela, em vez de estrelas apagadas.
+    expect(screen.queryAllByRole('img', { name: /estrelas/ })).toHaveLength(0)
+  })
+
+  test('o que a criança já fez e os simulados saem junto com o acervo, uma vez cada', async () => {
+    const pedidos: string[] = []
+    let chegar = (_: Response) => {}
+    globalThis.fetch = Object.assign(
+      async (entrada: Parameters<typeof fetch>[0]) => {
+        const url = entrada instanceof Request ? entrada.url : String(entrada)
+        pedidos.push(url.replace(/^.*\/api\/bibliotecas\//, '').replace(/[?/].*$/, ''))
+        if (url.includes('/acervo/')) return new Promise<Response>((ok) => (chegar = ok))
+        return url.includes('/tentativas')
+          ? Response.json([
+              {
+                attemptId: id(90),
+                activityId: id(1),
+                libraryId: LIB,
+                activityTitle: 'Mirim 1',
+                state: 'completed',
+                sharedSessionId: null,
+                updatedAt: '2026-12-25T00:00:00.000Z',
+              },
+            ])
+          : new Response('', { status: 503 })
+      },
+      { preconnect: original.preconnect },
+    )
+    biblioteca('explorador')
+    expect([...pedidos].sort()).toEqual(['acervo', 'acesso', 'avaliacoes', 'tentativas'])
+    chegar(pagina([atividade(1, 'Mirim 1')]))
+    await screen.findByRole('img', { name: /3 de 3|3 estrelas/ })
+    expect(pedidos).toHaveLength(4)
+  })
+
+  test('vazia, cada faixa tem a sua frase e o caminho da trilha', async () => {
+    responder(() => pagina([]))
+    for (const [faixa, titulo] of [
+      ['faisca', 'As brincadeiras estão chegando'],
+      ['explorador', 'Ainda não tem atividade aqui'],
+      ['arquiteto', 'Nenhuma atividade publicada ainda'],
+    ] as const) {
+      biblioteca(faixa)
+      await screen.findByRole('heading', { name: titulo })
+      const trilha = screen.getByRole('link', { name: 'Ver minha trilha' })
+      expect(trilha.getAttribute('href')).toBe('/trilhas')
+      cleanup()
+    }
+  })
+
+  test('quando não vem, diz que as estrelas estão guardadas e tenta de novo', async () => {
+    let vezes = 0
+    responder((url) => {
+      if (!url.includes('/acervo/')) return new Response('', { status: 503 })
+      vezes += 1
+      return vezes === 1 ? new Response('', { status: 503 }) : pagina([atividade(1, 'Mirim 1')])
+    })
+    biblioteca('explorador')
+    await screen.findByText('Suas estrelas estão guardadas.')
+    fireEvent.click(screen.getByRole('button', { name: 'Tentar de novo' }))
+    await screen.findByRole('heading', { name: 'Mirim 1' })
+  })
+})
+
+describe('diagnósticos e simulados', () => {
+  test('a linha diz quantas questões, quanto tempo e se já viu os problemas', async () => {
+    responder(() => Response.json({ items: [prova], next: null }))
+    render(<ListaDeAvaliacoes libraryId={LIB} subjectKey="ana" />, { wrapper: naFaixa('inventor') })
+    await screen.findByText('Canguru E · 5º–6º anos')
+    expect(
+      screen.getByText(
+        '24 questões, 100 minutos previstos. Você já viu estes problemas. Vale como treino.',
+      ),
+    ).toBeDefined()
+    const ver = screen.getByRole('link', { name: 'Ver a atividade: Canguru E · 5º–6º anos' })
+    expect(ver.getAttribute('href')).toBe(
+      `/bibliotecas/atividade/${id(1)}?revisao=${id(51)}&biblioteca=${LIB}`,
+    )
+  })
+
+  test('sem nenhum, um recado e a volta para a biblioteca', async () => {
+    responder(() => Response.json({ items: [], next: null }))
+    render(<ListaDeAvaliacoes libraryId={LIB} subjectKey="ana" />, { wrapper: naFaixa('inventor') })
+    await screen.findByRole('heading', { name: 'Ainda não tem diagnóstico nem simulado aqui' })
+    expect(
+      screen.getByRole('link', { name: 'Voltar para a biblioteca' }).getAttribute('href'),
+    ).toBe(`/bibliotecas/${LIB}`)
+  })
+
+  test('se é novidade, na fala de cada faixa', () => {
+    expect(fraseDaNovidade('fresh', 'faisca')).toBe('Você ainda não viu estas perguntas.')
+    expect(fraseDaNovidade('fresh', 'realizador')).toBe('Problemas que você ainda não viu.')
+    expect(fraseDaNovidade('mixed', 'inventor')).toBe('Alguns problemas você já viu.')
+    expect(fraseDaNovidade('mixed', 'visionario')).toContain('Compare os resultados com cuidado.')
+  })
+})

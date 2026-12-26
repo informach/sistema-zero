@@ -1,0 +1,371 @@
+{
+  "versao": 1,
+  "cenario": "clube-vila-rua",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 222,
+      "y": 135,
+      "escala": 1.1
+    },
+    {
+      "id": "debinha-crianca",
+      "x": 1580,
+      "y": 190,
+      "escala": 1.07
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "clube-vila-base-cofre",
+      "id": "base-cofre",
+      "x": 634,
+      "y": 303,
+      "escala": 1,
+      "ate": "O cofrinho não"
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "antiga-0",
+      "x": 695,
+      "y": 511,
+      "escala": 0.83,
+      "ate": "O cofrinho não"
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "antiga-1",
+      "x": 796,
+      "y": 511,
+      "escala": 0.83,
+      "ate": "O cofrinho não"
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "antiga-2",
+      "x": 897,
+      "y": 511,
+      "escala": 0.83,
+      "ate": "O cofrinho não"
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "trouxe-0",
+      "x": 1257,
+      "y": 153,
+      "escala": 0.83,
+      "de": "Ela traz mais",
+      "ate": "O cofrinho não",
+      "mover": [
+        {
+          "em": {
+            "fala": "coloca lá dentro",
+            "offset": 0.02,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1018,
+          "y": 511,
+          "duracao": 0.64,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "trouxe-1",
+      "x": 1362,
+      "y": 153,
+      "escala": 0.83,
+      "de": "Ela traz mais",
+      "ate": "O cofrinho não",
+      "mover": [
+        {
+          "em": {
+            "fala": "coloca lá dentro",
+            "offset": 0.25,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1119,
+          "y": 511,
+          "duracao": 0.64,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-tampa-cofre",
+      "id": "tampa-cofre",
+      "x": 634,
+      "y": 328,
+      "escala": 1,
+      "ate": "O cofrinho não",
+      "mover": [
+        {
+          "em": "abre o cofrinho",
+          "x": 634,
+          "y": 183,
+          "duracao": 0.41,
+          "arco": 0
+        },
+        {
+          "em": "fecha a tampa",
+          "x": 634,
+          "y": 328,
+          "duracao": 0.51,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "Cinco",
+            "offset": 0.26,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 634,
+          "y": 193,
+          "duracao": 0.39,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-porta-cofre",
+      "id": "abertura",
+      "x": 634,
+      "y": 303,
+      "escala": 1,
+      "ate": "abre o cofrinho",
+      "seca": true
+    },
+    {
+      "arte": "clube-vila-porta-cofre",
+      "id": "fechado",
+      "x": 634,
+      "y": 303,
+      "escala": 1,
+      "de": {
+        "fala": "fecha a tampa",
+        "offset": 0.22,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Cinco",
+        "offset": 0.26,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-vila-pig",
+      "id": "pig",
+      "x": 748,
+      "y": 365,
+      "escala": 3.4,
+      "de": "O cofrinho não",
+      "ate": "Num banco"
+    },
+    {
+      "arte": "clube-vila-magica",
+      "id": "magica",
+      "x": 793,
+      "y": 203,
+      "escala": 0.9,
+      "de": "O cofrinho não",
+      "ate": "ele só guarda"
+    },
+    {
+      "arte": "clube-vila-guardar",
+      "id": "guardar",
+      "x": 755,
+      "y": 212,
+      "escala": 1,
+      "de": "Guardar uma parte",
+      "ate": "e o dinheiro que"
+    },
+    {
+      "arte": "clube-vila-depositar",
+      "id": "depositar",
+      "x": 746,
+      "y": 212,
+      "escala": 1,
+      "de": "e o dinheiro que",
+      "ate": "Num banco"
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "moeda-guardada",
+      "x": 554,
+      "y": 319,
+      "escala": 1.21,
+      "de": "e o dinheiro que",
+      "ate": "Num banco",
+      "mover": [
+        {
+          "em": "coloca para guardar",
+          "x": 881,
+          "y": 317,
+          "duracao": 0.81,
+          "arco": 46
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-extrato-conta",
+      "id": "extrato-conta",
+      "x": 518,
+      "y": 220,
+      "escala": 1,
+      "de": "Num banco",
+      "ate": "No cofrinho de Debinha"
+    },
+    {
+      "arte": "clube-vila-render",
+      "id": "render",
+      "x": 680,
+      "y": 754,
+      "escala": 1,
+      "de": "esse ganho se chama",
+      "ate": "No cofrinho de Debinha"
+    },
+    {
+      "arte": "clube-vila-extrato-porco",
+      "id": "extrato-porco",
+      "x": 518,
+      "y": 220,
+      "escala": 1,
+      "de": "No cofrinho de Debinha"
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "extrato-conta",
+      "plano": "detalhe",
+      "zoom": 1.39,
+      "centroX": 950,
+      "centroY": 512,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "No nosso desenho",
+      "ate": "No cofrinho de Debinha",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "extrato-porco",
+      "plano": "detalhe",
+      "zoom": 1.39,
+      "centroX": 950,
+      "centroY": 512,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "No cofrinho de Debinha",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": "encontra três",
+      "pose": "mostrar-tres",
+      "segundos": 1.44
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": "Ela traz mais",
+      "pose": "mostrar-dois",
+      "segundos": 1.62
+    },
+    {
+      "ator": "helena",
+      "em": "Quantas fichas",
+      "pose": "escuta",
+      "segundos": 5.64,
+      "junto": true
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": "Mostre nos dedos",
+      "pose": "pensar",
+      "segundos": 4.56,
+      "junto": true
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": {
+        "fala": "Cinco",
+        "offset": 0.26,
+        "vez": 1,
+        "fim": false
+      },
+      "pose": "mao-pare",
+      "segundos": 2.61
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Cinco",
+        "offset": 0.26,
+        "vez": 1,
+        "fim": false
+      },
+      "pose": "mao-pare",
+      "segundos": 2.1
+    },
+    {
+      "ator": "helena",
+      "em": "O cofrinho não",
+      "pose": "pensar",
+      "segundos": 2.4
+    },
+    {
+      "ator": "helena",
+      "em": "Num banco",
+      "pose": "apresentar",
+      "segundos": 2.18
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "As duas fichas que Debinha traz entram ao lado das três de antes.",
+      "ilustracao": "trouxe-0"
+    },
+    {
+      "acao": "A tampa esconde as cinco enquanto a criança responde.",
+      "ilustracao": "fechado"
+    },
+    {
+      "acao": "O cofrinho não fabrica fichas.",
+      "ilustracao": "magica"
+    },
+    {
+      "acao": "A linha de rendimento fica vazia no cofrinho.",
+      "ilustracao": "extrato-porco"
+    }
+  ],
+  "dialogos": [],
+  "som": {
+    "ambiente": "jardim",
+    "volume": 0.38,
+    "efeitos": []
+  },
+  "tratamentoVoz": {
+    "sha256": "61cabf14835a57d7f224a078a0c1f08be7a81501231da8feef0544387f1e6f5c",
+    "tempos": [[11.3, 11.3], [11.89, 11.91], [12.9, 12.27], [13.01, 12.97], [13.29, 13.29]]
+  }
+}

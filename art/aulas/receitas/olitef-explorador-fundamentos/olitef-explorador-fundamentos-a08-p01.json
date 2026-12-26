@@ -1,0 +1,536 @@
+{
+  "versao": 1,
+  "cenario": "clube-vila-rua",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 222,
+      "y": 135,
+      "escala": 1.1
+    },
+    {
+      "id": "debinha-crianca",
+      "x": 1659,
+      "y": 196,
+      "escala": 1.04
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "clube-vila-bicicletavila",
+      "id": "bicicletavila",
+      "x": 687,
+      "y": 156,
+      "escala": 1.67,
+      "ate": "Mas tem outro jeito"
+    },
+    {
+      "arte": "clube-vila-precohoje",
+      "id": "precohoje",
+      "x": 694,
+      "y": 610,
+      "escala": 1,
+      "de": "ela custa seis",
+      "ate": "Isso se chama"
+    },
+    {
+      "arte": "clube-vila-seisavista",
+      "id": "seisavista",
+      "x": 694,
+      "y": 610,
+      "escala": 1,
+      "de": "Isso se chama",
+      "ate": "Mas tem outro jeito",
+      "seca": true
+    },
+    {
+      "arte": "clube-vila-semana-1",
+      "id": "semana-1",
+      "x": 483,
+      "y": 240,
+      "escala": 1,
+      "de": "Mas tem outro jeito",
+      "ate": "Nessa loja"
+    },
+    {
+      "arte": "clube-vila-parcelinha",
+      "id": "grupo-0",
+      "x": 497,
+      "y": 361,
+      "escala": 1,
+      "de": {
+        "fala": "primeira semana três",
+        "offset": 1.17,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Nessa loja"
+    },
+    {
+      "arte": "clube-vila-acumula-1",
+      "id": "acumula-1",
+      "x": 528,
+      "y": 444,
+      "escala": 1,
+      "de": {
+        "fala": "primeira semana três",
+        "offset": 1.35,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Nessa loja"
+    },
+    {
+      "arte": "clube-vila-semana-1",
+      "id": "prazo-0",
+      "x": 483,
+      "y": 470,
+      "escala": 1,
+      "de": "E tem mais uma coisa",
+      "ate": "E o cartão de crédito"
+    },
+    {
+      "arte": "clube-vila-parcelinha",
+      "id": "previsao-0",
+      "x": 497,
+      "y": 591,
+      "escala": 1,
+      "de": "Debinha leva",
+      "ate": "E o cartão de crédito"
+    },
+    {
+      "arte": "clube-vila-semana-2",
+      "id": "semana-2",
+      "x": 813,
+      "y": 240,
+      "escala": 1,
+      "de": "Mas tem outro jeito",
+      "ate": "Nessa loja"
+    },
+    {
+      "arte": "clube-vila-parcelinha",
+      "id": "grupo-1",
+      "x": 827,
+      "y": 361,
+      "escala": 1,
+      "de": {
+        "fala": "mais três seis",
+        "offset": 0,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Nessa loja"
+    },
+    {
+      "arte": "clube-vila-acumula-2",
+      "id": "acumula-2",
+      "x": 858,
+      "y": 444,
+      "escala": 1,
+      "de": {
+        "fala": "mais três seis",
+        "offset": 0.99,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Nessa loja"
+    },
+    {
+      "arte": "clube-vila-semana-2",
+      "id": "prazo-1",
+      "x": 813,
+      "y": 470,
+      "escala": 1,
+      "de": "E tem mais uma coisa",
+      "ate": "E o cartão de crédito"
+    },
+    {
+      "arte": "clube-vila-parcelinha",
+      "id": "previsao-1",
+      "x": 827,
+      "y": 591,
+      "escala": 1,
+      "de": "as próximas semanas",
+      "ate": "E o cartão de crédito"
+    },
+    {
+      "arte": "clube-vila-semana-3",
+      "id": "semana-3",
+      "x": 1143,
+      "y": 240,
+      "escala": 1,
+      "de": "Mas tem outro jeito",
+      "ate": "Nessa loja"
+    },
+    {
+      "arte": "clube-vila-parcelinha",
+      "id": "grupo-2",
+      "x": 1157,
+      "y": 361,
+      "escala": 1,
+      "de": {
+        "fala": "mais três nove",
+        "offset": 0,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Nessa loja"
+    },
+    {
+      "arte": "clube-vila-acumula-3",
+      "id": "acumula-3",
+      "x": 1188,
+      "y": 444,
+      "escala": 1,
+      "de": {
+        "fala": "mais três nove",
+        "offset": 0.99,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Nessa loja"
+    },
+    {
+      "arte": "clube-vila-semana-3",
+      "id": "prazo-2",
+      "x": 1143,
+      "y": 470,
+      "escala": 1,
+      "de": "E tem mais uma coisa",
+      "ate": "E o cartão de crédito"
+    },
+    {
+      "arte": "clube-vila-parcelinha",
+      "id": "previsao-2",
+      "x": 1157,
+      "y": 591,
+      "escala": 1,
+      "de": "já têm fichas",
+      "ate": "E o cartão de crédito"
+    },
+    {
+      "arte": "clube-vila-prazos-6",
+      "id": "prazos-6",
+      "x": 522,
+      "y": 192,
+      "escala": 1,
+      "de": "Nessa loja",
+      "ate": "Em outra oferta"
+    },
+    {
+      "arte": "clube-vila-prazos-9",
+      "id": "prazos-9",
+      "x": 522,
+      "y": 395,
+      "escala": 1,
+      "de": "Nessa loja",
+      "ate": "Em outra oferta"
+    },
+    {
+      "arte": "clube-vila-diferenca",
+      "id": "diferenca",
+      "x": 1144,
+      "y": 429,
+      "escala": 1,
+      "de": "saem mais fichas",
+      "ate": "Em outra oferta"
+    },
+    {
+      "arte": "clube-vila-mesmo-preco",
+      "id": "mesmo-preco",
+      "x": 495,
+      "y": 321,
+      "escala": 1,
+      "de": "Em outra oferta",
+      "ate": "E tem mais uma coisa"
+    },
+    {
+      "arte": "clube-vila-bicicletavila",
+      "id": "levou",
+      "x": 637,
+      "y": 128,
+      "escala": 1.25,
+      "de": "E tem mais uma coisa",
+      "ate": "E o cartão de crédito",
+      "mover": [
+        {
+          "em": "Debinha leva",
+          "x": 1012,
+          "y": 139,
+          "duracao": 1.2,
+          "arco": 24
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-card",
+      "id": "card",
+      "x": 508,
+      "y": 275,
+      "escala": 2.45,
+      "de": "E o cartão de crédito"
+    },
+    {
+      "arte": "clube-vila-shop",
+      "id": "shop",
+      "x": 1070,
+      "y": 226,
+      "escala": 2.46,
+      "de": "Com ele a loja",
+      "ate": "a família paga"
+    },
+    {
+      "arte": "clube-vila-seta-cobranca",
+      "id": "seta-cobranca",
+      "x": 849,
+      "y": 359,
+      "escala": 0.9,
+      "de": "Com ele a loja"
+    },
+    {
+      "arte": "clube-vila-fatura",
+      "id": "fatura",
+      "x": 1064,
+      "y": 166,
+      "escala": 1,
+      "de": "a família paga"
+    },
+    {
+      "arte": "clube-vila-wallet",
+      "id": "wallet",
+      "x": 554,
+      "y": 569,
+      "escala": 1.62,
+      "de": "que se chama fatura"
+    },
+    {
+      "arte": "clube-vila-parcelinha",
+      "id": "pagamento",
+      "x": 773,
+      "y": 616,
+      "escala": 1,
+      "de": "quando chega",
+      "mover": [
+        {
+          "em": "que se chama fatura",
+          "x": 1114,
+          "y": 602,
+          "duracao": 1.05,
+          "arco": 26
+        }
+      ]
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "bicicletavila",
+      "plano": "detalhe",
+      "zoom": 1.28,
+      "centroX": 960,
+      "centroY": 479,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "ela custa seis",
+      "ate": "Mas tem outro jeito",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "semana-2",
+      "plano": "detalhe",
+      "zoom": 1.52,
+      "centroX": 960,
+      "centroY": 418,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Vamos juntar",
+      "ate": "Nessa loja",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "prazo-2",
+      "plano": "detalhe",
+      "zoom": 1.28,
+      "centroX": 960,
+      "centroY": 462,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "antes de parcelar",
+      "ate": "E o cartão de crédito",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "fatura",
+      "plano": "detalhe",
+      "zoom": 1.41,
+      "centroX": 976,
+      "centroY": 469,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Mas o cartão",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": 0.3,
+      "pose": "apresentar",
+      "segundos": 1.73
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": "ela custa seis",
+      "pose": "comemorar",
+      "segundos": 1.58
+    },
+    {
+      "ator": "helena",
+      "em": "três parcelas",
+      "pose": "mostrar-tres",
+      "segundos": 2
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": "Três fichas por semana é",
+      "pose": "apresentar",
+      "segundos": 2.38
+    },
+    {
+      "ator": "helena",
+      "em": "Mas quantas fichas",
+      "pose": "escuta",
+      "segundos": 4.55,
+      "junto": true
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": "Mas quantas fichas",
+      "pose": "pensar",
+      "segundos": 4.87,
+      "junto": true
+    },
+    {
+      "ator": "helena",
+      "em": "Por isso faça",
+      "pose": "apresentar",
+      "segundos": 1.36
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": "leva a bicicleta",
+      "pose": "comemorar",
+      "segundos": 1.69
+    },
+    {
+      "ator": "helena",
+      "em": "Parcela é um compromisso",
+      "pose": "pensar",
+      "segundos": 2.15
+    },
+    {
+      "ator": "helena",
+      "em": "E o cartão de crédito",
+      "pose": "apresentar",
+      "segundos": 1.59
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": "a família paga",
+      "pose": "cara-curiosa",
+      "segundos": 1.96
+    },
+    {
+      "ator": "helena",
+      "em": "Dá até pra",
+      "pose": "apresentar",
+      "segundos": 2.05
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Debinha escolhe a bicicleta e compara as ofertas.",
+      "ilustracao": "bicicletavila"
+    },
+    {
+      "acao": "As semanas recebem as parcelas e o total vai crescendo.",
+      "ilustracao": "semana-2"
+    },
+    {
+      "acao": "As três fichas extras ficam destacadas.",
+      "ilustracao": "diferenca"
+    },
+    {
+      "acao": "A família paga a fatura com as fichas da carteira.",
+      "ilustracao": "fatura"
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "helena",
+      "fala": "Mas tem outro jeito: três parcelas de três fichas, uma por semana.",
+      "tomada": "fala-helena-exp-fin-8",
+      "regravacao": true
+    },
+    {
+      "ator": "debinha-crianca",
+      "fala": "Três fichas por semana é pouquinho!",
+      "tomada": "fala-debinha-exp-fin-8",
+      "retiming": [
+        [0, 0],
+        [0.15, 0.32],
+        [0.62, 0.4],
+        [0.79, 0.81],
+        [1, 1],
+        [1.54, 1.75],
+        [1.57, 1.96],
+        [2.24, 2.05],
+        [2.59, 2.69],
+        [2.95, 2.95]
+      ]
+    }
+  ],
+  "som": {
+    "ambiente": "jardim",
+    "volume": 0.38,
+    "efeitos": []
+  },
+  "tratamentoVoz": {
+    "sha256": "79c46eca256d48ce987018d1b726926de27148e909e11c4d4a2ca179b216217e",
+    "tempos": [
+      [8.42, 8.42],
+      [8.74, 9.19],
+      [8.96, 9.63],
+      [10.14, 10.14],
+      [14.1, 14.14],
+      [14.92, 14.52],
+      [15.82, 15.82],
+      [16.61, 16.72],
+      [16.96, 16.96]
+    ]
+  }
+}

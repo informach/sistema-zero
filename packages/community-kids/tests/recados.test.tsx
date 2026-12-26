@@ -390,7 +390,8 @@ describe('preciso de ajuda', () => {
     tocar(view, /^Preciso de ajuda/)
     escrever(view, 'Conte o que você já tentou', 'Dúvida')
     tocar(view, 'Enviar')
-    await view.findByText('O pedido ainda não foi')
+    // O botão, e não o título: a janela é escrita um instante antes de abrir.
+    await view.findByRole('button', { name: 'Agora não' })
     tocar(view, 'Agora não')
     tocar(view, /^Preciso de ajuda/)
     expect(

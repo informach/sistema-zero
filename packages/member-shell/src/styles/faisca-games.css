@@ -49,54 +49,11 @@
   .fg-pulso {
     animation: fg-pulso 1.6s ease-out infinite;
   }
-  .fg-parada {
-    transition: transform 0.15s ease;
-  }
-  .fg-parada:hover {
-    transform: translateY(-3px);
-  }
-  .fg-parada:active {
-    transform: translateY(3px);
-  }
-
-  /* A estrela que a rodada ganha (a festa da tela de jogo) e as três da tela de fim. */
-  .fg-voa {
-    animation: fg-voa 0.7s ease-out both;
-  }
-  .fg-voa-2 {
-    animation: fg-voa 0.7s ease-out 0.25s both;
-  }
-  .fg-voa-3 {
-    animation: fg-voa 0.7s ease-out 0.5s both;
-  }
 
   /* A abertura: a mãozinha que joga na telinha e, no fim, o "Vamos!" que chama. */
   .fg-mao {
     z-index: 2;
     transition: translate 0.9s cubic-bezier(0.45, 0, 0.25, 1);
-  }
-  .fg-chama {
-    animation: fg-chama 1.3s ease-in-out infinite;
-  }
-  .fg-aponta {
-    animation: fg-aponta 1.3s ease-in-out infinite;
-  }
-
-  /* O confete que cai na tela de fim. */
-  .fg-confete {
-    animation: fg-cai 3.2s linear infinite;
-  }
-  .fg-confete-2 {
-    animation-duration: 2.7s;
-    animation-delay: 0.6s;
-  }
-  .fg-confete-3 {
-    animation-duration: 3.6s;
-    animation-delay: 0.2s;
-  }
-  .fg-confete-4 {
-    animation-duration: 2.9s;
-    animation-delay: 1.1s;
   }
 
   /* Celebração: cinco estrelas que sobem a partir do centro. */
@@ -224,55 +181,6 @@
   }
 }
 
-@keyframes fg-voa {
-  0% {
-    transform: scale(0.3) rotate(-30deg);
-    opacity: 0;
-  }
-  70% {
-    transform: scale(1.15) rotate(6deg);
-    opacity: 1;
-  }
-  100% {
-    transform: scale(1) rotate(0);
-    opacity: 1;
-  }
-}
-
-@keyframes fg-chama {
-  0%,
-  100% {
-    scale: 1;
-    outline: 0 solid rgb(255 192 46 / 0.55);
-  }
-  50% {
-    scale: 1.025;
-    outline: 12px solid rgb(255 192 46 / 0);
-  }
-}
-@keyframes fg-aponta {
-  0%,
-  100% {
-    transform: translate(10px, 10px);
-  }
-  50% {
-    transform: translate(0, 0);
-  }
-}
-@keyframes fg-cai {
-  0% {
-    transform: translateY(-20px) rotate(0);
-    opacity: 0;
-  }
-  10% {
-    opacity: 1;
-  }
-  100% {
-    transform: translateY(100vh) rotate(320deg);
-    opacity: 0.2;
-  }
-}
-
 /* O Faça você da aula, em todas as faixas: com a tela deitada (900 px ou mais), a dica e o
    recomeçar ficam numa coluna ao lado do jogo. Assim a pergunta, o jogo e os botões cabem juntos
    num tablet, sem rolar. Na Faísca, o jogo com o Conferir (três controles) também muda: os botões
@@ -344,25 +252,16 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .fg-voa,
-  .fg-voa-2,
-  .fg-voa-3,
   .fg-pop,
   .fg-wrong,
   .fg-hop,
   .fg-float,
   .fg-agora,
   .fg-pulso,
-  .fg-chama,
-  .fg-aponta,
   .fg-star {
     animation: none;
   }
-  .fg-confete {
-    display: none;
-  }
-  .fg-mao,
-  .fg-parada {
+  .fg-mao {
     transition: none;
   }
   .fg-pulso {

@@ -2,6 +2,7 @@ import { ALVOS_RI } from './realizador-intermediario-casos'
 
 // O servidor recebe a máscara dos dois registros. O texto fica apenas na aba.
 export function mountEvidence({
+  DIARIO,
   $,
   ico,
   current,
@@ -157,7 +158,7 @@ export function mountEvidence({
       p.names[1] +
       '. ' +
       (flags.every(Boolean)
-        ? 'Os dois registros estão no caderno.'
+        ? `Os dois registros estão no ${DIARIO}.`
         : flags.some(Boolean)
           ? 'Falta registrar ' + p.names[flags.indexOf(false)] + '.'
           : 'Registre as duas condições para decidir.')
@@ -266,10 +267,10 @@ export function mountEvidence({
         const falta = proofRI().indexOf(false)
         guide.querySelector('p').textContent =
           falta < 0
-            ? 'Os dois registros já estão no caderno. Toque em “Justificar”.'
+            ? `Os dois registros já estão no ${DIARIO}. Toque em “Justificar”.`
             : (slot < 0
                 ? 'Esse valor não é uma das duas condições. '
-                : '“' + p.names[slot] + '” já está no caderno. ') +
+                : '“' + p.names[slot] + `” já está no ${DIARIO}. `) +
               'Toque em “' +
               p.names[falta] +
               '”.'

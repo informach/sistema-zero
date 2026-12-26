@@ -1612,11 +1612,11 @@ export type ActivityAssessmentCandidatesQuery = z.infer<
   typeof ActivityAssessmentCandidatesQuerySchema
 >
 
+/** Para o adulto que acompanha. A criança lê a frase da faixa dela, na lista de avaliações do Kids. */
 export const ASSESSMENT_NOVELTY_TEXT: Record<AssessmentNovelty, string> = {
-  fresh: 'Famílias de problemas ainda não vistas neste histórico.',
-  mixed: 'Há famílias de problemas novas e outras já vistas. A comparação exige esse cuidado.',
-  practice:
-    'As famílias de problemas já foram vistas. Esta passagem vale como prática, sem ser apresentada como avaliação inédita.',
+  fresh: 'Problemas que ainda não tinham aparecido.',
+  mixed: 'Parte dos problemas já tinha aparecido. Compare os resultados com cuidado.',
+  practice: 'Estes problemas já tinham aparecido. Vale como treino.',
 }
 
 /** One first submitted observation per semantic item; query counters retain all participation. */

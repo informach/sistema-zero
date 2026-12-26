@@ -32,7 +32,7 @@ Duração estimada: 75 s (pela fala, com 6 s de pausas) · Elenco: Helena, Debin
 **Acervo usado:** elenco `helena`, `debinha-crianca`; cenário `vitrine-chuva`; objetos `capa-chuva`, `bola`, `placa-desconto`, `retrato-quarto`, `gotas`, `sol`, `figurantes-turma`. O que ainda falta desenhar está no [README](README.md).
 
 ## Clipe olitef-explorador-fundamentos-a03-p02 · O que entrou e o que saiu
-Duração estimada: 71 s (pela fala, com 4 s de pausas) · Elenco: Helena, Dedé criança, Zappy · Cenário: mesa com a folha de duas colunas
+Duração estimada: 83 s (pela fala, com 4 s de pausas) · Elenco: Helena, Dedé criança, Zappy · Cenário: mesa com a folha de duas colunas
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -46,12 +46,12 @@ Duração estimada: 71 s (pela fala, com 4 s de pausas) · Elenco: Helena, Dedé
 | 8 | “Três do lanche e duas do suco: cinco!” | superior | As três acendem, depois as duas, e as cinco ficam juntas. | Helena `contar-dedos`, expressão `satisfeita` | fichas da carteira | conferir |
 | 9 | “têm um nome: saldo” | superior | Contorno nas fichas que ficaram na carteira, sem número. | Helena `apontar-d`, expressão `atencao` | colunas | nomear a ideia |
 | 10 | “Na volta, Dedé viu um caderno na vitrine” | conjunto | O caderno aparece na vitrine, sem preço à vista; Dedé olha a carteira. | Dedé `pensar`, expressão `curiosa` | folha | para que serve o saldo |
-| 11 | “Agora é a sua vez!” | superior | As oito fichas voltam à carteira; o lanche e o suco esperam na coluna do que saiu. | Helena `apresentar`, expressão `satisfeita`, olhando para a câmera | tudo | passar a vez |
+| 11 | “Agora é a sua vez!” | superior | A capa e a bola aparecem. Depois, as oito fichas ficam do lado do saldo. Por fim, os três cartões ficam sobre os grupos Saldo, Receita e Despesa. | Helena `apresentar`, expressão `satisfeita`, olhando para a câmera | tudo | passar a vez |
 
 **Voz do Zappy:** “Ih, as fichas sumiram!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Pausas de participação:** 1, somando 4 s. Nelas ninguém fala e nada se revela antes do fim; Helena fica em escuta, com a boca em repouso.
 
-**Último quadro:** As oito fichas de volta à carteira, o lanche e o suco desenhados na coluna do que saiu.
+**Último quadro:** Os cartões e os três grupos vazios.
 
 **Acervo usado:** elenco `helena`, `dede-crianca`, `zappy`; cenário `folha-colunas`; objetos `ficha`, `carteira`, `folha-colunas`, `seta-entrou`, `seta-saiu`, `lanche`, `copo-suco`, `caderno`. O que ainda falta desenhar está no [README](README.md).

@@ -10,7 +10,7 @@ import {
   createActivityPlayerApi,
   retryActivityWrite,
 } from '@sistemazero/member-shell/components/activity-library/activity-player-api'
-import { sessionFetch } from '@sistemazero/member-shell/lib/session-fetch'
+import { oQueJaFez, pedir } from '../bibliotecas/adiantado'
 import {
   avancado,
   type Convite,
@@ -75,16 +75,14 @@ export async function conectar(
   items: readonly Item[],
   signal: AbortSignal,
   api = createActivityPlayerApi(base),
-  request = sessionFetch,
+  request = pedir,
 ) {
   const [access, history] = await Promise.all(
-    ['acesso/' + library, 'tentativas?libraryId=' + encodeURIComponent(library)].map(
-      async (path) => {
-        const response = await request(base + '/' + path, { cache: 'no-store', signal })
-        if (!response.ok) throw Error()
-        return response.json()
-      },
-    ),
+    [oQueJaFez.acesso(library), oQueJaFez.tentativas(library)].map(async (endereco) => {
+      const response = await request(endereco, { cache: 'no-store', signal })
+      if (!response.ok) throw Error()
+      return response.json()
+    }),
   )
   const license = LearnerLibraryAccessSchema.parse(access)
   if (license.libraryId !== library) throw Error()

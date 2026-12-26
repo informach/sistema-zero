@@ -259,8 +259,10 @@ test('a tentativa abre no plano do Realizador: sem meta, a meta vai ao BFF, a ca
       level={0}
     />,
   )
-  expect(await screen.findByText('Prova intermediária: antes de começar, o seu plano')).toBeTruthy()
-  expect(screen.getByText('Simulado do Realizador')).toBeTruthy()
+  expect(
+    await screen.findByText(/^Prova intermediária: antes de começar, o seu plano/),
+  ).toBeTruthy()
+  expect(screen.getByText('Prova intermediária')).toBeTruthy()
   expect(screen.queryByText('Simulado do Visionário')).toBeNull()
   await esperar(() => calls.some((c) => c.url === `${attemptUrl}/plano`))
   expect(screen.getByRole('button', { name: 'Sem meta' }).getAttribute('aria-pressed')).toBe('true')
@@ -273,11 +275,11 @@ test('a tentativa abre no plano do Realizador: sem meta, a meta vai ao BFF, a ca
   fireEvent.click(screen.getByRole('button', { name: 'Começar o simulado' }))
   expect((await screen.findAllByText('Questão 1 de 3')).length).toBeGreaterThan(0)
   fireEvent.click(screen.getByRole('button', { name: 'Calculadora e consulta' }))
-  expect(await screen.findByRole('complementary', { name: 'Calculadora e consulta' })).toBeTruthy()
+  expect(await screen.findByRole('dialog', { name: 'Calculadora e consulta' })).toBeTruthy()
   for (const tecla of ['2', '9', 'dividir', '5', 'igual'])
     fireEvent.click(screen.getByRole('button', { name: tecla }))
   expect(screen.getByText('5,8')).toBeTruthy()
-  fireEvent.click(screen.getByRole('button', { name: 'Fechar' }))
+  fireEvent.click(screen.getByRole('button', { name: 'Voltar à questão' }))
   fireEvent.click(screen.getByRole('button', { name: 'Ler em partes' }))
   expect(screen.getByText('O que eu sei')).toBeTruthy()
   fireEvent.click(screen.getByRole('button', { name: /^C: / }))
@@ -295,12 +297,13 @@ test('entregue: o link do resumo pela rota da pessoa, "Depois:" leva à questão
   })
   const calls = bffDa(entregue)
   render(<AttemptPlayer attemptId={PLAYER_IDS.attempt} />)
-  expect(await screen.findByText('Você entregou')).toBeTruthy()
+  expect(await screen.findByText('Você entregou o simulado')).toBeTruthy()
   expect(screen.getByText('Acertou 1 de 3')).toBeTruthy()
   expect(screen.queryByText('O que o adulto vê')).toBeNull()
-  const so = await screen.findByRole('button', { name: 'Só você' })
+  fireEvent.click(await screen.findByRole('button', { name: 'Quem vê o seu resumo' }))
+  const so = await screen.findByRole('button', { name: /^Só você/ })
   expect(so.getAttribute('aria-pressed')).toBe('true')
-  fireEvent.click(screen.getByRole('button', { name: 'O resumo com o processo' }))
+  fireEvent.click(screen.getByRole('button', { name: /^O resumo com o processo/ }))
   await esperar(() => calls.some((c) => c.method === 'POST' && c.url.endsWith('/links')))
   expect(calls.find((c) => c.method === 'POST' && c.url.endsWith('/links'))?.body).toEqual({
     level: 'process',
@@ -362,12 +365,16 @@ test('a ficha mostra os cartões do Realizador e o caminho para a sondagem; Come
       libraryId={PLAYER_IDS.library}
     />,
   )
-  expect(await screen.findByText('Prova intermediária: antes de começar, o seu plano')).toBeTruthy()
+  expect(
+    await screen.findByText(/^Prova intermediária: antes de começar, o seu plano/),
+  ).toBeTruthy()
   expect(screen.getByText('Calculadora e consulta')).toBeTruthy()
   expect(screen.getByText('Ler em partes')).toBeTruthy()
-  expect(screen.getByRole('link', { name: 'Faça a sondagem' }).getAttribute('href')).toBe(
-    '/simulados/realizador',
-  )
+  expect(
+    screen
+      .getByRole('link', { name: 'Não sabe por onde começar? Faça a sondagem' })
+      .getAttribute('href'),
+  ).toBe('/simulados/realizador')
   fireEvent.click(screen.getByRole('button', { name: 'Começar' }))
   await esperar(() => pushes.length > 0)
   expect(calls.some((c) => c.method === 'POST' && c.url === '/api/bibliotecas/tentativas')).toBe(
@@ -386,18 +393,21 @@ test('a sondagem: o objetivo, as seis perguntas, a sugestão marcada e a escolha
   })
   render(<SondagemCliente />)
   expect(await screen.findByText('O que você quer com a Matemática agora?')).toBeTruthy()
-  expect(screen.getByText('Não é nota e não vai para ninguém.')).toBeTruthy()
+  expect(screen.getByText('Não é nota e não vai para ninguém')).toBeTruthy()
   fireEvent.click(screen.getByRole('button', { name: 'Por interesse, para ir longe' }))
   fireEvent.click(screen.getByRole('button', { name: 'Começar as perguntas' }))
   // As seis certas (a sexta é a do objetivo: o padrão).
-  for (const certa of ['R$ 20,00', '45 minutos', 'R$ 20', 'R$ 70', 'R$ 29', '31'])
+  for (const certa of ['R$ 20,00', '45 minutos', 'R$ 20', 'R$ 70', 'R$ 29', '31']) {
     fireEvent.click(await screen.findByRole('button', { name: certa }))
+    fireEvent.click(screen.getByRole('button', { name: 'Próxima' }))
+  }
   expect(await screen.findByText('Uma sugestão para começar')).toBeTruthy()
   const olimpica = screen.getByRole('region', { name: 'Prova olímpica' })
   expect(olimpica.hasAttribute('data-sugerida')).toBe(true)
-  expect(screen.getByText('Um padrão: acertou esta')).toBeTruthy()
+  expect(screen.getByText('Um padrão')).toBeTruthy()
+  expect(screen.getAllByText('acertou esta')).toHaveLength(6)
   // A pessoa escolhe outra: grava a sugestão e a escolha, nunca as respostas.
-  fireEvent.click(screen.getByRole('button', { name: 'Começar por esta: Prova intermediária' }))
+  fireEvent.click(screen.getByRole('button', { name: 'Escolher esta: Prova intermediária' }))
   await esperar(() => pushes.length > 0)
   expect(calls.find((c) => c.method === 'PUT')?.body).toEqual({
     objective: 'interesse',

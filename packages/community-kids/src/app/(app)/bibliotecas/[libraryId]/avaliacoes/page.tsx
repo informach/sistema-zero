@@ -1,6 +1,6 @@
 import { IdentityUuidSchema } from '@sistemazero/core/identity'
-import { ActivityAssessmentList } from '@sistemazero/member-shell/components/activity-library/activity-assessment-list'
 import { notFound, redirect } from 'next/navigation'
+import { ListaDeAvaliacoes } from '@/components/kids/bibliotecas/lista-de-avaliacoes'
 import { KidsBand } from '@/components/kids/kids-band'
 import { AltoDaPagina } from '@/components/kids/moldura/alto-da-pagina'
 import { getSession } from '@/server/session'
@@ -15,24 +15,20 @@ export default async function AssessmentsPage({
   if (!session) redirect('/login')
   const { libraryId } = await params
   if (!IdentityUuidSchema.safeParse(libraryId).success) notFound()
+  const frase = 'Responda no seu ritmo. O resultado aparece quando você entregar.'
   return (
-    <>
-      <KidsBand tone="creme">
-        <AltoDaPagina
-          titulo="Simulados"
-          frase="Responda no seu ritmo. O resultado aparece quando você entregar."
-          fala={['Simulados', 'Responda no seu ritmo. O resultado aparece quando você entregar.']}
-          voltar={{ href: `/bibliotecas/${libraryId}`, label: 'Voltar para a biblioteca' }}
-        />
-      </KidsBand>
-      <KidsBand tone="ceu">
-        <ActivityAssessmentList
-          key={`${session.id}:${libraryId}`}
-          subjectKey={session.id}
-          libraryId={libraryId}
-          dedicated
-        />
-      </KidsBand>
-    </>
+    <KidsBand tone="creme" innerClassName="flex flex-col gap-(--fx-vao)">
+      <AltoDaPagina
+        titulo="Simulados"
+        frase={frase}
+        fala={['Simulados.', frase]}
+        voltar={{ href: `/bibliotecas/${libraryId}`, label: 'Voltar para a biblioteca' }}
+      />
+      <ListaDeAvaliacoes
+        key={`${session.id}:${libraryId}`}
+        subjectKey={session.id}
+        libraryId={libraryId}
+      />
+    </KidsBand>
   )
 }

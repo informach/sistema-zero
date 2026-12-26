@@ -40,7 +40,7 @@
                     "Debinha vai sair na chuva. Já tem uma bola. A vitrine anuncia uma nova. Cartões. Bola nova, Capa de chuva. Grupos. Protege da chuva, Pode esperar.",
                     "Uma bola ou Uma capa."
                   ],
-                  "figura": "liaRain",
+                  "figura": "rain",
                   "consulta": "Debinha vai sair na chuva. Já tem uma bola. A vitrine anuncia uma nova.",
                   "painel": {
                     "tipo": "pares",
@@ -64,11 +64,11 @@
             {
               "key": "outro-caso",
               "title": "Agora outro caso",
-              "rever": "Dedé anotou o que entrou e o que saiu. As fichas mudaram de coluna, uma de cada vez. Toque numa ficha para mudar de lado.",
+              "rever": "Dedé anotou o que entrou e o que saiu. Toque numa ficha do saldo para passar aos gastos. Outro toque traz a ficha de volta.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Passe o lanche e o suco para os gastos.",
+                "prompt": "Toque nas fichas que pagam o lanche e o suco.",
                 "hints": [
                   "Uma compra de cada vez. Leia o preço de cada uma.",
                   "Compare o saldo com o preço do caderno."

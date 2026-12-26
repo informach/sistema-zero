@@ -34,7 +34,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Avance do mês passado para este mês.",
+                "prompt": "Toque em Este mês. Compare as duas linhas.",
                 "hints": [
                   "Um preço sozinho pode ficar parado. Olhe a outra linha.",
                   "Qual deles olha muitos preços juntos?"
@@ -44,11 +44,11 @@
                   "cena": 17,
                   "depois": "No Brasil, que número acompanha uma cesta de muitos preços?",
                   "leituras": [
-                    "A cesta da brincadeira junta muitos preços: comida, roupa, ônibus e remédio. Qual linha mostra a inflação? Pão ou Cesta inteira.",
+                    "A cesta junta vários preços. O pão é só um deles. Qual linha mostra a inflação? Pão ou Cesta inteira.",
                     "Só o preço do sorvete ou Um preço de cada loja ou O IPCA."
                   ],
-                  "figura": "basket",
-                  "consulta": "A cesta da brincadeira junta muitos preços: comida, roupa, ônibus e remédio.",
+                  "figura": "cestaVila",
+                  "consulta": "A cesta junta vários preços. O pão é só um deles.",
                   "painel": {
                     "tipo": "quadro",
                     "colunas": ["Mês passado", "Este mês"],
@@ -59,7 +59,7 @@
                     "pergunta": "Qual linha mostra a inflação?",
                     "opcoes": ["Pão", "Cesta inteira"],
                     "narracao": [
-                      "A cesta da brincadeira junta muitos preços: comida, roupa, ônibus e remédio. Mês passado. Pão, 2 reais. Cesta inteira, 100 reais.",
+                      "A cesta junta vários preços. O pão é só um deles. Mês passado. Pão, 2 reais. Cesta inteira, 100 reais.",
                       "Este mês. Pão, 2 reais. Cesta inteira, 105 reais. Qual linha mostra a inflação? Pão ou Cesta inteira."
                     ]
                   },
@@ -83,7 +83,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Avance a notícia e veja o que a reunião mudou.",
+                "prompt": "Toque em Depois. O que mudou com a reunião?",
                 "hints": [
                   "Olhe uma linha de cada vez. O número ficou igual?",
                   "Se o juro fica maior, quem pede emprestado paga mais ou menos?"
@@ -93,20 +93,20 @@
                   "cena": 18,
                   "depois": "A meta da Selic subiu. Pegar dinheiro emprestado costuma ficar como?",
                   "leituras": [
-                    "Notícia de brincadeira: o Copom se reuniu, e a meta da Selic subiu. O que a reunião mudou? A Selic ou O preço do pão.",
+                    "O Copom se reuniu na Vila. Compare os números antes e depois. O que a reunião mudou? A meta da Selic ou O preço do pão.",
                     "Mais caro ou Mais barato ou De graça."
                   ],
                   "figura": "treasury",
-                  "consulta": "Notícia de brincadeira: o Copom se reuniu, e a meta da Selic subiu.",
+                  "consulta": "O Copom se reuniu na Vila. Compare os números antes e depois.",
                   "painel": {
                     "tipo": "quadro",
                     "colunas": ["Antes", "Depois"],
-                    "linhas": [["Selic", "10%", "12%"], ["Pão", "2 reais", "2 reais"]],
+                    "linhas": [["Meta Selic", "10%", "12%"], ["Pão", "2 reais", "2 reais"]],
                     "pergunta": "O que a reunião mudou?",
-                    "opcoes": ["A Selic", "O preço do pão"],
+                    "opcoes": ["A meta da Selic", "O preço do pão"],
                     "narracao": [
-                      "Notícia de brincadeira: o Copom se reuniu, e a meta da Selic subiu. Antes. Selic, 10%. Pão, 2 reais.",
-                      "Depois. Selic, 12%. Pão, 2 reais. O que a reunião mudou? A Selic ou O preço do pão."
+                      "O Copom se reuniu na Vila. Compare os números antes e depois. Antes. Meta da Selic, 10%. Pão, 2 reais.",
+                      "Depois. Meta da Selic, 12%. Pão, 2 reais. O que a reunião mudou? A meta da Selic ou O preço do pão."
                     ]
                   },
                   "respostas": ["Mais caro", "Mais barato", "De graça"]
@@ -129,7 +129,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Ligue cada nome ao que ele conta.",
+                "prompt": "Toque num nome do jornal e depois na frase que explica esse nome.",
                 "hints": [
                   "O IPCA é o número da cesta.",
                   "Quem se reúne para decidir é um grupo de pessoas."
@@ -139,11 +139,11 @@
                   "cena": 43,
                   "depois": "A meta da Selic desceu. Pegar dinheiro emprestado costuma ficar…",
                   "leituras": [
-                    "Três nomes do jornal: um dos preços, um da taxa e um do grupo. Cartões. Copom, IPCA, Selic. Grupos. Cesta de preços, Taxa básica de juros, Grupo que decide.",
+                    "O que cada nome significa? Cartões. Copom, IPCA, Selic. Grupos. Cesta de preços, Taxa básica de juros, Grupo que decide.",
                     "Mais barato ou Mais caro ou De graça."
                   ],
-                  "figura": "paper",
-                  "consulta": "Três nomes do jornal: um dos preços, um da taxa e um do grupo.",
+                  "figura": "jornalVila",
+                  "consulta": "O que cada nome significa?",
                   "painel": {
                     "tipo": "pares",
                     "itens": ["Copom", "IPCA", "Selic"],

@@ -225,7 +225,7 @@ test('só com toques: abertura, 5 questões, pausa, pular, sair e voltar, entreg
   expect(p.tela()).toBe('pausa')
   expect(p.tem('Fim do trecho 1 de 3!')).toBe(true)
   expect(p.tem('Você já passou por 5 das 15 questões.')).toBe(true)
-  expect(p.tem('Trecho 1 ✓')).toBe(true)
+  expect(p.tem('Trecho 1 feito')).toBe(true)
   expect(p.tem('Respire fundo e estique os braços.')).toBe(true)
   await p.tocar('Continuar')
 
@@ -285,9 +285,10 @@ test('só com toques: abertura, 5 questões, pausa, pular, sair e voltar, entreg
   expect(mapa[5]).toBe('Questão 6, pulada')
   expect(mapa[8]).toBe('Questão 9, sem resposta')
   await p2.tocar('Entregar o simulado')
-  // Faltam 8 (6 e 9–15): o aviso, sem janela que trava.
-  expect(p2.tem('Faltam 8 questões. Quer entregar mesmo assim?')).toBe(true)
-  await p2.tocar('Voltar às questões')
+  // Faltam 8 (6 e 9–15): a janela diz quantas e mostra quais.
+  expect(p2.tem('Quer entregar mesmo assim?')).toBe(true)
+  expect(p2.tem('Faltam 8 questões.')).toBe(true)
+  await p2.tocar('Voltar para as questões')
   expect(p2.tem('Faltam 8 questões.')).toBe(false)
   await p2.tocar('Entregar o simulado')
   await p2.tocar('Entregar assim')
@@ -372,7 +373,7 @@ test('a entrega que cai não perde nada: tenta de novo sem reenviar o que já fo
   expect(p.tela()).toBe('revisar')
   tentativa.falhar('complete')
   await p.tocar('Entregar o simulado')
-  expect(p.tem('Faltam 14 questões. Quer entregar mesmo assim?')).toBe(true)
+  expect(p.tem('Faltam 14 questões.')).toBe(true)
   await p.tocar('Entregar assim')
   expect(p.tem('Não deu para entregar agora. Suas respostas continuam aqui. Tente de novo.')).toBe(
     true,

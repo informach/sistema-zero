@@ -243,9 +243,6 @@
   background: #1a58e5;
   border-color: #1a58e5;
 }
-#board[data-lesson="caminhos"] > .flex button:disabled {
-  opacity: 0.47;
-}
 #play.assembling #board .ghostA {
   color: #1849bc;
   background: #e0ecff;
@@ -282,15 +279,9 @@
 #board .barsI b {
   font-variant-numeric: tabular-nums;
 }
-#play #board .cellsA button:focus-visible,
-#play button:focus-visible,
-#trail button:focus-visible,
-#library button:focus-visible {
+#play #board .cellsA button:focus-visible {
   outline: 3px solid #346dff;
   outline-offset: 3px;
-}
-#play #board:focus {
-  outline: none;
 }
 #play #board .viz .cap {
   line-height: 1.22;
@@ -320,18 +311,6 @@
   min-height: 35px;
   align-items: center;
 }
-#library #proofFeedback:not(:empty) {
-  scroll-margin-block: 60px;
-  padding: 10px 12px;
-  border-radius: 10px;
-  background: #fff1df;
-}
-#library #proofFeedback.yes {
-  background: #e5f7ee;
-}
-#library .panel .memoV {
-  overflow-wrap: anywhere;
-}
 @media (max-width: 740px) {
   #play.assembling #board .layerGrid {
     gap: 12px;
@@ -360,29 +339,6 @@
   #play .myRecapA {
     padding: 8px;
   }
-}
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    transition: none !important;
-    animation: none !important;
-    scroll-behavior: auto !important;
-  }
-}
-#play.reviewMode .side {
-  padding: 14px 16px;
-  gap: 8px;
-  align-self: safe center;
-}
-#play.reviewMode #question {
-  gap: 6px;
-}
-#play.reviewMode #instruction {
-  font-size: 16px;
-}
-#play.reviewMode .side #answer {
-  gap: 6px;
 }
 #play.reviewMode .side #answer textarea[readonly] {
   height: 65px;
@@ -422,18 +378,7 @@
 #play.reviewMode #board .observeA button:hover {
   color: #102d7e;
 }
-#play.reviewMode #board {
-  gap: 9px;
-}
 @media (min-width: 760px) {
-  #play.reviewMode .side {
-    max-height: 100%;
-    overflow-y: auto;
-    scrollbar-width: thin;
-    scrollbar-color: #afc3ef transparent;
-    scroll-padding-block: 10px;
-    min-height: 0;
-  }
   #play.reviewMode .side > * {
     flex-shrink: 0;
   }
@@ -453,38 +398,17 @@
   }
 }
 @media (max-width: 759px) {
-  #play.reviewMode .side {
-    gap: 6px;
-    padding: 11px;
-  }
   #play.reviewMode .side .self label {
     min-height: 36px;
   }
   #play.reviewMode .side .self .observeA {
     margin-bottom: 7px;
   }
-  #play.reviewMode .side #instruction {
-    font-size: 15px;
-  }
   #play.reviewMode .side .self .observeA button {
     min-height: 34px;
   }
 }
 @media (min-width: 741px) and (min-height: 570px) {
-  #play.reviewMode #inside {
-    height: 100%;
-    min-height: 0;
-    grid-template-rows: minmax(0, 1fr);
-    align-items: safe center;
-  }
-  #play.reviewMode #board {
-    max-height: 100%;
-    overflow-y: auto;
-    overflow-x: hidden;
-    justify-content: safe center;
-    scrollbar-width: thin;
-    scrollbar-color: #b6c9ec transparent;
-  }
   #play.reviewMode #board > * {
     flex-shrink: 0;
   }
@@ -492,34 +416,13 @@
     margin-bottom: 2px;
   }
 }
-#play.reviewMode .side {
-  justify-content: safe center;
-}
-#play.reviewMode #board[data-lesson="decimal"] .viz .flex button:last-child:disabled {
-  color: #61708b;
-  background: #edf2fa;
-  border-color: #cedbef;
-}
-#play.reviewMode #board button:disabled {
-  cursor: default;
-}
 #play.reviewMode #board .observeA button:focus-visible {
   outline-offset: 2px;
 }
 #play.reviewMode .side #answer .self label input {
   align-self: center;
 }
-#play.reviewMode #board .viz .flex button:not(.on):disabled {
-  opacity: 0.68;
-}
 @media (min-width: 741px) and (min-height: 570px) {
-  #play.reviewMode .side {
-    overflow-y: auto;
-    max-height: 100%;
-    min-height: 0;
-    padding-block: 13px;
-    gap: 6px;
-  }
   #play.reviewMode .side .self label {
     min-height: 30px;
   }
@@ -529,18 +432,7 @@
   #play.reviewMode #board .observeA {
     padding-block: 9px;
   }
-  #play.reviewMode #tray button {
-    min-height: 34px;
-    padding-block: 4px;
-  }
   #play.reviewMode #answer textarea[readonly] {
     font-size: 16px;
   }
-}
-
-body.noVoice .voiceR {
-  display: none !important;
-}
-body #play .bottom #exampleButton {
-  border: 1px solid #dbe2ee;
 }

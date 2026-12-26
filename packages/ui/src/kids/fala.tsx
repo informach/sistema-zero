@@ -35,6 +35,7 @@ const DESENHO_DA_RESPOSTA = { dica: Lightbulb, certa: Check, quase: RotateCcw } 
 export function Balao({
   quem,
   ouvir,
+  antes,
   resposta,
   emCima = false,
   largo = false,
@@ -45,6 +46,8 @@ export function Balao({
   quem: ReactNode
   /** O Ouvir redondo. A faixa decide se ele aparece. */
   ouvir?: ReactNode
+  /** A linha pequena em cima da pergunta: a história da rodada ou a parte que já ficou pronta. */
+  antes?: ReactNode
   /**
    * Nos jogos e no desafio: entra embaixo da pergunta, que continua à vista. Sem tipo é um aviso
    * ("Guardando a estrela"), sem cor nem desenho.
@@ -68,6 +71,7 @@ export function Balao({
       <Figura>{quem}</Figura>
       <div className="kz-balao__caixa" data-resposta={resposta?.tipo}>
         <div className="kz-balao__texto">
+          {antes ? <p className="kz-apoio">{antes}</p> : null}
           <p>{children}</p>
           <div role="status">
             {resposta ? (

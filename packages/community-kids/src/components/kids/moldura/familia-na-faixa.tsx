@@ -1,10 +1,23 @@
 'use client'
 
+import { Zappy } from '@sistemazero/member-shell/components/kids'
 import type { CenaDaFamilia } from '@sistemazero/ui/kids'
+import { Turma } from '@sistemazero/ui/kids/jogo'
 import { useFaixa } from './faixa'
-import { Familia } from './familia'
+import { arteDaFamilia, Familia } from './familia'
+import { VitoriaDaFaixa } from './vitoria-da-faixa'
 
 /** A cena da família na idade da faixa, para os componentes divididos com o Família e a Escola. */
 export function FamiliaNaFaixa({ cena }: { cena: CenaDaFamilia }) {
-  return <Familia arte={cena} faixa={useFaixa()} />
+  const faixa = useFaixa()
+  if (cena === 'vitoria') return <VitoriaDaFaixa faixa={faixa} />
+  if (cena === 'turma')
+    return (
+      <Turma
+        dede={arteDaFamilia('corpo-dede', faixa)}
+        debinha={arteDaFamilia('corpo-debinha', faixa)}
+        zappy={<Zappy pose="happy" />}
+      />
+    )
+  return <Familia arte={cena} faixa={faixa} />
 }

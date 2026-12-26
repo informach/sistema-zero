@@ -191,8 +191,6 @@ function finishStage() {
         'Posição ' + (Array.from(b.parentElement.children).indexOf(b) + 1),
       )
   }
-  if (!get('feedback').hasAttribute('aria-live'))
-    get('feedback').setAttribute('aria-live', 'polite')
 
   if (win || review)
     active.querySelectorAll('button').forEach((b) => {
@@ -2462,82 +2460,9 @@ function proofMistake() {
 }
 
 const stage = document.querySelector('article')
-get('check').onclick = mainAction
-function mainAction() {
-  if (get('check').classList.contains('jumpTo')) {
-    const a = get('answer'),
-      top = stage.getBoundingClientRect().top
-    stage.scrollTop += Math.max(0, a.getBoundingClientRect().top - top - 42)
-    mobileCheck()
-    return
-  }
-  verify()
-}
-function mobileCheck() {
-  if (get('play').inert) return
-  if (get('play').hidden || !D) return
-  const c = get('check'),
-    a = get('answer'),
-    r = a.getBoundingClientRect(),
-    sr = stage.getBoundingClientRect()
-  const jump =
-    !win &&
-    !review &&
-    !String(ans).trim() &&
-    a.children.length &&
-    r.top + Math.min(r.height, 55) > sr.bottom + 2 &&
-    stage.scrollTop + stage.clientHeight < stage.scrollHeight - 3
-  const label = jump
-    ? 'Responder ↓'
-    : win
-      ? lastStep()
-        ? 'Desafio final →'
-        : 'Continuar →'
-      : review
-        ? 'Revisei'
-        : openQ()
-          ? 'Comparar'
-          : 'Conferir'
-  c.classList.toggle('jumpTo', !!jump)
-  if (c.textContent !== label) c.textContent = label
-  c.setAttribute('aria-label', jump ? 'Ir para a resposta' : label.replace(' →', ''))
-}
-// A pergunta fica sempre no balão. Quando o texto não cabe, “Ler tudo” abre a pergunta e o recado.
-function updateSpeech() {
-  const s = get('speech')
-  s.scrollTop = 0
-  get('expandQ').hidden = true
-  get('readagain').hidden = !narracao
-  if (s.scrollHeight > s.clientHeight + 3) {
-    get('expandQ').hidden = false
-    get('readagain').hidden = true
-  }
-}
-function fullQuestion() {
-  const f = get('feedback')
-  openBox(
-    '<h2>' +
-      games[game][0] +
-      '</h2><p class="originalText">' +
-      esc(ask()) +
-      '</p>' +
-      (!f.hidden ? '<p class="expandedReply">' + esc(f.textContent) + '</p>' : '') +
-      flex(
-        (narracao ? btn('Ouvir', 'readQuestion(true)') : '') +
-          btn('Voltar à atividade', 'library.close()'),
-      ),
-  )
-}
-get('speech').insertAdjacentHTML(
-  'beforeend',
-  '<button id="expandQ" hidden onclick="fullQuestion()" aria-label="Ler enunciado e orientação completos">Ler tudo</button>',
-)
-stage.addEventListener('scroll', mobileCheck, { passive: true })
-stage.addEventListener('input', () => requestAnimationFrame(mobileCheck))
 window.addEventListener('resize', () => {
   if (!get('play').hidden) {
     updateSpeech()
-    mobileCheck()
   }
 })
 
@@ -3380,11 +3305,10 @@ window.addEventListener('message', (event) => {
   port = event.ports[0]
   const { progress, stored, completed, labs } = event.data
   narracao = event.data.narracao === true
-  get('audio').hidden = get('readagain').hidden = !narracao
   if (stored && progress?.done && progress.draft && progress.notes && progress.last) book = progress
   book.retests ??= {}
   for (const k of completed) book.done[k] = true
   for (const k of labs ?? []) if (data[k]) activeLabs.add(k)
-  port.onmessage = (event) => result(event.data)
+  port.onmessage = receber
   menu()
 })

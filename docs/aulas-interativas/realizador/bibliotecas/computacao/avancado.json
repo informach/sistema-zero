@@ -529,7 +529,7 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Um carrinho entrega peças e precisa parar antes da parede. O sensor mede a distância. Monte o programa. O valor de LIMITE fica para a próxima etapa.",
+        "startingInstructions": "Um carrinho entrega peças e precisa parar antes da parede. O sensor mede a distância. Monte o programa. O valor de LIMITE fica para a próxima rodada.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -570,7 +570,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um carrinho entrega peças e precisa parar antes da parede. O sensor mede a distância. Monte o programa. O valor de LIMITE fica para a próxima etapa.",
+                    "prompt": "Um carrinho entrega peças e precisa parar antes da parede. O sensor mede a distância. Monte o programa. O valor de LIMITE fica para a próxima rodada.",
                     "hints": [
                       "Para decidir, o carrinho precisa da medida. E a medida muda enquanto ele anda."
                     ],

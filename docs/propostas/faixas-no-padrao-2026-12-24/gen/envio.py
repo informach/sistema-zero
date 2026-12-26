@@ -80,7 +80,13 @@ elif cmd == 'telas':
     la = {}
     for nome, ent, r in conversa():
         if nome.endswith('list_files') and r.get('slug') == CAN.get(f): la = {x['path']: x.get('sha256') for x in r['files'] if not x.get('of_type')}
-    mud = [q for q in sorted(quer) + ['canvas.json'] if la.get('project/' + q) != sha(S + q)]
+    # Medida nova da régua que a prancha não usa não muda o desenho: essas não precisam ir de novo.
+    def igual(q):
+        x = open(S + q, encoding='utf8', newline='').read()
+        for m in re.findall(r'--fx-espera:[^;]+;', x):
+            if 'var(--fx-espera' not in x: x = x.replace(m, '')
+        return la.get('project/' + q) in (sha(S + q), hashlib.sha256(x.encode('utf8')).hexdigest())
+    mud = [q for q in sorted(quer) + ['canvas.json'] if not igual(q)]
     some = [p for p in la if p.startswith('project/') and p[8:] not in quer and p != 'project/canvas.json']
     print(f, len(quer), 'pranchas,', len(mud), 'para enviar, tirar', some)
     for i in range(0, len(mud), 90): print(f'--- lote {i // 90 + 1}'); print(json.dumps([{'as': 'project/' + q, 'path': S + q} for q in mud[i:i + 90]], separators=(',', ':')))

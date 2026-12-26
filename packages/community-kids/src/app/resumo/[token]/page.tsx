@@ -8,6 +8,7 @@ import { RefreshCw } from 'lucide-react'
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { PortaDoKids, RecadoDaPorta } from '@/components/kids/entrada/porta'
+import { KidsBand } from '@/components/kids/kids-band'
 import { shell } from '@/server/shell-context'
 
 export const dynamic = 'force-dynamic'
@@ -56,14 +57,18 @@ export default async function ResumoCompartilhadoPage({
   if (!resumo?.success) notFound()
 
   return (
-    <ResumoDoRealizador
-      modo="link"
-      titulo={resumo.data.title}
-      completedAt={resumo.data.completedAt}
-      report={resumo.data.report}
-      nivelDoLink={resumo.data.level}
-      primeiroNome={resumo.data.firstName}
-      expiraEm={resumo.data.expiresAt}
-    />
+    <main data-band="realizador" className="min-h-dvh bg-(--chao)">
+      <KidsBand tone="creme">
+        <ResumoDoRealizador
+          modo="link"
+          titulo={resumo.data.title}
+          completedAt={resumo.data.completedAt}
+          report={resumo.data.report}
+          nivelDoLink={resumo.data.level}
+          primeiroNome={resumo.data.firstName}
+          expiraEm={resumo.data.expiresAt}
+        />
+      </KidsBand>
+    </main>
   )
 }

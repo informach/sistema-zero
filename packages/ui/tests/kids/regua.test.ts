@@ -6,6 +6,7 @@ import {
   ESTADOS,
   FAIXAS,
   medidaDaFaixa,
+  NO_CELULAR_DEITADO,
   type NomeDaMedida,
   passo,
   REGUA,
@@ -83,6 +84,8 @@ describe('a régua das sete faixas', () => {
   test('o que se toca nunca fica abaixo de 44 px', () => {
     for (const nome of ['toque', 'grande', 'ouvir', 'parada'] as NomeDaMedida[])
       for (const faixa of FAIXAS) expect(medidaDaFaixa(nome, faixa)).toBeGreaterThanOrEqual(44)
+    for (const nome of ['toque', 'grande', 'ouvir'] as const)
+      expect(NO_CELULAR_DEITADO[nome]?.filter((px) => px < 44)).toEqual([])
   })
 
   test('"Botões maiores" aumenta o botão em todas as faixas', () => {
@@ -105,8 +108,8 @@ describe('a régua das sete faixas', () => {
 
   test('sem faixa (a entrada), valem as medidas da Faísca', () => {
     const css = reguaCss()
-    // No computador e no celular; as outras faixas vêm depois e mandam quando existem.
-    expect(css.match(/:root,\s+\[data-band="faisca"\] \{/g)).toHaveLength(2)
+    // No computador, no celular e nele deitado; as outras faixas vêm depois e mandam quando existem.
+    expect(css.match(/:root,\s+\[data-band="faisca"\] \{/g)).toHaveLength(3)
     expect(css.indexOf(':root,')).toBeLessThan(css.indexOf('[data-band="explorador"]'))
   })
 })

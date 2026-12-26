@@ -322,6 +322,7 @@ nenhuma parte da tela pode virar só uma palavra pequena.
 | Inteira | 1024 ou mais | Computador e tablet deitado |
 | Estreita | de 640 a 1023 | Tablet em pé, janela pequena no computador, ferramenta aberta dentro da aula |
 | Celular | menos de 640 | Celular |
+| Celular deitado | tela deitada com menos de 480 de altura | Celular na horizontal |
 
 Nas ferramentas vale o espaço que elas têm, não o tamanho do aparelho. O Estúdio dentro de uma aula pode ficar estreito num
 computador grande.
@@ -334,6 +335,8 @@ computador grande.
 4. Nada rola para o lado, a não ser uma fileira de desenhos (gavetas de blocos, tintas) que mostra que continua.
 5. Um botão que perde a palavra continua com o nome para o leitor de tela.
 6. O texto não encolhe abaixo dos mínimos de letra. O que diminui é o desenho de enfeite e o espaço.
+7. No celular deitado, botões e espaços usam uma medida menor, a mesma nas sete faixas, sem passar para baixo de 44.
+8. Quando a pessoa toca num botão do pé e a resposta está lá em cima, a tela volta sozinha até a resposta.
 
 ### O que muda por faixa
 
@@ -366,12 +369,14 @@ computador grande.
 | Barra das ferramentas | O nome do projeto é o último a encurtar: antes dele, Guardado fica só com o desenho e a miniatura sai (na Faísca ela fica). Versões, Apoios e ajuda entram em "Mais opções" (abaixo de 896) | Voltar, nome, "Mais opções" e o último botão |
 | Painel do editor | Abre por cima do trabalho, do lado direito | Sobe de baixo e deixa o trabalho à vista na metade de cima |
 | Espera, aviso e festa | Desenho em cima, texto embaixo | Igual, com o desenho menor |
-| Barra do mapa e do jogo | "Ver exemplo" e Calculadora descem para o pé | Voltar e o nome do lugar, sem a segunda linha; "Para o adulto" só com o desenho; as estrelas ou as rodadas numa linha só delas, embaixo da barra. Na Faísca o nome sai e as estrelas ficam no meio da barra |
+| Alto da galeria | Igual | Uma linha só: Voltar, o nome sem o desenho, Ouvir e Apoios. Do Construtor em diante, "Trazer um arquivo" desce para a linha de baixo |
+| Barra do mapa e do jogo | "Ver exemplo" e Calculadora descem para o pé. "Para o adulto" fica só com o desenho abaixo de 800, e até 900 quando a barra também tem Sons ou o diário | Voltar e o nome do lugar, sem a segunda linha; "Para o adulto" só com o desenho; as estrelas ou as rodadas numa linha só delas, embaixo da barra. Na Faísca o nome sai e as estrelas ficam no meio da barra. Na parada do mapa ficam só as estrelas, sem o nome das rodadas |
 | Mapa | Duas ilhas por linha, ou uma quando ela tem muitas paradas | Uma ilha por linha, com as paradas em duas colunas. Só a ilha da parada de agora fica aberta; as outras mostram o nome e quantas já foram, e abrem com um toque |
 | Convite do mapa | Igual | Ocupa a largura toda |
-| Palco do jogo | As duas colunas viram uma embaixo da outra | Igual. As peças encolhem até o alvo de 44; depois disso o palco rola para baixo, nunca para o lado |
+| Palco do jogo | As duas colunas viram uma embaixo da outra. Se assim não couber, ficam lado a lado, menores: o palco escolhe o jeito que cabe | Igual. As peças encolhem até o alvo de 44; depois disso o palco rola para baixo, nunca para o lado |
+| Abertura do jogo | O Zappy ao lado da fala, os nomes das rodadas lado a lado, e a telinha pega o resto da altura | A fala em cima, a telinha embaixo e o "Vamos!" no fim. Do Construtor em diante, os nomes das rodadas saem. O jogo diminui até caber inteiro na telinha |
 | Pé do jogo | Os apoios quebram em duas linhas se preciso; a ação fica no fim | Duas colunas de botões, todos com desenho e palavra; a ação fica por último, à direita ou na linha toda |
-| Lista de paradas | Uma coluna de lugares | Igual; os filtros viram um botão só, que abre a lista do aparelho |
+| Lista de paradas | Uma coluna de lugares | Até o Explorador, os filtros ficam à vista em duas colunas; do Construtor em diante, viram um botão só, que abre a lista do aparelho |
 
 ### Estúdio
 
@@ -1016,7 +1021,7 @@ Escolher uma atividade de uma biblioteca que não tem mapa, como a de simulados.
 
 #### Outros estados desta página
 
-- Diagnósticos e simulados
+- Simulados
 - Biblioteca ainda vazia
 - Biblioteca que não veio
 
@@ -3130,9 +3135,9 @@ Mostra uma fala curta do Zappy ou de alguém da família.
 
 ##### Como é
 
-- **Partes:** Personagem, caixa e bico. O bico continua a caixa: mesma cor, mesma linha. Nos jogos, a pergunta fica na primeira linha e a dica ou o retorno entra embaixo dela. No celular o Zappy fica pequeno (até 60), ainda ao lado, e a caixa pega o resto da linha.
+- **Partes:** Personagem, caixa e bico. O bico continua a caixa: mesma cor, mesma linha. Nos jogos, a pergunta fica na primeira linha e a dica ou o retorno entra embaixo dela. No celular o Zappy fica pequeno (até 60), ainda ao lado, e a caixa pega o resto da linha. A resposta sem tipo ("Estou conferindo.") não tem cor nem desenho.
 - **Texto:** Uma frase. Na Faísca, uma instrução por vez.
-- **Para todos usarem:** O bico é enfeite; o texto segue a ordem normal da tela.
+- **Para todos usarem:** O bico é enfeite; o texto segue a ordem normal da tela. Nos jogos, a resposta nova traz o balão de volta à vista quando a tela rolou.
 
 ##### O que muda por faixa
 
@@ -3672,7 +3677,7 @@ Diz se deu certo e qual é o próximo passo.
 
 ##### No código
 
-- **Peça:** `FaixaDeResposta`, em `packages/ui/src/kids/avisos.tsx`. No projeto da aula, `aula/resposta.tsx`, no Kids
+- **Peça:** `FaixaDeResposta`, em `packages/ui/src/kids/avisos.tsx`. No projeto da aula, `RespostaNoPe`, em `aula/resposta.tsx`, no Kids
 - **Substitui:** As caixas de resposta de cada bloco
 
 #### Rótulo da atividade
@@ -3912,7 +3917,7 @@ O tamanho. A abertura é a animação do ediSVG nas sete faixas.
 
 ##### Como é
 
-- **Partes:** Voltar, plaquinha na cor da matéria, as três estrelas das rodadas (tocar numa estrela leva à rodada), Ver como ou Ver exemplo, Para o adulto, Ouvir.
+- **Partes:** Voltar, plaquinha na cor da matéria, as três estrelas das rodadas (tocar numa estrela leva à rodada), Ver como ou Ver exemplo, Para o adulto, Ouvir. Abaixo de 800 de largura, Para o adulto fica só com o desenho.
 - **Texto:** No mapa, "Voltar para" e o nome da trilha. No jogo, "Voltar ao mapa".
 - **Para todos usarem:** As estrelas são lidas: "2 de 3 estrelas".
 
@@ -3930,7 +3935,7 @@ O tamanho. A abertura é a animação do ediSVG nas sete faixas.
 
 ##### No código
 
-- **Peça:** `Barra` e `Placa`, em `packages/ui/src/kids/biblioteca.tsx`; `Rodadas`, em `jogo.tsx`
+- **Peça:** `Barra` e `Placa`, em `packages/ui/src/kids/biblioteca.tsx`; `Rodadas`, em `jogo/tela.tsx`
 - **Substitui:** As barras das 8 famílias de biblioteca e a do simulado
 
 #### Paradas e convite do mapa
@@ -3952,7 +3957,7 @@ A parada abre um jogo; o convite no alto leva direto para a parada certa.
 
 | Faixa | O que muda |
 | --- | --- |
-| Faísca | Ilhas grandes, com o número à direita da bola. O nome das ilhas fica embaixo do mapa. Zappy na parada de agora. |
+| Faísca | Ilhas grandes, com o número à direita da bola e só as estrelas embaixo, sem o nome das rodadas. O nome das ilhas fica embaixo do mapa. Zappy na parada de agora. |
 | Explorador | O número passa para a esquerda, e cada ilha ganha a placa com o nome. O mapa pode crescer para baixo. |
 | Construtor | Os lugares mostram "2 de 5". |
 | Inventor | A parada mostra as três rodadas. |
@@ -3965,6 +3970,38 @@ A parada abre um jogo; o convite no alto leva direto para a parada certa.
 - **Peça:** `MapaDaBiblioteca`, em `packages/ui/src/kids/mapa`; `Parada` e `Convite`, em `biblioteca.tsx`
 - **Substitui:** Os 8 desenhos de mapa e a lista `library-step.tsx`
 
+#### Abertura do jogo
+
+Na primeira vez num jogo, o exemplo vem antes da primeira rodada.
+
+##### Quando usar
+
+- **Usar:** Quando a pessoa abre um jogo em que ainda não mexeu, nas três matérias.
+- **Não usar:** Quando já existe uma estrela ou uma rodada no meio: aí o jogo abre onde parou. Dentro da aula. Na Computação do Explorador, que abre direto por causa das aulas gravadas.
+
+##### Como é
+
+- **Partes:** A fala do Zappy, os nomes das três rodadas e a telinha escura com o jogo de verdade, sem toque. No alto da telinha, "Exemplo, passo 1 de 3" e um botão branco: "Próximo passo" e, no último, "Ver de novo". Embaixo dela, o que o passo mostra e um só botão amarelo, "Vamos!". Na Computação, a telinha mostra a primeira rodada parada, e o exemplo é a fala do Zappy. Na Matemática não há nomes de rodada, e a carta não aparece.
+- **Texto:** Construtor e Inventor: "Veja o exemplo. Depois é a sua vez!" Do Arquiteto em diante: "Veja o exemplo antes de começar." O botão é sempre "Vamos!".
+- **Para todos usarem:** O jogo da telinha fica fora do teclado e do leitor de tela. O exemplo da abertura não conta como ajuda; aberto depois, em "Ver exemplo", conta.
+
+##### O que muda por faixa
+
+| Faixa | O que muda |
+| --- | --- |
+| Faísca | O Zappy em cima da fala, e a telinha joga sozinha uma vez, com a mãozinha apontando o "Vamos!". |
+| Explorador | Igual à Faísca, menor, com os nomes das rodadas. Na Computação o jogo abre direto. |
+| Construtor | Entra o exemplo passo a passo. |
+| Inventor | Igual ao Construtor. |
+| Arquiteto | A frase fica mais direta. |
+| Visionário | Igual ao Arquiteto. |
+| Realizador | Igual ao Arquiteto. Na Matemática o exemplo é escrito: o caso e, depois, a conta explicada. |
+
+##### No código
+
+- **Peça:** `Abertura` e `Telinha`, em `packages/ui/src/kids/jogo/abertura.tsx`; nos jogos em roteiro, `moldura.abertura`, e o jogo encolhe até caber com `moldura.caber`
+- **Substitui:** Os jogos que abriam direto na rodada e a janela "Exemplo resolvido" do Realizador
+
 #### Pé do jogo
 
 Fica embaixo de todo jogo, com os mesmos três botões nos mesmos lugares.
@@ -3976,7 +4013,7 @@ Fica embaixo de todo jogo, com os mesmos três botões nos mesmos lugares.
 
 ##### Como é
 
-- **Partes:** À esquerda, nesta ordem: Dica, Recomeçar e, do Construtor em diante, Desfazer e o caderno ou diário, onde ele existe. À direita, uma ação só.
+- **Partes:** À esquerda, nesta ordem: Dica, Recomeçar e, do Construtor em diante, Desfazer e o caderno ou diário, onde ele existe. À direita, uma ação só. Até o Explorador, o Desfazer fica junto das peças, nos jogos de montar um plano, e no aviso "A rodada voltou ao começo.", depois do Recomeçar.
 - **Texto:** Dica, Recomeçar, Desfazer, Conferir. Depois do acerto, "Próxima rodada" e "Próxima parada".
 - **Para todos usarem:** Toda peça de arrastar também funciona tocando. O botão da ação nunca fica desligado: tocado antes da hora, ele diz o que falta.
 
@@ -3986,7 +4023,7 @@ Só o tamanho. A ação fica sempre no pé, uma só: "Testar" no jogo que roda u
 
 ##### No código
 
-- **Peça:** `TelaDoJogo` e `PeDoJogo`, em `packages/ui/src/kids/jogo.tsx`
+- **Peça:** `TelaDoJogo` e `PeDoJogo`, em `packages/ui/src/kids/jogo/tela.tsx`
 - **Substitui:** Os pés da Vila, de Finanças, de Matemática e das sete Computações
 
 #### Fim do jogo e do mapa
@@ -4226,7 +4263,7 @@ A mesma criação mudou em duas janelas: mostra as duas, para ninguém achar que
 
 ##### Como é
 
-- **Partes:** Duas fotos lado a lado, cada uma com o nome e qual ela é. No Pensa cada uma tem o botão "Ficar com este"; no Pinta as duas já ficaram guardadas e a janela tem "Continuar aqui" e "Meus desenhos".
+- **Partes:** Duas fotos lado a lado, da mesma altura e nunca maiores que meia tela, cada uma com o nome e qual ela é. No Pensa cada uma tem o botão "Ficar com este"; no Pinta as duas já ficaram guardadas e a janela tem "Continuar aqui" e "Meus desenhos".
 - **Texto:** "Guardei os dois desenhos". "este, aberto aqui". Nunca "conflito".
 - **Para todos usarem:** Cada versão é uma região com nome.
 

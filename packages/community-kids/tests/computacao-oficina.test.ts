@@ -18,6 +18,7 @@ import {
 } from '../src/components/kids/computacao/catalogo'
 import { conectar, resposta } from '../src/components/kids/computacao/tentativas'
 import { PLAYER_IDS as ids, playerView } from './fixtures/activity-player-view'
+import { trechoDaResposta } from './support/computacao-tela'
 
 const dir = resolve(
   import.meta.dirname,
@@ -89,9 +90,11 @@ const js = readFileSync(
   resolve(import.meta.dirname, '../public/computacao-construtor/intermediario/jogos.js'),
   'utf8',
 )
-const encode = runInNewContext(
-  js.slice(js.indexOf('function answer('), js.indexOf('let pending')) + ';answer',
-) as (i: number, j: number, state: object) => string | string[]
+const encode = runInNewContext(trechoDaResposta(js) + ';answer') as (
+  i: number,
+  j: number,
+  state: object,
+) => string | string[]
 function verify(i: number, j: number, state: object, variant = 0) {
   const g = games[i]!,
     v = g.variants[variant]!

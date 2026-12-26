@@ -250,8 +250,8 @@ test('activity pages continue independently and a failed next page preserves ear
     variants: [{ id: PLAYER_IDS.variant, title: 'Em casa' }],
     levels: null,
   }
-  replaceFetch(async () =>
-    ++calls === 1
+  replaceFetch(async (input) =>
+    String(input).startsWith('/api/bibliotecas/acervo/') && ++calls === 1
       ? Response.json({
           ...page([activity], true),
           nextCursor: { ...cursor, kind: 'activities', libraryId: PLAYER_IDS.library },
@@ -260,10 +260,10 @@ test('activity pages continue independently and a failed next page preserves ear
   )
   render(<LibraryActivities subjectKey="child" libraryId={PLAYER_IDS.library} />)
   await screen.findByText('Atividade 201')
-  fireEvent.click(screen.getByRole('button', { name: 'Ver mais atividades' }))
+  fireEvent.click(screen.getByRole('button', { name: 'Ver mais' }))
   await screen.findByRole('alert')
   expect(screen.getByText('Atividade 201')).toBeTruthy()
-  expect(screen.getByRole('button', { name: 'Ver mais atividades' })).toBeTruthy()
+  expect(screen.getByRole('button', { name: 'Tentar de novo' })).toBeTruthy()
 })
 
 test('sheet uses its point access and exact activity attempt lookup, never the first catalogue page', async () => {
@@ -536,7 +536,8 @@ test('start from B stays busy when an older A refusal finishes', async () => {
     await old.promise
   })
   expect(screen.queryByText('Private refusal A') === null).toBe(true)
-  expect(screen.getByRole('button', { name: /Começar/ }).hasAttribute('disabled')).toBe(true)
+  // Começando, o botão fica parado e diz "Abrindo".
+  expect(screen.getByRole('button', { name: 'Abrindo' }).getAttribute('aria-disabled')).toBe('true')
   await act(async () => {
     current.resolve(Response.json({ attempt: { id: 'B-current-attempt' } }))
     await current.promise
@@ -594,7 +595,11 @@ for (const kind of ['join', 'start'] as const) {
       await old.promise
     })
     expect(pushes).toEqual([])
-    expect(button().hasAttribute('disabled')).toBe(true)
+    const ocupado =
+      kind === 'join'
+        ? button().hasAttribute('disabled')
+        : screen.queryByRole('button', { name: 'Abrindo' }) !== null
+    expect(ocupado).toBe(true)
     await act(async () => {
       latest.resolve(Response.json({ attempt: { id: 'latest-A' } }))
       await latest.promise

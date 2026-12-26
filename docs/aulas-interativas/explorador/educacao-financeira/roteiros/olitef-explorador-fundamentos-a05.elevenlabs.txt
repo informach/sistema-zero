@@ -6,8 +6,8 @@
 
 [long pause]
 
-[curious] Repartir em duas partes iguais dá a metade. Uma loja também separa o preço em duas partes, e nem sempre elas são iguais. Dedé quer um carrinho que custava dez fichas. Hoje a vitrine tem um cartaz: desconto! Agora o carrinho custa oito. Oba, o carrinho ficou mais barato! Quanto a loja tirou do preço?
+[curious] Repartir em duas partes iguais dá a metade. E se a gente separar em dois grupos de tamanhos diferentes? Olha só o que aconteceu na loja. Dedé quer um carrinho que custava dez fichas. Hoje a vitrine tem um cartaz: desconto! Agora o carrinho custa oito. Oba, o carrinho ficou mais barato! Quanto a loja tirou do preço?
 
 [engaging, energetic, conversational voice] Duas fichas! Vamos ver na mesa. As dez fichas são o preço de antes. A gente separa oito de um lado, que é o que Dedé paga, e as que sobram do outro lado são o desconto. São dois grupos diferentes: um é o que você paga, e o outro é o que sai do preço.
 
-[upbeat, encouraging voice] Então, quando aparecer um cartaz de desconto, olhe os dois grupos. Agora é a sua vez! Separe o desconto do carrinho e depois experimente outra promoção da loja.
+[upbeat, encouraging voice] Então, quando aparecer um cartaz de desconto, olhe os dois grupos. Agora é a sua vez! Primeiro, as oito fichas estão no grupo azul. Toque numa ficha para passar para o verde. Deixe os dois grupos iguais e toque em Conferir. E se chegarem mais duas fichas? Depois, vem o carrinho. Das dez fichas, passe para o desconto só o que saiu do preço. E se o desconto fosse a metade? Quanto você pagaria?

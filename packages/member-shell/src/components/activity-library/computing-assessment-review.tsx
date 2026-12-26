@@ -1,4 +1,6 @@
 import type { ActivityPlayerView } from '@sistemazero/core/activity-attempts'
+import { Folha } from '@sistemazero/ui/kids/jogo'
+import { Recolhivel } from '../kids'
 
 export function ComputingAssessmentReview({ view }: { view: ActivityPlayerView }) {
   if (view.attempt.state !== 'completed' || view.content.assessmentSubject !== 'computacao')
@@ -32,30 +34,23 @@ export function ComputingAssessmentReview({ view }: { view: ActivityPlayerView }
   if (questions.length !== view.content.steps.length) return null
 
   return (
-    <section
-      aria-labelledby="resultado-computacao"
-      className="space-y-3 rounded-3xl border border-border p-4"
-    >
-      <h2 id="resultado-computacao" className="text-lg font-semibold">
-        Resultado do simulado
-      </h2>
+    <Folha titulo="Resultado do simulado">
       <p>
         Acertou {questions.filter(({ passed }) => passed).length} de {questions.length} questões.
       </p>
       {questions.map((question) => (
-        <details key={question.id} className="rounded-xl border border-border p-3">
-          <summary className="cursor-pointer">
-            {question.title} ·{' '}
-            {question.passed ? 'Acertou' : question.answer ? 'Para rever' : 'Em branco'}
-          </summary>
-          <div className="mt-2 space-y-1">
-            <p>{question.prompt}</p>
-            {question.answer ? <p>Sua resposta: {question.answer}</p> : null}
-            <p>Resposta certa: {question.correct}</p>
-            <p>{question.explanation}</p>
-          </div>
-        </details>
+        <Recolhivel
+          key={question.id}
+          emLinha
+          titulo={question.title}
+          conta={question.passed ? 'Acertou' : question.answer ? 'Para rever' : 'Em branco'}
+        >
+          <p>{question.prompt}</p>
+          {question.answer ? <p>Sua resposta: {question.answer}</p> : null}
+          <p>Resposta certa: {question.correct}</p>
+          <p>{question.explanation}</p>
+        </Recolhivel>
       ))}
-    </section>
+    </Folha>
   )
 }

@@ -1,12 +1,5 @@
 // Missão Órbita · Inventor · Intermediário
-const { title, label, games, evidence, msg, voicesChat, voiceCase } = roteiro
-const rep = (n, fn) => Array.from({ length: n }, (_, i) => fn(i)).join('')
-const icon = (k, cl = '') =>
-  '<svg class="ic ' +
-  cl +
-  '" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round">' +
-  icons[k] +
-  '</svg>'
+const { games, evidence, msg, voicesChat, voiceCase } = roteiro
 const svg = (box, v, cl = 'art') =>
   '<svg xmlns="http://www.w3.org/2000/svg" class="' +
   cl +
@@ -299,14 +292,6 @@ const face = (i) =>
     'face',
   )
 
-const root = document.querySelector('main'),
-  modal = document.querySelector('dialog')
-// Somente as tentativas confirmadas pela plataforma concedem estrelas.
-const notebook = initial.drafts.notebook ?? {}
-let persistent = initial.storage
-const clip = (v, max) => (typeof v === 'string' ? v.slice(0, max) : '')
-const pages = (value, n) => games.map((_, i) => clip(value?.[i], n))
-const integer = (n, min, max) => Number.isInteger(n) && n >= min && n <= max
 const historyOf = (value) => (Array.isArray(value) ? value.slice(-15).map((x) => clip(x, 160)) : [])
 const data = {
   stars: [...initial.stars],
@@ -404,322 +389,6 @@ function save() {
   })
 }
 
-let id = -1,
-  r = 0,
-  s = {},
-  tone = '',
-  say = '',
-  busy = false,
-  gen = 0,
-  bad = '',
-  keyboard = false,
-  studio = null,
-  voice = 0
-const total = () => data.stars.reduce((a, b) => a + b, 0),
-  row = () => games[id].rounds[r]
-const teto = games.length * 3
-const after = (i) =>
-  games.map((_, j) => (i + 1 + j) % games.length).find((n) => data.stars[n] < 3) ?? -1
-const esc = (t) =>
-  String(t)
-    .replaceAll('&', '&amp;')
-    .replaceAll('<', '&lt;')
-    .replaceAll('>', '&gt;')
-    .replaceAll('"', '&quot;')
-const btn = (k, label, html, cls = '', dis = false, extra = '') =>
-  '<button type="button" class="' +
-  cls +
-  '" data-go="' +
-  k +
-  '" aria-label="' +
-  esc(label) +
-  '" ' +
-  (dis ? 'disabled ' : '') +
-  extra +
-  '>' +
-  html +
-  '</button>'
-const tool = (k, l, ic, cl = '', off = false) =>
-  btn(k, l, icon(ic) + '<span>' + l + '</span>', cl, off)
-const choice = (k, l, on, cls = '', off = false, body = l) =>
-  btn(
-    k,
-    l,
-    body,
-    cls + (on ? ' on' : '') + (bad === k ? ' bad' : ''),
-    off,
-    'aria-pressed="' + !!on + '"',
-  )
-const star = (on) => icon('star', on ? 'gold' : '')
-const stars = (n, play = false) =>
-  '<div class="stars" role="img" aria-label="' +
-  n +
-  ' de 3 estrelas">' +
-  rep(3, (i) => '<i class="' + (play && i === n ? 'now' : '') + '">' + star(i < n) + '</i>') +
-  '</div>'
-const zap = (m = 'happy') => '<img class="zap" alt="Zappy" src="' + images[m] + '">'
-let resetUndo = null
-let speaking = false
-
-function voiceUI(v) {
-  speaking = v
-  document.querySelectorAll('.listen').forEach((b) => {
-    b.innerHTML = icon(v ? 'pause' : 'volume-2') + '<span>' + (v ? 'Parar' : 'Ouvir') + '</span>'
-    b.setAttribute('aria-label', v ? 'Parar narração' : 'Ouvir')
-  })
-}
-function hush() {
-  voice++
-  if (speaking) port.postMessage({ type: 'stopNarration' })
-  voiceUI(false)
-}
-function speak(...texts) {
-  if (!initial.narracao) return
-  hush()
-  voiceUI(true)
-  port.postMessage({ type: 'narrate', id: voice, texts })
-}
-// Ao abrir a rodada, a fala é curta. O botão Ouvir lê também as alternativas.
-function narration(completa = true) {
-  if (modal.open) return [games[id].ask]
-  if (id < 0)
-    return [title, total() === teto ? msg.finish : msg.intro, ...games.map((g) => g.title)]
-  if (s.won) return fala.ler(row()[1], say)
-  return fala.ler(
-    row()[0],
-    row()[1],
-    voiceCase[id * 3 + r],
-    completa && fala.opcoes(root.querySelector('.arena')),
-    say,
-  )
-}
-const listen = () =>
-  !initial.narracao ? '' : tool('listen', 'Ouvir', 'volume-2', 'sun listen', busy)
-const diaryBtn = () => tool('journal', 'Diário de testes', 'notebook-pen', 'journal', busy)
-function map() {
-  gen++
-  busy = false
-  resetUndo = null
-  id = -1
-  bad = ''
-  s = {}
-  hush()
-  const n = data.last,
-    all = total() === teto && !data.drafts[n],
-    a = all ? 0 : data.stars[n] < 3 || data.drafts[n] ? n : after(n),
-    nextRound = data.drafts[a]?.r ?? data.stars[a] % 3,
-    v = all ? 'Jogar de novo' : total() || data.drafts[n] ? 'Continuar' : 'Começar'
-  root.className = 'map'
-  root.innerHTML =
-    '<header><div class="heading">' +
-    btn('exit', 'Voltar à trilha', icon('arrow-left'), 'back') +
-    '<div class="title"><small>' +
-    label +
-    '</small><h1>' +
-    title +
-    '</h1></div></div>' +
-    btn(
-      'open:' + a,
-      v + ' ' + games[a].title + ', rodada ' + (nextRound + 1),
-      zap() +
-        '<div><small>' +
-        v +
-        ' · ' +
-        (data.drafts[a] || data.stars[a] % 3 ? 'Rodada ' + (nextRound + 1) : a + 1) +
-        '</small><strong>' +
-        games[a].title +
-        '</strong></div>' +
-        icon('arrow-right'),
-      'jump',
-    ) +
-    '<div class="tools"><b class="total">' +
-    star(true) +
-    total() +
-    ' / ' +
-    teto +
-    '</b>' +
-    diaryBtn() +
-    tool('adult', 'Para o adulto', 'users', 'adult') +
-    listen() +
-    '</div></header><section class="lanes">' +
-    games
-      .map((game, i) => {
-        const n = data.stars[i],
-          here = data.drafts[i]?.r ?? n % 3
-        return btn(
-          'open:' + i,
-          i + 1 + '. ' + game.title + ', ' + n + ' de 3 estrelas. ' + game.stops.join(', '),
-          badge(i) +
-            '<div class="name"><small>' +
-            game.area +
-            '</small><strong>' +
-            game.title +
-            '</strong></div><div class="trail">' +
-            game.stops
-              .map(
-                (t, j) =>
-                  '<div class="stop ' +
-                  (j === here && a === i && !all ? 'here' : n > j ? 'passed' : '') +
-                  '"><i>' +
-                  icon(n > j && !(j === here && a === i && !all) ? 'check' : game.icons[j]) +
-                  '<b>' +
-                  (j + 1) +
-                  '</b></i><span>' +
-                  t +
-                  '</span></div>',
-              )
-              .join('') +
-            '</div>' +
-            stars(n) +
-            icon('chevron-right', 'nextIcon'),
-          'lane lane' + i + (a === i && !all ? ' active' : ''),
-        )
-      })
-      .join('') +
-    '</section>'
-}
-function persist() {
-  if (!s.won) {
-    data.last = id
-    data.drafts[id] = { r, s: { ...s } }
-    save()
-  }
-}
-function enter(n) {
-  id = n
-  const d = data.drafts[n]
-  r = data.stars[n] % 3
-  if (data.stars[n] === 3 && d && [0, 1, 2].includes(d.r)) r = d.r
-  start(d?.r === r ? d.s : null)
-}
-function start(state, silent = false) {
-  gen++
-  busy = false
-  hush()
-  resetUndo = null
-  bad = tone = ''
-  say = row()[1]
-  s = { ...(novas.tem(id) ? novas.estado() : fresh()), ...state }
-  if (id === 1 && r === 2 && s.loads[1] !== 0) {
-    s.loads[1] = 0
-    s.step = 0
-    s.tested = false
-  }
-  persist()
-  render()
-  if (keyboard) {
-    const h = root.querySelector('h2')
-    ;(h.offsetHeight ? h : root.querySelector('.back')).focus()
-  }
-  if (!silent && data.auto) speak(...narration(false))
-}
-function render() {
-  const prev = document.activeElement?.dataset.go,
-    win = s.won,
-    g = games[id]
-  const canInspect = !busy && !pending && s.tested && (id === 0 || (id === 1 && r > 0))
-  const instructions = win ? (r === 2 ? 'Ver conquista' : 'Continuar') : action()
-  root.className = 'play mission m' + id + ' r' + r + (win ? ' won' : '')
-  root.innerHTML =
-    '<header>' +
-    btn('map', 'Voltar ao mapa', icon('arrow-left'), 'back', saving) +
-    '<div class="tag"><b>' +
-    (id + 1) +
-    '</b><div><small>' +
-    label +
-    '</small><h1>' +
-    g.title +
-    '</h1></div></div>' +
-    stars(r + (win ? 1 : 0), !win) +
-    '<div class="tools">' +
-    diaryBtn() +
-    tool('adult', 'Para o adulto', 'users', 'adult') +
-    listen() +
-    '</div></header><div class="say">' +
-    zap(win ? 'celebrating' : tone ? 'thinking' : 'speaking') +
-    '<div class="bubble ' +
-    tone +
-    '">' +
-    fala.balao(row()[1], say, tone) +
-    '</div></div><section class="stage"><div class="stageTitle"><h2 tabindex="-1">' +
-    row()[0] +
-    '</h2>' +
-    (canInspect ? tool('inspect', 'Passo a passo', 'step-forward', 'traceBtn') : '') +
-    '</div><div class="arena">' +
-    scene() +
-    '</div></section><footer>' +
-    (pending
-      ? tool('retry', saving ? 'Guardando…' : 'Tentar de novo', 'rotate-ccw', 'main', saving)
-      : (win
-          ? id === 0 && r === 2
-            ? tool('lab', 'Laboratório', 'flask-conical')
-            : id === 3 && r === 2
-              ? tool('files', 'Baixar', 'download')
-              : ''
-          : tool('hint', 'Dica', 'lightbulb', 'sun', busy) +
-            tool('exemplo', 'Ver exemplo', 'play', 'recover', busy) +
-            (resetUndo
-              ? tool('recover', 'Desfazer', 'undo-2', 'recover')
-              : btn(
-                  'reset',
-                  'Reiniciar rodada',
-                  icon('rotate-ccw'),
-                  'reset',
-                  busy,
-                  'title="Reiniciar rodada"',
-                ))) +
-        tool(
-          win ? 'next' : 'check',
-          instructions,
-          win ? 'arrow-right' : actionIcon(),
-          'main',
-          busy,
-        )) +
-    '</footer>'
-  if (pending)
-    for (const b of root.querySelectorAll(
-      'button:not([data-go=retry]):not([data-go=map]):not([data-go=listen])',
-    ))
-      b.disabled = true
-  if (win || busy || pending)
-    for (const b of root.querySelectorAll('.arena button')) b.disabled = true
-  if (speaking) voiceUI(true)
-  fit()
-  if (keyboard && !busy) {
-    const target = prev?.startsWith('add:')
-      ? !fullProgram()
-        ? '.library button:enabled'
-        : '.main:enabled'
-      : prev === 'simulate' && s.tested
-        ? '.line:enabled'
-        : null
-    const el =
-      root.querySelector(win ? '.main' : '.bad:enabled') ||
-      (target && root.querySelector(target)) ||
-      root.querySelector('[data-go="' + prev + '"]:enabled') ||
-      root.querySelector('.arena button:enabled')
-    el?.focus({ preventScroll: true })
-    if (el?.closest('.arena')) el.scrollIntoView({ block: 'nearest' })
-  }
-}
-function tell(t, kind = 'tip', mark = '') {
-  say = t
-  tone = kind
-  bad = mark
-  render()
-  if (data.auto && t !== msg.run) speak(...[].concat(t))
-}
-const exemplo = () => games[id].exemplos[r]
-const engano = (t) => fala.engano(id + '.' + r, t, row()[2], exemplo())
-function log(ok, t) {
-  data.log.push({ id, r, ok, t, move: describe() })
-  data.log = data.log.slice(-90)
-  save()
-}
-function fail(t, k = '') {
-  log(false, t)
-  tell(engano(t), 'oops', k)
-}
 // Converte as ações em respostas do manifesto sem transmitir os textos do aluno.
 const passwords = ['rex2015', 'nave-tambor-verde-82', 'A mesma do outro jogo']
 function answer(i, j, state) {
@@ -770,498 +439,6 @@ function answer(i, j, state) {
       throw Error('Jogo desconhecido')
   }
 }
-let pending = null,
-  saving = false
-function win() {
-  if (data.stars[id] > r) return award()
-  pending = { type: 'submit', game: id, round: r, answer: answer(id, r, s), helped: !!s.helped }
-  submit()
-}
-function submit() {
-  saving = true
-  busy = true
-  say = 'Guardando a estrela…'
-  tone = bad = ''
-  render()
-  port.postMessage(pending)
-}
-port.onmessage = ({ data: reply }) => {
-  if (reply.type === 'voice') {
-    if (reply.id === voice && reply.done) voiceUI(false)
-    return
-  }
-  if (reply.type === 'storage') {
-    persistent = false
-    return
-  }
-  if (reply.type === 'bncc') {
-    if (!modal.open || !modal.classList.contains('matrix')) return
-    const message = modal.querySelector('p')
-    if (!reply.html) {
-      message.textContent = 'Não foi possível abrir a conferência agora.'
-      return
-    }
-    const frame = document.createElement('iframe')
-    frame.title = 'Conferência da BNCC'
-    frame.setAttribute('sandbox', 'allow-scripts')
-    frame.srcdoc = reply.html
-      .replace('/*fontes*/', () => document.getElementById('fontes').textContent)
-      .replace('<html lang="pt-BR">', '<html lang="pt-BR" data-faixa="orbita">')
-    message.replaceWith(frame)
-    return
-  }
-  if (!saving || reply.game !== id || reply.round !== r) return
-  busy = saving = false
-  if (reply.saved) {
-    pending = null
-    award()
-  } else if (reply.invalid) {
-    pending = null
-    start({ helped: s.helped }, true)
-    tell('O jogo mudou. Vamos refazer esta rodada?', 'oops')
-  } else {
-    tell('Não consegui guardar a estrela. Vamos tentar de novo?', 'oops')
-    if (keyboard) root.querySelector('[data-go=retry]').focus()
-  }
-}
-function coverage() {
-  modal.className = 'matrix'
-  modal.setAttribute('aria-label', 'Conferência da BNCC')
-  modal.innerHTML =
-    btn('adult', 'Voltar para o adulto', icon('arrow-left') + 'Para o adulto', 'backAdult') +
-    '<p>Abrindo a conferência…</p>'
-  modal.scrollTop = 0
-  port.postMessage({ type: 'bncc' })
-}
-window.addEventListener('message', (event) => {
-  if (
-    modal.open &&
-    modal.className === 'matrix' &&
-    event.source === modal.querySelector('iframe')?.contentWindow &&
-    event.data?.type === 'observacoes'
-  )
-    port.postMessage({ type: 'observacoes', text: event.data.text })
-})
-function award() {
-  s.won = true
-  data.stars[id] = Math.max(data.stars[id], r + 1)
-  if (!id && r === 1) data.method = s.picks[0]
-  delete data.drafts[id]
-  if (data.stars[id] === 3 && r < 2) data.drafts[id] = { r: r + 1, s: null }
-  log(true, row()[3])
-  tell(row()[3], 'yes')
-}
-async function animate(fn, count, done, ms = 430) {
-  const tag = ++gen
-  busy = true
-  bad = ''
-  tone = ''
-  say = msg.run
-  render()
-  for (let i = 0; i < count; i++) {
-    await new Promise((resolve) =>
-      setTimeout(resolve, matchMedia('(prefers-reduced-motion: reduce)').matches ? 65 : ms),
-    )
-    if (tag !== gen) return
-    fn(i)
-    render()
-  }
-  busy = false
-  persist()
-  done()
-}
-function act(cmd) {
-  const [k, a, b] = cmd.split(':')
-  if (saving) return
-  if (pending) {
-    if (k === 'retry') return submit()
-    if (k !== 'map' && k !== 'listen') return
-    if (k === 'map') pending = null
-  }
-  if (k === 'exit') return port.postMessage({ type: 'exit' })
-  if (k === 'listen') return speaking ? hush() : speak(...narration())
-  hush()
-  if (modal.open) return dialogAction(k, +a, +b)
-  if (k === 'map') {
-    const n = id
-    map()
-    if (keyboard) root.querySelector('.lane' + n).focus()
-    return
-  }
-  if (busy) return
-  if (k === 'open') return enter(+a)
-  if (k === 'journal' || k === 'adult' || k === 'lab' || k === 'inspect' || k === 'records')
-    return show(k)
-  if (k === 'files') return getZip()
-  if (id < 0) return
-  if (s.won) {
-    if (k === 'next') {
-      if (r === 2) return show('prize')
-      r++
-      start()
-    }
-    return
-  }
-  if (k === 'recover' && resetUndo)
-    return start({ ...resetUndo, helped: s.helped || resetUndo.helped })
-  if (k === 'reset') {
-    const old = s
-    start({ helped: s.helped }, true)
-    resetUndo = old
-    tell(msg.restart, 'info')
-    return
-  }
-  if (k === 'hint') {
-    s.helped = true
-    persist()
-    return tell(row()[2], 'tip', bad)
-  }
-  if (k === 'exemplo') {
-    s.helped = true
-    persist()
-    return tell(exemplo(), 'tip', bad)
-  }
-  if (k === 'check') {
-    if (!ready()) return tell(falta(), 'info')
-    resetUndo = null
-    check()
-    return
-  }
-  resetUndo = null
-  tone = bad = ''
-  say = row()[1]
-  if (move(k, +a, +b)) return
-  persist()
-  render()
-  if (data.auto && say !== row()[1]) speak(say)
-}
-document.addEventListener('pointerdown', () => (keyboard = false))
-document.addEventListener('keydown', (e) => {
-  keyboard = true
-  if (e.key === 'Escape' && !modal.open && id >= 0) act('map')
-})
-document.addEventListener('click', (e) => {
-  const b = e.target.closest('button[data-go]')
-  if (b && !b.disabled) act(b.dataset.go)
-})
-modal.oncancel = (e) => {
-  e.preventDefault()
-  act('close')
-}
-function fit() {
-  const a = root.querySelector('.arena')
-  if (!a) return
-  let z = 1
-  a.style.removeProperty('--fit')
-  for (let i = 0; i < 5; i++) {
-    const excess = a.scrollHeight - a.clientHeight
-    if (excess < 2 || z <= 0.77) break
-    z = Math.max(0.77, (z * a.clientHeight) / (a.scrollHeight + 3))
-    a.style.setProperty('--fit', z)
-  }
-}
-window.addEventListener('resize', fit)
-document.fonts.ready.then(fit)
-
-let returnTo = ''
-function show(mode) {
-  hush()
-  const back = btn('close', 'Fechar', icon('x'), 'close')
-  let html = '',
-    name = ''
-  if (mode === 'inspect') {
-    name = 'Passo a passo'
-    if (!studio) studio = { pos: 0, frames: traceFrames() }
-    html = inspectBody()
-  }
-  if (mode === 'records') {
-    name = 'Minha própria busca'
-    if (!studio)
-      studio = {
-        item: 'Sensor',
-        val: 2,
-        key: 'D4',
-        rows: codes.map((code, i) => ({ code, name: names[i], val: [6, 0, 6][i] })),
-      }
-    html = labRecords()
-  }
-  if (mode === 'prize') {
-    const n = after(id)
-    name = total() === teto ? 'Missão completa!' : 'Atividade concluída!'
-    html =
-      zap('celebrating') +
-      '<h2>' +
-      name +
-      '</h2>' +
-      stars(3) +
-      '<p>' +
-      games[id].title +
-      ' · ' +
-      total() +
-      ' de ' +
-      teto +
-      ' estrelas</p><div class="ask"><b>Desafio para explicar</b><p>' +
-      games[id].ask +
-      '</p>' +
-      listen() +
-      '<label>Minha explicação <span>· opcional</span><textarea class="response" rows="2" maxlength="420" placeholder="Eu testaria…">' +
-      esc(data.answers[id] ?? '') +
-      '</textarea></label><small>' +
-      (persistent ? 'Fica no diário deste navegador.' : 'Disponível nesta sessão.') +
-      '</small></div>' +
-      (id === 0
-        ? tool('lab', 'Testar outro percurso', 'flask-conical', 'extra')
-        : id === 3
-          ? tool('files', 'Baixar o pacote', 'download', 'extra')
-          : id === 1
-            ? tool('records', 'Criar e buscar fichas', 'search-code', 'extra')
-            : '') +
-      '<div class="actions">' +
-      tool('home', 'Mapa', 'layout-grid') +
-      tool(
-        n < 0 ? 'journal' : 'open:' + n,
-        n < 0 ? 'Meu diário' : 'Próxima atividade',
-        n < 0 ? 'notebook-pen' : 'arrow-right',
-        'main',
-      ) +
-      '</div>'
-  }
-  if (mode === 'adult') {
-    name = 'Missão Órbita'
-    html =
-      '<small>' +
-      label +
-      '</small><h2>' +
-      name +
-      '</h2><p>11 e 12 anos · ' +
-      games.length +
-      ' atividades · ' +
-      teto +
-      ' rodadas</p>' +
-      (initial.narracao
-        ? '<label><input type="checkbox" ' +
-          (data.auto ? 'checked' : '') +
-          '> Narrar as rodadas automaticamente</label>'
-        : '') +
-      '<p>Antes de testar, peça uma previsão. Depois comparem o que aconteceu com o esperado e identifiquem o primeiro ponto de diferença. Usem o diário para explicar a mudança.</p>' +
-      tool('bncc', 'Conferir as habilidades da BNCC', 'book-open') +
-      games
-        .map(
-          (v, i) =>
-            '<details><summary>' +
-            (i + 1) +
-            '. ' +
-            v.title +
-            ' · ' +
-            data.stars[i] +
-            '/3</summary><b>' +
-            v.bncc +
-            '</b><p>' +
-            v.adult +
-            '</p><ol>' +
-            evidence[i].map((t) => '<li>' + t + '</li>').join('') +
-            '</ol><p>' +
-            v.ask +
-            '</p></details>',
-        )
-        .join('') +
-      '<p>Os arquivos são fictícios. A compactação é feita no aparelho. A nuvem, a conta e o grupo são simulados. Na última atividade, converse sobre o caso com a criança sem pedir relatos pessoais.</p><p>' +
-      (persistent
-        ? 'As estrelas ficam na conta. Rascunhos e diário ficam neste navegador.'
-        : 'As estrelas ficam na conta. Baixe o diário antes de sair.') +
-      '</p>' +
-      tool('lab', 'Laboratório de moedas', 'flask-conical', 'extra') +
-      tool('records', 'Criar e buscar fichas', 'search-code', 'extra') +
-      tool('journal', 'Diário de testes', 'notebook-pen', 'extra') +
-      (data.stars[3] === 3 ? tool('files', 'Baixar o pacote', 'download', 'extra') : '') +
-      tool('close', 'Voltar', 'arrow-left', 'main')
-  }
-  if (mode === 'journal') {
-    name = 'Diário de testes'
-    const idx = id < 0 ? data.last : id
-    html =
-      '<small>Missão Órbita · ' +
-      total() +
-      ' de ' +
-      teto +
-      ' estrelas</small><h2>' +
-      name +
-      '</h2><p>Anote sua hipótese e compare com o resultado. Evite dados pessoais. ' +
-      (persistent
-        ? 'O diário fica neste navegador.'
-        : 'Baixe o diário antes de fechar esta página.') +
-      '</p><label>Atividade<select>' +
-      games
-        .map(
-          (v, i) =>
-            '<option value="' +
-            i +
-            '" ' +
-            (i === idx ? 'selected' : '') +
-            '>' +
-            v.title +
-            '</option>',
-        )
-        .join('') +
-      '</select></label><div id="pages"></div><div class="actions">' +
-      tool('export', 'Baixar diário', 'download') +
-      tool('close', 'Voltar', 'arrow-left', 'main') +
-      '</div>'
-  }
-  if (mode === 'lab') {
-    name = 'Laboratório de moedas'
-    if (!studio) studio = { list: [], rule: data.method, guess: '', ran: false }
-    html = labBody(studio)
-  }
-  const scroll = modal.open && modal.className === mode ? modal.scrollTop : 0
-  modal.className = mode
-  modal.setAttribute('aria-label', name)
-  modal.innerHTML = back + html
-  if (!modal.open) modal.showModal()
-  modal.scrollTop = scroll
-  if (keyboard && !['lab', 'inspect', 'records'].includes(mode))
-    modal.querySelector('.close').focus({ preventScroll: true })
-  if (mode === 'adult' && initial.narracao)
-    modal.querySelector('input').onchange = (e) => {
-      data.auto = e.target.checked
-      save()
-    }
-  if (mode === 'prize') {
-    modal.querySelector('.response').oninput = (e) => {
-      data.answers[id] = e.target.value
-      save()
-    }
-    if (data.auto) speak(games[id].ask)
-  }
-  if (mode === 'journal') {
-    const select = modal.querySelector('select')
-    select.onchange = () => pageOf(+select.value)
-    pageOf(+select.value)
-  }
-  if (mode === 'records')
-    modal.querySelector('#request').onchange = () => {
-      modal.querySelector('.note').textContent = 'Toque em Buscar para consultar este código.'
-      modal.querySelector('.note').classList.remove('signal')
-      modal.querySelector('.found')?.classList.remove('found')
-    }
-  if (mode === 'lab')
-    modal.querySelector('input').oninput = (e) => {
-      studio.guess = e.target.value = e.target.value.replace(/[^0-9]/g, '')
-    }
-}
-function pageOf(i) {
-  const items = data.log.filter((v) => v.id === i).reverse()
-  modal.querySelector('#pages').innerHTML =
-    (data.stars[i] === 3
-      ? '<details class="reflection"><summary>Minha explicação</summary><label>' +
-        games[i].ask +
-        '<textarea class="answer" maxlength="420" rows="2">' +
-        esc(data.answers[i] || '') +
-        '</textarea></label></details>'
-      : '') +
-    (i === 1 && data.lookups?.length
-      ? '<details><summary>Laboratório · ' +
-        data.lookups.length +
-        ' buscas</summary>' +
-        data.lookups
-          .slice()
-          .reverse()
-          .map((x) => '<p>' + esc(x) + '</p>')
-          .join('') +
-        '</details>'
-      : '') +
-    (i === 0 && data.experiments.length
-      ? '<details><summary>Laboratório · ' +
-        data.experiments.length +
-        ' testes</summary>' +
-        data.experiments
-          .slice()
-          .reverse()
-          .map((x) => '<p>' + esc(x) + '</p>')
-          .join('') +
-        '</details>'
-      : '') +
-    '<label>O que testei? O que mudaria?<textarea rows="3" maxlength="500" placeholder="Achei que… Quando testei…">' +
-    esc(data.notes[i] || '') +
-    '</textarea></label><div class="entries">' +
-    (items
-      .map(
-        (v) =>
-          '<article class="' +
-          (v.ok ? 'good' : '') +
-          '"><b>Rodada ' +
-          (v.r + 1) +
-          ' · ' +
-          (v.ok ? 'Concluída' : 'Rever') +
-          '</b><p>' +
-          esc(v.move) +
-          '</p><span>' +
-          esc(v.t) +
-          '</span></article>',
-      )
-      .join('') || '<p>As tentativas desta atividade vão aparecer aqui.</p>') +
-    '</div>'
-  if (modal.querySelector('.answer'))
-    modal.querySelector('.answer').oninput = (e) => {
-      data.answers[i] = e.target.value
-      save()
-    }
-  modal.querySelector('textarea:not(.answer)').oninput = (e) => {
-    data.notes[i] = e.target.value
-    save()
-  }
-}
-
-function saveJournal() {
-  const lines = [label, title, total() + ' de ' + teto + ' estrelas']
-  games.forEach((v, i) => {
-    lines.push('', v.title, data.notes[i] || '')
-    if (data.answers[i]) lines.push(v.ask, data.answers[i])
-    if (i === 1 && data.lookups?.length) lines.push('Buscas de fichas', ...data.lookups)
-    if (i === 0 && data.experiments.length) lines.push('Laboratório de moedas', ...data.experiments)
-    for (const t of data.log.filter((t) => t.id === i))
-      lines.push('Rodada ' + (t.r + 1) + ' · ' + (t.ok ? 'Concluída' : 'Rever'), t.move, t.t)
-  })
-  port.postMessage({ type: 'diario', text: lines.join('\n') })
-}
-function dialogAction(k, a) {
-  const prev = modal.className
-  if (k === 'bncc') return coverage()
-  if (prev === 'matrix') return show('adult')
-  if (k === 'export') return saveJournal()
-  if (k === 'files') return getZip()
-  if (k === 'lab' || k === 'journal' || k === 'records') {
-    returnTo = prev
-    return show(k)
-  }
-  if (k === 'home' || k === 'close' || k === 'open') {
-    modal.close()
-    studio = null
-    if (returnTo) {
-      const prev = returnTo
-      returnTo = ''
-      return show(prev)
-    }
-    if (k === 'open') return enter(a)
-    if (prev === 'prize') return map()
-    return
-  }
-  if (prev === 'inspect' || prev === 'records') {
-    if (prev === 'inspect') {
-      studio.pos += k === 'nextFrame' ? 1 : -1
-      show('inspect')
-    } else recordMove(k)
-    if (keyboard)
-      (
-        modal.querySelector('[data-go="' + k + '"]:enabled') ||
-        modal.querySelector('[data-go="prevFrame"]:enabled') ||
-        modal.querySelector('.close')
-      ).focus()
-    return
-  }
-  if (studio) labMove(k, a)
-}
-
 function traceFrames() {
   if (!id) {
     const rule = !r ? 2 : r === 2 ? data.method : s.list[2] === 1 ? 0 : s.list[2] === 3 ? 1 : 2
@@ -1347,26 +524,13 @@ function readout(a, b, c) {
     '</div>'
   )
 }
-function inspectBody() {
-  const { frames, pos } = studio
-  return (
-    '<small>' +
-    games[id].title +
-    '</small><h2>Passo a passo</h2><div aria-live="polite">' +
-    frames[pos] +
-    '</div><div class="actions">' +
-    tool('prevFrame', 'Anterior', 'arrow-left', '', !pos) +
-    '<strong>' +
-    (pos + 1) +
-    ' / ' +
-    frames.length +
-    '</strong>' +
-    tool('nextFrame', 'Próximo', 'arrow-right', 'main', pos === frames.length - 1) +
-    '</div>' +
-    tool('close', 'Voltar à rodada', 'undo-2', 'extra')
-  )
-}
-function labRecords() {
+function minhaBusca() {
+  studio ??= {
+    item: 'Sensor',
+    val: 2,
+    key: 'D4',
+    rows: codes.map((code, i) => ({ code, name: names[i], val: [6, 0, 6][i] })),
+  }
   const x = studio
   const cards = x.rows
     .map(
@@ -1386,39 +550,41 @@ function labRecords() {
         '</b></div>',
     )
     .join('')
-  return (
-    '<small>Fichas de missão</small><h2>Minha própria busca</h2><p>Crie uma ficha D4, mude a ordem e veja onde o programa encontra o código.</p><div class="labrow head"><b>Nº</b><b>Cód.</b><b>Item</b><b>Carga</b><b></b></div>' +
-    cards +
-    '<div class="recordform"><label>Item de D4<select id="newItem">' +
-    ['Bateria', 'Rádio', 'Sensor']
-      .map((n) => '<option ' + (x.item === n ? 'selected' : '') + '>' + n + '</option>')
-      .join('') +
-    '</select></label><label>Carga<select id="newLoad">' +
-    rep(9, (n) => '<option ' + (x.val === n ? 'selected' : '') + '>' + n + '</option>') +
-    '</select></label>' +
-    tool('saveRecord', x.rows.length === 4 ? 'Atualizar' : 'Criar D4', 'plus') +
-    '</div><div class="actions">' +
-    tool('mix', 'Mudar ordem', 'arrow-right-left') +
-    '<select aria-label="Código a procurar" id="request">' +
-    ['D4', 'A1', 'C3', 'B2', 'Z9']
-      .map((k) => '<option ' + (k === x.key ? 'selected' : '') + '>' + k + '</option>')
-      .join('') +
-    '</select>' +
-    tool('trySearch', 'Buscar', 'search', 'main') +
-    '</div><div role="status">' +
-    note(
-      x.result
-        ? x.result.text
-        : x.rows.length === 4
-          ? 'Ficha salva. Busque pelo código ou mude a ordem.'
-          : 'Experimente buscar D4 antes e depois de criar a ficha.',
-      x.result?.index >= 0 ? 'signal' : '',
-    ) +
-    '</div>' +
-    tool('close', 'Voltar', 'arrow-left')
-  )
+  return {
+    largura: 'larga',
+    titulo: 'Minha própria busca',
+    frase: 'Crie uma ficha D4, mude a ordem e veja onde o programa encontra o código.',
+    cru:
+      '<div class="labrow head"><b>Nº</b><b>Cód.</b><b>Item</b><b>Carga</b><b></b></div>' +
+      cards +
+      '<div class="recordform"><label>Item de D4<select id="newItem">' +
+      ['Bateria', 'Rádio', 'Sensor']
+        .map((n) => '<option ' + (x.item === n ? 'selected' : '') + '>' + n + '</option>')
+        .join('') +
+      '</select></label><label>Carga<select id="newLoad">' +
+      rep(9, (n) => '<option ' + (x.val === n ? 'selected' : '') + '>' + n + '</option>') +
+      '</select></label>' +
+      tool('saveRecord', x.rows.length === 4 ? 'Atualizar' : 'Criar D4', 'plus') +
+      '</div><div class="actions">' +
+      tool('mix', 'Mudar ordem', 'arrow-right-left') +
+      '<select aria-label="Código a procurar" id="request">' +
+      ['D4', 'A1', 'C3', 'B2', 'Z9']
+        .map((k) => '<option ' + (k === x.key ? 'selected' : '') + '>' + k + '</option>')
+        .join('') +
+      '</select></div><div role="status">' +
+      note(
+        x.result
+          ? x.result.text
+          : x.rows.length === 4
+            ? 'Ficha salva. Busque pelo código ou mude a ordem.'
+            : 'Experimente buscar D4 antes e depois de criar a ficha.',
+        x.result?.index >= 0 ? 'signal' : '',
+      ) +
+      '</div>',
+    acoes: [botao('trySearch', 'Buscar', 'search', { papel: 'terminar' })],
+  }
 }
-function recordMove(k) {
+function mexerNasFichas(k) {
   const x = studio
   x.item = modal.querySelector('#newItem').value
   x.val = +modal.querySelector('#newLoad').value
@@ -1485,7 +651,13 @@ const group = (n, t, names, cls = '', off = false) =>
   '</div></div>'
 const pill = (k, l, ic, off = false) => tool(k, l, ic, 'step', off)
 const chat = (i, name, t) =>
-  '<div class="chat">' + face(i) + '<div><b>' + name + '</b><p>' + t + '</p></div></div>'
+  '<div class="chat">' +
+  (people.includes(name) ? rosto(name) : face(i)) +
+  '<div><b>' +
+  name +
+  '</b><p>' +
+  t +
+  '</p></div></div>'
 const toggle = (arr, n) => {
   const j = arr.indexOf(n)
   if (j >= 0) arr.splice(j, 1)
@@ -1779,7 +951,7 @@ const nodeFace = (i) =>
             rect(24, 41, 16, 3, 1, dark),
           'face',
         )
-      : face([3, 0, 4, 1][i])
+      : rosto(people[i])
 const people = ['Debinha', 'Dedé', 'Helena', 'Júlio', 'Zappy', 'Robô'],
   links = [
     [0, 1],
@@ -2170,8 +1342,11 @@ function social() {
         (a === -1
           ? icon('message-square-text')
           : a === 0
-            ? face(3)
-            : [3, 0, 4, 5].map(face).join('')) +
+            ? rosto('Debinha')
+            : people
+                .slice(0, 4)
+                .map((nome) => rosto(nome))
+                .join('')) +
         '<b>' +
         (['Debinha · particular', 'Grupo da missão'][a] || 'Prévia do recado') +
         '</b></div>' +
@@ -2226,50 +1401,54 @@ function social() {
       ),
   )
 }
-function labBody(x) {
-  const rows = collect(x.list, x.rule),
-    last = rows.at(-1)?.score
-  return (
-    '<small>' +
-    title +
-    '</small><h2>Laboratório de moedas</h2><p>Monte um percurso com até seis contatos. Repita letras para passar na mesma moeda. Preveja o total antes de testar.</p><div class="actions">' +
-    ['A', 'B', 'C'].map((l, i) => tool('insert:' + i, l, 'plus', '', x.list.length >= 6)).join('') +
-    tool('undo', 'Desfazer', 'undo-2', '', !x.list.length) +
-    '</div>' +
-    note(x.list.join(' → ') || 'Adicione uma moeda.') +
-    '<div class="actions">' +
-    methods.map((v, i) => choice('rule:' + i, v, x.rule === i)).join('') +
-    '</div><label class="predict">Previsão <input inputmode="numeric" maxlength="1" value="' +
-    esc(x.guess) +
-    '" ' +
-    (x.ran ? 'readonly' : '') +
-    '></label>' +
-    (x.ran
-      ? note(
-          'Totais · ' +
-            rows.map((z) => z.score).join(' → ') +
-            '<br>' +
-            (+x.guess === last
-              ? 'Sua previsão bateu!'
-              : 'Compare com a previsão de ' + esc(x.guess) + '.'),
-          'signal',
-        )
-      : '') +
-    '<div class="actions">' +
-    tool('close', 'Voltar', 'arrow-left') +
-    tool('runLab', x.ran ? 'Novo teste' : 'Testar', 'play', 'main', !x.list.length) +
-    '</div>'
-  )
+function laboratorioDeMoedas() {
+  studio ??= { list: [], rule: data.method, guess: '', ran: false }
+  const x = studio,
+    rows = collect(x.list, x.rule)
+  return {
+    largura: 'larga',
+    titulo: 'Laboratório de moedas',
+    frase:
+      'Monte um percurso com até seis contatos. Repita letras para passar na mesma moeda. Preveja o total antes de testar.',
+    cru:
+      '<div class="actions">' +
+      ['A', 'B', 'C']
+        .map((l, i) => tool('insert:' + i, l, 'plus', '', x.list.length >= 6))
+        .join('') +
+      tool('undo', 'Tirar a última', 'undo-2', '', !x.list.length) +
+      '</div>' +
+      note(x.list.join(' → ') || 'Adicione uma moeda.') +
+      '<div class="actions">' +
+      methods.map((v, i) => choice('rule:' + i, v, x.rule === i)).join('') +
+      '</div>' +
+      previsao('Previsão', 1, x.ran) +
+      '<div role="status">' +
+      (x.ran
+        ? note(
+            'Totais · ' +
+              rows.map((z) => z.score).join(' → ') +
+              '<br>' +
+              (+x.guess === rows.at(-1).score
+                ? 'Sua previsão bateu!'
+                : 'Compare com a previsão de ' + esc(x.guess) + '.'),
+            'signal',
+          )
+        : '') +
+      '</div>',
+    acoes: [
+      botao('runLab', x.ran ? 'Novo teste' : 'Testar', 'play', {
+        papel: 'terminar',
+        desligado: !x.list.length,
+      }),
+    ],
+  }
 }
-function labMove(k, a) {
+function mexerNasMoedas(k, a) {
   const x = studio
-  if (k === 'runLab' && x.ran) {
-    x.guess = ''
-    x.ran = false
-  } else if (k === 'runLab') {
+  if (k === 'runLab' && !x.ran) {
     if (!x.guess) {
       modal.querySelector('input').focus()
-      return
+      return true
     }
     x.ran = true
     data.experiments.push(
@@ -2291,11 +1470,7 @@ function labMove(k, a) {
     if (k === 'rule') x.rule = a
   }
   show('lab')
-  if (keyboard)
-    (
-      modal.querySelector('[data-go="' + k + (Number.isNaN(a) ? '' : ':' + a) + '"]:enabled') ||
-      modal.querySelector('input')
-    ).focus()
+  return false
 }
 
 // Os desenhos das rodadas descritas no roteiro (`telas`, em `computacao-comum/rodadas.js`).
@@ -2582,7 +1757,7 @@ const action = () =>
   novas.tem(id)
     ? novas.acao()
     : id < 2 && r
-      ? 'Executar'
+      ? 'Testar'
       : id === 2 && r === 2
         ? 'Retirar e conferir'
         : id === 3 && r === 1
@@ -2593,7 +1768,7 @@ const action = () =>
 const actionIcon = () =>
   novas.tem(id)
     ? novas.icone()
-    : action() === 'Executar'
+    : action() === 'Testar'
       ? 'play'
       : id === 3 && r === 1
         ? 'cloud-upload'
@@ -2883,5 +2058,80 @@ function describe() {
     ? [...s.list.map((i) => (id === 4 ? warning : events)[i]), selected].filter(Boolean).join(' · ')
     : selected
 }
-restore()
-map()
+
+// O que este nível tem de seu na tela comum (`computacao-comum/tela.js`).
+Object.assign(nivel, {
+  classe: () => 'mission m' + id + ' r' + r,
+  noPalco: () =>
+    s.tested && (id === 0 || (id === 1 && r > 0))
+      ? [['inspect', 'Passo a passo', 'step-forward']]
+      : [],
+  depois: () =>
+    r < 2
+      ? []
+      : id === 0
+        ? [botao('lab', 'Laboratório', 'flask-conical')]
+        : id === 3
+          ? [botao('files', 'Baixar', 'download')]
+          : [],
+  noFim: () =>
+    id === 0
+      ? [botao('lab', 'Testar outro percurso', 'flask-conical')]
+      : id === 1
+        ? [botao('records', 'Criar e buscar fichas', 'search-code')]
+        : id === 3
+          ? [botao('files', 'Baixar o pacote', 'download')]
+          : [],
+  comando(k) {
+    if (k !== 'files') return false
+    getZip()
+    return true
+  },
+  naJanela: (k, a) => (janela === 'records' ? mexerNasFichas(k) : mexerNasMoedas(k, a)),
+  aoAbrir() {
+    if (id !== 1 || r !== 2 || s.loads[1] === 0) return
+    s.loads[1] = 0
+    s.step = 0
+    s.tested = false
+  },
+  aoGanhar() {
+    if (!id && r === 1) data.method = s.picks[0]
+  },
+  leitura: () => voiceCase[id * 3 + r],
+  quadros: traceFrames,
+  foco: (antes) =>
+    antes.startsWith('add:')
+      ? fullProgram()
+        ? '.main:enabled'
+        : '.library button:enabled'
+      : antes === 'simulate' && s.tested
+        ? '.line:enabled'
+        : null,
+  noDiario: (i) =>
+    [
+      { nome: 'Laboratório de moedas', linhas: i === 0 ? data.experiments : [] },
+      { nome: 'Buscas de fichas', linhas: i === 1 ? (data.lookups ?? []) : [] },
+    ].filter(({ linhas }) => linhas.length),
+  adulto: {
+    ...nivel.adulto,
+    notas: [
+      'Os arquivos são fictícios. A compactação é feita no aparelho. A nuvem, a conta e o grupo são simulados. Na última atividade, converse sobre o caso com a criança sem pedir relatos pessoais.',
+    ],
+    botoes: () => [
+      botao('lab', 'Laboratório de moedas', 'flask-conical'),
+      botao('records', 'Criar e buscar fichas', 'search-code'),
+      ...(data.stars[3] === 3 ? [botao('files', 'Baixar o pacote', 'download')] : []),
+    ],
+  },
+})
+Object.assign(janelas, { lab: laboratorioDeMoedas, records: minhaBusca })
+
+document.addEventListener('change', ({ target }) => {
+  if (janela !== 'records' || target.id !== 'request') return
+  const recado = modal.querySelector('.note')
+  recado.textContent = 'Toque em Buscar para consultar este código.'
+  recado.classList.remove('signal')
+  modal.querySelector('.found')?.classList.remove('found')
+})
+
+comecar()

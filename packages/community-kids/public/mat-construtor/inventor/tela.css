@@ -1,35 +1,8 @@
-#speech {
-  max-height: 23dvh;
-  overflow: auto;
-  scrollbar-width: thin;
-}
-#board {
-  gap: 13px;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-}
 #board .art {
   width: min(100%, 500px);
   height: auto;
   max-height: 32dvh;
   overflow: visible;
-}
-#board .mat {
-  background: var(--paper);
-  border: 2px solid var(--edge);
-  border-radius: 22px;
-  padding: 14px;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  align-items: center;
-  width: 100%;
-  max-width: 590px;
-}
-#board button,
-#answer button {
-  line-height: 1.15;
 }
 #board .cells {
   display: grid;
@@ -46,12 +19,6 @@
   font:
     900 17px Nunito,
     sans-serif;
-}
-#board .cells button:disabled {
-  opacity: 1;
-  background: #d9e2f0;
-  color: #52647b;
-  box-shadow: none;
 }
 #board .cells b {
   font:
@@ -84,16 +51,6 @@
   color: var(--dark);
   text-align: center;
 }
-#board .tileNum {
-  font:
-    800 23px Baloo,
-    sans-serif;
-  background: white;
-  color: var(--berry);
-  padding: 2px 10px;
-  border-radius: 12px;
-  border: 2px solid var(--edge);
-}
 #board .notes {
   padding: 9px;
   display: grid;
@@ -109,74 +66,7 @@
   color: white;
   background: var(--berry);
 }
-#board .tape {
-  display: flex;
-  height: 52px;
-  border: 2px solid #243766;
-  border-radius: 10px;
-  overflow: hidden;
-  width: 95%;
-  background: white;
-}
-#board .tape span {
-  display: grid;
-  place-items: center;
-  color: #13213c;
-  font-weight: 1000;
-  border-right: 1px solid #243766;
-}
-#board .cardpreview {
-  display: grid;
-  gap: 9px;
-  justify-items: center;
-  width: 100%;
-  pointer-events: none;
-}
-#board .cardpreview button {
-  box-shadow: none;
-}
-#answer.long button {
-  font:
-    900 clamp(15px, 1.2vw, 20px) / 1.16 Nunito,
-    sans-serif;
-  padding: 9px;
-  text-align: left;
-}
-#answer.long {
-  display: grid;
-  grid-template-columns: 1fr;
-  width: 100%;
-}
-#tray {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 9px;
-}
-#tray button {
-  min-height: 38px;
-}
-#board button:focus-visible,
-#answer button:focus-visible {
-  outline: 3px solid #142345;
-}
-#board .tileNum.hot {
-  background: #ffdf78;
-}
-#board .hintline {
-  font:
-    900 15px / 1.22 Nunito,
-    sans-serif;
-  color: #425378;
-}
 @media (max-width: 700px) {
-  #board {
-    gap: 8px;
-  }
-  #board .mat {
-    gap: 9px;
-    padding: 9px;
-  }
   #board .art {
     max-height: 24dvh;
   }
@@ -194,54 +84,6 @@
     font-size: 14px;
     padding: 8px;
   }
-  #speech {
-    max-height: 21dvh;
-  }
-  #trail .mapTop strong {
-    font-size: 11px;
-  }
-}
-#library .caseList {
-  display: grid;
-  gap: 12px;
-  padding: 6px 0 20px;
-}
-#library .caseList button {
-  text-align: left;
-  display: block;
-  white-space: normal;
-  height: auto;
-  padding: 12px 15px;
-  font:
-    800 16px / 1.32 Nunito,
-    sans-serif;
-}
-#library .caseList small {
-  display: block;
-  font-weight: 950;
-  margin-bottom: 4px;
-}
-#tray button {
-  min-height: 41px;
-}
-#board .cards button:disabled {
-  opacity: 0.58;
-  cursor: default;
-}
-#speech {
-  overscroll-behavior: contain;
-}
-article.room {
-  overflow: auto;
-  align-items: flex-start;
-  scrollbar-width: thin;
-  overscroll-behavior: contain;
-}
-article.room #inside {
-  height: auto;
-  min-height: min-content;
-  padding-block: 4px 12px;
-  flex-shrink: 0;
 }
 @media (max-width: 740px) {
   #board .cards {
@@ -260,44 +102,12 @@ article.room #inside {
     min-height: 36px;
     padding: 3px;
   }
-  #board .tileNum {
-    font-size: 18px;
-    padding: 2px 7px;
-  }
-  #board .tape {
-    height: 32px;
-  }
-  #board .mat {
-    gap: 8px;
-  }
-  #tray {
-    gap: 6px;
-  }
-  #tray button {
-    font-size: 14px;
-    padding: 7px 10px;
-  }
-  #speech {
-    max-height: 25dvh;
-  }
-}
-#play {
-  overflow: clip;
 }
 #board .box .cards {
   display: grid;
   grid-template-columns: 1fr 1fr;
 }
 @media (max-width: 740px) and (max-height: 800px) {
-  #play {
-    gap: 9px;
-    padding: 8px 11px 13px;
-  }
-  #inside,
-  .side,
-  #board {
-    gap: 8px;
-  }
   #board .art {
     max-height: 18dvh;
   }
@@ -309,28 +119,6 @@ article.room #inside {
     padding: 6px 8px;
     gap: 4px;
     font-size: 16px;
-  }
-  #speech {
-    font-size: 16px;
-    padding: 6px 10px;
-  }
-  #board .mat {
-    gap: 6px;
-    padding: 7px;
-  }
-  #board .tape {
-    height: 26px;
-  }
-  #instruction {
-    font-size: 15px;
-  }
-  #answer button,
-  #tray button {
-    min-height: 41px;
-    padding: 6px 9px;
-  }
-  article {
-    padding: 8px 10px;
   }
   #board .box {
     padding: 5px;
@@ -348,20 +136,6 @@ article.room #inside {
   max-height: 21dvh;
   width: 100%;
 }
-#library.explain p {
-  font:
-    800 18px / 1.4 Nunito,
-    sans-serif;
-  white-space: pre-line;
-}
-#library.explain .panelFoot {
-  flex-wrap: wrap;
-  gap: 10px;
-}
-#library.explain .panelFoot button:last-child {
-  background: var(--berry);
-  color: white;
-}
 .arrow {
   font:
     900 23px / 1 Arial,
@@ -371,139 +145,11 @@ article.room #inside {
 #board .cells button {
   touch-action: manipulation;
 }
-#library .proof {
-  font:
-    900 17px / 1.35 Nunito,
-    sans-serif;
-  color: var(--dark);
-  background: var(--paper);
-  border: 2px solid var(--edge);
-  padding: 12px 16px;
-  border-radius: 15px;
-  margin: 10px 0 14px;
-}
-#library.explain section > svg {
-  max-width: 100%;
-  width: 390px;
-}
-#library.explain .panelHead button {
-  min-width: 55px;
-  width: auto;
-}
-#library.explain .panelFoot button {
-  white-space: normal;
-  line-height: 1.15;
-}
 #board .cells b {
   overflow-wrap: anywhere;
 }
-@media (max-width: 500px) {
-  #library.explain p,
-  #library .proof {
-    font-size: 16px;
-  }
-  #library.explain .panelFoot {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-  }
-  #library.explain .panelFoot button {
-    padding: 7px;
-    min-height: 46px;
-    font-size: 15px;
-  }
-}
-#board .cards .previewPiece svg {
-  width: 98px;
-  height: 80px;
-  max-height: 14dvh;
-}
-#board .previewPiece {
-  background: white;
-  border: 1px solid var(--edge);
-  border-radius: 12px;
-}
 #board .duo .art {
   margin: auto;
-}
-@media (max-width: 740px) {
-  #board .cards .previewPiece svg {
-    width: 82px;
-    height: 66px;
-  }
-  #board .mat:has(.previewPiece) {
-    gap: 6px;
-    padding: 6px;
-  }
-  #board .mat:has(.previewPiece) .cells button {
-    min-height: 34px;
-  }
-}
-
-body[data-theme="0"],
-section[data-theme="0"] {
-  --berry: #6b3fd1;
-  --dark: #412284;
-  --edge: #c1adee;
-  --shadow: #b6a3e2;
-  --paper: #faf8ff;
-  --ground: #eae5fb;
-}
-body[data-theme="2"],
-section[data-theme="2"] {
-  --berry: #1b5cf3;
-  --dark: #0a2a7a;
-  --edge: #a9c4ff;
-  --shadow: #a9bfe9;
-  --paper: #f5f8ff;
-  --ground: #dde7fb;
-}
-#trail {
-  background: #f2effd;
-}
-.mapTop strong,
-#goMap span {
-  color: #5933ae !important;
-}
-#play article {
-  overflow: auto;
-  overscroll-behavior: contain;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-start;
-  padding: 20px;
-  scrollbar-width: thin;
-}
-#inside {
-  margin-block: auto;
-  grid-template-columns: minmax(0, 1.28fr) minmax(0, 1fr);
-  gap: 4%;
-}
-#board {
-  width: 100%;
-  flex-direction: column;
-  align-items: center;
-  display: flex;
-  text-align: center;
-  gap: 14px;
-  justify-content: center;
-  font:
-    800 18px / 1.24 Nunito,
-    sans-serif;
-}
-#board button,
-#tray button,
-dialog button,
-#question button.case {
-  min-width: 42px;
-  min-height: 42px;
-  padding: 7px 12px;
-  font:
-    800 17px / 1.2 Nunito,
-    sans-serif;
-  border-radius: 13px;
-}
-#board button:disabled {
-  opacity: 0.5;
 }
 #board button.on {
   color: white;
@@ -526,17 +172,6 @@ dialog button,
   font:
     800 21px / 1.12 Baloo,
     sans-serif;
-}
-.flex {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 9px;
-  flex-wrap: wrap;
-  width: 100%;
-}
-.flex .flex {
-  width: auto;
 }
 .formula {
   font:
@@ -655,81 +290,12 @@ dialog button,
   width: 20px;
   height: 20px;
 }
-#question button.case,
-#tray button.purple,
-dialog button.purple {
-  background: #f1ebff;
-  border-color: #d8c8ff;
-  color: #5523b1;
-  box-shadow: 0 3px #c1adee;
-}
-#answer input,
-textarea {
-  border: 2px solid var(--edge);
-  background: var(--paper);
-  padding: 12px;
-  border-radius: 14px;
-  width: 100%;
-  font:
-    800 19px Nunito,
-    sans-serif;
-  color: #142047;
-  resize: vertical;
-}
-#answer input {
-  font-size: 22px;
-  text-align: center;
-}
 #answer .ok {
   color: #067046;
   font-size: 21px;
   overflow-wrap: anywhere;
 }
-#library {
-  width: min(600px, 95%);
-  padding: 0;
-  max-height: 90dvh;
-  overflow: auto;
-  border: 0;
-  border-radius: 22px;
-}
-.panel {
-  padding: 24px;
-  text-align: left;
-  font:
-    700 17px / 1.38 Nunito,
-    sans-serif;
-  color: #172344;
-}
-.panel h2,
-.panel h3 {
-  color: #5523b1;
-  margin: 10px 0;
-}
-.panel label {
-  display: block;
-  margin-block: 16px;
-}
-.panel textarea {
-  display: block;
-  margin-top: 6px;
-}
-.panel .item {
-  width: 100%;
-  text-align: left;
-  margin: 4px 0;
-}
-.dismiss {
-  float: right;
-}
-.panel .flex {
-  margin-top: 16px;
-}
 @media (max-width: 820px), (max-height: 680px) {
-  #board {
-    font-size: 15px;
-    gap: 9px;
-  }
   .cap {
     font-size: 17px;
   }
@@ -738,9 +304,6 @@ textarea {
     gap: 8px;
     border-radius: 15px;
   }
-  .flex {
-    gap: 6px;
-  }
   .bead {
     width: 25px;
     height: 25px;
@@ -748,17 +311,6 @@ textarea {
   .term {
     width: 33px;
     height: 36px;
-  }
-  #play article {
-    padding: 12px;
-  }
-  #board button,
-  #tray button,
-  #question button.case {
-    font-size: 15px;
-    padding: 6px 9px;
-    min-width: 36px;
-    min-height: 38px;
   }
   #board .strip2 button {
     min-height: 46px;
@@ -770,36 +322,15 @@ textarea {
   .lattice {
     width: min(100%, calc(var(--n) * 36px));
   }
-  #tray {
-    display: flex;
-    justify-content: center;
-  }
   .pair span {
     width: 14px;
     height: 14px;
-  }
-  #answer input {
-    font-size: 17px;
-    padding: 8px;
-  }
-  #inside {
-    gap: 14px;
-  }
-  .side {
-    gap: 10px;
   }
   #board .model {
     max-height: 19dvh;
   }
 }
 @media (max-width: 740px) {
-  #inside {
-    display: flex;
-    flex-direction: column;
-  }
-  .side {
-    width: 100%;
-  }
   #board .lattice button {
     font-size: 13px;
   }
@@ -808,21 +339,6 @@ textarea {
   }
   #board .strip2 {
     gap: 1px;
-  }
-  .panel {
-    padding: 16px;
-  }
-  .panel label {
-    font-size: 16px;
-  }
-  #board .flex .flex {
-    font-size: 14px;
-  }
-  #question {
-    margin: 0;
-  }
-  #play article {
-    scrollbar-width: thin;
   }
 }
 .tick {
@@ -911,88 +427,6 @@ textarea {
     min-height: 44px;
   }
 }
-#speech {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  column-gap: 8px;
-  row-gap: 3px;
-  align-items: center;
-}
-#normal,
-#feedback {
-  grid-column: 1;
-}
-#feedback {
-  color: #8f4600;
-  font:
-    800 clamp(15px, 1.2vw, 19px) / 1.26 Nunito,
-    sans-serif;
-}
-#feedback.good {
-  color: #067046;
-}
-#readagain {
-  grid-column: 2;
-  grid-row: 1 / 3;
-}
-.stars .orb {
-  border-radius: 50%;
-  background: white;
-  width: 46px;
-  height: 46px;
-  display: grid;
-  place-items: center;
-  box-shadow: 0 4px var(--edge);
-  color: #cbd5e1;
-}
-.stars .orb.current {
-  outline: 3px solid #ffc02e;
-}
-.stars .orb.won svg {
-  fill: #ffc02e;
-  color: #ab7300;
-}
-#question {
-  display: flex;
-  gap: 9px;
-  align-items: center;
-  flex-wrap: wrap;
-  font:
-    800 17px Nunito,
-    sans-serif;
-  justify-content: center;
-}
-.roundLabel {
-  color: #562aa6;
-}
-.caseLabel {
-  color: #445270;
-}
-.caseLabel:before {
-  content: "· ";
-  margin-right: 3px;
-}
-.track {
-  display: flex;
-  gap: 4px;
-  width: 100%;
-}
-.track i {
-  border-radius: 8px;
-  background: #e6eaf5;
-  height: 7px;
-  flex: 1;
-}
-.track i.done {
-  background: var(--berry);
-}
-.track i.now {
-  background: #ffbe21;
-}
-.mapStars .partial {
-  color: var(--berry);
-  opacity: 0.58;
-}
 .outlineFig {
   width: 100%;
   height: min(29dvh, 250px);
@@ -1015,13 +449,6 @@ textarea {
   min-height: 36px;
   border-radius: 10px;
 }
-.bridge {
-  background: #f6f2ff;
-  border-radius: 14px;
-  border: 2px solid #d3c0fa;
-  padding: 12px 16px;
-  margin-bottom: 14px;
-}
 .bridge button[aria-pressed="true"] {
   color: white;
   background: #6b3fd1;
@@ -1032,48 +459,19 @@ textarea {
 .revise {
   color: #994000;
 }
-.saved button:disabled {
-  color: #36445f;
-  box-shadow: none;
-  opacity: 1;
-}
 #answer button.oral {
   font-size: 16px;
   min-height: 40px;
-}
-.panel p {
-  overflow-wrap: anywhere;
 }
 #board[inert] {
   opacity: 0.96;
 }
 @media (max-width: 820px) {
-  .stars .orb {
-    height: 33px;
-    width: 33px;
-  }
-  .stars .orb svg {
-    width: 25px;
-    height: 25px;
-  }
-  #question {
-    font-size: 15px;
-    gap: 5px;
-  }
-  #feedback {
-    font-size: 14px;
-  }
-  #speech {
-    max-height: 26dvh;
-  }
   .outlineFig {
     height: 20dvh;
   }
   .cal {
     gap: 4px;
-  }
-  #board button {
-    min-width: 38px;
   }
   #board .cal button {
     min-height: 31px;
@@ -1083,44 +481,10 @@ textarea {
     min-width: 0;
   }
 }
-@media (max-width: 370px) {
-  .stars .orb {
-    width: 27px;
-    height: 27px;
-  }
-  .stars .orb svg {
-    width: 21px;
-    height: 21px;
-  }
-}
-.panel summary {
-  cursor: pointer;
-  padding: 10px 4px;
-  color: #56339e;
-  font-weight: 900;
-}
-.panel details {
-  margin: 8px 0 14px;
-}
-.panel .bridge p:empty {
-  display: none;
-}
-.panel .bridge .flex {
-  margin: 12px 0;
-}
 #board .viz:has(.cal) {
   padding-block: 10px;
 }
 @media (max-width: 740px) {
-  #play article {
-    padding: 10px;
-  }
-  #inside {
-    gap: 11px;
-  }
-  .side {
-    gap: 8px;
-  }
   #board:has(.layer) .model {
     height: 12dvh;
   }
@@ -1133,17 +497,6 @@ textarea {
   .cal {
     margin-block: 0;
   }
-}
-#progress .orb {
-  padding: 0;
-  min-width: 0;
-  min-height: 0;
-  border: 0;
-  cursor: pointer;
-}
-#progress .orb:focus-visible {
-  outline: 3px solid var(--dark);
-  outline-offset: 4px;
 }
 #board .strip2.weighted button:after,
 #board .strip2.ribbon button:after {
@@ -1223,16 +576,6 @@ textarea {
   margin-top: 6px;
   line-height: 1.35;
 }
-#storageNotice {
-  position: fixed;
-  top: 0;
-  left: 0;
-  background: #fff1cb;
-  color: #523300;
-  font-weight: 800;
-  padding: 6px;
-  z-index: 10;
-}
 #board .layer .lattice {
   max-width: 135px;
 }
@@ -1257,9 +600,6 @@ textarea {
   #board .model {
     max-height: 17dvh;
   }
-  .side {
-    gap: 7px;
-  }
   #board .cal button {
     min-height: 29px;
   }
@@ -1268,9 +608,6 @@ textarea {
   }
   #board .cal {
     width: 96%;
-  }
-  #play article {
-    padding: 9px;
   }
   .viz:has(.cal) {
     gap: 4px;
@@ -1292,12 +629,6 @@ textarea {
   }
   #board .lattice[style="--n:9"] {
     gap: 2px;
-  }
-  #answer textarea {
-    resize: vertical;
-    height: 62px;
-    font-size: 16px;
-    padding: 8px;
   }
   #answer:has(textarea) {
     gap: 6px;
@@ -1333,9 +664,6 @@ textarea {
   #board .viz:has(.lattice[style="--n:5"]) .strip2 {
     max-width: 165px;
   }
-  #inside {
-    gap: 7px;
-  }
   #board:has(+ .side textarea) {
     gap: 5px;
   }
@@ -1353,45 +681,9 @@ textarea {
     gap: 5px;
   }
 }
-.top #pocket {
-  display: none;
-}
 @media (max-width: 740px) and (max-height: 800px) {
-  .top #pocket {
-    display: grid;
-    width: 40px;
-    height: 40px;
-    place-items: center;
-    padding: 0;
-    background: #fff;
-    color: #6034be;
-    border-radius: 13px;
-    order: 0;
-  }
-  .top #pocket svg {
-    width: 22px;
-    height: 22px;
-  }
-  #tray {
-    display: none;
-  }
-  #board {
-    gap: 6px;
-  }
   .viz {
     padding-block: 6px;
-  }
-  #progress {
-    min-width: 0;
-  }
-  .stars i {
-    width: 9px;
-  }
-  #inside {
-    gap: 6px;
-  }
-  .side {
-    gap: 6px;
   }
   #board .measureLine {
     margin-top: 11px;
@@ -1400,9 +692,6 @@ textarea {
   #board .ribbon {
     margin-block: 3px;
   }
-  #question {
-    font-size: 14px;
-  }
 }
 
 #tray:has(button + button) {
@@ -1410,7 +699,4 @@ textarea {
   gap: 10px;
   flex-wrap: wrap;
   justify-content: center;
-}
-#check.advancing::before {
-  content: none;
 }

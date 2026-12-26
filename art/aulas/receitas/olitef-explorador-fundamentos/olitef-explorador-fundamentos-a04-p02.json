@@ -1,0 +1,728 @@
+{
+  "versao": 1,
+  "cenario": "clube-vila-rua",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 209,
+      "y": 135,
+      "escala": 1.11
+    },
+    {
+      "id": "dede-crianca",
+      "x": 1671,
+      "y": 208,
+      "escala": 1.01,
+      "de": "Dedé quer um livro",
+      "ate": "Primeiro compare"
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "clube-vila-loja-b",
+      "id": "loja-b",
+      "x": 533,
+      "y": 182,
+      "escala": 1.09,
+      "ate": "Dedé quer um livro"
+    },
+    {
+      "arte": "clube-vila-custo-14",
+      "id": "custo-14",
+      "x": 615,
+      "y": 591,
+      "escala": 1,
+      "ate": "Dedé quer um livro"
+    },
+    {
+      "arte": "clube-vila-wallet",
+      "id": "wallet",
+      "x": 1074,
+      "y": 323,
+      "escala": 2.27,
+      "ate": "Dedé quer um livro"
+    },
+    {
+      "arte": "clube-vila-duvida",
+      "id": "duvida",
+      "x": 1287,
+      "y": 275,
+      "escala": 1.05,
+      "de": "ainda falta dinheiro",
+      "ate": "Dedé quer um livro"
+    },
+    {
+      "arte": "clube-vila-metalivro",
+      "id": "livro",
+      "x": 574,
+      "y": 200,
+      "escala": 2.02,
+      "de": "Dedé quer um livro",
+      "ate": "Olha o cofrinho"
+    },
+    {
+      "arte": "clube-vila-preco-livro",
+      "id": "preco-livro",
+      "x": 602,
+      "y": 666,
+      "escala": 1,
+      "de": "que custa seis",
+      "ate": "Olha o cofrinho"
+    },
+    {
+      "arte": "clube-vila-cofre-seis",
+      "id": "pequeno",
+      "x": 974,
+      "y": 279,
+      "escala": 0.52,
+      "de": "já guardou duas",
+      "ate": "Olha o cofrinho"
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "mini-0",
+      "x": 1027,
+      "y": 387,
+      "escala": 0.45,
+      "de": "já guardou duas",
+      "ate": "Olha o cofrinho"
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "mini-1",
+      "x": 1079,
+      "y": 387,
+      "escala": 0.45,
+      "de": "já guardou duas",
+      "ate": "Olha o cofrinho"
+    },
+    {
+      "arte": "clube-vila-cofre-seis",
+      "id": "cofre-seis",
+      "x": 462,
+      "y": 249,
+      "escala": 1,
+      "de": "Olha o cofrinho",
+      "ate": "Primeiro compare"
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "comeco-0",
+      "x": 571,
+      "y": 456,
+      "escala": 0.89,
+      "de": "Olha o cofrinho",
+      "ate": "Primeiro compare"
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "comeco-1",
+      "x": 671,
+      "y": 456,
+      "escala": 0.89,
+      "de": "Olha o cofrinho",
+      "ate": "Primeiro compare"
+    },
+    {
+      "arte": "clube-vila-cabe-ficha",
+      "id": "vazio-0",
+      "x": 776,
+      "y": 461,
+      "escala": 1,
+      "de": {
+        "fala": "Faltam quatro",
+        "offset": 0.35,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "O livro é a meta"
+    },
+    {
+      "arte": "clube-vila-cabe-ficha",
+      "id": "vazio-1",
+      "x": 876,
+      "y": 461,
+      "escala": 1,
+      "de": {
+        "fala": "Faltam quatro",
+        "offset": 0.74,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "O livro é a meta"
+    },
+    {
+      "arte": "clube-vila-cabe-ficha",
+      "id": "vazio-2",
+      "x": 976,
+      "y": 461,
+      "escala": 1,
+      "de": {
+        "fala": "Faltam quatro",
+        "offset": 1.13,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "O livro é a meta"
+    },
+    {
+      "arte": "clube-vila-cabe-ficha",
+      "id": "vazio-3",
+      "x": 1076,
+      "y": 461,
+      "escala": 1,
+      "de": {
+        "fala": "Faltam quatro",
+        "offset": 1.52,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "O livro é a meta"
+    },
+    {
+      "arte": "clube-vila-metalivro",
+      "id": "sonho",
+      "x": 1279,
+      "y": 56,
+      "escala": 0.73,
+      "de": "O livro é a meta",
+      "ate": "Primeiro compare"
+    },
+    {
+      "arte": "clube-vila-dia-0-1",
+      "id": "semana-0",
+      "x": 458,
+      "y": 743,
+      "escala": 1,
+      "de": "Então ele fez",
+      "ate": "Na primeira semana mais"
+    },
+    {
+      "arte": "clube-vila-dia-0-0",
+      "id": "passou-0",
+      "x": 458,
+      "y": 743,
+      "escala": 1,
+      "de": "Na primeira semana mais",
+      "ate": "Primeiro compare",
+      "seca": true
+    },
+    {
+      "arte": "clube-vila-dia-1-0",
+      "id": "semana-1",
+      "x": 792,
+      "y": 743,
+      "escala": 1,
+      "de": "Então ele fez",
+      "ate": "Na primeira semana mais"
+    },
+    {
+      "arte": "clube-vila-dia-1-1",
+      "id": "passou-1",
+      "x": 792,
+      "y": 743,
+      "escala": 1,
+      "de": "Na primeira semana mais",
+      "ate": "Primeiro compare",
+      "seca": true
+    },
+    {
+      "arte": "clube-vila-dia-2-0",
+      "id": "semana-2",
+      "x": 1126,
+      "y": 743,
+      "escala": 1,
+      "de": "Então ele fez",
+      "ate": "Primeiro compare"
+    },
+    {
+      "arte": "clube-vila-bank",
+      "id": "bank",
+      "x": 604,
+      "y": 64,
+      "escala": 1.53,
+      "de": "Quando a gente põe",
+      "ate": "Aqui vamos brincar"
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "deposito-0",
+      "x": 849,
+      "y": 114,
+      "escala": 0.89,
+      "de": "Toda semana eu",
+      "ate": "Primeiro compare",
+      "mover": [
+        {
+          "em": {
+            "fala": "Na primeira semana mais",
+            "offset": 0.58,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 771,
+          "y": 456,
+          "duracao": 0.78,
+          "arco": 15
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "deposito-1",
+      "x": 965,
+      "y": 114,
+      "escala": 0.89,
+      "de": "Toda semana eu",
+      "ate": "Primeiro compare",
+      "mover": [
+        {
+          "em": {
+            "fala": "Na primeira semana mais",
+            "offset": 1.08,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 871,
+          "y": 456,
+          "duracao": 0.78,
+          "arco": 15
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-caixasuco",
+      "id": "assunto-lojas",
+      "x": 732,
+      "y": 89,
+      "escala": 0.65,
+      "de": "Primeiro compare",
+      "ate": "Depois ajude"
+    },
+    {
+      "arte": "clube-vila-frete-0",
+      "id": "gratis",
+      "x": 938,
+      "y": 109,
+      "escala": 0.67,
+      "de": "se a entrega ficar",
+      "ate": "Depois ajude"
+    },
+    {
+      "arte": "clube-vila-jogo-gratis",
+      "id": "sem-custo",
+      "x": 448,
+      "y": 252,
+      "escala": 1,
+      "de": "se a entrega ficar",
+      "ate": "Depois ajude",
+      "seca": true
+    },
+    {
+      "arte": "clube-vila-jogo-lojas-0",
+      "id": "tela-lojas",
+      "x": 448,
+      "y": 252,
+      "escala": 1,
+      "de": "Primeiro compare",
+      "ate": "depois em Total"
+    },
+    {
+      "arte": "clube-vila-jogo-lojas-1",
+      "id": "seguinte-lojas",
+      "x": 448,
+      "y": 252,
+      "escala": 1,
+      "de": "depois em Total",
+      "ate": "se a entrega ficar",
+      "seca": true
+    },
+    {
+      "arte": "clube-vila-botao-frete",
+      "id": "toque-lojas",
+      "x": 759,
+      "y": 725,
+      "escala": 0.91,
+      "de": "Primeiro compare",
+      "ate": "depois em Total"
+    },
+    {
+      "arte": "clube-vila-botao-tudo",
+      "id": "avance-lojas",
+      "x": 759,
+      "y": 725,
+      "escala": 0.91,
+      "de": "depois em Total",
+      "ate": "se a entrega ficar",
+      "seca": true
+    },
+    {
+      "arte": "clube-vila-cursor",
+      "id": "seta-lojas",
+      "x": 1211,
+      "y": 819,
+      "escala": 0.57,
+      "de": "Toque em Entrega",
+      "ate": "se a entrega ficar",
+      "mover": [
+        {
+          "em": {
+            "fala": "Toque em Entrega",
+            "offset": 0.05,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1085,
+          "y": 779,
+          "duracao": 0.43,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "depois em Total",
+            "offset": 0.01,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1131,
+          "y": 827,
+          "duracao": 0.25,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "depois em Total",
+            "offset": 0.34,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1087,
+          "y": 778,
+          "duracao": 0.37,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-metalivro",
+      "id": "assunto-cofre",
+      "x": 732,
+      "y": 89,
+      "escala": 0.65,
+      "de": "Depois ajude"
+    },
+    {
+      "arte": "clube-vila-cofre-seis",
+      "id": "volta",
+      "x": 916,
+      "y": 82,
+      "escala": 0.34,
+      "de": "Depois ajude"
+    },
+    {
+      "arte": "clube-vila-jogo-cofre-0",
+      "id": "tela-cofre",
+      "x": 448,
+      "y": 252,
+      "escala": 1,
+      "de": "Depois ajude",
+      "ate": "depois na segunda"
+    },
+    {
+      "arte": "clube-vila-jogo-cofre-1",
+      "id": "seguinte-cofre",
+      "x": 448,
+      "y": 252,
+      "escala": 1,
+      "de": "depois na segunda",
+      "seca": true
+    },
+    {
+      "arte": "clube-vila-botao-semana",
+      "id": "toque-cofre",
+      "x": 759,
+      "y": 725,
+      "escala": 0.91,
+      "de": "Depois ajude",
+      "ate": "depois na segunda"
+    },
+    {
+      "arte": "clube-vila-botao-proxima",
+      "id": "avance-cofre",
+      "x": 759,
+      "y": 725,
+      "escala": 0.91,
+      "de": "depois na segunda",
+      "seca": true
+    },
+    {
+      "arte": "clube-vila-cursor",
+      "id": "seta-cofre",
+      "x": 1211,
+      "y": 819,
+      "escala": 0.57,
+      "de": "Toque na primeira",
+      "mover": [
+        {
+          "em": {
+            "fala": "Toque na primeira",
+            "offset": 0.05,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1085,
+          "y": 779,
+          "duracao": 0.43,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "depois na segunda",
+            "offset": 0.01,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1131,
+          "y": 827,
+          "duracao": 0.25,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "depois na segunda",
+            "offset": 0.34,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1087,
+          "y": 778,
+          "duracao": 0.37,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "reinicio-0",
+      "x": 953,
+      "y": 152,
+      "escala": 0.29,
+      "de": "Depois ajude"
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "reinicio-1",
+      "x": 987,
+      "y": 152,
+      "escala": 0.29,
+      "de": "Depois ajude"
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "cofre-seis",
+      "plano": "detalhe",
+      "zoom": 1.61,
+      "centroX": 953,
+      "centroY": 490,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Olha o cofrinho",
+      "ate": "Quantas fichas",
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "cofre-seis",
+      "plano": "detalhe",
+      "zoom": 1.17,
+      "centroX": 963,
+      "centroY": 487,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Aqui vamos brincar",
+      "ate": "Com o plano",
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "assunto-lojas",
+      "plano": "detalhe",
+      "zoom": 1.13,
+      "centroX": 966,
+      "centroY": 496,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Primeiro compare",
+      "ate": "Depois ajude",
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "assunto-cofre",
+      "plano": "detalhe",
+      "zoom": 1.13,
+      "centroX": 966,
+      "centroY": 496,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Depois ajude",
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": "Mas e quando",
+      "pose": "cara-curiosa",
+      "segundos": 1.65
+    },
+    {
+      "ator": "helena",
+      "em": "Vamos fazer um plano",
+      "pose": "apresentar",
+      "segundos": 1.29
+    },
+    {
+      "ator": "dede-crianca",
+      "em": "Quantas fichas",
+      "pose": "pensar",
+      "segundos": 3.82,
+      "junto": true
+    },
+    {
+      "ator": "helena",
+      "em": "Mostre nos dedos",
+      "pose": "escuta",
+      "segundos": 3.52,
+      "junto": true
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Faltam quatro",
+        "offset": 0.32,
+        "vez": 1,
+        "fim": false
+      },
+      "pose": "mostrar-quatro",
+      "segundos": 2.57
+    },
+    {
+      "ator": "dede-crianca",
+      "em": {
+        "fala": "Faltam quatro",
+        "offset": 0.32,
+        "vez": 1,
+        "fim": false
+      },
+      "pose": "mostrar-quatro",
+      "segundos": 2.49
+    },
+    {
+      "ator": "dede-crianca",
+      "em": "meta de Dedé",
+      "pose": "cara-curiosa",
+      "segundos": 1.46
+    },
+    {
+      "ator": "helena",
+      "em": "Então ele fez",
+      "pose": "apresentar",
+      "segundos": 1.32
+    },
+    {
+      "ator": "helena",
+      "em": "Quando a gente põe",
+      "pose": "apresentar",
+      "segundos": 1.7
+    },
+    {
+      "ator": "dede-crianca",
+      "em": "Com o plano",
+      "pose": "pensar",
+      "segundos": 2.39
+    },
+    {
+      "ator": "helena",
+      "em": "olhar o calendário",
+      "pose": "apresentar",
+      "segundos": 1.88,
+      "alvo": "passou-1"
+    },
+    {
+      "ator": "helena",
+      "em": "Agora é a sua vez",
+      "pose": "apresentar",
+      "segundos": 1.28
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Ver o livro de dinossauros do Dedé.",
+      "ilustracao": "livro"
+    },
+    {
+      "acao": "Fixar a meta de seis fichas.",
+      "ilustracao": "preco-livro"
+    },
+    {
+      "acao": "Observar o que já está guardado.",
+      "ilustracao": "cofre-seis"
+    },
+    {
+      "acao": "Contar os quatro lugares depois da tentativa.",
+      "ilustracao": "vazio-3"
+    },
+    {
+      "acao": "Guardar duas fichas por semana.",
+      "ilustracao": "deposito-0"
+    },
+    {
+      "acao": "Marcar o primeiro depósito.",
+      "ilustracao": "passou-1"
+    },
+    {
+      "acao": "Localizar Entrega e Total.",
+      "ilustracao": "toque-lojas"
+    },
+    {
+      "acao": "Voltar a duas fichas antes de avançar as semanas.",
+      "ilustracao": "toque-cofre"
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "dede-crianca",
+      "fala": "Toda semana eu vou guardar mais duas fichas!",
+      "tomada": "fala-dede-exp-fin-4"
+    }
+  ],
+  "som": {
+    "ambiente": "jardim",
+    "volume": 0.38,
+    "efeitos": []
+  }
+}

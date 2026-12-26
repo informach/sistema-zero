@@ -1,372 +1,395 @@
-* {
-  box-sizing: border-box;
+/* As peças do palco do Realizador: só tamanho, lugar e as cores dos desenhos. A aparência vem do
+   `computacao-comum/palco.css`. */
+.ic {
+  flex: none;
+  width: 1.3em;
+  height: 1.3em;
 }
-body {
-  margin: 0;
-  background: #f3f6fb;
-  color: #172d46;
-  font:
-    600 17px / 1.48 Nunito,
-    sans-serif;
-}
-main {
-  width: min(1080px, 94%);
-  margin: auto;
-  padding: 14px 0 36px;
-}
-header,
-.row,
-.options,
-.slider,
-.steps,
-#go {
-  display: flex;
-  gap: 12px;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-}
-header {
-  margin-bottom: 18px;
-  font-size: 13px;
-  letter-spacing: 0.06em;
-}
-header b {
-  color: #557196;
-}
-button,
-input,
-textarea {
-  font: inherit;
-  color: inherit;
-  cursor: pointer;
-}
-button {
-  background: white;
-  border: 1.5px solid #c6d3de;
-  border-radius: 14px;
-  padding: 10px 16px;
-  min-height: 46px;
-  font-weight: 800;
-  transition: 0.18s;
-}
-button:hover:not(:disabled) {
-  border-color: #00766a;
-  box-shadow: 0 4px 12px #0c526217;
-}
-button:disabled {
-  cursor: wait;
-  opacity: 0.6;
-}
-button:focus-visible,
-input:focus-visible,
-textarea:focus-visible {
-  outline: 3px solid #df8323;
-  outline-offset: 3px;
-}
-.banner {
-  position: relative;
-  overflow: hidden;
-  isolation: isolate;
-  background: linear-gradient(115deg, #112b50, #14586b);
-  color: white;
-  border-radius: 26px;
-  padding: clamp(20px, 4vw, 47px);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-}
-.banner:before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: radial-gradient(#cef9f630 1px, transparent 1.5px) 0 0 / 15px 15px;
-  mask-image: linear-gradient(90deg, transparent 40%, black);
-}
-.banner div {
-  max-width: 640px;
-}
-.banner img {
-  width: min(22%, 172px);
-  filter: drop-shadow(3px 9px 16px #0c254950);
-}
-h1,
-h2 {
-  font:
-    800 clamp(28px, 4vw, 42px) / 1.1 Baloo,
-    Nunito,
-    sans-serif;
-  margin: 12px 0;
-  outline: 0;
-}
-h2 {
-  font-size: 24px;
-  margin-bottom: 0;
-}
-p {
-  margin: 8px 0 18px;
-  font-weight: 600;
-}
-small {
-  font-size: 13px;
-  font-weight: 900;
-  letter-spacing: 0.06em;
-  color: #486280;
-}
-.banner small {
-  color: #8ee5d2;
-}
-progress {
-  height: 12px;
-  width: min(42%, 240px);
-  accent-color: #7af5cc;
-  margin-right: 10px;
-}
-.grid {
+.mostra,
+.pilha,
+.linhas,
+.lugares,
+.escolha {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(298px, 100%), 1fr));
-  gap: 17px;
-  margin: 22px 0;
-}
-.card,
-.work,
-dialog {
-  background: white;
-  box-shadow: 0 5px 15px #1632530a;
-  border: 1px solid #d8e0eb;
-  border-radius: 20px;
-}
-.card {
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  text-align: left;
-  padding: 23px;
-}
-.card p {
-  font-size: 16px;
-  color: #4d6279;
-}
-.card strong {
-  margin-top: auto;
-  color: #00695f;
-}
-.tag {
-  background: #e1f3ef;
-  color: #006257;
-  min-width: 36px;
-  height: 36px;
-  border-radius: 11px;
-  display: grid;
-  place-items: center;
-  font-weight: 900;
-}
-.stars {
-  letter-spacing: 3px;
-  color: #975300;
-  font-size: 20px;
-}
-footer {
-  font-size: 14px;
-  text-align: center;
-  color: #4d6279;
-}
-.work {
-  max-width: 810px;
-  padding: clamp(16px, 4vw, 40px);
-  margin: auto;
-}
-.steps {
-  gap: 5px;
-  margin: 20px 0;
-  flex-wrap: nowrap;
-}
-.steps span {
-  flex: 1;
-  text-align: center;
-  background: #edf1f7;
-  padding: 9px 0;
-  border-radius: 10px;
-  font-size: clamp(13px, 2vw, 16px);
-  font-weight: 850;
-}
-.steps .current,
-.primary {
-  background: #124a65;
-  color: white;
-}
-.primary {
-  background: #006c60;
-  border-color: #006c60;
-  min-width: 172px;
-}
-.prompt {
-  font-weight: 800;
-  font-size: clamp(18px, 2vw, 21px);
-}
-.board {
-  margin: 16px 0;
-}
-.pick {
-  display: flex;
-  align-items: center;
-  text-align: left;
-  gap: 12px;
-  width: 100%;
-  padding: 12px;
-  margin: 8px 0;
-}
-.pick.selected {
-  border: 2px solid #027d70;
-  background: #f1fcf9;
-}
-.selected .tag {
-  background: #006c60;
-  color: white;
-}
-.flow,
-.sim {
-  background: #eef4fb;
-  border-radius: 16px;
-  padding: 18px;
-}
-.flow:empty {
-  display: none;
-}
-.flow {
-  font-size: 15px;
-}
-.options,
-#go {
-  justify-content: flex-start;
-  margin-top: 16px;
-  gap: 8px;
-}
-.options[hidden] {
-  display: none;
+  gap: min(2cqh, 0.7rem);
 }
 .sub {
-  font-size: 15px;
-  padding: 8px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
 }
-.info,
-.yes {
-  padding: 15px;
-  margin-top: 15px;
-  border-radius: 14px;
-  background: #fff1d4;
-  color: #774411;
-  outline: none;
+.sub b,
+.titulo,
+.escolha > b {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.1em;
 }
-.yes {
-  background: #ddf7ed;
-  color: #124a41;
+.board.so {
+  flex-grow: 1;
 }
-.slider {
+.nota {
+  color: var(--sz-ink-muted);
+  font-weight: 700;
+}
+
+/* ── As respostas ── */
+.lado {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+.do-jogo .lado > button {
+  flex: 1 1 auto;
+}
+.do-jogo .pilha > button {
+  justify-content: flex-start;
+  text-align: left;
+}
+.pilha > button > span {
+  flex: 1;
+}
+.pilha .ic {
+  color: var(--kz-azul);
+}
+.vez {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 1.6em;
+  height: 1.6em;
+  border-radius: 50%;
+  background: var(--kz-verde);
+  color: #fff;
+}
+.destino {
+  flex: none;
+  max-width: 48%;
+  padding: 0.3rem 0.6rem;
+  border-radius: 0.6rem;
+  background: #ede8fe;
+  color: #3b1a8f;
+  font-size: 0.9em;
+  text-align: center;
+}
+/* Um item por linha: o nome de um lado, os destinos do outro. */
+.linhas > .escolha {
+  grid-template-columns: 1.2fr 1fr;
+  align-items: center;
+  column-gap: 1rem;
+}
+.linhas > .escolha > b {
+  font: inherit;
+  font-weight: 800;
+}
+.linhas > .escolha + .escolha {
+  padding-top: min(2cqh, 0.7rem);
+  border-top: 2px solid var(--sz-line);
+}
+.linhas .lado {
   flex-wrap: nowrap;
-  margin: 12px 0;
 }
-.slider button {
-  font-size: 22px;
-  width: 46px;
-  flex-shrink: 0;
+.do-jogo .linhas .lado > button {
+  flex: 1 1 0;
+  padding-inline: 0.4rem;
 }
-input {
-  min-width: 0;
-  width: 100%;
-  accent-color: #006c60;
-  height: 42px;
+
+/* ── O programa ── */
+.programa {
+  display: grid;
+  gap: 0.3rem;
+  margin: 0;
+  padding: 0.75rem;
+  border-radius: var(--fx-raio);
+  background: var(--soft);
+  list-style: none;
+  counter-reset: linha;
 }
-output,
-#val {
-  font-size: 27px;
-  font-weight: 900;
+.programa > li {
+  display: flex;
+  gap: 0.6rem;
+  padding: 0.35rem 0.6rem;
+  border-radius: 0.6rem;
+  counter-increment: linha;
 }
-.result {
-  background: white;
-  padding: 15px;
-  border-radius: 13px;
+.programa > li::before {
+  min-width: 1.2em;
+  color: var(--sz-ink-muted);
+  content: counter(linha);
 }
-.bar {
-  margin-top: 8px;
-  border-radius: 10px;
-  background: #d9e6ee;
-  overflow: hidden;
+.programa > li,
+.do-jogo .slot {
+  margin-inline-start: calc(var(--recuo, 0) * 1.75rem);
 }
-.bar i {
-  display: block;
-  height: 15px;
-  transition: width 0.24s;
+.programa > .agora {
+  background: var(--kz-amarelo);
+  color: #101b33;
 }
-.rail {
-  position: relative;
-  height: 52px;
-  border-bottom: 3px solid #14586b;
-  border-right: 7px solid #b45024;
-}
-.rail span {
-  position: absolute;
-  font-size: 35px;
-  transition: left 0.2s;
-}
-dialog {
-  max-width: min(94%, 510px);
-  padding: 22px;
+.programa > .agora::before {
   color: inherit;
 }
-dialog::backdrop {
-  background: #102d48aa;
+.programa mark {
+  padding-inline: 0.35em;
+  border-radius: 0.4em;
+  background: #ede8fe;
+  color: #3b1a8f;
 }
-textarea {
+.do-jogo .slot {
+  justify-content: flex-start;
+  text-align: left;
+}
+.slot > b {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 1.7em;
+  height: 1.7em;
+  border-radius: 50%;
+}
+.slot > span {
+  flex: 1;
+}
+.do-jogo .slot.agora {
+  outline: 3px solid var(--kz-amarelo);
+  outline-offset: 0;
+}
+.dupla {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+.dupla > div {
+  display: grid;
+  gap: 0.4rem;
+}
+
+/* ── As tabelas e os dados ── */
+table {
   width: 100%;
-  min-height: 130px;
-  cursor: text;
-  border-radius: 10px;
-  padding: 12px;
+  border-collapse: separate;
+  border-spacing: 0;
+  border-radius: var(--fx-raio);
+  box-shadow: inset 0 0 0 2px var(--sz-line);
+  overflow: hidden;
 }
-#pin {
-  white-space: pre-wrap;
-  font-size: 15px;
+th,
+td {
+  padding: min(1.1cqh, 0.45rem) 0.75rem;
+  text-align: left;
 }
-@media (max-width: 580px) {
-  header span {
-    display: none;
+th {
+  background: var(--soft);
+  font-weight: 900;
+}
+td {
+  font-weight: 700;
+}
+tbody tr + tr > td {
+  border-top: 2px solid var(--sz-line);
+}
+.dado {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.55rem 0.8rem;
+  border-radius: 0.75rem;
+  background: var(--soft);
+}
+.dado > :last-child {
+  text-align: right;
+}
+
+/* ── Escrever ── */
+.campo {
+  display: grid;
+  grid-template-columns: 1fr 9rem;
+  align-items: center;
+  gap: 0.5rem 1rem;
+}
+.campo.texto {
+  grid-template-columns: 1fr;
+}
+.campo > :is(input, textarea) {
+  width: 100%;
+  min-height: 46px;
+  padding: 0.5rem 0.8rem;
+}
+.campo > textarea {
+  resize: none;
+}
+.campo.errado > :is(input, textarea) {
+  outline: 3px solid var(--kz-laranja);
+  outline-offset: 1px;
+}
+
+/* ── Simular ── */
+.ajuste {
+  display: grid;
+  grid-template-columns: 1fr auto 3.2rem auto;
+  align-items: center;
+  gap: 0.6rem;
+}
+.do-jogo .ajuste > button {
+  width: 3rem;
+  padding: 0;
+}
+#valor {
+  font-family: var(--font-display);
+  font-size: 1.6em;
+  text-align: center;
+}
+#regua {
+  grid-column: 1 / -1;
+  width: 100%;
+  height: 2.75rem;
+  margin: 0;
+  accent-color: var(--sz-action);
+  cursor: pointer;
+}
+.resultado {
+  background: var(--kz-acao-suave);
+}
+output {
+  color: var(--kz-azul);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.5em;
+}
+/* `--zero` é a altura da linha do zero: o valor negativo desce dela. */
+.colunas {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  gap: 1.25rem;
+  height: min(42cqh, 15rem);
+  margin-block: 1.75rem 2.25rem;
+}
+.colunas::after {
+  position: absolute;
+  inset: auto 0 var(--zero);
+  height: 3px;
+  background: var(--sz-field);
+  content: "";
+}
+.coluna {
+  position: relative;
+  flex: 1;
+  max-width: 6.5rem;
+  font-family: var(--font-display);
+  text-align: center;
+}
+.coluna > i {
+  position: absolute;
+  inset: auto 0 var(--zero);
+  border-radius: 0.75rem 0.75rem 0 0;
+  background: #a9c1ff;
+  font-style: normal;
+}
+.coluna span {
+  position: absolute;
+  inset: auto 0 calc(100% + 0.15rem);
+  font-weight: 800;
+  font-size: 1.25em;
+}
+.coluna > b {
+  position: absolute;
+  inset: calc(100% + 0.4rem) 0 auto;
+}
+.coluna.agora > i {
+  background: var(--kz-azul);
+}
+.coluna.negativa > i {
+  inset: calc(100% - var(--zero)) 0 auto;
+  border-radius: 0 0 0.75rem 0.75rem;
+  background: var(--kz-laranja);
+}
+.coluna.escondida > i {
+  border: 3px dashed var(--sz-field);
+  border-bottom: 0;
+  background: none;
+}
+
+/* ── Os desenhos ── */
+.cenario {
+  display: block;
+  width: 100%;
+  max-height: 42cqh;
+}
+.barras {
+  display: grid;
+  gap: 0.4rem;
+}
+.barras > i {
+  height: 2.4rem;
+  border-radius: 0 0.75rem 0.75rem 0;
+}
+.folha {
+  display: grid;
+  gap: 0.6rem;
+  padding: 1.25rem;
+  border-radius: var(--fx-raio);
+  background: #fff8e3;
+  overflow-wrap: anywhere;
+}
+.folha > h3 {
+  font-family: var(--font-display);
+  font-size: 1.45em;
+  line-height: 1.15;
+}
+
+/* Quem ainda monta o programa embaixo do desenho precisa de mais lugar. */
+.mostra:has(~ .lugares > :nth-child(5)) .cenario {
+  max-height: 28cqh;
+}
+
+@media (max-aspect-ratio: 1 / 1) and (width >= 40rem) {
+  .colunas {
+    height: min(22cqh, 13rem);
   }
-  .banner img {
-    display: none;
+  .cenario {
+    max-height: 26cqh;
   }
-  .grid {
-    gap: 11px;
+  .mostra:has(~ .lugares > :nth-child(5)) .cenario {
+    max-height: 16cqh;
   }
-  .card {
-    padding: 17px;
+  .controls > .pilha:has(> :nth-child(5)) {
+    grid-template-columns: 1fr 1fr;
   }
-  main {
-    padding: 8px 0;
+  .lugares:has(> :nth-child(5)) {
+    gap: 0.3rem;
   }
-  .options {
-    gap: 6px;
+  /* Com as comparações guardadas embaixo, o gráfico cede a altura. */
+  .board:has(+ .controls table) .colunas {
+    height: 14cqh;
   }
-  .options button {
-    padding: 8px;
+  th,
+  td {
+    padding-block: 0.3rem;
   }
-  .work small {
-    font-size: 11px;
-  }
-  .steps {
-    margin: 14px 0;
-  }
-  .pick {
-    padding: 10px;
-  }
-  .sim {
-    padding: 12px;
+  .dado {
+    padding-block: 0.4rem;
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  * {
-    transition: none !important;
+@media (width < 40rem) {
+  .linhas > .escolha {
+    grid-template-columns: 1fr;
+  }
+  .dupla {
+    grid-template-columns: 1fr;
+  }
+  .campo {
+    grid-template-columns: 1fr 6.5rem;
+  }
+  .colunas {
+    height: 10rem;
+  }
+  .cenario {
+    max-height: none;
+  }
+  th,
+  td {
+    padding: 0.45rem 0.5rem;
   }
 }

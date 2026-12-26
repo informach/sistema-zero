@@ -1,56 +1,3 @@
-function fit() {
-  const panel = document.querySelector('article'),
-    content = get('inside')
-  const cs = getComputedStyle(panel)
-  const h = panel.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom)
-  const w = panel.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight)
-  if (h < 10 || w < 10) return
-  function fits(z) {
-    content.style.zoom = z
-    const box = content.getBoundingClientRect()
-    return box.height <= h + 1 && content.scrollWidth * z <= w + 1
-  }
-  const top = panel.scrollTop
-  panel.classList.remove('room')
-  if (fits(1)) return
-  let lo = 0.25,
-    hi = 1
-  for (let k = 0; k < 6; k++) {
-    const test = (lo + hi) / 2
-    if (fits(test)) lo = test
-    else hi = test
-  }
-  if (lo < 0.83) {
-    content.style.zoom = 0.83
-    panel.classList.add('room')
-    panel.scrollTop = top
-  } else content.style.zoom = lo
-}
-new ResizeObserver(fit).observe(document.querySelector('article'))
-document.fonts.ready.then(fit)
-function stats() {
-  solved = games[game].slice(1, 4).map((ids) => ids.some(complete))
-  get('no').innerText = game + 1
-  progress.innerHTML =
-    '<div class=stars>' +
-    range(3)
-      .map(
-        (j) =>
-          (j ? '<i class="' + (j <= round ? 'done' : '') + '"></i>' : '') +
-          '<button aria-label="Rodada ' +
-          (j + 1) +
-          '" class="' +
-          (solved[j] ? 'won ' : '') +
-          (j === round ? 'current' : '') +
-          '" aria-current="' +
-          (j === round ? 'step' : 'false') +
-          '" onclick="jump(' +
-          j +
-          ')"><svg viewBox="0 0 24 24"><path d="m12 2 3.1 6.6 7.2 1-5.2 5.1 1.3 7.1-6.4-3.4-6.4 3.4 1.3-7.1-5.2-5.1 7.2-1Z"/></svg></button>',
-      )
-      .join('') +
-    '</div>'
-}
 const svg = (w, h, inside) =>
     '<svg class=art viewBox="0 0 ' +
     w +
@@ -266,7 +213,6 @@ function mapaDasRuas(lugares, trechos, rotas, tipos) {
   const simples = trechos.length === 1
   window.rua = (t, j) => {
     if (trechos[t][3]?.includes(j)) {
-      pose(1)
       return msg('Essa rua está fechada. Toque em outra.')
     }
     if (simples) return toggle(j)
@@ -376,7 +322,6 @@ function bordaTocavel(casas, rotulo) {
   }
   window.borda = (j) => toggle(j)
   window.lado = () => {
-    pose(1)
     msg('Esse lado ficou por dentro. Ele não faz parte da borda.')
   }
   const M = rotulo ? 58 : 30,
@@ -460,7 +405,7 @@ function tape(parts, total) {
   )
 }
 function clockAt(t) {
-  let c = 112,
+  const c = 112,
     hand = (v, r) => 'M112 112L' + (c + r * Math.sin(v)) + ' ' + (c - r * Math.cos(v))
   return svg(
     224,
@@ -1320,41 +1265,4 @@ function chooseSteps(labels) {
 }
 function selectMark(values) {
   return cards(values.map((t, j) => btn(t, 'toggle(' + j + ')', s.a.includes(j))).join(''))
-}
-function chooseCase() {
-  const ids = games[game][round + 1]
-  library.className = 'adult'
-  library.innerHTML =
-    '<div class=panelHead><div><small>Rodada ' +
-    (round + 1) +
-    ' · ' +
-    ids.filter(complete).length +
-    ' de ' +
-    ids.length +
-    ' concluídos</small><h2>' +
-    games[game][0] +
-    '</h2></div>' +
-    btn('×', 'library.close()', false, 'aria-label="Fechar"') +
-    '</div><section><h3>Escolha um caso</h3><div class=caseList>' +
-    ids
-      .map((id, j) =>
-        btn(
-          '<small>' +
-            (complete(id) ? '✓ ' : '') +
-            'Caso ' +
-            (j + 1) +
-            (id === i ? ' · atual' : book.cases[id] && !complete(id) ? ' · em andamento' : '') +
-            '</small>' +
-            data[id][0].split('\n\n').at(-1),
-          'library.close();enter(game,round,' + j + ',false,true)',
-          id === i,
-        ),
-      )
-      .join('') +
-    '</div></section><div class=panelFoot>' +
-    btn('Voltar', 'library.close()') +
-    btn('Para o adulto', 'library.close();adult()') +
-    '</div>'
-  library.showModal()
-  library.scrollTop = 0
 }

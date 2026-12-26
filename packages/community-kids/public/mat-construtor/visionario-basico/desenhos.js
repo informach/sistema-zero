@@ -189,8 +189,7 @@ function syncFinal() {
       : ''
   fb.className = n.solved ? 'yes' : 'revise'
   get('transferNote').hidden = !n.solved
-  const next = library.querySelector('.panel > .flex .purple')
-  if (next) next.hidden = !n.solved
+  pintar()
 }
 function judge(j) {
   const n = book.notes[game]
@@ -609,7 +608,7 @@ function readQuestion(one) {
   const spoken = [
     asked(),
     win ? '' : options.join('. '),
-    get('feedback').textContent,
+    respostaDita(),
     one ? '' : get('instruction').innerText,
     one ? '' : speakBoard(),
     review ? 'Uma resposta possível. ' + D.e : '',
@@ -677,36 +676,6 @@ function finalPrompt() {
     '</textarea></div>'
   )
 }
-function finishFlags() {
-  const cards = document.querySelectorAll('.stop')
-  cards.forEach((b, g) => {
-    const n = totalDone(g),
-      done = !!book.notes[g]?.solved
-    if (n === 3 && !book.retests[g]) {
-      const label = done ? 'Desafio final concluído' : 'Desafio final pendente'
-      b.querySelector('.disc').insertAdjacentHTML(
-        'beforeend',
-        '<span aria-hidden="true" title="' +
-          label +
-          '" class="flag ' +
-          (done ? 'finished' : '') +
-          '">' +
-          (done ? '✓' : '!') +
-          '</span>',
-      )
-      b.setAttribute('aria-label', b.getAttribute('aria-label') + ', ' + label)
-    }
-  })
-  const score = document.querySelector('.score')
-  const n = games.filter((_, g) => book.notes[g]?.solved).length
-  if (score && n) {
-    score.setAttribute(
-      'aria-label',
-      score.getAttribute('aria-label') + ', ' + n + ' desafios concluídos',
-    )
-    score.title = n + ' de 25 desafios finais concluídos'
-  }
-}
 function addLiveTools() {
   const input = get('num')
   if (input) {
@@ -737,15 +706,6 @@ function addLiveTools() {
     ;[...board.childNodes].forEach((n) => {
       if (n.nodeType === 3) n.remove()
     })
-  }
-  if (!win && !review) {
-    const tabs = get('tray'),
-      prev = book.notes[game]?.tests || []
-    if (prev.length) {
-      const b = tabs.querySelector('.purple')
-      b.textContent = prev.length === 2 ? 'Comparar A e B' : 'Diário · 1 teste'
-      b.setAttribute('aria-label', 'Diário de testes. ' + b.textContent)
-    }
   }
   get('answer')
     .querySelectorAll('button')
@@ -845,8 +805,6 @@ function finishStage() {
         'Posição ' + (Array.from(b.parentElement.children).indexOf(b) + 1),
       )
   }
-  if (!get('feedback').hasAttribute('aria-live'))
-    get('feedback').setAttribute('aria-live', 'polite')
 
   if ((win && !parked) || review)
     active.querySelectorAll('button').forEach((b) => {
@@ -940,104 +898,14 @@ const round4 = (x) => x.toLocaleString('pt-BR', { maximumFractionDigits: 4 }),
     return 0
   }
 const stage = document.querySelector('article')
-get('check').onclick = mainAction
-function mainAction() {
-  if (get('check').classList.contains('jumpTo')) {
-    const a = get('answer'),
-      top = stage.getBoundingClientRect().top
-    stage.scrollTop += Math.max(0, a.getBoundingClientRect().top - top - 42)
-    mobileCheck()
-    return
-  }
-  verify()
-}
-function mobileCheck() {
-  if (get('play').inert) return
-  if (get('play').hidden || !D) return
-  const c = get('check'),
-    a = get('answer'),
-    r = a.getBoundingClientRect(),
-    sr = stage.getBoundingClientRect()
-  const jump =
-    !win &&
-    !review &&
-    !String(ans).trim() &&
-    a.children.length &&
-    r.top + Math.min(r.height, 55) > sr.bottom + 2 &&
-    stage.scrollTop + stage.clientHeight < stage.scrollHeight - 3
-  const label = jump
-    ? 'Responder ↓'
-    : win
-      ? lastStep()
-        ? 'Desafio final →'
-        : 'Continuar →'
-      : review
-        ? 'Revisei'
-        : openQ() && !before()
-          ? 'Comparar'
-          : 'Conferir'
-  c.classList.toggle('jumpTo', !!jump)
-  if (c.textContent !== label) c.textContent = label
-  c.setAttribute('aria-label', jump ? 'Ir para a resposta' : label.replace(' →', ''))
-}
 // A frase que pergunta: a última com “?” ou, sem nenhuma, a última do enunciado.
 function mainQuestion() {
   const parts = asked().split(/(?<=[.?!:])\s+/)
   return parts.findLast((t) => t.endsWith('?')) ?? parts.at(-1)
 }
-function updateSpeech() {
-  const s = get('speech'),
-    f = get('feedback'),
-    n = get('normal'),
-    over = () => s.scrollHeight > s.clientHeight + 3
-  s.classList.remove('trim')
-  get('expandQ').hidden = true
-  get('readagain').hidden = !narracao
-  n.textContent = asked()
-  s.scrollTop = 0
-  if (!over()) return
-  // Sem lugar para o enunciado inteiro, a pergunta fica e o recado entra embaixo dela.
-  n.textContent = mainQuestion()
-  get('expandQ').hidden = false
-  get('readagain').hidden = true
-  if (!f.hidden || !over()) return
-  s.classList.add('trim')
-  const words = n.textContent.split(' ')
-  let l = 0,
-    h = words.length
-  while (l < h) {
-    const m = Math.ceil((h + l) / 2)
-    n.textContent = words.slice(0, m).join(' ') + '…'
-    if (over()) h = m - 1
-    else l = m
-  }
-  n.textContent = words.slice(0, l).join(' ') + '…'
-}
-function fullQuestion() {
-  const f = get('feedback')
-  openBox(
-    '<h2>' +
-      games[game][0] +
-      '</h2><p class="originalText">' +
-      esc(asked()) +
-      '</p>' +
-      (!f.hidden ? '<p class="expandedReply">' + esc(f.textContent) + '</p>' : '') +
-      flex(
-        (narracao ? btn('Ouvir', 'readQuestion(true)') : '') +
-          btn('Voltar à atividade', 'library.close()'),
-      ),
-  )
-}
-get('speech').insertAdjacentHTML(
-  'beforeend',
-  '<button id="expandQ" hidden onclick="fullQuestion()" aria-label="Ler enunciado e orientação completos">Ler tudo</button>',
-)
-stage.addEventListener('scroll', mobileCheck, { passive: true })
-stage.addEventListener('input', () => requestAnimationFrame(mobileCheck))
 window.addEventListener('resize', () => {
   if (!get('play').hidden) {
     updateSpeech()
-    mobileCheck()
   }
 })
 // —— Peças dos quadros das rodadas novas ——

@@ -6,6 +6,7 @@ import {
   NOMES_DO_PLANO,
   PARTE_CERTA,
 } from '@sistemazero/core/activity-games'
+import { Palco, TelaDoJogo } from '@sistemazero/ui/kids/jogo'
 import {
   ArrowLeft,
   ArrowRight,
@@ -14,15 +15,25 @@ import {
   Play,
   Pointer,
   RotateCcw,
-  Star,
+  ToyBrick,
 } from 'lucide-react'
 import { useEffect, useState } from 'react'
+import { BotaoComFigura } from '../../kids'
 import { ZappyStill } from '../../lesson-ui/mascot'
 import { ZappyOuvirButton } from '../../zappy-ouvir-button'
 import { FaiscaCardOptions, leituraDoCartao } from './faisca-card'
+import { EstrelasQueSobem } from './faisca-game-kit'
 import type { GameStageProps } from './faisca-game-stage'
-import { PlanoDemo, PlanoGame } from './plano-game'
+import { exemploDoPlano, PlanoDemo, PlanoGame } from './plano-game'
 import { useRecadoDoErro } from './recado-do-erro'
+import {
+  AcaoDaRodada,
+  BalaoDaRodada,
+  PeDaRodada,
+  TelaDoExemplo,
+  useLargar,
+  VerComo,
+} from './tela-do-jogo'
 
 const guidance = {
   cesta: 'Toque para colocar ou devolver.',
@@ -72,12 +83,13 @@ export function PlanoStage({
   onReset,
   onCheck,
   onDecide,
-  preencher,
+  tela,
 }: GameStageProps & { config: FaiscaGameConfigOf<'planejamento'> }) {
   const [said, setSaid] = useState<{ texto: string; tipo?: 'dica' | 'quase' } | null>(null)
   const say = (texto: string | null, tipo?: 'dica' | 'quase') =>
     setSaid(texto === null ? null : { texto, tipo })
   const [toy, showToy] = useState(false)
+  const [largou, largar] = useLargar(result)
   const [demo, showDemo] = useState(false)
   useEffect(() => {
     if (result) setSaid(null)
@@ -140,12 +152,135 @@ export function PlanoStage({
       onDecide({ ...state, play })
     }
   }
-  return (
-    <section
-      className="fp-stage"
-      style={!preencher ? { minHeight: 0 } : undefined}
-      aria-label="Jogo"
+  function pedirDica() {
+    if (play !== state.play) onChange({ ...state, play })
+    if (hintCount < hints.length) onHint()
+    say(dicas[Math.min(hintCount, dicas.length - 1)] ?? pergunta, 'dica')
+  }
+  function recomecar() {
+    say(null)
+    showToy(false)
+    onReset()
+  }
+  function testar() {
+    say(null)
+    showToy(!toy)
+    if (!toy && !state.tested) {
+      onChange({ ...state, tested: true })
+      onHint()
+    }
+  }
+  const conferir = () => (falta ? say(falta, 'quase') : onCheck())
+  const leitura = still && card ? [leituraDoCartao(config, card)] : leituraDaParte(part)
+  const pecas = (
+    <div
+      className={still ? 'fp-card' : 'flex flex-1 flex-col'}
+      data-fg-view={card ? (toy ? 'brinquedo' : 'cartao') : undefined}
     >
+      <PlanoGame
+        id={stepId}
+        config={config}
+        play={play}
+        mode={still ? 'still' : toy ? 'toy' : 'play'}
+        disabled={locked || still}
+        marks={marks}
+        onPlay={(next) => onChange({ ...state, play: next })}
+        onDecide={(next) => onChange({ ...state, play: next })}
+        onSay={(texto) => say(texto)}
+        onContinue={seguir}
+        footerHelp
+      />
+      {card && still && (
+        <FaiscaCardOptions
+          config={config}
+          choice={state.choice ?? null}
+          disabled={locked}
+          marks={marks}
+          onChoose={(choice) => {
+            say(null)
+            onChange({ ...state, choice })
+          }}
+        />
+      )}
+    </div>
+  )
+  if (tela && demo)
+    return (
+      <TelaDoExemplo
+        tela={tela}
+        exemplo={exemploDoPlano(config, play.step)}
+        onMinhaVez={() => showDemo(false)}
+      />
+    )
+  if (tela) {
+    const quase = checked?.result === 'not_yet' && !seguiu && !largou && !dito
+    const texto = tela.falha?.texto ?? dito?.texto ?? (passed || seguiu || quase ? retorno : null)
+    const dicaAberta = dito?.tipo === 'dica'
+    const continuar = Boolean(next && !pronto)
+    return (
+      <TelaDoJogo
+        aria-label="Jogo"
+        barra={tela.barra()}
+        fala={
+          <BalaoDaRodada
+            tela={tela}
+            largo
+            pose={passed ? 'celebrating' : dito || seguiu ? 'speaking' : 'thinking'}
+            antes={antes ? `✓ ${antes.ask}` : null}
+            ouvir={[
+              ...(texto ? [texto] : []),
+              ...(passed || tela.falha ? [] : [pergunta, ...leitura]),
+            ]}
+            resposta={texto ? { tipo: tela.falha ? 'quase' : resposta, texto } : null}
+          >
+            {pergunta}
+          </BalaoDaRodada>
+        }
+        pe={
+          <PeDaRodada
+            dica={
+              delayed || !hints.length
+                ? null
+                : { aberta: dicaAberta, onClick: () => (dicaAberta ? say(null) : pedirDica()) }
+            }
+            recomecar={recomecar}
+            desligado={locked}
+            acao={
+              <AcaoDaRodada
+                tela={tela}
+                passou={passed || readOnly}
+                quase={quase}
+                onTentar={largar}
+                continuar={continuar}
+                desligado={disabled || (!continuar && pronto && !canCheck)}
+                onConferir={continuar ? seguir : toy ? undefined : conferir}
+              />
+            }
+          >
+            {card ? (
+              <BotaoComFigura
+                icone={toy ? ArrowLeft : ToyBrick}
+                cor="azul"
+                disabled={locked}
+                onClick={testar}
+              >
+                {toy ? 'Voltar ao cartão' : 'Testar no brinquedo'}
+              </BotaoComFigura>
+            ) : (
+              <VerComo comFigura disabled={locked} onClick={() => showDemo(true)} />
+            )}
+          </PeDaRodada>
+        }
+      >
+        <Palco lugar={tela.lugar} aviso={tela.aviso}>
+          <div className="fp-stage-main">{pecas}</div>
+          {passed ? <EstrelasQueSobem /> : null}
+        </Palco>
+      </TelaDoJogo>
+    )
+  }
+  return (
+    <section className="fp-stage" style={{ minHeight: 0 }} aria-label="Jogo">
       <div className="fp-ask">
         <button type="button" aria-label="Mostrar a pergunta de novo" onClick={() => say(null)}>
           <ZappyStill
@@ -163,15 +298,7 @@ export function PlanoStage({
           </div>
           <ZappyOuvirButton
             key={`${pergunta} ${recado}`}
-            textos={[
-              ...(recado ? [recado] : []),
-              ...(passed
-                ? []
-                : [
-                    pergunta,
-                    ...(still && card ? [leituraDoCartao(config, card)] : leituraDaParte(part)),
-                  ]),
-            ]}
+            textos={[...(recado ? [recado] : []), ...(passed ? [] : [pergunta, ...leitura])]}
             rotulo="Ouvir o Zappy"
           />
         </div>
@@ -181,50 +308,8 @@ export function PlanoStage({
           <PlanoDemo config={config} initial={play.step} />
         ) : (
           <>
-            <div
-              className={still ? 'fp-card' : 'flex flex-1 flex-col'}
-              data-fg-view={card ? (toy ? 'brinquedo' : 'cartao') : undefined}
-            >
-              <PlanoGame
-                id={stepId}
-                config={config}
-                play={play}
-                mode={still ? 'still' : toy ? 'toy' : 'play'}
-                disabled={locked || still}
-                marks={marks}
-                onPlay={(next) => onChange({ ...state, play: next })}
-                onDecide={(next) => onChange({ ...state, play: next })}
-                onSay={(texto) => say(texto)}
-                onContinue={seguir}
-                footerHelp
-              />
-              {card && still && (
-                <FaiscaCardOptions
-                  config={config}
-                  choice={state.choice ?? null}
-                  disabled={locked}
-                  marks={marks}
-                  onChoose={(choice) => {
-                    say(null)
-                    onChange({ ...state, choice })
-                  }}
-                />
-              )}
-            </div>
-            {passed && (
-              <div
-                className="fg-celebrate pointer-events-none absolute inset-0 flex items-center justify-center"
-                aria-hidden
-              >
-                {[0, 1, 2, 3, 4].map((n) => (
-                  <Star
-                    key={n}
-                    className="fg-star absolute size-14 fill-yellow-300 text-yellow-500"
-                    style={{ ['--fg-i' as string]: n }}
-                  />
-                ))}
-              </div>
-            )}
+            {pecas}
+            {passed && <EstrelasQueSobem />}
           </>
         )}
       </div>
@@ -242,30 +327,12 @@ export function PlanoStage({
                 {help}
               </span>
               {!delayed && hints.length > 0 && (
-                <button
-                  type="button"
-                  aria-label="Dica"
-                  disabled={disabled}
-                  onClick={() => {
-                    if (play !== state.play) onChange({ ...state, play })
-                    if (hintCount < hints.length) onHint()
-                    say(dicas[Math.min(hintCount, dicas.length - 1)] ?? pergunta, 'dica')
-                  }}
-                >
+                <button type="button" aria-label="Dica" disabled={disabled} onClick={pedirDica}>
                   <Lightbulb color="#b45309" />
                   Pista
                 </button>
               )}
-              <button
-                type="button"
-                aria-label="Recomeçar"
-                disabled={disabled}
-                onClick={() => {
-                  say(null)
-                  showToy(false)
-                  onReset()
-                }}
-              >
+              <button type="button" aria-label="Recomeçar" disabled={disabled} onClick={recomecar}>
                 <RotateCcw />
                 Reiniciar
               </button>
@@ -275,14 +342,7 @@ export function PlanoStage({
                   className="fp-tryout"
                   aria-label={toy ? 'Voltar ao cartão' : 'Testar no brinquedo'}
                   disabled={disabled}
-                  onClick={() => {
-                    say(null)
-                    showToy(!toy)
-                    if (!toy && !state.tested) {
-                      onChange({ ...state, tested: true })
-                      onHint()
-                    }
-                  }}
+                  onClick={testar}
                 >
                   {toy ? <ArrowLeft /> : <Play fill="currentColor" />}
                   {toy ? 'Voltar ao cartão' : 'Testar no brinquedo'}
@@ -304,7 +364,7 @@ export function PlanoStage({
                   className="fp-next"
                   aria-label="Conferir"
                   disabled={disabled || (pronto && !canCheck)}
-                  onClick={() => (falta ? say(falta, 'quase') : onCheck())}
+                  onClick={conferir}
                 >
                   <Check />
                   Conferir

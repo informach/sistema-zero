@@ -13,6 +13,7 @@ import basico from '../public/computacao-realizador/basico/roteiro.json'
 import intermediario from '../public/computacao-realizador/intermediario/roteiro.json'
 import { ordemDosJogos } from '../src/components/kids/computacao/catalogo'
 import { resposta } from '../src/components/kids/computacao/tentativas'
+import { abrirTela } from './support/computacao-tela'
 
 interface Campo {
   nome: string
@@ -251,19 +252,18 @@ test('os campos aceitam o jeito de escrever de cada pessoa e recusam o valor tro
 })
 
 test('o carrinho da oficina aparece batido, encostado ou parado conforme a conta', () => {
-  const fonte = doJogo('computacao-realizador/jogos.js')
-  const trecho = fonte.slice(fonte.indexOf('function track('), fonte.indexOf('function simulate('))
-  const { track, trackText } = runInNewContext(trecho + ';({ track, trackText })') as {
-    track: (y: number) => string
-    trackText: (y: number) => string
-  }
-  const frente = (y: number) => 58 + Number(/translate\((-?\d+) 26\)/.exec(track(y))![1])
-  const parede = 440
+  const { correr } = abrirTela('realizador', 'avancado', {})
+  const track = (y: number) => correr(`track(${y})`) as string
+  const trackText = (y: number) => correr(`trackText(${y})`) as string
+  // A frente do carrinho é a direita do desenho dele.
+  const frente = (y: number) => 138 + Number(/translate\((-?\d+) 86\)/.exec(track(y))![1])
+  const parede = correr('PAREDE') as number,
+    metro = correr('METRO') as number
   expect(frente(-2)).toBeGreaterThan(parede)
   expect(frente(0)).toBe(parede)
-  expect(frente(2)).toBe(parede - 80)
-  // A maior distância do controle (12 m, com 3 m de frenagem) ainda cabe no desenho.
-  expect(frente(9) - 58).toBeGreaterThanOrEqual(0)
+  expect(frente(2)).toBe(parede - 2 * metro)
+  // A maior distância do controle, 12 m, ainda cabe no desenho.
+  expect(frente(12) - 138).toBeGreaterThanOrEqual(0)
   // Só a batida ganha a marca.
   expect([-1, 0, 1, 2].map((y) => track(y).includes('#ffc537'))).toEqual([
     true,

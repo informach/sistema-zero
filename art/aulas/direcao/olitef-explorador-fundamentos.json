@@ -1364,7 +1364,7 @@
     {
       "clipe": "olitef-explorador-fundamentos-a03-p02",
       "aula": 3,
-      "duracaoEstimadaS": 71,
+      "duracaoEstimadaS": 83,
       "elenco": ["helena", "dede-crianca", "zappy"],
       "cenario": "folha-colunas",
       "objetos": [
@@ -1519,7 +1519,7 @@
           "ancora": "Agora é a sua vez!",
           "alvo": "folha-colunas",
           "mecanismo": "troca de estado",
-          "detalhe": "As oito fichas voltam à carteira; o lanche e o suco esperam na coluna do que saiu."
+          "detalhe": "A capa e a bola aparecem. Depois, as oito fichas ficam do lado do saldo. Por fim, os três cartões ficam sobre os grupos Saldo, Receita e Despesa."
         },
         {
           "ancora": "Agora é a sua vez!",
@@ -1528,10 +1528,10 @@
           "expressao": "satisfeita"
         }
       ],
-      "terminaEm": "As oito fichas de volta à carteira, o lanche e o suco desenhados na coluna do que saiu.",
+      "terminaEm": "Os cartões e os três grupos vazios.",
       "titulo": "O que entrou e o que saiu",
       "origem": "docs/aulas-interativas/explorador/educacao-financeira/producao-flat2d/cenas.json",
-      "direcao": "As oito fichas de volta à carteira, o lanche e o suco desenhados na coluna do que saiu.",
+      "direcao": "Os cartões e os três grupos vazios.",
       "locutor": "helena"
     },
     {
@@ -1587,7 +1587,7 @@
           "ancora": "Debinha vai fazer um piquenique",
           "alvo": "cena",
           "mecanismo": "aparecer",
-          "detalhe": "Debinha com uma cesta de piquenique e um balão com a caixa de suco. Helena entra pela esquerda."
+          "detalhe": "Debinha e Helena com a cesta, a caixa de suco e a maçã."
         },
         {
           "ancora": "Debinha vai fazer um piquenique",
@@ -1636,7 +1636,7 @@
           "ancora": "Dez é menos que catorze, eu levo a da loja A!",
           "alvo": "zappy",
           "mecanismo": "mover",
-          "detalhe": "O Zappy pousa no toldo da loja A, longe das etiquetas, e fala; as etiquetas 10 e 14 continuam paradas.",
+          "detalhe": "O Zappy fala ao lado da loja A. Os dois preços continuam visíveis.",
           "manterOrigemVisivel": true
         },
         {
@@ -1648,7 +1648,7 @@
           "ancora": "tem mais um número embaixo do preço",
           "alvo": "caminhao-entrega",
           "mecanismo": "aparecer",
-          "detalhe": "Aproximar a etiqueta da loja A: embaixo, um caminhãozinho de entrega com 6."
+          "detalhe": "Mostrar o caminhãozinho com mais seis reais embaixo do preço da loja A."
         },
         {
           "ancora": "tem mais um número embaixo do preço",
@@ -1666,7 +1666,7 @@
           "ancora": "Vamos juntar na loja A",
           "alvo": "quadro-tres-colunas",
           "mecanismo": "contar",
-          "detalhe": "Quadro com preço, entrega e total, uma coluna por vez. Na contagem a partir do dez, o número falado aparece grande e uma ficha acende a cada um, até dezesseis.",
+          "detalhe": "Quadro com preço, entrega e total, uma coluna por vez. A cada número depois do dez, acende uma ficha. A contagem fica ao lado das fichas. Só o dezesseis entra no total.",
           "manterOrigemVisivel": true
         },
         {
@@ -1676,16 +1676,10 @@
           "expressao": "atencao"
         },
         {
-          "ancora": "Vamos juntar na loja A",
-          "alvo": "debinha-crianca",
-          "pose": "contar-dedos",
-          "expressao": "atencao"
-        },
-        {
           "ancora": "qual loja custa menos?",
           "alvo": "quadro-tres-colunas",
           "mecanismo": "lugar vazio pulsando",
-          "detalhe": "Totais 16 e 14 lado a lado, na mesma escala. Pausa de 3 s."
+          "detalhe": "Totais 16 e 14 um embaixo do outro, na mesma escala. Pausa de 3 s."
         },
         {
           "ancora": "qual loja custa menos?",
@@ -1737,7 +1731,7 @@
     {
       "clipe": "olitef-explorador-fundamentos-a04-p02",
       "aula": 4,
-      "duracaoEstimadaS": 62,
+      "duracaoEstimadaS": 83,
       "elenco": ["helena", "dede-crianca"],
       "cenario": "estante-cofrinho",
       "objetos": [
@@ -1765,7 +1759,7 @@
           "transicao": "continuidade"
         },
         {
-          "ancora": "O dinheiro que a gente coloca para juntar se chama depósito",
+          "ancora": "Aqui, vamos brincar de fazer um depósito no cofrinho",
           "plano": "medio-da-professora",
           "transicao": "continuidade"
         },
@@ -1786,7 +1780,7 @@
           "ancora": "Dedé quer um livro de dinossauros",
           "alvo": "cena",
           "mecanismo": "aparecer",
-          "detalhe": "Dedé diante da estante; o livro com seis contornos de ficha ao lado. Helena entra pela esquerda."
+          "detalhe": "Dedé mostra o livro de seis fichas e o cofrinho com duas."
         },
         {
           "ancora": "Dedé quer um livro de dinossauros",
@@ -1804,13 +1798,13 @@
           "ancora": "Olha o cofrinho com seis lugares",
           "alvo": "cofrinho-seis-lugares",
           "mecanismo": "aparecer",
-          "detalhe": "Cofrinho transparente visto de frente, seis lugares em fila, dois com ficha."
+          "detalhe": "Cofrinho de lado com seis janelas em fila, duas com ficha."
         },
         {
           "ancora": "Mostre nos dedos.",
           "alvo": "cofrinho-seis-lugares",
           "mecanismo": "lugar vazio pulsando",
-          "detalhe": "Os lugares vazios pulsam devagar, todos juntos. Pausa de 4 s."
+          "detalhe": "As quatro janelas vazias ficam sem destaque até a resposta. Pausa de 4 s."
         },
         {
           "ancora": "Mostre nos dedos.",
@@ -1851,7 +1845,7 @@
           "ancora": "Toda semana eu vou guardar mais duas fichas!",
           "alvo": "calendario-semanas",
           "mecanismo": "aparecer",
-          "detalhe": "Dedé fala, com duas fichas na mão; uma faixa de calendário com hoje, primeira semana e segunda semana aparece embaixo do cofrinho."
+          "detalhe": "Dedé fala. Duas fichas aparecem sobre a fenda do cofrinho e as semanas ficam abaixo dele."
         },
         {
           "ancora": "Toda semana eu vou guardar mais duas fichas!",
@@ -1861,7 +1855,7 @@
           "tom": "[confident, clear, unhurried voice]"
         },
         {
-          "ancora": "O dinheiro que a gente coloca para juntar se chama depósito",
+          "ancora": "Aqui, vamos brincar de fazer um depósito no cofrinho",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "satisfeita"
@@ -1870,14 +1864,14 @@
           "ancora": "Na primeira semana, mais dois lugares se enchem",
           "alvo": "ficha",
           "mecanismo": "mover",
-          "detalhe": "Duas fichas entram juntas pela fenda e ocupam o terceiro e o quarto lugares; a primeira semana ganha um traço.",
+          "detalhe": "Duas fichas ocupam o terceiro e o quarto lugares. A primeira semana fica amarela.",
           "manterOrigemVisivel": true
         },
         {
           "ancora": "Com o plano, dá para descobrir o dia do livro",
           "alvo": "calendario-semanas",
           "mecanismo": "aparecer",
-          "detalhe": "A faixa do calendário inteira, com o livro numa nuvem de pensamento sobre Dedé."
+          "detalhe": "A faixa do calendário inteira, com o livro acima do cofrinho."
         },
         {
           "ancora": "Com o plano, dá para descobrir o dia do livro",
@@ -1895,7 +1889,7 @@
           "ancora": "Agora é a sua vez!",
           "alvo": "calendario-semanas",
           "mecanismo": "troca de estado",
-          "detalhe": "O cofrinho volta a ter dois lugares cheios, e o calendário volta para hoje, com a seta de avançar."
+          "detalhe": "O quadro das lojas destaca os botões Entrega e Total. Depois o cofrinho volta a duas fichas. No quadro da meta, aparecem os botões da primeira e da segunda semana, sem mostrar a solução."
         },
         {
           "ancora": "Agora é a sua vez!",
@@ -1904,10 +1898,10 @@
           "expressao": "satisfeita"
         }
       ],
-      "terminaEm": "Cofrinho com dois lugares cheios e o calendário em hoje, com a seta de avançar; nenhuma semana marcada.",
+      "terminaEm": "Quadro das semanas sem a resposta, com o cofrinho em duas fichas.",
       "titulo": "Quanto falta e em quanto tempo?",
       "origem": "docs/aulas-interativas/explorador/educacao-financeira/producao-flat2d/cenas.json",
-      "direcao": "Cofrinho com dois lugares cheios e o calendário em hoje, com a seta de avançar; nenhuma semana marcada.",
+      "direcao": "Quadro das semanas sem a resposta, com o cofrinho em duas fichas.",
       "locutor": "helena"
     },
     {
@@ -1935,7 +1929,7 @@
           "ancora": "Debinha e Dedé vão dividir oito fichas da gincana da Vila",
           "alvo": "cena",
           "mecanismo": "aparecer",
-          "detalhe": "Mesa da gincana: oito fichas em fila no meio; à esquerda o cartão azul com um círculo, à direita o cartão verde com um triângulo. Debinha de um lado, Dedé do outro, os dois de colete de gincana."
+          "detalhe": "Mesa da gincana: oito fichas em fila no meio; à esquerda o cartão azul com um círculo, à direita o cartão verde com um triângulo. Debinha e Dedé apresentam os grupos."
         },
         {
           "ancora": "Debinha e Dedé vão dividir oito fichas da gincana da Vila",
@@ -2085,19 +2079,7 @@
           "ancora": "Três para cada lado",
           "alvo": "helena",
           "pose": "contar-dedos",
-          "expressao": "satisfeita"
-        },
-        {
-          "ancora": "Três para cada lado",
-          "alvo": "debinha-crianca",
-          "pose": "comemorar",
-          "expressao": "satisfeita"
-        },
-        {
-          "ancora": "Três para cada lado",
-          "alvo": "dede-crianca",
-          "pose": "comemorar",
-          "expressao": "satisfeita"
+          "expressao": "atencao"
         }
       ],
       "terminaEm": "A mesa das seis fichas com três de cada lado, cada grupo junto do seu cartão.",
@@ -2109,7 +2091,7 @@
     {
       "clipe": "olitef-explorador-fundamentos-a05-p02",
       "aula": 5,
-      "duracaoEstimadaS": 63,
+      "duracaoEstimadaS": 85,
       "elenco": ["helena", "dede-crianca"],
       "cenario": "vitrine-brinquedos",
       "objetos": [
@@ -2153,7 +2135,8 @@
           "ancora": "Duas fichas!",
           "plano": "superior",
           "alvo": "fichas",
-          "transicao": "corte"
+          "transicao": "corte",
+          "ocorrencia": 1
         },
         {
           "ancora": "Agora é a sua vez!",
@@ -2248,13 +2231,15 @@
           "ancora": "Duas fichas!",
           "alvo": "ficha",
           "mecanismo": "aparecer",
-          "detalhe": "As dez fichas do preço de antes aparecem em duas fileiras de cinco."
+          "detalhe": "As dez fichas do preço de antes aparecem em duas fileiras de cinco.",
+          "ocorrencia": 1
         },
         {
           "ancora": "Duas fichas!",
           "alvo": "helena",
           "pose": "contar-dedos",
-          "expressao": "satisfeita"
+          "expressao": "satisfeita",
+          "ocorrencia": 1
         },
         {
           "ancora": "A gente separa oito de um lado",
@@ -2278,7 +2263,7 @@
           "ancora": "Agora é a sua vez!",
           "alvo": "ficha",
           "mecanismo": "troca de estado",
-          "detalhe": "As dez fichas voltam a ficar juntas, com as duas áreas vazias ao lado do carrinho."
+          "detalhe": "Primeiro as oito fichas no azul. Mostrar uma indo ao verde, o botão Conferir e as duas extras. Depois, as dez fichas ficam no Preço a pagar. Destacar Desconto e voltar às dez fichas para a outra oferta."
         },
         {
           "ancora": "Agora é a sua vez!",
@@ -2287,10 +2272,10 @@
           "expressao": "satisfeita"
         }
       ],
-      "terminaEm": "Dez fichas juntas ao lado do carrinho, com as duas áreas vazias.",
+      "terminaEm": "Dez fichas do preço original e o carrinho, sem adiantar a metade.",
       "titulo": "O que a loja tirou do preço",
       "origem": "docs/aulas-interativas/explorador/educacao-financeira/producao-flat2d/cenas.json",
-      "direcao": "Dez fichas juntas ao lado do carrinho, com as duas áreas vazias.",
+      "direcao": "Dez fichas do preço original e o carrinho, sem adiantar a metade.",
       "locutor": "helena"
     },
     {
@@ -2458,13 +2443,7 @@
           "ancora": "Quatro! Quatro partes",
           "alvo": "helena",
           "pose": "contar-dedos",
-          "expressao": "satisfeita"
-        },
-        {
-          "ancora": "Quatro! Quatro partes",
-          "alvo": "debinha-crianca",
-          "pose": "comemorar",
-          "expressao": "satisfeita"
+          "expressao": "atencao"
         }
       ],
       "terminaEm": "O painel com as quatro partes pintadas, 25% em cada uma e 100% embaixo.",
@@ -2476,7 +2455,7 @@
     {
       "clipe": "olitef-explorador-fundamentos-a06-p02",
       "aula": 6,
-      "duracaoEstimadaS": 67,
+      "duracaoEstimadaS": 88,
       "elenco": ["helena", "dede-crianca"],
       "cenario": "loja-jogos",
       "objetos": ["painel-cem", "jogo-caixa", "cartaz-dez-por-cento", "moeda-real", "etiqueta"],
@@ -2647,7 +2626,7 @@
           "ancora": "Agora é a sua vez!",
           "alvo": "painel-cem",
           "mecanismo": "troca de estado",
-          "detalhe": "O painel em branco e as dez moedas de volta em fila, com o espaço do desconto vazio."
+          "detalhe": "Os três cartões do painel aparecem sobre os grupos. A metade e outro quarto se pintam em cores diferentes. Em seguida aparecem as dez fichas no Preço a pagar e o espaço de Desconto vazio. O novo jogo custa vinte reais."
         },
         {
           "ancora": "Agora é a sua vez!",
@@ -2656,22 +2635,22 @@
           "expressao": "satisfeita"
         }
       ],
-      "terminaEm": "O painel em branco, as dez moedas em fila e o espaço do desconto vazio.",
+      "terminaEm": "O novo preço de vinte reais com dez grupos iguais.",
       "titulo": "Dez por cento de desconto",
       "origem": "docs/aulas-interativas/explorador/educacao-financeira/producao-flat2d/cenas.json",
-      "direcao": "O painel em branco, as dez moedas em fila e o espaço do desconto vazio.",
+      "direcao": "O novo preço de vinte reais com dez grupos iguais.",
       "locutor": "helena"
     },
     {
       "clipe": "olitef-explorador-fundamentos-a07-p01",
       "aula": 7,
-      "duracaoEstimadaS": 73,
+      "duracaoEstimadaS": 83,
       "elenco": ["helena", "dede-crianca", "zappy"],
       "cenario": "banco-brincadeira",
       "objetos": ["ficha-azul", "ficha-dourada", "quadro-rodadas", "figurante-caixa-banco"],
       "planos": [
         {
-          "ancora": "Às vezes, quem empresta uma coisa",
+          "ancora": "Num empréstimo, pode haver um combinado",
           "plano": "medio-da-professora",
           "transicao": "continuidade"
         },
@@ -2694,7 +2673,7 @@
       ],
       "eventos": [
         {
-          "ancora": "Às vezes, quem empresta uma coisa",
+          "ancora": "Num empréstimo, pode haver um combinado",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "curiosa"
@@ -2791,13 +2770,13 @@
           "expressao": "atencao"
         },
         {
-          "ancora": "A regra que diz quanto entra de juro se chama taxa",
+          "ancora": "Usou uma taxa de juros",
           "alvo": "quadro-rodadas",
           "mecanismo": "contorno progressivo",
           "detalhe": "A palavra taxa aparece em cima da seta que leva a ficha dourada de uma rodada para a outra."
         },
         {
-          "ancora": "A regra que diz quanto entra de juro se chama taxa",
+          "ancora": "Usou uma taxa de juros",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "atencao"
@@ -2829,7 +2808,7 @@
     {
       "clipe": "olitef-explorador-fundamentos-a07-p02",
       "aula": 7,
-      "duracaoEstimadaS": 80,
+      "duracaoEstimadaS": 110,
       "elenco": ["helena"],
       "cenario": "mesa-trilhas",
       "objetos": [
@@ -2981,7 +2960,7 @@
           "ancora": "Agora é a sua vez!",
           "alvo": "trilha-estrela",
           "mecanismo": "troca de estado",
-          "detalhe": "As duas trilhas voltam ao começo, com duas fichas cada uma e a seta de avançar."
+          "detalhe": "O quadro das dez fichas mostra os botões das rodadas na ordem. Depois, as duas trilhas voltam ao começo, com duas fichas cada uma."
         },
         {
           "ancora": "Agora é a sua vez!",
@@ -2999,7 +2978,7 @@
     {
       "clipe": "olitef-explorador-fundamentos-a08-p01",
       "aula": 8,
-      "duracaoEstimadaS": 72,
+      "duracaoEstimadaS": 82,
       "elenco": ["helena", "debinha-crianca"],
       "cenario": "loja-calendario",
       "objetos": [
@@ -3220,7 +3199,7 @@
     {
       "clipe": "olitef-explorador-fundamentos-a08-p02",
       "aula": 8,
-      "duracaoEstimadaS": 61,
+      "duracaoEstimadaS": 82,
       "elenco": ["helena", "dede-crianca", "zappy"],
       "cenario": "feira-frutas",
       "objetos": [
@@ -3425,7 +3404,7 @@
           "ancora": "Agora é a sua vez!",
           "alvo": "etiqueta",
           "mecanismo": "troca de estado",
-          "detalhe": "A barraca volta ao começo, com a etiqueta 2 e a seta de avançar para hoje."
+          "detalhe": "Na tabela da bicicleta, indicar a segunda e a terceira semanas. Na feira, destacar Hoje. Por fim, apontar um cartão e a região dos nomes."
         },
         {
           "ancora": "Agora é a sua vez!",
@@ -3434,16 +3413,16 @@
           "expressao": "satisfeita"
         }
       ],
-      "terminaEm": "A barraca com a etiqueta 2, as dez fichas e a seta de avançar.",
+      "terminaEm": "Os cartões de pagamento e os três nomes, sem mostrar a resposta.",
       "titulo": "O mesmo dinheiro compra a mesma coisa?",
       "origem": "docs/aulas-interativas/explorador/educacao-financeira/producao-flat2d/cenas.json",
-      "direcao": "A barraca com a etiqueta 2, as dez fichas e a seta de avançar.",
+      "direcao": "Os cartões de pagamento e os três nomes, sem mostrar a resposta.",
       "locutor": "helena"
     },
     {
       "clipe": "olitef-explorador-fundamentos-a09-p01",
       "aula": 9,
-      "duracaoEstimadaS": 76,
+      "duracaoEstimadaS": 81,
       "elenco": ["helena", "debinha-crianca", "zappy"],
       "cenario": "jornal-padaria",
       "objetos": [
@@ -3657,7 +3636,7 @@
     {
       "clipe": "olitef-explorador-fundamentos-a09-p02",
       "aula": 9,
-      "duracaoEstimadaS": 61,
+      "duracaoEstimadaS": 71,
       "elenco": ["helena", "zappy"],
       "cenario": "mesa-noticias",
       "objetos": ["cesta-ipca", "jornal-vila", "meme-maestro", "ponteiro", "seta-emprestimo"],
@@ -3827,7 +3806,7 @@
     {
       "clipe": "olitef-explorador-fundamentos-a09-p03",
       "aula": 9,
-      "duracaoEstimadaS": 66,
+      "duracaoEstimadaS": 82,
       "elenco": ["helena"],
       "cenario": "predio-banco-central",
       "objetos": [
@@ -3970,7 +3949,7 @@
           "ancora": "Agora é a sua vez!",
           "alvo": "jornal-vila",
           "mecanismo": "troca de estado",
-          "detalhe": "Duas notícias em branco: uma com o desenho da cesta e outra com o do ponteiro."
+          "detalhe": "Indicar Este mês e Depois em cada quadro do jornal e destacar os nomes e os grupos correspondentes."
         },
         {
           "ancora": "Agora é a sua vez!",
@@ -3979,16 +3958,16 @@
           "expressao": "satisfeita"
         }
       ],
-      "terminaEm": "Duas notícias em branco, uma com a cesta e outra com o ponteiro.",
+      "terminaEm": "Os três cartões de nomes e as três descrições, sem os pares prontos.",
       "titulo": "Quem decide a Selic",
       "origem": "docs/aulas-interativas/explorador/educacao-financeira/producao-flat2d/cenas.json",
-      "direcao": "Duas notícias em branco, uma com a cesta e outra com o ponteiro.",
+      "direcao": "Os três cartões de nomes e as três descrições, sem os pares prontos.",
       "locutor": "helena"
     },
     {
       "clipe": "olitef-explorador-fundamentos-a10-p01",
       "aula": 10,
-      "duracaoEstimadaS": 69,
+      "duracaoEstimadaS": 80,
       "elenco": ["helena", "debinha-crianca", "dede-crianca"],
       "cenario": "rua-manha",
       "objetos": [
@@ -4033,7 +4012,7 @@
           "transicao": "continuidade"
         },
         {
-          "ancora": "Qual dessas coisas já existia ontem?",
+          "ancora": "O que só mudou de dono?",
           "plano": "comparacao",
           "transicao": "corte"
         }
@@ -4101,13 +4080,13 @@
           "expressao": "satisfeita"
         },
         {
-          "ancora": "Qual dessas coisas já existia ontem?",
+          "ancora": "O que só mudou de dono?",
           "alvo": "cena",
           "mecanismo": "lugar vazio pulsando",
           "detalhe": "As três cenas lado a lado, paradas. Pausa de 3 s."
         },
         {
-          "ancora": "Qual dessas coisas já existia ontem?",
+          "ancora": "O que só mudou de dono?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
@@ -4121,13 +4100,13 @@
           }
         },
         {
-          "ancora": "Qual dessas coisas já existia ontem?",
+          "ancora": "O que só mudou de dono?",
           "alvo": "debinha-crianca",
           "pose": "pensar",
           "expressao": "duvida"
         },
         {
-          "ancora": "Qual dessas coisas já existia ontem?",
+          "ancora": "O que só mudou de dono?",
           "alvo": "dede-crianca",
           "pose": "pensar",
           "expressao": "duvida"
@@ -4214,7 +4193,7 @@
     {
       "clipe": "olitef-explorador-fundamentos-a10-p02",
       "aula": 10,
-      "duracaoEstimadaS": 61,
+      "duracaoEstimadaS": 68,
       "elenco": ["helena", "debinha-crianca"],
       "cenario": "mesa-noticias",
       "objetos": [
@@ -4387,7 +4366,7 @@
           "ancora": "Agora é a sua vez!",
           "alvo": "jornal-vila",
           "mecanismo": "troca de estado",
-          "detalhe": "Três notícias viradas para baixo e os três desenhos com espaços vazios."
+          "detalhe": "Mostrar os cartões de pão, conserto e bola, os grupos e Conferir. Em seguida, mostrar as notícias e as siglas."
         },
         {
           "ancora": "Agora é a sua vez!",
@@ -4396,16 +4375,16 @@
           "expressao": "satisfeita"
         }
       ],
-      "terminaEm": "Três notícias viradas e três espaços vazios, com a cesta, o maestro e a padaria.",
+      "terminaEm": "Os cartões de notícia e as siglas do segundo quadro, sem pares prontos.",
       "titulo": "Três números do jornal",
       "origem": "docs/aulas-interativas/explorador/educacao-financeira/producao-flat2d/cenas.json",
-      "direcao": "Três notícias viradas e três espaços vazios, com a cesta, o maestro e a padaria.",
+      "direcao": "Os cartões de notícia e as siglas do segundo quadro, sem pares prontos.",
       "locutor": "helena"
     },
     {
       "clipe": "olitef-explorador-fundamentos-a11-p01",
       "aula": 11,
-      "duracaoEstimadaS": 53,
+      "duracaoEstimadaS": 54,
       "elenco": ["helena", "debinha-crianca"],
       "cenario": "mesa-cofrinho",
       "objetos": ["cofrinho", "ficha", "meme-cofrinho-cartola", "extrato-tres-linhas"],
@@ -4538,7 +4517,7 @@
     {
       "clipe": "olitef-explorador-fundamentos-a11-p02",
       "aula": 11,
-      "duracaoEstimadaS": 79,
+      "duracaoEstimadaS": 110,
       "elenco": ["helena", "dede-crianca"],
       "cenario": "caixas-calendario",
       "objetos": [
@@ -4751,7 +4730,7 @@
           "ancora": "se chama reserva de emergência",
           "alvo": "caixa-a-aberta",
           "mecanismo": "mover",
-          "detalhe": "Uma torneira pingando e um punhado de fichas ao lado, com o nome reserva de emergência; as fichas vão para a caixa A, a que já abre.",
+          "detalhe": "Uma goteira no telhado e um punhado de fichas ao lado, com o nome reserva de emergência; as fichas vão para a caixa A, a que já abre.",
           "manterOrigemVisivel": true
         },
         {
@@ -4764,7 +4743,7 @@
           "ancora": "Agora é a sua vez!",
           "alvo": "calendario-dias",
           "mecanismo": "troca de estado",
-          "detalhe": "O calendário volta para hoje, com as duas caixas fechadas e a seta de avançar."
+          "detalhe": "Mostrar as cinco fichas juntas, o destino do depósito e Conferir. Destacar Amanhã e Dia 5 e, no fim, os cartões e os dois grupos."
         },
         {
           "ancora": "Agora é a sua vez!",
@@ -4773,10 +4752,10 @@
           "expressao": "satisfeita"
         }
       ],
-      "terminaEm": "O calendário em hoje, as duas caixas fechadas e a seta de avançar; nada é escolhido.",
+      "terminaEm": "Os cartões de planos e imprevistos e os dois grupos ainda vazios.",
       "titulo": "Dá para usar a tempo?",
       "origem": "docs/aulas-interativas/explorador/educacao-financeira/producao-flat2d/cenas.json",
-      "direcao": "O calendário em hoje, as duas caixas fechadas e a seta de avançar; nada é escolhido.",
+      "direcao": "Os cartões de planos e imprevistos e os dois grupos ainda vazios.",
       "locutor": "helena"
     },
     {

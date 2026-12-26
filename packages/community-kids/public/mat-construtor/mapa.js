@@ -1498,14 +1498,6 @@ function toggle(j, key = 'a') {
   else a.push(j)
   change()
 }
-function msg(t, ok = false) {
-  hint.hidden = true
-  feedback.hidden = false
-  feedback.className = 'feedback ' + (ok ? 'good' : '')
-  feedback.innerText = t
-  get('speech').scrollTop = 0
-  fit()
-}
 const games = [
   ['A caixa dos pares', [0, 1, 3, 5], [2, 7, 8], [4, 11]],
   ['A corrida dos ponteiros', [49], [50], [51, 52]],
@@ -1535,7 +1527,7 @@ const games = [
 ]
 const get = (k) => document.getElementById(k)
 const activeLabs = new Set()
-const book = { cases: {}, last: {}, recent: null }
+let book = { cases: {}, last: {}, recent: null }
 let narracao = false
 let canSave = true,
   port
@@ -1607,12 +1599,6 @@ function initial() {
 }
 function enter(g = 0, r = 0, v = 0, testing = false, resume = false) {
   if (narracao) send({ type: 'stopNarration' })
-  if (!get('trail').hidden) {
-    mapY = get('trail').scrollTop
-    get('trail').hidden = true
-    get('play').hidden = false
-    get('back').focus({ preventScroll: true })
-  }
   document.querySelector('article').scrollTop = 0
   game = g
   round = r
@@ -1623,8 +1609,7 @@ function enter(g = 0, r = 0, v = 0, testing = false, resume = false) {
   const ids = games[g][1 + r]
   i = ids[v % ids.length]
   const record = resume ? book.cases[i] : null
-  nameTitle.innerText = games[g][0]
-  document.body.dataset.theme = Math.floor(g / 5)
+  abrirTela()
   picked = record?.picked ?? null
   choice = record?.choice ?? null
   attempts = record?.attempts || 0
@@ -1667,8 +1652,7 @@ function change() {
   const j = [...document.querySelectorAll(selectors)].indexOf(active)
   const previous = options[picked]
   won = false
-  feedback.hidden = true
-  hint.hidden = true
+  tela.resposta = null
   render()
   if (!cardMode && picked != null && previous !== undefined && previous !== options[picked]) {
     picked = null
@@ -1676,169 +1660,7 @@ function change() {
   }
   if (j >= 0) document.querySelectorAll(selectors)[j]?.focus({ preventScroll: true })
   remember()
-}
-const mapIcons = [
-  '<svg\n  class="lucide lucide-boxes"\n  xmlns="http://www.w3.org/2000/svg"\n  width="24"\n  height="24"\n  viewBox="0 0 24 24"\n  fill="none"\n  stroke="currentColor"\n  stroke-width="2"\n  stroke-linecap="round"\n  stroke-linejoin="round"\n>\n  <path d="M2.97 12.92A2 2 0 0 0 2 14.63v3.24a2 2 0 0 0 .97 1.71l3 1.8a2 2 0 0 0 2.06 0L12 19v-5.5l-5-3z" />\n  <path d="m7 16.5-4.74-2.85" />\n  <path d="m7 16.5 5-3" />\n  <path d="M7 16.5v5.17" />\n  <path d="M12 13.5V19l3.97 2.38a2 2 0 0 0 2.06 0l3-1.8a2 2 0 0 0 .97-1.71v-3.24a2 2 0 0 0-.97-1.71L17 10.5z" />\n  <path d="m17 16.5-5-3" />\n  <path d="m17 16.5 4.74-2.85" />\n  <path d="M17 16.5v5.17" />\n  <path d="M7.97 4.42A2 2 0 0 0 7 6.13v4.37l5 3 5-3V6.13a2 2 0 0 0-.97-1.71l-3-1.8a2 2 0 0 0-2.06 0z" />\n  <path d="M12 8 7.26 5.15" />\n  <path d="m12 8 4.74-2.85" />\n  <path d="M12 13.5V8" />\n</svg>',
-  '<svg\n  class="lucide lucide-clock"\n  xmlns="http://www.w3.org/2000/svg"\n  width="24"\n  height="24"\n  viewBox="0 0 24 24"\n  fill="none"\n  stroke="currentColor"\n  stroke-width="2"\n  stroke-linecap="round"\n  stroke-linejoin="round"\n>\n  <circle cx="12" cy="12" r="10" />\n  <path d="M12 6v6l4 2" />\n</svg>',
-  '<svg\n  class="lucide lucide-footprints"\n  xmlns="http://www.w3.org/2000/svg"\n  width="24"\n  height="24"\n  viewBox="0 0 24 24"\n  fill="none"\n  stroke="currentColor"\n  stroke-width="2"\n  stroke-linecap="round"\n  stroke-linejoin="round"\n>\n  <path d="M4 16v-2.38C4 11.5 2.97 10.5 3 8c.03-2.72 1.49-6 4.5-6C9.37 2 10 3.8 10 5.5c0 3.11-2 5.66-2 8.68V16a2 2 0 1 1-4 0" />\n  <path d="M20 20v-2.38c0-2.12 1.03-3.12 1-5.62-.03-2.72-1.49-6-4.5-6C14.63 6 14 7.8 14 9.5c0 3.11 2 5.66 2 8.68V20a2 2 0 1 0 4 0" />\n  <path d="M16 17h4" />\n  <path d="M4 13h4" />\n</svg>',
-  '<svg\n  class="lucide lucide-ruler"\n  xmlns="http://www.w3.org/2000/svg"\n  width="24"\n  height="24"\n  viewBox="0 0 24 24"\n  fill="none"\n  stroke="currentColor"\n  stroke-width="2"\n  stroke-linecap="round"\n  stroke-linejoin="round"\n>\n  <path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z" />\n  <path d="m14.5 12.5 2-2" />\n  <path d="m11.5 9.5 2-2" />\n  <path d="m8.5 6.5 2-2" />\n  <path d="m17.5 15.5 2-2" />\n</svg>',
-  '<svg\n  class="lucide lucide-scale"\n  xmlns="http://www.w3.org/2000/svg"\n  width="24"\n  height="24"\n  viewBox="0 0 24 24"\n  fill="none"\n  stroke="currentColor"\n  stroke-width="2"\n  stroke-linecap="round"\n  stroke-linejoin="round"\n>\n  <path d="M12 3v18" />\n  <path d="m19 8 3 8a5 5 0 0 1-6 0zV7" />\n  <path d="M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1" />\n  <path d="m5 8 3 8a5 5 0 0 1-6 0zV7" />\n  <path d="M7 21h10" />\n</svg>',
-  '<svg\n  class="lucide lucide-box"\n  xmlns="http://www.w3.org/2000/svg"\n  width="24"\n  height="24"\n  viewBox="0 0 24 24"\n  fill="none"\n  stroke="currentColor"\n  stroke-width="2"\n  stroke-linecap="round"\n  stroke-linejoin="round"\n>\n  <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z" />\n  <path d="m3.3 7 8.7 5 8.7-5" />\n  <path d="M12 22V12" />\n</svg>',
-  '<svg\n  class="lucide lucide-rotate-cw"\n  xmlns="http://www.w3.org/2000/svg"\n  width="24"\n  height="24"\n  viewBox="0 0 24 24"\n  fill="none"\n  stroke="currentColor"\n  stroke-width="2"\n  stroke-linecap="round"\n  stroke-linejoin="round"\n>\n  <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8" />\n  <path d="M21 3v5h-5" />\n</svg>',
-  '<svg\n  class="lucide lucide-fence"\n  xmlns="http://www.w3.org/2000/svg"\n  width="24"\n  height="24"\n  viewBox="0 0 24 24"\n  fill="none"\n  stroke="currentColor"\n  stroke-width="2"\n  stroke-linecap="round"\n  stroke-linejoin="round"\n>\n  <path d="M4 3 2 5v15c0 .6.4 1 1 1h2c.6 0 1-.4 1-1V5Z" />\n  <path d="M6 8h4" />\n  <path d="M6 18h4" />\n  <path d="m12 3-2 2v15c0 .6.4 1 1 1h2c.6 0 1-.4 1-1V5Z" />\n  <path d="M14 8h4" />\n  <path d="M14 18h4" />\n  <path d="m20 3-2 2v15c0 .6.4 1 1 1h2c.6 0 1-.4 1-1V5Z" />\n</svg>',
-  '<svg\n  class="lucide lucide-shirt"\n  xmlns="http://www.w3.org/2000/svg"\n  width="24"\n  height="24"\n  viewBox="0 0 24 24"\n  fill="none"\n  stroke="currentColor"\n  stroke-width="2"\n  stroke-linecap="round"\n  stroke-linejoin="round"\n>\n  <path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23" />\n</svg>',
-  '<svg\n  class="lucide lucide-signpost"\n  xmlns="http://www.w3.org/2000/svg"\n  width="24"\n  height="24"\n  viewBox="0 0 24 24"\n  fill="none"\n  stroke="currentColor"\n  stroke-width="2"\n  stroke-linecap="round"\n  stroke-linejoin="round"\n>\n  <path d="M12 13v8" />\n  <path d="M12 3v3" />\n  <path d="M2.354 10.354a1.207 1.207 0 0 1 0-1.708l2.06-2.06A2 2 0 0 1 5.828 6h12.344a2 2 0 0 1 1.414.586l2.06 2.06a1.207 1.207 0 0 1 0 1.708l-2.06 2.06a2 2 0 0 1-1.414.586H5.828a2 2 0 0 1-1.414-.586z" />\n</svg>',
-  '<svg\n  class="lucide lucide-chart-column"\n  xmlns="http://www.w3.org/2000/svg"\n  width="24"\n  height="24"\n  viewBox="0 0 24 24"\n  fill="none"\n  stroke="currentColor"\n  stroke-width="2"\n  stroke-linecap="round"\n  stroke-linejoin="round"\n>\n  <path d="M3 3v16a2 2 0 0 0 2 2h16" />\n  <path d="M18 17V9" />\n  <path d="M13 17V5" />\n  <path d="M8 17v-3" />\n</svg>',
-  '<svg\n  class="lucide lucide-users"\n  xmlns="http://www.w3.org/2000/svg"\n  width="24"\n  height="24"\n  viewBox="0 0 24 24"\n  fill="none"\n  stroke="currentColor"\n  stroke-width="2"\n  stroke-linecap="round"\n  stroke-linejoin="round"\n>\n  <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />\n  <path d="M16 3.128a4 4 0 0 1 0 7.744" />\n  <path d="M22 21v-2a4 4 0 0 0-3-3.87" />\n  <circle cx="9" cy="7" r="4" />\n</svg>',
-  '<svg\n  class="lucide lucide-pie-chart"\n  xmlns="http://www.w3.org/2000/svg"\n  width="24"\n  height="24"\n  viewBox="0 0 24 24"\n  fill="none"\n  stroke="currentColor"\n  stroke-width="2"\n  stroke-linecap="round"\n  stroke-linejoin="round"\n>\n  <path d="M21 12c.552 0 1.005-.449.95-.998a10 10 0 0 0-8.953-8.951c-.55-.055-.998.398-.998.95v8a1 1 0 0 0 1 1z" />\n  <path d="M21.21 15.89A10 10 0 1 1 8 2.83" />\n</svg>',
-  '<svg\n  class="lucide lucide-grid-2x2"\n  xmlns="http://www.w3.org/2000/svg"\n  width="24"\n  height="24"\n  viewBox="0 0 24 24"\n  fill="none"\n  stroke="currentColor"\n  stroke-width="2"\n  stroke-linecap="round"\n  stroke-linejoin="round"\n>\n  <path d="M12 3v18" />\n  <path d="M3 12h18" />\n  <rect x="3" y="3" width="18" height="18" rx="2" />\n</svg>',
-  '<svg\n  class="lucide lucide-puzzle"\n  xmlns="http://www.w3.org/2000/svg"\n  width="24"\n  height="24"\n  viewBox="0 0 24 24"\n  fill="none"\n  stroke="currentColor"\n  stroke-width="2"\n  stroke-linecap="round"\n  stroke-linejoin="round"\n>\n  <path d="M15.39 4.39a1 1 0 0 0 1.68-.474 2.5 2.5 0 1 1 3.014 3.015 1 1 0 0 0-.474 1.68l1.683 1.682a2.414 2.414 0 0 1 0 3.414L19.61 15.39a1 1 0 0 1-1.68-.474 2.5 2.5 0 1 0-3.014 3.015 1 1 0 0 1 .474 1.68l-1.683 1.682a2.414 2.414 0 0 1-3.414 0L8.61 19.61a1 1 0 0 0-1.68.474 2.5 2.5 0 1 1-3.014-3.015 1 1 0 0 0 .474-1.68l-1.683-1.682a2.414 2.414 0 0 1 0-3.414L4.39 8.61a1 1 0 0 1 1.68.474 2.5 2.5 0 1 0 3.014-3.015 1 1 0 0 1-.474-1.68l1.683-1.682a2.414 2.414 0 0 1 3.414 0z" />\n</svg>',
-  '<svg\n  class="lucide lucide-blend"\n  xmlns="http://www.w3.org/2000/svg"\n  width="24"\n  height="24"\n  viewBox="0 0 24 24"\n  fill="none"\n  stroke="currentColor"\n  stroke-width="2"\n  stroke-linecap="round"\n  stroke-linejoin="round"\n>\n  <circle cx="15" cy="9" r="7" />\n  <circle cx="9" cy="15" r="7" />\n</svg>',
-  '<svg\n  class="lucide lucide-vault"\n  xmlns="http://www.w3.org/2000/svg"\n  width="24"\n  height="24"\n  viewBox="0 0 24 24"\n  fill="none"\n  stroke="currentColor"\n  stroke-width="2"\n  stroke-linecap="round"\n  stroke-linejoin="round"\n>\n  <rect width="18" height="18" x="3" y="3" rx="2" />\n  <circle cx="7.5" cy="7.5" r=".5" fill="currentColor" />\n  <path d="m7.9 7.9 2.7 2.7" />\n  <circle cx="16.5" cy="7.5" r=".5" fill="currentColor" />\n  <path d="m13.4 10.6 2.7-2.7" />\n  <circle cx="7.5" cy="16.5" r=".5" fill="currentColor" />\n  <path d="m7.9 16.1 2.7-2.7" />\n  <circle cx="16.5" cy="16.5" r=".5" fill="currentColor" />\n  <path d="m13.4 13.4 2.7 2.7" />\n  <circle cx="12" cy="12" r="2" />\n</svg>',
-  '<svg\n  class="lucide lucide-package-open"\n  xmlns="http://www.w3.org/2000/svg"\n  width="24"\n  height="24"\n  viewBox="0 0 24 24"\n  fill="none"\n  stroke="currentColor"\n  stroke-width="2"\n  stroke-linecap="round"\n  stroke-linejoin="round"\n>\n  <path d="M12 22v-9" />\n  <path d="M15.17 2.21a1.67 1.67 0 0 1 1.63 0L21 4.57a1.93 1.93 0 0 1 0 3.36L8.82 14.79a1.66 1.66 0 0 1-1.64 0L3 12.43a1.93 1.93 0 0 1 0-3.36z" />\n  <path d="M20 13v3.87a2.06 2.06 0 0 1-1.11 1.83l-6 3.08a1.93 1.93 0 0 1-1.78 0l-6-3.08A2.06 2.06 0 0 1 4 16.87V13" />\n  <path d="M21 12.43a1.93 1.93 0 0 0 0-3.36L8.83 2.2a1.64 1.64 0 0 0-1.63 0L3 4.57a1.93 1.93 0 0 0 0 3.36l12.18 6.86a1.64 1.64 0 0 0 1.63 0z" />\n</svg>',
-  '<svg\n  class="lucide lucide-arrow-right-left"\n  xmlns="http://www.w3.org/2000/svg"\n  width="24"\n  height="24"\n  viewBox="0 0 24 24"\n  fill="none"\n  stroke="currentColor"\n  stroke-width="2"\n  stroke-linecap="round"\n  stroke-linejoin="round"\n>\n  <path d="m16 3 4 4-4 4" />\n  <path d="M20 7H4" />\n  <path d="m8 21-4-4 4-4" />\n  <path d="M4 17h16" />\n</svg>',
-  '<svg\n  class="lucide lucide-calculator"\n  xmlns="http://www.w3.org/2000/svg"\n  width="24"\n  height="24"\n  viewBox="0 0 24 24"\n  fill="none"\n  stroke="currentColor"\n  stroke-width="2"\n  stroke-linecap="round"\n  stroke-linejoin="round"\n>\n  <rect width="16" height="20" x="4" y="2" rx="2" />\n  <line x1="8" x2="16" y1="6" y2="6" />\n  <line x1="16" x2="16" y1="14" y2="18" />\n  <path d="M16 10h.01" />\n  <path d="M12 10h.01" />\n  <path d="M8 10h.01" />\n  <path d="M12 14h.01" />\n  <path d="M8 14h.01" />\n  <path d="M12 18h.01" />\n  <path d="M8 18h.01" />\n</svg>',
-  '<svg\n  class="lucide lucide-layers"\n  xmlns="http://www.w3.org/2000/svg"\n  width="24"\n  height="24"\n  viewBox="0 0 24 24"\n  fill="none"\n  stroke="currentColor"\n  stroke-width="2"\n  stroke-linecap="round"\n  stroke-linejoin="round"\n>\n  <path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z" />\n  <path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12" />\n  <path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17" />\n</svg>',
-  '<svg\n  class="lucide lucide-move-horizontal"\n  xmlns="http://www.w3.org/2000/svg"\n  width="24"\n  height="24"\n  viewBox="0 0 24 24"\n  fill="none"\n  stroke="currentColor"\n  stroke-width="2"\n  stroke-linecap="round"\n  stroke-linejoin="round"\n>\n  <path d="m18 8 4 4-4 4" />\n  <path d="M2 12h20" />\n  <path d="m6 8-4 4 4 4" />\n</svg>',
-  '<svg\n  class="lucide lucide-calendar-days"\n  xmlns="http://www.w3.org/2000/svg"\n  width="24"\n  height="24"\n  viewBox="0 0 24 24"\n  fill="none"\n  stroke="currentColor"\n  stroke-width="2"\n  stroke-linecap="round"\n  stroke-linejoin="round"\n>\n  <path d="M8 2v3" />\n  <path d="M16 2v3" />\n  <rect x="3" y="3" width="18" height="18" rx="2" />\n  <path d="M3 9h18" />\n  <path d="M8 13h.01" />\n  <path d="M12 13h.01" />\n  <path d="M16 13h.01" />\n  <path d="M8 17h.01" />\n  <path d="M12 17h.01" />\n  <path d="M16 17h.01" />\n</svg>',
-  '<svg\n  class="lucide lucide-lock-keyhole"\n  xmlns="http://www.w3.org/2000/svg"\n  width="24"\n  height="24"\n  viewBox="0 0 24 24"\n  fill="none"\n  stroke="currentColor"\n  stroke-width="2"\n  stroke-linecap="round"\n  stroke-linejoin="round"\n>\n  <circle cx="12" cy="16" r="1" />\n  <rect x="3" y="10" width="18" height="12" rx="2" />\n  <path d="M7 10V7a5 5 0 0 1 10 0v3" />\n</svg>',
-  '<svg\n  class="lucide lucide-triangle"\n  xmlns="http://www.w3.org/2000/svg"\n  width="24"\n  height="24"\n  viewBox="0 0 24 24"\n  fill="none"\n  stroke="currentColor"\n  stroke-width="2"\n  stroke-linecap="round"\n  stroke-linejoin="round"\n>\n  <path d="M13.73 4a2 2 0 0 0-3.46 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z" />\n</svg>',
-]
-const islands = [
-  'Grupos e medidas',
-  'Formas e caminhos',
-  'Dados e padrões',
-  'Números e trocas',
-  'Desafios finais',
-]
-let mapY = 0
-function readMap() {
-  if (!narracao) return
-  send({
-    type: 'narrate',
-    text:
-      'Matemática. Construtor. Básico. ' +
-      get('goMap').innerText +
-      '. Ou escolha uma das vinte e cinco atividades.',
-  })
-}
-function menu() {
-  if (narracao) send({ type: 'stopNarration' })
-  if (library.open) library.close()
-  const home = get('trail'),
-    recent = book.recent?.[0]
-  const total = games.reduce((n, _, g) => n + totalDone(g), 0)
-  const next =
-    recent != null && totalDone(recent) < 3 ? recent : games.findIndex((_, j) => totalDone(j) < 3)
-  const focus = next < 0 ? 24 : next
-  const action = next < 0 ? 'Jogar de novo' : book.last[focus] ? 'Continuar' : 'Começar'
-  get('play').hidden = true
-  home.hidden = false
-  document.body.dataset.theme = 0
-
-  home.innerHTML = `<div class="mapTop"><div><strong>${biblioteca.label}</strong><h1>${biblioteca.title}</h1></div>
- <button id="goMap" onclick="resumeGame(${focus})"><img src="${pics[next < 0 ? 2 : 1]}" alt=""><span>${next < 0 ? '75 estrelas!' : action + ' · ' + (focus + 1)}<br><b>${games[focus][0]}</b></span>➜</button>
- <div class="score" aria-label="${total} de 75 estrelas"><span>★</span> ${total} / 75</div>
- <button class="mapAudio" onclick="readMap()" aria-label="Ouvir" ${narracao ? '' : 'hidden'}>${get('audio').innerHTML}</button></div>
- <div class="isles">${islands
-   .map(
-     (
-       name,
-       k,
-     ) => `<section data-theme="${k}" aria-label="${name}"><h2>${name}</h2><div class="route">
- <svg class="road" preserveAspectRatio="none" viewBox="0 0 100 100" aria-hidden="true"><path d="M10 56 Q20 20 30 40 T50 56 T70 40 Q80 22 90 56" fill="none" stroke="var(--edge)" stroke-width="5" stroke-dasharray="5 10" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>
- ${games
-   .slice(k * 5, k * 5 + 5)
-   .map(([title, ...sets], idx) => {
-     const j = k * 5 + idx
-     return `<button class="stop" aria-label="${j + 1}. ${title}, ${totalDone(j)} de 3 estrelas" ${j === next ? 'aria-current="step"' : ''} onclick="resumeGame(${j})">
- <span class="disc">${mapIcons[j]}<b>${j + 1}</b><span class="mapStars">${sets
-   .slice(0, 3)
-   .map((ids) => '<i class="' + (ids.some(complete) ? 'earned' : '') + '">★</i>')
-   .join('')}</span></span><span>${title}</span></button>`
-   })
-   .join('')}</div></section>`,
-   )
-   .join('')}</div><div class="mapFoot">${downloadLink()}</div>`
-  home.scrollTop = mapY
-  if (game >= 0) home.querySelectorAll('.stop')[game].focus({ preventScroll: true })
-}
-function downloadLink() {
-  return ''
-}
-function adult() {
-  if (narracao) send({ type: 'stopNarration' })
-  const [title, a, b, c] = games[game]
-  const count = [...a, ...b, ...c].filter(complete).length
-  library.className = 'adult'
-  library.innerHTML =
-    '<div class=panelHead><div><small>Para o adulto · Jogo ' +
-    (game + 1) +
-    '</small><h2>' +
-    title +
-    '</h2></div>' +
-    btn('×', 'library.close()', false, 'aria-label="Fechar"') +
-    '</div><section><h3>' +
-    lessons[game] +
-    '</h3><p>' +
-    questions[game] +
-    '</p><p>' +
-    count +
-    ' de ' +
-    (a.length + b.length + c.length) +
-    ' casos resolvidos. ' +
-    (canSave ? 'Montagens salvas neste navegador.' : 'Progresso disponível só nesta sessão.') +
-    '</p>' +
-    [a, b, c]
-      .map(
-        (ids, r) =>
-          '<details ' +
-          (r === round ? 'open' : '') +
-          '><summary>Rodada ' +
-          (r + 1) +
-          ' · ' +
-          ids.filter(complete).length +
-          ' de ' +
-          ids.length +
-          '</summary>' +
-          ids
-            .map((id, v) => {
-              const rec = book.cases[id] || {}
-              return btn(
-                '<small>' +
-                  (rec.complete ? '✓ Resolvido' : 'Caso ' + (v + 1)) +
-                  (rec.helped ? ' · Com apoio' : '') +
-                  '</small>' +
-                  data[id][0],
-                'library.close();enter(game,' + r + ',' + v + ',false,true)',
-                id === i,
-              )
-            })
-            .join('') +
-          '</details>',
-      )
-      .join('') +
-    '</section><div class=panelFoot>' +
-    btn('Voltar ao jogo', 'library.close()') +
-    downloadLink() +
-    '</div>'
-  library.showModal()
-  library.scrollTop = 0
-}
-function showHint() {
-  if (won) return
-  helped = true
-  feedback.hidden = true
-  hint.innerText = proxima(dicas)
-  hint.hidden = false
-  pose(1)
-  remember()
-  fit()
-}
-function repeatQ() {
-  hint.hidden = true
-  feedback.hidden = true
-  pose(0)
+  anotarPasso()
 }
 // Lê sempre a pergunta, as alternativas e o recado que estiver na tela.
 function speak(brief = false) {
@@ -1852,7 +1674,7 @@ function speak(brief = false) {
         escolhas.map((t) => String(t).replace('.', typeof t === 'number' ? ',' : '.')).join('; ') +
         '.'
       : '',
-    ...[hint, feedback].filter((el) => !el.hidden).map((el) => el.innerText),
+    respostaDita(),
   ]
   send({
     type: 'narrate',
@@ -1890,8 +1712,7 @@ function next() {
   const ids = games[game].slice(1, 4)
   const pending = [1, 2, 3].map((k) => (round + k) % 3).find((r) => !ids[r].some(complete))
   if (pending !== undefined) return enter(game, pending, version, false, true)
-  if (game === 24) return menu()
-  resumeGame(game + 1)
+  mostrarFim()
 }
 const questions = [
   'Depois de contar de dois em dois, peça outra forma de conferir o total. A criança pode mostrar duas fileiras de seis.',
@@ -1922,51 +1743,40 @@ const questions = [
 ]
 function finish(detail) {
   won = true
-  pose(2)
   if (fim) board.innerHTML = fim
   board.inert = true
   answer.inert = true
   book.cases[i].detail = detail
   remember()
-  stats()
   const j = cardMode ? choice : picked
   if (options.length) get('op' + j)?.classList.add('right')
-  const all = totalDone(game) === 3
   msg((cardMode ? 'Desafio resolvido! ' : 'Muito bem! ') + detail, true)
-  check.innerText = all ? (game === 24 ? 'Ver mapa' : 'Próximo jogo') : 'Continuar'
-  check.classList.add('passed')
-  bulb.disabled = true
   const ids = games[game][round + 1]
   const pending = ids.findIndex((id) => !complete(id))
-  get('tray').innerHTML =
+  tela.maisUm =
     ids.length > 1
-      ? btn(
-          pending < 0 ? 'Outro exemplo' : 'Mais um caso',
-          'enter(game,round,' + (pending < 0 ? (version + 1) % ids.length : pending) + ')',
-        )
-      : ''
-  if (activeLabs.has(i))
-    get('tray').insertAdjacentHTML(
-      'beforeend',
-      btn('Continuar no laboratório', "send({type:'lab',id:i})"),
-    )
-  fit()
+      ? {
+          nome: pending < 0 ? 'Outro exemplo' : 'Mais um caso',
+          caso: pending < 0 ? (version + 1) % ids.length : pending,
+        }
+      : null
+  get('tray').innerHTML = activeLabs.has(i)
+    ? btn('Continuar no laboratório', "send({type:'lab',id:i})")
+    : ''
+  dizerAcao(totalDone(game) === 3 ? 'Continuar' : 'Próxima rodada')
 }
 function verify() {
   if (trial) return backCard()
   if (won) return next()
   const j = cardMode ? choice : picked
   if (!cardMode && need) {
-    pose(1)
     return msg(need)
   }
   if (options.length && j == null) {
-    pose(1)
     return msg('Falta escolher uma resposta.')
   }
   if (target != null && j !== target) return wrong(enganos[j])
-  get('play').inert = true
-  check.innerText = 'Conferindo…'
+  travar(true)
   send({
     type: 'submit',
     id: i,
@@ -1984,18 +1794,13 @@ function wrong(engano) {
   erros++
   remember()
   get('op' + j)?.classList.add('bad')
-  pose(1)
   if (erros > 1 || !novo) fala.push(proxima(dicas))
   msg(fala.join(' '))
 }
 function result({ error, passed, feedback, lab }) {
-  get('play').inert = false
-  check.innerText = 'Conferir'
+  travar(false)
   if (error) return msg('Não consegui salvar. Confira a conexão e toque em Conferir de novo.')
   if (!passed) return wrong(options.length ? feedback : engano || feedback)
   if (lab) activeLabs.add(i)
   finish(why || feedback)
-}
-function pose(n) {
-  zappy.src = pics[n]
 }

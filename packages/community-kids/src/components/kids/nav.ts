@@ -297,7 +297,7 @@ export const SCHOOL_TABLET_NAV_ITEMS: NavItem[] = [
     label: 'Atividades',
     icon: ListChecks,
     cor: 'verde',
-    backLabel: 'Voltar às atividades',
+    backLabel: 'Voltar para as atividades',
   },
   {
     href: '/escola/mural',
