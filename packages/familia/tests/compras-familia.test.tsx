@@ -197,6 +197,7 @@ describe('Compras: a assinatura da família', () => {
     const dialog = await screen.findByRole('dialog')
     fireEvent.click(within(dialog).getByRole('button', { name: 'Cancelar a renovação' }))
     await waitFor(() => expect(calls.some((call) => call.method === 'DELETE')).toBe(true))
+    expect(calls.find((call) => call.method === 'DELETE')?.body).toEqual({})
     expect(calls.find((call) => call.method === 'DELETE')?.path).toBe(
       `/api/payments/my/family-subscriptions/${pacote.id}`,
     )

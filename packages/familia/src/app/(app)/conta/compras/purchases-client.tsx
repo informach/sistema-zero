@@ -223,7 +223,7 @@ export function SubscriptionsSection({
     setAviso(null)
     try {
       // O motivo é opcional: ajuda a equipe a entender as saídas, sem travar o cancelamento.
-      await apiSend(rotaDaAssinatura(sub), 'DELETE', reason ? { reason } : undefined)
+      await apiSend(rotaDaAssinatura(sub), 'DELETE', reason ? { reason } : {})
       const texto = primeiroCicloEmConferencia(sub)
         ? 'Renovação cancelada. Consulte a primeira cobrança no histórico.'
         : 'Renovação cancelada. O acesso continua até o fim do período já pago.'
