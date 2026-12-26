@@ -23,6 +23,8 @@ export interface MySubscriptionView {
    */
   pause?: SubscriptionPauseView
   billing: {
+    /** Só o Payments pode confirmar se a primeira cobrança segue pendente após o cancelamento. */
+    firstChargePending?: boolean
     nextExecution: string | null
     scheduleObservedAt: string | null
     paidPeriod: { startsAt: string; endsAt: string } | null

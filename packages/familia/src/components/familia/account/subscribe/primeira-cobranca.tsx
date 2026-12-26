@@ -14,16 +14,15 @@ export function ConferirPrimeiraCobranca({ children }: { children: ReactNode }) 
   if (leitura.kind === 'lendo') return <p role="status">Conferindo sua assinatura…</p>
   if (leitura.kind === 'falhou')
     return <FalhaParcial parte="a assinatura da família" onTentar={() => void ler()} />
-  if (
-    leitura.kind === 'ok' &&
-    leitura.view.items.some((item) => !item.cancelRequestedAt && primeiroCicloEmConferencia(item))
-  ) {
+  const pendente = leitura.kind === 'ok' && leitura.view.items.find(primeiroCicloEmConferencia)
+  if (pendente) {
     return (
       <section className="sz-card flex max-w-[44rem] flex-col gap-3 p-6">
         <h2 className="sz-h3">Pagamento em conferência</h2>
         <p>
-          Já recebemos o pedido da sua família. Confira a primeira cobrança antes de tentar assinar
-          de novo.
+          {pendente.status === 'CANCELED'
+            ? 'A renovação foi cancelada. Aguarde a resposta sobre a primeira cobrança antes de assinar de novo.'
+            : 'Já recebemos o pedido da sua família. Confira a primeira cobrança antes de tentar assinar de novo.'}
         </p>
         <Link
           className="sz-btn-outline min-h-11 self-start"

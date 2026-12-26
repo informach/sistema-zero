@@ -130,6 +130,48 @@ describe('Compras: a assinatura da família', () => {
     expect(screen.queryByText('Nova compra')).toBeNull()
     expect(calls.map((c) => c.method)).toEqual(['GET'])
   })
+  test('renovação cancelada e primeira cobrança pendente mantêm o histórico sem oferecer outra compra', async () => {
+    const cancelada = {
+      ...pendente,
+      items: pendente.items.map((item) => ({
+        ...item,
+        status: 'CANCELED',
+        canceledAt: recently,
+        billing: { ...item.billing, firstChargePending: true },
+      })),
+    }
+    install({
+      'GET /api/payments/my/subscriptions': () => Response.json({ items: [] }),
+      'GET /api/payments/my/family-subscriptions': () => Response.json(cancelada),
+    })
+    render(
+      <>
+        <ConferirPrimeiraCobranca>Nova compra</ConferirPrimeiraCobranca>
+        <SubscriptionsSection lerFamilia />
+      </>,
+    )
+    expect(await screen.findByText('Cancelada')).toBeTruthy()
+    expect(await screen.findByText(/Aguarde a resposta sobre a primeira cobrança/)).toBeTruthy()
+    expect(await screen.findByText(/A primeira cobrança ainda está em análise/)).toBeTruthy()
+    expect(screen.queryByText('Nova compra')).toBeNull()
+    expect(screen.queryByRole('button', { name: 'Cancelar a renovação' })).toBeNull()
+    expect(calls.every((c) => c.method === 'GET')).toBe(true)
+  })
+  test('cancelamento sem cobrança em aberto permite uma nova assinatura', async () => {
+    install({
+      'GET /api/payments/my/family-subscriptions': () =>
+        Response.json({
+          ...pendente,
+          items: pendente.items.map((item) => ({
+            ...item,
+            status: 'CANCELED',
+            canceledAt: recently,
+          })),
+        }),
+    })
+    render(<ConferirPrimeiraCobranca>Nova compra</ConferirPrimeiraCobranca>)
+    expect(await screen.findByText('Nova compra')).toBeTruthy()
+  })
   test('uma família sem cobrança pode comprar', async () => {
     install({
       'GET /api/payments/my/family-subscriptions': () => Response.json({ ...deMariana, items: [] }),
