@@ -9,10 +9,12 @@ import { speak, speechAvailable } from '../core/deviceSpeech'
 export function OuvirFrase({
   texto,
   rotulo,
+  redondo = true,
 }: {
   texto: string
   rotulo?: string
+  redondo?: boolean
 }): JSX.Element | null {
   if (!speechAvailable()) return null
-  return <Ouvir redondo rotulo={rotulo} onClick={() => speak(texto, { fixa: true })} />
+  return <Ouvir redondo={redondo} rotulo={rotulo} onClick={() => speak(texto, { fixa: true })} />
 }

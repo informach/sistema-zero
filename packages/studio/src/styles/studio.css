@@ -3031,6 +3031,9 @@
     border-left: 2px solid rgb(255 255 255 / 0.14);
   }
   .sz-cena-row__head {
+    /* O nome também é o botão de ouvir. O alvo ocupa a folga acima e abaixo da linha. */
+    min-height: 2.75rem;
+    margin-block: -0.625rem;
     padding: 0;
     border: 0;
     background: transparent;

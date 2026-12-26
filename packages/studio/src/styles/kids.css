@@ -1481,14 +1481,15 @@
     display: grid;
     overflow: auto;
     padding: var(--fx-vao);
-    background: rgb(15 26 51 / 0.66);
+    background: var(--kz-janela-veu);
   }
   .sz-deite > .kz-recado {
     width: min(41.25rem, 100%);
     margin: auto;
   }
   .sz-deite .kz-ladrilho {
-    --kz-lado: 6rem;
+    --kz-lado: 9.4375rem;
+    border-radius: 2.8125rem;
   }
   @container sz-jogo (width < 440px) {
     .sz-trazer-jogo__painel {

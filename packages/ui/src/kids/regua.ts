@@ -340,6 +340,7 @@ export const ACABAMENTOS = {
   'etapa-aro': '#d7dfeb',
   'etapa-feita': '#7a4a00',
   'trilha-traco': '#c9d5e6',
+  'grade-blocos': '#c3cee1',
   'janela-veu': ESTADOS.veu,
   'painel-veu': 'rgb(15 26 51 / 0.62)',
   'janela-degrau': '#26324c',
