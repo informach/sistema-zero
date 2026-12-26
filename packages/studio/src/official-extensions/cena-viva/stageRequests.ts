@@ -18,7 +18,7 @@ export type CenaStageRequest =
   | { acao: 'casa'; quem: string; coluna: number; linha: number }
   | { acao: 'escolhido'; quem: string }
   | { acao: 'inicio'; cena: string }
-  /** O Rodar do palco: as edições seguintes voltam a rodar sozinhas. */
+  /** O Rodar do palco: as edições seguintes voltam a rodar sozinhas (no Explorador, não). */
   | { acao: 'rodar' }
   /**
    * O Parar (e o Começo) do palco: o Estúdio mostra "Parado" e as edições seguintes abrem paradas,

@@ -2,6 +2,7 @@ import { BotaoDeDesenho } from '@sistemazero/ui/kids'
 import { History } from 'lucide-react'
 import { type JSX, useEffect, useRef, useState } from 'react'
 import { javaScriptProject } from '../../core/editableProject'
+import { codigoDoJogo } from '../../official-extensions/cena-viva/arrumacaoAoVivo'
 import { useProjectStore } from '../../state/projectStore'
 import { useUIStore, useUIStoreApi } from '../../state/uiStore'
 import { useStudioConfig } from '../../studio/config'
@@ -35,19 +36,12 @@ export function fraseDoTeste(mudancas: number, aula = false): string {
   return `${mudancas} mudanças. Rode depois de cada uma.`
 }
 
-/**
- * O código sem o que não muda o jogo: quem está escolhido no palco e o comentário do alto, que a
- * primeira edição acrescenta ao projeto da aula.
- */
-const doJogo = (code: string) =>
-  code.replace(/^(?:\/\/.*\n|\s*\n)+/, '').replace(/^ *escolhido: ".*",\n/m, '')
-
 function Lembrete(): JSX.Element {
   const config = useStudioConfig()
   const ui = useUIStoreApi()
   const projectId = useProjectStore((s) => s.project?.id ?? null)
   const code = useProjectStore((s) =>
-    doJogo(javaScriptProject(s.project)?.files['script.js'] ?? ''),
+    codigoDoJogo(javaScriptProject(s.project)?.files['script.js'] ?? ''),
   )
   const rodadas = useUIStore((s) => s.cenaRodadas)
   const [mudancas, setMudancas] = useState(0)

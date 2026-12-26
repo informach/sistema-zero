@@ -2,6 +2,7 @@ import { type RefObject, useCallback, useEffect, useMemo, useRef } from 'react'
 import {
   arrumacaoAoVivo,
   CENA_ARRUMAR,
+  mesmaArrumacao,
   readCenaArrumado,
 } from '../../official-extensions/cena-viva/arrumacaoAoVivo'
 
@@ -14,6 +15,9 @@ const RESPOSTA_MAX_MS = 700
  * `documentJs` é o código que manda no documento: enquanto só a arrumação muda, ele fica igual (o
  * documento não é refeito). `codigoDoDocumento` diz o código que entra num documento refeito por
  * OUTRO motivo (uma imagem nova, o Rodar): sempre com a arrumação de agora.
+ *
+ * Com `montagem` (o Estúdio do Explorador), mudar só os programas também não refaz o documento: os
+ * personagens ficam onde pararam e o programa novo entra no Rodar (`identidade` nova).
  */
 export function useCenaSemRecarga(input: {
   ligado: boolean
@@ -23,10 +27,18 @@ export function useCenaSemRecarga(input: {
   /** O mesmo código depois da espera da prévia. */
   assentado: string
   parado: RefObject<boolean>
+  montagem: boolean
   iframeRef: RefObject<HTMLIFrameElement | null>
   recarregar: () => void
 }) {
-  const { ligado, identidade, agora, assentado, parado, iframeRef } = input
+  const { ligado, identidade, agora, assentado, parado, montagem, iframeRef } = input
+  // O que o iframe mostra agora: o código do documento carregado e o da última arrumação mandada.
+  const aberto = useRef<{
+    documento: string
+    js: string
+    modelosDe: string
+    mostra: string
+  } | null>(null)
   const base = useRef({ identidade, js: assentado })
   const documentJs = useMemo(() => {
     const anterior = base.current
@@ -34,11 +46,12 @@ export function useCenaSemRecarga(input: {
       ligado &&
       anterior.identidade === identidade &&
       anterior.js !== assentado &&
-      arrumacaoAoVivo(anterior.js, assentado) !== null
+      (arrumacaoAoVivo(anterior.js, assentado) !== null ||
+        (montagem && mesmaArrumacao(aberto.current?.mostra ?? anterior.js, assentado)))
     const js = mesmo ? anterior.js : assentado
     base.current = { identidade, js }
     return js
-  }, [ligado, identidade, assentado])
+  }, [ligado, identidade, assentado, montagem])
 
   const agoraRef = useRef(agora)
   agoraRef.current = agora
@@ -63,13 +76,6 @@ export function useCenaSemRecarga(input: {
     ].slice(0, 4)
   }, [])
 
-  // O que o iframe mostra agora: o código do documento carregado e o da última arrumação mandada.
-  const aberto = useRef<{
-    documento: string
-    js: string
-    modelosDe: string
-    mostra: string
-  } | null>(null)
   const pedido = useRef(0)
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null)
   const recarregar = useRef(input.recarregar)
@@ -128,5 +134,12 @@ export function useCenaSemRecarga(input: {
     return ligado && palco !== null && arrumacaoAoVivo(palco.js, agora, palco.modelosDe) !== null
   }
 
-  return { documentJs, codigoDoDocumento, montou, arrumar, receber, soArrumacao }
+  /** O programa do documento já não é este: só um documento novo roda o de agora. */
+  const envelheceu = useCallback(
+    (codigo: string): boolean =>
+      ligado && codigo !== base.current.js && arrumacaoAoVivo(base.current.js, codigo) === null,
+    [ligado],
+  )
+
+  return { envelheceu, documentJs, codigoDoDocumento, montou, arrumar, receber, soArrumacao }
 }

@@ -17,7 +17,9 @@ async function abrir(page: Page, aula: string) {
       page
         .frameLocator(PREVIA)
         .locator('body')
-        .evaluate(() => 'SZCenaViva' in window),
+        .evaluate(() => 'SZCenaViva' in window)
+        // O documento da abertura ainda está trocando: pergunta de novo.
+        .catch(() => false),
     )
     .toBe(true)
   // A abertura assenta (a espera de 800 ms da prévia) antes de contar recargas.
@@ -62,11 +64,18 @@ for (const aula of ['guarda-estrelas/aula-1', 'o-foguete-na-mesa-3d/aula-1'])
     await page.waitForTimeout(1500)
     expect(await trocas(page)).toEqual({ recargas: 0, fotos: 0 })
     // O Rodar do palco continua com a arrumação nova.
-    await page.frameLocator(PREVIA).getByRole('button', { name: 'Rodar', exact: true }).click()
+    // Há mudança por testar: ele pulsa, e o clique do Playwright esperaria ele parar.
+    await page
+      .frameLocator(PREVIA)
+      .getByRole('button', { name: 'Rodar', exact: true })
+      .click({ force: true })
     expect((await cena(page)).elenco).toHaveLength(antes.elenco.length - 1)
   })
 
-test('um bloco novo recarrega com a foto por cima, e ela sai', async ({ page }) => {
+// 26/12/2026: no Explorador o jogo só começa quando a criança aperta Rodar.
+test('montar não roda; o Rodar troca o jogo com a foto por cima, e mudar para de novo', async ({
+  page,
+}) => {
   test.setTimeout(60_000)
   await abrir(page, 'guarda-estrelas/aula-1')
   await page.getByRole('treeitem', { name: 'Quando', exact: true }).click()
@@ -74,7 +83,18 @@ test('um bloco novo recarrega com a foto por cima, e ela sai', async ({ page }) 
     .locator('.blocklyFlyout g.blocklyDraggable:visible')
     .first()
     .click({ position: { x: 36, y: 32 } })
+  const selo = page.locator('[data-sz-selo-do-jogo]')
+  const rodar = page.frameLocator(PREVIA).getByRole('button', { name: 'Rodar', exact: true })
+  const destaque = page.frameLocator(PREVIA).locator('html[data-sz-testar]')
+  await expect(selo).toHaveText('Parado')
+  await expect(destaque).toHaveCount(1)
+  // Passa da espera da prévia: o bloco novo não recarrega nem roda nada.
+  await page.waitForTimeout(1500)
+  expect(await trocas(page)).toEqual({ recargas: 0, fotos: 0 })
+  await rodar.click({ force: true })
   await expect.poll(async () => (await trocas(page)).recargas).toBe(1)
   expect((await trocas(page)).fotos).toBe(1)
+  await expect(selo).toHaveText('Rodando')
+  await expect(destaque).toHaveCount(0)
   await expect(page.locator('[data-sz-preview-troca]')).toHaveCount(0)
 })

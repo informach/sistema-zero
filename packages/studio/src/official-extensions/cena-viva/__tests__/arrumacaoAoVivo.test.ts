@@ -2,6 +2,8 @@ import { describe, expect, it } from 'bun:test'
 import {
   arrumacaoAoVivo,
   buildCenaArrumarRuntime,
+  codigoDoJogo,
+  mesmaArrumacao,
   readCenaArrumado,
   separarArrumacao,
 } from '../arrumacaoAoVivo'
@@ -36,6 +38,16 @@ describe('arrumar o palco sem recarregar a prévia', () => {
       escolhido: '',
       elenco: [{ quem: 'pronta:gato', coluna: 1, linha: 2 }],
     })
+  })
+
+  it('sabe quando só os programas mudaram e o que não muda o jogo', () => {
+    const outraCasa = PRAIA.map((linha) => linha.replace('coluna: 1', 'coluna: 2'))
+    expect(mesmaArrumacao(jogo(PRAIA), jogo(PRAIA, 3))).toBe(true)
+    expect(mesmaArrumacao(jogo(PRAIA), jogo(outraCasa))).toBe(false)
+    expect(mesmaArrumacao('alert(1)', 'alert(1)')).toBe(false)
+    const escolhido = [...PRAIA.slice(0, 2), 'escolhido: "pronta:gato",', ...GATO]
+    expect(codigoDoJogo(jogo(escolhido, 1, '// Meu jogo\n\n'))).toBe(codigoDoJogo(jogo(PRAIA)))
+    expect(codigoDoJogo(jogo(PRAIA, 3)) === codigoDoJogo(jogo(PRAIA))).toBe(false)
   })
 
   it('casa, escolhido, cenário e personagem novo são só arrumação, com o desvio das linhas', () => {
