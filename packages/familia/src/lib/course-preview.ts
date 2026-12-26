@@ -4,7 +4,7 @@ import { safeLoginNext } from './login-next'
 
 /** Só artes de divulgação. Não consulta a conta, a matrícula nem o conteúdo das aulas. */
 export function publicCourseCover(slug: string): string | null {
-  return standaloneFamilyCourse(slug) ? `/marca/cursos/${slug}.jpg` : null
+  return standaloneFamilyCourse(slug) ? `/previas/cursos/${slug}.jpg` : null
 }
 
 type FamilyCourseCard = { title: string; coverImageUrl: string | null } & (
