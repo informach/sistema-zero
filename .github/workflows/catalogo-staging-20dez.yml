@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   catalogo:
-    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == '1b9d7a9928a2f27c219641f803900e6a910f329c'
+    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == '5e7fd9e3c6b81a23c18f37d537afd20bc68290f7'
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
@@ -150,6 +150,12 @@ jobs:
                out.blocks.push({id,content:{kind:'video',provider:'vimeo',src:''}})
               }else{
                const x=structuredClone(content)
+               if(x.kind==='materials'&&key==='consulta'&&lesson==='educacao-financeira-explorador-aula-1'){
+                const source=base.blocks.find(b=>b.id===id)
+                const shown=pub.blocks.find(b=>b.id===id)
+                check(x.items.length===0&&source?.content?.kind==='materials'&&same(source,shown)&&same({...source.content,items:[]},x),'apostila')
+                x.items=structuredClone(source.content.items)
+               }
                if(x.kind==='pinta'){
                 const original=base.blocks.find(b=>b.id===id)?.content
                 check(original?.initialAsset&&original.kind==='pinta'&&slug==='meu-jogo-de-explorador','arte')
@@ -224,10 +230,12 @@ jobs:
            const expect={...goal,plannedVideos:[]}
            const command=()=>({operationId:crypto.randomUUID(),expectedRevision:d.revision,readyVideoIds:[id]})
            if(!same(next,base)){
-            stage='importar'
-            const receipt=await call(target+'/import-learning','POST',{mode:'preserve',document:current,expectedFingerprint:d.revision,operationId:crypto.randomUUID()})
-            d=await call(path)
-            check(d.revision===receipt.revision&&same(next,d.document),'importacao')
+            stage='interacao'
+            const block=next.blocks.at(-1)
+            const original=base.blocks.at(-1)
+            check(block.content.kind==='interactive'&&original.id===block.id&&same({...base,blocks:[...base.blocks.slice(0,-1),block]},next),'escopo')
+            await update({type:'block',block})
+            check(same(next,d.document),'interacao')
            }
            if(!same(expect,pub)){
             try{
