@@ -90,55 +90,63 @@ export function abrirTela(
   const moldura = naMoldura
     ? `${CODIGO_DA_MOLDURA};moldura.imagens={zappy:{},helena:'',cena:{zappy:'',quem:[]}};moldura.onde=onde`
     : ''
-  runInNewContext(`(()=>{${moldura}\n${fala}\n${comum}\n${rodadas}\n${ilhas}\n${jogos}\n})()`, {
-    ...janela,
-    window: janela,
-    document: page,
-    roteiro,
-    icons,
-    images: {},
-    cena: { zappy: '', quem: [] },
-    idade: '',
-    onde: { materia: 'computacao', faixa, nivel },
-    arquivo:
-      local === 'computacao-inventor/intermediario/'
-        ? prepararMissao(ler(local + 'mapa.svg')).dados
-        : undefined,
-    estudo: local === 'computacao-arquiteto/intermediario/' ? prepararEstudio('').dados : undefined,
-    port,
-    console,
-    structuredClone,
-    queueMicrotask,
-    requestAnimationFrame: (f: () => void) => espera.push(f),
-    cancelAnimationFrame() {},
-    setTimeout: (f: () => void) => espera.push(f),
-    clearTimeout() {},
-    setInterval: () => 0,
-    clearInterval() {},
-    performance,
-    navigator: { maxTouchPoints: 0 },
-    HTMLElement,
-    Node,
-    MessageChannel,
-    TextEncoder,
-    URL,
-    Event,
-    initial: {
-      stars,
-      drafts: {},
-      last: 0,
-      storage: true,
-      narracao: inicio.narracao ?? true,
-      auto: inicio.auto ?? false,
-      slow: false,
-      vila: { plan: [], stamp: 'star' },
-      estacao: { event: 'party', theme: 'blue' },
-      parque: { fruit: 'apple', verb: '', light: 'pinklight' },
-      signs: {},
+  const roteiros = [moldura, fala, comum, rodadas, ilhas, jogos, 'return (codigo) => eval(codigo)']
+  const correr = runInNewContext(
+    `(()=>{${roteiros.join('\n')}
+})()`,
+    {
+      ...janela,
+      window: janela,
+      document: page,
+      roteiro,
+      icons,
+      images: {},
+      cena: { zappy: '', quem: [] },
+      idade: '',
+      onde: { materia: 'computacao', faixa, nivel },
+      arquivo:
+        local === 'computacao-inventor/intermediario/'
+          ? prepararMissao(ler(local + 'mapa.svg')).dados
+          : undefined,
+      estudo:
+        local === 'computacao-arquiteto/intermediario/' ? prepararEstudio('').dados : undefined,
+      port,
+      console,
+      structuredClone,
+      queueMicrotask,
+      requestAnimationFrame: (f: () => void) => espera.push(f),
+      cancelAnimationFrame() {},
+      setTimeout: (f: () => void) => espera.push(f),
+      clearTimeout() {},
+      setInterval: () => 0,
+      clearInterval() {},
+      performance,
+      navigator: { maxTouchPoints: 0 },
+      HTMLElement,
+      Node,
+      MessageChannel,
+      TextEncoder,
+      URL,
+      Event,
+      initial: {
+        stars,
+        drafts: {},
+        last: 0,
+        storage: true,
+        narracao: inicio.narracao ?? true,
+        auto: inicio.auto ?? false,
+        slow: false,
+        vila: { plan: [], stamp: 'star' },
+        estacao: { event: 'party', theme: 'blue' },
+        parque: { fruit: 'apple', verb: '', light: 'pinklight' },
+        signs: {},
+      },
     },
-  })
+  ) as (codigo: string) => unknown
   return {
     page,
+    /** Avalia código dentro do jogo. */
+    correr,
     roteiro,
     falas,
     enviadas,
