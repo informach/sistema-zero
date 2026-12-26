@@ -355,6 +355,16 @@
     background: linear-gradient(to right, red, #ff0, #0f0, #0ff, #00f, #f0f, red);
     cursor: pointer;
   }
+  /* O trilho conserva os 18 px de cor. O restante também recebe o dedo. */
+  [data-sz-faixa-plataforma] [data-molda-theme] .mld-color-picker input {
+    min-height: max(44px, var(--fx-toque, 44px));
+    font-size: max(1rem, var(--fx-apoio, 1rem));
+  }
+  [data-sz-faixa-plataforma] [data-molda-theme] .mld-color-hue {
+    background-size: 100% 18px;
+    background-repeat: no-repeat;
+    background-position: center;
+  }
   [data-molda-theme] .mld-color-hue::-webkit-slider-thumb {
     appearance: none;
     width: 23px;
@@ -818,6 +828,13 @@
     transition:
       transform 0.12s ease,
       box-shadow 0.12s ease;
+  }
+  [data-sz-faixa-plataforma] .mld-color-swatch {
+    width: max(44px, var(--fx-toque, 44px));
+    height: max(44px, var(--fx-toque, 44px));
+  }
+  [data-sz-faixa-plataforma] .mld-color-more-panel button {
+    min-height: max(44px, var(--fx-toque, 44px));
   }
   .mld-color-swatch[data-light] {
     box-shadow: inset 0 0 0 1px color-mix(in oklab, #000 18%, transparent);

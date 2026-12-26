@@ -393,6 +393,22 @@ function pensa(cena: string, faixa: AgeBand): ReactNode {
       },
     ]),
   )
+  const atual = quadros.get(uuid(1))
+  const versoes =
+    atual && cena === 'dentro'
+      ? [12, 11, 10, 9].map((revision, i) => {
+          const nodes = atual.document.nodes.slice(0, Math.max(1, atual.document.nodes.length - i))
+          const ids = new Set(nodes.map((n) => n.id))
+          const links = atual.document.links.filter((l) => ids.has(l.from) && ids.has(l.to))
+          return {
+            ...atual,
+            revision,
+            updatedAt: new Date(AGORA - (i + 1) * DIA).toISOString(),
+            document: { ...atual.document, nodes, links },
+          }
+        })
+      : []
+  if (atual && versoes.length) atual.revision = 13
   const plano = (n: number, name: string, feitas: number, amigos: number) => ({
     project: {
       id: uuid(100 + n),
@@ -427,6 +443,22 @@ function pensa(cena: string, faixa: AgeBand): ReactNode {
           })),
         )
       }
+      if (atual && path === `/boards/${atual.id}/versions`) {
+        return responder(
+          versoes.map(({ id, revision, updatedAt, document }) => ({
+            id,
+            revision,
+            updatedAt,
+            title: document.title,
+            nodeCount: document.nodes.length,
+            linkCount: document.links.length,
+          })),
+        )
+      }
+      const versao = versoes.find(
+        ({ id, revision }) => path === `/boards/${id}/versions/${revision}`,
+      )
+      if (versao) return responder(versao)
       if (path.startsWith('/boards/')) {
         const id = path.slice(8)
         if (init?.method === 'PUT') {

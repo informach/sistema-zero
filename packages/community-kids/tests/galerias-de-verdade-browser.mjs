@@ -585,6 +585,36 @@ const TELAS = [
     ['explorador'],
     abrir('Não deu para criar uma ideia nova agora', /^Do começo/),
   ],
+  [
+    'pensa',
+    'dentro',
+    'EdPensaVersoes',
+    ['construtor', 'inventor', 'arquiteto', 'visionario', 'realizador'],
+    async (p) => {
+      await botao(p, 'Versões').click()
+      await p.getByText('Versão 12', { exact: true }).first().click()
+      await p.locator('.pz-versao .pz-de-longe').waitFor()
+    },
+    [1280],
+  ],
+  [
+    'molda',
+    'dentro',
+    'EdMoldaCor',
+    ['realizador'],
+    async (p) => {
+      await botao(p, 'Pintar').click()
+      await p.locator('.mld-color-more summary').first().click()
+      await p.getByLabel('Cor hexadecimal').first().fill('#FA8032')
+      await p.getByLabel('Cor hexadecimal').first().press('Enter')
+      for (const name of ['Matiz', 'Cor hexadecimal']) {
+        const box = await p.getByLabel(name, { exact: true }).first().boundingBox()
+        if (!box || box.height < 44 || box.width < 44)
+          throw new Error(`Controle de cor pequeno: ${name}`)
+      }
+    },
+    [1280, 834, 390],
+  ],
   ['pensa', 'dentro', 'PensaDentro', TODAS, null, DENTRO],
   ['pensa', 'comeco', 'PensaComeco', ['faisca'], null, DENTRO],
   ['pensa', 'planos', 'PensaPlanos', TODAS.slice(1), null, LARGURAS],
