@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   catalogo:
-    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == '7fe9b9797d59d02232da649126d8e607906b4ad3'
+    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == '60396cbaa3361dc66194d9c6373429d80882fa9b'
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
@@ -117,7 +117,7 @@ jobs:
            const sha=x=>new Bun.CryptoHasher('sha256').update(clean(x)).digest('hex')
            const video=b=>b.content.kind==='video'
            const fixed=x=>({...x,plannedVideos:[],blocks:x.blocks.map(b=>video(b)?{...b,content:{kind:'video'}}:b)})
-           check(slug==='matematica-olimpica-explorador'&&["matematica-olimpica-explorador-01-contar-e-comparar", "matematica-olimpica-explorador-02-sequencias-iniciais", "matematica-olimpica-explorador-03-formas-e-posicoes", "matematica-olimpica-explorador-04-problemas-com-desenho"].includes(lesson),'alvo')
+           check(slug==='matematica-olimpica-explorador'&&["matematica-olimpica-explorador-01-contar-e-comparar"].includes(lesson),'alvo')
            const found=(await call('/courses?q='+slug+'&limit=100&offset=0')).items.filter(c=>c.slug===slug)
            check(found.length===1,'curso')
            const c=await call('/courses/'+found[0].id)
@@ -192,14 +192,20 @@ jobs:
            check(prev.fingerprint===d.revision,'previa')
            metrics.retirar=prev.blocks.filter(b=>b.action==='remove'||b.action==='retire').length
            metrics.secoes=prev.removedSections.length
-           if(phase==='ler')return {...metrics,snapshot}
+           if(phase==='ler'){
+            const acts=pub.blocks.filter(b=>b.content.kind==='interactive')
+            const exact=acts.length===1&&same(acts[0].content,next.blocks[2].content)
+            const draft=base.blocks.filter(b=>b.content.kind==='interactive')
+            const rascunho=draft.length===1&&same(draft[0].content,next.blocks[2].content)
+            return {exact,rascunho,titulo:pub.title===next.title,apostila:pub.blocks.some(b=>b.content.kind==='materials'),clips:metrics.v,diferenca:diagnose(acts[0]?.content,next.blocks[2].content),snapshot}
+           }
            throw Error('leitura')
            }catch(e){const msg=String(e.message)
              const tokens=Array.from(new Set(msg.match(/(?:[A-Z][A-Z_]{4,}|[Aa]postila|arquivo|[Vv]ídeo|materia(?:is|l)|[Bb]loco|[Aa]nexo|certificado|[Rr]evisão|[Ss]eção|c[oó]digo|[Cc]urso|[Ll]ivro|[Aa]ula|[Aa]utor|qualifica[çc]|[Rr]ascunho|publicar|[Cc]onflito|[Tt]ipo|[Vv]inculad|[Hh]istórico|[Pp]rogresso|[Oo]brigatóri|[Qq]uiz|[Vv]ersão|[Ee]strutura|[Mm]ídia|[Rr]emov|[Tt]rocar|[Dd]uplicad|[Cc]ampo|[Ee]xcede|[Rr]eferência)/gu)??[])).slice(0,17)
              return {error:stage,tokens,detail:/^[a-z]{3,26}$/.test(e.message)?e.message:e.message.match(/ (\d{3}) /)?.[1]??e.name}}
           }
           const phase='ler'
-          const paths=["docs/aulas-interativas/explorador/matematica-olimpica/aulas/01-contar-e-comparar.manifesto.json", "docs/aulas-interativas/explorador/matematica-olimpica/aulas/02-sequencias-iniciais.manifesto.json", "docs/aulas-interativas/explorador/matematica-olimpica/aulas/03-formas-e-posicoes.manifesto.json", "docs/aulas-interativas/explorador/matematica-olimpica/aulas/04-problemas-com-desenho.manifesto.json"]
+          const paths=["docs/aulas-interativas/explorador/matematica-olimpica/aulas/01-contar-e-comparar.manifesto.json"]
           const rows=[]
           for(const file of paths){
            const old=read('antes/'+file),current=read('novo/'+file)
