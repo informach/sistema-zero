@@ -103,7 +103,7 @@ AULAS = {
    C('Um sabor de cada vez', [H, B], 'sorveteria', {B: 'debinha-jardineira'},
      ['casquinha', 'bola-de-sorvete', 'cobertura', 'tabela-de-pares', 'analogia-roupas'],
      'a tabela de sorvetes com as duas linhas cheias, enquanto quem assiste mostra três dedos', [
-    F('w', 'A Debinha está na sorveteria. Tem dois sabores, morango e chocolate, e três coberturas: granulado, calda e confete.', 'conjunto', 'Balcão da sorveteria com dois potes de sorvete e três potinhos de cobertura; Debinha olhando. Helena à esquerda.', 'h:apresentar/curiosa b:repouso', 'balcão', 'situar', 'aparecer', 'cena'),
+    F('w', 'Oi! Vem à sorveteria com a Debinha! Ela pode escolher morango ou chocolate. Por cima, vai granulado, calda ou confete.', 'conjunto', 'Balcão da sorveteria com dois potes de sorvete e três potinhos de cobertura; Debinha olhando. Helena à esquerda.', 'h:apresentar/curiosa b:repouso', 'balcão', 'situar', 'aparecer', 'cena'),
     F('c', 'Com um sabor e uma cobertura, quantos sorvetes diferentes ela pode pedir?', 'conjunto', 'Nada se mexe.', 'h:escuta/curiosa b:pensar', 'tudo', 'prever', alvo='cena', pausa=3),
     F('e', 'Para não esquecer nenhum, eu escolho um sabor e testo cada cobertura.', 'detalhe', 'Uma tabela aparece: os sabores nas linhas, as coberturas nas colunas.', '', 'balcão', 'mostrar a estratégia', 'aparecer', 'tabela'),
     F('n', 'Morango com granulado, morango com calda, morango com confete.', 'detalhe', 'Cada casa da linha do morango ganha um sorvete quando é falada.', '', 'linha do chocolate', 'contar junto', 'contar', 'linha-morango'),
@@ -114,10 +114,10 @@ AULAS = {
     X('u', 'Três para cada sabor, um com cada cobertura.'),
    ]),
    C('A combinação que não vale', [H, D], 'mesa-da-cozinha', {D: 'dede-casa'},
-     ['pao', 'recheio', 'tabela-de-pares', 'cadeado', 'tabela-do-jogo'],
-     'a tabela do jogo com os cinco símbolos e as três molduras, todas as casas vazias', [
+     ['pao', 'recheio', 'tabela-de-pares', 'cadeado', 'tabela-do-jogo', 'outra-tabela', 'notas'],
+     'o preço de seis reais no grupo não dá e as três notas de volta à mesa', [
     F('t', 'Um sabor de cada vez, e nenhuma combinação fica esquecida.', 'medio', 'O desenho da ideia da parte 1, pequeno, ao lado da Helena.', 'h:apresentar/satisfeita', 'fundo', 'retomar a parte 1', 'aparecer', 'ideia-da-parte-1'),
-    F('w', 'O Dedé vai montar lanches com três pães e três recheios: queijo, presunto e banana.', 'conjunto', 'Dedé à mesa com três tipos de pão e três potes de recheio. Helena à esquerda.', 'h:apresentar/curiosa d:sentado', 'mesa', 'situar', 'aparecer', 'cena'),
+    F('w', 'Agora o Dedé vai fazer um lanche. Tem pão francês, pão de forma e pão doce. Em cada um, ele pode pôr queijo, presunto ou banana.', 'conjunto', 'Dedé à mesa com três tipos de pão e três potes de recheio. Helena à esquerda.', 'h:apresentar/curiosa d:sentado', 'mesa', 'situar', 'aparecer', 'cena'),
     F('t', 'Só que ele não gosta de pão doce com presunto. Essa combinação não vale.', 'detalhe', 'Na tabela de três por três, a casa do pão doce com presunto ganha um cadeado.', '', 'tabela', 'apresentar a regra', 'aparecer', 'cadeado'),
     F('c', 'Quantos lanches diferentes ele pode montar?', 'detalhe', 'Nada se mexe.', 'd:pensar', 'tudo', 'prever', alvo='tabela', pausa=3),
     F('n', 'Primeiro a tabela inteira, linha por linha: três, seis, nove casas.', 'detalhe', 'Cada linha se enche e acende quando é contada.', '', 'cadeado', 'contar junto', 'contar', 'linhas'),
@@ -125,11 +125,16 @@ AULAS = {
     F('p', 'Monte a tabela toda e tire só a combinação que não pode.', 'medio', 'A tabela parada; o Dedé comemora com um lanche na mão.', 'h:apresentar/satisfeita d:comemorar', 'tabela', 'nomear a ideia', 'nenhum', 'cena'),
     F('u', 'Agora é a sua vez. São cinco símbolos e três molduras.', 'medio', 'Fusão para o palco do jogo da aula 7: a tabela com os cinco símbolos nas linhas e as três molduras nas colunas.', 'h:apresentar/curiosa', 'palco', 'ponte', 'troca-estado', 'palco-do-jogo', transicao='fusao'),
     F('c', 'Quantos pares diferentes dá para fazer?', 'conjunto', 'Todas as casas vazias.', 'h:escuta/curiosa', 'tudo', 'passar a vez', 'lugar-vazio', 'tabela', pausa=3),
-    X('u', 'Escolha um símbolo e combine com cada moldura. Depois passe para o outro símbolo.'),
+    X('u', 'Toque na estrela. Olha como ela aparece nas três molduras! Faça o mesmo com os outros símbolos. Conte os pares e escolha o número.'),
+    F('e', 'Na outra tabela, pule a casa do cadeado. Conte só os pares que valem.', 'detalhe', 'O coração no quadrado tem cadeado. A linha completa só três pares.', '', 'o cadeado', 'distinguir a exceção', 'contorno', 'outra-tabela'),
+    F('u', 'No desafio, você vai combinar notas. Tem uma de dois reais, uma de cinco e uma de dez. Vamos testar um preço diferente.', 'conjunto', 'Três notas na mesa e um preço de seis reais.', 'h:apresentar/curiosa', 'as notas', 'mostrar o desafio', 'aparecer', 'notas'),
+    F('c', 'Dá para pagar seis reais sem precisar de troco?', 'conjunto', 'As três notas ficam paradas. Depois da previsão, o dois e o cinco formam sete. O dez sozinho também passa do preço.', 'h:escuta/curiosa', 'tudo', 'prever', alvo='notas', pausa=3),
+    X('n', 'Dois ou cinco, sozinhos, não chegam a seis. Juntos, já dão sete! E a nota de dez passa de seis até sozinha.'),
+    X('u', 'Então seis reais vai para o grupo não dá. Toque em cada preço e depois no grupo certo. A cada preço, você começa de novo com as três notas.'),
    ]),
    C('Olho no engano: somar peças não conta roupas', [H, D], 'quarto-do-dede', {D: 'dede-casa'},
      ['camiseta', 'bermuda', 'tabela-de-pares', 'numeral-grande'],
-     'a tabela de roupas cheia, com o 6, enquanto quem assiste conta as linhas', [
+     'a primeira camiseta combinada com a bermuda azul e depois com a verde', [
     F('w', 'O Dedé vai viajar e separou três camisetas e duas bermudas.', 'conjunto', 'Quarto do Dedé; três camisetas e duas bermudas em cima da cama. Helena à esquerda.', 'h:apresentar/curiosa d:repouso', 'cama', 'situar', 'aparecer', 'cena'),
     V('d', 'Oba, dá para montar cinco roupas diferentes!', 'conjunto', 'Dedé fala, olhando as roupas na cama; um balão de pensamento com 3 + 2 = 5 aparece sobre ele.', '', 'tudo', 'mostrar o engano', 'aparecer'),
     F('c', 'Será que são cinco?', 'conjunto', 'Nada se mexe.', 'h:escuta/curiosa d:pensar', 'tudo', 'prever', alvo='cena', pausa=3),
@@ -137,7 +142,7 @@ AULAS = {
     F('n', 'Duas roupas para cada camiseta: dois, quatro, seis.', 'detalhe', 'As linhas se enchem e acendem uma de cada vez; o 6 aparece grande.', '', 'linhas já contadas', 'contar junto', 'contar', 'linhas'),
     F('e', 'Então, quando cada coisa combina com cada outra, monte a tabela e conte as casas.', 'medio', 'O balão do 5 some; o Dedé sorri.', 'h:apresentar/satisfeita d:comemorar', 'tabela', 'nomear a ideia', 'troca-estado', 'balao-5'),
     F('u', 'Diga em voz alta as duas roupas que a primeira camiseta pode formar.', 'detalhe', 'A primeira linha da tabela pulsa.', 'h:escuta/atencao', 'tudo', 'passar a vez', 'contorno', 'linha-1', pausa=3),
-    X('p', 'Ela vai com uma bermuda e vai com a outra!'),
+    X('p', 'A camiseta amarela vai com a bermuda azul e também com a verde. Duas roupas diferentes!'),
    ]),
   ]),
 

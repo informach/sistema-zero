@@ -3033,7 +3033,7 @@
       "clipe": "video-7-ideia",
       "aula": 7,
       "titulo": "Um sabor de cada vez",
-      "duracaoEstimadaS": 55,
+      "duracaoEstimadaS": 56,
       "elenco": ["helena", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -3049,7 +3049,7 @@
       ],
       "planos": [
         {
-          "ancora": "A Debinha está na sorveteria.",
+          "ancora": "Oi!",
           "plano": "conjunto",
           "alvo": "cena",
           "transicao": "continuidade"
@@ -3075,19 +3075,19 @@
       ],
       "eventos": [
         {
-          "ancora": "A Debinha está na sorveteria.",
+          "ancora": "Oi!",
           "alvo": "cena",
           "mecanismo": "aparecer",
           "detalhe": "Balcão da sorveteria com dois potes de sorvete e três potinhos de cobertura; Debinha olhando. Helena à esquerda."
         },
         {
-          "ancora": "A Debinha está na sorveteria.",
+          "ancora": "Oi!",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "curiosa"
         },
         {
-          "ancora": "A Debinha está na sorveteria.",
+          "ancora": "Oi!",
           "alvo": "debinha-crianca",
           "pose": "repouso"
         },
@@ -3186,14 +3186,22 @@
       "clipe": "video-7-ideia-1",
       "aula": 7,
       "titulo": "A combinação que não vale",
-      "duracaoEstimadaS": 52,
+      "duracaoEstimadaS": 104,
       "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "helena": "helena-aula",
         "dede-crianca": "dede-casa"
       },
       "cenario": "mesa-da-cozinha",
-      "objetos": ["pao", "recheio", "tabela-de-pares", "cadeado", "tabela-do-jogo"],
+      "objetos": [
+        "pao",
+        "recheio",
+        "tabela-de-pares",
+        "cadeado",
+        "tabela-do-jogo",
+        "outra-tabela",
+        "notas"
+      ],
       "planos": [
         {
           "ancora": "Um sabor de cada vez, e nenhuma combinação fica esquecida.",
@@ -3202,7 +3210,7 @@
           "transicao": "continuidade"
         },
         {
-          "ancora": "O Dedé vai montar lanches com três pães e três recheios: queijo, presunto e banana.",
+          "ancora": "Agora o Dedé vai fazer um lanche.",
           "plano": "conjunto",
           "alvo": "cena",
           "transicao": "continuidade"
@@ -3230,6 +3238,18 @@
           "plano": "conjunto",
           "alvo": "tabela",
           "transicao": "continuidade"
+        },
+        {
+          "ancora": "Na outra tabela, pule a casa do cadeado.",
+          "plano": "detalhe",
+          "alvo": "outra-tabela",
+          "transicao": "continuidade"
+        },
+        {
+          "ancora": "No desafio, você vai combinar notas.",
+          "plano": "conjunto",
+          "alvo": "notas",
+          "transicao": "continuidade"
         }
       ],
       "eventos": [
@@ -3246,19 +3266,19 @@
           "expressao": "satisfeita"
         },
         {
-          "ancora": "O Dedé vai montar lanches com três pães e três recheios: queijo, presunto e banana.",
+          "ancora": "Agora o Dedé vai fazer um lanche.",
           "alvo": "cena",
           "mecanismo": "aparecer",
           "detalhe": "Dedé à mesa com três tipos de pão e três potes de recheio. Helena à esquerda."
         },
         {
-          "ancora": "O Dedé vai montar lanches com três pães e três recheios: queijo, presunto e banana.",
+          "ancora": "Agora o Dedé vai fazer um lanche.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "curiosa"
         },
         {
-          "ancora": "O Dedé vai montar lanches com três pães e três recheios: queijo, presunto e banana.",
+          "ancora": "Agora o Dedé vai fazer um lanche.",
           "alvo": "dede-crianca",
           "pose": "sentado"
         },
@@ -3341,18 +3361,50 @@
             "revelar": false,
             "somDeResposta": false
           }
+        },
+        {
+          "ancora": "Na outra tabela, pule a casa do cadeado.",
+          "alvo": "outra-tabela",
+          "mecanismo": "contorno",
+          "detalhe": "O coração no quadrado tem cadeado. A linha completa só três pares."
+        },
+        {
+          "ancora": "No desafio, você vai combinar notas.",
+          "alvo": "notas",
+          "mecanismo": "aparecer",
+          "detalhe": "Três notas na mesa e um preço de seis reais."
+        },
+        {
+          "ancora": "No desafio, você vai combinar notas.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "curiosa"
+        },
+        {
+          "ancora": "Dá para pagar seis reais sem precisar de troco?",
+          "alvo": "helena",
+          "pose": "escuta",
+          "expressao": "curiosa",
+          "pausaS": 3,
+          "espera": {
+            "apos": "fim-da-ancora",
+            "camara": "fixa",
+            "boca": "rest",
+            "revelar": false,
+            "somDeResposta": false
+          }
         }
       ],
-      "terminaEm": "a tabela do jogo com os cinco símbolos e as três molduras, todas as casas vazias",
+      "terminaEm": "o preço de seis reais no grupo não dá e as três notas de volta à mesa",
       "origem": "docs/aulas-interativas/explorador/matematica-olimpica/producao-flat2d/cenas.json",
-      "direcao": "a tabela do jogo com os cinco símbolos e as três molduras, todas as casas vazias",
+      "direcao": "o preço de seis reais no grupo não dá e as três notas de volta à mesa",
       "locutor": "helena"
     },
     {
       "clipe": "video-7-conferir",
       "aula": 7,
       "titulo": "Olho no engano: somar peças não conta roupas",
-      "duracaoEstimadaS": 41,
+      "duracaoEstimadaS": 44,
       "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -3485,9 +3537,9 @@
           }
         }
       ],
-      "terminaEm": "a tabela de roupas cheia, com o 6, enquanto quem assiste conta as linhas",
+      "terminaEm": "a primeira camiseta combinada com a bermuda azul e depois com a verde",
       "origem": "docs/aulas-interativas/explorador/matematica-olimpica/producao-flat2d/cenas.json",
-      "direcao": "a tabela de roupas cheia, com o 6, enquanto quem assiste conta as linhas",
+      "direcao": "a primeira camiseta combinada com a bermuda azul e depois com a verde",
       "locutor": "helena"
     },
     {

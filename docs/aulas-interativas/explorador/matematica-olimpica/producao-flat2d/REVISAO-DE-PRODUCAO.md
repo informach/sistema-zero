@@ -47,3 +47,10 @@ A fonte das falas é `docs/aulas-interativas-tecnico/matematica-olimpica/produca
 - Cada seta corresponde a uma casa vizinha. A criança pode antecipar o caminho, conferir a contagem e comparar a direita de quem está de frente com a de quem está de costas. A câmera mantém o cruzamento visível na ida à árvore e na volta. Separei os dois personagens para o cabelo da Debinha não cobrir o Dedé.
 - A mão direita de frente fica à esquerda de quem assiste. O vídeo e o jogo usam o mesmo Dedé de costas. O teste em tela de 390 × 844 passou pelo mapa, pelas duas orientações e pelo quarto. Testei colocar a mesa do lado errado e corrigir antes de conferir. Ampliei as peças, ajustei as pistas e o espaço do quarto.
 - Três partes em 3min10,07s. Ouvi as duas emendas de 3,17 e 3,20 s. São 68 legendas, −18,2 LUFS e pico de −2,4 dB. Reabri o pacote e conferi 149 quadros de diálogo do Zappy e do Dedé.
+
+## Aula 7 · Contar com organização
+
+- A sorveteria mostra como fixar um sabor e variar as coberturas. A Debinha acompanha a criança com os dedos. A lanchonete distingue as nove casas dos oito lanches permitidos.
+- Toque no símbolo para preencher uma linha ou na casa para criar só um par. O cadeado proíbe o coração no quadrado. O exemplo de seis reais prepara a escolha de preços sem resolver os da atividade. No celular, testei os três desafios com erros, correções e a soma final.
+- A Helena deixou de repetir a interjeição da fala do Dedé. Ajustei o começo da gravação substituída e a articulação do convidado. A verificação das trocas também procura fala isolada dentro do que a transcrição marcou como silêncio.
+- Ouvi o MP4 inteiro, conferi as sete pausas, as 73 legendas e as duas emendas de 3,29 e 3,21 s. O vídeo dura 3min26,93s em 1080p30, com −18,3 LUFS e pico de −2,6 dB. Reabri o EdAula com os três EdSVG.
