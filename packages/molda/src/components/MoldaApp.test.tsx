@@ -19,12 +19,6 @@ beforeEach(() => {
   resetMoldaPersistenceForTests()
 })
 
-async function settle(): Promise<void> {
-  await act(async () => {
-    await Bun.sleep(0)
-  })
-}
-
 function presetOf(asset: MoldaAsset | undefined): string | null {
   return asset?.kind === 'sky' ? asset.params.preset : null
 }
