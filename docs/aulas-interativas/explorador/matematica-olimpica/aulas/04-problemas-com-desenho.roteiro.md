@@ -54,7 +54,7 @@ Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento
 
 1. **Como no vídeo:** Toque na barra azul de 5 para encaixar no trilho. Rever: “No vídeo: repare no pedaço vazio no fim da barra de baixo. É ele que falta.”
 2. **Agora outro caso:** Toque no 4 azul para tirar as quatro unidades soltas. Rever: “No vídeo: primeiro eu tiro as três soltas. Dez repartido igual em dois: cinco e cinco.”
-3. **Agora um desafio:** Lia está em oitavo na corrida. Ela passa três crianças. Use as setas para mostrar onde ela ficou. Rever: “No vídeo: do seis até o nove: sete, oito, nove.”
+3. **Agora um desafio:** A Debinha está em oitavo na corrida. Ela passa três crianças. Use as setas para mostrar onde ela ficou. Rever: “No vídeo: do seis até o nove: sete, oito, nove.”
 
 **Verificação da apostila:** Dois potes iguais de tampinhas e mais 4 tampinhas soltas dão 12 tampinhas. Quantas tampinhas tem em cada pote? Referência para quem acompanha: Tire as 4 soltas: sobram 8. Reparta igual nos dois potes: 4 em cada um.
 

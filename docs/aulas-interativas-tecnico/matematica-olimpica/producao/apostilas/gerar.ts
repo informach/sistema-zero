@@ -1,19 +1,20 @@
 /**
- * As apostilas de Matemática: a do Explorador (32 aulas), a da família (8) e a de quem ensina (10).
- * O texto e os números são os das aulas (`curso-editorial.json`, roteiros e storyboards).
+ * As apostilas de Matemática: uma por faixa, a da família e a de quem ensina. O texto e os números
+ * são os das aulas (`curso-editorial.json`, roteiros e storyboards).
  *
- *   1. bun gerar.ts explorador familia professores   (escreve o HTML e os dados do Word em `.cache/`)
- *   2. python imprimir.py explorador ...             (confere as páginas e escreve o PDF)
- *   3. python word.py explorador ...                 (escreve o Word e confere as páginas no Word)
+ *   1. bun gerar.ts construtor familia ...   (escreve o HTML e os dados do Word em `.cache/`)
+ *   2. python imprimir.py construtor ...     (confere as páginas e escreve o PDF)
+ *   3. python word.py construtor ...         (escreve o Word e confere as páginas no Word)
  *
- * `bun gerar.ts explorador --aulas 1-8` escreve só um trecho, para olhar enquanto se escreve.
+ * Para olhar só um trecho enquanto se escreve: `bun gerar.ts construtor --aulas 9-16` e depois
+ * `python imprimir.py --olhar construtor-9-16`.
  */
-import { mkdirSync, writeFileSync } from 'node:fs'
+import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { type Livro, livros, type Nome } from './livros'
 import {
   type AulaDeAdulto,
-  type AulaDoExplorador,
+  type AulaDoAluno,
   bloco,
   cara,
   cor,
@@ -35,27 +36,83 @@ const args = process.argv.slice(2)
 const trecho = args.includes('--aulas')
   ? args[args.indexOf('--aulas') + 1]!.split('-').map(Number)
   : null
+/** Só a capa, o "Como usar" e o índice, para olhar antes de as aulas ficarem prontas. */
+const soCapa = args.includes('--capa')
 const nomes = args.filter((a) => a in livros) as Nome[]
-if (!nomes.length) throw new Error('Diga quais: explorador, familia, professores.')
+if (!nomes.length) throw new Error(`Diga quais: ${Object.keys(livros).join(', ')}.`)
 
-const daCrianca = (a: AulaDeAdulto | AulaDoExplorador): a is AulaDoExplorador => 'vez' in a
+type Aula = AulaDeAdulto | AulaDoAluno
+const doAluno = (a: Aula): a is AulaDoAluno => 'vez' in a
 
-function paginasDaAula(
-  livro: Livro,
-  a: AulaDeAdulto | AulaDoExplorador,
-  n: number,
-  cores: string,
-  id: string,
-) {
-  const sobre = daCrianca(a) ? `Aula ${n} · ${a.assunto}` : `Aula ${n}`
-  const frente = `${topo(n, sobre, a.titulo)}<p class="ideia">${daCrianca(a) ? '<b>A ideia.</b> ' : ''}${t(a.ideia)}</p>${a.partes.map(bloco).join('')}`
-  if (daCrianca(a))
+/** As aulas do livro, pelo número: cada arquivo `aulas/<livro>-<de>-<até>.ts` traz um trecho. */
+async function aulasDe(nome: Nome, de: number, ate: number) {
+  const aulas = new Map<number, Aula>()
+  for (const f of readdirSync(resolve(import.meta.dir, 'aulas'))) {
+    const m = f.match(new RegExp(`^${nome}-(\\d+)-(\\d+)\\.ts$`))
+    if (!m || Number(m[1]) > ate || Number(m[2]) < de) continue
+    const { aulas: trazidas } = (await import(`./aulas/${f}`)) as { aulas: Aula[] }
+    if (trazidas.length !== Number(m[2]) - Number(m[1]) + 1 && !trecho)
+      throw new Error(`${f} tem ${trazidas.length} aulas.`)
+    for (const [i, a] of trazidas.entries()) aulas.set(Number(m[1]) + i, a)
+  }
+  return aulas
+}
+
+/** O convite do fim da aula, com o nome do jogo conferido no manifesto da biblioteca. */
+function convite(livro: Livro, nome: Nome, a: AulaDoAluno, n: number) {
+  const ponto = (s: string) => (/[?!]$/.test(s) ? '' : '.')
+  if (livro.jogos) {
+    const jogo = livro.jogos[n - 1]!
+    return `Quer mais? Na biblioteca ${livro.bibliotecas!.basico}, abra o jogo ${n}, **${jogo}**${ponto(jogo)}`
+  }
+  if (!a.jogo) throw new Error(`Aula ${n}: falta o jogo.`)
+  const [nivel, titulo] = a.jogo
+  const pasta = resolve(
+    RAIZ,
+    `docs/aulas-interativas/${nome}/bibliotecas/matematica-olimpica/importacao`,
+  )
+  const achados = readdirSync(pasta)
+    .filter((f) => f.startsWith(`matematica-${nome}-${nivel}-`))
+    .flatMap((f) => JSON.parse(readFileSync(resolve(pasta, f), 'utf8')).activities)
+    .filter((x) => x.content.title === titulo).length
+  if (achados !== 1)
+    throw new Error(`Aula ${n}: ${achados} jogos com o nome "${titulo}" (${nivel}).`)
+  return `Quer mais? Na biblioteca ${livro.bibliotecas![nivel]}, abra **${titulo}**${ponto(titulo)}`
+}
+
+/** As respostas em páginas de duas colunas: cada página leva o que cabe, medido pelo texto. */
+function gruposDeRespostas(aulas: AulaDoAluno[], cabe: number) {
+  const grupos: [number, number][] = []
+  let soma = Number.POSITIVE_INFINITY
+  for (const [i, a] of aulas.entries()) {
+    const linhas = 1.5 + a.vez.reduce((s, v) => s + Math.ceil((v.r.length + 3) / 46), 0)
+    if (soma + linhas > cabe) {
+      grupos.push([i + 1, i + 1])
+      soma = grupos.length === 1 ? 4 : 0
+    }
+    grupos.at(-1)![1] = i + 1
+    soma += linhas
+  }
+  return grupos
+}
+/** O índice, com os módulos repartidos em páginas de até 36 aulas. */
+function paginasDoIndice(livro: Livro) {
+  if (livro.diario) return [livro.modulos]
+  const paginas = Math.ceil(livro.total / 36)
+  const por = Math.ceil(livro.modulos.length / paginas)
+  return Array.from({ length: paginas }, (_, i) => livro.modulos.slice(i * por, (i + 1) * por))
+}
+
+function paginasDaAula(livro: Livro, nome: Nome, a: Aula, n: number, cores: string, id: string) {
+  const sobre = doAluno(a) ? `Aula ${n} · ${a.assunto}` : `Aula ${n}`
+  const frente = `${topo(n, sobre, a.titulo)}<p class="ideia">${doAluno(a) ? '<b>A ideia.</b> ' : ''}${t(a.ideia)}</p>${a.partes.map(bloco).join('')}`
+  if (doAluno(a))
     return [
-      pagina('crianca', cores, frente, id),
+      pagina(nome, cores, frente, id),
       pagina(
-        'crianca',
+        nome,
         cores,
-        `${topo(n, sobre, a.titulo, true)}<div class="engano"><h3>${t(a.engano.t)}</h3><div class="fala">${cara(a.engano.quem)}<q>${t(a.engano.diz)}</q></div>${figura(a.engano.fig)}${ps(a.engano.p)}</div><p class="lembre"><b>Lembre.</b> ${t(a.lembre)}</p><h3 class="titulo sua">Sua vez</h3><div class="vez">${a.vez.map(questao).join('')}</div><p class="jogo">Quer mais? Na biblioteca A Floresta dos Números, abra o jogo ${n}, <b>${t(livro.jogos![n - 1]!)}</b>${/[?!]$/.test(livro.jogos![n - 1]!) ? '' : '.'}</p>`,
+        `${topo(n, sobre, a.titulo, true)}<div class="engano"><h3>${t(a.engano.t)}</h3><div class="fala">${cara(a.engano.quem)}<q>${t(a.engano.diz)}</q></div>${figura(a.engano.fig)}${ps(a.engano.p)}</div><p class="lembre"><b>Lembre.</b> ${t(a.lembre)}</p><h3 class="titulo sua">Sua vez</h3><div class="vez">${a.vez.map(questao).join('')}</div><p class="jogo">${t(convite(livro, nome, a, n))}</p>`,
       ),
     ]
   const q = a.semana.quadro
@@ -77,61 +134,79 @@ function comoUsar(livro: Livro, respostas: number) {
 for (const nome of nomes) {
   const livro = livros[nome]
   zeraFiguras()
-  const [de, ate] = trecho ?? [1, livro.aulas.length]
+  const [de, ate] = trecho ?? [1, livro.total]
   const base = cor(...livro.cor)
   const coresDa = (n: number) =>
-    cor(
-      ...(livro.modulos[livro.modulos.findIndex((m) => n >= m.de && n <= m.ate)]?.cor ?? livro.cor),
-    )
-  const aulas = livro.aulas.slice(de! - 1, ate).map((a, i) => ({ a, n: de! + i }))
-  // Capa, "Como usar" e índice vêm antes: a primeira aula abre na página 4.
-  const abre = (n: number) => 4 + (n - 1) * 2
-  const respostas = 4 + livro.aulas.length * 2
-  const inicio = [
-    pagina('capa', base, livro.capa),
-    pagina('uso', base, comoUsar(livro, respostas)),
-    pagina(
-      'indice',
-      base,
-      livro.diario
-        ? `<h2>As aulas e o seu caminho</h2><p class="ideia">${t(livro.diario.lead)}</p><div class="preencha diario" style="grid-template-rows:auto repeat(${livro.aulas.length},1fr)">${['Aula', '', 'Página', 'Fiz em', livro.diario.coluna].map((x) => `<div class="cab">${t(x)}</div>`).join('')}${livro.aulas.map((a, i) => `<div class="n">${i + 1}</div><div><a href="#aula-${i + 1}">${t(a.titulo)}</a></div><div class="n">${abre(i + 1)}</div><div></div><div></div>`).join('')}</div>`
-        : `<h2>O que tem em cada aula</h2><div class="modulos">${livro.modulos
-            .map(
-              (m) =>
-                `<div ${cor(...m.cor)}><h3>${t(m.t)}</h3>${livro.aulas
-                  .slice(m.de - 1, m.ate)
+    cor(...(livro.modulos.find((m) => n >= m.de && n <= m.ate)?.cor ?? livro.cor))
+  const escritas = await aulasDe(nome, de!, ate!)
+  const numeros = Array.from({ length: ate! - de! + 1 }, (_, i) => de! + i)
+  const faltam = numeros.filter((n) => !escritas.has(n))
+  if (faltam.length && !trecho && !soCapa)
+    throw new Error(`${nome}: faltam as aulas ${faltam.join(', ')}.`)
+  const aulas = numeros.flatMap((n) => (escritas.has(n) ? [{ a: escritas.get(n)!, n }] : []))
+  // Capa, "Como usar" e índice vêm antes da primeira aula.
+  const indice = paginasDoIndice(livro)
+  const abre = (n: number) => 3 + indice.length + (n - 1) * 2
+  const respostas = abre(livro.total + 1)
+  const alunos = aulas.filter((x): x is { a: AulaDoAluno; n: number } => doAluno(x.a))
+  // O índice e as aulas levam os mesmos títulos do curso.
+  const curso = JSON.parse(
+    readFileSync(resolve(RAIZ, livro.pasta, '../curso-editorial.json'), 'utf8'),
+  ).aulas as { numero: number; titulo: string }[]
+  const titulo = (n: number) => curso.find((a) => a.numero === n)!.titulo
+  if (curso.length !== livro.total) throw new Error(`${nome}: o curso tem ${curso.length} aulas.`)
+  for (const { a, n } of aulas)
+    if (a.titulo !== titulo(n))
+      throw new Error(`Aula ${n}: aqui "${a.titulo}", no curso "${titulo(n)}".`)
+  const inicio = trecho
+    ? []
+    : [
+        pagina('capa', base, livro.capa),
+        pagina('uso', base, comoUsar(livro, respostas)),
+        ...indice.map((modulos, p) =>
+          pagina(
+            'indice',
+            base,
+            livro.diario
+              ? `<h2>As aulas e o seu caminho</h2><p class="ideia">${t(livro.diario.lead)}</p><div class="preencha diario" style="grid-template-rows:auto repeat(${livro.total},1fr)">${['Aula', '', 'Página', 'Fiz em', livro.diario.coluna].map((x) => `<div class="cab">${t(x)}</div>`).join('')}${numeros.map((n) => `<div class="n">${n}</div><div><a href="#aula-${n}">${t(titulo(n))}</a></div><div class="n">${abre(n)}</div><div></div><div></div>`).join('')}</div>`
+              : `<h2>${p ? 'O que tem em cada aula (continuação)' : 'O que tem em cada aula'}</h2><div class="modulos${livro.total / indice.length < 24 ? ' curto' : ''}">${modulos
                   .map(
-                    (a, i) =>
-                      `<a href="#aula-${m.de + i}"><span>${m.de + i}</span><span>${t(a.titulo)}</span><b>${abre(m.de + i)}</b></a>`,
+                    (m) =>
+                      `<div ${cor(...m.cor)}><h3>${t(m.t)}</h3>${numeros
+                        .slice(m.de - 1, m.ate)
+                        .map(
+                          (n) =>
+                            `<a href="#aula-${n}"><span>${n}</span><span>${t(titulo(n))}</span><b>${abre(n)}</b></a>`,
+                        )
+                        .join('')}</div>`,
                   )
-                  .join('')}</div>`,
-            )
-            .join(
-              '',
-            )}<div ${base}><a href="#respostas"><span></span><span>Respostas do “Sua vez”</span><b>${respostas}</b></a></div></div>`,
-    ),
-  ]
-  const miolo = aulas.flatMap(({ a, n }) => paginasDaAula(livro, a, n, coresDa(n), `aula-${n}`))
-  const fim: string[] = []
-  if (livro.respostas) {
-    const grupos = livro.respostas.filter(([x, y]) => y >= de! && x <= ate!)
-    for (const [i, [x, y]] of grupos.entries())
-      fim.push(
-        pagina(
-          '',
-          base,
-          `<div class="topo menor"><div><h2 class="grande">Respostas do “Sua vez”</h2><small>Aulas ${x} a ${y}</small></div></div>${i ? '' : '<p class="ideia">Resolva primeiro. Depois confira aqui. Se deu diferente, volte à aula e ache onde o caminho mudou.</p>'}<div class="respostas">${livro.aulas
-            .slice(x - 1, y)
-            .map(
-              (a, k) =>
-                `<section ${coresDa(x + k)}><h3>Aula ${x + k}</h3>${(a as AulaDoExplorador).vez.map((v, j) => `<p><b>${j + 1}.</b> ${t(v.r)}</p>`).join('')}</section>`,
-            )
-            .join('')}</div>`,
-          i ? '' : 'respostas',
+                  .join(
+                    '',
+                  )}${p === indice.length - 1 ? `<div ${base}><a href="#respostas"><span></span><span>Respostas do “Sua vez”</span><b>${respostas}</b></a></div>` : ''}</div>`,
+          ),
         ),
-      )
-  }
-  const todas = trecho ? [...miolo, ...fim] : [...inicio, ...miolo, ...fim]
+      ]
+  const miolo = aulas.flatMap(({ a, n }) =>
+    paginasDaAula(livro, nome, a, n, coresDa(n), `aula-${n}`),
+  )
+  const fim = gruposDeRespostas(
+    alunos.map((x) => x.a),
+    98,
+  ).map(([x, y], i) =>
+    pagina(
+      '',
+      base,
+      `<div class="topo menor"><div><h2 class="grande">Respostas do “Sua vez”</h2><small>Aulas ${alunos[x - 1]!.n} a ${alunos[y - 1]!.n}</small></div></div>${i ? '' : `<p class="ideia">${t(livro.antesDasRespostas ?? 'Resolva primeiro. Depois confira aqui. Se deu diferente, volte à aula e ache onde o caminho mudou.')}</p>`}<div class="respostas">${alunos
+        .slice(x - 1, y)
+        .map(
+          ({ a, n }) =>
+            `<section ${coresDa(n)}><h3>Aula ${n}</h3>${a.vez.map((v, j) => `<p><b>${j + 1}.</b> ${t(v.r)}</p>`).join('')}</section>`,
+        )
+        .join('')}</div>`,
+      i ? '' : 'respostas',
+    ),
+  )
+  const todas = soCapa ? inicio : [...inicio, ...miolo, ...fim]
   const numeradas = todas.map((p, i) =>
     p.includes('class="pagina capa"')
       ? p
@@ -141,15 +216,20 @@ for (const nome of nomes) {
             `<div class="rodape"><span>${livro.rodape}</span><span>${i + 1}</span></div></section>`,
         ),
   )
-  writeFileSync(resolve(CACHE, `${nome}.html`), documento(livro.titulo, numeradas))
-  if (!trecho)
+  const saida = trecho ? `${nome}-${de}-${ate}` : soCapa ? `${nome}-capa` : nome
+  writeFileSync(resolve(CACHE, `${saida}.html`), documento(livro.titulo, numeradas))
+  if (!trecho && !soCapa)
     writeFileSync(
       resolve(CACHE, `${nome}.json`),
       JSON.stringify(
         {
           ...livro,
           capa: undefined,
+          aulas: aulas.map(({ a, n }) =>
+            doAluno(a) ? { ...a, convite: convite(livro, nome, a, n) } : a,
+          ),
           palavras: livro.palavras(respostas),
+          indice,
           paginas: todas.length,
           respostasNa: respostas,
         },
@@ -157,5 +237,10 @@ for (const nome of nomes) {
         1,
       ),
     )
-  console.log(nome, todas.length, 'páginas')
+  console.log(
+    saida,
+    todas.length,
+    'páginas',
+    faltam.length ? `(faltam as aulas ${faltam.join(', ')})` : '',
+  )
 }

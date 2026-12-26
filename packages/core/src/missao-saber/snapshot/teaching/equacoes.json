@@ -1,7 +1,7 @@
 [
   {
     "id": "equacoes-1",
-    "version": 1,
+    "version": 2,
     "title": "Da frase à igualdade",
     "skillId": "equacoes",
     "objective": "Traduzir enunciados em expressões e equações com uma incógnita.",
@@ -64,7 +64,7 @@
         "id": "equacoes-1-3",
         "skillId": "equacoes",
         "familyId": "equacoes:learn:traduzir-enunciado",
-        "prompt": "Ana tem o triplo da idade de seu irmão. Se o irmão tem i anos, a idade de Ana é:",
+        "prompt": "Debinha tem o triplo da idade de seu primo. Se o primo tem i anos, a idade de Debinha é:",
         "explanation": "Triplo significa três vezes: 3 × i = 3i.",
         "hints": [
           "Separe os dados da pergunta antes de calcular.",
@@ -408,7 +408,7 @@
   },
   {
     "id": "equacoes-3",
-    "version": 1,
+    "version": 2,
     "title": "Problemas que viram equações",
     "skillId": "equacoes",
     "objective": "Modelar situações com uma incógnita e interpretar a solução.",
@@ -471,7 +471,7 @@
         "id": "equacoes-3-3",
         "skillId": "equacoes",
         "familyId": "equacoes:learn:modelar-com-uma-incognita",
-        "prompt": "Pedro tem o dobro do dinheiro de Lia. Juntos têm R$ 96. Quanto tem Lia, em reais?",
+        "prompt": "Dedé tem o dobro do dinheiro de Debinha. Juntos têm R$ 96. Quanto tem Debinha, em reais?",
         "explanation": "L + 2L = 96, então 3L = 96 e L = 32.",
         "hints": [
           "Separe os dados da pergunta antes de calcular.",
@@ -497,7 +497,7 @@
         "id": "equacoes-3-4",
         "skillId": "equacoes",
         "familyId": "equacoes:learn:modelar-com-uma-incognita",
-        "prompt": "Daqui a 6 anos, a idade de Bia será o triplo da idade que ela tinha há 4 anos. Qual é a idade atual de Bia?",
+        "prompt": "Daqui a 6 anos, a idade de Debinha será o triplo da idade que ela tinha há 4 anos. Qual é a idade atual de Debinha?",
         "explanation": "x + 6 = 3(x − 4), então x + 6 = 3x − 12 e x = 9.",
         "hints": [
           "Separe os dados da pergunta antes de calcular.",

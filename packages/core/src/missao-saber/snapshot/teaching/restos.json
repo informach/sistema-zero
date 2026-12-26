@@ -675,7 +675,7 @@
   },
   {
     "id": "restos-4",
-    "version": 1,
+    "version": 2,
     "title": "Problemas que só o resto resolve",
     "skillId": "restos",
     "objective": "Modelar situações com múltiplos e restos e encontrar todos os valores possíveis.",
@@ -764,7 +764,7 @@
         "id": "restos-4-4",
         "skillId": "restos",
         "familyId": "restos:learn:condicoes-de-resto",
-        "prompt": "Ana conta suas moedas de 3 em 3 e sobra 1; de 4 em 4 também sobra 1. Ela tem entre 20 e 30 moedas. Quantas?",
+        "prompt": "Debinha conta suas moedas de 3 em 3 e sobra 1; de 4 em 4 também sobra 1. Ela tem entre 20 e 30 moedas. Quantas?",
         "explanation": "Número que deixa resto 1 por 3 e por 4: um a mais que um múltiplo de 12; entre 20 e 30, é 25.",
         "hints": [
           "Separe os dados da pergunta antes de calcular.",

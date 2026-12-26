@@ -1,4 +1,4 @@
-import type { AulaDoExplorador } from '../modelo'
+import type { AulaDoAluno } from '../modelo'
 import {
   balanca,
   barra,
@@ -188,7 +188,7 @@ const garagem = (px: number, py: number, n: number, cor = 'coral') =>
         }),
   ).join('')
 
-export const aulas: AulaDoExplorador[] = [
+export const aulas: AulaDoAluno[] = [
   {
     titulo: 'Igualdades que se mantêm',
     assunto: 'Balança',

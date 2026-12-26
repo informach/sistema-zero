@@ -1,6 +1,6 @@
 """As apostilas em Word, para quem quer editar.
 
-Rode depois de gerar.ts e imprimir.py: `python word.py explorador familia professores`. A capa vem do PDF, os
+Rode depois de gerar.ts e imprimir.py: `python word.py construtor familia ...`. A capa vem do PDF, os
 desenhos são imagens e o resto é texto e tabela de verdade. Cada aula ocupa as mesmas duas páginas do PDF: o
 Word mede, a página cheia é refeita com os desenhos menores, e a sobra vira espaço de resposta.
 """
@@ -28,7 +28,64 @@ sys.path[:0] = [str(AQUI.parent), str(AQUI.parent / 'caderno-de-desafios')]
 caderno = import_module('word')
 assert Path(caderno.__file__).parent != AQUI, 'O Word do Caderno de desafios tem de ser achado antes deste arquivo.'
 TINTA, LARGURA = '0F1A33', 17.8
-QUEM = {'dede-crianca': 'Dedé', 'debinha-crianca': 'Debinha', 'zappy': 'Zappy', 'helena': 'Helena', 'julio': 'Júlio'}
+QUEM = {'dede': 'Dedé', 'debinha': 'Debinha', 'zappy': 'Zappy', 'helena': 'Helena', 'julio': 'Júlio', 'andre': 'André', 'debora': 'Débora'}
+# O corpo do texto acompanha a letra de cada faixa no PDF.
+TAMANHO = {'faisca': 15.5, 'explorador': 12.5, 'construtor': 12.2, 'inventor': 11.6, 'arquiteto': 11, 'visionario': 10.7, 'realizador': 10.7}
+# Potência, índice, raiz, fração em pé e negrito: as marcas de `modelo.ts`.
+MARCA = re.compile(r'(\*\*)|\^\{([^{}]*)\}|_\{([^{}]*)\}|√\{([^{}]*)\}|\{\{([^{}|]*)\|([^{}|]*)\}\}')
+
+
+def nome_de(quem):
+    return QUEM[quem.split('-')[0]]
+
+
+def simples(texto):
+    """O texto sem as marcas, para título e conferência."""
+    texto = re.sub(r'[\^_]\{([^{}]*)\}|√\{([^{}]*)\}', lambda m: m[1] or '√' + (m[2] or ''), texto)
+    return limpo(re.sub(r'\{\{([^{}|]*)\|([^{}|]*)\}\}', r'\1/\2', texto))
+
+
+def conta(p, tipo, partes, tam, negrito, tinta):
+    """Fração ou raiz como equação do Word, que se edita como texto."""
+    def pedaco(texto):
+        r = OxmlElement('m:r')
+        if negrito:
+            m, s = OxmlElement('m:rPr'), OxmlElement('m:sty')
+            s.set(qn('m:val'), 'b')
+            m.append(s)
+            r.append(m)
+        w = OxmlElement('w:rPr')
+        fonte = OxmlElement('w:rFonts')
+        for lado in ('ascii', 'hAnsi'):
+            fonte.set(qn(f'w:{lado}'), 'Cambria Math')
+        w.append(fonte)
+        for nome, valor in (('color', tinta), ('sz', str(round(tam * 2)))):
+            e = OxmlElement(f'w:{nome}')
+            e.set(qn('w:val'), valor)
+            w.append(e)
+        r.append(w)
+        x = OxmlElement('m:t')
+        x.text = texto
+        r.append(x)
+        return r
+
+    fora = OxmlElement('m:oMath')
+    if tipo == 'raiz':
+        dentro = OxmlElement('m:rad')
+        pr, some = OxmlElement('m:radPr'), OxmlElement('m:degHide')
+        some.set(qn('m:val'), '1')
+        pr.append(some)
+        dentro.append(pr)
+        dentro.append(OxmlElement('m:deg'))
+        casas = ['e']
+    else:
+        dentro, casas = OxmlElement('m:f'), ['num', 'den']
+    for casa, texto in zip(casas, partes):
+        e = OxmlElement(f'm:{casa}')
+        e.append(pedaco(texto))
+        dentro.append(e)
+    fora.append(dentro)
+    p._p.append(fora)
 
 
 def limpo(texto):
@@ -41,13 +98,33 @@ def limpo(texto):
 def escreve(p, texto, tam, negrito=False, tinta='33405C', depois=3, antes=0, letra=None):
     f = p.paragraph_format
     f.space_before, f.space_after, f.line_spacing = Pt(antes), Pt(depois), 1.08
-    for i, pedaco in enumerate(limpo(texto).split('**')):
-        if pedaco:
-            r = p.add_run(pedaco)
-            r.font.size, r.font.bold = Pt(tam), negrito or i % 2 == 1
-            r.font.color.rgb = RGBColor.from_string(TINTA if i % 2 else tinta)
-            if letra:
-                r.font.name = letra
+    forte = False
+
+    def corre(pedaco, sobe=None):
+        if not pedaco:
+            return
+        r = p.add_run(pedaco)
+        r.font.size, r.font.bold = Pt(tam), negrito or forte
+        r.font.color.rgb = RGBColor.from_string(TINTA if forte else tinta)
+        if sobe:
+            setattr(r.font, sobe, True)
+        if letra:
+            r.font.name = letra
+
+    texto, onde = limpo(texto), 0
+    for m in MARCA.finditer(texto):
+        corre(texto[onde : m.start()])
+        onde = m.end()
+        if m[1]:
+            forte = not forte
+        elif m[2] is not None:
+            corre(m[2], 'superscript')
+        elif m[3] is not None:
+            corre(m[3], 'subscript')
+        else:
+            partes = [m[4]] if m[4] is not None else [m[5], m[6]]
+            conta(p, 'raiz' if m[4] is not None else 'fração', partes, tam, negrito or forte, TINTA if forte else tinta)
+    corre(texto[onde:])
     return p
 
 
@@ -89,8 +166,8 @@ class Livro:
         self.d = json.loads((CACHE / f'{nome}.json').read_text('utf8'))
         self.pasta = CACHE / f'{nome}-desenhos'
         self.medidas = json.loads((self.pasta / 'medidas.json').read_text('utf8'))
-        self.n, self.crianca = 0, nome == 'explorador'
-        self.tam = 12.5 if self.crianca else 11
+        self.n, self.aluno = 0, 'vez' in self.d['aulas'][0]
+        self.tam = TAMANHO.get(nome, 11)
         self.trechos = []  # a primeira linha de cada página que tem de começar no lugar certo
         self.doc = self.comeca()
 
@@ -142,9 +219,9 @@ class Livro:
         f = p.paragraph_format
         f.page_break_before, f.keep_with_next = nova, True
         f.space_before, f.space_after, f.line_spacing = Pt(antes), Pt(depois), 1.0
-        p.add_run(limpo(texto)).font.color.rgb = RGBColor.from_string(cor)
+        p.add_run(simples(texto)).font.color.rgb = RGBColor.from_string(cor)
         if nova:
-            self.trechos.append(limpo(texto))
+            self.trechos.append(simples(texto))
         return p
 
     def texto(self, texto, **o):
@@ -193,9 +270,9 @@ class Livro:
         p = t.cell(0, 0).paragraphs[0]
         p.alignment = WD_ALIGN_PARAGRAPH.CENTER
         p.add_run().add_picture(str(self.pasta / 'quem.png'), height=Cm(9.6))
-        p._p.find('.//' + qn('wp:docPr')).set('descr', QUEM[d['quem']])
+        p._p.find('.//' + qn('wp:docPr')).set('descr', nome_de(d['quem']))
         escreve(t.cell(0, 1).paragraphs[0], d['palavras']['fala'], 14, depois=0)
-        abre = lambda n: 4 + (n - 1) * 2
+        abre = lambda n: 3 + len(d['indice']) + (n - 1) * 2
         if d.get('diario'):
             self.titulo('As aulas e o seu caminho', 'Heading 1', TINTA, nova=True, depois=6)
             self.faixa(d['diario']['lead'], clara)
@@ -210,25 +287,27 @@ class Livro:
                 for c, x, cor in zip(linha.cells, [i, a['titulo'], abre(i)], [forte, TINTA, forte]):
                     escreve(c.paragraphs[0], str(x), 11, True, cor, depois=0)
             return
-        self.titulo('O que tem em cada aula', 'Heading 1', TINTA, nova=True, depois=4)
-        linhas = []
-        for m in d['modulos']:
-            linhas.append((m['t'], None, m['cor'][0][1:]))
-            linhas += [(f'{n}\t{d["aulas"][n - 1]["titulo"]}', abre(n), m['cor'][0][1:]) for n in range(m['de'], m['ate'] + 1)]
-        linhas.append(('\tRespostas do “Sua vez”', d['respostasNa'], forte))
-        for texto, pagina, cor in linhas:
-            if pagina is None:
-                self.texto(texto, tam=12, negrito=True, tinta=cor, antes=4, depois=1, letra='Baloo 2')
-                continue
-            p = self.texto(texto, tam=10.4, negrito=True, tinta=TINTA, depois=0.6)
-            p.paragraph_format.tab_stops.add_tab_stop(Cm(0.9))
-            p.paragraph_format.tab_stops.add_tab_stop(Cm(LARGURA), WD_TAB_ALIGNMENT.RIGHT, WD_TAB_LEADER.DOTS)
-            escreve(p, f'\t{pagina}', 10.4, True, cor, depois=0.6)
+        for i, modulos in enumerate(d['indice']):
+            self.titulo('O que tem em cada aula' + (' (continuação)' if i else ''), 'Heading 1', TINTA, nova=True, depois=4)
+            linhas = []
+            for m in modulos:
+                linhas.append((m['t'], None, m['cor'][0][1:]))
+                linhas += [(f'{n}\t{d["aulas"][n - 1]["titulo"]}', abre(n), m['cor'][0][1:]) for n in range(m['de'], m['ate'] + 1)]
+            if i == len(d['indice']) - 1:
+                linhas.append(('\tRespostas do “Sua vez”', d['respostasNa'], forte))
+            for texto, pagina, cor in linhas:
+                if pagina is None:
+                    self.texto(texto, tam=12, negrito=True, tinta=cor, antes=4, depois=1, letra='Baloo 2')
+                    continue
+                p = self.texto(texto, tam=10.4, negrito=True, tinta=TINTA, depois=0.6)
+                p.paragraph_format.tab_stops.add_tab_stop(Cm(0.9))
+                p.paragraph_format.tab_stops.add_tab_stop(Cm(LARGURA), WD_TAB_ALIGNMENT.RIGHT, WD_TAB_LEADER.DOTS)
+                escreve(p, f'\t{pagina}', 10.4, True, cor, depois=0.6)
 
     def frente(self, a, n, forte, clara):
         e = self.menor.get(len(self.trechos), 1)
         self.titulo(f'{n}. {a["titulo"]}', 'Heading 1', forte, nova=True, depois=5)
-        self.faixa(('**A ideia.** ' if self.crianca else '') + a['ideia'], clara)
+        self.faixa(('**A ideia.** ' if self.aluno else '') + a['ideia'], clara)
         for b in a['partes']:
             self.titulo(b['t'], 'Heading 2', forte, antes=3, depois=1)
             for x in b['antes']:
@@ -252,7 +331,7 @@ class Livro:
         arquivo.seek(0)
         return arquivo
 
-    def verso_da_crianca(self, a, n, forte, clara):
+    def verso_do_aluno(self, a, n, forte, clara):
         k = len(self.trechos)
         e, sobra = self.menor.get(k, 0.92), self.folga.get(k, 0)
         g = a['engano']
@@ -262,8 +341,8 @@ class Livro:
             pinta(c, 'FFF1EE')
             c.vertical_alignment = WD_CELL_VERTICAL_ALIGNMENT.CENTER
         t.cell(0, 0).paragraphs[0].add_run().add_picture(self.rosto(g['quem']), width=Cm(1.35))
-        t.cell(0, 0).paragraphs[0]._p.find('.//' + qn('wp:docPr')).set('descr', QUEM[g['quem']])
-        escreve(t.cell(0, 1).paragraphs[0], f'{QUEM[g["quem"]]}: “{g["diz"]}”', self.tam, True, TINTA, depois=0)
+        t.cell(0, 0).paragraphs[0]._p.find('.//' + qn('wp:docPr')).set('descr', nome_de(g['quem']))
+        escreve(t.cell(0, 1).paragraphs[0], f'{nome_de(g["quem"])}: “{g["diz"]}”', self.tam, True, TINTA, depois=0)
         self.vao(3)
         self.desenho(e)
         for x in g['p']:
@@ -279,9 +358,8 @@ class Livro:
             for j in range(v.get('linhas', 1)):
                 p = self.texto(('' if j else v.get('onde', 'Resposta:')) + '\t', tam=10.4, tinta='5D6A83', depois=5, antes=(4 if v.get('fig') or j else 14) + sobra)
                 p.paragraph_format.tab_stops.add_tab_stop(Cm(LARGURA), WD_TAB_ALIGNMENT.RIGHT, WD_TAB_LEADER.LINES)
-        jogo = self.d['jogos'][n - 1]
         self.vao(3)
-        self.faixa(f'Quer mais? Na biblioteca A Floresta dos Números, abra o jogo {n}, **{jogo}**' + ('' if jogo[-1] in '?!' else '.'), clara, tam=11, depois=0)
+        self.faixa(a['convite'], clara, tam=11, depois=0)
 
     def verso_do_adulto(self, a, n, forte, clara):
         sobra = self.folga.get(len(self.trechos), 0)
@@ -327,7 +405,7 @@ class Livro:
         s.different_first_page_header_footer = False
         self.titulo('Respostas do “Sua vez”', 'Heading 1', TINTA, depois=4)
         self.trechos.append('Respostas do “Sua vez”')
-        self.faixa('Resolva primeiro. Depois confira aqui. Se deu diferente, volte à aula e ache onde o caminho mudou.', self.d['cor'][1][1:])
+        self.faixa(self.d.get('antesDasRespostas', 'Resolva primeiro. Depois confira aqui. Se deu diferente, volte à aula e ache onde o caminho mudou.'), self.d['cor'][1][1:])
         s = self.doc.add_section(WD_SECTION.CONTINUOUS)
         colunas = s._sectPr.find(qn('w:cols'))
         if colunas is None:
@@ -350,8 +428,8 @@ class Livro:
         self.abertura()
         for n, a in enumerate(self.d['aulas'], 1):
             self.frente(a, n, *cores(n))
-            (self.verso_da_crianca if self.crianca else self.verso_do_adulto)(a, n, *cores(n))
-        if self.crianca:
+            (self.verso_do_aluno if self.aluno else self.verso_do_adulto)(a, n, *cores(n))
+        if self.aluno:
             self.respostas(cores)
         assert self.n == len(self.medidas), f'{self.n} desenhos no Word, {len(self.medidas)} no PDF'
         return self.doc
@@ -393,7 +471,7 @@ def main(nomes):
             feito = caderno.no_word([saida])[0]
             achados = medidas(feito, livro.trechos)
             # As respostas podem ocupar mais de uma página: elas são o último trecho.
-            cheios = [k for k, (n, _) in enumerate(achados) if n > 1 and not (livro.crianca and k == len(achados) - 1)]
+            cheios = [k for k, (n, _) in enumerate(achados) if n > 1 and not (livro.aluno and k == len(achados) - 1)]
             print(nome, 'volta', volta + 1, len(pymupdf.open(feito)), 'páginas; cheias:', cheios)
             if volta and not cheios:
                 break
@@ -402,11 +480,13 @@ def main(nomes):
                     menor[k] = menor.get(k, 1) - 0.08
             if not volta:
                 # Um centímetro e pouco de reserva, para quem abrir sem as fontes da apostila.
-                folga = {k: max(0, s - 1.6) * (1 if not livro.crianca else 28.35 / 4) for k, (n, s) in enumerate(achados) if n == 1}
+                folga = {k: max(0, s - 1.6) * (1 if not livro.aluno else 28.35 / 4) for k, (n, s) in enumerate(achados) if n == 1}
         ruim += len(cheios)
         print(nome, f'{saida.stat().st_size // 1024} KB;', len(cheios), 'páginas com problema; menor desenho', round(min(menor.values(), default=1), 2))
     return ruim
 
 
 if __name__ == '__main__':
-    sys.exit(1 if main(sys.argv[1:] or ['explorador', 'familia', 'professores']) else 0)
+    if not sys.argv[1:]:
+        sys.exit('Diga quais: por exemplo, explorador familia professores.')
+    sys.exit(1 if main(sys.argv[1:]) else 0)

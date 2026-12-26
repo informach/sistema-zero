@@ -1,4 +1,4 @@
-import type { AulaDoExplorador } from '../modelo'
+import type { AulaDoAluno } from '../modelo'
 import {
   bandeira,
   barra,
@@ -64,7 +64,7 @@ const bau = (x: number, y: number) =>
   ) +
   ret(x - 4, y - 7, 8, 9, { c: 'noite', r: 2 })
 
-export const aulas: AulaDoExplorador[] = [
+export const aulas: AulaDoAluno[] = [
   {
     titulo: 'Contar, comparar e transformar quantidades',
     assunto: 'Números',

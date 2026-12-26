@@ -409,7 +409,7 @@
   },
   {
     "id": "combinacoes-3",
-    "version": 1,
+    "version": 2,
     "title": "Contar pelo complementar",
     "skillId": "combinacoes",
     "objective": "Contar 'pelo menos um' e 'nenhum' pelo complementar, e usar inclusão e exclusão.",
@@ -498,7 +498,7 @@
         "id": "combinacoes-3-4",
         "skillId": "combinacoes",
         "familyId": "combinacoes:learn:complementar",
-        "prompt": "De quantas maneiras 5 pessoas podem sentar em fila se Ana e Bia NÃO podem ficar juntas?",
+        "prompt": "De quantas maneiras 5 pessoas podem sentar em fila se Debinha e Helena NÃO podem ficar juntas?",
         "explanation": "Total 120 menos as 48 em que ficam juntas: 72.",
         "hints": [
           "Separe os dados da pergunta antes de calcular.",
@@ -512,7 +512,7 @@
         "answer": "72",
         "misconceptions": {
           "48": "48 é o número em que ficam juntas. Total 120 menos as 48 em que ficam juntas: 72.",
-          "96": "96 subtrai 24, mas esquece as 2 ordens de Ana e Bia dentro do bloco. Total 120 menos as 48 em que ficam juntas: 72."
+          "96": "96 subtrai 24, mas esquece as 2 ordens de Debinha e Helena dentro do bloco. Total 120 menos as 48 em que ficam juntas: 72."
         }
       },
       {
