@@ -5,6 +5,8 @@ import {
   SubscriptionsSection,
 } from '../src/app/(app)/conta/compras/purchases-client'
 import { FamilyExtrasSection } from '../src/components/familia/account/family-extras-section'
+import { ConferirPrimeiraCobranca } from '../src/components/familia/account/subscribe/primeira-cobranca'
+import { podeIncluirExtra } from '../src/lib/compras'
 import type { FamilySubscriptionsView, MySubscriptionView } from '../src/lib/types'
 
 /**
@@ -82,6 +84,59 @@ const deRafael: FamilySubscriptionsView = {
 const criancas = { usadas: 2, limite: 2, nomes: ['Theo', 'Sofia'] }
 
 describe('Compras: a assinatura da família', () => {
+  const pendente = {
+    ...deMariana,
+    items: deMariana.items.map((item) => ({
+      ...item,
+      cyclesCompleted: 0,
+      billing: { nextExecution: null, scheduleObservedAt: null, paidPeriod: null, paidCycle: null },
+    })),
+  }
+  test('recorrência criada sem a primeira cobrança confirmada não promete acesso nem vagas', async () => {
+    let view = pendente as FamilySubscriptionsView
+    install({
+      'GET /api/payments/my/subscriptions': () => Response.json({ items: [pacote] }),
+      'GET /api/payments/my/family-subscriptions': () => Response.json(view),
+    })
+    let extra = false
+    render(
+      <SubscriptionsSection
+        criancas={{ usadas: 0, limite: 0, nomes: [] }}
+        lerFamilia
+        onDestaque={(sub) => {
+          extra = podeIncluirExtra(sub)
+        }}
+      />,
+    )
+    expect(await screen.findByText('Pagamento em conferência')).toBeTruthy()
+    expect(screen.queryByText('Ativa')).toBeNull()
+    expect(screen.queryByText('0 de 0')).toBeNull()
+    expect(screen.queryByText('Sem nova cobrança')).toBeNull()
+    expect(screen.queryByRole('button', { name: 'Pausar' })).toBeNull()
+    expect(screen.getByRole('button', { name: 'Cancelar a renovação' })).toBeTruthy()
+    expect(extra).toBe(false)
+    view = deMariana
+    fireEvent.click(screen.getByRole('button', { name: 'Atualizar assinaturas' }))
+    expect(await screen.findByText('Ativa')).toBeTruthy()
+    await waitFor(() => expect(extra).toBe(true))
+    expect(calls.every((c) => c.method === 'GET')).toBe(true)
+  })
+  test('ao voltar sem o número do pedido, aponta para a cobrança pendente sem iniciar outra compra', async () => {
+    install({ 'GET /api/payments/my/family-subscriptions': () => Response.json(pendente) })
+    render(<ConferirPrimeiraCobranca>Nova compra</ConferirPrimeiraCobranca>)
+    expect(
+      (await screen.findByRole('link', { name: 'Acompanhar em Compras' })).getAttribute('href'),
+    ).toBe('/conta/compras')
+    expect(screen.queryByText('Nova compra')).toBeNull()
+    expect(calls.map((c) => c.method)).toEqual(['GET'])
+  })
+  test('uma família sem cobrança pode comprar', async () => {
+    install({
+      'GET /api/payments/my/family-subscriptions': () => Response.json({ ...deMariana, items: [] }),
+    })
+    render(<ConferirPrimeiraCobranca>Nova compra</ConferirPrimeiraCobranca>)
+    expect(await screen.findByText('Nova compra')).toBeTruthy()
+  })
   test('quem paga: os números, as três ações e a faixa do outro adulto', async () => {
     install({
       'GET /api/payments/my/subscriptions': () => Response.json({ items: [pacote] }),

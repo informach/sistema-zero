@@ -11,6 +11,7 @@ import type { Read } from '@/lib/home-data'
 import { juntarNomes } from '@/lib/home-summary'
 import type { PendingDecision } from '@/lib/pending-decisions'
 import { childAccessSummary } from '@/lib/study-access-view'
+import { textoDasVagas, type VagasDoPacote } from './vagas-do-pacote'
 
 /**
  * A visão geral de Minha família (Mesa da família, lote 3, 16/12/2026, pranchas Familia e
@@ -68,6 +69,7 @@ export interface AdultoDaCasa {
  * cadastro (compra, bolsa, escola).
  */
 export type VagaDaFamilia =
+  | VagasDoPacote
   | { kind: 'plano'; allowance: ProfileAllowance; usados: number }
   | { kind: 'cadastro' }
 
@@ -226,6 +228,8 @@ export const PRECO_DA_CRIANCA_EXTRA = `Uma criança a mais custa ${familyPackage
 )} por mês ou ${familyPackagePrice(FAMILY_PACKAGE_BOARD.extraChildren.annualCents)} por 12 meses.`
 
 export function linhaDaVaga(vaga: VagaDaFamilia): LinhaDaVaga {
+  if (vaga.kind === 'pacote')
+    return { texto: textoDasVagas(vaga), temVaga: vaga.usadas < vaga.limite, falhou: false }
   if (vaga.kind === 'cadastro')
     return {
       texto:

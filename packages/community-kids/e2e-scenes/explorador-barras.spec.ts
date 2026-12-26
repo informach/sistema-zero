@@ -32,9 +32,18 @@ test('Barras que completam a fila e potes com a mesma quantidade', async ({ page
   await foto('certo')
   await tap('Agora um desafio')
   await tap('Voltar 1')
+  const reta = page.getByRole('img', { name: /Reta numérica/ })
+  for (const width of [320, 390, 768, 1440]) {
+    await page.setViewportSize({ width, height: 844 })
+    await expect(reta).toHaveAccessibleName(/marcando 7$/)
+    const numero = await reta.locator('text').first().boundingBox()
+    expect(numero?.height, `altura do número na largura ${width}`).toBeGreaterThanOrEqual(14)
+  }
+  await page.setViewportSize({ width: 390, height: 844 })
   await foto('corrida')
   await tap('Voltar 1')
   await tap('Voltar 1')
+  await expect(reta).toHaveAccessibleName(/marcando 5$/)
   await tap('Conferir')
   await foto('final')
   await expect(page.getByText(/Quantas crianças ainda estão na frente/).first()).toBeVisible()

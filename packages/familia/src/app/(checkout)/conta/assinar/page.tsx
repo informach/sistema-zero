@@ -1,6 +1,7 @@
 import { headers } from 'next/headers'
 import { AssinarMoldura } from '@/components/familia/account/subscribe/assinar-moldura'
 import { FamilySubscribeSetup } from '@/components/familia/account/subscribe/family-setup'
+import { ConferirPrimeiraCobranca } from '@/components/familia/account/subscribe/primeira-cobranca'
 import { SubscribeClient } from '@/components/familia/account/subscribe/subscribe-client'
 import { voltaDoAssinar } from '@/lib/assinar'
 import { readOrderId, readSubscribePlan } from '@/lib/family-subscribe'
@@ -46,12 +47,14 @@ export default async function SubscribePage({
           />
         ) : (
           <FamilySubscribeSetup viewerId={buyer.viewerId}>
-            <SubscribeClient
-              viewerId={buyer.viewerId}
-              initialPlan={readSubscribePlan(params.plano)}
-              initialOrderId={null}
-              initialPayer={buyer.initialPayer}
-            />
+            <ConferirPrimeiraCobranca>
+              <SubscribeClient
+                viewerId={buyer.viewerId}
+                initialPlan={readSubscribePlan(params.plano)}
+                initialOrderId={null}
+                initialPayer={buyer.initialPayer}
+              />
+            </ConferirPrimeiraCobranca>
           </FamilySubscribeSetup>
         )
       ) : (

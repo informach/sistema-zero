@@ -839,13 +839,15 @@ function RetaDeitada({ q, v, travado, parado, marks, mudar }: PropsDoQuadro<'ret
     (_, i) => q.min + i * q.marcas,
   )
   const salta = marcas.length > 11 ? 2 : 1
+  // Na reta curta, compense a redução do SVG em telas estreitas sem aproximar os algarismos.
+  const curta = q.min >= 0 && q.max <= 9 && q.marcas >= 1
   return (
-    <div className="flex w-full flex-col items-center gap-3">
+    <div className="@container flex w-full flex-col items-center gap-3">
       <svg
-        viewBox="0 0 1000 210"
+        viewBox={curta ? '0 0 1000 250' : '0 0 1000 210'}
         className="h-auto w-full max-w-[60rem]"
         role="img"
-        aria-label={`Reta numérica de ${q.min} até ${q.max}`}
+        aria-label={`Reta numérica de ${q.min} até ${q.max}, marcando ${lugar}`}
       >
         <path
           d="M20 140H980M966 126l16 14-16 14"
@@ -861,9 +863,13 @@ function RetaDeitada({ q, v, travado, parado, marks, mudar }: PropsDoQuadro<'ret
             {i % salta === 0 ? (
               <text
                 x={x(n)}
-                y="196"
+                y={curta ? 218 : 196}
                 textAnchor="middle"
-                style={{ ...BALOO, fontSize: 30, fill: COR.tinta }}
+                style={{
+                  ...BALOO,
+                  fontSize: curta ? 'clamp(30px, 96px - 10cqw, 64px)' : 30,
+                  fill: COR.tinta,
+                }}
               >
                 {n}
               </text>
@@ -1094,7 +1100,6 @@ export function QuadroPintar({ q, v, travado, marks, mudar }: PropsDoQuadro<'pin
           <circle cx="150" cy="150" r="148" fill="#d98f45" />
           <circle cx="150" cy="150" r="140" fill="#f0b368" />
           {Array.from({ length: q.partes }, (_, i) => (
-            // biome-ignore lint/a11y/useSemanticElements: uma fatia de SVG não pode ser <button>
             <path
               // biome-ignore lint/suspicious/noArrayIndexKey: fatias fixas
               key={i}
