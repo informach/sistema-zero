@@ -591,11 +591,24 @@ const TELAS = [
     'EdPensaVersoes',
     ['construtor', 'inventor', 'arquiteto', 'visionario', 'realizador'],
     async (p) => {
-      await botao(p, 'Versões').click()
+      const versoes = botao(p, 'Versões')
+      await botao(p, 'Mais opções').waitFor()
+      if (!(await versoes.isVisible())) await botao(p, 'Mais opções').click()
+      await versoes.click()
       await p.getByText('Versão 12', { exact: true }).first().click()
       await p.locator('.pz-versao .pz-de-longe').waitFor()
+      const pequenos = await p
+        .locator('.pz-ideia:not(.pz-ideia--grupo,.pz-ideia--desenho)')
+        .evaluateAll(
+          (cards) =>
+            cards.filter((el) => {
+              const box = el.getBoundingClientRect()
+              return box.width > 0 && box.height < 43.5
+            }).length,
+        )
+      if (pequenos) throw new Error('Cartões pequenos ao ajustar o zoom do quadro')
     },
-    [1280],
+    [1280, 834],
   ],
   [
     'molda',

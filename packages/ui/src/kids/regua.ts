@@ -340,7 +340,7 @@ export const ACABAMENTOS = {
   'etapa-aro': '#d7dfeb',
   'etapa-feita': '#7a4a00',
   'trilha-traco': '#c9d5e6',
-  'janela-veu': 'rgb(15 26 51 / 0.66)',
+  'janela-veu': ESTADOS.veu,
   'janela-degrau': '#26324c',
   'vidro-fino': 'rgb(255 255 255 / 0.1)',
   vidro: 'rgb(255 255 255 / 0.2)',
