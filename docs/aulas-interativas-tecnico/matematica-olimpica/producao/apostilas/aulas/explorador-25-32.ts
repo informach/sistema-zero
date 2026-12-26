@@ -1,4 +1,4 @@
-import type { AulaDoExplorador } from '../modelo'
+import type { AulaDoAluno } from '../modelo'
 import {
   barra,
   bola,
@@ -219,7 +219,7 @@ const placaDePote = (px: number, y: number, c: string, nome: string, ls: string[
   ret(px - 88, y + 82, 176, 50, { c: 'papel', ...N, r: 6 }) +
   linhas(px, y + 102, ls, { t: 16, p: 700 })
 
-export const aulas: AulaDoExplorador[] = [
+export const aulas: AulaDoAluno[] = [
   {
     titulo: 'Sólidos e a caixa aberta',
     assunto: 'Formas',

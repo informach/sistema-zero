@@ -1,4 +1,4 @@
-import type { AulaDoExplorador } from '../modelo'
+import type { AulaDoAluno } from '../modelo'
 import {
   barra,
   barra10,
@@ -124,7 +124,7 @@ const prato = (px: number, py: number, n: number, r = 58, c = '#c98a4a') =>
     return bola(px + d * Math.cos(g), py + d * Math.sin(g), r * 0.19, c)
   }).join('')
 
-export const aulas: AulaDoExplorador[] = [
+export const aulas: AulaDoAluno[] = [
   {
     titulo: 'Semanas, meses e intervalos de tempo',
     assunto: 'Tempo',
