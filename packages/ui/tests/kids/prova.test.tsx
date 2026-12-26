@@ -1,5 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 import { Lightbulb } from 'lucide-react'
+import { isValidElement, type ReactNode } from 'react'
 import { renderToStaticMarkup as html } from 'react-dom/server'
 import { Abas } from '../../src/kids'
 import {
@@ -90,6 +91,29 @@ describe('as peças da prova', () => {
     expect(tela).toMatch(/aria-label="Questão 4, sem resposta" aria-current="step"/)
     // Sem para onde ir, as questões só mostram.
     expect(tela.match(/disabled=""/g)?.length).toBe(4)
+  })
+
+  test('a lista que mostra só algumas abre a questão certa da prova', () => {
+    const abertas: number[] = []
+    const plano = PlanoDaProva({
+      abrir: (indice) => abertas.push(indice),
+      trechos: [
+        {
+          questoes: [
+            { numero: 3, posicao: 2, estado: 'pulada', rotulo: 'Questão 3, pulada' },
+            { numero: 9, posicao: 8, estado: 'livre', rotulo: 'Questão 9, sem resposta' },
+          ],
+        },
+      ],
+    })
+    const tocar = (no: ReactNode): void => {
+      if (Array.isArray(no)) for (const filho of no) tocar(filho)
+      if (!isValidElement<{ children?: ReactNode; onClick?: () => void }>(no)) return
+      if (no.type === 'button') no.props.onClick?.()
+      tocar(no.props.children)
+    }
+    tocar(plano)
+    expect(abertas).toEqual([2, 8])
   })
 
   test('conferida, marcada e as notas não dependem só da cor', () => {

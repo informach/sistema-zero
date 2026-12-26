@@ -2,6 +2,7 @@ import { clsx } from 'clsx'
 import { Check, Flag, Minus, RotateCcw } from 'lucide-react'
 import {
   type ComponentPropsWithoutRef,
+  type ComponentPropsWithRef,
   type CSSProperties,
   Fragment,
   type ReactNode,
@@ -290,6 +291,8 @@ export type QuestaoNoPlano = {
   atual?: boolean
   /** "Questão 3, respondida". */
   rotulo: string
+  /** Quando a lista mostra só algumas (as que faltam): a posição desta na prova, contando de 0. */
+  posicao?: number
 }
 
 export type TrechoNoPlano = {
@@ -337,7 +340,8 @@ export function PlanoDaProva({
           ) : null}
           <div className="kz-plano__fila">
             {trecho.questoes.map((questao) => {
-              const indice = conta++
+              const indice = questao.posicao ?? conta
+              conta++
               return (
                 <button
                   key={questao.numero}
@@ -511,7 +515,7 @@ export function Topico({
   cor: CorDeFuncao
   titulo: ReactNode
   children?: ReactNode
-} & Omit<ComponentPropsWithoutRef<'div'>, 'children' | 'title'>) {
+} & Omit<ComponentPropsWithRef<'div'>, 'children' | 'title'>) {
   return (
     <div {...resto} className={clsx('kz-topico', className)}>
       <Ladrilho icone={icone} cor={cor} />

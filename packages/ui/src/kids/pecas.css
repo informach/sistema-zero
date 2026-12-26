@@ -8732,17 +8732,6 @@
     height: auto;
     border-radius: 999px;
   }
-}
-
-/*
- * O Ouvir de cada faixa: com a palavra até o Explorador, só o desenho no Construtor e no Inventor,
- * e do Arquiteto em diante só quando "Botão para ouvir" está ligado em Apoios. Nos jogos
- * (`data-ouvir="sempre"`) ele fica nas sete faixas: a pergunta do jogo é sempre falada. Fora de
- * camada para a utilitária de posição de quem chama não trazer o botão de volta.
- */
-:is(
-    [data-band="construtor"],
-    [data-band="inventor"],
 
   .kz-turma {
     --kz-cena: min(18rem, 34dvh);
@@ -9228,12 +9217,21 @@
     background: var(--sz-ground);
   }
   .kz-topico__texto {
+    display: flex;
     flex: 1;
+    flex-direction: column;
+    gap: 0.35rem;
     min-width: 0;
     overflow-wrap: anywhere;
   }
-  .kz-topico__texto > .kz-nome {
-    display: block;
+  .kz-topico__texto > .kz-botao {
+    align-self: flex-start;
+  }
+  .kz-topico__texto > img {
+    width: 100%;
+    max-width: 20rem;
+    border-radius: var(--fx-raio);
+    box-shadow: 0 0 0 2px var(--sz-line);
   }
   .kz-topico__texto > p {
     margin: 0;
@@ -9440,6 +9438,17 @@
       min-height: 8rem;
     }
   }
+}
+
+/*
+ * O Ouvir de cada faixa: com a palavra até o Explorador, só o desenho no Construtor e no Inventor,
+ * e do Arquiteto em diante só quando "Botão para ouvir" está ligado em Apoios. Nos jogos
+ * (`data-ouvir="sempre"`) ele fica nas sete faixas: a pergunta do jogo é sempre falada. Fora de
+ * camada para a utilitária de posição de quem chama não trazer o botão de volta.
+ */
+:is(
+    [data-band="construtor"],
+    [data-band="inventor"],
     [data-band="arquiteto"],
     [data-band="visionario"],
     [data-band="realizador"]
