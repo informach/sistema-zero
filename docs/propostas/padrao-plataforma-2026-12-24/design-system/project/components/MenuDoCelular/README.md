@@ -19,5 +19,5 @@ Os itens da faixa e o tamanho. O fundo marinho e os quadrados coloridos são os 
 
 ## No código
 
-- **Parte de:** `mobile-nav.tsx`
+- **Peça:** `BarraDoCelular` e `TopoDoCelular`, em `packages/community-kids/src/components/kids/moldura/menu-do-celular.tsx`
 - **Substitui:** As duas versões de hoje da barra de baixo

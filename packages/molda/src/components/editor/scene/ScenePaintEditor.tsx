@@ -1,3 +1,4 @@
+import { Caixinha } from '@sistemazero/ui/kids'
 import { useMemo } from 'react'
 import { COPY } from '../../../core/copy'
 import { SCENE_PAINT_COPY } from '../../../core/scenePaintCopy'
@@ -113,16 +114,13 @@ export function ScenePaintEditor({ workshop }: { workshop: ReturnType<typeof use
                     ))}
                   </div>
                   {(shape === 'rectangle' || shape === 'ellipse') && (
-                    <label className="flex min-h-11 items-center gap-2 text-sm">
-                      <input
-                        name="paintShapeFilled"
-                        type="checkbox"
-                        checked={filled}
-                        className="size-5 accent-mld-accent"
-                        onChange={(event) => paint.setFilled(event.target.checked)}
-                      />
+                    <Caixinha
+                      name="paintShapeFilled"
+                      checked={filled}
+                      onChange={(event) => paint.setFilled(event.target.checked)}
+                    >
                       {copy.paintShapeFilled}
-                    </label>
+                    </Caixinha>
                   )}
                 </details>
                 {shape === 'stamp' && data.image.encoding === 'rgba' && (

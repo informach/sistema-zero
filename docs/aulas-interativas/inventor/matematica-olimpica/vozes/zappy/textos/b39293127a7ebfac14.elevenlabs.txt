@@ -1,0 +1,1 @@
+[engaging, conversational voice] A roda de um triciclo anda 90 cm em 1 volta. Use pi ≈ 3. Quantos centímetros tem o diâmetro da roda?

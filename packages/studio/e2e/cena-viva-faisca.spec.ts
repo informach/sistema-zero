@@ -21,44 +21,47 @@ function runtimeFaisca() {
   )
 }
 
+/** "Onde vai ser o seu jogo?" já abre no palco; no Explorador a criança ainda confere o nome. */
+async function comecarNoPalco(page: Page, band: 'faisca' | 'explorador'): Promise<void> {
+  const onde = page.getByRole('dialog', { name: 'Onde vai ser o seu jogo?' })
+  await expect(onde.getByRole('button', { name: /^No palco/ })).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  )
+  if (band === 'faisca') return onde.getByRole('button', { name: 'Começar', exact: true }).click()
+  await onde.getByRole('button', { name: 'Continuar', exact: true }).click()
+  await page.getByRole('button', { name: 'Criar e abrir' }).click()
+}
+
 for (const [band, start] of [
-  ['faisca', 'Criar um jogo'],
-  ['explorador', 'Começar: Começar do zero'],
+  ['faisca', /^Criar um jogo/],
+  ['explorador', /^Começar do zero/],
 ] as const) {
   test(`${band}: mantém a faixa ao reabrir o palco e voltar à galeria`, async ({ page }) => {
     test.setTimeout(90_000)
     await page.goto(`/?faixa=${band}`)
-    const create = page.getByRole('button', { name: start, exact: true })
+    const create = page.getByRole('button', { name: start })
     await create.click()
-    await page
-      .getByRole('button', { name: /^No palco/ })
-      .first()
-      .click()
-    // Na galeria do Explorador (24/12/2026) a criança ainda dá o nome antes de abrir.
-    if (band === 'explorador') await page.getByRole('button', { name: 'Criar e abrir' }).click()
+    await comecarNoPalco(page, band)
     const back = page.locator('[title="Voltar à lista de projetos"]')
     await back.waitFor()
     expect(new URL(page.url()).searchParams.get('faixa')).toBe(band)
     await page.reload()
     await back.click()
-    // Com um jogo guardado, o começo do Explorador é o cartão da galeria.
-    const again =
-      band === 'explorador'
-        ? page.getByRole('button', { name: 'Começar do zero', exact: true })
-        : create
-    await expect(again).toBeVisible({ timeout: 15_000 })
+    await expect(create).toBeVisible({ timeout: 15_000 })
     expect(new URL(page.url()).searchParams.get('faixa')).toBe(band)
   })
 }
 
-test('a escolha do palco e da mesa tem fundo azul mesmo fora da galeria', async ({ page }) => {
+test('a escolha do palco e da mesa mostra o que está escolhido', async ({ page }) => {
   await page.goto('/?faixa=faisca')
-  await page.getByRole('button', { name: 'Criar um jogo', exact: true }).click()
-  const dialog = page.locator('[data-sz-faisca-start]')
-  for (const name of ['No palco', 'Na mesa 3D']) {
-    const choice = dialog.getByRole('button', { name, exact: true })
-    await expect(choice).toHaveCSS('background-color', 'rgb(27, 92, 243)')
-    await expect(choice).toHaveCSS('color', 'rgb(255, 255, 255)')
+  await page.getByRole('button', { name: /^Criar um jogo/ }).click()
+  const dialog = page.getByRole('dialog', { name: 'Onde vai ser o seu jogo?' })
+  for (const name of [/^No palco/, /^Na mesa 3D/]) {
+    const choice = dialog.getByRole('button', { name })
+    await choice.click()
+    await expect(choice).toHaveAttribute('aria-pressed', 'true')
+    await expect(choice).toHaveCSS('background-color', 'rgb(238, 243, 255)')
   }
 })
 
@@ -310,12 +313,8 @@ test.describe('Cena Viva no Explorador', () => {
       await expect(page.locator('svg.blocklySvg .blocklyBlockCanvas').first()).toContainText(label)
     }
     await page.goto('/?faixa=explorador')
-    await button('Começar: Começar do zero').tap()
-    await page
-      .getByRole('button', { name: /^No palco/ })
-      .first()
-      .tap()
-    await button('Criar e abrir').tap()
+    await page.getByRole('button', { name: /^Começar do zero/ }).tap()
+    await comecarNoPalco(page, 'explorador')
     await button('Pôr um personagem').waitFor()
     // As gavetas direto na coluna, sem a linha Cena Viva, e sem a barra de baixo (24/12/2026).
     await expect(page.locator('.blocklyToolbox').getByRole('treeitem')).toHaveText([
@@ -349,10 +348,10 @@ test.describe('Cena Viva no Explorador', () => {
     await page.mouse.down()
     await page.mouse.move(rect.x + rect.width / 4, rect.y + (rect.height * 5) / 8, { steps: 5 })
     await page.mouse.up()
-    await button('Pôr sapo atrás').tap()
-    await expect(button('Pôr sapo na frente')).toBeInViewport({ ratio: 0.99 })
-    await button('Pôr sapo na frente').tap()
-    await expect(button('Pôr sapo atrás')).toBeVisible()
+    await button('Pôr atrás').tap()
+    await expect(button('Pôr na frente')).toBeInViewport({ ratio: 0.99 })
+    await button('Pôr na frente').tap()
+    await expect(button('Pôr atrás')).toBeVisible()
     await add('Quando', /Ao\s*tocar/)
     // A prévia troca o documento ao encaixar o bloco. Espere a nova cena antes de tocar.
     await Promise.all([
@@ -386,11 +385,8 @@ test.describe('primeiro toque na bancada', () => {
     test.setTimeout(60_000)
     await page.goto('/?faixa=faisca')
     const button = (name: string) => page.getByRole('button', { name, exact: true })
-    await button('Criar um jogo').tap()
-    const create = button('Criar e abrir')
-    await create.or(button('No palco')).first().waitFor()
-    if (await create.isVisible()) await create.tap()
-    else await button('No palco').tap()
+    await page.getByRole('button', { name: /^Criar um jogo/ }).tap()
+    await comecarNoPalco(page, 'faisca')
     const ghost = button('Começar: toque para pôr o primeiro bloco')
     await expect(ghost).toBeVisible({ timeout: 15000 })
   })

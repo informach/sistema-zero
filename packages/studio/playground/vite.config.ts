@@ -224,9 +224,10 @@ export default defineConfig({
               test: /[\\/]core[\\/]src[\\/]studio[\\/](?:pro-console|pro-dependencies|pro-publication|pro-runtime-bridge|pro-storage)\.ts$/,
             },
             {
-              // Blockly-only presentation remains absent from source-only modes.
+              // Blockly-only presentation remains absent from source-only modes. The drawer row and
+              // its titled flyout belong here; alone they were two one-module requests per mode.
               name: 'studio-blockly-presentation',
-              test: /(?:[\\/]studio[\\/]src[\\/](?:blockly[\\/](?:theme|themeColors|blocks[\\/]mutatorEvents|fields[\\/]declaringBlocks)|components[\\/]blocks[\\/]blocklyHistory)\.ts$|[\\/]blockly[\\/]msg[\\/]pt-br\.m?js$)/,
+              test: /(?:[\\/]studio[\\/]src[\\/](?:blockly[\\/](?:theme|themeColors|drawerCategory|titledFlyout|toolboxNames|blocks[\\/]mutatorEvents|fields[\\/]declaringBlocks)|components[\\/]blocks[\\/]blocklyHistory)\.ts$|[\\/]blockly[\\/]msg[\\/]pt-br\.m?js$)/,
             },
             {
               // Coalesce shared modules already reachable through the editor's

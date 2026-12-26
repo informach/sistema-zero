@@ -4,6 +4,7 @@ import type {
   FinanceTier,
 } from '@sistemazero/core/activity-games/construtor-financas'
 import type { InventorPlay } from '@sistemazero/core/activity-games/inventor-financas'
+import { libraryLearnerName } from '@sistemazero/core/activity-library/learner-names'
 import { lazy, type ReactNode, Suspense, useEffect, useRef } from 'react'
 import { registerLessonMedia, requestLessonMediaFocus } from '../../../../lib/lesson-media-focus'
 import { EsperaDaFaixa } from '../../../estados/estados-da-faixa'
@@ -24,24 +25,24 @@ export type FinanceEdition =
   | 'inventor-intermediario'
   | 'inventor-avancado'
 const editions = {
-  basico: 'Construtor · Básico',
-  intermediario: 'Construtor · Intermediário',
-  avancado: 'Construtor · Avançado',
-  inventor: 'Inventor · Básico',
-  'inventor-intermediario': 'Inventor · Intermediário',
-  'inventor-avancado': 'Inventor · Avançado',
-  arquiteto: 'Arquiteto · Básico',
-  'arquiteto-intermediario': 'Arquiteto · Intermediário',
-  'arquiteto-avancado': 'Arquiteto · Avançado',
-  visionario: 'Visionário · Básico',
-  'visionario-intermediario': 'Visionário · Intermediário',
-  'visionario-avancado': 'Visionário · Avançado',
-  realizador: 'Realizador · Básico',
-  'realizador-intermediario': 'Realizador · Intermediário',
-  'realizador-avancado': 'Realizador · Avançado',
+  basico: 'construtor-basico',
+  intermediario: 'construtor-intermediario',
+  avancado: 'construtor-avancado',
+  inventor: 'inventor-basico',
+  'inventor-intermediario': 'inventor-intermediario',
+  'inventor-avancado': 'inventor-avancado',
+  arquiteto: 'arquiteto-basico',
+  'arquiteto-intermediario': 'arquiteto-intermediario',
+  'arquiteto-avancado': 'arquiteto-avancado',
+  visionario: 'visionario-basico',
+  'visionario-intermediario': 'visionario-intermediario',
+  'visionario-avancado': 'visionario-avancado',
+  realizador: 'realizador-basico',
+  'realizador-intermediario': 'realizador-intermediario',
+  'realizador-avancado': 'realizador-avancado',
 } satisfies Record<FinanceEdition, string>
 function financeLabel(tier: FinanceEdition = 'basico') {
-  return `Educação financeira · ${editions[tier]}`
+  return libraryLearnerName(`educacao-financeira-${editions[tier]}`)?.title ?? 'Educação financeira'
 }
 
 export type FinancePlay =
@@ -71,6 +72,8 @@ type Options = {
   noNext?: boolean
   open?: (game: number) => Promise<void> | void
   exit?: () => Promise<void> | void
+  /** O nome da saída do mapa quando ele abre por dentro de uma trilha. */
+  exitLabel?: string
   restart?: () => Promise<void>
   onChange?: (play: FinancePlay) => void
   onRound?: (level: number) => void

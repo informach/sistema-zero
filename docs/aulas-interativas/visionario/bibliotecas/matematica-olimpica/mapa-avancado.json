@@ -1687,6 +1687,18 @@
             "etapa": 10,
             "caso": 238,
             "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.probabilidade.advanced.2",
+            "etapa": 1,
+            "caso": 307,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.probabilidade.advanced.3",
+            "etapa": 1,
+            "caso": 308,
+            "transferencia": false
           }
         ],
         [
@@ -1701,9 +1713,27 @@
             "etapa": 7,
             "caso": 240,
             "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.probabilidade.advanced.4",
+            "etapa": 1,
+            "caso": 309,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.condicional.advanced.2",
+            "etapa": 1,
+            "caso": 310,
+            "transferencia": false
           }
         ],
         [
+          {
+            "chave": "mo.visionario.planilha.advanced.1",
+            "etapa": 1,
+            "caso": 311,
+            "transferencia": false
+          },
           {
             "chave": "laboratorio.l13.valor-esperado-e-risco",
             "etapa": 1,
@@ -1715,6 +1745,12 @@
             "etapa": 1,
             "caso": 242,
             "transferencia": true
+          },
+          {
+            "chave": "mo.visionario.planilha.advanced.2",
+            "etapa": 1,
+            "caso": 312,
+            "transferencia": false
           }
         ]
       ],
@@ -2152,9 +2188,21 @@
             "transferencia": false
           },
           {
+            "chave": "mo.visionario.cubos.advanced.2",
+            "etapa": 1,
+            "caso": 313,
+            "transferencia": false
+          },
+          {
             "chave": "mo.visionario.oficina-pecas.advanced",
             "etapa": 2,
             "caso": 305,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.cubos.advanced.3",
+            "etapa": 1,
+            "caso": 314,
             "transferencia": false
           }
         ],
@@ -2163,6 +2211,24 @@
             "chave": "mo.visionario.oficina-pecas.advanced",
             "etapa": 3,
             "caso": 306,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.projecoes.advanced.1",
+            "etapa": 1,
+            "caso": 315,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.projecoes.advanced.2",
+            "etapa": 1,
+            "caso": 316,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.projecoes.advanced.3",
+            "etapa": 1,
+            "caso": 317,
             "transferencia": false
           }
         ]

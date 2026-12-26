@@ -8,8 +8,8 @@
         "tier": "intermediario",
         "accepted": [[1, 1]],
         "reason": -1,
-        "explanation": "A banca comprou a pipa. Lia pagou a bola sem precisar trocar diretamente.",
-        "lesson": "Confira se cada pessoa quer o que a outra oferece."
+        "explanation": "A banca comprou a pipa. Debinha pagou a bola sem precisar trocar diretamente.",
+        "lesson": "O dinheiro resolve quando um não quer o que o outro oferece."
       },
       {
         "mechanic": "fin_inventor",
@@ -17,7 +17,7 @@
         "accepted": [[1, 1]],
         "reason": -1,
         "explanation": "R$ 7 da venda e R$ 1 da carteira pagaram os R$ 8.",
-        "lesson": "Confira se cada pessoa quer o que a outra oferece.",
+        "lesson": "A banca que paga R$ 6 deixaria faltar R$ 1.",
         "prediction": "Falta R$ 1"
       },
       {
@@ -26,7 +26,7 @@
         "accepted": [[1, 1, 0]],
         "reason": 1,
         "explanation": "Relatório conferido.",
-        "lesson": "Eles podem combinar a troca direta, sem dinheiro."
+        "lesson": "Quando cada um quer o que o outro tem, a troca direta basta."
       }
     ]
   },
@@ -37,10 +37,10 @@
       {
         "mechanic": "fin_inventor",
         "tier": "intermediario",
-        "accepted": [[0, 1, 2]],
+        "accepted": [[1, 0, 2]],
         "reason": -1,
-        "explanation": "Você relacionou os três registros ao caso.",
-        "lesson": "O Pix é um meio de pagamento. Uma seguradora assume riscos especificados na apólice."
+        "explanation": "Ação se compra por uma corretora. Quem vota é dono: é a cooperativa. O grupo da moto é um consórcio.",
+        "lesson": "Cada instituição faz um serviço. Antes de escolher, pense no que você precisa."
       },
       {
         "mechanic": "fin_inventor",
@@ -57,7 +57,7 @@
         "accepted": [[1, 0, 1]],
         "reason": 0,
         "explanation": "Relatório conferido.",
-        "lesson": "Só o pagamento foi devolvido. É preciso consultar a apólice."
+        "lesson": "Devolver o Pix só desfaz o pagamento. A apólice é outro contrato."
       }
     ]
   },
@@ -70,7 +70,7 @@
         "tier": "intermediario",
         "accepted": [[1, 0]],
         "reason": -1,
-        "explanation": "A finalidade altera a prioridade da mesma compra.",
+        "explanation": "Debinha não tem outro jeito de ir ao curso: é necessidade. Dedé já pedala até lá e gostou da cor: é preferência.",
         "lesson": "Necessidade depende da finalidade e das alternativas disponíveis."
       },
       {
@@ -79,7 +79,7 @@
         "accepted": [[1, 0]],
         "reason": 1,
         "explanation": "O reparo resolve o deslocamento e deixa R$ 5 livres.",
-        "lesson": "R$ 30 + R$ 5 = R$ 35. Ainda vale decidir se o extra faz sentido.",
+        "lesson": "R$ 35 − R$ 30 = R$ 5. Só o refletor cabe.",
         "prediction": "Reparo"
       },
       {
@@ -88,7 +88,7 @@
         "accepted": [[1, 0, 1]],
         "reason": 2,
         "explanation": "Relatório conferido.",
-        "lesson": "O uso necessário muda a prioridade dele."
+        "lesson": "Sem outro jeito de ir à escola, a bicicleta passa a ser necessidade."
       }
     ]
   },
@@ -102,7 +102,7 @@
         "accepted": [[1, 1, 0, 1]],
         "reason": -1,
         "explanation": "R$ 220 − R$ 110 + R$ 5 = R$ 115.",
-        "lesson": "Identifique se o dinheiro entrou ou saiu."
+        "lesson": "A entrega é de junho. Ela fica para o caixa do outro mês."
       },
       {
         "mechanic": "fin_inventor",
@@ -110,16 +110,16 @@
         "accepted": [[1, 1, 0, 1]],
         "reason": -1,
         "explanation": "R$ 240 − R$ 120 + R$ 10 = R$ 130.",
-        "lesson": "Identifique se o dinheiro entrou ou saiu.",
+        "lesson": "O extra é dinheiro que entrou. A entrega de junho fica fora.",
         "prediction": "Aumenta"
       },
       {
         "mechanic": "fin_inventor",
         "tier": "intermediario",
-        "accepted": [[0, 2]],
+        "accepted": [[0, 1]],
         "reason": 1,
-        "explanation": "Dados conferidos.",
-        "lesson": "R$ 110. A última parcela seria subtraída."
+        "explanation": "O gasto de maio foi R$ 480. O de junho foi R$ 570.",
+        "lesson": "R$ 160 + R$ 70 = R$ 230. Para R$ 300, faltam R$ 70."
       }
     ]
   },
@@ -133,7 +133,7 @@
         "accepted": [[1, 1, 0, 0, 0]],
         "reason": -1,
         "explanation": "A custa R$ 2 a menos. A custa R$ 44 e B, R$ 46.",
-        "lesson": "Inclua o frete uma única vez."
+        "lesson": "A entrega faz parte do preço de A. O cupom venceu e não vale."
       },
       {
         "mechanic": "fin_inventor",
@@ -147,10 +147,10 @@
       {
         "mechanic": "fin_inventor",
         "tier": "intermediario",
-        "accepted": [[1, 2]],
+        "accepted": [[1, 0]],
         "reason": 0,
-        "explanation": "Dados conferidos.",
-        "lesson": "B, por R$ 1."
+        "explanation": "Com a entrega, o caderno sai por R$ 9 em A e por R$ 8,50 em B.",
+        "lesson": "R$ 45 ÷ 6 = R$ 7,50. Fica abaixo dos R$ 8,50 de B."
       }
     ]
   },
@@ -161,27 +161,27 @@
       {
         "mechanic": "fin_inventor",
         "tier": "intermediario",
-        "accepted": [[4]],
+        "accepted": [[10]],
         "reason": -1,
-        "explanation": "Quatro aportes de R$ 20 completam os R$ 100.",
-        "lesson": "Se a divisão deixar resto, confira a semana seguinte."
+        "explanation": "Na semana 10, há R$ 510. Na semana 9, eram só R$ 465.",
+        "lesson": "R$ 90 + 10 × R$ 45 − R$ 30 = R$ 510. Sem o gasto, a meta chegaria na semana 9."
       },
       {
         "mechanic": "fin_inventor",
         "tier": "intermediario",
-        "accepted": [[4]],
+        "accepted": [[6]],
         "reason": 1,
-        "explanation": "Em três semanas há R$ 95. Na quarta, R$ 120.",
-        "lesson": "R$ 95 + R$ 10 = R$ 105. O atraso depende do valor que entrar depois.",
+        "explanation": "A reserva precisa ter R$ 2.400. Faltavam R$ 1.500: são seis depósitos de R$ 250.",
+        "lesson": "O conserto levou o depósito de um mês. Falta mais um: mês 7. É para isso que a reserva existe.",
         "prediction": "Ainda falta"
       },
       {
         "mechanic": "fin_inventor",
         "tier": "intermediario",
-        "accepted": [[1, 0]],
-        "reason": 2,
-        "explanation": "Dados conferidos.",
-        "lesson": "R$ 30. Três aportes somam os R$ 90 que faltam."
+        "accepted": [[0, 1]],
+        "reason": 1,
+        "explanation": "Faltam R$ 540. Em 12 semanas, são R$ 45 por semana.",
+        "lesson": "15 × R$ 36 = R$ 540. São três semanas a mais."
       }
     ]
   },
@@ -192,41 +192,27 @@
       {
         "mechanic": "fin_inventor",
         "tier": "intermediario",
-        "accepted": [
-          [0, 0, 1, 1],
-          [0, 1, 0, 1],
-          [0, 1, 1, 0],
-          [1, 0, 0, 1],
-          [1, 0, 1, 0],
-          [1, 1, 0, 0]
-        ],
+        "accepted": [[0, 1, 1, 1], [1, 0, 1, 1], [1, 1, 0, 1], [1, 1, 1, 0]],
         "reason": -1,
-        "explanation": "Duas partes formam metade da coleção, ou 40 figurinhas.",
-        "lesson": "Divida cada total em duas partes iguais."
+        "explanation": "Ficam 75%, ou 90 figurinhas.",
+        "lesson": "100% − 25% = 75%. Três partes de 30 são 90."
       },
       {
         "mechanic": "fin_inventor",
         "tier": "intermediario",
-        "accepted": [
-          [0, 0, 1, 1],
-          [0, 1, 0, 1],
-          [0, 1, 1, 0],
-          [1, 0, 0, 1],
-          [1, 0, 1, 0],
-          [1, 1, 0, 0]
-        ],
+        "accepted": [[0, 1, 1, 1], [1, 0, 1, 1], [1, 1, 0, 1], [1, 1, 1, 0]],
         "reason": 0,
-        "explanation": "Duas partes formam metade da coleção, ou 60 figurinhas.",
-        "lesson": "A metade de 150 é 75. Das 75, você já separou 60.",
-        "prediction": "Aumenta"
+        "explanation": "Três quartos de 160 são 120 figurinhas.",
+        "lesson": "Metade de 120 é 60. A metade é das separadas, e não das 160.",
+        "prediction": "Mais"
       },
       {
         "mechanic": "fin_inventor",
         "tier": "intermediario",
-        "accepted": [[2, 0]],
+        "accepted": [[1, 0]],
         "reason": 1,
-        "explanation": "Dados conferidos.",
-        "lesson": "Em A será metade. Em B será um terço."
+        "explanation": "A expõe 60 figurinhas. B expõe 54.",
+        "lesson": "Três quintos são 60%. É mais que os 40% de A, mesmo com menos figurinhas."
       }
     ]
   },
@@ -239,25 +225,25 @@
         "tier": "intermediario",
         "accepted": [[1, 1]],
         "reason": -1,
-        "explanation": "O desconto de R$ 11 deixou o preço em R$ 99.",
-        "lesson": "O desconto incide sobre o preço com aumento."
+        "explanation": "O desconto de R$ 60 deixou o preço em R$ 240.",
+        "lesson": "O aumento foi 20% de R$ 250. O desconto foi 20% de R$ 300. Por isso o preço não voltou."
       },
       {
         "mechanic": "fin_inventor",
         "tier": "intermediario",
         "accepted": [[1, 1]],
-        "reason": 2,
-        "explanation": "O desconto de R$ 22 deixou o preço em R$ 198.",
-        "lesson": "O cupom tira R$ 20. O desconto anterior tirava R$ 22.",
+        "reason": 1,
+        "explanation": "O aumento de R$ 64 levou o preço a R$ 384.",
+        "lesson": "Faltam R$ 80. E R$ 80 são um quarto de R$ 320: 25%.",
         "prediction": "Fica abaixo"
       },
       {
         "mechanic": "fin_inventor",
         "tier": "intermediario",
-        "accepted": [[0, 2]],
-        "reason": 0,
-        "explanation": "Dados conferidos.",
-        "lesson": "O desconto foi calculado sobre uma base maior."
+        "accepted": [[1, 2]],
+        "reason": 2,
+        "explanation": "Em A: R$ 500, R$ 400, R$ 360. Em B: R$ 350.",
+        "lesson": "O preço caiu R$ 140. E R$ 140 de R$ 500 são 28%."
       }
     ]
   },
@@ -270,7 +256,7 @@
         "tier": "intermediario",
         "accepted": [[0, 1], [0, 3], [0, 5], [0, 7]],
         "reason": -1,
-        "explanation": "Segundo ganho de R$ 10. Montante de R$ 120.",
+        "explanation": "Segundo ganho de R$ 10,50. Montante de R$ 371.",
         "lesson": "No simples, calcule os dois ganhos sobre o capital inicial."
       },
       {
@@ -278,17 +264,17 @@
         "tier": "intermediario",
         "accepted": [[2, 5], [2, 6], [2, 7]],
         "reason": 1,
-        "explanation": "Segundo ganho de R$ 20. Montante de R$ 240.",
-        "lesson": "A base continua em R$ 200. Os três ganhos juntos somam R$ 60.",
+        "explanation": "Segundo ganho de R$ 30. Montante de R$ 660.",
+        "lesson": "A base continua em R$ 600. Os três ganhos juntos somam R$ 90.",
         "prediction": "Será igual"
       },
       {
         "mechanic": "fin_inventor",
         "tier": "intermediario",
         "accepted": [[0, 1]],
-        "reason": 2,
-        "explanation": "Dados conferidos.",
-        "lesson": "Entram mais R$ 20, calculados sobre R$ 200."
+        "reason": 1,
+        "explanation": "Cada mês rende R$ 10,50. Em cinco meses, são R$ 52,50.",
+        "lesson": "8 × R$ 10,50 = R$ 84. No simples, cada mês soma a mesma quantia."
       }
     ]
   },
@@ -301,25 +287,25 @@
         "tier": "intermediario",
         "accepted": [[2, 4], [2, 5], [2, 6], [2, 7]],
         "reason": -1,
-        "explanation": "Segundo ganho de R$ 11. Montante de R$ 121.",
-        "lesson": "Use o saldo já atualizado antes de calcular os próximos juros."
+        "explanation": "Segundo ganho de R$ 20,40. Montante de R$ 1.040,40.",
+        "lesson": "O primeiro ganho ficou na conta e também rendeu."
       },
       {
         "mechanic": "fin_inventor",
         "tier": "intermediario",
         "accepted": [[1, 3], [1, 6], [1, 7]],
         "reason": 0,
-        "explanation": "Segundo ganho de R$ 22. Montante de R$ 242.",
-        "lesson": "A base passou a R$ 242. Um décimo desse saldo é R$ 24,20.",
+        "explanation": "Segundo ganho de R$ 42. Montante de R$ 882.",
+        "lesson": "A base passou a R$ 882. E 5% de R$ 882 são R$ 44,10.",
         "prediction": "Será maior"
       },
       {
         "mechanic": "fin_inventor",
         "tier": "intermediario",
-        "accepted": [[1, 0]],
-        "reason": 1,
-        "explanation": "Dados conferidos.",
-        "lesson": "O saldo final cairia para R$ 240, com dois ganhos de R$ 20."
+        "accepted": [[1, 2]],
+        "reason": 0,
+        "explanation": "R$ 660 + R$ 66 = R$ 726. Depois, R$ 726 + R$ 72,60 = R$ 798,60.",
+        "lesson": "No simples, são três ganhos de R$ 60: R$ 780. O composto rendeu R$ 18,60 a mais."
       }
     ]
   },
@@ -330,27 +316,27 @@
       {
         "mechanic": "fin_inventor",
         "tier": "intermediario",
-        "accepted": [[4]],
+        "accepted": [[8]],
         "reason": -1,
-        "explanation": "Parcelar custa R$ 20 a mais. A diferença é nominal.",
-        "lesson": "Some todas as parcelas antes de comparar."
+        "explanation": "A prazo, a compra custa R$ 800. São R$ 80 a mais.",
+        "lesson": "R$ 120 + 8 × R$ 85 = R$ 800. À vista eram R$ 720."
       },
       {
         "mechanic": "fin_inventor",
         "tier": "intermediario",
-        "accepted": [[4]],
+        "accepted": [[5]],
         "reason": 2,
-        "explanation": "Parcelar custa R$ 40 a mais. A diferença é nominal.",
-        "lesson": "Dos R$ 60 pagos, R$ 45 reduzem a dívida. Essa parte se chama amortização.",
+        "explanation": "A prazo, a compra custa R$ 500. São R$ 70 a mais.",
+        "lesson": "R$ 90 − R$ 22 = R$ 68. A parte que diminui a dívida se chama amortização.",
         "prediction": "Sim"
       },
       {
         "mechanic": "fin_inventor",
         "tier": "intermediario",
-        "accepted": [[2, 0]],
-        "reason": 0,
-        "explanation": "Dados conferidos.",
-        "lesson": "É preciso considerar também quando cada parcela é paga."
+        "accepted": [[1, 0]],
+        "reason": 1,
+        "explanation": "Faltaram R$ 120. E 12% de R$ 120 são R$ 14,40.",
+        "lesson": "R$ 120 + R$ 14,40 = R$ 134,40. Quem paga a fatura inteira não paga esses juros."
       }
     ]
   },
@@ -363,8 +349,8 @@
         "tier": "intermediario",
         "accepted": [[5]],
         "reason": -1,
-        "explanation": "Ganho real · 4,76%. Veja quanto o saldo compra agora.",
-        "lesson": "Compare a evolução dos dois valores no mesmo período."
+        "explanation": "Com 5% de alta, a cesta custa R$ 105. Sobram R$ 5.",
+        "lesson": "R$ 110 − R$ 5 = R$ 105. De R$ 100 a R$ 105, são 5%."
       },
       {
         "mechanic": "fin_inventor",
@@ -372,16 +358,16 @@
         "accepted": [[10]],
         "reason": 1,
         "explanation": "Ganho real · 0%. Veja quanto o saldo compra agora.",
-        "lesson": "Um único preço não determina um índice. Cada item tem um peso na cesta.",
+        "lesson": "Um preço só não mede a inflação. Cada item tem um peso na cesta.",
         "prediction": "Não"
       },
       {
         "mechanic": "fin_inventor",
         "tier": "intermediario",
-        "accepted": [[2, 1]],
-        "reason": 2,
-        "explanation": "Dados conferidos.",
-        "lesson": "O saldo compraria a mesma quantidade inicial."
+        "accepted": [[0, 2]],
+        "reason": 1,
+        "explanation": "A comida puxou 6% e o transporte, 2%. A cesta subiu 8%.",
+        "lesson": "O dinheiro e a cesta subiram os mesmos 8%. O ganho real foi zero."
       }
     ]
   },
@@ -394,16 +380,16 @@
         "tier": "intermediario",
         "accepted": [[1, 2, 0]],
         "reason": -1,
-        "explanation": "Você relacionou os três registros ao caso.",
+        "explanation": "As nove pessoas são o Copom. A taxa que passou a 11% é a Selic. A cesta mais cara é o IPCA.",
         "lesson": "O Copom define a meta da Selic no Banco Central."
       },
       {
         "mechanic": "fin_inventor",
         "tier": "intermediario",
-        "accepted": [[3, 0]],
+        "accepted": [[7, 2]],
         "reason": -1,
-        "explanation": "Você encontrou a alternativa que combina com as pistas.",
-        "lesson": "O Copom define a meta da Selic no Banco Central.",
+        "explanation": "0,4% e 0,3% são altas. A de junho foi menor.",
+        "lesson": "A Selic e o IPCA medem coisas diferentes. Um não copia o número do outro.",
         "prediction": "Não"
       },
       {
@@ -412,7 +398,7 @@
         "accepted": [[0, 1, 1]],
         "reason": 1,
         "explanation": "Relatório conferido.",
-        "lesson": "Sim. Preços e juros são medidas diferentes."
+        "lesson": "A meta é uma decisão sobre juros. O IPCA mede os preços do mês."
       }
     ]
   },
@@ -423,27 +409,27 @@
       {
         "mechanic": "fin_inventor",
         "tier": "intermediario",
-        "accepted": [[0, 1, 1]],
+        "accepted": [[1, 0]],
         "reason": -1,
-        "explanation": "A produção final soma R$ 420.",
-        "lesson": "Para saber quem recebeu, compare os grupos."
+        "explanation": "O valor foi de R$ 200 para R$ 300. Com o preço de antes, iria só a R$ 250.",
+        "lesson": "Dos R$ 100 de alta, R$ 50 apareceriam mesmo com o preço de antes. O resto vem do preço novo."
       },
       {
         "mechanic": "fin_inventor",
         "tier": "intermediario",
         "accepted": [[1, 1, 0]],
         "reason": -1,
-        "explanation": "Você separou os fatos da suposição.",
-        "lesson": "Para saber quem recebeu, compare os grupos.",
+        "explanation": "O relatório não mostra a renda de ninguém. “Toda família recebeu 8%” é só um palpite.",
+        "lesson": "Crescer em reais pode ser só preço. E o total não mostra quem recebeu.",
         "prediction": "Não"
       },
       {
         "mechanic": "fin_inventor",
         "tier": "intermediario",
-        "accepted": [[1, 1, 0]],
+        "accepted": [[1, 0]],
         "reason": 0,
-        "explanation": "Relatório conferido.",
-        "lesson": "A renda de cada grupo antes e depois."
+        "explanation": "Antes, R$ 6.000 por pessoa. Depois, R$ 5.500.",
+        "lesson": "Mais 10% de produção para mais 20% de pessoas dá menos para cada uma. E é só uma média."
       }
     ]
   },
@@ -454,27 +440,27 @@
       {
         "mechanic": "fin_inventor",
         "tier": "intermediario",
-        "accepted": [[1, 1, 0, 0]],
+        "accepted": [[1, 1, 1, 0]],
         "reason": -1,
-        "explanation": "O depósito explica todo o crescimento.",
-        "lesson": "Separe o que veio da equipe do que foi gerado pela aplicação."
+        "explanation": "R$ 281 − R$ 240 − R$ 35 = R$ 6.",
+        "lesson": "O dinheiro que a equipe colocou é aporte. Só os R$ 6 nasceram da aplicação."
       },
       {
         "mechanic": "fin_inventor",
         "tier": "intermediario",
-        "accepted": [[1, 1, 1, 0]],
-        "reason": 1,
-        "explanation": "De R$ 17, só R$ 2 vieram de juros.",
-        "lesson": "O prazo da despesa exige acesso ao valor inteiro amanhã.",
+        "accepted": [[1, 1, 1, 1, 0]],
+        "reason": 2,
+        "explanation": "R$ 300 + R$ 45 + R$ 9 − R$ 4 = R$ 350.",
+        "lesson": "R$ 9 − R$ 4 = R$ 5. Os R$ 45 vieram da equipe, e não da aplicação.",
         "prediction": "Não"
       },
       {
         "mechanic": "fin_inventor",
         "tier": "intermediario",
-        "accepted": [[1, 2]],
-        "reason": 2,
-        "explanation": "Dados conferidos.",
-        "lesson": "O saldo passa a R$ 17. Só R$ 2 são rendimento."
+        "accepted": [[0, 2]],
+        "reason": 1,
+        "explanation": "As pessoas colocaram R$ 450. O resto, R$ 18, é rendimento.",
+        "lesson": "1% de R$ 450 são R$ 4,50. E 4 × R$ 4,50 = R$ 18."
       }
     ]
   },
@@ -487,16 +473,16 @@
         "tier": "intermediario",
         "accepted": [[0, 1, 2]],
         "reason": -1,
-        "explanation": "Você relacionou os três registros ao caso.",
-        "lesson": "Liquidez indica com que facilidade e em quanto tempo você consegue transformar um ativo em dinheiro."
+        "explanation": "Chegar tarde é risco de liquidez. Não devolver é de crédito. Vender por menos é de mercado.",
+        "lesson": "Liquidez é a facilidade de transformar o investimento em dinheiro na hora em que você precisa."
       },
       {
         "mechanic": "fin_inventor",
         "tier": "intermediario",
-        "accepted": [[0, 1]],
+        "accepted": [[1, 0]],
         "reason": -1,
-        "explanation": "B é o único plano que libera a tempo.",
-        "lesson": "Compare a liberação com a data de uso antes de olhar o ganho.",
+        "explanation": "O plano A libera no dia 28. O B só libera no dia 32, depois do dia 30.",
+        "lesson": "O plano B passa do prazo por dois dias. Um atraso pequeno também deixa a conta sem pagar.",
         "prediction": "Não"
       },
       {
@@ -505,7 +491,7 @@
         "accepted": [[1, 0, 1]],
         "reason": 1,
         "explanation": "Relatório conferido.",
-        "lesson": "Ambos cabem no prazo. Ainda é preciso comparar riscos."
+        "lesson": "100 dias passam dos 90. A data se resolve, mas o risco continua."
       }
     ]
   },
@@ -518,7 +504,7 @@
         "tier": "intermediario",
         "accepted": [[0, 2, 1]],
         "reason": -1,
-        "explanation": "Você relacionou os três registros ao caso.",
+        "explanation": "Os 8% já estão na compra. IPCA mais 3% junta duas partes. 100% do CDI segue uma taxa.",
         "lesson": "Na renda fixa, a regra da remuneração é conhecida na contratação."
       },
       {
@@ -526,8 +512,8 @@
         "tier": "intermediario",
         "accepted": [[0, 1]],
         "reason": -1,
-        "explanation": "O índice futuro ainda pode mudar.",
-        "lesson": "Na renda fixa, a regra da remuneração é conhecida na contratação.",
+        "explanation": "Mar já diz 8% hoje. Em Sol, a taxa só aparece quando o índice do ano fechar.",
+        "lesson": "A regra dos dois já está escrita. O valor da taxa, só o de Mar.",
         "prediction": "Sol"
       },
       {
@@ -536,7 +522,7 @@
         "accepted": [[0, 1, 1]],
         "reason": 0,
         "explanation": "Relatório conferido.",
-        "lesson": "A taxa bruta é 6% no período."
+        "lesson": "100% do índice é o índice inteiro. Se ele for 6%, a taxa é 6%."
       }
     ]
   },
@@ -547,10 +533,10 @@
       {
         "mechanic": "fin_inventor",
         "tier": "intermediario",
-        "accepted": [[10]],
+        "accepted": [[8]],
         "reason": -1,
-        "explanation": "A taxa calculada é 8% ao ano.",
-        "lesson": "Cem por cento do CDI é o próprio CDI do período."
+        "explanation": "Oito blocos de 0,8% dão 6,4%. O contrato pagou 80% do CDI.",
+        "lesson": "6,4 ÷ 8 = 0,8. Ou seja, 80%."
       },
       {
         "mechanic": "fin_inventor",
@@ -558,16 +544,16 @@
         "accepted": [[11]],
         "reason": -1,
         "explanation": "A taxa calculada é 11% ao ano.",
-        "lesson": "110% da taxa equivale à taxa inteira mais um décimo dela.",
+        "lesson": "8% e 10% são referências diferentes. 110% de 10% são 10% + 1% = 11%.",
         "prediction": "Sim"
       },
       {
         "mechanic": "fin_inventor",
         "tier": "intermediario",
-        "accepted": [[0, 2]],
+        "accepted": [[0, 1]],
         "reason": 2,
-        "explanation": "Dados conferidos.",
-        "lesson": "9% no período."
+        "explanation": "A LCI rendeu 10,8%: R$ 216. O CDB rendeu 12,6%: R$ 252.",
+        "lesson": "R$ 252 − R$ 44,10 = R$ 207,90. É menos que os R$ 216 da LCI."
       }
     ]
   },
@@ -580,16 +566,16 @@
         "tier": "intermediario",
         "accepted": [[0, 1, 2]],
         "reason": -1,
-        "explanation": "Você relacionou os três registros ao caso.",
+        "explanation": "Os R$ 150 são depósito. Os R$ 40 são saque. Os juros são rendimento.",
         "lesson": "Poupar é uma ação. Caderneta de poupança é um produto."
       },
       {
         "mechanic": "fin_inventor",
         "tier": "intermediario",
-        "accepted": [[3, 1]],
+        "accepted": [[7, 1]],
         "reason": -1,
-        "explanation": "Você encontrou a alternativa que combina com as pistas.",
-        "lesson": "Poupar é uma ação. Caderneta de poupança é um produto.",
+        "explanation": "O saque é livre. Mas os R$ 80 saem antes do aniversário e não rendem.",
+        "lesson": "Os outros R$ 120 ficam até o aniversário e rendem.",
         "prediction": "Sim"
       },
       {
@@ -598,7 +584,7 @@
         "accepted": [[1, 1, 0]],
         "reason": 1,
         "explanation": "Relatório conferido.",
-        "lesson": "A parte mantida pode completar o ciclo."
+        "lesson": "Cada parte tem a própria conta. A que saiu antes não completa o ciclo."
       }
     ]
   },
@@ -611,17 +597,17 @@
         "tier": "intermediario",
         "accepted": [[1, 2, 0]],
         "reason": -1,
-        "explanation": "Você relacionou os três registros ao caso.",
+        "explanation": "Só comprar é a acumulação. Receber por cinco anos é o Educa+. Quem deve é o Tesouro.",
         "lesson": "O Tesouro Educa+ organiza o recebimento de renda mensal por cinco anos após a acumulação."
       },
       {
         "mechanic": "fin_inventor",
         "tier": "intermediario",
-        "accepted": [[5]],
+        "accepted": [[3]],
         "reason": -1,
-        "explanation": "A fase de renda dura 60 meses.",
-        "lesson": "Conte 12 pagamentos por ano a partir do início da renda.",
-        "prediction": "60"
+        "explanation": "Faltam 36 pagamentos: três anos de 12.",
+        "lesson": "60 − 24 = 36. E 36 ÷ 12 = 3 anos.",
+        "prediction": "Ainda não"
       },
       {
         "mechanic": "fin_inventor",
@@ -629,7 +615,7 @@
         "accepted": [[1, 0, 1]],
         "reason": 0,
         "explanation": "Relatório conferido.",
-        "lesson": "O RendA+ corresponde aos 20 anos pedidos."
+        "lesson": "240 ÷ 12 = 20 anos."
       }
     ]
   },
@@ -642,16 +628,16 @@
         "tier": "intermediario",
         "accepted": [[0, 1, 2]],
         "reason": -1,
-        "explanation": "Você relacionou os três registros ao caso.",
-        "lesson": "A debênture comum é uma dívida da empresa com o comprador. Uma ação representa parte da empresa."
+        "explanation": "A fábrica pegou o dinheiro: é a emissora. O papel é a debênture. Helena tem a receber: é a credora.",
+        "lesson": "A debênture comum é uma dívida da empresa com quem comprou."
       },
       {
         "mechanic": "fin_inventor",
         "tier": "intermediario",
         "accepted": [[1, 0]],
         "reason": -1,
-        "explanation": "O título comprado muda o papel do investidor.",
-        "lesson": "A debênture comum é uma dívida da empresa com o comprador. Uma ação representa parte da empresa.",
+        "explanation": "Quem compra a ação vira sócio. Quem compra a debênture empresta e vira credor.",
+        "lesson": "O credor tem valor e data combinados. O sócio ganha ou perde com a empresa.",
         "prediction": "Ação"
       },
       {
@@ -660,7 +646,7 @@
         "accepted": [[1, 0, 1]],
         "reason": 2,
         "explanation": "Relatório conferido.",
-        "lesson": "O comprador se tornaria sócio e participaria dos resultados."
+        "lesson": "Ação é uma parte da empresa. Não há devolução combinada."
       }
     ]
   },
@@ -673,16 +659,16 @@
         "tier": "intermediario",
         "accepted": [[0, 2, 1]],
         "reason": -1,
-        "explanation": "Você relacionou os três registros ao caso.",
-        "lesson": "Cobertura depende de produto, instituição e regras."
+        "explanation": "O Banco Sol deve: é um CDB. A fábrica deve: é uma debênture. O dinheiro de muita gente junta é um fundo.",
+        "lesson": "Só o CDB pode ter FGC. O fundo e a debênture ficam de fora."
       },
       {
         "mechanic": "fin_inventor",
         "tier": "intermediario",
-        "accepted": [[3, 1]],
+        "accepted": [[7, 2]],
         "reason": -1,
-        "explanation": "Você encontrou a alternativa que combina com as pistas.",
-        "lesson": "Cobertura depende de produto, instituição e regras.",
+        "explanation": "O CDB e a LCI são do banco associado: R$ 40 mil + R$ 25 mil. A cota do fundo fica de fora.",
+        "lesson": "Os R$ 65 mil ficam bem abaixo do limite de R$ 250 mil por grupo.",
         "prediction": "Não"
       },
       {
@@ -691,7 +677,7 @@
         "accepted": [[0, 1, 1]],
         "reason": 1,
         "explanation": "Relatório conferido.",
-        "lesson": "É preciso conferir o mesmo emissor, o produto e os limites."
+        "lesson": "O banco que deve continua o mesmo. O limite também."
       }
     ]
   },
@@ -705,7 +691,7 @@
         "accepted": [[3, 2]],
         "reason": -1,
         "explanation": "R$ 46 + R$ 6 − R$ 50 = R$ 2.",
-        "lesson": "Conte compra, venda e distribuição uma vez cada."
+        "lesson": "O preço caiu R$ 4, e o dividendo trouxe R$ 6."
       },
       {
         "mechanic": "fin_inventor",
@@ -713,16 +699,16 @@
         "accepted": [[3, 4]],
         "reason": 2,
         "explanation": "R$ 56 + R$ 8 − R$ 60 = R$ 4.",
-        "lesson": "A venda e a distribuição somam R$ 69. Descontando os R$ 60 iniciais, sobram R$ 9.",
+        "lesson": "R$ 61 + R$ 8 = R$ 69. Tirando os R$ 60 da compra, sobram R$ 9.",
         "prediction": "Ganho"
       },
       {
         "mechanic": "fin_inventor",
         "tier": "intermediario",
-        "accepted": [[1, 2]],
-        "reason": 0,
-        "explanation": "Dados conferidos.",
-        "lesson": "Zero. Os custos consomem o ganho bruto."
+        "accepted": [[0, 1]],
+        "reason": 1,
+        "explanation": "Entraram R$ 310. Saíram R$ 304. O ganho foi de R$ 6.",
+        "lesson": "R$ 260 + R$ 30 = R$ 290. Faltam R$ 14 para os R$ 304."
       }
     ]
   },
@@ -735,17 +721,17 @@
         "tier": "intermediario",
         "accepted": [[0, 2, 1]],
         "reason": -1,
-        "explanation": "Você relacionou os três registros ao caso.",
+        "explanation": "O índice mede. O ETF busca seguir o índice. A bolsa recebe as ordens.",
         "lesson": "Um ETF é um fundo negociado em bolsa que busca acompanhar um índice."
       },
       {
         "mechanic": "fin_inventor",
         "tier": "intermediario",
-        "accepted": [[1, 0]],
+        "accepted": [[1, 0, 2]],
         "reason": -1,
-        "explanation": "O fundo procura acompanhar o indicador.",
-        "lesson": "Um ETF é um fundo negociado em bolsa que busca acompanhar um índice.",
-        "prediction": "ETF"
+        "explanation": "Os navios são de Amsterdã. A árvore, de Nova York. A brasileira é a B3.",
+        "lesson": "Desde 1602, a ideia é a mesma: muita gente compra partes e ajuda a pagar um projeto.",
+        "prediction": "Viagens de navio"
       },
       {
         "mechanic": "fin_inventor",
@@ -753,7 +739,7 @@
         "accepted": [[1, 1, 0]],
         "reason": 2,
         "explanation": "Relatório conferido.",
-        "lesson": "A cota pode cair ao acompanhar a carteira."
+        "lesson": "O fundo busca seguir o índice também na queda."
       }
     ]
   },
@@ -767,7 +753,7 @@
         "accepted": [[1, 1, 1, 0, 0]],
         "reason": -1,
         "explanation": "A custa R$ 8 a menos. A custa R$ 31 e B, R$ 39.",
-        "lesson": "Some a taxa por mês pelo número de cobranças."
+        "lesson": "A etiqueta de R$ 20 virou R$ 31 com a entrega e a mensalidade."
       },
       {
         "mechanic": "fin_inventor",
@@ -775,7 +761,7 @@
         "accepted": [[1, 1, 1, 0, 1]],
         "reason": 0,
         "explanation": "B custa R$ 4 a menos. A custa R$ 43 e B, R$ 39.",
-        "lesson": "Um código pode autorizar o acesso à conta. Mantenha-o em segredo mesmo sob pressão.",
+        "lesson": "R$ 20 + R$ 5 + R$ 12 = R$ 37. A loja A ficaria R$ 2 mais barata.",
         "prediction": "Loja B"
       },
       {
@@ -783,8 +769,8 @@
         "tier": "intermediario",
         "accepted": [[1, 0, 1]],
         "reason": 1,
-        "explanation": "Relatório conferido.",
-        "lesson": "R$ 31. Agora A fica R$ 8 abaixo de B."
+        "explanation": "4 × R$ 15 = R$ 60. O teste era grátis só por 7 dias.",
+        "lesson": "Oito meses custam R$ 120, igual ao plano. Com nove, o mensal já passa: R$ 135."
       }
     ]
   },
@@ -798,24 +784,24 @@
         "accepted": [[0, 1, 1]],
         "reason": -1,
         "explanation": "Os juros somam R$ 17. O montante é R$ 117.",
-        "lesson": "O montante inclui o dinheiro que já existia."
+        "lesson": "Os R$ 100 já eram da pessoa. Eles não são juros."
       },
       {
         "mechanic": "fin_inventor",
         "tier": "intermediario",
         "accepted": [[0, 1]],
         "reason": -1,
-        "explanation": "A pergunta decide qual valor informar.",
+        "explanation": "O montante é tudo o que há no fim: R$ 168. Os juros são só o que cresceu: R$ 18.",
         "lesson": "Capital é o valor de partida. O montante inclui os juros acumulados.",
         "prediction": "Sim"
       },
       {
         "mechanic": "fin_inventor",
         "tier": "intermediario",
-        "accepted": [[0, 2]],
+        "accepted": [[0, 1]],
         "reason": 0,
-        "explanation": "Dados conferidos.",
-        "lesson": "Se a pergunta pedisse o saldo final."
+        "explanation": "São R$ 35 em dois meses: R$ 17,50 por mês. E R$ 17,50 são 7% de R$ 250.",
+        "lesson": "Montante é o capital mais os juros. Leia o que foi pedido antes de responder."
       }
     ]
   },
@@ -828,16 +814,16 @@
         "tier": "intermediario",
         "accepted": [[0, 2, 1]],
         "reason": -1,
-        "explanation": "Você relacionou os três registros ao caso.",
-        "lesson": "A supervisão depende da atividade. O Banco Central supervisiona bancos e a CVM atua no mercado de valores mobiliários."
+        "explanation": "Bancos são com o Banco Central. Apólice de seguro, com a Susep. Ações, com a CVM.",
+        "lesson": "É o assunto que mostra o supervisor, e não o nome da empresa."
       },
       {
         "mechanic": "fin_inventor",
         "tier": "intermediario",
         "accepted": [[1, 0]],
         "reason": -1,
-        "explanation": "O tipo de entidade muda o órgão responsável.",
-        "lesson": "A supervisão depende da atividade. O Banco Central supervisiona bancos e a CVM atua no mercado de valores mobiliários.",
+        "explanation": "O fundo de pensão fechado é com a Previc. O plano aberto ao público é com a Susep.",
+        "lesson": "O plano fechado é só para um grupo, como quem trabalha numa empresa. O aberto é para qualquer pessoa.",
         "prediction": "Não"
       },
       {
@@ -846,7 +832,7 @@
         "accepted": [[0, 1, 1]],
         "reason": 2,
         "explanation": "Relatório conferido.",
-        "lesson": "Consulte a Susep. A Previc trata das entidades fechadas."
+        "lesson": "Previdência aberta é com a Susep. Fechada é com a Previc."
       }
     ]
   },
@@ -859,17 +845,17 @@
         "tier": "intermediario",
         "accepted": [[0, 1, 2]],
         "reason": -1,
-        "explanation": "Você relacionou os três registros ao caso.",
+        "explanation": "A taxa DI é o CDI. A inflação é o IPCA. A poupança usa a TR.",
         "lesson": "O CDI é uma referência de juros. O IPCA mede a inflação ao consumidor. A TR é a Taxa Referencial."
       },
       {
         "mechanic": "fin_inventor",
         "tier": "intermediario",
-        "accepted": [[3, 1]],
+        "accepted": [[7, 0]],
         "reason": -1,
-        "explanation": "Você encontrou a alternativa que combina com as pistas.",
-        "lesson": "O CDI é uma referência de juros. O IPCA mede a inflação ao consumidor. A TR é a Taxa Referencial.",
-        "prediction": "Não"
+        "explanation": "A rendeu 9,5%. B rendeu cerca de 9,2%.",
+        "lesson": "95% de 10% são 9,5%. Em B, 1,05 × 1,04 = 1,092.",
+        "prediction": "O contrato B"
       },
       {
         "mechanic": "fin_inventor",
@@ -877,7 +863,7 @@
         "accepted": [[1, 1, 0]],
         "reason": 1,
         "explanation": "Relatório conferido.",
-        "lesson": "A referência do primeiro muda. A do segundo fica igual."
+        "lesson": "Cada contrato segue só a referência escrita nele."
       }
     ]
   },
@@ -890,16 +876,16 @@
         "tier": "intermediario",
         "accepted": [[0, 2, 1]],
         "reason": -1,
-        "explanation": "Você relacionou os três registros ao caso.",
-        "lesson": "A data prevista para um rendimento e a entrada do dinheiro no extrato são informações diferentes."
+        "explanation": "Em 8 de junho, o depósito. Em 22 de junho, já dava para sacar. Em 8 de julho, o aniversário.",
+        "lesson": "Em 22 de junho dava para sacar, mas o valor retirado perderia o rendimento daquele ciclo."
       },
       {
         "mechanic": "fin_inventor",
         "tier": "intermediario",
-        "accepted": [[3, 0]],
+        "accepted": [[7, 0]],
         "reason": -1,
-        "explanation": "Você encontrou a alternativa que combina com as pistas.",
-        "lesson": "A data prevista para um rendimento e a entrada do dinheiro no extrato são informações diferentes.",
+        "explanation": "Só o extrato mostra dinheiro que entrou: R$ 1,20. O resto é previsão.",
+        "lesson": "Os R$ 14 são uma conta para um ano inteiro. Esse dinheiro ainda não entrou.",
         "prediction": "Não"
       },
       {
@@ -908,7 +894,7 @@
         "accepted": [[1, 0, 1]],
         "reason": 0,
         "explanation": "Relatório conferido.",
-        "lesson": "Um lançamento de rendimento no extrato."
+        "lesson": "O extrato registra o que já aconteceu. O botão só mostra o que dá para fazer."
       }
     ]
   },
@@ -921,17 +907,17 @@
         "tier": "intermediario",
         "accepted": [[1, 2, 0]],
         "reason": -1,
-        "explanation": "Você relacionou os três registros ao caso.",
-        "lesson": "O Tesouro Selic segue a taxa Selic. O Prefixado fixa a taxa. O IPCA+ combina inflação e taxa fixa."
+        "explanation": "O Tesouro Selic segue a taxa básica. O IPCA+ junta preços e taxa. O Prefixado já diz 9%.",
+        "lesson": "No Selic e no IPCA+, uma parte da taxa só se conhece depois. No Prefixado, ela já está na compra."
       },
       {
         "mechanic": "fin_inventor",
         "tier": "intermediario",
-        "accepted": [[3, 1]],
+        "accepted": [[7, 2]],
         "reason": -1,
-        "explanation": "Você encontrou a alternativa que combina com as pistas.",
-        "lesson": "O Tesouro Selic segue a taxa Selic. O Prefixado fixa a taxa. O IPCA+ combina inflação e taxa fixa.",
-        "prediction": "Sul"
+        "explanation": "Os 9% já estão escritos. As outras dependem do CDI ou da inflação que ainda vai acontecer.",
+        "lesson": "Taxa conhecida nem sempre é a maior. Ela só tira a dúvida sobre o que vem.",
+        "prediction": "Não"
       },
       {
         "mechanic": "fin_inventor",
@@ -939,7 +925,7 @@
         "accepted": [[1, 0, 1]],
         "reason": 2,
         "explanation": "Relatório conferido.",
-        "lesson": "A, por 1 ponto percentual."
+        "lesson": "8% − 7% = 1 ponto percentual."
       }
     ]
   },
@@ -952,17 +938,17 @@
         "tier": "intermediario",
         "accepted": [[0, 1, 2]],
         "reason": -1,
-        "explanation": "Você relacionou os três registros ao caso.",
+        "explanation": "60 ÷ 12 = 5 anos, do Educa+. 240 ÷ 12 = 20 anos, do RendA+. A conversão separa guardar de receber.",
         "lesson": "Educa+ organiza pagamentos por cinco anos. RendA+, por vinte anos, a partir de uma data."
       },
       {
         "mechanic": "fin_inventor",
         "tier": "intermediario",
-        "accepted": [[20]],
+        "accepted": [[12]],
         "reason": -1,
-        "explanation": "A fase de renda dura 240 meses.",
-        "lesson": "Multiplique os anos de renda por 12 para obter o número de pagamentos mensais.",
-        "prediction": "Sim"
+        "explanation": "Faltam 144 pagamentos: 12 anos.",
+        "lesson": "240 − 96 = 144. E 144 ÷ 12 = 12 anos.",
+        "prediction": "Ainda não"
       },
       {
         "mechanic": "fin_inventor",
@@ -970,7 +956,7 @@
         "accepted": [[0, 1, 1]],
         "reason": 1,
         "explanation": "Relatório conferido.",
-        "lesson": "180 meses, pois restam 15 anos."
+        "lesson": "20 − 5 = 15 anos. 15 × 12 = 180 meses."
       }
     ]
   },
@@ -983,7 +969,7 @@
         "tier": "intermediario",
         "accepted": [[1, 2, 0]],
         "reason": -1,
-        "explanation": "Você relacionou os três registros ao caso.",
+        "explanation": "A pausa suspende o envio. O pedido aceito é a ordem. Disponível é o dinheiro que já dá para usar.",
         "lesson": "Confira as regras de cada título. O prazo para pedir um resgate pode ser diferente do prazo para receber o dinheiro."
       },
       {
@@ -991,8 +977,8 @@
         "tier": "intermediario",
         "accepted": [[6]],
         "reason": -1,
-        "explanation": "Às 15h a janela reabre neste cenário.",
-        "lesson": "Separe o horário do pedido do horário do recebimento.",
+        "explanation": "À 1h o serviço volta. A pausa durou uma hora.",
+        "lesson": "O Tesouro Reserva funciona todos os dias e só para da meia-noite à 1h.",
         "prediction": "Não"
       },
       {
@@ -1001,7 +987,7 @@
         "accepted": [[1, 1, 0]],
         "reason": 0,
         "explanation": "Relatório conferido.",
-        "lesson": "Sim, se o serviço voltou. Confira também quando o dinheiro chega."
+        "lesson": "À 1h10 o serviço já voltou. O dinheiro do Tesouro Reserva cai por Pix."
       }
     ]
   },
@@ -1014,17 +1000,17 @@
         "tier": "intermediario",
         "accepted": [[0, 1, 2]],
         "reason": -1,
-        "explanation": "Você relacionou os três registros ao caso.",
-        "lesson": "LCI se liga ao setor imobiliário. LCA, ao agronegócio, como títulos de instituições financeiras."
+        "explanation": "LCI é de imóveis. LCA é do campo. O registro mostra quem é o dono do imóvel.",
+        "lesson": "LCI se liga ao setor imobiliário. LCA, ao agronegócio. As duas são títulos de instituições financeiras."
       },
       {
         "mechanic": "fin_inventor",
         "tier": "intermediario",
-        "accepted": [[3, 1]],
+        "accepted": [[7, 1]],
         "reason": -1,
-        "explanation": "Você encontrou a alternativa que combina com as pistas.",
-        "lesson": "LCI se liga ao setor imobiliário. LCA, ao agronegócio, como títulos de instituições financeiras.",
-        "prediction": "Não"
+        "explanation": "Ele precisa do dinheiro no mês 4. A LCI só libera depois do mês 6.",
+        "lesson": "Não pagar imposto é bom. Mas não adianta se o dinheiro chega tarde.",
+        "prediction": "Não dá"
       },
       {
         "mechanic": "fin_inventor",
@@ -1032,7 +1018,7 @@
         "accepted": [[1, 1, 0]],
         "reason": 2,
         "explanation": "Relatório conferido.",
-        "lesson": "O setor de referência passa a ser o agronegócio. Continua sendo crédito."
+        "lesson": "No CDB, 20% de R$ 45 são R$ 9 de imposto, e sobram R$ 36. A LCI deixou R$ 40."
       }
     ]
   },
@@ -1045,16 +1031,16 @@
         "tier": "intermediario",
         "accepted": [[0, 2, 1]],
         "reason": -1,
-        "explanation": "Você relacionou os três registros ao caso.",
-        "lesson": "No caso estudado, o RDC é um depósito na cooperativa e o RDB, no banco. Confira sempre o emissor."
+        "explanation": "Onde os clientes são donos é uma cooperativa: RDC. No banco, é um RDB. Quem paga se a cooperativa quebrar é o FGCoop.",
+        "lesson": "A última letra ajuda: B de banco, C de cooperativa."
       },
       {
         "mechanic": "fin_inventor",
         "tier": "intermediario",
-        "accepted": [[3, 0]],
+        "accepted": [[7, 2]],
         "reason": -1,
-        "explanation": "Você encontrou a alternativa que combina com as pistas.",
-        "lesson": "No caso estudado, o RDC é um depósito na cooperativa e o RDB, no banco. Confira sempre o emissor.",
+        "explanation": "O RDB é do banco: FGC. O RDC é da cooperativa: FGCoop. Os dois cabem no limite.",
+        "lesson": "Cada valor tem o seu fundo, e nenhum passa de R$ 250 mil.",
         "prediction": "Não"
       },
       {
@@ -1063,7 +1049,7 @@
         "accepted": [[1, 0, 1]],
         "reason": 1,
         "explanation": "Relatório conferido.",
-        "lesson": "No FGCoop, verificando a instituição e as condições."
+        "lesson": "Cooperativa associada: FGCoop. O FGC é para o RDB do banco."
       }
     ]
   },
@@ -1076,16 +1062,16 @@
         "tier": "intermediario",
         "accepted": [[1, 2, 0]],
         "reason": -1,
-        "explanation": "Você relacionou os três registros ao caso.",
-        "lesson": "O canal de venda não transforma toda aplicação em produto coberto pelo FGC."
+        "explanation": "O Banco Sol é o emissor. Os R$ 240 mil contam no limite. CDB ou ação é o produto.",
+        "lesson": "Com R$ 240 mil no mesmo grupo, só mais R$ 10 mil cabem no limite de R$ 250 mil."
       },
       {
         "mechanic": "fin_inventor",
         "tier": "intermediario",
-        "accepted": [[3, 1]],
+        "accepted": [[7, 2]],
         "reason": -1,
-        "explanation": "Você encontrou a alternativa que combina com as pistas.",
-        "lesson": "O canal de venda não transforma toda aplicação em produto coberto pelo FGC.",
+        "explanation": "O banco não quebrou, e o CDB continua valendo. A queda da ação é um risco de quem é sócio.",
+        "lesson": "O FGC só entra quando o banco não paga um depósito. Aqui, só o preço das ações caiu.",
         "prediction": "Não"
       },
       {
@@ -1094,7 +1080,7 @@
         "accepted": [[0, 1, 1]],
         "reason": 0,
         "explanation": "Relatório conferido.",
-        "lesson": "O acionista fica exposto à queda do preço."
+        "lesson": "Quem tem ação é sócio. Ninguém devolve a diferença do preço."
       }
     ]
   },
@@ -1107,16 +1093,16 @@
         "tier": "intermediario",
         "accepted": [[0, 2, 1]],
         "reason": -1,
-        "explanation": "Você relacionou os três registros ao caso.",
-        "lesson": "FII se liga a ativos imobiliários. Fiagro, às cadeias do agronegócio."
+        "explanation": "Aluguel de shopping é de um FII. Tratores e sementes são de um Fiagro. Helena é a cotista.",
+        "lesson": "O FII investe em imóveis. O Fiagro investe no campo."
       },
       {
         "mechanic": "fin_inventor",
         "tier": "intermediario",
         "accepted": [[1, 0]],
         "reason": -1,
-        "explanation": "A política do fundo mostra a origem dos riscos.",
-        "lesson": "FII se liga a ativos imobiliários. Fiagro, às cadeias do agronegócio.",
+        "explanation": "Crédito a produtores rurais é de um Fiagro. Galpões para locação são de um FII.",
+        "lesson": "O nome do fundo ajuda, mas é a carteira que mostra de onde vem o risco.",
         "prediction": "FII"
       },
       {
@@ -1125,7 +1111,7 @@
         "accepted": [[0, 1, 1]],
         "reason": 2,
         "explanation": "Relatório conferido.",
-        "lesson": "Ler a política, a carteira e as condições de cada fundo."
+        "lesson": "O pagamento de um mês não mostra o que há dentro do fundo."
       }
     ]
   },
@@ -1138,7 +1124,7 @@
         "tier": "intermediario",
         "accepted": [[1, 2, 0]],
         "reason": -1,
-        "explanation": "Você relacionou os três registros ao caso.",
+        "explanation": "Um ETF segue ações. O outro segue títulos públicos. O BDR representa um ativo de fora.",
         "lesson": "Um ETF busca acompanhar um índice. Um BDR é um certificado negociado no Brasil que representa um ativo emitido no exterior."
       },
       {
@@ -1146,8 +1132,8 @@
         "tier": "intermediario",
         "accepted": [[1, 0]],
         "reason": -1,
-        "explanation": "A sigla ETF não identifica a carteira sozinha.",
-        "lesson": "Um ETF busca acompanhar um índice. Um BDR é um certificado negociado no Brasil que representa um ativo emitido no exterior.",
+        "explanation": "O Azul segue renda fixa, como os títulos públicos. O Verde segue ações.",
+        "lesson": "As três letras são iguais nos dois. O que muda é o índice que cada um segue.",
         "prediction": "Verde"
       },
       {
@@ -1156,7 +1142,7 @@
         "accepted": [[1, 1, 0]],
         "reason": 1,
         "explanation": "Relatório conferido.",
-        "lesson": "Verde, pois segue o índice de ações."
+        "lesson": "O Azul segue títulos de renda fixa. A queda das ações não o puxa diretamente."
       }
     ]
   },
@@ -1169,8 +1155,8 @@
         "tier": "intermediario",
         "accepted": [[3, -2]],
         "reason": -1,
-        "explanation": "A venda e a distribuição somaram R$ 38. A cota custou R$ 40, então houve perda de R$ 2.",
-        "lesson": "Uma queda na cotação pode ser compensada pelas distribuições."
+        "explanation": "A venda e o dividendo somaram R$ 38. A ação custou R$ 40, então houve perda de R$ 2.",
+        "lesson": "O preço caiu R$ 3, e o dividendo só trouxe R$ 1."
       },
       {
         "mechanic": "fin_inventor",
@@ -1184,10 +1170,10 @@
       {
         "mechanic": "fin_inventor",
         "tier": "intermediario",
-        "accepted": [[2, 1]],
-        "reason": 0,
-        "explanation": "Dados conferidos.",
-        "lesson": "Haveria perda de R$ 2."
+        "accepted": [[0, 1]],
+        "reason": 1,
+        "explanation": "A venda deu R$ 68. Com o dividendo, voltaram R$ 77. Faltaram R$ 3.",
+        "lesson": "A queda foi de R$ 12. Um dividendo de R$ 12 cobre tudo."
       }
     ]
   },
@@ -1198,10 +1184,10 @@
       {
         "mechanic": "fin_inventor",
         "tier": "intermediario",
-        "accepted": [[10]],
+        "accepted": [[6]],
         "reason": -1,
-        "explanation": "Dez blocos formam os 8% anuais da meta Selic.",
-        "lesson": "Essa é a referência. Na próxima estrela você vai calcular a parte usada pela poupança."
+        "explanation": "Seis blocos de 0,8% dão 4,8%.",
+        "lesson": "4,8% são 60% de 8%. Na próxima estrela, você calcula a parte que a poupança usa."
       },
       {
         "mechanic": "fin_inventor",
@@ -1217,8 +1203,8 @@
         "tier": "intermediario",
         "accepted": [[2, 0]],
         "reason": 2,
-        "explanation": "Dados conferidos.",
-        "lesson": "Ainda é preciso mensalizar a referência e considerar a TR."
+        "explanation": "Um décimo de 7% é 0,7%. Sete décimos são 4,9%.",
+        "lesson": "4,9% é a conta de um ano inteiro. O crédito de um mês é bem menor."
       }
     ]
   },
@@ -1232,24 +1218,24 @@
         "accepted": [[1, 1, 0]],
         "reason": -1,
         "explanation": "O total do grupo Sol chega a R$ 270 mil.",
-        "lesson": "Agregue os créditos do mesmo grupo antes de aplicar o limite."
+        "lesson": "O CDB do banco Lua entra na conta do outro grupo."
       },
       {
         "mechanic": "fin_inventor",
         "tier": "intermediario",
         "accepted": [[9]],
-        "reason": 0,
-        "explanation": "Do total de R$ 270 mil, R$ 20 mil excedem o teto.",
-        "lesson": "O teto global ainda permite até R$ 100 mil, mesmo que o teto por grupo seja maior.",
+        "reason": 1,
+        "explanation": "Do total de R$ 270 mil, R$ 20 mil ficam acima do limite.",
+        "lesson": "R$ 1 milhão − R$ 870 mil = R$ 130 mil, mesmo que o grupo tenha R$ 250 mil.",
         "prediction": "Sim"
       },
       {
         "mechanic": "fin_inventor",
         "tier": "intermediario",
-        "accepted": [[0, 2]],
-        "reason": 1,
-        "explanation": "Dados conferidos.",
-        "lesson": "Os R$ 270 mil podem caber nos dois limites separados."
+        "accepted": [[1, 0]],
+        "reason": 0,
+        "explanation": "No Sol, R$ 250 mil. No Lua, os R$ 140 mil. Ao todo, R$ 390 mil.",
+        "lesson": "O Sol ficaria com R$ 250 mil e o Lua com R$ 210 mil. Os dois cabem no limite."
       }
     ]
   },
@@ -1277,10 +1263,10 @@
       {
         "mechanic": "fin_inventor",
         "tier": "intermediario",
-        "accepted": [[1, 2]],
-        "reason": 0,
-        "explanation": "Dados conferidos.",
-        "lesson": "R$ 166,67. Seis depósitos cobrem a meta."
+        "accepted": [[1, 0]],
+        "reason": 1,
+        "explanation": "Faltam R$ 720. Em seis meses, são R$ 120 por mês.",
+        "lesson": "R$ 720 ÷ 7 = 102,857… Com R$ 102,85 por mês, faltariam 5 centavos."
       }
     ]
   },
@@ -1293,16 +1279,16 @@
         "tier": "intermediario",
         "accepted": [[2]],
         "reason": -1,
-        "explanation": "Diferença · R$ 0,10. O saldo composto é R$ 1.020,10.",
+        "explanation": "No mês 2, os compostos têm R$ 0,10 a mais.",
         "lesson": "No composto, cada saldo passa a ser a base do mês seguinte."
       },
       {
         "mechanic": "fin_inventor",
         "tier": "intermediario",
-        "accepted": [[6]],
+        "accepted": [[5]],
         "reason": 1,
-        "explanation": "Diferença · R$ 1,52. O saldo composto é R$ 1.061,52.",
-        "lesson": "O simples ganha R$ 10. O composto ganha cerca de R$ 10,62. A distância cresce.",
+        "explanation": "No mês 5, a diferença é de R$ 1,01.",
+        "lesson": "O simples ganha R$ 10. O composto ganha cerca de R$ 10,51. A distância cresce.",
         "prediction": "Composto"
       },
       {
@@ -1311,7 +1297,7 @@
         "accepted": [[1, 0]],
         "reason": 2,
         "explanation": "Dados conferidos.",
-        "lesson": "R$ 1.010, com os juros do primeiro mês."
+        "lesson": "Os R$ 10 do primeiro mês ficaram na conta e passaram a render."
       }
     ]
   },
@@ -1322,19 +1308,19 @@
       {
         "mechanic": "fin_inventor",
         "tier": "intermediario",
-        "accepted": [[2]],
+        "accepted": [[4]],
         "reason": -1,
-        "explanation": "Ganho real · 1%. Compare os fatores antes de arredondar.",
-        "lesson": "Divida os fatores acumulados sem arredondar. Tire 1 e converta em porcentagem."
+        "explanation": "No mês 4, o ganho real é de 2%.",
+        "lesson": "R$ 104,06 ÷ R$ 102,02 dá cerca de 1,02: 1 cesta e mais 2 centésimos de cesta."
       },
       {
         "mechanic": "fin_inventor",
         "tier": "intermediario",
         "accepted": [[6]],
         "reason": 0,
-        "explanation": "Ganho real · 3,02%. Compare os fatores antes de arredondar.",
+        "explanation": "No mês 6, o ganho real é de 3,02%. No mês 5, ainda era 2,51%.",
         "lesson": "Com a mesma taxa e o mesmo prazo, o saldo compra a mesma quantidade de cestas.",
-        "prediction": "Sim"
+        "prediction": "Ainda falta"
       },
       {
         "mechanic": "fin_inventor",
@@ -1342,7 +1328,7 @@
         "accepted": [[2, 0]],
         "reason": 1,
         "explanation": "Dados conferidos.",
-        "lesson": "3,02%. A razão dos fatores é cerca de 1,0302."
+        "lesson": "R$ 106,15 ÷ R$ 103,04 dá cerca de 1,0302: 1 cesta e mais 3 centésimos."
       }
     ]
   },
@@ -1356,7 +1342,7 @@
         "accepted": [[0, 1]],
         "reason": -1,
         "explanation": "B é o único plano que libera a tempo.",
-        "lesson": "Coloque os dois eventos na mesma linha do tempo."
+        "lesson": "O mês 6 passa do prazo. O plano B libera no próprio mês 4."
       },
       {
         "mechanic": "fin_inventor",
@@ -1364,7 +1350,7 @@
         "accepted": [[1, 0]],
         "reason": -1,
         "explanation": "A é o único plano que libera a tempo.",
-        "lesson": "Coloque os dois eventos na mesma linha do tempo.",
+        "lesson": "O plano B só libera no mês 8, depois do prazo.",
         "prediction": "Só um"
       },
       {
@@ -1373,7 +1359,7 @@
         "accepted": [[0, 2]],
         "reason": 0,
         "explanation": "Dados conferidos.",
-        "lesson": "A data passa a caber. Ainda pode haver perda de valor."
+        "lesson": "O dinheiro sai no mês 6, antes do mês 7."
       }
     ]
   },
@@ -1384,27 +1370,27 @@
       {
         "mechanic": "fin_inventor",
         "tier": "intermediario",
-        "accepted": [[2]],
+        "accepted": [[3]],
         "reason": -1,
-        "explanation": "2 pacotes custam R$ 28 com frete.",
-        "lesson": "Conte pacotes inteiros e cobre o frete uma única vez."
+        "explanation": "3 pacotes custam R$ 32 com frete.",
+        "lesson": "3 × 480 g = 1.440 g, exatamente o que a turma precisa."
       },
       {
         "mechanic": "fin_inventor",
         "tier": "intermediario",
-        "accepted": [[3]],
+        "accepted": [[5]],
         "reason": 1,
-        "explanation": "3 pacotes custam R$ 40 com frete.",
-        "lesson": "Dois pacotes de B atingem 1.600 g e economizam R$ 2, apesar da etiqueta maior.",
+        "explanation": "5 pacotes custam R$ 50 com frete.",
+        "lesson": "Dois pacotes de B dão 2.000 g e economizam R$ 4, apesar da etiqueta maior.",
         "prediction": "Não"
       },
       {
         "mechanic": "fin_inventor",
         "tier": "intermediario",
-        "accepted": [[0, 1]],
+        "accepted": [[1, 0]],
         "reason": 2,
-        "explanation": "Dados conferidos.",
-        "lesson": "Dois pacotes. O total com frete cai para R$ 28."
+        "explanation": "6 pacotes dão 2.880 g e não bastam. 7 dão 3.360 g e custam R$ 68.",
+        "lesson": "3.360 g − 3.300 g = 60 g."
       }
     ]
   },
@@ -1417,25 +1403,25 @@
         "tier": "intermediario",
         "accepted": [[6]],
         "reason": -1,
-        "explanation": "Retorno · 10%. A compra é a referência.",
-        "lesson": "A referência para o retorno é o preço inicial."
+        "explanation": "A venda por R$ 1.100 dá retorno de 10%.",
+        "lesson": "R$ 100 de ganho sobre R$ 1.000 são 10%."
       },
       {
         "mechanic": "fin_inventor",
         "tier": "intermediario",
         "accepted": [[2]],
-        "reason": 0,
-        "explanation": "Retorno · -10%. A compra é a referência.",
-        "lesson": "O credor tem um direito de cobrança. O sócio participa dos resultados e assume o risco de queda.",
-        "prediction": "Negativo"
+        "reason": 1,
+        "explanation": "A venda por R$ 900 dá perda de 10%.",
+        "lesson": "5% de R$ 600 são R$ 30. E R$ 600 − R$ 30 = R$ 570. A perda é sobre o preço de compra.",
+        "prediction": "Abaixo"
       },
       {
         "mechanic": "fin_inventor",
         "tier": "intermediario",
-        "accepted": [[1, 0]],
-        "reason": 1,
-        "explanation": "Dados conferidos.",
-        "lesson": "−10%, pois houve perda de R$ 100 sobre R$ 1.000."
+        "accepted": [[0, 1]],
+        "reason": 0,
+        "explanation": "O plano 1 perdeu R$ 300. O plano 2 perdeu R$ 150 e ganhou R$ 48: perda de R$ 102.",
+        "lesson": "O plano 1 ganharia R$ 300 e o 2, R$ 198. Dividir diminui o tombo e também o ganho grande."
       }
     ]
   }

@@ -1,4 +1,5 @@
 import type { FaiscaCatalogActivity, FaiscaCatalogRound } from './catalog'
+import { pecas, rodadaDoAno } from './explorador/ano-rodadas'
 import { EXPLORADOR_INTERMEDIARIO_STOPS } from './explorador-intermediario'
 import type { FaiscaCardOption, FaiscaGameConfig, FaiscaGameSolution } from './schemas'
 
@@ -13,10 +14,23 @@ import type { FaiscaCardOption, FaiscaGameConfig, FaiscaGameSolution } from './s
  */
 const round = (
   prompt: string,
-  hint: string,
+  /** A dica; com mais de uma parte na rodada, uma lista: a da primeira, a da segunda… */
+  hint: string | readonly string[],
   config: FaiscaGameConfig,
   solution: FaiscaGameSolution,
-): FaiscaCatalogRound => ({ prompt, hints: [hint], config, solution })
+): FaiscaCatalogRound => ({
+  prompt,
+  hints: typeof hint === 'string' ? [hint] : hint,
+  config,
+  solution,
+})
+
+/** Uma rodada com o quadro do conteúdo do ano, dentro de um jogo de 1 a 18. */
+const doAno = (
+  prompt: string,
+  hint: string | readonly string[],
+  { config, solution }: ReturnType<typeof rodadaDoAno>,
+) => round(prompt, hint, config, solution)
 
 const numbers = (...values: number[]): FaiscaCardOption[] =>
   values.map((value) => ({ kind: 'numero', value }))
@@ -39,41 +53,51 @@ export const EXPLORADOR_I2_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
     ...stop(5),
     slug: 'a-fita-do-metro-e-o-troco',
     rounds: [
-      round(
-        'Ponha as duas fitas no metro. As duas juntas chegam a 1 metro? Quanto falta?',
-        'Ponha a azul no zero e a rosa logo depois dela.',
-        {
-          mechanic: 'metro',
-          stage: 'objeto',
-          fitas: [
-            { cor: 'azul', cm: 45 },
-            { cor: 'rosa', cm: 38 },
-          ],
-          options: [17, 83, 27, 7],
-        },
-        {
-          mechanic: 'metro',
-          whys: whys(
-            [83, 'Oitenta e três é o que as fitas medem. Falta do 83 até o 100.'],
-            [27, 'Do 83 até o 90 são 7; do 90 até o 100, mais 10.'],
-            [7, 'Faltou o pedaço do 90 até o 100.'],
-          ),
-          explanation: 'Juntas medem 83. Do 83 até o 100 faltam 17 centímetros.',
-        },
+      doAno(
+        'Pague 7 reais e 50 centavos com estas notas e moedas.',
+        [
+          'Comece pela nota de 5 reais. Quanto ainda falta?',
+          'Junte 50 centavos e mais 50 centavos. Quanto dá?',
+        ],
+        rodadaDoAno(
+          {
+            tipo: 'medidas',
+            desenho: 'dinheiro',
+            alvo: 750,
+            rotulo: '7 reais e 50 centavos',
+            pecas: pecas(
+              [500, '5 reais'],
+              [200, '2 reais'],
+              [100, '1 real'],
+              [50, '50 centavos'],
+              [25, '25 centavos'],
+            ),
+          },
+          'Isso! 100 centavos formam 1 real: são 2 moedas de 50 centavos.',
+          {
+            depois: 'Quantas moedas de 50 centavos formam 1 real?',
+            cartas: [
+              ['2', ''],
+              ['4', 'Quatro são as moedas de 25 centavos.'],
+              ['50', 'Cinquenta é o valor de uma moeda. Conte as moedas.'],
+            ],
+          },
+        ),
       ),
       round(
-        'O lanche custa 37 reais. A Debinha pagou com 50. O Dedé, no caixa, deu 23 de troco. Está certo?',
+        'O lanche custa 37 reais. A Debinha pagou com 50. O Dedé, no caixa, deu 13 de troco. Está certo?',
         'Complete primeiro até o 40.',
         {
           mechanic: 'metro',
           stage: 'desenho',
           troco: { preco: 37, pago: 50 },
-          placa: { quem: 'dede', texto: 'o troco é 23 reais.' },
+          placa: { quem: 'dede', texto: 'o troco é 13 reais.' },
         },
         {
           mechanic: 'metro',
-          porque: 'Conte do 37 até o 50 com as moedas.',
-          explanation: 'Três até o 40, dez até o 50: o troco é 13 reais, não 23.',
+          porque: 'Isso! Agora mostre: conte do 37 até o 50 com as moedas.',
+          falaCerta: true,
+          explanation: 'Três até o 40, dez até o 50: o troco é 13 reais. O Dedé acertou!',
         },
       ),
       round(
@@ -96,7 +120,7 @@ export const EXPLORADOR_I2_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
             reasons: reasons(
               'Fez 335 menos 3. Mas 3 metros são 300 centímetros!',
               '',
-              'De 300 até 335 são 35.',
+              'De 335 até 400 são 65. Mas 3 metros são 300 centímetros.',
               'Somou. A pergunta é quanto uma tem a mais.',
               'Olhou só o último algarismo.',
             ),
@@ -257,7 +281,10 @@ export const EXPLORADOR_I2_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
     rounds: [
       round(
         'Ponha cada ficha na tabela: a camiseta diz a turma, a fruta diz a coluna.',
-        'Some cada coluna antes de comparar.',
+        [
+          'Olhe a camiseta para achar a turma. Depois procure a coluna da fruta.',
+          'Some cada coluna antes de comparar.',
+        ],
         {
           mechanic: 'pesquisa',
           stage: 'objeto',

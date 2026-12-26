@@ -9,7 +9,7 @@ Toda tela passa por esta lista antes de ser mostrada.
 5. A mesma voz do começo ao fim. Sem a voz do Zappy pronta, não há Ouvir.
 6. Um desenho para cada significado.
 7. Texto inteiro: sem corte, sem reticências no nome de parada, aula ou criação.
-8. Alvo de 44 ou mais.
+8. Alvo de 44 ou mais. A exceção é a peça pequena que vem em fileira, como a tinta da paleta e a parada do mapa no celular: 36 ou mais, com respiro em volta.
 9. Contraste de 4,5 para 1 no texto e de 3 para 1 em ícone, contorno e título grande.
 10. Nada escondido atrás de outra coisa: alça, opções e avisos não cobrem botão nem desenho.
 11. A tela é usada inteira. Uma criação aberta vai de borda a borda.

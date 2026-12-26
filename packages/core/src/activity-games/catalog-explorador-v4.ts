@@ -1,4 +1,5 @@
 import type { FaiscaCatalogActivity, FaiscaCatalogRound } from './catalog'
+import { rodadaDoAno, textos } from './explorador/ano-rodadas'
 import { EXPLORADOR_AVANCADO_STOPS } from './explorador-avancado'
 import type { FaiscaCardOption, FaiscaGameConfig, FaiscaGameSolution } from './schemas'
 
@@ -13,10 +14,23 @@ import type { FaiscaCardOption, FaiscaGameConfig, FaiscaGameSolution } from './s
  */
 const round = (
   prompt: string,
-  hint: string,
+  /** A dica; com mais de uma parte na rodada, uma lista: a da primeira, a da segunda… */
+  hint: string | readonly string[],
   config: FaiscaGameConfig,
   solution: FaiscaGameSolution,
-): FaiscaCatalogRound => ({ prompt, hints: [hint], config, solution })
+): FaiscaCatalogRound => ({
+  prompt,
+  hints: typeof hint === 'string' ? [hint] : hint,
+  config,
+  solution,
+})
+
+/** Uma rodada com o quadro do conteúdo do ano, dentro de um jogo de 1 a 18. */
+const doAno = (
+  prompt: string,
+  hint: string | readonly string[],
+  { config, solution }: ReturnType<typeof rodadaDoAno>,
+) => round(prompt, hint, config, solution)
 
 const numbers = (...values: number[]): FaiscaCardOption[] =>
   values.map((value) => ({ kind: 'numero', value }))
@@ -42,7 +56,7 @@ export const EXPLORADOR_V4_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
     rounds: [
       round(
         'A Debinha quer 3 numa caixa. O Dedé diz: com 10 bolinhas, sempre uma caixa fica com 3. Vale sempre?',
-        'Ponha 2 em cada caixa.',
+        ['Ponha 2 em cada caixa.', 'Com 2 em cada caixa, quantas bolinhas cabem? E a próxima?'],
         {
           mechanic: 'piorcaso',
           stage: 'objeto',
@@ -136,7 +150,7 @@ export const EXPLORADOR_V4_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
           card: {
             answer: 1,
             reasons: [
-              'Com 9 já garante: 4 e 4 mais uma.',
+              'Dez garante, mas dá com menos. A pergunta é o mínimo.',
               '',
               'Com 8 dá 4 e 4: nenhuma tem 5.',
               'Com 5 dá 3 e 2.',
@@ -153,7 +167,10 @@ export const EXPLORADOR_V4_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
     rounds: [
       round(
         'No quintal há 5 animais e 14 patas. Toque para trocar galinha e cachorro. Quantos cachorros?',
-        'Comece com todas galinhas: 10 patas.',
+        [
+          'Comece com todas galinhas: 10 patas.',
+          'Troque uma galinha por um cachorro. O que muda nas patas?',
+        ],
         {
           mechanic: 'provar',
           stage: 'objeto',
@@ -179,7 +196,10 @@ export const EXPLORADOR_V4_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
       ),
       round(
         'A Debinha diz: todo cartão triangular é listrado. Vale sempre?',
-        'Só os triângulos podem derrubar a frase.',
+        [
+          'Só os triângulos podem derrubar a frase.',
+          'Quantos cartões bastam para a frase deixar de valer?',
+        ],
         {
           mechanic: 'provar',
           stage: 'desenho',
@@ -223,34 +243,39 @@ export const EXPLORADOR_V4_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
           explanation: 'Um caso derruba o “todo”. Não precisa que todos sejam lisos!',
         },
       ),
-      round(
-        'Dois irmãos têm juntos 12 anos. Um tem 4 anos a mais que o outro. Quantos anos tem o mais novo?',
-        'Tire os 4 a mais: os 8 que sobram se dividem em 2.',
-        {
-          mechanic: 'provar',
-          stage: 'brinquedo',
-          total: 12,
-          diferenca: 4,
-          card: {
-            options: numbers(6, 8, 4, 2, 5),
-            toyPrompt:
-              'Mude a idade do mais novo. O mais velho tem sempre 4 a mais. Quando juntos dão 12?',
+      doAno(
+        'O Dedé somou dois números ímpares. Como é o resultado?',
+        'Teste com números pequenos: 1 mais 1, 3 mais 1, 3 mais 5.',
+        rodadaDoAno(
+          {
+            tipo: 'separar',
+            itens: textos('3 + 5', '7 + 1', '9 + 3', '1 + 1'),
+            destinos: textos('par', 'ímpar'),
           },
-        },
-        {
-          mechanic: 'provar',
-          explanation: 'Isso! O mais novo tem 4 e o mais velho, 8.',
-          card: {
-            answer: 2,
-            reasons: [
-              '6 e 6 somam 12, mas aí ninguém é mais velho.',
-              '8 é o mais velho.',
-              '',
-              'Com 2 e 6 a diferença é 4, mas somam só 8.',
-              '5 e 7 somam 12, mas a diferença é 2.',
+          'Isso! Cada ímpar tem um que sobra dos pares. Juntando os dois que sobram, forma mais um par.',
+          {
+            certo: [0, 0, 0, 0],
+            porItem: [
+              '3 mais 5 são 8. Dá para formar pares sem sobrar?',
+              '7 mais 1 são 8. Dá para formar pares sem sobrar?',
+              '9 mais 3 são 12. Dá para formar pares sem sobrar?',
+              '1 mais 1 são 2. É um par.',
             ],
+            cartao: {
+              brinquedo: 'Faça cada conta e leve para par ou para ímpar.',
+              opcoes: [
+                ['sempre ímpar', '3 mais 5 são 8. O 8 é par.'],
+                [
+                  'às vezes par, às vezes ímpar',
+                  'Procure uma soma de dois ímpares que dê ímpar. Achou?',
+                ],
+                ['sempre maior que 10', '1 mais 1 são 2.'],
+                ['sempre par', ''],
+                ['sempre 8', '9 mais 3 são 12.'],
+              ],
+            },
           },
-        },
+        ),
       ),
     ],
   },
@@ -259,8 +284,11 @@ export const EXPLORADOR_V4_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
     ...stop(15, 'o-resto-que-nao-pode'),
     rounds: [
       round(
-        'São 15 balas em pratinhos de 3. O Dedé diz: 4 pratos de 3 e sobram 3. Pronto, terminei. Vale sempre?',
-        'As balas soltas dão para mais um prato?',
+        'São 15 balas em pratinhos de 3. O Dedé diz: 4 pratos de 3 e sobram 3. Pronto, terminei. Está certo?',
+        [
+          'As balas soltas dão para mais um prato?',
+          'Cada prato leva 3. O que dá para fazer com 3 soltas?',
+        ],
         {
           mechanic: 'resto',
           stage: 'objeto',
@@ -269,8 +297,6 @@ export const EXPLORADOR_V4_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
           placa: {
             quem: 'dede',
             texto: '4 pratos de 3 e sobram 3. Pronto, terminei.',
-            sim: 'Vale sempre',
-            nao: 'Não vale',
           },
           opcoes: [
             { pratos: 5, sobram: 0 },
@@ -317,7 +343,7 @@ export const EXPLORADOR_V4_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
       ),
       round(
         'Grupos de 5. Mude o total de balas e guarde o resto. Quais restos podem sobrar?',
-        'Mude o total de um em um e veja as soltas.',
+        ['Mude o total de um em um e veja as soltas.', 'Junte 5 balas soltas. O que elas formam?'],
         {
           mechanic: 'resto',
           stage: 'desenho',
@@ -382,7 +408,10 @@ export const EXPLORADOR_V4_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
     rounds: [
       round(
         'Meça a fita: toque em Medir com pequenos e em Medir com grandes.',
-        'Ponha um bloco grande sobre os pequenos.',
+        [
+          'Ponha um bloco grande sobre os pequenos.',
+          'Veja quantos pequenos cabem em um grande. Depois conte para todos os grandes.',
+        ],
         {
           mechanic: 'unidade',
           stage: 'objeto',
@@ -411,8 +440,11 @@ export const EXPLORADOR_V4_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
         },
       ),
       round(
-        'A leva 8 copinhos; B, 5 canecas. A Debinha diz: a que leva mais medidas é sempre maior. Vale sempre?',
-        'Para comparar, meça as duas com o mesmo copinho.',
+        'A jarra A leva 8 copinhos. A jarra B leva 5 canecas de 3 copinhos. A Debinha diz: a B é maior. Está certo?',
+        [
+          'Para comparar, meça as duas com o mesmo copinho.',
+          'O que leva mais: a caneca ou o copinho?',
+        ],
         {
           mechanic: 'unidade',
           stage: 'desenho',
@@ -421,9 +453,7 @@ export const EXPLORADOR_V4_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
           porCaneca: 3,
           placa: {
             quem: 'debinha',
-            texto: 'a jarra que leva mais medidas é sempre a maior.',
-            sim: 'Vale sempre',
-            nao: 'Não vale',
+            texto: 'cada caneca vale 3 copinhos, então a jarra B é a maior.',
           },
           porque: {
             pergunta: 'Por que a B é maior, se levou menos medidas?',
@@ -436,7 +466,8 @@ export const EXPLORADOR_V4_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
         },
         {
           mechanic: 'unidade',
-          agree: 'Será? Encha as duas com o mesmo copinho.',
+          agree: 'Isso! Agora mostre: despeje as canecas em copinhos.',
+          falaCerta: true,
           porque: {
             certo: 1,
             falas: [

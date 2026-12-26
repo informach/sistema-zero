@@ -1,0 +1,1 @@
+[engaging, conversational voice] Um caminho na malha dá 2 passos para a direita e 2 para cima, em qualquer ordem. Quantos caminhos diferentes existem?

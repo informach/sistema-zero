@@ -318,7 +318,7 @@ test('o agregado soma os enganos por tipo e as autonotas, nunca o processo', () 
 
 test('o plano pede ao menos uma mudança e só aceita as metas da prova', () => {
   expect(ActivityAssessmentPlanInputSchema.safeParse({}).success).toBe(false)
-  expect(ActivityAssessmentPlanInputSchema.safeParse({ goalMinutes: 40 }).success).toBe(false)
+  expect(ActivityAssessmentPlanInputSchema.safeParse({ goalMinutes: 50 }).success).toBe(false)
   expect(
     ActivityAssessmentPlanInputSchema.safeParse({ strategy: 'two_passes', goalMinutes: 45 })
       .success,

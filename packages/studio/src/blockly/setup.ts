@@ -23,6 +23,7 @@ import { registerSafeDomAttributeExtension } from './blocks/safeDomAttributeExte
 import { registerSafeDomElementExtensions } from './blocks/safeDomElementExtension'
 import { patchContextMenuWords } from './contextMenuWords'
 import { patchDeleteContextMenus } from './deleteContextMenu'
+import { registerDrawerCategory } from './drawerCategory'
 import { EXTENSION_SINGLE_AREA_FRAME_TYPES } from './extensionAreas'
 import { registerExtensionWorkspaceSerializers } from './extensionWorkspaceData'
 import { registerFieldActorPicker } from './fields/FieldActorPicker'
@@ -358,6 +359,7 @@ export function ensureBlocklyInitialized(): void {
   registerCoreBlocks()
   // Sobrescreve os textos em inglês da categoria de busca por PT-BR.
   registerPtSearchCategory()
+  registerDrawerCategory()
   registerOrganizeContextMenu()
   registerScreenshotContextMenu()
   registerCopyBlocksContextMenu()

@@ -1,22 +1,19 @@
 import type { GamificationMeView } from '@/lib/types'
 
 /**
- * Subtítulo do menu/rodapé do avatar (sidebar do desktop, dropdown e top bar do
- * mobile). DECISÃO 06/2026: no Kids NÃO mostramos o e-mail do responsável na área
- * da criança — no lugar vai a colocação no ranking + XP (motiva e não vaza o
- * contato dos pais). Fallbacks: sem ranking (poucos alunos na vitrine) → só XP;
- * sem gamificação (best-effort 401) → rótulo neutro; sessão da CONTA (raro dentro
- * do app — o gate de perfil manda escolher um) → `null` (a UI esconde a linha).
+ * As linhas embaixo do nome no menu da conta: a faixa, o XP e o lugar no ranking. Nunca o e-mail do
+ * responsável (decisão de 06/2026). A leitura que falhou só tira os números.
  */
-export function profileMenuSubtitle(
+export function linhasDoPerfil(
   gamification: GamificationMeView | null,
-  isProfile: boolean,
-): string | null {
-  if (!isProfile) return null
-  if (!gamification) return 'Perfil de estudo'
-  const xpLabel = `${gamification.xp} XP`
-  const position = gamification.ranking?.position
-  return position ? `${position}º no ranking · ${xpLabel}` : xpLabel
+  faixa: string | null,
+): string[] {
+  const xp = gamification ? `${gamification.xp.toLocaleString('pt-BR')} XP` : null
+  const lugar = gamification?.ranking?.position
+  return [
+    [faixa, xp].filter(Boolean).join(', ') || 'Perfil de estudo',
+    ...(lugar ? [`${lugar}º no ranking`] : []),
+  ]
 }
 
 /**

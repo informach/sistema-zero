@@ -3,8 +3,9 @@
 import type { CSSProperties, ReactNode } from 'react'
 import { FONTE_BALOO } from '../games/explorador/m1-pecas'
 import type { Correcao, Questao } from './modelo'
-import { textoDosPontos } from './modelo'
+import { alternativasCompridas, chaveDoTreino, rotuloDaMissao, textoDosPontos } from './modelo'
 import { rotuloDoTreino } from './modelo-construtor'
+import type { AcaoDaProva } from './outra-prova'
 import { DedeEDebinha } from './pecas'
 import {
   Bolinha,
@@ -17,6 +18,7 @@ import {
   SOMBRA_BRANCA,
   TecladoDeNumero,
 } from './pecas-construtor'
+import { rotuloDoJogo } from './treino-computacao'
 
 /**
  * As telas da casca do Construtor (canvas do simulado do Construtor, 17/12/2026): abertura, a
@@ -58,13 +60,16 @@ export function TelaInicioDoConstrutor({
   cartoes,
   relogio,
   acao,
+  outraProva,
   mensagem,
 }: Readonly<{
   retrato: boolean
   subtitulo: string
   cartoes: readonly (readonly [string, string])[]
   relogio: string
-  acao: Readonly<{ rotulo: string; onClick: () => void; disabled?: boolean }> | null
+  acao: AcaoDaProva | null
+  /** A prova já entregue: refazer, ou a outra forma, ao lado de "Ver o resultado". */
+  outraProva?: AcaoDaProva | null
   mensagem?: string | null
 }>) {
   const lista = (
@@ -93,7 +98,7 @@ export function TelaInicioDoConstrutor({
     </p>
   ) : null
   const botao = acao ? (
-    <div className="flex">
+    <div className="flex flex-wrap items-center" style={{ gap: 14 }}>
       <BotaoC
         onClick={acao.onClick}
         disabled={acao.disabled}
@@ -103,6 +108,18 @@ export function TelaInicioDoConstrutor({
       >
         {acao.rotulo}
       </BotaoC>
+      {outraProva ? (
+        <BotaoC
+          tipo="branco"
+          onClick={outraProva.onClick}
+          disabled={outraProva.disabled}
+          altura={64}
+          fonte={22}
+          largura={retrato ? '100%' : undefined}
+        >
+          {outraProva.rotulo}
+        </BotaoC>
+      ) : null}
     </div>
   ) : null
   return (
@@ -171,14 +188,18 @@ function Letra({ letra, cor, tamanho }: Readonly<{ letra: string; cor: string; t
   )
 }
 
-function TextoDaAlternativa({ texto, fonte }: Readonly<{ texto: string; fonte: number }>) {
+function TextoDaAlternativa({
+  texto,
+  fonte,
+  compridas,
+}: Readonly<{ texto: string; fonte: number; compridas: boolean }>) {
   return (
     <span
       aria-hidden="true"
       style={{
         fontFamily: FONTE_BALOO,
         fontWeight: 800,
-        fontSize: texto.length > 22 ? Math.round(fonte * 0.78) : fonte,
+        fontSize: compridas ? Math.round(fonte * 0.78) : fonte,
         lineHeight: 1.1,
         color: C.tinta,
         overflowWrap: 'anywhere',
@@ -218,6 +239,7 @@ export function TelaQuestaoDoConstrutor({
       />
     </>
   )
+  const compridas = alternativasCompridas(questao)
   const figura = (
     <FiguraDaQuestao
       key={questao.stepId}
@@ -268,7 +290,11 @@ export function TelaQuestaoDoConstrutor({
               cor={sel ? C.acao : C.tinta}
               tamanho={retrato ? 32 : 42}
             />
-            <TextoDaAlternativa texto={alternativa.label} fonte={retrato ? 20 : 26} />
+            <TextoDaAlternativa
+              texto={alternativa.label}
+              fonte={retrato ? 20 : 26}
+              compridas={compridas}
+            />
           </button>
         )
       })}
@@ -523,6 +549,7 @@ export function TelaResultadoDoConstrutor({
   correcao,
   treinos,
   onVer,
+  outraProva,
 }: Readonly<{
   retrato: boolean
   total: number
@@ -531,6 +558,7 @@ export function TelaResultadoDoConstrutor({
   /** As linhas do "Vale treinar". */
   treinos: readonly string[]
   onVer: (i?: number) => void
+  outraProva?: AcaoDaProva | null
 }>) {
   const pontosDaProva = textoDosPontos(correcao)
   return (
@@ -590,7 +618,7 @@ export function TelaResultadoDoConstrutor({
         ))}
       </div>
       <div className="flex-1" />
-      <div className="flex">
+      <div className="flex flex-wrap items-center" style={{ gap: 14 }}>
         <BotaoC
           onClick={() => onVer()}
           altura={60}
@@ -599,6 +627,18 @@ export function TelaResultadoDoConstrutor({
         >
           Ver a correção
         </BotaoC>
+        {outraProva ? (
+          <BotaoC
+            tipo="branco"
+            onClick={outraProva.onClick}
+            disabled={outraProva.disabled}
+            altura={60}
+            fonte={20}
+            largura={retrato ? '100%' : undefined}
+          >
+            {outraProva.rotulo}
+          </BotaoC>
+        ) : null}
       </div>
     </div>
   )
@@ -611,6 +651,7 @@ export function AlternativasCorrigidas({
   correcao,
   retrato,
 }: Readonly<{ questao: Questao; correcao: Correcao; retrato: boolean }>) {
+  const compridas = alternativasCompridas(questao)
   return (
     <ul
       aria-label="Alternativas"
@@ -640,7 +681,11 @@ export function AlternativasCorrigidas({
             }}
           >
             <Letra letra={alternativa.letra} cor={C.tinta} tamanho={retrato ? 28 : 34} />
-            <TextoDaAlternativa texto={alternativa.label} fonte={retrato ? 18 : 22} />
+            <TextoDaAlternativa
+              texto={alternativa.label}
+              fonte={retrato ? 18 : 22}
+              compridas={compridas}
+            />
             <span className="flex-1" />
             <span
               aria-hidden="true"
@@ -728,7 +773,7 @@ export function TelaCorrecaoDoConstrutor({
           {correcao.comoPensar}
         </span>
       ) : null}
-      {treino && correcao.aula !== null ? (
+      {treino && chaveDoTreino(correcao) ? (
         <button
           type="button"
           onClick={() => onTreinar(treino)}
@@ -745,7 +790,11 @@ export function TelaCorrecaoDoConstrutor({
             color: C.acaoEscura,
           }}
         >
-          {rotuloDoTreino(correcao.aula)}
+          {correcao.jogo
+            ? rotuloDoJogo(correcao.jogo)
+            : correcao.missao
+              ? rotuloDaMissao(correcao.missao)
+              : rotuloDoTreino(correcao.aula as number)}
         </button>
       ) : null}
     </div>

@@ -6,9 +6,14 @@
   "contentVersion": 2,
   "library": {
     "slug": "educacao-financeira-realizador-responsaveis-basico",
-    "title": "Educação financeira • Pais • basico",
+    "title": "Educação financeira • Famílias • Básico",
     "description": "Autoria Sistema Zero. Preparação e retomadas com dificuldade relativa à faixa. Importação cria rascunhos; publicação é uma etapa distinta.",
-    "curriculumFramework": null
+    "curriculumFramework": null,
+    "learner": {
+      "title": "Conversas sobre Dinheiro",
+      "invitation": "Situações de casa para falar de dinheiro sem vergonha nem obrigação.",
+      "label": "Para a família · 1 de 3"
+    }
   },
   "activities": [
     {

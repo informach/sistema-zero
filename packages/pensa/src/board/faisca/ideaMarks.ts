@@ -1,5 +1,5 @@
 import { pensaIdeaName } from '@sistemazero/core/parent-controls/guardian-studio-games'
-import { useCaixaDosTirados } from '@sistemazero/ui/creator-gallery-band-caixa'
+import { useCaixaDosTirados } from '@sistemazero/ui/kids/galeria/caixa'
 import { useCallback, useEffect, useRef } from 'react'
 import type { PensaIdeaMarks } from '../../core/types'
 

@@ -1,4 +1,4 @@
-import { type ParteDaAula, partesDaAula } from '@/components/kids/explorador/explorador-parts'
+import { type ParteDaAula, partesDaAula } from '@/lib/partes-da-aula'
 import { shell } from './shell-context'
 
 /**

@@ -1,6 +1,7 @@
 import { useCreatorPresentation } from '@sistemazero/ui/creator-presentation'
+import { LugarDoPainel } from '@sistemazero/ui/kids'
 import type { JSX } from 'react'
-import { lazy, Suspense, useId, useRef } from 'react'
+import { lazy, Suspense, useId, useRef, useState } from 'react'
 import { Panel, PanelGroup, PanelResizeHandle } from 'react-resizable-panels'
 import { useShallow } from 'zustand/react/shallow'
 import { ErrorBoundary } from '#ui'
@@ -94,6 +95,13 @@ export function Shell({
   // tiers de layout (isNarrow/isCompact) para a Topbar e o branch wide/narrow.
   const rootRef = useRef<HTMLDivElement>(null)
   const layout = useStudioWidth(rootRef)
+  // "Mais opções" (`BarraDaFaixa`) e a ajuda da plataforma abrem aqui, no lugar do jogo.
+  const [lugarDoPainel, setLugarDoPainel] = useState<HTMLElement | null>(null)
+  const painelAoLado = (
+    <div ref={setLugarDoPainel} className="sz-lugar-do-painel">
+      <LugarDoPainel />
+    </div>
+  )
 
   if (!hasProject) return <div />
 
@@ -119,7 +127,6 @@ export function Shell({
             Studio só ganhar tamanho depois (ex.: montado oculto). */}
           {layout.width > 0 && (
             <>
-              {config.faisca ? <FaiscaTabletNotice narrow={layout.isNarrow} /> : null}
               {speechRecorder && recordedSpeech ? (
                 <SpeechRecorderDialog
                   onClose={() => uiApi.setState({ speechRecorder: null })}
@@ -130,6 +137,7 @@ export function Shell({
                 onExit={onExit}
                 onPromoteToPro={onPromoteToPro}
                 canToggleTheme={canToggleTheme}
+                lugarDoPainel={lugarDoPainel}
               />
               {isPro ? (
                 <ProTutorDockContext.Provider
@@ -147,17 +155,28 @@ export function Shell({
                   </main>
                 </ProTutorDockContext.Provider>
               ) : layout.isNarrow ? (
-                <NarrowLayout projectMode={projectMode} projectId={projectId} />
+                <NarrowLayout
+                  projectMode={projectMode}
+                  projectId={projectId}
+                  aoLado={
+                    <>
+                      {config.faisca ? <FaiscaTabletNotice /> : null}
+                      {painelAoLado}
+                    </>
+                  }
+                />
               ) : classicDock ? (
-                <main className="flex min-h-0 flex-1 flex-col">
+                <main className="relative flex min-h-0 flex-1 flex-col">
                   <div key={projectId} className="min-h-0 w-full flex-1">
                     <ModeArea projectMode={projectMode} projectId={projectId} />
                   </div>
                   {/* Some sozinha onde não tem aba (Faísca e, nos blocos, Explorador). */}
                   <ClassicDock />
+                  {painelAoLado}
                 </main>
               ) : (
-                <main className="flex min-h-0 flex-1 flex-col">
+                <main className="relative flex min-h-0 flex-1 flex-col">
+                  {painelAoLado}
                   <PanelGroup
                     direction="vertical"
                     className="h-full w-full"
@@ -225,7 +244,10 @@ export function Shell({
               {/* ⚠️ O tutor vai SEMPRE embrulhado: um erro do Zappy não pode
                 derrubar o Estúdio (ver ZappyPanelBoundary.tsx). */}
               {!isPro && (
-                <ZappyPanelBoundary onError={(error) => onRenderError?.('zappy', error)} />
+                <ZappyPanelBoundary
+                  lugar={lugarDoPainel}
+                  onError={(error) => onRenderError?.('zappy', error)}
+                />
               )}
             </>
           )}

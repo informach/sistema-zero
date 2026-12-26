@@ -4,10 +4,9 @@ import { cenaVivaModeForBand } from '@sistemazero/member-shell/lib/cena-viva-ban
 import { learnerToolsForSession } from '@sistemazero/member-shell/lib/learner-tools'
 import { isVoiceInputConfigured } from '@sistemazero/member-shell/server/voice-transcribe'
 import { notFound } from 'next/navigation'
-import { ArquitetoAulaTrancada } from '@/components/kids/arquiteto/arquiteto-curso'
+import { AulaTrancada } from '@/components/kids/aula/trancada'
 import { KidsBand } from '@/components/kids/kids-band'
-import { AulaTrancadaDoExplorador, KidsLockedLesson } from '@/components/kids/kids-locked-lesson'
-import { bandTheme, bandVisual } from '@/lib/band-visual'
+import { aulaTrancada, modulosDoCurso } from '@/lib/curso'
 import { getEnv } from '@/lib/env'
 import { rankingShownFor } from '@/lib/gamification-label'
 import { studioRecordedSpeechAllowed } from '@/lib/recorded-speech'
@@ -20,7 +19,6 @@ import {
   getMyCourse,
 } from '@/server/members'
 import { messageVoiceFor } from '@/server/message-voice'
-import { getKidsPlatformContext } from '@/server/platform-context'
 import { getPlatformPreferences } from '@/server/platform-preferences'
 import { getSession } from '@/server/session'
 import { shell } from '@/server/shell-context'
@@ -45,57 +43,20 @@ export default async function LessonPage({
 
   // Aula travada pela trava sequencial (members → 423): recado kids, não erro.
   if (lessonRes.status === 423) {
-    const platform = await getKidsPlatformContext()
-    if (bandVisual(platform.presentationBand) === 'explorador' && course.viewMode === 'study') {
-      const aulas = course.modules.flatMap((module) => module.lessons)
-      const posicao = aulas.findIndex((aula) => aula.id === lessonId)
-      // A que a criança pode fazer agora: a primeira aberta que ainda falta.
-      const antes = aulas.findIndex((aula) => !aula.completed && !aula.locked)
-      const abre = aulas[antes]
-      const courseHref = `/cursos/${encodeURIComponent(course.slug)}`
-      return (
-        <KidsBand tone="creme" innerClassName="pt-6 md:pt-8">
-          <AulaTrancadaDoExplorador
-            courseHref={courseHref}
-            courseTitle={course.title}
-            numero={posicao >= 0 ? posicao + 1 : null}
-            anterior={
-              abre && antes < posicao
-                ? { numero: antes + 1, href: `${courseHref}/aulas/${encodeURIComponent(abre.id)}` }
-                : null
-            }
-          />
-        </KidsBand>
-      )
-    }
-    if (bandTheme(platform.presentationBand) === 'arquiteto' && course.viewMode === 'study') {
-      // A aula que abre esta: a mais próxima antes dela que ainda falta e já está aberta.
-      const aulas = course.modules.flatMap((module) => module.lessons)
-      const posicao = aulas.findIndex((aula) => aula.id === lessonId)
-      const anterior =
-        aulas
-          .slice(0, Math.max(0, posicao))
-          .reverse()
-          .find((aula) => !aula.completed && !aula.locked) ?? null
-      const courseHref = `/cursos/${encodeURIComponent(course.slug)}`
-      return (
-        <KidsBand tone="creme" innerClassName="pt-6 md:pt-8">
-          <ArquitetoAulaTrancada
-            courseHref={courseHref}
-            courseTitle={course.title}
-            anterior={
-              anterior
-                ? {
-                    titulo: anterior.title,
-                    href: `${courseHref}/aulas/${encodeURIComponent(anterior.id)}`,
-                  }
-                : null
-            }
-          />
-        </KidsBand>
-      )
-    }
-    return <KidsLockedLesson courseSlug={course.slug} />
+    const href = `/cursos/${encodeURIComponent(course.slug)}`
+    const { aula, antes } =
+      course.viewMode === 'study'
+        ? aulaTrancada(modulosDoCurso(course), lessonId)
+        : { aula: null, antes: null }
+    return (
+      <KidsBand tone="creme" innerClassName="flex flex-col gap-(--fx-vao)">
+        <AulaTrancada
+          curso={{ href, titulo: course.title, capa: course.coverImageUrl }}
+          aula={aula}
+          antes={antes ? { ...antes, href: `${href}/aulas/${encodeURIComponent(antes.id)}` } : null}
+        />
+      </KidsBand>
+    )
   }
   if (lessonRes.status === 404) notFound()
   if (lessonRes.status !== 200 || !lessonRes.body) throw new Error('Falha ao carregar a aula')

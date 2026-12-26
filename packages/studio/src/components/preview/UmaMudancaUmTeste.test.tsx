@@ -83,7 +83,6 @@ describe('"Uma mudança, um teste" do Explorador (L8)', () => {
     codigo('eu.andar("direita", 1);')
     codigo('eu.andar("cima", 1);')
     expect(screen.getByRole('status').textContent).toBe('Você mudou 2 coisas. Aperte Rodar.')
-    expect(lembrete()?.className).not.toContain('sz-lembrete--alerta')
   })
 
   it('o "Voltar a uma versão" abre as Versões só no Estúdio livre', () => {

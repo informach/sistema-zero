@@ -73,63 +73,63 @@
     "id": "06ee7dfb-c1f1-5343-a299-e8bf3afb7b4a",
     "atividade": "Contar sem repetir e sem esquecer",
     "etapa": 0,
-    "tipo": "justification",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "06ee7dfb-c1f1-5343-a299-e8bf3afb7b4a",
     "atividade": "Contar sem repetir e sem esquecer",
     "etapa": 1,
-    "tipo": "justification",
+    "tipo": "choice",
     "transferencia": false
   },
   {
     "id": "06ee7dfb-c1f1-5343-a299-e8bf3afb7b4a",
     "atividade": "Contar sem repetir e sem esquecer",
     "etapa": 2,
-    "tipo": "justification",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "056a85b2-4228-57f2-a30f-83d562b21b82",
     "atividade": "Contar com restrições",
     "etapa": 0,
-    "tipo": "choice",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "056a85b2-4228-57f2-a30f-83d562b21b82",
     "atividade": "Contar com restrições",
     "etapa": 1,
-    "tipo": "choice",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "056a85b2-4228-57f2-a30f-83d562b21b82",
     "atividade": "Contar com restrições",
     "etapa": 2,
-    "tipo": "choice",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "056a85b2-4228-57f2-a30f-83d562b21b82",
     "atividade": "Contar com restrições",
     "etapa": 3,
-    "tipo": "choice",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "056a85b2-4228-57f2-a30f-83d562b21b82",
     "atividade": "Contar com restrições",
     "etapa": 4,
-    "tipo": "choice",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "056a85b2-4228-57f2-a30f-83d562b21b82",
     "atividade": "Contar com restrições",
     "etapa": 5,
-    "tipo": "choice",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
@@ -150,7 +150,7 @@
     "id": "056a85b2-4228-57f2-a30f-83d562b21b82",
     "atividade": "Contar com restrições",
     "etapa": 8,
-    "tipo": "ordering",
+    "tipo": "choice",
     "transferencia": false
   },
   {
@@ -162,58 +162,58 @@
   },
   {
     "id": "c5c89a61-ed80-5d8d-8e30-503d31a8b956",
-    "atividade": "Avançado · Desafio 34",
+    "atividade": "AB e BA contam separado",
     "etapa": 0,
-    "tipo": "justification",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "95c1ce61-6042-5459-ba62-4061863ac3d4",
-    "atividade": "Avançado · Desafio 35",
+    "atividade": "Sete letras formando duplas",
     "etapa": 0,
-    "tipo": "justification",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "a20a38f3-22ff-515b-aad3-8b97ea16a291",
-    "atividade": "Avançado · Desafio 36",
+    "atividade": "Oito letras, códigos de duas",
     "etapa": 0,
-    "tipo": "justification",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "0c2398b2-f072-5ee2-a4e1-e7d3f94eeccd",
-    "atividade": "Avançado · Desafio 37",
+    "atividade": "AB e BA contam juntos",
     "etapa": 0,
-    "tipo": "justification",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "5eaf5bd8-1ce2-590b-8a94-5cf005818535",
-    "atividade": "Avançado · Desafio 54",
+    "atividade": "Zero, quatro e cinco",
     "etapa": 0,
-    "tipo": "justification",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "69633530-f368-5ac3-b535-f2eb45c7979e",
-    "atividade": "Avançado · Desafio 55",
+    "atividade": "O menor de três algarismos",
     "etapa": 0,
-    "tipo": "justification",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "e8689413-b1fc-58ed-b567-f42258c2b80b",
-    "atividade": "Avançado · Desafio 56",
+    "atividade": "Só valem os pares",
     "etapa": 0,
-    "tipo": "justification",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "1fdfdd69-d741-5927-9a17-012b2e8fffea",
-    "atividade": "Avançado · Desafio 57",
+    "atividade": "Maior número, nada repetido",
     "etapa": 0,
-    "tipo": "justification",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
@@ -232,21 +232,21 @@
   },
   {
     "id": "44d09dcb-cab9-5c2b-9dad-e821ebd3d212",
-    "atividade": "Avançado · Desafio 38",
+    "atividade": "Rotas que passam pelo ponto",
     "etapa": 0,
-    "tipo": "justification",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "a409dd38-a97c-50a1-aa64-77c8b918a770",
-    "atividade": "Avançado · Desafio 39",
+    "atividade": "Rotas que evitam o ponto",
     "etapa": 0,
-    "tipo": "justification",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "041e843a-924c-5c03-b80e-e0c8996a69e8",
-    "atividade": "Avançado · Desafio 40",
+    "atividade": "Por que dois vezes dois?",
     "etapa": 0,
     "tipo": "justification",
     "transferencia": false
@@ -367,21 +367,21 @@
     "id": "cdbf439b-786d-5bd0-83e2-e1557c492b85",
     "atividade": "O número que obriga a repetir",
     "etapa": 0,
-    "tipo": "justification",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "cdbf439b-786d-5bd0-83e2-e1557c492b85",
     "atividade": "O número que obriga a repetir",
     "etapa": 1,
-    "tipo": "justification",
+    "tipo": "choice",
     "transferencia": false
   },
   {
     "id": "cdbf439b-786d-5bd0-83e2-e1557c492b85",
     "atividade": "O número que obriga a repetir",
     "etapa": 2,
-    "tipo": "justification",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
@@ -409,28 +409,28 @@
     "id": "a6ea7b66-b363-51d9-9deb-019a58efe8e4",
     "atividade": "Garantias no pior caso",
     "etapa": 1,
-    "tipo": "choice",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "a6ea7b66-b363-51d9-9deb-019a58efe8e4",
     "atividade": "Garantias no pior caso",
     "etapa": 2,
-    "tipo": "choice",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "a6ea7b66-b363-51d9-9deb-019a58efe8e4",
     "atividade": "Garantias no pior caso",
     "etapa": 3,
-    "tipo": "choice",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "a6ea7b66-b363-51d9-9deb-019a58efe8e4",
     "atividade": "Garantias no pior caso",
     "etapa": 4,
-    "tipo": "choice",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
@@ -465,7 +465,7 @@
     "id": "a6ea7b66-b363-51d9-9deb-019a58efe8e4",
     "atividade": "Garantias no pior caso",
     "etapa": 9,
-    "tipo": "justification",
+    "tipo": "choice",
     "transferencia": false
   },
   {
@@ -486,42 +486,42 @@
     "id": "9e51ab83-3b13-56f1-ab52-3f6a458d059b",
     "atividade": "Distribuições e limites",
     "etapa": 0,
-    "tipo": "choice",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "9e51ab83-3b13-56f1-ab52-3f6a458d059b",
     "atividade": "Distribuições e limites",
     "etapa": 1,
-    "tipo": "choice",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "9e51ab83-3b13-56f1-ab52-3f6a458d059b",
     "atividade": "Distribuições e limites",
     "etapa": 2,
-    "tipo": "choice",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "9e51ab83-3b13-56f1-ab52-3f6a458d059b",
     "atividade": "Distribuições e limites",
     "etapa": 3,
-    "tipo": "choice",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "9e51ab83-3b13-56f1-ab52-3f6a458d059b",
     "atividade": "Distribuições e limites",
     "etapa": 4,
-    "tipo": "choice",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "9e51ab83-3b13-56f1-ab52-3f6a458d059b",
     "atividade": "Distribuições e limites",
     "etapa": 5,
-    "tipo": "choice",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
@@ -542,7 +542,7 @@
     "id": "9e51ab83-3b13-56f1-ab52-3f6a458d059b",
     "atividade": "Distribuições e limites",
     "etapa": 8,
-    "tipo": "ordering",
+    "tipo": "choice",
     "transferencia": false
   },
   {
@@ -554,30 +554,30 @@
   },
   {
     "id": "d332d970-d59d-5c9f-8012-5ca21e96cdaa",
-    "atividade": "Avançado · Desafio 19",
+    "atividade": "Quantas meias pretas na gaveta?",
     "etapa": 0,
-    "tipo": "justification",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "2dcb9751-db4a-52dd-a810-82559f06ffe0",
-    "atividade": "Avançado · Desafio 20",
+    "atividade": "Cinco chaves, cinco cadeados",
     "etapa": 0,
-    "tipo": "justification",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "48bde235-9a9c-5aac-8b1f-a4c3502154dc",
-    "atividade": "Avançado · Desafio 21",
+    "atividade": "Sete números e um resto repetido",
     "etapa": 0,
-    "tipo": "justification",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "c02b13e8-e3de-5630-82e4-4fa12da2aa96",
-    "atividade": "Avançado · Desafio 22",
+    "atividade": "Duas de uva, uma de limão",
     "etapa": 0,
-    "tipo": "justification",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
@@ -626,26 +626,26 @@
     "id": "6147ffa0-d174-5a09-ae12-6159612c93d5",
     "atividade": "Um contraexemplo vale mais que dez acertos",
     "etapa": 0,
-    "tipo": "justification",
+    "tipo": "choice",
     "transferencia": false
   },
   {
     "id": "6147ffa0-d174-5a09-ae12-6159612c93d5",
     "atividade": "Um contraexemplo vale mais que dez acertos",
     "etapa": 1,
-    "tipo": "justification",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "6147ffa0-d174-5a09-ae12-6159612c93d5",
     "atividade": "Um contraexemplo vale mais que dez acertos",
     "etapa": 2,
-    "tipo": "justification",
+    "tipo": "choice",
     "transferencia": false
   },
   {
     "id": "bf9fc604-6e91-5163-b01b-61d9f2e7d52d",
-    "atividade": "Avançado · Desafio 43",
+    "atividade": "Como derrubar a frase de Dedé",
     "etapa": 0,
     "tipo": "justification",
     "transferencia": false
@@ -731,7 +731,7 @@
     "id": "e7500969-5abd-5718-81b4-3a0d1bf3bb60",
     "atividade": "Condições sem inversão",
     "etapa": 9,
-    "tipo": "justification",
+    "tipo": "choice",
     "transferencia": false
   },
   {
@@ -787,14 +787,14 @@
     "id": "1e0a17e2-92f4-56b2-98ed-720ec6ca7079",
     "atividade": "Argumentos e contraexemplos",
     "etapa": 7,
-    "tipo": "numeric",
+    "tipo": "choice",
     "transferencia": false
   },
   {
     "id": "1e0a17e2-92f4-56b2-98ed-720ec6ca7079",
     "atividade": "Argumentos e contraexemplos",
     "etapa": 8,
-    "tipo": "ordering",
+    "tipo": "choice",
     "transferencia": false
   },
   {
@@ -918,16 +918,16 @@
   },
   {
     "id": "86ad60c5-c3e7-5bd6-9892-db8b4e93f8bb",
-    "atividade": "Avançado · Desafio 18",
+    "atividade": "O dominó cobre o tabuleiro todo?",
     "etapa": 0,
-    "tipo": "justification",
+    "tipo": "choice",
     "transferencia": false
   },
   {
     "id": "961d26f6-b6ff-5508-a096-7a205313fbad",
     "atividade": "Restos que organizam",
     "etapa": 0,
-    "tipo": "choice",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
@@ -941,14 +941,14 @@
     "id": "961d26f6-b6ff-5508-a096-7a205313fbad",
     "atividade": "Restos que organizam",
     "etapa": 2,
-    "tipo": "choice",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "961d26f6-b6ff-5508-a096-7a205313fbad",
     "atividade": "Restos que organizam",
     "etapa": 3,
-    "tipo": "choice",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
@@ -990,7 +990,7 @@
     "id": "961d26f6-b6ff-5508-a096-7a205313fbad",
     "atividade": "Restos que organizam",
     "etapa": 9,
-    "tipo": "justification",
+    "tipo": "choice",
     "transferencia": false
   },
   {
@@ -1004,35 +1004,35 @@
     "id": "b9775808-f4ff-5bd7-bad8-9714e30f3f78",
     "atividade": "Ciclos numéricos",
     "etapa": 1,
-    "tipo": "choice",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "b9775808-f4ff-5bd7-bad8-9714e30f3f78",
     "atividade": "Ciclos numéricos",
     "etapa": 2,
-    "tipo": "choice",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "b9775808-f4ff-5bd7-bad8-9714e30f3f78",
     "atividade": "Ciclos numéricos",
     "etapa": 3,
-    "tipo": "choice",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "b9775808-f4ff-5bd7-bad8-9714e30f3f78",
     "atividade": "Ciclos numéricos",
     "etapa": 4,
-    "tipo": "choice",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "b9775808-f4ff-5bd7-bad8-9714e30f3f78",
     "atividade": "Ciclos numéricos",
     "etapa": 5,
-    "tipo": "choice",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
@@ -1053,28 +1053,28 @@
     "id": "b9775808-f4ff-5bd7-bad8-9714e30f3f78",
     "atividade": "Ciclos numéricos",
     "etapa": 8,
-    "tipo": "ordering",
+    "tipo": "choice",
     "transferencia": false
   },
   {
     "id": "b9775808-f4ff-5bd7-bad8-9714e30f3f78",
     "atividade": "Ciclos numéricos",
     "etapa": 9,
-    "tipo": "justification",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "326acd44-6874-5035-baf7-9d8e287c7c02",
-    "atividade": "Avançado · Desafio 13",
+    "atividade": "Três seguidos na tabuada do três",
     "etapa": 0,
     "tipo": "justification",
     "transferencia": false
   },
   {
     "id": "73481b2a-9537-53e2-9041-bd3d3b12872e",
-    "atividade": "Avançado · Desafio 42",
+    "atividade": "Um ganha, o outro perde",
     "etapa": 0,
-    "tipo": "justification",
+    "tipo": "choice",
     "transferencia": false
   },
   {
@@ -1121,28 +1121,28 @@
   },
   {
     "id": "da9f5a15-5cbc-55e8-9f06-7225cc437756",
-    "atividade": "Avançado · Desafio 63",
+    "atividade": "Quando o círculo reaparece?",
     "etapa": 0,
-    "tipo": "justification",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "6e8475f6-dcf1-58e5-b741-08e95a16c280",
-    "atividade": "Avançado · Desafio 64",
+    "atividade": "Lá na posição cem",
     "etapa": 0,
-    "tipo": "justification",
+    "tipo": "choice",
     "transferencia": false
   },
   {
     "id": "ef989da8-393c-5e93-9f3e-a8b7b7eed535",
-    "atividade": "Avançado · Desafio 65",
+    "atividade": "Procurando a estrela anterior",
     "etapa": 0,
-    "tipo": "justification",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "e365b83d-69df-5a8b-948b-af1936ffb6c9",
-    "atividade": "Avançado · Desafio 66",
+    "atividade": "Sem desenhar a fila inteira",
     "etapa": 0,
     "tipo": "justification",
     "transferencia": false
@@ -1207,14 +1207,14 @@
     "id": "3bdbdb5e-8b31-5606-8b54-cf59d32c4e10",
     "atividade": "Frações para argumentar",
     "etapa": 8,
-    "tipo": "ordering",
+    "tipo": "choice",
     "transferencia": false
   },
   {
     "id": "3bdbdb5e-8b31-5606-8b54-cf59d32c4e10",
     "atividade": "Frações para argumentar",
     "etapa": 9,
-    "tipo": "justification",
+    "tipo": "choice",
     "transferencia": false
   },
   {
@@ -1247,51 +1247,51 @@
   },
   {
     "id": "a3064c1d-f025-52ba-a75b-36669572abf5",
-    "atividade": "Avançado · Desafio 01",
+    "atividade": "Metade antes ou terço antes?",
     "etapa": 0,
-    "tipo": "justification",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "c1c92300-5a26-5e30-8f90-6bddec54f8aa",
-    "atividade": "Avançado · Desafio 02",
+    "atividade": "Quanto cai para voltar?",
     "etapa": 0,
-    "tipo": "justification",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "103f9962-4dc1-595a-a710-0466c68e40c8",
-    "atividade": "Avançado · Desafio 03",
+    "atividade": "Um suco aguado demais",
     "etapa": 0,
-    "tipo": "justification",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "133a379b-014b-5684-b249-f64243d50272",
-    "atividade": "Avançado · Desafio 04",
+    "atividade": "De 25% direto para 40%",
     "etapa": 0,
-    "tipo": "justification",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "01bc68b8-065a-5adf-8efa-cbea56ae1590",
-    "atividade": "Avançado · Desafio 05",
+    "atividade": "Sobe 20%, desce 20%",
     "etapa": 0,
-    "tipo": "justification",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "d947435a-58d4-59c4-ae91-178e8d45be7b",
     "atividade": "Dois descontos e uma armadilha",
     "etapa": 0,
-    "tipo": "justification",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "d947435a-58d4-59c4-ae91-178e8d45be7b",
     "atividade": "Dois descontos e uma armadilha",
     "etapa": 1,
-    "tipo": "justification",
+    "tipo": "choice",
     "transferencia": false
   },
   {
@@ -1303,198 +1303,198 @@
   },
   {
     "id": "8390f837-ce98-5078-9ecd-893c3cb42efb",
-    "atividade": "Avançado · Desafio 14",
+    "atividade": "Duas tiras, pedaços iguais",
     "etapa": 0,
-    "tipo": "justification",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "eebecdee-add9-55d5-898d-d11a888c5acc",
-    "atividade": "Avançado · Desafio 15",
+    "atividade": "Quadrados que gastam a folha toda",
     "etapa": 0,
-    "tipo": "justification",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "5af4d17e-0d0d-5a21-961c-f1fb20c53871",
-    "atividade": "Avançado · Desafio 16",
+    "atividade": "Sacolas iguais de uva e coco",
     "etapa": 0,
-    "tipo": "justification",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "b787227b-950d-5e5a-8ac1-1fbacfbf554e",
-    "atividade": "Avançado · Desafio 17",
+    "atividade": "Três fitas sem desperdício",
     "etapa": 0,
-    "tipo": "justification",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "e0d060a6-0cd4-5223-981a-32d0bd6f2a30",
-    "atividade": "Avançado · Desafio 53",
+    "atividade": "Sempre o maior quadrado possível",
     "etapa": 0,
-    "tipo": "justification",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "310e4ef2-04d4-5cd4-a64c-0e8164d95979",
-    "atividade": "Avançado · Desafio 50",
+    "atividade": "Vans para ninguém ficar de fora",
     "etapa": 0,
-    "tipo": "justification",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "0cfe4771-a038-5901-8b31-287ba37e06c5",
-    "atividade": "Avançado · Desafio 72",
+    "atividade": "Esta divisão já terminou?",
     "etapa": 0,
-    "tipo": "justification",
+    "tipo": "choice",
     "transferencia": false
   },
   {
     "id": "e297989b-7955-5852-86d1-96c56004a32d",
-    "atividade": "Avançado · Desafio 73",
+    "atividade": "O maior resto que cabe",
     "etapa": 0,
-    "tipo": "justification",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "18fcf8e9-59ab-5074-8077-af7f9ee57ada",
-    "atividade": "Avançado · Desafio 74",
+    "atividade": "Oito grupos e três sobrando",
     "etapa": 0,
-    "tipo": "justification",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "071bfc39-e1ad-5c56-a0b0-089ddf00156f",
-    "atividade": "Avançado · Desafio 75",
+    "atividade": "Resto quatro, jamais",
     "etapa": 0,
     "tipo": "justification",
     "transferencia": false
   },
   {
     "id": "1373ce46-a665-5c9b-9425-83cf00be22c9",
-    "atividade": "Avançado · Desafio 23",
+    "atividade": "Da área até o lado",
     "etapa": 0,
-    "tipo": "justification",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "4ca293c8-faed-50ef-b4cf-feeee37abb95",
-    "atividade": "Avançado · Desafio 24",
+    "atividade": "Quadrado de lado quebrado",
     "etapa": 0,
-    "tipo": "justification",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "b6e523a0-fc8f-5d82-b7d2-3459ef0a6312",
-    "atividade": "Avançado · Desafio 25",
+    "atividade": "Quadrados perfeitos até cem",
     "etapa": 0,
-    "tipo": "justification",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "04438ef3-7fdf-51f2-bd73-1353763fd4d9",
-    "atividade": "Avançado · Desafio 26",
+    "atividade": "De 40 até um quadrado perfeito",
     "etapa": 0,
-    "tipo": "justification",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "6db78e95-aa57-5d2d-97ab-ed9a14c52517",
-    "atividade": "Avançado · Desafio 27",
+    "atividade": "Dois quadrados viram um",
     "etapa": 0,
-    "tipo": "justification",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "211b05f0-5805-537c-a991-b1f567dae0ce",
-    "atividade": "Avançado · Desafio 28",
+    "atividade": "Juntar quadrados, formar outro",
     "etapa": 0,
-    "tipo": "justification",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "e16be233-cbda-5bc6-bf87-b85f80a7a1dd",
-    "atividade": "Avançado · Desafio 29",
+    "atividade": "Quadrado pequeno mais quadrado grande",
     "etapa": 0,
-    "tipo": "justification",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "3942f16c-aec2-5497-936e-28e9d315fed0",
-    "atividade": "Avançado · Desafio 30",
+    "atividade": "Dá para montar lado seis?",
     "etapa": 0,
     "tipo": "justification",
     "transferencia": false
   },
   {
     "id": "36f7f84a-d23d-5777-8dab-86a73d3b8165",
-    "atividade": "Avançado · Desafio 58",
+    "atividade": "Quatro peças mudam de coleção",
     "etapa": 0,
-    "tipo": "justification",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "36b04cf9-075f-59d4-9a22-8fff5a61fac0",
-    "atividade": "Avançado · Desafio 59",
+    "atividade": "A esfera ao lado dos cubos",
     "etapa": 0,
-    "tipo": "justification",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "4a1fd460-1135-5cf4-965c-6ae29f9d3e40",
-    "atividade": "Avançado · Desafio 60",
+    "atividade": "Dois potes perdendo balas",
     "etapa": 0,
-    "tipo": "justification",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "d4548e80-da73-507d-8a87-5c5d37612f64",
-    "atividade": "Avançado · Desafio 61",
+    "atividade": "Duas contas, o mesmo resultado",
     "etapa": 0,
-    "tipo": "justification",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "f3b6fabd-003e-5e87-8c1a-dd6a081f0a4c",
-    "atividade": "Avançado · Desafio 48",
+    "atividade": "A televisão de 40 polegadas",
     "etapa": 0,
-    "tipo": "justification",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "7a598d01-4688-5fdf-bb31-b52ab42d02fb",
-    "atividade": "Avançado · Desafio 49",
+    "atividade": "Uma torneira pingando o dia todo",
     "etapa": 0,
-    "tipo": "justification",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "8335c541-7c89-5950-be97-b395e9f39074",
-    "atividade": "Avançado · Desafio 52",
+    "atividade": "Por que o cinco no centro?",
     "etapa": 0,
     "tipo": "justification",
     "transferencia": false
   },
   {
     "id": "43aaf1f8-ca2e-515d-984a-060a80f71f5c",
-    "atividade": "Avançado · Desafio 62",
+    "atividade": "Quinto de cá, sétimo de lá",
     "etapa": 0,
-    "tipo": "justification",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "cd7d76a3-e253-53c2-83df-30a125a91b1b",
-    "atividade": "Avançado · Desafio 76",
+    "atividade": "Blocos grandes, blocos pequenos",
     "etapa": 0,
-    "tipo": "justification",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "5ef97d13-e80c-5ae0-afca-592cc0771428",
-    "atividade": "Avançado · Desafio 77",
+    "atividade": "Acampamento na virada do mês",
     "etapa": 0,
-    "tipo": "justification",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
@@ -1543,7 +1543,7 @@
     "id": "bbe3c5ef-192e-55dd-a62b-0067e148b08e",
     "atividade": "Uma borda, muitas possibilidades",
     "etapa": 0,
-    "tipo": "justification",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
@@ -1557,56 +1557,56 @@
     "id": "bbe3c5ef-192e-55dd-a62b-0067e148b08e",
     "atividade": "Uma borda, muitas possibilidades",
     "etapa": 2,
-    "tipo": "justification",
+    "tipo": "choice",
     "transferencia": false
   },
   {
     "id": "977b81e1-b0b3-5271-8916-9d9c6722d489",
-    "atividade": "Avançado · Desafio 78",
+    "atividade": "Mesma volta, espaço maior",
     "etapa": 0,
-    "tipo": "justification",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "a9307b6d-48b6-5674-82b2-b3901927aeb2",
-    "atividade": "Avançado · Desafio 07",
+    "atividade": "Oito quadradinhos enfileirados",
     "etapa": 0,
-    "tipo": "justification",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "df1e753e-2cf6-58dd-a596-ddc8c2b45b6a",
-    "atividade": "Avançado · Desafio 08",
+    "atividade": "Quantos antigos cabem no novo?",
     "etapa": 0,
-    "tipo": "justification",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "0b648b4e-d193-5023-9030-2c24add63995",
-    "atividade": "Avançado · Desafio 09",
+    "atividade": "Quatro viram dez, e seis?",
     "etapa": 0,
-    "tipo": "justification",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "c84f127d-c856-5229-a51b-476026547b31",
-    "atividade": "Avançado · Desafio 10",
+    "atividade": "Metade a mais em cada lado",
     "etapa": 0,
-    "tipo": "justification",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "c9998425-6a30-5c39-b77f-ebd560d85ba9",
-    "atividade": "Avançado · Desafio 06",
+    "atividade": "Dedé e a área dobrada",
     "etapa": 0,
     "tipo": "justification",
     "transferencia": false
   },
   {
     "id": "cd8fb0ef-13b6-5612-8bff-9cbdea84519f",
-    "atividade": "Avançado · Desafio 11",
+    "atividade": "Um triângulo de base oito",
     "etapa": 0,
-    "tipo": "justification",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
@@ -1697,61 +1697,61 @@
     "id": "a8ed00eb-9bbb-50af-a565-e7cc410e6843",
     "atividade": "Quantos eixos cabem numa figura",
     "etapa": 0,
-    "tipo": "justification",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "a8ed00eb-9bbb-50af-a565-e7cc410e6843",
     "atividade": "Quantos eixos cabem numa figura",
     "etapa": 1,
-    "tipo": "justification",
+    "tipo": "choice",
     "transferencia": false
   },
   {
     "id": "a8ed00eb-9bbb-50af-a565-e7cc410e6843",
     "atividade": "Quantos eixos cabem numa figura",
     "etapa": 2,
-    "tipo": "justification",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "223bd44d-b162-5f17-886f-f5d261938da4",
-    "atividade": "Avançado · Desafio 31",
+    "atividade": "O ângulo do lado de fora",
     "etapa": 0,
-    "tipo": "justification",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "00c3bf76-f777-5139-9e63-399473afa1c5",
-    "atividade": "Avançado · Desafio 33",
+    "atividade": "Parada no meio do caminho",
     "etapa": 0,
-    "tipo": "justification",
+    "tipo": "choice",
     "transferencia": false
   },
   {
     "id": "4fdaf9b4-c65b-59ac-9369-21b06a06b792",
-    "atividade": "Avançado · Desafio 51",
+    "atividade": "Soma certa, ângulos iguais?",
     "etapa": 0,
     "tipo": "justification",
     "transferencia": false
   },
   {
     "id": "741b4d26-2078-5167-ab52-09add8ab3257",
-    "atividade": "Avançado · Desafio 12",
+    "atividade": "Poucos cubos, a mesma vista",
     "etapa": 0,
-    "tipo": "justification",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "b7abb96c-a4c9-50ad-bee1-7c08397f74f1",
-    "atividade": "Avançado · Desafio 32",
+    "atividade": "Cubos que a vista não conta",
     "etapa": 0,
-    "tipo": "justification",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "a8a2fc09-5db6-5a69-b0fb-41d5e7946c17",
-    "atividade": "Avançado · Desafio 67",
+    "atividade": "Mais comprida e mais baixa",
     "etapa": 0,
     "tipo": "justification",
     "transferencia": false
@@ -1872,7 +1872,7 @@
     "id": "fdb807a1-8066-5b41-a05e-8915409c377f",
     "atividade": "Modelo e frequência",
     "etapa": 4,
-    "tipo": "choice",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
@@ -1900,28 +1900,28 @@
     "id": "fdb807a1-8066-5b41-a05e-8915409c377f",
     "atividade": "Modelo e frequência",
     "etapa": 8,
-    "tipo": "ordering",
+    "tipo": "choice",
     "transferencia": false
   },
   {
     "id": "fdb807a1-8066-5b41-a05e-8915409c377f",
     "atividade": "Modelo e frequência",
     "etapa": 9,
-    "tipo": "justification",
+    "tipo": "choice",
     "transferencia": false
   },
   {
     "id": "d707410f-b8b9-5911-9bde-5bd72e584f78",
     "atividade": "O que a previsão promete e o que não promete",
     "etapa": 0,
-    "tipo": "justification",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "d707410f-b8b9-5911-9bde-5bd72e584f78",
     "atividade": "O que a previsão promete e o que não promete",
     "etapa": 1,
-    "tipo": "justification",
+    "tipo": "choice",
     "transferencia": false
   },
   {
@@ -1933,63 +1933,63 @@
   },
   {
     "id": "f5882591-4343-5031-92f2-44a12a821bfb",
-    "atividade": "Avançado · Desafio 41",
+    "atividade": "Sete em dois dados",
     "etapa": 0,
-    "tipo": "justification",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "2de0a3c4-ccf0-54b3-b82f-3b2fc3271598",
-    "atividade": "Avançado · Desafio 44",
+    "atividade": "Uma partida fora do comum",
     "etapa": 0,
-    "tipo": "justification",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "3301a564-90cb-5f1b-8118-c6e4a46b3140",
-    "atividade": "Avançado · Desafio 45",
+    "atividade": "Quem saiu da média?",
     "etapa": 0,
-    "tipo": "justification",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "428e434a-2ce1-59c0-9cde-36db0e163148",
-    "atividade": "Avançado · Desafio 46",
+    "atividade": "Pontos para subir a média",
     "etapa": 0,
-    "tipo": "justification",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "d2ead627-d40c-55d6-a488-7e76e0dd5dc2",
-    "atividade": "Avançado · Desafio 47",
+    "atividade": "Média ou mediana, quem balança?",
     "etapa": 0,
     "tipo": "justification",
     "transferencia": false
   },
   {
     "id": "c51c1947-8284-53a8-9ffa-ad9578fbd387",
-    "atividade": "Avançado · Desafio 68",
+    "atividade": "Nem futebol nem vôlei",
     "etapa": 0,
-    "tipo": "justification",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "e56e4cdb-14e3-5186-97af-d9c2d0a08aa6",
-    "atividade": "Avançado · Desafio 69",
+    "atividade": "Nem do dois, nem do três",
     "etapa": 0,
-    "tipo": "justification",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "66f9f10a-f450-54f2-a62b-22ffc64ea6ce",
-    "atividade": "Avançado · Desafio 70",
+    "atividade": "Suco e leite em porcentagem",
     "etapa": 0,
-    "tipo": "justification",
+    "tipo": "numeric",
     "transferencia": false
   },
   {
     "id": "33218fa4-e593-5cc7-8c16-8dd5203a3d04",
-    "atividade": "Avançado · Desafio 71",
+    "atividade": "Música, teatro ou nenhum",
     "etapa": 0,
     "tipo": "justification",
     "transferencia": false

@@ -356,6 +356,46 @@ export class DrizzleActivityAttemptRepository {
     )
   }
 
+  /** A aberta primeiro; depois a última entrega de cada forma, da mais nova para a mais antiga. */
+  async historyForLearner(
+    learner: CurrentActivityLearner,
+    activityId: string,
+  ): Promise<readonly AttemptRecord[]> {
+    return withPrivateLearningStorage(() =>
+      withLearningStorageRead(
+        this.db,
+        learner.storage,
+        this.clock,
+        async (tx, _identity, budget) => {
+          learner.assertCurrent()
+          await budget(learner.validUntil)
+          const open = await this.findOpenSolo(learner.profileId, activityId, tx)
+          await budget(learner.validUntil)
+          const a = activityAttempts
+          const delivered = await tx
+            .selectDistinctOn([a.variantId])
+            .from(a)
+            .where(
+              and(
+                eq(a.profileId, learner.profileId),
+                eq(a.activityId, activityId),
+                isNull(a.sharedSessionId),
+                eq(a.state, 'completed'),
+              ),
+            )
+            .orderBy(a.variantId, desc(a.completedAt), asc(a.id))
+          learner.assertCurrent()
+          return [
+            ...(open ? [open] : []),
+            ...delivered
+              .map(toAttempt)
+              .sort((x, y) => (y.completedAt?.getTime() ?? 0) - (x.completedAt?.getTime() ?? 0)),
+          ]
+        },
+      ),
+    )
+  }
+
   async inLearnerRead<T>(
     learner: CurrentActivityLearner,
     work: (tx: Tx, beforeSql: () => Promise<void>) => Promise<T>,

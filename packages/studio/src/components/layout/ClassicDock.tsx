@@ -1,7 +1,8 @@
 import { useCreatorPresentation } from '@sistemazero/ui/creator-presentation'
+import { Eye, RotateCw, Sparkles } from 'lucide-react'
 import { type JSX, lazy, Suspense, useEffect, useId, useRef, useState } from 'react'
 import { useShallow } from 'zustand/react/shallow'
-import { ErrorBoundary, IconChevronDown, IconChevronUp, IconRefresh } from '#ui'
+import { ErrorBoundary, IconRefresh } from '#ui'
 import { isPythonProject } from '../../core/editableProject'
 import { useDiagnosticsStore } from '../../state/diagnosticsStore'
 import { useHighlightStoreApi } from '../../state/highlightStore'
@@ -18,6 +19,8 @@ import {
 } from '../../studio/multiplayer-lab'
 import { useStudioTutor } from '../../studio/tutor'
 import { ConsolePanel } from '../console/ConsolePanel'
+import { AbasDaGaveta } from './AbasDaGaveta'
+import { CartaoDeProblema } from './CartaoDeProblema'
 import { type ClassicDockOpenTab as OpenTab, useClassicDockTabs } from './classicDockTabs'
 import { SectionErrorFallback } from './ErrorViews'
 
@@ -34,6 +37,15 @@ const EditorMultiplayerPanel = lazy(
 const PlayTogetherPanel = lazy(
   () => import('../../official-extensions/multiplayer/editorHost/PlayTogetherPanel'),
 )
+
+/**
+ * A gaveta só abre sozinha com altura para ela (até 300px) e para o jogo. Dentro da aula, com os
+ * objetivos embaixo, ela fica fechada até a criança pedir.
+ */
+function cabeAberta(gaveta: HTMLElement | null): boolean {
+  const altura = gaveta?.parentElement?.clientHeight ?? 0
+  return altura === 0 || altura >= 860
+}
 
 /**
  * A gaveta de baixo do Estúdio clássico (blocos e Ponte, JavaScript e Python; redesenho de
@@ -77,11 +89,12 @@ export function ClassicDock({
   const hasTests = useProjectStore((s) =>
     Boolean(s.project && 'studentTests' in s.project && s.project.studentTests?.length),
   )
+  const gaveta = useRef<HTMLElement>(null)
   const openedTests = useRef(false)
   useEffect(() => {
     if (openedTests.current || !arquiteto || !hasTests || variant === 'tab') return
     openedTests.current = true
-    if (selected === 'closed') setSelected('tests')
+    if (selected === 'closed' && cabeAberta(gaveta.current)) setSelected('tests')
   }, [arquiteto, hasTests, selected, setSelected, variant])
   // No Python as Mensagens são também o "Experimentar comandos": o erro de um comando digitado
   // tem de aparecer ali, então só o JavaScript tira os erros das Mensagens.
@@ -149,7 +162,7 @@ export function ClassicDock({
   useEffect(() => {
     if (!construtor || tabMode || abriuOsValores.current) return
     abriuOsValores.current = true
-    if (selected === 'closed') setSelected('investigate')
+    if (selected === 'closed' && cabeAberta(gaveta.current)) setSelected('investigate')
   }, [construtor, tabMode, selected, setSelected])
   // Os painéis ficam montados enquanto medem ou investigam, para desligar quando a gaveta fecha.
   const devtoolsMounted = useUIStore(
@@ -164,52 +177,28 @@ export function ClassicDock({
   if (tabs.length === 0) return null
   return (
     <section
+      ref={gaveta}
       className="sz-pro-dock sz-classic-dock"
       data-variant={variant}
       aria-label={t('pro.dock.label')}
     >
-      <div className="flex items-center gap-1 px-2 py-1.5">
-        <div
-          role="tablist"
-          aria-label={t('pro.dock.tabs')}
-          className="flex min-w-0 flex-1 items-center gap-1 overflow-x-auto"
-        >
-          {tabs.map((tab) => (
-            <button
-              key={tab}
-              type="button"
-              role="tab"
-              id={`${id}-tab-${tab}`}
-              aria-selected={active === tab}
-              aria-controls={active === tab ? `${id}-${tab}` : undefined}
-              className="sz-pro-dock-tab"
-              onClick={() => choose(tab)}
-            >
-              <span>{label(tab)}</span>
-              {tab === 'problems' && problemCount ? (
-                <span className="sz-pro-badge">{problemCount}</span>
-              ) : null}
-              {tab === 'console' && messageCount ? (
-                <span className="sz-pro-badge sz-pro-badge--quiet">{messageCount}</span>
-              ) : null}
-            </button>
-          ))}
-        </div>
-        {!tabMode ? (
-          <button
-            type="button"
-            className="sz-pro-btn sz-pro-btn--sm"
-            aria-expanded={open}
-            aria-label={open ? t('pro.dock.close') : t('pro.dock.open')}
-            onClick={() => (open ? setSelected('closed') : choose(tabs[0] ?? 'problems'))}
-          >
-            {open ? <IconChevronDown /> : <IconChevronUp />}
-            <span className="sz-pro-dock__toggle-label">
-              {open ? t('pro.dock.close') : t('pro.dock.open')}
-            </span>
-          </button>
-        ) : null}
-      </div>
+      <AbasDaGaveta
+        id={id}
+        abas={tabs}
+        aberta={active}
+        nome={label}
+        marca={(tab) =>
+          tab === 'problems' && problemCount ? (
+            <span className="sz-pro-badge">{problemCount}</span>
+          ) : tab === 'console' && messageCount ? (
+            <span className="sz-pro-badge sz-pro-badge--quiet">{messageCount}</span>
+          ) : null
+        }
+        onEscolher={choose}
+        onAbrir={
+          tabMode ? undefined : () => (open ? setSelected('closed') : choose(tabs[0] ?? 'problems'))
+        }
+      />
       <div hidden={!open} className="sz-pro-dock__body">
         <div
           id={`${id}-problems`}
@@ -222,119 +211,101 @@ export function ClassicDock({
             <p className="m-0 text-sm">{t('dock.problems.none')}</p>
           ) : null}
           {runError ? (
-            <article className="sz-pro-card flex flex-col gap-2 p-3 text-sm">
-              <p className="m-0 text-xs font-bold text-sz-error">
-                {t(`pro.problems.runtime.${subject}`)}
-              </p>
-              <p className="m-0 font-bold leading-snug">
-                {runError.hint ??
-                  t(runError.located ? 'stage.error.stopped.hint' : 'pro.problems.runtimeFallback')}
-              </p>
-              <div className="flex flex-wrap gap-2">
-                {runError.located ? (
-                  <button
-                    type="button"
-                    className="sz-pro-btn sz-pro-btn--sm sz-pro-btn--primary"
-                    onClick={() => reveal({ kind: 'runtime' })}
-                  >
-                    {t('stage.showBlock')}
-                  </button>
-                ) : null}
-                <button
-                  type="button"
-                  className="sz-pro-btn sz-pro-btn--sm"
-                  disabled={!runError.canRun}
-                  onClick={() => {
+            <CartaoDeProblema
+              tom="falha"
+              titulo={t(`pro.problems.runtime.${subject}`)}
+              acoes={[
+                ...(runError.located
+                  ? [
+                      {
+                        nome: t('stage.showBlock'),
+                        icone: Eye,
+                        principal: true,
+                        onClick: () => reveal({ kind: 'runtime' }),
+                      },
+                    ]
+                  : []),
+                {
+                  nome: t('run.runAgain'),
+                  icone: RotateCw,
+                  antigo: <IconRefresh />,
+                  desligada: !runError.canRun,
+                  onClick: () => {
                     // Como a barra: roda e traz o jogo à vista (no estreito, a aba do jogo).
                     const { actions, revealStage } = proRun.getState()
                     actions?.run()
                     revealStage?.()
-                  }}
-                >
-                  <IconRefresh />
-                  {t('run.runAgain')}
-                </button>
-                {tutor.config ? (
-                  <button
-                    type="button"
-                    className="sz-pro-btn sz-pro-btn--sm"
-                    onClick={() => tutor.setOpen(true)}
-                  >
-                    {t('pro.problems.askZappy')}
-                  </button>
-                ) : null}
-              </div>
-              {runError.technical ? (
-                <details className="text-xs">
-                  <summary className="cursor-pointer text-sz-fg-soft">
-                    {t('stage.error.technical')}
-                  </summary>
-                  <pre className="m-0 whitespace-pre-wrap break-words">{runError.technical}</pre>
-                </details>
-              ) : null}
-            </article>
+                  },
+                },
+                ...(tutor.config
+                  ? [
+                      {
+                        nome: t('pro.problems.askZappy'),
+                        icone: Sparkles,
+                        onClick: () => tutor.setOpen(true),
+                      },
+                    ]
+                  : []),
+              ]}
+              tecnico={runError.technical}
+            >
+              {runError.hint ??
+                t(runError.located ? 'stage.error.stopped.hint' : 'pro.problems.runtimeFallback')}
+            </CartaoDeProblema>
           ) : null}
           {codeIssue ? (
-            <article className="sz-pro-card flex flex-col gap-2 p-3 text-sm">
-              <p className="m-0 text-xs font-bold text-sz-error">
-                {t(
-                  codeIssue.kind === 'semantic'
-                    ? 'dock.problems.code.semantic'
-                    : 'dock.problems.code.syntax',
-                )}
-              </p>
-              <p className="m-0 font-bold leading-snug">{t('dock.problems.code.hint')}</p>
-              <details className="text-xs">
-                <summary className="cursor-pointer text-sz-fg-soft">
-                  {t('stage.error.technical')}
-                </summary>
-                <pre className="m-0 whitespace-pre-wrap break-words">{codeIssue.message}</pre>
-              </details>
-            </article>
-          ) : null}
-          {issues.map((issue) => (
-            <article
-              key={`${issue.blockId ?? ''}:${issue.message}`}
-              className="sz-pro-card flex flex-col gap-2 p-3 text-sm"
+            <CartaoDeProblema
+              tom="falha"
+              titulo={t(
+                codeIssue.kind === 'semantic'
+                  ? 'dock.problems.code.semantic'
+                  : 'dock.problems.code.syntax',
+              )}
+              tecnico={codeIssue.message}
             >
-              <p className="m-0 text-xs font-bold text-sz-warn">{t('dock.problems.block')}</p>
-              <p className="m-0 font-bold leading-snug">{issue.message}</p>
-              {issue.blockId ? (
-                <div>
-                  <button
-                    type="button"
-                    className="sz-pro-btn sz-pro-btn--sm"
-                    onClick={() =>
-                      issue.blockId && reveal({ kind: 'block', blockId: issue.blockId })
-                    }
-                  >
-                    {t('stage.showBlock')}
-                  </button>
-                </div>
-              ) : null}
-            </article>
+              {t('dock.problems.code.hint')}
+            </CartaoDeProblema>
+          ) : null}
+          {issues.map(({ blockId, message }) => (
+            <CartaoDeProblema
+              key={`${blockId ?? ''}:${message}`}
+              tom="aviso"
+              titulo={t('dock.problems.block')}
+              acoes={
+                blockId
+                  ? [
+                      {
+                        nome: t('stage.showBlock'),
+                        icone: Eye,
+                        onClick: () => reveal({ kind: 'block', blockId }),
+                      },
+                    ]
+                  : []
+              }
+            >
+              {message}
+            </CartaoDeProblema>
           ))}
           {drafts.length ? (
-            <article className="sz-pro-card flex flex-col gap-2 p-3 text-sm">
-              <p className="m-0 text-xs font-bold text-sz-fg-soft">{t('dock.problems.drafts')}</p>
-              <p className="m-0 leading-snug">
-                {t(drafts.length === 1 ? 'dock.problems.drafts.one' : 'dock.problems.drafts.many', {
-                  count: drafts.length,
-                })}
-              </p>
-              <div>
-                <button
-                  type="button"
-                  className="sz-pro-btn sz-pro-btn--sm"
-                  onClick={() => {
+            <CartaoDeProblema
+              tom="neutro"
+              leve
+              titulo={t('dock.problems.drafts')}
+              acoes={[
+                {
+                  nome: t('dock.problems.drafts.show'),
+                  icone: Eye,
+                  onClick: () => {
                     const first = drafts[0]
                     if (first) reveal({ kind: 'block', blockId: first })
-                  }}
-                >
-                  {t('dock.problems.drafts.show')}
-                </button>
-              </div>
-            </article>
+                  },
+                },
+              ]}
+            >
+              {t(drafts.length === 1 ? 'dock.problems.drafts.one' : 'dock.problems.drafts.many', {
+                count: drafts.length,
+              })}
+            </CartaoDeProblema>
           ) : null}
         </div>
         {devtoolsMounted ? (

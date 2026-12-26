@@ -1,6 +1,6 @@
 # 7. Aula: o que mudou de função
 
-Data: 24/12/2026. Faixas: Explorador ao Realizador. Pranchas em `gen/t7-aula.mjs`.
+Data: 24/12/2026. Faixas: Explorador ao Realizador em `gen/t7-aula.mjs`; a Faísca, na parte 4, em `../faisca-uniformizacao-2026-12-24/gen/p7-aula.mjs`.
 O ambiente da aula continua um só para as seis faixas. Abaixo está cada função que muda, com o que o Guia de Perfis Pedagógicos diz daquela faixa.
 Os caminhos `kids/`, `aulas/` e `shell/` querem dizer `packages/community-kids/src/components/kids/`,
 `packages/community-kids/src/app/(app)/cursos/[slug]/aulas/[lessonId]/` e `packages/member-shell/src/`.
@@ -11,7 +11,7 @@ Os caminhos `kids/`, `aulas/` e `shell/` querem dizer `packages/community-kids/s
 |---|---|---|---|---|---|---|
 | Resposta do projeto (ProjetoFalta, ProjetoIsso) | Arquiteto | O resultado aparece só na lista de objetivos. A faixa do pé para no Inventor (`aulas/lesson-player-client.tsx:652-680`) | A mesma faixa do pé, verde ou amarela, com o próximo passo | "Ofereça crítica específica e possibilidade de revisão" | A resposta fica sempre no mesmo lugar, perto do botão que a pessoa vai usar | Vê na hora se passou e o que rever, sem procurar na lista |
 | Resposta do projeto | Visionário | Igual ao Arquiteto (`aulas/lesson-player-client.tsx:405`, `652-680`) | A mesma faixa do pé | "Ofereça devolutivas sobre critérios" | O resultado vem junto do critério que falta | Entende qual critério falta e escolhe como resolver |
-| Resposta do projeto | Realizador | Igual ao Arquiteto (`aulas/lesson-player-client.tsx:405`, `652-680`) | A mesma faixa do pé | "Dê devolutivas sobre ações específicas, com oportunidade de revisão" | O retorno e o "Tentar de novo" ficam juntos | Quem está começando sabe o que fazer depois de verificar |
+| Resposta do projeto | Realizador | Igual ao Arquiteto (`aulas/lesson-player-client.tsx:405`, `652-680`) | A mesma faixa do pé | "Dê devolutivas sobre ações específicas, com oportunidade de revisão" | O retorno e o "Testar de novo" ficam juntos | Quem está começando sabe o que fazer depois de verificar |
 | Alto da aula | Visionário | Só voltar ao curso e a barra com o número (`shell/lib/lesson-progress.ts:26-75`) | Entram o nome da aula e "Parte 1 de 5" | "Faça mentoria por marcos de trabalho" | Cada parte vira um marco com nome, visível o tempo todo | Sabe em que etapa está e quanto falta |
 | Alto da aula | Realizador | Igual ao Visionário (`shell/lib/lesson-progress.ts:26-75`) | Entram o nome da aula e "Parte 1 de 5" | "Se há interrupções frequentes: deixe um registro de retomada" | Quem volta depois de dias reconhece o lugar sem abrir a lista | Retoma de onde parou sem reler a aula |
 | "Como fazer" no alto | Visionário | A página existe, mas a aula não leva a ela. O Arquiteto já tem o botão (`kids/arquiteto/arquiteto-aula.tsx:77`) | Entra o botão, que abre em outra aba | "Mantenha tutoriais de entrada e consultas" | A consulta fica a um toque, sem perder a aula aberta | Tira a dúvida e volta para o mesmo ponto |
@@ -40,19 +40,19 @@ Aqui só o desenho melhora. A função é a de hoje.
 | Quiz do Explorador | Explorador | `shell/components/prediction-quiz.tsx:300-720` |
 | Quiz com abertura, revisão, fim e pausa | Construtor ao Realizador. A meta em porcentagem continua do Inventor em diante | `shell/components/lesson-ui/quiz.tsx:230-320`, `shell/components/lesson-ui/quiz-review.tsx` |
 | Estúdio na aula e Verificar projeto | As seis | `shell/components/studio/section-project-check.tsx`, `shell/components/studio/studio-block.tsx` |
-| Seu plano e previsão antes de rodar | Explorador, Construtor e Inventor | `aulas/lesson-player-client.tsx:607-650`, `kids/inventor/inventor-aula.tsx:34` |
+| Seu plano e previsão antes de rodar. Lista de conferência no Construtor, Investigação e diário no Inventor | Explorador, Construtor e Inventor | `aulas/lesson-player-client.tsx:607-650`, `kids/inventor/inventor-aula.tsx:34` |
 | Sem internet e guardando | As seis. O aviso é o mesmo, maior | `shell/components/lesson-draft-status.tsx`, `shell/components/lesson-sections.tsx:1503` |
 | Recomeçar e Trazer o que você enviou | As seis | `shell/components/studio/studio-block.tsx:1944-1965`, `2003-2024` |
 | Enviar o projeto | As seis. "Casos de teste" só no Arquiteto. No Explorador, a pergunta é "Como foi montar o seu jogo? (opcional)", já decidida pela Helena | `shell/components/studio/studio-block.tsx:1809-1922`, `shell/lib/lesson-copy.ts:441-456` |
 | Projeto enviado | Explorador com janela. As outras com o selo e "Enviar de novo" | `shell/components/studio/studio-block.tsx:1924-1940` |
 | Materiais | As seis | `shell/components/lesson-ui/blocks.tsx` |
-| Certificado | As seis. No Realizador, só o texto muda: não manda pedir ao responsável | `shell/components/certificate-block.tsx:60-255` |
+| Certificado | As seis, com o número. No Realizador, só o texto muda: não manda pedir ao responsável | `shell/components/certificate-block.tsx:60-255` |
 | Pedir ajuda | Explorador com quatro respostas e "Chamar um adulto". As outras com uma pergunta e "Enviar para a equipe"; o campo sai do pé e abre em janela | `kids/explorador/ajuda-da-aula.tsx`, `shell/components/lesson-sections.tsx:1111-1143`, `1292-1375` |
 | Lista de aulas | As seis | `shell/components/lesson-ui/outline.tsx` |
 | Aula trancada | Explorador vai para a aula que falta. As outras voltam ao curso | `kids/kids-locked-lesson.tsx` |
 | Fim da aula, Explorador ao Inventor | Os números e a pergunta final de cada faixa | `kids/explorador/explorador-aula.tsx:455-600` |
-| Fim da aula, Arquiteto | Liga, "O que você fez" e "Ver meu projeto" | `kids/arquiteto/arquiteto-aula.tsx:84-230` |
-| Fim da aula, Visionário e Realizador | Moedas, dias, progresso do curso e "Ficar nesta aula" continuam. XP no alto e "Ver meu projeto" não entram | `shell/components/lesson-ui/celebration.tsx:60-216` |
+| Fim da aula, Arquiteto | Liga, "O que você fez" e "Ver meu jogo" | `kids/arquiteto/arquiteto-aula.tsx:84-230` |
+| Fim da aula, Visionário e Realizador | Moedas, dias, progresso do curso e "Ficar nesta aula" continuam. XP no alto e "Ver meu jogo" não entram | `shell/components/lesson-ui/celebration.tsx:60-216` |
 | Foi para o Mural | As seis | `shell/components/lesson-ui/mural-celebration.tsx:20-130` |
 | Avaliar o curso | Explorador com respostas de tocar. As outras com os cinco passos de hoje | `shell/components/lesson-ui/avaliar-curso-explorador.tsx`, `shell/components/lesson-ui/course-rating-flow.tsx` |
 
@@ -62,3 +62,15 @@ Aqui só o desenho melhora. A função é a de hoje.
 - **"Copiar link" no certificado da aula:** hoje existe só na página de certificados.
 - **"Tentar de novo" no aviso de sem internet:** a volta é sozinha nestas faixas.
 - **Os quatro motivos no pedido de ajuda do Construtor em diante:** são do Explorador.
+
+## 4. Faísca
+
+O alto com três estrelas, a faixa do pé, "Verificar projeto" azul e a festa do fim são os de hoje (`kids/faisca/faisca-aula.tsx`, `shell/lib/lesson-copy.ts:407`). O que muda:
+
+| Página | Como é hoje | O que muda | O que o Guia diz | Razão de design | O que melhora |
+|---|---|---|---|---|---|
+| Me ajuda (AulaAjuda) | Um campo de escrever, com Falar (`shell/components/lesson-sections.tsx:1291-1375`) | Três figuras para tocar, Falar e "Chamar um adulto" | "Permitir resposta oral, por escolha, desenho" | Tocar numa figura não depende de escrever | Pede ajuda sozinha |
+| Avaliar o curso | Cinco passos com estrelas e texto (`shell/components/lesson-ui/course-rating-flow.tsx`) | Uma pergunta, com três rostos e Falar | O mesmo trecho | Uma escolha por tela | Dá a opinião sem ler cinco telas |
+| Trazer a outra versão? (DuasVersoes) | Só texto (`shell/components/studio/studio-block.tsx:1978-2001`) | As duas figuras lado a lado e "Chamar um adulto" | "manter imagens visíveis" | Reconhecer é mais fácil do que ler | Escolhe o desenho certo |
+| Aula trancada | Só "Voltar ao curso" (`kids/kids-locked-lesson.tsx:55-81`) | "Ir para a aula" que falta, como no Explorador | "resultados fáceis de perceber" | Um botão leva ao próximo passo | Não precisa procurar a aula na lista |
+| O projeto não foi | Só a mensagem (`shell/components/studio/studio-block.tsx:1166`) | "Tentar de novo" e "Chamar um adulto" | "Priorizar exploração acompanhada" | Há um segundo caminho | Não fica presa no erro |

@@ -10,7 +10,11 @@
       "numero": 1,
       "tema": "Desvio e média",
       "aula": 58,
-      "jogo": 10,
+      "treino": {
+        "nivel": "avancado",
+        "jogo": 9,
+        "caso": "mo.realizador.dados.advanced.4"
+      },
       "prompt": "As notas 5, 7, 7 e 9 têm média 7 e desvio padrão de cerca de 1,4. Somando 1 ponto a cada nota, como ficam média e desvio?",
       "onde": "Ao ler um ajuste igual para todas as notas ou salários e saber o que muda na média e o que fica igual na dispersão.",
       "correctChoice": "C",
@@ -21,7 +25,11 @@
       "numero": 2,
       "tema": "Juros de um parcelamento",
       "aula": 21,
-      "jogo": 8,
+      "treino": {
+        "nivel": "intermediario",
+        "jogo": 7,
+        "caso": "mo.realizador.porcentagem.intermediate.3"
+      },
       "prompt": "Uma bicicleta custa R$ 1.000 à vista. A prazo: R$ 500 de entrada e R$ 550 um mês depois. Qual é a taxa de juros ao mês?",
       "onde": "Ao descobrir a taxa de juros escondida numa compra a prazo com entrada, comparando com o preço à vista.",
       "correctChoice": "A",
@@ -32,7 +40,11 @@
       "numero": 3,
       "tema": "Seno e cosseno",
       "aula": 44,
-      "jogo": 23,
+      "treino": {
+        "nivel": "basico",
+        "jogo": 23,
+        "caso": "mo.realizador.trigonometria.basic.3"
+      },
       "prompt": "O ponteiro dos minutos de um relógio mede 10 cm. Às 12h10, quantos centímetros a ponta está acima da altura do centro?",
       "onde": "Ao calcular alturas em movimentos circulares, como a ponta de uma pá de ventilador, de uma roda ou de um braço mecânico.",
       "correctChoice": "E",
@@ -43,7 +55,11 @@
       "numero": 4,
       "tema": "Funções e gráficos",
       "aula": 64,
-      "jogo": 16,
+      "treino": {
+        "nivel": "intermediario",
+        "jogo": 19,
+        "caso": "mo.realizador.funcional.intermediate.4"
+      },
       "prompt": "O gráfico de y = f(x) passa pelo ponto (2, 5). Por qual ponto passa, com certeza, o gráfico de y = f(x − 3) + 1?",
       "onde": "Ao ler um gráfico deslocado, como uma série de preços adiada alguns meses e com um acréscimo fixo.",
       "correctChoice": "B",
@@ -54,7 +70,11 @@
       "numero": 5,
       "tema": "Raiz de um polinômio",
       "aula": 40,
-      "jogo": 19,
+      "treino": {
+        "nivel": "intermediario",
+        "jogo": 19,
+        "caso": "mo.realizador.polinomio.intermediate.1"
+      },
       "prompt": "O número 2 é raiz do polinômio x³ − 3x² + kx − 2. Quanto vale k?",
       "onde": "Ao usar um valor já conhecido para descobrir o parâmetro que falta numa fórmula, como ao calibrar a conta de uma planilha.",
       "correctChoice": "D",
@@ -65,7 +85,11 @@
       "numero": 6,
       "tema": "Progressão geométrica",
       "aula": 41,
-      "jogo": 20,
+      "treino": {
+        "nivel": "basico",
+        "jogo": 20,
+        "caso": "mo.realizador.inducao.basic.4"
+      },
       "prompt": "Uma folha de papel tem 0,1 mm de espessura. Dobrada ao meio 10 vezes seguidas (se fosse possível), que espessura teria a pilha?",
       "onde": "Ao perceber como dobrar algo muitas vezes seguidas leva a tamanhos enormes, como o alcance de uma mensagem repassada.",
       "correctChoice": "B",
@@ -76,7 +100,11 @@
       "numero": 7,
       "tema": "Contagem",
       "aula": 30,
-      "jogo": 11,
+      "treino": {
+        "nivel": "basico",
+        "jogo": 11,
+        "caso": "mo.realizador.contagem.basic.2"
+      },
       "prompt": "Quantos números de três algarismos têm todos os algarismos ímpares?",
       "onde": "Ao calcular quantos códigos são possíveis quando cada posição tem restrições, como placas, senhas ou números de série.",
       "correctChoice": "E",
@@ -87,7 +115,11 @@
       "numero": 8,
       "tema": "Diagonais do cubo",
       "aula": 29,
-      "jogo": 25,
+      "treino": {
+        "nivel": "basico",
+        "jogo": 21,
+        "caso": "mo.realizador.poligonos.basic.3"
+      },
       "prompt": "Quantos segmentos que ligam dois vértices de um cubo passam pelo interior dele?",
       "onde": "Ao montar estruturas com hastes, como estantes e tendas, e contar quais ligações atravessam o interior e quais ficam nas faces.",
       "correctChoice": "A",
@@ -98,7 +130,11 @@
       "numero": 9,
       "tema": "Probabilidade",
       "aula": 45,
-      "jogo": 13,
+      "treino": {
+        "nivel": "intermediario",
+        "jogo": 13,
+        "caso": "mo.realizador.probabilidade.intermediate.2"
+      },
       "prompt": "Lançam-se dois dados comuns e multiplicam-se os números que saem. Qual é a chance de o produto ser par?",
       "onde": "Ao calcular chances em jogos e sorteios, em que muitas vezes é mais rápido contar o caso contrário.",
       "correctChoice": "C",
@@ -107,31 +143,43 @@
     },
     {
       "numero": 10,
-      "tema": "Logaritmo e ordem de grandeza",
-      "aula": 68,
-      "jogo": 18,
-      "prompt": "O logaritmo de 2 na base 10 vale cerca de 0,301. Quantos algarismos tem a escrita decimal de 2⁵⁰?",
-      "onde": "Ao estimar o tamanho de números enormes, como quantas combinações tem uma senha longa, sem fazer a conta inteira.",
-      "correctChoice": "D",
-      "answer": "16",
-      "points": 3
-    },
-    {
-      "numero": 11,
       "tema": "Função por partes",
       "aula": 35,
-      "jogo": 16,
+      "treino": {
+        "nivel": "intermediario",
+        "jogo": 16,
+        "caso": "mo.realizador.algoritmos.intermediate.3"
+      },
       "prompt": "A conta de água cobra R$ 4 por m³ até 10 m³ e R$ 7 por m³ no que passar de 10 m³. Quanto paga quem gasta 16 m³?",
       "onde": "Ao conferir uma conta de água, de luz ou um imposto cobrado por faixas, em que cada faixa tem o seu preço.",
       "correctChoice": "A",
       "answer": "R$ 82",
+      "points": 3
+    },
+    {
+      "numero": 11,
+      "tema": "Logaritmo e ordem de grandeza",
+      "aula": 68,
+      "treino": {
+        "nivel": "avancado",
+        "jogo": 17,
+        "caso": "mo.realizador.potencias.advanced.3"
+      },
+      "prompt": "O logaritmo de 2 na base 10 vale cerca de 0,301. Quantos algarismos tem a escrita decimal de 2⁵⁰?",
+      "onde": "Ao estimar o tamanho de números enormes, como quantas combinações tem uma senha longa, sem fazer a conta inteira.",
+      "correctChoice": "D",
+      "answer": "16",
       "points": 4
     },
     {
       "numero": 12,
       "tema": "Sistemas",
       "aula": 63,
-      "jogo": 17,
+      "treino": {
+        "nivel": "basico",
+        "jogo": 17,
+        "caso": "mo.realizador.sistemas.basic.3"
+      },
       "prompt": "Maçã e pera custam juntas R$ 13; pera e banana, R$ 17; maçã e banana, R$ 16. Quanto custa a banana?",
       "onde": "Ao descobrir preços individuais a partir de totais de compras combinadas, como numa feira ou num cardápio de combos.",
       "correctChoice": "D",
@@ -142,7 +190,11 @@
       "numero": 13,
       "tema": "Decaimento exponencial",
       "aula": 33,
-      "jogo": 17,
+      "treino": {
+        "nivel": "avancado",
+        "jogo": 18,
+        "caso": "mo.realizador.funcao.advanced.4"
+      },
       "prompt": "Um remédio perde 20% da quantidade no corpo a cada hora. Que porcentagem da dose ainda resta depois de 3 horas?",
       "onde": "Ao entender perdas percentuais seguidas, como a desvalorização de um carro ano a ano, que não se somam como parece.",
       "correctChoice": "B",
@@ -153,7 +205,11 @@
       "numero": 14,
       "tema": "Princípio de Cavalieri",
       "aula": 66,
-      "jogo": 24,
+      "treino": {
+        "nivel": "basico",
+        "jogo": 24,
+        "caso": "mo.realizador.espacial.basic.4"
+      },
       "prompt": "Uma pilha de cartões quadrados de 6 cm de lado foi empurrada e ficou inclinada: tem 4 cm de altura e lateral de 5 cm. Qual é o volume?",
       "onde": "Ao calcular o volume de uma pilha inclinada de papéis, telhas ou tábuas, que não muda por estar torta.",
       "correctChoice": "E",
@@ -164,18 +220,26 @@
       "numero": 15,
       "tema": "Lei dos cossenos",
       "aula": 44,
-      "jogo": 23,
-      "prompt": "De um farol, um barco está a 5 km e outro a 8 km, e as duas direções formam 60°. Qual é a distância entre os barcos?",
+      "treino": {
+        "nivel": "intermediario",
+        "jogo": 23,
+        "caso": "mo.realizador.trigonometria.intermediate.3"
+      },
+      "prompt": "De um farol, um barco está a 7 km e outro a 15 km, e as duas direções formam 60°. Qual é a distância entre os barcos?",
       "onde": "Ao calcular a distância entre dois pontos vistos de um mesmo lugar, como dois barcos a partir de um farol.",
       "correctChoice": "C",
-      "answer": "7 km",
+      "answer": "13 km",
       "points": 4
     },
     {
       "numero": 16,
       "tema": "Escala e volume",
       "aula": 36,
-      "jogo": 8,
+      "treino": {
+        "nivel": "intermediario",
+        "jogo": 8,
+        "caso": "mo.realizador.semelhanca.intermediate.3"
+      },
       "prompt": "A maquete maciça de um prédio, na escala 1 : 100, usa 3 kg de gesso. Quantas toneladas teria o prédio, se fosse maciço do mesmo gesso?",
       "onde": "Ao usar maquetes ou modelos reduzidos e lembrar que o volume e o peso crescem com o cubo da escala.",
       "correctChoice": "A",
@@ -184,31 +248,43 @@
     },
     {
       "numero": 17,
-      "tema": "Combinações",
-      "aula": 38,
-      "jogo": 11,
-      "prompt": "Marcam-se 8 pontos numa circunferência. Quantos quadriláteros têm os quatro vértices entre esses pontos?",
-      "onde": "Ao contar grupos em que a ordem não importa, como as comissões possíveis de 4 pessoas entre 8 colegas.",
-      "correctChoice": "D",
-      "answer": "70",
+      "tema": "Gráficos e amostras",
+      "aula": 58,
+      "treino": {
+        "nivel": "intermediario",
+        "jogo": 10,
+        "caso": "mo.realizador.conjuntos.intermediate.4"
+      },
+      "prompt": "Num site de jogos, 8 mil de 10 mil visitantes jogam mais de 2 h por dia. Entre 200 alunos sorteados numa escola, 30. Quanto estimar para a escola?",
+      "onde": "Ao desconfiar de uma pesquisa feita só com quem já se interessa pelo tema e preferir uma amostra sorteada.",
+      "correctChoice": "E",
+      "answer": "15%",
       "points": 4
     },
     {
       "numero": 18,
-      "tema": "Restos por 3 e por 5",
-      "aula": 56,
-      "jogo": 4,
-      "prompt": "Arrumando figurinhas em grupos de 3, sobram 2; em grupos de 5, sobram 4. Quantas sobram em grupos de 15?",
-      "onde": "Ao embalar itens em lotes de tamanhos diferentes e prever o que sobra em cada arrumação.",
-      "correctChoice": "E",
-      "answer": "14",
+      "tema": "Distância no espaço",
+      "aula": 65,
+      "treino": {
+        "nivel": "intermediario",
+        "jogo": 24,
+        "caso": "mo.realizador.analitica3d.intermediate.2"
+      },
+      "prompt": "Um drone vai em linha reta do ponto (1, 2, 3) ao ponto (4, 6, 15), com coordenadas em metros. Quantos metros ele voa?",
+      "onde": "Ao calcular o comprimento de um cabo, de um duto ou de um voo de drone entre dois pontos em alturas diferentes.",
+      "correctChoice": "B",
+      "answer": "13 m",
       "points": 4
     },
     {
       "numero": 19,
       "tema": "Probabilidade condicional",
       "aula": 45,
-      "jogo": 13,
+      "treino": {
+        "nivel": "basico",
+        "jogo": 13,
+        "caso": "mo.realizador.probabilidade.basic.3"
+      },
       "prompt": "Uma urna tem 3 bolas vermelhas e 2 azuis. Tiram-se duas, uma depois da outra, sem repor. A segunda é vermelha. Qual a chance de a primeira ter sido vermelha?",
       "onde": "Ao reavaliar uma chance depois de uma informação nova, como num sorteio em que já se sabe parte do resultado.",
       "correctChoice": "B",
@@ -219,7 +295,11 @@
       "numero": 20,
       "tema": "Período e amplitude",
       "aula": 44,
-      "jogo": 23,
+      "treino": {
+        "nivel": "avancado",
+        "jogo": 18,
+        "caso": "mo.realizador.funcao.advanced.3"
+      },
       "prompt": "Um ponto de uma roda-d’água tem altura h(t) = 3 + 2 · sen(πt/6) metros, t em minutos. Por quanto tempo, em cada volta, fica acima de 4 m?",
       "onde": "Ao calcular por quanto tempo algo que se repete fica acima de um nível, como a maré acima de uma marca no cais.",
       "correctChoice": "C",
@@ -228,31 +308,43 @@
     },
     {
       "numero": 21,
-      "tema": "Gráficos e amostras",
-      "aula": 58,
-      "jogo": 10,
-      "prompt": "Num site de jogos, 8 mil de 10 mil visitantes jogam mais de 2 h por dia. Entre 200 alunos sorteados numa escola, 30. Quanto estimar para a escola?",
-      "onde": "Ao desconfiar de uma pesquisa feita só com quem já se interessa pelo tema e preferir uma amostra sorteada.",
-      "correctChoice": "E",
-      "answer": "15%",
+      "tema": "Combinações",
+      "aula": 38,
+      "treino": {
+        "nivel": "intermediario",
+        "jogo": 11,
+        "caso": "mo.realizador.combinatoria.intermediate.2"
+      },
+      "prompt": "Marcam-se 8 pontos numa circunferência. Quantos quadriláteros têm os quatro vértices entre esses pontos?",
+      "onde": "Ao contar grupos em que a ordem não importa, como as comissões possíveis de 4 pessoas entre 8 colegas.",
+      "correctChoice": "D",
+      "answer": "70",
       "points": 5
     },
     {
       "numero": 22,
-      "tema": "Distância no espaço",
-      "aula": 65,
-      "jogo": 24,
-      "prompt": "Um drone vai em linha reta do ponto (1, 2, 3) ao ponto (4, 6, 15), com coordenadas em metros. Quantos metros ele voa?",
-      "onde": "Ao calcular o comprimento de um cabo, de um duto ou de um voo de drone entre dois pontos em alturas diferentes.",
-      "correctChoice": "B",
-      "answer": "13 m",
+      "tema": "Restos por 3 e por 5",
+      "aula": 56,
+      "treino": {
+        "nivel": "avancado",
+        "jogo": 4,
+        "caso": "mo.realizador.operacoes.advanced.2"
+      },
+      "prompt": "Arrumando figurinhas em grupos de 3, sobram 2; em grupos de 5, sobram 4. Quantas sobram em grupos de 15?",
+      "onde": "Ao embalar itens em lotes de tamanhos diferentes e prever o que sobra em cada arrumação.",
+      "correctChoice": "E",
+      "answer": "14",
       "points": 5
     },
     {
       "numero": 23,
       "tema": "Modelo e limite",
       "aula": 35,
-      "jogo": 16,
+      "treino": {
+        "nivel": "avancado",
+        "jogo": 7,
+        "caso": "mo.realizador.fracoes.advanced.4"
+      },
       "prompt": "Um bebê mediu 50 cm ao nascer e 75 cm com 1 ano. Modelo A: +25 cm/ano. Modelo B: ×1,5 por ano. O que cada um prevê aos 20 anos?",
       "onde": "Ao conferir se uma projeção faz sentido no longo prazo, como a de crescimento de uma planta ou de vendas.",
       "correctChoice": "A",
@@ -263,7 +355,11 @@
       "numero": 24,
       "tema": "Recorrência e padrão",
       "aula": 42,
-      "jogo": 20,
+      "treino": {
+        "nivel": "avancado",
+        "jogo": 12,
+        "caso": "mo.realizador.combinatoria.advanced.4"
+      },
       "prompt": "Na Torre de Hanói, mover n discos exige aₙ movimentos, com a₁ = 1 e aₙ₊₁ = 2aₙ + 1. Quantos movimentos exigem 10 discos?",
       "onde": "Ao montar um processo em que cada etapa depende da anterior, como uma planilha que calcula linha a linha.",
       "correctChoice": "C",
@@ -274,7 +370,11 @@
       "numero": 25,
       "tema": "Invariantes",
       "aula": 32,
-      "jogo": 14,
+      "treino": {
+        "nivel": "avancado",
+        "jogo": 2,
+        "caso": "mo.realizador.invariante.advanced.1"
+      },
       "prompt": "Há 2 camaleões vermelhos, 3 verdes e 4 azuis. Quando dois de cores diferentes se encontram, ambos mudam para a terceira cor. Podem ficar todos da mesma cor?",
       "onde": "Ao mostrar que um resultado nunca acontece achando o que nenhuma troca muda, antes de gastar esforço tentando.",
       "correctChoice": "D",
@@ -285,7 +385,11 @@
       "numero": 26,
       "tema": "Contagem com repetição",
       "aula": 67,
-      "jogo": 11,
+      "treino": {
+        "nivel": "intermediario",
+        "jogo": 11,
+        "caso": "mo.realizador.combinatoria.intermediate.1"
+      },
       "prompt": "De quantos jeitos se podem repartir 6 figurinhas iguais entre 3 irmãos, se alguém pode ficar sem nenhuma?",
       "onde": "Ao contar os jeitos de repartir itens iguais entre pessoas, como 6 plantões entre 3 colegas, quando alguém pode ficar sem.",
       "correctChoice": "E",
@@ -296,7 +400,11 @@
       "numero": 27,
       "tema": "Resto de um polinômio",
       "aula": 40,
-      "jogo": 19,
+      "treino": {
+        "nivel": "avancado",
+        "jogo": 19,
+        "caso": "mo.realizador.polinomio.advanced.4"
+      },
       "prompt": "Um polinômio P tem P(1) = 3 e P(2) = 5. Qual é o resto da divisão de P(x) por (x − 1)(x − 2)?",
       "onde": "Ao achar a reta que passa por dois valores conhecidos, como prever um custo a partir de dois orçamentos.",
       "correctChoice": "B",
@@ -307,7 +415,11 @@
       "numero": 28,
       "tema": "Ladrilhamento",
       "aula": 28,
-      "jogo": 22,
+      "treino": {
+        "nivel": "intermediario",
+        "jogo": 21,
+        "caso": "mo.realizador.angulos.intermediate.2"
+      },
       "prompt": "Um piso grande usa octógonos regulares e quadrados; em cada vértice há dois octógonos e um quadrado. Se há 100 octógonos, há cerca de quantos quadrados?",
       "onde": "Ao estimar quantas peças de cada formato comprar para um piso que mistura duas formas de revestimento.",
       "correctChoice": "A",
@@ -318,7 +430,11 @@
       "numero": 29,
       "tema": "Extremos",
       "aula": 52,
-      "jogo": 1,
+      "treino": {
+        "nivel": "intermediario",
+        "jogo": 15,
+        "caso": "mo.realizador.transformacoes.intermediate.3"
+      },
       "prompt": "A dista 3 m de um rio reto; B, do mesmo lado, a 5 m, 6 m adiante. Qual o menor caminho de A ao rio e daí a B?",
       "onde": "Ao escolher o trajeto mais curto que precisa passar por uma linha, como ir até a margem de um rio antes do destino.",
       "correctChoice": "C",
@@ -329,7 +445,11 @@
       "numero": 30,
       "tema": "Argumentação",
       "aula": 47,
-      "jogo": 14,
+      "treino": {
+        "nivel": "basico",
+        "jogo": 12,
+        "caso": "mo.realizador.paridade.basic.4"
+      },
       "prompt": "Numa festa com 9 pessoas, cada uma diz quantas mãos apertou. Pode cada uma ter apertado exatamente 3 mãos?",
       "onde": "Ao conferir se os dados de um levantamento podem estar certos, checando algo que precisa valer, como uma soma ser par.",
       "correctChoice": "D",

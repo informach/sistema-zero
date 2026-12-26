@@ -6,6 +6,7 @@ import type {
   StudyCourseDetailView,
 } from '@sistemazero/member-shell/lib/types'
 import { renderToStaticMarkup } from 'react-dom/server'
+import { naFaixa } from '../support/plataforma'
 
 mock.module('server-only', () => ({}))
 mock.module('next/navigation', () => ({
@@ -132,7 +133,7 @@ test('página da aula mantém conteúdo sem instalar uma sessão de estudo para 
   expect(privateReads).toEqual([])
 })
 
-test('curso de estudo preserva progresso real e informa a pendência de avaliação', async () => {
+test('curso de estudo mostra as aulas e o prazo de acesso de verdade', async () => {
   const study: StudyCourseDetailView = {
     ...course,
     viewMode: 'study',
@@ -149,15 +150,20 @@ test('curso de estudo preserva progresso real e informa a pendência de avaliaç
   }
   currentCourse = study
   try {
+    const NaFaixa = naFaixa('construtor')
     const html = renderToStaticMarkup(
-      await coursePage({
-        params: Promise.resolve({ slug: 'curso' }),
-        searchParams: Promise.resolve({}),
-      }),
+      <NaFaixa>
+        {
+          await coursePage({
+            params: Promise.resolve({ slug: 'curso' }),
+            searchParams: Promise.resolve({}),
+          })
+        }
+      </NaFaixa>,
     )
     expect(html).not.toContain('Prévia de conteúdo da equipe')
     expect(html).toContain('Leitura da equipe')
-    expect(html).toContain('02/01/2027')
+    expect(html).toContain('Este curso fica aberto até 1 de janeiro de 2027.')
   } finally {
     currentCourse = course
     privateReads.length = 0

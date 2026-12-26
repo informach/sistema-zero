@@ -13,6 +13,13 @@
  * do host, para não colidir com `.dark`/tokens próprios dos apps.
  */
 
+/* A tela do Estúdio e as gavetas dos blocos, com as peças do design system do Kids. */
+@import "./kids.css";
+@import "./gavetas.css";
+@import "./codigo.css";
+@import "./pro.css";
+@import "./janelas.css";
+
 /*
  * Paleta SISTEMA ZERO (alinhada ao tema kids novo, o mesmo do Funil Kids).
  * Identidade DUAL da marca: o acento é LARANJA no dark e AZUL no light.
@@ -464,16 +471,6 @@
   .sz-bar :is(.sz-bar-back, .sz-bar-name, .sz-bar-mode, .sz-bar-icon-btn, .sz-bar-pill) {
     touch-action: manipulation;
   }
-  /* A barra da Faísca (proposta visual de 11/12/2026, prancha F1): alvos de 64px, para o dedo, e
-     barra mais alta. O resto do desenho é o mesmo da barra de todas as faixas. */
-  [data-sz-faisca] .sz-bar {
-    --sz-bar-hit: 4rem;
-    min-height: 5.75rem;
-  }
-  [data-sz-faisca] .sz-bar :is(.sz-bar-icon-btn, .sz-bar-pill) svg {
-    width: 1.75rem;
-    height: 1.75rem;
-  }
   .sz-bar
     :is(.sz-bar-back, .sz-bar-name, .sz-bar-mode, .sz-bar-icon-btn, .sz-bar-pill):focus-visible {
     outline: 2px solid var(--color-sz-focus);
@@ -841,120 +838,6 @@
   }
   .sz-bar-pill--joy:hover:not([aria-disabled="true"]) {
     background: color-mix(in oklab, var(--color-sz-joy) 86%, var(--color-sz-panel));
-  }
-
-  /* ── A barra da Faísca no desenho do canvas "Cena Viva: blocos e palco redesenhados"
-     (15/12/2026, prancha B0): quadrados brancos de cantos 16 com fio e degrau cinza-azulado,
-     marca grande, nome e Salvo em pílulas, e o Compartilhar amarelo com degrau. Os botões da
-     direita são um pouco mais largos que altos (62 × 54). Vale também no Explorador (24/12/2026), com as
-     medidas dele depois da barra das faixas, no fim deste arquivo. ── */
-  :is([data-sz-faisca], [data-sz-explorador]) .sz-bar {
-    --sz-faisca-ink: #0f1a33;
-    --sz-faisca-edge: #dfe5f0;
-    gap: 0.875rem;
-    min-height: 5.5rem;
-    padding-inline: 1.375rem;
-    border-bottom: 2px solid #e3e8f2;
-    background: #fff;
-  }
-  :is([data-sz-faisca], [data-sz-explorador]) .sz-bar .sz-bar-back__circle,
-  :is([data-sz-faisca], [data-sz-explorador]) .sz-bar .sz-bar-icon-btn,
-  :is([data-sz-faisca], [data-sz-explorador]) .sz-bar .sz-bar-pill--soft.sz-bar-pill--icon,
-  :is([data-sz-faisca], [data-sz-explorador]) .sz-bar .sz-tool-btn-menu {
-    width: 3.875rem;
-    height: 3.375rem;
-    min-height: 3.375rem;
-    border: 0;
-    border-radius: 1rem;
-    background: #fff;
-    color: var(--sz-faisca-ink);
-    box-shadow:
-      0 0 0 2px var(--sz-faisca-edge),
-      0 3px 0 var(--sz-faisca-edge);
-  }
-  :is([data-sz-faisca], [data-sz-explorador]) .sz-bar .sz-bar-back__circle {
-    width: 3.375rem;
-  }
-  :is([data-sz-faisca], [data-sz-explorador]) .sz-bar .sz-bar-back__circle > svg,
-  :is([data-sz-faisca], [data-sz-explorador]) .sz-bar .sz-tool-btn-menu > svg {
-    width: 1.625rem;
-    height: 1.625rem;
-  }
-  :is([data-sz-faisca], [data-sz-explorador])
-    .sz-bar
-    :is(.sz-bar-icon-btn, .sz-bar-pill--soft.sz-bar-pill--icon, .sz-tool-btn-menu):hover:not(
-      :disabled
-    ),
-  :is([data-sz-faisca], [data-sz-explorador]) .sz-bar .sz-bar-back:hover .sz-bar-back__circle {
-    background: #f1f5fc;
-  }
-  :is([data-sz-faisca], [data-sz-explorador]) .sz-bar .sz-bar-icon-btn:disabled {
-    box-shadow: 0 0 0 2px var(--sz-faisca-edge);
-  }
-  :is([data-sz-faisca], [data-sz-explorador])
-    .sz-bar
-    .sz-bar-pill--soft.sz-bar-pill--icon[aria-pressed="true"] {
-    background: #fff4f4;
-    color: #b42b2b;
-  }
-  :is([data-sz-faisca], [data-sz-explorador]) .sz-bar .sz-bar-brand {
-    margin-inline-start: 0.375rem;
-    font-family: var(--font-baloo, sz-none), "Baloo 2", Nunito, sans-serif;
-    font-size: 2rem;
-    color: var(--sz-faisca-ink);
-  }
-  :is([data-sz-faisca], [data-sz-explorador]) .sz-bar .sz-bar-divider {
-    width: 2px;
-    height: 2.5rem;
-    margin-inline: 0.375rem;
-    background: #e3e8f2;
-  }
-  :is([data-sz-faisca], [data-sz-explorador]) .sz-bar .sz-bar-name {
-    min-height: 3.125rem;
-    padding-inline: 1.125rem;
-    background: #e9eef8;
-    color: var(--sz-faisca-ink);
-    font-family: var(--font-baloo, sz-none), "Baloo 2", Nunito, sans-serif;
-    font-size: 1.3125rem;
-    font-weight: 800;
-  }
-  :is([data-sz-faisca], [data-sz-explorador]) .sz-bar .sz-bar-name > svg {
-    width: 1.25rem;
-    height: 1.25rem;
-  }
-  :is([data-sz-faisca], [data-sz-explorador]) .sz-bar .sz-bar-seal {
-    min-height: 2.75rem;
-    padding-inline: 1rem;
-    font-family: var(--font-baloo, sz-none), "Baloo 2", Nunito, sans-serif;
-    font-size: 1.25rem;
-  }
-  :is([data-sz-faisca], [data-sz-explorador]) .sz-bar .sz-bar-seal > svg {
-    width: 1.25rem;
-    height: 1.25rem;
-  }
-  :is([data-sz-faisca], [data-sz-explorador]) .sz-bar .sz-bar-seal--ok {
-    background: #dff5e6;
-    box-shadow: 0 0 0 2px #b8e6c8;
-    color: #1c7a42;
-  }
-  :is([data-sz-faisca], [data-sz-explorador]) .sz-bar .sz-bar-pill--joy {
-    min-height: 3.625rem;
-    padding-inline: 1.375rem;
-    border-radius: 1.125rem;
-    background: #ffc02e;
-    color: var(--sz-faisca-ink);
-    box-shadow: 0 4px 0 #c98f00;
-    font-family: var(--font-baloo, sz-none), "Baloo 2", Nunito, sans-serif;
-    font-size: 1.375rem;
-  }
-  :is([data-sz-faisca], [data-sz-explorador])
-    .sz-bar
-    .sz-bar-pill--joy:hover:not([aria-disabled="true"]) {
-    background: #ffcb52;
-  }
-  :is([data-sz-faisca], [data-sz-explorador]) .sz-bar .sz-tool-supports {
-    display: inline-flex;
-    gap: 0.875rem;
   }
 
   /*
@@ -2657,6 +2540,29 @@
 [data-sz-theme="dark"] .sz-tour__step {
   color: #4a5675;
 }
+/* Na plataforma da criança, o passeio é um cartão do design system. */
+.sz-tour[data-kids] {
+  gap: calc(var(--fx-vao) * 0.4);
+  border-radius: var(--fx-raio);
+  background: var(--sz-card);
+  box-shadow:
+    0 0 0 var(--fx-contorno) var(--sz-line),
+    0 var(--fx-relevo) 0 var(--fx-contorno) var(--sz-card-step),
+    0 12px 32px rgb(15 26 51 / 0.18);
+  padding: calc(var(--fx-vao) * 0.7);
+  color: var(--sz-ink);
+}
+.sz-tour[data-kids] .sz-tour__step {
+  color: var(--sz-ink-muted);
+  font-size: var(--fx-apoio);
+}
+.sz-tour[data-kids] .sz-tour__text {
+  font-size: var(--fx-texto);
+}
+.sz-tour[data-kids] .sz-tour__actions {
+  flex-wrap: wrap;
+  justify-content: flex-start;
+}
 /* A dica do bloco: azul-marinho opaco com letra branca e um fio claro (era cinza translúcido).
    Classe dobrada para vencer a folha que o Blockly injeta depois da nossa. */
 .blocklyTooltipDiv.blocklyTooltipDiv {
@@ -3001,111 +2907,6 @@
       text-overflow: clip;
     }
   }
-  /* Faísca e Explorador: o fio e o degrau do canvas de 15/12/2026 em todos os botões da barra (a
-     regra das faixas aí em cima os deixava planos, só o de Apoios com o degrau). */
-  :is([data-sz-faisca], [data-sz-explorador])
-    .sz-bar.sz-bar
-    :is(.sz-bar-back__circle, .sz-bar-icon-btn:not(:disabled), .sz-bar-pill--soft, .sz-bar-modes) {
-    box-shadow:
-      0 0 0 2px var(--sz-faisca-edge),
-      0 3px 0 var(--sz-faisca-edge);
-  }
-  /* O Explorador tem mais botões (Blocos e Ponte, Zappy, Versões, ⋯): quadrados de 52px, que cabem
-     num tablet deitado, com os mesmos cantos, fio e degrau. */
-  [data-sz-explorador] .sz-bar.sz-bar {
-    gap: 0.625rem;
-    min-height: 5rem;
-    padding-inline: 1rem;
-  }
-  [data-sz-explorador] .sz-bar.sz-bar :is(.sz-bar__start, .sz-bar__end) {
-    gap: 0.625rem;
-  }
-  [data-sz-explorador]
-    .sz-bar.sz-bar
-    :is(.sz-bar-back__circle, .sz-bar-icon-btn, .sz-tool-btn-menu, .sz-bar-pill--icon) {
-    width: 3.25rem;
-    height: 3.25rem;
-    min-height: 3.25rem;
-    padding: 0;
-    border-radius: 1rem;
-  }
-  [data-sz-explorador] .sz-bar.sz-bar :is(.sz-bar-icon-btn, .sz-bar-pill, .sz-bar-mode) svg {
-    width: 1.5rem;
-    height: 1.5rem;
-  }
-  /* Com os nomes escritos em todos os botões, a marca só cabe em tela bem larga. */
-  [data-sz-explorador] .sz-bar.sz-bar .sz-bar-brand {
-    font-size: 1.5rem;
-  }
-  @media (max-width: 1799px) {
-    [data-sz-explorador] .sz-bar.sz-bar :is(.sz-bar-brand, .sz-bar-divider) {
-      display: none;
-    }
-  }
-  [data-sz-explorador] .sz-bar.sz-bar .sz-bar-name {
-    min-height: 3rem;
-    font-size: 1.1875rem;
-  }
-  [data-sz-explorador] .sz-bar.sz-bar .sz-bar-seal {
-    min-height: 2.5rem;
-    padding-inline: 0.875rem;
-    font-size: 1.0625rem;
-  }
-  [data-sz-explorador] .sz-bar.sz-bar .sz-bar-modes {
-    gap: 0.25rem;
-    padding: 0.25rem;
-    border-radius: 1rem;
-  }
-  [data-sz-explorador] .sz-bar.sz-bar .sz-bar-mode {
-    min-width: 2.75rem;
-    min-height: 2.75rem;
-    border-radius: 0.75rem;
-    font-size: 1.0625rem;
-  }
-  [data-sz-explorador] .sz-bar.sz-bar .sz-bar-pill:not(.sz-bar-pill--icon) {
-    min-height: 3.25rem;
-    border-radius: 1rem;
-    font-size: 1.125rem;
-  }
-  /* Tablet deitado: botões de 48px, para o nome e "Alterações não salvas" caberem inteiros. */
-  @media (max-width: 1100px) {
-    [data-sz-explorador] .sz-bar.sz-bar,
-    [data-sz-explorador] .sz-bar.sz-bar :is(.sz-bar__start, .sz-bar__end) {
-      gap: 0.4375rem;
-    }
-    [data-sz-explorador]
-      .sz-bar.sz-bar
-      :is(.sz-bar-back__circle, .sz-bar-icon-btn, .sz-tool-btn-menu, .sz-bar-pill--icon) {
-      width: 3rem;
-      height: 3rem;
-      min-height: 3rem;
-    }
-    [data-sz-explorador] .sz-bar.sz-bar .sz-bar-name {
-      padding-inline: 0.75rem;
-    }
-    [data-sz-explorador] .sz-bar.sz-bar .sz-bar-seal {
-      padding-inline: 0.625rem;
-      font-size: 0.9375rem;
-    }
-  }
-  /* No celular são botões demais para uma linha: a barra vira duas, em vez de um por cima do outro. */
-  [data-sz-explorador] .sz-bar.sz-bar--compact {
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    padding: 0.5rem 0.625rem;
-  }
-  [data-sz-explorador] .sz-bar.sz-bar--compact :is(.sz-bar__start, .sz-bar__end) {
-    flex: 1 0 100%;
-    justify-content: space-between;
-    gap: 0.375rem;
-  }
-  [data-sz-explorador]
-    .sz-bar.sz-bar--compact
-    :is(.sz-bar-back__circle, .sz-bar-icon-btn, .sz-tool-btn-menu, .sz-bar-pill--icon) {
-    width: 3rem;
-    height: 3rem;
-    min-height: 3rem;
-  }
   /* Os botões dos painéis do editor: o mesmo secundário, plano e no toque da faixa. */
   [data-band] :is(.sz-pro-stage, .sz-pro-dock) .sz-pro-btn {
     min-height: var(--fx-toque, 2.5rem);
@@ -3123,9 +2924,8 @@
   }
 }
 
-/* A faixa "Minha ideia" do Pensa Faísca (15/12/2026, `studio/IdeaStrip.tsx`): a casca é a do
-   painel da missão (`tool-chrome.css`); aqui só o palco e os cartões dos passos. As cores das
-   gavetas são as dos blocos da Cena Viva (`FAISCA_DRAWERS` do core). */
+/* "Minha ideia" (`studio/IdeaStrip.tsx`): o palco e a figura de cada passo, com as cores das gavetas
+   dos blocos da Cena Viva (`FAISCA_DRAWERS` do core). O resto são as peças do design system. */
 @layer components {
   .sz-idea-stage {
     display: grid;
@@ -3140,102 +2940,42 @@
     margin: 0;
     padding: 0.625rem;
     border-radius: 1rem;
-    background: var(--sz-tool-surface-2, var(--color-sz-panel-soft));
-    font-weight: 700;
+    background: var(--sz-ground);
+    font-weight: 800;
     text-transform: capitalize;
   }
-  .sz-idea-figure img {
+  .sz-idea-figure img,
+  .sz-idea-figure__empty {
     width: 3.5rem;
     height: 3.5rem;
   }
   .sz-idea-figure__empty {
     display: grid;
     place-items: center;
-    width: 3.5rem;
-    height: 3.5rem;
-    border: 2px dashed var(--sz-tool-line, var(--color-sz-border));
+    border: 2px dashed var(--sz-line);
     border-radius: 0.875rem;
-    color: var(--sz-tool-muted, var(--color-sz-fg-soft));
     font-size: 1.5rem;
   }
-  .sz-idea-steps {
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-  .sz-idea-step {
-    --sz-idea-cor: var(--sz-tool-line, var(--color-sz-border));
-    display: flex;
-    align-items: center;
-    gap: 0.625rem;
-    min-height: 3.5rem;
-    padding: 0.5rem 0.75rem;
-    border: 2px solid var(--sz-tool-line, var(--color-sz-border));
-    border-left: 6px solid var(--sz-idea-cor);
-    border-radius: 1rem;
-    background: var(--sz-tool-surface, var(--color-sz-panel));
-  }
-  .sz-idea-step[data-colour="mover"] {
-    --sz-idea-cor: #2f6fe0;
-  }
-  .sz-idea-step[data-colour="jeito"] {
-    --sz-idea-cor: #7b4fd6;
-  }
-  .sz-idea-step[data-colour="som"] {
-    --sz-idea-cor: #c93d78;
-  }
-  .sz-idea-step[data-colour="cena"] {
-    --sz-idea-cor: #15935a;
-  }
-  .sz-idea-step[data-done="true"] {
-    background: var(--sz-tool-sig-ok-tint, color-mix(in oklab, #15935a 14%, white));
-  }
-  .sz-idea-step__icon {
+  .sz-idea-icone {
     display: grid;
     flex: none;
     place-items: center;
     width: 2.75rem;
     height: 2.75rem;
     border-radius: 0.75rem;
-    background: var(--sz-idea-cor);
+    background: #fff;
   }
-  .sz-idea-step__icon img {
-    width: 2.25rem;
-    height: 2.25rem;
+  .sz-idea-icone[data-colour="mover"] {
+    background: #2f6fe0;
   }
-  .sz-idea-step__text {
-    display: flex;
-    flex: 1 1 auto;
-    flex-direction: column;
-    min-width: 0;
+  .sz-idea-icone[data-colour="jeito"] {
+    background: #7b4fd6;
   }
-  .sz-idea-step__title {
-    font-family: var(--sz-tool-font-display, inherit);
-    font-weight: 800;
+  .sz-idea-icone[data-colour="som"] {
+    background: #c93d78;
   }
-  .sz-idea-step__done {
-    flex: none;
-    padding: 0.125rem 0.625rem;
-    border-radius: 999px;
+  .sz-idea-icone[data-colour="cena"] {
     background: #15935a;
-    color: #fff;
-    font-size: 0.8125rem;
-    font-weight: 800;
-  }
-  .sz-idea-hint {
-    margin: 0;
-    color: var(--sz-tool-muted, var(--color-sz-fg-soft));
-  }
-  /* A leitura do quadro falhou: a frase grande, no lugar da faixa que sumia. */
-  .sz-idea-failed {
-    margin: 0;
-    font-family: var(--font-display, inherit);
-    font-size: 1.5rem;
-    font-weight: 800;
-    line-height: 1.15;
   }
 }
 
@@ -3246,97 +2986,7 @@
 @layer components {
   .sz-cena-palco {
     flex: 0 1 auto;
-  }
-  /* O cabeçalho do palco da Cena Viva no desenho do canvas: "Jogo" grande, a pílula redonda e um
-     separador antes do "Jogo maior". */
-  .sz-pro-stage__head--cena .sz-pro-stage__title {
-    font: 800 1.875rem / 1 var(--font-family-display);
-  }
-  .sz-pro-stage__head--cena .sz-pro-pill {
-    min-height: 2.125rem;
-    padding: 0 0.875rem;
-    border-radius: 999px;
-    background: color-mix(in oklab, var(--sz-pro-pill-tone) 12%, #ffffff);
-    color: #0f1a33;
-    font: 800 1rem / 1 var(--font-family-display);
-  }
-  .sz-pro-stage__head--cena .sz-pro-pill::before {
-    display: block;
-    width: 0.625rem;
-    height: 0.625rem;
-    background: var(--sz-pro-pill-tone);
-  }
-  .sz-pro-stage__head--cena .sz-pro-btn--sm {
-    min-height: 3rem;
-    padding-inline: 1.125rem;
-    border-radius: 999px;
-    color: #0f1a33;
-    font: 800 1.0625rem / 1 var(--font-family-display);
-  }
-  .sz-pro-stage__head--cena .sz-pro-btn--sm.sz-pro-btn--icon {
-    width: 3rem;
-    padding-inline: 0;
-    border-radius: 0.875rem;
-  }
-  .sz-pro-stage__head.sz-pro-stage__head--cena .sz-pro-btn--sm > svg {
-    width: 1.25rem;
-    height: 1.25rem;
-  }
-  /* No Explorador o cabeçalho do jogo guarda os 48px do desenho: a altura que sobra é dos
-     personagens e dos cenários, embaixo. */
-  [data-sz-explorador] .sz-pro-stage__head.sz-pro-stage__head--cena .sz-pro-btn--sm {
-    min-height: 3rem;
-  }
-  /* "Uma mudança, um teste" (Explorador): uma linha só, com os dois botões redondos na ponta
-     (24/12/2026; em duas ou três linhas ele empurrava o jogo e cortava os cenários). */
-  .sz-lembrete {
-    display: flex;
-    flex: none;
-    align-items: center;
-    gap: 0.5rem;
-    min-height: 3.25rem;
-    padding: 0.25rem 0.75rem 0.25rem 1rem;
-    border-bottom: 2px solid #e3e8f2;
-    background: #ffffff;
-    color: #0f1a33;
-  }
-  .sz-lembrete--alerta {
-    background: #fff4d6;
-  }
-  .sz-lembrete__frase {
-    flex: 1 1 auto;
-    min-width: 0;
-    margin: 0;
-    font: 800 1rem / 1.2 var(--font-family-display);
-  }
-  .sz-lembrete__btn {
-    display: grid;
-    flex: none;
-    place-items: center;
-    width: 2.75rem;
-    height: 2.75rem;
-    border: 0;
-    border-radius: 999px;
-    background: #e9eef8;
-    color: #0f1a33;
-    cursor: pointer;
-    touch-action: manipulation;
-  }
-  .sz-lembrete__btn:hover {
-    background: #dbe4f5;
-  }
-  .sz-lembrete__btn:focus-visible {
-    outline: 3px solid #1f6bff;
-    outline-offset: 2px;
-  }
-  .sz-lembrete__btn > svg {
-    width: 1.375rem;
-    height: 1.375rem;
-  }
-  .sz-pro-stage__sep {
-    width: 2px;
-    height: 2.125rem;
-    background: #e3e8f2;
+    height: var(--sz-cena-altura);
   }
   /* Base zero: o que o painel tem dentro (a bandeja aberta) rola nele e não aperta o palco; o
      palco só encolhe quando o painel não teria nem o mínimo (o `min-height` do componente). */
@@ -3611,7 +3261,7 @@
       grid-template-columns: repeat(2, auto);
     }
   }
-  /* Na Faísca e no Explorador a ação de tirar fica no cartão. Em um tablet, três cenários
+  /* Na Faísca a ação de tirar fica no cartão. Em um tablet, três cenários
      por linha deixam o cartão visível mesmo depois de trazer um desenho. */
   @container (min-width: 25rem) and (max-width: 42rem) {
     .sz-cena-arrumacao--faixa {
@@ -3661,47 +3311,6 @@
     .sz-cena-arrumacao--faixa .sz-cena-card {
       margin-top: 0.25rem;
       padding-top: 0.25rem;
-    }
-  }
-  /* O Explorador lê o nome embaixo de cada figura: a miniatura do jeito baixo é um pouco maior. */
-  @container (min-width: 25rem) and (max-height: 16rem) {
-    .sz-cena-arrumacao--explorador {
-      --sz-cena-thumb: 3.5rem;
-    }
-    .sz-cena-arrumacao--explorador .sz-cena-thumb {
-      padding: 0.25rem;
-    }
-  }
-  /* Tablet deitado: as duas fileiras empilham, com o título ao lado das figuras, para o cartão do
-     escolhido aparecer sem rolar. */
-  @container (max-width: 30.99rem) and (max-height: 16rem) {
-    .sz-cena-arrumacao--explorador {
-      --sz-cena-thumb: 3.25rem;
-      padding: 0.375rem 0.625rem;
-    }
-    .sz-cena-arrumacao--explorador .sz-cena-arrumacao__rows {
-      row-gap: 0.375rem;
-    }
-    .sz-cena-arrumacao--explorador .sz-cena-row,
-    .sz-cena-arrumacao--explorador .sz-cena-row--cenas {
-      display: grid;
-      grid-template-columns: 5.75rem minmax(0, 1fr);
-      gap: 0.375rem;
-      align-items: center;
-      padding-left: 0;
-    }
-    .sz-cena-arrumacao--explorador .sz-cena-row__items {
-      gap: 0.25rem;
-    }
-    .sz-cena-arrumacao--explorador .sz-cena-thumb--wide {
-      width: var(--sz-cena-thumb);
-    }
-    .sz-cena-arrumacao--explorador .sz-cena-row > :first-child {
-      font-size: 0.9375rem;
-    }
-    .sz-cena-arrumacao--explorador .sz-cena-card {
-      margin-top: 0.375rem;
-      padding-top: 0.375rem;
     }
   }
   /* Bem estreito: as fileiras uma embaixo da outra, sem o traço, e os cenários em linha. O cartão
@@ -3795,7 +3404,8 @@
     }
   }
 
-  /* A gaveta "Trazer do Pinta / do Molda" da Cena Viva (canvas de 16/12/2026). Sobe do palco, por
+  /* A gaveta "Trazer do Pinta / do Molda" da Faísca (canvas de 16/12/2026; a do Explorador é
+     `.sz-trazer-jogo`, em `kids.css`). Sobe do palco, por
      cima dele inteiro; um véu escurece o palco e um toque nele fecha. */
   .sz-cena-gaveta {
     position: absolute;
@@ -3949,16 +3559,6 @@
     color: #fff;
     box-shadow: 0 3px 0 rgb(0 0 0 / 0.25);
   }
-  .sz-cena-gaveta__nome {
-    max-width: 100%;
-    overflow: hidden;
-    font-family: "Baloo 2", var(--font-family-sans);
-    font-size: 1.25rem;
-    font-weight: 700;
-    line-height: 1.1;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
   .sz-cena-gaveta__vazio,
   .sz-cena-gaveta__aviso {
     display: flex;
@@ -3999,54 +3599,39 @@
     color: #9b1c1c;
     font-weight: 700;
   }
-  .sz-cena-gaveta__status {
-    display: flex;
-    align-items: center;
-    gap: 0.625rem;
-    margin: 0;
-    font-weight: 700;
-  }
-  .sz-cena-gaveta__ponto {
-    flex: none;
-    width: 0.75rem;
-    height: 0.75rem;
-    border-radius: 999px;
-    background: #2fb36b;
-  }
-
-  /* Faísca: escura, figura grande, sem texto para ler. */
-  .sz-cena-gaveta--faisca .sz-cena-gaveta__painel {
+  /* Escura, figura grande, sem texto para ler. */
+  .sz-cena-gaveta__painel {
     background: #24305a;
     color: #fff;
     box-shadow: 0 -10px 30px rgb(0 0 0 / 0.35);
   }
-  .sz-cena-gaveta--faisca .sz-cena-gaveta__alca {
+  .sz-cena-gaveta__alca {
     background: #4a5a8c;
   }
-  .sz-cena-gaveta--faisca .sz-cena-gaveta__titulo {
+  .sz-cena-gaveta__titulo {
     font-size: 2.5rem;
   }
-  .sz-cena-gaveta--faisca .sz-cena-gaveta__ouvir {
+  .sz-cena-gaveta__ouvir {
     background: #ffc21a;
     color: #24305a;
     box-shadow: 0 5px 0 #b8860b;
   }
-  .sz-cena-gaveta--faisca .sz-cena-gaveta__fechar {
+  .sz-cena-gaveta__fechar {
     background: #3a4a7c;
     color: #fff;
   }
-  .sz-cena-gaveta--faisca .sz-cena-gaveta__cartao {
+  .sz-cena-gaveta__cartao {
     padding: 0.75rem;
     border-radius: 24px;
     background: #31406f;
     box-shadow: 0 6px 0 #141c38;
   }
-  .sz-cena-gaveta--faisca .sz-cena-gaveta__cartao.is-no-jogo {
+  .sz-cena-gaveta__cartao.is-no-jogo {
     box-shadow:
       0 0 0 5px #ffc21a,
       0 6px 0 #141c38;
   }
-  .sz-cena-gaveta--faisca .sz-cena-gaveta__novo {
+  .sz-cena-gaveta__novo {
     justify-content: center;
     min-height: 100%;
     aspect-ratio: 1;
@@ -4055,154 +3640,23 @@
     background: rgb(255 194 26 / 0.08);
     color: #ffc21a;
   }
-  .sz-cena-gaveta--faisca.sz-cena-gaveta--molda .sz-cena-gaveta__novo {
+  .sz-cena-gaveta--molda .sz-cena-gaveta__novo {
     border-color: #2ec4a6;
     background: rgb(46 196 166 / 0.1);
     color: #2ec4a6;
   }
-  .sz-cena-gaveta--faisca .sz-cena-gaveta__aviso,
-  .sz-cena-gaveta--faisca .sz-cena-gaveta__vazio {
+  .sz-cena-gaveta__aviso,
+  .sz-cena-gaveta__vazio {
     color: #c8d1ea;
   }
-  .sz-cena-gaveta--faisca .sz-cena-gaveta__vazio p {
+  .sz-cena-gaveta__vazio p {
     font-family: "Baloo 2", var(--font-family-sans);
     font-size: 1.75rem;
     color: #fff;
   }
 
-  /* Explorador: clara, com o nome escrito, o botão "Trazer" e os filtros. */
-  .sz-cena-gaveta--explorador .sz-cena-gaveta__painel {
-    background: #eef3fb;
-    color: #1b2547;
-    box-shadow: 0 -10px 30px rgb(0 0 0 / 0.25);
-  }
-  .sz-cena-gaveta--explorador .sz-cena-gaveta__alca {
-    background: #c9d4ea;
-  }
-  .sz-cena-gaveta--explorador .sz-cena-gaveta__titulo {
-    font-size: 2rem;
-  }
-  .sz-cena-gaveta--explorador .sz-cena-gaveta__ouvir {
-    background: #1b5cf3;
-    color: #fff;
-    box-shadow: 0 4px 0 #0f3aa3;
-  }
-  .sz-cena-gaveta--explorador .sz-cena-gaveta__fechar {
-    background: #dfe6f3;
-    color: #1b2547;
-  }
-  .sz-cena-gaveta__filtros {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    margin: 0;
-    padding: 0;
-    border: 0;
-  }
-  .sz-cena-gaveta__chip {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.375rem;
-    min-height: 2.75rem;
-    padding: 0 1.125rem;
-    border: 2px solid #c9d4ea;
-    border-radius: 999px;
-    background: #fff;
-    color: #1b2547;
-    font: inherit;
-    font-size: 1.0625rem;
-    font-weight: 800;
-    cursor: pointer;
-  }
-  .sz-cena-gaveta__chip[aria-pressed="true"] {
-    border-color: #1b2547;
-    background: #1b2547;
-    color: #fff;
-  }
-  .sz-cena-gaveta__busca {
-    min-height: 2.75rem;
-    padding: 0 1rem;
-    border: 2px solid #c9d4ea;
-    border-radius: 999px;
-    background: #fff;
-    color: #1b2547;
-    font: inherit;
-    font-size: 1.0625rem;
-    outline: none;
-  }
-  .sz-cena-gaveta__busca:focus {
-    border-color: #1b5cf3;
-  }
-  /* O nome escrito precisa de largura: cartões de pelo menos 9,5rem, o nome em até duas linhas. */
-  .sz-cena-gaveta--explorador .sz-cena-gaveta__grade {
-    grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr));
-  }
-  .sz-cena-gaveta--explorador .sz-cena-gaveta__nome {
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
-    line-clamp: 2;
-    white-space: normal;
-    text-align: center;
-    overflow-wrap: anywhere;
-  }
-  .sz-cena-gaveta--explorador .sz-cena-gaveta__cartao {
-    padding: 0.75rem 0.75rem 0.875rem;
-    border-radius: 20px;
-    background: #fff;
-    color: #1b2547;
-    box-shadow: 0 5px 0 #c9d4ea;
-  }
-  .sz-cena-gaveta--explorador .sz-cena-gaveta__figura {
-    border-radius: 14px;
-    background: #f3f6fc;
-  }
-  .sz-cena-gaveta__acao {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 2.5rem;
-    width: 100%;
-    padding: 0.25rem 0.625rem;
-    border-radius: 999px;
-    background: #1b5cf3;
-    color: #fff;
-    font-weight: 800;
-    line-height: 1.1;
-    text-align: center;
-  }
-  .sz-cena-gaveta--molda .sz-cena-gaveta__acao {
-    background: #127a66;
-  }
-  .sz-cena-gaveta .sz-cena-gaveta__acao--no-jogo {
-    background: #e2f6ea;
-    color: #1d6b42;
-  }
-  .sz-cena-gaveta--explorador .sz-cena-gaveta__novo {
-    justify-content: center;
-    min-height: 100%;
-    padding: 0.75rem;
-    border: 3px dashed #1b5cf3;
-    border-radius: 20px;
-    background: rgb(27 92 243 / 0.05);
-    color: #1b5cf3;
-  }
-  .sz-cena-gaveta--explorador.sz-cena-gaveta--molda .sz-cena-gaveta__novo {
-    border-color: #127a66;
-    background: rgb(18 122 102 / 0.06);
-    color: #127a66;
-  }
-  .sz-cena-gaveta--explorador .sz-cena-gaveta__novo .sz-cena-gaveta__nome {
-    white-space: normal;
-    text-align: center;
-  }
-  .sz-cena-gaveta--explorador .sz-cena-gaveta__vazio p {
-    font-family: "Baloo 2", var(--font-family-sans);
-    font-size: 1.5rem;
-  }
   .sz-cena-gaveta__cartao:focus-visible,
   .sz-cena-gaveta__novo:focus-visible,
-  .sz-cena-gaveta__chip:focus-visible,
   .sz-cena-gaveta__ouvir:focus-visible,
   .sz-cena-gaveta__fechar:focus-visible {
     outline: 3px solid #ffc21a;

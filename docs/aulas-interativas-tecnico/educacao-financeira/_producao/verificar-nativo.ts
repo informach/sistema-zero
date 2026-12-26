@@ -144,7 +144,7 @@ const assessmentReport = assessmentLibraries.map(({ profile, files, slug }) => {
   })
   assert.equal(content.variants.length, 2)
   for (const variant of content.variants) {
-    assert.equal(variant.interactionPolicy?.mode, young ? 'practice' : 'assessment')
+    assert.equal(variant.interactionPolicy?.mode, young ? 'mastery' : 'assessment')
     assert.equal(variant.steps.length, source.questions.length)
     if (!young) assert.equal(variant.estimatedMinutes, source.durationMinutes)
     const learner = toLearnerActivityContent(content, variant.id)
@@ -160,8 +160,35 @@ const assessmentReport = assessmentLibraries.map(({ profile, files, slug }) => {
     for (const [i, step] of variant.steps.entries()) {
       const question = source.questions[i]!
       const definition = step.workspace?.kind === 'interactive' && step.workspace.interaction
-      assert(definition && definition.kind === 'choice')
+      assert(definition)
       assert.equal(definition.prompt, question.prompt)
+      if (young) {
+        // O desafio da Faísca é jogo: três cartas, uma certa e um recado para cada engano.
+        assert(definition.kind === 'faisca_game' && definition.config.mechanic === 'planejamento')
+        const [part] = definition.config.steps
+        assert(part)
+        assert.deepEqual(
+          part.options.map(({ label }) => label),
+          question.options,
+        )
+        const feedbacks = part.options.map(({ label }, carta) => {
+          const { result, feedback } = evaluateActivityInteraction(definition, {
+            kind: 'faisca_game',
+            play: {
+              mechanic: 'planejamento',
+              step: 0,
+              moves: [{ picks: [carta], trials: [], amounts: [] }],
+            },
+          })
+          assert.equal(result, label === question.correctAnswer ? 'passed' : 'not_yet')
+          return feedback
+        })
+        assert.equal(new Set(feedbacks).size, 3)
+        assert.equal(step.learning?.sourceItemId, question.key)
+        assert(!Object.hasOwn(toLearnerActivityInteraction(definition), 'solution'))
+        continue
+      }
+      assert(definition.kind === 'choice')
       assert.equal(definition.solution.explanation, question.explanation)
       assert.deepEqual(
         definition.config.choices.filter(({ id }) => id !== 'blank').map(({ label }) => label),

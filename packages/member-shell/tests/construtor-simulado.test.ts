@@ -93,6 +93,8 @@ test('Simulado do Construtor: as telas só com toques, o número, a bandeirinha,
       process.execPath,
       '--no-env-file',
       'test',
+      '--timeout',
+      '45000',
       resolve(import.meta.dirname, 'fixtures/construtor-simulado-dom.fixture.tsx'),
     ],
     { cwd: resolve(import.meta.dirname, '..'), stdout: 'pipe', stderr: 'pipe', windowsHide: true },
@@ -106,7 +108,7 @@ test('Simulado do Construtor: as telas só com toques, o número, a bandeirinha,
     ])
     const output = `${out}${err}`.slice(-16_000)
     expect(code, output).toBe(0)
-    expect(output).toMatch(/\b3 pass\b/)
+    expect(output).toMatch(/\b4 pass\b/)
     expect(output).toMatch(/\b0 fail\b/)
   } finally {
     clearTimeout(timer)

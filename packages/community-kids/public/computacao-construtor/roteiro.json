@@ -10,7 +10,7 @@
         [
           "Encontre a banca",
           "Toque na casa indicada pela ficha de frutas. Use a linha e depois a coluna.",
-          "Na linha 2, siga para o lado até a coluna 3. A casa da banca tem uma maçã.",
+          "Ache o número da linha, do lado esquerdo. Depois ache o da coluna, no alto. Eles se cruzam numa casa só.",
           "Você cruzou a linha com a coluna e encontrou a banca F1!"
         ],
         [
@@ -25,6 +25,11 @@
           "As duas bancas vendem frutas. Confira o código antes de tocar na banca e no destino.",
           "A F2 mudou e a F1 ficou no lugar. O código fez a diferença!"
         ]
+      ],
+      "exemplos": [
+        "Exemplo: a ficha diz linha 4, coluna 1. Procure o 4 na esquerda e o 1 no alto. As duas faixas se cruzam na última fileira, logo na primeira casa.",
+        "Exemplo: a banca F1 está na primeira fileira, e o número à esquerda dela é 1. No alto da coluna está o 3. A ficha da F1 é linha 1, coluna 3.",
+        "Exemplo: para levar a banca V1 até a linha 2, coluna 4, toque nela e depois na casa. A ficha também muda: linha 2, coluna 4."
       ]
     },
     {
@@ -47,9 +52,14 @@
         [
           "Mudou a prioridade",
           "Organize a fila na ordem da encomenda. Toque num material e use Subir ou Descer.",
-          "Comece com o primeiro item da encomenda. Mova a tinta para cima sem retirar os outros.",
+          "Qual é o primeiro item da encomenda? Toque nele na fila e leve para cima.",
           "Você mudou a ordem sem perder nem repetir materiais."
         ]
+      ],
+      "exemplos": [
+        "Exemplo: a fila é maçã, pera, uva. O limão deve ficar entre a pera e a uva. Ele entra depois da pera, e a uva passa da posição 3 para a 4.",
+        "Exemplo: na lista A5, B7, A5, o código A5 aparece duas vezes. Retire só um deles. Sobram A5 e B7.",
+        "Exemplo: a encomenda é lua, sol, estrela, e a fila está sol, lua, estrela. Toque na lua e em Subir. Ela vai para o primeiro lugar."
       ]
     },
     {
@@ -60,13 +70,13 @@
         [
           "O que entra e o que sai?",
           "Na cabine, uma peça captura a foto e outra mostra a imagem. Ligue cada peça ao seu trabalho.",
-          "A câmera recebe a imagem. Na tela do monitor, a pessoa vê o resultado.",
+          "Na hora da foto, que peça fica apontada para você? E onde você vê como ficou?",
           "A câmera é uma entrada. O monitor é uma saída."
         ],
         [
           "Transformar e guardar",
           "Quem aplica a moldura? Quem guarda o arquivo mesmo com a cabine desligada?",
-          "O processador faz os cálculos. O disco é o armazenamento da cabine.",
+          "Uma peça trabalha na imagem enquanto a cabine está ligada. A outra guarda tudo mesmo sem energia. Qual é qual?",
           "O processador aplicou a moldura e o disco guardou a foto."
         ],
         [
@@ -75,6 +85,11 @@
           "Comece pela captura. Depois identifique quem altera, quem guarda e quem mostra.",
           "As quatro peças estão no lugar. Você já pode testar a cabine!"
         ]
+      ],
+      "exemplos": [
+        "Exemplo: no rádio, a antena recebe o sinal e o alto-falante solta o som. Cada peça faz um trabalho. Pergunte: quem recebe e quem mostra?",
+        "Exemplo: na calculadora, uma peça faz a conta e outra guarda o número. Fazer e guardar são trabalhos diferentes.",
+        "Exemplo: no gravador de voz, uma peça capta, outra melhora o som, outra guarda e outra toca. São quatro trabalhos e quatro peças."
       ]
     },
     {
@@ -84,8 +99,8 @@
       "rounds": [
         [
           "O caminho da foto",
-          "Monte o caminho da câmera até a tela. Primeiro capture, depois aplique a moldura e mostre a foto.",
-          "A imagem passa pela câmera, pelo processador e pelo monitor. Para só mostrar, não é preciso salvar.",
+          "A foto precisa aparecer na tela com moldura. Que três peças ela atravessa? Uma das peças vai sobrar.",
+          "Quem recebe a imagem? Quem coloca a moldura? Quem mostra? Aqui não é preciso guardar a foto.",
           "A foto chegou à tela com a moldura. Mostrar e salvar são ações diferentes."
         ],
         [
@@ -100,6 +115,11 @@
           "Nesta cabine, tanto a tela quanto o disco recebem a foto já preparada.",
           "Sem o processador, a foto não chega à tela nem ao disco. Use Explorar para testar outras peças."
         ]
+      ],
+      "exemplos": [
+        "Exemplo: para fazer suco, primeiro a fruta entra, depois o aparelho bate e por fim o copo recebe. Se o copo viesse antes de bater, não haveria suco.",
+        "Exemplo: no gravador de voz, o alto-falante falhou. Ninguém ouve nada, mas a gravação continua guardada. Siga cada caminho até a peça desligada.",
+        "Exemplo: a água passa pelo registro antes de ir à pia e ao chuveiro. Com o registro fechado, siga cada cano e veja aonde a água chega."
       ]
     },
     {
@@ -125,6 +145,11 @@
           "Descubra se a outra página fez seu próprio teste ou se apenas copiou o mural.",
           "A turma fez outro teste. As sementes que não brotaram em dois dias já contradizem a regra do mural."
         ]
+      ],
+      "exemplos": [
+        "Exemplo: numa página sobre peixes aparecem “Equipe Aquário”, “3 de abril” e “50 curtidas”. A equipe é quem publicou. O dia é 3 de abril.",
+        "Exemplo: “Vi 6 gatos e 2 dormiam” conta o que foi observado. “Todo gato dorme o dia inteiro” fala de gatos que ninguém viu.",
+        "Exemplo: um cartaz diz que toda bola vermelha pula mais. Outra turma testou 8 bolas e anotou. Esse teste novo ajuda a conferir o cartaz."
       ]
     },
     {
@@ -135,21 +160,26 @@
         [
           "Escreva com blocos",
           "Crie o guia da cabine. Escolha as três frases na ordem em que o visitante deve agir.",
-          "Antes de fotografar, olhe para a câmera. A foto aparece depois do clique.",
+          "Dá para ver a foto antes de tocar no botão? O que o visitante faz logo que chega?",
           "O texto está em ordem. Agora vamos transformar cada instrução em uma imagem."
         ],
         [
           "Ilustre os passos",
           "Escolha um passo e aplique uma figura que ajude a entender a frase. Ilustre os três.",
-          "Use a câmera para olhar, o botão para fotografar e o monitor para ver a foto.",
+          "Leia o começo de cada frase: olhe, toque, veja. Que figura mostra essa ação?",
           "Cada figura ajuda a entender o que fazer. Texto e imagem contam a mesma história."
         ],
         [
           "Revise antes de publicar",
           "Falta ensinar a guardar uma cópia da foto. Acrescente a instrução final e ilustre esse passo.",
-          "Acrescente a frase sobre guardar a foto. Depois abra Imagem e escolha o disco.",
+          "Qual frase deixa a foto guardada? Depois abra Imagem e procure a peça que guarda.",
           "Guia pronto! Toque no título para criar sua capa. Releia o guia e teste os passos."
         ]
+      ],
+      "exemplos": [
+        "Exemplo: para escovar os dentes, a ordem é pôr a pasta, escovar e enxaguar. Leia as frases e pergunte: o que precisa acontecer antes?",
+        "Exemplo: na frase “Abra o guarda-chuva”, a figura certa é um guarda-chuva aberto. Ela mostra a mesma coisa que a frase diz.",
+        "Exemplo: num guia de bolo, depois de “Tire do forno” falta “Sirva no prato”. A frase entra no fim, e a figura é o prato."
       ]
     }
   ],

@@ -114,7 +114,7 @@ Qual destes combinados de renda fixa é prefixado?
 
 ## Questão 12
 
-O CDI rendeu 40 reais. Um combinado paga 50% do CDI. Quanto ele rendeu?
+A Debinha e o Dedé aplicaram o mesmo valor. A Debinha ganhou 40 reais com 100% do CDI. O Dedé tem 50% do CDI. Quanto o Dedé ganhou?
 
 - A. R$ 10,00
 - B. R$ 20,00

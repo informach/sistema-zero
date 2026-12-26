@@ -267,11 +267,11 @@ describe('a arrumação da Cena Viva no Estúdio (L2)', () => {
       ])
     })
 
-    it('no Explorador, como na Faísca, quem tira o cenário é o cartão, sem lixeira na miniatura', async () => {
+    it('no Explorador, quem tira o cenário é a ação ao lado do título, sem lixeira na miniatura', async () => {
       const stores = palco({ faisca: false, explorador: true })
       fireEvent.click(await screen.findByRole('button', { name: 'praia' }))
-      const tirar = await screen.findByRole('button', { name: 'Tirar o cenário praia' })
-      expect(tirar.closest('.sz-cena-card') !== null).toBe(true)
+      const tirar = await screen.findByRole('button', { name: 'Tirar a praia' })
+      expect(tirar.closest('.sz-jogo__linha')?.textContent).toContain('Cenários')
       expect(document.querySelector('.sz-cena-scene__out') === null).toBe(true)
       fireEvent.click(tirar)
       expect(stores.ui.getState().cenaArrumacao).toEqual([

@@ -1,3 +1,5 @@
+import { AvisoCurto, BotaoDePainel } from '@sistemazero/ui/kids'
+import { History, TriangleAlert } from 'lucide-react'
 import { type JSX, useEffect, useState } from 'react'
 import { javaScriptProject } from '../../core/editableProject'
 import { flushProjectOperations } from '../../state/projectOperations'
@@ -24,7 +26,7 @@ function ler(chave: string): Caso[] {
 }
 
 /**
- * A faixa do Construtor embaixo do cabeçalho do palco (proposta visual de 11/12/2026, prancha F1):
+ * Embaixo do cabeçalho do jogo, no Construtor e no Inventor (prancha `EdEstudio` das duas faixas):
  * a lista de conferência do jogo (começo, desafio, vitória, erro, reinício), marcada pela criança e
  * guardada neste aparelho por projeto, e, no Estúdio livre, o "Guardar como versão", que guarda os
  * blocos de agora DENTRO do projeto ("Versão N", `saveBlockVersion`); a janela "Versões" da barra
@@ -74,57 +76,45 @@ function FaixaDoConstrutor(): JSX.Element | null {
   }
 
   return (
-    <div
-      className="flex flex-wrap items-center gap-x-3 gap-y-1.5 border-b border-sz-border bg-sz-panel px-3 py-2"
-      data-sz-construtor-conferencia=""
-    >
-      <fieldset className="m-0 flex flex-wrap items-center gap-1.5 border-0 p-0">
-        <legend className="float-left mr-1 text-xs font-bold text-sz-fg-soft">
-          {t('construtor.check.title')}
-        </legend>
+    <section className="sz-conferir" data-sz-construtor-conferencia="">
+      <fieldset className="sz-conferir__casos">
+        <legend className="sr-only">{t('construtor.check.title')}</legend>
+        <p className="sz-conferir__alto">
+          <b aria-hidden>{t('construtor.check.title')}</b>
+          <span role="status">
+            {t('construtor.check.count', {
+              done: marcados.length,
+              total: CASOS_DA_CONFERENCIA.length,
+            })}
+          </span>
+        </p>
         {CASOS_DA_CONFERENCIA.map((caso) => (
-          <label
-            key={caso}
-            className="sz-pro-btn sz-pro-btn--sm cursor-pointer has-[:checked]:border-sz-accent"
-          >
+          <label key={caso} className="sz-conferir__caso">
             <input
               type="checkbox"
               checked={marcados.includes(caso)}
               onChange={() => alternar(caso)}
-              className="size-3.5"
             />
             <span>{t(`construtor.check.${caso}`)}</span>
           </label>
         ))}
-        <span className="text-xs text-sz-fg-soft">
-          {t('construtor.check.count', {
-            done: marcados.length,
-            total: CASOS_DA_CONFERENCIA.length,
-          })}
-        </span>
-      </fieldset>
-      {config.extensions ? (
-        <span className="ml-auto flex items-center gap-2">
-          {versao?.estado === 'ok' ? (
-            <span role="status" className="text-xs text-sz-fg-soft">
-              {t('construtor.version.saved', { name: versao.nome ?? '' })}
-            </span>
-          ) : versao?.estado === 'erro' ? (
-            <span role="status" className="text-xs text-sz-fg-soft">
-              {versao.nome ?? t('construtor.version.error')}
-            </span>
-          ) : null}
-
-          <button
-            type="button"
-            className="sz-pro-btn sz-pro-btn--sm"
+        {config.extensions ? (
+          <BotaoDePainel
+            icone={History}
             disabled={versao?.estado === 'guardando'}
             onClick={() => void guardarVersao()}
           >
             {t('construtor.version.save')}
-          </button>
-        </span>
+          </BotaoDePainel>
+        ) : null}
+      </fieldset>
+      {versao?.estado === 'ok' ? (
+        <AvisoCurto>{t('construtor.version.saved', { name: versao.nome ?? '' })}</AvisoCurto>
+      ) : versao?.estado === 'erro' ? (
+        <AvisoCurto icone={TriangleAlert}>
+          {versao.nome ?? t('construtor.version.error')}
+        </AvisoCurto>
       ) : null}
-    </div>
+    </section>
   )
 }

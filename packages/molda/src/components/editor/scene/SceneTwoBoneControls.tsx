@@ -1,3 +1,4 @@
+import { Caixinha } from '@sistemazero/ui/kids'
 import { useEffect, useMemo, useState, useSyncExternalStore } from 'react'
 import { COPY } from '../../../core/copy'
 import type { Vec3 } from '../../../core/model'
@@ -228,19 +229,16 @@ function TwoBoneForm({
                       setTarget(value)
                     }}
                   />
-                  <label className="flex min-h-11 items-center gap-2 text-sm">
-                    <input
-                      name="twoBoneHintEnabled"
-                      type="checkbox"
-                      className="size-5 accent-mld-accent"
-                      checked={useHint}
-                      onChange={(event) => {
-                        invalidate()
-                        setUseHint(event.target.checked)
-                      }}
-                    />
+                  <Caixinha
+                    name="twoBoneHintEnabled"
+                    checked={useHint}
+                    onChange={(event) => {
+                      invalidate()
+                      setUseHint(event.target.checked)
+                    }}
+                  >
                     {copy.useHint}
-                  </label>
+                  </Caixinha>
                   {useHint && (
                     <TwoBoneCoordinates
                       name="twoBoneHint"

@@ -1,10 +1,10 @@
 'use client'
-import { Button } from '@sistemazero/ui'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { readReplayProgress, writeReplayProgress } from '../../lib/live/replay-progress'
 import { EsperaDaFaixa } from '../estados/estados-da-faixa'
 import type { LessonVideoControls } from '../lesson-player-context'
 import { VimeoPlayer } from '../vimeo-player'
+import { DeNovo } from './de-novo'
 
 interface ReplayProps {
   sessionId: string
@@ -107,11 +107,7 @@ function ReplayAttempt({
       {error ? (
         <p role="alert" className="mt-2 text-sm">
           {error}
-          {initial === null ? (
-            <Button variant="outline" onClick={onRetry}>
-              Tentar novamente
-            </Button>
-          ) : null}
+          {initial === null ? <DeNovo className="mt-2" onClick={onRetry} /> : null}
         </p>
       ) : null}
     </div>

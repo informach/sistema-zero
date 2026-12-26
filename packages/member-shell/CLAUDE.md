@@ -377,9 +377,9 @@ Plano "Pinta e Molda do Visionário", seção 5.
   `PintaBlock.brief?` em `lib/types.ts` (o Molda já tem pelo tipo do core). Só a tela do Visionário
   mostra a Proposta; as outras faixas ignoram a prop.
 - **Host:** `useFaiscaToolHost` ganhou `visionario` (`band === 'visionario' && VISIONARIO_FORMATO.grava`,
-  faixa pelo nome exato), no `telaPropria` (tela cheia e "Como fazer") e devolvido. Devolve também
+  faixa pelo nome exato), no `telaPropria` (tela cheia) e devolvido. Devolve também
   `askGuidance` (`{href: '/recados', label: 'Pedir orientação à equipe'}`, só com o Visionário
-  ligado); `useHostChrome({askGuidance})` monta o mesmo dado do `askHelp` e o põe no chrome só
+  ligado), que o `useAjudaAoLado` repassa; `useHostChrome({askGuidance})` monta o mesmo dado do `askHelp` e o põe no chrome só
   quando existe (`HostChrome.askGuidance?`). Só o `pinta-client` passa (o painel Apoios do Pinta;
   `PintaHostChrome.askGuidance?` do pacote). ⚠️ O `/recados` é do Kids: outro host que ligar o
   Visionário precisa da rota dele.
@@ -439,7 +439,7 @@ trabalho do Inventor/Arquiteto) mandava 2 para um item em 3/4/5 e ficava presa n
   (`creator/zappy-platform-listen.tsx`, o `ZappyOuvirButton`) só com
   `LessonPlayerContextValue.creatorZappyVoice`, que só os players do Kids ligam (curso, escola e
   oficina ao vivo). Família e Escola não passam. Nunca texto da criança.
-- Hosts: `useFaiscaToolHost` liga tela cheia e "Como fazer" do `arquiteto` com
+- Hosts: `useFaiscaToolHost` liga a tela cheia do `arquiteto` com
   `ARQUITETO_FORMATO.grava` (faixa pelo nome exato). O host do Inventor vale para Inventor E
   Arquiteto: `inventorVoiceInput` (este pacote) e `inventorHostExtras`
   (`community-kids/src/server/inventor-host.ts`: apelido nas duas faixas; a fala com o interruptor
@@ -815,11 +815,33 @@ com a linha das partes no Família e na Escola; cena no Kids) e recebe `voltar` 
 e `capa`. Toda espera tem `aria-busy="true"`: é por ele que o robô de gravação sabe esperar.
 
 Aula do Explorador (24/12/2026): o app pode desenhar o "Preciso de ajuda" pelo `renderHelpForm` do
-player (`LessonHelpFormView`; o envio continua no `LessonSections`, que recebe o texto em `send`) e
-abrir de fora pelo `helpOpener`; sem ele, tudo como antes. `LessonSectionStatus` com `ouvir` mostra só
-o que falta. A avaliação do curso (`avaliar-curso-explorador.tsx`) grava passo a passo pela mesma rota.
-A "outra versão" vira duas cartas com a hora (`duas-versoes-explorador.tsx`, sob demanda) no Estúdio,
-no Pinta e no Molda da aula: "O daqui" só fecha e "O outro" chama a mesma troca das outras faixas.
+player (`LessonHelpFormView`; o envio continua no `LessonSections`, que recebe o texto em `send`).
+O botão de ajuda mora sempre no pé, ao lado do de seguir, nas sete faixas (25/12/2026): nada abre a
+ajuda pelo alto da aula.
+
+No Kids (`usePecasDoKids()`), o quiz, o certificado, a avaliação do curso e o balão do Zappy usam as peças
+do design system nas sete faixas: `lesson-ui/quiz-do-kids.tsx`, `certificado-do-kids.tsx`,
+`lesson-ui/avaliar-curso.tsx` e o ramo do Kids em `dialogue-block.tsx`. A lógica continua no `quiz.tsx`, no
+`certificate-block.tsx` e no `course-rating-flow.tsx`, e fora do Kids o desenho é o da casa. Até o
+Construtor a meta do quiz aparece em respostas certas (`lib/meta-do-quiz.ts`), também no pé da aula.
+
+### Criar dentro da aula (25/12/2026)
+
+O Estúdio, o Pinta e o Molda da aula têm a mesma moldura, em `components/atividade/`: `AcoesDaAtividade`
+(os botões do alto), `JanelaDeEnvio` e `JanelaDeEnviado`, `EstadoDoEnvio` (o que aconteceu com o envio),
+`OutraVersao` (duas cartas com a hora) e `Pergunta` (Recomeçar, Trazer). Cada uma tem a versão do Kids,
+nas peças do design system (`usePecasDoKids()`), e a das outras comunidades. O bloco só diz o que
+acontece; botão ou janela nova entra nessa pasta, nunca dentro de um dos três blocos.
+
+- No Explorador, com o Estúdio na tela toda, os botões da aula entram na barra do próprio Estúdio
+  (`StudioHostChrome.actions`) e o selo "Guardado" vai junto. Fora da tela toda, ficam na linha do
+  "Crie", com o selo.
+- "Objetivos do projeto" usa `ObjetivosDoProjeto` no Kids. Na tela toda é uma barra no pé e a lista
+  sobe por cima do trabalho. Na Faísca e no Explorador cada objetivo leva figuras
+  (`studio/figuras-do-objetivo.tsx`, com os símbolos que o servidor tira da regra em
+  `core/src/learning/objective-symbols.ts`: o personagem e os blocos, sem dizer seta nem quantidade);
+  do Construtor em diante é uma barra com uma parte por objetivo. As classes `sz-lesson-objectives-action` e `sz-lesson-objectives-feedback`
+  (com `data-tone`) não têm estilo no Kids: são os ganchos do palco de gravação (`palco-gravacao`).
 
 Parte 2 (16/12/2026): `SeloDeSalvarDaFaixa` (peça opcional `Selo` do provedor) embrulha a pílula do
 `lesson-draft-status.tsx` nos blocos do Pinta, Molda, Estúdio e Pensa. `estadoDoSelo` traduz o
@@ -901,23 +923,33 @@ autorizações (`upstreamError`: 404 "Estas autorizações não estão disponív
 
 ## Pinta e Molda com tela própria: Faísca e Explorador (16–17/12/2026)
 
-- `components/creator/faisca-tool-host.ts`: `useFaiscaToolHost(band, editorOpen)` dá o "Me ajuda"
-  da barra (`askHelp`, rótulo de `kidsPlatformPresentation`) e a tela cheia
+- `components/creator/faisca-tool-host.ts`: `useFaiscaToolHost(band, editorOpen)` dá a tela cheia
   (`html[data-faisca-tela-cheia]`, regra no `faisca.css` do Kids) com o editor aberto. Vale para
   `faisca` e `explorador` (comparação explícita da faixa; a galeria segue com o menu).
   `quietGuardianInbox` é a caixa dos arquivos do responsável (aba "Criações" do Família), para
   todas as faixas.
-- `useFaiscaEditorHost` conserva o endereço geral e abre as dicas da própria ferramenta sobre o
-  editor livre do Faísca pelo `onNavigate`. A central do adulto abre em outra aba. Assim o pedido
-  de ajuda preserva seleção, histórico e criação. As outras faixas seguem com a navegação habitual.
+- **A ajuda ao lado do trabalho** (`creator/ajuda-ao-lado.tsx`, 25/12/2026, item 1.A de
+  `mudancas/t9-editores.md`): `useAjudaAoLado('estudio' | 'pinta' | 'molda' | 'pensa', faixa,
+  editorAberto, viewerId)` devolve o `askHelp` do `hostChrome` (nas sete faixas do Kids; fora dele,
+  `null`), o `askGuidance` e o `ajuda`, que vai no `<ComAjudaAoLado>` em volta da ferramenta. O botão
+  da barra chama `askHelp.onNavigate`; na galeria não há `onNavigate` e o botão segue sendo o link
+  para `/como-fazer`. Faísca: janela com três figuras. Do Explorador em diante: coluna embaixo da
+  barra, no `<LugarDoPainel />` (`@sistemazero/ui/kids`) que a ferramenta põe no fim da linha do
+  trabalho; sem ele, fica presa à direita da tela. Pedir ajuda nunca desmonta o editor.
+  Os três passos ficam no próprio arquivo, com o nome que o botão tem naquela faixa: mudou o rótulo
+  no editor, muda lá. As outras ajudas são os tutoriais publicados de "Como fazer" com o `toolRef` da
+  ferramenta, lidos só ao abrir (`routes/como-fazer.ts`, `/api/ajuda/assuntos` e
+  `/api/ajuda/assuntos/[slug]` no Kids); se a lista não vier, os passos continuam. "Chamar um adulto"
+  vem do Kids pelo `chamarAdulto` do `PecasDoKids`. Testes: `tests/como-fazer-routes.test.ts` e, no
+  community-kids, `tests/ajuda-ao-lado.test.tsx` e a prova `tests/ajuda-ao-lado-browser.mjs`.
 - As telas em si moram no `pinta` e no `molda` (seções "Faísca" e "Explorador" dos CLAUDE.md de lá).
-- Construtor (17/12/2026): o `useFaiscaToolHost` liga a tela cheia e o "Como fazer" só com
+- Construtor (17/12/2026): o `useFaiscaToolHost` liga a tela cheia só com
   `CONSTRUTOR_FORMATO.grava` (`@sistemazero/core/creations/named-versions`, o passo B do rollout do
   formato novo); no passo A o Construtor segue no editor comum, com o menu.
   `pinta-client` e `molda-client` passam `planParts` (as partes que a missão do Pensa pediu à
   ferramenta: `assetSlots` dos tipos dela) para o Plano da tela do Construtor.
 - Inventor (17/12/2026, plano "Pinta e Molda do Inventor"): o `useFaiscaToolHost` devolve
-  `inventor` e liga a tela cheia e o "Como fazer" só com `INVENTOR_FORMATO.grava`. Os dois clients
+  `inventor` e liga a tela cheia só com `INVENTOR_FORMATO.grava`. Os dois clients
   passam ao adapter `renderVoiceInput` (`components/creator/inventor-host.tsx`: o `VoiceInputButton`
   de sempre com a caixa vazia, cada fala vai a `onTexto`; só no Kids com a prop `voiceInputEnabled`)
   e `authorNickname`; o Molda também `pintaSketches` (`lib/inventor-pinta-sketches.ts`: a galeria do
@@ -2445,7 +2477,7 @@ CLAUDE.md de lá); aqui fica a tela, só na pele Kids (a adulta segue o editor d
   de mentira: espera de 1 s, gestos seguidos, aba escondida, desmontar, conflito, falha e nova
   tentativa, gesto durante a gravação, corpo grande sem `keepalive`, motivo do servidor, conflito
   com gesto pendente, `generation`), `tests/cosmetics-skin.test.tsx` e, no Kids,
-  `tests/room-builder-view.test.tsx`. No Chromium, com a prévia local
+  `tests/quarto.test.tsx`. No Chromium, com a prévia local
   (`bun packages/member-shell/qa/room-serve.ts`): `community-kids/scripts/room-build-smoke.ts`
   (compilar para Node no Windows: `bun build --target=node --external @playwright/test
   --external playwright-core`); põe a janela na parede, confere o vão, uma janela só, MOVE a mesma
@@ -3305,12 +3337,12 @@ acrescentar peças novas. Vale para o Kids e o adulto (a cena e as bandejas mora
   `RoomGlbModel` toca todas em laço quando o `RoomMotionContext` deixa. O `RoomCanvas3D` liga o
   contexto e o `frameloop="always"` com bichinho, festa ou peça com `animated` no
   `ROOM_ITEM_INFO`, e desliga com `prefers-reduced-motion` e no `staticView`.
-- **Miniaturas:** `RoomItemThumb` (`room-item-thumb.tsx`) mostra `roomThumbUrl(id)` nas bandejas
+- **Miniaturas:** as peças mostram `roomThumbUrl(id)` nas bandejas
   (Kids: loja, troféus, bichinhos; adulto: os mesmos, com `.sz-cos-tile-thumb` e
   `.sz-cos-trophy-thumb` no `cosmetics-adult.css` do community) e cai no emoji (Kids) ou no ícone
   de linha (adulto) sem a imagem. O troféu travado do Kids mostra a miniatura apagada com o cadeado.
 - **Catálogo:** 27 peças novas em `ROOM_ITEM_INFO` (espelho do members), nichos novos no
-  criado-mudo (0,64) e na cômoda (0,92), ícones novos no `room-item-icon.tsx`.
+  criado-mudo (0,64) e na cômoda (0,92).
 - Os arquivos ficam em `public/room3d/{items,thumbs}` de CADA app; scripts e contrato em
   `community-kids/scripts/room-blender/README.md`; teste em
   `community-kids/tests/room3d-catalog.test.ts`.
@@ -3334,35 +3366,6 @@ adulto (lista e ids em `docs/gamificacao.md` §6; os scripts que as geram moram 
   a cor não mudaria nada. O configurador usa `paletteForPart` na tela e no "Surpreenda-me".
   ⚠️ O teste do Kids lê os materiais de cada GLB: peça sem `Color_` fora da lista reprova.
 - Peças novas têm nome que diz o que são ("Rabo de cavalo alto"); as antigas seguem numeradas.
-
-## Avatar e quarto do Kids com o painel ao lado (26/10/2026)
-
-Pedido dela, a partir do Canvas "Kids · avatar e quarto com painel ao lado": as telas do Kids
-seguem o princípio da comunidade adulta, com os controles à direita do 3D e sem rolar a página.
-Só as telas do Kids mudaram (`configurator.tsx` no ramo Kids e `room-builder-view.tsx`); a lógica,
-as mensagens e a pele adulta ficaram como estavam.
-
-- **A régua é uma container query** (`@container/avatar`, `@container/quarto`, lado a lado a partir
-  de 45rem, painel de 21,25rem e de 25rem/26,25rem a partir de 62,5rem): o menu do Kids aparece a
-  partir do `md` e pode ser recolhido, então a largura da janela não diz quanto espaço o editor tem.
-- **Avatar:** o 3D à esquerda com a altura toda e o painel à direita (modo no alto, as 14 categorias
-  em três grupos, cores, peças e a compra pendente colada nelas). Só a grade de peças rola. No
-  celular segue tela cheia com o painel embaixo; os grupos viram três botões e só as categorias do
-  grupo aparecem. "Surpreenda-me" ganha o nome escrito a partir do `md`. Os grupos moram em `KIDS_AVATAR_CATEGORY_GROUPS` (`configurator-shared.ts`) e
-  toda categoria entra em um só (teste). ⚠️ A raiz `fixed inset-0 … md:static …` continua nos dois
-  ramos: o `community-kids/tests/quarto-foco.test.tsx` conta as duas ocorrências.
-- **Quarto:** moedas e "Salvar quarto" acima de tudo; o quarto e as peças à esquerda e o painel
-  "Itens do quarto" (as 10 abas em grade de 5 e a bandeja) à direita, com a altura da coluna do
-  quarto e piso de 24rem; só a bandeja rola. A coluna do quarto vai até
-  `max(24rem, (100dvh - 26rem) × 1,5)`: os 26rem são o cabeçalho da página (as duas `KidsBand`,
-  a seta, o título e o subtítulo, medidos) mais a barra das moedas, então o quarto inteiro cabe na
-  tela em 1440×900, 1366×768 e 1024×768; o piso de 24rem segura o celular deitado. O bloco tem a
-  largura do que está dentro (`w-fit`), e por isso o Salvar acompanha a borda do painel e as peças
-  alinham com o quarto. No celular a coluna vira `contents` e o quarto gruda abaixo da barra do
-  topo (`top-16`, `md:top-3`) enquanto a criança desce até os itens.
-- ⚠️ As bandejas (`room-builder-trays.tsx`) medem o contêiner `@container/bandeja`, nunca `sm:`:
-  num painel de 420px ao lado do quarto, `sm:grid-cols-6` daria seis colunas espremidas.
-- Testes: `tests/kids-cosmetics-layout.test.tsx` e, no Kids, `tests/room-builder-view.test.tsx`.
 
 ## As telas da Jornada do Criador voltam ao visual de cada app (26/10/2026)
 
@@ -4200,10 +4203,9 @@ pressão de disco — o rascunho da criança sumia sem culpado.
 ## Ajuda e objetivos de seção — 11/09/2026
 
 `section-help` aceita `requestId` UUID: o player mantém a chave ao repetir o mesmo pedido após falha
-de rede e usa o `threadId` retornado em Ver conversa. `TeacherLessonLink` permite retornar ao hash
-`#section=<id>`; o player só abre seção acessível. `helpContext` da mensagem guarda revisão e pendências.
-O rótulo do link é `copy.secoes.voltarParaSecao` do `LessonCopy` ("Voltar à seção" no adulto, "Voltar à parte"
-no Kids). `useTeacherUnread(scope, enabled = true)` revalida por navegação (com `enabled` falso não busca), foco/visibilidade, eventos de leitura/resposta e a cada 30s
+de rede e usa o `threadId` retornado em Ver conversa. Cada app monta o link de volta ao hash
+`#section=<id>` na tela da conversa; o player só abre seção acessível. `helpContext` da mensagem guarda revisão
+e pendências. `useTeacherUnread(scope, enabled = true)` revalida por navegação (com `enabled` falso não busca), foco/visibilidade, eventos de leitura/resposta e a cada 30s
 em primeiro plano. Compartilhado pelo sino do Kids e pela moldura do adulto (`CommunityFrame`, uma leitura só).
 `SectionProjectCheck` mostra cada objetivo e só atualiza progresso após resposta persistida.
 Não confundir estrutura verificada no servidor com execução comprovada do jogo.
@@ -4278,13 +4280,12 @@ Aventura) e o adulto dizia seção e professor; a unificação juntou os dois.
 - **`secoes.preparando`/`pronta`/`prontaUltima`** (a faixa "o que falta para seguir") e
   **`secoes.duvida`** (o rótulo do pedido de ajuda): os dois apps leem "parte".
 - **`estudio.enviado(quando)` e `pinta.enviado(quando)` são FUNÇÕES** (a data do envio ou `null`): "Projeto
-  enviado!" ou "Projeto enviado! Foi em <data>.", nos dois apps. Emendar a data num texto que já fecha com
+  enviado!" ou "Projeto enviado! Foi <quando>.", nos dois apps. Emendar a data num texto que já fecha com
   "!" saía "enviado! em…". O título da confirmação do Pinta também está no `LessonCopy`
   (`pinta.confirmarEnviar`/`confirmarReenviar`); o botão dela segue "Enviar". ⚠️ O rótulo do recado do
   Estúdio é só "Recado": o componente completa com "(opcional)". O da galeria já vem completo ("Recado
   (opcional)").
-- **`secoes.voltarParaSecao`** ("Voltar à parte"): o rótulo do `TeacherLessonLink`. **`secoes.indice` e
-  `secoes.lista` têm nomes DIFERENTES** (o `summary` e o `nav` do índice; dois marcos com o mesmo nome o
+- **`secoes.indice` e `secoes.lista` têm nomes DIFERENTES** (o `summary` e o `nav` do índice; dois marcos com o mesmo nome o
   leitor não separa): "Partes da aula" e "Escolha uma parte da aula".
 - Testes: `community-kids/tests/copy-vocabulario.test.ts` (o contrato e o guarda), a prévia e o ensaio em
   `admin/tests/lesson-structure-preview.test.tsx` e `lesson-rehearsal.test.tsx`, e a pergunta mudada em
@@ -5152,7 +5153,7 @@ O `next-themes` saiu dos dois apps de aluno. A preferência de cor é do PERFIL 
    existem mais desde que a aula virou seções; o `VimeoPlayer` ainda tem as props `onEnded` e
    `onReachedThreshold`, mas ninguém da aula as liga). O que o contexto tem hoje:
    `onVideoProgress`/`onVideoFlush` (posição), `onVideoCoverage` (trechos assistidos, que o
-   `BlockScope` grava e que decidem os 90%), e os dois do vídeo flutuante,
+   `BlockScope` grava e que decidem os 95%), e os dois do vídeo flutuante,
    `onVideoPlayingChange` + `registerVideoControls`. Os três players (`vimeo-player`,
    `lesson-native-video`, `lesson-youtube-video`) os chamam; quem os amarra ao id do bloco é o
    `BlockScope`.
@@ -5217,6 +5218,13 @@ O `next-themes` saiu dos dois apps de aluno. A preferência de cor é do PERFIL 
 
 ## "O que falta para seguir": a faixa do rodapé da aula (30/09/2026)
 
+⭐ **No Kids é um caminho de passos (25/12/2026).** Com `usePecasDoKids()`, `LessonSectionStatus`
+desenha `OQueFalta` (`@sistemazero/ui/kids`): um passo por pedido, feito ou por fazer, com o mesmo
+desenho do título do bloco (`lib/passos-da-parte.ts`). Faísca e Explorador: desenho, palavra e Ouvir;
+Construtor: desenho e frase; do Inventor em diante entra a porcentagem do vídeo. Os passos chegam em
+`sectionProgress.sections[].steps` (core), só na parte aberta: os pedidos na ordem de fazer e o envio
+por último. Família, Escola e o ensaio do admin seguem com a faixa descrita abaixo.
+
 ⭐⭐ Pedido dela: as mensagens do que a criança ainda precisa fazer eram `<p>` soltos no fim do
 conteúdo da seção (um por string de `sectionProgress.sections[i].pending`), mais um
 `completionMessage` do player no pé, sem ícone, sem cartão e sem estado. Decisão dela: UMA faixa
@@ -5274,24 +5282,21 @@ Relato que originou os dois: uma criança testou o Cadê Todo Mundo?, deu play n
 fazer junto já na primeira vez; o vídeo mandou "ampliar a tela", a tela ampliada cobriu o vídeo e
 ela ficou sem saber o que fazer.
 
-**1. A tranca (opção do curso, `LessonDetailView.videoBeforeActivity`).** Ligada pelo admin nos
-cursos de quem está começando; o members manda `false` para a equipe.
-- A régua é PURA: `lib/video-gate.ts` (`videoGateFor`). Tranca só com a opção ligada E player
-  (prévia e ensaio do admin ficam abertos), com uma ATIVIDADE na direita (`ehAtividadeDeSecao`:
-  cena ou jogo pronto; desde 06/10/2026 Estúdio e Pinta NÃO trancam, a criança monta junto com o
-  vídeo; prévia de livro e entrega por galeria não contam) e um vídeo acompanhável (com `blockRevision`). Vale o PRIMEIRO vídeo da seção COM
+**1. A tranca (opção do curso, `LessonDetailView.videoBeforeActivity`).** A prévia editorial fica livre.
+- Em todas as faixas, a função `videoGateFor` exige opção ligada, player e uma atividade ou
+  editor na direita (cena, jogo pronto, Estúdio, Pinta, Molda ou Pensa). Leitura e galeria ficam livres. Vale o PRIMEIRO vídeo da seção COM
   player (`isPlayableVideo`, o mesmo critério do `LessonVideo`: sem link, ou com link do
   YouTube/Vimeo ilegível, o bloco vira "Vídeo indisponível" e trancaria para sempre), pela mesma
   conta do `BlockScope`: progresso do bloco com a MESMA revisão e
-  `videoWatchedFraction >= VIDEO_WATCH_THRESHOLD` (90%). Seção (ou aula) já concluída não tranca:
+  `videoWatchedFraction >= VIDEO_WATCH_THRESHOLD` (95%). Seção (ou aula) já concluída não tranca:
   quem terminou antes de a opção existir não volta a encontrar a atividade fechada. ⚠️ A autora
   editar o vídeo muda a revisão e a tranca VOLTA, como o próprio progresso.
 - **Abre ao vivo, e sem depender da rede:** o `BlockScope` passa ao `LessonSectionsContent` o
-  quanto o player mediu (`setWatched`, que só re-renderiza a cada 5 pontos ou ao cruzar os 90%),
+  quanto o player mediu (`setWatched`, que só re-renderiza a cada 5 pontos ou ao cruzar os 95%),
   e a régua usa o MAIOR entre isso e o progresso guardado (`localWatched`). Antes, a tranca só
   abria quando a gravação voltava do servidor: com a rede falhando, quem viu o vídeo inteiro
   ficava trancada (full review). É também o que faz a pílula "Você já viu N%" andar com o vídeo.
-- **O "Pronto! Agora é a sua vez 🎉"** (era "assista de novo e faça junto" até 06/10/2026, quando a tranca passou a valer só para o jogo pronto e a experiência) (`LessonVideoGateDone`, `role="status"`
+- **O "Pronto! Agora é a sua vez 🎉"** (`LessonVideoGateDone`, `role="status"`
   sempre montado) é um aviso FIXO acima do rodapé da aula (`--sz-lesson-nav-height`), fora do
   fluxo e FORA do painel da atividade, que deixa o toque passar e some em 8 s ou no primeiro
   toque em qualquer lugar. ⚠️⚠️ As duas coisas foram achados do full review: dentro do fluxo,
@@ -5301,7 +5306,8 @@ cursos de quem está começando; o members manda `false` para a equipe.
   atividade (que continua à vista) + cartão `sticky` com o mascote (`videoGateMascot` do
   contexto: o kids passa o Zappy, o adulto fica sem), título, frase, a pílula "Você já viu N% do
   vídeo" (some no 0%) e "Ver o vídeo" (leva o foco ao bloco do vídeo e
-  tenta o play). O conteúdo da ferramenta fica `inert`, então o botão de ampliar é inalcançável
+  tenta o play). No Kids a pílula é uma barra que enche, com o número só do Inventor em diante
+  (`comConta`), e o botão é o amarelo de seguir. O conteúdo da ferramenta fica `inert`, então o botão de ampliar é inalcançável
   sem tocar nos quatro componentes de ampliar. ⚠️⚠️ O invólucro existe SEMPRE (desligado só passa
   os filhos): ele embrulha os editores da aula, e ligar/desligar a árvore os remontaria.
 - Não é segurança: nenhuma rota confere. Testes: `tests/video-gate.test.ts` e, na aula de verdade,
@@ -5467,7 +5473,7 @@ APAGADO (o fork do kids junto).
   desabilitada.
 - **É opcional por padrão.** O bloco não entra em `isCompletionGatingBlock` por si. A autora pode
   marcar itens `file` específicos em `SectionCompletion.materialItems`; nesse caso, cada arquivo
-  selecionado e os demais critérios (inclusive 90% de vídeo) precisam ser cumpridos. O botão envia
+  selecionado e os demais critérios (inclusive 95% de vídeo) precisam ser cumpridos. O botão envia
   bloco, item e perfil na URL autenticada. Após preparar a entrega e a marca d'água, o BFF registra
   a evidência via HMAC no members; falha no registro impede a entrega requerida. O player atualiza
   a seção ao confirmar e mostra `-required` apenas para os arquivos marcados.
@@ -7091,20 +7097,25 @@ ampliada (`hospedeDoTour`), sem `aria-modal` (o vídeo flutuante se esconderia).
 `styles/conheca.css`, importado pelo Kids, Família, Escola e Admin (regere o `globals.generated.css`
 da Família e da Escola).
 
-## Quarto e personagem do Explorador (24/12/2026)
+## Personagem, quarto e sala das oficinas no Kids (25/12/2026)
 
-`MoradaRoomBuilder` continua dono das regras e entrega `controls` (`MoradaRoomControls`) à View. As
-telas antigas ignoram esse campo; `RoomBuilderViewExplorador` desenha tudo por ele.
+Uma regra só e dois desenhos: o do Kids, nas peças do design system (as sete faixas), e o da comunidade
+adulta. Tela nova do Kids nunca leva `adult ?`; ela entra pelo desenho dela.
 
-- Motivo novo de recusa no core pede uma linha em `fraseDoQuarto`; sem ela, aparece a frase do editor.
-- `nomeDaPeca` tira as marcas do catálogo, e `coresQueMudam` nunca pinta madeira nem metal.
-- `gridOnlyWhenPlacing` mostra a grade só com peça na mão. A foto do quarto é baixada no aparelho e
-  não vai ao servidor.
-- `AvatarConfiguratorClient visual="explorador"` usa o mesmo `useAvatarEditor`. Parte nova da loja
-  precisa entrar em um grupo de `lib/personagem-explorador.ts` (o teste cobra).
-- `live/live-explorador.tsx` tem `PrepararOficina` e `FimDaOficina`. Entrar não depende do teste de
-  microfone, câmera e som.
-- `OwnCertificates` aceita `render` para a tela da faixa.
+- **Personagem:** `useAvatarEditor` manda; `configurator.tsx` desenha o Kids e `configurator-adult.tsx`, o
+  adulto. Parte nova da loja precisa entrar em um grupo de `lib/personagem.ts` (o teste cobra).
+- **Quarto:** `useMoradaRoom` manda e entrega `MoradaRoomControls`; `quarto-kids*.tsx` desenham o Kids e
+  `room-builder-view-adult.tsx`, o adulto. Motivo novo de recusa no core pede uma linha em
+  `quarto-textos.ts`. `coresQueMudam` nunca pinta madeira nem metal. A foto do quarto é baixada no
+  aparelho e não vai ao servidor. O nome da compra é o da peça.
+- **Sala das oficinas:** `LiveLearnerRoom` decide o que aparece, e o desenho vem de um jogo de telas
+  (`telas-da-sala.ts`): `live/kids/` ou `live/adulto/`. O app do Kids passa `TELAS_DO_KIDS` pelo
+  `LiveRoomOptionsProvider`; sem ele valem as telas do adulto. Estado compartilhado em `use-sala.ts`,
+  frases em `sala.ts`, transmissão em `live-stage.tsx`.
+  - Tela nova da sala entra na interface `TelasDaSala`: as duas comunidades são obrigadas a respondê-la.
+  - No Kids, antes de entrar há a tela de preparar; entrar não depende do teste do computador.
+  - A aula guarda a chave dela quando a gravação passa para cima: não remonte o player.
+- `useOwnCertificates` entrega os certificados; cada app desenha os seus.
 
 ## Convivência e sessão no Explorador (24/12/2026)
 

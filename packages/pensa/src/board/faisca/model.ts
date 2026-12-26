@@ -29,7 +29,7 @@ import {
 } from '@sistemazero/core/pensa'
 import { isFaiscaPintaSketchId } from '@sistemazero/core/pensa/faisca'
 import type { PensaPintaSketchOrigin } from '../../core/types'
-import { quadroDoGrupo } from '../explorador/nomesDosQuadros'
+import { quadroDoGrupo } from '../galeria/nomes-dos-quadros'
 
 export const FAISCA_SLOT_IDS = PENSA_FAISCA_SLOTS
 export type FaiscaSlotId = (typeof FAISCA_SLOT_IDS)[number]

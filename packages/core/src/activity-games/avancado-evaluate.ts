@@ -476,7 +476,7 @@ function evaluate(
             [`dia-${bad}`],
           )
         if (found.length >= right.length) return ok(done, summary)
-        if (!found.length) return notYet(`Toque nos dias do lado ${of}.`, summary)
+        if (!found.length) return notYet(`Toque no dia antes ${of} e no dia depois ${of}.`, summary)
         return notYet(
           missingFeedback(
             state,
@@ -558,7 +558,7 @@ function nextWayFeedback(config: FaiscaGameConfig): string {
     case 'colar':
       return 'Isso! Guardei. Agora faça OUTRO colar.'
     case 'sorteio':
-      return 'Essa caixa serve! Guardei. Agora monte OUTRA caixa.'
+      return 'Essa caixa serve! Agora monte outra caixa, diferente dessa.'
     case 'dominos':
       return 'Cobriu! Guardei. Agora cubra de OUTRO jeito.'
     case 'casas':

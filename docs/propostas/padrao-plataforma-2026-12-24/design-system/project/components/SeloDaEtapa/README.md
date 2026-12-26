@@ -19,5 +19,5 @@ O tamanho. Os selos da Faísca já têm desenho próprio. As outras faixas ganha
 
 ## No código
 
-- **Parte de:** `TrailSeal` e `TrailBadgeArt`; os desenhos ficam em `docs/aulas-interativas/faisca/selos`
+- **Peça:** `SeloDaEtapa`, em `packages/community-kids/src/components/kids/trilha/selo-da-etapa.tsx`. Os desenhos ficam em `docs/aulas-interativas/faisca/selos`
 - **Substitui:** 

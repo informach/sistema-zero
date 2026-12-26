@@ -13,10 +13,16 @@ import type { FaiscaCardOption, FaiscaGameConfig, FaiscaGameSolution } from './s
  */
 const round = (
   prompt: string,
-  hint: string,
+  /** A dica; com mais de uma parte na rodada, uma lista: a da primeira, a da segunda… */
+  hint: string | readonly string[],
   config: FaiscaGameConfig,
   solution: FaiscaGameSolution,
-): FaiscaCatalogRound => ({ prompt, hints: [hint], config, solution })
+): FaiscaCatalogRound => ({
+  prompt,
+  hints: typeof hint === 'string' ? [hint] : hint,
+  config,
+  solution,
+})
 
 const numbers = (...values: number[]): FaiscaCardOption[] =>
   values.map((value) => ({ kind: 'numero', value }))
@@ -146,7 +152,7 @@ export const EXPLORADOR_I1_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
         },
       ),
       round(
-        'Em cada jogada, o sapo pula 10 e escorrega 2. O Dedé diz: depois de 4 jogadas, ele está no 40. Está certo?',
+        'Em cada jogada, o sapo pula 10 e escorrega 2. O Dedé diz: depois de 4 jogadas, ele está no 32. Está certo?',
         'Uma jogada é ir 10 e voltar 2.',
         {
           mechanic: 'tunel',
@@ -155,19 +161,20 @@ export const EXPLORADOR_I1_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
           slip: 2,
           plays: 4,
           end: 40,
-          placa: { quem: 'dede', texto: 'depois de 4 jogadas, o sapo está no 40.' },
+          placa: { quem: 'dede', texto: 'depois de 4 jogadas, o sapo está no 32.' },
           options: [32, 40, 36, 8],
         },
         {
           mechanic: 'tunel',
           answer: 32,
           whys: [
-            { value: 40, text: 'Esse é o do Dedé: ele esqueceu os escorregões.' },
+            { value: 40, text: 'Faltaram os escorregões: em cada jogada ele volta 2.' },
             { value: 36, text: 'Foram 4 escorregões, não 2.' },
             { value: 8, text: 'Oito é quanto ele anda em cada jogada.' },
           ],
-          agree: 'Faça as jogadas e veja onde ele para.',
-          explanation: 'Cada jogada anda 8. Quatro jogadas: 32. O Dedé esqueceu os escorregões!',
+          agree: 'Isso! Agora mostre: faça as 4 jogadas.',
+          falaCerta: true,
+          explanation: 'Cada jogada anda 8. Quatro jogadas: 32. O Dedé acertou!',
         },
       ),
       round(
@@ -301,8 +308,11 @@ export const EXPLORADOR_I1_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
         },
       ),
       round(
-        'A Lia tem 35 figurinhas. O Téo tem 12 a mais que ela. Primeiro monte a barra do Téo.',
-        'Primeiro descubra quanto o Téo tem.',
+        'A Debinha tem 35 figurinhas. O Dedé tem 12 a mais que ela. Primeiro monte a barra do Dedé.',
+        [
+          'Primeiro descubra quanto o Dedé tem.',
+          'Junte primeiro as dezenas das duas barras. Depois, as unidades.',
+        ],
         {
           mechanic: 'doispassos',
           stage: 'desenho',
@@ -314,11 +324,11 @@ export const EXPLORADOR_I1_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
           mechanic: 'doispassos',
           answer: 82,
           whys: [
-            { value: 47, text: 'Esse é só o Téo. A pergunta é dos dois juntos.' },
-            { value: 70, text: 'Juntou duas Lias: o Téo tem 12 a mais.' },
-            { value: 59, text: 'O Téo também tem os 35 da Lia, além dos 12.' },
+            { value: 47, text: 'Esse é só o Dedé. A pergunta é dos dois juntos.' },
+            { value: 70, text: 'Contou 35 duas vezes. O Dedé tem 12 a mais que a Debinha.' },
+            { value: 59, text: 'O Dedé tem 35 e mais 12. Aqui ele só entrou com uma parte.' },
           ],
-          explanation: 'Primeiro o Téo: 47. Depois juntos: 82.',
+          explanation: 'Primeiro o Dedé: 47. Depois juntos: 82.',
         },
       ),
       round(

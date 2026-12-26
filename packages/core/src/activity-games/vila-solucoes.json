@@ -16,7 +16,7 @@
           }
         ],
         "explanation": "Você trocou 2 moedas pelo lanche. Ficaram 4 na carteira.",
-        "hint": "Toque de novo para devolver. Compare a etiqueta com a carteira."
+        "hint": "A maçã custa 2. Na carteira havia 6 moedas. Conte as que ficaram."
       },
       {
         "mechanic": "vila",
@@ -26,22 +26,22 @@
             "a": 1,
             "b": 1,
             "c": 0,
-            "answer": 2,
-            "idea": -1,
-            "links": [-1, -1]
+            "links": [-1, -1],
+            "answer": 0,
+            "idea": -1
           },
           {
             "mechanic": "vila",
-            "a": 3,
+            "a": 6,
             "b": 0,
             "c": 0,
-            "answer": 2,
-            "idea": -1,
-            "links": [-1, -1]
+            "links": [-1, -1],
+            "answer": 0,
+            "idea": -1
           }
         ],
-        "explanation": "A nota vale cinco. Duas moedas pagam o suco. As outras três voltam como troco.",
-        "hint": "Junte o preço e o troco. A soma precisa dar cinco."
+        "explanation": "20 menos 8 dá 12. O troco tem 12 reais: uma nota de 10 e uma de 2.",
+        "hint": "Comece no 8, que é o preço. Conte até chegar a 20."
       },
       {
         "mechanic": "vila",
@@ -66,7 +66,7 @@
           }
         ],
         "explanation": "Você escolheu dois itens e ainda tem dinheiro para voltar.",
-        "hint": "Veja o que sobrou para a volta."
+        "hint": "Olhe as duas etiquetas que estão na cesta."
       }
     ]
   },
@@ -86,8 +86,8 @@
             "links": [-1, -1]
           }
         ],
-        "explanation": "Lia ficou com 4 e a padaria com 2. O Pix moveu o dinheiro entre contas.",
-        "hint": "Cada moeda que sai de uma conta entra na outra."
+        "explanation": "Debinha ficou com 4 e a padaria com 2. O Pix moveu o dinheiro entre contas.",
+        "hint": "Debinha enviou moedas. Conte só as que continuam na conta dela."
       },
       {
         "mechanic": "vila",
@@ -102,8 +102,8 @@
             "links": [-1, -1]
           }
         ],
-        "explanation": "Lia ficou com 5 e a padaria com 4. O Pix moveu o dinheiro entre contas.",
-        "hint": "Cada moeda que sai de uma conta entra na outra."
+        "explanation": "Debinha ficou com 5 e a padaria com 4. O Pix moveu o dinheiro entre contas.",
+        "hint": "Conte as moedas que já estavam na padaria e as que chegaram."
       },
       {
         "mechanic": "vila",
@@ -118,8 +118,8 @@
             "links": [-1, -1]
           }
         ],
-        "explanation": "Lia ficou com 3 e a padaria com 6. O Pix moveu o dinheiro entre contas.",
-        "hint": "A soma das duas contas só muda se entrar ou sair dinheiro de fora."
+        "explanation": "Debinha ficou com 3 e a padaria com 6. O Pix moveu o dinheiro entre contas.",
+        "hint": "Nenhuma moeda sumiu. Junte as duas contas."
       }
     ]
   },
@@ -140,7 +140,7 @@
           }
         ],
         "explanation": "Você ligou as duas placas! Capa. Protege da chuva. Bola. Serve para brincar.",
-        "hint": "Protege da chuva. Serve para brincar."
+        "hint": "Leia de novo: “Protege da chuva”. Qual placa combina?"
       },
       {
         "mechanic": "vila",
@@ -156,7 +156,7 @@
           }
         ],
         "explanation": "As duas pistas conferem. Capa. Começou a chover. Bola. É hora do futebol.",
-        "hint": "Capa. Protege da chuva. Bola. Serve para brincar."
+        "hint": "Leia o recado de novo: “Começou a chover”. Qual carimbo combina?"
       },
       {
         "mechanic": "vila",
@@ -172,7 +172,7 @@
           }
         ],
         "explanation": "A capa protege da chuva. A bola ajuda no jogo. A necessidade muda com a situação.",
-        "hint": "Pense no que Lia precisa fazer agora."
+        "hint": "Pense no que Debinha precisa fazer agora."
       }
     ]
   },
@@ -277,7 +277,7 @@
             "links": [-1, -1]
           }
         ],
-        "explanation": "Em A, cada maçã custa 3. Em B, custa 3.",
+        "explanation": "Nas duas lojas cada maçã custa 3. Deu empate.",
         "hint": "Compare as moedas de uma única maçã em cada lado."
       }
     ]
@@ -299,7 +299,7 @@
           }
         ],
         "explanation": "Faltavam 4 moedas. Foram 2 semanas de 2 moedas.",
-        "hint": "Veja quanto já havia. Cada depósito representa uma semana."
+        "hint": "Veja quanto havia no começo e quanto custa a bicicleta."
       },
       {
         "mechanic": "vila",
@@ -315,7 +315,7 @@
           }
         ],
         "explanation": "Faltavam 6 moedas. Foram 3 semanas de 2 moedas.",
-        "hint": "Veja quanto já havia. Cada depósito representa uma semana."
+        "hint": "Cada depósito é uma semana. Conte só os depósitos."
       },
       {
         "mechanic": "vila",
@@ -331,7 +331,7 @@
           }
         ],
         "explanation": "Faltavam 9 moedas. Foram 3 semanas de 3 moedas.",
-        "hint": "Veja quanto já havia. Cada depósito representa uma semana."
+        "hint": "Cada depósito é uma semana. Conte só os depósitos."
       }
     ]
   },
@@ -399,13 +399,13 @@
             "a": 1,
             "b": 0,
             "c": 0,
-            "answer": 2,
+            "answer": 0,
             "idea": -1,
             "links": [-1, -1]
           }
         ],
-        "explanation": "25% de 8 é 2. O preço foi de 8 para 6.",
-        "hint": "25% é uma de quatro partes iguais. Uma parte de 8 vale 2."
+        "explanation": "25% de 8 é 2. Saíram 2 moedas e o preço ficou em 6.",
+        "hint": "Reparta as 8 moedas em quatro grupos iguais. Quantas ficam em um grupo?"
       },
       {
         "mechanic": "vila",
@@ -421,7 +421,7 @@
           }
         ],
         "explanation": "10% de 10 é 1. O preço foi de 10 para 11.",
-        "hint": "10% é uma de dez partes iguais. Uma parte de 10 vale 1."
+        "hint": "Reparta as 10 moedas em dez grupos iguais. Junte mais um grupo ao preço."
       },
       {
         "mechanic": "vila",
@@ -458,7 +458,7 @@
           }
         ],
         "explanation": "Sempre entraram 2. O total chegou a 6.",
-        "hint": "Compare o grupo de referência com o que entrou."
+        "hint": "Entra sempre o mesmo tanto. Conte o começo e o que entrou em cada rodada."
       },
       {
         "mechanic": "vila",
@@ -474,14 +474,14 @@
           }
         ],
         "explanation": "Sempre entraram 3. O total chegou a 9.",
-        "hint": "Compare o grupo de referência com o que entrou."
+        "hint": "Entra sempre o mesmo tanto. Conte o começo e o que entrou em cada rodada."
       },
       {
         "mechanic": "vila",
         "accepted": [
           {
             "mechanic": "vila",
-            "a": 3,
+            "a": 2,
             "b": 0,
             "c": 0,
             "answer": 0,
@@ -489,8 +489,8 @@
             "links": [-1, -1]
           }
         ],
-        "explanation": "Sempre entraram 2. O total chegou a 8.",
-        "hint": "Compare o grupo de referência com o que entrou."
+        "explanation": "10% de 10 é 1. Em dois meses entraram 2. O total chegou a 12.",
+        "hint": "Uma de dez partes iguais de 10 é 1. Some essa parte em cada mês."
       }
     ]
   },
@@ -511,7 +511,7 @@
           }
         ],
         "explanation": "O saldo dobrou em cada rodada. Chegou a 8.",
-        "hint": "Compare o grupo de referência com o que entrou."
+        "hint": "Em cada rodada entra o mesmo tanto que já está lá."
       },
       {
         "mechanic": "vila",
@@ -527,7 +527,7 @@
           }
         ],
         "explanation": "O saldo dobrou em cada rodada. Chegou a 12.",
-        "hint": "Compare o grupo de referência com o que entrou."
+        "hint": "Em cada rodada entra o mesmo tanto que já está lá."
       },
       {
         "mechanic": "vila",
@@ -543,7 +543,7 @@
           }
         ],
         "explanation": "O saldo dobrou em cada rodada. Chegou a 16.",
-        "hint": "Compare o grupo de referência com o que entrou."
+        "hint": "Em cada rodada entra o mesmo tanto que já está lá."
       }
     ]
   },
@@ -632,7 +632,7 @@
             "links": [-1, -1]
           }
         ],
-        "explanation": "A cesta passou de 7 para 7. Para medir inflação, observamos muitos preços ao longo do tempo.",
+        "explanation": "A cesta custava 7 e continua custando 7. O pão subiu e o suco baixou.",
         "hint": "Olhe os dois produtos juntos. Um preço pode subir e o outro cair."
       },
       {
@@ -669,8 +669,8 @@
             "links": [0, 1]
           }
         ],
-        "explanation": "Você ligou as duas placas! Copom. Grupo do Banco Central que decide a meta. Selic. Taxa básica de juros do Brasil.",
-        "hint": "Grupo do Banco Central que decide a meta. Taxa básica de juros do Brasil."
+        "explanation": "Você ligou as duas placas! Copom. Grupo do Banco Central que decide a meta da Selic. Selic. Principal taxa de juros do Brasil.",
+        "hint": "Leia de novo: “Grupo do Banco Central que decide a meta da Selic”. Qual placa combina?"
       },
       {
         "mechanic": "vila",
@@ -686,7 +686,7 @@
           }
         ],
         "explanation": "As duas pistas conferem. Copom. Quem se reúne para decidir? Selic. Qual taxa tem a meta decidida?",
-        "hint": "Copom. Grupo do Banco Central que decide a meta. Selic. Taxa básica de juros do Brasil."
+        "hint": "Leia o recado de novo: “Quem se reúne para decidir?”. Qual carimbo combina?"
       },
       {
         "mechanic": "vila",
@@ -701,8 +701,8 @@
             "links": [-1, -1]
           }
         ],
-        "explanation": "O Copom decide a meta da Selic. O preço de cada loja é outra decisão.",
-        "hint": "Procure o grupo que se reúne no Banco Central."
+        "explanation": "O juro passou de 3 para 4 moedas. Quando a Selic sobe, o empréstimo costuma ficar mais caro.",
+        "hint": "O juro é o que se paga a mais. Compare 3 moedas com 4 moedas."
       }
     ]
   },
@@ -723,7 +723,7 @@
           }
         ],
         "explanation": "Você ligou as duas placas! Produção nova. Pão feito hoje na vila. Revenda. Brinquedo usado que mudou de dono.",
-        "hint": "Pão feito hoje na vila. Brinquedo usado que mudou de dono."
+        "hint": "Leia de novo: “Pão feito hoje na vila”. Qual placa combina?"
       },
       {
         "mechanic": "vila",
@@ -739,7 +739,7 @@
           }
         ],
         "explanation": "As duas pistas conferem. Produção nova. Uma pipa nova feita aqui. Revenda. Uma bola antiga vendida de novo.",
-        "hint": "Produção nova. Pão feito hoje na vila. Revenda. Brinquedo usado que mudou de dono."
+        "hint": "Leia o recado de novo: “Uma pipa nova feita aqui”. Qual carimbo combina?"
       },
       {
         "mechanic": "vila",
@@ -776,7 +776,7 @@
           }
         ],
         "explanation": "Você ligou as duas placas! Poupar. Guardar uma parte para depois. Gastar. Usar fichas numa compra.",
-        "hint": "Guardar uma parte para depois. Usar fichas numa compra."
+        "hint": "Leia de novo: “Guardar uma parte para depois”. Qual placa combina?"
       },
       {
         "mechanic": "vila",
@@ -792,7 +792,7 @@
           }
         ],
         "explanation": "As duas pistas conferem. Poupar. Separar duas fichas para a pipa. Gastar. Pagar pelo lanche de hoje.",
-        "hint": "Poupar. Guardar uma parte para depois. Gastar. Usar fichas numa compra."
+        "hint": "Leia o recado de novo: “Separar duas fichas para a pipa”. Qual carimbo combina?"
       },
       {
         "mechanic": "vila",
@@ -807,7 +807,7 @@
             "links": [-1, -1]
           }
         ],
-        "explanation": "Poupar é separar. Investir é aplicar recursos buscando um resultado, com regras e riscos.",
+        "explanation": "Poupar é separar para depois. Investir é outra coisa: é pôr o dinheiro para tentar crescer, e isso tem riscos.",
         "hint": "Observe se ela separou algo para depois."
       }
     ]
@@ -882,7 +882,7 @@
           }
         ],
         "explanation": "Você ligou as duas placas! Prefixada. A taxa já foi decidida no começo. Pós-fixada. Segue um número que pode mudar.",
-        "hint": "A taxa já foi decidida no começo. Segue um número que pode mudar."
+        "hint": "Leia de novo: “A taxa já foi decidida no começo”. Qual placa combina?"
       },
       {
         "mechanic": "vila",
@@ -898,7 +898,7 @@
           }
         ],
         "explanation": "As duas pistas conferem. Prefixada. A taxa é de 5% ao ano até o fim. Pós-fixada. A regra acompanha o CDI.",
-        "hint": "Prefixada. A taxa já foi decidida no começo. Pós-fixada. Segue um número que pode mudar."
+        "hint": "Leia o recado de novo: “A taxa é de 5% ao ano até o fim”. Qual carimbo combina?"
       },
       {
         "mechanic": "vila",
@@ -913,7 +913,7 @@
             "links": [-1, -1]
           }
         ],
-        "explanation": "A regra é conhecida. O valor pode depender de um índice e há risco de quem deve não pagar.",
+        "explanation": "A regra é conhecida no começo. O valor final pode mudar, e quem recebeu o dinheiro pode não pagar.",
         "hint": "Procure o que os dois contratos informam desde o começo."
       }
     ]
@@ -934,8 +934,8 @@
             "links": [0, 1]
           }
         ],
-        "explanation": "Você ligou as duas placas! IPCA. Acompanha preços do consumo das famílias. IGP-M. Junta preços de fábricas, de lojas e de obras.",
-        "hint": "Acompanha preços do consumo das famílias. Junta preços de fábricas, de lojas e de obras."
+        "explanation": "Você ligou as duas placas! IPCA. Mede os preços do que as famílias compram. IGP-M. Junta preços de fábricas, de lojas e de obras.",
+        "hint": "Leia de novo: “Mede os preços do que as famílias compram”. Qual placa combina?"
       },
       {
         "mechanic": "vila",
@@ -950,8 +950,8 @@
             "links": [0, 1]
           }
         ],
-        "explanation": "As duas pistas conferem. IPCA. Pesquisa de preços para famílias. IGP-M. Pesquisa mais ampla com construção.",
-        "hint": "IPCA. Acompanha preços do consumo das famílias. IGP-M. Junta preços de fábricas, de lojas e de obras."
+        "explanation": "As duas pistas conferem. IPCA. Pesquisa de preços para famílias. IGP-M. Pesquisa com fábricas e obras.",
+        "hint": "Leia o recado de novo: “Pesquisa de preços para famílias”. Qual carimbo combina?"
       },
       {
         "mechanic": "vila",
@@ -966,7 +966,7 @@
             "links": [-1, -1]
           }
         ],
-        "explanation": "Os dois medem inflação com métodos e grupos de preços diferentes. O CDI serve de referência para juros.",
+        "explanation": "Os dois medem a inflação, mas olham grupos de preços diferentes.",
         "hint": "Veja quais preços entram em cada pesquisa."
       }
     ]
@@ -987,8 +987,8 @@
             "links": [0, 1]
           }
         ],
-        "explanation": "Você ligou as duas placas! Poupar. Separar para usar depois. Poupança. Aplicação com regras de rendimento.",
-        "hint": "Separar para usar depois. Aplicação com regras de rendimento."
+        "explanation": "Você ligou as duas placas! Poupar. Separar para usar depois. Poupança. Conta do banco em que o dinheiro rende.",
+        "hint": "Leia de novo: “Separar para usar depois”. Qual placa combina?"
       },
       {
         "mechanic": "vila",
@@ -1003,8 +1003,8 @@
             "links": [0, 1]
           }
         ],
-        "explanation": "As duas pistas conferem. Poupar. Guardar fichas num pote. Poupança. Caderneta aberta numa instituição.",
-        "hint": "Poupar. Separar para usar depois. Poupança. Aplicação com regras de rendimento."
+        "explanation": "As duas pistas conferem. Poupar. Guardar fichas num pote. Poupança. Caderneta aberta no banco.",
+        "hint": "Leia o recado de novo: “Guardar fichas num pote”. Qual carimbo combina?"
       },
       {
         "mechanic": "vila",
@@ -1019,7 +1019,7 @@
             "links": [-1, -1]
           }
         ],
-        "explanation": "Lia poupou. Dá para poupar mesmo sem ter uma caderneta de poupança.",
+        "explanation": "Debinha poupou. Dá para poupar mesmo sem ter uma caderneta de poupança.",
         "hint": "Procure a diferença entre fazer algo e abrir um produto."
       }
     ]
@@ -1040,8 +1040,8 @@
             "links": [0, 1]
           }
         ],
-        "explanation": "Você ligou as duas placas! Quem empresta. Compra o título com seus recursos. Tesouro Nacional. Recebe e assume o compromisso.",
-        "hint": "Compra o título com seus recursos. Recebe e assume o compromisso."
+        "explanation": "Você ligou as duas placas! Quem empresta. Compra o título com o seu dinheiro. Tesouro Nacional. Recebe o dinheiro e promete devolver.",
+        "hint": "Leia de novo: “Compra o título com o seu dinheiro”. Qual placa combina?"
       },
       {
         "mechanic": "vila",
@@ -1056,8 +1056,8 @@
             "links": [0, 1]
           }
         ],
-        "explanation": "As duas pistas conferem. Quem empresta. Lia comprou um título público. Tesouro Nacional. Representa o governo federal nessa dívida.",
-        "hint": "Quem empresta. Compra o título com seus recursos. Tesouro Nacional. Recebe e assume o compromisso."
+        "explanation": "As duas pistas conferem. Quem empresta. Debinha comprou um título público. Tesouro Nacional. Cuida do dinheiro do governo.",
+        "hint": "Leia o recado de novo: “Debinha comprou um título público”. Qual carimbo combina?"
       },
       {
         "mechanic": "vila",
@@ -1072,7 +1072,7 @@
             "links": [-1, -1]
           }
         ],
-        "explanation": "O Tesouro Nacional recebeu o empréstimo e devolve o dinheiro. O Tesouro Direto é o caminho da compra.",
+        "explanation": "O Tesouro Nacional recebeu o empréstimo e devolve o dinheiro. O Tesouro Direto é o programa da compra.",
         "hint": "Separe o caminho da compra de quem recebeu o empréstimo."
       }
     ]
@@ -1093,8 +1093,8 @@
             "links": [0, 1]
           }
         ],
-        "explanation": "Você ligou as duas placas! Banco emissor. Recebe o dinheiro de um CDB. Tesouro Nacional. Recebe o dinheiro de um título público federal.",
-        "hint": "Recebe o dinheiro de um CDB. Recebe o dinheiro de um título público federal."
+        "explanation": "Você ligou as duas placas! Banco. Recebe o dinheiro de um CDB. Tesouro Nacional. Recebe o dinheiro de um título público.",
+        "hint": "Leia de novo: “Recebe o dinheiro de um CDB”. Qual placa combina?"
       },
       {
         "mechanic": "vila",
@@ -1109,8 +1109,8 @@
             "links": [0, 1]
           }
         ],
-        "explanation": "As duas pistas conferem. Banco emissor. Emitiu o CDB de Lia. Tesouro Nacional. Emitiu o título público de Léo.",
-        "hint": "Banco emissor. Recebe o dinheiro de um CDB. Tesouro Nacional. Recebe o dinheiro de um título público federal."
+        "explanation": "As duas pistas conferem. Banco. Vai devolver o CDB de Debinha. Tesouro Nacional. Vai devolver o título público de Dedé.",
+        "hint": "Leia o recado de novo: “Vai devolver o CDB de Debinha”. Qual carimbo combina?"
       },
       {
         "mechanic": "vila",
@@ -1125,8 +1125,8 @@
             "links": [-1, -1]
           }
         ],
-        "explanation": "O banco que emite o CDB recebe o empréstimo e assume a obrigação de pagar.",
-        "hint": "Veja o nome de quem emitiu o papel."
+        "explanation": "O Banco Sol recebeu o empréstimo. É ele que promete devolver o dinheiro.",
+        "hint": "Veja o nome de quem recebeu o dinheiro."
       }
     ]
   },
@@ -1146,8 +1146,8 @@
             "links": [0, 1]
           }
         ],
-        "explanation": "Você ligou as duas placas! Coberto. O produto e a instituição atendem às regras. Fora da cobertura. O produto não está na lista.",
-        "hint": "O produto e a instituição atendem às regras. O produto não está na lista."
+        "explanation": "Você ligou as duas placas! Protegido. Poupança e CDB: o FGC protege, até um limite. Sem proteção. Ações e fundos: o FGC não protege.",
+        "hint": "Leia de novo: “Poupança e CDB: o FGC protege, até um limite”. Qual placa combina?"
       },
       {
         "mechanic": "vila",
@@ -1162,8 +1162,8 @@
             "links": [0, 1]
           }
         ],
-        "explanation": "As duas pistas conferem. Coberto. Dentro do limite e das regras. Fora da cobertura. Produto excluído pelo regulamento.",
-        "hint": "Coberto. O produto e a instituição atendem às regras. Fora da cobertura. O produto não está na lista."
+        "explanation": "As duas pistas conferem. Protegido. O banco quebrou. O dinheiro estava na poupança. Sem proteção. O preço da ação caiu na bolsa.",
+        "hint": "Leia o recado de novo: “O banco quebrou. O dinheiro estava na poupança”. Qual carimbo combina?"
       },
       {
         "mechanic": "vila",
@@ -1178,7 +1178,7 @@
             "links": [-1, -1]
           }
         ],
-        "explanation": "Duas ficam fora do limite do jogo. Na vida real, confira produto, instituição, limites e condições.",
+        "explanation": "O escudo cobre cinco das sete fichas. Duas ficam de fora. O FGC protege até um limite.",
         "hint": "Cubra cinco das sete fichas. Conte as outras."
       }
     ]
@@ -1199,8 +1199,8 @@
             "links": [0, 1]
           }
         ],
-        "explanation": "Você ligou as duas placas! Dívida. Tem uma promessa de pagamento. Ação. É uma pequena parte da empresa.",
-        "hint": "Tem uma promessa de pagamento. É uma pequena parte da empresa."
+        "explanation": "Você ligou as duas placas! Dívida. Tem uma promessa de pagamento. Ação. É um pedacinho da empresa.",
+        "hint": "Leia de novo: “Tem uma promessa de pagamento”. Qual placa combina?"
       },
       {
         "mechanic": "vila",
@@ -1215,8 +1215,8 @@
             "links": [0, 1]
           }
         ],
-        "explanation": "As duas pistas conferem. Dívida. Vai devolver o valor combinado. Ação. Lia virou sócia da empresa.",
-        "hint": "Dívida. Tem uma promessa de pagamento. Ação. É uma pequena parte da empresa."
+        "explanation": "As duas pistas conferem. Dívida. Vai devolver o valor combinado. Ação. Debinha virou sócia da empresa.",
+        "hint": "Leia o recado de novo: “Vai devolver o valor combinado”. Qual carimbo combina?"
       },
       {
         "mechanic": "vila",
@@ -1231,7 +1231,7 @@
             "links": [-1, -1]
           }
         ],
-        "explanation": "Uma ação dá participação na empresa. Pode ganhar ou perder valor.",
+        "explanation": "A ação é um pedacinho da loja. O preço pode subir ou cair. Quando há lucro, ele pode ser repartido em dividendos.",
         "hint": "Abra o cartão da ação e leia o que o dono tem."
       }
     ]
@@ -1252,8 +1252,8 @@
             "links": [0, 1]
           }
         ],
-        "explanation": "Você ligou as duas placas! B3. Instituição que organiza mercados. Ibovespa. Índice de um conjunto de ações.",
-        "hint": "Instituição que organiza mercados. Índice de um conjunto de ações."
+        "explanation": "Você ligou as duas placas! B3. A bolsa do Brasil, onde se compram e vendem ações. Ibovespa. O placar de um grupo de ações.",
+        "hint": "Leia de novo: “A bolsa do Brasil, onde se compram e vendem ações”. Qual placa combina?"
       },
       {
         "mechanic": "vila",
@@ -1268,8 +1268,8 @@
             "links": [0, 1]
           }
         ],
-        "explanation": "As duas pistas conferem. B3. Lugar para negociar ações. Ibovespa. Medida do desempenho da carteira.",
-        "hint": "B3. Instituição que organiza mercados. Ibovespa. Índice de um conjunto de ações."
+        "explanation": "As duas pistas conferem. B3. Lugar para comprar e vender ações. Ibovespa. Mostra se o grupo subiu ou caiu.",
+        "hint": "Leia o recado de novo: “Lugar para comprar e vender ações”. Qual carimbo combina?"
       },
       {
         "mechanic": "vila",
@@ -1284,8 +1284,8 @@
             "links": [-1, -1]
           }
         ],
-        "explanation": "O índice pode subir com algumas ações em queda. A B3 é a instituição.",
-        "hint": "Um índice acompanha um conjunto. Pense nas partes."
+        "explanation": "O placar pode subir com algumas ações em queda. O Ibovespa mostra o grupo, não cada loja.",
+        "hint": "O placar olha um grupo de ações. Veja cada loja: as duas subiram?"
       }
     ]
   },
@@ -1306,7 +1306,7 @@
           }
         ],
         "explanation": "Cinco mais duas de entrega dão sete.",
-        "hint": "Confira se há frete, repetição ou pedido de informação secreta."
+        "hint": "Junte ao preço as moedas da entrega."
       },
       {
         "mechanic": "vila",
@@ -1322,7 +1322,7 @@
           }
         ],
         "explanation": "A cobrança se repete. Três por mês durante três meses dá nove.",
-        "hint": "Confira se há frete, repetição ou pedido de informação secreta."
+        "hint": "O preço se repete todo mês. São três meses."
       },
       {
         "mechanic": "vila",
@@ -1338,7 +1338,7 @@
           }
         ],
         "explanation": "Pare e peça ajuda a um adulto de confiança. Nunca envie senha.",
-        "hint": "Confira se há frete, repetição ou pedido de informação secreta."
+        "hint": "Leia a mensagem de novo. O que ela pede?"
       }
     ]
   },
@@ -1390,7 +1390,7 @@
             "links": [-1, -1]
           }
         ],
-        "explanation": "Lia gastou quatro e ficou com cinco. Antes da compra, tinha nove.",
+        "explanation": "Debinha gastou quatro e ficou com cinco. Antes da compra, tinha nove.",
         "hint": "Some as moedas que ficaram e as que saíram."
       }
     ]
@@ -1411,8 +1411,8 @@
             "links": [0, 1]
           }
         ],
-        "explanation": "Você ligou as duas placas! Banco Central. Supervisiona bancos. CVM. Cuida do mercado de ações e de outros investimentos.",
-        "hint": "Supervisiona bancos. Cuida do mercado de ações e de outros investimentos."
+        "explanation": "Você ligou as duas placas! Banco Central. Confere se os bancos seguem as regras. CVM. Cuida das ações e de outros investimentos.",
+        "hint": "Leia de novo: “Confere se os bancos seguem as regras”. Qual placa combina?"
       },
       {
         "mechanic": "vila",
@@ -1427,8 +1427,8 @@
             "links": [0, 1]
           }
         ],
-        "explanation": "As duas pistas conferem. Banco Central. Acompanha instituições bancárias. CVM. Supervisiona o mercado de ações.",
-        "hint": "Banco Central. Supervisiona bancos. CVM. Cuida do mercado de ações e de outros investimentos."
+        "explanation": "As duas pistas conferem. Banco Central. O assunto é um banco. CVM. O assunto é uma ação da bolsa.",
+        "hint": "Leia o recado de novo: “O assunto é um banco”. Qual carimbo combina?"
       },
       {
         "mechanic": "vila",
@@ -1443,7 +1443,7 @@
             "links": [-1, -1]
           }
         ],
-        "explanation": "A CVM cuida do mercado de ações e de outros investimentos. Cada supervisor tem seu campo.",
+        "explanation": "A CVM cuida das ações e de outros investimentos. Cada grupo tem o seu assunto.",
         "hint": "Volte aos dois cartões. Procure o que mostra uma ação."
       }
     ]
@@ -1464,8 +1464,8 @@
             "links": [0, 1]
           }
         ],
-        "explanation": "Você ligou as duas placas! CDI. Referência para juros. IPCA. Índice de inflação.",
-        "hint": "Referência para juros. Índice de inflação."
+        "explanation": "Você ligou as duas placas! CDI. Taxa de juros dos empréstimos entre bancos. IPCA. Mede os preços do que as famílias compram.",
+        "hint": "Leia de novo: “Taxa de juros dos empréstimos entre bancos”. Qual placa combina?"
       },
       {
         "mechanic": "vila",
@@ -1480,8 +1480,8 @@
             "links": [0, 1]
           }
         ],
-        "explanation": "As duas pistas conferem. CDI. Regra ligada aos juros entre bancos. IPCA. Mudança de preços para as famílias.",
-        "hint": "CDI. Referência para juros. IPCA. Índice de inflação."
+        "explanation": "As duas pistas conferem. CDI. Um banco emprestou a outro banco. IPCA. O preço da cesta de compras mudou.",
+        "hint": "Leia o recado de novo: “Um banco emprestou a outro banco”. Qual carimbo combina?"
       },
       {
         "mechanic": "vila",
@@ -1491,13 +1491,13 @@
             "a": 1,
             "b": 1,
             "c": 0,
-            "answer": 2,
+            "answer": 1,
             "idea": -1,
             "links": [-1, -1]
           }
         ],
-        "explanation": "TR é Taxa Referencial. CDI e IPCA têm outras funções.",
-        "hint": "Junte a palavra do primeiro cartão com a do segundo."
+        "explanation": "50% é a metade. A metade de 10 é 5. Dedé ganhou 5 moedas.",
+        "hint": "50% é a metade. Reparta as 10 moedas de Debinha em dois grupos iguais."
       }
     ]
   },
@@ -1517,8 +1517,8 @@
             "links": [0, 1]
           }
         ],
-        "explanation": "Você ligou as duas placas! Saque. Tirar dinheiro disponível. Aniversário. Data do crédito do ciclo da poupança.",
-        "hint": "Tirar dinheiro disponível. Data do crédito do ciclo da poupança."
+        "explanation": "Você ligou as duas placas! Saque. Tirar o dinheiro da conta. Aniversário. Dia do mês em que o rendimento entra.",
+        "hint": "Leia de novo: “Tirar o dinheiro da conta”. Qual placa combina?"
       },
       {
         "mechanic": "vila",
@@ -1533,8 +1533,8 @@
             "links": [0, 1]
           }
         ],
-        "explanation": "As duas pistas conferem. Saque. Lia tirou dinheiro hoje. Aniversário. O ciclo se completa amanhã.",
-        "hint": "Saque. Tirar dinheiro disponível. Aniversário. Data do crédito do ciclo da poupança."
+        "explanation": "As duas pistas conferem. Saque. Debinha tirou dinheiro hoje. Aniversário. O rendimento entra amanhã.",
+        "hint": "Leia o recado de novo: “Debinha tirou dinheiro hoje”. Qual carimbo combina?"
       },
       {
         "mechanic": "vila",
@@ -1549,8 +1549,8 @@
             "links": [-1, -1]
           }
         ],
-        "explanation": "Poder sacar hoje não garante o rendimento do ciclo ainda incompleto.",
-        "hint": "Observe se o ciclo já terminou."
+        "explanation": "Ela tirou tudo antes do aniversário. O rendimento desse mês não entra.",
+        "hint": "O aniversário é amanhã. Hoje ainda ficou dinheiro na conta?"
       }
     ]
   },
@@ -1570,8 +1570,8 @@
             "links": [0, 1]
           }
         ],
-        "explanation": "Você ligou as duas placas! Prefixado. Taxa definida no início. Tesouro Selic. Acompanha a taxa Selic.",
-        "hint": "Taxa definida no início. Acompanha a taxa Selic."
+        "explanation": "Você ligou as duas placas! Prefixado. A taxa já fica decidida na compra. Tesouro Selic. Acompanha a taxa Selic.",
+        "hint": "Leia de novo: “A taxa já fica decidida na compra”. Qual placa combina?"
       },
       {
         "mechanic": "vila",
@@ -1586,8 +1586,8 @@
             "links": [0, 1]
           }
         ],
-        "explanation": "As duas pistas conferem. Prefixado. Tem taxa combinada até o fim. Tesouro Selic. Varia com a referência de juros.",
-        "hint": "Prefixado. Taxa definida no início. Tesouro Selic. Acompanha a taxa Selic."
+        "explanation": "As duas pistas conferem. Prefixado. A taxa é a mesma até o fim. Tesouro Selic. Se a Selic muda, o ganho muda.",
+        "hint": "Leia o recado de novo: “A taxa é a mesma até o fim”. Qual carimbo combina?"
       },
       {
         "mechanic": "vila",
@@ -1602,7 +1602,7 @@
             "links": [-1, -1]
           }
         ],
-        "explanation": "IPCA+ combina a variação do IPCA com uma taxa definida. Vender antes do vencimento pode mudar o resultado.",
+        "explanation": "O IPCA+ junta a inflação e uma taxa definida. Quem vende antes do fim pode receber outro valor.",
         "hint": "O IPCA acompanha preços. O sinal de mais indica outra parte."
       }
     ]
@@ -1624,7 +1624,7 @@
           }
         ],
         "explanation": "Você ligou as duas placas! Educa+. Pagamentos mensais por 5 anos. RendA+. Pagamentos mensais por 20 anos.",
-        "hint": "Pagamentos mensais por 5 anos. Pagamentos mensais por 20 anos."
+        "hint": "Leia de novo: “Pagamentos mensais por 5 anos”. Qual placa combina?"
       },
       {
         "mechanic": "vila",
@@ -1640,7 +1640,7 @@
           }
         ],
         "explanation": "As duas pistas conferem. Educa+. Cinco anos para apoiar os estudos. RendA+. Vinte anos de renda na aposentadoria.",
-        "hint": "Educa+. Pagamentos mensais por 5 anos. RendA+. Pagamentos mensais por 20 anos."
+        "hint": "Leia o recado de novo: “Cinco anos para apoiar os estudos”. Qual carimbo combina?"
       },
       {
         "mechanic": "vila",
@@ -1676,8 +1676,8 @@
             "links": [0, 1]
           }
         ],
-        "explanation": "Você ligou as duas placas! Disponível. A janela de acesso está aberta. Manutenção. O serviço tem uma pausa.",
-        "hint": "A janela de acesso está aberta. O serviço tem uma pausa."
+        "explanation": "Você ligou as duas placas! Disponível. O serviço está aberto agora. Manutenção. O serviço está em pausa.",
+        "hint": "Leia de novo: “O serviço está aberto agora”. Qual placa combina?"
       },
       {
         "mechanic": "vila",
@@ -1693,7 +1693,7 @@
           }
         ],
         "explanation": "As duas pistas conferem. Disponível. O sistema aceita o pedido agora. Manutenção. O aviso pede para voltar depois.",
-        "hint": "Disponível. A janela de acesso está aberta. Manutenção. O serviço tem uma pausa."
+        "hint": "Leia o recado de novo: “O sistema aceita o pedido agora”. Qual carimbo combina?"
       },
       {
         "mechanic": "vila",
@@ -1708,7 +1708,7 @@
             "links": [-1, -1]
           }
         ],
-        "explanation": "Há janelas de manutenção. Confira as regras do título usado e o horário.",
+        "explanation": "Pode haver uma pausa para manutenção. Confira as regras do título e o horário.",
         "hint": "Leia os avisos daquele produto."
       }
     ]
@@ -1729,8 +1729,8 @@
             "links": [0, 1]
           }
         ],
-        "explanation": "Você ligou as duas placas! LCI. Crédito imobiliário. LCA. Crédito do agronegócio.",
-        "hint": "Crédito imobiliário. Crédito do agronegócio."
+        "explanation": "Você ligou as duas placas! LCI. O banco usa o dinheiro em empréstimos para casas. LCA. O banco usa o dinheiro em empréstimos para o campo.",
+        "hint": "Leia de novo: “O banco usa o dinheiro em empréstimos para casas”. Qual placa combina?"
       },
       {
         "mechanic": "vila",
@@ -1745,8 +1745,8 @@
             "links": [0, 1]
           }
         ],
-        "explanation": "As duas pistas conferem. LCI. Financiamento ligado a imóveis. LCA. Financiamento ligado ao campo.",
-        "hint": "LCI. Crédito imobiliário. LCA. Crédito do agronegócio."
+        "explanation": "As duas pistas conferem. LCI. Ajudou uma família a comprar a casa. LCA. Ajudou uma fazenda a plantar.",
+        "hint": "Leia o recado de novo: “Ajudou uma família a comprar a casa”. Qual carimbo combina?"
       },
       {
         "mechanic": "vila",
@@ -1761,8 +1761,8 @@
             "links": [-1, -1]
           }
         ],
-        "explanation": "A LCI é ligada ao crédito imobiliário. Ela não dá a propriedade de uma casa.",
-        "hint": "Uma letra de crédito é um título financeiro."
+        "explanation": "A LCI é um empréstimo ao banco. A casa é de quem comprou a casa.",
+        "hint": "Na LCI, Debinha empresta dinheiro. Quem empresta recebe uma casa ou o dinheiro de volta?"
       }
     ]
   },
@@ -1782,8 +1782,8 @@
             "links": [0, 1]
           }
         ],
-        "explanation": "Você ligou as duas placas! RDC. Depósito em cooperativa de crédito. RDB. Depósito bancário neste exemplo.",
-        "hint": "Depósito em cooperativa de crédito. Depósito bancário neste exemplo."
+        "explanation": "Você ligou as duas placas! RDC. Depósito numa cooperativa de crédito. RDB. Depósito num banco.",
+        "hint": "Leia de novo: “Depósito numa cooperativa de crédito”. Qual placa combina?"
       },
       {
         "mechanic": "vila",
@@ -1798,8 +1798,8 @@
             "links": [0, 1]
           }
         ],
-        "explanation": "As duas pistas conferem. RDC. Recibo de depósito cooperativo. RDB. Recibo de depósito do banco.",
-        "hint": "RDC. Depósito em cooperativa de crédito. RDB. Depósito bancário neste exemplo."
+        "explanation": "As duas pistas conferem. RDC. A cooperativa recebeu o dinheiro. RDB. O banco recebeu o dinheiro.",
+        "hint": "Leia o recado de novo: “A cooperativa recebeu o dinheiro”. Qual carimbo combina?"
       },
       {
         "mechanic": "vila",
@@ -1814,7 +1814,7 @@
             "links": [-1, -1]
           }
         ],
-        "explanation": "Aqui o RDC é cooperativo. A proteção pelo FGCoop depende das regras.",
+        "explanation": "O RDC é da cooperativa. O FGCoop protege esse depósito, até um limite.",
         "hint": "Procure o cartão das pessoas reunidas na cooperativa."
       }
     ]
@@ -1835,8 +1835,8 @@
             "links": [0, 1]
           }
         ],
-        "explanation": "Você ligou as duas placas! CDB. Pode ter cobertura do FGC nas condições previstas. Ação. Não tem a garantia ordinária do FGC.",
-        "hint": "Pode ter cobertura do FGC nas condições previstas. Não tem a garantia ordinária do FGC."
+        "explanation": "Você ligou as duas placas! CDB. O FGC protege, até um limite. Ação. O FGC não protege.",
+        "hint": "Leia de novo: “O FGC protege, até um limite”. Qual placa combina?"
       },
       {
         "mechanic": "vila",
@@ -1851,8 +1851,8 @@
             "links": [0, 1]
           }
         ],
-        "explanation": "As duas pistas conferem. CDB. Depósito a prazo de banco associado. Ação. Participação numa empresa.",
-        "hint": "CDB. Pode ter cobertura do FGC nas condições previstas. Ação. Não tem a garantia ordinária do FGC."
+        "explanation": "As duas pistas conferem. CDB. Empréstimo que você faz ao banco. Ação. Pedacinho de uma empresa.",
+        "hint": "Leia o recado de novo: “Empréstimo que você faz ao banco”. Qual carimbo combina?"
       },
       {
         "mechanic": "vila",
@@ -1867,8 +1867,8 @@
             "links": [-1, -1]
           }
         ],
-        "explanation": "O FGC tem regras e limites. Estar no mesmo aplicativo não dá a mesma cobertura.",
-        "hint": "Confira o produto e a instituição, além da vitrine."
+        "explanation": "O FGC protege o CDB, até um limite. A ação fica de fora. Estar no mesmo aplicativo não muda isso.",
+        "hint": "Leia os dois cartões. O FGC protege os dois?"
       }
     ]
   },
@@ -1888,8 +1888,8 @@
             "links": [0, 1]
           }
         ],
-        "explanation": "Você ligou as duas placas! FII. Ativos ligados a imóveis. Fiagro. Ativos das cadeias do agronegócio.",
-        "hint": "Ativos ligados a imóveis. Ativos das cadeias do agronegócio."
+        "explanation": "Você ligou as duas placas! FII. Fundo ligado a prédios e lojas. Fiagro. Fundo ligado ao campo.",
+        "hint": "Leia de novo: “Fundo ligado a prédios e lojas”. Qual placa combina?"
       },
       {
         "mechanic": "vila",
@@ -1904,8 +1904,8 @@
             "links": [0, 1]
           }
         ],
-        "explanation": "As duas pistas conferem. FII. Carteira com prédios para aluguel. Fiagro. Carteira ligada à produção rural.",
-        "hint": "FII. Ativos ligados a imóveis. Fiagro. Ativos das cadeias do agronegócio."
+        "explanation": "As duas pistas conferem. FII. O dinheiro vai para prédios de aluguel. Fiagro. O dinheiro vai para fazendas.",
+        "hint": "Leia o recado de novo: “O dinheiro vai para prédios de aluguel”. Qual carimbo combina?"
       },
       {
         "mechanic": "vila",
@@ -1920,7 +1920,7 @@
             "links": [-1, -1]
           }
         ],
-        "explanation": "A carteira e as regras mostram os ativos e a proposta de cada fundo.",
+        "explanation": "A carteira mostra onde o fundo põe o dinheiro. O nome sozinho não conta tudo.",
         "hint": "Confira o que há dentro de cada fundo."
       }
     ]
@@ -1941,8 +1941,8 @@
             "links": [0, 1]
           }
         ],
-        "explanation": "Você ligou as duas placas! ETF. Fundo que busca seguir um índice. BDR. Certificado que representa ativo do exterior.",
-        "hint": "Fundo que busca seguir um índice. Certificado que representa ativo do exterior."
+        "explanation": "Você ligou as duas placas! ETF. Fundo que segue um índice, como o Ibovespa. BDR. Papel vendido aqui que representa algo de outro país.",
+        "hint": "Leia de novo: “Fundo que segue um índice, como o Ibovespa”. Qual placa combina?"
       },
       {
         "mechanic": "vila",
@@ -1957,8 +1957,8 @@
             "links": [0, 1]
           }
         ],
-        "explanation": "As duas pistas conferem. ETF. Acompanha uma cesta de ativos. BDR. Negociado no Brasil e ligado ao exterior.",
-        "hint": "ETF. Fundo que busca seguir um índice. BDR. Certificado que representa ativo do exterior."
+        "explanation": "As duas pistas conferem. ETF. Segue o placar de um grupo de ações. BDR. Representa uma empresa de fora do Brasil.",
+        "hint": "Leia o recado de novo: “Segue o placar de um grupo de ações”. Qual carimbo combina?"
       },
       {
         "mechanic": "vila",
@@ -1973,8 +1973,8 @@
             "links": [-1, -1]
           }
         ],
-        "explanation": "ETFs podem seguir índices diferentes. O BDR representa um ativo do exterior.",
-        "hint": "Procure qual índice cada fundo tenta acompanhar."
+        "explanation": "Cada ETF segue um índice. Aqui um segue ações e o outro segue títulos.",
+        "hint": "Leia o que cada fundo segue. É a mesma coisa?"
       }
     ]
   },
@@ -2089,7 +2089,7 @@
           }
         ],
         "explanation": "Você separou sete moedas. Cinco ficaram livres.",
-        "hint": "Os dois destinos já têm três. Você pode escolher onde pôr a última."
+        "hint": "Conte só o que ficou na carteira."
       }
     ]
   },
@@ -2110,7 +2110,7 @@
           }
         ],
         "explanation": "O azul chegou a 6 e o verde a 8. O verde usou o saldo atualizado.",
-        "hint": "O azul repete o início. O verde usa o saldo atualizado."
+        "hint": "O verde dobra. Entra nele o mesmo tanto que já está lá."
       },
       {
         "mechanic": "vila",
@@ -2126,7 +2126,7 @@
           }
         ],
         "explanation": "O azul chegou a 9 e o verde a 12. O verde usou o saldo atualizado.",
-        "hint": "O azul repete o início. O verde usa o saldo atualizado."
+        "hint": "O verde dobra. Entra nele o mesmo tanto que já está lá."
       },
       {
         "mechanic": "vila",
@@ -2142,7 +2142,7 @@
           }
         ],
         "explanation": "O azul chegou a 8 e o verde a 16. O verde usou o saldo atualizado.",
-        "hint": "O azul repete o início. O verde usa o saldo atualizado."
+        "hint": "Olhe só o fim das duas trilhas."
       }
     ]
   },
@@ -2163,7 +2163,7 @@
           }
         ],
         "explanation": "Antes cabiam 10 pães. Depois, 7. Compare sempre a mesma unidade.",
-        "hint": "Compare os pães inteiros comprados, além das moedas disponíveis."
+        "hint": "Compare os pães, e não as moedas."
       },
       {
         "mechanic": "vila",
@@ -2179,7 +2179,7 @@
           }
         ],
         "explanation": "Antes cabiam 10 pães. Depois, 12. Compare sempre a mesma unidade.",
-        "hint": "Compare os pães inteiros comprados, além das moedas disponíveis."
+        "hint": "Compare os pães, e não as moedas."
       },
       {
         "mechanic": "vila",
@@ -2194,8 +2194,8 @@
             "links": [-1, -1]
           }
         ],
-        "explanation": "Antes cabiam 8 pães. Depois, 8. Compare sempre a mesma unidade.",
-        "hint": "Compare os pães inteiros comprados, além das moedas disponíveis."
+        "explanation": "Antes cabiam 8 pães e agora também cabem 8. O poder de compra ficou igual.",
+        "hint": "Compare os pães, e não as moedas."
       }
     ]
   },

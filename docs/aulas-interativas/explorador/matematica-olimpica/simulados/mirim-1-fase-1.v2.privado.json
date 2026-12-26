@@ -8,24 +8,39 @@
   "items": [
     {
       "numero": 1,
-      "tema": "Centenas e o valor de cada casa",
-      "aula": 1,
-      "prompt": "Um número tem 5 centenas, 4 dezenas e 2 unidades. Qual é esse número?",
-      "correctChoice": "A",
-      "answer": "542"
-    },
-    {
-      "numero": 2,
       "tema": "O número que falta",
-      "aula": 15,
+      "aula": 21,
+      "treino": {
+        "nivel": "avancado",
+        "jogo": 21,
+        "caso": "mo.explorador.jogo.advanced.21#3"
+      },
       "prompt": "Que número falta? 5 mais o número escondido dá 9.",
       "correctChoice": "C",
       "answer": "4"
     },
     {
+      "numero": 2,
+      "tema": "Centenas e o valor de cada casa",
+      "aula": 1,
+      "treino": {
+        "nivel": "basico",
+        "jogo": 19,
+        "caso": "mo.explorador.jogo.basic.19#1"
+      },
+      "prompt": "Um número tem 5 centenas, 4 dezenas e 2 unidades. Qual é esse número?",
+      "correctChoice": "A",
+      "answer": "542"
+    },
+    {
       "numero": 3,
       "tema": "O colar que se repete",
       "aula": 2,
+      "treino": {
+        "nivel": "basico",
+        "jogo": 2,
+        "caso": "mo.explorador.jogo.basic.02#3"
+      },
       "prompt": "As contas se repetem: estrela, lua, sol. Qual é a conta número 11?",
       "correctChoice": "B",
       "answer": "lua"
@@ -34,6 +49,11 @@
       "numero": 4,
       "tema": "A cor com mais chance",
       "aula": 30,
+      "treino": {
+        "nivel": "basico",
+        "jogo": 30,
+        "caso": "mo.explorador.jogo.basic.30#3"
+      },
       "prompt": "Dedé vai tirar uma bola deste saco sem olhar. Qual cor tem mais chance de sair?",
       "correctChoice": "E",
       "answer": "vermelha"
@@ -42,6 +62,11 @@
       "numero": 5,
       "tema": "Medir com a régua",
       "aula": 5,
+      "treino": {
+        "nivel": "basico",
+        "jogo": 5,
+        "caso": "mo.explorador.jogo.basic.05#2"
+      },
       "prompt": "O lápis está em cima da régua. Quantos centímetros ele mede?",
       "correctChoice": "E",
       "answer": "8"
@@ -50,6 +75,11 @@
       "numero": 6,
       "tema": "Ler o gráfico de desenhos",
       "aula": 8,
+      "treino": {
+        "nivel": "basico",
+        "jogo": 8,
+        "caso": "mo.explorador.jogo.basic.08#2"
+      },
       "prompt": "Cada desenho vale 2 votos. Quantos votos a banana teve a mais que a maçã?",
       "correctChoice": "B",
       "answer": "4"
@@ -57,8 +87,13 @@
     {
       "numero": 7,
       "tema": "A vista do outro lado",
-      "aula": 3,
-      "prompt": "Bia colou três figuras no vidro da janela. De dentro, ela vê esta ordem. Dedé está do lado de fora. Que ordem ele vê, da esquerda para a direita?",
+      "aula": 27,
+      "treino": {
+        "nivel": "basico",
+        "jogo": 27,
+        "caso": "mo.explorador.jogo.basic.27#2"
+      },
+      "prompt": "Debinha colou três figuras no vidro da janela. De dentro, ela vê esta ordem. Dedé está do lado de fora. Que ordem ele vê, da esquerda para a direita?",
       "correctChoice": "D",
       "answer": "coração, estrela, sol"
     },
@@ -66,6 +101,11 @@
       "numero": 8,
       "tema": "Girar um quarto de volta",
       "aula": 6,
+      "treino": {
+        "nivel": "intermediario",
+        "jogo": 6,
+        "caso": "mo.explorador.jogo.intermediate.06#3"
+      },
       "prompt": "A seta aponta para cima. A cada passo, ela gira um quarto de volta para a direita. Para onde ela aponta depois de 6 passos?",
       "correctChoice": "C",
       "answer": "para baixo"
@@ -74,6 +114,11 @@
       "numero": 9,
       "tema": "A caixa aberta e o sólido que ela forma",
       "aula": 25,
+      "treino": {
+        "nivel": "basico",
+        "jogo": 25,
+        "caso": "mo.explorador.jogo.basic.25#3"
+      },
       "prompt": "A Debinha abriu uma caixa e viu este papel. Que sólido ele forma quando dobra de novo?",
       "correctChoice": "A",
       "answer": "pirâmide"
@@ -82,6 +127,11 @@
       "numero": 10,
       "tema": "A figura inteira no espelho",
       "aula": 27,
+      "treino": {
+        "nivel": "basico",
+        "jogo": 27,
+        "caso": "mo.explorador.jogo.basic.27#1"
+      },
       "prompt": "A linha rosa é um espelho. Quantos quadradinhos pintados a figura terá depois de completar o outro lado?",
       "correctChoice": "E",
       "answer": "14"
@@ -90,6 +140,11 @@
       "numero": 11,
       "tema": "Grupos iguais",
       "aula": 22,
+      "treino": {
+        "nivel": "basico",
+        "jogo": 22,
+        "caso": "mo.explorador.jogo.basic.22#3"
+      },
       "prompt": "Na festa há 6 mesas como esta. Quantas crianças cabem sentadas ao todo?",
       "correctChoice": "D",
       "answer": "24"
@@ -98,6 +153,11 @@
       "numero": 12,
       "tema": "O relógio de ponteiros e a duração",
       "aula": 28,
+      "treino": {
+        "nivel": "basico",
+        "jogo": 17,
+        "caso": "mo.explorador.jogo.basic.17#2"
+      },
       "prompt": "O desenho animado começa na hora do relógio e dura 30 minutos. A que horas ele acaba?",
       "correctChoice": "B",
       "answer": "3:10"
@@ -106,6 +166,11 @@
       "numero": 13,
       "tema": "Partes que se comparam",
       "aula": 4,
+      "treino": {
+        "nivel": "basico",
+        "jogo": 4,
+        "caso": "mo.explorador.jogo.basic.04#2"
+      },
       "prompt": "Três caixas têm 12 peças juntas. A segunda tem o dobro da primeira. A terceira tem 2 a mais que a segunda. Quantas peças há na terceira?",
       "correctChoice": "C",
       "answer": "6"
@@ -114,6 +179,11 @@
       "numero": 14,
       "tema": "Duas compras que se comparam",
       "aula": 14,
+      "treino": {
+        "nivel": "basico",
+        "jogo": 14,
+        "caso": "mo.explorador.jogo.basic.14#3"
+      },
       "prompt": "Os cadernos têm o mesmo preço, e os lápis também. Quanto custa um caderno?",
       "correctChoice": "A",
       "answer": "6 reais"
@@ -122,6 +192,11 @@
       "numero": 15,
       "tema": "Ontem, hoje e amanhã",
       "aula": 17,
+      "treino": {
+        "nivel": "basico",
+        "jogo": 17,
+        "caso": "mo.explorador.jogo.basic.17#1"
+      },
       "prompt": "Anteontem foi domingo. Que dia da semana será depois de amanhã?",
       "correctChoice": "D",
       "answer": "quinta"

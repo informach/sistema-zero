@@ -48,6 +48,27 @@ const white = '#fff',
   red = '#f45858',
   leaf = '#16aa72',
   navy = '#293d66'
+// As pessoas das cenas, com o desenho oficial: Dedé, Debinha (n = 1) e Helena (n = 2), a adulta
+// de confiança. `friend` é a cabeça e os ombros, para cartões e janelas.
+const PESSOAS = [
+  ['dede', 114],
+  ['debinha', 158],
+  ['helena', 131],
+]
+function friend(x, y, s, n = 0) {
+  const [nome, largura] = PESSOAS[n]
+  return g(
+    x,
+    y,
+    s,
+    `<image href="${images[nome]}" x="${-largura / 2}" y="-83" width="${largura}" height="160"/>`,
+  )
+}
+/** Dedé ou Debinha (n = 1) de corpo inteiro, com os pés em (x, y). */
+function inteira(x, y, altura, n = 0) {
+  const largura = altura * (n ? 247 / 640 : 192 / 640)
+  return `<image href="${images[n ? 'debinhaInteira' : 'dedeInteiro']}" x="${x - largura / 2}" y="${y - altura}" width="${largura}" height="${altura}"/>`
+}
 function pine(x, y, s = 1, c = 0) {
   const b = ['#0c875e', '#009388', '#347dcc'][c],
     h = ['#58ce83', '#45c79b', '#58c6d9'][c]
@@ -212,7 +233,8 @@ function flowers(x, y) {
 
 const root = document.querySelector('main'),
   modal = document.querySelector('dialog')
-const { games, label, names, profile, themes, allDone, prompts, mapVoice, cues } = roteiro
+// `roteiro.label` é a etiqueta do mapa ("Computação · 1 de 3"); os nomes das figuras são `figuras`.
+const { games, figuras: label, names, profile, themes, allDone, prompts, mapVoice, cues } = roteiro
 const data = {
   stars: [...initial.stars],
   last: initial.last,
@@ -232,7 +254,8 @@ let id = 0,
   auto = true,
   playing = 0
 let keyboard = false,
-  phrases = []
+  phrases = [],
+  aoCalar = null
 const game = () => games[id],
   row = () => game().rounds[r],
   current = () => (data.stars[data.last] < 3 ? data.last : data.stars.findIndex((a) => a < 3))
@@ -257,6 +280,7 @@ function stopVoice() {
   phrases = []
   highlight()
   showVoice(false)
+  aoCalar?.()
 }
 function speak(...msg) {
   stopVoice()
@@ -320,16 +344,83 @@ function enter(i) {
   const a = game()
   say = a.home
   root.className = 'inside'
-  root.innerHTML = `${topBar(null)}<section class="intro panel"><div class="poster">${poster(i)}<div class="speech">${zappy('speaking')}<p>${say}</p></div></div>
- <div class="plan"><h2>Assim é o jogo</h2><div class="roundList">${a.steps.map((t, j) => `<div><b>${j < data.stars[i] ? star(true) : j + 1}</b>${t}</div>`).join('')}</div>
- ${btn('play', data.stars[i] === 3 ? 'Jogar de novo' : r || data.drafts[i] ? 'Continuar o jogo' : 'Vamos!', icon('play') + (data.stars[i] === 3 ? 'Jogar de novo' : r || data.drafts[i] ? 'Continuar o jogo' : 'Vamos!'), 'btn primary big')}</div></section>${adult()}`
+  const vamos =
+    data.stars[i] === 3 ? 'Jogar de novo' : r || data.drafts[i] ? 'Continuar o jogo' : 'Vamos!'
+  root.innerHTML = `${topBar(null)}<section class="intro panel" style="position:relative"><div class="poster">${poster(i)}<div class="speech">${zappy('speaking')}<p>${say}</p></div></div>
+ <div class="plan"><h2>Veja como joga</h2><div class="roundList" inert><div class="cards"></div><div></div></div>
+ <div class="actions">${btn('demo', 'Ver de novo', icon('rotate-ccw') + 'Ver de novo', 'btn')}</div>${btn('play', vamos, icon('play') + vamos, 'btn primary big')}</div></section>${adult()}`
   window.scrollTo(0, 0)
-  if (auto)
-    speak(
-      a.t,
-      say,
-      data.stars[i] === 3 ? 'Jogar de novo' : r || data.drafts[i] ? 'Continuar o jogo' : 'Vamos!',
-    )
+  demonstrar([a.t, say], vamos)
+}
+// "Veja como joga": a mão toca nas peças e a cena responde, como na rodada. Não há lista para ler,
+// e o exemplo mostra o gesto com outra peça, nunca a resposta da criança.
+const MAO =
+  '<svg viewBox="0 0 24 24" width="56" height="56" stroke="#0f1a33" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path fill="#ffce88" d="M6 14V4a2 2 0 0 1 4 0v5a2 2 0 0 1 4 0v1a2 2 0 0 1 4 0v1a2 2 0 0 1 4 0v3a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L6 14Z"/><path fill="none" d="M10 9v2M14 10v1M18 11v1"/></svg>'
+/** Fala e espera a voz calar. Sem voz, espera só o tempo de ver. */
+function dizer(textos, minimo) {
+  const ver = wait(minimo)
+  if (!auto || !initial.narracao) return ver
+  speak(...textos)
+  const fim = new Promise((ok) => {
+    aoCalar = ok
+  })
+  return Promise.all([ver, Promise.race([fim, wait(9000)])])
+}
+async function demonstrar(antes, depois) {
+  const vez = ++seq,
+    { pecas, cenas, passos } = demos[id],
+    parou = () => vez !== seq || view !== 'intro'
+  const intro = root.querySelector('.intro'),
+    [cartas, legenda] = intro.querySelector('.roundList').children
+  intro.querySelector('.mao')?.remove()
+  cartas.innerHTML = pecas.map(pecaDaDemo).join('')
+  const mostrar = (n) => {
+    const caixa = document.createElement('div')
+    caixa.innerHTML = cenas[n]()
+    intro.querySelector('.poster').firstElementChild.replaceWith(caixa.firstElementChild)
+  }
+  mostrar(0)
+  legenda.textContent = passos[0][1]
+  await dizer(antes, 700)
+  if (parou()) return
+  const mao = document.createElement('span')
+  mao.className = 'mao'
+  mao.setAttribute('aria-hidden', 'true')
+  mao.style.cssText = 'position:absolute;left:0;top:0;z-index:2;pointer-events:none'
+  mao.innerHTML = MAO
+  const andar = (x, y, tamanho = 1) => {
+    mao.style.transform = 'translate(' + x + 'px,' + y + 'px) scale(' + tamanho + ')'
+  }
+  intro.append(mao)
+  andar(intro.clientWidth - 70, intro.clientHeight - 70)
+  const calmo = matchMedia('(prefers-reduced-motion:reduce)').matches
+  await wait(60)
+  if (!calmo) mao.style.transition = 'transform .8s ease-in-out'
+  for (const [n, texto, cena] of passos) {
+    if (parou()) return
+    const peca = cartas.children[n],
+      a = intro.getBoundingClientRect(),
+      b = peca.getBoundingClientRect(),
+      x = b.left - a.left + b.width / 2 - 10,
+      y = b.top - a.top + b.height / 2 - 4
+    legenda.textContent = texto
+    andar(x, y)
+    const voz = dizer([texto], 0)
+    await wait(950)
+    if (parou()) return
+    if (!calmo) mao.style.transition = 'transform .15s'
+    andar(x, y, 0.8)
+    await wait(260)
+    if (parou()) return
+    andar(x, y)
+    if (!calmo) mao.style.transition = 'transform .8s ease-in-out'
+    peca.classList.add('on')
+    mostrar(cena)
+    await Promise.all([voz, wait(1500)])
+  }
+  if (parou()) return
+  mao.remove()
+  if (auto) speak(depois)
 }
 
 function chime(ok) {
@@ -356,8 +447,12 @@ function tell(m, style = '', voice = true) {
   say = m
   tone = style
   render()
-  if (auto && voice) speak(m)
+  if (auto && voice) speak(...[].concat(m))
 }
+/** Um balão só: a pergunta da rodada na primeira linha e o recado embaixo. */
+const balao = () => '<div class="bubble ' + tone + '">' + fala.balao(ask(), say, tone) + '</div>'
+const RESPOSTAS = /^(pick|sort|device|pair|pause|keys|tablet):/
+const alternativas = () => fala.opcoes(root.querySelector('.inner'), RESPOSTAS)
 
 let saving = false,
   pending = null
@@ -379,6 +474,7 @@ port.onmessage = ({ data: msg }) => {
     if (msg.done) {
       phrases = []
       showVoice(false)
+      aoCalar?.()
     }
     return
   }
@@ -411,6 +507,6 @@ function award() {
 function fail(m) {
   busy = false
   chime(false)
-  tell(m, 'error')
+  tell(fala.engano(id + '.' + r + '.' + ask().length, m, tip()), 'error')
 }
 const wait = (ms) => new Promise((ok) => setTimeout(ok, ms))

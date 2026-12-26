@@ -11,7 +11,7 @@ const DADOS_DO_VIDEO = [
  * OBMEP 3 · 2ª fase do Visionário (versão 2): 6 questões em itens, da mais fácil à mais difícil.
  * a e b com resposta em número (4 e 6 pontos, corrigidos na hora); c é um argumento ou um limite em
  * três partes com rótulos próprios (no do modelo: o que o modelo prevê, por que deixa de valer, o que
- * eu mudaria), escrito, desenhado ou falado (10 pontos, nota do responsável pela rubrica). A questão 5
+ * eu mudaria), escrito, desenhado ou falado (10 pontos, revisado com os critérios). A questão 5
  * é a do protótipo (o vídeo que dobra), com os dados do vídeo no Investigue.
  */
 export const OBMEP_3_FASE_2: ProvaDoVisionario = {
@@ -21,15 +21,16 @@ export const OBMEP_3_FASE_2: ProvaDoVisionario = {
   questoes: [
     {
       tipo: 'itens',
-      tema: 'Juros simples e compostos: quando um passa o outro, e a regra dos 70',
+      tema: 'Juros simples e compostos',
       aula: 7,
+      treino: { nivel: 'avancado', jogo: 10, caso: 'recorrencias-5#1' },
       enunciado:
-        'Uma dívida começa em 1000 reais. Plano A, juros simples: mais 120 reais por mês. Plano B, juros compostos: mais 10% da dívida anterior.',
+        'Uma dívida começa em 1.000 reais. Plano A, juros simples: mais 120 reais por mês. Plano B, juros compostos: mais 10% da dívida anterior.',
       figura: {
         desenho: 'vf2-juros',
         titulo: 'Os dois planos, mês a mês',
         descricao:
-          'Duas fileiras de cartões, uma por plano. Plano A, juros simples: 1000 reais no mês 0, uma seta com mais 120 e 1120 no mês 1. Plano B, juros compostos: 1000 no mês 0, uma seta com mais 10% e 1100 no mês 1. O mês 2 dos dois planos está em branco, com um ponto de interrogação.',
+          'Duas fileiras de cartões, uma por plano. Plano A, juros simples: 1.000 reais no mês 0, uma seta com mais 120 e 1.120 no mês 1. Plano B, juros compostos: 1.000 no mês 0, uma seta com mais 10% e 1.100 no mês 1. O mês 2 dos dois planos está em branco, com um ponto de interrogação.',
         valores: { inicial: '1000', acrescimo: 120, taxa: 10, moeda: 'reais' },
       },
       itens: [
@@ -41,7 +42,7 @@ export const OBMEP_3_FASE_2: ProvaDoVisionario = {
             {
               valor: 1200,
               porque:
-                'Somou 100 reais nos dois meses, como nos juros simples. No mês 2, os 10% são de 1100, a dívida do mês anterior: 110 reais.',
+                'Somou 100 reais nos dois meses, como nos juros simples. No mês 2, os 10% são de 1.100, a dívida do mês anterior: 110 reais.',
               tipo: 'relacao',
             },
             {
@@ -56,11 +57,11 @@ export const OBMEP_3_FASE_2: ProvaDoVisionario = {
             },
           ],
           comoPensar:
-            'Siga mês a mês. Mês 1: 10% de 1000 são 100, e a dívida vai a 1100. Mês 2: 10% de 1100 são 110, e a dívida vai a 1210 reais. Os juros cresceram porque incidem também sobre os 100 do mês 1.',
+            'Siga mês a mês. Mês 1: 10% de 1.000 são 100, e a dívida vai a 1.100. Mês 2: 10% de 1.100 são 110, e a dívida vai a 1.210 reais. Os juros cresceram porque incidem também sobre os 100 do mês 1.',
           outroCaminho: {
             rotulo: 'pelo fator',
             texto:
-              'Somar 10% é multiplicar por 1,1. Dois meses: 1000 × 1,1 × 1,1 = 1000 × 1,21 = 1210 reais.',
+              'Somar 10% é multiplicar por 1,1. Dois meses: 1.000 × 1,1 × 1,1 = 1.000 × 1,21 = 1.210 reais.',
           },
         },
         {
@@ -71,7 +72,7 @@ export const OBMEP_3_FASE_2: ProvaDoVisionario = {
             {
               valor: 3,
               porque:
-                'No mês 3, o que o plano B soma (121 reais) passa os 120 do A. Mas a dívida B ainda é menor: 1331 contra 1360. Ela só passa a A no mês 5.',
+                'No mês 3, o que o plano B soma (121 reais) passa os 120 do A. Mas a dívida B ainda é menor: 1.331 contra 1.360. Ela só passa a A no mês 5.',
               tipo: 'relacao',
             },
             {
@@ -83,12 +84,12 @@ export const OBMEP_3_FASE_2: ProvaDoVisionario = {
             {
               valor: 1610,
               porque:
-                'Essa é a dívida do plano B no mês 5 (1610,51 reais). A pergunta é em que mês ela passa a do A.',
+                'Essa é a dívida do plano B no mês 5 (1.610,51 reais). A pergunta é em que mês ela passa a do A.',
               tipo: 'pergunta',
             },
           ],
           comoPensar:
-            'Faça a tabela. Plano A: 1120, 1240, 1360, 1480, 1600. Plano B (arredondando): 1100, 1210, 1331, 1464, 1611. Nos meses 1 a 4, A é maior; no mês 5, B tem 1610,51 e A, 1600. É o mês 5.',
+            'Faça a tabela. Plano A: 1.120, 1.240, 1.360, 1.480, 1.600. Plano B (arredondando): 1.100, 1.210, 1.331, 1.464, 1.611. Nos meses 1 a 4, A é maior; no mês 5, B tem 1.610,51 e A, 1.600. É o mês 5.',
           outroCaminho: {
             rotulo: 'pela diferença',
             texto:
@@ -124,9 +125,9 @@ export const OBMEP_3_FASE_2: ProvaDoVisionario = {
             afirmacao:
               'Não vale para qualquer taxa. A regra dos 70 acerta bem com taxas pequenas e erra muito com taxas grandes.',
             porque:
-              'A 70% ao mês, a regra diz que a dívida dobra em 70 ÷ 70 = 1 mês. Mas 1000 reais viram 1700 no 1º mês: não dobrou. Só passa do dobro no 2º mês, com 2890. A regra é uma aproximação feita para taxas pequenas; com taxas grandes, a dívida cresce aos saltos, um por mês, e 70 ÷ x deixa de acompanhar.',
+              'A 70% ao mês, a regra diz que a dívida dobra em 70 ÷ 70 = 1 mês. Mas 1.000 reais viram 1.700 no 1º mês: não dobrou. Só passa do dobro no 2º mês, com 2.890. A regra é uma aproximação feita para taxas pequenas; com taxas grandes, a dívida cresce aos saltos, um por mês, e 70 ÷ x deixa de acompanhar.',
             conferi:
-              'A 10% ao mês, a regra dá 7 meses, e a conta dá 1949 reais no mês 7 e 2144 no mês 8: dobra entre os dois, perto de 7. A 1% ao mês, dá 70 meses, e 1,01 elevado a 70 é cerca de 2,007: quase exato.',
+              'A 10% ao mês, a regra dá 7 meses, e a conta dá 1.949 reais no mês 7 e 2.144 no mês 8: dobra entre os dois, perto de 7. A 1% ao mês, dá 70 meses, e 1,01 elevado a 70 é cerca de 2,007: quase exato.',
           },
           rubrica: {
             dez: 'Responde que não vale para qualquer taxa, dá um contraexemplo com conta (uma taxa grande, como 70% ou 100%) e confere que a regra acerta numa taxa pequena (10% ou 1%).',
@@ -141,7 +142,7 @@ export const OBMEP_3_FASE_2: ProvaDoVisionario = {
           },
           comparar: {
             respostas: [
-              'Vale. Testei a 10%: a regra diz 7 meses, e no mês 7 a dívida é 1949, quase o dobro. A 5%: diz 14 meses, e 1,05 elevado a 14 dá cerca de 1,98. Funciona.',
+              'Vale. Testei a 10%: a regra diz 7 meses, e no mês 7 a dívida é 1.949, quase o dobro. A 5%: diz 14 meses, e 1,05 elevado a 14 dá cerca de 1,98. Funciona.',
               'Não vale para qualquer taxa. A 100% ao mês, a regra diz 0,7 mês, mas a dívida só dobra no fim do 1º mês. A 10%, ela serve: diz 7 meses, e a dívida dobra entre o mês 7 e o 8.',
             ],
             melhor: 1,
@@ -153,13 +154,14 @@ export const OBMEP_3_FASE_2: ProvaDoVisionario = {
       eSe: {
         pergunta: 'E se, no plano A, a dívida subisse 150 reais por mês?',
         resposta:
-          'O plano B passaria o A só no mês 9: 2357,95 contra 2350 (no mês 8, 2143,59 contra 2200). Um acréscimo fixo maior só adia: o fator sempre acaba passando a soma fixa.',
+          'O plano B passaria o A só no mês 9: 2.357,95 contra 2.350 (no mês 8, 2.143,59 contra 2.200). Um acréscimo fixo maior só adia: o fator sempre acaba passando a soma fixa.',
       },
     },
     {
       tipo: 'itens',
-      tema: 'Caminhos numa grade com um cruzamento fechado: contar e generalizar',
+      tema: 'Caminhos numa grade',
       aula: 12,
+      treino: { nivel: 'avancado', jogo: 17, caso: 'mo.visionario.caminhos.advanced.3' },
       enunciado:
         'Um robô vai de A a B só para a direita ou para cima. A grade tem 4 quarteirões por 3; o cruzamento P está fechado.',
       figura: {
@@ -284,8 +286,9 @@ export const OBMEP_3_FASE_2: ProvaDoVisionario = {
     },
     {
       tipo: 'itens',
-      tema: 'Ladrilhar com polígonos regulares: os ângulos que fecham 360°',
+      tema: 'Polígonos que cobrem o piso',
       aula: 14,
+      treino: { nivel: 'intermediario', jogo: 27, caso: 'mo.visionario.angulos.intermediate.3' },
       enunciado:
         'Um piso é coberto por peças com forma de polígonos regulares, sem buracos nem sobreposições. Em cada canto, os ângulos das peças que se encontram somam 360°.',
       figura: {
@@ -402,8 +405,9 @@ export const OBMEP_3_FASE_2: ProvaDoVisionario = {
     },
     {
       tipo: 'itens',
-      tema: 'Duas turmas com a mesma média e notas diferentes: o que a média esconde',
+      tema: 'O que a média esconde',
       aula: 28,
+      treino: { nivel: 'intermediario', jogo: 21, caso: 'mo.visionario.conjuntos.intermediate.1' },
       enunciado:
         'Duas turmas de 8 alunos fizeram a mesma prova, com notas de 0 a 10. A figura mostra a nota de cada aluno.',
       figura: {
@@ -524,8 +528,9 @@ export const OBMEP_3_FASE_2: ProvaDoVisionario = {
     },
     {
       tipo: 'itens',
-      tema: 'Um vídeo que dobra a cada dia: o modelo e onde ele deixa de valer',
+      tema: 'Quando o modelo deixa de valer',
       aula: 9,
+      treino: { nivel: 'avancado', jogo: 10, caso: 'recorrencias-5#8' },
       enunciado:
         'Um vídeo teve 100 visualizações no dia 0. Um modelo diz que as visualizações dobram a cada dia.',
       figura: {
@@ -558,44 +563,44 @@ export const OBMEP_3_FASE_2: ProvaDoVisionario = {
             'Siga a figura: cada dia é o dobro do anterior. Dia 1: 200; dia 2: 400; dia 3: 800.',
         },
         {
-          pergunta: 'Pelo modelo, em que dia o vídeo passa de 100 000 visualizações?',
+          pergunta: 'Pelo modelo, em que dia o vídeo passa de 100.000 visualizações?',
           resposta: 10,
           unidade: '(o número do dia)',
           erros: [
             {
               valor: 17,
               porque:
-                'Procurou 2ⁿ acima de 100 000 e esqueceu que o vídeo começa com 100. Basta 2ⁿ passar de 1000.',
+                'Procurou 2ⁿ acima de 100.000 e esqueceu que o vídeo começa com 100. Basta 2ⁿ passar de 1.000.',
               tipo: 'relacao',
             },
             {
               valor: 1000,
               porque:
-                'Esse é quantas vezes o número precisa crescer: 100 000 ÷ 100. A pergunta é em que dia isso acontece.',
+                'Esse é quantas vezes o número precisa crescer: 100.000 ÷ 100. A pergunta é em que dia isso acontece.',
               tipo: 'pergunta',
             },
             {
               valor: 11,
               porque:
-                'Contou o dia 0 como o dia 1. Na tabela, 102 400 aparece no dia 10, e no dia 9 são 51 200.',
+                'Contou o dia 0 como o dia 1. Na tabela, 102.400 aparece no dia 10, e no dia 9 são 51.200.',
               tipo: 'casos',
             },
           ],
           comoPensar:
-            'Continue a tabela: dia 4, 1600; 5, 3200; 6, 6400; 7, 12 800; 8, 25 600; 9, 51 200; 10, 102 400. Passa de 100 000 no dia 10.',
+            'Continue a tabela: dia 4, 1.600; 5, 3.200; 6, 6.400; 7, 12.800; 8, 25.600; 9, 51.200; 10, 102.400. Passa de 100.000 no dia 10.',
           outroCaminho: {
             rotulo: 'por potências de 2',
             texto:
-              '100 × 2ⁿ passa de 100 000 quando 2ⁿ passa de 1000. Como 2⁹ = 512 e 2¹⁰ = 1024, é o dia 10.',
+              '100 × 2ⁿ passa de 100.000 quando 2ⁿ passa de 1.000. Como 2⁹ = 512 e 2¹⁰ = 1.024, é o dia 10.',
           },
         },
         {
           pergunta:
-            'Em que dia o modelo passaria de 200 milhões, a população do Brasil? Isso faz sentido? Explique onde o modelo deixa de valer.',
+            'Em que dia o modelo passa de 200 milhões? Faz sentido? No dia 12, previa 409.600, e o vídeo teve 220.700. Onde ele falha?',
           partes: [
             {
               rotulo: 'O que o modelo prevê',
-              dica: 'Ex.: pelo modelo, passa de 200 milhões no dia …',
+              dica: 'Ex.: pelo modelo, passa de 200 milhões (a população do Brasil) no dia …',
             },
             {
               rotulo: 'Por que deixa de valer',
@@ -616,9 +621,9 @@ export const OBMEP_3_FASE_2: ProvaDoVisionario = {
           },
           respostaModelo: {
             afirmacao:
-              'Pelo modelo, o vídeo passa de 200 milhões no dia 21: 100 × 2²¹ = 209 715 200, cerca de 210 milhões. No dia 20 seriam 104 857 600.',
+              'Pelo modelo, o vídeo passa de 200 milhões no dia 21: 100 × 2²¹ = 209.715.200, cerca de 210 milhões. No dia 20 seriam 104.857.600.',
             porque:
-              'Não faz sentido. O vídeo não tem como ser visto mais vezes do que há pessoas para ver, e quem já viu deixa de trazer gente nova: o crescimento desacelera. Os dados do vídeo já se afastam do modelo depois do dia 9.',
+              'Não faz sentido. O vídeo não tem como ser visto mais vezes do que há pessoas para ver, e quem já viu deixa de trazer gente nova: o crescimento desacelera. No dia 12, o vídeo teve 220.700, pouco mais da metade dos 409.600 do modelo.',
             conferi:
               'Eu poria um teto: um modelo que começa dobrando e fica cada vez mais lento perto de um limite, como 500 mil. E conferiria a previsão com os dados do vídeo, dia a dia, ajustando o teto.',
           },
@@ -631,7 +636,7 @@ export const OBMEP_3_FASE_2: ProvaDoVisionario = {
           outroCaminho: {
             rotulo: 'com logaritmo',
             texto:
-              '100 × 2ⁿ > 200 000 000 pede 2ⁿ > 2 000 000, ou seja, n > log₂ 2 000 000 ≈ 20,9: o dia 21.',
+              '100 × 2ⁿ > 200.000.000 pede 2ⁿ > 2.000.000, ou seja, n > log₂ 2.000.000 ≈ 20,9: o dia 21.',
           },
           comparar: {
             respostas: [
@@ -652,8 +657,9 @@ export const OBMEP_3_FASE_2: ProvaDoVisionario = {
     },
     {
       tipo: 'itens',
-      tema: 'Moedas que viram de três em três: conjectura, contraexemplo e o que não muda',
+      tema: 'O que não muda nas jogadas',
       aula: 23,
+      treino: { nivel: 'avancado', jogo: 3, caso: 'laboratorio.l10.invariantes#1' },
       enunciado:
         'Uma fila de moedas começa com todas em cara. Cada jogada vira 3 moedas seguidas da fila.',
       figura: {
@@ -714,7 +720,7 @@ export const OBMEP_3_FASE_2: ProvaDoVisionario = {
         },
         {
           pergunta:
-            'Lia diz: “com um número ímpar de moedas, sempre dá para deixar todas em coroa”. Ela tem razão? Diga o que não muda nas jogadas.',
+            'Debinha diz: “com um número ímpar de moedas, sempre dá para deixar todas em coroa”. Ela tem razão? Diga o que não muda nas jogadas.',
           partes: [
             {
               rotulo: 'O contraexemplo',
@@ -726,22 +732,22 @@ export const OBMEP_3_FASE_2: ProvaDoVisionario = {
             },
             {
               rotulo: 'A minha conjectura',
-              dica: 'Com quantas moedas dá? Diga o que você conjectura no lugar da Lia e como testou.',
+              dica: 'Com quantas moedas dá? Diga o que você conjectura no lugar da de Debinha e como testou.',
             },
           ],
           respostaModelo: {
             afirmacao:
-              'Lia não tem razão. Com 5 moedas, que é ímpar, não dá para deixar todas em coroa.',
+              'Debinha não tem razão. Com 5 moedas, que é ímpar, não dá para deixar todas em coroa.',
             porque:
               'Pinte as posições com 3 cores, em sequência: vermelho, azul, verde, vermelho, azul… Três moedas seguidas têm sempre uma de cada cor, então cada jogada vira exatamente uma moeda de cada cor. O que não muda: os números de coroas das três cores são sempre todos pares ou todos ímpares (no começo, 0, 0 e 0). Com 5 moedas, todas em coroa dariam 2 vermelhas, 2 azuis e 1 verde: par, par e ímpar. Impossível.',
             conferi:
-              'No lugar da de Lia, conjecturo: dá exatamente quando o número de moedas é múltiplo de 3. Com 3, 6 e 9 dá, virando blocos lado a lado (e 6 é par). Com 7, as cores ficam 3, 2 e 2, e não dá.',
+              'No lugar da de Debinha, conjecturo: dá exatamente quando o número de moedas é múltiplo de 3. Com 3, 6 e 9 dá, virando blocos lado a lado (e 6 é par). Com 7, as cores ficam 3, 2 e 2, e não dá.',
           },
           rubrica: {
             dez: 'Dá um contraexemplo (5 ou 7 moedas), mostra o que não muda (as cores, ou a conta da esquerda para a direita) e por que isso impede, e propõe e testa uma conjectura melhor (múltiplos de 3).',
             seis: 'Dá o contraexemplo só com tentativas, sem mostrar o que não muda; ou mostra o que não muda sem propor uma conjectura melhor.',
-            dois: 'Só diz que Lia está errada, sem caso nem motivo.',
-            zero: 'Em branco, ou concorda com Lia porque testou 3 e 9 moedas.',
+            dois: 'Só diz que Debinha está errada, sem caso nem motivo.',
+            zero: 'Em branco, ou concorda com Debinha porque testou 3 e 9 moedas.',
           },
           outroCaminho: {
             rotulo: 'da esquerda para a direita',
@@ -750,8 +756,8 @@ export const OBMEP_3_FASE_2: ProvaDoVisionario = {
           },
           comparar: {
             respostas: [
-              'Lia erra: com 5 moedas não consegui. Tentei vários jeitos e sempre sobra uma em cara. Acho que só dá com 3, 6, 9…',
-              'Lia erra: com 5 não dá. Pintei as posições de 3 cores; cada jogada vira uma de cada cor, então as coroas das três cores ficam todas pares ou todas ímpares. Com 5, seriam 2, 2 e 1. Acho que só dá com múltiplos de 3: testei 6 e 9.',
+              'Debinha erra: com 5 moedas não consegui. Tentei vários jeitos e sempre sobra uma em cara. Acho que só dá com 3, 6, 9…',
+              'Debinha erra: com 5 não dá. Pintei as posições de 3 cores; cada jogada vira uma de cada cor, então as coroas das três cores ficam todas pares ou todas ímpares. Com 5, seriam 2, 2 e 1. Acho que só dá com múltiplos de 3: testei 6 e 9.',
             ],
             melhor: 1,
             porque:

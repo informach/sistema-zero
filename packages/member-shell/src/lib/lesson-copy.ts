@@ -19,8 +19,6 @@ export interface LessonCopy {
     enviarAjuda: string
     /** O rótulo do campo do pedido de ajuda ("Em que ponto desta seção…"). */
     duvida: string
-    /** O link de um recado de ajuda de volta à seção em que a dúvida nasceu. */
-    voltarParaSecao: string
     /** A mensagem de AUTORIA fora do ensaio: o aluno lê esta, nunca a do professor. */
     preparando: string
     /** A faixa do rodapé com a seção pronta; `prontaUltima` na última (ao lado de "Concluir"). */
@@ -29,6 +27,8 @@ export interface LessonCopy {
     /** O botão enquanto a parte com "envio em dia" chega à conta: a única espera ao avançar. */
     guardandoJogo: string
     guardandoTrabalho: string
+    /** Tudo feito neste aparelho, à espera da confirmação do servidor. */
+    guardandoFeito: string
     /** Avançar foi recusado porque a parte ainda tem algo a fazer (o envio mudou, por exemplo). */
     confiraAntes: string
   }
@@ -294,8 +294,11 @@ export function fraseDoServidor(erro: unknown): string | undefined {
 function itemPendente(item: SectionPendingItem): string {
   switch (item.kind) {
     case 'QUIZ_GATE_NOT_PASSED': {
+      // Até o Construtor a meta chega em respostas certas (`pendenciasEmAcertos`).
+      const acertar = /^acertar \d+$/.exec(item.text)?.[0]
       const meta = /(\d+)\s*%/.exec(item.text)?.[1]
-      return meta ? `Passe no quiz (meta: ${meta}% de acertos)` : 'Passe no quiz'
+      const alvo = acertar ?? (meta && `${meta}% de acertos`)
+      return alvo ? `Passe no quiz (meta: ${alvo})` : 'Passe no quiz'
     }
     case 'STUDIO_GATE_NOT_SUBMITTED':
       return 'Envie o seu projeto'
@@ -394,12 +397,12 @@ export const COMMON_LESSON_COPY: LessonCopy = {
     semRequisitos: 'Explore o conteúdo e conclua a aula quando terminar.',
     enviarAjuda: 'Enviar para a equipe',
     duvida: 'Em que ponto desta parte você ficou com dúvida?',
-    voltarParaSecao: 'Voltar à parte',
     preparando: 'Esta parte ainda está sendo preparada',
     pronta: 'Tudo pronto nesta parte. Pode seguir!',
     prontaUltima: 'Tudo pronto nesta parte!',
     guardandoJogo: 'Guardando seu jogo…',
     guardandoTrabalho: 'Guardando seu trabalho…',
+    guardandoFeito: 'Guardando o que você fez',
     confiraAntes: 'Antes de seguir, confira o que falta nesta parte.',
   },
   itemPendente,
@@ -447,7 +450,7 @@ export const COMMON_LESSON_COPY: LessonCopy = {
     // O componente completa com "(opcional)": na tela fica "Recado (opcional)".
     recado: 'Recado',
     recadoExemplo: 'Se quiser, conte algo para a equipe sobre o seu projeto.',
-    enviado: (quando) => (quando ? `Projeto enviado! Foi em ${quando}.` : 'Projeto enviado!'),
+    enviado: (quando) => (quando ? `Projeto enviado! Foi ${quando}.` : 'Projeto enviado!'),
     conferido: 'A equipe já viu o seu projeto.',
     paraConcluir: 'Envie o seu projeto para concluir a aula.',
     continueConstruindo: 'Continue construindo. Você envia o projeto no fim da aula.',
@@ -471,7 +474,7 @@ export const COMMON_LESSON_COPY: LessonCopy = {
     enviar: 'Enviar meu desenho',
     confirmarEnviar: 'Enviar o seu desenho?',
     confirmarReenviar: 'Enviar o seu desenho de novo?',
-    enviado: (quando) => (quando ? `Desenho enviado! Foi em ${quando}.` : 'Desenho enviado!'),
+    enviado: (quando) => (quando ? `Desenho enviado! Foi ${quando}.` : 'Desenho enviado!'),
     visto: 'A equipe já viu o seu desenho.',
     paraConcluir: 'Envie o seu desenho para concluir a aula.',
     continueDesenhando: 'Continue desenhando. Você envia o desenho no fim da aula.',
@@ -482,7 +485,7 @@ export const COMMON_LESSON_COPY: LessonCopy = {
     enviar: 'Enviar meu modelo',
     confirmarEnviar: 'Enviar o seu modelo 3D?',
     confirmarReenviar: 'Enviar o seu modelo 3D de novo?',
-    enviado: (quando) => (quando ? `Modelo enviado! Foi em ${quando}.` : 'Modelo enviado!'),
+    enviado: (quando) => (quando ? `Modelo enviado! Foi ${quando}.` : 'Modelo enviado!'),
     visto: 'A equipe já viu o seu modelo.',
     paraConcluir: 'Envie o seu modelo 3D para concluir a aula.',
     continueModelando: 'Continue modelando. Você envia o modelo no fim da aula.',

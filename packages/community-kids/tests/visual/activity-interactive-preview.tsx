@@ -1,4 +1,5 @@
 import type { ActivityPlayerView } from '@sistemazero/core/activity-attempts'
+import type { ASSESSMENT_PLAN_GOALS } from '@sistemazero/core/activity-learning'
 import { ActivityPlayer } from '@sistemazero/member-shell/components/activity-library/activity-player'
 import { createActivityPlayerApi } from '@sistemazero/member-shell/components/activity-library/activity-player-api'
 import type { MidiaDaExplicacao } from '@sistemazero/member-shell/components/activity-library/explorador-simulado/midia-da-explicacao'
@@ -179,7 +180,7 @@ function planoDaPrevia(attemptId: string) {
   let atual = {
     attemptId,
     strategy: 'two_passes' as 'order' | 'two_passes',
-    goalMinutes: 38 as 0 | 30 | 38 | 45,
+    goalMinutes: 38 as (typeof ASSESSMENT_PLAN_GOALS)[number],
     shareProcess: false,
     shareLevel: null as 'done' | 'scores' | 'process' | null,
     todaySections: null as 1 | 2 | null,

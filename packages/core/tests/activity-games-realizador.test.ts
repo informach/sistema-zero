@@ -151,7 +151,7 @@ for (const level of ['basico', 'intermediario', 'avancado'] as const) {
                   ...start,
                   play: { ...play, reason, proving: reason >= 0 },
                 })
-              expect(submit(-1).marks).toEqual(['justificar'])
+              expect(submit(-1).marks).toEqual(['justificar', 'parte-certa'])
               expect(submit((solution.reason + 1) % 3).marks).toEqual(['justificativa'])
             } else
               expect(() =>

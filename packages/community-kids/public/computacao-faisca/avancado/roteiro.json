@@ -16,7 +16,7 @@
           "A ponte está no alto. O que fazer?",
           "Espere até as duas pontas se juntarem.",
           "Você esperou a ponte baixar e atravessou!",
-          "Ainda tem um vão. Vamos esperar?"
+          "Ainda tem um vão no meio da ponte."
         ],
         [
           "compare",
@@ -55,7 +55,7 @@
         [
           "rain",
           "Começou a chover! O que abre sobre a cabeça?",
-          "Procure o guarda-chuva.",
+          "Qual deles cobre a cabeça e os ombros?",
           "Você se protegeu e passou longe da poça!",
           "O boné deixa os ombros na chuva."
         ],
@@ -63,7 +63,7 @@
           "gates",
           "A poça secou. Teste os dois portões.",
           "Passe pelo sol e também pela flor.",
-          "Os dois portões levam até a Bia!",
+          "Os dois portões levam até a Debinha!",
           "Falta experimentar o outro portão."
         ]
       ]
@@ -73,23 +73,23 @@
       "icon": "bell",
       "c": 1,
       "code": "EF01CO03",
-      "home": "A Bia está lá dentro. Como vamos entrar?",
-      "steps": ["Chame a Bia", "Monte um plano", "Arrume a ordem"],
+      "home": "A Debinha está lá dentro. Como vamos entrar?",
+      "steps": ["Chame a Debinha", "Monte um plano", "Arrume a ordem"],
       "goal": "Criar, executar e reorganizar uma sequência de ações. Depois da experiência, dar o nome de algoritmo ao plano de passos.",
-      "adult": "A criança faz o papel de Bia e segue as figuras. Primeiro toca o sino, espera a porta abrir e entra. Depois pode inverter duas figuras e testar de novo.",
+      "adult": "A criança faz o papel de Debinha e segue as figuras. Primeiro toca o sino, espera a porta abrir e entra. Na última rodada, também fecha a porta. Depois pode inverter duas figuras e testar de novo.",
       "see": "A criança reconhece onde a sequência parou e usa as figuras para explicar o plano?",
       "rounds": [
         [
           "visit",
-          "A porta está fechada. Chame a Bia.",
-          "Toque o sino. Depois, espere a Bia abrir.",
-          "Você esperou a Bia abrir e entrou!",
-          "A porta está fechada. Chame a Bia primeiro."
+          "A porta está fechada. Chame a Debinha.",
+          "Toque o sino. Depois, espere a Debinha abrir.",
+          "Você esperou a Debinha abrir e entrou!",
+          "A porta está fechada. Ninguém sabe que você chegou."
         ],
         [
           "order",
           "Toque nas figuras na ordem de entrar.",
-          "O sino chama a Bia. O que ela faz antes de você entrar?",
+          "O sino chama a Debinha. O que ela faz antes de você entrar?",
           "O plano funcionou do começo ao fim!",
           "O plano parou aqui. Troque a figura marcada."
         ],
@@ -117,7 +117,7 @@
           "gesture",
           "Que gesto vai dizer “vamos sair”?",
           "Pode ser um aceno ou uma palma.",
-          "Bia entendeu o gesto e foi até a saída!",
+          "Debinha entendeu o gesto e foi até a saída!",
           ""
         ],
         [
@@ -129,10 +129,10 @@
         ],
         [
           "decode",
-          "Bia fez o gesto! Mostre o desenho de sair.",
-          "Olhe a placa. Qual desenho fica junto do gesto?",
+          "Debinha fez o gesto! Mostre o desenho de sair.",
+          "Olhe a faixa verde. Que desenho está do lado do gesto?",
           "Dois sinais diferentes, um só recado!",
-          "Olhe o desenho da placa outra vez."
+          "Esse não. Na faixa verde, o gesto fica junto de outro desenho."
         ]
       ]
     },
@@ -184,41 +184,44 @@
         [
           "safe",
           "Qual figura pode ir no mural sem mostrar seu nome?",
-          "A pipa não mostra o nome nem a casa.",
+          "Qual das figuras não conta nada sobre você?",
           "Só o desenho foi para o mural!",
-          "Seu nome fica com você. Escolha o desenho."
+          "Esse cartão mostra o seu nome."
         ],
         [
           "lock",
           "Guarde o nome e o endereço no cofre.",
-          "Toque no crachá e na casa.",
+          "Quais figuras contam quem você é e onde mora?",
           "Seu nome e seu endereço ficaram no cofre!",
-          "Isso é um desenho. Guarde os dados pessoais."
+          "Isso é um desenho. Ele pode ficar à vista."
         ],
         [
           "ask",
           "Um desconhecido pediu seu endereço. O que fazer?",
           "Pare e chame um adulto de confiança.",
           "Você pediu ajuda sem enviar seus dados!",
-          "Não envie seu endereço. Peça ajuda."
+          "Com o endereço, a pessoa descobre onde você mora."
         ]
       ]
     }
   ],
-  "label": {
+  "figuras": {
     "bridge": "Ponte",
     "sand": "Areia",
     "wait": "Esperar",
     "go": "Ir",
     "cross": "Atravessar",
+    "swim": "Nadar",
     "flag": "Chegar",
     "hat": "Boné",
     "boots": "Botas",
+    "gloves": "Luvas",
     "umbrella": "Guarda-chuva",
     "sun": "Sol",
     "flower": "Flor",
     "bell": "Tocar",
     "enter": "Entrar",
+    "close": "Fechar",
     "hand": "Aceno",
     "clap": "Palmas",
     "leaf": "Folha",
@@ -257,18 +260,19 @@
     "otherFlower": "Agora passe pela flor.",
     "dry": "Por qual portão dá para passar sem pisar na poça?",
     "wet": "Tem uma poça no caminho do sol. E o outro?",
-    "ring": "O sino tocou. Espere a Bia abrir.",
+    "ring": "O sino tocou. Espere a Debinha abrir.",
     "opened": "A porta abriu. Vamos entrar?",
     "ready": "Tudo pronto! Teste o plano.",
     "more": "E depois?",
     "swap": "Agora toque na figura que vai trocar de lugar com ela.",
     "try": "Teste de novo para ver se deu certo.",
     "change": "Escolha outra figura para esse lugar.",
-    "read": "É o sinal da Bia! O que ele quer dizer?",
+    "read": "É o sinal da Debinha! O que ele quer dizer?",
     "leave": "Os dois sinais pedem para sair.",
     "send": "Enviar",
     "ball": "Vamos jogar bola!",
     "kite": "Vamos soltar pipa!",
+    "star": "Vamos olhar as estrelas!",
     "paint": "Agora carimbe a pipa na tela.",
     "lockName": "Agora guarde o nome.",
     "lockHome": "Agora guarde o endereço.",
@@ -278,34 +282,45 @@
     "wait": "A ponte desceu. Agora termine de atravessar.",
     "walkAgain": "A ponte subiu! Como trocar o passo do meio?",
     "leg": "O gesto e o desenho combinados querem dizer sair.",
-    "fixDoor": "Você já chamou a Bia. Falta esperar. Toque na figura marcada.",
-    "tooSoon": "Você tentou entrar antes de chamar a Bia. Troque a figura marcada.",
-    "noRing": "A Bia ainda não ouviu o sino. Troque a figura marcada.",
-    "doubleBell": "A Bia já ouviu o sino. Troque o segundo toque pela espera.",
-    "goInside": "A porta já está aberta. Troque a última figura para entrar.",
-    "readySign": "Mostre o gesto para a Bia.",
+    "fixDoor": "A porta ainda está fechada. Troque a figura marcada.",
+    "tooSoon": "Você tentou entrar antes de chamar a Debinha. Troque a figura marcada.",
+    "noRing": "A Debinha ainda não ouviu o sino. Troque a figura marcada.",
+    "doubleBell": "A Debinha já ouviu o sino. Troque a figura marcada.",
+    "goInside": "A porta já está aberta. Troque a figura marcada.",
+    "stillOut": "Você ainda está do lado de fora. Troque a figura marcada.",
+    "deep": "O rio é fundo. Procure um jeito de passar por cima.",
+    "gloves": "As luvas protegem as mãos. E a cabeça?",
+    "bootsRain": "As botas protegem os pés. E a cabeça?",
+    "notBall": "Essa é a bola. Procure a pipa.",
+    "notStar": "Essa é a estrela. Procure a pipa.",
+    "voiceStar": "Esse recado fala das estrelas. E a bola?",
+    "showsHome": "Esse cartão mostra onde você mora.",
+    "toy": "Isso é um brinquedo. Ele pode ficar à vista.",
+    "readySign": "Mostre o gesto para a Debinha.",
     "readyDraw": "Toque na placa para carimbar a sua figura.",
     "stampHere": "Toque na tela para fazer o desenho.",
     "swapDraw": "Toque em outra figura para mudar o desenho.",
     "tapBoard": "Carimbar",
-    "showGesture": "Mostrar à Bia",
+    "showGesture": "Mostrar à Debinha",
     "stopNow": "Você pode parar ou pedir ajuda a um adulto de confiança.",
     "askHelp": "Você parou a conversa. Agora peça ajuda a um adulto.",
     "helpOnly": "Deixe a mensagem fechada. Chame um adulto de confiança.",
     "sendVoice": "Esse é o convite para jogar bola? Envie se estiver pronto.",
     "sendDrawing": "Esse é o desenho da pipa? Envie se estiver pronto.",
-    "waiting": "A Bia já ouviu. Espere a porta abrir.",
+    "waiting": "A Debinha já ouviu. Espere a porta abrir.",
     "checkSun": "O portão do sol tem uma poça. Onde o chão está seco?",
     "retryOpen": "A porta está aberta. Agora é só entrar.",
     "firstCross": "Repare no espaço entre as duas pontas da ponte.",
     "bridgeHint": "Você pode esperar ou seguir pela areia.",
     "stampTip": "Toque no espaço pontilhado para carimbar.",
-    "gestureTip": "Toque em Mostrar à Bia para testar o seu sinal.",
+    "gestureTip": "Toque em Mostrar à Debinha para testar o seu sinal.",
     "voiceTip": "Toque na figura para ouvir o convite de novo.",
-    "legHint": "Procure no quadro a figura que acompanha o gesto.",
+    "legHint": "Procure na faixa verde a figura que acompanha o gesto.",
     "playPlan": "Toque em Testar e acompanhe cada figura.",
     "openFirst": "Primeiro, teste o plano para ver onde ele para.",
     "silentVoice": "É dia de bola. Escolha a figura do convite.",
-    "silentWin": "O convite para jogar bola chegou à turma!"
+    "silentWin": "O convite para jogar bola chegou à turma!",
+    "paintTip": "Qual desenho tem uma cauda comprida?",
+    "silentTip": "O convite é para jogar. Qual figura mostra isso?"
   }
 }

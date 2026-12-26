@@ -39,6 +39,9 @@ export const paradas = (f, m, nv) => lugares(f, m, nv).flatMap((l) => l.ps)
 /** O que cada parada treina, na frase do app (Educação financeira do Arquiteto em diante e as três matérias do Realizador). */
 export const treina = (f, m, nv, k) => (MAPAS[f][m][nv].prop?.[MAPAS[f][m][nv].lug ? MAPAS[f][m][nv].lug.flatMap((l) => l[1])[k - 1] - 1 : k - 1] ?? '').replace(/^Distinguir funções e condições: (.)/, (_, a) => a.toUpperCase())
 export const mundo = (f, m, nv) => MAPAS[f][m][nv].nome ?? MATERIA[m][0]
+/** O título do mapa, o do app: o nome do lugar no Explorador (faisca-mapa-dados.ts:264, vila/board.js:201, computacao-explorador/jogos.js:657) e em Computação do Realizador
+    (computacao-realizador/jogos.js:67). Nas outras é "Mapa de atividades" (mat-construtor/mapa.js:1541, board.js:508, arquiteto.js:781). A matéria vem sempre embaixo. */
+export const tituloMapa = (f, m, nv) => f === 'explorador' ? { mat: 'Expedição dos Números', fin: 'Vila das Moedas' }[m] ?? mundo(f, m, nv) : f === 'realizador' && m === 'comp' ? mundo(f, m, nv) : 'Mapa de atividades'
 export const temAbas = (f, m) => m === 'fin' && desde(f, 'construtor')
 /** O nome da etapa que vem depois do mapa, como na trilha. */
 export const FINAL = { mat: 'Simulado final', fin: 'Revisão final', comp: 'Simulado final' }
@@ -100,7 +103,7 @@ export function mapa(f, m, nv, W, { feitas = 0, meio = 0, ab, semEst, filtro, ma
       else if (cel || (emp && q === 4 && cols > 1)) { const nl = Math.ceil(q / 2), wl = w / 2 - 12, X = w / 4 - 2, ord = cel || q !== 4 ? null : r % 2 ? (j === ln.length - 1 ? VAI.z : VAI.b) : r && !j ? VAI.z : VAI.a
         const cr = ord ?? l.ps.map((_, i) => { const a = Math.floor(i / 2), b = i % 2; return q % 2 && i === q - 1 ? [.5, a] : [(a + volta) % 2 ? 1 - b : b, a] })
         const hl = Array.from({ length: nl }, (_, a) => Math.max(...l.ps.map((p, i) => cr[i][1] === a ? alt(p, wl) : 0)) + 14); pos = cr.map(([a, b]) => [(a * 2 - 1) * X, hl.slice(0, b).reduce((s, v) => s + v, 0), wl]); hs = hl.reduce((s, v) => s + v, 0) - 14 }
-      else { const vao = q === 2 ? w * .44 : (w - (q === 3 ? Math.max(172, Math.min(186, w * .34)) : Math.min(186, w * .34))) / Math.max(1, q - 1), wb = q === 1 ? w - 40 : q === 2 ? Math.min(210, w / 2 + 16) : Math.min(214, vao * 2 - 10), ws = l.ps.map((_, i) => Math.min(wb, w - Math.abs(i - (q - 1) / 2) * vao * 2 - 6)), sn = volta ? -1 : 1, cima = Math.max(0, ...l.ps.map((p, i) => i % 2 ? alt(p, ws[i]) : 0)), baixo = Math.max(...l.ps.map((p, i) => i % 2 ? 0 : alt(p, ws[i]))), sobe = q > 3 ? 1 : .62
+      else { const vao = q === 2 ? w * .44 : (w - (q === 3 ? Math.max(172, Math.min(186, w * .34)) : Math.min(186, w * .34))) / Math.max(1, q - 1), wb = q === 1 ? w - 40 : q === 2 ? Math.min(210, w / 2 + 16) : Math.min(214, vao * 2 - 10), ws = l.ps.map((_, i) => Math.min(wb, w - Math.abs(i - (q - 1) / 2) * vao * 2 - 6)), sn = volta ? -1 : 1, cima = Math.max(0, ...l.ps.map((p, i) => i % 2 ? alt(p, ws[i]) : 0)), baixo = Math.max(...l.ps.map((p, i) => i % 2 ? 0 : alt(p, ws[i]))), sobe = q > 3 || (q === 3 && vao < 130) ? 1 : .62
         pos = l.ps.map((_, i) => [sn * (i - (q - 1) / 2) * vao, i % 2 ? 0 : cima * sobe + 6, ws[i]]); hs = cima * sobe + 6 + baixo }
       const h = cab + hs + (solo ? 24 : 34); terra += ilha(cx, yi + h / 2, w, h, c, ini + (volta ? 2 : 0))
       if (solo) arte += marco(l.q, cx, yi + 44, .9 * s0)

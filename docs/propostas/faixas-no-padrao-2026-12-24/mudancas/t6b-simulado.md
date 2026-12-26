@@ -27,7 +27,7 @@ O código foi lido na cópia de trabalho do Explorador (`sistema-zero-explorador
 - **Plano ao lado** e **rabiscar na figura** (DesafioRabiscar), do Construtor em diante (`pecas-construtor.tsx:373-470`, `624-771`).
 - **Tempo só quando a pessoa pede**, do Inventor em diante (`pecas-inventor.tsx:92`). No Explorador e no Construtor não há relógio.
 - **Conferi e Vou verificar** (`pecas-inventor.tsx:602-619`) e **itens da 2ª fase** (DesafioNumero, DesafioItens), do Inventor em diante (`modelo.tsx:145-146`).
-- **Riscar alternativa, “Conferi por” e segunda volta** (DesafioVolta), do Arquiteto em diante (`telas-arquiteto.tsx:325-410`, `499-601`, `765-795`).
+- **Riscar alternativa, “Conferi por” e segunda volta** (DesafioVolta), do Arquiteto em diante (`telas-arquiteto.tsx:325-410`, `499-601`, `765-795`). “Conferi por” não aparece em Computação: as perguntas não são de conta.
 - **Motivo de pular e consulta** (DesafioPular, DesafioConsulta), Visionário e Realizador (`pecas-visionario.tsx:78-130`, `consulta-visionario.tsx:62-151`).
 - **Ler em partes, calculadora e quem vê o resumo** (DesafioPartes, DesafioConsulta, DesafioMostrar), Realizador (`pecas-realizador.tsx:60-125`, `calculadora-realizador.tsx`, `modelo-realizador.tsx:498-519`).
 - **Pausa** (DesafioPausa, DesafioPausaC), nas seis (`telas.tsx:316`, `telas-construtor.tsx:306`, `telas-arquiteto.tsx:700-750`). Computação não tem pausa, porque a prova é curta (`modelo.tsx:167-170`).

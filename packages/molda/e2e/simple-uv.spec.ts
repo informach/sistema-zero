@@ -46,7 +46,7 @@ test('the UV sheet displays every original texel of a rectangular 17 by 9 image 
     mimeType: 'application/json',
     buffer: Buffer.from(JSON.stringify(sceneToJson(source))),
   })
-  await page.getByRole('button', { name: 'Modelo Pixels exatos', exact: true }).click()
+  await page.getByRole('button', { name: 'Abrir Pixels exatos', exact: true }).click()
   await page.getByRole('button', { name: 'Escolher placa', exact: true }).click()
   await page.getByRole('button', { name: 'Pintar', exact: true }).click()
   await page.getByRole('button', { name: 'Folha de pintura', exact: true }).click()
@@ -151,7 +151,7 @@ for (const dark of [false, true])
       mimeType: 'application/json',
       buffer: Buffer.from(JSON.stringify(sceneToJson(source))),
     })
-    await page.getByRole('button', { name: 'Modelo UV simples', exact: true }).click()
+    await page.getByRole('button', { name: 'Abrir UV simples', exact: true }).click()
     await page.getByRole('button', { name: 'Escolher carroceria', exact: true }).click()
     await page.getByRole('button', { name: 'Pintar', exact: true }).click()
     await page.locator('summary').filter({ hasText: 'Mais ajustes do palco' }).click()
@@ -256,7 +256,7 @@ for (const dark of [false, true])
       mimeType: 'application/json',
       buffer: Buffer.from(JSON.stringify(sceneToJson(source))),
     })
-    await page.getByRole('button', { name: 'Modelo Mapa visual', exact: true }).click()
+    await page.getByRole('button', { name: 'Abrir Mapa visual', exact: true }).click()
     await page.getByRole('button', { name: 'Escolher placa', exact: true }).click()
     await page.getByRole('button', { name: 'Pintar', exact: true }).click()
     const navigation = page.getByRole('navigation', { name: 'Áreas da oficina' })

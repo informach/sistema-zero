@@ -147,7 +147,7 @@ async function perform(p, call) {
         ...(c.slug === 'ensinar-matematica-olimpica' ? { distribution: 'escola' } : {}),
         modality: 'recorded',
         sequentialLock: true,
-        videoBeforeActivity: false,
+        videoBeforeActivity: c.ageBand === 'faisca',
       })
     let tree = await ownCourse(course.id)
     const modules = []

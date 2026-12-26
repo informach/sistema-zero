@@ -5,7 +5,11 @@ import {
   toLearnerActivityInteraction,
 } from '../src/activity-interactions'
 import { evaluateActivityInteraction } from '../src/activity-interactions/evaluate'
-import { ACTIVITY_LAB_CATALOG, ACTIVITY_LAB_SOURCE_COMMIT } from '../src/activity-labs/catalog'
+import {
+  ACTIVITY_LAB_CATALOG,
+  ACTIVITY_LAB_SOURCE_COMMIT,
+  activityLabChoices,
+} from '../src/activity-labs/catalog'
 import { countCases } from '../src/activity-labs/client/reasoning/combinatorics'
 import { getActivityLabClient } from '../src/activity-labs/client/registry'
 import { createActivityLabInteraction } from '../src/activity-labs/editorial'
@@ -23,6 +27,7 @@ import {
   ActivityLabToolStateSchema,
   parseActivityLabToolState,
 } from '../src/activity-labs/state-value'
+import type { ToolLaunch } from '../src/activity-labs/types'
 
 function counting() {
   return createActivityLabInteraction({
@@ -288,4 +293,60 @@ describe('limites de estado dos laboratórios', () => {
       ActivityLabToolStateSchema.safeParse({ total: 12, flags: [true, false], note: null }).success,
     ).toBe(true)
   })
+})
+
+test('L15: os dois casos de negação têm frase e resposta diferentes, e só uma escolha nega a frase', () => {
+  type Quadro = (aluno: number, problema: number) => boolean
+  const tres = [0, 1, 2]
+  const todoAluno = (vale: (a: number) => boolean) => tres.every(vale)
+  const algum = (vale: (n: number) => boolean) => tres.some(vale)
+  const leitura: Record<string, (r: Quadro) => boolean> = {
+    'Nenhum aluno resolveu um problema': (r) => !algum((a) => algum((p) => r(a, p))),
+    'Nenhum aluno resolveu nenhum problema': (r) => !algum((a) => algum((p) => r(a, p))),
+    'Existe um aluno que não resolveu nenhum problema': (r) => algum((a) => !algum((p) => r(a, p))),
+    'Todos resolveram todos os problemas': (r) => todoAluno((a) => tres.every((p) => r(a, p))),
+    'Todos os alunos resolveram todos os problemas': (r) =>
+      todoAluno((a) => tres.every((p) => r(a, p))),
+    'Existe um problema que ninguém resolveu': (r) => algum((p) => !algum((a) => r(a, p))),
+    'Todos resolveram pelo menos um problema': (r) => todoAluno((a) => algum((p) => r(a, p))),
+    'Todos os alunos resolveram pelo menos um problema': (r) =>
+      todoAluno((a) => algum((p) => r(a, p))),
+    'Cada aluno resolveu pelo menos um problema': (r) => todoAluno((a) => algum((p) => r(a, p))),
+    'Cada problema foi resolvido por pelo menos um aluno': (r) =>
+      tres.every((p) => algum((a) => r(a, p))),
+    'Existe um aluno que resolveu todos os problemas': (r) =>
+      algum((a) => tres.every((p) => r(a, p))),
+    'Existe um problema que todos os alunos resolveram': (r) =>
+      algum((p) => tres.every((a) => r(a, p))),
+    'Para cada aluno, existe um problema que ele não resolveu': (r) =>
+      todoAluno((a) => algum((p) => !r(a, p))),
+    'Para cada problema, existe um aluno que não o resolveu': (r) =>
+      tres.every((p) => algum((a) => !r(a, p))),
+  }
+  const quadros = Array.from(
+    { length: 512 },
+    (_, n): Quadro =>
+      (a, p) =>
+        ((n >> (a * 3 + p)) & 1) === 1,
+  )
+  for (const mode of ['quantificadores', 'quantificadores-negacao']) {
+    const certas = ([0, 1] as const).map((variant) => {
+      const launch: ToolLaunch = { family: 'L15', mode, grade: 8, variant }
+      const engine = getActivityLabEngine('L15')
+      const { prompt, choices = [], initialState } = engine.activity(launch)
+      const frase = leitura[/“(.+?)”/.exec(prompt)?.[1] ?? '']
+      if (!frase) throw new Error(`Frase sem leitura: ${prompt}`)
+      const negam = choices.filter((choice) =>
+        quadros.every((quadro) => leitura[choice]?.(quadro) === !frase(quadro)),
+      )
+      const aceitas = choices.filter(
+        (choice) => engine.assess(launch, initialState, choice).correct,
+      )
+      expect(aceitas).toEqual(negam)
+      expect(aceitas).toHaveLength(1)
+      expect(activityLabChoices(launch)).toEqual(choices)
+      return aceitas[0]
+    })
+    expect(certas[0]).not.toBe(certas[1])
+  }
 })

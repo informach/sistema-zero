@@ -26,7 +26,7 @@ test('união, interseção e diferença mostram prévia antes de alterar o proje
     mimeType: 'application/json',
     buffer: Buffer.from(JSON.stringify(sceneToJson(source))),
   })
-  await page.getByRole('button', { name: 'Modelo Booleanos', exact: true }).click()
+  await page.getByRole('button', { name: 'Abrir Booleanos', exact: true }).click()
   await page.getByRole('button', { name: 'Escolher Base', exact: true }).click()
   await expect(page.getByRole('region', { name: 'Combinar volumes' })).toContainText(
     'Selecione mais uma peça com Shift',

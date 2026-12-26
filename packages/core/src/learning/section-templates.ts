@@ -39,7 +39,7 @@ export const LESSON_SECTION_TEMPLATES: ReadonlyArray<{
     label: 'Assistir',
     title: 'Conheça por aqui',
     guidance:
-      'Para tour, boas-vindas ou orientação: somente o vídeo. Critério: assistir a 90% dos trechos. Não substitui uma entrega feita em ferramenta externa.',
+      'Para tour, boas-vindas ou orientação: somente o vídeo. Critério: assistir a 95% dos trechos. Não substitui uma entrega feita em ferramenta externa.',
   },
   {
     intent: 'material',

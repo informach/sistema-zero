@@ -8,7 +8,12 @@
     "slug": "matematica-construtor-basico",
     "title": "Matemática · Construtor · Básico",
     "description": "25 jogos em cinco ilhas. Em cada jogo, explore duas rodadas e resolva um cartão de desafio. Volte ao mapa para acompanhar suas estrelas.",
-    "curriculumFramework": null
+    "curriculumFramework": null,
+    "learner": {
+      "title": "Oficina dos Quebra-Cabeças",
+      "invitation": "Um bloco escondido, uma régua sem o zero e a última peça. Qual você encaixa primeiro?",
+      "label": "Matemática · 1 de 3"
+    }
   },
   "activities": [
     {
@@ -16,8 +21,8 @@
       "key": "mo.construtor.calendario.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 88",
-        "description": "Resolver, conferir e explicar uma relação de calendario.",
+        "title": "Vinte e quatro dias de espera",
+        "description": "Calendário: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -85,21 +90,45 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Hoje é segunda-feira. Daqui a 28 dias, quantos dias terão passado depois da última segunda-feira?",
+                    "prompt": "Hoje é segunda-feira. Que dia da semana será daqui a 24 dias?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Uma semana tem 7 dias. Quantas semanas cabem em 24 dias?",
+                      "24 dias são 3 semanas e mais 3 dias. Ande 3 dias depois de segunda-feira."
                     ],
-                    "kind": "numeric",
+                    "kind": "choice",
                     "config": {
-                      "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"]
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Segunda-feira"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Terça-feira"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Quarta-feira"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Quinta-feira"
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "Sexta-feira"
+                        }
+                      ]
                     },
                     "solution": {
-                      "value": 0.0,
-                      "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "28 dias são 4 semanas completas. O dia da semana é novamente segunda-feira."
+                      "answerId": "opcao-4",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Segunda-feira é daqui a 21 dias: 3 semanas inteiras. A pergunta é daqui a 24.",
+                        "opcao-2": "Terça-feira é daqui a 22 dias. A pergunta é daqui a 24.",
+                        "opcao-3": "Quarta-feira é daqui a 23 dias. Hoje não conta: amanhã é o dia 1.",
+                        "opcao-5": "Sexta-feira é daqui a 25 dias. Você passou 1 dia."
+                      },
+                      "explanation": "24 dias são 3 semanas inteiras e mais 3 dias. Depois das 3 semanas é segunda-feira de novo. Mais 3 dias: quinta-feira."
                     },
                     "representationTools": "math-board"
                   }
@@ -133,7 +162,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Calendario",
+              "topic": "Calendário",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -169,8 +198,8 @@
       "key": "mo.construtor.calendario.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 89",
-        "description": "Resolver, conferir e explicar uma relação de calendario.",
+        "title": "Mais de um mês adiante",
+        "description": "Calendário: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -238,21 +267,45 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Hoje é segunda-feira. Daqui a 35 dias, quantos dias terão passado depois da última segunda-feira?",
+                    "prompt": "Hoje é segunda-feira. Que dia da semana será daqui a 34 dias?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Uma semana tem 7 dias. Quantas semanas cabem em 34 dias?",
+                      "34 dias são 4 semanas e mais 6 dias. Ande 6 dias depois de segunda-feira."
                     ],
-                    "kind": "numeric",
+                    "kind": "choice",
                     "config": {
-                      "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"]
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Segunda-feira"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Quinta-feira"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Sexta-feira"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Sábado"
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "Domingo"
+                        }
+                      ]
                     },
                     "solution": {
-                      "value": 0.0,
-                      "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "35 dias são 5 semanas completas. O dia da semana é novamente segunda-feira."
+                      "answerId": "opcao-5",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Segunda-feira é daqui a 28 dias: 4 semanas inteiras. A pergunta é daqui a 34.",
+                        "opcao-2": "Quinta-feira é daqui a 31 dias. A pergunta é daqui a 34.",
+                        "opcao-3": "Sexta-feira é daqui a 32 dias. A pergunta é daqui a 34.",
+                        "opcao-4": "Sábado é daqui a 33 dias. Hoje não conta: amanhã é o dia 1."
+                      },
+                      "explanation": "34 dias são 4 semanas inteiras e mais 6 dias. Depois das 4 semanas é segunda-feira de novo. Mais 6 dias: domingo."
                     },
                     "representationTools": "math-board"
                   }
@@ -286,7 +339,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Calendario",
+              "topic": "Calendário",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -322,8 +375,8 @@
       "key": "mo.construtor.extremos.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 90",
-        "description": "Resolver, conferir e explicar uma relação de extremos.",
+        "title": "Três cartas, o maior número",
+        "description": "Maior e menor possível: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -391,10 +444,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é o maior número de três algarismos formado usando 0, 2 e 3 uma única vez?",
+                    "prompt": "Use as cartas 0, 2 e 3, uma vez cada. Qual é o maior número de três algarismos?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "A primeira carta vale mais. Qual é a maior carta?",
+                      "O 3 vai na frente. Das que sobraram, a maior vem em seguida."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -402,10 +455,31 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 320.0,
+                      "value": 320,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "A centena recebe 3, a dezena 2 e a unidade zero."
+                      "misreads": [
+                        {
+                          "value": 302,
+                          "feedback": "Em 302, o 2 está nas unidades. Ele vale mais nas dezenas."
+                        },
+                        {
+                          "value": 230,
+                          "feedback": "230 começa com 2. Há uma carta maior."
+                        },
+                        {
+                          "value": 203,
+                          "feedback": "203 começa com 2. Há uma carta maior."
+                        },
+                        {
+                          "value": 32,
+                          "feedback": "Com zero na frente, 032 é só 32. Ele tem dois algarismos."
+                        },
+                        {
+                          "value": 23,
+                          "feedback": "Com zero na frente, 023 é só 23. Ele tem dois algarismos."
+                        }
+                      ],
+                      "explanation": "O maior algarismo vai na frente: 3 centenas. Depois o 2 e o 0: 320."
                     },
                     "representationTools": "math-board"
                   }
@@ -439,7 +513,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Extremos",
+              "topic": "Maior e menor possível",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -475,8 +549,8 @@
       "key": "mo.construtor.extremos.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 91",
-        "description": "Resolver, conferir e explicar uma relação de extremos.",
+        "title": "O menor número das quatro cartas",
+        "description": "Maior e menor possível: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -544,10 +618,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é o maior número de três algarismos formado usando 0, 3 e 4 uma única vez?",
+                    "prompt": "Use as cartas 0, 4, 5 e 7, uma vez cada. Qual é o menor número de quatro algarismos?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "O zero não pode ir na frente. Qual é a menor carta que pode?",
+                      "O 4 vai na frente. Das que sobraram, a menor vem em seguida."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -555,10 +629,31 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 430.0,
+                      "value": 4057,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "A centena recebe 4, a dezena 3 e a unidade zero."
+                      "misreads": [
+                        {
+                          "value": 457,
+                          "feedback": "Com zero na frente, 0457 é só 457. Ele tem três algarismos."
+                        },
+                        {
+                          "value": 4075,
+                          "feedback": "Em 4.075, o 7 está nas dezenas. Um algarismo menor cabe ali."
+                        },
+                        {
+                          "value": 4507,
+                          "feedback": "Em 4.507, o 5 está nas centenas. Um algarismo menor cabe ali."
+                        },
+                        {
+                          "value": 5047,
+                          "feedback": "5.047 começa com 5. Há uma carta menor que pode ir na frente."
+                        },
+                        {
+                          "value": 7540,
+                          "feedback": "7.540 é o maior número. A pergunta quer o menor."
+                        }
+                      ],
+                      "explanation": "O zero não pode ir na frente. Vai o 4, depois o 0, o 5 e o 7: 4.057."
                     },
                     "representationTools": "math-board"
                   }
@@ -592,7 +687,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Extremos",
+              "topic": "Maior e menor possível",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -628,8 +723,8 @@
       "key": "mo.construtor.extremos.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 92",
-        "description": "Resolver, conferir e explicar uma relação de extremos.",
+        "title": "Quem encosta no cinco mil?",
+        "description": "Resolver e conferir um problema sobre o número mais perto de 5.000.",
         "objectives": [
           {
             "key": "objetivo",
@@ -697,10 +792,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é o maior número de três algarismos formado usando 0, 4 e 5 uma única vez?",
+                    "prompt": "Use as cartas 2, 4, 5 e 8, uma vez cada, para formar um número de quatro algarismos. Qual número fica mais perto de 5.000?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "O número pode ser um pouco menor ou um pouco maior que 5.000. Teste os dois.",
+                      "Começando com 4, que carta vem depois para chegar mais perto de 5.000?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -708,10 +803,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 540.0,
+                      "value": 4852,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "A centena recebe 5, a dezena 4 e a unidade zero."
+                      "misreads": [
+                        {
+                          "value": 5248,
+                          "feedback": "5.248 passa 248 do 5.000. Um número menor que 5.000 chega mais perto."
+                        },
+                        {
+                          "value": 4258,
+                          "feedback": "4.258 está longe do 5.000. Depois do 4, ponha as cartas maiores."
+                        },
+                        {
+                          "value": 4825,
+                          "feedback": "Entre 4.825 e 5.000 faltam 175. Troque as duas últimas cartas."
+                        },
+                        {
+                          "value": 5284,
+                          "feedback": "5.284 passa 284 do 5.000. Há número mais perto."
+                        }
+                      ],
+                      "explanation": "Abaixo de 5.000, o maior é 4.852: faltam 148. Acima, o menor é 5.248: passa 248. O 4.852 fica mais perto."
                     },
                     "representationTools": "math-board"
                   }
@@ -745,7 +857,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Extremos",
+              "topic": "Maior e menor possível",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -781,8 +893,8 @@
       "key": "mo.construtor.extremos.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 93",
-        "description": "Resolver, conferir e explicar uma relação de extremos.",
+        "title": "Grande e ímpar",
+        "description": "Maior e menor possível: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -850,10 +962,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é o maior número de três algarismos formado usando 0, 5 e 6 uma única vez?",
+                    "prompt": "Use as cartas 0, 3, 5 e 8, uma vez cada. Qual é o maior número ímpar de quatro algarismos?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Um número ímpar termina em 1, 3, 5, 7 ou 9. Quais cartas servem para o fim?",
+                      "O 8 vai na frente. Compare terminar em 3 e terminar em 5."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -861,10 +973,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 650.0,
+                      "value": 8503,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "A centena recebe 6, a dezena 5 e a unidade zero."
+                      "misreads": [
+                        {
+                          "value": 8530,
+                          "feedback": "8.530 termina em 0. Ele é par."
+                        },
+                        {
+                          "value": 8305,
+                          "feedback": "8.305 é ímpar, mas há um maior. O 5 vale mais nas centenas."
+                        },
+                        {
+                          "value": 5803,
+                          "feedback": "5.803 começa com 5. Há uma carta maior."
+                        },
+                        {
+                          "value": 853,
+                          "feedback": "Em 853 faltou usar o zero."
+                        }
+                      ],
+                      "explanation": "Para ser ímpar, termina em 3 ou em 5. O maior é 8.503."
                     },
                     "representationTools": "math-board"
                   }
@@ -898,7 +1027,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Extremos",
+              "topic": "Maior e menor possível",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -934,8 +1063,8 @@
       "key": "mo.construtor.poligonos.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 94",
-        "description": "Resolver, conferir e explicar uma relação de poligonos.",
+        "title": "Linhas que saem do canto dourado",
+        "description": "Polígonos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1003,10 +1132,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um polígono convexo tem 5 lados. Em quantos triângulos ele se divide ao traçar todas as diagonais a partir de um vértice?",
+                    "prompt": "Uma figura tem 5 cantos. Do canto dourado saem linhas até os cantos que não são vizinhos dele. Quantos triângulos aparecem?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Ligue o ponto dourado aos cantos que não estão ao lado dele.",
+                      "Agora conte os pedaços, um por um, de um lado até o outro."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1014,10 +1143,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 3.0,
+                      "value": 3,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "De um vértice, a divisão produz n−2: 5−2=3."
+                      "misreads": [
+                        {
+                          "value": 2,
+                          "feedback": "2 é o número de linhas. Conte os pedaços."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "5 é o número de cantos."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "4 é um pedaço a mais. Conte de novo, um por um."
+                        }
+                      ],
+                      "explanation": "São sempre 2 a menos que o número de lados: 5 − 2 = 3."
                     },
                     "representationTools": "math-board"
                   }
@@ -1051,7 +1193,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Poligonos",
+              "topic": "Polígonos",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -1087,8 +1229,8 @@
       "key": "mo.construtor.poligonos.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 95",
-        "description": "Resolver, conferir e explicar uma relação de poligonos.",
+        "title": "Seis cantos, quantos triângulos?",
+        "description": "Polígonos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1156,10 +1298,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um polígono convexo tem 6 lados. Em quantos triângulos ele se divide ao traçar todas as diagonais a partir de um vértice?",
+                    "prompt": "Uma figura tem 6 cantos. Do canto dourado saem linhas até os cantos que não são vizinhos dele. Quantos triângulos aparecem?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Ligue o ponto dourado aos cantos que não estão ao lado dele.",
+                      "Agora conte os pedaços, um por um, de um lado até o outro."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1167,10 +1309,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 4.0,
+                      "value": 4,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "De um vértice, a divisão produz n−2: 6−2=4."
+                      "misreads": [
+                        {
+                          "value": 3,
+                          "feedback": "3 é o número de linhas. Conte os pedaços."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "6 é o número de cantos."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "5 é um pedaço a mais. Conte de novo, um por um."
+                        }
+                      ],
+                      "explanation": "São sempre 2 a menos que o número de lados: 6 − 2 = 4."
                     },
                     "representationTools": "math-board"
                   }
@@ -1204,7 +1359,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Poligonos",
+              "topic": "Polígonos",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -1240,8 +1395,8 @@
       "key": "mo.construtor.poligonos.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 96",
-        "description": "Resolver, conferir e explicar uma relação de poligonos.",
+        "title": "Diagonais de cinco cantos",
+        "description": "Resolver e conferir um problema sobre as diagonais de uma figura.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1309,10 +1464,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um polígono convexo tem 7 lados. Em quantos triângulos ele se divide ao traçar todas as diagonais a partir de um vértice?",
+                    "prompt": "Diagonal é a linha que liga dois cantos que não são vizinhos. Quantas diagonais tem esta figura de 5 cantos?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "De um canto saem 2 diagonais. Ligue também os outros cantos.",
+                      "A linha do canto 1 ao 3 é a mesma do 3 ao 1. Conte uma vez."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1320,10 +1475,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 5.0,
+                      "value": 5,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "De um vértice, a divisão produz n−2: 7−2=5."
+                      "misreads": [
+                        {
+                          "value": 10,
+                          "feedback": "10 conta cada diagonal duas vezes, uma em cada ponta."
+                        },
+                        {
+                          "value": 2,
+                          "feedback": "2 são as diagonais de um canto só. Há 5 cantos."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "Faltam diagonais. Olhe as que saem dos outros cantos."
+                        },
+                        {
+                          "value": 7,
+                          "feedback": "Alguma linha foi contada duas vezes."
+                        }
+                      ],
+                      "explanation": "De cada canto saem 2 diagonais: 5 × 2 = 10. Cada uma foi contada nas duas pontas: 10 ÷ 2 = 5."
                     },
                     "representationTools": "math-board"
                   }
@@ -1357,7 +1529,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Poligonos",
+              "topic": "Polígonos",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -1393,8 +1565,8 @@
       "key": "mo.construtor.poligonos.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 97",
-        "description": "Resolver, conferir e explicar uma relação de poligonos.",
+        "title": "Sete triângulos, quantos cantos?",
+        "description": "Polígonos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1462,10 +1634,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um polígono convexo tem 8 lados. Em quantos triângulos ele se divide ao traçar todas as diagonais a partir de um vértice?",
+                    "prompt": "Numa figura, as linhas que saem do canto dourado formaram 7 triângulos. Quantos cantos a figura tem?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Com 5 cantos aparecem 3 triângulos. Com 6 cantos, 4.",
+                      "Os triângulos são sempre 2 a menos que os cantos."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1473,10 +1645,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 6.0,
+                      "value": 9,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "De um vértice, a divisão produz n−2: 8−2=6."
+                      "misreads": [
+                        {
+                          "value": 7,
+                          "feedback": "7 é o número de triângulos. A pergunta quer os cantos."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "5 é 7 menos 2. A figura tem mais cantos do que triângulos."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "Com 8 cantos aparecem 6 triângulos."
+                        },
+                        {
+                          "value": 10,
+                          "feedback": "Com 10 cantos aparecem 8 triângulos."
+                        }
+                      ],
+                      "explanation": "Os triângulos são 2 a menos que os cantos: 9 − 2 = 7."
                     },
                     "representationTools": "math-board"
                   }
@@ -1510,7 +1699,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Poligonos",
+              "topic": "Polígonos",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -1546,8 +1735,8 @@
       "key": "mo.construtor.gavetas.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 98",
-        "description": "Resolver, conferir e explicar uma relação de gavetas.",
+        "title": "Três bolinhas, duas caixas",
+        "description": "Garantir no pior caso: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1615,10 +1804,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Você distribui 3 peças em 2 caixas. Qual é a menor quantidade que alguma caixa certamente terá, ou mais?",
+                    "prompt": "Guarde 3 bolinhas em 2 caixas. A caixa mais cheia deve ter o menor número possível. Quantas bolinhas ela terá?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Ponha uma bolinha em cada caixa. Quantas sobraram?",
+                      "Sobrou 1 bolinha. Ela entra em qualquer uma das caixas."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1626,10 +1815,15 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 2.0,
+                      "value": 2,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Se cada caixa tivesse no máximo uma, só caberiam 2 peças."
+                      "misreads": [
+                        {
+                          "value": 3,
+                          "feedback": "Uma caixa ficou com 3. Dá para ficar com menos."
+                        }
+                      ],
+                      "explanation": "Uma em cada caixa são 2. A terceira vai para uma delas: 2 bolinhas."
                     },
                     "representationTools": "math-board"
                   }
@@ -1663,7 +1857,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Gavetas",
+              "topic": "Garantir no pior caso",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -1699,8 +1893,8 @@
       "key": "mo.construtor.gavetas.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 99",
-        "description": "Resolver, conferir e explicar uma relação de gavetas.",
+        "title": "A caixa mais cheia",
+        "description": "Garantir no pior caso: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1768,10 +1962,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Você distribui 4 peças em 3 caixas. Qual é a menor quantidade que alguma caixa certamente terá, ou mais?",
+                    "prompt": "Guarde 7 bolinhas em 3 caixas. A caixa mais cheia deve ter o menor número possível. Quantas bolinhas ela terá?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Ponha uma em cada caixa e repita. Quantas sobram no fim?",
+                      "Com 2 em cada caixa já foram 6. Falta guardar 1."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1779,10 +1973,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 2.0,
+                      "value": 3,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Se cada caixa tivesse no máximo uma, só caberiam 3 peças."
+                      "misreads": [
+                        {
+                          "value": 4,
+                          "feedback": "Uma caixa ficou com 4. Dá para ficar com menos."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "Uma caixa ficou com 5. Dá para ficar com menos."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "Uma caixa ficou com 6. Dá para ficar com menos."
+                        },
+                        {
+                          "value": 7,
+                          "feedback": "Todas ficaram na mesma caixa. Dá para ficar com menos."
+                        }
+                      ],
+                      "explanation": "Com 2 em cada caixa cabem 6. A outra vai para uma delas: 3 bolinhas."
                     },
                     "representationTools": "math-board"
                   }
@@ -1816,7 +2027,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Gavetas",
+              "topic": "Garantir no pior caso",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -1852,8 +2063,8 @@
       "key": "mo.construtor.gavetas.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 100",
-        "description": "Resolver, conferir e explicar uma relação de gavetas.",
+        "title": "Treze bolinhas bem espalhadas",
+        "description": "Garantir no pior caso: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1921,10 +2132,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Você distribui 5 peças em 4 caixas. Qual é a menor quantidade que alguma caixa certamente terá, ou mais?",
+                    "prompt": "Guarde 13 bolinhas em 4 caixas. A caixa mais cheia deve ter o menor número possível. Quantas bolinhas ela terá?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Reparta por igual primeiro. Quantas cabem em cada caixa?",
+                      "Com 3 em cada caixa já foram 12. Falta guardar 1."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1932,10 +2143,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 2.0,
+                      "value": 4,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Se cada caixa tivesse no máximo uma, só caberiam 4 peças."
+                      "misreads": [
+                        {
+                          "value": 3,
+                          "feedback": "Com 3 em cada caixa cabem 12. São 13 bolinhas."
+                        },
+                        {
+                          "value": 13,
+                          "feedback": "Com 13, todas estão na mesma caixa. Dá para ficar com menos."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "Com 5 na mais cheia, outra caixa tem menos de 3. Dá para repartir melhor."
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "9 é 13 menos 4. Reparta as bolinhas entre as caixas."
+                        }
+                      ],
+                      "explanation": "Com 3 em cada caixa cabem 12. A outra vai para uma delas: 4 bolinhas."
                     },
                     "representationTools": "math-board"
                   }
@@ -1969,7 +2197,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Gavetas",
+              "topic": "Garantir no pior caso",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -2005,8 +2233,8 @@
       "key": "mo.construtor.gavetas.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 101",
-        "description": "Resolver, conferir e explicar uma relação de gavetas.",
+        "title": "Quinze crianças, sete dias",
+        "description": "Garantir no pior caso: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2074,10 +2302,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Você distribui 6 peças em 5 caixas. Qual é a menor quantidade que alguma caixa certamente terá, ou mais?",
+                    "prompt": "Há 15 crianças na sala. A semana tem 7 dias. Pelo menos quantas delas nasceram no mesmo dia da semana?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Espalhe as crianças pelos 7 dias, o mais igual que der.",
+                      "Com 2 em cada dia já foram 14. Falta 1 criança."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2085,10 +2313,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 2.0,
+                      "value": 3,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Se cada caixa tivesse no máximo uma, só caberiam 5 peças."
+                      "misreads": [
+                        {
+                          "value": 2,
+                          "feedback": "Com 2 em cada dia são só 14 crianças. São 15."
+                        },
+                        {
+                          "value": 7,
+                          "feedback": "7 é o número de dias da semana."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "8 é 15 menos 7. Reparta as crianças entre os dias."
+                        },
+                        {
+                          "value": 15,
+                          "feedback": "Todas no mesmo dia pode acontecer, mas não é certeza."
+                        }
+                      ],
+                      "explanation": "Com 2 em cada dia da semana são 14 crianças. A outra repete um dia: 3."
                     },
                     "representationTools": "math-board"
                   }
@@ -2122,7 +2367,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Gavetas",
+              "topic": "Garantir no pior caso",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -2186,7 +2431,7 @@
           },
           {
             "key": "transferir",
-            "statement": "Aplicar a relação em um caso diferente e justificar por fala, desenho ou escrita.",
+            "statement": "Registrar a resposta e observar a devolutiva para revisar a estratégia.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -2243,10 +2488,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Antes de montar, as peças têm, respectivamente, 5, 1, 6 unidades. Quantas unidades há ao todo? Conte todas as camadas.",
+                    "prompt": "Este molde dobrado vira um cubo. O 1 fica no chão. Que número fica do lado oposto ao 1?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Os vizinhos do 1 viram paredes. Quais números encostam nele?",
+                      "Dobre até o fim e veja quem virou a tampa."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2254,135 +2499,121 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 12.0,
+                      "value": 3,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Some as células de cada peça. O alvo completo tem 3×2×2=12 unidades."
+                      "misreads": [
+                        {
+                          "value": 4,
+                          "feedback": "O 4 encosta no 1. Vizinho não fica do lado oposto."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "O 5 encosta no 1. Ele vira uma parede do cubo."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "O 6 encosta no 1. Ele vira uma parede do cubo."
+                        }
+                      ],
+                      "explanation": "O 2, o 4, o 5 e o 6 encostam no 1 e viram paredes. O 3 fecha o cubo por cima, do lado oposto ao 1."
                     },
                     "representationTools": "math-board",
                     "figure": {
                       "kind": "illustration",
-                      "title": "As unidades de cada peça",
-                      "description": "Cada quadradinho desenhado representa uma unidade. As peças estão separadas para contar sem repetir nenhuma.",
+                      "title": "Observe o desenho",
+                      "description": "Molde de cubo em forma de cruz. Na fileira do meio estão 4, 1, 2 e 3. O 5 fica em cima do 1, e o 6, embaixo do 1.",
                       "width": 800,
-                      "height": 440,
+                      "height": 348,
                       "elements": [
                         {
-                          "shape": "text",
-                          "origin": [35, 65],
-                          "text": "Peça 1",
-                          "size": 22,
-                          "color": "ink"
-                        },
-                        {
                           "shape": "rect",
-                          "origin": [35, 85],
-                          "width": 25,
-                          "height": 25,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [63, 85],
-                          "width": 25,
-                          "height": 25,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [91, 85],
-                          "width": 25,
-                          "height": 25,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [119, 85],
-                          "width": 25,
-                          "height": 25,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [147, 85],
-                          "width": 25,
-                          "height": 25,
+                          "origin": [304.0, 30],
+                          "width": 96,
+                          "height": 96,
                           "color": "teal",
                           "outline": true
                         },
                         {
                           "shape": "text",
-                          "origin": [290, 65],
-                          "text": "Peça 2",
-                          "size": 22,
+                          "origin": [341.4, 91.3],
+                          "text": "5",
+                          "size": 38,
                           "color": "ink"
                         },
                         {
                           "shape": "rect",
-                          "origin": [290, 85],
-                          "width": 25,
-                          "height": 25,
-                          "color": "amber",
+                          "origin": [208.0, 126],
+                          "width": 96,
+                          "height": 96,
+                          "color": "teal",
                           "outline": true
                         },
                         {
                           "shape": "text",
-                          "origin": [545, 65],
-                          "text": "Peça 3",
-                          "size": 22,
+                          "origin": [245.4, 187.3],
+                          "text": "4",
+                          "size": 38,
                           "color": "ink"
                         },
                         {
                           "shape": "rect",
-                          "origin": [545, 85],
-                          "width": 25,
-                          "height": 25,
-                          "color": "blue",
+                          "origin": [304.0, 126],
+                          "width": 96,
+                          "height": 96,
+                          "color": "teal",
                           "outline": true
                         },
                         {
-                          "shape": "rect",
-                          "origin": [573, 85],
-                          "width": 25,
-                          "height": 25,
-                          "color": "blue",
-                          "outline": true
+                          "shape": "text",
+                          "origin": [341.4, 187.3],
+                          "text": "1",
+                          "size": 38,
+                          "color": "ink"
                         },
                         {
                           "shape": "rect",
-                          "origin": [601, 85],
-                          "width": 25,
-                          "height": 25,
-                          "color": "blue",
+                          "origin": [400.0, 126],
+                          "width": 96,
+                          "height": 96,
+                          "color": "teal",
                           "outline": true
                         },
                         {
-                          "shape": "rect",
-                          "origin": [629, 85],
-                          "width": 25,
-                          "height": 25,
-                          "color": "blue",
-                          "outline": true
+                          "shape": "text",
+                          "origin": [437.4, 187.3],
+                          "text": "2",
+                          "size": 38,
+                          "color": "ink"
                         },
                         {
                           "shape": "rect",
-                          "origin": [657, 85],
-                          "width": 25,
-                          "height": 25,
-                          "color": "blue",
+                          "origin": [496.0, 126],
+                          "width": 96,
+                          "height": 96,
+                          "color": "teal",
                           "outline": true
                         },
                         {
+                          "shape": "text",
+                          "origin": [533.4, 187.3],
+                          "text": "3",
+                          "size": 38,
+                          "color": "ink"
+                        },
+                        {
                           "shape": "rect",
-                          "origin": [685, 85],
-                          "width": 25,
-                          "height": 25,
-                          "color": "blue",
+                          "origin": [304.0, 222],
+                          "width": 96,
+                          "height": 96,
+                          "color": "teal",
                           "outline": true
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [341.4, 283.3],
+                          "text": "6",
+                          "size": 38,
+                          "color": "ink"
                         }
                       ]
                     }
@@ -2407,11 +2638,10 @@
                   "interaction": {
                     "version": 1,
                     "kind": "pieces",
-                    "prompt": "Cubra o alvo com todas as peças, sem sobreposição e sem espaços vazios.",
+                    "prompt": "Complete o bloco com as peças 2 e 3. Nenhum lugar pode ficar vazio.",
                     "hints": [
-                      "Procure os cantos e as bordas do alvo.",
-                      "Compare a peça escolhida em outra orientação.",
-                      "Nos sólidos, confira também uma vista diferente antes de concluir."
+                      "Comece pela peça maior. Ela só cabe de um jeito.",
+                      "A Peça 3 fica na direita e no fundo de cima. A Peça 2 fecha o lugar que sobrar."
                     ],
                     "config": {
                       "challenge": {
@@ -2534,24 +2764,40 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Duas construções diferentes podem ter a mesma vista de frente? Mostre um exemplo e diga qual outra informação ajudaria a distingui-las.",
+                    "prompt": "Uma peça está com a ponta vermelha para a direita. Ela dá meia volta. Para onde a ponta aponta agora?",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Meia volta são 2 quartos de volta. Dê o primeiro.",
+                      "Depois de 1 quarto, a ponta está para baixo. Gire mais 1 quarto."
                     ],
-                    "kind": "justification",
+                    "kind": "choice",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Para baixo"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Para a direita"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Para a esquerda"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Para cima"
+                        }
+                      ]
                     },
                     "solution": {
-                      "sampleResponse": "Sim. Uma fileira de dois cubos e duas fileiras idênticas colocadas uma atrás da outra têm a mesma vista frontal de altura um. Uma vista superior ou lateral pode revelar a profundidade.",
-                      "rubric": [
-                        "Constrói ou descreve dois exemplos válidos.",
-                        "Confere a mesma projeção frontal.",
-                        "Aponta uma informação que distingue os exemplos."
-                      ],
-                      "explanation": "Sim. Uma fileira de dois cubos e duas fileiras idênticas colocadas uma atrás da outra têm a mesma vista frontal de altura um. Uma vista superior ou lateral pode revelar a profundidade."
+                      "answerId": "opcao-3",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Para baixo é só 1 quarto de volta. Meia volta gira mais.",
+                        "opcao-2": "Para a direita é como ela estava no começo.",
+                        "opcao-4": "Para cima são 3 quartos de volta. Meia volta gira menos."
+                      },
+                      "explanation": "Meia volta são 2 quartos: da direita para baixo e de baixo para a esquerda."
                     },
                     "representationTools": "math-board"
                   }

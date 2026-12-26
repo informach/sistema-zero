@@ -8,7 +8,12 @@
     "slug": "educacao-financeira-construtor-basico",
     "title": "Educação financeira • Construtor • Básico",
     "description": "Autoria Sistema Zero. Preparação e retomadas com dificuldade relativa à faixa. Importação cria rascunhos; publicação é uma etapa distinta.",
-    "curriculumFramework": null
+    "curriculumFramework": null,
+    "learner": {
+      "title": "A Barraca da Turma",
+      "invitation": "Monte o caixa, escolha o pacote e faça o dinheiro chegar até a meta.",
+      "label": "Educação financeira · 1 de 3"
+    }
   },
   "activities": [
     {

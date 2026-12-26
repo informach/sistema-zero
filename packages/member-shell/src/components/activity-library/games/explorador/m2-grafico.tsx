@@ -9,18 +9,8 @@ import { type CSSProperties, type ReactNode, useState } from 'react'
 import { cn } from '../../../../lib/cn'
 import { CriancaCorpo } from '../faisca-arte'
 import { useFaiscaDrag } from '../faisca-game-kit'
-import {
-  BALOO,
-  Cartas,
-  maiuscula,
-  NUNITO,
-  Pergunta,
-  palavra,
-  palavraF,
-  TINTA,
-  useTreme,
-  VERDE,
-} from './m2-comum'
+import { BALOO, Cartas, maiuscula, palavra, palavraF, TINTA, useTreme, VERDE } from './m2-comum'
+import { usePedidoDaVez } from './pedido-da-vez'
 import type { ExploradorGameProps } from './tipos'
 
 /**
@@ -300,6 +290,11 @@ function Colunas({
   const diferenca = marks.has('diferenca') && prontos
   const versus = config.versus ?? 1
   const ganhou = contagem.indexOf(Math.max(...contagem))
+  usePedidoDaVez(
+    prontos
+      ? `Qual fruta ganhou? Ela tem quantos votos a mais que a ${NOME_FRUTA[fruits[versus] ?? 'banana']}?`
+      : null,
+  )
 
   function levar(voto: number, coluna: number) {
     if (disabled || play.placed[voto] !== null) return
@@ -316,7 +311,7 @@ function Colunas({
     onSay(
       falta
         ? `Isso! ${falta === 1 ? 'Falta um voto' : `Faltam ${palavra(falta)} votos`}.`
-        : `Pronto! Qual fruta ganhou? Por quantos votos a mais que a ${NOME_FRUTA[fruits[versus] ?? 'banana']}?`,
+        : 'Pronto! O gráfico está cheio.',
     )
   }
   function tocaColuna(coluna: number) {
@@ -431,20 +426,14 @@ function Colunas({
         </div>
         <div className="flex flex-col items-center gap-3 @min-[48rem]:w-[330px]">
           {prontos ? (
-            <>
-              <Pergunta className="text-center">
-                Qual fruta ganhou? Ela tem quantos votos a mais que a{' '}
-                {NOME_FRUTA[fruits[versus] ?? 'banana']}?
-              </Pergunta>
-              <Cartas
-                options={config.options ?? []}
-                value={play.answer}
-                disabled={disabled}
-                marks={marks}
-                onPick={(answer) => onDecide?.({ ...play, answer })}
-                className="@min-[48rem]:max-w-[300px]"
-              />
-            </>
+            <Cartas
+              options={config.options ?? []}
+              value={play.answer}
+              disabled={disabled}
+              marks={marks}
+              onPick={(answer) => onDecide?.({ ...play, answer })}
+              className="@min-[48rem]:max-w-[300px]"
+            />
           ) : (
             <div className="grid w-full grid-cols-3 gap-3 @min-[48rem]:grid-cols-2">
               {votes.map((vote, voto) => {
@@ -537,12 +526,6 @@ function Pictograma({ config, play, disabled, marks, onPlay }: ExploradorGamePro
               style={{ color: VERDE.texto }}
             >
               Frutas da turma
-            </span>
-            <span
-              className="text-[18px] leading-[1.15] font-black @min-[40rem]:text-[22px] @min-[40rem]:leading-normal"
-              style={{ color: TINTA }}
-            >
-              Na turma, {picto.children} crianças escolheram {NOME_FRUTA[fruta]}.
             </span>
           </div>
           <div
@@ -823,9 +806,6 @@ function Tabela({
           ) : null}
         </div>
         <div className="flex flex-col items-center gap-3 @min-[48rem]:w-[300px] @min-[48rem]:gap-4">
-          <Pergunta className="text-center text-[22px] @min-[48rem]:text-[26px]">
-            Quantas escolheram {table.columns[table.ask] ?? 'bola'}?
-          </Pergunta>
           <Cartas
             options={config.options ?? []}
             value={play.answer}
@@ -851,26 +831,14 @@ export function GraficoCartao({ config }: Readonly<{ config: FaiscaGameConfigOf<
   const descricao = table.columns
     .map((item, j) => `${maiuscula(item)}: ${table.girls[j]} meninas e ${table.boys[j]} meninos.`)
     .join(' ')
-  const pergunta = `Quantas crianças escolheram ${table.columns[table.ask] ?? 'bola'}?`
   return (
     <svg
       role="img"
       aria-label={`Tabela. ${descricao}`}
-      viewBox="0 0 1104 262"
+      viewBox="0 37 1104 225"
       className="h-auto w-full"
     >
-      <rect x="0" y="0" width="1104" height="262" rx="22" fill="#f3faf6" />
-      <text
-        x="552"
-        y="40"
-        textAnchor="middle"
-        fontFamily={NUNITO}
-        fontWeight="900"
-        fontSize="28"
-        fill={TINTA}
-      >
-        {pergunta}
-      </text>
+      <rect y="37" width="1104" height="225" rx="22" fill="#f3faf6" />
       {table.columns.map((item, j) => (
         <g key={item}>
           <rect x={x0 + j * 150} y="62" width="140" height="66" rx="12" fill="#e4f4ea" />

@@ -75,12 +75,17 @@ function numberAt(options: readonly FaiscaCardOption[], value: number): number |
 
 // ── E09 A balança dos pesos escondidos ──────────────────────────────────────────────────────
 
-/** O que fica escondido no prato da esquerda: sacos (R1), melões (R2), bolas (R3). */
+/** O que fica escondido no prato da esquerda: sacos (R1), melancias (R2), bolas (R3). */
 export const EXPLORADOR_PESOS_HIDDEN = ['saco', 'melao', 'bola'] as const
 type Escondido = (typeof EXPLORADOR_PESOS_HIDDEN)[number]
 const ESCONDIDO: Record<Escondido, { um: string; varios: string; num: string; os: string }> = {
   saco: { um: 'saco', varios: 'sacos', num: 'num saco', os: 'Os sacos são iguais' },
-  melao: { um: 'melão', varios: 'melões', num: 'num melão', os: 'Os melões são iguais' },
+  melao: {
+    um: 'melancia',
+    varios: 'melancias',
+    num: 'numa melancia',
+    os: 'As melancias são iguais',
+  },
   bola: { um: 'bola', varios: 'bolas', num: 'numa bola', os: 'As bolas são iguais' },
 }
 
@@ -212,12 +217,15 @@ const pesos = defineExplorador(
         if (play.pan === solution.answer) return xok(solution.explanation, summary)
         if (play.pan === per && config.count > 1)
           return xnotYet(
-            `${Extenso(per)} é um ${nome.um} só. São ${extenso(config.count)}!`,
+            `${Extenso(per)} laranjas equilibram uma melancia só. Quantas melancias há no prato?`,
             summary,
             [`escondido-${config.count - 1}`],
           )
         if (play.pan < solution.answer)
-          return xnotYet(`Ainda pende para os ${nome.varios}. Ponha mais laranjas.`, summary)
+          return xnotYet(
+            'O lado das melancias ainda está mais pesado. Ponha mais laranjas.',
+            summary,
+          )
         return xnotYet('Passou! Agora o lado das laranjas desceu.', summary)
       }
       const [left, right] = play.taken
@@ -681,13 +689,13 @@ const cobrir = defineExplorador(
       if (config.stage === 'desenho') {
         const figures = config.figures ?? []
         if (play.pick === null)
-          return xnotYet('Toque em Esta embaixo da figura que ocupa mais lugar.', 'Sem escolha.')
+          return xnotYet('Toque no nome da figura que ocupa mais lugar.', 'Sem escolha.')
         const chosen = figures[play.pick]
         const other = figures[1 - play.pick]
         const summary = `Escolheu a ${chosen?.name ?? ''}; contou ${play.counted.length} quadradinhos.`
         if (play.pick === solution.answer) return xok(solution.explanation, summary)
         return xnotYet(
-          `A ${chosen?.name} parece maior, mas conte os quadradinhos: ela tem ${chosen?.cells.length}, a ${other?.name} tem ${other?.cells.length}.`,
+          `A ${chosen?.color} parece maior, mas conte os quadradinhos: ela tem ${chosen?.cells.length}, a ${other?.color} tem ${other?.cells.length}.`,
           summary,
           ['contar', `figura-${play.pick}`],
         )

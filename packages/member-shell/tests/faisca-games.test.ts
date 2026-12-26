@@ -21,7 +21,7 @@ test('os 13 jogos da Faísca jogam até o fim só com toques, num DOM isolado', 
     ])
     const output = `${out}${err}`.slice(-16_000)
     expect(code, output).toBe(0)
-    expect(output).toMatch(/\b7 pass\b/)
+    expect(output).toMatch(/\b8 pass\b/)
     expect(output).toMatch(/\b0 fail\b/)
   } finally {
     clearTimeout(timer)

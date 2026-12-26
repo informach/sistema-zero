@@ -4,49 +4,36 @@
 
 `MoldaHostAdapter.modelMarks?: MoldaModelMarks` (`list`/`remove`/`resolve`, o contrato do Pinta) e
 `state/modelMarks.ts` (`useMoldaModelMarks`, cópia por valor do `usePintaDrawingMarks`): lê uma vez
-por galeria montada, esconde os tirados em TODA faixa (`GalleryScreen`: `allAssets` é tudo o que o
-aparelho tem, `assets` o que a galeria mostra; nomes e avisos de leitura usam `allAssets`), apaga de
+por galeria montada, esconde os tirados em TODA faixa (`GalleryScreen`: `todas` é tudo o que o
+aparelho tem, `assets` o que a galeria mostra; nomes e avisos de leitura usam `todas`), apaga de
 vez os vencidos pelo relógio do servidor e aplica o nome novo (`normalizeAssetName` +
-`uniqueAssetName`). Com as marcas, o "Tirar daqui" da Faísca grava a marca e o modelo fica no
+`uniqueAssetName`). Com as marcas, o "Tirar daqui" grava a marca e o modelo fica no
 aparelho; sem elas, apaga como antes. O host (member-shell) só passa na criança do Kids. O nome que
 o responsável escolhe passa pelo `moldaModelName` do core (corta em 48; o Molda recusa acima):
 `core/moldaModelNameParity.test.ts`. Testes: o bloco "as marcas do host" de
-`faiscaModelsGalleryUi.test.tsx`.
+`gallery/galeria-de-modelos.test.tsx`.
 
-## A galeria "Meus modelos" da Faísca (19/12/2026)
+## A galeria "Meus modelos" (25/12/2026)
 
-Canvas "Galerias do Pensa e do Molda da Faísca (5–6 anos): proposta"
-(https://claude.ai/artifact/TmELwfP542pUUGdqGHYSGA); decisões dela: aceitas todas as recomendações
-(Textura, Céu e Configurar modelo saem da Faísca; galeria "Meus modelos", modelo novo `meu-modelo`;
-"Tirar daqui" guarda 30 dias com as marcas do host, lote 3). Só a Faísca muda.
-- **Onde:** com `bandVisual === 'faisca'` a `GalleryScreen` troca as faixas pela
-  `gallery/faisca/FaiscaModelsGallery.tsx`, carregada SOB DEMANDA (cópia por valor da galeria do
-  Pinta da Faísca; o Molda não importa o Pinta). Leitura, criação, nuvem, caixa do responsável e o
-  `RecoveryNotice` (`avisos`) seguem na `GalleryScreen`. CSS `.mld-fxg-*` no fim do `molda.css` (o
-  arranjo `.pin-fx-*` do Pinta na cor do Molda, sem camada, `[data-molda-theme]`), sobre as peças
-  `fx-*` de `@sistemazero/ui/faixa-faisca.css` (o playground passou a importar).
-- **Tela:** "Meus modelos" com o Ouvir da página (nunca nome de modelo), o selo de guardar e os
-  Apoios (`FaiscaApoios`, que saiu da barra da oficina para `faisca/FaiscaApoios.tsx`); o Zappy;
-  "Continuar" (o mais novo por `updatedAt`); "Montar" (cria `meu-modelo[-N]` e abre a mesa, sem
-  janela; `newModelIntent.mark` como o "Criar novo") e "Começar de um modelo"
-  (`FaiscaModelosDialog`: os 6 de `templates/catalog.ts` com a miniatura isométrica; escolher =
-  `createFromTemplate` com `uniqueAssetName(suggestedName)` e abre, sem a tela do nome); "Cenários"
-  fica com a regra de sempre (`onOpenCenarios`); "Abrir o Estúdio" sai. Ladrilhos 4:3, "Ver mais
-  modelos" depois de 6.
-- **Ladrilho:** a miniatura inteira (`ProgressiveThumb fit="contain"`: a foto é 256 x 160 e o
-  `cover` cortava os lados), selo "Modelo" ou "Outra criação" (textura e céu), o nome por
-  `core/displayName.ts` (`displayModelName`: hífen vira espaço, acento só nas palavras da
-  plataforma) com o Ouvir da voz do APARELHO, segurar 550 ms diz o nome, "⋯" com "Fazer uma cópia"
-  (`gallery.duplicate`) e "Tirar daqui" (Desfazer 6 s; ao vencer chama `onRemove`, hoje
-  `gallery.remove`).
-- **Estados:** espera ("Buscando seus modelos"), primeira vez, leitura que falha ("Tentar de novo",
-  "Montar mesmo assim") e o modelo do responsável ("Chegou um modelo que um adulto mandou para
-  você.", com "Ver" no primeiro que entrou; nas outras faixas o toast de sempre).
-- A oficina da Faísca diz "Voltar para Meus modelos" e a festa "Meus modelos"
-  (`FAISCA_SCENE_COPY.bar.backFaisca`/`party.galleryFaisca`, só com `band === 'faisca'`).
-- Testes: `gallery/faisca/faiscaModelsGalleryUi.test.tsx`, `core/displayName.test.ts`; ajustados
-  `GalleryScreen.faisca.test.tsx`, `MoldaApp.test.tsx` (galeria por faixa) e
-  `FaiscaSceneWorkshop.test.tsx`.
+Uma só nas sete faixas, com as peças do design system: `gallery/galeria-de-modelos.tsx` monta a
+`Galeria` de `@sistemazero/ui/kids/galeria` (a mesma do Estúdio, do Pinta e do Pensa). O que cada
+faixa mostra sai de `regrasDaGaleria('molda', faixa)`; sem faixa (Família, Escola, playground) vale
+o Realizador. As galerias próprias da Faísca e do Explorador e os cartões e janelas antigos saíram.
+- `GalleryScreen.tsx` só liga: lê o acervo, as marcas e o tipo de abertura. `comecar-um-modelo.tsx`
+  são as perguntas (o que, tamanho ou céu, nome, os prontos); `criar-um-modelo.tsx` grava e abre;
+  `trazer-um-modelo.tsx` + `ler-arquivo.ts` trazem um arquivo; `baixar-tudo.tsx` faz o pacote;
+  `criacoes-que-nao-abriram.tsx` baixa a cópia do que não abriu; `envios-do-adulto.ts` recebe a
+  caixa do responsável; `nomes.ts` mostra e guarda o nome (na tela "Casa da praia" até o Explorador;
+  guardado `casa-da-praia`).
+- Do Construtor em diante, "Modelo" abre a oficina na hora com o nome `minha-criacao`; a pergunta
+  do nome aparece em "Mais opções para começar", na textura, no céu e nos modelos prontos.
+- Leitura que falha com a lista vazia mostra o erro, nunca a primeira vez. A criação que sumiu é
+  dita na galeria em todas as faixas.
+- "Trazer um arquivo" e "Baixar tudo" aparecem só do Construtor (baixar) e do Inventor (trazer) em
+  diante. "Usar num jogo" (Explorador) explica e abre o Estúdio; não envia o modelo.
+- Testes: `gallery/galeria-de-modelos.test.tsx` e `gallery/nomes.test.ts`; as telas em navegador, em
+  `community-kids/tests/galerias-de-verdade-browser.mjs`. Nos e2e daqui, criar passa por
+  `e2e/criar.ts` e o cartão se acha por "Abrir <nome>".
 
 ## ⭐ O Molda do Visionário (18/12/2026)
 
@@ -495,8 +482,8 @@ em `components/editor/scene/faisca/` (`FaiscaSceneWorkshop` + `FaiscaSceneBar`, 
 - **Adapter e chrome (dados):** `MoldaHostAdapter.renderPlatformListen?({textos, rotulo})` (a voz do
   Zappy; sem ele, um Ouvir com a voz do aparelho), `MoldaHostAdapter.guardianInbox?: {list, ack}`
   e `MoldaHostChrome.askHelp?: {href, label, onNavigate?} | null`. O Zappy é `/zappy/happy.webp`.
-- **Galeria:** na Faísca saem "Importar projeto" e "Baixar tudo". Em qualquer faixa, com
-  `guardianInbox`, cada envio entra pelo MESMO caminho do "Importar projeto"
+- **Galeria:** na Faísca saem "Trazer um arquivo" e "Baixar tudo". Em qualquer faixa, com
+  `guardianInbox`, cada envio entra pelo MESMO caminho do "Trazer um arquivo"
   (`restoreBackupFile`, que agora devolve `{ok, message}`), só o que entrou recebe `ack` e há um
   aviso só: "Chegou uma criação do seu responsável.". Uma montagem nunca importa o mesmo id duas
   vezes.
@@ -560,7 +547,7 @@ mudou (o `band` padrão é `faisca`). Partes só do Explorador: `faisca/Explorad
 - **Ver de 3 jeitos:** `exploradorThumbnails(doc)` (puro, sem GPU) desenha frente (x, y), lado
   (a vista `right`: −z para a direita) e cima (x, z para baixo) pelos limites de verdade de cada
   peça (`scenePieceBounds`); bola = elipse, resto = retângulo; ordem de pintor por vista.
-- **Galeria:** no Explorador também saem "Importar projeto" e "Baixar tudo" (`adultFiles`).
+- **Galeria:** no Explorador também saem "Trazer um arquivo" e "Baixar tudo" (`adultFiles`).
 - **Testes:** `faisca/ExploradorSceneWorkshop.test.tsx` (barra/trilho, Mexer/Olhar travando,
   vistas no probe, 3 jeitos, Mover assentando, Tamanho, Girar, cópia/cores, um desfazer cada),
   `faisca/exploradorScene.test.ts` (casas, onde está, passos, miniaturas, frases), o gate em
@@ -634,7 +621,7 @@ cada ação = UM `run` = um desfazer), `faisca/ConstrutorSceneParts.tsx` (só de
 - **Frases:** dizem o nome que a criança deu, com o artigo pelo nome (`artigoDoNome`: listas e o
   fim da palavra). Frase com texto da criança (`phrase.own`) NUNCA vai para a voz da plataforma
   (`renderPlatformListen`): o Zappy usa a voz do aparelho nela.
-- **Galeria:** com o passo B, no Construtor sai só o "Importar projeto"; o "Baixar tudo" fica.
+- **Galeria:** com o passo B, no Construtor sai só o "Trazer um arquivo"; o "Baixar tudo" fica.
 - **Testes:** `faisca/ConstrutorSceneWorkshop.test.tsx` (gate, barra sem Pintar/Animar, nome,
   Olhar com a mesa presa nas paradas + travas, vistas, mapa e crescimento da mesa, tamanho e ×2 com Prever, giros e
   encaixe, grupo/olho/cadeado, boneco/Medir no probe, 2 vistas, versões e imagem, Plano, Conferir,
@@ -967,7 +954,7 @@ Revisão de publicação: `docs/plans/2026-10-18-molda-release-full-review.md`.
 
 ## Arquivos de projeto e modelos 3D — 18/10/2026
 
-- A galeria organiza os projetos. **Importar projeto**, no cartão inferior, abre o arquivo
+- A galeria organiza os projetos. **Trazer um arquivo**, no cartão inferior, abre o arquivo
   `.molda.json` ou o pacote `.zip` do Molda, criando cópias independentes.
 - Modelos GLB/glTF, OBJ e Blockbench entram por **Trazer 3D**, dentro da oficina. Seus painéis
   mantêm a revisão, a confirmação da troca e o desfazer. Não há importação de modelos na galeria.
@@ -1064,7 +1051,7 @@ discordam por construção. **No Estúdio a mesma técnica é segura** porque l�
 FIXA (`h-72` = 288px) e o reservado casa com ela — por isso a regra do `studio.css` FICA.
 
 ⭐ **Não se perdeu otimização:** o custo real é pintar o canvas da miniatura, e isso já é
-preguiçoso por `IntersectionObserver` (`useNearViewport` no `AssetCard`, `paint={near}`). O que o
+preguiçoso por `IntersectionObserver` (a miniatura da galeria só pinta perto da tela). O que o
 `content-visibility` poupava a mais era o layout de meia dúzia de nós.
 
 > Sempre consulte o Context7 (docs atualizadas) antes de mexer em lib/framework, e use
@@ -1115,7 +1102,7 @@ borda, balde, cores extras, e o "Vestir a peça"), `state/` (persistência Index
 namespace, em memória, galleryStore, editorStore, sessionStore), `viewport/` (o palco three.js
 com o atlas, a prévia PMREM do céu, a prévia caixa + bola da textura), `export/` (JSON, PNG, GLB
 e RGBE PRÓPRIOS, `modelGlb`, `skyHdr`, `texturePng`, `studioLibrary` com lista + export dos
-três tipos, `zip` + `backupFile` do "Baixar tudo"/"Importar projeto"), `templates/` (os modelos
+três tipos, `zip` + `backupFile` do "Baixar tudo"/"Trazer um arquivo"), `templates/` (os modelos
 prontos), `assets/` (face pura), `components/` (MoldaApp, galeria completa com o `TemplatePicker`,
 casca do editor, a bancada do modelo com MONTAR e PINTAR + "Vestir com textura" + "Baixar .glb";
 o céu com presets/sol/cores/nuvens/estrelas/exposição + "Baixar .hdr"; a textura com a folha de
@@ -1157,7 +1144,7 @@ O que ainda PENDE fora do pacote: o QA no kids `:3008` com dois perfis e o QA da
   peça, atlas cheio, acima do teto) fica FORA dos arquivos prontos mas DENTRO do backup. O céu
   custa ~0,5 s cada (render 1024×512): a galeria mostra "Preparando..." e a montagem cede a
   thread entre criações (`yieldBetween`). fflate sob demanda.
-- **"Importar projeto" é um botão inteligente** (`src/export/backupFile.ts`, `readMoldaBackupFile`,
+- **"Trazer um arquivo" é um botão inteligente** (`src/export/backupFile.ts`, `readMoldaBackupFile`,
   molde do leitor do Pinta): aceita o `.zip` OU o `.molda.json` solto; no ZIP lê por FAIXAS
   (diretório central, cabeçalho e só os bytes de `galeria.molda.json`, inflate em stream) e nunca
   carrega os `.glb`/`.hdr`; recusa criptografia, ZIP64, entrada duplicada e JSON acima de
@@ -1167,7 +1154,7 @@ O que ainda PENDE fora do pacote: o QA no kids `:3008` com dois perfis e o QA da
   `export/backupFile.test.ts` e os dois casos novos de `MoldaApp.test.tsx` (modelo pronto →
   editor; ZIP e JSON de volta). QA no playground (Chrome real): a grade dos 5 modelos, o carro
   criado do template no palco (10 peças, 320 triângulos, rodas em pé), o `.zip` do "Baixar tudo"
-  e o "Importar projeto" desse mesmo `.zip`.
+  e o "Trazer um arquivo" desse mesmo `.zip`.
 
 ## Textura + Vestir a peça (L5)
 
@@ -1385,7 +1372,7 @@ O que ainda PENDE fora do pacote: o QA no kids `:3008` com dois perfis e o QA da
   parâmetros. "Criar
   novo" em 3 passos (tipo → opções → nome), renomear (bloqueado com a criação ABERTA), duplicar,
   apagar (confirmação), "Baixar tudo" (`galeria.molda.json`, writer do envelope `molda-gallery`
-  v2; reader aceita v1 e v2) e "Importar projeto" (`importMoldaJson` nunca lança; aceita criação
+  v2; reader aceita v1 e v2) e "Trazer um arquivo" (`importMoldaJson` nunca lança; aceita criação
   solta).
 - Copy 100 % em `core/copy.ts`: pt-BR, SEM travessão, sem "etapa"/"curso-base" (os testes do
   kids varrem o `src/` dele; o Molda é `@source`, então as CLASSES entram, as strings não, mas a
@@ -1453,9 +1440,7 @@ typecheck:kids` + `bun run test:kids` na raiz.
   text-3xl md:text-4xl`, DENTRO da raiz rolável `flex min-h-0 flex-1 flex-col overflow-y-auto p-4
   sm:p-6` (a mesma do Pinta); o `<main>` próprio saiu (o host tem o dele). O **hover cortado** era
   o `.mld-pop` (translate -2px + scale 1.02) crescendo acima da borda de um `overflow-y-auto` sem
-  padding no topo: agora o `p-4` da raiz é a folga. `AssetCard` = `mld-panel mld-pop flex flex-col
-  gap-1 p-2` com miniatura `rounded-lg` (o molde do Pinta); grade `minmax(164px,1fr)`.
-  `Panel.tsx` ganhou `shrink-0` e as colunas direitas dos 3 editores `.mld-scroll-y` (gêmeo do
+  padding no topo: agora o `p-4` da raiz é a folga. `Panel.tsx` ganhou `shrink-0` e as colunas direitas dos 3 editores `.mld-scroll-y` (gêmeo do
   `.pin-scroll-y`). Teste estrutural em `MoldaApp.test.tsx` (header sem `bg-mld-surface`, dentro
   da raiz rolável, sem `<main>`).
 - **Volta ao Estúdio**: `MoldaHostAdapter.resyncToStudio` + `useStudioResync` (ver a seção da
@@ -1641,7 +1626,7 @@ código do Blockbench. Primeiro lote: guardas de formato, recuperação e benchm
   não depende de Web Locks. Primeira edição de legado preserva original em
   `molda:recovery:<id>`, contabilizado na quota e removido apenas ao excluir a criação.
   `read`, `loadRecovery` e `getReadIssues` expõem recuperação sem sanitizar o original.
-- `RecoveryNotice` mostra arquivos ilegíveis/futuros; download não passa pelo writer
+- `gallery/criacoes-que-nao-abriram.tsx` mostra arquivos ilegíveis/futuros; download não passa pelo writer
   corrente. `recoveryJson` mantém campos desconhecidos e codifica Uint8Array em base64;
   tipos não representáveis são recusados. Nunca emitir backup parcial silenciosamente.
 - A nuvem recebe `formatVersion` e bloqueia regressão de formato confirmado/reservado
@@ -3569,77 +3554,18 @@ Nada crítico; o que era real foi corrigido com teste que falha sem o conserto. 
   cabeçalho com dois `mr-auto`. Ficou para depois: a folha da malha que a aba prepara é uma ilha
   por face (balde de um triângulo só numa esfera convertida) e a pinça em cima da peça não dá zoom.
 
-## A galeria das telas-modelo e o chrome do host (11/09/2026)
+## O chrome do host (11/09/2026)
 
-A galeria virou o MESMO desenho da "Meus Jogos" do Estúdio e da galeria do Pinta (a imagem-modelo
-dela; plano `o-design-da-plataforma-composed-gray.md`, lote 8): três FAIXAS de borda a borda que
-rolam juntas dentro de `[data-mld-scroll-root]` (`.sz-tool-bands`, receitas de
-`@sistemazero/ui/tool-chrome.css`, que o kids e o playground importam; o Molda só roda nos dois).
-Âncoras de teste: `data-mld-band="creme|ceu|lilas"`.
-
-- **creme** (`<header>`): [menu][seta] + h1 `.sz-tool-title` + `.sz-tool-subtitle`; à direita a
-  pílula do selo (`status ?? account` em repouso), "Abrir o Estúdio" (pílula quieta, só com a posse)
-  e "Criar novo" (pílula primária, o `ref` de sempre). Linha 2 (`.sz-tool-toolbar mt-7`, só com
-  criações): os chips de tipo com ÍCONES DE LINHA (`KIND_ICONS` em `gallery/kinds.tsx`: cubo, grade,
-  sol com nuvem; "Todos" sem ícone; o rótulo é o PLURAL do tipo) e a busca (Esc limpa). ⚠️ A barra
-  de busca e chips DEIXOU de ser `sticky` (ela agora mora na faixa creme, que rola junto: é o
-  desenho do Pinta e do Estúdio). O `<input type=file>` do "Importar projeto" mora aqui, sempre
-  montado (o botão que o aciona fica no cartão lilás, que não existe carregando).
-- **céu**: `RecoveryNotice`, a grade `.sz-tool-grid` compartilhada (`<ul>` de sempre, com o mesmo
-  `aria-label`) com o cartão **"Nova criação"** como PRIMEIRO item (`<li data-mld-new-card>`); some
-  com busca ou filtro. ⚠️ O nome é DIFERENTE do "Criar novo" do cabeçalho de propósito: os e2e
-  (`scene-workshop*.spec.ts`) acham o botão do cabeçalho por `getByRole('button', { name: 'Criar
-  novo' })`, e o Playwright casa por PEDAÇO do nome. Os testes contam as criações por
-  `creations(grid)`, que pula o cartão novo. Galeria vazia: o recado e o cartão sozinho numa grade
-  (`div`, não lista; o botão "Começar minha primeira criação" saiu). Rodapé: o contador ("6
-  criações", "1 de 3") é o ÚNICO `role="status"` da galeria, montado sempre e vazio sem criações;
-  o "buscando" da nuvem sai dele quando o selo do host já o diz no cabeçalho.
-- **lilás** (sempre que a galeria carregou, INCLUSIVE vazia): `.sz-tool-cta-card` com o ladrilho
-  amarelo do cubo, "N criações guardadas na sua conta" (só com `account`) ou "neste aparelho", e o
-  arquivo das criações em pílulas creme: "Baixar tudo" (com criações; cancelar com o progresso,
-  como antes) e "Importar projeto". Os dois SAÍRAM do cabeçalho, como no Pinta. Textos novos em
-  `core/galleryShellCopy.ts` (o `copy.ts` é editado por mais de uma frente).
-- **Cartão** (`AssetCard`): `.sz-tool-card` (branco, 20px, sem borda aparente e sem o pulo do
-  `mld-pop`), o nome em cima (`.sz-tool-card-title`) com o `KindChip` ao lado, a miniatura na caixa
-  `.sz-tool-cover` 4:3 (é o botão que abre, com o `aria-label` de sempre) e as três ações de 44px
-  embaixo. A borda na cor do tipo (`KIND_BORDER_VAR`) saiu. `.mld-gallery-card` reserva 246 × 272.
-- **Chrome do host (lote 6b, lado do PACOTE)**: contrato de DADOS `core/hostChrome.ts`
-  (`MoldaHostChrome` = `menu`/`status`/`back`/`account`, todos `| null`; espelho estrutural do
-  `HostChrome` do kids e cópia por valor do do Pinta) e `components/hostChrome.tsx`
-  (`MoldaHostChromeProvider` + `useMoldaHostChrome`, exportados no `index.ts`; `HostMenuButton` =
-  `.sz-tool-btn-menu`, `HostBackLink` = `.sz-tool-back` com clique simples → `onNavigate` e
-  Ctrl/Cmd/meio para o navegador, `HostCloudStatus` com `variant="header"` = `.sz-tool-status` e
-  `variant="bar"` = a pílula pequena ao lado do `SaveBadge`: em repouso só a nuvem, com o nome no
-  `title`; aviso e erro escrevem na tinta do texto). A galeria usa os quatro; o `EditorTopBar`
-  (textura, céu e o modelo antigo) põe o menu ANTES do Voltar e o selo depois do "Salvo", e ignora
-  a seta e a conta. Sem Provider nada aparece. O lado do KIDS entrou junto da casca da oficina
-  (lote 6b): o `molda-client.tsx` embrulha o app no `MoldaHostChromeProvider`, a região viva fica
-  no host, e o `CloudSaveBadge`, o ramo `/molda` do `main-container.tsx` e a roupa `edge` do
-  `focus-mode-toggle.tsx` saíram. A barra da oficina nova (`SceneWorkshopBar`) desenha o menu e
-  o selo (ver a seção seguinte).
-- Playground: `?host=1` liga o chrome de mentira (menu que alterna, seta que loga, conta ligada e o
-  selo percorrendo os estados a cada 4 s) e `?tema=escuro` monta no escuro.
-- Medido no playground (1172 × 900, que é 1440 com o menu do kids): faixa creme de 274px, cartões
-  de 242 × 272, busca de 280 e "Criar novo" 135 × 40; escuro e 375px conferidos, sem rolagem
-  lateral. No celular a grade tem uma coluna (revisar no lote 9, como no Pinta).
-- Testes: `MoldaApp.test.tsx` §"galeria: o desenho das telas-modelo" (as três faixas na mesma raiz
-  rolável, o cartão, o cartão novo com nome próprio, os chips com ícone, os botões de cada lugar e
-  a galeria vazia) e `MoldaApp.hostChrome.test.tsx` (sem Provider, menu e seta antes do título, a
-  conta em repouso, a seta com Ctrl, o selo que vence a conta, e a barra do editor).
-
-
-### A galeria por faixa (11/12/2026)
-
-`GalleryScreen` pergunta `useCreatorGalleryBand()` (`@sistemazero/ui/creator-gallery-band`, que lê
-`creatorBandVisual` do core). Sem faixa e do Inventor em diante, nada muda. Nas três faixas o
-"Criar novo" do cabeçalho e o cartão "Nova criação" saem: o botão grande da abertura abre o MESMO
-`NewAssetDialog`. Faísca: o Zappy e o "Montar" enorme, a busca/filtros no "Procurar"
-(`<details>`), `AssetCard layout="block"` na `.sz-tool-grid--blocks`, com as três ações à vista
-embaixo do bloco (sem menu no cartão, como no Pinta). Explorador: a frase e o "Novo modelo", cartões de sempre. Construtor: "Na sua faixa:
-Intermediário", a mesma `<ul id="molda-gallery-grid">` com a classe `sz-tool-table` e as linhas
-`layout="row"` (miniatura, tipo, "Mudou …", as três ações), o "Ordenar" na linha 2 (ordena ANTES da
-paginação). O `SceneStart` (projetos da oficina de cenas) NÃO mudou. Testes: `MoldaApp.test.tsx`
-("a tela inicial por faixa").
+Contrato de DADOS `core/hostChrome.ts` (`MoldaHostChrome` = `menu`/`status`/`back`/`account`, todos
+`| null`; espelho estrutural do `HostChrome` do kids e cópia por valor do do Pinta) e
+`components/hostChrome.tsx` (`MoldaHostChromeProvider` + `useMoldaHostChrome`, exportados no
+`index.ts`). A galeria passa o alto inteiro à `Galeria`; os editores usam o menu e o selo
+(`HostCloudStatus`, ao lado do `SaveBadge`: em repouso só a nuvem, com o nome no `title`; aviso e
+erro escrevem na tinta do texto). O `EditorTopBar` (textura, céu e o modelo antigo) põe o menu ANTES
+do Voltar e ignora a seta e a conta. Sem Provider nada aparece. No Kids o `molda-client.tsx` embrulha
+o app no Provider e a região viva fica no host.
+- Playground: `?host=1` liga o chrome de mentira e `?tema=escuro` monta no escuro.
+- Testes: `MoldaApp.hostChrome.test.tsx`.
 
 ## A casca da oficina das telas-modelo (11/09/2026)
 
@@ -3711,14 +3637,4 @@ contêiner (o `opacity-100` é utilitária e vence o esmaecido do `.mld-tile`).
   recorta o que passa do pé dele). O "Mais ajustes do palco" é mais estreito no celular.
 - O erro de salvar encolhe com reticências (a frase inteira no `title` e na região viva): rígido,
   ele empurrava desfazer e refazer para fora da barra.
-- "Importar projeto" também aparece quando a galeria não carregou, junto do "Tentar de novo".
-- Testes: o e2e de layout ganhou a aba Animar (os movimentos cabem na tela em todo tamanho) e o
-  `MoldaApp.test.tsx`, a galeria que não carregou.
-
-## "Meus modelos" do Explorador (24/12/2026)
-
-- Galeria em `src/components/gallery/explorador/`, sobre as peças comuns de `@sistemazero/ui`; `nomes.ts` traz as
-  sugestões de nome.
-- "Tirar daqui" usa `state/modelMarks.ts` (30 dias, com `restored`).
-- "Usar num jogo" explica e abre o Estúdio; não envia o modelo.
-- Leitura que falha com a lista vazia mostra o erro, nunca "a primeira vez".
+- Testes: o e2e de layout ganhou a aba Animar (os movimentos cabem na tela em todo tamanho).

@@ -87,9 +87,9 @@ function montar(assets: PintaAsset[], chrome: PintaHostChrome | null) {
 
 async function abrirCom(nome: string, pronto: string): Promise<void> {
   await waitFor(() => {
-    expect(screen.getByRole('button', { name: new RegExp(`Abrir ${nome} \\(`) })).toBeTruthy()
+    expect(screen.getByRole('button', { name: `Abrir ${nome}` })).toBeTruthy()
   })
-  fireEvent.click(screen.getByRole('button', { name: new RegExp(`Abrir ${nome} \\(`) }))
+  fireEvent.click(screen.getByRole('button', { name: `Abrir ${nome}` }))
   await waitFor(() => {
     expect(screen.getByRole('button', { name: pronto })).toBeTruthy()
   })
@@ -171,7 +171,7 @@ describe('a moldura do Família no editor do Pinta', () => {
     await abrirCom('ceu', 'Meus desenhos')
     fireEvent.click(screen.getByRole('button', { name: 'Meus desenhos' }))
     await waitFor(() => {
-      expect(screen.getByRole('button', { name: /Abrir ceu \(/ })).toBeTruthy()
+      expect(screen.getByRole('button', { name: 'Abrir ceu' })).toBeTruthy()
     })
   })
 
@@ -212,7 +212,7 @@ describe('a moldura do Família no editor do Pinta', () => {
     })
     fireEvent.click(screen.getByRole('button', { name: 'Meus desenhos' }))
     await waitFor(() => {
-      expect(screen.getByRole('button', { name: /Abrir ceu-azul \(/ })).toBeTruthy()
+      expect(screen.getByRole('button', { name: 'Abrir ceu-azul' })).toBeTruthy()
     })
   })
 

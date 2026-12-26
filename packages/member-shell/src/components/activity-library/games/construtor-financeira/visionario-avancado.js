@@ -1,9 +1,10 @@
+import { libraryLearnerName } from '@sistemazero/core/activity-library/learner-names'
 import { M, mil, num } from './arquiteto-intermediario-calculos'
-import { EXPERIMENTOS_RA, METAS_RA } from './realizador-avancado-casos'
+import { EXPERIMENTOS_RA, FONTES_RA, METAS_RA } from './realizador-avancado-casos'
 import { EXPERIMENTOS_VA, METAS_VA } from './visionario-avancado-casos'
 import practice from './visionario-avancado-pratica.json'
 
-const { filmLines, quizVA, fontesVA } = practice
+const { filmLines, quizVA } = practice
 const roundVA = (x) => Math.round(x * 100) / 100
 export const stylesVA = `
 @media(max-width:740px){#library .trialKeys [data-do=readTestVI][aria-pressed=true]::after{content:"Parar"}}
@@ -151,7 +152,7 @@ const goalsArquiteto = {
   47: 18,
   48: 15,
 }
-const setVA = [1, 3, 4, 5, 8, 9, 10, 11, 12, 27, 15, 16, 17, 19, 21, 32, 37, 42, 23, 39]
+const setVA = [1, 3, 4, 5, 8, 9, 10, 11, 12, 27, 15, 16, 17, 19, 21, 32, 22, 36, 23, 39]
 const filmRoles = ['Grêmio estudantil', 'Direção da escola', 'Equipe da mostra']
 const filmBase = [60, 10, 90]
 export function filmData(book) {
@@ -365,6 +366,42 @@ export function investigationIndex(n) {
   // Só o Visionário avalia a investigação: os testes e as metas dos casos próprios (revisão de 22/12/2026).
   return EXPERIMENTOS_VA[n] ? EXPERIMENTOS_VA[n][1].indexOf(METAS_VA[n]) : 3
 }
+
+// Os recados do teste usam os números do caso de cada faixa: a meta e o cálculo vêm do próprio teste.
+export function pedidoDoTeste(n, testes, metas) {
+  if (!testes[n]) return 'Compare as condições. Escolha a fonte que esclarece a mudança e registre.'
+  const proprio = testes[n][7]?.pedido
+  if (proprio) return proprio
+  const naMeta = testes[n][5](metas[n])
+  return (
+    {
+      6: 'Procure o menor aporte que leva a ' + naMeta + ' ou mais.',
+      7: 'Procure a porcentagem de B que dá ' + naMeta + ', a mesma quantidade de A.',
+      26: 'Procure a diferença de R$ 0.',
+      44: 'Procure o primeiro mês em que a diferença é positiva.',
+    }[n] || 'Ajuste o teste para a condição da pergunta e registre.'
+  )
+}
+export function recadoDoTeste(n, testes, metas, x) {
+  const [, , , fmt, , fn, , textos] = testes[n],
+    meta = metas[n]
+  if (textos?.pedido) return x < meta ? textos.antes : textos.depois
+  if (n === 6)
+    return x < meta
+      ? 'Os quatro aportes ainda não cobrem a meta.'
+      : 'A meta foi atingida. Teste se um aporte menor também funciona.'
+  if (n === 7)
+    return 'B ficou com ' + fn(x) + '. Compare com ' + fn(meta) + ' de A e ajuste a porcentagem.'
+  if (n === 26)
+    return x < meta
+      ? 'O pagamento ficou abaixo do valor de hoje atualizado.'
+      : 'O pagamento superou o valor equivalente. Procure o ponto de igualdade.'
+  if (n === 44)
+    return x < meta
+      ? 'Os saldos ainda coincidem. Avance um mês.'
+      : 'Já existe diferença. Volte até encontrar o primeiro mês em que ela aparece.'
+  return 'Você testou ' + fmt(x) + '. Confira a condição pedida na pergunta e ajuste o valor.'
+}
 export function mountAdvanced({
   $,
   btn,
@@ -401,6 +438,7 @@ export function mountAdvanced({
   const goalsVA = mountAdultAdvanced
     ? { ...goalsArquiteto, ...METAS_RA }
     : { ...goalsArquiteto, ...METAS_VA }
+  const fontesVA = mountAdultAdvanced ? { ...practice.fontesVA, ...FONTES_RA } : practice.fontesVA
   const forecasts = games.map((g) => g.rounds[1].forecast)
   const vocab = [null, ...games.map((g) => g.words)]
   const evidenceSets = [null, ...games.map((g) => g.sources)]
@@ -603,12 +641,11 @@ export function mountAdvanced({
       }),
   })
   function finder() {
-    const macro = (i) =>
-      [23, 24, 38, 39, 40, 48].includes(i)
-        ? 3
-        : [15, 16, 17, 18, 19, 20, 21, 22, 30, 31, 32, 33, 34, 35, 36, 37, 41, 42, 46].includes(i)
-          ? 2
-          : 1
+    // As duas faixas têm jogos próprios (25/12/2026), então o tema de alguns números muda por faixa.
+    const variavel = adult ? [23, 24, 38, 39, 40] : [23, 24, 30, 38, 39, 40],
+      fixa = [15, 16, 17, 18, 19, 20, 21, 22, 31, 32, 33, 34, 35, 36, 41]
+    if (!adult) fixa.push(46)
+    const macro = (i) => (variavel.includes(i) ? 3 : fixa.includes(i) ? 2 : 1)
     vOpen(
       'finder',
       'Buscar no percurso',
@@ -754,7 +791,7 @@ export function mountAdvanced({
     saveTextVI(
       'caderno-visionario-avancado',
       [
-        'Educação Financeira · Visionário · Avançado',
+        libraryLearnerName('educacao-financeira-visionario-avancado').title,
         ...recordKeys().map((k) => proofV(book.entries[k], k)),
       ].join('\n\n'),
     )
@@ -840,7 +877,7 @@ export function mountAdvanced({
         persist()
       }
     }
-    const [q, a, b, c, why] = quizVA[j - 1],
+    const [q, a, b, c, why, dica] = quizVA[j - 1],
       numeric = typeof a === 'number',
       choices = [a, b, c],
       offset = (j + Math.floor(j / 4)) % 3
@@ -905,18 +942,17 @@ export function mountAdvanced({
             ? 'Use um número com até duas casas decimais. Confira a unidade.'
             : 'Escolha uma opção.'
           : 'Tente de novo. ' +
-            (numeric
-              ? {
-                  8:
-                    pick === 100
-                      ? 'O desconto incide sobre o novo preço. Quanto são 20% de R$ 120?'
-                      : 'Primeiro aumente o valor em 20%. Depois multiplique por 0,80.',
-                  9: 'Em juros simples, o acréscimo total é 3 × 10%. Divida o valor final por 1,30.',
-                  10: 'O saldo cresceu por três multiplicações. Desfaça uma por vez, dividindo por 1,10.',
-                  12: 'Divida 1,10 por 1,05. Subtraia 1 e converta o resultado em porcentagem.',
-                  25: 'Desconte a tarifa do saldo antes de dividir pelo custo atualizado da cesta. Subtraia 1 e converta para porcentagem.',
-                }[j]
-              : vocab[j][2])
+            (dica ??
+              (numeric
+                ? {
+                    8:
+                      pick === 500
+                        ? 'O desconto incide sobre o novo preço. Quanto são 20% de R$ 600?'
+                        : 'Primeiro aumente o valor em 20%. Depois multiplique por 0,80.',
+                    10: 'O saldo cresceu por três multiplicações. Desfaça uma por vez, dividindo por 1,10.',
+                    12: 'Divida 1,10 por 1,05. Subtraia 1 e converta o resultado em porcentagem.',
+                  }[j]
+                : vocab[j][2]))
       if (!right && pick !== null) {
         revised = true
         if (review) {
@@ -1329,11 +1365,16 @@ export function mountAdvanced({
           section.querySelector('p').textContent = i ? clue() : info[3 + idx[0]]
         }
         reg.innerHTML = ico('BookOpen') + ' Registrar'
-        reg.disabled = idx[1] === -1
         guideVA()
       }
       view()
-      reg.onclick = () =>
+      reg.onclick = () => {
+        if (idx[1] === -1) {
+          const falta = 'Falta escolher a fonte que confere a mudança.'
+          if (adult) adult.drawStepsRA(taskVA, falta)
+          else $('testNotice').textContent = falta
+          return
+        }
         retain(
           labels[0][idx[0]] +
             ' · ' +
@@ -1345,6 +1386,7 @@ export function mountAdvanced({
           idx[0] * 2 + idx[1],
           idx[0] === 0 ? 'Consulte a nova condição para verificar o que mudou.' : sources[2],
         )
+      }
       d.querySelector('[data-do=readFile]').onclick = () =>
         speak([
           info[0],
@@ -1396,22 +1438,7 @@ export function mountAdvanced({
       announceRead('Teste registrado no caderno.')
     }
     function retryVA() {
-      const [, values, , fmt, , fn] = experiments[n],
-        x = values[+$('trialRange').value]
-      if (n === 6)
-        return x < 28.75
-          ? 'Os quatro aportes ainda não cobrem a meta.'
-          : 'A meta foi atingida. Teste se um aporte menor também funciona.'
-      if (n === 7) return 'B separou ' + fn(x) + ' peças. Compare com as 60 de A e ajuste a fração.'
-      if (n === 26)
-        return x < 110
-          ? 'O pagamento ficou abaixo do valor de hoje atualizado.'
-          : 'O pagamento superou o valor equivalente. Procure o ponto de igualdade.'
-      if (n === 44)
-        return x < 2
-          ? 'Os saldos ainda coincidem. Avance um mês.'
-          : 'Já existe diferença. Volte até encontrar o primeiro mês em que ela aparece.'
-      return 'Você testou ' + fmt(x) + '. Confira a condição pedida na pergunta e ajuste o valor.'
+      return recadoDoTeste(n, experiments, goalsVA, experiments[n][1][+$('trialRange').value])
     }
 
     function trialTools() {
@@ -1476,16 +1503,7 @@ export function mountAdvanced({
       update()
     }
     function taskVA() {
-      if (!experiments[n])
-        return 'Compare as condições. Escolha a fonte que esclarece a mudança e registre.'
-      return (
-        {
-          6: 'Procure o menor aporte que leva a R$ 135 ou mais.',
-          7: 'Teste a fração que iguala as 60 peças de A.',
-          26: 'Procure a diferença de R$ 0.',
-          44: 'Procure o primeiro mês em que a diferença é positiva.',
-        }[n] || 'Ajuste o teste para a condição da pergunta e registre.'
-      )
+      return pedidoDoTeste(n, experiments, goalsVA)
     }
     function registerGuide(d) {
       d.querySelector('[data-do=close]').textContent = logbook().verified ? 'Decidir' : 'Voltar'
@@ -1501,12 +1519,6 @@ export function mountAdvanced({
       notice.classList.remove('good')
     }
     function graphVA(items, initial, i, fn, format) {
-      if (n === 46)
-        return (
-          '<small>' +
-          (items[i] <= 9 ? 'Liberação até o mês 9.' : 'Atraso em meses · ' + (items[i] - 9)) +
-          '</small>'
-        )
       const v = items.map((x) =>
         Number(
           fn(x)
@@ -1527,11 +1539,11 @@ export function mountAdvanced({
           : (delta > 0 ? 'Aumento de ' : 'Queda de ') +
             (unit.includes('%')
               ? num(Math.abs(delta)) + ' p.p.'
-              : [22, 37, 42].includes(n)
+              : items.some((x) => fn(x).endsWith(' mil'))
                 ? mil(Math.abs(delta))
                 : unit.includes('R$')
                   ? M(Math.abs(delta))
-                  : num(Math.abs(delta)) + ' peças')
+                  : num(Math.abs(delta)) + ' ' + (experiments[n][7]?.unidade ?? 'peças'))
       return (
         '<div class="vaGraph"  aria-hidden="true"><svg viewBox="0 0 300 56" preserveAspectRatio="none"><path d="M0 ' +
         zero +

@@ -100,6 +100,7 @@ export function FaiscaBoard({
   onOpenFree,
   onDownload,
   onDelete,
+  deleteKeeps = false,
   versions,
   linked = false,
   pintaApplied = false,
@@ -131,6 +132,8 @@ export function FaiscaBoard({
   onDownload(): void
   /** "Apagar este quadro" (a confirmação é do `PensaBoardApp`). */
   onDelete?: () => void
+  /** Tirar guarda por 30 dias, em vez de apagar de vez. */
+  deleteKeeps?: boolean
   /** "Versões guardadas": a lista e o documento de cada versão. */
   versions?: {
     list(): Promise<readonly FaiscaVersion[]>
@@ -374,9 +377,9 @@ export function FaiscaBoard({
                 ? [
                     {
                       id: 'apagar',
-                      label: 'Apagar este quadro',
+                      label: deleteKeeps ? 'Tirar daqui' : 'Apagar este quadro',
                       icon: 'apagar' as const,
-                      danger: true,
+                      danger: !deleteKeeps,
                       disabled: locked,
                       onSelect: onDelete,
                     },

@@ -7,14 +7,14 @@
         "mechanic": "fin_construtor",
         "accepted": [[0, 2, 0], [2, 1, 0], [4, 0, 0]],
         "reason": -1,
-        "explanation": "A troca deu certo. O dinheiro no caixa vale exatamente o preço do produto.",
+        "explanation": "Você entregou R$ 4, o preço da maçã. A troca deu certo, sem troco.",
         "lesson": "O dinheiro permite trocar um valor pelo produto."
       },
       {
         "mechanic": "fin_construtor",
         "accepted": [[0, 1, 1], [2, 0, 1]],
         "reason": -1,
-        "explanation": "A troca deu certo. O dinheiro no caixa vale exatamente o preço do produto.",
+        "explanation": "Suas peças somam R$ 7, o preço do pão. A troca deu certo.",
         "lesson": "Notas diferentes podem formar o mesmo valor."
       },
       {
@@ -29,9 +29,9 @@
           [7, 1, 0],
           [9, 0, 0]
         ],
-        "reason": 1,
-        "explanation": "Você pagou o menor preço com duas combinações diferentes.",
-        "lesson": "Trocar notas por moedas muda as peças, mas mantém o total."
+        "reason": 0,
+        "explanation": "De 11 até 20 faltam 9. O troco é R$ 9, e dá para montar com peças diferentes.",
+        "lesson": "R$ 11 + R$ 9 = R$ 20. O preço mais o troco dá o valor da nota."
       }
     ]
   },
@@ -43,22 +43,22 @@
         "mechanic": "fin_construtor",
         "accepted": [[3]],
         "reason": -1,
-        "explanation": "Lia enviou R$ 3. Juntos, os dois ainda têm R$ 10.",
+        "explanation": "Debinha enviou R$ 3. Juntos, os dois ainda têm R$ 10.",
         "lesson": "O Pix mudou os saldos das duas contas."
       },
       {
         "mechanic": "fin_construtor",
         "accepted": [[4]],
         "reason": -1,
-        "explanation": "Lia enviou R$ 4. Juntos, os dois ainda têm R$ 16.",
-        "lesson": "O Pix mudou os saldos das duas contas."
+        "explanation": "Debinha enviou R$ 4. Juntos, os dois ainda têm R$ 16.",
+        "lesson": "A diferença era de R$ 8. Com metade dela, R$ 4, as duas contas ficam com R$ 8."
       },
       {
         "mechanic": "fin_construtor",
         "accepted": [[5]],
         "reason": 0,
-        "explanation": "Lia enviou R$ 5. Juntos, os dois ainda têm R$ 22.",
-        "lesson": "Saldo é o valor na conta. Pix é o meio de transferir."
+        "explanation": "Debinha enviou R$ 5. Juntos, os dois ainda têm R$ 22.",
+        "lesson": "A conta guarda o dinheiro. O Pix transfere."
       }
     ]
   },
@@ -70,22 +70,22 @@
         "mechanic": "fin_construtor",
         "accepted": [[0]],
         "reason": -1,
-        "explanation": "O que é necessário muda com a situação. Primeiro resolva o que impede a atividade.",
-        "lesson": "Protege da chuva."
+        "explanation": "Isso! Com chuva no caminho, o guarda-chuva vem primeiro.",
+        "lesson": "O que é necessário muda com o dia."
       },
       {
         "mechanic": "fin_construtor",
         "accepted": [[2, 1]],
         "reason": -1,
-        "explanation": "O que é necessário muda com a situação. Primeiro resolva o que impede a atividade.",
-        "lesson": "É usada no jogo."
+        "explanation": "Isso! A bola é para o jogo. O lápis é para anotar os pontos.",
+        "lesson": "Hoje ninguém falou em chuva. O guarda-chuva pode esperar."
       },
       {
         "mechanic": "fin_construtor",
         "accepted": [[1, 0, 0, 1], [1, 1, 0, 0]],
         "reason": 2,
         "explanation": "A fruta e o pão eram opções válidas. Com a fruta sobra R$ 1. Com o pão você usa os R$ 8.",
-        "lesson": "A propaganda tenta influenciar. A prioridade depende do que você precisa resolver agora."
+        "lesson": "O anúncio quer vender. Quem decide o que é urgente é você."
       }
     ]
   },
@@ -105,14 +105,14 @@
         "accepted": [[1, 1, 1]],
         "reason": -1,
         "explanation": "O caixa terminou o dia com R$ 10.",
-        "lesson": "Entradas menos saídas de hoje dão o saldo de hoje."
+        "lesson": "R$ 20 − R$ 7 − R$ 3 = R$ 10. As frutas também saíram do caixa."
       },
       {
         "mechanic": "fin_construtor",
         "accepted": [[1, 1, 1, 0]],
         "reason": 1,
         "explanation": "O caixa terminou o dia com R$ 11.",
-        "lesson": "Uma despesa a mais reduz o saldo do mesmo período."
+        "lesson": "R$ 11 − R$ 2 = R$ 9. Um gasto a mais diminui o saldo."
       }
     ]
   },
@@ -139,7 +139,7 @@
         "accepted": [[2, 3, 1]],
         "reason": 0,
         "explanation": "Na A, R$ 20. Na B, R$ 18. A economia é de R$ 2.",
-        "lesson": "Divida o preço de cada pacote pelo número de sucos."
+        "lesson": "6 ÷ 2 = 3 e 9 ÷ 3 = 3. Na loja A, a entrega aumentou o total."
       }
     ]
   },
@@ -159,14 +159,14 @@
         "accepted": [[3]],
         "reason": -1,
         "explanation": "Na semana 3 já dá para comprar. Sobra R$ 0.",
-        "lesson": "O que já estava guardado diminui o que falta."
+        "lesson": "Faltavam R$ 12. Guardando R$ 4 por semana, são 3 semanas."
       },
       {
         "mechanic": "fin_construtor",
         "accepted": [[4]],
         "reason": 2,
         "explanation": "Na semana 4 já dá para comprar. Sobra R$ 3.",
-        "lesson": "O dinheiro que você acrescenta é um aporte. Rendimento é o que a aplicação gera."
+        "lesson": "O dinheiro que você põe é um aporte. Rendimento é o que a aplicação paga a mais."
       }
     ]
   },
@@ -183,17 +183,17 @@
       },
       {
         "mechanic": "fin_construtor",
-        "accepted": [[0, 1], [1, 0]],
+        "accepted": [[0, 0, 0, 1], [0, 0, 1, 0], [0, 1, 0, 0], [1, 0, 0, 0]],
         "reason": -1,
-        "explanation": "R$ 6 de R$ 12 correspondem a 50%.",
-        "lesson": "A fração depende do total que foi dividido."
+        "explanation": "R$ 4 de R$ 16 correspondem a 25%.",
+        "lesson": "25% é uma de quatro partes iguais."
       },
       {
         "mechanic": "fin_construtor",
-        "accepted": [[0, 0, 0, 1], [0, 0, 1, 0], [0, 1, 0, 0], [1, 0, 0, 0]],
+        "accepted": [[0, 1, 1, 1], [1, 0, 1, 1], [1, 1, 0, 1], [1, 1, 1, 0]],
         "reason": 1,
-        "explanation": "R$ 4 de R$ 16 correspondem a 25%.",
-        "lesson": "Dividir em quatro partes iguais ajuda a ver que 25 de cada 100 equivalem a 0,25."
+        "explanation": "R$ 15 de R$ 20 correspondem a 75%.",
+        "lesson": "75 de cada 100 é o mesmo que 3 de cada 4."
       }
     ]
   },
@@ -213,14 +213,14 @@
         "accepted": [[0, 1, 1, 1], [1, 0, 1, 1], [1, 1, 0, 1], [1, 1, 1, 0]],
         "reason": -1,
         "explanation": "R$ 40 − R$ 10 = R$ 30. Esse é o preço final.",
-        "lesson": "O desconto é retirado do preço inicial."
+        "lesson": "Quem tira um quarto fica com três quartos. Três quartos de R$ 40 são R$ 30."
       },
       {
         "mechanic": "fin_construtor",
         "accepted": [[0, 1], [1, 0]],
         "reason": 0,
         "explanation": "R$ 30 + R$ 15 = R$ 45. A base mudou, então o preço não voltou a R$ 60.",
-        "lesson": "O aumento foi de R$ 15. Antes, o desconto havia sido de R$ 30."
+        "lesson": "Metade de R$ 60 é R$ 30. Metade de R$ 30 é R$ 15. A base mudou."
       }
     ]
   },
@@ -239,15 +239,15 @@
         "mechanic": "fin_construtor",
         "accepted": [[0]],
         "reason": -1,
-        "explanation": "Saldo de R$ 210 mais R$ 10 de juros. Agora há R$ 220.",
-        "lesson": "A taxa sempre incide sobre o valor inicial."
+        "explanation": "Saldo de R$ 220 mais R$ 10 de juros. Agora há R$ 230.",
+        "lesson": "5% de R$ 200 são R$ 10. O ganho da 3ª rodada é igual ao da 1ª."
       },
       {
         "mechanic": "fin_construtor",
         "accepted": [[2]],
         "reason": 2,
         "explanation": "Saldo de R$ 480 mais R$ 40 de juros. Agora há R$ 520.",
-        "lesson": "Na regra simples, são três ganhos iguais. Capital mais juros formam o montante."
+        "lesson": "3 × R$ 40 = R$ 120 de juros. Com os R$ 400 do começo, o total é R$ 520."
       }
     ]
   },
@@ -259,22 +259,22 @@
         "mechanic": "fin_construtor",
         "accepted": [[1]],
         "reason": -1,
-        "explanation": "Saldo de R$ 55 mais R$ 5,50 de juros. Agora há R$ 60,50.",
-        "lesson": "O saldo atualizado vira a nova base."
-      },
-      {
-        "mechanic": "fin_construtor",
-        "accepted": [[1]],
-        "reason": -1,
         "explanation": "Saldo de R$ 120 mais R$ 24 de juros. Agora há R$ 144.",
         "lesson": "O saldo atualizado vira a nova base."
       },
       {
         "mechanic": "fin_construtor",
         "accepted": [[1]],
+        "reason": -1,
+        "explanation": "Saldo de R$ 55 mais R$ 5,50 de juros. Agora há R$ 60,50.",
+        "lesson": "10% de R$ 55 são R$ 5,50. Na 1ª rodada, eram R$ 5."
+      },
+      {
+        "mechanic": "fin_construtor",
+        "accepted": [[1]],
         "reason": 1,
         "explanation": "Saldo de R$ 242 mais R$ 24,20 de juros. Agora há R$ 266,20.",
-        "lesson": "Só o dinheiro que permanece na aplicação participa da nova base."
+        "lesson": "Sem os R$ 20 da primeira rodada, a base da segunda seria R$ 200, e não R$ 220."
       }
     ]
   },
@@ -287,21 +287,21 @@
         "accepted": [[3]],
         "reason": -1,
         "explanation": "O total parcelado é R$ 24. São R$ 2 a mais que à vista.",
-        "lesson": "O compromisso inclui todas as parcelas e a entrada."
+        "lesson": "3 × R$ 8 = R$ 24. Olhe o total, e não só a parcela."
       },
       {
         "mechanic": "fin_construtor",
         "accepted": [[4]],
         "reason": -1,
         "explanation": "O total parcelado é R$ 40. É o mesmo valor à vista.",
-        "lesson": "O compromisso inclui todas as parcelas e a entrada."
+        "lesson": "R$ 4 + 4 × R$ 9 = R$ 40. A entrada também conta no total."
       },
       {
         "mechanic": "fin_construtor",
         "accepted": [[5]],
         "reason": 0,
         "explanation": "O total parcelado é R$ 70. São R$ 6 a mais que à vista.",
-        "lesson": "A parte que reduz a dívida é a amortização. Os juros são o custo de usar o dinheiro."
+        "lesson": "Diminuir a dívida se chama amortizar. Os juros são o custo de usar o dinheiro emprestado."
       }
     ]
   },
@@ -313,22 +313,22 @@
         "mechanic": "fin_construtor",
         "accepted": [[0]],
         "reason": -1,
-        "explanation": "Inflação é a alta geral dos preços ao longo do tempo. Um item sozinho não conta a história.",
-        "lesson": "Alta geral no período."
+        "explanation": "Isso! Quando os preços em geral sobem, o nome é inflação.",
+        "lesson": "Um produto caro, sozinho, ainda não é inflação."
       },
       {
         "mechanic": "fin_construtor",
         "accepted": [[1, 2]],
         "reason": -1,
-        "explanation": "Inflação é a alta geral dos preços ao longo do tempo. Um item sozinho não conta a história.",
-        "lesson": "Só um produto subiu."
+        "explanation": "Isso! Só a maçã subiu: é alta isolada. Os preços em geral caíram: é deflação.",
+        "lesson": "Veja sempre se mudou um produto ou a cesta inteira."
       },
       {
         "mechanic": "fin_construtor",
         "accepted": [[1, 1, 1, 1]],
         "reason": 2,
         "explanation": "O custo desta cesta passou de R$ 12 para R$ 15. A maçã ficou mais barata. Para medir a inflação, acompanhamos muitos preços.",
-        "lesson": "Compare o dinheiro disponível com o custo da mesma cesta."
+        "lesson": "Quando os preços sobem e a mesada não, o mesmo dinheiro compra menos."
       }
     ]
   },
@@ -340,22 +340,22 @@
         "mechanic": "fin_construtor",
         "accepted": [[0]],
         "reason": -1,
-        "explanation": "O Copom faz parte do Banco Central. Ele decide a meta da Selic, a taxa básica de juros da economia.",
-        "lesson": "Comitê que decide a meta."
+        "explanation": "Isso! O Copom se reúne e decide a meta da Selic.",
+        "lesson": "A Selic é a taxa. O Copom é o grupo que decide."
       },
       {
         "mechanic": "fin_construtor",
         "accepted": [[2, 1]],
         "reason": -1,
-        "explanation": "O Copom faz parte do Banco Central. Ele decide a meta da Selic, a taxa básica de juros da economia.",
-        "lesson": "Instituição que abriga o comitê."
+        "explanation": "Isso! O Copom fica no Banco Central e decide a meta da Selic.",
+        "lesson": "A Selic é a taxa básica de juros do país."
       },
       {
         "mechanic": "fin_construtor",
         "accepted": [[1, 0, 2]],
         "reason": 1,
-        "explanation": "O Copom faz parte do Banco Central. Ele decide a meta da Selic, a taxa básica de juros da economia.",
-        "lesson": "A Selic orienta juros. O CDI é referência entre instituições e o IPCA mede preços."
+        "explanation": "Isso! A Selic é a taxa, o Copom decide e o Banco Central abriga o Copom.",
+        "lesson": "A Selic orienta os outros juros. Ela não muda tudo na mesma hora nem do mesmo jeito."
       }
     ]
   },
@@ -367,22 +367,22 @@
         "mechanic": "fin_construtor",
         "accepted": [[0]],
         "reason": -1,
-        "explanation": "O PIB soma o valor dos bens e serviços finais produzidos no lugar e no período. Contar insumos de novo duplica valores.",
-        "lesson": "Bem ou serviço pronto para uso."
+        "explanation": "Isso! O pão está pronto para a família. É produção final e entra no PIB.",
+        "lesson": "O PIB soma o valor do que foi produzido e está pronto para uso."
       },
       {
         "mechanic": "fin_construtor",
         "accepted": [[1, 2]],
         "reason": -1,
-        "explanation": "O PIB soma o valor dos bens e serviços finais produzidos no lugar e no período. Contar insumos de novo duplica valores.",
-        "lesson": "Já entra no valor do produto final."
+        "explanation": "Isso! O preço do pão já inclui a farinha. A bicicleta foi feita em outro ano.",
+        "lesson": "Contar de novo faria o PIB parecer maior do que é."
       },
       {
         "mechanic": "fin_construtor",
         "accepted": [[1, 0, 0, 1]],
         "reason": 0,
         "explanation": "R$ 12 de pão e R$ 15 de serviço formam R$ 27 de produção final.",
-        "lesson": "O PIB mede produção. Para entender o bem-estar, precisamos de outros dados."
+        "lesson": "O PIB mede a produção. Para saber da vida das famílias, precisamos de outros dados."
       }
     ]
   },
@@ -395,21 +395,21 @@
         "accepted": [[2, 4]],
         "reason": -1,
         "explanation": "Você pagou o lanche e reservou o suficiente para o passeio.",
-        "lesson": "Uma peça guardada deixa de estar livre para gastar."
+        "lesson": "Moeda guardada não está mais livre para gastar."
       },
       {
         "mechanic": "fin_construtor",
-        "accepted": [[3, 5]],
+        "accepted": [[3, 6]],
         "reason": -1,
-        "explanation": "Você pagou o lanche e reservou o suficiente para o passeio.",
-        "lesson": "Uma peça guardada deixa de estar livre para gastar."
+        "explanation": "Um quarto de 12 é 3. Metade de 12 é 6. Sobraram 3 moedas livres.",
+        "lesson": "Um quarto mais metade são três quartos. Sobra livre um quarto das moedas."
       },
       {
         "mechanic": "fin_construtor",
         "accepted": [[4, 6], [4, 7], [4, 8]],
         "reason": 2,
-        "explanation": "Você pagou o lanche e reservou o suficiente para o passeio.",
-        "lesson": "Além do possível rendimento, confira o prazo e os riscos."
+        "explanation": "O lanche levou 4 moedas. Dois ingressos custam 6, e você guardou o bastante.",
+        "lesson": "Antes de olhar o ganho, veja o dia em que você vai precisar do dinheiro."
       }
     ]
   },
@@ -421,22 +421,22 @@
         "mechanic": "fin_construtor",
         "accepted": [[0]],
         "reason": -1,
-        "explanation": "Liquidez é conseguir usar o dinheiro no prazo e nas condições necessárias. Um ganho possível também pode vir com risco.",
-        "lesson": "Quando e como retirar."
+        "explanation": "Isso! Liquidez é conseguir usar o dinheiro quando você precisa.",
+        "lesson": "Antes de guardar, veja em que dia o dinheiro volta."
       },
       {
         "mechanic": "fin_construtor",
         "accepted": [[1, 2]],
         "reason": -1,
-        "explanation": "Liquidez é conseguir usar o dinheiro no prazo e nas condições necessárias. Um ganho possível também pode vir com risco.",
-        "lesson": "Ganho ou perda no período."
+        "explanation": "Isso! Retorno é quanto rendeu. Risco é a chance de receber menos.",
+        "lesson": "Quem olha só o ganho esquece de perguntar o que pode dar errado."
       },
       {
         "mechanic": "fin_construtor",
         "accepted": [[3, 1]],
         "reason": 1,
         "explanation": "O plano Lua libera no dia 2. No Sol, o ganho possível é maior, mas o dinheiro chega depois da viagem.",
-        "lesson": "Crédito envolve pagamento. Mercado envolve preço. Liquidez envolve acesso."
+        "lesson": "Risco de crédito é a chance de quem deve não pagar. A data certa não tira esse risco."
       }
     ]
   },
@@ -448,22 +448,22 @@
         "mechanic": "fin_construtor",
         "accepted": [[0]],
         "reason": -1,
-        "explanation": "Na renda fixa, a regra é acertada no início. Se ela segue um índice, o valor final ainda pode variar.",
-        "lesson": "Taxa definida desde o início."
+        "explanation": "Isso! A taxa já está escrita: 6% ao ano. É prefixada.",
+        "lesson": "“Pré” quer dizer antes. A taxa é conhecida antes."
       },
       {
         "mechanic": "fin_construtor",
         "accepted": [[2, 1]],
         "reason": -1,
-        "explanation": "Na renda fixa, a regra é acertada no início. Se ela segue um índice, o valor final ainda pode variar.",
-        "lesson": "Uma parte fixa e outra variável."
+        "explanation": "Isso! Inflação mais taxa fixa é híbrida. Seguir o CDI é pós-fixada.",
+        "lesson": "Na híbrida, uma parte muda e a outra fica parada."
       },
       {
         "mechanic": "fin_construtor",
         "accepted": [[2, 0, 1]],
         "reason": 0,
-        "explanation": "Na renda fixa, a regra é acertada no início. Se ela segue um índice, o valor final ainda pode variar.",
-        "lesson": "Conhecer a regra da renda fixa não elimina os riscos."
+        "explanation": "Isso! IPCA mais 3% é híbrida. Taxa escrita é prefixada. Taxa que muda é pós-fixada.",
+        "lesson": "Na renda fixa, a regra é conhecida desde o início. O valor final pode variar."
       }
     ]
   },
@@ -475,15 +475,15 @@
         "mechanic": "fin_construtor",
         "accepted": [[0]],
         "reason": -1,
-        "explanation": "IPCA e IGP-M medem preços de formas diferentes. O CDI é uma referência de juros.",
-        "lesson": "Preços no consumo das famílias."
+        "explanation": "Isso! O IPCA acompanha os preços que as famílias pagam.",
+        "lesson": "Ele é o índice oficial da inflação no Brasil."
       },
       {
         "mechanic": "fin_construtor",
         "accepted": [[1, 2]],
         "reason": -1,
-        "explanation": "IPCA e IGP-M medem preços de formas diferentes. O CDI é uma referência de juros.",
-        "lesson": "Inclui produtor, consumidor e construção."
+        "explanation": "Isso! O IGP-M olha atacado, lojas e obras. O CDI é a taxa entre os bancos.",
+        "lesson": "IPCA e IGP-M medem preços. O CDI mede juros."
       },
       {
         "mechanic": "fin_construtor",
@@ -502,22 +502,22 @@
         "mechanic": "fin_construtor",
         "accepted": [[0]],
         "reason": -1,
-        "explanation": "Poupar é guardar para outro momento. A caderneta de poupança é uma das opções para guardar dinheiro.",
-        "lesson": "Ação de separar recursos."
+        "explanation": "Isso! Poupar é separar uma parte para depois.",
+        "lesson": "Dá para poupar no cofrinho ou em uma conta."
       },
       {
         "mechanic": "fin_construtor",
         "accepted": [[2, 1]],
         "reason": -1,
-        "explanation": "Poupar é guardar para outro momento. A caderneta de poupança é uma das opções para guardar dinheiro.",
-        "lesson": "Para que guardar."
+        "explanation": "Isso! A pipa é a meta. A caderneta de poupança é o produto do banco.",
+        "lesson": "Poupar é o que você faz. Poupança é onde o dinheiro pode ficar."
       },
       {
         "mechanic": "fin_construtor",
-        "accepted": [[4, 6], [4, 7], [4, 8]],
+        "accepted": [[5, 8], [5, 9], [5, 10]],
         "reason": 1,
-        "explanation": "Você poupou para uma meta. A caderneta de poupança é um produto que pode ser usado para guardar dinheiro.",
-        "lesson": "Poupar é uma ação. Na caderneta, a regra depende da Selic e da TR, a Taxa Referencial."
+        "explanation": "Você pagou o lanche e guardou pelo menos 8 moedas para uma emergência.",
+        "lesson": "Reserva de emergência é o dinheiro guardado para um gasto que ninguém esperava."
       }
     ]
   },
@@ -529,22 +529,22 @@
         "mechanic": "fin_construtor",
         "accepted": [[0]],
         "reason": -1,
-        "explanation": "Num título público federal, você empresta ao governo federal. O Tesouro Nacional assume a dívida.",
-        "lesson": "Emite títulos públicos federais."
+        "explanation": "Isso! O governo federal pegou emprestado. O Tesouro Nacional devolve.",
+        "lesson": "Título público é um empréstimo para o governo."
       },
       {
         "mechanic": "fin_construtor",
         "accepted": [[1, 2]],
         "reason": -1,
-        "explanation": "Num título público federal, você empresta ao governo federal. O Tesouro Nacional assume a dívida.",
-        "lesson": "Pode emitir um CDB."
+        "explanation": "Isso! O CDB é uma dívida do banco. A debênture é uma dívida da empresa.",
+        "lesson": "Para saber quem paga, veja quem emitiu o título."
       },
       {
         "mechanic": "fin_construtor",
         "accepted": [[0, 1, 2]],
         "reason": 0,
-        "explanation": "Num título público federal, você empresta ao governo federal. O Tesouro Nacional assume a dívida.",
-        "lesson": "Confira quem emitiu o título e quando ele prevê pagamentos."
+        "explanation": "Isso! O governo, o banco e a empresa: cada um paga o título que emitiu.",
+        "lesson": "O banco só vendeu o título. Quem pegou emprestado foi o governo federal."
       }
     ]
   },
@@ -556,22 +556,22 @@
         "mechanic": "fin_construtor",
         "accepted": [[0]],
         "reason": -1,
-        "explanation": "O CDB representa um empréstimo a um banco. Quem vende o título pode apenas aproximar as duas partes.",
-        "lesson": "Recebe o empréstimo."
+        "explanation": "Isso! O banco ficou com o dinheiro. Ele devolve com juros.",
+        "lesson": "Quem compra um CDB empresta dinheiro para o banco."
       },
       {
         "mechanic": "fin_construtor",
         "accepted": [[2, 1]],
         "reason": -1,
-        "explanation": "O CDB representa um empréstimo a um banco. Quem vende o título pode apenas aproximar as duas partes.",
-        "lesson": "Intermediária da compra neste caso."
+        "explanation": "Isso! Helena emprestou o dinheiro. A corretora só aproximou os dois.",
+        "lesson": "O aplicativo mostra a oferta, mas a dívida é do banco."
       },
       {
         "mechanic": "fin_construtor",
         "accepted": [[2, 1, 0]],
         "reason": 2,
-        "explanation": "O CDB representa um empréstimo a um banco. Quem vende o título pode apenas aproximar as duas partes.",
-        "lesson": "CDB é emitido por banco. RDC é depósito em cooperativa. Ação representa participação."
+        "explanation": "Isso! A corretora liga, a investidora empresta e o banco emissor devolve.",
+        "lesson": "R$ 125 − R$ 110 = R$ 15. O banco junta o dinheiro de quem guarda e empresta a quem precisa."
       }
     ]
   },
@@ -583,22 +583,22 @@
         "mechanic": "fin_construtor",
         "accepted": [[0]],
         "reason": -1,
-        "explanation": "O Fundo Garantidor de Créditos cobre certos produtos de instituições associadas, dentro de limites e condições.",
-        "lesson": "Qual é o tipo de aplicação?"
+        "explanation": "Isso! Primeiro vem o tipo do produto. CDB pode ter FGC. Fundo de ações não tem.",
+        "lesson": "FGC é o Fundo Garantidor de Créditos. Ele protege alguns depósitos, até um limite."
       },
       {
         "mechanic": "fin_construtor",
         "accepted": [[1, 2]],
         "reason": -1,
-        "explanation": "O Fundo Garantidor de Créditos cobre certos produtos de instituições associadas, dentro de limites e condições.",
-        "lesson": "Quem emitiu?"
+        "explanation": "Isso! Confira se o banco é associado e se o valor cabe no limite.",
+        "lesson": "Produto, instituição e limite: as três pistas contam."
       },
       {
         "mechanic": "fin_construtor",
         "accepted": [[0, 1, 1, 1]],
         "reason": 1,
         "explanation": "As três pistas permitem consultar as regras de cobertura. Ainda é preciso conferir os limites em vigor.",
-        "lesson": "Verifique o produto, o emissor e o valor protegido."
+        "lesson": "A proteção vale para certos produtos e até um limite."
       }
     ]
   },
@@ -610,22 +610,22 @@
         "mechanic": "fin_construtor",
         "accepted": [[0]],
         "reason": -1,
-        "explanation": "Comprar uma ação é virar sócio de uma pequena parte da empresa. Emprestar dá direito a receber conforme o acordo.",
-        "lesson": "Dono de uma parte."
+        "explanation": "Isso! Quem tem uma ação é dono de uma parte da empresa.",
+        "lesson": "Se a padaria vai bem ou mal, quem é sócio sente junto."
       },
       {
         "mechanic": "fin_construtor",
         "accepted": [[2, 1]],
         "reason": -1,
-        "explanation": "Comprar uma ação é virar sócio de uma pequena parte da empresa. Emprestar dá direito a receber conforme o acordo.",
-        "lesson": "Paga por um produto."
+        "explanation": "Isso! Dedé é cliente. Júlio emprestou, então é credor.",
+        "lesson": "O credor recebe o combinado. O sócio divide o resultado."
       },
       {
         "mechanic": "fin_construtor",
         "accepted": [[3, 1]],
         "reason": 0,
-        "explanation": "Ganho de R$ 1. Ao comprar uma ação, você participa da empresa e assume risco.",
-        "lesson": "O dividendo é uma distribuição ao sócio. Aqui ele só compensou parte da queda."
+        "explanation": "Entraram R$ 28 da venda e R$ 4 de dividendo. Saíram R$ 30 da compra e R$ 1 de custo. Ganho de R$ 1.",
+        "lesson": "O dividendo é a parte do lucro paga ao sócio. Aqui ele só compensou parte da queda."
       }
     ]
   },
@@ -637,22 +637,22 @@
         "mechanic": "fin_construtor",
         "accepted": [[0]],
         "reason": -1,
-        "explanation": "A B3 organiza negociações. O Ibovespa é um índice que acompanha uma carteira de ações. Um fundo reúne recursos de investidores.",
-        "lesson": "Instituição que opera a bolsa."
+        "explanation": "Isso! A B3 é a bolsa do Brasil.",
+        "lesson": "É nela que as ações são compradas e vendidas."
       },
       {
         "mechanic": "fin_construtor",
         "accepted": [[1, 2]],
         "reason": -1,
-        "explanation": "A B3 organiza negociações. O Ibovespa é um índice que acompanha uma carteira de ações. Um fundo reúne recursos de investidores.",
-        "lesson": "Indicador de uma carteira de ações."
+        "explanation": "Isso! O Ibovespa é um número que mede. O fundo é um grupo que investe.",
+        "lesson": "Medir e investir são coisas diferentes."
       },
       {
         "mechanic": "fin_construtor",
         "accepted": [[0, 2, 1]],
         "reason": 2,
-        "explanation": "A B3 organiza negociações. O Ibovespa é um índice que acompanha uma carteira de ações. Um fundo reúne recursos de investidores.",
-        "lesson": "A bolsa organiza negócios, o índice mede e o fundo reúne os investimentos."
+        "explanation": "Isso! A B3 organiza, o fundo reúne o dinheiro e o Ibovespa mede.",
+        "lesson": "O índice mede e o fundo investe. Quem compra uma cota entra no fundo."
       }
     ]
   },
@@ -664,22 +664,22 @@
         "mechanic": "fin_construtor",
         "accepted": [[0]],
         "reason": -1,
-        "explanation": "Some entrega e cobranças repetidas. Pare diante da pressão e procure um adulto. Nunca compartilhe senhas.",
-        "lesson": "Custo da entrega."
+        "explanation": "Isso! Com o frete, o livro sai por R$ 16: R$ 12 mais R$ 4.",
+        "lesson": "Some a entrega antes de comparar preços."
       },
       {
         "mechanic": "fin_construtor",
         "accepted": [[2, 1]],
         "reason": -1,
-        "explanation": "Some entrega e cobranças repetidas. Pare diante da pressão e procure um adulto. Nunca compartilhe senhas.",
-        "lesson": "Proteja os dados."
+        "explanation": "Isso! Pedido de senha é sinal de golpe. A assinatura cobra R$ 3 todo mês.",
+        "lesson": "Em um ano, R$ 3 por mês viram R$ 36."
       },
       {
         "mechanic": "fin_construtor",
         "accepted": [[0, 1, 0, 1]],
         "reason": 1,
         "explanation": "Você interrompeu o pedido de dados e buscou ajuda. Preço baixo não é motivo para compartilhar uma senha.",
-        "lesson": "Some a entrega e conte todas as cobranças. Nunca envie senha ou código por mensagem."
+        "lesson": "Senha e código são chaves da conta. Não passe nenhum dos dois."
       }
     ]
   },
@@ -699,14 +699,14 @@
         "accepted": [[0, 1, 1]],
         "reason": -1,
         "explanation": "A turma gastou R$ 13. O sinal de menos nos recibos indica saída.",
-        "lesson": "Só os gastos pedidos entram nessa conta."
+        "lesson": "R$ 9 + R$ 4 = R$ 13. A venda de sucos é entrada e fica de fora."
       },
       {
         "mechanic": "fin_construtor",
         "accepted": [[1, 1, 1, 0]],
         "reason": 0,
         "explanation": "O caixa terminou o dia com R$ 15.",
-        "lesson": "Verifique o período e o que a pergunta pediu antes de encerrar."
+        "lesson": "Os gastos de hoje são R$ 12 de copos e R$ 8 de frutas. Juntos, R$ 20."
       }
     ]
   },
@@ -718,22 +718,22 @@
         "mechanic": "fin_construtor",
         "accepted": [[0]],
         "reason": -1,
-        "explanation": "A CVM supervisiona o mercado de valores mobiliários. O Banco Central supervisiona bancos. A bolsa organiza negociações.",
-        "lesson": "Comissão de Valores Mobiliários."
+        "explanation": "Isso! A CVM fiscaliza o mercado de ações.",
+        "lesson": "CVM quer dizer Comissão de Valores Mobiliários."
       },
       {
         "mechanic": "fin_construtor",
         "accepted": [[2, 1]],
         "reason": -1,
-        "explanation": "A CVM supervisiona o mercado de valores mobiliários. O Banco Central supervisiona bancos. A bolsa organiza negociações.",
-        "lesson": "Opera a bolsa brasileira."
+        "explanation": "Isso! As ações são negociadas na B3. Quem acompanha os bancos é o Banco Central.",
+        "lesson": "Cada instituição cuida de um assunto."
       },
       {
         "mechanic": "fin_construtor",
         "accepted": [[2, 1, 0]],
         "reason": 2,
-        "explanation": "A CVM supervisiona o mercado de valores mobiliários. O Banco Central supervisiona bancos. A bolsa organiza negociações.",
-        "lesson": "A supervisão depende da atividade. A CVM acompanha o mercado de valores mobiliários."
+        "explanation": "Isso! A B3 organiza a bolsa, o Banco Central cuida dos bancos e a CVM, dos fundos.",
+        "lesson": "Quem fiscaliza depende do assunto. Venda de ações é com a CVM, mesmo dentro de um banco."
       }
     ]
   },
@@ -745,22 +745,22 @@
         "mechanic": "fin_construtor",
         "accepted": [[0]],
         "reason": -1,
-        "explanation": "Leia a função da referência. A TR é a Taxa Referencial, usada em regras como a da poupança.",
-        "lesson": "Taxa Referencial."
+        "explanation": "Isso! TR é a Taxa Referencial. Ela entra na conta da poupança.",
+        "lesson": "Cada sigla aponta para uma regra diferente."
       },
       {
         "mechanic": "fin_construtor",
         "accepted": [[1, 2]],
         "reason": -1,
-        "explanation": "Leia a função da referência. A TR é a Taxa Referencial, usada em regras como a da poupança.",
-        "lesson": "Referência de juros."
+        "explanation": "Isso! O CDI é a taxa entre os bancos. O IPCA acompanha os preços.",
+        "lesson": "Um mede juros. O outro mede a inflação."
       },
       {
         "mechanic": "fin_construtor",
         "accepted": [[1, 2, 0]],
         "reason": 1,
-        "explanation": "Leia a função da referência. A TR é a Taxa Referencial, usada em regras como a da poupança.",
-        "lesson": "Leia qual referência o contrato escolheu."
+        "explanation": "Isso! O CDI fala de juros, o IPCA fala de preços e a TR entra na poupança.",
+        "lesson": "Trocar a sigla muda a regra e muda quanto o dinheiro rende."
       }
     ]
   },
@@ -772,22 +772,22 @@
         "mechanic": "fin_construtor",
         "accepted": [[0]],
         "reason": -1,
-        "explanation": "Na poupança, retirar antes do aniversário pode deixar a parte retirada sem o rendimento daquele ciclo. Considere dias úteis.",
-        "lesson": "O ciclo ainda está em curso."
+        "explanation": "Isso! No dia 10 o mês ainda não tinha fechado. O rendimento chega no dia 12.",
+        "lesson": "Quem retira antes pode ficar sem o rendimento daquele mês."
       },
       {
         "mechanic": "fin_construtor",
         "accepted": [[2, 1]],
         "reason": -1,
-        "explanation": "Na poupança, retirar antes do aniversário pode deixar a parte retirada sem o rendimento daquele ciclo. Considere dias úteis.",
-        "lesson": "Rendimento do ciclo já lançado."
+        "explanation": "Isso! O dia 12 é o aniversário. No dia 15, o rendimento já está no extrato.",
+        "lesson": "Aniversário é o dia em que o depósito completa mais um mês."
       },
       {
         "mechanic": "fin_construtor",
         "accepted": [[12]],
         "reason": 0,
         "explanation": "No dia 12 o ciclo se completa. Retirar tudo no dia 11 teria deixado esse ciclo sem rendimento.",
-        "lesson": "Acesso ao dinheiro e crédito de rendimento são coisas diferentes."
+        "lesson": "Poder retirar é uma coisa. Já ter recebido o rendimento é outra."
       }
     ]
   },
@@ -799,22 +799,22 @@
         "mechanic": "fin_construtor",
         "accepted": [[0]],
         "reason": -1,
-        "explanation": "Leia o combinado para o vencimento. Vender antes pode mudar o resultado.",
-        "lesson": "Acompanha a taxa básica."
+        "explanation": "Isso! O Tesouro Selic acompanha a taxa básica.",
+        "lesson": "Se a Selic muda, o rendimento dele muda junto."
       },
       {
         "mechanic": "fin_construtor",
         "accepted": [[1, 2]],
         "reason": -1,
-        "explanation": "Leia o combinado para o vencimento. Vender antes pode mudar o resultado.",
-        "lesson": "Taxa anual definida."
+        "explanation": "Isso! Taxa de 8% já conhecida é o Prefixado. Preços mais 4% é o IPCA+.",
+        "lesson": "O sinal de mais lembra a taxa fixa que se soma à inflação."
       },
       {
         "mechanic": "fin_construtor",
         "accepted": [[0, 2, 1]],
         "reason": 2,
-        "explanation": "Leia o combinado para o vencimento. Vender antes pode mudar o resultado.",
-        "lesson": "A regra para o vencimento e o preço de venda antes dele podem dar resultados diferentes."
+        "explanation": "Isso! O Selic segue a taxa básica, o IPCA+ segue os preços e o Prefixado já tem a taxa.",
+        "lesson": "No vencimento, vale a regra. Antes dele, vale o preço do dia."
       }
     ]
   },
@@ -826,22 +826,22 @@
         "mechanic": "fin_construtor",
         "accepted": [[0]],
         "reason": -1,
-        "explanation": "A partir da data de conversão, Educa+ paga renda mensal por 5 anos e RendA+ por 20. Antes disso há uma fase de acumulação.",
-        "lesson": "5 anos de renda mensal."
+        "explanation": "Isso! 60 meses são 5 anos. É o Educa+.",
+        "lesson": "Cada ano tem 12 meses: 5 × 12 = 60."
       },
       {
         "mechanic": "fin_construtor",
         "accepted": [[2, 1]],
         "reason": -1,
-        "explanation": "A partir da data de conversão, Educa+ paga renda mensal por 5 anos e RendA+ por 20. Antes disso há uma fase de acumulação.",
-        "lesson": "Antes de começar a renda."
+        "explanation": "Isso! Dos 60 aos 80 são 20 anos: é o RendA+. Antes de pagar, o título só junta dinheiro.",
+        "lesson": "Aposentadoria é a fase de parar de trabalhar. Quem guarda antes tem com o que pagar as contas depois."
       },
       {
         "mechanic": "fin_construtor",
         "accepted": [[5]],
         "reason": 1,
         "explanation": "Depois de 5 anos, termina o Educa+ e o RendA+ ainda paga por mais 15 anos.",
-        "lesson": "São cinco anos no total, contados a partir do início dos pagamentos."
+        "lesson": "São 5 anos de pagamentos. Passou 1 e faltam 4."
       }
     ]
   },
@@ -853,22 +853,22 @@
         "mechanic": "fin_construtor",
         "accepted": [[0]],
         "reason": -1,
-        "explanation": "Resgatar é pedir o dinheiro de volta. Tesouro Reserva e Tesouro Selic podem ter horários e prazos diferentes.",
-        "lesson": "Condições próprias deste título."
+        "explanation": "Isso! No domingo, só o Tesouro Reserva devolve o dinheiro.",
+        "lesson": "Resgatar é pedir o dinheiro de volta. Cada título tem os seus dias."
       },
       {
         "mechanic": "fin_construtor",
-        "accepted": [[1, 2]],
+        "accepted": [[0, 1]],
         "reason": -1,
-        "explanation": "Resgatar é pedir o dinheiro de volta. Tesouro Reserva e Tesouro Selic podem ter horários e prazos diferentes.",
-        "lesson": "Condições do Tesouro Selic."
+        "explanation": "Isso! O Tesouro Reserva para da meia-noite à 1h. O Tesouro Selic devolve em dia útil.",
+        "lesson": "Antes de contar com o dinheiro, veja a hora e o dia em que ele sai."
       },
       {
         "mechanic": "fin_construtor",
         "accepted": [[3, 0]],
         "reason": 0,
         "explanation": "A regra A serve no próprio dia 2. Em uma consulta real, confira os horários e prazos de cada título.",
-        "lesson": "Confira cada título na data da consulta, inclusive o prazo para receber o dinheiro."
+        "lesson": "Cada título tem o seu horário. Confira antes de contar com o dinheiro."
       }
     ]
   },
@@ -880,22 +880,22 @@
         "mechanic": "fin_construtor",
         "accepted": [[0]],
         "reason": -1,
-        "explanation": "LCI e LCA são títulos emitidos por instituições financeiras. O setor ligado ao crédito é diferente.",
-        "lesson": "Crédito imobiliário."
+        "explanation": "Isso! LCI é a letra ligada a imóveis.",
+        "lesson": "O I de LCI vem de imobiliário."
       },
       {
         "mechanic": "fin_construtor",
         "accepted": [[2, 1]],
         "reason": -1,
-        "explanation": "LCI e LCA são títulos emitidos por instituições financeiras. O setor ligado ao crédito é diferente.",
-        "lesson": "Instituição financeira."
+        "explanation": "Isso! Uma instituição financeira emite as letras. A LCA é ligada ao campo.",
+        "lesson": "O A de LCA vem de agronegócio."
       },
       {
         "mechanic": "fin_construtor",
         "accepted": [[2, 1, 0]],
         "reason": 2,
-        "explanation": "LCI e LCA são títulos emitidos por instituições financeiras. O setor ligado ao crédito é diferente.",
-        "lesson": "A letra é emitida por uma instituição financeira. O setor indica a ligação do crédito."
+        "explanation": "Isso! O emissor paga, a LCA ajuda o campo e a LCI ajuda a construir casas.",
+        "lesson": "A letra é um empréstimo. A casa continua sendo de outra pessoa."
       }
     ]
   },
@@ -907,22 +907,22 @@
         "mechanic": "fin_construtor",
         "accepted": [[0]],
         "reason": -1,
-        "explanation": "Neste exemplo, o RDC é da cooperativa e o RDB é do banco. O FGCoop protege depósitos elegíveis em cooperativas associadas, com limites.",
-        "lesson": "Recibo de depósito cooperativo."
+        "explanation": "Isso! Na cooperativa, quem guarda dinheiro também é dono. Por isso vota.",
+        "lesson": "A cooperativa guarda dinheiro e empresta, como o banco."
       },
       {
         "mechanic": "fin_construtor",
         "accepted": [[1, 2]],
         "reason": -1,
-        "explanation": "Neste exemplo, o RDC é da cooperativa e o RDB é do banco. O FGCoop protege depósitos elegíveis em cooperativas associadas, com limites.",
-        "lesson": "Aqui, depósito no banco."
+        "explanation": "Isso! No consórcio, o grupo paga junto e cada um recebe na sua vez. A seguradora paga o prejuízo combinado.",
+        "lesson": "No consórcio, a sua vez pode demorar. Ele não serve para quem precisa do carro hoje."
       },
       {
         "mechanic": "fin_construtor",
         "accepted": [[1, 2, 0]],
         "reason": 1,
-        "explanation": "Neste exemplo, o RDC é da cooperativa e o RDB é do banco. O FGCoop protege depósitos elegíveis em cooperativas associadas, com limites.",
-        "lesson": "FGCoop e FGC têm regras próprias. Identifique a instituição primeiro."
+        "explanation": "Isso! O RDB é do banco, o RDC é da cooperativa e o FGCoop protege os depósitos dela.",
+        "lesson": "O FGC é dos bancos. O FGCoop é das cooperativas. Os dois têm limite."
       }
     ]
   },
@@ -934,22 +934,22 @@
         "mechanic": "fin_construtor",
         "accepted": [[0]],
         "reason": -1,
-        "explanation": "O aplicativo é só um canal. A proteção do FGC depende do produto, do emissor e dos limites.",
-        "lesson": "Produto elegível em banco associado."
+        "explanation": "Isso! O CDB de banco associado pode ter a proteção, até o limite.",
+        "lesson": "O aplicativo só mostra a oferta. Quem deve é o banco."
       },
       {
         "mechanic": "fin_construtor",
         "accepted": [[2, 1]],
         "reason": -1,
-        "explanation": "O aplicativo é só um canal. A proteção do FGC depende do produto, do emissor e dos limites.",
-        "lesson": "O canal sozinho não resolve."
+        "explanation": "Isso! Ação não tem FGC. E o nome do aplicativo não basta para saber.",
+        "lesson": "Procure o produto, quem emitiu e o valor."
       },
       {
         "mechanic": "fin_construtor",
         "accepted": [[1, 0, 0, 1]],
         "reason": 0,
         "explanation": "O CDB e o RDB podem ser cobertos nessas condições. As cotas do fundo e as ações ficam fora.",
-        "lesson": "O canal de venda não determina a cobertura."
+        "lesson": "Quem define a proteção é o produto, e não a tela."
       }
     ]
   },
@@ -961,22 +961,22 @@
         "mechanic": "fin_construtor",
         "accepted": [[0]],
         "reason": -1,
-        "explanation": "FII e Fiagro são fundos. Suas cotas podem variar de preço e o rendimento não é garantido.",
-        "lesson": "Fundo de investimento imobiliário."
+        "explanation": "Isso! O fundo de imóveis é o FII.",
+        "lesson": "O dinheiro do aluguel pode mudar de um mês para outro."
       },
       {
         "mechanic": "fin_construtor",
         "accepted": [[1, 2]],
         "reason": -1,
-        "explanation": "FII e Fiagro são fundos. Suas cotas podem variar de preço e o rendimento não é garantido.",
-        "lesson": "Fundo das cadeias do agronegócio."
+        "explanation": "Isso! O fundo que empresta para o campo é o Fiagro. Quem compra uma cota é cotista.",
+        "lesson": "Cota é uma parte do fundo."
       },
       {
         "mechanic": "fin_construtor",
         "accepted": [[0, 2, 1]],
         "reason": 2,
-        "explanation": "FII e Fiagro são fundos. Suas cotas podem variar de preço e o rendimento não é garantido.",
-        "lesson": "Renda recebida e preço da cota podem seguir caminhos diferentes."
+        "explanation": "Isso! O FII é dos imóveis, o Fiagro é do campo e o cotista tem uma parte do fundo.",
+        "lesson": "O aluguel é uma coisa. O preço da cota é outra."
       }
     ]
   },
@@ -988,22 +988,22 @@
         "mechanic": "fin_construtor",
         "accepted": [[0]],
         "reason": -1,
-        "explanation": "O ETF busca acompanhar um índice. Um BDR é um certificado negociado no Brasil que representa um ativo do exterior.",
-        "lesson": "Fundo que segue um índice."
+        "explanation": "Isso! O ETF é um fundo que tenta acompanhar um índice.",
+        "lesson": "O BDR é outra coisa: um certificado ligado a um ativo de fora do país."
       },
       {
         "mechanic": "fin_construtor",
         "accepted": [[2, 1]],
         "reason": -1,
-        "explanation": "O ETF busca acompanhar um índice. Um BDR é um certificado negociado no Brasil que representa um ativo do exterior.",
-        "lesson": "Medida de desempenho."
+        "explanation": "Isso! O índice é a medida. O BDR representa aqui uma ação de fora.",
+        "lesson": "Com o BDR, a negociação acontece no Brasil."
       },
       {
         "mechanic": "fin_construtor",
         "accepted": [[1, 0, 2]],
         "reason": 1,
-        "explanation": "O ETF busca acompanhar um índice. Um BDR é um certificado negociado no Brasil que representa um ativo do exterior.",
-        "lesson": "Um BDR é um certificado que representa um ativo do exterior. Um ETF busca acompanhar um índice."
+        "explanation": "Isso! O BDR é certificado, o ETF é fundo e o índice é medida.",
+        "lesson": "O ETF acompanha o índice na subida e na descida."
       }
     ]
   },
@@ -1015,22 +1015,22 @@
         "mechanic": "fin_construtor",
         "accepted": [[3, 2]],
         "reason": -1,
-        "explanation": "Ganho de R$ 2. Ao comprar uma ação, você participa da empresa e assume risco.",
-        "lesson": "Preço, distribuição e custo entram no resultado."
+        "explanation": "Vendeu por R$ 22 o que custou R$ 20. Ganho de R$ 2.",
+        "lesson": "Preço, dividendo e custo entram no resultado."
       },
       {
         "mechanic": "fin_construtor",
-        "accepted": [[3, 1]],
+        "accepted": [[3, -3]],
         "reason": -1,
-        "explanation": "Ganho de R$ 1. Ao comprar uma ação, você participa da empresa e assume risco.",
-        "lesson": "Preço, distribuição e custo entram no resultado."
+        "explanation": "Entraram R$ 30 da venda e R$ 3 de dividendo. Saíram R$ 35 da compra e R$ 1 de custo. Perda de R$ 3.",
+        "lesson": "O dividendo diminuiu a perda, mas não cobriu a queda inteira."
       },
       {
         "mechanic": "fin_construtor",
         "accepted": [[3, -1]],
         "reason": 0,
-        "explanation": "Perda de R$ 1. Ao comprar uma ação, você participa da empresa e assume risco.",
-        "lesson": "Um custo maior diminui o resultado final."
+        "explanation": "Entraram R$ 36 da venda e R$ 5 de dividendo. Saíram R$ 40 da compra e R$ 2 de custo. Perda de R$ 1.",
+        "lesson": "Mais R$ 1 de custo leva a perda de R$ 1 para R$ 2."
       }
     ]
   },
@@ -1042,22 +1042,22 @@
         "mechanic": "fin_construtor",
         "accepted": [[3, 2]],
         "reason": -1,
-        "explanation": "Ficaram 3 peças livres. Nenhuma foi usada duas vezes.",
-        "lesson": "Uma peça guardada deixa de estar livre para gastar."
+        "explanation": "Ficaram 3 moedas livres. Nenhuma foi usada duas vezes.",
+        "lesson": "3 + 2 + 3 = 8. As três partes juntas dão todas as moedas."
       },
       {
         "mechanic": "fin_construtor",
-        "accepted": [[4, 2]],
+        "accepted": [[5, 3]],
         "reason": -1,
-        "explanation": "Ficaram 4 peças livres. Nenhuma foi usada duas vezes.",
-        "lesson": "Uma peça guardada deixa de estar livre para gastar."
+        "explanation": "Metade de 10 é 5. Tirando mais 3, ficaram 2 moedas livres.",
+        "lesson": "Moeda guardada não está mais livre para gastar."
       },
       {
         "mechanic": "fin_construtor",
-        "accepted": [[5, 4]],
-        "reason": 2,
-        "explanation": "Ficaram 3 peças livres. Nenhuma foi usada duas vezes.",
-        "lesson": "Cada peça tem um destino por vez."
+        "accepted": [[4, 4]],
+        "reason": 1,
+        "explanation": "Um terço de 12 é 4. Sobraram 8, e metade de 8 é 4. Ficaram 4 moedas livres.",
+        "lesson": "Na caderneta, o banco paga um rendimento. No cofrinho, ninguém paga."
       }
     ]
   },
@@ -1067,24 +1067,24 @@
     "rounds": [
       {
         "mechanic": "fin_construtor",
-        "accepted": [[1]],
+        "accepted": [[0]],
         "reason": -1,
-        "explanation": "Saldo de R$ 110 mais R$ 11 de juros. Agora há R$ 121.",
-        "lesson": "O saldo atualizado vira a nova base."
+        "explanation": "Saldo de R$ 360 mais R$ 30 de juros. Agora há R$ 390.",
+        "lesson": "Nos juros simples, a base é sempre a do começo."
       },
       {
         "mechanic": "fin_construtor",
         "accepted": [[1]],
         "reason": -1,
-        "explanation": "Saldo de R$ 210 mais R$ 10,50 de juros. Agora há R$ 220,50.",
-        "lesson": "O saldo atualizado vira a nova base."
+        "explanation": "Saldo de R$ 363 mais R$ 36,30 de juros. Agora há R$ 399,30.",
+        "lesson": "Nos simples, o fim era R$ 390. Nos compostos, os juros também renderam: R$ 399,30."
       },
       {
         "mechanic": "fin_construtor",
         "accepted": [[2]],
         "reason": 1,
         "explanation": "No fim da segunda rodada, a conta simples tem R$ 120 e a composta tem R$ 121.",
-        "lesson": "Na regra composta, os juros anteriores também podem render."
+        "lesson": "10% de R$ 110 são R$ 11. Por isso a conta composta passou a de juros simples."
       }
     ]
   },
@@ -1094,13 +1094,6 @@
     "rounds": [
       {
         "mechanic": "fin_construtor",
-        "accepted": [[9]],
-        "reason": -1,
-        "explanation": "Agora cabem 9 livros. Um a menos, apesar de haver mais reais.",
-        "lesson": "O poder de compra depende do saldo e dos preços."
-      },
-      {
-        "mechanic": "fin_construtor",
         "accepted": [[12]],
         "reason": -1,
         "explanation": "Agora cabem 12 livros. Dois a mais, pois o preço não mudou.",
@@ -1108,10 +1101,17 @@
       },
       {
         "mechanic": "fin_construtor",
+        "accepted": [[9]],
+        "reason": -1,
+        "explanation": "Agora cabem 9 livros. Um a menos, apesar de haver mais reais.",
+        "lesson": "O dinheiro subiu 10%, e o preço subiu 20%. O preço subiu mais."
+      },
+      {
+        "mechanic": "fin_construtor",
         "accepted": [[10]],
         "reason": 0,
         "explanation": "Agora cabem 10 livros. A mesma quantidade, com mais reais e preço maior.",
-        "lesson": "Antes eram 10 livros de R$ 10. Agora são 10 de R$ 12."
+        "lesson": "Antes eram 10 livros de R$ 10. Agora são 10 livros de R$ 12."
       }
     ]
   },
@@ -1123,7 +1123,7 @@
         "mechanic": "fin_construtor",
         "accepted": [[0]],
         "reason": -1,
-        "explanation": "O plano A libera o dinheiro a tempo.",
+        "explanation": "O plano A libera no dia 1, antes do dia 2. O B só libera no dia 4.",
         "lesson": "O dinheiro precisa estar disponível até o pagamento."
       },
       {
@@ -1131,13 +1131,13 @@
         "accepted": [[0], [1]],
         "reason": -1,
         "explanation": "Os dois servem. A libera no dia 1 e B no dia 4, ambos antes do dia 5.",
-        "lesson": "O dinheiro precisa estar disponível até o pagamento."
+        "lesson": "Com um prazo maior, mais planos servem."
       },
       {
         "mechanic": "fin_construtor",
         "accepted": [[1]],
         "reason": 2,
-        "explanation": "O plano B libera o dinheiro a tempo.",
+        "explanation": "O plano B libera no próprio dia 3. O A só libera no dia 4.",
         "lesson": "O prazo de acesso precisa combinar com o dia do pagamento."
       }
     ]
@@ -1151,21 +1151,21 @@
         "accepted": [[1, 1, 1]],
         "reason": -1,
         "explanation": "Na A, R$ 18. Na B, R$ 11. A economia é de R$ 7.",
-        "lesson": "A quantidade necessária e a entrega mudam o custo final."
+        "lesson": "A loja A só vende de 2 em 2. Para levar 1 livro, você pagaria os 2."
       },
       {
         "mechanic": "fin_construtor",
         "accepted": [[2, 3, 1]],
         "reason": -1,
         "explanation": "Na A, R$ 36. Na B, R$ 33. A economia é de R$ 3.",
-        "lesson": "A quantidade necessária e a entrega mudam o custo final."
+        "lesson": "Na loja A, você levaria 4 livros para usar 3."
       },
       {
         "mechanic": "fin_construtor",
         "accepted": [[1, 2, 0]],
         "reason": 1,
         "explanation": "Na A, R$ 18. Na B, R$ 24. A economia é de R$ 6.",
-        "lesson": "O par de R$ 18 tem preço menor por maçã, mas o gasto mínimo na A é R$ 18."
+        "lesson": "Para levar um livro, a loja A ainda cobra o pacote de R$ 18. A loja B cobra R$ 11."
       }
     ]
   },
@@ -1175,23 +1175,23 @@
     "rounds": [
       {
         "mechanic": "fin_construtor",
-        "accepted": [[3, 4]],
+        "accepted": [[3]],
         "reason": -1,
-        "explanation": "Ganho de R$ 4. Ao comprar uma ação, você participa da empresa e assume risco.",
-        "lesson": "Ser sócio envolve risco. O preço pode cair ou subir."
+        "explanation": "No dia 4, a ação custou R$ 27. No dia 5, já tinha caído para R$ 22.",
+        "lesson": "O preço de uma ação sobe e desce. Quem compra pode ganhar ou perder."
       },
       {
         "mechanic": "fin_construtor",
-        "accepted": [[3, -5]],
+        "accepted": [[0, 1]],
         "reason": -1,
-        "explanation": "Perda de R$ 5. Ao comprar uma ação, você participa da empresa e assume risco.",
-        "lesson": "Ser sócio envolve risco. O preço pode cair ou subir."
+        "explanation": "Isso! Tudo em uma loja: metade de 40 é 20. Em duas lojas: 20 mais metade de 20 dá 30.",
+        "lesson": "Dividir o dinheiro se chama diversificar. O tombo fica menor, mas o risco não acaba."
       },
       {
         "mechanic": "fin_construtor",
         "accepted": [[3, -5]],
         "reason": 0,
-        "explanation": "Perda de R$ 5. Ao comprar uma ação, você participa da empresa e assume risco.",
+        "explanation": "Entraram R$ 73 da venda e R$ 3 de dividendo. Saíram R$ 80 da compra e R$ 1 de custo. Perda de R$ 5.",
         "lesson": "Quem empresta tem um acordo de pagamento, com risco de não receber. Quem compra uma ação participa do resultado."
       }
     ]

@@ -1,5 +1,5 @@
 import { afterEach, expect, mock, test } from 'bun:test'
-import { cleanup, fireEvent, render, screen } from '@testing-library/react'
+import { cleanup, fireEvent, screen } from '@testing-library/react'
 import { forwardRef, type ReactNode } from 'react'
 import {
   simuladoPublicado,
@@ -10,6 +10,7 @@ import { PLAYER_IDS } from './activity-player-view'
 // O Simulado do Explorador no Kids: a tentativa abre nas telas próprias e a ficha é a abertura.
 const pushes: string[] = []
 mock.module('next/navigation', () => ({
+  usePathname: () => '/bibliotecas',
   useRouter: () => ({ push: (url: string) => pushes.push(url), refresh() {} }),
 }))
 mock.module('next/link', () => ({
@@ -38,6 +39,8 @@ mock.module('@sistemazero/studio/player', () => ({
 mock.module('@sistemazero/studio/project-validation', () => ({
   sanitizeProjectForHost: (project: unknown) => project,
 }))
+const { renderNaFaixa } = await import('../support/plataforma')
+const render = renderNaFaixa('explorador')
 const { AttemptPlayer } = await import(
   '../../src/app/(app)/bibliotecas/tentativa/[attemptId]/attempt-player'
 )
@@ -88,7 +91,7 @@ function bffDa(tentativa: ReturnType<typeof tentativaDoSimulado>) {
             ? await tentativa.api.resume(PLAYER_IDS.attempt, comando.expectedVersion)
             : resto === '/complete'
               ? await tentativa.api.complete(PLAYER_IDS.attempt, comando.expectedVersion)
-              : await tentativa.api.interact(PLAYER_IDS.attempt, body as never)
+              : await tentativa.interactions(PLAYER_IDS.attempt, body)
     return Response.json(view)
   })
 }
@@ -103,7 +106,7 @@ test('a tentativa abre na abertura do simulado; Começar vai à questão 1 e Sai
   expect(screen.queryByRole('button', { name: 'Pausar' })).toBeNull()
   fireEvent.click(screen.getByRole('button', { name: 'Começar' }))
   expect(await screen.findByText('Trecho 1 de 3 · Questão 1 de 15')).toBeTruthy()
-  fireEvent.click(screen.getByRole('button', { name: 'A: 542' }))
+  fireEvent.click(screen.getByRole('button', { name: 'C: 4' }))
   fireEvent.click(screen.getByRole('button', { name: 'Sair e continuar depois' }))
   await screen.findByText('Trecho 1 de 3 · Questão 1 de 15')
   for (let i = 0; i < 20 && !pushes.length; i++) await new Promise((ok) => setTimeout(ok, 5))

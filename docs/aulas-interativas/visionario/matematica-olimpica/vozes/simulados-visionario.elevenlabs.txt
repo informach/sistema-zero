@@ -1,18 +1,18 @@
-[warm, playful voice] Um vídeo de 2 minutos ocupa 150 MB. Quantos GB ocupam 40 horas de vídeo na mesma qualidade? Use 1 GB = 1000 MB.
+[warm, playful voice] Um vídeo de 2 minutos ocupa 150 MB. Quantos GB ocupam 40 horas de vídeo na mesma qualidade? Use 1 GB = 1.000 MB.
 
-[warm, clear voice] Na figura: Um vídeo de 2 minutos com 150 MB, e 40 horas de vídeo em GB a descobrir; 1 GB vale 1000 MB.
+[warm, clear voice] Na figura: Um vídeo de 2 minutos com 150 MB, e 40 horas de vídeo em GB a descobrir; 1 GB vale 1.000 MB.
 
-[warm, clear voice, reading options slowly] A, 360 GB. B, 6 GB. C, 180 GB. D, 3 GB. E, 180 000 GB.
+[warm, clear voice, reading options slowly] A, 360 GB. B, 6 GB. C, 180 GB. D, 3 GB. E, 180.000 GB.
 
-[warm, clear voice] Antes da conta: quanto deve dar? menos de 10 GB; 10 a 1000 GB; mais de 1000 GB.
+[warm, clear voice] Antes da conta: quanto deve dar? menos de 10 GB; 10 a 1.000 GB; mais de 1.000 GB.
 
-[warm, playful voice] Um aplicativo tem 1000 usuários. No plano B, o número cresce 20% ao mês sobre o total. Quantos usuários terá daqui a 3 meses?
+[warm, playful voice] Um aplicativo tem 1.000 usuários. No plano B, o número cresce 20% ao mês sobre o total. Quantos usuários terá daqui a 3 meses?
 
-[warm, clear voice] Na figura: Dois planos: A soma 300 usuários por mês; B cresce 20% ao mês sobre o total. Hoje são 1000 usuários.
+[warm, clear voice] Na figura: Dois planos: A soma 300 usuários por mês; B cresce 20% ao mês sobre o total. Hoje são 1.000 usuários.
 
-[warm, clear voice, reading options slowly] A, 1728. B, 1600. C, 1440. D, 1900. E, 2074.
+[warm, clear voice, reading options slowly] A, 1.728. B, 1.600. C, 1.440. D, 1.900. E, 2.074.
 
-[warm, clear voice] Antes da conta: quanto deve dar? menos de 1500; 1500 a 2000; mais de 2000.
+[warm, clear voice] Antes da conta: quanto deve dar? menos de 1.500; 1.500 a 2.000; mais de 2.000.
 
 [warm, playful voice] Cinco pessoas ganham 2, 2, 3, 3 e 20 mil reais. Quanto a média passa da mediana?
 
@@ -42,33 +42,33 @@
 
 [warm, clear voice] Na figura: Quatro casas para dígitos de 0 a 9 sem repetir; a última precisa ser par.
 
-[warm, clear voice, reading options slowly] A, 5040. B, 2520. C, 5000. D, 2296. E, 504.
+[warm, clear voice, reading options slowly] A, 5.040. B, 2.520. C, 5.000. D, 2.296. E, 504.
 
-[warm, clear voice] Antes da conta: quanto deve dar? menos de 1000; 1000 a 4000; mais de 4000.
+[warm, clear voice] Antes da conta: quanto deve dar? menos de 1.000; 1.000 a 4.000; mais de 4.000.
 
 [warm, playful voice] Uma arquibancada tem 20 filas. A 1ª tem 12 lugares e cada fila tem 3 lugares a mais que a anterior. Quantos lugares há ao todo?
 
 [warm, clear voice] Na figura: Filas que crescem: 12 lugares na 1ª, depois 15, 18 e assim por diante, em 20 filas.
 
-[warm, clear voice, reading options slowly] A, 69. B, 1620. C, 840. D, 810. E, 1380.
+[warm, clear voice, reading options slowly] A, 69. B, 1.620. C, 840. D, 810. E, 1.380.
 
-[warm, clear voice] Antes da conta: quanto deve dar? menos de 500; 500 a 1000; mais de 1000.
+[warm, clear voice] Antes da conta: quanto deve dar? menos de 500; 500 a 1.000; mais de 1.000.
 
 [warm, playful voice] Numa escala, cada nível a mais significa 10 vezes mais energia. Um sinal de nível 7 tem quantas vezes a energia de um de nível 4?
 
 [warm, clear voice] Na figura: Uma reta com os níveis de 1 a 9; os níveis 4 e 7 estão marcados. Cada nível a mais é 10 vezes mais energia.
 
-[warm, clear voice, reading options slowly] A, 1000. B, 3. C, 30. D, 1,75. E, 10 000.
+[warm, clear voice, reading options slowly] A, 1.000. B, 3. C, 30. D, 1,75. E, 10.000.
 
 [warm, clear voice] Antes da conta: quanto deve dar? menos de 10; 10 a 100; mais de 100.
 
-[warm, playful voice] Com 40 m de cerca, quer-se cercar um canteiro retangular encostado num muro, que fecha um dos lados. Qual é a maior área possível?
+[warm, playful voice] Escolhem-se ao acaso dois vértices diferentes de um hexágono regular. Qual é a chance de eles serem vizinhos?
 
-[warm, clear voice] Na figura: Um muro em cima e uma cerca em três lados de um retângulo; os dois lados perpendiculares ao muro medem x.
+[warm, clear voice] Na figura: Um hexágono regular com os seis vértices marcados.
 
-[warm, clear voice, reading options slowly] A, 100 m². B, cerca de 178 m². C, 200 m². D, 400 m². E, 192 m².
+[warm, clear voice, reading options slowly] A, 1/3. B, 2/5. C, 1/5. D, 3/5. E, 1/6.
 
-[warm, clear voice] Antes da conta: quanto deve dar? menos de 150 m²; 150 a 300 m²; mais de 300 m².
+[warm, clear voice] Antes da conta: quanto deve dar? menos de 1/4; 1/4 a 1/2; mais de 1/2.
 
 [warm, playful voice] Uma escola tem 400 alunos. Qual é o maior número que se pode garantir de alunos fazendo aniversário num mesmo mês?
 
@@ -78,9 +78,9 @@
 
 [warm, clear voice] Antes da conta: quanto deve dar? menos de 10; 10 a 50; mais de 50.
 
-[warm, playful voice] Uma loja vende camisetas a R$ 30 e bonés a R$ 20. Num dia vendeu 45 peças e faturou R$ 1150. Quantos bonés vendeu?
+[warm, playful voice] Uma loja vende camisetas a R$ 30 e bonés a R$ 20. Num dia vendeu 45 peças e faturou R$ 1.150. Quantos bonés vendeu?
 
-[warm, clear voice] Na figura: Camiseta a 30 reais, boné a 20 reais; 45 peças vendidas e 1150 reais no dia.
+[warm, clear voice] Na figura: Camiseta a 30 reais, boné a 20 reais; 45 peças vendidas e 1.150 reais no dia.
 
 [warm, clear voice, reading options slowly] A, 25. B, 22,5. C, 57,5. D, 35. E, 20.
 
@@ -94,21 +94,21 @@
 
 [warm, clear voice] Antes da conta: quanto deve dar? 1 ou 2; 3 a 5; mais de 5.
 
-[warm, playful voice] Num tabuleiro 8 × 8 tiram-se dois cantos opostos. Dá para cobrir o que sobra com dominós 2 × 1, sem sobrepor?
+[warm, playful voice] Júlio afirma: “n² + n + 41 é primo para todo n natural”. Qual destes valores de n mostra que ele está errado?
 
-[warm, clear voice] Na figura: Um tabuleiro de xadrez 8 por 8 sem dois cantos opostos, e um dominó que cobre duas casas vizinhas.
+[warm, clear voice] Na figura: A frase de Júlio e três testes: n igual a 1, 2 e 3 dão 43, 47 e 53, todos primos.
 
-[warm, clear voice, reading options slowly] A, Sim: são 62 casas, 31 dominós. B, Não: 62 não é múltiplo de 4. C, Não: sobram 32 casas de uma cor e 30 da outra. D, Sim, se os dominós puderem girar. E, Não: 62 é ímpar.
+[warm, clear voice, reading options slowly] A, 40. B, 10. C, 20. D, 30. E, 39.
 
-[warm, playful voice] Regra: “se tem convite, então tem senha”. Ana tem senha, Bia não tem convite, Caio não tem senha e Davi tem convite. Quem com certeza tem os dois?
+[warm, playful voice] Regra: “se tem convite, então tem senha”. Debinha tem senha, Dedé não tem convite, Helena não tem senha e Júlio tem convite. Quem com certeza tem os dois?
 
-[warm, clear voice] Na figura: A regra “se tem convite, então tem senha” e quatro cartões: Ana tem senha, Bia sem convite, Caio sem senha, Davi tem convite.
+[warm, clear voice] Na figura: A regra “se tem convite, então tem senha” e quatro cartões: Debinha tem senha, Dedé sem convite, Helena sem senha, Júlio tem convite.
 
-[warm, clear voice, reading options slowly] A, Ana e Davi. B, Só a Ana. C, Ninguém. D, Só o Davi. E, Todos, menos o Caio.
+[warm, clear voice, reading options slowly] A, Debinha e Júlio. B, Só Debinha. C, Ninguém. D, Só Júlio. E, Todos, menos Helena.
 
-[warm, playful voice] Uma dívida de R$ 1000 cresce 10% ao mês sobre o total. Em quantos meses ela passa a ser mais que o dobro do valor inicial?
+[warm, playful voice] Uma dívida de R$ 1.000 cresce 10% ao mês sobre o total. Em quantos meses ela passa a ser mais que o dobro do valor inicial?
 
-[warm, clear voice] Na figura: Colunas de uma dívida que começa em 1000 reais e cresce 10% ao mês: 1100, 1210, 1331 e assim por diante.
+[warm, clear voice] Na figura: Colunas de uma dívida que começa em 1.000 reais e cresce 10% ao mês: 1.100, 1.210, 1.331 e assim por diante.
 
 [warm, clear voice, reading options slowly] A, 10. B, 8. C, 7. D, 20. E, 9.
 
@@ -122,13 +122,13 @@
 
 [warm, clear voice] Antes da conta: quanto deve dar? negativa; entre 0 e 5; maior que 5.
 
-[warm, playful voice] Escolhem-se ao acaso dois vértices diferentes de um hexágono regular. Qual é a chance de eles serem vizinhos?
+[warm, playful voice] Com 40 m de cerca, quer-se cercar um canteiro retangular encostado num muro, que fecha um dos lados. Qual é a maior área possível?
 
-[warm, clear voice] Na figura: Um hexágono regular com os seis vértices marcados.
+[warm, clear voice] Na figura: Um muro em cima e uma cerca em três lados de um retângulo; os dois lados perpendiculares ao muro medem x.
 
-[warm, clear voice, reading options slowly] A, 1/3. B, 2/5. C, 1/5. D, 3/5. E, 1/6.
+[warm, clear voice, reading options slowly] A, 100 m². B, cerca de 178 m². C, 200 m². D, 400 m². E, 192 m².
 
-[warm, clear voice] Antes da conta: quanto deve dar? menos de 1/4; 1/4 a 1/2; mais de 1/2.
+[warm, clear voice] Antes da conta: quanto deve dar? menos de 150 m²; 150 a 300 m²; mais de 300 m².
 
 [warm, playful voice] Numa malha de 5 por 5 quadradinhos, quantos quadrados de todos os tamanhos têm os lados sobre as linhas da malha?
 
@@ -138,11 +138,11 @@
 
 [warm, clear voice] Antes da conta: quanto deve dar? menos de 30; 30 a 100; mais de 100.
 
-[warm, playful voice] Bruno afirma: “n² + n + 41 é primo para todo n natural”. Qual destes valores de n mostra que ele está errado?
+[warm, playful voice] Num tabuleiro 8 × 8 tiram-se dois cantos opostos. Dá para cobrir o que sobra com dominós 2 × 1, sem sobrepor?
 
-[warm, clear voice] Na figura: A frase de Bruno e três testes: n igual a 1, 2 e 3 dão 43, 47 e 53, todos primos.
+[warm, clear voice] Na figura: Um tabuleiro de xadrez 8 por 8 sem dois cantos opostos, e um dominó que cobre duas casas vizinhas.
 
-[warm, clear voice, reading options slowly] A, 40. B, 10. C, 20. D, 30. E, 39.
+[warm, clear voice, reading options slowly] A, Sim: são 62 casas, 31 dominós. B, Não: 62 não é múltiplo de 4. C, Não: sobram 32 casas de uma cor e 30 da outra. D, Sim, se os dominós puderem girar. E, Não: 62 é ímpar.
 
 [warm, playful voice] A altura de uma cadeira de roda-gigante é h(t) = 12 + 10 · sen(πt/15), com t em minutos. Quanto tempo dura uma volta?
 
@@ -152,9 +152,9 @@
 
 [warm, clear voice] Antes da conta: quanto deve dar? menos de 20 min; 20 a 60 min; mais de 60 min.
 
-[warm, playful voice] Uma dívida começa em 1000 reais. Plano A, juros simples: mais 120 reais por mês. Plano B, juros compostos: mais 10% da dívida anterior.
+[warm, playful voice] Uma dívida começa em 1.000 reais. Plano A, juros simples: mais 120 reais por mês. Plano B, juros compostos: mais 10% da dívida anterior.
 
-[warm, clear voice] Na figura: Duas fileiras de cartões, uma por plano. Plano A, juros simples: 1000 reais no mês 0, uma seta com mais 120 e 1120 no mês 1. Plano B, juros compostos: 1000 no mês 0, uma seta com mais 10% e 1100 no mês 1. O mês 2 dos dois planos está em branco, com um ponto de interrogação.
+[warm, clear voice] Na figura: Duas fileiras de cartões, uma por plano. Plano A, juros simples: 1.000 reais no mês 0, uma seta com mais 120 e 1.120 no mês 1. Plano B, juros compostos: 1.000 no mês 0, uma seta com mais 10% e 1.100 no mês 1. O mês 2 dos dois planos está em branco, com um ponto de interrogação.
 
 [warm, clear voice] Item a. No plano B, quanto é a dívida no mês 2?
 
@@ -206,9 +206,9 @@
 
 [warm, clear voice] Item a. Pelo modelo, quantas visualizações o vídeo terá no dia 3?
 
-[warm, clear voice] Item b. Pelo modelo, em que dia o vídeo passa de 100 000 visualizações?
+[warm, clear voice] Item b. Pelo modelo, em que dia o vídeo passa de 100.000 visualizações?
 
-[warm, clear voice] Item c. Em que dia o modelo passaria de 200 milhões, a população do Brasil? Isso faz sentido? Explique onde o modelo deixa de valer.
+[warm, clear voice] Item c. Em que dia o modelo passa de 200 milhões? Faz sentido? No dia 12, previa 409.600, e o vídeo teve 220.700. Onde ele falha?
 
 [warm, clear voice] No item c, responda em três partes: O que o modelo prevê; Por que deixa de valer; O que eu mudaria.
 
@@ -220,7 +220,7 @@
 
 [warm, clear voice] Item b. Com 6 moedas, jogando à vontade, quantas filas diferentes de caras e coroas dá para obter, contando a do começo?
 
-[warm, clear voice] Item c. Lia diz: “com um número ímpar de moedas, sempre dá para deixar todas em coroa”. Ela tem razão? Diga o que não muda nas jogadas.
+[warm, clear voice] Item c. Debinha diz: “com um número ímpar de moedas, sempre dá para deixar todas em coroa”. Ela tem razão? Diga o que não muda nas jogadas.
 
 [warm, clear voice] No item c, responda em três partes: O contraexemplo; O que não muda; A minha conjectura.
 
@@ -228,9 +228,9 @@
 
 [warm, clear voice] Na figura: Uma ciclista com o velocímetro marcando 18 km/h e um relógio marcando 1 minuto. A distância em metros está com um ponto de interrogação.
 
-[warm, clear voice, reading options slowly] A, 5 m. B, 1 080 m. C, 300 m. D, 0,3 m. E, 18 000 m.
+[warm, clear voice, reading options slowly] A, 5 m. B, 1.080 m. C, 300 m. D, 0,3 m. E, 18.000 m.
 
-[warm, clear voice] Antes da conta: quanto deve dar? menos de 50 m; de 50 a 1 000 m; mais de 1 000 m.
+[warm, clear voice] Antes da conta: quanto deve dar? menos de 50 m; de 50 a 1.000 m; mais de 1.000 m.
 
 [warm, playful voice] Numa planilha, a coluna B calcula P(x) = x² + 4x − 1, com x na coluna A. Que valor aparece em B quando A tem −3?
 
@@ -254,13 +254,13 @@
 
 [warm, clear voice, reading options slowly] A, 38 min. B, 30 min. C, 46 min. D, 15 min. E, 7,5 min.
 
-[warm, playful voice] Um prêmio de R$ 9 000 é dividido entre três jogadores. Ana recebe o dobro de Bia, e Caio recebe R$ 600 a mais que Bia. Quanto recebe Bia?
+[warm, playful voice] Um prêmio de R$ 9.000 é dividido entre três jogadores. Debinha recebe o dobro de Dedé, e Helena recebe R$ 600 a mais que Dedé. Quanto recebe Dedé?
 
-[warm, clear voice] Na figura: Três barras: Bia com uma parte, Ana com duas partes iguais à de Bia e Caio com uma parte e mais R$ 600. As três juntas dão R$ 9 000.
+[warm, clear voice] Na figura: Três barras: Dedé com uma parte, Debinha com duas partes iguais à de Dedé e Helena com uma parte e mais R$ 600. As três juntas dão R$ 9.000.
 
-[warm, clear voice, reading options slowly] A, R$ 2 250. B, R$ 3 000. C, R$ 2 400. D, R$ 4 200. E, R$ 2 100.
+[warm, clear voice, reading options slowly] A, R$ 2.250. B, R$ 3.000. C, R$ 2.400. D, R$ 4.200. E, R$ 2.100.
 
-[warm, playful voice] A média de Lia em 4 provas é 7. Que nota ela precisa tirar na 5ª prova para a média das cinco ficar 7,4?
+[warm, playful voice] A média de Debinha em 4 provas é 7. Que nota ela precisa tirar na 5ª prova para a média das cinco ficar 7,4?
 
 [warm, clear voice] Na figura: Quatro provas com a média 7 marcada embaixo e uma quinta prova com um ponto de interrogação. Embaixo, a média que se quer: 7,4.
 
@@ -282,17 +282,17 @@
 
 [warm, clear voice] Antes da conta: quanto deve dar? menos de 25%; de 25% a 50%; mais de 50%.
 
-[warm, playful voice] Cada ângulo interno de um polígono regular mede 150°. Quantos lados tem esse polígono?
+[warm, playful voice] Cada ângulo interno de um polígono regular mede 160°. Quantos lados tem esse polígono?
 
-[warm, clear voice] Na figura: Três lados seguidos de um polígono regular, com o ângulo interno de 150° marcado entre dois deles. O resto do polígono está tracejado e apagado.
+[warm, clear voice] Na figura: Três lados seguidos de um polígono regular, com o ângulo interno de 160° marcado entre dois deles. O resto do polígono está tracejado e apagado.
 
-[warm, clear voice, reading options slowly] A, 6. B, 30. C, 5. D, 2,4. E, 12.
+[warm, clear voice, reading options slowly] A, 9. B, 20. C, 8. D, 2,25. E, 18.
 
 [warm, playful voice] A luz percorre 3 × 10⁸ m por segundo. O Sol está a 1,5 × 10¹¹ m da Terra. Quanto tempo a luz do Sol leva para chegar aqui?
 
 [warm, clear voice] Na figura: O Sol à esquerda e a Terra à direita, fora de escala, com a distância de 1,5 × 10¹¹ m entre eles. Embaixo, a velocidade da luz, 3 × 10⁸ m/s, e o tempo com um ponto de interrogação.
 
-[warm, clear voice, reading options slowly] A, 8,3 s. B, 5 000 s. C, 500 s. D, 2 × 10⁻³ s. E, 4,5 × 10¹⁹ s.
+[warm, clear voice, reading options slowly] A, 8,3 s. B, 5.000 s. C, 500 s. D, 2 × 10⁻³ s. E, 4,5 × 10¹⁹ s.
 
 [warm, clear voice] Antes da conta: quanto deve dar? menos de 1 minuto; de 1 minuto a 1 hora; mais de 1 hora.
 
@@ -334,13 +334,13 @@
 
 [warm, clear voice, reading options slowly] A, (7, 3). B, (3, 7). C, (9, 19). D, (0, 10). E, (11/3, 25/3).
 
-[warm, playful voice] No banco de um jogo, 2 000 moedas rendem 10% ao mês. Em 3 meses, quanto os juros compostos rendem a mais que os juros simples?
+[warm, playful voice] No banco de um jogo, 2.000 moedas rendem 10% ao mês. Em 3 meses, quanto os juros compostos rendem a mais que os juros simples?
 
-[warm, clear voice] Na figura: Um cofre do jogo com 2 000 moedas e a taxa de 10% ao mês. Duas colunas, juros simples e juros compostos, ao longo de 3 meses; a diferença está com um ponto de interrogação.
+[warm, clear voice] Na figura: Um cofre do jogo com 2.000 moedas e a taxa de 10% ao mês. Duas colunas, juros simples e juros compostos, ao longo de 3 meses; a diferença está com um ponto de interrogação.
 
-[warm, clear voice, reading options slowly] A, 20 moedas. B, nada: rendem igual. C, 662 moedas. D, 2 662 moedas. E, 62 moedas.
+[warm, clear voice, reading options slowly] A, 20 moedas. B, nada: rendem igual. C, 662 moedas. D, 2.662 moedas. E, 62 moedas.
 
-[warm, clear voice] Antes da conta: quanto deve dar? menos de 100 moedas; de 100 a 1 000 moedas; mais de 1 000 moedas.
+[warm, clear voice] Antes da conta: quanto deve dar? menos de 100 moedas; de 100 a 1.000 moedas; mais de 1.000 moedas.
 
 [warm, playful voice] Uma caixa tem 3 bolas azuis e 2 vermelhas. Tira-se uma, ela volta para a caixa, e tira-se outra. Qual é a chance de saírem cores diferentes?
 
@@ -350,23 +350,23 @@
 
 [warm, clear voice] Antes da conta: quanto deve dar? menos de 30%; de 30% a 49%; 50% ou mais.
 
-[warm, playful voice] Uma bola é chutada para cima. Sua altura, em metros, é h(t) = 20t − 5t², com t em segundos. Quanto tempo ela fica no ar?
+[warm, playful voice] Uma bola é chutada para cima. Sua altura, em metros, é h(t) = 30t − 5t², com t em segundos. Quanto tempo ela fica no ar?
 
-[warm, clear voice] Na figura: A trajetória da bola, que sobe e desce até o chão, sem escala e sem o ponto mais alto marcado. Ao lado, h(t) = 20t − 5t², com t em segundos e h em metros.
+[warm, clear voice] Na figura: A trajetória da bola, que sobe e desce até o chão, sem escala e sem o ponto mais alto marcado. Ao lado, h(t) = 30t − 5t², com t em segundos e h em metros.
 
-[warm, clear voice, reading options slowly] A, 4 s. B, 2 s. C, 20 s. D, 0,25 s. E, 15 s.
+[warm, clear voice, reading options slowly] A, 6 s. B, 3 s. C, 45 s. D, cerca de 0,17 s. E, 25 s.
 
-[warm, playful voice] Uma colônia tem 1 000 bactérias e dobra a cada 20 minutos. Em quanto tempo ela chega a 64 000 bactérias?
+[warm, playful voice] Uma colônia tem 1.000 bactérias e dobra a cada 20 minutos. Em quanto tempo ela chega a 64.000 bactérias?
 
-[warm, clear voice] Na figura: Uma placa com a colônia: começa com 1 000 bactérias, dobra a cada 20 minutos e deve chegar a 64 000. O tempo está com um ponto de interrogação.
+[warm, clear voice] Na figura: Uma placa com a colônia: começa com 1.000 bactérias, dobra a cada 20 minutos e deve chegar a 64.000. O tempo está com um ponto de interrogação.
 
 [warm, clear voice, reading options slowly] A, 6 min. B, 1 h 40 min. C, 21 h. D, 2 h. E, 36 min.
 
 [warm, clear voice] Antes da conta: quanto deve dar? menos de 1 hora; de 1 a 5 horas; mais de 5 horas.
 
-[warm, playful voice] Num grupo de 8 pessoas, forma-se uma comissão de 3. Ana e Beto não podem ficar juntos na comissão. Quantas comissões são possíveis?
+[warm, playful voice] Num grupo de 8 pessoas, forma-se uma comissão de 3. Dedé e Júlio não podem ficar juntos na comissão. Quantas comissões são possíveis?
 
-[warm, clear voice] Na figura: Oito pessoas em roda, com os nomes. Ana e Beto estão ligados por um traço vermelho cortado: não podem ficar juntos. Embaixo, a comissão de 3.
+[warm, clear voice] Na figura: Oito pessoas em roda: Dedé, Júlio e mais seis, com os números de 3 a 8. Dedé e Júlio estão ligados por um traço vermelho cortado: não podem ficar juntos. Embaixo, a comissão de 3.
 
 [warm, clear voice, reading options slowly] A, 56. B, 50. C, 55. D, 20. E, 300.
 
@@ -376,19 +376,19 @@
 
 [warm, clear voice, reading options slowly] A, 16. B, 12. C, 43. D, 13. E, 5.
 
-[warm, playful voice] Lia diz: “se a e b são irracionais, então a + b é irracional”. Qual par mostra que ela está errada?
+[warm, playful voice] Debinha diz: “se a e b são irracionais, então a + b é irracional”. Qual par mostra que ela está errada?
 
-[warm, clear voice] Na figura: Lia e um balão com a frase: se a e b são irracionais, então a + b é irracional. Embaixo, a pergunta: qual par derruba a frase?
+[warm, clear voice] Na figura: Um balão com a frase de Debinha: se a e b são irracionais, então a + b é irracional. Embaixo, a pergunta: qual par derruba a frase?
 
 [warm, clear voice, reading options slowly] A, √2 e √3. B, √2 e −√2. C, √2 e √8. D, √4 e √9. E, nenhum: a frase vale sempre.
 
-[warm, playful voice] As vendas subiram de 100 mil para 150 mil. No infográfico, o lado do quadrado que representa as vendas também cresceu 50%. Quanto cresceu a área do quadrado?
+[warm, playful voice] As vendas subiram 50%. O infográfico aumentou o lado do quadrado em 50%, e a área exagerou. Por quanto multiplicar o lado para a área também subir 50%?
 
-[warm, clear voice] Na figura: Dois quadrados: o de 100 mil e o de 150 mil, com o lado 50% maior. O crescimento da área está com um ponto de interrogação.
+[warm, clear voice] Na figura: Dois quadrados: o de 100 mil e o de 150 mil, com o lado 50% maior. A pergunta é por quanto multiplicar o lado para a área não exagerar.
 
-[warm, clear voice, reading options slowly] A, 50%. B, 225%. C, 25%. D, 237,5%. E, 125%.
+[warm, clear voice, reading options slowly] A, 1,5. B, 1,25. C, 2,25. D, 0,75. E, cerca de 1,22.
 
-[warm, clear voice] Antes da conta: quanto deve dar? menos de 75%; de 75% a 200%; mais de 200%.
+[warm, clear voice] Antes da conta: quanto deve dar? menos de 1,1; de 1,1 a 1,4; mais de 1,4.
 
 [warm, playful voice] Um cubo 5 × 5 × 5, montado com cubinhos, tem as faces de fora pintadas e depois é desmontado. Quantos cubinhos têm exatamente duas faces pintadas?
 
@@ -404,11 +404,11 @@
 
 [warm, clear voice] Antes da conta: quanto deve dar? menos de 5; de 5 a 15; mais de 15.
 
-[warm, playful voice] Um vaso quebrou, e foi um só destes três. Ana: “Foi o Caio.” Bia: “Não fui eu.” Caio: “A Ana mente.” Só um diz a verdade. Quem quebrou?
+[warm, playful voice] Cada um ou sempre diz a verdade ou sempre mente. Debinha: “Dedé mente.” Dedé: “Helena mente.” Helena: “Os dois mentem.” Quem diz a verdade?
 
-[warm, clear voice] Na figura: Ana, Bia e Caio, cada um com um balão: Ana diz “Foi o Caio.”, Bia diz “Não fui eu.” e Caio diz “A Ana mente.”. Embaixo: só um diz a verdade.
+[warm, clear voice] Na figura: Três balões, cada um com o nome de quem fala: Debinha diz “Dedé mente.”, Dedé diz “Helena mente.” e Helena diz “Os dois mentem.”. Embaixo, a pergunta: quem diz a verdade?
 
-[warm, clear voice, reading options slowly] A, Caio. B, Ana. C, não dá para saber. D, Ana ou Caio. E, Bia.
+[warm, clear voice, reading options slowly] A, só Helena. B, só Debinha. C, não dá para saber. D, Debinha e Helena. E, só Dedé.
 
 [warm, playful voice] No plano cartesiano, os pontos A(0, 0), B(6, 2) e C(2, 6) são os vértices de um triângulo. Qual é a área desse triângulo?
 
@@ -422,11 +422,11 @@
 
 [warm, clear voice, reading options slowly] A, 55. B, depende da ordem. C, 46. D, 45. E, 64.
 
-[warm, playful voice] Um cinema cobra R$ 20 e vende 300 ingressos. Cada R$ 1 a mais no preço faz vender 10 ingressos a menos. Que preço dá a maior receita?
+[warm, playful voice] Um cinema cobra R$ 20 e vende 300 ingressos. Cada R$ 1 a mais tira 10 ingressos. Cada pessoa gasta R$ 5 em pipoca. Que preço dá a maior receita?
 
 [warm, clear voice] Na figura: Um ingresso de cinema de R$ 20 e 300 ingressos vendidos. Uma seta: cada R$ 1 a mais, 10 ingressos a menos. O preço da maior receita está com um ponto de interrogação.
 
-[warm, clear voice, reading options slowly] A, R$ 20. B, R$ 25. C, R$ 30. D, R$ 50. E, R$ 6 250.
+[warm, clear voice, reading options slowly] A, R$ 20. B, R$ 22,50. C, R$ 25. D, R$ 27,50. E, R$ 7.562,50.
 
 [warm, playful voice] Uma escada tem 8 degraus. A cada passo, sobe-se 1 ou 2 degraus. De quantos jeitos diferentes dá para subir a escada toda?
 
@@ -442,9 +442,9 @@
 
 [warm, clear voice] Antes da conta: quanto deve dar? o desvio diminui; o desvio fica igual; o desvio aumenta.
 
-[warm, playful voice] Uma bicicleta custa R$ 1000 à vista. A prazo: R$ 500 de entrada e R$ 550 um mês depois. Qual é a taxa de juros ao mês?
+[warm, playful voice] Uma bicicleta custa R$ 1.000 à vista. A prazo: R$ 500 de entrada e R$ 550 um mês depois. Qual é a taxa de juros ao mês?
 
-[warm, clear voice] Na figura: À esquerda, a bicicleta por R$ 1000 à vista. À direita, a prazo: R$ 500 de entrada hoje e R$ 550 daqui a um mês. Embaixo, a taxa ao mês com um ponto de interrogação.
+[warm, clear voice] Na figura: À esquerda, a bicicleta por R$ 1.000 à vista. À direita, a prazo: R$ 500 de entrada hoje e R$ 550 daqui a um mês. Embaixo, a taxa ao mês com um ponto de interrogação.
 
 [warm, clear voice, reading options slowly] A, 10%. B, 5%. C, cerca de 4,8%. D, 110%. E, 0%: não há juros.
 
@@ -534,27 +534,27 @@
 
 [warm, clear voice, reading options slowly] A, 180 cm³. B, 48 cm³. C, 216 cm³. D, 120 cm³. E, 144 cm³.
 
-[warm, playful voice] De um farol, um barco está a 5 km e outro a 8 km, e as duas direções formam 60°. Qual é a distância entre os barcos?
+[warm, playful voice] De um farol, um barco está a 7 km e outro a 15 km, e as duas direções formam 60°. Qual é a distância entre os barcos?
 
-[warm, clear voice] Na figura: Um farol e duas linhas até dois barcos, uma de 5 km e outra de 8 km, com 60° entre elas, fora de escala. A distância entre os barcos, tracejada, tem um ponto de interrogação.
+[warm, clear voice] Na figura: Um farol e duas linhas até dois barcos, uma de 7 km e outra de 15 km, com 60° entre elas, fora de escala. A distância entre os barcos, tracejada, tem um ponto de interrogação.
 
-[warm, clear voice, reading options slowly] A, cerca de 9,4 km. B, 13 km. C, 7 km. D, cerca de 11,4 km. E, 6,5 km.
+[warm, clear voice, reading options slowly] A, cerca de 16,6 km. B, 22 km. C, 13 km. D, cerca de 19,5 km. E, 11 km.
 
-[warm, clear voice] Antes da conta: quanto deve dar? menos de 5 km; 5 a 8 km; mais de 8 km.
+[warm, clear voice] Antes da conta: quanto deve dar? menos de 8 km; 8 a 15 km; mais de 15 km.
 
 [warm, playful voice] A maquete maciça de um prédio, na escala 1 : 100, usa 3 kg de gesso. Quantas toneladas teria o prédio, se fosse maciço do mesmo gesso?
 
 [warm, clear voice] Na figura: Uma maquete pequena de 3 kg ao lado do contorno de um prédio grande, fora de escala, com a escala 1 : 100 e a massa do prédio em interrogação.
 
-[warm, clear voice, reading options slowly] A, 3 000 t. B, 0,3 t. C, 30 t. D, 300 t. E, 3 000 000 t.
+[warm, clear voice, reading options slowly] A, 3.000 t. B, 0,3 t. C, 30 t. D, 300 t. E, 3.000.000 t.
 
-[warm, clear voice] Antes da conta: quanto deve dar? menos de 100 t; 100 a 10 000 t; mais de 10 000 t.
+[warm, clear voice] Antes da conta: quanto deve dar? menos de 100 t; 100 a 10.000 t; mais de 10.000 t.
 
 [warm, playful voice] Marcam-se 8 pontos numa circunferência. Quantos quadriláteros têm os quatro vértices entre esses pontos?
 
 [warm, clear voice] Na figura: Uma circunferência com 8 pontos marcados e um quadrilátero de exemplo com vértices em quatro deles.
 
-[warm, clear voice, reading options slowly] A, 1680. B, 56. C, 32. D, 70. E, 35.
+[warm, clear voice, reading options slowly] A, 1.680. B, 56. C, 32. D, 70. E, 35.
 
 [warm, playful voice] Arrumando figurinhas em grupos de 3, sobram 2; em grupos de 5, sobram 4. Quantas sobram em grupos de 15?
 
@@ -604,7 +604,7 @@
 
 [warm, clear voice] Na figura: Três pinos e uma torre de discos no primeiro, do maior embaixo ao menor em cima. Ao lado, a regra: a₁ = 1 e aₙ₊₁ = 2aₙ + 1; para 10 discos, um ponto de interrogação.
 
-[warm, clear voice, reading options slowly] A, 1024. B, 19. C, 1023. D, 511. E, 2047.
+[warm, clear voice, reading options slowly] A, 1.024. B, 19. C, 1.023. D, 511. E, 2.047.
 
 [warm, playful voice] Há 2 camaleões vermelhos, 3 verdes e 4 azuis. Quando dois de cores diferentes se encontram, ambos mudam para a terceira cor. Podem ficar todos da mesma cor?
 

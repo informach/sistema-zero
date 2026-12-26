@@ -12,6 +12,7 @@
  * o jeito normal de chegar.
  */
 import { expect, type Page, test } from '@playwright/test'
+import { criarModeloComNome, criarModeloNoExplorador } from './criar'
 
 const SIZES = [
   { width: 1366, height: 768 },
@@ -21,12 +22,7 @@ const SIZES = [
 ] as const
 
 async function createModel(page: Page, name: string): Promise<void> {
-  await page.getByRole('button', { name: 'Criar novo' }).click()
-  await page.getByText('Mais opções para começar', { exact: true }).click()
-  await page.getByRole('button', { name: 'Configurar modelo' }).click()
-  await page.getByRole('button', { name: 'Continuar' }).click()
-  await page.getByLabel('Nome', { exact: true }).fill(name)
-  await page.getByRole('button', { name: 'Criar', exact: true }).click()
+  await criarModeloComNome(page, name)
 }
 
 /** Os controles cujo centro, visível, cai em outro elemento. Nome e quem cobre, para o erro. */
@@ -352,8 +348,7 @@ test('a mesa do Explorador mantém as vistas e os ajustes acessíveis em retrato
   page,
 }) => {
   await page.goto('/?faixa=explorador&nivel=explorer')
-  await page.getByRole('button', { name: 'Novo modelo', exact: true }).click()
-  await page.getByRole('button', { name: 'Criar modelo', exact: true }).click()
+  await criarModeloNoExplorador(page)
   await page.getByRole('button', { name: 'Rampa', exact: true }).click()
   await page.getByRole('button', { name: 'Ver de 3 jeitos', exact: true }).click()
   await checkEverySize(page, 'Explorador')

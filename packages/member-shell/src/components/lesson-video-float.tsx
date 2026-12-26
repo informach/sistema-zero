@@ -1,6 +1,7 @@
 'use client'
 
 import { Button } from '@sistemazero/ui/button'
+import { BotaoDePainel, usePecasDoKids } from '@sistemazero/ui/kids'
 import { GripHorizontal, Minimize2, Minus, Plus, Tv } from 'lucide-react'
 import {
   createContext,
@@ -104,7 +105,19 @@ export function LessonVideoToggle({
   className?: string
 }) {
   const toggle = useContext(LessonVideoToggleContext)
+  const kids = usePecasDoKids()
   if (!toggle || !expanded) return null
+  if (kids)
+    return (
+      <BotaoDePainel
+        icone={Tv}
+        aria-pressed={toggle.on}
+        onClick={toggle.toggle}
+        {...{ [VIDEO_TOGGLE_ATTR]: '' }}
+      >
+        {toggle.label ?? 'Vídeo'}
+      </BotaoDePainel>
+    )
   return (
     <Button
       type="button"

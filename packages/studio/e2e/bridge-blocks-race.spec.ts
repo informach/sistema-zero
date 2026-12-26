@@ -130,7 +130,7 @@ test('a carga velha que termina depois da recuperação não apaga o código dig
   const loading = page.locator('[data-sz-blocks-loading]')
 
   await page.goto('/')
-  await page.getByRole('button', { name: '+ Novo projeto' }).first().click()
+  await page.getByRole('button', { name: 'Novo projeto' }).first().click()
   await page.getByRole('button', { name: 'Criar e abrir' }).click()
   await expect(page).toHaveURL(/\/editor\//)
   await page.getByRole('button', { name: 'Ponte' }).click()

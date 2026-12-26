@@ -19,5 +19,5 @@ Só o tamanho. O aviso do que falta vem com Ouvir até o Explorador e em uma lin
 
 ## No código
 
-- **Parte de:** `lesson-sections.tsx` e `faixa-aula.css`
+- **Peça:** `packages/member-shell/src/components/lesson-section-nav.tsx`, com `packages/community-kids/src/app/aula.css`
 - **Substitui:** A Próxima azul do Arquiteto e o verde claro (#58a700), que não dá para ler bem

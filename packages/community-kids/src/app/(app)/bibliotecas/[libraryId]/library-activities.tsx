@@ -5,13 +5,14 @@ import {
   type ActivityCataloguePage,
   ActivityCataloguePageSchema,
 } from '@sistemazero/core/activity-attempts'
+import { activityLearnerTitle } from '@sistemazero/core/activity-library/activity-title'
 import {
-  cataloguePageQuery,
+  libraryItemsPageQuery,
   useCataloguePage,
 } from '@sistemazero/member-shell/components/activity-library/catalogue-page'
 import { EsperaDaFaixa } from '@sistemazero/member-shell/components/estados/estados-da-faixa'
 import { Button } from '@sistemazero/ui/button'
-import { Library, Puzzle } from 'lucide-react'
+import { Puzzle } from 'lucide-react'
 import Link from 'next/link'
 import { type ReactNode, useCallback, useEffect, useMemo } from 'react'
 import { ordemDosJogos } from '@/components/kids/computacao/catalogo'
@@ -29,17 +30,16 @@ import { origemDoMapa } from '@/components/kids/explorador/volta-ao-mapa'
 import {
   FAISCA_ATIVIDADES_ABRINDO,
   FAISCA_ATIVIDADES_NAO_VIERAM,
-  FaiscaNaoAbriu,
   FaiscaPedacoNaoVeio,
   FaiscaVazio,
   FaiscaVerMais,
 } from '@/components/kids/faisca/faisca-estados'
 import { FaiscaBibliotecaMapa } from '@/components/kids/faisca/faisca-mapa'
-import { useFaixaDosEstados } from '@/components/kids/faixa/estados-da-faixa-kids'
-import { KidsAccessUnavailable } from '@/components/kids/kids-access-unavailable'
 import { KidsBand } from '@/components/kids/kids-band'
 import { KidsEmptyState } from '@/components/kids/kids-empty-state'
-import { KidsPageHeader } from '@/components/kids/kids-page-header'
+import { AltoDaPagina } from '@/components/kids/moldura/alto-da-pagina'
+import { useFaixaVisual } from '@/components/kids/moldura/faixa'
+import { NaoAbriu } from '@/components/kids/moldura/nao-abriu'
 import { PedagogicalDifficultyBadges } from '@/components/kids/pedagogical-difficulty-badges'
 import { faiscaTrilhaDaBiblioteca } from '@/lib/faisca-biblioteca'
 
@@ -53,23 +53,26 @@ export function LibraryActivities({
   avaliacoes,
   jogo = null,
   trilhaId,
+  semMapa,
   voltar = trilhaId ? `/trilhas/${trilhaId}` : '/trilhas',
 }: {
   libraryId: string
   subjectKey: string
   /** As avaliações da biblioteca: embaixo do mapa ou antes da lista. */
   avaliacoes?: ReactNode
-  /** O mapa do Básico do Construtor, do Inventor e do Arquiteto abre direto neste jogo (`?jogo=NN`, o Treinar do simulado). */
+  /** O mapa abre direto neste jogo (`?jogo=NN`, o Treinar do simulado): Matemática do Construtor em diante, Educação financeira e Computação. */
   jogo?: number | null
   /** O mapa aberto por dentro de uma trilha: a saída é a trilha e cada jogo volta para o mapa. */
   trilhaId?: string
+  /** O que mostrar se a biblioteca não abrir mapa nenhum; sem isto, a lista das atividades. */
+  semMapa?: ReactNode
   voltar?: string
 }) {
   const origem = trilhaId ? origemDoMapa(trilhaId) : undefined
   const load = useCallback(
     async (cursor: ActivityCatalogueCursor | null, signal: AbortSignal) => {
       const response = await fetch(
-        `/api/bibliotecas/acervo/${libraryId}?${cataloguePageQuery(cursor)}`,
+        `/api/bibliotecas/acervo/${libraryId}?${libraryItemsPageQuery(cursor)}`,
         { cache: 'no-store', signal },
       )
       if (!response.ok) throw new Error('Não deu para abrir a biblioteca agora.')
@@ -102,6 +105,7 @@ export function LibraryActivities({
           items={computacao}
           library={libraryId}
           subject={subjectKey}
+          jogo={jogo}
           voltar={voltar}
         />
         {avaliacoes}
@@ -122,6 +126,9 @@ export function LibraryActivities({
         library={libraryId}
         items={items}
         extra={avaliacoes}
+        jogo={jogo}
+        voltar={trilhaId ? voltar : undefined}
+        origin={origem}
       />
     )
   if (items && !catalog.page?.hasMore && isConstructorLibrary(items))
@@ -130,8 +137,11 @@ export function LibraryActivities({
         library={libraryId}
         subject={subjectKey}
         items={items}
+        voltar={voltar}
         extra={avaliacoes}
         jogo={jogo}
+        naTrilha={!!trilhaId}
+        origin={origem}
       />
     )
   if (
@@ -147,6 +157,7 @@ export function LibraryActivities({
         library={libraryId}
         items={items}
         extra={avaliacoes}
+        jogo={jogo}
         voltar={trilhaId ? voltar : undefined}
         origin={origem}
       />
@@ -161,15 +172,15 @@ export function LibraryActivities({
         depois={avaliacoes}
       />
     )
+  if (semMapa && items) return semMapa
   return (
     <>
       <KidsBand tone="creme">
-        <KidsPageHeader
-          back={{ href: '/bibliotecas', label: 'Bibliotecas' }}
-          eyebrow="Bibliotecas"
-          eyebrowIcon={Library}
-          title="Atividades"
-          subtitle="Cada atividade tem construir, testar, jogar e contar como foi."
+        <AltoDaPagina
+          titulo="Atividades"
+          frase="Cada atividade tem construir, testar, jogar e contar como foi."
+          fala={['Atividades', 'Cada atividade tem construir, testar, jogar e contar como foi.']}
+          voltar={{ href: '/bibliotecas', label: 'Voltar para as bibliotecas' }}
         />
       </KidsBand>
       <KidsBand tone="ceu">
@@ -187,15 +198,15 @@ function Lista({
   catalog: ReturnType<typeof useCataloguePage<ActivityCataloguePage['items'][number]>>
   libraryId: string
 }) {
-  const faisca = useFaixaDosEstados() === 'faisca'
+  const faisca = useFaixaVisual() === 'faisca'
   if (catalog.error && !catalog.page)
-    return faisca ? (
-      <FaiscaNaoAbriu
-        titulo={FAISCA_ATIVIDADES_NAO_VIERAM}
+    return (
+      <NaoAbriu
+        titulo="A biblioteca não veio agora"
+        frase="Suas estrelas estão guardadas."
+        saida="aprender"
         tentarDeNovo={() => void catalog.reload()}
       />
-    ) : (
-      <KidsAccessUnavailable title={catalog.error} onRetry={catalog.reload} />
     )
   if (!catalog.page) return <EsperaDaFaixa ferramenta="mapa" frase={FAISCA_ATIVIDADES_ABRINDO} />
   return (
@@ -213,7 +224,7 @@ function Lista({
                   classifications={item.pedagogicalClassifications}
                   ageBand={item.ageBand}
                 />
-                <span className="font-semibold">{item.title}</span>
+                <span className="font-semibold">{activityLearnerTitle(item.title)}</span>
                 <span className="text-sm">Ver a atividade</span>
               </Link>
             </li>

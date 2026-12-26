@@ -144,7 +144,7 @@ test('básico do Realizador · bilhetes, fichas e relatórios não repetem o cas
       if (qs.has(m.q)) repetidos.push(`${g + 1}.${r + 1}: ${m.q}`)
     }
   expect(repetidos).toEqual([])
-  expect(proprios).toBe(100)
+  expect(proprios).toBe(106)
 })
 
 test('básico do Realizador · as dicas, as falas e o caderno não voltam a entregar a resposta', () => {
@@ -178,13 +178,14 @@ test('básico do Realizador · as dicas, as falas e o caderno não voltam a entr
 })
 
 test('básico do Realizador · os gabaritos seguem a regra da lição, da previsão e do caderno', () => {
+  // A lição do acerto fecha o raciocínio com a conta inteira e nunca traz pergunta (25/12/2026).
   for (const [g, game] of realizadorGames.entries())
     for (const [r, m] of game.rounds.entries()) {
       const s = gabarito[g]?.rounds[r]
       if (!s) throw Error('sem gabarito')
-      if (m.kind === 'pair') expect(s.lesson).toBe(m.cue as string)
+      expect(s.lesson).not.toContain('?')
       if (m.kind === 'review') {
-        expect(s.lesson).toBe(`${m.proof?.[s.reason]} ${m.h}`)
+        expect(s.lesson).toStartWith(`${m.proof?.[s.reason]} `)
         // A lâmpada da justificativa do relatório é o caderno words[3].
         expect(game.words[3]).toBe(m.h)
       }
@@ -221,21 +222,20 @@ test('básico do Realizador · os laboratórios têm enunciado próprio e o dinh
       if (!/sua vez/.test(m.lines?.[3] ?? '')) falhas.push(`${id}: a última fala não devolve a vez`)
     }
   expect(falhas).toEqual([])
-  expect(laboratorios).toBe(44)
-  // Os mesmos jogos sem escala do Visionário: o número é a regra (FGC) ou não é dinheiro (meses).
-  expect(Object.keys(SEM_ESCALA_DO_REALIZADOR.basico)).toEqual(
-    Object.keys(SEM_ESCALA_DO_VISIONARIO.basico),
-  )
+  // Em 25/12/2026, o 30 ganhou laboratório e o 44 ao 47 deixaram de ter (jogos próprios).
+  expect(laboratorios).toBe(38)
+  // Sem escala só os laboratórios com conta própria do Realizador (25/12/2026).
+  expect(Object.keys(SEM_ESCALA_DO_REALIZADOR.basico)).toEqual(['30', '42'])
 })
 
 test('O retorno do laboratório do básico do Realizador fala o dinheiro na escala dele', () => {
-  // Jogo 4 (escala 10): o Arquiteto diz "A verba de material deve ser R$ 60."; o Realizador, R$ 600.
+  // Jogo 4 (escala 10): o Arquiteto diz "O pedido é R$ 60."; o Realizador, R$ 600.
   const retorno = (mechanic: string) =>
     orientarArquiteto(
       { mechanic, game: 4, round: 1 } as never,
       { values: [0, 0] } as never,
       { accepted: [[2, 3]] } as never,
     )
-  expect(retorno('fin_arquiteto')).toBe('A verba de material deve ser R$ 60.')
-  expect(retorno('fin_realizador')).toBe('A verba de material deve ser R$ 600.')
+  expect(retorno('fin_arquiteto')).toContain('O pedido é R$ 60.')
+  expect(retorno('fin_realizador')).toContain('O pedido é R$ 600.')
 })

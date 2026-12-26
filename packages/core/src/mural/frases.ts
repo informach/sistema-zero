@@ -1,21 +1,42 @@
-/**
- * As frases prontas da convivência do Explorador (7 e 8 anos, proposta visual de 24/12/2026): no
- * Mural a criança elogia tocando numa frase, no lugar da caixa livre de comentário. A tela mostra
- * as três, e o Hub confere a mesma lista: um comentário livre do Explorador num jogo do Mural é
- * recusado, venha de onde vier. No Clube as frases são só um atalho (a conversa continua livre e
- * passa pela aprovação da equipe).
- */
-export const FRASES_DO_MURAL = [
-  { id: 'gostei', texto: 'Gostei', emoji: '❤️' },
-  { id: 'ideia', texto: 'Ideia legal', emoji: '⭐' },
-  { id: 'rir', texto: 'Me fez rir', emoji: '😂' },
-] as const
-export type FraseDoMural = (typeof FRASES_DO_MURAL)[number]
+import type { AgeBand } from '../age-bands'
 
-/** O corpo é exatamente uma das frases prontas do Mural (sem olhar a pontuação do fim). */
-export function ehFraseDoMural(body: string): boolean {
-  const limpo = body.trim().replace(/[!.]+$/, '')
-  return FRASES_DO_MURAL.some((frase) => frase.texto === limpo)
+/**
+ * As frases prontas do Mural nas duas primeiras faixas: a criança diz o que achou tocando numa
+ * figura, no lugar da caixa livre de comentário. Cada frase é uma reação (o `emoji` que o Hub
+ * guarda), então a tela e o Hub leem a mesma lista: um texto que não está aqui é recusado, venha de
+ * onde vier. Do Construtor em diante a criança escreve e a equipe olha antes.
+ */
+export interface FraseDoMural {
+  id: string
+  texto: string
+  emoji: string
+}
+
+export const FRASES_DO_MURAL = {
+  /** A primeira é o "Gostei!" do lado do Jogar; as outras três são os recadinhos (25/12/2026). */
+  faisca: [
+    { id: 'gostei', texto: 'Gostei!', emoji: '❤️' },
+    { id: 'amei', texto: 'Amei!', emoji: '🤩' },
+    { id: 'lindo', texto: 'Ficou lindo!', emoji: '⭐' },
+    { id: 'diverti', texto: 'Me diverti!', emoji: '😂' },
+  ],
+  explorador: [
+    { id: 'gostei', texto: 'Gostei', emoji: '❤️' },
+    { id: 'ideia', texto: 'Ideia legal', emoji: '⭐' },
+    { id: 'rir', texto: 'Me fez rir', emoji: '😂' },
+  ],
+} as const satisfies Partial<Record<AgeBand, readonly FraseDoMural[]>>
+
+/** As frases prontas da faixa; `null` quando a faixa escreve com as próprias palavras. */
+export function frasesDoMural(faixa: AgeBand | null): readonly FraseDoMural[] | null {
+  return faixa === 'faisca' || faixa === 'explorador' ? FRASES_DO_MURAL[faixa] : null
+}
+
+const semPonto = (texto: string) => texto.trim().replace(/[!.]+$/, '')
+
+/** O corpo é exatamente uma das frases prontas da faixa (sem olhar a pontuação do fim). */
+export function ehFraseDoMural(body: string, faixa: AgeBand | null): boolean {
+  return frasesDoMural(faixa)?.some((frase) => semPonto(frase.texto) === semPonto(body)) ?? false
 }
 
 /** Os atalhos da conversa do Clube. */

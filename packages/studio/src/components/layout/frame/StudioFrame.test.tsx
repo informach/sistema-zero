@@ -194,7 +194,7 @@ describe('a moldura do Família no Estúdio', () => {
     expect(testar.getAttribute('aria-describedby') === hint.id).toBe(true)
   })
 
-  it('na Faísca a moldura não vale: a barra de sempre', () => {
+  it('na Faísca a moldura não vale: a barra é a do design system', () => {
     const stores = createStudioStores({ persistence: 'none' })
     stores.project.setState({
       project: createEmptyProject('01J00000000000000000000FAI', 'Meu jogo'),
@@ -212,7 +212,7 @@ describe('a moldura do Família no Estúdio', () => {
         </StudioConfigProvider>
       </StudioStoresContext.Provider>,
     )
-    expect(view.container.querySelector('header.sz-bar') === null).toBe(false)
+    expect(view.container.querySelector('.kz-editor') === null).toBe(false)
     expect(view.container.querySelector('.sz-ed-top') === null).toBe(true)
   })
 })

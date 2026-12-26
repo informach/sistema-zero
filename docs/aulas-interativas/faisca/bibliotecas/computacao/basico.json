@@ -8,7 +8,12 @@
     "slug": "computacao-faisca-basico",
     "title": "Computação • Faísca • Básico",
     "description": "Seis jogos em três ilhas para crianças de 5 e 6 anos. Montar e testar planos, classificar objetos, explorar aparelhos e cuidar das fotos da turma.",
-    "curriculumFramework": "BNCC"
+    "curriculumFramework": "BNCC",
+    "learner": {
+      "title": "O Farol do Zappy",
+      "invitation": "O farol apagou! Monte os passos e prepare a festa.",
+      "label": "Computação · 1 de 3"
+    }
   },
   "activities": [
     {
@@ -77,13 +82,13 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Antes de conferir, convide a criança a mostrar o que acontecerá primeiro e depois. Faça de conta que uma caixa é o farol. Siga os gestos da criança, na ordem que ela indicar. Inverta dois gestos e pergunte o que mudou. Use cartões de papel, sem pilhas de verdade.",
+          "Antes de conferir, convide a criança a dizer o que acontecerá primeiro e depois. Refaça a rodada com dois gestos invertidos e pergunte o que mudou na tela.",
           "A criança indica a ordem e troca a peça quando a situação muda?"
         ],
         "professionalGuidance": [
           "Ordenar e testar uma sequência. Mudar o plano quando muda a peça que falta.",
           "A criança indica a ordem e troca a peça quando a situação muda?",
-          "Antes de conferir, convide a criança a mostrar o que acontecerá primeiro e depois. Faça de conta que uma caixa é o farol. Siga os gestos da criança, na ordem que ela indicar. Inverta dois gestos e pergunte o que mudou. Use cartões de papel, sem pilhas de verdade."
+          "Antes de conferir, convide a criança a dizer o que acontecerá primeiro e depois. Refaça a rodada com dois gestos invertidos e pergunte o que mudou na tela."
         ],
         "variants": [
           {
@@ -148,7 +153,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Monte o plano. Primeiro a pilha, depois o botão.",
+                    "prompt": "O farol está sem pilha. Monte o plano para a luz acender.",
                     "hints": ["O que precisa estar no farol antes de apertar?"],
                     "kind": "ordering",
                     "config": {
@@ -319,13 +324,13 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Mostre as figuras do plano. Se a criança quiser, arrume a mesa de verdade com objetos leves, seguindo as decisões dela. Cubra um passo já feito e convide a continuar.",
+          "Mostre as figuras do plano na tela. Cubra um passo já feito e convide a criança a continuar.",
           "Ela percebe o que já foi feito e continua a partir da figura certa?"
         ],
         "professionalGuidance": [
           "Seguir uma sequência de ações do cotidiano e retomar um plano já começado.",
           "Ela percebe o que já foi feito e continua a partir da figura certa?",
-          "Mostre as figuras do plano. Se a criança quiser, arrume a mesa de verdade com objetos leves, seguindo as decisões dela. Cubra um passo já feito e convide a continuar."
+          "Mostre as figuras do plano na tela. Cubra um passo já feito e convide a criança a continuar."
         ],
         "variants": [
           {
@@ -1106,7 +1111,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Me manda uma foto? Você não conhece quem pediu a foto. E agora?",
-                    "hints": ["Você pode parar e chamar alguém de confiança."],
+                    "hints": ["Será que essa pessoa precisa mesmo da sua foto?"],
                     "kind": "choice",
                     "config": {
                       "choices": [
@@ -1305,13 +1310,13 @@
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Convide a criança a planejar uma pequena festa de faz de conta. Pergunte o que precisa vir antes, como saber se a música começou e o que pode ser mostrado aos convidados.",
+          "Convide a criança a contar a festa olhando as figuras. Pergunte o que precisa vir antes, como saber se a música começou e o que pode ser mostrado aos convidados.",
           "Reconhece as mesmas ideias em outra cena e consegue mostrar sua decisão por gesto ou fala?"
         ],
         "professionalGuidance": [
           "Usar numa situação nova as ideias de sequência, funcionamento de aparelhos e cuidado com imagens.",
           "Reconhece as mesmas ideias em outra cena e consegue mostrar sua decisão por gesto ou fala?",
-          "Convide a criança a planejar uma pequena festa de faz de conta. Pergunte o que precisa vir antes, como saber se a música começou e o que pode ser mostrado aos convidados."
+          "Convide a criança a contar a festa olhando as figuras. Pergunte o que precisa vir antes, como saber se a música começou e o que pode ser mostrado aos convidados."
         ],
         "variants": [
           {
@@ -1423,8 +1428,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Só o desenho, por favor! Um adulto vai ajudar. O que a turma combinou mostrar?",
-                    "hints": ["A turma combinou mostrar apenas o desenho."],
+                    "prompt": "Não mostrem o nosso rosto, por favor! Um adulto vai ajudar. O que a turma combinou mostrar?",
+                    "hints": ["Toque em Ouvir. O que o recado da turma pede?"],
                     "kind": "choice",
                     "config": {
                       "choices": [

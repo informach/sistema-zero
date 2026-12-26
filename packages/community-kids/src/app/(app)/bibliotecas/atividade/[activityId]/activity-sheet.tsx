@@ -1,14 +1,19 @@
 'use client'
 
 import {
+  type ActivityAttemptCard,
   ActivityAttemptCardSchema,
   type LearnerLibraryAccessSchema,
 } from '@sistemazero/core/activity-attempts'
 import type { LearnerActivityContent } from '@sistemazero/core/activity-library'
+import { activityLearnerTitle } from '@sistemazero/core/activity-library/activity-title'
+import {
+  proximaProva,
+  rotuloDaProxima,
+} from '@sistemazero/member-shell/components/activity-library/outra-prova'
 import { EsperaDaFaixa } from '@sistemazero/member-shell/components/estados/estados-da-faixa'
 import { sessionFetch as fetch } from '@sistemazero/member-shell/lib/session-fetch'
 import { Button } from '@sistemazero/ui/button'
-import { Puzzle } from 'lucide-react'
 import { useRouter } from 'next/navigation'
 import { type ReactNode, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { ehSimuladoDoArquiteto } from '@/components/kids/arquiteto/simulado'
@@ -31,12 +36,12 @@ import {
   faiscaGameMechanic,
   faiscaJogoNaTrilha,
 } from '@/components/kids/faisca/faisca-jogos'
-import { useFaixaDosEstados } from '@/components/kids/faixa/estados-da-faixa-kids'
 import { ehSimuladoDoInventor } from '@/components/kids/inventor/simulado'
 import { SimuladoDoInventorNaFicha } from '@/components/kids/inventor/simulado-tela'
-import { KidsAccessUnavailable } from '@/components/kids/kids-access-unavailable'
 import { KidsBand } from '@/components/kids/kids-band'
-import { KidsPageHeader } from '@/components/kids/kids-page-header'
+import { AltoDaPagina } from '@/components/kids/moldura/alto-da-pagina'
+import { useFaixaVisual } from '@/components/kids/moldura/faixa'
+import { AtividadeNaoAbriu } from '@/components/kids/moldura/nao-abriu'
 import { PedagogicalDifficultyBadges } from '@/components/kids/pedagogical-difficulty-badges'
 import { ehSimuladoDoRealizador } from '@/components/kids/realizador/simulado'
 import { SimuladoDoRealizadorNaFicha } from '@/components/kids/realizador/simulado-tela'
@@ -56,8 +61,9 @@ type HomeData = {
   attempts: {
     attemptId: string
     activityId: string
-    state: string
+    state: ActivityAttemptCard['state']
     sharedSessionId: string | null
+    variantId?: string
   }[]
 }
 const OPEN = new Set(['created', 'in_progress', 'paused', 'ready_for_review'])
@@ -65,7 +71,6 @@ const DEVICE: Record<string, string> = { desktop: 'computador', tablet: 'tablet'
 
 /** A página comum da atividade: o cabeçalho "Bibliotecas · Atividade" e a ficha. */
 /** As frases da Faísca na ficha (parte 2 dos estados, 16/12/2026): o que ela não resolve sozinha vai a um adulto. */
-const FAISCA_ATIVIDADE_NAO_ABRIU = 'A atividade não abriu'
 const FAISCA_ATIVIDADE_MUDOU = 'Esta atividade mudou.'
 const FAISCA_ATIVIDADE_FECHADA = 'Esta atividade não abre agora.'
 
@@ -79,7 +84,7 @@ function PaginaComum({
   return (
     <>
       <KidsBand tone="creme">
-        <KidsPageHeader back={back} eyebrow="Bibliotecas" eyebrowIcon={Puzzle} title="Atividade" />
+        <AltoDaPagina titulo="Atividade" fala={['Atividade']} voltar={back} />
       </KidsBand>
       <KidsBand tone="ceu">{children}</KidsBand>
     </>
@@ -95,7 +100,7 @@ export function ActivitySheet(props: {
   initialVariantId?: string | null
   from?: string
 }) {
-  const faisca = useFaixaDosEstados() === 'faisca'
+  const faisca = useFaixaVisual() === 'faisca'
   const router = useRouter()
   const sequence = useRef(0)
   const origin = origemDaAtividade(props.from)
@@ -114,7 +119,7 @@ export function ActivitySheet(props: {
     scope: string
     sheet: Sheet | null
     home: HomeData | null
-    failure: string | null
+    failure: { motivo: string | null } | null
   }>({ scope, sheet: null, home: null, failure: null })
   const [variant, setVariant] = useState<{ scope: string; id: string | null }>({
     scope,
@@ -154,20 +159,26 @@ export function ActivitySheet(props: {
         ? { ...old, failure: null }
         : { scope, sheet: null, home: null, failure: null },
     )
+    const falhou = (motivo: string | null) => {
+      if (current.current.mounted && ticket === sequence.current && current.current.scope === scope)
+        setRead({ scope, sheet: null, home: null, failure: { motivo } })
+    }
     try {
       const query = variantId ? `?variantId=${variantId}` : ''
       const [sheetResponse, attemptsResponse] = await Promise.all([
         fetch(`/api/bibliotecas/fichas/${props.activityId}/${props.revisionId}${query}`, {
           cache: 'no-store',
         }),
-        fetch(`/api/bibliotecas/tentativas?activityId=${props.activityId}`, { cache: 'no-store' }),
+        // Com `history`, vêm também as entregas, da mais nova para a mais antiga.
+        fetch(`/api/bibliotecas/tentativas?activityId=${props.activityId}&history=true`, {
+          cache: 'no-store',
+        }),
       ])
       const sheetBody = (await sheetResponse.json().catch(() => null)) as
         | (Sheet & { error?: { message?: string } })
         | null
-      if (!sheetResponse.ok || !sheetBody?.content)
-        throw new Error(sheetBody?.error?.message ?? 'Não deu para abrir a atividade agora.')
-      if (!attemptsResponse.ok) throw new Error('Não deu para conferir a atividade iniciada agora.')
+      if (!sheetResponse.ok || !sheetBody?.content) return falhou(sheetBody?.error?.message ?? null)
+      if (!attemptsResponse.ok) return falhou(null)
       const attempts = ActivityAttemptCardSchema.array().parse(await attemptsResponse.json())
       if (
         !current.current.mounted ||
@@ -176,19 +187,8 @@ export function ActivitySheet(props: {
       )
         return
       setRead({ scope, sheet: sheetBody, home: { attempts }, failure: null })
-    } catch (error) {
-      if (
-        !current.current.mounted ||
-        ticket !== sequence.current ||
-        current.current.scope !== scope
-      )
-        return
-      setRead({
-        scope,
-        sheet: null,
-        home: null,
-        failure: error instanceof Error ? error.message : 'Não deu para abrir a atividade agora.',
-      })
+    } catch {
+      falhou(null)
     }
   }, [scope, props.activityId, props.revisionId, variantId])
   useEffect(() => {
@@ -202,11 +202,7 @@ export function ActivitySheet(props: {
   if (failure)
     return (
       <PaginaComum back={back}>
-        <KidsAccessUnavailable
-          title={failure}
-          onRetry={load}
-          faiscaTitulo={FAISCA_ATIVIDADE_NAO_ABRIU}
-        />
+        <AtividadeNaoAbriu motivo={failure.motivo} volta={back} tentarDeNovo={() => void load()} />
       </PaginaComum>
     )
   if (!sheet || !home)
@@ -225,9 +221,8 @@ export function ActivitySheet(props: {
   const content = sheet.content
   const variantPending = variantId !== null && content.variantId !== variantId
 
-  async function start(level?: number) {
-    if (!license || variantPending || !current.current.mounted || current.current.scope !== scope)
-      return
+  async function start(level?: number, forma = variantPending ? null : content.variantId) {
+    if (!license || !forma || !current.current.mounted || current.current.scope !== scope) return
     const epoch = ++current.current.epoch,
       request = new AbortController()
     current.current.request?.abort()
@@ -246,7 +241,7 @@ export function ActivitySheet(props: {
         body: JSON.stringify({
           operationId: crypto.randomUUID(),
           revisionId: sheet?.revisionId,
-          variantId: content.variantId,
+          variantId: forma,
           origin: { kind: 'family_library', libraryLicenseId: license.libraryLicenseId },
         }),
       })
@@ -270,21 +265,25 @@ export function ActivitySheet(props: {
 
   // O Simulado do Explorador (e o do Construtor, o do Inventor, o do Arquiteto e o do Visionário, nas cascas deles): a ficha é a
   // abertura do protótipo. Começar e Continuar abrem já na questão (`?rodada=1`); a prova entregue
-  // abre o resultado (uma tentativa só conta).
-  const simuladoDoConstrutor = sheet.variants.length <= 1 && ehSimuladoDoConstrutor(content)
-  const simuladoDoInventor = sheet.variants.length <= 1 && ehSimuladoDoInventor(content)
-  const simuladoDoArquiteto = sheet.variants.length <= 1 && ehSimuladoDoArquiteto(content)
-  const simuladoDoVisionario = sheet.variants.length <= 1 && ehSimuladoDoVisionario(content)
-  const simuladoDoRealizador = sheet.variants.length <= 1 && ehSimuladoDoRealizador(content)
+  // abre o resultado (uma tentativa só conta). Começar abre a primeira forma da prova. Depois da
+  // entrega, o segundo botão abre a mesma prova ("Fazer de novo") ou a outra ("Fazer outra prova").
+  const simuladoDoConstrutor = ehSimuladoDoConstrutor(content)
+  const simuladoDoInventor = ehSimuladoDoInventor(content)
+  const simuladoDoArquiteto = ehSimuladoDoArquiteto(content)
+  const simuladoDoVisionario = ehSimuladoDoVisionario(content)
+  const simuladoDoRealizador = ehSimuladoDoRealizador(content)
   if (
-    sheet.variants.length <= 1 &&
-    (ehSimuladoDoExplorador(content) ||
-      simuladoDoConstrutor ||
-      simuladoDoInventor ||
-      simuladoDoArquiteto ||
-      simuladoDoVisionario ||
-      simuladoDoRealizador)
+    simuladoDoConstrutor ||
+    simuladoDoInventor ||
+    simuladoDoArquiteto ||
+    simuladoDoVisionario ||
+    simuladoDoRealizador ||
+    ehSimuladoDoExplorador(content)
   ) {
+    const podeComecar = !!license && !sheet.withdrawn
+    // Com uma prova aberta, o topo diz o nome dela, que pode ser a segunda forma.
+    const aberta = open && sheet.variants.find(({ id }) => id === open.variantId)
+    const daFicha = aberta ? { ...content, variantTitle: aberta.title } : content
     const entregue = home.attempts.find(
       (attempt) =>
         attempt.activityId === sheet.activityId &&
@@ -301,51 +300,71 @@ export function ActivitySheet(props: {
             rotulo: 'Ver o resultado',
             onClick: () => router.push(enderecoDaTentativa(entregue.attemptId, origin)),
           }
-        : license && !sheet.withdrawn
+        : podeComecar
           ? {
               rotulo: busy ? 'Abrindo…' : 'Começar',
-              onClick: () => void start(0),
+              onClick: () => void start(0, sheet.variants[0]?.id),
               disabled: busy || variantPending,
             }
           : null
+    const outra =
+      !open && entregue && podeComecar ? proximaProva(sheet.variants, home.attempts) : null
+    const outraProva = outra
+      ? {
+          rotulo: busy ? 'Abrindo…' : rotuloDaProxima(sheet.variants),
+          onClick: () => void start(0, outra),
+          disabled: busy,
+        }
+      : null
     const mensagem = message ?? (acao ? null : 'Este simulado não abre agora. Chame um adulto.')
     return simuladoDoConstrutor ? (
       <SimuladoDoConstrutorNaFicha
-        content={content}
+        content={daFicha}
         acao={acao}
+        outraProva={outraProva}
         mensagem={mensagem}
         back={back.href}
       />
     ) : simuladoDoInventor ? (
       <SimuladoDoInventorNaFicha
-        content={content}
+        content={daFicha}
         acao={acao}
+        outraProva={outraProva}
         mensagem={mensagem}
         back={back.href}
       />
     ) : simuladoDoArquiteto ? (
       <SimuladoDoArquitetoNaFicha
-        content={content}
+        content={daFicha}
         acao={acao}
+        outraProva={outraProva}
         mensagem={mensagem}
         back={back.href}
       />
     ) : simuladoDoRealizador ? (
       <SimuladoDoRealizadorNaFicha
-        content={content}
+        content={daFicha}
         acao={acao}
+        outraProva={outraProva}
         mensagem={mensagem}
         back={back.href}
       />
     ) : simuladoDoVisionario ? (
       <SimuladoDoVisionarioNaFicha
-        content={content}
+        content={daFicha}
         acao={acao}
+        outraProva={outraProva}
         mensagem={mensagem}
         back={back.href}
       />
     ) : (
-      <SimuladoNaFicha content={content} acao={acao} mensagem={mensagem} back={back.href} />
+      <SimuladoNaFicha
+        content={daFicha}
+        acao={acao}
+        outraProva={outraProva}
+        mensagem={mensagem}
+        back={back.href}
+      />
     )
   }
 
@@ -414,7 +433,7 @@ export function ActivitySheet(props: {
           classifications={content.pedagogicalClassifications}
           ageBand={content.ageBand}
         />
-        <h2 className="text-2xl font-semibold">{content.title}</h2>
+        <h2 className="text-2xl font-semibold">{activityLearnerTitle(content.title)}</h2>
         {sheet.withdrawn && faisca ? (
           <FaiscaVazio frase={FAISCA_ATIVIDADE_MUDOU} adulto />
         ) : sheet.withdrawn ? (

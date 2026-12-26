@@ -1,4 +1,4 @@
-import { useCaixaDosTirados } from '@sistemazero/ui/creator-gallery-band-caixa'
+import { useCaixaDosTirados } from '@sistemazero/ui/kids/galeria/caixa'
 import { useCallback, useEffect, useRef } from 'react'
 
 /**

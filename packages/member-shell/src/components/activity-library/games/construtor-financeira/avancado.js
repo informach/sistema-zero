@@ -1,4 +1,4 @@
-import { intermediateBoard, intermediateModel, M } from './intermediario'
+import { intermediateBoard, intermediateModel, M, taxas } from './intermediario'
 
 export const advancedStyles = `.meters .boxy{gap:9px;justify-content:center;min-width:0}.meters .boxy>.pic{width:clamp(50px,6vw,85px);height:clamp(50px,6vw,85px)}.meters .boxy>strong{font-size:clamp(15px,1.5vw,21px)}.moneyrack,.meterBlocks{width:100%;display:flex;justify-content:center;gap:4px;flex-wrap:wrap;align-content:center;min-height:72px}.billnote{border:2px dashed #afbfdf;background:#f7faff;border-radius:6px;width:22%;max-width:58px;height:34px;font-style:normal;display:grid;place-items:center;font-weight:1000}.exists{background:#e2dcff;color:#432397;border:2px solid #664dd1;box-shadow:inset 0 0 0 3px #eeeaff,0 2px #ac99ee}.exists.note1{background:#ffe0cc;color:#953a11;border-color:#e87034;box-shadow:inset 0 0 0 3px #fff2da,0 2px #f39656}.meterBlocks i{display:grid;place-items:center;min-width:16%;border:2px solid #bac8e4;background:white;border-radius:8px;font-style:normal;min-height:31px;font-weight:900}.meterBlocks i.picked{background:#a4efcf;border-color:#008852;color:#004830}.exchange{width:100%;display:flex;align-items:center;gap:16px;padding:12px;background:#f0f6ff;border:2px solid var(--edge,#bfd2f7);border-radius:18px}.exchange .pic,.evidenceFile .pic{width:58px;height:58px}.exchange div{flex:1;display:grid;gap:5px}.report,.evidenceFile{width:100%;display:grid;gap:12px}.report button,.evidenceFile b,.evidenceFile div{display:flex;align-items:center;text-align:left;gap:14px}.report button{width:100%;min-height:72px;border-radius:18px;padding:13px;font-weight:800;font-size:clamp(16px,1.4vw,21px);line-height:1.25;justify-content:flex-start}.report i{font-style:normal;display:grid;place-items:center;border-radius:12px;background:#e4edff;color:#164abd;width:40px;height:40px;flex-shrink:0}.report .active i{color:white;background:#00754a}.evidenceFile{background:#f2f7ff;border:2px solid #bbcfff;padding:18px;border-radius:22px;text-align:left}.evidenceFile b{color:#005d3e}.evidenceFile svg{width:22px;flex-shrink:0}.evidenceFile p{margin:0;line-height:1.32}.evidenceFile div{border-bottom:2px dashed #b7c9fc;padding-bottom:10px}
 @media(max-width:740px),(max-height:680px){.report button{min-height:48px;font-size:15px;padding:8px}.report i{width:28px;height:28px}.evidenceFile,.report{font-size:15px;gap:7px}.exchange .pic,.evidenceFile .pic{width:40px;height:40px}.meters .boxy{gap:6px;padding:8px}.meters .stepper{gap:4px}.moneyrack,.meterBlocks{gap:2px;min-height:52px}.billnote,.meterBlocks i{font-size:14px;min-height:22px;height:24px}.meters .boxy>.pic{height:42px;width:42px}.exchange{padding:6px}}
@@ -74,7 +74,8 @@ export function advancedModel(scene, n, r) {
             : a === null
               ? 'Complete o primeiro quadro.'
               : 'Complete o segundo quadro.'
-        if ([4, 28, 29, 31].includes(n)) return 'Soma · ' + show(a + b)
+        if (n === 11) return 'Sem pagar · ' + show(a) + '    Juros · ' + show(b)
+        if ([4, 28, 31].includes(n)) return 'Soma · ' + show(a + b)
         if (n === 35) return 'Total menos excesso · ' + (a - b) + ' blocos'
         return a === b ? 'Valores iguais · ' + show(a) : 'Diferença · ' + show(Math.abs(a - b))
       }
@@ -107,7 +108,11 @@ export function advancedModel(scene, n, r) {
           x
             ? y < 0
               ? 'Novo preço · ' + M(v.b)
-              : M(v.b) + ' + ' + M((y ? v.b : v.a) / 10) + ' = ' + M(v.b + (y ? v.b : v.a) / 10)
+              : M(v.b) +
+                ' + ' +
+                M(((y ? v.b : v.a) * taxas(v)[1]) / 100) +
+                ' = ' +
+                M(v.b + ((y ? v.b : v.a) * taxas(v)[1]) / 100)
             : 'Preço inicial · ' + M(v.a)
       break
     case 'shop':
@@ -122,7 +127,7 @@ export function advancedModel(scene, n, r) {
       if (r === 1)
         m.calc = ([x, y]) =>
           'Lanche · ' + x + '     Viagem · ' + y + '     Livre · ' + (v.total - x - y)
-      if (r === 2) m.calc = ([x, y]) => '12 − ' + x + ' − ' + y + ' = ' + (12 - x - y)
+      if (r === 2) m.calc = ([x, y]) => v.total + ' − ' + x + ' − ' + y + ' = ' + (v.total - x - y)
       break
   }
   return m

@@ -65,10 +65,9 @@ test('pintar por teclado: pixel real, linha, cancelamento, seleção, cópia e r
   })
   await page.goto(`/?faixa=construtor&namespace=keyboard-paint-${info.project.name}-${Date.now()}`)
   await page
-    .locator('input[type=file]')
-    .first()
+    .locator('input[type=file][accept^=".pinta.json"]')
     .setInputFiles(resolve(directory, 'biblioteca.pinta.json'))
-  const open = page.getByRole('button', { name: 'Abrir vila-da-biblioteca (Mapa)', exact: true })
+  const open = page.getByRole('button', { name: 'Abrir vila-da-biblioteca', exact: true })
   await open.click()
   const tip = page.getByRole('button', { name: 'Entendi!', exact: true })
   if (await tip.isVisible()) await tip.click()
@@ -140,12 +139,9 @@ test('mapa rolado: cursor visível e deslocamento herdado aplicado uma vez', asy
   })
   await page.goto(`/?faixa=arquiteto&namespace=keyboard-scroll-${info.project.name}-${Date.now()}`)
   await page
-    .locator('input[type=file]')
-    .first()
+    .locator('input[type=file][accept^=".pinta.json"]')
     .setInputFiles(resolve(directory, 'teclado-grande.pinta.json'))
-  await page
-    .getByRole('button', { name: 'Abrir mapa-grande-do-teclado (Mapa)', exact: true })
-    .click()
+  await page.getByRole('button', { name: 'Abrir mapa-grande-do-teclado', exact: true }).click()
   const tip = page.getByRole('button', { name: 'Entendi!', exact: true })
   if (await tip.isVisible()) await tip.click()
   if (isMobile) await page.getByText('Peças, camadas e detalhes', { exact: true }).click()
@@ -199,8 +195,10 @@ test('terreno pronto por teclado: materiais, borracha, retângulo, balde e hist�
   )
   await page.getByRole('button', { name: 'Novo projeto', exact: true }).click()
   await page.getByRole('button', { name: /Modelos prontos/ }).click()
+  await page.getByRole('button', { name: 'Continuar', exact: true }).click()
   await page.getByRole('button', { name: /Bosque com terrenos/ }).click()
-  await page.getByRole('textbox', { name: 'Qual o nome?', exact: true }).fill('bosque-pelo-teclado')
+  await page.getByRole('button', { name: 'Usar este', exact: true }).click()
+  await page.getByRole('textbox', { name: 'Nome', exact: true }).fill('bosque-pelo-teclado')
   await page.getByRole('button', { name: 'Começar a desenhar', exact: true }).click()
   const grid = page.getByRole('img', { name: COPY.tiles.mapGrid, exact: true })
   await expect(grid).toBeVisible()
@@ -268,10 +266,10 @@ test('terreno pronto por teclado: materiais, borracha, retângulo, balde e hist�
   })
   await page.getByRole('button', { name: 'Voltar', exact: true }).click()
   await expect(
-    page.getByRole('button', { name: 'Abrir bosque-pelo-teclado (Mapa)', exact: true }),
+    page.getByRole('button', { name: 'Abrir bosque-pelo-teclado', exact: true }),
   ).toBeVisible()
   await page.reload()
-  await page.getByRole('button', { name: 'Abrir bosque-pelo-teclado (Mapa)', exact: true }).click()
+  await page.getByRole('button', { name: 'Abrir bosque-pelo-teclado', exact: true }).click()
   const reopened = await readMap()
   await info.attach('mapa-reaberto', {
     body: JSON.stringify(reopened),
@@ -292,10 +290,9 @@ test('marcador sem ponteiro: Tab, Enter, campos, Esc, histórico e reabertura', 
   })
   await page.goto(`/?faixa=construtor&namespace=keyboard-${info.project.name}-${Date.now()}`)
   await page
-    .locator('input[type=file]')
-    .first()
+    .locator('input[type=file][accept^=".pinta.json"]')
     .setInputFiles(resolve(directory, 'biblioteca.pinta.json'))
-  const open = page.getByRole('button', { name: 'Abrir vila-da-biblioteca (Mapa)', exact: true })
+  const open = page.getByRole('button', { name: 'Abrir vila-da-biblioteca', exact: true })
   await open.click()
   const tip = page.getByRole('button', { name: 'Entendi!', exact: true })
   if (await tip.isVisible()) await tip.click()

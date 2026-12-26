@@ -1,32 +1,27 @@
-import { afterAll, afterEach, expect, mock, test } from 'bun:test'
-import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { afterEach, expect, mock, test } from 'bun:test'
+import type { AgeBand } from '@sistemazero/core/age-bands'
+import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { AppRouterContext } from 'next/dist/shared/lib/app-router-context.shared-runtime'
 import { PathnameContext } from 'next/dist/shared/lib/hooks-client-context.shared-runtime'
-import { StrictMode, useContext } from 'react'
+import { type ExoticComponent, Fragment, type ReactNode, StrictMode, useContext } from 'react'
 import type { CourseDetailView, LessonDetailView } from '../src/lib/types'
+import { fingirNavegacao } from './support/rota'
 
-// Outros arquivos substituem next/navigation no processo inteiro. O roteador desta fixture
-// lê seus contextos, permitindo trocar só a página e preservar o layout. Restauramos os
-// exports recebidos ao terminar; nenhum componente da aula é substituído.
-const previousNavigation = { ...(await import('next/navigation')) }
-mock.module('next/navigation', () => ({
-  ...previousNavigation,
+// O roteador desta fixture lê seus contextos: assim o teste troca só a página e preserva o layout.
+await fingirNavegacao({
   usePathname: () => useContext(PathnameContext),
   useRouter: () => {
     const router = useContext(AppRouterContext)
     if (!router) throw new Error('Missing test router')
     return router
   },
-}))
+})
 const { LessonPlayer } = await import(
   '../src/app/(app)/cursos/[slug]/aulas/[lessonId]/lesson-player-client'
 )
 const { LessonCompletionRefreshProvider } = await import(
   '../src/components/kids/lesson-completion-refresh'
 )
-afterAll(() => {
-  mock.module('next/navigation', () => previousNavigation)
-})
 
 const lessonPath = '/cursos/jogo/aulas/primeira'
 const course: CourseDetailView = {
@@ -59,7 +54,14 @@ afterEach(() => {
   globalThis.fetch = originalFetch
 })
 
-function mountLesson({ last = false, publication = false, failed = false } = {}) {
+function mountLesson({
+  faixa = 'construtor' as AgeBand,
+  last = false,
+  publication = false,
+  failed = false,
+  /** O `close` do <dialog> é síncrono no happy-dom: montar duas vezes fecharia a festa do curso. */
+  Modo = StrictMode as ExoticComponent<{ children?: ReactNode }>,
+} = {}) {
   globalThis.fetch = Object.assign(
     mock(async (input: RequestInfo | URL) => {
       if (String(input) === `/api/members/courses/${course.slug}/lessons/${lesson.id}`)
@@ -87,7 +89,7 @@ function mountLesson({ last = false, publication = false, failed = false } = {})
     bfcacheId: 'test',
   }
   const tree = (pathname: string, viewerId = 'aluno') => (
-    <StrictMode>
+    <Modo>
       <AppRouterContext.Provider value={router}>
         <PathnameContext.Provider value={pathname}>
           <LessonCompletionRefreshProvider key={viewerId}>
@@ -104,6 +106,7 @@ function mountLesson({ last = false, publication = false, failed = false } = {})
                 }
                 lesson={lesson}
                 nextLessonHref={last ? null : '/cursos/jogo/aulas/segunda'}
+                creatorBand={faixa}
                 viewerId={viewerId}
                 viewerWatermark={null}
                 ratingViewer={{ name: 'Ana', age: 10, avatarUrl: null }}
@@ -115,7 +118,7 @@ function mountLesson({ last = false, publication = false, failed = false } = {})
           </LessonCompletionRefreshProvider>
         </PathnameContext.Provider>
       </AppRouterContext.Provider>
-    </StrictMode>
+    </Modo>
   )
   const view = render(tree(lessonPath))
   return {
@@ -124,6 +127,12 @@ function mountLesson({ last = false, publication = false, failed = false } = {})
   }
 }
 
+const NOME_DO_FIM = /^(Aula concluída|Você conseguiu)!$/
+const fim = () => screen.getByRole('dialog', { name: NOME_DO_FIM })
+const semFim = () => screen.queryByRole('dialog', { name: NOME_DO_FIM }) === null
+/** A atualização é adiada uma volta (`useLessonRefresh`). */
+const umaVolta = () => act(() => new Promise<void>((resolve) => setTimeout(resolve, 5)))
+
 async function complete() {
   await screen.findByRole('button', { name: 'Concluir aula' })
   await act(async () => {
@@ -131,44 +140,79 @@ async function complete() {
   })
 }
 
-test.each([
-  { label: 'Próxima aula', href: '/cursos/jogo/aulas/segunda', last: false, publication: false },
-  { label: 'Voltar ao curso', href: '/cursos/jogo', last: false, publication: false },
-  { label: 'Voltar ao curso', href: '/cursos/jogo', last: true, publication: false },
+/** Toca no link sem deixar o Next navegar: quem troca a página é o teste. */
+function tocar(link: HTMLElement) {
+  const segurar = (evento: Event) => evento.preventDefault()
+  window.addEventListener('click', segurar, { capture: true, once: true })
+  fireEvent.click(link)
+}
+
+const CURSO = '/cursos/jogo'
+const SEGUNDA = `${CURSO}/aulas/segunda`
+test.each<{ faixa: AgeBand; nome: string; href: string; last?: boolean; publication?: boolean }>([
+  { faixa: 'faisca', nome: 'Continuar', href: SEGUNDA },
+  { faixa: 'explorador', nome: 'Continuar', href: SEGUNDA },
+  { faixa: 'construtor', nome: 'Continuar', href: SEGUNDA },
+  { faixa: 'arquiteto', nome: 'Próxima aula', href: SEGUNDA },
+  { faixa: 'arquiteto', nome: 'Voltar ao curso', href: CURSO },
+  { faixa: 'realizador', nome: 'Próxima aula', href: SEGUNDA },
   {
-    label: 'Conferir publicação do projeto',
-    href: '/cursos/jogo#publicar',
+    faixa: 'construtor',
+    nome: 'Mostrar no Mural',
+    href: `${CURSO}#publicar`,
     last: true,
     publication: true,
   },
-])('concluir e sair por "$label" atualiza o layout uma vez: $href', async ({
-  label,
+  {
+    faixa: 'realizador',
+    nome: 'Conferir publicação do projeto',
+    href: `${CURSO}#publicar`,
+    last: true,
+    publication: true,
+  },
+])('$faixa: concluir e sair por "$nome" atualiza o layout uma vez: $href', async ({
+  nome,
   href,
-  last,
-  publication,
+  ...cena
 }) => {
-  const { refresh, navigate } = mountLesson({ last, publication })
+  const { refresh, navigate } = mountLesson(cena)
   await complete()
-  expect(screen.getByRole('dialog', { name: 'Aula concluída' })).toBeTruthy()
+  const link = within(fim()).getByRole('link', { name: nome })
+  expect(link.getAttribute('href')).toBe(href)
+  // O App Router substitui a página e preserva o layout. Até lá o fim continua na tela, e nada é
+  // atualizado: a página que vai desmontar não disputa com a navegação.
+  tocar(link)
+  await umaVolta()
+  expect(fim()).toBeTruthy()
   expect(refresh).not.toHaveBeenCalled()
-  expect(screen.getByRole('link', { name: label }).getAttribute('href')).toBe(href)
-  // O App Router substitui a página e preserva o layout. Não usamos push+refresh na página
-  // que vai desmontar: a atualização precisa sobreviver à navegação real.
   navigate(href.split('#')[0] ?? '')
   await waitFor(() => expect(refresh).toHaveBeenCalledTimes(1))
   navigate('/outra-pagina')
-  await act(async () => {})
+  await umaVolta()
   expect(refresh).toHaveBeenCalledTimes(1)
 })
 
-test('ficar na aula fecha a celebração e atualiza uma vez, sem nova atualização ao sair depois', async () => {
-  const { refresh, navigate } = mountLesson()
+test('na última aula a festa do curso entra antes, e a saída também atualiza uma vez', async () => {
+  const { refresh, navigate } = mountLesson({ last: true, Modo: Fragment })
+  await complete()
+  const link = within(fim()).getByRole('link', { name: 'Continuar' })
+  expect(link.getAttribute('href')).toBe(CURSO)
+  tocar(link)
+  tocar(await screen.findByRole('link', { name: 'Próximo curso' }))
+  navigate('/trilhas')
+  await waitFor(() => expect(refresh).toHaveBeenCalledTimes(1))
+  await umaVolta()
+  expect(refresh).toHaveBeenCalledTimes(1)
+})
+
+test('ficar na aula fecha o fim e atualiza uma vez, sem nova atualização ao sair depois', async () => {
+  const { refresh, navigate } = mountLesson({ faixa: 'visionario' })
   await complete()
   fireEvent.click(screen.getByRole('button', { name: 'Ficar nesta aula' }))
-  expect(screen.queryByRole('dialog', { name: 'Aula concluída' })).toBeNull()
+  expect(semFim()).toBe(true)
   await waitFor(() => expect(refresh).toHaveBeenCalledTimes(1))
-  navigate('/cursos/jogo')
-  await act(async () => {})
+  navigate(CURSO)
+  await umaVolta()
   expect(refresh).toHaveBeenCalledTimes(1)
 })
 
@@ -176,34 +220,34 @@ test('fechar e navegar imediatamente não cancela a atualização ao desmontar a
   const { refresh, navigate } = mountLesson()
   await complete()
   act(() => {
-    fireEvent.click(screen.getByRole('button', { name: 'Ficar nesta aula' }))
+    fireEvent.keyDown(fim(), { key: 'Escape' })
     navigate('/cursos/jogo')
   })
   await waitFor(() => expect(refresh).toHaveBeenCalledTimes(1))
 })
 
-test('a celebração aberta não dispara atualização nem quando a mesma rota renderiza novamente', async () => {
+test('o fim aberto não dispara atualização nem quando a mesma rota renderiza novamente', async () => {
   const { refresh, navigate } = mountLesson()
   await complete()
   navigate(lessonPath)
-  await act(async () => {})
-  expect(screen.getByRole('dialog', { name: 'Aula concluída' })).toBeTruthy()
+  await umaVolta()
+  expect(fim()).toBeTruthy()
   expect(refresh).not.toHaveBeenCalled()
 })
 
 test('sair sem concluir não atualiza o layout', async () => {
   const { refresh, navigate } = mountLesson()
   navigate('/cursos/jogo')
-  await act(async () => {})
+  await umaVolta()
   expect(refresh).not.toHaveBeenCalled()
 })
 
 test('conclusão recusada não deixa atualização pendente', async () => {
   const { refresh, navigate } = mountLesson({ failed: true })
   await complete()
-  expect(screen.queryByRole('dialog', { name: 'Aula concluída' })).toBeNull()
+  expect(semFim()).toBe(true)
   navigate('/cursos/jogo')
-  await act(async () => {})
+  await umaVolta()
   expect(refresh).not.toHaveBeenCalled()
 })
 
@@ -215,6 +259,6 @@ test('sair pela navegação do navegador também atualiza, e a pendência não p
   navigate(lessonPath)
   await complete()
   navigate('/cursos/jogo', 'outro-aluno')
-  await act(async () => {})
+  await umaVolta()
   expect(refresh).toHaveBeenCalledTimes(1)
 })

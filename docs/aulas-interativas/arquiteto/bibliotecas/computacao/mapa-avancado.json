@@ -19,7 +19,7 @@
       "atividade": "computacao-arquiteto-avancado-pastas",
       "titulo": "Pasta dentro de pasta",
       "bncc": ["EF08CO01"],
-      "rodadas": ["Onde parar?", "Descer e voltar", "A trilha completa"],
+      "rodadas": ["Escada de chamadas", "Descer e voltar", "A trilha completa"],
       "evidencias": [
         "Define os casos de parada.",
         "Programa uma chamada recursiva que reduz o problema.",
@@ -120,6 +120,46 @@
         "Rastreia produção, transporte e consumo de recursos.",
         "Relaciona gasto, duração, suporte e reuso.",
         "Distingue reuso seguro e destinação especializada."
+      ]
+    },
+    {
+      "numero": 11,
+      "atividade": "computacao-arquiteto-avancado-tempo",
+      "titulo": "O caminho mais rápido",
+      "bncc": ["EF09CO01"],
+      "rodadas": ["O atalho que demora", "Da mais perto à mais longe", "Corredor fechado"],
+      "evidencias": [
+        "Compara três caminhos de A até X e escolhe o de 8 minutos, que tem mais corredores.",
+        "Ordena as salas pelo tempo desde A: G, P, B, H e X.",
+        "Com o corredor P–H fechado, escolhe o caminho de 9 minutos e calcula 1 minuto a mais."
+      ]
+    },
+    {
+      "numero": 12,
+      "atividade": "computacao-arquiteto-avancado-conversa",
+      "titulo": "Conversa com o guarda",
+      "bncc": ["EF09CO01"],
+      "rodadas": ["Monte a conversa", "Uma fala ficou solta", "Quantos finais cabem?"],
+      "evidencias": [
+        "Liga três respostas à fala que faz sentido e monta uma árvore com três perguntas e quatro finais.",
+        "Testa os quatro caminhos, acha a resposta que não leva a nada e a fala que ninguém alcança.",
+        "Calcula 8 finais para três respostas de sim ou não e 7 perguntas na árvore inteira."
+      ]
+    },
+    {
+      "numero": 13,
+      "atividade": "computacao-arquiteto-avancado-vagas",
+      "titulo": "O programa das vagas",
+      "bncc": ["EF69CO02", "EF69CO03"],
+      "rodadas": [
+        "Sete blocos e um a mais",
+        "Preveja com outros pedidos",
+        "Conte quem ficou de fora"
+      ],
+      "evidencias": [
+        "Monta sete blocos, deixa de fora o que não serve e obtém 3 vagas com os pedidos 4, 7 e 3.",
+        "Prevê 0 vagas para os pedidos 5, 5 e 1 e 1 vaga para os pedidos 8, 3 e 1.",
+        "Põe a nova contagem antes da repetição e a soma dentro do “Senão”."
       ]
     }
   ]

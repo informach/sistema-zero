@@ -9,7 +9,7 @@ Conta um estado em uma ou duas palavras.
 
 ## Como é
 
-- **Partes:** Pílula com desenho e palavra. Moeda sempre com o número.
+- **Partes:** Pílula com desenho e palavra. Moeda sempre com o número. A plaquinha da matéria, no alto do curso, leva o desenho num quadradinho da cor dela.
 - **Texto:** Feita, Agora, Depois, Trancada. "Novo" sem letras maiúsculas.
 - **Para todos usarem:** Tem sempre desenho e palavra, nunca só a cor.
 
@@ -19,5 +19,5 @@ Só o tamanho.
 
 ## No código
 
-- **Parte de:** `curso-do-explorador.tsx` e ZappyCoin
+- **Peça:** `Selo` e `Estrelas`, em `packages/ui/src/kids/selo.tsx`
 - **Substitui:** Os selos de curso, de aula e de galeria

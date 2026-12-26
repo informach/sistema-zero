@@ -10,6 +10,12 @@ function nameInput(): HTMLInputElement {
   return screen.getByRole('textbox') as HTMLInputElement
 }
 
+const criar = () => screen.getByRole('button', { name: 'Criar e abrir' }) as HTMLButtonElement
+/** A linguagem, o jeito e o palco escolhem uma coisa só; o ponto de partida é um cartão. */
+const marcada = (nome: RegExp) =>
+  screen.getByRole('radio', { name: nome }).getAttribute('aria-checked') === 'true'
+const ponto = (nome: RegExp) => screen.queryByRole('button', { name: nome })
+
 const noop = () => undefined
 
 it('Python-only creation never offers JavaScript and blocks a revoked JavaScript selection', async () => {
@@ -38,14 +44,14 @@ it('Python-only creation never offers JavaScript and blocks a revoked JavaScript
   }
   const view = render(<NewProjectModal {...props} javascriptAvailable={false} />)
   expect(screen.queryByRole('radio', { name: /^JavaScript/ }) === null).toBe(true)
-  await act(async () => fireEvent.click(screen.getByText('Criar e abrir')))
+  await act(async () => fireEvent.click(criar()))
   expect(created).toEqual([
     { programmingLanguage: 'python', kind: 'classic', environmentKey: environments[0]!.key },
   ])
   view.unmount()
   const stale = render(<NewProjectModal {...props} javascriptAvailable />)
   stale.rerender(<NewProjectModal {...props} javascriptAvailable={false} />)
-  expect((screen.getByText('Criar e abrir') as HTMLButtonElement).disabled).toBe(true)
+  expect(criar().disabled).toBe(true)
   await act(async () => fireEvent.keyDown(nameInput(), { key: 'Enter' }))
   expect(created).toHaveLength(1)
   stale.unmount()
@@ -77,25 +83,23 @@ it('três estados: a linguagem começa sem escolha; JavaScript com blocos, Pytho
   }
   const view = render(<NewProjectModal {...props} pythonEnvironments={environments} />)
   // Estado 1 (redesenho de 11/2026): nenhuma linguagem marcada e "Criar e abrir" desligado.
-  expect((screen.getByRole('radio', { name: /^JavaScript/ }) as HTMLInputElement).checked).toBe(
-    false,
-  )
-  expect((screen.getByRole('radio', { name: /^Python/ }) as HTMLInputElement).checked).toBe(false)
-  expect((screen.getByText('Criar e abrir') as HTMLButtonElement).disabled).toBe(true)
+  expect(marcada(/^JavaScript/)).toBe(false)
+  expect(marcada(/^Python/)).toBe(false)
+  expect(criar().disabled).toBe(true)
   fireEvent.click(screen.getByRole('radio', { name: /^JavaScript/ }))
-  await act(async () => fireEvent.click(screen.getByText('Criar e abrir')))
+  await act(async () => fireEvent.click(criar()))
   // "Em branco" é em branco mesmo: nenhuma extensão.
   expect(creations).toEqual([{ kind: 'classic', extensionIds: [] }])
   fireEvent.click(screen.getByRole('radio', { name: /^Python/ }))
-  await act(async () => fireEvent.click(screen.getByText('Criar e abrir')))
+  await act(async () => fireEvent.click(criar()))
   expect(creations[1]).toEqual({
     programmingLanguage: 'python',
     kind: 'classic',
     environmentKey: environments[0]!.key,
   })
   fireEvent.click(screen.getByRole('radio', { name: /^Com código/ }))
-  expect(screen.queryByText('Escolha um ponto de partida')).toBeNull()
-  await act(async () => fireEvent.click(screen.getByText('Criar e abrir')))
+  expect(screen.queryByText('Escolha um ponto de partida') === null).toBe(true)
+  await act(async () => fireEvent.click(criar()))
   expect(creations[2]).toEqual({
     programmingLanguage: 'python',
     kind: 'pro',
@@ -103,7 +107,7 @@ it('três estados: a linguagem começa sem escolha; JavaScript com blocos, Pytho
   })
   view.rerender(<NewProjectModal {...props} pythonEnvironments={[]} />)
   expect(nameInput().value).toBe('Meu Python')
-  expect((screen.getByText('Criar e abrir') as HTMLButtonElement).disabled).toBe(true)
+  expect(criar().disabled).toBe(true)
   await act(async () => fireEvent.keyDown(nameInput(), { key: 'Enter' }))
   expect(creations.length).toBe(3)
   view.unmount()
@@ -127,13 +131,13 @@ it('Python discovery can be retried inside the dialog while preserving the chose
     />,
   )
   fireEvent.change(nameInput(), { target: { value: 'Nome inventado' } })
-  fireEvent.click(screen.getByRole('button', { name: 'Tentar novamente' }))
+  fireEvent.click(screen.getByRole('button', { name: 'Tentar de novo' }))
   expect(retries).toBe(1)
   view.rerender(
     <NewProjectModal {...props} pythonDiscovery={{ loading: true, unavailable: false, retry }} />,
   )
   expect(nameInput().value).toBe('Nome inventado')
-  expect(screen.getByRole('status').textContent).toContain('Consultando')
+  expect(screen.getByRole('status').textContent).toBe('Procurando o Python')
   const fixture = await pythonEnvironmentFixture('classic')
   view.rerender(
     <NewProjectModal
@@ -209,8 +213,7 @@ describe('NewProjectModal — nome do projeto', () => {
     })
     expect(screen.getByRole('status').textContent).toContain('Já existe um projeto')
 
-    const create = screen.getByText('Criar e abrir') as HTMLButtonElement
-    expect(create.disabled).toBe(true)
+    expect(criar().disabled).toBe(true)
 
     // Enter no input chama submit() direto — o guard interno também segura.
     act(() => {
@@ -222,8 +225,8 @@ describe('NewProjectModal — nome do projeto', () => {
     act(() => {
       fireEvent.change(nameInput(), { target: { value: 'Nave do Zappy 2' } })
     })
-    expect(screen.queryByRole('status')).toBeNull()
-    expect(create.disabled).toBe(false)
+    expect(screen.queryByRole('status') === null).toBe(true)
+    expect(criar().disabled).toBe(false)
   })
 
   it('reabrir o modal reseta para o nome padrão atual', () => {
@@ -241,7 +244,8 @@ describe('NewProjectModal — nome do projeto', () => {
 
     expect(nameInput().value).toBe('Meu projeto 5')
   })
-  it('falha ao carregar um kit mantém nome e escolha para tentar novamente', async () => {
+
+  it('falha ao criar mantém o nome e a escolha para tentar de novo', async () => {
     let attempts = 0
     render(
       <NewProjectModal
@@ -253,16 +257,19 @@ describe('NewProjectModal — nome do projeto', () => {
         }}
       />,
     )
+    fireEvent.change(nameInput(), { target: { value: 'Nave do Zappy' } })
     await act(async () => {
-      fireEvent.click(screen.getByText('Criar e abrir'))
+      fireEvent.click(criar())
     })
-    expect(screen.getByRole('alert').textContent).toContain('tente novamente')
-    expect(nameInput().value).toBe('Meu jogo')
+    // O que falhou é dito numa janela, com o caminho para tentar de novo.
+    expect(screen.getByText('Confira a conexão e tente de novo.')).toBeTruthy()
+    fireEvent.click(screen.getByRole('button', { name: 'Agora não' }))
+    expect(nameInput().value).toBe('Nave do Zappy')
     await act(async () => {
-      fireEvent.click(screen.getByText('Criar e abrir'))
+      fireEvent.click(criar())
     })
     expect(attempts).toBe(2)
-    expect(screen.queryByRole('alert')).toBeNull()
+    expect(screen.queryByRole('alertdialog') === null).toBe(true)
   })
 })
 
@@ -289,7 +296,7 @@ it('revoking a selected template preserves the name, explains the change and rej
   view.rerender(<NewProjectModal {...props} templates={[]} />)
   expect(nameInput().value).toBe('Minha arena')
   expect(screen.getByRole('status').textContent).toContain('deixou de estar disponível')
-  expect((screen.getByText('Criar e abrir') as HTMLButtonElement).disabled).toBe(true)
+  expect(criar().disabled).toBe(true)
   await act(async () => fireEvent.keyDown(nameInput(), { key: 'Enter' }))
   expect(creations).toBe(0)
   view.unmount()
@@ -323,13 +330,13 @@ it('ponto de partida (D5): só instala a extensão; o padrão do host vem marcad
     />,
   )
   fireEvent.click(screen.getByRole('radio', { name: /^JavaScript/ }))
-  expect(screen.getByRole('radio', { name: /^Jogo 3D/ })).toBeTruthy()
-  fireEvent.click(screen.getByRole('radio', { name: /^Jogo 2D/ }))
-  await act(async () => fireEvent.click(screen.getByText('Criar e abrir')))
+  expect(ponto(/^Jogo 3D/) !== null).toBe(true)
+  fireEvent.click(ponto(/^Jogo 2D/) as HTMLElement)
+  await act(async () => fireEvent.click(criar()))
   expect(creations[0]).toEqual({ kind: 'classic', extensionIds: ['game-2d'] })
   fireEvent.click(screen.getByRole('radio', { name: /^Python/ }))
-  fireEvent.click(screen.getByRole('radio', { name: /^Desenho com a tartaruga/ }))
-  await act(async () => fireEvent.click(screen.getByText('Criar e abrir')))
+  fireEvent.click(ponto(/^Desenho com a tartaruga/) as HTMLElement)
+  await act(async () => fireEvent.click(criar()))
   expect(creations[1]).toMatchObject({
     programmingLanguage: 'python',
     kind: 'classic',
@@ -362,9 +369,9 @@ it('Python só oferece o ponto de partida da extensão liberada no nível', asyn
       ]}
     />,
   )
-  expect(screen.getByRole('radio', { name: /^Em branco/ })).toBeTruthy()
-  expect(screen.getByRole('radio', { name: /^Desenho com a tartaruga/ })).toBeTruthy()
-  expect(screen.queryByRole('radio', { name: /^Jogo com Pygame Zero/ })).toBeNull()
+  expect(ponto(/^Em branco/) !== null).toBe(true)
+  expect(ponto(/^Desenho com a tartaruga/) !== null).toBe(true)
+  expect(ponto(/^Jogo com Pygame Zero/) === null).toBe(true)
   view.unmount()
 })
 
@@ -379,9 +386,9 @@ it('com uma linguagem só, a janela já abre nela e mostra o padrão do host', (
       defaultStartingExtensions={['game-2d']}
     />,
   )
-  expect(screen.queryByRole('radio', { name: /^JavaScript/ })).toBeNull()
-  expect((screen.getByRole('radio', { name: /^Jogo 2D/ }) as HTMLInputElement).checked).toBe(true)
-  expect((screen.getByText('Criar e abrir') as HTMLButtonElement).disabled).toBe(false)
+  expect(screen.queryByRole('radio', { name: /^JavaScript/ }) === null).toBe(true)
+  expect(ponto(/^Jogo 2D/)?.getAttribute('aria-pressed')).toBe('true')
+  expect(criar().disabled).toBe(false)
   view.unmount()
 })
 
@@ -453,17 +460,17 @@ it('no Arquiteto os passos numerados acompanham as escolhas; nas outras faixas n
       {modal}
     </CreatorPresentationProvider>,
   )
-  const passos = () => screen.getByRole('list', { name: 'Passos para criar' })
-  const atual = () => passos().querySelector('[aria-current="step"]')?.textContent
-  expect(atual()).toBe('1 Em que linguagem?')
+  const passos = () => screen.queryByRole('list', { name: /^Passo \d de \d$/ })
+  const atual = () => passos()?.querySelector('[aria-current="step"]')?.textContent
+  expect(atual()).toBe('1Linguagem')
   fireEvent.click(screen.getByRole('radio', { name: /^JavaScript/ }))
-  expect(atual()).toBe('2 Ponto de partida')
+  expect(atual()).toBe('2Ponto de partida')
   view.unmount()
   const outra = render(
     <CreatorPresentationProvider value={{ band: 'inventor' } as never}>
       {modal}
     </CreatorPresentationProvider>,
   )
-  expect(screen.queryByRole('list', { name: 'Passos para criar' }) === null).toBe(true)
+  expect(passos() === null).toBe(true)
   outra.unmount()
 })

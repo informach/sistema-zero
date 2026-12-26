@@ -19,7 +19,6 @@ def prepare():
     for name in ['autoria','apostilas','documentos','pdf','avaliacoes','treinamento','cursos','pesquisa','planejamento-bibliotecas','audio-zappy','experiencias','ilustracoes']:(BASE/name).mkdir(exist_ok=True)
     for name in ['design-repositorio.json','contratos-didaticos.json']:copy(COMMON/'_producao'/name,BASE/'autoria'/name)
     for f in Path(__file__).parent.glob('*.py'):copy(f,BASE/'autoria'/f.name)
-    copy(Path(__file__).with_name('simulados-conceitos.txt'), BASE/'autoria/simulados-conceitos.txt')
     for f in (COMMON/'_producao/fontes').glob('*'):copy(f,BASE/'autoria/fontes'/f.name)
     for name in ['ilustracoes','pesquisa','planejamento-bibliotecas','experiencias']:
         for f in (COMMON/name).glob('*'):copy(f,BASE/name/f.name)

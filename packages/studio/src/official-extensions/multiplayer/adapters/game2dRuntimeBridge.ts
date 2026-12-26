@@ -79,6 +79,8 @@ export interface Game2dReplicaAppearance {
   readonly image?: string | null
   /** Campo de apresentação que, verdadeiro, esconde a réplica (ex.: `field.taken`). */
   readonly hiddenWhen?: string
+  /** Nunca desenhada (o cenário da aventura do Jogo 2D Avançado, MP-35). */
+  readonly hidden?: boolean
 }
 
 export interface Game2dBridgeOptions {

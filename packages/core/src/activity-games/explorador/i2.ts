@@ -2,9 +2,12 @@ import { z } from 'zod'
 import { card, cardSolution, type FaiscaCardOption } from '../comum'
 import {
   defineExplorador,
+  exploradorPrimeiroAPlaca,
   xachados,
+  xconcordaCom,
   xconcordou,
   xexplanation,
+  xfalaCerta,
   xint,
   xnotYet,
   xok,
@@ -134,6 +137,8 @@ const metroSolution = z
     whys: xwhys,
     /** Desenho: o porquê de “Está certo” (o Dedé errou o troco). */
     porque: xshortText.optional(),
+    /** A fala da placa é verdadeira. */
+    falaCerta: xfalaCerta,
     explanation: xexplanation,
     card: cardSolution.optional(),
   })
@@ -230,9 +235,14 @@ const metro = defineExplorador(
             `moeda-${play.moedas.length - 1}`,
           ])
         if (play.veredito === 'certo' && !play.moedas.length)
-          return xnotYet(solution.porque ?? 'Confira na reta.', 'Disse que está certo.', ['reta'])
+          return xconcordaCom(
+            solution,
+            solution.porque ?? 'Confira na reta.',
+            'Disse que está certo.',
+            ['reta'],
+          )
         if (play.veredito === null)
-          return xnotYet('Primeiro diga: o Dedé está certo?', 'Sem resposta à placa.')
+          return xnotYet(exploradorPrimeiroAPlaca(config.placa), 'Sem resposta à placa.')
         return xnotYet(`Ainda está no ${chegou}. Continue até o ${troco.pago}.`, resumo)
       }
       if (!config.fitas) return xnotYet('Escolha uma das cartas.', 'Sem carta.')

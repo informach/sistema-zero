@@ -1,5 +1,6 @@
 import { type ReactNode, useId } from 'react'
 import { cn } from '../../../lib/cn'
+import { ZAPPY_SRC } from '../../lesson-ui/mascot'
 
 /**
  * As figuras das bibliotecas em flat 2D, no jeito dos personagens da plataforma: rosto simples,
@@ -188,11 +189,14 @@ function Paisagem({
   className,
   ceu,
   chao,
+  frente,
   children,
 }: Readonly<{
   className?: string
   ceu: string
   chao: readonly [string, string]
+  /** O que fica na frente do chão. */
+  frente?: ReactNode
   children: ReactNode
 }>) {
   const id = useId()
@@ -206,6 +210,7 @@ function Paisagem({
         {children}
         <path d="M0 76 q30 -18 56 -4 t50 -4 v40 h-110 z" fill={chao[0]} />
         <path d="M0 88 q40 -12 100 0 v20 h-100 z" fill={chao[1]} />
+        {frente}
       </g>
     </Figura>
   )
@@ -245,12 +250,38 @@ const Nuvem = ({ x, y, cor = '#fff' }: Readonly<{ x: number; y: number; cor?: st
   />
 )
 
+/** O Zappy sentado à mesa: a refeição diz se é o começo ou o fim do dia. */
+function ZappyNaMesa({ x, children }: Readonly<{ x: number; children: ReactNode }>) {
+  return (
+    <>
+      <image href={ZAPPY_SRC.happy} x={x} y="24" width="54" height="54" />
+      <rect x={x - 6} y="72" width="66" height="8" rx="4" fill="#a5672f" />
+      <path d={`M${x + 2} 80 v18 M${x + 52} 80 v18`} stroke="#85501f" strokeWidth="6" />
+      {children}
+    </>
+  )
+}
+
 export function ManhaArte({ className }: ArteProps) {
   return (
-    <Paisagem className={className} ceu="#ffd9a8" chao={['#8fd06a', '#6bb84c']}>
+    <Paisagem
+      className={className}
+      ceu="#ffd9a8"
+      chao={['#8fd06a', '#6bb84c']}
+      frente={
+        <ZappyNaMesa x={42}>
+          {/* A caneca de leite com café e o pão. */}
+          <path d="M60 56 h15 v12 q0 4 -4 4 h-7 q-4 0 -4 -4 z" fill="#fff" />
+          <path d="M75 59 q7 0 7 5 t-8 5" stroke="#fff" strokeWidth="3" fill="none" />
+          <ellipse cx="67.5" cy="57" rx="7.5" ry="2.2" fill="#9a6238" />
+          <path d="M40 72 q-2 -11 9 -11 t9 11 z" fill="#e2a04f" />
+          <path d="M45 64 l3 4 M51 63 l3 4" stroke="#b97530" strokeWidth="2" />
+        </ZappyNaMesa>
+      }
+    >
       <rect width="100" height="42" fill="#a9ddf7" />
-      <Sol x={34} y={62} r={19} />
-      <Nuvem x={62} y={30} />
+      <Sol x={22} y={60} r={16} />
+      <Nuvem x={60} y={22} />
     </Paisagem>
   )
 }
@@ -265,10 +296,24 @@ export function MeioDiaArte({ className }: ArteProps) {
 }
 export function TardeArte({ className }: ArteProps) {
   return (
-    <Paisagem className={className} ceu="#ff9d5c" chao={['#6fa04e', '#527f39']}>
+    <Paisagem
+      className={className}
+      ceu="#ff9d5c"
+      chao={['#6fa04e', '#527f39']}
+      frente={
+        <ZappyNaMesa x={6}>
+          {/* O prato de sopa do jantar. */}
+          <path d="M16 60 h34 q-2 12 -12 12 h-10 q-10 0 -12 -12 z" fill="#fff" />
+          <ellipse cx="33" cy="60" rx="17" ry="4" fill="#ffe7c2" />
+          <ellipse cx="33" cy="60" rx="13" ry="2.6" fill="#e2703a" />
+          <path d="M54 71 L60 55" stroke="#dbe3ee" strokeWidth="3" strokeLinecap="round" />
+          <ellipse cx="61" cy="53" rx="3.4" ry="4.6" fill="#dbe3ee" />
+        </ZappyNaMesa>
+      }
+    >
       <rect width="100" height="34" fill="#f57f8c" />
-      <Sol x={68} y={66} r={19} cor="#ffb72e" />
-      <Nuvem x={14} y={36} cor="#ffd6c2" />
+      <Sol x={80} y={62} r={16} cor="#ffb72e" />
+      <Nuvem x={62} y={26} cor="#ffd6c2" />
     </Paisagem>
   )
 }
@@ -349,6 +394,40 @@ export function OvosArte({ className }: ArteProps) {
         fill="none"
       />
       <path d="M4 60 h92" stroke="#c98a4b" strokeWidth="7" strokeLinecap="round" />
+    </Figura>
+  )
+}
+
+/** Os ovinhos da borboleta: três bolinhas brancas em cima de uma folha (o ninho é de passarinho). */
+export function OvinhosNaFolhaArte({ className }: ArteProps) {
+  return (
+    <Figura className={className}>
+      <path d="M8 84 q8 -8 16 -14" stroke="#4f8a22" strokeWidth="7" strokeLinecap="round" />
+      <path
+        d="M18 76 C10 38 42 10 92 12 C94 60 64 92 18 76 z"
+        fill="#7cc23c"
+        stroke="#4f8a22"
+        strokeWidth="3"
+        strokeLinejoin="round"
+      />
+      <path d="M18 76 C44 74 78 54 92 12 C94 60 64 92 18 76 z" fill="#5fa52c" />
+      <path
+        d="M20 74 Q54 56 88 16 M36 64 L34 42 M52 52 L52 28 M40 62 L62 70 M56 49 L78 52"
+        stroke="#4f8a22"
+        strokeWidth="2.6"
+        strokeLinecap="round"
+        fill="none"
+      />
+      {[
+        [40, 50],
+        [55, 40],
+        [58, 57],
+      ].map(([x, y]) => (
+        <g key={`${x}`}>
+          <circle cx={x} cy={y} r="8" fill="#fffaf0" stroke="#c9d3df" strokeWidth="2" />
+          <circle cx={Number(x) - 2.6} cy={Number(y) - 2.8} r="2.2" fill="#fff" />
+        </g>
+      ))}
     </Figura>
   )
 }

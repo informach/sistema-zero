@@ -1,6 +1,7 @@
 import { afterEach, expect, test } from 'bun:test'
 import { GlobalRegistrator } from '@happy-dom/global-registrator'
 import type { ActivityPlayerView } from '@sistemazero/core/activity-attempts'
+import { chaveDoJogo } from '../../src/components/activity-library/explorador-simulado/treino-computacao'
 import { simuladoPublicado, tentativaDoSimulado } from '../support/simulado-falso'
 
 if (typeof document === 'undefined') GlobalRegistrator.register()
@@ -158,7 +159,10 @@ test('só com toques: abertura, 5 questões, pausa, pular, sair e voltar, entreg
     treinos: async () => {
       treinosPedidos.push('pediu')
       return Object.fromEntries(
-        Array.from({ length: 18 }, (_, i) => [i + 1, `#jogo-${String(i + 1).padStart(2, '0')}`]),
+        Array.from({ length: 32 }, (_, i) => [
+          chaveDoJogo('basico', i + 1),
+          `#jogo-${String(i + 1).padStart(2, '0')}`,
+        ]),
       )
     },
     abrirTreino: (href) => abertos.push(href),
@@ -177,17 +181,17 @@ test('só com toques: abertura, 5 questões, pausa, pular, sair e voltar, entreg
   // 2 · A questão: trecho, enunciado, cinco alternativas; tocar marca e salva (sem resultado).
   expect(p.tela()).toBe('questao')
   expect(p.tem('Trecho 1 de 3 · Questão 1 de 15')).toBe(true)
-  expect(p.tem('Um número tem 5 centenas, 4 dezenas e 2 unidades.')).toBe(true)
+  expect(p.tem('Que número falta? 5 mais o número escondido dá 9.')).toBe(true)
   expect(p.botoes().filter((b) => /^[A-E]: /.test(p.nome(b)))).toHaveLength(5)
   falado.length = 0
   await p.tocar('Ouvir')
-  expect(falado.join(' ')).toContain('A, 542. B, 524. C, 452. D, 11. E, 5042.')
+  expect(falado.join(' ')).toContain('A, 14. B, 9. C, 4. D, 3. E, 5.')
 
   // Q1 certa, mas antes marca outra e muda: o último toque é o que vale.
   await p.marcar('B')
   await p.marcar(letraDe(certas[0] as string))
   const marcada = p.botoes().find((b) => b.getAttribute('aria-pressed') === 'true')
-  expect(marcada ? p.nome(marcada) : null).toBe('A: 542')
+  expect(marcada ? p.nome(marcada) : null).toBe('C: 4')
   expect(p.tem('Marcado! Você pode mudar até entregar.')).toBe(true)
   await p.tocar('Próxima')
   // Q2 errada, Q3–Q5 certas.
@@ -209,7 +213,7 @@ test('só com toques: abertura, 5 questões, pausa, pular, sair e voltar, entreg
   const salvas = tentativa.chamadas.filter((c) => c.action === 'save')
   expect(salvas.map((c) => c.choiceId)).toEqual([
     'b',
-    'a',
+    certas[0] as string,
     escolhas[1],
     escolhas[2],
     escolhas[3],
@@ -244,7 +248,10 @@ test('só com toques: abertura, 5 questões, pausa, pular, sair e voltar, entreg
     treinos: async () => {
       treinosPedidos.push('pediu')
       return Object.fromEntries(
-        Array.from({ length: 18 }, (_, i) => [i + 1, `#jogo-${String(i + 1).padStart(2, '0')}`]),
+        Array.from({ length: 32 }, (_, i) => [
+          chaveDoJogo('basico', i + 1),
+          `#jogo-${String(i + 1).padStart(2, '0')}`,
+        ]),
       )
     },
     abrirTreino: (href) => abertos.push(href),
@@ -288,6 +295,8 @@ test('só com toques: abertura, 5 questões, pausa, pular, sair e voltar, entreg
   // Entregou: cada questão uma vez, com o branco nas que faltaram, e depois encerra.
   const entregues = tentativa.chamadas.filter((c) => c.action === 'submit')
   expect(entregues).toHaveLength(15)
+  // A prova inteira num pedido só.
+  expect(new Set(entregues.map((c) => c.operationId)).size).toBe(1)
   expect(entregues.map((c) => c.choiceId)).toEqual(
     Array.from({ length: 15 }, (_, i) => escolhas[i] ?? 'blank'),
   )
@@ -301,7 +310,7 @@ test('só com toques: abertura, 5 questões, pausa, pular, sair e voltar, entreg
   expect(p2.tem('Você entregou o simulado!')).toBe(true)
   expect(p2.tem(`Acertou ${acertos} de 15`)).toBe(true)
   expect(p2.tem('Vale treinar')).toBe(true)
-  expect(p2.tem('2. O número que falta')).toBe(true)
+  expect(p2.tem('2. Centenas e o valor de cada casa')).toBe(true)
   expect(p2.tem('e mais')).toBe(true)
   const quadrados = p2
     .botoes()
@@ -326,8 +335,8 @@ test('só com toques: abertura, 5 questões, pausa, pular, sair e voltar, entreg
   )
   expect(alternativas.filter((n) => n?.endsWith('(certa)'))).toHaveLength(1)
   expect(alternativas.filter((n) => n?.endsWith('(sua)'))).toHaveLength(1)
-  await p2.tocar('Treinar: jogo 15 do Explorador')
-  expect(abertos).toEqual(['#jogo-15'])
+  await p2.tocar('Treinar: jogo 19 · O depósito de blocos')
+  expect(abertos).toEqual(['#jogo-19'])
 
   // A 3 acertou; a 6 ficou em branco.
   await p2.tocar('Próxima')
@@ -451,17 +460,15 @@ test('o tempo na tela da questão e as leituras pedidas vão no apoio; pausa e p
   agora += 60_000
 
   // A primeira entrega grava e a resposta se perde: a repetição é o MESMO comando.
-  tentativa.falharDepois('interact')
+  tentativa.falharDepois('submitAll')
   await p2.tocar('Entregar o simulado')
   await p2.tocar('Entregar assim')
   expect(p2.tem('Não deu para entregar agora.')).toBe(true)
   await p2.tocar('Tentar de novo')
   expect(p2.tela()).toBe('resultado')
   const entregues = tentativa.chamadas.filter((c) => c.action === 'submit')
-  expect(entregues).toHaveLength(16)
-  expect(entregues[1]?.stepId).toBe(entregues[0]?.stepId)
-  expect(entregues[1]?.operationId).toBe(entregues[0]?.operationId)
-  expect(entregues[1]?.support).toEqual(entregues[0]?.support)
+  expect(entregues).toHaveLength(30)
+  expect(entregues.slice(15)).toEqual(entregues.slice(0, 15))
 
   const enviada = (i: number) => entregues.filter((c) => c.stepId === passos[i]?.id).at(-1)
   expect(enviada(0)).toMatchObject({ choiceId: 'a', support: apoio(2, 45) })

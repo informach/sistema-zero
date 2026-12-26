@@ -1,1 +1,0 @@
-[engaging, conversational voice] Um sinal toca 5 vezes, com intervalos iguais de 3 segundos. Quanto tempo passa do primeiro ao último toque? Justifique.

@@ -1,9 +1,46 @@
 import { isStudioCreationRefusal } from '@sistemazero/core/studio/creation-refusal'
 import { useCreatorPresentation } from '@sistemazero/ui/creator-presentation'
-import type { JSX, ReactNode } from 'react'
+import {
+  Botao,
+  Campo,
+  desde,
+  EscolhaCurta,
+  Escolhas,
+  Foto,
+  Janela,
+  Passos,
+  Pergunta,
+} from '@sistemazero/ui/kids'
+import { Dizer, JanelaDoZappy } from '@sistemazero/ui/kids/galeria'
+import {
+  AppWindow,
+  Blocks,
+  Box,
+  Check,
+  ChevronDown,
+  Footprints,
+  Gamepad2,
+  Gem,
+  Grid3x3,
+  Image,
+  Layers,
+  Lightbulb,
+  type LucideIcon,
+  Map as MapIcon,
+  Puzzle,
+  Rocket,
+  Shield,
+  Sparkles,
+  Square,
+  Sun,
+  Swords,
+  Turtle,
+  Type,
+} from 'lucide-react'
+import type { JSX } from 'react'
 import { useEffect, useRef, useState } from 'react'
-import { Button, cn, Modal } from '#ui'
 import type { PythonProjectCreationEnvironment } from '../../core/freeProjectOptions'
+import { arteDoEstudio } from '../../projects/galeria/figuras'
 import {
   javaScriptExtensionPresentationGroups,
   type StudioExtensionPresentation,
@@ -11,13 +48,37 @@ import {
 import { useT } from '../../studio/i18n'
 import type { ProTemplate } from '../code/pro-templates'
 
-const friendlyNames: Partial<Record<ProTemplate['id'], string>> = {
-  'vanilla-js': 'Página interativa · JavaScript',
-  'vanilla-vite': 'Página interativa · TypeScript',
-  'react-ts': 'Aplicativo com telas e botões',
-  'three-js': 'Cena 3D para inventar · JavaScript',
-  'three-ts': 'Cena 3D para inventar · TypeScript',
+/** Como cada modelo do código aparece: o nome de sempre das páginas e o desenho de cada um. */
+const MODELOS: Partial<Record<ProTemplate['id'], { nome?: string; icone: LucideIcon }>> = {
+  'vanilla-js': { nome: 'Página interativa · JavaScript', icone: AppWindow },
+  'vanilla-vite': { nome: 'Página interativa · TypeScript', icone: AppWindow },
+  'react-ts': { nome: 'Aplicativo com telas e botões', icone: AppWindow },
+  'three-js': { nome: 'Cena 3D para inventar · JavaScript', icone: Box },
+  'three-ts': { nome: 'Cena 3D para inventar · TypeScript', icone: Box },
+  'canvas-puzzle': { icone: Grid3x3 },
+  'canvas-survival': { icone: Shield },
+  'phaser-arcade': { icone: Rocket },
+  'phaser-platformer': { icone: Footprints },
+  'three-exploration': { icone: Gem },
+  'canvas-grid-arena': { icone: Lightbulb },
+  'phaser-tactics': { icone: Swords },
+  'three-tactics': { icone: Swords },
+  'three-action': { icone: Sun },
 }
+const nomeDoModelo = ({ id, name }: ProTemplate) => MODELOS[id]?.nome ?? name
+/** A primeira frase cabe no cartão; o resto aparece embaixo, para o modelo escolhido. */
+const frasesDoModelo = ({ description }: ProTemplate) => {
+  const fim = description.indexOf('. ')
+  return fim < 0 ? [description, ''] : [description.slice(0, fim + 1), description.slice(fim + 2)]
+}
+
+const CATEGORIAS = [
+  { id: 'all', nome: 'Todos' },
+  { id: '2d', nome: 'Jogos 2D' },
+  { id: '3d', nome: 'Mundos 3D' },
+  { id: 'web', nome: 'Páginas e aplicativos' },
+] as const
+type Categoria = (typeof CATEGORIAS)[number]['id']
 
 /** Nomes para o "Sortear um nome" (a criança troca depois, se quiser). */
 const NAME_IDEAS = [
@@ -52,7 +113,7 @@ export type NewProjectCreateOptions =
     }
   | {
       /**
-       * A nova criação da Cena Viva (faixas Faísca e Explorador, `CenaVivaStartDialog`): JavaScript
+       * A nova criação da Cena Viva (no palco ou na mesa 3D): JavaScript
        * com blocos, a extensão instalada e o palco escolhido nos dados do projeto.
        */
       kind: 'cena-viva'
@@ -97,7 +158,10 @@ interface StartingPoint {
   id: string
   title: string
   hint: string
-  emoji: string
+  /** A figura até o Inventor. */
+  arte: string
+  /** Do Arquiteto em diante, um quadrado com o desenho. */
+  icone: LucideIcon
   extensionIds: readonly string[]
 }
 
@@ -106,43 +170,50 @@ const JS_STARTING_POINTS: Readonly<Record<string, Omit<StartingPoint, 'extension
     id: 'cena-viva',
     title: 'Cena Viva',
     hint: 'Escolha um palco e crie os programas dos personagens.',
-    emoji: '🎭',
+    arte: 'v-peixes',
+    icone: Image,
   },
   'jogo-de-treino': {
     id: 'jogo-de-treino',
     title: 'Jogo de Treino',
     hint: 'Um começo vazio para criar desafios e respostas.',
-    emoji: '🧩',
+    arte: 'c-mat',
+    icone: Puzzle,
   },
   'game-2d': {
     id: 'game-2d',
     title: 'Jogo 2D',
     hint: 'Já vem com os blocos de sprites, movimento e colisões.',
-    emoji: '🎮',
+    arte: 'd-fase',
+    icone: Gamepad2,
   },
   'game-3d': {
     id: 'game-3d',
     title: 'Jogo 3D',
     hint: 'Já vem com os blocos de mundos e objetos em 3D.',
-    emoji: '🧊',
+    arte: 'm-carro',
+    icone: Box,
   },
   'world-3d': {
     id: 'world-3d',
     title: 'Mundo 3D',
     hint: 'Um começo vazio para montar e explorar um mundo.',
-    emoji: '🌍',
+    arte: 'm-castelo',
+    icone: MapIcon,
   },
   'game-2d-advanced': {
     id: 'game-2d-advanced',
     title: 'Jogo 2D Avançado',
     hint: 'Um começo vazio com este motor de jogos 2D.',
-    emoji: '🎮',
+    arte: 'd-nave',
+    icone: Layers,
   },
   'game-3d-advanced': {
     id: 'game-3d-advanced',
     title: 'Jogo 3D Avançado',
     hint: 'Um começo vazio com este motor de jogos 3D.',
-    emoji: '🧊',
+    arte: 'm-foguete',
+    icone: Rocket,
   },
 }
 
@@ -150,7 +221,8 @@ const BLANK: StartingPoint = {
   id: 'blank',
   title: 'Em branco',
   hint: 'Nada pronto: você escolhe as áreas e os blocos.',
-  emoji: '📄',
+  arte: 'c-comp',
+  icone: Square,
   extensionIds: [],
 }
 
@@ -160,25 +232,26 @@ const PYTHON_STARTING_POINTS: readonly StartingPoint[] = [
     id: 'python-turtle',
     title: 'Desenho com a tartaruga',
     hint: 'Já vem com os blocos da tartaruga (Turtle).',
-    emoji: '🐢',
+    arte: 'd-estrela',
+    icone: Turtle,
     extensionIds: ['python-turtle'],
   },
   {
     id: 'python-pgzero',
     title: 'Jogo com Pygame Zero',
     hint: 'Já vem com os blocos de atores, teclado e sons.',
-    emoji: '🎮',
+    arte: 'd-heroi',
+    icone: Gamepad2,
     extensionIds: ['python-pgzero'],
   },
 ]
 
 /**
- * "Criar um jogo novo" em três estados (redesenho do clássico, 11/2026): (1) a linguagem ainda
- * não escolhida — dois cartões grandes e "Criar e abrir" desligado (os recados da descoberta do
- * Python são o estado do cartão dele); (2) JavaScript; (3) Python. Em cada um: com blocos ou com
- * código (código só com o Pro liberado) e o ponto de partida (D5). ⚠️ "Em branco" é em branco
- * mesmo: nenhuma área e nenhuma extensão; os outros pontos de partida só instalam a extensão.
- * Com uma linguagem só liberada, a janela já abre nela.
+ * "Novo projeto", numa janela só. (1) A linguagem ainda não escolhida: "Criar e abrir" fica desligado,
+ * e o que a descoberta do Python tem a dizer aparece embaixo dela; (2) JavaScript; (3) Python. Em
+ * cada uma: com blocos ou com código (código só com o Pro liberado) e o ponto de partida. ⚠️ "Em
+ * branco" é em branco mesmo: nenhuma área e nenhuma extensão; os outros pontos de partida só
+ * instalam a extensão. Com uma linguagem só liberada, a janela já abre nela.
  */
 export function NewProjectModal({
   open,
@@ -196,7 +269,8 @@ export function NewProjectModal({
   extensionPresentation,
 }: NewProjectModalProps): JSX.Element | null {
   const t = useT()
-  const arquiteto = useCreatorPresentation()?.band === 'arquiteto'
+  const faixa = useCreatorPresentation()?.band ?? 'realizador'
+  const comFoto = !desde(faixa, 'arquiteto')
   const [name, setName] = useState(defaultName)
   const [language, setLanguage] = useState<Language | null>(null)
   const [way, setWay] = useState<Way>('blocks')
@@ -205,8 +279,9 @@ export function NewProjectModal({
   const [moreCreations, setMoreCreations] = useState(false)
   const [templateId, setTemplateId] = useState(templates[0]?.id ?? '')
   const [submitting, setSubmitting] = useState(false)
-  const [creationError, setCreationError] = useState<string | null>(null)
-  const [category, setCategory] = useState<'all' | '2d' | '3d' | 'web'>('all')
+  /** O que não deu: a recusa traz a frase dela; o resto é a conexão. */
+  const [falha, setFalha] = useState<{ recusa: string | null } | null>(null)
+  const [category, setCategory] = useState<Categoria>('all')
   const creating = useRef(false)
   const inputRef = useRef<HTMLInputElement | null>(null)
   const pythonOffered = pythonEnvironments.length > 0 || Boolean(pythonDiscovery)
@@ -249,16 +324,17 @@ export function NewProjectModal({
       setMoreCreations(false)
       setPalco('2d')
       setTemplateId(templates[0]?.id ?? '')
-      setCreationError(null)
+      setFalha(null)
       setCategory('all')
     }
   }
 
+  const formulario = open && !falha
   useEffect(() => {
-    if (!open) return
+    if (!formulario) return
     inputRef.current?.focus()
     inputRef.current?.select()
-  }, [open])
+  }, [formulario])
 
   if (!open) return null
 
@@ -309,27 +385,19 @@ export function NewProjectModal({
     (language === 'python'
       ? pythonEnvironments.some(({ kind }) => kind === 'pro')
       : javascriptAvailable && templates.length > 0)
-  // Os passos numerados no alto (proposta visual do Arquiteto, 11/12/2026, prancha G2): só a faixa
-  // Arquiteto, que tem as três escolhas (linguagem, blocos ou código, ponto de partida).
-  const passos = arquiteto
-    ? [
-        ...(javascriptAvailable && pythonOffered
-          ? [{ id: 'language', label: t('projects.newModal.language'), done: language !== null }]
-          : []),
-        ...(codeOffered || language === null
-          ? [{ id: 'way', label: t('projects.newModal.way'), done: language !== null }]
-          : []),
-        { id: 'start', label: t('projects.newModal.start'), done: false },
-      ]
-    : []
-  const passoAtual = passos.find((passo) => !passo.done)?.id
+  // Os passos no alto são só do Arquiteto: a linguagem, blocos ou código e o ponto de partida.
+  const passos = [
+    ...(javascriptAvailable && pythonOffered ? ['Linguagem'] : []),
+    ...(codeOffered || language === null ? ['Jeito de criar'] : []),
+    'Ponto de partida',
+  ]
 
   const submit = async () => {
     // Guard também aqui: o Enter no input chama submit() sem passar pelo botão.
     if (creating.current || !canSubmit) return
     creating.current = true
     setSubmitting(true)
-    setCreationError(null)
+    setFalha(null)
     try {
       const opts: NewProjectCreateOptions =
         language === 'python'
@@ -346,11 +414,9 @@ export function NewProjectModal({
               : { kind: 'classic', extensionIds: point.extensionIds }
       await onCreate(name.trim() || defaultName, opts)
     } catch (error) {
-      setCreationError(
-        isStudioCreationRefusal(error) && error instanceof Error
-          ? error.message
-          : 'Não foi possível criar o projeto. Confira a conexão e tente novamente.',
-      )
+      setFalha({
+        recusa: isStudioCreationRefusal(error) && error instanceof Error ? error.message : null,
+      })
     } finally {
       creating.current = false
       setSubmitting(false)
@@ -368,7 +434,6 @@ export function NewProjectModal({
   const visibleTemplates = templates.filter(
     (template) => category === 'all' || categoryOf(template) === category,
   )
-  const friendlyName = (template: ProTemplate) => friendlyNames[template.id] ?? template.name
   const selectedTemplate = templates.find((template) => template.id === templateId)
   const selectedAvailable =
     language === 'python'
@@ -384,7 +449,7 @@ export function NewProjectModal({
   const pythonStatus = pythonDiscovery?.error
     ? pythonDiscovery.error
     : pythonDiscovery?.loading
-      ? 'Consultando ambientes Python…'
+      ? 'Procurando o Python'
       : pythonDiscovery?.unavailable || (pythonOffered && !pythonEnvironments.length)
         ? 'Python ainda não está disponível para novos projetos.'
         : null
@@ -407,361 +472,258 @@ export function NewProjectModal({
     )
   }
 
-  return (
-    <Modal
-      open={open}
-      onClose={() => {
-        if (!creating.current) onClose()
-      }}
-      title={t('projects.newModal.title')}
-      footer={
-        <>
-          <Button variant="ghost" size="sm" onClick={onClose} disabled={submitting}>
-            {t('projects.newModal.cancel')}
-          </Button>
-          <Button
-            variant="primary"
-            size="sm"
-            onClick={() => void submit()}
-            disabled={submitting || !canSubmit}
-          >
-            {submitting ? 'Criando…' : t('projects.newModal.create')}
-          </Button>
-        </>
-      }
-    >
-      {passos.length > 1 ? (
-        <ol
-          aria-label={t('projects.newModal.steps')}
-          className="mb-4 flex list-none flex-wrap items-center gap-2 p-0"
-        >
-          {passos.map((passo, index) => (
-            <li
-              key={passo.id}
-              aria-current={passo.id === passoAtual ? 'step' : undefined}
-              className={
-                passo.id === passoAtual
-                  ? 'rounded-lg bg-sz-accent px-2.5 py-1 font-bold text-white text-xs'
-                  : 'rounded-lg bg-sz-accent/15 px-2.5 py-1 font-bold text-sz-accent text-xs'
-              }
-            >
-              {index + 1} {passo.label}
-            </li>
-          ))}
-        </ol>
+  if (falha)
+    return (
+      <JanelaDoZappy
+        key="falha"
+        titulo={
+          falha.recusa ? 'Esta criação não está liberada agora' : 'Não foi possível criar o projeto'
+        }
+        frase={falha.recusa ?? 'Confira a conexão e tente de novo.'}
+        alerta
+        onFechar={() => setFalha(null)}
+        acoes={(fechar) =>
+          falha.recusa ? (
+            <Botao papel="outro" grande onClick={fechar}>
+              Escolher outra
+            </Botao>
+          ) : (
+            <>
+              <Botao papel="denovo" grande onClick={() => void submit()}>
+                Tentar de novo
+              </Botao>
+              <Botao papel="outro" grande onClick={fechar}>
+                Agora não
+              </Botao>
+            </>
+          )
+        }
+      />
+    )
+
+  const titulo = t('projects.newModal.title')
+  const mostrarPontos =
+    language !== null &&
+    (way === 'blocks' || language === 'python') &&
+    (points.length > 1 ||
+      (language === 'javascript' && extensionPresentation && points[0]?.id !== 'blank'))
+  const cartao = (nome: string, frase: string, icone: LucideIcon, arte?: string) => ({
+    texto: nome,
+    frase,
+    ...(arte && comFoto
+      ? { foto: <Foto src={arteDoEstudio(arte)} /> }
+      : { figura: { icone, cor: 'azul' as const } }),
+  })
+  const doPython = pythonStatus ? (
+    <div className="kz-linha">
+      <p role={pythonDiscovery?.error ? 'alert' : 'status'} className="kz-apoio">
+        {pythonStatus}
+      </p>
+      {pythonDiscovery?.error ? (
+        <Botao papel="denovo" disabled={submitting} onClick={pythonDiscovery.retry}>
+          Tentar de novo
+        </Botao>
       ) : null}
-      <label className="block text-sm text-sz-fg-soft" htmlFor="sz-new-project-name">
-        {t('projects.newModal.nameLabel')}
-      </label>
-      <div className="mt-2 flex items-center gap-2">
-        <input
-          id="sz-new-project-name"
-          ref={inputRef}
-          name="new-project-name"
-          disabled={submitting}
-          autoComplete="off"
-          value={name}
-          onChange={(e) => setName(e.target.value)}
-          onKeyDown={(e) => {
-            if (e.key === 'Enter') void submit()
-          }}
-          placeholder={t('projects.newModal.placeholder')}
-          aria-invalid={duplicate || undefined}
-          className="min-w-0 flex-1 rounded border border-sz-border bg-sz-bg px-3 py-2 text-sm text-sz-fg outline-none focus:border-sz-accent focus-visible:ring-2 focus-visible:ring-sz-accent/60"
+    </div>
+  ) : null
+
+  return (
+    <Janela
+      key="criar"
+      titulo={titulo}
+      largura="larga"
+      presa={submitting}
+      onFechar={onClose}
+      ouvir={
+        <Dizer
+          frases={[
+            titulo,
+            ...(mostrarPontos ? points.flatMap(({ title, hint }) => [`${title}.`, hint]) : []),
+          ]}
         />
-        <Button variant="ghost" size="sm" disabled={submitting} onClick={shuffleName}>
-          <span aria-hidden="true">🎲</span> {t('projects.newModal.shuffle')}
-        </Button>
-      </div>
-      {duplicate && (
-        <p role="status" className="mt-2 text-xs text-sz-error">
-          {t('projects.newModal.duplicate')}
-        </p>
+      }
+      acoes={(fechar) => (
+        <>
+          <Botao
+            papel="seguir"
+            grande
+            icone={Check}
+            ocupado={submitting && 'Criando'}
+            disabled={!canSubmit}
+            onClick={() => void submit()}
+          >
+            {t('projects.newModal.create')}
+          </Botao>
+          <Botao papel="outro" grande disabled={submitting} onClick={fechar}>
+            {t('projects.newModal.cancel')}
+          </Botao>
+        </>
       )}
-      {creationError && (
-        <p role="alert" className="mt-2 text-sm text-sz-error">
-          {creationError}
-        </p>
-      )}
-      {language !== null && !selectedAvailable && (way === 'code' || language === 'python') && (
-        <p role="status" className="mt-2 text-sm text-sz-fg-soft">
+    >
+      {faixa === 'arquiteto' && passos.length > 1 ? (
+        <Passos nomes={passos} atual={language === null ? 0 : passos.length - 1} />
+      ) : null}
+      <Campo
+        ref={inputRef}
+        rotulo={t('projects.newModal.nameLabel')}
+        name="new-project-name"
+        disabled={submitting}
+        autoComplete="off"
+        value={name}
+        onChange={(evento) => setName(evento.target.value)}
+        onKeyDown={(evento) => {
+          if (evento.key === 'Enter') void submit()
+        }}
+        placeholder={t('projects.newModal.placeholder')}
+        erro={duplicate ? <span role="status">{t('projects.newModal.duplicate')}</span> : undefined}
+        lado={
+          <Botao papel="outro" icone={Sparkles} disabled={submitting} onClick={shuffleName}>
+            {t('projects.newModal.shuffle')}
+          </Botao>
+        }
+      />
+      {language !== null && !selectedAvailable && (way === 'code' || language === 'python') ? (
+        <p role="status" className="kz-apoio">
           Este ambiente deixou de estar disponível para novos projetos. Seu nome foi preservado;
           escolha outro modelo ou reabra esta janela.
         </p>
-      )}
+      ) : null}
 
-      {javascriptAvailable && pythonOffered && (
-        <ChoiceGroup legend={t('projects.newModal.language')} disabled={submitting}>
-          <ChoiceCard
-            name="project-language"
-            checked={language === 'javascript'}
-            onChange={() => chooseLanguage('javascript')}
-            emoji="🟨"
-            title="JavaScript"
-            hint={t('projects.newModal.language.js')}
-          />
-          <ChoiceCard
-            name="project-language"
-            checked={language === 'python'}
-            disabled={!pythonReady}
-            onChange={() => chooseLanguage('python')}
-            emoji="🐍"
-            title="Python"
-            hint={t('projects.newModal.language.python')}
+      <div className="kz-perguntas">
+        {javascriptAvailable && pythonOffered ? (
+          <EscolhaCurta
+            titulo={t('projects.newModal.language')}
+            opcoes={[
+              { id: 'javascript', nome: 'JavaScript' },
+              { id: 'python', nome: 'Python', desligada: !pythonReady },
+            ]}
+            escolhida={language}
+            onEscolher={chooseLanguage}
+            desligada={submitting}
           >
-            {pythonStatus ? (
-              <span
-                role={pythonDiscovery?.error ? 'alert' : 'status'}
-                className="mt-1 block text-xs text-sz-fg-soft"
-              >
-                {pythonStatus}
-              </span>
-            ) : null}
-          </ChoiceCard>
-          {pythonDiscovery?.error ? (
-            <Button variant="ghost" size="sm" disabled={submitting} onClick={pythonDiscovery.retry}>
-              Tentar novamente
-            </Button>
-          ) : null}
-        </ChoiceGroup>
-      )}
-      {!javascriptAvailable && pythonStatus ? (
-        <div role={pythonDiscovery?.error ? 'alert' : 'status'} className="mt-3 text-sm">
-          <p>{pythonStatus}</p>
-          {pythonDiscovery?.error ? (
-            <Button variant="ghost" size="sm" disabled={submitting} onClick={pythonDiscovery.retry}>
-              Tentar novamente
-            </Button>
-          ) : null}
-        </div>
-      ) : null}
-
-      {language !== null && codeOffered ? (
-        <ChoiceGroup legend={t('projects.newModal.way')} disabled={submitting} row>
-          <ChoiceCard
-            name="project-way"
-            checked={way === 'blocks'}
-            disabled={
-              language === 'python' && !pythonEnvironments.some((e) => e.kind === 'classic')
-            }
-            onChange={() => {
-              setWay('blocks')
-              setStart(language === 'javascript' && extensionPresentation ? jsPreset() : 'blank')
+            {doPython}
+          </EscolhaCurta>
+        ) : null}
+        {language !== null && codeOffered ? (
+          <EscolhaCurta
+            titulo={t('projects.newModal.way')}
+            opcoes={[
+              {
+                id: 'blocks',
+                nome: t('projects.newModal.way.blocks'),
+                icone: Blocks,
+                desligada:
+                  language === 'python' && !pythonEnvironments.some((e) => e.kind === 'classic'),
+              },
+              { id: 'code', nome: t('projects.newModal.way.code'), icone: Type },
+            ]}
+            escolhida={way}
+            onEscolher={(jeito) => {
+              setWay(jeito)
+              setStart(
+                jeito === 'blocks' && language === 'javascript' && extensionPresentation
+                  ? jsPreset()
+                  : 'blank',
+              )
             }}
-            emoji="🧩"
-            title={t('projects.newModal.way.blocks')}
-            hint={t('projects.newModal.way.blocks.hint')}
+            desligada={submitting}
           />
-          <ChoiceCard
-            name="project-way"
-            checked={way === 'code'}
-            onChange={() => {
-              setWay('code')
-              setStart('blank')
-            }}
-            emoji="⌨️"
-            title={t('projects.newModal.way.code')}
-            hint={t('projects.newModal.way.code.hint')}
+        ) : null}
+      </div>
+      {javascriptAvailable ? null : doPython}
+
+      {mostrarPontos ? (
+        <Pergunta titulo={t('projects.newModal.start')}>
+          <Escolhas
+            rotulo={t('projects.newModal.start')}
+            emLinha
+            colunas={points.length > 4 ? 3 : 4}
+            opcoes={points.map((item) => ({
+              id: item.id,
+              ...cartao(item.title, item.hint, item.icone, item.arte),
+            }))}
+            escolhidas={[point.id]}
+            onEscolher={setStart}
+            desligada={submitting}
           />
-        </ChoiceGroup>
-      ) : null}
-
-      {language !== null &&
-      (way === 'blocks' || language === 'python') &&
-      (points.length > 1 ||
-        (language === 'javascript' && extensionPresentation && points[0]?.id !== 'blank')) ? (
-        <ChoiceGroup legend={t('projects.newModal.start')} disabled={submitting}>
-          {points.map((item) => (
-            <ChoiceCard
-              key={item.id}
-              name="project-start"
-              checked={point.id === item.id}
-              onChange={() => setStart(item.id)}
-              emoji={item.emoji}
-              title={item.title}
-              hint={item.hint}
-            />
-          ))}
-        </ChoiceGroup>
-      ) : null}
-
-      {language === 'javascript' &&
-      way === 'blocks' &&
-      extensionPresentation &&
-      jsAdditionalPoints.length > 0 &&
-      !allJsVisible ? (
-        <Button
-          variant="ghost"
-          size="sm"
-          onClick={() => setMoreCreations(true)}
-          disabled={submitting}
-          aria-expanded={false}
-        >
-          Mais criações
-        </Button>
+          {language === 'javascript' && jsAdditionalPoints.length > 0 && !allJsVisible ? (
+            <Botao
+              papel="outro"
+              icone={ChevronDown}
+              onClick={() => setMoreCreations(true)}
+              disabled={submitting}
+            >
+              Mais criações
+            </Botao>
+          ) : null}
+        </Pergunta>
       ) : null}
       {language === 'javascript' && way === 'blocks' && !startingPointAvailable ? (
-        <p role="status" className="mt-2 text-sm text-sz-fg-soft">
+        <p role="status" className="kz-apoio">
           Esta criação deixou de ser oferecida. Escolha outro ponto de partida.
         </p>
       ) : null}
       {language === 'javascript' && way === 'blocks' && point.id === 'cena-viva' ? (
-        <ChoiceGroup legend="Onde vai ser o seu jogo?" disabled={submitting} row>
-          <ChoiceCard
-            name="project-stage"
-            checked={palco === '2d'}
-            onChange={() => setPalco('2d')}
-            emoji="🎭"
-            title="No palco 2D"
-            hint="Personagens e cenários em um palco."
-          />
-          <ChoiceCard
-            name="project-stage"
-            checked={palco === '3d'}
-            onChange={() => setPalco('3d')}
-            emoji="🧊"
-            title="Na mesa 3D"
-            hint="Personagens sobre uma mesa."
-          />
-        </ChoiceGroup>
+        <EscolhaCurta
+          titulo="Onde vai ser o seu jogo?"
+          opcoes={[
+            { id: '2d', nome: 'No palco 2D' },
+            { id: '3d', nome: 'Na mesa 3D' },
+          ]}
+          escolhida={palco}
+          onEscolher={setPalco}
+          desligada={submitting}
+        />
       ) : null}
 
       {language === 'javascript' && way === 'code' && templates.length > 0 ? (
-        <div className="mt-4 space-y-3">
-          <p className="font-medium text-sm">O que você quer criar?</p>
-          <div className="flex flex-wrap gap-2">
-            {(['all', '2d', '3d', 'web'] as const).map((choice) => (
-              <button
-                type="button"
-                key={choice}
-                aria-pressed={category === choice}
-                className="min-h-10 rounded-lg border border-sz-border px-3 text-sm aria-pressed:bg-sz-accent/15"
-                onClick={() => {
-                  setCategory(choice)
-                  const first = templates.find(
-                    (template) => choice === 'all' || categoryOf(template) === choice,
-                  )
-                  if (
-                    first &&
-                    (!selectedTemplate ||
-                      (choice !== 'all' && categoryOf(selectedTemplate) !== choice))
-                  )
-                    setTemplateId(first.id)
-                }}
-              >
-                {choice === 'all'
-                  ? 'Todos'
-                  : choice === '2d'
-                    ? 'Jogos 2D'
-                    : choice === '3d'
-                      ? 'Mundos 3D'
-                      : 'Páginas e aplicativos'}
-              </button>
-            ))}
-          </div>
-          <label className="block text-sm text-sz-fg-soft">
-            Escolha um ponto de partida
-            <select
-              name="project-template"
-              value={templateId}
-              onChange={(e) => setTemplateId(e.target.value)}
-              className="mt-1 w-full rounded border border-sz-border bg-sz-bg px-3 py-2 text-sm text-sz-fg outline-none focus:border-sz-accent"
-            >
-              {!templates.some((template) => template.id === templateId) && (
-                <option value={templateId} disabled>
-                  Modelo indisponível
-                </option>
-              )}
-              {visibleTemplates.map((tpl) => (
-                <option key={tpl.id} value={tpl.id}>
-                  {friendlyName(tpl)}
-                </option>
-              ))}
-            </select>
-            {selectedTemplate?.description && (
-              <span className="mt-1 block text-xs text-sz-fg-mute">
-                {selectedTemplate.description}
-              </span>
+        <>
+          <EscolhaCurta
+            titulo="O que você quer criar?"
+            opcoes={CATEGORIAS}
+            escolhida={category}
+            onEscolher={(categoria) => {
+              setCategory(categoria)
+              const primeiro = templates.find(
+                (template) => categoria === 'all' || categoryOf(template) === categoria,
+              )
+              if (
+                primeiro &&
+                (!selectedTemplate ||
+                  (categoria !== 'all' && categoryOf(selectedTemplate) !== categoria))
+              )
+                setTemplateId(primeiro.id)
+            }}
+            desligada={submitting}
+          />
+          <Pergunta titulo="Escolha um ponto de partida">
+            {visibleTemplates.length ? (
+              <Escolhas
+                rotulo="Escolha um ponto de partida"
+                emLinha
+                opcoes={visibleTemplates.map((template) => ({
+                  id: template.id,
+                  ...cartao(
+                    nomeDoModelo(template),
+                    frasesDoModelo(template)[0] ?? '',
+                    MODELOS[template.id]?.icone ?? AppWindow,
+                  ),
+                }))}
+                escolhidas={[templateId]}
+                onEscolher={setTemplateId}
+                desligada={submitting}
+              />
+            ) : (
+              <p role="status" className="kz-apoio">
+                Não há modelos dessa categoria disponíveis aqui.
+              </p>
             )}
-          </label>
-          {!visibleTemplates.length && (
-            <p role="status" className="text-sm">
-              Não há modelos dessa categoria disponíveis aqui.
-            </p>
-          )}
-        </div>
+            {selectedTemplate && frasesDoModelo(selectedTemplate)[1] ? (
+              <p className="kz-apoio">{frasesDoModelo(selectedTemplate)[1]}</p>
+            ) : null}
+          </Pergunta>
+        </>
       ) : null}
-    </Modal>
-  )
-}
-
-function ChoiceGroup({
-  legend,
-  disabled,
-  row = false,
-  children,
-}: {
-  legend: string
-  disabled: boolean
-  row?: boolean
-  children: ReactNode
-}): JSX.Element {
-  return (
-    <fieldset className="mt-4 min-w-0 border-0 p-0" disabled={disabled}>
-      <legend className="mb-2 text-xs font-bold uppercase text-sz-fg-mute">{legend}</legend>
-      <div className={cn('grid gap-2', row ? 'grid-cols-2' : 'grid-cols-1 sm:grid-cols-2')}>
-        {children}
-      </div>
-    </fieldset>
-  )
-}
-
-/** Um cartão escolhível (rádio de verdade por dentro, para teclado e leitor de tela). */
-function ChoiceCard({
-  name,
-  checked,
-  disabled = false,
-  onChange,
-  emoji,
-  title,
-  hint,
-  children,
-}: {
-  name: string
-  checked: boolean
-  disabled?: boolean
-  onChange: () => void
-  emoji: string
-  title: string
-  hint: string
-  children?: ReactNode
-}): JSX.Element {
-  return (
-    <label
-      className={cn(
-        'flex cursor-pointer items-start gap-3 rounded-2xl border-2 p-3 transition-colors has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-sz-accent/60',
-        checked
-          ? 'border-sz-accent bg-sz-accent/10'
-          : 'border-sz-border bg-sz-panel hover:border-sz-accent/60',
-        disabled && 'cursor-not-allowed opacity-60',
-      )}
-    >
-      <input
-        type="radio"
-        name={name}
-        checked={checked}
-        disabled={disabled}
-        onChange={onChange}
-        className="sr-only"
-      />
-      <span aria-hidden="true" className="text-2xl leading-none">
-        {emoji}
-      </span>
-      <span className="min-w-0">
-        <span className="block font-bold text-sz-fg">{title}</span>
-        <span className="block text-xs text-sz-fg-soft">{hint}</span>
-        {children}
-      </span>
-    </label>
+    </Janela>
   )
 }

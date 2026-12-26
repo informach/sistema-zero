@@ -3,13 +3,16 @@ import { card, cardSolution, type FaiscaCardOption, paperMark } from '../comum'
 import {
   defineExplorador,
   xachados,
+  xconcordaCom,
   xconcordou,
   xexplanation,
+  xfalaCerta,
   xint,
   xnotYet,
   xok,
   xoptions,
   xplaca,
+  xshortText,
   xstage,
   xunique,
   xveredito,
@@ -583,6 +586,10 @@ const dobrarSolution = z
     /** Objeto: quantos furos tem o papel aberto. Desenho: as casas que sobraram. Brinquedo: 4. */
     answer: xint(1, 99),
     whys: xwhys,
+    /** Desenho: o recado de “Está certo”. */
+    agree: xshortText.optional(),
+    /** A fala da placa é verdadeira. */
+    falaCerta: xfalaCerta,
     explanation: xexplanation,
     card: cardSolution.optional(),
   })
@@ -742,7 +749,12 @@ const dobrar = defineExplorador(
           )
         }
         if (play.veredito === 'certo')
-          return xnotYet('Conte o retângulo e depois tire o pedaço.', summary, ['pedaco'])
+          return xconcordaCom(
+            solution,
+            solution.agree ?? 'Conte o retângulo e depois tire o pedaço.',
+            summary,
+            ['pedaco'],
+          )
         return xnotYet(
           play.tirou ? 'Quantas casas sobraram? Escolha a carta.' : 'Conte o retângulo inteiro.',
           summary,

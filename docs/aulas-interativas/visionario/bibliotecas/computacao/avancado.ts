@@ -8,6 +8,7 @@ import {
   games,
   sequences,
 } from '../../../../../packages/community-kids/public/computacao-visionario/avancado/roteiro.json'
+import { libraryLearnerName } from '../../../../../packages/core/src/activity-library/learner-names'
 import { diagnoseActivityDraft } from '../../../../../packages/core/src/activity-library/publication-readiness'
 import {
   ActivityManifestSchema,
@@ -26,7 +27,7 @@ const temas = [
   [
     'limites',
     'pc-logica-decisoes',
-    'Comparar espera e exclusões em uma fila e oferecer revisão humana quando faltar uma informação.',
+    'Distinguir o que dá para automatizar, o que demora demais e o que nenhum programa consegue decidir em todos os casos.',
   ],
   [
     'irrigacao',
@@ -60,6 +61,7 @@ const planos: Record<number, Record<string, string>> = {
     '1-0': 'Título em texto e vagas em número inteiro',
     '0-1': 'Título em número inteiro e vagas em texto',
     '1-1': 'Ambos em texto',
+    '1-2': 'Título em texto e vagas em qualquer número',
   },
   '1': {
     '8': '8 vagas',
@@ -72,19 +74,19 @@ const planos: Record<number, Record<string, string>> = {
     '5-9': '5 pessoas, limite 9',
   },
   '3': {
-    '0-0': 'Ana, vaga ocupada',
-    '1-0': 'Beto, vaga ocupada',
-    '1-1': 'Beto, fora do prazo',
+    '0-2-1': 'Votada dá, bonita falta definir, 25 cidades demora demais',
+    '0-0-1': 'Votada dá, bonita dá, 25 cidades demora demais',
+    '0-2-0': 'Votada dá, bonita falta definir, 25 cidades dá',
   },
   '4': {
-    '1-40': 'Menos opções, 40 min',
-    '1-60': 'Menos opções, 60 min',
-    '0-0': 'Chegada, 0 min',
+    '0-1-1': 'A termina, B e C nunca terminam',
+    '0-2-2': 'A termina, B e C não dá para saber',
+    '0-0-0': 'Os três terminam',
   },
   '5': {
-    '0-0': 'Recusar e permitir correção',
-    '1-1': 'Pedir revisão e bloquear',
-    '1-0': 'Pedir revisão e permitir correção',
+    '0-1': 'Acerta sempre, avisa quando não sabe',
+    '1-0': 'Acerta muitas vezes, dá um palpite quando não sabe',
+    '1-1': 'Acerta muitas vezes, avisa e pede revisão quando não sabe',
   },
   '6': {
     '0-0': 'Sonda e lâmpada',
@@ -100,11 +102,12 @@ const planos: Record<number, Record<string, string>> = {
     '1-0': 'Desligar e aguardar leitura válida',
     '0-0': 'Manter estado até a leitura',
     '1-1': 'Desligar por um minuto',
+    '1-2': 'Desligar e ligar assim que o sinal voltar',
   },
   '10': {
     '1-1': 'Nova versão, minha medição',
-    '0-0': 'Sobrescrever, medição de Lia',
-    '1-0': 'Nova versão, medição de Lia',
+    '0-0': 'Sobrescrever, medição de Debinha',
+    '1-0': 'Nova versão, medição de Debinha',
   },
   '11': {
     '2-0': 'Adiar animação sem rever o compromisso',
@@ -117,9 +120,10 @@ const planos: Record<number, Record<string, string>> = {
     '30-1': '30 L em toda estação',
   },
   '13': {
-    '1-0': 'Mostrar a parada no teste',
-    '0-0': 'Usar apenas o gráfico',
-    '1-1': 'Prometer que nunca falhará',
+    '0-0': 'Sonda sem sinal, e o robô é seguro',
+    '1-1': 'Sonda presa em 20%, e falta esse teste',
+    '1-0': 'Sonda presa em 20%, e o robô é seguro',
+    '1-2': 'Sonda presa em 20%, e falta testar a sonda sem sinal',
   },
   '14': {
     '1-1-1': 'Um canteiro com vistoria e ampliação imediata',
@@ -131,14 +135,14 @@ const planos: Record<number, Record<string, string>> = {
     '1-0': 'Crédito completo com aviso da alteração',
   },
   '16': {
-    '0-0': 'Desenho com telefone',
-    '0-1': 'Desenho sem telefone',
-    '1-1': 'Retrato sem telefone',
+    '0-0': 'Desenho, e propaganda liberada',
+    '0-1': 'Desenho, e propaganda só com nova autorização',
+    '1-1': 'Retrato, e propaganda só com nova autorização',
   },
   '17': {
     '1-0': 'Sala local e retirada registrada',
     '0-0': 'Site aberto e retirada registrada',
-    '1-1': 'Sala local sem retirada',
+    '1-1': 'Sala local, e retirada só com o motivo',
   },
   '18': {
     '1-1': 'Economia permanente com crédito',
@@ -153,6 +157,7 @@ const planos: Record<number, Record<string, string>> = {
   '20': {
     '0': 'Site aberto',
     '1': 'Sala local',
+    '2': 'Rede social da escola',
   },
 }
 function interaction(i: number, j: number, row: string[]) {
@@ -202,6 +207,7 @@ const manifest = ActivityManifestSchema.parse({
     description:
       'Mostra Sustentável para 15 a 17 anos. Programe um robô, avalie limites da automação e defenda uma proposta com dados em uma exposição digital.',
     curriculumFramework: 'BNCC',
+    learner: libraryLearnerName(key),
   },
   activities: games.map((game, i) => {
     const [slug, primaryArea, goal] = temas[i]!

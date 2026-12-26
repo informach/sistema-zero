@@ -20,6 +20,7 @@ import {
   toLearnerActivityInteraction,
 } from '../src/activity-interactions'
 import { evaluateActivityInteraction } from '../src/activity-interactions/evaluate'
+import { rodadaAntigaDaFaisca } from './fixtures/faisca-rodadas-antigas'
 
 type Round = FaiscaCatalogRound
 type Config<M extends Round['config']['mechanic']> = Extract<Round['config'], { mechanic: M }>
@@ -150,6 +151,8 @@ function solved(item: Round): ActivityFaiscaGameState {
       return withPlay(item, {
         photos: config.rows.flatMap((_, r) => config.columns.map((__, c) => [r, c] as const)),
       })
+    case 'pergunta':
+      return withPlay(item, { carta: solution.mechanic === 'pergunta' ? solution.certa : null })
     case 'cubos3d':
       return withPlay(item, { answer: solution.mechanic === 'cubos3d' ? solution.answer : null })
     default:
@@ -205,7 +208,8 @@ describe('cartão de desafio', () => {
     for (const item of games) {
       const entry = item.rounds[2] as Round
       const answer = entry.solution.card?.answer
-      for (const choice of [0, 1, 2, 3, 4]) {
+      expect(entry.config.card?.options).toHaveLength(3)
+      for (const choice of [0, 1, 2]) {
         if (choice === answer) continue
         const result = evaluate(entry, { ...createFaiscaGameState(entry.config), choice })
         expect(result.result).toBe('not_yet')
@@ -226,7 +230,7 @@ describe('cartão de desafio', () => {
     const entry = at(3, 2)
     const result = evaluate(entry, {
       ...createFaiscaGameState(entry.config),
-      choice: 3,
+      choice: 2,
       tested: true,
     })
     expect(result.summary).toContain('Testou no brinquedo')
@@ -292,7 +296,7 @@ describe('erros típicos do intermediário', () => {
   })
 
   test('ônibus: somar quem entra e esquecer quem sai na mesma parada', () => {
-    const r2 = at(2, 1)
+    const r2 = rodadaAntigaDaFaisca('i2.2')
     expect(evaluate(r2, withPlay(r2, { answer: 8 })).feedback).toBe(
       'Começou com 4. Na parada 1, entraram 3 e saíram 3. Na parada 2, entraram 1. Ficaram 5.',
     )
@@ -359,8 +363,8 @@ describe('erros típicos do intermediário', () => {
   })
 
   test('roda: esquecer que a semana dá a volta', () => {
-    const r2 = at(9, 1)
-    expect(evaluate(r2, withPlay(r2, { answer: 6 })).feedback).toBe(
+    const r1 = at(9, 0)
+    expect(evaluate(r1, withPlay(r1, { answer: 6 })).feedback).toBe(
       'Sábado é daqui a um dia. Precisa de 3.',
     )
   })
@@ -369,8 +373,14 @@ describe('erros típicos do intermediário', () => {
     const r1 = at(10, 0)
     if (r1.config.mechanic !== 'casas') throw new Error('casas')
     expect(faiscaHouseSolutions(r1.config)).toHaveLength(1)
-    // gato na amarela (cumpre), coelho na verde (quebra a pista 2)
-    expect(evaluate(r1, withPlay(r1, { slotOf: [1, 0, 2] })).marks).toEqual(['pista-1'])
+    // gato na amarela (cumpre), coelho na azul: fica à esquerda dele (quebra a pista 2)
+    expect(evaluate(r1, withPlay(r1, { slotOf: [1, 2, 0] })).marks).toEqual(['pista-1'])
+    expect(evaluate(r1, withPlay(r1, { slotOf: [1, 2, 0] })).feedback).toContain(
+      'O coelho mora à direita do gato.',
+    )
+    // A pista com NÃO: o coelho não mora na verde.
+    const nao = rodadaAntigaDaFaisca('i10.1')
+    expect(evaluate(nao, withPlay(nao, { slotOf: [1, 0, 2] })).marks).toEqual(['pista-1'])
   })
 
   test('saquinhos: escolher o de menos estrelas; arrumação ainda desigual', () => {
@@ -403,9 +413,14 @@ describe('erros típicos do intermediário', () => {
   })
 
   test('cubão: escolher os que já estão lá', () => {
-    const r1 = at(13, 0)
+    const r1 = rodadaAntigaDaFaisca('i13.1')
     const wrong = withPlay(r1, { answer: 1 })
     expect(evaluate(r1, wrong).feedback).toContain('Vou girar')
+    // A parede de um cubinho só não tem nada atrás: não gira.
+    const dez = at(13, 0)
+    const pouco = evaluate(dez, withPlay(dez, { answer: 3 }))
+    expect(pouco.feedback).toBe('Tem mais buraco! Conte os tracejados outra vez.')
+    expect(pouco.marks).toEqual(['carta-3'])
   })
 })
 

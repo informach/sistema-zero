@@ -99,7 +99,7 @@ describe('o plano da prova do Arquiteto', () => {
 
   test('recusa corpo fora do contrato: vazio, meta que a prova não tem, campo estranho', async () => {
     const { service } = fakes()
-    for (const body of [{}, { goalMinutes: 40 }, { shareProcess: true, perfil: PROFILE }])
+    for (const body of [{}, { goalMinutes: 50 }, { shareProcess: true, perfil: PROFILE }])
       await expect(service.write(input, ATTEMPT, body)).rejects.toThrow('Plano inválido')
   })
 

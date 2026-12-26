@@ -1,0 +1,1 @@
+[engaging, conversational voice] Os pontos A (0, 0), B (4, 0) e C (4, 3) formam um triângulo. O ponto médio M fica bem no meio de AC. Qual é a distância de M até B?

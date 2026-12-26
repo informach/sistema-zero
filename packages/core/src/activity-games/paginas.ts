@@ -109,7 +109,7 @@ const BASICO: Readonly<Record<number, FaiscaPagina>> = {
   },
   7: {
     fala: 'Duas peças cobrem o quadrado. Arraste e descubra como!',
-    rodadas: ['Cubra o quadrado', 'Outras duas peças', 'Três peças, uma gira'],
+    rodadas: ['Cubra o quadrado', 'Outras duas peças', 'Um quadrado maior'],
     ajudar: [
       'Pergunte onde cada peça pode caber antes de arrastar.',
       'Se sobrar buraco, peça para olhar o pedaço que pisca.',
@@ -122,11 +122,11 @@ const BASICO: Readonly<Record<number, FaiscaPagina>> = {
   },
   8: {
     fala: 'Duas cobrinhas querem saber quem é maior. Encoste as duas na parede!',
-    rodadas: ['Qual é a maior?', 'Quantos blocos a mais?', 'Olhe bem antes de medir'],
+    rodadas: ['Qual é a maior?', 'Onde cabe mais água?', 'Olhe bem antes de medir'],
     ajudar: [
       'Lembre que, para comparar, as duas começam do mesmo lugar.',
-      'Peça para a criança contar os blocos que passam da outra cobrinha.',
-      'Em casa, meçam objetos encostados na parede.',
+      'Na rodada 2, contem juntos os copos de cada um.',
+      'Na rodada 3, peça para contar os blocos que passam da outra cobrinha.',
     ],
     observar: [
       'Responde só de olhar ou encosta as duas antes?',
@@ -135,11 +135,12 @@ const BASICO: Readonly<Record<number, FaiscaPagina>> = {
   },
   9: {
     fala: 'Toda história tem começo, meio e fim. Coloque as figuras na ordem!',
-    rodadas: ['A plantinha cresce', 'O dia do Zappy', 'Uma figura não é daqui'],
+    rodadas: ['O dia do Zappy', 'Uma figura não é daqui', 'Três horas no relógio'],
     ajudar: [
       'Peça para a criança contar a história com as figuras, em voz alta.',
       'Pergunte: “O que aconteceu antes disso?”.',
-      'Na rodada 3, pergunte qual figura não combina com a história.',
+      'Na rodada 2, pergunte qual figura não combina com a história.',
+      'Na rodada 3, o ponteiro pequeno mostra a hora.',
     ],
     observar: [
       'Usa palavras de tempo, como antes, depois e no fim?',
@@ -174,11 +175,11 @@ const BASICO: Readonly<Record<number, FaiscaPagina>> = {
   },
   12: {
     fala: 'Desenhe com o dedo para mostrar o que você pensou!',
-    rodadas: ['Rodinhas de duas maçãs', 'Rodinhas de três estrelas', 'Ligue os pares'],
+    rodadas: ['Rodinhas de duas maçãs', 'O gráfico da votação', 'Ligue os pares'],
     ajudar: [
       'Peça para a criança contar o que desenhou.',
       'Se a rodinha não der certo, ela pode apagar e tentar de novo.',
-      'Pergunte: “Sobrou alguém sem rodinha? E sem par?”.',
+      'No gráfico, pergunte o que cada carinha quer dizer.',
     ],
     observar: [
       'Faz rodinhas do tamanho pedido, contando antes de fechar?',
@@ -187,11 +188,11 @@ const BASICO: Readonly<Record<number, FaiscaPagina>> = {
   },
   13: {
     fala: 'Quantos cubinhos tem aqui? Gire, separe e não esqueça os escondidos!',
-    rodadas: ['Uma torre', 'Uma escada', 'Um cubão'],
+    rodadas: ['Uma torre', 'A barra de dez', 'Um cubão'],
     ajudar: [
       'Peça para a criança girar a construção antes de contar.',
       'Pergunte: “Tem cubinho embaixo? E atrás?”.',
-      'Montem torres com blocos e contem juntos, inclusive os de baixo.',
+      'Na rodada 2, a barra já vale dez: contem a partir dela.',
     ],
     observar: [
       'Conta só o que vê ou procura os cubinhos escondidos?',
@@ -203,7 +204,7 @@ const BASICO: Readonly<Record<number, FaiscaPagina>> = {
 const INTERMEDIARIO: Readonly<Record<number, FaiscaPagina>> = {
   1: {
     fala: 'Cada filhote come duas minhocas. Dê comida para todos!',
-    rodadas: ['Duas para cada um', 'Faltam minhocas?', 'Cartão A–E'],
+    rodadas: ['Duas para cada um', 'Faltam minhocas?', 'Cartão de desafio'],
     ajudar: [
       'Contem de dois em dois juntos: dois, quatro, seis…',
       'Pergunte quantos filhotes ainda estão com fome.',
@@ -216,7 +217,7 @@ const INTERMEDIARIO: Readonly<Record<number, FaiscaPagina>> = {
   },
   2: {
     fala: 'O ônibus da Debinha vai passar pelas paradas. Quantas pessoas chegam no fim?',
-    rodadas: ['Entram e saem', 'Uma parada com tudo', 'Cartão A–E'],
+    rodadas: ['Entram e saem', 'O número do ônibus', 'Cartão de desafio'],
     ajudar: [
       'Contem a viagem juntos, parada por parada.',
       'Pergunte: “Nessa parada o ônibus ficou com mais ou com menos?”.',
@@ -226,7 +227,7 @@ const INTERMEDIARIO: Readonly<Record<number, FaiscaPagina>> = {
   },
   3: {
     fala: 'Uma melancia pesa como três maçãs. Você deixa a balança reta?',
-    rodadas: ['Maçãs pela melancia', 'Melancia e maçãs juntas', 'Cartão A–E'],
+    rodadas: ['Maçãs pela melancia', 'Melancia e maçãs juntas', 'Cartão de desafio'],
     ajudar: [
       'Lembre a troca: uma melancia vale três maçãs.',
       'Pergunte qual lado está mais pesado antes de pôr ou tirar.',
@@ -239,7 +240,7 @@ const INTERMEDIARIO: Readonly<Record<number, FaiscaPagina>> = {
   },
   4: {
     fala: 'O trem repete as figuras. Descubra o que vai no vagão da bandeira!',
-    rodadas: ['O vagão da bandeira', 'Um pedaço maior', 'Cartão A–E'],
+    rodadas: ['O vagão da bandeira', 'Um pedaço maior', 'Cartão de desafio'],
     ajudar: [
       'Digam o trem em voz alta, vagão por vagão.',
       'A tesoura mostra o pedaço que se repete: corte onde ele termina.',
@@ -252,7 +253,7 @@ const INTERMEDIARIO: Readonly<Record<number, FaiscaPagina>> = {
   },
   5: {
     fala: 'Uma asa já está pintada. Pinte a outra igual, como no espelho!',
-    rodadas: ['Uma cor', 'Duas cores', 'Cartão A–E'],
+    rodadas: ['Uma cor', 'Duas cores', 'Cartão de desafio'],
     ajudar: [
       'Dobrem um papel, recortem um pedacinho e abram juntos.',
       'Pergunte: “Esse quadradinho está longe ou perto do meio?”.',
@@ -265,7 +266,7 @@ const INTERMEDIARIO: Readonly<Record<number, FaiscaPagina>> = {
   },
   6: {
     fala: 'O Zappy quer passar pela maçã antes de chegar em casa. Monte as setas!',
-    rodadas: ['Passe pela maçã', 'Maçã e flor, menos setas', 'Cartão A–E'],
+    rodadas: ['Passe pela maçã', 'Maçã e flor, menos setas', 'Cartão de desafio'],
     ajudar: [
       'Peça para mostrar o caminho com o dedo, passando pela maçã.',
       'Se o Zappy errar, pergunte em que passo ele saiu do caminho.',
@@ -275,7 +276,7 @@ const INTERMEDIARIO: Readonly<Record<number, FaiscaPagina>> = {
   },
   7: {
     fala: 'Cubra o lugar tracejado. Cuidado: nem todas as peças servem!',
-    rodadas: ['Escolha as peças', 'Um cantinho ocupado', 'Cartão A–E'],
+    rodadas: ['Escolha as peças', 'Um cantinho ocupado', 'Cartão de desafio'],
     ajudar: [
       'Pergunte qual peça tem o tamanho do buraco que sobrou.',
       'Se uma peça sair do tracejado, peça para tentar outra.',
@@ -288,7 +289,7 @@ const INTERMEDIARIO: Readonly<Record<number, FaiscaPagina>> = {
   },
   8: {
     fala: 'Blocos pequenos e grandes medem diferente. Vamos medir com os dois!',
-    rodadas: ['Pequenos e grandes', 'Qual é mais comprida?', 'Cartão A–E'],
+    rodadas: ['Pequenos e grandes', 'Qual é mais comprida?', 'Cartão de desafio'],
     ajudar: [
       'Pergunte quantos pequenos cabem num grande.',
       'Na rodada 2, peça para medir as duas com o mesmo bloco.',
@@ -301,11 +302,11 @@ const INTERMEDIARIO: Readonly<Record<number, FaiscaPagina>> = {
   },
   9: {
     fala: 'Os dias andam em roda. Ande com o Zappy e ache o dia certo!',
-    rodadas: ['Daqui a dois dias', 'Virando a semana', 'Cartão A–E'],
+    rodadas: ['Virando a semana', 'O dia no calendário', 'Cartão de desafio'],
     ajudar: [
       'Contem os dias juntos, um passo de cada vez.',
       'Lembre que depois de sábado vem domingo de novo.',
-      'Contem nos dedos os dias até um passeio da família.',
+      'Na rodada 2, comecem a contar no dia depois de hoje.',
     ],
     observar: [
       'Começa a contar no dia seguinte ou no próprio dia?',
@@ -314,17 +315,17 @@ const INTERMEDIARIO: Readonly<Record<number, FaiscaPagina>> = {
   },
   10: {
     fala: 'Cada um mora numa casa. Ouça as pistas e leve todos para o lugar certo!',
-    rodadas: ['Pistas que dizem sim', 'Pistas que dizem não', 'Cartão A–E'],
+    rodadas: ['À direita do gato', 'O presente da casinha', 'Cartão de desafio'],
     ajudar: [
       'Toque numa pista e pergunte o que ela permite e o que ela proíbe.',
       'Comece pela pista mais certa, a que diz uma casa só.',
-      'Se errar, peça para olhar a pista vermelha.',
+      'Na rodada 2, peça para tirar primeiro o que tem ponta.',
     ],
-    observar: ['Usa as duas pistas ao mesmo tempo?', 'Entende as pistas que dizem “não”?'],
+    observar: ['Usa as duas pistas ao mesmo tempo?', 'Entende a pista que diz “não”?'],
   },
   11: {
     fala: 'Dois saquinhos, estrelas e luas. Onde é mais fácil tirar estrela?',
-    rodadas: ['Qual saquinho?', 'A mesma chance', 'Cartão A–E'],
+    rodadas: ['Qual saquinho?', 'A mesma chance', 'Cartão de desafio'],
     ajudar: [
       'Contem as estrelas e as luas de cada saquinho.',
       'Pergunte: “Tem mais estrela ou mais lua aqui dentro?”.',
@@ -337,7 +338,7 @@ const INTERMEDIARIO: Readonly<Record<number, FaiscaPagina>> = {
   },
   12: {
     fala: 'O Zappy quer se vestir de todos os jeitos. Tire uma foto de cada!',
-    rodadas: ['Todas as roupas', 'Mais uma camiseta', 'Cartão A–E'],
+    rodadas: ['Todas as roupas', 'Mais uma camiseta', 'Cartão de desafio'],
     ajudar: [
       'Peça para usar uma camiseta com cada calça, uma de cada vez.',
       'Olhem o álbum juntos: tem foto repetida? Falta alguma?',
@@ -347,7 +348,7 @@ const INTERMEDIARIO: Readonly<Record<number, FaiscaPagina>> = {
   },
   13: {
     fala: 'Quantos cubinhos faltam para virar um cubão? Gire e olhe atrás!',
-    rodadas: ['Os buracos tracejados', 'Um bloco comprido', 'Cartão A–E'],
+    rodadas: ['Quantos faltam para dez?', 'Um bloco comprido', 'Cartão de desafio'],
     ajudar: [
       'Peça para girar a construção e olhar todos os lados.',
       'Pergunte quantos cubinhos tem o cubão inteiro.',
@@ -464,15 +465,15 @@ const AVANCADO: Readonly<Record<number, FaiscaPagina>> = {
   },
   9: {
     fala: 'Falta pouco para o aniversário! Quantas vezes você vai dormir até lá?',
-    rodadas: ['Noites até a festa', 'Os dias que podem ser', 'Cartão A–E'],
+    rodadas: ['Noites até a festa', 'O mês da festa', 'Cartão A–E'],
     ajudar: [
       'Conte as noites com a criança, uma lua de cada vez.',
-      'Pergunte: “Só tem um dia que serve? E do outro lado?”.',
+      'Na rodada 2, digam os meses em ordem, a partir de março.',
       'Marquem num calendário de verdade quantas noites faltam para uma data da família.',
     ],
     observar: [
       'Conta as noites ou conta os dias, junto com hoje?',
-      'Procura mais de uma resposta quando pode haver duas?',
+      'Sabe que mês vem depois de março?',
     ],
   },
   10: {
@@ -530,7 +531,7 @@ const AVANCADO: Readonly<Record<number, FaiscaPagina>> = {
 const FINANCAS_BASICO: Readonly<Record<number, FaiscaPagina>> = {
   1: {
     fala: 'Na feirinha, cada moedinha vale uma fruta. Vamos trocar?',
-    rodadas: ['Uma moedinha por fruta', 'Só o que a vovó pediu', 'Pão, suco e maçã'],
+    rodadas: ['Uma moedinha por fruta', 'A nota de dois reais', 'Pão, suco e maçã'],
     ajudar: [
       'Peça para a criança passar uma moedinha de cada vez, contando em voz alta.',
       'Se sobrar moedinha, pergunte: “Ainda dá para levar mais uma fruta?”.',
@@ -538,7 +539,7 @@ const FINANCAS_BASICO: Readonly<Record<number, FaiscaPagina>> = {
     ],
     observar: [
       'Troca uma moedinha por uma fruta, sem pular nem repetir?',
-      'Na rodada 2, para quando a lista acaba e conta o que sobrou?',
+      'Na rodada 3, para quando a lista acaba e conta o que sobrou?',
     ],
   },
   2: {
@@ -573,7 +574,7 @@ const FINANCAS_BASICO: Readonly<Record<number, FaiscaPagina>> = {
   },
   4: {
     fala: 'Na barraca do Sol e na barraca da Lua o preço muda. Onde sobra mais moedinha?',
-    rodadas: ['Um suco, duas barracas', 'Suco e pão', 'Três coisas, sobra quanto?'],
+    rodadas: ['Um suco, duas barracas', 'O menor preço', 'Três coisas, sobra quanto?'],
     ajudar: [
       'Peça para olhar o preço nas duas barracas antes de tocar.',
       'Pergunte: “Em qual barraca custa menos?”.',
@@ -581,7 +582,7 @@ const FINANCAS_BASICO: Readonly<Record<number, FaiscaPagina>> = {
     ],
     observar: [
       'Compara os dois preços ou compra na primeira barraca?',
-      'Na rodada 2, escolhe a barraca de cada coisa em separado?',
+      'Na rodada 3, escolhe a barraca de cada coisa em separado?',
     ],
   },
   5: {

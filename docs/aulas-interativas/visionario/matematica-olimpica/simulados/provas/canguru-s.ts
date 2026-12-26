@@ -18,6 +18,7 @@ export const CANGURU_S: ProvaDoVisionario = {
     {
       tema: 'Desvio e média',
       aula: 28,
+      treino: { nivel: 'intermediario', jogo: 21, caso: 'mo.visionario.conjuntos.intermediate.4' },
       pontos: 3,
       enunciado:
         'As notas 5, 7, 7 e 9 têm média 7 e desvio padrão de cerca de 1,4. Somando 1 ponto a cada nota, como ficam média e desvio?',
@@ -67,16 +68,17 @@ export const CANGURU_S: ProvaDoVisionario = {
     {
       tema: 'Juros de um parcelamento',
       aula: 4,
+      treino: { nivel: 'basico', jogo: 2, caso: 'mo.visionario.trocas-posicionais.basic.4' },
       pontos: 3,
       enunciado:
-        'Uma bicicleta custa R$ 1000 à vista. A prazo: R$ 500 de entrada e R$ 550 um mês depois. Qual é a taxa de juros ao mês?',
+        'Uma bicicleta custa R$ 1.000 à vista. A prazo: R$ 500 de entrada e R$ 550 um mês depois. Qual é a taxa de juros ao mês?',
       figura: {
         desenho: 'vcs-parcelas',
         titulo: 'À vista ou a prazo',
         descricao:
-          'À esquerda, a bicicleta por R$ 1000 à vista. À direita, a prazo: R$ 500 de entrada hoje e R$ 550 daqui a um mês. Embaixo, a taxa ao mês com um ponto de interrogação.',
+          'À esquerda, a bicicleta por R$ 1.000 à vista. À direita, a prazo: R$ 500 de entrada hoje e R$ 550 daqui a um mês. Embaixo, a taxa ao mês com um ponto de interrogação.',
         valores: {
-          vista: 'R$ 1000',
+          vista: 'R$ 1.000',
           entrada: 'R$ 500 hoje',
           parcela: 'R$ 550 em 1 mês',
           pergunta: 'juros ao mês: ?',
@@ -85,14 +87,14 @@ export const CANGURU_S: ProvaDoVisionario = {
       alternativas: ['10%', '5%', 'cerca de 4,8%', '110%', '0%: não há juros'],
       certa: 0,
       porques: {
-        1: 'Dividiu os R$ 50 de juros pelos R$ 1000 do preço. Depois da entrada, a dívida é R$ 500.',
-        2: 'Dividiu os R$ 50 pelo total pago, R$ 1050. A taxa é sobre o que se deve.',
+        1: 'Dividiu os R$ 50 de juros pelos R$ 1.000 do preço. Depois da entrada, a dívida é R$ 500.',
+        2: 'Dividiu os R$ 50 pelo total pago, R$ 1.050. A taxa é sobre o que se deve.',
         3: '110% é quanto a parcela vale perto da dívida (550 ÷ 500), não os juros.',
-        4: 'Conferiu só por alto: 500 + 550 = 1050, R$ 50 a mais que à vista.',
+        4: 'Conferiu só por alto: 500 + 550 = 1.050, R$ 50 a mais que à vista.',
       },
       tipos: { 1: 'relacao', 2: 'relacao', 3: 'pergunta', 4: 'testar' },
       comoPensar:
-        'Depois da entrada, quem compra a prazo fica devendo 1000 − 500 = R$ 500. Um mês depois paga R$ 550: R$ 50 a mais. R$ 50 de R$ 500 é 1/10, ou 10% ao mês.',
+        'Depois da entrada, quem compra a prazo fica devendo 1.000 − 500 = R$ 500. Um mês depois paga R$ 550: R$ 50 a mais. R$ 50 de R$ 500 é 1/10, ou 10% ao mês.',
       outroCaminho: {
         rotulo: 'em símbolos',
         texto: '500 · (1 + i) = 550 → 1 + i = 1,1 → i = 10%.',
@@ -106,6 +108,7 @@ export const CANGURU_S: ProvaDoVisionario = {
     {
       tema: 'Seno e cosseno',
       aula: 19,
+      treino: { nivel: 'intermediario', jogo: 29, caso: 'trigonometria-recuperacao-2#2' },
       pontos: 3,
       enunciado:
         'O ponteiro dos minutos de um relógio mede 10 cm. Às 12h10, quantos centímetros a ponta está acima da altura do centro?',
@@ -142,6 +145,7 @@ export const CANGURU_S: ProvaDoVisionario = {
     {
       tema: 'Funções e gráficos',
       aula: 24,
+      treino: { nivel: 'intermediario', jogo: 9, caso: 'mo.visionario.funcional.intermediate.1' },
       pontos: 3,
       enunciado:
         'O gráfico de y = f(x) passa pelo ponto (2, 5). Por qual ponto passa, com certeza, o gráfico de y = f(x − 3) + 1?',
@@ -176,6 +180,7 @@ export const CANGURU_S: ProvaDoVisionario = {
     {
       tema: 'Raiz de um polinômio',
       aula: 8,
+      treino: { nivel: 'intermediario', jogo: 12, caso: 'polinomios-recuperacao-2#1' },
       pontos: 3,
       enunciado: 'O número 2 é raiz do polinômio x³ − 3x² + kx − 2. Quanto vale k?',
       figura: {
@@ -206,6 +211,7 @@ export const CANGURU_S: ProvaDoVisionario = {
     {
       tema: 'Progressão geométrica',
       aula: 9,
+      treino: { nivel: 'avancado', jogo: 11, caso: 'recorrencias-5#3' },
       pontos: 3,
       enunciado:
         'Uma folha de papel tem 0,1 mm de espessura. Dobrada ao meio 10 vezes seguidas (se fosse possível), que espessura teria a pilha?',
@@ -232,11 +238,11 @@ export const CANGURU_S: ProvaDoVisionario = {
       },
       tipos: { 0: 'relacao', 2: 'casos', 3: 'testar', 4: 'relacao' },
       comoPensar:
-        'Siga as dobras: 1, 2, 4, 8, 16… camadas. Depois de 10 dobras são 2¹⁰ = 1024 camadas. 1024 × 0,1 mm = 102,4 mm, cerca de 10 cm.',
+        'Siga as dobras: 1, 2, 4, 8, 16… camadas. Depois de 10 dobras são 2¹⁰ = 1.024 camadas. 1.024 × 0,1 mm = 102,4 mm, cerca de 10 cm.',
       outroCaminho: {
         rotulo: 'pela PG',
         texto:
-          'As espessuras formam uma PG de razão 2: aₙ = 0,1 · 2ⁿ mm. a₁₀ = 0,1 · 1024 = 102,4 mm. Pelo atalho 2¹⁰ ≈ 1000: cerca de 100 mm.',
+          'As espessuras formam uma PG de razão 2: aₙ = 0,1 · 2ⁿ mm. a₁₀ = 0,1 · 1.024 = 102,4 mm. Pelo atalho 2¹⁰ ≈ 1.000: cerca de 100 mm.',
       },
       eSe: {
         pergunta: 'E com 20 dobras?',
@@ -247,6 +253,7 @@ export const CANGURU_S: ProvaDoVisionario = {
     {
       tema: 'Contagem',
       aula: 12,
+      treino: { nivel: 'intermediario', jogo: 18, caso: 'mo.visionario.contagem.intermediate.4' },
       pontos: 3,
       enunciado: 'Quantos números de três algarismos têm todos os algarismos ímpares?',
       figura: {
@@ -284,6 +291,7 @@ export const CANGURU_S: ProvaDoVisionario = {
     {
       tema: 'Diagonais do cubo',
       aula: 18,
+      treino: { nivel: 'intermediario', jogo: 19, caso: 'combinacoes-2#3' },
       pontos: 3,
       enunciado: 'Quantos segmentos que ligam dois vértices de um cubo passam pelo interior dele?',
       figura: {
@@ -317,6 +325,7 @@ export const CANGURU_S: ProvaDoVisionario = {
     {
       tema: 'Probabilidade',
       aula: 20,
+      treino: { nivel: 'intermediario', jogo: 22, caso: 'probabilidade-em-1#5' },
       pontos: 3,
       enunciado:
         'Lançam-se dois dados comuns e multiplicam-se os números que saem. Qual é a chance de o produto ser par?',
@@ -351,6 +360,7 @@ export const CANGURU_S: ProvaDoVisionario = {
     {
       tema: 'Logaritmo e ordem de grandeza',
       aula: 34,
+      treino: { nivel: 'intermediario', jogo: 7, caso: 'equacoes-em-4#4' },
       pontos: 3,
       enunciado:
         'O logaritmo de 2 na base 10 vale cerca de 0,301. Quantos algarismos tem a escrita decimal de 2⁵⁰?',
@@ -371,7 +381,7 @@ export const CANGURU_S: ProvaDoVisionario = {
       },
       tipos: { 0: 'casos', 1: 'relacao', 2: 'relacao', 4: 'testar' },
       comoPensar:
-        'Comece por um caso que dá para conferir: 2¹⁰ = 1024 ≈ 10³. Então 2⁵⁰ = (2¹⁰)⁵ ≈ (10³)⁵ = 10¹⁵, um pouco mais (1,024⁵ ≈ 1,13). 1,13 × 10¹⁵ tem 16 algarismos.',
+        'Comece por um caso que dá para conferir: 2¹⁰ = 1.024 ≈ 10³. Então 2⁵⁰ = (2¹⁰)⁵ ≈ (10³)⁵ = 10¹⁵, um pouco mais (1,024⁵ ≈ 1,13). 1,13 × 10¹⁵ tem 16 algarismos.',
       outroCaminho: {
         rotulo: 'pelo logaritmo',
         texto:
@@ -384,6 +394,7 @@ export const CANGURU_S: ProvaDoVisionario = {
     {
       tema: 'Função por partes',
       aula: 7,
+      treino: { nivel: 'basico', jogo: 11, caso: 'mo.visionario.funcional.basic.4' },
       pontos: 4,
       enunciado:
         'A conta de água cobra R$ 4 por m³ até 10 m³ e R$ 7 por m³ no que passar de 10 m³. Quanto paga quem gasta 16 m³?',
@@ -426,6 +437,7 @@ export const CANGURU_S: ProvaDoVisionario = {
     {
       tema: 'Sistemas',
       aula: 31,
+      treino: { nivel: 'intermediario', jogo: 8, caso: 'mo.visionario.equacao.intermediate.4' },
       pontos: 4,
       enunciado:
         'Maçã e pera custam juntas R$ 13; pera e banana, R$ 17; maçã e banana, R$ 16. Quanto custa a banana?',
@@ -464,6 +476,7 @@ export const CANGURU_S: ProvaDoVisionario = {
     {
       tema: 'Decaimento exponencial',
       aula: 6,
+      treino: { nivel: 'avancado', jogo: 10, caso: 'recorrencias-5#6' },
       pontos: 4,
       enunciado:
         'Um remédio perde 20% da quantidade no corpo a cada hora. Que porcentagem da dose ainda resta depois de 3 horas?',
@@ -498,6 +511,7 @@ export const CANGURU_S: ProvaDoVisionario = {
     {
       tema: 'Princípio de Cavalieri',
       aula: 26,
+      treino: { nivel: 'intermediario', jogo: 33, caso: 'mo.visionario.espacial.intermediate.2' },
       pontos: 4,
       enunciado:
         'Uma pilha de cartões quadrados de 6 cm de lado foi empurrada e ficou inclinada: tem 4 cm de altura e lateral de 5 cm. Qual é o volume?',
@@ -532,40 +546,42 @@ export const CANGURU_S: ProvaDoVisionario = {
     {
       tema: 'Lei dos cossenos',
       aula: 19,
+      treino: { nivel: 'intermediario', jogo: 30, caso: 'trigonometria-3#7' },
       pontos: 4,
       enunciado:
-        'De um farol, um barco está a 5 km e outro a 8 km, e as duas direções formam 60°. Qual é a distância entre os barcos?',
+        'De um farol, um barco está a 7 km e outro a 15 km, e as duas direções formam 60°. Qual é a distância entre os barcos?',
       figura: {
         desenho: 'vcs-farol',
         titulo: 'O farol e os dois barcos',
         descricao:
-          'Um farol e duas linhas até dois barcos, uma de 5 km e outra de 8 km, com 60° entre elas, fora de escala. A distância entre os barcos, tracejada, tem um ponto de interrogação.',
-        valores: { lados: ['5 km', '8 km'], angulo: '60°', pergunta: '?' },
+          'Um farol e duas linhas até dois barcos, uma de 7 km e outra de 15 km, com 60° entre elas, fora de escala. A distância entre os barcos, tracejada, tem um ponto de interrogação.',
+        valores: { lados: ['7 km', '15 km'], angulo: '60°', pergunta: '?' },
       },
-      alternativas: ['cerca de 9,4 km', '13 km', '7 km', 'cerca de 11,4 km', '6,5 km'],
+      alternativas: ['cerca de 16,6 km', '22 km', '13 km', 'cerca de 19,5 km', '11 km'],
       certa: 2,
       porques: {
-        0: 'Usou Pitágoras: 5² + 8² = 89. O ângulo é 60°, não 90°.',
-        1: 'Somou as distâncias. Isso só valeria com os barcos em direções opostas: o terceiro lado é menor que 5 + 8.',
-        3: 'Trocou o sinal: somou 2 · 5 · 8 · cos 60° em vez de subtrair (√129).',
-        4: 'Fez a média de 5 e 8. O terceiro lado depende do ângulo.',
+        0: 'Usou Pitágoras: 7² + 15² = 274. O ângulo é 60°, não 90°.',
+        1: 'Somou as distâncias. Isso só valeria com os barcos em direções opostas: o terceiro lado é menor que 7 + 15.',
+        3: 'Trocou o sinal: somou 2 · 7 · 15 · cos 60° em vez de subtrair (√379).',
+        4: 'Fez a média de 7 e 15. O terceiro lado depende do ângulo.',
       },
       tipos: { 0: 'relacao', 1: 'testar', 3: 'relacao', 4: 'relacao' },
       comoPensar:
-        'Baixe a altura do barco de 5 km sobre a direção do outro. Com 60°, o pé fica a 5 · cos 60° = 2,5 km do farol, e a altura mede 5 · sen 60° ≈ 4,33 km. Sobram 8 − 2,5 = 5,5 km. Distância: √(5,5² + 4,33²) ≈ √(30,25 + 18,75) = √49 = 7 km.',
+        'Baixe a altura do barco de 7 km sobre a direção do outro. Com 60°, o pé fica a 7 · cos 60° = 3,5 km do farol, e a altura mede 7 · sen 60° ≈ 6,06 km. Sobram 15 − 3,5 = 11,5 km. Distância: √(11,5² + 6,06²) ≈ √(132,25 + 36,75) = √169 = 13 km.',
       outroCaminho: {
         rotulo: 'pela lei dos cossenos',
-        texto: 'd² = 5² + 8² − 2 · 5 · 8 · cos 60° = 25 + 64 − 40 = 49, d = 7 km.',
+        texto: 'd² = 7² + 15² − 2 · 7 · 15 · cos 60° = 49 + 225 − 105 = 169, d = 13 km.',
       },
       eSe: {
         pergunta: 'E se o ângulo fosse 120°?',
-        resposta: 'Cerca de 11,4 km: d² = 89 + 40 = 129. O ângulo maior afasta os barcos.',
+        resposta: 'Cerca de 19,5 km: d² = 274 + 105 = 379. O ângulo maior afasta os barcos.',
       },
-      estimativa: { faixas: ['menos de 5 km', '5 a 8 km', 'mais de 8 km'], certa: 1 },
+      estimativa: { faixas: ['menos de 8 km', '8 a 15 km', 'mais de 15 km'], certa: 1 },
     },
     {
       tema: 'Escala e volume',
       aula: 15,
+      treino: { nivel: 'intermediario', jogo: 25, caso: 'mo.visionario.semelhanca.intermediate.3' },
       pontos: 4,
       enunciado:
         'A maquete maciça de um prédio, na escala 1 : 100, usa 3 kg de gesso. Quantas toneladas teria o prédio, se fosse maciço do mesmo gesso?',
@@ -576,17 +592,17 @@ export const CANGURU_S: ProvaDoVisionario = {
           'Uma maquete pequena de 3 kg ao lado do contorno de um prédio grande, fora de escala, com a escala 1 : 100 e a massa do prédio em interrogação.',
         valores: { massa: '3 kg', escala: 'escala 1 : 100', pergunta: '? t' },
       },
-      alternativas: ['3 000 t', '0,3 t', '30 t', '300 t', '3 000 000 t'],
+      alternativas: ['3.000 t', '0,3 t', '30 t', '300 t', '3.000.000 t'],
       certa: 0,
       porques: {
         1: 'Multiplicou por 100, a escala do comprimento. A massa acompanha o volume.',
         2: 'Multiplicou por 100², a escala da área.',
-        3: 'Contou um fator 10 a menos: 100³ é 1 000 000.',
-        4: 'Achou 3 000 000 e esqueceu que o resultado estava em quilos: são 3 000 t.',
+        3: 'Contou um fator 10 a menos: 100³ é 1.000.000.',
+        4: 'Achou 3.000.000 e esqueceu que o resultado estava em quilos: são 3.000 t.',
       },
       tipos: { 1: 'relacao', 2: 'relacao', 3: 'casos', 4: 'testar' },
       comoPensar:
-        'Pense num cubinho da maquete de 1 cm: no prédio, ele vira um cubo de 100 cm de lado, que tem 100 × 100 × 100 = 1 000 000 cubinhos. A massa também é multiplicada por 1 000 000: 3 000 000 kg = 3 000 t.',
+        'Pense num cubinho da maquete de 1 cm: no prédio, ele vira um cubo de 100 cm de lado, que tem 100 × 100 × 100 = 1.000.000 cubinhos. A massa também é multiplicada por 1.000.000: 3.000.000 kg = 3.000 t.',
       outroCaminho: {
         rotulo: 'pela razão de semelhança',
         texto:
@@ -594,16 +610,17 @@ export const CANGURU_S: ProvaDoVisionario = {
       },
       eSe: {
         pergunta: 'E na escala 1 : 50?',
-        resposta: '375 t: 3 kg × 50³ = 375 000 kg.',
+        resposta: '375 t: 3 kg × 50³ = 375.000 kg.',
       },
       estimativa: {
-        faixas: ['menos de 100 t', '100 a 10 000 t', 'mais de 10 000 t'],
+        faixas: ['menos de 100 t', '100 a 10.000 t', 'mais de 10.000 t'],
         certa: 1,
       },
     },
     {
       tema: 'Combinações',
       aula: 11,
+      treino: { nivel: 'intermediario', jogo: 19, caso: 'combinacoes-recuperacao-1#1' },
       pontos: 4,
       enunciado:
         'Marcam-se 8 pontos numa circunferência. Quantos quadriláteros têm os quatro vértices entre esses pontos?',
@@ -614,7 +631,7 @@ export const CANGURU_S: ProvaDoVisionario = {
           'Uma circunferência com 8 pontos marcados e um quadrilátero de exemplo com vértices em quatro deles.',
         valores: { pontos: 8, exemplo: [0, 2, 3, 6], pergunta: 'quantos quadriláteros?' },
       },
-      alternativas: ['1680', '56', '32', '70', '35'],
+      alternativas: ['1.680', '56', '32', '70', '35'],
       certa: 3,
       porques: {
         0: 'Contou a ordem dos vértices: 8 · 7 · 6 · 5. Os mesmos 4 pontos formam um só quadrilátero.',
@@ -624,7 +641,7 @@ export const CANGURU_S: ProvaDoVisionario = {
       },
       tipos: { 0: 'relacao', 1: 'pergunta', 2: 'relacao', 4: 'casos' },
       comoPensar:
-        'Cada escolha de 4 pontos dá exatamente um quadrilátero. Com ordem, são 8 · 7 · 6 · 5 = 1680; cada grupo de 4 aparece 4! = 24 vezes nessa conta: 1680 ÷ 24 = 70.',
+        'Cada escolha de 4 pontos dá exatamente um quadrilátero. Com ordem, são 8 · 7 · 6 · 5 = 1.680; cada grupo de 4 aparece 4! = 24 vezes nessa conta: 1.680 ÷ 24 = 70.',
       outroCaminho: {
         rotulo: 'por um ponto',
         texto: 'Separe os que usam o ponto 1 e os que não usam: C(7, 3) + C(7, 4) = 35 + 35 = 70.',
@@ -634,6 +651,7 @@ export const CANGURU_S: ProvaDoVisionario = {
     {
       tema: 'Restos por 3 e por 5',
       aula: 41,
+      treino: { nivel: 'avancado', jogo: 2, caso: 'mo.visionario.operacoes.advanced.3' },
       pontos: 4,
       enunciado:
         'Arrumando figurinhas em grupos de 3, sobram 2; em grupos de 5, sobram 4. Quantas sobram em grupos de 15?',
@@ -671,6 +689,11 @@ export const CANGURU_S: ProvaDoVisionario = {
     {
       tema: 'Probabilidade condicional',
       aula: 20,
+      treino: {
+        nivel: 'intermediario',
+        jogo: 23,
+        caso: 'laboratorio.l13.condicional-arvore-tabela#1',
+      },
       pontos: 4,
       enunciado:
         'Uma urna tem 3 bolas vermelhas e 2 azuis. Tiram-se duas, uma depois da outra, sem repor. A segunda é vermelha. Qual a chance de a primeira ter sido vermelha?',
@@ -706,6 +729,11 @@ export const CANGURU_S: ProvaDoVisionario = {
     {
       tema: 'Período e amplitude',
       aula: 19,
+      treino: {
+        nivel: 'intermediario',
+        jogo: 29,
+        caso: 'mo.visionario.trigonometria.intermediate.2',
+      },
       pontos: 4,
       enunciado:
         'Um ponto de uma roda-d’água tem altura h(t) = 3 + 2 · sen(πt/6) metros, t em minutos. Por quanto tempo, em cada volta, fica acima de 4 m?',
@@ -758,6 +786,7 @@ export const CANGURU_S: ProvaDoVisionario = {
     {
       tema: 'Gráficos e amostras',
       aula: 28,
+      treino: { nivel: 'intermediario', jogo: 21, caso: 'mo.visionario.dados.intermediate.2' },
       pontos: 5,
       enunciado:
         'Num site de jogos, 8 mil de 10 mil visitantes jogam mais de 2 h por dia. Entre 200 alunos sorteados numa escola, 30. Quanto estimar para a escola?',
@@ -776,7 +805,7 @@ export const CANGURU_S: ProvaDoVisionario = {
       certa: 4,
       porques: {
         0: 'Usou a pesquisa do site: quem responde lá gosta de jogos e não é da escola. Amostra maior não corrige quem foi escolhido.',
-        1: 'Juntou as duas pesquisas (8 030 de 10 200). Misturar a amostra viciada com a sorteada estraga a sorteada.',
+        1: 'Juntou as duas pesquisas (8.030 de 10.200). Misturar a amostra viciada com a sorteada estraga a sorteada.',
         2: 'Fez a média de 80% e 15%. O site não fala da escola.',
         3: 'Leu 30 alunos como 30%. São 30 de 200.',
       },
@@ -798,6 +827,11 @@ export const CANGURU_S: ProvaDoVisionario = {
     {
       tema: 'Distância no espaço',
       aula: 25,
+      treino: {
+        nivel: 'intermediario',
+        jogo: 34,
+        caso: 'mo.visionario.analitica3d.intermediate.3',
+      },
       pontos: 5,
       enunciado:
         'Um drone vai em linha reta do ponto (1, 2, 3) ao ponto (4, 6, 15), com coordenadas em metros. Quantos metros ele voa?',
@@ -831,6 +865,7 @@ export const CANGURU_S: ProvaDoVisionario = {
     {
       tema: 'Modelo e limite',
       aula: 7,
+      treino: { nivel: 'avancado', jogo: 10, caso: 'recorrencias-5#8' },
       pontos: 5,
       enunciado:
         'Um bebê mediu 50 cm ao nascer e 75 cm com 1 ano. Modelo A: +25 cm/ano. Modelo B: ×1,5 por ano. O que cada um prevê aos 20 anos?',
@@ -854,14 +889,14 @@ export const CANGURU_S: ProvaDoVisionario = {
       ],
       certa: 0,
       porques: {
-        1: 'No B, multiplicou 1,5 por 20. Multiplicar por 1,5 a cada ano é 1,5²⁰ ≈ 3 325.',
+        1: 'No B, multiplicou 1,5 por 20. Multiplicar por 1,5 a cada ano é 1,5²⁰ ≈ 3.325.',
         2: '5,5 m também é impossível: o modelo A acerta o 1º ano, mas não vale por 20 anos.',
         3: 'No A, esqueceu os 50 cm do nascimento: 25 × 20 = 500 cm.',
         4: '1,75 m é a altura que se espera de verdade, não o que os modelos preveem.',
       },
       tipos: { 1: 'relacao', 2: 'testar', 3: 'casos', 4: 'pergunta' },
       comoPensar:
-        'Calcule alguns anos. A: 50, 75, 100, 125… aos 20, 50 + 25 · 20 = 550 cm = 5,5 m. B: 50, 75, 112,5, 168,75… aos 20, 50 · 1,5²⁰ ≈ 166 000 cm, cerca de 1,7 km. Os dois acertam o 1º ano e erram longe dele.',
+        'Calcule alguns anos. A: 50, 75, 100, 125… aos 20, 50 + 25 · 20 = 550 cm = 5,5 m. B: 50, 75, 112,5, 168,75… aos 20, 50 · 1,5²⁰ ≈ 166.000 cm, cerca de 1,7 km. Os dois acertam o 1º ano e erram longe dele.',
       outroCaminho: {
         rotulo: 'pelo limite do modelo',
         texto:
@@ -880,6 +915,7 @@ export const CANGURU_S: ProvaDoVisionario = {
     {
       tema: 'Recorrência e padrão',
       aula: 10,
+      treino: { nivel: 'avancado', jogo: 14, caso: 'inducao-4#1' },
       pontos: 5,
       enunciado:
         'Na Torre de Hanói, mover n discos exige aₙ movimentos, com a₁ = 1 e aₙ₊₁ = 2aₙ + 1. Quantos movimentos exigem 10 discos?',
@@ -890,17 +926,17 @@ export const CANGURU_S: ProvaDoVisionario = {
           'Três pinos e uma torre de discos no primeiro, do maior embaixo ao menor em cima. Ao lado, a regra: a₁ = 1 e aₙ₊₁ = 2aₙ + 1; para 10 discos, um ponto de interrogação.',
         valores: { discos: 5, regra: ['a₁ = 1', 'aₙ₊₁ = 2aₙ + 1'], pergunta: 'a₁₀ = ?' },
       },
-      alternativas: ['1024', '19', '1023', '511', '2047'],
+      alternativas: ['1.024', '19', '1.023', '511', '2.047'],
       certa: 2,
       porques: {
         0: 'Viu o padrão 2ⁿ e esqueceu o − 1: 1, 3, 7, 15 ficam 1 abaixo de 2, 4, 8, 16.',
         1: 'Supôs que cresce de 2 em 2 (1, 3, 5…). Pela regra, a₃ = 7: faltou testar.',
         3: 'Parou em 9 discos: a₉ = 511.',
-        4: 'Contou um disco a mais: a₁₁ = 2047.',
+        4: 'Contou um disco a mais: a₁₁ = 2.047.',
       },
       tipos: { 0: 'relacao', 1: 'testar', 3: 'casos', 4: 'casos' },
       comoPensar:
-        'Calcule os primeiros: 1, 3, 7, 15, 31. Cada um é 1 a menos que uma potência de 2: aₙ = 2ⁿ − 1. Para 10 discos, 2¹⁰ − 1 = 1023. Confira seguindo a regra até o fim: …, 255, 511, 1023.',
+        'Calcule os primeiros: 1, 3, 7, 15, 31. Cada um é 1 a menos que uma potência de 2: aₙ = 2ⁿ − 1. Para 10 discos, 2¹⁰ − 1 = 1.023. Confira seguindo a regra até o fim: …, 255, 511, 1.023.',
       outroCaminho: {
         rotulo: 'somando 1',
         texto:
@@ -908,12 +944,13 @@ export const CANGURU_S: ProvaDoVisionario = {
       },
       eSe: {
         pergunta: 'E se a regra fosse aₙ₊₁ = 2aₙ + 2, com a₁ = 2?',
-        resposta: '2046: aₙ + 2 dobra a cada passo, começando em 4, e a₁₀ = 2¹¹ − 2.',
+        resposta: '2.046: aₙ + 2 dobra a cada passo, começando em 4, e a₁₀ = 2¹¹ − 2.',
       },
     },
     {
       tema: 'Invariantes',
       aula: 22,
+      treino: { nivel: 'avancado', jogo: 3, caso: 'laboratorio.l10.invariantes#1' },
       pontos: 5,
       enunciado:
         'Há 2 camaleões vermelhos, 3 verdes e 4 azuis. Quando dois de cores diferentes se encontram, ambos mudam para a terceira cor. Podem ficar todos da mesma cor?',
@@ -959,6 +996,7 @@ export const CANGURU_S: ProvaDoVisionario = {
     {
       tema: 'Contagem com repetição',
       aula: 33,
+      treino: { nivel: 'avancado', jogo: 17, caso: 'combinacoes-4#4' },
       pontos: 5,
       enunciado:
         'De quantos jeitos se podem repartir 6 figurinhas iguais entre 3 irmãos, se alguém pode ficar sem nenhuma?',
@@ -990,6 +1028,7 @@ export const CANGURU_S: ProvaDoVisionario = {
     {
       tema: 'Resto de um polinômio',
       aula: 8,
+      treino: { nivel: 'intermediario', jogo: 12, caso: 'mo.visionario.polinomio.intermediate.1' },
       pontos: 5,
       enunciado:
         'Um polinômio P tem P(1) = 3 e P(2) = 5. Qual é o resto da divisão de P(x) por (x − 1)(x − 2)?',
@@ -1028,6 +1067,7 @@ export const CANGURU_S: ProvaDoVisionario = {
     {
       tema: 'Ladrilhamento',
       aula: 14,
+      treino: { nivel: 'intermediario', jogo: 27, caso: 'mo.visionario.angulos.intermediate.3' },
       pontos: 5,
       enunciado:
         'Um piso grande usa octógonos regulares e quadrados; em cada vértice há dois octógonos e um quadrado. Se há 100 octógonos, há cerca de quantos quadrados?',
@@ -1063,6 +1103,11 @@ export const CANGURU_S: ProvaDoVisionario = {
     {
       tema: 'Extremos',
       aula: 38,
+      treino: {
+        nivel: 'intermediario',
+        jogo: 24,
+        caso: 'mo.visionario.coordenadas.intermediate.3',
+      },
       pontos: 5,
       enunciado:
         'A dista 3 m de um rio reto; B, do mesmo lado, a 5 m, 6 m adiante. Qual o menor caminho de A ao rio e daí a B?',
@@ -1083,11 +1128,11 @@ export const CANGURU_S: ProvaDoVisionario = {
       },
       tipos: { 0: 'testar', 1: 'pergunta', 3: 'relacao', 4: 'testar' },
       comoPensar:
-        'Teste pontos da margem, medidos a partir do pé de A: em 0 m, o caminho dá 3 + √61 ≈ 10,8; em 3 m, ≈ 10,1; em 2 m, ≈ 10,01. O menor fica perto de 2 m e vale 10 m, como o espelho confirma.',
+        'Teste pontos da margem, medidos a partir do pé de A: em 0 m, o caminho dá 3 + √61 ≈ 10,8; em 3 m, ≈ 10,1; em 2 m, ≈ 10,01; em 2,25 m, 3,75 + 6,25 = 10. O menor vale 10 m.',
       outroCaminho: {
         rotulo: 'pelo espelho',
         texto:
-          'Reflita B no rio: B′ fica 5 m do outro lado. Todo caminho A → rio → B mede o mesmo que A → rio → B′, e o mais curto até B′ é a reta: √(6² + (3 + 5)²) = √100 = 10 m.',
+          'Reflita B no rio: B′ fica 5 m do outro lado. Ir de A ao rio e a B tem o mesmo tamanho que ir de A ao rio e a B′. O menor é a linha reta de A a B′: √(6² + 8²) = 10 m.',
       },
       eSe: {
         pergunta: 'E se B estivesse a 3 m do rio, como A?',
@@ -1098,6 +1143,11 @@ export const CANGURU_S: ProvaDoVisionario = {
     {
       tema: 'Argumentação',
       aula: 23,
+      treino: {
+        nivel: 'intermediario',
+        jogo: 3,
+        caso: 'mo.visionario.quadrados-magicos.intermediate.1',
+      },
       pontos: 5,
       enunciado:
         'Numa festa com 9 pessoas, cada uma diz quantas mãos apertou. Pode cada uma ter apertado exatamente 3 mãos?',

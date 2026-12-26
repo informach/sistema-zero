@@ -1,0 +1,1 @@
+[engaging, conversational voice] Um programa pede um número, soma 5, dobra o resultado e mostra 34. Que número entrou?

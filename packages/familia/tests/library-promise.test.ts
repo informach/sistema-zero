@@ -19,6 +19,11 @@ const LIBRARY_COPY = [
   'member-shell/src/components/activity-library',
 ]
 
+/** Nome de jogo não é promessa: este é o de achar o menor caminho num mapa (Computação do Arquiteto). */
+const GAME_TITLES = ["'O caminho mais rápido'"]
+const copyOf = (file: string) =>
+  GAME_TITLES.reduce((text, title) => text.replaceAll(title, ''), readFileSync(file, 'utf8'))
+
 function files(path: string): string[] {
   const full = join(ROOT, path)
   if (!statSync(full).isDirectory()) return [full]
@@ -43,9 +48,7 @@ test('a copy das bibliotecas não promete aprender mais e a aba mostra a promess
   // O arquivo da régua cita o que ela recusa.
   const scanned = LIBRARY_COPY.flatMap(files).filter((file) => !file.endsWith('library-promise.ts'))
   expect(scanned.length > 10).toBe(true)
-  const offending = scanned.filter((file) =>
-    UNSUPPORTED_LEARNING_CLAIM.test(readFileSync(file, 'utf8')),
-  )
+  const offending = scanned.filter((file) => UNSUPPORTED_LEARNING_CLAIM.test(copyOf(file)))
   expect(offending).toEqual([])
   const page = readFileSync(
     join(ROOT, 'familia/src/app/(app)/aprender/bibliotecas/page.tsx'),

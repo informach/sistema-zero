@@ -16,8 +16,6 @@ import {
   Botao,
   Cartas,
   maiuscula,
-  NUNITO,
-  Pergunta,
   palavra,
   palavraF,
   TINTA,
@@ -553,7 +551,7 @@ function Sorvetes({
               {placa}
             </span>
           </div>
-          <Pergunta className="text-center">Quantos sorvetes dá para fazer?</Pergunta>
+
           <Cartas
             options={config.options ?? []}
             value={play.answer}
@@ -625,7 +623,7 @@ function TabelaFotos({
       : [...play.photos, [b, c] as const]
     setErrada(null)
     onPlay({ ...play, photos, answer: null })
-    if (photos.length === total) onSay('A tabela está cheia! Quantas fotos?')
+    if (photos.length === total) onSay('A tabela está cheia! Agora conte as fotos.')
   }
   function escolher(n: number) {
     if (!toy) {
@@ -695,7 +693,6 @@ function TabelaFotos({
         </div>
         {cheia ? (
           <div className="flex flex-col items-center gap-4 @min-[48rem]:w-[36%]">
-            <Pergunta className="text-center">Quantas fotos ao todo?</Pergunta>
             <Cartas
               options={config.options ?? []}
               value={play.answer}
@@ -722,21 +719,10 @@ export function AlbumCartao({ config }: Readonly<{ config: FaiscaGameConfigOf<'a
     <svg
       role="img"
       aria-label={`${maiuscula(palavra(animals.length))} bichos: ${nomes}. ${maiuscula(palavra(hats.length))} chapéus: ${hats.join(', ')}.`}
-      viewBox="0 0 1104 262"
+      viewBox="0 45 1104 217"
       className="h-auto w-full"
     >
-      <rect x="0" y="0" width="1104" height="262" rx="22" fill="#f3faf6" />
-      <text
-        x="552"
-        y="42"
-        textAnchor="middle"
-        fontFamily={NUNITO}
-        fontWeight="900"
-        fontSize="27"
-        fill={TINTA}
-      >
-        {`Há ${animals.length} bichos e ${hats.length} chapéus. Quantas fotos diferentes dá para tirar?`}
-      </text>
+      <rect y="45" width="1104" height="217" rx="22" fill="#f3faf6" />
       <rect
         x="30"
         y="70"

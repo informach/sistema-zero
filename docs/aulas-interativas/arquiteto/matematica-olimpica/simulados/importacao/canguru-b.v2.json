@@ -7,8 +7,13 @@
   "library": {
     "slug": "avaliacao-canguru-b",
     "title": "Avaliação reservada · Canguru B · 7º–8º anos",
-    "description": "Simulado autoral no formato do Canguru B, na linguagem do Arquiteto: 30 questões em 3 blocos, com figura, plano da prova, duas voltas e leitura pelo Zappy. Os pontos e o desconto do Canguru ficam só no relatório do adulto. Não é prova oficial nem tem nota de corte.",
-    "curriculumFramework": null
+    "description": "Simulado autoral no formato do Canguru B, na linguagem do Arquiteto: 30 questões em 3 blocos, com figura, plano da prova, duas voltas e leitura pelo Zappy. A abertura conta quanto vale cada questão e o desconto de quem erra. Não é prova oficial nem tem nota de corte.",
+    "curriculumFramework": null,
+    "learner": {
+      "title": "Simulado do Canguru B",
+      "invitation": "30 questões, com pausa quando você quiser e a correção no final.",
+      "label": "Simulado · 7º e 8º anos"
+    }
   },
   "activities": [
     {
@@ -17,7 +22,7 @@
       "contentVersion": 2,
       "content": {
         "title": "Simulado · Canguru B · 7º–8º anos",
-        "description": "Simulado autoral no formato do Canguru B, na linguagem do Arquiteto: 30 questões em 3 blocos, com figura, plano da prova, duas voltas e leitura pelo Zappy. Os pontos e o desconto do Canguru ficam só no relatório do adulto. Não é prova oficial nem tem nota de corte.",
+        "description": "Simulado autoral no formato do Canguru B, na linguagem do Arquiteto: 30 questões em 3 blocos, com figura, plano da prova, duas voltas e leitura pelo Zappy. A abertura conta quanto vale cada questão e o desconto de quem erra. Não é prova oficial nem tem nota de corte.",
         "objectives": [
           {
             "key": "objetivo",
@@ -419,7 +424,7 @@
                 },
                 "learning": {
                   "skillKey": "arquiteto-aula-26",
-                  "problemFamilyKey": "simulado-arquiteto:canguru-b:3pts",
+                  "problemFamilyKey": "simulado-arquiteto:canguru-b:treino-basico-04:3pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.canguru-b.v2.1"
@@ -509,7 +514,7 @@
                 },
                 "learning": {
                   "skillKey": "arquiteto-aula-11",
-                  "problemFamilyKey": "simulado-arquiteto:canguru-b:3pts",
+                  "problemFamilyKey": "simulado-arquiteto:canguru-b:treino-intermediario-11:3pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.canguru-b.v2.2"
@@ -597,7 +602,7 @@
                 },
                 "learning": {
                   "skillKey": "arquiteto-aula-12",
-                  "problemFamilyKey": "simulado-arquiteto:canguru-b:3pts",
+                  "problemFamilyKey": "simulado-arquiteto:canguru-b:treino-intermediario-14:3pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.canguru-b.v2.3"
@@ -683,7 +688,7 @@
                 },
                 "learning": {
                   "skillKey": "arquiteto-aula-23",
-                  "problemFamilyKey": "simulado-arquiteto:canguru-b:3pts",
+                  "problemFamilyKey": "simulado-arquiteto:canguru-b:treino-basico-15:3pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.canguru-b.v2.4"
@@ -769,7 +774,7 @@
                 },
                 "learning": {
                   "skillKey": "arquiteto-aula-31",
-                  "problemFamilyKey": "simulado-arquiteto:canguru-b:3pts",
+                  "problemFamilyKey": "simulado-arquiteto:canguru-b:treino-intermediario-24:3pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.canguru-b.v2.5"
@@ -857,7 +862,7 @@
                 },
                 "learning": {
                   "skillKey": "arquiteto-aula-14",
-                  "problemFamilyKey": "simulado-arquiteto:canguru-b:3pts",
+                  "problemFamilyKey": "simulado-arquiteto:canguru-b:treino-intermediario-19:3pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.canguru-b.v2.6"
@@ -945,7 +950,7 @@
                 },
                 "learning": {
                   "skillKey": "arquiteto-aula-25",
-                  "problemFamilyKey": "simulado-arquiteto:canguru-b:3pts",
+                  "problemFamilyKey": "simulado-arquiteto:canguru-b:treino-basico-20:3pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.canguru-b.v2.7"
@@ -1032,7 +1037,7 @@
                 },
                 "learning": {
                   "skillKey": "arquiteto-aula-07",
-                  "problemFamilyKey": "simulado-arquiteto:canguru-b:3pts",
+                  "problemFamilyKey": "simulado-arquiteto:canguru-b:treino-avancado-12:3pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.canguru-b.v2.8"
@@ -1117,7 +1122,7 @@
                 },
                 "learning": {
                   "skillKey": "arquiteto-aula-09",
-                  "problemFamilyKey": "simulado-arquiteto:canguru-b:3pts",
+                  "problemFamilyKey": "simulado-arquiteto:canguru-b:treino-basico-23:3pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.canguru-b.v2.9"
@@ -1202,7 +1207,7 @@
                 },
                 "learning": {
                   "skillKey": "arquiteto-aula-33",
-                  "problemFamilyKey": "simulado-arquiteto:canguru-b:3pts",
+                  "problemFamilyKey": "simulado-arquiteto:canguru-b:treino-basico-06:3pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.canguru-b.v2.10"
@@ -1288,7 +1293,7 @@
                 },
                 "learning": {
                   "skillKey": "arquiteto-aula-28",
-                  "problemFamilyKey": "simulado-arquiteto:canguru-b:4pts",
+                  "problemFamilyKey": "simulado-arquiteto:canguru-b:treino-intermediario-17:4pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.canguru-b.v2.11"
@@ -1375,7 +1380,7 @@
                 },
                 "learning": {
                   "skillKey": "arquiteto-aula-12",
-                  "problemFamilyKey": "simulado-arquiteto:canguru-b:4pts",
+                  "problemFamilyKey": "simulado-arquiteto:canguru-b:treino-intermediario-15:4pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.canguru-b.v2.12"
@@ -1461,7 +1466,7 @@
                 },
                 "learning": {
                   "skillKey": "arquiteto-aula-17",
-                  "problemFamilyKey": "simulado-arquiteto:canguru-b:4pts",
+                  "problemFamilyKey": "simulado-arquiteto:canguru-b:treino-intermediario-19:4pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.canguru-b.v2.13"
@@ -1547,7 +1552,7 @@
                 },
                 "learning": {
                   "skillKey": "arquiteto-aula-17",
-                  "problemFamilyKey": "simulado-arquiteto:canguru-b:4pts",
+                  "problemFamilyKey": "simulado-arquiteto:canguru-b:treino-basico-24:4pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.canguru-b.v2.14"
@@ -1563,7 +1568,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Cinco amigos vão sentar numa fila de 5 cadeiras. Ana e Bia não querem ficar lado a lado. De quantos jeitos eles podem sentar?",
+                    "prompt": "Cinco amigos vão sentar numa fila de 5 cadeiras. Debinha e Dedé não querem ficar lado a lado. De quantos jeitos eles podem sentar?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
@@ -1599,11 +1604,11 @@
                       "feedbackByChoiceId": {
                         "blank": "Ficou em branco.",
                         "b": "120 são todos os jeitos, sem a regra.",
-                        "c": "48 são os jeitos com as duas juntas, os que a regra proíbe.",
-                        "d": "Contou as duas juntas só como Ana-Bia. Bia-Ana também conta: são 48, não 24.",
-                        "e": "Deu 2 vizinhas para a Ana em todo lugar. Na ponta, ela só tem uma."
+                        "c": "48 são os jeitos com os dois juntos, os que a regra proíbe.",
+                        "d": "Contou os dois juntos só na ordem Debinha-Dedé. Dedé-Debinha também conta: são 48, não 24.",
+                        "e": "Deu 2 vizinhos para a Debinha em todo lugar. Na ponta, ela só tem um."
                       },
-                      "explanation": "Comece pelos lugares das duas. Se a Ana fica numa ponta (2 jeitos), a Bia tem 3 cadeiras longe dela; se fica no meio (3 jeitos), a Bia tem 2. São 2 × 3 + 3 × 2 = 12. Os outros três ocupam as 3 cadeiras que sobram de 3 × 2 × 1 = 6 jeitos: 12 × 6 = 72.",
+                      "explanation": "Comece pelos lugares dos dois. Se a Debinha fica numa ponta (2 jeitos), o Dedé tem 3 cadeiras longe dela; se fica no meio (3 jeitos), o Dedé tem 2. São 2 × 3 + 3 × 2 = 12. Os outros três ocupam as 3 cadeiras que sobram de 3 × 2 × 1 = 6 jeitos: 12 × 6 = 72.",
                       "errorKindByChoiceId": {
                         "b": "question",
                         "c": "question",
@@ -1611,30 +1616,30 @@
                         "e": "cases"
                       },
                       "alternatePath": {
-                        "label": "tirando as juntas",
-                        "text": "Sem regra, são 5 × 4 × 3 × 2 × 1 = 120. Com as duas juntas, trate-as como um bloco: 4 peças, 24 jeitos, vezes 2 ordens dentro do bloco, 48. 120 − 48 = 72."
+                        "label": "tirando os juntos",
+                        "text": "Sem regra, são 5 × 4 × 3 × 2 × 1 = 120. Com os dois juntos, trate-os como um bloco: 4 peças, 24 jeitos, vezes 2 ordens dentro do bloco, 48. 120 − 48 = 72."
                       },
                       "variation": {
                         "prompt": "E se fossem 6 amigos em 6 cadeiras?",
-                        "answer": "480: dos 720 jeitos, 240 deixam as duas juntas."
+                        "answer": "480: dos 720 jeitos, 240 deixam os dois juntos."
                       }
                     },
                     "figure": {
                       "kind": "explorador",
                       "title": "A fila de cadeiras",
-                      "description": "Cinco cadeiras numa fila e os cinco amigos: Ana, Bia, Caio, Duda e Edu. Um aviso: Ana e Bia não ficam lado a lado.",
+                      "description": "Cinco cadeiras numa fila e os cinco amigos: Debinha, Dedé, Helena, Júlio e Zappy. Um aviso: Debinha e Dedé não ficam lado a lado.",
                       "desenho": "arb-cadeiras",
                       "valores": {
                         "cadeiras": 5,
-                        "nomes": ["Ana", "Bia", "Caio", "Duda", "Edu"],
-                        "regra": "Ana e Bia: não lado a lado"
+                        "nomes": ["Debinha", "Dedé", "Helena", "Júlio", "Zappy"],
+                        "regra": "Debinha e Dedé: não lado a lado"
                       }
                     }
                   }
                 },
                 "learning": {
                   "skillKey": "arquiteto-aula-04",
-                  "problemFamilyKey": "simulado-arquiteto:canguru-b:4pts",
+                  "problemFamilyKey": "simulado-arquiteto:canguru-b:treino-avancado-01:4pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.canguru-b.v2.15"
@@ -1720,7 +1725,7 @@
                 },
                 "learning": {
                   "skillKey": "arquiteto-aula-20",
-                  "problemFamilyKey": "simulado-arquiteto:canguru-b:4pts",
+                  "problemFamilyKey": "simulado-arquiteto:canguru-b:treino-intermediario-03:4pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.canguru-b.v2.16"
@@ -1807,7 +1812,7 @@
                 },
                 "learning": {
                   "skillKey": "arquiteto-aula-27",
-                  "problemFamilyKey": "simulado-arquiteto:canguru-b:4pts",
+                  "problemFamilyKey": "simulado-arquiteto:canguru-b:treino-avancado-04:4pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.canguru-b.v2.17"
@@ -1895,7 +1900,7 @@
                 },
                 "learning": {
                   "skillKey": "arquiteto-aula-34",
-                  "problemFamilyKey": "simulado-arquiteto:canguru-b:4pts",
+                  "problemFamilyKey": "simulado-arquiteto:canguru-b:treino-basico-13:4pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.canguru-b.v2.18"
@@ -1981,7 +1986,7 @@
                 },
                 "learning": {
                   "skillKey": "arquiteto-aula-07",
-                  "problemFamilyKey": "simulado-arquiteto:canguru-b:4pts",
+                  "problemFamilyKey": "simulado-arquiteto:canguru-b:treino-basico-05:4pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.canguru-b.v2.19"
@@ -2067,7 +2072,7 @@
                 },
                 "learning": {
                   "skillKey": "arquiteto-aula-13",
-                  "problemFamilyKey": "simulado-arquiteto:canguru-b:4pts",
+                  "problemFamilyKey": "simulado-arquiteto:canguru-b:treino-basico-14:4pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.canguru-b.v2.20"
@@ -2153,7 +2158,7 @@
                 },
                 "learning": {
                   "skillKey": "arquiteto-aula-05",
-                  "problemFamilyKey": "simulado-arquiteto:canguru-b:5pts",
+                  "problemFamilyKey": "simulado-arquiteto:canguru-b:treino-basico-17:5pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.canguru-b.v2.21"
@@ -2176,11 +2181,11 @@
                       "choices": [
                         {
                           "id": "a",
-                          "label": "Ana, Beto e Dani"
+                          "label": "Helena, Júlio e Debinha"
                         },
                         {
                           "id": "b",
-                          "label": "Só o Caio"
+                          "label": "Só o Dedé"
                         },
                         {
                           "id": "c",
@@ -2188,11 +2193,11 @@
                         },
                         {
                           "id": "d",
-                          "label": "Caio e Dani"
+                          "label": "Dedé e Debinha"
                         },
                         {
                           "id": "e",
-                          "label": "Ana e Beto"
+                          "label": "Helena e Júlio"
                         },
                         {
                           "id": "blank",
@@ -2204,12 +2209,12 @@
                       "answerId": "a",
                       "feedbackByChoiceId": {
                         "blank": "Ficou em branco.",
-                        "b": "Só o Caio fecha as quatro pistas, mas é uma pessoa só. Foram pelo menos dois.",
-                        "c": "Com o Beto lá, a pista 2 tira o Caio.",
-                        "d": "Leu a pista 4 ao contrário. A Dani só vai se a Ana for, e aqui a Ana não foi.",
-                        "e": "Parou antes: com o Caio fora, a pista 3 obriga a Dani a ir."
+                        "b": "Só o Dedé fecha as quatro pistas, mas é uma pessoa só. Foram pelo menos dois.",
+                        "c": "Com o Júlio lá, a pista 2 tira o Dedé.",
+                        "d": "Leu a pista 4 ao contrário. A Debinha só vai se a Helena for, e aqui a Helena não foi.",
+                        "e": "Parou antes: com o Dedé fora, a pista 3 obriga a Debinha a ir."
                       },
-                      "explanation": "Teste a Ana. Se ela não foi, pela pista 4 a Dani não foi; pela 3, o Caio foi; e pela 2, com o Caio lá, o Beto não foi. Sobra só o Caio: não serve. Então a Ana foi: o Beto foi (pista 1), o Caio não (2) e a Dani foi (3). A pista 4 confere.",
+                      "explanation": "Teste a Helena. Se ela não foi, pela pista 4 a Debinha não foi; pela 3, o Dedé foi; e pela 2, com o Dedé lá, o Júlio não foi. Sobra só o Dedé: não serve. Então a Helena foi: o Júlio foi (pista 1), o Dedé não (2) e a Debinha foi (3). A pista 4 confere.",
                       "errorKindByChoiceId": {
                         "b": "test",
                         "c": "test",
@@ -2217,26 +2222,26 @@
                         "e": "question"
                       },
                       "alternatePath": {
-                        "label": "começando pelo Caio",
-                        "text": "Se o Caio foi, pela pista 2 o Beto não foi; pela 1, a Ana também não; pela 4, a Dani também não. Seria só o Caio, menos de dois. Então o Caio não foi: a Dani foi (3), a Ana foi (4) e o Beto foi (1)."
+                        "label": "começando pelo Dedé",
+                        "text": "Se o Dedé foi, pela pista 2 o Júlio não foi; pela 1, a Helena também não; pela 4, a Debinha também não. Seria só o Dedé, menos de dois. Então o Dedé não foi: a Debinha foi (3), a Helena foi (4) e o Júlio foi (1)."
                       },
                       "variation": {
                         "prompt": "E se o cartão não dissesse que pelo menos dois foram?",
-                        "answer": "Haveria duas respostas: Ana, Beto e Dani, ou só o Caio."
+                        "answer": "Haveria duas respostas: Helena, Júlio e Debinha, ou só o Dedé."
                       }
                     },
                     "figure": {
                       "kind": "explorador",
                       "title": "As pistas da festa",
-                      "description": "Um cartão com quatro pistas. 1: se Ana foi, Beto foi. 2: se Beto foi, Caio não foi. 3: Caio ou Dani foi, ou os dois. 4: Dani só foi se Ana foi.",
+                      "description": "Um cartão com quatro pistas. 1: se Helena foi, Júlio foi. 2: se Júlio foi, Dedé não foi. 3: Dedé ou Debinha foi, ou os dois. 4: Debinha só foi se Helena foi.",
                       "desenho": "arb-cartao",
                       "valores": {
                         "titulo": "pistas",
                         "linhas": [
-                          "1. Se Ana foi, Beto foi.",
-                          "2. Se Beto foi, Caio não foi.",
-                          "3. Caio ou Dani foi (ou os dois).",
-                          "4. Dani só foi se Ana foi."
+                          "1. Se Helena foi, Júlio foi.",
+                          "2. Se Júlio foi, Dedé não foi.",
+                          "3. Dedé ou Debinha foi (ou os dois).",
+                          "4. Debinha só foi se Helena foi."
                         ]
                       }
                     }
@@ -2244,7 +2249,7 @@
                 },
                 "learning": {
                   "skillKey": "arquiteto-aula-21",
-                  "problemFamilyKey": "simulado-arquiteto:canguru-b:5pts",
+                  "problemFamilyKey": "simulado-arquiteto:canguru-b:treino-intermediario-04:5pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.canguru-b.v2.22"
@@ -2330,7 +2335,7 @@
                 },
                 "learning": {
                   "skillKey": "arquiteto-aula-03",
-                  "problemFamilyKey": "simulado-arquiteto:canguru-b:5pts",
+                  "problemFamilyKey": "simulado-arquiteto:canguru-b:treino-basico-13:5pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.canguru-b.v2.23"
@@ -2417,7 +2422,7 @@
                 },
                 "learning": {
                   "skillKey": "arquiteto-aula-35",
-                  "problemFamilyKey": "simulado-arquiteto:canguru-b:5pts",
+                  "problemFamilyKey": "simulado-arquiteto:canguru-b:treino-intermediario-19:5pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.canguru-b.v2.24"
@@ -2502,7 +2507,7 @@
                 },
                 "learning": {
                   "skillKey": "arquiteto-aula-18",
-                  "problemFamilyKey": "simulado-arquiteto:canguru-b:5pts",
+                  "problemFamilyKey": "simulado-arquiteto:canguru-b:treino-avancado-25:5pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.canguru-b.v2.25"
@@ -2589,7 +2594,7 @@
                 },
                 "learning": {
                   "skillKey": "arquiteto-aula-24",
-                  "problemFamilyKey": "simulado-arquiteto:canguru-b:5pts",
+                  "problemFamilyKey": "simulado-arquiteto:canguru-b:treino-intermediario-01:5pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.canguru-b.v2.26"
@@ -2674,7 +2679,7 @@
                 },
                 "learning": {
                   "skillKey": "arquiteto-aula-31",
-                  "problemFamilyKey": "simulado-arquiteto:canguru-b:5pts",
+                  "problemFamilyKey": "simulado-arquiteto:canguru-b:treino-intermediario-02:5pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.canguru-b.v2.27"
@@ -2761,7 +2766,7 @@
                 },
                 "learning": {
                   "skillKey": "arquiteto-aula-16",
-                  "problemFamilyKey": "simulado-arquiteto:canguru-b:5pts",
+                  "problemFamilyKey": "simulado-arquiteto:canguru-b:treino-intermediario-22:5pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.canguru-b.v2.28"
@@ -2848,7 +2853,7 @@
                 },
                 "learning": {
                   "skillKey": "arquiteto-aula-22",
-                  "problemFamilyKey": "simulado-arquiteto:canguru-b:5pts",
+                  "problemFamilyKey": "simulado-arquiteto:canguru-b:treino-avancado-10:5pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.canguru-b.v2.29"
@@ -2864,7 +2869,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Lia disse: “Todo número divisível por 4 e por 6 é divisível por 24.” Qual destes números mostra que a frase de Lia está errada?",
+                    "prompt": "Helena disse: “Todo número divisível por 4 e por 6 é divisível por 24.” Qual destes números mostra que a frase de Helena está errada?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
@@ -2922,11 +2927,11 @@
                     },
                     "figure": {
                       "kind": "explorador",
-                      "title": "A frase de Lia",
-                      "description": "Um cartão com a frase de Lia: todo número divisível por 4 e por 6 é divisível por 24.",
+                      "title": "A frase de Helena",
+                      "description": "Um cartão com a frase de Helena: todo número divisível por 4 e por 6 é divisível por 24.",
                       "desenho": "arb-cartao",
                       "valores": {
-                        "titulo": "Lia disse",
+                        "titulo": "Helena disse",
                         "linhas": ["Todo número divisível", "por 4 e por 6 é", "divisível por 24."]
                       }
                     }
@@ -2934,7 +2939,7 @@
                 },
                 "learning": {
                   "skillKey": "arquiteto-aula-21",
-                  "problemFamilyKey": "simulado-arquiteto:canguru-b:5pts",
+                  "problemFamilyKey": "simulado-arquiteto:canguru-b:treino-intermediario-06:5pts",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.canguru-b.v2.30"

@@ -1,0 +1,1 @@
+[engaging, conversational voice] Um código tem 3 rodas, cada uma de 0 a 3. Quantos códigos têm soma 3?

@@ -15,8 +15,9 @@ function sourceLines(relativePath: string): number {
 
 describe('orquestradores cliente mantêm responsabilidades focadas', () => {
   test.each([
-    'app-sidebar',
-    'mobile-nav',
+    'moldura/menu-lateral',
+    'moldura/menu-do-celular',
+    'moldura/menu-da-conta',
   ])('%s mantém a diretiva de cliente antes de qualquer import', (name) => {
     const source = readFileSync(
       join(import.meta.dir, '..', 'src', 'components', 'kids', `${name}.tsx`),

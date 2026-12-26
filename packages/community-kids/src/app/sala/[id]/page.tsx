@@ -38,7 +38,7 @@ export default async function SalaDeJogoPage({
   return (
     <>
       <meta name="sz-session" content={session.kids.sessionId} />
-      <SessionBoundary kind="student" />
+      <SessionBoundary />
       <SalaDeJogo roomId={id.toLowerCase()} generation={generation} />
       <Suspense fallback={null}>
         <UsageChrome session={session} />

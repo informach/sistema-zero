@@ -697,7 +697,7 @@ export function figuraRuas(config: Config): ReactNode {
   return (
     <M3FiguraCartao
       label="Duas quadras lado a lado. A fica no canto de baixo, à esquerda. B fica no canto de cima, à direita. Só vale ir para a direita e para cima."
-      pergunta="Só para a direita e para cima: quantos caminhos de A até B?"
+      topo={45}
     >
       {quadras}
       {linhas}

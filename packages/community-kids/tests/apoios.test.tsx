@@ -2,8 +2,7 @@ import { afterEach, expect, mock, test } from 'bun:test'
 import { avisarApoios } from '@sistemazero/member-shell/lib/apoios-evento'
 import { useMenosMovimento } from '@sistemazero/member-shell/lib/use-menos-movimento'
 import { act, cleanup, fireEvent, render, waitFor } from '@testing-library/react'
-import { ApoiosDaPagina } from '../src/components/kids/apoios-da-pagina'
-import { FaiscaApoios } from '../src/components/kids/faisca/faisca-apoios'
+import { ApoiosDaPagina } from '../src/components/kids/moldura/apoios-da-pagina'
 import { PlatformSupports } from '../src/components/kids/platform-supports'
 
 // O menu "Apoios" único (12/12/2026): as quatro opções no desenho da faixa, gravadas no perfil e
@@ -45,7 +44,7 @@ test('useMenosMovimento segue o atributo do perfil no <html> na hora', async () 
   await waitFor(() => expect(view.queryByText('andando') !== null).toBe(true))
 })
 
-test('o menu tem as quatro opções com frase, abre e fecha pelo teclado, e grava na hora', async () => {
+test('o menu tem as quatro opções com frase, abre, fecha e grava na hora', async () => {
   const corpos = ouvirFetch()
   const view = render(
     <PlatformSupports viewerId="ana" band="construtor" readOnly={false}>
@@ -54,9 +53,7 @@ test('o menu tem as quatro opções com frase, abre e fecha pelo teclado, e grav
     </PlatformSupports>,
   )
   const botao = view.getByRole('button', { name: 'Apoios' })
-  expect(botao.getAttribute('aria-expanded')).toBe('false')
   fireEvent.click(botao)
-  expect(botao.getAttribute('aria-expanded')).toBe('true')
   for (const nome of [
     'Botões maiores',
     'Menos movimento',
@@ -64,9 +61,7 @@ test('o menu tem as quatro opções com frase, abre e fecha pelo teclado, e grav
     'Botão para ouvir',
   ])
     expect(view.getByRole('switch', { name: nome })).toBeTruthy()
-  expect(
-    view.getByText('Desliga transições, animações, o mascote animado e vídeos automáticos.'),
-  ).toBeTruthy()
+  expect(view.getByText('Desliga animações, o Zappy animado e os vídeos automáticos.')).toBeTruthy()
   // O Ouvir já vem desligado no Construtor; as palavras, ligadas.
   expect(view.getByRole('switch', { name: 'Botão para ouvir' }).getAttribute('aria-checked')).toBe(
     'false',
@@ -75,26 +70,25 @@ test('o menu tem as quatro opções com frase, abre e fecha pelo teclado, e grav
   await waitFor(() => expect(document.documentElement.dataset.szReducedMotion).toBe('true'))
   expect(corpos).toEqual([{ platform: { version: 1, reducedMotion: true } }])
   await waitFor(() => expect(view.queryByText('parado') !== null).toBe(true))
-  expect(view.queryByText('Guardar apoios')).toBeNull()
-  fireEvent.keyDown(view.getByRole('dialog', { name: 'Apoios' }), { key: 'Escape' })
-  expect(botao.getAttribute('aria-expanded')).toBe('false')
-  expect(document.activeElement === botao).toBe(true)
+  fireEvent.click(view.getByRole('button', { name: 'Fechar' }))
+  expect(view.queryAllByRole('switch').length).toBe(0)
 })
 
-test('Faísca: o Ouvir já vem ligado, o estado aparece escrito e a falha devolve a escolha', async () => {
+test('Faísca: o Ouvir já vem ligado e a falha devolve a escolha', async () => {
   ouvirFetch(503)
   const view = render(
     <PlatformSupports viewerId="lia" band="faisca" readOnly={false}>
-      <FaiscaApoios />
+      <ApoiosDaPagina />
     </PlatformSupports>,
   )
   fireEvent.click(view.getByRole('button', { name: 'Apoios' }))
   expect(view.getByRole('switch', { name: 'Botão para ouvir' }).getAttribute('aria-checked')).toBe(
     'true',
   )
-  expect(view.getAllByText('Ligado').length).toBeGreaterThan(0)
   fireEvent.click(view.getByRole('switch', { name: 'Botões maiores' }))
-  await waitFor(() => expect(view.getByRole('status').textContent).toContain('Chame um adulto'))
+  await waitFor(() =>
+    expect(view.getByRole('alert').textContent).toBe('Não deu para guardar agora. Tente de novo.'),
+  )
   expect(view.getByRole('switch', { name: 'Botões maiores' }).getAttribute('aria-checked')).toBe(
     'false',
   )

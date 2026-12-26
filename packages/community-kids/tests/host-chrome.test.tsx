@@ -3,6 +3,7 @@ import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { useState } from 'react'
 import type { CloudSyncState, CreationsCloud } from '../src/lib/creations-cloud'
 import type { HostChrome } from '../src/lib/host-chrome'
+import { fingirNavegacao } from './support/rota'
 
 /**
  * `useHostChrome` (07/09/2026): o contrato que as ferramentas desenham na própria barra —
@@ -12,12 +13,9 @@ import type { HostChrome } from '../src/lib/host-chrome'
  * re-renderiza a cada autosave). Desde 11/09 também a seta das galerias (`back`) e o sinal
  * da nuvem da conta (`account`).
  *
- * ⚠️ `mock.module` não é isolado por arquivo no bun: o mock ESPALHA o módulo real (receita
- * do focus-mode.test.tsx) para nenhum outro arquivo perder export. O `router` é UM objeto
- * só, como o do App Router: um `useRouter` que devolvesse objeto novo a cada render
+ * O `router` é UM objeto só, como o do App Router: um `useRouter` que devolvesse objeto novo a cada render
  * esconderia (ou inventaria) quebra de identidade da seta.
  */
-const nav = await import('next/navigation')
 let pathname = '/pinta'
 const router = {
   back: mock(() => {}),
@@ -27,11 +25,10 @@ const router = {
   replace: mock(() => {}),
   prefetch: mock(async () => {}),
 }
-mock.module('next/navigation', () => ({
-  ...nav,
+await fingirNavegacao({
   usePathname: () => pathname,
   useRouter: () => router,
-}))
+})
 
 const { FocusModeProvider } = await import('../src/components/kids/focus-mode')
 const { HostChromeAnnouncer, useHostChrome } = await import(

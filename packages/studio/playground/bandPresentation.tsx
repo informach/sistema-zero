@@ -2,6 +2,7 @@ import {
   CreatorPresentationActionsProvider,
   CreatorPresentationProvider,
 } from '@sistemazero/ui/creator-presentation'
+import { PecasDoKids } from '@sistemazero/ui/kids'
 import type { JSX } from 'react'
 import { usePlaygroundCreatorPresentation } from '../../ui/playground/creator-presentation'
 import { PLAYGROUND_PEDAGOGICAL_BAND } from './initialQuery'
@@ -15,7 +16,7 @@ export function BandPresentation({ children }: { children: JSX.Element }): JSX.E
   return (
     <CreatorPresentationProvider value={presentation}>
       <CreatorPresentationActionsProvider value={controls}>
-        {children}
+        <PecasDoKids>{children}</PecasDoKids>
       </CreatorPresentationActionsProvider>
     </CreatorPresentationProvider>
   )

@@ -27,6 +27,8 @@ export interface GameKitNativeHostHooks {
   readonly framePrepare: string
   readonly framePaint: string
   readonly framePaintHud: string
+  /** Depois do desenho da aventura: a fase que a partida mostra (MP-35, lote C). */
+  readonly campaignDraw: string
 }
 const NO_NATIVE_HOOKS: GameKitNativeHostHooks = Object.freeze({
   declarations: '',
@@ -35,6 +37,7 @@ const NO_NATIVE_HOOKS: GameKitNativeHostHooks = Object.freeze({
   framePrepare: '',
   framePaint: '',
   framePaintHud: '',
+  campaignDraw: '',
 })
 
 const sceneApiEntries = [
@@ -96,6 +99,7 @@ export function composeGameKitEngineSource(
   const mpFramePrepare = nativeHost ? hooks.framePrepare : ''
   const mpFramePaint = nativeHost ? hooks.framePaint : ''
   const mpFramePaintHud = nativeHost ? hooks.framePaintHud : ''
+  const mpCampaignDraw = nativeHost ? hooks.campaignDraw : ''
   if (nativeHost && hooks === NO_NATIVE_HOOKS)
     throw new Error('A porta nativa do Multiplayer precisa dos seus ganchos.')
   const gameKitRuntimeSource = `(function () {
@@ -732,7 +736,7 @@ ${gameKitShellRuntime}
       if (activeMap.empty && !drawHooks.length) drawEmptyMapNotice(rpg.currentMap);
     }
     drawCampaign();
-    runHooks(drawHooks, ctx2d, 'Desenhar o jogo');
+${mpCampaignDraw}    runHooks(drawHooks, ctx2d, 'Desenhar o jogo');
     if (debugOverlay) drawDebugOverlay();
     // R21: onda de choque + textos flutuantes são do MUNDO (dentro do translate,
     // acompanham a câmera) e o MOTOR os desenha — por cima do desenho da criança,

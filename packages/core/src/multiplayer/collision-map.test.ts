@@ -75,3 +75,29 @@ test('não avalia getter e recusa forma, overflow, plano e número inválidos', 
   })
   expect(planar.ok).toBe(true)
 })
+test('o atrito do terreno é escolhido por quem compila; o padrão continua o mesmo (MP-35)', async () => {
+  const boxes = [{ center: [0, 0, 0], halfExtents: [2, 0.5, 0] }]
+  const standard = await compileCollisionMap({ dimension: '2d', boxes, firstEntityId: 1 })
+  const explicit = await compileCollisionMap({
+    dimension: '2d',
+    boxes,
+    firstEntityId: 1,
+    friction: 0.8,
+  })
+  const smooth = await compileCollisionMap({
+    dimension: '2d',
+    boxes,
+    firstEntityId: 1,
+    friction: 0,
+  })
+  if (!standard.ok || !explicit.ok || !smooth.ok) throw new Error('Mapa válido foi recusado.')
+  // Sem o campo, nada muda: o mesmo hash de antes (o Mundo 3D publicado não muda).
+  expect(explicit).toEqual(standard)
+  expect(standard.value.entities[0]!.physics.friction).toBe(0.8)
+  expect(smooth.value.entities[0]!.physics.friction).toBe(0)
+  expect(smooth.value.geometryHash).not.toBe(standard.value.geometryHash)
+  for (const friction of [-1, 11, Number.NaN])
+    expect(
+      (await compileCollisionMap({ dimension: '2d', boxes, firstEntityId: 1, friction })).ok,
+    ).toBe(false)
+})

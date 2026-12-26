@@ -15,8 +15,8 @@ Ver o que a pessoa entendeu e explicar o porquê.
 | Faixa | O que muda |
 | --- | --- |
 | Faísca | Uma pergunta falada, com figuras grandes. |
-| Explorador | Três figuras com palavra. A resposta e o porquê aparecem na hora. |
-| Construtor | Entram a abertura, três perguntas seguidas, letras nas respostas e a figura ao lado. A correção vem no fim, com o porquê de cada uma. A meta é em acertos. |
+| Explorador | O palco parado, a previsão e três figuras com letra e palavra. O palco roda, e a criança compara na hora. |
+| Construtor | Entram a abertura, três perguntas seguidas, respostas em lista e a figura ao lado. A correção vem no fim, com o porquê de cada uma. A meta é em acertos. |
 | Inventor | A meta passa a ser em porcentagem. |
 | Arquiteto | Sai o Ouvir do balão. |
 | Visionário | Igual à anterior. |

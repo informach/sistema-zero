@@ -5,7 +5,7 @@ import {
   ORIGEM_PREFIXO,
 } from '@sistemazero/core/mural/origem'
 import { INVENTOR_COPY } from '../components/inventor/inventorCopy'
-import { ptBR } from './i18n/shared/pt-BR'
+import { ptBR } from './i18n/editor/pt-BR'
 import {
   juntarTestei,
   origemParaOPost,

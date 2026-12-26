@@ -1,10 +1,10 @@
-[warm, playful voice] Um número tem 5 centenas, 4 dezenas e 2 unidades. Qual é esse número?
-
-[warm, clear voice, reading options slowly] A, 542. B, 524. C, 452. D, 11. E, 5042.
-
 [warm, playful voice] Que número falta? 5 mais o número escondido dá 9.
 
 [warm, clear voice, reading options slowly] A, 14. B, 9. C, 4. D, 3. E, 5.
+
+[warm, playful voice] Um número tem 5 centenas, 4 dezenas e 2 unidades. Qual é esse número?
+
+[warm, clear voice, reading options slowly] A, 542. B, 524. C, 452. D, 11. E, 5042.
 
 [warm, playful voice] As contas se repetem: estrela, lua, sol. Qual é a conta número 11?
 
@@ -22,7 +22,7 @@
 
 [warm, clear voice, reading options slowly] A, 2. B, 4. C, 8. D, 10. E, 6.
 
-[warm, playful voice] Bia colou três figuras no vidro da janela. De dentro, ela vê esta ordem. Dedé está do lado de fora. Que ordem ele vê, da esquerda para a direita?
+[warm, playful voice] Debinha colou três figuras no vidro da janela. De dentro, ela vê esta ordem. Dedé está do lado de fora. Que ordem ele vê, da esquerda para a direita?
 
 [warm, clear voice, reading options slowly] A, sol, estrela, coração. B, estrela, sol, coração. C, coração, sol, estrela. D, coração, estrela, sol. E, sol, coração, estrela.
 
@@ -70,15 +70,15 @@
 
 [warm, clear voice, reading options slowly] A, 4. B, 2. C, 3. D, 5. E, 7.
 
-[warm, playful voice] Na fila, a Ana é a 3ª da frente e a Bia é a 4ª de trás. Entre as duas há 2 crianças. Quantas crianças há na fila?
+[warm, playful voice] Na fila, Debinha é a 3ª da frente e Dedé é o 4º de trás. Entre os dois há 2 crianças. Quantas crianças há na fila?
 
 [warm, clear voice, reading options slowly] A, 7. B, 8. C, 10. D, 11. E, 9.
 
-[warm, playful voice] A Lia comprou um lanche de 37 reais e pagou com uma nota de 50 reais. Quanto ela recebeu de troco?
+[warm, playful voice] A Debinha comprou um lanche de 28 reais e pagou com uma nota de 50 reais. Quanto ela recebeu de troco?
 
-[warm, clear voice, reading options slowly] A, 3. B, 10. C, 13. D, 27. E, 87.
+[warm, clear voice, reading options slowly] A, 2. B, 20. C, 22. D, 32. E, 78.
 
-[warm, playful voice] Havia 18 uvas. Caio comeu a metade. Depois, Ana comeu a terça parte das que sobraram. Quantas uvas ficaram?
+[warm, playful voice] Havia 18 uvas. Dedé comeu a metade. Depois, Debinha comeu a terça parte das que sobraram. Quantas uvas ficaram?
 
 [warm, clear voice, reading options slowly] A, 6. B, 3. C, 9. D, 15. E, 12.
 
@@ -98,21 +98,21 @@
 
 [warm, clear voice, reading options slowly] A, 5. B, 20. C, 10. D, 8. E, 4.
 
-[warm, playful voice] Uma folha é dobrada ao meio e depois ao meio de novo. Com ela dobrada, fazemos 1 furo. Quantos furos aparecem quando abrimos a folha?
+[warm, playful voice] Uma folha é dobrada ao meio e depois ao meio de novo. Com ela dobrada, fazemos 2 furos. Quantos furos aparecem quando abrimos a folha?
 
-[warm, clear voice, reading options slowly] A, 2. B, 4. C, 1. D, 8. E, 3.
+[warm, clear voice, reading options slowly] A, 4. B, 8. C, 2. D, 16. E, 6.
 
 [warm, playful voice] Com palitos, a figura cresce assim: 1 triângulo, depois 2, depois 3, sempre lado a lado. Quantos palitos tem a figura com 6 triângulos?
 
 [warm, clear voice, reading options slowly] A, 18. B, 12. C, 11. D, 15. E, 13.
 
-[warm, playful voice] A jarra tem 2 litros de suco. Cada copo leva 250 mililitros. Quantos copos cheios dá para servir?
+[warm, playful voice] A jarra tem 3 litros de suco. Cada copo leva 500 mililitros. Quantos copos cheios dá para servir?
 
-[warm, clear voice, reading options slowly] A, 4. B, 2. C, 6. D, 8. E, 10.
+[warm, clear voice, reading options slowly] A, 3. B, 2. C, 5. D, 6. E, 12.
 
-[warm, playful voice] Cada figura vale um número. Estrela mais estrela dá 10. Estrela mais lua dá 8. Lua mais sol dá 9. Quanto vale o sol?
+[warm, playful voice] Cada figura vale um número. Estrela mais estrela dá 12. Estrela mais lua dá 11. Lua mais sol dá 9. Quanto vale o sol?
 
-[warm, clear voice, reading options slowly] A, 6. B, 3. C, 5. D, 4. E, 9.
+[warm, clear voice, reading options slowly] A, 4. B, 5. C, 6. D, 3. E, 9.
 
 [warm, playful voice] O filme durou 50 minutos e acabou na hora do relógio, de tarde. A que horas ele começou?
 
@@ -130,9 +130,9 @@
 
 [warm, clear voice, reading options slowly] A, 4. B, 2. C, 9. D, 7. E, 11.
 
-[warm, playful voice] O gráfico mostra quantos livros cada criança leu. Quem leu o dobro de livros da Debinha?
+[warm, playful voice] O gráfico mostra quantos livros cada um leu. Quem leu o dobro de livros de Debinha?
 
-[warm, clear voice, reading options slowly] A, Dedé. B, Bia. C, ninguém. D, Debinha. E, Ana.
+[warm, clear voice, reading options slowly] A, Dedé. B, Helena. C, ninguém. D, Debinha. E, Júlio.
 
 [warm, playful voice] Olhando esta construção bem de cima, quantos quadrados você vê?
 
@@ -150,21 +150,21 @@
 
 [warm, clear voice, reading options slowly] A, 3. B, 6. C, 8. D, 12. E, 4.
 
-[warm, playful voice] Andando só para a direita ou para cima, quantos caminhos vão da casa até a escola passando pela padaria?
+[warm, playful voice] Três amigos compraram 5 pacotes com 6 figurinhas cada. Eles vão repartir tudo igualmente. Quantas figurinhas cada um recebe?
 
-[warm, clear voice, reading options slowly] A, 10. B, 6. C, 5. D, 3. E, 2.
+[warm, clear voice, reading options slowly] A, 11. B, 30. C, 10. D, 15. E, 6.
 
-[warm, playful voice] A luz vermelha pisca a cada 4 segundos e a verde, a cada 6. Agora piscaram juntas. Daqui a quantos segundos vão piscar juntas de novo?
+[warm, playful voice] O relógio mostra a hora de agora. O filme acabou há meia hora. A que horas o filme acabou?
 
-[warm, clear voice, reading options slowly] A, 24. B, 10. C, 2. D, 12. E, 8.
+[warm, clear voice, reading options slowly] A, 4:45. B, 3:15. C, 4:00. D, 3:45. E, 3:30.
 
 [warm, playful voice] Há 40 ovos para guardar em caixas de 6. Quantas caixas são necessárias para guardar todos os ovos?
 
 [warm, clear voice, reading options slowly] A, 7. B, 6. C, 34. D, 4. E, 10.
 
-[warm, playful voice] Numa caixa há 4 luvas da mão direita e 4 da esquerda. Sem olhar, quantas luvas é preciso tirar para ter certeza de formar um par?
+[warm, playful voice] Cada linha e cada coluna tem um sol, uma lua e uma estrela. O que vai no lugar do ponto de interrogação?
 
-[warm, clear voice, reading options slowly] A, 2. B, 3. C, 5. D, 8. E, 4.
+[warm, clear voice, reading options slowly] A, sol. B, lua. C, estrela. D, nuvem. E, não dá para saber.
 
 [warm, playful voice] Quatro torres têm alturas diferentes. Cada uma tem 3, 4, 5 ou 6 cubos. Qual frase é verdadeira com certeza?
 
@@ -174,9 +174,9 @@
 
 [warm, clear voice, reading options slowly] A, terça. B, segunda. C, quarta. D, domingo. E, sexta.
 
-[warm, playful voice] O álbum tem lugar para 203 figurinhas. Bia já colou 78. Quantas faltam?
+[warm, playful voice] A linha rosa é um espelho. Com o outro lado completo, quantos quadradinhos pintados encostam no espelho, contando os dois lados?
 
-[warm, clear voice, reading options slowly] A, 135. B, 275. C, 225. D, 281. E, 125.
+[warm, clear voice, reading options slowly] A, 3. B, 8. C, 16. D, 4. E, 6.
 
 [warm, playful voice] Uma folha quadriculada tem 4 fileiras de 6 quadradinhos. Recortaram um canto de 2 fileiras de 2 quadradinhos. Quantos quadradinhos sobraram?
 
@@ -186,9 +186,9 @@
 
 [warm, clear voice, reading options slowly] A, 12. B, 11. C, 7. D, 9. E, 8.
 
-[warm, playful voice] Uma destas crianças comeu o bolo. Ana: "Não fui eu." Beto: "Foi Caio." Caio: "Não fui eu." Só um dos três diz a verdade. Quem comeu?
+[warm, playful voice] Um dos cinco escondeu a bola. Debinha: "Não fui eu." Dedé: "Foi Debinha." Zappy: "Foi Dedé." Dois dizem a verdade e um mente. Quem escondeu?
 
-[warm, clear voice, reading options slowly] A, Beto. B, Caio. C, Ana. D, Duda. E, Eva.
+[warm, clear voice, reading options slowly] A, Debinha. B, Zappy. C, Dedé. D, Helena. E, Júlio.
 
 [warm, playful voice] Um abacaxi pesa o mesmo que 3 maçãs. Uma melancia pesa o mesmo que 2 abacaxis e 1 maçã. Quantas maçãs pesam o mesmo que a melancia?
 
@@ -202,13 +202,13 @@
 
 [warm, clear voice, reading options slowly] A, 3. B, 6. C, 4. D, 5. E, 7.
 
-[warm, playful voice] Cada linha e cada coluna tem um sol, uma lua e uma estrela. O que vai no lugar do ponto de interrogação?
+[warm, playful voice] Numa caixa há 4 luvas da mão direita e 4 da esquerda. Sem olhar, quantas luvas é preciso tirar para ter certeza de formar um par?
 
-[warm, clear voice, reading options slowly] A, sol. B, lua. C, estrela. D, nuvem. E, não dá para saber.
+[warm, clear voice, reading options slowly] A, 2. B, 3. C, 5. D, 8. E, 4.
 
-[warm, playful voice] Três amigos compraram 5 pacotes com 6 figurinhas cada. Eles vão repartir tudo igualmente. Quantas figurinhas cada um recebe?
+[warm, playful voice] Há uma obra numa esquina, e ninguém passa por ela. Andando só para a direita ou para cima, quantos caminhos vão da casa até a escola?
 
-[warm, clear voice, reading options slowly] A, 11. B, 30. C, 10. D, 15. E, 6.
+[warm, clear voice, reading options slowly] A, 10. B, 4. C, 6. D, 3. E, 2.
 
 [warm, playful voice] O Dedé tem 6 figurinhas a mais que a Debinha. Juntos, eles têm 20. Quantas figurinhas tem o Dedé?
 

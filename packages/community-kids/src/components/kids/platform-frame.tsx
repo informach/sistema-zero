@@ -9,7 +9,7 @@ import { getPlatformPreferences } from '@/server/platform-preferences'
 import { getSession } from '@/server/session'
 import { shell } from '@/server/shell-context'
 import { AgeContinuationNotice } from './age-continuation-notice'
-import { SemInternetDoExplorador } from './explorador/estados'
+import { SemInternet } from './moldura/estados-do-app'
 import { PlatformSupports } from './platform-supports'
 
 export async function OwnContinuationNotice() {
@@ -44,8 +44,7 @@ export async function PlatformFrame({ children }: { children: ReactNode }) {
       initial={preferences}
       readOnly={isReadonlyImpersonation(session)}
     >
-      <SemInternetDoExplorador />
-      {children}
+      <SemInternet>{children}</SemInternet>
     </PlatformSupports>
   )
 }

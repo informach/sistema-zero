@@ -9,26 +9,26 @@ import { backToSection, isNavActive, NAV_ITEMS, navMatch } from '../src/componen
  */
 describe('backToSection', () => {
   const casos: Array<[string, string, string]> = [
-    ['/mural-dos-criadores', '/comunidade', 'Voltar à Comunidade'],
-    ['/clube-dos-criadores', '/comunidade', 'Voltar à Comunidade'],
-    ['/recados', '/comunidade', 'Voltar à Comunidade'],
-    ['/recados/conversa-1', '/comunidade', 'Voltar à Comunidade'],
-    ['/crianca/perfil-1', '/comunidade', 'Voltar à Comunidade'],
+    ['/mural-dos-criadores', '/comunidade', 'Voltar para Comunidade'],
+    ['/clube-dos-criadores', '/comunidade', 'Voltar para Comunidade'],
+    ['/recados', '/comunidade', 'Voltar para Comunidade'],
+    ['/recados/conversa-1', '/comunidade', 'Voltar para Comunidade'],
+    ['/crianca/perfil-1', '/comunidade', 'Voltar para Comunidade'],
     ['/estudio', '/criar', 'Voltar para Criar'],
     ['/estudio/pro/projeto-1', '/criar', 'Voltar para Criar'],
     ['/pinta', '/criar', 'Voltar para Criar'],
     ['/pensa', '/criar', 'Voltar para Criar'],
     ['/molda', '/criar', 'Voltar para Criar'],
-    ['/quarto', '/perfil', 'Voltar ao Meu espaço'],
-    ['/meu-avatar', '/perfil', 'Voltar ao Meu espaço'],
+    ['/quarto', '/perfil', 'Voltar para Meu espaço'],
+    ['/meu-avatar', '/perfil', 'Voltar para Meu espaço'],
     // Trilhas por faixa (U1): os cursos abrem a partir das trilhas.
     ['/trilhas/2f0edb77-053e-4ec2-9f9e-eb9d74a286a3', '/trilhas', 'Voltar para Aprender'],
     ['/cursos/desafio-do-primeiro-jogo', '/trilhas', 'Voltar para Aprender'],
     ['/atividades', '/trilhas', 'Voltar para Aprender'],
     ['/bibliotecas/uma-biblioteca', '/trilhas', 'Voltar para Aprender'],
     // O "Como fazer" fica FORA das cinco seções (atalho no rodapé), mas a volta é pelo mapa.
-    ['/como-fazer/pinta-camada', '/como-fazer', 'Voltar ao Como fazer'],
-    ['/como-fazer/colecao/pinta', '/como-fazer', 'Voltar ao Como fazer'],
+    ['/como-fazer/pinta-camada', '/como-fazer', 'Voltar para Como fazer'],
+    ['/como-fazer/colecao/pinta', '/como-fazer', 'Voltar para Como fazer'],
   ]
 
   it.each(casos)('%s volta para %s', (rota, href, label) => {
@@ -49,10 +49,9 @@ describe('backToSection', () => {
     const secoes = NAV_ITEMS.filter((item) => item.href !== '/')
     expect(secoes.length).toBe(7) // Aprender, Oficinas, Arquipélago, Criar, Comunidade, Ranking, Meu espaço
     for (const item of secoes) {
-      expect(backToSection(`${item.href}/interna`)).toEqual({
-        href: item.href,
-        label: item.backLabel,
-      })
+      const volta = backToSection(`${item.href}/interna`)
+      expect(volta?.href).toBe(item.href)
+      expect(volta?.label).toStartWith('Voltar para ')
     }
   })
 

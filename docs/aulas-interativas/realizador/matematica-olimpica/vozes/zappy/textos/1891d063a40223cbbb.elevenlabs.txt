@@ -1,0 +1,1 @@
+[engaging, conversational voice] (n menos 1) vezes (n mais 1) é igual a n ao quadrado menos 1. Somando 1 dá n ao quadrado. Com n é igual a 1.000, o resultado é 1.000 ao quadrado. Vale para todo inteiro n.

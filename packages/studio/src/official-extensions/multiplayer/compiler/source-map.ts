@@ -16,9 +16,21 @@ export interface StaticCall {
   value: unknown
   location: MultiplayerSourceLocation
 }
+/**
+ * Uma chamada da aventura do Jogo 2D Avançado (`SZGameKit.defineCampaign`, …) vista no código
+ * (MP-35). `value` só existe quando a chamada está no nível principal do arquivo e os argumentos são
+ * literais JSON; senão `value` é `undefined` e o compilador recusa com o lugar.
+ */
+export interface EngineCall {
+  method: string
+  value: unknown
+  topLevel: boolean
+  location: MultiplayerSourceLocation
+}
 export interface LoweredSource {
   calls: StaticCall[]
   sourceMap: MultiplayerSourceMapping[]
+  engineCalls?: EngineCall[]
 }
 export const compilerLimits = Object.freeze({
   files: 128,

@@ -76,10 +76,6 @@ def main():
     out.mkdir(parents=True,exist_ok=True)
     for group, items in samples.items():
         contact(items,out/(group+'.png'))
-    faisca = ROOT/'docs/aulas-interativas/faisca/matematica-olimpica/materiais'
-    fw = ROOT / next(r['render'] for r in word if 'faisca' in r['arquivo'] and r['arquivo'].endswith('resolucoes.docx'))
-    ew = ROOT / next(r['render'] for r in word if 'explorador' in r['arquivo'] and r['arquivo'].endswith('apostila.docx'))
-    contact([(faisca/'atividades.pdf',5,'5 pecas - proposta'),(faisca/'resolucoes.pdf',5,'5 pecas - solucao PDF'),(fw,5,'5 pecas - solucao Word'),(faisca/'resolucoes.pdf',6,'6 pecas - solucao'),(ew,3,'Word - mapa parte 1'),(ew,4,'Word - mapa parte 2')],out/'funcao-e-word.png')
     errors = sum(len(r[k]['errors']) for r in results for k in ['pdf','word'])
     report = dict(documentos=len(results),paginasPDF=sum(r['pdf']['paginas'] for r in results),paginasWord=sum(r['word']['paginas'] for r in results),errors=errors,resultados=results,amostrasVisuais=str(out.relative_to(ROOT)),limite='Medição de conteúdo e imagens em todas as páginas e amostras renderizadas para inspeção humana; não é leitura humana integral das páginas nem teste pedagógico com alunos.')
     dump(COMMON/'pesquisa/verificacao-documentos.json',report)

@@ -1,6 +1,9 @@
+import { PecasDoKids } from '@sistemazero/ui/kids'
 import { AppRouterContext } from 'next/dist/shared/lib/app-router-context.shared-runtime'
 import { createRoot } from 'react-dom/client'
-import { HelpCenter } from '../../src/app/(app)/recados/help-center'
+import { KidsBand } from '../../src/components/kids/kids-band'
+import { PlatformSupports } from '../../src/components/kids/platform-supports'
+import { Recados } from '../../src/components/kids/recados/recados'
 
 const router = {
   back() {},
@@ -18,12 +21,21 @@ const router = {
 function Fixture() {
   return (
     <AppRouterContext.Provider value={router as never}>
-      <main className="mx-auto max-w-4xl space-y-6 p-4 sm:p-8">
-        <HelpCenter />
-      </main>
+      <PlatformSupports band="construtor" viewerId="lua" readOnly={false}>
+        <main data-sz-pagina className="min-h-dvh bg-background">
+          <KidsBand tone="creme" innerClassName="flex flex-col gap-(--fx-vao)">
+            <Recados recados={[]} proxima={null} viewerId="lua" voz={false} />
+          </KidsBand>
+        </main>
+      </PlatformSupports>
     </AppRouterContext.Provider>
   )
 }
+document.documentElement.dataset.szFaixaPlataforma = 'construtor'
 const root = document.getElementById('root')
 if (!root) throw new Error('Raiz da prova ausente.')
-createRoot(root).render(<Fixture />)
+createRoot(root).render(
+  <PecasDoKids>
+    <Fixture />
+  </PecasDoKids>,
+)

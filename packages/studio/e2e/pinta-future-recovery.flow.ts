@@ -335,7 +335,7 @@ test('the existing workshop adopts the offline recovery and saves a second gestu
   const newer = await newPeer(context)
   await proof(newer)
   await page.goto(`/?faixa=construtor&namespace=${namespace}`)
-  await page.getByRole('button', { name: 'Abrir vila (Mapa)', exact: true }).click()
+  await page.getByRole('button', { name: 'Abrir vila', exact: true }).click()
   const canvas = page.getByRole('img', { name: 'Grade do mapa', exact: true })
   await expect(canvas).toBeVisible()
   const tip = page.getByRole('button', { name: 'Entendi!', exact: true })
@@ -358,9 +358,7 @@ test('the existing workshop adopts the offline recovery and saves a second gestu
   await page.getByRole('button', { name: 'Voltar', exact: true }).click()
   await expect(page.getByRole('heading', { name: 'Meus desenhos', exact: true })).toBeVisible()
   await page.reload()
-  await expect(
-    page.getByRole('button', { name: 'Abrir vila-copia (Mapa)', exact: true }),
-  ).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Abrir vila-copia', exact: true })).toBeVisible()
   expect(
     await newer.evaluate(async (namespace) => {
       const assets = await window.pinta026.createPintaPersistence({ namespace }).listAllAssets()

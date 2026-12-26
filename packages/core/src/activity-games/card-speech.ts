@@ -34,6 +34,9 @@ const PIECE_COLORS: Record<string, string> = {
   laranja: 'laranja',
 }
 const PEOPLE: Record<string, string> = {
+  debinha: 'Debinha',
+  dede: 'Dedé',
+  zappy: 'Zappy',
   ana: 'Ana',
   bia: 'Bia',
   caio: 'Caio',

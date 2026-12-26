@@ -98,7 +98,7 @@ export const ActivityChoiceConfigSchema = z
 /**
  * O que o engano indica (provas do Arquiteto; o guia pede separar a dificuldade de calcular, de ler
  * e de compreender a relação): respondeu outra pergunta (`question`), usou uma relação que não vale
- * (`relation`), contou casos de menos ou de mais (`cases`) ou faltou testar no enunciado (`test`).
+ * (`relation`), contou de menos ou de mais (`cases`: casos, dias, parcelas, custos) ou faltou testar no enunciado (`test`).
  */
 export const ACTIVITY_ERROR_KINDS = ['question', 'relation', 'cases', 'test'] as const
 export const ActivityErrorKindSchema = z.enum(ACTIVITY_ERROR_KINDS)

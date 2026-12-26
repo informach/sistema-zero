@@ -17,7 +17,8 @@ import {
  *
  * O guarda lê o texto de TELA pelo parser (comentário, identificador, `import`, log e erro que fica
  * no servidor não contam) e reprova "IA", "IAs" ou "inteligência artificial". Sobram o aviso de
- * transparência e o nome do curso "No Comando da IA", pelo trecho EXATO e uma vez por arquivo.
+ * transparência, o nome do curso "No Comando da IA" e o título da atividade que ensina os limites da
+ * IA, pelo trecho EXATO e uma vez por arquivo.
  *
  * Alcance: o `src/` deste app e o member-shell que roda aqui. O Estúdio e o core têm texto com
  * "IA" que também aparece aqui (painel do Pro, medidor do Zappy); têm dono próprio.
@@ -47,6 +48,13 @@ const PERMITIDOS: readonly { arquivo: string; trecho: string; motivo: string }[]
     arquivo: 'member-shell/src/components/customer-helpdesk-content.tsx',
     trecho: 'Assistente de IA',
     motivo: 'transparência no atendimento: o autor da resposta automática, ao lado da equipe',
+  },
+  // Aqui a IA é o ASSUNTO da atividade (BNCC EM13CO10, Ensino Médio), não o nome de um recurso.
+  {
+    arquivo:
+      'member-shell/src/components/activity-library/explorador-simulado/treino-computacao.tsx',
+    trecho: 'Onde a IA falha',
+    motivo: 'título de atividade do Visionário, no botão que leva da correção do simulado a ela',
   },
 ]
 
@@ -79,7 +87,8 @@ describe('copy adulta: o recurso tem nome, sem "IA" solta', () => {
     expect(resultado[0]?.fontes).toBeGreaterThan(100)
     expect(resultado.reduce((n, r) => n + r.fontes, 0)).toBeGreaterThan(300)
     expect(resultado.flatMap((r) => r.achados)).toEqual([])
-  })
+    // Lê todas as telas do disco: passa dos 5 s padrão numa máquina ocupada.
+  }, 30_000)
 
   test('cada trecho permitido ainda existe (entrada que não esconde nada reprova)', () => {
     for (const { arquivo, trecho } of PERMITIDOS) {

@@ -7,7 +7,8 @@ modo avaliação, uma tentativa reservada cada.
 
 As quatro provas foram reescritas para 9 e 10 anos (4º e 5º anos), no player de prova com a casca
 do Construtor: plano da prova sempre à vista, marcar para revisar, rabiscar na figura, figura em
-toda questão, leitura pelo Zappy e a correção que leva ao jogo da mesma aula no Básico.
+toda questão, leitura pelo Zappy e a correção que leva ao jogo que treina o mesmo assunto, em
+qualquer um dos três níveis.
 
 | Prova | Questões | Resposta | Arquivo |
 |---|---|---|---|
@@ -28,9 +29,15 @@ toda questão, leitura pelo Zappy e a correção que leva ao jogo da mesma aula 
 
 - As figuras são desenhos em código (`figure.kind = 'explorador'`, ids `co-`, `co2-`, `cop-`,
   `coe-`), no member-shell (`explorador-simulado/figuras/construtor-*.tsx`).
-- Cada questão leva `learning.skillKey = construtor-aula-NN` (o jogo NN do Básico do Construtor)
-  e, no Canguru, os pontos em `problemFamilyKey` (`…:3pts`), que só o relatório do adulto usa.
-- A segunda fase da Mirim 2 segue o [item 12.5 do regulamento de 2026](https://olimpiadamirim.obmep.org.br/regulamento). A versão 3 mantém as respostas, os desenhos e os enunciados da versão 2 e oferece cinco alternativas com correção individual. A opção em branco é um controle do player.
+- Cada questão leva `learning.skillKey = construtor-aula-NN` (a aula do curso). O jogo do "Treinar"
+  vem do campo `treino: { nivel, jogo, caso }` da questão e vai para `problemFamilyKey`
+  (`…:treino-intermediario-07`); `caso` é a chave do caso que treina a mesma conta. Questão sem
+  `treino` abre o jogo do Básico da aula (hoje, só a 20 do Canguru P e a 24 do Canguru E). No Canguru, os pontos ficam no fim (`…:3pts`) e só o relatório do
+  adulto usa.
+- O Canguru P segue o programa do 3º e 4º ano: peça que completa, folha furada, vista de trás, fila
+  e quadro sem repetir no lugar de oitavos, contorno com medida, porcentagem e chance, que ficam
+  nas outras provas.
+- A segunda fase da Mirim 2 segue o [item 12.5 do regulamento de 2026](https://olimpiadamirim.obmep.org.br/regulamento). A versão 3 mantém as contas da versão 2, em nova ordem (do mais fácil ao mais difícil), e oferece cinco alternativas com correção individual. A opção em branco é um controle do player.
 - `composicao.json` identifica a versão de cada prova; os arquivos de antes ficam como
   histórico. O Canguru E deixa de ser copiado do Inventor: tem edição própria do Construtor.
 - A importação no Admin é a etapa editorial.

@@ -2458,6 +2458,20 @@
       "when": 1798147800815,
       "tag": "0350_silky_beast",
       "breakpoints": true
+    },
+    {
+      "idx": 351,
+      "version": "7",
+      "when": 1798168746627,
+      "tag": "0351_hot_randall",
+      "breakpoints": true
+    },
+    {
+      "idx": 352,
+      "version": "7",
+      "when": 1798219602585,
+      "tag": "0352_dashing_darkhawk",
+      "breakpoints": true
     }
   ]
 }

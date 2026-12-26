@@ -15,6 +15,9 @@
    receitas são os do Molda, importados logo acima. O arquivo registra as próprias fontes. */
 @import "../../../molda-cenarios/src/oficina/oficina-regras.css";
 @import "@sistemazero/ui/tool-chrome.css";
+/* As peças do design system e a régua: as galerias e as janelas das quatro ferramentas. */
+@import "@sistemazero/ui/kids/regua.css";
+@import "@sistemazero/ui/kids/pecas.css";
 @import "../../../member-shell/src/styles/help.css";
 @import "../../../member-shell/src/styles/conheca.css";
 @import "../../../pensa/src/styles/pensa.css";

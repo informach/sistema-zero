@@ -1,0 +1,1 @@
+[engaging, conversational voice] Uma função faz f(x) é igual a x ao quadrado quando x é menor que 3, e f(x) é igual a 2x mais 1 nos outros casos. Quanto vale f(2) mais f(5)?

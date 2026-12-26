@@ -8,6 +8,7 @@ import {
 import { inventorIntermediateCatalogue as catalogue } from '../src/activity-games/catalog-inventor'
 import { evaluateFaiscaGame } from '../src/activity-games/evaluate'
 import { inventorIntermediateGames, inventorTitle } from '../src/activity-games/inventor-financas'
+import { PARTE_CERTA } from '../src/activity-games/planejamento'
 import {
   ActivityInteractionDefinitionSchema,
   toLearnerActivityInteraction,
@@ -109,7 +110,7 @@ test('Inventor · Intermediário · 138 rodadas, alternativas válidas e revisã
               ...start,
               play: { ...play, reason, proving: reason >= 0 },
             })
-          expect(submit(-1).marks).toEqual(['justificar'])
+          expect(submit(-1).marks).toEqual(['justificar', PARTE_CERTA])
           expect(submit((solution.reason + 1) % 3).marks).toEqual(['justificativa'])
         } else
           expect(() =>
@@ -120,7 +121,7 @@ test('Inventor · Intermediário · 138 rodadas, alternativas válidas e revisã
         ).toThrow()
       }
     }
-  expect(passed).toBe(158)
+  expect(passed).toBe(154)
 })
 
 test('Previsões não valem pontos. A nova decisão não pode ser pulada. Anotações livres ficam fora do servidor.', () => {
@@ -154,7 +155,7 @@ test('Previsões não valem pontos. A nova decisão não pode ser pulada. Anota�
   }
   expect(changes).toBe(19)
 })
-test('Não troca níveis nem compra a bola com saldo insuficiente. Os seis pares de figurinhas valem.', () => {
+test('Não troca níveis nem compra a bola com saldo insuficiente. As quatro formas de marcar três quartos valem.', () => {
   const first = catalogue[0]?.rounds[1]
   if (!first) throw Error('Sem feira')
   const { config, solution } = first
@@ -172,5 +173,5 @@ test('Não troca níveis nem compra a bola com saldo insuficiente. Os seis pares
       config: { ...config, tier: undefined },
     }),
   ).toThrow()
-  expect(catalogue[6]?.rounds[1]?.solution.accepted).toHaveLength(6)
+  expect(catalogue[6]?.rounds[1]?.solution.accepted).toHaveLength(4)
 })

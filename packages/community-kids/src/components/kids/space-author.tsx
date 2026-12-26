@@ -1,6 +1,3 @@
-import Link from 'next/link'
-import type { ReactNode } from 'react'
-import { AvatarWithAura } from '@/components/kids/avatar-with-aura'
 import type { HubReaction } from '@/lib/types'
 
 export interface AuthorItem {
@@ -11,48 +8,8 @@ export interface AuthorItem {
   authorAvatarUrl?: string | null
 }
 
-export function displayAuthor(item: AuthorItem, viewerId: string): ReactNode {
-  if (item.authorId === viewerId) return 'Você'
-  const name = item.authorDisplayName?.trim()
-  const text = name ? (item.isShowcase ? `por ${name}` : name) : 'Colega'
-  if (!item.authorProfileId || !name) return text
-  return (
-    <Link
-      href={`/crianca/${encodeURIComponent(item.authorProfileId)}`}
-      className="font-semibold text-primary transition-colors hover:text-foreground hover:underline"
-    >
-      {text}
-    </Link>
-  )
-}
-
 export function authorText(item: AuthorItem, viewerId: string): string {
   return item.authorId === viewerId ? 'Você' : item.authorDisplayName?.trim() || 'Colega'
-}
-
-export function AuthorBadge({
-  item,
-  viewerId,
-  nameNode,
-}: {
-  item: AuthorItem
-  viewerId: string
-  nameNode: ReactNode
-}) {
-  const label = authorText(item, viewerId)
-  return (
-    <span className="inline-flex min-w-0 items-center gap-2.5">
-      {/* Sem foto do avatar 3D, a INICIAL do nome na bolinha (a das telas-modelo),
-          e não o boneco genérico igual para todo mundo. */}
-      <AvatarWithAura
-        photoUrl={item.authorAvatarUrl}
-        name={item.authorDisplayName ?? null}
-        size="sm"
-        label={`Avatar de ${label}`}
-      />
-      <span className="truncate">{nameNode}</span>
-    </span>
-  )
 }
 
 export function toggleReaction(

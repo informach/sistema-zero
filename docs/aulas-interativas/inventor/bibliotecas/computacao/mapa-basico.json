@@ -7,9 +7,9 @@
       "atividade": "computacao-inventor-basico-placar",
       "titulo": "Um placar confiável",
       "bncc": ["EF06CO01", "EF06CO05", "EF06CO02"],
-      "rodadas": ["Separe os dados", "Monte o programa", "Ache o primeiro erro"],
+      "rodadas": ["O que entra, o que sai", "Monte o programa", "Ache o primeiro erro"],
       "evidencias": [
-        "Classifica texto, número e valor lógico nos dados de entrada e identifica a saída.",
+        "Classifica texto, número e valor lógico nas entradas e reconhece a saída do programa.",
         "Monta sequência, repetição e condição. Compara previsão e resultado.",
         "Localiza o primeiro estado incorreto e testa duas partidas sem apagar o apelido."
       ]
@@ -52,6 +52,30 @@
         "Distingue duas opiniões e seus motivos.",
         "Reconstitui a posição alheia antes de discordar.",
         "Testa uma solução que atende às duas necessidades."
+      ]
+    },
+    {
+      "numero": 5,
+      "atividade": "computacao-inventor-basico-entrada-saida",
+      "titulo": "Da entrada à saída",
+      "bncc": ["EF06CO05", "EF06CO01"],
+      "rodadas": ["O passeio da turma", "A máquina misteriosa", "O programa parou"],
+      "evidencias": [
+        "Separa os dados do passeio em entrada, saída e o que o programa não usa.",
+        "Testa a máquina com três pares de números, descobre que ela multiplica e prevê a saída 10 para 5 e 2.",
+        "Reconhece que o programa esperava um número e corrige a entrada de “sete” para 7."
+      ]
+    },
+    {
+      "numero": 6,
+      "atividade": "computacao-inventor-basico-solucao",
+      "titulo": "Conte a solução",
+      "bncc": ["EF06CO03"],
+      "rodadas": ["Do zero ao total", "O passo que faltou", "Serve para qualquer turma?"],
+      "evidencias": [
+        "Ordena os quatro passos que calculam o total e obtém 15 no teste.",
+        "Encontra o passo do bônus que faltou, coloca no lugar certo e o total passa de 9 para 11.",
+        "Escolhe a explicação que acha o maior placar com qualquer número de jogadores."
       ]
     }
   ]

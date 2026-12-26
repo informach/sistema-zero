@@ -6,6 +6,8 @@ import {
   isClassicShellReady,
 } from '@sistemazero/core/studio/classic-shell'
 import { CLASSIC_GAME_FRAME_ALLOW } from '@sistemazero/core/studio/frame-permissions'
+import { IconeParar } from '@sistemazero/ui/kids'
+import { Clock } from 'lucide-react'
 import type { JSX } from 'react'
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { useShallow } from 'zustand/react/shallow'
@@ -33,7 +35,6 @@ import {
   PREVIEW_SNAPSHOT_REQUEST,
   sanitizePreviewStorageData,
 } from '#preview'
-import { Button } from '#ui'
 import { javaScriptProject } from '../../core/editableProject'
 import {
   hasRegionalPintaReference,
@@ -47,7 +48,6 @@ import { useDebounced } from '../../hooks/useDebounced'
 import { buildCenaArrumarRuntime } from '../../official-extensions/cena-viva/arrumacaoAoVivo'
 import { preloadPlayModels } from '../../official-extensions/cena-viva/readyModels'
 import {
-  CENA_VIVA_EXPLORADOR_HINT,
   CENA_VIVA_FAISCA_HINT,
   CENA_VIVA_HOLD_HINT,
 } from '../../official-extensions/cena-viva/stageHint'
@@ -81,6 +81,7 @@ import { useStudioConfig } from '../../studio/config'
 import { useT } from '../../studio/i18n'
 import { useStudioExecution } from '../../studio/observation'
 import { carregarModuloDeCenas3D, type ModuloDeCenas3D } from '../../three/scene3dResources'
+import { AvisoDaPrevia } from './AvisoDaPrevia'
 import { validateIsolatedPreviewUrl } from './playerOriginAdapter'
 import { createRunPreparation } from './prepareRun'
 import {
@@ -755,6 +756,21 @@ export function PreviewIframe(): JSX.Element {
 
   const gameUiFontReady = gameUiFontState.key === `${debouncedIds}|${gameUiFontId}`
 
+  // O palco claro do Explorador (a dica do jeito, a folha e a letra) só baixa no Estúdio dele.
+  const [palcoExplorador, setPalcoExplorador] = useState<string | null>(null)
+  useEffect(() => {
+    if (!explorador) return
+    let active = true
+    void import('../../official-extensions/cena-viva/palcoExplorador')
+      .then((modulo) => modulo.loadPalcoExplorador(iframeRef.current))
+      .then((script) => {
+        if (active) setPalcoExplorador(script)
+      })
+    return () => {
+      active = false
+    }
+  }, [explorador])
+
   const ownsMaterials =
     extensionRuntimeState.regionalRequest === regionalRequest && !regionalScope?.signal?.aborted
   const extensionRuntimesReady =
@@ -846,7 +862,11 @@ export function PreviewIframe(): JSX.Element {
   const models3dManifest = courseModelsReady ? courseModelState!.manifest! : undefined
   // The document and toolbar share the same asynchronous preparation gate.
   const documentResourcesReady =
-    extensionRuntimesReady && gameUiFontReady && courseModelsReady && (!projectId || storageReady)
+    extensionRuntimesReady &&
+    gameUiFontReady &&
+    courseModelsReady &&
+    (!explorador || palcoExplorador !== null) &&
+    (!projectId || storageReady)
 
   const previewBudgetInput = useMemo(
     () => ({
@@ -995,7 +1015,7 @@ export function PreviewIframe(): JSX.Element {
             : []),
           ...(parentOrigin ? [buildTrocaSemPiscarRuntime(parentOrigin)] : []),
           // O jeito do Explorador no palco da Cena Viva (Começo, número das estrelas, bloco aceso).
-          ...(explorador && cenaInstalledRef.current ? [CENA_VIVA_EXPLORADOR_HINT] : []),
+          ...(explorador && cenaInstalledRef.current && palcoExplorador ? [palcoExplorador] : []),
           // E o da Faísca (F6): o mesmo guia, sem os textos.
           ...(faisca && !explorador && cenaInstalledRef.current ? [CENA_VIVA_FAISCA_HINT] : []),
         ],
@@ -1056,6 +1076,7 @@ export function PreviewIframe(): JSX.Element {
     models3dManifest,
     previewSecurity,
     explorador,
+    palcoExplorador,
     faisca,
     renderNonce,
     execution.editingAccess,
@@ -1859,138 +1880,88 @@ export function PreviewIframe(): JSX.Element {
         </p>
       )}
       {previewRunning && !courseModelsReady && extensionRuntimesReady && (
-        <div
-          role={courseModelError ? 'alert' : 'status'}
-          className="absolute inset-0 flex items-center justify-center bg-sz-panel/95 p-6 text-center"
-        >
-          <div className="max-w-sm rounded-md border border-sz-border bg-sz-bg p-4 shadow-lg">
-            <p className="text-sm font-semibold text-sz-fg">
-              {courseModelError
-                ? 'Os modelos do jogo não carregaram'
-                : 'Preparando os modelos do jogo'}
-            </p>
-            {courseModelError && (
-              <>
-                <p className="mt-2 text-xs text-sz-fg-soft">{courseModelError}</p>
-                <Button
-                  className="mt-3"
-                  size="sm"
-                  variant="primary"
-                  onClick={() => setRenderNonce((n) => n + 1)}
-                >
-                  Tentar de novo
-                </Button>
-              </>
-            )}
-          </div>
-        </div>
+        <AvisoDaPrevia
+          urgente={Boolean(courseModelError)}
+          titulo={
+            courseModelError ? 'Os modelos do jogo não carregaram' : 'Preparando os modelos do jogo'
+          }
+          texto={courseModelError || undefined}
+          acoes={courseModelError ? [tentarDeNovo(() => setRenderNonce((n) => n + 1))] : undefined}
+        />
       )}
       {previewRunning && extensionRuntimesLoading && (
-        <div
-          role="status"
-          aria-live="polite"
-          className="absolute inset-0 flex items-center justify-center bg-sz-panel/95 p-6 text-center"
-        >
-          <div className="max-w-sm rounded-md border border-sz-border bg-sz-bg p-4 shadow-lg">
-            <p className="text-sm font-semibold text-sz-fg">Preparando o jogo</p>
-            <p className="mt-2 text-xs text-sz-fg-soft">Ele começa sozinho, num instante.</p>
-          </div>
-        </div>
+        <AvisoDaPrevia titulo="Preparando o jogo" texto="Ele começa sozinho, num instante." />
       )}
       {extensionRuntimeFailed && (
-        <div
-          role="alert"
-          className="absolute inset-0 flex items-center justify-center bg-sz-panel/95 p-6 text-center"
-        >
-          <div className="max-w-sm rounded-md border border-sz-border bg-sz-bg p-4 shadow-lg">
-            <p className="text-sm font-semibold text-sz-fg">
-              Não consegui carregar o motor do jogo
-            </p>
-            <p className="mt-2 text-xs text-sz-fg-soft">
-              {extensionRuntimeState.error ??
-                'O projeto ficou parado para não executar sem a extensão instalada.'}
-            </p>
-            <Button
-              className="mt-3"
-              size="sm"
-              variant="primary"
-              onClick={() => setRuntimeAttempt((attempt) => attempt + 1)}
-            >
-              Tentar de novo
-            </Button>
-          </div>
-        </div>
+        <AvisoDaPrevia
+          urgente
+          titulo="Não consegui carregar o motor do jogo"
+          texto={
+            extensionRuntimeState.error ??
+            'O jogo precisa dele para rodar. Os seus blocos continuam aqui.'
+          }
+          acoes={[tentarDeNovo(() => setRuntimeAttempt((attempt) => attempt + 1))]}
+        />
       )}
       {faisca && preparationError && !preparingRun && (
-        <div
-          role="alert"
-          className="absolute inset-0 flex items-center justify-center bg-sz-panel/95 p-6 text-center"
-        >
-          <div className="max-w-sm rounded-md border border-sz-border bg-sz-bg p-4 shadow-lg">
-            <p className="text-sm font-semibold text-sz-fg">Não deu para guardar o jogo</p>
-            <p className="mt-2 text-xs text-sz-fg-soft">
-              Seus blocos continuam aqui. Tente guardar e rodar de novo.
-            </p>
-            <Button className="mt-3" size="sm" variant="primary" onClick={handleRefresh}>
-              Tentar de novo
-            </Button>
-          </div>
-        </div>
+        <AvisoDaPrevia
+          urgente
+          titulo="Não deu para guardar o jogo"
+          texto="Seus blocos continuam aqui. Tente guardar e rodar de novo."
+          acoes={[tentarDeNovo(handleRefresh)]}
+        />
       )}
       {touchInput && usesKeyboardControls && previewRunning && !previewPaused && (
         <VirtualGamepad onInput={sendVirtualGamepadInput} />
       )}
       {previewPaused && (
-        <div className="absolute inset-0 flex items-center justify-center bg-sz-panel/95 p-6 text-center">
-          <div className="max-w-sm rounded-md border border-sz-border bg-sz-bg p-4 shadow-lg">
-            <p className="text-sm font-semibold text-sz-fg">Preview pausado</p>
-            <p className="mt-2 text-xs text-sz-fg-soft">
-              O projeto tem {formatPreviewSize(previewInputChars)} de conteúdo renderizável. A
-              atualização automática pausa acima de{' '}
-              {formatPreviewSize(PREVIEW_RENDER_INPUT_LIMIT_CHARS)}
-              para manter a IDE responsiva.
-            </p>
-            <Button
-              className="mt-3"
-              size="sm"
-              variant="primary"
-              onClick={() => setRenderLargePreviewForInput(previewBudgetInput)}
-            >
-              Renderizar uma vez
-            </Button>
-          </div>
-        </div>
+        <AvisoDaPrevia
+          titulo="O jogo é grande demais para atualizar sozinho"
+          texto={`Ele tem ${formatPreviewSize(previewInputChars)}. Atualize quando quiser ver o que mudou.`}
+          acoes={[
+            {
+              rotulo: 'Atualizar agora',
+              papel: 'denovo',
+              onClick: () => setRenderLargePreviewForInput(previewBudgetInput),
+            },
+          ]}
+        />
       )}
       {previewStalled && !previewPaused && (
-        <div className="absolute inset-0 flex items-center justify-center bg-sz-panel/95 p-6 text-center">
-          <div className="max-w-sm rounded-md border border-sz-border bg-sz-bg p-4 shadow-lg">
-            <p className="text-sm font-semibold text-sz-fg">O preview parece travado</p>
-            <p className="mt-2 text-xs text-sz-fg-soft">
-              O código pode estar preso em um cálculo muito longo. Você pode parar a execução ou
-              continuar esperando se for algo demorado de propósito.
-            </p>
-            <div className="mt-3 flex items-center justify-center gap-2">
-              {/* O mesmo Parar da barra: também cancela um Rodar que ainda está gravando. */}
-              <Button size="sm" variant="primary" onClick={() => runActions.stop()}>
-                Parar
-              </Button>
-              <Button
-                size="sm"
-                variant="ghost"
-                onClick={() => {
-                  lastHeartbeatRef.current = Date.now()
-                  setPreviewStalled(false)
-                }}
-              >
-                Continuar esperando
-              </Button>
-            </div>
-          </div>
-        </div>
+        <AvisoDaPrevia
+          urgente
+          titulo="O jogo parece travado"
+          texto={
+            faisca || explorador
+              ? 'Os seus blocos estão guardados.'
+              : 'Pode ser uma repetição que não termina. Os seus blocos estão guardados.'
+          }
+          acoes={[
+            // O mesmo Parar da barra: também cancela um Rodar que ainda está gravando.
+            {
+              rotulo: 'Parar',
+              papel: 'tirar',
+              icone: IconeParar,
+              onClick: () => runActions.stop(),
+            },
+            {
+              rotulo: 'Continuar esperando',
+              papel: 'outro',
+              icone: Clock,
+              onClick: () => {
+                lastHeartbeatRef.current = Date.now()
+                setPreviewStalled(false)
+              },
+            },
+          ]}
+        />
       )}
     </div>
   )
 }
+
+const tentarDeNovo = (onClick: () => void) =>
+  ({ rotulo: 'Tentar de novo', papel: 'denovo', onClick }) as const
 
 const PAUSED_PREVIEW_DOC = '<!doctype html><html lang="pt-BR"><body></body></html>'
 

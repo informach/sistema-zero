@@ -1,0 +1,1 @@
+[engaging, conversational voice] 3,6 está entre 1 e 10, e 3,6 vezes 100.000 é igual a 360.000. As outras valem o mesmo, mas começam fora desse intervalo.

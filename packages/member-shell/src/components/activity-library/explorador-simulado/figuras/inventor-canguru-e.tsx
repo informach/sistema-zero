@@ -1077,10 +1077,13 @@ function linhasDaFala(fala: string): readonly string[] {
   return melhor < 0 ? [fala] : [fala.slice(0, melhor), fala.slice(melhor + 1)]
 }
 
-/** 18. Três moradores da ilha e o que cada um diz. */
+/**
+ * 18. O que cada um diz: o balão e, embaixo, a placa com o nome. Sem boneco: quem fala é da família e
+ * tem rosto próprio, que esta figura (vista também no relatório da Família e no Admin) não carrega.
+ */
 function Ilha({ v }: Readonly<{ v: Valores }>) {
-  const nomes = lista<string>(v, 'nomes', ['Duda', 'Enzo', 'Iara']).slice(0, 3)
-  const falas = lista<string>(v, 'falas', ['Enzo mente.', 'Iara mente.', 'Duda e Enzo mentem.'])
+  const nomes = lista<string>(v, 'nomes', ['Debinha', 'Dedé', 'Júlio']).slice(0, 3)
+  const falas = lista<string>(v, 'falas', ['Dedé mente.', 'Júlio mente.', 'Debinha e Dedé mentem.'])
   const cores = [LARANJA, ROXO, VERDE]
   return (
     <>
@@ -1091,7 +1094,7 @@ function Ilha({ v }: Readonly<{ v: Valores }>) {
           <g key={nome}>
             <rect
               x={cx - 78}
-              y={22}
+              y={50}
               width={156}
               height={96}
               rx={18}
@@ -1100,26 +1103,29 @@ function Ilha({ v }: Readonly<{ v: Valores }>) {
               strokeWidth={3}
             />
             <path
-              d={`M${cx - 12} 117 L${cx} 140 L${cx + 12} 117`}
+              d={`M${cx - 12} 145 L${cx} 170 L${cx + 12} 145`}
               fill="#fff"
               stroke={TINTA}
               strokeWidth={3}
               strokeLinejoin="round"
             />
-            <path d={`M${cx - 10} 117 H${cx + 10}`} stroke="#fff" strokeWidth={4} />
+            <path d={`M${cx - 10} 145 H${cx + 10}`} stroke="#fff" strokeWidth={4} />
             {partes.map((p, k) => (
-              <Txt key={p} x={cx} y={(partes.length === 1 ? 78 : 64) + k * 30} size={20}>
+              <Txt key={p} x={cx} y={(partes.length === 1 ? 106 : 92) + k * 30} size={20}>
                 {`${k === 0 ? '“' : ''}${p}${k === partes.length - 1 ? '”' : ''}`}
               </Txt>
             ))}
-            <circle cx={cx} cy={176} r={24} fill="#fde7c4" stroke={TINTA} strokeWidth={3} />
-            <path
-              d={`M${cx - 38} 252 Q${cx - 38} 206 ${cx} 206 Q${cx + 38} 206 ${cx + 38} 252Z`}
-              fill={cores[i]}
-              stroke={TINTA}
-              strokeWidth={3}
+            <rect
+              x={cx - 58}
+              y={180}
+              width={116}
+              height={50}
+              rx={16}
+              fill="#fff"
+              stroke={cores[i]}
+              strokeWidth={5}
             />
-            <Txt x={cx} y={282} size={22}>
+            <Txt x={cx} y={213} size={22}>
               {nome}
             </Txt>
           </g>

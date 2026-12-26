@@ -5,8 +5,17 @@ import { type CSSProperties, type ReactNode, useEffect, useState } from 'react'
 import { FONTE_BALOO } from '../games/explorador/m1-pecas'
 import { useTocarFala } from './explicacao-inventor'
 import type { MidiaDaExplicacao } from './midia-da-explicacao'
-import type { Correcao, Explicacao, LetraDoItem, Questao } from './modelo'
+import {
+  type Correcao,
+  type Explicacao,
+  explicacaoFeita,
+  type LetraDoItem,
+  NOTAS_DO_ITEM,
+  type NotaDoItem,
+  type Questao,
+} from './modelo'
 import { PONTOS_DO_ITEM, rubricaEmNiveis } from './modelo-inventor-telas'
+import type { AcaoDaProva } from './outra-prova'
 import { BotaoC, C, CARTA, FiguraDaQuestao, SOMBRA_BRANCA } from './pecas-construtor'
 import { BotaoDoTempo, type EstadoDaUnidade, Selo, ZappyGrande } from './pecas-inventor'
 import { AlternativasCorrigidas, ARespostaCerta, Enunciado } from './telas-construtor'
@@ -15,7 +24,7 @@ import { AlternativasCorrigidas, ARespostaCerta, Enunciado } from './telas-const
  * As telas da casca do Inventor (canvas do simulado do Inventor, 18/12/2026): abertura, a questão
  * em itens (a 2ª fase), a pausa com o tempo e o ritmo, o plano da prova em tela cheia (com a
  * entrega), o resultado com "O que você conferiu e o que supôs" e as correções (com "Em
- * símbolos", a resposta-modelo e a rubrica do adulto). A questão de escolha e de número é a do
+ * símbolos", a resposta-modelo e a rubrica para a pessoa comparar com a sua). A questão de escolha e de número é a do
  * Construtor; os botões de baixo ficam no player.
  */
 
@@ -59,6 +68,7 @@ export function TelaInicioDoInventor({
   guardado,
   tempo,
   acao,
+  outraProva,
   mensagem,
 }: Readonly<{
   retrato: boolean
@@ -68,7 +78,9 @@ export function TelaInicioDoInventor({
   guardado: string
   /** O "Mostrar o tempo" (só dentro da tentativa). */
   tempo: TempoDaTela | null
-  acao: Readonly<{ rotulo: string; onClick: () => void; disabled?: boolean }> | null
+  acao: AcaoDaProva | null
+  /** A prova já entregue: refazer, ou a outra forma, ao lado de "Ver o resultado". */
+  outraProva?: AcaoDaProva | null
   mensagem?: string | null
 }>) {
   const lista = (
@@ -119,7 +131,7 @@ export function TelaInicioDoInventor({
           </p>
         ) : null}
         {acao ? (
-          <div className="flex">
+          <div className="flex flex-wrap items-center" style={{ gap: 14 }}>
             <BotaoC
               onClick={acao.onClick}
               disabled={acao.disabled}
@@ -129,6 +141,18 @@ export function TelaInicioDoInventor({
             >
               {acao.rotulo}
             </BotaoC>
+            {outraProva ? (
+              <BotaoC
+                tipo="branco"
+                onClick={outraProva.onClick}
+                disabled={outraProva.disabled}
+                altura={64}
+                fonte={22}
+                largura={retrato ? '100%' : undefined}
+              >
+                {outraProva.rotulo}
+              </BotaoC>
+            ) : null}
           </div>
         ) : null}
       </div>
@@ -155,13 +179,15 @@ export type AbaDoItem = Readonly<{
 /**
  * A questão em itens: o contexto com a figura (e os pontos de cada item) e as abas a, b e c com
  * o estado de cada uma; o conteúdo do item aberto vem do player. No celular, tudo em pé, com as
- * abas uma embaixo da outra.
+ * abas uma embaixo da outra. No Inventor, a `pergunta` do item vem à parte: fica logo embaixo da
+ * história, com a figura ao lado (no celular, embaixo dela).
  */
 export function TelaItensDoInventor({
   retrato,
   rotulo,
   questao,
   abas,
+  pergunta,
   children,
 }: Readonly<{
   retrato: boolean
@@ -170,6 +196,8 @@ export function TelaItensDoInventor({
   /** O item aberto (o contexto e a figura são os mesmos nos três). */
   questao: Questao
   abas: readonly AbaDoItem[]
+  /** Inventor: "a) Quantas…", logo embaixo da história; sem ela, a pergunta vem no `children`. */
+  pergunta?: ReactNode
   children: ReactNode
 }>) {
   const contexto = questao.item?.contexto ?? questao.enunciado
@@ -252,10 +280,38 @@ export function TelaItensDoInventor({
       <div className="flex flex-col" style={{ gap: 8 }}>
         <span style={rotuloDaTela(true)}>{rotulo}</span>
         <Enunciado texto={contexto} tamanho={18} />
-        {figura}
+        {pergunta ? null : figura}
         {listaDeAbas}
         <div role="tabpanel" className="flex flex-col" style={{ gap: 10 }}>
+          {pergunta}
+          {pergunta ? figura : null}
           {children}
+        </div>
+      </div>
+    )
+  if (pergunta)
+    return (
+      <div
+        className="grid"
+        style={{
+          ...CARTA,
+          padding: '20px 22px',
+          gap: 22,
+          gridTemplateColumns: 'minmax(0, 1.2fr) minmax(0, 1fr)',
+        }}
+      >
+        <div className="flex min-w-0 flex-col" style={{ gap: 12 }}>
+          <span style={rotuloDaTela(false)}>{rotulo}</span>
+          <Enunciado texto={contexto} tamanho={contexto.length > 140 ? 20 : 22} />
+          {listaDeAbas}
+          <div role="tabpanel" className="flex flex-col" style={{ gap: 12 }}>
+            {pergunta}
+            {children}
+          </div>
+        </div>
+        <div className="flex min-w-0 flex-col" style={{ gap: 12 }}>
+          {figura}
+          {pontos}
         </div>
       </div>
     )
@@ -535,24 +591,26 @@ export type QuadradoDoResultado = Readonly<{
 export function TelaResultadoDoInventor({
   retrato,
   acertos,
-  adulto,
+  itensC,
   tempoFinal,
   quadrados,
   conferiu,
   treinos,
   onVer,
+  outraProva,
 }: Readonly<{
   retrato: boolean
   /** "Acertou 14 de 20" */
   acertos: string
-  /** "Os 6 itens c o adulto confere pela rubrica." (só com itens explicados) */
-  adulto: string | null
+  /** "Itens c: 46 de 60 pontos, pela sua revisão." (só com itens explicados) */
+  itensC: string | null
   /** "em 96 min, de 150" (só se o relógio esteve à vista) */
   tempoFinal: string | null
   quadrados: readonly QuadradoDoResultado[]
   conferiu: readonly [string, string]
   treinos: readonly string[]
   onVer: () => void
+  outraProva?: AcaoDaProva | null
 }>) {
   const lado = retrato ? 46 : 56
   const colunas = quadrados.length > 10 && !retrato ? 10 : 5
@@ -573,8 +631,8 @@ export function TelaResultadoDoInventor({
         ) : null}
       </div>
       <span style={cinza(retrato, 16, 14)}>
-        {adulto
-          ? `Verde é a que você acertou. ${adulto} Toque numa questão para ver a correção.`
+        {itensC
+          ? `Verde é a que você acertou. ${itensC} Toque numa questão para ver a correção.`
           : 'Verde é a que você acertou. Toque numa questão para ver a correção.'}
       </span>
       <div
@@ -653,10 +711,22 @@ export function TelaResultadoDoInventor({
         </div>
       </div>
       <div className="flex-1" />
-      <div className="flex">
+      <div className="flex flex-wrap items-center" style={{ gap: 14 }}>
         <BotaoC onClick={onVer} altura={58} fonte={20} largura={retrato ? '100%' : undefined}>
           Ver a correção
         </BotaoC>
+        {outraProva ? (
+          <BotaoC
+            tipo="branco"
+            onClick={outraProva.onClick}
+            disabled={outraProva.disabled}
+            altura={58}
+            fonte={20}
+            largura={retrato ? '100%' : undefined}
+          >
+            {outraProva.rotulo}
+          </BotaoC>
+        ) : null}
       </div>
     </div>
   )
@@ -912,10 +982,22 @@ export function SuaExplicacao({
   )
 }
 
+/** O que a tela (e o Ouvir) diz em cima da rubrica: comparar, ou o item c em branco. */
+export const compararComASua = (emBranco: boolean) =>
+  emBranco
+    ? 'Em branco, o item c vale 0. Leia “Um jeito de resolver” e tente dizer o porquê com as suas palavras.'
+    : 'Leia “Um jeito de resolver”. Qual linha combina com a sua explicação? Toque nela para se dar a nota.'
+
+/**
+ * A questão em itens corrigida: "Um jeito de resolver" e, ao lado, "Compare com a sua", em que a
+ * pessoa toca na linha da rubrica que combina com o que ela explicou (10, 6, 2 ou 0).
+ */
 export function TelaCorrecaoDosItens({
   retrato,
   rotulo,
   itens,
+  nota,
+  onNota,
   treino,
   midia,
   onTreinar,
@@ -924,6 +1006,9 @@ export function TelaCorrecaoDosItens({
   /** "Correção · Questão 2 de 6" */
   rotulo: string
   itens: readonly ItemCorrigido[]
+  /** A nota que a pessoa se deu no item c; null: falta dar. */
+  nota: NotaDoItem | null
+  onNota: (n: NotaDoItem) => void
   treino: TreinoDaCorrecao | null
   midia?: MidiaDaExplicacao
   onTreinar: (href: string) => void
@@ -934,6 +1019,7 @@ export function TelaCorrecaoDosItens({
   const fonte = retrato ? 14 : 16
   const c = itens.find((i) => i.questao.tipo === 'explicacao')
   const niveis = rubricaEmNiveis(c?.correcao.rubrica ?? [])
+  const emBranco = !explicacaoFeita(c?.explicacao)
   const cores = [C.verdeEscuro, C.acaoEscura, C.laranja, C.cinza]
   const resolver = (
     <div
@@ -947,7 +1033,7 @@ export function TelaCorrecaoDosItens({
         const letra = item.questao.item?.letra ?? ''
         const explicada = item.questao.tipo === 'explicacao'
         const tag = explicada
-          ? 'o adulto confere'
+          ? 'você confere'
           : item.correcao.acertou
             ? 'certa'
             : item.correcao.escolha
@@ -1035,7 +1121,7 @@ export function TelaCorrecaoDosItens({
       })}
     </div>
   )
-  const adulto = (
+  const comparar = (
     <div
       className="flex min-w-0 flex-col"
       style={{ ...CARTA, flex: '1 1 300px', gap: 10, padding: retrato ? '12px 14px' : '18px 20px' }}
@@ -1046,28 +1132,75 @@ export function TelaCorrecaoDosItens({
         comRabisco={false}
         largura={retrato ? 360 : 360}
       />
-      <h2 style={titulo(retrato, 24, 20)}>Como o adulto confere</h2>
-      <span style={cinza(retrato, 15, 14)}>
-        a e b têm correção na hora. O c vale por escrito, desenho ou fala, do mesmo jeito.
+      <h2 style={titulo(retrato, 24, 20)}>Compare com a sua</h2>
+      <span style={cinza(retrato, 15, 14)}>{compararComASua(emBranco)}</span>
+      <div
+        role="group"
+        aria-label="A sua nota para o item c"
+        className="flex flex-col"
+        style={{ gap: 10 }}
+      >
+        {niveis.map((nivel, k) => {
+          const valor = NOTAS_DO_ITEM[k]
+          const linha = (
+            <>
+              <b
+                style={{
+                  flex: 'none',
+                  width: 54,
+                  fontFamily: FONTE_BALOO,
+                  fontSize: 20,
+                  color: cores[k] ?? C.cinza,
+                }}
+              >
+                {nivel.pontos}
+              </b>
+              <span style={{ fontSize: 15, fontWeight: 700, lineHeight: 1.35 }}>{nivel.texto}</span>
+            </>
+          )
+          if (emBranco || valor === undefined)
+            return (
+              <div key={nivel.texto} className="flex items-start" style={{ gap: 10 }}>
+                {linha}
+              </div>
+            )
+          const ligada = nota === valor
+          return (
+            <button
+              key={nivel.texto}
+              type="button"
+              aria-label={`Me dou ${valor}: ${nivel.texto}`}
+              aria-pressed={ligada}
+              onClick={() => onNota(valor)}
+              className="flex cursor-pointer items-start text-left active:translate-y-[3px]"
+              style={{
+                minHeight: 48,
+                border: 0,
+                borderRadius: 14,
+                padding: '10px 12px',
+                gap: 10,
+                background: ligada ? C.sobre : '#fff',
+                color: C.tinta,
+                boxShadow: ligada
+                  ? `0 0 0 3px ${C.acao}, 0 5px 0 3px ${C.acaoEscura}`
+                  : SOMBRA_BRANCA,
+              }}
+            >
+              {linha}
+            </button>
+          )
+        })}
+      </div>
+      <span data-sua-nota="" style={{ fontSize: retrato ? 15 : 16, fontWeight: 900 }}>
+        {emBranco
+          ? 'Item c: 0 de 10.'
+          : nota === null
+            ? 'Falta a sua nota.'
+            : `Você se deu ${nota} de 10. Dá para mudar quando quiser.`}
       </span>
-      {niveis.map((nivel, k) => (
-        <div key={nivel.texto} className="flex items-start" style={{ gap: 10 }}>
-          <b
-            style={{
-              flex: 'none',
-              width: 54,
-              fontFamily: FONTE_BALOO,
-              fontSize: 20,
-              color: cores[k] ?? C.cinza,
-            }}
-          >
-            {nivel.pontos}
-          </b>
-          <span style={{ fontSize: 15, fontWeight: 700, lineHeight: 1.35 }}>{nivel.texto}</span>
-        </div>
-      ))}
       <span style={cinza(retrato, 14, 13)}>
-        Vale qualquer caminho certo. Letras não são exigidas: a regra dita em palavras conta igual.
+        Escrever, desenhar ou falar vale igual, e qualquer caminho certo serve. Dizer a regra em
+        palavras vale tanto quanto usar letras.
       </span>
       {treino ? <BotaoDoTreino treino={treino} retrato={retrato} onTreinar={onTreinar} /> : null}
     </div>
@@ -1075,7 +1208,7 @@ export function TelaCorrecaoDosItens({
   return (
     <div className={retrato ? 'flex flex-col' : 'flex flex-wrap'} style={{ gap: retrato ? 8 : 16 }}>
       {resolver}
-      {adulto}
+      {comparar}
     </div>
   )
 }

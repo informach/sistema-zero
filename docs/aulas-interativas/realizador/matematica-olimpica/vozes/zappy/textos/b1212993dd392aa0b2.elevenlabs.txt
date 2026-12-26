@@ -1,0 +1,1 @@
+[engaging, conversational voice] O ponto (3, 1) gira um quarto de volta em torno de (0, 0), no sentido contrário ao dos ponteiros do relógio. Qual é a nova altura (y) dele?

@@ -33,7 +33,7 @@ export async function pedidosDoMural(): Promise<readonly PedidoMural[] | null> {
 }
 
 /**
- * Os pedidos do Mural do Explorador (11/12/2026): o BFF lê o nome e a miniatura do jogo na conta da
+ * Os pedidos do Mural: o BFF lê o nome e a miniatura do jogo na conta da
  * criança (`listOwnCreationIndex`), nunca no que a tela mandou.
  */
 export const muralPedidos = createMuralPedidosRoutes({

@@ -18,6 +18,7 @@ import {
   type VisionarioBate,
   type VisionarioWork,
 } from '@sistemazero/core/creations/visionario-work'
+import { Caixinha } from '@sistemazero/ui/kids'
 import { type JSX, useEffect, useMemo, useState } from 'react'
 import type { VectorShape } from '../../../vector/model'
 import { VectorFrameSvg } from '../../../vector/VectorFrameSvg'
@@ -386,10 +387,9 @@ export function ColunaPessoas<A extends DocumentoDaFaixa>({
       <div className="pin-inventor-bloco">
         <p className="pin-faisca-rotulo">{V.antesDeMostrar}</p>
         {(['topou', 'parar'] as const).map((id) => (
-          <label key={id} className="pin-visionario-confirma">
-            <input type="checkbox" checked={preparo[id]} onChange={() => onPreparo(id)} />
+          <Caixinha key={id} checked={preparo[id]} onChange={() => onPreparo(id)}>
             {id === 'topou' ? V.topou : V.podeParar}
-          </label>
+          </Caixinha>
         ))}
         <p className="pin-construtor-dica">{V.preparoNota}</p>
         <button

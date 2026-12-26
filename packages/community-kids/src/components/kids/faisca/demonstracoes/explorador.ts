@@ -111,7 +111,12 @@ function doAno(config: Ano): RoteiroDaDemonstracao {
       const [maior] = quadro.pecas
       if (!maior) return { exemplo: config, passos: [] }
       return {
-        exemplo: com({ alvo: maior.valor * 2, rotulo: DOBRO[maior.rotulo] ?? maior.rotulo }),
+        exemplo: com(
+          // No dinheiro, uma nota só já dá o exemplo; as rodadas pedem outros valores.
+          quadro.desenho === 'dinheiro'
+            ? { alvo: maior.valor, rotulo: maior.rotulo }
+            : { alvo: maior.valor * 2, rotulo: DOBRO[maior.rotulo] ?? maior.rotulo },
+        ),
         passos: [toca(/^Pôr: /, 'Toque no mais para pôr.')],
       }
     }
@@ -145,6 +150,31 @@ function doAno(config: Ano): RoteiroDaDemonstracao {
         exemplo: com({ quantos: 5 }),
         passos: [toca('Formar um par', 'Toque aqui: dois ficam juntos.')],
       }
+    case 'ordenar':
+      return quadro.roleta
+        ? {
+            // Outra palavra e outra roleta: L é 1, O é 2, S é 3.
+            exemplo: soQuadro({
+              tipo: 'ordenar',
+              itens: [{ texto: 'L' }, { texto: 'O' }, { texto: 'S' }],
+              roleta: [3, 2, 1],
+            }),
+            passos: [
+              toca('S', 'O código começa com 3. Na roleta, 3 é o S.'),
+              toca('O', 'Depois vem o 2. É a letra O.'),
+            ],
+          }
+        : {
+            exemplo: soQuadro({
+              tipo: 'ordenar',
+              itens: [{ texto: 'Júlio' }, { texto: 'Helena' }],
+              pistas: ['Helena chegou antes de Júlio.'],
+            }),
+            passos: [
+              toca('Helena', 'A pista diz quem chegou antes. Toque nela primeiro.'),
+              toca('Júlio', 'Depois, toque em quem chegou em seguida.'),
+            ],
+          }
     default:
       return { exemplo: config, passos: [] }
   }
@@ -157,7 +187,7 @@ const soQuadro = (quadro: unknown) =>
 
 /** Nestes jogos o brinquedo só abre depois do palpite: a mão começa pela placa. */
 const PLACA_DE_EXEMPLO = { quem: 'debinha', sim: 'Vale sempre', nao: 'Não vale' } as const
-const PALPITE = toca(/^Não vale/, 'Primeiro, dê o seu palpite. Errar aqui não tem problema!')
+const PALPITE = toca(/^Não (vale|está)/, 'Primeiro, dê o seu palpite. Errar aqui não tem problema!')
 
 /** As demonstrações do Explorador (7–8 anos). */
 export const DEMONSTRACOES_DO_EXPLORADOR: RoteirosPorMecanica = {
@@ -188,7 +218,7 @@ export const DEMONSTRACOES_DO_EXPLORADOR: RoteirosPorMecanica = {
   }),
   historia: (config) => ({
     exemplo: { ...config, first: 4, more: 2 },
-    passos: [toca(/^Pote de balas/, 'Toque no pote: Beto ganha uma bala.')],
+    passos: [toca(/^Pote de balas/, 'Toque no pote: Dedé ganha uma bala.')],
   }),
   fitas: (config) => ({
     exemplo: {
@@ -293,7 +323,7 @@ export const DEMONSTRACOES_DO_EXPLORADOR: RoteirosPorMecanica = {
   }),
   bandejas: (config) => ({
     exemplo: { ...config, total: 6, size: 3, start: 2, max: 2, options: [6, 3, 5] },
-    passos: [toca('Bolinho da mesa', 'Toque num bolinho. Ele vai para a bandeja!')],
+    passos: [toca('Biscoito da mesa', 'Toque num biscoito. Ele vai para a bandeja!')],
   }),
   jarras: (config) => ({
     exemplo: {
@@ -419,7 +449,7 @@ export const DEMONSTRACOES_DO_EXPLORADOR: RoteirosPorMecanica = {
       options: [2, 3, 9, 5],
     },
     passos: [
-      toca(/^Caixa com/, 'Toque na caixa: os bolinhos saem.'),
+      toca(/^Caixa com/, 'Toque na caixa: os biscoitos saem.'),
       toca(/^Prato 1/, 'Toque num prato: ele fica cheio.'),
     ],
   }),
@@ -473,11 +503,11 @@ export const DEMONSTRACOES_DO_EXPLORADOR: RoteirosPorMecanica = {
       direita: 5,
       placa: { ...(config.placa ?? PLACA_DE_EXEMPLO), texto: 'é só somar. A fila tem 8.' },
     },
-    passos: [aponta(/^Vale sempre/, 'Pense e olhe a fila.'), PALPITE],
+    passos: [aponta(/^(Vale sempre|Está certo)/, 'Pense e olhe a fila.'), PALPITE],
   }),
   medidas: (config) => ({
     exemplo: { ...config, mesa: 60, pecas: [10, 20] },
-    passos: [aponta(/^Vale sempre/, 'Pense: isso vale sempre?'), PALPITE],
+    passos: [aponta(/^(Vale sempre|Está certo)/, 'Pense: isso está certo?'), PALPITE],
   }),
   giros: (config) => ({
     exemplo: { ...config, bota: 'esquerda' },

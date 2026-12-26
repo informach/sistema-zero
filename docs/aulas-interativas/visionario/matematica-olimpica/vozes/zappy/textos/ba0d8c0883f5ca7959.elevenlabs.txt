@@ -1,0 +1,1 @@
+[engaging, conversational voice] Um programa começa com s é igual a 0. Para k de 1 até 6, ele soma 2 vezes k em s. Quanto vale s no fim?

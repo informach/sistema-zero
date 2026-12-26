@@ -8,7 +8,12 @@
     "slug": "matematica-realizador-avancado",
     "title": "Matemática · Realizador · Avançado",
     "description": "25 jogos em cinco áreas. Teste hipóteses, compare estratégias e justifique suas conclusões em três rodadas por jogo e um desafio final.",
-    "curriculumFramework": null
+    "curriculumFramework": null,
+    "learner": {
+      "title": "Problemas de Respeito",
+      "invitation": "Garantias, funções e provas para quem gosta de um problema que resiste.",
+      "label": "Matemática · 3 de 3"
+    }
   },
   "activities": [
     {
@@ -16,8 +21,8 @@
       "key": "mo.realizador.equacao.advanced.3",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 71",
-        "description": "Resolver, conferir e explicar uma relação de equacao.",
+        "title": "Reta e curva, quantos toques?",
+        "description": "Equações: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -85,10 +90,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma pessoa escreve x²=4 e conclui que x=2. A conclusão contém todas as soluções reais? Justifique e depois explique o que muda se x for uma medida de comprimento positiva.",
+                    "prompt": "Em quantos pontos a reta y = 2x + k encontra a curva y = x²? Mostre como isso depende de k.",
                     "hints": [
-                      "Diga o domínio e substitua a resposta nas condições originais.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Iguale as duas: x² = 2x + k.",
+                      "Complete o quadrado: (x − 1)² = k + 1. O que muda se k + 1 é positivo, zero ou negativo?"
                     ],
                     "kind": "justification",
                     "config": {
@@ -96,13 +101,13 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "As soluções reais são 2 e −2. Se x representa comprimento positivo, só 2 é admissível.",
+                      "sampleResponse": "x² = 2x + k vira (x − 1)² = k + 1. Com k maior que −1 há 2 pontos. Com k = −1 há 1. Com k menor que −1, nenhum.",
                       "rubric": [
-                        "Encontra as duas raízes.",
-                        "Confere ambas na equação.",
-                        "Distingue solução algébrica e restrição contextual."
+                        "Igualei as duas.",
+                        "Separei os casos de k.",
+                        "Disse quando a reta só encosta."
                       ],
-                      "explanation": "As soluções reais são 2 e −2. Se x representa comprimento positivo, só 2 é admissível."
+                      "explanation": "x² = 2x + k vira (x − 1)² = k + 1. Com k maior que −1 há 2 pontos. Com k = −1 há 1. Com k menor que −1, nenhum."
                     },
                     "representationTools": "math-board"
                   }
@@ -133,7 +138,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Equacao",
+              "topic": "Equações",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -169,8 +174,8 @@
       "key": "mo.realizador.equacao.advanced.4",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 72",
-        "description": "Resolver, conferir e explicar uma relação de equacao.",
+        "title": "Bolos, tortas e o maior lucro",
+        "description": "Equações: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -238,10 +243,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma pessoa escreve x²=9 e conclui que x=3. A conclusão contém todas as soluções reais? Justifique e depois explique o que muda se x for uma medida de comprimento positiva.",
+                    "prompt": "Um bolo usa 2 ovos e 1 kg de farinha e dá R$ 30 de lucro. Uma torta usa 1 ovo e 2 kg de farinha e dá R$ 40. Há 8 ovos e 10 kg de farinha. Que quantidade de cada dá o maior lucro? Justifique.",
                     "hints": [
-                      "Diga o domínio e substitua a resposta nas condições originais.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Escreva os limites: 2 × bolos + tortas até 8 e bolos + 2 × tortas até 10.",
+                      "Teste onde os dois limites acabam ao mesmo tempo."
                     ],
                     "kind": "justification",
                     "config": {
@@ -249,13 +254,13 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "As soluções reais são 3 e −3. Se x representa comprimento positivo, só 3 é admissível.",
+                      "sampleResponse": "Com x bolos e y tortas: 2x + y ≤ 8 e x + 2y ≤ 10. Os limites se cruzam em x = 2 e y = 4, com lucro 60 + 160 = R$ 220. Nos outros cantos: só bolos dá 120 e só tortas dá 200.",
                       "rubric": [
-                        "Encontra as duas raízes.",
-                        "Confere ambas na equação.",
-                        "Distingue solução algébrica e restrição contextual."
+                        "Escrevi os dois limites.",
+                        "Testei os cantos da região.",
+                        "Comparei os lucros."
                       ],
-                      "explanation": "As soluções reais são 3 e −3. Se x representa comprimento positivo, só 3 é admissível."
+                      "explanation": "Com x bolos e y tortas: 2x + y ≤ 8 e x + 2y ≤ 10. Os limites se cruzam em x = 2 e y = 4, com lucro 60 + 160 = R$ 220. Nos outros cantos: só bolos dá 120 e só tortas dá 200."
                     },
                     "representationTools": "math-board"
                   }
@@ -286,7 +291,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Equacao",
+              "topic": "Equações",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -322,8 +327,8 @@
       "key": "mo.realizador.potencias.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 73",
-        "description": "Resolver, conferir e explicar uma relação de potencias.",
+        "title": "Raiz da soma, soma das raízes",
+        "description": "Potências e raízes: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -393,8 +398,8 @@
                     "version": 1,
                     "prompt": "Uma pessoa afirma que a raiz quadrada de (25+36) é sempre 11. Dê uma conta que teste a afirmação e explique o erro geral.",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Multiplique a resposta do colega por ela mesma.",
+                      "Some 25 + 36. Depois faça 11 × 11. Os dois resultados são iguais?"
                     ],
                     "kind": "justification",
                     "config": {
@@ -404,9 +409,9 @@
                     "solution": {
                       "sampleResponse": "(a+b)²=a²+2ab+b², e 2ab>0 para estes a,b positivos. Logo a raiz de a²+b² é menor que a+b.",
                       "rubric": [
-                        "Compara quadrados ou dá contraexemplo correto.",
-                        "Explica a parcela 2ab.",
-                        "Não distribui raiz sobre soma."
+                        "Fiz as duas contas e comparei os resultados.",
+                        "Expliquei o que falta quando somo só os dois quadrados.",
+                        "Concluí que não posso tirar a raiz de cada parcela e somar."
                       ],
                       "explanation": "(a+b)²=a²+2ab+b², e 2ab>0 para estes a,b positivos. Logo a raiz de a²+b² é menor que a+b."
                     },
@@ -439,7 +444,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Potencias",
+              "topic": "Potências e raízes",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -475,8 +480,8 @@
       "key": "mo.realizador.potencias.advanced.2",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 74",
-        "description": "Resolver, conferir e explicar uma relação de potencias.",
+        "title": "Dois à trigésima contra um bilhão",
+        "description": "Potências e raízes: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -544,10 +549,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma pessoa afirma que a raiz quadrada de (36+9) é sempre 9. Dê uma conta que teste a afirmação e explique o erro geral.",
+                    "prompt": "O que é maior: 2 elevado a 30 ou 1 bilhão? Explique sem calcular 2³⁰ por inteiro.",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Comece por 2¹⁰. Compare com 1.000.",
+                      "2³⁰ = 2¹⁰ × 2¹⁰ × 2¹⁰. E 1 bilhão é 1.000 × 1.000 × 1.000."
                     ],
                     "kind": "justification",
                     "config": {
@@ -555,13 +560,13 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "(a+b)²=a²+2ab+b², e 2ab>0 para estes a,b positivos. Logo a raiz de a²+b² é menor que a+b.",
+                      "sampleResponse": "2¹⁰ = 1.024, que é maior que 1.000. Então 2³⁰ = 1.024³ é maior que 1.000³, que é 1 bilhão.",
                       "rubric": [
-                        "Compara quadrados ou dá contraexemplo correto.",
-                        "Explica a parcela 2ab.",
-                        "Não distribui raiz sobre soma."
+                        "Calculei 2¹⁰.",
+                        "Escrevi os dois em três partes.",
+                        "Comparei parte com parte."
                       ],
-                      "explanation": "(a+b)²=a²+2ab+b², e 2ab>0 para estes a,b positivos. Logo a raiz de a²+b² é menor que a+b."
+                      "explanation": "2¹⁰ = 1.024, que é maior que 1.000. Então 2³⁰ = 1.024³ é maior que 1.000³, que é 1 bilhão."
                     },
                     "representationTools": "math-board"
                   }
@@ -592,7 +597,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Potencias",
+              "topic": "Potências e raízes",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -628,8 +633,8 @@
       "key": "mo.realizador.potencias.advanced.3",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 75",
-        "description": "Resolver, conferir e explicar uma relação de potencias.",
+        "title": "Três logs a partir de um",
+        "description": "Potências e raízes: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -697,10 +702,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma pessoa afirma que a raiz quadrada de (4+16) é sempre 6. Dê uma conta que teste a afirmação e explique o erro geral.",
+                    "prompt": "O logaritmo diz a que número elevar o 10. Se log 2 é perto de 0,3, quanto valem log 8, log 5 e log 500? Explique.",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Escreva 8 como 2 × 2 × 2. Multiplicar números é somar logaritmos.",
+                      "E 5 é 10 ÷ 2: aqui os logaritmos se tiram."
                     ],
                     "kind": "justification",
                     "config": {
@@ -708,13 +713,13 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "(a+b)²=a²+2ab+b², e 2ab>0 para estes a,b positivos. Logo a raiz de a²+b² é menor que a+b.",
+                      "sampleResponse": "log 8 = 3 × 0,3 = 0,9. log 5 = log 10 − log 2 = 1 − 0,3 = 0,7. log 500 = log 5 + log 100 = 0,7 + 2 = 2,7.",
                       "rubric": [
-                        "Compara quadrados ou dá contraexemplo correto.",
-                        "Explica a parcela 2ab.",
-                        "Não distribui raiz sobre soma."
+                        "Escrevi os números com 2 e 10.",
+                        "Transformei produto em soma.",
+                        "Transformei divisão em subtração."
                       ],
-                      "explanation": "(a+b)²=a²+2ab+b², e 2ab>0 para estes a,b positivos. Logo a raiz de a²+b² é menor que a+b."
+                      "explanation": "log 8 = 3 × 0,3 = 0,9. log 5 = log 10 − log 2 = 1 − 0,3 = 0,7. log 500 = log 5 + log 100 = 0,7 + 2 = 2,7."
                     },
                     "representationTools": "math-board"
                   }
@@ -745,7 +750,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Potencias",
+              "topic": "Potências e raízes",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -781,8 +786,8 @@
       "key": "mo.realizador.potencias.advanced.4",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 76",
-        "description": "Resolver, conferir e explicar uma relação de potencias.",
+        "title": "Tirando a raiz de baixo",
+        "description": "Potências e raízes: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -850,10 +855,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma pessoa afirma que a raiz quadrada de (9+25) é sempre 8. Dê uma conta que teste a afirmação e explique o erro geral.",
+                    "prompt": "Escreva 1 ÷ (raiz de 5 − 2) sem raiz embaixo. Explique por que isso funciona.",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Multiplique em cima e embaixo por raiz de 5 + 2.",
+                      "(raiz de 5 − 2) × (raiz de 5 + 2) = 5 − 4."
                     ],
                     "kind": "justification",
                     "config": {
@@ -861,13 +866,13 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "(a+b)²=a²+2ab+b², e 2ab>0 para estes a,b positivos. Logo a raiz de a²+b² é menor que a+b.",
+                      "sampleResponse": "Embaixo: (√5 − 2)(√5 + 2) = 5 − 4 = 1. Então o valor é √5 + 2, um pouco mais de 4,2.",
                       "rubric": [
-                        "Compara quadrados ou dá contraexemplo correto.",
-                        "Explica a parcela 2ab.",
-                        "Não distribui raiz sobre soma."
+                        "Multipliquei em cima e embaixo pelo mesmo número.",
+                        "Usei a diferença de quadrados.",
+                        "Conferi o tamanho do resultado."
                       ],
-                      "explanation": "(a+b)²=a²+2ab+b², e 2ab>0 para estes a,b positivos. Logo a raiz de a²+b² é menor que a+b."
+                      "explanation": "Embaixo: (√5 − 2)(√5 + 2) = 5 − 4 = 1. Então o valor é √5 + 2, um pouco mais de 4,2."
                     },
                     "representationTools": "math-board"
                   }
@@ -898,7 +903,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Potencias",
+              "topic": "Potências e raízes",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -934,8 +939,8 @@
       "key": "mo.realizador.angulos.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 77",
-        "description": "Resolver, conferir e explicar uma relação de angulos.",
+        "title": "Abrindo o ângulo entre dois lados",
+        "description": "Ângulos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1003,10 +1008,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Em um triângulo, o ângulo externo num vértice é igual à soma dos dois internos não adjacentes. Prove essa relação.",
+                    "prompt": "Dois lados de um triângulo medem 3 e 8. O terceiro lado muda com o ângulo entre eles. Compare 60°, 90° e um ângulo maior que 90°. Explique.",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Com 90° vale 3² + 8². E com outro ângulo?",
+                      "O quadrado do terceiro lado é 3² + 8² − 2 × 3 × 8 × cosseno do ângulo. O cosseno de 60° é 1/2."
                     ],
                     "kind": "justification",
                     "config": {
@@ -1014,13 +1019,13 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "O externo e o interno adjacente somam 180°. Os três internos também somam 180°. Subtrair o adjacente nas duas expressões deixa a soma dos outros dois.",
+                      "sampleResponse": "Com 90°: 9 + 64 = 73. Com 60°: 73 − 2 × 3 × 8 × 1/2 = 49, e o lado mede 7. Acima de 90°, o cosseno é negativo, e o quadrado passa de 73.",
                       "rubric": [
-                        "Usa suplementares.",
-                        "Usa a soma interna do triângulo.",
-                        "Relaciona as duas igualdades."
+                        "Calculei o caso de 90°.",
+                        "Usei o cosseno em 60°.",
+                        "Expliquei o que muda acima de 90°."
                       ],
-                      "explanation": "O externo e o interno adjacente somam 180°. Os três internos também somam 180°. Subtrair o adjacente nas duas expressões deixa a soma dos outros dois."
+                      "explanation": "Com 90°: 9 + 64 = 73. Com 60°: 73 − 2 × 3 × 8 × 1/2 = 49, e o lado mede 7. Acima de 90°, o cosseno é negativo, e o quadrado passa de 73."
                     },
                     "representationTools": "math-board"
                   }
@@ -1051,7 +1056,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Angulos",
+              "topic": "Ângulos",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -1087,8 +1092,8 @@
       "key": "mo.realizador.circulo.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 78",
-        "description": "Resolver, conferir e explicar uma relação de circulo.",
+        "title": "Raio em dobro, volta e área",
+        "description": "Círculo e circunferência: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1158,8 +1163,8 @@
                     "version": 1,
                     "prompt": "O raio de um círculo dobra. Compare o comprimento da circunferência e a área e explique por que os fatores são diferentes.",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Teste com raio 1 e depois com raio 2.",
+                      "Troque r por 2r nas duas contas: 2 × π × r e π × r × r. Quantas vezes o 2 novo aparece em cada uma?"
                     ],
                     "kind": "justification",
                     "config": {
@@ -1169,9 +1174,9 @@
                     "solution": {
                       "sampleResponse": "Comprimento dobra: 2π·2r=2(2πr). Área quadruplica: π(2r)²=4πr².",
                       "rubric": [
-                        "Usa as duas relações corretas.",
-                        "Identifica fator linear e quadrático.",
-                        "Distingue as grandezas e unidades."
+                        "Usei a conta do comprimento e a da área.",
+                        "Disse quantas vezes o raio aparece em cada conta.",
+                        "Expliquei por que um dobra e a outra fica quatro vezes maior."
                       ],
                       "explanation": "Comprimento dobra: 2π·2r=2(2πr). Área quadruplica: π(2r)²=4πr²."
                     },
@@ -1204,7 +1209,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Circulo",
+              "topic": "Círculo e circunferência",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -1240,8 +1245,8 @@
       "key": "mo.realizador.coordenadas.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 79",
-        "description": "Resolver, conferir e explicar uma relação de coordenadas.",
+        "title": "À mesma distância dos três cantos",
+        "description": "Coordenadas: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1311,8 +1316,8 @@
                     "version": 1,
                     "prompt": "Os pontos A=(0,0), B=(4,0), C=(4,3) formam um triângulo. Encontre o ponto médio de AC e explique por que ele equidista dos três vértices.",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "O ponto do meio fica na metade do caminho nas duas direções.",
+                      "Ache o meio entre 0 e 4 e o meio entre 0 e 3. Depois meça a distância desse ponto até A, até B e até C."
                     ],
                     "kind": "justification",
                     "config": {
@@ -1322,9 +1327,9 @@
                     "solution": {
                       "sampleResponse": "M=(2; 1,5), onde 1,5 é a coordenada vertical. MA=MC=2,5; MB também é raiz de 2²+1,5²=2,5. É o ponto médio da hipotenusa de um triângulo retângulo.",
                       "rubric": [
-                        "Calcula o ponto médio.",
-                        "Compara as três distâncias.",
-                        "Explica a relação geométrica ou algébrica."
+                        "Calculei o ponto do meio de AC.",
+                        "Comparei as distâncias até A, B e C.",
+                        "Expliquei a ligação com o ângulo reto, ou mostrei pelas contas."
                       ],
                       "explanation": "M=(2; 1,5), onde 1,5 é a coordenada vertical. MA=MC=2,5; MB também é raiz de 2²+1,5²=2,5. É o ponto médio da hipotenusa de um triângulo retângulo."
                     },
@@ -1393,8 +1398,8 @@
       "key": "mo.realizador.probabilidade.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 80",
-        "description": "Resolver, conferir e explicar uma relação de probabilidade.",
+        "title": "Toda soma tem a mesma chance?",
+        "description": "Probabilidade: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1464,8 +1469,8 @@
                     "version": 1,
                     "prompt": "Dois dados justos são lançados. Um colega diz que as somas 2 a 12 têm a mesma chance. Refute calculando as chances de soma 2 e soma 7.",
                     "hints": [
-                      "Defina os resultados possíveis e confira se têm a mesma chance.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Escreva os pares de faces que dão cada soma.",
+                      "Liste os pares que somam 2. Depois liste os que somam 7: comece com 1 e 6, passe para 2 e 5 e siga até o primeiro dado dar 6."
                     ],
                     "kind": "justification",
                     "config": {
@@ -1475,9 +1480,9 @@
                     "solution": {
                       "sampleResponse": "Há 36 pares ordenados equiprováveis. Soma 2 só tem (1,1): 1/36. Soma 7 tem seis pares: 6/36=1/6. As somas não são equiprováveis.",
                       "rubric": [
-                        "Define pares ordenados.",
-                        "Conta os dois eventos.",
-                        "Distingue resultados elementares e somas."
+                        "Contei 36 pares, com a ordem dos dados.",
+                        "Contei os pares da soma 2 e os da soma 7.",
+                        "Expliquei que os pares têm a mesma chance, mas as somas não."
                       ],
                       "explanation": "Há 36 pares ordenados equiprováveis. Soma 2 só tem (1,1): 1/36. Soma 7 tem seis pares: 6/36=1/6. As somas não são equiprováveis."
                     },
@@ -1546,8 +1551,8 @@
       "key": "mo.realizador.invariante.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 81",
-        "description": "Resolver, conferir e explicar uma relação de invariante.",
+        "title": "Um sobe, o outro desce",
+        "description": "O que nunca muda: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1617,8 +1622,8 @@
                     "version": 1,
                     "prompt": "Numa operação, dois inteiros a e b são trocados por a+1 e b−1. Partindo de (3,9), é possível chegar a (5,8)? Justifique. Depois descreva um objetivo alcançável.",
                     "hints": [
-                      "Compare uma operação com a propriedade que ela pode preservar.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Faça um passo a partir do começo. O que acontece com a soma dos dois números?",
+                      "Some os dois números no começo e no alvo. A troca muda essa soma?"
                     ],
                     "kind": "justification",
                     "config": {
@@ -1628,9 +1633,9 @@
                     "solution": {
                       "sampleResponse": "Não: a soma inicial é 12, o objetivo soma 13 e toda operação conserva a soma. (5,7) é alcançável em duas operações.",
                       "rubric": [
-                        "Demonstra conservação da soma.",
-                        "Exclui o objetivo incompatível.",
-                        "Apresenta e verifica um objetivo alcançável."
+                        "Mostrei que a troca não muda a soma dos dois números.",
+                        "Expliquei por que o alvo (5, 8) é impossível.",
+                        "Dei um alvo que dá para alcançar e conferi."
                       ],
                       "explanation": "Não: a soma inicial é 12, o objetivo soma 13 e toda operação conserva a soma. (5,7) é alcançável em duas operações."
                     },
@@ -1663,7 +1668,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Invariante",
+              "topic": "O que nunca muda",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -1699,8 +1704,8 @@
       "key": "mo.realizador.quadrados-magicos.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 82",
-        "description": "Resolver, conferir e explicar uma relação de quadrados magicos.",
+        "title": "O centro do quadrado mágico",
+        "description": "Quadrados mágicos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1770,8 +1775,8 @@
                     "version": 1,
                     "prompt": "No quadrado mágico 3×3 com 1 a 9, prove que o centro vale 5.",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Ache primeiro a soma de cada linha: some os números de 1 a 9 e divida por 3.",
+                      "Some a linha do meio, a coluna do meio e as duas diagonais. Quantas vezes o número do centro entra nessa soma?"
                     ],
                     "kind": "justification",
                     "config": {
@@ -1781,9 +1786,9 @@
                     "solution": {
                       "sampleResponse": "As quatro linhas que passam pelo centro somam 4×15=60. Contam os demais números uma vez e o centro quatro vezes. Logo 60=45+3c, de onde c=5.",
                       "rubric": [
-                        "Obtém soma 15.",
-                        "Controla a multiplicidade do centro.",
-                        "Conclui pela equação ou argumento equivalente."
+                        "Encontrei a soma 15 de cada linha.",
+                        "Contei quantas vezes o centro entra nas quatro linhas.",
+                        "Concluí que o centro é 5 por uma conta, e não por tentativa."
                       ],
                       "explanation": "As quatro linhas que passam pelo centro somam 4×15=60. Contam os demais números uma vez e o centro quatro vezes. Logo 60=45+3c, de onde c=5."
                     },
@@ -1816,7 +1821,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Quadrados magicos",
+              "topic": "Quadrados mágicos",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -1852,8 +1857,8 @@
       "key": "mo.realizador.algoritmos.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 83",
-        "description": "Resolver, conferir e explicar uma relação de algoritmos.",
+        "title": "Por que Euclides dá certo?",
+        "description": "Passos e máquinas de calcular: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1923,8 +1928,8 @@
                     "version": 1,
                     "prompt": "Por que o algoritmo de Euclides preserva o MDC ao trocar o par (a,b) por (b,r), com a=qb+r e b positivo?",
                     "hints": [
-                      "Registre o estado a cada ação e respeite a ordem e a parada.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Faça a divisão de a por b e veja o resto. Quem divide os dois divide também o que sobra?",
+                      "Teste com a = 45 e b = 18. Liste os divisores comuns dos dois. Depois faça o mesmo com 18 e o resto da divisão."
                     ],
                     "kind": "justification",
                     "config": {
@@ -1934,9 +1939,9 @@
                     "solution": {
                       "sampleResponse": "Um divisor comum de a e b divide a−qb=r. Reciprocamente, um divisor comum de b e r divide qb+r=a. Os conjuntos de divisores comuns são iguais.",
                       "rubric": [
-                        "Prova um sentido.",
-                        "Prova a recíproca.",
-                        "Conclui igualdade do maior divisor comum."
+                        "Mostrei que quem divide a e b também divide o resto r.",
+                        "Mostrei que quem divide b e r também divide a.",
+                        "Concluí que o maior divisor comum é o mesmo nos dois pares."
                       ],
                       "explanation": "Um divisor comum de a e b divide a−qb=r. Reciprocamente, um divisor comum de b e r divide qb+r=a. Os conjuntos de divisores comuns são iguais."
                     },
@@ -1969,7 +1974,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Algoritmos",
+              "topic": "Passos e máquinas de calcular",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -2005,8 +2010,8 @@
       "key": "mo.realizador.espacial.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 84",
-        "description": "Resolver, conferir e explicar uma relação de espacial.",
+        "title": "Cone cheio até a meia altura",
+        "description": "Figuras espaciais: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2074,10 +2079,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um recipiente cilíndrico tem raio dobrado e altura reduzida à metade. Compare os volumes e explique.",
+                    "prompt": "Um copo em forma de cone tem 200 mL e está cheio só até a metade da altura. Quantos mL há nele? Explique por que não é metade.",
                     "hints": [
-                      "Identifique base, altura perpendicular e a grandeza pedida.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "A água também forma um cone, menor. Compare as três medidas.",
+                      "Na metade da altura, a largura também é metade. O volume cai 2 × 2 × 2 vezes."
                     ],
                     "kind": "justification",
                     "config": {
@@ -2085,13 +2090,13 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "Vnovo=π(2r)²(h/2)=2πr²h: o volume dobra.",
+                      "sampleResponse": "A água é um cone com metade da altura e metade da largura. O volume é 200 × 1/2 × 1/2 × 1/2 = 200 ÷ 8 = 25 mL.",
                       "rubric": [
-                        "Aplica os dois fatores.",
-                        "Distingue área da base e altura.",
-                        "Explica a razão de volumes."
+                        "Disse que a água forma um cone parecido.",
+                        "Usei as três medidas.",
+                        "Dividi por 8."
                       ],
-                      "explanation": "Vnovo=π(2r)²(h/2)=2πr²h: o volume dobra."
+                      "explanation": "A água é um cone com metade da altura e metade da largura. O volume é 200 × 1/2 × 1/2 × 1/2 = 200 ÷ 8 = 25 mL."
                     },
                     "representationTools": "math-board"
                   }
@@ -2122,7 +2127,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Espacial",
+              "topic": "Figuras espaciais",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -2158,8 +2163,8 @@
       "key": "mo.realizador.pitagoras.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 85",
-        "description": "Resolver, conferir e explicar uma relação de pitagoras.",
+        "title": "Prova sem olhar o desenho",
+        "description": "Teorema de Pitágoras: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2229,8 +2234,8 @@
                     "version": 1,
                     "prompt": "Um colega afirma que qualquer triângulo de lados 6, 8 e 10 é retângulo. Justifique a conclusão sem depender do desenho.",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Separe o maior lado. Os outros dois entram na soma.",
+                      "Faça 6 × 6 + 8 × 8. Depois faça 10 × 10. Os dois resultados são iguais?"
                     ],
                     "kind": "justification",
                     "config": {
@@ -2240,9 +2245,9 @@
                     "solution": {
                       "sampleResponse": "6²+8²=36+64=100=10². Pela recíproca de Pitágoras, o triângulo é retângulo, com hipotenusa 10.",
                       "rubric": [
-                        "Identifica o maior lado.",
-                        "Confere a igualdade dos quadrados.",
-                        "Usa a recíproca e não uma aparência."
+                        "Disse que o maior lado é o 10.",
+                        "Conferi que 36 + 64 é igual a 100.",
+                        "Expliquei que essa igualdade garante o ângulo reto, sem olhar o desenho."
                       ],
                       "explanation": "6²+8²=36+64=100=10². Pela recíproca de Pitágoras, o triângulo é retângulo, com hipotenusa 10."
                     },
@@ -2275,7 +2280,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Pitagoras",
+              "topic": "Teorema de Pitágoras",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -2311,8 +2316,8 @@
       "key": "mo.realizador.semelhanca.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 86",
-        "description": "Resolver, conferir e explicar uma relação de semelhanca.",
+        "title": "Ligando os meios de dois lados",
+        "description": "Semelhança: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2382,8 +2387,8 @@
                     "version": 1,
                     "prompt": "Em um triângulo, um segmento une os pontos médios de dois lados. Explique por que o triângulo menor tem um quarto da área do maior.",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Compare a base e a altura do triângulo menor com as do maior.",
+                      "Marque também o ponto do meio do terceiro lado e ligue os três pontos. Em quantos triângulos iguais o maior ficou dividido?"
                     ],
                     "kind": "justification",
                     "config": {
@@ -2393,9 +2398,9 @@
                     "solution": {
                       "sampleResponse": "O segmento é paralelo ao terceiro lado; os triângulos são semelhantes com razão linear 1/2. A razão de áreas é (1/2)²=1/4.",
                       "rubric": [
-                        "Justifica semelhança.",
-                        "Identifica razão dos lados.",
-                        "Aplica razão quadrática às áreas."
+                        "Expliquei por que os dois triângulos têm a mesma forma.",
+                        "Disse que os lados do menor são a metade.",
+                        "Expliquei por que a área fica com um quarto."
                       ],
                       "explanation": "O segmento é paralelo ao terceiro lado; os triângulos são semelhantes com razão linear 1/2. A razão de áreas é (1/2)²=1/4."
                     },
@@ -2428,7 +2433,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Semelhanca",
+              "topic": "Semelhança",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -2464,8 +2469,8 @@
       "key": "mo.realizador.funcao.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 87",
-        "description": "Resolver, conferir e explicar uma relação de funcao.",
+        "title": "Onde a conta chega ao mínimo",
+        "description": "Funções: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2535,8 +2540,8 @@
                     "version": 1,
                     "prompt": "Para x real, qual é o menor valor de (x−5)²+6? Justifique e diga quando ocorre.",
                     "hints": [
-                      "Relacione entrada, saída e domínio antes de interpretar a expressão.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Teste três valores de x e veja quando o quadrado fica menor.",
+                      "Um quadrado nunca fica abaixo de zero. Qual x deixa (x − 5)² igual a zero? Some 6 a esse zero."
                     ],
                     "kind": "justification",
                     "config": {
@@ -2546,9 +2551,9 @@
                     "solution": {
                       "sampleResponse": "O mínimo é 6, em x=5, pois o quadrado é não negativo e zera nesse ponto.",
                       "rubric": [
-                        "Usa não negatividade do quadrado.",
-                        "Exibe o ponto que atinge o limite.",
-                        "Informa valor mínimo e entrada."
+                        "Disse que um quadrado nunca é menor que zero.",
+                        "Mostrei qual x deixa o quadrado igual a zero.",
+                        "Informei o menor valor e o x em que ele acontece."
                       ],
                       "explanation": "O mínimo é 6, em x=5, pois o quadrado é não negativo e zera nesse ponto."
                     },
@@ -2581,7 +2586,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Funcao",
+              "topic": "Funções",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -2617,8 +2622,8 @@
       "key": "mo.realizador.funcao.advanced.2",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 88",
-        "description": "Resolver, conferir e explicar uma relação de funcao.",
+        "title": "O ponto mais alto da bola",
+        "description": "Funções: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2686,10 +2691,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Para x real, qual é o menor valor de (x−6)²+3? Justifique e diga quando ocorre.",
+                    "prompt": "Uma bola é jogada para cima. A altura, em metros, é 20t − 5t², com t em segundos. Qual é a altura máxima e quando ela acontece? Justifique.",
                     "hints": [
-                      "Relacione entrada, saída e domínio antes de interpretar a expressão.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Quando a bola volta ao chão? Resolva 20t − 5t² = 0.",
+                      "A subida e a descida são iguais. O ponto mais alto fica no meio do tempo."
                     ],
                     "kind": "justification",
                     "config": {
@@ -2697,13 +2702,13 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "O mínimo é 3, em x=6, pois o quadrado é não negativo e zera nesse ponto.",
+                      "sampleResponse": "20t − 5t² = 5t × (4 − t): a bola está no chão em 0 e em 4 s. O meio é 2 s. A altura é 40 − 20 = 20 m.",
                       "rubric": [
-                        "Usa não negatividade do quadrado.",
-                        "Exibe o ponto que atinge o limite.",
-                        "Informa valor mínimo e entrada."
+                        "Achei quando está no chão.",
+                        "Usei a simetria.",
+                        "Calculei a altura."
                       ],
-                      "explanation": "O mínimo é 3, em x=6, pois o quadrado é não negativo e zera nesse ponto."
+                      "explanation": "20t − 5t² = 5t × (4 − t): a bola está no chão em 0 e em 4 s. O meio é 2 s. A altura é 40 − 20 = 20 m."
                     },
                     "representationTools": "math-board"
                   }
@@ -2734,7 +2739,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Funcao",
+              "topic": "Funções",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -2770,8 +2775,8 @@
       "key": "mo.realizador.funcao.advanced.3",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 89",
-        "description": "Resolver, conferir e explicar uma relação de funcao.",
+        "title": "Uma volta na roda-gigante",
+        "description": "Funções: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2839,10 +2844,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Para x real, qual é o menor valor de (x−2)²+4? Justifique e diga quando ocorre.",
+                    "prompt": "A altura de uma cabine na roda-gigante é 8 + 6 × sen(πt ÷ 10), em metros, com t em segundos. Qual é a maior altura, qual é a menor e quanto dura uma volta? Explique.",
                     "hints": [
-                      "Relacione entrada, saída e domínio antes de interpretar a expressão.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "O seno vai de −1 até 1. O que acontece com 6 × seno?",
+                      "Uma volta inteira do seno é 2π. Para que t a parte de dentro vale 2π?"
                     ],
                     "kind": "justification",
                     "config": {
@@ -2850,13 +2855,13 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "O mínimo é 4, em x=2, pois o quadrado é não negativo e zera nesse ponto.",
+                      "sampleResponse": "O seno vai de −1 a 1. A altura vai de 8 − 6 = 2 até 8 + 6 = 14 m. Uma volta termina quando πt ÷ 10 = 2π, ou seja, t = 20 s.",
                       "rubric": [
-                        "Usa não negatividade do quadrado.",
-                        "Exibe o ponto que atinge o limite.",
-                        "Informa valor mínimo e entrada."
+                        "Usei os limites do seno.",
+                        "Achei a maior e a menor altura.",
+                        "Achei o tempo de uma volta."
                       ],
-                      "explanation": "O mínimo é 4, em x=2, pois o quadrado é não negativo e zera nesse ponto."
+                      "explanation": "O seno vai de −1 a 1. A altura vai de 8 − 6 = 2 até 8 + 6 = 14 m. Uma volta termina quando πt ÷ 10 = 2π, ou seja, t = 20 s."
                     },
                     "representationTools": "math-board"
                   }
@@ -2887,7 +2892,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Funcao",
+              "topic": "Funções",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -2923,8 +2928,8 @@
       "key": "mo.realizador.funcao.advanced.4",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 90",
-        "description": "Resolver, conferir e explicar uma relação de funcao.",
+        "title": "O remédio chega a zero?",
+        "description": "Funções: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2992,10 +2997,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Para x real, qual é o menor valor de (x−3)²+5? Justifique e diga quando ocorre.",
+                    "prompt": "Um remédio de 80 mg cai pela metade no corpo a cada 4 horas. Quanto há depois de 8 horas? Ele chega a zero? Explique com uma conta.",
                     "hints": [
-                      "Relacione entrada, saída e domínio antes de interpretar a expressão.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Divida por 2 a cada 4 horas.",
+                      "Em t horas, foram t ÷ 4 metades: 80 × (1/2) elevado a t ÷ 4."
                     ],
                     "kind": "justification",
                     "config": {
@@ -3003,13 +3008,13 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "O mínimo é 5, em x=3, pois o quadrado é não negativo e zera nesse ponto.",
+                      "sampleResponse": "Depois de t horas há 80 × (1/2)^(t ÷ 4). Em 8 horas são 20 mg, e em 16 horas, 5 mg. Metade de um número positivo é positiva, então nunca chega a zero.",
                       "rubric": [
-                        "Usa não negatividade do quadrado.",
-                        "Exibe o ponto que atinge o limite.",
-                        "Informa valor mínimo e entrada."
+                        "Contei as metades.",
+                        "Escrevi a quantidade com o tempo.",
+                        "Expliquei por que não chega a zero."
                       ],
-                      "explanation": "O mínimo é 5, em x=3, pois o quadrado é não negativo e zera nesse ponto."
+                      "explanation": "Depois de t horas há 80 × (1/2)^(t ÷ 4). Em 8 horas são 20 mg, e em 16 horas, 5 mg. Metade de um número positivo é positiva, então nunca chega a zero."
                     },
                     "representationTools": "math-board"
                   }
@@ -3040,7 +3045,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Funcao",
+              "topic": "Funções",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -3076,8 +3081,8 @@
       "key": "mo.realizador.polinomio.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 91",
-        "description": "Resolver, conferir e explicar uma relação de polinomio.",
+        "title": "Duas raízes e uma conferência",
+        "description": "Polinômios: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3147,8 +3152,8 @@
                     "version": 1,
                     "prompt": "P(x)=x²−11x+30. Fatore, encontre as raízes e explique como soma e produto confirmam a fatoração.",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Teste números pequenos no lugar do x. Quais deixam P(x) igual a zero?",
+                      "Procure dois números que multiplicados dão 30 e somados dão 11."
                     ],
                     "kind": "justification",
                     "config": {
@@ -3156,13 +3161,13 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "P(x)=(x−5)(x−6); raízes 5 e 6, com multiplicidade se forem iguais. Soma=11, produto=30.",
+                      "sampleResponse": "P(x) = (x − 5)(x − 6). As raízes são 5 e 6. A soma é 11 e o produto é 30.",
                       "rubric": [
-                        "Apresenta produto equivalente.",
-                        "Encontra as raízes.",
-                        "Confere coeficientes por expansão ou soma e produto."
+                        "Escrevi P(x) como uma multiplicação.",
+                        "Encontrei as duas raízes.",
+                        "Conferi pela soma e pelo produto das raízes."
                       ],
-                      "explanation": "P(x)=(x−5)(x−6); raízes 5 e 6, com multiplicidade se forem iguais. Soma=11, produto=30."
+                      "explanation": "P(x) = (x − 5)(x − 6). As raízes são 5 e 6. A soma é 11 e o produto é 30."
                     },
                     "representationTools": "math-board"
                   }
@@ -3193,7 +3198,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Polinomio",
+              "topic": "Polinômios",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -3229,8 +3234,8 @@
       "key": "mo.realizador.polinomio.advanced.2",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 92",
-        "description": "Resolver, conferir e explicar uma relação de polinomio.",
+        "title": "Uma solução abre as outras",
+        "description": "Polinômios: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3298,10 +3303,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "P(x)=x²−9x+18. Fatore, encontre as raízes e explique como soma e produto confirmam a fatoração.",
+                    "prompt": "Resolva x³ − 7x² + 14x − 8 = 0. Explique como uma solução ajuda a achar as outras.",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Teste números que dividem o 8: 1, 2, 4 e 8.",
+                      "Se 1 serve, dá para escrever (x − 1) × (x² − 6x + 8)."
                     ],
                     "kind": "justification",
                     "config": {
@@ -3309,13 +3314,13 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "P(x)=(x−6)(x−3); raízes 6 e 3, com multiplicidade se forem iguais. Soma=9, produto=18.",
+                      "sampleResponse": "Com x = 1: 1 − 7 + 14 − 8 = 0. Então (x − 1) é fator, e sobra x² − 6x + 8 = (x − 2)(x − 4). As soluções são 1, 2 e 4.",
                       "rubric": [
-                        "Apresenta produto equivalente.",
-                        "Encontra as raízes.",
-                        "Confere coeficientes por expansão ou soma e produto."
+                        "Achei uma solução testando.",
+                        "Escrevi o que sobra depois do fator.",
+                        "Resolvi a parte que sobrou."
                       ],
-                      "explanation": "P(x)=(x−6)(x−3); raízes 6 e 3, com multiplicidade se forem iguais. Soma=9, produto=18."
+                      "explanation": "Com x = 1: 1 − 7 + 14 − 8 = 0. Então (x − 1) é fator, e sobra x² − 6x + 8 = (x − 2)(x − 4). As soluções são 1, 2 e 4."
                     },
                     "representationTools": "math-board"
                   }
@@ -3346,7 +3351,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Polinomio",
+              "topic": "Polinômios",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -3382,8 +3387,8 @@
       "key": "mo.realizador.polinomio.advanced.3",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 93",
-        "description": "Resolver, conferir e explicar uma relação de polinomio.",
+        "title": "Soluções que ninguém precisa achar",
+        "description": "Polinômios: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3451,10 +3456,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "P(x)=x²−6x+8. Fatore, encontre as raízes e explique como soma e produto confirmam a fatoração.",
+                    "prompt": "Na equação x² − 5x + 3 = 0, quanto dá a soma dos quadrados das soluções? Explique sem achar as soluções.",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "A soma das soluções é 5 e o produto é 3. De onde vêm esses números?",
+                      "(a + b)² = a² + b² + 2ab. Tire 2ab."
                     ],
                     "kind": "justification",
                     "config": {
@@ -3462,13 +3467,13 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "P(x)=(x−2)(x−4); raízes 2 e 4, com multiplicidade se forem iguais. Soma=6, produto=8.",
+                      "sampleResponse": "x² − 5x + 3 = (x − a)(x − b) dá a + b = 5 e ab = 3. Então a² + b² = 25 − 6 = 19.",
                       "rubric": [
-                        "Apresenta produto equivalente.",
-                        "Encontra as raízes.",
-                        "Confere coeficientes por expansão ou soma e produto."
+                        "Tirei a soma e o produto da equação.",
+                        "Usei o quadrado da soma.",
+                        "Tirei 2ab."
                       ],
-                      "explanation": "P(x)=(x−2)(x−4); raízes 2 e 4, com multiplicidade se forem iguais. Soma=6, produto=8."
+                      "explanation": "x² − 5x + 3 = (x − a)(x − b) dá a + b = 5 e ab = 3. Então a² + b² = 25 − 6 = 19."
                     },
                     "representationTools": "math-board"
                   }
@@ -3499,7 +3504,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Polinomio",
+              "topic": "Polinômios",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -3535,8 +3540,8 @@
       "key": "mo.realizador.polinomio.advanced.4",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 94",
-        "description": "Resolver, conferir e explicar uma relação de polinomio.",
+        "title": "Dois valores e um resto",
+        "description": "Polinômios: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3604,10 +3609,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "P(x)=x²−8x+15. Fatore, encontre as raízes e explique como soma e produto confirmam a fatoração.",
+                    "prompt": "Um polinômio P dá 4 quando x = 1 e dá 7 quando x = 2. Qual é o resto da divisão de P por (x − 1)(x − 2)? Justifique.",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "O resto tem grau menor que 2: é do tipo ax + b.",
+                      "Com x = 1 e com x = 2, o divisor vale 0. Então o resto dá 4 e 7."
                     ],
                     "kind": "justification",
                     "config": {
@@ -3615,13 +3620,13 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "P(x)=(x−3)(x−5); raízes 3 e 5, com multiplicidade se forem iguais. Soma=8, produto=15.",
+                      "sampleResponse": "P(x) = (x − 1)(x − 2) × Q(x) + ax + b. Com x = 1: a + b = 4. Com x = 2: 2a + b = 7. Então a = 3 e b = 1. O resto é 3x + 1.",
                       "rubric": [
-                        "Apresenta produto equivalente.",
-                        "Encontra as raízes.",
-                        "Confere coeficientes por expansão ou soma e produto."
+                        "Disse que o resto é ax + b.",
+                        "Usei os números que zeram o divisor.",
+                        "Achei a e b."
                       ],
-                      "explanation": "P(x)=(x−3)(x−5); raízes 3 e 5, com multiplicidade se forem iguais. Soma=8, produto=15."
+                      "explanation": "P(x) = (x − 1)(x − 2) × Q(x) + ax + b. Com x = 1: a + b = 4. Com x = 2: 2a + b = 7. Então a = 3 e b = 1. O resto é 3x + 1."
                     },
                     "representationTools": "math-board"
                   }
@@ -3652,7 +3657,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Polinomio",
+              "topic": "Polinômios",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -3688,8 +3693,8 @@
       "key": "mo.realizador.combinatoria.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 95",
-        "description": "Resolver, conferir e explicar uma relação de combinatoria.",
+        "title": "Dois que não podem ficar juntos",
+        "description": "Combinatória: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3759,8 +3764,8 @@
                     "version": 1,
                     "prompt": "Quantos grupos de três podem ser escolhidos entre 9 pessoas se duas pessoas específicas não podem ficar juntas? Justifique pelo complementar.",
                     "hints": [
-                      "Confira ordem, repetição e restrições antes de escolher uma contagem.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Conte primeiro como se todos pudessem ficar juntos.",
+                      "Conte todos os grupos de três: 9 × 8 × 7 ÷ 6. Depois tire os grupos em que as duas pessoas estão juntas."
                     ],
                     "kind": "justification",
                     "config": {
@@ -3770,9 +3775,9 @@
                     "solution": {
                       "sampleResponse": "Total C(9,3)=84. Proibidos: as duas fixas e uma entre 7, total 7. Permitidos=77.",
                       "rubric": [
-                        "Conta grupos sem ordem.",
-                        "Identifica exatamente os proibidos.",
-                        "Justifica ausência de dupla contagem."
+                        "Contei os grupos sem ligar para a ordem.",
+                        "Contei os grupos em que as duas pessoas ficam juntas.",
+                        "Tirei os proibidos do total e expliquei por quê."
                       ],
                       "explanation": "Total C(9,3)=84. Proibidos: as duas fixas e uma entre 7, total 7. Permitidos=77."
                     },
@@ -3805,7 +3810,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Combinatoria",
+              "topic": "Combinatória",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -3841,8 +3846,8 @@
       "key": "mo.realizador.combinatoria.advanced.2",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 96",
-        "description": "Resolver, conferir e explicar uma relação de combinatoria.",
+        "title": "Todas as cartas no envelope errado",
+        "description": "Combinatória: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3910,10 +3915,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Quantos grupos de três podem ser escolhidos entre 10 pessoas se duas pessoas específicas não podem ficar juntas? Justifique pelo complementar.",
+                    "prompt": "São 4 cartas e 4 envelopes, um para cada carta. De quantos jeitos dá para pôr todas as cartas em envelopes errados? Explique.",
                     "hints": [
-                      "Confira ordem, repetição e restrições antes de escolher uma contagem.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Comece com 3 cartas: escreva as 6 ordens e veja as que não acertam nenhuma.",
+                      "Com 4: conte as que acertam alguma e tire de 24. Separe por quantas ficam certas."
                     ],
                     "kind": "justification",
                     "config": {
@@ -3921,13 +3926,13 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "Total C(10,3)=120. Proibidos: as duas fixas e uma entre 8, total 8. Permitidos=112.",
+                      "sampleResponse": "São 24 ordens. Todas certas: 1. Só duas certas: 6. Só uma certa: 4 × 2 = 8. Três certas não existe, porque a quarta também ficaria certa. Sobram 24 − 1 − 6 − 8 = 9.",
                       "rubric": [
-                        "Conta grupos sem ordem.",
-                        "Identifica exatamente os proibidos.",
-                        "Justifica ausência de dupla contagem."
+                        "Contei todas as ordens.",
+                        "Separei pelo número de cartas certas.",
+                        "Disse por que não há exatamente três certas."
                       ],
-                      "explanation": "Total C(10,3)=120. Proibidos: as duas fixas e uma entre 8, total 8. Permitidos=112."
+                      "explanation": "São 24 ordens. Todas certas: 1. Só duas certas: 6. Só uma certa: 4 × 2 = 8. Três certas não existe, porque a quarta também ficaria certa. Sobram 24 − 1 − 6 − 8 = 9."
                     },
                     "representationTools": "math-board"
                   }
@@ -3958,7 +3963,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Combinatoria",
+              "topic": "Combinatória",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -3994,8 +3999,8 @@
       "key": "mo.realizador.combinatoria.advanced.3",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 97",
-        "description": "Resolver, conferir e explicar uma relação de combinatoria.",
+        "title": "Quatro algarismos que somam quatro",
+        "description": "Combinatória: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4063,10 +4068,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Quantos grupos de três podem ser escolhidos entre 6 pessoas se duas pessoas específicas não podem ficar juntas? Justifique pelo complementar.",
+                    "prompt": "Quantos números de 4 algarismos têm soma dos algarismos igual a 4? Explique como contar sem esquecer nenhum.",
                     "hints": [
-                      "Confira ordem, repetição e restrições antes de escolher uma contagem.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Separe pelo primeiro algarismo: 4, 3, 2 ou 1.",
+                      "Se começa com 2, faltam 2 para repartir nas outras três casas."
                     ],
                     "kind": "justification",
                     "config": {
@@ -4074,13 +4079,13 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "Total C(6,3)=20. Proibidos: as duas fixas e uma entre 4, total 4. Permitidos=16.",
+                      "sampleResponse": "Começa com 4: 1 número. Com 3: 3. Com 2: 6. Com 1: 10. Ao todo: 1 + 3 + 6 + 10 = 20.",
                       "rubric": [
-                        "Conta grupos sem ordem.",
-                        "Identifica exatamente os proibidos.",
-                        "Justifica ausência de dupla contagem."
+                        "Separei pelo primeiro algarismo.",
+                        "Contei cada caso em ordem.",
+                        "Lembrei que o primeiro não é 0."
                       ],
-                      "explanation": "Total C(6,3)=20. Proibidos: as duas fixas e uma entre 4, total 4. Permitidos=16."
+                      "explanation": "Começa com 4: 1 número. Com 3: 3. Com 2: 6. Com 1: 10. Ao todo: 1 + 3 + 6 + 10 = 20."
                     },
                     "representationTools": "math-board"
                   }
@@ -4111,7 +4116,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Combinatoria",
+              "topic": "Combinatória",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -4147,8 +4152,8 @@
       "key": "mo.realizador.combinatoria.advanced.4",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 98",
-        "description": "Resolver, conferir e explicar uma relação de combinatoria.",
+        "title": "Dez degraus de um ou dois",
+        "description": "Combinatória: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4216,10 +4221,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Quantos grupos de três podem ser escolhidos entre 7 pessoas se duas pessoas específicas não podem ficar juntas? Justifique pelo complementar.",
+                    "prompt": "Você sobe uma escada de 10 degraus, 1 ou 2 por vez. De quantos jeitos dá para chegar ao topo? Explique a regra.",
                     "hints": [
-                      "Confira ordem, repetição e restrições antes de escolher uma contagem.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Conte primeiro para 1, 2, 3 e 4 degraus.",
+                      "O último passo foi de 1 ou de 2. Some os jeitos dos dois degraus de antes."
                     ],
                     "kind": "justification",
                     "config": {
@@ -4227,13 +4232,13 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "Total C(7,3)=35. Proibidos: as duas fixas e uma entre 5, total 5. Permitidos=30.",
+                      "sampleResponse": "O último passo vem de 1 ou de 2 degraus antes. Por isso cada valor é a soma dos dois anteriores: 1, 2, 3, 5, 8, 13, 21, 34, 55, 89.",
                       "rubric": [
-                        "Conta grupos sem ordem.",
-                        "Identifica exatamente os proibidos.",
-                        "Justifica ausência de dupla contagem."
+                        "Contei os casos pequenos.",
+                        "Expliquei de onde vem o último passo.",
+                        "Usei a soma dos dois anteriores."
                       ],
-                      "explanation": "Total C(7,3)=35. Proibidos: as duas fixas e uma entre 5, total 5. Permitidos=30."
+                      "explanation": "O último passo vem de 1 ou de 2 degraus antes. Por isso cada valor é a soma dos dois anteriores: 1, 2, 3, 5, 8, 13, 21, 34, 55, 89."
                     },
                     "representationTools": "math-board"
                   }
@@ -4264,7 +4269,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Combinatoria",
+              "topic": "Combinatória",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -4300,8 +4305,8 @@
       "key": "mo.realizador.sistemas.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 99",
-        "description": "Resolver, conferir e explicar uma relação de sistemas.",
+        "title": "Oito ou nove muda tudo",
+        "description": "Sistemas de equações: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4371,8 +4376,8 @@
                     "version": 1,
                     "prompt": "O sistema x+y=4 e 2x+2y=8 tem uma única solução real? E x+y=4 junto de 2x+2y=9? Justifique.",
                     "hints": [
-                      "Confira o mesmo par de valores nas duas condições.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Escolha um par que some 4 e ponha na segunda equação.",
+                      "Dobre x + y = 4 dos dois lados. Compare o que aparece com 2x + 2y = 8 e depois com 2x + 2y = 9."
                     ],
                     "kind": "justification",
                     "config": {
@@ -4382,9 +4387,9 @@
                     "solution": {
                       "sampleResponse": "O primeiro descreve duas vezes a mesma reta e tem infinitas soluções reais. No segundo, dobrar a primeira condição dá soma 8, incompatível com 9: não há solução.",
                       "rubric": [
-                        "Reconhece equações dependentes.",
-                        "Justifica a contradição do segundo.",
-                        "Especifica o domínio real."
+                        "Disse que a segunda equação do primeiro sistema repete a primeira.",
+                        "Mostrei que o segundo sistema pede duas somas diferentes.",
+                        "Disse quantas soluções cada sistema tem."
                       ],
                       "explanation": "O primeiro descreve duas vezes a mesma reta e tem infinitas soluções reais. No segundo, dobrar a primeira condição dá soma 8, incompatível com 9: não há solução."
                     },
@@ -4417,7 +4422,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Sistemas",
+              "topic": "Sistemas de equações",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -4453,8 +4458,8 @@
       "key": "mo.realizador.recorrencia.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 100",
-        "description": "Resolver, conferir e explicar uma relação de recorrencia.",
+        "title": "Restos que voltam ao começo",
+        "description": "Recorrências: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4524,8 +4529,8 @@
                     "version": 1,
                     "prompt": "Uma sequência começa em 1 e 2. Cada novo termo é o resto da soma dos dois anteriores na divisão por 3. Encontre um ciclo e explique por que a repetição de um par determina o futuro.",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Some 1 e 2 e divida por 3. O resto é o próximo termo.",
+                      "Some os dois últimos termos e fique com o resto da divisão por 3. Siga até aparecer de novo o 1 seguido do 2."
                     ],
                     "kind": "justification",
                     "config": {
@@ -4535,9 +4540,9 @@
                     "solution": {
                       "sampleResponse": "Termos: 1,2,0,2,2,1,0,1,1,2,... O par (1,2) reaparece nas posições 9 e 10. Como a regra depende só do par anterior, os oito termos se repetem.",
                       "rubric": [
-                        "Calcula restos em cada etapa.",
-                        "Identifica repetição do par e não de um termo isolado.",
-                        "Justifica determinação do futuro pela regra."
+                        "Calculei o resto em cada passo.",
+                        "Procurei a volta de um par, e não de um número só.",
+                        "Expliquei que cada termo depende só dos dois anteriores."
                       ],
                       "explanation": "Termos: 1,2,0,2,2,1,0,1,1,2,... O par (1,2) reaparece nas posições 9 e 10. Como a regra depende só do par anterior, os oito termos se repetem."
                     },
@@ -4570,7 +4575,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Recorrencia",
+              "topic": "Recorrências",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -4606,8 +4611,8 @@
       "key": "mo.realizador.inducao.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 101",
-        "description": "Resolver, conferir e explicar uma relação de inducao.",
+        "title": "Uma prova para todo n",
+        "description": "Indução: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4677,8 +4682,8 @@
                     "version": 1,
                     "prompt": "Prove por indução que 1+2+...+n=n(n+1)/2 para todo inteiro n≥1. Explicite base, hipótese e passo.",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Comece pelo caso mais simples: n = 1.",
+                      "Confira o começo: com n = 1, a conta 1 × 2 ÷ 2 dá 1. Depois some k + 1 ao total até k e junte as duas parcelas."
                     ],
                     "kind": "justification",
                     "config": {
@@ -4688,9 +4693,9 @@
                     "solution": {
                       "sampleResponse": "Base n=1: 1=1·2/2. Hipótese até k. Para k+1: k(k+1)/2+(k+1)=(k+1)(k+2)/2. A indução conclui para todo n≥1.",
                       "rubric": [
-                        "Verifica a base.",
-                        "Declara e usa a hipótese.",
-                        "Demonstra o passo e o domínio."
+                        "Conferi a fórmula com n = 1.",
+                        "Disse que supus a fórmula certa até k e usei isso na conta.",
+                        "Mostrei que ela continua certa em k + 1."
                       ],
                       "explanation": "Base n=1: 1=1·2/2. Hipótese até k. Para k+1: k(k+1)/2+(k+1)=(k+1)(k+2)/2. A indução conclui para todo n≥1."
                     },
@@ -4723,7 +4728,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Inducao",
+              "topic": "Indução",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -4759,8 +4764,8 @@
       "key": "mo.realizador.condicional.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 102",
-        "description": "Resolver, conferir e explicar uma relação de condicional.",
+        "title": "Par, múltiplo de três ou ambos",
+        "description": "Probabilidade condicional: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4830,8 +4835,8 @@
                     "version": 1,
                     "prompt": "Num lançamento de dado justo, A é sair par e B é sair múltiplo de três. Eles são independentes? E são disjuntos? Justifique.",
                     "hints": [
-                      "Atualize o conjunto de possibilidades pela informação recebida.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Liste as faces de A e as faces de B. Alguma aparece nas duas listas?",
+                      "Quais faces são pares e também múltiplas de três? Se existe alguma, os dois eventos podem acontecer juntos."
                     ],
                     "kind": "justification",
                     "config": {
@@ -4841,9 +4846,9 @@
                     "solution": {
                       "sampleResponse": "P(A)=1/2; P(B)=1/3; interseção={6}, chance 1/6, igual ao produto. São independentes e não disjuntos, pois 6 pertence a ambos.",
                       "rubric": [
-                        "Calcula marginais e interseção.",
-                        "Usa o critério de independência.",
-                        "Distingue disjunção."
+                        "Encontrei as chances de A, de B e dos dois juntos.",
+                        "Comparei a chance dos dois juntos com 1/2 × 1/3.",
+                        "Expliquei que os dois podem acontecer juntos quando sai 6."
                       ],
                       "explanation": "P(A)=1/2; P(B)=1/3; interseção={6}, chance 1/6, igual ao produto. São independentes e não disjuntos, pois 6 pertence a ambos."
                     },
@@ -4876,7 +4881,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Condicional",
+              "topic": "Probabilidade condicional",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -4912,8 +4917,8 @@
       "key": "mo.realizador.trigonometria.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 103",
-        "description": "Resolver, conferir e explicar uma relação de trigonometria.",
+        "title": "Dois lados e a área máxima",
+        "description": "Trigonometria: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4983,8 +4988,8 @@
                     "version": 1,
                     "prompt": "Dois lados de um triângulo medem 5 e 7. Qual é a maior área possível? Justifique e diga quando ocorre.",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Abra e feche os dois lados no painel. O que acontece com a altura?",
+                      "Use o lado de 7 como base. A altura muda com a abertura. Qual é a maior altura que o lado de 5 alcança?"
                     ],
                     "kind": "justification",
                     "config": {
@@ -4994,9 +4999,9 @@
                     "solution": {
                       "sampleResponse": "A=5·7·senθ/2≤35/2. O máximo é 17,5, quando o ângulo entre os lados é 90°.",
                       "rubric": [
-                        "Usa o ângulo entre os lados.",
-                        "Demonstra um limite superior.",
-                        "Exibe a configuração que atinge o limite."
+                        "Pensei no ângulo entre os lados de 5 e de 7.",
+                        "Mostrei que a altura não passa de 5.",
+                        "Disse que a maior área acontece com 90°."
                       ],
                       "explanation": "A=5·7·senθ/2≤35/2. O máximo é 17,5, quando o ângulo entre os lados é 90°."
                     },
@@ -5065,8 +5070,8 @@
       "key": "mo.realizador.analitica3d.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 104",
-        "description": "Resolver, conferir e explicar uma relação de analitica3d.",
+        "title": "A reta encontra o plano?",
+        "description": "Geometria com coordenadas no espaço: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5136,8 +5141,8 @@
                     "version": 1,
                     "prompt": "Uma reta é (x,y,z)=(1,0,0)+t(1,1,0). Ela encontra o plano z=2? Justifique e explique o que aconteceria com o plano z=0.",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Olhe só para o terceiro número dos pontos da reta.",
+                      "Veja o terceiro número dos pontos com t = 0, t = 1 e t = 2. Ele muda? Compare com 2 e com 0."
                     ],
                     "kind": "justification",
                     "config": {
@@ -5147,9 +5152,9 @@
                     "solution": {
                       "sampleResponse": "Não encontra z=2 porque todos os pontos da reta têm z=0. No plano z=0, a reta inteira está contida.",
                       "rubric": [
-                        "Substitui as coordenadas no plano.",
-                        "Distingue ausência de interseção e inclusão.",
-                        "Justifica para todo parâmetro."
+                        "Olhei o z dos pontos da reta e o z do plano.",
+                        "Expliquei por que a reta não encontra z = 2.",
+                        "Expliquei por que a reta inteira fica no plano z = 0."
                       ],
                       "explanation": "Não encontra z=2 porque todos os pontos da reta têm z=0. No plano z=0, a reta inteira está contida."
                     },
@@ -5182,7 +5187,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Analitica3d",
+              "topic": "Geometria com coordenadas no espaço",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -5218,8 +5223,8 @@
       "key": "mo.realizador.funcional.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 105",
-        "description": "Resolver, conferir e explicar uma relação de funcional.",
+        "title": "Descobrindo f nas frações",
+        "description": "Funções e equações funcionais: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5289,8 +5294,8 @@
                     "version": 1,
                     "prompt": "Nos racionais, f(x+y)=f(x)+f(y) e f(1)=3. Determine f(p/q), com p inteiro e q inteiro positivo, e justifique.",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Escreva o 1 como 1/2 + 1/2 e use a regra.",
+                      "Some f(1/2) com f(1/2): dá f(1), que vale 3. Faça o mesmo com q parcelas iguais a f(1/q)."
                     ],
                     "kind": "justification",
                     "config": {
@@ -5300,9 +5305,9 @@
                     "solution": {
                       "sampleResponse": "Aditividade dá f(0)=0 e f(−x)=−f(x). Como q·f(1/q)=f(1)=3, f(1/q)=3/q; somando ou usando sinal, f(p/q)=3p/q.",
                       "rubric": [
-                        "Usa aditividade e domínio.",
-                        "Trata frações por soma q vezes.",
-                        "Inclui zero e negativos ou explica sua extensão."
+                        "Usei a regra f(x + y) = f(x) + f(y).",
+                        "Expliquei que q parcelas de f(1/q) formam f(1).",
+                        "Falei também do zero e dos números negativos."
                       ],
                       "explanation": "Aditividade dá f(0)=0 e f(−x)=−f(x). Como q·f(1/q)=f(1)=3, f(1/q)=3/q; somando ou usando sinal, f(p/q)=3p/q."
                     },
@@ -5335,7 +5340,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "realizador",
-              "topic": "Funcional",
+              "topic": "Funções e equações funcionais",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"

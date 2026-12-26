@@ -1,5 +1,7 @@
 import { describe, expect, test } from 'bun:test'
 import type { SectionPendingItem } from '@sistemazero/core/learning'
+import { PecasDoKids } from '@sistemazero/ui/kids'
+import { Clapperboard, Target } from 'lucide-react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { LessonCopyProvider } from '../src/components/lesson-copy-context'
 import { LessonSectionStatus } from '../src/components/lesson-section-status'
@@ -180,5 +182,61 @@ describe('LessonSectionStatus: a faixa "o que falta para seguir"', () => {
     })
     expect(markup).toContain('Passe no quiz')
     expect(markup).not.toContain('Termine as atividades desta aula')
+  })
+})
+
+describe('no Kids: o caminho de desenhos', () => {
+  const kids = (props: Parameters<typeof LessonSectionStatus>[0]) =>
+    renderToStaticMarkup(
+      <PecasDoKids>
+        <LessonSectionStatus {...props} />
+      </PecasDoKids>,
+    )
+  const passos = [
+    {
+      ...item('VIDEO_GATE_NOT_WATCHED', 'Veja o vídeo até o fim (você já viu 36%)'),
+      done: false,
+      icone: Clapperboard,
+      cor: 'azul' as const,
+      nome: 'Assista',
+      quanto: 0.4,
+    },
+    {
+      ...item('project-check', 'Cumpra os objetivos e verifique o seu projeto'),
+      done: false,
+      icone: Target,
+      cor: 'roxo' as const,
+      nome: 'Objetivos',
+    },
+  ]
+
+  test('um desenho por passo, e a barra do vídeo diz quanto já foi', () => {
+    const markup = kids({ items: passos, passos, completed: false })
+    expect(markup).toContain('lucide-clapperboard')
+    expect(markup).toContain('lucide-target')
+    expect(markup).toContain('aria-valuenow="40"')
+    expect(markup).toContain('width:40%')
+    // A porcentagem sai da frase: até o Construtor ninguém a lê; depois ela vem ao lado da frase.
+    expect(markup).toContain('Veja o vídeo até o fim<')
+    expect(markup).not.toContain('36%')
+    expect(markup).not.toContain('<b>40%</b>')
+    expect(kids({ items: passos, passos, completed: false, comConta: true })).toContain(
+      '<b>40%</b>',
+    )
+  })
+
+  test('tudo feito aqui e ainda sem a confirmação: a frase não pede mais nada', () => {
+    const feitos = passos.map((passo) => ({ ...passo, done: true }))
+    const markup = kids({ items: [], passos: feitos, completed: false })
+    expect(markup).toContain('Guardando o que você fez')
+    expect(markup).not.toContain('data-estado="agora"')
+  })
+
+  test('sem passos do servidor fica a frase, e a parte pronta diz que pode seguir', () => {
+    expect(
+      kids({ items: [item('authoring', 'Configure os critérios')], completed: false }),
+    ).toContain('Esta parte ainda está sendo preparada')
+    expect(kids({ items: [], completed: false })).toBe('')
+    expect(kids({ items: passos, passos, completed: true })).toContain('Pode seguir!')
   })
 })

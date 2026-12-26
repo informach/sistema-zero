@@ -292,7 +292,10 @@ function restore(d) {
     return
   if (typeof d.bits !== 'string' || !/^[01]{9}$/.test(d.bits)) return
   if (id === 6 && r < 2 && v.tested && !(r ? [2, 3] : [0, 1]).includes(v.media)) return
-  return { ...v, picks: d.picks, rgb: d.rgb, links: d.links, bits: d.bits }
+  // Os números que a criança já pôs no lugar das letras.
+  const letras = d.letras ?? []
+  if (!Array.isArray(letras) || letras.length > 4 || !letras.every((x) => int(x, 65, 68))) return
+  return { ...v, letras, picks: d.picks, rgb: d.rgb, links: d.links, bits: d.bits }
 }
 for (const i of games.keys()) {
   const draft = initial.drafts[i]
@@ -357,9 +360,13 @@ function listen() {
   if (speaking) return silence()
   if (modal.open) return speak(asks[id])
   if (id < 0)
-    return speak(title, total() === 30 ? msg.end : total() ? msg.resume : msg.intro, ...groups)
-  if (s.won) return speak(say)
-  speak(...new Set([row()[0], row()[1], say]))
+    return speak(
+      title,
+      total() === games.length * 3 ? msg.end : total() ? msg.resume : msg.intro,
+      ...groups,
+    )
+  if (s.won) return speak(...fala.ler(row()[1], say))
+  speak(...fala.ler(row()[0], row()[1], fala.opcoes(root.querySelector('.arena')), say))
 }
 const listenBtn = () =>
   !initial.narracao ? '' : tool('listen', 'Ouvir', 'volume-2', 'sunny listen', busy)
@@ -378,7 +385,9 @@ function map() {
     btn('exit', 'Voltar à trilha', icon('arrow-left'), 'back') +
     '<div class="heading"><small>' +
     label +
-    '</small><h1>Mapa de atividades</h1></div>' +
+    '</small><h1>' +
+    title +
+    '</h1></div>' +
     btn(
       'open:' + a,
       (n < 0 ? 'Jogar de novo' : resume ? 'Continuar' : 'Começar') + ' ' + games[a].title,
@@ -396,7 +405,9 @@ function map() {
     '<div class="tools"><div class="meter">' +
     star(true) +
     total() +
-    ' / 30</div>' +
+    ' / ' +
+    games.length * 3 +
+    '</div>' +
     tool('adult', 'Para o adulto', 'users', 'adult') +
     listenBtn() +
     '</div></header><div class="lanes" aria-label="Mapa da Oficina da Feira">' +
@@ -489,7 +500,7 @@ function render() {
           'main',
           busy,
         )
-      : btn('check', actionText(), icon(actionIcon()) + actionText(), 'main', busy || !ready())
+      : btn('check', actionText(), icon(actionIcon()) + actionText(), 'main', busy)
   root.className = 'play game' + id + ' round' + r + (done ? ' won' : '')
   root.innerHTML =
     '<header>' +
@@ -503,13 +514,8 @@ function render() {
     '</h1></div>' +
     counter(r + (done ? 1 : 0), !done) +
     '<div class="tools">' +
-    tool(
-      'hint',
-      say === row()[2] ? 'Tarefa' : 'Dica',
-      say === row()[2] ? 'clipboard-check' : 'lightbulb',
-      'hint',
-      busy || done || !!pending,
-    ) +
+    tool('hint', 'Dica', 'lightbulb', 'hint', busy || done || !!pending) +
+    tool('exemplo', 'Ver exemplo', 'play', 'hint', busy || done || !!pending) +
     listenBtn() +
     '</div></header><section class="stage"><h2 tabindex="-1">' +
     row()[0] +
@@ -517,10 +523,10 @@ function render() {
     challenge() +
     '</div></section><footer>' +
     zappy(done ? 'celebrating' : tone ? 'thinking' : 'speaking') +
-    '<p role="status" class="bubble ' +
+    '<p class="bubble ' +
     tone +
     '">' +
-    say +
+    fala.balao(row()[1], say, tone) +
     '</p><div class="actions">' +
     (again
       ? tool(
@@ -559,11 +565,12 @@ function feedback(t, kind = 'tip', read = true) {
   say = t
   tone = kind
   render()
-  if (read && data.auto) speak(t)
+  if (read && data.auto) speak(...[].concat(t))
 }
+const exemplo = () => games[id].exemplos[r]
 function fail(t, e = -1) {
   error = e
-  feedback(t, 'oops')
+  feedback(fala.engano(id + '.' + r, t, row()[2], exemplo()), 'oops')
 }
 // Os identificadores representam a montagem que o aluno testou, conforme o manifesto.
 function answer(i, j, state) {
@@ -584,6 +591,7 @@ function answer(i, j, state) {
     copy,
     paper,
     tested,
+    letras,
   } = state
   const selected = () =>
     [...sel]
@@ -609,7 +617,7 @@ function answer(i, j, state) {
     case 3:
       return 'bits-' + bits
     case 4:
-      return !j ? 'bits-' + bits : 'pixel-' + focus + '-' + rgb.join('-')
+      return !j ? 'letras-' + letras.join('-') : 'pixel-' + focus + '-' + rgb.join('-')
     case 5:
       return 'plan-' + rule
     case 6:
@@ -623,6 +631,8 @@ function answer(i, j, state) {
       return j === 1
         ? list.map((n) => ['wait', 'release', 'record'][n])
         : 'match-' + (j ? picks.join('') : rule)
+    case 10:
+      return j ? 'bordado-' + picks.join('') : 'pontos-' + [6, 7, 8, 12][guess]
     default:
       throw Error('Atividade desconhecida')
   }
@@ -708,7 +718,11 @@ function info(adult) {
     (adult
       ? '<small>' +
         label +
-        '</small><h2>Oficina da Feira</h2><p>9 e 10 anos · 10 atividades · 30 rodadas</p>' +
+        '</small><h2>Oficina da Feira</h2><p>9 e 10 anos · ' +
+        games.length +
+        ' atividades · ' +
+        games.length * 3 +
+        ' rodadas</p>' +
         (initial.narracao
           ? '<label><input type="checkbox" id="voicePref" ' +
             (data.auto ? 'checked' : '') +
@@ -753,7 +767,9 @@ function info(adult) {
         games[id].title +
         ' · ' +
         total() +
-        ' de 30 estrelas</p><div class="ask"><strong>Desafio para explicar</strong><p>' +
+        ' de ' +
+        games.length * 3 +
+        ' estrelas</p><div class="ask"><strong>Desafio para explicar</strong><p>' +
         asks[id] +
         '</p>' +
         listenBtn() +
@@ -820,10 +836,17 @@ function act(cmd) {
     s.helped = true
     draft()
     error = -1
-    return tone === 'tip' && say === row()[2] ? feedback(row()[1], '') : feedback(row()[2])
+    return feedback(row()[2])
+  }
+  if (k === 'exemplo') {
+    s.helped = true
+    draft()
+    error = -1
+    return feedback(exemplo())
   }
   if (k === 'check') {
-    if (ready()) check()
+    if (!ready()) return feedback(falta(), 'info')
+    check()
     return
   }
   error = -1
@@ -833,7 +856,7 @@ function act(cmd) {
   move(k, +a, +b)
   draft()
   render()
-  if (data.auto && tone) speak(say)
+  if (data.auto && tone) speak(...[].concat(say))
 }
 document.addEventListener('click', (e) => {
   const b = e.target.closest('button[data-go]')
@@ -997,8 +1020,10 @@ const toggle = (a, i) => (lit(a, i) ? a.filter((v) => v !== i) : [...a, i])
 const labels = 'ABCD'
 const digits = '101000101',
   sent = '101010101',
+  palavra = 'CABA',
   pixel = '010111010'
 const fresh = () => ({
+  letras: [],
   sel: [],
   list: [],
   picks: [-1, -1, -1],
@@ -1020,6 +1045,7 @@ const fresh = () => ({
   copy: false,
   paper: false,
   order: r === 2 ? [1, 3, 0, 2] : [0, 2],
+  ...(id === 10 && r === 2 ? { picks: [0, 0, 1], feito: [0, 0, 1] } : { feito: null }),
 })
 function take(i) {
   s.sel = toggle(s.sel, i)
@@ -1125,10 +1151,14 @@ function gates() {
   const cards = join(
     entry.map(([a, b], i) => {
       const expired = r === 2 && i === 0
-      const t = [a ? 'Ingresso' : '', b ? 'Pulseira' : ''].filter(Boolean).join(' e ') || 'Nenhum'
+      const t =
+        [a ? 'Ingresso' : '', b ? 'Pulseira' : ''].filter(Boolean).join(' e ') || msg.noTicket
       return choice(
         'ticket:' + i,
-        labels[i] + ', ' + t + (r === 2 ? (expired ? ', vencida' : ', válida') : ''),
+        labels[i] +
+          ', ' +
+          t +
+          (r === 2 ? ', ' + (expired ? msg.cardLate : msg.cardOk).toLowerCase() : ''),
         '<i>' +
           labels[i] +
           '</i><div>' +
@@ -1142,7 +1172,7 @@ function gates() {
             ? '<small class="' +
               (expired ? 'red' : '') +
               '">' +
-              (expired ? 'Vencida' : 'Válida') +
+              (expired ? msg.cardLate : msg.cardOk) +
               '</small>'
             : ''),
         lit(s.sel, i),
@@ -1156,7 +1186,7 @@ function gates() {
     pair(0, 'Ingresso … pulseira', ['E', 'OU']) +
       (r === 2
         ? pair(1, 'E também', ['Vencida', 'NÃO vencida'])
-        : note(r ? 'OU · Pelo menos um.' : 'E · Os dois juntos.', 'ticket')) +
+        : note([msg.gateAnd, msg.gateOr][s.picks[0]] || msg.gateAsk, 'ticket')) +
       '<div class="stampLine">Entrada · ' +
       (s.sel.map((i) => labels[i]).join(' + ') || 'Ninguém') +
       '</div>',
@@ -1213,7 +1243,7 @@ function bridges() {
             '</b>',
           s.focus === i || lit(s.sel, i),
           'place p' + i + (typeof error === 'string' && error.includes(labels[i]) ? ' bad' : ''),
-          !!((r && !s.cut) || (r === 2 && !i)),
+          r === 2 && !i,
         ),
       ),
     ) +
@@ -1318,17 +1348,11 @@ function codes() {
       control('openFile', 'Abrir arquivo', 'folder-open'),
     )
   const drawing = id === 3 && r < 2,
-    grid = transmit ? s.bits : drawing ? digits : id === 3 ? sent : pixel
+    grid = transmit ? s.bits : drawing ? digits : sent
   return layout(
     head(
       drawing ? 'image' : 'binary',
-      drawing
-        ? transmit
-          ? 'Prévia do envio'
-          : 'Desenho original'
-        : id === 3
-          ? 'Sinais recebidos'
-          : 'Código do ícone',
+      drawing ? (transmit ? 'Prévia do envio' : 'Desenho original') : 'Sinais recebidos',
     ) +
       matrix(grid, drawing ? 'paint' : 'bit') +
       '<div class="legend"><b>0</b> vazio <b>1</b> pintado</div>',
@@ -1339,6 +1363,41 @@ function codes() {
           [...digits].filter((v, i) => v !== s.bits[i]).length +
           ' de 9 sinais</small>'
         : ''),
+  )
+}
+/** A tabela das letras, a palavra e o número que a criança põe no lugar de cada letra. */
+function letras() {
+  return layout(
+    head('image', 'Tabela das letras').replace(icon('image'), icon('binary')) +
+      '<div class="legend">' +
+      join([...'ABCD'].map((l, i) => l + ' <b>' + (65 + i) + '</b> ')) +
+      '</div><div class="track">' +
+      join(
+        [...palavra].map((l, i) =>
+          btn(
+            'tirar:' + i,
+            'Letra ' +
+              l +
+              (s.letras[i] ? ', número ' + s.letras[i] + '. Tocar para tirar' : ', sem número'),
+            l + '<b>' + (s.letras[i] || '?') + '</b>',
+            'trackItem ' + (error === i ? 'bad' : ''),
+            s.letras[i] == null,
+          ),
+        ),
+      ) +
+      '</div>',
+    palavra + ' em números',
+    join(
+      [
+        [66, 68],
+        [65, 67],
+      ].map(
+        (dois) =>
+          '<div class="duo">' +
+          join(dois.map((n) => btn('letra:' + n, 'Número ' + n, String(n), 'work'))) +
+          '</div>',
+      ),
+    ) + note('Toque em um número já colocado para tirar.', 'mouse-pointer-click'),
   )
 }
 function colors() {
@@ -1474,10 +1533,10 @@ function survey() {
   )
 }
 const works = [
-  ['Flor', 'Bia', 'Recorte e exibição com crédito', flower],
-  ['Maçã', 'Lia', 'Exibir sem recortar', fruit],
-  ['Sinos', 'Davi', 'Somente em casa', bells],
-  ['Batida', 'Caio', 'Tocar na feira com crédito', noteArt],
+  ['Flor', 'Debinha', 'Recorte e exibição com crédito', flower],
+  ['Maçã', 'Helena', 'Exibir sem recortar', fruit],
+  ['Sinos', 'Júlio', 'Somente em casa', bells],
+  ['Batida', 'Dedé', 'Tocar na feira com crédito', noteArt],
 ]
 function mural() {
   const ids = r === 0 ? [1, 0] : r === 1 ? [2, 3] : [0, 3]
@@ -1508,20 +1567,15 @@ function mural() {
     head('badge-check', r === 2 ? 'Fichas das obras' : 'Acervo da feira') + cards,
     r === 2 ? 'Créditos' : r ? 'Teste de som' : 'Recorte do mural',
     r === 2
-      ? pair(0, 'Flor · imagem recortada', ['Lia', 'Bia']) +
-          pair(1, 'Batida · som da feira', ['Caio', 'Davi'])
+      ? pair(0, 'Flor · imagem recortada', ['Helena', 'Debinha']) +
+          pair(1, 'Batida · som da feira', ['Dedé', 'Júlio'])
       : '<div class="samplebox ' +
           (s.tested ? (!r ? 'cropx' : 'soundx') : '') +
           '">' +
           (s.media < 0 ? icon(r ? 'music' : 'image') : pic(works[s.media][3])) +
           (r && s.tested ? '<b>♪ ♫ ♪</b>' : '') +
           '</div>' +
-          control(
-            'sample',
-            r ? 'Ouvir faixa' : 'Simular recorte',
-            r ? 'volume-2' : 'scissors',
-            s.media < 0,
-          ),
+          control('sample', r ? 'Ouvir faixa' : 'Simular recorte', r ? 'volume-2' : 'scissors'),
   )
 }
 function storageView() {
@@ -1658,9 +1712,132 @@ function connect() {
     !r ? 'Equipamentos' : 'Quem faz?',
     join(
       target.map((t, i) =>
-        control('to:' + i, t, (!r ? ['mic', 'camera'] : ['panel-top', 'cpu'])[i], s.focus < 0),
+        control('to:' + i, t, (!r ? ['mic', 'camera'] : ['panel-top', 'cpu'])[i]),
       ),
     ) + note('Escolha uma linha e depois o destino.', 'link'),
+  )
+}
+// Bordado do robô: uma repetição dentro da outra. Cada ordem fica dentro (0) ou fora (1) da pequena.
+const pontosDaFita = ['6 pontos', '7 pontos', '8 pontos', '12 pontos']
+const voltas = [
+  ['Repetir 2 vezes', 'Repetir 3 vezes'],
+  ['Repetir 3 vezes', 'Repetir 2 vezes'],
+  ['Repetir 3 vezes', 'Repetir 4 vezes'],
+]
+const ordens = [
+  [],
+  [
+    ['Bolinha', 'circle-dot'],
+    ['Triângulo', 'triangle'],
+    ['Nova fileira', 'corner-down-left'],
+  ],
+  [
+    ['Ponto', 'circle-dot'],
+    ['Descer', 'arrow-down'],
+    ['Voltar ao começo', 'arrow-left'],
+  ],
+]
+/** Os pontos do bordado, na ordem em que a agulha passa: [coluna, fileira, desenho]. */
+function bordar(rodada, lugar) {
+  if (!rodada) return Array.from({ length: 8 }, (_, i) => [i, 0, i % 4 === 3 ? 'flor' : 'cruz'])
+  const pontos = []
+  let x = 0,
+    y = 0
+  const faz = (parte) =>
+    lugar.forEach((onde, i) => {
+      if (onde !== parte) return
+      if (!i || (rodada === 1 && i === 1)) pontos.push([x++, y, i ? 'ponta' : 'bola'])
+      else {
+        if (rodada === 1 || i === 1) y++
+        if (rodada === 1 || i === 2) x = 0
+      }
+    })
+  repeat(3, () => {
+    repeat(rodada === 1 ? 2 : 4, () => faz(0))
+    faz(1)
+  })
+  return pontos
+}
+const agulha = {
+  cruz: line('M7 7L17 17M17 7L7 17', red, 4),
+  bola: ball(12, 12, 6.5, blue),
+  ponta: path('M12 5L20 19H4Z', yellow, '#ec862f', 1.5),
+  flor: ball(12, 7, 4, '#9566ef') + ball(7, 14, 4, '#9566ef') + ball(17, 14, 4, '#9566ef'),
+}
+function pano(pontos, colunas, fileiras) {
+  const c = Math.max(colunas, ...pontos.map(([x]) => x + 1)),
+    f = Math.max(fileiras, ...pontos.map(([, y]) => y + 1))
+  return svg(
+    '-3 -3 ' + (c * 24 + 6) + ' ' + (f * 24 + 6),
+    rect(-2, -2, c * 24 + 4, f * 24 + 4, 5, '#c9b28a') +
+      repeat(c * f, (i) =>
+        rect((i % c) * 24 + 1, Math.floor(i / c) * 24 + 1, 22, 22, 3, '#fff7e4'),
+      ) +
+      join(pontos.map(([x, y, t]) => g(x * 24, y * 24, 1, agulha[t]))),
+    'pic',
+  )
+}
+function embroidery() {
+  const [fora, dentro] = voltas[r]
+  const feitos = !r ? (s.won || busy ? bordar(0) : []) : s.feito ? bordar(r, s.feito) : []
+  const mostra = busy ? feitos.slice(0, s.phase) : feitos
+  const tecido = (pontos, c, f) => '<div class="illustr">' + pano(pontos, c, f) + '</div>'
+  const chip = (nome, k) => '<div class="legend">' + icon(k) + nome + '</div>'
+  const bloco = (nome, conteudo) =>
+    '<div class="question"><b>' + nome + '</b>' + conteudo + '</div>'
+  // Um toque leva a ordem solta para dentro. Os outros trocam entre dentro e fora.
+  const parte = (n) =>
+    '<div class="duo">' +
+    (join(
+      ordens[r].map(([nome, k], i) =>
+        s.picks[i] !== n
+          ? ''
+          : btn(
+              'pick:' + i + ':' + (n ? 0 : 1),
+              nome + ', ' + (['dentro', 'fora'][n] ?? 'ainda sem lugar no programa'),
+              icon(k) + nome,
+              error === i ? 'bad' : '',
+            ),
+      ),
+    ) || chip('…', 'repeat-2')) +
+    '</div>'
+  if (!r)
+    return layout(
+      head('scissors', 'Fita do robô') +
+        tecido(mostra, 14, 1) +
+        bloco(fora, bloco(dentro, chip('1 cruz', 'x')) + chip('1 flor', 'flower-2')),
+      'Sua previsão',
+      '<div class="duo">' +
+        join(
+          pontosDaFita.map((n, i) =>
+            choice('guess:' + i, n, n, s.guess === i, 'stepBtn ' + (error === i ? 'bad' : '')),
+          ),
+        ) +
+        '</div>' +
+        note('Cada cruz é um ponto. Cada flor também.', 'info'),
+    )
+  const quadro = (k, t, pontos, c, total) =>
+    '<div class="copybox">' +
+    head(k, t) +
+    tecido(pontos, c, 3) +
+    '<b class="version">' +
+    total +
+    '</b></div>'
+  return layout(
+    '<div class="copies">' +
+      quadro('image', 'Pedido', bordar(r, [0, 1, 1]), 3, bordar(r, [0, 1, 1]).length + ' pontos') +
+      quadro(
+        'cpu',
+        'O robô fez',
+        mostra,
+        r + 2,
+        !mostra.length ? 'Pano vazio' : mostra.length + (mostra.length > 1 ? ' pontos' : ' ponto'),
+      ) +
+      '</div>',
+    'Programa',
+    (s.picks.includes(-1) ? bloco('Toque para pôr no programa', parte(-1)) : '') +
+      bloco(fora, bloco(dentro, parte(0)) + parte(1)) +
+      (s.picks.includes(-1) ? '' : note('Toque em uma ordem para mudar de lugar.', 'info')),
   )
 }
 function challenge() {
@@ -1669,19 +1846,20 @@ function challenge() {
     gates,
     bridges,
     codes,
-    r ? colors : codes,
+    r ? colors : letras,
     survey,
     mural,
     storageView,
     idlePrint,
     r === 1 ? sequence : connect,
+    embroidery,
   ][id]()
 }
 function idlePrint() {
   return r === 2 ? jam() : sequence()
 }
 function animated() {
-  return id === 0 || (id === 8 && r < 2) || (id === 9 && r === 1)
+  return id === 0 || (id === 8 && r < 2) || (id === 9 && r === 1) || id === 10
 }
 function actionText() {
   return animated()
@@ -1697,6 +1875,71 @@ function actionText() {
 function actionIcon() {
   return animated() ? 'play' : id === 3 && r < 2 ? (r ? 'send' : 'save') : 'check'
 }
+/** O que ainda falta fazer antes de conferir, com o nome da coisa. */
+function falta() {
+  const vazia = (textos) => textos[s.picks.findIndex((v, i) => v < 0 && textos[i])]
+  switch (id) {
+    case 0:
+      if (!r) return 'Falta tocar nas caixas que seguem.'
+      if (s.picks[1] < 0)
+        return r === 1
+          ? 'Falta escolher quantas caixas testar.'
+          : 'Falta escolher o que o segundo sensor lê.'
+      if (s.picks[0] < 0) return 'Falta escolher entre E e OU.'
+      return r === 1
+        ? 'Falta escolher o que fazer com a caixa que combina.'
+        : 'Falta tocar na caixa que você acha que passa.'
+    case 1:
+      if (s.picks[0] < 0) return 'Falta escolher entre E e OU.'
+      if (r === 2 && s.picks[1] < 0) return 'Falta escolher se a ficha pode estar vencida.'
+      return 'Falta marcar quem entra.'
+    case 2:
+      if (!r) return 'Falta criar uma ponte da lista.'
+      if (!s.cut) return 'Falta retirar a ponte.'
+      return r === 1 ? 'Falta traçar o caminho até a feira.' : 'Falta marcar um lugar do mapa.'
+    case 3:
+      return [
+        'Falta completar os sinais do desenho.',
+        'Falta abrir o arquivo.',
+        'Falta pintar o desenho recebido.',
+      ][r]
+    case 4:
+      return r ? 'Falta escolher um quadrado do ícone.' : msg.faltaLetra
+    case 5:
+      return vazia(
+        [
+          ['Falta escolher o que perguntar.', 'Falta escolher como a turma participa.'],
+          ['Falta escolher onde guardar.', 'Falta escolher para quem enviar.'],
+          ['Falta escolher o que mostrar.', 'Falta escolher quando apagar.'],
+        ][r],
+      )
+    case 6:
+      if (r === 2)
+        return vazia(['Falta escolher quem fez a flor.', 'Falta escolher quem fez a batida.'])
+      if (s.media < 0) return r ? 'Falta escolher uma faixa.' : 'Falta escolher uma figura.'
+      return r ? 'Falta ouvir a faixa.' : 'Falta simular o recorte.'
+    case 7:
+      if (!r) return s.left ? 'Falta copiar para o servidor.' : 'Falta salvar no computador.'
+      if (r === 2) return s.net ? 'Falta copiar a versão mais nova.' : 'Falta ligar a rede.'
+      if (s.net) return 'Falta desligar a rede.'
+      return s.access ? 'Falta acrescentar a estrela.' : 'Falta abrir uma das cópias.'
+    case 8:
+      if (r < 2)
+        return r ? 'Falta colocar um pedido na fila.' : 'Falta colocar um passo no caminho.'
+      if (!s.paper) return 'Falta repor o papel.'
+      return s.copy ? 'Falta resolver o pedido repetido.' : 'Falta retomar o pedido.'
+    case 9:
+      if (r === 1) return 'Falta colocar um passo na troca.'
+      return r
+        ? [
+            'Falta escolher quem faz:',
+            ['Criar a moldura', 'Permitir a câmera', 'Organizar a fila'][s.picks.indexOf(-1)],
+          ]
+        : ['Falta ligar o aplicativo:', ['Foto', 'Gravador'][s.picks.indexOf(-1)]]
+    case 10:
+      return msg.bordadoFalta[r ? s.picks.indexOf(-1) + 1 : 0]
+  }
+}
 function ready() {
   const [a, b, c] = s.picks,
     first = a >= 0,
@@ -1711,7 +1954,7 @@ function ready() {
     case 3:
       return r === 1 ? s.opened : s.bits !== (r ? '000000000' : '100000000')
     case 4:
-      return !r ? s.bits.includes('1') : s.focus >= 0
+      return !r ? s.letras.length === 4 : s.focus >= 0
     case 5:
       return pair
     case 6:
@@ -1722,6 +1965,8 @@ function ready() {
       return r === 2 ? s.tested && s.paper && !s.copy : s.list.length === (!r ? 3 : 2)
     case 9:
       return r === 1 ? s.list.length === 3 : pair && (!r || c >= 0)
+    case 10:
+      return r ? pair && c >= 0 : s.guess >= 0
   }
 }
 function move(k, a, b) {
@@ -1732,6 +1977,9 @@ function move(k, a, b) {
     case 'box':
       if (r === 2) s.guess = s.guess === a ? -1 : a
       else take(a)
+      break
+    case 'guess':
+      s.guess = a
       break
     case 'ticket':
       take(a)
@@ -1748,6 +1996,7 @@ function move(k, a, b) {
       break
     }
     case 'town':
+      if (r && !s.cut) return tell(falta(), 'info')
       if (!r) {
         if (s.focus < 0) {
           s.focus = a
@@ -1780,6 +2029,13 @@ function move(k, a, b) {
       if (!(id === 4 && r))
         s.bits = s.bits.slice(0, a) + (s.bits[a] === '1' ? '0' : '1') + s.bits.slice(a + 1)
       break
+    case 'letra':
+      if (s.letras.length === 4) return tell('Tire um número antes de colocar outro.', 'info')
+      s.letras.push(a)
+      break
+    case 'tirar':
+      s.letras.splice(a, 1)
+      break
     case 'rgb':
       s.rgb[a] = b
       break
@@ -1788,6 +2044,7 @@ function move(k, a, b) {
       s.tested = false
       break
     case 'sample':
+      if (s.media < 0) return tell(falta(), 'info')
       s.tested = true
       if (r === 1) melody(s.media)
       break
@@ -1845,6 +2102,8 @@ function move(k, a, b) {
       s.focus = a
       break
     case 'to':
+      if (s.focus < 0)
+        return tell(r ? 'Falta tocar em uma tarefa.' : 'Falta tocar em um aplicativo.', 'info')
       s.picks[s.focus] = a
       s.focus = -1
       break
@@ -1876,8 +2135,11 @@ function check() {
       if (id === 4 && r) {
         if (s.focus !== (r === 1 ? 1 : 4)) return fail(msg.coord, s.focus)
         if (!eq(s.rgb, r === 1 ? [255, 255, 0] : [255, 128, 0])) return fail(msg.rgb)
+      } else if (id === 4) {
+        bad = [...palavra].findIndex((l, i) => l.charCodeAt(0) !== s.letras[i])
+        if (bad >= 0) return fail(msg.letra[String.fromCharCode(s.letras[bad]) + palavra[bad]], bad)
       } else {
-        bad = [...(id === 4 ? pixel : r ? sent : digits)].findIndex((v, i) => s.bits[i] !== v)
+        bad = [...(r ? sent : digits)].findIndex((v, i) => s.bits[i] !== v)
         if (bad >= 0) return fail(r === 1 ? msg.old : msg.bits, bad)
       }
       break
@@ -1910,7 +2172,30 @@ function check() {
   }
   win()
 }
+async function bordadora(replay) {
+  // A previsão errada não borda: o recado compara o número com o programa, sem mostrar o total.
+  if (!r && s.guess !== 2) return fail(msg.bordado[0][s.guess], s.guess)
+  const token = ++gen
+  busy = true
+  error = -1
+  s.phase = 0
+  s.feito = s.picks.slice()
+  feedback(msg.test, '', false)
+  const total = bordar(r, s.feito).length
+  for (let i = 0; i < total; i++) {
+    await new Promise((resolve) => setTimeout(resolve, 260))
+    if (token !== gen) return
+    s.phase = i + 1
+    render()
+  }
+  busy = false
+  const erro = r ? [0, 1, 1].findIndex((v, i) => v !== s.feito[i]) : -1
+  if (erro >= 0) return fail(msg.bordado[r][erro], erro)
+  if (replay) return feedback(row()[3], 'yes', false)
+  win()
+}
 async function simulate(replay = false) {
+  if (id === 10) return bordadora(replay)
   const token = ++gen
   busy = true
   s.phase = 0
@@ -1941,11 +2226,15 @@ async function simulate(replay = false) {
               ? msg.not
               : r === 1
                 ? msg.or
-                : msg.rule,
+                : r === 2
+                  ? s.guess === 0
+                    ? msg.orOnly
+                    : msg.orToo
+                  : msg.rule,
           v,
         ]
     } else if (v !== i) {
-      fault = [id === 9 ? msg.busy : r ? msg.ordered : msg.first, i]
+      fault = [id === 9 ? msg.busy : r ? msg.ordered : msg.first[i][v], i]
       break
     }
     s.phase = i + 1

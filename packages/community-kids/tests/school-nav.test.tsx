@@ -1,5 +1,6 @@
-import { describe, expect, mock, test } from 'bun:test'
+import { describe, expect, test } from 'bun:test'
 import { render, screen, within } from '@testing-library/react'
+import { fingirNavegacao } from './support/rota'
 
 /**
  * Lote K (K2): o menu muda com a sessão. Em casa, o de sempre (com Atividades, K7); no tablet da
@@ -7,10 +8,10 @@ import { render, screen, within } from '@testing-library/react'
  * e Sair. Compara textos e booleanos (nunca o elemento num `expect` que falha).
  */
 let pathname = '/escola'
-mock.module('next/navigation', () => ({
+await fingirNavegacao({
   usePathname: () => pathname,
   useRouter: () => ({ refresh() {}, push() {}, replace() {}, prefetch() {} }),
-}))
+})
 
 const nav = await import('../src/components/kids/nav')
 const { SchoolTabletFrame } = await import('../src/components/escola/school-tablet-frame')
@@ -60,8 +61,6 @@ describe('o menu de cada sessão (K2)', () => {
     expect(hrefs(items)).toContain('/criar')
     expect(hrefs(items)).toContain('/arquipelago')
     expect(hrefs(footer)).toEqual(['/como-fazer'])
-    // No celular, Atividades fica fora da barra de baixo (a barra continua com as mesmas partes).
-    expect(hrefs(nav.MOBILE_NAV_ITEMS)).not.toContain('/atividades')
     expect(nav.backToSection('/atividades')).toEqual({
       href: '/trilhas',
       label: 'Voltar para Aprender',

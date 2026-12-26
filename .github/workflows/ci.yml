@@ -1318,9 +1318,8 @@ jobs:
   community-kids-e2e:
     name: community-kids-e2e
     runs-on: ubuntu-24.04
-    # No CI 51684691682, só a matriz visual e o smoke do Kids levaram 33 min.
-    # O limite de 45 min interrompeu o Família antes da Escola, do checkout e das aulas.
-    # A margem é da bateria completa. Cada teste mantém seu prazo e as cenas rodam em paralelo.
+    # A margem é da bateria completa. Cada teste mantém seu prazo; as cenas e as telas das sete
+    # faixas rodam em paralelo, nos jobs delas.
     timeout-minutes: 75
     env:
       # O `next build` do Kids, com a integração do Pinta, passou de 4 GiB na verificação de
@@ -1352,37 +1351,6 @@ jobs:
 
       - name: Capturar fontes reais uma vez para toda a bateria de telas
         run: node --input-type=module -e "import { loadKidsBrowserFonts } from './packages/community-kids/tests/fixtures/kids-browser-fonts.mjs'; const fonts = await loadKidsBrowserFonts(); console.log('Fontes reais verificadas:', fonts.proofs.length);"
-
-      - name: Plataforma Kids por faixa, estados e larguras
-        run: |
-          node packages/community-kids/tests/kids-platform-browser.mjs
-          node packages/community-kids/tests/faisca-visual-browser.mjs
-          node packages/community-kids/tests/esperas-browser.mjs
-          node packages/community-kids/tests/explorador-inicio-browser.mjs
-          node packages/community-kids/tests/explorador-bibliotecas-browser.mjs
-          node packages/community-kids/tests/explorador-criar-browser.mjs
-          node packages/community-kids/tests/explorador-convivio-browser.mjs
-          node packages/community-kids/tests/explorador-espaco-browser.mjs
-          node packages/community-kids/tests/explorador-momentos-browser.mjs
-
-      - name: Preservar matriz visual da plataforma Kids
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: kids-platform-browser-${{ github.sha }}
-          path: |
-            .cache/fase1-familias/kids-platform/
-            .cache/fase1-familias/faisca-visual/
-            .cache/fase1-familias/esperas/
-            .cache/fase1-familias/explorador-inicio/
-            .cache/fase1-familias/explorador-bibliotecas/
-            .cache/fase1-familias/explorador-criar/
-            .cache/fase1-familias/explorador-convivio/
-            .cache/fase1-familias/explorador-espaco/
-            .cache/fase1-familias/explorador-momentos/
-          include-hidden-files: true
-          if-no-files-found: warn
-          retention-days: 7
 
       - name: Conheça a aula nos cinco temas e três jeitos
         run: |
@@ -1498,6 +1466,84 @@ jobs:
             packages/community-kids/.cache/art-slots-results
             packages/pensa/.cache/playwright-results
             packages/molda/.cache/playwright-results
+          retention-days: 7
+
+  # As telas do Kids nas sete faixas e nas três larguras. Num job só, com o resto do
+  # community-kids-e2e, elas passavam dos 75 min (CI 51838706313).
+  community-kids-telas:
+    name: community-kids-telas-${{ matrix.parte }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        parte: [1, 2, 3, 4, 5]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.3.11'
+      - name: Preparar fontes Ubuntu assinadas antes das instalações
+        run: sudo "$(command -v bun)" --no-env-file scripts/ci/configure-ubuntu-apt.mjs
+      - name: Instalar dependências (lockfile congelado)
+        run: bun install --frozen-lockfile
+      - name: Instalar Chromium das telas
+        # O mesmo do Estúdio, que a fixture das telas abre.
+        run: node packages/studio/node_modules/playwright-core/cli.js install --with-deps chromium
+      - name: Do Início à aula, da Faísca ao Inventor
+        if: matrix.parte == 1
+        run: node packages/community-kids/tests/jornada-browser.mjs --faixa=faisca,explorador,construtor,inventor
+      - name: Do Início à aula, do Arquiteto ao Realizador
+        if: matrix.parte == 2
+        run: node packages/community-kids/tests/jornada-browser.mjs --faixa=arquiteto,visionario,realizador
+      - name: Moldura, alto das páginas, plataforma e esperas
+        if: matrix.parte == 2
+        run: |
+          node packages/community-kids/tests/moldura-browser.mjs
+          node packages/community-kids/tests/alto-browser.mjs
+          node packages/community-kids/tests/kids-platform-browser.mjs
+          node packages/community-kids/tests/esperas-browser.mjs
+      - name: Bibliotecas, criações, avisos e entrada
+        if: matrix.parte == 3
+        run: |
+          node packages/community-kids/tests/explorador-bibliotecas-browser.mjs
+          node packages/community-kids/tests/criar-browser.mjs
+          node packages/community-kids/tests/galerias-browser.mjs
+          node packages/community-kids/tests/ajuda-ao-lado-browser.mjs
+          node packages/community-kids/tests/galerias-de-verdade-browser.mjs
+          node packages/community-kids/tests/avisos-browser.mjs
+          node packages/community-kids/tests/entrada-browser.mjs
+      - name: Convívio nas sete faixas
+        if: matrix.parte == 4
+        run: node packages/community-kids/tests/convivio-browser.mjs
+      - name: Oficinas e Meu espaço nas sete faixas
+        if: matrix.parte == 5
+        run: |
+          node packages/community-kids/tests/oficinas-browser.mjs
+          node packages/community-kids/tests/espaco-browser.mjs
+      - name: Preservar matriz visual da plataforma Kids
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: kids-platform-browser-${{ matrix.parte }}-${{ github.sha }}
+          path: |
+            .cache/fase1-familias/moldura/
+            .cache/fase1-familias/alto/
+            .cache/fase1-familias/ajuda-ao-lado/
+            .cache/fase1-familias/galerias/
+            .cache/fase1-familias/kids-platform/
+            .cache/fase1-familias/esperas/
+            .cache/fase1-familias/jornada/
+            .cache/fase1-familias/explorador-bibliotecas/
+            .cache/fase1-familias/criar/
+            .cache/fase1-familias/galerias-de-verdade/
+            .cache/fase1-familias/convivio/
+            .cache/fase1-familias/oficinas/
+            .cache/fase1-familias/espaco/
+            .cache/fase1-familias/avisos/
+            .cache/fase1-familias/entrada/
+          include-hidden-files: true
+          if-no-files-found: warn
           retention-days: 7
 
   community-kids-scenes:
@@ -2373,7 +2419,7 @@ jobs:
 
   deploy-staging:
     name: deploy-staging
-    needs: [ci, arquipelago, studio-python-extensions, multiplayer-pacote-local, desktop-windows, studio-storage-macos, community-kids-e2e, community-kids-scenes, virada-browser, studio-e2e-chromium, studio-e2e-firefox, studio-e2e-firefox-required, studio-e2e-firefox-webgl, studio-e2e-webkit, multiplayer-kernel, members-image, molda-cenarios-e2e]
+    needs: [ci, arquipelago, studio-python-extensions, multiplayer-pacote-local, desktop-windows, studio-storage-macos, community-kids-e2e, community-kids-telas, community-kids-scenes, virada-browser, studio-e2e-chromium, studio-e2e-firefox, studio-e2e-firefox-required, studio-e2e-firefox-webgl, studio-e2e-webkit, multiplayer-kernel, members-image, molda-cenarios-e2e]
     # Só push na staging (ou dispatch manual) — PR para a main NUNCA deploya.
     if: github.ref == 'refs/heads/staging' && (github.event_name == 'workflow_dispatch' || github.event_name == 'push')
     runs-on: ubuntu-24.04

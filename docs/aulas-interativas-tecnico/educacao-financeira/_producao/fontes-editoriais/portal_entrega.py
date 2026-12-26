@@ -70,7 +70,7 @@ def render_bank(path):
         body+='<style>.question-illustration,.question>.cena-didatica{display:block;width:100%;height:auto;margin:12px 0 24px}.question-listen{margin:0 0 16px}.instruction-controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:20px}.instruction-history{color:var(--secundaria);font-size:16px}.instruction-history p{margin:0 0 8px}.spoken-prompt{font-size:'+('22' if band=='faisca' else '19' if band=='explorador' else '17')+'px}</style><script>function instructionStep(button,delta){if(window.speechSynthesis)window.speechSynthesis.cancel();const box=button.closest(".instruction-sequence"),steps=JSON.parse(box.dataset.steps);let i=Math.max(0,Math.min(steps.length-1,Number(box.dataset.index)+delta));box.dataset.index=i;box.querySelector(".spoken-prompt").textContent=steps[i];const history=box.querySelector(".instruction-history");history.replaceChildren(...steps.slice(0,i).map(t=>{const p=document.createElement("p");p.textContent=t;return p}));box.querySelector(".instruction-counter").textContent=(i+1)+" / "+steps.length}function readInstruction(button){if(!window.speechSynthesis)return;window.speechSynthesis.cancel();const text=button.previousElementSibling.textContent;const speech=new SpeechSynthesisUtterance(text);speech.lang="pt-BR";speech.rate=.95;window.speechSynthesis.speak(speech)}</script>'
         if band in ['faisca','explorador']:body+='<p class="small">Prévia local: áudio do navegador. A produção usará os textos revisados na voz do Zappy no ElevenLabs.</p>'
         target=path.parent/(tier+('-mediacao' if correction else '-atividades')+'.html')
-        target.write_text(layout(name,body,2,name),encoding='utf-8')
+        target.write_text(layout(name,body,2,name),encoding='utf-8',newline='\n')
 
 def render_assessment(path, destination=None):
     data = json.loads(path.read_text(encoding='utf-8'))
@@ -104,7 +104,7 @@ def render_assessment(path, destination=None):
             body += '</section>'
         body += '</div>'
         name = stem + ('correcao' if correction else 'simulado') + '.html'
-        (destination/name).write_text(layout(title, body, 1, title, home), encoding='utf-8')
+        (destination/name).write_text(layout(title, body, 1, title, home), encoding='utf-8', newline='\n')
 
 
 def render_young_challenge(path, destination=None):
@@ -120,7 +120,7 @@ def render_young_challenge(path, destination=None):
         body += f'<details><summary>Conferir depois da escolha</summary><p>{e(q["correctAnswer"])} {e(q["explanation"])}</p></details></section>'
     home = '../../educacao-financeira/index.html' if destination is not None else None
     output = destination or path.with_suffix('.html')
-    output.write_text(layout(title, body, 1, 'Faísca', home), encoding='utf-8')
+    output.write_text(layout(title, body, 1, 'Faísca', home), encoding='utf-8', newline='\n')
 
 
 def generate():
@@ -145,7 +145,7 @@ def generate():
         for i,l in enumerate(c['lessons'],1):
             body+=f'<div class="file-row"><div><strong>{i:02d} · {e(l["title"])}</strong><p>'+e(' · '.join(a['title'] for a in l['parts']))+'</p></div><a href="'+url(f'../../cursos/{band}/{l["key"]}.roteiro.html')+'">Revisar roteiro →</a></div>'
             md=(BASE/'cursos'/band/f'{l["key"]}.roteiro.md').read_text(encoding='utf-8')
-            (BASE/'cursos'/band/f'{l["key"]}.roteiro.html').write_text(layout(l['title'],'<article class="panel prose">'+markdown.markdown(md,extensions=['tables','fenced_code'])+'</article>',2,l['title']),encoding='utf-8')
+            (BASE/'cursos'/band/f'{l["key"]}.roteiro.html').write_text(layout(l['title'],'<article class="panel prose">'+markdown.markdown(md,extensions=['tables','fenced_code'])+'</article>',2,l['title']),encoding='utf-8',newline='\n')
         body+='</div><h2 id="pratica">Praticar o que foi explicado</h2>'
         if shared:
             body+='<p class="lead">Os fundamentos usam as três bibliotecas adultas. A formação do papel acrescenta 36 estudos de caso, com respostas e critérios próprios.</p><div class="actions">'+btn('Prática de fundamentos','../realizador/percurso.html#pratica')+btn('Estudos de caso do papel','formacao-atividades.html',True)+btn('Mediação dos casos','formacao-mediacao.html',True)+'</div>'
@@ -160,7 +160,7 @@ def generate():
                         else:section+='<div class="answer-space" aria-hidden="true"></div>'
                         section+='</div></details>'
                 section+='<p class="small">Nesta prévia, Ouvir usa a voz do navegador. A voz do Zappy será produzida no ElevenLabs.</p><script>function readInstruction(b){if(!window.speechSynthesis)return;window.speechSynthesis.cancel();const s=new SpeechSynthesisUtterance(b.previousElementSibling.textContent);s.lang="pt-BR";window.speechSynthesis.speak(s)}</script>'
-                (folder/('formacao-'+('mediacao' if correction else 'atividades')+'.html')).write_text(layout(p['title'],section,2,p['name']),encoding='utf-8')
+                (folder/('formacao-'+('mediacao' if correction else 'atividades')+'.html')).write_text(layout(p['title'],section,2,p['name']),encoding='utf-8',newline='\n')
         else:
             body+='<p class="lead">Básico: reconhecer e construir a base. Intermediário: aplicar. Avançado: combinar, justificar e conferir uma condição nova.</p><div class="actions">'+''.join(btn(label,f'{tier}-atividades.html',tier!='basico') for tier,label in [('basico','Básico'),('intermediario','Intermediário'),('avancado','Avançado')])+'</div>'
         if band!='faisca':body+='<h2 id="consulta">Apostila para consultar</h2><p class="lead">Material opcional com ideias essenciais e exemplos dos vídeos. Word editável e PDF diagramado.</p><div class="actions">'+btn('Abrir PDF',f'../../pdf/Apostila-Educacao-Financeira-{p["name"]}.pdf')+btn('Abrir Word',f'../../documentos/Apostila-Educacao-Financeira-{p["name"]}.docx',True)+'</div>'
@@ -172,7 +172,7 @@ def generate():
             assess=band
             body+='<p class="lead">'+('Percurso único até o Ensino Médio: simulado final com situações da vida adulta, sem selecionar série. Os demais conjuntos podem ser usados como revisão complementar.' if band=='realizador' else 'Tentativa reservada, com correção comentada depois. A participação oficial segue a etapa escolar e o regulamento.')+'</p><div class="actions">'+btn('Abrir simulado',f'../../avaliacoes/{assess}-simulado.html')+btn('Correção após a tentativa',f'../../avaliacoes/{assess}-correcao.html',True)+'</div>'
             if band=='realizador':body+='<div class="pills">'+''.join(f'<a class="pill" href="../../avaliacoes/{b}-simulado.html">Revisão complementar · {label}</a>' for b,label in [('explorador','Anos Iniciais'),('inventor','N1'),('arquiteto','N2')])+'</div>'
-        (folder/'percurso.html').write_text(layout(p['title'],body,2,p['name']),encoding='utf-8')
+        (folder/'percurso.html').write_text(layout(p['title'],body,2,p['name']),encoding='utf-8',newline='\n')
     for path in (BASE/'treinamento').glob('*/*.json'):
         if path.stem in ['basico','intermediario','avancado']:render_bank(path)
     from simulados import LEVELS
@@ -187,10 +187,10 @@ def generate():
     home+='<h2 id="equipe">Pesquisa e organização pedagógica</h2><p class="lead">Fontes oficiais, cobertura, produção e limites documentados para revisão.</p><div class="docs-grid">'
     for stem,label in [('00-Projeto-pedagogico','Projeto pedagógico'),('01-Estudo-das-fontes','Estudo das fontes oficiais'),('02-Matriz-de-conteudos','Matriz de conteúdos por faixa'),('03-Bibliotecas-e-trilhas','Bibliotecas e integração'),('04-Mapa-das-questoes-oficiais','Mapa de 165 questões oficiais'),('05-Realizador-tres-cursos','Três cursos para o público adulto'),('06-Cobertura-e-verificacao','Cobertura e verificações')]:home+=f'<a class="doclink" href="{stem}.html">{label} →</a>'
     home+='<a class="doclink" href="07-Experiencias-e-tecnologia.html">Experiências, didática e tecnologia →</a><a class="doclink" href="08-Adequacao-por-perfil-e-voz.html">Apresentação por perfil e voz →</a><a class="doclink" href="09-Linguagem-e-conversa.html">Linguagem e tom de conversa →</a></div><div class="notice"><b>Anos Iniciais</b><p>Estrutura e macrotemas confirmados no regulamento de 2027. Os microtemas foram adaptados pedagogicamente do acervo disponível; não foi localizado um caderno público específico desse novo nível na consulta registrada.</p></div>'
-    (BASE/'COMECE-AQUI.html').write_text(layout('Educação financeira',home),encoding='utf-8')
+    (BASE/'COMECE-AQUI.html').write_text(layout('Educação financeira',home),encoding='utf-8',newline='\n')
     for path in BASE.glob('0[0-9]-*.md'):
         body='<article class="panel prose">'+markdown.markdown(path.read_text(encoding='utf-8'),extensions=['tables','fenced_code'])+'</article>'
-        path.with_suffix('.html').write_text(layout(path.stem[3:],body,0),encoding='utf-8')
+        path.with_suffix('.html').write_text(layout(path.stem[3:],body,0),encoding='utf-8',newline='\n')
     print('Portal, nove percursos, 21 bibliotecas, casos adultos e avaliações gerados.')
 
 if __name__=='__main__':generate()

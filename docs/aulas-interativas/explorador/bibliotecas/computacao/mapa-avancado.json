@@ -19,9 +19,9 @@
       "atividade": "computacao-explorador-avancado-dupla",
       "titulo": "Caminho e som",
       "bncc": ["EF03CO03", "EF03CO02"],
-      "rodadas": ["Duas partes, uma missão", "Junte os dois planos", "O sino mudou"],
+      "rodadas": ["Uma missão em quatro partes", "Junte os dois planos", "O sino mudou"],
       "evidencias": [
-        "Separa deslocamento e toque e ordena as partes.",
+        "Divide a missão em quatro partes e põe as partes em ordem.",
         "Testa a direção separadamente e programa o momento do toque.",
         "Revê a direção e usa as duas partes em outra posição."
       ]
@@ -55,7 +55,11 @@
       "atividade": "computacao-explorador-avancado-album",
       "titulo": "Antes de compartilhar",
       "bncc": ["EF03CO09"],
-      "rodadas": ["Quem vai ver a foto?", "O Leo pediu para não aparecer", "E se alguém repassar?"],
+      "rodadas": [
+        "Quem vai ver a foto?",
+        "O Dedé pediu para não aparecer",
+        "E se alguém repassar?"
+      ],
       "evidencias": [
         "Compara quem pode ver o álbum e limita o público.",
         "Respeita a recusa de um colega e protege a foto do colega.",
@@ -67,11 +71,23 @@
       "atividade": "computacao-explorador-avancado-show",
       "titulo": "O show das luzes",
       "bncc": ["EF03CO02", "EF03CO03"],
-      "rodadas": ["Até a estrela", "O caminho ficou maior", "Grande final"],
+      "rodadas": ["Duas paradas", "As partes do show", "Uma parte falhou"],
       "evidencias": [
-        "Transfere a regra de parada do sino para a estrela.",
-        "Combina a condição de parada com a iluminação final.",
-        "Reorienta o percurso e coordena três decisões sem ajuda obrigatória."
+        "Coloca em ordem duas paradas, cada uma com a sua luz.",
+        "Escolhe as tarefas que fazem parte do show e deixa as outras de fora.",
+        "Testa o plano, encontra a parte que falhou e refaz só essa parte."
+      ]
+    },
+    {
+      "numero": 7,
+      "atividade": "computacao-explorador-avancado-ajudante",
+      "titulo": "O ajudante sugeriu",
+      "bncc": ["EF03CO01"],
+      "rodadas": ["Igual ao pedido?", "Qual figura serve?", "Monte o pedido"],
+      "evidencias": [
+        "Compara a figura com o pedido e responde sim ou não sobre a ave e sobre a fruta.",
+        "Escolhe, entre três figuras, a que tem a ave e a fruta do pedido.",
+        "Monta o pedido a partir da história e diz que parte da figura não serve."
       ]
     }
   ]

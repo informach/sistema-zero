@@ -6,16 +6,16 @@ import { MAX_PROJECT_IMPORT_CHARS } from '../../state/projectLimits'
 import { captureProjectStorageScope } from '../../state/projectStorageRuntime'
 import type { useSharedT } from '../../studio/shared-i18n'
 import {
-  type ImportRefusalKey,
+  type ImportRefusal,
   ImportTooBigError,
+  importRefusal,
   importRefusalDetail,
-  importRefusalKey,
   looksLikeStudioProject,
 } from './importRefusal'
 
 /** O que a importação tem a dizer: a recusa (em chave de frase) ou os avisos do jogo já gravado. */
-export type ImportButtonResult =
-  | { refused: ImportRefusalKey }
+export type ProjetoTrazido =
+  | { refused: ImportRefusal }
   | { warnings: readonly string[]; projectId: string }
 
 export interface ImportProjectFileOptions {
@@ -31,13 +31,13 @@ export interface ImportProjectFileOptions {
 }
 
 /**
- * Lê, confere e grava um projeto vindo de arquivo. Fora do `ImportButton` para não pesar na lista
+ * Lê, confere e grava um projeto vindo de arquivo. À parte da galeria para não pesar na lista
  * inicial. `null` quando a conta ou o direito mudou no meio (nada foi gravado).
  */
 export async function importProjectFile(
   file: File,
   { scope, authority, allowedExtensions, t }: ImportProjectFileOptions,
-): Promise<ImportButtonResult | null> {
+): Promise<ProjetoTrazido | null> {
   const current = () => captureProjectStorageScope() === scope && !scope.signal?.aborted
   try {
     // `file.size` é em BYTES; o limite real é em CARACTERES (checado abaixo
@@ -62,12 +62,12 @@ export async function importProjectFile(
     try {
       parsed = JSON.parse(text)
     } catch {
-      return { refused: 'projects.importNotJson' }
+      return { refused: 'outro-arquivo' }
     }
     // JSON sem a forma de projeto (nem nome, nem arquivos) é "não é um projeto do
     // Estúdio", a mesma frase de cima. O store recusaria do mesmo jeito.
     if (!looksLikeStudioProject(parsed)) {
-      return { refused: 'projects.importNotJson' }
+      return { refused: 'outro-arquivo' }
     }
     const environment = parsed as { programmingLanguage?: unknown; kind?: unknown }
     const isPython =
@@ -110,6 +110,6 @@ export async function importProjectFile(
     // A criança lê uma frase; o motivo técnico (caminho no documento, tipo de bloco,
     // código da recusa) fica no console para quem investiga.
     console.warn('[studio] importação recusada', importRefusalDetail(err))
-    return { refused: importRefusalKey(err) }
+    return { refused: importRefusal(err) }
   }
 }

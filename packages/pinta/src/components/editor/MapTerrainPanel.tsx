@@ -1,3 +1,4 @@
+import { Caixinha } from '@sistemazero/ui/kids'
 import { type JSX, useEffect, useId, useRef, useState } from 'react'
 import { COPY } from '../../core/copy'
 import { newId } from '../../core/id'
@@ -241,14 +242,12 @@ export function MapBrushPanel({
       ) : null}
       {show.scatter || settings.scatter ? (
         <Panel title={COPY.scene.espalharPecas}>
-          <label className="flex min-h-11 items-center gap-2 text-sm">
-            <input
-              type="checkbox"
-              checked={settings.scatter}
-              onChange={(e) => update({ scatter: e.target.checked, terrainId: '' })}
-            />
+          <Caixinha
+            checked={settings.scatter}
+            onChange={(e) => update({ scatter: e.target.checked, terrainId: '' })}
+          >
             {COPY.scene.espalharComOPincel}
-          </label>
+          </Caixinha>
           {settings.scatter ? (
             <>
               <label className="text-xs">

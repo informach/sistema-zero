@@ -29,6 +29,11 @@
           "As moedas têm a mesma aparência, mas códigos diferentes. Conte os códigos que ainda não pontuaram.",
           "A valeu um ponto, B valeu outro e a volta a A não mudou o total. O conserto passou nos dois percursos."
         ]
+      ],
+      "exemplos": [
+        "Exemplo: a tabela mostra P, P, P. O mesmo código três vezes é a mesma moeda contada três vezes. Três moedas teriam P, Q e R.",
+        "Exemplo: um contador de visitas soma 1 quando a porta abre e marca “já contei”. Com a porta ainda aberta, a conta não sobe de novo.",
+        "Exemplo: o carro passa por P, Q, R, Q e P. São 5 toques e 3 códigos diferentes. O total é 3."
       ]
     },
     {
@@ -58,6 +63,11 @@
           "Uma ficha diferente não encerra a busca. Ainda pode haver uma correspondência no fim do vetor.",
           "Z9 não existe, C3 existe com carga zero e B2 tem seis unidades. O programa distingue os três casos."
         ]
+      ],
+      "exemplos": [
+        "Exemplo: a ficha C5 tem carga 7 e ganhou 3. Procure o código C5 e escreva 7 + 3 = 10. A outra ficha com o mesmo nome fica como está.",
+        "Exemplo: para achar o livro L4 na estante, pegue um livro, compare a etiqueta com L4 e só mostre o título quando for igual.",
+        "Exemplo: “a gaveta 5 está vazia” e “não existe gaveta 5” são respostas diferentes. Uma achou a gaveta. A outra olhou até o fim e não achou."
       ]
     },
     {
@@ -71,22 +81,27 @@
       "rounds": [
         [
           "Quantos vizinhos?",
-          "Ligue Caio a Duda para unir os dois grupos. Depois marque o grau de Caio, ou seja, quantos vizinhos diretos ele tem.",
-          "Toque nos dois nomes para criar a ligação. Para achar o grau, conte só as linhas que chegam a Caio.",
-          "Caio tem três vizinhos diretos. A nova ligação também permite alcançar quem está no outro grupo."
+          "Ligue Helena a Júlio para unir os dois grupos. Depois marque o grau da Helena, ou seja, quantos vizinhos diretos ela tem.",
+          "Toque nos dois nomes para criar a ligação. Para achar o grau, conte só as linhas que chegam à Helena.",
+          "Helena tem três vizinhos diretos. A nova ligação também permite alcançar quem está no outro grupo."
         ],
         [
-          "Uma mensagem para Eva",
-          "Toque nos nomes para levar uma mensagem de Ana até Eva usando o menor número de ligações.",
-          "Siga as linhas. Observe se é preciso passar por Beto antes de chegar a Caio.",
+          "Uma mensagem para o Zappy",
+          "Toque nos nomes para levar uma mensagem da Debinha até o Zappy usando o menor número de ligações.",
+          "Siga as linhas. Observe se é preciso passar por Dedé antes de chegar à Helena.",
           "O caminho mais curto usa três ligações. Um caminho pode passar por vários vértices sem precisar visitar todos."
         ],
         [
           "Uma ponte na rede",
           "Escolha uma ligação, preveja quantos grupos vão restar e retire a linha. Encontre uma que separe a rede em dois grupos.",
           "Se houver outro caminho entre as pontas, a rede continuará unida. Procure a ligação que não tem desvio.",
-          "A ligação entre Caio e Duda era a única passagem. Ao retirá-la, a rede ficou com dois componentes, cada um conectado por dentro."
+          "A ligação entre Helena e Júlio era a única passagem. Ao retirá-la, a rede ficou com dois componentes, cada um conectado por dentro."
         ]
+      ],
+      "exemplos": [
+        "Exemplo: Dedé tem linhas com Debinha, Helena, Júlio e Zappy. São 4 vizinhos diretos, então o grau do Dedé é 4.",
+        "Exemplo: da Debinha ao Júlio há dois caminhos. Debinha, Dedé, Júlio usa 2 ligações. Debinha, Helena, Dedé, Júlio usa 3. O menor é o primeiro.",
+        "Exemplo: três amigos formam um triângulo. Tirando uma linha, ainda há outro caminho. Se a linha é a única até um amigo, ele fica separado."
       ]
     },
     {
@@ -114,8 +129,13 @@
           "Restaure a missão",
           "A pasta local ficou vazia. Extraia o pacote, abra a rota e use os detalhes para identificar a autoria e o destino.",
           "Extraia a cópia da nuvem. Abra rota.txt e compare o campo de autoria com o texto recuperado.",
-          "A versão recuperada é de Iara e leva à cratera Azul. A cópia preservou o conteúdo e os metadados."
+          "A versão recuperada é da Debinha e leva à cratera Azul. A cópia preservou o conteúdo e os metadados."
         ]
+      ],
+      "exemplos": [
+        "Exemplo: há dois arquivos chamados receita. Um é de 2 de março e o outro, de 9 de março. O mais recente é o do dia 9.",
+        "Exemplo: uma pasta de 40 KB virou um pacote de 25 KB. Quem guarda o pacote recupera tudo. Quem guarda só a lista de nomes, não.",
+        "Exemplo: extraia o pacote, abra receita.txt e procure a linha da autoria. O nome escrito ali é de quem fez."
       ]
     },
     {
@@ -135,9 +155,9 @@
         ],
         [
           "Revise os acessos",
-          "Proteja a conta simulada. Mantenha só o tablet da equipe conectado e exija uma confirmação nas próximas entradas.",
-          "Encerrar uma sessão retira o acesso atual. A segunda etapa protege entradas futuras. Faça as duas coisas.",
-          "A sessão estranha foi encerrada e a verificação extra ficou ativa. A equipe manteve o próprio acesso."
+          "Proteja a conta do jogo. Deixe conectado só o tablet da equipe, escolha uma senha difícil de adivinhar e ative as duas etapas.",
+          "Compare cada senha com o perfil público. Lembre também: se uma senha vaza em um jogo, ela pode ser testada em outro.",
+          "O aparelho desconhecido saiu. A senha nova não usa dados do perfil e só vale aqui. Com as duas etapas, saber a senha não basta para entrar."
         ],
         [
           "Uma entrada inesperada",
@@ -145,6 +165,11 @@
           "Uma solicitação só deve ser aprovada quando você iniciou a entrada. Avise um adulto de confiança e use a ajuda oficial.",
           "A solicitação foi recusada e o incidente foi encaminhado à ajuda simulada. Na vida real, faça isso com um adulto de confiança."
         ]
+      ],
+      "exemplos": [
+        "Exemplo: “Seu prêmio acaba em 5 minutos, mande sua senha.” Há pressa e pedido de segredo. Para conferir, abra você mesmo o site oficial.",
+        "Exemplo: alguém ficou com a chave da sala. Pegue a chave de volta e troque a fechadura. Uma ação resolve agora e a outra protege depois.",
+        "Exemplo: o aplicativo pergunta “É você entrando?”, e você está almoçando. Não foi você. Pense no que acontece se alguém tocar em Sim."
       ]
     },
     {
@@ -160,20 +185,268 @@
           "O padrão no grupo",
           "Leia o histórico fictício. Marque os dois momentos que mostram humilhação repetida contra a mesma pessoa.",
           "Uma crítica ao desenho pode ajudar. Procure momentos que expõem a pessoa, continuam depois de um pedido para parar e causam sofrimento.",
-          "A exposição de Lia continuou mesmo depois do pedido para parar. A repetição e o constrangimento são sinais de cyberbullying."
+          "A exposição da Debinha continuou mesmo depois do pedido para parar. A repetição e o constrangimento são sinais de cyberbullying."
         ],
         [
           "Apoie sem espalhar",
-          "Prepare uma resposta de apoio a Lia. Simule o envio e confira quem receberia a mensagem.",
+          "Prepare uma resposta de apoio à Debinha. Simule o envio e confira quem receberia a mensagem.",
           "Fale em particular, acolha a pessoa e ofereça companhia. Encaminhar o conteúdo para mais gente pode ampliar o dano.",
-          "A mensagem ficou só com Lia. Você ofereceu apoio sem responsabilizá-la nem repetir a imagem."
+          "A mensagem ficou só com a Debinha. Você ofereceu apoio sem responsabilizá-la nem repetir a imagem."
         ],
         [
           "Uma decisão em grupo",
-          "Compare as ideias de Davi e Mel. Escolha por onde começar, justifique e combine a próxima ação.",
-          "Acolher Lia e pedir ajuda podem acontecer em qualquer ordem. Compartilhar a imagem com a turma aumenta a exposição.",
-          "Você escolheu apoiar Lia em particular e pedir ajuda pelo canal oficial. Se a imagem continuar circulando, procure um adulto de confiança."
+          "Compare as ideias do Dedé e de outra pessoa da turma. Escolha por onde começar, justifique e combine a próxima ação.",
+          "Acolher a Debinha e pedir ajuda podem acontecer em qualquer ordem. Compartilhar a imagem com a turma aumenta a exposição.",
+          "Você escolheu apoiar a Debinha em particular e pedir ajuda pelo canal oficial. Se a imagem continuar circulando, procure um adulto de confiança."
         ]
+      ],
+      "exemplos": [
+        "Exemplo: “A cor ficou escura” fala do desenho. “Você não sabe nada”, repetido depois de um pedido para parar, ataca a pessoa.",
+        "Exemplo: só para a pessoa: “Vi o que fizeram e não achei certo. Quer lanchar comigo?” Ninguém mais recebe a mensagem.",
+        "Exemplo: numa queda no pátio, dá para acolher primeiro ou chamar ajuda primeiro. As duas servem. Filmar e mandar para todos piora."
+      ]
+    },
+    {
+      "title": "Por dentro da internet",
+      "area": "Redes",
+      "bncc": "EF69CO10",
+      "stops": ["Ligar", "Endereço", "Falha"],
+      "icons": ["route", "globe", "unplug"],
+      "adult": "Uma primeira ideia de como a internet é montada: aparelho, roteador de casa, provedor e servidor. O estudante segue um pedido, vê o que acontece com um endereço errado e usa testes para achar a parte que falhou. Os sites são inventados.",
+      "ask": "Quando um site não abre, que testes ajudam a descobrir onde está o problema?",
+      "rounds": [
+        [
+          "O caminho do pedido",
+          "Dedé abriu um site de jogos no tablet. Ponha as partes na ordem em que o pedido passa, do tablet até o site.",
+          "O pedido sai do aparelho e passa primeiro pelo que fica dentro de casa.",
+          "O pedido saiu do tablet, passou pelo roteador e pelo provedor e chegou ao servidor, o computador onde o site fica guardado."
+        ],
+        [
+          "Uma letra a menos",
+          "Debinha queria abrir jogos.exemplo e digitou jogo.exemplo. Para onde vai o pedido, e o que ela faz agora?",
+          "Procure na lista o endereço igual ao que foi digitado, letra por letra.",
+          "O pedido foi para o servidor C, de outro dono. A internet segue o endereço que foi digitado. Debinha corrigiu a letra e chegou ao site certo."
+        ],
+        [
+          "Só um site não abre",
+          "O site de jogos não abre no tablet. Faça os três testes. Em que parte está a falha?",
+          "Risque da lista as partes por onde um pedido passou e funcionou. O que sobrou?",
+          "Os outros sites passam pelo mesmo roteador e pelo mesmo provedor, e abrem. A falha está no servidor do site de jogos."
+        ]
+      ],
+      "exemplos": [
+        "Exemplo: uma carta sai da sua mão, vai à agência do bairro, passa pela central da cidade e chega à casa de quem vai ler.",
+        "Exemplo: quem digita o telefone com um número trocado liga para a casa errada. O telefone segue o número digitado.",
+        "Exemplo: a luz da sala não acende, mas a da cozinha acende. A energia chega à casa. O problema está na sala."
+      ],
+      "telas": [
+        {
+          "desenho": "caminho",
+          "acao": "Enviar pedido",
+          "passos": 4,
+          "ordem": {
+            "titulo": "Caminho do pedido",
+            "vaga": "Escolha uma parte",
+            "fichas": [
+              "Provedor de internet",
+              "Impressora",
+              "Tablet do Dedé",
+              "Servidor do site",
+              "Roteador de casa"
+            ],
+            "certa": [2, 4, 0, 3],
+            "intrusos": {
+              "1": "A impressora põe páginas no papel. Ela não leva o pedido até o site."
+            },
+            "enganos": [
+              "O pedido começa no aparelho que Dedé está usando.",
+              "Dentro de casa, o tablet fala primeiro com o aparelho que espalha o Wi-Fi.",
+              "O roteador só alcança a casa. Falta a empresa que liga a casa à internet."
+            ]
+          }
+        },
+        {
+          "desenho": "enderecos",
+          "passos": 2,
+          "grupos": [
+            {
+              "nome": "O pedido de jogo.exemplo vai para…",
+              "forma": "wide",
+              "opcoes": [
+                "Servidor A, porque o nome é parecido",
+                "Servidor C",
+                "Nenhum, ele para no roteador"
+              ],
+              "certa": 1,
+              "enganos": [
+                "O servidor A responde por jogos.exemplo, com s. O endereço digitado não tem s.",
+                null,
+                "O endereço digitado existe na lista. O pedido segue até o servidor dele."
+              ]
+            },
+            {
+              "nome": "O que Debinha faz agora?",
+              "forma": "wide",
+              "opcoes": [
+                "Digita a senha para ver se é o site certo",
+                "Corrige o endereço e abre de novo",
+                "Espera o site perceber a troca"
+              ],
+              "certa": 1,
+              "enganos": [
+                "O dono do outro site receberia a senha dela.",
+                null,
+                "O servidor C só responde a quem chega. Ele não sabe que Debinha queria outro site."
+              ]
+            }
+          ]
+        },
+        {
+          "desenho": "falha",
+          "testes": {
+            "titulo": "Testes",
+            "itens": [
+              "Outro site, no tablet",
+              "Site de jogos, no celular",
+              "Outro site, no celular"
+            ],
+            "falta": "Falta fazer os três testes."
+          },
+          "grupos": [
+            {
+              "nome": "Onde está a falha?",
+              "forma": "wide",
+              "opcoes": [
+                "No tablet",
+                "No roteador de casa",
+                "No provedor",
+                "No servidor do site de jogos"
+              ],
+              "certa": 3,
+              "enganos": [
+                "No celular o site de jogos também não abriu, e no tablet outro site abriu.",
+                "O outro site passou pelo roteador e abriu.",
+                "O outro site passou pelo provedor e abriu.",
+                null
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Duas tarefas ao mesmo tempo",
+      "area": "Sistemas",
+      "bncc": "EF69CO09",
+      "stops": ["Dividir", "Esperar", "Juntar"],
+      "icons": ["image", "printer", "film"],
+      "adult": "Uma primeira ideia de trabalho em paralelo: dividir as fotos entre duas máquinas, esperar quando só há uma impressora e juntar as partes prontas na ordem certa. Os tempos são inventados e valem só para este caso.",
+      "ask": "Que tarefa do seu dia dá para dividir entre duas pessoas? E qual precisa esperar a outra acabar?",
+      "rounds": [
+        [
+          "Seis fotos, duas máquinas",
+          "O clube vai aplicar um filtro em 6 fotos. Cada foto leva 2 segundos. Quanto tempo leva com uma máquina? E com duas trabalhando ao mesmo tempo?",
+          "Com uma máquina, as fotos ficam em fila. Com duas, cada máquina cuida de metade das fotos.",
+          "Uma máquina levou 12 segundos. Duas máquinas fizeram 3 fotos cada uma e acabaram em 6 segundos."
+        ],
+        [
+          "Uma impressora só",
+          "As máquinas A e B mandaram uma foto para a mesma impressora. O pedido de B chegou primeiro. Cada impressão leva 4 segundos. Quem espera, e quando a última foto fica pronta?",
+          "A impressora faz uma foto por vez. A segunda só começa quando a primeira acaba.",
+          "B imprimiu de 0 a 4 segundos. A esperou e imprimiu de 4 a 8. Duas máquinas ajudam pouco quando dividem uma impressora só."
+        ],
+        [
+          "Juntar as partes",
+          "Duas máquinas aplicaram o filtro no vídeo do foguete. As partes ficaram prontas fora de ordem. Monte o vídeo com o filtro, da parte 1 à parte 4.",
+          "O número diz o lugar de cada parte no vídeo. Veja também se a parte já tem o filtro.",
+          "O número recompôs o vídeo. Não importa qual máquina acabou primeiro."
+        ]
+      ],
+      "exemplos": [
+        "Exemplo: lavar 8 copos leva 1 minuto por copo. Uma pessoa leva 8 minutos. Duas pessoas, com 4 copos cada uma, levam 4 minutos.",
+        "Exemplo: duas pessoas querem o mesmo micro-ondas por 3 minutos. A segunda espera 3 minutos, e a comida dela fica pronta no minuto 6.",
+        "Exemplo: quatro pessoas copiaram uma história, uma página cada. A página 3 ficou pronta antes, mas vai para o terceiro lugar."
+      ],
+      "telas": [
+        {
+          "desenho": "fotos",
+          "acao": "Executar",
+          "passos": 6,
+          "grupos": [
+            {
+              "nome": "Uma máquina sozinha",
+              "opcoes": ["8 segundos", "12 segundos", "3 segundos"],
+              "certa": 1,
+              "enganos": [
+                "8 é 6 mais 2. São 6 fotos, e cada uma leva 2 segundos.",
+                null,
+                "Em 3 segundos a máquina nem acaba a segunda foto."
+              ]
+            },
+            {
+              "nome": "Duas ao mesmo tempo",
+              "opcoes": ["6 segundos", "12 segundos", "24 segundos"],
+              "certa": 0,
+              "enganos": [
+                null,
+                "12 segundos é o tempo de uma máquina com as 6 fotos.",
+                "Com mais uma máquina ajudando, o tempo não aumenta."
+              ]
+            }
+          ]
+        },
+        {
+          "desenho": "impressora",
+          "acao": "Executar",
+          "passos": 2,
+          "ritmo": 700,
+          "grupos": [
+            {
+              "nome": "Quem espera?",
+              "opcoes": ["A máquina A", "A máquina B", "Nenhuma"],
+              "certa": 0,
+              "enganos": [
+                null,
+                "O pedido de B chegou primeiro à impressora.",
+                "A impressora só faz uma foto por vez, e chegaram dois pedidos."
+              ]
+            },
+            {
+              "nome": "A última foto fica pronta em…",
+              "opcoes": ["4 segundos", "6 segundos", "8 segundos"],
+              "certa": 2,
+              "enganos": [
+                "Aos 4 segundos só a primeira foto está pronta.",
+                "A segunda foto começa aos 4 segundos e também leva 4.",
+                null
+              ]
+            }
+          ]
+        },
+        {
+          "desenho": "video",
+          "passos": 4,
+          "ordem": {
+            "titulo": "Vídeo do foguete",
+            "vaga": "Escolha uma parte",
+            "fichas": [
+              "Parte 3 · máquina B",
+              "Parte 1 · máquina A",
+              "Parte 2 · sem o filtro",
+              "Parte 4 · máquina B",
+              "Parte 2 · máquina A"
+            ],
+            "certa": [1, 4, 0, 3],
+            "intrusos": {
+              "2": "Esta parte 2 ainda não passou pelo filtro. As cores mudariam no meio do vídeo."
+            },
+            "enganos": [
+              "O vídeo começou no meio. Nesse lugar entra a parte 1.",
+              "Depois da parte 1, o foguete pulou um pedaço. Nesse lugar entra a parte 2.",
+              "Depois da parte 2, o foguete pulou um pedaço. Nesse lugar entra a parte 3."
+            ]
+          }
+        }
       ]
     }
   ],
@@ -200,13 +473,23 @@
     ],
     [
       "Reconhece urgência e pedido de segredo e procura ajuda em canal oficial independente.",
-      "Experimenta a revogação de uma sessão e a ativação de uma segunda etapa.",
+      "Encerra uma sessão, escolhe uma senha difícil de adivinhar e ativa a segunda etapa.",
       "Testa a proteção diante de uma entrada inesperada e identifica a ajuda adequada."
     ],
     [
       "Distingue crítica a uma ideia de um padrão de humilhação recorrente.",
       "Testa uma resposta acolhedora e verifica seu alcance antes de compartilhar.",
       "Compara propostas, justifica uma decisão e combina apoio com denúncia mediada."
+    ],
+    [
+      "Ordena aparelho, roteador, provedor e servidor no caminho de um pedido.",
+      "Descobre que um endereço errado leva a outro servidor e corrige antes de digitar qualquer dado.",
+      "Compara três testes e localiza a falha no servidor do site."
+    ],
+    [
+      "Calcula 12 segundos para uma máquina e 6 segundos para duas que trabalham ao mesmo tempo.",
+      "Reconhece que duas tarefas disputam a mesma impressora e calcula a espera: a última acaba aos 8 segundos.",
+      "Junta as quatro partes do vídeo pela numeração, mesmo que tenham ficado prontas fora de ordem."
     ]
   ],
   "msg": {
@@ -217,11 +500,11 @@
     "zero": "O rádio está na lista com carga zero. Que saída diferente você pode usar para um código que não existe?",
     "checkDates": "O mapa e a rota estão na pasta. Abra também a outra versão para comparar as datas antes de concluir.",
     "pair": "Você já marcou dois itens. Desmarque um deles para trocar.",
-    "connect": "Comece por Ana. Depois siga uma ligação de cada vez.",
+    "connect": "Comece pela Debinha. Depois siga uma ligação de cada vez.",
     "program": "Confira a ordem dos blocos. Primeiro vem a repetição, depois a comparação e por último a saída.",
     "target": "O destino fica dentro do arquivo. A autoria e a data são informações sobre ele. Confira os dois lugares.",
-    "intro": "Escolha uma das seis atividades da Missão Órbita. Cada atividade tem três rodadas.",
-    "finish": "Você completou as dezoito rodadas da Missão Órbita.",
+    "intro": "Escolha uma atividade da Missão Órbita. Cada uma tem três rodadas.",
+    "finish": "Você completou todas as atividades da Missão Órbita.",
     "run": "Acompanhe o teste.",
     "restart": "Rodada reiniciada. Se foi por engano, toque em Desfazer.",
     "first": "Compare os totais de cima para baixo. Em qual linha eles deixam de ser iguais pela primeira vez?",
@@ -234,7 +517,7 @@
     "code": "Percorra o vetor, compare a ficha e só então mostre a carga. Retire o bloco destacado para revisar.",
     "empty": "A busca por Z9 precisa terminar sem confundir uma ausência com uma carga zero. Confira também o teste de B2.",
     "edge": "Essa ligação não uniu os dois grupos pelos nomes pedidos. Toque novamente nas duas pontas para mudar.",
-    "degree": "Conte as ligações que saem de Caio, incluindo a que você criou.",
+    "degree": "Conte as ligações que saem da Helena, incluindo a que você criou.",
     "jump": "Esses dois nomes não têm uma ligação direta. Continue a partir do último nome do caminho.",
     "short": "Sua mensagem chegou. Há um caminho com menos ligações. Desfaça um passo e procure um atalho.",
     "split": "O desenho continua unido por outro caminho. Teste uma ligação sem desvio.",
@@ -246,18 +529,21 @@
     "help": "Procure ajuda por um canal que você já conhece. Não use contatos nem envie códigos pelo aviso suspeito.",
     "devices": "Compare os aparelhos. O tablet da equipe deve ficar conectado. O acesso desconhecido deve terminar.",
     "factor": "Uma sessão foi encerrada, mas ainda falta ativar a segunda etapa para a próxima entrada.",
-    "deny": "Se a equipe não pediu para entrar, recuse a solicitação. Nunca compartilhe um código de acesso.",
-    "pattern": "Procure a exposição repetida contra Lia. Uma sugestão para melhorar o trabalho tem outro efeito.",
-    "private": "Quem mais receberia o recado? Evite expor Lia ou repassar a imagem.",
-    "care": "A pessoa que sofreu a agressão não tem culpa. Escolha uma mensagem que ofereça ajuda sem fazer cobranças.",
-    "debate": "Escolha um motivo que combine com a ação. Precisamos tanto apoiar Lia quanto interromper a exposição com ajuda.",
-    "safe": "Repassar a imagem expõe Lia outra vez. Busque apoio e use um canal reservado com um adulto.",
+    "deny": "A equipe não pediu para entrar. Se aprovar, outra pessoa entra na conta.",
+    "pattern": "Procure a exposição repetida contra a Debinha. Uma sugestão para melhorar o trabalho tem outro efeito.",
+    "private": "Quem mais receberia o recado? Evite expor a Debinha ou repassar a imagem.",
+    "care": "Deixar para lá não tira a imagem do grupo. Qual mensagem oferece ajuda de verdade?",
+    "debate": "Escolha um motivo que combine com a ação. Precisamos tanto apoiar a Debinha quanto interromper a exposição com ajuda.",
+    "safe": "Repassar a imagem expõe a Debinha outra vez. Busque apoio e use um canal reservado com um adulto.",
     "pause": "Você pode voltar ao mapa a qualquer momento. Se algo assim acontecer, fale com um adulto de confiança.",
     "inspect": "Marque a primeira linha em que os pontos diferem do esperado. Que hipótese explica o resultado?",
-    "ready": "Confira o que aconteceu e compare com a sua previsão."
+    "ready": "Confira o que aconteceu e compare com a sua previsão.",
+    "calado": "A senha pode ter vazado. Se ninguém souber, a pessoa vai tentar entrar de novo.",
+    "senha": "Rex e 2015 estão no perfil público. Quem viu o perfil pode adivinhar essa senha.",
+    "repetida": "Se essa senha vazar no outro jogo, ela também abre esta conta. Procure uma que só exista aqui."
   },
   "voicesChat": [
-    "Eu falaria com Lia em particular para ela ter apoio.",
+    "Eu falaria com a Debinha em particular para ela ter apoio.",
     "Eu pediria ajuda a um adulto para interromper a circulação."
   ],
   "voiceCase": {
@@ -265,14 +551,14 @@
       "Aviso fictício. Você ganhou um item raro! Resgate em um minuto! Envie seu código de acesso. Tema espacial."
     ],
     "15": [
-      "Caso fictício. Lia ficou constrangida e parou de participar do grupo.",
-      "Segunda. Beto sugere aumentar o título do mapa.",
-      "Terça. O grupo espalha uma montagem para ridicularizar Lia.",
-      "Quarta. Mesmo após Lia pedir que parem, a montagem volta com novas piadas.",
+      "Caso fictício. Debinha ficou constrangida e parou de participar do grupo.",
+      "Segunda. Dedé sugere aumentar o título do mapa.",
+      "Terça. O grupo espalha uma montagem para ridicularizar a Debinha.",
+      "Quarta. Mesmo após a Debinha pedir que parem, a montagem volta com novas piadas.",
       "Quinta. A professora abre um canal reservado de apoio."
     ],
     "17": [
-      "Eu falaria com Lia em particular para ela ter apoio.",
+      "Eu falaria com a Debinha em particular para ela ter apoio.",
       "Eu pediria ajuda a um adulto para interromper a circulação."
     ]
   }

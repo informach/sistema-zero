@@ -238,7 +238,7 @@ export const numbersTool: ToolModule = {
       return checked(
         normalized(answer) === normalized(expected),
         expected,
-        `Somar ou subtrair ${s.step} conserva o resto por ${s.step}. O alvo é alcançável exatamente quando alvo − início é múltiplo do passo.`,
+        `Cada passo soma ou tira ${s.step}, então o resto na divisão por ${s.step} nunca muda. De ${s.n} até ${s.other} a diferença é ${Math.abs(s.other - s.n)}: ${modulo(s.other - s.n, s.step) === 0 ? 'dá um número inteiro de passos' : 'não dá um número inteiro de passos'}.`,
         summary,
       )
     }

@@ -12,10 +12,16 @@ import type { FaiscaCardOption, FaiscaGameConfig, FaiscaGameSolution } from './s
  */
 const round = (
   prompt: string,
-  hint: string,
+  /** A dica; com mais de uma parte na rodada, uma lista: a da primeira, a da segunda… */
+  hint: string | readonly string[],
   config: FaiscaGameConfig,
   solution: FaiscaGameSolution,
-): FaiscaCatalogRound => ({ prompt, hints: [hint], config, solution })
+): FaiscaCatalogRound => ({
+  prompt,
+  hints: typeof hint === 'string' ? [hint] : hint,
+  config,
+  solution,
+})
 
 const numbers = (...values: number[]): FaiscaCardOption[] =>
   values.map((value) => ({ kind: 'numero', value }))
@@ -49,10 +55,10 @@ export const EXPLORADOR_M3_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
         { mechanic: 'pesos', answer: 4, explanation: 'Quatro e quatro! Cada saco pesa 4 cubos.' },
       ),
       round(
-        'Um melão pesa o mesmo que três laranjas. Equilibre os dois melões só com laranjas.',
-        'Cada melão vale 3 laranjas. São dois melões.',
+        'Uma melancia pesa o mesmo que três laranjas. Equilibre as duas melancias só com laranjas.',
+        'Cada melancia pesa 3 laranjas. São duas melancias.',
         { mechanic: 'pesos', stage: 'desenho', hidden: 'melao', count: 2, per: 3, basket: 9 },
-        { mechanic: 'pesos', answer: 6, explanation: 'Seis laranjas! Três para cada melão.' },
+        { mechanic: 'pesos', answer: 6, explanation: 'Seis laranjas! Três para cada melancia.' },
       ),
       round(
         'Três bolas iguais pesam o mesmo que 12 cubos. Quanto pesa uma bola?',
@@ -239,7 +245,7 @@ export const EXPLORADOR_M3_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
         {
           mechanic: 'cobrir',
           answer: 1,
-          explanation: 'Isso! A larga tem 7 quadradinhos. A alta tem só 6.',
+          explanation: 'Isso! A laranja tem 7 quadradinhos. A azul tem só 6.',
         },
       ),
       round(
@@ -292,8 +298,11 @@ export const EXPLORADOR_M3_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
         },
       ),
       round(
-        'As casinhas de palitos crescem. Monte a figura 4: toque nos tracejados.',
-        'O quadrado novo usa o palito do vizinho. Quantos palitos ele precisa?',
+        'Cada figura tem um quadrado de palitos a mais. Monte a figura 4: toque nos tracejados.',
+        [
+          'O quadrado novo usa o palito do vizinho. Quantos palitos ele precisa?',
+          'Olhe a tabela: 4, 7, 10. Quantos palitos chegam a cada figura?',
+        ],
         {
           mechanic: 'torres',
           stage: 'desenho',

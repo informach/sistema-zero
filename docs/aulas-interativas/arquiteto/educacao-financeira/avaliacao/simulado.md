@@ -4,200 +4,200 @@ Você pode deixar uma questão em branco e voltar a ela antes de entregar. Consu
 
 ## Questão 1
 
-Uma compra em três parcelas sem juros foi aprovada no cartão. O que registrar no orçamento?
+O PIB de uma cidade cresceu 4% no ano. No mesmo ano, o rio que passa por ela ficou mais poluído. O que dá para concluir?
 
-- A. Uma parcela apenas quando sobra dinheiro.
-- B. O preço total como renda disponível.
-- C. O valor de cada parcela no mês de sua fatura.
-- D. Somente o limite restante do cartão.
-- E. Apenas o valor da primeira parcela.
+- A. A poluição do rio fez o PIB crescer 4%.
+- B. O PIB está errado, porque o rio piorou.
+- C. A produção cresceu, mas o PIB não mede a saúde do rio.
+- D. A produção da cidade caiu por causa da poluição.
+- E. A vida de todas as famílias melhorou 4%.
 
 ## Questão 2
 
-O preço da cesta subiu 8% e o dinheiro guardado cresceu 5% líquidos no mesmo período. O que mudou em relação à cesta?
+A equipe do torneio tem R$ 400. Dos R$ 130 previstos para materiais, metade foi paga hoje. Quanto há em caixa agora?
 
-- A. O poder de compra permaneceu igual.
-- B. O poder de compra subiu 5%.
-- C. O saldo em reais diminuiu.
-- D. A cesta ficou mais barata em reais.
-- E. O dinheiro compra uma fração menor da cesta.
+- A. R$ 65
+- B. R$ 270
+- C. R$ 205
+- D. R$ 465
+- E. R$ 335
 
 ## Questão 3
 
-Na organização de um torneio. A equipe recebeu 400 reais. Dos 130 reais previstos para materiais, metade foi paga agora. Quanto ainda está em caixa antes dos próximos pagamentos?
+O dinheiro guardado de Helena cresceu 5%, já sem os descontos. No mesmo período, a cesta de compras subiu 8%. O que mudou para ela?
 
-- A. R$ 465,00
-- B. R$ 335,00
-- C. R$ 270,00
-- D. R$ 65,00
-- E. R$ 400,00
+- A. A cesta de compras ficou 3% mais barata.
+- B. O dinheiro compra uma parte menor da cesta.
+- C. O dinheiro compra 5% a mais da cesta.
+- D. O dinheiro compra a mesma cesta de antes.
+- E. O saldo em reais diminuiu 3%.
 
 ## Questão 4
 
-Na organização de um torneio. Um fornecedor pede 80 reais à vista. Outro cobra 4 parcelas de 22 reais, sem taxa além das parcelas. Quanto custa a oferta parcelada no total?
+Um gráfico de barras mostra o preço de um tênis: R$ 100 em maio e R$ 110 em junho. O eixo começa em R$ 95, e não em zero. De quantos por cento foi a alta?
 
-- A. R$ 84,00
-- B. R$ 88,00
-- C. R$ 80,00
-- D. R$ 82,00
-- E. R$ 22,00
+- A. 110%
+- B. 10%
+- C. 200%
+- D. 15%
+- E. 9%
 
 ## Questão 5
 
-Na organização de um torneio. Uma cesta que custava 80 reais passou a custar 92 reais. Qual foi o aumento percentual dessa cesta?
+O Copom subiu a meta da Selic de 9% para 10% ao ano. O que tende a acontecer com o crédito?
 
-- A. 15%
-- B. 14%
-- C. 30%
-- D. 20%
-- E. 7,5%
+- A. Os empréstimos novos ficam mais caros.
+- B. Os preços das lojas sobem 1%.
+- C. Todas as dívidas antigas passam a cobrar 10% ao ano.
+- D. Nada muda, porque a Selic só vale para o governo.
+- E. Os empréstimos novos ficam mais baratos.
 
 ## Questão 6
 
-Na organização de um torneio. Uma simulação aplica juros simples de 15% por período a 400 reais durante 4 períodos. Qual é só o total de juros?
+Uma dívida de R$ 400 cresce 15% ao mês, com juros compostos. De quanto ela fica depois de dois meses sem nenhum pagamento?
 
-- A. R$ 240,00
-- B. R$ 180,00
-- C. R$ 640,00
-- D. R$ 0,00
-- E. R$ 60,00
+- A. R$ 529
+- B. R$ 430
+- C. R$ 129
+- D. R$ 460
+- E. R$ 520
 
 ## Questão 7
 
-Na organização de um torneio. Num modelo sem taxas ou aportes, 400 reais rendem 15% de juros compostos por rodada. Qual é o saldo após duas rodadas?
+Um celular custa R$ 1.200 à vista ou 10 parcelas de R$ 132. Quantos por cento o parcelado custa a mais que à vista?
 
-- A. R$ 400,00
-- B. R$ 520,00
-- C. R$ 460,00
-- D. R$ 589,00
-- E. R$ 529,00
+- A. 13,2%
+- B. 9%
+- C. 12%
+- D. 110%
+- E. 10%
 
 ## Questão 8
 
-Na organização de um torneio. O preço de 80 reais sobe 12 reais e depois recebe 15% de desconto sobre o preço novo. Qual é o valor final, arredondado em centavos?
+Um produto de R$ 80 subiu 15%. Depois, a loja deu 15% de desconto sobre o preço novo. Qual é o preço final?
 
-- A. R$ 68,00
-- B. R$ 80,00
-- C. R$ 92,00
+- A. R$ 92
+- B. R$ 68
+- C. R$ 80
 - D. R$ 78,20
-- E. R$ 104,00
+- E. R$ 104
 
 ## Questão 9
 
-Na organização de um torneio. A equipe já separou 130 reais para uma meta de 400 reais. Vai guardar mais 80 reais por mês durante 4 meses. Qual será a diferença entre o total guardado e a meta? Responda com o valor positivo.
+R$ 600 viraram R$ 672 em 4 meses, com juros simples. Qual foi a taxa ao mês?
 
-- A. R$ 0,00
-- B. R$ 80,00
-- C. R$ 400,00
-- D. R$ 130,00
-- E. R$ 50,00
+- A. 12%
+- B. 18%
+- C. 2,7%
+- D. 28%
+- E. 3%
 
 ## Questão 10
 
-Na organização de um torneio. Um pagamento de 400 reais pode ser feito hoje com redução de 15%. Qual é o valor a pagar?
+O saldo de uma aplicação cresceu 21%. No mesmo período, os preços subiram 10%. De quanto foi o ganho real?
 
-- A. R$ 60,00
-- B. R$ 280,00
-- C. R$ 460,00
-- D. R$ 340,00
-- E. R$ 400,00
+- A. 21%
+- B. 2,1%
+- C. 31%
+- D. 10%
+- E. 11%
 
 ## Questão 11
 
-Um título paga 100% do CDI. Se o CDI cair e ficar mais baixo, o que ocorre com o rendimento bruto dos próximos dias, mantida a regra?
+Um CDB paga 100% do CDI. Se o CDI cair, o que ocorre com o rendimento dos próximos dias?
 
-- A. O prazo do título diminui.
-- B. O saldo acumulado volta ao valor inicial.
-- C. A taxa de rendimento acompanha a queda do CDI.
-- D. A taxa fica presa ao CDI do dia da compra.
-- E. O título passa a pagar 100% de lucro.
+- A. Passa a ser pago em outra data.
+- B. Aumenta, para compensar a queda.
+- C. Diminui, acompanhando o CDI.
+- D. O que já rendeu é devolvido.
+- E. Continua igual até o vencimento.
 
 ## Questão 12
 
-Um resgate demora dois dias úteis depois do pedido. O dinheiro precisa chegar até sexta. Sem feriados, em que dia fazer o pedido no máximo, antes do horário de corte?
+O dinheiro de um resgate cai na conta dois dias úteis depois do pedido. Ele precisa chegar até sexta-feira. Sem feriados, qual é o último dia para pedir?
 
 - A. Sexta-feira.
 - B. Quarta-feira.
 - C. Quinta-feira.
-- D. Segunda-feira depois do prazo.
-- E. Sábado.
+- D. Segunda-feira da mesma semana.
+- E. Terça-feira.
 
 ## Questão 13
 
-Uma empresa oferece ações e debêntures comuns sem conversão. Em qual papel a pessoa se torna credora da empresa?
+Uma empresa vende ações e debêntures comuns. Quem se torna credor dela, isto é, empresta dinheiro e tem a receber de volta?
 
-- A. Na debênture.
-- B. Na ação.
-- C. No papel que for vendido primeiro.
-- D. Em ambos, porque foram emitidos pela empresa.
-- E. Em nenhum, porque só um banco pode ter credores.
+- A. Quem compra a debênture.
+- B. Quem compra a ação.
+- C. Quem vende a ação para outra pessoa.
+- D. Quem compra qualquer um dos dois papéis.
+- E. A corretora que vende os papéis.
 
 ## Questão 14
 
-Dois depósitos elegíveis à proteção do FGC estão no mesmo banco. Como conferir se o saldo de uma pessoa cabe no limite por instituição ou conglomerado?
+Helena tem dois CDBs, em dois bancos do mesmo grupo. Como conferir se eles cabem no limite do FGC, de R$ 250 mil por pessoa em cada grupo?
 
-- A. Separar os limites pela cor dos cartões.
-- B. Comparar só as taxas dos depósitos.
-- C. Aplicar um limite separado para cada depósito.
-- D. Contar apenas o depósito mais antigo.
-- E. Somar os créditos elegíveis dessa pessoa no banco e nas demais instituições do mesmo conglomerado.
+- A. Somar os CDBs e as ações que ela tem no banco.
+- B. Comparar a soma com R$ 500 mil, porque são dois bancos.
+- C. Comparar cada CDB com R$ 250 mil.
+- D. Conferir só o CDB de maior valor.
+- E. Somar os dois CDBs e comparar com R$ 250 mil.
 
 ## Questão 15
 
-Um título pode ser vendido antes do vencimento por preço variável. Qual é um risco dessa venda?
+Helena compara duas aplicações de R$ 1.000 pelo mesmo prazo. O CDB rende 10% e paga 20% de imposto sobre o ganho. A LCI rende 8,5% e não paga imposto. Qual deixa mais dinheiro?
 
-- A. Uma venda antecipada garante o valor previsto para o vencimento.
-- B. A venda muda quem emitiu o título.
-- C. Receber menos do que se esperava mesmo que o emissor continue pagando normalmente.
-- D. O prazo contratado deixa de existir para todos.
-- E. Toda queda de preço prova que o emissor deixou de pagar.
+- A. As duas deixam o mesmo.
+- B. O CDB, com R$ 20 a mais.
+- C. A LCI, com R$ 5 a mais.
+- D. O CDB, com R$ 15 a mais.
+- E. A LCI, com R$ 205 a mais.
 
 ## Questão 16
 
-Uma pessoa sacou todo um depósito de poupança antes de completar o primeiro mês. O que acontece com o rendimento desse primeiro período?
+Júlio depositou na poupança em 5 de maio e sacou tudo em 2 de junho. O que ele recebe de rendimento por esse período?
 
-- A. Recebe uma taxa maior por sair antes.
-- B. Recebe o mês inteiro.
-- C. O depósito retirado antes do aniversário não recebe esse rendimento.
-- D. Recebe sempre metade do mês.
-- E. Recebe juros proporcionais a cada hora.
+- A. Nada, porque sacar cedo tem multa.
+- B. Metade do rendimento do mês.
+- C. Nada, porque o depósito não completou o mês.
+- D. O rendimento dos 28 dias em que o dinheiro ficou lá.
+- E. O rendimento de um mês inteiro.
 
 ## Questão 17
 
-Uma pessoa precisa pagar matrícula em data próxima. Um Tesouro Educa+ só iniciará os pagamentos bem depois. O que deve conferir?
+Júlio quer receber uma quantia todo mês, de 2030 a 2034, para pagar uma faculdade. Qual título do Tesouro combina com isso?
 
-- A. Se haverá um pagamento ligado à nota do estudante.
-- B. Se o início e o calendário do fluxo atendem à despesa na data necessária.
-- C. Se a escola aceita o título como se fosse moeda.
-- D. Se todo título paga integralmente no primeiro dia.
-- E. Se o nome do título reserva uma vaga.
+- A. O RendA+ que começa a pagar em 2030.
+- B. O Educa+ que começa a pagar em 2030.
+- C. O Tesouro Selic, porque rende todo dia.
+- D. O Prefixado que vence em 2034.
+- E. O Educa+ que começa a pagar em 2034.
 
 ## Questão 18
 
-Uma bolsa de estudos exige comprovar o pagamento da matrícula em janeiro. O único título disponível vence em março e não permite saída antecipada. Qual é o problema?
+Um título paga R$ 1.100 daqui a um ano. Júlio pagou R$ 1.030 por ele. Depois, os títulos novos iguais passaram a render 10% ao ano. Por quanto o dele deve ser vendido hoje?
 
-- A. O emissor certamente deixará de pagar.
-- B. O título paga a matrícula automaticamente.
-- C. O valor de março vale como pagamento em janeiro.
-- D. O vencimento ocorre depois da data em que o dinheiro é necessário.
-- E. Um prazo maior sempre reduz o valor investido.
+- A. R$ 1.030
+- B. R$ 1.133
+- C. R$ 1.100
+- D. R$ 1.000
+- E. R$ 990
 
 ## Questão 19
 
-Um ETF replica uma cesta de empresas de um único setor. Que risco ainda pode atingir muitas posições ao mesmo tempo?
+Um ETF, fundo que segue um índice, reúne ações de 20 empresas do mesmo setor. O que pode derrubar quase todas de uma vez?
 
-- A. A troca de cartão de quem comprou cotas.
-- B. A mudança de senha de um cotista.
-- C. A data de aniversário de uma conta de poupança.
-- D. Uma mudança de regra que eleve os custos de todo o setor.
-- E. Uma venda feita por uma única loja do bairro.
+- A. A venda de algumas cotas do fundo.
+- B. A falência de uma só empresa.
+- C. A troca de corretora de quem investe.
+- D. Uma regra que encareça todo o setor.
+- E. A alta das ações de outro setor.
 
 ## Questão 20
 
-Um fundo imobiliário recebe aluguéis de um único prédio. Metade das salas fica vazia e os outros contratos continuam iguais. Qual efeito é possível?
+Helena comprou uma ação por R$ 20. Recebeu R$ 1 de dividendo e vendeu a ação por R$ 23. Sem custos, qual foi o resultado?
 
-- A. A receita de aluguéis cair e o valor distribuído diminuir.
-- B. Os cotistas virarem donos diretos de salas específicas.
-- C. O fundo passar a pagar juros fixos.
-- D. O preço da cota dobrar por contrato.
-- E. Os aluguéis das salas vazias ficarem garantidos pela bolsa.
+- A. Ganho de R$ 4.
+- B. Ganho de R$ 1.
+- C. Ganho de R$ 24.
+- D. Ganho de R$ 2.
+- E. Ganho de R$ 3.

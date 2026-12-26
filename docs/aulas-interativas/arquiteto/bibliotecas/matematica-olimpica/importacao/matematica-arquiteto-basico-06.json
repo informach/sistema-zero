@@ -8,7 +8,12 @@
     "slug": "matematica-arquiteto-basico",
     "title": "Matemática · Arquiteto · Básico",
     "description": "25 jogos em cinco áreas. Explore três rodadas, registre seus testes no diário e resolva o desafio final de cada jogo.",
-    "curriculumFramework": null
+    "curriculumFramework": null,
+    "learner": {
+      "title": "Atalhos e Armadilhas",
+      "invitation": "Contas que encurtam o caminho e porcentagens que enganam. Aprenda a ver a diferença.",
+      "label": "Matemática · 1 de 3"
+    }
   },
   "activities": [
     {
@@ -16,12 +21,12 @@
       "key": "mo.arquiteto.divisao-euclidiana.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 159",
-        "description": "Resolver, conferir e explicar uma relação de divisao euclidiana.",
+        "title": "Dez vezes um número sem fim",
+        "description": "Ligar a divisão, a fração e o número decimal que termina ou se repete.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Ligar a divisão, a fração e o número decimal que termina ou se repete.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -36,7 +41,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF08MA05",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mapa do Arquiteto · 4 · Divisão na prática. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -85,10 +97,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é o quociente inteiro de 1045 dividido por 7?",
+                    "prompt": "x = 0,333…, com o 3 sem fim. Quanto é 10x − x?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "10x = 3,333… Compare com x = 0,333…",
+                      "Depois da vírgula, os dois são iguais. O que sobra quando você tira?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -96,10 +108,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 149.0,
+                      "value": 3,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "1045=7×149+2; o resto é menor que sete."
+                      "misreads": [
+                        {
+                          "value": 9,
+                          "feedback": "9 é quantos x sobram: 10x − x = 9x. A pergunta é quanto isso vale."
+                        },
+                        {
+                          "value": 3.3,
+                          "feedback": "A parte depois da vírgula é igual nos dois e some."
+                        },
+                        {
+                          "value": 10,
+                          "feedback": "Você tirou o x e deixou o 10. Use os valores: 3,333… − 0,333…"
+                        },
+                        {
+                          "value": 2.7,
+                          "feedback": "Você parou depois de uma casa. O 3 continua sem fim nos dois."
+                        }
+                      ],
+                      "explanation": "3,333… − 0,333… = 3. Isso é 9x = 3, então x = 3/9 = 1/3."
                     },
                     "representationTools": "math-board"
                   }
@@ -133,7 +162,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Divisao euclidiana",
+              "topic": "Divisão com resto",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -169,12 +198,12 @@
       "key": "mo.arquiteto.divisao-euclidiana.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 160",
-        "description": "Resolver, conferir e explicar uma relação de divisao euclidiana.",
+        "title": "Um 7 que não acaba",
+        "description": "Ligar a divisão, a fração e o número decimal que termina ou se repete.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Ligar a divisão, a fração e o número decimal que termina ou se repete.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -189,7 +218,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF08MA05",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mapa do Arquiteto · 4 · Divisão na prática. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -238,10 +274,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é o quociente inteiro de 1066 dividido por 7?",
+                    "prompt": "Escreva 0,777… como uma fração. O 7 se repete sem fim.",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Chame o número de x. Quanto é 10x − x?",
+                      "9x = 7. Falta dividir por 9."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -249,10 +285,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 152.0,
-                      "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "1066=7×152+2; o resto é menor que sete."
+                      "value": 0.7777777777777778,
+                      "tolerance": 1e-9,
+                      "misreads": [
+                        {
+                          "value": 0.7,
+                          "feedback": "7/10 é 0,7 e termina. Aqui o 7 não acaba."
+                        },
+                        {
+                          "value": 0.77,
+                          "feedback": "77/100 é 0,77 e termina. Aqui o 7 não acaba."
+                        },
+                        {
+                          "value": 7,
+                          "feedback": "7 é quanto vale 9x. Falta dividir por 9."
+                        },
+                        {
+                          "value": 1.2857142857142858,
+                          "feedback": "Você trocou os lugares. O número é menor que 1."
+                        }
+                      ],
+                      "explanation": "10x − x = 7,777… − 0,777… = 7. Então 9x = 7 e x = 7/9."
                     },
                     "representationTools": "math-board"
                   }
@@ -286,7 +339,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Divisao euclidiana",
+              "topic": "Divisão com resto",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -322,12 +375,12 @@
       "key": "mo.arquiteto.divisao-euclidiana.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 161",
-        "description": "Resolver, conferir e explicar uma relação de divisao euclidiana.",
+        "title": "A vigésima casa da dízima",
+        "description": "Ligar a divisão, a fração e o número decimal que termina ou se repete.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Ligar a divisão, a fração e o número decimal que termina ou se repete.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -342,7 +395,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF08MA05",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mapa do Arquiteto · 4 · Divisão na prática. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -391,10 +451,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é o quociente inteiro de 1083 dividido por 7?",
+                    "prompt": "5 ÷ 11 = 0,454545… Qual é o algarismo da 20ª casa depois da vírgula?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "O 4 e o 5 se revezam. Em que casas cai o 4: 1ª, 3ª…?",
+                      "O 4 fica nas casas ímpares, e o 5, nas pares. 20 é o quê?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -402,10 +462,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 154.0,
+                      "value": 5,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "1083=7×154+5; o resto é menor que sete."
+                      "misreads": [
+                        {
+                          "value": 4,
+                          "feedback": "O 4 fica nas casas ímpares. 20 é par."
+                        },
+                        {
+                          "value": 0,
+                          "feedback": "O 0 só aparece antes da vírgula."
+                        },
+                        {
+                          "value": 45,
+                          "feedback": "A pergunta quer um algarismo só."
+                        }
+                      ],
+                      "explanation": "O 4 está nas casas 1, 3, 5… e o 5, nas casas 2, 4, 6… A 20ª casa é par: é o 5."
                     },
                     "representationTools": "math-board"
                   }
@@ -439,7 +512,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Divisao euclidiana",
+              "topic": "Divisão com resto",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -560,10 +633,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Antes de montar, as peças têm, respectivamente, 4, 2, 7, 5 unidades. Quantas unidades há ao todo? Conte todas as camadas.",
+                    "prompt": "Um bloco de 3 × 3 × 2 cubinhos é montado com 4 peças. Três delas têm 4, 2 e 7 cubinhos. Quantos tem a quarta?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Quantos cubinhos tem o bloco inteiro?",
+                      "São 18. As três peças têm 4 + 2 + 7 = 13."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -571,193 +644,25 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 18.0,
+                      "value": 5,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Some as células de cada peça. O alvo completo tem 3×3×2=18 unidades."
-                    },
-                    "representationTools": "math-board",
-                    "figure": {
-                      "kind": "illustration",
-                      "title": "As unidades de cada peça",
-                      "description": "Cada quadradinho desenhado representa uma unidade. As peças estão separadas para contar sem repetir nenhuma.",
-                      "width": 800,
-                      "height": 440,
-                      "elements": [
+                      "misreads": [
                         {
-                          "shape": "text",
-                          "origin": [35, 65],
-                          "text": "Peça 1",
-                          "size": 22,
-                          "color": "ink"
+                          "value": 13,
+                          "feedback": "13 são as três peças juntas. Falta completar 18."
                         },
                         {
-                          "shape": "rect",
-                          "origin": [35, 85],
-                          "width": 25,
-                          "height": 25,
-                          "color": "teal",
-                          "outline": true
+                          "value": 18,
+                          "feedback": "18 é o bloco inteiro."
                         },
                         {
-                          "shape": "rect",
-                          "origin": [63, 85],
-                          "width": 25,
-                          "height": 25,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [91, 85],
-                          "width": 25,
-                          "height": 25,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [119, 85],
-                          "width": 25,
-                          "height": 25,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [290, 65],
-                          "text": "Peça 2",
-                          "size": 22,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [290, 85],
-                          "width": 25,
-                          "height": 25,
-                          "color": "amber",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [318, 85],
-                          "width": 25,
-                          "height": 25,
-                          "color": "amber",
-                          "outline": true
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [545, 65],
-                          "text": "Peça 3",
-                          "size": 22,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [545, 85],
-                          "width": 25,
-                          "height": 25,
-                          "color": "blue",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [573, 85],
-                          "width": 25,
-                          "height": 25,
-                          "color": "blue",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [601, 85],
-                          "width": 25,
-                          "height": 25,
-                          "color": "blue",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [629, 85],
-                          "width": 25,
-                          "height": 25,
-                          "color": "blue",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [657, 85],
-                          "width": 25,
-                          "height": 25,
-                          "color": "blue",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [685, 85],
-                          "width": 25,
-                          "height": 25,
-                          "color": "blue",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [713, 85],
-                          "width": 25,
-                          "height": 25,
-                          "color": "blue",
-                          "outline": true
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [35, 200],
-                          "text": "Peça 4",
-                          "size": 22,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [35, 220],
-                          "width": 25,
-                          "height": 25,
-                          "color": "violet",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [63, 220],
-                          "width": 25,
-                          "height": 25,
-                          "color": "violet",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [91, 220],
-                          "width": 25,
-                          "height": 25,
-                          "color": "violet",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [119, 220],
-                          "width": 25,
-                          "height": 25,
-                          "color": "violet",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [147, 220],
-                          "width": 25,
-                          "height": 25,
-                          "color": "violet",
-                          "outline": true
+                          "value": 8,
+                          "feedback": "3 + 3 + 2 = 8 não é o volume. Multiplique."
                         }
-                      ]
-                    }
+                      ],
+                      "explanation": "3 × 3 × 2 = 18 e 18 − 13 = 5."
+                    },
+                    "representationTools": "math-board"
                   }
                 },
                 "learning": {
@@ -779,11 +684,10 @@
                   "interaction": {
                     "version": 1,
                     "kind": "pieces",
-                    "prompt": "Cubra o alvo com todas as peças, sem sobreposição e sem espaços vazios.",
+                    "prompt": "Encha o bloco com todas as peças, sem deixar buraco e sem uma entrar na outra.",
                     "hints": [
-                      "Procure os cantos e as bordas do alvo.",
-                      "Compare a peça escolhida em outra orientação.",
-                      "Nos sólidos, confira também uma vista diferente antes de concluir."
+                      "Comece pela peça de 7 cubinhos. Ela é a mais difícil de encaixar.",
+                      "Se uma peça não couber, gire ou tombe. Confira as duas camadas."
                     ],
                     "config": {
                       "challenge": {
@@ -791,7 +695,7 @@
                         "nome": "Montagem 3×3×2",
                         "conhecidoComo": "Oficina de peças do Sistema Zero",
                         "faixa": "c",
-                        "objetivo": "Cubra o alvo com todas as peças, sem sobreposição e sem espaços vazios.",
+                        "objetivo": "Encha o bloco com todas as peças, sem deixar buraco e sem uma entrar na outra.",
                         "tipo": "malha-espaco",
                         "pecas": [
                           {
@@ -880,7 +784,7 @@
                     },
                     "solution": {
                       "engineVersion": "pieces-v1",
-                      "explanation": "A referência é uma solução possível. Qualquer montagem que preencha o alvo, com todas as peças dentro e sem sobreposição, é geometricamente válida.",
+                      "explanation": "Há mais de um jeito de encher o bloco. O seu encheu tudo, sem buraco e sem peça por cima da outra.",
                       "referenceArrangement": {
                         "tipo": "malha",
                         "poses": {
@@ -931,10 +835,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Duas construções diferentes podem ter a mesma vista de frente? Mostre um exemplo e diga qual outra informação ajudaria a distingui-las.",
+                    "prompt": "Dois blocos diferentes podem ser iguais vistos de frente? Conte um exemplo.",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Monte uma fileira de cubos. Ponha outra igual atrás e olhe de frente.",
+                      "De frente não mudou nada. De que lado dá para ver a diferença?"
                     ],
                     "kind": "justification",
                     "config": {
@@ -942,13 +846,13 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "Sim. Uma fileira de dois cubos e duas fileiras idênticas colocadas uma atrás da outra têm a mesma vista frontal de altura um. Uma vista superior ou lateral pode revelar a profundidade.",
+                      "sampleResponse": "Sim. Uma fileira de 2 cubos e duas fileiras iguais, uma atrás da outra, têm a mesma vista de frente. De cima ou de lado, dá para ver a diferença.",
                       "rubric": [
-                        "Constrói ou descreve dois exemplos válidos.",
-                        "Confere a mesma projeção frontal.",
-                        "Aponta uma informação que distingue os exemplos."
+                        "Falei de dois blocos diferentes.",
+                        "Disse que eles são iguais de frente.",
+                        "Disse de que lado dá para ver a diferença."
                       ],
-                      "explanation": "Sim. Uma fileira de dois cubos e duas fileiras idênticas colocadas uma atrás da outra têm a mesma vista frontal de altura um. Uma vista superior ou lateral pode revelar a profundidade."
+                      "explanation": "Sim. Uma fileira de 2 cubos e duas fileiras iguais, uma atrás da outra, têm a mesma vista de frente. De cima ou de lado, dá para ver a diferença."
                     },
                     "representationTools": "math-board"
                   }

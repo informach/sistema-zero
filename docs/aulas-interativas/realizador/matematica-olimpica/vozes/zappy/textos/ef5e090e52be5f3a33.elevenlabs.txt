@@ -1,0 +1,1 @@
+[engaging, conversational voice] Num quadrado de lado 2, marcam-se 5 pontos, onde você quiser. Mostre que dois deles ficam a uma distância de no máximo raiz de 2.

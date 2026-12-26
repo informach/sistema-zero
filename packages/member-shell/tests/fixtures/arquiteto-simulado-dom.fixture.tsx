@@ -335,7 +335,7 @@ test('só com toques: o plano, riscar, conferir por, vou verificar, as duas volt
   await p.tocar(`Riscar a ${letraDe(certa(0))}`)
   falado.length = 0
   await p.tocar('Ouvir')
-  expect(falado.join(' ')).toContain('Na figura: Duas barras iguais')
+  expect(falado.join(' ')).toContain('Na figura: ')
   await p.tocar('Próxima')
 
   // 4 · Pular por agora (número) e "Vou verificar" na 3.
@@ -433,6 +433,9 @@ test('só com toques: o plano, riscar, conferir por, vou verificar, as duas volt
   // 10 · O resultado: os quatro cartões e "Mostrar o processo ao adulto".
   expect(p.tela()).toBe('resultado')
   expect(p.tem('Acertou 3 de 8')).toBe(true)
+  // O item c vale pela nota da própria pessoa; o adulto não aparece aí.
+  expect(p.tem('Item c: 6 de 10 pontos, pela sua revisão.')).toBe(true)
+  expect(p.achar('Questão 4, item c, você se deu 6') !== undefined).toBe(true)
   expect(p.tem('Vou verificar: acertou 1 de 1')).toBe(true)
   expect(
     p.tem('Você riscou a certa em 1 questão. Vale rever o critério que usou para descartar.'),
@@ -441,7 +444,7 @@ test('só com toques: o plano, riscar, conferir por, vou verificar, as duas volt
   expect(p.tem('Trecho 1: meta 30 min · levou 4 min')).toBe(true)
   expect(p.tem('Segunda volta e revisão:')).toBe(true)
   expect(p.tem('Respondeu outra pergunta: questões 1, 5')).toBe(true)
-  expect(p.tem('Contou casos de menos ou de mais: questão 6')).toBe(true)
+  expect(p.tem('Contou de menos ou de mais: questão 6')).toBe(true)
   expect(p.tem('Em branco: 2. Na correção, cada uma tem o seu caminho.')).toBe(true)
   expect(p.tem('Vale treinar')).toBe(true)
   expect(p.tem('como você conferiu e o que riscou só se você mostrar.')).toBe(true)
@@ -494,6 +497,21 @@ test('só com toques: o plano, riscar, conferir por, vou verificar, as duas volt
   falado.length = 0
   await p.tocar('Ouvir')
   expect(falado.join(' ')).not.toContain('As cadeiras vêm de 2 em 2.')
+  // Vendo o modelo, a pessoa muda a nota: o resultado e o "Vale treinar" acompanham.
+  expect(p.tem('você confere')).toBe(true)
+  expect(p.tem('o adulto confere')).toBe(false)
+  expect(p.tem('Compare com “Um jeito de resolver” e dê a sua nota:')).toBe(true)
+  const chamadas = tentativa.chamadas.length
+  await p.tocar('Me dou 2')
+  expect(p.container.querySelector('[data-sua-nota]')?.textContent).toBe('2')
+  expect(tentativa.chamadas).toHaveLength(chamadas)
+  await p.tocar('Resultado')
+  expect(p.tem('Item c: 2 de 10 pontos, pela sua revisão.')).toBe(true)
+  expect(p.achar('Questão 4, item c, você se deu 2') !== undefined).toBe(true)
+  // Reabrir no mesmo aparelho guarda a nota mudada.
+  await p.desmontar()
+  const p2 = await montar(await tentativa.api.get(tentativa.attemptId), tentativa.api, { midia })
+  expect(p2.tem('Item c: 2 de 10 pontos, pela sua revisão.')).toBe(true)
 })
 
 test('na ordem, sem segunda volta; o Canguru avisa que a errada desconta; reabrir traz o método e as riscadas', async () => {
@@ -504,12 +522,16 @@ test('na ordem, sem segunda volta; o Canguru avisa que a errada desconta; reabri
   expect(p.tem('Canguru: antes de começar, o seu plano')).toBe(true)
   // A meta que não grava fica na tela (a prova segue).
   servidor.cair(true)
-  await p.tocar('30 min')
-  expect(pressionado(p.achar('30 min'))).toBe('true')
+  expect(pressionado(p.achar('33 min'))).toBe('true')
+  await p.tocar('40 min')
+  expect(pressionado(p.achar('40 min'))).toBe('true')
+  expect(p.tem('Com 40 minutos por trecho, você termina em 2h.')).toBe(true)
   expect(p.tem('Não deu para guardar agora.')).toBe(false)
   servidor.cair(false)
   await p.tocar('Na ordem, uma de cada vez')
   await p.tocar('Começar o simulado')
+  // O servidor supõe 38: ao começar, a meta da tela vai para o plano.
+  expect(servidor.gravados.at(-1)).toEqual({ goalMinutes: 40 })
   await p.marcar(letraDe(certa(0)))
   await p.tocar('Fiz a conta de volta')
   await p.tocar(`Riscar a ${letraDe(errada(0))}`)

@@ -484,7 +484,7 @@ function ReportBody({
                 className={school ? 'escola-btn2' : undefined}
                 onClick={() => setAttempt((v) => v + 1)}
               >
-                Tentar novamente
+                Tentar de novo
               </Action>
             </Surface>
           ) : (

@@ -27,5 +27,5 @@
 
 ## No código
 
-- **Parte de:** ExpedicaoMapaBarra e FaiscaGameBar, que viram uma peça só
+- **Peça:** `Barra` e `Placa`, em `packages/ui/src/kids/biblioteca.tsx`
 - **Substitui:** As barras das 8 famílias de biblioteca e a do simulado

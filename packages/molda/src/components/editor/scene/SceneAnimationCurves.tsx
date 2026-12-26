@@ -1,3 +1,4 @@
+import { Caixinha } from '@sistemazero/ui/kids'
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
 import { COPY } from '../../../core/copy'
 import type { Vec3 } from '../../../core/model'
@@ -204,16 +205,14 @@ export function SceneAnimationCurves({
             </Button>
           ))}
         </fieldset>
-        <label className="flex min-h-11 items-center gap-2">
-          <input
-            name="curveZoom"
-            type="checkbox"
-            checked={zoom}
-            disabled={editing.pending || times.length < 2}
-            onChange={(event) => setZoom(event.target.checked)}
-          />
+        <Caixinha
+          name="curveZoom"
+          checked={zoom}
+          disabled={editing.pending || times.length < 2}
+          onChange={(event) => setZoom(event.target.checked)}
+        >
           Ampliar intervalo da pose
-        </label>
+        </Caixinha>
         <span>
           {channel === 'rotation'
             ? 'Graus XYZ'

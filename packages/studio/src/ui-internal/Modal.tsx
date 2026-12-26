@@ -1,9 +1,11 @@
+import { Janela, type PropsDaJanela, usePecasDoKids } from '@sistemazero/ui/kids'
 import type { JSX } from 'react'
 import { type ReactNode, useEffect, useId, useRef } from 'react'
 import { createPortal } from 'react-dom'
 import { useStudioPortalContainer } from '../studio/portal-container'
 import { useStudioSheets } from '../studio/sheet-context'
 import { StudioThemeScope } from '../studio/theme'
+import { Button } from './Button'
 import { cn } from './cn'
 
 export interface ModalProps {
@@ -12,17 +14,55 @@ export interface ModalProps {
   title: string
   children: ReactNode
   footer?: ReactNode
+  /** O pé que só fecha: no Kids quem fecha é o X da janela, e este botão não aparece. */
+  closeLabel?: string
+  /** Fora do Kids: a largura da janela. */
   className?: string
+  /** No Kids: o que a peça do design system pede (largura, frase, figura, ouvir). */
+  kids?: Pick<
+    PropsDaJanela,
+    'aEsquerda' | 'largura' | 'frase' | 'figura' | 'figuraEhZappy' | 'ouvir' | 'presa'
+  >
 }
 
-export function Modal({
+/** Uma janela do Estúdio. No Kids é a `Janela` do design system. */
+export function Modal(props: ModalProps): JSX.Element | null {
+  const kids = usePecasDoKids()
+  if (!props.open) return null
+  return kids ? <JanelaDoKids {...props} /> : <JanelaDoEstudio {...props} />
+}
+
+function JanelaDoKids({ title, onClose, children, footer, kids }: ModalProps): JSX.Element {
+  const portalContainer = useStudioPortalContainer()
+  return createPortal(
+    <StudioThemeScope>
+      {/* Fora da raiz do Estúdio (portal), as folhas do Kids precisam da marca de novo. */}
+      <div data-sz-kids="" className="contents">
+        <Janela titulo={title} onFechar={onClose} soPede acoes={footer} largura="larga" {...kids}>
+          {children}
+        </Janela>
+      </div>
+    </StudioThemeScope>,
+    portalContainer ?? document.body,
+  )
+}
+
+function JanelaDoEstudio({
   open,
   onClose,
   title,
   children,
   footer,
+  closeLabel,
   className,
-}: ModalProps): JSX.Element | null {
+}: ModalProps): JSX.Element {
+  const pe =
+    footer ??
+    (closeLabel ? (
+      <Button variant="ghost" size="sm" onClick={onClose}>
+        {closeLabel}
+      </Button>
+    ) : null)
   const titleId = useId()
   const dialogRef = useRef<HTMLDialogElement | null>(null)
   const portalContainer = useStudioPortalContainer()
@@ -49,7 +89,6 @@ export function Modal({
     }
   }, [open])
 
-  if (!open) return null
   // Portala para fora do root do <Studio> — o StudioThemeScope reaplica o
   // [data-sz-theme] para os tokens de cor valerem dentro do modal.
   return createPortal(
@@ -99,9 +138,9 @@ export function Modal({
           <div className="min-h-0 flex-1 overflow-y-auto px-5 py-4 text-sm text-sz-fg-soft">
             {children}
           </div>
-          {footer && (
+          {pe && (
             <footer className="flex shrink-0 justify-end gap-2 border-t border-sz-border px-5 py-3.5">
-              {footer}
+              {pe}
             </footer>
           )}
         </div>

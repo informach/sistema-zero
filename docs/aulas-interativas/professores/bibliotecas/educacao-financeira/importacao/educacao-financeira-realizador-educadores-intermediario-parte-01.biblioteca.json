@@ -6,9 +6,14 @@
   "contentVersion": 2,
   "library": {
     "slug": "educacao-financeira-realizador-educadores-intermediario",
-    "title": "Educação financeira • Educadores • intermediario",
+    "title": "Educação financeira • Educadores • Intermediário",
     "description": "Autoria Sistema Zero. Preparação e retomadas com dificuldade relativa à faixa. Importação cria rascunhos; publicação é uma etapa distinta.",
-    "curriculumFramework": null
+    "curriculumFramework": null,
+    "learner": {
+      "title": "Ler o Erro da Turma",
+      "invitation": "Diagnosticar, mediar sem entregar a resposta e corrigir por relações.",
+      "label": "Para quem ensina · 2 de 3"
+    }
   },
   "activities": [
     {

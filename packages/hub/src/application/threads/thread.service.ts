@@ -1,6 +1,6 @@
 import { CREATOR_CLUB_SLUGS, CREATOR_SHOWCASE_SLUGS } from '@sistemazero/core/creations'
 import type { InstitutionGrade } from '@sistemazero/core/institutions'
-import { ehFraseDoMural } from '@sistemazero/core/mural/frases'
+import { ehFraseDoMural, frasesDoMural } from '@sistemazero/core/mural/frases'
 import {
   type PrimeiroComentarioDoPost,
   trechoDoComentario,
@@ -177,13 +177,21 @@ export class ThreadService {
   }
 
   /**
-   * Mural do Explorador (7 e 8 anos): o elogio é uma frase pronta. O texto livre num jogo do Mural
-   * é recusado aqui, e não só escondido na tela. A conversa do Clube continua livre.
+   * Mural da Faísca e do Explorador: o elogio é uma frase pronta. O texto livre num jogo do Mural é
+   * recusado aqui, e não só escondido na tela. A conversa do Clube, no Explorador, continua livre.
    */
   private async assertFraseDoMural(actor: Actor, space: Space, thread: Thread, body: string) {
-    if (actor.privileged || !thread.isShowcase || ehFraseDoMural(body)) return
-    if ((await this.access.socialBand(actor, space)) === 'explorador')
+    if (actor.privileged || !thread.isShowcase) return
+    const band = await this.access.socialBand(actor, space)
+    if (frasesDoMural(band) && !ehFraseDoMural(body, band))
       throw new PostingNotAllowedError('No Mural, escolha uma das frases prontas.')
+  }
+
+  /** A Faísca ainda está aprendendo a ler: nela não existe conversa escrita em lugar nenhum. */
+  private async assertPodeEscrever(actor: Actor, space: Space) {
+    if (actor.privileged) return
+    if ((await this.access.socialBand(actor, space)) === 'faisca')
+      throw new PostingNotAllowedError('Nesta faixa a conversa é com as frases prontas do Mural.')
   }
 
   /** Só um jogo de vitrine ainda visível pode ser citado; nunca um id arbitrário. */
@@ -342,6 +350,7 @@ export class ThreadService {
     if (channel.postingPolicy === 'staff_only' && !actor.privileged) {
       throw new PostingNotAllowedError('Apenas a equipe pode publicar neste canal')
     }
+    await this.assertPodeEscrever(actor, space)
     const title = cmd.title.trim()
     const body = cmd.body.trim()
     if (!title || title.length > MAX_TITLE || body.length > MAX_BODY) {
@@ -674,6 +683,7 @@ export class ThreadService {
     }
     const body = cmd.body.trim()
     if (!body || body.length > MAX_BODY) throw new PostingNotAllowedError('Conteúdo inválido')
+    if (!thread.isShowcase) await this.assertPodeEscrever(actor, space)
     await this.assertFraseDoMural(actor, space, thread, body)
     const playId = thread.isShowcase ? null : await this.jogoCitavel(actor, space, cmd.playId)
     assertCommunityAttachments(space, cmd.attachmentIds)

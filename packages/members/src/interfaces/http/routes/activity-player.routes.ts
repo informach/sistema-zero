@@ -138,8 +138,17 @@ export function activityPlayerRoutes(deps: ActivityPlayerRoutesDeps) {
       // ── Tentativas ────────────────────────────────────────────────────────────────────
       .get(
         '/members/activity-attempts',
-        ({ headers, query }) => deps.attempts.list(learner(headers), query.activityId),
-        { query: t.Object({ activityId: t.Optional(Uuid) }, { additionalProperties: false }) },
+        ({ headers, query }) => {
+          if (!query.history) return deps.attempts.list(learner(headers), query.activityId)
+          if (!query.activityId) throw new ValidationError('Escolha uma atividade.')
+          return deps.attempts.history(learner(headers), query.activityId)
+        },
+        {
+          query: t.Object(
+            { activityId: t.Optional(Uuid), history: t.Optional(t.Literal('true')) },
+            { additionalProperties: false },
+          ),
+        },
       )
       .post(
         '/members/activity-attempts',

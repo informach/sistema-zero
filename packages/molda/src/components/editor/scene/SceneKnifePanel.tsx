@@ -1,3 +1,4 @@
+import { Caixinha } from '@sistemazero/ui/kids'
 import { Check, Undo2 } from '../../ui/icons'
 import { ComponentButton, ComponentPage } from './SceneComponentPanel'
 import { SceneLoopCutControls } from './SceneLoopCutControls'
@@ -86,16 +87,13 @@ export function SceneKnifePanel({ workshop }: { workshop: ReturnType<typeof useS
             <ComponentButton icon={Undo2} disabled={!count} onClick={knife.back}>
               Corrigir último ponto
             </ComponentButton>
-            <label className="flex min-h-11 items-center gap-2 text-sm font-bold">
-              <input
-                type="checkbox"
-                name="knifeMidpoint"
-                className="size-5 accent-mld-accent"
-                checked={knife.midpoint}
-                onChange={(event) => knife.setMidpoint(event.target.checked)}
-              />
+            <Caixinha
+              name="knifeMidpoint"
+              checked={knife.midpoint}
+              onChange={(event) => knife.setMidpoint(event.target.checked)}
+            >
               Grudar no meio das linhas
-            </label>
+            </Caixinha>
           </>
         )}
         {!knife.owner && !knife.error && (

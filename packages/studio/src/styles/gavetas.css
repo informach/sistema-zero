@@ -1,0 +1,245 @@
+/*
+ * As gavetas dos blocos no Kids, do Construtor ao Realizador: coluna branca, quadradinho na cor da
+ * gaveta com o desenho dela, o nome e a seta de quem tem gavetas dentro. No Explorador e na Faísca as
+ * gavetas são as da Cena Viva (`cena-viva/faisca.ts`).
+ *
+ * Fora de `@layer`: o CSS que o Blockly injeta não tem camada e venceria. A cor e o desenho chegam
+ * em cada linha por `blockly/drawerCategory.ts`.
+ */
+[data-sz-kids]:not([data-sz-explorador]) .blocklyToolbox {
+  border-right: 2px solid var(--sz-line);
+  background: var(--sz-card);
+  font-family: var(--font-family-sans);
+}
+[data-sz-kids]:not([data-sz-explorador]) [data-sz-toolbox-layout="vertical"] .blocklyToolbox {
+  min-width: 14.5rem;
+}
+[data-band="construtor"] [data-sz-kids] [data-sz-toolbox-layout="vertical"] .blocklyToolbox {
+  min-width: 15.75rem;
+}
+[data-band="inventor"] [data-sz-kids] [data-sz-toolbox-layout="vertical"] .blocklyToolbox {
+  min-width: 15.25rem;
+}
+[data-sz-kids]:not([data-sz-explorador]) .blocklyToolbox .blocklyToolboxCategoryGroup {
+  padding: 0 0 0 0.75rem;
+}
+[data-sz-kids]:not([data-sz-explorador]) .blocklyToolbox > .blocklyToolboxCategoryGroup {
+  padding: calc(var(--fx-vao) * 0.5) 0.75rem;
+}
+[data-sz-kids]:not([data-sz-explorador])
+  .blocklyToolbox
+  .blocklyToolboxCategoryGroup
+  .blocklyToolboxCategory[data-sz-gaveta] {
+  display: flex;
+  align-items: center;
+  /* biome-ignore lint/complexity/noImportantStyles: o Blockly escreve o recuo e a altura de cada nível inline. */
+  height: auto !important;
+  min-height: max(2.75rem, var(--fx-toque));
+  margin: 0 0 calc(var(--fx-vao) * 0.2);
+  /* biome-ignore lint/complexity/noImportantStyles: idem. */
+  padding: 0.25rem 0.5rem !important;
+  /* biome-ignore lint/complexity/noImportantStyles: a barra colorida do Blockly é inline; aqui a cor vai no quadradinho. */
+  border: 0 !important;
+  border-radius: var(--fx-raio);
+  /* biome-ignore lint/complexity/noImportantStyles: o Blockly pinta a escolhida inline com a cor da gaveta. */
+  background: transparent !important;
+  color: var(--sz-ink);
+}
+[data-sz-kids]:not([data-sz-explorador])
+  .blocklyToolbox
+  .blocklyToolboxCategoryGroup
+  .blocklyToolboxCategory[data-sz-gaveta]:hover {
+  /* biome-ignore lint/complexity/noImportantStyles: vence o transparente aqui de cima. */
+  background: var(--sz-ground) !important;
+  transform: none;
+}
+[data-sz-kids]:not([data-sz-explorador])
+  .blocklyToolbox
+  .blocklyToolboxCategoryGroup
+  .blocklyToolboxCategory[data-sz-gaveta].blocklyToolboxSelected {
+  /* biome-ignore lint/complexity/noImportantStyles: o Blockly pinta a escolhida inline com a cor da gaveta. */
+  background: var(--kz-acao-suave) !important;
+}
+[data-sz-kids]:not([data-sz-explorador])
+  .blocklyToolboxCategory[data-sz-gaveta]
+  > .blocklyTreeRowContentContainer {
+  /* biome-ignore lint/complexity/noImportantStyles: a busca escreve o alinhamento inline. */
+  display: flex !important;
+  flex: 1;
+  align-items: center;
+  min-width: 0;
+}
+/* O quadradinho na cor da gaveta, com o desenho branco. */
+[data-sz-kids]:not([data-sz-explorador]) .blocklyToolboxCategory[data-sz-gaveta]::before,
+[data-sz-kids]:not([data-sz-explorador]) .blocklyToolboxCategory[data-sz-gaveta]::after {
+  content: "";
+  flex: none;
+  width: 2rem;
+  height: 2rem;
+}
+[data-sz-kids]:not([data-sz-explorador]) .blocklyToolboxCategory[data-sz-gaveta]::before {
+  border-radius: 0.5625rem;
+  background: color-mix(in oklab, var(--sz-gaveta-cor) 86%, black);
+}
+[data-sz-kids]:not([data-sz-explorador]) .blocklyToolboxCategory[data-sz-gaveta]::after {
+  order: -1;
+  margin-right: -2rem;
+  z-index: 1;
+  background: #ffffff;
+  -webkit-mask: var(--sz-gaveta-desenho) center / 1.1875rem no-repeat;
+  mask: var(--sz-gaveta-desenho) center / 1.1875rem no-repeat;
+}
+/* As gavetas de dentro: só a cor, menor. */
+[data-sz-kids]:not([data-sz-explorador])
+  .blocklyToolboxCategoryGroup
+  .blocklyToolboxCategoryGroup
+  .blocklyToolboxCategory[data-sz-gaveta]::before {
+  width: 1rem;
+  height: 1rem;
+  border-radius: 0.3125rem;
+}
+[data-sz-kids]:not([data-sz-explorador])
+  .blocklyToolboxCategoryGroup
+  .blocklyToolboxCategoryGroup
+  .blocklyToolboxCategory[data-sz-gaveta]::after {
+  content: none;
+}
+[data-sz-kids]:not([data-sz-explorador])
+  .blocklyToolbox
+  .blocklyToolboxCategory
+  .blocklyToolboxCategoryLabel {
+  flex: 1;
+  min-width: 0;
+  padding: 0 0 0 0.625rem;
+  color: var(--sz-ink);
+  font-family: var(--font-family-sans);
+  font-size: calc(var(--fx-letra) * 0.94);
+  font-weight: 900;
+  line-height: 1.15;
+  text-shadow: none;
+  white-space: normal;
+}
+[data-sz-kids]:not([data-sz-explorador]) .sz-gaveta-emoji {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+[data-sz-kids]:not([data-sz-explorador]) .sz-cat-icon::before {
+  content: none;
+}
+/* A seta de quem tem gavetas dentro, à direita. */
+[data-sz-kids]:not([data-sz-explorador]) .blocklyToolbox .blocklyToolboxCategoryIcon {
+  order: 1;
+  flex: none;
+  width: 1.125rem;
+  height: 1.125rem;
+  opacity: 1;
+}
+[data-sz-kids]:not([data-sz-explorador]) .blocklyToolbox .blocklyToolboxCategoryIconNone {
+  display: none;
+}
+/* "Mais blocos": um botão branco, de fora a fora. */
+[data-sz-kids]:not([data-sz-explorador]) .sz-more-blocks-row {
+  padding: 0.25rem 0 0.75rem;
+}
+[data-sz-kids]:not([data-sz-explorador]) .sz-more-blocks {
+  justify-content: center;
+  min-height: max(2.75rem, var(--fx-toque));
+  border: 0;
+  border-radius: var(--fx-raio);
+  background: var(--sz-card);
+  box-shadow:
+    0 0 0 var(--fx-contorno) var(--sz-line),
+    0 var(--fx-relevo) 0 var(--fx-contorno) var(--sz-card-step);
+  color: var(--sz-ink);
+  font-family: inherit;
+  font-size: calc(var(--fx-letra) * 0.94);
+  font-weight: 900;
+}
+[data-sz-kids]:not([data-sz-explorador]) .sz-more-blocks:focus-visible {
+  outline: 3px solid var(--sz-ink);
+  outline-offset: 3px;
+}
+
+/* ── O desenho de cada gaveta (lucide) ── */
+[data-sz-gaveta="search"] {
+  --sz-gaveta-desenho: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m21 21-4.34-4.34'/%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3C/svg%3E");
+}
+[data-sz-gaveta="areas"] {
+  --sz-gaveta-desenho: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z'/%3E%3Cpath d='M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12'/%3E%3Cpath d='M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17'/%3E%3C/svg%3E");
+}
+[data-sz-gaveta="mine"] {
+  --sz-gaveta-desenho: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='8' width='18' height='4' rx='1'/%3E%3Cpath d='M12 8v13'/%3E%3Cpath d='M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7'/%3E%3Cpath d='M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5'/%3E%3C/svg%3E");
+}
+[data-sz-gaveta="brain"] {
+  --sz-gaveta-desenho: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 20v2'/%3E%3Cpath d='M12 2v2'/%3E%3Cpath d='M17 20v2'/%3E%3Cpath d='M17 2v2'/%3E%3Cpath d='M2 12h2'/%3E%3Cpath d='M2 17h2'/%3E%3Cpath d='M2 7h2'/%3E%3Cpath d='M20 12h2'/%3E%3Cpath d='M20 17h2'/%3E%3Cpath d='M20 7h2'/%3E%3Cpath d='M7 20v2'/%3E%3Cpath d='M7 2v2'/%3E%3Crect x='4' y='4' width='16' height='16' rx='2'/%3E%3Crect x='8' y='8' width='8' height='8' rx='1'/%3E%3C/svg%3E");
+}
+[data-sz-gaveta="sound"] {
+  --sz-gaveta-desenho: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z'/%3E%3Cpath d='M16 9a5 5 0 0 1 0 6'/%3E%3Cpath d='M19.364 18.364a9 9 0 0 0 0-12.728'/%3E%3C/svg%3E");
+}
+[data-sz-gaveta="game"] {
+  --sz-gaveta-desenho: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cline x1='6' x2='10' y1='11' y2='11'/%3E%3Cline x1='8' x2='8' y1='9' y2='13'/%3E%3Cline x1='15' x2='15.01' y1='12' y2='12'/%3E%3Cline x1='18' x2='18.01' y1='10' y2='10'/%3E%3Cpath d='M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z'/%3E%3C/svg%3E");
+}
+[data-sz-gaveta="cube"] {
+  --sz-gaveta-desenho: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z'/%3E%3Cpath d='m3.3 7 8.7 5 8.7-5'/%3E%3Cpath d='M12 22V12'/%3E%3C/svg%3E");
+}
+[data-sz-gaveta="world"] {
+  --sz-gaveta-desenho: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20'/%3E%3Cpath d='M2 12h20'/%3E%3C/svg%3E");
+}
+[data-sz-gaveta="players"] {
+  --sz-gaveta-desenho: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2'/%3E%3Cpath d='M16 3.128a4 4 0 0 1 0 7.744'/%3E%3Cpath d='M22 21v-2a4 4 0 0 0-3-3.87'/%3E%3Ccircle cx='9' cy='7' r='4'/%3E%3C/svg%3E");
+}
+[data-sz-gaveta="page"] {
+  --sz-gaveta-desenho: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z'/%3E%3Cpath d='M14 2v4a2 2 0 0 0 2 2h4'/%3E%3Cpath d='M10 9H8'/%3E%3Cpath d='M16 13H8'/%3E%3Cpath d='M16 17H8'/%3E%3C/svg%3E");
+}
+[data-sz-gaveta="style"] {
+  --sz-gaveta-desenho: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z'/%3E%3Ccircle cx='13.5' cy='6.5' r='.5' fill='black'/%3E%3Ccircle cx='17.5' cy='10.5' r='.5' fill='black'/%3E%3Ccircle cx='6.5' cy='12.5' r='.5' fill='black'/%3E%3Ccircle cx='8.5' cy='7.5' r='.5' fill='black'/%3E%3C/svg%3E");
+}
+[data-sz-gaveta="shapes"] {
+  --sz-gaveta-desenho: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8.3 10a.7.7 0 0 1-.626-1.079L11.4 3a.7.7 0 0 1 1.198-.043L16.3 8.9a.7.7 0 0 1-.572 1.1Z'/%3E%3Crect x='3' y='14' width='7' height='7' rx='1'/%3E%3Ccircle cx='17.5' cy='17.5' r='3.5'/%3E%3C/svg%3E");
+}
+[data-sz-gaveta="paint"] {
+  --sz-gaveta-desenho: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m11 10 3 3'/%3E%3Cpath d='M6.5 21A3.5 3.5 0 1 0 3 17.5a2.62 2.62 0 0 1-.708 1.792A1 1 0 0 0 3 21z'/%3E%3Cpath d='M9.969 17.031 21.378 5.624a1 1 0 0 0-3.002-3.002L6.967 14.031'/%3E%3C/svg%3E");
+}
+[data-sz-gaveta="scene"] {
+  --sz-gaveta-desenho: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3Z'/%3E%3Cpath d='m6.2 5.3 3.1 3.9'/%3E%3Cpath d='m12.4 3.4 3.1 4'/%3E%3Cpath d='M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z'/%3E%3C/svg%3E");
+}
+[data-sz-gaveta="code"] {
+  --sz-gaveta-desenho: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m16 18 6-6-6-6'/%3E%3Cpath d='m8 6-6 6 6 6'/%3E%3C/svg%3E");
+}
+[data-sz-gaveta="blocks"] {
+  --sz-gaveta-desenho: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15.39 4.39a1 1 0 0 0 1.68-.474 2.5 2.5 0 1 1 3.014 3.015 1 1 0 0 0-.474 1.68l1.683 1.682a2.414 2.414 0 0 1 0 3.414L19.61 15.39a1 1 0 0 1-1.68-.474 2.5 2.5 0 1 0-3.014 3.015 1 1 0 0 1 .474 1.68l-1.683 1.682a2.414 2.414 0 0 1-3.414 0L8.61 19.61a1 1 0 0 0-1.68.474 2.5 2.5 0 1 1-3.014-3.015 1 1 0 0 0 .474-1.68l-1.683-1.682a2.414 2.414 0 0 1 0-3.414L4.39 8.61a1 1 0 0 1 1.68.474 2.5 2.5 0 1 0 3.014-3.015 1 1 0 0 1-.474-1.68l1.683-1.682a2.414 2.414 0 0 1 3.414 0z'/%3E%3C/svg%3E");
+}
+
+/* A gaveta aberta: o nome e o Fechar em cima dos blocos dela (`components/blocks/AltoDaGaveta`). */
+[data-sz-kids]:not([data-sz-explorador]) {
+  --sz-gaveta-fundo: color-mix(in oklab, var(--sz-line) 60%, var(--sz-ground));
+}
+[data-sz-kids]:not([data-sz-explorador]) .blocklyFlyoutBackground {
+  /* biome-ignore lint/complexity/noImportantStyles: o tema do Blockly escreve a cor inline. */
+  fill: var(--sz-gaveta-fundo) !important;
+  fill-opacity: 1;
+}
+.sz-alto-da-gaveta {
+  position: absolute;
+  /* Por cima da gaveta do Blockly (20) e embaixo da paleta (70). */
+  z-index: 25;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--fx-vao);
+  box-sizing: border-box;
+  padding: calc(var(--fx-vao) * 0.6) calc(var(--fx-vao) * 0.7);
+  background: var(--sz-gaveta-fundo);
+  color: var(--sz-ink);
+}
+.sz-alto-da-gaveta > b {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

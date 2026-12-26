@@ -1,11 +1,11 @@
 'use client'
 import type { LiveWorkspaceView } from '@sistemazero/core/live'
-import { Button } from '@sistemazero/ui'
 import { ArrowLeft } from 'lucide-react'
 import Link from 'next/link'
 import { useEffect, useState } from 'react'
 import { liveRequest, resolveLiveDeviceId } from '../../lib/live/client'
 import { EsperaDaFaixa } from '../estados/estados-da-faixa'
+import { DeNovo } from './de-novo'
 import { LiveContinuedWorkspace } from './live-workspace'
 
 export function LiveContinuedCreation({ workspaceId }: { workspaceId: string }) {
@@ -52,9 +52,7 @@ export function LiveContinuedCreation({ workspaceId }: { workspaceId: string }) 
       {error ? (
         <div role="alert" className="rounded-xl border p-4">
           <p>{error}</p>
-          <Button variant="outline" className="mt-2" onClick={() => setRetry((value) => value + 1)}>
-            Tentar novamente
-          </Button>
+          <DeNovo className="mt-2" onClick={() => setRetry((value) => value + 1)} />
         </div>
       ) : null}
       {workspace && deviceId ? (

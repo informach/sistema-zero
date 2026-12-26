@@ -76,7 +76,7 @@ function restore() {
     [1],
     [1, 2],
     [1, 1],
-    [1, 1],
+    [2, 1],
     [1, 1],
     [1, 1],
     [1, 1],
@@ -95,6 +95,7 @@ function restore() {
     const trial = notebook.labDrafts?.[i]
     if (
       trial &&
+      labConfig[i] &&
       integer(trial.q, labConfig[i][1], labConfig[i][2]) &&
       [26, 30, 35].includes(trial.query)
     ) {
@@ -112,6 +113,11 @@ function restore() {
       (data.stars[i] < 3 && draft.r !== data.stars[i])
     )
       continue
+    if (novas.tem(i)) {
+      const guardado = novas.retomar(i, draft)
+      if (guardado) data.drafts[i] = guardado
+      continue
+    }
     const v = draft.s,
       j = draft.r,
       m = i * 3 + j
@@ -185,6 +191,7 @@ let id = -1,
   keyboard = false,
   studio = null,
   voice = 0
+const teto = games.length * 3
 const total = () => data.stars.reduce((a, b) => a + b, 0),
   row = () => games[id].rounds[r]
 const after = (i) =>
@@ -262,26 +269,33 @@ function speak(...texts) {
   voiceUI(true)
   port.postMessage({ type: 'narrate', id: voice, texts })
 }
-function narration() {
+// Ao abrir a rodada, a fala é curta. O botão Ouvir lê também as alternativas.
+function narration(completa = true) {
   if (modal.open) return [games[id].ask]
   if (id < 0)
     return [
       title,
-      total() === 30 ? msg.finish : msg.intro,
+      total() === teto ? msg.finish : msg.intro,
       games[pendingGame() < 0 ? 0 : pendingGame()].title,
     ]
-  if (tone || say !== row()[1]) return [say]
-  return [row()[0], say, more[mode()]]
+  if (s.won) return fala.ler(row()[1], say)
+  return fala.ler(
+    row()[0],
+    row()[1],
+    more[mode()],
+    completa && fala.opcoes(root.querySelector('.arena')),
+    say,
+  )
 }
 const listen = () =>
   !initial.narracao ? '' : tool('listen', 'Ouvir', 'volume-2', 'sun listen', busy)
 const diaryBtn = () => tool('journal', 'Diário de testes', 'notebook-pen', 'journal', busy)
 const tracks = [
-  ['Sistemas e custo', 'chart-no-axes-column', [0, 1, 2]],
-  ['Dados e experiência', 'shield-check', [3, 4, 5]],
+  ['Sistemas e custo', 'chart-no-axes-column', [0, 1, 2, 10]],
+  ['Dados e experiência', 'shield-check', [3, 4, 5, 11]],
   ['Comunidades digitais', 'panels-top-left', [6, 7, 8, 9]],
 ]
-const color = (i) => (i < 3 ? 0 : i < 6 ? 1 : 2)
+const color = (i) => tracks.findIndex(([, , ids]) => ids.includes(i))
 const heading = (k, t, aside = '') =>
   '<div class="cap">' + icon(k) + '<b>' + t + '</b><small>' + aside + '</small></div>'
 const pad = (n) => String(n).padStart(2, '0')
@@ -305,7 +319,9 @@ function map() {
     btn('exit', 'Voltar à trilha', icon('arrow-left'), 'back') +
     '<div class="title"><small>' +
     label +
-    '</small><h1>Mapa de atividades</h1></div></div>' +
+    '</small><h1>' +
+    title +
+    '</h1></div></div>' +
     btn(
       'open:' + a,
       v + ' ' + games[a].title,
@@ -323,9 +339,11 @@ function map() {
     '<div class="tools"><b class="total">' +
     star(true) +
     total() +
-    ' / 30</b>' +
+    ' / ' +
+    teto +
+    '</b>' +
     diaryBtn() +
-    tool('adult', 'Para o adulto', 'users', 'adult') +
+    tool('adult', 'Sobre esta biblioteca', 'users', 'adult') +
     listen() +
     '</div></header><section class="lanes">' +
     tracks
@@ -405,7 +423,7 @@ function start(state, silent = false) {
   resetUndo = null
   bad = tone = ''
   say = row()[1]
-  s = { ...fresh(), ...state }
+  s = { ...(novas.tem(id) ? novas.estado() : fresh()), ...state }
   restoreFeedback()
   persist()
   render()
@@ -415,7 +433,7 @@ function start(state, silent = false) {
       root.querySelector('.bad:enabled') || (h.offsetHeight ? h : root.querySelector('.back'))
     ).focus()
   }
-  if (!silent && data.auto) speak(...narration())
+  if (!silent && data.auto) speak(...narration(false))
 }
 function render() {
   const prev = document.activeElement?.dataset.go,
@@ -439,14 +457,14 @@ function render() {
     ) +
     '<div class="tools">' +
     diaryBtn() +
-    tool('adult', 'Para o adulto', 'users', 'adult', busy) +
+    tool('adult', 'Sobre esta biblioteca', 'users', 'adult', busy) +
     listen() +
     '</div></header><div class="say">' +
     zap(win ? 'celebrating' : tone ? 'thinking' : 'speaking') +
-    '<div role="status" class="bubble ' +
+    '<div class="bubble ' +
     tone +
     '">' +
-    say +
+    fala.balao(row()[1], say, tone) +
     '</div></div><section class="stage"><div class="stageTitle"><h2 tabindex="-1">' +
     row()[0] +
     '</h2>' +
@@ -454,7 +472,7 @@ function render() {
     (runMode() && (win || s.feedback) && !busy
       ? tool('inspect', 'Passo a passo', 'step-forward', 'traceBtn')
       : '') +
-    tool('lab', 'Simular', 'flask-conical', 'traceBtn', busy) +
+    (labNames[id] ? tool('lab', 'Simular', 'flask-conical', 'traceBtn', busy) : '') +
     '</div>' +
     '</div><div class="arena">' +
     scene() +
@@ -465,13 +483,8 @@ function render() {
           ? m === 14
             ? tool('download', 'Gráfico', 'download')
             : tool('journal', 'Meu diário', 'notebook-pen')
-          : tool(
-              'hint',
-              tone === 'tip' ? (s.feedback ? 'Rever' : 'Tarefa') : 'Dica',
-              tone === 'tip' ? 'clipboard' : 'lightbulb',
-              'sun',
-              busy,
-            ) +
+          : tool('hint', 'Dica', 'lightbulb', 'sun', busy) +
+            tool('exemplo', 'Ver exemplo', 'play', 'recover', busy) +
             (resetUndo
               ? tool('recover', 'Desfazer', 'undo-2', 'recover')
               : btn(
@@ -489,6 +502,7 @@ function render() {
               busy
                 ? 'Executando…'
                 : clue() ||
+                    (novas.tem(id) && novas.acao()) ||
                     (m === 22
                       ? 'Publicar aqui'
                       : m === 23
@@ -504,15 +518,17 @@ function render() {
                 ? 'clock'
                 : clue()
                   ? 'info'
-                  : m === 22
-                    ? 'send'
-                    : m === 23
-                      ? 'refresh-cw'
-                      : runMode()
-                        ? 'play'
-                        : 'check',
+                  : novas.tem(id)
+                    ? novas.icone()
+                    : m === 22
+                      ? 'send'
+                      : m === 23
+                        ? 'refresh-cw'
+                        : runMode()
+                          ? 'play'
+                          : 'check',
               'main',
-              busy || !ready(),
+              busy,
             ))) +
     '</footer>'
   if (pending)
@@ -548,23 +564,26 @@ function tell(t, kind = 'tip', mark = '') {
   tone = kind
   bad = mark
   render()
-  if (data.auto && t !== msg.run) speak(t)
+  if (data.auto && t !== msg.run) speak(...[].concat(t))
 }
+const exemplo = () => games[id].exemplos[r]
+const engano = (t) => fala.engano(id + '.' + r, t, row()[2], exemplo())
 function log(ok, t) {
   data.log.push({ id, r, ok, t, move: describe() })
   data.log = data.log.slice(-80)
   save()
 }
-function fail() {
+function fail(texto, marca) {
   s.feedback = true
   persist()
-  const info = feedback()
+  const info = texto ?? feedback()
   log(false, info)
-  tell(info, 'oops')
+  tell(engano(info), 'oops', marca)
 }
 // As duas cópias da leitura das 17 h são idênticas. Remover qualquer uma
 // delas produz a mesma série. Títulos, anotações e previsões ficam locais.
 function answer(i, j, state) {
+  if (novas.tem(i)) return novas.responder(i, j, state)
   const m = i * 3 + j
   if (sequences[m]) return state.list.map((n) => 'bloco-' + n)
   const selected = state.marked.map((k) => (m === 13 && k === 3 ? 2 : k)).sort()
@@ -628,8 +647,12 @@ function coverage() {
   modal.className = 'matrix'
   modal.setAttribute('aria-label', 'Conferência da BNCC')
   modal.innerHTML =
-    btn('adult', 'Voltar para o adulto', icon('arrow-left') + 'Para o adulto', 'backAdult') +
-    '<p>Abrindo a conferência…</p>'
+    btn(
+      'adult',
+      'Voltar para Sobre esta biblioteca',
+      icon('arrow-left') + 'Sobre esta biblioteca',
+      'backAdult',
+    ) + '<p>Abrindo a conferência…</p>'
   modal.scrollTop = 0
   port.postMessage({ type: 'bncc' })
 }
@@ -723,21 +746,18 @@ function act(cmd) {
   if (k === 'hint') {
     s.helped = true
     persist()
-    if (tone === 'tip') {
-      s.step = s.savedStep || 0
-      restoreFeedback()
-      return tell(say, tone, bad)
-    }
-    s.savedStep = s.step
-    s.step = 0
-    return tell(row()[2])
+    return tell(row()[2], 'tip', bad)
+  }
+  if (k === 'exemplo') {
+    s.helped = true
+    persist()
+    return tell(exemplo(), 'tip', bad)
   }
   if (k === 'check') {
-    if (ready()) {
-      resetUndo = null
-      delete s.feedback
-      check()
-    }
+    if (!ready()) return tell(falta(), 'info')
+    resetUndo = null
+    delete s.feedback
+    check()
     return
   }
 
@@ -788,7 +808,11 @@ function show(mode) {
       label +
       '</small><h2>' +
       title +
-      '</h2><p>15 a 17 anos · 10 atividades · 30 rodadas</p>' +
+      '</h2><p>15 a 17 anos · ' +
+      games.length +
+      ' atividades · ' +
+      teto +
+      ' rodadas</p>' +
       (initial.narracao
         ? '<label><input type="checkbox" ' +
           (data.auto ? 'checked' : '') +
@@ -836,10 +860,10 @@ function show(mode) {
     html = labBody(studio)
   }
   if (mode === 'prize') {
-    const n = review && total() < 30 ? pendingGame() : after(id)
+    const n = review && total() < teto ? pendingGame() : after(id)
     name = review
       ? 'Sua conquista'
-      : total() === 30
+      : total() === teto
         ? 'Cidade em Movimento concluída!'
         : 'Atividade concluída!'
     html =
@@ -852,7 +876,9 @@ function show(mode) {
       games[id].title +
       ' · ' +
       total() +
-      ' de 30 estrelas</p><div class="ask"><b>' +
+      ' de ' +
+      teto +
+      ' estrelas</p><div class="ask"><b>' +
       (id === 4 ? 'Meu gráfico' : 'Desafio para explicar') +
       '</b>' +
       (id === 4 ? '<p>Seu título e sua frase vão aparecer no arquivo.</p>' : '') +
@@ -873,7 +899,7 @@ function show(mode) {
         : '') +
       (review
         ? tool('open:' + id, 'Jogar de novo', 'rotate-ccw', 'extra')
-        : id !== 4
+        : labNames[id] && id !== 4
           ? tool('lab', 'Testar outro caso', 'flask-conical', 'extra')
           : id === 4
             ? ''
@@ -897,7 +923,9 @@ function show(mode) {
       title +
       ' · ' +
       total() +
-      ' de 30 estrelas</small><h2>' +
+      ' de ' +
+      teto +
+      ' estrelas</small><h2>' +
       name +
       '</h2><p>Compare seus testes e anote o que mudou. Evite dados pessoais.</p><label>Atividade<select>' +
       games
@@ -1062,7 +1090,7 @@ function pageOf(i) {
   }
 }
 function saveJournal() {
-  const lines = [label, title, total() + ' de 30 estrelas']
+  const lines = [label, title, total() + ' de ' + teto + ' estrelas']
   games.forEach((v, i) => {
     lines.push('', v.title)
     if (data.notes[i]) lines.push('Anotações', data.notes[i])
@@ -1235,6 +1263,48 @@ const mode = () => id * 3 + r
 
 const bases = { 5: 1, 10: 0 }
 const runMode = () => [1, 2, 3, 4, 5, 6, 7, 8, 10, 13, 25].includes(mode())
+// O que falta para o botão principal agir, com o nome que está na tela.
+function falta() {
+  if (novas.tem(id)) return novas.falta()
+  const m = mode(),
+    n = marks[m] ? marks[m].length - s.marked.length : 0
+  if (sequences[m]) return fala.lugar(s.list.length)
+  if (n)
+    return {
+      0: ['Falta marcar os dados. São dois.', 'Você marcou dados demais. São dois.'],
+      9: ['Falta marcar os exemplos de terra. São três.', 'Você marcou exemplos demais. São três.'],
+      13: ['Falta marcar a linha que deve sair.', 'Você marcou linhas demais. Só uma deve sair.'],
+      24: [
+        'Falta marcar publicações de quem mais escreveu.',
+        'Você marcou publicações demais. Todas são da mesma pessoa?',
+      ],
+    }[m][n > 0 ? 0 : 1]
+  if (m === 14 && s.picks[0] < 0) return 'Falta tocar na barra de maior fluxo.'
+  if (m === 2 && s.seen !== 3)
+    return 'Falta comparar as duas versões. Abra a que você ainda não viu.'
+  if (m === 21 && s.seen !== 3) return 'Falta ler as duas fontes. Abra a que você ainda não leu.'
+  if (m === 25 && s.seen !== 3)
+    return 'Falta comparar as duas regras. Abra a que você ainda não viu.'
+  if (m === 3 && s.walk[0] < 6) return 'Falta avançar a busca direta até achar o 34.'
+  if (m === 3 && s.walk[1] < 2) return 'Falta avançar a busca por metades até achar o 34.'
+  if (m === 11 && !s.view) return 'Falta abrir o aviso de hoje.'
+  if (m === 12 && !s.tried)
+    return s.picks[0] < 0
+      ? 'Falta escolher a fonte para importar.'
+      : s.picks[0]
+        ? 'A enquete não mede passagens por hora. Falta trocar a fonte.'
+        : 'Falta importar o recorte.'
+  if (m === 15 && !s.cycled) return 'Falta avançar o foco até voltar a Ajuda.'
+  if (m === 15 && s.tried !== 3) return 'Falta tocar em Ativar uma vez.'
+  if (m === 17 && s.picks[0] !== 1) return 'Falta incluir Reservar na ordem de foco.'
+  if (m === 17 && s.tried !== 3)
+    return s.tried & 1
+      ? 'Falta fazer uma reserva pelo botão da prévia.'
+      : 'Falta fazer uma reserva com o teclado simulado.'
+  if (m === 19 && !s.view) return 'Falta ler a revisão de Debinha.'
+  if (m === 28 && !s.view) return 'Falta abrir as opções da mensagem.'
+  return fala.grupo(root.querySelector('.arena'), (n) => s.picks[n] >= 0)
+}
 function clue() {
   const m = mode()
   if (marks[m] && s.marked.length > marks[m].length)
@@ -1242,15 +1312,17 @@ function clue() {
   if ([2, 21, 25].includes(m) && s.seen !== 3)
     return m === 21 ? 'Leia as fontes' : 'Compare as duas'
   if (m === 3 && (s.walk[0] < 6 || s.walk[1] < 2)) return 'Avance as buscas'
-  if (m === 11 && !s.view) return 'Abra a vistoria'
+  if (m === 11 && !s.view) return 'Abra o aviso'
   if (m === 12 && !s.tried) return s.picks[0] === 1 ? 'Troque a fonte' : 'Importe a tabela'
-  if (m === 15 && (s.tried !== 3 || !s.cycled)) return 'Teste o foco'
+  if (m === 15 && !s.cycled) return 'Avance o foco até voltar a Ajuda'
+  if (m === 15 && s.tried !== 3) return 'Agora toque em Ativar'
   if (m === 17 && s.tried !== 3) return 'Teste os dois'
   if (m === 19 && !s.view) return 'Leia a revisão'
   if (m === 28 && !s.view) return 'Abra o menu'
   return ''
 }
 function ready() {
+  if (novas.tem(id)) return novas.pronta()
   const m = mode()
   if (clue()) return false
   if (sequences[m]) return s.list.length === 3
@@ -1273,6 +1345,7 @@ function correct() {
   return answers[m].every((v, i) => s.picks[i] === v)
 }
 function move(k, a, b) {
+  if (novas.tem(id)) return novas.mover(k, a, b)
   const m = mode()
   if (k === 'pick') {
     if (m === 17 && a === 0 && s.picks[0] !== b) {
@@ -1299,6 +1372,11 @@ function move(k, a, b) {
     ;[s.list[j], s.list[a]] = [s.list[a], s.list[j]]
   }
   if (k === 'walk') s.walk[a]++
+  // Os botões do quadro também dizem o que falta antes deles.
+  if ((k === 'import' && s.picks[0] !== 0) || (k === 'tap' && s.picks[0] !== 1)) {
+    tell(falta(), 'info')
+    return true
+  }
   if (k === 'import') s.tried = 1
   if (k === 'nextFocus') {
     s.view = (s.view + 1) % (m === 17 && s.picks[0] === 1 ? 3 : 2)
@@ -1400,8 +1478,8 @@ const readings = [
     [145, 236],
   ],
   counts = readings.map(([north, south]) => north + south),
-  names = ['Bia', 'Bia', 'Bia', 'Bia', 'Tom', 'Mel'],
-  rotation = ['Bia', 'Tom', 'Mel', 'Bia', 'Bia', 'Bia']
+  names = ['Debinha', 'Debinha', 'Debinha', 'Debinha', 'Dedé', 'Helena'],
+  rotation = ['Debinha', 'Dedé', 'Helena', 'Debinha', 'Debinha', 'Debinha']
 function bikes(n = 1) {
   return (
     '<div class="cycle"><svg viewBox="0 0 340 98" aria-hidden="true"><path fill="#dbe4ff" d="M0 86V40H25V20H56V67H90V49H140V70H180V26H208V55H230V12H260V47H290V30H325V66H340V86Z"/><path stroke="#9caedb" stroke-width="3" d="M0 87H340"/>' +
@@ -1471,7 +1549,115 @@ function walkLine(i) {
     '</div>'
   )
 }
+// Os desenhos das rodadas descritas no roteiro (`telas`, em `computacao-comum/rodadas.js`).
+const listas = ['lineup', 'supply', 'field', 'vertical']
+const criterios = [
+  ['Rapidez', 10, 5],
+  ['Teclado', 2, 9],
+  ['Privacidade', 5, 8],
+]
+const achados = [
+  'Mapa da cidade: 4 km',
+  'Boletim 12: começou em junho',
+  'Estudo Rota Viva: não existe',
+  'Boletim 12: sem data para terminar',
+]
+const desenhos = {
+  comentarios(s) {
+    return (
+      heading('smartphone', 'Dois apps de avisos') +
+      table(
+        ['', 'App A', 'App B'],
+        s.won
+          ? [
+              ['Tempo para abrir', '2 s', '4 s'],
+              ['Só com o teclado', 'não envia', 'envia'],
+              ['Lista de contatos', 'pede', 'não pede'],
+            ]
+          : [['Comentários', '5', 'nenhum']],
+      ) +
+      note(
+        s.won
+          ? 'Os mesmos três testes, feitos nos dois apps.'
+          : 'Cinco alunos usaram só o app A. Falta decidir o que medir nos dois.',
+        s.won ? 'result' : '',
+      )
+    )
+  },
+  pesos(s) {
+    const peso = (i) => (i === s.sel ? 3 : 1)
+    const soma = (k) => criterios.reduce((n, c, i) => n + peso(i) * c[k], 0)
+    return (
+      heading('scale', 'Notas de 0 a 10') +
+      table(
+        ['Critério', 'Peso', 'App A', 'App B'],
+        [
+          ...criterios.map(([nome, a, b], i) => [nome, '× ' + peso(i), a, b]),
+          ['<b>Soma</b>', '', '<b>' + soma(1) + '</b>', '<b>' + soma(2) + '</b>'],
+        ],
+        s.sel,
+      ) +
+      note('Soma = cada nota vezes o seu peso')
+    )
+  },
+  conexao(s) {
+    const [a, b] = s.won ? ['14 s', '6 s'] : ['?', '?']
+    return (
+      heading('clock', 'Tempo para abrir') +
+      table(
+        ['Onde', 'App A', 'App B'],
+        [
+          ['Laboratório · rápida', '2 s', '4 s'],
+          ['Salas · fraca', a, b],
+        ],
+        s.won ? 1 : -1,
+      ) +
+      note(
+        s.won ? 'Média de cinco medidas no mesmo celular.' : 'Nas salas, ninguém mediu ainda.',
+        s.won ? 'result' : '',
+      )
+    )
+  },
+  fontes(s) {
+    const { itens } = games[id].telas[r]
+    return (
+      heading('search-code', 'A frase e a fonte') +
+      table(
+        ['A IA escreveu', 'A equipe achou'],
+        itens.map((t, i) => [t, achados[i]]),
+        s.won ? -1 : s.sel,
+      )
+    )
+  },
+  sotaques(s) {
+    return (
+      heading('volume-2', 'Teste do programa de voz') +
+      table(
+        ['Sotaque', 'Testes', 'Acertos', ...(s.won ? ['Erros em 100'] : [])],
+        [
+          ['Capital', 100, 90, ...(s.won ? [10] : [])],
+          ['Interior', 20, 14, ...(s.won ? [30] : [])],
+        ],
+        s.won ? 1 : -1,
+      ) +
+      note('Erros = testes − acertos')
+    )
+  },
+  avisos(s) {
+    return (
+      heading('megaphone', 'Avisos sobre as ruas') +
+      stats('<b>5.000</b> avisos por dia') +
+      card('bot', 'O que a IA já viu', 'Os avisos do ano passado, separados por assunto.') +
+      card(
+        'user-round',
+        'O que a equipe tem',
+        'Pessoas que andam pela cidade e falam com os moradores.',
+      )
+    )
+  },
+}
 function scene() {
+  if (novas.tem(id)) return novas.cena()
   const m = mode(),
     [a, b] = s.picks,
     v = s.view,
@@ -1621,20 +1807,25 @@ function scene() {
       )
     case 11:
       return block(
-        h('map-pinned', 'Rua da Estação') +
-          card('sparkles', 'IA sugere urbana', 'Piso de asfalto · 9 de 10 exemplos urbanos') +
+        h('sparkles', 'Nos exemplos: “A ponte está…”') +
+          ribbon('aberta', 6, 9, 1) +
+          ribbon('fechada', 3, 9, 0) +
           tool(
             'tab:1',
-            v ? 'Rua interditada por obra' : 'Abrir vistoria de hoje',
+            v ? 'Hoje a ponte está fechada para obra' : 'Abrir o aviso de hoje',
             'triangle-alert',
             'wide',
             !!v,
           ),
-        o(0, 'Decisão sobre o trajeto', ['Rever a rota', 'Seguir a IA']) +
+        o(0, 'A IA escreve', ['fechada', 'aberta', 'nada, ela não sabe']) +
           o(
             1,
-            'Qual o limite?',
-            ['Dez exemplos garantem acesso', 'O treino não inclui obras'],
+            'Antes de publicar',
+            [
+              'Perguntar à IA se ela tem certeza',
+              'Conferir no aviso e corrigir a frase',
+              'Nada, a frase está bem escrita',
+            ],
             'vertical',
           ),
       )
@@ -1671,7 +1862,7 @@ function scene() {
             s.tried ? 'Tabela importada' : 'Importar recorte',
             'arrow-down-to-line',
             'wide',
-            a !== 0 || s.tried > 0,
+            s.tried > 0,
           ) +
           o(1, 'Coluna do gráfico', ['Norte', 'Sul', 'Total']),
       )
@@ -1987,7 +2178,7 @@ function social(m, a, b, v) {
           ['Ajuda', 'Ver rota', first ? 'Enviar' : 'Reservar']
             .map((l, i) =>
               i === 2 && !first
-                ? btn('tap', 'Reservar por toque', l, v === 2 ? 'lit' : '', !active)
+                ? btn('tap', 'Reservar por toque', l, v === 2 ? 'lit' : '')
                 : '<span class="' + (v === i ? 'lit' : '') + '">' + l + '</span>',
             )
             .join('') +
@@ -2053,24 +2244,24 @@ function social(m, a, b, v) {
             : who
               ? 'Sem convite · consegue ler o mapa.'
               : [
-                  'Lua altera o arquivo original.',
-                  'Lua sugere sem alterar o original.',
-                  'Lua lê, mas não pode sugerir.',
+                  'Debinha altera o arquivo original.',
+                  'Debinha sugere sem alterar o original.',
+                  'Debinha lê, mas não pode sugerir.',
                 ][b]
       return block(
         h('network', 'Teste de acesso', 'Sala simulada') +
           strip([
             ['user-round', 'Você'],
             [a === 1 ? 'lock-keyhole' : 'users', 'Sala'],
-            ['messages-square', who ? 'Visitante' : 'Lua'],
+            ['messages-square', who ? 'Visitante' : 'Debinha'],
           ]) +
           group(
             'Testar como',
-            choice('audience:0', 'Lua', !who) + choice('audience:1', 'Visitante', !!who),
+            choice('audience:0', 'Debinha', !who) + choice('audience:1', 'Visitante', !!who),
           ) +
           note(effect),
         o(0, 'Acesso à sala', ['Link aberto', 'Convite']) +
-          o(1, 'Papel de Lua', ['Editar', 'Comentar', 'Ler']),
+          o(1, 'Papel de Debinha', ['Editar', 'Comentar', 'Ler']),
       )
     }
     case 19:
@@ -2078,21 +2269,24 @@ function social(m, a, b, v) {
         h('image', 'Mapa · versão 1') +
           tool(
             'tab:1',
-            v ? 'Sugestão recebida' : 'Abrir revisão de Lua',
+            v ? 'Sugestão recebida' : 'Abrir revisão de Debinha',
             'messages-square',
             'wide',
             !!v,
           ) +
           (v
-            ? post('Lua · revisão simulada', 'A foto é da Isa. Posso incluir a lista de telefones?')
+            ? post(
+                'Debinha · revisão simulada',
+                'A foto é de Helena. Posso incluir a lista de telefones?',
+              )
             : note('Há uma sugestão para revisar.')) +
           note(
             'Prévia · ' +
-              (a === 0 ? 'Foto de Isa' : a === 1 ? 'Foto sem crédito' : 'crédito a definir') +
+              (a === 0 ? 'Foto de Helena' : a === 1 ? 'Foto sem crédito' : 'crédito a definir') +
               ' · ' +
               (b === 1 ? 'sem contatos' : b === 0 ? 'com telefones' : 'contatos a definir'),
           ),
-        o(0, 'Foto com atribuição', ['Creditar Isa', 'Sem crédito']) +
+        o(0, 'Foto com atribuição', ['Creditar Helena', 'Sem crédito']) +
           o(1, 'Lista de telefones', ['Anexar', 'Omitir']),
       )
     case 20:
@@ -2101,12 +2295,13 @@ function social(m, a, b, v) {
           table(
             ['Perfil', 'Permissão atual'],
             [
-              ['Equipe', a === 1 ? 'Bloqueada' : 'Edição'],
-              ['Lua', a === 0 ? 'Revogada' : 'Comentário'],
+              ['Equipe', 'Edição'],
+              ['Debinha', ['Sem acesso', 'Edição'][a] || 'Comentário'],
             ],
           ) +
-          note('Histórico · ' + (b === 0 ? 'excluído' : 'versão 1 e revisão de Lua')),
-        o(0, 'Revogar o acesso de', ['Lua', 'Equipe']) + o(1, 'Histórico', ['Apagar', 'Preservar']),
+          note('Histórico · ' + (b === 0 ? 'excluído' : 'versão 1 e revisão de Debinha')),
+        o(0, 'Acesso de Debinha', ['Retirar', 'Trocar por edição', 'Deixar assim']) +
+          o(1, 'Comentários dela', ['Apagar', 'Preservar']),
       )
     case 21:
       return block(
@@ -2205,7 +2400,7 @@ function social(m, a, b, v) {
       return block(
         h('message-square-text', 'Fórum de trajetos') +
           post(
-            'Iara · perfil simulado',
+            'Júlio · perfil simulado',
             'Nesse horário tenho um compromisso da minha tradição familiar. Posso participar de outro jeito?',
           ) +
           post(
@@ -2215,12 +2410,12 @@ function social(m, a, b, v) {
               b === 0
                 ? 'Pode enviar sua ideia antes?'
                 : b === 1
-                  ? 'Só aceitamos quem estiver ao vivo.'
+                  ? 'Depois mandamos a gravação.'
                   : '',
             ].join(' '),
           ),
         o(0, 'Como começar?', ['Pedir detalhes', 'Agradecer']) +
-          o(1, 'Como continuar?', ['Aceitar ideia antes', 'Exigir presença'], 'vertical'),
+          o(1, 'Como continuar?', ['Aceitar ideia antes', 'Mandar a gravação depois'], 'vertical'),
       )
     case 28:
       return block(
@@ -2247,7 +2442,7 @@ function social(m, a, b, v) {
               a === 0
                 ? 'Relato · mensagem 42'
                 : a === 1
-                  ? 'Relato · lista de contatos'
+                  ? 'Relato · conversa inteira'
                   : 'Escolha a evidência',
             ],
             [
@@ -2262,8 +2457,13 @@ function social(m, a, b, v) {
                 ? 'Revise a prévia. Nada foi enviado.'
                 : 'A equipe localiza a mensagem pelo número.',
           ),
-        o(0, 'Evidência mínima', ['Referência 42', 'Lista de contatos']) +
-          o(1, 'Apoio à pessoa', ['Marcar no grupo', 'Oferecer ajuda privada'], 'vertical'),
+        o(0, 'Evidência mínima', ['Número da mensagem', 'Foto da conversa inteira']) +
+          o(
+            1,
+            'Apoio à pessoa',
+            ['Defender em público', 'Oferecer ajuda em particular'],
+            'vertical',
+          ),
       )
   }
 }
@@ -2357,8 +2557,8 @@ function trace() {
       ],
     ]
   return [
-    ['Chegada', 'Bia, Bia, Bia e Bia. Uma voz.'],
-    ['Rodízio', 'Bia, Tom, Mel e Bia. Três vozes.'],
+    ['Chegada', 'Debinha, Debinha, Debinha e Debinha. Uma voz.'],
+    ['Rodízio', 'Debinha, Dedé, Helena e Debinha. Três vozes.'],
   ]
 }
 function feedback() {
@@ -2380,8 +2580,7 @@ function feedback() {
       if (a === 2) return why[7][1]
       break
     case 11:
-      if (a === 0) return why[11][1]
-      break
+      return why[11][a === 1 ? 1 : 0]
     case 12:
       if (a === 1) return why[12][1]
       break
@@ -2448,6 +2647,7 @@ function feedback() {
   return row()[4]
 }
 function describe() {
+  if (novas.tem(id)) return row()[0] + ' · ' + novas.descrever()
   const m = mode()
   let v = sequences[m]
     ? s.list.map((k) => sequences[m][k]).join(' → ')
@@ -2466,6 +2666,7 @@ function describe() {
   return row()[0] + ' · ' + v
 }
 function check() {
+  if (novas.tem(id)) return novas.conferir()
   const done = () => (correct() ? win() : fail())
   if ([1, 6].includes(mode())) animate((i) => (s.step = i + 1), 3, done, 560)
   else done()

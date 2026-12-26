@@ -3,7 +3,7 @@ import { HEROI_DO_MOLDA_GLB } from '../src/official-extensions/game-3d/exampleAs
 
 async function newProject(page: Page) {
   await page.goto('/')
-  await page.getByRole('button', { name: '+ Novo projeto' }).first().click()
+  await page.getByRole('button', { name: 'Novo projeto' }).first().click()
   await page.getByRole('button', { name: 'Criar e abrir' }).click()
   await expect(page).toHaveURL(/\/editor\//)
 }

@@ -80,7 +80,7 @@ test('o desenho do Pinta da aula entra no jogo do Estúdio', async ({ page }) =>
   // 3. O Estúdio: o desenho chegou aos materiais com o nome da vaga.
   await expect(page.locator('.blocklySvg').first()).toBeVisible({ timeout: 60_000 })
   await page.getByRole('button', { name: 'Mais opções' }).click()
-  await page.getByRole('menuitem', { name: 'Imagens' }).click()
+  await page.getByRole('button', { name: 'Imagens', exact: true }).click()
   const materiais = page.getByRole('dialog')
   await expect(materiais.getByText('Seu desenho da aula')).toBeVisible()
   await expect(materiais.getByText('minha-chave', { exact: true })).toBeVisible()
@@ -96,7 +96,7 @@ test('o desenho do Pinta da aula entra no jogo do Estúdio', async ({ page }) =>
   await page.getByRole('button', { name: 'Expandir' }).click()
   // Com a prévia ao lado, o fim do bloco fica atrás dela: a criança esconde o jogo pelo menu.
   await page.getByRole('button', { name: 'Mais opções' }).click()
-  await page.getByRole('menuitem', { name: 'Mostrar o jogo' }).click()
+  await page.getByRole('button', { name: 'Mostrar o jogo', exact: true }).click()
   const campo = (nome: string) => campoDoSprite(page, nome)
   await campo('chave-dourada').click()
   await page.getByRole('button', { name: 'minha-chave', exact: true }).click()
@@ -141,7 +141,7 @@ test('o desenho do Pinta da aula entra no jogo do Estúdio', async ({ page }) =>
   await proxima.click()
   await expect(page.locator('.blocklySvg').first()).toBeVisible({ timeout: 60_000 })
   await page.getByRole('button', { name: 'Mais opções' }).click()
-  await page.getByRole('menuitem', { name: 'Imagens' }).click()
+  await page.getByRole('button', { name: 'Imagens', exact: true }).click()
   const segundo = await desenhoNoJogo()
   expect(segundo).toMatch(/^data:image\//)
   expect(segundo).not.toBe(primeiro)
@@ -174,7 +174,7 @@ test('o envio que cai não perde nada, o reenvio entra e recomeçar avisa antes 
   // 2. Uma edição que ainda não foi enviada: o sprite volta para a chave do curso.
   await page.getByRole('button', { name: 'Expandir' }).click()
   await page.getByRole('button', { name: 'Mais opções' }).click()
-  await page.getByRole('menuitem', { name: 'Mostrar o jogo' }).click()
+  await page.getByRole('button', { name: 'Mostrar o jogo', exact: true }).click()
   await campo('minha-chave').click()
   await page.getByRole('button', { name: 'chave-dourada', exact: true }).click()
   await expect(campo('chave-dourada')).toHaveCount(1)
@@ -186,7 +186,7 @@ test('o envio que cai não perde nada, o reenvio entra e recomeçar avisa antes 
   )
   await page.getByRole('button', { name: 'Enviar de novo' }).click()
   await page.getByRole('dialog').getByRole('button', { name: 'Reenviar', exact: true }).click()
-  await expect(page.getByText('Não foi possível enviar o projeto. Tente de novo.')).toBeVisible({
+  await expect(page.getByText(/^Não foi possível enviar o projeto\./)).toBeVisible({
     timeout: 30_000,
   })
   await expect(campo('chave-dourada')).toHaveCount(1)
@@ -205,7 +205,7 @@ test('o envio que cai não perde nada, o reenvio entra e recomeçar avisa antes 
   await page.getByRole('button', { name: 'Enviar de novo' }).click()
   await page.getByRole('dialog').getByRole('button', { name: 'Reenviar', exact: true }).click()
   expect((await reenvio).ok()).toBe(true)
-  await expect(page.getByText('Não foi possível enviar o projeto. Tente de novo.')).toHaveCount(0)
+  await expect(page.getByText(/^Não foi possível enviar o projeto\./)).toHaveCount(0)
 
   // 6. Recomeçar: o projeto inicial volta, e o desenho da vaga continua nos materiais.
   await page.getByRole('button', { name: 'Recomeçar', exact: true }).click()
@@ -214,7 +214,7 @@ test('o envio que cai não perde nada, o reenvio entra e recomeçar avisa antes 
   await expect(recomecar).toHaveCount(0)
   await expect(page.locator('.blocklySvg').first()).toBeVisible({ timeout: 60_000 })
   await page.getByRole('button', { name: 'Mais opções' }).click()
-  await page.getByRole('menuitem', { name: 'Imagens' }).click()
+  await page.getByRole('button', { name: 'Imagens', exact: true }).click()
   const materiais = page.getByRole('dialog')
   await expect(materiais.getByText('Seu desenho da aula')).toBeVisible()
   await expect(materiais.getByText('minha-chave', { exact: true })).toBeVisible()
@@ -226,7 +226,7 @@ test('o envio que cai não perde nada, o reenvio entra e recomeçar avisa antes 
   const confirmar = page.getByRole('dialog')
   await expect(confirmar.getByText(/você está enviando o projeto inicial da aula/)).toBeVisible()
   await page.screenshot({ path: '.cache/art-slots-08.png' })
-  await confirmar.getByRole('button', { name: 'Cancelar' }).click()
+  await confirmar.getByRole('button', { name: 'Agora não' }).click()
   expect(errors).toEqual([])
 })
 
@@ -296,7 +296,7 @@ test('a peça do Molda da aula entra no jogo do Estúdio', async ({ page }) => {
   await page.goto('/?curso=peca&aula=2')
   await expect(page.locator('.blocklySvg').first()).toBeVisible({ timeout: 60_000 })
   await page.getByRole('button', { name: 'Mais opções' }).click()
-  await page.getByRole('menuitem', { name: 'Modelos 3D' }).click()
+  await page.getByRole('button', { name: 'Modelos 3D', exact: true }).click()
   const materiais = page.getByRole('dialog')
   await expect(materiais.getByText('minha-peca.glb', { exact: true })).toBeVisible()
   await page.screenshot({ path: '.cache/art-slots-10.png' })
@@ -327,7 +327,7 @@ test('a peça do Molda da aula entra no jogo do Estúdio', async ({ page }) => {
   const pecaCarregada = objetivo('No jogo, a peca aparece com a forma que você fez no Molda.')
   await page.getByRole('button', { name: 'Verificar projeto' }).click()
   // O "0 de 4" já aparece antes de verificar: quem diz que o executor respondeu é a lista.
-  await expect(pecaCarregada).toHaveAttribute('data-state', 'failed', { timeout: 180_000 })
+  await expect(pecaCarregada).toHaveAttribute('data-estado', 'quase', { timeout: 180_000 })
   await expect(page.getByText('0 de 4 cumpridos')).toBeVisible()
 
   // 4. Os blocos do gabarito (a peça criada acima da base, caindo nela com a gravidade), com os
@@ -353,10 +353,10 @@ test('a peça do Molda da aula entra no jogo do Estúdio', async ({ page }) => {
   // Com tudo cumprido, inclusive o extra (+35 XP), o cartão se recolhe: abre-se para ler a lista.
   await expect(page.getByText('+35 XP')).toBeVisible()
   await page.getByRole('button', { name: 'Objetivos do projeto 4 de 4 cumpridos' }).click()
-  await expect(pecaCarregada).toHaveAttribute('data-state', 'passed')
+  await expect(pecaCarregada).toHaveAttribute('data-estado', 'feito')
   await expect(
     objetivo('Extra: quando o herói encosta na peça, a mensagem do canto muda.'),
-  ).toHaveAttribute('data-state', 'passed')
+  ).toHaveAttribute('data-estado', 'feito')
   await page.screenshot({ path: '.cache/art-slots-11.png' })
 
   // 6. O envio leva o modelo da criança dentro do projeto.
@@ -483,7 +483,7 @@ test('a nave desenhada no Pinta da aula entra animada no jogo', async ({ page })
   await expect(page.getByRole('heading', { level: 1 })).toContainText('A nave animada')
   await expect(page.locator('.blocklySvg').first()).toBeVisible({ timeout: 60_000 })
   await page.getByRole('button', { name: 'Mais opções' }).click()
-  await page.getByRole('menuitem', { name: 'Imagens' }).click()
+  await page.getByRole('button', { name: 'Imagens', exact: true }).click()
   const materiais = page.getByRole('dialog')
   await expect(materiais.getByText('Seu desenho da aula')).toBeVisible()
   await expect(materiais.getByText('minha-nave', { exact: true })).toBeVisible()
@@ -522,11 +522,11 @@ test('a nave desenhada no Pinta da aula entra animada no jogo', async ({ page })
   ) as [Locator, Locator, Locator, Locator, Locator, Locator]
   await page.getByRole('button', { name: 'Verificar projeto' }).click()
   // O "0 de 10" já aparece antes de verificar: quem diz que o executor respondeu é a lista.
-  await expect(naveAnimada).toHaveAttribute('data-state', 'failed', { timeout: 180_000 })
+  await expect(naveAnimada).toHaveAttribute('data-estado', 'quase', { timeout: 180_000 })
   for (const item of [usaANave, folha, anima, doisQuadros])
-    await expect(item).toHaveAttribute('data-state', 'failed')
+    await expect(item).toHaveAttribute('data-estado', 'quase')
   // A caixa de 75% já vem do jogo base, e o resto do jogo (abertura, borda, laser e pedra) roda.
-  await expect(caixa).toHaveAttribute('data-state', 'passed')
+  await expect(caixa).toHaveAttribute('data-estado', 'feito')
   await expect(page.getByText('5 de 10 cumpridos')).toBeVisible()
 
   // 5. Os blocos do gabarito com os materiais da criança, numa página sem o Estúdio montado.
@@ -540,7 +540,7 @@ test('a nave desenhada no Pinta da aula entra animada no jogo', async ({ page })
   // Com tudo cumprido, o cartão se recolhe: abre-se para ler a lista.
   await page.getByRole('button', { name: 'Objetivos do projeto 10 de 10 cumpridos' }).click()
   for (const item of [usaANave, caixa, folha, anima, naveAnimada, doisQuadros])
-    await expect(item).toHaveAttribute('data-state', 'passed')
+    await expect(item).toHaveAttribute('data-estado', 'feito')
   await page.screenshot({ path: '.cache/art-slots-15.png' })
 
   // 6. O envio leva a folha da criança (a mesma da vaga) dentro do projeto.

@@ -299,11 +299,6 @@ function Calendario({
       {nomeMes}
     </span>
   )
-  const daqui = (
-    <>
-      {evento} é daqui a <b style={{ color: M5_COR.ilha }}>{mes.jumps} dias</b>.
-    </>
-  )
   const painelPulos = (estilo: CSSProperties, grande: boolean) => (
     <div
       role="status"
@@ -344,25 +339,6 @@ function Calendario({
     <div ref={medida} className="overflow-hidden">
       <Quadro largura={L.W} altura={L.H} fundo="transparent" borda={false}>
         {nomeDoMes}
-        {retrato ? (
-          <span
-            style={{
-              ...BALOO,
-              ...em(110, 6, 224),
-              textAlign: 'right',
-              fontSize: 16,
-              color: TINTA,
-            }}
-          >
-            {daqui}
-          </span>
-        ) : (
-          <span
-            style={{ ...BALOO, ...em(666, 22, 460), fontSize: 30, lineHeight: 1.12, color: TINTA }}
-          >
-            {daqui} {config.ask}
-          </span>
-        )}
         {cabecalho}
         {dias}
         {sapo}
@@ -635,24 +611,6 @@ function Relogio({
   return (
     <div ref={medida} className="overflow-hidden">
       <Quadro largura={W} altura={H} fundo="transparent" borda={false}>
-        <p
-          className="m-0"
-          style={{
-            ...BALOO,
-            ...(retrato ? em(10, 0, 322) : em(596, 24, 530)),
-            fontSize: retrato ? 16 : 30,
-            lineHeight: 1.12,
-            color: TINTA,
-          }}
-        >
-          {config.question}
-          {config.ask ? (
-            <>
-              <br />
-              <b style={{ color: M5_COR.ilha }}>{config.ask}</b>
-            </>
-          ) : null}
-        </p>
         <div style={em(cx, cy, tam, tam)}>
           <Mostrador inicio={inicio} minutos={m} errado={errado} tamanho={tam} />
         </div>
@@ -759,10 +717,10 @@ function RelogioFig({
         <text
           key={k}
           x={(cx + r * 0.66 * Math.sin(rad(k * 30))).toFixed(1)}
-          y={(cy - r * 0.66 * Math.cos(rad(k * 30)) + r * 0.08).toFixed(1)}
+          y={(cy - r * 0.66 * Math.cos(rad(k * 30)) + r * 0.1).toFixed(1)}
           textAnchor="middle"
           fontWeight="800"
-          fontSize={Math.round(r * 0.22)}
+          fontSize={Math.round(r * 0.28)}
           fill={TINTA}
           style={{ fontFamily: BALOO.fontFamily }}
         >
@@ -816,13 +774,11 @@ function ViradaFigura({ config }: Readonly<{ config: Config }>) {
         <svg
           role="img"
           aria-label={label}
-          viewBox="0 0 342 236"
+          viewBox="0 52 342 184"
           className="mx-auto block h-auto w-full"
           style={{ maxWidth: 342 }}
         >
-          <rect width="342" height="236" rx="18" style={{ fill: M5_COR.fundo }} />
-          {texto(171, 28, 17, linha1)}
-          {texto(171, 50, 17, linha2)}
+          <rect y="52" width="342" height="184" rx="18" style={{ fill: M5_COR.fundo }} />
           <RelogioFig cx={86} cy={128} r={58} total={inicio} />
           <RelogioFig cx={256} cy={128} r={58} total={fim} />
           <path d="M156 128 h30" stroke="#46536e" strokeWidth="4" strokeLinecap="round" />
@@ -841,12 +797,11 @@ function ViradaFigura({ config }: Readonly<{ config: Config }>) {
         <svg
           role="img"
           aria-label={label}
-          viewBox="0 0 1104 262"
+          viewBox="0 37 1104 225"
           className="mx-auto block h-auto w-full"
           style={{ maxWidth: 1104 }}
         >
-          <rect width="1104" height="262" rx="22" style={{ fill: M5_COR.fundo }} />
-          {texto(552, 42, 28, pergunta)}
+          <rect y="37" width="1104" height="225" rx="22" style={{ fill: M5_COR.fundo }} />
           <RelogioFig cx={400} cy={150} r={88} total={inicio} />
           <RelogioFig cx={704} cy={150} r={88} total={fim} />
           <path d="M512 150 h70" stroke="#46536e" strokeWidth="5" strokeLinecap="round" />

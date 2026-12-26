@@ -35,8 +35,8 @@ export function MainContainer({ children }: { children: ReactNode }) {
     // App embarcado = altura TRAVADA na viewport (rolagem só nas áreas internas
     // do app, nunca na janela). No mobile NÃO há sidebar para "fixar" a altura e a
     // raiz do `(app)` é `min-h-screen` (cresce) → sem uma altura explícita o app
-    // empurraria a página inteira. `100dvh - 3.5rem` desconta a top bar sticky
-    // (h-14); o `pb-24` já reserva a tab bar (fixed).
+    // empurraria a página inteira. `--kids-topo` desconta o alto do celular;
+    // o `--kids-barra` já reserva a barra de baixo (fixed).
     //
     // ⚠️ No DESKTOP a altura também é EXPLÍCITA (`md:h-dvh md:flex-none`, 26/08).
     // O `md:h-auto md:flex-1` antigo apostava que "a sidebar h-screen já trava a
@@ -61,20 +61,20 @@ export function MainContainer({ children }: { children: ReactNode }) {
     // puxador. A alça do menu é irmã da sidebar no shell, sem calha permanente;
     // o selo "Guardado na sua conta" mora na barra de cada ferramenta (contrato
     // `hostChrome`, ver `use-host-chrome.tsx`) — o app mantém a largura e altura no
-    // desktop. O `pb-24` do mobile fica: a tab bar é `fixed` por cima. Os fundos
+    // desktop. A reserva da barra no celular fica: ela é `fixed` por cima. Os fundos
     // do app e das ferramentas são os MESMOS primitivos, então não há emenda.
     //
     // O Molda segue o mesmo regime; a calha antiga do puxador não volta.
-    // A galeria de uma ferramenta na Faísca (18/12/2026) segue com o menu da faixa: no tablet em pé
-    // ficam a barra de cima e a de baixo (até 1024px), então a altura e a reserva vão até o `lg`.
+    // A galeria de uma ferramenta segue com o menu: no tablet em pé ficam o alto e a barra de baixo
+    // (até 1024px), então a altura vai até o `lg`.
     return (
       <main
         id="main-content"
         tabIndex={-1}
         className={
           galleryNav
-            ? 'flex h-[calc(100dvh-3.5rem)] min-h-0 w-full flex-col overflow-hidden pb-24 md:min-h-[34rem] lg:h-dvh lg:flex-none lg:pb-0'
-            : 'flex h-[calc(100dvh-3.5rem)] min-h-0 w-full flex-col overflow-hidden pb-24 md:h-dvh md:min-h-[34rem] md:flex-none md:pb-0'
+            ? 'flex h-[calc(100dvh-var(--kids-topo))] min-h-0 w-full flex-col overflow-hidden pb-(--kids-barra) md:min-h-[34rem] lg:h-dvh lg:flex-none'
+            : 'flex h-[calc(100dvh-var(--kids-topo))] min-h-0 w-full flex-col overflow-hidden pb-(--kids-barra) md:h-dvh md:min-h-[34rem] md:flex-none md:pb-0'
         }
       >
         {children}
@@ -111,10 +111,10 @@ export function MainContainer({ children }: { children: ReactNode }) {
       id="main-content"
       tabIndex={-1}
       data-sz-pagina=""
-      // O `pb-24` fica: a barra de abas do celular é `fixed` por cima do conteúdo.
+      // `--kids-barra`: a barra do celular é `fixed` por cima do conteúdo (0 no computador).
       // `flex-col`: a última `KidsBand` cresce (`last:grow`) até o pé da janela, então
       // página curta termina na cor da última faixa, e não numa tira do fundo.
-      className="flex w-full flex-1 flex-col pb-24 md:pb-0"
+      className="flex w-full flex-1 flex-col pb-(--kids-barra)"
     >
       {children}
     </main>

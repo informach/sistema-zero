@@ -31,7 +31,7 @@
       "atividade": "computacao-inventor-intermediario-rede",
       "titulo": "Conexões da turma",
       "bncc": ["EF07CO04"],
-      "rodadas": ["Quantos vizinhos?", "Uma mensagem para Eva", "Uma ponte na rede"],
+      "rodadas": ["Quantos vizinhos?", "Uma mensagem para o Zappy", "Uma ponte na rede"],
       "evidencias": [
         "Cria uma aresta e calcula o grau de um vértice.",
         "Constrói um caminho válido e compara seu comprimento com uma alternativa.",
@@ -58,7 +58,7 @@
       "rodadas": ["Um prêmio urgente", "Revise os acessos", "Uma entrada inesperada"],
       "evidencias": [
         "Reconhece urgência e pedido de segredo e procura ajuda em canal oficial independente.",
-        "Experimenta a revogação de uma sessão e a ativação de uma segunda etapa.",
+        "Encerra uma sessão, escolhe uma senha difícil de adivinhar e ativa a segunda etapa.",
         "Testa a proteção diante de uma entrada inesperada e identifica a ajuda adequada."
       ]
     },
@@ -72,6 +72,30 @@
         "Distingue crítica a uma ideia de um padrão de humilhação recorrente.",
         "Testa uma resposta acolhedora e verifica seu alcance antes de compartilhar.",
         "Compara propostas, justifica uma decisão e combina apoio com denúncia mediada."
+      ]
+    },
+    {
+      "numero": 7,
+      "atividade": "computacao-inventor-intermediario-internet",
+      "titulo": "Por dentro da internet",
+      "bncc": ["EF69CO10"],
+      "rodadas": ["O caminho do pedido", "Uma letra a menos", "Só um site não abre"],
+      "evidencias": [
+        "Ordena aparelho, roteador, provedor e servidor no caminho de um pedido.",
+        "Descobre que um endereço errado leva a outro servidor e corrige antes de digitar qualquer dado.",
+        "Compara três testes e localiza a falha no servidor do site."
+      ]
+    },
+    {
+      "numero": 8,
+      "atividade": "computacao-inventor-intermediario-paralelo",
+      "titulo": "Duas tarefas ao mesmo tempo",
+      "bncc": ["EF69CO09"],
+      "rodadas": ["Seis fotos, duas máquinas", "Uma impressora só", "Juntar as partes"],
+      "evidencias": [
+        "Calcula 12 segundos para uma máquina e 6 segundos para duas que trabalham ao mesmo tempo.",
+        "Reconhece que duas tarefas disputam a mesma impressora e calcula a espera: a última acaba aos 8 segundos.",
+        "Junta as quatro partes do vídeo pela numeração, mesmo que tenham ficado prontas fora de ordem."
       ]
     }
   ]

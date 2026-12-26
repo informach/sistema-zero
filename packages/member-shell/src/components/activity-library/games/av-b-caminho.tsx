@@ -560,14 +560,7 @@ export function CaminhoAv({
     <div className="@container flex w-full flex-col gap-4">
       {fix ? (
         <div className="min-h-[88px]">
-          <PlacaDoZappy
-            config={config}
-            round={round}
-            onSay={onSay}
-            disabled={disabled}
-            mostre="Mostre! Aperte Voar e veja onde bate."
-            entaoMostre="Então mostre! Aperte Voar."
-          />
+          <PlacaDoZappy config={config} round={round} onSay={onSay} disabled={disabled} />
         </div>
       ) : (
         <div

@@ -204,21 +204,21 @@
       "A CVM supervisiona esse mercado. Isso não garante o lucro anunciado."
     ],
     [
-      "Um contrato usa a TR. É o mesmo indicador que o IPCA?",
-      "Não, TR é a Taxa Referencial.",
-      "Sim, ambos medem a mesma cesta.",
-      "Sim, ambos são a meta Selic.",
-      "O IPCA mede a variação de preços ao consumidor. Confira o índice no contrato."
+      "Júlio foi contratado em 1º de junho, com salário de R$ 1.800. Quanto ele recebe de décimo terceiro no ano, antes dos descontos?",
+      "R$ 1.050.",
+      "R$ 900.",
+      "R$ 1.800.",
+      "De junho a dezembro são 7 meses. Cada mês vale R$ 150, e 7 vezes R$ 150 dá R$ 1.050."
     ],
     [
-      "Um depósito único na poupança foi retirado integralmente antes do primeiro aniversário mensal. O que ocorre com o rendimento desse período?",
-      "Não há crédito de rendimento desse ciclo.",
-      "Recebe o mês cheio.",
-      "Recebe sempre pelos dias corridos.",
-      "Poder retirar o saldo e completar o período de remuneração são condições diferentes."
+      "Num mês, Júlio não atendeu nenhum cliente. O que ele faz com o boleto do MEI?",
+      "Paga até o dia 20, como nos outros meses.",
+      "Não paga, porque não vendeu nada.",
+      "Espera o próximo cliente para pagar.",
+      "O valor é fixo. Pagar em dia mantém a proteção do INSS."
     ],
     [
-      "Uma pessoa quer entender o Tesouro Prefixado sem cupons. Quando vale a taxa bruta contratada na compra?",
+      "Uma pessoa quer entender o Tesouro Prefixado que paga tudo no fim. Quando vale a taxa bruta contratada na compra?",
       "Ao manter o título até o vencimento.",
       "Em qualquer venda antecipada.",
       "Apenas se o IPCA ficar estável.",
@@ -228,7 +228,7 @@
       "Qual título foi desenhado para gerar pagamentos mensais por cinco anos na fase de conversão, com foco em estudos?",
       "Tesouro Educa+.",
       "Tesouro RendA+.",
-      "Tesouro Prefixado sem cupons.",
+      "Tesouro Prefixado que paga tudo no fim.",
       "O Educa+ prevê 60 pagamentos. O RendA+ prevê 240."
     ],
     [
@@ -253,11 +253,11 @@
       "O tipo de instituição e o produto determinam o mecanismo aplicável."
     ],
     [
-      "O banco vende um CDB próprio e cotas de um fundo. Ambos têm garantia do FGC só porque estão no mesmo aplicativo?",
-      "Não, as cotas do fundo não têm essa cobertura.",
-      "Sim, se o valor for pequeno.",
-      "Sim, se o fundo tiver renda fixa.",
-      "A elegibilidade depende do produto e do emissor. O canal de venda não a determina."
+      "Você deve R$ 800 no cartão, a 12% ao mês, e R$ 2.000 em um empréstimo, a 2% ao mês. Sobraram R$ 200. Onde esse dinheiro evita mais juros?",
+      "No cartão.",
+      "No empréstimo, que é maior.",
+      "Tanto faz, porque o valor é o mesmo.",
+      "No cartão, R$ 200 evitam R$ 24 de juros no mês. No empréstimo, evitam R$ 4."
     ],
     [
       "Um fundo tem estratégia voltada às cadeias do agronegócio. Qual categoria pode ter esse foco?",
@@ -282,17 +282,17 @@
     ],
     [
       "Na regra nova da poupança, com meta Selic de exatamente 8,5% ao ano, qual é o adicional antes da TR?",
-      "70% da meta anual, mensalizada.",
+      "70% da meta anual, passados para o mês.",
       "0,5% ao mês.",
       "8,5% ao mês.",
       "O adicional fixo de 0,5% ao mês vale quando a meta supera 8,5% ao ano."
     ],
     [
-      "Uma pessoa tem R$ 180 mil e R$ 100 mil em créditos elegíveis no mesmo conglomerado. Com a margem global intacta, quanto cabe no teto ordinário do FGC?",
-      "R$ 250 mil.",
-      "R$ 280 mil.",
-      "R$ 180 mil.",
-      "Some os créditos do mesmo grupo antes de aplicar o teto de R$ 250 mil por titular."
+      "Helena recebe R$ 4.000 depois dos descontos e já paga R$ 900 de consignado. A margem é de 35%. Que parcela nova ainda cabe?",
+      "R$ 500.",
+      "R$ 1.400.",
+      "R$ 3.100.",
+      "35% de R$ 4.000 são R$ 1.400. Tirando os R$ 900, ficam R$ 500."
     ],
     [
       "Depois das despesas, sobram R$ 210. Você separa R$ 150 para uma meta. Quanto fica livre para outra compra?",
@@ -302,32 +302,32 @@
       "O saldo reservado tem destino. Subtraia R$ 150 de R$ 210."
     ],
     [
-      "Em R$ 1.000 a 1% ao mês, qual é a diferença entre juros compostos e simples ao fim do segundo mês?",
-      "R$ 0,10.",
-      "R$ 10.",
-      "R$ 1.",
-      "Só os compostos rendem 1% sobre os R$ 10 de juros do primeiro mês."
+      "Uma dívida de R$ 3.000 pode ser paga em 10 parcelas de R$ 180. Qual é o desconto do acordo?",
+      "R$ 1.200.",
+      "R$ 1.800.",
+      "R$ 2.820.",
+      "10 vezes R$ 180 dá R$ 1.800. R$ 3.000 menos R$ 1.800 dá R$ 1.200."
     ],
     [
-      "Na sua cesta, metade do custo é alimentação e metade é transporte. Só a alimentação subiu 10%. Quanto subiu a mesma cesta?",
-      "5%.",
-      "10%.",
-      "20%.",
-      "O aumento incide em metade do custo inicial."
+      "Um aluguel de R$ 1.000 tem reajuste pelo IPCA, que subiu 6%. Quanto passa a ser?",
+      "R$ 1.060.",
+      "R$ 1.006.",
+      "R$ 1.600.",
+      "6% de R$ 1.000 são R$ 60. O novo aluguel é de R$ 1.060."
     ],
     [
-      "A conta vence no dia 12. A carência termina no dia 11 e o crédito só ocorre no dia 13. O dinheiro chega a tempo?",
-      "Não, chega um dia depois.",
-      "Sim, porque a carência terminou.",
-      "Sim, se a taxa for alta.",
-      "O dia do crédito define quando o recurso pode ser usado."
+      "Uma pessoa foi demitida sem justa causa e tem R$ 8.000 de depósitos no FGTS. De quanto é a multa de 40%?",
+      "R$ 3.200.",
+      "R$ 4.800.",
+      "R$ 320.",
+      "40% de R$ 8.000 são R$ 3.200. Quem paga é a empresa."
     ],
     [
-      "Uma receita exige 600 g. A oferece 500 g por R$ 6 e B oferece 1 kg por R$ 11. Sem misturar marcas, qual atende pelo menor gasto?",
-      "Um pacote B.",
-      "Um pacote A.",
-      "Dois pacotes A.",
-      "Um A é insuficiente. Dois custam R$ 12, um real a mais que B."
+      "O banco mostra quem recebe o boleto antes de você confirmar. O que comparar com o contrato?",
+      "O nome e o CNPJ de quem recebe.",
+      "As cores e o logotipo do boleto.",
+      "O dia em que a mensagem chegou.",
+      "Cores e logotipo são fáceis de copiar. O nome e o CNPJ mostram para onde vai o dinheiro."
     ],
     [
       "Uma empresa oferece uma ação e uma debênture comum. Em qual posição você passa a ser credor?",
@@ -367,24 +367,24 @@
     "Um código pode autorizar uma operação. Como confirmar a identidade de quem ligou?",
     "Separe informações sobre dinheiro das informações sobre tempo.",
     "Procure a instituição que fiscaliza ofertas de valores mobiliários.",
-    "Identifique o nome de cada sigla e confira a finalidade do índice.",
-    "Verifique se o depósito completou um ciclo mensal.",
+    "Conte os meses até dezembro, com junho na conta.",
+    "O valor do boleto muda com as vendas do mês?",
     "Na venda antes do prazo, a cotação pode mudar.",
     "Converta os cinco anos em meses e compare com 60 e 240 pagamentos.",
     "Confira se a página descreve exatamente o produto escolhido.",
     "Observe a que setor se ligam as letras I e A.",
     "Diferencie a garantia do sistema cooperativo da garantia bancária.",
-    "A mesma instituição pode distribuir produtos com proteções distintas.",
+    "Calcule os juros que R$ 200 geram em cada dívida.",
     "Qual categoria se refere ao setor agroindustrial?",
     "Diferencie o certificado negociado aqui do ativo que lhe dá lastro.",
     "Some a distribuição ao valor atual antes de descontar o custo inicial.",
     "A regra de taxa fixa exige superar o limite. O valor é maior ou igual a ele?",
-    "Verifique se as duas quantias pertencem ao mesmo grupo.",
+    "Ache a margem inteira e tire a parcela que já existe.",
     "Subtraia o valor com destino definido antes de planejar outra compra.",
-    "Calcule quanto rende 1% sobre os juros do primeiro mês.",
-    "Apenas uma das duas metades mudou de preço.",
-    "Compare o dia do crédito, não apenas o fim da carência, com o vencimento.",
-    "Quantos pacotes inteiros são necessários para alcançar 600 g?",
+    "Some todas as parcelas e compare com a dívida.",
+    "Ache 1% de R$ 1.000 e multiplique por 6.",
+    "Ache 10% de R$ 8.000 e multiplique por 4.",
+    "Procure o dado que o golpista não consegue disfarçar na tela do banco.",
     "Procure o contrato de dívida. Quem compra uma ação se torna sócio."
   ],
   "planRead": [

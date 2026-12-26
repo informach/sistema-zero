@@ -1,4 +1,6 @@
+import { AGE_BAND_DEFAULT_CAPABILITIES } from '@sistemazero/core/age-bands'
 import type {
+  IDEMode,
   StudioMoldaLibraryAdapter,
   StudioPintaDrawingSummary,
   StudioPintaLibraryAdapter,
@@ -11,6 +13,7 @@ import { createLocalPersistenceAdapter } from '@sistemazero/studio/local-persist
 import { savePersonalAsset, setPersonalAssetsNamespace } from '@sistemazero/studio/personal-assets'
 import { createEmptyProject } from '@sistemazero/studio/project'
 import { ProjectList } from '@sistemazero/studio/project-list'
+import { PecasDoKids } from '@sistemazero/ui/kids'
 import type { JSX } from 'react'
 import { lazy, Suspense, useEffect, useMemo, useState } from 'react'
 import { usePlaygroundCreatorPresentation } from '../../ui/playground/creator-presentation'
@@ -29,6 +32,13 @@ import {
 import { DemoModalDialog, MODAL_DEMO } from './modalHarness'
 import moldaDemoAssets from './moldaDemoAssets.json'
 import { createPlaygroundMultiplayerOnline } from './multiplayerOnline'
+
+/** Sem a Ponte na faixa, o editor só tem os Blocos. */
+const MODOS_DA_FAIXA: IDEMode[] | undefined =
+  PLAYGROUND_PEDAGOGICAL_BAND &&
+  !AGE_BAND_DEFAULT_CAPABILITIES[PLAYGROUND_PEDAGOGICAL_BAND].includes('bridge')
+    ? ['blocks']
+    : undefined
 
 /** A sala online do ensaio no navegador (`?multiplayer-online`), só com o laboratório ligado. */
 const PLAYGROUND_ONLINE = PLAYGROUND_MULTIPLAYER_ONLINE
@@ -418,6 +428,8 @@ function EditorScreen({
             : undefined
         }
         initialProject={state.project}
+        // Só os modos que a faixa libera, como o host (`studio-tier.ts`).
+        allowedModes={MODOS_DA_FAIXA}
         onExit={onExit}
         previewShellUrl={PLAYGROUND_PREVIEW_SHELL_URL}
         // Liga o botão "Compartilhar" (publicar no Mural) com um adapter de demo.
@@ -641,9 +653,11 @@ export function App({
   ) : (
     screen
   )
+  // Com `?faixa=`, as peças do design system, como o community-kids liga.
+  const daFaixa = PLAYGROUND_PEDAGOGICAL_BAND ? <PecasDoKids>{comHost}</PecasDoKids> : comHost
   return MODAL_DEMO && view.name === 'editor' ? (
-    <DemoModalDialog>{comHost}</DemoModalDialog>
+    <DemoModalDialog>{daFaixa}</DemoModalDialog>
   ) : (
-    comHost
+    daFaixa
   )
 }

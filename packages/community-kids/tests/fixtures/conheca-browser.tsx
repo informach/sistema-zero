@@ -9,6 +9,7 @@ import {
   type LessonPlayerContextValue,
   LessonPlayerProvider,
 } from '@sistemazero/member-shell/components/lesson-player-context'
+import { PecasDoKids } from '@sistemazero/ui/kids'
 import { type PointerEvent, type ReactNode, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 
@@ -265,4 +266,8 @@ function Aula() {
 
 const host =
   document.getElementById('root') ?? document.body.appendChild(document.createElement('div'))
-createRoot(host).render(<Aula />)
+createRoot(host).render(
+  <PecasDoKids>
+    <Aula />
+  </PecasDoKids>,
+)

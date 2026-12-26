@@ -10,6 +10,7 @@ import type { FaiscaCatalogRound } from '@sistemazero/core/activity-games/catalo
 import { FAISCA_INTERMEDIARIO_ACTIVITIES } from '@sistemazero/core/activity-games/catalog-intermediario'
 import { evaluateFaiscaGame } from '@sistemazero/core/activity-games/evaluate'
 import { renderToStaticMarkup } from 'react-dom/server'
+import { rodadaAntigaDaFaisca } from '../../../core/tests/fixtures/faisca-rodadas-antigas'
 import { FaiscaGameFields } from '../../src/components/activity-library/games/faisca-game-fields'
 import type { FaiscaGameMode } from '../../src/components/activity-library/games/faisca-game-kit'
 import { FaiscaGameStage } from '../../src/components/activity-library/games/faisca-game-stage'
@@ -122,7 +123,12 @@ test('as rodadas 10 a 12 aparecem sem levar a solução para a tela', () => {
         />,
       )
       // Como nos canvas: só os jogos de montar e arrumar têm o Conferir; os outros respondem no toque.
-      expect(html.includes('aria-label="Conferir"')).toBe(faiscaGameHasCheckButton(item.config))
+      // O saquinho de arrumar traz o Conferir dentro da própria tela.
+      const { config } = item
+      const naTela = config.mechanic === 'sorteio' && Boolean(config.equalize || config.compareWith)
+      expect(html.includes('aria-label="Conferir"')).toBe(
+        faiscaGameHasCheckButton(config) || naTela,
+      )
       expect(html).not.toContain(item.solution.explanation)
       for (const reason of item.solution.card?.reasons ?? [])
         if (reason) expect(html).not.toContain(reason)
@@ -135,19 +141,20 @@ test('casas: leva cada bicho para a casa só com toques, e as pistas acendem', a
       await tap('Gato')
       await tap('Casa amarela')
       await tap('Cachorro')
-      await tap('Casa verde')
-      await tap('Coelho')
       await tap('Casa azul')
+      await tap('Coelho')
+      await tap('Casa verde')
     }),
   ).toMatchObject({ result: 'passed' })
+  // A rodada de antes: a segunda pista diz onde o coelho NÃO mora.
   expect(
-    await playRound(round(10, 1), async (tap) => {
-      await tap('Cachorro')
-      await tap('Casa amarela')
+    await playRound(rodadaAntigaDaFaisca('i10.1'), async (tap) => {
       await tap('Gato')
-      await tap('Casa azul')
-      await tap('Coelho')
+      await tap('Casa amarela')
+      await tap('Cachorro')
       await tap('Casa verde')
+      await tap('Coelho')
+      await tap('Casa azul')
     }),
   ).toMatchObject({ result: 'passed' })
 
@@ -159,20 +166,20 @@ test('casas: leva cada bicho para a casa só com toques, e as pistas acendem', a
   await game.tap('Casa verde')
   expect(game.state().play).toMatchObject({ slotOf: [null, null, null] })
   await game.tap('Pista 2')
-  expect(game.said.at(-1)).toBe('O coelho não mora na casa verde.')
+  expect(game.said.at(-1)).toBe('O coelho mora à direita do gato.')
   await game.unmount()
 })
 
 test('casas na fila: figura parada do cartão e brinquedo das alturas', async () => {
   const item = round(10, 2)
   const html = await expectStill(item.config)
-  expect(html).toContain('Ana é mais alta que Bia.')
+  expect(html).toContain('Debinha é mais alta que Dedé.')
   const toy = await mount(item.config, 'toy')
-  await toy.tap('Ana')
+  await toy.tap('Debinha')
   await toy.tap('Lugar do mais alto')
-  await toy.tap('Bia')
+  await toy.tap('Dedé')
   await toy.tap('Lugar do meio')
-  await toy.tap('Caio')
+  await toy.tap('Zappy')
   await toy.tap('Lugar do mais baixo')
   const lit = toy.buttons('Pista').map((b) => b.getAttribute('aria-label') ?? '')
   expect(lit.every((label) => label.endsWith('Cumprida.'))).toBe(true)

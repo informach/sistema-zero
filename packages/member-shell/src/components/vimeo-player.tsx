@@ -1,6 +1,6 @@
 'use client'
 
-import type { VideoWatchCoverage } from '@sistemazero/core/learning'
+import { VIDEO_WATCH_THRESHOLD, type VideoWatchCoverage } from '@sistemazero/core/learning'
 import Player from '@vimeo/player'
 import { Maximize2, Minimize2 } from 'lucide-react'
 import { useContext, useEffect, useRef, useState } from 'react'
@@ -31,7 +31,7 @@ interface VimeoPlayerProps {
   onPlayingChange?: (playing: boolean) => void
   /** Como dar play e pausa neste player a pedido de fora; `null` quando ele some. */
   onControls?: (controls: LessonVideoControls | null) => void
-  /** Fração assistida que conta como "viu a aula" (default 0.9). */
+  /** Posição que dispara o aviso do Vimeo. A conclusão é medida pelos trechos assistidos. */
   thresholdPercent?: number
 }
 
@@ -60,7 +60,7 @@ export function VimeoPlayer({
   onEnded,
   onPlayingChange,
   onControls,
-  thresholdPercent = 0.9,
+  thresholdPercent = VIDEO_WATCH_THRESHOLD,
 }: VimeoPlayerProps) {
   const float = useContext(LessonVideoFloatContext)
   const containerRef = useRef<HTMLDivElement>(null)

@@ -6,9 +6,9 @@ import {
   LessonLearnerDrawingResponseSchema,
   type LessonLearnerDrawingView,
 } from '@sistemazero/core/learning/lesson-learner-notes'
+import { Botao } from '@sistemazero/member-shell/components/kids'
 import { sessionFetch } from '@sistemazero/member-shell/lib/session-fetch'
 import { QuadroDeDesenho, type QuadroDeDesenhoHandle } from '@sistemazero/pinta/quadro'
-import { Pencil } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { apiGet } from '@/lib/api'
 
@@ -44,35 +44,28 @@ export async function enviarDesenho(
 type EstadoDoDesenho = 'livre' | 'guardando' | 'guardado' | 'erro'
 
 /**
- * O DESENHO como resposta do "Conte o que você mudou" (Explorador, prancha P7, 11/12/2026): a
- * criança abre o quadro pequeno do Pinta (`@sistemazero/pinta/quadro`), desenha e guarda na conta.
- * O desenho guardado aparece no lugar do botão, com "Desenhar de novo". Sem perfil, nada aparece.
- * Sem desenho, a reflexão escrita ou falada segue como sempre.
+ * O desenho como resposta do "Conte o que você mudou" (Explorador): a criança abre o quadro pequeno
+ * do Pinta (`@sistemazero/pinta/quadro`), desenha e guarda na conta. Quem abre e fecha é o botão
+ * Desenhar do cartão; aqui ficam o quadro e o desenho guardado.
  */
 export function DesenhoNoFim({
   lessonId,
   viewerId,
-  dentro,
+  aberto,
+  onAberto,
 }: {
   lessonId: string
-  viewerId: string | null
-  /**
-   * Dentro do cartão do "Conte o que você mudou" (Explorador, 24/12/2026): quem abre e fecha é o
-   * botão Desenhar de lá, e aqui ficam só o quadro e o desenho guardado.
-   */
-  dentro?: { aberto: boolean; onAberto: (aberto: boolean) => void }
+  viewerId: string
+  aberto: boolean
+  onAberto: (aberto: boolean) => void
 }) {
   const [salvo, setSalvo] = useState<LessonLearnerDrawingView | null>(null)
-  const [abertoAqui, setAbertoAqui] = useState(false)
-  const aberto = dentro ? dentro.aberto : abertoAqui
-  const setAberto = dentro ? dentro.onAberto : setAbertoAqui
   const [vazio, setVazio] = useState(true)
   const [estado, setEstado] = useState<EstadoDoDesenho>('livre')
   const quadro = useRef<QuadroDeDesenhoHandle | null>(null)
 
   useEffect(() => {
     setSalvo(null)
-    if (!viewerId) return
     const controller = new AbortController()
     apiGet<unknown>(
       enderecoDoDesenho(lessonId),
@@ -85,106 +78,71 @@ export function DesenhoNoFim({
     return () => controller.abort()
   }, [lessonId, viewerId])
 
-  if (!viewerId) return null
-
   async function guardar() {
-    if (!viewerId || estado === 'guardando') return
+    if (estado === 'guardando') return
     setEstado('guardando')
     try {
       const png = await quadro.current?.png()
       if (!png) throw new Error('O quadro está vazio.')
       setSalvo(await enviarDesenho(lessonId, viewerId, png))
-      setAberto(false)
+      onAberto(false)
       setEstado('guardado')
     } catch {
       setEstado('erro')
     }
   }
 
-  if (dentro && !aberto && !salvo) return null
+  if (!aberto)
+    return salvo ? (
+      <div className="kz-linha flex-wrap">
+        <img
+          src={salvo.url}
+          alt="Seu desenho guardado"
+          width={salvo.width}
+          height={salvo.height}
+          className="w-full max-w-sm rounded-(--fx-raio) bg-white shadow-[inset_0_0_0_2px_var(--sz-line)]"
+        />
+        {estado === 'guardado' ? (
+          <span role="status" className="kz-apoio">
+            Desenho guardado.
+          </span>
+        ) : null}
+      </div>
+    ) : null
   return (
-    <section
-      className={
-        dentro ? 'flex flex-col gap-3' : 'fx-carta flex w-full max-w-3xl flex-col gap-3 p-5'
-      }
-      aria-label="Desenhar"
-    >
-      {dentro ? null : <h3 className="font-black text-lg">Ou desenhe o que mudou</h3>}
-      {aberto ? (
-        <>
-          <QuadroDeDesenho
-            rotulo="Seu desenho"
-            largura={LESSON_LEARNER_DRAWING_WIDTH}
-            altura={LESSON_LEARNER_DRAWING_HEIGHT}
-            onMudar={setVazio}
-            handleRef={quadro}
-          />
-          <div className="flex flex-wrap items-center gap-3">
-            <button
-              type="button"
-              disabled={vazio || estado === 'guardando'}
-              onClick={() => void guardar()}
-              className="fx-botao fx-botao--co fx-botao--branco min-h-11 px-4 text-base disabled:opacity-55"
-            >
-              Guardar desenho
-            </button>
-            <button
-              type="button"
-              disabled={estado === 'guardando'}
-              onClick={() => {
-                setAberto(false)
-                setEstado('livre')
-              }}
-              className="min-h-11 rounded-xl px-4 font-bold text-(--sz-ink-muted) text-base"
-            >
-              Cancelar
-            </button>
-            {estado === 'guardando' || estado === 'erro' ? (
-              <span role="status" className="font-bold text-(--sz-ink-muted) text-sm">
-                {estado === 'guardando'
-                  ? 'Guardando…'
-                  : 'Não deu para guardar o desenho agora. Toque em Guardar desenho de novo.'}
-              </span>
-            ) : null}
-          </div>
-        </>
-      ) : (
-        <div className="flex flex-wrap items-center gap-4">
-          {salvo ? (
-            <img
-              src={salvo.url}
-              alt="Seu desenho guardado"
-              width={salvo.width}
-              height={salvo.height}
-              className="w-full max-w-sm rounded-2xl bg-white shadow-[inset_0_0_0_2px_var(--sz-line)]"
-            />
-          ) : null}
-          {dentro ? null : (
-            <button
-              type="button"
-              onClick={() => {
-                setVazio(true)
-                setEstado('livre')
-                setAberto(true)
-              }}
-              className="fx-botao fx-botao--branco flex min-h-11 items-center gap-3 px-4 text-base"
-            >
-              <span
-                aria-hidden
-                className="grid size-11 place-items-center rounded-full bg-[#6d3bf5] text-white"
-              >
-                <Pencil className="size-6" />
-              </span>
-              {salvo ? 'Desenhar de novo' : 'Desenhar'}
-            </button>
-          )}
-          {estado === 'guardado' ? (
-            <span role="status" className="font-bold text-(--sz-ink-muted) text-sm">
-              Desenho guardado.
-            </span>
-          ) : null}
-        </div>
-      )}
+    <section aria-label="Desenhar" className="flex flex-col gap-4">
+      <QuadroDeDesenho
+        rotulo="Seu desenho"
+        largura={LESSON_LEARNER_DRAWING_WIDTH}
+        altura={LESSON_LEARNER_DRAWING_HEIGHT}
+        onMudar={setVazio}
+        handleRef={quadro}
+      />
+      <div className="kz-linha flex-wrap">
+        <Botao
+          papel="terminar"
+          disabled={vazio}
+          ocupado={estado === 'guardando' && 'Guardando'}
+          onClick={() => void guardar()}
+        >
+          Guardar desenho
+        </Botao>
+        <Botao
+          papel="outro"
+          disabled={estado === 'guardando'}
+          onClick={() => {
+            onAberto(false)
+            setEstado('livre')
+          }}
+        >
+          Cancelar
+        </Botao>
+        {estado === 'erro' ? (
+          <span role="status" className="kz-apoio">
+            Não deu para guardar o desenho agora. Toque em Guardar desenho de novo.
+          </span>
+        ) : null}
+      </div>
     </section>
   )
 }

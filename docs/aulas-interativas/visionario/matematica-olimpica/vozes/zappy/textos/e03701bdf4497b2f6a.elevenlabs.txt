@@ -1,0 +1,1 @@
+[engaging, conversational voice] f(x) é igual a x ao quadrado mais 1 se x é zero ou mais. f(x) é igual a 1 menos x se x é negativo. Quanto vale f(2) mais f( menos 2)?

@@ -101,7 +101,7 @@ def extra_problem(topic,level,v,N,J):
         return J(topic,'Uma fita medida em blocos pequenos tem medida 12. A mesma fita mede 6 blocos grandes. O que se pode concluir sobre as unidades, se não há espaços nem sobreposição?','Um bloco grande equivale a dois pequenos. O comprimento é o mesmo; a quantidade de unidades varia inversamente com o tamanho de cada unidade.',['Mantém a mesma fita.','Relaciona as duas contagens.','Distingue grandeza e unidade.'])
     if topic=='calendario':
         days=7*a+b
-        if level==0:return N(topic,f'Hoje é segunda-feira. Daqui a {7*a} dias, quantos dias terão passado depois da última segunda-feira?',0,f'{7*a} dias são {a} semanas completas. O dia da semana é novamente segunda-feira.')
+        if level==0:return N(topic,f'Hoje é segunda-feira. Daqui a {7*a} dias será segunda-feira de novo. Quantas semanas completas terão passado?',a,f'Cada semana tem 7 dias: {7*a}÷7={a}.')
         if level==1:return N(topic,f'Um evento começa às 9h45 e dura {60+a*5} minutos. Em quantos minutos passa das 10h?',45+a*5,f'Faltam 15 minutos para as dez. Restam {60+a*5}−15={45+a*5} minutos.',unit='min')
         return J(topic,'De 28 de abril a 3 de maio passaram cinco dias, mas alguém contou seis datas. Como as duas contagens podem ser explicadas?','Há cinco intervalos de um dia. Contando ambas as datas extremas, aparecem seis datas. A duração não conta a partida como um dia já transcorrido.',['Lista ou representa as datas.','Distingue intervalos de pontos.','Responde à duração solicitada.'])
     if topic=='extremos':
@@ -114,7 +114,7 @@ def extra_problem(topic,level,v,N,J):
         if level==1:return N(topic,f'Qual é a soma dos ângulos internos de um polígono convexo com {sides} lados?',180*(sides-2),f'São {sides-2} triângulos de 180°: {180*(sides-2)}°.')
         return J(topic,'Um hexágono tem soma dos ângulos internos igual a 720°. Isso garante que cada ângulo mede 120°? Explique.','Não. A soma não garante igualdade dos ângulos. É preciso saber que todos são iguais; hexágonos convexos irregulares podem ter ângulos diferentes com a mesma soma.',['Distingue soma e igualdade.','Indica a condição adicional.','Apresenta ou descreve um contraexemplo admissível.'])
     if topic=='quadrados-magicos':
-        if level==0:return N(topic,f'Um quadrado mágico tem soma {15+a}. Uma linha contém 8 e 1. Qual é o terceiro número?',6+a,f'{15+a}−8−1={6+a}.')
+        if level==0:return N(topic,f'Num quadrado mágico 3×3, toda linha, toda coluna e toda diagonal soma {15+a}. A primeira linha já tem 8 e 1. Que número falta nela?',6+a,f'{15+a}−8−1={6+a}.')
         if level==1:return N(topic,'Usando os números de 1 a 9 uma vez em um quadrado mágico 3×3, qual é a soma de cada linha?',15,'A soma de todos é 45; as três linhas têm a mesma soma: 45/3=15.')
         return J(topic,'No quadrado mágico 3×3 com 1 a 9, prove que o centro vale 5.','As quatro linhas que passam pelo centro somam 4×15=60. Contam os demais números uma vez e o centro quatro vezes. Logo 60=45+3c, de onde c=5.',['Obtém soma 15.','Controla a multiplicidade do centro.','Conclui pela equação ou argumento equivalente.'])
     if topic=='sistemas':

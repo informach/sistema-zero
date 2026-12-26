@@ -159,7 +159,9 @@ test('o plano aceita sem meta e a calculadora; o padrão segue sem calculadora e
   expect(ActivityAssessmentPlanInputSchema.safeParse({ goalMinutes: 0 }).success).toBe(true)
   expect(ActivityAssessmentPlanInputSchema.safeParse({ calculator: 'off' }).success).toBe(true)
   expect(ActivityAssessmentPlanInputSchema.safeParse({ calculator: 'talvez' }).success).toBe(false)
-  expect(ActivityAssessmentPlanInputSchema.safeParse({ goalMinutes: 20 }).success).toBe(false)
+  // 20 e 25 são da prova de Educação financeira (100 minutos em quatro trechos).
+  expect(ActivityAssessmentPlanInputSchema.safeParse({ goalMinutes: 25 }).success).toBe(true)
+  expect(ActivityAssessmentPlanInputSchema.safeParse({ goalMinutes: 50 }).success).toBe(false)
   expect(
     ActivityAssessmentPlanSchema.safeParse({
       attemptId: '0b9d6f0e-6f3c-4a59-9d4c-2b8f8a2d1e01',
@@ -201,6 +203,33 @@ test('o dono vê tudo, sem o tempo de cada questão nem o Ouvir', () => {
   // O que treinar sai do Básico do Realizador (aula 49 → o jogo dela).
   const jogo = jogoDaAulaDoRealizador(49)
   expect(report.practice[0]?.game).toBe(jogo ?? undefined)
+})
+
+test('o resumo manda treinar no jogo escrito na questão; sem ele, no do Básico da aula', () => {
+  const familia = 'simulado-realizador:intermediaria'
+  const report = activityAssessmentReport({
+    ...datas,
+    steps: [
+      step(1, 'b', {}, { problemFamilyKey: `${familia}:treino-intermediario-07` }),
+      step(2, 'b', {}, { problemFamilyKey: `${familia}:treino-basico-07` }),
+      step(3, 'b', {}, { problemFamilyKey: `${familia}:treino-intermediario-07` }),
+      step(4, 'b'),
+      step(5, 'a', {}, { problemFamilyKey: `${familia}:treino-avancado-01` }),
+    ],
+    audience: 'owner',
+  })
+  expect(report.questions.map((q) => q.training)).toEqual([
+    { level: 'intermediario', game: 7 },
+    { level: 'basico', game: 7 },
+    { level: 'intermediario', game: 7 },
+    undefined,
+    { level: 'avancado', game: 1 },
+  ])
+  expect(report.practice.map(({ game, level, title }) => [game, level, title])).toEqual([
+    [7, 'intermediario', 'Variações de preço'],
+    [7, undefined, 'Frações e descontos'],
+    [3, undefined, 'Produtos e lotes'],
+  ])
 })
 
 test('o link leva só o nível escolhido', () => {

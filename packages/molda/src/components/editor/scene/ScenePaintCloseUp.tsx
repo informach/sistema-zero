@@ -1,3 +1,4 @@
+import { Caixinha } from '@sistemazero/ui/kids'
 import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
 import { SCENE_PAINT_COPY as copy } from '../../../core/scenePaintCopy'
 import type { BrushSize, Texel } from '../../../paint/skinPaint'
@@ -167,15 +168,13 @@ export function ScenePaintCloseUp({
         <Button className="px-2 text-xs" disabled={drawing} onClick={() => setZoom(null)}>
           {copy.fitPixels}
         </Button>
-        <label className="flex min-h-11 items-center gap-1 text-xs">
-          <input
-            type="checkbox"
-            name="paint-closeup-grid"
-            checked={grid}
-            onChange={(event) => setGrid(event.target.checked)}
-          />
+        <Caixinha
+          name="paint-closeup-grid"
+          checked={grid}
+          onChange={(event) => setGrid(event.target.checked)}
+        >
           {copy.pixelGrid}
-        </label>
+        </Caixinha>
       </div>
       <div
         ref={scroll}

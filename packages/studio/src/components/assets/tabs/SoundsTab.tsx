@@ -1,3 +1,4 @@
+import { Upload } from 'lucide-react'
 import type { JSX } from 'react'
 import type { ProjectAsset } from '#core'
 import { Button } from '#ui'
@@ -8,6 +9,7 @@ import {
   type AssetsTabCommon,
   DeleteAssetButton,
   EmptyHint,
+  ParteDosMateriais,
 } from './common'
 
 export interface SoundsTabProps extends AssetsTabCommon {
@@ -40,12 +42,26 @@ export function SoundsTab({
   return (
     <div className="flex flex-col gap-4">
       {allowUpload && (pgzero || raylib) ? (
-        <div className="flex flex-col gap-2">
+        <div className="flex flex-col items-start gap-2">
           <div className="flex flex-wrap gap-2">
-            <Button variant="primary" size="sm" disabled={busy} onClick={() => onUpload('sound')}>
+            <Button
+              variant="primary"
+              papel="projeto"
+              icone={Upload}
+              size="sm"
+              disabled={busy}
+              onClick={() => onUpload('sound')}
+            >
               {busy ? 'Processando…' : '🔊 Enviar som curto'}
             </Button>
-            <Button variant="primary" size="sm" disabled={busy} onClick={() => onUpload('music')}>
+            <Button
+              variant="primary"
+              papel="projeto"
+              icone={Upload}
+              size="sm"
+              disabled={busy}
+              onClick={() => onUpload('music')}
+            >
               {busy ? 'Processando…' : '🎵 Enviar música'}
             </Button>
           </div>
@@ -64,8 +80,15 @@ export function SoundsTab({
           )}
         </div>
       ) : allowUpload ? (
-        <div className="flex flex-col gap-2">
-          <Button variant="primary" size="sm" disabled={busy} onClick={() => onUpload()}>
+        <div className="flex flex-col items-start gap-2">
+          <Button
+            variant="primary"
+            papel="projeto"
+            icone={Upload}
+            size="sm"
+            disabled={busy}
+            onClick={() => onUpload()}
+          >
             {busy ? 'Processando…' : '🔊 Enviar som'}
           </Button>
           {/* O que cabe, ANTES do envio. A dúvida veio da dona do produto ("qual
@@ -80,10 +103,7 @@ export function SoundsTab({
         </div>
       ) : null}
 
-      <section>
-        <h3 className="mb-2 text-xs font-semibold uppercase tracking-wide text-sz-fg-mute">
-          No projeto
-        </h3>
+      <ParteDosMateriais titulo="No projeto">
         {sounds.length === 0 ? (
           <EmptyHint>
             {allowUpload
@@ -111,7 +131,7 @@ export function SoundsTab({
             ))}
           </ul>
         )}
-      </section>
+      </ParteDosMateriais>
     </div>
   )
 }

@@ -1,6 +1,6 @@
 import {
   cues,
-  label,
+  figuras as label,
 } from '../../../../../packages/community-kids/public/computacao-faisca/intermediario/roteiro.json'
 
 const names: Record<string, string> = {
@@ -95,7 +95,11 @@ export function atividadeIntermediaria(row: readonly string[], variant: string) 
           .filter((k) => k !== answerId)
           .map((k) => [
             k,
-            kind === 'send' && k.split('-')[0] !== k.split('-')[1] ? cues.mixed : feedback,
+            kind === 'both'
+              ? cues.other
+              : kind === 'send' && k.split('-')[0] !== k.split('-')[1]
+                ? cues.mixed
+                : feedback,
           ]),
       ),
     },

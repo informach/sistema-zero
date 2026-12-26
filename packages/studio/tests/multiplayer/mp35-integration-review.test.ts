@@ -25,6 +25,14 @@ test('o runner comum confere o Avançado nos três modos, com híbrido e checage
   }
 }, 120_000)
 
+// O teste do plano (05-adaptadores-javascript.md, MP-35): a evidência do Avançado traz a
+// `controller-parity`, a trajetória do kernel com a aventura compilada contra a da campanha.
+test('o adapter avançado conserva o resultado do replay canônico', async () => {
+  const evidence = await verifyAdapter('game-2d-advanced', 'competitive-action', 'browser')
+  expect(evidence.passed).toBe(true)
+  expect(evidence.checks.find((c) => c.name === 'controller-parity')?.passed).toBe(true)
+}, 120_000)
+
 test('encerrar durante o tick espera o passo e recusa novos avanços', async () => {
   const kernel = await qualifiedKernel()
   const { rules } = await compileAdvancedRules('competitive-action', kernel.hash)

@@ -1,0 +1,1 @@
+[engaging, conversational voice] Uma função faz f(x) é igual a 3x mais 2. Quanto vale f(f(1))?

@@ -23,7 +23,7 @@ describe('lesson completion requirements', () => {
           blockId: 'video',
           revision: 'v1',
           positionSeconds: null,
-          answers: { videoDuration: 100, videoRanges: watched ? ['0:90'] : ['0:40'] },
+          answers: { videoDuration: 100, videoRanges: watched ? ['0:95'] : ['0:40'] },
           hintsUsed: 0,
           attemptsCount: 0,
           result: null,
@@ -125,10 +125,11 @@ describe('lesson completion requirements', () => {
         videoBlockIds: ['video'],
         materialItems: [{ blockId: 'files', itemIds: ['one', 'two'] }],
       }).map((requirement) => requirement.complete)
-    expect(evaluate(['0:90'], ['one'])).toEqual([true, false])
+    expect(evaluate(['0:95'], ['one'])).toEqual([true, false])
+    expect(evaluate(['0:94'], ['one', 'two'])).toEqual([false, true])
     expect(evaluate(['0:40'], ['one', 'two'])).toEqual([false, true])
-    expect(evaluate(['0:90'], ['one', 'two'], 'old')).toEqual([true, false])
-    expect(evaluate(['0:90'], ['one', 'two'])).toEqual([true, true])
+    expect(evaluate(['0:95'], ['one', 'two'], 'old')).toEqual([true, false])
+    expect(evaluate(['0:95'], ['one', 'two'])).toEqual([true, true])
   })
   test('reusing a project points to its primary section and counts a single requirement', () => {
     const first = {

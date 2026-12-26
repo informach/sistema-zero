@@ -19,5 +19,5 @@ Só o tamanho, o canto e o degrau, iguais aos do Voltar.
 
 ## No código
 
-- **Parte de:** `.sz-apoios__fechar`
+- **Peça:** `Fechar`, em `packages/ui/src/kids/quadrado.tsx`
 - **Substitui:** Os 18 desenhos de fechar

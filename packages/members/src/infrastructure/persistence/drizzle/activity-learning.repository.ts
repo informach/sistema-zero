@@ -1,3 +1,4 @@
+import { DESTINO_NA_FAMILIA } from '@sistemazero/core/activity-games/jogos-de-matematica'
 import {
   ACTIVITY_LEARNING_NOTICE,
   type ActivityAssessmentCandidatesQuery,
@@ -34,9 +35,12 @@ function scoped(profileId: string, audience: 'learner' | 'guardian' = 'learner')
   )`
 }
 
+/** O jogo ou a missão que treina a questão mora na família dela, mas não a muda: sai antes de comparar. */
+const semTreino = (family: ReturnType<typeof sql>) =>
+  sql`regexp_replace(${family},${sql.raw(`'${DESTINO_NA_FAMILIA}'`)},'')`
 /** Family identities include the editorial namespace, never a household identity. */
 const familyKey = (namespace: ReturnType<typeof sql>, family: ReturnType<typeof sql>) =>
-  sql`jsonb_build_array(${namespace},${family})::text`
+  sql`jsonb_build_array(${namespace},${semTreino(family)})::text`
 
 const nullableText = z.string().nullable()
 /** What the SQL below projects from the pinned revision and the child's own latest evidence. */
@@ -283,8 +287,8 @@ export class DrizzleActivityLearningRepository {
           select 1 from scoped prior cross join lateral jsonb_array_elements(prior.variant->'steps') ps
           where prior.id<>a.id and prior.started_at<=a.started_at
             and prior.learning->>'sourceNamespace'=a.learning->>'sourceNamespace'
-            and ps->'learning'->>'problemFamilyKey'=f.key))::int as familiar
-        from (select distinct s->'learning'->>'problemFamilyKey' as key
+            and ${semTreino(sql`ps->'learning'->>'problemFamilyKey'`)}=f.key))::int as familiar
+        from (select distinct ${semTreino(sql`s->'learning'->>'problemFamilyKey'`)} as key
           from jsonb_array_elements(a.variant->'steps') s
           where s->'learning'->>'problemFamilyKey' is not null) f
       ) families order by a.started_at desc,a.id desc`)
@@ -472,9 +476,11 @@ export class DrizzleActivityLearningRepository {
         select a.id,r.id as revision_id,r.title,r.content,v as variant
         from members.activities a join members.activity_libraries l on l.id=a.library_id
         join members.activity_revisions r on r.id=a.current_revision_id
-        cross join lateral (select v from jsonb_array_elements(r.content->'variants') v
-          where v->>'audience'='home' and v->'interactionPolicy'->>'mode'='assessment'
-          order by v->>'id' limit 1) chosen
+        -- A primeira forma da prova, na ordem da atividade.
+        cross join lateral (select t.v from jsonb_array_elements(r.content->'variants')
+          with ordinality t(v,ord)
+          where t.v->>'audience'='home' and t.v->'interactionPolicy'->>'mode'='assessment'
+          order by t.ord limit 1) chosen
         left join members.activity_revision_withdrawals w on w.revision_id=r.id
         where l.id=${query.libraryId}::uuid and l.state='published' and w.revision_id is null
           and ${query.after ? sql`a.id>${query.after}::uuid` : sql`true`}

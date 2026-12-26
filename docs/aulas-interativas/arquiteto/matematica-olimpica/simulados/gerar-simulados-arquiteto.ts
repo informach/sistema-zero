@@ -24,6 +24,7 @@ import { readFile, writeFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 import { deriveCompletionPolicy } from '../../../../../packages/core/src/activity-attempts'
 import { JOGO_DA_AULA_DO_ARQUITETO } from '../../../../../packages/core/src/activity-games/arquiteto-basico'
+import { trechoDoTreino } from '../../../../../packages/core/src/activity-games/jogos-de-matematica'
 import { ActivityInteractionFigureSchema } from '../../../../../packages/core/src/activity-interactions'
 import { justificationPartsAnswer } from '../../../../../packages/core/src/activity-interactions/explained-answer'
 import { ActivityPublicationContentSchema } from '../../../../../packages/core/src/activity-library/content'
@@ -322,7 +323,7 @@ function passos(prova: ProvaDoArquiteto): Passo[] {
   prova.questoes.forEach((q, i) => {
     const learning = (sufixo: string, item: string) => ({
       skillKey: `arquiteto-aula-${nn(q.aula)}`,
-      problemFamilyKey: `simulado-arquiteto:${prova.arquivo}${sufixo}`,
+      problemFamilyKey: `simulado-arquiteto:${prova.arquivo}${trechoDoTreino(q.treino)}${sufixo}`,
       purpose: 'assessment',
       domain: 'common',
       sourceItemId: `exam.mo.${prova.arquivo}.v2.${i + 1}${item}`,
@@ -410,12 +411,12 @@ function manifesto(prova: ProvaDoArquiteto) {
   const todos = passos(prova)
   const trechos = prova.pausas.length + 1
   const descricao = canguru
-    ? `Simulado autoral no formato do ${prova.titulo}, na linguagem do Arquiteto: ${n} questões em 3 blocos, com figura, plano da prova, duas voltas e leitura pelo Zappy. Os pontos e o desconto do Canguru ficam só no relatório do adulto. Não é prova oficial nem tem nota de corte.`
+    ? `Simulado autoral no formato do ${prova.titulo}, na linguagem do Arquiteto: ${n} questões em 3 blocos, com figura, plano da prova, duas voltas e leitura pelo Zappy. A abertura conta quanto vale cada questão e o desconto de quem erra. Não é prova oficial nem tem nota de corte.`
     : emItens
-      ? `Simulado autoral no formato da prova ${prova.titulo}: ${n} questões com figura, cada uma com os itens a e b (resposta em número) e c (um argumento em três partes, escrito, desenhado ou falado, revisado com os critérios; o adulto dá a nota pela rubrica). Até 20 pontos por questão. Não é prova oficial nem tem nota de corte.`
+      ? `Simulado autoral no formato da prova ${prova.titulo}: ${n} questões com figura, cada uma com os itens a e b (resposta em número) e c (um argumento em três partes, escrito, desenhado ou falado, conferido por quem fez a prova, pela rubrica e com o modelo à vista). Até 20 pontos por questão. Não é prova oficial nem tem nota de corte.`
       : `Simulado autoral no formato da prova ${prova.titulo}: ${n} questões com figura${numericas ? ' e resposta em número' : ''}, em ${trechos} trechos com pausa, plano da prova, duas voltas e leitura pelo Zappy. A correção traz dois caminhos, o que cada engano indica e um "E se…?". Não é prova oficial nem tem nota de corte.`
   const instrucoes = emItens
-    ? `São ${n} questões, cada uma com os itens a, b e c, em trechos com pausa. Nos itens a e b a resposta é um número, no teclado da tela. No item c, monte o argumento em três partes (o que vou mostrar, por quê, como conferi), do seu jeito: escrevendo, desenhando ou falando, e revise com os critérios antes de guardar. O Zappy lê cada item. A correção aparece depois de entregar. A prova de verdade tem ${minutos / 60} horas.`
+    ? `São ${n} questões, cada uma com os itens a, b e c, em trechos com pausa. Nos itens a e b a resposta é um número, no teclado da tela. No item c, monte o argumento em três partes (o que vou mostrar, por quê, como conferi), do seu jeito: escrevendo, desenhando ou falando, e revise com os critérios antes de guardar. O Zappy lê cada item. A correção aparece depois de entregar: nela, você vê um jeito de resolver e dá a sua nota ao item c. A prova de verdade tem ${minutos / 60} horas.`
     : `São ${n} questões, em ${trechos} trechos com uma pausa entre eles. Antes de começar, escolha o seu plano: na ordem ou em duas voltas, e a meta de tempo por trecho. Risque as alternativas que descartar e diga como conferiu cada resposta, ou deixe para verificar na segunda volta.${numericas ? ' A resposta em número vai no teclado da tela.' : ''} A correção aparece depois de entregar. A prova de verdade tem ${minutos} minutos.`
   return {
     ...molde,
@@ -458,6 +459,7 @@ function privado(prova: ProvaDoArquiteto) {
       tema: q.tema,
       aula: q.aula,
       jogo: JOGO_DA_AULA_DO_ARQUITETO[q.aula],
+      ...(q.treino ? { treino: q.treino } : {}),
       prompt: q.enunciado,
       ...(ehItens(q)
         ? {

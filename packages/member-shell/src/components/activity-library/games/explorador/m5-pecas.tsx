@@ -154,17 +154,24 @@ export function CartaM5({
   )
 }
 
-/** A moldura das figuras paradas dos cartões (o `cartao_fig` do canvas, 1104 × 262). */
-export function QuadroM5({ label, children }: Readonly<{ label: string; children: ReactNode }>) {
+/**
+ * A moldura das figuras paradas dos cartões (o `cartao_fig` do canvas, 1104 × 262). A pergunta fica
+ * só no balão: `topo` é onde o quadro começa.
+ */
+export function QuadroM5({
+  label,
+  topo,
+  children,
+}: Readonly<{ label: string; topo: number; children: ReactNode }>) {
   return (
     <svg
       role="img"
       aria-label={label}
-      viewBox="0 0 1104 262"
+      viewBox={`0 ${topo} 1104 ${262 - topo}`}
       className="block h-auto w-full"
       style={{ maxWidth: 1104, margin: '0 auto' }}
     >
-      <rect x="0" y="0" width="1104" height="262" rx="22" style={{ fill: M5_COR.fundo }} />
+      <rect y={topo} width="1104" height={262 - topo} rx="22" style={{ fill: M5_COR.fundo }} />
       {children}
     </svg>
   )

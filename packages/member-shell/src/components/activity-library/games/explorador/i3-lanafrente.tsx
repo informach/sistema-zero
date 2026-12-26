@@ -17,7 +17,6 @@ import {
   I3Cartas,
   I3Cena,
   I3Figura,
-  I3FiguraTexto,
   I3Texto,
   useRetrato,
 } from './i3-pecas'
@@ -351,9 +350,6 @@ function Casinhas({
       />
       {emPe ? (
         <>
-          <I3Texto nunito tamanho={17} style={{ ...em(0, 270, 150), lineHeight: 1.2 }}>
-            Quantos palitos para {target} casinhas?
-          </I3Texto>
           <Mais
             label="Mais uma casinha"
             onClick={mais}
@@ -365,9 +361,6 @@ function Casinhas({
         </>
       ) : (
         <>
-          <I3Texto nunito tamanho={26} style={em(66, 318)}>
-            Quantos palitos para {target} casinhas?
-          </I3Texto>
           <div style={em(66, 364)}>{cartas(140, 104, 52, 18)}</div>
           <Mais
             label="Mais uma casinha"
@@ -408,12 +401,12 @@ function Trens({
     ? { x: 0, y: 66, w: 160, cols: [64, 48, 48], hh: 24, rh: 60, gap: 6, porColuna: 3, colGap: 10 }
     : {
         x: 776,
-        y: 28,
+        y: 12,
         w: 350,
         cols: [130, 110, 110],
-        hh: 40,
-        rh: 60,
-        gap: 8,
+        hh: 36,
+        rh: 70,
+        gap: 6,
         porColuna: 99,
         colGap: 0,
       }
@@ -428,7 +421,7 @@ function Trens({
     onSay(`Dia ${nd}: azul ${azul(nd)}, verde ${verde(nd)}.`)
   }
   const W = emPe ? I3_RETRATO : 1152
-  const H = emPe ? 362 : 490
+  const H = emPe ? 362 : 506
   const linhaY = (k: number) => TB.y + TB.hh + 4 + (k % TB.porColuna) * (TB.rh + TB.gap)
   const linhaX = (k: number) => TB.x + Math.floor(k / TB.porColuna) * (TB.w + TB.colGap)
   const trens = [
@@ -564,24 +557,13 @@ function Trens({
           />
         ) : null
       ) : (
-        <>
-          <I3Texto nunito tamanho={25} style={{ ...em(66, 258, 600), lineHeight: 1.3 }}>
-            Em que dia os dois ficam do mesmo tamanho? Toque na linha desse dia.
-            <br />
-            <span style={{ fontSize: 20, color: '#46536e' }}>
-              Azul: começa com {azul(0)} e ganha {azul(1) - azul(0)} por dia.
-              <br />
-              Verde: começa com {verde(0)} e ganha {verde(1) - verde(0)} por dia.
-            </span>
-          </I3Texto>
-          <Mais
-            label="Mais um dia"
-            onClick={mais}
-            disabled={disabled}
-            fonte={28}
-            style={em(66, 400, 280, 84)}
-          />
-        </>
+        <Mais
+          label="Mais um dia"
+          onClick={mais}
+          disabled={disabled}
+          fonte={28}
+          style={em(66, 400, 280, 84)}
+        />
       )}
     </M3Quadro>
   )
@@ -638,14 +620,9 @@ function FiguraL({ config, play, disabled: travado, mode = 'play', onPlay, onSay
           <span style={{ fontSize: 18, color: '#46536e' }}>{qtd}</span>
         </I3Texto>
       ) : (
-        <>
-          <I3Texto nunito tamanho={26} style={{ ...em(446, 48, 680), lineHeight: 1.3 }}>
-            Qual figura tem {config.target} quadradinhos? Toque em +1 figura.
-          </I3Texto>
-          <I3Texto tamanho={40} style={em(446, 268, 680)}>
-            Figura {n}: <span style={{ color: '#46536e' }}>{qtd}</span>
-          </I3Texto>
-        </>
+        <I3Texto tamanho={40} style={em(446, 268, 680)}>
+          Figura {n}: <span style={{ color: '#46536e' }}>{qtd}</span>
+        </I3Texto>
       )}
       <Tabela
         T={T}
@@ -730,29 +707,21 @@ export function figuraLanafrente(config: Config): ReactNode {
   )
   return (
     <I3Figura
+      topo={[75, 100]}
       label={texto}
       largo={
         <>
-          <I3FiguraTexto linhas={[texto]} retrato={false} />
           {L(1, 300, 220, 40)}
           {L(2, 440, 220, 40)}
           {L(3, 620, 220, 40)}
-          {rotulo(320, 250, 'figura 1', 19)}
-          {rotulo(480, 250, 'figura 2', 19)}
-          {rotulo(680, 250, 'figura 3', 19)}
+          {rotulo(320, 250, 'figura 1', 24)}
+          {rotulo(480, 250, 'figura 2', 24)}
+          {rotulo(680, 250, 'figura 3', 24)}
           {reticencias(840, 200, 44)}
         </>
       }
       retrato={
         <>
-          <I3FiguraTexto
-            linhas={[
-              `A figura 1 tem ${v(1)} ${nome(1)}, a 2 tem ${v(2)},`,
-              `a 3 tem ${v(3)}. Qual figura tem`,
-              `${config.target} quadradinhos?`,
-            ]}
-            retrato
-          />
           {L(1, 30, 196, 26)}
           {L(2, 104, 196, 26)}
           {L(3, 204, 196, 26)}

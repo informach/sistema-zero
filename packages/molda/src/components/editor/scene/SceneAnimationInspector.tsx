@@ -1,3 +1,4 @@
+import { Caixinha } from '@sistemazero/ui/kids'
 import { useMemo, useState, useSyncExternalStore } from 'react'
 import { useStore } from 'zustand'
 import { COPY } from '../../../core/copy'
@@ -455,10 +456,7 @@ export function SceneAnimationInspector({
                       className={field}
                     />
                   </label>
-                  <label className="flex min-h-11 items-center gap-2 text-sm">
-                    <input name="retime" type="checkbox" className="size-5 accent-mld-accent" />
-                    {copy.animationRetime}
-                  </label>
+                  <Caixinha name="retime">{copy.animationRetime}</Caixinha>
                   <label className="block space-y-1 text-sm">
                     <span>{copy.animationFps}</span>
                     <input

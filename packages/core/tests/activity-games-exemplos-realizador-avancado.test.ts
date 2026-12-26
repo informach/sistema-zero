@@ -132,7 +132,7 @@ test('Bilhetes, fichas em linhas e relatórios têm caso próprio, sem repetir o
         : []
     }),
   )
-  expect(rodadas).toBe(88)
+  expect(rodadas).toBe(98)
   expect(repetidos).toEqual([])
 })
 
@@ -163,11 +163,14 @@ test('As dicas, as falas e o caderno não voltam a entregar a resposta', () => {
 })
 
 test('O gabarito segue a regra da lição e da previsão', () => {
+  // A lição do acerto fecha o raciocínio com a conta inteira e nunca traz pergunta (25/12/2026).
   for (const [g, game] of games.entries())
     for (const [r, m] of game.rounds.entries()) {
       const s = gabarito[g]?.rounds[r] as Answer
-      if (m.kind === 'pair') expect(s.lesson).toBe(m.cue as string)
-      if (m.kind === 'review') expect(s.lesson).toBe(`${m.proof?.[s.reason]} ${m.h}`)
+      expect(s.lesson).not.toContain('?')
+      if (m.kind === 'review') {
+        expect(s.lesson).toStartWith(`${m.proof?.[s.reason]} `)
+      }
       if (m.forecast && s.prediction) expect(m.forecast.slice(1)).toContain(s.prediction)
     }
 })
@@ -177,7 +180,9 @@ test('O gabarito segue a regra da lição e da previsão', () => {
 const numeros = (t: string) => [...t.matchAll(/\d[\d.]*(?:,\d+)?/g)].map((m) => m[0]).sort()
 test('Os laboratórios têm enunciado próprio e o dinheiro numa escala diferente da do Visionário', () => {
   const arquiteto = arquitetoAdvanced as { rounds: { q: string }[] }[]
-  const visionario = visionarioAdvanced as { rounds: { q: string }[] }[]
+  const visionario = visionarioAdvanced as {
+    rounds: { q: string; kind: string; visual: { conta?: string } }[]
+  }[]
   const repetidos: string[] = [],
     mesmosNumeros: string[] = [],
     escalas: string[] = []
@@ -202,14 +207,17 @@ test('Os laboratórios têm enunciado próprio e o dinheiro numa escala diferent
     if (!game.rounds.some((m) => m.kind === 'lab')) return
     if (sem) {
       if (k !== 1) escalas.push(`#${n}: sem escala com escala ${k}`)
-      if (!SEM_ESCALA.avancado[n]) escalas.push(`#${n}: sem escala só no Realizador`)
+      // Onde o Visionário trocou o jogo (25/12/2026), não há mais laboratório dele para comparar.
+      const mesmo = visionario[g]?.rounds.some((m) => m.kind === 'lab' && !m.visual.conta)
+      if (mesmo && !SEM_ESCALA.avancado[n]) escalas.push(`#${n}: sem escala só no Realizador`)
     } else {
       if (k <= 1) escalas.push(`#${n}: sem escala e fora de SEM_ESCALA`)
       if (k === (ESCALA_DOS_LABORATORIOS.avancado[n] ?? 1))
         escalas.push(`#${n}: a escala do Visionário`)
     }
   })
-  expect(laboratorios).toBe(56)
+  // Em 25/12/2026, o 30, o 42, o 44, o 47 e o 48 deixaram de ter laboratório (jogos próprios).
+  expect(laboratorios).toBe(46)
   expect(repetidos).toEqual([])
   expect(mesmosNumeros).toEqual([])
   expect(escalas).toEqual([])

@@ -51,10 +51,10 @@
     "Confira qual regra vale nesta rodada."
   ],
   "ledger": [
-    "Marque um recibo.",
+    "Marque um valor.",
     "Toque de novo para retirar.",
-    "Agora marque outro movimento.",
-    "Veja como cada recibo muda a conta."
+    "Agora marque outro valor.",
+    "Veja como cada valor muda a conta."
   ],
   "weeks": [
     "Avance uma semana.",

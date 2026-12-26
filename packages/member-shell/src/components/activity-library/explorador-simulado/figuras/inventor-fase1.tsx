@@ -5,6 +5,10 @@ import type { Valores } from './formas'
  * Os desenhos da prova OBMEP 1 · 1ª fase do Inventor (canvas revisado), todos numa área de
  * 520 × 300, no traço do protótipo. Cada desenho é de uma questão só e mostra só o que o enunciado
  * já diz (os números estão no próprio desenho; os valores do conteúdo ficam vazios).
+ *
+ * `in-barras`, `in-notas` e `in-falas` são da primeira versão publicada, com Ana, Beto, Lia, Bia e Caio
+ * também no enunciado: ficam assim para as tentativas dela. A versão de hoje usa `coe-murais`,
+ * `inb-colunas` e `ine-ilha`, que recebem os nomes da questão.
  */
 
 function BarrasFracao(_props: Readonly<{ v: Valores }>) {
@@ -2177,20 +2181,42 @@ function CartasViradas(_props: Readonly<{ v: Valores }>) {
         width="42"
         height="62"
         rx="8"
-        fill="#6d3bf5"
+        fill="#fff"
         stroke="#0f1a33"
         strokeWidth="3"
       ></rect>
+      <text
+        x="137"
+        y="120"
+        textAnchor="middle"
+        fontFamily="'Baloo 2', sans-serif"
+        fontWeight="800"
+        fontSize="24"
+        fill="#ffc02e"
+      >
+        ★
+      </text>
       <rect
         x="166"
         y="80"
         width="42"
         height="62"
         rx="8"
-        fill="#6d3bf5"
+        fill="#fff"
         stroke="#0f1a33"
         strokeWidth="3"
       ></rect>
+      <text
+        x="187"
+        y="120"
+        textAnchor="middle"
+        fontFamily="'Baloo 2', sans-serif"
+        fontWeight="800"
+        fontSize="24"
+        fill="#ffc02e"
+      >
+        ★
+      </text>
       <rect
         x="216"
         y="80"
@@ -2260,10 +2286,21 @@ function CartasViradas(_props: Readonly<{ v: Valores }>) {
         width="42"
         height="62"
         rx="8"
-        fill="#6d3bf5"
+        fill="#fff"
         stroke="#0f1a33"
         strokeWidth="3"
       ></rect>
+      <text
+        x="387"
+        y="120"
+        textAnchor="middle"
+        fontFamily="'Baloo 2', sans-serif"
+        fontWeight="800"
+        fontSize="24"
+        fill="#ffc02e"
+      >
+        ★
+      </text>
       <rect
         x="416"
         y="80"

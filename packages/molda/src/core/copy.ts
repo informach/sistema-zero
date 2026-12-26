@@ -1383,32 +1383,17 @@ export const COPY = {
       'Atualize o Molda para tentar abrir. Você também pode baixar uma cópia de segurança.',
     recoveryNewer: 'Feita em uma versão mais nova do Molda.',
     recoveryInvalid: 'Não consegui abrir este arquivo. Não alterei o original.',
-    recoveryDownload: 'Baixar cópia de segurança',
     recoveryDownloading: 'Preparando cópia...',
     recoveryDownloadAria: (name: string) => `Baixar cópia de segurança de ${name}`,
     recoveryFailed:
       'Não consegui preparar a cópia. O original continua guardado; atualize o Molda e tente de novo.',
-    title: 'Minhas criações 3D',
-    subtitle: 'Modelos, texturas e céus para os seus jogos 3D.',
-    create: 'Criar novo',
-    empty: 'Nada por aqui ainda. Toque em "Criar novo" para montar a sua primeira criação!',
-    emptyCta: 'Começar minha primeira criação',
-    loading: 'Abrindo a sua galeria...',
-    reloadPage: 'Recarregar página',
+    title: 'Meus modelos',
     loadError: 'Não consegui abrir a sua galeria. Tente de novo daqui a pouco.',
     retry: 'Tentar de novo',
-    open: 'Abrir',
     preview: (name: string) => `Prévia de ${name}`,
     previewUnavailable: 'Abra a criação para ver de perto.',
-    creationGone: 'Essa criação não está mais aqui.',
     /** O molde pedido pelo jogo não abriu (o modelo novo não foi guardado). */
     moldeError: 'Não consegui abrir o molde agora. Tente de novo daqui a pouco.',
-    rename: 'Renomear',
-    duplicate: 'Duplicar',
-    remove: 'Apagar',
-    removeConfirmTitle: 'Apagar esta criação?',
-    removeConfirmBody: 'Ela vai sumir da galeria. Não dá para desfazer.',
-    removeConfirm: 'Apagar',
     cancel: 'Cancelar',
     storageBudget:
       'Não há espaço suficiente para guardar as últimas mudanças. Guarde uma cópia do projeto e tente novamente.',
@@ -1418,24 +1403,11 @@ export const COPY = {
       count === 1
         ? 'Uma criação da oficina nova ficou de fora: guarde ela pelo "Baixar projeto", dentro da oficina.'
         : `${count} criações da oficina nova ficaram de fora: guarde cada uma pelo "Baixar projeto", dentro da oficina.`,
-    downloadPreparing: 'Preparando o seu pacote... Os céus demoram um pouquinho.',
     downloadCancelled: 'Parei de preparar o pacote.',
     downloadReady: 'Baixei a sua galeria! Procure o .zip na pasta de downloads.',
     downloadFailed: 'Não consegui montar o pacote agora. Tente de novo daqui a pouco.',
-    importJson: 'Importar projeto',
-    importHint: 'Escolha um projeto do Molda (.molda.json) ou um pacote de projetos (.zip).',
-    imported: (count: number) =>
-      count === 1 ? 'Importei 1 projeto!' : `Importei ${count} projetos!`,
-    importedPartial: (count: number) =>
-      `Importei ${count} projetos. Não consegui importar todos; guarde o arquivo e confira o espaço disponível. Os projetos que já estavam aqui continuam guardados.`,
-    importedNone: 'Esse arquivo não tinha nenhum projeto do Molda que eu conseguisse abrir.',
-    importFailed:
-      'Não consegui abrir esse projeto. Escolha um arquivo .molda.json ou .zip que você baixou do Molda.',
-    restoreTooLarge: (maximumMb: number) =>
-      `Esse arquivo é grande demais. Escolha um arquivo de até ${maximumMb} MB.`,
-    restoreZipMissing: 'Esse .zip não tem a galeria do Molda.',
-    restoreZipDuplicate:
-      'Esse .zip tem mais de uma galeria do Molda e não é seguro trazê-lo de volta.',
+    importJson: 'Trazer um arquivo',
+    imported: (count: number) => (count === 1 ? 'Trouxe 1 criação!' : `Trouxe ${count} criações!`),
     /** O LEIA-ME.txt de dentro do "Baixar tudo". */
     readme: {
       intro: [
@@ -1449,9 +1421,9 @@ export const COPY = {
         '  ceus/      arquivos .hdr  → o bloco "Usar o céu 360°"',
         '',
         'No Estúdio, o jeito mais fácil continua sendo o botão "Trazer do Molda" na aba Modelos 3D (menu ⋯ → Materiais → Modelos 3D).',
-        'Para abrir seus projetos no Molda, use o botão "Importar projeto" e escolha este .zip.',
+        'Para abrir seus projetos no Molda, use o botão "Trazer um arquivo" e escolha este .zip.',
         'Conserve galeria.molda.json e a pasta projetos/: juntos, eles guardam toda a galeria.',
-        'Importar projeto cria novas cópias, sem substituir seus projetos guardados.',
+        'Trazer um arquivo cria novas cópias, sem substituir seus projetos guardados.',
       ],
       /** A geração seguinte viaja no arquivo nativo dela, não num .glb pronto. */
       project: (name: string, file: string) =>
@@ -1465,30 +1437,12 @@ export const COPY = {
       skipped: (kindTitle: string, name: string) =>
         `• ${kindTitle} "${name}" ficou fora dos arquivos prontos (sem peças ou grande demais para o Estúdio), mas está no backup.`,
     },
-    search: 'Buscar criação',
-    searchPlaceholder: 'Buscar por nome ou tipo',
-    searchClear: 'Limpar busca',
-    searchClearAll: 'Limpar busca e filtros',
-    searchEmpty: 'Nenhuma criação combina com essa busca.',
-    loadMore: 'Mostrar mais',
-    syncing: 'Buscando na sua conta as criações que ainda não chegaram...',
     filterKind: 'Tipo',
     filterAll: 'Todos',
-    filterAria: {
-      all: 'Mostrar todos os tipos',
-      model: 'Mostrar só modelos',
-      texture: 'Mostrar só texturas',
-      sky: 'Mostrar só céus',
-    },
-    resultCount: (count: number, total: number) =>
-      count === total ? (count === 1 ? '1 criação' : `${count} criações`) : `${count} de ${total}`,
     openStudio: 'Abrir o Estúdio',
     openCenarios: 'Cenários',
     cenariosHint: 'Monte mundos e cenários 3D com os seus modelos.',
-    faiscaStudioHint: 'Na Cena Viva 3D, toque no + de Personagens e escolha Molda.',
     studioHint: 'No Estúdio, abra o menu ⋯ → Materiais → Modelos 3D e use "Trazer do Molda".',
-    cardMenu: (name: string) => `Mais opções de ${name}`,
-    updated: 'Mexido',
   },
   kinds: {
     model: {
@@ -1532,11 +1486,8 @@ export const COPY = {
     custom: 'Do seu jeito',
   } satisfies Record<SkyPresetChoice, string>,
   newAsset: {
-    title: 'Criar novo',
     stepKind: 'O que você quer criar?',
     stepOptions: 'Como vai ser?',
-    stepName: 'Que nome vai ter?',
-    progress: (current: number, total: number) => `Passo ${current} de ${total}`,
     texelsLabel: 'Detalhes da pintura',
     texelsHint:
       'No padrão, 1 pixel da pintura ocupa 1 unidade da peça. Mais pixels permitem detalhes menores.',
@@ -1546,19 +1497,9 @@ export const COPY = {
       4: '4 pixels por unidade',
       8: '8 pixels por unidade',
     } as Record<number, string>,
-    sizeLabel: 'Tamanho da folha',
     sizeHint: 'Em pixels. 32 é um bom começo.',
-    presetLabel: 'Comece com',
     presetHint: 'Você ajusta o sol, as cores e as nuvens depois.',
-    nameLabel: 'Nome',
-    namePlaceholder: 'ex: nave, casa, grama',
-    nameHint: 'Só letras, números e hífen. É o nome que o Estúdio vai usar.',
     nameInvalid: 'Use só letras, números e hífen.',
-    nameTaken: 'Já existe uma criação com esse nome.',
-    back: 'Voltar',
-    next: 'Continuar',
-    create: 'Criar',
-    cancel: 'Cancelar',
   },
   /** "Modelos prontos": o 4º cartão do Criar novo e a grade de escolha. */
   templates: {
@@ -1613,14 +1554,6 @@ export const COPY = {
       MoldaTemplateId,
       { title: string; description: string; level: 1 | 2 | 3; challenge: string }
     >,
-  },
-  rename: {
-    title: 'Renomear',
-    label: 'Novo nome',
-    save: 'Salvar',
-    cancel: 'Cancelar',
-    open: 'Feche a criação antes de renomear.',
-    changed: 'A criação mudou em outra janela. Confira e tente renomear de novo.',
   },
   editor: {
     loading: 'Preparando a sua oficina...',
@@ -2080,20 +2013,9 @@ export const COPY = {
     } satisfies Record<MoldaAssetKind, string>,
     notFound: 'Essa criação não está mais aqui. Escolha outra na sua galeria.',
   },
-  toast: {
-    created: (name: string) => `"${name}" criado!`,
-    renamed: 'Renomeado!',
-    duplicated: 'Duplicado!',
-    removed: 'Apagado.',
-    saveFailed: 'Não consegui salvar a criação.',
-  },
   a11y: {
-    galleryGrid: 'Suas criações',
-    assetCard: (name: string, kind: string) => `${kind} ${name}`,
     closeDialog: 'Fechar',
     kindFilter: 'Filtrar por tipo',
-    newAssetKind: (kind: string) => `Criar ${kind.toLowerCase()}`,
-    openTemplates: 'Escolher um modelo pronto',
     templateCard: (title: string) => `Modelo pronto ${title}`,
     skyThumb: (preset: string) => `Céu ${preset.toLowerCase()}`,
     textureThumb: 'Prévia da textura',

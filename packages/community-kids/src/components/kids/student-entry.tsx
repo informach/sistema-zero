@@ -21,8 +21,8 @@ import {
   TecladoDoNumero,
 } from './entrada/casas'
 import { CartaoDaPorta, PeDaPorta, TopoDaPorta } from './entrada/porta'
-import { ChameUmAdulto } from './faisca/chame-um-adulto'
 import { corDa } from './faisca/faisca-parts'
+import { ChamarAdulto } from './moldura/chamar-adulto'
 
 /** O fim é exclusivo. À meia-noite, mostre o último dia de uso, como no Família. */
 function accessEndLabel(expiresAt: string): string {
@@ -255,7 +255,7 @@ export function StudentEntry({
             <RefreshCw className="size-7" strokeWidth={2.75} aria-hidden />
             Tentar de novo
           </button>
-          <ChameUmAdulto branco grande={false} className="fx-botao--ex w-full" />
+          <ChamarAdulto cheio />
         </CartaoDaPorta>
         <PeDaPorta voltar="/login/aluno" />
       </>
@@ -359,7 +359,7 @@ export function StudentEntry({
             className="fx-botao fx-botao--ex fx-botao--branco text-(--sz-ink)! max-sm:w-full"
           >
             <RefreshCw className="size-6" strokeWidth={2.75} aria-hidden />
-            Tentar novamente
+            Tentar de novo
           </button>
         ) : null}
       </div>
@@ -467,7 +467,7 @@ export function StudentEntry({
                 Voltar aos perfis
               </button>
             ) : null}
-            <ChameUmAdulto branco grande={false} className="fx-botao--ex flex-1" />
+            <ChamarAdulto className="flex-1" />
           </div>
         </CartaoDaPorta>
         <PeDaPorta />
@@ -487,11 +487,7 @@ export function StudentEntry({
         >
           Quem vai criar hoje?
         </h1>
-        <ZappyOuvirButton
-          textos={['Quem vai criar hoje?', 'Aperte o seu nome.']}
-          compacto
-          className="fx-ouvir shrink-0"
-        />
+        <ZappyOuvirButton textos={['Quem vai criar hoje?', 'Aperte o seu nome.']} compacto />
       </div>
       <div ref={gridRef} className="flex w-full flex-col items-center gap-8">
         <ul className="m-0 flex list-none flex-wrap justify-center gap-4 p-0 md:gap-7">
@@ -558,7 +554,7 @@ export function StudentEntry({
             <KeyRound className="size-6" strokeWidth={2.5} aria-hidden />
             Tenho um código
           </button>
-          <ChameUmAdulto branco grande={false} className="fx-botao--ex max-sm:w-full" />
+          <ChamarAdulto className="max-sm:w-full" />
         </div>
       </div>
       <PeDaPorta />

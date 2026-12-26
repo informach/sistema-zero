@@ -199,14 +199,15 @@ describe('gavetas com nome (faixa Explorador)', () => {
     expect(css).toContain('[data-sz-explorador] .sz-cv-gaveta-palavra{')
   })
 
-  test('a mesa, a coluna branca e o zoom redondo valem na Faísca e no Explorador', () => {
+  test('a mesa e a coluna branca valem na Faísca e no Explorador, e o zoom redondo só na Faísca', () => {
     const css = cenaDrawerCss()
     const nasDuas = ':is([data-sz-faisca],[data-sz-explorador])'
     for (const peca of ['.injectionDiv .blocklySvg{', '.injectionDiv .blocklyToolbox{']) {
       expect(css).toContain(`${nasDuas} ${peca}`)
     }
-    expect(css).toContain(`${nasDuas} .sz-dock-card{display:none}`)
-    expect(css).toContain(`${nasDuas} .sz-dock-botao{display:inline}`)
+    expect(css).toContain('[data-sz-faisca] .sz-dock-card{display:none}')
+    expect(css).toContain('[data-sz-faisca] .sz-dock-botao{display:inline}')
+    expect(css).not.toContain(`${nasDuas} .sz-dock`)
   })
 })
 

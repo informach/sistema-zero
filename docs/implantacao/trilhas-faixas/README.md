@@ -344,6 +344,8 @@ mesma aba e conserva a origem para o retorno. O Família mantém os controles de
   - item feito como desafio (o item marcado na trilha seguinte que a pessoa vê; a do Visionário é
     uma trilha do Realizador): `challenge_bonus` com o que o item rendeu até a conclusão, e
     `challenge_extra` para o conteúdo pago depois (o baú da última unidade, um quiz), um por fonte.
+  - Desde 25/12/2026 o baú (da trilha e do fim da unidade) fica fora do teto diário, por decisão da
+    Helena. Os outros prêmios continuam nele.
   - As moedas desses prêmios entram no teto diário (a proposta: o teto continua; só os marcos de
     sequência e o presente da faixa ficam fora).
 - Faixa nova (`/gamification/me`): quando a faixa do retrato passa da última celebrada, grava a

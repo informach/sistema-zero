@@ -13,6 +13,11 @@ import {
 } from '@sistemazero/core/activity-labs/client/algebra/advanced-sequences'
 import { formatNumber } from '@sistemazero/core/activity-labs/client/algebra/math'
 import { sequenceGivenSummary } from '@sistemazero/core/activity-labs/client/algebra/sequence-given-summary'
+import {
+  casoDoVisionario,
+  DISCOS_COM_HASTES_VIZINHAS,
+  resumoDoVisionario,
+} from '@sistemazero/core/activity-labs/client/visionario'
 import type { LabToolProps } from '@sistemazero/core/activity-labs/types'
 import { Button } from '@sistemazero/ui/button'
 import { useId } from 'react'
@@ -29,12 +34,14 @@ import {
 export function AdvancedSequenceTool(props: LabToolProps) {
   const { state: s, update, error } = useAdvancedState(props, parseAdvancedSequence)
   const figureId = useId()
+  // No caso próprio do Visionário, o disco só vai para a haste do lado.
+  const vizinhas = s.kind === 'hanoi' && !!casoDoVisionario(props.launch)
   return (
     <AdvancedFrame
       summary={
         props.hideResults
           ? sequenceGivenSummary(props.launch, s)
-          : advancedSequenceSummary(s, props.launch.grade)
+          : resumoDoVisionario(props.launch, advancedSequenceSummary(s, props.launch.grade))
       }
       error={error}
       disabled={props.disabled}
@@ -198,13 +205,13 @@ export function AdvancedSequenceTool(props: LabToolProps) {
             label="Discos (reinicia a torre)"
             value={s.disks}
             min={1}
-            max={6}
+            max={vizinhas ? DISCOS_COM_HASTES_VIZINHAS : 6}
             onChange={(disks) => update({ disks, moves: [] })}
           />
           <div className="flex flex-wrap gap-2">
             {slots(3).flatMap((from) =>
               slots(3)
-                .filter((to) => to !== from)
+                .filter((to) => (vizinhas ? Math.abs(to - from) === 1 : to !== from))
                 .map((to) => (
                   <Button
                     variant="outline"
@@ -229,8 +236,11 @@ export function AdvancedSequenceTool(props: LabToolProps) {
           </div>
           <p className="text-sm">
             Movimentos: {s.moves.length}.{' '}
-            {!props.hideResults && 'Recorrência do mínimo: H(n)=2·H(n−1)+1, com H(0)=0.'} Uma
-            tentativa longa não prova que esse é o mínimo.
+            {!props.hideResults &&
+              (vizinhas
+                ? 'Cada disco só vai para a haste do lado. Recorrência do mínimo: H(n)=3·H(n−1)+2, com H(0)=0.'
+                : 'Recorrência do mínimo: H(n)=2·H(n−1)+1, com H(0)=0.')}{' '}
+            Uma tentativa longa não prova que esse é o mínimo.
           </p>
         </>
       )}

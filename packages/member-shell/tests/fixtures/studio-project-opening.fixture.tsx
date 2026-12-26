@@ -102,6 +102,7 @@ mock.module('@sistemazero/studio', () => ({
             completionSaves++
           },
           isDirty: () => completionDirty,
+          openShare: () => {},
           getProject: () => props.initialProject ?? null,
         }) as never,
       [props.initialProject],
@@ -468,7 +469,7 @@ test('Python opening waits for authority and presents preparation errors without
   )
   expect(editorProps).toBeUndefined()
   const retry = [...document.querySelectorAll('button')].find(
-    (button) => button.textContent === 'Tentar novamente',
+    (button) => button.textContent === 'Tentar de novo',
   )
   expect(retry).toBeTruthy()
   act(() => retry?.click())

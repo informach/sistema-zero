@@ -7,6 +7,7 @@ import {
   evidence,
   games,
 } from '../../../../../packages/community-kids/public/computacao-construtor/intermediario/roteiro.json'
+import { libraryLearnerName } from '../../../../../packages/core/src/activity-library/learner-names'
 import { diagnoseActivityDraft } from '../../../../../packages/core/src/activity-library/publication-readiness'
 import {
   ActivityManifestSchema,
@@ -62,6 +63,11 @@ const temas = [
     'cabine',
     'pc-codigos-maquinas',
     'Explicar como o sistema operacional coordena o uso dos recursos pelos aplicativos.',
+  ],
+  [
+    'bordado',
+    'pc-algoritmos-sequencia',
+    'Prever, montar e consertar um programa com uma repetição dentro de outra.',
   ],
 ] as const
 function interaction(i: number, j: number, row: string[]) {
@@ -158,10 +164,10 @@ function interaction(i: number, j: number, row: string[]) {
       })
     case 4:
       if (!j)
-        return choice('bits-010111010', {
-          'bits-010111010': 'Cruz de cinco pixels',
-          'bits-101010101': 'Quatro cantos e centro',
-          'bits-010101010': 'Cruz sem o centro',
+        return choice('letras-67-65-66-65', {
+          'letras-67-66-65-65': '67, 66, 65, 65',
+          'letras-67-65-66-65': '67, 65, 66, 65',
+          'letras-65-66-67-68': '65, 66, 67, 68',
         })
       if (j === 1)
         return choice('pixel-1-255-255-0', {
@@ -193,13 +199,13 @@ function interaction(i: number, j: number, row: string[]) {
         'plan-11': 'Lista de votos e descarte após conferir',
       })
     case 6:
-      if (!j) return choice('work-0', { 'work-1': 'Maçã de Lia', 'work-0': 'Flor de Bia' })
+      if (!j) return choice('work-0', { 'work-1': 'Maçã da Helena', 'work-0': 'Flor da Debinha' })
       if (j === 1)
-        return choice('work-3', { 'work-3': 'Batida de Caio', 'work-2': 'Sinos de Davi' })
+        return choice('work-3', { 'work-3': 'Batida do Dedé', 'work-2': 'Sinos do Júlio' })
       return choice('credit-10', {
-        'credit-00': 'Lia e Caio',
-        'credit-11': 'Bia e Davi',
-        'credit-10': 'Bia e Caio',
+        'credit-00': 'Helena e Dedé',
+        'credit-11': 'Debinha e Júlio',
+        'credit-10': 'Debinha e Dedé',
       })
     case 7:
       if (!j)
@@ -250,6 +256,25 @@ function interaction(i: number, j: number, row: string[]) {
         'match-011': 'Aplicativo cria a moldura, sistema permite o acesso e organiza a fila',
         'match-111': 'Sistema faz tudo',
       })
+    case 10:
+      if (!j)
+        return choice('pontos-8', {
+          'pontos-6': '6 pontos',
+          'pontos-7': '7 pontos',
+          'pontos-8': '8 pontos',
+          'pontos-12': '12 pontos',
+        })
+      if (j === 1)
+        return choice('bordado-011', {
+          'bordado-001': 'A bolinha e o triângulo dentro',
+          'bordado-011': 'Só a bolinha dentro',
+          'bordado-010': 'A bolinha e a nova fileira dentro',
+        })
+      return choice('bordado-011', {
+        'bordado-001': 'O ponto e a descida dentro',
+        'bordado-010': 'O ponto e a volta ao começo dentro',
+        'bordado-011': 'Só o ponto dentro',
+      })
     default:
       throw Error('Atividade sem interação')
   }
@@ -266,6 +291,7 @@ const manifest = ActivityManifestSchema.parse({
     description:
       'Oficina da Feira para 9 e 10 anos. Programe uma esteira, trace caminhos, transmita desenhos e organize o uso dos equipamentos.',
     curriculumFramework: 'BNCC',
+    learner: libraryLearnerName(key),
   },
   activities: games.map((game, i) => {
     const [slug, primaryArea, goal] = temas[i]!

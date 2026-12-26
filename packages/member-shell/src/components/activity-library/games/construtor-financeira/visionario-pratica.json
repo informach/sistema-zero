@@ -1,6 +1,6 @@
 [
   {
-    "ask": "E se Bia aceitar o patinete diretamente pelo fone?",
+    "ask": "E se Debinha aceitar o patinete diretamente pelo fone?",
     "opts": [
       "A troca direta passa a ser possível.",
       "O dinheiro continua obrigatório.",
@@ -27,7 +27,7 @@
       "A loja trocou a foto."
     ],
     "explain": "O fretado parou e não há outra rota viável até o estágio.",
-    "h": "Compare a finalidade com as alternativas que Duda tem.",
+    "h": "Compare a finalidade com as alternativas que Debinha tem.",
     "sources": [
       "Transporte",
       "Fretado gratuito",
@@ -41,7 +41,7 @@
     ]
   },
   {
-    "ask": "E se os R$ 35 fossem uma devolução que Bia precisa pagar amanhã?",
+    "ask": "E se os R$ 35 fossem uma devolução que Debinha precisa pagar amanhã?",
     "opts": [
       "O saldo cairá para R$ 425.",
       "O saldo subirá para R$ 495.",
@@ -63,10 +63,14 @@
     "h": "Se o último depósito pode ser menor, ele só precisa completar o que falta. Quanto faltava antes dele?"
   },
   {
-    "ask": "Se os 25% valessem sobre as 240 camisetas, quantas seriam vendidas?",
-    "opts": ["60.", "20.", "80."],
-    "explain": "60.",
-    "h": "A porcentagem só ganha sentido quando você sabe de qual conjunto ela parte."
+    "ask": "Debinha e Dedé ganham R$ 2.000. Só ela usa vale-transporte, com desconto de R$ 120. Quem recebe mais na conta?",
+    "opts": [
+      "Debinha, com R$ 120 a mais.",
+      "Dedé, com R$ 120 a mais.",
+      "Os dois recebem o mesmo valor."
+    ],
+    "explain": "Dedé, com R$ 120 a mais.",
+    "h": "O salário bruto é igual. Veja quem tem um desconto a mais."
   },
   {
     "ask": "Partindo de R$ 480, que desconto em reais devolve o preço de R$ 400?",
@@ -117,20 +121,35 @@
     "h": "Uma decisão sobre juros não é a medição das compras do mês."
   },
   {
-    "ask": "Dá para concluir que o valor em reais que o grupo mais pobre recebe caiu?",
+    "ask": "A cidade A produz R$ 30 mil por morador e a B, R$ 50 mil. O que esses números não contam?",
     "opts": [
-      "Sim, basta olhar a participação.",
-      "Sim, basta usar o crescimento do PIB.",
-      "Falta saber a renda total nos dois anos."
+      "Qual das duas produz mais por morador.",
+      "Quantos moradores ganham bem menos que a média.",
+      "Que a diferença por morador é de R$ 20 mil."
     ],
-    "explain": "Falta saber a renda total nos dois anos.",
-    "h": "Compare a parte e o total. PIB e renda dos moradores são medidas diferentes."
+    "explain": "Quantos moradores ganham bem menos que a média.",
+    "h": "A média junta todos os moradores num número só.",
+    "sources": [
+      "Moradores da cidade B",
+      "Só a média",
+      "Renda por bairro",
+      "A média é de R$ 50 mil. Ela não mostra quem ganha menos.",
+      "Num bairro, a renda é de R$ 90 mil. No outro, é de R$ 10 mil.",
+      "PIB",
+      "IDH",
+      "O PIB mede a produção da cidade inteira.",
+      "O IDH junta saúde, estudo e renda. Ele também é uma média."
+    ]
   },
   {
-    "ask": "Se os R$ 100 viessem só de juros, qual seria a taxa do período?",
-    "opts": ["0%.", "25%.", "100%."],
-    "explain": "25%.",
-    "h": "A alta do saldo pode vir de um depósito ou do próprio rendimento. Qual é o caso agora?"
+    "ask": "Dedé pode depositar R$ 100 no começo ou no fim de cada mês, a 1% ao mês. Em qual caso ele junta mais?",
+    "opts": [
+      "No começo, porque cada depósito rende um mês a mais.",
+      "No fim, porque o dinheiro fica mais novo na conta.",
+      "Dá igual, porque a soma dos depósitos é a mesma."
+    ],
+    "explain": "No começo, porque cada depósito rende um mês a mais.",
+    "h": "Conte quantos meses o primeiro depósito rende em cada caso."
   },
   {
     "ask": "A inscrição passou para o dia 70. Que dado ainda pode impedir o pagamento?",
@@ -179,7 +198,7 @@
     "h": "Além da duração, compare quando a renda começa com quando a necessidade começa."
   },
   {
-    "ask": "Que documento mudaria a relação de Theo para participação na empresa?",
+    "ask": "Que documento mudaria a relação de Dedé para participação na empresa?",
     "opts": [
       "Um novo calendário de juros da debênture.",
       "O comprovante de compra de ações da empresa.",
@@ -189,14 +208,14 @@
     "h": "Uma obrigação de pagamento é diferente de uma parte do capital."
   },
   {
-    "ask": "Se o fundo comprar só CDBs, a cota ganha FGC direto para Nina?",
+    "ask": "Se o fundo comprar só CDBs, a cota ganha FGC direto para Debinha?",
     "opts": [
-      "Não. Nina continua com uma cota do fundo.",
+      "Não. Debinha continua com uma cota do fundo.",
       "Sim, a carteira passa a garantia adiante.",
       "Sim, em qualquer valor."
     ],
-    "explain": "Não. Nina continua com uma cota do fundo.",
-    "h": "Identifique o que Nina tem nas mãos e quem o emitiu."
+    "explain": "Não. Debinha continua com uma cota do fundo.",
+    "h": "Identifique o que Debinha tem nas mãos e quem o emitiu."
   },
   {
     "ask": "Que dividendo teria compensado exatamente a perda na venda?",
@@ -215,10 +234,14 @@
     "h": "Use a mesma janela de comparação e examine os custos."
   },
   {
-    "ask": "Se a taxa caísse para R$ 5, qual seria o ganho real aproximado?",
-    "opts": ["1,83%.", "2% exatos.", "12% exatos."],
-    "explain": "1,83%.",
-    "h": "Compare o saldo depois da taxa com o preço novo da cesta."
+    "ask": "Um CDB está no dia 175. O ganho é de R$ 200. O que muda se Debinha esperar até o dia 181?",
+    "opts": [
+      "A taxa do imposto cai de 22,5% para 20%.",
+      "O imposto deixa de existir.",
+      "O imposto passa a sair do dinheiro aplicado."
+    ],
+    "explain": "A taxa do imposto cai de 22,5% para 20%.",
+    "h": "Veja em qual faixa da tabela cada dia está."
   },
   {
     "ask": "Se o pagamento de R$ 242 fosse em apenas um mês, quanto equivaleria hoje?",
@@ -237,10 +260,14 @@
     "h": "Refaça o total de A com uma mensalidade só e compare com o total de B."
   },
   {
-    "ask": "Se a pergunta pedisse a taxa de ganho do período, qual seria a resposta?",
-    "opts": ["8%.", "96%.", "108%."],
-    "explain": "8%.",
-    "h": "Primeiro separe o ganho. Depois compare com a quantia inicial."
+    "ask": "Uma loja mostra “lucro em alta” com um gráfico de três meses. O que Debinha deve pedir para conferir?",
+    "opts": [
+      "As cores usadas no gráfico.",
+      "Os meses de antes e o começo da régua.",
+      "Um gráfico maior, com barras largas."
+    ],
+    "explain": "Os meses de antes e o começo da régua.",
+    "h": "Três meses mostram só um pedaço da história."
   },
   {
     "ask": "Quem deve substituir a CVM na linha dos bancos digitais?",
@@ -255,43 +282,54 @@
     "h": "Identifique a referência exata e as datas da regra."
   },
   {
-    "ask": "O que conferir para analisar o rendimento do saldo que ficou?",
-    "opts": [
-      "O saldo que ficou e o lançamento no dia do aniversário.",
-      "Só o limite do Pix.",
-      "Quantos saques ela fez em outros bancos."
-    ],
-    "explain": "O saldo que ficou e o lançamento no dia do aniversário.",
-    "h": "Separe a autorização do saque do lançamento do rendimento."
+    "ask": "Um trabalho paga R$ 20 por hora perto de casa. Outro paga R$ 24, com R$ 6 de transporte por hora. Qual deixa mais por hora?",
+    "opts": ["O de R$ 20, por R$ 2.", "O de R$ 24, por R$ 4.", "Os dois deixam o mesmo."],
+    "explain": "O de R$ 20, por R$ 2.",
+    "h": "Tire o transporte da hora de R$ 24.",
+    "sources": [
+      "Os dois trabalhos",
+      "Perto de casa",
+      "Longe de casa",
+      "Paga R$ 20 por hora, e Dedé vai a pé.",
+      "Paga R$ 24 por hora, e o transporte leva R$ 6.",
+      "Tempo de viagem",
+      "Horas pagas",
+      "A viagem longa também gasta tempo, e ninguém paga por ele.",
+      "Os dois trabalhos têm o mesmo número de horas pagas."
+    ]
   },
   {
     "ask": "O que muda em Z se a inflação vier maior, com a parte fixa igual?",
     "opts": [
       "A parte fixa desaparece.",
       "Z vira Tesouro Selic.",
-      "O fator nominal acumulado aumenta."
+      "O valor final em reais aumenta."
     ],
-    "explain": "O fator nominal acumulado aumenta.",
+    "explain": "O valor final em reais aumenta.",
     "h": "A parte ligada ao IPCA reage à inflação do período."
   },
   {
-    "ask": "Depois de mais 24 pagamentos em cada série, quantos restarão ao todo?",
-    "opts": ["240.", "180.", "204."],
-    "explain": "180.",
-    "h": "Depois de mais 24 pagamentos, quantos ficam em cada série? Uma delas pode acabar."
+    "ask": "Uma academia cobra R$ 90 por mês. Outra cobra R$ 12 por visita. Debinha vai 6 vezes por mês. Qual custa menos?",
+    "opts": [
+      "A mensal, por R$ 18.",
+      "A que cobra por visita, por R$ 18.",
+      "As duas custam o mesmo."
+    ],
+    "explain": "A que cobra por visita, por R$ 18.",
+    "h": "Multiplique R$ 12 pelo número de visitas."
   },
   {
-    "ask": "Uma tela nova informa que a pausa termina às 23h10. O que ainda falta confirmar?",
+    "ask": "Debinha vai fazer o pedido logo depois da 1h para pagar à 1h20. O que ainda falta confirmar?",
     "opts": [
-      "Se o dinheiro cai na conta até as 23h30.",
+      "Se o dinheiro cai na conta até 1h20.",
       "Se o nome do título mudou.",
       "Se a taxa dobrou."
     ],
-    "explain": "Se o dinheiro cai na conta até as 23h30.",
-    "h": "O fim da manutenção não mostra a hora do crédito. Horários de treino."
+    "explain": "Se o dinheiro cai na conta até 1h20.",
+    "h": "O fim da pausa libera o pedido. Ele diz a hora em que o dinheiro cai?"
   },
   {
-    "ask": "Se Pedro quer depender menos desse banco, trocar só uma letra pela outra resolve?",
+    "ask": "Se Dedé quer depender menos desse banco, trocar só uma letra pela outra resolve?",
     "opts": [
       "Sim. A sigla elimina o risco comum.",
       "Sim. Ele vira dono de uma fazenda.",
@@ -311,20 +349,20 @@
     "h": "Confira o vínculo da instituição antes de aplicar qualquer limite."
   },
   {
-    "ask": "Se as ações forem trocadas por outro CDB elegível do mesmo banco, quanto entra na conta da garantia?",
-    "opts": ["R$ 60 mil.", "R$ 45 mil.", "R$ 15 mil."],
-    "explain": "R$ 60 mil.",
-    "h": "Primeiro separe os produtos elegíveis. Depois junte os créditos.",
+    "ask": "Um tênis custa US$ 60 fora e R$ 380 no Brasil. O dólar está a R$ 6, com 3,5% de imposto. Onde sai mais barato?",
+    "opts": ["Fora, por R$ 7,40.", "Fora, por R$ 20.", "No Brasil, por R$ 7,40."],
+    "explain": "Fora, por R$ 7,40.",
+    "h": "Converta os US$ 60 e some o imposto antes de comparar.",
     "sources": [
-      "Posição de R$ 15 mil",
-      "Ações",
-      "CDB elegível",
-      "A conta considera só os R$ 45 mil do CDB elegível.",
-      "Os dois depósitos elegíveis somam R$ 60 mil, dentro dos limites do caso.",
-      "Emissor",
-      "Canal de venda",
-      "Confira quem emitiu cada papel. O mesmo aplicativo pode mostrar títulos de instituições diferentes.",
-      "Um mesmo aplicativo pode mostrar investimentos com proteções diferentes."
+      "Preço do tênis",
+      "No Brasil",
+      "Fora do Brasil",
+      "A loja mostra R$ 380, com tudo incluído.",
+      "US$ 60 vezes R$ 6 dão R$ 360. O imposto soma R$ 12,60.",
+      "Entrega",
+      "Troca",
+      "Neste exemplo, as duas lojas entregam de graça.",
+      "Trocar um produto de fora costuma ser mais difícil."
     ]
   },
   {
@@ -348,10 +386,10 @@
     "h": "Instrumentos diferentes podem levar à mesma empresa."
   },
   {
-    "ask": "Se o rendimento fosse de R$ 6, qual seria o resultado?",
-    "opts": ["Perda de R$ 4.", "Ganho de R$ 4.", "Perda de R$ 10."],
-    "explain": "Perda de R$ 4.",
-    "h": "O rendimento cobre só parte da queda quando é menor que ela."
+    "ask": "Debinha ganha R$ 2.000 e Dedé, R$ 3.000. Os dois dividem R$ 500 de mercado pela renda. Quanto Debinha paga?",
+    "opts": ["R$ 200.", "R$ 250.", "R$ 300."],
+    "explain": "R$ 200.",
+    "h": "Debinha tem 40% da renda dos dois."
   },
   {
     "ask": "Se a meta fosse 10% ao ano, que adicional valeria no modelo?",
@@ -360,49 +398,61 @@
     "h": "Para depósitos novos, a regra muda acima de 8,5% ao ano. Confira a data do depósito."
   },
   {
-    "ask": "Se fossem de grupos independentes, nas mesmas condições, quanto ficaria coberto?",
-    "opts": ["R$ 160 mil.", "R$ 290 mil.", "R$ 250 mil."],
-    "explain": "R$ 290 mil.",
-    "h": "Agrupe por pessoa e por conglomerado. O limite global é conferido à parte."
+    "ask": "Uma quadra cobra R$ 6 pela primeira hora e R$ 3 por hora a mais. Quanto custam 4 horas?",
+    "opts": ["R$ 24.", "R$ 12.", "R$ 15."],
+    "explain": "R$ 15.",
+    "h": "Separe a primeira hora das outras três."
   },
   {
-    "ask": "Se o prazo cair para sete meses, qual o menor aporte mensal igual, em centavos?",
-    "opts": ["R$ 257,15.", "R$ 257,14.", "R$ 250."],
-    "explain": "R$ 257,15.",
-    "h": "Divida o que falta por sete. Se a conta não fechar nos centavos, confira se os sete depósitos completam a meta."
+    "ask": "Debinha recebe bolsa de estágio de R$ 1.000. Quanto a empresa deposita no FGTS dela?",
+    "opts": ["R$ 80.", "R$ 20.", "Nada, porque estágio não tem FGTS."],
+    "explain": "Nada, porque estágio não tem FGTS.",
+    "h": "Lembre em quais contratos existe FGTS."
   },
   {
-    "ask": "O que faria o total ser R$ 2.120, com a mesma taxa e o mesmo prazo?",
+    "ask": "Os saldos são R$ 300, R$ 330 e R$ 360. Que desenho os pontos formam?",
     "opts": [
-      "Capitalizar a cada mês.",
-      "Reaplicar os juros todo mês.",
-      "Usar os R$ 2.000 como base fixa."
+      "Uma curva, porque o saldo cresce.",
+      "Uma reta, porque a alta é sempre R$ 30.",
+      "Uma linha deitada, porque a taxa é fixa."
     ],
-    "explain": "Usar os R$ 2.000 como base fixa.",
-    "h": "Quanto cada mês teria de render para o total ser R$ 2.120? Que regra faz isso?"
+    "explain": "Uma reta, porque a alta é sempre R$ 30.",
+    "h": "Compare a primeira alta com a segunda."
   },
   {
-    "ask": "Se os dois subissem 8%, qual seria o ganho real?",
-    "opts": ["1%.", "0%.", "8%."],
-    "explain": "0%.",
-    "h": "Se o saldo e os preços sobem igual, quantas cestas o saldo compra no fim?"
+    "ask": "Dedé tem R$ 500 guardados, que rendem 1% ao mês, e deve R$ 500 no rotativo a 14% ao mês. O que custa menos?",
+    "opts": [
+      "Guardar os R$ 500 e pagar o mínimo.",
+      "Usar os R$ 500 para pagar a dívida.",
+      "Deixar os dois como estão."
+    ],
+    "explain": "Usar os R$ 500 para pagar a dívida.",
+    "h": "Compare o que o dinheiro rende com o que a dívida cobra."
   },
   {
-    "ask": "Se a liberação atrasar dois meses, quando o dinheiro chega?",
-    "opts": ["Um mês depois da mensalidade.", "Ainda um mês antes.", "No mesmo dia."],
-    "explain": "Um mês depois da mensalidade.",
-    "h": "Compare o mês em que o dinheiro cai com o mês do uso."
+    "ask": "A vaga existe no site da empresa. Mesmo assim, o contato da mensagem pede R$ 60 por um uniforme. O que Debinha faz?",
+    "opts": [
+      "Paga, porque a vaga existe.",
+      "Fala com a empresa pelo telefone do site.",
+      "Pede desconto no uniforme."
+    ],
+    "explain": "Fala com a empresa pelo telefone do site.",
+    "h": "O golpista pode copiar uma vaga de verdade."
   },
   {
-    "ask": "Com perda de 10% em cada saco, quantos seriam necessários?",
-    "opts": ["Três sacos.", "Dois sacos.", "Quatro sacos."],
-    "explain": "Quatro sacos.",
-    "h": "Com a perda, quantos gramas úteis cada saco entrega? Some saco a saco até passar de 2.600 g."
+    "ask": "Um seguro de R$ 20 por mês cobre um fone de R$ 250, com franquia de R$ 100. Em um ano, o que pesa mais?",
+    "opts": [
+      "O prêmio de R$ 240, maior que a indenização de R$ 150.",
+      "A indenização de R$ 250, maior que o prêmio de R$ 240.",
+      "Nada, porque o seguro devolve o prêmio."
+    ],
+    "explain": "O prêmio de R$ 240, maior que a indenização de R$ 150.",
+    "h": "Some 12 meses de prêmio. Depois tire a franquia do preço do fone."
   },
   {
-    "ask": "Que alta recuperaria os R$ 10 sobre a nova base?",
-    "opts": ["30%.", "25%.", "20%."],
-    "explain": "25%.",
-    "h": "A recuperação parte de qual preço? Compare os R$ 10 com esse preço."
+    "ask": "Um caderno custa R$ 10 e é vendido por R$ 15. Qual é o lucro sobre o custo?",
+    "opts": ["50%.", "5%.", "33%."],
+    "explain": "50%.",
+    "h": "Compare os R$ 5 de lucro com os R$ 10 gastos."
   }
 ]

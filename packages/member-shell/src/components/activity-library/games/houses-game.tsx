@@ -4,10 +4,12 @@ import {
   type FAISCA_HOUSE_ITEMS,
   type FaiscaGameConfigOf,
   faiscaHouseClueHolds,
+  faiscaHouseClueSpeech,
 } from '@sistemazero/core/activity-games'
-import { Check, X } from 'lucide-react'
+import { ArrowRight, Check, X } from 'lucide-react'
 import { useState } from 'react'
 import { cn } from '../../../lib/cn'
+import { ROSTO_DA_FAMILIA } from '../rostos-da-familia'
 import { CachorroArte, CoelhoArte, GatoArte } from './faisca-arte'
 import { FAISCA_PERSON_STYLE, type FaiscaGameProps, useFaiscaDrag } from './faisca-game-kit'
 
@@ -34,35 +36,21 @@ function isAnimal(item: HouseItem): item is keyof typeof ANIMAL_ICON {
   return item in ANIMAL_ICON
 }
 
-/** Nome falado com artigo nos bichos: “o gato”, “Ana”. */
+/** Nome falado: “o gato”, “Debinha”. */
 function spoken(item: HouseItem, capital = false): string {
-  const person = FAISCA_PERSON_STYLE[item]
-  if (!isAnimal(item)) return person.name
-  return `${capital ? 'O' : 'o'} ${person.name}`
+  const { name } = FAISCA_PERSON_STYLE[item]
+  return isAnimal(item) ? `${capital ? 'O' : 'o'} ${name}` : name
 }
 
-/** A frase que o Zappy diz ao tocar na pista. */
-export function houseClueSpeech(clue: HouseClue): string {
-  const who = spoken(clue.item, true)
-  const house = (HOUSES[clue.slot ?? 0] ?? HOUSES[0]).name
-  switch (clue.rule) {
-    case 'em':
-      return `${who} mora na casa ${house}.`
-    case 'nao_em':
-      return `${who} não mora na casa ${house}.`
-    case 'pontas':
-      return `${who} mora numa ponta.`
-    case 'nao_pontas':
-      return `${who} não mora nas pontas.`
-    case 'antes':
-      return `${who} é mais alta que ${clue.other ? spoken(clue.other) : ''}.`
-  }
+/** A família de corpo inteiro: na fila, a altura é o assunto. */
+const INTEIRO: Partial<Record<HouseItem, string>> = {
+  debinha: '/ilustra/debinha-flat.webp',
+  dede: '/ilustra/dede-flat.webp',
+  zappy: ROSTO_DA_FAMILIA.Zappy,
 }
-
-/** O jeito de cada criança da fila (a inicial é o crachá dela). */
-const JEITO: Record<string, { pele: string; cabelo: string; comprido?: boolean }> & {
-  A: { pele: string; cabelo: string; comprido?: boolean }
-} = {
+/** O jeito de cada criança das publicações antigas (a inicial é o crachá dela). */
+type Jeito = { pele: string; cabelo: string; comprido?: boolean }
+const JEITO: Record<string, Jeito> & { A: Jeito } = {
   A: { pele: '#f6c79d', cabelo: '#5b3420', comprido: true },
   B: { pele: '#a5673f', cabelo: '#2b2230', comprido: true },
   C: { pele: '#e3a678', cabelo: '#2b2230' },
@@ -73,6 +61,18 @@ const JEITO: Record<string, { pele: string; cabelo: string; comprido?: boolean }
 /** A criança da fila, com o crachá na roupa; `height` de 0 a 1 diz o tamanho. */
 function PersonArt({ item, height }: Readonly<{ item: HouseItem; height: number }>) {
   const person = FAISCA_PERSON_STYLE[item]
+  const oficial = INTEIRO[item]
+  if (oficial)
+    return (
+      <img
+        src={oficial}
+        alt=""
+        aria-hidden="true"
+        draggable={false}
+        className="shrink-0 object-contain object-bottom"
+        style={{ width: Math.round(62 * height), height: Math.round(110 * height) }}
+      />
+    )
   const { pele, cabelo, comprido } = JEITO[person.initial] ?? JEITO.A
   return (
     <svg
@@ -183,6 +183,14 @@ function HouseClueArt({ clue }: Readonly<{ clue: HouseClue }>) {
         {clue.other ? <PersonArt item={clue.other} height={0.6} /> : null}
       </span>
     )
+  if (clue.rule === 'direita')
+    return (
+      <span className="flex items-center gap-1" aria-hidden="true">
+        {clue.other ? <AnimalArt item={clue.other} size="sm" /> : null}
+        <ArrowRight className="size-8 text-emerald-600" strokeWidth={4} />
+        <AnimalArt item={clue.item} size="sm" />
+      </span>
+    )
   const places =
     clue.rule === 'em' || clue.rule === 'nao_em' ? (
       <HouseArt slot={clue.slot ?? 0} className="h-10 w-11" />
@@ -239,7 +247,7 @@ export function CasasGame({
             key={clueKey(clue)}
             className="flex min-h-20 items-center rounded-3xl border-4 border-white bg-slate-100 px-4 py-2 shadow"
             role="img"
-            aria-label={houseClueSpeech(clue)}
+            aria-label={faiscaHouseClueSpeech(clue)}
           >
             <HouseClueArt clue={clue} />
           </li>
@@ -272,8 +280,8 @@ export function CasasGame({
               key={clueKey(clue)}
               type="button"
               disabled={disabled}
-              aria-label={`Pista ${index + 1}: ${houseClueSpeech(clue)}${state}`}
-              onClick={() => onSay(houseClueSpeech(clue))}
+              aria-label={`Pista ${index + 1}: ${faiscaHouseClueSpeech(clue)}${state}`}
+              onClick={() => onSay(faiscaHouseClueSpeech(clue))}
               className={cn(
                 'flex min-h-16 items-center rounded-2xl border-4 px-3 py-1 shadow transition-colors',
                 holds === true && 'border-emerald-400 bg-emerald-50',

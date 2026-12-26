@@ -131,7 +131,7 @@ test('A conta sem R$ só segue a escala no laboratório do Realizador', () => {
 test('básico · a prova da 3ª rodada tem caso próprio e o índice que o gabarito guarda', async () => {
   const gabarito = (await import('../../core/src/activity-games/realizador-gabarito.json'))
     .default as { rounds: { investigation?: number }[] }[]
-  const reverse = (j: number) => [13, 20, 22, 29, 32, 35, 36, 39, 48].includes(j)
+  const reverse = (j: number) => [13, 20, 22, 29, 32, 35, 36, 39, 47, 48].includes(j)
   const testes = TESTES_R as Record<number, unknown[]>
   const praticas = PRATICA_R as Record<number, [number, string]>
   const fontes = FONTES_R as Record<number, string[]>
@@ -169,7 +169,8 @@ test('básico · a prova da 3ª rodada tem caso próprio e o índice que o gabar
       if (fontes[n]?.[2] === visFontes[n]?.[2]) errados.push(`jogo ${n}: fonte do Visionário`)
       if (Number(reverse(n)) !== guardado) errados.push(`jogo ${n}: posição da fonte`)
     } else errados.push(`jogo ${n}: sem prova`)
-    if (!!testes[n] !== !!visTestes[n]) errados.push(`jogo ${n}: tipo de prova mudou`)
+    // O 47 virou o boleto falso (25/12/2026), que se confere por documento.
+    if (n !== 47 && !!testes[n] !== !!visTestes[n]) errados.push(`jogo ${n}: tipo de prova mudou`)
   }
   expect(errados).toEqual([])
 })

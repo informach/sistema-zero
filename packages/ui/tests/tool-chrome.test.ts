@@ -256,221 +256,6 @@ describe('tool-chrome.css: receitas', () => {
     expect(ativo.corpo).toContain('background: var(--sz-tool-cta)')
     expect(ativo.corpo).toContain('color: var(--sz-tool-on-cta)')
   })
-
-  /*
-   * O GUIA DA TAREFA do Pensa (19/09/2026). Três componentes, em dois pacotes e no host,
-   * vestindo UMA receita — antes cada um tinha a própria casca, e foi isso que ela leu como
-   * "totalmente fora da identidade visual da comunidade".
-   */
-  it('o guia divide a regra do cartão das galerias, em vez de copiá-la', () => {
-    // ! Enquanto eram dois blocos byte a byte iguais, mudar um deixava o outro para trás em
-    // silêncio (achado do full review de 19/09/2026). Hoje o seletor é o mesmo bloco.
-    const cartao = bloco('.sz-tool-card,')
-    expect(cartao.seletor.split(',').map((parte) => parte.trim())).toEqual([
-      '.sz-tool-card',
-      '.sz-tool-guide',
-    ])
-    expect(cartao.corpo).toContain('border-radius: var(--sz-tool-radius-card-md)')
-    expect(cartao.corpo).toContain('background: var(--sz-tool-surface)')
-    // O título idem: o guia entra na regra do `.sz-tool-card-title`.
-    expect(bloco('.sz-tool-card-title,').seletor).toContain('.sz-tool-guide__title')
-    // E não sobrou uma segunda regra de BASE só para o guia. ! A asserção olha os seletores
-    // inteiros: um regex de texto casaria a própria regra compartilhada, que tem o guia numa
-    // linha só dele depois da vírgula.
-    const soDoGuia = [...semComentarios.matchAll(/([^{}]+)\{([^{}]*)\}/g)]
-      .map(([, seletor = '']) => seletor.trim())
-      .filter((seletor) => seletor === '.sz-tool-guide')
-    expect(soDoGuia).toEqual([])
-  })
-
-  it('o guia é CHAPADO: o relevo das galerias não o alcança', () => {
-    // !! A classe vive no SELETOR, nunca no corpo (que só tem declarações). A primeira versão
-    // deste caso olhava o corpo e era verdadeira para sempre — provado no full review de
-    // 19/09/2026 somando a classe do guia ao `:is()` do relevo sem o teste piscar. E são QUATRO
-    // regras de relevo (base, hover, aperto, reduced-motion), não uma.
-    const seletores = [...semComentarios.matchAll(/([^{}]+)\{([^{}]*)\}/g)].map(
-      ([, seletor = '']) => seletor.trim(),
-    )
-    const dasFaixas = seletores.filter((seletor) => seletor.includes('.sz-tool-bands'))
-    expect(dasFaixas.filter((seletor) => seletor.includes('sz-tool-guide'))).toEqual([])
-    // Anti-vácuo: o relevo existe mesmo, e alcança o cartão "Novo projeto".
-    expect(dasFaixas.some((seletor) => seletor.includes('sz-tool-card--new'))).toBe(true)
-  })
-
-  /*
-   * A MISSÃO DO PENSA nas oficinas (20/10/2026, desenho aprovado). Pedido dela: o painel
-   * NUNCA cobre o Estúdio, o Pinta ou o Molda, nem aberto nem recolhido. Coluna própria à
-   * direita quando sobram 1024px para o editor, faixa embaixo abaixo disso, trilho de 64px ou uma
-   * linha quando recolhido.
-   */
-  const regrasDaMissao = () =>
-    [...semComentarios.matchAll(/([^{}]+)\{([^{}]*)\}/g)]
-      .map(([, seletor = '', corpo = '']) => ({ seletor: seletor.trim(), corpo }))
-      .filter(({ seletor }) => seletor.includes('sz-tool-mission'))
-  const containerLarga = () => {
-    const i = semComentarios.indexOf(
-      '@container sz-mission (min-width: calc(1024px + 22.5rem + 0.75rem)) {',
-    )
-    expect(i).toBeGreaterThan(-1)
-    let profundidade = 0
-    for (let j = semComentarios.indexOf('{', i); j < semComentarios.length; j++) {
-      if (semComentarios[j] === '{') profundidade++
-      if (semComentarios[j] === '}') profundidade--
-      if (profundidade === 0) return semComentarios.slice(i, j + 1)
-    }
-    throw new Error('bloco @container sem fim')
-  }
-
-  it('a oficina é o contêiner, e o painel fica EMBAIXO dela sem espaço para a coluna', () => {
-    expect(bloco('.sz-tool-mission-layout.has-panel {').corpo).toContain(
-      'container: sz-mission / inline-size',
-    )
-    // A direção padrão é a coluna: o painel vem DEPOIS da oficina no DOM, então fica embaixo,
-    // e quem rola é a coluna (a faixa nunca espreme nem corta a oficina).
-    const linha = bloco('.has-panel > .sz-tool-mission-layout__row {').corpo
-    expect(linha).toContain('flex-direction: column')
-    expect(linha).toContain('overflow-y: auto')
-    // A oficina não desce do piso das ferramentas embarcadas e não pinta fora da caixa dela.
-    const oficina = bloco('.has-panel .sz-tool-mission-layout__work {').corpo
-    expect(oficina).toContain('min-height: min(34rem, calc(100% - 4.875rem))')
-    expect(oficina).toContain('overflow-y: clip')
-    expect(bloco('.sz-tool-mission-panel {').corpo).toContain('flex: none')
-  })
-
-  it('com espaço para preservar 1024px, o painel é uma coluna de 360px e recolhe para 64px', () => {
-    const larga = containerLarga()
-    expect(larga).toMatch(/\.has-panel > \.sz-tool-mission-layout__row \{\s*flex-direction: row;/)
-    expect(larga).toMatch(/\.sz-tool-mission-panel \{[^}]*width: 22\.5rem/)
-    expect(larga).toMatch(
-      /\.sz-tool-mission-panel\.is-collapsed:not\(\.has-alert\) \{\s*width: 4rem;/,
-    )
-    // O texto do trilho é vertical.
-    expect(larga).toContain('writing-mode: vertical-rl')
-  })
-
-  it('o limiar da coluna reserva 1024px ao editor com fontes raiz de 12, 16 e 20px', () => {
-    const query =
-      /@container sz-mission \(min-width: calc\((\d+)px \+ ([\d.]+)rem \+ ([\d.]+)rem\)\)/.exec(
-        semComentarios,
-      )
-    expect(query).not.toBeNull()
-    const larga = containerLarga()
-    const width = /\.sz-tool-mission-panel \{[^}]*width: ([\d.]+)rem/.exec(larga)
-    const margin = /\.sz-tool-mission-panel \{[^}]*margin: 0\.75rem ([\d.]+)rem 0\.75rem 0/.exec(
-      larga,
-    )
-    expect(width).not.toBeNull()
-    expect(margin).not.toBeNull()
-    // Contrato geométrico da folha; identidade DOM continua sendo verificada no browser.
-    for (const fontSize of [12, 16, 20]) {
-      const threshold = Number(query?.[1]) + (Number(query?.[2]) + Number(query?.[3])) * fontSize
-      const panel = (Number(width?.[1]) + Number(margin?.[1])) * fontSize
-      expect(threshold - panel).toBeGreaterThanOrEqual(1024)
-    }
-  })
-
-  it('nada do painel flutua por cima da oficina', () => {
-    const regras = regrasDaMissao()
-    expect(regras.length).toBeGreaterThan(30) // anti-vácuo
-    for (const { seletor, corpo } of regras) {
-      expect({ seletor, fixed: corpo.includes('position: fixed') }).toEqual({
-        seletor,
-        fixed: false,
-      })
-      expect({ seletor, z: corpo.includes('z-index') }).toEqual({ seletor, z: false })
-      // `absolute` só no que é escondido para o leitor de tela (recortado por inteiro).
-      if (corpo.includes('position: absolute')) expect(corpo).toContain('clip-path: inset(50%)')
-      else
-        expect({ seletor, negativa: /margin[\w-]*:\s*-/.test(corpo) }).toEqual({
-          seletor,
-          negativa: false,
-        })
-    }
-  })
-
-  it('recolhido com um recado, a coluna não vira trilho: problema não se esconde', () => {
-    const larga = containerLarga()
-    expect(larga).toContain('.sz-tool-mission-panel.is-collapsed.has-alert {')
-    // Toda regra de trilho exige a ausência do recado.
-    for (const linha of larga.split('\n')) {
-      if (linha.includes('.is-collapsed') && linha.includes('{') && !linha.includes('.has-alert {'))
-        expect(linha).toContain(':not(.has-alert)')
-    }
-  })
-
-  it('o texto pequeno do painel respeita o piso de 12px da casa', () => {
-    for (const ancora of ['.sz-tool-mission-panel__kicker {', '.sz-tool-mission-panel__chip,']) {
-      const tamanho = /font-size:\s*([\d.]+)rem/.exec(bloco(ancora).corpo)?.[1]
-      expect({ ancora, tamanho }).toEqual({ ancora, tamanho: '0.75' })
-    }
-    for (const { seletor, corpo } of regrasDaMissao()) {
-      for (const [, rem] of corpo.matchAll(/font-size:\s*([\d.]+)rem/g))
-        expect({ seletor, rem: Number(rem) >= 0.75 }).toEqual({ seletor, rem: true })
-    }
-  })
-
-  it('os botões do painel têm o degrau do desenho aprovado, com classe própria', () => {
-    expect(bloco('.sz-tool-mission-panel__btn--primary {').corpo).toContain(
-      '0 4px 0 var(--sz-tool-cta-degrau)',
-    )
-    const botao = bloco('.sz-tool-mission-panel__btn {').corpo
-    expect(botao).toContain('var(--sz-tool-degrau)')
-    // O alvo da casa: 40px no mouse, 44px no toque.
-    expect(botao).toContain('min-height: var(--sz-tool-hit)')
-    expect(bloco('.sz-tool-mission-panel__link {').corpo).toContain(
-      'min-height: var(--sz-tool-hit)',
-    )
-  })
-
-  it('o topo âmbar e o menta do pronto usam as constantes, que não trocam de tema', () => {
-    const geometria = bloco(':root {').corpo
-    for (const nome of [
-      'on-tint',
-      'sig-pensa-tint',
-      'sig-pensa-ink',
-      'sig-ok-tint',
-      'sig-molda-tint',
-    ])
-      expect(geometria).toContain(`--sz-tool-${nome}:`)
-    const topo = bloco('.sz-tool-mission-panel__head,').corpo
-    expect(topo).toContain('background: var(--sz-tool-sig-pensa-tint)')
-    expect(topo).toContain('color: var(--sz-tool-on-tint)')
-  })
-
-  it('a tinta sobre o âmbar do Pensa é ESCURA, derivada da assinatura, nunca a branca da ação', () => {
-    const geometria = bloco(':root {').corpo
-    const tinta = /--sz-tool-on-sig-pensa:\s*([^;]+);/.exec(geometria)?.[1] ?? ''
-    expect(tinta).toBe('color-mix(in oklab, var(--sz-tool-sig-pensa) 33%, oklch(0 0 0))')
-    expect(tinta).not.toContain('cta-tinta')
-    // O ladrilho das galerias e a lâmpada do topo da missão leem a mesma tinta.
-    expect(bloco('.sz-tool-tile--pensa {').corpo).toContain('color: var(--sz-tool-on-sig-pensa)')
-    expect(bloco('.sz-tool-mission-panel__lamp {').corpo).toContain(
-      'color: var(--sz-tool-on-sig-pensa)',
-    )
-  })
-
-  it('o recado de problema tem cara de problema, o de aviso não, e os dois passam nos temas', () => {
-    const alerta = bloco('.sz-tool-guide__alert {')
-    expect(alerta.corpo).toContain('var(--sz-tool-danger)')
-    expect(alerta.corpo).toContain('border-radius: var(--sz-tool-radius-control)')
-    // ! A tinta leva um quinto da tinta de texto (o truque da barra do Pinta): o vermelho puro
-    // sobre o fundo rosado do próprio alerta deu 4,25:1 no ESCURO, abaixo do piso de 4,5.
-    // Medido no playground depois da mistura: 6,31 no claro e 5,74 no escuro.
-    expect(alerta.corpo).toContain(
-      'color: color-mix(in oklab, var(--sz-tool-danger) 80%, var(--sz-tool-ink))',
-    )
-    // !! E existe a variante de AVISO: vermelho o tempo todo, para uma criança de 8 anos, lê
-    // como "quebrou". Ela vem DEPOIS da base (mesma especificidade: quem decide é a ordem).
-    expect(bloco('.sz-tool-guide__alert--warn {').corpo).toContain('var(--sz-tool-warn)')
-    expect(semComentarios.indexOf('.sz-tool-guide__alert--warn')).toBeGreaterThan(
-      semComentarios.indexOf('.sz-tool-guide__alert {'),
-    )
-    // A pílula quieta some dentro do recado (fundo do app e fio transparente no claro): lá
-    // dentro ela ganha a superfície do cartão e um fio de verdade.
-    expect(bloco('.sz-tool-guide__alert .sz-tool-pill--quiet {').corpo).toContain(
-      'border-color: var(--sz-tool-line)',
-    )
-  })
 })
 
 describe('nenhum pacote usa uma receita que a folha não tem mais', () => {
@@ -522,25 +307,22 @@ describe('quem embarca ferramentas importa a folha na ordem certa', () => {
   }
 })
 
-describe('os três guias do Pensa vestem a MESMA casca', () => {
-  /*
-   * 19/09/2026. Não existe "o painel do guia": são TRÊS componentes, em dois pacotes e no host,
-   * e foi assim que cada um acabou com a própria casca (fio de 2px no acento, fio da marca,
-   * faixa sem canto) até ela dizer que aquilo estava "totalmente fora da identidade visual da
-   * comunidade". A regressão a evitar é a óbvia: alguém mexer em UM e deixar os outros dois
-   * para trás. Classe sem receita não quebra teste nenhum — o painel só sai sem desenho —,
-   * então a trava é ler os três como TEXTO.
-   * ! O que ela vê é PRESENÇA, não divergência fina: um ganhar uma peça nova e os outros não
-   * continua passando.
-   */
-  const GUIAS = [
+describe('a missão do Pensa é a mesma peça nas três oficinas', () => {
+  // Texto, sem importar nada: um painel que volta a ter casca própria não quebra teste nenhum.
+  const OFICINAS = [
     '../../pinta/src/components/TaskBriefPanel.tsx',
     '../../studio/src/studio/TaskGuidePanel.tsx',
     '../../member-shell/src/components/creator/molda-mission-guide.tsx',
   ]
-  it('a receita existe na folha que os três consomem', () => {
-    // Fora do laço: repetida a cada arquivo, ela não era anti-vácuo de nada.
-    expect(semComentarios).toMatch(/\.sz-tool-mission-panel__head\b/)
+  for (const arquivo of OFICINAS) {
+    it(arquivo, async () => {
+      const texto = await Bun.file(join(HERE, arquivo)).text()
+      expect(texto).toContain('<PensaMissionPanel')
+      expect(texto).not.toMatch(/sz-tool-(mission|guide)/)
+    })
+  }
+  it('a folha das ferramentas não tem mais a casca antiga', () => {
+    expect(semComentarios).not.toMatch(/sz-tool-(mission|guide)/)
   })
   it('o ponto de entrada Kids encaminha para o mesmo guia compartilhado', async () => {
     const wrapper = await Bun.file(
@@ -549,42 +331,5 @@ describe('os três guias do Pensa vestem a MESMA casca', () => {
     expect(wrapper.trim()).toBe(
       "export * from '@sistemazero/member-shell/components/creator/molda-mission-guide'",
     )
-    const workspace = await Bun.file(
-      join(HERE, '../../member-shell/src/components/creator/molda-client.tsx'),
-    ).text()
-    expect(workspace).toContain("from './molda-mission-guide'")
-    expect(workspace).toContain('<MoldaMissionGuide')
-  })
-  for (const arquivo of GUIAS) {
-    it(`${arquivo} usa .sz-tool-guide`, async () => {
-      const texto = await Bun.file(join(HERE, arquivo)).text()
-      const semComentario = texto
-        .replace(/\/\*[\s\S]*?\*\//g, '')
-        .replace(/(^|[^:])\/\/.*$/gm, '$1')
-      // ! Por LIMITE de palavra: `toContain('sz-tool-guide')` casaria `sz-tool-guideXYZ` e
-      // `--aside` sozinho (achado do full review de 19/09/2026).
-      expect(semComentario).toContain('PensaMissionPanel')
-      // !! E a cor do recado vem da receita: um `text-*-danger` no consumidor desfaz a mistura
-      // que faz o alerta passar no contraste do tema escuro.
-      for (const linha of semComentario.split('\n')) {
-        if (!linha.includes('sz-tool-guide__alert')) continue
-        expect({ arquivo, linha: linha.trim() }).toEqual({
-          arquivo,
-          linha: linha.trim().replace(/\btext-\w+-danger\b/g, 'COR-PROPRIA-NO-ALERTA'),
-        })
-      }
-    })
-  }
-})
-
-describe('o conteúdo funcional da missão usa o tema compartilhado', () => {
-  it('a receita de conteúdo existe e não depende de tokens de uma oficina', async () => {
-    expect(semComentarios).toContain('.sz-tool-mission-content {')
-    const texto = await Bun.file(
-      join(HERE, '../src/components/ui/pensa-mission-content.tsx'),
-    ).text()
-    expect(texto).toContain('sz-tool-mission-content')
-    expect(texto).not.toMatch(/\b(bg|text|border|ring|fill|stroke|outline)-(sz|pin)-/)
-    expect(texto).not.toMatch(/--sz-kids-|--sz-tool-/)
   })
 })

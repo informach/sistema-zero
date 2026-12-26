@@ -1,7 +1,10 @@
 import { describe, expect, test } from 'bun:test'
+import { measureCharacter } from '@sistemazero/member-shell/components/cosmetics/avatar3d/measure'
+import {
+  framePhoto,
+  PORTRAIT_SHARE,
+} from '@sistemazero/member-shell/components/cosmetics/avatar3d/photo-framing'
 import * as THREE from 'three'
-import { measureCharacter } from '../src/components/kids/avatar3d/measure'
-import { framePhoto, PORTRAIT_SHARE } from '../src/components/kids/avatar3d/photo-framing'
 
 /**
  * A foto do avatar com a cabeça cortada (12/10/2026). Duas causas, medidas num ensaio com a cena

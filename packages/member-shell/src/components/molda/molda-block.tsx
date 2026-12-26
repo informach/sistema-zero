@@ -1,6 +1,5 @@
 'use client'
 
-import { creatorBandVisual } from '@sistemazero/core/creator-tools/band-visual'
 import { lessonBriefView } from '@sistemazero/core/learning/lesson-brief'
 import { useCreatorPresentationState } from '../creator/use-creator-presentation-state'
 
@@ -21,21 +20,11 @@ import { useCreatorPresentationState } from '../creator/use-creator-presentation
 
 import { moldaContentFingerprint } from '@sistemazero/core/creations/molda-content-fingerprint'
 import { Button } from '@sistemazero/ui/button'
-import { Dialog } from '@sistemazero/ui/dialog'
+import { Ladrilho } from '@sistemazero/ui/kids'
 import { useBodyScrollLock } from '@sistemazero/ui/scroll-lock'
 import { Spinner } from '@sistemazero/ui/spinner'
-import { Textarea } from '@sistemazero/ui/textarea'
-import {
-  ArrowLeftRight,
-  Box,
-  CheckCheck,
-  CheckCircle2,
-  Maximize2,
-  Minimize2,
-  Send,
-} from 'lucide-react'
-import dynamic from 'next/dynamic'
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { ArrowLeftRight, Box, RefreshCw, RotateCcw } from 'lucide-react'
+import { type ReactNode, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { type ApiError, apiGet, apiSend } from '../../lib/api'
 import { cn } from '../../lib/cn'
 import { useLearningRequestInstance } from '../../lib/learning-request-instance'
@@ -51,6 +40,17 @@ import { measureMoldaLessonGlb } from '../../lib/molda-lesson-glb'
 import { PendingLearningOperation } from '../../lib/pending-learning-operation'
 import { requestPersistentStorage } from '../../lib/persistent-storage'
 import type { MoldaBlock, MoldaStateView, MoldaSubmissionResultView } from '../../lib/types'
+import { AcoesDaAtividade } from '../atividade/acoes'
+import { BotaoDaAtividade } from '../atividade/botao'
+import {
+  EstadoDoEnvio,
+  type FalhaDoEnvio,
+  JanelaDeEnvio,
+  quandoFoiEnviado,
+} from '../atividade/enviar'
+import { useFaixaDaAtividade } from '../atividade/faixa'
+import { OutraVersao } from '../atividade/outra-versao'
+import { Pergunta } from '../atividade/pergunta'
 import { renderZappyPlatformListen } from '../creator/zappy-platform-listen'
 import { EsperaDaFaixa, NaoAbriuDaFaixa } from '../estados/estados-da-faixa'
 import { useLessonCopy } from '../lesson-copy-context'
@@ -62,8 +62,6 @@ import {
 } from '../lesson-draft-status'
 import { useLessonPlayer } from '../lesson-player-context'
 import { useLessonSection } from '../lesson-section-context'
-import { EXPANDED_EXIT_ATTR, EXPANDED_EXIT_EDITOR, LessonVideoToggle } from '../lesson-video-float'
-import { VoiceInputButton } from '../voice-input/voice-input-button'
 import {
   createMoldaLessonStore,
   type MoldaDraftDeps,
@@ -73,12 +71,6 @@ import {
   swapOtherModel,
 } from './lesson-molda-draft'
 import { loadMoldaLessonModule, type MoldaLessonModule } from './molda-loader'
-
-// Só o Explorador vê as duas versões lado a lado: as outras faixas não pagam por ela.
-const DuasVersoesDoExplorador = dynamic(
-  () => import('../lesson-ui/duas-versoes-explorador').then((m) => m.DuasVersoesDoExplorador),
-  { ssr: false },
-)
 
 type MoldaComponent = MoldaLessonModule['MoldaLesson']
 type MoldaHandle = import('@sistemazero/molda/lesson').MoldaLessonHandle
@@ -168,6 +160,8 @@ interface MoldaBlockProps {
   moldaState: MoldaStateView | null
   /** A aula guiada Kids estica a oficina; a página normal mantém sua altura. */
   fillHeight?: boolean
+  /** O rótulo da parte: no Kids, ele divide a linha com os botões. */
+  rotulo?: ReactNode
 }
 export function MoldaBlockView(props: MoldaBlockProps) {
   const player = useLessonPlayer()
@@ -184,9 +178,10 @@ function MoldaBlockSession({
   content,
   moldaState,
   fillHeight = false,
+  rotulo,
 }: MoldaBlockProps) {
   const player = useLessonPlayer()
-  const explorador = creatorBandVisual(player?.creatorBand) === 'explorador'
+  const { kids } = useFaixaDaAtividade()
   const creatorPresentation = useCreatorPresentationState({
     tool: 'molda',
     band: player?.creatorBand ?? null,
@@ -220,7 +215,7 @@ function MoldaBlockSession({
   const [submitted, setSubmitted] = useState(moldaState?.submitted ?? false)
   const [submittedAt, setSubmittedAt] = useState<string | null>(moldaState?.submittedAt ?? null)
   const [reviewed, setReviewed] = useState<boolean>(moldaState?.reviewed ?? false)
-  const [error, setError] = useState<string | null>(null)
+  const [error, setError] = useState<FalhaDoEnvio | null>(null)
   const [confirmOpen, setConfirmOpen] = useState(false)
   const [message, setMessage] = useState('')
   const [messageSpoken, setMessageSpoken] = useState(false)
@@ -513,13 +508,15 @@ function MoldaBlockSession({
         ...(content.artSlot ? { measureGlb: measureMoldaLessonGlb } : {}),
       })
       if (!prepared.ok) {
-        setError(
-          prepared.reason === 'too-big'
-            ? molda.grandeDemais
-            : prepared.reason === 'glb-failed'
-              ? molda.naoVirouArquivo
-              : molda.naoSalvou,
-        )
+        setError({
+          frase:
+            prepared.reason === 'too-big'
+              ? molda.grandeDemais
+              : prepared.reason === 'glb-failed'
+                ? molda.naoVirouArquivo
+                : molda.naoSalvou,
+          guardado: false,
+        })
         return false
       }
       const fingerprint = await moldaContentFingerprint(prepared.scene)
@@ -560,15 +557,16 @@ function MoldaBlockSession({
     } catch (err) {
       if (!isCurrent()) return false
       const apiErr = err as ApiError
-      setError(
+      const recusa =
         apiErr?.code === 'PAYLOAD_TOO_LARGE'
           ? molda.grandeDemais
           : apiErr?.code === 'VALIDATION_ERROR'
             ? FRASE_DO_SERVIDOR.test(apiErr.message ?? '')
               ? apiErr.message
               : molda.recusado
-            : molda.naoEnviou,
-      )
+            : null
+      // O modelo já foi gravado acima: sem recusa, é só mandar de novo.
+      setError({ frase: recusa ?? molda.naoEnviou, guardado: recusa === null })
       return false
     } finally {
       if (isCurrent()) {
@@ -717,7 +715,8 @@ function MoldaBlockSession({
       )}
     >
       <div className="flex flex-wrap items-center justify-end gap-2">
-        <span className="mr-auto">
+        <div className="mr-auto flex flex-wrap items-center gap-3">
+          {kids ? rotulo : null}
           <LessonDraftStatus
             state={draftState}
             tool="molda"
@@ -730,37 +729,32 @@ function MoldaBlockSession({
               window.location.reload()
             }}
           />
-        </span>
-        <LessonVideoToggle expanded={expanded} size="sm" />
-        {hasOther ? (
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={() => {
-              setOtherNote(null)
-              setOtherOpen(true)
-            }}
-            disabled={!ready || swapping}
-          >
-            <ArrowLeftRight className="size-4" />
-            {rascunho.outraVersao}
-          </Button>
-        ) : null}
-        <Button
-          variant="outline"
-          size="sm"
-          onClick={() => setExpanded((v) => !v)}
-          {...(expanded ? { [EXPANDED_EXIT_ATTR]: EXPANDED_EXIT_EDITOR } : {})}
-        >
-          {expanded ? <Minimize2 className="size-4" /> : <Maximize2 className="size-4" />}
-          {expanded ? 'Reduzir' : 'Expandir'}
-        </Button>
-        {canSubmit && (
-          <Button size="sm" onClick={() => setConfirmOpen(true)} disabled={submitting || !ready}>
-            {submitting ? <Spinner /> : <Send className="size-4" />}
-            {submitted ? 'Enviar de novo' : molda.enviar}
-          </Button>
-        )}
+        </div>
+        <AcoesDaAtividade
+          cheia={expanded}
+          outras={[
+            hasOther && {
+              rotulo: rascunho.outraVersao,
+              icone: ArrowLeftRight,
+              parada: !ready || swapping,
+              onClick: () => {
+                setOtherNote(null)
+                setOtherOpen(true)
+              },
+            },
+          ]}
+          ampliar={{ onClick: () => setExpanded((v) => !v) }}
+          enviar={
+            canSubmit
+              ? {
+                  rotulo: submitted ? 'Enviar de novo' : molda.enviar,
+                  enviando: submitting,
+                  parada: !ready,
+                  onClick: () => setConfirmOpen(true),
+                }
+              : null
+          }
+        />
       </div>
 
       <div
@@ -784,7 +778,7 @@ function MoldaBlockSession({
                   variant="outline"
                   onClick={() => setLoadAttempt((attempt) => attempt + 1)}
                 >
-                  Tentar novamente
+                  Tentar de novo
                 </Button>
               </div>
             }
@@ -826,59 +820,50 @@ function MoldaBlockSession({
         // A oficina já mostra o recado dela; aqui ficam as saídas (versão nova: atualizar antes).
         <div className="flex flex-wrap items-center gap-2">
           {ilegivel === 'unsupported' ? (
-            <Button size="sm" onClick={() => window.location.reload()}>
+            <BotaoDaAtividade
+              papel="seguir"
+              icone={RefreshCw}
+              onClick={() => window.location.reload()}
+            >
               {rascunho.atualizarPagina}
-            </Button>
+            </BotaoDaAtividade>
           ) : null}
-          <Button
-            size="sm"
-            variant={ilegivel === 'unsupported' ? 'outline' : 'default'}
+          <BotaoDaAtividade
+            papel={ilegivel === 'unsupported' ? 'outro' : 'seguir'}
+            icone={RotateCcw}
+            parado={recomecando}
             onClick={() => {
               setRecomecoNote(null)
               setRecomecoOpen(true)
             }}
-            disabled={recomecando}
           >
             {molda.comecarDeNovo}
-          </Button>
+          </BotaoDaAtividade>
         </div>
       ) : null}
 
-      {error ? (
-        <p role="alert" className="text-sm text-destructive">
-          {error}
-        </p>
-      ) : null}
+      <EstadoDoEnvio
+        enviado={submitted}
+        frase={
+          submitted
+            ? molda.enviado(quandoFoiEnviado(submittedAt, kids))
+            : player?.submissionAllowedBlockIds &&
+                !player.submissionAllowedBlockIds.includes(blockId)
+              ? molda.continueModelando
+              : kids
+                ? null
+                : molda.paraConcluir
+        }
+        mudou={mudouDepoisDoEnvio ? rascunho.mudouModelo : null}
+        conta={contaNote}
+        visto={reviewed ? molda.visto : null}
+        falha={error}
+        onTentar={() => void submit()}
+      />
 
-      {submitted ? (
-        <div className="space-y-1">
-          <p className="inline-flex items-center gap-2 text-sm text-accent dark:text-primary">
-            <CheckCircle2 className="size-4" />
-            {molda.enviado(submittedAt ? new Date(submittedAt).toLocaleString('pt-BR') : null)}
-          </p>
-          {mudouDepoisDoEnvio ? (
-            <p className="sz-lesson-draft-outdated text-sm font-medium">{rascunho.mudouModelo}</p>
-          ) : null}
-          {reviewed ? (
-            <p className="flex items-center gap-2 text-sm text-success">
-              <CheckCheck className="size-4" />
-              {molda.visto}
-            </p>
-          ) : null}
-        </div>
-      ) : (
-        <p className="text-xs text-muted-foreground">
-          {player?.submissionAllowedBlockIds && !player.submissionAllowedBlockIds.includes(blockId)
-            ? molda.continueModelando
-            : molda.paraConcluir}
-        </p>
-      )}
-      {/* A versão da conta (aberta ou guardada em "Outra versão") vale com ou sem envio. */}
-      {contaNote ? <p className="text-sm text-muted-foreground">{contaNote}</p> : null}
-
-      {explorador && otherOpen ? (
-        <DuasVersoesDoExplorador
-          titulo="Este modelo mudou em outro computador."
+      {otherOpen ? (
+        <OutraVersao
+          coisa="modelo"
           icone={Box}
           carregar={lerVersoes}
           trocando={swapping}
@@ -887,115 +872,52 @@ function MoldaBlockSession({
           onFechar={() => setOtherOpen(false)}
         />
       ) : null}
-      <Dialog
-        open={otherOpen && !explorador}
-        onClose={() => setOtherOpen(false)}
-        title={rascunho.outraVersaoTitulo}
-        footer={
-          <>
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={() => setOtherOpen(false)}
-              disabled={swapping}
-            >
-              Cancelar
-            </Button>
-            <Button size="sm" onClick={() => void doSwap()} disabled={swapping}>
-              {swapping ? <Spinner /> : <ArrowLeftRight className="size-4" />}
-              {rascunho.trazer}
-            </Button>
-          </>
-        }
-      >
-        <p className="text-sm text-muted-foreground">{rascunho.outraVersaoExplica}</p>
-        {otherNote ? <p className="mt-2 text-sm text-destructive">{otherNote}</p> : null}
-      </Dialog>
 
-      <Dialog
-        open={recomecoOpen}
-        onClose={() => setRecomecoOpen(false)}
-        title={molda.comecarDeNovoTitulo}
-        footer={
-          <>
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={() => setRecomecoOpen(false)}
-              disabled={recomecando}
-            >
-              Cancelar
-            </Button>
-            <Button size="sm" onClick={() => void recomecar()} disabled={recomecando}>
-              {recomecando ? <Spinner /> : null}
-              {molda.comecarDeNovo}
-            </Button>
-          </>
-        }
-      >
-        <p className="text-sm text-muted-foreground">
-          {ilegivel === 'unsupported' ? molda.comecarDeNovoVersaoNova : molda.comecarDeNovoExplica}
-        </p>
-        {recomecoNote ? <p className="mt-2 text-sm text-destructive">{recomecoNote}</p> : null}
-      </Dialog>
+      {recomecoOpen ? (
+        <Pergunta
+          titulo={molda.comecarDeNovoTitulo}
+          frases={[
+            ilegivel === 'unsupported' ? molda.comecarDeNovoVersaoNova : molda.comecarDeNovoExplica,
+          ]}
+          figura={<Ladrilho icone={RotateCcw} cor="azul" className="kz-ladrilho--grande" />}
+          falha={recomecoNote}
+          onFechar={() => setRecomecoOpen(false)}
+          acao={{
+            rotulo: molda.comecarDeNovo,
+            icone: RotateCcw,
+            papel: 'denovo',
+            fazendo: recomecando && 'Começando',
+            onClick: () => void recomecar(),
+          }}
+        />
+      ) : null}
 
-      <Dialog
-        open={confirmOpen}
-        onClose={() => setConfirmOpen(false)}
-        title={submitted ? molda.confirmarReenviar : molda.confirmarEnviar}
-        footer={
-          <>
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={() => setConfirmOpen(false)}
-              disabled={submitting}
-            >
-              Cancelar
-            </Button>
-            <Button
-              size="sm"
-              onClick={() => {
-                setConfirmOpen(false)
-                void submit()
-              }}
-              disabled={submitting || voiceBusy}
-            >
-              <Send className="size-4" />
-              Enviar
-            </Button>
-          </>
-        }
-      >
-        <div className="space-y-3 text-sm">
-          <p className="text-muted-foreground">{submitted ? molda.vaiVerDeNovo : molda.vaiVer}</p>
-          <label className="block space-y-1">
-            <span className="font-medium">Quer escrever um recado? (opcional)</span>
-            <Textarea
-              id={`molda-teacher-message-${blockId}`}
-              value={message}
-              onChange={(e) => {
-                setMessage(e.target.value.slice(0, MESSAGE_MAX))
-                if (!e.target.value.trim()) setMessageSpoken(false)
-              }}
-              rows={3}
-              placeholder={molda.placeholderRecado}
-            />
-          </label>
-          {player?.voiceInput ? (
-            <VoiceInputButton
-              teamMessage
-              viewerId={player.viewerId}
-              value={message}
-              maxLength={MESSAGE_MAX}
-              onChange={setMessage}
-              onSpoken={() => setMessageSpoken(true)}
-              onBusyChange={setVoiceBusy}
-              textareaId={`molda-teacher-message-${blockId}`}
-            />
-          ) : null}
-        </div>
-      </Dialog>
+      {confirmOpen ? (
+        <JanelaDeEnvio
+          titulo={submitted ? molda.confirmarReenviar : molda.confirmarEnviar}
+          frases={[submitted ? molda.vaiVerDeNovo : molda.vaiVer]}
+          rotulo="Enviar"
+          capa={async () => (await lerVersoes()).daqui.capa}
+          recado={{
+            id: `molda-teacher-message-${blockId}`,
+            pergunta: 'Quer escrever um recado?',
+            exemplo: molda.placeholderRecado,
+            texto: message,
+            maximo: MESSAGE_MAX,
+            onMudar: setMessage,
+            onFalado: setMessageSpoken,
+            onOcupado: setVoiceBusy,
+            voz: player?.voiceInput ? { viewerId: player.viewerId, destaque: false } : null,
+          }}
+          enviando={submitting}
+          parado={voiceBusy}
+          onEnviar={() => {
+            setConfirmOpen(false)
+            void submit()
+          }}
+          onFechar={() => setConfirmOpen(false)}
+        />
+      ) : null}
     </div>
   )
 }

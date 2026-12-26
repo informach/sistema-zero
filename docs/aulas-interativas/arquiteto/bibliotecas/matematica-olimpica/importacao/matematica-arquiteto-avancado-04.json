@@ -8,7 +8,12 @@
     "slug": "matematica-arquiteto-avancado",
     "title": "Matemática · Arquiteto · Avançado",
     "description": "25 jogos em cinco áreas. Explore três rodadas, registre seus testes no diário e resolva o desafio final de cada jogo.",
-    "curriculumFramework": null
+    "curriculumFramework": null,
+    "learner": {
+      "title": "Prove se For Capaz",
+      "invitation": "Achar a resposta é só metade. A outra é mostrar por que ela vale sempre.",
+      "label": "Matemática · 3 de 3"
+    }
   },
   "activities": [
     {
@@ -16,8 +21,8 @@
       "key": "mo.arquiteto.fracoes.advanced.2",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 58",
-        "description": "Resolver, conferir e explicar uma relação de fracoes.",
+        "title": "Metade, depois um terço do resto",
+        "description": "Frações: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -85,24 +90,38 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Duas pessoas usam uma coleção de 24 peças: A usa metade e depois um terço do restante. B usa um terço e depois metade do restante. Compare o que sobra e explique.",
+                    "prompt": "De 24 peças, Dedé usa a metade. Depois usa um terço do que sobrou. Quantas peças sobram?",
                     "hints": [
-                      "Marque qual é o todo antes e depois de cada ação.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Quanto sobra depois de usar a metade de 24?",
+                      "Sobraram 12. O um terço é dessas 12, e não das 24."
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "Ambas deixam 8. Os fatores de sobra são 1/2 e 2/3; em qualquer ordem, sobra (1/2)×(2/3)=1/3 do total.",
-                      "rubric": [
-                        "Atualiza a base em cada etapa.",
-                        "Calcula ou representa as duas sobras.",
-                        "Explica por que os fatores produzem a mesma proporção."
+                      "value": 8,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 4,
+                          "feedback": "Você tirou um terço de 24, que é 8. O um terço é só do que sobrou: 12."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "12 é o que sobra depois da primeira parte. Falta tirar um terço dessas 12."
+                        },
+                        {
+                          "value": 20,
+                          "feedback": "Você tirou só 4. Antes disso, ele já usou a metade."
+                        },
+                        {
+                          "value": 16,
+                          "feedback": "16 é o que ele usou. Quantas sobram?"
+                        }
                       ],
-                      "explanation": "Ambas deixam 8. Os fatores de sobra são 1/2 e 2/3; em qualquer ordem, sobra (1/2)×(2/3)=1/3 do total."
+                      "explanation": "Metade de 24 é 12: sobram 12. Um terço de 12 é 4: 12 − 4 = 8."
                     },
                     "representationTools": "math-board"
                   }
@@ -136,7 +155,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Fracoes",
+              "topic": "Frações",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -172,8 +191,8 @@
       "key": "mo.arquiteto.fracoes.advanced.3",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 59",
-        "description": "Resolver, conferir e explicar uma relação de fracoes.",
+        "title": "Um terço sai na frente",
+        "description": "Frações: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -241,24 +260,34 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Duas pessoas usam uma coleção de 36 peças: A usa metade e depois um terço do restante. B usa um terço e depois metade do restante. Compare o que sobra e explique.",
+                    "prompt": "De 36 peças, Debinha usa um terço. Depois usa a metade do que sobrou. Quantas peças sobram?",
                     "hints": [
-                      "Marque qual é o todo antes e depois de cada ação.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Quanto é um terço de 36? Quanto sobra?",
+                      "Sobraram 24. A metade é dessas 24."
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "Ambas deixam 12. Os fatores de sobra são 1/2 e 2/3; em qualquer ordem, sobra (1/2)×(2/3)=1/3 do total.",
-                      "rubric": [
-                        "Atualiza a base em cada etapa.",
-                        "Calcula ou representa as duas sobras.",
-                        "Explica por que os fatores produzem a mesma proporção."
+                      "value": 12,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 6,
+                          "feedback": "Você tirou a metade de 36, que é 18. A metade é só do que sobrou: 24."
+                        },
+                        {
+                          "value": 24,
+                          "feedback": "24 é o que sobra depois da primeira parte. Falta usar a metade."
+                        },
+                        {
+                          "value": 18,
+                          "feedback": "18 é a metade de 36. Primeiro ela usou um terço."
+                        }
                       ],
-                      "explanation": "Ambas deixam 12. Os fatores de sobra são 1/2 e 2/3; em qualquer ordem, sobra (1/2)×(2/3)=1/3 do total."
+                      "explanation": "Um terço de 36 é 12: sobram 24. Metade de 24 é 12: sobram 12."
                     },
                     "representationTools": "math-board"
                   }
@@ -292,7 +321,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Fracoes",
+              "topic": "Frações",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -328,8 +357,8 @@
       "key": "mo.arquiteto.fracoes.advanced.4",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 60",
-        "description": "Resolver, conferir e explicar uma relação de fracoes.",
+        "title": "Metade antes ou um terço antes?",
+        "description": "Frações: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -397,24 +426,40 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Duas pessoas usam uma coleção de 48 peças: A usa metade e depois um terço do restante. B usa um terço e depois metade do restante. Compare o que sobra e explique.",
+                    "prompt": "Dedé e Debinha têm 48 peças cada um. Ele usa a metade e depois um terço do que sobrou. Ela usa um terço e depois a metade do que sobrou. Com quem sobra mais?",
                     "hints": [
-                      "Marque qual é o todo antes e depois de cada ação.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Faça a conta de Dedé: metade de 48 e, depois, um terço do que sobrou.",
+                      "Dedé fica com 16. Agora faça a de Debinha: um terço de 48 e, depois, a metade do que sobrou."
                     ],
-                    "kind": "justification",
+                    "kind": "choice",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "choices": [
+                        {
+                          "id": "opcao-94406ab74d7e46882ead1c46",
+                          "label": "Com Dedé"
+                        },
+                        {
+                          "id": "opcao-14abc73baa20e00153274fc0",
+                          "label": "Com Debinha"
+                        },
+                        {
+                          "id": "opcao-1c9f9d6a11bdbddffd09f9b7",
+                          "label": "Sobra igual"
+                        },
+                        {
+                          "id": "opcao-78c6ad8ed8c8440b0895f7f7",
+                          "label": "Não dá para saber"
+                        }
+                      ]
                     },
                     "solution": {
-                      "sampleResponse": "Ambas deixam 16. Os fatores de sobra são 1/2 e 2/3; em qualquer ordem, sobra (1/2)×(2/3)=1/3 do total.",
-                      "rubric": [
-                        "Atualiza a base em cada etapa.",
-                        "Calcula ou representa as duas sobras.",
-                        "Explica por que os fatores produzem a mesma proporção."
-                      ],
-                      "explanation": "Ambas deixam 16. Os fatores de sobra são 1/2 e 2/3; em qualquer ordem, sobra (1/2)×(2/3)=1/3 do total."
+                      "answerId": "opcao-1c9f9d6a11bdbddffd09f9b7",
+                      "feedbackByChoiceId": {
+                        "opcao-94406ab74d7e46882ead1c46": "Dedé fica com 16. Refaça a conta de Debinha: um terço de 48 é 16.",
+                        "opcao-14abc73baa20e00153274fc0": "Debinha fica com 16. Refaça a conta de Dedé: depois da metade, sobram 24.",
+                        "opcao-78c6ad8ed8c8440b0895f7f7": "Dá, sim: siga as duas contas, uma etapa por vez."
+                      },
+                      "explanation": "Dedé: 48 − 24 = 24, e 24 − 8 = 16. Debinha: 48 − 16 = 32, e 32 − 16 = 16. Os dois ficam com 16."
                     },
                     "representationTools": "math-board"
                   }
@@ -448,7 +493,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Fracoes",
+              "topic": "Frações",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -484,8 +529,8 @@
       "key": "mo.arquiteto.ciclo.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 61",
-        "description": "Resolver, conferir e explicar uma relação de ciclo.",
+        "title": "Quem ocupa a posição 42?",
+        "description": "Sequências e padrões: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -553,24 +598,35 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A posição 42 de um padrão está no símbolo quadrado. O bloco declarado é estrela, círculo, quadrado. Em quais das posições 42, 43, 44, 45, 46, 47 aparece o mesmo símbolo? Justifique sem desenhar tudo.",
+                    "prompt": "O padrão ★ ● ■ se repete sem parar. Que símbolo fica na posição 42?",
                     "hints": [
-                      "Marque o bloco declarado e relacione a posição ao lugar dentro dele.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "O ■ fica nas posições 3, 6, 9… Que números são esses?",
+                      "Divida 42 por 3. Sobra alguma coisa?"
                     ],
-                    "kind": "justification",
+                    "kind": "choice",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "choices": [
+                        {
+                          "id": "opcao-d80fc3000d10c3e3885e2f41",
+                          "label": "★"
+                        },
+                        {
+                          "id": "opcao-bd4a51a116e462871e9142d8",
+                          "label": "●"
+                        },
+                        {
+                          "id": "opcao-f175acbf901c380bdc0b9d42",
+                          "label": "■"
+                        }
+                      ]
                     },
                     "solution": {
-                      "sampleResponse": "Nas posições 42 e 45. O bloco tem comprimento três; posições com diferença múltipla de três têm o mesmo símbolo.",
-                      "rubric": [
-                        "Usa o período declarado.",
-                        "Identifica as duas posições.",
-                        "Justifica pela diferença ou pelos restos."
-                      ],
-                      "explanation": "Nas posições 42 e 45. O bloco tem comprimento três; posições com diferença múltipla de três têm o mesmo símbolo."
+                      "answerId": "opcao-f175acbf901c380bdc0b9d42",
+                      "feedbackByChoiceId": {
+                        "opcao-d80fc3000d10c3e3885e2f41": "A ★ fica nas posições 1, 4, 7…, com resto 1 na divisão por 3. O 42 deixa que resto?",
+                        "opcao-bd4a51a116e462871e9142d8": "O ● fica nas posições 2, 5, 8…, com resto 2 na divisão por 3. O 42 deixa que resto?"
+                      },
+                      "explanation": "O padrão tem 3 símbolos. O ■ fica nos múltiplos de 3. 42 ÷ 3 = 14, sem sobra: é o ■."
                     },
                     "representationTools": "math-board"
                   }
@@ -604,7 +660,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Ciclo",
+              "topic": "Sequências e padrões",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -640,8 +696,8 @@
       "key": "mo.arquiteto.ciclo.advanced.2",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 62",
-        "description": "Resolver, conferir e explicar uma relação de ciclo.",
+        "title": "De uma estrela até a próxima",
+        "description": "Sequências e padrões: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -709,24 +765,34 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A posição 43 de um padrão está no símbolo estrela. O bloco declarado é estrela, círculo, quadrado. Em quais das posições 43, 44, 45, 46, 47, 48 aparece o mesmo símbolo? Justifique sem desenhar tudo.",
+                    "prompt": "O padrão ★ ● ■ se repete sem parar. Na posição 43 há uma ★. Em que posição aparece a próxima ★?",
                     "hints": [
-                      "Marque o bloco declarado e relacione a posição ao lugar dentro dele.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Quantos símbolos tem o padrão antes de repetir?",
+                      "De uma ★ até a próxima são 3 posições."
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "Nas posições 43 e 46. O bloco tem comprimento três; posições com diferença múltipla de três têm o mesmo símbolo.",
-                      "rubric": [
-                        "Usa o período declarado.",
-                        "Identifica as duas posições.",
-                        "Justifica pela diferença ou pelos restos."
+                      "value": 46,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 44,
+                          "feedback": "Na 44 vem o ●, logo depois da ★."
+                        },
+                        {
+                          "value": 45,
+                          "feedback": "Na 45 vem o ■. A ★ é a próxima."
+                        },
+                        {
+                          "value": 47,
+                          "feedback": "Na 47 vem o ●. A ★ apareceu uma posição antes."
+                        }
                       ],
-                      "explanation": "Nas posições 43 e 46. O bloco tem comprimento três; posições com diferença múltipla de três têm o mesmo símbolo."
+                      "explanation": "O padrão repete a cada 3 posições: 43 + 3 = 46."
                     },
                     "representationTools": "math-board"
                   }
@@ -760,7 +826,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Ciclo",
+              "topic": "Sequências e padrões",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -796,8 +862,8 @@
       "key": "mo.arquiteto.ciclo.advanced.3",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 63",
-        "description": "Resolver, conferir e explicar uma relação de ciclo.",
+        "title": "Quantas bolinhas nesse trecho?",
+        "description": "Sequências e padrões: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -865,24 +931,38 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A posição 44 de um padrão está no símbolo círculo. O bloco declarado é estrela, círculo, quadrado. Em quais das posições 44, 45, 46, 47, 48, 49 aparece o mesmo símbolo? Justifique sem desenhar tudo.",
+                    "prompt": "O padrão ★ ● ■ se repete sem parar. Na posição 44 há um ●. Quantos ● há da posição 44 até a 60, contando com ele?",
                     "hints": [
-                      "Marque o bloco declarado e relacione a posição ao lugar dentro dele.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "O ● volta a cada 3 posições. Escreva: 44, 47, 50…",
+                      "Continue de 3 em 3 sem passar de 60."
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "Nas posições 44 e 47. O bloco tem comprimento três; posições com diferença múltipla de três têm o mesmo símbolo.",
-                      "rubric": [
-                        "Usa o período declarado.",
-                        "Identifica as duas posições.",
-                        "Justifica pela diferença ou pelos restos."
+                      "value": 6,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 5,
+                          "feedback": "Você esqueceu o primeiro, na posição 44, ou o último, na 59."
+                        },
+                        {
+                          "value": 17,
+                          "feedback": "17 são todas as posições de 44 a 60. Só uma em cada 3 tem ●."
+                        },
+                        {
+                          "value": 7,
+                          "feedback": "O próximo depois do 59 fica no 62, que já passou de 60."
+                        },
+                        {
+                          "value": 16,
+                          "feedback": "60 − 44 = 16 é a distância. Conte de 3 em 3."
+                        }
                       ],
-                      "explanation": "Nas posições 44 e 47. O bloco tem comprimento três; posições com diferença múltipla de três têm o mesmo símbolo."
+                      "explanation": "Os ● ficam em 44, 47, 50, 53, 56 e 59. São 6."
                     },
                     "representationTools": "math-board"
                   }
@@ -916,7 +996,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Ciclo",
+              "topic": "Sequências e padrões",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -952,8 +1032,8 @@
       "key": "mo.arquiteto.ciclo.advanced.4",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 64",
-        "description": "Resolver, conferir e explicar uma relação de ciclo.",
+        "title": "Onde o quadrado reaparece?",
+        "description": "Sequências e padrões: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1021,10 +1101,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A posição 45 de um padrão está no símbolo quadrado. O bloco declarado é estrela, círculo, quadrado. Em quais das posições 45, 46, 47, 48, 49, 50 aparece o mesmo símbolo? Justifique sem desenhar tudo.",
+                    "prompt": "O padrão ★ ● ■ se repete sem parar. Na posição 45 há um ■. Que outra posição, de 46 a 50, também tem ■? Como saber sem desenhar tudo?",
                     "hints": [
-                      "Marque o bloco declarado e relacione a posição ao lugar dentro dele.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Quantos símbolos tem o padrão antes de repetir?",
+                      "De um ■ até o próximo são 3 posições."
                     ],
                     "kind": "justification",
                     "config": {
@@ -1032,13 +1112,12 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "Nas posições 45 e 48. O bloco tem comprimento três; posições com diferença múltipla de três têm o mesmo símbolo.",
+                      "sampleResponse": "É a posição 48. O padrão tem 3 símbolos, então cada um volta a cada 3 posições: 45 + 3 = 48.",
                       "rubric": [
-                        "Usa o período declarado.",
-                        "Identifica as duas posições.",
-                        "Justifica pela diferença ou pelos restos."
+                        "Disse de quantas em quantas posições o símbolo volta.",
+                        "Usei essa conta para achar a posição."
                       ],
-                      "explanation": "Nas posições 45 e 48. O bloco tem comprimento três; posições com diferença múltipla de três têm o mesmo símbolo."
+                      "explanation": "É a posição 48. O padrão tem 3 símbolos, então cada um volta a cada 3 posições: 45 + 3 = 48."
                     },
                     "representationTools": "math-board"
                   }
@@ -1072,7 +1151,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Ciclo",
+              "topic": "Sequências e padrões",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -1108,8 +1187,8 @@
       "key": "mo.arquiteto.contagem.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 65",
-        "description": "Resolver, conferir e explicar uma relação de contagem.",
+        "title": "Com cargo e sem cargo",
+        "description": "Contagem: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1177,10 +1256,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Forme códigos de duas letras distintas usando 8 letras. Trocar a ordem muda o código. Depois explique como a resposta muda se a ordem deixar de importar.",
+                    "prompt": "Um grupo tem 8 pessoas. De quantas maneiras dá para escolher capitão e vice? E uma dupla sem cargos?",
                     "hints": [
-                      "Defina o que distingue dois resultados e organize os casos sem repetição.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Para capitão e vice, a ordem importa: 8 opções e depois 7.",
+                      "Na dupla sem cargos, trocar as duas pessoas não muda nada. Divida por 2."
                     ],
                     "kind": "justification",
                     "config": {
@@ -1188,13 +1267,12 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "Com ordem: 56. Sem ordem: 28. Cada par não ordenado aparece em duas ordens, e as letras são distintas.",
+                      "sampleResponse": "Capitão e vice: 8 × 7 = 56. Na dupla sem cargos, A e B é a mesma que B e A. Cada dupla entrou duas vezes: 56 ÷ 2 = 28.",
                       "rubric": [
-                        "Distingue com e sem ordem.",
-                        "Conta sem repetição.",
-                        "Justifica a divisão por dois."
+                        "Disse em qual escolha a ordem importa.",
+                        "Expliquei por que a outra conta é dividida por 2."
                       ],
-                      "explanation": "Com ordem: 56. Sem ordem: 28. Cada par não ordenado aparece em duas ordens, e as letras são distintas."
+                      "explanation": "Capitão e vice: 8 × 7 = 56. Na dupla sem cargos, A e B é a mesma que B e A. Cada dupla entrou duas vezes: 56 ÷ 2 = 28."
                     },
                     "representationTools": "math-board"
                   }
@@ -1264,8 +1342,8 @@
       "key": "mo.arquiteto.contagem.advanced.2",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 66",
-        "description": "Resolver, conferir e explicar uma relação de contagem.",
+        "title": "AB e BA contam como dois",
+        "description": "Contagem: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1333,24 +1411,38 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Forme códigos de duas letras distintas usando 4 letras. Trocar a ordem muda o código. Depois explique como a resposta muda se a ordem deixar de importar.",
+                    "prompt": "Monte códigos de 2 letras diferentes com A, B, C e D. AB e BA são códigos diferentes. Quantos códigos dá para montar?",
                     "hints": [
-                      "Defina o que distingue dois resultados e organize os casos sem repetição.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Quantos códigos começam com A?",
+                      "Cada uma das 4 letras pode vir na frente, e sobram 3 para o segundo lugar."
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "Com ordem: 12. Sem ordem: 6. Cada par não ordenado aparece em duas ordens, e as letras são distintas.",
-                      "rubric": [
-                        "Distingue com e sem ordem.",
-                        "Conta sem repetição.",
-                        "Justifica a divisão por dois."
+                      "value": 12,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 16,
+                          "feedback": "16 conta também AA, BB, CC e DD. As letras precisam ser diferentes."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "6 junta AB com BA. Aqui eles são códigos diferentes."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "Você fez 4 × 2. Depois da primeira letra, ainda sobram 3."
+                        },
+                        {
+                          "value": 7,
+                          "feedback": "Você somou 4 + 3. Cada letra da frente combina com 3: a conta é de vezes."
+                        }
                       ],
-                      "explanation": "Com ordem: 12. Sem ordem: 6. Cada par não ordenado aparece em duas ordens, e as letras são distintas."
+                      "explanation": "São 4 letras para o primeiro lugar e 3 para o segundo: 4 × 3 = 12."
                     },
                     "representationTools": "math-board"
                   }
@@ -1420,8 +1512,8 @@
       "key": "mo.arquiteto.contagem.advanced.3",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 67",
-        "description": "Resolver, conferir e explicar uma relação de contagem.",
+        "title": "Cinco pessoas, duas a duas",
+        "description": "Contagem: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1489,24 +1581,38 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Forme códigos de duas letras distintas usando 5 letras. Trocar a ordem muda o código. Depois explique como a resposta muda se a ordem deixar de importar.",
+                    "prompt": "Entre 5 pessoas, quantas duplas diferentes dá para formar? A dupla A e B é a mesma que B e A.",
                     "hints": [
-                      "Defina o que distingue dois resultados e organize os casos sem repetição.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Se a ordem contasse, seriam 5 × 4 escolhas.",
+                      "Cada dupla aparece duas vezes nessas 20 escolhas."
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "Com ordem: 20. Sem ordem: 10. Cada par não ordenado aparece em duas ordens, e as letras são distintas.",
-                      "rubric": [
-                        "Distingue com e sem ordem.",
-                        "Conta sem repetição.",
-                        "Justifica a divisão por dois."
+                      "value": 10,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 20,
+                          "feedback": "20 conta a dupla A e B e também a dupla B e A. São a mesma."
+                        },
+                        {
+                          "value": 25,
+                          "feedback": "25 deixa a pessoa fazer dupla com ela mesma."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "5 são as pessoas. Cada uma pode fazer dupla com outras 4."
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "Você somou 5 + 4. As duplas de A são 4, as novas de B são 3, depois 2 e 1."
+                        }
                       ],
-                      "explanation": "Com ordem: 20. Sem ordem: 10. Cada par não ordenado aparece em duas ordens, e as letras são distintas."
+                      "explanation": "Em ordem, são 5 × 4 = 20 escolhas. Cada dupla aparece duas vezes: 20 ÷ 2 = 10."
                     },
                     "representationTools": "math-board"
                   }
@@ -1576,8 +1682,8 @@
       "key": "mo.arquiteto.contagem.advanced.4",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 68",
-        "description": "Resolver, conferir e explicar uma relação de contagem.",
+        "title": "Damas de todos contra todos",
+        "description": "Contagem: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1645,24 +1751,38 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Forme códigos de duas letras distintas usando 6 letras. Trocar a ordem muda o código. Depois explique como a resposta muda se a ordem deixar de importar.",
+                    "prompt": "Seis colegas jogam damas. Cada um joga uma vez com cada um dos outros. Quantas partidas acontecem?",
                     "hints": [
-                      "Defina o que distingue dois resultados e organize os casos sem repetição.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Cada colega joga com 5. Quem mais está em cada partida?",
+                      "6 × 5 conta cada partida duas vezes. Divida por 2."
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "Com ordem: 30. Sem ordem: 15. Cada par não ordenado aparece em duas ordens, e as letras são distintas.",
-                      "rubric": [
-                        "Distingue com e sem ordem.",
-                        "Conta sem repetição.",
-                        "Justifica a divisão por dois."
+                      "value": 15,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 30,
+                          "feedback": "30 conta cada partida duas vezes: uma para cada jogador."
+                        },
+                        {
+                          "value": 36,
+                          "feedback": "36 deixa a pessoa jogar com ela mesma."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "5 são as partidas de uma pessoa só."
+                        },
+                        {
+                          "value": 11,
+                          "feedback": "Você somou 6 + 5. Cada um dos 6 joga com 5 colegas."
+                        }
                       ],
-                      "explanation": "Com ordem: 30. Sem ordem: 15. Cada par não ordenado aparece em duas ordens, e as letras são distintas."
+                      "explanation": "Cada um joga 5 partidas: 6 × 5 = 30. Cada partida entrou duas vezes na conta: 30 ÷ 2 = 15."
                     },
                     "representationTools": "math-board"
                   }
@@ -1732,8 +1852,8 @@
       "key": "mo.arquiteto.caminhos.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 69",
-        "description": "Resolver, conferir e explicar uma relação de caminhos.",
+        "title": "Passar ou não por aquela esquina",
+        "description": "Caminhos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1801,10 +1921,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na malha sem obstáculos, parta de (0,0) e chegue a (4,2), só para a direita ou para cima. Quantos caminhos passam por (3,1)? Quantos evitam esse ponto? Justifique.",
+                    "prompt": "Em uma malha, saia de (0, 0) e chegue a (4, 2), só para a direita ou para cima. Quantos caminhos passam por (3, 1)? E quantos não passam?",
                     "hints": [
-                      "Marque partida, destino e movimentos permitidos antes de contar.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Até (3, 1) são 4 passos, e 1 deles é para cima. De quantos jeitos dá para chegar lá?",
+                      "De (3, 1) até o fim há 2 jeitos. No total são 6 × 5 ÷ 2 caminhos."
                     ],
                     "kind": "justification",
                     "config": {
@@ -1812,13 +1932,12 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "Passam 8: C(4,1) até o ponto e duas ordens depois. Totais C(6,2)=15. Evitam 7.",
+                      "sampleResponse": "Até (3, 1) há 4 passos, e 1 deles é para cima: 4 jeitos. De lá até o fim, 2 jeitos. 4 × 2 = 8 passam. No total são 6 × 5 ÷ 2 = 15 caminhos: 15 − 8 = 7 não passam.",
                       "rubric": [
-                        "Divide o caminho no ponto obrigatório.",
-                        "Combina as duas partes sem repetição.",
-                        "Usa o complementar para evitar o ponto."
+                        "Dividi o caminho em duas partes: até (3, 1) e dali até o fim.",
+                        "Usei o total para achar os que não passam."
                       ],
-                      "explanation": "Passam 8: C(4,1) até o ponto e duas ordens depois. Totais C(6,2)=15. Evitam 7."
+                      "explanation": "Até (3, 1) há 4 passos, e 1 deles é para cima: 4 jeitos. De lá até o fim, 2 jeitos. 4 × 2 = 8 passam. No total são 6 × 5 ÷ 2 = 15 caminhos: 15 − 8 = 7 não passam."
                     },
                     "representationTools": "math-board"
                   }
@@ -1888,8 +2007,8 @@
       "key": "mo.arquiteto.caminhos.advanced.2",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 70",
-        "description": "Resolver, conferir e explicar uma relação de caminhos.",
+        "title": "Caminhos com parada no meio",
+        "description": "Caminhos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1957,24 +2076,34 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na malha sem obstáculos, parta de (0,0) e chegue a (2,2), só para a direita ou para cima. Quantos caminhos passam por (1,1)? Quantos evitam esse ponto? Justifique.",
+                    "prompt": "Em uma malha, saia de (0, 0) e chegue a (2, 2), só para a direita ou para cima. Quantos caminhos passam por (1, 1)?",
                     "hints": [
-                      "Marque partida, destino e movimentos permitidos antes de contar.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "De quantos jeitos você vai de (0, 0) até (1, 1)?",
+                      "São 2 jeitos até (1, 1) e 2 jeitos dali até (2, 2). Cada começo combina com cada fim."
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "Passam 4: C(2,1) até o ponto e duas ordens depois. Totais C(4,2)=6. Evitam 2.",
-                      "rubric": [
-                        "Divide o caminho no ponto obrigatório.",
-                        "Combina as duas partes sem repetição.",
-                        "Usa o complementar para evitar o ponto."
+                      "value": 4,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 6,
+                          "feedback": "6 são todos os caminhos. Dois deles não passam por (1, 1)."
+                        },
+                        {
+                          "value": 2,
+                          "feedback": "2 são os jeitos de chegar a (1, 1). Dali até o fim há mais escolhas."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "Faltou um. Os dois começos combinam com os dois finais."
+                        }
                       ],
-                      "explanation": "Passam 4: C(2,1) até o ponto e duas ordens depois. Totais C(4,2)=6. Evitam 2."
+                      "explanation": "Até (1, 1) há 2 jeitos. De lá até (2, 2), mais 2. 2 × 2 = 4 caminhos."
                     },
                     "representationTools": "math-board"
                   }
@@ -2044,8 +2173,8 @@
       "key": "mo.arquiteto.caminhos.advanced.3",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 71",
-        "description": "Resolver, conferir e explicar uma relação de caminhos.",
+        "title": "Desviando de um ponto da malha",
+        "description": "Caminhos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2113,24 +2242,38 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na malha sem obstáculos, parta de (0,0) e chegue a (3,2), só para a direita ou para cima. Quantos caminhos passam por (2,1)? Quantos evitam esse ponto? Justifique.",
+                    "prompt": "Em uma malha, saia de (0, 0) e chegue a (3, 2), só para a direita ou para cima. Quantos caminhos não passam por (2, 1)?",
                     "hints": [
-                      "Marque partida, destino e movimentos permitidos antes de contar.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Primeiro conte os que passam. Até (2, 1) são 3 passos, e 1 deles é para cima.",
+                      "Passam 3 × 2 = 6 caminhos. No total há 10."
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "Passam 6: C(3,1) até o ponto e duas ordens depois. Totais C(5,2)=10. Evitam 4.",
-                      "rubric": [
-                        "Divide o caminho no ponto obrigatório.",
-                        "Combina as duas partes sem repetição.",
-                        "Usa o complementar para evitar o ponto."
+                      "value": 4,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 6,
+                          "feedback": "6 são os que passam por (2, 1). A pergunta é quantos não passam."
+                        },
+                        {
+                          "value": 10,
+                          "feedback": "10 são todos os caminhos. Alguns passam por (2, 1)."
+                        },
+                        {
+                          "value": 7,
+                          "feedback": "Você tirou só 3, os jeitos de chegar a (2, 1). Cada um continua de 2 jeitos até o fim."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "Você tirou só 2, os jeitos de sair de (2, 1). Há 3 jeitos de chegar lá."
+                        }
                       ],
-                      "explanation": "Passam 6: C(3,1) até o ponto e duas ordens depois. Totais C(5,2)=10. Evitam 4."
+                      "explanation": "Até (2, 1) há 3 passos, e 1 deles é para cima: 3 jeitos. De lá até o fim, 2 jeitos. 3 × 2 = 6 passam. No total são 10 caminhos: 10 − 6 = 4 não passam."
                     },
                     "representationTools": "math-board"
                   }
@@ -2200,8 +2343,8 @@
       "key": "mo.arquiteto.porcentagem.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 72",
-        "description": "Resolver, conferir e explicar uma relação de porcentagem.",
+        "title": "O vaivém de 20% no tênis",
+        "description": "Porcentagem: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2269,10 +2412,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma quantidade aumenta 20% e depois diminui 20%. Ela volta ao início? Prove com fatores e explique a diferença entre as bases.",
+                    "prompt": "Um tênis custa R$ 100. O preço sobe 20% e, depois, tem 20% de desconto. Quanto ele custa no fim? Por que não volta a R$ 100?",
                     "hints": [
-                      "Diga a qual quantidade a porcentagem se refere em cada etapa.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Depois do aumento, o tênis custa R$ 120. O desconto é sobre qual preço?",
+                      "20% de 120 são 24. Tire 24 de 120."
                     ],
                     "kind": "justification",
                     "config": {
@@ -2280,13 +2423,12 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "Não. O fator é 1,2×0,8=0,96: fica 4% abaixo do início. O desconto usa a base já aumentada.",
+                      "sampleResponse": "Com o aumento, o preço vai a R$ 120. O desconto é 20% de 120, que são R$ 24: 120 − 24 = R$ 96. O aumento foi de R$ 20 e o desconto foi de R$ 24.",
                       "rubric": [
-                        "Usa bases sucessivas.",
-                        "Calcula o fator 0,96.",
-                        "Interpreta a redução de 4% sobre a base inicial."
+                        "Calculei o desconto sobre R$ 120.",
+                        "Disse por que o desconto foi maior que o aumento."
                       ],
-                      "explanation": "Não. O fator é 1,2×0,8=0,96: fica 4% abaixo do início. O desconto usa a base já aumentada."
+                      "explanation": "Com o aumento, o preço vai a R$ 120. O desconto é 20% de 120, que são R$ 24: 120 − 24 = R$ 96. O aumento foi de R$ 20 e o desconto foi de R$ 24."
                     },
                     "representationTools": "math-board"
                   }
@@ -2356,8 +2498,8 @@
       "key": "mo.arquiteto.proporcao.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 73",
-        "description": "Resolver, conferir e explicar uma relação de proporcao.",
+        "title": "Dedé diz que a área dobrou",
+        "description": "Proporção: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2425,10 +2567,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma figura é ampliada com todos os comprimentos dobrados. Um colega diz que a área também dobra. Mostre se isso é correto e explique.",
+                    "prompt": "Um retângulo de 4 por 3 foi ampliado, e todos os lados dobraram. Dedé diz que a área também dobrou. Calcule a área nova. Dedé está certo?",
                     "hints": [
-                      "Mantenha as grandezas e a unidade identificadas ao comparar a razão.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Quanto medem os lados do retângulo novo?",
+                      "O novo tem 8 por 6. Quantos retângulos de 4 por 3 cabem nele?"
                     ],
                     "kind": "justification",
                     "config": {
@@ -2436,13 +2578,12 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "Não: a área quadruplica. Um retângulo de lados x,y passa a 2x,2y e sua área vira 4xy; a decomposição em unidades quadradas mostra o mesmo fator.",
+                      "sampleResponse": "A área era 4 × 3 = 12 e passou a 8 × 6 = 48. Ela ficou 4 vezes maior, e não 2. A largura dobra e a altura também: 2 × 2 = 4.",
                       "rubric": [
-                        "Distingue comprimento e área.",
-                        "Apresenta uma demonstração ou decomposição.",
-                        "Explica o fator quadrático."
+                        "Calculei a área antes e depois.",
+                        "Disse por que a área cresce 4 vezes."
                       ],
-                      "explanation": "Não: a área quadruplica. Um retângulo de lados x,y passa a 2x,2y e sua área vira 4xy; a decomposição em unidades quadradas mostra o mesmo fator."
+                      "explanation": "A área era 4 × 3 = 12 e passou a 8 × 6 = 48. Ela ficou 4 vezes maior, e não 2. A largura dobra e a altura também: 2 × 2 = 4."
                     },
                     "representationTools": "math-board"
                   }
@@ -2476,7 +2617,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Proporcao",
+              "topic": "Proporção",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -2512,12 +2653,12 @@
       "key": "mo.arquiteto.area.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 74",
-        "description": "Resolver, conferir e explicar uma relação de area.",
+        "title": "Uma praça em forma de anel",
+        "description": "Achar a área de um anel tirando um círculo do outro.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Achar a área de um anel tirando um círculo do outro.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -2532,7 +2673,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF08MA19",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mapa do Arquiteto · 23 · Áreas em escala. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -2581,24 +2729,42 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um triângulo e um retângulo têm a mesma base e a mesma altura perpendicular. Compare suas áreas e explique usando uma composição.",
+                    "prompt": "Uma praça tem a forma de um anel. O raio de fora mede 5 m, e o de dentro, 3 m. A área do anel é quantas vezes π?",
                     "hints": [
-                      "Marque a superfície contada e explique a unidade quadrada.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Qual é a área do círculo de fora? E a do furo?",
+                      "O de fora tem 25π e o furo, 9π."
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "O triângulo tem metade da área do retângulo. Duas cópias congruentes do triângulo formam um paralelogramo com essa base e altura; a área total é base×altura.",
-                      "rubric": [
-                        "Usa altura perpendicular.",
-                        "Apresenta composição ou decomposição válida.",
-                        "Conclui a razão de metade."
+                      "value": 16,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 4,
+                          "feedback": "Você fez (5 − 3)². Ache as duas áreas primeiro."
+                        },
+                        {
+                          "value": 2,
+                          "feedback": "2 é a largura do anel. Falta a área."
+                        },
+                        {
+                          "value": 34,
+                          "feedback": "Você somou as áreas. O furo sai."
+                        },
+                        {
+                          "value": 25,
+                          "feedback": "25π é o círculo de fora inteiro. Falta tirar o furo."
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "9π é só o furo."
+                        }
                       ],
-                      "explanation": "O triângulo tem metade da área do retângulo. Duas cópias congruentes do triângulo formam um paralelogramo com essa base e altura; a área total é base×altura."
+                      "explanation": "5 × 5 = 25 e 3 × 3 = 9. O anel tem 25π − 9π = 16π."
                     },
                     "representationTools": "math-board"
                   }
@@ -2632,7 +2798,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Area",
+              "topic": "Área",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -2668,12 +2834,12 @@
       "key": "mo.arquiteto.cubos.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 75",
-        "description": "Resolver, conferir e explicar uma relação de cubos.",
+        "title": "Cilindro e cone, mesmo corte",
+        "description": "Comparar o corte de um cilindro com o de um cone.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Comparar o corte de um cilindro com o de um cone.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -2737,10 +2903,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma vista de frente mostra alturas 2 e 2; uma vista de lado também mostra 2 e 2. O alvo é uma base 2×2, sem cubos suspensos. As vistas obrigam a existência de oito cubos? Dê duas montagens e justifique.",
+                    "prompt": "Um corte paralelo à base sobe por um cilindro e por um cone de mesma base. O que acontece com a área do corte em cada um? Por quê?",
                     "hints": [
-                      "Diferencie cubos, faces e vistas; confira o que pode ficar escondido.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Suba o corte no quadro. O raio muda em qual deles?",
+                      "No cone, na metade da altura, o raio é a metade. A área usa raio vezes raio."
                     ],
                     "kind": "justification",
                     "config": {
@@ -2748,13 +2914,12 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "Não. Quatro colunas de altura 2 usam oito cubos. Duas colunas de altura 2 em cantos diagonais e as outras vazias usam quatro e produzem as mesmas alturas máximas em cada vista.",
+                      "sampleResponse": "No cilindro o raio não muda: a área fica igual. No cone o raio diminui. Na metade da altura ele é 1/2 do raio da base, e a área é 1/2 × 1/2 = 1/4.",
                       "rubric": [
-                        "Constrói duas montagens sem cubos suspensos.",
-                        "Confere as duas projeções.",
-                        "Distingue informação de vista e contagem total."
+                        "Disse em qual deles o raio muda.",
+                        "Usei raio vezes raio para achar a fração."
                       ],
-                      "explanation": "Não. Quatro colunas de altura 2 usam oito cubos. Duas colunas de altura 2 em cantos diagonais e as outras vazias usam quatro e produzem as mesmas alturas máximas em cada vista."
+                      "explanation": "No cilindro o raio não muda: a área fica igual. No cone o raio diminui. Na metade da altura ele é 1/2 do raio da base, e a área é 1/2 × 1/2 = 1/4."
                     },
                     "representationTools": "math-board"
                   }
@@ -2788,7 +2953,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Cubos",
+              "topic": "Cubos, blocos e vistas",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -2824,8 +2989,8 @@
       "key": "mo.arquiteto.conjuntos.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 76",
-        "description": "Resolver, conferir e explicar uma relação de conjuntos.",
+        "title": "Xadrez, damas e quem sobra",
+        "description": "Conjuntos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2893,10 +3058,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Em um grupo de 22, 13 usam A, 10 usam B e 3 usam ambos. Quantas não usam nenhum? Mostre uma divisão em regiões que confira o total.",
+                    "prompt": "Em uma turma de 22 alunos, 13 jogam xadrez, 10 jogam damas e 3 jogam os dois. Quantos jogam só xadrez? E quantos não jogam nenhum?",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Dos 13 que jogam xadrez, 3 jogam também damas.",
+                      "Só xadrez são 10 e só damas são 7. Com os 3, quantos faltam para 22?"
                     ],
                     "kind": "justification",
                     "config": {
@@ -2904,13 +3069,12 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "União: 20. Nenhum: 2. Só A=10; só B=7; ambos=3; nenhum=2.",
+                      "sampleResponse": "Só xadrez: 13 − 3 = 10. Só damas: 10 − 3 = 7. Com os 3 dos dois: 10 + 7 + 3 = 20. Faltam 2 para 22, que não jogam nenhum.",
                       "rubric": [
-                        "Conta a interseção uma vez.",
-                        "Determina o complemento.",
-                        "Confere regiões disjuntas e total."
+                        "Tirei os 3 que jogam os dois de cada grupo.",
+                        "Conferi que as quatro partes somam 22."
                       ],
-                      "explanation": "União: 20. Nenhum: 2. Só A=10; só B=7; ambos=3; nenhum=2."
+                      "explanation": "Só xadrez: 13 − 3 = 10. Só damas: 10 − 3 = 7. Com os 3 dos dois: 10 + 7 + 3 = 20. Faltam 2 para 22, que não jogam nenhum."
                     },
                     "representationTools": "math-board"
                   }
@@ -2980,8 +3144,8 @@
       "key": "mo.arquiteto.conjuntos.advanced.2",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 77",
-        "description": "Resolver, conferir e explicar uma relação de conjuntos.",
+        "title": "Nem xadrez, nem damas",
+        "description": "Conjuntos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3049,24 +3213,38 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Em um grupo de 19, 9 usam A, 11 usam B e 3 usam ambos. Quantas não usam nenhum? Mostre uma divisão em regiões que confira o total.",
+                    "prompt": "Em uma turma de 19 alunos, 9 jogam xadrez, 11 jogam damas e 3 jogam os dois. Quantos não jogam nenhum?",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Os 3 que jogam os dois já estão nos 9 e nos 11. Quantos alunos jogam algum jogo?",
+                      "9 + 11 − 3 = 17 jogam algum. Quantos faltam para 19?"
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "União: 17. Nenhum: 2. Só A=6; só B=8; ambos=3; nenhum=2.",
-                      "rubric": [
-                        "Conta a interseção uma vez.",
-                        "Determina o complemento.",
-                        "Confere regiões disjuntas e total."
+                      "value": 2,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 1,
+                          "feedback": "Você fez 9 + 11 = 20 e comparou com 19. Os 3 que jogam os dois foram contados duas vezes."
+                        },
+                        {
+                          "value": 17,
+                          "feedback": "17 são os que jogam algum jogo. Quantos sobram dos 19?"
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "Você tirou os 3 duas vezes. Eles ainda contam uma vez."
+                        },
+                        {
+                          "value": 14,
+                          "feedback": "14 são os que jogam um jogo só. Falta olhar os 3 que jogam os dois."
+                        }
                       ],
-                      "explanation": "União: 17. Nenhum: 2. Só A=6; só B=8; ambos=3; nenhum=2."
+                      "explanation": "Jogam algum: 9 + 11 − 3 = 17. Os 3 estavam nas duas contas. 19 − 17 = 2 não jogam nenhum."
                     },
                     "representationTools": "math-board"
                   }
@@ -3136,8 +3314,8 @@
       "key": "mo.arquiteto.conjuntos.advanced.3",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 78",
-        "description": "Resolver, conferir e explicar uma relação de conjuntos.",
+        "title": "Fiéis a um jogo só",
+        "description": "Conjuntos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3205,24 +3383,38 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Em um grupo de 21, 10 usam A, 12 usam B e 3 usam ambos. Quantas não usam nenhum? Mostre uma divisão em regiões que confira o total.",
+                    "prompt": "Em uma turma de 21 alunos, 10 jogam xadrez, 12 jogam damas e 3 jogam os dois. Quantos jogam um jogo só?",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Dos 10 que jogam xadrez, 3 jogam também damas. Quantos jogam só xadrez?",
+                      "Só xadrez são 7. Faça o mesmo com damas e some."
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "União: 19. Nenhum: 2. Só A=7; só B=9; ambos=3; nenhum=2.",
-                      "rubric": [
-                        "Conta a interseção uma vez.",
-                        "Determina o complemento.",
-                        "Confere regiões disjuntas e total."
+                      "value": 16,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 19,
+                          "feedback": "19 são os que jogam algum jogo. Os 3 que jogam os dois ainda estão aí."
+                        },
+                        {
+                          "value": 22,
+                          "feedback": "Você somou 10 + 12. Os 3 que jogam os dois entraram duas vezes."
+                        },
+                        {
+                          "value": 7,
+                          "feedback": "7 jogam só xadrez. Faltam os que jogam só damas."
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "9 jogam só damas. Faltam os que jogam só xadrez."
+                        }
                       ],
-                      "explanation": "União: 19. Nenhum: 2. Só A=7; só B=9; ambos=3; nenhum=2."
+                      "explanation": "Só xadrez: 10 − 3 = 7. Só damas: 12 − 3 = 9. 7 + 9 = 16 jogam um jogo só."
                     },
                     "representationTools": "math-board"
                   }
@@ -3292,8 +3484,8 @@
       "key": "mo.arquiteto.conjuntos.advanced.4",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 79",
-        "description": "Resolver, conferir e explicar uma relação de conjuntos.",
+        "title": "Quem joga xadrez e damas?",
+        "description": "Conjuntos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3361,24 +3553,38 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Em um grupo de 19, 11 usam A, 9 usam B e 3 usam ambos. Quantas não usam nenhum? Mostre uma divisão em regiões que confira o total.",
+                    "prompt": "Em uma turma de 19 alunos, 11 jogam xadrez, 9 jogam damas e 2 não jogam nenhum. Quantos jogam os dois?",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Tire os 2 que não jogam. Quantos alunos jogam algum jogo?",
+                      "São 17 alunos, mas 11 + 9 = 20. Quem entrou duas vezes?"
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "União: 17. Nenhum: 2. Só A=8; só B=6; ambos=3; nenhum=2.",
-                      "rubric": [
-                        "Conta a interseção uma vez.",
-                        "Determina o complemento.",
-                        "Confere regiões disjuntas e total."
+                      "value": 3,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 1,
+                          "feedback": "Você comparou 20 com 19. Dos 19, 2 não jogam nada: só 17 jogam algum jogo."
+                        },
+                        {
+                          "value": 20,
+                          "feedback": "20 é 11 + 9. A turma nem tem tantos alunos: alguém foi contado duas vezes."
+                        },
+                        {
+                          "value": 2,
+                          "feedback": "2 é a diferença entre 11 e 9. Compare a soma dos dois com quantos jogam algum jogo."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "Você somou os 2 em vez de tirar. Quem não joga nenhum fica fora dos 17."
+                        }
                       ],
-                      "explanation": "União: 17. Nenhum: 2. Só A=8; só B=6; ambos=3; nenhum=2."
+                      "explanation": "Jogam algum: 19 − 2 = 17. Mas 11 + 9 = 20. Os 3 a mais foram contados duas vezes: são os que jogam os dois."
                     },
                     "representationTools": "math-board"
                   }
@@ -3448,12 +3654,12 @@
       "key": "mo.arquiteto.operacoes.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 80",
-        "description": "Resolver, conferir e explicar uma relação de operacoes.",
+        "title": "Sem saber A nem B",
+        "description": "Fazer contas só com os restos e explicar por que a regra vale sempre.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Fazer contas só com os restos e explicar por que a regra vale sempre.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -3517,24 +3723,38 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma divisão de um número natural por 4 deixou resto 4. Essa divisão terminou? Explique e corrija sem conhecer o dividendo.",
+                    "prompt": "O número A deixa resto 3 na divisão por 7. O número B deixa resto 5. Que resto deixa A × B?",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Escolha exemplos pequenos: A = 3 e B = 5.",
+                      "3 × 5 = 15. Que resto 15 deixa por 7?"
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "Não. O resto ainda contém um grupo completo do tamanho do divisor. Aumente o quociente em um e transforme o resto em zero.",
-                      "rubric": [
-                        "Relaciona resto e divisor.",
-                        "Corrige o quociente.",
-                        "Confere a identidade da divisão."
+                      "value": 1,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 15,
+                          "feedback": "15 ainda tem grupos de 7. Tire esses grupos."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "Você somou 3 + 5. A conta é de vezes. E 8 passa de 7."
+                        },
+                        {
+                          "value": 2,
+                          "feedback": "2 é a quantidade de grupos de 7 em 15. O resto é o que sobra."
+                        },
+                        {
+                          "value": 0,
+                          "feedback": "15 não é múltiplo de 7."
+                        }
                       ],
-                      "explanation": "Não. O resto ainda contém um grupo completo do tamanho do divisor. Aumente o quociente em um e transforme o resto em zero."
+                      "explanation": "Os grupos de 7 não mudam o resto. Basta 3 × 5 = 15, e 15 = 2 × 7 + 1. O resto é 1."
                     },
                     "representationTools": "math-board"
                   }
@@ -3568,7 +3788,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Operacoes",
+              "topic": "Operações",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -3604,12 +3824,12 @@
       "key": "mo.arquiteto.operacoes.advanced.2",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 81",
-        "description": "Resolver, conferir e explicar uma relação de operacoes.",
+        "title": "Quadrado de um número desconhecido",
+        "description": "Fazer contas só com os restos e explicar por que a regra vale sempre.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Fazer contas só com os restos e explicar por que a regra vale sempre.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -3673,24 +3893,31 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma divisão de um número natural por 5 deixou resto 5. Essa divisão terminou? Explique e corrija sem conhecer o dividendo.",
-                    "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
-                    ],
-                    "kind": "justification",
+                    "prompt": "Um número deixa resto 4 na divisão por 7. Que resto deixa o quadrado dele?",
+                    "hints": ["Teste com 4 e com 11.", "4 × 4 = 16. Que resto 16 deixa por 7?"],
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "Não. O resto ainda contém um grupo completo do tamanho do divisor. Aumente o quociente em um e transforme o resto em zero.",
-                      "rubric": [
-                        "Relaciona resto e divisor.",
-                        "Corrige o quociente.",
-                        "Confere a identidade da divisão."
+                      "value": 2,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 16,
+                          "feedback": "16 ainda tem grupos de 7. Tire esses grupos."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "O resto do quadrado muda: 4 × 4 = 16."
+                        },
+                        {
+                          "value": 1,
+                          "feedback": "O quadrado é 4 × 4, e não 4 × 2."
+                        }
                       ],
-                      "explanation": "Não. O resto ainda contém um grupo completo do tamanho do divisor. Aumente o quociente em um e transforme o resto em zero."
+                      "explanation": "4 × 4 = 16, e 16 = 2 × 7 + 2. Com 11 também: 121 = 17 × 7 + 2. O resto é 2."
                     },
                     "representationTools": "math-board"
                   }
@@ -3724,7 +3951,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Operacoes",
+              "topic": "Operações",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -3760,12 +3987,12 @@
       "key": "mo.arquiteto.operacoes.advanced.3",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 82",
-        "description": "Resolver, conferir e explicar uma relação de operacoes.",
+        "title": "O 777 esconde um primo",
+        "description": "Fazer contas só com os restos e explicar por que a regra vale sempre.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Fazer contas só com os restos e explicar por que a regra vale sempre.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -3829,24 +4056,42 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma divisão de um número natural por 6 deixou resto 6. Essa divisão terminou? Explique e corrija sem conhecer o dividendo.",
+                    "prompt": "777 é múltiplo de 3. Qual é o número primo maior que 10 que também divide 777 sem sobra?",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Divida 777 por 3.",
+                      "777 ÷ 3 = 259, e 259 ainda divide por 7. O que sobra?"
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "Não. O resto ainda contém um grupo completo do tamanho do divisor. Aumente o quociente em um e transforme o resto em zero.",
-                      "rubric": [
-                        "Relaciona resto e divisor.",
-                        "Corrige o quociente.",
-                        "Confere a identidade da divisão."
+                      "value": 37,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 7,
+                          "feedback": "7 divide 777 e é primo, mas não passa de 10."
+                        },
+                        {
+                          "value": 259,
+                          "feedback": "259 divide 777, mas não é primo: 259 = 7 × 37."
+                        },
+                        {
+                          "value": 111,
+                          "feedback": "111 divide 777, mas não é primo: 111 = 3 × 37."
+                        },
+                        {
+                          "value": 21,
+                          "feedback": "21 divide 777, mas não é primo: 21 = 3 × 7."
+                        },
+                        {
+                          "value": 11,
+                          "feedback": "11 é primo, mas 777 ÷ 11 deixa resto 7."
+                        }
                       ],
-                      "explanation": "Não. O resto ainda contém um grupo completo do tamanho do divisor. Aumente o quociente em um e transforme o resto em zero."
+                      "explanation": "777 = 3 × 259 e 259 = 7 × 37. O 37 é primo e passa de 10."
                     },
                     "representationTools": "math-board"
                   }
@@ -3880,7 +4125,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Operacoes",
+              "topic": "Operações",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -3916,12 +4161,12 @@
       "key": "mo.arquiteto.operacoes.advanced.4",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 83",
-        "description": "Resolver, conferir e explicar uma relação de operacoes.",
+        "title": "De n só sabemos o resto",
+        "description": "Fazer contas só com os restos e explicar por que a regra vale sempre.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Fazer contas só com os restos e explicar por que a regra vale sempre.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -3985,10 +4230,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma divisão de um número natural por 3 deixou resto 3. Essa divisão terminou? Explique e corrija sem conhecer o dividendo.",
+                    "prompt": "O número n deixa resto 3 na divisão por 4. Que resto deixam n + 1 e n × n? Por que isso vale para todo n assim?",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Escreva n como grupos de 4 mais 3.",
+                      "n + 1 completa um grupo. Em n × n, o que sobra vem de 3 × 3."
                     ],
                     "kind": "justification",
                     "config": {
@@ -3996,13 +4241,12 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "Não. O resto ainda contém um grupo completo do tamanho do divisor. Aumente o quociente em um e transforme o resto em zero.",
+                      "sampleResponse": "n é formado por grupos de 4 e mais 3. Somando 1, fecha mais um grupo: resto 0. Em n × n, tudo tem grupos de 4, menos 3 × 3 = 9, que deixa resto 1.",
                       "rubric": [
-                        "Relaciona resto e divisor.",
-                        "Corrige o quociente.",
-                        "Confere a identidade da divisão."
+                        "Escrevi n como grupos de 4 mais 3.",
+                        "Mostrei que só 3 × 3 sobra em n × n."
                       ],
-                      "explanation": "Não. O resto ainda contém um grupo completo do tamanho do divisor. Aumente o quociente em um e transforme o resto em zero."
+                      "explanation": "n é formado por grupos de 4 e mais 3. Somando 1, fecha mais um grupo: resto 0. Em n × n, tudo tem grupos de 4, menos 3 × 3 = 9, que deixa resto 1."
                     },
                     "representationTools": "math-board"
                   }
@@ -4036,7 +4280,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Operacoes",
+              "topic": "Operações",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -4072,12 +4316,12 @@
       "key": "mo.arquiteto.medidas-unidades.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 84",
-        "description": "Resolver, conferir e explicar uma relação de medidas unidades.",
+        "title": "Resto 1 nas duas divisões",
+        "description": "Juntar dois restos e ligar o MDC ao MMC.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Juntar dois restos e ligar o MDC ao MMC.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -4141,24 +4385,38 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma fita medida em blocos pequenos tem medida 12. A mesma fita mede 6 blocos grandes. O que se pode concluir sobre as unidades, se não há espaços nem sobreposição?",
+                    "prompt": "De 1 a 99, quantos números deixam resto 1 na divisão por 3 e também na divisão por 4?",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "O primeiro é o 1. Qual é o próximo?",
+                      "Eles andam de 12 em 12: 1, 13, 25…"
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "Um bloco grande equivale a dois pequenos. O comprimento é o mesmo; a quantidade de unidades varia inversamente com o tamanho de cada unidade.",
-                      "rubric": [
-                        "Mantém a mesma fita.",
-                        "Relaciona as duas contagens.",
-                        "Distingue grandeza e unidade."
+                      "value": 9,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 8,
+                          "feedback": "Faltou o 1: ele deixa resto 1 por 3 e por 4."
+                        },
+                        {
+                          "value": 33,
+                          "feedback": "33 deixam resto 1 só por 3. Precisa valer para os dois."
+                        },
+                        {
+                          "value": 25,
+                          "feedback": "25 deixam resto 1 só por 4. Precisa valer para os dois."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "12 é o tamanho do salto. Quantos números aparecem?"
+                        }
                       ],
-                      "explanation": "Um bloco grande equivale a dois pequenos. O comprimento é o mesmo; a quantidade de unidades varia inversamente com o tamanho de cada unidade."
+                      "explanation": "O número menos 1 é múltiplo de 12: 1, 13, 25, 37, 49, 61, 73, 85 e 97. São 9."
                     },
                     "representationTools": "math-board"
                   }
@@ -4192,7 +4450,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Medidas unidades",
+              "topic": "Medidas e unidades",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -4228,12 +4486,12 @@
       "key": "mo.arquiteto.calendario.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 85",
-        "description": "Resolver, conferir e explicar uma relação de calendario.",
+        "title": "MDC, MMC e um número sumido",
+        "description": "Juntar dois restos e ligar o MDC ao MMC.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Juntar dois restos e ligar o MDC ao MMC.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -4297,10 +4555,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "De 28 de abril a 3 de maio passaram cinco dias, mas alguém contou seis datas. Como as duas contagens podem ser explicadas?",
+                    "prompt": "O MDC de dois números é 6 e o MMC é 72. Um deles é 18. Qual é o outro? Por que essa conta funciona?",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "MDC × MMC é igual ao produto dos dois números.",
+                      "6 × 72 = 432. Quanto vezes 18 dá 432?"
                     ],
                     "kind": "justification",
                     "config": {
@@ -4308,13 +4566,12 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "Há cinco intervalos de um dia. Contando ambas as datas extremas, aparecem seis datas. A duração não conta a partida como um dia já transcorrido.",
+                      "sampleResponse": "O MDC tem o que os dois têm em comum, e o MMC junta tudo sem repetir. Por isso MDC × MMC é o produto dos dois: 432 ÷ 18 = 24.",
                       "rubric": [
-                        "Lista ou representa as datas.",
-                        "Distingue intervalos de pontos.",
-                        "Responde à duração solicitada."
+                        "Disse que MDC × MMC é o produto dos dois números.",
+                        "Conferi que 18 e 24 têm MDC 6 e MMC 72."
                       ],
-                      "explanation": "Há cinco intervalos de um dia. Contando ambas as datas extremas, aparecem seis datas. A duração não conta a partida como um dia já transcorrido."
+                      "explanation": "O MDC tem o que os dois têm em comum, e o MMC junta tudo sem repetir. Por isso MDC × MMC é o produto dos dois: 432 ÷ 18 = 24."
                     },
                     "representationTools": "math-board"
                   }
@@ -4348,7 +4605,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Calendario",
+              "topic": "Calendário",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -4384,8 +4641,8 @@
       "key": "mo.arquiteto.extremos.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 86",
-        "description": "Resolver, conferir e explicar uma relação de extremos.",
+        "title": "Doze quadradinhos, quantos retângulos?",
+        "description": "Maior e menor possível: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4453,10 +4710,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Encontrar uma montagem de perímetro 14 com doze quadradinhos prova que 14 é o menor perímetro de um retângulo de lados inteiros? O que falta conferir?",
+                    "prompt": "Com 12 quadradinhos, Dedé montou um retângulo de perímetro (contorno) 14. Existe um com perímetro menor? Quantos retângulos diferentes dá para montar com os 12?",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Os lados, multiplicados, dão 12. Um deles é 1 por 12. Quais são os outros?",
+                      "São 1 × 12, 2 × 6 e 3 × 4. Calcule o contorno de cada um."
                     ],
                     "kind": "justification",
                     "config": {
@@ -4464,13 +4721,12 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "É preciso examinar todos os pares de fatores de doze ou provar um limite. Os pares 1×12, 2×6, 3×4 esgotam os retângulos, com perímetros 26,16,14.",
+                      "sampleResponse": "Só há 3 retângulos: 1 × 12, com perímetro 26; 2 × 6, com 16; e 3 × 4, com 14. Como foram testados todos, 14 é mesmo o menor.",
                       "rubric": [
-                        "Distingue exemplo de prova do mínimo.",
-                        "Esgota os pares ou prova limite.",
-                        "Mantém o domínio de lados inteiros."
+                        "Listei todos os retângulos com 12 quadradinhos.",
+                        "Comparei o contorno de todos."
                       ],
-                      "explanation": "É preciso examinar todos os pares de fatores de doze ou provar um limite. Os pares 1×12, 2×6, 3×4 esgotam os retângulos, com perímetros 26,16,14."
+                      "explanation": "Só há 3 retângulos: 1 × 12, com perímetro 26; 2 × 6, com 16; e 3 × 4, com 14. Como foram testados todos, 14 é mesmo o menor."
                     },
                     "representationTools": "math-board"
                   }
@@ -4504,7 +4760,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Extremos",
+              "topic": "Maior e menor possível",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -4540,12 +4796,12 @@
       "key": "mo.arquiteto.trocas-posicionais.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 87",
-        "description": "Resolver, conferir e explicar uma relação de trocas posicionais.",
+        "title": "Duas letras no lugar dos algarismos",
+        "description": "Usar letras no lugar dos algarismos e provar uma regra.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Usar letras no lugar dos algarismos e provar uma regra.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -4560,7 +4816,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF08MA06",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mapa do Arquiteto · 13 · Partes e trocas. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -4609,24 +4872,40 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Ao trocar uma centena por dez dezenas durante uma subtração, o número muda de valor? Justifique.",
+                    "prompt": "Um número de dois algarismos tem a nas dezenas e b nas unidades. Como escrever o valor dele?",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "No 47, quanto vale o 4?",
+                      "47 = 4 × 10 + 7. Troque 4 por a e 7 por b."
                     ],
-                    "kind": "justification",
+                    "kind": "choice",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "choices": [
+                        {
+                          "id": "opcao-64b1d1cc3ca00cf5e1571918",
+                          "label": "a + b"
+                        },
+                        {
+                          "id": "opcao-c4b9b9963299db7863536586",
+                          "label": "a × b"
+                        },
+                        {
+                          "id": "opcao-310e93d67778f4a742ebe72a",
+                          "label": "10a + b"
+                        },
+                        {
+                          "id": "opcao-d3355445d0ad9e7e6ebc8353",
+                          "label": "10b + a"
+                        }
+                      ]
                     },
                     "solution": {
-                      "sampleResponse": "Não. Uma centena e dez dezenas representam cem unidades; a decomposição muda, mas o total é conservado.",
-                      "rubric": [
-                        "Relaciona as unidades das duas ordens.",
-                        "Mostra equivalência de cem unidades.",
-                        "Distingue valor e forma de registrar."
-                      ],
-                      "explanation": "Não. Uma centena e dez dezenas representam cem unidades; a decomposição muda, mas o total é conservado."
+                      "answerId": "opcao-310e93d67778f4a742ebe72a",
+                      "feedbackByChoiceId": {
+                        "opcao-64b1d1cc3ca00cf5e1571918": "No 47, isso dá 11. O 4 vale 40.",
+                        "opcao-c4b9b9963299db7863536586": "No 47, isso dá 28. Os dois lugares se somam.",
+                        "opcao-d3355445d0ad9e7e6ebc8353": "No 47, isso dá 74. O a é que está nas dezenas."
+                      },
+                      "explanation": "O a vale dezenas: a × 10. O b vale unidades. Juntos: 10a + b."
                     },
                     "representationTools": "math-board"
                   }
@@ -4660,7 +4939,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Trocas posicionais",
+              "topic": "Contas com trocas",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -4696,12 +4975,12 @@
       "key": "mo.arquiteto.multiplicar-decompor.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 88",
-        "description": "Resolver, conferir e explicar uma relação de multiplicar decompor.",
+        "title": "Inverter, subtrair e comparar",
+        "description": "Usar letras no lugar dos algarismos e provar uma regra.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Usar letras no lugar dos algarismos e provar uma regra.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -4716,7 +4995,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF08MA06",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mapa do Arquiteto · 13 · Partes e trocas. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -4765,24 +5051,38 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Explique por que 26×14 pode ser calculado como 26×10+26×4. Use grupos ou um desenho.",
+                    "prompt": "Pegue um número de dois algarismos, troque a ordem e tire o menor do maior: 72 − 27, 83 − 38, 41 − 14. Qual é o maior número que divide todos esses resultados?",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Faça as três contas.",
+                      "Dá 45, 45 e 27. Que número divide os dois? Teste 3, 5 e 9."
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "Os catorze grupos se separam em dez e quatro, sem faltar nem repetir grupo. A distributividade conserva o total: 260+104=364.",
-                      "rubric": [
-                        "Decompõe catorze em dez e quatro.",
-                        "Evita repetição ou omissão.",
-                        "Relaciona a representação à conta."
+                      "value": 9,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 3,
+                          "feedback": "3 divide os dois, mas há um número maior."
+                        },
+                        {
+                          "value": 45,
+                          "feedback": "45 não divide 27."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "5 divide 45, mas não divide 27."
+                        },
+                        {
+                          "value": 27,
+                          "feedback": "27 não divide 45."
+                        }
                       ],
-                      "explanation": "Os catorze grupos se separam em dez e quatro, sem faltar nem repetir grupo. A distributividade conserva o total: 260+104=364."
+                      "explanation": "45 e 27 se dividem por 9. E vale sempre: (10a + b) − (10b + a) = 9a − 9b."
                     },
                     "representationTools": "math-board"
                   }
@@ -4816,7 +5116,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Multiplicar decompor",
+              "topic": "Multiplicar em partes",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -4852,12 +5152,12 @@
       "key": "mo.arquiteto.divisao-euclidiana.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 89",
-        "description": "Resolver, conferir e explicar uma relação de divisao euclidiana.",
+        "title": "Três divisões, sempre sobra um",
+        "description": "Fazer contas só com os restos e explicar por que a regra vale sempre.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Fazer contas só com os restos e explicar por que a regra vale sempre.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -4921,24 +5221,38 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Há 1234 passageiros e cada veículo tem sete lugares. Por que usar o quociente inteiro da divisão não basta para decidir a quantidade de veículos?",
+                    "prompt": "Um número entre 100 e 130 deixa resto 1 na divisão por 4, por 5 e por 6. Que número é?",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Tire 1 do número. Por quais números ele passa a dividir sem sobra?",
+                      "Sem o 1, ele é múltiplo de 4, 5 e 6. O menor assim é 60."
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "1234=7×176+2. Cento e setenta e seis veículos deixam duas pessoas sem lugar; são necessários 177 para transportar todos.",
-                      "rubric": [
-                        "Obtém quociente e resto.",
-                        "Interpreta o resto.",
-                        "Justifica o veículo adicional."
+                      "value": 121,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 120,
+                          "feedback": "120 não deixa resto. Falta somar 1."
+                        },
+                        {
+                          "value": 61,
+                          "feedback": "61 deixa os restos certos, mas não está entre 100 e 130."
+                        },
+                        {
+                          "value": 101,
+                          "feedback": "101 deixa resto 1 por 4 e por 5, mas resto 5 por 6."
+                        },
+                        {
+                          "value": 109,
+                          "feedback": "109 deixa resto 1 por 4 e por 6, mas resto 4 por 5."
+                        }
                       ],
-                      "explanation": "1234=7×176+2. Cento e setenta e seis veículos deixam duas pessoas sem lugar; são necessários 177 para transportar todos."
+                      "explanation": "O número menos 1 é múltiplo de 60. Entre 100 e 130, só 120. O número é 121."
                     },
                     "representationTools": "math-board"
                   }
@@ -4972,7 +5286,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Divisao euclidiana",
+              "topic": "Divisão com resto",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -5093,10 +5407,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Antes de montar, as peças têm, respectivamente, 2, 3, 4, 3, 4, 2 unidades. Quantas unidades há ao todo? Conte todas as camadas.",
+                    "prompt": "Uma construção tem 4 lugares, em 2 filas de 2. De frente, as alturas são 2 e 1. De lado, também 2 e 1. Qual é o maior número de cubos?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Cada pilha precisa caber na vista de frente e na de lado.",
+                      "Só um lugar pode ter 2 cubos. E os outros três?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5104,207 +5418,33 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 18.0,
+                      "value": 5,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Some as células de cada peça. O alvo completo tem 3×3×2=18 unidades."
-                    },
-                    "representationTools": "math-board",
-                    "figure": {
-                      "kind": "illustration",
-                      "title": "As unidades de cada peça",
-                      "description": "Cada quadradinho desenhado representa uma unidade. As peças estão separadas para contar sem repetir nenhuma.",
-                      "width": 800,
-                      "height": 440,
-                      "elements": [
+                      "misreads": [
                         {
-                          "shape": "text",
-                          "origin": [35, 65],
-                          "text": "Peça 1",
-                          "size": 22,
-                          "color": "ink"
+                          "value": 6,
+                          "feedback": "Com 6 cubos, dois lugares teriam 2, e uma das vistas mudaria."
                         },
                         {
-                          "shape": "rect",
-                          "origin": [35, 85],
-                          "width": 25,
-                          "height": 25,
-                          "color": "teal",
-                          "outline": true
+                          "value": 3,
+                          "feedback": "3 é o menor número de cubos. A pergunta é o maior."
                         },
                         {
-                          "shape": "rect",
-                          "origin": [63, 85],
-                          "width": 25,
-                          "height": 25,
-                          "color": "teal",
-                          "outline": true
+                          "value": 4,
+                          "feedback": "Cabe mais um cubo sem mudar as vistas."
                         },
                         {
-                          "shape": "text",
-                          "origin": [290, 65],
-                          "text": "Peça 2",
-                          "size": 22,
-                          "color": "ink"
+                          "value": 8,
+                          "feedback": "8 é o bloco cheio. As vistas têm um lado mais baixo."
                         },
                         {
-                          "shape": "rect",
-                          "origin": [290, 85],
-                          "width": 25,
-                          "height": 25,
-                          "color": "amber",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [318, 85],
-                          "width": 25,
-                          "height": 25,
-                          "color": "amber",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [346, 85],
-                          "width": 25,
-                          "height": 25,
-                          "color": "amber",
-                          "outline": true
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [545, 65],
-                          "text": "Peça 3",
-                          "size": 22,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [545, 85],
-                          "width": 25,
-                          "height": 25,
-                          "color": "blue",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [573, 85],
-                          "width": 25,
-                          "height": 25,
-                          "color": "blue",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [601, 85],
-                          "width": 25,
-                          "height": 25,
-                          "color": "blue",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [629, 85],
-                          "width": 25,
-                          "height": 25,
-                          "color": "blue",
-                          "outline": true
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [35, 200],
-                          "text": "Peça 4",
-                          "size": 22,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [35, 220],
-                          "width": 25,
-                          "height": 25,
-                          "color": "violet",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [63, 220],
-                          "width": 25,
-                          "height": 25,
-                          "color": "violet",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [91, 220],
-                          "width": 25,
-                          "height": 25,
-                          "color": "violet",
-                          "outline": true
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [290, 200],
-                          "text": "Peça 5",
-                          "size": 22,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [290, 220],
-                          "width": 25,
-                          "height": 25,
-                          "color": "green",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [318, 220],
-                          "width": 25,
-                          "height": 25,
-                          "color": "green",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [346, 220],
-                          "width": 25,
-                          "height": 25,
-                          "color": "green",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [374, 220],
-                          "width": 25,
-                          "height": 25,
-                          "color": "green",
-                          "outline": true
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [545, 200],
-                          "text": "Peça 6",
-                          "size": 22,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [545, 220],
-                          "width": 25,
-                          "height": 25,
-                          "color": "red",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [573, 220],
-                          "width": 25,
-                          "height": 25,
-                          "color": "red",
-                          "outline": true
+                          "value": 9,
+                          "feedback": "Você multiplicou 3 por 3. Conte pilha por pilha."
                         }
-                      ]
-                    }
+                      ],
+                      "explanation": "Só o lugar que tem 2 nas duas vistas pode ter 2 cubos. Os outros três têm 1 cada: 2 + 1 + 1 + 1 = 5."
+                    },
+                    "representationTools": "math-board"
                   }
                 },
                 "learning": {
@@ -5326,11 +5466,10 @@
                   "interaction": {
                     "version": 1,
                     "kind": "pieces",
-                    "prompt": "Cubra o alvo com todas as peças, sem sobreposição e sem espaços vazios.",
+                    "prompt": "Encaixe as seis peças no espaço marcado. Use todas, sem deixar buraco e sem pôr uma em cima da outra.",
                     "hints": [
-                      "Procure os cantos e as bordas do alvo.",
-                      "Compare a peça escolhida em outra orientação.",
-                      "Nos sólidos, confira também uma vista diferente antes de concluir."
+                      "Comece pelos cantos. Que peça de 4 cubos cabe em um deles?",
+                      "Não coube? Gire ou tombe a peça antes de trocar."
                     ],
                     "config": {
                       "challenge": {
@@ -5338,7 +5477,7 @@
                         "nome": "Montagem 3×3×2",
                         "conhecidoComo": "Oficina de peças do Sistema Zero",
                         "faixa": "c",
-                        "objetivo": "Cubra o alvo com todas as peças, sem sobreposição e sem espaços vazios.",
+                        "objetivo": "Encaixe as seis peças no espaço marcado. Use todas, sem deixar buraco e sem pôr uma em cima da outra.",
                         "tipo": "malha-espaco",
                         "pecas": [
                           {
@@ -5443,7 +5582,7 @@
                     },
                     "solution": {
                       "engineVersion": "pieces-v1",
-                      "explanation": "A referência é uma solução possível. Qualquer montagem que preencha o alvo, com todas as peças dentro e sem sobreposição, é geometricamente válida.",
+                      "explanation": "Há mais de um jeito de encaixar. Vale qualquer um que use as seis peças e encha o espaço todo.",
                       "referenceArrangement": {
                         "tipo": "malha",
                         "poses": {
@@ -5506,10 +5645,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Duas construções diferentes podem ter a mesma vista de frente? Mostre um exemplo e diga qual outra informação ajudaria a distingui-las.",
+                    "prompt": "Uma construção tem 2 cubos lado a lado. Outra tem mais uma fila igual atrás. De frente, parecem iguais? Que vista mostra a diferença? Dê outro exemplo.",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "De frente, dá para ver a fila de trás?",
+                      "Olhe as duas de cima. Quantos cubos aparecem em cada uma?"
                     ],
                     "kind": "justification",
                     "config": {
@@ -5517,13 +5656,12 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "Sim. Uma fileira de dois cubos e duas fileiras idênticas colocadas uma atrás da outra têm a mesma vista frontal de altura um. Uma vista superior ou lateral pode revelar a profundidade.",
+                      "sampleResponse": "De frente, as duas mostram 2 cubos lado a lado: a fila de trás fica escondida. De cima, uma mostra 2 cubos e a outra mostra 4.",
                       "rubric": [
-                        "Constrói ou descreve dois exemplos válidos.",
-                        "Confere a mesma projeção frontal.",
-                        "Aponta uma informação que distingue os exemplos."
+                        "Disse o que fica escondido na vista de frente.",
+                        "Dei outro par de construções com a mesma vista de frente."
                       ],
-                      "explanation": "Sim. Uma fileira de dois cubos e duas fileiras idênticas colocadas uma atrás da outra têm a mesma vista frontal de altura um. Uma vista superior ou lateral pode revelar a profundidade."
+                      "explanation": "De frente, as duas mostram 2 cubos lado a lado: a fila de trás fica escondida. De cima, uma mostra 2 cubos e a outra mostra 4."
                     },
                     "representationTools": "math-board"
                   }

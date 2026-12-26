@@ -11,17 +11,12 @@ import {
   tentativaDoSimulado,
 } from '../../member-shell/tests/support/simulado-falso'
 import { ehSimuladoDoArquiteto } from '../src/components/kids/arquiteto/simulado'
-import {
-  isVisionaryBasicLibrary,
-  TOTAL_ATIVIDADES_DO_VISIONARIO,
-} from '../src/components/kids/construtor/matematica/catalogo-visionario'
-import { constructorLevel } from '../src/components/kids/construtor/matematica/tentativas'
 import visionario from '../src/components/kids/construtor/matematica/visionario-basico.json'
 import { ehSimuladoDoConstrutor } from '../src/components/kids/construtor/simulado'
 import { ehSimuladoDoExplorador } from '../src/components/kids/explorador/simulado'
 import { ehSimuladoDoInventor } from '../src/components/kids/inventor/simulado'
 import { ehSimuladoDoVisionario } from '../src/components/kids/visionario/simulado'
-import { jogosDoVisionarioBasico } from '../src/lib/simulado-treino'
+import { jogosDeMatematica } from '../src/lib/simulado-treino'
 
 const content = tentativaDoSimulado(simuladoDoVisionarioDeTeste()).view().content
 const objetiva = tentativaDoSimulado(simuladoDoVisionarioDeTeste({ objetiva: true })).view().content
@@ -67,7 +62,7 @@ const item = (activityId: string, title: string, n: number) => ({
   levels: null,
 })
 
-/** As bibliotecas da criança, com o acervo paginado de 20 em 20 como o BFF. */
+/** As bibliotecas da criança, com o acervo paginado pelo `limit` do pedido, como o BFF. */
 function rede(acervos: Record<string, [string, string][]>) {
   const nomes = Object.keys(acervos)
   const urls: string[] = []
@@ -90,12 +85,14 @@ function rede(acervos: Record<string, [string, string][]>) {
     const match = /\/api\/bibliotecas\/acervo\/([^?]+)\?(.*)$/.exec(url)
     const i = nomes.findIndex((_, k) => uuid('9d', k + 1) === match?.[1])
     const todos = (acervos[nomes[i] ?? ''] ?? []).map(([id, t], k) => item(id, t, k + 1))
-    const depois = new URLSearchParams(match?.[2]).get('after')
+    const pedido = new URLSearchParams(match?.[2])
+    const depois = pedido.get('after')
+    const limite = Number(pedido.get('limit') ?? 20)
     const inicio = depois
       ? todos.findIndex((x) => x.activityId === (JSON.parse(depois) as { id: string }).id) + 1
       : 0
-    const parte = todos.slice(inicio, inicio + 20)
-    const fim = inicio + 20 >= todos.length
+    const parte = todos.slice(inicio, inicio + limite)
+    const fim = inicio + limite >= todos.length
     return Response.json({
       items: parte,
       nextCursor: fim
@@ -112,34 +109,27 @@ function rede(acervos: Record<string, [string, string][]>) {
   return { buscar, urls }
 }
 
-test('o catálogo leve reconhece o acervo do Básico do Visionário como o mapa (nível visionario-basico)', () => {
-  const itens = acervo.map(([id, t], k) => item(id, t, k + 1))
-  expect(TOTAL_ATIVIDADES_DO_VISIONARIO).toBe(acervo.length)
-  expect(isVisionaryBasicLibrary(itens)).toBe(true)
-  expect(constructorLevel(itens)).toBe('visionario-basico')
-  expect(isVisionaryBasicLibrary(itens.slice(1))).toBe(false)
-})
-
 test('Treinar: acha a biblioteca do Básico do Visionário e abre o mapa no jogo', async () => {
   const { buscar } = rede({
     'Avaliação reservada · OBMEP 3 · 1ª fase': [[uuid('9b', 999), 'OBMEP 3 · 1ª fase']],
     'Matemática · Visionário · Básico': acervo,
   })
-  const jogos = await jogosDoVisionarioBasico(buscar)
-  expect(Object.keys(jogos)).toHaveLength(25)
+  const jogos = await jogosDeMatematica('visionario', ['basico'], buscar)
+  // O jogo pelo número (a prova sem destino) e pela posição do jogo escrito na questão.
+  expect(Object.keys(jogos)).toHaveLength(50)
   expect(jogos[19]).toBe(`/bibliotecas/${uuid('9d', 2)}?jogo=19`)
 })
 
 test('Treinar some sem a biblioteca do Básico do Visionário: incompleta, misturada ou a rede caída', async () => {
   const incompleta = rede({ 'Matemática · Visionário · Básico': acervo.slice(0, 100) })
-  expect(await jogosDoVisionarioBasico(incompleta.buscar)).toEqual({})
+  expect(await jogosDeMatematica('visionario', ['basico'], incompleta.buscar)).toEqual({})
   const outra = rede({
     'Minha biblioteca': Array.from({ length: 60 }, (_, k) => [uuid('9b', k + 1), `Jogo ${k}`]),
   })
-  expect(await jogosDoVisionarioBasico(outra.buscar)).toEqual({})
+  expect(await jogosDeMatematica('visionario', ['basico'], outra.buscar)).toEqual({})
   expect(outra.urls.filter((u) => u.includes('/acervo/'))).toHaveLength(1)
   const caiu = async () => new Response('{}', { status: 503 })
-  await expect(jogosDoVisionarioBasico(caiu)).rejects.toThrow()
+  await expect(jogosDeMatematica('visionario', ['basico'], caiu)).rejects.toThrow()
 })
 
 test('o mapa do Básico do Visionário abre direto no jogo pedido pela mensagem inicial (e só de 1 a 25)', async () => {

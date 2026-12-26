@@ -12,7 +12,7 @@ import { BLOCKS_FROM_TOP_PADDING } from './offscreenThreshold'
  */
 export function installCornerSpacer(
   workspace: Blockly.WorkspaceSvg,
-  options?: { dock?: { withoutReset: boolean } },
+  options?: { dock?: boolean },
 ): void {
   const injection = workspace.getInjectionDiv()
   injection.setAttribute('data-sz-controls', 'pending')

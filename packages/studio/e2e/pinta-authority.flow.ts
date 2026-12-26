@@ -187,10 +187,10 @@ test('026: RAM4 real, promoção5, páginas fechadas e recuperação offline na 
   const reopened = await context.newPage()
   await reopened.goto(`/?faixa=construtor&namespace=${namespace}`)
   await expect(
-    reopened.getByRole('button', { name: 'Abrir rico-promovido (Mapa)', exact: true }),
+    reopened.getByRole('button', { name: 'Abrir rico-promovido', exact: true }),
   ).toBeVisible()
   await expect(
-    reopened.getByRole('button', { name: 'Abrir edicao-antiga-copia (Mapa)', exact: true }),
+    reopened.getByRole('button', { name: 'Abrir edicao-antiga-copia', exact: true }),
   ).toBeVisible()
   await expect(
     reopened.getByText(
@@ -384,7 +384,7 @@ test('editor adota a cópia confirmada e permite continuar, voltar e reabrir', a
   const other = await context.newPage()
   await proof(other)
   await page.goto(`/?faixa=construtor&namespace=${namespace}`)
-  await page.getByRole('button', { name: 'Abrir vila (Mapa)', exact: true }).click()
+  await page.getByRole('button', { name: 'Abrir vila', exact: true }).click()
   const canvas = page.getByRole('img', { name: 'Grade do mapa', exact: true })
   await expect(canvas).toBeVisible()
   const tip = page.getByRole('button', { name: 'Entendi!', exact: true })
@@ -418,12 +418,8 @@ test('editor adota a cópia confirmada e permite continuar, voltar e reabrir', a
   // essa gravação com um reload antes de a galeria reaparecer.
   await expect(page.getByRole('heading', { name: 'Meus desenhos', exact: true })).toBeVisible()
   await page.reload()
-  await expect(
-    page.getByRole('button', { name: 'Abrir vila-copia (Mapa)', exact: true }),
-  ).toBeVisible()
-  await expect(
-    page.getByRole('button', { name: 'Abrir outra-aba (Mapa)', exact: true }),
-  ).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Abrir vila-copia', exact: true })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Abrir outra-aba', exact: true })).toBeVisible()
   await page.screenshot({ path: info.outputPath('editor-recovered.png') })
   const contents = await other.evaluate(async (namespace) => {
     const assets = await window.pinta026.createPintaPersistence({ namespace }).listAllAssets()

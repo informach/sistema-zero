@@ -8,7 +8,12 @@
     "slug": "educacao-financeira-faisca-basico",
     "title": "Educação financeira • Faísca • Básico",
     "description": "Autoria Sistema Zero. Preparação e retomadas com dificuldade relativa à faixa. Importação cria rascunhos; publicação é uma etapa distinta.",
-    "curriculumFramework": null
+    "curriculumFramework": null,
+    "learner": {
+      "title": "O Mercadinho da Vila",
+      "invitation": "Pague com moedinhas, escolha o lanche e encha o cofrinho da bola.",
+      "label": "Educação financeira · 1 de 3"
+    }
   },
   "activities": [
     {

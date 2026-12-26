@@ -10,6 +10,11 @@
       "numero": 1,
       "tema": "Maior número com cartas e zero",
       "aula": 18,
+      "treino": {
+        "nivel": "intermediario",
+        "jogo": 1,
+        "caso": "mo.explorador.jogo.intermediate.01#3"
+      },
       "prompt": "Com as três cartas 4, 0 e 7, usando todas, qual é o maior número que dá para formar?",
       "correctChoice": "B",
       "answer": "740"
@@ -18,6 +23,11 @@
       "numero": 2,
       "tema": "Posição longe num padrão",
       "aula": 2,
+      "treino": {
+        "nivel": "basico",
+        "jogo": 2,
+        "caso": "mo.explorador.jogo.basic.02#3"
+      },
       "prompt": "As contas se repetem: estrela, lua, sol, coração. Qual é a conta número 18?",
       "correctChoice": "D",
       "answer": "lua"
@@ -26,6 +36,11 @@
       "numero": 3,
       "tema": "As figuras de 4 lados",
       "aula": 26,
+      "treino": {
+        "nivel": "basico",
+        "jogo": 26,
+        "caso": "mo.explorador.jogo.basic.26#2"
+      },
       "prompt": "Quantas destas figuras têm 4 lados?",
       "correctChoice": "A",
       "answer": "4"
@@ -34,7 +49,12 @@
       "numero": 4,
       "tema": "Fila com duas pistas",
       "aula": 4,
-      "prompt": "Na fila, a Ana é a 3ª da frente e a Bia é a 4ª de trás. Entre as duas há 2 crianças. Quantas crianças há na fila?",
+      "treino": {
+        "nivel": "intermediario",
+        "jogo": 4,
+        "caso": "mo.explorador.jogo.intermediate.04#1"
+      },
+      "prompt": "Na fila, Debinha é a 3ª da frente e Dedé é o 4º de trás. Entre os dois há 2 crianças. Quantas crianças há na fila?",
       "correctChoice": "E",
       "answer": "9"
     },
@@ -42,15 +62,25 @@
       "numero": 5,
       "tema": "Troco completando até a nota",
       "aula": 5,
-      "prompt": "A Lia comprou um lanche de 37 reais e pagou com uma nota de 50 reais. Quanto ela recebeu de troco?",
+      "treino": {
+        "nivel": "intermediario",
+        "jogo": 5,
+        "caso": "mo.explorador.jogo.intermediate.05#2"
+      },
+      "prompt": "A Debinha comprou um lanche de 28 reais e pagou com uma nota de 50 reais. Quanto ela recebeu de troco?",
       "correctChoice": "C",
-      "answer": "13"
+      "answer": "22"
     },
     {
       "numero": 6,
       "tema": "A metade e a terça parte",
       "aula": 24,
-      "prompt": "Havia 18 uvas. Caio comeu a metade. Depois, Ana comeu a terça parte das que sobraram. Quantas uvas ficaram?",
+      "treino": {
+        "nivel": "avancado",
+        "jogo": 24,
+        "caso": "mo.explorador.jogo.advanced.24#2"
+      },
+      "prompt": "Havia 18 uvas. Dedé comeu a metade. Depois, Debinha comeu a terça parte das que sobraram. Quantas uvas ficaram?",
       "correctChoice": "A",
       "answer": "6"
     },
@@ -58,6 +88,11 @@
       "numero": 7,
       "tema": "Um número por três pistas",
       "aula": 32,
+      "treino": {
+        "nivel": "avancado",
+        "jogo": 19,
+        "caso": "mo.explorador.jogo.advanced.19#3"
+      },
       "prompt": "O número é ímpar. Ele fica entre 20 e 30. A soma dos algarismos dele é 9. Que número é esse?",
       "correctChoice": "D",
       "answer": "27"
@@ -66,6 +101,11 @@
       "numero": 8,
       "tema": "Tabela de duas entradas",
       "aula": 8,
+      "treino": {
+        "nivel": "intermediario",
+        "jogo": 31,
+        "caso": "mo.explorador.jogo.intermediate.31#1"
+      },
       "prompt": "A tabela mostra os votos da turma. Quantas crianças a mais escolheram cachorro do que gato?",
       "correctChoice": "B",
       "answer": "4"
@@ -74,6 +114,11 @@
       "numero": 9,
       "tema": "Balança com troca",
       "aula": 9,
+      "treino": {
+        "nivel": "intermediario",
+        "jogo": 9,
+        "caso": "mo.explorador.jogo.intermediate.09#3"
+      },
       "prompt": "Uma estrela pesa o mesmo que 3 bolas. Uma bola pesa o mesmo que 2 corações. Quantos corações pesam o mesmo que uma estrela?",
       "correctChoice": "E",
       "answer": "6"
@@ -82,6 +127,11 @@
       "numero": 10,
       "tema": "Cada um com cada um",
       "aula": 7,
+      "treino": {
+        "nivel": "avancado",
+        "jogo": 32,
+        "caso": "mo.explorador.jogo.advanced.32#3"
+      },
       "prompt": "Cinco amigos se encontraram. Cada um deu um aperto de mão em cada um dos outros, uma vez só. Quantos apertos de mão foram?",
       "correctChoice": "C",
       "answer": "10"
@@ -89,15 +139,25 @@
     {
       "numero": 11,
       "tema": "Dobrar e furar o papel",
-      "aula": 11,
-      "prompt": "Uma folha é dobrada ao meio e depois ao meio de novo. Com ela dobrada, fazemos 1 furo. Quantos furos aparecem quando abrimos a folha?",
+      "aula": 27,
+      "treino": {
+        "nivel": "intermediario",
+        "jogo": 27,
+        "caso": "mo.explorador.jogo.intermediate.27#3"
+      },
+      "prompt": "Uma folha é dobrada ao meio e depois ao meio de novo. Com ela dobrada, fazemos 2 furos. Quantos furos aparecem quando abrimos a folha?",
       "correctChoice": "B",
-      "answer": "4"
+      "answer": "8"
     },
     {
       "numero": 12,
       "tema": "Figura que cresce",
       "aula": 12,
+      "treino": {
+        "nivel": "intermediario",
+        "jogo": 12,
+        "caso": "mo.explorador.jogo.intermediate.12#1"
+      },
       "prompt": "Com palitos, a figura cresce assim: 1 triângulo, depois 2, depois 3, sempre lado a lado. Quantos palitos tem a figura com 6 triângulos?",
       "correctChoice": "E",
       "answer": "13"
@@ -106,22 +166,37 @@
       "numero": 13,
       "tema": "Litros e mililitros",
       "aula": 29,
-      "prompt": "A jarra tem 2 litros de suco. Cada copo leva 250 mililitros. Quantos copos cheios dá para servir?",
+      "treino": {
+        "nivel": "intermediario",
+        "jogo": 29,
+        "caso": "mo.explorador.jogo.intermediate.29#3"
+      },
+      "prompt": "A jarra tem 3 litros de suco. Cada copo leva 500 mililitros. Quantos copos cheios dá para servir?",
       "correctChoice": "D",
-      "answer": "8"
+      "answer": "6"
     },
     {
       "numero": 14,
       "tema": "Código com pistas",
       "aula": 14,
-      "prompt": "Cada figura vale um número. Estrela mais estrela dá 10. Estrela mais lua dá 8. Lua mais sol dá 9. Quanto vale o sol?",
+      "treino": {
+        "nivel": "basico",
+        "jogo": 14,
+        "caso": "mo.explorador.jogo.basic.14#3"
+      },
+      "prompt": "Cada figura vale um número. Estrela mais estrela dá 12. Estrela mais lua dá 11. Lua mais sol dá 9. Quanto vale o sol?",
       "correctChoice": "A",
-      "answer": "6"
+      "answer": "4"
     },
     {
       "numero": 15,
       "tema": "A hora em que começou",
       "aula": 28,
+      "treino": {
+        "nivel": "avancado",
+        "jogo": 28,
+        "caso": "mo.explorador.jogo.advanced.28#1"
+      },
       "prompt": "O filme durou 50 minutos e acabou na hora do relógio, de tarde. A que horas ele começou?",
       "correctChoice": "C",
       "answer": "3:20"

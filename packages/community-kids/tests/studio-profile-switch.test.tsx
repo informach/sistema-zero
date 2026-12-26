@@ -4,19 +4,18 @@
 // em `studio/src/studio/__tests__/Studio.cases.tsx`). Aqui fica a metade do app: o editor completo
 // do Kids prende o adaptador local ao perfil de ANTES, então a gravação da saída cai no banco
 // daquela criança mesmo que o armazenamento já tenha passado para o perfil seguinte.
-import { afterAll, afterEach, expect, mock, test } from 'bun:test'
+import { afterAll, afterEach, expect, test } from 'bun:test'
 import type { StudioTier } from '@sistemazero/member-shell/lib/studio-tier'
 import type { Project, StudioPersistenceAdapter, StudioShareAdapter } from '@sistemazero/studio'
 import { cleanup, render, waitFor } from '@testing-library/react'
 import { IDBFactory } from 'fake-indexeddb'
 import { useEffect } from 'react'
+import { fingirNavegacao } from './support/rota'
 
 const idbDescriptor = Object.getOwnPropertyDescriptor(globalThis, 'indexedDB')
 Object.defineProperty(globalThis, 'indexedDB', { value: new IDBFactory(), configurable: true })
 
-const actualNavigation = await import('next/navigation')
-mock.module('next/navigation', () => ({
-  ...actualNavigation,
+await fingirNavegacao({
   usePathname: () => '/estudio',
   useRouter: () => ({
     push: () => {},
@@ -24,7 +23,7 @@ mock.module('next/navigation', () => ({
     refresh: () => {},
     prefetch: async () => {},
   }),
-}))
+})
 
 const { createEmptyProject } = await import('../../studio/src/core/project')
 const { createLocalPersistenceAdapter, replaceLocalProject } = await import(
@@ -38,7 +37,6 @@ afterEach(() => {
   setProjectStorageNamespace('')
 })
 afterAll(() => {
-  mock.module('next/navigation', () => actualNavigation)
   if (idbDescriptor) Object.defineProperty(globalThis, 'indexedDB', idbDescriptor)
   else Reflect.deleteProperty(globalThis, 'indexedDB')
 })

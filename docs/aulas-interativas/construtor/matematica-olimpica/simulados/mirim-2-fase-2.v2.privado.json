@@ -26,14 +26,14 @@
       "numero": 3,
       "tema": "O que se conserva ao girar e espelhar",
       "aula": 7,
-      "prompt": "O cartão mostra 1986 com algarismos de relógio digital. A Lia gira o cartão meia volta. O traço do 1 continua valendo 1. Que número ela lê?",
+      "prompt": "O cartão mostra 1986 com algarismos de relógio digital. Debinha gira o cartão meia volta. O traço do 1 continua valendo 1. Que número ela lê?",
       "answer": "9861"
     },
     {
       "numero": 4,
       "tema": "Pistas e um contraexemplo",
       "aula": 12,
-      "prompt": "O Leo disse: “Todo número de dois algarismos cujos algarismos somam 9 é ímpar.” Qual é o menor número que mostra que ele errou?",
+      "prompt": "Dedé disse: “Todo número de dois algarismos cujos algarismos somam 9 é ímpar.” Qual é o menor número que mostra que ele errou?",
       "answer": "18"
     },
     {
@@ -47,7 +47,7 @@
       "numero": 6,
       "tema": "Escolher a operação e conferir",
       "aula": 18,
-      "prompt": "O álbum tem 240 figurinhas. A Lia já colou 96. Cada pacote traz 6 figurinhas, e nenhuma sai repetida. Quantos pacotes faltam para completar o álbum?",
+      "prompt": "O álbum tem 240 figurinhas. Debinha já colou 96. Cada pacote traz 6 figurinhas, e nenhuma sai repetida. Quantos pacotes faltam para completar o álbum?",
       "answer": "24",
       "unit": "pacotes"
     },
@@ -118,7 +118,7 @@
       "numero": 15,
       "tema": "Partilha com o dobro, em barras",
       "aula": 5,
-      "prompt": "Ana, Bia e Caio dividiram 140 figurinhas. A Bia ficou com o dobro da Ana. O Caio ficou com 20 a mais que a Bia. Quantas ficaram com o Caio?",
+      "prompt": "Debinha, Dedé e Helena dividiram 140 figurinhas. Dedé ficou com o dobro de Debinha. Helena ficou com 20 a mais que Dedé. Quantas ficaram com Helena?",
       "answer": "68",
       "unit": "figurinhas"
     }

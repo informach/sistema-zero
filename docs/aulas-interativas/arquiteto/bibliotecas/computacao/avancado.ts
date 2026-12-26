@@ -7,11 +7,13 @@ import {
   games,
   tasks,
 } from '../../../../../packages/community-kids/public/computacao-arquiteto/avancado/roteiro.json'
+import { libraryLearnerName } from '../../../../../packages/core/src/activity-library/learner-names'
 import { diagnoseActivityDraft } from '../../../../../packages/core/src/activity-library/publication-readiness'
 import {
   ActivityManifestSchema,
   materializeActivityManifestContent,
 } from '../../../../../packages/core/src/activity-manifests'
+import { respostasDaRodada } from '../../../inventor/bibliotecas/computacao/rodadas'
 
 const key = 'computacao-arquiteto-avancado'
 const sourceNamespace = 'informach.computacao'
@@ -67,6 +69,21 @@ const temas = [
     'pc-codigos-maquinas',
     'Relacionar produção, suporte, vida útil, gasto anual, reparo e destinação responsável.',
   ],
+  [
+    'tempo',
+    'pc-algoritmos-sequencia',
+    'Somar os tempos dos corredores, achar o caminho mais rápido, ordenar as salas pela distância e refazer a conta quando um corredor fecha.',
+  ],
+  [
+    'conversa',
+    'pc-logica-decisoes',
+    'Montar uma conversa em forma de árvore, testar todos os caminhos, achar a ligação que falta e calcular quantos finais cabem.',
+  ],
+  [
+    'vagas',
+    'pc-algoritmos-sequencia',
+    'Montar um programa de sete blocos com repetição e decisão, prever a saída com outros pedidos e acrescentar uma contagem no lugar certo.',
+  ],
 ] as const
 function interaction(i: number, j: number, row: string[]) {
   const [title, prompt, hint, explanation] = row
@@ -96,6 +113,8 @@ function interaction(i: number, j: number, row: string[]) {
       solution: { mode: 'exact', order: indices.map((n) => steps[n]!.id), explanation },
     }
   }
+  const nova = respostasDaRodada(games[i]!, j)
+  if (nova) return choice(nova.certa, nova.opcoes)
   const task = tasks[i * 3 + j]!
   if ('cards' in task && task.cards) return order(task.cards, task.goal)
   // O critério é a chegada das duas equipes. Há várias combinações de trajeto e espera.
@@ -107,7 +126,7 @@ function interaction(i: number, j: number, row: string[]) {
     })
   // Para tabelas, o mapa avalia cada célula e o manifesto registra o primeiro desvio.
   if (task.fields || (i === 1 && j === 0)) {
-    const labels = task.fields ?? ['Arquivo', 'Pasta vazia']
+    const labels = task.fields ?? ['soma(1)', 'soma(4)']
     const id = 'valores-' + task.goal.join('-')
     const values = task.goal.map((n, k) => labels[k] + ' · ' + (task.opts?.[n] ?? n))
     return choice(id, {
@@ -139,6 +158,7 @@ const manifest = ActivityManifestSchema.parse({
     description:
       'Mostra em Movimento para 13 e 14 anos. Coordene rotas e bilheterias, programe funções, analise dados públicos e proponha melhorias de acesso.',
     curriculumFramework: 'BNCC',
+    learner: libraryLearnerName(key),
   },
   activities: games.map((game, i) => {
     const [slug, primaryArea, goal] = temas[i]!

@@ -1,10 +1,11 @@
 'use client'
 
 import { cn } from '../../../../lib/cn'
+import { usePedidoDaVez } from './pedido-da-vez'
 
 /**
  * O porquê do Explorador Avançado (canvas “Matemática · Explorador · Avançado”): depois do acerto
- * principal, a pergunta e três cartões curtos, lidos pelo Zappy. A config traz os textos
+ * principal, a pergunta (no balão do Zappy) e três cartões curtos. A config traz os textos
  * (`config.porque`); a escolha vai na jogada (`play.porque`) e decide na hora. O avaliador devolve
  * a marca `porque` para abrir o painel e `porque-<índice>` no cartão errado (ele treme).
  *
@@ -28,6 +29,7 @@ export function PainelPorque({
   disabled?: boolean
   className?: string
 }>) {
+  const noBalao = usePedidoDaVez(porque.pergunta, 'porque')
   return (
     <section
       aria-label={porque.pergunta}
@@ -37,12 +39,14 @@ export function PainelPorque({
       )}
       style={{ boxShadow: '0 0 0 3px var(--fg-ilha-linha, #a9c0f0)' }}
     >
-      <p
-        className="sz-display text-xl leading-tight sm:text-3xl"
-        style={{ color: 'var(--fg-ilha-escura, #0a2a7a)' }}
-      >
-        {porque.pergunta}
-      </p>
+      {noBalao ? null : (
+        <p
+          className="sz-display text-xl leading-tight sm:text-3xl"
+          style={{ color: 'var(--fg-ilha-escura, #0a2a7a)' }}
+        >
+          {porque.pergunta}
+        </p>
+      )}
       <div className="flex flex-wrap gap-3">
         {porque.itens.map((texto, indice) => {
           const errado = escolha === indice && marks.has(`porque-${indice}`)

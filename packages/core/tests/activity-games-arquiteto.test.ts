@@ -145,7 +145,7 @@ for (const level of ['basico', 'intermediario', 'avancado'] as const) {
                   ...start,
                   play: { ...play, reason, proving: reason >= 0 },
                 })
-              expect(submit(-1).marks).toEqual(['justificar'])
+              expect(submit(-1).marks).toEqual(['justificar', 'parte-certa'])
               expect(submit((solution.reason + 1) % 3).marks).toEqual(['justificativa'])
             } else
               expect(() =>
@@ -213,7 +213,7 @@ test('Intermediário · a reserva da feira também exige respeitar o limite de v
     play: { mechanic: config.mechanic, values: [1, 3], reason: -1, proving: false },
   })
   expect(over.result).toBe('not_yet')
-  expect(over.feedback).toContain('mais de três vendas')
+  expect(over.feedback).toContain('Você vendeu 4 itens. O limite são 3.')
   expect(arquitetoIntermediateGames.filter((g) => g.sources?.length === 9)).toHaveLength(20)
 })
 test('Intermediário · a pista identifica o único valor que precisa mudar', () => {
@@ -225,7 +225,10 @@ test('Intermediário · a pista identifica o único valor que precisa mudar', ()
     play: { mechanic: config.mechanic, values: [3, 0], reason: -1, proving: false },
   })
   expect(result.marks).toEqual(['controle-1'])
-  expect(result.feedback).toContain('Um dado já confere')
+  // Primeira linha: o engano, com o número da mesa. Segunda: o próximo passo.
+  expect(result.feedback).toBe(
+    'O mês fecharia com R$ 260. No caso, ele fecha com R$ 265.\nAumente “Entrada extra”.',
+  )
 })
 test('Contrasta alternativas da feira, orçamento com imprevisto e juros sem arredondamento intermediário', () => {
   expect(catalogue[0]?.rounds[0]?.solution.accepted).toEqual([
@@ -265,17 +268,18 @@ test('A demonstração de evidências usa outro caso. As fichas pertencem à úl
   expect(() => parseFaiscaGameState(other, trial)).toThrow()
 })
 
-test('Avançado · o ganho real usa os valores da própria estrela', () => {
+test('Avançado · a única dupla de taxas aceita deixa o mesmo ganho depois do imposto de 20%', () => {
   const game = arquitetoAdvancedGames[24]
   for (const [j, target] of [
-    [0, [110, 105]],
-    [1, [112, 106]],
+    [0, [10, 8]],
+    [1, [12.5, 10]],
   ] as const) {
     const round = arquitetoAdvancedCatalogue[24]?.rounds[j]
     const controls = game?.rounds[j]?.visual.controls
-    if (!round || !controls) throw Error('Falta a simulação da cesta')
+    if (!round || !controls) throw Error('Falta a simulação das taxas')
     const prices = round.solution.accepted.map((row) => row.map((v, i) => controls[i]?.values[v]))
     expect(prices).toEqual([[...target]])
+    expect(target[0] * 0.8).toBeCloseTo(target[1])
   }
 })
 test('Avançado · o orçamento aceita todas as divisões viáveis e exige alcançar a meta a tempo', () => {

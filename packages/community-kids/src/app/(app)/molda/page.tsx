@@ -4,10 +4,12 @@ import {
   learnerTools,
   moldaToolAccessFromTools,
 } from '@sistemazero/member-shell/lib/learner-tools'
-import { KidsBandLockedTool } from '@/components/kids/kids-band-locked-tool'
-import { KidsLockedMolda } from '@/components/kids/kids-locked-molda'
-import { KidsMoldaUnavailable } from '@/components/kids/kids-molda-unavailable'
+import {
+  FerramentaDeOutraFaixa,
+  FerramentaForaDoAcesso,
+} from '@/components/kids/ferramenta-fechada'
 import { MoldaClient } from '@/components/kids/molda-client'
+import { FerramentaNaoAbriu } from '@/components/kids/moldura/nao-abriu'
 import { ToolRouteRecado } from '@/components/kids/tool-route-recado'
 import { canOpenPensaStudioTask } from '@/lib/pensa-capabilities'
 import { toolInBand, toolOpensAtBand } from '@/lib/tool-opens-at'
@@ -23,6 +25,9 @@ import { getSession } from '@/server/session'
 import { vozDoNome } from '@/server/voz-do-nome'
 
 export const dynamic = 'force-dynamic'
+
+/** Não deu para conferir o acesso agora: é diferente de estar fechada para esta pessoa. */
+const NAO_ABRIU = <ToolRouteRecado screen={<FerramentaNaoAbriu ferramenta="molda" />} />
 
 /**
  * Molda — produto vendável (igual ao Pinta): a oficina 3D onde a criança monta
@@ -51,22 +56,28 @@ export default async function MoldaPage() {
     checkCenariosAccessReadonly().catch(() => null),
   ])
   // Os recados rolam na própria caixa: a rota trava a altura na janela (ver `ToolRouteRecado`).
-  if (res.status !== 200) return <ToolRouteRecado screen={KidsMoldaUnavailable} />
+  if (res.status !== 200) return NAO_ABRIU
   const hasAccess = res.body?.access?.molda === true
   if (!hasAccess) {
     const lockedTools = gam?.status === 200 ? learnerTools(gam.body) : null
     const opensAt = toolOpensAtBand('molda', lockedTools)
     const earned = toolInBand('molda', lockedTools)
-    return <ToolRouteRecado screen={<KidsLockedMolda opensAt={opensAt} earned={earned} />} />
+    return (
+      <ToolRouteRecado
+        screen={<FerramentaForaDoAcesso ferramenta="molda" opensAt={opensAt} earned={earned} />}
+      />
+    )
   }
-  if (gam?.status !== 200) return <ToolRouteRecado screen={KidsMoldaUnavailable} />
+  if (gam?.status !== 200) return NAO_ABRIU
   // As ferramentas da faixa (Trilhas por faixa, T8); sem a leitura, indisponível.
   const tools = learnerTools(gam.body)
-  if (!tools) return <ToolRouteRecado screen={KidsMoldaUnavailable} />
+  if (!tools) return NAO_ABRIU
   if (!hasTool(tools, 'molda')) {
     return (
       <ToolRouteRecado
-        screen={<KidsBandLockedTool tool="molda" opensAt={toolOpensAtBand('molda', tools)} />}
+        screen={
+          <FerramentaDeOutraFaixa ferramenta="molda" opensAt={toolOpensAtBand('molda', tools)} />
+        }
       />
     )
   }

@@ -7,7 +7,7 @@ test('a Ponte conserva o trabalho guiado ao tentar digitar e reabrir o projeto',
   page,
 }) => {
   await page.goto('/')
-  await page.getByRole('button', { name: '+ Novo projeto' }).first().click()
+  await page.getByRole('button', { name: 'Novo projeto' }).first().click()
   await page.getByRole('button', { name: 'Criar e abrir' }).click()
   await expect(page).toHaveURL(/\/editor\//)
   await pasteBlocklyBlocks(page, {
@@ -55,7 +55,7 @@ test('um projeto comum continua editável pela Ponte e conserva a edição ao re
   page,
 }) => {
   await page.goto('/')
-  await page.getByRole('button', { name: '+ Novo projeto' }).first().click()
+  await page.getByRole('button', { name: 'Novo projeto' }).first().click()
   await page.getByRole('button', { name: 'Criar e abrir' }).click()
   await expect(page).toHaveURL(/\/editor\//)
   await page.getByRole('button', { name: 'Ponte', exact: true }).click()

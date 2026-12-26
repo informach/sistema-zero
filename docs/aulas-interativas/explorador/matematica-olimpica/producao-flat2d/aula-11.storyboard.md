@@ -6,16 +6,16 @@ Fala completa e Na tela: [roteiro da aula](../aulas/11-composicao-de-figuras.rot
 
 ## Clipe video-11-ideia · Girar a peça para caber
 
-Duração estimada: 60 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança, Zappy · Cenário: `quarto-da-debinha` · Figurino: Helena `helena-aula`, Debinha criança `debinha-casa`
+Duração estimada: 62 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança, Zappy · Cenário: `quarto-da-debinha` · Figurino: Helena `helena-aula`, Debinha criança `debinha-casa`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “A Debinha está pondo piso no quarto da casa de bonecas: um chão de duas linhas de quatro quadradinhos.” | conjunto | Debinha ajoelhada diante da casa de bonecas; ao lado, peças de piso. Helena à esquerda. | Helena `apresentar` (curiosa); Debinha `agachado` | casa de bonecas | situar |
-| 2 | “Ela já pôs uma peça quadrada de quatro.” | superior | Vista de cima do chão: a peça quadrada à esquerda e o espaço vazio à direita; as duas peças compridas fora, deitadas. | só a voz da Helena | peça quadrada | apresentar o encaixe |
-| 3 | “Deitada, a peça comprida cabe no espaço que sobrou?” | superior | Uma peça comprida, deitada, para sobre o espaço e passa da borda. **pausa de 3 s** | só a voz da Helena (`escuta`) | tudo | prever |
-| 4 | “Deitada não cabe: ela passa da borda.” | superior | A peça comprida, deitada, continua passando da borda. | só a voz da Helena | peça quadrada | mostrar o problema |
+| 2 | “Ela já pôs uma peça quadrada de quatro, bem no meio.” | superior | Vista de cima do chão: a peça quadrada no meio, cobrindo as duas linhas, e uma coluna vazia de dois quadradinhos de cada lado; as duas peças compridas fora, deitadas. | só a voz da Helena | peça quadrada | apresentar o encaixe |
+| 3 | “Deitada, a peça comprida cabe no espaço que sobrou de um lado?” | superior | Uma peça comprida, deitada, para sobre a coluna vazia da esquerda: metade cobre o quadradinho vazio e metade passa da borda do chão. **pausa de 3 s** | só a voz da Helena (`escuta`) | tudo | prever |
+| 4 | “Deitada não cabe: ela passa da borda.” | superior | A peça comprida, deitada, continua na coluna da esquerda, passando da borda. | só a voz da Helena | peça quadrada | mostrar o problema |
 | 5 | “E se a gente cortar o pedaço que sobra?” | superior | O Zappy aparece num canto do alto, longe do chão da casinha, e fala. | Zappy `falando` | peças | propor um jeito bobo que a cena desfaz |
-| 6 | “Nada de cortar, Zappy!” | superior | A peça gira e encaixa em pé; a segunda peça entra do mesmo jeito. | Zappy `pensando` | peça quadrada | mostrar o giro |
+| 6 | “Nada de cortar, Zappy!” | superior | A peça gira, fica em pé e encaixa na coluna da esquerda; a segunda peça gira e encaixa em pé na coluna da direita. | Zappy `pensando` | peça quadrada | mostrar o giro |
 | 7 | “Para conferir, olhe três coisas: não ficou buraco, nada passou da borda e nenhuma peça ficou em cima da outra.” | superior | Três marcas de conferido aparecem, uma a cada coisa falada: os cantos, a borda e as emendas. | só a voz da Helena | piso | conferir |
 | 8 | “E o chão tem quantos quadradinhos?” | superior | As duas linhas acendem; o 8 e a palavra área aparecem grandes. | só a voz da Helena | linhas | contar junto |
 | 9 | “Mostre com as mãos como a Debinha girou a peça.” | conjunto (corte) | Volta à casa de bonecas; a peça girada pulsa. **pausa de 3 s** | Helena `escuta` (atencao); Debinha `girar-as-maos` (satisfeita), junto com quem assiste | tudo | passar a vez |

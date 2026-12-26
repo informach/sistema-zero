@@ -592,7 +592,7 @@ export function isBlockTypeKnown(type: string, installedExtensions: InstalledExt
 
 /**
  * O nome que a criança lê (Jogo 2D), nunca o id interno (game-2d); id desconhecido volta como
- * veio. Mora aqui porque o `ImportButton` já carrega esta store sob demanda: um `import()` próprio
+ * veio. Mora aqui porque trazer um arquivo já carrega esta store sob demanda: um `import()` próprio
  * do catálogo partiria o pacote da lista em mais um arquivo (`initialBundleBudget.test.ts`).
  */
 export function extensionDisplayName(id: string): string {

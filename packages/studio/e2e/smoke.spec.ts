@@ -4,19 +4,19 @@ import { readProjectStorageRecord } from './projectStorageInspection'
 
 // Modelo D2 (src/core/modes.ts): projeto BÁSICO expõe só Blocos + Ponte — o
 // editor de código do clássico vive na PONTE; projeto PROFISSIONAL (radio
-// "Com código" no modal "+ Novo projeto") expõe só Código (árvore Vite +
+// "Com código" no modal "Novo projeto") expõe só Código (árvore Vite +
 // WebContainer). Nenhum projeto mostra os 3 modos ao mesmo tempo.
 
 async function createProject(page: Page, initialPath = '/'): Promise<void> {
   await page.goto(initialPath)
-  await page.getByRole('button', { name: '+ Novo projeto' }).first().click()
+  await page.getByRole('button', { name: 'Novo projeto' }).first().click()
   await page.getByRole('button', { name: 'Criar e abrir' }).click()
   await expect(page).toHaveURL(/\/editor\//)
 }
 
 async function createProProject(page: Page): Promise<void> {
   await page.goto('/')
-  await page.getByRole('button', { name: '+ Novo projeto' }).first().click()
+  await page.getByRole('button', { name: 'Novo projeto' }).first().click()
   await page.getByRole('dialog').getByText('Com código', { exact: true }).click()
   await page.getByRole('button', { name: 'Criar e abrir' }).click()
   await expect(page).toHaveURL(/\/editor\//)
@@ -221,23 +221,22 @@ test.describe('Sistema Zero Studio — smoke', () => {
     await page.getByRole('button', { name: 'Sistema Zero Studio' }).click()
     await expect(page).toHaveURL('/')
 
-    await page.getByRole('button', { name: 'Mais ações' }).first().click()
-    const exportItem = page.getByRole('menuitem', { name: 'Exportar' })
+    await page.getByRole('button', { name: 'Mais opções de Meu projeto' }).click()
+    const exportItem = page.getByRole('button', { name: /^Baixar/ })
     await expect(exportItem).toBeVisible()
 
     const topHit = await exportItem.evaluate((element) => {
       const rect = element.getBoundingClientRect()
       const hit = document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2)
-      return { role: hit?.getAttribute('role'), text: hit?.textContent?.trim() }
+      return element.contains(hit)
     })
-    expect(topHit).toEqual({ role: 'menuitem', text: 'Exportar' })
+    expect(topHit).toBe(true)
 
-    await page.getByRole('menuitem', { name: 'Excluir' }).click()
-    const dialog = page.getByRole('dialog')
+    await page.getByRole('button', { name: /^Tirar daqui/ }).click()
+    const dialog = page.getByRole('dialog', { name: 'Apagar este jogo de vez?' })
     await expect(dialog).toBeVisible()
-    await expect(dialog.getByText("Excluir o projeto 'Meu projeto'?")).toBeVisible()
     expect(dialogs).toEqual([])
-    await dialog.getByRole('button', { name: 'Cancelar' }).click()
+    await dialog.getByRole('button', { name: 'Agora não' }).click()
   })
 
   test('Projeto novo começa sem logs no console', async ({ page }) => {
@@ -326,7 +325,7 @@ test.describe('Sistema Zero Studio — smoke', () => {
     const workspace = await page.getByLabel('Espaço de trabalho do Blockly').elementHandle()
     const monaco = await page.locator('.monaco-editor').first().elementHandle()
     if (!workspace || !monaco) throw new Error('Editores reais indisponíveis')
-    const mission = page.getByRole('complementary', { name: 'Missão do Pensa', exact: true })
+    const mission = page.getByRole('complementary', { name: 'Missão do plano', exact: true })
     await expect(mission).toHaveCount(0)
     const source = 'document.body.dataset.pensa = "preservado";\n// '
     const marker = 'controlepensa'
@@ -360,13 +359,12 @@ test.describe('Sistema Zero Studio — smoke', () => {
     await sameEditors()
     await expect(codigo).toContainText('preservado')
     await expect(codigo).toContainText(marker)
-    const toggle = mission.getByRole('button', { name: /Fazer o herói pular/ })
-    await toggle.click()
-    await expect(toggle).toHaveAttribute('aria-expanded', 'false')
+    await mission.getByRole('button', { name: 'Fechar', exact: true }).click()
+    await expect(mission).toHaveCount(0)
     await sameEditors()
     await expect(codigo).toContainText(marker)
-    await toggle.click()
-    await expect(toggle).toHaveAttribute('aria-expanded', 'true')
+    await page.getByRole('button', { name: 'Ver a missão', exact: true }).click()
+    await expect(mission).toBeVisible()
     await sameEditors()
 
     await page.getByRole('button', { name: 'Remover missão de demonstração', exact: true }).click()
@@ -398,7 +396,10 @@ test.describe('Sistema Zero Studio — smoke', () => {
     await expect.poll(savedScript).toBe(source + marker)
     await page.getByRole('button', { name: 'Sistema Zero Studio', exact: true }).click()
     await expect(page).toHaveURL('/')
-    await page.getByRole('button', { name: 'Abrir', exact: true }).first().click()
+    await page
+      .getByRole('button', { name: /^Abrir / })
+      .first()
+      .click()
     await expect(page).toHaveURL(/\/editor\//)
     // Reabrir é uma montagem intencional; a identidade acima só vale para a sessão aberta.
     await page.getByRole('button', { name: 'Ponte', exact: true }).click()

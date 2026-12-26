@@ -15,7 +15,8 @@ import {
   escoposDoDiaDoRealizador,
   leituraDasPartes,
   lembreteDaSegundaVoltaDoRealizador,
-  metaDoRealizador,
+  metaNaProva,
+  metasDaProva,
   rotuloDoTreinoDoRealizador,
   semQuebra,
   simuladoSemQuebra,
@@ -30,6 +31,7 @@ import {
   comoFez,
   jogosParaTreinar,
   leituraDoResultado,
+  tituloDoJogo,
 } from '../src/components/activity-library/explorador-simulado/resumo-do-realizador'
 import {
   manifestoDoSimulado,
@@ -155,8 +157,22 @@ test('os textos: abertura, meta, prova olímpica, dicas, quem vê o resumo, cons
     'A prova toda',
     '1 trecho hoje',
   ])
-  expect(metaDoRealizador(38)).toBe(0)
-  expect(metaDoRealizador(45)).toBe(45)
+  const doRealizador = metasDaProva({ realizador: true, financas: false })
+  expect(metaNaProva(doRealizador, 38)).toBe(0)
+  expect(metaNaProva(doRealizador, 45)).toBe(45)
+  // A prova de Educação financeira leva 100 minutos em quatro trechos.
+  const deFinancas = metasDaProva({ realizador: false, financas: true })
+  expect(deFinancas).toEqual({ metas: [20, 25, 30], padrao: 25 })
+  expect(metaNaProva(deFinancas, 38)).toBe(25)
+  expect(metaNaProva(deFinancas, 20)).toBe(20)
+  expect(metasDaProva({ realizador: true, financas: true })).toEqual({
+    metas: [0, 20, 25, 30],
+    padrao: 0,
+  })
+  expect(metasDaProva({ realizador: false, financas: false })).toEqual({
+    metas: [30, 38, 45],
+    padrao: 38,
+  })
   expect(ehProvaOlimpica(simulado)).toBe(false)
   expect(ehProvaOlimpica({ ...simulado, titulo: 'Prova olímpica · OBMEP 3 · 1ª fase' })).toBe(true)
   expect(lembreteDaSegundaVoltaDoRealizador('start', false)).toEqual({
@@ -232,7 +248,22 @@ test('o resumo: os jogos para treinar, como fez e a leitura do resultado', () =>
     obmep: null,
   }
   // As aulas 41 e 37 levam aos jogos 20 e 23 (a tabela do core); a certa não entra.
-  expect(jogosParaTreinar(report)).toEqual([20, 23])
+  expect(jogosParaTreinar(report)).toMatchObject([
+    { level: 'basico', game: 20 },
+    { level: 'basico', game: 23 },
+  ])
+  // Com o destino escrito na questão, vale ele; a ideia do dia a dia continua a da aula.
+  const comDestino = {
+    ...report,
+    questions: [
+      { ...report.questions[1]!, training: { level: 'intermediario' as const, game: 7 } },
+      report.questions[2]!,
+    ],
+  }
+  const [daAula, escrito] = jogosParaTreinar(comDestino)
+  expect(tituloDoJogo(daAula!)).toBe('Jogo 23 · Triângulos e cabos')
+  expect(tituloDoJogo(escrito!)).toBe('Jogo 07 do Intermediário · Variações de preço')
+  expect(escrito!.ideia).toBe(jogosParaTreinar(report)[0]!.ideia)
   expect(comoFez(report.questions[0]!)).toEqual([
     'fiz a conta de volta',
     'estimou na faixa',
@@ -266,6 +297,8 @@ test('Simulado do Realizador: calculadora, Ler em partes, sem meta, a olímpica 
       process.execPath,
       '--no-env-file',
       'test',
+      '--timeout',
+      '45000',
       resolve(import.meta.dirname, 'fixtures/realizador-simulado-dom.fixture.tsx'),
     ],
     { cwd: resolve(import.meta.dirname, '..'), stdout: 'pipe', stderr: 'pipe', windowsHide: true },

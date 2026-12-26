@@ -8,7 +8,12 @@
     "slug": "avaliacao-canguru-e-realizador",
     "title": "Avaliação reservada · Canguru E · 5º–6º anos · Realizador",
     "description": "Simulado autoral de formato correspondente. Não é prova oficial nem instrumento com dificuldade ou nota de corte calibradas.",
-    "curriculumFramework": null
+    "curriculumFramework": null,
+    "learner": {
+      "title": "Simulado do Canguru E",
+      "invitation": "24 questões, com pausa quando você quiser e a correção no final.",
+      "label": "Simulado · 5º e 6º anos"
+    }
   },
   "activities": [
     {
