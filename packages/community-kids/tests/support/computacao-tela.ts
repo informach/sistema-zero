@@ -40,7 +40,11 @@ interface Mensagem {
   answer?: unknown
 }
 
-export function abrirTela(faixa: Faixa, nivel: Nivel, inicio: { stars?: number; auto?: boolean }) {
+export function abrirTela(
+  faixa: Faixa,
+  nivel: Nivel,
+  inicio: { stars?: number; auto?: boolean; narracao?: boolean },
+) {
   const base = 'computacao-' + faixa + '/'
   const local = base + (nivel === 'basico' && NA_RAIZ.includes(faixa) ? '' : nivel + '/')
   const nome = faixa === 'faisca' ? nivel : (`${faixa}-${nivel}` as const)
@@ -124,7 +128,7 @@ export function abrirTela(faixa: Faixa, nivel: Nivel, inicio: { stars?: number; 
       drafts: {},
       last: 0,
       storage: true,
-      narracao: true,
+      narracao: inicio.narracao ?? true,
       auto: inicio.auto ?? false,
       slow: false,
       vila: { plan: [], stamp: 'star' },
