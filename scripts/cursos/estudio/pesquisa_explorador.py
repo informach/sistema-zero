@@ -1,207 +1,189 @@
-"""Detetives da pesquisa. Experiências simuladas e leitura de fontes."""
-import json
+"""Detetives dos números e das formas. A pesquisa de bichos e a banca do Dedé."""
+from json_editorial import salvar_json
+import re
 import clube_explorador as c
 from clube_explorador import (
- BASE,DEST,H,B,D,Z,NAVY,BLUE,SKY,MINT,DARK,CREAM,WHITE,GOLD,ORANGE,RED,
+ BASE,H,B,D,Z,NAVY,BLUE,SKY,MINT,DARK,CREAM,WHITE,GOLD,ORANGE,RED,
  g,d,b,rect,ring,ob,arc,p,label,save,spark,at,act,add,move,snd,
  start,gest,shot,intro,cloud,tree,flower,group
 )
-def finish(n,actions):
- ids={v['id'] for v in c.r['pecas']}
- for k,_ in actions:
-  if k not in ids: raise ValueError('Peça ausente '+k)
- c.r['situacoes']=[dict(acao=t,ilustracao=k) for k,t in actions]
- (DEST/f'computacao-explorador-a11-p{n:02}.json').write_text(json.dumps(c.r,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
-def s(name,a,w,h):save('pes-'+name,a,w,h)
-def put(name,x,y,scale,t,u,key=None,**opts):add('pes-'+name,x,y,scale,t,u,key or name,**opts)
-ui=(BASE/'packages/member-shell/src/components/activity-library/games/explorador/aula-exp-computacao.tsx').read_text('utf8')
-def figura(titulo):
- i=ui.index('aria-label="'+titulo+'"')
- a=ui[ui.index('>',i)+1:ui.index('</svg>',i)].strip()
- for k in ('Width','Linecap','Linejoin'):a=a.replace('stroke'+k,'stroke-'+k.lower())
- return a
-rabbit=figura('Coelho do guia de animais')
-s('coelho',rabbit,156,174)
-def foco(w,h):
- return f'<rect x="9" y="9" width="{w-18}" height="{h-18}" rx="32" stroke="#f19e16" fill="none" stroke-width="16"/>'
-def lupa(x,y,k=1):
- return g(arc('M53 52L87 87',NAVY,17)+ring(34,34,26,SKY,7)+arc('M20 34Q19 22 32 20',WHITE,6),x,y,k)
-def tart():
- a=ob('M46 182L10 143L69 156Z',DARK)+rect(55,158,58,62,20,MINT)+rect(178,158,59,62,20,MINT)
- a+=ob('M201 183Q249 184 263 146C206 66 306 27 339 83Q385 161 293 163Q291 198 239 201Z','#7ed580')
- a+=ob('M41 171C32 -7 249 -5 257 171Z',DARK)+arc('M98 57L122 85H176L196 55M123 85L105 126L60 112M105 126L125 164M176 85L196 126L178 164M196 126L234 111','#8fd471',10)
- return a+rect(31,156,235,33,14,'#f9cf71')+d(306,97,12,NAVY)+d(311,94,4,WHITE)+arc('M315 131Q329 139 347 125',NAVY,5)+d(284,126,10,'#ffa099')
-def card(x=341,y=308,col=WHITE):
- return rect(9,9,x-18,y-18,20,col)
-def busca(t,w=866):
- return rect(8,8,w-16,116,51,WHITE)+lupa(42,32,.77)+(label(t,w/2+42,84,55,NAVY,w-170) if t else '')
-def wheel(x):
- return ring(x,205,22,BLUE)+d(x,205,10,WHITE)
-def livro(a,t):
- return rect(10,10,287,344,25,DARK)+b(21,313,265,31,13,WHITE)+b(24,24,259,239,17,CREAM)+a+label(t,151,300,34,WHITE,262)
-s('tartaruga',tart(),361,229)
-s('brinquedo',card()+g(tart()+wheel(83)+wheel(206),31,30,.78)+label('Brinquedo',171,272,45,NAVY),341,308)
-s('desenho',card()+g(tart(),32,24,.73)+arc('M47 209Q101 193 164 215T306 203',BLUE,9)+label('Desenho',171,272,45,NAVY),341,308)
-s('bolo',card()+rect(55,136,222,81,19,'#ee9541')+b(60,162,212,16,2,'#ffdd85')+rect(53,121,225,28,13,'#fa80ae')+g(tart(),85,17,.47)+rect(31,207,274,19,9,SKY)+label('Bolo',171,278,45,NAVY),341,308)
-s('guia',livro(g(tart(),39,64,.66),'Guia de animais'),310,370)
-s('lupa',lupa(4,5),103,103)
-for i,t in enumerate(['','tartaruga','?','tartaruga comida']):s('busca'+str(i),busca(t),866,136)
-s('foco',foco(357,324),357,324)
-s('prato',ring(106,105,95,SKY)+ring(106,105,70,WHITE,4)+label('?',106,142,101,BLUE),215,215)
-def escolhas(n,t):
- s(n,card(446,126,'#f3f8ff')+label(t,226,82,42,NAVY,378),446,126)
-def jogo(n,t):
- put('coelho',854,138,1.85,t,None)
- for k in range(2):put(n+str(k),523+478*k,555,1,t,None)
- gest(H,t,'apresentar',1.62)
- shot(H,1.18,831,472,t,None,'medio-da-professora')
-for k,t in enumerate(['Comida','Coelho e comida','Coelhos','Aves']):escolhas('termo'+str(k),t)
-a=at('Eu quero saber',-.21)
-l='O Dedé vai'
-m='Aqui no clube'
-v='escreveu só tartaruga'
-w='uma tartaruga de brinquedo'
-q='Por que esse bolo'
-u='A palavra tartaruga'
-i='Que palavras'
-y=at('Tartaruga e comida',.24)
-t='numa página'
-e='Sua vez'
-r=c.r=start([act(H,235,133,1.14),act(D,1726,188,1,a,e)])
-r['dialogos']=[dict(ator=D,fala='Eu quero saber o que a tartaruga come!',tomada='fala-dede-exp-comp-11')]
-intro(a)
-put('tartaruga',597,291,1.45,a,m)
-put('prato',1158,358,1,a,m,'pergunta')
-put('busca0',573,165,1,m,v)
-gest(D,'o lugar da pesquisa','apresentar',1.83)
-put('busca1',573,165,1,v,i)
-shot('busca1',1.71,1003,328,v,w,'detalhe')
-for k,(n,b1) in enumerate([('brinquedo',w),('desenho','desenho de tartaruga'),('bolo','até um bolo')]):
- put(n,453+k*375,374,1,b1,i)
-shot('brinquedo',1.39,998,426,w,u,'detalhe')
-put('foco',1195,366,1,q,u)
-gest(H,u,'pensar',1.83)
-put('busca2',573,165,1,i,y)
-gest(H,i,'escuta',2.6,junto=True)
-put('busca3',573,165,1,y,e)
-put('tartaruga',534,406,.94,y,e,'bicho')
-put('prato',930,416,.88,at('Tartaruga e comida',.74),e,'comer')
-put('guia',1226,336,.91,t,e)
-shot('guia',1.47,1010,433,t,e,'detalhe')
-jogo('termo',e)
-finish(1,[('pergunta','Perguntar o que o animal come.'),('busca1','Pesquisar com uma só palavra.'),('bolo','Avaliar se o resultado ajuda.'),('busca3','Combinar dois termos.'),('guia','Procurar uma fonte sobre bichos.'),('coelho','Pensar na busca do jogo.')])
+DEST=BASE/'art/aulas/receitas/matematica-olimpica-explorador'
+DEST.mkdir(parents=True,exist_ok=True)
+def s(n,a,w=120,h=120):save('detetive-'+n,a,w,h)
+def put(n,x,y,k,de,ate,key=None,**opts):add('detetive-'+n,x,y,k,de,ate,key or n,**opts)
+def finish(parte,events):
+ c.r['situacoes']=[dict(acao=t,ilustracao=k) for k,t in events]
+ salvar_json(DEST/f'video-8-{parte}.json',c.r)
 
-for k,t in enumerate(['Coelhos','Aves']):escolhas('capitulo'+str(k),t)
-def pinguim():
- a=ob('M54 113C-13 168 12 249 56 175L173 166C235 211 219 143 169 116Z',NAVY)
- a+=ob('M42 80C38 -8 174 -7 171 82C170 112 204 222 122 223C13 231 41 154 42 80Z',NAVY)
- a+=ob('M50 222Q42 201 99 210L102 226H55ZM115 226L117 210Q177 202 164 226Z',ORANGE)
- return a+d(88,75,33,WHITE)+d(126,75,33,WHITE)+b(58,68,98,133,48,WHITE)+d(89,70,8,NAVY)+d(126,70,8,NAVY)+ob('M88 88L108 81L126 88L108 103Z',GOLD,3)+d(71,94,7,'#ff9999')+d(143,94,7,'#ff9999')
-def nadar():
- return group(pinguim(),'translate(6 204) rotate(-86)')
-def pagina():
- return rect(8,9,472,431,26,WHITE)+b(18,20,451,321,17,SKY)
-s('pinguim',pinguim(),226,239)
-s('nadar',nadar(),265,225)
-s('palpite',pagina()+cloud(35,38,1.07)+cloud(272,95,1.26)+cloud(25,215,.83)+label('Palpite',244,407,61,NAVY),489,453)
-s('nada',pagina()+b(19,114,450,224,18,'#489aff')+label('Guia',244,407,61,NAVY)+arc('M64 291Q66 242 47 233M71 300L89 251M371 296L402 227M393 287L421 275',DARK,13)+d(342,163,10,WHITE)+d(367,135,15,WHITE),489,453)
-s('indice',rect(10,11,572,362,18,DARK)+rect(30,26,528,332,12,CREAM)+label('Índice',290,96,62,NAVY)+g(rabbit,54,100,.67)+label('Coelho',316,181,50,NAVY)+g(pinguim(),43,220,.53)+label('Pinguim',321,301,50,NAVY),597,389)
-s('linha',foco(513,133),513,133)
-for idx,a in enumerate([arc('M42 42L104 104M42 104L104 42',RED,17),arc('M35 77L64 105L115 42',DARK,17),label('?',73,105,98,BLUE)]):s('selo'+str(idx),ring(73,73,65,WHITE)+a,147,147)
-a='A Debinha quis'
-l='o palpite'
-m='Sim o pinguim'
-q='ou para baixo se acha que não'
-v='Faça o joinha'
-w='Mesmo assim'
-u='A Debinha abriu'
-i='O pinguim tem'
-y='Joinha para baixo'
-e='Agora o que cobre'
-r=c.r=start([act(H,235,133,1.14),act(B,1643,190,1.03,a,e),act(Z,1294,288,1.13,v,u)])
-r['dialogos']=[dict(ator=Z,fala='Mas a resposta veio com tanta certeza!',tomada='fala-zappy-exp-comp-11')]
-put('guia',768,248,1.23,None,a,'lembrar')
-put('pinguim',811,193,1.87,a,l,'ave')
-gest(B,'se o pinguim voa','pensar',1.74)
-put('palpite',595,211,1,l,u)
-put('pinguim',735,304,.97,l,u,'voar',mover=[move(m,737,223,.78,0),move(at(m,.84),718,277,.8,0),move(at(m,1.72),755,233,.6,0)])
-shot(H,1.66,588,381,'Faça o joinha','se acha que não','medio-da-professora')
-gest(H,'Faça o joinha','joinha-cima',1.74)
-gest(H,q,'joinha-baixo',1.51)
-gest(B,at(q,.18,fim=True),'pensar',1.92,junto=True)
-put('selo2',960,553,.89,w,u)
-put('indice',652,228,1.05,u,i)
-put('linha',689,456,1.05,'pinguim no índice',i)
-shot('indice',1.88,965,437,u,i,'detalhe')
-put('nada',964,229,1,i,e)
-put('nadar',1162,329,1,i,e,'movel',mover=[move('Ele nada',1002,341,1.48,35)])
-put('palpite',472,229,.94,i,e,'errado')
-put('pinguim',587,279,.99,i,e,'falso')
-shot('nada',1.63,969,467,i,y,'detalhe')
-gest(H,y,'joinha-baixo',1.34)
-gest(B,y,'joinha-baixo',1.34)
-put('selo0',840,172,.89,y,e,'xis')
-put('selo1',1338,172,.89,y,e,'visto')
-jogo('capitulo',e)
-finish(2,[('ave','Perguntar se o pinguim voa.'),('palpite','Destacar que a afirmação é um palpite.'),('linha','Localizar o pinguim no índice.'),('movel','Ver o pinguim nadar.'),('visto','Conferir o palpite com o guia.'),('coelho','Escolher o capítulo do livro.')])
+def inicia(atores):
+ c.r=start(atores)
+ return c.r
 
-def janela(t,cor):
- return rect(9,9,580,664,34,WHITE)+b(13,14,572,82,22,cor)+label('Navegador '+t,300,70,46,WHITE)+b(36,113,524,83,41,'#eaf3ff')+lupa(59,131,.5)
-def historia():
- a=arc('M96 61Q80 34 108 31Q133 29 135 53V88L59 120H204L135 88',NAVY,6)
- a+=ob('M57 156Q57 83 129 87Q207 89 205 156Z',DARK)+arc('M128 94V154M73 118L128 143L183 118',MINT,9)
- a+=ring(340,86,59,'#9edb66')+ob('M269 77Q255 8 341 9Q425 9 404 58Q354 34 269 77Z','#fda3cf')+d(362,76,8,NAVY)+arc('M351 106Q368 117 389 99',NAVY,6)
- a+=ob('M184 158H475Q469 252 429 252H247Q188 248 184 158Z',SKY)+rect(168,140,325,37,18,WHITE)
- return a+d(212,109,21,SKY)+d(240,75,13,SKY)+d(439,106,16,SKY)
-s('janela-a',janela('Azul',BLUE),598,683)
-s('janela-b',janela('Verde',DARK),598,683)
-s('pergunta-casco',label('tartaruga casco',217,49,43,NAVY,411),435,73)
-s('fato',g(tart(),100,12,.99)+label('Casco duro',279,304,44,NAVY)+label('Parte do corpo',279,377,42,NAVY),559,396)
-s('conto',g(historia(),10,0,.94)+label('Casco duro',279,304,44,NAVY)+label('Sai para o banho',279,377,42,NAVY),559,396)
-s('comum',foco(441,79),441,79)
-s('bio',lupa(19,11,.6)+label('Bióloga',279,53,44,DARK),554,77)
-s('autor',spark(58,36,1)+label('Contador de histórias',303,51,39,DARK,450),554,77)
-s('pesquisar',label('coelho comida',217,49,43,NAVY,405),433,73)
-s('moldura',foco(490,120),490,120)
-for k,n in enumerate(['Lupa','Foguete']):
- s('botao-'+str(k),rect(8,9,460,96,22,'#eff7ff',5)+lupa(29,30,.58)+label('Busca '+n,261,71,43,NAVY,357),477,116)
- s('fonte-'+str(k),rect(19,5,227,56,14,'#fff1ad',3)+label('Textos',131,45,34,NAVY)+rect(280,5,223,56,14,WHITE,3)+label('Imagens',391,45,34,NAVY)+label(['Clínica dos Bichos','Fã de Desenhos'][k],263,128,43,NAVY,512)+g(rabbit,189,138,.92)+label('Quem escreveu?',263,382,43,NAVY),533,406)
-s('assinatura',foco(487,91),487,91)
-a='E na internet'
-l='Eu abri dois'
-m='o Dedé pesquisou'
-v='Um site diz'
-w='O outro diz'
-q='O que os dois sites'
-u=at('Que o casco é duro a gente',.25)
-i='A gente olha'
-y='Em qual você'
-j=at('No da bióloga',.27)
-e='Agora é a sua vez'
-f='Toque em Busca'
-z='e em Busca Foguete'
-h='dizem igual sobre o coelho'
-ponto='Depois veja'
-r=c.r=start([act(H,235,133,1.14),act(D,1760,220,.91,l,v)])
-r['tratamentoVoz']=dict(sha256='a0f733be7e17affc5fe297a1ab3f604ef5c1139b290d26a7f4fa4831ed27f149',tempos=[[22.15,22.15],[22.52,22.7],[22.59,23.23],[23.26,23.29],[23.37,23.37]])
-put('guia',729,168,1.41,None,a,'livro')
-put('lupa',797,251,3,a,l,'pesquisa')
-gest(H,'Navegador é','apresentar',1.73)
-for k,x in enumerate([410,1042]):
- side=str(k)
- put(['janela-a','janela-b'][k],x,127,1,l,None,'janela-'+side)
- put('pergunta-casco',x+113,247,1,m,e,'assunto-'+side)
- put(['fato','conto'][k],x+21,330,1,[v,w][k],e)
- put('comum',x+80,577,1,u,i,'duro-'+side)
- put(['bio','autor'][k],x+25,720,1,i,e)
- put('pesquisar',x+113,247,1,e,None,'termos-'+side)
- put('botao-'+side,x+60,468,1,e,[z,h][k])
- put('moldura',x+54,465,1,[f,z][k],[z,h][k],'toque-'+side,seca=True)
- put('fonte-'+side,x+35,349,1,[z,h][k],None)
- put('assinatura',x+56,671,1,ponto,None,'quem-'+side)
-shot('janela-0',1.35,1024,466,v,i,'detalhe')
-gest(H,y,'escuta',2.38,junto=True)
-put('selo1',842,317,.97,j,e,'certo')
-shot('janela-0',1.36,1022,468,j,e,'detalhe')
-shot('janela-0',1.34,1022,468,f,None,'detalhe')
-finish(3,[('pesquisa','Abrir um navegador.'),('janela-0','Pesquisar a mesma coisa nos dois navegadores.'),('conto','Comparar uma história com a página sobre animais.'),('duro-0','Achar a informação comum.'),('bio','Conferir a autoria.'),('toque-0','Indicar as duas buscas da atividade.'),('quem-1','Localizar a indicação de autoria.')])
+def bicho(i):
+ if i==2:
+  return ob('M35 50L7 23Q-2 49 7 79Z','#ff8959',4)+ob('M24 50Q54 -8 103 50Q54 108 24 50Z','#ffb335',4)+p('M41 44Q24 38 33 13L66 23Z',ORANGE)+arc('M55 30Q38 47 55 70',WHITE,9)+d(81,45,6,NAVY)+d(83,43,2,WHITE)
+ if i==1:
+  a=ob('M12 49L13 5L40 24Q55 21 69 24L96 5L97 49Q119 93 54 96Q-8 93 12 49Z','#fba856',4)+p('M18 16L31 28L18 33ZM91 16L78 28L91 33Z','#db6d5a')+arc('M44 28V38M55 27V42M66 28V38','#c6573f',5)+arc('M20 65L1 61M20 73L2 77M89 65L107 61M89 73L107 77',NAVY,3)
+ else:
+  a=ob('M18 32Q16 9 55 10Q93 10 92 32L96 59Q97 96 55 95Q11 96 14 58Z','#d98d55',4)+ob('M27 20Q-4 19 4 65Q17 77 27 20ZM83 20Q115 19 106 65Q93 77 83 20Z','#914331',4)+d(37,47,16,CREAM)+b(47,73,16,19,8,RED)
+ return a+d(55,69,17,CREAM)+d(54,62,6,NAVY)+arc('M54 65Q51 79 41 72M54 65Q58 79 68 72',NAVY,3)+''.join(d(x,50,6,NAVY)+d(x+2,48,2,WHITE)for x in [35,74])
+cores=['#ff9962','#ac89f6','#68d7d1']
+nomes=['cachorro','gato','peixe']
+s('pesquisa',rect(6,6,830,638,33,WHITE)+arc('M31 451H807',NAVY,5),844,652)
+for i,n in enumerate(nomes):
+ s('bicho-'+str(i),g(bicho(i),65,2)+label(n,119,153,46,NAVY,224),238,170)
+ s('voto-'+str(i),rect(6,6,88,88,13,cores[i],4)+b(15,14,68,10,5,WHITE),100,100)
+ s('votos-'+str(i),''.join(g(rect(6,6,88,88,13,cores[i],4)+b(15,14,68,10,5,WHITE),0,j*104)for j in range([4,2,1][i])),100,[412,204,100][i])
+s('lupa-nome',arc('M10 12H213',ORANGE,13),224,24)
+s('escolha-bicho',rect(8,8,853,344,55,WHITE)+''.join(g(bicho(i),65+270*i,87,1.71)for i in range(3))+label('?',438,317,71,NAVY,92)+spark(131,77)+spark(727,282,.9,MINT),870,360)
+for i,t in enumerate(['4','4 + 2','4 + 2 = 6','6 + 1','6 + 1 = 7']):
+ s('votos-conta-'+str(i),rect(5,5,488,90,31,CREAM,4)+label(t,249,76,70,NAVY,459),500,102)
+for i in [7,8]:s('total-bichos-'+str(i),ring(75,75,68,GOLD,5)+label(str(i),75,110,99,NAVY,120),150,150)
+def grafico(de,ate,etapas):
+ put('pesquisa',535,242,1,de,ate,'grafico',seca=True)
+ for i,n in enumerate(nomes):
+  t=at(n) if etapas else de
+  put('bicho-'+str(i),578+255*i,703,1,de,ate,n,**(dict(pulsar=[t])if etapas else {}))
+  put('votos-'+str(i),648+255*i,689-[412,204,100][i],1,t,ate,'coluna-'+n,**(dict(pulsar=[['quatro mais','mais dois','mais um'][i]])if etapas else {}))
+A='uma pesquisa';G='ela desenhou';C='primeiro eu leio';J='então junto';R='sete pessoas';P='aponte para'
+r=inicia([act(H,229,144,1.14),act(B,1663,225,1.09,A)])
+intro(A)
+put('escolha-bicho',519,306,1,A,G,'preferido')
+gest(B,'qual é o seu','pensar',2.57)
+gest(H,'cada pessoa escolheu','apresentar',1.82,alvo='preferido')
+grafico(G,None,True)
+put('voto-0',648,589,1,G,at('cachorro'),'primeiro-voto',seca=True,pulsar=['uma pessoa'])
+shot('grafico',1.42,956,555,G,J,'detalhe')
+for i,t in enumerate(['leio o nome','para saber','cada barra conta']):
+ put('lupa-nome',585+255*i,867,1,t,J,'nome-'+str(i))
+for i,t in enumerate(['quatro mais','mais dois','seis mais','mais um','sete sete']):
+ fim=['mais dois','seis mais','mais um','sete sete',P][i]
+ put('votos-conta-'+str(i),706,107,1,t,fim,'calculo-'+str(i),seca=True)
+gest(H,R,'apresentar',1.82,alvo='grafico')
+s('seta-cao',ob('M190 22H64V5L8 43L64 82V64H190Z',GOLD,5),198,88)
+put('seta-cao',765,320,1,at('ela conta',.55,2,True),None,'marca-cao',junto=True)
+gest(B,at('ela conta',.14,2,True),'apresentar',3.32,junto=True,alvo='coluna-cachorro')
+gest(H,P,'escuta',4.56,junto=True)
+put('lupa-nome',585,867,1,at('a do cachorro',.3),None,'acerto')
+finish('ideia',[('preferido','Uma escolha de animal por pessoa.'),('grafico','Debinha conta os votos usando um quadradinho por pessoa.'),('calculo-4','Os dois primeiros grupos têm seis votos. Com o voto do peixe são sete.'),('coluna-cachorro','Debinha aponta para a barra mais alta.')])
+
+# Com a chegada da vovó, uma pessoa a mais no gráfico de votos.
+pele='#edab7b'
+cabelo='#d1d2e5'
+avo=ring(140,141,131,'#ffe898')+ring(141,51,39,cabelo,4)+ring(140,141,97,cabelo,5)+ob('M69 142Q106 143 135 85Q156 126 210 141Q211 228 139 231Q68 228 69 142Z',pele,4)+ob('M70 249Q94 222 113 222Q141 260 166 222Q187 227 208 249Q140 290 70 249Z','#b375cd',4)
+avo+=arc('M75 153H207',NAVY,6)+''.join(ring(x,154,25,CREAM,4)+arc(f'M{x-10} 156q10 -15 20 0',NAVY,5)for x in [108,172])+arc('M125 195Q139 210 154 195','#9e4439',6)+d(71,183,8,WHITE)+d(209,183,8,WHITE)
+s('avo',avo+g(bicho(1),181,171,1.3),332,315)
+
+frutas=['maçã','banana','uva']
+cor=['#e23b3b','#ffd23f','#7d3cc8']
+def fruta(i):
+ if i==0:return ob('M50 25C4 -6 -10 83 37 92L50 89C93 112 113 0 50 25Z','#ed414f',4)+arc('M50 25Q49 9 57 5','#754421',7)+p('M56 20Q64 -2 85 8Q76 27 56 20',DARK)+arc('M25 40L23 49','#ffe5d3',7)
+ if i==1:return ob('M13 20Q9 76 84 90Q96 91 92 78Q47 66 35 19L30 9L19 7Z',GOLD,4)+arc('M22 26Q31 66 79 81','#fff2a0',7)+arc('M22 7L19 15','#794622',10)
+ return arc('M45 27L60 6',DARK,7)+p('M52 24Q68 1 87 14Q84 33 52 24',MINT)+''.join(ring(x,y,14,'#8e54dc',3)+d(x-6,y-5,4,'#d5a9ff')for x,y in [(36,29),(64,29),(22,51),(50,51),(78,51),(38,73),(64,73),(51,86)])
+def tela():
+ a=rect(6,6,1140,540,31,'#e9faf1',4)+rect(420,18,458,514,26,WHITE,3)
+ for j in range(8):
+  y=476-j*52
+  a+=arc(f'M486 {y}H861','#bbd2cf',3)+label(str(j),466,y+8,24,NAVY,31)
+ for i in range(3):
+  y=34+i*110
+  a+=rect(28,y,376,100,22,WHITE,3)+g(fruta(i),42,y+17,.66)+label(frutas[i],160,y+63,29,NAVY,102)+g(fruta(i),544+i*116,482,.39)
+ return a+rect(28,372,376,160,22,WHITE,3)
+s('tela-frutas',tela(),1152,552)
+for i,q in enumerate([5,3,3]):
+ for k in range(q,q+(3 if i==1 else 1)):
+  s(f'fruta-{i}-{k}',rect(4,4,88,k*52-8,11,cor[i],3),96,k*52)
+for i in [3,4,5]:s(f'fruta-num-{i}',label(str(i),38,60,61,NAVY,67),76,78)
+def soma(txt,v='?',nome='total'):
+ return label(nome,109,41,28,DARK,192)+(label(txt,131,110,39,NAVY,226) if txt else '')+label(v,303,112,68,NAVY,102)
+for i,t in enumerate(['','5 =','5 + 3 =','5 + 3 + 3 =','5 + 5 + 3 =']):s('soma-feira-'+str(i),soma(t,nome='total agora' if i==4 else 'total'),364,151)
+s('soma-antes',soma('5 + 3 + 3 =','11','total antes'),364,151)
+s('mais-fruta',b(0,0,86,72,17,'#008364')+label('+1',43,50,41,WHITE,72),86,72)
+s('visto-fruta',d(29,29,28,DARK)+arc('M14 29l9 10L44 18',WHITE,7),58,58)
+for n in [1,2]:s('recebe-'+str(n),rect(6,6,222,239,22,WHITE,4)+label('chegaram' if n==2 else 'falta',117,51,30,NAVY,185)+label(str(n),117,106,54,DARK,94)+''.join(g(fruta(1),116-n*48+i*96,116,.94)for i in range(n)),234,256)
+for j,t in enumerate([[8,11,13],[11,13,15]]):
+ s('respostas-'+str(j),label(['Qual é o total?','E o total agora?'][j],118,59,31,DARK,224)+''.join(rect(18,92+i*122,196,99,22,WHITE,4)+label(str(k),116,163+i*122,61,NAVY,170)for i,k in enumerate(t)),236,467)
+V='a vovó chegou';Q='qual barra';A='só a barra';M='agora é a sua vez';J=at('toque em cada barra',.26);N='na outra rodada';E='na tabela';F='confira a barra'
+r=inicia([act(H,229,144,1.14),act(B,1679,231,1.07,None,V)])
+grafico(None,M,False)
+put('avo',1426,289,1.12,V,'quando chega um','vovo',pulsar=['dela é o gato'])
+gest(H,Q,'pensar',3.65,junto=True)
+put('voto-1',1482,669,1,'ganha um quadradinho',M,'voto-vovo',mover=[move(at('ganha um quadradinho',.32),903,381,.88,130)])
+snd(at('ganha um quadradinho',1.19))
+put('total-bichos-7',884,56,1,V,'para oito','antes')
+put('total-bichos-8',884,56,1,'para oito',M,'depois')
+gest(H,'quando chega um','apresentar',2.6,alvo='coluna-gato')
+def palco(n,x,y,de,ate=None,key=None,**kw):
+ put(n,383+x,255+y,1,de,ate,key,**kw)
+def ponteiro(x,y,de,ate,key):
+ palco('dedo',x-52,y-5,de,ate,key,frente=True,seca=True)
+palco('tela-frutas',0,0,M,key='atividade',seca=True)
+shot('atividade',1.49,959,531,'com um gráfico',None,'detalhe')
+vezes=[J,'veja a conta','a conta se formar']
+vezes[2]=at('a conta se formar',.49)
+fim=['veja a conta',vezes[2],'some e escolha']
+mais=['toque no mais',at('uma vez para cada',.54)]
+for i,(q,t) in enumerate(zip([5,3,3],['maçã','banana e uva','uva'])):
+ x=516+116*i
+ palco(f'fruta-{i}-{q}',x,476-52*q,at(t),mais[0] if i==1 else None)
+ palco('fruta-num-'+str(q),217,44+i*110,at(t),mais[0] if i==1 else None,'tabela-'+str(i))
+ ponteiro(x+48,460-24*q,vezes[i],fim[i],'barra-'+str(i))
+ palco('visto-fruta',x+20,412-52*q,vezes[i],N,'contada-'+str(i))
+ palco('mais-fruta',306,48+i*110,E,None,'adicionar-'+str(i))
+palco('soma-feira-0',32,378,M,J,seca=True)
+for i,t in enumerate(vezes):
+ palco('soma-feira-'+str(i+1),32,378,t,vezes[i+1] if i<2 else N,seca=True)
+palco('respostas-0',892,36,'some e escolha',N)
+palco('soma-antes',32,378,N,mais[1],seca=True)
+palco('recebe-2',893,36,N,mais[0])
+palco('recebe-1',893,36,mais[0],mais[1],seca=True)
+ponteiro(682,352,'toque na barra',E,'seleciona-banana')
+palco('visto-fruta',652,256,'barra que vai crescer',mais[0],'escolhida')
+for i,t in enumerate(mais):
+ fim=mais[1] if i==0 else None
+ ponteiro(349,193,at('toque no mais',-.46) if not i else 'uma vez para cada',at('toque no mais',.59) if not i else 'banana que chegou','mais-'+str(i))
+ palco(f'fruta-1-{4+i}',632,476-52*(4+i),t,fim,seca=True)
+ palco('fruta-num-'+str(4+i),217,154,t,fim,'bananas-'+str(i),seca=True)
+ palco('visto-fruta',652,412-52*(4+i),t,fim,'confirma-'+str(i),seca=True)
+ snd(t,'clique',.13)
+palco('soma-feira-4',32,378,mais[1],seca=True)
+palco('respostas-1',892,36,F)
+finish('ideia-1',[('vovo','A avó escolhe o gato.'),('voto-vovo','Apenas a coluna do gato aumenta.'),('atividade','O gráfico das três frutas espelha o jogo.'),('seleciona-banana','Chegam duas bananas e a mão toca na barra amarela.'),('mais-1','O segundo toque no mais um atualiza o total a descobrir.')])
+
+# Na feira, cada desenho pertence a uma única caixa. A chave reúne as duas sem criar outra.
+s('mesa-feira',rect(30,320,840,92,22,'#b9663b')+b(44,332,800,19,9,'#e59e56')+rect(17,14,866,319,24,'#ffdf9a')+b(38,36,824,278,13,'#ffeecb')+arc('M450 22V315',NAVY,7)+''.join(d(x,369,9,GOLD)for x in [82,817]),900,426)
+s('ficha-feira',rect(9,9,888,297,31,WHITE)+arc('M25 103H876M25 195H876','#c7d6ef',5),910,317)
+for i,(k,q) in enumerate([('maçãs',5),('bananas',3),('todas as frutas',8)]):
+ s(f'linha-feira-{i}',label(k,303,66,56,NAVY,528)+label(str(q),726,67,69,NAVY,90),804,86)
+s('fita-total',b(1,1,843,90,28,'#ffdf7f'),847,94)
+s('soma-errada',rect(8,8,604,94,24,CREAM)+label('5 + 3 + 8 = 16 ?',307,78,67,NAVY,560),620,111)
+s('soma-certa',rect(8,8,604,94,24,'#a1efcf')+label('5 + 3 = 8',307,78,70,NAVY,558),620,111)
+s('juntar-frutas',arc('M8 11H89V226H11M9 102H89',DARK,10)+p('M5 226L48 204V248Z',DARK),104,258)
+s('risco-feira',arc('M5 7L140 76M5 76L140 7',RED,13),146,83)
+s('caixa-macas',''.join(g(fruta(0),x,y,1.28)for x,y in [(29,29),(154,29),(277,29),(89,165),(216,165)]),437,315)
+s('caixa-bananas',''.join(g(fruta(1),x,y,1.51)for x,y in [(46,28),(231,24),(135,151)]),437,315)
+O='cinco mais';Q='o que aconteceu';A=at('olhe a última',.24);T='a banca tem';E='explique com';F='cada fruta entra'
+r=inicia([act(H,229,144,1.14),act(D,1665,197,1.09)])
+r['tratamentoVoz']=dict(sha256='30129139cfd797891d10f0b917189aa73c2a971616937c8b918bacb075d04bc8',tempos=[[18.35,18.35],[19.21,18.58],[19.30,18.67],[19.34,18.78],[19.52,19.59],[20.03,20.03]],silenciar=[[40.70,40.99]])
+r['dialogos']=[dict(ator=D,fala='Cinco, mais três, mais oito: dezesseis frutas!',tomada='fala-dede-exp-mat-8')]
+put('mesa-feira',568,563,.87,None,None,'banca',seca=True)
+put('caixa-macas',577,568,.87,None,None,'macas',pulsar=[at('maçãs'),'a banca tem'])
+put('caixa-bananas',955,568,.87,None,None,'bananas',pulsar=[at('bananas')])
+put('ficha-feira',563,258,.87,'a tabela da banca',None,'tabela')
+put('fita-total',586,432,.87,A,None,'todas',pulsar=['já mostra','nome de cada linha'])
+for i,t in enumerate(['maçãs','bananas','todas as frutas']):
+ put('linha-feira-'+str(i),584,269+81*i,.87,at(t),None,'tipo-'+str(i),pulsar=[['cinco mais','três mais','mais oito'][i]])
+gest(H,'a tabela da banca','apresentar',1.72,alvo='banca')
+shot('tabela',1.35,954,561,'ele quis saber',O,'detalhe')
+gest(D,O,'apresentar',2.72,alvo='tabela')
+gest(H,Q,'escuta',3.37,junto=True)
+put('soma-errada',655,108,1,at('dezesseis frutas'),T,'engano')
+put('juntar-frutas',1255,296,.79,A,T,'junta')
+put('risco-feira',906,138,.68,'esse oito',T,'duas-vezes')
+shot('tabela',1.19,959,505,A,T,'detalhe')
+put('soma-certa',655,108,1,T,None,'correto')
+gest(D,'como a própria','apresentar',1.9,alvo='banca')
+gest(H,'antes de somar','apresentar',1.82,alvo='tabela')
+gest(H,E,'escuta',4.98,junto=True)
+gest(D,at(F,.32),'apresentar',1.57,alvo='correto')
+finish('conferir',[('banca','A banca contém cinco maçãs e três bananas.'),('engano','Dedé soma as três linhas da tabela.'),('junta','A chave mostra que o total representa as duas caixas.'),('correto','A fruta entra uma vez só na soma.')])

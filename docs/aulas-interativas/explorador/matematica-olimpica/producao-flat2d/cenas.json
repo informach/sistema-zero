@@ -3058,7 +3058,7 @@
       "clipe": "video-8-ideia",
       "aula": 8,
       "titulo": "O nome diz o que a barra conta",
-      "duracaoEstimadaS": 45,
+      "duracaoEstimadaS": 48,
       "elenco": ["helena", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -3075,7 +3075,7 @@
       ],
       "planos": [
         {
-          "ancora": "A Debinha fez uma pesquisa na família: qual é o seu bicho favorito?",
+          "ancora": "Oi!",
           "plano": "conjunto",
           "alvo": "cena"
         },
@@ -3097,19 +3097,19 @@
       ],
       "eventos": [
         {
-          "ancora": "A Debinha fez uma pesquisa na família: qual é o seu bicho favorito?",
+          "ancora": "Oi!",
           "alvo": "cena",
           "mecanismo": "aparecer",
           "detalhe": "Debinha à mesa com uma folha grande e lápis de cor. Helena à esquerda."
         },
         {
-          "ancora": "A Debinha fez uma pesquisa na família: qual é o seu bicho favorito?",
+          "ancora": "Oi!",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "curiosa"
         },
         {
-          "ancora": "A Debinha fez uma pesquisa na família: qual é o seu bicho favorito?",
+          "ancora": "Oi!",
           "alvo": "debinha-crianca",
           "pose": "sentado"
         },
@@ -3120,12 +3120,12 @@
           "detalhe": "Gráfico de colunas: cachorro com 4 quadradinhos, gato com 2, peixe com 1; o desenho e o nome de cada bicho embaixo da barra."
         },
         {
-          "ancora": "Quantas pessoas responderam à pesquisa?",
+          "ancora": "Quantas pessoas responderam à pesquisa da Debinha?",
           "alvo": "debinha-crianca",
           "pose": "pensar"
         },
         {
-          "ancora": "Quantas pessoas responderam à pesquisa?",
+          "ancora": "Quantas pessoas responderam à pesquisa da Debinha?",
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 3
@@ -3181,7 +3181,7 @@
       "clipe": "video-8-ideia-1",
       "aula": 8,
       "titulo": "Só muda a barra que mudou",
-      "duracaoEstimadaS": 54,
+      "duracaoEstimadaS": 72,
       "elenco": ["helena", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -3317,7 +3317,7 @@
       "clipe": "video-8-conferir",
       "aula": 8,
       "titulo": "Olho no engano: contar duas vezes",
-      "duracaoEstimadaS": 49,
+      "duracaoEstimadaS": 51,
       "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -3342,7 +3342,7 @@
           "alvo": "dede-crianca"
         },
         {
-          "ancora": "A linha das todas as frutas já junta as maçãs e as bananas.",
+          "ancora": "Olhe a última linha.",
           "plano": "detalhe",
           "alvo": "linha-todas"
         },
@@ -3410,7 +3410,7 @@
           "pose": "pensar"
         },
         {
-          "ancora": "A linha das todas as frutas já junta as maçãs e as bananas.",
+          "ancora": "Olhe a última linha.",
           "alvo": "linha-todas",
           "mecanismo": "contorno",
           "detalhe": "A linha \"todas\" se liga com setas às linhas das maçãs e das bananas."

@@ -177,3 +177,17 @@ Para repetir a prova de campo, abra uma **nova** prévia com a equipe e dois
 convidados fictícios. Confira estado, placar e reconexão dos três participantes
 após a troca de processo e depois do reinício. A evidência da execução original
 acima continua sendo de duas salas fechadas.
+
+O ensaio local com três jogadores identificou também uma falha na gravação da
+renovação. A sala ainda está em `recovering` quando o Members responde. O banco
+só aceitava a atualização em `lobby` e `running`. O dono da geração nova agora
+pode gravar a prova nessa fase enquanto a posse e a janela de recuperação
+estiverem válidas. A transição para a partida continua dependendo do diário.
+
+Após o ajuste, os três clientes locais voltaram aos seus lugares em 5,93 s no
+ensaio de queda depois da persistência e antes da confirmação da jogada. O
+placar voltou igual para todos e reenviar a operação não duplicou a coleta.
+O ensaio usou PostgreSQL, o motor, as conexões de jogo e a decisão do Members,
+com respostas simuladas do Auth e do editor. O teste permanente em
+`tests/db/room-recovery.test.ts` verifica a gravação pela nova instância e as
+recusas por dono incorreto, geração antiga ou posse vencida.

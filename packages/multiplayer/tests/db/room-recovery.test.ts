@@ -125,12 +125,27 @@ dbTest(
   'MP-24: a política de prévia persiste entre processos, sem promover uma sala comum',
   async () => {
     for (const teamPreview of [true, false]) {
-      const { rig, store, roomId, opened } = await setup(teamPreview ? { teamPreview: true } : {})
+      const { rig, store, roomId, opened, a } = await setup(
+        teamPreview ? { teamPreview: true } : {},
+      )
       expect(!!opened.teamPreview).toBe(teamPreview)
       advance(rig, limits.processLeaseMs + 1000)
-      const claim = await store(randomUUID()).claimRecovery(roomId, 1)
+      const b = store(randomUUID())
+      const claim = await b.claimRecovery(roomId, 1)
       if (claim.kind !== 'claimed') throw new Error(claim.kind)
       expect(!!claim.opened.teamPreview).toBe(teamPreview)
+      const renewed = {
+        policyVersion: teamPreview ? 3 : 1,
+        rightsEpoch: 0,
+        accessEnd: new Date(rig.clock.now().getTime() + 900_000),
+        recheckAt: new Date(rig.clock.now().getTime() + 300_000),
+      }
+      expect(await a.extendAccess(roomId, 2, renewed)).toBe(false)
+      expect(await b.extendAccess(roomId, 1, renewed)).toBe(false)
+      expect(await b.extendAccess(roomId, 2, renewed)).toBe(true)
+      expect((await room(rig, roomId)).status).toBe('recovering')
+      advance(rig, limits.processLeaseMs + 1)
+      expect(await b.extendAccess(roomId, 2, renewed)).toBe(false)
     }
   },
   30_000,
