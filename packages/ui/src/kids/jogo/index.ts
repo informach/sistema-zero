@@ -41,6 +41,7 @@ export {
   Visor,
 } from './prova'
 export { FiguraParaRiscar, PapelDeDesenho, type Risco } from './rabisco'
+export { RespostaAVista } from './resposta-a-vista'
 export {
   type ApoioDoJogo,
   BarraDoJogo,

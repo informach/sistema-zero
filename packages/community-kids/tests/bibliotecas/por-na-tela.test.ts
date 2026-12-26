@@ -29,3 +29,18 @@ test('o que sobrou sai e o que mudou de tipo é trocado', () => {
   porNaTela(raiz, '<p>um</p><h3>dois</h3>')
   expect(raiz.innerHTML).toBe('<p>um</p><h3>dois</h3>')
 })
+
+test('a resposta nova do balão vem para a vista; o resto da tela trocar não move nada', () => {
+  const jogo = (resposta: string, palco: string) =>
+    `<div class="kz-jogo__corpo"><div class="kz-balao"><div class="kz-balao__caixa"><div role="status">${resposta}</div></div></div><p>${palco}</p></div>`
+  const raiz = tela(jogo('', 'um'))
+  let vezes = 0
+  const caixa = raiz.querySelector('.kz-balao__caixa')
+  if (caixa) caixa.scrollIntoView = () => void vezes++
+  porNaTela(raiz, jogo('', 'dois'))
+  expect(vezes).toBe(0)
+  porNaTela(raiz, jogo('Conte de novo.', 'dois'))
+  expect(vezes).toBe(1)
+  porNaTela(raiz, jogo('Conte de novo.', 'três'))
+  expect(vezes).toBe(1)
+})

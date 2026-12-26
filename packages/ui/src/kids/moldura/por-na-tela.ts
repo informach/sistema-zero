@@ -1,12 +1,17 @@
+import { mostrarBalao, respostaNoBalao } from '../jogo/balao-a-vista'
+
 /**
  * Põe um texto novo no lugar do antigo trocando só o que mudou. Quem está com o foco continua com
  * ele, o leitor de tela ouve a resposta nova e o palco (`data-fica`) nem é tocado: as peças que a
- * pessoa mexeu seguem onde estão.
+ * pessoa mexeu seguem onde estão. A resposta nova do balão vem para a vista.
  */
 export function porNaTela(raiz: Element, html: string) {
   const molde = raiz.ownerDocument.createElement('template')
   molde.innerHTML = html
+  const antes = respostaNoBalao(raiz)
   trocarFilhos(raiz, molde.content)
+  const agora = respostaNoBalao(raiz)
+  if (agora && agora !== antes) mostrarBalao(raiz)
 }
 
 const mesmoTipo = (velho: Node, novo: Node) =>

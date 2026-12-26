@@ -3048,6 +3048,9 @@
     font-weight: 900;
     font-size: calc(var(--fx-texto) * 1.1);
     line-height: 1.28;
+    /* Trazido à vista, ele para embaixo do alto e em cima da barra do app. */
+    scroll-margin-block: calc(var(--kids-topo, 0px) + 0.75rem)
+      calc(var(--kids-barra, 0px) + 0.75rem);
   }
   /* A dica, o certo e o quase entram embaixo da pergunta, dentro do mesmo balão. */
   .kz-balao__texto {

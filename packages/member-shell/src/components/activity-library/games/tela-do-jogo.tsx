@@ -7,6 +7,7 @@ import {
   type LugarDoPalco,
   Palco,
   PeDoJogo,
+  RespostaAVista,
   TelaDoJogo,
 } from '@sistemazero/ui/kids/jogo'
 import { ArrowLeft, ArrowRight, Eye, Pause, Play, RotateCcw } from 'lucide-react'
@@ -92,9 +93,17 @@ export function BalaoDaRodada({
       setDemorou(false)
     }
   }, [tela.conferindo])
-  if (!demorou) return <Balao {...balao} />
-  const texto = 'Estou conferindo.'
-  return <Balao {...balao} pose="thinking" ouvir={[texto]} resposta={{ texto }} />
+  const espera = 'Estou conferindo.'
+  const dita = demorou ? espera : balao.resposta?.texto
+  return (
+    <>
+      <Balao
+        {...balao}
+        {...(demorou && { pose: 'thinking', ouvir: [espera], resposta: { texto: espera } })}
+      />
+      <RespostaAVista texto={typeof dita === 'string' ? dita : null} />
+    </>
+  )
 }
 
 const menosMovimento = () =>

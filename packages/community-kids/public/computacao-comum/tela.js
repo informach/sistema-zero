@@ -498,10 +498,10 @@ function focar(antes) {
   if (el?.closest('.arena')) el.scrollIntoView({ block: 'nearest' })
 }
 
-/** As peças crescem na tela grande e encolhem até caber; depois disso, quem rola é o palco. */
-function encaixar(a) {
-  // No tablet em pé quem toca é o dedo: a peça encolhe menos.
-  const menor = innerWidth < innerHeight ? 0.9 : 0.8
+/** As peças crescem na tela grande e encolhem até caber. Devolve quanto ainda passa da altura. */
+function encaixar(a, menor, lado = false) {
+  if (lado) a.dataset.lado = 'sim'
+  else delete a.dataset.lado
   let z = Math.min(1.3, Math.max(1, Math.min(a.clientWidth / 1100, a.clientHeight / 540)))
   a.style.setProperty('--fit', z)
   for (let i = 0; i < 6 && z > menor && a.scrollHeight > a.clientHeight + 1; i++) {
@@ -514,25 +514,39 @@ function encaixar(a) {
 const apertadas = (a) =>
   [...a.querySelectorAll(':scope > *, button')].filter((e) => e.scrollWidth > e.clientWidth + 1)
     .length
-/** No tablet o plano fica embaixo do brinquedo. Quando os dois não cabem assim, vão lado a lado. */
+/** Os jeitos de caber no tablet em pé, do melhor para o último: a menor peça e se vai lado a lado. */
+const JEITOS = [
+  [0.9, false],
+  [0.9, true],
+  [0.8, false],
+  [0.8, true],
+]
+let jeito = { onde: '', qual: 0 }
+/** O que não couber de jeito nenhum rola dentro do palco. */
 function fit() {
   const a = palco.querySelector('.arena')
   if (!a?.clientHeight) return
-  delete a.dataset.lado
-  const sobra = encaixar(a)
-  if (sobra <= 4 || innerWidth < 640 || innerWidth > innerHeight) return
-  const antes = apertadas(a)
-  a.dataset.lado = 'sim'
-  if (encaixar(a) < sobra && apertadas(a) <= antes) return
-  delete a.dataset.lado
-  encaixar(a)
+  if (innerWidth < 640 || innerWidth > innerHeight)
+    return encaixar(a, innerWidth < innerHeight ? 0.9 : 0.8)
+  // Na mesma rodada a arrumação só muda quando deixa de caber.
+  const onde = [id, r, innerWidth, innerHeight].join()
+  if (jeito.onde !== onde) jeito = { onde, qual: 0 }
+  if (encaixar(a, ...JEITOS[jeito.qual]) <= 4) return
+  let menosSobra = Infinity,
+    aperto = Infinity
+  for (const [qual, medidas] of JEITOS.entries()) {
+    const sobra = encaixar(a, ...medidas),
+      agora = apertadas(a)
+    if (!qual) aperto = agora
+    if (agora > aperto || sobra >= menosSobra) continue
+    menosSobra = sobra
+    jeito.qual = qual
+    if (sobra <= 4) return
+  }
+  encaixar(a, ...JEITOS[jeito.qual])
 }
 window.addEventListener('resize', fit)
 
-/** No celular o botão do pé responde num balão que ficou lá em cima. */
-function mostrarBalao() {
-  root.querySelector('.kz-balao__caixa')?.scrollIntoView({ block: 'nearest' })
-}
 function tell(t, kind = 'tip', mark = '') {
   say = t
   tone = kind
@@ -666,6 +680,7 @@ function recomecar() {
     acao: { nome: 'Desfazer', liga: { 'data-go': 'back' } },
   }
   pintar()
+  moldura.mostrar(root)
   if (data.auto) speak(aviso.texto)
 }
 /** Um toque numa peça do palco. */
@@ -729,13 +744,14 @@ function act(cmd) {
     s.helped = true
     persist()
     tell(k === 'hint' ? nivel.dica() : exemplo(), 'tip', bad)
-    return mostrarBalao()
+    // A mesma dica pedida outra vez não muda o balão, mas a criança quer vê-lo.
+    return moldura.mostrar(root)
   }
   if (k === 'check') {
     aviso = null
     if (!ready()) {
       tell(falta(), 'info')
-      return mostrarBalao()
+      return moldura.mostrar(root)
     }
     delete s.feedback
     return check()

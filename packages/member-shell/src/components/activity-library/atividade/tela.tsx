@@ -10,6 +10,7 @@ import {
   type EtapaNaBarra,
   Etapas,
   PeDoJogo,
+  RespostaAVista,
   TelaDoJogo,
 } from '@sistemazero/ui/kids/jogo'
 import {
@@ -166,17 +167,20 @@ export function TelaDaAtividade({
       aria-label={antes ?? 'Atividade'}
       barra={moldura.barra}
       fala={
-        <Balao
-          largo
-          pose={dita?.tipo === 'certa' ? 'happy' : pose}
-          antes={antes}
-          ouvir={[...(dita ? [dita.texto] : []), ...lida]}
-          resposta={dita}
-        >
-          <span className="whitespace-pre-line" data-activity-guidance>
-            {fala}
-          </span>
-        </Balao>
+        <>
+          <Balao
+            largo
+            pose={dita?.tipo === 'certa' ? 'happy' : pose}
+            antes={antes}
+            ouvir={[...(dita ? [dita.texto] : []), ...lida]}
+            resposta={dita}
+          >
+            <span className="whitespace-pre-line" data-activity-guidance>
+              {fala}
+            </span>
+          </Balao>
+          <RespostaAVista texto={dita?.texto ?? null} />
+        </>
       }
       pe={
         <PeDoJogo dica={dica} acao={moldura.adiante ?? acao}>
