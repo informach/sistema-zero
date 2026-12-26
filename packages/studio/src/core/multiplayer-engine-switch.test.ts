@@ -226,6 +226,25 @@ describe('a troca de motor leva o registro com um mapa explícito', () => {
   })
 })
 
+describe('a versão nova do mesmo motor', () => {
+  test('troca só a versão: os nomes do próprio motor ficam, com as regras e o mesmo hash', async () => {
+    const adventure = await recordWith(javascript, 'game-2d-advanced', (rules) =>
+      withPiece(rules, 'aventura-moeda'),
+    )
+    const older = await assertMultiplayerRecord({
+      ...adventure,
+      engine: { ...adventure.engine, engineVersion: '0.1.0' },
+    })
+    const plan = await switched(withEngine(javascript, 'game-2d-advanced', older))
+    const next = plan.record
+    if (next.version !== 2) throw new Error('versão 2')
+    expect(next.engine.engineVersion).toBe(versionOf('game-2d-advanced'))
+    expect(Object.values(next.engineSwitch.removed).flat()).toEqual([])
+    expect(next.engineSwitch.ids.entities).toContainEqual(['aventura-moeda', 'aventura-moeda'])
+    expect(next.rulesHash).toBe(older.rulesHash!)
+  })
+})
+
 describe('o que não tem par é recusado com o lugar e o que trocar', () => {
   test('de 2D para 3D: as regras são 2D e o motor novo é 3D', async () => {
     for (const engineId of ['game-3d', 'game-3d-advanced', 'world-3d']) {

@@ -275,7 +275,8 @@ export async function planMultiplayerEngineSwitch(
           ;(removed[category] as (string | number)[]).push(id)
           continue
         }
-        if (category !== 'instances' && owned(target.engineId, id as string))
+        // Só a versão mudou: os nomes reservados são do próprio motor e ficam.
+        if (leaving !== null && category !== 'instances' && owned(target.engineId, id as string))
           problems.push({
             path: `$.multiplayer.rules.${category}.${id}`,
             message: `${PART_NAMES[category]} "${id}", nas regras da partida em ${BEHAVIOR_AREA_LABELS.molds}, usa um nome que o ${targetName} guarda para ${ENGINE_OWNED_PURPOSE[target.engineId]}. Troque esse nome nas regras e confira as regras de novo. ${NOTHING_CHANGED}`,
