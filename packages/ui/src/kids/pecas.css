@@ -7825,6 +7825,18 @@
     list-style: none;
     text-align: start;
   }
+  /* Duas por linha quando cabem: os cartões da abertura da prova. */
+  .kz-lista--em-par {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, max(15rem, 40%)), 1fr));
+  }
+  .kz-lista--em-par > li,
+  .kz-lista--em-par .kz-item {
+    height: 100%;
+  }
+  .kz-lista--em-par .kz-item {
+    align-items: flex-start;
+  }
   .kz-lista--juntas {
     gap: calc(var(--fx-vao) * 0.4);
   }
@@ -8770,21 +8782,23 @@
   }
 
   /* ── Uma atividade em etapas: a ficha, a barra e o que cada etapa mostra ── */
-  .kz-etapas,
+  .kz-etapas-na-barra,
   .kz-ficha__etapas,
   .kz-conferencia {
     margin: 0;
     padding: 0;
     list-style: none;
   }
-  .kz-etapas {
+  .kz-etapas-na-barra {
     display: flex;
-    flex-wrap: wrap;
     align-items: center;
     justify-content: center;
     gap: 4px calc(var(--fx-vao) * 0.3);
   }
-  .kz-etapas__uma {
+  .kz-etapas-na-barra[data-muitas] {
+    gap: 4px 0;
+  }
+  .kz-etapas-na-barra__uma {
     --kz-lado: calc(var(--fx-ladrilho) * 0.9);
     display: flex;
     align-items: center;
@@ -8802,11 +8816,11 @@
     cursor: pointer;
     touch-action: manipulation;
   }
-  .kz-etapas__uma:disabled {
+  .kz-etapas-na-barra__uma:disabled {
     cursor: default;
   }
   :is([data-band="faisca"], [data-band="explorador"], [data-muitas])
-    .kz-etapas__uma:not([aria-current])
+    .kz-etapas-na-barra__uma:not([aria-current])
     > span:last-child {
     display: none;
   }
@@ -8824,7 +8838,9 @@
     grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
   }
   .kz-ficha__carta > .kz-palco {
-    align-self: stretch;
+    width: 100%;
+    height: auto;
+    min-width: 0;
     min-height: 0;
     aspect-ratio: 16 / 10;
     box-shadow: none;
@@ -8892,7 +8908,7 @@
   }
   .kz-conferencia > li {
     display: flex;
-    align-items: flex-start;
+    align-items: center;
     gap: 0.7em;
   }
   .kz-conferencia b,
@@ -8900,6 +8916,20 @@
     display: block;
   }
 
+  /* As etapas têm palavra: sem lugar ao lado da placa, descem para uma linha só delas. */
+  @container kz-jogo (width < 64rem) {
+    .kz-barra--do-jogo:has(.kz-etapas-na-barra) {
+      flex-wrap: wrap;
+    }
+    .kz-barra__meio:has(.kz-etapas-na-barra) {
+      flex: 1 1 100%;
+      order: 1;
+      min-width: 0;
+    }
+    .kz-etapas-na-barra {
+      flex-wrap: wrap;
+    }
+  }
   @container kz-jogo (width < 56.25rem) {
     .kz-ficha__carta[data-com-figura],
     .kz-jogo-ao-lado {
@@ -8910,7 +8940,7 @@
     }
   }
   @container kz-jogo (width < 40rem) {
-    .kz-etapas__uma:not([aria-current]) > span:last-child {
+    .kz-etapas-na-barra__uma:not([aria-current]) > span:last-child {
       display: none;
     }
   }
