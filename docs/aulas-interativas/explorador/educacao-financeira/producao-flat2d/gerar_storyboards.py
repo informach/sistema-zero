@@ -206,9 +206,9 @@ AULAS = {
             L('Três do lanche e duas do suco: cinco!', 'superior', 'As três acendem, depois as duas, e as cinco ficam juntas.', 'Helena `contar-dedos`, expressão `satisfeita`', 'fichas da carteira', 'conferir', 'ficha', 'contar', pose='contar-dedos', plano_alvo='folha'),
             L('têm um nome: saldo', 'superior', 'Contorno nas fichas que ficaram na carteira, sem número.', 'Helena `apontar-d`, expressão `atencao`', 'colunas', 'nomear a ideia', 'carteira', 'contorno progressivo', pose='apontar-d', plano_alvo='folha'),
             L('Na volta, Dedé viu um caderno na vitrine', 'conjunto', 'O caderno aparece na vitrine, sem preço à vista; Dedé olha a carteira.', 'Dedé `pensar`, expressão `curiosa`', 'folha', 'para que serve o saldo', 'caderno', 'aparecer'),
-            L('Agora é a sua vez!', 'superior', 'As oito fichas voltam à carteira; o lanche e o suco esperam na coluna do que saiu.', 'Helena `apresentar`, expressão `satisfeita`, olhando para a câmera', 'tudo', 'passar a vez', 'folha-colunas', 'troca de estado', pose='apresentar', plano_alvo='folha'),
+            L('Agora é a sua vez!', 'superior', 'A capa e a bola aparecem. Depois, as oito fichas ficam do lado do saldo. Por fim, os três cartões ficam sobre os grupos Saldo, Receita e Despesa.', 'Helena `apresentar`, expressão `satisfeita`, olhando para a câmera', 'tudo', 'passar a vez', 'folha-colunas', 'troca de estado', pose='apresentar', plano_alvo='folha'),
         ],
-        termina='As oito fichas de volta à carteira, o lanche e o suco desenhados na coluna do que saiu.'),
+        termina='Os cartões e os três grupos vazios.'),
     }),
 4: dict(
     objetivo='Comparar o preço com tudo junto e prever quando uma meta de poupança fica pronta.',

@@ -1,6 +1,6 @@
 # Educação financeira · Explorador · produção em flat 2D
 
-Quarenta e dois clipes em dezenove aulas (as aulas 2, 9, 15 e 16 têm três; as outras, dois), animados no EdiSVG e montados no EdiAula, seguindo o contrato de [STORYBOARD-EDISVG.md](../../../../propostas/aulas-animadas-2026-12-21/STORYBOARD-EDISVG.md) e a [proposta de aulas animadas](../../../../propostas/aulas-animadas-2026-12-21/index.html). Duração estimada pela fala: 2801 s no total, de 52 a 95 s por clipe, já com 3 a 7 s de pausas de participação em cada um.
+Quarenta e dois clipes em dezenove aulas (as aulas 2, 9, 15 e 16 têm três; as outras, dois), animados no EdiSVG e montados no EdiAula, seguindo o contrato de [STORYBOARD-EDISVG.md](../../../../propostas/aulas-animadas-2026-12-21/STORYBOARD-EDISVG.md) e a [proposta de aulas animadas](../../../../propostas/aulas-animadas-2026-12-21/index.html). Para consultar a duração estimada com as pausas de participação, rode `python -B conferir.py` nesta pasta. O tempo final depende da interpretação e da montagem das vozes.
 
 | Arquivo | Para que serve |
 | --- | --- |

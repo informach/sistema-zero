@@ -142,13 +142,13 @@ Chegaram 8 fichas. O lanche custou 3 e o suco, mais 2. De um lado, Saldo. Do out
 
 Sim, sobra 1 ou Não, falta 1.
 
-Passe o lanche e o suco para os gastos.
+Toque nas fichas que pagam o lanche e o suco.
 
 Uma compra de cada vez. Leia o preço de cada uma.
 
 Compare o saldo com o preço do caderno.
 
-Dedé anotou o que entrou e o que saiu. As fichas mudaram de coluna, uma de cada vez. Toque numa ficha para mudar de lado.
+Dedé anotou o que entrou e o que saiu. Toque numa ficha do saldo para passar aos gastos. Outro toque traz a ficha de volta.
 
 As duas compras contam. Junte o lanche e o suco nos gastos.
 

@@ -25,3 +25,10 @@ Os roteiros e os storyboards contêm 42 clipes. Os 19 manifestos levam a 47 desa
 - Na leitura da etiqueta, R e cifrão aparecem separados e depois juntos. A vírgula distingue os reais dos centavos. O preço da bala tem zero reais. A atividade reaproveita a arte dos grupos e das etiquetas em seis cartões. Testei as três etapas em celular, incluindo tentativa incorreta, correção de grupo, devolução de ficha e conclusão.
 - Para reproduzir a arte e as receitas, rode `python -B scripts/cursos/estudio/moedas_explorador.py` e formate as receitas com Biome. Os arquivos compartilhados da Vila precisam estar no checkout. Rode `explorador-moedas.spec.ts` e `explorador-troca.spec.ts` juntos se alterar as dimensões dos cartões.
 - O arquivo final tem 195,4 s a 30 fps, −18,5 LUFS e pico de −2,6 dBTP. Cortes de 3,25 e 3,17 s. Conferi a narração nas duas passagens e no final, os 137 quadros de diálogo e a reabertura de um EdAula com três EdSVG.
+
+## 3 · Escolher e anotar
+
+- A Debinha quer a bola. A nuvem e a chuva mostram por que a capa precisa vir antes. Na atividade, a nuvem substitui a figura que já mostrava a criança com a solução. A rodada de pagamento agora pede que a criança toque nas moedas.
+- Na folha de orçamento as oito fichas recebidas continuam registradas enquanto a carteira muda. As compras de três e duas fichas entram na coluna das despesas. A criança tem tempo para contar o que sobrou antes da conferência. O convite final antecipa as três ações da prática.
+- Testei os três desafios em tela de 390 × 844 com erros, correção e conclusão em `explorador-escolhas.spec.ts`. Os 23 testes de regras e gestos passaram. Para reproduzir os desenhos e as receitas, rode `python -B scripts/cursos/estudio/escolhas_explorador.py` e formate as duas receitas com Biome. O ajuste da voz de Helena depende da tomada indicada no arquivo.
+- O MP4 de 141,17 s a 30 fps tem 3,28 s de silêncio no corte, −18,4 LUFS e pico de −2,5 dBTP. Conferi a transição, o final e a animação dos 113 quadros de diálogo com Debinha e Zappy. Reabri o EdAula e os dois EdSVG.

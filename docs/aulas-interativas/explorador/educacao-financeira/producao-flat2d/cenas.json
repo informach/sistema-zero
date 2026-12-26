@@ -1217,7 +1217,7 @@
     {
       "clipe": "olitef-explorador-fundamentos-a03-p02",
       "aula": 3,
-      "duracaoEstimadaS": 71,
+      "duracaoEstimadaS": 83,
       "elenco": ["helena", "dede-crianca", "zappy"],
       "cenario": "folha-colunas",
       "objetos": [
@@ -1357,7 +1357,7 @@
           "ancora": "Agora é a sua vez!",
           "alvo": "folha-colunas",
           "mecanismo": "troca de estado",
-          "detalhe": "As oito fichas voltam à carteira; o lanche e o suco esperam na coluna do que saiu."
+          "detalhe": "A capa e a bola aparecem. Depois, as oito fichas ficam do lado do saldo. Por fim, os três cartões ficam sobre os grupos Saldo, Receita e Despesa."
         },
         {
           "ancora": "Agora é a sua vez!",
@@ -1366,7 +1366,7 @@
           "expressao": "satisfeita"
         }
       ],
-      "terminaEm": "As oito fichas de volta à carteira, o lanche e o suco desenhados na coluna do que saiu."
+      "terminaEm": "Os cartões e os três grupos vazios."
     },
     {
       "clipe": "olitef-explorador-fundamentos-a04-p01",
