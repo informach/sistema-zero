@@ -4,6 +4,7 @@ import { createKitWindow } from '../../src/official-extensions/multiplayer/adapt
 import { WORLD_3D_PRESENTATION } from '../../src/official-extensions/multiplayer/adapters/world3dPresentation'
 import { createWorld3dRuntimeBridge } from '../../src/official-extensions/multiplayer/adapters/world3dRuntimeBridge'
 import { simulatorControls } from '../../src/official-extensions/multiplayer/simulator/rulesControls'
+import { world3dPhotoMeasure } from '../../src/official-extensions/world-3d/multiplayerField'
 import {
   compileWorld3dMap,
   isWorld3dMapDefinition,
@@ -17,6 +18,8 @@ export async function createWorldPresentation(
   runtime?: string,
 ): Promise<HarnessPresentation> {
   const window = createKitWindow({ source: WORLD_FAMILY_SOURCE, runtime })
+  // A medida do script da foto (lote D): a grade do chão, antes do código da criança.
+  const measure = world3dPhotoMeasure(window.api)
   await window.run()
   await window.loaded()
   const baseline = window.listenerCount()
@@ -30,7 +33,9 @@ export async function createWorldPresentation(
     entity.definitionId.startsWith('terreno-'),
   )
   if (!ground) throw new Error('The compiled world has no terrain.')
-  const mapped = await compileWorld3dMap(photo, { firstEntityId: ground.entityId })
+  const mapped = await compileWorld3dMap(measure.finish(photo.map), {
+    firstEntityId: ground.entityId,
+  })
   if (!mapped.ok) throw new Error(JSON.stringify(mapped.issues))
   const expectedPhoto = canonicalJson(photo)
   const controls = simulatorControls(rules)

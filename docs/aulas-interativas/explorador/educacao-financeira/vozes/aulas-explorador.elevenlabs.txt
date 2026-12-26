@@ -540,11 +540,11 @@ Um número conta produção. O outro conta preços. Um responde pelo outro?
 
 Cada número responde a uma pergunta. O PIB fala do que foi produzido, e quem acompanha a cesta de preços é o IPCA.
 
-Debinha tinha 3 fichas e depositou mais 2. Não houve rendimento. De um lado, Saldo de antes. Do outro, Depósito novo.
+Debinha tinha 3 fichas e depositou mais 2. Não houve rendimento. De um lado, Fichas juntas. Do outro, Depósito novo.
 
-De um depósito ou De um rendimento.
+Amanhã, Debinha traz outra ficha de casa. De um depósito ou De um rendimento.
 
-Passe para o depósito só as fichas que Debinha trouxe.
+Passe para Depósito novo só as fichas que Debinha trouxe. Depois, toque em Conferir.
 
 As três de antes já estavam no cofrinho.
 
@@ -570,7 +570,7 @@ Amanhã. Caixa A, Abre. Caixa B, Fechada.
 
 Dia 5. Caixa A, Abre. Caixa B, Abre. Qual caixa tem mais liquidez? Caixa B ou Caixa A.
 
-Avance os dias e ache a caixa que abre amanhã.
+Toque em Amanhã e depois em Dia 5. Quando cada caixa abre?
 
 Compare as duas linhas: qual abre antes?
 
@@ -586,11 +586,11 @@ Confira cada caixa no dia 5.
 
 A caixa A tem mais liquidez, porque abre logo. No dia cinco, as duas servem. Antes de guardar, pense no dia em que vai usar.
 
-Reserva de emergência é o dinheiro guardado para as surpresas. Cartões. Conserto da bicicleta, Passeio já marcado, Conserto do telhado. Grupos. Plano com dia marcado, Reserva de emergência.
+Um gasto imprevisto pega a gente de surpresa. Cartões. Pneu furou de repente, Passeio já marcado, Surgiu uma goteira. Grupos. Plano com dia marcado, Reserva de emergência.
 
 Na que só abre em 10 anos ou Na que abre logo.
 
-Separe as surpresas do plano que já tem dia.
+Toque num cartão e depois no grupo. É um plano ou um imprevisto?
 
 Surpresa é o que ninguém marcou no calendário.
 
@@ -1276,9 +1276,11 @@ Só B
 
 As duas
 
+Pneu furou de repente
+
 Passeio já marcado
 
-Conserto do telhado
+Surgiu uma goteira
 
 Na que só abre em 10 anos
 

@@ -58,6 +58,7 @@ impl Program {
             b::CollisionAsset::CapsuleCollisionAsset(v) => &v.id,
             b::CollisionAsset::ConvexCollisionAsset(v) => &v.id,
             b::CollisionAsset::HeightfieldCollisionAsset(v) => &v.id,
+            b::CollisionAsset::PackedHeightfieldCollisionAsset(v) => &v.id,
         })?;
         let mut pool_ids = BTreeSet::new();
         let mut reservations = BTreeMap::new();
@@ -534,6 +535,7 @@ impl Program {
                         || !matches!(
                             self.asset(id)?,
                             b::CollisionAsset::HeightfieldCollisionAsset(_)
+                                | b::CollisionAsset::PackedHeightfieldCollisionAsset(_)
                         ),
                 )?;
                 geometry = geometry.saturating_add(

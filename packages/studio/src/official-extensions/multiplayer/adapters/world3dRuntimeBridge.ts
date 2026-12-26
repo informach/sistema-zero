@@ -521,24 +521,38 @@ export function createWorld3dRuntimeBridge(options: World3dBridgeOptions): World
     if (!result.ok) return
     const photo = result.map
     const field = map.assets[0]
+    // O chão em placas (lote D) leva as 65 x 65 amostras da foto para esta conferência; o chão de
+    // uma placa só confere contra a própria placa (linhas ao longo de x).
+    const check = map.terrainCheck
     let same =
-      field?.kind === 'heightfield' &&
+      (check !== undefined || field?.kind === 'heightfield') &&
       photo.worldSize === map.worldSize &&
       photo.bounds.minX === map.bounds.minX &&
       photo.bounds.maxX === map.bounds.maxX &&
       photo.bounds.minZ === map.bounds.minZ &&
       photo.bounds.maxZ === map.bounds.maxZ &&
-      field.rows === photo.terrain.columns &&
-      field.columns === photo.terrain.rows
+      (check
+        ? check.rows === photo.terrain.rows && check.columns === photo.terrain.columns
+        : field?.kind === 'heightfield' &&
+          field.rows === photo.terrain.columns &&
+          field.columns === photo.terrain.rows)
     // Uma folga do tamanho do arredondamento da foto: o mapa pode ter sido medido noutro motor
     // de JavaScript (o Bun publica, o navegador confere) e um último dígito pode cair diferente.
     const near = (a: number | undefined, b: number | undefined, slack: number) =>
       typeof a === 'number' && typeof b === 'number' && Math.abs(a - b) <= slack
-    if (same && field?.kind === 'heightfield') {
+    if (same) {
       const { rows, columns, heights } = photo.terrain
       for (let x = 0; x < columns && same; x++)
         for (let z = 0; z < rows && same; z++)
-          same = near(field.heights[x * rows + z], heights[z * columns + x], 0.0101)
+          same = near(
+            check
+              ? check.heights[z * columns + x]
+              : field?.kind === 'heightfield'
+                ? field.heights[x * rows + z]
+                : undefined,
+            heights[z * columns + x],
+            0.0101,
+          )
     }
     // O mesmo terreno com uma árvore mudada de lugar é outro mundo.
     same &&= photo.colliders.length === map.colliders.length

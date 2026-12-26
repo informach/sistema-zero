@@ -16,7 +16,55 @@ pub fn estimated_asset_bytes(program: &Program, id: &str) -> Result<usize> {
             b::limits::HEIGHTFIELD_GEOMETRY_BASE_BYTES
                 + v.heights.len() * b::limits::HEIGHTFIELD_GEOMETRY_SAMPLE_BYTES
         }
+        // O mesmo custo do heightfield: as amostras são as mesmas, só o texto é outro.
+        b::CollisionAsset::PackedHeightfieldCollisionAsset(v) => {
+            b::limits::HEIGHTFIELD_GEOMETRY_BASE_BYTES
+                + (v.rows as usize) * (v.columns as usize)
+                    * b::limits::HEIGHTFIELD_GEOMETRY_SAMPLE_BYTES
+        }
     })
+}
+/// As alturas do heightfield empacotado (lote D): milímetros inteiros separados por vírgula, na
+/// ordem das amostras do heightfield. Só a forma canônica de cada inteiro (sem `+`, sem zero à
+/// esquerda, sem `-0`), exatamente `count` valores e cada um até 10⁹ mm, a régua do Core
+/// (`core/src/multiplayer/packed-heightfield.ts`).
+pub fn packed_heights(text: &str, count: usize) -> Result<Vec<f64>> {
+    let mut heights = Vec::with_capacity(count);
+    for token in text.split(',') {
+        ensure(heights.len() < count)?;
+        let value: i64 = token.parse().map_err(|_| Error::Invalid)?;
+        ensure(value.abs() <= 1_000_000_000 && value.to_string() == token)?;
+        heights.push(value as f64 / 1000.0);
+    }
+    ensure(heights.len() == count)?;
+    Ok(heights)
+}
+fn heightfield3d(
+    rows: u32,
+    columns: u32,
+    scale: &[f64; 3],
+    heights: &[f64],
+) -> Result<rapier3d::prelude::ColliderBuilder> {
+    use rapier3d::prelude::*;
+    let minimum = 1.0 / b::limits::COLLISION_EXTENT_SCALE as f64;
+    ensure(
+        rows >= 2
+            && columns >= 2
+            && (rows as usize) * (columns as usize) == heights.len()
+            && scale.iter().all(|v| *v >= minimum)
+            && heights.iter().all(|height| {
+                (height * scale[1]).abs() <= b::limits::MAX_NUMERIC_MAGNITUDE as f64
+            }),
+    )?;
+    let samples = rapier3d::parry::utils::Array2::new(
+        rows as usize,
+        columns as usize,
+        heights.iter().map(|v| *v as f32).collect(),
+    );
+    Ok(ColliderBuilder::heightfield(
+        samples,
+        Vector::new(scale[0] as f32, scale[1] as f32, scale[2] as f32),
+    ))
 }
 pub fn collider2d(program: &Program, id: &str) -> Result<rapier2d::prelude::ColliderBuilder> {
     use rapier2d::prelude::*;
@@ -43,7 +91,8 @@ pub fn collider2d(program: &Program, id: &str) -> Result<rapier2d::prelude::Coll
                 .collect::<Vec<_>>();
             ColliderBuilder::convex_hull(&points).ok_or(Error::Invalid)?
         }
-        b::CollisionAsset::HeightfieldCollisionAsset(_) => return Err(Error::Invalid),
+        b::CollisionAsset::HeightfieldCollisionAsset(_)
+        | b::CollisionAsset::PackedHeightfieldCollisionAsset(_) => return Err(Error::Invalid),
     })
 }
 pub fn collider3d(program: &Program, id: &str) -> Result<rapier3d::prelude::ColliderBuilder> {
@@ -72,24 +121,16 @@ pub fn collider3d(program: &Program, id: &str) -> Result<rapier3d::prelude::Coll
             ColliderBuilder::convex_hull(&points).ok_or(Error::Invalid)?
         }
         b::CollisionAsset::HeightfieldCollisionAsset(v) => {
-            ensure(
-                v.rows >= 2
-                    && v.columns >= 2
-                    && (v.rows as usize) * (v.columns as usize) == v.heights.len()
-                    && v.scale.iter().all(|v| *v >= minimum)
-                    && v.heights.iter().all(|height| {
-                        (height * v.scale[1]).abs() <= b::limits::MAX_NUMERIC_MAGNITUDE as f64
-                    }),
-            )?;
-            let samples = rapier3d::parry::utils::Array2::new(
-                v.rows as usize,
-                v.columns as usize,
-                v.heights.iter().map(|v| *v as f32).collect(),
-            );
-            ColliderBuilder::heightfield(
-                samples,
-                Vector::new(v.scale[0] as f32, v.scale[1] as f32, v.scale[2] as f32),
-            )
+            heightfield3d(v.rows, v.columns, &v.scale, &v.heights)?
+        }
+        b::CollisionAsset::PackedHeightfieldCollisionAsset(v) => {
+            let count = (v.rows as usize) * (v.columns as usize);
+            heightfield3d(
+                v.rows,
+                v.columns,
+                &v.scale,
+                &packed_heights(&v.millimetres, count)?,
+            )?
         }
     })
 }

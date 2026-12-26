@@ -34,7 +34,7 @@ import {
 } from '../adapters/game2dAdvancedCampaign'
 import { multiplayerEngineDimension } from '../engineDimension'
 import { type CompilerDocument, readCompilerDocument } from './document'
-import { CAMPAIGN_DECLARATION_METHODS, lowerJavaScript } from './lower-js'
+import { CAMPAIGN_DECLARATION_METHODS, lowerJavaScript, MOLDA_SCENE_METHODS } from './lower-js'
 import { lowerPython } from './lower-python'
 import { compilerProjectHash } from './project-hash'
 import {
@@ -129,6 +129,39 @@ export function isCampaignRefusal(
 
 /** Uma recusa dos blocos de aventura: vai no caminho `$.campaign`, com o lugar no código. */
 class CampaignProblem extends CompilerProblem {}
+
+/**
+ * O cenário do Molda (lote D): o kernel ainda não tem a colisão dos cenários do Molda (malha de
+ * triângulos, além dos limites do contrato v1), então o projeto que pede um cenário nos motores 3D
+ * é recusado com o lugar do bloco e o que trocar. Vai no caminho `$.scene`.
+ */
+class MoldaSceneProblem extends CompilerProblem {}
+
+/** O projeto pede um cenário do Molda que a partida ainda não abre (lote D). */
+export function isMoldaSceneRefusal(
+  diagnostics: readonly { readonly code: string; readonly path: string }[],
+): boolean {
+  return diagnostics.some((diagnostic) => diagnostic.path === '$.scene')
+}
+
+/** O que trocar no lugar do cenário, em cada motor 3D. */
+const MOLDA_SCENE_SWAP: Readonly<Record<string, string>> = Object.freeze({
+  'world-3d': 'o terreno do próprio Mundo 3D (os blocos de terreno, água e natureza)',
+  'game-3d': 'o chão e as plataformas do próprio Jogo 3D (caixas e formas)',
+  'game-3d-advanced': 'o chão e as plataformas do próprio Jogo 3D Avançado',
+})
+
+function moldaSceneRefusal(engineId: string, calls: readonly EngineCall[]): void {
+  const swap = MOLDA_SCENE_SWAP[engineId]
+  if (!swap) return
+  const call = calls.find((item) => MOLDA_SCENE_METHODS.has(item.method))
+  if (!call) return
+  const named = typeof call.value === 'string' ? ` "${call.value}"` : ''
+  throw new MoldaSceneProblem(
+    `Este projeto usa o cenário do Molda${named} (bloco ${call.method} no trecho indicado), que ainda não entra na partida com quatro jogadores: o jogo junto ainda não tem o chão e as paredes dos cenários do Molda. Para jogar junto, troque o cenário por ${swap}. Seu projeto foi preservado.`,
+    call.location,
+  )
+}
 
 /**
  * As chamadas da aventura do projeto viram a declaração que o compilador junta às regras. Só valem
@@ -314,6 +347,7 @@ export async function compileMultiplayerProject(
       sourceMap.push(...lowered.sourceMap)
       engineCalls.push(...(lowered.engineCalls ?? []))
     }
+    moldaSceneRefusal(captured.descriptor.engineId, engineCalls)
     const configurations = calls.filter((call) => call.method === 'configure')
     if (configurations.length !== 1 || !record(configurations[0]!.value))
       throw new CompilerProblem('Declare uma configuração Multiplayer para este jogo.')
@@ -419,7 +453,9 @@ export async function compileMultiplayerProject(
     }
     let campaignLayout: CampaignKernelLayout | undefined
     const campaign =
-      captured.descriptor.engineId === 'game-2d-advanced' ? campaignDeclaration(engineCalls) : null
+      captured.descriptor.engineId === 'game-2d-advanced'
+        ? campaignDeclaration(engineCalls.filter((call) => !MOLDA_SCENE_METHODS.has(call.method)))
+        : null
     if (campaign) {
       const merged = await withCampaignStages(compiledRules, campaign)
       signal.throwIfAborted()
@@ -492,7 +528,12 @@ export async function compileMultiplayerProject(
       diagnostics: [
         {
           code: 'RULES_INVALID',
-          path: error instanceof CampaignProblem ? '$.campaign' : '$',
+          path:
+            error instanceof CampaignProblem
+              ? '$.campaign'
+              : error instanceof MoldaSceneProblem
+                ? '$.scene'
+                : '$',
           message:
             error instanceof CompilerProblem || error instanceof ServerPythonSyntaxError
               ? error.message

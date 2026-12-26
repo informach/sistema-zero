@@ -537,10 +537,10 @@ AULAS = {
             L('um líquido que corre fácil', 'médio', 'Meme vetorial de 2 s: a água sai fácil de um copo inclinado, e as fichas saem da caixa A do mesmo jeito.', 'Helena `apontar-d`, expressão `descoberta`', 'caixas', 'comparação do dia a dia', 'meme-agua', 'troca de estado', pose='apontar-d'),
             L('A caixa A tem mais liquidez do que a caixa B', 'comparação', 'As duas caixas lado a lado, uma aberta e a outra com o cadeado.', 'Helena `apontar-e`, expressão `atencao`', 'calendário', 'sintetizar', 'caixa-b-cadeado', 'comparar lado a lado', pose='apontar-e'),
             L('vale pensar no dia em que você vai usar', 'comparação', 'O bilhete do passeio para sobre um dia do calendário e pisca uma vez.', 'Helena `apontar-d`, expressão `atencao`; Dedé `pensar`', 'caixas', 'guardar a ideia', 'bilhete-passeio', 'trajeto', pose='apontar-d'),
-            L('se chama reserva de emergência', 'comparação', 'Uma torneira pingando e um punhado de fichas ao lado, com o nome reserva de emergência; as fichas vão para a caixa A, a que já abre.', 'Helena `apontar-e`, expressão `atencao`', 'caixa B', 'nomear', 'caixa-a-aberta', 'mover', pose='apontar-e'),
-            L('Agora é a sua vez!', 'comparação', 'O calendário volta para hoje, com as duas caixas fechadas e a seta de avançar.', 'Helena `apresentar`, expressão `satisfeita`, olhando para a câmera', 'tudo', 'passar a vez', 'calendario-dias', 'troca de estado', pose='apresentar'),
+            L('se chama reserva de emergência', 'comparação', 'Uma goteira no telhado e um punhado de fichas ao lado, com o nome reserva de emergência; as fichas vão para a caixa A, a que já abre.', 'Helena `apontar-e`, expressão `atencao`', 'caixa B', 'nomear', 'caixa-a-aberta', 'mover', pose='apontar-e'),
+            L('Agora é a sua vez!', 'comparação', 'Mostrar as cinco fichas juntas, o destino do depósito e Conferir. Destacar Amanhã e Dia 5 e, no fim, os cartões e os dois grupos.', 'Helena `apresentar`, expressão `satisfeita`, olhando para a câmera', 'tudo', 'passar a vez', 'calendario-dias', 'troca de estado', pose='apresentar'),
         ],
-        termina='O calendário em hoje, as duas caixas fechadas e a seta de avançar; nada é escolhido.'),
+        termina='Os cartões de planos e imprevistos e os dois grupos ainda vazios.'),
     }),
 12: dict(
     objetivo='Reconhecer a renda fixa pela regra combinada no começo e dar nome aos combinados: prefixada, pós-fixada e híbrida.',

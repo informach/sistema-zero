@@ -14,6 +14,8 @@
  * pixel é conferido no Chromium (`e2e/multiplayer-adapter-world3d.spec.ts`). Só para o Bun.
  */
 import * as RealThree from 'three'
+import { world3dPhotoMeasure } from '../../../../world-3d/multiplayerField'
+import type { World3dMapPhoto } from '../../../../world-3d/multiplayerMap'
 import {
   WORLD_3D_MULTIPLAYER_VARIANTS,
   world3DMultiplayerRuntimeForVariant,
@@ -295,17 +297,24 @@ export function createKitWindow(options: KitWindowOptions = {}): KitWindow {
   }
 }
 
-/** A foto do mundo da fixture (o mapa publicado), tirada numa janela própria e descartada. */
-export async function photographWorld(source = WORLD_3D_SOLO_SOURCE) {
+/**
+ * A foto do mundo da fixture (o mapa publicado), tirada numa janela própria e descartada, com a
+ * mesma medida do script da foto (a grade do chão, as fogueiras e as pontes; lote D).
+ */
+export async function photographWorld(source = WORLD_3D_SOLO_SOURCE): Promise<World3dMapPhoto> {
   const window = createKitWindow({ source })
+  const measure = world3dPhotoMeasure(window.api)
   let result: ReturnType<KitWindow['api']['exportCollisionMap']>
+  let measured: World3dMapPhoto | null = null
   try {
     await window.run()
     await window.loaded()
     result = window.api.exportCollisionMap()
+    if (result.ok) measured = measure.finish(result.map)
   } finally {
     window.api.disposeAll()
   }
-  if (!result.ok) throw new Error(`O mundo não foi fotografado: ${result.code}`)
-  return result.map
+  if (!result.ok || !measured)
+    throw new Error(`O mundo não foi fotografado: ${result.ok ? 'medida' : result.code}`)
+  return measured
 }

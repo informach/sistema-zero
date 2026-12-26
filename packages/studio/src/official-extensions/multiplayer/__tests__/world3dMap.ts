@@ -1,7 +1,10 @@
-import type { World3dCollisionMapExport } from '../../world-3d/runtimeContract'
+import type { World3dMapPhoto } from '../../world-3d/multiplayerMap'
 
-/** Fixed capture-port response for compiler/codec unit tests; not a rendered-world proof. */
-export function flatWorld3dMap(): World3dCollisionMapExport {
+/**
+ * Fixed capture-port response for compiler/codec unit tests; not a rendered-world proof. Inclui a
+ * medida do script da foto (lote D): a grade do chão (plana, uma célula), sem fogueiras nem pontes.
+ */
+export function flatWorld3dMap(): World3dMapPhoto {
   return {
     version: 1,
     worldSize: 40,
@@ -10,5 +13,8 @@ export function flatWorld3dMap(): World3dCollisionMapExport {
     colliders: [],
     waterLevel: null,
     scene: null,
+    field: { seg: 1, heights: [0, 0, 0, 0] },
+    campfires: [],
+    bridges: [],
   }
 }

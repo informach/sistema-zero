@@ -11,6 +11,7 @@ import noticias from './noticias-vila.json'
 import parcelas from './parcelas-vila.json'
 import planos from './planos-vila.json'
 import porcentagem from './porcentagem-vila.json'
+import poupar from './poupar-vila.json'
 import producao from './producao-vila.json'
 import type { ExploradorGameProps } from './tipos'
 import trocas from './trocas-vila.json'
@@ -27,6 +28,7 @@ const grupos = {
   ...parcelas,
   ...noticias,
   ...producao,
+  ...poupar,
 }
 const figuras = { ...art, ...grupos }
 function imagem(nome: string) {
