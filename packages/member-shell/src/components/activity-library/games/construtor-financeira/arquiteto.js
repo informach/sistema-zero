@@ -15,35 +15,14 @@ import {
   paraVoz,
   pistaDaMesa,
 } from './fala-das-maiores'
+import { chaveDoCaderno } from './guardado'
 import { mountRealizador, realizadorStyles } from './realizador'
 import { mountVisionario, visionStyles } from './visionario'
 
 const same = (a, b) => a.join() === b.join()
 export const arquitetoStyles = `/* Arquiteto · cartões em relevo, números e trilhas */
-#surface[data-theme="0"],#trail section[data-theme="0"]{--berry:#255ee9;--ground:#e7efff;--paper:#f6f9ff;--edge:#a1bcf9;--dark:#12419f;--shadow:#89aaf4}
-#surface[data-theme="2"],#trail section[data-theme="2"]{--berry:#7144d4;--ground:#ede9fc;--paper:#fbf9ff;--edge:#c3b3f6;--dark:#47258f;--shadow:#a28ce1}
-#trail{background:#eff3f9;padding:0 max(2.3vw,16px) 18px;gap:12px}
-#trail .mapTop{padding-top:12px}
-#trail .mapTop strong{font:900 clamp(12px,1.05vw,16px) var(--font-nunito,Nunito);letter-spacing:.045em;color:#2055c4;text-transform:uppercase}
-#trail .mapTop h1{margin-top:3px;letter-spacing:-.02em}
-#trail #goMap{border-radius:17px;border:1.5px solid #aac3f4;box-shadow:0 4px #c1d3f6;background:#fff;padding:6px 15px;color:#194bba}
-#trail .tabs{margin:0 auto 2px;gap:8px}
-#trail .tabs button{border-radius:14px}
-#trail .isles{gap:clamp(12px,1.8vh,22px)}
-#trail .isles section{box-shadow:0 4px 0 0 #d8e1ee;border:1.5px solid #cfdaeb;background:white;border-radius:22px;overflow:visible}
-#trail .isles section h2{font:800 clamp(17px,1.63vw,26px)/1.05 var(--font-baloo,"Baloo 2"),var(--font-nunito,Nunito),sans-serif;margin:0;align-self:stretch;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;text-align:left;gap:5px;background:var(--paper);border-radius:21px 0 0 21px;padding:6px 12px 6px clamp(16px,1.55vw,26px);position:relative}
-#trail .isles section h2:before{content:"";position:absolute;left:0;height:52%;width:5px;border-radius:0 5px 5px 0;background:var(--berry)}
-#trail .chapter{display:block;font:900 clamp(10px,.87vw,13px)/1 var(--font-nunito,Nunito);letter-spacing:.1em;color:var(--berry)}
-.chapter:before{content:'TRILHA '}
-#trail .groupStars{font:900 13px/1 var(--font-nunito,Nunito);color:var(--dark);margin:0}
-#trail .disc{border-radius:15px;background:var(--ground);box-shadow:0 3px 0 var(--edge);border:1px solid var(--edge)}
-#trail .disc b{border-radius:8px;font-size:13px;color:#fff;background:var(--berry);border:1.5px solid white;line-height:21px;text-align:center;height:23px;box-shadow:0 1px 2px #1b355233}
-#trail .disc .pic{height:76%;width:76%}
-#trail .mapStars{background:white;border:1px solid #e1e9f3;border-radius:7px;box-shadow:0 2px 2px #1026530d}
-#trail .road{opacity:.8}
-#trail .stop[aria-current=step] .disc{background:#fff4d2;border-color:#f7b318}
-#trail .stop:hover{background:var(--paper)}
-#trail .stop>span:last-child{font-weight:900;line-height:1.1}
+#surface[data-theme="0"]{--berry:#255ee9;--ground:#e7efff;--paper:#f6f9ff;--edge:#a1bcf9;--dark:#12419f;--shadow:#89aaf4}
+#surface[data-theme="2"]{--berry:#7144d4;--ground:#ede9fc;--paper:#fbf9ff;--edge:#c3b3f6;--dark:#47258f;--shadow:#a28ce1}
 #play{background:radial-gradient(circle at 10% 0,var(--ground),transparent 46%),#eff3f9}
 #play article{box-shadow:0 5px 0 #c8d6e8;border:1.5px solid #c3cee0;border-radius:22px}
 #inside .side h2{line-height:1.15;letter-spacing:-.01em}
@@ -61,14 +40,7 @@ export const arquitetoStyles = `/* Arquiteto · cartões em relevo, números e t
 #library .monthly tbody tr:last-child:not([aria-current]){color:var(--dark)}
 #play .talk #speech span{font-family:var(--font-nunito,Nunito),sans-serif;font-weight:900;line-height:1.2;font-size:clamp(16px,1.44vw,22px)}
 #library .wordTitle small{font-weight:900;color:var(--berry)}
-@media(min-width:741px) and (max-height:820px){#trail{gap:9px}#trail .mapTop{padding-top:8px}#trail .isles{gap:12px}#trail .isles section h2{font-size:clamp(17px,1.6vw,20.5px)}}
-@media(min-width:621px) and (max-width:990px){#trail .isles section{grid-template-columns:135px 1fr}#trail .isles section h2{font-size:17px;padding-left:14px}#trail .stop>span:last-child{font-size:13px}#trail .route{column-gap:5px}#trail .stop{min-width:0}#trail .disc{max-width:51px}#trail .mapTop strong{font-size:10px}}
-@media(max-width:740px){#play .talk #speech span{font-size:15px}#work .sumline{font-size:16px}#work .outbars>div{grid-template-columns:minmax(126px,47%) 1fr;gap:9px}#work .outbars strong{font-size:14px}#trail .mapTop strong{font-size:10.5px;letter-spacing:.02em}#trail{padding:0 10px 16px;gap:10px}#trail #goMap{padding:5px 9px}}
-@media(max-width:620px){#trail .isles section h2{padding:10px 13px;align-items:center;flex-direction:row;justify-content:flex-start;flex-wrap:wrap;border-radius:22px 22px 0 0;gap:8px;font-size:17px}#trail .groupStars{margin-left:auto;font-size:12px}#trail .chapter:before{content:''}#trail .chapter{border-radius:6px;background:var(--berry);color:white;padding:5px;letter-spacing:0}#trail .isles section h2:before{display:none}#trail .tabs{gap:5px;width:100%;justify-content:center}#trail .tabs button{font-size:13px;gap:5px;padding:6px}#trail .tabs small{font-size:10px}#trail .tabs svg{width:17px}#trail .isles{gap:15px}#trail .disc{border-radius:12px}#trail .disc b{height:20px;line-height:17px;font-size:12px}}
-@media(max-width:380px){#trail .tabs svg{display:none}#trail .mapTop strong{font-size:9.5px}}
-
-
-#trail .mapTop div:first-of-type strong{color:#184db8!important}
+@media(max-width:740px){#play .talk #speech span{font-size:15px}#work .sumline{font-size:16px}#work .outbars>div{grid-template-columns:minmax(126px,47%) 1fr;gap:9px}#work .outbars strong{font-size:14px}}
 #work .bill{display:grid;grid-template-columns:1fr 1fr;gap:7px 14px;color:#23365e;text-align:center;font-size:clamp(15px,1.35vw,20px);font-weight:800;font-variant-numeric:tabular-nums}
 .bill>div{min-width:0}
 .goods{position:relative;display:flex;align-items:center;justify-content:center;margin:0 auto 4px;background:#f2f6fc;border-radius:10px;min-height:43px;gap:2px}
@@ -188,13 +160,12 @@ export function mountArquiteto(element, host, ART, baseStyles, escapeText) {
     arquitetoStyles +
     (vision ? visionStyles : '') +
     (realizador ? realizadorStyles : '') +
-    '</style><div id="surface"><main id="trail" hidden></main><main id="play" hidden></main><dialog id="library"></dialog><div id="notice" role="status" hidden></div></div>'
+    '</style><div id="surface"><main id="play" hidden></main><dialog id="library"></dialog><div id="notice" role="status" hidden></div></div>'
   manterValoresInteiros(root, life.signal)
   const frame = root.getElementById('surface')
   const field = host.screen === 'field'
   if (field) frame.classList.add('field')
   const book = structuredClone(host.progress)
-  const scrolls = [0, 0]
   const listen = (target, event, handler) =>
     target.addEventListener(event, handler, { signal: life.signal })
   const notice = (t) => {
@@ -562,20 +533,9 @@ export function mountArquiteto(element, host, ART, baseStyles, escapeText) {
   const mapa = realizador ? 'realizador-basico' : vision ? 'visionario-basico' : 'arquiteto-basico'
   /** O nome que a criança lê, com a matéria e a ordem. */
   const nome = libraryLearnerName('educacao-financeira-' + mapa)
-  const groups = [
-    [1, 5, realizador ? 'Compras e contas' : vision ? 'Projeto e consumo' : 'Feira e consumo'],
-    [6, 5, 'Metas e taxas'],
-    [11, 4, 'Crédito e preços'],
-    [15, 5, 'Poupar e investir'],
-    [20, 5, 'Ativos e riscos'],
-    [25, 4, 'Valor e decisão'],
-    [29, 5, 'Regras e prazos'],
-    [34, 4, 'Emissão e proteção'],
-    [38, 5, 'Carteiras e limites'],
-    [43, 6, realizador ? 'Contratos e decisões' : 'Laboratórios'],
-  ]
-  const pages = ['Fundamentos', 'Aplicações'],
-    levels = ['Explorar', 'Comparar', 'Argumentar']
+  // O jogo em que cada parte do mapa começa: ela dá a cor da tela.
+  const partes = [1, 6, 11, 15, 20, 25, 29, 34, 38, 43]
+  const levels = ['Explorar', 'Comparar', 'Argumentar']
   const btn = (act, body, cls = '', other = '') =>
     `<button data-do="${act}" class="${cls}" ${other}>${body}</button>`
   const title = (t) => `title="${t}" aria-label="${t}"`,
@@ -630,7 +590,6 @@ export function mountArquiteto(element, host, ART, baseStyles, escapeText) {
     r = 0,
     m,
     S,
-    tab = n > 24 ? 1 : 0,
     chosen = -1,
     historyList = [],
     phase = '',
@@ -719,9 +678,7 @@ export function mountArquiteto(element, host, ART, baseStyles, escapeText) {
     })
   }
 
-  function noteKey() {
-    return (vision ? 'zero.visionario.' : 'zero.arquiteto.') + host.attemptId + '.' + key()
-  }
+  const noteKey = () => chaveDoCaderno(host.tier, host.attemptId, key())
   function result(text) {
     phase = 'win'
     const [success, lesson, prediction, detail] = String(text || 'Estrela conquistada!')
@@ -782,86 +739,19 @@ export function mountArquiteto(element, host, ART, baseStyles, escapeText) {
     audioUI(true)
     host.speak([texts].flat().filter(Boolean).map(paraVoz))
   }
-  const jump = (j) => groups.findIndex(([a, c]) => j >= a && j < a + c) % 5
-  function menu(t = tab) {
-    const returning = !$('play').hidden
-    if (!returning) scrolls[tab] = $('trail').scrollTop
-    silence()
-    if (demo) endDemo(false)
-    tab = t
-    frame.dataset.theme = 0
-    $('play').hidden = true
-    $('trail').hidden = false
-    const suggest =
-      realizador && tools.routeNext() !== null
-        ? count(book.last) < 3
-          ? book.last
-          : tools.routeNext()
-        : 0
-    const focus =
-        suggest ||
-        ((book.last > 24 ? 1 : 0) === t && count(book.last) < 3
-          ? book.last
-          : range(24)
-              .map((i) => t * 24 + 1 + i)
-              .find((j) => count(j) < 3) || t * 24 + 1),
-      total = Object.keys(book.done).length,
-      ix = resume(focus)
-    $('trail').innerHTML =
-      `<div class="mapTop">${btn('map', ico('ArrowLeft'), 'exitMap', title(host.exitLabel ?? 'Voltar às bibliotecas'))}<div><strong>${nome.label}</strong><h1>${nome.title}</h1></div>
- ${btn((suggest ? 'pathGo:' + book.route + ':' : 'enter:') + focus, pic('ztalk') + '<span>' + (count(focus) === 3 ? 'Rever' : suggest ? 'Continuar' : book.draft[focus + '-' + ix] || count(focus) ? 'Continuar' : 'Começar') + ' · ' + focus + '<br><b>' + DATA[focus - 1][0] + '</b></span>' + ico('ArrowRight'), '', 'id="goMap"')}
- <div class="score" aria-label="${total} de 144 estrelas"><span>★</span> ${total} / 144</div>
- ${btn('listen', ico('Volume2') + '<span>Ouvir</span>', 'mapAudio', title('Ouvir o mapa'))}</div>
- <div class="tabs">${pages.map((label, i) => btn('page:' + i, ico(i ? (vision ? 'Star' : 'Search') : 'Home') + label + ' <small>' + (i ? '25 a 48' : '1 a 24') + '</small>', tab === i ? 'primary' : '', `aria-pressed="${i === tab}"`)).join('')}</div>
- <div class="isles">${groups
-   .slice(tab * 5, tab * 5 + 5)
-   .map(
-     (
-       [a, c, label],
-       k,
-     ) => `<section data-theme="${k}"><h2><span class="chapter">${String(k + 1 + 5 * tab).padStart(2, '0')}</span>${label}<span class="groupStars" aria-label="Estrelas do grupo">★ ${range(c).reduce((v, i) => v + count(a + i), 0)} / ${3 * c}</span></h2><div class="route" style="--len:${c}">
- <svg class="road" preserveAspectRatio="none" viewBox="0 0 ${20 * c} 100" aria-hidden="true"><path d="M10 56 Q20 20 30 40 T50 56 T70 40 T90 56 T110 40" fill="none" stroke="var(--edge)" stroke-width="5" stroke-linecap="round" stroke-dasharray="4 11" vector-effect="non-scaling-stroke"/></svg>
- ${range(c)
-   .map((i) => {
-     const j = a + i,
-       [label, icon] = DATA[j - 1]
-     return btn(
-       'enter:' + j,
-       `<span class="disc">${pic(icon)}<b>${j}</b><span class="mapStars">${range3.map((l) => '<i class="' + (won(j, l) ? 'earned' : '') + '">★</i>').join('')}</span></span><span>${label}</span>`,
-       'stop',
-       `aria-label="${j}. ${label}. ${count(j)} de 3 estrelas" ${j === focus ? 'aria-current="step"' : ''}`,
-     )
-   })
-   .join('')}</div></section>`,
-   )
-   .join('')}</div>`
-    if (tools) tools.map()
-    $('trail').scrollTop = scrolls[t]
-    if (total === 144) $('trail').querySelector('.score').classList.add('complete')
-    if (returning) {
-      const cur = $('trail').querySelector('.stop[data-do="enter:' + n + '"]')
-      cur?.focus({ preventScroll: true })
-      cur?.scrollIntoView({ block: 'nearest' })
-    } else if (root.activeElement)
-      $('trail')
-        .querySelector('[data-do="page:' + t + '"]')
-        ?.focus({ preventScroll: true })
-  }
+  const tema = (j) => (partes.filter((inicio) => inicio <= j).length - 1) % 5
   function enter(j, i) {
-    if (!$('trail').hidden) scrolls[tab] = $('trail').scrollTop
     silence()
     clearTimeout(timer)
     demo = false
     n = j
-    tab = n > 24 ? 1 : 0
     r = i ?? resume(n)
     m = model(games[n - 1].rounds[r], n, r)
     usarEscalaDoJogo(host.tier, m.kind, n)
     exploring = false
     marks = []
     gapMode = n === 44 && r === 1
-    frame.dataset.theme = jump(n)
-    $('trail').hidden = true
+    frame.dataset.theme = tema(n)
     $('play').hidden = false
     reset(false)
     const prev = book.draft[key()]
@@ -2234,16 +2124,6 @@ export function mountArquiteto(element, host, ART, baseStyles, escapeText) {
       return transact(() => host.restart())
     }
     if (a === 'map') return leave()
-    if (a === 'page') {
-      menu(i)
-      return $('trail')
-        .querySelector('[data-do="page:' + i + '"]')
-        .focus({ preventScroll: true })
-    }
-    if (a === 'enter') {
-      if (realizador && i !== book.last) tools.navigate(null)
-      return transact(() => host.open(i))
-    }
     if (a === 'level') {
       if (demo) endDemo(true)
       if (i === r || field) return
@@ -2279,12 +2159,6 @@ export function mountArquiteto(element, host, ART, baseStyles, escapeText) {
     if (realizador && ['listen', 'prompt', 'voice'].includes(a) && tools.proofDue())
       return say([...fala.partes(), tools.taskR()])
     if (a === 'listen') {
-      if (!$('trail').hidden)
-        return say(
-          realizador
-            ? 'Escolha uma atividade ou um objetivo. Você pode retomar o percurso, revisar ou montar um projeto.'
-            : 'Escolha uma atividade no mapa. Cada uma tem três estrelas. Você pode começar por qualquer uma.',
-        )
       return say(
         phase === 'why'
           ? [
@@ -2665,7 +2539,6 @@ export function mountArquiteto(element, host, ART, baseStyles, escapeText) {
   const tools = vision
     ? (realizador ? mountRealizador : mountVisionario)({
         state: () => ({ r, phase, demo }),
-        menu,
         levels,
         save,
         feedback,
@@ -2698,10 +2571,11 @@ export function mountArquiteto(element, host, ART, baseStyles, escapeText) {
           }),
       })
     : null
-  if (host.screen === 'map') {
-    menu()
-    if (host.warning)
-      notice('Não foi possível carregar todas as estrelas. Seu progresso continua salvo.')
+  if (host.screen === 'janela') {
+    listen($('library'), 'close', () => {
+      if (!$('library').open) host.onFechar()
+    })
+    run(host.acao)
   } else enter(host.game, realizador ? (tools.initialLevel() ?? host.level) : host.level)
   return {
     audio(active, failed) {

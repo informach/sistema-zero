@@ -2,7 +2,6 @@ import type { VilaPlay, VilaTier } from '@sistemazero/core/activity-games/vila'
 export type VilaProgress = {
   won: string[]
   drafts: Record<string, { touched: number; play?: VilaPlay }>
-  area?: number
 }
 export type VilaReply = {
   passed: boolean
@@ -11,7 +10,8 @@ export type VilaReply = {
   feedback?: string | null
 }
 export type VilaOptions = {
-  screen: 'map' | 'sheet' | 'attempt' | 'field'
+  /** A ficha antes de jogar (`sheet`), o jogo (`attempt`) ou o jogo dentro de uma aula (`field`). */
+  screen: 'sheet' | 'attempt' | 'field'
   tier?: VilaTier
   game?: number
   level?: number
@@ -20,8 +20,6 @@ export type VilaOptions = {
   completed?: boolean
   noNext?: boolean
   start?: (level: number) => void
-  /** O nome da saída do mapa (sem ele, "Voltar às bibliotecas"). */
-  exitLabel?: string
   exit?: () => void | Promise<void>
   open?: (game: number) => void | Promise<void>
   submit?: (level: number, play: VilaPlay) => Promise<VilaReply>

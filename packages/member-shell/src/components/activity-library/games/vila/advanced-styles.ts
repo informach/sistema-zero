@@ -81,22 +81,11 @@ export const advancedStyles = `.table.notes .bench,.table.kit .bench,.table.fact
  .table .evidence button.choice{max-width:16em}
  .table .tile.wide.bills{max-width:100%}
 }
-@media(max-width:389px){
- .atlas .directory{padding:.47em .49em;left:.39em;top:.36em;gap:.15em;min-height:42px;font-size:calc(.91 * var(--unit))}
- .atlas .directory svg{width:1.08em}
-}
 @media(prefers-reduced-motion:reduce){.evolves>span.reveal{animation:none}}
 @media(max-width:600px){
- .atlas .directory{top:auto;bottom:5px;left:6px;min-height:39px}
- .atlas .mapkey{min-height:39px;bottom:5px}
  .playing .table.pack .bench>.col:has(>.stall:only-child){display:flex;align-items:center}
 }
 @media(max-width:600px){
- .atlas .directory{min-height:44px}
  .playing .table.pack.freeLab .bench>.col{grid-template-columns:minmax(0,1fr)}
-}
-@media(max-width:389px){
- .atlas .zone[data-a="zone:1"]{margin-top:-14px}
- .atlas .zone[data-a="zone:0"]{margin-top:-6px}
 }
 `
