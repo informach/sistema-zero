@@ -393,3 +393,14 @@ body #play #answer > input:not([type="checkbox"], [type="radio"]),
 body #play #answer > button {
   min-height: 2.75rem;
 }
+
+/* Com o celular deitado, encurte as margens e deixe as teclas em linhas
+   diferentes antes de reduzir a área que recebe o dedo. */
+@media (height < 32rem) {
+  body #play #board .slotKeys > button,
+  body #play #board .viz .flex > button,
+  body #play.assembling #board .viz .flex > button {
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+  }
+}
