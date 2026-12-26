@@ -4,15 +4,17 @@ import { useEffect, useState } from 'react'
 import { ZappyOuvirButton } from '../../../zappy-ouvir-button'
 import { useFaiscaDrag } from '../faisca-game-kit'
 import art from '../vila/art.json'
+import juros from './juros-vila.json'
 import metade from './metade-vila.json'
 import moedas from './moedas-vila.json'
 import planos from './planos-vila.json'
+import porcentagem from './porcentagem-vila.json'
 import type { ExploradorGameProps } from './tipos'
 import trocas from './trocas-vila.json'
 import { useMoverFicha } from './use-mover-ficha'
 
 type Props = ExploradorGameProps<'aula_exp_financas'>
-const grupos = { ...trocas, ...moedas, ...planos, ...metade }
+const grupos = { ...trocas, ...moedas, ...planos, ...metade, ...porcentagem, ...juros }
 const figuras = { ...art, ...grupos }
 function imagem(nome: string) {
   const svg = Object.hasOwn(figuras, nome) ? figuras[nome as keyof typeof figuras] : art.wallet
@@ -31,7 +33,7 @@ export function AulaExpFinancas({ play, config, marks, disabled, onPlay, onDecid
   // Demonstre o gesto com outros cartões. Não classifique um cartão real no grupo errado.
   const exemplo = demo > 0 && demo < 3 && t.tipo === 'pares'
   const mudanca = segunda && t.tipo === 'quadro' ? t.mudanca : undefined
-  const novoGrupo = segunda && t.tipo === 'moedas' ? t.mudanca : undefined
+  const novoGrupo = segunda && t.tipo !== 'quadro' ? t.mudanca : undefined
   const travado = segunda || disabled || demo > 0
   const coluna = demo === 2 ? 1 : play.coluna
   const proximaColuna = t.tipo === 'quadro' ? t.colunas[coluna + 1] : undefined
@@ -152,7 +154,12 @@ export function AulaExpFinancas({ play, config, marks, disabled, onPlay, onDecid
         />
       </header>
       {novoGrupo && (
-        <img className="ex-novo-grupo" src={imagem(novoGrupo.figura)} alt="" draggable={false} />
+        <img
+          className="ex-novo-grupo max-h-[212px] w-full object-contain"
+          src={imagem(novoGrupo.figura)}
+          alt=""
+          draggable={false}
+        />
       )}
       {t.tipo === 'moedas' && !novoGrupo && (
         <div className="ex-lados">
@@ -186,7 +193,7 @@ export function AulaExpFinancas({ play, config, marks, disabled, onPlay, onDecid
           })}
         </div>
       )}
-      {t.tipo === 'pares' && (
+      {t.tipo === 'pares' && !novoGrupo && (
         <>
           {!segunda && (
             <div className="ex-cartoes">

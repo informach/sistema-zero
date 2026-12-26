@@ -37,6 +37,8 @@ function naTela<T>(nivel: string, codigo: string): T {
     runInNewContext(`${roteiros.join('\n;\n')}\nJSON.stringify((() => {${codigo}})())`, {
       innerWidth: 1366,
       structuredClone,
+      // Esta prova lê as respostas sem montar tela.js, que registra os passos de Desfazer.
+      anotarPasso() {},
       document: {
         getElementById: () => ({ insertAdjacentHTML() {} }),
         querySelector: () => ({ addEventListener() {} }),

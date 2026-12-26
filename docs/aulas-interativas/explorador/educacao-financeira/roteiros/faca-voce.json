@@ -430,7 +430,7 @@
     "casos": [
       {
         "cena": 11,
-        "prompt": "Leve cada parte do painel para o número dela.",
+        "prompt": "Toque num cartão. Depois toque no número que combina com a parte pintada.",
         "hints": [
           "O painel tem cem quadradinhos. Quantos cabem em cada parte?",
           "Junte os cinquenta com os vinte e cinco."
@@ -439,14 +439,16 @@
         "config": {
           "leituras": [
             "O painel tem 100 quadradinhos. Por cento quer dizer: de cada cem. Cartões. Uma de quatro partes, O painel inteiro, A metade. Grupos. 25%, 50%, 100%.",
-            "25% ou 75% ou 100%."
+            "Cinquenta por cento em azul e mais vinte e cinco em laranja. Vinte e cinco, setenta e cinco ou cem por cento?"
           ],
-          "figura": "flag",
+          "figura": "pincel",
           "consulta": "O painel tem 100 quadradinhos. Por cento quer dizer: de cada cem.",
           "painel": {
             "tipo": "pares",
             "itens": ["Uma de quatro partes", "O painel inteiro", "A metade"],
-            "destinos": ["25%", "50%", "100%"]
+            "destinos": ["25%", "50%", "100%"],
+            "figuras": ["painelQuarto","painelTodo","painelMeio"],
+            "mudanca": {"consulta": "A turma pintou metade de azul e mais uma parte de laranja.", "figura":"painelSoma"}
           },
           "respostas": ["25%", "75%", "100%"]
         },
@@ -468,14 +470,15 @@
         "config": {
           "leituras": [
             "O jogo custa 10 reais e tem 10% de desconto. Cada ficha vale 1 real. De um lado, Preço a pagar. Do outro, Desconto.",
-            "1 real ou 2 reais ou 10 reais."
+            "Vinte reais em dez grupos iguais. Um grupo vale um real, dois reais ou dez reais?"
           ],
-          "figura": "tag",
+          "figura": "jogoDeMesa",
           "consulta": "O jogo custa 10 reais e tem 10% de desconto. Cada ficha vale 1 real.",
           "painel": {
             "tipo": "moedas",
             "total": 10,
-            "lados": ["Preço a pagar", "Desconto"]
+            "lados": ["Preço a pagar", "Desconto"],
+            "mudanca": {"consulta":"Outro jogo! Divida 20 reais em dez grupos. Quanto vale um grupo?", "figura":"vinteReais"}
           },
           "respostas": ["1 real", "2 reais", "10 reais"]
         },
@@ -493,7 +496,7 @@
     "casos": [
       {
         "cena": 13,
-        "prompt": "Avance as rodadas e conte só o juro.",
+        "prompt": "Toque na 1ª rodada e depois na 2ª. Conte só o juro.",
         "hints": [
           "Compare o valor a devolver com as dez iniciais.",
           "Veja quanto o total cresce a cada rodada."
@@ -504,18 +507,18 @@
             "Empréstimo de 10 fichas. A taxa é de 10% por rodada: 1 ficha de juro. Quanto foi acrescentado em duas rodadas? 12 fichas ou 2 fichas ou 1 ficha.",
             "12 ou 14 ou 13."
           ],
-          "figura": "calendar",
+          "figura": "bancoVila",
           "consulta": "Empréstimo de 10 fichas. A taxa é de 10% por rodada: 1 ficha de juro.",
           "painel": {
             "tipo": "quadro",
             "colunas": ["Início", "1ª", "2ª"],
-            "linhas": [["Empréstimo", "10", "10", "10"], ["A devolver", "10", "11", "12"]],
+            "linhas": [["Pegou", "10", "10", "10"], ["A devolver", "10", "11", "12"]],
             "pergunta": "Quanto foi acrescentado em duas rodadas?",
             "opcoes": ["12 fichas", "2 fichas", "1 ficha"],
             "narracao": [
-              "Empréstimo de 10 fichas. A taxa é de 10% por rodada: 1 ficha de juro. Início. Empréstimo, 10. A devolver, 10.",
-              "1ª. Empréstimo, 10. A devolver, 11.",
-              "2ª. Empréstimo, 10. A devolver, 12. Quanto foi acrescentado em duas rodadas? 12 fichas ou 2 fichas ou 1 ficha."
+              "Empréstimo de 10 fichas. A taxa é de 10% por rodada: 1 ficha de juro. Início. Pegou, 10. A devolver, 10.",
+              "1ª. Pegou, 10. A devolver, 11.",
+              "2ª. Pegou, 10. A devolver, 12. Quanto foi acrescentado em duas rodadas? 12 fichas ou 2 fichas ou 1 ficha."
             ]
           },
           "respostas": ["12", "14", "13"]
@@ -537,11 +540,11 @@
         "rever": "Na bola de neve, o que entra depende do que já se juntou. Avance uma coluna por vez.",
         "config": {
           "leituras": [
-            "No juro simples entra sempre igual: aqui, 2 por rodada. Nos juros compostos, o que já entrou também conta: aqui, o grupo dobra. Em qual rodada os totais ficaram diferentes? Na 1ª ou Na 2ª.",
+            "Neste jogo a taxa é 100% por rodada. Em cima, some 2. Embaixo, dobre o total. Em qual rodada os totais ficaram diferentes? Na 1ª ou Na 2ª.",
             "Mais 2 ou Mais 4 ou Mais 8."
           ],
-          "figura": "plant",
-          "consulta": "No juro simples entra sempre igual: aqui, 2 por rodada. Nos juros compostos, o que já entrou também conta: aqui, o grupo dobra.",
+          "figura": "trilhasJuros",
+          "consulta": "Neste jogo a taxa é 100% por rodada. Em cima, some 2. Embaixo, dobre o total.",
           "painel": {
             "tipo": "quadro",
             "colunas": ["Início", "1ª", "2ª"],
@@ -549,7 +552,7 @@
             "pergunta": "Em qual rodada os totais ficaram diferentes?",
             "opcoes": ["Na 1ª", "Na 2ª"],
             "narracao": [
-              "No juro simples entra sempre igual: aqui, 2 por rodada. Nos juros compostos, o que já entrou também conta: aqui, o grupo dobra. Início. Simples, 2. Compostos, 2.",
+              "Neste jogo a taxa é 100% por rodada. Em cima, some 2. Embaixo, dobre o total. Início. Simples, 2. Compostos, 2.",
               "1ª. Simples, 4. Compostos, 4.",
               "2ª. Simples, 6. Compostos, 8. Em qual rodada os totais ficaram diferentes? Na 1ª ou Na 2ª."
             ]

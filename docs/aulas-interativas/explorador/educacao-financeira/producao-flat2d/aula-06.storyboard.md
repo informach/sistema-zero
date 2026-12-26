@@ -18,7 +18,7 @@ Duração estimada: 62 s (pela fala, com 4 s de pausas) · Elenco: Helena, Debin
 | 7 | “são dois jeitos de dizer a mesma parte” | próximo | A palavra metade e o número 50% lado a lado, embaixo da parte pintada. | Helena `apresentar`, expressão `satisfeita` | painel | conferir |
 | 8 | “dividir o painel em quatro partes iguais e pintar uma” | próximo | Duas linhas dividem o painel em quatro partes iguais de cinco por cinco quadradinhos; uma se enche de cor e 25% aparece embaixo. | Helena `apontar-d`, expressão `atencao` | três partes em branco | uma de quatro partes |
 | 9 | “Mostre nos dedos.” | próximo | O painel dividido em quatro, com uma parte pintada. **Pausa de 4 s.** | Helena `escuta`, expressão `curiosa`; quem está na cena pensa junto, de mãos fechadas na frente: os dedos só abrem na resposta | tudo | brincar: contar nos dedos |
-| 10 | “Quatro! Quatro partes” | próximo | As quatro partes se pintam uma por vez e 100% aparece embaixo. | Helena `contar-dedos`, expressão `satisfeita`; Debinha `comemorar` | moldura do painel | conferir |
+| 10 | “Quatro! Quatro partes” | próximo | As quatro partes se pintam uma por vez e 100% aparece embaixo. | Helena e Debinha mostram quatro dedos depois da pausa | moldura do painel | conferir |
 
 **Voz do Zappy:** “Então cinquenta por cento é a mesma coisa que metade!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
@@ -29,7 +29,7 @@ Duração estimada: 62 s (pela fala, com 4 s de pausas) · Elenco: Helena, Debin
 **Acervo usado:** elenco `helena`, `debinha-crianca`, `zappy`; cenário `painel-escola`; objetos `sinal-por-cento`, `painel-cem`, `pincel`, `figurantes-turma`. O que ainda falta desenhar está no [README](README.md).
 
 ## Clipe olitef-explorador-fundamentos-a06-p02 · Dez por cento de desconto
-Duração estimada: 67 s (pela fala, com 3 s de pausas) · Elenco: Helena, Dedé criança · Cenário: loja de jogos com o cartaz de desconto e o painel de cem quadradinhos
+Duração estimada: 88 s (pela fala, com 3 s de pausas) · Elenco: Helena, Dedé criança · Cenário: loja de jogos com o cartaz de desconto e o painel de cem quadradinhos
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -42,12 +42,12 @@ Duração estimada: 67 s (pela fala, com 3 s de pausas) · Elenco: Helena, Dedé
 | 7 | “De quantos reais é o desconto?” | comparação | As dez moedas em fila e um espaço vazio com a palavra desconto. **Pausa de 3 s.** | Helena volta, `escuta`, expressão `curiosa`; Dedé `pensar` | tudo | participação: achar uma parte |
 | 8 | “De um real!” | comparação | Uma moeda vai para o espaço do desconto; as nove que ficam acendem uma vez. | Helena `apontar-d`, expressão `satisfeita`; Dedé `comemorar` | nove moedas | conferir |
 | 9 | “Ele diz o tamanho da parte” | comparação | O sinal de por cento ao lado de duas fileiras pintadas de tamanhos diferentes: um preço pequeno e um preço grande. | Helena `apresentar`, expressão `atencao` | moedas | sintetizar |
-| 10 | “Agora é a sua vez!” | comparação | O painel em branco e as dez moedas de volta em fila, com o espaço do desconto vazio. | Helena `apresentar`, expressão `satisfeita`, olhando para a câmera | tudo | passar a vez |
+| 10 | “Agora é a sua vez!” | comparação | Os três cartões do painel aparecem sobre os grupos. A metade e outro quarto se pintam em cores diferentes. Em seguida aparecem as dez fichas no Preço a pagar e o espaço de Desconto vazio. O novo jogo custa vinte reais. | Helena `apresentar`, expressão `satisfeita`, olhando para a câmera | tudo | passar a vez |
 
 **Voz do Dedé:** “Vou ganhar dez reais de desconto!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Pausas de participação:** 1, somando 3 s. Nelas ninguém fala e nada se revela antes do fim; Helena fica em escuta, com a boca em repouso.
 
-**Último quadro:** O painel em branco, as dez moedas em fila e o espaço do desconto vazio.
+**Último quadro:** O novo preço de vinte reais com dez grupos iguais.
 
 **Acervo usado:** elenco `helena`, `dede-crianca`; cenário `loja-jogos`; objetos `painel-cem`, `jogo-caixa`, `cartaz-dez-por-cento`, `moeda-real`, `etiqueta`. O que ainda falta desenhar está no [README](README.md).

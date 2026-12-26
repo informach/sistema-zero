@@ -8,17 +8,19 @@ const nomes = z.array(xshortText).min(2).max(3).refine(xunique).readonly()
 const par = z.tuple([xshortText, xshortText]).readonly()
 const linha = z.array(xshortText).min(3).max(4).readonly()
 const figura = z.string().regex(/^[a-zA-Z]{1,30}$/)
+const novaFigura = z.strictObject({ consulta: xshortText, figura }).optional()
 const painel = z.discriminatedUnion('tipo', [
   z.strictObject({
     tipo: z.literal('moedas'),
     total: xint(2, 10),
     lados: par,
-    mudanca: z.strictObject({ consulta: xshortText, figura }).optional(),
+    mudanca: novaFigura,
   }),
   z.strictObject({
     tipo: z.literal('pares'),
     itens: z.array(xshortText).min(2).max(4).refine(xunique).readonly(),
     destinos: nomes,
+    mudanca: novaFigura,
     /** Desenho de cada cartão, na ordem de `itens`. */
     figuras: z.array(figura).min(2).max(4).optional(),
   }),

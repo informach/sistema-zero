@@ -19,6 +19,7 @@ test('As equipes recebem mais fichas e o segundo desconto parte de dez', async (
   await expect(saldo).toHaveText(['4', '4'])
   await tap('Conferir')
   await expect(mesa.locator('.ex-novo-grupo')).toBeVisible()
+  await expect(mesa.locator('.ex-novo-grupo')).toHaveCSS('max-height', '212px')
   await shot('duas')
   await tap('Duas no verde')
   await tap('Uma de cada lado')
