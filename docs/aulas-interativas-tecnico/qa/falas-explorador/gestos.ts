@@ -239,7 +239,7 @@ export const comeco = (diz: string, imagem: string): Batida =>
   ve(
     diz,
     'botao-comeco',
-    `A mão toca em Começo, o botão azul em cima do palco, ao lado de Parar. ${imagem}`,
+    `A mão toca em Começo, o botão branco com a letra azul, em cima do palco, ao lado de Parar. ${imagem}`,
   )
 
 // ── a receita de um bloco ────────────────────────────────────────────────────────────────────

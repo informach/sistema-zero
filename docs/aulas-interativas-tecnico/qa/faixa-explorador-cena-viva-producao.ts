@@ -152,7 +152,7 @@ No estúdio de vídeo os oito formam um curso só, \`${CURSO_DOS_VIDEOS}\`, com 
 - **Gavetas à vista:** no Estúdio do Explorador elas ficam na coluna da esquerda, com a figura e o nome embaixo, sempre no mesmo lugar. A fala diz a cor e a figura da gaveta e, depois, o desenho e o nome do bloco.
 - **A receita de cada bloco:** onde ele mora, como é, o que faz e o que mudou na mesa, com um gesto por frase e no máximo um bloco nunca visto por parte. Está nas [Diretrizes](../../../../aulas-interativas-tecnico/DIRETRIZES-PEDAGOGICAS.md#a-receita-para-explicar-um-bloco-direção-de-24122026).
 - **Direção:** a fala, a seta e o movimento dizem a mesma coisa. Quem demonstra dá um passo, para, e só então dá o próximo.
-- **Mudar alguém de lugar** pede o jogo parado: primeiro Começo, o botão azul, depois o dedo no personagem.
+- **Mudar alguém de lugar** pede o jogo parado: primeiro Começo, o botão branco com a setinha que volta, depois o dedo no personagem.
 - **Ritmo:** a fala segue normal, e a aula vai com calma. Depois de cada passo a fala para (*Tempo de ver*): a mão chega devagar, toca, e o resultado fica na tela antes do próximo passo. Abrir a gaveta e tocar no bloco são dois passos. Nunca mostre o passo seguinte com o anterior ainda acontecendo.
 - **Pausas:** a pergunta termina, vem o silêncio, e só depois a resposta aparece. Na pausa de brincar, os personagens fazem o gesto junto com a criança.
 - **Botões:** Verificar projeto fica à direita na faixa Objetivos do projeto, embaixo do editor. Enviar meu projeto fica na barra de cima, ao lado de Reduzir. Eles nunca aparecem soltos.
@@ -170,13 +170,12 @@ No estúdio de vídeo os oito formam um curso só, \`${CURSO_DOS_VIDEOS}\`, com 
 
 1920 × 1080, 30 fps. Tudo o que importa fica entre x 84 e 1836 e entre y 92 e 1008.
 
-## A tela do Estúdio: esperar a nova
+## A tela do Estúdio: a nova já está no app
 
-**Não grave voz nem vídeo antes de a tela nova do Estúdio do Explorador estar pronta no app.** Ela foi escolhida em 24/12/2026 e ainda não foi implementada. O desenho está em \`docs/propostas/faixas-no-padrao-2026-12-24/gen/t7c-sugestao.mjs\`.
+A tela nova do Estúdio do Explorador entrou no app em 25/12/2026. Capture as peças dela antes de gravar: as antigas não servem mais.
 
 - **Continua igual para as falas:** gavetas e blocos com as mesmas figuras, e Rodar verde com a bandeira, em cima do jogo.
-- **Muda:** Começo passa a ser branco, com a palavra e a setinha azuis. As falas que dizem "Começo, o botão azul" estão em O robô explorador (última parte) e em O foguete na mesa 3D (partes 3 e 6).
-- **Quando a tela estiver no app:** compare todas as falas com ela, capture de novo as peças do Estúdio e só então grave.
+- **Mudou:** Começo é branco, com a palavra e a setinha azuis. As falas de O robô explorador já dizem isso. As de O foguete na mesa 3D (partes 3 e 6) ainda dizem "o botão azul": corrija antes de gravar.
 
 ## Antes de gravar cada curso
 
