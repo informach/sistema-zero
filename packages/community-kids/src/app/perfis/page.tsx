@@ -1,6 +1,5 @@
 import { redirect } from 'next/navigation'
 import { PortaDoKids } from '@/components/kids/entrada/porta'
-import { KidsScreen } from '@/components/kids/kids-screen'
 import { ProfilesUnavailable } from '@/components/kids/profiles-unavailable'
 import { StudentEntry } from '@/components/kids/student-entry'
 import { SupportProfileSelector } from '@/components/kids/support-profile-selector'
@@ -30,7 +29,7 @@ export default async function ProfilesPage({
     ])
     if (profiles.status !== 200) return <ProfilesUnavailable />
     return (
-      <KidsScreen innerClassName="max-w-xl">
+      <PortaDoKids inicio="/perfis">
         <SupportProfileSelector
           profiles={(profiles.body?.profiles ?? []).map(({ id, name }) => ({ id, name }))}
           familyChildren={converted.status === 200 ? (converted.body?.children ?? []) : []}
@@ -38,7 +37,7 @@ export default async function ProfilesPage({
           familyName={session.firstName}
           mode={session.act.mode}
         />
-      </KidsScreen>
+      </PortaDoKids>
     )
   }
   const device = await shell.study.recognize()

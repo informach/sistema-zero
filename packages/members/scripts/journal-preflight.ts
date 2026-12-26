@@ -5,7 +5,7 @@
  * gravada em `drizzle.members_migrations`. Uma migration do repositório com `when` abaixo dessa
  * marca, e cujo hash não está gravado, é pulada em silêncio. Este script compara o journal do
  * pacote com o histórico real do banco e sai com código 2 quando algo seria pulado ou quando o
- * banco tem migrations não reconhecidas (por exemplo, a `177` da main na produção). Duas
+ * banco tem migrations não reconhecidas (por exemplo, a `177` da main na produção). Três
  * linhagens históricas exatas podem ser comprovadas por arquivo/âncora/schema; o resultado
  * bruto permanece em `strict`, sem alterar dados, hashes ou carimbos aplicados.
  *

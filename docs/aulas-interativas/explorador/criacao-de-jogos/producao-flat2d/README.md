@@ -1,18 +1,18 @@
 # Criação de Jogos · Explorador · produção em flat 2D
 
-Os oito roteiros foram reescritos em 24/12/2026, com tudo explicado passo a passo. **Os vídeos de O robô explorador e da aula 1 de Cadê o pássaro? são anteriores a essa revisão e precisam ser regravados.** O resto da trilha espera a gravação. Aqui está tudo o que ela pede: 51 clipes em 1173 planos, com o tempo estimado pela fala. Comece pelo [guia de produção e revisão](../../../../../scripts/cursos/estudio/REVISAO-DAS-AULAS.md) e pelo [contrato de storyboard](../../../../propostas/aulas-animadas-2026-12-21/STORYBOARD-EDISVG.md).
+Os oito roteiros foram reescritos em 24/12/2026, com tudo explicado passo a passo. **O robô explorador foi refeito em 25/12/2026 com o roteiro novo e a tela nova do Estúdio (11 min 6 s). O vídeo da aula 1 de Cadê o pássaro? é anterior a essa revisão e precisa ser regravado.** O resto da trilha espera a gravação. Aqui está tudo o que ela pede: 51 clipes em 1173 planos, com o tempo estimado pela fala. Comece pelo [guia de produção e revisão](../../../../../scripts/cursos/estudio/REVISAO-DAS-AULAS.md) e pelo [contrato de storyboard](../../../../propostas/aulas-animadas-2026-12-21/STORYBOARD-EDISVG.md).
 
 | Ordem | Curso | A ideia | Vídeos | Tempo estimado | Storyboard |
 | --- | --- | --- | --- | --- | --- |
-| 1 | O robô explorador | Um programa é uma lista de ordens. O robô faz uma por vez, de cima para baixo. | 5 | 12 min 33 s | [storyboard](o-robo-explorador.storyboard.md) |
+| 1 | O robô explorador | Um programa é uma lista de ordens. O robô faz uma por vez, de cima para baixo. | 5 | 12 min 37 s | [storyboard](o-robo-explorador.storyboard.md) |
 | 2 | Cadê o pássaro? | Cada personagem tem o seu programa. O toque em um não mexe no outro. | 6 | 13 min 42 s | [storyboard](cade-o-passaro.storyboard.md) |
 | 3 | O peixe vai e volta | O que está dentro do Repetir acontece de novo. O que está fora acontece uma vez. | 6 | 12 min 44 s | [storyboard](o-peixe-vai-e-volta.storyboard.md) |
 | 4 | Guarda-estrelas | O placar guarda um número. Cada regra do jogo muda esse número. | 7 | 14 min 00 s | [storyboard](guarda-estrelas.storyboard.md) |
 | 5 | Decola, foguete! | O programa pode fazer uma pergunta. Se a resposta é sim, ele faz o que está dentro. | 7 | 15 min 02 s | [storyboard](decola-foguete.storyboard.md) |
 | 6 | O resgate do sapo | Um personagem pode avisar o outro. Uma história grande é feita de pedaços pequenos. | 8 | 16 min 57 s | [storyboard](o-resgate-do-sapo.storyboard.md) |
-| 7 | O foguete na mesa 3D | Na mesa 3D existe a altura. Para pousar, o foguete desce o mesmo tanto que subiu. | 6 | 13 min 36 s | [storyboard](o-foguete-na-mesa-3d.storyboard.md) |
+| 7 | O foguete na mesa 3D | Na mesa 3D existe a altura. Para pousar, o foguete desce o mesmo tanto que subiu. | 6 | 13 min 42 s | [storyboard](o-foguete-na-mesa-3d.storyboard.md) |
 | 8 | Meu jogo de explorador | Um jogo tem personagem, uma regra e um final. Para melhorar, mude uma coisa e teste. | 6 | 12 min 47 s | [storyboard](meu-jogo-de-explorador.storyboard.md) |
-| | **Total** | | **51** | **111 min 21 s** | |
+| | **Total** | | **51** | **111 min 31 s** | |
 
 No estúdio de vídeo os oito formam um curso só, `criacao-de-jogos-explorador`, com o número de produção na ordem da tabela. Entregue um MP4 por aula, com 3 s entre as partes.
 
@@ -46,7 +46,7 @@ No estúdio de vídeo os oito formam um curso só, `criacao-de-jogos-explorador`
 A tela nova do Estúdio do Explorador entrou no app em 25/12/2026. Capture as peças dela antes de gravar: as antigas não servem mais.
 
 - **Continua igual para as falas:** gavetas e blocos com as mesmas figuras, e Rodar verde com a bandeira, em cima do jogo.
-- **Mudou:** Começo é branco, com a palavra e a setinha azuis. As falas de O robô explorador já dizem isso. As de O foguete na mesa 3D (partes 3 e 6) ainda dizem "o botão azul": corrija antes de gravar.
+- **Começo** é o botão branco com a setinha azul que volta. Mostre o toque em cima do palco, ao lado de Parar. Espere o personagem voltar ao ponto de partida antes de mover um objeto.
 
 ## Antes de gravar cada curso
 
@@ -59,7 +59,7 @@ Repita esta conferência a cada curso, mesmo que ele já tenha passado antes. Aj
 
 ## Como gravar o próximo curso
 
-A gravação de O robô explorador é o modelo **técnico** (arte, câmera e mão); as falas e o exemplo do Dedé seguem o roteiro novo. Todos os comandos partem da raiz.
+A gravação de O robô explorador é o modelo: arte, câmera, mão e ritmo já seguem o roteiro novo e a tela nova do Estúdio. Todos os comandos partem da raiz.
 
 1. Tela do editor: suba o player com `PORT=5209 bun packages/community-kids/e2e-scenes/fixtures/aula-cena-viva/serve.ts`. Depois, `captura-explorador.mjs` extrai as gavetas, os blocos, os menus, o palco e as janelas, e `arte_explorador.py` grava as peças SVG e as medidas (`explorador-medidas.json`).
 2. Grave as falas de [vozes](../vozes/) e alinhe cada tomada com `alinha.py`, com um corte em cada pausa e com `--soltar`, que devolve à palavra o som que o alinhador marcou como silêncio (sem ele a boca fecha antes da hora). Confira o "Oi!" do começo: se ele sair com menos de 0,2 s, corte a tomada logo depois dele.

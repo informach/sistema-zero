@@ -8,6 +8,7 @@ const metadata = z
       readOnly: z.literal(true),
       journalPresent: z.boolean(),
       lessonStructuresPresent: z.boolean(),
+      moldaEnumsPresent: z.boolean(),
     }),
   )
   .length(1)
@@ -27,6 +28,13 @@ export async function readMemberJournalSnapshot(sql: PgClient) {
       await tx`
       select current_setting('transaction_read_only') = 'on' as "readOnly",
         to_regclass('drizzle.members_migrations') is not null as "journalPresent",
+        (select count(*) = 2 from pg_catalog.pg_enum e
+          join pg_catalog.pg_type t on t.oid=e.enumtypid
+          join pg_catalog.pg_namespace n on n.oid=t.typnamespace
+          where n.nspname='members' and (
+            (t.typname='creation_tool' and e.enumlabel='lesson-molda') or
+            (t.typname='lesson_block_kind' and e.enumlabel='molda')
+          )) as "moldaEnumsPresent",
         exists(select 1 from pg_catalog.pg_class c join pg_catalog.pg_namespace n on n.oid=c.relnamespace
           where n.nspname='members' and c.relname='lesson_structures' and c.relkind in ('r','p')) as "lessonStructuresPresent"`,
     )
@@ -58,6 +66,7 @@ export async function readMemberJournalSnapshot(sql: PgClient) {
       applied,
       schema: HistoricalSchemaFactsSchema.parse({
         lessonStructuresPresent: facts.lessonStructuresPresent,
+        moldaEnumsPresent: facts.moldaEnumsPresent,
         columns,
       }),
     }

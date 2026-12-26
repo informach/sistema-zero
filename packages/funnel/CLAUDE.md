@@ -96,16 +96,8 @@ ferramentas, aparelho autorizado e "E tem mais: o pacote também é para você")
 
 ## Revisão Família — fronteiras comerciais (04/12/2026)
 
-- Bibliotecas avulsas: `account-library.offersForAccount` recebe página/busca/cursor estritos
-  (padrão 20, máximo 50 por página). Requalifica sessão e família atuais e envolve o cursor
-  Catalog com hash conta+família+busca; quem já tem o catálogo digital recebe lista vazia sem
-  continuação. `gatewayFamilyPackageCatalog` usa POST HMAC com o corpo inteiro assinado em
-  `/catalog/internal/family-prices/libraries` e `/libraries/lookup`, somente consumer `funnel`,
-  privado/no-store. Não há GET legado nem catálogo global truncado. Cotar usa lookup exato
-  ID+slug, não busca na primeira página; mantém os checks de nonce, vínculo obrigatório e
-  condição mensal (`subscription/billing_cycle/1`) ou anual (`one_time/fixed12/null`).
-  Testes dirigidos: `family-account-library.test.ts`, `family-library-offers-transport.test.ts`;
-  a prova PG Catalog `family-library-offers-pagination.test.ts` cota ambas fora da primeira página.
+- A assinatura ativa dá acesso às bibliotecas da família. A conta vende cursos avulsos
+  e assinatura. Uma biblioteca isolada não gera cotação ou pedido pela conta.
 
 - `familyState` inclui versões dos pedidos, efeitos e autorizações de crédito. Capturar ANTES
   da cobertura; comparar sob a trava `family-order:<familyId>` antes de aceitar pedido novo.
@@ -299,25 +291,6 @@ adaptador `gatewayRecurringAmounts` (`POST /payments/subscriptions/:id/recurring
   - Testes: `tests/unit/family-account-workshop.test.ts`, `workshop-ticket.test.ts`, o bloco do
     ingresso em `family-account-http.test.ts` e
     `tests/integration/family-workshop-order-postgres.test.ts` (`FAMILY_ORDERS_TEST_DATABASE_URL`).
-- **Biblioteca avulsa pela conta (proposta Família: "avulsos para não assinantes", 05/12/2026):**
-  ações `library-offers` e `library-quote` da porta da conta (`family-order/account-library.ts`,
-  `createAccountLibrary`, composta em `wiring.ts` por `familyAccountLibrary`); sem login recente e
-  com 2 KiB. Fechadas pelo `FAMILY_COMMERCE_ENABLED` antes de qualquer chamada (409 "ainda não
-  disponível"). A vitrine: `buyerFamily` + `assertCurrent`, cobertura do Members e, se a assinatura
-  vigente inclui o catálogo digital, `{includedInSubscription: true, items: []}` sem chamar o
-  Catalog; senão os itens de `GET /catalog/internal/family-prices/libraries`
-  (`gatewayFamilyPackageCatalog.libraryOffers`, lista conferida por `FamilyLibraryOfferListSchema`;
-  lista vazia é resposta de verdade; 409 de venda desligada = "ainda não disponível"; o resto =
-  dependência). A cotação (`{libraryId, slug, plano}`, `FamilyAccountLibraryQuoteRequestSchema`):
-  a biblioteca precisa estar na vitrine com o mesmo id e slug e com preço naquela condição (senão
-  422 "Esta biblioteca não está à venda nesta condição."); a oferta vem de
-  `familyLibraryOfferCodes(libraryId)[plano]`, nunca do corpo; a cobertura leva o slug e o assinante
-  recebe 422 "Incluído na sua assinatura."; a volta do Catalog precisa ter um componente só, com a
-  mesma oferta, quantidade 1, `benefits.library` = slug e, quando houver, `libraryBinding.libraryId`
-  igual (senão dependência). Vista `FamilyAccountLibraryQuoteViewSchema`. O pedido e o
-  acompanhamento são os da assinatura (`subscribe-order`/`subscribe-status` com `courseCredit:
-  null`). Testes: `tests/unit/family-account-library.test.ts`, o adaptador em
-  `family-account-subscribe.test.ts` e o bloco "biblioteca avulsa" de `family-account-http.test.ts`.
 - **Limites conhecidos:** entrar ou sair a menos de 1 dia da cobrança só vale depois dela (o
   Payments recusa como indisponível e a fila tenta depois); a renovação perdida encerra a extra; o
   cliente HTTP do funil espera 10 s e a rota da borda 35 s, então resposta lenta é repetida pela

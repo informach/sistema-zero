@@ -12,7 +12,7 @@ export function isOwnCheckoutSession(session: SessionUser | null): session is Se
 }
 
 /**
- * Quem compra pela conta (assinatura do pacote e biblioteca avulsa): só a sessão regular da conta
+ * Quem compra pela conta: só a sessão regular da conta
  * adulta própria (suporte, perfil e Kids, nunca; o BFF recusa de novo). O nome e o telefone da
  * conta já preenchem quem paga; o resto a família escreve. `null` = mostrar o recado da conta.
  */

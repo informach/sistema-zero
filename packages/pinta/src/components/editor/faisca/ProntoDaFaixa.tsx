@@ -1,120 +1,101 @@
 /**
- * O "Pronto!" das telas de faixa e a festa (16/12/2026, a Faísca; desde 17/12/2026 também a aula
- * de toda faixa, `FAIXA_NA_AULA`).
+ * O "Pronto!" do Pinta nas telas de faixa.
  *
- * - Fora da aula: grava (`flush`) e abre a festa, com "Meus desenhos" (o mesmo caminho do Voltar).
- * - Na aula com o envio do bloco (`useFaixaNaAula().aoTerminar`, o `onFinish` do `<PintaLesson>`):
- *   grava, envia pelo bloco e só com `true` abre a festa, SEM "Meus desenhos" (o bloco mora na
- *   aula). Com `false` não há festa: o bloco já mostrou o porquê.
- * - Na aula sem envio (bloco de experimentar): grava e abre a festa, sem "Meus desenhos".
+ * - Fora da aula, na Faísca e no Explorador: guarda e abre a festa, com "Meus desenhos".
+ * - Fora da aula, do Construtor em diante: guarda e volta para "Meus desenhos".
+ * - Na aula com o envio do bloco (`useFaixaNaAula().aoTerminar`): guarda, envia e só com `true` abre
+ *   a festa, sem "Meus desenhos". Com `false`, o bloco já disse o porquê.
+ * - Na aula sem envio (o bloco de experimentar): guarda e abre a festa, sem "Meus desenhos".
  */
+import { Botao, desde } from '@sistemazero/ui/kids'
+import { JanelaDoZappy } from '@sistemazero/ui/kids/galeria'
+import { Clapperboard, Palette, Play } from 'lucide-react'
 import { type JSX, type ReactNode, useRef, useState } from 'react'
 import { COPY } from '../../../core/copy'
 import { VectorFrameSvg } from '../../../vector/VectorFrameSvg'
-import { Dialog } from '../../ui/Dialog'
 import { useToast } from '../../ui/Toast'
 import { useEditor, useEditorStores } from '../editorContext'
 import { useVectorEditor } from '../vector/VectorEditorScope'
-import { FAISCA_ZAPPY_SRC, FaiscaOuvir } from './FaiscaZappy'
+import type { FaixaDoEditor } from './faiscaEditor'
 import { useFaixaNaAula } from './faixaNaAula'
 
-/** A festa do "Pronto!": a criação grande, o Zappy com a frase e o Ouvir, Continuar e Meus desenhos. */
+export interface ProntoDaFaixa {
+  /** O toque no "Pronto!". */
+  pronto: () => void
+  /** Guardando ou enviando: o botão fica ocupado. */
+  finishing: boolean
+  festa: boolean
+  fecharFesta: () => void
+  /** "Meus desenhos". Na aula não há para onde ir. */
+  sair: (() => void) | null
+  /** O bloco da aula mandou o desenho para a equipe. */
+  enviado: boolean
+}
+
 export function Festa({
-  open,
-  onClose,
-  onGallery,
+  pronto: { festa, fecharFesta, sair, enviado },
   onReturn,
   obra,
-  obraClassName,
-  fala = COPY.faisca.festaFala,
 }: {
-  open: boolean
-  onClose: () => void
-  /** "Meus desenhos". `null` some com o botão (a aula). */
-  onGallery: (() => void) | null
+  pronto: ProntoDaFaixa
+  /** "Voltar à Cena Viva": a criança veio de lá só para fazer uma pose. */
   onReturn?: () => void
-  /** A criação grande. Sem ela, o quadro de vetor do `VectorEditorScope` (as cascas de vetor). */
+  /** O desenho grande. Sem ele, o quadro de vetor de agora. */
   obra?: ReactNode
-  /** Classe a mais na moldura da criação (o pixel amplia sem suavizar). */
-  obraClassName?: string
-  /** A frase do Zappy (fixa da plataforma). */
-  fala?: string
-}): JSX.Element {
-  const name = useEditor((state) => state.asset.name)
+}): JSX.Element | null {
+  const nome = useEditor((state) => state.asset.name)
+  if (!festa) return null
   return (
-    <Dialog open={open} onClose={onClose} title={COPY.faisca.festaTitulo} wide>
-      <div className="pin-faisca-festa">
-        <figure
-          className={`pin-faisca-festa__obra${obraClassName ? ` ${obraClassName}` : ''}`}
-          aria-label={COPY.faisca.drawingAlt(name)}
-        >
+    <JanelaDoZappy
+      titulo={COPY.faisca.festaTitulo}
+      frase={
+        enviado
+          ? COPY.faisca.festaEnviado
+          : sair
+            ? COPY.faisca.festaFala
+            : COPY.faisca.festaFalaNaAula
+      }
+      jeito="celebrating"
+      foto={
+        <span role="img" aria-label={COPY.faisca.drawingAlt(nome)} className="pin-pronto">
           {obra ?? <ObraDoVetor />}
-        </figure>
-        <div className="pin-faisca-zappy pin-faisca-zappy--festa">
-          <img src={FAISCA_ZAPPY_SRC} alt={COPY.faisca.zappy} width={96} height={96} />
-          <div className="pin-faisca-balao">
-            <p>{fala}</p>
-            <FaiscaOuvir texto={fala} />
-          </div>
-        </div>
-        <div className="pin-faisca-festa__acoes">
-          <button type="button" className="pin-faisca-botao" onClick={onClose}>
+        </span>
+      }
+      onFechar={fecharFesta}
+      acoes={(fechar) => (
+        <>
+          <Botao papel="seguir" grande icone={Play} onClick={fechar}>
             {COPY.faisca.continuar}
-          </button>
+          </Botao>
           {onReturn ? (
-            <button
-              type="button"
-              className="pin-faisca-botao pin-faisca-botao--verde"
-              onClick={onReturn}
-            >
+            <Botao papel="outro" grande icone={Clapperboard} onClick={onReturn}>
               Voltar à Cena Viva
-            </button>
-          ) : null}
-          {onGallery ? (
-            <button
-              type="button"
-              className="pin-faisca-botao pin-faisca-botao--verde"
-              onClick={onGallery}
-            >
+            </Botao>
+          ) : sair ? (
+            <Botao papel="outro" grande icone={Palette} onClick={sair}>
               {COPY.faisca.meusDesenhos}
-            </button>
+            </Botao>
           ) : null}
-        </div>
-      </div>
-    </Dialog>
+        </>
+      )}
+    />
   )
 }
 
 /** O quadro de vetor de agora (só dentro do `VectorEditorScope`). */
 function ObraDoVetor(): JSX.Element {
   const { doc } = useVectorEditor()
-  return (
-    <VectorFrameSvg
-      width={doc.width}
-      height={doc.height}
-      shapes={doc.shapes}
-      className="block h-auto w-full"
-    />
-  )
+  return <VectorFrameSvg width={doc.width} height={doc.height} shapes={doc.shapes} />
 }
 
-export interface ProntoDaFaixa {
-  /** O toque no "Pronto!". */
-  pronto: () => void
-  /** Gravando ou enviando: o botão fica ocupado. */
-  finishing: boolean
-  festa: boolean
-  fecharFesta: () => void
-}
-
-/** O caminho do "Pronto!" de toda casca de vetor (ver o topo do arquivo). */
-export function useProntoDaFaixa(): ProntoDaFaixa {
+export function useProntoDaFaixa(faixa: FaixaDoEditor, onBack: (() => void) | null): ProntoDaFaixa {
   const { editor } = useEditorStores()
   const { showToast } = useToast()
-  const { aoTerminar } = useFaixaNaAula()
+  const { naAula, aoTerminar } = useFaixaNaAula()
   const [festa, setFesta] = useState(false)
   const [finishing, setFinishing] = useState(false)
   const ocupado = useRef(false)
+  const sair = naAula ? null : onBack
 
   function pronto(): void {
     if (ocupado.current) return
@@ -129,7 +110,9 @@ export function useProntoDaFaixa(): ProntoDaFaixa {
         }
         // Na aula, o envio é o do bloco (impressão do conteúdo e "envio em dia" inclusos).
         const enviado = aoTerminar ? await aoTerminar().catch(() => false) : true
-        if (enviado) setFesta(true)
+        if (!enviado) return
+        if (sair && desde(faixa, 'construtor')) sair()
+        else setFesta(true)
       } finally {
         ocupado.current = false
         setFinishing(false)
@@ -137,5 +120,12 @@ export function useProntoDaFaixa(): ProntoDaFaixa {
     })()
   }
 
-  return { pronto, finishing, festa, fecharFesta: () => setFesta(false) }
+  return {
+    pronto,
+    finishing,
+    festa,
+    fecharFesta: () => setFesta(false),
+    sair,
+    enviado: Boolean(aoTerminar),
+  }
 }

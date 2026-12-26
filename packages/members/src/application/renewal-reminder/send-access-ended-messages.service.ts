@@ -24,7 +24,7 @@ export interface AccessEndedMessagesOptions {
   batchLimit?: number
   /** Base do app Kids (o responsável entra para a criança continuar). Sem ela, a continuidade. */
   kidsAppUrl?: string
-  /** Base do app adulto (`/cursos`). Sem ela, a continuidade adulta. */
+  /** Base do app adulto (`/aprender`). Sem ela, a continuidade adulta. */
   adultAppUrl?: string
 }
 
@@ -241,7 +241,7 @@ export class SendAccessEndedMessagesService {
 
   /**
    * `gift-bonus-days` (Kids, ao responsável) ou `gift-bonus-days-adult`: "você ganhou mais N dias".
-   * `data` é o fim REAL; o link leva ao app (Kids: entrada do responsável; adulto: `/cursos`).
+   * `data` é o fim REAL; o link leva ao app (Kids: entrada do responsável; adulto: `/aprender`).
    */
   private async sendBonusDays(group: BonusDaysEntitlement[]) {
     const first = group[0]
@@ -250,7 +250,7 @@ export class SendAccessEndedMessagesService {
     const templateKey = adult ? 'gift-bonus-days-adult' : 'gift-bonus-days'
     const link = adult
       ? this.opts.adultAppUrl
-        ? `${this.opts.adultAppUrl.replace(/\/+$/, '')}/cursos`
+        ? `${this.opts.adultAppUrl.replace(/\/+$/, '')}/aprender`
         : accessEndedLink(this.opts.funnelUrl, 'adult', 'fim-do-presente')
       : this.opts.adultAppUrl || this.opts.kidsAppUrl
         ? familiaLink(this.opts.adultAppUrl, '/minha-familia', {

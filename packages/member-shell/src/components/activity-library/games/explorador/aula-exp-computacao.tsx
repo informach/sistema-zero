@@ -996,7 +996,8 @@ function Oficina({ config, marks, play, onDecide, onPlay, disabled }: Props) {
   )
 }
 
-function Praca() {
+function Praca({ destino, concluida }: { destino: 'ponte' | 'flor'; concluida: boolean }) {
+  const caminho = destino === 'flor' ? 'M392 130Q440 163 579 144' : 'M392 130L460 115'
   return (
     <svg
       viewBox="0 0 640 170"
@@ -1010,7 +1011,7 @@ function Praca() {
       <path d="M0 99Q148 64 342 102Q508 57 640 96V170H0Z" fill="#b2e18a" />
       <path d="M246 85Q210 108 237 126T216 170H340Q370 142 314 114T314 86" fill="#49b9df" />
       <path
-        d="M0 148L161 130M366 128L480 119L572 139"
+        d="M0 148L161 136M366 139L392 130L460 115M392 130Q440 163 579 144"
         fill="none"
         stroke="#ffe4ad"
         strokeWidth="29"
@@ -1038,6 +1039,21 @@ function Praca() {
         <circle cx="106" cy="76" r="22" />
       </g>
       <path d="M80 68v50" stroke="#895632" strokeWidth="11" />
+      <g fill="#fff" stroke="#293352" strokeWidth="3">
+        <path d="M33 141V84" strokeWidth="6" />
+        <path d="M35 84H71L59 95L71 106H35Z" fill="#3368e8" />
+        <circle cx="33" cy="144" r="9" />
+      </g>
+      {concluida && (
+        <path
+          d={`M42 144L161 139Q260 96 366 139L392 130 ${caminho}`}
+          fill="none"
+          stroke="#1d4fc6"
+          strokeDasharray="6 12"
+          strokeWidth="7"
+          strokeLinecap="round"
+        />
+      )}
     </svg>
   )
 }
@@ -1067,6 +1083,30 @@ function percorrer(p: readonly number[], n: number, obra: boolean) {
   }
   return { vistos, pos, bateu, passos: vistos.length - 1 + Number(bateu) }
 }
+function Pedra() {
+  return (
+    <svg viewBox="0 0 64 64" aria-hidden="true">
+      <ellipse cx="32" cy="54" rx="30" ry="5" fill="#c1d6ac" />
+      <path d="M4 44 13 23 28 11 45 15 58 32 61 47 53 54H13L4 51Z" fill="#a3b2c9" />
+      <path d="M13 23 28 11 45 15 37 26 19 31Z" fill="#e1eaf4" />
+      <path d="M37 26 45 15 58 32 61 47 53 54H13L31 46Z" fill="#7485a3" />
+      <path
+        d="M4 44 13 23 28 11 45 15 58 32 61 47 53 54H13L4 51Z"
+        stroke="#2d4164"
+        strokeWidth="4"
+        strokeLinejoin="round"
+        fill="none"
+      />
+      <path
+        d="M15 38 20 31 27 29"
+        stroke="#d8e3f2"
+        strokeWidth="3"
+        fill="none"
+        strokeLinecap="round"
+      />
+    </svg>
+  )
+}
 function Caminho({ p, n, obra }: { p: readonly number[]; n: number; obra: boolean }) {
   const { vistos, pos, bateu } = percorrer(p, n, obra)
   return (
@@ -1086,7 +1126,7 @@ function Caminho({ p, n, obra }: { p: readonly number[]; n: number; obra: boolea
       {[0, 1, 2, 3, 4, 5].map((i) => (
         <div key={i} data-visitado={vistos.includes(i)} data-bateu={bateu && pos === i}>
           {i === 2 && <Flag />}
-          {i === 4 && obra && <Mountain />}
+          {i === 4 && obra && <Pedra />}
           {i === pos && <Robozinho />}
         </div>
       ))}
@@ -1174,7 +1214,7 @@ function Pares({ v, n }: { v: number; n: number }) {
     <div
       role="img"
       className="ix-pares"
-      aria-label={n + ' pares, ' + (v ? 'coração e estrela' : 'estrela e coração')}
+      aria-label={`${n} ${n === 1 ? 'par' : 'pares'}, ${v ? 'coração e estrela' : 'estrela e coração'}`}
     >
       {Array.from({ length: n }, (_, i) => (
         <span key={'par' + String(i)} data-inverter={v === 1}>
@@ -1218,7 +1258,7 @@ function Trem({ pos, meta }: { pos: number; meta: number }) {
       aria-label={'Trem na casa ' + (pos + 1) + ', bandeira na casa ' + (meta + 1)}
     >
       {[0, 1, 2, 3].map((i) => (
-        <span key={i}>
+        <span key={i} data-aqui={i === pos} data-passou={i > 0 && i < pos}>
           {i === meta && <Flag />}
           {i === pos && <Trenzinho />}
         </span>
@@ -1280,10 +1320,10 @@ function Laboratorio({ config, play, marks, disabled, onPlay, onDecide }: Props)
           conferir.current()
         } else rodar(etapa + 1)
       },
-      etapa === 1 ? 260 : 550,
+      total === 0 && trem ? 1100 : etapa === 1 ? 260 : 550,
     )
     return () => clearTimeout(id)
-  }, [etapa, total])
+  }, [etapa, total, trem])
   useEffect(() => {
     if (!demo) return
     const id = setTimeout(
@@ -1310,7 +1350,7 @@ function Laboratorio({ config, play, marks, disabled, onPlay, onDecide }: Props)
   return (
     <div className="ix-lab" ref={quadro}>
       {mapa ? (
-        <Praca />
+        <Praca destino={c} concluida={fim} />
       ) : rota ? (
         <Caminho p={p} n={n} obra={c === 'obra'} />
       ) : formatos ? (
@@ -1335,7 +1375,7 @@ function Laboratorio({ config, play, marks, disabled, onPlay, onDecide }: Props)
           <Trem pos={n} meta={meta} />
           {(etapa > 0 || fim || erro) && (
             <p className="ix-previsao" role="status">
-              Previsão • {p[1]}　 Passos dados • {n}
+              Você marcou {p[1]} • O trem deu {n} {n === 1 ? 'passo' : 'passos'}
             </p>
           )}
         </>
@@ -1412,6 +1452,7 @@ function Laboratorio({ config, play, marks, disabled, onPlay, onDecide }: Props)
                 {(i === 0 ? regras : trem ? ['0', '1', '2', '3'] : ['0', '1', '2']).map((s, j) => (
                   <button
                     key={s}
+                    aria-label={faixa && i === 0 ? s : undefined}
                     data-grupo={i}
                     data-op={j}
                     type="button"

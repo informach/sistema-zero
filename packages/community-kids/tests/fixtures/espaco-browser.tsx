@@ -1,7 +1,7 @@
 import { AGE_BAND_DEFINITIONS, isAgeBand } from '@sistemazero/core/age-bands'
 import { AVATAR_CATALOG, drawAvatar } from '@sistemazero/core/avatar'
 import { createMoradaHouse, MORADA_CATALOG, moradaPrice } from '@sistemazero/core/morada'
-import { Botao, desde, Porta, Recado, Selo } from '@sistemazero/member-shell/components/kids'
+import { desde, Porta, Selo } from '@sistemazero/member-shell/components/kids'
 import type { StudioDrawer } from '@sistemazero/member-shell/server/studio-unlocks'
 import { PecasDoKids } from '@sistemazero/ui/kids'
 import { Award, Medal, Palette } from 'lucide-react'
@@ -9,7 +9,7 @@ import { AppRouterContext } from 'next/dist/shared/lib/app-router-context.shared
 import type { ReactNode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { AvatarConfiguratorClient } from '../../src/components/kids/avatar3d/configurator-client'
-import { Adesivos } from '../../src/components/kids/espaco/adesivos'
+import { Adesivos, PrimeiroAdesivo } from '../../src/components/kids/espaco/adesivos'
 import { MeusCertificados } from '../../src/components/kids/espaco/certificados'
 import {
   AcabouDeGanhar,
@@ -271,18 +271,7 @@ const TELAS: Record<string, () => ReactNode> = {
       <Pagina>
         <h1 className="sr-only">Meu espaço</h1>
         <QuemEuSouNaFaisca {...eu} moedas="120" estrelas={vazia ? 0 : 2} />
-        {vazia ? (
-          <Recado
-            pose="happy"
-            titulo="Faça uma aula e ganhe um adesivo!"
-            ouvir={['Faça uma aula e ganhe um adesivo!']}
-            acoes={
-              <Botao como="a" href="#" papel="seguir">
-                Vamos!
-              </Botao>
-            }
-          />
-        ) : null}
+        {vazia ? <PrimeiroAdesivo /> : null}
         <Adesivos
           cursos={[
             cursoDoAdesivo(1, 'Oi, Gato!', !vazia),

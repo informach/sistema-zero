@@ -408,7 +408,7 @@ for (const theme of ['claro', 'escuro']) {
     const failure = page.getByRole('dialog', { name: 'Vamos proteger sua criação', exact: true })
     await expect(failure).toBeVisible()
     await expect(
-      failure.getByText('Uma cópia de recuperação já está guardada neste dispositivo.', {
+      failure.getByText('Já há uma cópia das suas mudanças neste aparelho.', {
         exact: false,
       }),
     ).toBeVisible()
@@ -428,9 +428,9 @@ for (const theme of ['claro', 'escuro']) {
       exact: true,
     })
     await expect(recovery).toBeVisible()
-    await recovery.getByRole('button', { name: COPY.a11y.closeDialog, exact: true }).click()
+    await recovery.getByRole('button', { name: 'Fechar', exact: true }).click()
     await expect(recovery).toHaveCount(0)
-    await page.getByRole('button', { name: 'Ver cópia encontrada', exact: true }).click()
+    await page.getByRole('button', { name: 'Ver a cópia', exact: true }).click()
     await expect(recovery).toBeVisible()
     await page.screenshot({ path: info.outputPath('continuar-trabalho.png') })
     await page.evaluate(() => sessionStorage.removeItem('molda-e2e-block-save'))

@@ -7,18 +7,34 @@
  *
  * Os nomes que a criança deu (peças, cores) ficam só na tela; o Zappy lê só as frases fixas.
  */
+
 import {
   ARQUITETO_RELACAO_TIPOS,
   ARQUITETO_VISTAS,
   ARQUITETO_WORK_LIMITS,
 } from '@sistemazero/core/creations/arquiteto-work'
-import type { JSX, ReactNode } from 'react'
+import type { CorDeFuncao } from '@sistemazero/ui/kids'
+import {
+  Ajuste,
+  Ajustes,
+  Botao,
+  Campo,
+  CampoDeLista,
+  Instrumento,
+  LadoDaFerramenta,
+  NomeDoPedaco,
+  Pedaco,
+  Selo,
+} from '@sistemazero/ui/kids'
+import { ArrowUpFromLine, Combine, Crosshair, Grid3x3, type LucideIcon, X } from 'lucide-react'
+import type { JSX } from 'react'
 import {
   ARQUITETO_SCENE_COPY,
   type ArquitetoTarefaId,
   INVENTOR_SCENE_COPY,
 } from '../../../../core/faiscaSceneCopy'
 import type { MoldaSceneDocument } from '../../../../scene/document'
+import { SeloDoEstado } from '../SeloDoEstado'
 import {
   ARQUITETO_FERRAMENTAS,
   ARQUITETO_FINALIDADES,
@@ -47,38 +63,23 @@ import type { InventorScene } from './useInventorScene'
 
 const copy = ARQUITETO_SCENE_COPY
 
-function Rotulo({ children }: { children: ReactNode }): JSX.Element {
-  return <p className="mld-inv-rotulo">{children}</p>
-}
-
 /** O alto do palco: as seis tarefas, o referencial em uso e a Guardiã ao lado. */
 export function ArquitetoStageTop({ arq }: { arq: ArquitetoScene }): JSX.Element {
   const aula = useMoldaFaixaPode()
   return (
-    <div className="mld-inv-topo mld-arq-topo">
-      <fieldset
-        aria-label={copy.tarefas.group}
-        className="mld-fx-seg mld-inv-tarefas mld-arq-tarefas"
-      >
+    <div className="mld-alto">
+      <Ajustes nome={copy.tarefas.group} juntos>
         {arquitetoTarefasDaAula(aula).map((id) => (
-          <button
-            key={id}
-            type="button"
-            className="mld-fx-pill"
-            aria-pressed={arq.tarefa === id}
-            onClick={() => arq.pickTarefa(id)}
-          >
+          <Ajuste key={id} escolhido={arq.tarefa === id} onClick={() => arq.pickTarefa(id)}>
             {copy.tarefas[id]}
             {id === 'relacoes' && arq.quebradas ? (
-              <span className="mld-arq-alerta">{arq.quebradas}</span>
+              <span className="mld-conta">{arq.quebradas}</span>
             ) : null}
-          </button>
+          </Ajuste>
         ))}
-      </fieldset>
-      <span className="mld-fx-olhar__space" />
-      <span className="mld-arq-chip" data-ref={arq.ref}>
-        {copy.referencial.chip[arq.ref]}
-      </span>
+      </Ajustes>
+      <span className="mld-cresce" />
+      <Selo>{copy.referencial.chip[arq.ref]}</Selo>
       <ArquitetoGuardiaBotao arq={arq} />
     </div>
   )
@@ -87,34 +88,22 @@ export function ArquitetoStageTop({ arq }: { arq: ArquitetoScene }): JSX.Element
 /** O botão "Guardiã ao lado" com a lista dos desenhos do Pinta (o Visionário também usa). */
 export function ArquitetoGuardiaBotao({ arq }: { arq: ArquitetoScene }): JSX.Element {
   return (
-    <span className="mld-inv-esboco">
-      <button
-        type="button"
-        className="mld-fx-mini"
-        aria-pressed={arq.guardiaOn}
-        onClick={arq.toggleGuardia}
-      >
+    <span className="mld-abre">
+      <Ajuste escolhido={arq.guardiaOn} onClick={arq.toggleGuardia}>
         {copy.guardia.botao}
-      </button>
+      </Ajuste>
       {arq.guardiaLista ? (
-        <section aria-label={copy.guardia.titulo} className="mld-inv-esboco__lista">
+        <section aria-label={copy.guardia.titulo} className="mld-abre__lista">
           {arq.guardiaLista.length ? (
             arq.guardiaLista.map((item) => (
-              <button
-                key={item.id}
-                type="button"
-                className="mld-fx-mini mld-fx-mini--opcao"
-                onClick={() => arq.chooseGuardia(item.id)}
-              >
+              <Ajuste key={item.id} onClick={() => arq.chooseGuardia(item.id)}>
                 {item.name}
-              </button>
+              </Ajuste>
             ))
           ) : (
-            <span className="mld-fx-nota">{copy.guardia.semDesenho}</span>
+            <span className="kz-apoio">{copy.guardia.semDesenho}</span>
           )}
-          <button type="button" className="mld-fx-mini" onClick={arq.closeGuardiaLista}>
-            {INVENTOR_SCENE_COPY.panels.close}
-          </button>
+          <Ajuste onClick={arq.closeGuardiaLista}>{INVENTOR_SCENE_COPY.panels.close}</Ajuste>
         </section>
       ) : null}
     </span>
@@ -139,14 +128,14 @@ export function ArquitetoStageLayer({
           src={arq.guardia.url}
           alt={copy.guardia.alt}
           draggable={false}
-          className="mld-arq-guardia"
+          className="mld-guardia"
         />
       ) : null}
       {arq.tarefa !== 'conferir' ? (
-        <section aria-label={copy.vistas.rotulo} className="mld-arq-esconde">
-          <Rotulo>{copy.vistas.rotulo}</Rotulo>
+        <section aria-label={copy.vistas.rotulo} className="mld-aviso-da-vista">
+          <NomeDoPedaco>{copy.vistas.rotulo}</NomeDoPedaco>
           {arq.naoMostra.map((texto) => (
-            <p key={texto} className="mld-arq-esconde__texto">
+            <p key={texto} className="kz-apoio">
               {texto}
             </p>
           ))}
@@ -169,10 +158,10 @@ export function ArquitetoSide({
   const aula = useMoldaFaixaPode()
   const tarefa: ArquitetoTarefaId = arq.tarefa
   return (
-    <aside aria-label={copy.coluna[tarefa]} className="mld-fx-side mld-inv-side mld-arq-side">
+    <LadoDaFerramenta rotulo={copy.coluna[tarefa]}>
       {tarefa === 'montar' ? (
         <>
-          <InventorEscolhida kit={inv} />
+          <InventorEscolhida kit={inv} document={document} />
           <Referencial arq={arq} />
           <Escala arq={arq} />
           <FerramentasNovas arq={arq} />
@@ -183,14 +172,14 @@ export function ArquitetoSide({
       {tarefa === 'relacoes' ? <Relacoes arq={arq} document={document} /> : null}
       {tarefa === 'pintar' ? (
         <>
-          <InventorEscolhida kit={inv} />
+          <InventorEscolhida kit={inv} document={document} />
           <CoresComNome arq={arq} />
           <InventorPintar kit={inv} document={document} />
         </>
       ) : null}
       {tarefa === 'animar' ? (
         <>
-          <InventorEscolhida kit={inv} />
+          <InventorEscolhida kit={inv} document={document} />
           {aula.pode('model.pivot') ? <PontoDeGiro arq={arq} /> : null}
           <Poses arq={arq} />
           <InventorAnimar kit={inv} document={document} />
@@ -199,10 +188,10 @@ export function ArquitetoSide({
       {tarefa === 'conferir' ? (
         <>
           <Criterios arq={arq} />
-          <InventorConferir kit={inv} />
+          <InventorConferir kit={inv} abre />
         </>
       ) : null}
-    </aside>
+    </LadoDaFerramenta>
   )
 }
 
@@ -232,55 +221,43 @@ function Referencial({
         : copy.numeros.notaVista
   const mover = arq.ref === 'vista' ? 'mundo' : arq.ref
   return (
-    <div className="mld-arq-bloco">
-      <Rotulo>{r.rotulo}</Rotulo>
-      <fieldset aria-label={r.rotulo} className="mld-fx-seg mld-arq-seg3">
+    <Pedaco nome={r.rotulo} abre aberto>
+      <Ajustes nome={r.rotulo} colunas="linha">
         {ARQUITETO_REFERENCIAIS.map((id) => (
-          <button
-            key={id}
-            type="button"
-            className="mld-fx-pill"
-            aria-pressed={arq.ref === id}
-            onClick={() => arq.pickRef(id)}
-          >
+          <Ajuste key={id} escolhido={arq.ref === id} onClick={() => arq.pickRef(id)}>
             {r.nome[id]}
-          </button>
+          </Ajuste>
         ))}
-      </fieldset>
-      <p className="mld-fx-nota">{r.explica[arq.ref]}</p>
-      <Rotulo>{rotulo ?? copy.numeros.rotulo}</Rotulo>
-      <dl className="mld-arq-numeros">
+      </Ajustes>
+      <p className="kz-apoio">{r.explica[arq.ref]}</p>
+      <NomeDoPedaco>{rotulo ?? copy.numeros.rotulo}</NomeDoPedaco>
+      <dl className="mld-numeros">
         {nomes.map((nome, i) => (
-          <div key={nome} className="mld-arq-numero" data-eixo={i}>
+          <div key={nome} data-eixo={i}>
             <dt>{nome}</dt>
             <dd>{numeros?.[i] ?? '·'}</dd>
           </div>
         ))}
       </dl>
-      <p className="mld-fx-nota">{nota}</p>
-      {notaExtra ? <p className="mld-fx-nota">{notaExtra}</p> : null}
+      <p className="kz-apoio">{nota}</p>
+      {notaExtra ? <p className="kz-apoio">{notaExtra}</p> : null}
       {arq.pieceId && aula.pecas ? (
         <>
-          <Rotulo>
+          <NomeDoPedaco>
             {copy.mover.rotulo(mover === 'peca' ? 'X e Z da peça' : 'X e Z do mundo')}
-          </Rotulo>
-          <div className="mld-fx-grade2">
+          </NomeDoPedaco>
+          <Ajustes colunas={2}>
             {(['X', 'Z'] as const).flatMap((eixo) =>
               ([-1, 1] as const).map((sinal) => (
-                <button
-                  key={`${eixo}${sinal}`}
-                  type="button"
-                  className="mld-fx-mini"
-                  onClick={() => arq.moverNoReferencial(eixo, sinal)}
-                >
+                <Ajuste key={`${eixo}${sinal}`} onClick={() => arq.moverNoReferencial(eixo, sinal)}>
                   {copy.mover.eixo(eixo, mover, sinal)}
-                </button>
+                </Ajuste>
               )),
             )}
-          </div>
+          </Ajustes>
         </>
       ) : null}
-    </div>
+    </Pedaco>
   )
 }
 
@@ -302,13 +279,7 @@ function MiniMapa({
   const cx = (agora.min[0]! + agora.max[0]!) / 2
   const cz = (agora.min[2]! + agora.max[2]!) / 2
   return (
-    <svg
-      width="96"
-      height="80"
-      viewBox={`${x0} ${z0} ${w} ${h}`}
-      aria-hidden="true"
-      className="mld-arq-mapa"
-    >
+    <svg width="96" height="80" viewBox={`${x0} ${z0} ${w} ${h}`} aria-hidden="true">
       <rect x={x0} y={z0} width={w} height={h} fill="#C4D5EA" />
       <rect
         x={alvo.min[0]}
@@ -326,11 +297,10 @@ function Prever({ arq, inv }: { arq: ArquitetoScene; inv: InventorScene }): JSX.
   const p = copy.prever
   if (!arq.pieceId)
     return (
-      <div className="mld-arq-bloco">
-        <Rotulo>{copy.coluna.prever}</Rotulo>
-        <p className="mld-fx-nota">{copy.semPeca}</p>
+      <Pedaco nome={copy.coluna.prever}>
+        <p className="kz-apoio">{copy.semPeca}</p>
         <Registro arq={arq} />
-      </div>
+      </Pedaco>
     )
   const passos = [
     { id: 'girar', texto: p.girar, ref: false },
@@ -339,85 +309,76 @@ function Prever({ arq, inv }: { arq: ArquitetoScene; inv: InventorScene }): JSX.
   const ordem = arq.ordem === 'girar' ? passos : [passos[1]!, passos[0]!]
   const pode = !!arq.previsao && !arq.aplicado
   return (
-    <div className="mld-arq-bloco">
-      <Rotulo>{p.rotulo(inv.quemNome)}</Rotulo>
-      <p className="mld-fx-nota">{p.explica}</p>
-      <ol className="mld-arq-passos">
+    <Pedaco nome={p.rotulo(inv.quemNome)}>
+      <p className="kz-apoio">{p.explica}</p>
+      <ol className="mld-lista">
         {ordem.map((passo, i) => (
-          <li key={passo.id} className="mld-arq-passo">
-            <span className="mld-arq-passo__n" aria-hidden="true">
+          <li key={passo.id} className="mld-item">
+            <span className="mld-numero" aria-hidden="true">
               {i + 1}
             </span>
-            <span className="mld-arq-passo__texto">{passo.texto}</span>
+            <span className="mld-cresce">{passo.texto}</span>
             {passo.ref ? (
-              <button type="button" className="mld-fx-mini" onClick={arq.trocarRefPasso}>
-                {p.refBotao[arq.refPasso]}
-              </button>
+              <Ajuste onClick={arq.trocarRefPasso}>{p.refBotao[arq.refPasso]}</Ajuste>
             ) : null}
           </li>
         ))}
       </ol>
-      <button type="button" className="mld-fx-mini mld-fx-mini--opcao" onClick={arq.trocarOrdem}>
-        {p.trocarOrdem}
-      </button>
-      <Rotulo>{p.previsao}</Rotulo>
-      <fieldset aria-label={p.opcoesRotulo} className="mld-arq-opcoes">
+      <Ajuste onClick={arq.trocarOrdem}>{p.trocarOrdem}</Ajuste>
+      <NomeDoPedaco>{p.previsao}</NomeDoPedaco>
+      <Ajustes nome={p.opcoesRotulo} colunas={3}>
         {(['A', 'B', 'C'] as const).map((letra: ArquitetoLetra) => (
-          <button
+          <Ajuste
             key={letra}
-            type="button"
-            className="mld-arq-opcao"
+            jeito="embaixo"
+            className="mld-previsao"
+            escolhido={arq.previsao === letra}
             aria-label={p.opcao(letra)}
-            aria-pressed={arq.previsao === letra}
             onClick={() => arq.marcarPrevisao(letra)}
           >
             {arq.prever ? (
               <MiniMapa agora={arq.prever.agora} alvo={arq.prever.opcoes[letra]} />
             ) : null}
-            <span className="mld-arq-opcao__letra">{letra}</span>
-          </button>
+            {letra}
+          </Ajuste>
         ))}
-      </fieldset>
-      <p className="mld-fx-nota">{p.opcoesNota}</p>
-      <button
-        type="button"
-        className={pode ? 'mld-fx-azul mld-arq-aplicar' : 'mld-fx-mini mld-arq-aplicar'}
+      </Ajustes>
+      <p className="kz-apoio">{p.opcoesNota}</p>
+      <Botao
+        papel={pode ? 'projeto' : 'outro'}
+        cheio
         aria-disabled={!pode && !arq.aplicado ? true : undefined}
         onClick={arq.aplicar}
       >
         {arq.aplicado ? p.desfazer : arq.previsao ? p.aplicar : p.marqueAntes}
-      </button>
+      </Botao>
       {arq.aplicado ? (
-        <div className="mld-arq-comparacao" data-bateu={arq.aplicado.bateu || undefined}>
-          <p role="status" className="mld-arq-comparacao__texto">
+        <div className="mld-caixa" data-bateu={arq.aplicado.bateu || undefined}>
+          <p role="status" className="kz-apoio">
             {arq.aplicado.bateu
               ? p.bateu(arq.aplicado.previu, arq.aplicado.deu)
               : p.outra(arq.aplicado.previu, arq.aplicado.deu)}
           </p>
-          <p className="mld-fx-nota">{arq.aplicado.porque}</p>
+          <p className="kz-apoio">{arq.aplicado.porque}</p>
         </div>
       ) : null}
       <Registro arq={arq} />
-    </div>
+    </Pedaco>
   )
 }
 
 function Registro({ arq }: { arq: ArquitetoScene }): JSX.Element {
   return (
-    <section aria-label={copy.prever.registro} className="mld-arq-registro">
-      <Rotulo>{copy.prever.registro}</Rotulo>
+    <section aria-label={copy.prever.registro} className="kz-pedaco">
+      <NomeDoPedaco>{copy.prever.registro}</NomeDoPedaco>
       {arq.previsoes.length ? (
         arq.previsoes.map((item) => (
-          <p
-            key={item.id}
-            className="mld-arq-registro__item"
-            data-acertou={item.acertou || undefined}
-          >
+          <p key={item.id} className="kz-apoio" data-acertou={item.acertou || undefined}>
             {item.texto}
           </p>
         ))
       ) : (
-        <p className="mld-fx-nota">{copy.prever.semRegistro}</p>
+        <p className="kz-apoio">{copy.prever.semRegistro}</p>
       )}
     </section>
   )
@@ -436,41 +397,34 @@ function Relacoes({
   const pecas = document.nodes.filter((node) => node.kind === 'mesh')
   const nova = arq.novaRelacao
   return (
-    <div className="mld-arq-bloco">
-      <Rotulo>{r.rotulo}</Rotulo>
-      <p className="mld-fx-nota">{r.explica}</p>
-      <p className="mld-fx-nota">{copy.relacoesShift.nota}</p>
-      {arq.relacoes.length ? null : <p className="mld-fx-nota">{r.vazio}</p>}
-      <ul className="mld-arq-relacoes">
+    <Pedaco nome={r.rotulo}>
+      <p className="kz-apoio">{r.explica}</p>
+      <p className="kz-apoio">{copy.relacoesShift.nota}</p>
+      {arq.relacoes.length ? null : <p className="kz-apoio">{r.vazio}</p>}
+      <ul className="mld-lista">
         {arq.relacoes.map((item) => (
-          <li key={item.relacao.id} className="mld-arq-relacao" data-ok={item.ok || undefined}>
-            <div className="mld-arq-relacao__topo">
-              <span className="mld-arq-relacao__icone" aria-hidden="true">
-                {item.ok ? '✓' : '!'}
-              </span>
-              <span className="mld-arq-relacao__nome">{item.nome}</span>
-              <span className="mld-arq-chip">{r.tipos[item.relacao.tipo]}</span>
-              <span className="sr-only">{item.ok ? r.ok : r.quebrada}</span>
+          <li key={item.relacao.id} className="mld-caixa" data-ok={item.ok || undefined}>
+            <div className="mld-item">
+              <span className="mld-cresce">{item.nome}</span>
+              <SeloDoEstado estado={item.ok ? 'passou' : 'mudou'}>
+                {item.ok ? r.ok : r.quebrada}
+              </SeloDoEstado>
             </div>
-            <p className="mld-fx-nota">{item.nota}</p>
-            <div className="mld-arq-relacao__acoes">
+            <p className="kz-apoio">
+              {r.tipos[item.relacao.tipo]}. {item.nota}
+            </p>
+            <div className="mld-item">
               {item.conserto && aula.pecas ? (
-                <button
-                  type="button"
-                  className="mld-fx-mini"
-                  onClick={() => arq.consertar(item.relacao.id)}
-                >
+                <Ajuste onClick={() => arq.consertar(item.relacao.id)}>
                   {item.conserto.texto}
-                </button>
+                </Ajuste>
               ) : null}
-              <button
-                type="button"
-                className="mld-fx-mini"
+              <Ajuste
+                jeito="so-desenho"
+                desenho={<X aria-hidden />}
                 aria-label={r.tirar(item.nome)}
                 onClick={() => arq.tirarRelacao(item.relacao.id)}
-              >
-                ×
-              </button>
+              />
             </div>
           </li>
         ))}
@@ -478,161 +432,130 @@ function Relacoes({
       {nova ? (
         <form
           aria-label={r.novaRotulo}
-          className="mld-arq-nova"
+          className="mld-caixa"
           onSubmit={(event) => {
             event.preventDefault()
             arq.guardarRelacao()
           }}
         >
-          <label className="mld-arq-campo">
-            {r.primeira}
-            <select
-              name="relacao-origem"
-              value={nova.a}
-              onChange={(event) => arq.setNovaRelacao({ ...nova, a: event.target.value })}
-            >
-              {pecas.map((node) => (
-                <option key={node.id} value={node.id}>
-                  {node.name}
-                </option>
-              ))}
-            </select>
-          </label>
-          <label className="mld-arq-campo">
-            {r.tipo}
-            <select
-              name="relacao-tipo"
-              value={nova.tipo}
-              onChange={(event) =>
-                arq.setNovaRelacao({
-                  ...nova,
-                  tipo: event.target.value as (typeof ARQUITETO_RELACAO_TIPOS)[number],
-                })
-              }
-            >
-              {ARQUITETO_RELACAO_TIPOS.map((tipo) => (
-                <option key={tipo} value={tipo}>
-                  {r.tipos[tipo]}
-                </option>
-              ))}
-            </select>
-          </label>
-          <label className="mld-arq-campo">
-            {r.segunda}
-            <select
-              name="relacao-destino"
-              value={nova.b}
-              onChange={(event) => arq.setNovaRelacao({ ...nova, b: event.target.value })}
-            >
-              {pecas.map((node) => (
-                <option key={node.id} value={node.id}>
-                  {node.name}
-                </option>
-              ))}
-            </select>
-          </label>
-          <p className="mld-fx-nota">{copy.relacoesShift.segunda}</p>
-          <div className="mld-fx-grade2">
-            <button type="submit" className="mld-fx-azul">
+          <CampoDeLista
+            rotulo={r.primeira}
+            name="relacao-origem"
+            value={nova.a}
+            onChange={(event) => arq.setNovaRelacao({ ...nova, a: event.target.value })}
+          >
+            {pecas.map((node) => (
+              <option key={node.id} value={node.id}>
+                {node.name}
+              </option>
+            ))}
+          </CampoDeLista>
+          <Ajustes nome={r.tipo} escrito colunas={2}>
+            {ARQUITETO_RELACAO_TIPOS.map((tipo) => (
+              <Ajuste
+                key={tipo}
+                nome={r.tipos[tipo]}
+                escolhido={nova.tipo === tipo}
+                onClick={() => arq.setNovaRelacao({ ...nova, tipo })}
+              />
+            ))}
+          </Ajustes>
+          <CampoDeLista
+            rotulo={r.segunda}
+            name="relacao-destino"
+            value={nova.b}
+            onChange={(event) => arq.setNovaRelacao({ ...nova, b: event.target.value })}
+          >
+            {pecas.map((node) => (
+              <option key={node.id} value={node.id}>
+                {node.name}
+              </option>
+            ))}
+          </CampoDeLista>
+          <p className="kz-apoio">{copy.relacoesShift.segunda}</p>
+          <Ajustes colunas={2}>
+            <Botao type="submit" papel="projeto">
               {r.guardar}
-            </button>
-            <button type="button" className="mld-fx-mini" onClick={arq.cancelarRelacao}>
-              {r.cancelar}
-            </button>
-          </div>
+            </Botao>
+            <Ajuste onClick={arq.cancelarRelacao}>{r.cancelar}</Ajuste>
+          </Ajustes>
         </form>
       ) : (
-        <button
-          type="button"
-          className="mld-fx-mini mld-fx-mini--opcao"
-          onClick={arq.abrirNovaRelacao}
-        >
-          {r.nova}
-        </button>
+        <Ajuste onClick={arq.abrirNovaRelacao}>{r.nova}</Ajuste>
       )}
-    </div>
+    </Pedaco>
   )
 }
 
 function CoresComNome({ arq }: { arq: ArquitetoScene }): JSX.Element {
   const c = copy.pintar
   return (
-    <div className="mld-arq-bloco">
-      <Rotulo>{c.cores}</Rotulo>
+    <Pedaco nome={c.cores}>
       {arq.cores.length ? (
-        <div className="mld-arq-cores">
+        <div className="mld-lista">
           {arq.cores.map((cor) => (
-            <div key={cor.id} className="mld-arq-cor">
-              <button
-                type="button"
-                className="mld-arq-cor__usar"
+            <div key={cor.id} className="mld-item">
+              <Ajuste
+                className="mld-cor-com-nome"
+                desenho={<span className="mld-parte__cor" style={{ background: cor.cor }} />}
                 onClick={() => arq.pintarCor(cor)}
               >
-                <span className="mld-arq-cor__amostra" style={{ background: cor.cor }} />
                 {cor.nome}
-              </button>
+              </Ajuste>
               <input
                 name={`cor-${cor.id}`}
                 type="color"
                 aria-label={c.trocar(cor.nome)}
                 defaultValue={cor.cor}
                 key={cor.cor}
-                className="mld-arq-cor__trocar"
+                className="mld-trocar-cor"
                 onBlur={(event) => arq.trocarCor(cor.id, event.currentTarget.value)}
               />
             </div>
           ))}
         </div>
       ) : (
-        <p className="mld-fx-nota">{c.semCores}</p>
+        <p className="kz-apoio">{c.semCores}</p>
       )}
-      <p className="mld-fx-nota">{c.nota}</p>
+      <p className="kz-apoio">{c.nota}</p>
       <form
-        className="mld-arq-nova-cor"
+        className="mld-caixa"
         onSubmit={(event) => {
           event.preventDefault()
           arq.guardarCor()
         }}
       >
-        <label className="mld-arq-campo">
-          {c.novaNome}
-          <input
-            name="nome-cor"
-            type="text"
-            value={arq.corNome}
-            maxLength={60}
-            onChange={(event) => arq.setCorNome(event.target.value)}
-          />
-        </label>
-        <button type="submit" className="mld-fx-mini mld-fx-mini--opcao">
-          {c.nova}
-        </button>
+        <Campo
+          rotulo={c.novaNome}
+          name="nome-cor"
+          value={arq.corNome}
+          maxLength={60}
+          onChange={(event) => arq.setCorNome(event.target.value)}
+        />
+        <Ajuste type="submit">{c.nova}</Ajuste>
       </form>
-    </div>
+    </Pedaco>
   )
 }
 
 function PontoDeGiro({ arq }: { arq: ArquitetoScene }): JSX.Element {
   const a = copy.animar
   return (
-    <div className="mld-arq-bloco">
-      <Rotulo>{a.pivo}</Rotulo>
-      <fieldset aria-label={a.pivo} className="mld-fx-seg mld-arq-seg2">
+    <Pedaco nome={a.pivo}>
+      <Ajustes nome={a.pivo} colunas="linha">
         {(['meio', 'canto'] as const).map((id) => (
-          <button
+          <Ajuste
             key={id}
-            type="button"
-            className="mld-fx-pill"
-            aria-pressed={arq.pivo === id}
+            escolhido={arq.pivo === id}
             disabled={!arq.pieceId}
             onClick={() => arq.pickPivo(id)}
           >
             {a.pivos[id]}
-          </button>
+          </Ajuste>
         ))}
-      </fieldset>
-      {arq.pivo ? <p className="mld-fx-nota">{a.pivoNota[arq.pivo]}</p> : null}
-    </div>
+      </Ajustes>
+      {arq.pivo ? <p className="kz-apoio">{a.pivoNota[arq.pivo]}</p> : null}
+    </Pedaco>
   )
 }
 
@@ -648,42 +571,42 @@ function Escala({ arq }: { arq: ArquitetoScene }): JSX.Element {
   const m = arq.mais
   const medida = m.escala
   return (
-    <section aria-label={e.rotulo} className="mld-arq-bloco mld-arq-escala">
-      <Rotulo>{e.rotulo}</Rotulo>
-      <fieldset aria-label={e.finalidade} className="mld-fx-seg mld-arq-seg4">
+    <Pedaco nome={e.rotulo} abre>
+      <Ajustes nome={e.finalidade} colunas="linha">
         {ARQUITETO_FINALIDADES.map((id) => (
-          <button
-            key={id}
-            type="button"
-            className="mld-fx-pill"
-            aria-pressed={m.finalidade === id}
-            onClick={() => m.setFinalidade(id)}
-          >
+          <Ajuste key={id} escolhido={m.finalidade === id} onClick={() => m.setFinalidade(id)}>
             {e.nomes[id]}
-          </button>
+          </Ajuste>
         ))}
-      </fieldset>
+      </Ajustes>
       {medida ? (
         <>
-          <p className="mld-fx-nota">
+          <p className="kz-apoio">
             {e.medida[m.finalidade](
               e.blocos(arquitetoNumero(medida.altura)),
               e.blocos(arquitetoNumero(medida.largura)),
               medida.proporcao,
             )}
           </p>
-          <p className="mld-arq-escala__frase" data-ok={medida.ok || undefined}>
+          <p className="kz-apoio" data-ok={medida.ok || undefined}>
             {medida.frase}
           </p>
-          {m.escalaDoModelo ? <p className="mld-fx-nota">{e.oModelo}</p> : null}
+          {m.escalaDoModelo ? <p className="kz-apoio">{e.oModelo}</p> : null}
         </>
       ) : (
-        <p className="mld-fx-nota">{e.vazio}</p>
+        <p className="kz-apoio">{e.vazio}</p>
       )}
-      <p className="mld-fx-nota">{e.nota}</p>
-    </section>
+      <p className="kz-apoio">{e.nota}</p>
+    </Pedaco>
   )
 }
+
+const FERRAMENTA = {
+  pivo: { cor: 'vermelho', desenho: Crosshair },
+  puxar: { cor: 'azul', desenho: ArrowUpFromLine },
+  malha: { cor: 'roxo', desenho: Grid3x3 },
+  unir: { cor: 'teal', desenho: Combine },
+} as const satisfies Record<ArquitetoFerramentaId, { cor: CorDeFuncao; desenho: LucideIcon }>
 
 /** As ferramentas novas da prancha: Pivô, Puxar, Malha e Unir. Trancada na aula SOME. */
 function FerramentasNovas({
@@ -709,132 +632,118 @@ function FerramentasNovas({
   if (!lista.length) return null
   const atual = m.ferramenta && liberada(m.ferramenta) ? m.ferramenta : null
   return (
-    <section aria-label={rotulo ?? f.rotulo} className="mld-arq-bloco">
-      <Rotulo>{rotulo ?? f.rotulo}</Rotulo>
-      <fieldset aria-label={rotulo ?? f.rotulo} className="mld-arq-ferramentas">
-        {lista.map((id) => (
-          <button
-            key={id}
-            type="button"
-            className="mld-fx-mini mld-arq-ferramenta"
-            aria-pressed={atual === id}
-            title={`${f.nomes[id]} (${f.teclas[id]})`}
-            onClick={() => m.pickFerramenta(id)}
-          >
-            {f.nomes[id]}
-            {!novas || m.usadas.has(id) ? null : <span className="mld-arq-selo">{f.nova}</span>}
-          </button>
-        ))}
-      </fieldset>
+    <Pedaco nome={rotulo ?? f.rotulo} abre aberto={novas} chamado={atual}>
+      <Ajustes nome={rotulo ?? f.rotulo} colunas={4}>
+        {lista.map((id) => {
+          const Desenho = FERRAMENTA[id].desenho
+          return (
+            <Instrumento
+              key={id}
+              nome={f.nomes[id]}
+              cor={FERRAMENTA[id].cor}
+              desenho={<Desenho size={22} aria-hidden />}
+              escolhido={atual === id}
+              tecla={f.teclas[id]}
+              novo={novas && !m.usadas.has(id) && f.nova}
+              title={`${f.nomes[id]} (${f.teclas[id]})`}
+              onClick={() => m.pickFerramenta(id)}
+            />
+          )
+        })}
+      </Ajustes>
       {novas && atual && m.novidade === atual ? (
-        <section aria-label={f.info[atual].titulo} className="mld-arq-novidade">
-          <b className="mld-arq-novidade__titulo">{f.info[atual].titulo}</b>
-          <p className="mld-fx-nota">
+        <section aria-label={f.info[atual].titulo} className="mld-caixa">
+          <b className="kz-nome">{f.info[atual].titulo}</b>
+          <p className="kz-apoio">
             <b>{f.oQueFaz}: </b>
             {f.info[atual].faz}
           </p>
-          <p className="mld-fx-nota">
+          <p className="kz-apoio">
             <b>{f.quandoUsar}: </b>
             {f.info[atual].quando}
           </p>
-          <button type="button" className="mld-fx-azul" onClick={m.fecharNovidade}>
+          <Botao papel="projeto" onClick={m.fecharNovidade}>
             {f.usar}
-          </button>
+          </Botao>
         </section>
       ) : null}
       {atual === 'pivo' ? (
         <>
-          <Rotulo>{f.pivoNumeros}</Rotulo>
-          <dl className="mld-arq-numeros">
+          <NomeDoPedaco>{f.pivoNumeros}</NomeDoPedaco>
+          <dl className="mld-numeros">
             {EIXOS.map((nome, i) => (
-              <div key={nome} className="mld-arq-numero" data-eixo={i}>
+              <div key={nome} data-eixo={i}>
                 <dt>{nome}</dt>
                 <dd>{m.pivo ? arquitetoNumero(m.pivo[i]!) : '·'}</dd>
               </div>
             ))}
           </dl>
-          <Rotulo>{f.pivoMover}</Rotulo>
-          <div className="mld-fx-grade2">
+          <NomeDoPedaco>{f.pivoMover}</NomeDoPedaco>
+          <Ajustes colunas={2}>
             {EIXOS.flatMap((nome, i) =>
               ([-1, 1] as const).map((sinal) => (
-                <button
+                <Ajuste
                   key={`${nome}${sinal}`}
-                  type="button"
-                  className="mld-fx-mini"
                   disabled={!arq.pieceId}
                   onClick={() => m.moverPivo(i as ArquitetoEixo, sinal)}
                 >
                   {f.pivoEixo(nome, sinal)}
-                </button>
+                </Ajuste>
               )),
             )}
-          </div>
-          <button
-            type="button"
-            className="mld-fx-mini mld-fx-mini--opcao"
-            disabled={!arq.pieceId}
-            onClick={m.pivoNoMeio}
-          >
+          </Ajustes>
+          <Ajuste disabled={!arq.pieceId} onClick={m.pivoNoMeio}>
             {f.pivoNoMeio}
-          </button>
+          </Ajuste>
         </>
       ) : null}
       {atual === 'puxar' || atual === 'malha' ? (
         <>
-          <Rotulo>{f.lado}</Rotulo>
-          <fieldset aria-label={f.lado} className="mld-fx-seg mld-arq-lados">
+          <NomeDoPedaco>{f.lado}</NomeDoPedaco>
+          <Ajustes nome={f.lado} colunas="linha">
             {ARQUITETO_LADOS.map((id) => (
-              <button
-                key={id}
-                type="button"
-                className="mld-fx-pill"
-                aria-pressed={m.lado === id}
-                onClick={() => m.setLado(id)}
-              >
+              <Ajuste key={id} escolhido={m.lado === id} onClick={() => m.setLado(id)}>
                 {f.lados[id]}
-              </button>
+              </Ajuste>
             ))}
-          </fieldset>
+          </Ajustes>
           {atual === 'puxar' ? (
-            <button type="button" className="mld-fx-azul" disabled={!arq.pieceId} onClick={m.puxar}>
+            <Botao papel="projeto" disabled={!arq.pieceId} onClick={m.puxar}>
               {f.puxar}
-            </button>
+            </Botao>
           ) : (
             <>
-              <Rotulo>{f.malhaMover}</Rotulo>
-              <div className="mld-fx-grade2">
+              <NomeDoPedaco>{f.malhaMover}</NomeDoPedaco>
+              <Ajustes colunas={2}>
                 {EIXOS.flatMap((nome, i) =>
                   ([-1, 1] as const).map((sinal) => (
-                    <button
+                    <Ajuste
                       key={`${nome}${sinal}`}
-                      type="button"
-                      className="mld-fx-mini"
                       disabled={!arq.pieceId}
                       onClick={() => m.mexerFace(i as ArquitetoEixo, sinal)}
                     >
                       {f.malhaEixo(nome, sinal)}
-                    </button>
+                    </Ajuste>
                   )),
                 )}
-              </div>
+              </Ajustes>
             </>
           )}
         </>
       ) : null}
       {atual === 'unir' ? (
         <>
-          <p className="mld-fx-nota">{f.unirNota}</p>
-          <button
-            type="button"
-            className="mld-fx-azul"
+          <p className="kz-apoio">{f.unirNota}</p>
+          <Botao
+            papel="projeto"
             aria-disabled={m.pecasEscolhidas < 2 || undefined}
             onClick={m.unir}
           >
             {f.unir}
-          </button>
+          </Botao>
         </>
       ) : null}
-    </section>
+    </Pedaco>
   )
 }
 
@@ -844,33 +753,28 @@ function Poses({ arq }: { arq: ArquitetoScene }): JSX.Element {
   const m = arq.mais
   const lista = m.poses?.poses ?? null
   return (
-    <section aria-label={p.rotulo} className="mld-arq-bloco">
-      <Rotulo>{p.rotulo}</Rotulo>
+    <Pedaco nome={p.rotulo}>
       {!arq.pieceId ? (
-        <p className="mld-fx-nota">{p.semPeca}</p>
+        <p className="kz-apoio">{p.semPeca}</p>
       ) : !lista ? (
-        <button type="button" className="mld-fx-mini mld-fx-mini--opcao" onClick={m.criarPoses}>
-          {p.criar}
-        </button>
+        <Ajuste onClick={m.criarPoses}>{p.criar}</Ajuste>
       ) : (
         <>
-          <ol className="mld-arq-poses">
+          <ol className="mld-lista">
             {lista.map((pose, i) => (
               <li
                 // biome-ignore lint/suspicious/noArrayIndexKey: a pose É a posição dela na volta
                 key={`${i}-${pose.nome}`}
-                className="mld-arq-pose"
+                className="mld-item"
                 data-escolhida={m.poseIdx === i || undefined}
               >
-                <button
-                  type="button"
-                  className="mld-fx-mini mld-arq-pose__ver"
-                  aria-pressed={m.poseIdx === i}
+                <Ajuste
+                  escolhido={m.poseIdx === i}
                   aria-label={p.mostrar(i + 1)}
                   onClick={() => m.escolherPose(i)}
                 >
                   {i + 1}
-                </button>
+                </Ajuste>
                 <input
                   name={`pose-${i}`}
                   type="text"
@@ -878,89 +782,56 @@ function Poses({ arq }: { arq: ArquitetoScene }): JSX.Element {
                   defaultValue={pose.nome}
                   key={pose.nome}
                   maxLength={20}
-                  className="mld-arq-pose__nome"
+                  className="kz-campo__caixa mld-cresce"
                   onBlur={(event) => m.renomearPose(i, event.currentTarget.value)}
                   onKeyDown={(event) => {
                     if (event.key === 'Enter') event.currentTarget.blur()
                   }}
                 />
-                <span className="mld-arq-chip">
+                <Selo>
                   {p.giro(pose.giro)} · {p.altura(arquitetoNumero(pose.altura))}
-                </span>
+                </Selo>
                 {lista.length > ARQUITETO_POSES_MIN ? (
-                  <button
-                    type="button"
-                    className="mld-fx-mini"
+                  <Ajuste
+                    jeito="so-desenho"
+                    desenho={<X aria-hidden />}
                     aria-label={p.tirar(i + 1)}
                     onClick={() => m.tirarPose(i)}
-                  >
-                    ×
-                  </button>
+                  />
                 ) : null}
               </li>
             ))}
           </ol>
-          <div className="mld-fx-grade2">
-            <button
-              type="button"
-              className="mld-fx-mini"
-              onClick={() => m.mudarPose({ giro: -45 })}
-            >
-              {p.girarMenos}
-            </button>
-            <button type="button" className="mld-fx-mini" onClick={() => m.mudarPose({ giro: 45 })}>
-              {p.girarMais}
-            </button>
-            <button
-              type="button"
-              className="mld-fx-mini"
-              onClick={() => m.mudarPose({ altura: -0.5 })}
-            >
-              {p.descer}
-            </button>
-            <button
-              type="button"
-              className="mld-fx-mini"
-              onClick={() => m.mudarPose({ altura: 0.5 })}
-            >
-              {p.subir}
-            </button>
-          </div>
+          <Ajustes colunas={2}>
+            <Ajuste onClick={() => m.mudarPose({ giro: -45 })}>{p.girarMenos}</Ajuste>
+            <Ajuste onClick={() => m.mudarPose({ giro: 45 })}>{p.girarMais}</Ajuste>
+            <Ajuste onClick={() => m.mudarPose({ altura: -0.5 })}>{p.descer}</Ajuste>
+            <Ajuste onClick={() => m.mudarPose({ altura: 0.5 })}>{p.subir}</Ajuste>
+          </Ajustes>
           {lista.length < ARQUITETO_POSES_MAX ? (
-            <button type="button" className="mld-fx-mini mld-fx-mini--opcao" onClick={m.maisPose}>
-              {p.mais}
-            </button>
+            <Ajuste onClick={m.maisPose}>{p.mais}</Ajuste>
           ) : null}
-          <Rotulo>{p.segundos}</Rotulo>
-          <fieldset aria-label={p.segundos} className="mld-fx-seg mld-arq-seg4">
+          <NomeDoPedaco>{p.segundos}</NomeDoPedaco>
+          <Ajustes nome={p.segundos} colunas="linha">
             {ARQUITETO_POSES_SEGUNDOS.map((n) => (
-              <button
+              <Ajuste
                 key={n}
-                type="button"
-                className="mld-fx-pill"
-                aria-pressed={m.poses?.segundos === n}
+                escolhido={m.poses?.segundos === n}
                 aria-label={p.seg(n)}
                 onClick={() => m.segundosDasPoses(n)}
               >
                 {n}
-              </button>
+              </Ajuste>
             ))}
-          </fieldset>
-          <button
-            type="button"
-            className="mld-fx-azul"
-            aria-pressed={m.tocandoPoses}
-            onClick={m.tocarPoses}
-          >
+          </Ajustes>
+          <Botao papel="projeto" aria-pressed={m.tocandoPoses} onClick={m.tocarPoses}>
             {m.tocandoPoses ? p.parar : arq.mais.menosMovimento ? p.umPasso : p.tocar}
-          </button>
-          <button type="button" className="mld-fx-mini" onClick={m.tirarPoses}>
-            {p.tirarTodas}
-          </button>
+          </Botao>
+          <Ajuste onClick={m.tirarPoses}>{p.tirarTodas}</Ajuste>
         </>
       )}
-      <p className="mld-fx-nota">{p.nota}</p>
-    </section>
+      <p className="kz-apoio">{p.nota}</p>
+    </Pedaco>
   )
 }
 
@@ -972,142 +843,113 @@ function Criterios({ arq }: { arq: ArquitetoScene }): JSX.Element {
   const m = arq.mais
   const novo = m.novoCriterio
   return (
-    <section aria-label={k.rotulo} className="mld-arq-bloco">
-      <Rotulo>{k.rotulo}</Rotulo>
-      <p className="mld-fx-nota">{k.nota}</p>
+    <Pedaco nome={k.rotulo}>
+      <p className="kz-apoio">{k.nota}</p>
       {m.criteriosMudaram ? (
-        <p role="status" className="mld-arq-mudaram">
+        <p role="status" className="kz-apoio">
           {k.mudaram(m.criteriosMudaram)}
         </p>
       ) : null}
-      {m.criterios.length ? null : <p className="mld-fx-nota">{k.vazio}</p>}
+      {m.criterios.length ? null : <p className="kz-apoio">{k.vazio}</p>}
       {m.criterios.map(({ criterio, estado, vista, aberta }) => (
         <section
           key={criterio.id}
           aria-label={criterio.nome}
-          className="mld-inv-cartao mld-arq-criterio"
+          className="mld-caixa"
           data-estado={estado}
         >
-          <div className="mld-fx-linha">
-            <b className="mld-inv-cartao__titulo">{criterio.nome}</b>
-            <span className="mld-inv-chip" data-estado={estado}>
-              {k.estados[estado]}
-            </span>
-            <button
-              type="button"
-              className="mld-fx-mini"
+          <div className="kz-linha">
+            <b className="mld-cresce">{criterio.nome}</b>
+            <SeloDoEstado estado={estado}>{k.estados[estado]}</SeloDoEstado>
+            <Ajuste
+              jeito="so-desenho"
+              desenho={<X aria-hidden />}
               aria-label={k.tirar(criterio.nome)}
               onClick={() => m.tirarCriterio(criterio.id)}
-            >
-              ×
-            </button>
+            />
           </div>
-          <p className="mld-fx-nota">{k.aparece(vista ? k.vistas[vista] : k.semVista)}</p>
+          <p className="kz-apoio">{k.aparece(vista ? k.vistas[vista] : k.semVista)}</p>
           {criterio.evidencia ? (
-            <p className="mld-inv-cartao__texto">{k.evidencia(criterio.evidencia)}</p>
+            <p className="kz-apoio">{k.evidencia(criterio.evidencia)}</p>
           ) : null}
           {aberta ? (
             <>
-              <label className="mld-arq-campo">
-                {k.vi}
-                <input
-                  name={`evidencia-${criterio.id}`}
-                  type="text"
-                  value={m.evidencias[criterio.id] ?? criterio.evidencia}
-                  maxLength={ARQUITETO_WORK_LIMITS.texto}
-                  placeholder={k.viDica}
-                  onChange={(event) => m.setEvidencia(criterio.id, event.target.value)}
-                />
-              </label>
-              <div className="mld-fx-grade2">
-                <button
-                  type="button"
-                  className="mld-fx-mini mld-inv-conferi"
-                  aria-pressed={estado === 'conferido'}
+              <Campo
+                rotulo={k.vi}
+                name={`evidencia-${criterio.id}`}
+                value={m.evidencias[criterio.id] ?? criterio.evidencia}
+                maxLength={ARQUITETO_WORK_LIMITS.texto}
+                placeholder={k.viDica}
+                onChange={(event) => m.setEvidencia(criterio.id, event.target.value)}
+              />
+              <Ajustes colunas={2}>
+                <Ajuste
+                  escolhido={estado === 'conferido'}
                   onClick={() => m.marcarCriterio(criterio.id, true)}
                 >
                   {k.passou}
-                </button>
-                <button
-                  type="button"
-                  className="mld-fx-mini"
-                  aria-pressed={estado === 'naoPassou'}
+                </Ajuste>
+                <Ajuste
+                  escolhido={estado === 'naoPassou'}
                   onClick={() => m.marcarCriterio(criterio.id, false)}
                 >
                   {k.naoPassou}
-                </button>
-              </div>
+                </Ajuste>
+              </Ajustes>
             </>
           ) : vista ? (
-            <button
-              type="button"
-              className="mld-fx-mini mld-fx-mini--opcao"
-              onClick={() => m.abrirVista(vista)}
-            >
-              {k.abrir[vista]}
-            </button>
+            <Ajuste onClick={() => m.abrirVista(vista)}>{k.abrir[vista]}</Ajuste>
           ) : null}
         </section>
       ))}
       {novo ? (
         <form
           aria-label={k.novo}
-          className="mld-arq-nova"
+          className="mld-caixa"
           onSubmit={(event) => {
             event.preventDefault()
             m.guardarCriterio()
           }}
         >
-          <label className="mld-arq-campo">
-            {k.nome}
-            <input
-              name="criterio-nome"
-              type="text"
-              value={novo.nome}
-              maxLength={ARQUITETO_WORK_LIMITS.nome}
-              placeholder={k.nomeDica}
-              onChange={(event) => m.setNovoCriterio({ ...novo, nome: event.target.value })}
-            />
-          </label>
-          <label className="mld-arq-campo">
-            {k.vista}
-            <select
-              name="criterio-vista"
-              value={novo.vista}
-              onChange={(event) =>
-                m.setNovoCriterio({
-                  ...novo,
-                  vista: event.target.value as ArquitetoVista | typeof VISTA_VAZIA,
-                })
-              }
-            >
-              {ARQUITETO_VISTAS.map((id) => (
-                <option key={id} value={id}>
-                  {k.vistas[id]}
-                </option>
-              ))}
-              <option value={VISTA_VAZIA}>{k.semVista}</option>
-            </select>
-          </label>
-          <div className="mld-fx-grade2">
-            <button type="submit" className="mld-fx-azul">
+          <Campo
+            rotulo={k.nome}
+            name="criterio-nome"
+            value={novo.nome}
+            maxLength={ARQUITETO_WORK_LIMITS.nome}
+            placeholder={k.nomeDica}
+            onChange={(event) => m.setNovoCriterio({ ...novo, nome: event.target.value })}
+          />
+          <CampoDeLista
+            rotulo={k.vista}
+            name="criterio-vista"
+            value={novo.vista}
+            onChange={(event) =>
+              m.setNovoCriterio({
+                ...novo,
+                vista: event.target.value as ArquitetoVista | typeof VISTA_VAZIA,
+              })
+            }
+          >
+            {ARQUITETO_VISTAS.map((id) => (
+              <option key={id} value={id}>
+                {k.vistas[id]}
+              </option>
+            ))}
+            <option value={VISTA_VAZIA}>{k.semVista}</option>
+          </CampoDeLista>
+          <Ajustes colunas={2}>
+            <Botao type="submit" papel="projeto">
               {k.guardar}
-            </button>
-            <button type="button" className="mld-fx-mini" onClick={() => m.setNovoCriterio(null)}>
-              {copy.relacoes.cancelar}
-            </button>
-          </div>
+            </Botao>
+            <Ajuste onClick={() => m.setNovoCriterio(null)}>{copy.relacoes.cancelar}</Ajuste>
+          </Ajustes>
         </form>
       ) : (
-        <button
-          type="button"
-          className="mld-fx-mini mld-fx-mini--opcao"
-          onClick={() => m.setNovoCriterio({ nome: '', vista: m.vistaAberta ?? 'frente' })}
-        >
+        <Ajuste onClick={() => m.setNovoCriterio({ nome: '', vista: m.vistaAberta ?? 'frente' })}>
           {k.novo}
-        </button>
+        </Ajuste>
       )}
-    </section>
+    </Pedaco>
   )
 }
 
@@ -1120,5 +962,4 @@ export {
   Prever as ArquitetoPrever,
   Referencial as ArquitetoReferencial,
   Relacoes as ArquitetoRelacoes,
-  Rotulo as ArquitetoRotulo,
 }

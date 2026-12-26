@@ -22,13 +22,11 @@ import {
   MURAL_VISITOR_REF,
   type MuralAudience,
 } from '../../domain/entitlement/mural-visitor'
+import { computeFixedExpiry } from '../../domain/entitlement/purchase-expiry'
 import type { CatalogGateway } from '../../domain/ports/catalog-gateway.port'
 import type { CourseRepository } from '../../domain/ports/course-repository.port'
 import type { EntitlementRepository } from '../../domain/ports/entitlement-repository.port'
-import {
-  computeFixedExpiry,
-  fixedTermMuralVisitorAudience,
-} from '../grant-entitlement/grant-entitlement.service'
+import { fixedTermMuralVisitorAudience } from '../grant-entitlement/grant-entitlement.service'
 import { type AdminEntitlementView, toAdminEntitlementView } from '../mappers/admin-views'
 
 /**

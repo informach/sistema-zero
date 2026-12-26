@@ -1,62 +1,100 @@
 'use client'
 
+import { Botao, Desenho, Zappy } from '@sistemazero/member-shell/components/kids'
 import { ZappyOuvirButton } from '@sistemazero/member-shell/components/zappy-ouvir-button'
-import { ArrowLeft } from 'lucide-react'
+import { ArrowLeft, Users } from 'lucide-react'
 import Link from 'next/link'
-import { usePathname } from 'next/navigation'
-import type { ReactNode } from 'react'
+import type { ComponentProps, ReactNode } from 'react'
 import { cn } from '@/lib/cn'
-import { AuthSplitShell } from '../auth-split-shell'
 import { KidsLogo } from '../kids-logo'
-import { KidsMascot, type MascotExpression } from '../mascot'
+import { ChamarAdulto } from '../moldura/chamar-adulto'
 
 /**
- * A porta da criança (proposta de 24/12/2026): escolher quem vai criar, o código, o número secreto
- * e a ajuda. Vem antes de o sistema saber a faixa, então o desenho serve a todas as idades: o fundo
- * escuro, a marca, uma pergunta por vez, letras grandes e o Ouvir. ⚠️ O Ouvir daqui só lê frases
- * fixas da plataforma, nunca o nome de uma criança.
+ * As peças da entrada e das páginas que abrem sem login. Vêm antes de o sistema saber a faixa, então
+ * são as mesmas para todas as idades: o fundo do menu, a marca, uma pergunta por vez, letras grandes
+ * e o Ouvir. O arranjo mora em `app/entrada.css`. ⚠️ O Ouvir daqui só lê frases fixas da plataforma,
+ * nunca o nome de uma criança.
  */
-export function PortaDoKids({ children }: { children: ReactNode }) {
+type Pose = ComponentProps<typeof Zappy>['pose']
+
+export function PortaDoKids({
+  inicio = '/login',
+  children,
+}: {
+  /** Para onde a marca leva. `null` no tablet da escola, que não sai para o login de casa. */
+  inicio?: string | null
+  children: ReactNode
+}) {
+  const marca = <KidsLogo fundo="escuro" size="auth" className="w-[220px]" />
   return (
-    <main className="flex min-h-dvh flex-col items-center justify-center gap-7 bg-[#121a30] px-4 py-10 md:gap-9 md:p-14">
-      <Link href="/login" aria-label="Sistema Zero Kids" className="shrink-0">
-        <KidsLogo fundo="escuro" size="auth" className="w-[220px]" />
-      </Link>
+    <main className="kz-entrada">
+      {inicio ? (
+        <Link href={inicio} aria-label="Sistema Zero Kids" className="kz-entrada__marca">
+          {marca}
+        </Link>
+      ) : (
+        marca
+      )}
       {children}
     </main>
   )
 }
 
-const PORTAS_DA_CRIANCA = ['/login/aluno', '/ajuda/entrar']
-
-/** As páginas da criança usam a porta; as do responsável e das senhas, a moldura de sempre. */
-export function MolduraDaEntrada({ children }: { children: ReactNode }) {
-  const caminho = usePathname() ?? ''
-  return PORTAS_DA_CRIANCA.some((porta) => caminho.startsWith(porta)) ? (
-    <PortaDoKids>{children}</PortaDoKids>
-  ) : (
-    <AuthSplitShell>{children}</AuthSplitShell>
+/** "Quem vai entrar?" e "Quem vai criar hoje?": a pergunta, com o Ouvir, e um cartão por escolha. */
+export function QuemEEsse({
+  id,
+  titulo,
+  frase,
+  ouvir,
+  dois = false,
+  cartoes,
+  children,
+}: {
+  id: string
+  titulo: string
+  frase?: string
+  ouvir: readonly string[]
+  /** Só dois cartões, largos; no celular viram linhas. */
+  dois?: boolean
+  /** Um `<li>` por escolha. */
+  cartoes: ReactNode
+  children?: ReactNode
+}) {
+  return (
+    <section
+      aria-labelledby={id}
+      className={cn('kz-entrada__quem', dois && 'kz-entrada__quem--dois')}
+    >
+      <header className="kz-entrada__pergunta">
+        <div>
+          <h1 id={id} className="kz-titulo">
+            {titulo}
+          </h1>
+          <ZappyOuvirButton textos={ouvir} compacto />
+        </div>
+        {frase ? <p className="kz-texto">{frase}</p> : null}
+      </header>
+      <ul>{cartoes}</ul>
+      {children}
+    </section>
   )
 }
 
-/** O cartão branco da porta. */
+/** O cartão branco da entrada. Com `estreita`, o do número secreto. */
 export function CartaoDaPorta({
   titulo,
-  className,
+  estreita = false,
   children,
 }: {
   /** O id do título. */
   titulo: string
-  className?: string
+  estreita?: boolean
   children: ReactNode
 }) {
   return (
     <section
       aria-labelledby={titulo}
-      className={cn(
-        'flex w-full max-w-[47.5rem] flex-col gap-6 rounded-[2.125rem] bg-white p-5 text-(--sz-ink) shadow-[0_8px_0_#0a1020] md:p-8',
-        className,
-      )}
+      className={cn('kz-entrada__folha', estreita && 'kz-entrada__folha--estreita')}
     >
       {children}
     </section>
@@ -78,48 +116,103 @@ export function TopoDaPorta({
   titulo: string
   texto?: ReactNode
   textoId?: string
-  pose?: MascotExpression
+  pose?: Pose
   figura?: ReactNode
-  /** Só frases fixas (sem o nome da criança). */
-  ouvir: readonly string[]
+  /** Só frases fixas (sem o nome da criança); `null` onde não há voz. */
+  ouvir: readonly string[] | null
   /** O leitor de tela lê na hora (o código ou o número que não serviu). */
   alerta?: boolean
 }) {
   return (
-    <div className="flex items-center gap-4 md:gap-5">
-      {figura ?? <KidsMascot expression={pose} className="size-20 shrink-0 md:size-28" />}
-      <div className="min-w-0 flex-1" role={alerta ? 'alert' : undefined} id={textoId}>
-        <h1 id={id} className="sz-display m-0 text-3xl leading-tight break-words md:text-4xl">
+    <div className="kz-entrada__alto">
+      {figura ?? (
+        <span className="kz-entrada__zappy">
+          <Zappy pose={pose} />
+        </span>
+      )}
+      <div role={alerta ? 'alert' : undefined} id={textoId}>
+        <h1 id={id} className="kz-titulo">
           {titulo}
         </h1>
-        {texto ? <p className="m-0 mt-1.5 font-extrabold text-lg leading-snug">{texto}</p> : null}
+        {texto ? <p className="kz-texto">{texto}</p> : null}
       </div>
-      <ZappyOuvirButton textos={ouvir} compacto />
+      {ouvir ? <ZappyOuvirButton textos={ouvir} compacto /> : null}
     </div>
+  )
+}
+
+/**
+ * Um recado no meio da tela, com o fundo da entrada: o jogo que não abriu, o certificado, os perfis
+ * que não vieram. Sem `figura`, é o Zappy.
+ */
+export function RecadoDaPorta({
+  titulo,
+  pose = 'thinking',
+  figura,
+  ouvir,
+  acoes,
+  children,
+}: {
+  titulo: string
+  pose?: Pose
+  figura?: ReactNode
+  /** Só frases fixas; `null` quando a página é para um adulto ou não há voz. */
+  ouvir: readonly string[] | null
+  acoes?: ReactNode
+  children?: ReactNode
+}) {
+  return (
+    <section aria-labelledby="recado" className="kz-entrada__folha kz-entrada__folha--recado">
+      {figura ?? (
+        <span className="kz-entrada__zappy">
+          <Zappy pose={pose} />
+        </span>
+      )}
+      <div className="kz-entrada__pergunta">
+        <div>
+          <h1 id="recado" className="kz-titulo">
+            {titulo}
+          </h1>
+          {ouvir ? <ZappyOuvirButton textos={ouvir} compacto /> : null}
+        </div>
+        {children}
+      </div>
+      {acoes ? <div className="kz-entrada__lado">{acoes}</div> : null}
+    </section>
+  )
+}
+
+/** "Chamar um adulto" em branco: o marinho de sempre sumiria no fundo da entrada. */
+export function ChamarDaEntrada({ cheio }: { cheio?: boolean }) {
+  return (
+    <ChamarAdulto
+      gatilho={(abrir) => (
+        <Botao papel="outro" icone={Users} cheio={cheio} onClick={abrir}>
+          Chamar um adulto
+        </Botao>
+      )}
+    />
   )
 }
 
 /** Os dois links do pé: voltar e a ajuda, em letra clara sobre o fundo escuro. */
 export function PeDaPorta({
   voltar = '/login',
-  ajuda = true,
+  ajuda = 'Preciso de ajuda',
 }: {
-  voltar?: string
-  ajuda?: boolean
+  /** `null` na primeira tela, que não tem para onde voltar. */
+  voltar?: string | null
+  ajuda?: string
 }) {
-  const classe =
-    'inline-flex min-h-12 items-center gap-2 rounded-2xl px-4 font-black text-lg text-white hover:bg-white/10'
   return (
-    <nav aria-label="Entrada" className="flex flex-wrap justify-center gap-x-4">
-      <Link href={voltar} className={classe}>
-        <ArrowLeft className="size-5" strokeWidth={3} aria-hidden />
-        Voltar
-      </Link>
-      {ajuda ? (
-        <Link href="/ajuda/entrar" className={classe}>
-          Preciso de ajuda
+    <nav aria-label="Entrada" className="kz-entrada__pe">
+      {voltar ? (
+        <Link href={voltar}>
+          <Desenho icone={ArrowLeft} traco={3} />
+          Voltar
         </Link>
       ) : null}
+      <Link href="/ajuda/entrar">{ajuda}</Link>
     </nav>
   )
 }

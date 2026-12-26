@@ -66,7 +66,7 @@ describe('identidade compartilhada da Comunidade Kids', () => {
   it('⚠️ mas o ESTADO não segue: sucesso e erro ficam literais de propósito', () => {
     // No tema azul o verde de sucesso deixa de coincidir com a ação, e é isso que se quer: o ✓ de
     // aula concluída não pode virar rosa quando a criança escolhe rosa.
-    expect(adulto).toContain('--pen-sucesso: #0b7a54')
+    expect(adulto).toContain('--pen-sucesso: #096e4b')
     expect(adulto).toContain('--pen-alerta: #d92d34')
     expect(adulto).toContain('--accent: var(--pen-sucesso)')
     expect(adulto).toContain('--destructive: var(--pen-alerta)')

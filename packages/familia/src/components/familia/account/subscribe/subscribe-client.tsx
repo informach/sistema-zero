@@ -117,7 +117,7 @@ const PLANS: {
  * A tela de assinar o pacote pela conta (`/conta/assinar`): a condição e as crianças extras, a
  * cotação do Catalog (o preço é sempre o dela), o crédito do curso avulso, quem paga, Pix (só no
  * plano de 12 meses) ou cartão tokenizado na Efí, o aceite dos termos e o acompanhamento. O
- * pagamento e o pedido são as peças comuns de `./checkout` (as mesmas da biblioteca avulsa).
+ * pagamento e o pedido são as peças comuns de `./checkout`.
  *
  * Repetir sem certeza do resultado (sem resposta, 5xx) reenvia o MESMO corpo com a MESMA chave:
  * o funil retoma o pedido, nunca cobra duas vezes. O corpo fica só na memória da página (o token

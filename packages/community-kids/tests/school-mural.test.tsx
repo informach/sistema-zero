@@ -85,10 +85,10 @@ describe('C4: o Mural da escola no tablet (K5)', () => {
     const calls = install()
     mount()
     await waitFor(() => expect(screen.queryAllByText('A nave que desvia').length).toBe(1))
-    fireEvent.click(screen.getByRole('button', { name: 'Minha turma' }))
+    fireEvent.click(screen.getByRole('tab', { name: 'Minha turma' }))
     await waitFor(() => expect(screen.queryAllByText('A nave que desvia').length).toBe(0))
     expect(calls.some((c) => c.path === '/api/escola/mural?visao=turma')).toBe(true)
-    fireEvent.click(screen.getByRole('button', { name: 'Meus' }))
+    fireEvent.click(screen.getByRole('tab', { name: 'Meus' }))
     await waitFor(() =>
       expect(screen.queryAllByText(SCHOOL_WALL_TEXTS.states.esperando).length).toBe(1),
     )

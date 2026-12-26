@@ -1,8 +1,4 @@
 import {
-  FamilyAccountLibraryOffersRequestSchema,
-  FamilyAccountLibraryOffersViewSchema,
-  FamilyAccountLibraryQuoteRequestSchema,
-  FamilyAccountLibraryQuoteViewSchema,
   FamilyAccountSubscribeOrderRequestSchema,
   FamilyAccountSubscribeOrderViewSchema,
   FamilyAccountSubscribeQuoteRequestSchema,
@@ -33,10 +29,6 @@ import type { ZodType } from 'zod'
  * aceite, o crédito escolhido, o pagador e o cartão JÁ tokenizado na Efí (nunca número nem CVV).
  * Só a conta adulta própria com a sessão regular do Família: suporte, perfil e Kids, nunca.
  *
- * A biblioteca avulsa usa a mesma porta: a vitrine da conta (`library-offers`, vazia com
- * "Incluído na sua assinatura" para quem já tem o catálogo inteiro) e a cotação de UMA biblioteca
- * (`library-quote`); o pedido e o acompanhamento são os mesmos da assinatura, sem crédito do curso.
- *
  * Sem `'server-only'` de propósito: a fábrica é testada com dependências falsas; quem compõe com o
  * shell é `family-subscribe-routes.ts`.
  */
@@ -47,9 +39,6 @@ export type FamilySubscribeDeps = {
   quote: (body: unknown) => Promise<Upstream>
   order: (body: unknown) => Promise<Upstream>
   status: (body: unknown) => Promise<Upstream>
-  /** Biblioteca avulsa (proposta Família: "avulsos para não assinantes"): vitrine e cotação. */
-  libraryOffers: (body: unknown) => Promise<Upstream>
-  libraryQuote: (body: unknown) => Promise<Upstream>
   /**
    * Ingresso da oficina oficial (Etapa 4): a cotação reserva a vaga da criança escolhida; o pedido
    * cobra. O acompanhamento é o mesmo `status`.
@@ -185,24 +174,6 @@ export function createFamilySubscribeRoutes(deps: FamilySubscribeDeps) {
         FamilyAccountSubscribeStatusRequestSchema,
         FamilyAccountSubscribeOrderViewSchema,
         deps.status,
-        UNAVAILABLE,
-      ),
-    },
-    libraryOffers: {
-      POST: action(
-        deps,
-        FamilyAccountLibraryOffersRequestSchema,
-        FamilyAccountLibraryOffersViewSchema,
-        deps.libraryOffers,
-        UNAVAILABLE,
-      ),
-    },
-    libraryQuote: {
-      POST: action(
-        deps,
-        FamilyAccountLibraryQuoteRequestSchema,
-        FamilyAccountLibraryQuoteViewSchema,
-        deps.libraryQuote,
         UNAVAILABLE,
       ),
     },

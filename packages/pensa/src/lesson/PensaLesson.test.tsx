@@ -40,13 +40,16 @@ for (const band of [...AGE_BANDS, null]) {
         presentation={creatorPedagogicalPresentation('pensa', band)}
       />,
     )
-    await waitFor(() => expect(screen.getByLabelText('Nome do quadro')).toBeTruthy())
+    expect(await screen.findByRole('navigation', { name: 'Ferramentas do quadro' })).toBeTruthy()
     expect(requests).toEqual([`/boards/${boardId}`])
     expect(screen.queryByRole('button', { name: 'Voltar aos quadros' })).toBeNull()
-    expect(screen.queryByText('Meus planos de jogos')).toBeNull()
-    fireEvent.click(screen.getByRole('button', { name: 'Mais opções' }))
-    expect(screen.queryByRole('button', { name: 'Apagar quadro' })).toBeNull()
-    expect(screen.queryByText('Pedir ajuda ao Zappy')).toBeNull()
+    expect(screen.queryByRole('button', { name: 'Pronto!' })).toBeNull()
+    fireEvent.click(screen.getByRole('button', { name: 'Ideia' }))
+    expect(screen.queryByRole('button', { name: 'Pedir uma ideia ao Zappy' })).toBeNull()
+    const mais = screen.queryByRole('button', { name: 'Mais opções' })
+    if (mais) fireEvent.click(mais)
+    for (const name of [/^Apagar/, /^Tirar daqui/, 'Meus planos de jogos'])
+      expect(screen.queryByRole('button', { name })).toBeNull()
   })
 }
 
@@ -108,7 +111,7 @@ test('mudar a faixa preserva o documento; trocar de aluno abre outro contexto', 
       presentation={creatorPedagogicalPresentation('pensa', 'faisca')}
     />,
   )
-  await waitFor(() => expect(screen.getByDisplayValue('aluno-a')).toBeTruthy())
+  await waitFor(() => expect(screen.queryAllByText('aluno-a').length).toBeGreaterThan(0))
   view.rerender(
     <PensaLesson
       boardId={boardId}
@@ -116,7 +119,7 @@ test('mudar a faixa preserva o documento; trocar de aluno abre outro contexto', 
       presentation={creatorPedagogicalPresentation('pensa', 'explorador')}
     />,
   )
-  expect(screen.getByDisplayValue('aluno-a')).toBeTruthy()
+  expect(screen.queryAllByText('aluno-a').length).toBeGreaterThan(0)
   expect(requests).toEqual(['aluno-a'])
   view.rerender(
     <PensaLesson
@@ -125,13 +128,14 @@ test('mudar a faixa preserva o documento; trocar de aluno abre outro contexto', 
       presentation={creatorPedagogicalPresentation('pensa', 'explorador')}
     />,
   )
-  await waitFor(() => expect(screen.getByDisplayValue('aluno-b')).toBeTruthy())
-  expect(screen.queryByDisplayValue('aluno-a')).toBeNull()
-  expect((screen.getByLabelText('Nome do quadro') as HTMLInputElement).disabled).toBe(true)
+  await waitFor(() => expect(screen.queryAllByText('aluno-b').length).toBeGreaterThan(0))
+  expect(screen.queryAllByText('aluno-a')).toHaveLength(0)
+  // Só para ver: não há lápis no nome.
+  expect(screen.queryByRole('button', { name: /nome/i })).toBeNull()
   expect(requests).toEqual(['aluno-a', 'aluno-b'])
 })
 
-test('flush não entrega texto sem aplicar e espera a gravação que já está em andamento', async () => {
+test('flush não entrega texto sem guardar e espera a gravação que já está em andamento', async () => {
   const handle = createRef<PensaLessonHandle>()
   let head: PensaBoardView = {
     id: boardId,
@@ -174,7 +178,7 @@ test('flush não entrega texto sem aplicar e espera a gravação que já está e
       handleRef={handle}
     />,
   )
-  await waitFor(() => expect(screen.getByLabelText('Nome do quadro')).toBeTruthy())
+  await screen.findByRole('navigation', { name: 'Ferramentas do quadro' })
   fireEvent.click(screen.getByRole('button', { name: 'Ideia' }))
   fireEvent.change(screen.getByLabelText('O que você está pensando?'), {
     target: { value: 'Quero construir uma ponte' },
@@ -182,7 +186,7 @@ test('flush não entrega texto sem aplicar e espera a gravação que já está e
   expect(await handle.current!.flush()).toBeNull()
   expect(writes).toBe(0)
   await act(async () => {
-    fireEvent.click(screen.getByRole('button', { name: 'Aplicar' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Guardar a ideia' }))
   })
   let first: ReturnType<PensaLessonHandle['flush']> | undefined
   let second: ReturnType<PensaLessonHandle['flush']> | undefined
@@ -237,7 +241,8 @@ test('Faísca monta e retoma uma história no próprio bloco da aula', async () 
       />,
     )
   const first = lesson()
-  fireEvent.click(await screen.findByRole('button', { name: 'Montar uma história' }))
+  fireEvent.click(await screen.findByRole('button', { name: 'Mais opções' }))
+  fireEvent.click(screen.getByRole('button', { name: 'Montar uma história' }))
   expect(screen.getByRole('button', { name: 'Quem vai brincar?' })).toBeTruthy()
   for (const name of ['Pôr algo em Quem?', 'Escolher figura', 'sapo']) {
     fireEvent.click(screen.getByRole('button', { name }))
@@ -249,6 +254,6 @@ test('Faísca monta e retoma uma história no próprio bloco da aula', async () 
   lesson()
   expect(await screen.findByRole('button', { name: 'Onde fica a brincadeira?' })).toBeTruthy()
   expect(screen.queryByRole('button', { name: 'Voltar para Minhas ideias' })).toBeNull()
-  expect(screen.queryByRole('button', { name: 'Montar uma história' })).toBeNull()
+  expect(screen.queryByRole('button', { name: 'Mais opções' })).toBeNull()
   expect([...paths]).toEqual([`/boards/${boardId}`])
 })

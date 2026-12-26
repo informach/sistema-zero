@@ -8,11 +8,11 @@
  * Nomes e porquês são texto da pessoa: a fala que os leva vai com `fixa: false`.
  */
 import { CREATION_VERSION_LIMITS } from '@sistemazero/core/creations/named-versions'
+import { Ajuste, Botao, PainelDaFerramenta } from '@sistemazero/ui/kids'
 import { type JSX, type ReactNode, useMemo, useState } from 'react'
 import { COPY } from '../../../../core/copy'
 import { quadroDoRetratoDoPixel } from '../../../../core/pixelVersions'
 import { PINTA_VERSION_WHY_MAX, type PintaPixelVersion } from '../../../../core/project'
-import { Painel } from '../ConstrutorPaineis'
 import { quando } from '../construtor'
 import { PixelImagem } from './PixelImagem'
 import { PIXEL_FAIXA_COPY as P } from './pixelFaixaCopy'
@@ -54,10 +54,8 @@ export function PainelVersoesDoPixel({
   }
 
   return (
-    <Painel
-      rotulo={I.versoes}
+    <PainelDaFerramenta
       titulo={I.versoes}
-      lado="direita"
       onFechar={onFechar}
       selo={
         <span className="pin-construtor-selo">
@@ -80,14 +78,12 @@ export function PainelVersoesDoPixel({
                   <span className="pin-inventor-versao__porque">{versao.why}</span>
                 ) : null}
               </span>
-              <button
-                type="button"
-                className="pin-construtor-mini"
+              <Ajuste
                 aria-label={COPY.construtor.voltarAVersao(versao.name)}
                 onClick={() => onVoltar(versao.id)}
               >
                 {COPY.construtor.voltarAEsta}
-              </button>
+              </Ajuste>
             </li>
           ))}
         </ul>
@@ -116,10 +112,10 @@ export function PainelVersoesDoPixel({
             }}
           />
         </label>
-        <button type="button" className="pin-construtor-botao" onClick={guardar}>
+        <Botao papel="projeto" onClick={guardar}>
           {COPY.construtor.guardarVersao}
-        </button>
+        </Botao>
       </div>
-    </Painel>
+    </PainelDaFerramenta>
   )
 }

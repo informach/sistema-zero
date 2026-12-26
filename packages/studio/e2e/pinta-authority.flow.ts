@@ -406,7 +406,11 @@ test('editor adota a cópia confirmada e permite continuar, voltar e reabrir', a
   await page.getByRole('button', { name: 'Borracha', exact: true }).click()
   await canvas.click({ position: { x: 8, y: 8 } })
   await expect(page.getByRole('status').filter({ hasText: 'Salvo' })).toBeVisible()
-  await expect(page.getByText('vila-copia', { exact: true }).first()).toBeVisible()
+  // A janela mostra os dois desenhos; o que segue aberto é o que foi feito aqui.
+  const doisDesenhos = page.getByRole('dialog')
+  await expect(doisDesenhos.getByRole('heading', { name: 'Vila copia', exact: true })).toBeVisible()
+  await doisDesenhos.getByRole('button', { name: 'Continuar aqui', exact: true }).click()
+  await expect(doisDesenhos).toBeHidden()
   await expect(page.getByRole('button', { name: 'Desfazer', exact: true })).toBeDisabled()
   const pencil = page.getByRole('button', { name: 'Lápis', exact: true })
   await pencil.click()

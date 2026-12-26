@@ -18,7 +18,7 @@ entre elas. O porquê de cada escolha está em "Do Guia de Perfis Pedagógicos a
 
 - No Mural, o recadinho passa de figura para frase pronta.
 - Entram os números: dias, moedas e o número de cada parada.
-- A aula troca as estrelas pela barra dividida em partes.
+- A aula troca as estrelas pela barra dividida em partes. O que falta e os objetivos continuam em desenhos, com Ouvir.
 - Nas ferramentas entram Refazer, mudar o nome e ver a caixa de 30 dias.
 - A busca aparece quando há mais de 12 criações. Meu espaço tem seis portas.
 
@@ -28,7 +28,7 @@ entre elas. O porquê de cada escolha está em "Do Guia de Perfis Pedagógicos a
 - O Mural passa a fazer parte da Comunidade, com Clube e Nossa turma. "Me ajuda" passa a se chamar "Como fazer".
 - "Chamar um adulto" aparece só quando algo está fechado.
 - O Zappy entra nas ferramentas para conversar e ajudar. O Pinta ganha as funções completas e o Molda, o nível intermediário.
-- A aula mostra "Parte 2 de 5", e a resposta vem com explicação.
+- O que falta para seguir ganha uma frase curta ao lado dos desenhos, e os objetivos trocam as figuras pela conta e pela barra. A resposta vem com explicação.
 - Nas ferramentas entram Plano, Versões e Conferir; nas galerias, filtros e a vista em tabela.
 - Nas bibliotecas entra o caderno. A abertura do jogo aparece só na primeira vez.
 
@@ -80,6 +80,7 @@ Medidas em pixels. "Botões maiores", em Apoios, usa os tamanhos da faixa anteri
 | Selo da etapa de agora | 144 | 112 | 104 | 98 | 90 | 88 | 86 |
 | Distância de uma etapa à outra no caminho | 260 | 228 | 210 | 198 | 184 | 180 | 176 |
 | Zappy ao lado do balão | 118 | 100 | 84 | 72 | 60 | 56 | 52 |
+| Altura da cena de espera | 380 | 340 | 300 | 270 | 170 | 170 | 170 |
 | Canto do botão (o botão grande soma 3) | 22 | 18 | 16 | 15 | 14 | 14 | 14 |
 | Canto do cartão | 28 | 26 | 24 | 22 | 20 | 20 | 20 |
 | Canto da janela | 36 | 32 | 28 | 26 | 22 | 22 | 22 |

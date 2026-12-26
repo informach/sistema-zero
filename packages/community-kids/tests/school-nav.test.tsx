@@ -92,7 +92,7 @@ describe('a moldura do tablet (K2)', () => {
     const menu = within(screen.getByRole('navigation', { name: 'Menu' }))
     expect(menu.getAllByRole('link').map((a) => a.textContent)).toEqual([
       'Início',
-      'Atividades2 atividades para fazer',
+      'Atividades, 2 para fazer2',
       'Mural da escola',
     ])
     expect(menu.getByRole('link', { name: /Atividades/ }).getAttribute('aria-current')).toBe('page')
@@ -101,7 +101,7 @@ describe('a moldura do tablet (K2)', () => {
       '/escola/recados',
       '/escola/sair',
     ])
-    expect(rodape.getByRole('link', { name: /Recados/ }).textContent).toBe('Recados1 recados novos')
+    expect(rodape.getByRole('link', { name: /Recados/ }).textContent).toBe('Recados, 1 novo1')
     expect(screen.queryAllByText('Tablet da escola').length > 0).toBe(true)
     expect(screen.queryAllByText('Escola Ipê Amarelo').length > 0).toBe(true)
     expect(screen.queryAllByText('5º ano B').length > 0).toBe(true)

@@ -45,8 +45,11 @@ export function Balao({
   quem: ReactNode
   /** O Ouvir redondo. A faixa decide se ele aparece. */
   ouvir?: ReactNode
-  /** Nos jogos e no desafio: entra embaixo da pergunta, que continua à vista. */
-  resposta?: { tipo: 'dica' | 'certa' | 'quase'; texto: ReactNode } | null
+  /**
+   * Nos jogos e no desafio: entra embaixo da pergunta, que continua à vista. Sem tipo é um aviso
+   * ("Guardando a estrela"), sem cor nem desenho.
+   */
+  resposta?: { tipo?: 'dica' | 'certa' | 'quase'; texto: ReactNode } | null
   /** O personagem em cima da caixa, com o bico para o alto. */
   emCima?: boolean
   largo?: boolean
@@ -69,7 +72,9 @@ export function Balao({
           <div role="status">
             {resposta ? (
               <p className="kz-balao__resposta">
-                <Desenho icone={DESENHO_DA_RESPOSTA[resposta.tipo]} traco={3} />
+                {resposta.tipo ? (
+                  <Desenho icone={DESENHO_DA_RESPOSTA[resposta.tipo]} traco={3} />
+                ) : null}
                 <span>{resposta.texto}</span>
               </p>
             ) : null}

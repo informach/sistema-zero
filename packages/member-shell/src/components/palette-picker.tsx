@@ -56,7 +56,7 @@ export function PalettePicker({
    */
   labelledBy?: string
   /**
-   * No Kids, as amostras são do design system (`kz-cores`): `cartoes` traz o nome de cada cor e
+   * No Kids, as amostras são do design system (`kz-paletas`): `cartoes` traz o nome de cada cor e
    * `bolas` é a da Faísca. Sem a prop, as caixinhas redondas de sempre (o Família as veste pelo CSS
    * dele).
    */
@@ -222,7 +222,7 @@ export function PalettePicker({
       <div
         role="radiogroup"
         aria-labelledby={labelledBy || grupo}
-        className={noKids ? 'kz-cores' : 'mt-3 flex flex-wrap gap-3'}
+        className={noKids ? 'kz-paletas' : 'mt-3 flex flex-wrap gap-3'}
         data-bolas={aparencia === 'bolas' ? '' : undefined}
       >
         {labelledBy ? null : (
@@ -234,7 +234,7 @@ export function PalettePicker({
           const ativa = escolhida === palette
           if (noKids)
             return (
-              <label key={palette} data-sz-palette={palette} className="kz-cor">
+              <label key={palette} data-sz-palette={palette} className="kz-paleta">
                 <input
                   type="radio"
                   name={`sz-palette-${grupo}`}
@@ -244,10 +244,10 @@ export function PalettePicker({
                   className="kz-so-leitor"
                 />
                 {/* A cor de verdade: o `--sz-action` da própria paleta. */}
-                <span aria-hidden className="kz-cor__tinta">
+                <span aria-hidden className="kz-paleta__tinta">
                   {ativa ? <Check strokeWidth={4} /> : null}
                 </span>
-                <span className="kz-cor__nome">{PALETTE_LABELS[palette]}</span>
+                <span className="kz-paleta__nome">{PALETTE_LABELS[palette]}</span>
               </label>
             )
           return (

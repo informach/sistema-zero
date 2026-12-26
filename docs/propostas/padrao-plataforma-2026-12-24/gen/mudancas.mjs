@@ -16,6 +16,7 @@ A Helena aprovou o visual e esta lista em 24/12/2026. A entrada no app segue o p
 - As moedas do baú ficam fora do limite de 100 moedas por dia: a criança recebe o que a tela promete.
 - "Abrir o jogo" aparece na conversa com a equipe nas sete faixas.
 - O menu é o mesmo nas sete faixas. O Zappy também acompanha o Realizador.
+- Na aula, o pedido de ajuda fica no pé, ao lado do botão de seguir, nas sete faixas.
 - "Como prefiro receber ajuda" continua no Arquiteto. "Meu diário" continua no Arquiteto e no Visionário.
 - No Realizador, Estúdio, Pinta, Molda e Pensa são os originais.
 - O Estúdio do Explorador tem Compartilhar e Enviar meu projeto. A Ponte começa no Inventor, e o Estúdio Pro, no Arquiteto.
@@ -43,6 +44,10 @@ ${T(
 ## Dentro da aula
 
 ${T(
+  ['O que falta para seguir vira um caminho de desenhos, com os mesmos símbolos dos blocos. A porcentagem do vídeo começa no Inventor', SETE, 'A criança vê o que falta sem precisar ler'],
+  ['Os objetivos do projeto aparecem em figuras: o personagem e os blocos do jogo', 'Faísca e Explorador', 'Reconhece o bloco pela figura que já usa na mesa'],
+  ['Os objetivos ganham uma barra com uma parte por objetivo', CR, 'Vê de longe quanto o projeto já cumpre'],
+  ['O pedido de ajuda fica no pé, ao lado do botão de seguir', SETE, 'A ajuda está sempre no mesmo lugar'],
   ['Me ajuda, avaliar o curso e duas versões do jogo com figuras para tocar', 'Faísca', 'Responde sozinha, sem precisar escrever'],
   ['"Chamar um adulto" quando o projeto não foi ou falta confirmar o nome', 'Faísca e Explorador', 'São problemas que a criança não resolve sozinha'],
   ['A meta do quiz fala em acertos, e não em porcentagem', 'Construtor', '"Acertar 2 de 3" se entende na hora'],

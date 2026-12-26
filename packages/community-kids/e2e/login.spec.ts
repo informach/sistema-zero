@@ -35,3 +35,20 @@ test('as entradas antigas do responsável redirecionam para o Família, sem sess
     expect(response.headers().location).toBe(to)
   }
 })
+
+test('no celular, a orientação do código ocupa a largura do formulário', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 720 })
+  await page.goto('/login/aluno')
+  const orientacao = page.locator('#study-code-help')
+  await expect(orientacao).toBeVisible()
+  for (const width of [320, 390]) {
+    await page.setViewportSize({ width, height: 720 })
+    const medidas = await orientacao.evaluate((texto) => ({
+      instrucao: texto.clientWidth,
+      formulario: document.querySelector('form')?.clientWidth,
+      excesso: document.documentElement.scrollWidth - window.innerWidth,
+    }))
+    expect(medidas.instrucao).toBe(medidas.formulario)
+    expect(medidas.excesso).toBe(0)
+  }
+})

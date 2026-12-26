@@ -1,7 +1,8 @@
 'use client'
 
 import { BUILTIN_ART } from '@sistemazero/edisvg/builtins'
-
+import { Botao } from '@sistemazero/ui/kids'
+import { ArrowLeft } from 'lucide-react'
 import type { ComponentType, ReactNode } from 'react'
 
 /**
@@ -9,8 +10,8 @@ import type { ComponentType, ReactNode } from 'react'
  * abriu, deu erro) e por cima dele quando uma ferramenta está abrindo ou falhou.
  *
  * A noite do arquipélago (o mesmo azul de fundo do jogo), com a ilha e o farol, para a espera já
- * parecer o jogo. Este arquivo é a porta do Kids (com o Zappy, o mascote de lá, e a ação
- * `sz-btn-gradient`). A da comunidade adulta é outra tela, com a mesma paisagem
+ * parecer o jogo. Este arquivo é a porta do Kids (com o Zappy, o mascote de lá, e os botões do
+ * design system). A da comunidade adulta é outra tela, com a mesma paisagem
  * (`arquipelago-porta-adulta.tsx`), e só entra pela entrada própria (`arquipelago-host-adulto`):
  * quem importa só o Kids nunca baixa a tela adulta.
  */
@@ -32,7 +33,7 @@ const TEXTOS: Record<
     zappy: 'sleeping',
   },
   erro: {
-    titulo: 'Não consegui abrir o Arquipélago agora',
+    titulo: 'O Arquipélago não abriu agora',
     texto: 'Pode ser a internet. Tente de novo daqui a pouco.',
     zappy: 'thinking',
   },
@@ -52,11 +53,6 @@ export interface PeleDaPorta {
   Porta: ComponentType<{ estado: EstadoDaPorta; voltarPara: string }>
   Aviso: ComponentType<{ ferramenta: FerramentaDaPorta; falhou: boolean; onVoltar?: () => void }>
 }
-
-/** Classe do botão secundário sobre a noite (as duas peles têm só a ação clara aqui). */
-const BOTAO_NA_NOITE =
-  'inline-flex h-11 items-center justify-center gap-2 rounded-full border border-white/35 px-5 font-bold text-sm text-white transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white'
-const BOTAO_DE_ACAO = 'sz-btn-gradient h-11 gap-2 px-6 text-sm'
 
 export const ANIMACOES = `
 @keyframes arqp-facho { from { transform: rotate(-24deg) } 50% { transform: rotate(24deg) } to { transform: rotate(-24deg) } }
@@ -223,17 +219,18 @@ export function PortaDoArquipelago({
         ) : (
           <div className="mt-2 flex flex-wrap justify-center gap-3">
             {estado === 'erro' ? (
-              <button
-                type="button"
-                className={BOTAO_DE_ACAO}
-                onClick={() => window.location.reload()}
-              >
+              <Botao papel="denovo" onClick={() => window.location.reload()}>
                 Tentar de novo
-              </button>
+              </Botao>
             ) : null}
-            <a href={voltarPara} className={estado === 'erro' ? BOTAO_NA_NOITE : BOTAO_DE_ACAO}>
+            <Botao
+              como="a"
+              href={voltarPara}
+              papel={estado === 'erro' ? 'outro' : 'seguir'}
+              icone={ArrowLeft}
+            >
               Voltar
-            </a>
+            </Botao>
           </div>
         )}
       </Cartao>
@@ -262,14 +259,16 @@ export function AvisoDaFerramenta({
       <style>{ANIMACOES}</style>
       <div className="flex w-full max-w-sm flex-col items-center gap-4 rounded-3xl border border-white/15 bg-[#16244f] px-6 py-7 text-center text-white shadow-2xl">
         <p className="sz-display text-balance text-2xl text-white">
-          {falhou ? `Não consegui abrir ${nome} agora` : `Abrindo ${nome}`}
+          {falhou
+            ? `${nome.charAt(0).toUpperCase()}${nome.slice(1)} não abriu agora`
+            : `Abrindo ${nome}`}
         </p>
         {falhou ? (
           <>
             <p className="text-sm text-white/80">O jogo ficou pausado. Volte e tente de novo.</p>
-            <button type="button" className={BOTAO_DE_ACAO} onClick={onVoltar}>
+            <Botao papel="seguir" onClick={onVoltar}>
               Voltar ao jogo
-            </button>
+            </Botao>
           </>
         ) : (
           <div className="h-1.5 w-40 overflow-hidden rounded-full bg-white/15">

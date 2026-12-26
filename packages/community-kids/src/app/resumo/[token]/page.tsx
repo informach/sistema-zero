@@ -3,11 +3,11 @@ import {
   AssessmentSharedSummarySchema,
 } from '@sistemazero/core/activity-learning'
 import { ResumoDoRealizador } from '@sistemazero/member-shell/components/activity-library/explorador-simulado/resumo-do-realizador'
+import { Ladrilho } from '@sistemazero/member-shell/components/kids'
 import { RefreshCw } from 'lucide-react'
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
-import { KidsRecado } from '@/components/kids/kids-recado'
-import { KIDS_SCREEN_BAND } from '@/components/kids/kids-screen'
+import { PortaDoKids, RecadoDaPorta } from '@/components/kids/entrada/porta'
 import { shell } from '@/server/shell-context'
 
 export const dynamic = 'force-dynamic'
@@ -40,19 +40,17 @@ export default async function ResumoCompartilhadoPage({
   // 5xx não é veredito: não dizer que o link não existe quando foi só um tropeço.
   if (status >= 500)
     return (
-      <main className="flex min-h-dvh flex-col">
-        <KidsRecado
-          bandClassName={KIDS_SCREEN_BAND}
-          art={
-            <div className="flex size-16 items-center justify-center rounded-full bg-background text-muted-foreground">
-              <RefreshCw className="size-9" aria-hidden />
-            </div>
-          }
-          title="Não foi possível abrir o resumo agora"
+      <PortaDoKids inicio="/">
+        <RecadoDaPorta
+          titulo="Não foi possível abrir o resumo agora"
+          figura={<Ladrilho icone={RefreshCw} cor="cinza" />}
+          ouvir={null}
         >
-          <p>Tivemos um tropeço ao buscar este resumo. Recarregue a página em alguns instantes.</p>
-        </KidsRecado>
-      </main>
+          <p className="kz-texto">
+            Algo falhou ao buscar este resumo. Recarregue a página em alguns instantes.
+          </p>
+        </RecadoDaPorta>
+      </PortaDoKids>
     )
   const resumo = status === 200 ? AssessmentSharedSummarySchema.safeParse(body) : null
   if (!resumo?.success) notFound()

@@ -9019,3 +9019,9 @@ antes disso o campo é nulo. O irmão continua sem ver nem usar o pedido da irm�
 ## "Trazer de volta" pela criança (24/12/2026)
 
 A rota de marcas aceita `restored` (a criança tira a criação da caixa "Tirei daqui" dentro dos 30 dias), sem migration.
+
+## O caminho da parte (25/12/2026)
+
+`calculateSectionProgress` (`domain/learning/section-progress-calculation.ts`) monta `steps` junto com as pendências:
+o vídeo, as atividades e os objetivos na ordem dos blocos, e o envio por último, uma vez só. O passo feito
+continua na lista com `done: true`. Cobertura: `tests/integration/section-objectives.test.ts` ("o caminho da parte…").

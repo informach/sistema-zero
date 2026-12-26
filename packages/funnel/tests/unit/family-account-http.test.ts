@@ -17,7 +17,6 @@ const nowSeconds = Math.floor(NOW.getTime() / 1000)
 type Riders = Parameters<typeof familyAccountActions>[0]['riders']
 type CourseCredit = Parameters<typeof familyAccountActions>[0]['courseCredit']
 type Subscribe = Parameters<typeof familyAccountActions>[0]['subscribe']
-type Library = Parameters<typeof familyAccountActions>[0]['library']
 
 const accountId = randomUUID()
 const regular = (authTime: number | null = nowSeconds - 60): Record<string, string> => ({
@@ -36,7 +35,6 @@ function call(
   body: unknown = {},
   courseCredit: Partial<CourseCredit> = {},
   subscribe: Partial<Subscribe> = {},
-  library: Partial<Library> = {},
 ) {
   return handleFamilyAccountAction(
     new Request(`http://funnel.test/api/internal/family-account/${action}`, {
@@ -52,7 +50,6 @@ function call(
         riders: riders as Riders,
         courseCredit: courseCredit as CourseCredit,
         subscribe: subscribe as Subscribe,
-        library: library as Library,
       }),
       clock: () => NOW,
     },
@@ -437,67 +434,6 @@ describe('porta da conta: pedido e estado da assinatura', () => {
   })
 })
 
-describe('porta da conta: biblioteca avulsa', () => {
-  test('vitrine e cotação sem login recente, com a conta da sessão e o corpo exato', async () => {
-    const seen: string[] = []
-    const library: Partial<Library> = {
-      async offersForAccount(id, body) {
-        seen.push(`offers:${id}:${JSON.stringify(body)}`)
-        return { includedInSubscription: true, items: [], hasMore: false, nextCursor: null }
-      },
-      async quoteForAccount(id, body) {
-        seen.push(`quote:${id}:${JSON.stringify(body)}`)
-        return {} as never
-      },
-    }
-    const offers = await call('library-offers', regular(1), {}, {}, {}, {}, library)
-    expect(offers.status).toBe(200)
-    expect(offers.headers.get('cache-control')).toBe('private, no-store')
-    const body = { libraryId: randomUUID(), slug: 'school', plano: 'anual' }
-    expect((await call('library-quote', regular(1), {}, body, {}, {}, library)).status).toBe(200)
-    expect(seen).toEqual([`offers:${accountId}:{}`, `quote:${accountId}:${JSON.stringify(body)}`])
-  })
-
-  test('as recusas do pedido familiar viram o HTTP de sempre; corpo grande é 413', async () => {
-    const library: Partial<Library> = {
-      async offersForAccount() {
-        throw new FamilyOrderConflictError('A assinatura da família ainda não está disponível.')
-      },
-      async quoteForAccount() {
-        throw new OrderDependencyUnavailableError('catalog', 'fora')
-      },
-    }
-    const closed = await call('library-offers', regular(), {}, {}, {}, {}, library)
-    expect(closed.status).toBe(409)
-    const down = await call('library-quote', regular(), {}, { slug: 'x' }, {}, {}, library)
-    expect(down.status).toBe(503)
-    const large = await call(
-      'library-quote',
-      regular(),
-      {},
-      { slug: 'x'.repeat(3 * 1024) },
-      {},
-      {},
-      library,
-    )
-    expect(large.status).toBe(413)
-  })
-
-  test('perfil, Kids ou suporte nunca veem nem cotam', async () => {
-    const library: Partial<Library> = {
-      async offersForAccount() {
-        throw new Error('não devia chegar')
-      },
-      async quoteForAccount() {
-        throw new Error('não devia chegar')
-      },
-    }
-    const { 'x-auth-regular-session-id': _regular, ...withoutRegular } = regular()
-    for (const action of ['library-offers', 'library-quote'])
-      expect((await call(action, withoutRegular, {}, {}, {}, {}, library)).status).toBe(403)
-  })
-})
-
 describe('porta da conta: criança extra depois de assinar (Mesa da família, lote 6)', () => {
   type Extra = NonNullable<Parameters<typeof familyAccountActions>[0]['extra']>
   function callExtra(
@@ -524,7 +460,6 @@ describe('porta da conta: criança extra depois de assinar (Mesa da família, lo
           riders: {} as Riders,
           courseCredit: {} as CourseCredit,
           subscribe: {} as Subscribe,
-          library: {} as Library,
           extra: extra as Extra,
         }),
         clock: () => NOW,

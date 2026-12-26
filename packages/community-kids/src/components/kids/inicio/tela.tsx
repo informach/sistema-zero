@@ -47,7 +47,7 @@ function Portas({ avatar }: { avatar: ReactNode }) {
               <Check className="size-6" strokeWidth={3} />
             </span>
             <i className="h-1.5 w-5 rounded-full bg-white/40 max-lg:hidden" />
-            <span className="grid size-18 place-items-center rounded-2xl bg-(--sz-action) text-white max-sm:size-12">
+            <span className="grid size-18 place-items-center rounded-2xl bg-(--sz-action) text-white max-sm:size-16">
               <Play className="size-1/2" fill="currentColor" />
             </span>
             <i className="h-1.5 w-5 rounded-full bg-white/40 max-lg:hidden" />
@@ -65,7 +65,7 @@ function Portas({ avatar }: { avatar: ReactNode }) {
               <span
                 key={tool}
                 className={cn(
-                  'grid size-15 place-items-center rounded-2xl bg-white max-sm:size-12',
+                  'grid size-15 place-items-center rounded-2xl bg-white max-sm:size-16',
                   i > 1 && 'max-lg:hidden',
                 )}
               >
@@ -78,7 +78,7 @@ function Portas({ avatar }: { avatar: ReactNode }) {
       <PortaQueFala
         lugar="espaco"
         arte={
-          <span className="block size-32 overflow-hidden rounded-full border-[6px] border-white bg-white max-lg:size-20 max-lg:border-4 max-sm:size-14">
+          <span className="block size-32 overflow-hidden rounded-full border-[6px] border-white bg-white max-lg:size-20 max-lg:border-4 max-sm:size-16">
             {avatar}
           </span>
         }

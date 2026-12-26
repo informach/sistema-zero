@@ -10,8 +10,6 @@
 /* Chrome compartilhado das ferramentas (tokens --sz-tool-* + receitas das faixas, pílulas e
    cartões): o kids importa; sem isto a galeria sairia sem estilo. */
 @import "../../ui/src/styles/tool-chrome.css";
-/* As peças da Faísca (`fx-*`): a galeria "Minhas ideias" da Faísca as usa, como o Kids. */
-@import "../../ui/src/styles/faixa-faisca.css";
 @import "../../ui/src/kids/regua.css";
 @import "../../ui/src/kids/pecas.css";
 @import "../src/styles/pensa.css";

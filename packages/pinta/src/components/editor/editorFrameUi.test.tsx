@@ -149,7 +149,7 @@ describe('a moldura do Família no editor do Pinta', () => {
     const layer = () => container.querySelector('.pin-paper img')
     fireEvent.click(open)
     click('Bichinho')
-    click('Cancelar')
+    click('Agora não')
     expect(layer()).toBeNull()
     fireEvent.click(open)
     click('Bichinho')

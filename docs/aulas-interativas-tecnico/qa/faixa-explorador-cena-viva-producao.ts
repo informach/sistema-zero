@@ -11,7 +11,7 @@ import {
   ponteDoPasso,
 } from './faixa-explorador-cena-viva'
 import { CLIPES, CURSO_DOS_VIDEOS, clipesDoCurso } from './faixa-explorador-cena-viva-videos'
-import { cenasDosClipes, storyboardDe } from './faixa-faisca-cena-viva-producao'
+import { cenasDosClipes, ocorrencias, storyboardDe } from './faixa-faisca-cena-viva-producao'
 import { duracaoEstimada } from './faixa-faisca-cena-viva-videos'
 import { formatarJson } from './formatar-json'
 
@@ -139,7 +139,7 @@ function readmeDaProducao(): string {
   const planos = CLIPES.reduce((s, c) => s + c.linhas.length, 0)
   return `# Criação de Jogos · Explorador · produção em flat 2D
 
-Os oito roteiros foram reescritos em 24/12/2026, com tudo explicado passo a passo. **Os vídeos de O robô explorador e da aula 1 de Cadê o pássaro? são anteriores a essa revisão e precisam ser regravados.** O resto da trilha espera a gravação. Aqui está tudo o que ela pede: ${CLIPES.length} clipes em ${planos} planos, com o tempo estimado pela fala. Comece pelo [guia de produção e revisão](../../../../../scripts/cursos/estudio/REVISAO-DAS-AULAS.md) e pelo [contrato de storyboard](../../../../propostas/aulas-animadas-2026-12-21/STORYBOARD-EDISVG.md).
+Os oito roteiros foram reescritos em 24/12/2026, com tudo explicado passo a passo. **O robô explorador foi refeito em 25/12/2026 com o roteiro novo e a tela nova do Estúdio (11 min 6 s). O vídeo da aula 1 de Cadê o pássaro? é anterior a essa revisão e precisa ser regravado.** O resto da trilha espera a gravação. Aqui está tudo o que ela pede: ${CLIPES.length} clipes em ${planos} planos, com o tempo estimado pela fala. Comece pelo [guia de produção e revisão](../../../../../scripts/cursos/estudio/REVISAO-DAS-AULAS.md) e pelo [contrato de storyboard](../../../../propostas/aulas-animadas-2026-12-21/STORYBOARD-EDISVG.md).
 
 ${tabelaDosVideos()}
 
@@ -175,7 +175,7 @@ No estúdio de vídeo os oito formam um curso só, \`${CURSO_DOS_VIDEOS}\`, com 
 A tela nova do Estúdio do Explorador entrou no app em 25/12/2026. Capture as peças dela antes de gravar: as antigas não servem mais.
 
 - **Continua igual para as falas:** gavetas e blocos com as mesmas figuras, e Rodar verde com a bandeira, em cima do jogo.
-- **Mudou:** Começo é branco, com a palavra e a setinha azuis. As falas de O robô explorador já dizem isso. As de O foguete na mesa 3D (partes 3 e 6) ainda dizem "o botão azul": corrija antes de gravar.
+- **Começo** é o botão branco com a setinha azul que volta. Mostre o toque em cima do palco, ao lado de Parar. Espere o personagem voltar ao ponto de partida antes de mover um objeto.
 
 ## Antes de gravar cada curso
 
@@ -188,7 +188,7 @@ Repita esta conferência a cada curso, mesmo que ele já tenha passado antes. Aj
 
 ## Como gravar o próximo curso
 
-A gravação de O robô explorador é o modelo **técnico** (arte, câmera e mão); as falas e o exemplo do Dedé seguem o roteiro novo. Todos os comandos partem da raiz.
+A gravação de O robô explorador é o modelo: arte, câmera, mão e ritmo já seguem o roteiro novo e a tela nova do Estúdio. Todos os comandos partem da raiz.
 
 1. Tela do editor: suba o player com \`PORT=5209 bun packages/community-kids/e2e-scenes/fixtures/aula-cena-viva/serve.ts\`. Depois, \`captura-explorador.mjs\` extrai as gavetas, os blocos, os menus, o palco e as janelas, e \`arte_explorador.py\` grava as peças SVG e as medidas (\`explorador-medidas.json\`).
 2. Grave as falas de [vozes](../vozes/) e alinhe cada tomada com \`alinha.py\`, com um corte em cada pausa e com \`--soltar\`, que devolve à palavra o som que o alinhador marcou como silêncio (sem ele a boca fecha antes da hora). Confira o "Oi!" do começo: se ele sair com menos de 0,2 s, corte a tomada logo depois dele.
@@ -225,7 +225,9 @@ export function arquivosDeProducao(): Record<string, string> {
   return {
     'README.md': readmeDaTrilha(),
     'producao-flat2d/README.md': readmeDaProducao(),
-    'producao-flat2d/cenas.json': formatarJson(cenasDosClipes(CURSO_DOS_VIDEOS, CLIPES)),
+    'producao-flat2d/cenas.json': formatarJson(
+      cenasDosClipes(CURSO_DOS_VIDEOS, CLIPES, ocorrencias),
+    ),
     'vozes/helena-videos.elevenlabs.txt': `${CLIPES.map((c) => c.fala).join('\n\n[long pause]\n\n')}\n`,
     ...Object.fromEntries(
       CURSOS.flatMap((curso) => [

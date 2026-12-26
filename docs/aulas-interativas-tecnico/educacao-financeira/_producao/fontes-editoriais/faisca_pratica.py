@@ -54,10 +54,12 @@ def incluir_pratica(manifesto, numero, band='faisca'):
 def falas_da_tela(aulas):
     """O que o Ouvir das peças e da legenda diz (aula-exp-financas.tsx): nomes, respostas e o próximo passo."""
     falas = ['Toque num cartão e depois no grupo dele.', 'Toque no grupo para colocar o cartão.',
-             'Toque ou arraste. Para devolver, toque de novo.', 'O que será que vai aparecer?', 'Compare as duas linhas.']
+             'Toque ou arraste. Para devolver, toque de novo.', 'Compare os valores e toque na sua resposta.']
     for aula in aulas:
         for caso in aula['casos']:
             config, painel = caso['config'], caso['config']['painel']
+            if painel['tipo'] == 'quadro':
+                falas.extend(f'Toque em {nome} para abrir a próxima coluna.' for nome in painel['colunas'][1:])
             falas.extend([*painel.get('itens', []), *painel.get('opcoes', []), *config['respostas']])
     return falas
 

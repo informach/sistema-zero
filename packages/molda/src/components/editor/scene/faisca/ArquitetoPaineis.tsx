@@ -7,50 +7,41 @@
  *
  * O texto da criança fica só na tela; o Zappy lê só as frases fixas.
  */
+
 import {
   ARQUITETO_WORK_LIMITS,
   type ArquitetoNota,
 } from '@sistemazero/core/creations/arquiteto-work'
-import type { JSX, ReactNode } from 'react'
+import {
+  Ajuste,
+  Ajustes,
+  Botao,
+  Campo,
+  CampoDeLista,
+  NomeDoPedaco,
+  type PaineisDaBarra,
+  PainelDaFerramenta,
+  Pedaco,
+} from '@sistemazero/ui/kids'
+import { X } from 'lucide-react'
+import type { JSX } from 'react'
 import { ARQUITETO_SCENE_COPY } from '../../../../core/faiscaSceneCopy'
 import type { MoldaSceneDocument } from '../../../../scene/document'
-import { InventorDesenho, InventorPainel } from './InventorSceneParts'
+import { InventorDesenho, paineisDoInventor } from './InventorSceneParts'
 import type { ArquitetoScene } from './useArquitetoScene'
 import { ARQUITETO_OUTRO_CRITERIO } from './useArquitetoTrabalho'
+import type { InventorScene } from './useInventorScene'
 
 const copy = ARQUITETO_SCENE_COPY
 const NOTAS: readonly ArquitetoNota[] = ['A', 'E', 'B']
 
-function Rotulo({ children }: { children: ReactNode }): JSX.Element {
-  return <p className="mld-inv-rotulo">{children}</p>
-}
-
-/** O botão "Decisões" da barra, antes dos do Inventor. */
-export function ArquitetoBarTools({ arq }: { arq: ArquitetoScene }): JSX.Element {
-  return (
-    <button
-      type="button"
-      className="mld-fx-pill mld-fx-pill--barra"
-      aria-expanded={arq.mais.decisoesAberto}
-      onClick={arq.mais.abrirDecisoes}
-    >
-      <svg
-        width={19}
-        height={19}
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth={2.4}
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        aria-hidden="true"
-      >
-        <path d="M5 4h11l3 3v13H5zM9 10h6M9 14h6" />
-      </svg>
-      {copy.barra.decisoes}
-    </button>
-  )
-}
+/** Os botões da barra: as Decisões e os painéis do Inventor. */
+export const paineisDoArquiteto = (arq: ArquitetoScene, inv: InventorScene): PaineisDaBarra => ({
+  ids: ['decisoes', 'plano', 'versoes', 'registro', 'arquivo', 'apoios'],
+  aberto: arq.mais.decisoesAberto ? 'decisoes' : inv.painel,
+  trocar: (id) =>
+    id === 'decisoes' ? arq.mais.abrirDecisoes() : paineisDoInventor(inv).trocar(id),
+})
 
 export function ArquitetoDecisoes({
   arq,
@@ -68,106 +59,82 @@ export function ArquitetoDecisoes({
   const pendencias = work?.pendencias ?? []
   const nomeDoCriterio = (id: string) => criterios.find((item) => item.id === id)?.nome ?? ''
   return (
-    <InventorPainel
-      label={d.titulo}
-      title={d.titulo}
-      className="mld-arq-painel"
-      onClose={m.fecharDecisoes}
-    >
+    <PainelDaFerramenta titulo={d.titulo} onFechar={m.fecharDecisoes}>
       {/* ----- Decisões ----- */}
-      <section aria-label={d.diario} className="mld-arq-bloco">
-        <div className="mld-fx-linha">
-          <Rotulo>{d.diario}</Rotulo>
-          <span className="mld-fx-olhar__space" />
-          <button
-            type="button"
-            className="mld-fx-mini"
-            aria-expanded={m.formAberto}
-            onClick={() => m.setFormAberto(!m.formAberto)}
-          >
+      <Pedaco nome={d.diario} escrito={false}>
+        <div className="kz-linha">
+          <NomeDoPedaco>{d.diario}</NomeDoPedaco>
+          <span className="mld-cresce" />
+          <Ajuste aria-expanded={m.formAberto} onClick={() => m.setFormAberto(!m.formAberto)}>
             {d.nova}
-          </button>
+          </Ajuste>
         </div>
         {m.formAberto ? (
           <form
             aria-label={d.nova}
-            className="mld-arq-nova"
+            className="mld-caixa"
             onSubmit={(event) => {
               event.preventDefault()
               m.guardarDecisao()
             }}
           >
-            <label className="mld-arq-campo">
-              {d.decidi}
-              <input
-                name="decisao"
-                type="text"
-                value={m.decidi}
-                maxLength={ARQUITETO_WORK_LIMITS.texto}
-                placeholder={d.decidiDica}
-                onChange={(event) => m.setDecidi(event.target.value)}
-              />
-            </label>
-            <label className="mld-arq-campo">
-              {d.criterio}
-              <select
-                name="decisao-criterio"
-                value={m.criterioDaDecisao}
-                onChange={(event) => m.setCriterioDaDecisao(event.target.value)}
-              >
-                <option value="">{d.semCriterio}</option>
-                {criterios.map((item) => (
-                  <option key={item.id} value={item.id}>
-                    {item.nome}
-                  </option>
-                ))}
-                <option value={ARQUITETO_OUTRO_CRITERIO}>{d.outro}</option>
-              </select>
-            </label>
+            <Campo
+              rotulo={d.decidi}
+              name="decisao"
+              value={m.decidi}
+              maxLength={ARQUITETO_WORK_LIMITS.texto}
+              placeholder={d.decidiDica}
+              onChange={(event) => m.setDecidi(event.target.value)}
+            />
+            <CampoDeLista
+              rotulo={d.criterio}
+              name="decisao-criterio"
+              value={m.criterioDaDecisao}
+              onChange={(event) => m.setCriterioDaDecisao(event.target.value)}
+            >
+              <option value="">{d.semCriterio}</option>
+              {criterios.map((item) => (
+                <option key={item.id} value={item.id}>
+                  {item.nome}
+                </option>
+              ))}
+              <option value={ARQUITETO_OUTRO_CRITERIO}>{d.outro}</option>
+            </CampoDeLista>
             {m.criterioDaDecisao === ARQUITETO_OUTRO_CRITERIO ? (
-              <label className="mld-arq-campo">
-                {d.outro}
-                <input
-                  name="decisao-outro-criterio"
-                  type="text"
-                  value={m.outroCriterio}
-                  maxLength={ARQUITETO_WORK_LIMITS.nome}
-                  placeholder={d.outroDica}
-                  onChange={(event) => m.setOutroCriterio(event.target.value)}
-                />
-              </label>
+              <Campo
+                rotulo={d.outro}
+                name="decisao-outro-criterio"
+                value={m.outroCriterio}
+                maxLength={ARQUITETO_WORK_LIMITS.nome}
+                placeholder={d.outroDica}
+                onChange={(event) => m.setOutroCriterio(event.target.value)}
+              />
             ) : null}
-            <label className="mld-arq-campo">
-              {d.vi}
-              <input
-                name="decisao-evidencia"
-                type="text"
-                value={m.viDecisao}
-                maxLength={ARQUITETO_WORK_LIMITS.texto}
-                placeholder={d.viDica}
-                onChange={(event) => m.setViDecisao(event.target.value)}
-              />
-            </label>
-            <label className="mld-arq-campo">
-              {d.aberto}
-              <input
-                name="decisao-aberto"
-                type="text"
-                value={m.ainda}
-                maxLength={ARQUITETO_WORK_LIMITS.texto}
-                placeholder={d.abertoDica}
-                onChange={(event) => m.setAinda(event.target.value)}
-              />
-            </label>
-            <button type="submit" className="mld-fx-azul">
+            <Campo
+              rotulo={d.vi}
+              name="decisao-evidencia"
+              value={m.viDecisao}
+              maxLength={ARQUITETO_WORK_LIMITS.texto}
+              placeholder={d.viDica}
+              onChange={(event) => m.setViDecisao(event.target.value)}
+            />
+            <Campo
+              rotulo={d.aberto}
+              name="decisao-aberto"
+              value={m.ainda}
+              maxLength={ARQUITETO_WORK_LIMITS.texto}
+              placeholder={d.abertoDica}
+              onChange={(event) => m.setAinda(event.target.value)}
+            />
+            <Botao type="submit" papel="projeto">
               {d.guardar}
-            </button>
+            </Botao>
           </form>
         ) : null}
         {decisoes.length ? (
-          <ul className="mld-inv-lista mld-arq-decisoes">
+          <ul className="mld-lista">
             {decisoes.map((decisao) => (
-              <li key={decisao.id} className="mld-arq-decisao">
+              <li key={decisao.id} className="mld-caixa">
                 <b>{decisao.decidi}</b>
                 <span>
                   <b>{d.criterioRotulo}</b>{' '}
@@ -183,28 +150,26 @@ export function ArquitetoDecisoes({
             ))}
           </ul>
         ) : (
-          <p className="mld-fx-nota">{d.vazio}</p>
+          <p className="kz-apoio">{d.vazio}</p>
         )}
-      </section>
+      </Pedaco>
 
       <Alternativas arq={arq} document={document} />
 
       {/* ----- Pendências ----- */}
-      <section aria-label={copy.pendencias.rotulo} className="mld-arq-bloco">
-        <Rotulo>{copy.pendencias.rotulo}</Rotulo>
-        <div className="mld-arq-pendencias">
+      <Pedaco nome={copy.pendencias.rotulo}>
+        <div className="mld-dupla">
           {(['minima', 'depois'] as const).map((lado) => {
             const nome = lado === 'minima' ? copy.pendencias.minima : copy.pendencias.depois
             const lista = pendencias.filter((item) => item.lado === lado)
             return (
-              <div key={lado} className="mld-arq-pendencias__lado" data-lado={lado}>
-                <Rotulo>{nome}</Rotulo>
-                <ul aria-label={nome} className="mld-inv-lista">
+              <div key={lado} className="kz-pedaco" data-lado={lado}>
+                <NomeDoPedaco>{nome}</NomeDoPedaco>
+                <ul aria-label={nome} className="mld-lista">
                   {lista.map((item) => (
-                    <li key={item.id} className="mld-arq-pendencia">
-                      <button
-                        type="button"
-                        className="mld-fx-mini mld-arq-pendencia__texto"
+                    <li key={item.id} className="mld-item">
+                      <Ajuste
+                        className="mld-cresce"
                         aria-label={
                           lado === 'minima'
                             ? copy.pendencias.mandarDepois(item.texto)
@@ -213,54 +178,46 @@ export function ArquitetoDecisoes({
                         onClick={() => m.trocarLado(item.id)}
                       >
                         {item.texto}
-                      </button>
-                      <button
-                        type="button"
-                        className="mld-fx-mini"
+                      </Ajuste>
+                      <Ajuste
+                        jeito="so-desenho"
+                        desenho={<X aria-hidden />}
                         aria-label={copy.pendencias.tirar(item.texto)}
                         onClick={() => m.tirarPendencia(item.id)}
-                      >
-                        ×
-                      </button>
+                      />
                     </li>
                   ))}
                 </ul>
-                {lista.length ? null : <p className="mld-fx-nota">{copy.pendencias.vazio}</p>}
+                {lista.length ? null : <p className="kz-apoio">{copy.pendencias.vazio}</p>}
               </div>
             )
           })}
         </div>
-        <p className="mld-fx-nota">{copy.pendencias.nota}</p>
+        <p className="kz-apoio">{copy.pendencias.nota}</p>
         <form
           aria-label={copy.pendencias.nova}
-          className="mld-fx-linha"
+          className="kz-linha"
           onSubmit={(event) => {
             event.preventDefault()
             m.guardarPendencia()
           }}
         >
-          <label className="mld-arq-campo mld-arq-campo--cresce">
-            <span className="sr-only">{copy.pendencias.nova}</span>
-            <input
-              name="nova-pendencia"
-              type="text"
-              value={m.pendencia}
-              maxLength={ARQUITETO_WORK_LIMITS.texto}
-              placeholder={copy.pendencias.nova}
-              onChange={(event) => m.setPendencia(event.target.value)}
-            />
-          </label>
-          <button type="submit" className="mld-fx-mini mld-fx-mini--opcao">
-            {copy.pendencias.guardar}
-          </button>
+          <Campo
+            rotulo={copy.pendencias.nova}
+            className="mld-cresce"
+            name="nova-pendencia"
+            value={m.pendencia}
+            maxLength={ARQUITETO_WORK_LIMITS.texto}
+            placeholder={copy.pendencias.nova}
+            onChange={(event) => m.setPendencia(event.target.value)}
+          />
+          <Ajuste type="submit">{copy.pendencias.guardar}</Ajuste>
         </form>
         {arq.planoTemPartes ? (
-          <button type="button" className="mld-fx-mini" onClick={m.trazerDoPlano}>
-            {copy.pendencias.doPlano}
-          </button>
+          <Ajuste onClick={m.trazerDoPlano}>{copy.pendencias.doPlano}</Ajuste>
         ) : null}
-      </section>
-    </InventorPainel>
+      </Pedaco>
+    </PainelDaFerramenta>
   )
 }
 
@@ -278,30 +235,23 @@ function Alternativas({
   const criterios = document.arquiteto?.criterios ?? []
   const aberta = cmp && cmp.escolhida === null
   return (
-    <section aria-label={a.rotulo} className="mld-arq-bloco">
-      <Rotulo>{a.rotulo}</Rotulo>
-      <p className="mld-fx-nota">{a.nota}</p>
+    <Pedaco nome={a.rotulo}>
+      <p className="kz-apoio">{a.nota}</p>
       {!cmp ? (
-        <button type="button" className="mld-fx-azul" onClick={m.guardarA}>
+        <Botao papel="projeto" onClick={m.guardarA}>
           {a.guardarA}
-        </button>
+        </Botao>
       ) : !aberta ? (
         <>
-          <p role="status" className="mld-arq-comparacao__texto">
+          <p role="status" className="kz-apoio">
             {a.escolhida(cmp.escolhida ?? '')}
           </p>
-          <button
-            type="button"
-            className="mld-fx-mini mld-fx-mini--opcao"
-            onClick={m.compararOutraVez}
-          >
-            {a.outra}
-          </button>
+          <Ajuste onClick={m.compararOutraVez}>{a.outra}</Ajuste>
         </>
       ) : (
         <>
-          <div className="mld-arq-lado-a-lado">
-            <figure className="mld-arq-alternativa">
+          <div className="mld-dupla">
+            <figure className="mld-figura">
               {m.versaoA ? (
                 <InventorDesenho
                   document={{ ...document, ...m.versaoA.snapshot }}
@@ -309,54 +259,51 @@ function Alternativas({
                   label={a.desenho('A')}
                 />
               ) : (
-                <p className="mld-fx-nota">{a.sumiu}</p>
+                <p className="kz-apoio">{a.sumiu}</p>
               )}
               <figcaption>{a.ladoA}</figcaption>
             </figure>
-            <figure className="mld-arq-alternativa">
+            <figure className="mld-figura">
               <InventorDesenho document={document} vista="frente" label={a.desenho('B')} />
               <figcaption>{a.ladoB}</figcaption>
             </figure>
           </div>
           {criterios.length ? (
-            <ul className="mld-inv-lista mld-arq-votos">
+            <ul className="mld-lista">
               {criterios.map((criterio) => (
-                <li key={criterio.id} className="mld-arq-voto">
-                  <span className="mld-arq-voto__nome">{criterio.nome}</span>
-                  <fieldset aria-label={a.voto(criterio.nome)} className="mld-fx-seg mld-arq-seg3">
+                <li key={criterio.id} className="mld-item">
+                  <span className="mld-cresce">{criterio.nome}</span>
+                  <Ajustes nome={a.voto(criterio.nome)} colunas="linha">
                     {NOTAS.map((nota) => (
-                      <button
+                      <Ajuste
                         key={nota}
-                        type="button"
-                        className="mld-fx-pill"
-                        aria-pressed={cmp.notas[criterio.id] === nota}
+                        escolhido={cmp.notas[criterio.id] === nota}
                         onClick={() => m.votar(criterio.id, nota)}
                       >
                         {a.notas[nota]}
-                      </button>
+                      </Ajuste>
                     ))}
-                  </fieldset>
+                  </Ajustes>
                 </li>
               ))}
             </ul>
           ) : (
-            <p className="mld-fx-nota">{a.semCriterios}</p>
+            <p className="kz-apoio">{a.semCriterios}</p>
           )}
-          <p className="mld-fx-nota">{a.placar(m.placar.a, m.placar.b, m.placar.e)}</p>
-          <div className="mld-fx-grade2">
+          <p className="kz-apoio">{a.placar(m.placar.a, m.placar.b, m.placar.e)}</p>
+          <Ajustes colunas={2}>
             {(['A', 'B'] as const).map((letra) => (
-              <button
+              <Ajuste
                 key={letra}
-                type="button"
-                className={m.placar.vencedora === letra ? 'mld-fx-azul' : 'mld-fx-mini'}
+                escolhido={m.placar.vencedora === letra}
                 onClick={() => m.ficarCom(letra)}
               >
                 {a.ficarCom[letra]}
-              </button>
+              </Ajuste>
             ))}
-          </div>
+          </Ajustes>
         </>
       )}
-    </section>
+    </Pedaco>
   )
 }

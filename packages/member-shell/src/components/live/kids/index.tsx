@@ -22,14 +22,24 @@ function Moldura({ alto, children }: { alto: ReactNode; children: ReactNode }) {
   )
 }
 
+/** No celular a sala não tem o menu: o Voltar é a saída. Navegação completa, pela câmera. */
+const VoltarDaSala = () => (
+  <Voltar href="/oficinas" rotulo="Voltar para Oficinas" className="self-start" />
+)
+
 function Abrindo() {
-  return <EsperaDaFaixa ferramenta="oficina" />
+  return (
+    <div className="flex flex-col gap-(--fx-vao)">
+      <VoltarDaSala />
+      <EsperaDaFaixa ferramenta="oficina" />
+    </div>
+  )
 }
 
 function NaoAbriu({ erro, acao, onAcao }: { erro: string; acao: string; onAcao(): void }) {
   return (
     <div className="flex flex-col items-start gap-(--fx-vao)">
-      <Voltar href="/oficinas" rotulo="Voltar para Oficinas" />
+      <VoltarDaSala />
       <Recado
         daPagina
         falha

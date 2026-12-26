@@ -34,6 +34,7 @@ import { notePensaRestoreFromView, sendPensaWithSourcePause } from '../../lib/pe
 import { pintaHiddenDrawings } from '../../lib/pinta-hidden-drawings'
 import { createStudioGameMarks, PENSA_IDEA_MARKS_API } from '../../lib/studio-game-marks'
 import { ZAPPY_SRC } from '../lesson-ui/mascot'
+import { ComAjudaAoLado, useAjudaAoLado } from './ajuda-ao-lado'
 import { EMBEDDED_APP_FRAME, EmbeddedAppLoadingBody } from './embedded-app-loading'
 import { ExploradorHostDaFerramenta } from './explorador-host'
 import { useFocusMode } from './focus-mode'
@@ -105,7 +106,22 @@ export function PensaClient({
   const [loadError, setLoadError] = useState(false)
   const router = useRouter()
   const { setWorkspaceActive } = useFocusMode()
-  const { chrome } = useHostChrome({ cloud: null, frame })
+  // "Me ajuda" abre ao lado do quadro. Os planos de jogo e o quadro do Família não têm esse botão.
+  const [workspaceOpen, setWorkspaceOpen] = useState(false)
+  const { askHelp, ajuda } = useAjudaAoLado(
+    'pensa',
+    presentation?.band,
+    workspaceOpen && !planner && audience === 'kids',
+    viewerId,
+  )
+  const { chrome } = useHostChrome({ cloud: null, askHelp, frame })
+  const onWorkspaceChange = useCallback(
+    (active: boolean) => {
+      setWorkspaceActive(active)
+      setWorkspaceOpen(active)
+    },
+    [setWorkspaceActive],
+  )
   const load = useCallback(async () => {
     setLoadError(false)
     try {
@@ -348,33 +364,35 @@ export function PensaClient({
               voice={voiceEnabled}
               context="Pensa: o nome da minha ideia"
             >
-              <module.PensaHostChromeProvider value={chrome}>
-                {planner ? (
-                  <module.PensaApp
-                    onOpenBoards={() => setPlanner(false)}
-                    adapter={adapter}
-                    initialProjectId={initialProjectId}
-                    initialHelpMissionId={initialHelpMissionId}
-                    onWorkspaceChange={setWorkspaceActive}
-                  />
-                ) : audience === 'adult' ? (
-                  <module.PensaAdultApp
-                    adapter={adapter}
-                    aiAllowed={aiAllowed}
-                    initialBoardId={initialBoardId}
-                    onWorkspaceChange={setWorkspaceActive}
-                  />
-                ) : (
-                  <module.PensaBoardApp
-                    adapter={adapter}
-                    presentation={presentation}
-                    aiAllowed={aiAllowed}
-                    initialBoardId={initialBoardId}
-                    onOpenPlanner={() => setPlanner(true)}
-                    onWorkspaceChange={setWorkspaceActive}
-                  />
-                )}
-              </module.PensaHostChromeProvider>
+              <ComAjudaAoLado ajuda={ajuda}>
+                <module.PensaHostChromeProvider value={chrome}>
+                  {planner ? (
+                    <module.PensaApp
+                      onOpenBoards={() => setPlanner(false)}
+                      adapter={adapter}
+                      initialProjectId={initialProjectId}
+                      initialHelpMissionId={initialHelpMissionId}
+                      onWorkspaceChange={onWorkspaceChange}
+                    />
+                  ) : audience === 'adult' ? (
+                    <module.PensaAdultApp
+                      adapter={adapter}
+                      aiAllowed={aiAllowed}
+                      initialBoardId={initialBoardId}
+                      onWorkspaceChange={onWorkspaceChange}
+                    />
+                  ) : (
+                    <module.PensaBoardApp
+                      adapter={adapter}
+                      presentation={presentation}
+                      aiAllowed={aiAllowed}
+                      initialBoardId={initialBoardId}
+                      onOpenPlanner={() => setPlanner(true)}
+                      onWorkspaceChange={onWorkspaceChange}
+                    />
+                  )}
+                </module.PensaHostChromeProvider>
+              </ComAjudaAoLado>
             </ExploradorHostDaFerramenta>
           </CreatorPresentationActionsProvider>
         </CreatorPresentationProvider>

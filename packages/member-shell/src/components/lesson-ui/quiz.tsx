@@ -18,7 +18,13 @@ import { PendingLearningOperation } from '../../lib/pending-learning-operation'
 import type { QuizAttemptResultView, QuizBlock, QuizQuestion, QuizStateView } from '../../lib/types'
 import { ZappyStill } from './mascot'
 import { ZappyAnimated } from './mascot-animated'
-import { AberturaDoQuiz, ContagemDoQuiz, PausaDoQuiz, ResultadoDoQuiz } from './quiz-do-kids'
+import {
+  AberturaDoQuiz,
+  AlternativasDoQuiz,
+  ContagemDoQuiz,
+  PausaDoQuiz,
+  ResultadoDoQuiz,
+} from './quiz-do-kids'
 import { QuizReview, useQuizCooldown } from './quiz-review'
 
 interface Props {
@@ -469,63 +475,65 @@ function LessonQuizSession({ blockId, blockRevision, content, quizState }: Props
         </div>
       </DialogueBlockView>
 
-      <div
-        ref={groupRef}
-        role="radiogroup"
-        aria-label={question.prompt}
-        onKeyDown={onRadioKeyDown}
-        className={noKids ? 'kz-escolhas' : 'flex flex-col gap-3'}
-      >
-        {question.choices.map((choice, ci) => {
-          const selected = chosen === choice.id
-          return (
-            <button
-              key={choice.id}
-              type="button"
-              role="radio"
-              aria-checked={selected}
-              tabIndex={ci === rovingIndex ? 0 : -1}
-              disabled={submitting}
-              onClick={() => setAnswers((a) => ({ ...a, [question.id]: choice.id }))}
-              // A carta de resposta tem o 3D do Brilliant (`.kids-3d`): a borda de baixo
-              // cinza, e na cor de ação quando escolhida. O ✓ e o quadradinho cheio da letra
-              // seguem sendo o sinal da escolha sem depender da cor (WCAG 1.4.1).
-              className={
-                noKids
-                  ? 'kz-carta kz-escolha kz-escolha--resposta'
-                  : cn(
-                      'kids-3d flex items-center gap-3 rounded-2xl border-2 px-4 py-3.5 text-left font-semibold text-base',
-                      selected
-                        ? 'kids-3d--acao border-primary bg-(--kids-cyan-tint) text-primary'
-                        : 'border-border bg-card hover:border-ring/60',
-                    )
-              }
-            >
-              <span
-                className={
-                  noKids
-                    ? 'kz-letra'
-                    : cn(
-                        'grid size-8 shrink-0 place-items-center rounded-xl border-2 font-bold text-sm [font-family:var(--font-display)]',
-                        selected
-                          ? 'border-primary bg-primary text-primary-foreground'
-                          : 'border-border text-muted-foreground',
-                      )
-                }
+      {noKids ? (
+        <AlternativasDoQuiz
+          rotulo={question.prompt}
+          opcoes={question.choices.map((choice, ci) => ({ id: choice.id, texto: choiceNodes[ci] }))}
+          escolhida={chosen}
+          desligadas={submitting}
+          onEscolher={(id) => setAnswers((a) => ({ ...a, [question.id]: id }))}
+        />
+      ) : (
+        <div
+          ref={groupRef}
+          role="radiogroup"
+          aria-label={question.prompt}
+          onKeyDown={onRadioKeyDown}
+          className="flex flex-col gap-3"
+        >
+          {question.choices.map((choice, ci) => {
+            const selected = chosen === choice.id
+            return (
+              <button
+                key={choice.id}
+                type="button"
+                role="radio"
+                aria-checked={selected}
+                tabIndex={ci === rovingIndex ? 0 : -1}
+                disabled={submitting}
+                onClick={() => setAnswers((a) => ({ ...a, [question.id]: choice.id }))}
+                // A carta de resposta tem o 3D do Brilliant (`.kids-3d`): a borda de baixo
+                // cinza, e na cor de ação quando escolhida. O ✓ e o quadradinho cheio da letra
+                // seguem sendo o sinal da escolha sem depender da cor (WCAG 1.4.1).
+                className={cn(
+                  'kids-3d flex items-center gap-3 rounded-2xl border-2 px-4 py-3.5 text-left font-semibold text-base',
+                  selected
+                    ? 'kids-3d--acao border-primary bg-(--kids-cyan-tint) text-primary'
+                    : 'border-border bg-card hover:border-ring/60',
+                )}
               >
-                {letraDaAlternativa(ci)}
-              </span>
-              {/* Opção: markdown INLINE (negrito/itálico/código/imagens) — o <button>
-                  só aceita conteúdo inline; `plainLinks` evita aninhar <a> num <button>.
-                  Pré-renderizado e memoizado por pergunta (não re-parseia ao selecionar). */}
-              <span className="flex-1 [&_img]:my-1 [&_img]:max-h-40 [&_img]:rounded-lg [&_img]:align-middle">
-                {choiceNodes[ci]}
-              </span>
-              {selected ? <Check className="size-5 shrink-0" strokeWidth={3} /> : null}
-            </button>
-          )
-        })}
-      </div>
+                <span
+                  className={cn(
+                    'grid size-8 shrink-0 place-items-center rounded-xl border-2 font-bold text-sm [font-family:var(--font-display)]',
+                    selected
+                      ? 'border-primary bg-primary text-primary-foreground'
+                      : 'border-border text-muted-foreground',
+                  )}
+                >
+                  {letraDaAlternativa(ci)}
+                </span>
+                {/* Opção: markdown INLINE (negrito/itálico/código/imagens) — o <button>
+                    só aceita conteúdo inline; `plainLinks` evita aninhar <a> num <button>.
+                    Pré-renderizado e memoizado por pergunta (não re-parseia ao selecionar). */}
+                <span className="flex-1 [&_img]:my-1 [&_img]:max-h-40 [&_img]:rounded-lg [&_img]:align-middle">
+                  {choiceNodes[ci]}
+                </span>
+                {selected ? <Check className="size-5 shrink-0" strokeWidth={3} /> : null}
+              </button>
+            )
+          })}
+        </div>
+      )}
 
       {noKids ? (
         <>

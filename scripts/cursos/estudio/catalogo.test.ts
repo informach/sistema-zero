@@ -4,11 +4,28 @@ import { existsSync } from 'node:fs'
 import { join } from 'node:path'
 import sharp from 'sharp'
 import { refresh } from './catalogo'
+import { margemDeEdicao } from './faisca'
 import { art, read, work } from './kit'
 import { request, speech } from './mcp'
 import { reconcile } from './reconciliar'
 
 const all = refresh()
+test('Explorador inclui as quatro áreas e preserva três segundos entre clipes', () => {
+  const cursos = {
+    'computacao-explorador': 32,
+    'matematica-olimpica-explorador': 79,
+    'olitef-explorador-fundamentos': 42,
+    'criacao-de-jogos-explorador': 51,
+  }
+  for (const [curso, quantidade] of Object.entries(cursos)) {
+    const clipes = all.filter((e) => e.curso === curso)
+    expect(clipes.length, curso).toBe(quantidade)
+    for (const e of clipes) {
+      expect(e.faixa).toBe('explorador')
+      expect(margemDeEdicao(e)).toBe(1.5)
+    }
+  }
+})
 const clip = all.find((e) => e.id === 'computacao-faisca/computacao-faisca-a01-p01')!
 test('A fila se reconstrói a partir das fontes editoriais sem depender de editores ou mídia local', () => {
   expect(all.length).toBeGreaterThanOrEqual(182)

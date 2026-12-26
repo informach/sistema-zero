@@ -68,13 +68,11 @@ describe('ajuda para entrar, antes do login', () => {
     expect(screen.queryByRole('link', { name: 'Sistema Zero Família' }) === null).toBe(true)
   })
 
-  test('cada pergunta e o link do pé têm alvo de toque de 44px', () => {
+  test('as perguntas do adulto abrem no lugar, e o Voltar leva à entrada da criança', () => {
     const { container } = render(<EntryHelpPage />)
-    const summaries = [...container.querySelectorAll('summary')]
-    expect(summaries.length).toBeGreaterThan(3)
-    for (const summary of summaries) expect(summary.className).toContain('min-h-11')
-    const voltar = screen.getByRole('link', { name: 'Voltar' })
-    expect(voltar.getAttribute('href')).toBe('/login/aluno')
-    expect(voltar.className).toContain('fx-botao')
+    const perguntas = [...container.querySelectorAll('details.kz-recolhivel--linha')]
+    expect(perguntas).toHaveLength(7)
+    expect(perguntas.every((pergunta) => !pergunta.hasAttribute('open'))).toBe(true)
+    expect(screen.getByRole('link', { name: 'Voltar' }).getAttribute('href')).toBe('/login/aluno')
   })
 })

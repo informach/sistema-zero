@@ -51,8 +51,8 @@ const size = (editor: EditorStore<MoldaSceneDocument>, id: string, axis: 0 | 1 |
   return b.max[axis] - b.min[axis]
 }
 const button = (name: string) => screen.getByRole('button', { name })
-const phrase = () => document.querySelector('.mld-fx-balao__fala')?.textContent ?? ''
-const onde = () => document.querySelector('.mld-fx-piece__onde')?.textContent ?? ''
+const phrase = () => document.querySelector('.kz-balao__texto > p')?.textContent ?? ''
+const onde = () => document.querySelector('.mld-peca__onde')?.textContent ?? ''
 const undoCount = (editor: EditorStore<MoldaSceneDocument>) => {
   let count = 0
   while (editor.getState().canUndo) {
@@ -78,9 +78,11 @@ describe('Molda do Explorador: a oficina da prancha 3', () => {
     const f = mount()
     try {
       await waitFor(() => expect(f.probe.ports.length).toBeGreaterThan(0))
-      expect(document.querySelector('[data-mld-explorador].mld-fx--explorador') !== null).toBe(true)
-      expect(document.querySelector('[data-mld-faisca]') === null).toBe(true)
-      expect(button(copy.bar.undo) !== null).toBe(true)
+      expect(
+        document.querySelector('[data-mld-faixa="explorador"].mld-fx--explorador') !== null,
+      ).toBe(true)
+      expect(document.querySelector('[data-mld-faixa="faisca"]') === null).toBe(true)
+      expect(button('Desfazer') !== null).toBe(true)
       expect(button(xcopy.redo).hasAttribute('disabled')).toBe(true)
       const rail = screen.getByRole('navigation', { name: copy.rail })
       expect(
@@ -96,7 +98,7 @@ describe('Molda do Explorador: a oficina da prancha 3', () => {
       // O anel pousou em cima da rampa escolhida.
       expect(boundsOf(f.editor, meshes(f.editor)[1]!.id).min[1]).toBeGreaterThan(0)
       expect(undoCount(f.editor)).toBe(2)
-      fireEvent.click(button(copy.bar.undo))
+      fireEvent.click(button('Desfazer'))
       await waitFor(() => expect(meshes(f.editor)).toHaveLength(1))
       expect(phrase()).toBe(xcopy.say.undone)
       fireEvent.click(button(xcopy.redo))
@@ -131,7 +133,7 @@ describe('Molda do Explorador: a oficina da prancha 3', () => {
       // Peças paradas: a coluna e o trilho desligados, o toque e o arrasto não pegam.
       expect(button(xcopy.move.right).hasAttribute('disabled')).toBe(true)
       expect(button('Bloco').hasAttribute('disabled')).toBe(true)
-      expect(document.querySelector('.mld-fx-side[data-locked]') !== null).toBe(true)
+      expect(document.querySelector('.kz-lado-da-ferramenta[data-locked]') !== null).toBe(true)
       act(() => port.callbacks.select(null, false))
       expect(screen.getByRole('heading', { level: 2 }).textContent).toBe('Bloco')
       let began = true

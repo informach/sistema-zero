@@ -224,7 +224,7 @@ function PensaBlockSession({
     async save() {
       if (readOnly) return
       if (!handle.current || !(await handle.current.flush()))
-        throw Error('Aplique o texto e guarde o quadro antes de continuar.')
+        throw Error('Toque em “Guardar a ideia” antes de continuar.')
       draftTransport.current?.queue()
     },
     async matchesSubmission() {
@@ -241,7 +241,7 @@ function PensaBlockSession({
     setError(null)
     try {
       const board = await handle.current?.flush()
-      if (!board) throw Error('Aplique o texto e guarde o quadro antes de enviar.')
+      if (!board) throw Error('Toque em “Guardar a ideia” antes de enviar o quadro.')
       draftTransport.current?.queue()
       await channel?.flush(4000).catch(() => {})
       const fingerprint = await pensaContentFingerprint(board)
@@ -266,7 +266,7 @@ function PensaBlockSession({
       if (isCurrent())
         setError(
           caught instanceof Error &&
-            caught.message === 'Aplique o texto e guarde o quadro antes de enviar.'
+            caught.message === 'Toque em “Guardar a ideia” antes de enviar o quadro.'
             ? caught.message
             : 'Não foi possível enviar o quadro. Sua edição continua neste aparelho.',
         )
@@ -318,7 +318,7 @@ function PensaBlockSession({
               setSwapping(true)
               try {
                 if (!(await handle.current?.flush()))
-                  throw Error('Aplique o texto antes de trocar de versão.')
+                  throw Error('Toque em “Guardar a ideia” antes de trocar de versão.')
                 if (await draftTransport.current?.swapOther()) setGeneration((value) => value + 1)
               } catch {
                 setError('Não foi possível trocar de versão. Seu quadro continua guardado.')

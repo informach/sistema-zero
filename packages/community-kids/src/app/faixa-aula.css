@@ -289,44 +289,7 @@
   font-size: 1.25rem;
 }
 
-/* As alternativas do quiz: cartões maiores, a letra num quadrado. */
-[data-sz-faixa] .kids-3d[role="radio"] {
-  min-height: 3.75rem;
-  border-radius: 1.125rem;
-  font-size: 1.0625rem;
-  font-weight: 800;
-}
-[data-sz-faixa="faisca"] .kids-3d[role="radio"] {
-  min-height: 4.5rem;
-  font-size: 1.25rem;
-}
-
-/*
- * A previsão no jeito do Explorador (prancha P5 "Aula · prever"): o `PredictionQuiz` marca
- * `data-sz-previsao="explorador"` e põe as alternativas numa grade de cartões. Aqui os cartões ficam
- * grandes (a figura em cima, a letra e o texto embaixo), com o degrau das peças da faixa.
- */
-[data-sz-faixa="explorador"] [data-sz-previsao] .kids-3d[role="radio"] {
-  min-height: 5rem;
-  border-radius: 1.5rem;
-  font-size: 1.25rem;
-  font-weight: 800;
-}
-[data-sz-faixa="explorador"] [data-sz-previsao] .sz-previsao-figura {
-  border-radius: 1rem;
-}
-[data-sz-faixa="explorador"] [data-sz-previsao] .sz-garden-quiz-world {
-  border: 0;
-  border-radius: 1.5rem;
-  background: var(--sz-ground-alt, var(--color-card));
-}
-[data-sz-faixa="explorador"] [data-sz-previsao] .sz-previsao-retorno {
-  box-shadow: 0 -2px 0 rgb(0 0 0 / 0.08) inset;
-}
-
-/* Os cartões da aula: o quiz e o aviso do vídeo. */
-[data-sz-faixa] .sz-garden-quiz,
-[data-sz-faixa] .sz-garden-quiz-finish,
+/* O cartão do aviso do vídeo. */
 [data-sz-faixa] .sz-lesson-video-gate-card {
   border: 0;
   border-radius: 1.5rem;
@@ -356,16 +319,6 @@ html[data-sz-faixa-plataforma] [data-sz-pagina] .sz-btn-gradient:not(.sz-btn-con
   border-radius: 1.125rem;
   background: var(--sz-action);
   box-shadow: 0 4px 0 var(--sz-action-step);
-  font-weight: 900;
-}
-html[data-sz-faixa-plataforma] [data-sz-pagina] .sz-btn-contorno {
-  min-height: max(var(--fx-toque, 3.25rem), 3.25rem);
-  border-radius: 1.125rem;
-  background: #fff;
-  color: var(--sz-ink);
-  box-shadow:
-    0 0 0 2px var(--sz-line),
-    0 4px 0 2px var(--sz-card-step);
   font-weight: 900;
 }
 html[data-sz-faixa-plataforma="faisca"] [data-sz-pagina] .sz-btn-gradient {

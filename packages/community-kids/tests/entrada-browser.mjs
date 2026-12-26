@@ -4,11 +4,17 @@ import { runKidsComponentBrowser } from './fixtures/kids-component-browser.mjs'
 
 /**
  * A entrada do Kids no Chromium, a mesma para todas as faixas: quem vai entrar, o código, o número
- * secreto e a ajuda. Confere que nada passa da largura, que não há imagem quebrada, um só botão
+ * secreto, a ajuda e os recados que abrem sem login. Confere que nada passa da largura, que não há imagem quebrada, um só botão
  * amarelo e alvos de 44px. `--fotos` guarda cada tela em `.cache/fase1-familias/entrada/`.
  */
 const fotos = process.argv.includes('--fotos')
-const TELAS = ['quem', 'codigo', 'ajuda']
+const so = process.argv
+  .find((arg) => arg.startsWith('--so='))
+  ?.slice(5)
+  .split(',')
+const TELAS = ['porta', 'familia', 'quem', 'codigo', 'ajuda', 'suporte', 'jogo', 'perfis'].filter(
+  (tela) => !so || so.includes(tela),
+)
 const LARGURAS = [1440, 820, 390]
 await runKidsComponentBrowser(
   {
@@ -35,8 +41,8 @@ await runKidsComponentBrowser(
         quebradas: [...document.images]
           .filter((i) => i.complete && i.naturalWidth === 0)
           .map((i) => i.getAttribute('src')?.slice(0, 80)),
-        amarelos: document.querySelectorAll('.fx-botao--amarelo').length,
-        pequenos: [...document.querySelectorAll('button, a.fx-botao, nav a')]
+        amarelos: document.querySelectorAll('.kz-botao--seguir').length,
+        pequenos: [...document.querySelectorAll('button, a.kz-botao, nav a, summary')]
           .filter((el) => {
             const r = el.getBoundingClientRect()
             return r.width > 0 && r.height > 0 && (r.height < 44 || r.width < 44)
@@ -55,7 +61,9 @@ await runKidsComponentBrowser(
       await page.setViewportSize({ width: largura, height: largura < 500 ? 844 : 900 })
       await page.goto(`${origin}/?tela=${tela}`)
       await page.locator(`[data-tela="${tela}"]`).waitFor({ state: 'attached' })
-      await page.waitForLoadState('networkidle')
+      // O Zappy animado pode seguir buscando arquivos: a tela está pronta com a letra e as imagens.
+      await page.evaluate(() => document.fonts.ready)
+      await page.waitForFunction(() => [...document.images].every((img) => img.complete))
     }
     for (const tela of TELAS)
       for (const largura of LARGURAS) {

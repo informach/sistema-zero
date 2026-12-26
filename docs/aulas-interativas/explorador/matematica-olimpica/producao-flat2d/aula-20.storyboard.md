@@ -1,6 +1,6 @@
 # Aula 20 · A reta dos números e a conta de cabeça
 
-Achar, somar e tirar na reta dos números com saltos e dizer de que centena um número está perto. · Faça você: Leve o pino até o 340. Depois, outro caso: Leve o pino até a bandeira. Conte os saltos. No fim, para criar: Faça 45 mais 19 na reta. Dica: salte 20 e volte 1. · Ordem: vídeos 1 e 2 e Faça você (que fecha a aula).
+Achar, somar e tirar na reta dos números com saltos e dizer de que centena um número está perto. · Faça você: Use as setas de 100 e de 10 para levar o pino até 340. Depois, outro caso: Leve o pino até a bandeira. Conte os saltos. No fim, para criar: Faça 45 mais 19 na reta. Dica: salte 20 e volte 1. · Ordem: vídeos 1 e 2 e Faça você (que fecha a aula).
 
 Fala completa e Na tela: [roteiro da aula](../aulas/20-reta-dos-numeros.roteiro.md). As âncoras abaixo são trechos literais dessa fala; o tempo de cada uma vem do áudio gerado. Nas pausas, a imagem fica parada, a Helena fica em `escuta` com a boca em repouso e nada se revela. Nos planos `detalhe`, `superior` e `comparacao`, a Helena sai do quadro e só a voz conduz.
 

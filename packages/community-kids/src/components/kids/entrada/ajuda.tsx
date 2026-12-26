@@ -1,33 +1,34 @@
+import {
+  Botao,
+  type CorDeFuncao,
+  Linha,
+  Lista,
+  Recolhivel,
+} from '@sistemazero/member-shell/components/kids'
 import { ArrowLeft, Lock, type LucideIcon, Type, Users, WifiOff } from 'lucide-react'
 import Link from 'next/link'
-import { CartaoDaPorta, TopoDaPorta } from '@/components/kids/entrada/porta'
-import { Ladrilho } from '@/components/kids/explorador/pagina'
-import { corDa } from '@/components/kids/faisca/faisca-parts'
+import { CartaoDaPorta, TopoDaPorta } from './porta'
 
-/** Cada pergunta com alvo de toque de 44px; o marcador nativo do `<details>` continua. */
-const SUMMARY = 'min-h-11 cursor-pointer py-2.5 font-black text-lg'
-const ITEM = 'rounded-2xl bg-(--sz-ground-alt) px-4 pb-2 [&[open]]:pb-4'
-
-const LINHAS: readonly { icone: LucideIcon; cor: `#${string}`; titulo: string; texto: string }[] = [
+const LINHAS: readonly { icone: LucideIcon; cor: CorDeFuncao; titulo: string; texto: string }[] = [
   {
     icone: Type,
-    cor: '#1b5cf3',
+    cor: 'azul',
     titulo: 'Não tenho o código',
     texto: 'Peça para um adulto abrir o Sistema Zero Família.',
   },
   {
     icone: Lock,
-    cor: '#6d3bf5',
+    cor: 'roxo',
     titulo: 'Esqueci o número secreto',
     texto: 'Um adulto troca para você.',
   },
   {
     icone: Users,
-    cor: '#0b7a54',
+    cor: 'verde',
     titulo: 'Meu nome não aparece',
     texto: 'Entre com o código neste computador.',
   },
-  { icone: WifiOff, cor: '#b55a00', titulo: 'Nada abre', texto: 'Veja a internet com um adulto.' },
+  { icone: WifiOff, cor: 'laranja', titulo: 'Nada abre', texto: 'Veja a internet com um adulto.' },
 ]
 
 /**
@@ -48,32 +49,17 @@ export function AjudaParaEntrar({ familia, forgot }: { familia: string | null; f
           ...LINHAS.map((linha) => `${linha.titulo}. ${linha.texto}`),
         ]}
       />
-      <ul className="m-0 flex list-none flex-col gap-3 p-0">
-        {LINHAS.map((linha) => (
-          <li
-            key={linha.titulo}
-            className="flex items-center gap-4 rounded-[1.25rem] bg-(--sz-ground-alt) px-4 py-3"
-          >
-            <Ladrilho icone={linha.icone} cor={linha.cor} />
-            <span className="min-w-0">
-              <strong className="block font-black text-xl leading-tight">{linha.titulo}</strong>
-              <span className="block font-bold text-(--sz-ink-muted) text-lg">{linha.texto}</span>
-            </span>
-          </li>
+      <Lista>
+        {LINHAS.map(({ titulo, texto, ...linha }) => (
+          <Linha key={titulo} {...linha} nome={titulo} frase={texto} />
         ))}
-      </ul>
-      <Link
-        href="/login/aluno"
-        className="fx-botao fx-botao--ex fx-botao--g w-full"
-        style={corDa('inicio')}
-      >
-        <ArrowLeft className="size-7" strokeWidth={2.75} aria-hidden />
+      </Lista>
+      <Botao como={Link} href="/login/aluno" papel="projeto" icone={ArrowLeft} cheio>
         Voltar
-      </Link>
-      <h2 className="sz-display m-0 mt-2 text-2xl">Para o adulto</h2>
-      <details className={ITEM}>
-        <summary className={SUMMARY}>Como preparo o acesso?</summary>
-        <p className="mt-2">
+      </Botao>
+      <h2 className="kz-secao">Para o adulto</h2>
+      <Recolhivel emLinha titulo="Como preparo o acesso?">
+        <p className="kz-texto">
           A área do responsável fica no{' '}
           {familia ? (
             <a href={familia} className="underline">
@@ -88,63 +74,57 @@ export function AjudaParaEntrar({ familia, forgot }: { familia: string | null; f
           <strong>Gerar código</strong>. Digite o código no Kids, no navegador que a criança vai
           usar.
         </p>
-      </details>
-      <details className={ITEM}>
-        <summary className={SUMMARY}>Terminou por hoje. E agora?</summary>
-        <p className="mt-1">
+      </Recolhivel>
+      <Recolhivel emLinha titulo="Terminou por hoje. E agora?">
+        <p className="kz-texto">
           Use <strong>Sair</strong>. Enquanto o acesso estiver válido, basta a criança escolher o
           próprio nome para voltar e digitar o número secreto, se você tiver criado um. Use{' '}
           <strong>Esquecer este aparelho</strong> para retirar o acesso dela neste navegador. Nesse
           caso, ela vai precisar de outro código.
         </p>
-      </details>
-      <details className={ITEM}>
-        <summary className={SUMMARY}>O código não funcionou</summary>
-        <p className="mt-1">
+      </Recolhivel>
+      <Recolhivel emLinha titulo="O código não funcionou">
+        <p className="kz-texto">
           Confira as letras. O código pode ter vencido, já ter sido usado em outro aparelho ou
           pertencer a outro perfil. Gere um código novo no Família. A criança nunca precisa da sua
           senha.
         </p>
-      </details>
-      <details className={ITEM}>
-        <summary className={SUMMARY}>Antes a criança entrava. Agora pede código</summary>
-        <p className="mt-1">
+      </Recolhivel>
+      <Recolhivel emLinha titulo="Antes a criança entrava. Agora pede código">
+        <p className="kz-texto">
           A entrada das crianças mudou: o responsável prepara o acesso uma vez em cada computador. O
           prazo também pode ter terminado ou o responsável pode ter encerrado o acesso. Isso
           acontece ainda ao trocar de navegador, limpar os cookies ou usar uma janela anônima. O
           progresso da criança continua guardado no perfil dela.
         </p>
-      </details>
-      <details className={ITEM}>
-        <summary className={SUMMARY}>Dois irmãos usam o mesmo computador</summary>
-        <p className="mt-1">
+      </Recolhivel>
+      <Recolhivel emLinha titulo="Dois irmãos usam o mesmo computador">
+        <p className="kz-texto">
           O responsável autoriza cada perfil separadamente. Por exemplo: André e Débora usam o
           computador de casa. Em <strong>Acesso nos aparelhos</strong> do André e depois no da
           Débora, o responsável autoriza o mesmo computador. São dois acessos, cada um com o seu
           prazo, e encerrar o do André não muda o da Débora.
         </p>
-        <p className="mt-2">
+        <p className="kz-texto">
           No dia a dia, use <strong>Trocar de perfil</strong> no menu do avatar. Se um irmão ainda
           não tem acesso nesse navegador, ele vai precisar do próprio código.
         </p>
-      </details>
-      <details className={ITEM}>
-        <summary className={SUMMARY}>Quero renovar ou encerrar um acesso</summary>
-        <p className="mt-1">
+      </Recolhivel>
+      <Recolhivel emLinha titulo="Quero renovar ou encerrar um acesso">
+        <p className="kz-texto">
           No Sistema Zero Família, clique em <strong>Acesso nos aparelhos</strong> no cartão da
           criança. Em cada aparelho, <strong>Renovar prazo</strong> mostra a data atual e a nova
           antes de confirmar. No botão <strong>⋯</strong> do aparelho,{' '}
           <strong>Encerrar acesso</strong> tira a entrada daquele perfil naquele navegador, sem
           mudar os irmãos e sem apagar o progresso.
         </p>
-        <p className="mt-2">
+        <p className="kz-texto">
           Um acesso encerrado não volta. Para usar o aparelho de novo, clique em{' '}
           <strong>Autorizar aparelho</strong> outra vez.
         </p>
-      </details>
-      <details className={ITEM}>
-        <summary className={SUMMARY}>Perdi minha senha de responsável</summary>
-        <p className="mt-1">
+      </Recolhivel>
+      <Recolhivel emLinha titulo="Perdi minha senha de responsável">
+        <p className="kz-texto">
           No Sistema Zero Família, você pode entrar com um código enviado ao seu e-mail. Para criar
           outra senha, use{' '}
           <a href={forgot} className="underline">
@@ -152,7 +132,7 @@ export function AjudaParaEntrar({ familia, forgot }: { familia: string | null; f
           </a>
           .
         </p>
-      </details>
+      </Recolhivel>
     </CartaoDaPorta>
   )
 }

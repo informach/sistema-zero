@@ -1,4 +1,3 @@
-import { CarinhasButton } from '../Carinhas'
 /**
  * O Pinta do Inventor (17/12/2026, prancha 2 do canvas "Pinta e Molda para o Inventor"): a tela
  * do personagem e do cenário VETORIAIS da faixa de 11 e 12 anos. O `FaiscaVectorEditor` a monta
@@ -23,25 +22,28 @@ import { CarinhasButton } from '../Carinhas'
  */
 
 import type { InventorCheckId } from '@sistemazero/core/creations/inventor-work'
+import { Ajuste, Ajustes, Instrumento, Instrumentos, LadoDaFerramenta } from '@sistemazero/ui/kids'
+import { RodapeDaFerramenta } from '@sistemazero/ui/kids/galeria'
 import { type JSX, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { COPY } from '../../../core/copy'
 import { usePintaApp, usePintaGallery } from '../../appContext'
 import { AssetThumb } from '../../gallery/miniatura'
-import { isPlainClick, usePintaHostChrome } from '../../hostChrome'
 import { useToast } from '../../ui/Toast'
+import { BarraDoPinta } from '../BarraDoPinta'
+import { CoresDoDesenho } from '../CoresDoDesenho'
 import { useEditor, useEditorStores, useSession } from '../editorContext'
+import { MedidaDoQuadro } from '../MedidaDoQuadro'
+import { TECLAS_DO_PINTA, TelaDoPinta } from '../TelaDoPinta'
 import { useStudioResync } from '../useStudioResync'
 import { useVectorEditor } from '../vector/VectorEditorScope'
 import { VectorStage } from '../vector/VectorStage'
-import { FORMAS, type Forma, Miniatura, type Preenchimento, SeloGuardado } from './BarraVetorial'
+import { FORMAS, type Forma, Miniatura, type Preenchimento } from './BarraVetorial'
 import { Traco } from './ConstrutorEscolher'
 import { ConstrutorQuadros } from './ConstrutorQuadros'
 import { camadasDoDesenho, type DesenhoComCamadas, temCamadas } from './camadas'
 import { ExploradorTocador } from './ExploradorQuadros'
-import { FAISCA_ZAPPY_SRC, FaiscaOuvir } from './FaiscaZappy'
 import {
   CONSTRUTOR_THICKNESS,
-  FAISCA_COLORS,
   FAISCA_START_COLOR,
   instrumentoLiberado,
   paintShape,
@@ -61,14 +63,7 @@ import {
   PainelRegistro,
   PainelVersoes,
 } from './InventorPaineis'
-import {
-  IconeAjuda,
-  IconeDesfazer,
-  IconeEstrelaCheia,
-  IconeInstrumento,
-  IconeRefazer,
-  IconeVoltar,
-} from './icones'
+import { IconeInstrumento } from './icones'
 import {
   ajustarQuadroAoDesenho,
   alternarContornoClaro,
@@ -88,14 +83,7 @@ import { useArquivoVetorial } from './useArquivoVetorial'
 import { useCamadasVetoriais } from './useCamadasVetoriais'
 
 type Tarefa = 'desenhar' | 'animar' | 'conferir'
-type PainelDoInventor =
-  | 'plano'
-  | 'versoes'
-  | 'registro'
-  | 'arquivo'
-  | 'apoios'
-  | 'atalhos'
-  | 'referencia'
+type PainelDoInventor = (typeof PAINEIS)[number] | 'atalhos' | 'referencia'
 
 /** A frase do rodapé. `fixa` = frase da plataforma, sem texto da criança (pode ir para a voz). */
 interface Dica {
@@ -112,19 +100,7 @@ const TAREFAS: ReadonlyArray<{ id: Tarefa; d: string }> = [
   },
 ]
 
-const BOTOES_DA_BARRA: ReadonlyArray<{
-  id: 'plano' | 'versoes' | 'registro' | 'arquivo' | 'apoios'
-  d: string
-}> = [
-  { id: 'plano', d: 'M3 4h5v16H3z M10 4h5v11h-5z M17 4h4v7h-4z' },
-  { id: 'versoes', d: 'M12 8v4l3 2 M3.05 11a9 9 0 1 1 .5 4 M3 4v5h5' },
-  { id: 'registro', d: 'M9 3h6v4H9z M5 5h2v16h10V5h2 M9 12h6 M9 16h4' },
-  { id: 'arquivo', d: 'M14 3H6v18h12V7z M14 3v4h4 M9 13h6 M9 17h4' },
-  {
-    id: 'apoios',
-    d: 'M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0 M16 4v4M10 10v4M18 16v4',
-  },
-]
+const PAINEIS = ['plano', 'versoes', 'registro', 'arquivo', 'apoios'] as const
 
 const MAO =
   'M8 13V5.5a1.5 1.5 0 0 1 3 0V12 M11 11V4.5a1.5 1.5 0 0 1 3 0V12 M14 11.5V6a1.5 1.5 0 0 1 3 0v8a6 6 0 0 1-6 6h-1a6 6 0 0 1-5-2.7L3.6 14a1.6 1.6 0 0 1 2.6-1.8L8 14'
@@ -151,7 +127,6 @@ function InventorTela({
   const { editor } = useEditorStores()
   const { adapter, gallery } = usePintaApp()
   const { showToast } = useToast()
-  const askHelp = usePintaHostChrome()?.askHelp ?? null
   const {
     doc,
     tool: vectorTool,
@@ -164,8 +139,6 @@ function InventorTela({
   } = useVectorEditor()
   const asset = useEditor((state) => state.asset) as DesenhoComCamadas
   const savedAsset = useEditor((state) => state.savedAsset)
-  const canUndo = useEditor((state) => state.canUndo)
-  const canRedo = useEditor((state) => state.canRedo)
   const animationId = useSession((state) => state.animationId)
   const frameIndex = useSession((state) => state.frameIndex)
   const catalogo = usePintaGallery((state) => state.assets)
@@ -179,7 +152,7 @@ function InventorTela({
     () => INVENTOR_TOOLS.filter((info) => instrumentoLiberado('inventor', info, liberada)),
     [liberada],
   )
-  const { pronto, finishing, festa, fecharFesta } = useProntoDaFaixa()
+  const pronto = useProntoDaFaixa('inventor', onBack)
 
   const [tarefa, setTarefa] = useState<Tarefa>('desenhar')
   const [tool, setInventorTool] = useState<InventorTool>(() =>
@@ -417,7 +390,7 @@ function InventorTela({
     fala(COPY.inventor.tarefaFala[next], true)
   }
 
-  function trocarPainel(next: PainelDoInventor): void {
+  function trocarPainel(next: (typeof PAINEIS)[number]): void {
     setPainel((atual) => (atual === next ? null : next))
   }
 
@@ -529,14 +502,12 @@ function InventorTela({
     tarefa !== 'desenhar' || tool === 'mao' ? null : (
       <div className="pin-inventor-carta">
         {tool === 'lapis' || tool === 'linha' || tool === 'apagar' ? (
-          <fieldset className="pin-inventor-segmentos" aria-label={COPY.construtor.grossura}>
+          <Ajustes nome={COPY.construtor.grossura}>
             {CONSTRUTOR_THICKNESS.map((item) => (
-              <button
+              <Ajuste
                 key={item.label}
-                type="button"
-                className="pin-inventor-segmento"
                 aria-label={item.label}
-                aria-pressed={grossura === item.width}
+                escolhido={grossura === item.width}
                 onClick={() => {
                   setGrossura(item.width)
                   armarTraco(cor, item.width)
@@ -546,20 +517,18 @@ function InventorTela({
                   className="pin-faisca-ponto"
                   style={{ width: item.dot / 1.5, height: item.dot / 1.5, background: cor }}
                 />
-              </button>
+              </Ajuste>
             ))}
-          </fieldset>
+          </Ajustes>
         ) : null}
         {tool === 'formas' ? (
           <>
-            <fieldset className="pin-inventor-segmentos" aria-label={COPY.construtor.formas}>
+            <Ajustes nome={COPY.construtor.formas}>
               {FORMAS.filter((item) => liberada(item.tool)).map((item) => (
-                <button
+                <Ajuste
                   key={item.id}
-                  type="button"
-                  className="pin-inventor-segmento"
                   aria-label={COPY.construtor.forma[item.id]}
-                  aria-pressed={forma === item.id}
+                  escolhido={forma === item.id}
                   onClick={() => {
                     setForma(item.id)
                     if (item.tool === 'polygon') setPolygonSides(3)
@@ -567,251 +536,137 @@ function InventorTela({
                   }}
                 >
                   <Traco d={item.d} size={18} />
-                </button>
+                </Ajuste>
               ))}
-            </fieldset>
-            <fieldset className="pin-inventor-segmentos" aria-label={COPY.construtor.comoFica}>
+            </Ajustes>
+            <Ajustes nome={COPY.construtor.comoFica}>
               {(['cheia', 'contorno', 'osDois'] as const).map((id) => (
-                <button
+                <Ajuste
                   key={id}
-                  type="button"
-                  className="pin-inventor-segmento"
-                  aria-pressed={preenchimento === id}
+                  escolhido={preenchimento === id}
                   onClick={() => {
                     setPreenchimento(id)
                     armarFormas(cor, id, grossura)
                   }}
                 >
                   {COPY.construtor.preenchimento[id]}
-                </button>
+                </Ajuste>
               ))}
-            </fieldset>
+            </Ajustes>
           </>
         ) : null}
         {tool === 'balde' ? (
-          <fieldset className="pin-inventor-segmentos" aria-label={COPY.construtor.baldePinta}>
+          <Ajustes nome={COPY.construtor.baldePinta}>
             {(['fundo', 'contorno'] as const).map((id) => (
-              <button
-                key={id}
-                type="button"
-                className="pin-inventor-segmento"
-                aria-pressed={balde === id}
-                onClick={() => setBalde(id)}
-              >
+              <Ajuste key={id} escolhido={balde === id} onClick={() => setBalde(id)}>
                 {COPY.construtor.baldeModo[id]}
-              </button>
+              </Ajuste>
             ))}
-          </fieldset>
+          </Ajustes>
         ) : null}
-        {tool === 'apagar' ? null : (
-          <fieldset className="pin-inventor-cores" aria-label={COPY.faisca.colors}>
-            {FAISCA_COLORS.map((item) => (
-              <button
-                key={item.hex}
-                type="button"
-                className="pin-inventor-cor"
-                aria-label={item.name}
-                aria-pressed={cor.toLowerCase() === item.hex.toLowerCase()}
-                style={{ background: item.hex }}
-                onClick={() => escolherCor(item.hex)}
-              />
-            ))}
-          </fieldset>
-        )}
       </div>
     )
 
   const naFolha = tarefa !== 'conferir'
   return (
-    <div
-      className="pin-faisca pin-faisca--explorador pin-faisca--construtor pin-faisca--inventor flex min-h-0 flex-1 flex-col"
-      data-pin-faisca=""
-      data-pin-faixa="inventor"
+    <TelaDoPinta
+      faixa="inventor"
+      barra={
+        <BarraDoPinta
+          onBack={onBack}
+          closing={closing}
+          miniatura={<Miniatura />}
+          paineis={{ ids: PAINEIS, aberto: painel, trocar: trocarPainel }}
+          pronto={pronto}
+        />
+      }
+      rodape={
+        <RodapeDaFerramenta
+          dica={dica.texto}
+          ouvir={dica.fixa ? dica.texto : C.tarefaFala[tarefa]}
+          teclas={apoios.atalhos ? TECLAS_DO_PINTA : undefined}
+          onAtalhos={apoios.atalhos ? () => setPainel('atalhos') : undefined}
+        />
+      }
+      janelas={<Festa pronto={pronto} />}
     >
-      <header className="pin-faisca-barra">
-        {onBack ? (
-          <button
-            type="button"
-            className="pin-faisca-ib"
-            aria-label={C.voltar}
-            disabled={closing}
-            aria-busy={closing}
-            onClick={onBack}
-          >
-            <IconeVoltar />
-          </button>
-        ) : null}
-        <Miniatura />
-        <span className="pin-faisca-nome">
-          <span className="pin-faisca-nome__texto" title={asset.name}>
-            {asset.name}
-          </span>
-          <SeloGuardado />
-        </span>
-        <span className="pin-faisca-divisoria" aria-hidden="true" />
-        <button
-          type="button"
-          className="pin-faisca-ib"
-          aria-label={COPY.faisca.undo}
-          disabled={!canUndo}
-          onClick={() => editor.getState().undo()}
-        >
-          <IconeDesfazer />
-        </button>
-        <button
-          type="button"
-          className="pin-faisca-ib"
-          aria-label={COPY.explorador.redo}
-          disabled={!canRedo}
-          onClick={() => editor.getState().redo()}
-        >
-          <IconeRefazer />
-        </button>
-        <CarinhasButton />
-        <span className="pin-faisca-espaco" />
-        {BOTOES_DA_BARRA.map((botao) => (
-          <button
-            key={botao.id}
-            type="button"
-            className="pin-construtor-pilula"
-            aria-expanded={painel === botao.id}
-            onClick={() => trocarPainel(botao.id)}
-          >
-            <Traco d={botao.d} size={19} />
-            {C[botao.id]}
-          </button>
+      <Instrumentos rotulo={COPY.faisca.tools}>
+        {ferramentas.map((info) => (
+          <Instrumento
+            key={info.id}
+            nome={info.label}
+            cor={info.cor}
+            desenho={
+              info.id === 'mao' ? <Traco d={MAO} size={20} /> : <IconeInstrumento tool={info.id} />
+            }
+            escolhido={tool === info.id}
+            tecla={apoios.atalhos ? info.tecla : null}
+            aria-keyshortcuts={info.tecla}
+            title={C.ferramentaTitulo(info.label, info.tecla)}
+            onClick={() => escolherFerramenta(info.id)}
+          />
         ))}
-        {askHelp ? (
-          <a
-            className="pin-faisca-ajuda"
-            href={askHelp.href}
-            onClick={(event) => {
-              if (!askHelp.onNavigate || !isPlainClick(event)) return
-              event.preventDefault()
-              askHelp.onNavigate()
-            }}
-          >
-            <IconeAjuda />
-            {askHelp.label}
-          </a>
-        ) : null}
-        {aula.naAula ? (
-          // A prancha Aula: na aula, o fim da barra envia o bloco (o Conferir fica na tarefa).
-          <button
-            type="button"
-            className="pin-faisca-pronto"
-            disabled={finishing}
-            aria-busy={finishing}
-            onClick={pronto}
-          >
-            <IconeEstrelaCheia />
-            {COPY.faisca.done}
-          </button>
-        ) : null}
-      </header>
-      <div className="pin-faisca-linha">
-        <nav aria-label={COPY.faisca.tools} className="pin-faisca-trilho">
-          {ferramentas.map((info) => (
-            <button
-              key={info.id}
-              type="button"
-              className="pin-faisca-inst"
-              aria-pressed={tool === info.id}
-              aria-keyshortcuts={info.tecla}
-              title={C.ferramentaTitulo(info.label, info.tecla)}
-              onClick={() => escolherFerramenta(info.id)}
-            >
-              <span className="pin-faisca-lad" style={{ background: info.tile, color: info.ink }}>
-                {info.id === 'mao' ? (
-                  <Traco d={MAO} size={20} />
-                ) : (
-                  <IconeInstrumento tool={info.id} />
-                )}
-              </span>
-              {info.label}
-              {apoios.atalhos ? (
-                <span className="pin-inventor-tecla pin-inventor-tecla--canto" aria-hidden="true">
-                  {info.tecla}
-                </span>
-              ) : null}
-            </button>
-          ))}
-        </nav>
-        <div className="pin-faisca-centro pin-inventor-centro">
-          <div className="pin-inventor-palco-barra">
-            <fieldset className="pin-inventor-tarefas" aria-label={C.tarefa}>
-              {TAREFAS.map((item) => (
-                <button
-                  key={item.id}
-                  type="button"
-                  className="pin-inventor-tarefa"
-                  aria-pressed={tarefa === item.id}
-                  onClick={() => trocarTarefa(item.id)}
-                >
-                  <Traco d={item.d} size={18} />
-                  {C.tarefas[item.id]}
-                </button>
-              ))}
-            </fieldset>
-            <span className="pin-faisca-espaco" />
-            {naFolha ? (
-              <>
-                <button
-                  type="button"
-                  className="pin-construtor-mini"
-                  aria-pressed={referencia !== null}
-                  onClick={alternarReferencia}
-                >
-                  {C.referencia}
-                </button>
-                <button
-                  type="button"
-                  className="pin-construtor-mini"
-                  aria-pressed={simetria}
-                  onClick={() => {
-                    setSimetria(!simetria)
-                    fala(simetria ? C.linhaDoMeioSaiu : C.linhaDoMeioLigou, true)
-                  }}
-                >
-                  {C.linhaDoMeio}
-                </button>
-                <span className="pin-inventor-chip pin-inventor-dimensao" title={C.tamanhoDoQuadro}>
-                  <span className="sr-only">{C.tamanhoDoQuadro}: </span>
-                  {C.dimensao(quadro.width, quadro.height)}
-                </span>
-              </>
-            ) : (
-              <>
-                <fieldset className="pin-inventor-tarefas" aria-label={C.fundoDaFase}>
-                  {(['dia', 'noite'] as const).map((id) => (
-                    <button
-                      key={id}
-                      type="button"
-                      className="pin-inventor-tarefa"
-                      aria-pressed={fundo === id}
-                      onClick={() => {
-                        setFundo(id)
-                        fala(C.fundoFala(C.fundos[id].toLowerCase()), true)
-                      }}
-                    >
-                      {C.fundos[id]}
-                    </button>
-                  ))}
-                </fieldset>
-                <button
-                  type="button"
-                  className="pin-construtor-mini"
-                  aria-pressed={caixa}
-                  onClick={() => {
-                    setCaixa(!caixa)
-                    fala(caixa ? C.caixaSaiu : C.caixaLigou, true)
-                  }}
-                >
-                  {C.caixaDeContato}
-                </button>
-              </>
-            )}
-          </div>
+      </Instrumentos>
+      <div className="pin-faisca-centro pin-inventor-centro">
+        <div className="pin-inventor-palco-barra">
+          <Ajustes juntos nome={C.tarefa}>
+            {TAREFAS.map((item) => (
+              <Ajuste
+                key={item.id}
+                escolhido={tarefa === item.id}
+                onClick={() => trocarTarefa(item.id)}
+              >
+                <Traco d={item.d} size={18} />
+                {C.tarefas[item.id]}
+              </Ajuste>
+            ))}
+          </Ajustes>
+          <span className="pin-faisca-espaco" />
+          {naFolha ? (
+            <>
+              <Ajuste escolhido={referencia !== null} onClick={alternarReferencia}>
+                {C.referencia}
+              </Ajuste>
+              <Ajuste
+                escolhido={simetria}
+                onClick={() => {
+                  setSimetria(!simetria)
+                  fala(simetria ? C.linhaDoMeioSaiu : C.linhaDoMeioLigou, true)
+                }}
+              >
+                {C.linhaDoMeio}
+              </Ajuste>
+              <MedidaDoQuadro {...quadro} />
+            </>
+          ) : (
+            <>
+              <Ajustes colunas="linha" nome={C.fundoDaFase}>
+                {(['dia', 'noite'] as const).map((id) => (
+                  <Ajuste
+                    key={id}
+                    escolhido={fundo === id}
+                    onClick={() => {
+                      setFundo(id)
+                      fala(C.fundoFala(C.fundos[id].toLowerCase()), true)
+                    }}
+                  >
+                    {C.fundos[id]}
+                  </Ajuste>
+                ))}
+              </Ajustes>
+              <Ajuste
+                escolhido={caixa}
+                onClick={() => {
+                  setCaixa(!caixa)
+                  fala(caixa ? C.caixaSaiu : C.caixaLigou, true)
+                }}
+              >
+                {C.caixaDeContato}
+              </Ajuste>
+            </>
+          )}
+        </div>
+        <div className="pin-mesa">
           {cartaDaFerramenta}
           {naFolha ? (
             <div className="pin-faisca-folha pin-construtor-folha pin-inventor-folha">
@@ -842,13 +697,7 @@ function InventorTela({
                     <p className="pin-construtor-dica">{C.referenciaSemCredito}</p>
                   )}
                   <p className="pin-construtor-dica">{C.referenciaSoVista}</p>
-                  <button
-                    type="button"
-                    className="pin-construtor-mini"
-                    onClick={() => setPainel('referencia')}
-                  >
-                    {C.trocarReferencia}
-                  </button>
+                  <Ajuste onClick={() => setPainel('referencia')}>{C.trocarReferencia}</Ajuste>
                 </aside>
               ) : null}
               {tocando ? <ExploradorTocador /> : null}
@@ -858,147 +707,134 @@ function InventorTela({
               <PreviaDaFase asset={asset} shapes={doc.shapes} fundo={fundo} caixa={caixa} />
             </div>
           )}
-          {tarefa === 'animar' && personagem ? (
-            <ConstrutorQuadros
-              tocando={tocando}
-              onTocando={setTocando}
-              onFala={(texto) => fala(texto, false)}
-              opcoesDeMuda={[]}
-              max={INVENTOR_QUADROS_MAX}
-              soQuadros
-            />
-          ) : null}
         </div>
-        <aside className="pin-faisca-lado pin-inventor-lado" aria-label={C.painelDa[tarefa]}>
-          {tarefa === 'desenhar' ? (
-            <PainelDesenhar
-              desenhar={desenhar}
-              apoios={apoios}
-              quadros={quadros}
-              deNovo={deNovo}
-              onAlvo={(novo) => escolherCamada(camadaAtiva, novo)}
-              onEscolher={escolherCamada}
-              onConferir={() => trocarTarefa('conferir')}
-              onFala={fala}
-            />
-          ) : tarefa === 'animar' ? (
-            <PainelAnimar
-              tocando={tocando}
-              onTocando={setTocando}
-              menosMovimento={apoios.menosMovimento}
-              onFala={fala}
-            />
-          ) : (
-            <PainelConferir
-              asset={asset}
-              shapes={doc.shapes}
-              fundo={fundo}
-              impressao={impressao}
-              usando={usando}
-              onMarcar={(id, ligar) => void marcar(id, ligar)}
-              onContornoClaro={contornoClaro}
-              {...(aula.podeRedimensionar ? { onAjustar: ajustar } : {})}
-              {...(aula.naAula ? {} : { onUsar: () => void usarNoJogo() })}
-            />
-          )}
-        </aside>
-        {painel === 'plano' ? (
-          <PainelPlano
-            asset={asset}
-            plano={plano}
-            doPensa={(adapter.planParts?.length ?? 0) > 0}
-            onCommit={commit}
-            onFala={fala}
-            onFechar={() => setPainel(null)}
-          />
-        ) : null}
-        {painel === 'versoes' ? (
-          <PainelVersoes
-            versoes={asset.versions ?? []}
-            agora={Date.now()}
-            atual={{ width: doc.width, height: doc.height, shapes: doc.shapes }}
-            ocupado={ocupado}
-            onGuardar={guardarVersao}
-            onVoltar={voltarAVersao}
-            onFala={fala}
-            onFechar={() => setPainel(null)}
-          />
-        ) : null}
-        {painel === 'registro' ? (
-          <PainelRegistro
-            asset={asset}
-            tarefa={tarefa}
-            agora={Date.now()}
-            renderVoiceInput={adapter.renderVoiceInput}
-            onCommit={commit}
-            onFala={fala}
-            onFechar={() => setPainel(null)}
-          />
-        ) : null}
-        {painel === 'arquivo' ? (
-          <PainelArquivo
-            asset={asset}
-            apelido={adapter.authorNickname?.trim() || null}
-            tamanho={tamanhoDoArquivo}
-            dimensao={C.dimensao(quadro.width, quadro.height)}
-            agora={Date.now()}
-            ocupado={ocupado}
-            // Na aula: sem arquivos sem exportar, e nunca o "Trazer de volta" (trocaria o
-            // desenho do bloco por outro).
-            {...(aula.podeExportar
-              ? { onBaixar: () => void baixarEditavel(), onImagem: () => void exportarImagem() }
-              : {})}
-            {...(aula.naAula ? {} : { onTrazer: (file: File) => void trazerDeVolta(file) })}
-            onCommit={commit}
-            onFala={fala}
-            onFechar={() => setPainel(null)}
-          />
-        ) : null}
-        {painel === 'apoios' ? (
-          <PainelApoios
-            apoios={apoios}
-            onTrocar={(id) => {
-              if (id === 'menosMovimento') setTocando(false)
-              setApoios((atual) => ({ ...atual, [id]: !atual[id] }))
-            }}
-            onFechar={() => setPainel(null)}
-          />
-        ) : null}
-        {painel === 'atalhos' ? (
-          <PainelAtalhos ferramentas={ferramentas} onFechar={() => setPainel(null)} />
-        ) : null}
-        {painel === 'referencia' ? (
-          <EscolherReferencia
-            opcoes={opcoesDeReferencia}
-            onEscolher={(id) => {
-              setReferenciaId(id)
-              setReferenciaLigada(true)
-              setPainel(null)
-              fala(C.referenciaEntrou, true)
-            }}
-            onFechar={() => setPainel(null)}
+        {tarefa === 'animar' && personagem ? (
+          <ConstrutorQuadros
+            tocando={tocando}
+            onTocando={setTocando}
+            onFala={(texto) => fala(texto, false)}
+            opcoesDeMuda={[]}
+            max={INVENTOR_QUADROS_MAX}
+            soQuadros
           />
         ) : null}
       </div>
-      <footer className="pin-inventor-rodape">
-        <img src={FAISCA_ZAPPY_SRC} alt="" width={32} height={32} />
-        <p role="status" className="pin-inventor-dica">
-          {dica.texto}
-        </p>
-        {/* Os nomes escolhidos pela criança ficam só na tela. */}
-        <FaiscaOuvir texto={dica.fixa ? dica.texto : C.tarefaFala[tarefa]} compacto />
-        {apoios.atalhos ? (
-          <button
-            type="button"
-            className="pin-inventor-atalhos"
-            onClick={() => setPainel('atalhos')}
-          >
-            <kbd className="pin-inventor-tecla">?</kbd>
-            {C.todosAtalhos}
-          </button>
-        ) : null}
-      </footer>
-      {aula.naAula ? <Festa open={festa} onClose={fecharFesta} onGallery={null} /> : null}
-    </div>
+      <LadoDaFerramenta rotulo={C.painelDa[tarefa]}>
+        {tarefa === 'desenhar' ? (
+          <PainelDesenhar
+            mexendo={tool === 'escolher'}
+            cores={
+              tool === 'apagar' || tool === 'mao' ? null : (
+                <CoresDoDesenho rotulo={COPY.explorador.colors} cor={cor} onCor={escolherCor} />
+              )
+            }
+            desenhar={desenhar}
+            apoios={apoios}
+            quadros={quadros}
+            deNovo={deNovo}
+            onAlvo={(novo) => escolherCamada(camadaAtiva, novo)}
+            onEscolher={escolherCamada}
+            onConferir={() => trocarTarefa('conferir')}
+            onFala={fala}
+          />
+        ) : tarefa === 'animar' ? (
+          <PainelAnimar
+            tocando={tocando}
+            onTocando={setTocando}
+            menosMovimento={apoios.menosMovimento}
+            onFala={fala}
+          />
+        ) : (
+          <PainelConferir
+            asset={asset}
+            shapes={doc.shapes}
+            fundo={fundo}
+            impressao={impressao}
+            usando={usando}
+            onMarcar={(id, ligar) => void marcar(id, ligar)}
+            onContornoClaro={contornoClaro}
+            {...(aula.podeRedimensionar ? { onAjustar: ajustar } : {})}
+            {...(aula.naAula ? {} : { onUsar: () => void usarNoJogo() })}
+          />
+        )}
+      </LadoDaFerramenta>
+      {painel === 'plano' ? (
+        <PainelPlano
+          asset={asset}
+          plano={plano}
+          doPensa={(adapter.planParts?.length ?? 0) > 0}
+          onCommit={commit}
+          onFala={fala}
+          onFechar={() => setPainel(null)}
+        />
+      ) : null}
+      {painel === 'versoes' ? (
+        <PainelVersoes
+          versoes={asset.versions ?? []}
+          agora={Date.now()}
+          atual={{ width: doc.width, height: doc.height, shapes: doc.shapes }}
+          ocupado={ocupado}
+          onGuardar={guardarVersao}
+          onVoltar={voltarAVersao}
+          onFala={fala}
+          onFechar={() => setPainel(null)}
+        />
+      ) : null}
+      {painel === 'registro' ? (
+        <PainelRegistro
+          asset={asset}
+          tarefa={tarefa}
+          agora={Date.now()}
+          renderVoiceInput={adapter.renderVoiceInput}
+          onCommit={commit}
+          onFala={fala}
+          onFechar={() => setPainel(null)}
+        />
+      ) : null}
+      {painel === 'arquivo' ? (
+        <PainelArquivo
+          asset={asset}
+          apelido={adapter.authorNickname?.trim() || null}
+          tamanho={tamanhoDoArquivo}
+          dimensao={C.dimensao(quadro.width, quadro.height)}
+          agora={Date.now()}
+          ocupado={ocupado}
+          // Na aula: sem arquivos sem exportar, e nunca o "Trazer de volta" (trocaria o
+          // desenho do bloco por outro).
+          {...(aula.podeExportar
+            ? { onBaixar: () => void baixarEditavel(), onImagem: () => void exportarImagem() }
+            : {})}
+          {...(aula.naAula ? {} : { onTrazer: (file: File) => void trazerDeVolta(file) })}
+          onCommit={commit}
+          onFala={fala}
+          onFechar={() => setPainel(null)}
+        />
+      ) : null}
+      {painel === 'apoios' ? (
+        <PainelApoios
+          apoios={apoios}
+          onTrocar={(id) => {
+            if (id === 'menosMovimento') setTocando(false)
+            setApoios((atual) => ({ ...atual, [id]: !atual[id] }))
+          }}
+          onFechar={() => setPainel(null)}
+        />
+      ) : null}
+      {painel === 'atalhos' ? (
+        <PainelAtalhos ferramentas={ferramentas} onFechar={() => setPainel(null)} />
+      ) : null}
+      {painel === 'referencia' ? (
+        <EscolherReferencia
+          opcoes={opcoesDeReferencia}
+          onEscolher={(id) => {
+            setReferenciaId(id)
+            setReferenciaLigada(true)
+            setPainel(null)
+            fala(C.referenciaEntrou, true)
+          }}
+          onFechar={() => setPainel(null)}
+        />
+      ) : null}
+    </TelaDoPinta>
   )
 }

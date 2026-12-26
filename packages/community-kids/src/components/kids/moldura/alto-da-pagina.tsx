@@ -25,6 +25,7 @@ export function AltoDaPagina({
   numeros,
   semApoios = false,
   levaOFoco = false,
+  ladoDesce,
   children,
 }: {
   /** `null` quando o título mora no destaque da página (a trilha) ou ainda não se sabe. */
@@ -40,6 +41,8 @@ export function AltoDaPagina({
   levaOFoco?: boolean
   /** A ação da página. */
   children?: ReactNode
+  /** O nome da ação é comprido: no tablet ela fica embaixo do título. */
+  ladoDesce?: boolean
 }) {
   const tituloRef = useRef<HTMLHeadingElement>(null)
   useEffect(() => {
@@ -63,6 +66,7 @@ export function AltoDaPagina({
       numeros={numeros}
       apoios={semApoios ? null : <ApoiosDaPagina />}
       tituloRef={levaOFoco ? tituloRef : undefined}
+      ladoDesce={ladoDesce}
     >
       {children}
     </Cabecalho>

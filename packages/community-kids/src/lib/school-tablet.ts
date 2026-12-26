@@ -2,6 +2,7 @@
  * Lote K (Sistema Zero Escola, 05/12/2026): as réguas puras do tablet da escola no Kids. Rodam no
  * navegador e no servidor, sem nada de rede.
  */
+import { activityLearnerTitle } from '@sistemazero/core/activity-library/activity-title'
 import type {
   SchoolActivityContentView,
   SchoolStudentActivityView,
@@ -39,7 +40,8 @@ export function schoolIdleStep(input: {
 
 /** O nome da atividade como o aluno lê: "A Chave do Farol · aula 3: A luz do farol". */
 export function schoolActivityTitle(content: SchoolActivityContentView): string {
-  if (content.kind === 'biblioteca_atividade') return `${content.parentTitle} · ${content.title}`
+  if (content.kind === 'biblioteca_atividade')
+    return `${content.parentTitle} · ${activityLearnerTitle(content.title)}`
   const aula = content.number ? `aula ${content.number}: ` : ''
   return `${content.parentTitle} · ${aula}${content.title}`
 }
@@ -67,11 +69,6 @@ export function schoolActivityMeta(activity: SchoolStudentActivityView): string 
   const due = schoolDueDay(activity.dueOn)
   if (due) parts.push(`até ${due}`)
   return parts.join(' · ')
-}
-
-/** A primeira letra do apelido, para o círculo (o tablet não mostra foto). */
-export function nicknameInitial(nickname: string): string {
-  return [...nickname.trim()][0]?.toLocaleUpperCase('pt-BR') ?? '?'
 }
 
 /** O recado de cada resposta da borda e do Auth, sempre em texto para a criança. */

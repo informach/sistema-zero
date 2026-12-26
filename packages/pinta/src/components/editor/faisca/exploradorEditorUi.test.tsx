@@ -63,7 +63,8 @@ async function abrir(asset: PintaAsset = desenho(), adapter: Partial<PintaHostAd
 const trilho = () => within(screen.getByRole('navigation', { name: COPY.faisca.tools }))
 const instrumento = (nome: string) => trilho().getByRole('button', { name: nome })
 const palco = () => screen.getByRole('img', { name: COPY.a11y.drawArea })
-const fala = () => document.querySelector('.pin-faisca-lado .pin-faisca-balao p')?.textContent
+const fala = () =>
+  document.querySelector('.kz-lado-da-ferramenta .kz-zappy-da-ferramenta p')?.textContent
 const botao = (nome: string) => screen.getByRole('button', { name: nome }) as HTMLButtonElement
 
 /** happy-dom não faz layout: o palco ganha a medida do desenho (480 x 360, zoom 1). */
@@ -136,7 +137,7 @@ describe('a tela do Explorador', () => {
     const rotulos = (nome: string) =>
       within(grupo(nome) as HTMLElement)
         .getAllByRole('button')
-        .map((b) => b.getAttribute('aria-label'))
+        .map((b) => b.getAttribute('aria-label') ?? b.textContent)
     for (const nome of ['Lápis', 'Linha', 'Apagar']) {
       fireEvent.click(instrumento(nome))
       expect(rotulos(COPY.explorador.thickness)).toEqual(['Fino', 'Médio', 'Grosso'])
@@ -150,7 +151,8 @@ describe('a tela do Explorador', () => {
       'Triângulo',
       'Estrela',
       'Coração',
-      COPY.explorador.fillToggle,
+      COPY.explorador.cheia,
+      COPY.explorador.contorno,
     ])
     fireEvent.click(instrumento('Escolher'))
     const escolher = grupo(COPY.explorador.change) as HTMLElement
@@ -183,7 +185,7 @@ describe('a tela do Explorador', () => {
       expect(fala()).toBe(frase)
     }
     // A coluna tem o Zappy compacto: o Ouvir redondo, só com o ícone.
-    expect(document.querySelector('.pin-faisca-zappy--compacto') !== null).toBe(true)
+    expect(document.querySelector('.kz-zappy-da-ferramenta') !== null).toBe(true)
   })
 })
 
@@ -228,13 +230,14 @@ describe('Linha e Formas', () => {
     await abrir()
     fireEvent.click(screen.getByRole('button', { name: 'Verde' }))
     fireEvent.click(instrumento('Formas'))
-    const cheia = botao(COPY.explorador.fillToggle)
+    const cheia = botao(COPY.explorador.cheia)
+    const contorno = botao(COPY.explorador.contorno)
     // Começa no Contorno (17/12/2026): quem enche é o Balde.
     expect(cheia.getAttribute('aria-pressed')).toBe('false')
-    expect(cheia.parentElement?.textContent).toBe(COPY.explorador.contorno)
+    expect(contorno.getAttribute('aria-pressed')).toBe('true')
     fireEvent.click(cheia)
     expect(cheia.getAttribute('aria-pressed')).toBe('true')
-    expect(cheia.parentElement?.textContent).toBe(COPY.explorador.cheia)
+    expect(contorno.getAttribute('aria-pressed')).toBe('false')
     fireEvent.click(botao('Quadrado'))
     tocar(medirPalco(), 240, 180)
     const rects = [...palco().querySelectorAll('rect')].filter(
@@ -567,7 +570,7 @@ describe('o que fica como estava', () => {
     await waitFor(() => expect(onFinish.mock.calls.length).toBe(1))
     await waitFor(() => expect(screen.queryByRole('dialog') !== null).toBe(true))
     const festa = within(screen.getByRole('dialog'))
-    expect(festa.queryByText(COPY.faisca.festaFala) !== null).toBe(true)
+    expect(festa.queryByText(COPY.faisca.festaEnviado) !== null).toBe(true)
     expect(festa.queryByRole('button', { name: COPY.faisca.meusDesenhos }) === null).toBe(true)
   })
 

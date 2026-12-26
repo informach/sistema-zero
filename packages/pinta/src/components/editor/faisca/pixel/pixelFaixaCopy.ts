@@ -196,7 +196,6 @@ export const PIXEL_FAIXA_COPY = {
   // Usar no jogo (Arquiteto).
   usarNota: 'Com as três conferências feitas, o desenho vai para o jogo no Estúdio.',
   // Festa do "Pronto!" na aula (o bloco foi enviado).
-  festaAula: 'Enviado! A equipe vai ver o seu desenho.',
   // Visionário no pixel (18/12/2026). As frases dos painéis são as do vetor (`visionarioCopy.ts`).
   testar: 'Testar',
   falaArte:

@@ -1,12 +1,10 @@
 import { CERTIFICATE_ISSUER, formatWorkloadHours } from '@sistemazero/core/course/certificate'
+import { Ladrilho } from '@sistemazero/member-shell/components/kids'
 import type { CertificateValidationView } from '@sistemazero/member-shell/lib/types'
 import { BadgeCheck, RefreshCw, ShieldAlert } from 'lucide-react'
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
-import type { ReactNode } from 'react'
-import { KidsRecado } from '@/components/kids/kids-recado'
-import { KIDS_SCREEN_BAND } from '@/components/kids/kids-screen'
-import { cn } from '@/lib/cn'
+import { PortaDoKids, RecadoDaPorta } from '@/components/kids/entrada/porta'
 import { shell } from '@/server/shell-context'
 
 export const dynamic = 'force-dynamic'
@@ -67,110 +65,82 @@ export default async function ValidarPage({ params }: { params: Promise<{ id: st
       : NOT_VALID
   const revoked = !v.valid && v.revoked
 
-  // No molde das telas de recado (`KidsRecado`, 11/09/2026): a faixa creme de cima a
-  // baixo e o cartão branco no meio. O círculo do veredito é a arte do cartão.
-  const content = serviceError
+  // Quem confere costuma ser um adulto (escola, responsável, empresa): o veredito vai no desenho, no
+  // título e nos dados, sem o Zappy e sem o Ouvir.
+  const veredito = serviceError
     ? {
-        art: (
-          <VerdictCircle className="bg-background text-muted-foreground">
-            <RefreshCw className="size-9" aria-hidden />
-          </VerdictCircle>
-        ),
-        title: 'Não foi possível validar agora',
-        body: (
-          <p>
-            Tivemos um tropeço ao conferir este certificado. Recarregue a página em alguns
-            instantes.
+        figura: <Ladrilho icone={RefreshCw} cor="cinza" />,
+        titulo: 'Não foi possível validar agora',
+        texto: (
+          <p className="kz-texto">
+            Algo falhou ao conferir este certificado. Recarregue a página em alguns instantes.
           </p>
         ),
       }
     : v.valid
       ? {
-          art: (
-            <VerdictCircle className="kids-marca">
-              <BadgeCheck className="size-9" aria-hidden />
-            </VerdictCircle>
-          ),
-          title: 'Certificado válido! 🎉',
-          body: (
+          figura: <Ladrilho icone={BadgeCheck} cor="verde" />,
+          titulo: 'Certificado válido!',
+          texto: (
             <>
-              <div>
-                <p className="text-foreground">
-                  <strong>{v.studentName}</strong> concluiu
-                </p>
-                <p className="font-bold text-lg text-primary">{v.courseTitle}</p>
-              </div>
-              <p className="text-sm">Emitido em {formatDate(v.issuedAt)}</p>
+              <QuemConcluiu v={v} />
+              <p className="kz-apoio">Emitido em {formatDate(v.issuedAt)}</p>
               <CertificateFacts v={v} />
-              {v.serial ? <Serial serial={v.serial} /> : null}
+              <Serial v={v} />
             </>
           ),
         }
       : revoked
         ? {
-            art: (
-              <VerdictCircle className="bg-destructive/15 text-destructive">
-                <ShieldAlert className="size-9" aria-hidden />
-              </VerdictCircle>
-            ),
-            title: 'Certificado revogado',
-            body: (
+            figura: <Ladrilho icone={ShieldAlert} cor="vermelho" />,
+            titulo: 'Certificado revogado',
+            texto: (
               <>
-                <div>
-                  <p className="text-foreground">
-                    {v.studentName ? (
-                      <>
-                        <strong>{v.studentName}</strong> concluiu
-                      </>
-                    ) : (
-                      'Este certificado foi emitido'
-                    )}
-                  </p>
-                  {v.courseTitle ? (
-                    <p className="font-bold text-lg text-primary">{v.courseTitle}</p>
-                  ) : null}
-                </div>
-                <p className="text-sm">Este certificado foi revogado e não é mais válido.</p>
+                <QuemConcluiu v={v} />
+                <p className="kz-texto">Este certificado foi revogado e não é mais válido.</p>
                 {v.revokedAt ? (
-                  <p className="text-xs">Revogado em {formatDate(v.revokedAt)}</p>
+                  <p className="kz-apoio">Revogado em {formatDate(v.revokedAt)}</p>
                 ) : null}
-                {v.serial ? <Serial serial={v.serial} /> : null}
+                <Serial v={v} />
               </>
             ),
           }
         : {
-            art: (
-              <VerdictCircle className="bg-destructive/15 text-destructive">
-                <ShieldAlert className="size-9" aria-hidden />
-              </VerdictCircle>
+            figura: <Ladrilho icone={ShieldAlert} cor="vermelho" />,
+            titulo: 'Certificado não encontrado',
+            texto: (
+              <p className="kz-texto">
+                Este certificado não existe ou não é mais válido. Confira o código do QR.
+              </p>
             ),
-            title: 'Certificado não encontrado',
-            body: <p>Este certificado não existe ou não é mais válido. Confira o código do QR.</p>,
           }
 
   return (
-    <main className="flex min-h-dvh flex-col">
-      <KidsRecado bandClassName={KIDS_SCREEN_BAND} art={content.art} title={content.title}>
-        {content.body}
-      </KidsRecado>
-    </main>
+    <PortaDoKids inicio="/">
+      <RecadoDaPorta titulo={veredito.titulo} figura={veredito.figura} ouvir={null}>
+        {veredito.texto}
+      </RecadoDaPorta>
+    </PortaDoKids>
   )
 }
 
-function VerdictCircle({ className, children }: { className: string; children: ReactNode }) {
+function QuemConcluiu({ v }: { v: CertificateValidationView }) {
   return (
-    <div className={cn('flex size-16 items-center justify-center rounded-full', className)}>
-      {children}
-    </div>
-  )
-}
-
-function Serial({ serial }: { serial: string }) {
-  return (
-    <p className="rounded-full bg-background px-3 py-1 text-muted-foreground text-xs">
-      Nº {serial}
+    <p className="kz-texto">
+      {v.studentName ? (
+        <>
+          <strong>{v.studentName}</strong> concluiu
+        </>
+      ) : (
+        'Este certificado foi emitido'
+      )}
+      {v.courseTitle ? <strong className="kz-nome block">{v.courseTitle}</strong> : null}
     </p>
   )
+}
+
+function Serial({ v }: { v: CertificateValidationView }) {
+  return v.serial ? <p className="kz-apoio">Nº {v.serial}</p> : null
 }
 
 /**
@@ -181,24 +151,24 @@ function CertificateFacts({ v }: { v: CertificateValidationView }) {
   const workload = formatWorkloadHours(v.workloadHours)
   const instructor = v.instructor
   return (
-    <dl className="m-0 grid gap-1 text-sm">
+    <dl className="kz-apoio m-0 grid gap-1">
       {workload ? (
         <div>
           <dt className="inline">Carga horária: </dt>
-          <dd className="inline font-bold text-foreground">{workload}</dd>
+          <dd className="m-0 inline font-black text-(--sz-ink)">{workload}</dd>
         </div>
       ) : null}
       {instructor ? (
         <div>
           <dt className="inline">Ministrado por: </dt>
-          <dd className="inline font-bold text-foreground">
+          <dd className="m-0 inline font-black text-(--sz-ink)">
             {[instructor.name, ...instructor.credentials].join(' · ')}
           </dd>
         </div>
       ) : null}
       <div>
         <dt className="inline">Emitido por: </dt>
-        <dd className="inline font-bold text-foreground">
+        <dd className="m-0 inline font-black text-(--sz-ink)">
           {CERTIFICATE_ISSUER.legalName} · CNPJ {CERTIFICATE_ISSUER.cnpj}
         </dd>
       </div>

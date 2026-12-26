@@ -33,19 +33,19 @@ test('manual check, focus and visible return refresh only the observation; unmou
     await act(async () => {
       await observer.refresh()
     })
-    expect(screen.getByRole('status').textContent).toBe(COPY.scene.storage.unavailable)
+    expect(screen.getByRole('status').textContent).toContain(COPY.scene.storage.unavailable)
     result = { status: 'unsupported' }
     await act(async () => {
       fireEvent.click(screen.getByRole('button', { name: COPY.scene.storage.check }))
     })
-    expect(screen.getByRole('alert').textContent).toBe(COPY.scene.storage.unreadable)
+    expect(screen.getByRole('alert').textContent).toContain(COPY.scene.storage.unreadable)
     result = { status: 'indexed', revision: 2 }
     const beforeFocus = reads
     await act(async () => {
       window.dispatchEvent(new Event('focus'))
     })
     expect(reads).toBe(beforeFocus + 1)
-    expect(screen.getByRole('alert').textContent).toBe(COPY.scene.conflict)
+    expect(screen.getByRole('alert').textContent).toContain(COPY.scene.conflict)
     result = { status: 'deleted', revision: 3 }
     const beforeVisibility = reads
     visibility = 'hidden'
@@ -58,7 +58,7 @@ test('manual check, focus and visible return refresh only the observation; unmou
       document.dispatchEvent(new Event('visibilitychange'))
     })
     expect(reads).toBe(beforeVisibility + 1)
-    expect(screen.getByRole('alert').textContent).toBe(COPY.scene.storage.deleted)
+    expect(screen.getByRole('alert').textContent).toContain(COPY.scene.storage.deleted)
     view.unmount()
     const final = reads
     window.dispatchEvent(new Event('focus'))

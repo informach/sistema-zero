@@ -48,7 +48,7 @@ import { interactiveChipClass, isTypingTarget } from '../../ui/interaction'
 import { Panel } from '../../ui/Panel'
 import { useToast } from '../../ui/Toast'
 import { useMediaQuery } from '../../ui/useMediaQuery'
-import { EditorTopBar } from '../EditorTopBar'
+import { TelaDoEditor } from '../EditorTopBar'
 import { ColorsPanel } from '../model/ColorsPanel'
 import { SceneTile } from '../scene/SceneTile'
 import { useEditorGesture } from '../useEditorGesture'
@@ -337,23 +337,18 @@ export function TextureEditor({
   )
 
   return (
-    <div className="flex h-full min-h-0 flex-col">
-      <EditorTopBar
-        editor={editor}
-        onBack={onBack}
-        actions={
-          <Button
-            variant="outline"
-            onClick={download}
-            aria-label={copy.download.png}
-            title={copy.download.png}
-            className="min-h-11 px-3 text-sm"
-          >
-            <Download aria-hidden="true" className="size-4" />
-            <span className="hidden md:inline">{copy.download.png}</span>
-          </Button>
-        }
-      />
+    <TelaDoEditor
+      editor={editor}
+      onBack={onBack}
+      acoes={[
+        {
+          id: 'baixar',
+          nome: copy.download.png,
+          icone: Download,
+          onClick: () => void download(),
+        },
+      ]}
+    >
       <div className="flex min-h-0 flex-1">
         <aside
           aria-label={COPY.editor.model.toolbox}
@@ -491,6 +486,6 @@ export function TextureEditor({
           </aside>
         ) : null}
       </div>
-    </div>
+    </TelaDoEditor>
   )
 }

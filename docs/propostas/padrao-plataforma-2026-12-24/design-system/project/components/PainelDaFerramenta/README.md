@@ -19,5 +19,5 @@ O tamanho e as opções que a faixa tem. No celular o painel ocupa a tela embaix
 
 ## No código
 
-- **Peça:** `PainelDoEditor`, `Opcoes`, `Opcao`, `PainelComResumo` e o lugar deles (`LugaresDoPainel`, `LugarDoPainel`), em `packages/ui/src/kids`
+- **Peça:** `PainelDoEditor`, `Opcoes`, `Opcao`, `PainelComResumo` e o lugar deles (`LugaresDoPainel`, `LugarDoPainel`), em `packages/ui/src/kids`. No Pinta, no Molda e no Pensa, `PainelDaFerramenta` (com `ouvir`, `quieto` e o `pe` do botão de guardar), os nomes de `PAINEIS_DA_FERRAMENTA` e os `ApoiosDaFerramenta`; `usePainelAberto()` diz se há um aberto
 - **Substitui:** Os menus de três pontos das ferramentas e o painel da missão

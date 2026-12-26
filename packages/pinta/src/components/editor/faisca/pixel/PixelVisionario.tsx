@@ -12,9 +12,10 @@
  * ⚠️ Rótulos, respostas e intenções são texto da pessoa: a fala que os leva vai com `fixa: false`
  * (nunca para a voz da plataforma). Nada sobre a pessoa é guardado: o consentimento é só da tela.
  */
+
+import { PainelDaFerramenta } from '@sistemazero/ui/kids'
 import { type JSX, useMemo } from 'react'
 import type { PintaBitmap, PixelLayeredAsset } from '../../../../core/project'
-import { Painel } from '../ConstrutorPaineis'
 import {
   ColunaPessoas,
   type EstadoDoMostrar,
@@ -189,7 +190,7 @@ export function PainelTestarDoPixel({
 }): JSX.Element {
   const visivel: SubDoTestar = subs.includes(sub) ? sub : 'contextos'
   return (
-    <Painel rotulo={P.testar} titulo={P.testar} lado="direita" onFechar={onFechar}>
+    <PainelDaFerramenta titulo={P.testar} onFechar={onFechar}>
       <SubabasDoTestar sub={visivel} subs={subs} onSub={onSub} />
       {visivel === 'contextos' ? (
         <>
@@ -227,6 +228,6 @@ export function PainelTestarDoPixel({
       ) : (
         <ColunaCustoDoPixel asset={asset} meta={meta} />
       )}
-    </Painel>
+    </PainelDaFerramenta>
   )
 }

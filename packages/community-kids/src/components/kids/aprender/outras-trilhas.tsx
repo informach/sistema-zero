@@ -10,6 +10,7 @@ import {
   Grade,
   Progresso,
 } from '@sistemazero/member-shell/components/kids'
+import { Play, RotateCcw } from 'lucide-react'
 import Link from 'next/link'
 import type { CSSProperties } from 'react'
 import { areaDaTrilha, capaDaTrilha, coresDasTrilhas, hrefDaTrilha } from '@/lib/aprender'
@@ -89,6 +90,7 @@ function Trilha({
       {crianca ? null : (
         <Botao
           papel="outro"
+          icone={acao === 'Rever' ? RotateCcw : Play}
           como={Link}
           href={hrefDaTrilha(track)}
           prefetch={false}

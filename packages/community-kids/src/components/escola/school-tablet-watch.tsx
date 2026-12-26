@@ -1,5 +1,7 @@
 'use client'
 
+import { Botao, Zappy } from '@sistemazero/member-shell/components/kids'
+import { Check } from 'lucide-react'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { schoolIdleStep } from '@/lib/school-tablet'
 import { resetSchoolWork } from '@/lib/school-tablet-work'
@@ -98,26 +100,27 @@ export function SchoolTabletWatch({
       role="alertdialog"
       aria-labelledby="escola-parado-titulo"
       aria-describedby="escola-parado-texto"
-      className="fixed inset-x-4 bottom-6 z-50 mx-auto flex max-w-xl flex-col gap-3 rounded-3xl border-2 border-(--sz-kids-amarelo) bg-card p-6 shadow-xl sm:flex-row sm:items-center"
+      className="kz-carta kz-carta--cheia kz-escola-parado"
     >
+      <span className="kz-entrada__zappy">
+        <Zappy pose="sleeping" />
+      </span>
       <div className="min-w-0 flex-1">
-        <p id="escola-parado-titulo" className="sz-display text-2xl">
+        <p id="escola-parado-titulo" className="kz-secao">
           Você ainda está aí?
         </p>
-        <p id="escola-parado-texto" className="text-muted-foreground">
-          O tablet sai sozinho daqui a pouco, para guardar a sua vez.
-        </p>
+        <p id="escola-parado-texto">O tablet sai sozinho daqui a pouco, para guardar a sua vez.</p>
       </div>
-      <button
-        type="button"
-        className="kids-marca min-h-12 rounded-2xl px-5 font-bold"
+      <Botao
+        papel="seguir"
+        icone={Check}
         onClick={() => {
           lastActivity.current = now()
           setWarning(false)
         }}
       >
         Continuar aqui
-      </button>
+      </Botao>
     </div>
   )
 }

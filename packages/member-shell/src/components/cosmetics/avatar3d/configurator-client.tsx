@@ -3,9 +3,14 @@
 import type { MoldeDoVestuario } from '@sistemazero/arquipelago-contracts'
 import type { AgeBand } from '@sistemazero/core/age-bands'
 import dynamic from 'next/dynamic'
-import type { AvatarReturnPath } from '../../../lib/avatar-return'
+import { createContext, useContext } from 'react'
+import { type AvatarReturnPath, rotuloDaVolta } from '../../../lib/avatar-return'
 import { EsperaDaFaixa } from '../../estados/estados-da-faixa'
+import { MesaFechada } from '../kids/mesa'
 import type { CosmeticsSkin } from '../skin'
+
+/** O Voltar da espera: a tela de espera do `dynamic` não recebe props. */
+const VoltaDaEspera = createContext<{ rotulo: string; voltar: () => void } | null>(null)
 
 /**
  * Carrega o configurador 3D SÓ no cliente (`ssr:false`): three/fiber/drei + o `<Canvas>`
@@ -33,14 +38,18 @@ function AdultConfiguratorLoading() {
   )
 }
 
-/** No lugar da mesa, do mesmo tamanho dela: sem cobrir o menu do Kids no computador. */
+/** A mesma mesa fechada de quando o personagem é lido: no celular, o Voltar é a única saída. */
 function ConfiguratorLoading() {
+  const volta = useContext(VoltaDaEspera)
   return (
-    <div className="kz-montar">
-      <div className="kz-montar__meio">
-        <EsperaDaFaixa ferramenta="personagem" />
-      </div>
-    </div>
+    <MesaFechada
+      montando="personagem"
+      titulo="Meu personagem"
+      voltar={volta?.rotulo}
+      onVoltar={volta?.voltar}
+    >
+      <EsperaDaFaixa ferramenta="personagem" />
+    </MesaFechada>
   )
 }
 
@@ -72,13 +81,19 @@ export function AvatarConfiguratorClient({
         festa={festa}
       />
     )
+  const volta = {
+    rotulo: rotuloDaVolta(returnTo, Boolean(onReturn)),
+    voltar: () => (onReturn ? onReturn(false) : window.location.assign(returnTo)),
+  }
   return (
-    <AvatarConfigurator
-      faixa={faixa}
-      returnTo={returnTo}
-      onReturn={onReturn}
-      festa={festa}
-      rostos={rostos}
-    />
+    <VoltaDaEspera.Provider value={volta}>
+      <AvatarConfigurator
+        faixa={faixa}
+        returnTo={returnTo}
+        onReturn={onReturn}
+        festa={festa}
+        rostos={rostos}
+      />
+    </VoltaDaEspera.Provider>
   )
 }

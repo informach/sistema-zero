@@ -16,7 +16,11 @@ import { LessonCompletionRefreshProvider } from '@/components/kids/lesson-comple
 import { MainContainer } from '@/components/kids/main-container'
 import { EstadosDaFaixaKids } from '@/components/kids/moldura/estados-da-faixa-kids'
 import type { ContaDoMenu } from '@/components/kids/moldura/menu-da-conta'
-import { BarraDoCelular, TopoDoCelular } from '@/components/kids/moldura/menu-do-celular'
+import {
+  BarraDoCelular,
+  TopoChegando,
+  TopoDoCelular,
+} from '@/components/kids/moldura/menu-do-celular'
 import { MenuLateral } from '@/components/kids/moldura/menu-lateral'
 import { navWallsOf } from '@/components/kids/nav'
 import { PlatformFrame } from '@/components/kids/platform-frame'
@@ -291,11 +295,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
                 <FocusModeToggle target="nav" />
                 <FocusModeToggle target="outline" />
                 <div className="flex min-w-0 flex-1 flex-col">
-                  <Suspense
-                    fallback={
-                      <div className="sticky top-0 z-40 h-(--kids-topo) bg-(--menu) lg:hidden" />
-                    }
-                  >
+                  <Suspense fallback={<TopoChegando />}>
                     <TopbarChrome session={session} />
                   </Suspense>
                   <MainContainer>

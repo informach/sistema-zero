@@ -275,7 +275,7 @@ await runFamiliaComponentBrowser(
           await chips.getByRole('link', { name: 'Sofia' }).waitFor()
           await main.getByText('Incluído na sua assinatura').first().waitFor()
           assert.equal(await main.getByText('Incluído na sua assinatura').count(), 2)
-          await main.getByText('Avulsa', { exact: true }).waitFor()
+          assert.equal(await main.getByText('Avulsa', { exact: true }).count(), 0)
           await main.getByRole('heading', { name: /^Matemática olímpica/ }).waitFor()
           await main.getByRole('button', { name: 'Moedas do mercadinho' }).waitFor()
           await main.getByText('Já fez', { exact: true }).waitFor()

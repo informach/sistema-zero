@@ -82,7 +82,7 @@ entre elas. O porquê de cada escolha está em "Do Guia de Perfis Pedagógicos a
 
 - No Mural, o recadinho passa de figura para frase pronta.
 - Entram os números: dias, moedas e o número de cada parada.
-- A aula troca as estrelas pela barra dividida em partes.
+- A aula troca as estrelas pela barra dividida em partes. O que falta e os objetivos continuam em desenhos, com Ouvir.
 - Nas ferramentas entram Refazer, mudar o nome e ver a caixa de 30 dias.
 - A busca aparece quando há mais de 12 criações. Meu espaço tem seis portas.
 
@@ -92,7 +92,7 @@ entre elas. O porquê de cada escolha está em "Do Guia de Perfis Pedagógicos a
 - O Mural passa a fazer parte da Comunidade, com Clube e Nossa turma. "Me ajuda" passa a se chamar "Como fazer".
 - "Chamar um adulto" aparece só quando algo está fechado.
 - O Zappy entra nas ferramentas para conversar e ajudar. O Pinta ganha as funções completas e o Molda, o nível intermediário.
-- A aula mostra "Parte 2 de 5", e a resposta vem com explicação.
+- O que falta para seguir ganha uma frase curta ao lado dos desenhos, e os objetivos trocam as figuras pela conta e pela barra. A resposta vem com explicação.
 - Nas ferramentas entram Plano, Versões e Conferir; nas galerias, filtros e a vista em tabela.
 - Nas bibliotecas entra o caderno. A abertura do jogo aparece só na primeira vez.
 
@@ -204,7 +204,13 @@ Voltar, lugar na trilha, um bloco com um botão, as aulas e o que se ganha no fi
 
 ## Aula
 
-O ambiente já é igual nas sete faixas: Fechar, barra das partes, conteúdo, faixa de resposta e pé com Próxima parte. Muda só a medida.
+O ambiente é igual nas sete faixas: Fechar, barra das partes, conteúdo, faixa de resposta e pé. Muda a medida e o que cada idade consegue ler.
+
+O pé tem sempre a mesma ordem: à esquerda, Anterior e o que falta para seguir; à direita, a ajuda e o botão de seguir, juntos. O pedido de ajuda mora só ali, nas sete faixas.
+
+O que falta aparece num lugar só, como um caminho de desenhos. Cada desenho é o mesmo do bloco que pede aquilo, com a mesma cor e a mesma palavra. A Faísca e o Explorador veem o desenho, a palavra e o Ouvir. O Construtor vê o desenho e uma frase. A porcentagem do vídeo entra no Inventor.
+
+Os objetivos do projeto seguem a mesma ideia. Na Faísca e no Explorador cada objetivo é contado com figuras: o personagem e os blocos do jogo. Do Construtor em diante, a barra tem uma parte por objetivo, e a lista diz "Passou" ou "Ainda não".
 
 ## Bibliotecas
 
@@ -267,19 +273,29 @@ ${tabela(['Faixa', 'Tela estreita e celular'], [
 ## O que cada peça faz
 
 ${tabela(['Peça', 'Estreita', 'Celular'], [
-  ['Menu', 'Vai para baixo, com desenho e nome', 'Igual'],
+  ['Menu', 'Vai para baixo, com desenho e nome', 'Igual. Com a aula, uma criação, o personagem ou o quarto aberto, o alto e a barra saem: a tela fica para a atividade'],
   ['Cabeçalho da página', 'A ação fica no lugar dos números. O Ouvir fica só com o desenho abaixo de 800', 'Voltar, título e Ouvir numa linha; frase e ação embaixo; os números vão para a barra de cima; Apoios só com o desenho'],
   ['Janela', 'Igual', 'Ocupa a largura; os botões também, um embaixo do outro, com o principal primeiro'],
-  ['Balão do Zappy', 'Igual', 'O Zappy sobe e o balão ocupa a largura'],
+  ['Balão do Zappy', 'Igual', 'O Zappy fica pequeno, ainda ao lado da fala'],
   ['Cartões', 'De três para duas colunas', 'Uma coluna; na Faísca as portas viram linhas com figura'],
   ['Tabela', 'Vira cartões', 'Igual'],
   ['Abas', 'Igual', 'Ocupam a largura e quebram em duas linhas se preciso'],
   ['Filtro', 'Até o Explorador, à vista; depois, lista que abre (abaixo de 768)', 'Igual'],
   ['Procurar', 'Ocupa a linha toda (abaixo de 768)', 'Igual'],
   ['Partes da aula', 'No Explorador fica escrito só o nome da parte de agora', 'O nome da parte de agora'],
+  ['Alto da aula', 'Entra "Aulas", que abre a lista de aulas', 'Igual, com a palavra embaixo do desenho'],
+  ['Pé da aula', 'O caminho do que falta sobe para uma linha só dele quando não cabe ao lado', 'O caminho em cima; embaixo, a ajuda, com a palavra embaixo do desenho, e o botão de seguir'],
+  ['Objetivos do projeto', 'O título e Verificar projeto numa linha, a barra inteira embaixo', 'As figuras em cima e a frase embaixo, em cada objetivo'],
+  ['Partes em tela menor', 'Desenho ao lado da palavra', 'Sem largura, o desenho sobe e a palavra fica embaixo: as partes aparecem todas'],
   ['Barra das ferramentas', 'O nome do projeto é o último a encurtar: antes dele, Guardado fica só com o desenho e a miniatura sai (na Faísca ela fica). Versões, Apoios e ajuda entram em "Mais opções" (abaixo de 896)', 'Voltar, nome, "Mais opções" e o último botão'],
   ['Painel do editor', 'Abre por cima do trabalho, do lado direito', 'Sobe de baixo e deixa o trabalho à vista na metade de cima'],
   ['Espera, aviso e festa', 'Desenho em cima, texto embaixo', 'Igual, com o desenho menor'],
+  ['Barra do mapa e do jogo', '"Ver exemplo" e Calculadora descem para o pé', 'Voltar e o nome do lugar, sem a segunda linha; "Para o adulto" só com o desenho; as estrelas ou as rodadas numa linha só delas, embaixo da barra. Na Faísca o nome sai e as estrelas ficam no meio da barra'],
+  ['Mapa', 'Duas ilhas por linha, ou uma quando ela tem muitas paradas', 'Uma ilha por linha, com as paradas em duas colunas. Só a ilha da parada de agora fica aberta; as outras mostram o nome e quantas já foram, e abrem com um toque'],
+  ['Convite do mapa', 'Igual', 'Ocupa a largura toda'],
+  ['Palco do jogo', 'As duas colunas viram uma embaixo da outra', 'Igual. As peças encolhem até o alvo de 44; depois disso o palco rola para baixo, nunca para o lado'],
+  ['Pé do jogo', 'Os apoios quebram em duas linhas se preciso; a ação fica no fim', 'Duas colunas de botões, todos com desenho e palavra; a ação fica por último, à direita ou na linha toda'],
+  ['Lista de paradas', 'Uma coluna de lugares', 'Igual; os filtros viram um botão só, que abre a lista do aparelho'],
 ])}
 
 ## Estúdio
@@ -293,8 +309,37 @@ ${tabela(['Peça', 'Estreita', 'Celular'], [
 
 ## Outras ferramentas
 
+- **Pinta:** nada vira parte. No tablet em pé a coluna do lado desce; no celular a página rola, com os instrumentos presos embaixo, e o que sobra entra em "Mais opções".
 - **Pensa, no celular:** Plano, Conversa e Carta do jogo.
-- **Molda, em tela estreita:** o painel da criação vira Peças, Pintura ou Movimentos, e Ajustar ou Pose.`
+- **Molda, em tela estreita:** o painel da criação vira Peças, Pintura ou Movimentos, e Ajustar ou Pose.
+
+## Bibliotecas, desafios e atividades
+
+Matemática, Educação financeira e Computação seguem a mesma regra, nas sete faixas.
+
+- **Computador:** o menu fica à esquerda, também dentro do jogo. A barra e o pé ficam presos; só o palco rola, quando precisa.
+- **Tablet em pé e celular:** o alto e a barra de baixo da plataforma continuam à vista no mapa e no jogo.
+- **Mapa:** nunca rola para o lado. As ilhas se arrumam de novo na largura que existe, com o mesmo desenho e a mesma ordem.
+- **Jogo:** a fala, o palco e o pé ficam sempre nesta ordem. O pé continua à vista enquanto o palco rola.
+- **Desafio e simulado:** uma questão por vez. As bolinhas das questões ficam numa linha só, que rola até a de agora. As respostas ficam uma embaixo da outra no celular, com a largura toda.
+- **Fim do jogo e do mapa:** os botões ficam um embaixo do outro no celular, com o próximo passo primeiro.
+
+## Páginas
+
+${tabela(['Página', 'Estreita', 'Celular'], [
+  ['Início', 'Duas colunas', 'Uma coluna; na Faísca as portas viram linhas com figura'],
+  ['Aprender', 'Duas colunas', 'Uma coluna'],
+  ['Para fazer', 'Igual', 'O Ouvir fica na linha do botão'],
+  ['Trilha', 'O mesmo caminho em S, menor', 'Igual; Caminho e Lista ocupam a largura, com o desenho maior na Faísca'],
+  ['Curso', 'Uma coluna, a capa em cima', 'Igual, com o Ouvir em cada aula até o Explorador'],
+  ['Mapa da biblioteca', 'Duas ilhas por linha', 'Uma ilha por linha; níveis num botão só'],
+  ['Jogo, desafio e simulado', 'Uma coluna no palco', 'Igual, com o pé em duas colunas de botões'],
+  ['Resposta do projeto', 'Igual', 'O Ouvir fica ao lado da frase, sem descer'],
+  ['Meu personagem e Meu quarto', 'Lado a lado a partir de 900; com o tablet em pé, o palco em cima e o painel embaixo', 'O palco em cima e o painel embaixo'],
+  ['Mural', 'Duas colunas', 'Uma coluna'],
+  ['Recados e Clube', 'Igual', 'O Ouvir e o escudo descem para a linha de baixo'],
+  ['Sala ao vivo', 'O painel fica ao lado', 'O painel sobe do pé'],
+])}`
 export const PALAVRAS_MD = `# As palavras da tela
 
 ${tabela(['Use sempre', 'No lugar de'], [

@@ -1,12 +1,6 @@
 'use client'
 
-import {
-  Botao,
-  type CorDeFuncao,
-  desde,
-  Janela,
-  tinta,
-} from '@sistemazero/member-shell/components/kids'
+import { Botao, desde, Janela, tinta } from '@sistemazero/member-shell/components/kids'
 import { UserAvatar } from '@sistemazero/member-shell/components/user-avatar'
 import {
   type StudyProfile,
@@ -14,6 +8,7 @@ import {
 } from '@sistemazero/member-shell/lib/study-access'
 import { KeyRound, User, Users } from 'lucide-react'
 import { useEffect, useState } from 'react'
+import { corDaPessoa } from '@/lib/cor-da-pessoa'
 import { useFaixa } from './faixa'
 
 // Fechar também leva à entrada: continuar nesta página guardaria no nome de quem não está mais aqui.
@@ -39,8 +34,6 @@ export function EntrarDeNovo() {
     />
   )
 }
-
-const CORES: readonly CorDeFuncao[] = ['azul', 'teal', 'roxo', 'laranja']
 
 /** Quem já entrou neste aparelho e ainda pode entrar sem código novo. */
 function useQuemUsaAqui(ler: boolean): readonly StudyProfile[] {
@@ -118,7 +111,7 @@ export function PerfilMudou() {
             <li key={perfil.id}>
               <a
                 href={`/login/aluno?perfil=${encodeURIComponent(perfil.id)}`}
-                style={tinta(CORES[indice % CORES.length] ?? 'azul')}
+                style={tinta(corDaPessoa(indice))}
               >
                 <UserAvatar
                   avatarUrl={perfil.photoUrl ?? null}

@@ -1,0 +1,1104 @@
+{
+  "environment": "staging",
+  "checkedAt": "2026-12-26T01:19:34.168Z",
+  "libraries": [
+    {
+      "id": "af5bd81d-6ea4-5855-8b07-3dced818450e",
+      "slug": "avaliacao-canguru-b",
+      "title": "Avaliação reservada · Canguru B · 7º–8º anos",
+      "state": "published",
+      "version": 4,
+      "activities": 1,
+      "published": 1
+    },
+    {
+      "id": "fd31c2a2-966c-571b-b922-0dd7aaf8e2e8",
+      "slug": "avaliacao-canguru-b-inventor",
+      "title": "Avaliação reservada · Canguru B · 7º–8º anos · Inventor",
+      "state": "published",
+      "version": 4,
+      "activities": 1,
+      "published": 1
+    },
+    {
+      "id": "8ebe74a5-a3d7-5725-b9ff-0ebd4c9e8cac",
+      "slug": "avaliacao-canguru-b-realizador",
+      "title": "Avaliação reservada · Canguru B · 7º–8º anos · Realizador",
+      "state": "published",
+      "version": 3,
+      "activities": 1,
+      "published": 1
+    },
+    {
+      "id": "3e109af2-636d-5af0-af45-10381886d0a3",
+      "slug": "avaliacao-canguru-c",
+      "title": "Avaliação reservada · Canguru C · 9º ano",
+      "state": "published",
+      "version": 4,
+      "activities": 1,
+      "published": 1
+    },
+    {
+      "id": "f3915f65-1e9f-5191-bc0b-56c3d57573f3",
+      "slug": "avaliacao-canguru-c-realizador",
+      "title": "Avaliação reservada · Canguru C · 9º ano · Realizador",
+      "state": "published",
+      "version": 3,
+      "activities": 1,
+      "published": 1
+    },
+    {
+      "id": "f9fca8a2-c1e0-5369-b899-3f5e60f76ce8",
+      "slug": "avaliacao-canguru-e",
+      "title": "Avaliação reservada · Canguru E · 5º–6º anos",
+      "state": "published",
+      "version": 4,
+      "activities": 1,
+      "published": 1
+    },
+    {
+      "id": "ca18494a-947c-53c1-b8c3-27950ddc45e0",
+      "slug": "avaliacao-canguru-e-construtor",
+      "title": "Avaliação reservada · Canguru E · 5º–6º anos · Construtor",
+      "state": "published",
+      "version": 4,
+      "activities": 1,
+      "published": 1
+    },
+    {
+      "id": "98988fb2-764f-57dd-ab4d-9ecdc901f5a9",
+      "slug": "avaliacao-canguru-e-realizador",
+      "title": "Avaliação reservada · Canguru E · 5º–6º anos · Realizador",
+      "state": "published",
+      "version": 3,
+      "activities": 1,
+      "published": 1
+    },
+    {
+      "id": "835ee1ef-4f8c-5da5-9318-57b03c2992b0",
+      "slug": "avaliacao-canguru-j",
+      "title": "Avaliação reservada · Canguru J · 1º–2º EM",
+      "state": "published",
+      "version": 4,
+      "activities": 1,
+      "published": 1
+    },
+    {
+      "id": "9745dcc6-7405-53ec-8b86-597364265e6b",
+      "slug": "avaliacao-canguru-j-realizador",
+      "title": "Avaliação reservada · Canguru J · 1º–2º EM · Realizador",
+      "state": "published",
+      "version": 3,
+      "activities": 1,
+      "published": 1
+    },
+    {
+      "id": "7ba1a115-4612-599e-86b3-941e7d6f5ba1",
+      "slug": "avaliacao-canguru-p",
+      "title": "Avaliação reservada · Canguru P · 3º–4º anos",
+      "state": "published",
+      "version": 4,
+      "activities": 1,
+      "published": 1
+    },
+    {
+      "id": "0aab5423-e038-5c4f-89f3-9ca7bc736bbb",
+      "slug": "avaliacao-canguru-p-explorador",
+      "title": "Avaliação reservada · Canguru P · 3º–4º anos · Explorador",
+      "state": "published",
+      "version": 4,
+      "activities": 1,
+      "published": 1
+    },
+    {
+      "id": "9c302922-4520-5a70-be2c-8253c84a78fb",
+      "slug": "avaliacao-canguru-p-realizador",
+      "title": "Avaliação reservada · Canguru P · 3º–4º anos · Realizador",
+      "state": "published",
+      "version": 3,
+      "activities": 1,
+      "published": 1
+    },
+    {
+      "id": "92c96658-84b4-570d-92d3-40e9f15336d4",
+      "slug": "avaliacao-canguru-s",
+      "title": "Avaliação reservada · Canguru S · 3º EM",
+      "state": "published",
+      "version": 4,
+      "activities": 1,
+      "published": 1
+    },
+    {
+      "id": "579523c7-65e8-5a28-88b8-9123c269d3d4",
+      "slug": "avaliacao-canguru-s-realizador",
+      "title": "Avaliação reservada · Canguru S · 3º ano · Realizador",
+      "state": "published",
+      "version": 4,
+      "activities": 1,
+      "published": 1
+    },
+    {
+      "id": "cab502bf-4653-5847-afdb-8819da1635f4",
+      "slug": "avaliacao-mirim-1-fase-1",
+      "title": "Avaliação reservada · Mirim 1 · 1ª fase",
+      "state": "published",
+      "version": 4,
+      "activities": 1,
+      "published": 1
+    },
+    {
+      "id": "0390248d-da00-562c-9c20-2e3320a428d2",
+      "slug": "avaliacao-mirim-1-fase-1-realizador",
+      "title": "Avaliação reservada · Mirim 1 · 1ª fase · Realizador",
+      "state": "published",
+      "version": 3,
+      "activities": 1,
+      "published": 1
+    },
+    {
+      "id": "3d6b3662-8555-5ff0-8199-d18b2b62801b",
+      "slug": "avaliacao-mirim-1-fase-2",
+      "title": "Avaliação reservada · Mirim 1 · 2ª fase",
+      "state": "published",
+      "version": 4,
+      "activities": 1,
+      "published": 1
+    },
+    {
+      "id": "bb2055e6-7be3-5ff1-bdd2-5cac68a89d16",
+      "slug": "avaliacao-mirim-1-fase-2-realizador",
+      "title": "Avaliação reservada · Mirim 1 · 2ª fase · Realizador",
+      "state": "published",
+      "version": 3,
+      "activities": 1,
+      "published": 1
+    },
+    {
+      "id": "fe50d6b8-6a8a-57af-a9d3-7fd52a69e2da",
+      "slug": "avaliacao-mirim-2-fase-1",
+      "title": "Avaliação reservada · Mirim 2 · 1ª fase",
+      "state": "published",
+      "version": 4,
+      "activities": 1,
+      "published": 1
+    },
+    {
+      "id": "6f324869-123c-52e1-8a57-42aec2bc28e5",
+      "slug": "avaliacao-mirim-2-fase-1-realizador",
+      "title": "Avaliação reservada · Mirim 2 · 1ª fase · Realizador",
+      "state": "published",
+      "version": 3,
+      "activities": 1,
+      "published": 1
+    },
+    {
+      "id": "1cdd89e5-c57b-5d63-864c-2d30d553b0d9",
+      "slug": "avaliacao-mirim-2-fase-2",
+      "title": "Avaliação reservada · Mirim 2 · 2ª fase",
+      "state": "published",
+      "version": 5,
+      "activities": 1,
+      "published": 1
+    },
+    {
+      "id": "9b927b72-ce2e-570d-9ad3-6be456a67766",
+      "slug": "avaliacao-mirim-2-fase-2-realizador",
+      "title": "Avaliação reservada · Mirim 2 · 2ª fase · Realizador",
+      "state": "published",
+      "version": 3,
+      "activities": 1,
+      "published": 1
+    },
+    {
+      "id": "d9195700-ff5f-56a7-b757-9b14a768d276",
+      "slug": "avaliacao-obmep-1-fase-1",
+      "title": "Avaliação reservada · OBMEP 1 · 1ª fase",
+      "state": "published",
+      "version": 4,
+      "activities": 1,
+      "published": 1
+    },
+    {
+      "id": "4d24646c-a4bb-5ddb-bf3b-92f3959e4565",
+      "slug": "avaliacao-obmep-1-fase-1-realizador",
+      "title": "Avaliação reservada · OBMEP 1 · 1ª fase · Realizador",
+      "state": "published",
+      "version": 3,
+      "activities": 1,
+      "published": 1
+    },
+    {
+      "id": "3859b18d-5bf1-56b5-b7d2-e1e2c476e24a",
+      "slug": "avaliacao-obmep-1-fase-2",
+      "title": "Avaliação reservada · OBMEP 1 · 2ª fase",
+      "state": "published",
+      "version": 4,
+      "activities": 1,
+      "published": 1
+    },
+    {
+      "id": "79f0594a-0498-5ac2-bce2-51ea74d039eb",
+      "slug": "avaliacao-obmep-1-fase-2-realizador",
+      "title": "Avaliação reservada · OBMEP 1 · 2ª fase · Realizador",
+      "state": "published",
+      "version": 3,
+      "activities": 1,
+      "published": 1
+    },
+    {
+      "id": "c0d2a4c0-a3f1-5a67-a6ec-c8ab9e0a6be8",
+      "slug": "avaliacao-obmep-2-fase-1",
+      "title": "Avaliação reservada · OBMEP 2 · 1ª fase",
+      "state": "published",
+      "version": 4,
+      "activities": 1,
+      "published": 1
+    },
+    {
+      "id": "3012e9b9-206f-5537-8ef7-5397ecb042df",
+      "slug": "avaliacao-obmep-2-fase-1-realizador",
+      "title": "Avaliação reservada · OBMEP 2 · 1ª fase · Realizador",
+      "state": "published",
+      "version": 3,
+      "activities": 1,
+      "published": 1
+    },
+    {
+      "id": "3709a1f9-7bf8-53ce-8af0-af49b04d3ee6",
+      "slug": "avaliacao-obmep-2-fase-2",
+      "title": "Avaliação reservada · OBMEP 2 · 2ª fase",
+      "state": "published",
+      "version": 4,
+      "activities": 1,
+      "published": 1
+    },
+    {
+      "id": "258bd834-7049-5ac1-900d-2addb77452cc",
+      "slug": "avaliacao-obmep-2-fase-2-realizador",
+      "title": "Avaliação reservada · OBMEP 2 · 2ª fase · Realizador",
+      "state": "published",
+      "version": 3,
+      "activities": 1,
+      "published": 1
+    },
+    {
+      "id": "51a67a41-94a6-52d4-aec1-a5ddfebbe641",
+      "slug": "avaliacao-obmep-3-fase-1",
+      "title": "Avaliação reservada · OBMEP 3 · 1ª fase",
+      "state": "published",
+      "version": 4,
+      "activities": 1,
+      "published": 1
+    },
+    {
+      "id": "d14a185f-e7c2-539f-bd83-b9744446aba1",
+      "slug": "avaliacao-obmep-3-fase-1-realizador",
+      "title": "Avaliação reservada · OBMEP 3 · 1ª fase · Realizador",
+      "state": "published",
+      "version": 4,
+      "activities": 1,
+      "published": 1
+    },
+    {
+      "id": "0c1bb89e-33ce-5d1a-9cf3-4bcea47b8b5d",
+      "slug": "avaliacao-obmep-3-fase-2",
+      "title": "Avaliação reservada · OBMEP 3 · 2ª fase",
+      "state": "published",
+      "version": 4,
+      "activities": 1,
+      "published": 1
+    },
+    {
+      "id": "2c14c46b-5ab2-50be-a55d-3a0f382eebf1",
+      "slug": "avaliacao-obmep-3-fase-2-realizador",
+      "title": "Avaliação reservada · OBMEP 3 · 2ª fase · Realizador",
+      "state": "published",
+      "version": 4,
+      "activities": 1,
+      "published": 1
+    },
+    {
+      "id": "94beaa42-9ffe-5680-9b98-c45553156251",
+      "slug": "avaliacao-realizador-aberta",
+      "title": "Avaliação reservada · Prova intermediária · questão aberta · Realizador",
+      "state": "published",
+      "version": 3,
+      "activities": 1,
+      "published": 1
+    },
+    {
+      "id": "2515f20f-7781-540d-99ae-46f4aeea1f82",
+      "slug": "avaliacao-realizador-base",
+      "title": "Avaliação reservada · Prova de base · Realizador",
+      "state": "published",
+      "version": 3,
+      "activities": 1,
+      "published": 1
+    },
+    {
+      "id": "8dcfd240-fe5d-54ec-828d-ecbb498383e8",
+      "slug": "avaliacao-realizador-intermediaria",
+      "title": "Avaliação reservada · Prova intermediária · Realizador",
+      "state": "published",
+      "version": 3,
+      "activities": 1,
+      "published": 1
+    },
+    {
+      "id": "73644153-ac47-5f34-a378-13495b3dfc87",
+      "slug": "computacao-arquiteto-avancado",
+      "title": "Computação • Arquiteto • Avançado",
+      "state": "published",
+      "version": 3,
+      "activities": 13,
+      "published": 13
+    },
+    {
+      "id": "ee08ab5b-00c8-5321-bbc3-ebb7dbb4501f",
+      "slug": "computacao-arquiteto-basico",
+      "title": "Computação • Arquiteto • Básico",
+      "state": "published",
+      "version": 3,
+      "activities": 6,
+      "published": 6
+    },
+    {
+      "id": "57150d7b-40a4-5db9-a585-23dd7cf4b61b",
+      "slug": "computacao-arquiteto-intermediario",
+      "title": "Computação • Arquiteto • Intermediário",
+      "state": "published",
+      "version": 3,
+      "activities": 13,
+      "published": 13
+    },
+    {
+      "id": "9f47abab-1412-5ab5-86c9-718e878cd175",
+      "slug": "computacao-arquiteto-simulado-final",
+      "title": "Computação · Arquiteto · Simulado final",
+      "state": "published",
+      "version": 3,
+      "activities": 1,
+      "published": 1
+    },
+    {
+      "id": "571c1742-63da-52d4-a450-d54f94ad887c",
+      "slug": "computacao-construtor-avancado",
+      "title": "Computação • Construtor • Avançado",
+      "state": "published",
+      "version": 3,
+      "activities": 13,
+      "published": 13
+    },
+    {
+      "id": "78da8290-c49e-5531-a107-64c1db57b98b",
+      "slug": "computacao-construtor-basico",
+      "title": "Computação • Construtor • Básico",
+      "state": "published",
+      "version": 3,
+      "activities": 6,
+      "published": 6
+    },
+    {
+      "id": "fc83c9a0-d314-5649-8b71-840479b814dd",
+      "slug": "computacao-construtor-intermediario",
+      "title": "Computação • Construtor • Intermediário",
+      "state": "published",
+      "version": 3,
+      "activities": 11,
+      "published": 11
+    },
+    {
+      "id": "a50bc6e4-6abb-5c91-ab9a-9a3687137e3a",
+      "slug": "computacao-construtor-simulado-final",
+      "title": "Computação · Construtor · Simulado final",
+      "state": "published",
+      "version": 3,
+      "activities": 1,
+      "published": 1
+    },
+    {
+      "id": "ed45b127-dbd6-5419-837d-a42d2e6a7cc7",
+      "slug": "computacao-explorador-avancado",
+      "title": "Computação • Explorador • Avançado",
+      "state": "published",
+      "version": 3,
+      "activities": 7,
+      "published": 7
+    },
+    {
+      "id": "d570cdcc-b96c-5fd4-88b2-2e5851f66177",
+      "slug": "computacao-explorador-basico",
+      "title": "Computação • Explorador • Básico",
+      "state": "published",
+      "version": 3,
+      "activities": 6,
+      "published": 6
+    },
+    {
+      "id": "955d1aff-3246-5fc3-91dc-bd70c3b0b6c5",
+      "slug": "computacao-explorador-intermediario",
+      "title": "Computação • Explorador • Intermediário",
+      "state": "published",
+      "version": 3,
+      "activities": 6,
+      "published": 6
+    },
+    {
+      "id": "e753a954-f6ba-52e2-96fc-0de41eebf335",
+      "slug": "computacao-explorador-simulado-final",
+      "title": "Computação · Explorador · Simulado final",
+      "state": "published",
+      "version": 3,
+      "activities": 1,
+      "published": 1
+    },
+    {
+      "id": "2932c138-8c6d-5f51-9109-1342d8164765",
+      "slug": "computacao-faisca-avancado",
+      "title": "Computação • Faísca • Avançado",
+      "state": "published",
+      "version": 4,
+      "activities": 6,
+      "published": 6
+    },
+    {
+      "id": "3cd3c121-e108-54cb-ba6b-f1bd14234dac",
+      "slug": "computacao-faisca-basico",
+      "title": "Computação • Faísca • Básico",
+      "state": "published",
+      "version": 4,
+      "activities": 6,
+      "published": 6
+    },
+    {
+      "id": "ce11077a-e2d9-5452-af85-294fcd85add5",
+      "slug": "computacao-faisca-desafio-final",
+      "title": "Computação · Faísca · Desafio final",
+      "state": "published",
+      "version": 4,
+      "activities": 1,
+      "published": 1
+    },
+    {
+      "id": "e0f0c2f0-bed6-53d6-bbed-e0a73ac1d9a4",
+      "slug": "computacao-faisca-intermediario",
+      "title": "Computação • Faísca • Intermediário",
+      "state": "published",
+      "version": 4,
+      "activities": 6,
+      "published": 6
+    },
+    {
+      "id": "13b8656f-f3ff-5ec6-abf2-dec62b45d43a",
+      "slug": "computacao-inventor-avancado",
+      "title": "Computação • Inventor • Avançado",
+      "state": "published",
+      "version": 3,
+      "activities": 9,
+      "published": 9
+    },
+    {
+      "id": "7109eac8-81e2-5e9b-9007-840d9fcc1fe4",
+      "slug": "computacao-inventor-basico",
+      "title": "Computação • Inventor • Básico",
+      "state": "published",
+      "version": 3,
+      "activities": 6,
+      "published": 6
+    },
+    {
+      "id": "8f10229f-55fc-5998-8ac8-d416ac839b1f",
+      "slug": "computacao-inventor-intermediario",
+      "title": "Computação • Inventor • Intermediário",
+      "state": "published",
+      "version": 3,
+      "activities": 8,
+      "published": 8
+    },
+    {
+      "id": "2400e5cf-398a-5d17-9578-e90c4334bd40",
+      "slug": "computacao-inventor-simulado-final",
+      "title": "Computação · Inventor · Simulado final",
+      "state": "published",
+      "version": 3,
+      "activities": 1,
+      "published": 1
+    },
+    {
+      "id": "88a40158-80f1-5d47-86e4-4a7cd5073810",
+      "slug": "computacao-realizador-avancado",
+      "title": "Computação • Realizador • Avançado",
+      "state": "published",
+      "version": 3,
+      "activities": 6,
+      "published": 6
+    },
+    {
+      "id": "d72e5234-2a3c-557e-a98b-f5907682c1fd",
+      "slug": "computacao-realizador-basico",
+      "title": "Computação • Realizador • Básico",
+      "state": "published",
+      "version": 3,
+      "activities": 12,
+      "published": 12
+    },
+    {
+      "id": "d2306fd0-573b-5f0e-b57a-d91b28e8f452",
+      "slug": "computacao-realizador-intermediario",
+      "title": "Computação • Realizador • Intermediário",
+      "state": "published",
+      "version": 3,
+      "activities": 9,
+      "published": 9
+    },
+    {
+      "id": "cf9174a9-9a8c-5d74-9cac-0d4f748aa781",
+      "slug": "computacao-realizador-simulado-final",
+      "title": "Computação · Realizador · Simulado final",
+      "state": "published",
+      "version": 3,
+      "activities": 1,
+      "published": 1
+    },
+    {
+      "id": "e5b7e791-29e4-5676-a90f-60be213201fb",
+      "slug": "computacao-visionario-avancado",
+      "title": "Computação • Visionário • Avançado",
+      "state": "published",
+      "version": 3,
+      "activities": 7,
+      "published": 7
+    },
+    {
+      "id": "a404dafd-927f-5e83-93a9-fb22dbf55627",
+      "slug": "computacao-visionario-basico",
+      "title": "Computação • Visionário • Básico",
+      "state": "published",
+      "version": 3,
+      "activities": 8,
+      "published": 8
+    },
+    {
+      "id": "f5e5939d-6f9d-5a19-863a-aab70d65d001",
+      "slug": "computacao-visionario-intermediario",
+      "title": "Computação • Visionário • Intermediário",
+      "state": "published",
+      "version": 3,
+      "activities": 12,
+      "published": 12
+    },
+    {
+      "id": "4bc58a63-7cc1-52ac-bb76-3e1874109608",
+      "slug": "computacao-visionario-simulado-final",
+      "title": "Computação · Visionário · Simulado final",
+      "state": "published",
+      "version": 3,
+      "activities": 1,
+      "published": 1
+    },
+    {
+      "id": "f838e9b6-8c5e-5cb3-9a1a-8d4e413784e3",
+      "slug": "educacao-financeira-arquiteto-avaliacao",
+      "title": "Educação financeira • Arquiteto • Revisão final",
+      "state": "published",
+      "version": 4,
+      "activities": 1,
+      "published": 1
+    },
+    {
+      "id": "4635788e-e50f-532f-8402-90b903db7df0",
+      "slug": "educacao-financeira-arquiteto-avancado",
+      "title": "Educação financeira • Arquiteto • Avançado",
+      "state": "published",
+      "version": 4,
+      "activities": 48,
+      "published": 48
+    },
+    {
+      "id": "fcec3fe3-b27c-57b2-98ba-636b25a94e6c",
+      "slug": "educacao-financeira-arquiteto-basico",
+      "title": "Educação financeira • Arquiteto • Básico",
+      "state": "published",
+      "version": 4,
+      "activities": 48,
+      "published": 48
+    },
+    {
+      "id": "6fcc8cbc-89d1-5f5a-9c78-a840824cd8d1",
+      "slug": "educacao-financeira-arquiteto-intermediario",
+      "title": "Educação financeira • Arquiteto • Intermediário",
+      "state": "published",
+      "version": 4,
+      "activities": 48,
+      "published": 48
+    },
+    {
+      "id": "056e1aae-00e1-5388-a0d3-945febb2ef7d",
+      "slug": "educacao-financeira-construtor-avaliacao",
+      "title": "Educação financeira • Construtor • Revisão final",
+      "state": "published",
+      "version": 4,
+      "activities": 1,
+      "published": 1
+    },
+    {
+      "id": "467d1af5-7556-5f11-82c4-fd8d93d04d96",
+      "slug": "educacao-financeira-construtor-avancado",
+      "title": "Educação financeira • Construtor • Avançado",
+      "state": "published",
+      "version": 4,
+      "activities": 44,
+      "published": 44
+    },
+    {
+      "id": "70750c2a-0396-5900-bab5-aac2b4c52d92",
+      "slug": "educacao-financeira-construtor-basico",
+      "title": "Educação financeira • Construtor • Básico",
+      "state": "published",
+      "version": 4,
+      "activities": 44,
+      "published": 44
+    },
+    {
+      "id": "0ce82831-2ea2-517b-8bfd-30d420d38c6b",
+      "slug": "educacao-financeira-construtor-intermediario",
+      "title": "Educação financeira • Construtor • Intermediário",
+      "state": "published",
+      "version": 4,
+      "activities": 44,
+      "published": 44
+    },
+    {
+      "id": "2bfe10ef-ab1c-5d5f-862f-9794d7b22f9c",
+      "slug": "educacao-financeira-explorador-avaliacao",
+      "title": "Educação financeira • Explorador • Revisão final",
+      "state": "published",
+      "version": 4,
+      "activities": 1,
+      "published": 1
+    },
+    {
+      "id": "a6ec9fe8-3fe2-56e2-9331-97dd1ae0da3e",
+      "slug": "educacao-financeira-explorador-avancado",
+      "title": "Educação financeira • Explorador • Avançado",
+      "state": "published",
+      "version": 4,
+      "activities": 44,
+      "published": 44
+    },
+    {
+      "id": "0e6f88bc-910e-58ab-912a-1c4ddb6ba9c4",
+      "slug": "educacao-financeira-explorador-basico",
+      "title": "Educação financeira • Explorador • Básico",
+      "state": "published",
+      "version": 4,
+      "activities": 44,
+      "published": 44
+    },
+    {
+      "id": "22632f20-8a1e-5f85-808e-c0fafca7b9a1",
+      "slug": "educacao-financeira-explorador-intermediario",
+      "title": "Educação financeira • Explorador • Intermediário",
+      "state": "published",
+      "version": 4,
+      "activities": 44,
+      "published": 44
+    },
+    {
+      "id": "ff2e3a6f-b8ee-56d6-bc51-28c8dd4c2737",
+      "slug": "educacao-financeira-faisca-avancado",
+      "title": "Educação financeira • Faísca • Avançado",
+      "state": "published",
+      "version": 5,
+      "activities": 17,
+      "published": 17
+    },
+    {
+      "id": "f7e581d9-7ee0-5531-b5a5-c6eb699735d2",
+      "slug": "educacao-financeira-faisca-basico",
+      "title": "Educação financeira • Faísca • Básico",
+      "state": "published",
+      "version": 5,
+      "activities": 9,
+      "published": 9
+    },
+    {
+      "id": "1aa4acc2-a6c8-59ec-a4a0-14264c2f43a4",
+      "slug": "educacao-financeira-faisca-desafio",
+      "title": "Educação financeira • Faísca • Pequenas escolhas",
+      "state": "published",
+      "version": 6,
+      "activities": 1,
+      "published": 1
+    },
+    {
+      "id": "3867f7ae-bc2e-53b8-aee8-b84aece89c9a",
+      "slug": "educacao-financeira-faisca-intermediario",
+      "title": "Educação financeira • Faísca • Intermediário",
+      "state": "published",
+      "version": 5,
+      "activities": 17,
+      "published": 17
+    },
+    {
+      "id": "4840e2d8-462e-596f-97eb-4f22216579d2",
+      "slug": "educacao-financeira-inventor-avaliacao",
+      "title": "Educação financeira • Inventor • Revisão final",
+      "state": "published",
+      "version": 4,
+      "activities": 1,
+      "published": 1
+    },
+    {
+      "id": "02ac1e06-11b1-58cf-89a6-307b97f9542a",
+      "slug": "educacao-financeira-inventor-avancado",
+      "title": "Educação financeira • Inventor • Avançado",
+      "state": "published",
+      "version": 4,
+      "activities": 46,
+      "published": 46
+    },
+    {
+      "id": "29107e2b-58db-50eb-8e05-ff0e06168641",
+      "slug": "educacao-financeira-inventor-basico",
+      "title": "Educação financeira • Inventor • Básico",
+      "state": "published",
+      "version": 4,
+      "activities": 46,
+      "published": 46
+    },
+    {
+      "id": "e0cc8fcc-2ccf-535b-9786-12ea0e0ffb0d",
+      "slug": "educacao-financeira-inventor-intermediario",
+      "title": "Educação financeira • Inventor • Intermediário",
+      "state": "published",
+      "version": 4,
+      "activities": 46,
+      "published": 46
+    },
+    {
+      "id": "8fca57cd-ad20-5f16-95f8-a8784be6b38e",
+      "slug": "educacao-financeira-realizador-avaliacao",
+      "title": "Educação financeira • Realizador • Revisão final",
+      "state": "published",
+      "version": 4,
+      "activities": 1,
+      "published": 1
+    },
+    {
+      "id": "9d41b811-22e7-583e-96c3-fe31a00fadd2",
+      "slug": "educacao-financeira-realizador-avancado",
+      "title": "Educação financeira • Realizador • Avançado",
+      "state": "published",
+      "version": 4,
+      "activities": 48,
+      "published": 48
+    },
+    {
+      "id": "da212cf6-5f52-5dd0-8ad9-195c0b39e569",
+      "slug": "educacao-financeira-realizador-basico",
+      "title": "Educação financeira • Realizador • Básico",
+      "state": "published",
+      "version": 4,
+      "activities": 48,
+      "published": 48
+    },
+    {
+      "id": "ad7d2552-1774-58a0-b662-5bcde164cfb2",
+      "slug": "educacao-financeira-realizador-educadores-avancado",
+      "title": "Educação financeira • Educadores • Avançado",
+      "state": "published",
+      "version": 3,
+      "activities": 12,
+      "published": 12
+    },
+    {
+      "id": "430a1bab-8e53-535b-95b1-c74919e7e39b",
+      "slug": "educacao-financeira-realizador-educadores-basico",
+      "title": "Educação financeira • Educadores • Básico",
+      "state": "published",
+      "version": 3,
+      "activities": 12,
+      "published": 12
+    },
+    {
+      "id": "ac8e2009-4b55-528a-8dfb-67ed42dc0a7e",
+      "slug": "educacao-financeira-realizador-educadores-intermediario",
+      "title": "Educação financeira • Educadores • Intermediário",
+      "state": "published",
+      "version": 3,
+      "activities": 12,
+      "published": 12
+    },
+    {
+      "id": "72ab90b9-c4c2-5f3b-ac18-782daae7b496",
+      "slug": "educacao-financeira-realizador-intermediario",
+      "title": "Educação financeira • Realizador • Intermediário",
+      "state": "published",
+      "version": 4,
+      "activities": 48,
+      "published": 48
+    },
+    {
+      "id": "ae3bcd75-6179-56fc-8b45-4b24bf8ad6be",
+      "slug": "educacao-financeira-realizador-responsaveis-avancado",
+      "title": "Educação financeira • Famílias • Avançado",
+      "state": "published",
+      "version": 3,
+      "activities": 12,
+      "published": 12
+    },
+    {
+      "id": "b3ca937a-12af-5c9b-ab16-70d3efa7aab2",
+      "slug": "educacao-financeira-realizador-responsaveis-basico",
+      "title": "Educação financeira • Famílias • Básico",
+      "state": "published",
+      "version": 3,
+      "activities": 12,
+      "published": 12
+    },
+    {
+      "id": "6da2d4f4-7f83-54b3-93fa-9fc4fe3ede19",
+      "slug": "educacao-financeira-realizador-responsaveis-intermediario",
+      "title": "Educação financeira • Famílias • Intermediário",
+      "state": "published",
+      "version": 3,
+      "activities": 12,
+      "published": 12
+    },
+    {
+      "id": "d3d0eb50-b026-5e81-999b-92425a1e5e88",
+      "slug": "educacao-financeira-visionario-avaliacao",
+      "title": "Educação financeira • Visionário • Revisão final",
+      "state": "published",
+      "version": 4,
+      "activities": 1,
+      "published": 1
+    },
+    {
+      "id": "ac84130f-e49a-5c90-b67f-24542b5e1f14",
+      "slug": "educacao-financeira-visionario-avancado",
+      "title": "Educação financeira • Visionário • Avançado",
+      "state": "published",
+      "version": 4,
+      "activities": 48,
+      "published": 48
+    },
+    {
+      "id": "f8be9d54-f7d8-5035-936c-40294664ec5f",
+      "slug": "educacao-financeira-visionario-basico",
+      "title": "Educação financeira • Visionário • Básico",
+      "state": "published",
+      "version": 4,
+      "activities": 48,
+      "published": 48
+    },
+    {
+      "id": "3b0b0a88-14ec-5d7d-8226-39cdc0218a58",
+      "slug": "educacao-financeira-visionario-intermediario",
+      "title": "Educação financeira • Visionário • Intermediário",
+      "state": "published",
+      "version": 4,
+      "activities": 48,
+      "published": 48
+    },
+    {
+      "id": "03a0f027-e8e6-5548-8d6d-6f43dc2c0edc",
+      "slug": "matematica-arquiteto-avancado",
+      "title": "Matemática · Arquiteto · Avançado",
+      "state": "published",
+      "version": 4,
+      "activities": 174,
+      "published": 174
+    },
+    {
+      "id": "a7971fb4-0247-5301-846c-020effa38404",
+      "slug": "matematica-arquiteto-basico",
+      "title": "Matemática · Arquiteto · Básico",
+      "state": "published",
+      "version": 4,
+      "activities": 196,
+      "published": 196
+    },
+    {
+      "id": "6f316fab-892c-524f-82a5-c9e9f0c31be5",
+      "slug": "matematica-arquiteto-intermediario",
+      "title": "Matemática · Arquiteto · Intermediário",
+      "state": "published",
+      "version": 4,
+      "activities": 241,
+      "published": 241
+    },
+    {
+      "id": "b44eacc8-6170-57f5-a4b4-0c3a91fc865a",
+      "slug": "matematica-construtor-avancado",
+      "title": "Matemática · Construtor · Avançado",
+      "state": "published",
+      "version": 4,
+      "activities": 77,
+      "published": 77
+    },
+    {
+      "id": "8efe0433-740e-5203-9c9e-fbc142356268",
+      "slug": "matematica-construtor-basico",
+      "title": "Matemática · Construtor · Básico",
+      "state": "published",
+      "version": 4,
+      "activities": 120,
+      "published": 120
+    },
+    {
+      "id": "7bcfd623-cb4d-5045-9eb7-005b7bc9f3dc",
+      "slug": "matematica-construtor-intermediario",
+      "title": "Matemática · Construtor · Intermediário",
+      "state": "published",
+      "version": 4,
+      "activities": 162,
+      "published": 162
+    },
+    {
+      "id": "3367b0ab-7e6b-5439-98a4-166534fbb645",
+      "slug": "matematica-explorador-avancado",
+      "title": "Matemática · Explorador · Avançado",
+      "state": "published",
+      "version": 5,
+      "activities": 32,
+      "published": 32
+    },
+    {
+      "id": "e8ea2fc2-5720-5c85-9fa5-282f31aa7515",
+      "slug": "matematica-explorador-basico",
+      "title": "Matemática · Explorador · Básico",
+      "state": "published",
+      "version": 5,
+      "activities": 32,
+      "published": 32
+    },
+    {
+      "id": "a12c90ed-b5ab-55aa-9285-1519efb1f91a",
+      "slug": "matematica-explorador-intermediario",
+      "title": "Matemática · Explorador · Intermediário",
+      "state": "published",
+      "version": 5,
+      "activities": 32,
+      "published": 32
+    },
+    {
+      "id": "7624225d-d74a-5402-bf15-0573b3faedf0",
+      "slug": "matematica-faisca-avancado",
+      "title": "Matemática · Faísca · Avançado",
+      "state": "published",
+      "version": 5,
+      "activities": 13,
+      "published": 13
+    },
+    {
+      "id": "fda490ac-6249-5dcd-bdbb-7949e62a3c0d",
+      "slug": "matematica-faisca-basico",
+      "title": "Matemática · Faísca · Básico",
+      "state": "published",
+      "version": 5,
+      "activities": 13,
+      "published": 13
+    },
+    {
+      "id": "69cf80bc-3574-5436-ae97-baba93890f17",
+      "slug": "matematica-faisca-desafio-final",
+      "title": "Matemática · Faísca · Desafio final",
+      "state": "published",
+      "version": 4,
+      "activities": 1,
+      "published": 1
+    },
+    {
+      "id": "0ca87dac-986b-59fb-8030-bdd49a04d9b4",
+      "slug": "matematica-faisca-intermediario",
+      "title": "Matemática · Faísca · Intermediário",
+      "state": "published",
+      "version": 5,
+      "activities": 13,
+      "published": 13
+    },
+    {
+      "id": "8a146580-0c4e-51b4-afeb-b75257ae8dab",
+      "slug": "matematica-inventor-avancado",
+      "title": "Matemática · Inventor · Avançado",
+      "state": "published",
+      "version": 4,
+      "activities": 115,
+      "published": 115
+    },
+    {
+      "id": "5ec0eb49-f3a4-50ca-8ff3-002a3ef74617",
+      "slug": "matematica-inventor-basico",
+      "title": "Matemática · Inventor · Básico",
+      "state": "published",
+      "version": 4,
+      "activities": 163,
+      "published": 163
+    },
+    {
+      "id": "d71dba74-c0bc-5a34-b42b-c37e628e7ff2",
+      "slug": "matematica-inventor-intermediario",
+      "title": "Matemática · Inventor · Intermediário",
+      "state": "published",
+      "version": 4,
+      "activities": 216,
+      "published": 216
+    },
+    {
+      "id": "8b13a992-f8a5-599f-9862-93578ec808bd",
+      "slug": "matematica-realizador-avancado",
+      "title": "Matemática · Realizador · Avançado",
+      "state": "published",
+      "version": 4,
+      "activities": 108,
+      "published": 108
+    },
+    {
+      "id": "d4c78e41-750d-5f2e-bea8-4e38e5444298",
+      "slug": "matematica-realizador-basico",
+      "title": "Matemática · Realizador · Básico",
+      "state": "published",
+      "version": 4,
+      "activities": 198,
+      "published": 198
+    },
+    {
+      "id": "8ddfc79f-07e7-5b99-977f-8e852b65635c",
+      "slug": "matematica-realizador-intermediario",
+      "title": "Matemática · Realizador · Intermediário",
+      "state": "published",
+      "version": 4,
+      "activities": 192,
+      "published": 192
+    },
+    {
+      "id": "a017cb4b-7d80-552e-b57c-8f5c63c86087",
+      "slug": "matematica-visionario-avancado",
+      "title": "Matemática · Visionário · Avançado",
+      "state": "published",
+      "version": 4,
+      "activities": 161,
+      "published": 161
+    },
+    {
+      "id": "5e5bd9e7-65f5-5e8f-a20b-bd5524a3f20e",
+      "slug": "matematica-visionario-basico",
+      "title": "Matemática · Visionário · Básico",
+      "state": "published",
+      "version": 4,
+      "activities": 242,
+      "published": 242
+    },
+    {
+      "id": "e9f75f6e-b9b7-529d-af2b-3e899b3a27e1",
+      "slug": "matematica-visionario-intermediario",
+      "title": "Matemática · Visionário · Intermediário",
+      "state": "published",
+      "version": 4,
+      "activities": 287,
+      "published": 287
+    }
+  ]
+}

@@ -229,7 +229,7 @@ describe('começar uma ideia', () => {
     await tocar(/^Do começo/)
     expect(screen.getByText('Preparando os seus quadros')).toBeTruthy()
     await waitFor(() => expect(gravados).toHaveLength(1))
-    expect(await screen.findByLabelText('Nome do quadro')).toBeTruthy()
+    expect(await screen.findByRole('navigation', { name: 'Ferramentas do quadro' })).toBeTruthy()
   })
 
   test('não deu para criar: a janela conta, e tentar de novo leva a mesma ideia', async () => {
@@ -378,7 +378,7 @@ describe('cada ideia', () => {
     await screen.findByText('Esta ideia não abriu agora. Ela continua guardada.')
     fora = false
     await tocar('Tentar de novo')
-    expect(await screen.findByLabelText('Nome do quadro')).toBeTruthy()
+    expect(await screen.findByRole('navigation', { name: 'Ferramentas do quadro' })).toBeTruthy()
   })
 })
 
@@ -414,7 +414,7 @@ describe('Explorador: a ideia vira jogo', () => {
     await tocar(/^Fazer no Estúdio/)
     await janela('Falta desenhar o que acontece')
     await tocar('Continuar a ideia')
-    expect(await screen.findByLabelText('Nome do quadro')).toBeTruthy()
+    expect(await screen.findByRole('navigation', { name: 'Ferramentas do quadro' })).toBeTruthy()
     expect(onOpenStudio).not.toHaveBeenCalled()
   })
 

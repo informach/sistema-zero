@@ -186,18 +186,22 @@ def dede():
         A.grava(f'robo-dede-{nome}', ''.join(ET.tostring(g, encoding='unicode') for g in juntar(raiz)), 480, 760)
 
 
-def contorno(nome, w, h, raio):
-    """Contorno de um alvo da tela. O desenho começa 14 px antes do alvo."""
-    A.grava(f'robo-foco-{nome}', caixa(6, 6, w + 16, h + 16, raio, 'none', '#fff', 10) + caixa(6, 6, w + 16, h + 16, raio, 'none', LARANJA, 6), w + 28, h + 28)
+def contorno(nome, w, h, raio, folga=8, alto=None):
+    """Contorno de um alvo da tela. O desenho começa 14 px antes do alvo. `folga`: do alvo até o meio do traço; `alto`: a de cima.
+    Com palavra ao lado, a folga é menor: o traço não pode cortar letra de quem está aprendendo a ler."""
+    alto = folga if alto is None else alto
+    forma = lambda cor, traco: caixa(14 - folga, 14 - alto, w + 2 * folga, h + folga + alto, raio, 'none', cor, traco)
+    A.grava(f'robo-foco-{nome}', forma('#fff', 10) + forma(LARANJA, 6), w + 28, h + 28)
 
 
 def contornos():
     m = json.loads(MEDIDAS.read_text(encoding='utf8'))['o-robo-explorador']
     for nome, medida, raio in [('verificar', 'botao-verificar', 24), ('enviar', 'botao-enviar', 22),
+                               ('rodar', 'botao-rodar', 24), ('comeco', 'botao-comeco', 24),
                                ('confirmar', 'botao-confirmar', 22), ('gaveta', 'escolhida-quando', 22), ('seta', 'campo-seta-setas-1', 24),
                                ('palco', 'palco', 30), ('numero', 'campo-casas-setas-1', 24), ('numero-largo', 'campo-casas-casas-quatro-2', 24), ('casas', 'item-casas-2-3', 24), ('item', 'item-setas-1-2-cima', 24)]:
         _, _, w, h = m['o-robo-explorador-' + medida]
-        contorno(nome, round(w, 2), round(h, 2), raio)
+        contorno(nome, round(w, 2), round(h, 2), raio, 4 if nome in ('seta', 'numero', 'numero-largo') else 8, 3 if nome == 'gaveta' else None)
     k = m['cena'][2]
     contorno('casa', round(A.CASA[0] * k, 2), round(A.CASA[1] * k, 2), 14)
     # Uma casa contada: cabe inteira no quadrado, para a vizinha não encostar.
@@ -214,7 +218,8 @@ def contornos():
     contorno('pular', 162, 76, 24)
     # Dentro dos blocos: o robô do Começar e as palmas do Som. No meio da tela, a mesa vazia. No chão do corredor, a seta, a mochila e a poça.
     contorno('figura', 56, 60, 20)
-    contorno('mesa', 400, 560, 30)
+    contorno('quem', 92, 61, 24, 4)
+    contorno('mesa', 636, 772, 30)
     contorno('seta-do-chao', 100, 90, 26)
     contorno('mochila', 128, 150, 28)
     contorno('poca', 616, 138, 60)
@@ -230,6 +235,15 @@ def contornos():
     for i, bloco in enumerate(['bloco-chega-1-sz-cv-andar', 'bloco-chega-2-sz-cv-andar', 'bloco-chega-4-sz-cv-som', 'bloco-um-0-sz-frame-cv-comecar', 'bloco-perto-2-sz-cv-andar']):
         _, _, w, h = m['o-robo-explorador-' + bloco]
         contorno(['ordem', 'ordem-larga', 'ordem-som', 'ordem-comecar', 'ordem-tres'][i], round(w, 2), round(h - 14, 2), 26)
+
+
+def agindo():
+    """O halo amarelo e o balão com a seta que o palco põe em cima do robô enquanto ele anda. O meio do halo fica em (72, 134)."""
+    for nome, graus in (('direita', 0), ('cima', -90), ('baixo', 90)):
+        s = '<circle cx="72" cy="134" r="66" fill="none" stroke="#ffd34d" stroke-width="12" opacity=".3"/><circle cx="72" cy="134" r="62" fill="none" stroke="#ffd34d" stroke-width="6"/>'
+        s += '<path d="M42 36A30 30 0 1 1 82 64.3L72 78L62 64.3A30 30 0 0 1 42 36Z" fill="#1b2540"/>'
+        s += f'<g transform="rotate({graus} 72 36)">{traco("M58 36H86M75 25L86 36L75 47", "#fff", 5)}</g>'
+        A.grava(f'robo-agindo-{nome}', s, 144, 206)
 
 
 def numeros(w):
@@ -257,15 +271,17 @@ def mao():
     pele, risco = '#ffbc90', '#c9693f'
     forma = ('M37 196V37A25 25 0 0 1 87 37V113A22 22 0 0 1 131 113V134A22 22 0 0 1 175 134V153A22 22 0 0 1 219 153V226'
              'C219 262 210 286 192 316H76C70 288 46 263 30 243L-14 187C-28 168 0 142 18 162Z')
-    s = '<g transform="translate(8 6) rotate(-14 62 24)">'
-    s += f'<path d="{forma}" transform="translate(0 9)" fill="{risco}" stroke="{risco}" stroke-width="7" stroke-linejoin="round"/>'
-    s += '<path d="M78 322H194L214 434H63Z" fill="#3f7bea"/>'
-    s += f'<path d="{forma}" fill="{pele}" stroke="{risco}" stroke-width="7" stroke-linejoin="round"/>'
-    s += caixa(58, 300, 154, 44, 14, '#5b95ff')
-    # O vão entre os dedos: um risco curto que nasce entre as pontas e some na mão.
-    s += traco('M87 113V168M131 134V178M175 153V188', risco, 7)
-    s += '<path d="M47 38A15 17 0 0 1 77 38V50A15 9 0 0 1 47 50Z" fill="#ffe3cf"/></g>'
-    A.grava('mao', s, 330, 430)
+    # A `robo-mao` é a mesma, com o braço comprido: nos planos abertos ele chega até a beirada do quadro.
+    for nome, manga, largura, altura in (('mao', 'L214 434H63Z', 330, 430), ('robo-mao', 'L240 1200H32Z', 535, 1180)):
+        s = '<g transform="translate(8 6) rotate(-14 62 24)">'
+        s += f'<path d="{forma}" transform="translate(0 9)" fill="{risco}" stroke="{risco}" stroke-width="7" stroke-linejoin="round"/>'
+        s += f'<path d="M78 322H194{manga}" fill="#3f7bea"/>'
+        s += f'<path d="{forma}" fill="{pele}" stroke="{risco}" stroke-width="7" stroke-linejoin="round"/>'
+        s += caixa(58, 300, 154, 44, 14, '#5b95ff')
+        # O vão entre os dedos: um risco curto que nasce entre as pontas e some na mão.
+        s += traco('M87 113V168M131 134V178M175 153V188', risco, 7)
+        s += '<path d="M47 38A15 17 0 0 1 77 38V50A15 9 0 0 1 47 50Z" fill="#ffe3cf"/></g>'
+        A.grava(nome, s, largura, altura)
 
 
 def gerar():
@@ -280,6 +296,7 @@ def gerar():
     setas()
     dede()
     contornos()
+    agindo()
 
 
 if __name__ == '__main__':

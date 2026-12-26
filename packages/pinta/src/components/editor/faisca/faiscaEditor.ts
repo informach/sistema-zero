@@ -5,6 +5,7 @@
  * Desde 17/12/2026 o mesmo editor serve o Explorador (7 e 8 anos, prancha 2 do canvas do
  * Explorador): a faixa escolhe o trilho (`toolsDaFaixa`), as grossuras e as formas da carta.
  */
+import type { CorDeFuncao } from '@sistemazero/ui/kids'
 import { COPY } from '../../../core/copy'
 import type { VectorShape } from '../../../vector/model'
 import type { VectorTool } from '../vector/vectorTools'
@@ -40,10 +41,8 @@ export type TrilhoTool = FaiscaTool | ExploradorTool | ConstrutorTool
 export interface TrilhoToolInfo<T extends TrilhoTool = TrilhoTool> {
   id: T
   label: string
-  /** O ladrilho de 52 px. */
-  tile: string
-  /** A tinta do ícone no ladrilho (o amarelo das Formas leva o ícone escuro). */
-  ink: string
+  /** A cor do ladrilho: a mesma para o mesmo instrumento, do Explorador em diante. */
+  cor: CorDeFuncao
   /** A ferramenta do escopo vetorial que o instrumento liga. */
   vectorTool: VectorTool
 }
@@ -55,43 +54,37 @@ export const FAISCA_TOOLS: readonly FaiscaToolInfo[] = [
   {
     id: 'lapis',
     label: COPY.faisca.tool.lapis,
-    tile: '#1B5CF3',
-    ink: '#FFFFFF',
+    cor: 'azul',
     vectorTool: 'brush',
   },
   {
     id: 'balde',
     label: COPY.faisca.tool.balde,
-    tile: '#0B7A54',
-    ink: '#FFFFFF',
+    cor: 'verde',
     vectorTool: 'fill',
   },
   {
     id: 'formas',
     label: COPY.faisca.tool.formas,
-    tile: '#FFC02E',
-    ink: '#0F1A33',
+    cor: 'amarelo',
     vectorTool: 'select',
   },
   {
     id: 'pecas',
     label: COPY.faisca.tool.pecas,
-    tile: '#C8246F',
-    ink: '#FFFFFF',
+    cor: 'rosa',
     vectorTool: 'select',
   },
   {
     id: 'mexer',
     label: COPY.faisca.tool.mexer,
-    tile: '#6D3BF5',
-    ink: '#FFFFFF',
+    cor: 'roxo',
     vectorTool: 'select',
   },
   {
     id: 'apagar',
     label: COPY.faisca.tool.apagar,
-    tile: '#B55A00',
-    ink: '#FFFFFF',
+    cor: 'laranja',
     vectorTool: 'eraser',
   },
 ]
@@ -111,43 +104,37 @@ export const EXPLORADOR_TOOLS: readonly TrilhoToolInfo<ExploradorTool>[] = [
   {
     id: 'lapis',
     label: COPY.explorador.tool.lapis,
-    tile: '#1B5CF3',
-    ink: '#FFFFFF',
+    cor: 'laranja',
     vectorTool: 'brush',
   },
   {
     id: 'linha',
     label: COPY.explorador.tool.linha,
-    tile: '#0E7C86',
-    ink: '#FFFFFF',
+    cor: 'teal',
     vectorTool: 'line',
   },
   {
     id: 'formas',
     label: COPY.explorador.tool.formas,
-    tile: '#FFC02E',
-    ink: '#0F1A33',
+    cor: 'roxo',
     vectorTool: 'select',
   },
   {
     id: 'balde',
     label: COPY.explorador.tool.balde,
-    tile: '#0B7A54',
-    ink: '#FFFFFF',
+    cor: 'verde',
     vectorTool: 'fill',
   },
   {
     id: 'escolher',
     label: COPY.explorador.tool.escolher,
-    tile: '#6D3BF5',
-    ink: '#FFFFFF',
+    cor: 'azul',
     vectorTool: 'select',
   },
   {
     id: 'apagar',
     label: COPY.explorador.tool.apagar,
-    tile: '#B55A00',
-    ink: '#FFFFFF',
+    cor: 'vermelho',
     vectorTool: 'eraser',
   },
 ]
@@ -171,50 +158,43 @@ export const CONSTRUTOR_TOOLS: readonly TrilhoToolInfo<ConstrutorTool>[] = [
   {
     id: 'escolher',
     label: COPY.construtor.tool.escolher,
-    tile: '#6D3BF5',
-    ink: '#FFFFFF',
+    cor: 'azul',
     vectorTool: 'select',
   },
   {
     id: 'lapis',
     label: COPY.construtor.tool.lapis,
-    tile: '#1B5CF3',
-    ink: '#FFFFFF',
+    cor: 'laranja',
     vectorTool: 'brush',
   },
   {
     id: 'linha',
     label: COPY.construtor.tool.linha,
-    tile: '#0E7C86',
-    ink: '#FFFFFF',
+    cor: 'teal',
     vectorTool: 'line',
   },
   {
     id: 'formas',
     label: COPY.construtor.tool.formas,
-    tile: '#FFC02E',
-    ink: '#0F1A33',
+    cor: 'roxo',
     vectorTool: 'rect',
   },
   {
     id: 'balde',
     label: COPY.construtor.tool.balde,
-    tile: '#0B7A54',
-    ink: '#FFFFFF',
+    cor: 'verde',
     vectorTool: 'fill',
   },
   {
     id: 'apagar',
     label: COPY.construtor.tool.apagar,
-    tile: '#B55A00',
-    ink: '#FFFFFF',
+    cor: 'vermelho',
     vectorTool: 'eraser',
   },
   {
     id: 'pegar',
     label: COPY.construtor.tool.pegar,
-    tile: '#C8246F',
-    ink: '#FFFFFF',
+    cor: 'rosa',
     vectorTool: 'picker',
   },
 ]

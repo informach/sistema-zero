@@ -3,19 +3,25 @@
 import type { AdmissionRequestView } from '@sistemazero/core/multiplayer/invitation'
 import type { SchoolClassRoom } from '@sistemazero/core/multiplayer/school-rooms'
 import {
+  Botao,
+  Cabecalho,
+  Cartao,
+  Ladrilho,
+  Recado,
+  Selo,
+  Voltar,
+} from '@sistemazero/member-shell/components/kids'
+import {
   JanelaDoPedidoDeJogo,
   PedidoDeJogoDaCrianca,
 } from '@sistemazero/member-shell/components/multiplayer-pedido'
 import { sessionFetch } from '@sistemazero/member-shell/lib/session-fetch'
-import { Gamepad2 } from 'lucide-react'
+import { ArrowLeft, DoorOpen, Gamepad2, Users } from 'lucide-react'
+import Link from 'next/link'
 import { useEffect, useState } from 'react'
 
 /** As salas da turma são relidas a cada 5 s enquanto a página está visível. */
 const RELER_A_CADA_MS = 5_000
-const CARD =
-  'flex flex-col gap-4 rounded-[20px] border-2 border-border bg-card p-5 shadow-sm sm:flex-row sm:items-center'
-const BOTAO =
-  'inline-flex min-h-[3.25rem] items-center justify-center gap-2 rounded-2xl border-2 px-6 font-extrabold text-[1.06rem] outline-none focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:opacity-55'
 
 type Fase =
   | { tipo: 'lista' }
@@ -106,62 +112,64 @@ export function SchoolClassRoomsView({
 
   if (desligou)
     return (
-      <section className="flex flex-col gap-3 rounded-3xl border border-border bg-card p-6">
-        <h1 className="sz-display text-3xl">As salas de jogo da turma estão desligadas</h1>
-        <p className="text-muted-foreground">A escola desligou as salas de jogo desta turma.</p>
-        <a href="/escola" className="self-start font-bold underline">
-          Voltar para o Início
-        </a>
-      </section>
+      <Recado
+        daPagina="roxo"
+        titulo="As salas de jogo da turma estão desligadas"
+        ouvir={null}
+        acoes={
+          <Botao como={Link} papel="outro" icone={ArrowLeft} href="/escola" prefetch={false}>
+            Voltar para o Início
+          </Botao>
+        }
+      >
+        A escola desligou as salas de jogo desta turma.
+      </Recado>
     )
 
   return (
     <>
-      <div className="flex flex-col gap-1.5">
-        <h1 className="sz-display font-black text-[2rem] tracking-tight">{`Salas da turma ${className}`}</h1>
-        <p className="text-[1.13rem] text-muted-foreground">
-          Os colegas que abriram uma sala agora. Peça para entrar, e quem abriu a sala aprova.
-        </p>
-      </div>
+      <Cabecalho
+        voltar={
+          <Voltar como={Link} href="/escola" prefetch={false} rotulo="Voltar para o Início" />
+        }
+        titulo={`Salas da turma ${className}`}
+        frase="Os colegas que abriram uma sala agora. Peça para entrar, e quem abriu a sala aprova."
+        ouvir={null}
+      />
       {rooms.length === 0 ? (
-        <p className="rounded-[20px] border-2 border-border border-dashed p-6 text-center font-bold text-lg text-muted-foreground">
-          Nenhum colega abriu uma sala agora.
-        </p>
+        <Recado titulo="Nenhum colega abriu uma sala agora." ouvir={null} />
       ) : (
-        <ul className="flex flex-col gap-4" aria-label="Salas abertas da turma">
+        <ul className="kz-lista" aria-label="Salas abertas da turma">
           {rooms.map((room) => (
-            <li key={room.roomId} className={CARD}>
-              <span
-                aria-hidden
-                className="grid size-[3.25rem] shrink-0 place-items-center rounded-2xl bg-[#e6f0ff] text-[#0062d6]"
-              >
-                <Gamepad2 className="size-7" />
-              </span>
-              <div className="flex min-w-0 flex-1 flex-col gap-1">
-                <strong className="text-[1.19rem]">{`Sala de ${room.hostLabel}`}</strong>
-                {room.title ? (
-                  <span className="text-[0.94rem] text-muted-foreground">{room.title}</span>
-                ) : null}
-                <span
-                  className={`font-extrabold text-[0.94rem] ${room.full ? 'text-muted-foreground' : 'text-success'}`}
-                >{`Na sala: ${room.players} de 4`}</span>
+            <Cartao
+              key={room.roomId}
+              como="li"
+              className="flex flex-col gap-[calc(var(--fx-vao)*0.6)] sm:flex-row sm:items-center"
+            >
+              <Ladrilho icone={Gamepad2} cor="roxo" />
+              <div className="flex min-w-0 flex-1 flex-col items-start gap-1.5">
+                <b className="kz-nome">{`Sala de ${room.hostLabel}`}</b>
+                {room.title ? <span className="kz-apoio">{room.title}</span> : null}
+                <Selo tipo={room.full ? 'neutro' : 'feito'} icone={Users}>
+                  {`Na sala: ${room.players} de 4`}
+                </Selo>
               </div>
               {room.full ? (
-                <button type="button" className={`${BOTAO} border-border bg-card`} disabled>
+                <Botao papel="outro" disabled>
                   Sala cheia
-                </button>
+                </Botao>
               ) : (
-                <button
-                  type="button"
-                  className={`${BOTAO} border-primary bg-primary text-primary-foreground`}
+                <Botao
+                  papel="seguir"
+                  icone={DoorOpen}
                   disabled={fase.tipo !== 'lista'}
                   aria-busy={(fase.tipo === 'pedindo' && fase.roomId === room.roomId) || undefined}
                   onClick={() => void pedir(room.roomId)}
                 >
                   Pedir para entrar
-                </button>
+                </Botao>
               )}
-            </li>
+            </Cartao>
           ))}
         </ul>
       )}

@@ -29,6 +29,7 @@ import {
 } from '@sistemazero/core/creations/named-versions'
 import type { VisionarioWork } from '@sistemazero/core/creations/visionario-work'
 import { creatorPedagogicalPresentation } from '@sistemazero/core/creator-tools'
+import { PAINEIS_DA_FERRAMENTA } from '@sistemazero/ui/kids'
 import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { COPY } from '../../../core/copy'
 import {
@@ -204,7 +205,7 @@ const trilho = () => within(screen.getByRole('navigation', { name: COPY.faisca.t
 const tarefas = () => within(screen.getByRole('group', { name: A.tarefa }))
 const subs = () => within(screen.getByRole('group', { name: V.subsAria }))
 const botao = (nome: string) => screen.getByRole('button', { name: nome }) as HTMLButtonElement
-const dica = () => document.querySelector('.pin-inventor-dica')?.textContent
+const dica = () => document.querySelector('.kz-rodape-da-ferramenta > p')?.textContent
 const esperar = (fn: () => void) => waitFor(fn, { timeout: 4000 })
 const escrever = (rotulo: string, valor: string) =>
   fireEvent.change(screen.getByLabelText(rotulo), { target: { value: valor } })
@@ -253,8 +254,8 @@ describe('o portão do Visionário', () => {
     expect(
       botoes.filter((b) => b.textContent?.includes(V.novaNestaFaixaSr)).map((b) => b.title),
     ).toEqual(['Polígono (Y)', 'Estrela (S)'])
-    // Fora da aula não há "Pronto!"; sem o host, sem "Pedir orientação".
-    expect(screen.queryByRole('button', { name: COPY.faisca.done }) === null).toBe(true)
+    expect(screen.queryByRole('button', { name: COPY.faisca.done }) !== null).toBe(true)
+    // Sem o host, sem "Pedir orientação".
   })
 
   test('a carta "Nova nesta faixa": estudo ou usar; a marca some e fica no aparelho', async () => {
@@ -420,7 +421,7 @@ describe('Testar', () => {
     fireEvent.click(botao(V.virarDecisao))
     await esperar(() => expect(arquiteto()?.decisoes?.[0]?.decidi).toBe(V.decidiDoTeste))
     expect(arquiteto()?.decisoes?.[0]?.criterio).toBe('k1')
-    expect(screen.getByRole('dialog', { name: A.decisoesTitulo }) !== null).toBe(true)
+    expect(screen.getByRole('complementary', { name: A.decisoesTitulo }) !== null).toBe(true)
     desfazer()
     await esperar(() => expect(arquiteto()?.decisoes).toBeUndefined())
     expect(visionario()?.testes?.length).toBe(2)
@@ -466,6 +467,21 @@ describe('Testar', () => {
 })
 
 describe('Estados', () => {
+  test('Ver mexer e Papel de seda ficam na fila de quadros', async () => {
+    await abrir(guardia())
+    fireEvent.click(tarefas().getByRole('button', { name: V.tarefas.estados }))
+    const fila = within(screen.getByRole('region', { name: COPY.construtor.quadros }))
+    const seda = fila.getByRole('button', { name: COPY.construtor.papelDeSeda })
+    const antes = seda.getAttribute('aria-pressed')
+    fireEvent.click(seda)
+    expect(seda.getAttribute('aria-pressed')).not.toBe(antes)
+    fireEvent.click(fila.getByRole('button', { name: COPY.inventor.verMexer }))
+    expect(screen.queryByRole('img', { name: COPY.explorador.verMexer }) !== null).toBe(true)
+    // Trocar de tarefa para o desenho.
+    fireEvent.click(tarefas().getByRole('button', { name: V.tarefas.desenhar }))
+    expect(screen.queryByRole('img', { name: COPY.explorador.verMexer }) === null).toBe(true)
+  })
+
   test('a intenção de cada estado entra no documento num commit', async () => {
     const asset = guardia()
     await abrir(asset)
@@ -481,8 +497,8 @@ describe('Estados', () => {
 describe('os painéis do topo', () => {
   test('Proposta: objetivo, critério, item fora da versão, marcos com a nota e renegociar', async () => {
     await abrir(cenario([retangulo('a', AMARELO)]))
-    fireEvent.click(botao(V.paineis.proposta))
-    const painel = within(screen.getByRole('dialog', { name: V.propostaTitulo }))
+    fireEvent.click(botao(PAINEIS_DA_FERRAMENTA.proposta.nome))
+    const painel = within(screen.getByRole('complementary', { name: V.propostaTitulo }))
     escrever(V.objetivo, 'Um jogo curto para o intervalo')
     escrever(V.publico, 'a turma do 7º ano')
     fireEvent.click(painel.getByRole('button', { name: V.guardarProposta }))
@@ -529,7 +545,7 @@ describe('os painéis do topo', () => {
     act(() => {
       window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }))
     })
-    expect(screen.queryByRole('dialog', { name: V.propostaTitulo }) === null).toBe(true)
+    expect(screen.queryByRole('complementary', { name: V.propostaTitulo }) === null).toBe(true)
   })
 
   test('Entrega: a ficha com créditos, licença e "o que mudei"; entregar não publica', async () => {
@@ -541,8 +557,8 @@ describe('os painéis do topo', () => {
       ],
     }
     await abrir(guardia({ arquiteto: arquitetoWork, visionario: comProposta([]).visionario }))
-    fireEvent.click(botao(V.paineis.entrega))
-    const painel = within(screen.getByRole('dialog', { name: V.entregaTitulo }))
+    fireEvent.click(botao(PAINEIS_DA_FERRAMENTA.entrega.nome))
+    const painel = within(screen.getByRole('complementary', { name: V.entregaTitulo }))
     expect(painel.getByText('turma do 7º ano') !== null).toBe(true)
     expect(painel.getByText(V.comoUsarTexto('64 × 64', 'Parado', 8)) !== null).toBe(true)
     const creditos = within(painel.getByRole('list', { name: V.creditos }))
@@ -573,8 +589,8 @@ describe('os painéis do topo', () => {
       askGuidance: { href: '/recados', label: 'Pedir orientação à equipe' },
     }
     await abrir(cenario([retangulo('a', AMARELO)]), {}, chrome)
-    fireEvent.click(botao(V.paineis.apoios))
-    let painel = within(screen.getByRole('dialog', { name: V.apoiosTitulo }))
+    fireEvent.click(botao(PAINEIS_DA_FERRAMENTA.apoios.nome))
+    let painel = within(screen.getByRole('complementary', { name: V.apoiosTitulo }))
     expect(
       painel.getByRole('link', { name: 'Pedir orientação à equipe' }).getAttribute('href'),
     ).toBe('/recados')
@@ -585,27 +601,27 @@ describe('os painéis do topo', () => {
     escrever(V.aprender, 'Curvas com a Caneta')
     fireEvent.click(painel.getByRole('button', { name: V.anotar }))
     await esperar(() => expect(visionario()?.aprender?.[0]?.texto).toBe('Curvas com a Caneta'))
-    painel = within(screen.getByRole('dialog', { name: V.apoiosTitulo }))
+    painel = within(screen.getByRole('complementary', { name: V.apoiosTitulo }))
     expect(painel.getByRole('link', { name: 'Como fazer' }) !== null).toBe(true)
     fireEvent.click(painel.getByRole('button', { name: new RegExp(`^${V.estudos[0]?.nome}`) }))
     await esperar(() => expect(versoes()).toEqual([A.antesDoEstudo(V.estudos[0]?.nome ?? '')]))
-    expect(screen.queryByRole('dialog', { name: V.apoiosTitulo }) === null).toBe(true)
+    expect(screen.queryByRole('complementary', { name: V.apoiosTitulo }) === null).toBe(true)
   })
 
   test('o rodapé: o Zappy só quando pede; com o apoio desligado, ele volta a ficar', async () => {
     await abrir(cenario([retangulo('a', AMARELO)]))
-    const rodape = () => document.querySelector('.pin-visionario-rodape')
+    const rodape = () => document.querySelector('.kz-rodape-da-ferramenta')
     expect(rodape()?.querySelector('img') === null).toBe(true)
-    fireEvent.click(botao(V.pedirDica))
+    fireEvent.click(botao('Pedir uma dica'))
     expect(dica()).toBe(V.dicas.desenhar)
     expect(rodape()?.querySelector('img') !== null).toBe(true)
-    fireEvent.click(botao(V.fecharDica))
-    fireEvent.click(botao(V.paineis.apoios))
+    fireEvent.click(botao('Fechar a dica'))
+    fireEvent.click(botao(PAINEIS_DA_FERRAMENTA.apoios.nome))
     fireEvent.click(
       screen.getByRole('switch', { name: new RegExp(V.apoio.zappySoQuandoPedir.nome) }),
     )
     expect(rodape()?.querySelector('img') !== null).toBe(true)
-    expect(screen.queryByRole('button', { name: V.pedirDica }) === null).toBe(true)
+    expect(screen.queryByRole('button', { name: 'Pedir uma dica' }) === null).toBe(true)
   })
 })
 
@@ -650,7 +666,7 @@ describe('na aula', () => {
         .getAllByRole('button')
         .map((b) => b.getAttribute('aria-keyshortcuts')),
     ).toEqual(['V', 'U', 'Y', null])
-    expect(screen.queryByRole('button', { name: A.voltar }) === null).toBe(true)
+    expect(screen.queryByRole('button', { name: COPY.faisca.back }) === null).toBe(true)
     // A carta da ferramenta nova não oferece o estudo na aula.
     fireEvent.click(trilho().getByRole('button', { name: /^Polígono/ }))
     const carta = screen.getByRole('dialog', { name: V.novidade.poligono.titulo })
@@ -662,8 +678,8 @@ describe('na aula', () => {
     fireEvent.click(subs().getByRole('button', { name: V.subs.custo }))
     expect(screen.queryByRole('button', { name: V.simplificar }) === null).toBe(true)
     // A Proposta da parte: só para ler; a pessoa acrescenta os critérios dela.
-    fireEvent.click(botao(V.paineis.proposta))
-    const painel = within(screen.getByRole('dialog', { name: V.propostaTitulo }))
+    fireEvent.click(botao(PAINEIS_DA_FERRAMENTA.proposta.nome))
+    const painel = within(screen.getByRole('complementary', { name: V.propostaTitulo }))
     expect(painel.getByText(V.daParte) !== null).toBe(true)
     expect(painel.getByText('Jogo do intervalo') !== null).toBe(true)
     expect(painel.getByText('Reconhece em 5 segundos') !== null).toBe(true)
@@ -702,10 +718,10 @@ describe('na aula', () => {
       expect(screen.queryByRole('group', { name: 'Reconhece em 5 segundos' }) !== null).toBe(true),
     )
     // Na Entrega: sem "Usar no jogo", sem "Trazer de volta"; Apoios sem "Começar por aqui".
-    fireEvent.click(botao(V.paineis.entrega))
+    fireEvent.click(botao(PAINEIS_DA_FERRAMENTA.entrega.nome))
     expect(screen.queryByRole('button', { name: A.usarNoJogo }) === null).toBe(true)
     expect(screen.queryByText(COPY.inventor.trazerDeVolta) === null).toBe(true)
-    fireEvent.click(botao(V.paineis.apoios))
+    fireEvent.click(botao(PAINEIS_DA_FERRAMENTA.apoios.nome))
     expect(screen.queryByText(V.comecar) === null).toBe(true)
     fireEvent.click(botao(COPY.faisca.done))
     await esperar(() => expect(onFinish).toHaveBeenCalledTimes(1))

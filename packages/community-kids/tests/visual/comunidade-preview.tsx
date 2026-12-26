@@ -30,10 +30,10 @@ import {
 } from 'lucide-react'
 import { type ReactNode, useMemo, useState } from 'react'
 import { createRoot } from 'react-dom/client'
-import { KidsFeatureCard } from '../../src/components/kids/kids-feature-card'
-import { KidsHero } from '../../src/components/kids/kids-hero'
 import { KidsLogo } from '../../src/components/kids/kids-logo'
 import { TOOL_SIGNATURE } from '../../src/lib/tool-signature'
+import { KidsHero } from './comunidade-heroi'
+import { KidsFeatureCard } from './comunidade-porta'
 
 type Screen = 'career' | 'lesson' | 'workshop' | 'mural' | 'club' | 'messages' | 'space'
 

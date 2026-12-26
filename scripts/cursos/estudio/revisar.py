@@ -73,9 +73,10 @@ def normalize(c):
     e['manterOrigemVisivel']=True
 somente_faisca=os.environ.get('EDISVG_SOMENTE_FAISCA')=='1'
 # Os cursos de criação de jogos mostram o Estúdio em SVG: a direção de cada clipe está no próprio plano.
-for faixa,folder,edits in [*(('faisca',*item) for item in infantil.items()),('faisca','criacao-de-jogos',None),('explorador','criacao-de-jogos',None)]:
+for faixa,folder,edits in [*(('faisca',*item) for item in infantil.items()),('faisca','criacao-de-jogos',None),
+                           *(('explorador',area,None) for area in ('criacao-de-jogos','computacao','matematica-olimpica','educacao-financeira'))]:
  if somente_faisca and faixa!='faisca':continue
- jogos=edits is None
+ jogos=folder=='criacao-de-jogos'
  path=base/faixa/folder/'producao-flat2d/cenas.json'
  doc=json.loads(read(path))
  for c,note in zip(doc['clipes'],edits or [c['terminaEm'] for c in doc['clipes']],strict=True):

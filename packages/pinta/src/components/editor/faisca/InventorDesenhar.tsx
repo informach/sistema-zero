@@ -9,6 +9,7 @@
  * antes da PRIMEIRA mudança dele (a chave é o quadro e o alvo); um Desfazer ou outra edição que
  * mude o escolhido por fora desfaz a comparação (ela recomeça na próxima mudança).
  */
+import { Ajuste, Ajustes } from '@sistemazero/ui/kids'
 import { type JSX, type ReactNode, useState } from 'react'
 import { COPY } from '../../../core/copy'
 import {
@@ -457,6 +458,8 @@ export function PainelDesenhar({
   onEscolher,
   onConferir,
   onFala,
+  mexendo,
+  cores,
 }: {
   desenhar: DesenharDoInventor
   apoios: ApoiosDoInventor
@@ -468,6 +471,10 @@ export function PainelDesenhar({
   onEscolher: (camada: string | null, alvo: AlvoDoInventor) => void
   onConferir: () => void
   onFala: (texto: string, fixa: boolean) => void
+  /** Com o Escolher na mão entram o que está escolhido, como mudar e a comparação. */
+  mexendo: boolean
+  /** As cores da ferramenta: em cima ao desenhar, depois da comparação ao mexer. */
+  cores?: ReactNode
 }): JSX.Element {
   const { camada, grupo, alvo, jeito, proporcao } = desenhar
   const C = COPY.inventor
@@ -516,107 +523,108 @@ export function PainelDesenhar({
 
   return (
     <>
-      <div className="pin-inventor-bloco">
-        <p className="pin-faisca-rotulo">{C.escolhido}</p>
-        <p className="pin-inventor-escolhido">{escolhido}</p>
-        <fieldset className="pin-inventor-segmentos" aria-label={C.oQueMexe}>
-          {(['camada', 'grupo'] as const).map((id) => (
-            <button
-              key={id}
-              type="button"
-              className="pin-inventor-segmento"
-              aria-pressed={alvo === id}
-              onClick={() => {
-                if (id === 'grupo' && !grupo) {
-                  onFala(C.semGrupo, true)
-                  return
-                }
-                onAlvo(id)
-                if (id === 'grupo' && grupo) onFala(C.alvoGrupoFala(grupo.name), false)
-                else if (camada) onFala(C.alvoCamadaFala(camada.name), false)
-              }}
-            >
-              {C.alvo[id]}
-            </button>
-          ))}
-        </fieldset>
-      </div>
-      <div className="pin-inventor-bloco">
-        <fieldset className="pin-inventor-jeitos" aria-label={C.transformar}>
-          {(['mover', 'tamanho', 'girar', 'espelhar'] as const).map((id) => (
-            <button
-              key={id}
-              type="button"
-              className="pin-inventor-jeito"
-              aria-pressed={jeito === id}
-              onClick={() => desenhar.setJeito(id)}
-            >
-              {C.jeito[id]}
-            </button>
-          ))}
-        </fieldset>
-        <div className="pin-inventor-acoes">
-          {acoesDoJeito(jeito, proporcao).map((acao) => (
-            <button
-              key={acao}
-              type="button"
-              className="pin-construtor-mini"
-              aria-label={C.acao[acao]}
-              title={C.acao[acao]}
-              onClick={() => desenhar.aplicar(acao)}
-            >
-              <Traco d={ICONE[acao]} size={18} />
-              {acao === 'girarEsq'
-                ? C.giroCurto(-1, apoios.graus)
-                : acao === 'girarDir'
-                  ? C.giroCurto(1, apoios.graus)
-                  : jeito === 'mover'
-                    ? null
-                    : C.acao[acao]}
-            </button>
-          ))}
-        </div>
-        {jeito === 'tamanho' ? (
-          <button
-            type="button"
-            role="switch"
-            aria-checked={proporcao}
-            className="pin-construtor-mini pin-inventor-proporcao"
-            onClick={desenhar.alternarProporcao}
-          >
-            <span className="pin-inventor-caixinha" aria-hidden="true">
-              ✓
-            </span>
-            {C.manterProporcao}
-          </button>
-        ) : null}
-        <p className="pin-construtor-dica">{nota}</p>
-      </div>
-      <section className="pin-inventor-comparar" aria-label={C.comparar.titulo}>
-        <p className="pin-faisca-rotulo">{C.comparar.titulo}</p>
-        {caixa ? (
-          <div className="pin-inventor-minis">
-            <MiniDoEscolhido
-              nome={C.comparar.antes}
-              formas={[]}
-              antes={antes ?? formas}
-              caixa={caixa}
-            />
-            <MiniDoEscolhido nome={C.comparar.agora} formas={formas} antes={antes} caixa={caixa} />
+      {mexendo ? (
+        <>
+          <div className="pin-inventor-bloco">
+            <p className="pin-faisca-rotulo">{C.escolhido}</p>
+            <p className="pin-inventor-escolhido">{escolhido}</p>
+            <Ajustes colunas="linha" nome={C.oQueMexe}>
+              {(['camada', 'grupo'] as const).map((id) => (
+                <Ajuste
+                  key={id}
+                  escolhido={alvo === id}
+                  onClick={() => {
+                    if (id === 'grupo' && !grupo) {
+                      onFala(C.semGrupo, true)
+                      return
+                    }
+                    onAlvo(id)
+                    if (id === 'grupo' && grupo) onFala(C.alvoGrupoFala(grupo.name), false)
+                    else if (camada) onFala(C.alvoCamadaFala(camada.name), false)
+                  }}
+                >
+                  {C.alvo[id]}
+                </Ajuste>
+              ))}
+            </Ajustes>
           </div>
-        ) : null}
-        <p className="pin-inventor-comparar__texto" role="status">
-          {comparaTexto}
-        </p>
-        {afeta ? (
-          <div className="pin-inventor-afeta">
-            <p>{afeta}</p>
-            <button type="button" className="pin-construtor-mini" onClick={onConferir}>
-              {C.comparar.irConferir}
-            </button>
+          <div className="pin-inventor-bloco">
+            <fieldset className="pin-inventor-jeitos" aria-label={C.transformar}>
+              {(['mover', 'tamanho', 'girar', 'espelhar'] as const).map((id) => (
+                <button
+                  key={id}
+                  type="button"
+                  className="pin-inventor-jeito"
+                  aria-pressed={jeito === id}
+                  onClick={() => desenhar.setJeito(id)}
+                >
+                  {C.jeito[id]}
+                </button>
+              ))}
+            </fieldset>
+            <div className="pin-inventor-acoes">
+              {acoesDoJeito(jeito, proporcao).map((acao) => (
+                <Ajuste
+                  key={acao}
+                  aria-label={C.acao[acao]}
+                  title={C.acao[acao]}
+                  onClick={() => desenhar.aplicar(acao)}
+                >
+                  <Traco d={ICONE[acao]} size={18} />
+                  {acao === 'girarEsq' || acao === 'girarDir'
+                    ? C.giroCurto(apoios.graus)
+                    : jeito === 'mover'
+                      ? null
+                      : C.acao[acao]}
+                </Ajuste>
+              ))}
+            </div>
+            {jeito === 'tamanho' ? (
+              <Ajuste
+                role="switch"
+                aria-checked={proporcao}
+                className="pin-inventor-proporcao"
+                onClick={desenhar.alternarProporcao}
+              >
+                <span className="pin-inventor-caixinha" aria-hidden="true">
+                  ✓
+                </span>
+                {C.manterProporcao}
+              </Ajuste>
+            ) : null}
+            <p className="pin-construtor-dica">{nota}</p>
           </div>
-        ) : null}
-      </section>
+          <section className="pin-inventor-comparar" aria-label={C.comparar.titulo}>
+            <p className="pin-faisca-rotulo">{C.comparar.titulo}</p>
+            {caixa ? (
+              <div className="pin-inventor-minis">
+                <MiniDoEscolhido
+                  nome={C.comparar.antes}
+                  formas={[]}
+                  antes={antes ?? formas}
+                  caixa={caixa}
+                />
+                <MiniDoEscolhido
+                  nome={C.comparar.agora}
+                  formas={formas}
+                  antes={antes}
+                  caixa={caixa}
+                />
+              </div>
+            ) : null}
+            <p className="pin-inventor-comparar__texto" role="status">
+              {comparaTexto}
+            </p>
+            {afeta ? (
+              <div className="pin-inventor-afeta">
+                <p>{afeta}</p>
+                <Ajuste onClick={onConferir}>{C.comparar.irConferir}</Ajuste>
+              </div>
+            ) : null}
+          </section>
+        </>
+      ) : null}
+      {cores}
       <InventorCamadas
         ativa={camada?.id ?? null}
         alvo={alvo}

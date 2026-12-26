@@ -1,4 +1,4 @@
-import { AuthSplitShell } from '@/components/kids/auth-split-shell'
+import { PortaDoKids } from '@/components/kids/entrada/porta'
 import { FamiliaAccountRedirect } from '@/components/kids/familia-handoff'
 
 export const dynamic = 'force-dynamic'
@@ -14,8 +14,8 @@ export default async function GuardianInvitationMovedPage({
   searchParams: Promise<Record<string, string | string[] | undefined>>
 }) {
   return (
-    <AuthSplitShell>
+    <PortaDoKids>
       <FamiliaAccountRedirect path="/convite/responsavel" query={await searchParams} />
-    </AuthSplitShell>
+    </PortaDoKids>
   )
 }

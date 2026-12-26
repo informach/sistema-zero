@@ -182,7 +182,11 @@ await runKidsComponentBrowser(
     await page.getByRole('button', { name: 'Escolher nesta aula' }).click()
     const janela = page.getByRole('dialog').filter({ hasText: 'Meus trabalhos desta aula' })
     await janela.getByText('Meu farol').waitFor({ timeout: 60_000 })
-    await janela.getByRole('radio').first().check()
+    await janela.getByRole('button', { name: /Meu farol/ }).click()
+    await page.screenshot({
+      path: join(artifacts, 'galeria-da-aula.png'),
+      animations: 'disabled',
+    })
     await janela.getByRole('button', { name: 'Enviar (1)' }).click()
     await page.getByText('Recebido!').waitFor({ timeout: 60_000 })
     const galeria = posts.find((p) => p.path === GALERIA)
@@ -235,7 +239,11 @@ await runKidsComponentBrowser(
     await page.getByRole('button', { name: 'Escolher no Pinta' }).click()
     const sempre = page.getByRole('dialog').filter({ hasText: 'Minhas criações do Pinta' })
     await sempre.getByText('Meu dino').waitFor({ timeout: 60_000 })
-    await sempre.getByRole('radio').first().check()
+    await sempre.getByRole('button', { name: /Meu dino/ }).click()
+    await page.screenshot({
+      path: join(artifacts, 'galeria-de-sempre.png'),
+      animations: 'disabled',
+    })
     await sempre.getByRole('button', { name: 'Enviar (1)' }).click()
     await page.getByText('Recebido!').waitFor({ timeout: 60_000 })
     const lista = posts.slice(antes).find((p) => p.path === LIVRES && p.method === 'GET')

@@ -6,9 +6,29 @@
  * e o esboço do Pinta), a coluna de cada tarefa, os painéis e o rodapé com o Zappy e os atalhos.
  * Quem decide é o `useInventorScene`; a casca é a `FaiscaSceneWorkshop` com `band="inventor"`.
  */
+
 import { CREATION_VERSION_LIMITS } from '@sistemazero/core/creations/named-versions'
 import { MOLDA_TOOL_NAMES } from '@sistemazero/core/creator-tools/tool-names'
-import { type JSX, type ReactNode, useState } from 'react'
+import { ApoiosDaFerramenta } from '@sistemazero/ui/creator-presentation-controls'
+import {
+  Ajuste,
+  Ajustes,
+  Botao,
+  Campo,
+  CampoDeLista,
+  CoresDaFerramenta,
+  Interruptor,
+  LadoDaFerramenta,
+  Lista,
+  NomeDoPedaco,
+  type PaineisDaBarra,
+  PainelDaFerramenta,
+  Pedaco,
+  Selo,
+} from '@sistemazero/ui/kids'
+import { RodapeDaFerramenta } from '@sistemazero/ui/kids/galeria'
+import { Bot, Check, Gamepad2, Image as ImageIcon, Link2 } from 'lucide-react'
+import type { JSX } from 'react'
 import {
   INVENTOR_SCENE_COPY,
   type InventorTarefaId,
@@ -16,10 +36,11 @@ import {
 } from '../../../../core/faiscaSceneCopy'
 import type { MoldaSceneDocument } from '../../../../scene/document'
 import type { SceneViewportFactory } from '../../../../viewport/sceneViewportTypes'
-import type { MoldaPlatformListen, MoldaVoiceInput } from '../../../appContext'
+import type { MoldaVoiceInput } from '../../../appContext'
+import { LinhaDaParte, Passo, PecaEscolhida } from '../PecaDoModelo'
 import { type RestoreSceneProject, SceneProjectRestore } from '../SceneProjectRestore'
+import { SeloDoEstado } from '../SeloDoEstado'
 import { construtorDesenho } from './construtorScene'
-import { FAISCA_ZAPPY_SRC, FaiscaListen } from './FaiscaZappy'
 import { faiscaSwatchOf } from './faiscaScene'
 import { type MoldaFaixaPode, useMoldaFaixaPode } from './faixaNaAula'
 import {
@@ -63,11 +84,6 @@ function Line({ d, size = 20 }: { d: string; size?: number }): JSX.Element {
 }
 
 const ICON = {
-  plano: 'M3 4h5v16H3z M10 4h5v11h-5z M17 4h4v7h-4z',
-  versoes: 'M12 8v4l3 2 M3.05 11a9 9 0 1 1 .5 4 M3 4v5h5',
-  registro: 'M9 3h6v4H9z M5 5h2v16h10V5h2 M9 12h6 M9 16h4',
-  arquivo: 'M14 3H6v18h12V7z M14 3v4h4 M9 13h6 M9 17h4',
-  apoios: 'M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12 M16 4v4M10 10v4M18 16v4',
   montar: 'M12 3 3 7.5l9 4.5 9-4.5z M3 7.5v9L12 21l9-4.5v-9',
   pintar: 'M19 11 11 3 4 10l8 8z M4 10h14 M20 15s2 2.5 2 3.6a2 2 0 0 1-4 0c0-1.1 2-3.6 2-3.6z',
   animar: 'M21 12a9 9 0 1 1-3-6.7L21 8 M21 3v5h-5',
@@ -83,33 +99,12 @@ const ICON = {
   pencil: 'M4 20l1-5L16 4a2.1 2.1 0 0 1 3 3L8 18z',
 } as const
 
-const BAR = {
-  plano: 'plan',
-  versoes: 'versions',
-  registro: 'log',
-  arquivo: 'file',
-  apoios: 'supports',
-} as const
-
-/** Os botões da barra antes do "Como fazer": Plano, Versões, Registro, Arquivo e Apoios. */
-export function InventorBarTools({ kit }: { kit: InventorScene }): JSX.Element {
-  return (
-    <>
-      {(['plano', 'versoes', 'registro', 'arquivo', 'apoios'] as const).map((id) => (
-        <button
-          key={id}
-          type="button"
-          className="mld-fx-pill mld-fx-pill--barra"
-          aria-expanded={kit.painel === id}
-          onClick={() => kit.openPainel(id)}
-        >
-          <Line d={ICON[id]} size={19} />
-          {copy.bar[BAR[id]]}
-        </button>
-      ))}
-    </>
-  )
-}
+/** Os botões da barra que abrem um painel. */
+export const paineisDoInventor = (kit: InventorScene): PaineisDaBarra => ({
+  ids: ['plano', 'versoes', 'registro', 'arquivo', 'apoios'],
+  aberto: kit.painel,
+  trocar: kit.openPainel,
+})
 
 /**
  * As tarefas que a aula deixa ver (fora da aula, todas): Pintar só com cor liberada e Animar só com
@@ -125,78 +120,50 @@ export function inventorTarefasDaAula(aula: MoldaFaixaPode): readonly InventorTa
 export function InventorStageTop({ kit }: { kit: InventorScene }): JSX.Element {
   const aula = useMoldaFaixaPode()
   return (
-    <div className="mld-inv-topo">
-      <fieldset aria-label={copy.tarefas.group} className="mld-fx-seg mld-inv-tarefas">
+    <div className="mld-alto">
+      <Ajustes nome={copy.tarefas.group} juntos>
         {inventorTarefasDaAula(aula).map((id) => (
-          <button
-            key={id}
-            type="button"
-            className="mld-fx-pill"
-            aria-pressed={kit.tarefa === id}
-            onClick={() => kit.pickTarefa(id)}
-          >
+          <Ajuste key={id} escolhido={kit.tarefa === id} onClick={() => kit.pickTarefa(id)}>
             <Line d={ICON[id]} size={18} />
             {copy.tarefas[id]}
-          </button>
+          </Ajuste>
         ))}
-      </fieldset>
-      <span className="mld-fx-olhar__space" />
+      </Ajustes>
+      <span className="mld-cresce" />
       {kit.temEsbocos ? (
-        <span className="mld-inv-esboco">
-          <button
-            type="button"
-            className="mld-fx-mini"
-            aria-pressed={kit.esbocoOn}
+        <span className="mld-abre">
+          <Ajuste
+            escolhido={kit.esbocoOn}
+            desenho={<ImageIcon aria-hidden />}
             title={copy.stage.esbocoTitle}
             onClick={kit.toggleEsboco}
           >
-            <svg
-              width="18"
-              height="18"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="#6D3BF5"
-              strokeWidth={2.2}
-              strokeDasharray="3 2"
-              aria-hidden="true"
-            >
-              <rect x="3" y="7" width="18" height="10" rx="2" />
-            </svg>
             {copy.stage.esboco}
-          </button>
+          </Ajuste>
           {kit.esbocoLista ? (
-            <section aria-label={copy.stage.esbocoLista} className="mld-inv-esboco__lista">
+            <section aria-label={copy.stage.esbocoLista} className="mld-abre__lista">
               {kit.esbocoLista.length ? (
                 kit.esbocoLista.map((item) => (
-                  <button
-                    key={item.id}
-                    type="button"
-                    className="mld-fx-mini mld-fx-mini--opcao"
-                    onClick={() => kit.chooseEsboco(item.id)}
-                  >
+                  <Ajuste key={item.id} onClick={() => kit.chooseEsboco(item.id)}>
                     {item.name}
-                  </button>
+                  </Ajuste>
                 ))
               ) : (
-                <span className="mld-fx-nota">{copy.stage.esbocoVazio}</span>
+                <span className="kz-apoio">{copy.stage.esbocoVazio}</span>
               )}
-              <button type="button" className="mld-fx-mini" onClick={kit.closeEsbocoLista}>
-                {copy.panels.close}
-              </button>
+              <Ajuste onClick={kit.closeEsbocoLista}>{copy.panels.close}</Ajuste>
             </section>
           ) : null}
         </span>
       ) : null}
-      <button
-        type="button"
-        className="mld-fx-mini"
-        aria-pressed={kit.robo}
+      <Ajuste
+        escolhido={kit.robo}
+        desenho={<Bot aria-hidden />}
         title={copy.stage.roboTitle}
         onClick={kit.toggleRobo}
       >
-        <span className="mld-inv-robo" aria-hidden="true" />
         {copy.stage.robo}
-      </button>
+      </Ajuste>
     </div>
   )
 }
@@ -206,36 +173,24 @@ export function InventorViewBar({ kit }: { kit: InventorScene }): JSX.Element {
   const conferir = kit.tarefa === 'conferir'
   const rotulo = conferir ? copy.cameras.rotulo : copy.vistas.rotulo
   return (
-    <div className="mld-inv-vistas">
-      <span className="mld-inv-rotulo">{rotulo}</span>
-      <fieldset aria-label={rotulo} className="mld-inv-vistas__grupo">
+    <div className="mld-vistas">
+      <span className="kz-apoio" aria-hidden="true">
+        {rotulo}
+      </span>
+      <Ajustes nome={rotulo} colunas="linha">
         {conferir
           ? INVENTOR_CAMERAS.map((id) => (
-              <button
-                key={id}
-                type="button"
-                className="mld-inv-seg"
-                aria-pressed={kit.camera === id}
-                onClick={() => kit.pickCamera(id)}
-              >
+              <Ajuste key={id} escolhido={kit.camera === id} onClick={() => kit.pickCamera(id)}>
                 {copy.cameras[id]}
-              </button>
+              </Ajuste>
             ))
           : INVENTOR_VISTAS.map((id) => (
-              <button
-                key={id}
-                type="button"
-                className="mld-inv-seg"
-                aria-pressed={kit.vista === id}
-                onClick={() => kit.pickVista(id)}
-              >
+              <Ajuste key={id} escolhido={kit.vista === id} onClick={() => kit.pickVista(id)}>
                 {copy.vistas[id]}
-              </button>
+              </Ajuste>
             ))}
-      </fieldset>
-      <span className="mld-inv-vistas__nota">
-        {conferir ? copy.cameras.nota : copy.vistas.nota}
-      </span>
+      </Ajustes>
+      <span className="kz-apoio">{conferir ? copy.cameras.nota : copy.vistas.nota}</span>
     </div>
   )
 }
@@ -286,38 +241,6 @@ export function InventorStageLayer({
   )
 }
 
-function Switch({
-  name,
-  text,
-  on,
-  onToggle,
-}: {
-  name: string
-  text?: string
-  on: boolean
-  onToggle(): void
-}): JSX.Element {
-  return (
-    <button
-      type="button"
-      role="switch"
-      aria-checked={on}
-      className="mld-fx-switch"
-      onClick={onToggle}
-    >
-      <span className="mld-fx-switch__texto">
-        <b>{name}</b>
-        {text ? <span className="mld-fx-sub">{text}</span> : null}
-      </span>
-      <span className="mld-fx-switch__trilho" aria-hidden="true" />
-    </button>
-  )
-}
-
-function Rotulo({ children }: { children: ReactNode }): JSX.Element {
-  return <p className="mld-inv-rotulo">{children}</p>
-}
-
 /** A coluna da direita: a escolhida e o painel da tarefa. */
 export function InventorSide({
   kit,
@@ -327,80 +250,46 @@ export function InventorSide({
   document: MoldaSceneDocument
 }): JSX.Element {
   return (
-    <aside aria-label={copy.side.painel[kit.tarefa]} className="mld-fx-side mld-inv-side">
-      <Escolhida kit={kit} />
+    <LadoDaFerramenta rotulo={copy.side.painel[kit.tarefa]}>
+      <Escolhida kit={kit} document={document} />
       {kit.tarefa === 'montar' ? <Montar kit={kit} document={document} /> : null}
       {kit.tarefa === 'pintar' ? <Pintar kit={kit} document={document} /> : null}
       {kit.tarefa === 'animar' ? <Animar kit={kit} document={document} /> : null}
       {kit.tarefa === 'conferir' ? <Conferir kit={kit} /> : null}
-    </aside>
+    </LadoDaFerramenta>
   )
 }
 
-function Escolhida({ kit }: { kit: InventorScene }): JSX.Element {
+function Escolhida({
+  kit,
+  document,
+}: {
+  kit: InventorScene
+  document: MoldaSceneDocument
+}): JSX.Element {
   const node = kit.groupChosen ?? kit.piece
-  if (!node)
-    return (
-      <div className="mld-inv-escolhida">
-        <Rotulo>{copy.side.escolhida}</Rotulo>
-        <p className="mld-inv-escolhida__nome">{copy.side.nenhuma}</p>
-      </div>
-    )
+  if (!node) return <PecaEscolhida cor={null} nome={copy.side.nenhuma} />
+  const grupo = kit.groupChosen ? null : kit.parentGroup
   return (
-    <div className="mld-inv-escolhida">
-      <Rotulo>{copy.side.escolhida}</Rotulo>
-      {kit.editingName ? (
-        <form
-          className="mld-fx-linha"
-          onSubmit={(event) => {
-            event.preventDefault()
-            kit.confirmRename()
-          }}
-        >
-          <label className="mld-fx-campo">
-            <span className="sr-only">{copy.side.renameLabel}</span>
-            <input
-              type="text"
-              name="pieceName"
-              value={kit.draft}
-              maxLength={48}
-              // biome-ignore lint/a11y/noAutofocus: o campo abre pelo lápis, para escrever já
-              autoFocus
-              onChange={(event) => kit.setDraft(event.target.value)}
-              onKeyDown={(event) => {
-                if (event.key === 'Escape') {
-                  event.stopPropagation()
-                  kit.cancelRename()
-                }
-              }}
-            />
-          </label>
-          <button type="submit" className="mld-fx-mini">
-            {copy.side.renameOk}
-          </button>
-        </form>
-      ) : (
-        <p className="mld-inv-escolhida__nome">
-          <span>
-            {node.name}
-            {!kit.groupChosen && kit.parentGroup
-              ? ` · ${copy.side.grupo(kit.parentGroup.name)}`
-              : ''}
-            {kit.groupChosen ? ` · ${copy.side.grupo(kit.groupChosen.name)}` : ''}
-          </span>
-          <button
-            type="button"
-            className="mld-fx-lapis"
-            aria-label={copy.side.rename}
-            onClick={kit.startRename}
-          >
-            <Line d={ICON.pencil} size={16} />
-          </button>
-        </p>
-      )}
-      {kit.onde ? <p className="mld-inv-onde">{kit.onde}</p> : null}
-      {kit.relacao ? <p className="mld-inv-relacao">{kit.relacao}</p> : null}
-    </div>
+    <PecaEscolhida
+      cor={kit.groupChosen ? null : (faiscaSwatchOf(document, node.id) ?? null)}
+      nome={kit.groupChosen ? copy.side.grupo(node.name) : node.name}
+      onde={[grupo ? copy.side.grupo(grupo.name) : null, kit.onde].filter(Boolean).join(' · ')}
+      mudarNome={{
+        rotulo: copy.side.rename,
+        campo: copy.side.renameLabel,
+        guardar: copy.side.renameOk,
+        aberto: kit.editingName,
+        valor: kit.draft,
+        limite: 48,
+        abrir: kit.startRename,
+        escrever: kit.setDraft,
+        confirmar: kit.confirmRename,
+        desistir: kit.cancelRename,
+      }}
+    >
+      {kit.relacao ? <p className="mld-peca__onde kz-apoio">{kit.relacao}</p> : null}
+    </PecaEscolhida>
   )
 }
 
@@ -427,26 +316,41 @@ function Montar({
   // Na aula, o espelho de montagem só com `model.mirror` liberado e mover, girar e tamanho só com
   // `model.pieces` (peças trancadas: os jeitos SOMEM, como o trilho).
   const aula = useMoldaFaixaPode()
-  return (
+  const mexer = (
     <>
       {aula.pecas ? (
         <MontarJeitos kit={kit} teclas={teclas} nota={nota} espelho={aula.pode('model.mirror')} />
       ) : null}
-      <div className="mld-inv-comparar">
-        <Rotulo>{copy.side.comparar}</Rotulo>
-        <p role="status" className="mld-inv-comparar__texto">
+      <div className="mld-caixa">
+        <NomeDoPedaco>{copy.side.comparar}</NomeDoPedaco>
+        <p role="status" className="kz-apoio">
           {kit.comparacao}
         </p>
         {kit.mudouAlgo ? (
-          <div className="mld-inv-afeta">
-            <p className="mld-inv-afeta__texto">{copy.side.afeta(kit.velhas)}</p>
-            <button type="button" className="mld-fx-mini" onClick={kit.irConferir}>
-              {copy.side.irConferir}
-            </button>
-          </div>
+          <>
+            <p className="kz-apoio">{copy.side.afeta(kit.velhas)}</p>
+            <Ajuste onClick={kit.irConferir}>{copy.side.irConferir}</Ajuste>
+          </>
         ) : null}
       </div>
-      <Partes kit={kit} document={document} />
+    </>
+  )
+  // Do Arquiteto em diante a coluna tem mais pedaços do que cabe na tela: eles abrem e fecham.
+  return teclas ? (
+    <>
+      <Pedaco nome={copy.side.mexer} abre chamado={kit.jeito}>
+        {mexer}
+      </Pedaco>
+      <Pedaco nome={copy.side.partes} abre>
+        <Partes kit={kit} document={document} />
+      </Pedaco>
+    </>
+  ) : (
+    <>
+      {mexer}
+      <Pedaco nome={copy.side.partes}>
+        <Partes kit={kit} document={document} />
+      </Pedaco>
     </>
   )
 }
@@ -466,37 +370,31 @@ function MontarJeitos({
 }): JSX.Element {
   return (
     <>
-      <fieldset aria-label={copy.side.jeitos} className="mld-fx-jeitos mld-fx-jeitos--4">
+      <Ajustes nome={copy.side.jeitos} colunas={4}>
         {INVENTOR_JEITOS.filter((id) => id !== 'espelho' || espelho).map((id) => (
-          <button
-            key={id}
-            type="button"
-            className="mld-fx-jeito"
-            aria-pressed={kit.jeito === id}
-            onClick={() => kit.pickJeito(id)}
-          >
+          <Ajuste key={id} escolhido={kit.jeito === id} onClick={() => kit.pickJeito(id)}>
             {teclas && id !== 'espelho'
               ? MOLDA_TOOL_NAMES[JEITO_TOOL[id]].nome
               : copy.side.jeito[id]}
             {teclas && id !== 'espelho' ? (
-              <span className="mld-arq-tecla" aria-hidden="true">
+              <span className="mld-tecla" aria-hidden="true">
                 {MOLDA_TOOL_NAMES[JEITO_TOOL[id]].tecla}
               </span>
             ) : null}
-          </button>
+          </Ajuste>
         ))}
-      </fieldset>
+      </Ajustes>
       {kit.jeito === 'mover' ? (
-        <div className="mld-fx-grade2">
+        <Ajustes colunas={2}>
           {INVENTOR_MOVER.map((id) => (
-            <button key={id} type="button" className="mld-fx-mini" onClick={() => kit.mover(id)}>
+            <Ajuste key={id} onClick={() => kit.mover(id)}>
               {copy.side.mover[id]}
-            </button>
+            </Ajuste>
           ))}
-        </div>
+        </Ajustes>
       ) : null}
       {kit.jeito === 'girar' ? (
-        <div className="mld-fx-grade2">
+        <Ajustes colunas={2}>
           {(
             [
               ['menos', 2],
@@ -507,67 +405,55 @@ function MontarJeitos({
           ).map(([sentido, oitavos]) => {
             const fracao = kit.apoios.graus ? `${oitavos * 45}°` : oitavos === 1 ? '⅛' : '¼'
             return (
-              <button
+              <Ajuste
                 key={`${sentido}${oitavos}`}
-                type="button"
-                className="mld-fx-mini"
                 aria-label={copy.side.girar.rotulo(sentido, fracao)}
                 onClick={() => kit.girar(sentido, oitavos)}
               >
                 {copy.side.girar[sentido](fracao)}
-              </button>
+              </Ajuste>
             )
           })}
-        </div>
+        </Ajustes>
       ) : null}
       {kit.jeito === 'tamanho' ? (
-        <div className="mld-inv-medidas">
+        <div className="kz-pedaco">
           {INVENTOR_MEDIDAS.map((id) => {
             const nome = copy.side.medidas[id]
             const valor = kit.medidas ? meioEmMeio(kit.medidas[id]) : '0'
             return (
-              <div key={id} className="mld-inv-medida">
-                <span className="mld-inv-medida__nome">{nome}</span>
-                <button
-                  type="button"
-                  className="mld-fx-mini mld-inv-quadrado"
-                  aria-label={copy.side.menor(nome)}
-                  onClick={() => kit.medir(id, false)}
-                >
-                  <Line d={ICON.minus} size={16} />
-                </button>
-                <b className="mld-inv-medida__valor">{valor}</b>
-                <button
-                  type="button"
-                  className="mld-fx-mini mld-inv-quadrado"
-                  aria-label={copy.side.maior(nome)}
-                  onClick={() => kit.medir(id, true)}
-                >
-                  <Line d={ICON.plus} size={16} />
-                </button>
-              </div>
+              <Passo
+                key={id}
+                nome={nome}
+                valor={valor}
+                menos={copy.side.menor(nome)}
+                mais={copy.side.maior(nome)}
+                onMudar={(aumenta) => kit.medir(id, aumenta)}
+              />
             )
           })}
-          <button
-            type="button"
-            className="mld-fx-mini mld-inv-marca"
-            aria-pressed={kit.proporcao}
+          <Ajuste
+            escolhido={kit.proporcao}
+            desenho={<Link2 aria-hidden />}
             onClick={kit.toggleProporcao}
           >
-            <span className="mld-inv-marca__caixa" aria-hidden="true">
-              ✓
-            </span>
             {copy.side.proporcao}
-          </button>
+          </Ajuste>
         </div>
       ) : null}
       {kit.jeito === 'espelho' ? (
         <>
-          <Switch name={copy.side.espelho} on={kit.espelho} onToggle={kit.toggleEspelho} />
-          <span className="mld-fx-nota">{kit.par ? copy.side.par(kit.par) : copy.side.semPar}</span>
+          <Lista>
+            <Interruptor
+              nome={copy.side.espelho}
+              ligado={kit.espelho}
+              onMudar={kit.toggleEspelho}
+            />
+          </Lista>
+          <span className="kz-apoio">{kit.par ? copy.side.par(kit.par) : copy.side.semPar}</span>
         </>
       ) : null}
-      <p className="mld-fx-nota">{nota}</p>
+      <p className="kz-apoio">{nota}</p>
     </>
   )
 }
@@ -583,120 +469,74 @@ function Partes({
   const loose = document.nodes.filter((node) => node.kind === 'mesh' && node.parentId === null)
   const chosen = new Set(kit.groupChosen ? [kit.groupChosen.id] : kit.pieceId ? [kit.pieceId] : [])
   const row = (node: (typeof document.nodes)[number], dentro: boolean) => (
-    <li
-      key={node.id}
-      className="mld-fx-parte"
-      data-dentro={dentro || undefined}
-      data-on={chosen.has(node.id) || undefined}
-    >
-      <button
-        type="button"
-        className="mld-fx-parte__nome"
-        aria-pressed={chosen.has(node.id)}
-        data-escondida={node.hidden || undefined}
-        onClick={() => kit.pick(node.id)}
-      >
-        <span
-          className="mld-fx-parte__cor"
-          style={{ background: faiscaSwatchOf(document, node.id) ?? '#C4D5EA' }}
-        />
-        <b>{node.name}</b>
-      </button>
-      <button
-        type="button"
-        className="mld-fx-parte__botao"
-        aria-pressed={node.hidden}
-        aria-label={copy.side.olho(node.hidden, node.name)}
-        onClick={() => kit.flag(node.id, 'hidden')}
-      >
-        <Line d={node.hidden ? ICON.eyeOff : ICON.eye} size={18} />
-      </button>
-      <button
-        type="button"
-        className="mld-fx-parte__botao"
-        aria-pressed={node.locked}
-        data-travada={node.locked || undefined}
-        aria-label={copy.side.cadeado(node.locked, node.name)}
-        onClick={() => kit.flag(node.id, 'locked')}
-      >
-        <Line d={node.locked ? ICON.lock : ICON.unlock} size={18} />
-      </button>
+    <li key={node.id}>
+      <LinhaDaParte
+        nome={node.name}
+        cor={faiscaSwatchOf(document, node.id) ?? '#C4D5EA'}
+        escolhida={chosen.has(node.id)}
+        dentro={dentro}
+        escondida={node.hidden}
+        travada={node.locked}
+        esconder={{
+          rotulo: copy.side.olho(node.hidden, node.name),
+          onClick: () => kit.flag(node.id, 'hidden'),
+        }}
+        travar={{
+          rotulo: copy.side.cadeado(node.locked, node.name),
+          onClick: () => kit.flag(node.id, 'locked'),
+        }}
+        onEscolher={() => kit.pick(node.id)}
+      />
     </li>
   )
   const solta = kit.piece && !kit.parentGroup && !kit.groupChosen
   return (
-    <div className="mld-fx-partes">
-      <Rotulo>{copy.side.partes}</Rotulo>
-      <ul className="mld-fx-partes__lista">
+    <>
+      <ul className="mld-lista">
         {groups.map((group) => {
           const itens = document.nodes.filter(
             (node) => node.parentId === group.id && node.kind === 'mesh',
           )
           return (
-            <li key={group.id} className="mld-fx-partes__grupo">
-              <div className="mld-fx-parte" data-on={chosen.has(group.id) || undefined}>
-                <button
-                  type="button"
-                  className="mld-fx-parte__nome"
-                  aria-pressed={chosen.has(group.id)}
-                  data-escondida={group.hidden || undefined}
-                  onClick={() => kit.pick(group.id)}
-                >
-                  <b>{copy.side.grupoLinha(group.name, itens.length)}</b>
-                </button>
-                {solta ? (
-                  <button
-                    type="button"
-                    className="mld-fx-mini"
-                    onClick={() => kit.porNoGrupo(group.id)}
-                  >
-                    {copy.side.porNoGrupo(group.name)}
-                  </button>
-                ) : null}
-                <button
-                  type="button"
-                  className="mld-fx-parte__botao"
-                  aria-pressed={group.hidden}
-                  aria-label={copy.side.olhoGrupo(group.hidden, group.name)}
-                  onClick={() => kit.flag(group.id, 'hidden')}
-                >
-                  <Line d={group.hidden ? ICON.eyeOff : ICON.eye} size={18} />
-                </button>
-                <button
-                  type="button"
-                  className="mld-fx-parte__botao"
-                  aria-pressed={group.locked}
-                  data-travada={group.locked || undefined}
-                  aria-label={copy.side.cadeadoGrupo(group.locked, group.name)}
-                  onClick={() => kit.flag(group.id, 'locked')}
-                >
-                  <Line d={group.locked ? ICON.lock : ICON.unlock} size={18} />
-                </button>
-              </div>
-              <ul className="mld-fx-partes__lista">{itens.map((node) => row(node, true))}</ul>
+            <li key={group.id}>
+              <LinhaDaParte
+                nome={copy.side.grupoLinha(group.name, itens.length)}
+                escolhida={chosen.has(group.id)}
+                escondida={group.hidden}
+                travada={group.locked}
+                esconder={{
+                  rotulo: copy.side.olhoGrupo(group.hidden, group.name),
+                  onClick: () => kit.flag(group.id, 'hidden'),
+                }}
+                travar={{
+                  rotulo: copy.side.cadeadoGrupo(group.locked, group.name),
+                  onClick: () => kit.flag(group.id, 'locked'),
+                }}
+                onEscolher={() => kit.pick(group.id)}
+              />
+              {solta ? (
+                <Ajuste onClick={() => kit.porNoGrupo(group.id)}>
+                  {copy.side.porNoGrupo(group.name)}
+                </Ajuste>
+              ) : null}
+              <ul className="mld-lista">{itens.map((node) => row(node, true))}</ul>
             </li>
           )
         })}
         {loose.map((node) => row(node, false))}
       </ul>
-      <div className="mld-fx-grade2">
-        {solta ? (
-          <button type="button" className="mld-fx-mini" onClick={kit.novoGrupo}>
-            {copy.side.novoGrupo}
-          </button>
-        ) : null}
+      <Ajustes colunas={2}>
+        {solta ? <Ajuste onClick={kit.novoGrupo}>{copy.side.novoGrupo}</Ajuste> : null}
         {kit.piece && kit.parentGroup && !kit.groupChosen ? (
-          <button type="button" className="mld-fx-mini" onClick={kit.tirarDoGrupo}>
-            {copy.side.tirarDoGrupo}
-          </button>
+          <Ajuste onClick={kit.tirarDoGrupo}>{copy.side.tirarDoGrupo}</Ajuste>
         ) : null}
         {kit.piece || kit.groupChosen ? (
-          <button type="button" className="mld-fx-mini mld-inv-tirar" onClick={kit.remove}>
+          <Ajuste tirar onClick={kit.remove}>
             {copy.side.tirar}
-          </button>
+          </Ajuste>
         ) : null}
-      </div>
-    </div>
+      </Ajustes>
+    </>
   )
 }
 
@@ -710,58 +550,44 @@ function Pintar({
   const cores = kit.pieceId ? inventorCoresDa(document, kit.pieceId) : null
   const atual = kit.pintarAlvo === 'topo' ? cores?.topo : cores?.peca
   const brilho = kit.pieceId ? inventorBrilho(document, kit.pieceId) : null
-  const amostra = (cor: { name: string; hex: string }) => (
-    <button
-      key={`${cor.hex}${cor.name}`}
-      type="button"
-      className="mld-inv-cor"
-      aria-label={cor.name}
-      aria-pressed={atual === cor.hex}
-      style={{ background: cor.hex }}
-      onClick={() => kit.pintar(cor.hex, cor.name)}
+  const amostras = (lista: readonly { name: string; hex: string }[], nome: string) => (
+    <CoresDaFerramenta
+      nome={nome}
+      colunas={6}
+      cores={lista.map((cor) => ({ id: `${cor.hex}${cor.name}`, nome: cor.name, hex: cor.hex }))}
+      escolhida={
+        lista.filter((cor) => cor.hex === atual).map((cor) => `${cor.hex}${cor.name}`)[0] ?? null
+      }
+      onCor={(id) => {
+        const cor = lista.find((item) => `${item.hex}${item.name}` === id)
+        if (cor) kit.pintar(cor.hex, cor.name)
+      }}
     />
   )
   return (
     <>
-      <fieldset aria-label={copy.side.pintarAlvo} className="mld-inv-duplo">
+      <Ajustes nome={copy.side.pintarAlvo} colunas={2}>
         {(['peca', 'topo'] as const).map((id) => (
-          <button
-            key={id}
-            type="button"
-            className="mld-inv-seg"
-            aria-pressed={kit.pintarAlvo === id}
-            onClick={() => kit.setPintarAlvo(id)}
-          >
+          <Ajuste key={id} escolhido={kit.pintarAlvo === id} onClick={() => kit.setPintarAlvo(id)}>
             {id === 'peca' ? copy.side.pintarPeca : copy.side.pintarTopo}
-          </button>
+          </Ajuste>
         ))}
-      </fieldset>
-      <Rotulo>{copy.side.cores}</Rotulo>
-      <fieldset aria-label={copy.side.cores} className="mld-inv-cores">
-        {INVENTOR_COLORS.map(amostra)}
-      </fieldset>
-      <Rotulo>
-        {copy.side.coresProjeto}{' '}
-        <span className="mld-inv-rotulo__nota">{copy.side.coresProjetoNota}</span>
-      </Rotulo>
-      <fieldset aria-label={copy.side.coresProjeto} className="mld-inv-cores">
-        {INVENTOR_PROJECT_COLORS.map(amostra)}
-      </fieldset>
-      <Rotulo>{copy.side.acabamento}</Rotulo>
-      <fieldset aria-label={copy.side.acabamento} className="mld-inv-duplo">
+      </Ajustes>
+      <NomeDoPedaco>{copy.side.cores}</NomeDoPedaco>
+      {amostras(INVENTOR_COLORS, copy.side.cores)}
+      <NomeDoPedaco>
+        {copy.side.coresProjeto} <span className="kz-apoio">{copy.side.coresProjetoNota}</span>
+      </NomeDoPedaco>
+      {amostras(INVENTOR_PROJECT_COLORS, copy.side.coresProjeto)}
+      <NomeDoPedaco>{copy.side.acabamento}</NomeDoPedaco>
+      <Ajustes nome={copy.side.acabamento} colunas={2}>
         {([false, true] as const).map((on) => (
-          <button
-            key={String(on)}
-            type="button"
-            className="mld-inv-seg"
-            aria-pressed={brilho === on}
-            onClick={() => kit.acabamento(on)}
-          >
+          <Ajuste key={String(on)} escolhido={brilho === on} onClick={() => kit.acabamento(on)}>
             {on ? copy.side.brilho : copy.side.fosco}
-          </button>
+          </Ajuste>
         ))}
-      </fieldset>
-      <p className="mld-fx-nota">{copy.side.pintarNota}</p>
+      </Ajustes>
+      <p className="kz-apoio">{copy.side.pintarNota}</p>
     </>
   )
 }
@@ -802,138 +628,133 @@ function Animar({
   })
   return (
     <>
-      <Rotulo>{copy.side.movimentoPara(kit.piece?.name ?? 'a peça')}</Rotulo>
-      <fieldset
-        aria-label={copy.side.movimentoPara(kit.piece?.name ?? 'a peça')}
-        className="mld-fx-grade2"
-      >
+      <NomeDoPedaco>{copy.side.movimentoPara(kit.piece?.name ?? 'a peça')}</NomeDoPedaco>
+      <Ajustes nome={copy.side.movimentoPara(kit.piece?.name ?? 'a peça')} colunas={2}>
         {INVENTOR_MOVIMENTOS.map((id) => (
-          <button
-            key={id}
-            type="button"
-            className="mld-fx-mini"
-            aria-pressed={atual === id}
-            onClick={() => kit.setMovimento(id)}
-          >
+          <Ajuste key={id} escolhido={atual === id} onClick={() => kit.setMovimento(id)}>
             {copy.side.movimentos[id]}
-          </button>
+          </Ajuste>
         ))}
-      </fieldset>
+      </Ajustes>
       {kit.movimento ? (
         <>
-          <Rotulo>{copy.side.velocidade}</Rotulo>
-          <div className="mld-inv-medida">
-            <button
-              type="button"
-              className="mld-fx-mini mld-inv-quadrado"
-              aria-label={copy.side.devagar}
-              onClick={() => kit.mudarVelocidade(-1)}
-            >
-              <Line d={ICON.minus} size={16} />
-            </button>
-            <b className="mld-inv-medida__valor mld-inv-vel">{velTexto}</b>
-            <button
-              type="button"
-              className="mld-fx-mini mld-inv-quadrado"
-              aria-label={copy.side.rapido}
-              onClick={() => kit.mudarVelocidade(1)}
-            >
-              <Line d={ICON.plus} size={16} />
-            </button>
-          </div>
+          <NomeDoPedaco>{copy.side.velocidade}</NomeDoPedaco>
+          <Passo
+            valor={velTexto}
+            menos={copy.side.devagar}
+            mais={copy.side.rapido}
+            onMudar={(aumenta) => kit.mudarVelocidade(aumenta ? 1 : -1)}
+          />
         </>
       ) : null}
-      <button
-        type="button"
-        className="mld-fx-azul mld-inv-tocar"
-        aria-pressed={kit.tocando}
-        onClick={kit.tocar}
-      >
+      <Botao papel="projeto" aria-pressed={kit.tocando} onClick={kit.tocar}>
         {kit.tocando
           ? copy.side.parar
           : kit.apoios.menosMov
             ? copy.side.umPasso
             : copy.side.verMexer}
-      </button>
-      <div className="mld-inv-comparar">
-        <Rotulo>{copy.side.oQueMexe}</Rotulo>
-        <ul className="mld-inv-lista">
+      </Botao>
+      <div className="kz-pedaco">
+        <NomeDoPedaco>{copy.side.oQueMexe}</NomeDoPedaco>
+        <ul className="mld-lista">
           {(resumo.length ? resumo : [copy.side.nadaMexe]).map((linha) => (
             <li key={linha}>{linha}</li>
           ))}
         </ul>
       </div>
-      <p className="mld-fx-nota">{copy.side.animarNota}</p>
+      <p className="kz-apoio">{copy.side.animarNota}</p>
     </>
   )
 }
 
-function Conferir({ kit }: { kit: InventorScene }): JSX.Element {
+function Conferir({
+  kit,
+  abre = false,
+}: {
+  kit: InventorScene
+  /** Do Arquiteto em diante, cada conferência abre e fecha. */
+  abre?: boolean
+}): JSX.Element {
   const c = copy.conferir
   return (
     <>
-      <div className="mld-inv-escolhida">
-        <Rotulo>{c.titulo}</Rotulo>
-        <p className="mld-fx-nota">{c.nota}</p>
-      </div>
-      {kit.conferencias.map((item) => (
-        <section
-          key={item.id}
-          aria-label={c.titulos[item.id]}
-          className="mld-inv-cartao"
-          data-estado={item.estado}
-        >
-          <div className="mld-fx-linha">
-            <b className="mld-inv-cartao__titulo">{c.titulos[item.id]}</b>
-            <span className="mld-inv-chip" data-estado={item.estado}>
-              {c.estados[item.estado]}
-            </span>
-          </div>
-          {item.hipotese ? (
-            <p className="mld-inv-cartao__hip">{c.hipotese(item.hipotese)}</p>
-          ) : null}
-          <p className="mld-inv-cartao__texto">{item.texto}</p>
-          <div className="mld-fx-linha mld-inv-quebra">
-            {item.id === 'contato' ? (
-              <button
-                type="button"
-                className="mld-fx-mini"
-                aria-pressed={kit.semContato}
-                disabled={!kit.quemNome}
-                title={c.contatoTitulo}
-                onClick={kit.toggleContato}
+      {abre ? null : (
+        <Pedaco nome={c.titulo}>
+          <p className="kz-apoio">{c.nota}</p>
+        </Pedaco>
+      )}
+      {kit.conferencias.map((item) => {
+        const selo = (
+          <SeloDoEstado key={item.id} estado={item.estado}>
+            {c.estados[item.estado]}
+          </SeloDoEstado>
+        )
+        const conferencia = (
+          <>
+            {item.hipotese ? <p className="kz-apoio">{c.hipotese(item.hipotese)}</p> : null}
+            <p className="kz-apoio">{item.texto}</p>
+            <Ajustes colunas="linha">
+              {item.id === 'contato' ? (
+                <Ajuste
+                  escolhido={kit.semContato}
+                  disabled={!kit.quemNome}
+                  title={c.contatoTitulo}
+                  onClick={kit.toggleContato}
+                >
+                  {kit.quemNome ? c.contatoAcao(kit.quemNome) : c.contatoEscolha}
+                </Ajuste>
+              ) : null}
+              <Ajuste
+                escolhido={item.estado === 'conferido'}
+                desenho={<Check aria-hidden />}
+                onClick={() => kit.marcar(item.id)}
               >
-                {kit.quemNome ? c.contatoAcao(kit.quemNome) : c.contatoEscolha}
-              </button>
-            ) : null}
-            <button
-              type="button"
-              className="mld-fx-mini mld-inv-conferi"
-              aria-pressed={item.estado === 'conferido'}
-              onClick={() => kit.marcar(item.id)}
-            >
-              {c.botao[item.estado]}
-            </button>
-          </div>
-        </section>
-      ))}
-      <p className="mld-fx-nota">
-        {kit.peso.status === 'ok'
-          ? c.peso(kit.peso.kb, kit.peso.cabe)
-          : kit.peso.status === 'falhou'
-            ? c.pesoFalhou
-            : c.pesoMedindo}
-      </p>
-      <button
-        type="button"
-        className="mld-inv-usar"
-        aria-disabled={!kit.todasConferidas}
-        aria-busy={kit.usando}
-        onClick={kit.usarNoJogo}
-      >
-        {c.usar}
-      </button>
+                {c.botao[item.estado]}
+              </Ajuste>
+            </Ajustes>
+          </>
+        )
+        return abre ? (
+          <Pedaco key={item.id} nome={c.titulos[item.id]} abre selo={selo}>
+            {conferencia}
+          </Pedaco>
+        ) : (
+          <section key={item.id} aria-label={c.titulos[item.id]} className="mld-caixa">
+            <div className="kz-linha">
+              <b className="mld-cresce">{c.titulos[item.id]}</b>
+              {selo}
+            </div>
+            {conferencia}
+          </section>
+        )
+      })}
+      <Pedaco nome={c.usar} escrito={false} abre={abre} aberto>
+        <p className="kz-apoio">
+          {kit.peso.status === 'ok'
+            ? c.peso(kit.peso.kb, kit.peso.cabe)
+            : kit.peso.status === 'falhou'
+              ? c.pesoFalhou
+              : c.pesoMedindo}
+        </p>
+        <UsarNoJogo kit={kit} nome={c.usar} />
+      </Pedaco>
     </>
+  )
+}
+
+/** Só com tudo conferido o modelo vai; antes disso o botão diz o que falta. */
+function UsarNoJogo({ kit, nome }: { kit: InventorScene; nome: string }): JSX.Element {
+  return (
+    <Botao
+      papel="projeto"
+      cheio
+      icone={Gamepad2}
+      aria-disabled={!kit.todasConferidas || undefined}
+      aria-busy={kit.usando}
+      onClick={kit.usarNoJogo}
+    >
+      {nome}
+    </Botao>
   )
 }
 
@@ -953,39 +774,6 @@ const horaDe = (time: number) => {
   return date.toDateString() === new Date().toDateString()
     ? copy.panels.versoes.hoje(hora)
     : `${String(date.getDate()).padStart(2, '0')}/${String(date.getMonth() + 1).padStart(2, '0')}, ${hora}`
-}
-
-function Painel({
-  label,
-  title,
-  extra,
-  children,
-  onClose,
-  className,
-}: {
-  label: string
-  title: string
-  extra?: ReactNode
-  children: ReactNode
-  onClose(): void
-  className?: string
-}): JSX.Element {
-  return (
-    <section
-      role="dialog"
-      aria-label={label}
-      className={`mld-fx-carta2 mld-inv-painel ${className ?? ''}`}
-    >
-      <div className="mld-fx-carta2__alto">
-        <h2 className="mld-fx-carta2__titulo">{title}</h2>
-        {extra}
-        <button type="button" className="mld-fx-mini" onClick={onClose}>
-          {copy.panels.close}
-        </button>
-      </div>
-      {children}
-    </section>
-  )
 }
 
 /** O desenho pequeno de frente ou de cima de um documento (as versões lado a lado). */
@@ -1070,7 +858,6 @@ function Desenho({
 export function InventorDialogs({
   kit,
   document,
-  platformSupports,
   voice,
   authorNickname,
   onRestore,
@@ -1078,7 +865,6 @@ export function InventorDialogs({
 }: {
   kit: InventorScene
   document: MoldaSceneDocument
-  platformSupports?: ReactNode
   voice?: MoldaVoiceInput
   authorNickname?: string | null
   onRestore?: RestoreSceneProject
@@ -1090,15 +876,14 @@ export function InventorDialogs({
   if (kit.painel === 'plano') {
     const feitas = kit.plano.filter((part) => part.state === 'feito').length
     return (
-      <Painel
-        label={p.plano.titulo}
-        title={p.plano.titulo}
-        className="mld-inv-painel--plano"
-        onClose={kit.closePainel}
-        extra={<span className="mld-inv-chip">{p.plano.resumo(feitas, kit.plano.length)}</span>}
+      <PainelDaFerramenta
+        titulo={p.plano.titulo}
+        largo
+        onFechar={kit.closePainel}
+        selo={<Selo>{p.plano.resumo(feitas, kit.plano.length)}</Selo>}
       >
-        <p className="mld-fx-nota">{kit.planFromHost ? p.plano.nota : p.plano.notaPropria}</p>
-        <ol className="mld-inv-plano">
+        <p className="kz-apoio">{kit.planFromHost ? p.plano.nota : p.plano.notaPropria}</p>
+        <ol className="mld-lista">
           {kit.plano.map((part) => {
             const dep = part.dependsOn
               ? kit.plano.find((entry) => entry.id === part.dependsOn)
@@ -1106,105 +891,83 @@ export function InventorDialogs({
             const espera = dep && dep.state !== 'feito' && part.state !== 'feito'
             const estado = p.plano.estados[part.state]
             return (
-              <li key={part.id} className="mld-inv-parte">
-                <div className="mld-fx-linha">
-                  <b className="mld-inv-parte__nome">{part.name}</b>
-                  <button
-                    type="button"
-                    className="mld-inv-estado"
+              <li key={part.id} className="mld-caixa">
+                <div className="kz-linha">
+                  <b className="mld-cresce">{part.name}</b>
+                  <Ajuste
                     data-estado={part.state}
+                    desenho={part.state === 'feito' ? <Check aria-hidden /> : undefined}
                     aria-label={p.plano.avancar(part.name, estado)}
                     onClick={() => kit.avancarParte(part.id)}
                   >
                     {estado}
-                  </button>
+                  </Ajuste>
                 </div>
                 {dep ? (
-                  <span className="mld-inv-parte__dep" data-espera={espera || undefined}>
+                  <span className="kz-apoio" data-espera={espera || undefined}>
                     {espera ? p.plano.espera(dep.name) : p.plano.depende(dep.name)}
                   </span>
                 ) : null}
-                <span className="mld-fx-sub">{p.plano.comoConfiro(part.check)}</span>
-                <div className="mld-fx-linha">
-                  <span className="mld-fx-sub mld-inv-cresce">
-                    {part.state === 'feito' && part.took
+                <span className="kz-apoio">{p.plano.comoConfiro(part.check)}</span>
+                {part.state !== 'feito' ? (
+                  <Passo
+                    nome={p.plano.estimei(part.estimate)}
+                    menos={p.plano.menos}
+                    mais={p.plano.mais}
+                    onMudar={(aumenta) => kit.estimar(part.id, aumenta ? 1 : -1)}
+                  />
+                ) : (
+                  <span className="kz-apoio">
+                    {part.took
                       ? p.plano.levou(part.estimate, part.took)
                       : p.plano.estimei(part.estimate)}
                   </span>
-                  {part.state !== 'feito' ? (
-                    <>
-                      <button
-                        type="button"
-                        className="mld-fx-mini mld-inv-quadrado"
-                        aria-label={p.plano.menos}
-                        onClick={() => kit.estimar(part.id, -1)}
-                      >
-                        −
-                      </button>
-                      <button
-                        type="button"
-                        className="mld-fx-mini mld-inv-quadrado"
-                        aria-label={p.plano.mais}
-                        onClick={() => kit.estimar(part.id, 1)}
-                      >
-                        +
-                      </button>
-                    </>
-                  ) : null}
-                </div>
+                )}
               </li>
             )
           })}
         </ol>
         <form
-          className="mld-inv-form"
+          className="mld-caixa"
           onSubmit={(event) => {
             event.preventDefault()
             kit.porNoPlano()
           }}
         >
-          <label className="mld-fx-campo">
-            <span className="sr-only">{p.plano.nova}</span>
-            <input
-              type="text"
-              name="parte"
-              value={kit.novaParte}
-              maxLength={48}
-              placeholder={p.plano.nova}
-              onChange={(event) => kit.setNovaParte(event.target.value)}
-            />
-          </label>
-          <label className="mld-fx-campo">
-            <span className="sr-only">{p.plano.como}</span>
-            <input
-              type="text"
-              name="como"
-              value={kit.novaComo}
-              maxLength={80}
-              placeholder={p.plano.como}
-              onChange={(event) => kit.setNovaComo(event.target.value)}
-            />
-          </label>
-          <label className="mld-inv-select">
-            <span className="mld-fx-sub">{p.plano.dependeDe}</span>
-            <select
-              name="dependeDe"
-              value={kit.novaDepende}
-              onChange={(event) => kit.setNovaDepende(event.target.value)}
-            >
-              <option value="">{kit.plano.at(-1)?.name ?? p.plano.nenhuma}</option>
-              {kit.plano.slice(0, -1).map((part) => (
-                <option key={part.id} value={part.id}>
-                  {part.name}
-                </option>
-              ))}
-            </select>
-          </label>
-          <button type="submit" className="mld-fx-azul">
+          <Campo
+            rotulo={p.plano.nova}
+            name="parte"
+            value={kit.novaParte}
+            maxLength={48}
+            placeholder={p.plano.nova}
+            onChange={(event) => kit.setNovaParte(event.target.value)}
+          />
+          <Campo
+            rotulo={p.plano.como}
+            name="como"
+            value={kit.novaComo}
+            maxLength={80}
+            placeholder={p.plano.como}
+            onChange={(event) => kit.setNovaComo(event.target.value)}
+          />
+          <CampoDeLista
+            rotulo={p.plano.dependeDe}
+            name="dependeDe"
+            value={kit.novaDepende}
+            onChange={(event) => kit.setNovaDepende(event.target.value)}
+          >
+            <option value="">{kit.plano.at(-1)?.name ?? p.plano.nenhuma}</option>
+            {kit.plano.slice(0, -1).map((part) => (
+              <option key={part.id} value={part.id}>
+                {part.name}
+              </option>
+            ))}
+          </CampoDeLista>
+          <Botao type="submit" papel="projeto">
             {p.plano.por}
-          </button>
+          </Botao>
         </form>
-      </Painel>
+      </PainelDaFerramenta>
     )
   }
   if (kit.painel === 'versoes') {
@@ -1218,18 +981,13 @@ export function InventorDialogs({
       return version ? { ...document, ...version.snapshot } : document
     }
     return (
-      <Painel
-        label={p.versoes.titulo}
-        title={p.versoes.titulo}
-        className="mld-inv-painel--versoes"
-        onClose={kit.closePainel}
-        extra={
-          <span className="mld-inv-chip">
-            {p.versoes.conta(kit.versions.length, CREATION_VERSION_LIMITS.max)}
-          </span>
-        }
+      <PainelDaFerramenta
+        titulo={p.versoes.titulo}
+        largo
+        onFechar={kit.closePainel}
+        selo={<Selo>{p.versoes.conta(kit.versions.length, CREATION_VERSION_LIMITS.max)}</Selo>}
       >
-        <ul className="mld-fx-versoes">
+        <ul className="mld-lista">
           {todas.map((entry) => {
             const partes =
               entry.id === 'agora'
@@ -1237,62 +995,56 @@ export function InventorDialogs({
                 : inventorPartesDaVersao(entry.name)
             const na = kit.comparar.includes(entry.id)
             return (
-              <li key={entry.id} className="mld-fx-versao">
-                <span className="mld-fx-versao__texto">
+              <li key={entry.id} className="mld-item">
+                <span className="mld-cresce">
                   <b>{partes.nome}</b>
-                  <span className="mld-fx-sub">
+                  <span className="kz-apoio">
                     {entry.id === 'agora' ? p.versoes.semGuardar : horaDe(entry.createdAt)}
                   </span>
-                  {partes.porque ? <span className="mld-inv-porque">{partes.porque}</span> : null}
+                  {partes.porque ? <span className="kz-apoio">{partes.porque}</span> : null}
                 </span>
-                <button
-                  type="button"
-                  className="mld-fx-mini"
-                  aria-pressed={na}
+                <Ajuste
+                  escolhido={na}
                   aria-label={p.versoes.compararLabel(partes.nome)}
                   onClick={() => kit.alternarComparar(entry.id, partes.nome)}
                 >
                   {p.versoes.comparar}
-                </button>
+                </Ajuste>
                 {entry.id !== 'agora' ? (
-                  <button
-                    type="button"
-                    className="mld-fx-mini"
+                  <Ajuste
                     aria-label={p.versoes.voltarLabel(partes.nome)}
                     onClick={() => kit.voltarVersao(entry.id)}
                   >
                     {p.versoes.voltar}
-                  </button>
+                  </Ajuste>
                 ) : null}
               </li>
             )
           })}
         </ul>
-        <div className="mld-fx-linha">
-          <span className="mld-inv-rotulo mld-inv-cresce">{p.versoes.comparar}</span>
-          <fieldset aria-label={p.versoes.deQualLado} className="mld-inv-duplo">
+        <div className="kz-linha">
+          <NomeDoPedaco>{p.versoes.comparar}</NomeDoPedaco>
+          <Ajustes nome={p.versoes.deQualLado} colunas={2}>
             {(['frente', 'cima'] as const).map((id) => (
-              <button
+              <Ajuste
                 key={id}
-                type="button"
-                className="mld-inv-seg"
-                aria-pressed={kit.compararVista === id}
+                escolhido={kit.compararVista === id}
                 onClick={() => kit.setCompararVista(id)}
               >
                 {p.versoes.lados[id]}
-              </button>
+              </Ajuste>
             ))}
-          </fieldset>
+          </Ajustes>
         </div>
         {kit.comparar.length ? (
-          <div className="mld-inv-lado-a-lado">
+          <div className="mld-dupla">
             {kit.comparar.map((id) => {
               const entry = todas.find((item) => item.id === id)
               if (!entry) return null
               const nome = id === 'agora' ? entry.name : inventorPartesDaVersao(entry.name).nome
               const marcados = kit.criterios[id] ?? { jogo: false, ideia: false }
               return (
-                <div key={id} className="mld-inv-comparacao">
+                <div key={id} className="mld-figura">
                   <Desenho
                     document={docDe(id)}
                     vista={kit.compararVista}
@@ -1300,145 +1052,108 @@ export function InventorDialogs({
                   />
                   <b>{nome}</b>
                   {(['jogo', 'ideia'] as const).map((criterio) => (
-                    <button
+                    <Ajuste
                       key={criterio}
-                      type="button"
-                      className="mld-fx-mini mld-inv-marca"
-                      aria-pressed={marcados[criterio]}
+                      desenho={<Check aria-hidden />}
+                      escolhido={marcados[criterio]}
                       onClick={() => kit.marcarCriterio(id, criterio)}
                     >
-                      <span className="mld-inv-marca__caixa" aria-hidden="true">
-                        ✓
-                      </span>
                       {p.versoes.criterios[criterio]}
-                    </button>
+                    </Ajuste>
                   ))}
                 </div>
               )
             })}
           </div>
         ) : null}
-        <span className="mld-fx-nota">{p.versoes.criteriosNota}</span>
+        <span className="kz-apoio">{p.versoes.criteriosNota}</span>
         <form
-          className="mld-inv-form"
+          className="mld-caixa"
           onSubmit={(event) => {
             event.preventDefault()
             kit.guardarVersao()
           }}
         >
-          <label className="mld-fx-campo">
-            <span className="sr-only">{p.versoes.nome}</span>
-            <input
-              type="text"
-              name="versao"
-              value={kit.versionName}
-              maxLength={28}
-              placeholder={p.versoes.nome}
-              onChange={(event) => kit.setVersionName(event.target.value)}
-            />
-          </label>
-          <label className="mld-fx-campo">
-            <span className="sr-only">{p.versoes.porque}</span>
-            <input
-              type="text"
-              name="porque"
-              value={kit.porqueVersao}
-              maxLength={30}
-              placeholder={p.versoes.porque}
-              onChange={(event) => kit.setPorqueVersao(event.target.value)}
-            />
-          </label>
-          <button type="submit" className="mld-fx-azul">
+          <Campo
+            rotulo={p.versoes.nome}
+            name="versao"
+            value={kit.versionName}
+            maxLength={28}
+            placeholder={p.versoes.nome}
+            onChange={(event) => kit.setVersionName(event.target.value)}
+          />
+          <Campo
+            rotulo={p.versoes.porque}
+            name="porque"
+            value={kit.porqueVersao}
+            maxLength={30}
+            placeholder={p.versoes.porque}
+            onChange={(event) => kit.setPorqueVersao(event.target.value)}
+          />
+          <Botao type="submit" papel="projeto">
             {p.versoes.guardar}
-          </button>
+          </Botao>
         </form>
-      </Painel>
+      </PainelDaFerramenta>
     )
   }
   if (kit.painel === 'registro') {
     const r = p.registro
     return (
-      <Painel
-        label={r.titulo}
-        title={r.titulo}
-        className="mld-inv-painel--registro"
-        onClose={kit.closePainel}
-      >
-        <p className="mld-fx-nota">{r.nota}</p>
-        <ul className="mld-inv-registro">
+      <PainelDaFerramenta titulo={r.titulo} onFechar={kit.closePainel}>
+        <p className="kz-apoio">{r.nota}</p>
+        <ul className="kz-pedaco">
           {kit.testLog.map((test) => (
-            <li key={test.id} className="mld-inv-teste" data-estado={test.status}>
-              <div className="mld-fx-linha">
-                <span className="mld-inv-chip" data-estado={test.status}>
-                  {r.estados[test.status]}
-                </span>
-                <span className="mld-fx-sub">{quando(test.at)}</span>
+            <li key={test.id} className="mld-caixa" data-estado={test.status}>
+              <div className="kz-linha">
+                <SeloDoEstado estado={test.status}>{r.estados[test.status]}</SeloDoEstado>
+                <span className="kz-apoio">{quando(test.at)}</span>
               </div>
-              <p className="mld-inv-teste__texto">{test.text}</p>
+              <p className="kz-nome">{test.text}</p>
               {test.checkId ? (
-                <span className="mld-fx-sub">{r.ligada(copy.conferir.titulos[test.checkId])}</span>
+                <span className="kz-apoio">{r.ligada(copy.conferir.titulos[test.checkId])}</span>
               ) : null}
-              {test.seen ? <p className="mld-fx-nota">{r.viu(test.seen)}</p> : null}
+              {test.seen ? <p className="kz-apoio">{r.viu(test.seen)}</p> : null}
               {test.status === 'aberta' ? (
-                <div className="mld-fx-linha">
-                  <button
-                    type="button"
-                    className="mld-fx-mini"
-                    onClick={() => kit.fecharHipotese(test.id, true)}
-                  >
-                    {r.confirmou}
-                  </button>
-                  <button
-                    type="button"
-                    className="mld-fx-mini"
-                    onClick={() => kit.fecharHipotese(test.id, false)}
-                  >
+                <div className="kz-linha">
+                  <Ajuste onClick={() => kit.fecharHipotese(test.id, true)}>{r.confirmou}</Ajuste>
+                  <Ajuste onClick={() => kit.fecharHipotese(test.id, false)}>
                     {r.naoConfirmou}
-                  </button>
+                  </Ajuste>
                 </div>
               ) : null}
             </li>
           ))}
         </ul>
-        <span className="mld-inv-rotulo">{r.comecos}</span>
-        <div className="mld-inv-coluna">
+        <NomeDoPedaco>{r.comecos}</NomeDoPedaco>
+        <div className="kz-pedaco">
           {r.inicios[kit.tarefa].map(([texto, liga]) => (
-            <button
-              key={texto}
-              type="button"
-              className="mld-fx-mini mld-fx-mini--opcao"
-              onClick={() => kit.comecar(texto, liga)}
-            >
+            <Ajuste key={texto} onClick={() => kit.comecar(texto, liga)}>
               {texto}
-            </button>
+            </Ajuste>
           ))}
         </div>
         <form
-          className="mld-fx-linha"
+          className="kz-linha"
           onSubmit={(event) => {
             event.preventDefault()
             kit.guardarHipotese()
           }}
         >
-          <label className="mld-fx-campo">
-            <span className="sr-only">{r.nova}</span>
-            <input
-              type="text"
-              name="hipotese"
-              value={kit.hipotese}
-              maxLength={120}
-              placeholder={r.placeholder}
-              onChange={(event) => kit.setHipotese(event.target.value)}
-            />
-          </label>
-          {voice ? (
-            <span className="mld-inv-falar">{voice({ rotulo: r.falar, onTexto: kit.ouvido })}</span>
-          ) : null}
-          <button type="submit" className="mld-fx-azul">
+          <Campo
+            rotulo={r.nova}
+            name="hipotese"
+            value={kit.hipotese}
+            maxLength={120}
+            placeholder={r.placeholder}
+            onChange={(event) => kit.setHipotese(event.target.value)}
+          />
+          {voice ? <span>{voice({ rotulo: r.falar, onTexto: kit.ouvido })}</span> : null}
+          <Botao type="submit" papel="projeto">
             {r.guardar}
-          </button>
+          </Botao>
         </form>
-      </Painel>
+      </PainelDaFerramenta>
     )
   }
   if (kit.painel === 'arquivo') {
@@ -1451,41 +1166,28 @@ export function InventorDialogs({
       [a.ficha.autoria, authorNickname ? a.autoria(authorNickname) : a.autoriaSem],
     ]
     return (
-      <Painel
-        label={a.titulo}
-        title={a.titulo}
-        className="mld-inv-painel--arquivo"
-        onClose={kit.closePainel}
-      >
-        <dl className="mld-inv-ficha">
+      <PainelDaFerramenta titulo={a.titulo} onFechar={kit.closePainel}>
+        <dl className="mld-ficha">
           {ficha.map(([k, v]) => (
-            <div key={k} className="mld-inv-ficha__linha">
+            <div key={k}>
               <dt>{k}</dt>
               <dd>{v}</dd>
             </div>
           ))}
         </dl>
-        <div className="mld-inv-coluna">
+        <div className="kz-pedaco">
           {arquivos ? (
             <>
-              <button
-                type="button"
-                className="mld-fx-mini mld-fx-mini--opcao"
-                onClick={kit.baixarEditavel}
-              >
-                {a.baixar} <span className="mld-fx-sub">.molda.json · {kit.tamanhoArquivo} KB</span>
-              </button>
-              <button
-                type="button"
-                className="mld-fx-mini mld-fx-mini--opcao"
-                onClick={kit.baixarGlb}
-              >
+              <Ajuste onClick={kit.baixarEditavel}>
+                {a.baixar} <span className="kz-apoio">.molda.json · {kit.tamanhoArquivo} KB</span>
+              </Ajuste>
+              <Ajuste onClick={kit.baixarGlb}>
                 {a.glb}{' '}
-                <span className="mld-fx-sub">
+                <span className="kz-apoio">
                   .glb{kit.peso.status === 'ok' && kit.peso.kb ? ` · ${kit.peso.kb} KB` : ''}
                 </span>
-              </button>
-              <span className="mld-fx-sub">{a.glbNota}</span>
+              </Ajuste>
+              <span className="kz-apoio">{a.glbNota}</span>
             </>
           ) : null}
           {onRestore ? (
@@ -1497,143 +1199,90 @@ export function InventorDialogs({
               />
             ) : (
               <>
-                <button
-                  type="button"
-                  className="mld-fx-mini mld-fx-mini--opcao"
-                  onClick={() => kit.setTrazendo(true)}
-                >
-                  {a.trazer}
-                </button>
-                <span className="mld-fx-sub">{a.trazerNota}</span>
+                <Ajuste onClick={() => kit.setTrazendo(true)}>{a.trazer}</Ajuste>
+                <span className="kz-apoio">{a.trazerNota}</span>
               </>
             )
           ) : null}
         </div>
-        <span className="mld-inv-rotulo">{a.creditos}</span>
-        <ul className="mld-inv-registro">
+        <NomeDoPedaco>{a.creditos}</NomeDoPedaco>
+        <ul className="kz-pedaco">
           {kit.credits.length ? (
             kit.credits.map((credit) => (
-              <li key={credit.id} className="mld-inv-credito">
-                <span className="mld-inv-chip" data-tipo={credit.kind}>
-                  {a.tipos[credit.kind]}
-                </span>
+              <li key={credit.id} className="mld-item">
+                <SeloDoEstado estado={credit.kind}>{a.tipos[credit.kind]}</SeloDoEstado>
                 <span>{credit.text}</span>
               </li>
             ))
           ) : (
-            <li className="mld-fx-nota">{a.semCreditos}</li>
+            <li className="kz-apoio">{a.semCreditos}</li>
           )}
         </ul>
-        <fieldset aria-label={a.tipoGrupo} className="mld-inv-duplo">
+        <Ajustes nome={a.tipoGrupo} colunas={2}>
           {(['mim', 'reuso', 'ajuda'] as const).map((id) => (
-            <button
-              key={id}
-              type="button"
-              className="mld-inv-seg"
-              aria-pressed={kit.credTipo === id}
-              onClick={() => kit.setCredTipo(id)}
-            >
+            <Ajuste key={id} escolhido={kit.credTipo === id} onClick={() => kit.setCredTipo(id)}>
               {a.tipos[id]}
-            </button>
+            </Ajuste>
           ))}
-        </fieldset>
+        </Ajustes>
         <form
-          className="mld-fx-linha"
+          className="kz-linha"
           onSubmit={(event) => {
             event.preventDefault()
             kit.guardarCredito()
           }}
         >
-          <label className="mld-fx-campo">
-            <span className="sr-only">{a.creditoLabel}</span>
-            <input
-              type="text"
-              name="credito"
-              value={kit.credTexto}
-              maxLength={80}
-              placeholder={a.dicas[kit.credTipo]}
-              onChange={(event) => kit.setCredTexto(event.target.value)}
-            />
-          </label>
-          <button type="submit" className="mld-fx-azul">
+          <Campo
+            rotulo={a.creditoLabel}
+            name="credito"
+            value={kit.credTexto}
+            maxLength={80}
+            placeholder={a.dicas[kit.credTipo]}
+            onChange={(event) => kit.setCredTexto(event.target.value)}
+          />
+          <Botao type="submit" papel="projeto">
             {a.guardar}
-          </button>
+          </Botao>
         </form>
-      </Painel>
+      </PainelDaFerramenta>
     )
   }
   if (kit.painel === 'apoios') {
     const ap = p.apoios
     return (
-      <Painel
-        label={ap.titulo}
-        title={ap.titulo}
-        className="mld-inv-painel--apoios"
-        onClose={kit.closePainel}
-      >
-        {INVENTOR_APOIOS.map((id) => (
-          <Switch
-            key={id}
-            name={ap.itens[id][0]}
-            text={ap.itens[id][1]}
-            on={kit.apoios[id]}
-            onToggle={() => kit.toggleApoio(id)}
-          />
-        ))}
-        {platformSupports ? (
-          <div className="mld-fx-carta2__plataforma">
-            <span className="mld-fx-nota">{ap.plataforma}</span>
-            {platformSupports}
-          </div>
-        ) : null}
-      </Painel>
+      <PainelDaFerramenta titulo={ap.titulo} onFechar={kit.closePainel}>
+        <ApoiosDaFerramenta
+          apoios={INVENTOR_APOIOS.map((id) => ({
+            id,
+            nome: ap.itens[id][0],
+            frase: ap.itens[id][1],
+            ligado: kit.apoios[id],
+            trocar: () => kit.toggleApoio(id),
+          }))}
+        />
+      </PainelDaFerramenta>
     )
   }
   return null
 }
 
-/** O rodapé: o Zappy com a dica (Ouvir só nas frases fixas) e os atalhos de verdade. */
-export function InventorFooter({
-  kit,
-  listen,
-}: {
-  kit: InventorScene
-  listen?: MoldaPlatformListen
-}): JSX.Element {
-  const [missing, setMissing] = useState(false)
+/** As teclas do que mais se faz, para o rodapé. */
+export const teclasDoInventor = () =>
+  [
+    [inventorTecla('tool.move').toUpperCase(), copy.footer.atalhos.mover],
+    [inventorTecla('tool.rotate').toUpperCase(), copy.footer.atalhos.girar],
+    [inventorTecla('tool.scale').toUpperCase(), copy.footer.atalhos.tamanho],
+    ['1 a 5', copy.footer.atalhos.vistas],
+  ] as const
+
+export function InventorFooter({ kit }: { kit: InventorScene }): JSX.Element {
   return (
-    <footer className="mld-inv-rodape">
-      {missing ? null : (
-        <img
-          src={FAISCA_ZAPPY_SRC}
-          alt=""
-          width={32}
-          height={32}
-          className="mld-inv-rodape__zappy"
-          onError={() => setMissing(true)}
-        />
-      )}
-      <p role="status" aria-live="polite" className="mld-inv-rodape__dica">
-        {kit.phrase.text}
-      </p>
-      {/* Os nomes escolhidos pela criança ficam só na tela. */}
-      <FaiscaListen
-        text={kit.phrase.own ? copy.say.tarefa[kit.tarefa] : kit.phrase.text}
-        listen={listen}
-      />
-      {kit.apoios.atalhos ? (
-        <span className="mld-inv-atalhos">
-          <span className="mld-inv-tecla">{inventorTecla('tool.move').toUpperCase()}</span>
-          {copy.footer.atalhos.mover}
-          <span className="mld-inv-tecla">{inventorTecla('tool.rotate').toUpperCase()}</span>
-          {copy.footer.atalhos.girar}
-          <span className="mld-inv-tecla">{inventorTecla('tool.scale').toUpperCase()}</span>
-          {copy.footer.atalhos.tamanho}
-          <span className="mld-inv-tecla">1–5</span>
-          {copy.footer.atalhos.vistas}
-        </span>
-      ) : null}
-    </footer>
+    <RodapeDaFerramenta
+      dica={kit.phrase.text}
+      // Os nomes escolhidos pela criança ficam só na tela.
+      ouvir={kit.phrase.own ? copy.say.tarefa[kit.tarefa] : kit.phrase.text}
+      teclas={kit.apoios.atalhos ? teclasDoInventor() : []}
+    />
   )
 }
 
@@ -1644,7 +1293,7 @@ export {
   Desenho as InventorDesenho,
   Escolhida as InventorEscolhida,
   Montar as InventorMontar,
-  Painel as InventorPainel,
   Partes as InventorPartes,
   Pintar as InventorPintar,
+  UsarNoJogo as InventorUsarNoJogo,
 }

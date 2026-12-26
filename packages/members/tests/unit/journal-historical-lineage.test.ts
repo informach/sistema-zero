@@ -200,3 +200,29 @@ describe('linhagem histórica exata do Members', () => {
     expect(result.unknownApplied).toContainEqual({ hash: 'e'.repeat(64), createdAt: 1796067137600 })
   })
 })
+
+test('Molda de produção exige a migration atual, carimbo e os dois enums comprovados', () => {
+  const old = {
+    hash: 'cfd7250ab7e06d3e4c365f1034c3d8bd34b7f8f918fa2a7a21e4d4af8ebccdb3',
+    createdAt: 1796110731368,
+  }
+  const sample = {
+    ...fixture(),
+    applied: [...applied, old],
+    schema: { ...schema, moldaEnumsPresent: true },
+  }
+  const verified = reconcileHistoricalJournal(sample)
+  expect(verified.ok).toBe(true)
+  expect(verified.strict.unknownApplied).toContainEqual(old)
+  expect(reconcileHistoricalJournal({ ...sample, schema }).ok).toBe(false)
+  expect(
+    reconcileHistoricalJournal({
+      ...sample,
+      applied: [...applied, { ...old, createdAt: old.createdAt + 1 }],
+    }).ok,
+  ).toBe(false)
+  for (const idx of [178, 179]) {
+    const without = sample.applied.filter((row) => row.hash !== entries[idx]?.hash)
+    expect(reconcileHistoricalJournal({ ...sample, applied: without }).ok).toBe(false)
+  }
+})

@@ -9,7 +9,7 @@
 
 ## Como é
 
-- **Partes:** Voltar, plaquinha na cor da matéria, estrelas, Para o adulto, Ouvir.
+- **Partes:** Voltar, plaquinha na cor da matéria, as três estrelas das rodadas (tocar numa estrela leva à rodada), Ver como ou Ver exemplo, Para o adulto, Ouvir.
 - **Texto:** No mapa, "Voltar para" e o nome da trilha. No jogo, "Voltar ao mapa".
 - **Para todos usarem:** As estrelas são lidas: "2 de 3 estrelas".
 
@@ -27,5 +27,5 @@
 
 ## No código
 
-- **Peça:** `Barra` e `Placa`, em `packages/ui/src/kids/biblioteca.tsx`
+- **Peça:** `Barra` e `Placa`, em `packages/ui/src/kids/biblioteca.tsx`; `Rodadas`, em `jogo.tsx`
 - **Substitui:** As barras das 8 famílias de biblioteca e a do simulado

@@ -109,7 +109,7 @@ createRoot(root).render(
                   <main
                     data-sz-pagina
                     data-ready="true"
-                    className="mx-auto flex max-w-[73.25rem] flex-col gap-(--fx-vao) px-4 pt-6 pb-28 md:px-10"
+                    className="mx-auto flex max-w-(--kids-content-width) flex-col gap-(--fx-vao) px-(--fx-margem) pt-6 pb-28"
                   >
                     {lugar()}
                   </main>

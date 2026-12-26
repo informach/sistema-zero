@@ -53,9 +53,9 @@ await runSchoolTabletBrowser(
     await page.getByText(/Mandar para o mural da escola/).waitFor()
 
     // Minha turma e Meus (com a situação e o motivo da professora).
-    await page.getByRole('button', { name: 'Minha turma' }).click()
+    await page.getByRole('tab', { name: 'Minha turma' }).click()
     await page.waitForFunction(() => document.querySelectorAll('main li').length === 1)
-    await page.getByRole('button', { name: 'Meus' }).click()
+    await page.getByRole('tab', { name: 'Meus' }).click()
     await page.getByText('Esperando a professora').waitFor()
     await page.getByText('A professora não aprovou').waitFor()
     await page.getByText('Falta o farol apagar quando recomeça.').waitFor()
@@ -82,7 +82,7 @@ await runSchoolTabletBrowser(
     )
 
     // Jogar: o recusado diz em texto; o aprovado abre num quadro.
-    await page.getByRole('button', { name: 'Todos' }).click()
+    await page.getByRole('tab', { name: 'Todos' }).click()
     await page.getByText('A nave que desvia').waitFor()
     await page.getByRole('button', { name: 'Jogar' }).nth(1).click()
     await page.getByText(/Não deu para abrir este jogo agora/).waitFor()

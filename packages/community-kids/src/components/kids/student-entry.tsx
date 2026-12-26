@@ -1,11 +1,19 @@
 'use client'
 
+import { Botao, Lembrete, tinta } from '@sistemazero/member-shell/components/kids'
 import { UserAvatar } from '@sistemazero/member-shell/components/user-avatar'
-import { ZappyOuvirButton } from '@sistemazero/member-shell/components/zappy-ouvir-button'
 import type { StudyProfile } from '@sistemazero/member-shell/lib/study-access'
-import { ArrowLeft, DoorOpen, KeyRound, LockKeyhole, RefreshCw } from 'lucide-react'
-import { type CSSProperties, useCallback, useEffect, useRef, useState } from 'react'
-import { cn } from '@/lib/cn'
+import {
+  ArrowLeft,
+  DoorOpen,
+  KeyRound,
+  LockKeyhole,
+  RefreshCw,
+  TriangleAlert,
+  WifiOff,
+} from 'lucide-react'
+import { useCallback, useEffect, useRef, useState } from 'react'
+import { corDaPessoa } from '@/lib/cor-da-pessoa'
 import {
   CONNECTION_ERROR,
   enterStudyProfile,
@@ -20,9 +28,7 @@ import {
   TAMANHO_DO_CODIGO,
   TecladoDoNumero,
 } from './entrada/casas'
-import { CartaoDaPorta, PeDaPorta, TopoDaPorta } from './entrada/porta'
-import { corDa } from './faisca/faisca-parts'
-import { ChamarAdulto } from './moldura/chamar-adulto'
+import { CartaoDaPorta, ChamarDaEntrada, PeDaPorta, QuemEEsse, TopoDaPorta } from './entrada/porta'
 
 /** O fim é exclusivo. À meia-noite, mostre o último dia de uso, como no Família. */
 function accessEndLabel(expiresAt: string): string {
@@ -36,18 +42,6 @@ function accessEndLabel(expiresAt: string): string {
   const lastDay = day(end - 1)
   return lastDay === day(end) ? lastDay : `${lastDay}, à meia-noite`
 }
-
-/** A cor de cada cartão de criança, na ordem em que aparecem. */
-const CORES = ['#1b5cf3', '#0e7c86', '#6d3bf5', '#b55a00', '#c8246f', '#0b7a54'] as const
-const corDoCartao = (indice: number) => {
-  const cor = CORES[indice % CORES.length] ?? CORES[0]
-  return {
-    '--fx-cor': cor,
-    '--fx-degrau': `color-mix(in oklab, ${cor} 72%, black)`,
-  } as CSSProperties
-}
-const AVISO =
-  'm-0 rounded-2xl bg-(--sz-yellow-surface) px-4 py-3 font-extrabold text-[#5b3a00] text-lg'
 
 /** Tentativas demais: o Auth pede uma pausa de alguns minutos. */
 const MUITAS_VEZES = new Set(['TOO_MANY_ATTEMPTS', 'TOO_MANY_REQUESTS'])
@@ -219,8 +213,10 @@ export function StudentEntry({
       setBusy(false)
     }
   }
-  const botaoG = 'fx-botao fx-botao--ex fx-botao--g w-full disabled:opacity-55'
-  const branco = 'fx-botao fx-botao--ex fx-botao--branco text-(--sz-ink)! flex-1'
+  const foto = (profile: { name?: string; photoUrl?: string | null } | null | undefined) =>
+    profile?.name ? (
+      <UserAvatar avatarUrl={profile.photoUrl ?? null} firstName={profile.name} size="xl" />
+    ) : undefined
 
   if (pinTarget && pinRefused)
     return (
@@ -245,17 +241,10 @@ export function StudentEntry({
             }
           />
           <CasasDoNumero quantos={0} erro />
-          <button
-            ref={tentarRef}
-            type="button"
-            onClick={() => setPinRefused(null)}
-            className={botaoG}
-            style={corDa('inicio')}
-          >
-            <RefreshCw className="size-7" strokeWidth={2.75} aria-hidden />
+          <Botao ref={tentarRef} papel="denovo" cheio onClick={() => setPinRefused(null)}>
             Tentar de novo
-          </button>
-          <ChamarAdulto cheio />
+          </Botao>
+          <ChamarDaEntrada cheio />
         </CartaoDaPorta>
         <PeDaPorta voltar="/login/aluno" />
       </>
@@ -265,31 +254,22 @@ export function StudentEntry({
     const pronto = pin.length === 4 || pin.length === 6
     return (
       <>
-        <CartaoDaPorta titulo="pin-title" className="max-w-[35rem]">
+        <CartaoDaPorta titulo="pin-title" estreita>
           <TopoDaPorta
             id="pin-title"
             titulo={
               pinTarget.name ? `Oi, ${pinTarget.name}! Seu número secreto` : 'Seu número secreto'
             }
-            figura={
-              pinTarget.name ? (
-                <UserAvatar
-                  avatarUrl={profiles.find((p) => p.id === pinTarget.id)?.photoUrl ?? null}
-                  firstName={pinTarget.name}
-                  size="xl"
-                />
-              ) : undefined
-            }
+            figura={foto({ ...profiles.find((p) => p.id === pinTarget.id), name: pinTarget.name })}
             ouvir={['Digite o seu número secreto.', 'Se esqueceu, chame um adulto.']}
           />
           <form
-            className="flex flex-col gap-5"
             onSubmit={(e) => {
               e.preventDefault()
               if (!busy && pronto) void enter(pinTarget, pin)
             }}
           >
-            <div className="relative">
+            <CasasDoNumero quantos={pin.length}>
               <input
                 ref={pinRef}
                 id="study-pin"
@@ -303,12 +283,8 @@ export function StudentEntry({
                 value={pin}
                 onChange={(e) => setPin(e.target.value.replace(/[^0-9]/g, ''))}
                 disabled={busy}
-                className="peer absolute inset-0 z-10 size-full bg-transparent text-transparent caret-transparent outline-none selection:bg-transparent"
               />
-              <div className="rounded-3xl p-1 peer-focus-visible:outline-3 peer-focus-visible:outline-(--sz-action) peer-focus-visible:outline-offset-4">
-                <CasasDoNumero quantos={pin.length} />
-              </div>
-            </div>
+            </CasasDoNumero>
             <p id="pin-help" className="sr-only">
               São 4 ou 6 números. Se esqueceu, chame um adulto.
             </p>
@@ -318,19 +294,20 @@ export function StudentEntry({
               onApagar={() => setPin((atual) => atual.slice(0, -1))}
             />
             {error ? (
-              <p role="alert" className={AVISO}>
+              <Lembrete icone={TriangleAlert} urgente>
                 {error}
-              </p>
+              </Lembrete>
             ) : null}
-            <button
+            <Botao
               type="submit"
-              disabled={busy || !pronto}
-              className={botaoG}
-              style={corDa('inicio')}
+              papel="projeto"
+              icone={DoorOpen}
+              cheio
+              ocupado={busy && 'Entrando…'}
+              disabled={!pronto}
             >
-              <DoorOpen className="size-7" strokeWidth={2.5} aria-hidden />
-              {busy ? 'Entrando…' : 'Entrar'}
-            </button>
+              Entrar
+            </Botao>
           </form>
         </CartaoDaPorta>
         <PeDaPorta voltar="/login/aluno" />
@@ -339,29 +316,30 @@ export function StudentEntry({
   }
 
   // A conexão ou o aparelho: não é culpa do código nem do número.
+  const tentarOutraVez =
+    unavailable || !ready ? (
+      <Botao
+        papel="denovo"
+        cheio
+        onClick={() => (unavailable ? window.location.reload() : void prepare())}
+      >
+        Tentar de novo
+      </Botao>
+    ) : null
   const avisoGeral =
     error || unavailable ? (
-      <div className="flex w-full flex-wrap items-center gap-3">
+      <div className="kz-entrada__aviso">
         {unavailable ? (
-          <p role="alert" className={cn(AVISO, 'flex-1 basis-64')}>
+          <Lembrete icone={WifiOff} urgente>
             Não conseguimos buscar os perfis.
-          </p>
+          </Lembrete>
         ) : null}
         {error ? (
-          <p role="alert" className={cn(AVISO, 'flex-1 basis-64')}>
+          <Lembrete icone={TriangleAlert} urgente>
             {error}
-          </p>
+          </Lembrete>
         ) : null}
-        {unavailable || !ready ? (
-          <button
-            type="button"
-            onClick={() => (unavailable ? window.location.reload() : void prepare())}
-            className="fx-botao fx-botao--ex fx-botao--branco text-(--sz-ink)! max-sm:w-full"
-          >
-            <RefreshCw className="size-6" strokeWidth={2.75} aria-hidden />
-            Tentar de novo
-          </button>
-        ) : null}
+        {tentarOutraVez}
       </div>
     ) : null
 
@@ -398,15 +376,7 @@ export function StudentEntry({
                   Alguém da sua família pega o código no Sistema Zero Família.
                 </>
               }
-              figura={
-                selected ? (
-                  <UserAvatar
-                    avatarUrl={selected.photoUrl ?? null}
-                    firstName={selected.name}
-                    size="xl"
-                  />
-                ) : undefined
-              }
+              figura={foto(selected)}
               ouvir={[
                 'Digite o seu código.',
                 'Alguém da sua família pega o código no Sistema Zero Família.',
@@ -421,7 +391,6 @@ export function StudentEntry({
                 codeRef.current?.focus()
               } else void redeem()
             }}
-            className="flex flex-col gap-5"
           >
             <CasasDoCodigo
               campoRef={codeRef}
@@ -434,25 +403,23 @@ export function StudentEntry({
                 setCodeError('')
               }}
             />
-            <button
+            <Botao
               type="submit"
-              disabled={busy || !ready || !completo}
-              className={botaoG}
-              style={corDa('inicio')}
+              papel={codeError ? 'denovo' : 'projeto'}
+              icone={codeError ? RefreshCw : DoorOpen}
+              cheio
+              ocupado={busy && 'Entrando…'}
+              disabled={!ready || !completo}
             >
-              {codeError ? (
-                <RefreshCw className="size-7" strokeWidth={2.75} aria-hidden />
-              ) : (
-                <DoorOpen className="size-7" strokeWidth={2.5} aria-hidden />
-              )}
-              {codeError ? 'Tentar de novo' : busy ? 'Entrando…' : 'Entrar'}
-            </button>
+              {codeError ? 'Tentar de novo' : 'Entrar'}
+            </Botao>
           </form>
           {avisoGeral}
-          <div className="flex flex-wrap gap-3">
+          <div className="kz-entrada__lado">
             {profiles.length > 0 ? (
-              <button
-                type="button"
+              <Botao
+                papel="outro"
+                icone={ArrowLeft}
                 onClick={() => {
                   setShowCode(false)
                   setSelected(null)
@@ -461,13 +428,11 @@ export function StudentEntry({
                   setCodeError('')
                 }}
                 disabled={busy}
-                className={branco}
               >
-                <ArrowLeft className="size-6" strokeWidth={2.75} aria-hidden />
                 Voltar aos perfis
-              </button>
+              </Botao>
             ) : null}
-            <ChamarAdulto className="flex-1" />
+            <ChamarDaEntrada />
           </div>
         </CartaoDaPorta>
         <PeDaPorta />
@@ -476,88 +441,72 @@ export function StudentEntry({
   }
 
   return (
-    <section
-      aria-labelledby="student-entry-title"
-      className="flex w-full max-w-5xl flex-col items-center gap-8"
-    >
-      <div className="flex items-center gap-4">
-        <h1
-          id="student-entry-title"
-          className="sz-display m-0 text-center text-4xl text-white md:text-[3.375rem]"
-        >
-          Quem vai criar hoje?
-        </h1>
-        <ZappyOuvirButton textos={['Quem vai criar hoje?', 'Aperte o seu nome.']} compacto />
-      </div>
-      <div ref={gridRef} className="flex w-full flex-col items-center gap-8">
-        <ul className="m-0 flex list-none flex-wrap justify-center gap-4 p-0 md:gap-7">
-          {profiles.map((profile, indice) => (
-            <li key={profile.id} className="w-[calc(50%-0.5rem)] max-w-[17rem] sm:w-[17rem]">
-              <button
-                type="button"
-                data-entry-focus={profile.id}
-                disabled={busy || !ready}
-                aria-busy={entering === profile.id || undefined}
-                onClick={() => void choose(profile)}
-                style={corDoCartao(indice)}
-                className="flex h-full w-full flex-col items-center gap-3 rounded-[2rem] bg-(--fx-cor) px-3 pt-6 pb-5 text-white shadow-[0_8px_0_var(--fx-degrau)] transition-transform hover:-translate-y-1 focus-visible:outline-4 focus-visible:outline-white focus-visible:outline-offset-4 disabled:opacity-60 md:px-5 md:pt-7"
-              >
-                <span className="grid place-items-center rounded-full bg-white p-1.5">
-                  <UserAvatar
-                    avatarUrl={profile.photoUrl ?? null}
-                    firstName={profile.name}
-                    size="xl"
-                    className="size-24 border-0 text-4xl md:size-40 md:text-6xl"
-                  />
+    <div ref={gridRef} className="contents">
+      <QuemEEsse
+        id="student-entry-title"
+        titulo="Quem vai criar hoje?"
+        ouvir={['Quem vai criar hoje?', 'Aperte o seu nome.']}
+        cartoes={profiles.map((profile, indice) => (
+          <li key={profile.id}>
+            <button
+              type="button"
+              data-entry-focus={profile.id}
+              disabled={busy || !ready}
+              aria-busy={entering === profile.id || undefined}
+              onClick={() => void choose(profile)}
+              style={tinta(corDaPessoa(indice))}
+              className="kz-entrada__cartao"
+            >
+              <span className="kz-entrada__figura">
+                <UserAvatar
+                  avatarUrl={profile.photoUrl ?? null}
+                  firstName={profile.name}
+                  size="xl"
+                />
+              </span>
+              <strong className="kz-titulo">{profile.name}</strong>
+              {entering === profile.id ? (
+                <span>Entrando…</span>
+              ) : profile.available ? null : (
+                <span className="kz-entrada__etiqueta">
+                  <LockKeyhole strokeWidth={2.5} aria-hidden />
+                  Pedir código
                 </span>
-                <strong className="sz-display w-full text-2xl leading-tight break-words md:text-4xl">
-                  {profile.name}
-                </strong>
-                {entering === profile.id ? (
-                  <span className="font-black text-lg">Entrando…</span>
-                ) : profile.available ? null : (
-                  <span className="inline-flex items-center gap-2 rounded-full bg-black/22 px-4 py-1 font-black">
-                    <LockKeyhole className="size-5" strokeWidth={2.5} aria-hidden />
-                    Pedir código
-                  </span>
-                )}
-                {profile.lastUsed && profiles.length > 1 ? (
-                  <span className="font-extrabold">Entrou por último</span>
-                ) : null}
-                {profile.available &&
-                profile.expiresAt &&
-                new Date(profile.expiresAt).getTime() - Date.now() < 3 * 86400000 ? (
-                  <span className="font-bold leading-snug">
-                    O acesso termina em {accessEndLabel(profile.expiresAt)}. Peça para um adulto
-                    renovar.
-                  </span>
-                ) : !profile.available && profile.expiresAt ? (
-                  <span className="font-bold leading-snug">
-                    {profile.revoked
-                      ? 'Acesso encerrado neste aparelho.'
-                      : 'O prazo deste acesso terminou.'}
-                  </span>
-                ) : null}
-              </button>
-            </li>
-          ))}
-        </ul>
+              )}
+              {profile.lastUsed && profiles.length > 1 ? <span>Entrou por último</span> : null}
+              {profile.available &&
+              profile.expiresAt &&
+              new Date(profile.expiresAt).getTime() - Date.now() < 3 * 86400000 ? (
+                <span>
+                  O acesso termina em {accessEndLabel(profile.expiresAt)}. Peça para um adulto
+                  renovar.
+                </span>
+              ) : !profile.available && profile.expiresAt ? (
+                <span>
+                  {profile.revoked
+                    ? 'Acesso encerrado neste aparelho.'
+                    : 'O prazo deste acesso terminou.'}
+                </span>
+              ) : null}
+            </button>
+          </li>
+        ))}
+      >
         {avisoGeral}
-        <div className="flex w-full flex-wrap justify-center gap-3.5">
-          <button
-            type="button"
+        <div className="kz-entrada__lado">
+          <Botao
+            papel="outro"
+            icone={KeyRound}
             data-entry-focus="code"
             onClick={() => openCode(null, 'code')}
             disabled={busy}
-            className="fx-botao fx-botao--ex fx-botao--branco text-(--sz-ink)! max-sm:w-full"
           >
-            <KeyRound className="size-6" strokeWidth={2.5} aria-hidden />
             Tenho um código
-          </button>
-          <ChamarAdulto className="max-sm:w-full" />
+          </Botao>
+          <ChamarDaEntrada />
         </div>
-      </div>
+      </QuemEEsse>
       <PeDaPorta />
-    </section>
+    </div>
   )
 }

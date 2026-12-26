@@ -9,7 +9,7 @@ O que no computador fica lado a lado vira partes da largura toda, uma de cada ve
 
 ## Como é
 
-- **Partes:** Uma linha embaixo da barra, com as partes dividindo a largura. A aberta fica azul. Na Faísca e no Explorador, o Ouvir no fim da linha.
+- **Partes:** Uma linha embaixo da barra, com as partes dividindo a largura. A aberta fica azul. No celular, sem largura para o desenho ao lado da palavra, o desenho sobe e a palavra fica embaixo. Na Faísca e no Explorador, o Ouvir no fim da linha.
 - **Texto:** Uma palavra por parte. O Ouvir liga o desenho ao lugar: "No quebra-cabeça, você monta os blocos. No controle, você vê o jogo."
 - **Para todos usarem:** A aberta é anunciada, e cada parte aponta para o painel dela. As setas do teclado andam entre elas. A palavra nunca some.
 

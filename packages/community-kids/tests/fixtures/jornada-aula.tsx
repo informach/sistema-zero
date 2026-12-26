@@ -17,6 +17,7 @@ import { FocusModeProvider, useFocusMode } from '../../src/components/kids/focus
 import { FocusModeToggle } from '../../src/components/kids/focus-mode-toggle'
 import { KidsLessonBlocks } from '../../src/components/kids/kids-lesson-blocks'
 import { KidsLessonCopy } from '../../src/components/kids/kids-lesson-copy'
+import { MainContainer } from '../../src/components/kids/main-container'
 import { AjudaDaAula } from '../../src/components/kids/moldura/ajuda-da-aula'
 import { RetomarKids } from '../../src/components/kids/moldura/esperas'
 import { FaixaDaAula } from '../../src/components/kids/moldura/faixa'
@@ -432,13 +433,11 @@ export function Aula({ faixa, cena }: { faixa: AgeBand; cena: string }): ReactNo
           <div className="kids-shell-row flex flex-col">
             <TopoDoCelular conta={{ ...conta, faixa }} />
             <FocusModeToggle target="outline" />
-            {/* O lugar que o `MainContainer` dá à aula. */}
-            <main
-              data-tela="aula"
-              className="kids-aula min-h-dvh w-full px-4 pt-6 pb-40 md:px-(--kids-lesson-gutter) md:pt-8 md:pb-32 md:[--kids-lesson-gutter:2.5rem]"
-            >
-              <DentroDaAula faixa={faixa} cena={cena} />
-            </main>
+            <div data-tela="aula" className="flex min-h-dvh flex-col">
+              <MainContainer>
+                <DentroDaAula faixa={faixa} cena={cena} />
+              </MainContainer>
+            </div>
             <BarraDoCelular faixa={faixa} />
           </div>
         </FocusModeProvider>

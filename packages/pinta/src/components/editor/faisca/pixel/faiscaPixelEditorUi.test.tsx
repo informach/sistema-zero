@@ -24,6 +24,7 @@ import {
 import type { VisionarioWork } from '@sistemazero/core/creations/visionario-work'
 import { creatorPedagogicalPresentation } from '@sistemazero/core/creator-tools'
 import { PINTA_PIXEL_TOOL_NAMES } from '@sistemazero/core/creator-tools/tool-names'
+import { PAINEIS_DA_FERRAMENTA } from '@sistemazero/ui/kids'
 import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { COPY } from '../../../../core/copy'
 import { savePixelVersion } from '../../../../core/pixelVersions'
@@ -310,7 +311,7 @@ describe('o trabalho no documento', () => {
     abrir(sprite(), 'construtor')
     await esperarCasca()
     fireEvent.click(botao(P.plano))
-    const painel = within(screen.getByRole('dialog', { name: P.plano }))
+    const painel = within(screen.getByRole('complementary', { name: P.plano }))
     fireEvent.change(painel.getByRole('textbox'), { target: { value: 'Cabeça' } })
     fireEvent.click(painel.getByRole('button', { name: P.planoPor }))
     const parte = painel.getByRole('button', {
@@ -364,7 +365,7 @@ describe('o trabalho no documento', () => {
       ).toBe(true),
     )
     fireEvent.click(botao(P.decisoes))
-    const decisoes = within(screen.getByRole('dialog', { name: P.decisoes }))
+    const decisoes = within(screen.getByRole('complementary', { name: P.decisoes }))
     fireEvent.change(decisoes.getByRole('textbox', { name: P.decidi }), {
       target: { value: 'Capa azul' },
     })
@@ -377,7 +378,7 @@ describe('o trabalho no documento', () => {
     expect((ultimo as PixelSpriteAsset | null)?.arquiteto?.cores?.[0]?.nome).toBe('Capa')
     // Contextos: deuteranopia e protanopia no palco; a tritanopia só pelos Apoios.
     fireEvent.click(botao(P.contextos))
-    const contextos = () => within(screen.getByRole('dialog', { name: P.contextos }))
+    const contextos = () => within(screen.getByRole('complementary', { name: P.contextos }))
     expect(contextos().queryByRole('button', { name: P.contexto.deuteranopia }) !== null).toBe(true)
     expect(contextos().queryByRole('button', { name: P.contexto.protanopia }) !== null).toBe(true)
     expect(contextos().queryByRole('button', { name: P.contexto.tritanopia }) === null).toBe(true)
@@ -434,7 +435,7 @@ describe('na aula', () => {
     await waitFor(() => expect(onFinish.mock.calls.length).toBe(1))
     await waitFor(() => expect(screen.queryByRole('dialog') !== null).toBe(true))
     const festa = within(screen.getByRole('dialog'))
-    expect(festa.queryByText(P.festaAula) !== null).toBe(true)
+    expect(festa.queryByText(COPY.faisca.festaEnviado) !== null).toBe(true)
     expect(festa.queryByRole('button', { name: COPY.faisca.meusDesenhos }) === null).toBe(true)
   })
 
@@ -535,7 +536,7 @@ describe('o Arquiteto no pixel (18/12/2026)', () => {
     abrir(comPedaco(), 'arquiteto')
     await esperarCasca()
     fireEvent.click(botao(P.contextos))
-    const painel = () => within(screen.getByRole('dialog', { name: P.contextos }))
+    const painel = () => within(screen.getByRole('complementary', { name: P.contextos }))
     for (const nome of [P.contexto.icone, P.contexto.longe])
       expect(painel().queryByRole('button', { name: nome }) !== null).toBe(true)
     fireEvent.click(painel().getByRole('button', { name: P.contexto.icone }))
@@ -606,7 +607,7 @@ describe('o Arquiteto no pixel (18/12/2026)', () => {
     )
     await esperarCasca()
     fireEvent.click(botao(P.comparar))
-    const painel = () => within(screen.getByRole('dialog', { name: P.comparar }))
+    const painel = () => within(screen.getByRole('complementary', { name: P.comparar }))
     expect(painel().queryByText(C.semAlternativa) !== null).toBe(true)
     fireEvent.click(painel().getByRole('button', { name: C.fazerAlternativa }))
     await waitFor(() =>
@@ -646,7 +647,7 @@ describe('o Arquiteto no pixel (18/12/2026)', () => {
     abrir(comPedaco(), 'arquiteto')
     await esperarCasca()
     fireEvent.click(botao(P.arquivo))
-    const painel = within(screen.getByRole('dialog', { name: P.arquivo }))
+    const painel = within(screen.getByRole('complementary', { name: P.arquivo }))
     fireEvent.click(painel.getByRole('button', { name: new RegExp(COPY.inventor.baixarEditavel) }))
     await waitFor(() => expect(fala(P.falaBaixado)).toBe(true))
     expect(
@@ -667,7 +668,7 @@ describe('o Arquiteto no pixel (18/12/2026)', () => {
     })
     await esperarCasca()
     fireEvent.click(botao(P.conferir))
-    const painel = within(screen.getByRole('dialog', { name: P.conferir }))
+    const painel = within(screen.getByRole('complementary', { name: P.conferir }))
     fireEvent.click(painel.getByRole('button', { name: COPY.inventor.usarNoJogo }))
     await waitFor(() =>
       expect(fala(COPY.inventor.falta('o tamanho, se aparece no fundo e o contato'))).toBe(true),
@@ -718,7 +719,7 @@ describe('o Visionário no pixel (18/12/2026)', () => {
     fireEvent.change(screen.getByLabelText(rotulo), { target: { value: valor } })
   const desfazer = () => fireEvent.click(botao(COPY.faisca.undo))
   const subs = () => within(screen.getByRole('group', { name: V.subsAria }))
-  const rodape = () => document.querySelector('.pin-visionario-rodape')
+  const rodape = () => document.querySelector('.kz-rodape-da-ferramenta')
   const linha = () => rodape()?.querySelector('p')?.textContent
   const cores = () =>
     within(screen.getByRole('group', { name: P.cores })).getAllByRole('button').length
@@ -744,14 +745,14 @@ describe('o Visionário no pixel (18/12/2026)', () => {
       ),
     )
     for (const nome of [
-      V.paineis.proposta,
+      PAINEIS_DA_FERRAMENTA.proposta.nome,
       P.plano,
       P.conferir,
       P.testar,
       P.comparar,
       P.decisoes,
-      V.paineis.versoes,
-      V.paineis.entrega,
+      PAINEIS_DA_FERRAMENTA.versoes.nome,
+      PAINEIS_DA_FERRAMENTA.entrega.nome,
       P.apoios,
     ])
       expect(screen.queryByRole('button', { name: nome }) !== null).toBe(true)
@@ -787,8 +788,8 @@ describe('o Visionário no pixel (18/12/2026)', () => {
     if (!salvo) throw new Error('não guardou')
     abrirVisionario({ ...pintado, versions: salvo.versions })
     await esperarCasca()
-    fireEvent.click(botao(V.paineis.versoes))
-    const painel = within(screen.getByRole('dialog', { name: COPY.inventor.versoes }))
+    fireEvent.click(botao(PAINEIS_DA_FERRAMENTA.versoes.nome))
+    const painel = within(screen.getByRole('complementary', { name: COPY.inventor.versoes }))
     expect(painel.getAllByRole('img', { name: P.miniaturaDaVersao }).length).toBe(1)
     escrever(COPY.construtor.nomeDaVersao, 'Com o pedaço')
     escrever(COPY.inventor.porqueAria, 'duas cores')
@@ -809,11 +810,11 @@ describe('o Visionário no pixel (18/12/2026)', () => {
     abrirVisionario(comPedaco())
     await esperarCasca()
     const nome = V.estudos[0]?.nome ?? ''
-    fireEvent.click(botao(V.paineis.apoios))
-    const apoios = within(screen.getByRole('dialog', { name: V.apoiosTitulo }))
+    fireEvent.click(botao(PAINEIS_DA_FERRAMENTA.apoios.nome))
+    const apoios = within(screen.getByRole('complementary', { name: V.apoiosTitulo }))
     fireEvent.click(apoios.getByRole('button', { name: new RegExp(`^${nome}`) }))
     await waitFor(() => expect(versoes()).toEqual([C.antesDoEstudo(nome)]))
-    expect(screen.queryByRole('dialog', { name: V.apoiosTitulo }) === null).toBe(true)
+    expect(screen.queryByRole('complementary', { name: V.apoiosTitulo }) === null).toBe(true)
     expect(screen.queryByText(C.estudoFaixa(nome)) !== null).toBe(true)
     fireEvent.click(botao(C.voltarAoDesenho))
     await waitFor(() => expect(versoes()).toEqual([C.nomeDoEstudo(nome)]))
@@ -824,8 +825,8 @@ describe('o Visionário no pixel (18/12/2026)', () => {
   test('Entrega: "Trazer de volta" usa o caminho da galeria, sem trocar o desenho aberto', async () => {
     abrirVisionario(comPedaco())
     await esperarCasca()
-    fireEvent.click(botao(V.paineis.entrega))
-    const painel = within(screen.getByRole('dialog', { name: V.entregaTitulo }))
+    fireEvent.click(botao(PAINEIS_DA_FERRAMENTA.entrega.nome))
+    const painel = within(screen.getByRole('complementary', { name: V.entregaTitulo }))
     const input = painel.getByText(COPY.inventor.trazerDeVolta).querySelector('input')
     if (!input) throw new Error('sem o campo do arquivo')
     const outro = createPixelSpriteAsset({ name: 'outro', frameSize: 8 })
@@ -838,8 +839,8 @@ describe('o Visionário no pixel (18/12/2026)', () => {
   test('Proposta: objetivo e público; o critério entra no Arquiteto com o mesmo id, num Desfazer', async () => {
     abrirVisionario(sprite())
     await esperarCasca()
-    fireEvent.click(botao(V.paineis.proposta))
-    const painel = within(screen.getByRole('dialog', { name: V.propostaTitulo }))
+    fireEvent.click(botao(PAINEIS_DA_FERRAMENTA.proposta.nome))
+    const painel = within(screen.getByRole('complementary', { name: V.propostaTitulo }))
     escrever(V.objetivo, 'Jogo do intervalo')
     escrever(V.publico, 'a turma do 7º ano')
     fireEvent.click(painel.getByRole('button', { name: V.guardarProposta }))
@@ -860,7 +861,7 @@ describe('o Visionário no pixel (18/12/2026)', () => {
     abrirVisionario(comPedaco())
     await esperarCasca()
     fireEvent.click(botao(P.testar))
-    const painel = within(screen.getByRole('dialog', { name: P.testar }))
+    const painel = within(screen.getByRole('complementary', { name: P.testar }))
     expect(
       subs().getByRole('button', { name: V.subs.contextos }).getAttribute('aria-pressed'),
     ).toBe('true')
@@ -893,7 +894,7 @@ describe('o Visionário no pixel (18/12/2026)', () => {
     // (O botão do mesmo nome na coluna é o da intenção do estado.)
     escrever(V.intencao, 'Uma guardiã que protege a torre')
     fireEvent.click(
-      within(screen.getByRole('dialog', { name: P.testar })).getByRole('button', {
+      within(screen.getByRole('complementary', { name: P.testar })).getByRole('button', {
         name: V.guardarIntencao,
       }),
     )
@@ -939,8 +940,8 @@ describe('o Visionário no pixel (18/12/2026)', () => {
   test('Entrega: a ficha, o crédito num Desfazer e os arquivos', async () => {
     abrirVisionario(comPedaco())
     await esperarCasca()
-    fireEvent.click(botao(V.paineis.entrega))
-    const painel = within(screen.getByRole('dialog', { name: V.entregaTitulo }))
+    fireEvent.click(botao(PAINEIS_DA_FERRAMENTA.entrega.nome))
+    const painel = within(screen.getByRole('complementary', { name: V.entregaTitulo }))
     expect(painel.queryByText(V.semPublico) !== null).toBe(true)
     escrever(V.nomeDoCredito, 'um livro de pixel art')
     fireEvent.click(painel.getByRole('button', { name: C.guardar }))
@@ -961,10 +962,10 @@ describe('o Visionário no pixel (18/12/2026)', () => {
     abrirVisionario(sprite())
     await esperarCasca()
     expect(rodape()?.querySelector('img') === null).toBe(true)
-    fireEvent.click(botao(V.pedirDica))
+    fireEvent.click(botao('Pedir uma dica'))
     expect(linha()).toBe(V.dicas.desenhar)
     expect(rodape()?.querySelector('img') !== null).toBe(true)
-    fireEvent.click(botao(V.fecharDica))
+    fireEvent.click(botao('Fechar a dica'))
     expect(rodape()?.querySelector('img') === null).toBe(true)
   })
 
@@ -1000,8 +1001,8 @@ describe('o Visionário no pixel (18/12/2026)', () => {
     expect(screen.queryByRole('button', { name: COPY.faisca.back }) === null).toBe(true)
     fireEvent.click(botao(P.testar))
     expect(subs().queryByRole('button', { name: V.subs.pessoas }) === null).toBe(true)
-    fireEvent.click(botao(V.paineis.proposta))
-    const painel = within(screen.getByRole('dialog', { name: V.propostaTitulo }))
+    fireEvent.click(botao(PAINEIS_DA_FERRAMENTA.proposta.nome))
+    const painel = within(screen.getByRole('complementary', { name: V.propostaTitulo }))
     expect(painel.queryByText(V.daParte) !== null).toBe(true)
     expect(painel.queryByText('Jogo do intervalo') !== null).toBe(true)
     expect(painel.queryByText('Reconhece em 5 segundos') !== null).toBe(true)
@@ -1017,8 +1018,8 @@ describe('o Visionário no pixel (18/12/2026)', () => {
       ]),
     )
     expect(doArquiteto()?.criterios?.map((item) => item.id)[0]).toBe('parte-0')
-    fireEvent.click(botao(V.paineis.entrega))
-    const entrega = within(screen.getByRole('dialog', { name: V.entregaTitulo }))
+    fireEvent.click(botao(PAINEIS_DA_FERRAMENTA.entrega.nome))
+    const entrega = within(screen.getByRole('complementary', { name: V.entregaTitulo }))
     expect(entrega.queryByText('a turma do 7º ano') !== null).toBe(true)
     expect(entrega.queryByRole('button', { name: C.usarNoJogo }) === null).toBe(true)
     expect(
@@ -1026,8 +1027,8 @@ describe('o Visionário no pixel (18/12/2026)', () => {
     ).toBe(true)
     // Na aula: sem "Trazer de volta" e sem os estudos do "Começar por aqui".
     expect(entrega.queryByText(COPY.inventor.trazerDeVolta) === null).toBe(true)
-    fireEvent.click(botao(V.paineis.apoios))
-    const apoios = within(screen.getByRole('dialog', { name: V.apoiosTitulo }))
+    fireEvent.click(botao(PAINEIS_DA_FERRAMENTA.apoios.nome))
+    const apoios = within(screen.getByRole('complementary', { name: V.apoiosTitulo }))
     expect(apoios.queryByText(V.comecar) === null).toBe(true)
     fireEvent.click(botao(COPY.faisca.done))
     await waitFor(() => expect(onFinish.mock.calls.length).toBe(1))

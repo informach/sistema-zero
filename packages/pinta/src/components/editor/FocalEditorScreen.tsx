@@ -1,4 +1,7 @@
+import { useCreatorPresentation } from '@sistemazero/ui/creator-presentation'
 import { CreatorPresentationControls } from '@sistemazero/ui/creator-presentation-controls'
+import { BarraDaFerramenta, TelaDaFerramenta, usePecasDoKids } from '@sistemazero/ui/kids'
+import { LogOut } from 'lucide-react'
 import { type JSX, useEffect, useState } from 'react'
 import { useStore } from 'zustand'
 import type { PintaWorkshopAsset } from '../../core/assetMemory'
@@ -14,7 +17,7 @@ import { usePintaApp } from '../appContext'
 import { WorkshopMapDownload } from '../export/WorkshopMapDownload'
 import { HostCloudStatus, HostMenuButton, usePintaHostChrome } from '../hostChrome'
 import { Button, IconButton } from '../ui/Button'
-import { ArrowLeft, Download, Map as MapIcon } from '../ui/icons'
+import { ArrowLeft, Download, Map as MapIcon, Maximize } from '../ui/icons'
 import { useToast } from '../ui/Toast'
 import { SaveBadge } from './EditorSaveBadge'
 import { TilemapEditor } from './TilemapEditor'
@@ -29,6 +32,8 @@ export function FocalEditorScreen({
   const { closeEditor } = usePintaApp()
   const { showToast } = useToast()
   const chrome = usePintaHostChrome()
+  const kids = usePecasDoKids()
+  const band = useCreatorPresentation()?.band ?? 'realizador'
   const document = useStore(focal.store, (state) => state.document)
   const saving = useStore(focal.store, (state) => state.saving)
   const error = useStore(focal.store, (state) => state.error)
@@ -67,6 +72,84 @@ export function FocalEditorScreen({
       setBusy(false)
     }
   }
+  function baixar(): void {
+    void finish(async () => {
+      const revision = focal.store.getState().revision
+      const capture = await captureWorkshopPintaAssetForImage(focal.id, {
+        namespace: focal.namespace,
+      })
+      if (
+        !capture.ok ||
+        capture.source.kind !== 'tilemap' ||
+        !isLocalRegionAsset(capture.source) ||
+        pintaLocalRevisionOf(capture.source) !== revision ||
+        focal.store.getState().revision !== revision
+      )
+        throw Error(COPY.scene.gestureChanged)
+      setDownload({ asset: capture.source, catalog: capture.assets ?? capture.tilesets })
+    })
+  }
+  const baixando = download ? (
+    <WorkshopMapDownload
+      open
+      asset={download.asset}
+      catalog={download.catalog}
+      onClose={() => setDownload(null)}
+    />
+  ) : null
+  if (kids) {
+    const parada = busy || saving
+    const sair = () => void finish(closeEditor, true)
+    return (
+      <TelaDaFerramenta
+        nome={document.name}
+        className="pin-original"
+        parada={busy}
+        janelas={baixando}
+        barra={
+          <BarraDaFerramenta
+            faixa={band}
+            voltar={{ rotulo: COPY.editor.back, onClick: sair, ocupado: busy }}
+            nome={document.name}
+            estado={error ? 'falhou' : saving ? 'guardando' : 'guardado'}
+            conta={chrome?.status}
+            acoes={[
+              ...(error
+                ? [
+                    {
+                      id: 'sair',
+                      nome: COPY.scene.focal.exitWithoutChange,
+                      icone: LogOut,
+                      parada,
+                      onClick: closeEditor,
+                    },
+                  ]
+                : []),
+              {
+                id: 'avancado',
+                nome: COPY.scene.avancado,
+                icone: Maximize,
+                parada,
+                onClick: () => void finish(openComplete, true),
+              },
+              {
+                id: 'baixar',
+                nome: COPY.editor.download,
+                icone: Download,
+                parada,
+                onClick: baixar,
+              },
+            ]}
+            apoios={<CreatorPresentationControls so="apoios" />}
+            ajuda={chrome?.askHelp}
+            fim={{ rotulo: COPY.faisca.done, onClick: sair, ocupado: busy && 'Guardando…' }}
+          />
+        }
+      >
+        <TilemapEditor regional={{ focal, session }} />
+      </TelaDaFerramenta>
+    )
+  }
   return (
     <div className="flex min-h-0 flex-1 flex-col">
       <header className="pin-bar shrink-0">
@@ -100,27 +183,7 @@ export function FocalEditorScreen({
         >
           {COPY.scene.avancado}
         </Button>
-        <Button
-          variant="barPrimary"
-          disabled={busy || saving}
-          onClick={() =>
-            void finish(async () => {
-              const revision = focal.store.getState().revision
-              const capture = await captureWorkshopPintaAssetForImage(focal.id, {
-                namespace: focal.namespace,
-              })
-              if (
-                !capture.ok ||
-                capture.source.kind !== 'tilemap' ||
-                !isLocalRegionAsset(capture.source) ||
-                pintaLocalRevisionOf(capture.source) !== revision ||
-                focal.store.getState().revision !== revision
-              )
-                throw Error(COPY.scene.gestureChanged)
-              setDownload({ asset: capture.source, catalog: capture.assets ?? capture.tilesets })
-            })
-          }
-        >
+        <Button variant="barPrimary" disabled={busy || saving} onClick={() => baixar()}>
           <Download aria-hidden="true" className="size-5" />
           {COPY.editor.download}
         </Button>
@@ -128,14 +191,7 @@ export function FocalEditorScreen({
       <div inert={busy} className="flex min-h-0 flex-1 flex-col">
         <TilemapEditor regional={{ focal, session }} />
       </div>
-      {download ? (
-        <WorkshopMapDownload
-          open
-          asset={download.asset}
-          catalog={download.catalog}
-          onClose={() => setDownload(null)}
-        />
-      ) : null}
+      {baixando}
     </div>
   )
 }

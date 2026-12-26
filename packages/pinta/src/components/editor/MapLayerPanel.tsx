@@ -122,7 +122,7 @@ export function MapLayerPanel({
               className="flex flex-col gap-1"
               style={{ marginInlineStart: layerAncestors(tilemap, layer).length * 8 }}
             >
-              <div className="flex items-center gap-1">
+              <div className="flex flex-wrap items-center justify-end gap-1">
                 <button
                   type="button"
                   aria-pressed={active}
@@ -131,7 +131,7 @@ export function MapLayerPanel({
                   // A linha de camada da tela-modelo: a escolhida com a borda azul, as outras lisas.
                   // `flex-wrap`: no painel estreito o selo (frente, objetos) desce para a linha de
                   // baixo em vez de espremer o nome ("Decoração" virava "I", 26/10/2026).
-                  className={`flex min-h-11 min-w-0 flex-1 flex-wrap content-center items-center gap-x-1 overflow-hidden rounded-xl border-2 px-3 py-1 text-left text-sm font-bold transition ${
+                  className={`flex min-h-11 min-w-24 flex-1 flex-wrap content-center items-center gap-x-1 overflow-hidden rounded-xl border-2 px-3 py-1 text-left text-sm font-bold transition ${
                     active ? 'border-pin-accent' : 'border-transparent hover:bg-pin-bg'
                   }`}
                 >
@@ -151,38 +151,41 @@ export function MapLayerPanel({
                     </span>
                   ) : null}
                 </button>
-                {!isTileLayer(layer) ? null : (
-                  <IconButton
-                    aria-label={`${COPY.tiles.frontLayer}: ${layer.name}`}
-                    aria-pressed={layer.front === true}
-                    active={layer.front === true}
-                    title={COPY.tiles.frontLayer}
-                    onClick={() => onToggleFront(layer.id)}
-                  >
-                    <BringToFront aria-hidden="true" className="size-5" />
-                  </IconButton>
-                )}
-                <IconButton
-                  aria-label={COPY.tiles.showOrHide(layer.name)}
-                  aria-pressed={layer.visible}
-                  title={layer.visible ? COPY.tiles.hide : COPY.tiles.show}
-                  onClick={() => onToggleVisible(layer.id)}
-                >
-                  {layer.visible ? (
-                    <Eye aria-hidden="true" className="size-5" />
-                  ) : (
-                    <EyeOff aria-hidden="true" className="size-5" />
+                {/* Os botões descem juntos quando o nome não cabe ao lado. */}
+                <span className="flex flex-none items-center gap-1">
+                  {!isTileLayer(layer) ? null : (
+                    <IconButton
+                      aria-label={`${COPY.tiles.frontLayer}: ${layer.name}`}
+                      aria-pressed={layer.front === true}
+                      active={layer.front === true}
+                      title={COPY.tiles.frontLayer}
+                      onClick={() => onToggleFront(layer.id)}
+                    >
+                      <BringToFront aria-hidden="true" className="size-5" />
+                    </IconButton>
                   )}
-                </IconButton>
-                {removable ? (
                   <IconButton
-                    aria-label={`${COPY.tiles.removeLayer}: ${layer.name}`}
-                    title={COPY.tiles.removeLayer}
-                    onClick={() => onRemoveLayer(layer.id)}
+                    aria-label={COPY.tiles.showOrHide(layer.name)}
+                    aria-pressed={layer.visible}
+                    title={layer.visible ? COPY.tiles.hide : COPY.tiles.show}
+                    onClick={() => onToggleVisible(layer.id)}
                   >
-                    <Trash2 aria-hidden="true" className="size-5" />
+                    {layer.visible ? (
+                      <Eye aria-hidden="true" className="size-5" />
+                    ) : (
+                      <EyeOff aria-hidden="true" className="size-5" />
+                    )}
                   </IconButton>
-                ) : null}
+                  {removable ? (
+                    <IconButton
+                      aria-label={`${COPY.tiles.removeLayer}: ${layer.name}`}
+                      title={COPY.tiles.removeLayer}
+                      onClick={() => onRemoveLayer(layer.id)}
+                    >
+                      <Trash2 aria-hidden="true" className="size-5" />
+                    </IconButton>
+                  ) : null}
+                </span>
               </div>
               {active ? (
                 <MapLayerDetails tilemap={tilemap} layer={layer} features={features} />

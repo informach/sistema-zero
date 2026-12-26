@@ -2,24 +2,22 @@
 
 import type { AgeBand } from '@sistemazero/core/age-bands'
 import { CircleHelp, Ellipsis, Redo2, TriangleAlert, Undo2 } from 'lucide-react'
-import { type MouseEvent, type ReactNode, useEffect, useRef, useState } from 'react'
+import { type ComponentPropsWithoutRef, type MouseEvent, type ReactNode, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { Botao, BotaoComFigura } from './botao'
 import { AvisoDaBarra, BarraDoEditor, BotaoDePainel } from './editor'
-import { PainelDaPlataforma } from './lugar-do-painel'
-import { Opcao, Opcoes, PainelDoEditor } from './painel'
+import { LARGURA_DO_CELULAR, useLargura } from './largura'
+import { useLugarDoFim } from './lugar-do-painel'
+import { Opcao, Opcoes } from './painel'
+import {
+  PAINEIS_DA_FERRAMENTA,
+  type PaineisDaBarra,
+  PainelDaFerramenta,
+} from './painel-da-ferramenta'
 import { BotaoDeDesenho, Voltar } from './quadrado'
 import { type CorDeFuncao, desde } from './regua'
 import { Guardado, Selo } from './selo'
 import type { Icone } from './tipos'
-
-/** Um botão da barra que abre um painel ao lado do trabalho. */
-export interface PainelDaBarra {
-  id: string
-  nome: string
-  icone: Icone
-  aberto: boolean
-  onClick: () => void
-}
 
 /** Um comando da ferramenta, com o desenho na cor da função: "Carinhas". */
 export interface ComandoDaBarra {
@@ -27,6 +25,8 @@ export interface ComandoDaBarra {
   nome: string
   icone: Icone
   cor: CorDeFuncao
+  /** Ainda não há no que mexer. */
+  parado?: boolean
   onClick: () => void
 }
 
@@ -51,26 +51,24 @@ interface Volta {
   onClick: () => void
 }
 
-/** Abaixo disto a barra é a do celular. */
-const CELULAR = 640
-/** Abaixo disto os painéis entram em "Mais opções". */
-const COM_PAINEIS = 1000
-
-/** A largura que a barra tem: a ferramenta também abre dentro da aula. */
-function useLargura() {
-  const caixa = useRef<HTMLDivElement>(null)
-  const [largura, setLargura] = useState(Number.POSITIVE_INFINITY)
-  useEffect(() => {
-    const esta = caixa.current
-    if (!esta || typeof ResizeObserver === 'undefined') return
-    const vigia = new ResizeObserver(() => {
-      if (esta.clientWidth) setLargura(esta.clientWidth)
-    })
-    vigia.observe(esta)
-    return () => vigia.disconnect()
-  }, [])
-  return [caixa, largura] as const
+/** Um botão branco da ferramenta, com desenho e palavra: "Baixar". */
+export interface AcaoDaBarra {
+  id: string
+  nome: string
+  icone: Icone
+  /** Está à vista agora: "Ver lista". */
+  ligada?: boolean
+  parada?: boolean
+  onClick: () => void
 }
+
+/** Abaixo disto os painéis, os Apoios e a ajuda entram em "Mais opções". */
+const TABLET = 896
+/** O que a barra ocupa sem os painéis (voltar, nome, Carinhas, desfazer, Pronto!) e cada painel. */
+const SEM_OS_PAINEIS = 620
+const CADA_PAINEL = 74
+/** O que as palavras do Realizador ocupam a mais. */
+const AS_PALAVRAS = 130
 
 /** Ctrl, Cmd e o botão do meio ficam com o navegador: a ajuda abre em outra aba. */
 const cliqueSimples = (e: MouseEvent) =>
@@ -99,10 +97,34 @@ function EstadoDaCriacao({
   )
 }
 
+/** Desfazer, Refazer e Mais opções: só o desenho, ou com a palavra ao lado no Realizador. */
+function SoODesenho({
+  nome,
+  palavra = nome,
+  icone,
+  palavras,
+  ...resto
+}: {
+  nome: string
+  palavra?: string
+  icone: Icone
+  palavras: boolean
+} & Omit<ComponentPropsWithoutRef<'button'>, 'children'>) {
+  return palavras ? (
+    <BotaoDePainel {...resto} aria-label={nome} icone={icone}>
+      {palavra}
+    </BotaoDePainel>
+  ) : (
+    <BotaoDeDesenho {...resto} rotulo={nome} icone={icone} />
+  )
+}
+
 /**
  * A barra do alto do Pinta, do Molda e do Pensa com uma criação aberta, na ordem das quatro
  * ferramentas. Sem espaço, os botões entram no painel "Mais opções": primeiro os painéis, os Apoios
- * e a ajuda; no celular, também o que é da criação e o Refazer.
+ * e a ajuda; no celular, também o Refazer. O que é da criação e o último botão vão, no celular, para
+ * o `LugarDoFim` da ferramenta; se ela não marcou um, "Carinhas" entra em "Mais opções". No
+ * Realizador, com lugar, Desfazer, Refazer e Mais têm a palavra ao lado do desenho.
  */
 export function BarraDaFerramenta({
   faixa,
@@ -113,7 +135,9 @@ export function BarraDaFerramenta({
   estado,
   conta,
   comandos = [],
-  paineis = [],
+  paineis,
+  acoes = [],
+  mais: sempreEmMais = [],
   apoios,
   ouvir,
   ajuda,
@@ -136,13 +160,18 @@ export function BarraDaFerramenta({
   /** O que é da criação, junto do nome: "Carinhas". */
   comandos?: readonly ComandoDaBarra[]
   /** Do Construtor em diante: Plano, Versões, Conferir. */
-  paineis?: readonly PainelDaBarra[]
-  /** O botão dos Apoios da plataforma, ou o painel em que a ferramenta junta os dela. */
-  apoios?: ReactNode | PainelDaBarra
+  paineis?: PaineisDaBarra
+  /** Ao lado dos painéis, o que faz e não abre nada. Sem espaço, vão para "Mais opções". */
+  acoes?: readonly AcaoDaBarra[]
+  /** O que mora sempre em "Mais opções": com alguma coisa aqui, o botão não some. */
+  mais?: readonly AcaoDaBarra[]
+  /** O botão dos Apoios da plataforma, onde a ferramenta não os junta num painel. */
+  apoios?: ReactNode
   /** O Ouvir da orientação, dentro da aula. */
   ouvir?: ReactNode
   ajuda?: AjudaDaFerramenta | null
-  desfazer: Volta
+  /** O cenário aberto em pedaços guarda cada gesto e não tem volta. */
+  desfazer?: Volta
   /** Na Faísca só há Desfazer. */
   refazer?: Volta
   /** Antes do último botão: "Usar no meu plano". */
@@ -156,20 +185,59 @@ export function BarraDaFerramenta({
 }) {
   const [caixa, largura] = useLargura()
   const [mais, setMais] = useState(false)
-  const celular = largura < CELULAR
-  const estreita = celular || (paineis.length > 0 && largura < COM_PAINEIS)
+  const celular = largura < LARGURA_DO_CELULAR
+  const comPalavras = faixa === 'realizador'
+  // Cada painel ocupa o lugar dele: com muitos, a barra só cabe inteira numa tela maior.
+  const estreita =
+    celular ||
+    largura <
+      Math.max(
+        TABLET,
+        SEM_OS_PAINEIS +
+          ((paineis?.ids.length ?? 0) + acoes.length) * CADA_PAINEL +
+          (comPalavras ? AS_PALAVRAS : 0),
+      )
+  const palavras = comPalavras && !estreita
+  const temMais = estreita || sempreEmMais.length > 0
   const jovem = desde(faixa, 'construtor')
-  const painelDosApoios = ehPainel(apoios) ? apoios : null
-  const botaoDosApoios = painelDosApoios ? (
-    <BotaoDeDesenho
-      rotulo={painelDosApoios.nome}
-      icone={painelDosApoios.icone}
-      aria-expanded={painelDosApoios.aberto}
-      onClick={painelDosApoios.onClick}
-    />
-  ) : (
-    (apoios as ReactNode)
-  )
+  const lugarDoFim = useLugarDoFim()
+  const embaixo = celular ? lugarDoFim : null
+  const botoesDaCriacao = comandos.map((comando) => (
+    <BotaoComFigura
+      key={comando.id}
+      icone={comando.icone}
+      cor={comando.cor}
+      aria-haspopup="dialog"
+      disabled={comando.parado || parada}
+      onClick={comando.onClick}
+    >
+      {comando.nome}
+    </BotaoComFigura>
+  ))
+  const ultimo = fim ? (
+    <Botao
+      papel="terminar"
+      ocupado={fim.ocupado}
+      disabled={parada || Boolean(fim.ocupado)}
+      aria-label={fim.rotulo}
+      onClick={fim.onClick}
+    >
+      {fim.rotulo}
+    </Botao>
+  ) : null
+  const paineisDoTrabalho = paineis?.ids.filter((id) => id !== 'apoios') ?? []
+  const comPainelDosApoios = paineis?.ids.includes('apoios')
+  const botaoDosApoios =
+    paineis && comPainelDosApoios ? (
+      <BotaoDeDesenho
+        rotulo={PAINEIS_DA_FERRAMENTA.apoios.nome}
+        icone={PAINEIS_DA_FERRAMENTA.apoios.icone}
+        aria-expanded={paineis.aberto === 'apoios'}
+        onClick={() => paineis.trocar('apoios')}
+      />
+    ) : (
+      apoios
+    )
   const abrirAjuda = (evento: MouseEvent) => {
     if (!ajuda?.onNavigate || !cliqueSimples(evento)) return
     evento.preventDefault()
@@ -180,7 +248,7 @@ export function BarraDaFerramenta({
     fazer()
   }
   return (
-    <div ref={caixa} className="kz-barra-da-ferramenta">
+    <div ref={caixa} className="kz-barra-da-ferramenta" data-palavras={palavras || undefined}>
       <BarraDoEditor
         voltar={
           voltar ? (
@@ -203,34 +271,8 @@ export function BarraDaFerramenta({
         nome={nome}
         onAbrirNome={onMudarNome}
         guardado={<EstadoDaCriacao estado={estado} conta={conta} />}
-        meio={
-          comandos.length && !celular
-            ? comandos.map((comando) => (
-                <BotaoComFigura
-                  key={comando.id}
-                  icone={comando.icone}
-                  cor={comando.cor}
-                  aria-haspopup="dialog"
-                  onClick={comando.onClick}
-                >
-                  {comando.nome}
-                </BotaoComFigura>
-              ))
-            : undefined
-        }
-        fim={
-          fim ? (
-            <Botao
-              papel="terminar"
-              ocupado={fim.ocupado}
-              disabled={parada || Boolean(fim.ocupado)}
-              aria-label={fim.rotulo}
-              onClick={fim.onClick}
-            >
-              {fim.rotulo}
-            </Botao>
-          ) : null
-        }
+        meio={comandos.length && !celular ? botoesDaCriacao : undefined}
+        fim={embaixo ? null : ultimo}
         aviso={
           estado === 'falhou' && naoGuardou ? (
             <AvisoDaBarra
@@ -250,14 +292,25 @@ export function BarraDaFerramenta({
       >
         {estreita ? null : (
           <>
-            {paineis.map((painel) => (
+            {paineisDoTrabalho.map((id) => (
               <BotaoDePainel
-                key={painel.id}
-                icone={painel.icone}
-                aberto={painel.aberto}
-                onClick={painel.onClick}
+                key={id}
+                icone={PAINEIS_DA_FERRAMENTA[id].icone}
+                aberto={paineis?.aberto === id}
+                onClick={() => paineis?.trocar(id)}
               >
-                {painel.nome}
+                {PAINEIS_DA_FERRAMENTA[id].nome}
+              </BotaoDePainel>
+            ))}
+            {acoes.map((acao) => (
+              <BotaoDePainel
+                key={acao.id}
+                icone={acao.icone}
+                aria-pressed={acao.ligada}
+                disabled={acao.parada || parada}
+                onClick={acao.onClick}
+              >
+                {acao.nome}
               </BotaoDePainel>
             ))}
             {voltar ? botaoDosApoios : null}
@@ -283,70 +336,102 @@ export function BarraDaFerramenta({
             )}
           </>
         )}
-        <BotaoDeDesenho
-          rotulo="Desfazer"
-          icone={Undo2}
-          disabled={!desfazer.pode || parada}
-          onClick={desfazer.onClick}
-        />
+        {!desfazer ? null : faixa === 'faisca' && !estreita ? (
+          <BotaoComFigura
+            acao="desfazer"
+            disabled={!desfazer.pode || parada}
+            onClick={desfazer.onClick}
+          />
+        ) : (
+          <SoODesenho
+            nome="Desfazer"
+            icone={Undo2}
+            palavras={palavras}
+            disabled={!desfazer.pode || parada}
+            onClick={desfazer.onClick}
+          />
+        )}
         {refazer && !celular ? (
-          <BotaoDeDesenho
-            rotulo="Refazer"
+          <SoODesenho
+            nome="Refazer"
             icone={Redo2}
+            palavras={palavras}
             disabled={!refazer.pode || parada}
             onClick={refazer.onClick}
           />
         ) : null}
-        {estreita ? (
-          <BotaoDeDesenho
-            rotulo="Mais opções"
+        {temMais ? (
+          <SoODesenho
+            nome="Mais opções"
+            palavra="Mais"
             icone={Ellipsis}
+            palavras={palavras}
             aria-expanded={mais}
             onClick={() => setMais(!mais)}
           />
         ) : null}
         {extra}
       </BarraDoEditor>
-      {mais && estreita ? (
-        <PainelDaPlataforma aoCeder={() => setMais(false)}>
-          <PainelDoEditor titulo="Mais opções" onFechar={() => setMais(false)}>
-            <Opcoes nome="Nesta criação">
-              {celular
-                ? comandos.map((comando) => (
-                    <Opcao
-                      key={comando.id}
-                      icone={comando.icone}
-                      nome={comando.nome}
-                      onClick={depoisDeFechar(comando.onClick)}
-                    />
-                  ))
-                : null}
-              {refazer && celular ? (
-                <Opcao
-                  icone={Redo2}
-                  nome="Refazer"
-                  disabled={!refazer.pode}
-                  onClick={refazer.onClick}
-                />
-              ) : null}
-              {paineis.map((painel) => (
-                <Opcao
-                  key={painel.id}
-                  icone={painel.icone}
-                  nome={painel.nome}
-                  onClick={depoisDeFechar(painel.onClick)}
-                />
-              ))}
-            </Opcoes>
+      {embaixo
+        ? createPortal(
+            <>
+              {botoesDaCriacao}
+              {ultimo}
+            </>,
+            embaixo,
+          )
+        : null}
+      {mais && temMais ? (
+        <PainelDaFerramenta titulo="Mais opções" onFechar={() => setMais(false)}>
+          <Opcoes nome="Nesta criação">
+            {celular && !embaixo
+              ? comandos.map((comando) => (
+                  <Opcao
+                    key={comando.id}
+                    icone={comando.icone}
+                    nome={comando.nome}
+                    disabled={comando.parado || parada}
+                    onClick={depoisDeFechar(comando.onClick)}
+                  />
+                ))
+              : null}
+            {refazer && celular ? (
+              <Opcao
+                icone={Redo2}
+                nome="Refazer"
+                disabled={!refazer.pode}
+                onClick={refazer.onClick}
+              />
+            ) : null}
+            {estreita
+              ? paineisDoTrabalho.map((id) => (
+                  <Opcao
+                    key={id}
+                    {...PAINEIS_DA_FERRAMENTA[id]}
+                    onClick={depoisDeFechar(() => paineis?.trocar(id))}
+                  />
+                ))
+              : null}
+            {[...(estreita ? acoes : []), ...sempreEmMais].map((acao) => (
+              <Opcao
+                key={acao.id}
+                icone={acao.icone}
+                nome={acao.nome}
+                ligada={acao.ligada}
+                disabled={acao.parada || parada}
+                onClick={depoisDeFechar(acao.onClick)}
+              />
+            ))}
+          </Opcoes>
+          {estreita ? (
             <Opcoes nome="Ajuda e apoios">
-              {painelDosApoios ? (
+              {comPainelDosApoios ? (
                 <Opcao
-                  icone={painelDosApoios.icone}
-                  nome={painelDosApoios.nome}
-                  onClick={depoisDeFechar(painelDosApoios.onClick)}
+                  {...PAINEIS_DA_FERRAMENTA.apoios}
+                  onClick={depoisDeFechar(() => paineis?.trocar('apoios'))}
                 />
               ) : (
-                (apoios as ReactNode)
+                apoios
               )}
               {ajuda ? (
                 <Opcao
@@ -358,13 +443,9 @@ export function BarraDaFerramenta({
                 />
               ) : null}
             </Opcoes>
-          </PainelDoEditor>
-        </PainelDaPlataforma>
+          ) : null}
+        </PainelDaFerramenta>
       ) : null}
     </div>
   )
-}
-
-function ehPainel(apoios: ReactNode | PainelDaBarra): apoios is PainelDaBarra {
-  return Boolean(apoios && typeof apoios === 'object' && 'icone' in apoios && 'aberto' in apoios)
 }

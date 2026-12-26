@@ -8,6 +8,7 @@
  * `@sistemazero/core/creations/inventor-work`); a tela só existe com `INVENTOR_FORMATO.grava`.
  * Os textos são da criança: nunca vão para a voz da plataforma (`renderPlatformListen`).
  */
+
 import { pintaContentFingerprint } from '@sistemazero/core/creations'
 import {
   INVENTOR_CHECK_IDS,
@@ -22,6 +23,7 @@ import {
   nextInventorPartState,
   withoutInventorWork,
 } from '@sistemazero/core/creations/inventor-work'
+import type { CorDeFuncao } from '@sistemazero/ui/kids'
 import { pintaAssetToWire } from '../../../assets/wire'
 import { semTrabalhoDoArquiteto } from '../../../core/arquitetoFormat'
 import { resizeAsset } from '../../../core/assetResize'
@@ -51,25 +53,20 @@ function tecla(tool: VectorTool): string {
   return TOOLS.find((item) => item.id === tool)?.shortcut ?? ''
 }
 
-function info(
-  id: InventorTool,
-  tile: string,
-  ink: string,
-  vectorTool: VectorTool,
-): InventorToolInfo {
-  return { id, label: COPY.inventor.tool[id], tile, ink, vectorTool, tecla: tecla(vectorTool) }
+function info(id: InventorTool, cor: CorDeFuncao, vectorTool: VectorTool): InventorToolInfo {
+  return { id, label: COPY.inventor.tool[id], cor, vectorTool, tecla: tecla(vectorTool) }
 }
 
 /** Na ordem do canvas: Escolher V, Lápis B, Linha L, Formas U, Balde G, Apagar E, Pegar cor I, Mão H. */
 export const INVENTOR_TOOLS: readonly InventorToolInfo[] = [
-  info('escolher', '#6D3BF5', '#FFFFFF', 'select'),
-  info('lapis', '#1B5CF3', '#FFFFFF', 'brush'),
-  info('linha', '#0E7C86', '#FFFFFF', 'line'),
-  info('formas', '#FFC02E', '#0F1A33', 'rect'),
-  info('balde', '#0B7A54', '#FFFFFF', 'fill'),
-  info('apagar', '#B55A00', '#FFFFFF', 'eraser'),
-  info('pegar', '#C8246F', '#FFFFFF', 'picker'),
-  info('mao', '#46536E', '#FFFFFF', 'pan'),
+  info('escolher', 'azul', 'select'),
+  info('lapis', 'laranja', 'brush'),
+  info('linha', 'teal', 'line'),
+  info('formas', 'roxo', 'rect'),
+  info('balde', 'verde', 'fill'),
+  info('apagar', 'vermelho', 'eraser'),
+  info('pegar', 'rosa', 'picker'),
+  info('mao', 'cinza', 'pan'),
 ]
 
 const FORMAS_DE_ARRASTAR: readonly VectorTool[] = ['rect', 'ellipse', 'polygon', 'star']

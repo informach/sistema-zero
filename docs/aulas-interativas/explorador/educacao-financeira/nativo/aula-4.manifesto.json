@@ -30,7 +30,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Abra as colunas e compare os totais.",
+                "prompt": "Toque em Entrega e depois em Total. Qual loja cobra menos?",
                 "hints": [
                   "Avance até aparecer o total em reais.",
                   "Sem a entrega, olhe só a coluna do preço."

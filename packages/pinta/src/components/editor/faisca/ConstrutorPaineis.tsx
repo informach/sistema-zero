@@ -3,49 +3,15 @@
  * Versões e Conferir, e a escolha do "Ver no cenário". São cartões por cima da tela (um de cada
  * vez), com "Fechar"; quem guarda o estado é o `FaiscaVectorEditor`.
  */
+
+import { ApoiosDaFerramenta } from '@sistemazero/ui/creator-presentation-controls'
+import { Ajuste, Botao, PainelDaFerramenta } from '@sistemazero/ui/kids'
 import { type JSX, type ReactNode, useState } from 'react'
 import { COPY } from '../../../core/copy'
 import type { PintaVectorVersion, VectorFrame } from '../../../core/project'
 import { VectorFrameSvg } from '../../../vector/VectorFrameSvg'
 import type { ItemDoPlano } from './construtor'
 import { quando } from './construtor'
-
-/** O cartão por cima da tela (um de cada vez), com Fechar e Esc. O Inventor também usa. */
-export function Painel({
-  rotulo,
-  titulo,
-  lado,
-  onFechar,
-  selo,
-  children,
-}: {
-  rotulo: string
-  titulo: string
-  lado: 'plano' | 'direita' | 'conferir'
-  onFechar: () => void
-  selo?: ReactNode
-  children: ReactNode
-}): JSX.Element {
-  return (
-    <section
-      role="dialog"
-      aria-label={rotulo}
-      className={`pin-construtor-painel pin-construtor-painel--${lado}`}
-      onKeyDown={(event) => {
-        if (event.key === 'Escape') onFechar()
-      }}
-    >
-      <div className="pin-construtor-painel__cabeca">
-        <b className="pin-construtor-painel__titulo">{titulo}</b>
-        {selo}
-        <button type="button" className="pin-construtor-mini" onClick={onFechar}>
-          {COPY.construtor.fechar}
-        </button>
-      </div>
-      {children}
-    </section>
-  )
-}
 
 export interface Apoio {
   id: 'prever' | 'cenario' | 'seda'
@@ -62,32 +28,17 @@ export function PainelApoios({
   onFechar: () => void
 }): JSX.Element {
   return (
-    <Painel
-      rotulo={COPY.construtor.apoios}
-      titulo={COPY.construtor.apoios}
-      lado="direita"
-      onFechar={onFechar}
-    >
-      {apoios.map((apoio) => {
-        const texto = COPY.construtor.apoio[apoio.id]
-        return (
-          <button
-            key={apoio.id}
-            type="button"
-            role="switch"
-            aria-checked={apoio.ligado}
-            className="pin-construtor-apoio"
-            onClick={() => onTrocar(apoio.id)}
-          >
-            <span className="pin-construtor-apoio__texto">
-              <b>{texto.nome}</b>
-              <span>{texto.texto}</span>
-            </span>
-            <span className="pin-construtor-chave" aria-hidden="true" />
-          </button>
-        )
-      })}
-    </Painel>
+    <PainelDaFerramenta titulo={COPY.construtor.apoios} onFechar={onFechar}>
+      <ApoiosDaFerramenta
+        apoios={apoios.map(({ id, ligado }) => ({
+          id,
+          nome: COPY.construtor.apoio[id].nome,
+          frase: COPY.construtor.apoio[id].texto,
+          ligado,
+          trocar: () => onTrocar(id),
+        }))}
+      />
+    </PainelDaFerramenta>
   )
 }
 
@@ -119,10 +70,9 @@ export function PainelPlano({
     setRascunho('')
   }
   return (
-    <Painel
-      rotulo={COPY.construtor.planoTitulo}
+    <PainelDaFerramenta
       titulo={COPY.construtor.planoTitulo}
-      lado="plano"
+      largo
       onFechar={onFechar}
       selo={
         doPensa ? <span className="pin-construtor-selo">{COPY.construtor.planoDoPensa}</span> : null
@@ -169,13 +119,13 @@ export function PainelPlano({
               }}
             />
           </label>
-          <button type="button" className="pin-construtor-botao" onClick={adicionar}>
+          <Botao papel="projeto" onClick={adicionar}>
             {COPY.construtor.porNoPlano}
-          </button>
+          </Botao>
         </div>
       )}
       <span className="pin-construtor-dica">{COPY.construtor.planoDica}</span>
-    </Painel>
+    </PainelDaFerramenta>
   )
 }
 
@@ -225,10 +175,8 @@ export function PainelVersoes({
     if (onGuardar(nome)) setNome('')
   }
   return (
-    <Painel
-      rotulo={COPY.construtor.versoes}
+    <PainelDaFerramenta
       titulo={COPY.construtor.versoes}
-      lado="direita"
       onFechar={onFechar}
       selo={
         <span className="pin-construtor-dica">
@@ -246,21 +194,13 @@ export function PainelVersoes({
                 <b>{versao.name}</b>
                 <span>{quando(versao.createdAt, agora)}</span>
               </span>
-              <button
-                type="button"
-                className="pin-construtor-mini"
-                onClick={() => onComparar(versao.id)}
-              >
-                {COPY.construtor.comparar}
-              </button>
-              <button
-                type="button"
-                className="pin-construtor-mini"
+              <Ajuste onClick={() => onComparar(versao.id)}>{COPY.construtor.comparar}</Ajuste>
+              <Ajuste
                 aria-label={COPY.construtor.voltarAVersao(versao.name)}
                 onClick={() => onVoltar(versao.id)}
               >
                 {COPY.construtor.voltarAEsta}
-              </button>
+              </Ajuste>
             </li>
           ))}
         </ul>
@@ -278,42 +218,30 @@ export function PainelVersoes({
             }}
           />
         </label>
-        <button type="button" className="pin-construtor-botao" onClick={guardar}>
+        <Botao papel="projeto" onClick={guardar}>
           {COPY.construtor.guardarVersao}
-        </button>
+        </Botao>
       </div>
       {onFazerImagem || onBaixarArquivo ? (
         <div className="pin-construtor-divisa" aria-hidden="true" />
       ) : null}
       {onFazerImagem ? (
         <div className="pin-construtor-saida">
-          <button
-            type="button"
-            className="pin-construtor-mini pin-construtor-mini--alto"
-            disabled={ocupado}
-            aria-busy={ocupado}
-            onClick={onFazerImagem}
-          >
+          <Ajuste disabled={ocupado} aria-busy={ocupado} onClick={onFazerImagem}>
             {COPY.construtor.fazerImagem}
-          </button>
+          </Ajuste>
           <span className="pin-construtor-dica">{COPY.construtor.imagemNota}</span>
         </div>
       ) : null}
       {onBaixarArquivo ? (
         <div className="pin-construtor-saida">
-          <button
-            type="button"
-            className="pin-construtor-mini pin-construtor-mini--alto"
-            disabled={ocupado}
-            aria-busy={ocupado}
-            onClick={onBaixarArquivo}
-          >
+          <Ajuste disabled={ocupado} aria-busy={ocupado} onClick={onBaixarArquivo}>
             {COPY.construtor.baixarArquivo}
-          </button>
+          </Ajuste>
           <span className="pin-construtor-dica">{COPY.construtor.arquivoNota}</span>
         </div>
       ) : null}
-    </Painel>
+    </PainelDaFerramenta>
   )
 }
 
@@ -338,9 +266,7 @@ export function CompararVersao({
       </figure>
       <span className="pin-construtor-linha">
         <b>{versao.name}</b>
-        <button type="button" className="pin-construtor-mini" onClick={onFechar}>
-          {COPY.construtor.fechar}
-        </button>
+        <Ajuste onClick={onFechar}>{COPY.construtor.fechar}</Ajuste>
       </span>
     </div>
   )
@@ -377,12 +303,7 @@ export function PainelConferir({
   const feitos = itens.filter((item) => item.feito).length
   const pronto = feitos === itens.length
   return (
-    <Painel
-      rotulo={COPY.construtor.conferir}
-      titulo={COPY.construtor.conferirTitulo}
-      lado="conferir"
-      onFechar={onFechar}
-    >
+    <PainelDaFerramenta titulo={COPY.construtor.conferirTitulo} onFechar={onFechar}>
       {itens.map((item) => (
         // biome-ignore lint/a11y/useSemanticElements: o item inteiro (caixa, frase e nota) é o alvo de 52 px do canvas
         <button
@@ -423,19 +344,13 @@ export function PainelConferir({
             : COPY.construtor.faltam(itens.length - feitos, itens.length)}
         </span>
         {pronto && podeUsar ? (
-          <button
-            type="button"
-            className="pin-construtor-botao pin-construtor-botao--verde"
-            disabled={usando}
-            aria-busy={usando}
-            onClick={onUsarNoJogo}
-          >
+          <Botao papel="terminar" disabled={usando} aria-busy={usando} onClick={onUsarNoJogo}>
             {COPY.construtor.usarNoJogo}
-          </button>
+          </Botao>
         ) : null}
       </div>
       {semJogo ? <span className="pin-construtor-dica">{COPY.construtor.semJogo}</span> : null}
-    </Painel>
+    </PainelDaFerramenta>
   )
 }
 
@@ -460,7 +375,7 @@ export function EscolherVista({
   onFechar: () => void
 }): JSX.Element {
   return (
-    <Painel rotulo={titulo} titulo={titulo} lado="direita" onFechar={onFechar}>
+    <PainelDaFerramenta titulo={titulo} onFechar={onFechar}>
       {opcoes.length === 0 ? (
         <span className="pin-construtor-dica">{vazio}</span>
       ) : (
@@ -483,6 +398,6 @@ export function EscolherVista({
           ))}
         </div>
       )}
-    </Painel>
+    </PainelDaFerramenta>
   )
 }

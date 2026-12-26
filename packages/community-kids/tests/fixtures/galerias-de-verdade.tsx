@@ -1,11 +1,23 @@
 import type { AgeBand } from '@sistemazero/core/age-bands'
-import type { ReactNode } from 'react'
+import { type ReactNode, useEffect, useState } from 'react'
 import { MoldaHostChromeProvider } from '../../../molda/src/components/hostChrome'
 import { MoldaApp } from '../../../molda/src/components/MoldaApp'
+import type { MoldaAsset } from '../../../molda/src/core/model'
 import { createMemoryPersistence as createMoldaMemory } from '../../../molda/src/state/memoryPersistence'
+import { getDefaultMoldaPersistence } from '../../../molda/src/state/persistence'
 import { findTemplate as findMoldaTemplate } from '../../../molda/src/templates/catalog'
 import '../../../molda/src/styles/molda.css'
-import { type PensaBoardDocument, pensaBoardNode } from '@sistemazero/core/pensa'
+import {
+  type PensaBoardDocument,
+  type PensaBoardNode,
+  pensaBoardNode,
+  pensaBoardThumb,
+} from '@sistemazero/core/pensa'
+import {
+  FAISCA_HISTORIAS_PRONTAS,
+  quadroDaHistoria,
+} from '../../../pensa/src/board/faisca/historiasProntas'
+import { faiscaStarterBoard } from '../../../pensa/src/board/faiscaStarterBoard'
 import { HISTORIAS_DO_EXPLORADOR, ideiaDaHistoria } from '../../../pensa/src/board/galeria/quadros'
 import { PensaBoardApp } from '../../../pensa/src/board/PensaBoardApp'
 import { PensaHostChromeProvider } from '../../../pensa/src/components/hostChrome'
@@ -80,6 +92,9 @@ function desenhos(): PintaAsset[] {
   return [...saida, ...fase]
 }
 
+/** As cenas com um desenho já aberto. */
+const ABERTOS: Record<string, string> = { vetor: 'dragao-verde', pixel: 'heroi-corajoso' }
+
 function pinta(cena: string, faixa: AgeBand): ReactNode {
   const todos = cena === 'vazia' ? [] : desenhos()
   const base = createMemoryPersistence(
@@ -95,6 +110,9 @@ function pinta(cena: string, faixa: AgeBand): ReactNode {
       : todos,
   )
   const tirado = todos.find((a) => a.name === 'peixe-torto')?.id
+  const aberto = todos.find((a) =>
+    cena === 'mapa' ? a.kind === 'tilemap' : a.name === ABERTOS[cena],
+  )?.id
   const persistence =
     cena === 'falha'
       ? {
@@ -140,6 +158,7 @@ function pinta(cena: string, faixa: AgeBand): ReactNode {
           sendToStudio: async () => ({ ok: true }),
           drawingMarks: marcasDeMentira(tirado ? [tirado] : []),
           ...(cena === 'sumiu' ? { initialAssetId: 'nao-existe' } : {}),
+          ...(aberto ? { initialAssetId: aberto } : {}),
           ...(cena === 'missao'
             ? {
                 initialIntent: {
@@ -199,6 +218,26 @@ async function estudio(cena: string, faixa: AgeBand): Promise<ReactNode> {
 }
 
 /* ------------------------------------------------------------------ Molda */
+function MoldaAberto({ faixa, modelo }: { faixa: AgeBand; modelo: MoldaAsset }): ReactNode {
+  const [guardado, setGuardado] = useState(false)
+  useEffect(() => {
+    void getDefaultMoldaPersistence()
+      .save(modelo)
+      .then(() => setGuardado(true))
+  }, [modelo])
+  return guardado ? (
+    <MoldaHostChromeProvider value={chrome}>
+      <MoldaApp
+        adapter={{
+          presentation: creatorPedagogicalPresentation('molda', faixa),
+          studioOwned: true,
+          onOpenStudio() {},
+          initialAssetId: modelo.id,
+        }}
+      />
+    </MoldaHostChromeProvider>
+  ) : null
+}
 function molda(cena: string, faixa: AgeBand): ReactNode {
   const nomes = ['casa-da-praia', 'carro-azul', 'arvore-grande', 'foguete-veloz', 'meus-cristais']
   const ordem = ['casa', 'carro', 'arvore', 'nave', 'cristal', 'personagem'] as const
@@ -211,6 +250,8 @@ function molda(cena: string, faixa: AgeBand): ReactNode {
             ? [{ ...modelo, name: nomes[i] ?? 'teste-do-bloco', updatedAt: AGORA - (i + 1) * DIA }]
             : []
         })
+  // Aberto, o modelo é lido do navegador, como no app.
+  if (cena === 'dentro' && modelos[0]) return <MoldaAberto faixa={faixa} modelo={modelos[0]} />
   const base = createMoldaMemory(modelos)
   const tirado = modelos.find((m) => m.name === 'teste-do-bloco')?.id
   const persistence = {
@@ -286,6 +327,46 @@ function historia(i: number, titulo: string, acontece?: string, final?: string) 
   if (final) doc = comFigura(doc, 'Final', final)
   return doc
 }
+/** Um quadro com os quatro tipos, um grupo com ideias dentro e as ligações entre elas. */
+function planoDoJogo(): PensaBoardDocument {
+  const no = (
+    texto: string,
+    x: number,
+    y: number,
+    resto: Partial<PensaBoardNode> = {},
+  ): PensaBoardNode => ({ ...pensaBoardNode('text', x, y), text: texto, ...resto })
+  const grupo: PensaBoardNode = { ...pensaBoardNode('group', 24, 24), text: 'A fazer' }
+  const heroi = no('Desenhar o herói no Pinta', 44, 74, { groupId: grupo.id })
+  const fase = no('Montar a fase 2', 44, 164, { groupId: grupo.id })
+  const duvida = no('Quantas chaves abrem a porta?', 380, 60, {
+    role: 'question',
+    labels: ['porta'],
+  })
+  const chaves = no('A porta pede duas chaves', 380, 260, { role: 'alternative' })
+  const decisao = no('Uma chave em cada fase.\nTestei com três amigos.', 740, 260, {
+    role: 'decision',
+  })
+  const ficha = no('Ficha do herói\nNome: Sapo saltador\nCor: verde', 740, 40)
+  const ligar = (de: PensaBoardNode, ate: PensaBoardNode, label = '') => ({
+    id: crypto.randomUUID(),
+    from: de.id,
+    to: ate.id,
+    label,
+  })
+  return {
+    version: 1,
+    title: 'Plano do jogo',
+    nodes: [grupo, heroi, fase, duvida, chaves, decisao, ficha],
+    links: [ligar(fase, duvida, 'acontece na'), ligar(duvida, chaves), ligar(chaves, decisao)],
+  }
+}
+function historiaCheia(): PensaBoardDocument {
+  const [sapo] = FAISCA_HISTORIAS_PRONTAS
+  if (!sapo) throw new Error('história')
+  return quadroDaHistoria(sapo)
+}
+/** Cenas com um quadro aberto: a primeira ideia da lista. */
+const QUADRO_ABERTO = ['dentro', 'comeco']
 function pensa(cena: string, faixa: AgeBand): ReactNode {
   const docs =
     cena === 'vazia'
@@ -299,6 +380,8 @@ function pensa(cena: string, faixa: AgeBand): ReactNode {
           historia(1, 'Ideia velha'),
         ]
   if (cena === 'pronta') docs.unshift(docs.splice(4, 1)[0] as PensaBoardDocument)
+  if (cena === 'comeco') docs.unshift(faiscaStarterBoard())
+  if (cena === 'dentro') docs.unshift(faixa === 'faisca' ? historiaCheia() : planoDoJogo())
   const quadros = new Map(
     docs.map((document, i) => [
       uuid(i + 1),
@@ -339,7 +422,7 @@ function pensa(cena: string, faixa: AgeBand): ReactNode {
           [...quadros.values()].map(({ document, ...q }) => ({
             ...q,
             title: document.title,
-            thumb: null,
+            thumb: pensaBoardThumb(document),
             faisca: null,
           })),
         )
@@ -390,7 +473,9 @@ function pensa(cena: string, faixa: AgeBand): ReactNode {
           adapter={adapter}
           presentation={creatorPedagogicalPresentation('pensa', faixa)}
           aiAllowed
-          initialBoardId={cena === 'sumiu' ? uuid(99) : null}
+          initialBoardId={
+            cena === 'sumiu' ? uuid(99) : QUADRO_ABERTO.includes(cena) ? uuid(1) : null
+          }
           onOpenPlanner={() => {}}
         />
       )}
