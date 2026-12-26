@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   catalogo:
-    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == '790453ea2696f3aa389936b67ad3744c6cb4f4f2'
+    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == '87886b7a8d14b4f38a6b91ee5746e56e5fec9eb4'
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
@@ -174,7 +174,14 @@ jobs:
             if(k===undefined)return 'tipo'
             return (/^[a-zA-Z0-9]{1,28}$/.test(k)?k:'id')+'.'+diagnose(x[k],y[k])
            }
-           const metrics={v:videos.length,ids:new Set(videos.map(b=>b.content.src)).size,n:next.plannedVideos.length,rasc:diagnose(was,base),novo:diagnose(next,base),visivel:diagnose(fixed(base),fixed(pub)),publico:same(fixed(next),fixed(pub))}
+           const normalize=(x)=>{
+             const pairs=[...x.blocks.map((b,i)=>[b.id,'block'+i]),...x.sections.map((s,i)=>[s.id,'section'+i])]
+             const map=new Map(pairs)
+             check(pairs.length===map.size&&pairs.every(([id])=>typeof id==='string'&&id.length===36),'ids')
+             return JSON.parse(JSON.stringify(fixed(x),(k,v)=>map.get(v)??v))
+           }
+           const info={diff:diagnose(normalize(base),normalize(pub)),index:pub.blocks.map(b=>base.blocks.findIndex(p=>b.id===p.id)),sec:pub.sections.map(b=>base.sections.findIndex(p=>b.id===p.id)),k:pub.blocks.map(b=>b.content.kind),sameActivity:pub.blocks.some(b=>same(b.content,base.blocks.find(a=>!video(a)).content))}
+           const metrics={info,v:videos.length,ids:new Set(videos.map(b=>b.content.src)).size,n:next.plannedVideos.length,rasc:diagnose(was,base),novo:diagnose(next,base),visivel:diagnose(fixed(base),fixed(pub)),publico:same(fixed(next),fixed(pub))}
            const snapshot=sha([base,pub])
            const target='/lessons/'+ll[0].id
            const prev=await call(target+'/import-preview','POST',{mode:'preserve',document:current})
@@ -183,58 +190,10 @@ jobs:
            metrics.secoes=prev.removedSections.length
            if(phase==='ler')return {...metrics,snapshot}
            if(phase==='checar'){check(metrics.novo==='ok'&&metrics.publico,'pendente');return metrics}
-            check(phase==='publicar'&&proof===snapshot,'concorrencia')
-           check((same(base,was)||same(base,next))&&same(fixed(base),fixed(pub)),'originais')
-           const remanejamento=false
-           check(metrics.retirar===(remanejamento?2:0)&&metrics.secoes===(remanejamento?1:0),'troca')
-           check(videos.length===2&&metrics.ids===1&&videos.every(v=>same(v.content,videos[0].content)),'midia')
-           const id=new URL(videos[0].content.src).pathname.match(/^\/video\/(\d{6,12})$/)?.[1]
-           check(id,'vimeo')
-           const update=async(change)=>{
-            const r=await call(path,'PATCH',{change,operationId:crypto.randomUUID(),expectedRevision:d.revision})
-            const fresh=await call(path)
-            check(fresh.revision===r.revision,'concorrencia')
-            d=fresh
-           }
-           const media=async doc=>{
-            for(const b of doc.blocks.filter(video)){
-             const current=d.document.blocks.find(x=>x.id===b.id)
-             if(!same(current,b))await update({type:'block',block:b})
-            }
-            if(!same(doc.plannedVideos,d.document.plannedVideos))await update({type:'planned-videos',plannedVideos:doc.plannedVideos})
-            check(same(d.document,doc),'midias')
-           }
-           const goal=structuredClone(next)
-           for(const b of goal.blocks.filter(video))b.content=videos[0].content
-           for(const b of goal.plannedVideos)b.videoId=id
-           const expect={...goal,plannedVideos:[]}
-           const command=()=>({operationId:crypto.randomUUID(),expectedRevision:d.revision,readyVideoIds:[id]})
-           if(!same(next,base)){
-            stage='importar'
-            const receipt=await call(target+'/import-learning','POST',{mode:'preserve',document:current,expectedFingerprint:d.revision,operationId:crypto.randomUUID()})
-            d=await call(path)
-            check(d.revision===receipt.revision&&same(next,d.document),'importacao')
-           }
-           if(!same(expect,pub)){
-            try{
-             stage='vincular';await media(goal)
-             stage='validar';const issues=await call(path+'/validate','POST',command())
-             check(Array.isArray(issues)&&!issues.length,'editorial')
-             stage='publicar';d=await call(path+'/publish','POST',command())
-            }finally{
-             const prior=stage
-             stage='rascunho';await media(next)
-             stage=prior
-            }
-           }
-           stage='confirmar'
-           check(same(await live(),expect)&&same((await call(path)).document,next),'final')
-           return {confirmed:true,v:metrics.n}
-
-
+           throw Error('somenteleitura')
            }catch(e){return {error:stage,detail:/^[a-z]{3,26}$/.test(e.message)?e.message:e.message.match(/ (\d{3}) /)?.[1]??e.name}}
           }
-          const phase='publicar'
+          const phase='ler'
           const paths=["docs/aulas-interativas/explorador/computacao/nativo/aula-2.manifesto.json"]
           const rows=[]
           for(const file of paths){
