@@ -6,16 +6,15 @@ import {
   type LearnerLibraryAccessSchema,
 } from '@sistemazero/core/activity-attempts'
 import type { LearnerActivityContent } from '@sistemazero/core/activity-library'
-import { activityLearnerTitle } from '@sistemazero/core/activity-library/activity-title'
 import {
   proximaProva,
   rotuloDaProxima,
 } from '@sistemazero/member-shell/components/activity-library/outra-prova'
 import { EsperaDaFaixa } from '@sistemazero/member-shell/components/estados/estados-da-faixa'
 import { sessionFetch as fetch } from '@sistemazero/member-shell/lib/session-fetch'
-import { Button } from '@sistemazero/ui/button'
 import { useRouter } from 'next/navigation'
-import { type ReactNode, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { FichaDaAtividade } from '@/components/kids/bibliotecas/ficha-da-atividade'
 import { VilaSheet } from '@/components/kids/explorador/vila'
 import { vilaGame } from '@/components/kids/explorador/vila-progress'
 import {
@@ -23,14 +22,11 @@ import {
   origemDaAtividade,
   voltaDaAtividade,
 } from '@/components/kids/explorador/volta-ao-mapa'
-import { FaiscaVazio } from '@/components/kids/faisca/faisca-estados'
 import { AberturaDoJogoDaTrilha, type AcaoDaAbertura } from '@/components/kids/jogos/abertura'
 import { mecanicaDoJogo } from '@/components/kids/jogos/na-trilha'
 import { KidsBand } from '@/components/kids/kids-band'
 import { AltoDaPagina } from '@/components/kids/moldura/alto-da-pagina'
-import { useFaixaVisual } from '@/components/kids/moldura/faixa'
 import { AtividadeNaoAbriu } from '@/components/kids/moldura/nao-abriu'
-import { PedagogicalDifficultyBadges } from '@/components/kids/pedagogical-difficulty-badges'
 import { faixaDoSimuladoNaTela } from '@/components/kids/simulado/faixa'
 import { SimuladoNaFicha } from '@/components/kids/simulado/tela'
 
@@ -53,29 +49,6 @@ type HomeData = {
   }[]
 }
 const OPEN = new Set(['created', 'in_progress', 'paused', 'ready_for_review'])
-const DEVICE: Record<string, string> = { desktop: 'computador', tablet: 'tablet', phone: 'celular' }
-
-/** A página comum da atividade: o cabeçalho "Bibliotecas · Atividade" e a ficha. */
-/** As frases da Faísca na ficha (parte 2 dos estados, 16/12/2026): o que ela não resolve sozinha vai a um adulto. */
-const FAISCA_ATIVIDADE_MUDOU = 'Esta atividade mudou.'
-const FAISCA_ATIVIDADE_FECHADA = 'Esta atividade não abre agora.'
-
-function PaginaComum({
-  back,
-  children,
-}: {
-  back: { href: string; label: string }
-  children: ReactNode
-}) {
-  return (
-    <>
-      <KidsBand tone="creme">
-        <AltoDaPagina titulo="Atividade" fala={['Atividade']} voltar={back} />
-      </KidsBand>
-      <KidsBand tone="ceu">{children}</KidsBand>
-    </>
-  )
-}
 
 /** Ficha da atividade: o que vai construir, em quanto tempo e em qual aparelho; começar ou continuar. */
 export function ActivitySheet(props: {
@@ -86,7 +59,6 @@ export function ActivitySheet(props: {
   initialVariantId?: string | null
   from?: string
 }) {
-  const faisca = useFaixaVisual() === 'faisca'
   const router = useRouter()
   const sequence = useRef(0)
   const origin = origemDaAtividade(props.from)
@@ -187,9 +159,10 @@ export function ActivitySheet(props: {
   const back = voltaDaAtividade(props.libraryId, origin)
   if (failure)
     return (
-      <PaginaComum back={back}>
+      <KidsBand tone="creme" innerClassName="flex flex-col gap-(--fx-vao)">
+        <AltoDaPagina titulo="Atividade" fala={['Atividade']} voltar={back} />
         <AtividadeNaoAbriu motivo={failure.motivo} volta={back} tentarDeNovo={() => void load()} />
-      </PaginaComum>
+      </KidsBand>
     )
   if (!sheet || !home)
     return (
@@ -361,85 +334,38 @@ export function ActivitySheet(props: {
     )
   }
 
+  const forma = variantId ?? content.variantId
   return (
-    <PaginaComum back={back}>
-      <article className="flex flex-col gap-4">
-        <PedagogicalDifficultyBadges
-          classifications={content.pedagogicalClassifications}
-          ageBand={content.ageBand}
-        />
-        <h2 className="text-2xl font-semibold">{activityLearnerTitle(content.title)}</h2>
-        {sheet.withdrawn && faisca ? (
-          <FaiscaVazio frase={FAISCA_ATIVIDADE_MUDOU} adulto />
-        ) : sheet.withdrawn ? (
-          <p role="status" className="rounded-2xl border border-border p-3 text-sm">
-            Esta versão foi substituída. Quem já começou continua; para começar, abra a atividade de
-            novo pela biblioteca.
-          </p>
-        ) : null}
-        <p>{content.startingInstructions}</p>
-        <ul className="flex flex-wrap gap-2 text-sm">
-          <li className="rounded-full border border-border px-3 py-1">
-            Cerca de {content.estimatedMinutes} minutos
-          </li>
-          <li className="rounded-full border border-border px-3 py-1">
-            Para {content.devices.map((device) => DEVICE[device] ?? device).join(', ')}
-          </li>
-          <li className="rounded-full border border-border px-3 py-1">
-            {content.steps.length} etapas
-          </li>
-        </ul>
-        {sheet.variants.length > 1 ? (
-          <fieldset className="flex flex-col gap-2">
-            <legend className="font-semibold">Como você quer fazer</legend>
-            {sheet.variants.map((variant) => (
-              <label key={variant.id} className="flex min-h-11 items-center gap-2">
-                <input
-                  type="radio"
-                  name="variante"
-                  checked={(variantId ?? content.variantId) === variant.id}
-                  disabled={busy}
-                  onChange={() => setVariant({ scope, id: variant.id })}
-                />
-                {variant.title}
-              </label>
-            ))}
-          </fieldset>
-        ) : null}
-        {variantPending ? <p role="status">Conferindo essa forma de fazer...</p> : null}
-        <section aria-labelledby="objetivos-titulo">
-          <h3 id="objetivos-titulo" className="font-semibold">
-            O que você vai fazer
-          </h3>
-          <ul className="list-disc pl-5">
-            {content.objectives.map((objective) => (
-              <li key={objective.id}>{objective.observableResult}</li>
-            ))}
-          </ul>
-        </section>
-        {message ? (
-          <p role="alert" className="rounded-2xl border border-border p-3 text-sm">
-            {message}
-          </p>
-        ) : null}
-        <div className="flex flex-wrap gap-2">
-          {open ? (
-            <Button onClick={() => router.push(enderecoDaTentativa(open.attemptId, origin))}>
-              Continuar de onde parei
-            </Button>
-          ) : license && !sheet.withdrawn ? (
-            <Button disabled={busy || variantPending} onClick={() => void start()}>
-              Começar
-            </Button>
-          ) : faisca && !sheet.withdrawn ? (
-            <FaiscaVazio frase={FAISCA_ATIVIDADE_FECHADA} adulto className="w-full" />
-          ) : faisca ? null : (
-            <p role="status" className="text-sm">
-              Esta biblioteca não está liberada para você agora.
-            </p>
-          )}
-        </div>
-      </article>
-    </PaginaComum>
+    <FichaDaAtividade
+      content={content}
+      formas={
+        umaForma
+          ? undefined
+          : {
+              opcoes: sheet.variants,
+              escolhida: forma,
+              desligadas: busy,
+              onEscolher: (id) => setVariant({ scope, id }),
+            }
+      }
+      acao={
+        open
+          ? {
+              tipo: 'continuar',
+              onClick: () => router.push(enderecoDaTentativa(open.attemptId, origin)),
+            }
+          : sheet.withdrawn
+            ? { tipo: 'mudou' }
+            : license
+              ? {
+                  tipo: 'comecar',
+                  ocupado: busy || variantPending,
+                  onClick: () => void start(),
+                }
+              : { tipo: 'fechada' }
+      }
+      recado={message}
+      voltar={origin ? back : { ...back, label: 'Voltar para a biblioteca' }}
+    />
   )
 }

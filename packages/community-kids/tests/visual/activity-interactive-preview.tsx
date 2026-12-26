@@ -19,6 +19,7 @@ import { partidaDoJogo } from '../../src/components/kids/jogos/partida'
 import { ChamarAdulto } from '../../src/components/kids/moldura/chamar-adulto'
 import { FamiliaNaFaixa } from '../../src/components/kids/moldura/familia-na-faixa'
 import { faiscaTrilhaDaBiblioteca } from '../../src/lib/faisca-biblioteca'
+import { naTela } from '../fixtures/atividade-na-tela'
 
 const MAPA = { href: '#mapa', label: 'Voltar ao mapa' }
 
@@ -283,6 +284,7 @@ function PlayerPreview() {
       <ComAsCores cores={jogoNaTrilha(initial.activityTitle, mecanica).cores}>
         <ActivityPlayer
           key={initial.attempt.id}
+          atividade={naTela}
           initial={initial}
           api={api}
           workspace={unused}
@@ -297,31 +299,23 @@ function PlayerPreview() {
         />
       </ComAsCores>
     )
+  if (!initial) return <p role="alert">{error}</p>
   return (
-    <main className="mx-auto flex max-w-4xl flex-col gap-6 p-4 sm:p-8">
-      <header className="flex items-center justify-between gap-4 border-b border-border pb-4">
-        <img
-          src="/marca/sistema-zero-kids-horizontal-fundo-claro.svg"
-          alt="Sistema Zero Kids"
-          width={156}
-          height={50}
-        />
-        <span className="text-sm font-semibold text-muted-foreground">Atividades</span>
-      </header>
-      {error ? (
-        <p role="alert">{error}</p>
-      ) : initial ? (
-        <ActivityPlayer
-          key={initial.attempt.id}
-          initial={initial}
-          api={api}
-          workspace={unused}
-          playStage={unused}
-          onRestarted={() => location.reload()}
-        />
-      ) : (
-        <p>Preparando a atividade…</p>
-      )}
+    <main className="flex min-h-dvh flex-col">
+      <ActivityPlayer
+        key={initial.attempt.id}
+        atividade={{
+          ...naTela,
+          sair: () => {
+            location.hash = 'saiu'
+          },
+        }}
+        initial={initial}
+        api={api}
+        workspace={unused}
+        playStage={unused}
+        onRestarted={() => location.reload()}
+      />
     </main>
   )
 }

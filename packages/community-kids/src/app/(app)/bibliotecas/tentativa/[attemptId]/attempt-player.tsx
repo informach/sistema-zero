@@ -12,9 +12,11 @@ import {
 } from '@sistemazero/member-shell/components/activity-library/activity-studio-workspace'
 import { acharOutraProva } from '@sistemazero/member-shell/components/activity-library/outra-prova'
 import { EsperaDaFaixa } from '@sistemazero/member-shell/components/estados/estados-da-faixa'
+import { Placa, Voltar } from '@sistemazero/member-shell/components/kids'
+import { BarraDoJogo, TelaDoJogo } from '@sistemazero/ui/kids/jogo'
+import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useCallback, useEffect, useMemo, useState } from 'react'
-import { KidsBackButton } from '@/components/kids/back-button'
 import { FinanceAttempt } from '@/components/kids/construtor/financeira'
 import { financeGame } from '@/components/kids/construtor/financeira-progress'
 import { VilaAttempt } from '@/components/kids/explorador/vila'
@@ -27,7 +29,6 @@ import {
 } from '@/components/kids/explorador/volta-ao-mapa'
 import { ComAsCores, jogoNaTrilha, mecanicaDoJogo } from '@/components/kids/jogos/na-trilha'
 import { partidaDoJogo } from '@/components/kids/jogos/partida'
-import { KidsBand } from '@/components/kids/kids-band'
 import { AtividadeNaoAbriu } from '@/components/kids/moldura/nao-abriu'
 import { usePlatformBand } from '@/components/kids/platform-supports'
 import { faixaDoSimuladoNaTela } from '@/components/kids/simulado/faixa'
@@ -69,33 +70,49 @@ export function AttemptPlayer({
   }, [load])
   const origin = origemDaAtividade(from)
   const courseBack = voltaDeAprender(origin)
-  if (failure || !view)
+  if (failure || !view) {
+    const { href, label } = courseBack ?? {
+      href: '/bibliotecas',
+      label: 'Voltar para as bibliotecas',
+    }
     return (
-      <KidsBand tone="creme">
-        {courseBack ? (
-          <KidsBackButton
-            href={courseBack.href}
-            label={courseBack.label}
-            showLabel
-            className="mb-4"
+      <TelaDoJogo
+        barra={
+          <BarraDoJogo
+            rotulo="Esta atividade"
+            voltar={<Voltar como={Link} href={href} prefetch={false} rotulo={label} />}
+            placa={<Placa cor="azul" nome="Atividade" />}
           />
-        ) : null}
+        }
+      >
         {failure ? (
           <AtividadeNaoAbriu
             motivo={failure.motivo}
-            volta={courseBack}
+            volta={{ href, label }}
             tentarDeNovo={() => void load()}
           />
         ) : (
           <EsperaDaFaixa ferramenta="atividade" />
         )}
-      </KidsBand>
+      </TelaDoJogo>
     )
-  const player = (game?: Parameters<typeof ActivityPlayer>[0]['game']) => (
+  }
+  const daBiblioteca = voltaDaAtividade(view.attempt.libraryId, origin)
+  const player = (
+    voltar: { href: string; label: string },
+    game?: Parameters<typeof ActivityPlayer>[0]['game'],
+  ) => (
     <ActivityPlayer
       key={view.attempt.id}
       initial={view}
       api={api}
+      atividade={{
+        faixa: band,
+        voltar,
+        sair: () => router.push(voltar.href),
+        // Quem ainda escreve devagar conta falando.
+        falar: band === 'faisca' || band === 'explorador' ? { viewerId } : undefined,
+      }}
       workspace={ActivityStudioWorkspace}
       playStage={ActivityStudioPlayStage}
       onRestarted={(next) => router.push(enderecoDaTentativa(next, from))}
@@ -120,7 +137,7 @@ export function AttemptPlayer({
         faixa={faixaDaProva}
         initial={view}
         api={api}
-        back={voltaDaAtividade(view.attempt.libraryId, origin).href}
+        back={daBiblioteca.href}
         pularAbertura={level !== undefined}
         viewerId={viewerId}
         gravarFala={gravarFala}
@@ -169,11 +186,11 @@ export function AttemptPlayer({
   // Os jogos em que cada rodada é uma etapa: a barra, a fala, o palco e o pé do design system.
   const mecanica = mecanicaDoJogo(view.content)
   if (mecanica) {
-    const daBiblioteca = voltaDaAtividade(view.attempt.libraryId, origin)
     const voltar = origin ? daBiblioteca : { ...daBiblioteca, label: 'Voltar ao mapa' }
     return (
       <ComAsCores cores={jogoNaTrilha(view.activityTitle, mecanica).cores}>
         {player(
+          voltar,
           partidaDoJogo(view, mecanica, {
             voltar,
             de: origin,
@@ -183,17 +200,5 @@ export function AttemptPlayer({
       </ComAsCores>
     )
   }
-  return (
-    <KidsBand tone="creme">
-      {courseBack ? (
-        <KidsBackButton
-          href={courseBack.href}
-          label={courseBack.label}
-          showLabel
-          className="mb-4"
-        />
-      ) : null}
-      {player()}
-    </KidsBand>
-  )
+  return player(origin ? daBiblioteca : { ...daBiblioteca, label: 'Voltar para a biblioteca' })
 }
