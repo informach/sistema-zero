@@ -14,7 +14,11 @@ test('Pulos do sapo e figuras que se repetem', async ({ page }, info) => {
     await tap('Pular mais 3')
     await expect(page.getByRole('button', { name: new RegExp(`Sapo no ${n}\\.`) })).toBeVisible()
   }
-  await expect(page.locator('.fg-salto-na-reta')).toHaveCount(1)
+  const sapo = page.locator('.fg-salto-na-reta')
+  await expect(sapo).toHaveCSS('animation-name', 'fg-hop')
+  await expect(sapo).toHaveCSS('--fg-altura-salto', '-75px')
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await expect(sapo).toHaveCSS('animation-name', 'none')
   await foto('pulos')
   await tap('17')
   await tap('14')

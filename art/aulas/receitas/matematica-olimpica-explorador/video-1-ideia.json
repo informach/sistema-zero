@@ -1393,9 +1393,7 @@
       "ate": "Números e formas estão",
       "compor": [
         {
-          "ids": [
-            "helena"
-          ],
+          "ids": ["helena"],
           "dx": 722,
           "dy": -66,
           "escala": 1
@@ -1414,9 +1412,7 @@
       "ate": "O Dedé coleciona",
       "compor": [
         {
-          "ids": [
-            "helena"
-          ],
+          "ids": ["helena"],
           "dx": 722,
           "dy": -27,
           "escala": 1
@@ -1435,11 +1431,7 @@
       "ate": "Agora o Dedé",
       "compor": [
         {
-          "ids": [
-            "helena",
-            "zappy",
-            "dede-crianca"
-          ],
+          "ids": ["helena", "zappy", "dede-crianca"],
           "ocultar": true,
           "firme": true
         }
@@ -1457,11 +1449,7 @@
       "ate": "É como dinheiro",
       "compor": [
         {
-          "ids": [
-            "helena",
-            "zappy",
-            "dede-crianca"
-          ],
+          "ids": ["helena", "zappy", "dede-crianca"],
           "ocultar": true,
           "firme": true
         }
@@ -1608,23 +1596,6 @@
   },
   "tratamentoVoz": {
     "sha256": "7a7a49dc9a3ed4d139296b07d1fab25cbb86c899376fdd5c859a5fc56fb6fbaf",
-    "tempos": [
-      [
-        10.62,
-        10.62
-      ],
-      [
-        11.35,
-        11.02
-      ],
-      [
-        11.54,
-        11.46
-      ],
-      [
-        11.7,
-        11.7
-      ]
-    ]
+    "tempos": [[10.62, 10.62], [11.35, 11.02], [11.54, 11.46], [11.7, 11.7]]
   }
 }
