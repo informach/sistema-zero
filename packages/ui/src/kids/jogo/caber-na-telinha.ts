@@ -1,6 +1,6 @@
 /** O tamanho do jogo na telinha: começa em 0,75 do palco e diminui aos poucos. */
-const MAIOR = 0.75
-const MENOR = 0.3
+const MAIOR = 75
+const MENOR = 30
 
 /**
  * Do Construtor em diante a telinha da abertura mostra o palco da rodada, só para olhar. Aqui ele
@@ -15,8 +15,8 @@ export function caberNaTelinha(palco: HTMLElement, ...folhas: HTMLElement[]) {
       (folha) =>
         folha.scrollHeight > folha.clientHeight + 1 || folha.scrollWidth > folha.clientWidth + 1,
     )
-  for (let z = MAIOR; z >= MENOR; z -= 0.05) {
-    palco.style.setProperty('zoom', z.toFixed(2))
+  for (let z = MAIOR; z >= MENOR; z -= 5) {
+    palco.style.setProperty('zoom', (z / 100).toFixed(2))
     if (!passa()) return
   }
 }
