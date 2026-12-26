@@ -291,9 +291,7 @@
       "ate": "Comigo está",
       "compor": [
         {
-          "ids": [
-            "helena"
-          ],
+          "ids": ["helena"],
           "dx": 722,
           "dy": -66,
           "escala": 1
@@ -312,11 +310,7 @@
       "ate": "Eu quero inventar",
       "compor": [
         {
-          "ids": [
-            "helena",
-            "zappy",
-            "dede-crianca"
-          ],
+          "ids": ["helena", "zappy", "dede-crianca"],
           "ocultar": true,
           "firme": true
         }
@@ -334,11 +328,7 @@
       "ate": "Primeiro a gente",
       "compor": [
         {
-          "ids": [
-            "helena",
-            "zappy",
-            "dede-crianca"
-          ],
+          "ids": ["helena", "zappy", "dede-crianca"],
           "ocultar": true,
           "firme": true
         }
@@ -356,11 +346,7 @@
       "ate": "Por isso um mapa",
       "compor": [
         {
-          "ids": [
-            "helena",
-            "zappy",
-            "dede-crianca"
-          ],
+          "ids": ["helena", "zappy", "dede-crianca"],
           "ocultar": true,
           "firme": true
         }
@@ -378,11 +364,7 @@
       "ate": "E o que não pode",
       "compor": [
         {
-          "ids": [
-            "helena",
-            "zappy",
-            "dede-crianca"
-          ],
+          "ids": ["helena", "zappy", "dede-crianca"],
           "ocultar": true,
           "firme": true
         }
@@ -399,11 +381,7 @@
       "de": "O lugar de chegada",
       "compor": [
         {
-          "ids": [
-            "helena",
-            "zappy",
-            "dede-crianca"
-          ],
+          "ids": ["helena", "zappy", "dede-crianca"],
           "ocultar": true,
           "firme": true
         }
@@ -505,7 +483,20 @@
     {
       "ator": "zappy",
       "fala": "Eu quero inventar coisas com você no clube!",
-      "tomada": "fala-zappy-exp-comp-1"
+      "tomada": "fala-zappy-exp-comp-1",
+      "retiming": [
+        [0, 0],
+        [0.16, 0.16],
+        [0.48, 0.41],
+        [0.86, 0.93],
+        [1.16, 1.01],
+        [1.56, 1.5],
+        [1.72, 1.71],
+        [1.99, 1.73],
+        [2.13, 2.09],
+        [2.29, 2.3],
+        [2.89, 2.89]
+      ]
     }
   ],
   "som": {

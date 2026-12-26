@@ -34,14 +34,14 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Envie a letra A para a placa.",
+                "prompt": "Toque na peça que envia a letra A.",
                 "hints": ["Por qual peça uma letra entra?", "Em que parte a letra pode aparecer?"],
                 "config": {
                   "mechanic": "aula_exp_computacao",
                   "cena": "letra",
-                  "historia": "Para chegar à sala do clube, o Dedé pega o elevador. Ele aperta o botão do terceiro andar, e o botão acende, a porta fecha e o elevador sobe. Olha o caminho: o aperto do dedo entra no elevador, e isso a gente chama de entrada. Depois o elevador responde: a luz acende, o número muda no painel e a porta abre lá em cima. A resposta é a saída. Toda máquina que conversa com a gente tem esse caminho: alguma coisa entra e alguma coisa sai. Faça com a mão, junto com o Dedé: o dedo apertando é a entrada. Muito bem! Agora aponte, no painel, onde aparece a resposta do elevador. No número que muda! No controle da televisão é assim também: o dedo aperta, e o canal troca.",
+                  "historia": "Oi! Você já reparou no que acontece quando aperta um botão? Para chegar à sala do clube, o Dedé pega o elevador. Ele aperta o botão do terceiro andar, a porta fecha e o elevador sobe. O botão recebe o toque. Essa é a entrada. Depois, o número muda no painel e a porta abre no terceiro andar. A resposta é a saída. Agora, imagine um botão no ar. Aperte junto com o Dedé! O toque foi a entrada! E onde dá para ver em que andar o elevador está? No número que muda! No controle da televisão é assim também. Você aperta e o canal muda. Agora é com você! Toque na peça que envia a letra A. Depois, escolha a saída que mostra essa letra.",
                   "titulo": "O botão do elevador",
-                  "depois": "O A entrou. Ligue a saída para ver a letra."
+                  "depois": "A letra entrou. Onde ela pode aparecer?"
                 },
                 "solution": {
                   "mechanic": "aula_exp_computacao",
@@ -60,12 +60,12 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Envie o toque para a campainha.",
+                "prompt": "Na campainha, qual peça recebe o toque?",
                 "hints": ["Qual peça recebe o seu dedo?", "Qual peça toca o sino?"],
                 "config": {
                   "mechanic": "aula_exp_computacao",
                   "cena": "som",
-                  "historia": "Nas máquinas, alguma coisa entra e alguma coisa sai. “Resposta de máquina é sempre uma luz acendendo, né?” Nem sempre, Zappy! Olha o micro-ondas da cozinha do clube: a Debinha aperta o botão para fazer pipoca, e isso é a entrada. Lá dentro a luz acende e o relógio vai contando, e essa saída é para os olhos. Quando a pipoca fica pronta, ele apita, e essa saída é para os ouvidos. Tem saída que a gente vê e saída que a gente escuta. Agora a Debinha está de costas, vendo um livro. Como ela vai saber que a pipoca ficou pronta? Pelo apito! E aponte no micro-ondas uma saída para os olhos. A luz de dentro ou os números do relógio!",
+                  "historia": "Quando a gente aperta o botão, a máquina recebe uma entrada. E a resposta é a saída. “Resposta de máquina é sempre uma luz acendendo, né?” Nem sempre, Zappy! Olha o micro-ondas da cozinha do clube. Eu aperto o botão para fazer pipoca. A luz acende e os números mudam. Essa saída é para os olhos. Quando termina, o micro-ondas apita. Essa saída é para os ouvidos. A Debinha está lendo. Sem olhar para o micro-ondas, como ela vai saber que a pipoca ficou pronta? Pelo apito! E qual é a saída que ela pode ver? A luz de dentro ou os números do relógio! Agora faça uma campainha funcionar. Escolha por onde entra o toque e depois por onde sai o som. No final, toque em Tocar sino para ouvir.",
                   "titulo": "Para os olhos e os ouvidos",
                   "depois": "Por onde deve sair o som do sino?"
                 },
@@ -75,7 +75,7 @@
                   "planos": [[1, 0]],
                   "ajuste": "A tela de saída só mostra. Por onde o toque entra?",
                   "tente": "Som é para os ouvidos. Qual saída faz barulho?",
-                  "explanation": "Seu toque entrou. A caixa respondeu com o som do sino."
+                  "explanation": "O botão recebe o toque e a caixa de som responde. Para ouvir, toque em Tocar sino."
                 }
               }
             },
@@ -86,7 +86,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Mande o movimento da mão para o computador. Qual é a peça de entrada?",
+                "prompt": "Para desenhar, qual peça acompanha a mão na mesa?",
                 "hints": [
                   "Qual peça você segura e arrasta na mesa?",
                   "Qual peça solta uma folha com tinta?"
@@ -94,7 +94,7 @@
                 "config": {
                   "mechanic": "aula_exp_computacao",
                   "cena": "computador",
-                  "historia": "No elevador e no micro-ondas, alguma coisa entra e alguma coisa sai. E no computador do clube? Ele tem várias peças para isso! O teclado manda as letras. O mouse manda o movimento da mão. O microfone manda a voz. São as peças de entrada. Aí o computador responde: a tela mostra, a caixa de som toca, e a impressora põe o desenho numa folha. São as peças de saída. O Dedé vai cantar, e o computador vai guardar a música. Por qual peça a voz dele entra? Pelo microfone! E, para o Dedé ouvir a música depois, ela sai por onde? Pela caixa de som! Se a peça manda para o computador, é entrada. Se ela traz a resposta, é saída. Agora é a sua vez! Escolha por onde a letra entra na placa do clube.",
+                  "historia": "Uma entrada leva informação à máquina. A saída traz a resposta. E no computador do clube? O teclado manda as letras. O mouse manda o movimento da mão. O microfone manda a voz. São as peças de entrada. Aí o computador responde. A tela mostra, a caixa de som toca, e a impressora põe o desenho numa folha. São as peças de saída. O Dedé vai gravar um recado. Por qual peça a voz dele entra? Pelo microfone! E quando o Dedé quer ouvir o recado, por onde sai o som? Pela caixa de som! A voz entrou e o som saiu. Agora é a sua vez! Toque na peça que acompanha a mão na mesa para fazer um desenho. Depois, escolha a peça que põe o desenho no papel.",
                   "titulo": "O computador recebe e responde",
                   "depois": "O desenho ficou pronto. Qual peça de saída põe o desenho numa folha?"
                 },

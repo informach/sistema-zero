@@ -31,6 +31,10 @@ def cid(c):
     return f"computacao-explorador-a{c['aula']:02d}-p{c['p']:02d}"
 
 
+# Intervalos de reprodução inseridos na montagem, sem mudar a locução.
+ESCUTA_DE_SOM = {'Escute as palmas da festa!': 1.6, 'Agora ouça o canto do sabiá!': 1.4}
+
+
 def eventos_do_clipe(c):
     eventos = []
     for r in c['rows']:
@@ -46,6 +50,8 @@ def eventos_do_clipe(c):
                 ev['pausaS'] = r[8]
                 if r[0] in JUNTO:
                     ev['junto'] = True
+            if pose == 'escuta' and r[0] in ESCUTA_DE_SOM:
+                ev.update(pausaS=ESCUTA_DE_SOM[r[0]], junto=True)
             eventos.append(ev)
         if r[8] and r[0] in JUNTO:
             eventos += [{'ancora': r[0], 'alvo': a, 'pose': JUNTO[r[0]], 'expressao': 'duvida' if JUNTO[r[0]] == 'pensar' else 'satisfeita', 'junto': True}

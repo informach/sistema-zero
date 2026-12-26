@@ -110,9 +110,9 @@ AULAS = {
             L('uma, duas, três, quatro fichas saem da conta da família', 'comparação', 'Um número grande conta na tela, e uma ficha por número falado percorre a seta e acende ao chegar à conta da lanchonete. Origem e chegada sempre à vista; nada se duplica.', 'a avó segura o celular; Debinha `contar-dedos`, no ritmo da contagem', 'fichas que ficam', 'pagar por Pix', 'ficha', 'trajeto'),
             L('Quem guarda o registro dessas contas é o banco', 'conjunto', 'O prédio do banco aparece atrás das duas caixas, sem logotipo.', 'Helena volta, `apresentar`', 'contas', 'nomear quem guarda', 'predio-banco', 'aparecer', pose='apresentar'),
             L('O celular só levou a ordem', 'médio', 'O celular aparece pequeno, com uma setinha só até o banco; a avó cobre a tela com a mão ao digitar.', 'Helena `apontar-d` para o celular', 'contas', 'o celular não cria dinheiro', 'celular', 'troca de estado', pose='apontar-d'),
-            L('Agora é a sua vez!', 'comparação', 'As dez fichas voltam à conta da família; a da lanchonete fica vazia, e um dedo desenhado mostra o toque numa ficha.', 'Helena `apresentar`, expressão `satisfeita`, olhando para a câmera', 'tudo', 'passar a vez', 'caixa-conta', 'troca de estado', pose='apresentar'),
+            L('Agora é a sua vez!', 'comparação', 'A carteira e a livraria aparecem na ordem do jogo. O cursor indica uma ficha, depois Conferir. Em seguida aparecem Conta e Pix enviado. Por fim os cartões aparecem acima dos dois grupos vazios.', 'Helena `apresentar`, expressão `satisfeita`, olhando para a câmera', 'tudo', 'passar a vez', 'caixa-conta', 'troca de estado', pose='apresentar'),
         ],
-        termina='As duas contas lado a lado, as dez fichas na conta da família e o toque numa ficha, sem número escrito.'),
+        termina='Cartões acima dos grupos Com dinheiro e Escambo, sem a classificação.'),
     }),
 2: dict(
     objetivo='Reconhecer as cédulas e as moedas do real, juntar moedas que valem o mesmo e montar o troco a partir do preço.',

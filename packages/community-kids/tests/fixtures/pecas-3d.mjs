@@ -57,11 +57,11 @@ const CUBO = cubo()
 const MINIATURA =
   '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80"><rect x="14" y="26" width="52" height="40" rx="8" fill="#c98a4b"/><rect x="22" y="14" width="36" height="22" rx="8" fill="#e0a868"/></svg>'
 
-export async function pecas3dDeMentira(page) {
-  for (const rota of ['**/api/morada3d/**', '**/api/avatar3d/**', '**/api/**/pack/**'])
-    await page.route(rota, (route) =>
-      new URL(route.request().url()).pathname.endsWith('.glb')
-        ? route.fulfill({ body: CUBO, contentType: 'model/gltf-binary' })
-        : route.fulfill({ body: MINIATURA, contentType: 'image/svg+xml' }),
-    )
+// O servidor da prova já atende /api/. Usar page.route aqui desliga o cache HTTP
+// de toda a página, inclusive dos módulos do Estúdio, a cada troca de tela.
+export function pecas3dDeMentira(_req, { pathname }, send) {
+  if (!/^\/api\/(?:morada3d|avatar3d|.+\/pack)\//.test(pathname))
+    return send({ error: { code: 'NOT_USED' } }, 404)
+  if (pathname.endsWith('.glb')) return send(CUBO, 200, { 'content-type': 'model/gltf-binary' })
+  return send(Buffer.from(MINIATURA), 200, { 'content-type': 'image/svg+xml' })
 }

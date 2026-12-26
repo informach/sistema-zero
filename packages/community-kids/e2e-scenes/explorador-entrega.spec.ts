@@ -21,6 +21,15 @@ for (const [index, steps] of [
       await run.tap()
       await expect(page.getByText(/Entrega feita!/).first()).toBeVisible()
       await expect(board).toHaveAccessibleName(/linha 1, coluna 3/)
+      const chegada = board.locator('div:has(> .ix-bot)')
+      await expect(chegada.locator(':scope > svg')).toHaveCSS('position', 'absolute')
+      expect(
+        await chegada.evaluate((casa) => {
+          const robo = casa.querySelector('.ix-bot')!.getBoundingClientRect()
+          const alvo = casa.getBoundingClientRect()
+          return robo.top >= alvo.top && robo.bottom <= alvo.bottom
+        }),
+      ).toBe(true)
       await button('Agora outro caso').tap()
       await expect(board).toHaveAccessibleName(/Pedra/)
       await expect(board.locator('svg ellipse')).toHaveCount(1)

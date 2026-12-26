@@ -144,9 +144,7 @@
       "escala": 1.06,
       "de": "cada seta",
       "ate": "A outra leva",
-      "pulsar": [
-        "A ponta"
-      ]
+      "pulsar": ["A ponta"]
     },
     {
       "arte": "clube-direita",
@@ -487,9 +485,7 @@
       "ate": "o Dedé é",
       "compor": [
         {
-          "ids": [
-            "helena"
-          ],
+          "ids": ["helena"],
           "dx": 722,
           "dy": -66,
           "escala": 1
@@ -508,11 +504,7 @@
       "ate": "Por isso",
       "compor": [
         {
-          "ids": [
-            "helena",
-            "dede-crianca",
-            "debinha-crianca"
-          ],
+          "ids": ["helena", "dede-crianca", "debinha-crianca"],
           "ocultar": true,
           "firme": true
         }
@@ -530,11 +522,7 @@
       "ate": "Agora o Dedé",
       "compor": [
         {
-          "ids": [
-            "helena",
-            "dede-crianca",
-            "debinha-crianca"
-          ],
+          "ids": ["helena", "dede-crianca", "debinha-crianca"],
           "ocultar": true,
           "firme": true
         }
@@ -562,11 +550,7 @@
       },
       "compor": [
         {
-          "ids": [
-            "helena",
-            "dede-crianca",
-            "debinha-crianca"
-          ],
+          "ids": ["helena", "dede-crianca", "debinha-crianca"],
           "ocultar": true,
           "firme": true
         }
@@ -588,11 +572,7 @@
       },
       "compor": [
         {
-          "ids": [
-            "helena",
-            "dede-crianca",
-            "debinha-crianca"
-          ],
+          "ids": ["helena", "dede-crianca", "debinha-crianca"],
           "ocultar": true,
           "firme": true
         }
@@ -698,38 +678,14 @@
       "fala": "Robô, anda um pouquinho!",
       "tomada": "fala-debinha-exp-comp-2",
       "retiming": [
-        [
-          0,
-          0
-        ],
-        [
-          0.21,
-          0.04
-        ],
-        [
-          0.34,
-          0.84
-        ],
-        [
-          0.56,
-          1.21
-        ],
-        [
-          0.7,
-          1.43
-        ],
-        [
-          1.55,
-          1.49
-        ],
-        [
-          2.15,
-          2.2
-        ],
-        [
-          2.4,
-          2.4
-        ]
+        [0, 0],
+        [0.21, 0.04],
+        [0.34, 0.84],
+        [0.56, 1.21],
+        [0.7, 1.43],
+        [1.55, 1.49],
+        [2.15, 2.2],
+        [2.4, 2.4]
       ]
     }
   ],
@@ -752,30 +708,12 @@
   "tratamentoVoz": {
     "sha256": "9cd98a0cb1c21b590f3bfbc53e82e7d832c176d9eb83229cd7f48aeb29971983",
     "tempos": [
-      [
-        7.63,
-        7.63
-      ],
-      [
-        8.06,
-        7.98
-      ],
-      [
-        8.54,
-        9.59
-      ],
-      [
-        9.37,
-        9.82
-      ],
-      [
-        9.58,
-        10.33
-      ],
-      [
-        10.82,
-        10.82
-      ]
+      [7.63, 7.63],
+      [8.06, 7.98],
+      [8.54, 9.59],
+      [9.37, 9.82],
+      [9.58, 10.33],
+      [10.82, 10.82]
     ]
   }
 }

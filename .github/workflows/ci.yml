@@ -1519,8 +1519,16 @@ jobs:
       - name: Oficinas e Meu espaço nas sete faixas
         if: matrix.parte == 5
         run: |
-          node packages/community-kids/tests/oficinas-browser.mjs
-          node packages/community-kids/tests/espaco-browser.mjs
+          # Servidores locais com portas, pastas e navegadores próprios. Espere as
+          # duas provas mesmo se a primeira falhar. Em série, excediam os 45 min.
+          node packages/community-kids/tests/oficinas-browser.mjs &
+          oficinas=$!
+          node packages/community-kids/tests/espaco-browser.mjs &
+          espaco=$!
+          status=0
+          wait "$oficinas" || status=$?
+          wait "$espaco" || status=$?
+          exit "$status"
       - name: Preservar matriz visual da plataforma Kids
         if: always()
         uses: actions/upload-artifact@v4

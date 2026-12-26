@@ -226,11 +226,13 @@ export const recipe = z.strictObject({
                 'comemorar',
                 'pular',
                 'bater-asas',
+                'pulo-com-a-mao',
                 'vestir-meia',
                 'calcar-tenis',
                 'joinha-cima',
                 'joinha-baixo',
                 'mao-pare',
+                'mostrar-dois',
                 'dedos-andando',
                 'bracos-abertos',
                 'e-agora',
@@ -983,7 +985,7 @@ export function prepare(e: Entry, r: Recipe, out: string, draft: boolean) {
       if (g.pose === 'pular' && (!g.segundos || g.segundos < 0.55))
         throw Error('Reserve ao menos 0,55 s para o gesto pular')
       if (g.pose === 'palma') cue('palma', t, r.som.palma, g.junto)
-      if (['bater-asas', 'vestir-meia', 'calcar-tenis'].includes(g.pose)) {
+      if (['bater-asas', 'pulo-com-a-mao', 'vestir-meia', 'calcar-tenis'].includes(g.pose)) {
         if (!g.segundos || g.segundos < 1)
           throw Error('Reserve ao menos um segundo para o gesto ' + g.pose)
         check(t - 0.22, t + g.segundos, g.ator, g.junto)

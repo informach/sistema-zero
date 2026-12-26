@@ -164,7 +164,19 @@ for (let aula = 1; aula <= 12; aula++) {
           if (c === 'sugestao')
             expect(el.querySelector('.ix-livro')?.textContent).toContain('pelos')
         } else {
-          let passos = 2
+          // A chegada pode incluir uma pausa mesmo sem deslocamento. Espere a
+          // próxima decisão do jogo, sem reproduzir os tempos da animação aqui.
+          const testar = async () => {
+            const antes = results.length
+            await escolher('Testar')
+            const limite = performance.now() + 5000
+            while (results.length === antes && performance.now() < limite) {
+              await act(async () => {
+                await Bun.sleep(50)
+              })
+            }
+            expect(results.length).toBe(antes + 1)
+          }
           if (c === 'ponte' || c === 'flor') {
             await escolher('Ponte')
             await escolher(c === 'ponte' ? 'Barraca' : 'Flor')
@@ -173,14 +185,9 @@ for (let aula = 1; aula <= 12; aula++) {
             await escolher('Desfazer')
             expect(JSON.stringify(state)).toBe(completo)
           } else if (c === 'formatos') {
-            passos = 3
             await escolher('Mudar frase')
             for (const nome of ['Desenho', 'Gravador', 'Animação']) await escolher(nome)
-            await escolher('Testar')
-            for (let i = 0; i <= passos; i++)
-              await act(async () => {
-                await Bun.sleep(i ? 625 : 355)
-              })
+            await testar()
             expect(marks.has('passo-0')).toBe(true)
             await escolher('Texto')
           } else if (c === 'obra' || c === 'entrega') {
@@ -188,21 +195,16 @@ for (let aula = 1; aula <= 12; aula++) {
             await escolher('Cima')
             await escolher('Direita')
             await escolher('Direita')
-            passos = 3
           } else if (c === 'faixa' || c === 'selo') {
             await toque('[data-grupo="0"]', c === 'faixa' ? 0 : 1)
-            passos = c === 'faixa' ? 3 : 2
+            const passos = c === 'faixa' ? 3 : 2
             await escolher(String(passos))
           } else {
             await escolher('Até a bandeira')
-            passos = c === 'partida' ? 0 : 2
+            const passos = c === 'partida' ? 0 : 2
             await escolher(String(passos))
           }
-          await escolher('Testar')
-          for (let i = 0; i <= passos; i++)
-            await act(async () => {
-              await Bun.sleep(i ? 625 : 355)
-            })
+          await testar()
         }
         expect(results.at(-1)).toBe('passed')
         if (c === 'formatos')

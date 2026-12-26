@@ -10,11 +10,7 @@
       "aula": 1,
       "titulo": "Dez soltas viram um pacote",
       "duracaoEstimadaS": 104,
-      "elenco": [
-        "helena",
-        "dede-crianca",
-        "zappy"
-      ],
+      "elenco": ["helena", "dede-crianca", "zappy"],
       "figurino": {
         "helena": "helena-aula",
         "dede-crianca": "dede-casa"
@@ -274,11 +270,7 @@
       "aula": 1,
       "titulo": "A casa da esquerda vale mais",
       "duracaoEstimadaS": 76,
-      "elenco": [
-        "helena",
-        "dede-crianca",
-        "debinha-crianca"
-      ],
+      "elenco": ["helena", "dede-crianca", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
         "dede-crianca": "dede-casa",
@@ -508,21 +500,13 @@
       "aula": 1,
       "titulo": "Olho no engano: o que cada número conta",
       "duracaoEstimadaS": 48,
-      "elenco": [
-        "helena",
-        "dede-crianca"
-      ],
+      "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "helena": "helena-aula",
         "dede-crianca": "dede-festa"
       },
       "cenario": "mesa-da-festa",
-      "objetos": [
-        "bala",
-        "pacote-de-dez",
-        "balao-de-pensamento",
-        "numeral-grande"
-      ],
+      "objetos": ["bala", "pacote-de-dez", "balao-de-pensamento", "numeral-grande"],
       "planos": [
         {
           "ancora": "O Dedé está ajudando a arrumar a festa e contou as balas: quatro pacotes de dez e mais três balas soltas.",
@@ -651,22 +635,13 @@
       "aula": 2,
       "titulo": "Entre os números ficam os saltos",
       "duracaoEstimadaS": 53,
-      "elenco": [
-        "helena",
-        "debinha-crianca",
-        "zappy"
-      ],
+      "elenco": ["helena", "debinha-crianca", "zappy"],
       "figurino": {
         "helena": "helena-aula",
         "debinha-crianca": "debinha-jardineira"
       },
       "cenario": "escada-do-predio",
-      "objetos": [
-        "degrau-numerado",
-        "arco-de-salto",
-        "numeral-grande",
-        "analogia-mao-aberta"
-      ],
+      "objetos": ["degrau-numerado", "arco-de-salto", "numeral-grande", "analogia-mao-aberta"],
       "planos": [
         {
           "ancora": "A Debinha sobe a escada do prédio de dois em dois degraus.",
@@ -810,10 +785,7 @@
       "aula": 2,
       "titulo": "O bloco que volta",
       "duracaoEstimadaS": 60,
-      "elenco": [
-        "helena",
-        "dede-crianca"
-      ],
+      "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "helena": "helena-aula",
         "dede-crianca": "dede-junino"
@@ -980,23 +952,14 @@
       "aula": 2,
       "titulo": "Olho no engano: dois tipos, três no bloco",
       "duracaoEstimadaS": 40,
-      "elenco": [
-        "helena",
-        "dede-crianca",
-        "debinha-crianca"
-      ],
+      "elenco": ["helena", "dede-crianca", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
         "dede-crianca": "dede-casa",
         "debinha-crianca": "debinha-casa"
       },
       "cenario": "mesa-da-cozinha",
-      "objetos": [
-        "conta-estrela",
-        "conta-bola",
-        "fio-do-colar",
-        "arco-de-grupo"
-      ],
+      "objetos": ["conta-estrela", "conta-bola", "fio-do-colar", "arco-de-grupo"],
       "planos": [
         {
           "ancora": "A Debinha fez um colar: estrela, bola, bola, estrela, bola, bola.",
@@ -1138,10 +1101,7 @@
       "aula": 3,
       "titulo": "De cima aparece o escondido",
       "duracaoEstimadaS": 54,
-      "elenco": [
-        "helena",
-        "dede-crianca"
-      ],
+      "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "helena": "helena-aula",
         "dede-crianca": "dede-casa"
@@ -1318,11 +1278,7 @@
       "aula": 3,
       "titulo": "Cada torre tem a sua altura",
       "duracaoEstimadaS": 60,
-      "elenco": [
-        "helena",
-        "debinha-crianca",
-        "zappy"
-      ],
+      "elenco": ["helena", "debinha-crianca", "zappy"],
       "figurino": {
         "helena": "helena-aula",
         "debinha-crianca": "debinha-casa"
@@ -1523,20 +1479,13 @@
       "aula": 3,
       "titulo": "Olho no engano: o cubinho escondido",
       "duracaoEstimadaS": 39,
-      "elenco": [
-        "helena",
-        "dede-crianca"
-      ],
+      "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "helena": "helena-aula",
         "dede-crianca": "dede-casa"
       },
       "cenario": "sala-tapete",
-      "objetos": [
-        "cubo-de-bloquinhos",
-        "numeral-grande",
-        "vista-de-cima"
-      ],
+      "objetos": ["cubo-de-bloquinhos", "numeral-grande", "vista-de-cima"],
       "planos": [
         {
           "ancora": "O Dedé montou um cubo de bloquinhos: duas camadas, e em cada uma duas filas de dois.",
@@ -1687,21 +1636,13 @@
       "aula": 4,
       "titulo": "O pedaço que falta",
       "duracaoEstimadaS": 50,
-      "elenco": [
-        "helena",
-        "debinha-crianca"
-      ],
+      "elenco": ["helena", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
         "debinha-crianca": "debinha-casa"
       },
       "cenario": "quarto-da-debinha",
-      "objetos": [
-        "album",
-        "adesivo",
-        "barra-em-escala",
-        "analogia-barra-de-carregar"
-      ],
+      "objetos": ["album", "adesivo", "barra-em-escala", "analogia-barra-de-carregar"],
       "planos": [
         {
           "ancora": "A Debinha ganhou nove adesivos para colar no álbum, e já colou seis.",
@@ -1835,21 +1776,13 @@
       "aula": 4,
       "titulo": "Partes iguais e as soltas",
       "duracaoEstimadaS": 61,
-      "elenco": [
-        "helena",
-        "dede-crianca"
-      ],
+      "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "helena": "helena-aula",
         "dede-crianca": "dede-casa"
       },
       "cenario": "mesa-da-cozinha",
-      "objetos": [
-        "pote",
-        "bolinha-de-gude",
-        "barra-em-escala",
-        "barra-do-jogo"
-      ],
+      "objetos": ["pote", "bolinha-de-gude", "barra-em-escala", "barra-do-jogo"],
       "planos": [
         {
           "ancora": "Duas barras alinhadas no começo mostram o pedaço que falta.",
@@ -1998,22 +1931,14 @@
       "aula": 4,
       "titulo": "Olho no engano: o desenho que não mostra",
       "duracaoEstimadaS": 52,
-      "elenco": [
-        "helena",
-        "dede-crianca",
-        "debinha-crianca"
-      ],
+      "elenco": ["helena", "dede-crianca", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
         "dede-crianca": "dede-casa",
         "debinha-crianca": "debinha-casa"
       },
       "cenario": "mesa-da-cozinha",
-      "objetos": [
-        "folha-de-desenho",
-        "barra-em-escala",
-        "figurinha"
-      ],
+      "objetos": ["folha-de-desenho", "barra-em-escala", "figurinha"],
       "planos": [
         {
           "ancora": "A Debinha tem três figurinhas a mais que o Dedé, e o Dedé quis desenhar isso.",
@@ -2162,11 +2087,7 @@
       "aula": 5,
       "titulo": "Conte os espaços, não o número do fim",
       "duracaoEstimadaS": 51,
-      "elenco": [
-        "helena",
-        "dede-crianca",
-        "zappy"
-      ],
+      "elenco": ["helena", "dede-crianca", "zappy"],
       "figurino": {
         "helena": "helena-aula",
         "dede-crianca": "dede-casa"
@@ -2322,11 +2243,7 @@
       "aula": 5,
       "titulo": "Mesma unidade para comparar",
       "duracaoEstimadaS": 59,
-      "elenco": [
-        "helena",
-        "debinha-crianca",
-        "dede-crianca"
-      ],
+      "elenco": ["helena", "debinha-crianca", "dede-crianca"],
       "figurino": {
         "helena": "helena-aula",
         "debinha-crianca": "debinha-jardineira",
@@ -2525,19 +2442,13 @@
       "aula": 5,
       "titulo": "Olho no engano: a mesa não cresceu",
       "duracaoEstimadaS": 40,
-      "elenco": [
-        "helena",
-        "dede-crianca"
-      ],
+      "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "helena": "helena-aula",
         "dede-crianca": "dede-casa"
       },
       "cenario": "mesa-da-cozinha",
-      "objetos": [
-        "palmo-desenhado",
-        "numeral-grande"
-      ],
+      "objetos": ["palmo-desenhado", "numeral-grande"],
       "planos": [
         {
           "ancora": "O Dedé mediu a mesa com palmos e contou seis.",
@@ -2647,22 +2558,13 @@
       "aula": 6,
       "titulo": "Passo a passo até o tesouro",
       "duracaoEstimadaS": 61,
-      "elenco": [
-        "helena",
-        "dede-crianca"
-      ],
+      "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "helena": "helena-aula",
         "dede-crianca": "dede-explorador"
       },
       "cenario": "quintal-com-piso",
-      "objetos": [
-        "piso-quadriculado",
-        "bau",
-        "pino-do-dede",
-        "seta-de-passo",
-        "numeral-grande"
-      ],
+      "objetos": ["piso-quadriculado", "bau", "pino-do-dede", "seta-de-passo", "numeral-grande"],
       "planos": [
         {
           "ancora": "O Dedé escondeu um baú no quintal e desenhou um mapa no piso de quadradinhos.",
@@ -2803,22 +2705,13 @@
       "aula": 6,
       "titulo": "A direita de quem está de frente",
       "duracaoEstimadaS": 55,
-      "elenco": [
-        "helena",
-        "debinha-crianca",
-        "zappy"
-      ],
+      "elenco": ["helena", "debinha-crianca", "zappy"],
       "figurino": {
         "helena": "helena-aula",
         "debinha-crianca": "debinha-junina"
       },
       "cenario": "quintal-festa-junina",
-      "objetos": [
-        "seta-direita",
-        "malha-do-jogo",
-        "estrela-do-jogo",
-        "pino-da-debinha"
-      ],
+      "objetos": ["seta-direita", "malha-do-jogo", "estrela-do-jogo", "pino-da-debinha"],
       "planos": [
         {
           "ancora": "Num mapa, cada quadradinho vizinho é um passo.",
@@ -2989,22 +2882,14 @@
       "aula": 6,
       "titulo": "Olho no engano: a direita de quem?",
       "duracaoEstimadaS": 51,
-      "elenco": [
-        "helena",
-        "dede-crianca",
-        "debinha-crianca"
-      ],
+      "elenco": ["helena", "dede-crianca", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
         "dede-crianca": "dede-frio",
         "debinha-crianca": "debinha-jardineira"
       },
       "cenario": "praca",
-      "objetos": [
-        "seta-direita",
-        "arvore",
-        "escorregador"
-      ],
+      "objetos": ["seta-direita", "arvore", "escorregador"],
       "planos": [
         {
           "ancora": "Na praça, o Dedé está explicando o caminho para a Debinha, que vem andando na direção dele.",
@@ -3161,10 +3046,7 @@
       "aula": 7,
       "titulo": "Um sabor de cada vez",
       "duracaoEstimadaS": 54,
-      "elenco": [
-        "helena",
-        "debinha-crianca"
-      ],
+      "elenco": ["helena", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
         "debinha-crianca": "debinha-jardineira"
@@ -3317,22 +3199,13 @@
       "aula": 7,
       "titulo": "A combinação que não vale",
       "duracaoEstimadaS": 49,
-      "elenco": [
-        "helena",
-        "dede-crianca"
-      ],
+      "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "helena": "helena-aula",
         "dede-crianca": "dede-casa"
       },
       "cenario": "mesa-da-cozinha",
-      "objetos": [
-        "pao",
-        "recheio",
-        "tabela-de-pares",
-        "cadeado",
-        "tabela-do-jogo"
-      ],
+      "objetos": ["pao", "recheio", "tabela-de-pares", "cadeado", "tabela-do-jogo"],
       "planos": [
         {
           "ancora": "Um sabor de cada vez, e nenhuma combinação fica esquecida.",
@@ -3492,21 +3365,13 @@
       "aula": 7,
       "titulo": "Olho no engano: somar peças não conta roupas",
       "duracaoEstimadaS": 44,
-      "elenco": [
-        "helena",
-        "dede-crianca"
-      ],
+      "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "helena": "helena-aula",
         "dede-crianca": "dede-casa"
       },
       "cenario": "quarto-do-dede",
-      "objetos": [
-        "camiseta",
-        "bermuda",
-        "tabela-de-pares",
-        "numeral-grande"
-      ],
+      "objetos": ["camiseta", "bermuda", "tabela-de-pares", "numeral-grande"],
       "planos": [
         {
           "ancora": "O Dedé vai viajar e separou três camisetas e duas bermudas.",
@@ -3642,10 +3507,7 @@
       "aula": 8,
       "titulo": "O nome diz o que a barra conta",
       "duracaoEstimadaS": 47,
-      "elenco": [
-        "helena",
-        "debinha-crianca"
-      ],
+      "elenco": ["helena", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
         "debinha-crianca": "debinha-casa"
@@ -3790,10 +3652,7 @@
       "aula": 8,
       "titulo": "Só muda a barra que mudou",
       "duracaoEstimadaS": 52,
-      "elenco": [
-        "helena",
-        "debinha-crianca"
-      ],
+      "elenco": ["helena", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
         "debinha-crianca": "debinha-casa"
@@ -3951,20 +3810,13 @@
       "aula": 8,
       "titulo": "Olho no engano: contar duas vezes",
       "duracaoEstimadaS": 48,
-      "elenco": [
-        "helena",
-        "dede-crianca"
-      ],
+      "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "helena": "helena-aula",
         "dede-crianca": "dede-feira"
       },
       "cenario": "feira",
-      "objetos": [
-        "tabela-da-banca",
-        "caixa-de-fruta",
-        "numeral-grande"
-      ],
+      "objetos": ["tabela-da-banca", "caixa-de-fruta", "numeral-grande"],
       "planos": [
         {
           "ancora": "O Dedé está brincando de feirante, e a tabela da banca dele diz: maçãs, cinco; bananas, três; todas as frutas, oito.",
@@ -4123,21 +3975,13 @@
       "aula": 9,
       "titulo": "Dois iguais, cada um com a sua parte",
       "duracaoEstimadaS": 56,
-      "elenco": [
-        "helena",
-        "dede-crianca"
-      ],
+      "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "helena": "helena-aula",
         "dede-crianca": "dede-feira"
       },
       "cenario": "feira",
-      "objetos": [
-        "balanca-de-pratos",
-        "melao",
-        "laranja",
-        "analogia-gangorra"
-      ],
+      "objetos": ["balanca-de-pratos", "melao", "laranja", "analogia-gangorra"],
       "planos": [
         {
           "ancora": "Na feira, a balança do Dedé está reta: dois melões iguais de um lado e oito laranjas do outro.",
@@ -4264,21 +4108,13 @@
       "aula": 9,
       "titulo": "Tirar o mesmo dos dois lados",
       "duracaoEstimadaS": 66,
-      "elenco": [
-        "helena",
-        "debinha-crianca"
-      ],
+      "elenco": ["helena", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
         "debinha-crianca": "debinha-casa"
       },
       "cenario": "mesa-da-cozinha",
-      "objetos": [
-        "balanca-de-pratos",
-        "caixinha-misteriosa",
-        "bolinha-de-gude",
-        "balanca-do-jogo"
-      ],
+      "objetos": ["balanca-de-pratos", "caixinha-misteriosa", "bolinha-de-gude", "balanca-do-jogo"],
       "planos": [
         {
           "ancora": "Quando a balança está reta, os dois lados pesam o mesmo.",
@@ -4445,20 +4281,13 @@
       "aula": 9,
       "titulo": "Olho no engano: balança torta não é igual",
       "duracaoEstimadaS": 42,
-      "elenco": [
-        "helena",
-        "dede-crianca"
-      ],
+      "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "helena": "helena-aula",
         "dede-crianca": "dede-feira"
       },
       "cenario": "feira",
-      "objetos": [
-        "balanca-de-pratos",
-        "abacaxi",
-        "laranja"
-      ],
+      "objetos": ["balanca-de-pratos", "abacaxi", "laranja"],
       "planos": [
         {
           "ancora": "O Dedé pôs um abacaxi num prato da balança e três laranjas no outro.",
@@ -4602,21 +4431,13 @@
       "aula": 10,
       "titulo": "A curva não deixa mais longe",
       "duracaoEstimadaS": 50,
-      "elenco": [
-        "helena",
-        "dede-crianca"
-      ],
+      "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "helena": "helena-aula",
         "dede-crianca": "dede-casa"
       },
       "cenario": "mapa-do-bairro",
-      "objetos": [
-        "quarteirao",
-        "pino-do-dede",
-        "padaria",
-        "caminho-colorido"
-      ],
+      "objetos": ["quarteirao", "pino-do-dede", "padaria", "caminho-colorido"],
       "planos": [
         {
           "ancora": "O Dedé vai da casa dele até a padaria.",
@@ -4757,10 +4578,7 @@
       "aula": 10,
       "titulo": "Todos os caminhos, sem esquecer nenhum",
       "duracaoEstimadaS": 50,
-      "elenco": [
-        "helena",
-        "debinha-crianca"
-      ],
+      "elenco": ["helena", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
         "debinha-crianca": "debinha-jardineira"
@@ -4889,20 +4707,13 @@
       "aula": 10,
       "titulo": "Olho no engano: bolinhas ou riscos?",
       "duracaoEstimadaS": 39,
-      "elenco": [
-        "helena",
-        "dede-crianca"
-      ],
+      "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "helena": "helena-aula",
         "dede-crianca": "dede-casa"
       },
       "cenario": "sala-mesa",
-      "objetos": [
-        "malha-de-pontos",
-        "lapis",
-        "numeral-grande"
-      ],
+      "objetos": ["malha-de-pontos", "lapis", "numeral-grande"],
       "planos": [
         {
           "ancora": "O Dedé desenhou um caminho na malha de pontos e contou os passos.",
@@ -5040,22 +4851,13 @@
       "aula": 11,
       "titulo": "Girar a peça para caber",
       "duracaoEstimadaS": 62,
-      "elenco": [
-        "helena",
-        "debinha-crianca",
-        "zappy"
-      ],
+      "elenco": ["helena", "debinha-crianca", "zappy"],
       "figurino": {
         "helena": "helena-aula",
         "debinha-crianca": "debinha-casa"
       },
       "cenario": "quarto-da-debinha",
-      "objetos": [
-        "casa-de-bonecas",
-        "piso-quadriculado",
-        "peca-de-piso",
-        "numeral-grande"
-      ],
+      "objetos": ["casa-de-bonecas", "piso-quadriculado", "peca-de-piso", "numeral-grande"],
       "planos": [
         {
           "ancora": "A Debinha está pondo piso no quarto da casa de bonecas: um chão de duas linhas de quatro quadradinhos.",
@@ -5189,21 +4991,13 @@
       "aula": 11,
       "titulo": "Linha por linha",
       "duracaoEstimadaS": 48,
-      "elenco": [
-        "helena",
-        "dede-crianca"
-      ],
+      "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "helena": "helena-aula",
         "dede-crianca": "dede-casa"
       },
       "cenario": "mesa-da-cozinha",
-      "objetos": [
-        "barra-de-chocolate",
-        "numeral-grande",
-        "retangulo-do-jogo",
-        "peca-de-cobrir"
-      ],
+      "objetos": ["barra-de-chocolate", "numeral-grande", "retangulo-do-jogo", "peca-de-cobrir"],
       "planos": [
         {
           "ancora": "Uma peça que não cabe deitada pode caber girada.",
@@ -5365,20 +5159,13 @@
       "aula": 11,
       "titulo": "Olho no engano: mesmo tanto, outra forma",
       "duracaoEstimadaS": 43,
-      "elenco": [
-        "helena",
-        "debinha-crianca"
-      ],
+      "elenco": ["helena", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
         "debinha-crianca": "debinha-casa"
       },
       "cenario": "quarto-da-debinha",
-      "objetos": [
-        "casa-de-bonecas",
-        "peca-de-piso",
-        "buraco-comprido"
-      ],
+      "objetos": ["casa-de-bonecas", "peca-de-piso", "buraco-comprido"],
       "planos": [
         {
           "ancora": "No chão da casa de bonecas sobrou um buraco comprido, de quatro quadradinhos em fila.",
@@ -5510,21 +5297,13 @@
       "aula": 12,
       "titulo": "O que chega a cada figura",
       "duracaoEstimadaS": 53,
-      "elenco": [
-        "helena",
-        "debinha-crianca"
-      ],
+      "elenco": ["helena", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
         "debinha-crianca": "debinha-casa"
       },
       "cenario": "quarto-da-debinha",
-      "objetos": [
-        "trem-de-bloquinhos",
-        "vagao",
-        "numeral-grande",
-        "analogia-trem"
-      ],
+      "objetos": ["trem-de-bloquinhos", "vagao", "numeral-grande", "analogia-trem"],
       "planos": [
         {
           "ancora": "A Debinha está montando um trem que cresce.",
@@ -5687,22 +5466,13 @@
       "aula": 12,
       "titulo": "Contar saltos sem desenhar tudo",
       "duracaoEstimadaS": 71,
-      "elenco": [
-        "helena",
-        "dede-crianca"
-      ],
+      "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "helena": "helena-aula",
         "dede-crianca": "dede-casa"
       },
       "cenario": "quarto-do-dede",
-      "objetos": [
-        "cofrinho",
-        "moeda",
-        "reta-de-dias",
-        "arco-de-salto",
-        "figura-do-jogo"
-      ],
+      "objetos": ["cofrinho", "moeda", "reta-de-dias", "arco-de-salto", "figura-do-jogo"],
       "planos": [
         {
           "ancora": "Para ver uma figura crescer, a gente olha só o que chega de novo.",
@@ -5869,21 +5639,14 @@
       "aula": 12,
       "titulo": "Olho no engano: número da figura não é quantidade",
       "duracaoEstimadaS": 45,
-      "elenco": [
-        "helena",
-        "dede-crianca",
-        "debinha-crianca"
-      ],
+      "elenco": ["helena", "dede-crianca", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
         "dede-crianca": "dede-casa",
         "debinha-crianca": "debinha-casa"
       },
       "cenario": "quarto-da-debinha",
-      "objetos": [
-        "trem-de-bloquinhos",
-        "numeral-grande"
-      ],
+      "objetos": ["trem-de-bloquinhos", "numeral-grande"],
       "planos": [
         {
           "ancora": "O trem da Debinha continuou crescendo, de dois em dois.",
@@ -6028,20 +5791,13 @@
       "aula": 13,
       "titulo": "Mais bolas do que caixas",
       "duracaoEstimadaS": 43,
-      "elenco": [
-        "helena",
-        "dede-crianca"
-      ],
+      "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "helena": "helena-aula",
         "dede-crianca": "dede-casa"
       },
       "cenario": "quarto-do-dede",
-      "objetos": [
-        "caixa-de-brinquedo",
-        "bola",
-        "analogia-sofa"
-      ],
+      "objetos": ["caixa-de-brinquedo", "bola", "analogia-sofa"],
       "planos": [
         {
           "ancora": "O Dedé vai guardar quatro bolas em três caixas.",
@@ -6170,22 +5926,13 @@
       "aula": 13,
       "titulo": "O caso mais azarado",
       "duracaoEstimadaS": 61,
-      "elenco": [
-        "helena",
-        "debinha-crianca"
-      ],
+      "elenco": ["helena", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
         "debinha-crianca": "debinha-pijama"
       },
       "cenario": "quarto-escuro",
-      "objetos": [
-        "gaveta-de-meias",
-        "meia-azul",
-        "meia-branca",
-        "caixas-do-jogo",
-        "peca-do-jogo"
-      ],
+      "objetos": ["gaveta-de-meias", "meia-azul", "meia-branca", "caixas-do-jogo", "peca-do-jogo"],
       "planos": [
         {
           "ancora": "Quando tem mais bolas do que caixas, alguma caixa fica com duas.",
@@ -6346,20 +6093,13 @@
       "aula": 13,
       "titulo": "Olho no engano: deu certo não é certeza",
       "duracaoEstimadaS": 44,
-      "elenco": [
-        "helena",
-        "dede-crianca"
-      ],
+      "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "helena": "helena-aula",
         "dede-crianca": "dede-pijama"
       },
       "cenario": "quarto-escuro",
-      "objetos": [
-        "gaveta-de-meias",
-        "meia-azul",
-        "meia-branca"
-      ],
+      "objetos": ["gaveta-de-meias", "meia-azul", "meia-branca"],
       "planos": [
         {
           "ancora": "Agora é o Dedé que tira meias da mesma gaveta, no escuro.",
@@ -6489,21 +6229,13 @@
       "aula": 14,
       "titulo": "Um desenho, um número",
       "duracaoEstimadaS": 45,
-      "elenco": [
-        "helena",
-        "dede-crianca"
-      ],
+      "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "helena": "helena-aula",
         "dede-crianca": "dede-detetive"
       },
       "cenario": "quarto-do-dede",
-      "objetos": [
-        "bilhete-secreto",
-        "simbolo-coracao",
-        "numeral-grande",
-        "analogia-apelido"
-      ],
+      "objetos": ["bilhete-secreto", "simbolo-coracao", "numeral-grande", "analogia-apelido"],
       "planos": [
         {
           "ancora": "O Dedé achou um bilhete secreto.",
@@ -6644,10 +6376,7 @@
       "aula": 14,
       "titulo": "Comece pela pista mais simples",
       "duracaoEstimadaS": 65,
-      "elenco": [
-        "helena",
-        "debinha-crianca"
-      ],
+      "elenco": ["helena", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
         "debinha-crianca": "debinha-detetive"
@@ -6825,11 +6554,7 @@
       "aula": 15,
       "titulo": "A sobra também precisa de lugar",
       "duracaoEstimadaS": 44,
-      "elenco": [
-        "helena",
-        "dede-crianca",
-        "zappy"
-      ],
+      "elenco": ["helena", "dede-crianca", "zappy"],
       "figurino": {
         "helena": "helena-aula",
         "dede-crianca": "dede-casa"
@@ -6979,22 +6704,13 @@
       "aula": 15,
       "titulo": "A pergunta decide a sobra",
       "duracaoEstimadaS": 55,
-      "elenco": [
-        "helena",
-        "debinha-crianca"
-      ],
+      "elenco": ["helena", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
         "debinha-crianca": "debinha-casa"
       },
       "cenario": "sala-mesa",
-      "objetos": [
-        "adesivo",
-        "envelope",
-        "numeral-grande",
-        "caixas-do-jogo",
-        "peca-do-jogo"
-      ],
+      "objetos": ["adesivo", "envelope", "numeral-grande", "caixas-do-jogo", "peca-do-jogo"],
       "planos": [
         {
           "ancora": "Para guardar todos os carrinhos, a sobra ganhou uma garagem.",
@@ -7145,10 +6861,7 @@
       "aula": 16,
       "titulo": "Um quilo são mil gramas",
       "duracaoEstimadaS": 45,
-      "elenco": [
-        "helena",
-        "dede-crianca"
-      ],
+      "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "helena": "helena-aula",
         "dede-crianca": "dede-feira"
@@ -7300,11 +7013,7 @@
       "aula": 16,
       "titulo": "Quanto ainda cabe",
       "duracaoEstimadaS": 58,
-      "elenco": [
-        "helena",
-        "debinha-crianca",
-        "zappy"
-      ],
+      "elenco": ["helena", "debinha-crianca", "zappy"],
       "figurino": {
         "helena": "helena-aula",
         "debinha-crianca": "debinha-jardineira"
@@ -7484,21 +7193,13 @@
       "aula": 17,
       "titulo": "Até a hora cheia, e depois o resto",
       "duracaoEstimadaS": 55,
-      "elenco": [
-        "helena",
-        "dede-crianca"
-      ],
+      "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "helena": "helena-aula",
         "dede-crianca": "dede-casa"
       },
       "cenario": "sala-tapete",
-      "objetos": [
-        "relogio-de-ponteiros",
-        "linha-do-tempo",
-        "bloco-de-quinze-minutos",
-        "televisao"
-      ],
+      "objetos": ["relogio-de-ponteiros", "linha-do-tempo", "bloco-de-quinze-minutos", "televisao"],
       "planos": [
         {
           "ancora": "O desenho animado favorito do Dedé começa às duas e quarenta e cinco e dura meia hora.",
@@ -7636,20 +7337,13 @@
       "aula": 17,
       "titulo": "A volta da semana e os meses",
       "duracaoEstimadaS": 54,
-      "elenco": [
-        "helena",
-        "dede-crianca"
-      ],
+      "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "helena": "helena-aula",
         "dede-crianca": "dede-casa"
       },
       "cenario": "quarto-do-dede",
-      "objetos": [
-        "roda-da-semana",
-        "calendario",
-        "cartao-de-mes"
-      ],
+      "objetos": ["roda-da-semana", "calendario", "cartao-de-mes"],
       "planos": [
         {
           "ancora": "Hoje é terça, e o Dedé vai ao parque daqui a oito dias.",
@@ -7782,21 +7476,13 @@
       "aula": 17,
       "titulo": "A casa de partida não conta",
       "duracaoEstimadaS": 58,
-      "elenco": [
-        "helena",
-        "debinha-crianca"
-      ],
+      "elenco": ["helena", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
         "debinha-crianca": "debinha-casa"
       },
       "cenario": "quarto-da-debinha",
-      "objetos": [
-        "calendario-de-parede",
-        "pino",
-        "arco-de-salto",
-        "linha-do-tempo-do-jogo"
-      ],
+      "objetos": ["calendario-de-parede", "pino", "arco-de-salto", "linha-do-tempo-do-jogo"],
       "planos": [
         {
           "ancora": "Para medir um tempo, a gente anda até a hora cheia e depois conta o resto.",
@@ -7967,22 +7653,13 @@
       "aula": 18,
       "titulo": "Testar todas antes de escolher",
       "duracaoEstimadaS": 54,
-      "elenco": [
-        "helena",
-        "debinha-crianca"
-      ],
+      "elenco": ["helena", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
         "debinha-crianca": "debinha-jardineira"
       },
       "cenario": "quintal",
-      "objetos": [
-        "placa-de-grama",
-        "cercadinho",
-        "coelho",
-        "tabela-de-escolhas",
-        "numeral-grande"
-      ],
+      "objetos": ["placa-de-grama", "cercadinho", "coelho", "tabela-de-escolhas", "numeral-grande"],
       "planos": [
         {
           "ancora": "A Debinha vai montar um cercadinho para o coelho com seis placas quadradas de grama.",
@@ -8110,21 +7787,13 @@
       "aula": 18,
       "titulo": "Será que existe uma melhor?",
       "duracaoEstimadaS": 52,
-      "elenco": [
-        "helena",
-        "dede-crianca"
-      ],
+      "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "helena": "helena-aula",
         "dede-crianca": "dede-casa"
       },
       "cenario": "quintal",
-      "objetos": [
-        "placa-de-grama",
-        "cercadinho",
-        "tabela-de-escolhas",
-        "quadradinho-do-jogo"
-      ],
+      "objetos": ["placa-de-grama", "cercadinho", "tabela-de-escolhas", "quadradinho-do-jogo"],
       "planos": [
         {
           "ancora": "Para achar a melhor forma, a gente testa todas.",
@@ -8292,10 +7961,7 @@
       "aula": 19,
       "titulo": "Quanto vale cada casa",
       "duracaoEstimadaS": 61,
-      "elenco": [
-        "helena",
-        "dede-crianca"
-      ],
+      "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "helena": "helena-aula",
         "dede-crianca": "dede-casa"
@@ -8448,11 +8114,7 @@
       "aula": 19,
       "titulo": "Qual número é maior",
       "duracaoEstimadaS": 76,
-      "elenco": [
-        "helena",
-        "debinha-crianca",
-        "zappy"
-      ],
+      "elenco": ["helena", "debinha-crianca", "zappy"],
       "figurino": {
         "helena": "helena-aula",
         "debinha-crianca": "debinha-casa"
@@ -8623,21 +8285,13 @@
       "aula": 20,
       "titulo": "Saltos na reta dos números",
       "duracaoEstimadaS": 56,
-      "elenco": [
-        "helena",
-        "debinha-crianca"
-      ],
+      "elenco": ["helena", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
         "debinha-crianca": "debinha-jardineira"
       },
       "cenario": "praca",
-      "objetos": [
-        "reta-no-chao",
-        "bandeirinha",
-        "numeral-grande",
-        "analogia-escada"
-      ],
+      "objetos": ["reta-no-chao", "bandeirinha", "numeral-grande", "analogia-escada"],
       "planos": [
         {
           "ancora": "A Debinha brinca numa reta desenhada no chão da praça, com uma bandeirinha sem número.",
@@ -8792,22 +8446,13 @@
       "aula": 20,
       "titulo": "Perto de qual centena",
       "duracaoEstimadaS": 61,
-      "elenco": [
-        "helena",
-        "dede-crianca",
-        "zappy"
-      ],
+      "elenco": ["helena", "dede-crianca", "zappy"],
       "figurino": {
         "helena": "helena-aula",
         "dede-crianca": "dede-casa"
       },
       "cenario": "sala-tapete",
-      "objetos": [
-        "pote-de-botoes",
-        "reta-numerica",
-        "numeral-grande",
-        "pino-do-jogo"
-      ],
+      "objetos": ["pote-de-botoes", "reta-numerica", "numeral-grande", "pino-do-jogo"],
       "planos": [
         {
           "ancora": "Na reta, os saltos mostram onde cada número mora.",
@@ -8968,10 +8613,7 @@
       "aula": 21,
       "titulo": "Dez unidades viram uma dezena",
       "duracaoEstimadaS": 56,
-      "elenco": [
-        "helena",
-        "debinha-crianca"
-      ],
+      "elenco": ["helena", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
         "debinha-crianca": "debinha-casa"
@@ -9129,22 +8771,13 @@
       "aula": 21,
       "titulo": "Abrir uma dezena para poder tirar",
       "duracaoEstimadaS": 66,
-      "elenco": [
-        "helena",
-        "dede-crianca"
-      ],
+      "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "helena": "helena-aula",
         "dede-crianca": "dede-casa"
       },
       "cenario": "sala-mesa",
-      "objetos": [
-        "bloquinho",
-        "barra-de-dez",
-        "conta-armada",
-        "numeral-grande",
-        "blocos-do-jogo"
-      ],
+      "objetos": ["bloquinho", "barra-de-dez", "conta-armada", "numeral-grande", "blocos-do-jogo"],
       "planos": [
         {
           "ancora": "Na soma, dez unidades viram uma dezena.",
@@ -9311,23 +8944,13 @@
       "aula": 22,
       "titulo": "Vezes conta grupos iguais",
       "duracaoEstimadaS": 44,
-      "elenco": [
-        "helena",
-        "dede-crianca",
-        "zappy"
-      ],
+      "elenco": ["helena", "dede-crianca", "zappy"],
       "figurino": {
         "helena": "helena-aula",
         "dede-crianca": "dede-casa"
       },
       "cenario": "quintal",
-      "objetos": [
-        "vaso",
-        "flor",
-        "numeral-grande",
-        "sinal-de-vezes",
-        "analogia-pacotes"
-      ],
+      "objetos": ["vaso", "flor", "numeral-grande", "sinal-de-vezes", "analogia-pacotes"],
       "planos": [
         {
           "ancora": "O Dedé plantou três vasos, com quatro flores em cada um.",
@@ -9477,10 +9100,7 @@
       "aula": 22,
       "titulo": "Trocar a ordem não muda o total",
       "duracaoEstimadaS": 78,
-      "elenco": [
-        "helena",
-        "debinha-crianca"
-      ],
+      "elenco": ["helena", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
         "debinha-crianca": "debinha-casa"
@@ -9672,22 +9292,13 @@
       "aula": 23,
       "titulo": "O mesmo tanto para cada um",
       "duracaoEstimadaS": 59,
-      "elenco": [
-        "helena",
-        "debinha-crianca"
-      ],
+      "elenco": ["helena", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
         "debinha-crianca": "debinha-casa"
       },
       "cenario": "sala-mesa",
-      "objetos": [
-        "biscoito",
-        "prato",
-        "numeral-grande",
-        "sinal-de-dividir",
-        "analogia-cartas"
-      ],
+      "objetos": ["biscoito", "prato", "numeral-grande", "sinal-de-dividir", "analogia-cartas"],
       "planos": [
         {
           "ancora": "A Debinha quer pôr quinze biscoitos em três pratos, sem que um tenha mais que o outro.",
@@ -9828,23 +9439,13 @@
       "aula": 23,
       "titulo": "Metade, dobro e triplo",
       "duracaoEstimadaS": 59,
-      "elenco": [
-        "helena",
-        "dede-crianca",
-        "zappy"
-      ],
+      "elenco": ["helena", "dede-crianca", "zappy"],
       "figurino": {
         "helena": "helena-aula",
         "dede-crianca": "dede-casa"
       },
       "cenario": "sala-tapete",
-      "objetos": [
-        "carrinho-de-brinquedo",
-        "caixa-de-brinquedo",
-        "numeral-grande",
-        "maca",
-        "prato"
-      ],
+      "objetos": ["carrinho-de-brinquedo", "caixa-de-brinquedo", "numeral-grande", "maca", "prato"],
       "planos": [
         {
           "ancora": "Repartir em três partes iguais dá a terça parte.",
@@ -10022,21 +9623,13 @@
       "aula": 24,
       "titulo": "Pedaços iguais têm nome",
       "duracaoEstimadaS": 56,
-      "elenco": [
-        "helena",
-        "dede-crianca"
-      ],
+      "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "helena": "helena-aula",
         "dede-crianca": "dede-casa"
       },
       "cenario": "sala-mesa",
-      "objetos": [
-        "bolo-retangular",
-        "faca-de-bolo",
-        "numeral-grande",
-        "analogia-chocolate"
-      ],
+      "objetos": ["bolo-retangular", "faca-de-bolo", "numeral-grande", "analogia-chocolate"],
       "planos": [
         {
           "ancora": "O Dedé quer dividir um bolo com mais duas pessoas, e todos vão ganhar o mesmo tanto.",
@@ -10170,21 +9763,13 @@
       "aula": 24,
       "titulo": "A parte de uma coleção",
       "duracaoEstimadaS": 52,
-      "elenco": [
-        "helena",
-        "debinha-crianca"
-      ],
+      "elenco": ["helena", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
         "debinha-crianca": "debinha-casa"
       },
       "cenario": "feira",
-      "objetos": [
-        "morango",
-        "pote",
-        "numeral-grande",
-        "barra-do-jogo"
-      ],
+      "objetos": ["morango", "pote", "numeral-grande", "barra-do-jogo"],
       "planos": [
         {
           "ancora": "Cortar em três pedaços iguais dá a terça parte.",
@@ -10338,11 +9923,7 @@
       "aula": 25,
       "titulo": "Rola, escorrega ou tem ponta",
       "duracaoEstimadaS": 78,
-      "elenco": [
-        "helena",
-        "debinha-crianca",
-        "zappy"
-      ],
+      "elenco": ["helena", "debinha-crianca", "zappy"],
       "figurino": {
         "helena": "helena-aula",
         "debinha-crianca": "debinha-jardineira"
@@ -10527,10 +10108,7 @@
       "aula": 25,
       "titulo": "A caixa aberta",
       "duracaoEstimadaS": 68,
-      "elenco": [
-        "helena",
-        "dede-crianca"
-      ],
+      "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "helena": "helena-aula",
         "dede-crianca": "dede-casa"
@@ -10698,10 +10276,7 @@
       "aula": 26,
       "titulo": "Olhe os lados, não a posição",
       "duracaoEstimadaS": 59,
-      "elenco": [
-        "helena",
-        "dede-crianca"
-      ],
+      "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "helena": "helena-aula",
         "dede-crianca": "dede-casa"
@@ -10855,21 +10430,13 @@
       "aula": 26,
       "titulo": "Figuras congruentes",
       "duracaoEstimadaS": 50,
-      "elenco": [
-        "helena",
-        "debinha-crianca",
-        "zappy"
-      ],
+      "elenco": ["helena", "debinha-crianca", "zappy"],
       "figurino": {
         "helena": "helena-aula",
         "debinha-crianca": "debinha-casa"
       },
       "cenario": "sala-mesa",
-      "objetos": [
-        "papel-quadriculado",
-        "figura-recortada",
-        "figuras-do-jogo"
-      ],
+      "objetos": ["papel-quadriculado", "figura-recortada", "figuras-do-jogo"],
       "planos": [
         {
           "ancora": "Girar uma figura não muda os lados nem os cantos dela.",
@@ -11029,11 +10596,7 @@
       "aula": 27,
       "titulo": "O outro lado do espelho",
       "duracaoEstimadaS": 52,
-      "elenco": [
-        "helena",
-        "debinha-crianca",
-        "zappy"
-      ],
+      "elenco": ["helena", "debinha-crianca", "zappy"],
       "figurino": {
         "helena": "helena-aula",
         "debinha-crianca": "debinha-casa"
@@ -11189,21 +10752,13 @@
       "aula": 27,
       "titulo": "O papel dobrado",
       "duracaoEstimadaS": 48,
-      "elenco": [
-        "helena",
-        "dede-crianca"
-      ],
+      "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "helena": "helena-aula",
         "dede-crianca": "dede-casa"
       },
       "cenario": "sala-mesa",
-      "objetos": [
-        "papel-dobrado",
-        "furador",
-        "malha-quadriculada",
-        "linha-de-espelho"
-      ],
+      "objetos": ["papel-dobrado", "furador", "malha-quadriculada", "linha-de-espelho"],
       "planos": [
         {
           "ancora": "No espelho, cada casa fica à mesma distância da linha.",
@@ -11357,11 +10912,7 @@
       "aula": 28,
       "titulo": "Dois ponteiros, duas contagens",
       "duracaoEstimadaS": 56,
-      "elenco": [
-        "helena",
-        "dede-crianca",
-        "zappy"
-      ],
+      "elenco": ["helena", "dede-crianca", "zappy"],
       "figurino": {
         "helena": "helena-aula",
         "dede-crianca": "dede-casa"
@@ -11518,21 +11069,13 @@
       "aula": 28,
       "titulo": "Quanto falta para a hora",
       "duracaoEstimadaS": 57,
-      "elenco": [
-        "helena",
-        "debinha-crianca"
-      ],
+      "elenco": ["helena", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
         "debinha-crianca": "debinha-casa"
       },
       "cenario": "quarto-da-debinha",
-      "objetos": [
-        "relogio-digital",
-        "linha-do-tempo",
-        "numeral-grande",
-        "relogio-do-jogo"
-      ],
+      "objetos": ["relogio-digital", "linha-do-tempo", "numeral-grande", "relogio-do-jogo"],
       "planos": [
         {
           "ancora": "No relógio, os minutos contam de cinco em cinco.",
@@ -11693,10 +11236,7 @@
       "aula": 29,
       "titulo": "Quanto cabe em 1 litro",
       "duracaoEstimadaS": 54,
-      "elenco": [
-        "helena",
-        "dede-crianca"
-      ],
+      "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "helena": "helena-aula",
         "dede-crianca": "dede-casa"
@@ -11843,23 +11383,13 @@
       "aula": 29,
       "titulo": "Do milímetro ao metro",
       "duracaoEstimadaS": 66,
-      "elenco": [
-        "helena",
-        "debinha-crianca",
-        "zappy"
-      ],
+      "elenco": ["helena", "debinha-crianca", "zappy"],
       "figurino": {
         "helena": "helena-aula",
         "debinha-crianca": "debinha-casa"
       },
       "cenario": "quarto-da-debinha",
-      "objetos": [
-        "fita",
-        "regua",
-        "formiga",
-        "metro-de-costura",
-        "jarra-do-jogo"
-      ],
+      "objetos": ["fita", "regua", "formiga", "metro-de-costura", "jarra-do-jogo"],
       "planos": [
         {
           "ancora": "Um litro são mil mililitros, e um quilo são mil gramas.",
@@ -12050,21 +11580,13 @@
       "aula": 30,
       "titulo": "Mais chance não é certeza",
       "duracaoEstimadaS": 51,
-      "elenco": [
-        "helena",
-        "debinha-crianca"
-      ],
+      "elenco": ["helena", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
         "debinha-crianca": "debinha-casa"
       },
       "cenario": "sala-tapete",
-      "objetos": [
-        "saco-de-pano",
-        "bola-amarela",
-        "bola-azul",
-        "analogia-nuvem"
-      ],
+      "objetos": ["saco-de-pano", "bola-amarela", "bola-azul", "analogia-nuvem"],
       "planos": [
         {
           "ancora": "A Debinha pôs quatro bolas num saco: três amarelas e uma azul.",
@@ -12216,22 +11738,13 @@
       "aula": 30,
       "titulo": "Certo e impossível",
       "duracaoEstimadaS": 60,
-      "elenco": [
-        "helena",
-        "dede-crianca",
-        "zappy"
-      ],
+      "elenco": ["helena", "dede-crianca", "zappy"],
       "figurino": {
         "helena": "helena-aula",
         "dede-crianca": "dede-casa"
       },
       "cenario": "quarto-do-dede",
-      "objetos": [
-        "saco-de-pano",
-        "bola-verde",
-        "bola-vermelha",
-        "saco-do-jogo"
-      ],
+      "objetos": ["saco-de-pano", "bola-verde", "bola-vermelha", "saco-do-jogo"],
       "planos": [
         {
           "ancora": "Quem tem mais bolas no saco tem mais chance de sair.",
@@ -12399,21 +11912,13 @@
       "aula": 31,
       "titulo": "Da pergunta ao gráfico",
       "duracaoEstimadaS": 54,
-      "elenco": [
-        "helena",
-        "debinha-crianca"
-      ],
+      "elenco": ["helena", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
         "debinha-crianca": "debinha-jardineira"
       },
       "cenario": "praca",
-      "objetos": [
-        "cartao-de-resposta",
-        "tabela-de-votos",
-        "grafico-de-colunas",
-        "suco"
-      ],
+      "objetos": ["cartao-de-resposta", "tabela-de-votos", "grafico-de-colunas", "suco"],
       "planos": [
         {
           "ancora": "A Debinha quer saber qual suco a turma prefere e perguntou a cada pessoa.",
@@ -12548,11 +12053,7 @@
       "aula": 31,
       "titulo": "O gráfico responde perguntas",
       "duracaoEstimadaS": 77,
-      "elenco": [
-        "helena",
-        "dede-crianca",
-        "zappy"
-      ],
+      "elenco": ["helena", "dede-crianca", "zappy"],
       "figurino": {
         "helena": "helena-aula",
         "dede-crianca": "dede-casa"
@@ -12740,10 +12241,7 @@
       "aula": 32,
       "titulo": "A pista que vem primeiro",
       "duracaoEstimadaS": 53,
-      "elenco": [
-        "helena",
-        "dede-crianca"
-      ],
+      "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "helena": "helena-aula",
         "dede-crianca": "dede-detetive"
@@ -12887,22 +12385,13 @@
       "aula": 32,
       "titulo": "Par ou ímpar",
       "duracaoEstimadaS": 51,
-      "elenco": [
-        "helena",
-        "debinha-crianca",
-        "zappy"
-      ],
+      "elenco": ["helena", "debinha-crianca", "zappy"],
       "figurino": {
         "helena": "helena-aula",
         "debinha-crianca": "debinha-jardineira"
       },
       "cenario": "praca",
-      "objetos": [
-        "pessoa-de-papel",
-        "numeral-grande",
-        "fila-de-pares",
-        "analogia-sapatos"
-      ],
+      "objetos": ["pessoa-de-papel", "numeral-grande", "fila-de-pares", "analogia-sapatos"],
       "planos": [
         {
           "ancora": "Uma boa pista tira lugares até sobrar um só.",
@@ -13076,11 +12565,7 @@
       "aula": 32,
       "titulo": "Quem fala a verdade",
       "duracaoEstimadaS": 77,
-      "elenco": [
-        "helena",
-        "dede-crianca",
-        "debinha-crianca"
-      ],
+      "elenco": ["helena", "dede-crianca", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
         "dede-crianca": "dede-casa",
