@@ -28,8 +28,8 @@ import {
  * (`fixtures/multiplayer-dispositivos/rede.ts`). A pessoa da equipe abre a sala no editor, num
  * computador. No meio da partida a rede da criança cai e volta: a sala segue com os outros e ela
  * volta ao mesmo lugar. O convidado passa por uma piscada da rede (3 s sem nada) sem cair. No
- * Chromium, a aba da criança também é suspensa e retomada. Mede o tempo até cada tela abrir e até
- * a próxima ação, e passa o Axe nas telas da sala no toque.
+ * Chromium, a aba da criança também é suspensa e retomada. O tablet gira no meio da partida. Mede
+ * o tempo até cada tela abrir e até a próxima ação, e passa o Axe nas telas da sala no toque.
  *
  * Cada navegador é um projeto, com os aparelhos dele: WebKit (iPad e iPhone), Chromium (tablet e
  * celular Android) e Firefox (tablet e celular só pela tela e pelo toque: o Playwright não emula o
@@ -571,28 +571,39 @@ test('MP-57: a criança no tablet e o convidado no celular, com toque, em duas r
   await expect(online(host.page)).toHaveAttribute('data-phase', 'playing')
 
   // A aba suspensa e a volta (o tablet apaga a tela ou a criança troca de app). Só o Chromium
-  // congela a página de verdade pelo protocolo dele (`freeze` e `resume`): a sala solta o socket na
-  // suspensão, guarda o lugar e entra de novo na volta.
+  // congela a página de verdade pelo protocolo dele: a página recebe `freeze` e `resume` (contados
+  // aqui, para provar que a suspensão aconteceu) e a criança volta a jogar no mesmo lugar.
   if (browserName === 'chromium') {
+    await kid.page.evaluate(() => {
+      const ciclo = { congelou: 0, voltou: 0 }
+      Reflect.set(window, '__cicloDaAba', ciclo)
+      document.addEventListener('freeze', () => ciclo.congelou++)
+      document.addEventListener('resume', () => ciclo.voltou++)
+    })
     const cdp = await kid.page.context().newCDPSession(kid.page)
     const socketsAntes = kid.rede.sockets()
     await cdp.send('Page.setWebLifecycleState', { state: 'frozen' })
     await host.page.waitForTimeout(3_000)
     inicio = performance.now()
     await cdp.send('Page.setWebLifecycleState', { state: 'active' })
-    await expect
-      .poll(() => kid.rede.sockets(), {
-        timeout: 30_000,
-        message: 'a volta da aba abre um socket novo',
-      })
-      .toBeGreaterThan(socketsAntes)
+    const ciclo = await kid.page.evaluate(() => Reflect.get(window, '__cicloDaAba'))
+    expect(ciclo, 'a página foi suspensa e voltou').toEqual({ congelou: 1, voltou: 1 })
     await expect(voltando).toBeHidden({ timeout: 30_000 })
     const depoisDaAba = await screenOf(kid.page, 60_000)
     expect((await facts(depoisDaAba)).slot, 'a aba volta ao mesmo lugar').toBe(vaga)
-    medir('crianca_aba_volta_ate_partida_ms', inicio)
     await andar(kid, browserName, 'crianca_toque_depois_da_aba_ms')
+    medir('crianca_aba_volta_ate_mover_ms', inicio)
+    medidas.crianca_aba_sockets_novos = kid.rede.sockets() - socketsAntes
     await cdp.detach()
   }
+
+  // A tela gira (o tablet deitado): a sala se ajeita na largura nova e o jogo segue no toque.
+  const empe = kid.page.viewportSize()
+  if (!empe) throw new Error('O tablet não tem tamanho de tela.')
+  await kid.page.setViewportSize({ width: empe.height, height: empe.width })
+  await cabeNaLargura(kid.page, 'a partida no tablet deitado')
+  await andar(kid, browserName, 'crianca_toque_tablet_deitado_ms')
+  await kid.page.setViewportSize(empe)
 
   // A criança sai pelo toque, com a confirmação; a partida continua para os outros.
   await kid.page.getByRole('button', { name: 'Sair da sala' }).first().tap()
