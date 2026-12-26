@@ -93,11 +93,7 @@ export function LearnCatalog({ data }: { data: AprenderData }) {
         icon={BookOpen}
         kicker="Aprender"
         title="Cursos e trilhas"
-        lead={
-          data.emAndamento.length
-            ? 'Continue de onde parou ou escolha algo novo para aprender.'
-            : 'Escolha um curso para começar ou explore as trilhas.'
-        }
+        compact
         below={
           <div className="flex w-full min-w-0 max-w-[18rem] flex-col gap-1.5">
             <label htmlFor="buscar-curso" className="font-extrabold text-[0.85rem]">
@@ -110,7 +106,7 @@ export function LearnCatalog({ data }: { data: AprenderData }) {
                 type="search"
                 value={filters.q}
                 onChange={(event) => setFilter('q', event.target.value)}
-                placeholder="Nome do curso ou tema"
+                placeholder="Nome do curso"
                 className="min-h-11 min-w-0 flex-1 self-stretch bg-transparent font-semibold text-[0.85rem] text-foreground outline-none placeholder:text-muted-foreground"
               />
             </div>
