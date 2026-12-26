@@ -20,6 +20,8 @@
     flex: none;
     align-items: center;
     min-height: 44px;
+    /* A área de toque inclui o respiro acima e abaixo da marca. */
+    margin-block: -0.75rem;
     border-radius: var(--fx-raio);
   }
 
@@ -45,6 +47,10 @@
     align-items: center;
     gap: 1rem;
   }
+  .kz-entrada__quem .kz-entrada__pergunta .kz-titulo {
+    font-size: 3.375rem;
+    line-height: 1.08;
+  }
   .kz-entrada__quem > ul {
     display: flex;
     flex-wrap: wrap;
@@ -65,7 +71,7 @@
     gap: 0.875rem;
     width: 100%;
     height: 100%;
-    padding: 1.5rem 0.875rem 1.25rem;
+    padding: 1.5rem 0.75rem 1.25rem;
     border: 0;
     border-radius: 2rem;
     background: var(--kz-cor, var(--sz-card));
@@ -107,6 +113,19 @@
     border-radius: 999px;
     background: var(--kz-branco);
     color: var(--sz-ink);
+  }
+  /* A foto preenche a moldura mesmo quando o avatar padrão é menor. */
+  .kz-entrada__cartao[data-entry-focus] .kz-entrada__figura {
+    box-shadow: 0 0 0 6px var(--kz-branco);
+  }
+  .kz-entrada__cartao[data-entry-focus] > span:not(.kz-entrada__figura, .kz-entrada__etiqueta) {
+    margin-top: -0.625rem;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+  }
+  .kz-entrada__cartao[data-entry-focus] .kz-titulo {
+    line-height: 1.08;
+    overflow-wrap: anywhere;
   }
   .kz-entrada__figura--noite {
     background: var(--kz-noite);
@@ -153,7 +172,7 @@
     gap: 1.5rem;
     width: 100%;
     max-width: 47.5rem;
-    padding: 2rem;
+    padding: 2.125rem;
     border-radius: 2.125rem;
     background: var(--sz-card);
     box-shadow: 0 calc(var(--fx-relevo) + 3px) 0 var(--kz-entrada-degrau);
@@ -199,6 +218,9 @@
     gap: 0.75rem;
   }
   /* A palavra do botão cabe numa linha; sem largura para os dois, um desce. */
+  .kz-entrada__quem > .kz-entrada__lado {
+    gap: 0.875rem;
+  }
   .kz-entrada__lado > .kz-botao {
     flex: 1 1 max-content;
     min-width: min(15rem, 100%);
@@ -403,8 +425,11 @@
 
   /* Tablet em pé: os dois cartões cabem lado a lado. */
   @media (width < 64rem) {
+    .kz-entrada {
+      padding-inline: 1.5rem;
+    }
     .kz-entrada__quem--dois > ul > li {
-      width: 21.25rem;
+      width: min(21.25rem, 50% - 0.875rem);
     }
   }
   /* Celular: a pergunta menor, dois rostos por linha e os botões um embaixo do outro. */
@@ -412,6 +437,9 @@
     .kz-entrada {
       gap: 1.625rem;
       padding: 2.125rem 1rem;
+    }
+    .kz-entrada__quem .kz-entrada__pergunta .kz-titulo {
+      font-size: 2.125rem;
     }
     .kz-entrada__quem {
       gap: 1.625rem;
@@ -421,6 +449,16 @@
     }
     .kz-entrada__quem > ul > li {
       width: calc(50% - 0.4375rem);
+    }
+    .kz-entrada__quem:not(.kz-entrada__quem--dois) > ul > li {
+      max-width: 10.625rem;
+    }
+    .kz-entrada__cartao[data-entry-focus] {
+      font-size: 1rem;
+    }
+    .kz-entrada__cartao[data-entry-focus] .kz-entrada__etiqueta {
+      max-width: 100%;
+      padding-inline: 0.5rem;
     }
     .kz-entrada__figura {
       width: 6.5rem;

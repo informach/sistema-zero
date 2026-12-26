@@ -123,6 +123,14 @@ window.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
       whatsapp: null,
       identityConfirmed: true,
     })
+  // A requisição fica pendente enquanto a prova mede o estado intermediário.
+  if (
+    url.pathname === '/api/members/avatar' &&
+    (cena === 'abrindo' || (cena === 'guardando' && (init?.method ?? 'GET') !== 'GET'))
+  )
+    return new Promise<Response>((_, rejeitar) => {
+      init?.signal?.addEventListener('abort', () => rejeitar(init.signal?.reason), { once: true })
+    })
   if (url.pathname === '/api/members/avatar' && (init?.method ?? 'GET') === 'GET') {
     if (cena === 'falha') return Response.json({}, { status: 503 })
     return Response.json({

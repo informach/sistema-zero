@@ -9,6 +9,16 @@ import { botao, depois, esperar, percorrerTelas, tocar } from './fixtures/percor
  */
 const mudarNome = depois(tocar(/^(mudar )?meu nome$/i), (p) => p.getByRole('dialog').waitFor())
 
+const nomeInvalido = depois(mudarNome, async (p) => {
+  const janela = p.getByRole('dialog')
+  await janela.getByRole('textbox').first().fill('Nome composto sobrenome completo')
+  await janela.getByRole('button', { name: 'Guardar', exact: true }).click()
+  await janela
+    .getByText(/Vamos escolher outro/)
+    .first()
+    .waitFor()
+})
+
 const CERTIFICADOS = [
   ['certificados', 'cheia', 'Certificados', esperar('O robô explorador')],
   ['certificados', 'um', 'CertificadosUm', esperar('O robô explorador')],
@@ -54,6 +64,13 @@ const querer = depois(
   (p) => p.getByRole('dialog').waitFor(),
 )
 const PERSONAGEM = [
+  ['personagem', 'abrindo', 'PersonagemAbrindo', esperar('Chamando o seu personagem')],
+  [
+    'personagem',
+    'guardando',
+    'PersonagemGuardando',
+    depois(montado, tocar('Me surpreenda'), esperar('Guardando')),
+  ],
   ['personagem', 'cheia', 'Personagem', montado],
   ['personagem', 'cheia', 'PersonagemRoupa', depois(montado, tocar('Roupa'))],
   ['personagem', 'cheia', 'PersonagemProva', experimentar],
@@ -126,6 +143,7 @@ const DO_EXPLORADOR = [
   ['espaco', 'cheia', 'Espaco'],
   ['espaco', 'vazia', 'EspacoNovo'],
   ['espaco', 'cheia', 'MeuNome', mudarNome],
+  ['espaco', 'cheia', 'MeuNomeErro', nomeInvalido],
   ['conquistas', 'cheia', 'Conquistas'],
   ['conquistas', 'vazia', 'ConquistasVazio'],
   ['dias', 'cheia', 'Dias'],
@@ -147,6 +165,7 @@ const ROTEIROS = {
     ['espaco', 'vazia', 'EspacoNovo'],
     ['espaco', 'ferias', 'Ferias'],
     ['espaco', 'cheia', 'MeuNome', mudarNome],
+    ['espaco', 'cheia', 'MeuNomeErro', nomeInvalido],
     ...CERTIFICADOS,
     ...RANKING,
     ...PERSONAGEM,

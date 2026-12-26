@@ -51,6 +51,29 @@ const TELAS: Record<string, () => ReactNode> = {
       frase="Abra o Sistema Zero Família no navegador e entre com o mesmo e-mail. Lá ficam a senha, os convites e tudo o que é da família."
     />
   ),
+  dupla: () => (
+    <StudentEntry
+      profiles={[
+        perfil(1, 'Debinha', { lastUsed: true, photoUrl: '/ilustra/debinha-flat-rosto.webp' }),
+        perfil(2, 'Dedé', { photoUrl: '/ilustra/dede-flat-rosto.webp' }),
+      ]}
+    />
+  ),
+  prazo: () => (
+    <StudentEntry
+      profiles={[
+        perfil(1, 'Debinha', {
+          lastUsed: true,
+          photoUrl: '/ilustra/debinha-flat-rosto.webp',
+          expiresAt: new Date(Date.now() + 86400000).toISOString(),
+        }),
+        perfil(2, 'Dedé', {
+          available: false,
+          expiresAt: new Date(Date.now() - 86400000).toISOString(),
+        }),
+      ]}
+    />
+  ),
   quem: () => <StudentEntry profiles={CRIANCAS} />,
   codigo: () => <StudentEntry profiles={[]} />,
   ajuda: () => (

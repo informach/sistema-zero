@@ -12,10 +12,19 @@ const so = process.argv
   .find((arg) => arg.startsWith('--so='))
   ?.slice(5)
   .split(',')
-const TELAS = ['porta', 'familia', 'quem', 'codigo', 'ajuda', 'suporte', 'jogo', 'perfis'].filter(
-  (tela) => !so || so.includes(tela),
-)
-const LARGURAS = [1440, 820, 390]
+const TELAS = [
+  'porta',
+  'familia',
+  'quem',
+  'dupla',
+  'prazo',
+  'codigo',
+  'ajuda',
+  'suporte',
+  'jogo',
+  'perfis',
+].filter((tela) => !so || so.includes(tela))
+const LARGURAS = [1440, 820, 768, 390, 320]
 await runKidsComponentBrowser(
   {
     entry: 'tests/fixtures/entrada-browser.tsx',
@@ -72,10 +81,54 @@ await runKidsComponentBrowser(
     for (const tela of TELAS)
       for (const largura of LARGURAS) {
         await abrir(tela, largura)
+        if (tela === 'porta' && largura >= 640) {
+          const linhas = await page
+            .locator('.kz-entrada__cartao')
+            .evaluateAll((cards) => cards.map((card) => card.getBoundingClientRect().top))
+          assert.equal(linhas.length, 2)
+          assert.equal(linhas[0], linhas[1], 'As opções de entrada devem caber na mesma linha')
+        }
         await conferir(`${tela}-${largura}`)
       }
 
     for (const largura of LARGURAS) {
+      await abrir('dupla', largura)
+      const rosto = page.locator('[data-entry-focus] img').first()
+      const diametro = largura < 640 ? 104 : 168
+      await rosto.waitFor()
+      assert.equal((await rosto.boundingBox()).width, diametro)
+      // Mantém o pedido em voo até medir a mudança de estado do cartão.
+      let liberar
+      const pendente = new Promise((resolve) => {
+        liberar = resolve
+      })
+      await page.route(
+        '**/api/study/enter',
+        async (route) => {
+          await pendente
+          await route.fulfill({ status: 403, json: { error: { code: 'STUDY_PIN_REQUIRED' } } })
+        },
+        { times: 1 },
+      )
+      await page.getByRole('button', { name: /Debinha/ }).click()
+      try {
+        await page.getByText('Entrando…').waitFor()
+        await conferir(`entrando-${largura}`)
+      } finally {
+        liberar()
+      }
+      await page.getByLabel('Seu número secreto', { exact: true }).waitFor({ state: 'attached' })
+      await page.route(
+        '**/api/study/enter',
+        (route) => route.fulfill({ status: 429, json: { error: { code: 'TOO_MANY_ATTEMPTS' } } }),
+        { times: 1 },
+      )
+      for (const tecla of ['1', '2', '3', '4'])
+        await page.getByRole('button', { name: tecla }).click()
+      await page.getByRole('button', { name: 'Entrar' }).click()
+      await page.getByRole('heading', { name: 'Vamos esperar um pouquinho.' }).waitFor()
+      await conferir(`pin-espera-${largura}`)
+
       // O número secreto: o teclado da tela, o número recusado e a volta com o campo vazio.
       await abrir('quem', largura)
       await page.getByRole('button', { name: /Lia/ }).click()

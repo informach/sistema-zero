@@ -462,6 +462,7 @@ export function StudentEntry({
                   avatarUrl={profile.photoUrl ?? null}
                   firstName={profile.name}
                   size="xl"
+                  className="size-full border-0"
                 />
               </span>
               <strong className="kz-titulo">{profile.name}</strong>
