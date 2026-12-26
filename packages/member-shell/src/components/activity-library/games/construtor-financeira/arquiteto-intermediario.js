@@ -1073,6 +1073,8 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
     first = null,
     reason = -1,
     demo = false,
+    // Na primeira vez no jogo, o exemplo aparece na abertura, antes da rodada.
+    abrindo = false,
     saved,
     timer,
     record = '',
@@ -1260,7 +1262,8 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
     bonus = false
     silence()
     clearTimeout(timer)
-    demo = false
+    demo = abrindo = false
+    const primeiraVez = range3.every((q) => !won(j, q) && !book.draft[j + '-' + q])
     n = j
     r = i ?? resume(n)
     m = model(
@@ -1337,6 +1340,7 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
     host.onRound?.(r)
     paint()
     aoTopo()
+    if (primeiraVez && quadro) startDemo(true)
     if (!field) $('back').focus({ preventScroll: true })
   }
   function aoTopo() {
@@ -2191,7 +2195,13 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
       rodada: r,
       nomesDasRodadas: levels,
       estrelas: range3.map((i) => won(n, i)),
-      exemplo: demo && { passo: stage + 1, de: 4, fala: falaDoExemplo(), pausado: paused },
+      exemplo: demo && {
+        passo: stage + 1,
+        de: 4,
+        fala: falaDoExemplo(),
+        pausado: paused,
+        abertura: abrindo,
+      },
       temExemplo: !demo && phase === 'work',
       ganhou: phase === 'win',
       segundaPergunta: phase === 'why',
@@ -3304,9 +3314,10 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
       return say(a === 'prompt' ? fala.pergunta() : fala.partes())
     if (a === 'endDemo') return endDemo(true)
     if (a === 'againDemo') {
-      const voice = narrated
+      const voice = narrated,
+        abertura = abrindo
       endDemo(false)
-      startDemo()
+      startDemo(abertura)
       if (voice) run('tell')
       return
     }
@@ -3502,7 +3513,7 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
   let paused = false,
     narrated = false
   const demoText = () => m.lines[stage]
-  function startDemo() {
+  function startDemo(abertura = false) {
     saved = {
       S,
       first,
@@ -3519,7 +3530,8 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
     }
     demo = true
     stage = 0
-    paused = false
+    // Na abertura quem passa os passos é a pessoa.
+    paused = abrindo = abertura
     narrated = false
     if (m.curve) gapMode = !visionAdvanced
     if (m.training && m.kind !== 'review') {
@@ -3592,7 +3604,7 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
   function endDemo(redraw) {
     silence()
     clearTimeout(timer)
-    demo = false
+    demo = abrindo = false
     ;({ S, first, phase, historyList, msg, tone, reason, record, chosen, m, gapMode } = saved)
     if (redraw) {
       paint()

@@ -68,7 +68,11 @@
   const avisar = () => {
     // No celular o aviso é só para começar a descer: depois do primeiro arrasto ele some.
     const desceu = caixa().scrollTop
-    const tem = !jogo.hidden && passa() - desceu > 12 && (larga.matches || desceu < 12)
+    const tem =
+      !jogo.hidden &&
+      !palco.closest('.kz-telinha') &&
+      passa() - desceu > 12 &&
+      (larga.matches || desceu < 12)
     aviso.hidden = !tem
     if (!tem) return
     const { left, bottom, width } = caixa().getBoundingClientRect()
@@ -77,6 +81,7 @@
     aviso.style.top = `${bottom}px`
   }
   const assentar = () => {
+    moldura.caber(palco)
     const desenhos = [...quadro.querySelectorAll('svg')].filter((el) => !el.closest('button'))
     jogo.classList.remove('apertado')
     for (const el of desenhos) el.style.removeProperty('max-height')

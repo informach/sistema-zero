@@ -6,7 +6,7 @@
 import { afterAll, beforeAll, expect, test } from 'bun:test'
 import { GlobalRegistrator } from '@happy-dom/global-registrator'
 import { realizadorGames } from '@sistemazero/core/activity-games/arquiteto-financas'
-import { lerTela, liso } from './support/tela-das-financas'
+import { lerTela, liso, passarAbertura } from './support/tela-das-financas'
 
 const ligouOHappyDom = typeof document === 'undefined'
 beforeAll(() => {
@@ -37,6 +37,7 @@ test('realizador · o Ver exemplo de cada rodada do básico vai do primeiro pass
         stop: () => {},
       })
       const root = element.shadowRoot
+      passarAbertura(root)
       const click = (act: string) =>
         (root?.querySelector(`[data-do="${act}"]`) as HTMLElement | null)?.click()
       const id = `${gi + 1}.${ri + 1} ${round.kind}`

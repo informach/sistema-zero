@@ -9,7 +9,7 @@ import {
   visionarioGames,
   visionarioIntermediateGames,
 } from '@sistemazero/core/activity-games/arquiteto-financas'
-import { lerTela, liso } from './support/tela-das-financas'
+import { lerTela, liso, passarAbertura } from './support/tela-das-financas'
 
 const ligouOHappyDom = typeof document === 'undefined'
 beforeAll(() => {
@@ -46,6 +46,7 @@ for (const [tier, games] of edicoes)
           stop: () => {},
         })
         const root = element.shadowRoot
+        passarAbertura(root)
         const click = (act: string) =>
           (root?.querySelector(`[data-do="${act}"]`) as HTMLElement | null)?.click()
         const id = `${tier} ${gi + 1}.${ri + 1}`

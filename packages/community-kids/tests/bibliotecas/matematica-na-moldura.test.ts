@@ -12,6 +12,12 @@ const botao = (nome: string) =>
   Array.from(document.querySelectorAll<HTMLButtonElement>('#tela button')).find(
     (b) => (b.textContent?.trim() || b.getAttribute('aria-label')) === nome,
   )
+const naAbertura = () => !!document.querySelector('.kz-telinha')
+/** Do mapa até a rodada: na primeira vez no jogo, o "Vamos!" da abertura vem antes. */
+const abrirRodada = ({ correr, dizer }: ReturnType<typeof abrirMapa>, jogo: number) => {
+  dizer({ type: 'jogar', jogo })
+  if (naAbertura()) correr('fecharExemplo()')
+}
 const ultimoTipo = (recados: { type: string }[]) =>
   recados.filter(({ type }) => type === 'mapa' || type === 'jogo').at(-1)?.type
 
@@ -19,6 +25,10 @@ afterEach(() => {
   document.body.innerHTML = ''
   delete document.documentElement.dataset.band
 })
+
+/** Se a rodada conta como feita com ajuda: cada faixa guarda isso no seu lugar. */
+const comAjuda =
+  "typeof exemploVisto === 'function' ? !!book.aid?.[id] : typeof helped === 'undefined' ? !!S.helped : helped"
 
 describe.each(niveis)('Matemática, %s', (nivel) => {
   test('conta as paradas para o mapa da plataforma e fica escondido', () => {
@@ -56,10 +66,10 @@ describe.each(niveis)('Matemática, %s', (nivel) => {
   })
 
   test('toda parada abre com a pergunta, as peças do palco e um botão principal', () => {
-    const { correr, dizer } = abrirMapa(nivel)
-    const nomes = correr('games.map(([nome]) => nome)') as string[]
+    const mapa = abrirMapa(nivel)
+    const nomes = mapa.correr('games.map(([nome]) => nome)') as string[]
     for (const [jogo, nome] of nomes.entries()) {
-      dizer({ type: 'jogar', jogo })
+      abrirRodada(mapa, jogo)
       expect(nomeNaBarra()).toBe(nome)
       const tela = {
         pergunta: !!document.querySelector('#normal')?.textContent?.trim(),
@@ -70,22 +80,43 @@ describe.each(niveis)('Matemática, %s', (nivel) => {
     }
   })
 
-  test('dica no balão, exemplo que não muda a montagem, e a volta ao mapa', () => {
-    const { correr, dizer, recados } = abrirMapa(nivel)
+  test('a primeira vez abre pelo exemplo, que não conta como ajuda; depois, direto', () => {
+    const { correr, dizer } = abrirMapa(nivel)
     dizer({ type: 'jogar', jogo: 0 })
+    expect(naAbertura()).toBe(true)
+    // No Realizador o exemplo é escrito: o caso e, depois, a conta explicada.
+    const passos = nivel.startsWith('realizador') ? 2 : 3
+    expect(document.querySelector('.kz-telinha .kz-nome')?.textContent).toBe(
+      `Exemplo, passo 1 de ${passos}`,
+    )
+    expect(botao('Próximo passo')?.getAttribute('onclick')).toBe('verPasso(1)')
+    for (let passo = 1; passo < passos; passo++) correr('verPasso(1)')
+    expect(botao('Ver de novo')?.getAttribute('onclick')).toBe('verPasso(0)')
+    expect(botao('Vamos!')?.getAttribute('onclick')).toBe('fecharExemplo()')
+    correr('fecharExemplo()')
+    expect(naAbertura()).toBe(false)
+    expect(correr(comAjuda)).toBe(false)
+    correr('menu()')
+    dizer({ type: 'jogar', jogo: 0 })
+    expect(naAbertura()).toBe(false)
+  })
+
+  test('dica no balão, exemplo que não muda a montagem, e a volta ao mapa', () => {
+    const mapa = abrirMapa(nivel)
+    const { correr, recados } = mapa
+    abrirRodada(mapa, 0)
     expect(botao('Dica')?.getAttribute('onclick')).toBe('pedirDica()')
     correr('pedirDica()')
     expect(document.querySelector('[data-resposta="dica"] #feedback')?.textContent).toBeTruthy()
-    if (correr("typeof exemplos !== 'undefined'")) {
-      const antes = correr('JSON.stringify(montagem())')
-      correr('abrirExemplo()')
-      expect(document.querySelector('.kz-aviso')?.textContent).toContain('Exemplo, passo 1 de 3')
-      correr('verPasso(1)')
-      expect(document.querySelector('.kz-aviso')?.textContent).toContain('Exemplo, passo 2 de 3')
-      correr('fecharExemplo()')
-      expect(document.querySelector('.kz-aviso') === null).toBe(true)
-      expect(correr('JSON.stringify(montagem())')).toBe(antes)
-    }
+    const antes = correr('JSON.stringify(montagem())')
+    correr('abrirExemplo()')
+    expect(correr(comAjuda)).toBe(true)
+    expect(document.querySelector('.kz-aviso')?.textContent).toContain('Exemplo, passo 1 de ')
+    correr('verPasso(1)')
+    expect(document.querySelector('.kz-aviso')?.textContent).toContain('Exemplo, passo 2 de ')
+    correr('fecharExemplo()')
+    expect(document.querySelector('.kz-aviso') === null).toBe(true)
+    expect(correr('JSON.stringify(montagem())')).toBe(antes)
     correr('menu()')
     expect(ultimoTipo(recados)).toBe('mapa')
     expect(recados.filter(({ type }) => type === 'mapa').at(-1)?.ultima).toBe(1)
@@ -95,8 +126,9 @@ describe.each(niveis)('Matemática, %s', (nivel) => {
 test.each(
   niveis.filter((nivel) => nivel.startsWith('realizador')),
 )('a Calculadora abre pela barra, faz a conta e fecha: %s', (nivel) => {
-  const { correr, dizer } = abrirMapa(nivel)
-  dizer({ type: 'jogar', jogo: 0 })
+  const mapa = abrirMapa(nivel)
+  const { correr } = mapa
+  abrirRodada(mapa, 0)
   expect(botao('Calculadora')?.getAttribute('onclick')).toBe('calculator()')
   correr('calculator()')
   const tecla = (nome: string) =>

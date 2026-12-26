@@ -200,8 +200,10 @@ export async function abrirRodada(tela: Tela, faixa: Faixa, jogo: number) {
   // O mapa é da plataforma: é ela que diz qual jogo abrir.
   tela.responder({ type: 'jogar', jogo })
   await tela.esperar()
-  // Na Faísca a rodada vem depois do "Veja como joga".
-  if (faixa !== 'faisca') return
+  // Na primeira vez a rodada vem depois da abertura, menos no Explorador: há aulas gravadas assim.
+  const naAbertura = !!tela.page.querySelector('.kz-telinha')
+  if (naAbertura && faixa === 'explorador') throw Error('O Explorador abre direto na rodada.')
+  if (!naAbertura) return
   tela.botao('play')?.click()
   await tela.esperar()
 }

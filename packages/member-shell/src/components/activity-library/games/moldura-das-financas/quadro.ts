@@ -1,4 +1,4 @@
-import type { BotaoDoJogo, Liga } from '@sistemazero/ui/kids/moldura'
+import { aberturaComExemplo, type BotaoDoJogo, type Liga } from '@sistemazero/ui/kids/moldura'
 import type { TelaDasFinancas } from './tela'
 
 const liga = (ato: string, id?: string): Liga => ({ 'data-do': ato, id })
@@ -12,12 +12,21 @@ export type QuadroDoJogo = {
   nome: string
   /** Do Inventor em diante é o diário; antes, o caderno de palavras. Vazio: não tem. */
   caderno?: 'caderno' | 'diario'
+  /** No Construtor e no Inventor a frase da abertura é para criança. */
+  crianca?: boolean
   /** No Realizador, "Meu registro" no lugar de "Para o adulto". */
   registro?: boolean
   rodada: number
   nomesDasRodadas: readonly string[]
   estrelas: readonly boolean[]
-  exemplo?: { passo: number; de: number; fala: string; pausado: boolean } | null
+  exemplo?: {
+    passo: number
+    de: number
+    fala: string
+    pausado: boolean
+    /** Na primeira vez no jogo ele aparece na abertura, com os nomes das rodadas. */
+    abertura?: boolean
+  } | null
   /** Com o exemplo à mão: só antes da segunda pergunta e do acerto. */
   temExemplo: boolean
   ganhou: boolean
@@ -129,6 +138,21 @@ export function telaDoQuadro(q: QuadroDoJogo): TelaDasFinancas {
     ouvir: { liga: liga('listen', 'audio') },
   }
   const lugar = LUGARES[q.parte % LUGARES.length]
+  if (exemplo?.abertura) {
+    const { convite, abertura } = aberturaComExemplo({
+      crianca: !!q.crianca,
+      vamos: liga('endDemo', 'check'),
+      nomes: q.nomesDasRodadas,
+      telinha: {
+        titulo: `Exemplo, passo ${exemplo.passo} de ${exemplo.de}`,
+        legenda: exemplo.fala,
+        ...(exemplo.passo < exemplo.de
+          ? { proximo: liga('demoNext') }
+          : { deNovo: liga('againDemo') }),
+      },
+    })
+    return { ...comum, fala: { ...fala, pergunta: convite }, lugar, abertura }
+  }
   if (exemplo) {
     return {
       ...comum,

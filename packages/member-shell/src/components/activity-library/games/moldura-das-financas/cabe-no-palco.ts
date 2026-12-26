@@ -1,3 +1,5 @@
+import { caberNaTelinha } from '@sistemazero/ui/kids/moldura'
+
 /** Letra menor que isto não ajuda ninguém a ler. */
 const MENOR_LETRA = 13
 /** Quanto um desenho pode encolher antes de o palco rolar. */
@@ -120,6 +122,7 @@ export function acompanharOPalco({
   const assentar = () => {
     if (!palco.isConnected) return avisar()
     if (menorMedida) caberNaMedida(naTelinha() ? MENOR_NA_TELINHA : menorMedida)
+    else caberNaTelinha(palco)
     caberNasFilas(palco)
     moldura.classList.remove('apertado')
     const desenhos = Array.from(palco.querySelectorAll<HTMLElement | SVGElement>(DESENHOS)).filter(
