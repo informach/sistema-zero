@@ -466,7 +466,20 @@
     {
       "ator": "zappy",
       "fala": "E se a bandeira estiver lá no fim?",
-      "tomada": "fala-zappy-exp-comp-4"
+      "tomada": "fala-zappy-exp-comp-4",
+      "retiming": [
+        [0, 0],
+        [0.1, 0.09],
+        [0.17, 0.24],
+        [0.47, 0.25],
+        [0.5, 0.33],
+        [0.82, 0.84],
+        [1.4, 1.32],
+        [1.52, 1.51],
+        [1.73, 1.55],
+        [1.77, 1.7],
+        [2.11, 2.11]
+      ]
     }
   ],
   "som": {

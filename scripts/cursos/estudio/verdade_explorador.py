@@ -98,7 +98,7 @@ def pair(de,ate):
 a='Eu digo uma frase';f='Se a frase combina';z='Olha a sala'
 q='A bola está na cesta';u='Agora eu digo uma';w='Quem decide';v='Detetive bom'
 r=c.r=start([act(H,235,133,1.14),act(D,1663,235,.97,z,None),act(Z,1481,15,.57,at(u,-.54),at('Faça o joinha',-.21))])
-r['dialogos']=[dict(ator=Z,fala='Agora eu digo uma: o urso está na cesta!',tomada='fala-zappy-exp-comp-5')]
+r['dialogos']=[dict(ator=Z,fala='Agora eu digo uma: o urso está na cesta!',tomada='fala-zappy-exp-comp-5',retiming=[[0,0],[.30,.29],[.49,.57],[.59,.65],[.83,.90],[.96,1.27],[1.02,1.30],[1.67,1.68],[2.17,2.15],[2.2,2.17],[2.37,2.50],[2.8,2.53],[2.84,2.71],[3.4,3.4]])]
 r['tratamentoVoz']=dict(sha256='f5b56f241d0ff5ad3db1d205a01a8ea2458784034ae6bb82344721179ba2310f',tempos=[[24.8,24.8],[26.41,25.72],[26.5,26.02],[26.81,26.81]])
 intro(a)
 add('lente',761,231,1.49,a,f,'detetive')
@@ -125,7 +125,7 @@ finish(1,[('detetive','Investigar a frase antes de responder.'),('certo','Distin
 a='Agora presta atenção';f='A bola está na cesta';t='Agora eu digo'
 q='Faça o joinha';w='Só que o Dedé';x='Ele tirou a bola';y='E agora joinha'
 r=c.r=start([act(H,235,133,1.14),act(D,1663,235,.97,f,None)])
-r['dialogos']=[dict(ator=D,fala='Agora a bola vai passear no chão!',tomada='fala-dede-exp-comp-5')]
+r['dialogos']=[dict(ator=D,fala='Agora a bola vai passear no chão!',tomada='fala-dede-exp-comp-5',retiming=[[0,0],[1.03,1.04],[1.88,1.17],[2.13,1.68],[2.19,1.82],[2.27,2.27]])]
 intro(a)
 add('negacao',734,355,1.81,a,f,'nao',pulsar=['muda tudo não'])
 toys(f,None,roll=x)

@@ -102,7 +102,7 @@ finish(1,[('modelo','Uma mudança de casa vale um passo.'),('primeira','Três pa
 a='A missão é parar';f='E se a bandeira estiver';q='conte cada mudança de casa'
 w='Antes de cada passo';v='E se o trem já';u='Agora escolha a regra'
 r=c.r=start([act(H,235,133,1.14),act(B,1656,260,.95,'A Debinha escolheu',v),act(Z,600,122,.65,at(f,-.41),'Acompanhe o trem')])
-r['dialogos']=[dict(ator=Z,fala='E se a bandeira estiver lá no fim?',tomada='fala-zappy-exp-comp-4')]
+r['dialogos']=[dict(ator=Z,fala='E se a bandeira estiver lá no fim?',tomada='fala-zappy-exp-comp-4',retiming=[[0,0],[.10,.09],[.17,.24],[.47,.25],[.50,.33],[.82,.84],[1.40,1.32],[1.52,1.51],[1.73,1.55],[1.77,1.70],[2.11,2.11]])]
 r['tratamentoVoz']=dict(sha256='23224d144669d61428d565c07299ba9300fcad6ebef3b702bb7f3de10c10ec5c',tempos=[[6.86,6.86],[7.15,7.57],[7.24,7.68],[8.07,8.07],[15.15,15.15],[15.80,15.44],[15.87,15.87]])
 intro(a)
 add('trem-ate',790,99,1,'A Debinha escolheu',u,'regra')

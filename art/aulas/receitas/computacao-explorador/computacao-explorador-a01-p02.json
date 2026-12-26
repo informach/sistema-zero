@@ -269,7 +269,20 @@
     {
       "ator": "debinha-crianca",
       "fala": "Agora eu quero levar o meu copo até a pia!",
-      "tomada": "fala-debinha-exp-comp-1"
+      "tomada": "fala-debinha-exp-comp-1",
+      "retiming": [
+        [0, 0],
+        [0.5, 0.44],
+        [0.58, 0.61],
+        [0.68, 0.72],
+        [1.02, 0.98],
+        [1.34, 1.33],
+        [1.58, 1.59],
+        [1.79, 2.04],
+        [2.13, 2.44],
+        [2.66, 2.49],
+        [3, 3.04]
+      ]
     }
   ],
   "som": {

@@ -60,7 +60,7 @@ for (const row of rows) {
       let quieta = 0
       let audiveis = 0
       const conferirFim = (t: number) => {
-        if (quieta >= clip.fps * 0.24 && audiveis >= quieta * 0.7)
+        if (quieta >= clip.fps * 0.24 && audiveis >= Math.min(7, quieta * 0.55))
           console.warn(
             row.c.clipe,
             guest.actor,

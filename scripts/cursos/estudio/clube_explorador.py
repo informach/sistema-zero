@@ -100,7 +100,7 @@ def finish(n,actions):
 if __name__ == '__main__':
  A='Comigo está';T='Sabe o tablet';F='Aqui você vai';P='Esta semana';Q='Se ele desenhar tudo';K='É como quando';V='Olha a praça inteira';W='E o que não pode';X='O lugar de chegada'
  r=start([act(H,230,142,1.14),act(Z,1640,240,.86,A,P),act(D,1665,266,.99,'o Dedé ficou',K)])
- r['dialogos']=[dict(ator=Z,fala='Eu quero inventar coisas com você no clube!',tomada='fala-zappy-exp-comp-1')]
+ r['dialogos']=[dict(ator=Z,fala='Eu quero inventar coisas com você no clube!',tomada='fala-zappy-exp-comp-1',retiming=[[0,0],[.16,.16],[.48,.41],[.86,.93],[1.16,1.01],[1.56,1.50],[1.72,1.71],[1.99,1.73],[2.13,2.09],[2.29,2.3],[2.89,2.89]])]
  intro(A)
  gest(H,1.75,'aceno',1.9);gest(H,A,'apresentar');gest(H,'Então vem','bracos-abertos');gest(H,'Vamos começar','e-agora',1)
  add('porta',675,150,1.1,A,T)
@@ -152,7 +152,7 @@ if __name__ == '__main__':
  save('rota',arc('M54 20H204V159H232 M212 139L232 159L212 179',DARK,14),238,205)
  A='Olha este outro';T='o bilhete tinha';F='Agora eu quero';Q='E aí';K='porque o destino';V='Aponte a pista';W=at('A estante',.12,2);X=at('A pia',.14,2)
  r=start([act(H,230,142,1.14),act(B,1717,320,.90,at(F,-.68),K)])
- r['dialogos']=[dict(ator=B,fala='Agora eu quero levar o meu copo até a pia!',tomada='fala-debinha-exp-comp-1')]
+ r['dialogos']=[dict(ator=B,fala='Agora eu quero levar o meu copo até a pia!',tomada='fala-debinha-exp-comp-1',retiming=[[0,0],[.5,.44],[.58,.61],[.68,.72],[1.02,.98],[1.34,1.33],[1.58,1.59],[1.79,2.04],[2.13,2.44],[2.66,2.49],[3,3.04]])]
  intro(A)
  gest(H,1.8,'apresentar');gest(H,'é a planta','apresentar');gest(B,at(F,-.08),'apresentar',1.2)
  add('planta',408,156,.94,A,None)

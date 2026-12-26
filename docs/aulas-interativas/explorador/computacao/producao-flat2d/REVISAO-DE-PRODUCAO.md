@@ -47,3 +47,7 @@ A sequência passa de selecionar pistas a ordenar passos, repetir, negar e divid
 - O barco e o balão ganharam novas ilustrações. A estrela marca o destino e elimina a ambiguidade entre subir e atravessar. O teste explorador-teatro.spec.ts escolhe de propósito o cenário e o movimento errados, corrige e verifica se o desenho alcança as coordenadas da estrela.
 - Reajustei os fonemas da Debinha e a emenda antes de “As duas”. A primeira leitura automática deixava dois trechos falados com a boca em repouso. Após a revisão, a boca articula em 80 dos 82 quadros e a Helena não fala com ela. Reabri o ZIP com um EdAula e dois EdSVG.
 - MP4 de 3.424 quadros com áudio a −18,3 LUFS e pico de −2,6 dB. O corte de 51,50 s tem 3,16 s de silêncio. Cópias verificadas por hash. Aguarda validação editorial.
+
+## Conferência das falas dos convidados
+
+Comparei os trechos com voz às pausas de boca nos pacotes reabertos das aulas 1 a 6. Ajustei as marcações de fonemas nas aulas 1, 4 e 5 e substituí MP4, legenda e pacote das três. O detector também sinaliza pausas de 240 ms com som para escuta antes da entrega. Mantive as gravações originais.

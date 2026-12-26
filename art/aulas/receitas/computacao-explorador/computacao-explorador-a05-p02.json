@@ -313,7 +313,8 @@
     {
       "ator": "dede-crianca",
       "fala": "Agora a bola vai passear no chão!",
-      "tomada": "fala-dede-exp-comp-5"
+      "tomada": "fala-dede-exp-comp-5",
+      "retiming": [[0, 0], [1.03, 1.04], [1.88, 1.17], [2.13, 1.68], [2.19, 1.82], [2.27, 2.27]]
     }
   ],
   "som": {
