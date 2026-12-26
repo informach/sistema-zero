@@ -453,6 +453,7 @@ const ordens = {
     icones: ['music', 'palette', 'book-open'],
     certa: [1, 2, 0],
     lista: 'Bancas',
+    vazio: 'Escolha uma banca',
   },
   2: {
     nome: 'Recepção',
@@ -460,6 +461,7 @@ const ordens = {
     icones: ['route', 'ticket', 'calendar-days'],
     certa: [1, 2, 0],
     lista: 'Ações',
+    vazio: 'Escolha uma ação',
   },
   3: {
     nome: 'Palco na sala 2',
@@ -467,6 +469,7 @@ const ordens = {
     icones: ['mic', 'megaphone', 'drama'],
     certa: [2, 0, 1],
     lista: 'Ações',
+    vazio: 'Escolha uma ação',
   },
   10: {
     nome: 'Apresentação',
@@ -479,10 +482,11 @@ const ordens = {
     icones: ['thermometer', 'panel-top', 'hand-heart', 'wrench'],
     certa: [1, 0, 3, 2],
     lista: 'Quadros',
+    vazio: 'Escolha um quadro',
   },
 }
 function sequence() {
-  const { nome, passos: nomes, icones, lista } = ordens[id]
+  const { nome, passos: nomes, icones, lista, vazio } = ordens[id]
   return duasCartas(
     titulo(nome) +
       nomes
@@ -495,11 +499,7 @@ function sequence() {
             '<b>' +
               (i + 1) +
               '</b>' +
-              (v == null
-                ? id === 10
-                  ? 'Escolha um quadro'
-                  : 'Escolha uma ação'
-                : icon(icones[v]) + '<span>' + nomes[v] + '</span>') +
+              (v == null ? vazio : icon(icones[v]) + '<span>' + nomes[v] + '</span>') +
               (s.phase > i ? icon('check', 'visto') : ''),
             'fileira slot' + (v == null ? ' empty' : '') + (bad === cmd ? ' bad' : ''),
             v == null,

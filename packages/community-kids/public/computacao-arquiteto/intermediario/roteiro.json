@@ -20,7 +20,7 @@
         ],
         [
           "Programe as transições",
-          "Programe as três setas. Qual evento libera a porta? E qual permite entrar? Execute as regras e observe o ciclo.",
+          "Programe as três setas. Qual evento libera a porta? E qual permite entrar? Teste as regras e observe o ciclo.",
           "Que evento deve acontecer antes de empurrar? O último precisa devolver a porta ao estado inicial.",
           "O programa fez o ciclo inteiro e terminou com a porta trancada.",
           "Uma das regras não levou ao estado esperado. Veja onde a porta parou."

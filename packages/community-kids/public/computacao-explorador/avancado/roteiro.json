@@ -367,7 +367,7 @@
     "costas": "O robô estava de costas para o sino e andou para o outro lado.",
     "cedo": "O robô já está na bandeira. Voltar só faz sentido depois de tocar o sino.",
     "semtocar": "O robô voltou para a bandeira, e o sino ficou sem tocar.",
-    "pulou": "O robô passou direto pela bandeira e acendeu a luz fora da primeira parada.",
+    "pulou": "O robô passou direto pela bandeira. A primeira parada é nela.",
     "luzantes": "A luz acendeu antes de o robô chegar à parada dela.",
     "trocou": "Na bandeira a luz pedida é azul. Na estrela, é rosa.",
     "duas": "O robô andou de uma parada à outra sem acender a luz da bandeira.",
