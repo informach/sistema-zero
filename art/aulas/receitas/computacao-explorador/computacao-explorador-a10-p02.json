@@ -166,11 +166,7 @@
       "ate": "Agora ela tem",
       "compor": [
         {
-          "ids": [
-            "helena",
-            "debinha-crianca",
-            "zappy"
-          ],
+          "ids": ["helena", "debinha-crianca", "zappy"],
           "ocultar": true,
           "firme": true
         }
@@ -193,11 +189,7 @@
       "ate": "Agora escolha",
       "compor": [
         {
-          "ids": [
-            "helena",
-            "debinha-crianca",
-            "zappy"
-          ],
+          "ids": ["helena", "debinha-crianca", "zappy"],
           "ocultar": true,
           "firme": true
         }
@@ -282,50 +274,17 @@
       "fala": "Eu desenharia o chapéu direto no gato e pronto!",
       "tomada": "fala-zappy-exp-comp-10",
       "retiming": [
-        [
-          0,
-          0
-        ],
-        [
-          0.14,
-          0.1
-        ],
-        [
-          0.93,
-          0.91
-        ],
-        [
-          1.41,
-          1.46
-        ],
-        [
-          1.8,
-          1.98
-        ],
-        [
-          1.84,
-          2.12
-        ],
-        [
-          3.3,
-          2.16
-        ],
-        [
-          3.36,
-          2.74
-        ],
-        [
-          3.39,
-          3.06
-        ],
-        [
-          3.53,
-          3.5
-        ],
-        [
-          3.92,
-          3.92
-        ]
+        [0, 0],
+        [0.14, 0.1],
+        [0.93, 0.91],
+        [1.41, 1.46],
+        [1.8, 1.98],
+        [1.84, 2.12],
+        [3.3, 2.16],
+        [3.36, 2.74],
+        [3.39, 3.06],
+        [3.53, 3.5],
+        [3.92, 3.92]
       ]
     }
   ],

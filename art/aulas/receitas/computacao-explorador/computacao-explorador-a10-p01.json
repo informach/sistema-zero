@@ -289,9 +289,7 @@
       "ate": "todas as garrafinhas",
       "compor": [
         {
-          "ids": [
-            "helena"
-          ],
+          "ids": ["helena"],
           "dx": 722,
           "dy": -66,
           "escala": 1
@@ -310,11 +308,7 @@
       "ate": "Quando você salva",
       "compor": [
         {
-          "ids": [
-            "helena",
-            "debinha-crianca",
-            "dede-crianca"
-          ],
+          "ids": ["helena", "debinha-crianca", "dede-crianca"],
           "ocultar": true,
           "firme": true
         }
@@ -332,11 +326,7 @@
       "ate": "mesmo que os arquivos",
       "compor": [
         {
-          "ids": [
-            "helena",
-            "debinha-crianca",
-            "dede-crianca"
-          ],
+          "ids": ["helena", "debinha-crianca", "dede-crianca"],
           "ocultar": true,
           "firme": true
         }
@@ -354,11 +344,7 @@
       "ate": "Olha o Dedé",
       "compor": [
         {
-          "ids": [
-            "helena",
-            "debinha-crianca",
-            "dede-crianca"
-          ],
+          "ids": ["helena", "debinha-crianca", "dede-crianca"],
           "ocultar": true,
           "firme": true
         }
@@ -381,11 +367,7 @@
       "ate": "Se você salvasse",
       "compor": [
         {
-          "ids": [
-            "helena",
-            "debinha-crianca",
-            "dede-crianca"
-          ],
+          "ids": ["helena", "debinha-crianca", "dede-crianca"],
           "ocultar": true,
           "firme": true
         }
@@ -408,11 +390,7 @@
       "ate": "Agora toque",
       "compor": [
         {
-          "ids": [
-            "helena",
-            "debinha-crianca",
-            "dede-crianca"
-          ],
+          "ids": ["helena", "debinha-crianca", "dede-crianca"],
           "ocultar": true,
           "firme": true
         }
@@ -505,50 +483,17 @@
       "fala": "Cadê a minha garrafinha no meio de tantas?",
       "tomada": "fala-debinha-exp-comp-10",
       "retiming": [
-        [
-          0,
-          0
-        ],
-        [
-          0.11,
-          0.02
-        ],
-        [
-          0.31,
-          0.32
-        ],
-        [
-          0.45,
-          0.69
-        ],
-        [
-          1.19,
-          0.71
-        ],
-        [
-          1.39,
-          1.41
-        ],
-        [
-          1.75,
-          1.8
-        ],
-        [
-          1.91,
-          1.95
-        ],
-        [
-          2.39,
-          2.08
-        ],
-        [
-          2.87,
-          2.74
-        ],
-        [
-          2.96,
-          2.96
-        ]
+        [0, 0],
+        [0.11, 0.02],
+        [0.31, 0.32],
+        [0.45, 0.69],
+        [1.19, 0.71],
+        [1.39, 1.41],
+        [1.75, 1.8],
+        [1.91, 1.95],
+        [2.39, 2.08],
+        [2.87, 2.74],
+        [2.96, 2.96]
       ]
     }
   ],
@@ -560,70 +505,22 @@
   "tratamentoVoz": {
     "sha256": "064414e181f16c202ffa6d7a1ade4ecbcdb95ba2d5d7f52a0353c07718bb4d6b",
     "tempos": [
-      [
-        5.54,
-        5.54
-      ],
-      [
-        6.43,
-        6.05
-      ],
-      [
-        7.09,
-        6.91
-      ],
-      [
-        7.96,
-        7.28
-      ],
-      [
-        8.21,
-        7.92
-      ],
-      [
-        9.11,
-        9.11
-      ],
-      [
-        28.33,
-        28.33
-      ],
-      [
-        28.86,
-        29.0
-      ],
-      [
-        28.9,
-        29.44
-      ],
-      [
-        29.47,
-        29.49
-      ],
-      [
-        29.59,
-        29.59
-      ],
-      [
-        36.86,
-        36.86
-      ],
-      [
-        37.37,
-        37.14
-      ],
-      [
-        37.53,
-        37.35
-      ],
-      [
-        37.62,
-        37.69
-      ],
-      [
-        37.98,
-        37.98
-      ]
+      [5.54, 5.54],
+      [6.43, 6.05],
+      [7.09, 6.91],
+      [7.96, 7.28],
+      [8.21, 7.92],
+      [9.11, 9.11],
+      [28.33, 28.33],
+      [28.86, 29.0],
+      [28.9, 29.44],
+      [29.47, 29.49],
+      [29.59, 29.59],
+      [36.86, 36.86],
+      [37.37, 37.14],
+      [37.53, 37.35],
+      [37.62, 37.69],
+      [37.98, 37.98]
     ]
   }
 }

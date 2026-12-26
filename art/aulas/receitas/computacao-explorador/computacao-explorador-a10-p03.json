@@ -359,10 +359,7 @@
       "ate": "O que essas quatro",
       "compor": [
         {
-          "ids": [
-            "helena",
-            "debinha-crianca"
-          ],
+          "ids": ["helena", "debinha-crianca"],
           "ocultar": true,
           "firme": true
         }
@@ -380,10 +377,7 @@
       "ate": "Agora pense",
       "compor": [
         {
-          "ids": [
-            "helena",
-            "debinha-crianca"
-          ],
+          "ids": ["helena", "debinha-crianca"],
           "ocultar": true,
           "firme": true
         }
@@ -406,10 +400,7 @@
       "ate": "Agora é a sua vez",
       "compor": [
         {
-          "ids": [
-            "helena",
-            "debinha-crianca"
-          ],
+          "ids": ["helena", "debinha-crianca"],
           "ocultar": true,
           "firme": true
         }
@@ -426,10 +417,7 @@
       "de": "No mural",
       "compor": [
         {
-          "ids": [
-            "helena",
-            "debinha-crianca"
-          ],
+          "ids": ["helena", "debinha-crianca"],
           "ocultar": true,
           "firme": true
         }
@@ -497,38 +485,14 @@
   "tratamentoVoz": {
     "sha256": "63f61a934dfba6d0cfd3bd01fccbcfde1e676b866310e16b201151caded0a814",
     "tempos": [
-      [
-        26.19,
-        26.19
-      ],
-      [
-        27.08,
-        26.68
-      ],
-      [
-        27.15,
-        27.13
-      ],
-      [
-        27.63,
-        27.63
-      ],
-      [
-        41.31,
-        41.31
-      ],
-      [
-        42.4,
-        41.8
-      ],
-      [
-        42.43,
-        42.02
-      ],
-      [
-        42.5,
-        42.5
-      ]
+      [26.19, 26.19],
+      [27.08, 26.68],
+      [27.15, 27.13],
+      [27.63, 27.63],
+      [41.31, 41.31],
+      [42.4, 41.8],
+      [42.43, 42.02],
+      [42.5, 42.5]
     ]
   }
 }
