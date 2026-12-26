@@ -130,10 +130,9 @@ output {
 }
 .field button.stepper {
   flex: none;
-  aspect-ratio: 1;
+  width: 44px;
+  min-height: 44px;
   padding: 0;
-  width: 2.6em;
-  min-height: 2.6em;
 }
 .stepper span {
   display: none;
@@ -357,10 +356,6 @@ details b {
   }
   .field.number > div {
     padding: 0.29em 0.38em;
-  }
-  .field button.stepper {
-    min-height: 2.4em;
-    width: 2.4em;
   }
   .route svg {
     max-height: 17vh;
@@ -693,7 +688,7 @@ details b {
     gap: 0.36em;
   }
   .feed > * {
-    min-width: 29%;
+    min-width: 40%;
     padding: 0.45em;
   }
   .m13 .tick {

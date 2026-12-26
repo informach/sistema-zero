@@ -148,10 +148,9 @@ output {
 }
 .field button.stepper {
   flex: none;
-  aspect-ratio: 1;
+  width: 44px;
+  min-height: 44px;
   padding: 0;
-  width: 2.6em;
-  min-height: 2.6em;
 }
 .stepper span {
   display: none;
@@ -527,10 +526,6 @@ details b {
   }
   .field.inline button {
     font-size: 0.9em;
-  }
-  .field button.stepper {
-    min-height: 2.4em;
-    width: 2.4em;
   }
   .chart {
     height: 13vh;
