@@ -1,6 +1,6 @@
-// Gerado por gen-bindings.ts. Schema 560bddc2f0374db383a82e77654218a39db9a4495a02cee624310e9624c6efd9; gerador 4923b7403e9d9c170ef2bbb08cfa9cd1d7fdc4d243ab9c548632f57e6384a94a. Não editar.
+// Gerado por gen-bindings.ts. Schema 3d9912442d35dc4c33fafa02ed393c084fb802cc5cec3d439b96060302c4e777; gerador 4923b7403e9d9c170ef2bbb08cfa9cd1d7fdc4d243ab9c548632f57e6384a94a. Não editar.
 use serde::{Deserialize, Serialize};
-pub const SCHEMA_HASH: &str = "560bddc2f0374db383a82e77654218a39db9a4495a02cee624310e9624c6efd9";
+pub const SCHEMA_HASH: &str = "3d9912442d35dc4c33fafa02ed393c084fb802cc5cec3d439b96060302c4e777";
 pub const GENERATOR_HASH: &str = "4923b7403e9d9c170ef2bbb08cfa9cd1d7fdc4d243ab9c548632f57e6384a94a";
 pub const ABI_VERSION: u32 = 1;
 pub const ABI_BUFFER_BYTES: usize = 2097152;
@@ -256,6 +256,7 @@ pub enum CollisionAsset {
     CapsuleCollisionAsset(Box<CapsuleCollisionAsset>),
     ConvexCollisionAsset(Box<ConvexCollisionAsset>),
     HeightfieldCollisionAsset(Box<HeightfieldCollisionAsset>),
+    PackedHeightfieldCollisionAsset(Box<PackedHeightfieldCollisionAsset>),
 }
 #[derive(Debug,Clone,PartialEq,Serialize,Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -844,6 +845,22 @@ pub struct OperatorDiagnostic {
     pub action_id: Box<RuleId>,
     #[serde(rename="code")]
     pub code: Box<KernelErrorCode>,
+}
+#[derive(Debug,Clone,PartialEq,Serialize,Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct PackedHeightfieldCollisionAsset {
+    #[serde(rename="kind")]
+    pub kind: PackedHeightfieldCollisionAssetKind,
+    #[serde(rename="id")]
+    pub id: Box<RuleId>,
+    #[serde(rename="rows")]
+    pub rows: u32,
+    #[serde(rename="columns")]
+    pub columns: u32,
+    #[serde(rename="scale")]
+    pub scale: Box<Vector3>,
+    #[serde(rename="millimetres")]
+    pub millimetres: String,
 }
 #[derive(Debug,Clone,PartialEq,Serialize,Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -1794,6 +1811,11 @@ pub enum ObjectiveProgressExpressionKind {
     ObjectiveProgress,
 }
 #[derive(Debug,Clone,Copy,PartialEq,Serialize,Deserialize)]
+pub enum PackedHeightfieldCollisionAssetKind {
+    #[serde(rename="packed-heightfield")]
+    PackedHeightfield,
+}
+#[derive(Debug,Clone,Copy,PartialEq,Serialize,Deserialize)]
 pub enum PhaseDefinitionJoinPolicy {
     #[serde(rename="lobby-only")]
     LobbyOnly,
@@ -2014,7 +2036,7 @@ pub fn compiled_schema(name:&str)->Option<&'static WireSchema>{match name{
 "ChoiceValueType"=>Some(&WireSchema::Object(&[("kind",WireSchema::Const(WireLiteral::Text("choice"))),("options",WireSchema::Array{minimum:1,maximum:32,items:&WireSchema::Ref("ChoiceOption")})])),
 "ChooseExpression"=>Some(&WireSchema::Object(&[("choices",WireSchema::Array{minimum:1,maximum:32,items:&WireSchema::Number{integer:true,minimum:Some(0.0),maximum:Some(31.0)}}),("kind",WireSchema::Const(WireLiteral::Text("choose"))),("stream",WireSchema::Enum(&[WireLiteral::Text("public"),WireLiteral::Text("private")]))])),
 "ColliderAttachment"=>Some(&WireSchema::Object(&[("assetId",WireSchema::Ref("RuleId")),("id",WireSchema::Ref("RuleId")),("position",WireSchema::Ref("Vector3")),("rotation",WireSchema::Ref("Quaternion"))])),
-"CollisionAsset"=>Some(&WireSchema::AnyOf(&[WireSchema::Ref("BoxCollisionAsset"),WireSchema::Ref("SphereCollisionAsset"),WireSchema::Ref("CapsuleCollisionAsset"),WireSchema::Ref("ConvexCollisionAsset"),WireSchema::Ref("HeightfieldCollisionAsset")])),
+"CollisionAsset"=>Some(&WireSchema::AnyOf(&[WireSchema::Ref("BoxCollisionAsset"),WireSchema::Ref("SphereCollisionAsset"),WireSchema::Ref("CapsuleCollisionAsset"),WireSchema::Ref("ConvexCollisionAsset"),WireSchema::Ref("HeightfieldCollisionAsset"),WireSchema::Ref("PackedHeightfieldCollisionAsset")])),
 "ConfirmedSnapshot"=>Some(&WireSchema::Object(&[("effects",WireSchema::Array{minimum:0,maximum:10512,items:&WireSchema::Ref("KernelEffect")}),("kernelHash",WireSchema::Text{minimum:Some(64),maximum:Some(64),pattern:None}),("outcomes",WireSchema::Array{minimum:0,maximum:36,items:&WireSchema::Ref("KernelOutcome")}),("privateState",WireSchema::Ref("PrivateState")),("processGeneration",WireSchema::Number{integer:true,minimum:Some(1.0),maximum:Some(4294967295.0)}),("publicState",WireSchema::Ref("PublicState")),("rulesHash",WireSchema::Text{minimum:Some(64),maximum:Some(64),pattern:None}),("simulationId",WireSchema::Text{minimum:Some(36),maximum:Some(36),pattern:None}),("version",WireSchema::Const(WireLiteral::Number(1.0)))])),
 "ConnectedExpression"=>Some(&WireSchema::Object(&[("kind",WireSchema::Const(WireLiteral::Text("connected"))),("player",WireSchema::Ref("RuleExpression"))])),
 "ControlEffect"=>Some(&WireSchema::Object(&[("axes",WireSchema::Ref("ExpressionVector3")),("jump",WireSchema::Ref("RuleExpression")),("kind",WireSchema::Const(WireLiteral::Text("control"))),("target",WireSchema::Ref("EntityTarget"))])),
@@ -2066,6 +2088,7 @@ pub fn compiled_schema(name:&str)->Option<&'static WireSchema>{match name{
 "ObjectiveProgressExpression"=>Some(&WireSchema::Object(&[("kind",WireSchema::Const(WireLiteral::Text("objective-progress"))),("objectiveId",WireSchema::Ref("RuleId"))])),
 "ObjectiveState"=>Some(&WireSchema::Object(&[("completed",WireSchema::Boolean),("objectiveId",WireSchema::Ref("RuleId")),("progress",WireSchema::Number{integer:false,minimum:Some(-1000000.0),maximum:Some(1000000.0)}),("target",WireSchema::Number{integer:false,minimum:Some(-1000000.0),maximum:Some(1000000.0)})])),
 "OperatorDiagnostic"=>Some(&WireSchema::Object(&[("actionId",WireSchema::Ref("RuleId")),("code",WireSchema::Ref("KernelErrorCode"))])),
+"PackedHeightfieldCollisionAsset"=>Some(&WireSchema::Object(&[("columns",WireSchema::Number{integer:true,minimum:Some(2.0),maximum:Some(65.0)}),("id",WireSchema::Ref("RuleId")),("kind",WireSchema::Const(WireLiteral::Text("packed-heightfield"))),("millimetres",WireSchema::Text{minimum:Some(3),maximum:Some(50700),pattern:None}),("rows",WireSchema::Number{integer:true,minimum:Some(2.0),maximum:Some(65.0)}),("scale",WireSchema::Ref("Vector3"))])),
 "PhaseDefinition"=>Some(&WireSchema::Object(&[("id",WireSchema::Ref("RuleId")),("joinPolicy",WireSchema::Enum(&[WireLiteral::Text("lobby-only"),WireLiteral::Text("safe-checkpoint")])),("mode",WireSchema::Ref("RuleMode")),("nextPhaseId",WireSchema::AnyOf(&[WireSchema::Null,WireSchema::Ref("RuleId")])),("transition",WireSchema::Ref("RuleExpression")),("turnDurationTicks",WireSchema::AnyOf(&[WireSchema::Null,WireSchema::Number{integer:true,minimum:Some(1.0),maximum:Some(4294967295.0)}]))])),
 "PhaseEffect"=>Some(&WireSchema::Object(&[("kind",WireSchema::Const(WireLiteral::Text("phase"))),("phaseId",WireSchema::Ref("RuleId"))])),
 "PhaseElapsedExpression"=>Some(&WireSchema::Object(&[("kind",WireSchema::Const(WireLiteral::Text("phase-elapsed-ticks")))])),

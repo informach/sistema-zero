@@ -2,6 +2,7 @@ import { canonicalJson } from '../creations/content-fingerprint'
 import { actionValuesWidth } from './action-values'
 import { multiplayerErrorView } from './errors'
 import { MULTIPLAYER_LIMITS_V1 as limits } from './limits'
+import { decodePackedMillimetres } from './packed-heightfield'
 import type {
   ActionDefinition,
   EntityDefinition,
@@ -580,7 +581,9 @@ function inspect(rules: RulesArtifact): void {
     requireRule(definition.bodyKind !== 'none' || definition.colliders.length === 0, path)
     for (const collider of definition.colliders) {
       requireRule(
-        definition.bodyKind !== 'dynamic' || assets.get(collider.assetId)?.kind !== 'heightfield',
+        definition.bodyKind !== 'dynamic' ||
+          (assets.get(collider.assetId)?.kind !== 'heightfield' &&
+            assets.get(collider.assetId)?.kind !== 'packed-heightfield'),
         path,
       )
       requireRule(Math.abs(collider.rotation.reduce((n, v) => n + v * v, 0) - 1) < 0.00001, path)
@@ -680,6 +683,17 @@ function inspect(rules: RulesArtifact): void {
           asset.heights.every((v) => Math.abs(v * asset.scale[1]) <= limits.maxNumericMagnitude),
         path,
       )
+    if (asset.kind === 'packed-heightfield') {
+      // A mesma régua do kernel (`collision_assets.rs`): forma canônica e a contagem exata.
+      const heights = decodePackedMillimetres(asset.millimetres, asset.rows * asset.columns)
+      requireRule(
+        rules.dimension === '3d' &&
+          heights !== null &&
+          asset.scale.every((v) => v >= 1 / limits.collisionExtentScale) &&
+          heights.every((v) => Math.abs(v * asset.scale[1]) <= limits.maxNumericMagnitude),
+        path,
+      )
+    }
   }
   for (const phase of rules.phases) {
     const path = `$.phases.${phase.id}`

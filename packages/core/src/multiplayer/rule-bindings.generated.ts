@@ -1,4 +1,4 @@
-// Gerado por gen-bindings.ts. Schema 560bddc2f0374db383a82e77654218a39db9a4495a02cee624310e9624c6efd9; gerador 4923b7403e9d9c170ef2bbb08cfa9cd1d7fdc4d243ab9c548632f57e6384a94a. Não editar.
+// Gerado por gen-bindings.ts. Schema 3d9912442d35dc4c33fafa02ed393c084fb802cc5cec3d439b96060302c4e777; gerador 4923b7403e9d9c170ef2bbb08cfa9cd1d7fdc4d243ab9c548632f57e6384a94a. Não editar.
 import {
   copyRuleWireJson,
   inspectRuleWireShape,
@@ -6,7 +6,7 @@ import {
   type RuleShapeResult,
   type RuleWireSchema,
 } from './rule-wire'
-export const RULES_SCHEMA_HASH = '560bddc2f0374db383a82e77654218a39db9a4495a02cee624310e9624c6efd9'
+export const RULES_SCHEMA_HASH = '3d9912442d35dc4c33fafa02ed393c084fb802cc5cec3d439b96060302c4e777'
 export const RULES_GENERATOR_HASH =
   '4923b7403e9d9c170ef2bbb08cfa9cd1d7fdc4d243ab9c548632f57e6384a94a'
 export const KERNEL_ABI = {
@@ -121,6 +121,7 @@ export type CollisionAsset =
   | CapsuleCollisionAsset
   | ConvexCollisionAsset
   | HeightfieldCollisionAsset
+  | PackedHeightfieldCollisionAsset
 export type ConfirmedSnapshot = {
   readonly version: 1
   readonly simulationId: string
@@ -417,6 +418,14 @@ export type ObjectiveState = {
   readonly completed: boolean
 }
 export type OperatorDiagnostic = { readonly actionId: RuleId; readonly code: KernelErrorCode }
+export type PackedHeightfieldCollisionAsset = {
+  readonly kind: 'packed-heightfield'
+  readonly id: RuleId
+  readonly rows: number
+  readonly columns: number
+  readonly scale: Vector3
+  readonly millimetres: string
+}
 export type PhaseDefinition = {
   readonly id: RuleId
   readonly mode: RuleMode
@@ -1439,6 +1448,19 @@ const definitions: Readonly<Record<string, RuleWireSchema>> = {
     required: ['kind', 'id', 'rows', 'columns', 'scale', 'heights'],
     additionalProperties: false,
   },
+  PackedHeightfieldCollisionAsset: {
+    type: 'object',
+    properties: {
+      kind: { const: 'packed-heightfield' },
+      id: { $ref: '#/$defs/RuleId' },
+      rows: { type: 'integer', minimum: 2, maximum: 65 },
+      columns: { type: 'integer', minimum: 2, maximum: 65 },
+      scale: { $ref: '#/$defs/Vector3' },
+      millimetres: { type: 'string', minLength: 3, maxLength: 50700 },
+    },
+    required: ['kind', 'id', 'rows', 'columns', 'scale', 'millimetres'],
+    additionalProperties: false,
+  },
   CollisionAsset: {
     anyOf: [
       { $ref: '#/$defs/BoxCollisionAsset' },
@@ -1446,6 +1468,7 @@ const definitions: Readonly<Record<string, RuleWireSchema>> = {
       { $ref: '#/$defs/CapsuleCollisionAsset' },
       { $ref: '#/$defs/ConvexCollisionAsset' },
       { $ref: '#/$defs/HeightfieldCollisionAsset' },
+      { $ref: '#/$defs/PackedHeightfieldCollisionAsset' },
     ],
   },
   InitialRuleState: {
