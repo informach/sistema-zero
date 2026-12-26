@@ -962,7 +962,7 @@ describe('gateway.config.ts (configuração real)', () => {
     )
   })
 
-  test('Payments exige segredo próprio e recebe comunicação e a consulta do retorno da pausa', async () => {
+  test('Payments exige segredo próprio e só consulta as rotas previstas, inclusive a sessão de revisão', async () => {
     const result = await bootRealConfig(undefined, 'qa-payments-secret-with-32-characters')
     expect(result.code).toBe(0)
     expect(result.stderr).toBe('')
@@ -972,6 +972,7 @@ describe('gateway.config.ts (configuração real)', () => {
       'messaging-message-suppress',
       'messaging-intent-suppress',
       'funnel-family-pause-return',
+      'auth-early-exit-own-session',
       'auth-internal-family-commerce-authority',
       'auth-internal-users-emails',
     ])
