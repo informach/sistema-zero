@@ -132,24 +132,6 @@ function hut(x, y, s) {
       line('M25 -75V-81M25 -75L30 -74', navy, 3),
   )
 }
-function tent(x, y, s) {
-  return g(
-    x,
-    y,
-    s,
-    el(0, 1, 71, 11, '#193e6930') +
-      rect(-49, -54, 98, 53, 4, '#ffe7a5') +
-      path('M-30 0L0 -49 31 0Z', '#703594') +
-      rect(-3, -120, 6, 55, 2, navy) +
-      path('M0 -119L40 -109L0 -97Z', '#f64e71') +
-      path('M-63 -52Q-17 -78 0 -94Q17 -78 63 -52Z', '#fb6c76') +
-      path('M-39 -52L0 -94L-14 -52ZM39 -52L0 -94L14 -52Z', '#fff2cd') +
-      Array.from({ length: 5 }, (_, i) =>
-        rect(-62 + i * 25, -54, 25, 16, 7, i % 2 ? '#ffcf52' : '#db3860'),
-      ).join('') +
-      ball(0, -94, 6, yellow),
-  )
-}
 function boat(x, y, s) {
   return g(
     x,
@@ -183,30 +165,6 @@ function waves(w, h, n = 24) {
     ),
   ).join('')
 }
-function ground(x, y, sx, sy, c) {
-  const shore = ['#94bdee', '#72ccad', '#b59ee6'][c],
-    land = ['#dbeaff', '#d5f6df', '#eae2ff'][c]
-  const d =
-    'M-219 18C-221 -42 -195 -91 -123 -113Q-73 -147 7 -135C66 -138 125 -139 168 -91Q225 -59 219 12C232 78 186 108 126 121Q52 151 -22 138C-85 145 -146 121 -170 104Q-226 78 -219 18Z'
-  return (
-    '<g transform="translate(' +
-    x +
-    ' ' +
-    y +
-    ') scale(' +
-    sx +
-    ' ' +
-    sy +
-    ')">' +
-    path(d, '#a3dfea', '#dffaff', 27) +
-    '<g transform="translate(0 12)">' +
-    path(d, shore, shore, 7) +
-    '</g>' +
-    path(d, land, white, 5) +
-    line('M-189 43l5 -4 6 6 5 -6M101 -72l5 -5 6 5 7 -5M-35 107l5 -5 6 5 6 -5', shore, 4) +
-    '</g>'
-  )
-}
 function flowers(x, y) {
   return [
     [-7, 0],
@@ -222,7 +180,7 @@ function flowers(x, y) {
 }
 
 // ── O roteiro, no formato da tela comum. O tipo de cada rodada fica em `tipo()` ──
-const { figuras: label, prompts, cues, allDone } = roteiro
+const { figuras: label, cues, prompts = cues, allDone } = roteiro
 const games = roteiro.games.map((jogo) => ({
   ...jogo,
   title: jogo.t,
@@ -309,6 +267,10 @@ const mesa = (cena, lado) =>
   '</div>' +
   (lado ? '<div class="lado">' + lado + '</div>' : '') +
   '</div>'
+/** Uma cena desenhada e o que ela mostra, em palavras. */
+const canvas = (desenho) => svg('0 0 600 360', desenho, 'painting')
+const pintura = (desenho, nome) =>
+  '<div role="img" aria-label="' + nome + '">' + canvas(desenho) + '</div>'
 const seta = icon('arrow-right', 'seta')
 const marcaDeFeito = '<b class="marca">' + icon('check') + '</b>'
 /** Troca a ordem das duas figuras do plano. */
@@ -374,7 +336,7 @@ function dizer(comVoz, textos, minimo) {
   return Promise.all([ver, Promise.race([calou, espera(9000)])])
 }
 /** O jogo da telinha é desenhado num tamanho só e reduzido até caber nela. */
-function encaixar() {
+function caberNaTelinha() {
   const quadro = palco.querySelector('.quadro')
   if (!quadro?.offsetHeight) return
   quadro.style.scale = Math.min(
@@ -383,7 +345,7 @@ function encaixar() {
     (palco.clientHeight - 24) / quadro.offsetHeight,
   )
 }
-window.addEventListener('resize', encaixar)
+window.addEventListener('resize', caberNaTelinha)
 const mostrarCena = (n) => {
   palco.querySelector('.cena').innerHTML = nivel.demos[id].cenas[n]()
 }
@@ -403,7 +365,7 @@ async function demonstrar(comVoz, antes = []) {
     '</span>'
   mostrarCena(0)
   pintar()
-  encaixar()
+  caberNaTelinha()
   const mao = palco.querySelector('.mao'),
     ir = (x, y) => {
       mao.style.translate = x + 'px ' + y + 'px'
@@ -414,7 +376,7 @@ async function demonstrar(comVoz, antes = []) {
     if (parou()) return
     legenda = texto
     pintar()
-    encaixar()
+    caberNaTelinha()
     const peca = palco.querySelector('.opcoes').children[n],
       a = palco.getBoundingClientRect(),
       b = peca.getBoundingClientRect()
@@ -440,7 +402,7 @@ function chamar(comVoz) {
   mostrarCena(passos.at(-1)[2])
   palco.querySelector('.mao')?.remove()
   pintar()
-  encaixar()
+  caberNaTelinha()
   if (comVoz) speak(CHAMADA[comecarPor()])
 }
 

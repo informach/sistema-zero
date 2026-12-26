@@ -45,7 +45,7 @@ export const ROSTOS: Partial<Record<Nivel, readonly string[]>> = {
 
 /** Os níveis que já jogam na tela comum (`computacao-comum/tela.js`), com as peças do design system. */
 export const naTelaComum = (nivel: Nivel) =>
-  /^((basico|intermediario)$|inventor-|arquiteto-|visionario-|explorador-|construtor-|realizador-)/.test(
+  /^((basico|intermediario|avancado)$|inventor-|arquiteto-|visionario-|explorador-|construtor-|realizador-)/.test(
     nivel,
   )
 
@@ -125,7 +125,7 @@ export async function carregarTela(signal: AbortSignal, nivel: Nivel = 'basico')
         ? resource(pastas['construtor-basico'] + 'pecas.css').then((r) => r.text())
         : !ilhasDoFaisca
           ? ''
-          : resource(path + (naMoldura ? 'pecas.css' : 'antigo.css')).then((r) => r.text()),
+          : resource(path + 'pecas.css').then((r) => r.text()),
     text('style.css'),
     url(path + 'Baloo2.woff2'),
     url(path + 'Nunito.woff2'),
@@ -147,10 +147,7 @@ export async function carregarTela(signal: AbortSignal, nivel: Nivel = 'basico')
               ['debinhaInteira', '/ilustra/debinha-flat.webp'] satisfies [string, string],
               ['dedeInteiro', '/ilustra/dede-flat.webp'] satisfies [string, string],
               // `helena` é o rosto que a moldura põe na janela do adulto.
-              [naMoldura ? 'helenaBusto' : 'helena', '/ilustra/helena-flat-busto.webp'] satisfies [
-                string,
-                string,
-              ],
+              ['helenaBusto', '/ilustra/helena-flat-busto.webp'] satisfies [string, string],
             ]
           : []),
         ...(ROSTOS[nivel] ?? []).map((arquivo): [string, string] => [
@@ -165,9 +162,7 @@ export async function carregarTela(signal: AbortSignal, nivel: Nivel = 'basico')
     !naMoldura ? '' : resource('/computacao-comum/tela.js').then((r) => r.text()),
     !naMoldura ? '' : resource('/computacao-comum/palco.css').then((r) => r.text()),
     !comRodadas ? '' : resource('/computacao-comum/rodadas.js').then((r) => r.text()),
-    !ilhasDoFaisca
-      ? ''
-      : resource(path + (naMoldura ? 'ilhas.js' : 'antigo.js')).then((r) => r.text()),
+    !ilhasDoFaisca ? '' : resource(path + 'ilhas.js').then((r) => r.text()),
     text(!ilhasDoFaisca ? 'jogos.js?v=fala' : 'jogos.js?v=ilhas-fala'),
     nivel === 'arquiteto-intermediario'
       ? Promise.all([import('./estudio'), url(pasta + 'chamada.mp4')]).then(([m, video]) =>

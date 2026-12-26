@@ -62,7 +62,7 @@ export function abrirTela(
     (faixa === 'visionario' && nivel === 'intermediario')
       ? ler('computacao-comum/rodadas.js')
       : ''
-  const ilhas = faixa === 'faisca' ? ler(base + (naMoldura ? 'ilhas.js' : 'antigo.js')) : ''
+  const ilhas = faixa === 'faisca' ? ler(base + 'ilhas.js') : ''
   const jogos = ler(dosJogos + 'jogos.js')
   const page = document.implementation.createHTMLDocument()
   page.documentElement.dataset.band = faixa

@@ -492,7 +492,7 @@ function focar(antes) {
     root.querySelector(s.won ? '.main' : '.bad:enabled') ||
     (seletor && root.querySelector(seletor)) ||
     root.querySelector('[data-go="' + antes + '"]:enabled') ||
-    root.querySelector('.arena button:enabled') ||
+    root.querySelector('.arena button:enabled:not([tabindex="-1"])') ||
     root.querySelector('.main:enabled')
   el?.focus({ preventScroll: true })
   if (el?.closest('.arena')) el.scrollIntoView({ block: 'nearest' })

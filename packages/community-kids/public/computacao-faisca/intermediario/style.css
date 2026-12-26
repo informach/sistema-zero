@@ -1,13 +1,6 @@
 /* Computação da Faísca, intermediário: o palco da música, a campainha, os aparelhos, o cantinho e a caixa
    de recados. As peças de tocar e o plano vêm do `../pecas.css`. */
 
-.painting {
-  display: block;
-  width: 100%;
-  height: auto;
-  border-radius: var(--fx-raio-carta);
-}
-
 /* ── O palco da música ── */
 .cena:has(> .partitura) {
   container-type: inline-size;

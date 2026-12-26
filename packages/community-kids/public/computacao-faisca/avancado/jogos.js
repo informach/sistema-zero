@@ -1,85 +1,6 @@
-function seaArt(phone) {
-  if (phone)
-    return svg(
-      '0 0 360 710',
-      waves(360, 710, 25) +
-        [0, 1, 2]
-          .map((i) =>
-            g(
-              0,
-              136 + 224 * i,
-              1,
-              ground(180, 0, 0.745, 0.655, i) +
-                pine(i === 1 ? 303 : 55, -46, 0.64, i % 2) +
-                bush(i === 1 ? 67 : 306, -41, 0.5) +
-                [
-                  beacon(110, -53, 0.44) + g(127, -112, 0.28, symbol('flag')),
-                  hut(105, -54, 0.56),
-                  tent(107, -54, 0.52),
-                ][i] +
-                flowers(i === 1 ? 303 : 49, 39),
-            ),
-          )
-          .join('') +
-        boat(27, 247, 0.47) +
-        boat(327, 471, 0.48) +
-        line('M103 126H257Q350 245 255 350H103Q6 456 103 574H256', white, 5).replace(
-          '<path',
-          '<path stroke-dasharray="2 10"',
-        ),
-      'art',
-    )
-  let s =
-    waves(1200, 600, 67) +
-    ground(240, 368, 1, 1.15, 0) +
-    ground(601, 189, 0.916, 0.99, 1) +
-    ground(956, 359, 0.98, 1.14, 2)
-  s +=
-    pine(54, 327, 0.83, 2) +
-    pine(83, 302, 1.1) +
-    beacon(174, 262, 1) +
-    g(217, 156, 0.64, symbol('bridge')) +
-    bush(133, 267, 0.83) +
-    bush(211, 262, 0.65) +
-    pine(253, 276, 0.66, 2) +
-    flowers(73, 381) +
-    flowers(391, 317) +
-    bush(415, 406, 0.68) +
-    pine(56, 410, 0.56) +
-    bush(62, 417, 0.48) +
-    pine(476, 160, 0.67) +
-    pine(527, 114, 1) +
-    hut(610, 115, 0.78) +
-    g(660, 9, 0.43, symbol('bell')) +
-    bush(567, 120, 0.55) +
-    bush(657, 112, 0.69) +
-    flowers(466, 203) +
-    pine(768, 212, 0.59, 1) +
-    bush(758, 219, 0.53) +
-    pine(779, 322, 0.62, 2) +
-    bush(777, 324, 0.54) +
-    tent(958, 267, 1.13) +
-    g(1034, 164, 0.52, symbol('kite')) +
-    bush(897, 270, 0.7) +
-    bush(1019, 262, 0.57) +
-    pine(1134, 383, 1.1, 2) +
-    bush(1122, 392, 0.66) +
-    flowers(977, 464) +
-    flowers(793, 424)
-  s +=
-    g(0, 0, 1, boat(570, 448, 0.94), 'class="sailing"') +
-    boat(1086, 110, 0.68) +
-    clouds(829, 70, 0.8) +
-    clouds(370, 130, 0.43) +
-    clouds(1111, 202, 0.57)
-  s += line(
-    'M148 344Q224 430 330 384Q444 319 507 190Q610 185 694 170Q786 212 864 363Q955 393 1062 328',
-    white,
-    10,
-  ).replace('<path', '<path stroke-dasharray="1 18"')
-  return svg('0 0 1200 600', s, 'art')
-}
-const frame = (body, cl = '') => svg('0 0 100 100', body, cl)
+// Computação da Faísca, avançado: o que está no palco de cada rodada. A barra, a fala, o pé, as janelas e
+// o fim vêm da `computacao-comum/tela.js`; os desenhos, as peças e a abertura, do `../ilhas.js`.
+const pic = (k) => svg('0 0 100 100', symbol(k), 'pic')
 const violet = '#7542db',
   sky = '#97ddff',
   orange = '#ff8845'
@@ -152,9 +73,6 @@ function basePic(k) {
       return ''
   }
 }
-function tile(k) {
-  return frame(symbol(k), 'tile')
-}
 function meadow() {
   return (
     rect(0, 0, 600, 360, 0, sky) +
@@ -193,9 +111,6 @@ function house(ok, lamp) {
     rect(371, 138, 68, 20, 5, lamp ? '#fffc9a' : '#abc8e1')
   )
 }
-const canvas = (body, name = '') => svg('0 0 600 360', body, 'painting ' + name)
-icons.bridge =
-  '<path d="M2 8v12M22 8v12M2 15h20M2 9q10 8 20 0M7 12v3M17 12v3M4 20q2 -2 4 0t4 0t4 0t4 0"/>'
 function symbol(k) {
   const ring = (d, c = white, w = 6) => line(d, c, w)
   switch (k) {
@@ -546,7 +461,7 @@ function inkSpot(x, y, w, h) {
   )
 }
 function signals(s = {}, t = 'decode') {
-  const on = s.correct
+  const on = s.won
   let b =
     meadow() +
     path('M127 282H233L375 362H54Z', '#ffde96') +
@@ -597,22 +512,21 @@ function tablet(s = {}, t = 'stamp') {
     rect(19, 42, 349, 257, 30, navy) +
     rect(34, 56, 316, 224, 19, '#fff9e5') +
     ball(358, 169, 5, white)
-  const k = s.card || (s.correct ? 'kite' : '')
+  const k = s.card || (s.won ? 'kite' : '')
   b += g(56, 69, 0.54, symbol(t === 'voice' || s.mode === 'voice' ? 'voice' : 'stamp'))
-  if (k && t !== 'voice' && !s.printed && !s.correct && s.card && s.r !== undefined)
-    b += inkSpot(119, 92, 151, 153)
+  if (k && t !== 'voice' && !s.printed && !s.won) b += inkSpot(119, 92, 151, 153)
   else if (k) b += g(116, 90, 1.58, '<g class="inkDrop">' + symbol(k) + '</g>')
   else
     b += rect(127, 106, 127, 127, 18, 'none').replace(
       '<rect',
       '<rect stroke="#98b1cf" stroke-width="5" stroke-dasharray="10 8"',
     )
-  if (muted && !s.correct)
+  if (muted && !s.won)
     b +=
       ball(477, 73, 47, white) +
       path('M446 65H459L474 51V95L459 81H446Z', navy) +
       line('M484 61L505 83M505 61L484 83', red, 7)
-  if (s.correct) b += sign(469, 247, k, 0.94)
+  if (s.won) b += sign(469, 247, k, 0.94)
   else if (t === 'voice')
     b += [15, 27, 44, 23, 39, 16]
       .map(
@@ -642,7 +556,7 @@ function secret(s = {}, t = 'safe') {
       rect(214, 50, 280, 214, 12, '#ffc581') +
       rect(256, 70, 196, 176, 9, white) +
       ball(355, 80, 9, red) +
-      (s.correct
+      (s.won
         ? g(282, 87, 1.48, symbol('kite'))
         : line(
             'M319 148Q319 113 355 113Q398 114 387 148Q382 164 355 171V183M355 208V211',
@@ -655,7 +569,7 @@ function secret(s = {}, t = 'safe') {
       b +
       rect(190, 34, 326, 238, 30, navy) +
       rect(205, 49, 296, 205, 17, '#eaeaff') +
-      (s.correct
+      (s.won
         ? g(275, 80, 1.54, symbol('adult')) + sign(457, 99, 'lock', 0.62)
         : g(239, 80, 1.25, symbol('address')) +
           line('M381 121Q381 81 414 85Q454 89 439 120L415 143V154M415 178V181', navy, 12) +
@@ -670,567 +584,6 @@ function secret(s = {}, t = 'safe') {
     (s.used || []).map((k, i) => sign(297 + i * 108, 135, k, 0.84)).join('')
   )
 }
-function picture(i, s = {}, t) {
-  return [river, garden, doorway, signals, tablet, secret][i](s, t)
-}
-function poster(i) {
-  return canvas(
-    picture(
-      i,
-      [{}, {}, { phase: 1 }, { gesture: 'hand' }, { card: 'kite' }, { used: ['address', 'name'] }][
-        i
-      ],
-      ['bridge', 'rain', 'visit', 'gesture', 'stamp', 'lock'][i],
-    ),
-  )
-}
-
-// Os sinais confirmados acompanham a tentativa. O rascunho só guarda passos ainda em edição.
-data.gesture = initial.signs?.gesture
-data.drawing = initial.signs?.drawing
-function answer() {
-  const s = state
-  switch (kind()) {
-    case 'bridge':
-      return s.down && s.arrived ? 'wait-cross' : 'cross'
-    case 'compare':
-      return [...s.used, 'flag']
-    case 'repair':
-      return s.started && s.arrived && (s.path === 'sand' || s.down) ? 'safe' : 'cross'
-    case 'weather':
-      return s.eq
-    case 'rain':
-      return [s.eq, s.selected].join('-')
-    case 'gates':
-      return [...s.used, 'bia']
-    case 'visit':
-    case 'order':
-    case 'fix':
-      return s.picks
-    // O primeiro sinal é o escolhido e o outro fica de reserva.
-    case 'gesture':
-      return [s.gesture, s.gesture === 'hand' ? 'clap' : 'hand', 'show']
-    case 'draw':
-      return [s.drawing, s.drawing === 'star' ? 'leaf' : 'star', 'print']
-    case 'decode':
-      return s.read && s.selected === 'exit' ? 'match-exit' : 'stay'
-    case 'stamp':
-    case 'voice':
-      return s.card
-    case 'choose':
-      return s.mode + '-' + s.card
-    case 'lock':
-      return [...s.used, 'lock']
-    default:
-      return s.selected
-  }
-}
-function map() {
-  pending = null
-  seq++
-  busy = false
-  stopVoice()
-  view = 'map'
-  theme(2)
-  const next = current(),
-    target = next < 0 ? 0 : next
-  say = next < 0 ? allDone : data.stars[target] || data.drafts[target] ? cues.welcome : mapVoice
-  root.className = 'world'
-  const pos = [
-    [148, 344],
-    [330, 384],
-    [507, 190],
-    [678, 166],
-    [864, 363],
-    [1062, 328],
-  ]
-  const buttons = games
-    .map((a, i) => {
-      const n = data.stars[i],
-        here = next === i
-      return `<li class="spot ${here ? 'here' : ''}" style="--x:${pos[i][0] / 12}%;--y:${pos[i][1] / 6}%;--mx:${(i % 2 === 0 ? 103 : 257) / 3.6}%;--my:${(126 + Math.floor(i / 2) * 224) / 7.1}%;--col:${themes[a.c][0]};--dk:${themes[a.c][1]}">${btn('open:' + i, 'Parada ' + (i + 1) + ': ' + a.t + ', ' + n + ' de 3 estrelas', `<span class="circle">${icon(a.icon)}${here ? zappy('happy') : ''}<b>${i + 1}</b></span>${stars(n)}<span class="spotName">${a.t}</span>`, 'node', here ? 'aria-current="step"' : '')}</li>`
-    })
-    .join('')
-  root.innerHTML = `<header>${back()}<h1 class="subject"><i>${logo()}</i>${roteiro.title}</h1><div class="badge">${roteiro.label}</div><div class="space"></div><div class="btn score" aria-label="${total()} de 18 estrelas">${star(true)} ${total()} <small>/ 18</small></div>${sound()}</header>
- <div class="worldbody"><section class="ocean" aria-label="Mapa da biblioteca de Computação">${seaArt(false).replace('class="art"', 'class="art wide"')}${seaArt(true).replace('class="art"', 'class="art narrow" preserveAspectRatio="none"')}
- <div class="invitation">${next < 0 ? zappy('celebrating') : ''}${btn('open:' + target, next < 0 ? 'Jogar de novo' : 'Ir para ' + games[target].t, '<span><small>' + (next < 0 ? 'Todas as estrelas!' : data.stars[target] || data.drafts[target] ? 'Continuar' : total() ? 'Próxima parada' : 'Vamos brincar?') + '</small>' + (next < 0 ? 'Jogar de novo' : games[target].t) + '</span>' + icon('arrow-right'), 'islandPlay')}</div>
- <ol>${buttons}</ol>${names.map((t, i) => `<span class="floatName" style="--c:${themes[i][0]};--j:${i}">${t}</span>`).join('')}
- </section></div>
- <footer class="legend">${names
-   .concat('Desafio final')
-   .map((n, i) => `<span style="background:${themes[i][0]}">${n}</span>`)
-   .join('')}</footer>`
-  window.scrollTo(0, 0)
-}
-function openInfo() {
-  stopVoice()
-  const a = game()
-  const about = `<h2>Para o adulto</h2><p class="meta">${a.t} · BNCC ${a.code}</p><h3>O que a criança pratica</h3><p>${a.goal}</p><h3>Como brincar junto</h3><p>${a.adult}</p><h3>O que observar</h3><p>${a.see}</p><p>Você pode tocar nas figuras por ela. Deixe que ela decida, apontando, falando ou fazendo gestos.</p><p class="meta">${storage ? 'As estrelas ficam na conta. Os passos em andamento ficam neste navegador.' : 'As estrelas ficam na conta. Os passos em andamento ficam só nesta sessão.'} Elas indicam as rodadas concluídas. Observe também se a criança consegue repetir a ideia em outra situação.</p>`
-  modal.innerHTML = btn('close', 'Fechar', icon('x'), 'btn close') + about
-  modal.setAttribute('aria-labelledby', 'dialog-title')
-  modal.querySelector('h2').id = 'dialog-title'
-  if (!modal.open) modal.showModal()
-  modal.scrollTop = 0
-  modal.querySelector('.close').focus()
-}
-function finish() {
-  stopVoice()
-  seq++
-  view = 'finish'
-  const i = data.stars.findIndex((v, n) => v < 3 && n > id),
-    next = i < 0 ? data.stars.findIndex((v) => v < 3) : i
-  say = next === -1 ? allDone : cues.done
-  root.innerHTML = `${topBar(null)}<div class="panel finish">${stars(3)}${zappy('celebrating')}<h2>${next < 0 ? 'Todas as estrelas!' : 'Você fez o jogo todo!'}</h2><p>${next < 0 ? '18 estrelas na sua trilha!' : 'Três rodadas, três estrelas.'}</p>${next !== -1 ? btn('open:' + next, 'Próxima parada: ' + games[next].t, `<span><small>Próxima parada · ${next + 1}</small>${games[next].t}</span>${icon('arrow-right')}`, 'btn primary big') : ''}<div>${btn('map', 'Voltar ao mapa', icon('map') + 'Voltar ao mapa', 'btn')}${btn('replay', 'Jogar de novo', icon('rotate-ccw') + 'Jogar de novo', 'btn')}</div></div>`
-  if (auto) speak(say, ...(next === -1 ? [] : ['Próxima parada', games[next].t]))
-  window.scrollTo(0, 0)
-}
-const kind = () => row()[0],
-  // O último plano do sino tem mais um passo: fechar a porta.
-  plano = () => ['bell', 'wait', 'enter', ...(kind() === 'fix' ? ['close'] : [])],
-  trocado = ['bell', 'enter', 'wait', 'close']
-// O recado de cada engano. O engano mais comum da rodada fica na linha dela, no roteiro.
-const enganos = {
-  bridge: { swim: cues.deep },
-  weather: { gloves: cues.gloves },
-  rain: { boots: cues.bootsRain },
-  stamp: { star: cues.notStar },
-  voice: { star: cues.voiceStar },
-  choose: { ball: cues.notBall, star: cues.notStar },
-  safe: { address: cues.showsHome },
-  lock: { ball: cues.toy },
-}
-const engano = (k) => enganos[kind()]?.[k] ?? row()[4]
-const resultLine = () => (kind() === 'voice' && !initial.narracao ? cues.silentWin : row()[3])
-const failedStep = (s = state) => {
-  if (s.miss === 0) return s.picks[0] === 'enter' ? cues.tooSoon : cues.noRing
-  if (s.miss === 1) return s.picks[1] === 'bell' ? cues.doubleBell : cues.fixDoor
-  return s.picks[2] === 'close' ? cues.stillOut : cues.goInside
-}
-const hasInk = () => ['stamp', 'choose'].includes(kind()) && state.card && !state.printed
-const needsDemo = () =>
-  (kind() === 'gesture' && state.gesture) || (kind() === 'draw' && state.drawing) || hasInk()
-
-function start(resume = false) {
-  pending = null
-  stopVoice()
-  seq++
-  view = 'game'
-  busy = false
-  tone = ''
-  const t = kind()
-  state = {
-    r,
-    used: [],
-    picks: t === 'fix' ? [...trocado] : [],
-    phase: 0,
-    focus: -1,
-    at: -1,
-    miss: -1,
-    gesture: data.gesture || 'hand',
-    drawing: data.drawing || 'star',
-  }
-  if (t === 'gesture') state.gesture = ''
-  if (t === 'draw') state.drawing = ''
-  if (data.stars[id] < 3) {
-    data.last = id
-    const d = data.drafts[id]
-    state.helped = !!(d?.r === r && d.helped)
-    if (resume && d && d.r === r && Array.isArray(d.used) && Array.isArray(d.picks)) {
-      const safe = (k) => typeof k === 'string' && Object.hasOwn(label, k)
-      state.used = d.used.filter(safe)
-      state.picks = d.picks.filter((k) => plano().includes(k)).slice(0, plano().length)
-      for (const key of ['started', 'down', 'halt', 'read', 'tested', 'arrived', 'printed'])
-        state[key] = !!d[key]
-      for (const key of ['eq', 'mode', 'card', 'path']) if (safe(d[key])) state[key] = d[key]
-      if (t === 'gesture' && ['hand', 'clap'].includes(d.gesture)) state.gesture = d.gesture
-      if (t === 'draw' && ['star', 'leaf'].includes(d.drawing)) state.drawing = d.drawing
-      if (t === 'fix' && state.picks.length !== 4) state.picks = [...trocado]
-      if (t === 'order' && state.picks.length < 3) state.tested = false
-      if (t === 'visit' && [1, 2].includes(d.phase)) state.picks = plano().slice(0, d.phase)
-      if ([1, 2].includes(d.phase)) state.phase = d.phase
-      if ([0, 1, 2, 3].includes(d.miss)) state.miss = d.miss
-    }
-    save()
-  }
-  say = instruction()
-  render()
-  window.scrollTo(0, 0)
-  if (auto) narrate()
-}
-function instruction() {
-  const s = state,
-    t = kind()
-  if (s.down) return t === 'repair' ? cues.wait : cues.down
-  if (t === 'repair' && s.started) return cues.walkAgain
-  if (t === 'compare' && s.used.length)
-    return s.used.includes('bridge') ? cues.otherSand : cues.otherBridge
-  if (t === 'gates' && s.used.length)
-    return s.used.includes('sun') ? cues.otherFlower : cues.otherSun
-  if (t === 'rain' && s.eq) return cues.dry
-  if (t === 'visit' && s.phase) return s.phase === 1 ? cues.ring : cues.opened
-  if (t === 'order' && s.focus >= 0) return cues.change
-  if (t === 'fix' && s.focus >= 0) return cues.swap
-  if (t === 'order' || t === 'fix') {
-    if (s.miss >= 0) return failedStep()
-    if (s.tested) return cues.try
-    if (t === 'order' && s.picks.length) return s.picks.length === 3 ? cues.ready : cues.more
-  }
-  if (t === 'decode' && s.read) return cues.read
-  if (t === 'gesture' && s.gesture) return cues.readySign
-  if (t === 'draw' && s.drawing) return cues.readyDraw
-  if (hasInk()) return cues.stampHere
-  if (s.card) return t === 'voice' ? cues.sendVoice : cues.sendDrawing
-  if (s.mode === 'stamp') return cues.paint
-  if (t === 'lock' && s.used.length)
-    return s.used.includes('address') ? cues.lockName : cues.lockHome
-  if (t === 'ask' && s.halt) return cues.askHelp
-  if (t === 'voice' && !initial.narracao) return cues.silentVoice
-  return row()[1]
-}
-/** As perguntas da rodada: a segunda aparece junto da primeira. */
-function ask() {
-  const t = kind(),
-    s = state,
-    q = t === 'voice' && !initial.narracao ? cues.silentVoice : row()[1]
-  const depois =
-    t === 'rain' && s.eq
-      ? cues.dry
-      : t === 'decode' && s.read
-        ? cues.read
-        : t === 'choose' && s.mode
-          ? cues.paint
-          : t === 'repair' && s.started
-            ? cues.walkAgain
-            : ''
-  return depois ? [fala.feita(q), depois] : [q]
-}
-/** A pergunta, as alternativas e o recado. */
-function narrate() {
-  if (state.correct) return speak(...fala.ler(ask(), say))
-  const nomes = [...root.querySelectorAll('.opt:enabled,.doit:enabled')].map((el) =>
-    el.getAttribute('aria-label'),
-  )
-  speak(...fala.ler(ask(), kind() === 'voice' && cues[state.card], nomes, say))
-}
-// "Veja como joga" de cada parada.
-const pecaDaDemo = (k) =>
-  '<div class="pickable opt">' + tile(k) + '<span>' + label[k] + '</span></div>'
-const demos = [
-  {
-    pecas: ['sand'],
-    cenas: [
-      () => canvas(river({}, 'compare')),
-      () => canvas(river({ used: ['sand'], arrived: true }, 'compare')),
-    ],
-    passos: [[0, 'Toque em uma figura e veja aonde ela leva!', 1]],
-  },
-  {
-    pecas: ['flower'],
-    cenas: [
-      () => canvas(garden({}, 'gates')),
-      () => canvas(garden({ used: ['flower'], arrived: true }, 'gates')),
-    ],
-    passos: [[0, 'Toque em uma figura e veja o que acontece!', 1]],
-  },
-  {
-    pecas: ['enter'],
-    cenas: [
-      () => canvas(doorway({ phase: 0 })),
-      () => canvas(house(false, false) + sign(403, 212, 'bell', 0.79) + walker(240, 317)),
-    ],
-    passos: [[0, 'Toque em uma figura e veja se ela funciona!', 1]],
-  },
-  {
-    pecas: ['clap'],
-    cenas: [
-      () => canvas(signals({}, 'gesture')),
-      () => canvas(signals({ gesture: 'clap' }, 'gesture')),
-    ],
-    passos: [[0, 'Toque em um sinal. Ele aparece para a Debinha!', 1]],
-  },
-  {
-    pecas: ['star'],
-    cenas: [() => canvas(tablet({}, 'stamp')), () => canvas(tablet({ card: 'star' }, 'stamp'))],
-    passos: [[0, 'Toque no desenho. Ele aparece na tela!', 1]],
-  },
-  {
-    pecas: ['star'],
-    cenas: [() => canvas(secret({}, 'lock')), () => canvas(secret({ used: ['star'] }, 'lock'))],
-    passos: [[0, 'Toque em uma figura. Ela vai para o cofre!', 1]],
-  },
-]
-function opt(k) {
-  const done = state.used.includes(k)
-  return btn(
-    'pick:' + k,
-    label[k],
-    tile(k) + '<span>' + label[k] + '</span>' + (done ? '<i>' + icon('check') + '</i>' : ''),
-    'pickable opt ' +
-      (done ? 'did ' : '') +
-      (state.bad === k ? 'oops ' : '') +
-      (state.card === k ||
-      (kind() === 'gesture' && state.gesture === k) ||
-      (kind() === 'draw' && state.drawing === k)
-        ? 'chosen'
-        : ''),
-    done ? 'disabled' : '',
-  )
-}
-const deck = (...ks) => '<div class="variants">' + ks.map(opt).join('') + '</div>'
-const doIt = (k, ic = 'play', action = 'run') => btn(action, k, icon(ic) + k, 'btn primary doit')
-function strip(values, edit = false) {
-  return (
-    '<div class="stepsA">' +
-    values
-      .map((k, i) => {
-        const crossed = kind() === 'repair' && k === 'wait' && state.correct
-        const finished =
-          kind() === 'repair' ? state.correct || (state.started && i === 0) : state.phase > i
-        const stamp =
-          state.at === i ? 'play' : finished ? 'check' : state.miss === i ? 'rotate-ccw' : ''
-        const content =
-          (crossed
-            ? '<span class="crossed">' + tile('wait') + tile('bridge') + '</span>'
-            : k
-              ? tile(k)
-              : '<b>' + (i + 1) + '</b>') +
-          (stamp ? '<i class="st-' + stamp + '">' + icon(stamp) + '</i>' : '')
-        const cl =
-          'stepA ' +
-          (state.focus === i ? 'chosen ' : '') +
-          (state.miss === i ? 'oops ' : '') +
-          (state.at === i ? 'chosen' : '')
-        return (
-          (i ? icon('chevron-right') : '') +
-          (edit && k
-            ? btn(
-                'slot:' + i,
-                i + 1 + '. ' + label[k] + (state.miss === i ? ', rever este passo' : ''),
-                content,
-                cl,
-                'aria-pressed="' + (state.focus === i) + '"',
-              )
-            : '<div class="' +
-              cl +
-              '" role="img" aria-label="' +
-              (label[k] || 'Passo ' + (i + 1)) +
-              '">' +
-              content +
-              '</div>')
-        )
-      })
-      .join('') +
-    '</div>'
-  )
-}
-function controls() {
-  const s = state,
-    t = kind()
-  switch (t) {
-    case 'bridge':
-      return s.down ? deck('cross') : deck('cross', 'wait', 'swim')
-    case 'compare':
-      return deck('bridge', 'sand')
-    case 'repair':
-      return (
-        strip(['go', s.path || 'bridge', 'flag']) +
-        (s.correct
-          ? ''
-          : !s.started
-            ? doIt(label.go)
-            : s.down
-              ? deck('cross')
-              : deck('wait', 'cross', 'sand'))
-      )
-    case 'weather':
-      return deck('boots', 'hat', 'gloves')
-    case 'rain':
-      return s.eq ? deck('sun', 'flower') : deck('boots', 'umbrella', 'hat')
-    case 'gates':
-      return deck('flower', 'sun')
-    case 'visit':
-      return s.correct ? strip(plano()) : deck('enter', 'bell', 'wait')
-    case 'order':
-      return s.correct
-        ? strip(plano())
-        : strip(
-            [0, 1, 2].map((i) => s.picks[i]),
-            true,
-          ) +
-            (s.picks.length < 3 || s.focus >= 0 ? deck('enter', 'wait', 'bell') : doIt(cues.check))
-    case 'fix':
-      return s.correct
-        ? strip(plano())
-        : strip(s.picks, s.tested) + (s.focus < 0 ? doIt(cues.check) : '')
-    case 'gesture':
-      return deck('clap', 'hand') + (s.gesture ? doIt(cues.showGesture, 'hand', 'demo') : '')
-    case 'draw':
-      return (
-        (s.drawing ? '' : strip([s.gesture, 'exit'])) +
-        deck('star', 'leaf') +
-        (s.drawing ? doIt(cues.tapBoard, 'hand', 'demo') : '')
-      )
-    case 'decode':
-      return (
-        '<div class="codeA" role="img" aria-label="' +
-        label[s.gesture] +
-        ' ou ' +
-        label[s.drawing] +
-        ' quer dizer sair">' +
-        tile(s.gesture) +
-        tile(s.drawing) +
-        icon('arrow-right') +
-        tile('exit') +
-        '</div>' +
-        (s.correct ? '' : s.read ? deck('stay', 'exit', 'wait') : deck('leaf', 'sun', 'star'))
-      )
-    case 'stamp':
-    case 'voice':
-    case 'choose':
-      if (t === 'choose' && !s.mode) return deck('voice', 'stamp')
-      return (
-        (t === 'voice'
-          ? '<div class="soundA">' +
-            (initial.narracao ? icon('volume-2') + ' Ouça e escolha' : 'Escolha o convite') +
-            '</div>'
-          : '') +
-        deck(...(t === 'voice' ? ['kite', 'star', 'ball'] : ['ball', 'kite', 'star'])) +
-        (s.card
-          ? hasInk()
-            ? doIt(cues.tapBoard, 'hand', 'demo')
-            : doIt(cues.send, 'send', 'post')
-          : '')
-      )
-    case 'safe':
-      return deck('name', 'picture', 'address')
-    case 'lock':
-      return deck('address', 'picture', 'ball', 'name')
-    case 'ask':
-      return s.halt
-        ? deck('adult')
-        : '<div class="questionA">' +
-            tile('address') +
-            'Pedido de endereço</div>' +
-            deck('send', 'stop', 'adult')
-  }
-}
-function onScene() {
-  const t = kind(),
-    s = state
-  if (s.correct || busy) return ''
-  const hit = (k, x, y, w, h, a = 'pick:' + k) =>
-    btn(
-      a,
-      label[k] || k,
-      '',
-      'hotA',
-      'tabindex="-1" aria-hidden="true" style="left:' +
-        x / 6 +
-        '%;top:' +
-        y / 3.6 +
-        '%;width:' +
-        w / 6 +
-        '%;height:' +
-        h / 3.6 +
-        '%"',
-    ).replace('data-go=', 'data-scene=')
-  if (t === 'bridge' || t === 'compare' || (t === 'repair' && s.down))
-    return (
-      (s.used.includes('bridge')
-        ? ''
-        : hit(t === 'compare' ? 'bridge' : 'cross', 180, 99, 248, 132)) +
-      (t === 'compare' && !s.used.includes('sand') ? hit('sand', 108, 239, 380, 113) : '')
-    )
-  if (t === 'repair' && s.started) return hit('sand', 106, 239, 380, 113)
-  if (t === 'gates' || (t === 'rain' && s.eq))
-    return (
-      (s.used.includes('sun') ? '' : hit('sun', 36, 51, 181, 196)) +
-      (s.used.includes('flower') ? '' : hit('flower', 379, 51, 181, 196))
-    )
-  if (t === 'visit') return hit('bell', 334, 151, 140, 144) + hit('enter', 149, 128, 162, 178)
-  if (t === 'gesture' && s.gesture) return hit(cues.showGesture, 258, 58, 292, 282, 'demo')
-  if (t === 'draw' && s.drawing) return hit(cues.tapBoard, 254, 74, 162, 172, 'demo')
-  if (hasInk()) return hit(cues.tapBoard, 34, 56, 316, 224, 'demo')
-  return ''
-}
-function stageContent() {
-  const s = state,
-    t = kind()
-  const keep = ['order', 'fix', 'repair', 'compare', 'gates', 'decode', 'visit'].includes(t)
-  const ctrl = s.correct && !keep ? '' : controls()
-  const alt = [
-    ((t === 'bridge' && !s.down) || (t === 'repair' && s.started && !s.down)
-      ? 'Ponte levantada.'
-      : 'Ponte baixa.') + (s.arrived ? ' Chegou à bandeira.' : ''),
-    t === 'rain' ? 'Chuva. Poça no caminho do sol.' : 'Sol e caminhos secos.',
-    s.phase === 2 || s.phase === 3 ? 'Porta aberta.' : 'Porta fechada.',
-    s.correct
-      ? 'Debinha na saída.'
-      : s.read
-        ? label[s.drawing]
-        : label[s.gesture] || 'Debinha perto da saída.',
-    t === 'choose' ? 'Som desligado.' : 'Tela para o recado.',
-    t === 'ask' ? 'Mensagem de uma pessoa desconhecida.' : 'Cuidado com seus dados.',
-  ][id]
-  return (
-    '<div class="activity voyage v-' +
-    t +
-    ' ' +
-    (needsDemo() ? 'waitingA ' : '') +
-    (ctrl ? '' : 'solo') +
-    '"><div class="illustration"><div role="img" aria-label="' +
-    alt +
-    '">' +
-    canvas(picture(id, s, t)) +
-    '</div>' +
-    onScene() +
-    '</div>' +
-    (ctrl ? '<div class="control">' + ctrl + '</div>' : '') +
-    '</div>'
-  )
-}
-function render() {
-  const right = state.correct
-  if (!busy && !pending && !right && data.stars[id] < 3 && state.changed) {
-    data.drafts[id] = { ...state, focus: -1, at: -1, bad: '', motion: '' }
-    save()
-  }
-  root.innerHTML = `${topBar(r + (right ? 1 : 0))}
- <div class="prompt">${btn('repeat', right ? 'Ouvir o resultado' : 'Ouvir a pergunta de novo', zappy(right ? 'celebrating' : tone === 'error' ? 'thinking' : 'speaking'), 'mascot')}${balao()}</div>
- <section aria-label="Rodada ${r + 1} de 3" class="panel playground ${tone === 'tip' ? 'hintA' : ''} ${right ? 'win' : ''}"><div class="inner" ${busy || right ? 'inert' : ''}>${stageContent()}</div>${right ? '<div class="earned">' + star(true) + '</div>' : ''}</section>
- <footer class="actions">${right ? btn('next', r === 2 ? 'Ver as estrelas' : 'Próxima rodada', (r === 2 ? 'Ver as estrelas' : 'Próxima rodada') + icon('arrow-right'), 'btn primary big') : btn('hint', 'Dica', icon('lightbulb') + '<span>Dica</span>', 'btn sunny') + btn('restart', 'Recomeçar', icon('rotate-ccw') + '<span>Recomeçar</span>', 'btn rose')}</footer>`
-  if (saving || pending) {
-    root.querySelector('.inner').inert = true
-    root.querySelector('header .back').disabled = saving
-    root.querySelector('footer').innerHTML = saving
-      ? '<span role="status">Guardando sua estrela…</span>'
-      : btn(
-          'retry',
-          'Tentar salvar de novo',
-          icon('rotate-ccw') + 'Tentar salvar de novo',
-          'btn primary',
-        )
-    if (!saving && keyboard) root.querySelector('[data-go="retry"]').focus()
-    return
-  }
-  if (busy)
-    root.querySelectorAll('.actions button,.adult,.listen,.mascot').forEach((b) => {
-      b.disabled = true
-    })
-  if (keyboard && !busy && !modal.open) {
-    const next = right
-      ? '.actions [data-go="next"]'
-      : state.focus >= 0 && kind() === 'order'
-        ? '.opt'
-        : state.miss >= 0 && ['fix', 'order'].includes(kind())
-          ? '.stepA.oops'
-          : root.querySelector('.control .doit')
-            ? '.control .doit'
-            : '.control .opt:not(:disabled),.control button.stepA:not(.chosen)'
-    root.querySelector(next)?.focus({ preventScroll: true })
-  }
-}
-
 function soundEffect(k) {
   try {
     window.audioCtx ??= new AudioContext()
@@ -1281,333 +634,737 @@ function soundEffect(k) {
   } catch {}
 }
 
-const goOn = () => tell(instruction())
-const motionOK = () => !window.matchMedia('(prefers-reduced-motion: reduce)').matches
-function tip() {
-  const s = state,
-    t = kind()
-  if (s.halt) return cues.helpOnly
-  if (t === 'ask') return cues.stopNow
-  if (t === 'rain' && s.eq) return cues.checkSun
-  if (t === 'visit' && s.phase) return s.phase === 1 ? cues.waiting : cues.retryOpen
-  if (t === 'bridge' && !s.down) return cues.firstCross
-  if (s.down || s.used.length) return instruction()
-  if (t === 'repair' && s.started) return cues.bridgeHint
-  if (t === 'fix' && !s.tested) return cues.openFirst
-  if (t === 'fix' && s.focus >= 0) return cues.swap
-  if (t === 'order' && s.focus >= 0) return row()[2]
-  if (t === 'order' && s.picks.length === 3 && s.miss < 0) return cues.playPlan
-  if (t === 'gesture' && s.gesture) return cues.gestureTip
-  if ((t === 'draw' && s.drawing) || hasInk()) return cues.stampTip
-  if (t === 'decode') return s.read ? cues.leg : cues.legHint
-  if (t === 'choose' && s.mode) return s.card ? cues.swapDraw : cues.paintTip
-  if (t === 'voice' && !initial.narracao) return cues.silentTip
-  if (t === 'voice' && s.card) return cues.voiceTip
-  if (t === 'stamp' && s.printed) return cues.swapDraw
-  return row()[2]
-}
-async function travel(k) {
-  const n = seq,
-    s = state
-  s.motion = motionOK() ? k : ''
-  s.arrived = false
-  busy = true
-  tone = ''
-  render()
-  soundEffect('foot')
-  await wait(motionOK() ? 1130 : 160)
-  if (seq !== n) return
-  busy = false
-  s.motion = ''
-  if (k === 'walk') {
-    s.started = true
-    s.miss = 1
-    if (motionOK()) {
-      busy = true
-      s.raising = true
-      render()
-      await wait(470)
-      if (n !== seq) return
-      s.raising = false
-      busy = false
-    }
-    return goOn()
+// ── A rodada ──
+const CARTAS = ['ball', 'kite', 'star']
+const PASSOS = ['bell', 'wait', 'enter']
+/** O plano do sino que vem pronto, com dois passos fora do lugar. */
+const TROCADO = ['bell', 'enter', 'wait', 'close']
+/** No último plano, a porta também fecha. */
+const certo = () => (tipo() === 'fix' ? [...PASSOS, 'close'] : PASSOS)
+
+// Os dois sinais que a criança combinou voltam nas rodadas seguintes.
+Object.assign(data, initial.signs)
+
+/** O que só vale enquanto a cena anda ou o plano toca. */
+const parado = () => ({ motion: '', lowering: false, raising: false, at: -1 })
+function fresh() {
+  const t = tipo()
+  return {
+    used: [],
+    picks: t === 'fix' ? [...TROCADO] : [null, null, null],
+    tested: false,
+    miss: -1,
+    phase: 0,
+    focus: -1,
+    started: false,
+    down: false,
+    arrived: false,
+    path: '',
+    eq: '',
+    gesture: t === 'gesture' ? '' : data.gesture || 'hand',
+    drawing: t === 'draw' ? '' : data.drawing || 'star',
+    read: false,
+    mode: '',
+    card: '',
+    printed: false,
+    halt: false,
+    picked: '',
+    ...parado(),
   }
-  s.arrived = true
-  if (kind() === 'compare' || kind() === 'gates') {
-    s.used.push(k)
-    if (s.used.length < 2) {
-      chime(true)
-      return goOn()
-    }
+}
+/** O rascunho deste navegador, só com o que ainda serve à rodada. */
+function guardado({ kind }, v) {
+  const um = (nome, ks) => (ks.includes(v[nome]) ? v[nome] : ''),
+    feito = (...ks) => ({
+      used: (Array.isArray(v.used) ? v.used : []).filter((k) => ks.includes(k)).slice(0, 1),
+    }),
+    figura = () => ({ card: um('card', CARTAS), printed: v.printed === true }),
+    parou = (picks) => {
+      const miss = !picks.includes(null) && integer(v.miss, 0, 2) ? v.miss : -1
+      return { picks, miss, phase: Math.max(miss, 0), tested: v.tested === true }
+    },
+    postas = Array.isArray(v.picks) ? v.picks : []
+  switch (kind) {
+    case 'bridge':
+      return { down: v.down === true }
+    case 'compare':
+      return feito('bridge', 'sand')
+    case 'repair':
+      return { started: v.started === true, down: v.started === true && v.down === true }
+    case 'rain':
+      return { eq: um('eq', ['umbrella']) }
+    case 'gates':
+      return feito('sun', 'flower')
+    case 'visit':
+      return { phase: integer(v.phase, 1, 2) ? v.phase : 0 }
+    case 'order':
+      return parou([0, 1, 2].map((i) => (PASSOS.includes(postas[i]) ? postas[i] : null)))
+    case 'fix':
+      return parou([...postas].sort().join() === [...TROCADO].sort().join() ? postas : [...TROCADO])
+    case 'gesture':
+      return { gesture: um('gesture', ['hand', 'clap']) }
+    case 'draw':
+      return { drawing: um('drawing', ['star', 'leaf']) }
+    case 'decode':
+      return { read: v.read === true }
+    case 'choose':
+      return v.mode === 'stamp' ? { mode: v.mode, ...figura() } : {}
+    case 'stamp':
+    case 'voice':
+      return figura()
+    case 'lock':
+      return feito('name', 'address')
+    case 'ask':
+      return { halt: v.halt === true }
+    default:
+      return {}
   }
-  return success()
 }
-async function lower() {
-  const n = seq
-  busy = true
-  state.lowering = motionOK()
-  render()
+const ready = () => tipo() !== 'order' || s.picks.every(Boolean)
+const falta = () =>
+  ['Falta uma figura no plano.', 'Faltam duas figuras no plano.', 'Faltam três figuras no plano.'][
+    s.picks.filter((k) => !k).length - 1
+  ]
+/** A figura foi escolhida e ainda falta carimbar na tela. */
+const comTinta = () => ['stamp', 'choose'].includes(tipo()) && !!s.card && !s.printed
+
+/** Por que o plano parou nesse passo. */
+function porque() {
+  const [primeiro, segundo, terceiro] = s.picks
+  if (s.miss === 0) return primeiro === 'enter' ? cues.tooSoon : cues.noRing
+  if (s.miss === 1) return segundo === 'bell' ? cues.doubleBell : cues.fixDoor
+  return terceiro === 'close' ? cues.stillOut : cues.goInside
+}
+/** O que o Zappy pede agora: a pergunta ou o próximo passo. */
+function recado() {
+  const t = tipo()
+  switch (t) {
+    case 'bridge':
+      return s.down ? cues.down : row()[1]
+    case 'repair':
+      if (!s.started) return row()[1]
+      return s.down ? cues.wait : cues.walkAgain
+    case 'compare':
+      if (!s.used.length) return row()[1]
+      return s.used.includes('bridge') ? cues.otherSand : cues.otherBridge
+    case 'gates':
+      if (!s.used.length) return row()[1]
+      return s.used.includes('sun') ? cues.otherFlower : cues.otherSun
+    case 'rain':
+      return s.eq ? cues.dry : row()[1]
+    case 'visit':
+      return [row()[1], cues.ring, cues.opened][s.phase]
+    case 'order':
+      if (s.miss >= 0) return porque()
+      if (ready()) return s.tested ? cues.try : cues.ready
+      if (s.tested) return cues.change
+      return s.picks.some(Boolean) ? cues.more : row()[1]
+    case 'fix':
+      if (s.focus >= 0) return cues.swap
+      if (s.miss >= 0) return porque()
+      return s.tested ? cues.try : row()[1]
+    case 'gesture':
+      return s.gesture ? cues.readySign : row()[1]
+    case 'draw':
+      return s.drawing ? cues.readyDraw : row()[1]
+    case 'decode':
+      return s.read ? cues.read : row()[1]
+    case 'lock':
+      if (!s.used.length) return row()[1]
+      return s.used.includes('address') ? cues.lockName : cues.lockHome
+    case 'ask':
+      return s.halt ? cues.askHelp : row()[1]
+  }
+  if (comTinta()) return cues.stampHere
+  if (s.card) return t === 'voice' ? cues.sendVoice : cues.sendDrawing
+  if (s.mode) return cues.paint
+  return t === 'voice' && !initial.narracao ? cues.silentVoice : row()[1]
+}
+/** As perguntas da rodada: a segunda aparece junto da primeira. */
+function perguntas() {
+  const t = tipo(),
+    q = t === 'voice' && !initial.narracao ? cues.silentVoice : row()[1],
+    depois =
+      (t === 'rain' && s.eq && cues.dry) ||
+      (t === 'decode' && s.read && cues.read) ||
+      (t === 'choose' && s.mode && cues.paint) ||
+      (t === 'repair' && s.started && cues.walkAgain)
+  return depois ? [fala.feita(q), depois] : [q]
+}
+/** O próximo passo, sem dar a resposta. */
+function dica() {
+  const [, , pista] = row()
+  switch (tipo()) {
+    case 'bridge':
+      return s.down ? recado() : cues.firstCross
+    case 'repair':
+      if (!s.started) return pista
+      return s.down ? recado() : cues.bridgeHint
+    case 'compare':
+    case 'gates':
+    case 'lock':
+      return s.used.length ? recado() : pista
+    case 'rain':
+      return s.eq ? cues.checkSun : pista
+    case 'visit':
+      return [pista, cues.waiting, cues.retryOpen][s.phase]
+    case 'order':
+      return ready() && s.miss < 0 ? cues.playPlan : pista
+    case 'fix':
+      if (!s.tested) return cues.openFirst
+      return s.focus >= 0 ? cues.swap : pista
+    case 'gesture':
+      return s.gesture ? cues.gestureTip : pista
+    case 'draw':
+      return s.drawing ? cues.stampTip : pista
+    case 'decode':
+      return s.read ? cues.leg : cues.legHint
+    case 'stamp':
+    case 'choose':
+      if (comTinta()) return cues.stampTip
+      if (s.card) return cues.swapDraw
+      return s.mode ? cues.paintTip : pista
+    case 'voice':
+      if (!initial.narracao) return cues.silentTip
+      return s.card ? cues.voiceTip : pista
+    case 'ask':
+      return s.halt ? cues.helpOnly : cues.stopNow
+    default:
+      return pista
+  }
+}
+/** O engano mais comum da rodada fica na linha dela, no roteiro. */
+const ENGANOS = {
+  bridge: { swim: cues.deep },
+  weather: { gloves: cues.gloves },
+  rain: { boots: cues.bootsRain },
+  stamp: { star: cues.notStar },
+  voice: { star: cues.voiceStar },
+  choose: { ball: cues.notBall, star: cues.notStar },
+  safe: { address: cues.showsHome },
+  lock: { ball: cues.toy },
+}
+/** O lugar do palco de que a dica e o engano falam. */
+function alvo() {
+  const t = tipo()
+  if (!guiando()) return ''
+  if (t === 'decode' && !s.read) return 'faixa'
+  if ((t === 'draw' && s.drawing) || comTinta()) return 'cena'
+  return 'opcoes'
+}
+const guia = (onde) => (alvo() === onde ? ' guia' : '')
+
+// ── O palco ──
+/** As figuras de tocar. A que já foi usada fica com a marca, e a escolhida, acesa. */
+const escolher = (...ks) =>
+  opcoes(
+    ks.map((k) => {
+      const t = tipo(),
+        escolhida = [s.card, t === 'gesture' && s.gesture, t === 'draw' && s.drawing].includes(k),
+        usada = s.used.includes(k)
+      return peca(
+        k,
+        (ks.length === 1 && t !== 'repair' ? 'grande ' : '') +
+          (usada || (s.won && (escolhida || s.picked === k)) ? 'used' : escolhida ? 'on' : ''),
+        { marca: usada ? marcaDeFeito : '' },
+      )
+    }),
+    guia('opcoes'),
+  )
+/** Os passos de um plano: o que já foi feito, o da vez e o que parou. */
+function fila(passos, comando) {
+  const feitos = s.won ? passos.length : tipo() === 'repair' ? +s.started : s.phase
+  return (
+    '<div class="plano">' +
+    passos
+      .map((k, i) => {
+        const parou = s.miss === i,
+          // Quem esperou também atravessou a ponte.
+          dois = s.won && tipo() === 'repair' && k === 'wait',
+          corpo =
+            (dois
+              ? '<span class="dois">' + pic('wait') + pic('bridge') + '</span>'
+              : k
+                ? pic(k)
+                : '<b>' + (i + 1) + '</b>') +
+            (i < feitos
+              ? marcaDeFeito
+              : comando === 'undo' && k && !busy
+                ? '<b class="tirar">' + icon('x') + '</b>'
+                : ''),
+          cls =
+            'vaga' +
+            (k ? ' cheia' : '') +
+            (i < feitos ? ' feita' : '') +
+            (parou ? ' bad' : '') +
+            (s.at === i ? ' agora' : '') +
+            (s.focus === i ? ' pega' : ''),
+          nome = k ? i + 1 + '. ' + label[k] : 'Passo ' + (i + 1)
+        if (!comando || !k)
+          return (
+            '<span class="' + cls + '" role="img" aria-label="' + nome + '">' + corpo + '</span>'
+          )
+        return btn(
+          comando + ':' + i,
+          nome + (parou ? ', rever este passo' : ''),
+          corpo,
+          cls + ' desenho',
+          false,
+          comando === 'slot' ? 'aria-pressed="' + (s.focus === i) + '"' : '',
+        )
+      })
+      .join(seta) +
+    '</div>'
+  )
+}
+/** A faixa verde: os sinais combinados e o que eles querem dizer. */
+const faixa = (...sinais) =>
+  '<div class="faixa' +
+  guia('faixa') +
+  '" role="img" aria-label="' +
+  sinais.map((k) => label[k]).join(' ou ') +
+  ' quer dizer sair">' +
+  sinais.map((k) => pic(k)).join('') +
+  seta +
+  pic('exit') +
+  '</div>'
+const nota = (desenho, texto) => '<div class="nota">' + desenho + texto + '</div>'
+function lado() {
+  switch (tipo()) {
+    case 'bridge':
+      return s.down ? escolher('cross') : escolher('cross', 'wait', 'swim')
+    case 'compare':
+      return escolher('bridge', 'sand')
+    case 'repair':
+      return (
+        fila(['go', s.path || 'bridge', 'flag']) +
+        (s.won || !s.started ? '' : s.down ? escolher('cross') : escolher('wait', 'cross', 'sand'))
+      )
+    case 'weather':
+      return escolher('boots', 'hat', 'gloves')
+    case 'rain':
+      return s.eq ? escolher('sun', 'flower') : escolher('boots', 'umbrella', 'hat')
+    case 'gates':
+      return escolher('flower', 'sun')
+    case 'visit':
+      return s.won ? fila(PASSOS) : escolher('enter', 'bell', 'wait')
+    case 'order':
+      return s.won
+        ? fila(s.picks)
+        : fila(s.picks, 'undo') + (ready() ? '' : escolher('enter', 'wait', 'bell'))
+    case 'fix':
+      return fila(s.picks, s.tested && !s.won ? 'slot' : '')
+    case 'gesture':
+      return escolher('clap', 'hand')
+    case 'draw':
+      return faixa(s.gesture) + escolher('star', 'leaf')
+    case 'decode':
+      return (
+        faixa(s.gesture, s.drawing) +
+        (s.read ? escolher('stay', 'exit', 'wait') : escolher('leaf', 'sun', 'star'))
+      )
+    case 'stamp':
+      return escolher('ball', 'kite', 'star')
+    case 'voice':
+      return (
+        nota(
+          initial.narracao ? icon('volume-2') : '',
+          initial.narracao ? 'Ouça e escolha' : 'Escolha o convite',
+        ) + escolher('kite', 'star', 'ball')
+      )
+    case 'choose':
+      return s.mode ? escolher('ball', 'kite', 'star') : escolher('voice', 'stamp')
+    case 'safe':
+      return escolher('name', 'picture', 'address')
+    case 'lock':
+      return escolher('address', 'picture', 'ball', 'name')
+    default:
+      return s.halt
+        ? escolher('adult')
+        : nota(pic('address'), 'Pedido de endereço') + escolher('send', 'stop', 'adult')
+  }
+}
+/** Os lugares da cena que também se tocam. Para o teclado e o leitor de tela, valem as figuras. */
+function toques() {
+  const t = tipo(),
+    onde = (k, x, y, w, h) =>
+      btn(
+        'cena:' + k,
+        label[k] ?? cues.tapBoard,
+        '',
+        'toque desenho' + (k === 'check' ? guia('cena') : ''),
+        false,
+        'tabindex="-1" aria-hidden="true" style="left:' +
+          x / 6 +
+          '%;top:' +
+          y / 3.6 +
+          '%;width:' +
+          w / 6 +
+          '%;height:' +
+          h / 3.6 +
+          '%"',
+      )
+  if (busy || s.won) return ''
+  if (t === 'bridge' || t === 'compare' || (t === 'repair' && s.down))
+    return (
+      (s.used.includes('bridge')
+        ? ''
+        : onde(t === 'compare' ? 'bridge' : 'cross', 180, 99, 248, 132)) +
+      (t === 'compare' && !s.used.includes('sand') ? onde('sand', 108, 239, 380, 113) : '')
+    )
+  if (t === 'repair' && s.started) return onde('sand', 106, 239, 380, 113)
+  if (t === 'gates' || (t === 'rain' && s.eq))
+    return (
+      (s.used.includes('sun') ? '' : onde('sun', 36, 51, 181, 196)) +
+      (s.used.includes('flower') ? '' : onde('flower', 379, 51, 181, 196))
+    )
+  if (t === 'visit') return onde('bell', 334, 151, 140, 144) + onde('enter', 149, 128, 162, 178)
+  if (t === 'gesture' && s.gesture) return onde('check', 258, 58, 292, 282)
+  if (t === 'draw' && s.drawing) return onde('check', 254, 74, 162, 172)
+  if (comTinta()) return onde('check', 34, 56, 316, 224)
+  return ''
+}
+/** A cena em palavras. */
+function emPalavras() {
+  const t = tipo()
+  switch (id) {
+    case 0:
+      return (
+        ((t === 'bridge' || (t === 'repair' && s.started)) && !s.down
+          ? 'Ponte levantada.'
+          : 'Ponte baixa.') + (s.arrived ? ' Chegou à bandeira.' : '')
+      )
+    case 1:
+      return t === 'rain' ? 'Chuva. Poça no caminho do sol.' : 'Sol e caminhos secos.'
+    case 2:
+      return s.phase === 2 || s.phase === 3 ? 'Porta aberta.' : 'Porta fechada.'
+    case 3:
+      if (s.won) return 'Debinha na saída.'
+      return s.read ? label[s.drawing] : label[s.gesture] || 'Debinha perto da saída.'
+    case 4:
+      return t === 'choose' ? 'Som desligado.' : 'Tela para o recado.'
+    default:
+      return t === 'ask' ? 'Mensagem de uma pessoa desconhecida.' : 'Cuidado com seus dados.'
+  }
+}
+const scene = () =>
+  mesa(
+    pintura([river, garden, doorway, signals, tablet, secret][id](s, tipo()), emPalavras()) +
+      toques(),
+    lado(),
+  )
+
+// ── O que se mexe na cena ──
+const anima = () => !matchMedia('(prefers-reduced-motion: reduce)').matches
+const seguir = () => tell(recado(), '')
+/** Dedé anda por um caminho; `depois` vem quando ele para. */
+function andar(caminho, depois) {
+  Object.assign(s, { motion: anima() ? caminho : '', arrived: false })
   soundEffect('foot')
-  await wait(520)
-  if (n !== seq) return
-  state.lowering = false
-  state.down = true
-  state.miss = -1
-  busy = false
-  goOn()
+  animate(
+    () => {
+      Object.assign(s, { motion: '', arrived: caminho !== 'walk' })
+      if (tipo() === 'compare' || tipo() === 'gates') s.used.push(caminho)
+      if (caminho === 'walk') Object.assign(s, { started: true, miss: 1, raising: anima() })
+    },
+    1,
+    depois,
+    1130,
+    160,
+  )
+  return true
 }
-async function testOrder() {
-  const s = state,
-    n = seq
-  s.miss = -1
-  s.phase = 0
-  busy = true
-  s.tested = true
-  tone = ''
-  for (let i = 0; i < plano().length; i++) {
-    s.at = i
-    render()
-    await wait(450)
-    if (n !== seq) return
-    if (s.picks[i] !== plano()[i]) {
-      s.miss = i
+/** O primeiro passo do conserto: quando Dedé chega perto, a ponte sobe. */
+const partir = () =>
+  andar('walk', () =>
+    animate(
+      () => {
+        s.raising = false
+      },
+      1,
+      seguir,
+      470,
+      0,
+    ),
+  )
+function baixar() {
+  Object.assign(s, { path: 'wait', lowering: anima() })
+  soundEffect('foot')
+  animate(() => Object.assign(s, { lowering: false, down: true, miss: -1 }), 1, seguir, 520, 160)
+  return true
+}
+/** Mostra cada passo e depois o que ele faz na porta, até o fim ou até o que está fora do lugar. */
+function testarPlano() {
+  const erro = s.picks.findIndex((k, i) => k !== certo()[i]),
+    quantos = erro < 0 ? s.picks.length : erro + 1
+  Object.assign(s, { tested: true, miss: -1, phase: 0, focus: -1, at: 0 })
+  animate(
+    (vez) => {
+      const i = vez >> 1
+      if (vez % 2) s.at = i + 1
+      else if (i !== erro) {
+        s.phase = i + 1
+        soundEffect(['bell', 'knock', 'foot', 'knock'][i])
+      }
+    },
+    2 * quantos - 1,
+    () => {
       s.at = -1
-      return fail(failedStep())
-    }
-    s.phase++
-    soundEffect(['bell', 'knock', 'foot', 'knock'][i])
-    render()
-    await wait(490)
-    if (n !== seq) return
-  }
-  s.at = -1
-  return success()
+      if (erro < 0) return win()
+      s.miss = erro
+      persist()
+      fail(porque())
+    },
+    470,
+    470,
+  )
 }
-function handle(action) {
-  const [cmd, k] = action.split(':'),
-    i = Number(k)
-  if (cmd === 'listen') {
-    if (busy) return
-    if (document.querySelector('.voicing')) {
-      auto = false
-      stopVoice()
-      return
-    }
-    auto = true
-    if (view === 'intro') demonstrar([game().t, say], 'Vamos!')
-    else if (view === 'map') speak(say, ...games.map((g) => g.t))
-    else if (view === 'game') narrate()
-    else speak(say)
-    return
+/** Carimbar, mostrar o sinal ou enviar: depende de onde a criança está. */
+function check() {
+  const t = tipo()
+  if (t === 'order' || t === 'fix') return testarPlano()
+  if (t === 'gesture' || t === 'draw') {
+    const sinal = t === 'draw' ? 'drawing' : 'gesture'
+    data[sinal] = s[sinal]
+    if (s[sinal] === 'clap') soundEffect('clap')
+    return win()
   }
-  if (cmd === 'repeat' && pending) return speak(say)
-  if (cmd === 'repeat') {
-    auto = true
-    if (!busy) narrate()
-    return
+  if (comTinta()) {
+    s.printed = true
+    soundEffect('foot')
+    persist()
+    return seguir()
   }
-  stopVoice()
-  if (saving) return
-  if (cmd === 'exit') {
-    port.postMessage({ type: 'exit' })
-    return
+  if (s.card === (t === 'voice' ? 'ball' : 'kite')) return win()
+  const errada = s.card
+  Object.assign(s, { card: '', printed: false })
+  persist()
+  errar(errada)
+}
+
+// ── As jogadas. `true` diz que a resposta já saiu ──
+function errar(k, texto = ENGANOS[tipo()]?.[k] ?? row()[4]) {
+  s.picked = ''
+  fail(texto, 'pick:' + k)
+  return true
+}
+function acertar() {
+  win()
+  return true
+}
+function move(k, a) {
+  Object.assign(s, parado())
+  const cuidou =
+    k === 'go' ? partir() : k === 'undo' ? tirar(a) : k === 'slot' ? inverter(a) : pegar(a)
+  if (!cuidou) say = recado()
+  return cuidou
+}
+function tirar(n) {
+  s.picks[n] = null
+  Object.assign(s, { miss: -1, phase: 0 })
+  return false
+}
+/** O primeiro toque pega o passo; o segundo troca os dois de lugar. */
+function inverter(n) {
+  const antes = s.focus
+  s.focus = antes < 0 ? n : -1
+  if (antes >= 0 && antes !== n) {
+    ;[s.picks[antes], s.picks[n]] = [s.picks[n], s.picks[antes]]
+    Object.assign(s, { miss: -1, phase: 0 })
   }
-  if (cmd === 'retry' && pending) return submit()
-  if (cmd === 'map') return map()
-  if (pending) return
-  if (cmd === 'open') return enter(i)
-  if (cmd === 'close') {
-    modal.close()
-    return
+  return false
+}
+function pegar(k) {
+  const t = tipo()
+  if (s.used.includes(k)) {
+    tell(t === 'lock' ? recado() : row()[4])
+    return true
   }
-  if (cmd === 'adult') return openInfo()
-  if (cmd === 'replay') {
-    r = 0
-    return start()
-  }
-  if (cmd === 'demo' && view === 'intro') return demonstrar([], 'Vamos!')
-  if (cmd === 'play' || cmd === 'restart') {
-    if (cmd === 'restart') {
-      data.drafts[id] = { r, helped: !!state.helped }
-      save()
-    }
-    return start(cmd === 'play')
-  }
-  if (busy) return
-  if (cmd === 'next' && state.correct) {
-    if (r === 2) return finish()
-    r++
-    return start()
-  }
-  if (view !== 'game' || state.correct) return
-  const s = state,
-    t = kind()
-  if (cmd === 'hint') {
-    s.changed = true
-    s.helped = true
-    return tell(tip(), 'tip')
-  }
-  s.bad = ''
-  s.changed = true
-  const wrong = (message = engano(k)) => {
-    s.bad = k
-    fail(message)
-  }
-  if (cmd === 'run') return t === 'repair' ? travel('walk') : testOrder()
-  if (cmd === 'demo') {
-    if (t === 'gesture' && s.gesture) {
-      data.gesture = s.gesture
-      if (s.gesture === 'clap') soundEffect('clap')
-      return success()
-    }
-    if (t === 'draw' && s.drawing) {
-      data.drawing = s.drawing
-      return success()
-    }
-    if (hasInk()) {
-      s.printed = true
-      soundEffect('foot')
-      return goOn()
-    }
-    return
-  }
-  if (cmd === 'slot') {
-    if (t === 'fix') {
-      if (!s.tested) return
-      if (s.focus < 0) {
-        s.focus = i
-        return goOn()
-      }
-      if (s.focus !== i) {
-        ;[s.picks[s.focus], s.picks[i]] = [s.picks[i], s.picks[s.focus]]
-        s.miss = -1
-        s.tested = true
-        s.phase = 0
-      }
-      s.focus = -1
-      return goOn()
-    }
-    s.focus = s.focus === i ? -1 : i
-    return goOn()
-  }
-  if (cmd === 'post') {
-    if (!s.card || hasInk()) return
-    if (s.card !== (t === 'voice' ? 'ball' : 'kite')) {
-      s.bad = s.card
-      s.card = ''
-      s.printed = false
-      return fail(engano(s.bad))
-    }
-    return success()
-  }
-  if (cmd !== 'pick' || s.used.includes(k)) return
-  s.selected = k
+  s.picked = k
   switch (t) {
     case 'bridge':
     case 'repair':
-      if (k === 'wait') {
-        s.path = 'wait'
-        return lower()
-      }
+      if (k === 'wait') return baixar()
       if (k === 'sand') {
-        s.path = 'sand'
-        s.miss = -1
-        return travel('sand')
+        Object.assign(s, { path: 'sand', miss: -1 })
+        return andar('sand', win)
       }
-      if (!s.down || k === 'swim') return wrong()
-      return travel('bridge')
+      return s.down && k !== 'swim' ? andar('bridge', win) : errar(k)
     case 'compare':
     case 'gates':
-      return travel(k)
+      return andar(k, () => {
+        if (s.used.length === 2) return win()
+        chime(true)
+        seguir()
+      })
     case 'weather':
-    case 'rain':
-      if (s.eq) return k === 'sun' ? wrong(cues.wet) : travel(k)
-      if (k !== (t === 'weather' ? 'hat' : 'umbrella')) return wrong()
+      if (k !== 'hat') return errar(k)
       s.eq = k
-      return t === 'weather' ? success() : goOn()
+      return acertar()
+    case 'rain':
+      if (s.eq) return k === 'sun' ? errar(k, cues.wet) : andar('flower', win)
+      if (k !== 'umbrella') return errar(k)
+      s.eq = k
+      return false
     case 'visit':
-      if (k !== plano()[s.phase])
-        return wrong(s.phase === 1 ? cues.waiting : s.phase === 2 ? cues.retryOpen : row()[4])
-      s.picks.push(k)
+      if (k !== PASSOS[s.phase]) return errar(k, [row()[4], cues.waiting, cues.retryOpen][s.phase])
       soundEffect(['bell', 'knock', 'foot'][s.phase++])
-      return s.phase === 3 ? success() : goOn()
+      return s.phase === 3 && acertar()
     case 'order':
-      if (s.focus >= 0) s.picks[s.focus] = k
-      else s.picks.push(k)
-      s.miss = s.focus = -1
-      s.phase = 0
-      return goOn()
+      s.picks[s.picks.indexOf(null)] = k
+      return false
     case 'gesture':
       s.gesture = k
       if (k === 'clap') soundEffect('clap')
-      return goOn()
+      return false
     case 'draw':
       s.drawing = k
-      return goOn()
+      return false
     case 'decode':
-      if (s.read) return k === 'exit' ? success() : wrong(cues.leave)
-      if (k !== s.drawing) return wrong()
+      if (s.read) return k === 'exit' ? acertar() : errar(k, cues.leave)
+      if (k !== s.drawing) return errar(k)
       s.read = true
-      return goOn()
-    case 'stamp':
-    case 'voice':
-    case 'choose':
-      if (t === 'choose' && !s.mode) {
-        if (k === 'voice') return wrong()
-        s.mode = k
-        return goOn()
-      }
-      s.printed = false
-      s.card = k
-      tell(instruction(), '', false)
-      if (t === 'voice' && initial.narracao) speak(cues[k])
-      else if (auto) speak(instruction())
-      return
+      return false
     case 'safe':
-      return k === 'picture' ? success() : wrong()
+      return k === 'picture' ? acertar() : errar(k)
     case 'lock':
-      if (k === 'picture' || k === 'ball') return wrong()
+      if (k === 'picture' || k === 'ball') return errar(k)
       s.used.push(k)
       soundEffect('knock')
-      return s.used.length === 2 ? success() : goOn()
+      return s.used.length === 2 && acertar()
     case 'ask':
-      if (k === 'stop') {
-        s.halt = true
-        return goOn()
-      }
-      return k === 'adult' ? success() : wrong()
+      if (k === 'adult') return acertar()
+      if (k !== 'stop') return errar(k)
+      s.halt = true
+      return false
+  }
+  if (t === 'choose' && !s.mode) {
+    if (k === 'voice') return errar(k)
+    s.mode = k
+    return false
+  }
+  Object.assign(s, { card: k, printed: false })
+  return false
+}
+/** Vai para a conta o que a criança fez. */
+function answer(game, round, v) {
+  switch (games[game].rounds[round].kind) {
+    case 'bridge':
+      return v.down && v.arrived ? 'wait-cross' : 'cross'
+    case 'compare':
+      return [...v.used, 'flag']
+    case 'repair':
+      return v.started && v.arrived && (v.path === 'sand' || v.down) ? 'safe' : 'cross'
+    case 'weather':
+      return v.eq
+    case 'rain':
+      return v.eq + '-' + v.picked
+    case 'gates':
+      return [...v.used, 'bia']
+    case 'visit':
+      return PASSOS.slice(0, v.phase)
+    case 'order':
+    case 'fix':
+      return v.picks
+    // O primeiro sinal é o escolhido e o outro fica de reserva.
+    case 'gesture':
+      return [v.gesture, v.gesture === 'hand' ? 'clap' : 'hand', 'show']
+    case 'draw':
+      return [v.drawing, v.drawing === 'star' ? 'leaf' : 'star', 'print']
+    case 'decode':
+      return v.read && v.picked === 'exit' ? 'match-exit' : 'stay'
+    case 'stamp':
+    case 'voice':
+      return v.card
+    case 'choose':
+      return v.mode + '-' + v.card
+    case 'lock':
+      return [...v.used, 'lock']
+    default:
+      return v.picked
   }
 }
-document.addEventListener('click', (e) => {
-  const b = e.target.closest('button[data-go],button[data-scene]')
-  if (!b || b.disabled || b.closest('[inert]')) return
-  keyboard = e.detail === 0
-  const act = b.dataset.go || b.dataset.scene
-  handle(act)
-  if (!keyboard || modal.open || busy || ['adult', 'close', 'listen'].includes(act)) return
-  const first =
-    view === 'map'
-      ? '.node[aria-current=step],.islandPlay'
-      : view === 'finish'
-        ? '.finish button'
-        : view === 'intro'
-          ? '[data-go="play"]'
-          : null
-  if (first)
-    root
-      .querySelector(view === 'map' && act === 'map' ? '.node[data-go="open:' + id + '"]' : first)
-      ?.focus()
-  else if (state.focus >= 0 && kind() === 'fix')
-    root.querySelectorAll('.stepA')[state.focus]?.focus()
+
+// ── O que este nível tem de seu na tela comum ──
+Object.assign(nivel, {
+  acao() {
+    const t = tipo()
+    if (t === 'repair' && !s.started) return { nome: label.go, icone: 'play', comando: 'go' }
+    if (t === 'order' || t === 'fix') return { nome: cues.check, icone: 'play' }
+    if (t === 'gesture' && s.gesture) return { nome: cues.showGesture, icone: 'hand' }
+    if ((t === 'draw' && s.drawing) || comTinta()) return { nome: cues.tapBoard, icone: 'hand' }
+    return s.card ? { nome: cues.send, icone: 'send' } : null
+  },
+  pergunta: perguntas,
+  testando: () => perguntas().at(-1),
+  dica,
+  acerto: () => (tipo() === 'voice' && !initial.narracao ? cues.silentWin : row()[3]),
+  // Neste nível a voz diz as figuras assim que a rodada abre.
+  decidir: () => true,
+  tocou: () => (tipo() === 'voice' && s.card ? cues[s.card] : ''),
+  leitura: () => tipo() === 'voice' && s.card && cues[s.card],
+  aoAbrir() {
+    Object.assign(s, parado())
+    s.path = s.down ? 'wait' : ''
+    s.arrived = (id === 0 || id === 1) && s.used.length > 0
+    if (say === row()[1]) say = recado()
+  },
+  comando(k, a) {
+    if (k !== 'cena' || id < 0 || fim || s.won) return false
+    act(a === 'check' ? a : 'pick:' + a)
+    return true
+  },
+  foco(antes) {
+    if (root.querySelector('[data-go="' + antes + '"]:enabled')) return null
+    return tipo() === 'order' && ready() ? '.main' : '.opcoes button:enabled'
+  },
+  demos: [
+    {
+      pecas: ['sand'],
+      cenas: [
+        () => canvas(river({}, 'compare')),
+        () => canvas(river({ used: ['sand'], arrived: true }, 'compare')),
+      ],
+      passos: [[0, 'Toque em uma figura e veja aonde ela leva!', 1]],
+    },
+    {
+      pecas: ['flower'],
+      cenas: [
+        () => canvas(garden({}, 'gates')),
+        () => canvas(garden({ used: ['flower'], arrived: true }, 'gates')),
+      ],
+      passos: [[0, 'Toque em uma figura e veja o que acontece!', 1]],
+    },
+    {
+      pecas: ['enter'],
+      cenas: [
+        () => canvas(doorway({ phase: 0 })),
+        () => canvas(house(false, false) + sign(403, 212, 'bell', 0.79) + walker(240, 317)),
+      ],
+      passos: [[0, 'Toque em uma figura e veja se ela funciona!', 1]],
+    },
+    {
+      pecas: ['clap'],
+      cenas: [
+        () => canvas(signals({}, 'gesture')),
+        () => canvas(signals({ gesture: 'clap' }, 'gesture')),
+      ],
+      passos: [[0, 'Toque em um sinal. Ele aparece para a Debinha!', 1]],
+    },
+    {
+      pecas: ['star'],
+      cenas: [
+        () => canvas(tablet({}, 'stamp')),
+        () => canvas(tablet({ card: 'star', printed: true }, 'stamp')),
+      ],
+      passos: [[0, 'Toque no desenho. Ele aparece na tela!', 1]],
+    },
+    {
+      pecas: ['star'],
+      cenas: [() => canvas(secret({}, 'lock')), () => canvas(secret({ used: ['star'] }, 'lock'))],
+      passos: [[0, 'Toque em uma figura. Ela vai para o cofre!', 1]],
+    },
+  ],
 })
-modal.addEventListener('click', (e) => {
-  if (e.target === modal && e.target.getBoundingClientRect().top > e.clientY) modal.close()
-})
-document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape' && !saving && !modal.open && view !== 'map') {
-    map()
-    root.querySelector('.node[data-go="open:' + id + '"]')?.focus()
-  }
-})
-map()
+
+comecar()

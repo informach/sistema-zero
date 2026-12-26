@@ -144,6 +144,7 @@ for (const faixa of FAIXAS)
 for (const [faixa, nivel] of [
   ['faisca', 'basico'],
   ['faisca', 'intermediario'],
+  ['faisca', 'avancado'],
   ['explorador', 'basico'],
   ['explorador', 'intermediario'],
   ['explorador', 'avancado'],
@@ -161,7 +162,7 @@ for (const [faixa, nivel] of [
     expect(t.enviadas.at(-1)?.texts?.every((x) => t.falas.has(x))).toBe(true)
     // "Continuar jogando" fecha a janela e a rodada segue aberta.
     t.page.querySelector<HTMLButtonElement>('dialog .kz-botao[data-go="close"]')?.click()
-    expect([janela(), !!t.botao('check')]).toEqual(['', true])
+    expect([janela(), !!t.botao('hint')]).toEqual(['', true])
     expect(await sairDoJogo(t)).toBe(true)
     expect(t.enviadas.at(-1)?.type).toBe('mapa')
   })

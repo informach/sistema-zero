@@ -1,7 +1,6 @@
 import { expect, spyOn, test } from 'bun:test'
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
-import { runInNewContext } from 'node:vm'
 import {
   type ActivityPlayerView,
   RecordActivityInteractionCommandSchema,
@@ -24,7 +23,6 @@ import {
   ordemDosJogos,
   titulos,
 } from '../src/components/kids/computacao/catalogo'
-import { roteiroDaTela } from '../src/components/kids/computacao/tela'
 import { conectar, resposta } from '../src/components/kids/computacao/tentativas'
 import { PLAYER_IDS as ids, playerView } from './fixtures/activity-player-view'
 import { abrirRodada, abrirTela, sairDoJogo } from './support/computacao-tela'
@@ -390,7 +388,7 @@ test('recupera o convite do servidor sem depender da ordem das variantes ou dos 
 })
 
 test('as seis paradas abrem no convite, passam à rodada e voltam ao mapa, sem voz', async () => {
-  for (const nivel of ['basico', 'intermediario'] as const) {
+  for (const nivel of ['basico', 'intermediario', 'avancado'] as const) {
     const tela = abrirTela('faisca', nivel, { narracao: false })
     const texto = (onde: string) => tela.page.querySelector(onde)?.textContent
     await tela.esperar()
@@ -431,56 +429,70 @@ test('a rodada começada volta como estava, também com o rascunho da versão an
     [5, 0, { card: 'pipa' }, { card: '' }],
     [5, 2, { picks: ['bell', 'foot'] }, { picks: ['bell', null] }],
   ]
-  for (const [nivel, casos] of Object.entries({ basico, intermediario }))
+  const avancado: Caso[] = [
+    [0, 0, { down: true }, { down: true, path: 'wait' }],
+    [0, 1, { used: ['sand', 'bridge'] }, { used: ['sand'], arrived: true }],
+    [0, 2, { down: true }, { started: false, down: false }],
+    [2, 1, { picks: ['bell', 'close'] }, { picks: ['bell', null, null], miss: -1 }],
+    [2, 1, { picks: ['bell', 'enter', 'wait'], miss: 1 }, { miss: 1, phase: 1 }],
+    [2, 2, { picks: ['bell'], tested: true }, { picks: ['bell', 'enter', 'wait', 'close'] }],
+    [3, 1, { gesture: 'clap', drawing: 'sun' }, { gesture: 'hand', drawing: '' }],
+    [4, 2, { card: 'kite', printed: true }, { mode: '', card: '' }],
+    [5, 1, { used: ['ball', 'name'] }, { used: ['name'] }],
+  ]
+  for (const [nivel, casos] of Object.entries({ basico, intermediario, avancado }))
     for (const [jogo, r, guardada, esperada] of casos)
       for (const draft of [
         { r, ...guardada },
         { r, s: guardada },
       ]) {
         const inicio = { stars: r, drafts: { [jogo]: draft } }
-        const tela = abrirTela('faisca', nivel as 'basico' | 'intermediario', inicio)
+        const tela = abrirTela('faisca', nivel as 'basico' | 'intermediario' | 'avancado', inicio)
         await abrirRodada(tela, 'faisca', jogo)
         expect(JSON.parse(String(tela.correr('JSON.stringify(s)')))).toMatchObject(esperada)
       }
 })
 
-// O mesmo documento isolado da biblioteca, sem solicitar mídia nem acessar a conta.
-const scriptsDoAvancado = () =>
-  ['../computacao-comum/fala.js', 'antigo.js', 'avancado/jogos.js']
-    .map((file) =>
-      readFileSync(resolve(import.meta.dirname, '../public/computacao-faisca', file), 'utf8'),
+// Os scripts dividem o mesmo escopo: uma função repetida troca a da tela comum sem avisar.
+test('nenhum nome se repete entre a tela comum e os jogos da Faísca', () => {
+  for (const nivel of ['', 'intermediario/', 'avancado/']) {
+    const nomes = [
+      'computacao-comum/fala.js',
+      'computacao-comum/tela.js',
+      'computacao-comum/rodadas.js',
+      'computacao-faisca/ilhas.js',
+      `computacao-faisca/${nivel}jogos.js`,
+    ].flatMap((arquivo) =>
+      [
+        ...readFileSync(resolve(import.meta.dirname, '../public', arquivo), 'utf8').matchAll(
+          /^(?:async )?(?:function|const|let|class) ([\w$]+)/gm,
+        ),
+      ].map(([, nome]) => nome),
     )
-    .join('\n')
-
-test('as seis paradas do avançado abrem e voltam ao mapa com o código comum e a voz desativada', () => {
-  const page = document.implementation.createHTMLDocument()
-  page.body.innerHTML = '<main></main><dialog></dialog>'
-  const messages: string[] = []
-  const play = runInNewContext(`${scriptsDoAvancado()}\nhandle`, {
-    document: page,
-    window: { scrollTo() {} },
-    // A demonstração da abertura espera o relógio: aqui ele não anda.
-    setTimeout: () => 0,
-    roteiro: roteiroDaTela(caminhos, 'avancado'),
-    icons: {},
-    images: {},
-    port: {
-      postMessage(m: { type: string }) {
-        messages.push(m.type)
-      },
-    },
-    initial: { stars: [0, 0, 0, 0, 0, 0], drafts: {}, last: 0, storage: true, narracao: false },
-  })
-  for (const [i, game] of caminhos.games.entries()) {
-    play(`open:${i}`)
-    expect(page.querySelector('h1')?.textContent).toContain(game.t)
-    play('play')
-    expect(page.querySelector('.bubble')?.textContent).toBe(String(game.rounds[0]?.[1]))
-    play('map')
-    expect(page.querySelectorAll('.node')).toHaveLength(6)
+    expect(nomes.length).toBeGreaterThan(50)
+    expect(nomes.filter((nome, i) => nomes.indexOf(nome) !== i)).toEqual([])
   }
-  expect(messages).not.toContain('narrate')
-  expect(messages).not.toContain('submit')
+})
+
+test('sair no meio do teste e continuar devolve a montagem', async () => {
+  const montagens = [
+    ['basico', 0, 1, ['pick:battery', 'pick:press']],
+    ['intermediario', 0, 0, ['pick:foot', 'pick:clap']],
+    ['avancado', 2, 1, ['pick:bell', 'pick:enter', 'pick:wait']],
+  ] as const
+  for (const [nivel, jogo, stars, passos] of montagens) {
+    const tela = abrirTela('faisca', nivel, { stars, narracao: false })
+    await abrirRodada(tela, 'faisca', jogo)
+    const palco = () => tela.page.querySelector('main .arena .lado')?.innerHTML
+    for (const passo of passos) tela.botao(passo)?.click()
+    const montado = palco()
+    tela.botao('check')?.click()
+    expect(palco()).not.toBe(montado)
+    tela.botao('map')?.click()
+    tela.page.querySelector<HTMLButtonElement>('dialog .kz-botao[data-go="close"]')?.click()
+    await tela.esperar()
+    expect(palco()).toBe(montado)
+  }
 })
 
 test('a retomada da pausa preserva a escolha e não decide por quem ainda não escolheu', async () => {

@@ -295,7 +295,6 @@ function picnic(open, card, ok) {
         : g(193, 95, 2.1, symbol('box')))
   )
 }
-const canvas = (body) => svg('0 0 600 360', body, 'painting')
 function farArt() {
   return (
     meadow() +
@@ -548,8 +547,6 @@ function alvo() {
 const guia = (onde) => (alvo() === onde ? ' guia' : '')
 
 // ── O palco ──
-const pintura = (desenho, nome) =>
-  '<div role="img" aria-label="' + nome + '">' + canvas(desenho) + '</div>'
 const escolher = (...ks) =>
   opcoes(
     ks.map((k) => peca(k, s.won && s.picked === k ? 'used' : '')),
@@ -1096,6 +1093,7 @@ Object.assign(nivel, {
   },
   leitura: () => tipo() === 'send' && !s.won && cues.listenCard,
   aoAbrir() {
+    Object.assign(s, parado())
     // No envio, a pergunta depende do convite que a criança guardou. Na pausa já escolhida, quem
     // volta precisa saber o que fazer.
     if (say === row()[1] || s.pause) say = recado()

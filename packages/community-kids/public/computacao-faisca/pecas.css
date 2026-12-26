@@ -38,7 +38,8 @@
 .mesa.so {
   grid-template-columns: minmax(0, 1fr);
 }
-.cena > svg {
+.cena > svg,
+.painting {
   display: block;
   width: 100%;
   height: auto;
@@ -154,7 +155,7 @@
   border: 3px solid var(--kz-azul);
   background: var(--sz-card);
 }
-span.vaga.feita {
+.vaga.feita {
   border-color: var(--kz-verde);
   background: var(--kz-certo-suave);
 }
