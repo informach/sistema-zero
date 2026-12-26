@@ -18,6 +18,7 @@ import {
   supportsPythonSpriteDrawEvidence,
 } from '@sistemazero/core/studio/python-runtime-features'
 import {
+  type BridgeHostSink,
   createHostBridge,
   type HostBridge,
   observeBridgePromise,
@@ -185,6 +186,12 @@ export function preparePythonFrameSession(options: {
   let multiplayer: LocalMultiplayerExecution | undefined
   let roomPort: MessagePort | undefined
   let roomBridge: HostBridge | undefined
+  /**
+   * O quadro soltou a participação por conta própria (a ponte acabou com `disposed` antes de a
+   * execução ser revogada deste lado). Ele só faz isso ao falhar ou parar, e diz qual dos dois no
+   * canal da execução, que é outra porta: o fechamento da ponte pode chegar antes da frase.
+   */
+  let participationReleased = false
   let bootBroker: ReturnType<typeof createPythonBootResourceBroker> | undefined
   let audio: ReturnType<typeof createPythonAudioService> | undefined
   let pendingAudio: string | undefined
@@ -519,6 +526,11 @@ export function preparePythonFrameSession(options: {
         return
       }
       const payload = message.event
+      // O quadro que soltou a partida e parou sem dizer por quê: o mesmo aviso de sempre.
+      if (participationReleased && payload.type === 'state' && payload.state === 'stopped') {
+        fail('Esta participação na partida foi encerrada.')
+        return
+      }
       if (payload.type === 'state') state = payload.state
       if (payload.type === 'input-request') inputId = payload.requestId
       if (payload.type === 'failed') {
@@ -623,11 +635,22 @@ export function preparePythonFrameSession(options: {
           const room = new MessageChannel()
           const sandboxRoomPort = room.port2
           roomPort = sandboxRoomPort
+          const execution = multiplayer
+          const sink = execution.sink
           const bridge = await createHostBridge({
             port: room.port1,
-            context: multiplayer.context,
-            rules: multiplayer.rules,
-            sink: multiplayer.sink,
+            context: execution.context,
+            rules: execution.rules,
+            sink: Object.freeze<BridgeHostSink>({
+              sendInput: (intent, signal) => sink.sendInput(intent, signal),
+              sendAction: (intent, signal) => sink.sendAction(intent, signal),
+              leave(reason, signal) {
+                // Revogada daqui (sala, parada, recomeço), a execução já abortou antes de a ponte
+                // acabar; com o sinal vivo, quem acabou a ponte foi o quadro.
+                if (reason === 'disposed' && !execution.signal.aborted) participationReleased = true
+                return sink.leave(reason, signal)
+              },
+            }),
             signal: bootSignal,
           })
           roomBridge = bridge
@@ -643,7 +666,9 @@ export function preparePythonFrameSession(options: {
           void observeBridgePromise(
             multiplayer.closed,
             () => {
-              if (active && !closed) fail('Esta participação na partida foi encerrada.')
+              // Solta pelo quadro: a falha (com a frase do motor) ou a parada dele decide.
+              if (active && !closed && !participationReleased)
+                fail('Esta participação na partida foi encerrada.')
             },
             (error) => {
               if (active && !closed)

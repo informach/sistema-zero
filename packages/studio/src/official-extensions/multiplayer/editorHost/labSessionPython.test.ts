@@ -86,6 +86,14 @@ function fakeExecution(slot: PlayerSlot, live: Set<FakeExecution>, rulesHash = R
     context: { rulesHash, nonce: crypto.randomUUID() },
     signal: controller.signal,
     closed,
+    // Como a execução local: o fim da ponte (a tela soltou a partida) revoga a participação.
+    sink: {
+      sendInput() {},
+      async sendAction() {},
+      async leave(reason: string) {
+        execution.revoke(reason)
+      },
+    },
     attach() {},
     revoke(reason: string) {
       if (controller.signal.aborted) return
@@ -301,6 +309,64 @@ describe('laboratório do Multiplayer: Turtle nas quatro telas', () => {
     expect(h.session.state.problem?.code).toBe('python-screen')
     expect(h.session.state.problem?.detail).toContain('Jogador 3')
     expect(h.live.size).toBe(0)
+  })
+
+  test('a tela que solta a partida antes da frase: a frase da tela é o motivo, não o fechamento', async () => {
+    // A perda do WebGL do Raylib: a tela fecha a ponte (`disposed`) e manda a frase pelo canal da
+    // execução, outra porta; o fechamento chega primeiro e não pode virar o motivo.
+    const screens = new Map<PlayerSlot, LocalMultiplayerExecution>()
+    const reports = new Map<PlayerSlot, (error: unknown) => void>()
+    const h = pythonHarness({
+      run: (slot, admission, report) => {
+        reports.set(slot, report)
+        void (async () => {
+          const prepared = await admission.prepare(
+            { projectId: 'turtle-lab', revision: REVISION } as never,
+            { revision: REVISION } as never,
+            admission.signal,
+          )
+          screens.set(slot, prepared.execution)
+          prepared.execution.attach({} as never)
+        })().catch(report)
+      },
+    })
+    await h.session.start()
+    expect(h.session.state.phase).toBe('playing')
+    await screens.get(1)!.sink.leave('disposed', new AbortController().signal)
+    await Bun.sleep(0)
+    await Bun.sleep(0)
+    reports.get(1)!(new Error('A placa de vídeo perdeu o desenho do jogo. Rode o jogo de novo.'))
+    await Bun.sleep(0)
+    await Bun.sleep(0)
+    expect(h.session.state.phase).toBe('failed')
+    expect(h.session.state.problem?.detail).toBe(
+      'Jogador 1: Error: A placa de vídeo perdeu o desenho do jogo. Rode o jogo de novo.',
+    )
+  })
+
+  test('a execução revogada deste lado com `disposed` ainda para a partida com o motivo', async () => {
+    const screens = new Map<PlayerSlot, LocalMultiplayerExecution>()
+    const h = pythonHarness({
+      run: (slot, admission, report) => {
+        void (async () => {
+          const prepared = await admission.prepare(
+            { projectId: 'turtle-lab', revision: REVISION } as never,
+            { revision: REVISION } as never,
+            admission.signal,
+          )
+          screens.set(slot, prepared.execution)
+          prepared.execution.attach({} as never)
+        })().catch(report)
+      },
+    })
+    await h.session.start()
+    // A execução aborta antes de a ponte acabar (o acesso ao ambiente mudou, a sessão parou).
+    await screens.get(2)!.close('disposed')
+    await screens.get(2)!.sink.leave('disposed', new AbortController().signal)
+    await Bun.sleep(0)
+    await Bun.sleep(0)
+    expect(h.session.state.phase).toBe('failed')
+    expect(h.session.state.problem?.detail).toBe('Jogador 2: disposed')
   })
 
   test('a tela que encerra porque o recomeço revogou a execução não derruba a partida nova', async () => {
