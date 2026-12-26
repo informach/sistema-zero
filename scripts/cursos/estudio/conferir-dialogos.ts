@@ -33,7 +33,7 @@ for (const row of rows) {
   const clip = project.motion.animations.find((a: { id: string }) => a.id === board.animationId)
   const elenco = board.guests ?? []
   const receita = JSON.parse(read(row.file))
-  const previstos = receita.dialogos ?? []
+  const previstos = (receita.dialogos ?? []).filter((d: { regravacao?: boolean }) => !d.regravacao)
   const falantes = elenco
     .flatMap((g: { actor: string; lines: unknown[] }) => g.lines.map(() => g.actor))
     .sort()

@@ -2647,7 +2647,7 @@
     {
       "clipe": "olitef-explorador-fundamentos-a08-p01",
       "aula": 8,
-      "duracaoEstimadaS": 72,
+      "duracaoEstimadaS": 82,
       "elenco": ["helena", "debinha-crianca"],
       "cenario": "loja-calendario",
       "objetos": [
@@ -2849,7 +2849,7 @@
     {
       "clipe": "olitef-explorador-fundamentos-a08-p02",
       "aula": 8,
-      "duracaoEstimadaS": 61,
+      "duracaoEstimadaS": 82,
       "elenco": ["helena", "dede-crianca", "zappy"],
       "cenario": "feira-frutas",
       "objetos": [
@@ -3036,7 +3036,7 @@
           "ancora": "Agora é a sua vez!",
           "alvo": "etiqueta",
           "mecanismo": "troca de estado",
-          "detalhe": "A barraca volta ao começo, com a etiqueta 2 e a seta de avançar para hoje."
+          "detalhe": "Na tabela da bicicleta, indicar a segunda e a terceira semanas. Na feira, destacar Hoje. Por fim, apontar um cartão e a região dos nomes."
         },
         {
           "ancora": "Agora é a sua vez!",
@@ -3045,7 +3045,7 @@
           "expressao": "satisfeita"
         }
       ],
-      "terminaEm": "A barraca com a etiqueta 2, as dez fichas e a seta de avançar."
+      "terminaEm": "Os cartões de pagamento e os três nomes, sem mostrar a resposta."
     },
     {
       "clipe": "olitef-explorador-fundamentos-a09-p01",
