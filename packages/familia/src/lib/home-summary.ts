@@ -76,7 +76,7 @@ export function cursoFrase(course: {
   if (course.hasNextLesson) return 'Seu curso continua de onde você parou.'
   if (course.courseCount === 1) return 'Seu curso está disponível para você estudar no seu ritmo.'
   return course.courseCount > 0
-    ? 'Escolha um curso para continuar de onde parou.'
+    ? 'Escolha um dos seus cursos para começar.'
     : 'Encontre cursos para estudar no seu ritmo em Aprender.'
 }
 

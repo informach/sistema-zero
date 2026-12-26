@@ -121,9 +121,33 @@ export function Inicio({
         {home.diretorioFalhou ? (
           <FalhaParcial parte="os perfis da sua família" />
         ) : !home.temCrianca && viewerId && home.boasVindas === 'me_and_child_now' ? (
-          <FamilySubscribeSetup viewerId={viewerId} trial>
-            <SemanaEmFamilia viewerId={viewerId} perfis={[]} convidar={resumo.decisions === 0} />
-          </FamilySubscribeSetup>
+          home.vagaParaCrianca ? (
+            <section
+              className="sz-card flex flex-wrap items-center justify-between gap-4 p-5"
+              aria-labelledby="adicionar-agora"
+            >
+              <div className="min-w-0 flex-1 basis-72">
+                <h2 className="sz-h2" id="adicionar-agora">
+                  Sua família no Kids
+                </h2>
+                <p className="mt-1 text-muted-foreground">
+                  Você tem vaga para cadastrar uma criança. Cada uma terá o próprio perfil e você
+                  acompanha o progresso em Minha família.
+                </p>
+              </div>
+              <Link
+                className="sz-btn max-sm:w-full"
+                prefetch={false}
+                href={FAMILIA_ROUTES.novaCrianca}
+              >
+                Adicionar uma criança
+              </Link>
+            </section>
+          ) : (
+            <FamilySubscribeSetup viewerId={viewerId} trial>
+              <SemanaEmFamilia viewerId={viewerId} perfis={[]} convidar={resumo.decisions === 0} />
+            </FamilySubscribeSetup>
+          )
         ) : home.children.length ? (
           <SemanaEmFamilia
             viewerId={viewerId}
@@ -169,7 +193,10 @@ function Curso({
   return (
     <ProximoCurso
       capas={proximosCursos(home)}
-      avulso={home.nextCourse?.accessReason === 'direct-purchase'}
+      avulso={
+        home.myCourses.length > 0 &&
+        home.myCourses.every((item) => item.accessReason === 'direct-purchase')
+      }
     />
   )
 }
@@ -297,7 +324,9 @@ function SemCrianca({ home, now, viewerId }: { home: HomeData; now: Date; viewer
         <div className="flex flex-col gap-5 max-md:gap-4">
           <RecadosCard recados={home.recados} now={now} />
           {home.mural ? <MuralCard mural={home.mural} now={now} /> : null}
-          {home.vagaParaCrianca && home.boasVindas !== 'child_later' ? (
+          {home.vagaParaCrianca &&
+          !home.diretorioFalhou &&
+          (home.boasVindas === 'just_me' || !home.boasVindas) ? (
             <VagaParaCrianca key={viewerId} viewerId={viewerId} />
           ) : null}
           <RitmoLinha rhythm={home.rhythm} />

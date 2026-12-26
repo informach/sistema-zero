@@ -251,9 +251,12 @@ export function linhaDaVaga(vaga: VagaDaFamilia): LinhaDaVaga {
     }
   const max = allowance.maxProfiles
   const plano = `Seu plano tem ${max} ${max === 1 ? 'perfil' : 'perfis'}. Você usa ${usados}.`
-  return usados < max
-    ? { texto: `${plano} Ainda cabe mais uma criança.`, falhou: false, temVaga: true }
-    : { texto: `${plano} ${PRECO_DA_CRIANCA_EXTRA}`, falhou: false, temVaga: false }
+  const vagas = max - usados
+  if (vagas <= 0)
+    return { texto: `${plano} ${PRECO_DA_CRIANCA_EXTRA}`, falhou: false, temVaga: false }
+  const disponiveis =
+    vagas === 1 ? 'Ainda cabe mais uma criança.' : `Ainda cabem mais ${vagas} crianças.`
+  return { texto: `${plano} ${disponiveis}`, falhou: false, temVaga: true }
 }
 
 const O_QUE_FAZ: Readonly<Record<ProfileGuardianPermission, string>> = {

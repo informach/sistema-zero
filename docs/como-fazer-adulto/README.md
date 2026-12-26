@@ -1,5 +1,9 @@
 # Como fazer: a biblioteca de ajuda da comunidade adulta
 
+## Preparação para o Família
+
+A fonte tem 68 tutoriais. As instruções de acesso, cursos, assinatura e ajuda seguem as telas da Família. O novo guia `primeiros-minha-familia` cobre o cadastro imediato ou posterior, o aparelho e o acompanhamento por perfil. Publicar após comparar as revisões do Admin e conferir os links na área autenticada. Os registros abaixo descrevem as publicações anteriores.
+
 ## Publicação de 20/12/2026
 
 O [operador de staging](https://github.com/informach/sistema-zero/actions/runs/50605813573) publicou os 13 tutoriais revisados deste aplicativo. Conferiu os endereços e as revisões do Admin antes da alteração e releu o conteúdo publicado. Os demais tutoriais já correspondiam à fonte. Veja a [conferência do catálogo](../qa/2026-12-20-catalogos-kids-familia.md).
@@ -9,13 +13,13 @@ O [operador de staging](https://github.com/informach/sistema-zero/actions/runs/5
 Os 67 endereços de tutoriais responderam em staging. A revisão na fonte atualiza 13 tutoriais, preserva os endereços e retira imagens desatualizadas dos passos alterados. Validar o lote antes de publicar no Admin e conferir depois o texto pelo perfil de destino. Uma página que abre pode servir uma revisão anterior. As seções datadas abaixo registram lotes anteriores.
 
 `como-fazer.json` é o conteúdo da biblioteca **Como fazer** da comunidade adulta
-(`packages/familia`, páginas `/ajuda` e `/como-fazer`): **8 coleções e 67 tutoriais** curtos, por
+(`packages/familia`, páginas `/ajuda` e `/como-fazer`): **8 coleções e 68 tutoriais** curtos, por
 tarefa, em português do Brasil. O lote segue a prancha aprovada (Canvas "Comunidade adulta · direção
 de arte", quadros Como fazer e Tutorial).
 
 | Posição | Coleção | Tutoriais |
 | --- | --- | --- |
-| 0 | `primeiros-passos` · Primeiros passos | 7 |
+| 0 | `primeiros-passos` · Primeiros passos | 8 |
 | 1 | `aulas` · Aulas e cursos | 10 |
 | 2 | `estudio` · Estúdio | 10 |
 | 3 | `pinta` · Pinta | 7 |
@@ -72,7 +76,7 @@ Roda o mesmo validador que o members usa ao publicar (`validateHelpCollection`,
 passos e o vocabulário adulto nos textos que a pessoa lê: os rótulos antigos de navegação e a
 concordância errada da troca de nomes (`palavras-da-escola.ts`, a mesma régua das aulas e do Kids),
 "professor(a)", "IA" solta, "toque/aperte em" num botão, "Mostra", "senhor", "senhora", "vovó",
-"vovô", "idoso" e "criança". As `keywords` ficam de fora, porque a busca precisa achar o que a
+"vovô", "idoso" e o tratamento do leitor como criança. A ajuda pode mencionar a criança quando explica ao adulto como cuidar do perfil. As `keywords` ficam de fora, porque a busca precisa achar o que a
 pessoa digita ("professor", "seção", "IA"). Sai com código 1 se algo reprovar.
 
 As sugestões do `helpEditorialWarnings` não bloqueiam. Hoje aparecem quatro, e todas são esperadas:

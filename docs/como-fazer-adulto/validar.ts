@@ -5,7 +5,7 @@
  * - o formato que o Importar do admin aceita (`HelpImportBody`, sem campo a mais);
  * - a coleção de cada tutorial existe, as posições não se repetem;
  * - slugs únicos, `related` e links `[..](/como-fazer/<slug>)` do corpo apontam para tutoriais do lote;
- * - exatamente 64 tutoriais em 8 coleções, cada coleção com pelo menos 3 tutoriais;
+ * - exatamente 68 tutoriais em 8 coleções, cada coleção com pelo menos 3 tutoriais;
  * - de 3 a 6 passos por tutorial (régua editorial deste lote);
  * - a linguagem comum (ver `vocabularioAdulto` abaixo).
  *
@@ -29,7 +29,7 @@ import {
 } from '../aulas-interativas-tecnico/qa/palavras-da-escola'
 
 /** Tamanho do lote combinado no plano da biblioteca adulta (mude aqui se o lote crescer). */
-const TOTAL_DE_TUTORIAIS = 67
+const TOTAL_DE_TUTORIAIS = 68
 const TOTAL_DE_COLECOES = 8
 const MINIMO_POR_COLECAO = 3
 const PASSOS_MIN = 3
@@ -67,7 +67,7 @@ const CHAVES_PASSO = new Set(['id', 'title', 'body', 'imageUrl', 'imageAlt'])
  * - botão é "clique em": "toque/aperte em **Botão**" reprova;
  * - "Mostra" com maiúscula é o nome antigo do Mural dos Criadores (o verbo "mostra" passa);
  * - nada de tratamento que infantiliza ou envelhece (senhor, senhora, vovó, vovô, idoso);
- * - "criança": a ajuda adulta fala com o dono da conta.
+ * - o leitor é o adulto. A criança pode ser mencionada em orientações para o responsável.
  * Ficam de fora as `keywords` (a busca precisa achar "mostra", "professor", "seção" e "IA", que a
  * pessoa digita por costume ou porque leu numa tela compartilhada) e o endereço dos links (é slug).
  * "Seção" e "missão" não reprovam: o contador da aula ainda diz "Seção 2 de 5" e "Missões" é o
@@ -108,7 +108,10 @@ const PALAVRAS_PROIBIDAS: ReadonlyArray<{ padrao: RegExp; motivo: string }> = [
   { padrao: palavra('senhor(?:a|es|as)?'), motivo: 'tratamento que envelhece: use "você"' },
   { padrao: palavra('vov[óô]s?'), motivo: 'tratamento que infantiliza ou envelhece' },
   { padrao: palavra('idos[oa]s?'), motivo: 'a régua de leitura não é um rótulo para o leitor' },
-  { padrao: palavra('crianças?'), motivo: 'a ajuda adulta fala com o dono da conta' },
+  {
+    padrao: /(?:^|[.!?]\s+)(?:olá,?\s+)?crianças?[,!]/giu,
+    motivo: 'a ajuda adulta fala com o dono da conta',
+  },
 ]
 const ENDERECO_DO_LINK = /\]\([^)]*\)/g
 

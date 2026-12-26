@@ -247,17 +247,18 @@ export function WelcomeClient({
       aria-labelledby={`${ids}-title`}
     >
       <div className="flex flex-col gap-2">
-        <span className="sz-kicker">Primeiro acesso</span>
+        <span className="sz-kicker">
+          {identity?.nickname ? 'Suas preferências' : 'Primeiro acesso'}
+        </span>
         <h1 id={`${ids}-title`} className="sz-h1">
-          Boas-vindas!
+          {identity?.nickname ? 'Seu Início' : 'Boas-vindas!'}
         </h1>
         <p className="sz-lead m-0">Três coisas e a sua área fica do seu jeito.</p>
       </div>
 
       <Passo numero={1} titulo="Como você se chama" tituloId={`${ids}-voce`}>
         <p className="m-0 text-muted-foreground text-xs">
-          Seu nome completo fica guardado e só aparece no certificado. Na comunidade, aparece o
-          apelido.
+          Use o nome que deve aparecer no certificado. Na comunidade, aparece o apelido.
         </p>
         <div className="grid gap-4 sm:grid-cols-2">
           <Field id={`${ids}-firstName`} label="Nome" error={errors.firstName}>
@@ -340,7 +341,8 @@ export function WelcomeClient({
         grupo
       >
         <p id={`${ids}-proposito-dica`} className="m-0 text-muted-foreground text-xs">
-          Marque quantas quiser. O seu Início começa pelo que você escolher.
+          Marque quantas quiser. Você pode estudar sem cadastrar uma criança e mudar de ideia
+          depois.
         </p>
         <div className="grid gap-3.5 md:grid-cols-3">
           {PURPOSES.map(({ value, icon: Icon, label, text, parte }) => {
@@ -442,7 +444,7 @@ export function WelcomeClient({
             aria-busy={busy || undefined}
             className="sz-btn min-h-[3rem] px-7 text-[1.05rem] max-sm:w-full"
           >
-            Começar
+            {identity?.nickname ? 'Salvar alterações' : 'Começar'}
           </button>
         </div>
       </div>
@@ -467,7 +469,7 @@ function Passo({
 }) {
   const conteudo = (
     <>
-      <h2 id={tituloId} className="sz-h2">
+      <h2 id={tituloId} className="sz-h2 max-sm:pl-12">
         <span className="sr-only">Passo {numero}: </span>
         {titulo}
       </h2>
@@ -477,11 +479,11 @@ function Passo({
   return (
     <section
       aria-labelledby={tituloId}
-      className="sz-card grid grid-cols-[2.2rem_minmax(0,1fr)] gap-3.5 p-5 sm:grid-cols-[2.45rem_minmax(0,1fr)] sm:gap-5 sm:p-7"
+      className="sz-card relative grid grid-cols-[minmax(0,1fr)] gap-3.5 p-4 sm:grid-cols-[2.45rem_minmax(0,1fr)] sm:gap-5 sm:p-7"
     >
       <span
         aria-hidden="true"
-        className="grid size-9 place-items-center rounded-full bg-(--parte-conta) font-black text-(--pen-cartao) sm:size-10"
+        className="grid size-9 place-items-center rounded-full bg-(--parte-conta) max-sm:absolute max-sm:top-4 max-sm:left-4 font-black text-(--pen-cartao) sm:size-10"
       >
         {numero}
       </span>

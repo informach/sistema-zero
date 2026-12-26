@@ -61,9 +61,7 @@ export function ComprasView({
           </span>
         </nav>
         <h1 className="sz-h1">Compras e assinatura</h1>
-        <p className="sz-lead">
-          O que a família contratou, de onde vem a vaga de cada criança e tudo o que já foi pago.
-        </p>
+        <p className="sz-lead">Consulte seus pagamentos, cursos avulsos e assinaturas.</p>
       </header>
       <SubscriptionsSection
         criancas={criancas}

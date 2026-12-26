@@ -138,6 +138,10 @@ describe('a linha "Adicionar uma criança"', () => {
       allowance: { kind: 'limited', maxProfiles: 2 },
       usados: 1,
     })
+    expect(
+      linhaDaVaga({ kind: 'plano', allowance: { kind: 'limited', maxProfiles: 4 }, usados: 1 })
+        .texto,
+    ).toContain('Ainda cabem mais 3 crianças.')
     expect(cabe.texto).toBe('Seu plano tem 2 perfis. Você usa 1. Ainda cabe mais uma criança.')
     expect(
       linhaDaVaga({ kind: 'plano', allowance: { kind: 'unavailable' }, usados: 0 }).falhou,

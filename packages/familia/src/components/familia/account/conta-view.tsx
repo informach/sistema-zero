@@ -154,13 +154,16 @@ export function ContaView({
                       {voce.escolhidas.map((item, index) => (
                         <li
                           key={item.purpose}
-                          className="sz-tag sz-tag-marinho min-h-7 text-[0.85rem]"
+                          className="sz-tag sz-tag-marinho min-h-7 max-w-full whitespace-normal text-[0.85rem] [overflow-wrap:anywhere]"
                         >
                           {voce.emOrdem ? `${index + 1} · ${item.rotulo}` : item.rotulo}
                         </li>
                       ))}
                       {voce.outras.map((item) => (
-                        <li key={item.purpose} className="sz-tag min-h-7 text-[0.85rem]">
+                        <li
+                          key={item.purpose}
+                          className="sz-tag min-h-7 max-w-full whitespace-normal text-[0.85rem] [overflow-wrap:anywhere]"
+                        >
                           <span className="sr-only">Não escolhida: </span>
                           {item.rotulo}
                         </li>

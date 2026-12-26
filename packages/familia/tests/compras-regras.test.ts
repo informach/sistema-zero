@@ -112,7 +112,6 @@ describe('Compras: histórico, vagas e extras', () => {
       null,
       'subscription',
       'course',
-      'library',
     ])
     expect(enderecoDoHistorico({ limit: 20, offset: 0, kind: null, familia: false })).toBe(
       '/api/payments/my?limit=20&offset=0',

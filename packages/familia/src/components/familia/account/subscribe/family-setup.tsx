@@ -167,12 +167,16 @@ function SetupSession({
           ) : (
             <p>
               {trial
-                ? 'Prepare o vínculo da sua família para conferir se vocês podem experimentar o Kids por 7 dias. Isso não inicia o prazo nem gera cobrança.'
+                ? 'Confirme o vínculo da sua família para consultar as vagas disponíveis no Kids. Essa etapa não cadastra crianças, não inicia um período de teste e não gera cobrança.'
                 : 'Antes de comprar, prepare o vínculo da sua família. Isso não assina nem cobra nada, e não cadastra crianças.'}
             </p>
           )}
           {(state.kind === 'ready' && state.view.state === 'absent') || attempted ? (
-            <Button disabled={busy} onClick={() => void prepare()}>
+            <Button
+              className="sz-btn self-start max-sm:w-full"
+              disabled={busy}
+              onClick={() => void prepare()}
+            >
               {busy ? 'Conferindo…' : attempted ? 'Conferir preparação' : 'Preparar minha família'}
             </Button>
           ) : null}

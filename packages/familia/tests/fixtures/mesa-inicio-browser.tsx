@@ -308,6 +308,15 @@ const VARIACOES: Record<string, () => HomeData> = {
       savedCourses: lido([]),
     })
   },
+  agora: () =>
+    base({
+      children: [],
+      temCrianca: false,
+      decisions: SEM_DECISAO,
+      boasVindas: 'me_and_child_now',
+      propositos: ['acompanhar'],
+      vagaParaCrianca: true,
+    }),
   adiar: () =>
     base({
       children: [],
