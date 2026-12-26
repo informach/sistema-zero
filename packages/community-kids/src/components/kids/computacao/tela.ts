@@ -28,6 +28,15 @@ export function roteiroDaTela<T extends object>(roteiro: T, nivel: Nivel) {
   return { ...roteiro, title, label }
 }
 
+/**
+ * Retratos de quem aparece nos jogos, na idade da faixa (`/ilustra/cenas/rosto-<arquivo>.webp`).
+ * O jogo lê pelo primeiro nome do arquivo: `images.debinha`.
+ */
+export const ROSTOS: Partial<Record<Nivel, readonly string[]>> = {
+  'arquiteto-basico': ['debinha-arquiteto', 'dede-arquiteto', 'julio'],
+  'visionario-intermediario': ['debinha-visionario', 'dede-visionario', 'helena'],
+}
+
 // Como nos mapas de Matemática, o pai lê os recursos locais. O iframe mantém
 // origem opaca e recebe somente os dados dos jogos e uma porta privada.
 export async function carregarTela(signal: AbortSignal, nivel: Nivel = 'basico') {
@@ -123,6 +132,10 @@ export async function carregarTela(signal: AbortSignal, nivel: Nivel = 'basico')
               ['dedeInteiro', '/ilustra/dede-flat.webp'] satisfies [string, string],
             ]
           : []),
+        ...(ROSTOS[nivel] ?? []).map((arquivo): [string, string] => [
+          arquivo.split('-')[0] ?? arquivo,
+          '/ilustra/cenas/rosto-' + arquivo + '.webp',
+        ]),
       ].map(async ([name, arquivo]) => [name, await url(arquivo)]),
     ),
     text('roteiro.json'),

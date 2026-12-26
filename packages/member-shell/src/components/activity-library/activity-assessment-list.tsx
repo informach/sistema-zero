@@ -3,7 +3,7 @@
 import {
   type ActivityAssessmentCandidate,
   ActivityAssessmentCandidatesSchema,
-  ASSESSMENT_NOVELTY_TEXT,
+  type AssessmentNovelty,
 } from '@sistemazero/core/activity-learning'
 import { Button } from '@sistemazero/ui/button'
 import Link from 'next/link'
@@ -11,6 +11,13 @@ import { useCallback } from 'react'
 import { sessionFetch } from '../../lib/session-fetch'
 import { EsqueletoDeLinhas } from '../estados/esqueletos-de-lista'
 import { useCataloguePage } from './catalogue-page'
+
+/** Para a criança. O adulto lê o cuidado com a comparação em `ASSESSMENT_NOVELTY_TEXT`. */
+const NOVIDADE: Record<AssessmentNovelty, string> = {
+  fresh: 'Os problemas são novos para você.',
+  mixed: 'Tem problemas novos e outros parecidos com os que você já fez.',
+  practice: 'Você já fez problemas parecidos. Agora é para treinar.',
+}
 
 const key = (item: ActivityAssessmentCandidate) => item.activityId
 export function ActivityAssessmentList({
@@ -29,7 +36,7 @@ export function ActivityAssessmentList({
         cache: 'no-store',
         signal,
       })
-      if (!response.ok) throw new Error('Não deu para consultar os diagnósticos e simulados.')
+      if (!response.ok) throw new Error('Não deu para buscar os simulados.')
       const page = ActivityAssessmentCandidatesSchema.parse(await response.json())
       return { items: page.items, hasMore: page.next !== null, nextCursor: page.next }
     },
@@ -41,19 +48,17 @@ export function ActivityAssessmentList({
     key,
   )
   if (list.page && !list.page.items.length && !list.page.hasMore)
-    return dedicated ? (
-      <p>Esta biblioteca ainda não tem diagnósticos ou simulados disponíveis.</p>
-    ) : null
+    return dedicated ? <p>Aqui ainda não tem simulado.</p> : null
   return (
-    <section className="flex flex-col gap-3" aria-label="Diagnósticos e simulados">
+    <section className="flex flex-col gap-3" aria-label="Simulados">
       {!dedicated ? (
         <>
-          <h2 className="text-xl font-semibold">Diagnósticos e simulados</h2>
+          <h2 className="text-xl font-semibold">Simulados</h2>
           <Link
             className="underline min-h-11 inline-flex items-center"
             href={`/bibliotecas/${libraryId}/avaliacoes`}
           >
-            Abrir a página de avaliações
+            Ver todos os simulados
           </Link>
         </>
       ) : null}
@@ -65,15 +70,15 @@ export function ActivityAssessmentList({
           </Button>
         </p>
       ) : null}
-      {list.loading ? <EsqueletoDeLinhas frase="Buscando as avaliações" quantas={3} /> : null}
+      {list.loading ? <EsqueletoDeLinhas frase="Buscando os simulados" quantas={3} /> : null}
       {list.page?.items.map((item) => (
         <article key={item.activityId} className="rounded-2xl border border-border bg-card p-4">
           <h3 className="font-semibold">{item.title}</h3>
           <p>
-            {item.items} itens · {item.estimatedMinutes} minutos previstos
+            {item.items} questões · cerca de {item.estimatedMinutes} minutos
           </p>
-          <p className="text-sm">{ASSESSMENT_NOVELTY_TEXT[item.novelty]}</p>
-          <p className="text-sm">O resultado aparece depois de encerrar.</p>
+          <p className="text-sm">{NOVIDADE[item.novelty]}</p>
+          <p className="text-sm">O resultado aparece quando você entregar.</p>
           <Link
             className="inline-flex min-h-11 items-center underline font-semibold"
             href={`/bibliotecas/atividade/${item.activityId}?revisao=${item.revisionId}&biblioteca=${item.libraryId}`}
@@ -84,7 +89,7 @@ export function ActivityAssessmentList({
       ))}
       {list.page?.hasMore ? (
         <Button variant="outline" disabled={list.loading} onClick={() => void list.more()}>
-          Ver mais avaliações
+          Ver mais simulados
         </Button>
       ) : null}
     </section>

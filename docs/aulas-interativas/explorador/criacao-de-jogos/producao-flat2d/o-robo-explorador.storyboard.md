@@ -161,13 +161,13 @@ Duração estimada: 140 s (pela fala) · Elenco: Helena · Cenário: `estudio-ce
 
 ## Clipe criacao-de-jogos-explorador-a01-p05 · O caminho do seu jeito
 
-Duração estimada: 169 s (pela fala) · Elenco: Helena, dede-inventor, Debinha criança · Cenário: `estudio-cena-viva`
+Duração estimada: 171 s (pela fala) · Elenco: Helena, dede-inventor, Debinha criança · Cenário: `estudio-cena-viva`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “Oi!” | médio da professora | A Helena sozinha, no centro, desde o primeiro quadro. Ela acena. O Estúdio só entra na fala seguinte. | Helena `aceno` | parede | cumprimentar antes de retomar o jogo |
 | 2 | “O seu robô já chega ao foguete!” | próximo | O Estúdio com o programa inteiro. O robô chega ao foguete. **Tempo de ver: 2 s sem fala.** | Helena `escuta` | Estúdio | mostrar o resultado no palco |
-| 3 | “Para mudar alguém de lugar, o jogo precisa parar. Eu toco em Começo, o botão azul com a setinha que volta.” | detalhe | A mão toca em Começo, o botão azul em cima do palco, ao lado de Parar. O jogo para, e o robô volta para a primeira casa. **Tempo de ver: 2 s sem fala.** | Helena `escuta` | Estúdio | ligar a fala ao que está na tela |
+| 3 | “Para mudar alguém de lugar, o jogo precisa parar. Eu toco em Começo, o botão branco com a setinha que volta.” | detalhe | A mão toca em Começo, o botão branco com a letra azul, em cima do palco, ao lado de Parar. O jogo para, e o robô volta para a primeira casa. **Tempo de ver: 2 s sem fala.** | Helena `escuta` | Estúdio | ligar a fala ao que está na tela |
 | 4 | “Agora eu ponho o dedo no foguete, levo até outra casa e solto.” | detalhe | O dedo segura o foguete, leva uma casa para a esquerda e solta. Ele vai devagar. **Tempo de ver: 2,5 s sem fala.** | Helena `escuta` | Estúdio | ligar a fala ao que está na tela |
 | 5 | “Eu vou deixar nesta casa.” | detalhe | O foguete na casa nova, com um contorno. **Tempo de ver: 1 s sem fala.** | Helena `escuta` | Estúdio | ligar a fala ao que está na tela |
 | 6 | “Mas, no seu jogo, você pode escolher a casa que quiser!” | detalhe | As casas livres do palco acendem, uma fileira de cada vez. A mão não toca em nada. **Tempo de ver: 2,5 s sem fala.** | Helena `escuta` | Estúdio | ligar a fala ao que está na tela |
@@ -180,7 +180,7 @@ Duração estimada: 169 s (pela fala) · Elenco: Helena, dede-inventor, Debinha 
 | 13 | “Vou apertar Rodar para testar.” | detalhe | A mão toca em Rodar, o botão verde em cima do palco. O robô sobe, anda três casas e desce. **Tempo de ver: 3 s sem fala.** | Helena `escuta` | Estúdio | ligar a fala ao que está na tela |
 | 14 | “Agora ele chegou!” | próximo | O robô no foguete, com um contorno. As palmas tocam. **Tempo de ver: 2 s sem fala.** | Helena `escuta` | Estúdio | mostrar o resultado no palco |
 | 15 | “Agora é a sua vez!” | detalhe | O número volta para o 4, e o foguete volta ao primeiro lugar, como no jogo da criança. **Tempo de ver: 1,5 s sem fala.** | Helena `escuta` | Estúdio | ligar a fala ao que está na tela |
-| 16 | “Toque em Começo, o botão azul.” | detalhe | A mão toca em Começo, o botão azul em cima do palco, ao lado de Parar. O robô está na primeira casa. **Tempo de ver: 2 s sem fala.** | Helena `escuta` | Estúdio | ligar a fala ao que está na tela |
+| 16 | “Toque em Começo, o botão branco com a setinha que volta.” | detalhe | A mão toca em Começo, o botão branco com a letra azul, em cima do palco, ao lado de Parar. O robô está na primeira casa. **Tempo de ver: 2 s sem fala.** | Helena `escuta` | Estúdio | ligar a fala ao que está na tela |
 | 17 | “Leve o foguete com o dedo para a casa que você quiser.” | detalhe | As casas livres acendem. O dedo leva o foguete e solta. **Tempo de ver: 2,5 s sem fala.** | Helena `escuta` | Estúdio | ligar a fala ao que está na tela |
 | 18 | “Pode ser a mesma casa que eu escolhi ou outra.” | detalhe | O foguete na casa nova. As outras casas livres continuam acesas por um instante. **Tempo de ver: 2 s sem fala.** | Helena `escuta` | Estúdio | ligar a fala ao que está na tela |
 | 19 | “Aperte Rodar, o botão verde.” | detalhe | A mão toca em Rodar, o botão verde em cima do palco. O robô passa do foguete. **Tempo de ver: 3 s sem fala.** | Helena `escuta` | Estúdio | ligar a fala ao que está na tela |

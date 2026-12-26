@@ -10,27 +10,27 @@ export const visionStyles = `#work button.revisit{color:#722c0a;background:#fff4
 #trail .tabs{gap:10px}
 #trail button.score{cursor:pointer;gap:6px}
 #trail .mapTop h1{font-size:clamp(24px,2.38vw,37px)}
-#library.vision{width:min(915px,96vw);max-width:96vw;max-height:94dvh;padding:clamp(14px,2.3vw,30px);color:#132144;border-radius:24px;border:2px solid #b9cdfb;background:#fff;text-align:left;font:750 16px/1.36 Nunito,sans-serif;overflow-y:auto}
+#library.vision{width:min(915px,96vw);max-width:96vw;max-height:94dvh;padding:clamp(14px,2.3vw,30px);color:#132144;border-radius:24px;border:2px solid #b9cdfb;background:#fff;text-align:left;font:750 16px/1.36 var(--font-nunito,Nunito),sans-serif;overflow-y:auto}
 #library.vision[open]{display:flex;flex-direction:column;gap:16px}
 #library.vision>*{flex-shrink:0;margin:0}
 .vision .vHead,.vFoot,.vSteps,.vControls label,.vSheet #vLedger>div,.vChoose,.vFilters{display:flex;align-items:center;gap:12px}
 .vHead>div{flex:1}
-#library .vHead h2{font:800 clamp(22px,2vw,30px)/1.1 Baloo,Nunito,sans-serif;margin:2px 0 0;color:#142146}
-#library.vision .vHead small{font:950 12px Nunito;color:var(--dark);letter-spacing:.06em}
+#library .vHead h2{font:800 clamp(22px,2vw,30px)/1.1 var(--font-baloo,Baloo),sans-serif;margin:2px 0 0;color:#142146}
+#library.vision .vHead small{font:950 12px var(--font-nunito,Nunito),sans-serif;color:var(--dark);letter-spacing:.06em}
 .vision .vHead img.pic{width:54px;height:54px}
 #library.vision .cross{width:44px;height:44px;min-width:44px;padding:6px}
 #library.vision .cross svg{height:20px}
 #library.vision p{margin:0;font-size:16px;line-height:1.4}
-#library.vision button{font:900 16px/1.18 Nunito;white-space:normal;min-height:44px;padding:9px 14px;border-radius:13px}
+#library.vision button{font:900 16px/1.18 var(--font-nunito,Nunito),sans-serif;white-space:normal;min-height:44px;padding:9px 14px;border-radius:13px}
 #library.vision .vSteps button{flex:1}
 #library.vision label,#library.vision strong,#library.vision b{font-weight:950}
 #library.vision .vGrid,#library.vision .vChoose{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 #library.vision .vPrompt{font-size:17px;color:#132144}
 #library.vision .vTest,#library.vision .vControls,#library.vision .vSheet{padding:16px;display:flex;gap:12px;flex-direction:column;justify-content:space-between;min-width:0;border:1.5px solid #cad7f2;border-radius:18px;background:#f5f8ff}
-#library.vision h3{font:800 21px/1.15 Baloo,Nunito;color:var(--dark);margin:0}
+#library.vision h3{font:800 21px/1.15 var(--font-baloo,Baloo),sans-serif;color:var(--dark);margin:0}
 #library .vSheet #vLedger>div{justify-content:space-between;line-height:1.18;padding:5px 0;gap:5px}
 #vLedger>div:last-child{border-top:2px dashed var(--edge);margin-top:2px;font-size:19px;color:var(--dark);font-weight:950}
-#library.vision small{color:#435574;font:750 14px/1.3 Nunito}
+#library.vision small{color:#435574;font:750 14px/1.3 var(--font-nunito,Nunito),sans-serif}
 .vSheet small,.foundRow small{display:block}
 .vGauge{display:grid;gap:5px}
 .vGauge i{background:#037958;height:9px;border-radius:9px;transition:width .24s}
@@ -47,7 +47,7 @@ export const visionStyles = `#work button.revisit{color:#722c0a;background:#fff4
 #library.vision .vTest strong{color:#11244a;font-size:22px}
 #library.vision .blank{align-items:center;justify-content:center;text-align:center}
 #library.vision .blank img{height:74px}
-#library.vision select,#library.vision textarea,#library.vision input[type=search]{width:100%;max-width:100%;color:#152343;background:white;border:2px solid #b7c9ee;border-radius:12px;min-width:0;min-height:48px;font:750 16px Nunito;padding:8px}
+#library.vision select,#library.vision textarea,#library.vision input[type=search]{width:100%;max-width:100%;color:#152343;background:white;border:2px solid #b7c9ee;border-radius:12px;min-width:0;min-height:48px;font:750 16px var(--font-nunito,Nunito),sans-serif;padding:8px}
 .vWriting textarea,.vChoose select{display:block;margin-top:5px}
 #library.vision .vFilters select{width:28%}
 #library.vision .vFilters input{width:44%}
@@ -101,7 +101,7 @@ export const visionStyles = `#work button.revisit{color:#722c0a;background:#fff4
 #library.experiment{width:min(740px,96vw)}
 #library .meterV{padding:18px;border:1px solid var(--edge);background:var(--paper);border-radius:17px;display:grid;gap:13px}
 #library .meterV label,#library #outV>div:first-child,.moveV{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-#library .meterV output,#library #outV strong{font:800 24px/1.2 Baloo,Nunito;color:var(--dark)}
+#library .meterV output,#library #outV strong{font:800 24px/1.2 var(--font-baloo,Baloo),sans-serif;color:var(--dark)}
 #library .moveV{flex-wrap:nowrap}
 #library .moveV input[type=range]{min-width:0;width:100%;max-width:none;height:42px;accent-color:var(--berry);padding:0;box-shadow:none}
 #library #outV{border-top:1px dashed var(--edge);display:grid;gap:9px;padding-top:10px}

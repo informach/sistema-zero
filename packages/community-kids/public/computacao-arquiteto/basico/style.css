@@ -3090,17 +3090,7 @@ dialog.review button {
   display: grid !important;
   width: 3.55rem;
   height: 3.55rem;
-  font-size: 1.6rem;
-  background: #ab275b;
-}
-.a1 {
-  background: #1662be;
-}
-.a2 {
-  background: #ab275b;
-}
-.a3 {
-  background: #008264;
+  background: none;
 }
 .emptyQueue {
   padding: 1rem;

@@ -38,7 +38,7 @@ import defaultCases from './visionario-pratica.json'
 
 const same = (a, b) => a.join() === b.join()
 const styles = `
-.evo,.prices,.deadlines,.splitset,.target,.tradeZone,.bags{width:100%;color:#152b4f;font:850 clamp(14px,1.28vw,19px)/1.2 Nunito;position:relative}
+.evo,.prices,.deadlines,.splitset,.target,.tradeZone,.bags{width:100%;color:#152b4f;font:850 clamp(14px,1.28vw,19px)/1.2 var(--font-nunito,Nunito),sans-serif;position:relative}
 .evo>div:first-child,.target>div:first-child,.bookBuy,.moneyRail,.bags,.prices,.splitset>div,.deadlines>div,.soldGoods,.soldGoods>div{display:flex;align-items:center;gap:8px;justify-content:space-between}
 .evo>div:first-child b,.deadlines b{color:var(--dark)}.evo strong,.deadlines strong{color:#006b55}
 .evo>svg{width:100%;height:clamp(102px,15vh,167px);display:block;overflow:visible}
@@ -68,7 +68,7 @@ const styles = `
 
 #play .evo>svg{height:auto;max-height:13.6vh}
 #play .evo{width:min(100%,54vh);margin:0 auto}
-.trial{padding:14px;background:var(--paper);border:1px solid var(--edge);border-radius:18px;display:grid;gap:10px;text-align:center;color:#15294f;font:800 17px/1.25 Nunito}
+.trial{padding:14px;background:var(--paper);border:1px solid var(--edge);border-radius:18px;display:grid;gap:10px;text-align:center;color:#15294f;font:800 17px/1.25 var(--font-nunito,Nunito),sans-serif}
 .trial section,.trial .adjust{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:9px}
 .trial .adjust{grid-template-columns:auto 1fr auto}
 .trial p{margin:0!important;font-size:15px!important;color:#334968}
@@ -126,18 +126,18 @@ const styles = `
 #library .sourcesLab{display:grid;gap:12px}
 #library .sourcesLab section,.savedCase{padding:14px;border-radius:16px;background:var(--paper);border:1px solid var(--edge);text-align:left}
 #library .sourcesLab section>small{display:block;font-weight:900;color:var(--dark);margin-bottom:8px;font-size:15px}
-#library .sourcesLab p,#library .savedCase p{margin:12px 0 0;font:800 17px/1.28 Nunito;color:#243857}
+#library .sourcesLab p,#library .savedCase p{margin:12px 0 0;font:800 17px/1.28 var(--font-nunito,Nunito),sans-serif;color:#243857}
 #library .filePick{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 #library .filePick button{border-radius:12px;margin:0;padding:6px;min-height:44px;font-size:16px;line-height:1.12}
 #library .filePick button.active{background:var(--berry);border-color:var(--berry);color:white}
 #library .savedCase{margin-bottom:12px}
 #library .savedCase button{font-size:14px;padding:7px 10px;margin:12px 0 0}
 #library .stats2{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-#library .stats2>div{display:grid;gap:6px;background:#e6eeff;color:#16429f;padding:12px;text-align:center;border-radius:14px;font:850 16px Nunito}
+#library .stats2>div{display:grid;gap:6px;background:#e6eeff;color:#16429f;padding:12px;text-align:center;border-radius:14px;font:850 16px var(--font-nunito,Nunito),sans-serif}
 #library .stats2>div:nth-child(2){background:#e0f7ed;color:#00614d}
 #library .stats2>div:nth-child(3){background:#f1e9ff;color:#582b98}
-#library .stats2 strong{font:850 22px Baloo}
-#library .trackList h3{font:800 21px Baloo;color:#15377d;margin:20px 0 10px}
+#library .stats2 strong{font:850 22px var(--font-baloo,Baloo),sans-serif}
+#library .trackList h3{font:800 21px var(--font-baloo,Baloo),sans-serif;color:#15377d;margin:20px 0 10px}
 #library .trackList .trackRow{display:grid;grid-template-columns:34px 1fr auto;align-items:center;padding:7px 10px;gap:9px;min-height:48px;width:100%;border-radius:13px;text-align:left;font-size:16px;margin:9px 0}
 #library .trackRow b{background:#e6efff;color:#144ca4;display:grid;place-items:center;border-radius:9px;font-size:14px;min-height:30px}
 #library .trackRow strong{color:#905300}

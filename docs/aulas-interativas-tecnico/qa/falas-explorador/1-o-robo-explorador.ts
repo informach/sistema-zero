@@ -510,7 +510,7 @@ export const oRoboExplorador: FalasDoCurso = {
       'Olhe primeiro como eu faço.',
       CALMA,
       comeco(
-        'Para mudar alguém de lugar, o jogo precisa parar. Eu toco em Começo, o botão azul com a setinha que volta.',
+        'Para mudar alguém de lugar, o jogo precisa parar. Eu toco em Começo, o botão branco com a setinha que volta.',
         'O jogo para, e o robô volta para a primeira casa.',
       ),
       ve(
@@ -567,7 +567,10 @@ export const oRoboExplorador: FalasDoCurso = {
       roda('Agora ele chegou!', 'robo', 'O robô no foguete, com um contorno. As palmas tocam.'),
       ...vez(
         'O número volta para o 4, e o foguete volta ao primeiro lugar, como no jogo da criança.',
-        comeco('Toque em Começo, o botão azul.', 'O robô está na primeira casa.'),
+        comeco(
+          'Toque em Começo, o botão branco com a setinha que volta.',
+          'O robô está na primeira casa.',
+        ),
         ve(
           'Leve o foguete com o dedo para a casa que você quiser.',
           'foguete',

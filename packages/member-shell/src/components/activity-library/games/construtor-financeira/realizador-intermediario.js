@@ -19,7 +19,7 @@ export const stylesRI = `.riMini,.riBrief,.riCompare{font-weight:800;color:#173e
 #library .riCriteria{display:flex;gap:10px;align-items:center;margin:7px 0;cursor:pointer;font-size:16px}
 #library .riCriteria input{width:23px;height:23px;flex:none}
 #library .quizVA label{display:flex;gap:12px;align-items:center;flex-wrap:wrap;font-weight:900}
-#library .quizVA textarea{font:750 17px Nunito,sans-serif;padding:14px;border:2px solid #9cbaf1;border-radius:12px;resize:vertical}
+#library .quizVA textarea{font:750 17px var(--font-nunito,Nunito),sans-serif;padding:14px;border:2px solid #9cbaf1;border-radius:12px;resize:vertical}
 #library .riBank section{background:#f2f6ff;padding:8px 12px;display:flex;align-items:center;gap:8px;border-radius:14px}
 #library .riBank section b{flex:1}
 #library .riBank img{width:38px;height:38px}
@@ -31,7 +31,7 @@ export const stylesRI = `.riMini,.riBrief,.riCompare{font-weight:800;color:#173e
 @media(min-width:741px) and (max-width:1080px){#trail .tabs{gap:6px}#trail .tabs button{font-size:14px;padding:7px}#trail .tabs small{display:none}}
 @media(max-width:740px){#library .riBank section{display:grid;grid-template-columns:1fr 1fr}#library .riBank b{grid-column:span 2}#library .riBank img{display:none}#library .riCompare small{width:100%}#library .riCompare button{font-size:14px;padding:6px}#library .riCompare{padding:10px}#library .riBank section button:only-of-type{grid-column:span 2}#play .riMini{padding:9px;font-size:15px}#library .vFoot button{white-space:normal}#play .endActions button{font-size:14px}#work .riBrief{margin-bottom:8px}}
 #library .riFields{display:grid;grid-template-columns:1.6fr 1fr;gap:10px}
-#library .riFields>*{min-width:0;width:100%;height:46px;font:800 17px Nunito,sans-serif;color:#142c57;border:2px solid #a5bef5;border-radius:12px;padding:6px 12px;background:#fff}
+#library .riFields>*{min-width:0;width:100%;height:46px;font:800 17px var(--font-nunito,Nunito),sans-serif;color:#142c57;border:2px solid #a5bef5;border-radius:12px;padding:6px 12px;background:#fff}
 #library #bankInfo{font-weight:800;color:#38527d;font-size:16px}
 #library .riBank section{flex-shrink:0}
 #library .riBank .doneRI{background:#e2faf2;color:#00654b;border-color:#449e88;box-shadow:0 3px #91cabe}
@@ -64,7 +64,7 @@ export const stylesRI = `.riMini,.riBrief,.riCompare{font-weight:800;color:#173e
 #library .sensitivityRI summary{min-height:42px;font-size:17px;cursor:pointer;line-height:1.3;padding:10px 14px;color:#1047bf}
 #library .sensitivityRI[open]{padding:0 14px 12px}
 #library .sensitivityRI[open] summary{padding-left:0}
-.sensitivityRI svg{display:block;width:100%;font:800 17px Nunito,sans-serif;fill:#233b5d;cursor:crosshair}
+.sensitivityRI svg{display:block;width:100%;font:800 17px var(--font-nunito,Nunito),sans-serif;fill:#233b5d;cursor:crosshair}
 #library .chartLegend,#library .edgeRI{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:7px 20px}
 #library .chartLegend{font-size:16px;color:#145adb}
 #library .chartLegend b:nth-child(2){color:#7436ba}

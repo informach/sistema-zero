@@ -2,7 +2,7 @@ import { M } from './intermediario'
 
 const num = (x) => x.toLocaleString('pt-BR', { maximumFractionDigits: 2 })
 const range = (k) => Array.from({ length: k }, (_, i) => i)
-export const investigationStyles = `#trail .groupStars{display:block;font:900 14px/1.2 Nunito;letter-spacing:.2px;color:var(--dark);margin:6px auto 0}
+export const investigationStyles = `#trail .groupStars{display:block;font:900 14px/1.2 var(--font-nunito,Nunito),sans-serif;letter-spacing:.2px;color:var(--dark);margin:6px auto 0}
 @media(max-width:740px){#trail .groupStars{display:inline;margin-left:12px}}
 @media(max-width:900px) and (min-width:621px){#trail .groupStars{font-size:13px}}
 @media(min-width:621px) and (max-width:800px) and (min-height:960px){#trail section .groupStars{margin:0;white-space:nowrap}}
@@ -66,7 +66,7 @@ export const investigationStyles = `#trail .groupStars{display:block;font:900 14
 #play .meterTitle:has(.monthKey){width:100%;padding-inline:4px;gap:12px}
 #play .contrastLab .legend,#library .contrastLab .legend{display:flex;gap:4px;align-items:center;justify-content:space-between;font-size:clamp(14px,1.06vw,18px);flex-wrap:wrap}
 #play .contrastLab .legend b:only-child{color:#50309f}
-#play .chart,#library .chart{margin:auto;height:clamp(96px,14.5vh,150px);font:800 13px Nunito,sans-serif;max-width:100%}
+#play .chart,#library .chart{margin:auto;height:clamp(96px,14.5vh,150px);font:800 13px var(--font-nunito,Nunito),sans-serif;max-width:100%}
 #library .chart{height:150px}
 #play .resultFile{background:var(--paper);border-color:var(--edge);font-size:clamp(17px,1.48vw,22px)}
 #play .resultFile div{border-color:var(--edge);color:var(--dark)}
