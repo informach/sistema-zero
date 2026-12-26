@@ -14,7 +14,7 @@ afterAll(async () => {
   if (ligouOHappyDom) await GlobalRegistrator.unregister()
 })
 
-async function abrir(tier: FinanceEdition, progresso: object = {}, jogo = 1) {
+async function abrir(tier: FinanceEdition, progresso: object = {}, jogo = 1, level = 0) {
   const { mountFinance } = await import(
     '../src/components/activity-library/games/construtor-financeira/board.js'
   )
@@ -24,7 +24,7 @@ async function abrir(tier: FinanceEdition, progresso: object = {}, jogo = 1) {
     tier,
     screen: 'attempt',
     game: jogo,
-    level: 0,
+    level,
     progress: { done: {}, draft: {}, last: jogo, rounds: {}, ...progresso },
     speak: () => {},
     stop: () => {},
@@ -155,3 +155,22 @@ test('o caixa do festival refaz o extrato ao marcar e desmarcar recibos', async 
     tela.fechar()
   }
 })
+
+for (const [tier, total, livre] of [
+  ['arquiteto', '150', '120'],
+  ['visionario', '750', '600'],
+  ['realizador', '1.500', '1.200'],
+] as const) {
+  test(`${tier} · o movimento mostra o total e só o saldo livre muda ao separar material`, async () => {
+    const tela = await abrir(tier, { done: { '4-0': 1 } }, 4, 1)
+    try {
+      expect(tela.texto('.movimento')).toContain(`Saldo do mês R$ ${total}`)
+      expect(tela.texto('.sumline')).toContain(`R$ ${total}`)
+      tela.toque('inc:0:1')
+      expect(tela.texto('.movimento')).toContain(`Saldo do mês R$ ${total}`)
+      expect(tela.texto('.sumline')).toContain(`R$ ${livre}`)
+    } finally {
+      tela.fechar()
+    }
+  })
+}

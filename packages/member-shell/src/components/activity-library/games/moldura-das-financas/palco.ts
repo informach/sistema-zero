@@ -229,6 +229,112 @@ export const MESA_DAS_FINANCAS = `
 .timeline { width: min(100%, 30rem); }
 :is(.timeline, .journey) b { white-space: nowrap; }
 .receipts button { flex-direction: column; }
+#inside.mes {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+}
+.mes .movimento {
+  display: grid;
+  gap: calc(var(--fx-vao) * 0.4);
+}
+.mes .movimento > div {
+  display: flex;
+  align-items: center;
+  gap: 0.55em;
+  padding: 0.55em;
+  background: var(--sz-ground);
+  border-radius: var(--fx-raio);
+  font-weight: 900;
+}
+.mes .movimento .kz-ladrilho { --kz-lado: 1.8em; }
+.mes .movimento strong { margin-left: auto; white-space: nowrap; }
+.mes .movimento .receita { background: color-mix(in srgb, var(--kz-verde) 12%, var(--sz-card)); }
+.mes .movimento .despesa { background: color-mix(in srgb, var(--kz-laranja) 11%, var(--sz-card)); }
+#inside.mes #work {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-content: center;
+  text-align: start;
+}
+/* A regra das outras mesas reserva a primeira linha para um único título. */
+#inside.mes #work > * { grid-row: auto; grid-column: auto; }
+#inside.mes #work > :not(button) { grid-column: 1 / -1; }
+#inside.mes #work > button { width: 100%; margin: 0; justify-self: stretch; }
+@container kz-jogo (width < 29rem) {
+  #inside.mes #work { grid-template-columns: minmax(0, 1fr); }
+}
+#inside.mes #work h2 { font-size: var(--fx-letra); margin: 0; }
+#inside.mes #work h2 + h2 { font-size: var(--fx-texto); font-weight: 700; }
+#inside.mes .controlsA {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  width: 100%;
+  gap: 0.7em;
+}
+#inside.mes .controlA {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  background: none;
+  padding: 0;
+  border: 0;
+  box-shadow: none;
+  gap: 0;
+}
+#inside.mes .headline { justify-content: start; margin: 0; font-size: var(--fx-texto); }
+#inside.mes .headline img { display: none; }
+#inside.mes .headline strong { font-size: var(--fx-texto); color: var(--sz-ink); }
+#inside.mes .moveA b { min-width: 5.3em; text-align: center; }
+#inside.mes .labRange {
+  appearance: none;
+  cursor: pointer;
+  background: linear-gradient(var(--sz-ground), var(--sz-ground)) center / 100% 0.7em no-repeat;
+}
+#inside.mes .labRange::-webkit-slider-thumb {
+  appearance: none;
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: 50%;
+  background: var(--sz-card);
+  border: 0.3rem solid var(--sz-action);
+}
+#inside.mes .labRange::-moz-range-thumb {
+  width: 1.8rem;
+  height: 1.8rem;
+  border-radius: 50%;
+  background: var(--sz-card);
+  border: 0.3rem solid var(--sz-action);
+}
+@media (forced-colors: active) {
+  #inside.mes .labRange { appearance: auto; }
+}
+#inside.mes .controlA .moveA {
+  display: flex;
+  align-items: center;
+  justify-content: end;
+  gap: 0.4em;
+  margin: 0;
+}
+#inside.mes .moveA b { font-size: var(--fx-letra); color: var(--sz-action); }
+#inside.mes .controlA .labRange {
+  box-shadow: none;
+  border: none;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  grid-column: 1 / -1;
+  accent-color: var(--sz-action);
+}
+#inside.mes .ticks { grid-column: 1 / -1; grid-row: 3; margin: 0; }
+#inside.mes .sumline { text-align: end; margin: 0; font-size: var(--fx-texto); }
+@container kz-jogo (width < 56.25rem) {
+  #inside.mes { grid-template-columns: minmax(0, 1fr); }
+}
+@container kz-jogo (width < 29rem) {
+  #inside.mes .controlA { grid-template-columns: minmax(0, 1fr); }
+  #inside.mes .ticks { grid-row: 4; }
+  #inside.mes .controlA .moveA { justify-content: space-between; }
+}
 /* Recibos e extrato do caixa. A mesma fila funciona na demonstração e na rodada. */
 .listaRecibos, .extrato {
   display: grid;

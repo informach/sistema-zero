@@ -8,6 +8,7 @@ import { adultoDasMaiores, diarioDeTestes, testesGuardados } from '../moldura-da
 import { palcoDoQuadro, telaDoQuadro } from '../moldura-das-financas/quadro'
 import { abrirTela } from '../moldura-das-financas/tela'
 import IC from '../vila/icons.json'
+import { movimentoDoMes } from '../moldura-das-financas/recibos'
 import { M, mil, model, num, pct, readData } from './arquiteto-calculos'
 import { cenaDaParada, nomeDoDiario, ondeFica } from './edicoes'
 import { usarEscalaDoJogo } from './escala-do-dinheiro'
@@ -190,6 +191,8 @@ export function mountArquiteto(element, host, ART, baseStyles, escapeText) {
   let marks = []
   // O valor em reais sem o símbolo, na escala do jogo (as contas que dividem reais por reais).
   const reaisSemSimbolo = (x) => M(x).replace(/^-?R\$ /, (s) => (s.startsWith('-') ? '-' : ''))
+  const movimentos = [40, 240, -100, -30]
+  const repartir = () => !field && !demo && n === 4 && r === 1 && m.kind === 'lab' && phase === 'work'
   function equation() {
     // O laboratório com conta própria já traz a conta por extenso.
     if (m.propria) return [m.explain(S)]
@@ -207,7 +210,9 @@ export function mountArquiteto(element, host, ART, baseStyles, escapeText) {
         return [
           n === 43
             ? M(1200) + ' − ' + M(750) + (r ? ' − ' + M(60) : '') + ' = ' + M(cap)
-            : M(40) + ' + ' + M(240) + ' − ' + M(100) + (r ? ' − ' + M(30) : '') + ' = ' + M(cap),
+            : movimentos.slice(0, r ? 4 : 3).map((valor, i) =>
+                (valor < 0 ? ' − ' : i ? ' + ' : '') + M(Math.abs(valor))
+              ).join('') + ' = ' + M(cap),
           M(cap) + ' − ' + M(x) + ' − ' + M(y) + ' = ' + M(cap - x - y),
         ]
       }
@@ -1144,6 +1149,12 @@ export function mountArquiteto(element, host, ART, baseStyles, escapeText) {
         (r ? ico('ArrowRight') + '<b>Mês 2<br>' + (escondido ? '?' : M(220.5)) + '</b>' : '') +
         '</div>' +
         bars
+    if (repartir()) {
+      return [
+        `<div class="controlsA">${cards}</div><div class="sumline" role="status">${out}</div>`,
+        more,
+      ]
+    }
     const body =
       '<div class="controlsA">' +
       cards +
@@ -1469,6 +1480,17 @@ export function mountArquiteto(element, host, ART, baseStyles, escapeText) {
   function pintarQuadro(board, extra) {
     const ganhou = phase === 'win',
       segunda = phase === 'why'
+    if (repartir()) {
+      const resumo = movimentoDoMes(host.tier, movimentos, M)
+      quadro.pintar(
+        emVolta(),
+        `<div id="inside" class="mes">
+          <div class="side">${resumo}</div>
+          <div id="work" data-phase="work"><h2>Reparta o saldo</h2>${lado(board + extra)}</div>
+        </div>`,
+      )
+      return
+    }
     quadro.pintar(
       emVolta(),
       palcoDoQuadro({

@@ -67,3 +67,36 @@ export function caixaDosRecibos(
     ),
   }
 }
+
+const lancamentos = {
+  arquiteto: ['Entrou', 'Saiu', 'Conta extra'],
+  visionario: ['Ingressos', 'Projetor', 'Conta extra'],
+  realizador: ['Salário', 'Aluguel', 'Luz'],
+} as const
+
+/** A escala em reais e o saldo são os mesmos de “Ver cálculo”. */
+export function movimentoDoMes(
+  faixa: keyof typeof lancamentos,
+  parcelas: readonly number[],
+  reais: (valor: number) => string,
+) {
+  const nomes = ['Saldo no começo', ...lancamentos[faixa]]
+  return emTexto(
+    <div className="movimento">
+      <h2>Movimento do mês</h2>
+      {parcelas.map((valor, i) => (
+        <div key={nomes[i]} className={valor < 0 ? 'despesa' : 'receita'}>
+          <Ladrilho icone={ReceiptText} cor={valor < 0 ? 'laranja' : 'verde'} />
+          <span>{nomes[i]}</span>
+          <strong>
+            {valor < 0 ? '−' : '+'}
+            {reais(Math.abs(valor)).replace(/^R\$\s*/, '')}
+          </strong>
+        </div>
+      ))}
+      <div>
+        Saldo do mês <strong>{reais(parcelas.reduce((a, b) => a + b, 0))}</strong>
+      </div>
+    </div>,
+  )
+}
