@@ -382,7 +382,10 @@
             "tipo": "moedas",
             "total": 8,
             "lados": ["Grupo azul", "Grupo verde"],
-            "mudanca": {"consulta": "Chegaram mais duas fichas. Os grupos tinham quatro cada um.", "figura": "duasNovas"}
+            "mudanca": {
+              "consulta": "Chegaram mais duas fichas. Os grupos tinham quatro cada um.",
+              "figura": "duasNovas"
+            }
           },
           "respostas": ["Duas no azul", "Duas no verde", "Uma de cada lado"]
         },
@@ -412,7 +415,10 @@
             "tipo": "moedas",
             "total": 10,
             "lados": ["Preço a pagar", "Desconto"],
-            "mudanca": {"consulta": "Outra oferta! O desconto é a metade das 10 fichas.", "figura": "outraOferta"}
+            "mudanca": {
+              "consulta": "Outra oferta! O desconto é a metade das 10 fichas.",
+              "figura": "outraOferta"
+            }
           },
           "respostas": ["5 fichas", "2 fichas", "8 fichas"]
         },
@@ -447,8 +453,11 @@
             "tipo": "pares",
             "itens": ["Uma de quatro partes", "O painel inteiro", "A metade"],
             "destinos": ["25%", "50%", "100%"],
-            "figuras": ["painelQuarto","painelTodo","painelMeio"],
-            "mudanca": {"consulta": "A turma pintou metade de azul e mais uma parte de laranja.", "figura":"painelSoma"}
+            "figuras": ["painelQuarto", "painelTodo", "painelMeio"],
+            "mudanca": {
+              "consulta": "A turma pintou metade de azul e mais uma parte de laranja.",
+              "figura": "painelSoma"
+            }
           },
           "respostas": ["25%", "75%", "100%"]
         },
@@ -478,7 +487,10 @@
             "tipo": "moedas",
             "total": 10,
             "lados": ["Preço a pagar", "Desconto"],
-            "mudanca": {"consulta":"Outro jogo! Divida 20 reais em dez grupos. Quanto vale um grupo?", "figura":"vinteReais"}
+            "mudanca": {
+              "consulta": "Outro jogo! Divida 20 reais em dez grupos. Quanto vale um grupo?",
+              "figura": "vinteReais"
+            }
           },
           "respostas": ["1 real", "2 reais", "10 reais"]
         },
@@ -775,7 +787,7 @@
     "casos": [
       {
         "cena": 19,
-        "prompt": "Separe o que entra no PIB de hoje.",
+        "prompt": "Toque em cada cartão e depois no grupo. No fim, toque em Conferir.",
         "hints": [
           "Pergunte de cada cartão: isso foi feito hoje?",
           "Pense em duas casas da Vila. Elas ganharam a mesma quantia?"
@@ -783,21 +795,21 @@
         "rever": "Na Vila, Debinha e Dedé viram o que foi feito hoje e o que já existia ontem. Toque num cartão e depois no grupo.",
         "config": {
           "leituras": [
-            "O PIB soma o que foi feito num tempo, coisas e serviços. A Vila trabalhou hoje. Cartões. Pão quentinho, Bola usada, Conserto da bicicleta. Grupos. Entra no PIB de hoje, Já existia.",
+            "O que a Vila fez hoje? Cartões. Pão quentinho, Bola usada, Conserto da bicicleta. Grupos. Entra no PIB de hoje, Só mudou de dono.",
             "Sim, todas ganharam igual ou Não, o PIB não mostra isso."
           ],
           "figura": "village",
-          "consulta": "O PIB soma o que foi feito num tempo, coisas e serviços. A Vila trabalhou hoje.",
+          "consulta": "O que a Vila fez hoje?",
           "painel": {
             "tipo": "pares",
             "itens": ["Pão quentinho", "Bola usada", "Conserto da bicicleta"],
-            "destinos": ["Entra no PIB de hoje", "Já existia"],
-            "figuras": ["bread", "ball", "bike"]
+            "destinos": ["Entra no PIB de hoje", "Só mudou de dono"],
+            "figuras": ["bread", "ball", "consertoVila"]
           },
           "respostas": ["Sim, todas ganharam igual", "Não, o PIB não mostra isso"]
         },
         "inicio": [0, 1, 0],
-        "ajuste": "Um dos cartões fala de algo que já estava pronto antes. Procure qual.",
+        "ajuste": "A bicicleta já existia. E o conserto, foi feito quando? Procure também o que só trocou de dono.",
         "depois": "O PIB da Vila cresceu. Dá para saber quanto cada família ganhou?",
         "fim": 1,
         "tente": "O PIB conta o que foi feito. Ele mostra o dinheiro de cada casa?",
@@ -805,7 +817,7 @@
       },
       {
         "cena": 20,
-        "prompt": "Leve cada notícia para o número dela.",
+        "prompt": "Toque na notícia e depois na sigla que combina com ela.",
         "hints": [
           "Preços, juros ou produção? Decida isso antes da sigla.",
           "O PIB fala de produção. A cesta fala de preços."
@@ -813,11 +825,11 @@
         "rever": "A cesta ficou com o IPCA, o maestro com a Selic e a padaria trabalhando com o PIB. Toque num cartão e depois no grupo.",
         "config": {
           "leituras": [
-            "IPCA acompanha preços. Selic é a taxa de referência dos juros. PIB conta a produção. Cartões. Os juros subiram, A Vila produziu mais, A cesta ficou mais cara. Grupos. IPCA, Selic, PIB.",
+            "A notícia fala de juros, produção ou preços? Cartões. Os juros subiram, A Vila produziu mais, A cesta ficou mais cara. Grupos. IPCA, Selic, PIB.",
             "Não, são contas diferentes ou Sim, sempre."
           ],
           "figura": "paper",
-          "consulta": "IPCA acompanha preços. Selic é a taxa de referência dos juros. PIB conta a produção.",
+          "consulta": "A notícia fala de juros, produção ou preços?",
           "painel": {
             "tipo": "pares",
             "itens": ["Os juros subiram", "A Vila produziu mais", "A cesta ficou mais cara"],

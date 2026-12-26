@@ -500,11 +500,11 @@ Quando a Selic desce, os outros juros costumam ir para o mesmo lado.
 
 Com a Selic mais baixa, o empréstimo costuma ficar mais barato. De graça ele não fica: ainda tem juro.
 
-O PIB soma o que foi feito num tempo, coisas e serviços. A Vila trabalhou hoje. Cartões. Pão quentinho, Bola usada, Conserto da bicicleta. Grupos. Entra no PIB de hoje, Já existia.
+O que a Vila fez hoje? Cartões. Pão quentinho, Bola usada, Conserto da bicicleta. Grupos. Entra no PIB de hoje, Só mudou de dono.
 
 Sim, todas ganharam igual ou Não, o PIB não mostra isso.
 
-Separe o que entra no PIB de hoje.
+Toque em cada cartão e depois no grupo. No fim, toque em Conferir.
 
 Pergunte de cada cartão: isso foi feito hoje?
 
@@ -512,7 +512,7 @@ Pense em duas casas da Vila. Elas ganharam a mesma quantia?
 
 Na Vila, Debinha e Dedé viram o que foi feito hoje e o que já existia ontem. Toque num cartão e depois no grupo.
 
-Um dos cartões fala de algo que já estava pronto antes. Procure qual.
+A bicicleta já existia. E o conserto, foi feito quando? Procure também o que só trocou de dono.
 
 O PIB da Vila cresceu. Dá para saber quanto cada família ganhou?
 
@@ -520,11 +520,11 @@ O PIB conta o que foi feito. Ele mostra o dinheiro de cada casa?
 
 O pão e o conserto foram feitos hoje, e a bola já existia. O PIB conta o que foi produzido, mas não conta quanto cada família ganhou.
 
-IPCA acompanha preços. Selic é a taxa de referência dos juros. PIB conta a produção. Cartões. Os juros subiram, A Vila produziu mais, A cesta ficou mais cara. Grupos. IPCA, Selic, PIB.
+A notícia fala de juros, produção ou preços? Cartões. Os juros subiram, A Vila produziu mais, A cesta ficou mais cara. Grupos. IPCA, Selic, PIB.
 
 Não, são contas diferentes ou Sim, sempre.
 
-Leve cada notícia para o número dela.
+Toque na notícia e depois na sigla que combina com ela.
 
 Preços, juros ou produção? Decida isso antes da sigla.
 

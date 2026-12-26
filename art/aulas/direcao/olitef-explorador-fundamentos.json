@@ -3967,7 +3967,7 @@
     {
       "clipe": "olitef-explorador-fundamentos-a10-p01",
       "aula": 10,
-      "duracaoEstimadaS": 69,
+      "duracaoEstimadaS": 80,
       "elenco": ["helena", "debinha-crianca", "dede-crianca"],
       "cenario": "rua-manha",
       "objetos": [
@@ -4012,7 +4012,7 @@
           "transicao": "continuidade"
         },
         {
-          "ancora": "Qual dessas coisas já existia ontem?",
+          "ancora": "O que só mudou de dono?",
           "plano": "comparacao",
           "transicao": "corte"
         }
@@ -4080,13 +4080,13 @@
           "expressao": "satisfeita"
         },
         {
-          "ancora": "Qual dessas coisas já existia ontem?",
+          "ancora": "O que só mudou de dono?",
           "alvo": "cena",
           "mecanismo": "lugar vazio pulsando",
           "detalhe": "As três cenas lado a lado, paradas. Pausa de 3 s."
         },
         {
-          "ancora": "Qual dessas coisas já existia ontem?",
+          "ancora": "O que só mudou de dono?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
@@ -4100,13 +4100,13 @@
           }
         },
         {
-          "ancora": "Qual dessas coisas já existia ontem?",
+          "ancora": "O que só mudou de dono?",
           "alvo": "debinha-crianca",
           "pose": "pensar",
           "expressao": "duvida"
         },
         {
-          "ancora": "Qual dessas coisas já existia ontem?",
+          "ancora": "O que só mudou de dono?",
           "alvo": "dede-crianca",
           "pose": "pensar",
           "expressao": "duvida"
@@ -4193,7 +4193,7 @@
     {
       "clipe": "olitef-explorador-fundamentos-a10-p02",
       "aula": 10,
-      "duracaoEstimadaS": 61,
+      "duracaoEstimadaS": 68,
       "elenco": ["helena", "debinha-crianca"],
       "cenario": "mesa-noticias",
       "objetos": [
@@ -4366,7 +4366,7 @@
           "ancora": "Agora é a sua vez!",
           "alvo": "jornal-vila",
           "mecanismo": "troca de estado",
-          "detalhe": "Três notícias viradas para baixo e os três desenhos com espaços vazios."
+          "detalhe": "Mostrar os cartões de pão, conserto e bola, os grupos e Conferir. Em seguida, mostrar as notícias e as siglas."
         },
         {
           "ancora": "Agora é a sua vez!",
@@ -4375,10 +4375,10 @@
           "expressao": "satisfeita"
         }
       ],
-      "terminaEm": "Três notícias viradas e três espaços vazios, com a cesta, o maestro e a padaria.",
+      "terminaEm": "Os cartões de notícia e as siglas do segundo quadro, sem pares prontos.",
       "titulo": "Três números do jornal",
       "origem": "docs/aulas-interativas/explorador/educacao-financeira/producao-flat2d/cenas.json",
-      "direcao": "Três notícias viradas e três espaços vazios, com a cesta, o maestro e a padaria.",
+      "direcao": "Os cartões de notícia e as siglas do segundo quadro, sem pares prontos.",
       "locutor": "helena"
     },
     {

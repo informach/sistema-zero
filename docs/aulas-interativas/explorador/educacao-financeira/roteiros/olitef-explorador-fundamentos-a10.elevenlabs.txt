@@ -1,8 +1,8 @@
-[upbeat, welcoming voice] O jornal conta preços e conta juros. Ele também pode contar o que um lugar fez. Hoje a Vila acordou cedo. A padaria fez pão quentinho, e a oficina consertou a bicicleta de Debinha. Minha bicicleta ficou novinha! E Dedé vendeu para um amigo a bola que ele já tinha. Qual dessas coisas já existia ontem?
+[upbeat, welcoming voice] O jornal conta preços e conta juros. Ele também pode contar o que um lugar fez. Hoje a Vila acordou cedo. A padaria fez pão quentinho, e a oficina consertou a bicicleta de Debinha. Minha bicicleta ficou novinha! E Dedé vendeu para um amigo a bola que ele já tinha. Pense no pão, no conserto e na bola. O que só mudou de dono?
 
-[engaging, energetic, conversational voice] A bola, porque ela foi feita muito antes e só trocou de dono. Já o pão e o conserto foram feitos hoje. O pão é uma coisa que dá para pegar. O conserto é um serviço, um trabalho que alguém faz para outra pessoa.
+[engaging, energetic, conversational voice] A bola, porque ela foi feita muito antes e só trocou de dono. Já o pão e o conserto foram feitos hoje. A bicicleta já existia. O que a oficina fez hoje foi o conserto. O pão é uma coisa que dá para pegar. O conserto é um serviço, um trabalho que alguém faz para outra pessoa.
 
-[thoughtful] Quando os adultos somam o valor das coisas e dos serviços que ficaram prontos num lugar, durante um tempo, esse número se chama PIB. A bola usada fica de fora, porque já foi contada quando era nova. E o PIB conta o que foi feito, mas não conta quanto cada família ganhou.
+[thoughtful] Quando os adultos somam o valor das coisas e dos serviços que ficaram prontos para o consumidor num lugar, durante um tempo, esse número se chama PIB. O valor da bola usada fica de fora. Essa venda não produziu outra bola. E o PIB conta o que foi feito, mas não conta quanto cada família ganhou.
 
 [long pause]
 
@@ -10,4 +10,4 @@
 
 [engaging, energetic, conversational voice] O IPCA fica com a cesta de compras, porque acompanha os preços. A Selic fica com o maestro, porque marca o ritmo dos juros. E o PIB fica com a padaria trabalhando, porque conta o que foi produzido. Agora escute esta notícia: a cesta das famílias ficou mais cara neste mês. Qual dos três números conta isso? O IPCA!
 
-[upbeat, encouraging voice] Quando esquecer a sigla, comece pela pergunta: a notícia fala de preços, de juros ou do que foi feito? Agora é a sua vez! Separe o que a Vila fez hoje e depois leve cada notícia para o número dela.
+[upbeat, encouraging voice] Quando esquecer a sigla, comece pela pergunta: a notícia fala de preços, de juros ou do que foi feito? Agora é a sua vez! Toque num cartão e depois no grupo. Foi feito hoje ou só mudou de dono? Quando terminar, toque em Conferir. Depois, toque em cada notícia e na sigla que combina com ela.
