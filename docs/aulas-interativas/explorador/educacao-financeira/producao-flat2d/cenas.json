@@ -3050,7 +3050,7 @@
     {
       "clipe": "olitef-explorador-fundamentos-a09-p01",
       "aula": 9,
-      "duracaoEstimadaS": 76,
+      "duracaoEstimadaS": 81,
       "elenco": ["helena", "debinha-crianca", "zappy"],
       "cenario": "jornal-padaria",
       "objetos": [
@@ -3240,7 +3240,7 @@
     {
       "clipe": "olitef-explorador-fundamentos-a09-p02",
       "aula": 9,
-      "duracaoEstimadaS": 61,
+      "duracaoEstimadaS": 71,
       "elenco": ["helena", "zappy"],
       "cenario": "mesa-noticias",
       "objetos": ["cesta-ipca", "jornal-vila", "meme-maestro", "ponteiro", "seta-emprestimo"],
@@ -3390,7 +3390,7 @@
     {
       "clipe": "olitef-explorador-fundamentos-a09-p03",
       "aula": 9,
-      "duracaoEstimadaS": 66,
+      "duracaoEstimadaS": 82,
       "elenco": ["helena"],
       "cenario": "predio-banco-central",
       "objetos": [
@@ -3519,7 +3519,7 @@
           "ancora": "Agora é a sua vez!",
           "alvo": "jornal-vila",
           "mecanismo": "troca de estado",
-          "detalhe": "Duas notícias em branco: uma com o desenho da cesta e outra com o do ponteiro."
+          "detalhe": "Indicar Este mês e Depois em cada quadro do jornal e destacar os nomes e os grupos correspondentes."
         },
         {
           "ancora": "Agora é a sua vez!",
@@ -3528,7 +3528,7 @@
           "expressao": "satisfeita"
         }
       ],
-      "terminaEm": "Duas notícias em branco, uma com a cesta e outra com o ponteiro."
+      "terminaEm": "Os três cartões de nomes e as três descrições, sem os pares prontos."
     },
     {
       "clipe": "olitef-explorador-fundamentos-a10-p01",

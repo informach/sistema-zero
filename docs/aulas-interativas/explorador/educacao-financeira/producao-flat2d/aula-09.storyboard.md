@@ -5,7 +5,7 @@
 A fala vem de `roteiros/curso.json` e não é reescrita aqui. Cada âncora é um trecho exato da fala; o tempo vem do áudio gerado. Texto na cena só em números, letras de loja e rótulos curtos (no mínimo 56 px, até seis palavras); a fala explica.
 
 ## Clipe olitef-explorador-fundamentos-a09-p01 · A cesta do IPCA
-Duração estimada: 76 s (pela fala, com 3 s de pausas) · Elenco: Helena, Debinha criança, Zappy · Cenário: jornal da Vila, sorveteria e padaria
+Duração estimada: 81 s (pela fala, com 3 s de pausas) · Elenco: Helena, Debinha criança, Zappy · Cenário: jornal da Vila, sorveteria e padaria
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -30,7 +30,7 @@ Duração estimada: 76 s (pela fala, com 3 s de pausas) · Elenco: Helena, Debin
 **Acervo usado:** elenco `helena`, `debinha-crianca`, `zappy`; cenário `jornal-padaria`; objetos `jornal-vila`, `etiqueta-sorvete`, `etiqueta-pao`, `cesta-ipca`, `total-cesta`, `mapa-brasil`. O que ainda falta desenhar está no [README](README.md).
 
 ## Clipe olitef-explorador-fundamentos-a09-p02 · A Selic e o empréstimo
-Duração estimada: 61 s (pela fala, com 3 s de pausas) · Elenco: Helena, Zappy · Cenário: mesa com os três cartões de siglas e o jornal da Vila
+Duração estimada: 71 s (pela fala, com 3 s de pausas) · Elenco: Helena, Zappy · Cenário: mesa com os três cartões de siglas e o jornal da Vila
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -55,7 +55,7 @@ Duração estimada: 61 s (pela fala, com 3 s de pausas) · Elenco: Helena, Zappy
 **Acervo usado:** elenco `helena`, `zappy`; cenário `mesa-noticias`; objetos `cesta-ipca`, `jornal-vila`, `meme-maestro`, `ponteiro`, `seta-emprestimo`. O que ainda falta desenhar está no [README](README.md).
 
 ## Clipe olitef-explorador-fundamentos-a09-p03 · Quem decide a Selic
-Duração estimada: 66 s (pela fala, com 3 s de pausas) · Elenco: Helena · Cenário: prédio do Banco Central, sem marca, com a mesa de reunião do Copom
+Duração estimada: 82 s (pela fala, com 3 s de pausas) · Elenco: Helena · Cenário: prédio do Banco Central, sem marca, com a mesa de reunião do Copom
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -68,10 +68,10 @@ Duração estimada: 66 s (pela fala, com 3 s de pausas) · Elenco: Helena · Cen
 | 7 | “quem escolhe: o Copom ou a padaria?” | comparação | De um lado, a mesa do Copom com o ponteiro; do outro, o padeiro com a etiqueta do pão em branco. **Pausa de 3 s.** | Helena `escuta`, expressão `curiosa` | tudo | participação: escolher |
 | 8 | “A padaria!” | comparação | O padeiro escreve o preço na etiqueta do pão. | Helena `apontar-e`, expressão `satisfeita` | mesa do Copom | conferir |
 | 9 | “O IPCA mostra os preços, a Selic é a taxa, e o Copom decide a meta dela” | comparação | Três desenhos entram um por vez, com o nome embaixo: a cesta com IPCA, o ponteiro com Selic e a mesa com Copom. | Helena `contar-dedos`, expressão `atencao` | tudo | juntar os três nomes |
-| 10 | “Agora é a sua vez!” | comparação | Duas notícias em branco: uma com o desenho da cesta e outra com o do ponteiro. | Helena `apresentar`, expressão `satisfeita`, olhando para a câmera | tudo | passar a vez |
+| 10 | “Agora é a sua vez!” | comparação | Indicar Este mês e Depois em cada quadro do jornal e destacar os nomes e os grupos correspondentes. | Helena `apresentar`, expressão `satisfeita`, olhando para a câmera | tudo | passar a vez |
 
 **Pausas de participação:** 1, somando 3 s. Nelas ninguém fala e nada se revela antes do fim; Helena fica em escuta, com a boca em repouso.
 
-**Último quadro:** Duas notícias em branco, uma com a cesta e outra com o ponteiro.
+**Último quadro:** Os três cartões de nomes e as três descrições, sem os pares prontos.
 
 **Acervo usado:** elenco `helena`; cenário `predio-banco-central`; objetos `meme-maestro`, `predio-banco-central`, `mesa-reuniao`, `ponteiro`, `etiqueta-pao`, `figurantes-reuniao`, `cesta-ipca`, `jornal-vila`. O que ainda falta desenhar está no [README](README.md).
