@@ -36,7 +36,7 @@ Duração estimada: 53 s (pela fala) · Elenco: Helena, Dedé criança · Cenár
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “Para saber se uma frase é verdadeira,” | médio da professora | Os dois cartões, o do visto e o do x, pequenos, ao lado da Helena. | Helena `apresentar` | fundo | retomar a parte 1 |
-| 2 | “uma palavra pequenininha que muda tudo: não.” | médio da professora | Um cartão com a palavra NÃO, grande, aparece ao lado da Helena. | Helena `apresentar` | fundo | nomear a palavra |
+| 2 | “numa palavra pequenininha que muda tudo: não.” | médio da professora | Um cartão com a palavra NÃO, grande, aparece ao lado da Helena. | Helena `apresentar` | fundo | nomear a palavra |
 | 3 | “A bola está na cesta, e isso é verdade.” | conjunto | A sala do clube com a bola na cesta e o cartão do visto ao lado. | Helena `apontar-d` | sala | retomar |
 | 4 | “Agora eu digo: a bola não está na cesta.” | detalhe | Acima da cesta, a frase desenhada com figuras (bola, cesta) recebe o cartão NÃO entre elas; a bola não se mexe. | Helena `apontar-d` | bola | mostrar a negação |
 | 5 | “Faça o joinha.” | próximo | Tudo parado. **Pausa de 3 s.** | Helena `escuta`, boca em repouso; Dedé `pensar`, junto com a criança, de mãos fechadas até a resposta | tudo | conferir |

@@ -24,7 +24,7 @@ Duração estimada: 91 s (pela fala) · Elenco: Helena, Zappy, Dedé criança ·
 | 12 | “você fala da padaria da esquina,” | conjunto | Rua desenhada com muitos postes; a padaria da esquina ganha cor e os postes ficam cinza. | Helena `apresentar` | rua | analogia |
 | 13 | “aponte uma coisa que pode ficar fora do bilhete.” | conjunto | Volta o panorama da praça, tudo parado. **Pausa de 3 s.** | Helena `escuta`, boca em repouso | tudo | escolher o que sai |
 | 14 | “Os passarinhos, por exemplo!” | próximo | Os passarinhos ganham um contorno, voam para outra árvore e ficam cinza; o bilhete limpo não muda. | Helena `apontar-d` | praça | conferir |
-| 15 | “o que não pode faltar em nenhum mapa?” | comparação | O bilhete limpo ao lado da praça, com os dois espaços vazios pulsando de leve. **Pausa de 4 s.** | Helena `escuta`, boca em repouso | praça e bilhete | escolher o que fica |
+| 15 | “o que não pode faltar no bilhete da Debinha?” | comparação | O bilhete limpo ao lado da praça, com os dois espaços vazios pulsando de leve. **Pausa de 4 s.** | Helena `escuta`, boca em repouso | praça e bilhete | escolher o que fica |
 | 16 | “O lugar de chegada!” | comparação | O último espaço do bilhete ganha uma marca de chegada, sem desenho de lugar nenhum; a seta tracejada aponta para ela. | Helena `apresentar` | praça | guardar a ideia |
 
 **Voz do Zappy:** “Eu quero inventar coisas com você no clube!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
@@ -58,7 +58,7 @@ Duração estimada: 52 s (pela fala) · Elenco: Helena, Debinha criança · Cen�
 
 ## Clipe computacao-explorador-a01-p03 · Um grupo, uma regra
 
-Duração estimada: 55 s (pela fala) · Elenco: Helena, Debinha criança · Cenário: `praca-da-feira`
+Duração estimada: 66 s (pela fala) · Elenco: Helena, Debinha criança · Cenário: `praca-da-feira`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -72,7 +72,7 @@ Duração estimada: 55 s (pela fala) · Elenco: Helena, Debinha criança · Cen�
 | 8 | “Quem entra desta vez?” | conjunto | A caixa vazia com o cartão de asas e os quatro brinquedos, tudo parado. **Pausa de 3 s.** | Helena `escuta`, boca em repouso | tudo | agrupar de novo |
 | 9 | “A pipa!” | detalhe | A pipa voa até a caixa. | Helena `apresentar`; Debinha `comemorar` | outros brinquedos | conferir |
 | 10 | “A regra mudou, e o grupo mudou junto.” | comparação | A caixa da roda e a caixa das asas, lado a lado. | Helena `apresentar` | as duas caixas | guardar a ideia |
-| 11 | “Agora é a sua vez!” | médio da professora | Helena volta ao primeiro plano; ao fundo, a praça da feira com a ponte, a barraca e a flor, sem nenhum bilhete montado. | Helena `apresentar` | praça | passar a vez |
+| 11 | “Agora é a sua vez!” | médio da professora | Helena volta ao primeiro plano. A praça da atividade mostra os dois espaços vazios, as três pistas e o botão Testar. Aponte o conjunto das pistas e depois Testar, sem preencher as respostas. Ao final, mostre o carro, o ônibus e o caminhão da atividade. | Helena `apresentar` | praça | passar a vez |
 
 **Termina em:** a praça da feira ao fundo, com a ponte, a barraca e a flor, e nenhum bilhete montado; Helena passa a vez.
 

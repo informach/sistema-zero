@@ -1,0 +1,532 @@
+{
+  "versao": 1,
+  "cenario": "clube-sala",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 230,
+      "y": 142,
+      "escala": 1.14
+    },
+    {
+      "id": "zappy",
+      "x": 1640,
+      "y": 240,
+      "escala": 0.86,
+      "de": "Comigo está",
+      "ate": "Esta semana"
+    },
+    {
+      "id": "dede-crianca",
+      "x": 1665,
+      "y": 266,
+      "escala": 0.99,
+      "de": "o Dedé ficou",
+      "ate": "É como quando"
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "clube-porta",
+      "id": "porta",
+      "x": 675,
+      "y": 150,
+      "escala": 1.1,
+      "de": "Comigo está",
+      "ate": "Sabe o tablet"
+    },
+    {
+      "arte": "clube-brilho",
+      "id": "brilho",
+      "x": 1320,
+      "y": 130,
+      "escala": 0.9,
+      "de": "Comigo está",
+      "ate": "Sabe o tablet"
+    },
+    {
+      "arte": "clube-tablet",
+      "id": "tablet",
+      "x": 477,
+      "y": 314,
+      "escala": 1.42,
+      "de": "Sabe o tablet",
+      "ate": "Aqui você vai",
+      "pulsar": [
+        {
+          "fala": "Sabe o tablet",
+          "offset": 0.34,
+          "vez": 1,
+          "fim": false
+        }
+      ]
+    },
+    {
+      "arte": "clube-pc",
+      "id": "pc",
+      "x": 807,
+      "y": 314,
+      "escala": 1.42,
+      "de": "o computador",
+      "ate": "Aqui você vai",
+      "pulsar": [
+        {
+          "fala": "o computador",
+          "offset": 0.34,
+          "vez": 1,
+          "fim": false
+        }
+      ]
+    },
+    {
+      "arte": "clube-elevador",
+      "id": "elevador",
+      "x": 1137,
+      "y": 314,
+      "escala": 1.42,
+      "de": "e o elevador",
+      "ate": "Aqui você vai",
+      "pulsar": [
+        {
+          "fala": "e o elevador",
+          "offset": 0.34,
+          "vez": 1,
+          "fim": false
+        }
+      ]
+    },
+    {
+      "arte": "clube-mapa",
+      "id": "mapa",
+      "x": 477,
+      "y": 314,
+      "escala": 1.42,
+      "de": "desenhar mapas",
+      "ate": "Esta semana",
+      "pulsar": [
+        {
+          "fala": "desenhar mapas",
+          "offset": 0.34,
+          "vez": 1,
+          "fim": false
+        }
+      ]
+    },
+    {
+      "arte": "clube-robo",
+      "id": "robo",
+      "x": 807,
+      "y": 314,
+      "escala": 1.42,
+      "de": "programar um robô",
+      "ate": "Esta semana",
+      "pulsar": [
+        {
+          "fala": "programar um robô",
+          "offset": 0.34,
+          "vez": 1,
+          "fim": false
+        }
+      ]
+    },
+    {
+      "arte": "clube-pasta",
+      "id": "pasta",
+      "x": 1137,
+      "y": 314,
+      "escala": 1.42,
+      "de": "guardar as suas",
+      "ate": "Esta semana",
+      "pulsar": [
+        {
+          "fala": "guardar as suas",
+          "offset": 0.34,
+          "vez": 1,
+          "fim": false
+        }
+      ]
+    },
+    {
+      "arte": "clube-luz",
+      "id": "luz",
+      "x": 1338,
+      "y": 415,
+      "escala": 1.08,
+      "de": "aperta o botão",
+      "ate": "Aqui você vai"
+    },
+    {
+      "arte": "clube-praca",
+      "id": "panorama",
+      "x": 425,
+      "y": 174,
+      "escala": 0.91,
+      "de": "Esta semana",
+      "ate": "Se ele desenhar tudo"
+    },
+    {
+      "arte": "clube-aves",
+      "id": "aves-iniciais",
+      "x": 1160,
+      "y": 223,
+      "escala": 0.87,
+      "de": "chafariz passarinhos",
+      "ate": "Se ele desenhar tudo"
+    },
+    {
+      "arte": "clube-bilhete",
+      "id": "lotado",
+      "x": 568,
+      "y": 206,
+      "escala": 1.4,
+      "de": "Se ele desenhar tudo",
+      "ate": "É como quando"
+    },
+    {
+      "arte": "clube-mistura",
+      "id": "mistura",
+      "x": 610,
+      "y": 289,
+      "escala": 1.36,
+      "de": "o bilhete fica cheio",
+      "ate": "Por isso um mapa"
+    },
+    {
+      "arte": "clube-padaria",
+      "id": "padaria",
+      "x": 735,
+      "y": 204,
+      "escala": 1.14,
+      "de": "É como quando",
+      "ate": "Olha a praça inteira"
+    },
+    {
+      "arte": "clube-poste",
+      "id": "poste-0",
+      "x": 428,
+      "y": 204,
+      "escala": 0.86,
+      "de": "cada poste",
+      "ate": "Olha a praça inteira"
+    },
+    {
+      "arte": "clube-poste",
+      "id": "poste-1",
+      "x": 597,
+      "y": 204,
+      "escala": 0.86,
+      "de": "cada poste",
+      "ate": "Olha a praça inteira"
+    },
+    {
+      "arte": "clube-praca",
+      "id": "praca",
+      "x": 409,
+      "y": 165,
+      "escala": 1,
+      "de": "Olha a praça inteira",
+      "ate": "E o que não pode"
+    },
+    {
+      "arte": "clube-aves",
+      "id": "aves",
+      "x": 1141,
+      "y": 212,
+      "escala": 1,
+      "de": "Olha a praça inteira",
+      "ate": "E o que não pode",
+      "mover": [
+        {
+          "em": "Amanhã",
+          "x": 1356,
+          "y": 134,
+          "duracao": 1.3,
+          "arco": 12
+        }
+      ]
+    },
+    {
+      "arte": "clube-praca",
+      "id": "mapinha",
+      "x": 412,
+      "y": 248,
+      "escala": 0.55,
+      "de": "E o que não pode"
+    },
+    {
+      "arte": "clube-bilhete",
+      "id": "bilhete",
+      "x": 1086,
+      "y": 250,
+      "escala": 1,
+      "de": "E o que não pode",
+      "pulsar": [
+        {
+          "fala": "E o que não pode",
+          "offset": 0.5,
+          "vez": 1,
+          "fim": false
+        }
+      ]
+    },
+    {
+      "arte": "clube-chegada",
+      "id": "chegada",
+      "x": 1397,
+      "y": 335,
+      "escala": 0.85,
+      "de": "O lugar de chegada"
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "helena",
+      "plano": "medio-da-professora",
+      "zoom": 2.22,
+      "centroX": 951,
+      "centroY": 307,
+      "entradaS": 0,
+      "saidaS": 0,
+      "ate": "Comigo está",
+      "compor": [
+        {
+          "ids": [
+            "helena"
+          ],
+          "dx": 722,
+          "dy": -66,
+          "escala": 1
+        }
+      ]
+    },
+    {
+      "alvo": "tablet",
+      "plano": "detalhe",
+      "zoom": 1.58,
+      "centroX": 960,
+      "centroY": 450,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Tudo isso",
+      "ate": "Eu quero inventar",
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "zappy",
+            "dede-crianca"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "robo",
+      "plano": "conjunto",
+      "zoom": 1.62,
+      "centroX": 960,
+      "centroY": 446,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "guardar as suas",
+      "ate": "Primeiro a gente",
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "zappy",
+            "dede-crianca"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "lotado",
+      "plano": "detalhe",
+      "zoom": 1.68,
+      "centroX": 960,
+      "centroY": 438,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "o bilhete fica cheio",
+      "ate": "Por isso um mapa",
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "zappy",
+            "dede-crianca"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "praca",
+      "plano": "conjunto",
+      "zoom": 1.44,
+      "centroX": 1008,
+      "centroY": 446,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Olha a praça inteira",
+      "ate": "E o que não pode",
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "zappy",
+            "dede-crianca"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "bilhete",
+      "plano": "comparacao",
+      "zoom": 1.39,
+      "centroX": 1030,
+      "centroY": 445,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "O lugar de chegada",
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "zappy",
+            "dede-crianca"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": 1.75,
+      "pose": "aceno",
+      "segundos": 1.9
+    },
+    {
+      "ator": "helena",
+      "em": "Comigo está",
+      "pose": "apresentar",
+      "segundos": 1.4
+    },
+    {
+      "ator": "helena",
+      "em": "Então vem",
+      "pose": "bracos-abertos",
+      "segundos": 1.4
+    },
+    {
+      "ator": "helena",
+      "em": "Vamos começar",
+      "pose": "e-agora",
+      "segundos": 1
+    },
+    {
+      "ator": "helena",
+      "em": "Tudo isso",
+      "pose": "apresentar",
+      "segundos": 1.4
+    },
+    {
+      "ator": "dede-crianca",
+      "em": "o Dedé ficou",
+      "pose": "pensar",
+      "segundos": 1.9
+    },
+    {
+      "ator": "dede-crianca",
+      "em": "Se ele desenhar tudo",
+      "pose": "e-agora",
+      "segundos": 1.8
+    },
+    {
+      "ator": "helena",
+      "em": "Por isso um mapa",
+      "pose": "apresentar",
+      "segundos": 1.4
+    },
+    {
+      "ator": "helena",
+      "em": "aponte uma coisa",
+      "pose": "escuta",
+      "segundos": 1.6
+    },
+    {
+      "ator": "helena",
+      "em": "E o que não pode",
+      "pose": "e-agora",
+      "segundos": 1.4
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "O lugar de chegada",
+        "offset": 0.48,
+        "vez": 1,
+        "fim": false
+      },
+      "pose": "apresentar",
+      "segundos": 1.4
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Identificar os pontos de referência da praça.",
+      "ilustracao": "panorama"
+    },
+    {
+      "acao": "Comparar o bilhete cheio e o bilhete simples.",
+      "ilustracao": "lotado"
+    },
+    {
+      "acao": "Perceber que os passarinhos mudam de lugar.",
+      "ilustracao": "aves"
+    },
+    {
+      "acao": "Marcar a chegada sem revelar o destino da atividade.",
+      "ilustracao": "chegada"
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "zappy",
+      "fala": "Eu quero inventar coisas com você no clube!",
+      "tomada": "fala-zappy-exp-comp-1"
+    }
+  ],
+  "som": {
+    "ambiente": "jardim",
+    "volume": 0.38,
+    "efeitos": [
+      {
+        "em": "aperta o botão",
+        "efeito": "toque-mesa",
+        "volume": 0.16
+      },
+      {
+        "em": "chafariz passarinhos",
+        "efeito": "passarinho",
+        "volume": 0.15
+      },
+      {
+        "em": "Amanhã",
+        "efeito": "passarinho",
+        "volume": 0.16
+      }
+    ]
+  }
+}

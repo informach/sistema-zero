@@ -996,7 +996,8 @@ function Oficina({ config, marks, play, onDecide, onPlay, disabled }: Props) {
   )
 }
 
-function Praca() {
+function Praca({ destino, concluida }: { destino: 'ponte' | 'flor'; concluida: boolean }) {
+  const caminho = destino === 'flor' ? 'M392 130Q440 163 579 144' : 'M392 130L460 115'
   return (
     <svg
       viewBox="0 0 640 170"
@@ -1010,7 +1011,7 @@ function Praca() {
       <path d="M0 99Q148 64 342 102Q508 57 640 96V170H0Z" fill="#b2e18a" />
       <path d="M246 85Q210 108 237 126T216 170H340Q370 142 314 114T314 86" fill="#49b9df" />
       <path
-        d="M0 148L161 130M366 128L480 119L572 139"
+        d="M0 148L161 136M366 139L392 130L460 115M392 130Q440 163 579 144"
         fill="none"
         stroke="#ffe4ad"
         strokeWidth="29"
@@ -1038,6 +1039,21 @@ function Praca() {
         <circle cx="106" cy="76" r="22" />
       </g>
       <path d="M80 68v50" stroke="#895632" strokeWidth="11" />
+      <g fill="#fff" stroke="#293352" strokeWidth="3">
+        <path d="M33 141V84" strokeWidth="6" />
+        <path d="M35 84H71L59 95L71 106H35Z" fill="#3368e8" />
+        <circle cx="33" cy="144" r="9" />
+      </g>
+      {concluida && (
+        <path
+          d={`M42 144L161 139Q260 96 366 139L392 130 ${caminho}`}
+          fill="none"
+          stroke="#1d4fc6"
+          strokeDasharray="6 12"
+          strokeWidth="7"
+          strokeLinecap="round"
+        />
+      )}
     </svg>
   )
 }
@@ -1310,7 +1326,7 @@ function Laboratorio({ config, play, marks, disabled, onPlay, onDecide }: Props)
   return (
     <div className="ix-lab" ref={quadro}>
       {mapa ? (
-        <Praca />
+        <Praca destino={c} concluida={fim} />
       ) : rota ? (
         <Caminho p={p} n={n} obra={c === 'obra'} />
       ) : formatos ? (
