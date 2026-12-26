@@ -11,6 +11,7 @@ import { useMemo } from 'react'
 import { areaDaTrilha } from '@/lib/aprender'
 import { useCrianca, useFaixa } from '../moldura/faixa'
 import { PedagogicalDifficultyBadges } from '../pedagogical-difficulty-badges'
+import { desenhoDaProva } from './desenho-da-prova'
 import { useEstrelas } from './estrelas'
 
 export interface AtividadeDaLista {
@@ -56,7 +57,8 @@ export function ListaDeAtividades({
     <Grade colunas={atividades.length === 4 ? 2 : 3}>
       {atividades.map((atividade, i) => {
         const [nome, paraQuem] = nomeEmDuasPartes(atividade.title)
-        const { icone, cor } = areaDaTrilha(atividade.area ?? null)
+        const { icone, cor } =
+          desenhoDaProva(atividade.title) ?? areaDaTrilha(atividade.area ?? null)
         const acesas = estrelas?.[i]?.estrelas ?? (atividade.done ? 3 : null)
         const verbo = faisca ? 'Brincar' : 'Ver a atividade'
         return (

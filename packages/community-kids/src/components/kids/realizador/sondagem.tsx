@@ -15,9 +15,9 @@ import type { SondagemDoRealizador } from '@sistemazero/member-shell/components/
 import { CalculadoraDaProva } from '@sistemazero/member-shell/components/activity-library/explorador-simulado/prova/consulta'
 import { useTamanhoDaTela } from '@sistemazero/member-shell/components/activity-library/explorador-simulado/prova/tela'
 import {
+  Balao,
   Botao,
   BotaoComFigura,
-  Cabecalho,
   Cartao,
   type CorDeFuncao,
   Escolhas,
@@ -28,7 +28,6 @@ import {
   Placa,
   Selo,
   Voltar,
-  Zappy,
 } from '@sistemazero/member-shell/components/kids'
 import { ZappyOuvirButton } from '@sistemazero/member-shell/components/zappy-ouvir-button'
 import {
@@ -87,23 +86,19 @@ const PERCURSO: Readonly<Record<RealizadorTrack, Desenhado>> = {
 }
 const maiuscula = (t: string) => t.replace(/^./, (m) => m.toUpperCase())
 
-/** O alto de cada tela: o Zappy, o título com o Ouvir e a frase. */
+/** O alto de cada tela: o Zappy diz o título e a frase, com o Ouvir. */
 function Alto({
   pose,
   titulo,
   frase,
   ouvir,
-}: Readonly<{
-  pose: 'speaking' | 'happy'
-  titulo: string
-  frase: string
-  ouvir: string
-}>) {
+}: Readonly<{ pose: 'speaking' | 'happy'; titulo: string; frase: string; ouvir: string }>) {
   return (
-    <div className="kz-linha">
-      <Zappy pose={pose} />
-      <Cabecalho titulo={titulo} frase={frase} ouvir={[ouvir]} className="min-w-0 flex-1" />
-    </div>
+    <Balao largo pose={pose} ouvir={[ouvir]}>
+      <span>{titulo}</span>
+      <br />
+      <span className="kz-apoio">{frase}</span>
+    </Balao>
   )
 }
 
@@ -241,13 +236,13 @@ export function SondagemDoRealizadorTela({
     corpo = (
       <Folhas divisao={tamanho === 'grande' ? 'abertura' : 'uma'}>
         <Folha noAlto>
-          <Selo>
+          <Selo className="self-start">
             {i === itens.length - 1
               ? `Do seu objetivo: ${item.topic.toLowerCase()}`
               : maiuscula(item.topic)}
           </Selo>
           <span className="kz-linha">
-            <h1 className="kz-secao min-w-0 flex-1">{item.question}</h1>
+            <h2 className="kz-secao min-w-0 flex-1">{item.question}</h2>
             <ZappyOuvirButton
               key={item.question}
               textos={[`${item.question} ${item.options.join('. ')}. Ou: não sei ainda.`]}
@@ -395,12 +390,7 @@ export function SondagemDoRealizadorTela({
             rotulo="A sondagem"
             voltar={<Voltar como="button" rotulo="Sair" onClick={onSair} />}
             placa={
-              <Placa
-                nivel="span"
-                nome="Simulado de Matemática"
-                lugar="Antes de escolher a prova"
-                cor="azul"
-              />
+              <Placa nome="Simulado de Matemática" lugar="Antes de escolher a prova" cor="azul" />
             }
             rodadas={
               tela === 'item' ? (

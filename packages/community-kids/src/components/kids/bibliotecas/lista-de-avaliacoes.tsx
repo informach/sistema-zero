@@ -11,13 +11,14 @@ import { EsqueletoDeLinhas } from '@sistemazero/member-shell/components/estados/
 import { Botao, Linha, Lista, passo, Recado } from '@sistemazero/member-shell/components/kids'
 import { ZappyOuvirButton } from '@sistemazero/member-shell/components/zappy-ouvir-button'
 import { sessionFetch } from '@sistemazero/member-shell/lib/session-fetch'
-import { ArrowRight, Compass, Map as Mapa, Puzzle, Shapes, Trophy } from 'lucide-react'
+import { ArrowRight, Map as Mapa, Trophy } from 'lucide-react'
 import Link from 'next/link'
 import { useCallback } from 'react'
 import { FimDaLista } from '../convivio/fim-da-lista'
 import { enderecoDaAtividade } from '../explorador/volta-ao-mapa'
 import { useCrianca, useFaixa } from '../moldura/faixa'
 import { NaoAbriu } from '../moldura/nao-abriu'
+import { desenhoDaProva } from './desenho-da-prova'
 
 /** Se os problemas são novos para a pessoa, na fala de cada faixa. */
 const NOVIDADE: Readonly<
@@ -39,14 +40,6 @@ const NOVIDADE: Readonly<
 }
 export const fraseDaNovidade = (novidade: AssessmentNovelty, faixa: AgeBand) =>
   passo(faixa, NOVIDADE[novidade])
-
-/** O desenho de cada prova: o Canguru, a Mirim, a OBMEP. O diagnóstico é a bússola. */
-function desenhoDaProva(titulo: string) {
-  if (/diagn[óo]stico/i.test(titulo)) return { icone: Compass, cor: 'teal' } as const
-  if (/canguru/i.test(titulo)) return { icone: Puzzle, cor: 'azul' } as const
-  if (/mirim/i.test(titulo)) return { icone: Shapes, cor: 'verde' } as const
-  return { icone: Trophy, cor: 'roxo' } as const
-}
 
 /** O nome sem o começo que só interessa à equipe. */
 export const nomeDaAvaliacao = (titulo: string) => titulo.replace(/^Avaliação reservada · /, '')
@@ -117,7 +110,7 @@ export function ListaDeAvaliacoes({
           return (
             <Linha
               key={item.activityId}
-              {...desenhoDaProva(item.title)}
+              {...(desenhoDaProva(item.title) ?? { icone: Trophy, cor: 'roxo' })}
               nome={nome}
               frase={frase}
               lado={

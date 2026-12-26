@@ -1,5 +1,6 @@
 import type { ActivityPlayerView } from '@sistemazero/core/activity-attempts'
 import type { ASSESSMENT_PLAN_GOALS } from '@sistemazero/core/activity-learning'
+import type { AgeBand } from '@sistemazero/core/age-bands'
 import { ActivityPlayer } from '@sistemazero/member-shell/components/activity-library/activity-player'
 import { createActivityPlayerApi } from '@sistemazero/member-shell/components/activity-library/activity-player-api'
 import type { ResumoDoSimulado } from '@sistemazero/member-shell/components/activity-library/explorador-simulado/api-do-realizador'
@@ -12,12 +13,17 @@ import { Zappy } from '@sistemazero/member-shell/components/kids'
 import { PecasDoKids } from '@sistemazero/ui/kids'
 import { type ReactNode, useEffect, useMemo, useState } from 'react'
 import { createRoot } from 'react-dom/client'
+import { ListaDeAvaliacoes } from '../../src/components/kids/bibliotecas/lista-de-avaliacoes'
 import { MapaDasMissoes } from '../../src/components/kids/bibliotecas/mapa-das-missoes'
 import { AberturaDoJogoDaTrilha } from '../../src/components/kids/jogos/abertura'
 import { ComAsCores, jogoNaTrilha, mecanicaDoJogo } from '../../src/components/kids/jogos/na-trilha'
 import { partidaDoJogo } from '../../src/components/kids/jogos/partida'
+import { KidsBand } from '../../src/components/kids/kids-band'
+import { AltoDaPagina } from '../../src/components/kids/moldura/alto-da-pagina'
 import { ChamarAdulto } from '../../src/components/kids/moldura/chamar-adulto'
 import { FamiliaNaFaixa } from '../../src/components/kids/moldura/familia-na-faixa'
+import { PlatformSupports } from '../../src/components/kids/platform-supports'
+import { SondagemDoRealizadorTela } from '../../src/components/kids/realizador/sondagem'
 import { faiscaTrilhaDaBiblioteca } from '../../src/lib/faisca-biblioteca'
 import { naTela } from '../fixtures/atividade-na-tela'
 
@@ -246,10 +252,52 @@ function SimuladoPreview() {
   return <div className="flex min-h-dvh w-full flex-col">{tela}</div>
 }
 
+/**
+ * A sondagem do Realizador (`?tela=sondagem`) e a página "Diagnósticos e simulados"
+ * (`?tela=avaliacoes&faixa=inventor`, com `&vazia=1` ou `&falha=1`).
+ */
+function SondagemPreview() {
+  document.documentElement.dataset.band = 'realizador'
+  return (
+    <div className="flex min-h-dvh w-full flex-col">
+      <SondagemDoRealizadorTela
+        abrirProva={(percurso) => {
+          location.hash = percurso
+        }}
+        onSair={() => {
+          location.hash = 'saiu'
+        }}
+      />
+    </div>
+  )
+}
+function AvaliacoesPreview() {
+  const faixa = new URLSearchParams(location.search).get('faixa') as AgeBand | null
+  document.documentElement.dataset.band = faixa ?? 'construtor'
+  const frase = 'Responda no seu ritmo. Você vê o resultado depois de encerrar.'
+  return (
+    <PlatformSupports band={faixa ?? 'construtor'} viewerId="previa" readOnly>
+      <main id="main-content" data-sz-pagina className="flex min-h-dvh flex-col">
+        <KidsBand tone="creme" innerClassName="flex flex-col gap-(--fx-vao)">
+          <AltoDaPagina
+            titulo="Diagnósticos e simulados"
+            frase={frase}
+            fala={['Diagnósticos e simulados.', frase]}
+            voltar={{ href: '#', label: 'Voltar para a biblioteca' }}
+          />
+          <ListaDeAvaliacoes libraryId={BIBLIOTECA} subjectKey="previa" />
+        </KidsBand>
+      </main>
+    </PlatformSupports>
+  )
+}
+
 /** Ensaio local: usa o player e o CSS reais. Nenhuma chamada ao ambiente publicado. */
 function Preview() {
   if (new URLSearchParams(location.search).has('simulado')) return <SimuladoPreview />
   const tela = new URLSearchParams(location.search).get('tela')
+  if (tela === 'sondagem') return <SondagemPreview />
+  if (tela === 'avaliacoes') return <AvaliacoesPreview />
   if (tela === 'abertura' || tela === 'trilha') return <FaiscaTela tela={tela} />
   if (tela)
     return (
