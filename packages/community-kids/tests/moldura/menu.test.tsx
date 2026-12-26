@@ -5,7 +5,11 @@ import { act, cleanup, fireEvent, render, screen, within } from '@testing-librar
 import { hydrateRoot, type Root } from 'react-dom/client'
 import { renderToString } from 'react-dom/server'
 import { useFocusMode } from '@/components/kids/focus-mode'
-import { BarraDoCelular, TopoChegando, TopoDoCelular } from '@/components/kids/moldura/menu-do-celular'
+import {
+  BarraDoCelular,
+  TopoChegando,
+  TopoDoCelular,
+} from '@/components/kids/moldura/menu-do-celular'
 import { GrupoDoMenu, MenuLateral } from '@/components/kids/moldura/menu-lateral'
 import { menuDoLadoDesde } from '@/components/kids/moldura/use-menu-da-pagina'
 import { NAV_ITEMS, type NavItem, visibleChildren } from '@/components/kids/nav'
