@@ -31,13 +31,10 @@ import {
   voltaDaAtividade,
   voltaDeAprender,
 } from '@/components/kids/explorador/volta-ao-mapa'
-import {
-  FaiscaTelaDeJogo,
-  faiscaGameMechanic,
-  faiscaTelaDoJogo,
-} from '@/components/kids/faisca/faisca-jogos'
 import { ehSimuladoDoInventor } from '@/components/kids/inventor/simulado'
 import { SimuladoDoInventorNaTentativa } from '@/components/kids/inventor/simulado-tela'
+import { ComAsCores, jogoNaTrilha, mecanicaDoJogo } from '@/components/kids/jogos/na-trilha'
+import { partidaDoJogo } from '@/components/kids/jogos/partida'
 import { KidsBand } from '@/components/kids/kids-band'
 import { AtividadeNaoAbriu } from '@/components/kids/moldura/nao-abriu'
 import { usePlatformBand } from '@/components/kids/platform-supports'
@@ -206,8 +203,6 @@ export function AttemptPlayer({
         outraProva={outraProva}
       />
     )
-  // Os jogos da Faísca: a tela de jogo na cor da ilha, com a barra, a gaveta do adulto e o fim.
-  const mechanic = faiscaGameMechanic(view.content)
   const finance = financeGame(view.content)
   if (
     finance &&
@@ -228,7 +223,7 @@ export function AttemptPlayer({
         level={level}
       />
     )
-  const game = mechanic === 'vila' ? vilaGame(view.content) : undefined
+  const game = vilaGame(view.content)
   if (
     game &&
     !view.attempt.sharedSessionId &&
@@ -247,22 +242,22 @@ export function AttemptPlayer({
         level={level}
       />
     )
-  if (
-    mechanic &&
-    mechanic !== 'vila' &&
-    mechanic !== 'fin_construtor' &&
-    mechanic !== 'fin_realizador' &&
-    mechanic !== 'fin_visionario' &&
-    mechanic !== 'fin_arquiteto' &&
-    mechanic !== 'fin_inventor'
-  ) {
-    const libraryBack = voltaDaAtividade(view.attempt.libraryId, origin)
-    const back = origin ? libraryBack : { ...libraryBack, label: 'Voltar ao mapa da trilha' }
-    const tela = faiscaTelaDoJogo(view, mechanic, {
-      back,
-      onExit: () => router.push(back.href),
-    })
-    return <FaiscaTelaDeJogo cores={tela.cores}>{player(tela.game)}</FaiscaTelaDeJogo>
+  // Os jogos em que cada rodada é uma etapa: a barra, a fala, o palco e o pé do design system.
+  const mecanica = mecanicaDoJogo(view.content)
+  if (mecanica) {
+    const daBiblioteca = voltaDaAtividade(view.attempt.libraryId, origin)
+    const voltar = origin ? daBiblioteca : { ...daBiblioteca, label: 'Voltar ao mapa' }
+    return (
+      <ComAsCores cores={jogoNaTrilha(view.activityTitle, mecanica).cores}>
+        {player(
+          partidaDoJogo(view, mecanica, {
+            voltar,
+            de: origin,
+            sair: () => router.push(voltar.href),
+          }),
+        )}
+      </ComAsCores>
+    )
   }
   return (
     <KidsBand tone="creme">

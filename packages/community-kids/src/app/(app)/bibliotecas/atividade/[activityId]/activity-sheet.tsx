@@ -30,14 +30,10 @@ import {
   voltaDaAtividade,
 } from '@/components/kids/explorador/volta-ao-mapa'
 import { FaiscaVazio } from '@/components/kids/faisca/faisca-estados'
-import {
-  FaiscaJogoAbertura,
-  FaiscaTelaDeJogo,
-  faiscaGameMechanic,
-  faiscaJogoNaTrilha,
-} from '@/components/kids/faisca/faisca-jogos'
 import { ehSimuladoDoInventor } from '@/components/kids/inventor/simulado'
 import { SimuladoDoInventorNaFicha } from '@/components/kids/inventor/simulado-tela'
+import { AberturaDoJogoDaTrilha, type AcaoDaAbertura } from '@/components/kids/jogos/abertura'
+import { mecanicaDoJogo } from '@/components/kids/jogos/na-trilha'
 import { KidsBand } from '@/components/kids/kids-band'
 import { AltoDaPagina } from '@/components/kids/moldura/alto-da-pagina'
 import { useFaixaVisual } from '@/components/kids/moldura/faixa'
@@ -368,10 +364,8 @@ export function ActivitySheet(props: {
     )
   }
 
-  // Os jogos da Faísca (Matemática · Faísca · Básico) têm abertura própria: o desenho da
-  // brincadeira, as rodadas e o "Vamos!" no lugar da ficha escrita.
-  const mechanic = sheet.variants.length > 1 ? null : faiscaGameMechanic(content)
-  const game = mechanic === 'vila' ? vilaGame(content) : undefined
+  const umaForma = sheet.variants.length <= 1
+  const game = umaForma ? vilaGame(content) : undefined
   if (game)
     return (
       <VilaSheet
@@ -392,39 +386,40 @@ export function ActivitySheet(props: {
         }
       />
     )
-  if (
-    mechanic &&
-    mechanic !== 'vila' &&
-    mechanic !== 'fin_construtor' &&
-    mechanic !== 'fin_realizador' &&
-    mechanic !== 'fin_visionario' &&
-    mechanic !== 'fin_arquiteto' &&
-    mechanic !== 'fin_inventor'
-  )
-    return (
-      <FaiscaTelaDeJogo cores={faiscaJogoNaTrilha(content.title, mechanic).cores}>
-        <FaiscaJogoAbertura
-          back={{
-            label: origin ? back.label : 'Voltar ao mapa da trilha',
-            onExit: () => router.push(back.href),
-          }}
-          content={content}
-          mechanic={mechanic}
-          withdrawn={sheet.withdrawn}
-          message={message}
-          acao={
-            open
-              ? {
-                  kind: 'continue',
-                  onContinue: () => router.push(enderecoDaTentativa(open.attemptId, origin)),
-                }
-              : license && !sheet.withdrawn
-                ? { kind: 'start', busy: busy || variantPending, onStart: () => void start() }
-                : { kind: 'locked' }
-          }
-        />
-      </FaiscaTelaDeJogo>
+  // Os jogos em que cada rodada é uma etapa abrem com a telinha "Veja como joga" e o "Vamos!".
+  const mecanica = umaForma ? mecanicaDoJogo(content) : null
+  if (mecanica) {
+    const jaFez = home.attempts.some(
+      (attempt) =>
+        attempt.activityId === sheet.activityId &&
+        !attempt.sharedSessionId &&
+        attempt.state === 'completed',
     )
+    const acao: AcaoDaAbertura = open
+      ? {
+          tipo: 'continuar',
+          tentativa: open.attemptId,
+          onClick: () => router.push(enderecoDaTentativa(open.attemptId, origin)),
+        }
+      : sheet.withdrawn
+        ? { tipo: 'mudou' }
+        : license
+          ? {
+              tipo: jaFez ? 'deNovo' : 'comecar',
+              ocupado: busy || variantPending,
+              onClick: () => void start(),
+            }
+          : { tipo: 'fechado' }
+    return (
+      <AberturaDoJogoDaTrilha
+        content={content}
+        mecanica={mecanica}
+        recado={message}
+        acao={acao}
+        voltar={origin ? back : { ...back, label: 'Voltar ao mapa' }}
+      />
+    )
+  }
 
   return (
     <PaginaComum back={back}>

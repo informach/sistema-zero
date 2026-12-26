@@ -9,7 +9,7 @@ import { EXPLORADOR_INTERMEDIARIO_ACTIVITIES } from '@sistemazero/core/activity-
 import { FAISCA_FINANCAS_BASICO_ACTIVITIES } from '@sistemazero/core/activity-games/catalog-financas'
 import { FAISCA_INTERMEDIARIO_ACTIVITIES } from '@sistemazero/core/activity-games/catalog-intermediario'
 import { PLANOS_FINANCEIROS } from '@sistemazero/core/activity-games/catalog-planejamento'
-import { roteiroDaDemonstracao } from '../src/components/kids/faisca/demonstracoes'
+import { roteiroDaDemonstracao } from '../src/components/kids/jogos/demonstracoes'
 
 type Jogo = Readonly<{ title: string; rounds: readonly Readonly<{ config: FaiscaGameConfig }>[] }>
 

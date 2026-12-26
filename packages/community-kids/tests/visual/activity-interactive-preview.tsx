@@ -9,40 +9,27 @@ import {
 } from '@sistemazero/member-shell/components/activity-library/explorador-simulado/simulado-do-explorador'
 import { type CSSProperties, type ReactNode, useEffect, useMemo, useState } from 'react'
 import { createRoot } from 'react-dom/client'
-import {
-  FaiscaJogoAbertura,
-  FaiscaTelaDeJogo,
-  faiscaGameMechanic,
-  faiscaJogoNaTrilha,
-  faiscaTelaDoJogo,
-  faiscaTrilhaDaBiblioteca,
-} from '../../src/components/kids/faisca/faisca-jogos'
-import { FaiscaBibliotecaMapaTela } from '../../src/components/kids/faisca/faisca-mapa'
+import { MapaDasMissoes } from '../../src/components/kids/bibliotecas/mapa-das-missoes'
+import { AberturaDoJogoDaTrilha } from '../../src/components/kids/jogos/abertura'
+import { ComAsCores, jogoNaTrilha, mecanicaDoJogo } from '../../src/components/kids/jogos/na-trilha'
+import { partidaDoJogo } from '../../src/components/kids/jogos/partida'
+import { faiscaTrilhaDaBiblioteca } from '../../src/lib/faisca-biblioteca'
 
-const MAPA = { href: '#mapa', label: 'Voltar ao mapa da trilha' }
+const MAPA = { href: '#mapa', label: 'Voltar ao mapa' }
 
 const api = createActivityPlayerApi('/__preview')
 const unused = () => null
 
-const BASICO = '9d000000-0000-4000-8000-000000000001'
-const INTERMEDIARIO = '9d000000-0000-4000-8000-000000000002'
-const FINANCAS_BASICO = '9d000000-0000-4000-8000-000000000004'
-const FINANCAS_AVANCADO = '9d000000-0000-4000-8000-000000000006'
-const FINANCAS_INTERMEDIARIO = '9d000000-0000-4000-8000-000000000005'
-const AVANCADO = '9d000000-0000-4000-8000-000000000003'
-const EXPLORADOR = '9d000000-0000-4000-8000-000000000004'
-const EXPLORADOR_INTERMEDIARIO = '9d000000-0000-4000-8000-000000000007'
-const EXPLORADOR_AVANCADO = '9d000000-0000-4000-8000-000000000008'
+const BIBLIOTECA = '9d000000-0000-4000-8000-000000000001'
 
 /**
  * A abertura de um jogo (`?tela=abertura&jogo=N`) e a página do mapa da biblioteca
- * (`?tela=trilha[&nivel=intermediario|avancado][&feitas=N]`): N paradas feitas e a seguinte com 1 rodada.
- * O Explorador: `&perfil=explorador` (Básico) ou `&perfil=explorador&nivel=intermediario` (sem
- * `feitas`, a expedição começa do zero, como nos canvas).
+ * (`?tela=trilha[&nivel=intermediario|avancado][&feitas=N]`): N paradas feitas.
+ * O Explorador: `&perfil=explorador` (Básico) ou `&perfil=explorador&nivel=intermediario`.
  */
 function FaiscaTela({ tela }: { tela: string }) {
   const [data, setData] = useState<{
-    content: Parameters<typeof faiscaGameMechanic>[0] | null
+    content: Parameters<typeof mecanicaDoJogo>[0] | null
     items: Parameters<typeof faiscaTrilhaDaBiblioteca>[0]
   } | null>(null)
   useEffect(() => {
@@ -54,80 +41,30 @@ function FaiscaTela({ tela }: { tela: string }) {
   if (tela === 'trilha') {
     const paradas = faiscaTrilhaDaBiblioteca(data.items)
     if (!paradas) return <p role="alert">Trilha não reconhecida.</p>
-    const params = new URLSearchParams(location.search)
-    const explorador = params.get('perfil') === 'explorador'
-    const quantas = Number(params.get('feitas') ?? (explorador ? 0 : 2))
-    const nivel = params.get('nivel')
-    const libraryId = explorador
-      ? nivel === 'intermediario'
-        ? EXPLORADOR_INTERMEDIARIO
-        : nivel === 'avancado'
-          ? EXPLORADOR_AVANCADO
-          : EXPLORADOR
-      : nivel === 'financas-basico'
-        ? FINANCAS_BASICO
-        : nivel === 'financas-avancado'
-          ? FINANCAS_AVANCADO
-          : nivel === 'financas-intermediario'
-            ? FINANCAS_INTERMEDIARIO
-            : nivel === 'avancado'
-              ? AVANCADO
-              : nivel === 'intermediario'
-                ? INTERMEDIARIO
-                : BASICO
-    // Sem nenhuma feita, nada começado (a fala de boas-vindas); senão a seguinte com 1 rodada.
-    const feitas = paradas.slice(0, quantas ? quantas + 1 : 0).map((parada, index) => ({
-      attemptId: `9c000000-0000-4000-8000-${String(index + 1).padStart(12, '0')}`,
-      activityId: parada.item.activityId,
-      libraryId,
-      activityTitle: parada.item.title,
-      state: index < quantas ? ('completed' as const) : ('in_progress' as const),
-      sharedSessionId: null,
-      updatedAt: new Date().toISOString(),
-    }))
-    const agora = paradas[quantas]
+    const feitas = Number(new URLSearchParams(location.search).get('feitas') ?? 0)
     return (
-      <FaiscaBibliotecaMapaTela
-        paradas={paradas}
-        libraryId={libraryId}
+      <MapaDasMissoes
+        paradas={paradas.map((parada, i) => ({
+          ...parada,
+          item: { ...parada.item, done: i < feitas },
+        }))}
+        libraryId={BIBLIOTECA}
         href={() => '#'}
-        dados={{
-          bibliotecas: [
-            { libraryId: BASICO, title: 'Matemática · Faísca · Básico' },
-            { libraryId: INTERMEDIARIO, title: 'Matemática · Faísca · Intermediário' },
-            { libraryId: AVANCADO, title: 'Matemática · Faísca · Avançado' },
-            { libraryId: EXPLORADOR, title: 'Matemática · Explorador · Básico' },
-            { libraryId: FINANCAS_BASICO, title: 'Educação financeira · Faísca · Básico' },
-            {
-              libraryId: FINANCAS_INTERMEDIARIO,
-              title: 'Educação financeira · Faísca · Intermediário',
-            },
-            {
-              libraryId: EXPLORADOR_INTERMEDIARIO,
-              title: 'Matemática · Explorador · Intermediário',
-            },
-            { libraryId: EXPLORADOR_AVANCADO, title: 'Matemática · Explorador · Avançado' },
-          ],
-          attempts: feitas,
-          rodadas: new Map(agora && quantas ? [[agora.item.activityId, 1]] : []),
-        }}
+        voltar={{ href: '#', label: 'Voltar para as bibliotecas' }}
       />
     )
   }
   if (!data.content) return <p role="alert">Jogo inexistente.</p>
-  const mechanic = faiscaGameMechanic(data.content)
-  if (!mechanic) return <p role="alert">Não é um jogo.</p>
+  const mecanica = mecanicaDoJogo(data.content)
+  if (!mecanica) return <p role="alert">Não é um jogo.</p>
   return (
-    <FaiscaTelaDeJogo cores={faiscaJogoNaTrilha(data.content.title, mechanic).cores}>
-      <FaiscaJogoAbertura
-        content={data.content}
-        mechanic={mechanic}
-        withdrawn={false}
-        message={null}
-        acao={{ kind: 'start', busy: false, onStart: () => {} }}
-        back={{ label: MAPA.label, onExit: () => (location.hash = 'saiu') }}
-      />
-    </FaiscaTelaDeJogo>
+    <AberturaDoJogoDaTrilha
+      content={data.content}
+      mecanica={mecanica}
+      recado={null}
+      acao={{ tipo: 'comecar', ocupado: false, onClick: () => {} }}
+      voltar={MAPA}
+    />
   )
 }
 
@@ -293,7 +230,7 @@ function SimuladoPreview() {
         {tela}
       </div>
     )
-  return <FaiscaTelaDeJogo cores={CORES_DO_SIMULADO}>{tela}</FaiscaTelaDeJogo>
+  return <ComAsCores cores={CORES_DO_SIMULADO}>{tela}</ComAsCores>
 }
 
 /** Ensaio local: usa o player e o CSS reais. Nenhuma chamada ao ambiente publicado. */
@@ -328,16 +265,10 @@ function PlayerPreview() {
   }, [])
   if (!initial && !error) return <p>Preparando a atividade…</p>
   // Os jogos da Faísca abrem na tela de jogo, como na tentativa do Kids.
-  const mechanic = initial ? faiscaGameMechanic(initial.content) : null
-  if (initial && mechanic) {
-    const tela = faiscaTelaDoJogo(initial, mechanic, {
-      back: MAPA,
-      onExit: () => {
-        location.hash = 'saiu'
-      },
-    })
+  const mecanica = initial ? mecanicaDoJogo(initial.content) : null
+  if (initial && mecanica)
     return (
-      <FaiscaTelaDeJogo cores={tela.cores}>
+      <ComAsCores cores={jogoNaTrilha(initial.activityTitle, mecanica).cores}>
         <ActivityPlayer
           key={initial.attempt.id}
           initial={initial}
@@ -345,11 +276,15 @@ function PlayerPreview() {
           workspace={unused}
           playStage={unused}
           onRestarted={() => location.reload()}
-          game={tela.game}
+          game={partidaDoJogo(initial, mecanica, {
+            voltar: MAPA,
+            sair: () => {
+              location.hash = 'saiu'
+            },
+          })}
         />
-      </FaiscaTelaDeJogo>
+      </ComAsCores>
     )
-  }
   return (
     <main className="mx-auto flex max-w-4xl flex-col gap-6 p-4 sm:p-8">
       <header className="flex items-center justify-between gap-4 border-b border-border pb-4">
