@@ -305,11 +305,7 @@
       "y": 704,
       "escala": 0.67,
       "de": "Agora é a sua vez",
-      "pulsar": [
-        "Toque em Testar",
-        "Teste as setas",
-        "e teste de novo"
-      ]
+      "pulsar": ["Toque em Testar", "Teste as setas", "e teste de novo"]
     },
     {
       "arte": "clube-bt-cima",
@@ -397,9 +393,7 @@
       "ate": "O Dedé vai",
       "compor": [
         {
-          "ids": [
-            "helena"
-          ],
+          "ids": ["helena"],
           "dx": 722,
           "dy": -66,
           "escala": 1
@@ -418,12 +412,7 @@
       "ate": "Chegou à cesta",
       "compor": [
         {
-          "ids": [
-            "helena",
-            "dede-crianca",
-            "debinha-crianca",
-            "zappy"
-          ],
+          "ids": ["helena", "dede-crianca", "debinha-crianca", "zappy"],
           "ocultar": true,
           "firme": true
         }
@@ -440,12 +429,7 @@
       "de": "Toque em Direita",
       "compor": [
         {
-          "ids": [
-            "helena",
-            "dede-crianca",
-            "debinha-crianca",
-            "zappy"
-          ],
+          "ids": ["helena", "dede-crianca", "debinha-crianca", "zappy"],
           "ocultar": true,
           "firme": true
         }
@@ -535,62 +519,20 @@
       "fala": "Então eu jogo o plano inteiro fora e começo de novo?",
       "tomada": "fala-zappy-exp-comp-2",
       "retiming": [
-        [
-          0,
-          0
-        ],
-        [
-          0.07,
-          0.02
-        ],
-        [
-          0.16,
-          0.4
-        ],
-        [
-          0.24,
-          0.43
-        ],
-        [
-          0.54,
-          0.6
-        ],
-        [
-          0.57,
-          0.61
-        ],
-        [
-          0.94,
-          0.96
-        ],
-        [
-          1.14,
-          1.09
-        ],
-        [
-          1.33,
-          1.49
-        ],
-        [
-          1.5,
-          2.02
-        ],
-        [
-          2.09,
-          2.09
-        ],
-        [
-          3.37,
-          3.36
-        ],
-        [
-          3.56,
-          3.86
-        ],
-        [
-          3.96,
-          3.96
-        ]
+        [0, 0],
+        [0.07, 0.02],
+        [0.16, 0.4],
+        [0.24, 0.43],
+        [0.54, 0.6],
+        [0.57, 0.61],
+        [0.94, 0.96],
+        [1.14, 1.09],
+        [1.33, 1.49],
+        [1.5, 2.02],
+        [2.09, 2.09],
+        [3.37, 3.36],
+        [3.56, 3.86],
+        [3.96, 3.96]
       ]
     }
   ],
@@ -613,34 +555,13 @@
   "tratamentoVoz": {
     "sha256": "1b91587541d51fab99e615548009281c5cec4c4e9a604d0c9303566bc05ffd35",
     "tempos": [
-      [
-        14.47,
-        14.47
-      ],
-      [
-        14.61,
-        14.8
-      ],
-      [
-        15.71,
-        15.25
-      ],
-      [
-        15.8,
-        15.48
-      ],
-      [
-        18.55,
-        18.91
-      ],
-      [
-        18.85,
-        19.63
-      ],
-      [
-        19.75,
-        19.75
-      ]
+      [14.47, 14.47],
+      [14.61, 14.8],
+      [15.71, 15.25],
+      [15.8, 15.48],
+      [18.55, 18.91],
+      [18.85, 19.63],
+      [19.75, 19.75]
     ]
   }
 }

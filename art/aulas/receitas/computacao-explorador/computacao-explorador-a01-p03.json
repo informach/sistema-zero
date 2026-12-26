@@ -278,9 +278,7 @@
       "escala": 1,
       "de": "Agora é a sua vez",
       "ate": "No fim descubra",
-      "pulsar": [
-        "Toque em duas pistas"
-      ]
+      "pulsar": ["Toque em duas pistas"]
     },
     {
       "arte": "clube-barraca",
@@ -290,9 +288,7 @@
       "escala": 1,
       "de": "Agora é a sua vez",
       "ate": "No fim descubra",
-      "pulsar": [
-        "Toque em duas pistas"
-      ]
+      "pulsar": ["Toque em duas pistas"]
     },
     {
       "arte": "clube-flor",
@@ -302,9 +298,7 @@
       "escala": 1,
       "de": "Agora é a sua vez",
       "ate": "No fim descubra",
-      "pulsar": [
-        "Toque em duas pistas"
-      ]
+      "pulsar": ["Toque em duas pistas"]
     },
     {
       "arte": "clube-testar",
@@ -314,9 +308,7 @@
       "escala": 1,
       "de": "Agora é a sua vez",
       "ate": "No fim descubra",
-      "pulsar": [
-        "em Testar"
-      ]
+      "pulsar": ["em Testar"]
     },
     {
       "arte": "clube-veiculos",
@@ -339,9 +331,7 @@
       "ate": "Olha os brinquedos",
       "compor": [
         {
-          "ids": [
-            "helena"
-          ],
+          "ids": ["helena"],
           "dx": 722,
           "dy": -66,
           "escala": 1
@@ -360,10 +350,7 @@
       "ate": "Agora a Debinha muda",
       "compor": [
         {
-          "ids": [
-            "helena",
-            "debinha-crianca"
-          ],
+          "ids": ["helena", "debinha-crianca"],
           "ocultar": true,
           "firme": true
         }
@@ -381,10 +368,7 @@
       "ate": "Os brinquedos são",
       "compor": [
         {
-          "ids": [
-            "helena",
-            "debinha-crianca"
-          ],
+          "ids": ["helena", "debinha-crianca"],
           "ocultar": true,
           "firme": true
         }
@@ -402,10 +386,7 @@
       "ate": "Agora é a sua vez",
       "compor": [
         {
-          "ids": [
-            "helena",
-            "debinha-crianca"
-          ],
+          "ids": ["helena", "debinha-crianca"],
           "ocultar": true,
           "firme": true
         }
@@ -423,10 +404,7 @@
       "ate": "No fim descubra",
       "compor": [
         {
-          "ids": [
-            "helena",
-            "debinha-crianca"
-          ],
+          "ids": ["helena", "debinha-crianca"],
           "ocultar": true,
           "firme": true
         }

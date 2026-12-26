@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test'
+
 test.use({ viewport: { width: 390, height: 844 }, hasTouch: true })
 test('Prensa separa ordem e quantidade e cada máquina recebe o comando certo', async ({ page }) => {
   test.setTimeout(92000)

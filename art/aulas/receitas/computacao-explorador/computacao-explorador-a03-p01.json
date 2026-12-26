@@ -237,9 +237,7 @@
       "escala": 1.94,
       "de": "O carimbo da prensa",
       "ate": "A Debinha fez",
-      "pulsar": [
-        "um sol"
-      ]
+      "pulsar": ["um sol"]
     },
     {
       "arte": "clube-tapete",
@@ -486,9 +484,7 @@
       "ate": "Ela aperta",
       "compor": [
         {
-          "ids": [
-            "helena"
-          ],
+          "ids": ["helena"],
           "dx": 722,
           "dy": -66,
           "escala": 1
@@ -507,10 +503,7 @@
       "ate": "A Debinha fez",
       "compor": [
         {
-          "ids": [
-            "helena",
-            "debinha-crianca"
-          ],
+          "ids": ["helena", "debinha-crianca"],
           "ocultar": true,
           "firme": true
         }
@@ -528,10 +521,7 @@
       "ate": "E se eu mostrar",
       "compor": [
         {
-          "ids": [
-            "helena",
-            "debinha-crianca"
-          ],
+          "ids": ["helena", "debinha-crianca"],
           "ocultar": true,
           "firme": true
         }

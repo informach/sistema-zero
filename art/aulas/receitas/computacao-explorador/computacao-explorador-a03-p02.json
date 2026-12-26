@@ -575,9 +575,7 @@
       "escala": 0.7,
       "de": "Agora é a sua vez",
       "ate": "Depois das duas tiras",
-      "pulsar": [
-        "Toque em Testar"
-      ]
+      "pulsar": ["Toque em Testar"]
     },
     {
       "arte": "clube-linha",
@@ -613,9 +611,7 @@
       "y": 251,
       "escala": 1.66,
       "de": "Depois das duas tiras",
-      "pulsar": [
-        "para a calculadora"
-      ]
+      "pulsar": ["para a calculadora"]
     },
     {
       "arte": "clube-robo",
@@ -624,9 +620,7 @@
       "y": 244,
       "escala": 1.73,
       "de": "Depois das duas tiras",
-      "pulsar": [
-        "outro para o robô"
-      ]
+      "pulsar": ["outro para o robô"]
     }
   ],
   "camera": [
@@ -641,9 +635,7 @@
       "ate": "uma vez a cada batida",
       "compor": [
         {
-          "ids": [
-            "helena"
-          ],
+          "ids": ["helena"],
           "dx": 722,
           "dy": -66,
           "escala": 1
@@ -667,11 +659,7 @@
       "ate": "As batidas mudam",
       "compor": [
         {
-          "ids": [
-            "helena",
-            "dede-crianca",
-            "zappy"
-          ],
+          "ids": ["helena", "dede-crianca", "zappy"],
           "ocultar": true,
           "firme": true
         }
@@ -694,11 +682,7 @@
       "ate": "É como o carimbo",
       "compor": [
         {
-          "ids": [
-            "helena",
-            "dede-crianca",
-            "zappy"
-          ],
+          "ids": ["helena", "dede-crianca", "zappy"],
           "ocultar": true,
           "firme": true
         }
@@ -716,11 +700,7 @@
       "ate": "Então para fazer",
       "compor": [
         {
-          "ids": [
-            "helena",
-            "dede-crianca",
-            "zappy"
-          ],
+          "ids": ["helena", "dede-crianca", "zappy"],
           "ocultar": true,
           "firme": true
         }
@@ -738,11 +718,7 @@
       "ate": "Depois das duas tiras",
       "compor": [
         {
-          "ids": [
-            "helena",
-            "dede-crianca",
-            "zappy"
-          ],
+          "ids": ["helena", "dede-crianca", "zappy"],
           "ocultar": true,
           "firme": true
         }
@@ -917,23 +893,6 @@
   },
   "tratamentoVoz": {
     "sha256": "49005d6d27afc7b8d95f740d252523e14236c1bac4e09a7b233e4ad6632278aa",
-    "tempos": [
-      [
-        17.23,
-        17.23
-      ],
-      [
-        17.5,
-        17.93
-      ],
-      [
-        17.57,
-        18.22
-      ],
-      [
-        18.3,
-        18.3
-      ]
-    ]
+    "tempos": [[17.23, 17.23], [17.5, 17.93], [17.57, 18.22], [18.3, 18.3]]
   }
 }

@@ -10,11 +10,7 @@
       "aula": 1,
       "titulo": "O bilhete do caminho",
       "duracaoEstimadaS": 91,
-      "elenco": [
-        "helena",
-        "zappy",
-        "dede-crianca"
-      ],
+      "elenco": ["helena", "zappy", "dede-crianca"],
       "cenario": "praca-da-feira",
       "objetos": [
         "porta-do-clube",
@@ -337,10 +333,7 @@
       "aula": 1,
       "titulo": "Um novo destino",
       "duracaoEstimadaS": 52,
-      "elenco": [
-        "helena",
-        "debinha-crianca"
-      ],
+      "elenco": ["helena", "debinha-crianca"],
       "cenario": "planta-do-clube",
       "objetos": [
         "planta-do-clube",
@@ -567,10 +560,7 @@
       "aula": 1,
       "titulo": "Um grupo, uma regra",
       "duracaoEstimadaS": 66,
-      "elenco": [
-        "helena",
-        "debinha-crianca"
-      ],
+      "elenco": ["helena", "debinha-crianca"],
       "cenario": "praca-da-feira",
       "objetos": [
         "barraca",
@@ -809,11 +799,7 @@
       "aula": 2,
       "titulo": "Passos de robô",
       "duracaoEstimadaS": 66,
-      "elenco": [
-        "helena",
-        "dede-crianca",
-        "debinha-crianca"
-      ],
+      "elenco": ["helena", "dede-crianca", "debinha-crianca"],
       "cenario": "chao-do-clube",
       "objetos": [
         "chao-quadriculado",
@@ -1044,12 +1030,7 @@
       "aula": 2,
       "titulo": "A caixa no caminho",
       "duracaoEstimadaS": 62,
-      "elenco": [
-        "helena",
-        "dede-crianca",
-        "debinha-crianca",
-        "zappy"
-      ],
+      "elenco": ["helena", "dede-crianca", "debinha-crianca", "zappy"],
       "cenario": "chao-do-clube",
       "objetos": [
         "chao-quadriculado",
@@ -1309,10 +1290,7 @@
       "aula": 3,
       "titulo": "A faixa da feira",
       "duracaoEstimadaS": 55,
-      "elenco": [
-        "helena",
-        "debinha-crianca"
-      ],
+      "elenco": ["helena", "debinha-crianca"],
       "cenario": "oficina-do-clube",
       "objetos": [
         "prensa",
@@ -1542,11 +1520,7 @@
       "aula": 3,
       "titulo": "Um pedido menor",
       "duracaoEstimadaS": 64,
-      "elenco": [
-        "helena",
-        "dede-crianca",
-        "zappy"
-      ],
+      "elenco": ["helena", "dede-crianca", "zappy"],
       "cenario": "oficina-do-clube",
       "objetos": [
         "prensa",
@@ -1778,11 +1752,7 @@
       "aula": 4,
       "titulo": "A linha de giz",
       "duracaoEstimadaS": 59,
-      "elenco": [
-        "helena",
-        "dede-crianca",
-        "debinha-crianca"
-      ],
+      "elenco": ["helena", "dede-crianca", "debinha-crianca"],
       "cenario": "patio-do-clube",
       "objetos": [
         "linha-de-giz",
@@ -1980,11 +1950,7 @@
       "aula": 4,
       "titulo": "Já chegamos?",
       "duracaoEstimadaS": 63,
-      "elenco": [
-        "helena",
-        "debinha-crianca",
-        "zappy"
-      ],
+      "elenco": ["helena", "debinha-crianca", "zappy"],
       "cenario": "patio-do-clube",
       "objetos": [
         "linha-de-giz",
@@ -2227,21 +2193,9 @@
       "aula": 5,
       "titulo": "Detetives da verdade",
       "duracaoEstimadaS": 50,
-      "elenco": [
-        "helena",
-        "dede-crianca",
-        "zappy"
-      ],
+      "elenco": ["helena", "dede-crianca", "zappy"],
       "cenario": "sala-do-clube",
-      "objetos": [
-        "lupa",
-        "cartao-verdadeiro",
-        "cartao-falso",
-        "cesta",
-        "bola",
-        "cadeira",
-        "urso"
-      ],
+      "objetos": ["lupa", "cartao-verdadeiro", "cartao-falso", "cesta", "bola", "cadeira", "urso"],
       "planos": [
         {
           "ancora": "detetive da verdade.",
@@ -2463,10 +2417,7 @@
       "aula": 5,
       "titulo": "A palavrinha não",
       "duracaoEstimadaS": 53,
-      "elenco": [
-        "helena",
-        "dede-crianca"
-      ],
+      "elenco": ["helena", "dede-crianca"],
       "cenario": "sala-do-clube",
       "objetos": [
         "cartao-nao",
@@ -2691,10 +2642,7 @@
       "aula": 5,
       "titulo": "Não é verdade que",
       "duracaoEstimadaS": 57,
-      "elenco": [
-        "helena",
-        "debinha-crianca"
-      ],
+      "elenco": ["helena", "debinha-crianca"],
       "cenario": "sala-do-clube",
       "objetos": [
         "balao-vermelho",
@@ -2919,10 +2867,7 @@
       "aula": 6,
       "titulo": "O sapo na lagoa",
       "duracaoEstimadaS": 47,
-      "elenco": [
-        "helena",
-        "debinha-crianca"
-      ],
+      "elenco": ["helena", "debinha-crianca"],
       "cenario": "teatro-de-bolso",
       "objetos": [
         "teatro-de-bolso",
@@ -3139,11 +3084,7 @@
       "aula": 6,
       "titulo": "Uma parte muda",
       "duracaoEstimadaS": 49,
-      "elenco": [
-        "helena",
-        "debinha-crianca",
-        "dede-crianca"
-      ],
+      "elenco": ["helena", "debinha-crianca", "dede-crianca"],
       "cenario": "teatro-de-bolso",
       "objetos": [
         "teatro-de-bolso",
@@ -3369,11 +3310,7 @@
       "aula": 7,
       "titulo": "O que dá para segurar",
       "duracaoEstimadaS": 66,
-      "elenco": [
-        "helena",
-        "dede-crianca",
-        "zappy"
-      ],
+      "elenco": ["helena", "dede-crianca", "zappy"],
       "cenario": "mesa-do-computador",
       "objetos": [
         "computador",
@@ -3623,10 +3560,7 @@
       "aula": 7,
       "titulo": "A peça que enxerga",
       "duracaoEstimadaS": 56,
-      "elenco": [
-        "helena",
-        "debinha-crianca"
-      ],
+      "elenco": ["helena", "debinha-crianca"],
       "cenario": "horta-do-clube",
       "objetos": [
         "tablet",
@@ -3879,10 +3813,7 @@
       "aula": 7,
       "titulo": "Cada aparelho no seu lugar",
       "duracaoEstimadaS": 58,
-      "elenco": [
-        "helena",
-        "debinha-crianca"
-      ],
+      "elenco": ["helena", "debinha-crianca"],
       "cenario": "mesa-do-computador",
       "objetos": [
         "celular",
@@ -4109,10 +4040,7 @@
       "aula": 8,
       "titulo": "O botão do elevador",
       "duracaoEstimadaS": 55,
-      "elenco": [
-        "helena",
-        "dede-crianca"
-      ],
+      "elenco": ["helena", "dede-crianca"],
       "cenario": "hall-do-elevador",
       "objetos": [
         "elevador",
@@ -4332,11 +4260,7 @@
       "aula": 8,
       "titulo": "Para os olhos e os ouvidos",
       "duracaoEstimadaS": 53,
-      "elenco": [
-        "helena",
-        "debinha-crianca",
-        "zappy"
-      ],
+      "elenco": ["helena", "debinha-crianca", "zappy"],
       "cenario": "cozinha-do-clube",
       "objetos": [
         "micro-ondas",
@@ -4558,10 +4482,7 @@
       "aula": 8,
       "titulo": "O computador recebe e responde",
       "duracaoEstimadaS": 59,
-      "elenco": [
-        "helena",
-        "dede-crianca"
-      ],
+      "elenco": ["helena", "dede-crianca"],
       "cenario": "mesa-do-computador",
       "objetos": [
         "computador",
@@ -4810,10 +4731,7 @@
       "aula": 9,
       "titulo": "Cinco o quê?",
       "duracaoEstimadaS": 55,
-      "elenco": [
-        "helena",
-        "dede-crianca"
-      ],
+      "elenco": ["helena", "dede-crianca"],
       "cenario": "cozinha-do-clube",
       "objetos": [
         "geladeira",
@@ -5025,11 +4943,7 @@
       "aula": 9,
       "titulo": "O bolo e a música",
       "duracaoEstimadaS": 56,
-      "elenco": [
-        "helena",
-        "dede-crianca",
-        "debinha-crianca"
-      ],
+      "elenco": ["helena", "dede-crianca", "debinha-crianca"],
       "cenario": "sala-do-clube-em-festa",
       "objetos": [
         "bolo-com-velas",
@@ -5263,10 +5177,7 @@
       "aula": 9,
       "titulo": "Quadradinhos e datas",
       "duracaoEstimadaS": 59,
-      "elenco": [
-        "helena",
-        "debinha-crianca"
-      ],
+      "elenco": ["helena", "debinha-crianca"],
       "cenario": "sala-do-clube-em-festa",
       "objetos": [
         "foto-do-bolo",
@@ -5509,11 +5420,7 @@
       "aula": 10,
       "titulo": "O nome na garrafinha",
       "duracaoEstimadaS": 59,
-      "elenco": [
-        "helena",
-        "debinha-crianca",
-        "dede-crianca"
-      ],
+      "elenco": ["helena", "debinha-crianca", "dede-crianca"],
       "cenario": "achados-e-perdidos",
       "objetos": [
         "caixa-de-achados",
@@ -5719,11 +5626,7 @@
       "aula": 10,
       "titulo": "A cópia nova",
       "duracaoEstimadaS": 58,
-      "elenco": [
-        "helena",
-        "debinha-crianca",
-        "zappy"
-      ],
+      "elenco": ["helena", "debinha-crianca", "zappy"],
       "cenario": "mesa-do-computador",
       "objetos": [
         "tablet",
@@ -5957,10 +5860,7 @@
       "aula": 10,
       "titulo": "Quatro jeitos de dizer parabéns",
       "duracaoEstimadaS": 57,
-      "elenco": [
-        "helena",
-        "debinha-crianca"
-      ],
+      "elenco": ["helena", "debinha-crianca"],
       "cenario": "mesa-do-computador",
       "objetos": [
         "computador",
@@ -6224,10 +6124,7 @@
       "aula": 11,
       "titulo": "As palavras da busca",
       "duracaoEstimadaS": 59,
-      "elenco": [
-        "helena",
-        "dede-crianca"
-      ],
+      "elenco": ["helena", "dede-crianca"],
       "cenario": "cantinho-de-leitura",
       "objetos": [
         "computador",
@@ -6428,11 +6325,7 @@
       "aula": 11,
       "titulo": "O palpite da máquina",
       "duracaoEstimadaS": 55,
-      "elenco": [
-        "helena",
-        "debinha-crianca",
-        "zappy"
-      ],
+      "elenco": ["helena", "debinha-crianca", "zappy"],
       "cenario": "cantinho-de-leitura",
       "objetos": [
         "tablet",
@@ -6650,10 +6543,7 @@
       "aula": 11,
       "titulo": "Dois sites, lado a lado",
       "duracaoEstimadaS": 60,
-      "elenco": [
-        "helena",
-        "dede-crianca"
-      ],
+      "elenco": ["helena", "dede-crianca"],
       "cenario": "cantinho-de-leitura",
       "objetos": [
         "computador",
@@ -6883,11 +6773,7 @@
       "aula": 12,
       "titulo": "A foto do Dedé",
       "duracaoEstimadaS": 62,
-      "elenco": [
-        "helena",
-        "dede-crianca",
-        "debinha-crianca"
-      ],
+      "elenco": ["helena", "dede-crianca", "debinha-crianca"],
       "cenario": "sala-do-clube-em-festa",
       "objetos": [
         "tablet",
@@ -7135,10 +7021,7 @@
       "aula": 12,
       "titulo": "Pedido inesperado",
       "duracaoEstimadaS": 60,
-      "elenco": [
-        "helena",
-        "dede-crianca"
-      ],
+      "elenco": ["helena", "dede-crianca"],
       "cenario": "sala-do-clube",
       "objetos": [
         "tablet",
@@ -7369,11 +7252,7 @@
       "aula": 12,
       "titulo": "Antes de devolver",
       "duracaoEstimadaS": 61,
-      "elenco": [
-        "helena",
-        "dede-crianca",
-        "debinha-crianca"
-      ],
+      "elenco": ["helena", "dede-crianca", "debinha-crianca"],
       "cenario": "sala-do-clube",
       "objetos": [
         "tablet",

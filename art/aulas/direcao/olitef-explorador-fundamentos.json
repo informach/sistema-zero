@@ -9,12 +9,7 @@
       "clipe": "olitef-explorador-fundamentos-a01-p01",
       "aula": 1,
       "duracaoEstimadaS": 95,
-      "elenco": [
-        "helena",
-        "debinha-crianca",
-        "dede-crianca",
-        "zappy"
-      ],
+      "elenco": ["helena", "debinha-crianca", "dede-crianca", "zappy"],
       "cenario": "calcada-livraria",
       "objetos": [
         "ficha",
@@ -346,10 +341,7 @@
       "clipe": "olitef-explorador-fundamentos-a01-p02",
       "aula": 1,
       "duracaoEstimadaS": 65,
-      "elenco": [
-        "helena",
-        "debinha-crianca"
-      ],
+      "elenco": ["helena", "debinha-crianca"],
       "cenario": "contas-pix",
       "objetos": [
         "maquininha",
@@ -541,11 +533,7 @@
       "clipe": "olitef-explorador-fundamentos-a02-p01",
       "aula": 2,
       "duracaoEstimadaS": 71,
-      "elenco": [
-        "helena",
-        "debinha-crianca",
-        "zappy"
-      ],
+      "elenco": ["helena", "debinha-crianca", "zappy"],
       "cenario": "mesa-dinheiro",
       "objetos": [
         "ficha",
@@ -739,10 +727,7 @@
       "clipe": "olitef-explorador-fundamentos-a02-p02",
       "aula": 2,
       "duracaoEstimadaS": 64,
-      "elenco": [
-        "helena",
-        "dede-crianca"
-      ],
+      "elenco": ["helena", "dede-crianca"],
       "cenario": "balcao-padaria",
       "objetos": [
         "cedula-real",
@@ -962,18 +947,9 @@
       "clipe": "olitef-explorador-fundamentos-a02-p03",
       "aula": 2,
       "duracaoEstimadaS": 62,
-      "elenco": [
-        "helena",
-        "dede-crianca"
-      ],
+      "elenco": ["helena", "dede-crianca"],
       "cenario": "balcao-padaria",
-      "objetos": [
-        "pao",
-        "etiqueta",
-        "copo-suco",
-        "bala",
-        "moeda-real"
-      ],
+      "objetos": ["pao", "etiqueta", "copo-suco", "bala", "moeda-real"],
       "planos": [
         {
           "ancora": "Na padaria, Dedé leu os preços nas etiquetas",
@@ -1143,10 +1119,7 @@
       "clipe": "olitef-explorador-fundamentos-a03-p01",
       "aula": 3,
       "duracaoEstimadaS": 75,
-      "elenco": [
-        "helena",
-        "debinha-crianca"
-      ],
+      "elenco": ["helena", "debinha-crianca"],
       "cenario": "vitrine-chuva",
       "objetos": [
         "capa-chuva",
@@ -1392,11 +1365,7 @@
       "clipe": "olitef-explorador-fundamentos-a03-p02",
       "aula": 3,
       "duracaoEstimadaS": 71,
-      "elenco": [
-        "helena",
-        "dede-crianca",
-        "zappy"
-      ],
+      "elenco": ["helena", "dede-crianca", "zappy"],
       "cenario": "folha-colunas",
       "objetos": [
         "ficha",
@@ -1569,11 +1538,7 @@
       "clipe": "olitef-explorador-fundamentos-a04-p01",
       "aula": 4,
       "duracaoEstimadaS": 66,
-      "elenco": [
-        "helena",
-        "debinha-crianca",
-        "zappy"
-      ],
+      "elenco": ["helena", "debinha-crianca", "zappy"],
       "cenario": "vitrines-ab",
       "objetos": [
         "cesta-piquenique",
@@ -1773,10 +1738,7 @@
       "clipe": "olitef-explorador-fundamentos-a04-p02",
       "aula": 4,
       "duracaoEstimadaS": 62,
-      "elenco": [
-        "helena",
-        "dede-crianca"
-      ],
+      "elenco": ["helena", "dede-crianca"],
       "cenario": "estante-cofrinho",
       "objetos": [
         "livro-dinossauro",
@@ -1952,18 +1914,9 @@
       "clipe": "olitef-explorador-fundamentos-a05-p01",
       "aula": 5,
       "duracaoEstimadaS": 63,
-      "elenco": [
-        "helena",
-        "debinha-crianca",
-        "dede-crianca",
-        "zappy"
-      ],
+      "elenco": ["helena", "debinha-crianca", "dede-crianca", "zappy"],
       "cenario": "mesa-gincana",
-      "objetos": [
-        "ficha",
-        "cartao-azul-circulo",
-        "cartao-verde-triangulo"
-      ],
+      "objetos": ["ficha", "cartao-azul-circulo", "cartao-verde-triangulo"],
       "planos": [
         {
           "ancora": "Debinha e Dedé vão dividir oito fichas da gincana da Vila",
@@ -2157,10 +2110,7 @@
       "clipe": "olitef-explorador-fundamentos-a05-p02",
       "aula": 5,
       "duracaoEstimadaS": 63,
-      "elenco": [
-        "helena",
-        "dede-crianca"
-      ],
+      "elenco": ["helena", "dede-crianca"],
       "cenario": "vitrine-brinquedos",
       "objetos": [
         "carrinho",
@@ -2347,18 +2297,9 @@
       "clipe": "olitef-explorador-fundamentos-a06-p01",
       "aula": 6,
       "duracaoEstimadaS": 62,
-      "elenco": [
-        "helena",
-        "debinha-crianca",
-        "zappy"
-      ],
+      "elenco": ["helena", "debinha-crianca", "zappy"],
       "cenario": "painel-escola",
-      "objetos": [
-        "sinal-por-cento",
-        "painel-cem",
-        "pincel",
-        "figurantes-turma"
-      ],
+      "objetos": ["sinal-por-cento", "painel-cem", "pincel", "figurantes-turma"],
       "planos": [
         {
           "ancora": "Nas vitrines e no jornal aparece muito este sinal",
@@ -2536,18 +2477,9 @@
       "clipe": "olitef-explorador-fundamentos-a06-p02",
       "aula": 6,
       "duracaoEstimadaS": 67,
-      "elenco": [
-        "helena",
-        "dede-crianca"
-      ],
+      "elenco": ["helena", "dede-crianca"],
       "cenario": "loja-jogos",
-      "objetos": [
-        "painel-cem",
-        "jogo-caixa",
-        "cartaz-dez-por-cento",
-        "moeda-real",
-        "etiqueta"
-      ],
+      "objetos": ["painel-cem", "jogo-caixa", "cartaz-dez-por-cento", "moeda-real", "etiqueta"],
       "planos": [
         {
           "ancora": "Cem por cento é o inteiro",
@@ -2734,18 +2666,9 @@
       "clipe": "olitef-explorador-fundamentos-a07-p01",
       "aula": 7,
       "duracaoEstimadaS": 73,
-      "elenco": [
-        "helena",
-        "dede-crianca",
-        "zappy"
-      ],
+      "elenco": ["helena", "dede-crianca", "zappy"],
       "cenario": "banco-brincadeira",
-      "objetos": [
-        "ficha-azul",
-        "ficha-dourada",
-        "quadro-rodadas",
-        "figurante-caixa-banco"
-      ],
+      "objetos": ["ficha-azul", "ficha-dourada", "quadro-rodadas", "figurante-caixa-banco"],
       "planos": [
         {
           "ancora": "Às vezes, quem empresta uma coisa",
@@ -2907,9 +2830,7 @@
       "clipe": "olitef-explorador-fundamentos-a07-p02",
       "aula": 7,
       "duracaoEstimadaS": 80,
-      "elenco": [
-        "helena"
-      ],
+      "elenco": ["helena"],
       "cenario": "mesa-trilhas",
       "objetos": [
         "meme-bola-neve",
@@ -3079,10 +3000,7 @@
       "clipe": "olitef-explorador-fundamentos-a08-p01",
       "aula": 8,
       "duracaoEstimadaS": 72,
-      "elenco": [
-        "helena",
-        "debinha-crianca"
-      ],
+      "elenco": ["helena", "debinha-crianca"],
       "cenario": "loja-calendario",
       "objetos": [
         "bicicleta-brinquedo",
@@ -3303,11 +3221,7 @@
       "clipe": "olitef-explorador-fundamentos-a08-p02",
       "aula": 8,
       "duracaoEstimadaS": 61,
-      "elenco": [
-        "helena",
-        "dede-crianca",
-        "zappy"
-      ],
+      "elenco": ["helena", "dede-crianca", "zappy"],
       "cenario": "feira-frutas",
       "objetos": [
         "ficha",
@@ -3530,11 +3444,7 @@
       "clipe": "olitef-explorador-fundamentos-a09-p01",
       "aula": 9,
       "duracaoEstimadaS": 76,
-      "elenco": [
-        "helena",
-        "debinha-crianca",
-        "zappy"
-      ],
+      "elenco": ["helena", "debinha-crianca", "zappy"],
       "cenario": "jornal-padaria",
       "objetos": [
         "jornal-vila",
@@ -3748,18 +3658,9 @@
       "clipe": "olitef-explorador-fundamentos-a09-p02",
       "aula": 9,
       "duracaoEstimadaS": 61,
-      "elenco": [
-        "helena",
-        "zappy"
-      ],
+      "elenco": ["helena", "zappy"],
       "cenario": "mesa-noticias",
-      "objetos": [
-        "cesta-ipca",
-        "jornal-vila",
-        "meme-maestro",
-        "ponteiro",
-        "seta-emprestimo"
-      ],
+      "objetos": ["cesta-ipca", "jornal-vila", "meme-maestro", "ponteiro", "seta-emprestimo"],
       "planos": [
         {
           "ancora": "O IPCA conta como andam os preços",
@@ -3927,9 +3828,7 @@
       "clipe": "olitef-explorador-fundamentos-a09-p03",
       "aula": 9,
       "duracaoEstimadaS": 66,
-      "elenco": [
-        "helena"
-      ],
+      "elenco": ["helena"],
       "cenario": "predio-banco-central",
       "objetos": [
         "meme-maestro",
@@ -4090,11 +3989,7 @@
       "clipe": "olitef-explorador-fundamentos-a10-p01",
       "aula": 10,
       "duracaoEstimadaS": 69,
-      "elenco": [
-        "helena",
-        "debinha-crianca",
-        "dede-crianca"
-      ],
+      "elenco": ["helena", "debinha-crianca", "dede-crianca"],
       "cenario": "rua-manha",
       "objetos": [
         "jornal-vila",
@@ -4320,10 +4215,7 @@
       "clipe": "olitef-explorador-fundamentos-a10-p02",
       "aula": 10,
       "duracaoEstimadaS": 61,
-      "elenco": [
-        "helena",
-        "debinha-crianca"
-      ],
+      "elenco": ["helena", "debinha-crianca"],
       "cenario": "mesa-noticias",
       "objetos": [
         "cartao-sigla",
@@ -4514,17 +4406,9 @@
       "clipe": "olitef-explorador-fundamentos-a11-p01",
       "aula": 11,
       "duracaoEstimadaS": 53,
-      "elenco": [
-        "helena",
-        "debinha-crianca"
-      ],
+      "elenco": ["helena", "debinha-crianca"],
       "cenario": "mesa-cofrinho",
-      "objetos": [
-        "cofrinho",
-        "ficha",
-        "meme-cofrinho-cartola",
-        "extrato-tres-linhas"
-      ],
+      "objetos": ["cofrinho", "ficha", "meme-cofrinho-cartola", "extrato-tres-linhas"],
       "planos": [
         {
           "ancora": "Debinha abre o cofrinho e encontra três fichas",
@@ -4655,10 +4539,7 @@
       "clipe": "olitef-explorador-fundamentos-a11-p02",
       "aula": 11,
       "duracaoEstimadaS": 79,
-      "elenco": [
-        "helena",
-        "dede-crianca"
-      ],
+      "elenco": ["helena", "dede-crianca"],
       "cenario": "caixas-calendario",
       "objetos": [
         "bilhete-passeio",
@@ -4902,10 +4783,7 @@
       "clipe": "olitef-explorador-fundamentos-a12-p01",
       "aula": 12,
       "duracaoEstimadaS": 67,
-      "elenco": [
-        "helena",
-        "debinha-crianca"
-      ],
+      "elenco": ["helena", "debinha-crianca"],
       "cenario": "quadra-bilhetes",
       "objetos": [
         "bola",
@@ -5114,10 +4992,7 @@
       "clipe": "olitef-explorador-fundamentos-a12-p02",
       "aula": 12,
       "duracaoEstimadaS": 65,
-      "elenco": [
-        "helena",
-        "debinha-crianca"
-      ],
+      "elenco": ["helena", "debinha-crianca"],
       "cenario": "mesa-cartoes",
       "objetos": [
         "bilhete",
@@ -5309,11 +5184,7 @@
       "clipe": "olitef-explorador-fundamentos-a13-p01",
       "aula": 13,
       "duracaoEstimadaS": 69,
-      "elenco": [
-        "helena",
-        "debinha-crianca",
-        "zappy"
-      ],
+      "elenco": ["helena", "debinha-crianca", "zappy"],
       "cenario": "vitrine-banco",
       "objetos": [
         "predio-banco",
@@ -5513,10 +5384,7 @@
       "clipe": "olitef-explorador-fundamentos-a13-p02",
       "aula": 13,
       "duracaoEstimadaS": 62,
-      "elenco": [
-        "helena",
-        "debinha-crianca"
-      ],
+      "elenco": ["helena", "debinha-crianca"],
       "cenario": "mesa-cartoes",
       "objetos": [
         "jornal-vila",
@@ -5680,12 +5548,7 @@
       "clipe": "olitef-explorador-fundamentos-a14-p01",
       "aula": 14,
       "duracaoEstimadaS": 58,
-      "elenco": [
-        "helena",
-        "debinha-crianca",
-        "dede-crianca",
-        "zappy"
-      ],
+      "elenco": ["helena", "debinha-crianca", "dede-crianca", "zappy"],
       "cenario": "casa-calendario",
       "objetos": [
         "cofrinho",
@@ -5854,10 +5717,7 @@
       "clipe": "olitef-explorador-fundamentos-a14-p02",
       "aula": 14,
       "duracaoEstimadaS": 79,
-      "elenco": [
-        "helena",
-        "debinha-crianca"
-      ],
+      "elenco": ["helena", "debinha-crianca"],
       "cenario": "rua-governo",
       "objetos": [
         "escola",
@@ -6123,10 +5983,7 @@
       "clipe": "olitef-explorador-fundamentos-a15-p01",
       "aula": 15,
       "duracaoEstimadaS": 65,
-      "elenco": [
-        "helena",
-        "dede-crianca"
-      ],
+      "elenco": ["helena", "dede-crianca"],
       "cenario": "computador-casa",
       "objetos": [
         "computador",
@@ -6296,10 +6153,7 @@
       "clipe": "olitef-explorador-fundamentos-a15-p02",
       "aula": 15,
       "duracaoEstimadaS": 52,
-      "elenco": [
-        "helena",
-        "debinha-crianca"
-      ],
+      "elenco": ["helena", "debinha-crianca"],
       "cenario": "vitrine-banco",
       "objetos": [
         "predio-banco",
@@ -6467,10 +6321,7 @@
       "clipe": "olitef-explorador-fundamentos-a15-p03",
       "aula": 15,
       "duracaoEstimadaS": 68,
-      "elenco": [
-        "helena",
-        "debinha-crianca"
-      ],
+      "elenco": ["helena", "debinha-crianca"],
       "cenario": "cartoes-setas",
       "objetos": [
         "cartao-titulo",
@@ -6638,10 +6489,7 @@
       "clipe": "olitef-explorador-fundamentos-a16-p01",
       "aula": 16,
       "duracaoEstimadaS": 58,
-      "elenco": [
-        "helena",
-        "debinha-crianca"
-      ],
+      "elenco": ["helena", "debinha-crianca"],
       "cenario": "cartoes-setas",
       "objetos": [
         "cartao-emprestimo",
@@ -6840,10 +6688,7 @@
       "clipe": "olitef-explorador-fundamentos-a16-p02",
       "aula": 16,
       "duracaoEstimadaS": 60,
-      "elenco": [
-        "helena",
-        "debinha-crianca"
-      ],
+      "elenco": ["helena", "debinha-crianca"],
       "cenario": "vitrine-banco",
       "objetos": [
         "cartao-emprestimo",
@@ -7007,10 +6852,7 @@
       "clipe": "olitef-explorador-fundamentos-a16-p03",
       "aula": 16,
       "duracaoEstimadaS": 55,
-      "elenco": [
-        "helena",
-        "dede-crianca"
-      ],
+      "elenco": ["helena", "dede-crianca"],
       "cenario": "vitrine-banco",
       "objetos": [
         "casa-cooperativa",
@@ -7191,10 +7033,7 @@
       "clipe": "olitef-explorador-fundamentos-a17-p01",
       "aula": 17,
       "duracaoEstimadaS": 60,
-      "elenco": [
-        "helena",
-        "debinha-crianca"
-      ],
+      "elenco": ["helena", "debinha-crianca"],
       "cenario": "sorveteria",
       "objetos": [
         "meme-pizza",
@@ -7387,10 +7226,7 @@
       "clipe": "olitef-explorador-fundamentos-a17-p02",
       "aula": 17,
       "duracaoEstimadaS": 64,
-      "elenco": [
-        "helena",
-        "debinha-crianca"
-      ],
+      "elenco": ["helena", "debinha-crianca"],
       "cenario": "sorveteria",
       "objetos": [
         "bifurcacao",
@@ -7581,10 +7417,7 @@
       "clipe": "olitef-explorador-fundamentos-a18-p01",
       "aula": 18,
       "duracaoEstimadaS": 62,
-      "elenco": [
-        "helena",
-        "debinha-crianca"
-      ],
+      "elenco": ["helena", "debinha-crianca"],
       "cenario": "feira-bolsa",
       "objetos": [
         "pedacinhos-lojas",
@@ -7744,9 +7577,7 @@
       "clipe": "olitef-explorador-fundamentos-a18-p02",
       "aula": 18,
       "duracaoEstimadaS": 67,
-      "elenco": [
-        "helena"
-      ],
+      "elenco": ["helena"],
       "cenario": "feira-bolsa",
       "objetos": [
         "pedacinhos-lojas",
@@ -7903,11 +7734,7 @@
       "clipe": "olitef-explorador-fundamentos-a19-p01",
       "aula": 19,
       "duracaoEstimadaS": 73,
-      "elenco": [
-        "helena",
-        "debinha-crianca",
-        "zappy"
-      ],
+      "elenco": ["helena", "debinha-crianca", "zappy"],
       "cenario": "computador-casa",
       "objetos": [
         "computador",
@@ -8154,10 +7981,7 @@
       "clipe": "olitef-explorador-fundamentos-a19-p02",
       "aula": 19,
       "duracaoEstimadaS": 61,
-      "elenco": [
-        "helena",
-        "dede-crianca"
-      ],
+      "elenco": ["helena", "dede-crianca"],
       "cenario": "mesa-fichas",
       "objetos": [
         "ficha",

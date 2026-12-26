@@ -147,9 +147,7 @@
       "ate": "Olha este outro",
       "compor": [
         {
-          "ids": [
-            "helena"
-          ],
+          "ids": ["helena"],
           "dx": 722,
           "dy": -66,
           "escala": 1
@@ -168,10 +166,7 @@
       "ate": "o bilhete tinha",
       "compor": [
         {
-          "ids": [
-            "helena",
-            "debinha-crianca"
-          ],
+          "ids": ["helena", "debinha-crianca"],
           "ocultar": true,
           "firme": true
         }
@@ -189,10 +184,7 @@
       "ate": "Aponte a pista",
       "compor": [
         {
-          "ids": [
-            "helena",
-            "debinha-crianca"
-          ],
+          "ids": ["helena", "debinha-crianca"],
           "ocultar": true,
           "firme": true
         }
@@ -215,11 +207,7 @@
       },
       "compor": [
         {
-          "ids": [
-            "helena",
-            "debinha-crianca",
-            "planta"
-          ],
+          "ids": ["helena", "debinha-crianca", "planta"],
           "ocultar": true,
           "firme": true
         }
@@ -298,38 +286,14 @@
   "tratamentoVoz": {
     "sha256": "fbb7c03fb6db6d16a1671a48858f5bc65801b82d81f21e4bb34ebd81b8eb1e38",
     "tempos": [
-      [
-        14.7,
-        14.7
-      ],
-      [
-        15.11,
-        15.35
-      ],
-      [
-        15.22,
-        15.7
-      ],
-      [
-        15.73,
-        15.73
-      ],
-      [
-        28.42,
-        28.42
-      ],
-      [
-        29.29,
-        28.85
-      ],
-      [
-        29.32,
-        28.97
-      ],
-      [
-        29.71,
-        29.71
-      ]
+      [14.7, 14.7],
+      [15.11, 15.35],
+      [15.22, 15.7],
+      [15.73, 15.73],
+      [28.42, 28.42],
+      [29.29, 28.85],
+      [29.32, 28.97],
+      [29.71, 29.71]
     ]
   }
 }
