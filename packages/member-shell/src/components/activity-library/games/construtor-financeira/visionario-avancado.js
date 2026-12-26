@@ -1,5 +1,6 @@
 import { libraryLearnerName } from '@sistemazero/core/activity-library/learner-names'
 import { M, mil, num } from './arquiteto-intermediario-calculos'
+import { chaveDoRegistro } from './guardado'
 import { EXPERIMENTOS_RA, FONTES_RA, METAS_RA } from './realizador-avancado-casos'
 import { EXPERIMENTOS_VA, METAS_VA } from './visionario-avancado-casos'
 import practice from './visionario-avancado-pratica.json'
@@ -49,14 +50,7 @@ export const stylesVA = `
 #play[data-state=win] #inside{padding:10px;gap:8px}#play[data-state=win] .side{gap:7px}
 #play[data-state=win] .controlA{padding:8px 11px}#play[data-state=win] .endActions{gap:6px}
 }
-
-#trail .tabs .goReview svg{color:currentColor}
-@media(min-width:921px) and (max-width:1120px){#trail .tabs button{font-size:16px;padding-inline:14px}}
-@media(min-width:741px) and (max-width:850px){#trail .tabs button{padding-inline:8px;font-size:14px}#trail .tabs button svg{display:none}}
 @media(max-width:740px){
- #trail .tabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
- #trail .tabs button{grid-column:span 2;font-size:clamp(12px,3.55vw,15px);padding:5px 1px}
- #trail .tabs button:nth-child(-n+2){grid-column:span 3}
  #library .sourcesLab .filePick button{font-size:14px;overflow-wrap:anywhere}
  #library .sourcesLab section{padding:11px}
  #library .sourcesLab p{font-size:15px}
@@ -427,7 +421,6 @@ export function mountAdvanced({
   tryIt,
   mountAdultAdvanced,
   mountStudy,
-  menu,
   resetReason,
   ART,
 }) {
@@ -442,10 +435,7 @@ export function mountAdvanced({
   const forecasts = games.map((g) => g.rounds[1].forecast)
   const vocab = [null, ...games.map((g) => g.words)]
   const evidenceSets = [null, ...games.map((g) => g.sources)]
-  const storage = host.projectKey
-    ? (mountAdultAdvanced ? 'zero.realizador.avancado.' : 'zero.visionario.avancado.') +
-      host.projectKey
-    : null
+  const storage = chaveDoRegistro(host.tier, host.projectKey)
   const book = { entries: {}, done: progress.done, draft: progress.draft }
   function copy(e) {
     const text = (t) => (typeof t === 'string' ? t.slice(0, 700) : '')
@@ -635,7 +625,6 @@ export function mountAdvanced({
         persist,
         saveTextVI,
         localOK: () => !!storage,
-        menu,
         current,
         advanced,
       }),
@@ -784,7 +773,7 @@ export function mountAdvanced({
        '</section>'
      : ''
 }
- <div class="vFoot">${btn('finder', 'Buscar atividades') + (ids.length ? btn('exportVI', 'Salvar caderno (.txt)', 'primary') : '') + btn('projects', 'Meu projeto')}</div>`,
+ <div class="vFoot">${btn('finder', 'Buscar atividades') + (ids.length ? btn('exportVI', 'Salvar caderno (.txt)', 'primary') : '') + btn('projects', 'Meu projeto') + (adult && host.screen === 'janela' ? btn('clearRI', 'Limpar dados locais') : '')}</div>`,
     )
   }
   function totalVI() {

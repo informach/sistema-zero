@@ -8,16 +8,7 @@ export const advancedStyles = `.cashDesk .soldGoods>div{flex-direction:column;ga
 @media(max-width:510px){#work .cashDesk .billAA{font-size:12px;width:44px;height:32px;padding-left:1px}.cashDesk .billAA+.billAA{margin-left:-29px}}
 
 #library [hidden],#play #proofResult[hidden]{display:none!important}
-#library .filterX{display:grid;gap:11px;margin:15px 0}
-.filterX label,.filterX>div,.reasonTools{display:flex;align-items:center;gap:10px}
-.filterX label{border:2px solid var(--edge);border-radius:15px;padding:0 14px;background:#f5f8ff;color:#2853af}
-.filterX label:focus-within{outline:3px solid #f4a600;outline-offset:1px}
-.filterX input{border:none;color:#112342;background:transparent;font:750 17px Nunito;outline:none;min-width:0;flex:1;height:46px}
-.filterX input::placeholder{color:#4a607b}
-.filterX svg{width:21px;height:21px}
-#library .filterX button{flex:1;white-space:nowrap;padding:5px 9px;min-height:42px;font-size:16px;border-radius:11px}
-#library .filterX button[aria-pressed=true]{background:#2556d3;border-color:#2556d3;color:#fff;box-shadow:0 3px #173d9d}
-.filterX small{font:800 14px Nunito;color:#466181}
+.reasonTools{display:flex;align-items:center;gap:10px}
 #work .reasonTools{flex-wrap:wrap;justify-content:center;gap:9px}
 #work .reasonTools button{margin:0;font-size:clamp(15px,1.3vw,19px);min-height:43px}
 #work #proofResult{display:grid;gap:4px;padding:10px 14px;border:1px solid #8fcfbb;background:#e4fbf3;border-radius:15px;color:#104e41;font:750 clamp(14px,1.14vw,18px)/1.24 Nunito;overflow-wrap:anywhere}
@@ -51,7 +42,7 @@ export const advancedStyles = `.cashDesk .soldGoods>div{flex-direction:column;ga
 #work:has(.optionsX) .controlA{padding-block:7px}
 #work:has(.optionsX) .headline img{height:40px}
 #work:has(.optionsX) .controlA .ticks{display:none}
-#work .optionsX button:focus-visible,#library .filterX button:focus-visible{outline:3px solid #ffb100;outline-offset:3px}
+#work .optionsX button:focus-visible{outline:3px solid #ffb100;outline-offset:3px}
 @media(max-width:1024px),(max-height:770px){
  #work .budgetX{font-size:15px;padding:8px 10px;gap:7px}
  #work .reasonTools button{padding:6px 9px;font-size:14px}
@@ -64,12 +55,9 @@ export const advancedStyles = `.cashDesk .soldGoods>div{flex-direction:column;ga
  #work .budgetX>div{gap:5px}
  #work .budgetX .lineV{gap:0;height:11px}
  #work .keysX span b{display:block;text-align:center}
- #library .filterX button{font-size:13px;padding:5px}
- .filterX>div{gap:6px}
  #work .optionsX button{font-size:13px;padding:5px 2px}
  #work .meterPair span{font-size:13px}
 }
-@media(max-width:360px){#library .filterX button{font-size:12px;white-space:normal}}
 
 #work .report.training.stage2 button:nth-child(2),#work .report.training.stage3 button:nth-child(2){background:#ffefd0;border-color:#e69a15;box-shadow:0 3px #dfaa46;color:#653400}
 #work .report.training button:nth-child(2).active i,#work .report.training.stage3 button:nth-child(2) i{background:#914100;color:#fff}
@@ -343,77 +331,4 @@ export function advancedChart(
       '</div>'
     )
   return bars
-}
-
-export function mountSearch(d, active, done, { $, ico, games }) {
-  const toolbar = document.createElement('div')
-  toolbar.className = 'filterX'
-  toolbar.innerHTML =
-    '<label>' +
-    ico('Search') +
-    '<input type="search" id="filterTopic" aria-label="Buscar por tema, nome ou número" placeholder="Buscar tema ou número"></label><div role="group" aria-label="Filtrar percurso">' +
-    ['Todas', 'Em andamento', 'Concluídas']
-      .map(
-        (t, j) =>
-          '<button data-filter="' + j + '" aria-pressed="' + (j === 0) + '">' + t + '</button>',
-      )
-      .join('') +
-    '</div><small aria-live="polite" id="matches"></small>'
-  const list = d.querySelector('.trackList')
-  list.before(toolbar)
-  const clean = (s) =>
-    s
-      .toLowerCase()
-      .normalize('NFD')
-      .replace(/[\u0300-\u036f]/g, '')
-  let filter = 0
-  const words = games.map((g) =>
-    clean([g.title, g.original, g.skill, ...g.words, g.rounds[2].q, g.rounds[1].q].join(' ')),
-  )
-  function update() {
-    const q = clean($('filterTopic').value.trim()),
-      num = /^\d+$/.test(q)
-    let matches = 0
-    for (const row of list.querySelectorAll('.trackRow')) {
-      const id = +row.dataset.do.split(':')[1]
-      const ok =
-        (!filter || (filter === 1 ? active : done).includes(id)) &&
-        (num
-          ? id === +q
-          : q
-              .split(/\s+/)
-              .every((t) =>
-                t.length > 3
-                  ? words[id - 1].includes(t)
-                  : words[id - 1].split(/[^a-z0-9]+/).some((word) => word.startsWith(t)),
-              ))
-      row.hidden = !ok
-      if (ok) matches++
-    }
-    for (const group of list.querySelectorAll('section')) {
-      const total = group.querySelectorAll('.trackRow:not([hidden])').length
-      group.hidden = !total
-      const heading = group.querySelector('h3')
-      heading.textContent = heading.textContent.split(' · ')[0] + ' · ' + total
-    }
-    toolbar.querySelectorAll('button').forEach((b) => {
-      b.setAttribute('aria-pressed', String(+b.dataset.filter === filter))
-    })
-    $('matches').textContent = matches
-      ? matches + (matches === 1 ? ' atividade' : ' atividades')
-      : 'Nenhum resultado. Mude a busca ou o filtro.'
-  }
-  $('filterTopic').oninput = update
-  $('filterTopic').onkeydown = (e) => {
-    if (e.key === 'Enter') {
-      e.preventDefault()
-      list.querySelector('.trackRow:not([hidden])')?.click()
-    }
-  }
-  for (const b of toolbar.querySelectorAll('button'))
-    b.onclick = () => {
-      filter = +b.dataset.filter
-      update()
-    }
-  update()
 }

@@ -1,5 +1,7 @@
 // A prova da 3ª rodada usa os casos próprios do Realizador (revisão de 22/12/2026), não os do Visionário.
 import { libraryLearnerName } from '@sistemazero/core/activity-library/learner-names'
+import { chaveDoRegistro } from './guardado'
+import { PERCURSOS } from './percursos'
 import { PRATICA_R as practiceR, FONTES_R as refsV, TESTES_R as testsV } from './realizador-casos'
 import { planRead, quizHint, quizVA } from './realizador-pratica.json'
 export const realizadorStyles = `#library #testNotice,#library #quizReply{padding:10px 12px;border-radius:13px;background:#e8effe;color:#164398;line-height:1.3;font-size:16px;font-weight:850}
@@ -13,8 +15,6 @@ export const realizadorStyles = `#library #testNotice,#library #quizReply{paddin
 #library .groupVA .good{border-color:#53b9a5;box-shadow:0 3px #288268}
 #library .groupVA .revised{color:#873907;border-color:#f0ad3f;background:#fff5dd;box-shadow:0 3px #c18212}
 #library.vision .groupVA{padding:10px 14px;gap:9px}
-#trail .tabs{max-width:100%;justify-content:center}
-#trail .tabs button{padding-inline:clamp(8px,1.1vw,22px)}
 #library .planGrid{display:grid;grid-template-columns:1fr 1.03fr;gap:14px}
 #library .sheetR{border:2px solid #b5d8cb;background:#f5fdf9;border-radius:18px;padding:12px 16px;display:grid;gap:5px;min-width:0}
 #library .sheetR table{width:100%;font:750 15px var(--font-nunito,Nunito),sans-serif;border-collapse:collapse;font-variant-numeric:tabular-nums}
@@ -46,9 +46,7 @@ export const realizadorStyles = `#library #testNotice,#library #quizReply{paddin
 #library .quizVA button:disabled{opacity:.8}
 #library.vision .vFoot .primary{color:white}
 #library.vision.rbProject .vSteps button:disabled{opacity:.66}
-#library.vision button:focus-visible,#trail button:focus-visible{outline:3px solid #c65304;outline-offset:2px}
-@media(min-width:741px) and (max-width:1080px){#trail .tabs{gap:7px}#trail .tabs button{font-size:14px;padding-inline:9px}#trail .tabs button small{display:none}}
-@media(min-width:741px) and (max-width:850px){#trail .tabs button svg{display:none}}
+#library.vision button:focus-visible{outline:3px solid #c65304;outline-offset:2px}
 @media(max-width:740px){#library .planGrid{grid-template-columns:minmax(0,1fr)}#library.vision .goalR{grid-template-columns:36px 1fr auto;padding:10px}#library .goalR .pic{width:36px;height:36px}#library .sheetR{padding:10px}#library .sheetR table{font-size:13px}#library.vision .vControls{padding:11px;gap:10px}#library.vision .optsR button{font-size:14px}#library.vision .vHead{gap:7px}#library.vision .vHead small{font-size:11px}#library .topR strong{font-size:15px}}
 @media(max-width:365px){#library.vision .optsR button{font-size:12px}#library .sheetR table{font-size:12px}#library.vision .vHead h2{font-size:17px}}
 @media(min-width:741px) and (max-height:839px){#library.vision.rbProject[open]{gap:10px;padding:16px}#library.vision.rbProject .vTest{gap:6px;padding:11px}#library.vision.rbProject .quizVA{gap:7px}#library.vision.rbProject .quizVA button{padding:6px 10px}#library.vision.rbProject #noteR{height:53px}#library.vision.rbProject .vSteps button{padding:6px}#library.vision.rbProject .vControls{gap:9px}}
@@ -111,7 +109,6 @@ export function mountRealizador({
   active,
   open,
   state,
-  menu,
   levels,
   save,
   feedback,
@@ -119,8 +116,8 @@ export function mountRealizador({
 }) {
   const DATA = games.map((g) => [g.title, g.img, null, g.original, g.skill])
   const forecasts = games.map((g) => g.rounds[1].forecast)
-  const storage = host.projectKey ? 'zero.realizador.basico.' + host.projectKey : null
-  // O mapa e a tentativa têm montagens diferentes. O progresso do perfil vem do
+  const storage = chaveDoRegistro(host.tier, host.projectKey)
+  // As janelas do mapa e a tentativa têm montagens diferentes. O progresso do perfil vem do
   // player. Somente o caderno, a revisão e o projeto precisam da sessão da aba.
   const localFields = [
     'plan',
@@ -142,7 +139,7 @@ export function mountRealizador({
   for (const field of localFields) if (Object.hasOwn(local, field)) book[field] = local[field]
   book.notes ??= {}
   book.entries ??= {}
-  if (host.screen === 'map') {
+  if (host.screen === 'janela') {
     book.completed = Object.keys(book.done)
     for (const [k, e] of Object.entries(book.notes)) {
       if (!/^(?:[1-9]|[1-3][0-9]|4[0-8])-[012]$/.test(k)) continue
@@ -619,32 +616,7 @@ export function mountRealizador({
     b.onclick = () => (next ? extraVA(next, true) : reviewVA())
   }
 
-  const pathsR = [
-    [
-      'wallet',
-      'Organizar o mês',
-      'Separe o que entra, o que sai e o que tem destino certo.',
-      [4, 6, 43, 30],
-    ],
-    [
-      'basket',
-      'Comparar compras',
-      'Confira o custo por unidade, descontos e parcelamentos.',
-      [5, 8, 11, 12],
-    ],
-    [
-      'phone',
-      'Usar serviços com segurança',
-      'Confira um Pix, examine uma oferta e identifique quem responde por ela.',
-      [2, 27, 29, 36],
-    ],
-    [
-      'graph',
-      'Entender investimentos',
-      'Compare prazo, acesso, risco e o que o dinheiro compra.',
-      [15, 16, 25, 48],
-    ],
-  ]
+  const pathsR = PERCURSOS[host.tier]
   function goalR(i = -1) {
     const head =
       '<div class="vHead"><div><small>POR OBJETIVO · ESCOLHA LIVRE</small><h2 tabindex="-1">O que você quer resolver?</h2></div>' +
@@ -832,7 +804,6 @@ export function mountRealizador({
       delete book.route
       persist()
       vd.close()
-      menu()
     } else if (a === 'clearR')
       vOpen(
         'project',
@@ -848,7 +819,6 @@ export function mountRealizador({
       book.entries = {}
       persist()
       vd.close()
-      menu(0)
     } else if (a === 'pathGo') {
       book.route = i
       vd.close()
@@ -1611,28 +1581,6 @@ export function mountRealizador({
     )
   }
 
-  function map() {
-    const trail = $('trail'),
-      score = trail.querySelector('.score')
-    score.outerHTML = btn(
-      'finder',
-      score.innerHTML + ' ⌄',
-      'score',
-      title('Meu percurso · ' + Object.keys(book.done).length + ' de 144 estrelas'),
-    )
-    trail
-      .querySelector('.tabs')
-      .insertAdjacentHTML(
-        'beforeend',
-        btn('finder', ico('Search') + 'Buscar', 'vSearch') +
-          btn('goalsR', ico('Compass') + 'Por objetivo') +
-          btn('reviewVA', ico('Target') + 'Revisão') +
-          btn('projects', ico('BookOpen') + 'Meu projeto', 'vHub'),
-      )
-    if (book.returnGoal && pathsR[book.route]) goalR(book.route)
-    delete book.returnGoal
-    persist()
-  }
   function investigate(target) {
     const label = ico('Search') + (testsV[n] ? ' Testar hipótese' : ' Conferir fontes')
     if (proofDue()) {
@@ -1659,7 +1607,6 @@ export function mountRealizador({
   }
   return {
     neededProof,
-    map,
     investigate,
     action: vAction,
     mirrorInquiry,

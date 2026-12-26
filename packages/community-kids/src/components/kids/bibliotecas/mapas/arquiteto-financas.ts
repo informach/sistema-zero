@@ -314,10 +314,10 @@ export default {
         nome: 'Valor e decisão',
         marco: 'Valor e decisão',
         paradas: [
-          { jogo: 25, icone: ShoppingBasket },
+          { jogo: 25, icone: Landmark },
           { jogo: 26, icone: CalendarDays },
           { jogo: 27, icone: Smartphone },
-          { jogo: 28, icone: Pencil },
+          { jogo: 28, icone: ShieldCheck },
         ],
       },
       {
@@ -325,7 +325,7 @@ export default {
         marco: 'Regras e prazos',
         paradas: [
           { jogo: 29, icone: ShieldCheck },
-          { jogo: 30, icone: Gauge },
+          { jogo: 30, icone: ChartLine },
           { jogo: 31, icone: IdCard },
           { jogo: 32, icone: Landmark },
           { jogo: 33, icone: CalendarDays },
@@ -338,7 +338,7 @@ export default {
           { jogo: 34, icone: Clock },
           { jogo: 35, icone: Sprout },
           { jogo: 36, icone: Landmark },
-          { jogo: 37, icone: ShieldCheck },
+          { jogo: 37, icone: ShoppingBasket },
         ],
       },
       {

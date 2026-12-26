@@ -5,7 +5,7 @@ import type {
 } from '@sistemazero/core/activity-games/construtor-financas'
 import type { InventorPlay } from '@sistemazero/core/activity-games/inventor-financas'
 import { libraryLearnerName } from '@sistemazero/core/activity-library/learner-names'
-import { lazy, type ReactNode, Suspense, useEffect, useRef } from 'react'
+import { type CSSProperties, lazy, Suspense, useEffect, useRef } from 'react'
 import { registerLessonMedia, requestLessonMediaFocus } from '../../../../lib/lesson-media-focus'
 import { EsperaDaFaixa } from '../../../estados/estados-da-faixa'
 import { useNarracaoZappy } from '../../../use-narracao-zappy'
@@ -53,7 +53,8 @@ export type FinancePlay =
   | import('@sistemazero/core/activity-games/arquiteto-financas').ArquitetoPlay
 export type FinanceProgress = {
   done: Record<string, number>
-  draft: Record<string, { play: FinancePlay; feedback?: string | null }>
+  /** Sem a jogada, só diz que a rodada está aberta: é o que as janelas do mapa mostram. */
+  draft: Record<string, { play?: FinancePlay; feedback?: string | null }>
   last: number
   rounds: Record<number, number>
 }
@@ -62,9 +63,11 @@ type Options = {
   tier?: FinanceEdition
   projectKey?: string
   attemptId?: string
-  screen: 'map' | 'attempt' | 'field'
-  extra?: ReactNode
-  warning?: boolean
+  /** O jogo (`attempt`), o jogo dentro de uma aula (`field`) ou só uma janela dele (`janela`). */
+  screen: 'attempt' | 'field' | 'janela'
+  /** Qual janela abrir: `projects`, `goalsR`, `reviewVA`… */
+  acao?: string
+  onFechar?: () => void
   game?: number
   level?: number
   locked?: boolean
@@ -72,8 +75,6 @@ type Options = {
   noNext?: boolean
   open?: (game: number) => Promise<void> | void
   exit?: () => Promise<void> | void
-  /** O nome da saída do mapa quando ele abre por dentro de uma trilha. */
-  exitLabel?: string
   restart?: () => Promise<void>
   onChange?: (play: FinancePlay) => void
   onRound?: (level: number) => void
@@ -81,7 +82,11 @@ type Options = {
   save?: (level: number, play: FinancePlay) => Promise<void>
   submit?: (level: number, play: FinancePlay) => Promise<FinanceReply>
 }
-export type FinanceHost = Options & { speak: (texts: string[]) => void; stop: () => void }
+export type FinanceHost = Options & {
+  speak: (texts: string[]) => void
+  stop: () => void
+}
+const POR_CIMA: CSSProperties = { position: 'fixed', inset: 0, visibility: 'hidden' }
 const Screen = lazy(async () => {
   const { mountFinance } = await import('./board.js')
   function Mounted(options: Options) {
@@ -91,7 +96,7 @@ const Screen = lazy(async () => {
     const latest = useRef({ options, voice })
     latest.current = { options, voice }
     const update = useRef<((speaking: boolean, failed: boolean) => void) | null>(null)
-    const { screen, game, level, tier, projectKey } = options
+    const { screen, acao, game, level, tier, projectKey } = options
     useEffect(() => {
       const host = node.current
       if (!host) return
@@ -107,10 +112,12 @@ const Screen = lazy(async () => {
       const board = mountFinance(host, {
         ...latest.current.options,
         screen,
+        acao,
         tier,
         projectKey,
         game,
         level,
+        onFechar: () => latest.current.options.onFechar?.(),
         onChange: (p: FinancePlay) => latest.current.options.onChange?.(p),
         speak: (texts: string[]) => {
           void requestLessonMediaFocus(owner)
@@ -128,7 +135,7 @@ const Screen = lazy(async () => {
           document.body.style.overflow = prior
         }
       }
-    }, [screen, game, level, tier, projectKey])
+    }, [screen, acao, game, level, tier, projectKey])
     useEffect(() => {
       update.current?.(voice.carregando || voice.falando, voice.indisponivel)
     }, [voice.carregando, voice.falando, voice.indisponivel])
@@ -136,10 +143,15 @@ const Screen = lazy(async () => {
       <div
         ref={node}
         inert={options.locked}
-        style={{ height: screen === 'field' ? 'min(780px,90dvh)' : '100%', width: '100%' }}
+        style={
+          // Só o `<dialog>` da janela aparece, por cima do mapa.
+          screen === 'janela'
+            ? POR_CIMA
+            : { height: screen === 'field' ? 'min(780px,90dvh)' : '100%', width: '100%' }
+        }
       />
     )
-    if (screen === 'field') return body
+    if (screen !== 'attempt') return body
     return (
       <dialog
         ref={dialog}
@@ -159,7 +171,6 @@ const Screen = lazy(async () => {
         }}
       >
         {body}
-        {options.extra}
       </dialog>
     )
   }
@@ -167,7 +178,7 @@ const Screen = lazy(async () => {
 })
 export function FinanceScreen(props: Options) {
   return (
-    <Suspense fallback={<EsperaDaFaixa ferramenta="mapa" />}>
+    <Suspense fallback={props.screen === 'janela' ? null : <EsperaDaFaixa ferramenta="jogo" />}>
       <Screen {...props} />
     </Suspense>
   )

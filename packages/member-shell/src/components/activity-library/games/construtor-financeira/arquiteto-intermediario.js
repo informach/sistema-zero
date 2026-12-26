@@ -8,7 +8,7 @@ import {
 } from '@sistemazero/core/activity-games/arquiteto-financas'
 import { libraryLearnerName } from '@sistemazero/core/activity-library/learner-names'
 import IC from '../vila/icons.json'
-import { advancedChart, advancedStyles, mountSearch } from './arquiteto-avancado'
+import { advancedChart, advancedStyles } from './arquiteto-avancado'
 import {
   experiments as advancedExperiments,
   calculateAdvanced,
@@ -23,6 +23,7 @@ import {
   paraVoz,
   pistaDaMesa,
 } from './fala-das-maiores'
+import { chaveDoCaderno } from './guardado'
 import { realizadorStyles } from './realizador'
 import { mountAdultAdvanced, stylesRA } from './realizador-avancado'
 import { EXPERIMENTOS_RA } from './realizador-avancado-casos'
@@ -60,7 +61,6 @@ const styles = `
 .bags{justify-content:center}.bags>div{display:grid;place-items:center;font-size:.85em;opacity:.25;min-width:16%;background:#d9e5fb;border-radius:10px;padding:4px}.bags .on{opacity:1;background:#e1f3ff}.bags .pic{width:37px;height:37px}
 .stamp{padding:2px 6px;border-radius:6px;background:var(--ground);color:var(--dark);margin-right:6px;font-weight:950}
 #work .outbars>div{grid-template-columns:minmax(186px,44%) 1fr}
-#trail .mapTop div:first-of-type strong{letter-spacing:.005em}
 @media(max-width:1000px){.soldGoods>div{flex-wrap:wrap;justify-content:center}.tradeZone .goods img{width:29px;height:29px}.tradeZone .goods{min-height:30px}.soldGoods b{white-space:nowrap}.tradeZone{padding:6px 8px}.evo>svg{height:auto}.prices{gap:3px}.prices svg{width:16px}.prices b{font-size:1.05em}}
 @media(max-width:740px){.splitset i{height:26px}.moneyRail i{height:22px}.moneyRail{gap:2px}.bags .pic{width:25px;height:25px}.bags{gap:4px}.tradeZone .goods img{width:25px;height:25px}.tradeZone .goods img+img{margin-left:-13px}.tradeZone{font-size:13px}.bookBuy .pic{height:25px;width:25px}.bookBuy{margin-top:6px;padding:3px 4px}.soldGoods{gap:4px}.soldGoods>div+div{padding-left:4px}.prices>div span{font-size:12px}.prices b{font-size:.98em}#work .outbars>div{grid-template-columns:minmax(150px,53%) 1fr}#work .outbars strong{font-size:14px}.evo{font-size:13px}}
 @media(prefers-reduced-motion:no-preference){.tradeZone .filled,.bags .on,.deadlines .credit{animation:aiRise .22s ease-out}@keyframes aiRise{from{transform:translateY(4px);opacity:.5}}}
@@ -81,11 +81,6 @@ const styles = `
 .trial output{color:var(--dark);font-size:1.25em}
 @media(min-width:741px) and (max-width:820px){#play .evo{width:min(100%,405px)}#play .evo svg{max-height:95px}#play .evo{font-size:13px}#play .evo .dotSeek{inset:16px 0 0}}
 @media(max-width:740px){.trial{padding:10px;font-size:14px}.trial section{gap:4px}.trial .adjust output,.trial section span{font-size:1.08em}#work .evo{max-width:100%}}
-
-
-#trail button.score{cursor:pointer;gap:5px;white-space:nowrap;min-width:0}
-#trail .score .down{font-size:17px;color:#28599a;line-height:1;margin-top:-6px}
-#trail .mapTop{gap:10px}
 #play .controlsA.cmp1 .controlA,#play .controlsA.cmp1 .headline{align-items:center;justify-content:center}
 #play .controlsA.cmp1 .ticks{display:none!important}
 #play .controlsA.cmp1 .headline{display:flex!important;flex-direction:column!important;gap:5px}
@@ -132,22 +127,13 @@ const styles = `
 #library .filePick button.active{background:var(--berry);border-color:var(--berry);color:white}
 #library .savedCase{margin-bottom:12px}
 #library .savedCase button{font-size:14px;padding:7px 10px;margin:12px 0 0}
-#library .stats2{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-#library .stats2>div{display:grid;gap:6px;background:#e6eeff;color:#16429f;padding:12px;text-align:center;border-radius:14px;font:850 16px Nunito}
-#library .stats2>div:nth-child(2){background:#e0f7ed;color:#00614d}
-#library .stats2>div:nth-child(3){background:#f1e9ff;color:#582b98}
-#library .stats2 strong{font:850 22px Baloo}
-#library .trackList h3{font:800 21px Baloo;color:#15377d;margin:20px 0 10px}
-#library .trackList .trackRow{display:grid;grid-template-columns:34px 1fr auto;align-items:center;padding:7px 10px;gap:9px;min-height:48px;width:100%;border-radius:13px;text-align:left;font-size:16px;margin:9px 0}
-#library .trackRow b{background:#e6efff;color:#144ca4;display:grid;place-items:center;border-radius:9px;font-size:14px;min-height:30px}
-#library .trackRow strong{color:#905300}
 #library:has(.sourcesLab) .wordActions,#library .trialKeys{display:flex;justify-content:space-between;gap:8px}
 #library:has(.sourcesLab) .wordActions button,#library .trialKeys button{font-size:16px;padding:7px 12px;min-height:44px;flex:1}
 #library #trialRange{width:100%;max-width:none}
 @media(max-height:790px) and (min-width:741px){#play .cmp1 .headline .pic{height:51px!important}#play .cmp1 .controlA{gap:3px!important}#play .cmp1 .moveA button{min-height:38px!important}#play .chart2>section{margin-bottom:0}.plot2 svg,.chart2 .axisY{height:70px}}
-@media(max-width:900px){#trail .mapTop strong{font-size:11px}#play .pairResult section{font-size:15px;gap:4px;padding:7px 0}}
-@media(max-width:740px){#play .controlsA.cmp1 .headline .pic{height:43px}#play .controlsA.cmp1 .controlA{gap:6px;padding:8px}#play .controlsA.cmp1 .moveA button{min-width:38px;min-height:38px}#play .controlsA.cmp1 .headline strong{font-size:14px}#play .evo.chart2>div:first-child{font-size:13px}.chart2 .axisY{font-size:10px}#library .stats2{gap:4px}#library .stats2>div{padding:9px 2px;gap:3px;font-size:13px}#library .stats2 strong{font-size:17px}#library .trackList .trackRow{font-size:14px;gap:5px}#library .sourcesLab section{padding:10px}#library .filePick button,#library .sourcesLab p{font-size:15px}#library:has(.sourcesLab) .wordActions button,#library .trialKeys button{font-size:14px;padding:4px}#library:has(.sourcesLab) .wordActions svg,#library .trialKeys svg{display:none}#play .plot2 button{font-size:11px}#play .plot2 button span{width:20px}.moneyRail i{min-width:0}.moneyRail span{font-size:11px}.tradeZone b,.tradeZone small{font-size:12px}#trail .score .down{display:none}#play .cmp1 .controlA .moveA{gap:2px}}
-@media(max-width:365px){#trail .mapTop{gap:5px}#play .controlsA.cmp1 .moveA button{min-width:32px}#library .stats2>div{font-size:11px}#library .trackList .trackRow{grid-template-columns:25px 1fr auto}#library .sourcesLab section{padding:8px}#library .filePick button{font-size:13px}}
+@media(max-width:900px){#play .pairResult section{font-size:15px;gap:4px;padding:7px 0}}
+@media(max-width:740px){#play .controlsA.cmp1 .headline .pic{height:43px}#play .controlsA.cmp1 .controlA{gap:6px;padding:8px}#play .controlsA.cmp1 .moveA button{min-width:38px;min-height:38px}#play .controlsA.cmp1 .headline strong{font-size:14px}#play .evo.chart2>div:first-child{font-size:13px}.chart2 .axisY{font-size:10px}#library .sourcesLab section{padding:10px}#library .filePick button,#library .sourcesLab p{font-size:15px}#library:has(.sourcesLab) .wordActions button,#library .trialKeys button{font-size:14px;padding:4px}#library:has(.sourcesLab) .wordActions svg,#library .trialKeys svg{display:none}#play .plot2 button{font-size:11px}#play .plot2 button span{width:20px}.moneyRail i{min-width:0}.moneyRail span{font-size:11px}.tradeZone b,.tradeZone small{font-size:12px}#play .cmp1 .controlA .moveA{gap:2px}}
+@media(max-width:365px){#play .controlsA.cmp1 .moveA button{min-width:32px}#library .sourcesLab section{padding:8px}#library .filePick button{font-size:13px}}
 @media(prefers-reduced-motion:reduce){*{animation-duration:0s!important;transition:none!important;scroll-behavior:auto!important}}
 
 
@@ -233,13 +219,12 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
         : advanced
           ? advancedStyles
           : '') +
-    '</style><div id="surface"><main id="trail" hidden></main><main id="play" hidden></main><dialog id="library"></dialog><div id="notice" role="status" hidden></div></div>'
+    '</style><div id="surface"><main id="play" hidden></main><dialog id="library"></dialog><div id="notice" role="status" hidden></div></div>'
   manterValoresInteiros(root, life.signal)
   const frame = root.getElementById('surface')
   const field = host.screen === 'field'
   if (field) frame.classList.add('field')
   const book = structuredClone(host.progress)
-  const scrolls = [0, 0]
   const listen = (target, event, handler) =>
     target.addEventListener(event, handler, { signal: life.signal })
   const notice = (t) => {
@@ -408,76 +393,6 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
       ;(d.querySelector('.savedCase button') || $('hyp')).focus()
     }
     d.querySelector('.journal').prepend(s)
-  }
-  function openSummary() {
-    const d = $('library')
-    d.setAttribute('aria-label', 'Meu percurso')
-    const j = range(48)
-      .map((i) => 1 + i)
-      .filter((i) => count(i) !== 3)
-    const active = j.filter((i) => range3.some((r) => book.draft[i + '-' + r]) || count(i))
-    const todo = j.filter((i) => !active.includes(i))
-    const done = range(48)
-      .map((i) => i + 1)
-      .filter((i) => count(i) === 3)
-    function list(ids, t) {
-      if (!ids.length) return ''
-      return (
-        '<section><h3>' +
-        t +
-        ' · ' +
-        ids.length +
-        '</h3>' +
-        ids
-          .map((i) =>
-            btn(
-              'resumeGame:' + i,
-              '<b>' +
-                i +
-                '</b><span>' +
-                DATA[i - 1][0] +
-                '</span><strong aria-label="' +
-                count(i) +
-                ' de 3 estrelas">' +
-                range3.map((k) => (won(i, k) ? '★' : '☆')).join('') +
-                '</strong>',
-              'trackRow',
-            ),
-          )
-          .join('') +
-        '</section>'
-      )
-    }
-    d.innerHTML =
-      '<div class="wordTitle">' +
-      pic('ztalk') +
-      (realizador
-        ? '<div><small>Realizador · '
-        : vision
-          ? '<div><small>Visionário · '
-          : '<div><small>Arquiteto · ') +
-      (advanced ? 'Avançado' : 'Intermediário') +
-      '</small><h2 tabindex="-1" autofocus>Meu percurso</h2></div></div><div class="stats2">' +
-      levels
-        .map(
-          (k, i) =>
-            '<div><b>' +
-            k +
-            '</b><strong>' +
-            range(48).filter((j) => won(j + 1, i)).length +
-            ' / 48</strong></div>',
-        )
-        .join('') +
-      '</div><p>Escolha uma atividade para voltar à estrela em que parou.</p><div class="trackList">' +
-      list(active, 'Em andamento') +
-      list(todo, 'Para começar') +
-      list(done, 'Concluídas') +
-      '</div><div class="wordActions single">' +
-      btn('close', 'Voltar ao mapa', 'primary') +
-      '</div>'
-    if (advanced && !vision) mountSearch(d, active, done, { $, ico, games })
-    d.showModal()
-    d.scrollTop = 0
   }
   // O nome do botão da terceira estrela segue o que ele abre: o teste com o controle ou as fontes do caso.
   function temTeste() {
@@ -1051,76 +966,11 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
           : 'arquiteto-' + (advanced ? 'avancado' : 'intermediario')
   /** O nome que a criança lê, com a matéria e a ordem. */
   const nome = libraryLearnerName('educacao-financeira-' + mapa)
-  const groups = [
-    [1, 5, advanced ? 'Valor e consumo' : 'Feira e consumo'],
-    [6, 5, 'Metas e taxas'],
-    [11, 4, 'Crédito e preços'],
-    [15, 5, 'Poupar e investir'],
-    [20, 5, 'Ativos e riscos'],
-    [25, 4, 'Valor e decisão'],
-    [29, 5, 'Regras e prazos'],
-    [34, 4, 'Emissão e proteção'],
-    [38, 5, 'Carteiras e limites'],
-    [43, 6, 'Laboratórios'],
-  ]
-  // O Visionário e o Realizador têm jogos próprios (25/12/2026): as partes do mapa levam o nome dos assuntos.
-  const partesDaFaixa = {
-    'visionario-intermediario': [
-      'Valor e consumo',
-      'Salário, metas e juros',
-      'Crédito, preços e PIB',
-      'Poupar e investir',
-      'Ativos e riscos',
-      'Imposto e decisão',
-      'Regras e escolhas',
-      'Proteção e câmbio',
-      'Carteiras e contas de casa',
-      'Trabalho, cartão e negócios',
-    ],
-    'visionario-avancado': [
-      'Valor e receita',
-      'Metas, taxas e atrasos',
-      'Crédito e preços',
-      'Poupar e investir',
-      'Ativos e riscos',
-      'Custo e decisão',
-      'Risco e tempo',
-      'Proteção e desgaste',
-      'Cotas, dólar e prazos',
-      'Compras, títulos e golpes',
-    ],
-    'realizador-intermediario': [
-      'Compras e contas',
-      'Metas e juros',
-      'Crédito e preços',
-      'Poupar e investir',
-      'Ativos e riscos',
-      'Valor, oferta e imposto',
-      'Regras, dívida e prazos',
-      'Emissão e dívida',
-      'Carteiras e rescisão',
-      'INSS, Pix e aluguel',
-    ],
-    'realizador-avancado': [
-      'Valor e consumo',
-      'Metas e taxas',
-      'Crédito e preços',
-      'Poupar e investir',
-      'Ativos e riscos',
-      'Valor e decisão',
-      'Dívidas, regras e prazos',
-      'Proteção e aposentadoria',
-      'Carteiras e MEI',
-      'Previdência, INSS e crédito',
-    ],
-  }[host.tier]
-  partesDaFaixa?.forEach((nome, i) => {
-    groups[i][2] = nome
-  })
-  const pages = ['Fundamentos', 'Aplicações'],
-    levels = advanced
-      ? ['Investigar', 'Comparar', 'Defender']
-      : ['Explorar', 'Comparar', 'Argumentar']
+  // O jogo em que cada parte do mapa começa: ela dá a cor da tela.
+  const partes = [1, 6, 11, 15, 20, 25, 29, 34, 38, 43]
+  const levels = advanced
+    ? ['Investigar', 'Comparar', 'Defender']
+    : ['Explorar', 'Comparar', 'Argumentar']
   const btn = (act, body, cls = '', other = '') =>
     `<button data-do="${act}" class="${cls}" ${other}>${body}</button>`
   const title = (t) => `title="${t}" aria-label="${t}"`,
@@ -1201,7 +1051,6 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
     r = 0,
     m,
     S,
-    tab = n > 24 ? 1 : 0,
     chosen = -1,
     historyList = [],
     phase = '',
@@ -1310,24 +1159,7 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
     })
   }
 
-  function noteKey() {
-    return (
-      (realizador
-        ? adultAdvanced
-          ? 'zero.realizador.avancado.rodada.'
-          : 'zero.realizador.intermediario.rodada.'
-        : visionAdvanced
-          ? 'zero.visionario.avancado.rodada.'
-          : vision
-            ? 'zero.visionario.intermediario.rodada.'
-            : advanced
-              ? 'zero.arquiteto.avancado.'
-              : 'zero.arquiteto.intermediario.') +
-      host.attemptId +
-      '.' +
-      key()
-    )
-  }
+  const noteKey = () => chaveDoCaderno(host.tier, host.attemptId, key())
   function result(text) {
     phase = 'win'
     const [success, lesson, prediction, detail] = String(text || 'Estrela conquistada!')
@@ -1406,94 +1238,13 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
     audioUI(true)
     host.speak([texts].flat().filter(Boolean).map(paraVoz))
   }
-  const jump = (j) => groups.findIndex(([a, c]) => j >= a && j < a + c) % 5
-  function menu(t = tab) {
-    const returning = !$('play').hidden
-    if (!returning) scrolls[tab] = $('trail').scrollTop
-    silence()
-    if (demo) endDemo(false)
-    tab = t
-    frame.dataset.theme = 0
-    $('play').hidden = true
-    $('trail').hidden = false
-    const suggestion = notebook?.study?.suggest(book.last)
-    const focus =
-        suggestion?.game ??
-        ((book.last > 24 ? 1 : 0) === t && count(book.last) < 3
-          ? book.last
-          : range(24)
-              .map((i) => t * 24 + 1 + i)
-              .find((j) => count(j) < 3) || t * 24 + 1),
-      total = Object.keys(book.done).length,
-      ix = resume(focus)
-    $('trail').innerHTML =
-      `<div class="mapTop">${btn('map', ico('ArrowLeft'), 'exitMap', title(host.exitLabel ?? 'Voltar às bibliotecas'))}<div><strong>${nome.label}</strong><h1>${nome.title}</h1></div>
- ${btn(suggestion?.action ?? 'enter:' + focus, pic('ztalk') + '<span>' + (count(focus) === 3 ? 'Rever' : suggestion || book.draft[focus + '-' + ix] || count(focus) ? 'Continuar' : 'Começar') + ' · ' + focus + '<br><b>' + DATA[focus - 1][0] + '</b></span>' + ico('ArrowRight'), '', 'id="goMap"')}
- <button class="score" data-do="summaryMap" title="Meu percurso" aria-label="${total} / 144 estrelas · Meu percurso"><span>★</span> ${total} / 144 <span class="down">⌄</span></button>
- ${btn('listen', ico('Volume2') + '<span>Ouvir</span>', 'mapAudio', title('Ouvir o mapa'))}</div>
- <div class="tabs">${pages.map((label, i) => btn('page:' + i, ico(i ? (vision ? 'Star' : 'Search') : 'Home') + label + ' <small>' + (i ? '25 a 48' : '1 a 24') + '</small>', tab === i ? 'primary' : '', `aria-pressed="${i === tab}"`)).join('')}</div>
- <div class="isles">${groups
-   .slice(tab * 5, tab * 5 + 5)
-   .map(
-     (
-       [a, c, label],
-       k,
-     ) => `<section data-theme="${k}"><h2><span class="chapter">${String(k + 1 + 5 * tab).padStart(2, '0')}</span>${label}<span class="groupStars" aria-label="Estrelas do grupo">★ ${range(c).reduce((v, i) => v + count(a + i), 0)} / ${3 * c}</span></h2><div class="route" style="--len:${c}">
- <svg class="road" preserveAspectRatio="none" viewBox="0 0 ${20 * c} 100" aria-hidden="true"><path d="M10 56 Q20 20 30 40 T50 56 T70 40 T90 56 T110 40" fill="none" stroke="var(--edge)" stroke-width="5" stroke-linecap="round" stroke-dasharray="4 11" vector-effect="non-scaling-stroke"/></svg>
- ${range(c)
-   .map((i) => {
-     const j = a + i,
-       [label, icon] = DATA[j - 1]
-     return btn(
-       'enter:' + j,
-       `<span class="disc">${pic(icon)}<b>${j}</b><span class="mapStars">${range3.map((l) => '<i class="' + (won(j, l) ? 'earned' : '') + '">★</i>').join('')}</span></span><span>${label}</span>`,
-       'stop',
-       `aria-label="${j}. ${label}. ${count(j)} de 3 estrelas" ${j === focus ? 'aria-current="step"' : ''}`,
-     )
-   })
-   .join('')}</div></section>`,
-   )
-   .join('')}</div>`
-    if (vision)
-      $('trail')
-        .querySelector('.tabs')
-        .insertAdjacentHTML(
-          'beforeend',
-          btn('finder', ico('Search') + 'Buscar', 'vSearch') +
-            (realizador
-              ? btn('goalsR', ico('Compass') + 'Por objetivo') +
-                btn('reviewRI', ico('Target') + 'Revisão')
-              : '') +
-            (!adultAdvanced && visionAdvanced
-              ? btn(
-                  'reviewVA',
-                  ico('Target') + 'Revisão',
-                  'goReview',
-                  title('Revisão em 20 questões'),
-                )
-              : '') +
-            btn('projects', ico('BookOpen') + 'Meu projeto', 'vHub'),
-        )
-    notebook?.study?.map()
-    $('trail').scrollTop = scrolls[t]
-    if (total === 144) $('trail').querySelector('.score').classList.add('complete')
-    if (returning) {
-      const cur = $('trail').querySelector('.stop[data-do="enter:' + n + '"]')
-      cur?.focus({ preventScroll: true })
-      cur?.scrollIntoView({ block: 'nearest' })
-    } else if (root.activeElement !== document.body)
-      $('trail')
-        .querySelector('[data-do="page:' + t + '"]')
-        ?.focus({ preventScroll: true })
-  }
+  const tema = (j) => (partes.filter((inicio) => inicio <= j).length - 1) % 5
   function enter(j, i) {
     bonus = false
-    if (!$('trail').hidden) scrolls[tab] = $('trail').scrollTop
     silence()
     clearTimeout(timer)
     demo = false
     n = j
-    tab = n > 24 ? 1 : 0
     r = i ?? resume(n)
     m = model(
       games[n - 1].rounds[r],
@@ -1511,8 +1262,7 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
     exploring = false
     marks = []
     gapMode = !advanced && n === 44 && r === 1
-    frame.dataset.theme = jump(n)
-    $('trail').hidden = true
+    frame.dataset.theme = tema(n)
     $('play').hidden = false
     reset(false)
     const prev = book.draft[key()]
@@ -3099,7 +2849,7 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
     const heading = realizador ? 'Como praticar' : 'Para a família'
     $('library').setAttribute('aria-label', heading)
     $('library').innerHTML =
-      `<h2>${heading}</h2><strong>${n}. ${DATA[n - 1][3]}</strong><p>${DATA[n - 1][4].replace('Distinguir funções e condições: ', 'Investigue as condições de ')}</p><p><b>${realizador ? 'Para pensar' : 'Para conversar'}</b><br>${r === 2 ? m.ask : r === 1 ? 'Que dado você mudou? O que seria preciso verificar fora desta simulação?' : 'Quais são as restrições? Existe outro jeito de cumprir o objetivo?'}</p><p>No caderno, registre uma previsão. Mude uma condição, guarde dois testes e compare. Vale mostrar, falar ou escrever a explicação.</p><p>No mapa, toque no total de estrelas para ver as atividades em andamento. Na pergunta final da terceira estrela, compare uma mudança ou consulte pistas e guarde a descoberta no caderno. A lâmpada dá uma pista, a seta curva desfaz e a seta circular recomeça o desafio. Nas simulações, use Guardar teste e mude um dado para comparar. Ouvir lê a atividade em voz alta.</p><small>Simulação educativa com valores fictícios. O texto livre do caderno fica nesta aba.</small>${btn('close', 'Voltar à atividade', 'primary')}`
+      `<h2>${heading}</h2><strong>${n}. ${DATA[n - 1][3]}</strong><p>${DATA[n - 1][4].replace('Distinguir funções e condições: ', 'Investigue as condições de ')}</p><p><b>${realizador ? 'Para pensar' : 'Para conversar'}</b><br>${r === 2 ? m.ask : r === 1 ? 'Que dado você mudou? O que seria preciso verificar fora desta simulação?' : 'Quais são as restrições? Existe outro jeito de cumprir o objetivo?'}</p><p>No caderno, registre uma previsão. Mude uma condição, guarde dois testes e compare. Vale mostrar, falar ou escrever a explicação.</p><p>No mapa, toque em Todas as paradas para ver as atividades em andamento. Na pergunta final da terceira estrela, compare uma mudança ou consulte pistas e guarde a descoberta no caderno. A lâmpada dá uma pista, a seta curva desfaz e a seta circular recomeça o desafio. Nas simulações, use Guardar teste e mude um dado para comparar. Ouvir lê a atividade em voz alta.</p><small>Simulação educativa com valores fictícios. O texto livre do caderno fica nesta aba.</small>${btn('close', 'Voltar à atividade', 'primary')}`
     $('library').showModal()
     $('library').scrollTop = 0
   }
@@ -3209,14 +2959,6 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
       return trialTools()
     }
     if (str === 'readFile' || str === 'capture') return
-    if (str === 'summaryMap') {
-      silence()
-      return openSummary()
-    }
-    if (str.startsWith('resumeGame:')) {
-      $('library').close()
-      return transact(() => host.open(+str.split(':')[1]))
-    }
     if (str === 'resetTry') return
     if (str.startsWith('forecast:') && phase === 'work') {
       const j = +str.slice(-1),
@@ -3335,16 +3077,6 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
     }
     silence()
     if (a === 'map') return leave()
-    if (a === 'page') {
-      menu(i)
-      return $('trail')
-        .querySelector('[data-do="page:' + i + '"]')
-        .focus({ preventScroll: true })
-    }
-    if (a === 'enter') {
-      notebook?.study?.navigate(i)
-      return transact(() => host.open(i))
-    }
     if (a === 'level') {
       if (demo) endDemo(true)
       if (i === r || field) return
@@ -3382,14 +3114,6 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
     )
       return say(fala.partes())
     if (a === 'listen') {
-      if (realizador && !$('trail').hidden)
-        return say(
-          'No mapa, escolha uma atividade, um objetivo ou a revisão. Você também pode abrir seu projeto.',
-        )
-      if (!$('trail').hidden)
-        return say(
-          'Escolha uma atividade no mapa. Cada uma tem três estrelas. Você pode começar por qualquer uma.',
-        )
       return say(
         phase === 'why'
           ? [
@@ -3806,7 +3530,6 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
           reason = -1
         },
         mountStudy: realizador ? mountStudy : undefined,
-        menu,
         current: () => ({ n, m, phase, exploring }),
         logbook,
         keepCase,
@@ -3838,10 +3561,11 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
   function syncVI() {
     if (notebook && host.attemptId) notebook.sync(key(), logbook())
   }
-  if (host.screen === 'map') {
-    menu()
-    if (host.warning)
-      notice('Não foi possível carregar todas as estrelas. Seu progresso continua salvo.')
+  if (host.screen === 'janela') {
+    listen($('library'), 'close', () => {
+      if (!$('library').open) host.onFechar()
+    })
+    run(host.acao)
   } else enter(host.game, host.level)
   return {
     audio(active, failed) {
