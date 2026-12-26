@@ -252,7 +252,8 @@ describe('dados adulterados, limites e versões futuras', () => {
     for (const [language, kind] of VARIANTS) {
       const { document, record } = fixture(language, kind)
       for (const changed of [
-        { version: 2, formatoNovo: { qualquer: true } },
+        // A versão 2 é a da troca de motor (MP-31): a próxima é a 3.
+        { version: 3, formatoNovo: { qualquer: true } },
         { manifest: { ...record.manifest, formatVersion: 2 } },
         { manifest: { ...record.manifest, limitsVersion: 2 } },
         { rules: { ...record.rules, abiVersion: 2 } },

@@ -5,12 +5,15 @@ import {
   MULTIPLAYER_ENGINE_LANGUAGES,
   type MultiplayerCompileResult,
   parseMultiplayerManifest,
+  type RulesArtifact,
   validateRules,
 } from '@sistemazero/core/multiplayer'
 import {
   type StudioProjectMultiplayer,
+  type StudioProjectMultiplayerEngineSwitch,
   StudioProjectMultiplayerSchema,
 } from '@sistemazero/core/studio/project-multiplayer'
+import { STUDIO_PROJECT_MULTIPLAYER_ENGINE_SWITCH_VERSION } from '@sistemazero/core/studio/project-multiplayer-format'
 import { multiplayerEngineDimension } from '../official-extensions/multiplayer/engineDimension'
 import { type EditableStudioProject, isPythonProject } from './editableProject'
 import type { Project } from './project'
@@ -55,27 +58,101 @@ export async function assertMultiplayerRecord(input: unknown): Promise<StudioPro
   if (!parsed.success)
     return refuse(parsed.error.issues[0]?.path.map((part) => `.${String(part)}`).join('') ?? '')
   const record = parsed.data
-  if (record.rules === undefined) return record
+  const rules = await assertRecordRules(record, '')
+  if (record.version === STUDIO_PROJECT_MULTIPLAYER_ENGINE_SWITCH_VERSION)
+    await assertEngineSwitch(record, rules)
+  return record
+}
 
+/** As regras, o hash e o manifesto de um registro (ou do anterior guardado numa troca). */
+async function assertRecordRules(
+  record: StudioProjectMultiplayer,
+  at: string,
+): Promise<RulesArtifact | null> {
+  if (record.rules === undefined) return null
   // `validateRules` aplica os limites globais (MULTIPLAYER_LIMITS_V1) e recusa campo desconhecido.
   const rules = validateRules(record.rules)
-  if (!rules.ok) return refuse(`.rules${rules.diagnostics[0]?.path.slice(1) ?? ''}`)
+  if (!rules.ok) return refuse(`${at}.rules${rules.diagnostics[0]?.path.slice(1) ?? ''}`)
   if ((await rulesHashOf(canonicalRulesBytes(rules.value))) !== record.rulesHash)
-    return refuse('.rulesHash')
+    return refuse(`${at}.rulesHash`)
 
   if (record.manifest) {
     const manifest = parseMultiplayerManifest(record.manifest)
-    if (!manifest.ok) return refuse('.manifest')
+    if (!manifest.ok) return refuse(`${at}.manifest`)
     const modes = (value: readonly string[]) => [...value].sort().join()
     if (
       manifest.value.mode !== rules.value.mode ||
       modes(manifest.value.enabledModes) !== modes(rules.value.enabledModes)
     )
-      return refuse('.manifest.mode')
+      return refuse(`${at}.manifest.mode`)
     if (multiplayerEngineDimension(record.engine.engineId) !== rules.value.dimension)
-      return refuse('.rules.dimension')
+      return refuse(`${at}.rules.dimension`)
   }
-  return record
+  return rules.value
+}
+
+/** As partes das regras que o mapa de uma troca de motor cobre (as vagas vão à parte). */
+export type MultiplayerRuleIdCategory = Exclude<
+  keyof StudioProjectMultiplayerEngineSwitch['ids'],
+  'slots'
+>
+
+/** Os ids de cada parte de uma cópia das regras, na ordem em que estão guardados. */
+export function multiplayerRuleIds(
+  rules: RulesArtifact,
+): Record<MultiplayerRuleIdCategory, readonly (string | number)[]> {
+  return {
+    entities: rules.entities.map((item) => item.id),
+    instances: rules.initialState.entities.map((item) => item.entityId),
+    actions: rules.actions.map((item) => item.id),
+    globals: rules.globals.map((item) => item.id),
+    objectives: rules.objectives.map((item) => item.id),
+    phases: rules.phases.map((item) => item.id),
+    teams: rules.teams.map((item) => item.id),
+    assets: rules.assets.map((item) => item.id),
+  }
+}
+
+const sameIds = (a: readonly (string | number)[], b: readonly (string | number)[]) =>
+  a.length === b.length && a.every((id) => b.includes(id))
+
+/**
+ * A troca de motor (versão 2): o mapa cobre EXATAMENTE os ids da cópia anterior, cada par leva ao
+ * mesmo id (o mapa da versão 1 não renomeia nada: um motor que renomeasse precisaria de um mapa
+ * novo e da migração do código) e, com as regras guardadas, os ids delas são os do mapa. As regras
+ * guardadas já têm a dimensão do motor novo. O registro anterior passa pela mesma conferência.
+ */
+async function assertEngineSwitch(
+  record: Extract<StudioProjectMultiplayer, { version: 2 }>,
+  rules: RulesArtifact | null,
+): Promise<void> {
+  const { ids, removed, previous } = record.engineSwitch
+  const categories = Object.keys(removed) as MultiplayerRuleIdCategory[]
+  for (const category of categories)
+    if (ids[category].some(([before, after]) => before !== after))
+      refuse(`.engineSwitch.ids.${category}`)
+  if (rules) {
+    if (multiplayerEngineDimension(record.engine.engineId) !== rules.dimension)
+      refuse('.rules.dimension')
+    const now = multiplayerRuleIds(rules)
+    for (const category of categories) {
+      if (
+        !sameIds(
+          ids[category].map(([, after]) => after),
+          now[category],
+        )
+      )
+        refuse(`.engineSwitch.ids.${category}`)
+    }
+  }
+  if (!previous) return
+  // O esquema já recusa o anterior de um anterior (um passo só de desfazer).
+  const before = await assertRecordRules(previous, '.engineSwitch.previous')
+  const then = before ? multiplayerRuleIds(before) : null
+  for (const category of categories) {
+    const mapped = [...ids[category].map(([source]) => source), ...removed[category]]
+    if (!sameIds(mapped, then?.[category] ?? [])) refuse(`.engineSwitch.ids.${category}`)
+  }
 }
 
 /**
@@ -113,27 +190,37 @@ export function multiplayerProjectStatus(project: EditableStudioProject): Multip
 }
 
 /**
- * A escolha de quem cria. Não compila nem inventa hash. Se o mínimo de jogadores ou o motor muda,
- * o manifesto antigo deixa de valer e sai; a cópia das regras fica.
+ * A escolha de quem cria. Não compila nem inventa hash. Se o mínimo de jogadores ou a versão do
+ * motor muda, o manifesto antigo deixa de valer e sai; a cópia das regras fica.
+ *
+ * Trocar o MOTOR por aqui é recusado: a troca precisa do mapa explícito dos ids e da cópia do
+ * registro anterior (`multiplayerEngineSwitch.ts`). Uma configuração nova encerra uma troca
+ * guardada (o registro volta à versão 1, sem o desfazer); sem mudança, o registro fica como está.
  */
 export function multiplayerConfiguration(
   current: StudioProjectMultiplayer | undefined,
   configuration: { minimumPlayers: 2 | 3 | 4; engine: EngineSelection },
 ): StudioProjectMultiplayer {
   const { engineId, language, engineVersion } = configuration.engine
-  const { manifest, ...kept } = current ?? {}
+  if (current !== undefined && current.engine.engineId !== engineId)
+    throw new ProjectDocumentError(
+      'invalid-document',
+      'Para trocar o motor, troque a extensão do motor e leve o Multiplayer junto. Nada mudou.',
+      '$.multiplayer.engine',
+    )
   const unchanged =
     current !== undefined &&
     current.minimumPlayers === configuration.minimumPlayers &&
     current.engine.engineId === engineId &&
     current.engine.language === language &&
     current.engine.engineVersion === engineVersion
+  if (unchanged) return StudioProjectMultiplayerSchema.parse(current)
+  const { minimumPlayers: _minimum, engine: _engine, rules, rulesHash } = current ?? {}
   return StudioProjectMultiplayerSchema.parse({
-    ...kept,
     version: 1,
     minimumPlayers: configuration.minimumPlayers,
     engine: { engineId, language, engineVersion },
-    ...(unchanged && manifest ? { manifest } : {}),
+    ...(rules !== undefined ? { rules, rulesHash } : {}),
   })
 }
 

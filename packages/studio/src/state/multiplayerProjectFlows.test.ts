@@ -254,7 +254,8 @@ describe('gravações parciais', () => {
       const keys = [projectMetaKey(source.id), projectHeadKey(source.id)]
       const meta = (await readValue(scope.store, keys[0]!)) as Record<string, unknown>
       await writeInOneTransaction(scope.store, {
-        puts: [[keys[0]!, { ...meta, multiplayer: { version: 2, novo: true } }]],
+        // A versão 2 é a da troca de motor (MP-31): "mais novo" é a 3.
+        puts: [[keys[0]!, { ...meta, multiplayer: { version: 3, novo: true } }]],
       })
       const before = await readValues(scope.store, keys)
       await expect(store.getState().renameProject(source.id, 'Outro nome')).rejects.toMatchObject({
@@ -310,7 +311,7 @@ describe('gravações parciais', () => {
 
       const manifest = (await readRetainedManifest(scope, source.id))!
       await commit(
-        { ...source, multiplayer: { version: 2 } } as unknown as EditableStudioProject,
+        { ...source, multiplayer: { version: 3 } } as unknown as EditableStudioProject,
         manifest.token,
       )
       const future = await readRetainedManifest(scope, source.id)

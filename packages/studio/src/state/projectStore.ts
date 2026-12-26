@@ -373,6 +373,13 @@ interface ProjectStore {
    * registro, para o desfazer continuar funcionando. Devolve erro legível ou `null`.
    */
   setMultiplayer: (record: StudioProjectMultiplayer | null) => Promise<string | null>
+  /**
+   * MP-31: leva o registro Multiplayer ao motor que o projeto tem agora (depois de a loja trocar o
+   * motor), com o mapa explícito dos ids e a cópia do registro anterior; pôr o motor anterior de
+   * volta devolve o registro de antes. O código não muda. Devolve a frase da recusa (o lugar e o
+   * que trocar) ou `null`; na recusa, nada muda. Ver `core/multiplayerEngineSwitch.ts`.
+   */
+  switchMultiplayerEngine: () => Promise<string | null>
   // --- Modo profissional (project.kind === 'pro') ---
   /** Cria arquivo na árvore pro. Devolve mensagem de erro ou null se ok. */
   addProFile: (path: string) => string | null
@@ -2118,6 +2125,47 @@ export function createProjectStore(
           return null
         } catch (error) {
           return error instanceof Error ? error.message : 'Não foi possível guardar o Multiplayer.'
+        }
+      },
+      switchMultiplayerEngine: async () => {
+        const readOnly = () =>
+          get().editingAccess === 'author' ? null : 'Este projeto está aberto somente para leitura.'
+        const denied = readOnly()
+        if (denied) return denied
+        const start = get().project
+        if (!start) return 'Nenhum projeto carregado.'
+        const scope = captureProjectStorageScope()
+        try {
+          const [{ planMultiplayerEngineSwitch }, { projectWithMultiplayer }] = await Promise.all([
+            import('../core/multiplayerEngineSwitch'),
+            import('../core/multiplayerProject'),
+          ])
+          const plan = await planMultiplayerEngineSwitch(start)
+          if (!plan.ok) return plan.problems.map((problem) => problem.message).join('\n')
+          assertProjectCreationScope(scope)
+          const p = get().project
+          if (p?.id !== start.id) return 'O projeto aberto mudou. Nada foi guardado.'
+          const changed = readOnly()
+          if (changed) return changed
+          // A troca vale para o motor e o registro que foram conferidos. Outra edição feita no
+          // meio (nome, código) fica; outra troca de motor no meio pede tentar de novo.
+          if (
+            p.installedExtensions !== start.installedExtensions ||
+            p.multiplayer !== start.multiplayer
+          )
+            return 'O motor do jogo mudou durante a troca. Tente de novo; nada mudou.'
+          if (plan.outcome === 'unchanged') return null
+          if (isPythonProject(p)) return commitPython(projectWithMultiplayer(p, plan.record))
+          set({
+            project: bump(projectWithMultiplayer(p, plan.record)),
+            isDirty: true,
+            saveError: null,
+          })
+          return null
+        } catch (error) {
+          return error instanceof Error
+            ? error.message
+            : 'Não foi possível levar o Multiplayer para o motor novo.'
         }
       },
       saveBlockVersion: (name, now = Date.now()) => {

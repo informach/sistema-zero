@@ -1,5 +1,36 @@
 # @sistemazero/studio
 
+## MP-31: a troca de motor do Multiplayer (26/12/2026)
+
+Recibo: `docs/qa/multiplayer/MP-31-TROCA-DE-MOTOR-20261226.md`. O que não pode regredir:
+
+- **O registro acompanha o motor que a loja pôs, nunca em silêncio.** Quem troca o motor é a loja de
+  extensões (tirar um motor e pôr outro, com o aviso de blocos em uso). O registro Multiplayer do
+  formato 3 (`project.multiplayer`) só muda de motor por `planMultiplayerEngineSwitch`
+  (`core/multiplayerEngineSwitch.ts`, carregado sob demanda) ou pela ação do store
+  `switchMultiplayerEngine()`. `multiplayerConfiguration` RECUSA trocar o motor (só muda o mínimo de
+  jogadores ou a versão do mesmo motor). O código da criança nunca é tocado pela troca.
+- **Pares:** mesma linguagem e mesma dimensão (Jogo 2D ↔ Jogo 2D Avançado; Jogo 3D, Jogo 3D Avançado e
+  Mundo 3D; Turtle, Pygame Zero, pygame-ce e Raylib 2D). O resto é recusado com o lugar ("na
+  configuração da partida em 🧩 Meus moldes") e o que trocar, terminando em "Nada mudou.".
+- **Mapa explícito e estável (registro versão 2):** `engineSwitch.ids` leva cada id da cópia anterior
+  (peças, objetos, ações, valores, objetivos, fases, equipes, formas e as quatro vagas) ao MESMO id;
+  `engineSwitch.removed` lista o que era do motor antigo (prefixos `aventura-`/`map-` do Jogo 2D
+  Avançado; `terreno-`/`map-`/`agua-` do Mundo 3D). Com algo removido, a cópia das regras sai (era
+  daquele motor; a próxima conferência faz a do novo). Um id da criança com prefixo que o motor NOVO
+  guarda é recusado com a peça e "Troque esse nome". `assertMultiplayerRecord` confere que o mapa
+  cobre exatamente os ids da cópia anterior e os da cópia atual, sem renomear (o mapa da versão 1
+  é identidade: um motor que renomeie precisa de mapa novo e da migração do código).
+- **Desfazer:** `engineSwitch.previous` é a cópia EXATA do registro anterior (o backup antes de
+  migrar). Pôr o motor anterior de volta devolve essa cópia byte a byte, com o manifesto. Um passo só:
+  o anterior guardado nunca guarda o anterior dele. Uma configuração nova ou uma compilação nova
+  (`compiledMultiplayerRecord`) gravam a versão 1 e encerram a troca.
+- **Versões:** registro sem troca continua versão 1, byte a byte igual (impressão do conteúdo igual).
+  Versão 3 ou mais é formato futuro ("atualize a página"), também dentro do anterior guardado.
+- Testes: `src/core/multiplayer-engine-switch.test.ts` (compilação real) e
+  `src/state/multiplayerEngineSwitchFlows.test.ts` (store, IndexedDB, arquivo levado); Core:
+  `core/tests/studio-project-multiplayer.test.ts`.
+
 ## Passo 3, lote D: o chão e a água do Mundo 3D no kernel, o Molda recusado com o lugar (26/12/2026)
 
 Recibo: `docs/qa/multiplayer/PASSO3-MOLDA-AGUA-LOTE-D-20261225.md`. O que não pode regredir:
