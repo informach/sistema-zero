@@ -166,4 +166,13 @@ WebKit cinco vezes (`--repeat-each=5`): todas verdes. O passo temporário saiu a
   `multiplayer-python-browser`, que reprovaram SÓ no ensaio da queda Python devolvido para o
   diagnóstico (saiu de novo no commit seguinte).
 - Lab do Turtle no WebKit: run `51834381190` (três navegadores e cinco rodadas no WebKit).
-- Versão final, com a origin/staging juntada: ver o relatório da entrega.
+- Versão final `7471ffd98e` (a origin/staging `71a8d9c589` juntada; ref
+  `qa/multiplayer-passo3b-20261225-j`, run `51883331816`): verdes o `multiplayer-online-modos`
+  (30 casos), o `multiplayer-online-browser`, o `multiplayer-python-browser`, o `ci-estudio`, o
+  `ci-multiplayer`, o `ci-pacotes`, os quatro typecheck, os três `multiplayer-pacote-local-*` (o
+  manifesto MP-53 confere) e os `studio-e2e-*`. O `ci-banco` reprovou num tempo-limite de 5 s do teste
+  dos lembretes do curso e passou na nova tentativa. O `ci-demais` reprova pelo formato dos JSON de
+  `art/aulas` (direção e receitas do Explorador), a mesma falha da origin/staging `602a32b56f` (run
+  `51881809568`, job `160403421643`): nada deste lote. Versões intermediárias juntadas no meio de
+  consertos da staging (`932fcd5e1c`, run `51880187958`) reprovaram em pacotes de fora do lote
+  (catálogo, Pensa, imagem do Members) que a staging consertou depois.
