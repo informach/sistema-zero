@@ -5,7 +5,7 @@
 A fala vem de `roteiros/curso.json` e não é reescrita aqui. Cada âncora é um trecho exato da fala; o tempo vem do áudio gerado. Texto na cena só em números, letras de loja e rótulos curtos (no mínimo 56 px, até seis palavras); a fala explica.
 
 ## Clipe olitef-explorador-fundamentos-a08-p01 · Parcelas são um compromisso
-Duração estimada: 72 s (pela fala, com 3 s de pausas) · Elenco: Helena, Debinha criança · Cenário: loja de brinquedos com a faixa de calendário
+Duração estimada: 82 s (pela fala, com 3 s de pausas) · Elenco: Helena, Debinha criança · Cenário: loja de brinquedos com a faixa de calendário
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -32,7 +32,7 @@ Duração estimada: 72 s (pela fala, com 3 s de pausas) · Elenco: Helena, Debin
 **Acervo usado:** elenco `helena`, `debinha-crianca`; cenário `loja-calendario`; objetos `bicicleta-brinquedo`, `ficha`, `calendario-semanas`, `total-corrido`, `cartao-credito`, `fatura`. O que ainda falta desenhar está no [README](README.md).
 
 ## Clipe olitef-explorador-fundamentos-a08-p02 · O mesmo dinheiro compra a mesma coisa?
-Duração estimada: 61 s (pela fala, com 4 s de pausas) · Elenco: Helena, Dedé criança, Zappy · Cenário: feira de rua com a barraca de frutas
+Duração estimada: 82 s (pela fala, com 4 s de pausas) · Elenco: Helena, Dedé criança, Zappy · Cenário: feira de rua com a barraca de frutas
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -47,12 +47,12 @@ Duração estimada: 61 s (pela fala, com 4 s de pausas) · Elenco: Helena, Dedé
 | 9 | “O dinheiro é o mesmo, mas comprou menos” | comparação | As duas sacolas lado a lado, na mesma escala. | Helena `apresentar`, expressão `atencao` | tudo | sintetizar |
 | 10 | “ele perdeu poder de compra” | comparação | As palavras poder de compra ficam entre as duas sacolas, com uma seta da sacola cheia para a menor. | Helena `apontar-d`, expressão `atencao`; Dedé `pensar` | sacolas | nomear o poder de compra |
 | 11 | “isso tem um nome: inflação” | conjunto | O quadro abre para a feira inteira, com várias barracas e etiquetas sem destaque. | Helena `apresentar` com os braços abertos | sacolas | nomear a ideia |
-| 12 | “Agora é a sua vez!” | próximo | A barraca volta ao começo, com a etiqueta 2 e a seta de avançar para hoje. | Helena `apresentar`, expressão `satisfeita`, olhando para a câmera | tudo | passar a vez |
+| 12 | “Agora é a sua vez!” | próximo | Na tabela da bicicleta, indicar a segunda e a terceira semanas. Na feira, destacar Hoje. Por fim, apontar um cartão e a região dos nomes. | Helena `apresentar`, expressão `satisfeita`, olhando para a câmera | tudo | passar a vez |
 
 **Voz do Zappy:** “Mesmas dez fichas, mesmas cinco maçãs!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
 **Pausas de participação:** 1, somando 4 s. Nelas ninguém fala e nada se revela antes do fim; Helena fica em escuta, com a boca em repouso.
 
-**Último quadro:** A barraca com a etiqueta 2, as dez fichas e a seta de avançar.
+**Último quadro:** Os cartões de pagamento e os três nomes, sem mostrar a resposta.
 
 **Acervo usado:** elenco `helena`, `dede-crianca`, `zappy`; cenário `feira-frutas`; objetos `ficha`, `maca`, `etiqueta`, `sacola`, `foto-moldura`, `calendario-folhas`, `interrogacao`, `figurantes-feira`. O que ainda falta desenhar está no [README](README.md).

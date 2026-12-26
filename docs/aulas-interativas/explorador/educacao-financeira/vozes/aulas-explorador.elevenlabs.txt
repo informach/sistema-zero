@@ -366,13 +366,13 @@ A bicicleta custa 6 fichas para pagar hoje ou 3 parcelas de 3. Quanto custam as 
 
 3 ou 6 ou 9.
 
-A bicicleta custa 6 fichas para pagar hoje ou 3 parcelas de 3. 1ª. Pago até aqui, 3. Pagando hoje, 6.
+A bicicleta custa 6 fichas para pagar hoje ou 3 parcelas de 3. Primeira semana. Já pagou 3 fichas. À vista, 6 fichas.
 
-2ª. Pago até aqui, 6. Pagando hoje, 6.
+Segunda semana. Já pagou 6 fichas. À vista, 6 fichas.
 
-3ª. Pago até aqui, 9. Pagando hoje, 6. Quanto custam as parcelas juntas? 3 fichas ou 6 fichas ou 9 fichas.
+Terceira semana. Já pagou 9 fichas. À vista, 6 fichas. Quanto custam as parcelas juntas? 3 fichas ou 6 fichas ou 9 fichas.
 
-Avance parcela por parcela.
+Toque na 2ª semana e depois na 3ª. Veja quanto já foi pago.
 
 A primeira linha acumula os pagamentos.
 
@@ -412,11 +412,11 @@ A maçã mostra o que aconteceu com uma fruta. E os outros preços?
 
 As mesmas dez fichas compravam cinco maçãs, e hoje compram duas: elas perderam poder de compra. Para falar de inflação, a gente olha muitos preços, e não uma fruta só.
 
-A mesma compra pode ser paga de três jeitos. Cartões. Paga na fatura, Tudo hoje, de uma vez, Um pouco por mês. Grupos. À vista, Em parcelas, No cartão de crédito.
+Qual nome combina com cada pista? Cartões. Paga na fatura, Tudo hoje, de uma vez, Um pouco por mês. Grupos. À vista, Em parcelas, No cartão de crédito.
 
 Nunca, o cartão paga ou Quando chega a fatura ou Só quando o livro acaba.
 
-Ligue cada pagamento ao nome dele.
+Toque num cartão. Depois, toque no nome que combina com a pista.
 
 À vista é pagar tudo de uma vez.
 

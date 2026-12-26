@@ -1,0 +1,1023 @@
+{
+  "versao": 1,
+  "cenario": "clube-vila-rua",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 222,
+      "y": 135,
+      "escala": 1.1
+    },
+    {
+      "id": "dede-crianca",
+      "x": 1674,
+      "y": 196,
+      "escala": 1.04,
+      "de": "Dedé foi",
+      "ate": "Agora é a sua vez"
+    },
+    {
+      "id": "zappy",
+      "x": 597,
+      "y": 144,
+      "escala": 0.74,
+      "de": "Meses depois",
+      "ate": "O dinheiro é"
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "clube-vila-prazos-9",
+      "id": "lembrete",
+      "x": 511,
+      "y": 336,
+      "escala": 1,
+      "de": "E o preço das coisas",
+      "ate": "Dedé foi"
+    },
+    {
+      "arte": "clube-vila-banca-antes",
+      "id": "banca-antes",
+      "x": 785,
+      "y": 112,
+      "escala": 1.05,
+      "de": "Dedé foi",
+      "ate": "Meses depois"
+    },
+    {
+      "arte": "clube-vila-mesa-par",
+      "id": "mesa-par",
+      "x": 474,
+      "y": 492,
+      "escala": 1,
+      "de": "ele separa",
+      "ate": "Meses depois"
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "custo-00",
+      "x": 529,
+      "y": 604,
+      "escala": 0.64,
+      "de": "com dez fichas para",
+      "ate": "Meses depois",
+      "mover": [
+        {
+          "em": {
+            "fala": "um par dois",
+            "offset": -0.08,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 506,
+          "y": 664,
+          "duracao": 0.46,
+          "arco": 34
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "custo-01",
+      "x": 615,
+      "y": 604,
+      "escala": 0.64,
+      "de": "com dez fichas para",
+      "ate": "Meses depois",
+      "mover": [
+        {
+          "em": {
+            "fala": "um par dois",
+            "offset": -0.08,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 582,
+          "y": 664,
+          "duracao": 0.46,
+          "arco": 34
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-apple",
+      "id": "levou-0",
+      "x": 517,
+      "y": 513,
+      "escala": 1.08,
+      "de": "um par dois",
+      "ate": "Meses depois"
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "custo-10",
+      "x": 701,
+      "y": 604,
+      "escala": 0.64,
+      "de": "com dez fichas para",
+      "ate": "Meses depois",
+      "mover": [
+        {
+          "em": {
+            "fala": "dois três",
+            "offset": -0.08,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 692,
+          "y": 664,
+          "duracao": 0.46,
+          "arco": 34
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "custo-11",
+      "x": 787,
+      "y": 604,
+      "escala": 0.64,
+      "de": "com dez fichas para",
+      "ate": "Meses depois",
+      "mover": [
+        {
+          "em": {
+            "fala": "dois três",
+            "offset": -0.08,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 768,
+          "y": 664,
+          "duracao": 0.46,
+          "arco": 34
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-apple",
+      "id": "levou-1",
+      "x": 703,
+      "y": 513,
+      "escala": 1.08,
+      "de": "dois três",
+      "ate": "Meses depois"
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "custo-20",
+      "x": 873,
+      "y": 604,
+      "escala": 0.64,
+      "de": "com dez fichas para",
+      "ate": "Meses depois",
+      "mover": [
+        {
+          "em": {
+            "fala": "três quatro",
+            "offset": -0.08,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 878,
+          "y": 664,
+          "duracao": 0.46,
+          "arco": 34
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "custo-21",
+      "x": 959,
+      "y": 604,
+      "escala": 0.64,
+      "de": "com dez fichas para",
+      "ate": "Meses depois",
+      "mover": [
+        {
+          "em": {
+            "fala": "três quatro",
+            "offset": -0.08,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 954,
+          "y": 664,
+          "duracao": 0.46,
+          "arco": 34
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-apple",
+      "id": "levou-2",
+      "x": 889,
+      "y": 513,
+      "escala": 1.08,
+      "de": "três quatro",
+      "ate": "Meses depois"
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "custo-30",
+      "x": 1045,
+      "y": 604,
+      "escala": 0.64,
+      "de": "com dez fichas para",
+      "ate": "Meses depois",
+      "mover": [
+        {
+          "em": {
+            "fala": "quatro cinco",
+            "offset": -0.08,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1064,
+          "y": 664,
+          "duracao": 0.46,
+          "arco": 34
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "custo-31",
+      "x": 1131,
+      "y": 604,
+      "escala": 0.64,
+      "de": "com dez fichas para",
+      "ate": "Meses depois",
+      "mover": [
+        {
+          "em": {
+            "fala": "quatro cinco",
+            "offset": -0.08,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1140,
+          "y": 664,
+          "duracao": 0.46,
+          "arco": 34
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-apple",
+      "id": "levou-3",
+      "x": 1075,
+      "y": 513,
+      "escala": 1.08,
+      "de": "quatro cinco",
+      "ate": "Meses depois"
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "custo-40",
+      "x": 1217,
+      "y": 604,
+      "escala": 0.64,
+      "de": "com dez fichas para",
+      "ate": "Meses depois",
+      "mover": [
+        {
+          "em": {
+            "fala": "cinco pares",
+            "offset": -0.08,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1250,
+          "y": 664,
+          "duracao": 0.46,
+          "arco": 34
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "custo-41",
+      "x": 1303,
+      "y": 604,
+      "escala": 0.64,
+      "de": "com dez fichas para",
+      "ate": "Meses depois",
+      "mover": [
+        {
+          "em": {
+            "fala": "cinco pares",
+            "offset": -0.08,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1326,
+          "y": 664,
+          "duracao": 0.46,
+          "arco": 34
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-apple",
+      "id": "levou-4",
+      "x": 1261,
+      "y": 513,
+      "escala": 1.08,
+      "de": "cinco pares",
+      "ate": "Meses depois"
+    },
+    {
+      "arte": "clube-vila-banca-hoje",
+      "id": "banca-hoje",
+      "x": 798,
+      "y": 124,
+      "escala": 1.03,
+      "de": "Meses depois",
+      "ate": "O dinheiro é"
+    },
+    {
+      "arte": "clube-vila-sacola-5",
+      "id": "lembranca",
+      "x": 1214,
+      "y": 197,
+      "escala": 0.62,
+      "de": "Meses depois",
+      "ate": "O dinheiro é"
+    },
+    {
+      "arte": "clube-vila-mesa-cinco",
+      "id": "mesa-cinco",
+      "x": 474,
+      "y": 492,
+      "escala": 1,
+      "de": "Meses depois",
+      "ate": "O dinheiro é"
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "agora-00",
+      "x": 530,
+      "y": 612,
+      "escala": 0.64,
+      "de": "Dedé voltou",
+      "ate": "O dinheiro é",
+      "mover": [
+        {
+          "em": {
+            "fala": "Só duas",
+            "offset": 0.03,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 518,
+          "y": 666,
+          "duracao": 0.4,
+          "arco": 15
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "agora-01",
+      "x": 616,
+      "y": 612,
+      "escala": 0.64,
+      "de": "Dedé voltou",
+      "ate": "O dinheiro é",
+      "mover": [
+        {
+          "em": {
+            "fala": "Só duas",
+            "offset": 0.03,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 601,
+          "y": 666,
+          "duracao": 0.4,
+          "arco": 15
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "agora-02",
+      "x": 702,
+      "y": 612,
+      "escala": 0.64,
+      "de": "Dedé voltou",
+      "ate": "O dinheiro é",
+      "mover": [
+        {
+          "em": {
+            "fala": "Só duas",
+            "offset": 0.03,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 684,
+          "y": 666,
+          "duracao": 0.4,
+          "arco": 15
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "agora-03",
+      "x": 788,
+      "y": 612,
+      "escala": 0.64,
+      "de": "Dedé voltou",
+      "ate": "O dinheiro é",
+      "mover": [
+        {
+          "em": {
+            "fala": "Só duas",
+            "offset": 0.03,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 767,
+          "y": 666,
+          "duracao": 0.4,
+          "arco": 15
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "agora-04",
+      "x": 874,
+      "y": 612,
+      "escala": 0.64,
+      "de": "Dedé voltou",
+      "ate": "O dinheiro é",
+      "mover": [
+        {
+          "em": {
+            "fala": "Só duas",
+            "offset": 0.03,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 850,
+          "y": 666,
+          "duracao": 0.4,
+          "arco": 15
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-apple",
+      "id": "hoje-0",
+      "x": 659,
+      "y": 511,
+      "escala": 1.08,
+      "de": {
+        "fala": "Só duas",
+        "offset": 0.21,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "O dinheiro é"
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "agora-10",
+      "x": 960,
+      "y": 612,
+      "escala": 0.64,
+      "de": "Dedé voltou",
+      "ate": "O dinheiro é",
+      "mover": [
+        {
+          "em": {
+            "fala": "Só duas",
+            "offset": 0.03,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 987,
+          "y": 666,
+          "duracao": 0.4,
+          "arco": 15
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "agora-11",
+      "x": 1046,
+      "y": 612,
+      "escala": 0.64,
+      "de": "Dedé voltou",
+      "ate": "O dinheiro é",
+      "mover": [
+        {
+          "em": {
+            "fala": "Só duas",
+            "offset": 0.03,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1070,
+          "y": 666,
+          "duracao": 0.4,
+          "arco": 15
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "agora-12",
+      "x": 1132,
+      "y": 612,
+      "escala": 0.64,
+      "de": "Dedé voltou",
+      "ate": "O dinheiro é",
+      "mover": [
+        {
+          "em": {
+            "fala": "Só duas",
+            "offset": 0.03,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1153,
+          "y": 666,
+          "duracao": 0.4,
+          "arco": 15
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "agora-13",
+      "x": 1218,
+      "y": 612,
+      "escala": 0.64,
+      "de": "Dedé voltou",
+      "ate": "O dinheiro é",
+      "mover": [
+        {
+          "em": {
+            "fala": "Só duas",
+            "offset": 0.03,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1236,
+          "y": 666,
+          "duracao": 0.4,
+          "arco": 15
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-coin",
+      "id": "agora-14",
+      "x": 1304,
+      "y": 612,
+      "escala": 0.64,
+      "de": "Dedé voltou",
+      "ate": "O dinheiro é",
+      "mover": [
+        {
+          "em": {
+            "fala": "Só duas",
+            "offset": 0.03,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1319,
+          "y": 666,
+          "duracao": 0.4,
+          "arco": 15
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-apple",
+      "id": "hoje-1",
+      "x": 1128,
+      "y": 511,
+      "escala": 1.08,
+      "de": {
+        "fala": "Só duas",
+        "offset": 0.21,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "O dinheiro é"
+    },
+    {
+      "arte": "clube-vila-sacola-5",
+      "id": "sacola-5",
+      "x": 481,
+      "y": 243,
+      "escala": 1,
+      "de": "O dinheiro é",
+      "ate": "Só o preço da maçã"
+    },
+    {
+      "arte": "clube-vila-sacola-2",
+      "id": "sacola-2",
+      "x": 1022,
+      "y": 243,
+      "escala": 1,
+      "de": "O dinheiro é",
+      "ate": "Só o preço da maçã"
+    },
+    {
+      "arte": "clube-vila-poder",
+      "id": "poder",
+      "x": 646,
+      "y": 697,
+      "escala": 1,
+      "de": "ele perdeu",
+      "ate": "Só o preço da maçã"
+    },
+    {
+      "arte": "clube-vila-banca-hoje",
+      "id": "maca-sozinha",
+      "x": 807,
+      "y": 279,
+      "escala": 0.94,
+      "de": "Só o preço da maçã",
+      "ate": "Agora é a sua vez"
+    },
+    {
+      "arte": "clube-vila-banca-pao",
+      "id": "banca-pao",
+      "x": 461,
+      "y": 279,
+      "escala": 0.94,
+      "de": "Então precisamos",
+      "ate": "Agora é a sua vez"
+    },
+    {
+      "arte": "clube-vila-banca-banana",
+      "id": "banca-banana",
+      "x": 1150,
+      "y": 279,
+      "escala": 0.94,
+      "de": "olhar os outros",
+      "ate": "Agora é a sua vez"
+    },
+    {
+      "arte": "clube-vila-inflacao",
+      "id": "inflacao",
+      "x": 769,
+      "y": 640,
+      "escala": 1,
+      "de": "isso tem um nome",
+      "ate": "Agora é a sua vez"
+    },
+    {
+      "arte": "clube-vila-tocar-2",
+      "id": "tocar-2",
+      "x": 597,
+      "y": 225,
+      "escala": 1,
+      "de": "Primeiro junte",
+      "ate": "depois na terceira"
+    },
+    {
+      "arte": "clube-vila-tocar-3",
+      "id": "tocar-3",
+      "x": 597,
+      "y": 225,
+      "escala": 1,
+      "de": "depois na terceira",
+      "ate": "Na feira toque",
+      "seca": true
+    },
+    {
+      "arte": "clube-vila-tocar-0",
+      "id": "tocar-0",
+      "x": 597,
+      "y": 225,
+      "escala": 1,
+      "de": "Na feira toque",
+      "ate": "Por último"
+    },
+    {
+      "arte": "clube-vila-realce-botao",
+      "id": "escolha-0",
+      "x": 979,
+      "y": 553,
+      "escala": 0.98,
+      "de": "Toque na segunda",
+      "ate": "depois na terceira",
+      "seca": true
+    },
+    {
+      "arte": "clube-vila-realce-botao",
+      "id": "escolha-1",
+      "x": 979,
+      "y": 553,
+      "escala": 0.98,
+      "de": "depois na terceira",
+      "ate": "Na feira toque",
+      "seca": true
+    },
+    {
+      "arte": "clube-vila-realce-botao",
+      "id": "escolha-2",
+      "x": 979,
+      "y": 553,
+      "escala": 0.98,
+      "de": "toque em hoje",
+      "ate": "Por último",
+      "seca": true
+    },
+    {
+      "arte": "clube-vila-formas",
+      "id": "formas",
+      "x": 636,
+      "y": 173,
+      "escala": 1,
+      "de": "Por último"
+    },
+    {
+      "arte": "clube-vila-contorno-pistas",
+      "id": "pistas",
+      "x": 648,
+      "y": 189,
+      "escala": 1,
+      "de": "toque num cartão",
+      "ate": "depois no nome"
+    },
+    {
+      "arte": "clube-vila-contorno-pistas",
+      "id": "nomes",
+      "x": 648,
+      "y": 441,
+      "escala": 1,
+      "de": "depois no nome"
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "helena",
+      "plano": "medio-da-professora",
+      "zoom": 2.22,
+      "centroX": 951,
+      "centroY": 307,
+      "entradaS": 0,
+      "saidaS": 0,
+      "ate": "E o preço das coisas",
+      "compor": [
+        {
+          "ids": ["helena"],
+          "dx": 722,
+          "dy": -66,
+          "escala": 1
+        }
+      ]
+    },
+    {
+      "alvo": "banca-antes",
+      "plano": "detalhe",
+      "zoom": 1.26,
+      "centroX": 961,
+      "centroY": 468,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Então para cada",
+      "ate": "Meses depois",
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca", "zappy"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "sacola-5",
+      "plano": "detalhe",
+      "zoom": 1.26,
+      "centroX": 961,
+      "centroY": 489,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "O dinheiro é",
+      "ate": "Só o preço da maçã",
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca", "zappy"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "tocar-2",
+      "plano": "detalhe",
+      "zoom": 1.69,
+      "centroX": 965,
+      "centroY": 461,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Primeiro junte",
+      "ate": "depois na terceira",
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca", "zappy"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "tocar-3",
+      "plano": "detalhe",
+      "zoom": 1.69,
+      "centroX": 965,
+      "centroY": 461,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "depois na terceira",
+      "ate": "Na feira toque",
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca", "zappy"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "tocar-0",
+      "plano": "detalhe",
+      "zoom": 1.69,
+      "centroX": 965,
+      "centroY": 461,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Na feira toque",
+      "ate": "Por último",
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca", "zappy"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "formas",
+      "plano": "detalhe",
+      "zoom": 1.53,
+      "centroX": 960,
+      "centroY": 482,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Por último",
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca", "zappy"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "dede-crianca",
+      "em": "para comprar maçãs",
+      "pose": "apresentar",
+      "segundos": 2.02
+    },
+    {
+      "ator": "helena",
+      "em": "duas fichas",
+      "pose": "mostrar-dois",
+      "segundos": 1.85
+    },
+    {
+      "ator": "helena",
+      "em": "Olha a etiqueta",
+      "pose": "apontar-d",
+      "segundos": 2.61,
+      "alvo": "banca-hoje"
+    },
+    {
+      "ator": "dede-crianca",
+      "em": "Com dez fichas quantas",
+      "pose": "pensar",
+      "segundos": 5.7,
+      "junto": true
+    },
+    {
+      "ator": "helena",
+      "em": "Com dez fichas quantas",
+      "pose": "escuta",
+      "segundos": 5.9,
+      "junto": true
+    },
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "Só duas",
+        "offset": 0.27,
+        "vez": 1,
+        "fim": false
+      },
+      "pose": "mostrar-dois",
+      "segundos": 1.19
+    },
+    {
+      "ator": "helena",
+      "em": "Só o preço da maçã",
+      "pose": "pensar",
+      "segundos": 1.91
+    },
+    {
+      "ator": "helena",
+      "em": "Quando os preços",
+      "pose": "apresentar",
+      "segundos": 2.31
+    },
+    {
+      "ator": "dede-crianca",
+      "em": "nome inflação",
+      "pose": "cara-curiosa",
+      "segundos": 1.68
+    },
+    {
+      "ator": "helena",
+      "em": "Agora é a sua vez",
+      "pose": "apresentar",
+      "segundos": 1.49
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "A cada par de fichas Dedé ganha uma maçã.",
+      "ilustracao": "mesa-par"
+    },
+    {
+      "acao": "O preço muda e cada maçã passa a custar cinco fichas.",
+      "ilustracao": "mesa-cinco"
+    },
+    {
+      "acao": "A comparação das duas compras mostra o poder de compra.",
+      "ilustracao": "sacola-2"
+    },
+    {
+      "acao": "A feira se abre para outros preços.",
+      "ilustracao": "banca-pao"
+    },
+    {
+      "acao": "O botão da segunda semana fica ao lado de Ver como.",
+      "ilustracao": "tocar-2"
+    },
+    {
+      "acao": "Primeiro as pistas e depois os nomes dos pagamentos.",
+      "ilustracao": "formas"
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "zappy",
+      "fala": "Mesmas dez fichas, mesmas cinco maçãs!",
+      "tomada": "fala-zappy-exp-fin-8",
+      "retiming": [
+        [0, 0.08],
+        [0.32, 0.61],
+        [0.62, 0.69],
+        [1.01, 1.02],
+        [1.36, 1.6],
+        [1.81, 1.85],
+        [2.38, 2.42],
+        [2.51, 2.5],
+        [2.79, 2.94],
+        [2.95, 3.37],
+        [3.59, 3.59]
+      ]
+    }
+  ],
+  "som": {
+    "ambiente": "jardim",
+    "volume": 0.38,
+    "efeitos": []
+  },
+  "tratamentoVoz": {
+    "sha256": "580a8578ef9e2baf55227744263bdd11a8d0323820b8674d4e3144c9873830c7",
+    "tempos": [
+      [29.4, 29.4],
+      [29.99, 30.54],
+      [30.18, 31.02],
+      [30.21, 31.09],
+      [30.82, 31.11],
+      [31.56, 31.56]
+    ]
+  }
+}

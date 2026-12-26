@@ -402,9 +402,9 @@ AULAS = {
             L('O dinheiro é o mesmo, mas comprou menos', 'comparação', 'As duas sacolas lado a lado, na mesma escala.', 'Helena `apresentar`, expressão `atencao`', 'tudo', 'sintetizar', 'sacola', 'comparar lado a lado', pose='apresentar'),
             L('ele perdeu poder de compra', 'comparação', 'As palavras poder de compra ficam entre as duas sacolas, com uma seta da sacola cheia para a menor.', 'Helena `apontar-d`, expressão `atencao`; Dedé `pensar`', 'sacolas', 'nomear o poder de compra', 'sacola', 'contorno progressivo', pose='apontar-d'),
             L('isso tem um nome: inflação', 'conjunto', 'O quadro abre para a feira inteira, com várias barracas e etiquetas sem destaque.', 'Helena `apresentar` com os braços abertos', 'sacolas', 'nomear a ideia', 'figurantes-feira', 'aparecer', pose='apresentar'),
-            L('Agora é a sua vez!', 'próximo', 'A barraca volta ao começo, com a etiqueta 2 e a seta de avançar para hoje.', 'Helena `apresentar`, expressão `satisfeita`, olhando para a câmera', 'tudo', 'passar a vez', 'etiqueta', 'troca de estado', pose='apresentar', plano_alvo='barraca'),
+            L('Agora é a sua vez!', 'próximo', 'Na tabela da bicicleta, indicar a segunda e a terceira semanas. Na feira, destacar Hoje. Por fim, apontar um cartão e a região dos nomes.', 'Helena `apresentar`, expressão `satisfeita`, olhando para a câmera', 'tudo', 'passar a vez', 'etiqueta', 'troca de estado', pose='apresentar', plano_alvo='barraca'),
         ],
-        termina='A barraca com a etiqueta 2, as dez fichas e a seta de avançar.'),
+        termina='Os cartões de pagamento e os três nomes, sem mostrar a resposta.'),
     }),
 9: dict(
     objetivo='Reconhecer o IPCA como o número de uma cesta de muitos preços e a Selic como a taxa de referência dos juros, com a meta decidida pelo Copom.',
