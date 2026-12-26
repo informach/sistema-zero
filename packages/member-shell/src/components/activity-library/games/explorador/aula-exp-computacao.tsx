@@ -323,6 +323,8 @@ const LIDO: Partial<Record<EmPartes, readonly [string, string]>> = {
     'Palpite da máquina: penas.',
     'Palpite da máquina: penas. Livro: o corpo do coelho é coberto de pelos.',
   ],
+  capa: ['Escolha uma figura para salvar a capa.', 'Encontre o mesmo nome entre as duas capas.'],
+  edicao: ['Escolha um desenho para copiar.', 'A versão nova tem uma estrela.'],
   mural: ['Foto da turma.', 'Um colega disse: prefiro que não.'],
   segredo: ['A mensagem diz: mande a senha para ganhar!', 'A mensagem ficou sem resposta.'],
   maquinas: ['A calculadora mostra 2 e 3.', 'O robô está longe da bandeira.'],
@@ -741,6 +743,66 @@ function CaminhoDoSinal({
   )
 }
 
+function DesenhoDoConvite({ nome }: { nome: string }) {
+  return (
+    <svg className="ix-estampa" viewBox="0 0 100 100" aria-hidden>
+      {nome === 'Flor' && (
+        <g stroke="#146448" strokeWidth="4" strokeLinejoin="round">
+          <path d="M51 46V94" fill="none" />
+          <path d="M51 89Q18 90 12 64Q43 61 51 89ZM51 90Q57 57 88 62Q84 88 51 90Z" fill="#72dd90" />
+          <path
+            d="M32 21C33 -2 67 -2 68 21C93 13 100 48 76 51C87 74 55 81 50 60C39 82 13 70 23 51C-1 48 8 13 32 21Z"
+            fill="#ff85aa"
+            stroke="#962d56"
+          />
+          <circle cx="50" cy="37" r="15" fill="#ffe271" stroke="#962d56" />
+        </g>
+      )}
+      {nome === 'Coração' && (
+        <g>
+          <path
+            d="M50 91C34 79 6 59 6 33C6 9 35 1 50 23C67 1 94 10 94 33C94 59 66 79 50 91Z"
+            stroke="#9c2549"
+            strokeWidth="5"
+            fill="#fb5273"
+          />
+          <path
+            d="M19 34Q21 21 33 23"
+            stroke="#ffc6cf"
+            strokeWidth="7"
+            fill="none"
+            strokeLinecap="round"
+          />
+        </g>
+      )}
+      {nome === 'Estrela' && (
+        <g>
+          <path
+            d="M45 10Q50 1 55 10L68 32L91 36Q99 38 93 45L76 63L80 86Q80 94 72 90L50 79L28 90Q20 94 20 86L24 63L7 45Q1 37 10 36L32 32Z"
+            fill="#ffcb39"
+            stroke="#a8520a"
+            strokeWidth="5"
+          />
+          <path
+            d="M24 45L40 42L48 26"
+            stroke="#fff5b0"
+            strokeWidth="6"
+            fill="none"
+            strokeLinecap="round"
+          />
+        </g>
+      )}
+      {nome === 'Sol' && (
+        <g stroke="#b85409" strokeWidth="6" strokeLinecap="round">
+          <path d="M50 5V13M50 87V95M5 50H13M87 50H95M18 18L24 24M76 76L82 82M18 82L24 76M76 24L82 18" />
+          <circle cx="50" cy="50" r="28" fill="#ffcf35" />
+          <path d="M33 46Q36 36 45 34" stroke="#fff5b0" fill="none" />
+        </g>
+      )}
+    </svg>
+  )
+}
+
 function CenaDupla({
   c,
   depois,
@@ -862,7 +924,7 @@ function CenaDupla({
       return depois ? (
         <>
           <div className="ix-arquivo">
-            <Icon />
+            <DesenhoDoConvite nome={primeira[1]} />
             {c === 'edicao' && <Star />}
           </div>
           <div>
@@ -1170,7 +1232,6 @@ function Oficina({ config, marks, play, onDecide, onPlay, disabled }: Props) {
   const negado = depois
   const op = depois ? b : a
   const cartaz = play.cartaz ?? 0
-  const Figura = primeira[0]
   // Quem volta à página com a primeira escolha feita já tinha pesquisado nos dois.
   const [buscou, buscar] = useState<readonly boolean[]>([depois, depois])
   const falta = c === 'sites' && !depois && buscou.includes(false)
@@ -1204,7 +1265,7 @@ function Oficina({ config, marks, play, onDecide, onPlay, disabled }: Props) {
       {c === 'capa' && (
         <>
           <div className="ix-convite" data-cor={cartaz % 2}>
-            {depois ? <Figura /> : <CircleHelp />}
+            {depois ? <DesenhoDoConvite nome={primeira[1]} /> : <CircleHelp />}
             {cartaz < 2 ? 'Feira do clube' : 'Vem brincar!'}
           </div>
           {!depois && (
@@ -1276,9 +1337,14 @@ function Oficina({ config, marks, play, onDecide, onPlay, disabled }: Props) {
                 {c === 'edicao' && depois ? (
                   <>
                     <span className="ix-versao">
-                      <Figura />
+                      <DesenhoDoConvite nome={primeira[1]} />
                       {i === 1 && <Star />}
                     </span>
+                    {item[1]}
+                  </>
+                ) : c === 'capa' || c === 'edicao' ? (
+                  <>
+                    <DesenhoDoConvite nome={item[1]} />
                     {item[1]}
                   </>
                 ) : (
@@ -1478,31 +1544,33 @@ function Mural({
           </div>
         </>
       )}
-      <div className="ix-mural">
-        {PARA.map((para, i) => {
-          const v = i < n ? p[i] : -1
-          return (
-            <div key={para} data-formato={v}>
-              <small>{para}</small>
-              {v === 2 ? (
-                <b>{frase}</b>
-              ) : v === 1 ? (
-                fim ? (
-                  <ZappyOuvirButton className="ix-ouvir" rotulo="Ouvir" textos={[frase]} />
+      {n > 0 && (
+        <div className="ix-mural">
+          {PARA.map((para, i) => {
+            const v = i < n ? p[i] : -1
+            return (
+              <div key={para} data-formato={v}>
+                <small>{para}</small>
+                {v === 2 ? (
+                  <b>{frase}</b>
+                ) : v === 1 ? (
+                  fim ? (
+                    <ZappyOuvirButton className="ix-ouvir" rotulo="Ouvir" textos={[frase]} />
+                  ) : (
+                    <AudioLines role="img" aria-label="Som gravado" />
+                  )
+                ) : v === 0 ? (
+                  <Figura role="img" aria-label="Desenho parado" />
+                ) : v === 3 ? (
+                  <Figura className="ix-pula" role="img" aria-label="Desenho que se mexe" />
                 ) : (
-                  <AudioLines role="img" aria-label="Som gravado" />
-                )
-              ) : v === 0 ? (
-                <Figura role="img" aria-label="Desenho parado" />
-              ) : v === 3 ? (
-                <Figura className="ix-pula" role="img" aria-label="Desenho que se mexe" />
-              ) : (
-                <CircleHelp aria-hidden />
-              )}
-            </div>
-          )
-        })}
-      </div>
+                  <CircleHelp aria-hidden />
+                )}
+              </div>
+            )
+          })}
+        </div>
+      )}
     </div>
   )
 }

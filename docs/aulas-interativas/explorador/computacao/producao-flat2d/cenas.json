@@ -4691,6 +4691,10 @@
         {
           "ancora": "Um nome bom conta o que tem lá dentro,",
           "plano": "comparacao"
+        },
+        {
+          "ancora": "Agora toque no Sol ou na Estrela para salvar sua capa.",
+          "plano": "medio-da-professora"
         }
       ],
       "eventos": [
@@ -4698,7 +4702,7 @@
           "ancora": "todas as garrafinhas foram parar na caixa de achados e perdidos.",
           "alvo": "caixa-de-achados",
           "mecanismo": "aparecer",
-          "detalhe": "Caixa com seis garrafinhas parecidas, cada uma com uma etiqueta de nome e desenho (borboleta, peixe, lua, bola, flor e carro)"
+          "detalhe": "Caixa com três garrafinhas parecidas. Cada uma tem um nome e um desenho"
         },
         {
           "ancora": "todas as garrafinhas foram parar na caixa de achados e perdidos.",
@@ -4796,22 +4800,34 @@
           "ancora": "Um nome bom conta o que tem lá dentro,",
           "alvo": "pasta-com-miniaturas",
           "mecanismo": "aparecer",
-          "detalhe": "Duas miniaturas com nome: um foguete azul e um gato dormindo"
+          "detalhe": "O foguete azul reaparece com seu nome"
         },
         {
           "ancora": "Um nome bom conta o que tem lá dentro,",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "descoberta"
+        },
+        {
+          "ancora": "Agora toque no Sol ou na Estrela para salvar sua capa.",
+          "alvo": "escolhas",
+          "mecanismo": "aparecer",
+          "detalhe": "As duas opções do jogo lado a lado"
+        },
+        {
+          "ancora": "Agora toque no Sol ou na Estrela para salvar sua capa.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
         }
       ],
-      "terminaEm": "as miniaturas do foguete azul e do gato dormindo, cada uma com o seu nome; Helena sorri para a câmera"
+      "terminaEm": "as duas capas do jogo com os nomes embaixo"
     },
     {
       "clipe": "computacao-explorador-a10-p02",
       "aula": 10,
       "titulo": "A cópia nova",
-      "duracaoEstimadaS": 58,
+      "duracaoEstimadaS": 53,
       "elenco": ["helena", "debinha-crianca", "zappy"],
       "cenario": "mesa-do-computador",
       "objetos": [
@@ -4852,11 +4868,6 @@
           "alvo": "desenho-gato-com-chapeu"
         },
         {
-          "ancora": "na impressora da escola",
-          "plano": "detalhe",
-          "alvo": "impressora"
-        },
-        {
           "ancora": "duas versões:",
           "plano": "comparacao"
         },
@@ -4876,6 +4887,10 @@
           "ancora": "Existe, sim!",
           "plano": "detalhe",
           "alvo": "desenho-gato"
+        },
+        {
+          "ancora": "Agora escolha a flor ou o coração.",
+          "plano": "medio-da-professora"
         }
       ],
       "eventos": [
@@ -4883,7 +4898,7 @@
           "ancora": "Com um nome, a gente acha o que guardou.",
           "alvo": "folha-copia",
           "mecanismo": "aparecer",
-          "detalhe": "A miniatura do foguete azul com o nome embaixo, pequena, ao lado da Helena"
+          "detalhe": "A miniatura do gato com o nome embaixo, pequena, ao lado da Helena"
         },
         {
           "ancora": "Com um nome, a gente acha o que guardou.",
@@ -4895,7 +4910,7 @@
           "ancora": "A Debinha desenhou um gato",
           "alvo": "desenho-gato",
           "mecanismo": "aparecer",
-          "detalhe": "A Debinha com o tablet; na tela, um gato desenhado"
+          "detalhe": "A Debinha olha para o desenho do gato"
         },
         {
           "ancora": "A Debinha desenhou um gato",
@@ -4946,18 +4961,6 @@
           "expressao": "atencao"
         },
         {
-          "ancora": "na impressora da escola",
-          "alvo": "impressora",
-          "mecanismo": "copiar",
-          "detalhe": "Uma impressora solta uma folha igual ao desenho; uma mão colore só a folha nova"
-        },
-        {
-          "ancora": "na impressora da escola",
-          "alvo": "helena",
-          "pose": "apresentar",
-          "expressao": "satisfeita"
-        },
-        {
           "ancora": "duas versões:",
           "alvo": "desenho-gato",
           "mecanismo": "comparar-lado-a-lado",
@@ -4999,22 +5002,34 @@
           "ancora": "Existe, sim!",
           "alvo": "desenho-gato",
           "mecanismo": "troca-de-estado",
-          "detalhe": "O gato sem chapéu abre grande na tela, igual ao do começo"
+          "detalhe": "O contorno destaca o original, sem chapéu"
         },
         {
           "ancora": "Existe, sim!",
           "alvo": "debinha-crianca",
           "pose": "comemorar",
           "expressao": "satisfeita"
+        },
+        {
+          "ancora": "Agora escolha a flor ou o coração.",
+          "alvo": "escolhas",
+          "mecanismo": "aparecer",
+          "detalhe": "A flor e o coração, sem revelar a versão nova"
+        },
+        {
+          "ancora": "Agora escolha a flor ou o coração.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
         }
       ],
-      "terminaEm": "o gato sem chapéu aberto na tela e a cópia pequena ao lado; a Debinha sorri para a câmera"
+      "terminaEm": "a flor e o coração do jogo, sem a estrela"
     },
     {
       "clipe": "computacao-explorador-a10-p03",
       "aula": 10,
       "titulo": "Quatro jeitos de dizer parabéns",
-      "duracaoEstimadaS": 57,
+      "duracaoEstimadaS": 61,
       "elenco": ["helena", "debinha-crianca"],
       "cenario": "mesa-do-computador",
       "objetos": [
@@ -5046,12 +5061,12 @@
           "alvo": "desenho-bolo"
         },
         {
-          "ancora": "No gravador, ela canta.",
+          "ancora": "No gravador, ela grava a voz.",
           "plano": "proximo",
           "alvo": "onda-de-som"
         },
         {
-          "ancora": "o bolo dança.",
+          "ancora": "ela faz esse desenho dançar.",
           "plano": "detalhe",
           "alvo": "animacao-bolo"
         },
@@ -5091,7 +5106,7 @@
           "ancora": "Com o nome e a cópia,",
           "alvo": "pasta-com-miniaturas",
           "mecanismo": "aparecer",
-          "detalhe": "Os dois gatos com nome, pequenos, ao lado da Helena"
+          "detalhe": "As duas versões do gato ao lado da Helena"
         },
         {
           "ancora": "Com o nome e a cópia,",
@@ -5103,7 +5118,7 @@
           "ancora": "A vovó da Debinha faz aniversário e mora longe.",
           "alvo": "computador",
           "mecanismo": "aparecer",
-          "detalhe": "A Debinha senta diante do computador do clube, com a tela vazia"
+          "detalhe": "A Debinha aparece ao lado do computador do clube"
         },
         {
           "ancora": "A vovó da Debinha faz aniversário e mora longe.",
@@ -5115,7 +5130,7 @@
           "ancora": "No programa de texto,",
           "alvo": "mensagem-parabens",
           "mecanismo": "aparecer",
-          "detalhe": "Na tela, as letras entram uma a uma: Parabéns, vovó!"
+          "detalhe": "Na tela aparece a mensagem “Parabéns, vovó!”"
         },
         {
           "ancora": "No programa de texto,",
@@ -5136,25 +5151,25 @@
           "expressao": "satisfeita"
         },
         {
-          "ancora": "No gravador, ela canta.",
+          "ancora": "No gravador, ela grava a voz.",
           "alvo": "onda-de-som",
           "mecanismo": "aparecer",
-          "detalhe": "A Debinha perto do microfone; uma onda de som sobe e desce na tela"
+          "detalhe": "Aparecem um microfone e uma onda de som"
         },
         {
-          "ancora": "No gravador, ela canta.",
+          "ancora": "No gravador, ela grava a voz.",
           "alvo": "debinha-crianca",
           "pose": "apresentar",
           "expressao": "satisfeita"
         },
         {
-          "ancora": "o bolo dança.",
+          "ancora": "ela faz esse desenho dançar.",
           "alvo": "animacao-bolo",
           "mecanismo": "trajeto",
           "detalhe": "O mesmo bolo balança de um lado para o outro na tela"
         },
         {
-          "ancora": "o bolo dança.",
+          "ancora": "ela faz esse desenho dançar.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "satisfeita"
@@ -5188,7 +5203,7 @@
           "ancora": "O que muda é o formato:",
           "alvo": "quatro-formatos",
           "mecanismo": "contar",
-          "detalhe": "Cada cartão pula quando a Helena diz o formato dele"
+          "detalhe": "Um contorno destaca cada cartão na ordem da fala"
         },
         {
           "ancora": "O que muda é o formato:",
@@ -5200,7 +5215,7 @@
           "ancora": "a vovó está sem os óculos",
           "alvo": "oculos",
           "mecanismo": "aparecer",
-          "detalhe": "Um par de óculos esquecido em cima de uma almofada; a tela, ao fundo, fica embaçada"
+          "detalhe": "Óculos ao lado dos cartões"
         },
         {
           "ancora": "a vovó está sem os óculos",
@@ -5219,7 +5234,7 @@
           "ancora": "O som, que ela escuta!",
           "alvo": "onda-de-som",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "O cartão do som cresce, e a onda sobe e desce"
+          "detalhe": "A câmera aproxima os cartões e destaca o som"
         },
         {
           "ancora": "O som, que ela escuta!",
@@ -5231,7 +5246,7 @@
           "ancora": "Agora é a sua vez!",
           "alvo": "helena",
           "mecanismo": "aparecer",
-          "detalhe": "Helena volta ao primeiro plano; os quatro cartões ao fundo"
+          "detalhe": "Helena apresenta o mural do jogo. Cada lugar ganha destaque na ordem da fala, e o botão Testar é indicado por último"
         },
         {
           "ancora": "Agora é a sua vez!",
@@ -5240,7 +5255,7 @@
           "expressao": "satisfeita"
         }
       ],
-      "terminaEm": "os quatro cartões parados ao fundo; Helena passa a vez"
+      "terminaEm": "os três lugares do mural, as quatro opções e o botão Testar"
     },
     {
       "clipe": "computacao-explorador-a11-p01",

@@ -387,13 +387,6 @@
 .ix-monitor svg {
   max-width: 100%;
 }
-.ix-arquivo svg + svg {
-  position: absolute;
-  top: -8px;
-  right: -8px;
-  width: 38px;
-  fill: #ffdb44;
-}
 .ix-livro {
   border-color: #b4722d;
   background: #fff9df;
@@ -1014,14 +1007,8 @@
   font-size: 0.88em;
 }
 .ix-versao {
+  display: inline-grid;
   position: relative;
-}
-.ix-clube .ix-versao svg + svg {
-  position: absolute;
-  right: -12px;
-  top: -7px;
-  fill: #ffcc4e;
-  width: 23px;
 }
 .ix-clube :is(.ix-digital, .ix-sinal) {
   display: flex;
@@ -1044,4 +1031,19 @@
 }
 .ix-clube .ix-sinal > svg:nth-child(3) {
   width: 36%;
+}
+
+.ix-clube .ix-par button svg.ix-estampa,
+.ix-clube .ix-arquivo svg.ix-estampa {
+  width: clamp(54px, 12cqw, 80px);
+  height: auto;
+}
+.ix-clube .ix-versao svg + svg,
+.ix-clube .ix-arquivo svg + svg {
+  position: absolute;
+  width: 30px;
+  color: #975009;
+  fill: #ffcf35;
+  right: -15px;
+  top: -10px;
 }

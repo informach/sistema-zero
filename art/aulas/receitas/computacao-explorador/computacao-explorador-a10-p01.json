@@ -1,0 +1,629 @@
+{
+  "versao": 1,
+  "cenario": "clube-sala",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 235,
+      "y": 133,
+      "escala": 1.14
+    },
+    {
+      "id": "debinha-crianca",
+      "x": 1648,
+      "y": 203,
+      "escala": 0.99,
+      "de": {
+        "fala": "Cadê a minha",
+        "offset": -0.63,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Quando você salva"
+    },
+    {
+      "id": "dede-crianca",
+      "x": 1664,
+      "y": 197,
+      "escala": 0.98,
+      "de": "Olha o Dedé",
+      "ate": "Se você salvasse"
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "clube-arq-caixa",
+      "id": "caixa-0",
+      "x": 465,
+      "y": 549,
+      "escala": 1,
+      "de": "todas as garrafinhas",
+      "ate": "Quando você salva"
+    },
+    {
+      "arte": "clube-arq-garrafa-0",
+      "id": "squeeze-00",
+      "x": 526,
+      "y": 182,
+      "escala": 1,
+      "de": "todas as garrafinhas",
+      "ate": "Quando você salva",
+      "mover": []
+    },
+    {
+      "arte": "clube-arq-garrafa-1",
+      "id": "squeeze-01",
+      "x": 845,
+      "y": 182,
+      "escala": 1,
+      "de": "todas as garrafinhas",
+      "ate": "Quando você salva",
+      "mover": []
+    },
+    {
+      "arte": "clube-arq-garrafa-2",
+      "id": "squeeze-02",
+      "x": 1164,
+      "y": 182,
+      "escala": 1,
+      "de": "todas as garrafinhas",
+      "ate": "Quando você salva",
+      "mover": []
+    },
+    {
+      "arte": "clube-arq-caixa",
+      "id": "caixa-1",
+      "x": 465,
+      "y": 549,
+      "escala": 1,
+      "de": "Olha o Dedé",
+      "ate": "Se você salvasse"
+    },
+    {
+      "arte": "clube-arq-garrafa-0",
+      "id": "squeeze-10",
+      "x": 526,
+      "y": 182,
+      "escala": 1,
+      "de": "Olha o Dedé",
+      "ate": "Se você salvasse",
+      "mover": [
+        {
+          "em": "misturou as garrafinhas",
+          "x": 1164,
+          "y": 182,
+          "duracao": 1.33,
+          "arco": 166
+        }
+      ]
+    },
+    {
+      "arte": "clube-arq-garrafa-1",
+      "id": "squeeze-11",
+      "x": 845,
+      "y": 182,
+      "escala": 1,
+      "de": "Olha o Dedé",
+      "ate": "Se você salvasse",
+      "mover": []
+    },
+    {
+      "arte": "clube-arq-garrafa-2",
+      "id": "squeeze-12",
+      "x": 1164,
+      "y": 182,
+      "escala": 1,
+      "de": "Olha o Dedé",
+      "ate": "Se você salvasse",
+      "mover": [
+        {
+          "em": "misturou as garrafinhas",
+          "x": 526,
+          "y": 182,
+          "duracao": 1.33,
+          "arco": -166
+        }
+      ]
+    },
+    {
+      "arte": "clube-arq-foco",
+      "id": "pista",
+      "x": 525,
+      "y": 362,
+      "escala": 1,
+      "de": "pela etiqueta",
+      "ate": "Quando você salva"
+    },
+    {
+      "arte": "clube-arq-aba",
+      "id": "aba",
+      "x": 711,
+      "y": 265,
+      "escala": 1,
+      "de": "Quando você salva",
+      "ate": "mesmo que os arquivos"
+    },
+    {
+      "arte": "clube-arq-nome",
+      "id": "nome",
+      "x": 772,
+      "y": 557,
+      "escala": 1,
+      "de": "dá um nome",
+      "ate": "mesmo que os arquivos"
+    },
+    {
+      "arte": "clube-arq-pasta",
+      "id": "pasta",
+      "x": 393,
+      "y": 184,
+      "escala": 1,
+      "de": "mesmo que os arquivos",
+      "ate": "Olha o Dedé"
+    },
+    {
+      "arte": "clube-arq-arq0",
+      "id": "arquivo-0",
+      "x": 461,
+      "y": 325,
+      "escala": 0.88,
+      "de": "mesmo que os arquivos",
+      "ate": "Olha o Dedé",
+      "mover": [
+        {
+          "em": {
+            "fala": "troquem de lugar",
+            "offset": 0.1,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1169,
+          "y": 325,
+          "duracao": 1.51,
+          "arco": 202
+        }
+      ]
+    },
+    {
+      "arte": "clube-arq-arq1",
+      "id": "arquivo-1",
+      "x": 815,
+      "y": 325,
+      "escala": 0.88,
+      "de": "mesmo que os arquivos",
+      "ate": "Olha o Dedé",
+      "mover": []
+    },
+    {
+      "arte": "clube-arq-arq2",
+      "id": "arquivo-2",
+      "x": 1169,
+      "y": 325,
+      "escala": 0.88,
+      "de": "mesmo que os arquivos",
+      "ate": "Olha o Dedé",
+      "mover": [
+        {
+          "em": {
+            "fala": "troquem de lugar",
+            "offset": 0.1,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 461,
+          "y": 325,
+          "duracao": 1.51,
+          "arco": -202
+        }
+      ]
+    },
+    {
+      "arte": "clube-arq-foco",
+      "id": "resposta",
+      "x": 1163,
+      "y": 362,
+      "escala": 1,
+      "de": {
+        "fala": "A da borboleta",
+        "offset": 0.29,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Se você salvasse"
+    },
+    {
+      "arte": "clube-arq-rotulo",
+      "id": "rotulo",
+      "x": 669,
+      "y": 303,
+      "escala": 1.14,
+      "de": "Se você salvasse",
+      "ate": {
+        "fala": "Um nome bom",
+        "offset": 0.29,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-arq-arq0",
+      "id": "azul",
+      "x": 714,
+      "y": 229,
+      "escala": 1.35,
+      "de": {
+        "fala": "Um nome bom",
+        "offset": 0.29,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Agora toque"
+    },
+    {
+      "arte": "clube-arq-op0",
+      "id": "op0",
+      "x": 612,
+      "y": 341,
+      "escala": 1,
+      "de": "Agora toque"
+    },
+    {
+      "arte": "clube-arq-op1",
+      "id": "op1",
+      "x": 1022,
+      "y": 341,
+      "escala": 1,
+      "de": "Agora toque"
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "helena",
+      "plano": "medio-da-professora",
+      "zoom": 2.22,
+      "centroX": 951,
+      "centroY": 307,
+      "entradaS": 0,
+      "saidaS": 0,
+      "ate": "todas as garrafinhas",
+      "compor": [
+        {
+          "ids": [
+            "helena"
+          ],
+          "dx": 722,
+          "dy": -66,
+          "escala": 1
+        }
+      ]
+    },
+    {
+      "alvo": "squeeze-00",
+      "plano": "detalhe",
+      "zoom": 2.04,
+      "centroX": 699,
+      "centroY": 405,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "pela etiqueta",
+      "ate": "Quando você salva",
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "debinha-crianca",
+            "dede-crianca"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "aba",
+      "plano": "detalhe",
+      "zoom": 1.75,
+      "centroX": 1015,
+      "centroY": 467,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Quando você salva",
+      "ate": "mesmo que os arquivos",
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "debinha-crianca",
+            "dede-crianca"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "pasta",
+      "plano": "detalhe",
+      "zoom": 1.43,
+      "centroX": 960,
+      "centroY": 483,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "mesmo que os arquivos",
+      "ate": "Olha o Dedé",
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "debinha-crianca",
+            "dede-crianca"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "resposta",
+      "plano": "detalhe",
+      "zoom": 1.77,
+      "centroX": 1230,
+      "centroY": 450,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "A da borboleta",
+        "offset": 0.29,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Se você salvasse",
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "debinha-crianca",
+            "dede-crianca"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "azul",
+      "plano": "detalhe",
+      "zoom": 1.6,
+      "centroX": 960,
+      "centroY": 444,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "Um nome bom",
+        "offset": 0.29,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Agora toque",
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "debinha-crianca",
+            "dede-crianca"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "helena",
+      "plano": "medio-da-professora",
+      "zoom": 1.28,
+      "centroX": 785,
+      "centroY": 471,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Agora toque"
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": {
+        "fala": "todas as garrafinhas",
+        "offset": 0.5,
+        "vez": 1,
+        "fim": false
+      },
+      "pose": "apresentar",
+      "segundos": 1.67
+    },
+    {
+      "ator": "dede-crianca",
+      "em": {
+        "fala": "Olha o Dedé",
+        "offset": 0.45,
+        "vez": 1,
+        "fim": false
+      },
+      "pose": "apresentar",
+      "segundos": 1.74
+    },
+    {
+      "ator": "helena",
+      "em": "Aponte a garrafinha",
+      "pose": "escuta",
+      "segundos": 2.15,
+      "junto": true
+    },
+    {
+      "ator": "helena",
+      "em": "que nome você daria",
+      "pose": "pensar",
+      "segundos": 2.38,
+      "junto": true
+    },
+    {
+      "ator": "helena",
+      "em": "Agora toque",
+      "pose": "apresentar",
+      "segundos": 1.6
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Olhar a caixa de achados e perdidos.",
+      "ilustracao": "caixa-0"
+    },
+    {
+      "acao": "Reconhecer nome e figura.",
+      "ilustracao": "pista"
+    },
+    {
+      "acao": "Salvar com nome.",
+      "ilustracao": "nome"
+    },
+    {
+      "acao": "Procurar o arquivo pelo nome.",
+      "ilustracao": "pasta"
+    },
+    {
+      "acao": "Achar a garrafinha depois da troca.",
+      "ilustracao": "resposta"
+    },
+    {
+      "acao": "Escolher uma capa.",
+      "ilustracao": "op0"
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "debinha-crianca",
+      "fala": "Cadê a minha garrafinha no meio de tantas?",
+      "tomada": "fala-debinha-exp-comp-10",
+      "retiming": [
+        [
+          0,
+          0
+        ],
+        [
+          0.11,
+          0.02
+        ],
+        [
+          0.31,
+          0.32
+        ],
+        [
+          0.45,
+          0.69
+        ],
+        [
+          1.19,
+          0.71
+        ],
+        [
+          1.39,
+          1.41
+        ],
+        [
+          1.75,
+          1.8
+        ],
+        [
+          1.91,
+          1.95
+        ],
+        [
+          2.39,
+          2.08
+        ],
+        [
+          2.87,
+          2.74
+        ],
+        [
+          2.96,
+          2.96
+        ]
+      ]
+    }
+  ],
+  "som": {
+    "ambiente": "jardim",
+    "volume": 0.38,
+    "efeitos": []
+  },
+  "tratamentoVoz": {
+    "sha256": "064414e181f16c202ffa6d7a1ade4ecbcdb95ba2d5d7f52a0353c07718bb4d6b",
+    "tempos": [
+      [
+        5.54,
+        5.54
+      ],
+      [
+        6.43,
+        6.05
+      ],
+      [
+        7.09,
+        6.91
+      ],
+      [
+        7.96,
+        7.28
+      ],
+      [
+        8.21,
+        7.92
+      ],
+      [
+        9.11,
+        9.11
+      ],
+      [
+        28.33,
+        28.33
+      ],
+      [
+        28.86,
+        29.0
+      ],
+      [
+        28.9,
+        29.44
+      ],
+      [
+        29.47,
+        29.49
+      ],
+      [
+        29.59,
+        29.59
+      ],
+      [
+        36.86,
+        36.86
+      ],
+      [
+        37.37,
+        37.14
+      ],
+      [
+        37.53,
+        37.35
+      ],
+      [
+        37.62,
+        37.69
+      ],
+      [
+        37.98,
+        37.98
+      ]
+    ]
+  }
+}

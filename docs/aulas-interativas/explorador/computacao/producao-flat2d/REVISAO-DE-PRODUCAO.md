@@ -71,3 +71,9 @@ Comparei os trechos com voz às pausas de boca nos pacotes reabertos das aulas 1
 - A foto guarda a imagem das doze velas. A gravação toca três palmas. Conferi os dois intervalos de escuta, sem fala sobre as palmas ou o canto ilustrativo do pássaro. Ajustei a risada antes de “Não dá”, a palavra “foto” antes da pausa e a boca do Dedé em “meu” e “ovos”.
 - A lupa aproxima os pixels do bolo. Os números trocam de lugar mantendo os rótulos do calendário. Ao mudar o pixel, a data permanece. O convite à atividade preserva os campos a preencher.
 - Reabri o EdAula e os três EdSVG. Conferi 80 quadros de diálogo, amostras da montagem e o MP4 de 181 s a 30 fps, −18,5 LUFS, pico −2,5 dBTP e intervalos entre partes de 3,18 e 3,24 s.
+
+## 10 · Salvei, e agora?
+
+- Três garrafinhas trocam de lugar com suas etiquetas. O exemplo se repete na pasta do computador, com o nome junto de cada arquivo. Na segunda parte o original continua visível enquanto o gato da cópia ganha o chapéu.
+- A atividade usa novas ilustrações compartilhadas com o vídeo. O mural só mostra a prévia após Testar. No vídeo, o mesmo bolo aparece parado e dança. A demonstração final destaca os três lugares e Testar na posição do jogo, sem entregar a combinação. Os caminhos de Sol e Estrela passaram em explorador-arquivos.spec.ts, inclusive as pistas e a segunda tentativa após um erro.
+- Retirei a entrada duplicada da pergunta da Debinha e corrigi os tempos das bocas. Regravei a parte 3 por uma pronúncia ambígua. Escutei as trocas, conferi 184 quadros de diálogo e reabri o EdAula e três EdSVG. MP4 com 178,13 s, 30 fps, −18,3 LUFS, pico −2,4 dBTP e intervalos entre partes de 3,14 e 3,28 s.
