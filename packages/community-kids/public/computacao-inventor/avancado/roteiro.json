@@ -242,7 +242,7 @@
       "telas": [
         {
           "desenho": "janela",
-          "acao": "Executar",
+          "acao": "Testar",
           "passos": 3,
           "ordem": {
             "titulo": "Rotina “janela”",
@@ -265,7 +265,7 @@
         },
         {
           "desenho": "rua",
-          "acao": "Executar",
+          "acao": "Testar",
           "passos": 6,
           "grupos": [
             {
@@ -292,7 +292,7 @@
         },
         {
           "desenho": "reforma",
-          "acao": "Executar",
+          "acao": "Testar",
           "passos": 6,
           "ritmo": 260,
           "grupos": [
@@ -396,7 +396,7 @@
         },
         {
           "desenho": "media",
-          "acao": "Executar",
+          "acao": "Testar",
           "passos": 4,
           "ritmo": 620,
           "ordem": {
@@ -422,7 +422,7 @@
         },
         {
           "desenho": "aviso",
-          "acao": "Executar",
+          "acao": "Testar",
           "passos": 2,
           "ritmo": 650,
           "grupos": [

@@ -317,8 +317,7 @@ function syncFinal() {
       : ''
   fb.className = n.solved ? 'yes' : 'revise'
   get('transferNote').hidden = !n.solved
-  const next = library.querySelector('.panel > .flex .purple')
-  if (next) next.hidden = !n.solved
+  pintar()
 }
 function judge(j) {
   const n = book.notes[game]
@@ -884,7 +883,7 @@ function readQuestion(one) {
       one && !win ? '' : get('instruction').innerText,
       review && !win ? 'Uma resposta possível: ' + D.e : '',
       ...(review && !win ? stepCriteria() : []),
-      get('feedback').hidden ? '' : get('feedback').textContent,
+      respostaDita(),
     ]
       .filter(Boolean)
       .join('. ')
@@ -958,36 +957,6 @@ function finalPrompt() {
     '</textarea></div>'
   )
 }
-function finishFlags() {
-  const cards = document.querySelectorAll('.stop')
-  cards.forEach((b, g) => {
-    const n = totalDone(g),
-      done = !!book.notes[g]?.solved
-    if (n === 3 && !book.retests[g]) {
-      const label = done ? 'Desafio final concluído' : 'Desafio final pendente'
-      b.querySelector('.disc').insertAdjacentHTML(
-        'beforeend',
-        '<span aria-hidden="true" title="' +
-          label +
-          '" class="flag ' +
-          (done ? 'finished' : '') +
-          '">' +
-          (done ? '✓' : '!') +
-          '</span>',
-      )
-      b.setAttribute('aria-label', b.getAttribute('aria-label') + ', ' + label)
-    }
-  })
-  const score = document.querySelector('.score')
-  const n = games.filter((_, g) => book.notes[g]?.solved).length
-  if (score && n) {
-    score.setAttribute(
-      'aria-label',
-      score.getAttribute('aria-label') + ', ' + n + ' desafios concluídos',
-    )
-    score.title = n + ' de 25 desafios finais concluídos'
-  }
-}
 function addLiveTools() {
   const input = get('num')
   if (input) {
@@ -1012,14 +981,6 @@ function addLiveTools() {
     ;[...board.childNodes].forEach((n) => {
       if (n.nodeType === 3) n.remove()
     })
-  }
-  if (!win && !review) {
-    const prev = book.notes[game]?.tests || []
-    if (prev.length) {
-      const b = get('play').querySelector('[onclick="diary()"]')
-      b.textContent = prev.length === 2 ? 'Comparar A e B' : 'Diário · 1 teste'
-      b.setAttribute('aria-label', 'Diário de testes. ' + b.textContent)
-    }
   }
   get('answer')
     .querySelectorAll('button')

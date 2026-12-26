@@ -67,7 +67,7 @@ const estado = (page) =>
       ?.cloneNode(true)
     for (const el of limpo?.querySelectorAll('[data-fg-alvo]') ?? [])
       el.removeAttribute('data-fg-alvo')
-    return `${limpo?.innerHTML ?? ''}${document.querySelector('.fg-balloon')?.textContent ?? ''}`
+    return `${limpo?.innerHTML ?? ''}${document.querySelector('.kz-balao, .fg-balloon')?.textContent ?? ''}`
   })
 const aceso = (page) =>
   page.evaluate(() => {

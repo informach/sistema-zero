@@ -648,7 +648,7 @@
       "telas": [
         {
           "desenho": "portaria",
-          "acao": "Executar",
+          "acao": "Testar",
           "passos": 5,
           "ordem": {
             "titulo": "Programa da portaria",
@@ -674,7 +674,7 @@
         },
         {
           "desenho": "filas",
-          "acao": "Executar",
+          "acao": "Testar",
           "passos": 1,
           "grupos": [
             {
@@ -702,7 +702,7 @@
         },
         {
           "desenho": "painel",
-          "acao": "Executar",
+          "acao": "Testar",
           "passos": 3,
           "grupos": [
             {

@@ -1663,28 +1663,6 @@ function brief() {
     '<br>Use as rodadas para testar uma ideia antes de decidir.</div>'
   )
 }
-function reportLink() {
-  return '<button class="memoLink" onclick="makeReport()">Revisar meu registro</button>'
-}
-function makeReport() {
-  const n = book.notes[game],
-    a = reportV(n)
-  const end = !!get('claim')
-  library.innerHTML =
-    '<div class="panel"><button class="dismiss" aria-label="Fechar" onclick="library.close()">×</button><h2>Registro para a equipe</h2><p>Revise as evidências e explique a decisão com suas palavras. Este registro fica no navegador.</p><div class="memoV">' +
-    esc(a.join('\n\n')) +
-    '</div>' +
-    flex(btn('Voltar ao diário', 'diary(' + end + ')') + btn('Salvar texto', 'exportMemo()')) +
-    '</div>'
-  library.scrollTop = 0
-}
-function exportMemo() {
-  postToApp({
-    type: 'exportDiary',
-    game: game + 1,
-    text: library.querySelector('.memoV').innerText,
-  })
-}
 function boardText() {
   const b = get('board'),
     selector =
@@ -1758,7 +1736,6 @@ function useModel(el) {
   el.remove()
   save()
   repeatQ()
-  mobileCheck()
   get('check').focus({ preventScroll: true })
 }
 function journalRecord() {
@@ -1926,7 +1903,6 @@ function inputSetup() {
         '</button>',
     )
 }
-const send = (v) => '<span data-send="' + esc(v) + '"></span>'
 function orderTool() {
   const seq = S.seq || []
   return panel(
@@ -2718,7 +2694,7 @@ function labDesk() {
         ),
       ) +
         noteV('Marcados · ' + s.selected.length) +
-        (s.selected.length ? send(s.selected.length) : ''),
+        (s.selected.length ? oferece(s.selected.length) : ''),
       i === 77
         ? row(
             btn('Com cargos', 'edit({ordered:true,selected:[]})', s.ordered),
@@ -3388,7 +3364,7 @@ function task() {
                   .map((v, i) => v + ' × ' + [100, 10, 1][i])
                   .join(' + '),
           ) +
-          (z.length === 3 ? send(z) : ''),
+          (z.length === 3 ? oferece(z) : ''),
         '<div class="flex digitPadVm">' +
           digits
             .map((x, j) =>
@@ -3411,7 +3387,7 @@ function task() {
         big(a + ' − ' + b + ' = ?') +
           calc(['Minha diferença', x], ['Soma de volta', b + x]) +
           noteV('Compare a soma com ' + a + '.') +
-          send(x),
+          oferece(x),
         row(
           num('x', 'Diferença', x, 0, 9999),
           ...[-100, -10, -1, 1, 10, 100].map((v) =>
@@ -3490,7 +3466,7 @@ function task() {
             ),
           ) +
           noteV('Selecione um tempo e procure coincidências nas duas listas.') +
-          (s.x ? send(s.x) : ''),
+          (s.x ? oferece(s.x) : ''),
       )
     case 'invariante':
       return panel(
@@ -3575,7 +3551,7 @@ function task() {
         'Compare quadrados consecutivos',
         calc([v + '²', sq(v)], [v + 1 + '²', sq(v + 1)]) +
           noteV('Número investigado · ' + a) +
-          send(v),
+          oferece(v),
         step('v', 'Lado', v, 1, 14),
       )
     case 'sistemas':
@@ -3628,7 +3604,7 @@ function task() {
           24,
         ) +
           calc(['f(' + v + ')', a * v + b], ['g(' + v + ')', v + c]) +
-          send(v),
+          oferece(v),
         step('v', 'x', v, -3, 12),
       )
     case 'polinomio':
@@ -3672,7 +3648,7 @@ function task() {
           ),
         ) +
           noteV('Marcadas · ' + m.length) +
-          send(m.length),
+          oferece(m.length),
       )
     case 'gavetas': {
       const n = ns.at(-1),
@@ -3704,7 +3680,7 @@ function task() {
           ),
         ) +
           noteV('Marcados · ' + m.length) +
-          send(m.length),
+          oferece(m.length),
       )
     case 'caminhos':
       return testPaths(a, b)
@@ -3729,7 +3705,7 @@ function task() {
         cols([a, b, c], ['A', 'B', 'C'], s.sel ?? -1) +
           noteV('Compare quantos valores ficam de cada lado.'),
         row(...[a, b, c].map((x, j) => btn(x, 'edit({sel:' + j + '})', s.sel === j))) +
-          (s.sel != null ? send(ns[s.sel]) : ''),
+          (s.sel != null ? oferece(ns[s.sel]) : ''),
       )
     case 'probabilidade':
       return panel(
@@ -3748,7 +3724,7 @@ function task() {
           ),
         ) +
           big(m.length + ' / 4') +
-          send(m.length + '/4'),
+          oferece(m.length + '/4'),
       )
     case 'coordenadas':
       ;[c, d] = q.match(/\d+/g).map(Number).slice(-2)
@@ -3856,7 +3832,7 @@ function task() {
         'Percorra a reta',
         big('(' + v + ', ' + v * 2 + ', ' + v * 3 + ')') +
           calc(['x + y + z', 6 * v], ['Plano', ns.at(-1)]) +
-          send(v),
+          oferece(v),
         step('v', 't', v, 0, 10),
       )
   }
@@ -5596,7 +5572,7 @@ function improve(i, j) {
             : 'A seta liga cada inteiro ao seu quadrado.',
         ) +
         noteV('Selecionados · ' + marks.length) +
-        (i === 0 ? send(marks.length) : ''),
+        (i === 0 ? oferece(marks.length) : ''),
       btn('Limpar', 'edit({marks:[]})'),
     )
   }
@@ -6152,11 +6128,10 @@ window.addEventListener('message', (event) => {
   port = event.ports[0]
   const { progress, stored, completed } = event.data
   narracao = event.data.narracao === true
-  get('audio').hidden = get('readagain').hidden = !narracao
   if (stored && progress?.done && progress.draft && progress.notes && progress.last) book = progress
   book.retests ??= {}
   for (const k of completed) book.done[k] = true
-  port.onmessage = (event) => result(event.data)
+  port.onmessage = receber
   menu()
 })
 // —— Quadros das rodadas novas. Cada um lê os números da pergunta. ——

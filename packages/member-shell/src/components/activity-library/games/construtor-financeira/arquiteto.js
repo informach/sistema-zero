@@ -4,8 +4,12 @@ import {
   visionarioGames,
 } from '@sistemazero/core/activity-games/arquiteto-financas'
 import { libraryLearnerName } from '@sistemazero/core/activity-library/learner-names'
+import { adultoDasMaiores, diarioDeTestes, testesGuardados } from '../moldura-das-financas/diario'
+import { palcoDoQuadro, telaDoQuadro } from '../moldura-das-financas/quadro'
+import { abrirTela } from '../moldura-das-financas/tela'
 import IC from '../vila/icons.json'
 import { M, mil, model, num, pct, readData } from './arquiteto-calculos'
+import { nomeDoDiario, ondeFica } from './edicoes'
 import { usarEscalaDoJogo } from './escala-do-dinheiro'
 import {
   faltaNaMesa,
@@ -15,35 +19,14 @@ import {
   paraVoz,
   pistaDaMesa,
 } from './fala-das-maiores'
+import { chaveDoCaderno } from './guardado'
 import { mountRealizador, realizadorStyles } from './realizador'
 import { mountVisionario, visionStyles } from './visionario'
 
 const same = (a, b) => a.join() === b.join()
 export const arquitetoStyles = `/* Arquiteto · cartões em relevo, números e trilhas */
-#surface[data-theme="0"],#trail section[data-theme="0"]{--berry:#255ee9;--ground:#e7efff;--paper:#f6f9ff;--edge:#a1bcf9;--dark:#12419f;--shadow:#89aaf4}
-#surface[data-theme="2"],#trail section[data-theme="2"]{--berry:#7144d4;--ground:#ede9fc;--paper:#fbf9ff;--edge:#c3b3f6;--dark:#47258f;--shadow:#a28ce1}
-#trail{background:#eff3f9;padding:0 max(2.3vw,16px) 18px;gap:12px}
-#trail .mapTop{padding-top:12px}
-#trail .mapTop strong{font:900 clamp(12px,1.05vw,16px) var(--font-nunito,Nunito);letter-spacing:.045em;color:#2055c4;text-transform:uppercase}
-#trail .mapTop h1{margin-top:3px;letter-spacing:-.02em}
-#trail #goMap{border-radius:17px;border:1.5px solid #aac3f4;box-shadow:0 4px #c1d3f6;background:#fff;padding:6px 15px;color:#194bba}
-#trail .tabs{margin:0 auto 2px;gap:8px}
-#trail .tabs button{border-radius:14px}
-#trail .isles{gap:clamp(12px,1.8vh,22px)}
-#trail .isles section{box-shadow:0 4px 0 0 #d8e1ee;border:1.5px solid #cfdaeb;background:white;border-radius:22px;overflow:visible}
-#trail .isles section h2{font:800 clamp(17px,1.63vw,26px)/1.05 var(--font-baloo,"Baloo 2"),var(--font-nunito,Nunito),sans-serif;margin:0;align-self:stretch;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;text-align:left;gap:5px;background:var(--paper);border-radius:21px 0 0 21px;padding:6px 12px 6px clamp(16px,1.55vw,26px);position:relative}
-#trail .isles section h2:before{content:"";position:absolute;left:0;height:52%;width:5px;border-radius:0 5px 5px 0;background:var(--berry)}
-#trail .chapter{display:block;font:900 clamp(10px,.87vw,13px)/1 var(--font-nunito,Nunito);letter-spacing:.1em;color:var(--berry)}
-.chapter:before{content:'TRILHA '}
-#trail .groupStars{font:900 13px/1 var(--font-nunito,Nunito);color:var(--dark);margin:0}
-#trail .disc{border-radius:15px;background:var(--ground);box-shadow:0 3px 0 var(--edge);border:1px solid var(--edge)}
-#trail .disc b{border-radius:8px;font-size:13px;color:#fff;background:var(--berry);border:1.5px solid white;line-height:21px;text-align:center;height:23px;box-shadow:0 1px 2px #1b355233}
-#trail .disc .pic{height:76%;width:76%}
-#trail .mapStars{background:white;border:1px solid #e1e9f3;border-radius:7px;box-shadow:0 2px 2px #1026530d}
-#trail .road{opacity:.8}
-#trail .stop[aria-current=step] .disc{background:#fff4d2;border-color:#f7b318}
-#trail .stop:hover{background:var(--paper)}
-#trail .stop>span:last-child{font-weight:900;line-height:1.1}
+#surface[data-theme="0"]{--berry:#255ee9;--ground:#e7efff;--paper:#f6f9ff;--edge:#a1bcf9;--dark:#12419f;--shadow:#89aaf4}
+#surface[data-theme="2"]{--berry:#7144d4;--ground:#ede9fc;--paper:#fbf9ff;--edge:#c3b3f6;--dark:#47258f;--shadow:#a28ce1}
 #play{background:radial-gradient(circle at 10% 0,var(--ground),transparent 46%),#eff3f9}
 #play article{box-shadow:0 5px 0 #c8d6e8;border:1.5px solid #c3cee0;border-radius:22px}
 #inside .side h2{line-height:1.15;letter-spacing:-.01em}
@@ -61,14 +44,7 @@ export const arquitetoStyles = `/* Arquiteto · cartões em relevo, números e t
 #library .monthly tbody tr:last-child:not([aria-current]){color:var(--dark)}
 #play .talk #speech span{font-family:var(--font-nunito,Nunito),sans-serif;font-weight:900;line-height:1.2;font-size:clamp(16px,1.44vw,22px)}
 #library .wordTitle small{font-weight:900;color:var(--berry)}
-@media(min-width:741px) and (max-height:820px){#trail{gap:9px}#trail .mapTop{padding-top:8px}#trail .isles{gap:12px}#trail .isles section h2{font-size:clamp(17px,1.6vw,20.5px)}}
-@media(min-width:621px) and (max-width:990px){#trail .isles section{grid-template-columns:135px 1fr}#trail .isles section h2{font-size:17px;padding-left:14px}#trail .stop>span:last-child{font-size:13px}#trail .route{column-gap:5px}#trail .stop{min-width:0}#trail .disc{max-width:51px}#trail .mapTop strong{font-size:10px}}
-@media(max-width:740px){#play .talk #speech span{font-size:15px}#work .sumline{font-size:16px}#work .outbars>div{grid-template-columns:minmax(126px,47%) 1fr;gap:9px}#work .outbars strong{font-size:14px}#trail .mapTop strong{font-size:10.5px;letter-spacing:.02em}#trail{padding:0 10px 16px;gap:10px}#trail #goMap{padding:5px 9px}}
-@media(max-width:620px){#trail .isles section h2{padding:10px 13px;align-items:center;flex-direction:row;justify-content:flex-start;flex-wrap:wrap;border-radius:22px 22px 0 0;gap:8px;font-size:17px}#trail .groupStars{margin-left:auto;font-size:12px}#trail .chapter:before{content:''}#trail .chapter{border-radius:6px;background:var(--berry);color:white;padding:5px;letter-spacing:0}#trail .isles section h2:before{display:none}#trail .tabs{gap:5px;width:100%;justify-content:center}#trail .tabs button{font-size:13px;gap:5px;padding:6px}#trail .tabs small{font-size:10px}#trail .tabs svg{width:17px}#trail .isles{gap:15px}#trail .disc{border-radius:12px}#trail .disc b{height:20px;line-height:17px;font-size:12px}}
-@media(max-width:380px){#trail .tabs svg{display:none}#trail .mapTop strong{font-size:9.5px}}
-
-
-#trail .mapTop div:first-of-type strong{color:#184db8!important}
+@media(max-width:740px){#play .talk #speech span{font-size:15px}#work .sumline{font-size:16px}#work .outbars>div{grid-template-columns:minmax(126px,47%) 1fr;gap:9px}#work .outbars strong{font-size:14px}}
 #work .bill{display:grid;grid-template-columns:1fr 1fr;gap:7px 14px;color:#23365e;text-align:center;font-size:clamp(15px,1.35vw,20px);font-weight:800;font-variant-numeric:tabular-nums}
 .bill>div{min-width:0}
 .goods{position:relative;display:flex;align-items:center;justify-content:center;margin:0 auto 4px;background:#f2f6fc;border-radius:10px;min-height:43px;gap:2px}
@@ -142,7 +118,6 @@ export const arquitetoStyles = `/* Arquiteto · cartões em relevo, números e t
 #library .pixSteps{margin:14px auto}
 .testSummary p{margin:4px 0}
 .testSummary small{font-size:.94em;margin-top:6px;display:block;font-weight:800}
-.noStore{font-size:14px;color:#6d4211;font-weight:800}
 #play .side .testSummary{font-size:clamp(15px,1.2vw,19px);line-height:1.26}
 #play .side .labActions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 #play .side .labActions button{margin:0}
@@ -182,19 +157,25 @@ export function mountArquiteto(element, host, ART, baseStyles, escapeText) {
   const vocab = [null, ...games.map((g) => g.words)]
   const life = new AbortController()
   const root = element.shadowRoot || element.attachShadow({ mode: 'open' })
-  root.innerHTML =
-    '<style>' +
+  const css =
     baseStyles +
     arquitetoStyles +
     (vision ? visionStyles : '') +
-    (realizador ? realizadorStyles : '') +
-    '</style><div id="surface"><main id="trail" hidden></main><main id="play" hidden></main><dialog id="library"></dialog><div id="notice" role="status" hidden></div></div>'
+    (realizador ? realizadorStyles : '')
+  const field = host.screen === 'field'
+  if (field)
+    root.innerHTML =
+      '<style>' +
+      css +
+      '</style><div id="surface"><main id="play" hidden></main><dialog id="library"></dialog><div id="notice" role="status" hidden></div></div>'
+  const quadro = field
+    ? null
+    : abrirTela(root, { ...ondeFica(host.tier), css, artes: host.artes, sinal: life.signal })
+  const DIARIO = nomeDoDiario(host)
   manterValoresInteiros(root, life.signal)
   const frame = root.getElementById('surface')
-  const field = host.screen === 'field'
   if (field) frame.classList.add('field')
   const book = structuredClone(host.progress)
-  const scrolls = [0, 0]
   const listen = (target, event, handler) =>
     target.addEventListener(event, handler, { signal: life.signal })
   const notice = (t) => {
@@ -531,7 +512,7 @@ export function mountArquiteto(element, host, ART, baseStyles, escapeText) {
         )
         .join('') +
       '</div><p id="fileStatus" role="status"></p><div class="wordActions">' +
-      btn('words', ico('BookOpen') + ' Caderno') +
+      btn('words', ico('BookOpen') + (field ? ' Caderno' : ' Diário')) +
       btn('close', 'Voltar ao caso', 'primary') +
       '</div>'
     function check() {
@@ -562,20 +543,9 @@ export function mountArquiteto(element, host, ART, baseStyles, escapeText) {
   const mapa = realizador ? 'realizador-basico' : vision ? 'visionario-basico' : 'arquiteto-basico'
   /** O nome que a criança lê, com a matéria e a ordem. */
   const nome = libraryLearnerName('educacao-financeira-' + mapa)
-  const groups = [
-    [1, 5, realizador ? 'Compras e contas' : vision ? 'Projeto e consumo' : 'Feira e consumo'],
-    [6, 5, 'Metas e taxas'],
-    [11, 4, 'Crédito e preços'],
-    [15, 5, 'Poupar e investir'],
-    [20, 5, 'Ativos e riscos'],
-    [25, 4, 'Valor e decisão'],
-    [29, 5, 'Regras e prazos'],
-    [34, 4, 'Emissão e proteção'],
-    [38, 5, 'Carteiras e limites'],
-    [43, 6, realizador ? 'Contratos e decisões' : 'Laboratórios'],
-  ]
-  const pages = ['Fundamentos', 'Aplicações'],
-    levels = ['Explorar', 'Comparar', 'Argumentar']
+  // O jogo em que cada parte do mapa começa: ela dá a cor da tela.
+  const partes = [1, 6, 11, 15, 20, 25, 29, 34, 38, 43]
+  const levels = ['Explorar', 'Comparar', 'Argumentar']
   const btn = (act, body, cls = '', other = '') =>
     `<button data-do="${act}" class="${cls}" ${other}>${body}</button>`
   const title = (t) => `title="${t}" aria-label="${t}"`,
@@ -630,9 +600,12 @@ export function mountArquiteto(element, host, ART, baseStyles, escapeText) {
     r = 0,
     m,
     S,
-    tab = n > 24 ? 1 : 0,
     chosen = -1,
     historyList = [],
+    // Recomeçar tem volta: o que estava na mesa antes dele.
+    antes = null,
+    // Depois da terceira estrela, a festa no lugar do palco.
+    festa = false,
     phase = '',
     msg = '',
     tone = '',
@@ -719,9 +692,7 @@ export function mountArquiteto(element, host, ART, baseStyles, escapeText) {
     })
   }
 
-  function noteKey() {
-    return (vision ? 'zero.visionario.' : 'zero.arquiteto.') + host.attemptId + '.' + key()
-  }
+  const noteKey = () => chaveDoCaderno(host.tier, host.attemptId, key())
   function result(text) {
     phase = 'win'
     const [success, lesson, prediction, detail] = String(text || 'Estrela conquistada!')
@@ -742,6 +713,7 @@ export function mountArquiteto(element, host, ART, baseStyles, escapeText) {
     gapMode = false
   function audioUI(on) {
     speaking = on
+    quadro?.voz(on)
     for (const b of $('library').querySelectorAll(
       '[data-do=hearGoals],[data-do=hearQuiz],[data-do=proofAudio],[data-do^="speakProject"]',
     )) {
@@ -749,7 +721,9 @@ export function mountArquiteto(element, host, ART, baseStyles, escapeText) {
       b.setAttribute('aria-label', on ? 'Parar narração' : 'Ouvir instrução')
     }
     const reader = $('library').querySelector('[data-do="readWord"],[data-do="readGuess"]')
-    if (reader) reader.innerHTML = ico(on ? 'Pause' : 'Volume2') + (on ? ' Parar' : ' Ouvir')
+    if (reader && !reader.matches('.kz-ouvir'))
+      reader.innerHTML = ico(on ? 'Pause' : 'Volume2') + (on ? ' Parar' : ' Ouvir')
+    if (!field) return
     for (const k of root.querySelectorAll('[data-do="listen"]')) {
       k.innerHTML = ico(on ? 'Pause' : 'Volume2') + '<span>' + (on ? 'Parar' : 'Ouvir') + '</span>'
       k.setAttribute('aria-label', on ? 'Parar narração' : 'Ouvir')
@@ -782,86 +756,20 @@ export function mountArquiteto(element, host, ART, baseStyles, escapeText) {
     audioUI(true)
     host.speak([texts].flat().filter(Boolean).map(paraVoz))
   }
-  const jump = (j) => groups.findIndex(([a, c]) => j >= a && j < a + c) % 5
-  function menu(t = tab) {
-    const returning = !$('play').hidden
-    if (!returning) scrolls[tab] = $('trail').scrollTop
-    silence()
-    if (demo) endDemo(false)
-    tab = t
-    frame.dataset.theme = 0
-    $('play').hidden = true
-    $('trail').hidden = false
-    const suggest =
-      realizador && tools.routeNext() !== null
-        ? count(book.last) < 3
-          ? book.last
-          : tools.routeNext()
-        : 0
-    const focus =
-        suggest ||
-        ((book.last > 24 ? 1 : 0) === t && count(book.last) < 3
-          ? book.last
-          : range(24)
-              .map((i) => t * 24 + 1 + i)
-              .find((j) => count(j) < 3) || t * 24 + 1),
-      total = Object.keys(book.done).length,
-      ix = resume(focus)
-    $('trail').innerHTML =
-      `<div class="mapTop">${btn('map', ico('ArrowLeft'), 'exitMap', title(host.exitLabel ?? 'Voltar às bibliotecas'))}<div><strong>${nome.label}</strong><h1>${nome.title}</h1></div>
- ${btn((suggest ? 'pathGo:' + book.route + ':' : 'enter:') + focus, pic('ztalk') + '<span>' + (count(focus) === 3 ? 'Rever' : suggest ? 'Continuar' : book.draft[focus + '-' + ix] || count(focus) ? 'Continuar' : 'Começar') + ' · ' + focus + '<br><b>' + DATA[focus - 1][0] + '</b></span>' + ico('ArrowRight'), '', 'id="goMap"')}
- <div class="score" aria-label="${total} de 144 estrelas"><span>★</span> ${total} / 144</div>
- ${btn('listen', ico('Volume2') + '<span>Ouvir</span>', 'mapAudio', title('Ouvir o mapa'))}</div>
- <div class="tabs">${pages.map((label, i) => btn('page:' + i, ico(i ? (vision ? 'Star' : 'Search') : 'Home') + label + ' <small>' + (i ? '25 a 48' : '1 a 24') + '</small>', tab === i ? 'primary' : '', `aria-pressed="${i === tab}"`)).join('')}</div>
- <div class="isles">${groups
-   .slice(tab * 5, tab * 5 + 5)
-   .map(
-     (
-       [a, c, label],
-       k,
-     ) => `<section data-theme="${k}"><h2><span class="chapter">${String(k + 1 + 5 * tab).padStart(2, '0')}</span>${label}<span class="groupStars" aria-label="Estrelas do grupo">★ ${range(c).reduce((v, i) => v + count(a + i), 0)} / ${3 * c}</span></h2><div class="route" style="--len:${c}">
- <svg class="road" preserveAspectRatio="none" viewBox="0 0 ${20 * c} 100" aria-hidden="true"><path d="M10 56 Q20 20 30 40 T50 56 T70 40 T90 56 T110 40" fill="none" stroke="var(--edge)" stroke-width="5" stroke-linecap="round" stroke-dasharray="4 11" vector-effect="non-scaling-stroke"/></svg>
- ${range(c)
-   .map((i) => {
-     const j = a + i,
-       [label, icon] = DATA[j - 1]
-     return btn(
-       'enter:' + j,
-       `<span class="disc">${pic(icon)}<b>${j}</b><span class="mapStars">${range3.map((l) => '<i class="' + (won(j, l) ? 'earned' : '') + '">★</i>').join('')}</span></span><span>${label}</span>`,
-       'stop',
-       `aria-label="${j}. ${label}. ${count(j)} de 3 estrelas" ${j === focus ? 'aria-current="step"' : ''}`,
-     )
-   })
-   .join('')}</div></section>`,
-   )
-   .join('')}</div>`
-    if (tools) tools.map()
-    $('trail').scrollTop = scrolls[t]
-    if (total === 144) $('trail').querySelector('.score').classList.add('complete')
-    if (returning) {
-      const cur = $('trail').querySelector('.stop[data-do="enter:' + n + '"]')
-      cur?.focus({ preventScroll: true })
-      cur?.scrollIntoView({ block: 'nearest' })
-    } else if (root.activeElement)
-      $('trail')
-        .querySelector('[data-do="page:' + t + '"]')
-        ?.focus({ preventScroll: true })
-  }
+  const tema = (j) => (partes.filter((inicio) => inicio <= j).length - 1) % 5
   function enter(j, i) {
-    if (!$('trail').hidden) scrolls[tab] = $('trail').scrollTop
     silence()
     clearTimeout(timer)
     demo = false
     n = j
-    tab = n > 24 ? 1 : 0
     r = i ?? resume(n)
     m = model(games[n - 1].rounds[r], n, r)
     usarEscalaDoJogo(host.tier, m.kind, n)
-    exploring = false
+    exploring = festa = false
+    antes = null
     marks = []
     gapMode = n === 44 && r === 1
-    frame.dataset.theme = jump(n)
-    $('trail').hidden = true
+    frame.dataset.theme = tema(n)
     $('play').hidden = false
     reset(false)
     const prev = book.draft[key()]
@@ -888,8 +796,12 @@ export function mountArquiteto(element, host, ART, baseStyles, escapeText) {
     }
     host.onRound?.(r)
     paint()
-    $('play').scrollTop = 0
+    aoTopo()
     if (!field) $('back').focus({ preventScroll: true })
+  }
+  function aoTopo() {
+    $('play').scrollTop = 0
+    if (quadro && $('palco')) $('palco').scrollTop = 0
   }
   function reset(draw = true) {
     chosen = reason = -1
@@ -1483,36 +1395,101 @@ export function mountArquiteto(element, host, ART, baseStyles, escapeText) {
     ].slice(-2)
     return true
   }
-  function paint() {
-    if (realizador) tools.sync()
-    const [board, extra] = bench(),
-      [name] = DATA[n - 1],
+  // O que fica na mesa: a montagem ou, na segunda pergunta, o caso que a pessoa conferiu.
+  const mesa = (board) =>
+    phase === 'why' ? evidence() : phase === 'win' && fala.segunda() ? summary() : board
+  const noExemplo = (extra) => '<div class="demoDetail" inert>' + extra + '</div>'
+  function lado(extra) {
+    const wonNow = phase === 'win',
+      isWhy = phase === 'why'
+    return isWhy && realizador && tools.proofDue()
+      ? tools.proofPanel()
+      : isWhy
+        ? `<div class="choices" role="group" aria-label="${escapeText(m.ask).replaceAll('"', '&quot;')}">${reasons()
+            .map((v, i) => btn('why:' + i, v, bg(reason === i), pr(reason === i)))
+            .join('')}</div>`
+        : wonNow
+          ? `<h2>${Object.keys(book.done).length === 144 ? 'Mapa completo · 144 estrelas!' : count(n) === 3 ? 'Atividade completa!' : realizador ? 'Etapa concluída' : 'Você conseguiu!'}</h2><div>${painelDoAcerto(m, fala.segunda(), vocab[n][1])}</div>${prediction(true) || (['link', 'race', 'trade'].includes(m.kind) || m.turn || r === 2 ? '' : extra)}${btn('map', ico('Map') + ' Voltar ao mapa', 'example')}`
+          : `<h2>${m.goal}</h2>${extra}${r === 1 && !record && !msg ? btn('forecastPage', ico('BookOpen') + (logbook().guess ? ' Rever previsão' : ' Fazer previsão'), 'example predict') : ''}${record && record !== snapshot() && !['review', 'link', 'ledger', 'pair', 'inspect'].includes(m.kind) ? '<small class="previous">Última tentativa · ' + record + '</small>' : ''}`
+  }
+  /** Dentro de uma aula: a tela dos vídeos gravados. */
+  function paintNaAula(board, extra) {
+    const [name] = DATA[n - 1],
       wonNow = phase === 'win',
       isWhy = phase === 'why'
-    const active = root.activeElement?.dataset?.do,
-      scroll = $('play').scrollTop
     $('play').innerHTML = `<div class="top">
  ${btn('map', ico('ArrowLeft'), '', title('Voltar ao mapa') + ' id="back"')}
  <div class="identity"><span id="no">${n}</span><div class="labels"><span class="libraryName">${nome.title}</span><h1>${name}</h1></div></div>
  <div id="progress"><div class="stars">${range3.map((i) => (i ? '<i></i>' : '') + btn('level:' + i, ico('Star'), (won(n, i) ? 'won ' : '') + (i === r ? 'current' : ''), title('Estrela ' + (i + 1) + ' · ' + levels[i] + (won(n, i) ? ' · conquistada' : '')) + (i === r ? ' aria-current="step"' : ''))).join('')}</div></div>
  ${btn('adult', ico(realizador ? 'CircleHelp' : 'Users'), '', title(realizador ? 'Como praticar' : 'Para a família') + ' id="adultButton"')}${btn('listen', ico('Volume2') + '<span>Ouvir</span>', '', title('Ouvir a atividade') + ' id="audio"')}</div>
  <div class="talk">${btn('prompt', pic(wonNow ? 'zwin' : tone === 'warn' ? 'zlook' : 'ztalk'), '', title('Ouvir a missão'))}<div id="speech" class="${tone}" aria-live="off">${demo ? '<span>' + (innerWidth < 741 ? demoText() : m.q) + '</span>' : fala.balao()}${btn('voice', ico('Volume2'), '', title('Ouvir o Zappy') + ' id="readagain"')}</div></div>
- <article><div id="inside"><div id="work" data-phase="${phase}" ${!isWhy && (wonNow || demo) ? 'inert' : ''}>${isWhy ? evidence() : wonNow && fala.segunda() ? summary() : board}</div>
+ <article><div id="inside"><div id="work" data-phase="${phase}" ${!isWhy && (wonNow || demo) ? 'inert' : ''}>${mesa(board)}</div>
  <div class="side"><div class="meta">${demo ? 'Exemplo · ' + (stage + 1) + ' de 4' : wonNow ? '★ Estrela conquistada' : isWhy ? (realizador && tools.proofDue() ? 'Verificar o caso' : 'Segunda pergunta') : r + 1 + ' de 3 · ' + levels[r]}${!demo && !wonNow && !isWhy ? btn('demo', ico('Play') + ' Ver exemplo', 'example') : ''}</div>
- ${
-   demo
-     ? demoPanel() + '<div class="demoDetail" inert>' + extra + '</div>'
-     : isWhy && realizador && tools.proofDue()
-       ? tools.proofPanel()
-       : isWhy
-         ? `<div class="choices" role="group" aria-label="${escapeText(m.ask).replaceAll('"', '&quot;')}">${reasons()
-             .map((v, i) => btn('why:' + i, v, bg(reason === i), pr(reason === i)))
-             .join('')}</div>`
-         : wonNow
-           ? `<h2>${Object.keys(book.done).length === 144 ? 'Mapa completo · 144 estrelas!' : count(n) === 3 ? 'Atividade completa!' : realizador ? 'Etapa concluída' : 'Você conseguiu!'}</h2><div>${painelDoAcerto(m, fala.segunda(), vocab[n][1])}</div>${prediction(true) || (['link', 'race', 'trade'].includes(m.kind) || m.turn || r === 2 ? '' : extra)}${btn('map', ico('Map') + ' Voltar ao mapa', 'example')}`
-           : `<h2>${m.goal}</h2>${extra}${r === 1 && !record && !msg ? btn('forecastPage', ico('BookOpen') + (logbook().guess ? ' Rever previsão' : ' Fazer previsão'), 'example predict') : ''}${record && record !== snapshot() && !['review', 'link', 'ledger', 'pair', 'inspect'].includes(m.kind) ? '<small class="previous">Última tentativa · ' + record + '</small>' : ''}`
-}</div></div></article>
+ ${demo ? demoPanel() + noExemplo(extra) : lado(extra)}</div></div></article>
  <div class="bottom">${demo ? btn('endDemo', 'Minha vez ' + ico('ArrowRight'), 'primary', 'id="check"') : btn('words', ico('BookOpen') + '<span class="labText">Caderno</span>', '', title('Caderno de investigação') + ' id="notebook"') + btn('hint', ico('Lightbulb'), '', title('Dica') + ' id="bulb"') + btn('restart', ico('RotateCcw'), '', title('Recomeçar') + ' id="retry"') + (!wonNow ? btn('undo', ico('Undo2'), '', title(isWhy ? 'Rever montagem' : 'Desfazer') + (historyList.length || isWhy ? '' : ' disabled')) : '') + btn(wonNow ? 'next' : 'check', wonNow ? nextLabel() + ' ' + ico('ArrowRight') : ico('Check') + ' Conferir', 'primary ' + (wonNow ? 'passed' : ''), 'id="check"')}</div>`
+  }
+  /** O botão principal diz o passo que falta: testar a hipótese, abrir as fontes ou conferir. */
+  function passoDaVez() {
+    if (exploring) return { nome: 'Voltar ao resultado', icone: 'voltar' }
+    return realizador && tools.proofDue() ? tools.passoDaVez() : null
+  }
+  /** Na biblioteca: o que o design system desenha em volta do palco. */
+  const emVolta = () =>
+    telaDoQuadro({
+      parte: partes.filter((inicio) => inicio <= n).length - 1,
+      nome: DATA[n - 1][0],
+      caderno: 'diario',
+      registro: realizador,
+      rodada: r,
+      nomesDasRodadas: levels,
+      estrelas: range3.map((i) => won(n, i)),
+      exemplo: demo && { passo: stage + 1, de: 4, fala: demoText(), pausado: paused },
+      temExemplo: !demo && phase === 'work',
+      ganhou: phase === 'win',
+      segundaPergunta: phase === 'why',
+      ...fala.noQuadro(),
+      podeDesfazer: phase === 'why' || historyList.length > 0,
+      recomecou: !!antes && phase === 'work' && !msg && same(S, m.init),
+      acao: passoDaVez(),
+      fim: festa && {
+        temProxima: nextLabel() !== 'Ver mapa',
+        proxima: nextLabel() === 'Ver objetivo' ? 'Ver objetivo' : 'Próxima parada',
+      },
+    })
+  function pintarQuadro(board, extra) {
+    const ganhou = phase === 'win',
+      segunda = phase === 'why'
+    quadro.pintar(
+      emVolta(),
+      palcoDoQuadro({
+        fase: phase,
+        parado: !segunda && (ganhou || demo),
+        mesa: mesa(board),
+        rotulo: demo
+          ? 'Exemplo'
+          : exploring
+            ? 'Teste livre'
+            : ganhou
+              ? 'Estrela conquistada'
+              : segunda
+                ? realizador && tools.proofDue()
+                  ? 'Verificar o caso'
+                  : 'Segunda pergunta'
+                : levels[r],
+        lado: demo ? '<h2>' + m.goal + '</h2>' + noExemplo(extra) : lado(extra),
+      }),
+    )
+  }
+  function paint() {
+    if (realizador) tools.sync()
+    const [board, extra] = bench(),
+      wonNow = phase === 'win',
+      isWhy = phase === 'why'
+    const active = root.activeElement?.dataset?.do,
+      scroll = $('play').scrollTop
+    if (field) paintNaAula(board, extra)
+    else pintarQuadro(board, extra)
+    if (festa) return
     progressHint()
     if (tools) {
       $('play').dataset.state = demo ? 'demo' : phase
@@ -1531,12 +1508,12 @@ export function mountArquiteto(element, host, ART, baseStyles, escapeText) {
       $('check').hidden = !demo && (!m.proof || (isWhy && !(realizador && tools.proofDue())))
       if (!demo && m.proof && !isWhy) $('check').textContent = 'Explicar'
     }
-    if (exploring && !demo) {
+    if (field && exploring && !demo) {
       $('check').textContent = 'Voltar ao resultado'
       $('play').querySelector('.meta').firstChild.textContent = 'Teste livre · ★ conquistada'
     }
 
-    if (wonNow) $('bulb').hidden = true
+    if (field && wonNow) $('bulb').hidden = true
     const side = root.querySelector('#play .side')
     if (!demo && phase === 'work' && r === 1 && (n === 2 || n === 48)) {
       const extraBtn = btn(
@@ -1578,13 +1555,15 @@ export function mountArquiteto(element, host, ART, baseStyles, escapeText) {
           'beforebegin',
           btn('projects', ico('BookOpen') + ' Meu projeto', 'example'),
         )
-      row.insertAdjacentHTML(
-        'beforebegin',
-        btn('restart', ico('RotateCcw') + ' Refazer atividade', 'example replay'),
-      )
+      // Com as três estrelas, "Jogar de novo" está na festa.
+      if (field || count(n) < 3)
+        row.insertAdjacentHTML(
+          'beforebegin',
+          btn('restart', ico('RotateCcw') + ' Refazer atividade', 'example replay'),
+        )
       if (realizador)
         row.insertAdjacentHTML('beforebegin', btn('other', 'Caso do dia a dia', 'example'))
-      $('retry').hidden = true
+      if (field) $('retry').hidden = true
     }
     if (!demo && phase === 'work' && r === 1 && m.kind === 'pair' && !msg && n !== 2 && n !== 48) {
       side.insertAdjacentHTML(
@@ -1638,7 +1617,7 @@ export function mountArquiteto(element, host, ART, baseStyles, escapeText) {
     if (!demo && r === 1 && m.kind !== 'lab' && (historyList.length || !same(S, m.init))) {
       const entryPoint = root.querySelector('.predict')
       if (entryPoint) entryPoint.dataset.do = 'words'
-      if (entryPoint && (matchMedia('(max-width:740px)').matches || innerHeight >= 800))
+      if (entryPoint && (quadro || matchMedia('(max-width:740px)').matches || innerHeight >= 800))
         entryPoint.innerHTML = ico('BookOpen') + ' Anotar resultado'
       else entryPoint?.remove()
     }
@@ -1678,11 +1657,13 @@ export function mountArquiteto(element, host, ART, baseStyles, escapeText) {
       const el = find(active) || find(counterpart) || find(next) || find('endDemo')
       if (el && !el.closest('[inert]')) el.focus({ preventScroll: true })
     }
-    if (demo && stage === 3) {
+    if (field && demo && stage === 3) {
       const b = $('play').querySelector('[data-do="tell"]')
       b.innerHTML = ico('Volume2') + ' Ouvir'
       b.setAttribute('aria-label', 'Ouvir o último passo')
     }
+    // O mapa já está na barra e na festa: aqui ele só marcava o lugar dos outros botões.
+    if (quadro) side.querySelector('button[data-do=map]')?.remove()
     if (!demo && phase === 'win') {
       const actions = document.createElement('div')
       actions.className = 'endActions'
@@ -1724,7 +1705,7 @@ export function mountArquiteto(element, host, ART, baseStyles, escapeText) {
       root.querySelector('.side h2')?.scrollIntoView({ block: 'nearest' })
     if (phase === 'win' && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
       root
-        .querySelector('.stars .current svg')
+        .querySelector('.stars .current svg, .kz-rodadas__uma[aria-current] svg')
         ?.animate(
           [
             { transform: 'scale(.7)' },
@@ -1736,6 +1717,15 @@ export function mountArquiteto(element, host, ART, baseStyles, escapeText) {
     }
   }
 
+  /** Enquanto a resposta vai e volta, o botão diz "Conferindo". */
+  async function conferindo(pedir) {
+    quadro?.conferindo(true)
+    try {
+      return await pedir()
+    } finally {
+      quadro?.conferindo(false)
+    }
+  }
   function check() {
     if (exploring) return enter(n, r)
     if (realizador && tools.proofDue()) return tools.openInquiry()
@@ -1757,7 +1747,7 @@ export function mountArquiteto(element, host, ART, baseStyles, escapeText) {
       clearTimeout(delay)
       await queue.catch(() => {})
       const play = makePlay(),
-        reply = await host.submit(r, play)
+        reply = await conferindo(() => host.submit(r, play))
       if (life.signal.aborted) return
       dirty = false
       marks = reply.marks || []
@@ -1825,6 +1815,7 @@ export function mountArquiteto(element, host, ART, baseStyles, escapeText) {
       if (vision && demo && stage === 3) S[2] = 1
     }
     if (S.join() !== old.join()) {
+      antes = null
       historyList.push(old)
       if (historyList.length > 50) historyList.shift()
     }
@@ -2045,9 +2036,37 @@ export function mountArquiteto(element, host, ART, baseStyles, escapeText) {
             .join('') +
           '</fieldset>'
         : ''
-    $('library').innerHTML =
-      `<div class="wordTitle">${pic(DATA[n - 1][1])}<div><small>Caderno de investigação · ${levels[r]}</small><h2 id="word" tabindex="-1" autofocus>${word}</h2></div></div><p>${definition}</p><div class="notepad">${example}</div><section class="journal">${phase === 'win' ? prediction(true) : prediction()}${checklist}${vision && r === 2 ? '<div class="research" id="proofNotes" hidden></div>' : ''}<label for="hyp">${vision && r === 2 ? 'Minha conclusão e as evidências' : 'Minha previsão ou explicação'}</label><small>Use dados fictícios. O texto fica neste navegador e não vale pontos.</small><textarea rows="2" maxlength="280" id="hyp" placeholder="${vision && r === 2 ? 'Concluo que… Os dados mostram… Minha decisão mudaria se…' : n === 48 ? 'Quais condições eu verificaria e por quê?' : 'Se eu mudar… espero que… porque…'}"></textarea><div class="memo"><strong>${snapshot()}</strong>${btn('recordTest', 'Registrar teste', 'example')}</div><small class="keepTwo">Os dois últimos testes ficam aqui. Para comparar, mude só um dado.</small><ol id="savedTests" aria-label="Meus dois últimos testes" aria-live="polite"></ol><div id="compareNote" role="status"></div>${btn('clearTest', 'Excluir último teste', '', 'id="clearTest"')}</section><div class="wordActions">${btn('readWord', ico('Volume2') + ' Ouvir') + btn('close', 'Voltar', 'primary')}</div>`
-    $('library').setAttribute('aria-label', 'Caderno de investigação')
+    if (quadro)
+      quadro.abrir(
+        diarioDeTestes(() => ({
+          palavra: vocab[n],
+          rodada: r + 1 + ' · ' + levels[r],
+          previsao: prediction(phase === 'win'),
+          extra:
+            checklist +
+            (vision && r === 2
+              ? '<div class="research" id="proofNotes" data-fica hidden></div>'
+              : ''),
+          rotulo:
+            vision && r === 2 ? 'Minha conclusão e as evidências' : 'Minha previsão ou explicação',
+          ajuda: 'Use dados fictícios. O texto fica neste navegador e não vale pontos.',
+          dica:
+            vision && r === 2
+              ? 'Concluo que… Os dados mostram… Minha decisão mudaria se…'
+              : n === 48
+                ? 'Quais condições eu verificaria e por quê?'
+                : 'Se eu mudar… espero que… porque…',
+          texto: logbook().text,
+          testes: testesGuardados(logbook(), { aberta: phase === 'work', mesa: S }),
+          agora: snapshot(),
+          jaGuardado: logbook().trials?.at(-1)?.join() === S.join(),
+          nota: 'Os dois últimos testes ficam aqui. Para comparar, mude só um dado.',
+        })),
+      )
+    else
+      $('library').innerHTML =
+        `<div class="wordTitle">${pic(DATA[n - 1][1])}<div><small>Caderno de investigação · ${levels[r]}</small><h2 id="word" tabindex="-1" autofocus>${word}</h2></div></div><p>${definition}</p><div class="notepad">${example}</div><section class="journal">${phase === 'win' ? prediction(true) : prediction()}${checklist}${vision && r === 2 ? '<div class="research" id="proofNotes" hidden></div>' : ''}<label for="hyp">${vision && r === 2 ? 'Minha conclusão e as evidências' : 'Minha previsão ou explicação'}</label><small>Use dados fictícios. O texto fica neste navegador e não vale pontos.</small><textarea rows="2" maxlength="280" id="hyp" placeholder="${vision && r === 2 ? 'Concluo que… Os dados mostram… Minha decisão mudaria se…' : n === 48 ? 'Quais condições eu verificaria e por quê?' : 'Se eu mudar… espero que… porque…'}"></textarea><div class="memo"><strong>${snapshot()}</strong>${btn('recordTest', 'Registrar teste', 'example')}</div><small class="keepTwo">Os dois últimos testes ficam aqui. Para comparar, mude só um dado.</small><ol id="savedTests" aria-label="Meus dois últimos testes" aria-live="polite"></ol><div id="compareNote" role="status"></div>${btn('clearTest', 'Excluir último teste', '', 'id="clearTest"')}</section><div class="wordActions">${btn('readWord', ico('Volume2') + ' Ouvir') + btn('close', 'Voltar', 'primary')}</div>`
+    if (field) $('library').setAttribute('aria-label', 'Caderno de investigação')
     for (const c of $('library').querySelectorAll('[data-audit]'))
       c.onchange = () => {
         logbook().audit ??= [false, false, false, false]
@@ -2066,6 +2085,7 @@ export function mountArquiteto(element, host, ART, baseStyles, escapeText) {
       }
     }
     showTests()
+    if (!field) return
     $('library').showModal()
     $('library').scrollTop = 0
   }
@@ -2081,6 +2101,22 @@ export function mountArquiteto(element, host, ART, baseStyles, escapeText) {
         ico('BookOpen') + (logbook().guess ? ' Rever previsão' : ' Fazer previsão')
   })
   function adult() {
+    if (quadro)
+      return quadro.abrir(
+        adultoDasMaiores({
+          registro: realizador,
+          helena: host.artes?.helena,
+          jogo: DATA[n - 1][0],
+          seAprende: DATA[n - 1][3].replace(
+            'Distinguir funções e condições: ',
+            'Investigue as condições de ',
+          ),
+          rodada: r,
+          nomeDaRodada: levels[r],
+          estrelas: count(n),
+          pergunta: m.ask,
+        }),
+      )
     const heading = realizador ? 'Como praticar' : 'Para a família'
     $('library').setAttribute('aria-label', heading)
     $('library').innerHTML =
@@ -2089,6 +2125,10 @@ export function mountArquiteto(element, host, ART, baseStyles, escapeText) {
     $('library').scrollTop = 0
   }
   function showTests() {
+    if (quadro) {
+      quadro.atualizar()
+      return compareLog()
+    }
     $('savedTests').replaceChildren(
       ...logbook().tests.map((t, i) => {
         const li = document.createElement('li'),
@@ -2111,6 +2151,18 @@ export function mountArquiteto(element, host, ART, baseStyles, escapeText) {
     $('compareNote').textContent = ''
     $('clearTest').hidden = !logbook().tests.length
     compareLog()
+  }
+  function guardarAntes() {
+    const entry = structuredClone(logbook())
+    antes = { S, first, phase, reason, historyList, msg, tone, record, gapMode, entry }
+  }
+  function desfazerRecomecar() {
+    if (!antes) return
+    book.entries[key()] = { ...antes.entry, text: logbook().text }
+    ;({ S, first, phase, reason, historyList, msg, tone, record, gapMode } = antes)
+    antes = null
+    save()
+    paint()
   }
   function run(str) {
     if (busy) return
@@ -2148,16 +2200,17 @@ export function mountArquiteto(element, host, ART, baseStyles, escapeText) {
       entry.trials?.pop()
       save()
       showTests()
-      $('library').querySelector('[data-do=recordTest]').textContent = 'Registrar teste'
+      if (field) $('library').querySelector('[data-do=recordTest]').textContent = 'Registrar teste'
       return
     }
     if (str === 'recordTest') {
       const same = !stash()
       showTests()
       save()
-      $('library').querySelector('[data-do="recordTest"]').textContent = same
-        ? 'Já registrado'
-        : 'Registrado ✓'
+      if (field)
+        $('library').querySelector('[data-do="recordTest"]').textContent = same
+          ? 'Já registrado'
+          : 'Registrado ✓'
       return
     }
     const [a, b, c] = str.split(':'),
@@ -2234,19 +2287,9 @@ export function mountArquiteto(element, host, ART, baseStyles, escapeText) {
       return transact(() => host.restart())
     }
     if (a === 'map') return leave()
-    if (a === 'page') {
-      menu(i)
-      return $('trail')
-        .querySelector('[data-do="page:' + i + '"]')
-        .focus({ preventScroll: true })
-    }
-    if (a === 'enter') {
-      if (realizador && i !== book.last) tools.navigate(null)
-      return transact(() => host.open(i))
-    }
     if (a === 'level') {
       if (demo) endDemo(true)
-      if (i === r || field) return
+      if ((i === r && !festa) || field) return
       return transact(async () => {
         await flush()
         enter(n, i)
@@ -2279,12 +2322,6 @@ export function mountArquiteto(element, host, ART, baseStyles, escapeText) {
     if (realizador && ['listen', 'prompt', 'voice'].includes(a) && tools.proofDue())
       return say([...fala.partes(), tools.taskR()])
     if (a === 'listen') {
-      if (!$('trail').hidden)
-        return say(
-          realizador
-            ? 'Escolha uma atividade ou um objetivo. Você pode retomar o percurso, revisar ou montar um projeto.'
-            : 'Escolha uma atividade no mapa. Cada uma tem três estrelas. Você pode começar por qualquer uma.',
-        )
       return say(
         phase === 'why'
           ? [
@@ -2322,6 +2359,11 @@ export function mountArquiteto(element, host, ART, baseStyles, escapeText) {
     }
     if (demo) return
     if (a === 'demo') return startDemo()
+    if (a === 'next' && quadro && count(n) === 3 && !festa) {
+      festa = true
+      paint()
+      return root.querySelector('.kz-fim h2')?.focus({ preventScroll: true })
+    }
     if (a === 'next' && realizador && count(n) === 3 && !host.noNext) {
       const next = tools.routeNext()
       if (next !== null) {
@@ -2368,7 +2410,7 @@ export function mountArquiteto(element, host, ART, baseStyles, escapeText) {
       if (a === 'variant') $('play').scrollTop = 0
       else if (innerWidth < 741)
         root.querySelector('.pinCard')?.scrollIntoView({ block: 'nearest' })
-      announceRead('Teste guardado no caderno. Altere um dado para comparar.')
+      announceRead(`Teste guardado no ${DIARIO}. Altere um dado para comparar.`)
       return
     }
     if (a === 'unpin') {
@@ -2390,13 +2432,15 @@ export function mountArquiteto(element, host, ART, baseStyles, escapeText) {
         d.showModal()
         return
       }
+      guardarAntes()
       gapMode = n === 44 && r === 1
       logbook().pin = false
       if (r === 1) logbook().guess = null
       reset()
-      $('play').scrollTop = 0
+      aoTopo()
       return
     }
+    if (a === 'undoRestart') return desfazerRecomecar()
     if (a === 'undo') {
       if (phase === 'why') {
         phase = 'work'
@@ -2551,7 +2595,7 @@ export function mountArquiteto(element, host, ART, baseStyles, escapeText) {
   function showStep() {
     clearTimeout(timer)
     if (!demo) return
-    if (innerWidth < 741) $('speech').querySelector('span').textContent = demoText()
+    if (field && innerWidth < 741) $('speech').querySelector('span').textContent = demoText()
     $('announce').textContent = 'Exemplo. ' + demoText()
     if (narrated && !paused) {
       const step = stage
@@ -2659,13 +2703,11 @@ export function mountArquiteto(element, host, ART, baseStyles, escapeText) {
     drag = null
   })
   listen(root, 'keydown', (e) => {
-    if (e.key === 'Escape' && !$('library').open && !$('play').hidden)
-      demo ? endDemo(true) : leave()
+    if (e.key === 'Escape' && !$('library').open && !$('play').hidden) demo && endDemo(true)
   })
   const tools = vision
     ? (realizador ? mountRealizador : mountVisionario)({
         state: () => ({ r, phase, demo }),
-        menu,
         levels,
         save,
         feedback,
@@ -2698,10 +2740,11 @@ export function mountArquiteto(element, host, ART, baseStyles, escapeText) {
           }),
       })
     : null
-  if (host.screen === 'map') {
-    menu()
-    if (host.warning)
-      notice('Não foi possível carregar todas as estrelas. Seu progresso continua salvo.')
+  if (host.screen === 'janela') {
+    listen($('library'), 'close', () => {
+      if (!$('library').open) host.onFechar()
+    })
+    run(host.acao)
   } else enter(host.game, realizador ? (tools.initialLevel() ?? host.level) : host.level)
   return {
     audio(active, failed) {

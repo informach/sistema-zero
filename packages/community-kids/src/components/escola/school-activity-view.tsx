@@ -138,7 +138,7 @@ export function SchoolActivityView({
             como={Link}
             href="/escola/atividades"
             prefetch={false}
-            rotulo="Voltar às atividades"
+            rotulo="Voltar para as atividades"
           />
         }
         titulo={activityLearnerTitle(activity.content.title)}

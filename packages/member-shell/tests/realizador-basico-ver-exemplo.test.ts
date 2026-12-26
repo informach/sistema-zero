@@ -6,6 +6,7 @@
 import { afterAll, beforeAll, expect, test } from 'bun:test'
 import { GlobalRegistrator } from '@happy-dom/global-registrator'
 import { realizadorGames } from '@sistemazero/core/activity-games/arquiteto-financas'
+import { lerTela, liso } from './support/tela-das-financas'
 
 const ligouOHappyDom = typeof document === 'undefined'
 beforeAll(() => {
@@ -42,11 +43,12 @@ test('realizador · o Ver exemplo de cada rodada do básico vai do primeiro pass
       try {
         click('demo')
         for (let k = 1; k < 4; k++) click('demoNext')
-        const meta = root?.querySelector('.meta')?.textContent ?? ''
-        const fim = root?.querySelector('.demoBox h2')?.textContent ?? ''
-        if (!meta.startsWith('Exemplo · 4 de 4')) falhas.push(`${id}: parou em ${meta}`)
-        if (fim !== round.lines?.[3]) falhas.push(`${id}: fala final "${fim}"`)
-        if (!root?.querySelector('[data-do="againDemo"]')) falhas.push(`${id}: sem Repetir`)
+        const tela = lerTela(root)
+        const passo = tela.passo().join(' de ')
+        const fim = tela.balao()
+        if (passo !== '4 de 4') falhas.push(`${id}: parou em ${passo}`)
+        if (fim !== liso(round.lines?.[3])) falhas.push(`${id}: fala final "${fim}"`)
+        if (!tela.temVerDeNovo()) falhas.push(`${id}: sem Repetir`)
         if (round.kind === 'pair') {
           const linha = root?.querySelector('#work .sumline')?.textContent ?? ''
           if (linha !== 'Agora é a sua vez') falhas.push(`${id}: resumo do exemplo "${linha}"`)

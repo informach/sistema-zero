@@ -1,5 +1,7 @@
 import { libraryLearnerName } from '@sistemazero/core/activity-library/learner-names'
 import { M, mil, num, pct } from './arquiteto-intermediario-calculos'
+import { nomeDoDiario, tituloDoDiario } from './edicoes'
+import { chaveDoRegistro } from './guardado'
 import { EXPERIMENTOS_VI, GRAFICOS_VI, OUTROS_TESTES_VI } from './visionario-intermediario-casos'
 import defaultPractice from './visionario-pratica.json'
 export const stylesVI = `.endActions{display:grid;grid-template-columns:1fr 1fr;gap:9px}#play .endActions button{font-size:15px;padding:7px;min-height:45px;width:100%;margin:0}#work .goods .goodsRemove{padding:0;background:none;border:0;box-shadow:none;min-width:0;min-height:0}#work .goods .goodsRemove:hover{transform:translateY(-3px)}
@@ -482,7 +484,6 @@ export function mountNotebook({
   practice = defaultPractice,
   mountStudy,
   current,
-  menu,
   $,
   btn,
   pic,
@@ -499,16 +500,15 @@ export function mountNotebook({
   speak,
   notice,
 }) {
+  const DIARIO = nomeDoDiario(host)
+  const TITULO_DO_DIARIO = tituloDoDiario(host)
   const adult = !!mountStudy
   const DATA = games.map((g) => [g.title, g.img, null, g.original, g.skill])
   const forecasts = games.map((g) => g.rounds[1].forecast)
   const safeKey = (k) => /^(?:[1-9]|[12]\d|3\d|4[0-8])-[012]$/.test(k)
   const same = (a, b) => a.join() === b.join()
   const range3 = [0, 1, 2]
-  const storage = host.projectKey
-    ? (adult ? 'zero.realizador.intermediario.' : 'zero.visionario.intermediario.') +
-      host.projectKey
-    : null
+  const storage = chaveDoRegistro(host.tier, host.projectKey)
   let localOK = !!storage
   const book = { entries: {}, done: progress.done, draft: progress.draft }
   if (storage)
@@ -978,7 +978,7 @@ export function mountNotebook({
         intro +
           `<div class="vChoose"><label>Para quem?<select id="recV">${types.map((a, i) => '<option value="' + i + '">' + a + '</option>').join('')}</select></label><label>Qual proposta defender?<select id="selV"><option value="0">Proposta A</option><option value="1">Proposta B</option></select></label></div><div id="vProof"></div>
  <label class="vWriting">Meu parecer<textarea maxlength="750" rows="3" id="textV" placeholder="Recomendo… A outra proposta… Se a procura cair… Eu mudaria de plano se…"></textarea></label>
- ${notes.length ? '<label>Incluir registro do caderno<select id="srcVI"><option value="">Sem anexo</option>' + notes.map(([k, e]) => '<option value="' + k + '">' + proofV(e, k).split('\n')[0] + '</option>').join('') + '</select></label><details id="previewNote"></details>' : '<small>Registre um teste no caderno de uma atividade para poder anexá-lo aqui.</small>'}
+ ${notes.length ? `<label>Incluir registro do ${DIARIO}<select id="srcVI"><option value="">Sem anexo</option>` + notes.map(([k, e]) => '<option value="' + k + '">' + proofV(e, k).split('\n')[0] + '</option>').join('') + '</select></label><details id="previewNote"></details>' : `<small>Registre um teste no ${DIARIO} de uma atividade para poder anexá-lo aqui.</small>`}
  <small>Use dados fictícios. Você também pode apresentar oralmente. ${adult ? 'O arquivo fica no seu dispositivo.' : 'O arquivo não é enviado à escola.'}</small>
  <div class="vFoot">${btn('sheet:1', 'Rever propostas', '')}${btn('reviewV', 'Conferir plano', 'primary')}${btn('docV', 'Salvar parecer (.txt)', '')}</div><div id="vCheck" role="status"></div>`,
       )
@@ -1063,7 +1063,7 @@ export function mountNotebook({
       const [j] = arg.split('-').map(Number)
       vOpen(
         'finder',
-        'Registro do caderno',
+        `Registro do ${DIARIO}`,
         '<div class="vHead"><h2 tabindex="-1">Meu registro</h2>' +
           xclose() +
           '</div><p style="white-space:pre-line;overflow-wrap:anywhere">' +
@@ -1202,7 +1202,7 @@ export function mountNotebook({
           'Escolha · Proposta ' + 'AB'[f.selected],
           calcV(f.tests[f.selected], f.lost).issues.join(' ') || 'Dentro dos limites no teste.',
           f.text.trim() || 'Parecer oral',
-          source ? 'Caderno\n' + proofV(book.entries[source], source) : '',
+          source ? TITULO_DO_DIARIO + '\n' + proofV(book.entries[source], source) : '',
         ]
           .filter(Boolean)
           .join('\n\n'),
@@ -1232,8 +1232,8 @@ export function mountNotebook({
     vOpen(
       'finder',
       'Meus registros',
-      `<div class="vHead">${pic('book')}<div><small>CADERNO DE INVESTIGAÇÃO</small><h2 tabindex="-1">Meus registros</h2></div>${xclose()}</div>
- <p>${ids.length ? 'Escolha uma anotação para rever a estrela e seus testes.' : 'Abra uma atividade e use o Caderno para registrar um teste, uma previsão ou uma explicação.'}</p>
+      `<div class="vHead">${pic('book')}<div><small>${host.screen === 'field' ? 'CADERNO DE INVESTIGAÇÃO' : 'Diário de testes'}</small><h2 tabindex="-1">Meus registros</h2></div>${xclose()}</div>
+ <p>${ids.length ? 'Escolha uma anotação para rever a estrela e seus testes.' : `Abra uma atividade e use o ${TITULO_DO_DIARIO} para registrar um teste, uma previsão ou uma explicação.`}</p>
  ${
    ids.length
      ? '<section id="findV">' +
@@ -1271,7 +1271,7 @@ export function mountNotebook({
        '</section>'
      : ''
 }
- <div class="vFoot">${btn('finder', 'Buscar atividades') + (ids.length ? btn('exportVI', 'Salvar caderno (.txt)', 'primary') : '') + btn('projects', 'Meu projeto') + (adult && host.screen === 'map' ? btn('clearRI', 'Limpar dados locais') : '')}</div>`,
+ <div class="vFoot">${btn('finder', 'Buscar atividades') + (ids.length ? btn('exportVI', `Salvar ${DIARIO} (.txt)`, 'primary') : '') + btn('projects', 'Meu projeto') + (adult && host.screen === 'janela' ? btn('clearRI', 'Limpar dados locais') : '')}</div>`,
     )
   }
   function totalVI() {
@@ -1326,7 +1326,7 @@ export function mountNotebook({
         pic('book') +
         '<div><small>FEIRA DE LIVROS</small><h2 tabindex="-1">Reiniciar o projeto?</h2></div>' +
         xclose() +
-        '</div><p>Você vai excluir as propostas e o parecer da feira nesta aba. O caderno e as estrelas serão mantidos.</p><div class="vFoot">' +
+        `</div><p>Você vai excluir as propostas e o parecer da feira nesta aba. O ${DIARIO} e as estrelas serão mantidos.</p><div class="vFoot">` +
         btn('sheet:0', 'Cancelar', 'primary') +
         (f.text || f.tests.length ? btn('draftVI', 'Salvar uma cópia') : '') +
         btn('confirmResetVI', 'Excluir e reiniciar') +
@@ -1342,6 +1342,7 @@ export function mountNotebook({
   }
 
   const study = mountStudy?.({
+    DIARIO,
     $,
     btn,
     pic,
@@ -1363,7 +1364,6 @@ export function mountNotebook({
     getFair,
     calcV,
     localOK: () => localOK,
-    menu,
     current,
   })
   return {

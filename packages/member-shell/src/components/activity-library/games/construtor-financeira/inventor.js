@@ -195,13 +195,6 @@ section[data-theme="2"] {
   --paper: #f5f8ff;
   --ground: #dde7fb;
 }
-#trail {
-  background: #f2effd;
-}
-.mapTop strong,
-#goMap span {
-  color: #5933ae !important;
-}
 
 .instrument{border:2px solid var(--edge);border-radius:24px;background:var(--paper);padding:clamp(14px,2.3vw,28px);display:grid;justify-items:center;gap:18px;width:min(100%,520px)}
 .meterTitle{display:flex;align-items:center;justify-content:center;gap:18px}
@@ -295,7 +288,6 @@ section[data-theme="2"] {
 .gainChart i{width:55%;border-radius:6px 6px 0 0;background:var(--berry)}
 .gainChart .now{background:var(--ground);border-radius:9px}
 #play .gainChart small{font-size:clamp(13px,1.14vw,16px)}
-#trail .score.complete{background:#fff8da;border-color:#f7bc33}
 @media(min-width:741px) and (max-height:810px),(min-width:741px) and (max-width:1040px){
 .robotBox,.pixCheck,.contrastLab,#play .gainChart{padding:9px 10px;gap:6px}
 #play .robotBox svg{width:94px}
@@ -346,7 +338,6 @@ section[data-theme="2"] {
 .instrument{width:100%}
 #play #inside:has(.robotBox),#play #inside:has(.gainChart){gap:7px}
 #play #inside:has(.robotBox) .side,#play #inside:has(.gainChart) .side{gap:7px}
-#play #inside:has(.robotBox) .reminder,#play #inside:has(.gainChart) .reminder{font-size:15px;padding-block:5px}
 #play .robotBox svg{width:69px}
 #play #inside:has(.gainChart) .race{gap:7px}
 #play #inside:has(.gainChart) .race .fill{height:14px}
@@ -356,7 +347,6 @@ section[data-theme="2"] {
 #play #inside{display:flex;flex-direction:column;align-items:stretch;gap:11px}
 #play #inside .side{display:contents}
 #play #inside .meta{order:-4}
-#play #inside .reminder{order:-3}
 #play #inside #work[data-phase="work"]+.side>h2,#play #inside #work[data-phase="win"]+.side>h2{order:-2}
 #play #inside #work[data-phase="work"]+.side>.predict{order:-1}
 #play #inside .demoBox{order:-2}
@@ -379,7 +369,6 @@ section[data-theme="2"] {
 #play .side .demoBox h2{display:none}
 #play .bottom{margin-top:3px}
 }
-#trail .groupStars{display:block;font:900 14px/1.2 var(--font-nunito,Nunito),sans-serif;letter-spacing:.2px;color:var(--dark);margin:6px auto 0}
 #library .wordActions{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:stretch}
 #library .wordActions button{width:100%;min-width:0;max-width:none;white-space:nowrap;justify-self:stretch}
 #library .wordActions button:before{display:none}
@@ -394,7 +383,6 @@ section[data-theme="2"] {
 #adjust::-moz-range-thumb{width:21px;height:21px;border-radius:50%;background:var(--berry);border:3px solid white;box-shadow:0 0 0 2px var(--dark)}
 #adjust:focus-visible{outline:3px solid #19338a;border-radius:9px}
 @media(max-width:740px){
-#trail .groupStars{display:inline;margin-left:12px}
 #library .wordActions button{font-size:15px;gap:4px;padding:8px 4px}
 #play #inside:has(.gainChart) #work[data-phase=work] .gainChart{padding:5px 7px;gap:4px}
 #play #inside:has(.gainChart) #work[data-phase=work] .gainChart>div>div{grid-template-rows:auto 18px auto}
@@ -402,29 +390,13 @@ section[data-theme="2"] {
 #play #inside:has(.gainChart) #work[data-phase=work] .race>div{padding:6px}
 #play #inside:has(.gainChart) #work[data-phase=work] .race img{width:32px;height:32px}
 #play .gainChart small{font-size:12px}
-#play .side:has(.robotBox) .reminder{display:none}
 #play .side:has(.robotBox) .robotBox{padding:5px}
 #play .robotBox svg{width:58px}
 #play .side:has(.robotBox) .reserve{padding:6px 9px}
 }
-@media(max-width:900px) and (min-width:621px){
-#trail .groupStars{font-size:13px}
-}
 @media(max-width:740px),(max-height:760px){
 #play .scaleRail{height:45px}
 #play .scaleRail .blocks{height:24px;gap:3px}
-}
-@media(min-width:621px) and (max-width:800px) and (min-height:960px){
-#trail section h2{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;margin:0 auto 3px}
-#trail section .groupStars{margin:0;white-space:nowrap}
-#trail section{padding-top:8px;padding-bottom:8px}
-#trail .isles{grid-template-rows:repeat(5,minmax(0,1fr));gap:11px}
-#trail .stop{font-size:14px;padding-top:3px}
-#trail .mapTop #goMap{padding:5px 12px;min-height:44px}
-#trail .mapTop #goMap .pic{height:31px}
-#trail .mapTop{gap:5px}
-#trail .tabs{margin-bottom:0}
-#trail{gap:7px}
 }
 `
 export const inventorArt = {

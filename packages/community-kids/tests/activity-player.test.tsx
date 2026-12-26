@@ -3,6 +3,7 @@ import { createHash, randomUUID } from 'node:crypto'
 import type { ActivityMeasurement } from '@sistemazero/core/activity-attempts'
 import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { PLAYER_IDS, playerView } from './fixtures/activity-player-view'
+import { naTela } from './fixtures/atividade-na-tela'
 
 /**
  * P1-11 no Kids: o player (etapas, jogar, fechar e concluir), os BFFs da criança (projeto e
@@ -160,7 +161,7 @@ const Workspace = ({ onRevision }: { onRevision: (saved: never) => void }) => (
 const PlayStage = ({ title }: { title: string }) => <p>jogo {title}</p>
 
 describe('player da atividade', () => {
-  test('jogar pendente: concluir fica bloqueado; a partida vai com a revisão do projeto', async () => {
+  test('jogar pendente: quem segue é o Joguei; a partida vai com a revisão do projeto', async () => {
     const calls = fakeFetch(({ url }) =>
       url.includes('/projetos/')
         ? Response.json({ revision: 1, project: {}, text: PROJECT_TEXT })
@@ -168,18 +169,16 @@ describe('player da atividade', () => {
     )
     render(
       <ActivityPlayer
+        atividade={naTela}
         initial={playerView()}
         api={createActivityPlayerApi('/api/bibliotecas')}
         workspace={Workspace as never}
         playStage={PlayStage}
       />,
     )
-    expect(screen.getByRole('button', { name: 'Concluir atividade' })).toHaveProperty(
-      'disabled',
-      true,
-    )
-    // No "Ainda falta" e na faixa do Zappy da etapa.
-    expect(screen.getAllByText('Jogue a versão mais recente do projeto.').length).toBe(2)
+    expect(screen.queryByRole('button', { name: 'Concluir atividade' }) === null).toBe(true)
+    // O Zappy diz o que falta, uma vez só.
+    expect(screen.getAllByText('Jogue a versão mais recente do projeto.').length).toBe(1)
     // A etapa de jogar abre a revisão salva pelo BFF.
     fireEvent.click(screen.getByRole('button', { name: /Jogar: Jogar o que criou/ }))
     await waitFor(() =>
@@ -199,9 +198,7 @@ describe('player da atividade', () => {
     })
     expect(Object.keys(declared?.body as object)).not.toContain('completed')
     await waitFor(() =>
-      expect(
-        (screen.getByRole('button', { name: 'Concluir atividade' }) as HTMLButtonElement).disabled,
-      ).toBe(false),
+      expect(screen.queryByRole('button', { name: 'Concluir atividade' }) !== null).toBe(true),
     )
   })
 
@@ -222,6 +219,7 @@ describe('player da atividade', () => {
     )
     render(
       <ActivityPlayer
+        atividade={naTela}
         initial={playerView()}
         api={createActivityPlayerApi('/api/bibliotecas')}
         workspace={Workspace as never}
@@ -247,9 +245,7 @@ describe('player da atividade', () => {
     // Com a partida registrada, outra rodada não registra de novo.
     fireEvent.click(screen.getByRole('button', { name: 'rodada jogada' }))
     expect(calls.filter((call) => call.url.endsWith('/participation-records')).length).toBe(1)
-    expect(
-      (screen.getByRole('button', { name: 'Concluir atividade' }) as HTMLButtonElement).disabled,
-    ).toBe(false)
+    expect(screen.queryByRole('button', { name: 'Concluir atividade' }) !== null).toBe(true)
   })
 
   test('as rodadas do jogo entram na medição agregada, sem perfil, ao sair da tela', async () => {
@@ -275,6 +271,7 @@ describe('player da atividade', () => {
     )
     const view = render(
       <ActivityPlayer
+        atividade={naTela}
         initial={playerView()}
         api={createActivityPlayerApi('/api/bibliotecas')}
         workspace={Workspace as never}
@@ -345,6 +342,7 @@ describe('player da atividade', () => {
     }
     const view = render(
       <ActivityPlayer
+        atividade={naTela}
         initial={initial}
         api={createActivityPlayerApi('/api/bibliotecas')}
         workspace={Workspace as never}
@@ -411,13 +409,14 @@ describe('player da atividade', () => {
     )
     const { container } = render(
       <ActivityPlayer
+        atividade={naTela}
         initial={playerView()}
         api={createActivityPlayerApi('/api/bibliotecas')}
         workspace={Workspace as never}
         playStage={PlayStage}
       />,
     )
-    fireEvent.click(screen.getByRole('button', { name: /Construir: Construir a regra/ }))
+    fireEvent.click(screen.getByRole('button', { name: /Montar: Construir a regra/ }))
     fireEvent.click(screen.getByRole('button', { name: 'projeto salvo' }))
     fireEvent.click(screen.getByRole('button', { name: 'Conferir' }))
     await waitFor(() =>
@@ -432,7 +431,7 @@ describe('player da atividade', () => {
     expect(/\bXP\b|ranking|moedas?/i.test(container.textContent ?? '')).toBe(false)
   })
 
-  test('falha ao concluir mostra a mensagem do servidor e não muda o estado', async () => {
+  test('a atividade mudou em outra tela: concluir não muda o estado e oferece seguir de lá', async () => {
     fakeFetch(({ url }) =>
       url.includes('/projetos/')
         ? Response.json({ revision: 1, project: {}, text: PROJECT_TEXT })
@@ -448,6 +447,7 @@ describe('player da atividade', () => {
     )
     render(
       <ActivityPlayer
+        atividade={naTela}
         initial={playerView({ missing: [] })}
         api={createActivityPlayerApi('/api/bibliotecas')}
         workspace={Workspace as never}
@@ -456,9 +456,9 @@ describe('player da atividade', () => {
     )
     fireEvent.click(screen.getByRole('button', { name: 'Concluir atividade' }))
     await waitFor(() =>
-      expect(screen.queryByText('A atividade mudou em outra tela.') !== null).toBe(true),
+      expect(screen.queryByRole('button', { name: 'Seguir de lá' }) !== null).toBe(true),
     )
-    expect(screen.getByRole('button', { name: 'Pausar' })).toBeTruthy()
+    expect(screen.queryByText('Você conseguiu!') === null).toBe(true)
   })
 })
 

@@ -6,6 +6,7 @@ import type {
   FaiscaGameMechanic,
   FaiscaGamePlayOf,
 } from '@sistemazero/core/activity-games'
+import { Star } from 'lucide-react'
 import {
   type ComponentType,
   type CSSProperties,
@@ -330,4 +331,22 @@ export function useFaiscaCountAloud(onSay: (text: string) => void) {
     setRunning(false)
   }
   return { count, running, start, stop }
+}
+
+/** A rodada ganha: cinco estrelas que sobem por cima das peças. */
+export function EstrelasQueSobem() {
+  return (
+    <div
+      className="fg-celebrate pointer-events-none absolute inset-0 flex items-center justify-center overflow-hidden"
+      aria-hidden="true"
+    >
+      {[0, 1, 2, 3, 4].map((index) => (
+        <Star
+          key={index}
+          className="fg-star absolute size-14 fill-yellow-300 text-yellow-500"
+          style={{ ['--fg-i' as string]: index }}
+        />
+      ))}
+    </div>
+  )
 }

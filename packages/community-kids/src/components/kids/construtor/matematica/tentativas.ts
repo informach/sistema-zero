@@ -8,6 +8,7 @@ import {
 import { poseDasCelulas } from '@sistemazero/core/activity-pieces/montagem'
 import { createActivityPlayerApi } from '@sistemazero/member-shell/components/activity-library/activity-player-api'
 import { sessionFetch as fetch } from '@sistemazero/member-shell/lib/session-fetch'
+import { oQueJaFez, pedir } from '../../bibliotecas/adiantado'
 import architectAdvanced from './arquiteto-avancado.json'
 import architect from './arquiteto-basico.json'
 import architectIntermediate from './arquiteto-intermediario.json'
@@ -271,11 +272,8 @@ export async function connect(library: string, items: readonly Item[], signal: A
   const cases: typeof basic = level === 'basico' ? basic : catalogues[level]
   const keys = cases.map((c) => c.id)
   const [access, history] = await Promise.all([
-    fetch(`/api/bibliotecas/acesso/${library}`, { cache: 'no-store', signal }),
-    fetch(`/api/bibliotecas/tentativas?libraryId=${encodeURIComponent(library)}`, {
-      cache: 'no-store',
-      signal,
-    }),
+    pedir(oQueJaFez.acesso(library), { cache: 'no-store', signal }),
+    pedir(oQueJaFez.tentativas(library), { cache: 'no-store', signal }),
   ])
   if (!access.ok || !history.ok) throw Error()
   const license = LearnerLibraryAccessSchema.parse(await access.json())

@@ -1,0 +1,93 @@
+'use client'
+
+import {
+  type ActivityAttemptCard,
+  type ActivityCatalogueCursor,
+  type ActivityCataloguePage,
+  ActivityCataloguePageSchema,
+} from '@sistemazero/core/activity-attempts'
+import type { FaiscaGameMechanic } from '@sistemazero/core/activity-games'
+import { libraryItemsPageQuery } from '@sistemazero/member-shell/components/activity-library/catalogue-page'
+import { sessionFetch } from '@sistemazero/member-shell/lib/session-fetch'
+import { useEffect, useState } from 'react'
+import {
+  type FaiscaParada,
+  faiscaParadaDoJogo,
+  faiscaTrilhaDaBiblioteca,
+} from '@/lib/faisca-biblioteca'
+import { tentativas } from './estrelas'
+
+const FEITA = new Set<string>(['completed', 'closed_pending_validation'])
+/** Os jogos que o Baú da Faísca espera: dois em cada uma das oito paradas. */
+const ANTES_DO_BAU = 16
+
+/** O acervo inteiro da biblioteca, página a página. */
+async function acervoInteiro(libraryId: string, sinal: AbortSignal) {
+  const itens: ActivityCataloguePage['items'] = []
+  let cursor: ActivityCatalogueCursor | null = null
+  do {
+    const resposta = await sessionFetch(
+      `/api/bibliotecas/acervo/${encodeURIComponent(libraryId)}?${libraryItemsPageQuery(cursor)}`,
+      { cache: 'no-store', signal: sinal },
+    )
+    if (!resposta.ok) return []
+    const pagina: ActivityCataloguePage = ActivityCataloguePageSchema.parse(await resposta.json())
+    itens.push(...pagina.items)
+    // Uma página vazia não avança: para em vez de repetir o pedido.
+    cursor = pagina.items.length ? pagina.nextCursor : null
+  } while (cursor)
+  return itens
+}
+
+export type ProximaParada =
+  | { nome: string; item: FaiscaParada['item'] }
+  /** Era a última, e o caminho todo está pronto. */
+  | 'fim'
+  /** A parada seguinte ainda não abre (o baú): o caminho passa pelo mapa. */
+  | 'mapa'
+
+/** A parada depois desta no caminho do mapa. */
+export function paradaDepois(
+  paradas: readonly FaiscaParada[],
+  cartoes: readonly Pick<ActivityAttemptCard, 'activityId' | 'state' | 'sharedSessionId'>[],
+  { titulo, mecanica }: { titulo: string; mecanica: FaiscaGameMechanic },
+): ProximaParada | null {
+  const atual = faiscaParadaDoJogo(titulo, mecanica)
+  if (!atual || !paradas.length) return null
+  const prontas = new Set(
+    cartoes.filter((c) => !c.sharedSessionId && FEITA.has(c.state)).map((c) => c.activityId),
+  )
+  const feitas = paradas.filter(
+    ({ title, item }) => title === titulo || item.done || prontas.has(item.activityId),
+  ).length
+  const comBau = mecanica === 'planejamento' || mecanica === 'decisoes'
+  const proxima = paradas.find(({ number }) => number === atual.stop.number + 1)
+  if (!proxima) return !comBau || feitas === paradas.length ? 'fim' : 'mapa'
+  if (comBau && proxima.desafio && feitas < ANTES_DO_BAU) return 'mapa'
+  return { nome: proxima.title, item: proxima.item }
+}
+
+/** `null` enquanto não vem; se não vier, o fim do jogo leva ao mapa. */
+export function useProximaParada(
+  libraryId: string,
+  titulo: string,
+  mecanica: FaiscaGameMechanic,
+): ProximaParada | null {
+  const [proxima, setProxima] = useState<ProximaParada | null>(null)
+  useEffect(() => {
+    const pedido = new AbortController()
+    void Promise.all([
+      acervoInteiro(libraryId, pedido.signal),
+      tentativas(libraryId, pedido.signal).catch(() => []),
+    ])
+      .then(([itens, cartoes]) =>
+        paradaDepois(faiscaTrilhaDaBiblioteca(itens) ?? [], cartoes, { titulo, mecanica }),
+      )
+      .catch(() => null)
+      .then((achada) => {
+        if (!pedido.signal.aborted) setProxima(achada ?? 'mapa')
+      })
+    return () => pedido.abort()
+  }, [libraryId, titulo, mecanica])
+  return proxima
+}

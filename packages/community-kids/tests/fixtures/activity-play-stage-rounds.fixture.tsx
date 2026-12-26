@@ -2,6 +2,7 @@ import { afterEach, expect, mock, test } from 'bun:test'
 import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { forwardRef } from 'react'
 import { PLAYER_IDS, playerView } from './activity-player-view'
+import { naTela } from './atividade-na-tela'
 
 /**
  * Jogo de Treino no palco de jogar (member-shell): o aviso `sz:round-played` só vale vindo da
@@ -122,6 +123,7 @@ test('trocar dois projetos de revisão igual descarta a rodada do palco anterior
   )
   const { container } = render(
     <ActivityPlayer
+      atividade={naTela}
       initial={view}
       api={createActivityPlayerApi('/api/bibliotecas')}
       workspace={() => null}
@@ -135,12 +137,12 @@ test('trocar dois projetos de revisão igual descarta a rodada do palco anterior
   }
   await waitFor(() => expect(loads.length).toBe(1))
   await waitFor(() => expect(container.querySelector('iframe') !== null).toBe(true))
-  fireEvent.click(screen.getByRole('button', { name: '2 · Jogar B' }))
+  fireEvent.click(screen.getByRole('button', { name: /: Jogar B/ }))
   await waitFor(() => expect(loads.length).toBe(2))
   await waitFor(() => expect(container.querySelector('iframe') !== null).toBe(true))
-  fireEvent.click(screen.getByRole('button', { name: '1 · Jogar o que criou' }))
+  fireEvent.click(screen.getByRole('button', { name: /: Jogar o que criou/ }))
   const previous = frameWindow()
-  fireEvent.click(screen.getByRole('button', { name: '2 · Jogar B' }))
+  fireEvent.click(screen.getByRole('button', { name: /: Jogar B/ }))
   await act(async () => {
     window.dispatchEvent(new MessageEvent('message', { data: aviso(1), source: previous }))
   })

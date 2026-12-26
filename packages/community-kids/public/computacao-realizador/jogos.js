@@ -1,13 +1,87 @@
-const main = document.querySelector('main')
-const { games, title, label, goal } = roteiro
-const stars = initial.stars.slice()
-const etapas = ['Planejar', 'Simular', 'Decidir']
-const phases = () => games[id].fases ?? etapas
-// As atividades de entrada vêm primeiro no mapa. As chaves delas continuam no fim do manifesto.
-const ordem = roteiro.mapa ?? games.map((_, i) => i)
-const proxima = () => ordem.find((i) => stars[i] < 3) ?? -1
-const send = (data) => port.postMessage(data)
-const readings = {
+// Computação do Realizador. Um arquivo para os três níveis: o que muda de um para o outro está no
+// roteiro. O estado e a conta das rodadas são do `computacao-comum/rodadas.js`.
+const ETAPAS = ['Planejar', 'Simular', 'Decidir']
+const ORDENAR = 'Escolha os passos na ordem. Toque de novo para retirar.'
+/** As três rodadas de forma fixa, descritas como as outras do roteiro (`telas`). */
+const FIXAS = [
+  (jogo) => ({
+    pergunta: jogo.context,
+    dica: jogo.hint,
+    fim: 'O plano está na ordem certa.',
+    ordem: {
+      titulo: 'Meu plano',
+      fichas: jogo.order,
+      certa: jogo.sequence,
+      enganos: [],
+      intrusos: jogo.order.map((passo) => ['Este passo veio cedo demais:', passo]),
+    },
+  }),
+  (jogo) => ({ pergunta: jogo.prompt, dica: jogo.formula, fim: jogo.done, simular: true }),
+  (jogo) => ({
+    pergunta: jogo.transfer,
+    dica: jogo.clue,
+    fim: jogo.why,
+    grupos: [
+      {
+        nome: 'Minha decisão',
+        opcoes: jogo.choices,
+        certa: jogo.correct,
+        enganos: jogo.replies,
+        forma: 'vertical',
+      },
+    ],
+  }),
+]
+const games = roteiro.games.map((jogo) => {
+  const telas = FIXAS.map((fixa, j) => jogo.telas?.[j] ?? fixa(jogo)),
+    stops = jogo.fases ?? ETAPAS
+  return {
+    ...jogo,
+    telas,
+    stops,
+    area: jogo.treina,
+    rounds: telas.map((t, j) => [stops[j], t.pergunta, t.dica, t.fim]),
+  }
+})
+const tela = () => games[id].telas[r]
+
+const data = { stars: [...initial.stars], last: initial.last, auto: false, drafts: {}, nota: '' }
+function restore() {
+  for (const [i, jogo] of games.entries()) {
+    const guardado = initial.drafts[i]
+    if (!guardado || !integer(guardado.r, 0, 2) || guardado.r > data.stars[i]) continue
+    const lido = novas.retomar(i, guardado)
+    if (!lido) continue
+    if (lido.s) Object.assign(lido.s, daSimulacao(jogo, guardado.s), dosFiltros(jogo, guardado))
+    data.drafts[i] = lido
+  }
+}
+function daSimulacao(jogo, { num, mexeu, previu, logs }) {
+  if (!integer(num, jogo.min, jogo.max)) return {}
+  const guardadas = Array.isArray(logs) ? logs : []
+  return {
+    num,
+    mexeu: mexeu === true,
+    previu: previu === true,
+    logs: guardadas.filter((n) => integer(n, jogo.min, jogo.max)).slice(-3),
+  }
+}
+function dosFiltros(jogo, { r: rodada, s: { ver } }) {
+  const { filtros = [], linhas } = jogo.telas[rodada].tabela ?? {}
+  const cabe =
+    Array.isArray(ver) &&
+    ver.length === filtros.length &&
+    ver.every((n) => integer(n, 0, linhas.length))
+  return cabe ? { ver } : {}
+}
+// O texto do registro não vai: ele vale só até a pessoa sair.
+function save() {
+  const { last, auto, drafts } = data
+  port.postMessage({ type: 'draft', last, auto, drafts })
+}
+
+// ── A conta de cada simulação, com o valor que a pessoa escolheu ──
+const contas = {
   saldo: (n) => 7 - 2 * n,
   lista: (n) => 18 - n,
   campos: (n) => 8 - n,
@@ -27,271 +101,49 @@ const readings = {
   taxas: (n) => 5 * n,
   projeto: (n) => 5 + Math.max(n, 4),
 }
-const fmt = (n) => n.toLocaleString('pt-BR', { maximumFractionDigits: 2 })
-// `id`, `r` e `s` (a atividade, a etapa e o que a pessoa já fez nela) são os nomes que as rodadas
-// descritas no roteiro usam.
-let id = -1,
-  r = 0,
-  s = null,
-  gen = 0,
-  busy = false,
-  seq = [],
-  choice = -1,
-  num = 0,
-  helped = false,
-  mexeu = false,
-  previu = false,
-  recado = [],
-  done = false,
-  voiceId = 0
-const logs = []
-const $ = (s) => main.querySelector(s)
-const button = (act, label, cls = '', attr = '') =>
-  '<button type="button" data-action="' +
-  act +
-  '" class="' +
-  cls +
-  '" ' +
-  attr +
-  '>' +
-  label +
-  '</button>'
-function header() {
-  return (
-    '<header>' +
-    button(id === -1 ? 'exit' : 'map', id === -1 ? '← Trilha' : '← Atividades', 'sub') +
-    '<span>' +
-    label.toUpperCase() +
-    '</span>' +
-    button('notes', 'Meu registro', 'sub') +
-    '</header>'
-  )
-}
-function map() {
-  id = -1
-  send({ type: 'stopNarration' })
-  const total = stars.reduce((soma, n) => soma + n, 0),
-    todas = games.length * 3
-  main.innerHTML =
-    header() +
-    '<section class="banner"><div><small>' +
-    label.toUpperCase() +
-    '</small><h1 tabindex="-1">' +
-    title +
-    '</h1><p>' +
-    goal +
-    '</p><progress max="' +
-    todas +
-    '" value="' +
-    total +
-    '"></progress> <strong>' +
-    total +
-    ' de ' +
-    todas +
-    ' etapas</strong></div><img alt="" src="' +
-    images[total === todas ? 'celebrating' : 'happy'] +
-    '"></section><div class="grid">' +
-    ordem
-      .map((i, n) => [games[i], i, n])
-      .map(([g, i, n]) =>
-        button(
-          'open' + i,
-          '<div class="row"><b class="tag">' +
-            String(n + 1).padStart(2, '0') +
-            '</b><span aria-label="' +
-            stars[i] +
-            ' de 3 etapas" class="stars">' +
-            '★'.repeat(stars[i]) +
-            '☆'.repeat(3 - stars[i]) +
-            '</span></div><h2>' +
-            g.title +
-            '</h2><p>' +
-            g.treina +
-            '</p><strong>' +
-            (stars[i] === 3 ? 'Refazer' : stars[i] ? 'Continuar' : 'Começar') +
-            ' →</strong>',
-          'card',
-        ),
-      )
-      .join('') +
-    '</div><footer>Cenários simulados com dados fictícios. As estrelas dependem da confirmação da plataforma.</footer>'
-  $('h1').focus()
-}
-function begin(n, etapa) {
-  id = n
-  r = etapa
-  done = false
-  gen++
-  s = tela() ? { ...novas.estado(), ver: (tela().tabela?.filtros ?? []).map(() => 0) } : null
-  seq = []
-  num = games[n].min
-  choice = -1
-  helped = false
-  mexeu = previu = false
-  recado = []
-  logs.length = 0
-  render()
-}
-/** A etapa descrita no roteiro (`telas`), ou nada quando ela é das três primeiras formas. */
-const tela = () => games[id]?.telas?.[r]
-function prompt(g) {
-  return tela()?.pergunta ?? [g.context, g.prompt, g.transfer][r]
-}
-// Os dados da pergunta, em linhas: o que é, e quanto.
-function quadro(g) {
-  const linhas = g.quadro?.[r]
-  if (!linhas) return ''
-  return (
-    '<div class="result">' +
-    linhas
-      .map(
-        ([nome, valor]) => '<div class="row"><span>' + nome + '</span><b>' + valor + '</b></div>',
-      )
-      .join('') +
-    '</div>'
-  )
-}
-function render() {
-  const g = games[id]
-  const stages = phases()
-    .map(
-      (v, i) =>
-        '<span class="' + (r === i ? 'current' : '') + '">' + (i + 1) + ' · ' + v + '</span>',
-    )
-    .join('')
-  main.innerHTML =
-    header() +
-    '<section class="work"><div class="row"><small>ATIVIDADE ' +
-    (ordem.indexOf(id) + 1) +
-    ' / ' +
-    games.length +
-    '</small><small>' +
-    g.treina +
-    '</small></div><h1 tabindex="-1">' +
-    g.title +
-    '</h1><div class="steps">' +
-    stages +
-    '</div><div class="prompt">' +
-    prompt(g) +
-    '</div>' +
-    quadro(g) +
-    '<div id="feedback" role="status" tabindex="-1"></div><div class="board arena"></div><div class="options">' +
-    ouvir() +
-    button('hint', 'Dica', 'sub') +
-    button('exemplo', 'Ver exemplo', 'sub') +
-    button('reset', 'Recomeçar etapa', 'sub') +
-    '</div><div id="go"></div></section>'
-  board()
-  $('h1').focus()
-}
-const ouvir = () => (initial.narracao ? button('hear', 'Ouvir', 'sub') : '')
-const ORDENAR = 'Escolha os passos na ordem. Toque de novo para retirar.'
-function board() {
-  const g = games[id]
-  if (tela()) {
-    $('.board').innerHTML = '<div id="quadro">' + quadroDaTela() + '</div>' + pecas()
-  } else if (r === 0) {
-    $('.board').innerHTML =
-      '<p>' +
-      ORDENAR +
-      '</p>' +
-      g.order
-        .map((v, i) =>
-          button(
-            'step' + i,
-            '<b class="tag">' + (seq.includes(i) ? seq.indexOf(i) + 1 : '+') + '</b>' + v,
-            seq.includes(i) ? 'pick selected' : 'pick',
-            'aria-pressed="' + seq.includes(i) + '"',
-          ),
-        )
-        .join('') +
-      '<div class="flow">' +
-      seq.map((x) => g.order[x]).join(' → ') +
-      '</div>'
-  } else if (r === 1) {
-    $('.board').innerHTML =
-      '<div class="sim"><div class="row"><label for="n">' +
-      g.param +
-      '</label><b id="val"></b></div><div class="slider">' +
-      button('less', '−', 'sub', 'aria-label="Diminuir"') +
-      '<input type="range" id="n" min="' +
-      g.min +
-      '" max="' +
-      g.max +
-      '" value="' +
-      num +
-      '">' +
-      button('more', '+', 'sub', 'aria-label="Aumentar"') +
-      '</div><div class="result"><div class="row"><span>' +
-      g.out +
-      '</span><output for="n"></output></div><div class="plot"></div></div><div class="options">' +
-      button('pin', 'Guardar comparação', 'sub') +
-      '<span id="pin"></span></div></div>'
-    simulate()
-  } else {
-    $('.board').innerHTML = g.choices
-      .map((v, i) =>
-        button(
-          'pick' + i,
-          '<b class="tag">' + 'ABC'[i] + '</b>' + v,
-          i === choice ? 'pick selected' : 'pick',
-          'aria-pressed="' + (i === choice) + '"',
-        ),
-      )
-      .join('')
-  }
-  $('#go').innerHTML = button('check', tela() ? novas.acao() : 'Conferir', 'primary')
-}
-// ── As etapas descritas no roteiro (`telas`) ──
-// O estado e a conta são do `computacao-comum/rodadas.js`. Aqui fica o desenho, com as peças que
-// esta oficina já usa.
-const root = main
-const persist = () => {}
-const esc = (v) =>
-  String(v)
-    .replaceAll('&', '&amp;')
-    .replaceAll('<', '&lt;')
-    .replaceAll('>', '&gt;')
-    .replaceAll('"', '&quot;')
-const peca = (go, texto, ligada, preso = false, letra = '') =>
-  '<button type="button" data-go="' +
-  go +
-  '" class="pick' +
-  (ligada ? ' selected' : '') +
-  '" aria-pressed="' +
-  !!ligada +
-  '"' +
-  (preso ? ' disabled' : '') +
-  (letra ? ' data-voice="' + esc(texto) + '"' : '') +
-  '>' +
-  (letra ? '<b class="tag">' + letra + '</b>' : '') +
-  texto +
-  '</button>'
-/** Um grupo com nome: as opções curtas ficam lado a lado e as compridas, uma embaixo da outra. */
-const grupo = (nome, lista, botoes, aviso = '') =>
+const numero = (n) => n.toLocaleString('pt-BR', { maximumFractionDigits: 2 }).replace('-', '−')
+
+// ── As peças ──
+/** O programa está rodando na tela, e não só esperando a conta guardar a estrela. */
+const rodando = () => busy && !saving
+/** Um grupo com nome: as opções curtas lado a lado, as compridas uma embaixo da outra. */
+const grupo = (nome, botoes, vertical = false) =>
   '<div role="group" aria-label="' +
   esc(nome) +
-  '"><b>' +
+  '" class="escolha"><b>' +
   nome +
-  '</b>' +
-  aviso +
-  (lista
-    ? botoes.join('')
-    : '<div class="options">' + botoes.map((b) => '<span>' + b + '</span>').join('') + '</div>') +
-  '</div>'
-const caixa = (linhas) => '<div class="result">' + linhas.join('') + '</div>'
+  '</b><div class="' +
+  (vertical ? 'pilha' : 'lado') +
+  '">' +
+  botoes.join('') +
+  '</div></div>'
 const linhaDe = (nome, valor) =>
-  '<div class="row"><span>' + nome + '</span><b>' + valor + '</b></div>'
-/** O programa em linhas, com o recuo do que está dentro. A linha em uso fica em negrito. */
-const programa = (linhas, emUso = -1) =>
-  '<div class="flow">' +
+  '<div class="dado"><span>' + nome + '</span><b>' + valor + '</b></div>'
+const carta = (classe, corpo) => '<section class="' + classe + '">' + corpo + '</section>'
+/** O programa em linhas, com o recuo do que está dentro e a linha que está rodando. */
+const programa = (linhas, agora = -1) =>
+  '<ol class="programa">' +
   linhas
-    .map(([recuo, texto], i) => {
-      const linha = i + 1 + '. ' + '&nbsp;'.repeat(recuo * 4) + texto
-      return '<div>' + (i === emUso ? '<b>▶ ' + linha + '</b>' : linha) + '</div>'
-    })
+    .map(
+      ([recuo, texto], i) =>
+        '<li style="--recuo:' +
+        recuo +
+        '"' +
+        (i === agora ? ' class="agora"' : '') +
+        '>' +
+        texto +
+        '</li>',
+    )
     .join('') +
-  '</div>'
+  '</ol>'
+const grade = (cabeca, linhas) =>
+  '<table><thead><tr>' +
+  cabeca.map((v) => '<th>' + v + '</th>').join('') +
+  '</tr></thead><tbody>' +
+  linhas
+    .map((linha) => '<tr>' + linha.map((v) => '<td>' + v + '</td>').join('') + '</tr>')
+    .join('') +
+  '</tbody></table>'
 function tabela({ cabeca, linhas, filtros = [] }) {
   const valores = (c) => ['Todos', ...new Set(linhas.map((linha) => linha[c]))]
   const vistas = linhas.filter((linha) =>
@@ -302,250 +154,108 @@ function tabela({ cabeca, linhas, filtros = [] }) {
       .map((c, k) =>
         grupo(
           'Filtrar por ' + cabeca[c].toLowerCase(),
-          false,
-          valores(c).map((v, i) => peca('ver:' + k + ':' + i, v, s.ver[k] === i)),
+          valores(c).map((v, i) => choice('ver:' + k + ':' + i, v, s.ver[k] === i)),
         ),
       )
-      .join('') +
-    '<div class="result"><table width="100%" cellpadding="6" rules="rows"><thead><tr>' +
-    cabeca.map((v) => '<th align="left">' + v + '</th>').join('') +
-    '</tr></thead><tbody>' +
-    vistas
-      .map((linha) => '<tr>' + linha.map((v) => '<td>' + v + '</td>').join('') + '</tr>')
-      .join('') +
-    '</tbody></table></div>'
+      .join('') + grade(cabeca, vistas)
   )
 }
-/** Onde o programa chegou: a ordem errada não muda a cena. */
-function cena({ cenas, ordem }) {
-  const certas = ordem.certa.findIndex((v, j) => s.list[j] !== v)
-  return caixa([
-    linhaDe('Agora', cenas[Math.min(s.step, certas < 0 ? ordem.certa.length : certas)]),
-  ])
-}
-/** O que o teste mostrou com a resposta escolhida, uma linha por vez. */
+/** O que o teste mostra com a resposta escolhida, uma linha por vez. Antes dele, só os casos. */
 function prova({ prova: { cabeca, casos }, grupos }) {
-  const linhas = casos[s.picks.slice(0, grupos.length).join('-')]
-  return tabela({ cabeca, linhas: busy ? linhas.slice(0, s.step) : linhas })
-}
-/** O que a etapa mostra: o programa, a tabela e o desenho dela. */
-function quadroDaTela() {
-  const t = tela(),
-    // O resultado do teste toma o lugar da tabela da pergunta: é a mesma, com uma coluna a mais.
-    testou = t.prova && (busy || s.tested)
-  return (
-    (t.programa ? programa(t.programa, busy && !t.ordem ? s.step - 1 : -1) : '') +
-    (t.tabela && !testou ? tabela(t.tabela) : '') +
-    (t.desenho ? desenhos[t.desenho](s) : '') +
-    (t.cenas ? cena(t) : '') +
-    (testou ? prova(t) : '')
+  const testou = busy || s.tested
+  const linhas =
+    (testou && casos[s.picks.slice(0, grupos.length).join('-')]) || Object.values(casos)[0]
+  const vistas = !testou ? 0 : s.tested ? linhas.length : s.step
+  return grade(
+    cabeca,
+    linhas.map((linha, i) => (i < vistas ? linha : linha.map((v, c) => (c ? '…' : v)))),
   )
 }
-/** O que a pessoa toca ou escreve. */
-function pecas() {
-  const t = tela(),
-    preso = !!t.testes && s.seen.length < t.testes.itens.length
-  let html = ''
-  if (t.testes)
-    html += grupo(
-      t.testes.titulo,
-      false,
-      t.testes.itens.map((v, i) =>
-        peca('set:' + i, (s.seen.includes(i) ? '✓ ' : '') + v, s.sel === i),
-      ),
-    )
-  if (t.ordem) {
-    const { fichas, certa, recuos = [] } = t.ordem
-    html +=
-      grupo(
-        t.ordem.titulo,
-        true,
-        fichas.map((v, n) => {
-          const lugar = s.list.indexOf(n)
-          return peca('add:' + n, v, lugar >= 0, false, lugar < 0 ? '+' : lugar + 1)
-        }),
-        '<p>' + ORDENAR + '</p>',
+
+// ── Os desenhos ──
+const svg = (caixa, corpo) =>
+  '<svg class="cenario" viewBox="' + caixa + '" aria-hidden="true">' + corpo + '</svg>'
+const rect = (x, y, w, h, raio, cor) =>
+  '<rect x="' +
+  x +
+  '" y="' +
+  y +
+  '" width="' +
+  w +
+  '" height="' +
+  h +
+  '" rx="' +
+  raio +
+  '" fill="' +
+  cor +
+  '"/>'
+const bola = (x, y, raio, cor) =>
+  '<circle cx="' + x + '" cy="' + y + '" r="' + raio + '" fill="' + cor + '"/>'
+const risco = (d, cor, largura, resto = '') =>
+  '<path d="' +
+  d +
+  '" fill="none" stroke="' +
+  cor +
+  '" stroke-width="' +
+  largura +
+  '" stroke-linecap="round" stroke-linejoin="round" ' +
+  resto +
+  '/>'
+const escrito = (x, y, texto, tamanho = 22, cor = '#101b33') =>
+  '<text x="' +
+  x +
+  '" y="' +
+  y +
+  '" text-anchor="middle" font-family="Nunito, sans-serif" font-weight="900" font-size="' +
+  tamanho +
+  '" fill="' +
+  cor +
+  '">' +
+  texto +
+  '</text>'
+
+// A oficina de lado: a parede em `PAREDE`, `METRO` unidades por metro e a frente do carrinho a y
+// metros dela. Se faltou freio (y negativo), ele entra na parede, com a marca da batida.
+const PAREDE = 600,
+  METRO = 38
+const seta = (de, ate, y) =>
+  risco(
+    `M${de + 6} ${y}H${ate - 6}M${de + 14} ${y - 8}L${de + 6} ${y}L${de + 14} ${y + 8}` +
+      `M${ate - 14} ${y - 8}L${ate - 6} ${y}L${ate - 14} ${y + 8}`,
+    '#101b33',
+    4,
+  )
+function track(y, freando = false) {
+  const frente = y < 0 ? PAREDE + 22 : PAREDE - METRO * y
+  return svg(
+    '0 0 680 240',
+    rect(0, 176, 680, 32, 8, '#8f9dbd') +
+      rect(PAREDE - 2 * METRO, 176, 2 * METRO, 32, 0, '#a7ecc0') +
+      escrito(PAREDE - METRO, 231, '2 m livres', 24) +
+      risco('M18 192H500', '#dde5f0', 5, 'stroke-dasharray="30 34"') +
+      rect(PAREDE, 34, 58, 142, 5, '#e07a5f') +
+      risco(
+        'M601 62H657M601 90H657M601 118H657M601 146H657M629 36V62M615 62V90M640 90V118M615 118V146M629 146V175',
+        '#fbe3da',
+        3,
       ) +
-      programa(
-        certa.map((_, j) => [recuos[s.list[j]] ?? 0, fichas[s.list[j]] ?? '…']),
-        busy ? s.step - 1 : -1,
-      )
-  }
-  if (t.itens && t.fichas) {
-    // Uma ficha aberta por vez, e a decisão embaixo dela.
-    html +=
-      grupo(
-        t.titulo,
-        false,
-        t.itens.map((v, i) => peca('item:' + i, (s.itens[i] < 0 ? '' : '✓ ') + v, s.sel === i)),
-      ) +
-      (s.sel < 0
-        ? ''
-        : caixa([
-            ...t.fichas[s.sel].map(([nome, valor]) => linhaDe(nome, valor)),
-            grupo(
-              t.nome,
-              false,
-              t.destinos.map((v, b) => peca('pick:0:' + b, v, s.itens[s.sel] === b)),
-            ),
-          ]))
-  } else if (t.itens)
-    html += t.itens
-      .map(
-        (v, i) =>
-          '<div role="group" aria-label="' +
-          esc(v) +
-          '" class="row pick sim"><b>' +
-          v +
-          '</b><div class="row">' +
-          t.destinos
-            .map((d, b) => '<span>' + peca('mark:' + i + ':' + b, d, s.itens[i] === b) + '</span>')
-            .join('') +
-          '</div></div>',
-      )
-      .join('')
-  html += (t.campos ?? [])
-    .map((c, i) => {
-      // Uma frase pede mais espaço do que um título ou um número.
-      const entrada = c.longo
-        ? '<textarea data-campo="' + i + '" maxlength="200">' + esc(s.campos[i]) + '</textarea>'
-        : '<input data-campo="' +
-          i +
-          '" type="text" autocomplete="off" ' +
-          (c.exige ? 'maxlength="160"' : 'inputmode="decimal" size="6" maxlength="8"') +
-          ' value="' +
-          esc(s.campos[i]) +
-          '">'
-      return (
-        '<label class="row pick sim"><b>' +
-        c.nome +
-        '</b>' +
-        (c.exige ? entrada : '<span>' + entrada + '</span>') +
-        '</label>'
-      )
-    })
-    .join('')
-  return (
-    html +
-    (t.grupos ?? [])
-      .map((v, k) =>
-        grupo(
-          v.nome,
-          v.forma === 'vertical',
-          v.opcoes.map((x, b) =>
-            peca(
-              'pick:' + k + ':' + b,
-              x,
-              s.picks[k] === b,
-              preso,
-              v.forma === 'vertical' ? 'ABCD'[b] : '',
-            ),
-          ),
-        ),
-      )
-      .join('')
-  )
-}
-function mexer(go) {
-  const [acao, a, b] = go.split(':'),
-    n = Number(a),
-    k = Number(b)
-  if (acao === 'ver') s.ver[n] = k
-  else if (acao === 'add' && s.list.includes(n)) novas.mover('drop', s.list.indexOf(n))
-  else if (acao === 'mark') {
-    s.sel = n
-    novas.mover('pick', 0, k)
-  } else novas.mover(acao, n, k)
-  if (acao !== 'ver') clearMessage()
-  board()
-  $('[data-go="' + go + '"]')?.focus()
-}
-const PROGRAMAS = [
-  ['Programa da loja A', 10],
-  ['Programa da loja B', 25],
-]
-/** Os dois programas que o molde escreve, com a taxa de cada loja no lugar. */
-const criados = (taxas) =>
-  PROGRAMAS.map(([nome], i) =>
-    grupo(nome, true, [
-      programa([
-        [0, 'Leia PREÇO'],
-        [0, 'Tire ' + (taxas[i] ? esc(taxas[i]) + '%' : 'TAXA') + ' de PREÇO'],
-        [0, 'Mostre o resultado'],
-      ]),
-    ]),
-  ).join('')
-const barras = (nomes, cores) =>
-  caixa(
-    nomes.map(
-      (nome, i) =>
-        '<div>' +
-        esc(nome) +
-        '</div><div class="bar"><i style="width:' +
-        [100, 66.7][i] +
-        '%;background:' +
-        (cores ? ['#007568', '#b45024'][i] : '#557196') +
-        '"></i></div>',
-    ),
-  )
-const desenhos = {
-  /** O gráfico com cores, sem cores e como o leitor de tela o diz. */
-  barras(s) {
-    if (s.sel === 2) return caixa([linhaDe('O leitor de tela diz:', '“Barra. Barra.”')])
-    return (
-      (s.sel === 1 ? '' : caixa(['Verde é a terça. Laranja é a quarta.'])) +
-      barras(['', ''], s.sel !== 1)
-    )
-  },
-  rotulos: (s) => barras([s.campos[0] || '…', s.campos[1] || '…'], false),
-  rotulosProntos: () => barras(['Terça: 12', 'Quarta: 8'], false),
-  aviso: (s) =>
-    '<div class="flow"><h2>' +
-    (esc(s.campos[0]) || 'Título') +
-    '</h2><p>' +
-    (esc(s.campos[1]) || 'Dia e hora') +
-    '</p><small>Fonte: ' +
-    (esc(s.campos[2]) || '…') +
-    '</small></div>',
-  cartaz: (s) =>
-    '<div class="flow"><h2>Oficina de currículo</h2><p>Sábado, 14 de março, às 9h</p>' +
-    (s.sel === 1
-      ? caixa([linhaDe('No lugar da imagem:', esc(s.campos[0]) || 'Imagem sem descrição')])
-      : '<svg viewBox="0 0 480 120" role="img" aria-label="Cartaz" style="display:block;width:100%;max-width:560px">' +
-        '<rect width="480" height="120" rx="14" fill="#14586b"/>' +
-        '<text x="240" y="52" text-anchor="middle" font-size="26" font-weight="800" fill="#fff">Traga documento com foto</text>' +
-        '<text x="240" y="90" text-anchor="middle" font-size="26" font-weight="800" fill="#fff">Entrada pela rua de trás</text></svg>') +
-    '</div>',
-  moldes: (s) => criados(s.campos),
-  moldesProntos: () => criados(PROGRAMAS.map(([, taxa]) => taxa)),
-  /** O carrinho só anda quando o programa inteiro está no lugar. */
-  carrinho: (s) => track(s.tested && done ? 2 : 9),
-}
-// A oficina de lado: 40 unidades por metro, a parede em 440 e a frente do carrinho a y metros dela.
-// Se faltou freio (y negativo), o carrinho fica em cima da parede, com a marca da batida.
-function track(y) {
-  const wall = 440,
-    front = y < 0 ? wall + 16 : wall - 40 * y
-  return (
-    '<svg viewBox="0 0 480 96" aria-hidden="true" style="display:block;width:100%;max-width:560px">' +
-    '<rect x="' +
-    (wall - 80) +
-    '" y="66" width="80" height="8" fill="#7fd1c4"/>' +
-    '<text x="' +
-    (wall - 40) +
-    '" y="92" text-anchor="middle" font-size="15" font-weight="700" fill="#14586b">2 m livres</text>' +
-    '<path d="M0 66H480" stroke="#14586b" stroke-width="4"/>' +
-    '<rect x="' +
-    wall +
-    '" y="4" width="14" height="62" fill="#b45024"/>' +
-    '<g transform="translate(' +
-    (front - 58) +
-    ' 26)"><path d="M10 0H44V14H58V30H0V14H10Z" fill="#14586b"/><path d="M16 5H38V14H16Z" fill="#d9e6ee"/>' +
-    '<circle cx="14" cy="31" r="8" fill="#102d48"/><circle cx="44" cy="31" r="8" fill="#102d48"/></g>' +
-    (y < 0
-      ? '<path d="M447 18L453 32L468 28L459 41L470 53L454 52L448 65L441 52L425 54L435 41L426 28L440 32Z" fill="#ffc537" stroke="#b45024" stroke-width="3" stroke-linejoin="round"/>'
-      : '') +
-    '</svg>'
+      (freando
+        ? `<path d="M${frente} 128L${PAREDE} 104V158L${frente} 140Z" fill="#fff0c2"/>`
+        : '') +
+      `<g transform="translate(${frente - 138} 86)">` +
+      rect(16, 0, 78, 34, 5, '#f2a141') +
+      rect(46, 0, 18, 34, 0, '#ffd08a') +
+      rect(0, 30, 128, 46, 9, '#2160ee') +
+      rect(124, 42, 14, 22, 4, '#ffb700') +
+      [30, 98].map((x) => bola(x, 78, 16, '#22304d') + bola(x, 78, 6, '#dde5f0')).join('') +
+      '</g>' +
+      (y < 0
+        ? '<path class="batida" d="M604 62L612 84L636 74L626 98L650 110L624 118L630 144L608 130L588 146L590 120L564 112L588 98L578 74L600 84Z" fill="#ffc537" stroke="#b34700" stroke-width="4" stroke-linejoin="round"/>'
+        : '') +
+      (y > 0
+        ? seta(frente, PAREDE, 62) +
+          escrito(Math.min((frente + PAREDE) / 2, PAREDE - 32), 44, y + ' m', 32)
+        : ''),
   )
 }
 function trackText(y) {
@@ -554,295 +264,590 @@ function trackText(y) {
   if (y < 2) return 'Parou a ' + y + ' m da parede. O combinado é deixar 2 m.'
   return 'Parou a ' + y + ' m da parede. Os 2 m livres ficaram guardados.'
 }
-// O mostrador só responde depois da previsão: antes dela, abrir a tela já daria o número.
-function simulate() {
-  const g = games[id],
-    f = readings[g.model],
-    y = f(num)
-  $('#n').value = num
-  $('#val').textContent = num
-  $('output').textContent = previu ? fmt(y) : '?'
-  const max = Math.max(1, Math.abs(f(g.max)), Math.abs(f(g.min)))
-  $('.plot').innerHTML = !previu
-    ? ''
-    : g.model === 'robo'
-      ? track(y) + '<p>' + trackText(y) + '</p>'
-      : '<div class="bar"><i style="width:' +
-        (Math.abs(y) / max) * 100 +
+
+const PROGRAMAS = [
+  ['Programa da loja A', 10],
+  ['Programa da loja B', 25],
+]
+/** Os dois programas que o molde escreve, com a taxa de cada loja no lugar. */
+const criados = (taxas) =>
+  '<div class="dupla">' +
+  PROGRAMAS.map(
+    ([nome], i) =>
+      '<div><b>' +
+      nome +
+      '</b>' +
+      programa([
+        [0, 'Leia PREÇO'],
+        [0, 'Tire <mark>' + (taxas[i] ? esc(taxas[i]) + '%' : 'TAXA') + '</mark> de PREÇO'],
+        [0, 'Mostre o resultado'],
+      ]) +
+      '</div>',
+  ).join('') +
+  '</div>'
+const barras = (nomes, cores = ['#557196', '#557196']) =>
+  '<div class="barras">' +
+  nomes
+    .map(
+      (nome, i) =>
+        (nome ? '<span>' + esc(nome) + '</span>' : '') +
+        '<i style="width:' +
+        [100, 66.7][i] +
         '%;background:' +
-        (y < 0 ? '#b45024' : '#007568') +
-        '"></i></div>'
-  $('#pin').textContent = logs.map(([x, v]) => x + ' → ' + fmt(v)).join('  ·  ')
+        cores[i] +
+        '"></i>',
+    )
+    .join('') +
+  '</div>'
+const pessoa = (x, cor) =>
+  bola(x, 92, 15, cor) +
+  `<path d="M${x - 22} 158V136Q${x - 22} 112 ${x} 112Q${x + 22} 112 ${x + 22} 136V158Z" fill="${cor}"/>`
+/** A portaria: o portão, e a fila enquanto ela existe. */
+const portaria = (aberto, fila) =>
+  svg(
+    '0 0 520 190',
+    rect(0, 158, 520, 32, 8, '#a5b4d0') +
+      rect(300, 26, 190, 132, 8, '#dde5f0') +
+      (aberto
+        ? rect(316, 44, 158, 114, 0, '#fff') +
+          rect(306, 44, 16, 114, 3, '#2160ee') +
+          rect(468, 44, 16, 114, 3, '#2160ee')
+        : rect(316, 44, 158, 114, 0, '#2160ee') +
+          risco('M342 54V150M368 54V150M395 48V156M422 54V150M448 54V150', '#9dbcff', 6)) +
+      rect(290, 14, 210, 24, 8, '#101b33') +
+      (fila
+        ? ['#7c3aed', '#0f766e', '#c2410c'].map((cor, i) => pessoa(50 + 78 * i, cor)).join('')
+        : ''),
+  )
+const desenhos = {
+  /** O gráfico com cores, sem cores e como o leitor de tela o diz. */
+  barras() {
+    if (s.sel === 2) return linhaDe('O leitor de tela diz:', '“Barra. Barra.”')
+    return s.sel === 1
+      ? barras(['', ''])
+      : '<p class="nota">Verde é a terça. Laranja é a quarta.</p>' +
+          barras(['', ''], ['#007568', '#b45024'])
+  },
+  rotulos: () => barras([s.campos[0] || '…', s.campos[1] || '…']),
+  rotulosProntos: () => barras(['Terça: 12', 'Quarta: 8']),
+  aviso: () =>
+    '<div class="folha"><h3>' +
+    (esc(s.campos[0]) || 'Título') +
+    '</h3><p>' +
+    (esc(s.campos[1]) || 'Dia e hora') +
+    '</p><small>Fonte: ' +
+    (esc(s.campos[2]) || '…') +
+    '</small></div>',
+  cartaz: () =>
+    '<div class="folha"><h3>Oficina de currículo</h3><p>Sábado, 14 de março, às 9h</p>' +
+    (s.sel === 1
+      ? linhaDe('No lugar da imagem:', esc(s.campos[0]) || 'Imagem sem descrição')
+      : svg(
+          '0 0 480 120',
+          rect(0, 0, 480, 120, 14, '#1d3f91') +
+            escrito(240, 52, 'Traga documento com foto', 28, '#fff') +
+            escrito(240, 92, 'Entrada pela rua de trás', 28, '#fff'),
+        ).replace('aria-hidden="true"', 'role="img" aria-label="Cartaz"')) +
+    '</div>',
+  moldes: () => criados(s.campos),
+  moldesProntos: () => criados(PROGRAMAS.map(([, taxa]) => taxa)),
+  /** O carrinho só anda quando o programa inteiro está no lugar. */
+  carrinho: () => track(s.tested && tela().ordem.certa.every((v, i) => s.list[i] === v) ? 2 : 9),
 }
-/** O recado embaixo da pergunta. `lidos` é o que a voz fala, quando a tela mostra de outro jeito. */
-function message(texto, tipo = '', lidos = texto) {
-  const feedback = $('#feedback')
-  recado = [].concat(lidos)
-  feedback.style.visibility = ''
-  feedback.className = tipo === 'certa' ? 'yes' : 'info'
-  if (tipo) feedback.setAttribute('data-resposta', tipo)
-  else feedback.removeAttribute('data-resposta')
-  feedback.textContent = fala.escrito(texto)
-  feedback.scrollIntoView?.({ block: 'nearest' })
+/** Onde o programa chegou: a ordem errada não muda a cena. */
+function chegada({ cenas, ordem }) {
+  const errada = ordem.certa.findIndex((v, j) => s.list[j] !== v)
+  const ate = Math.min(s.step, errada < 0 ? ordem.certa.length : errada)
+  return portaria(ate === 1 || ate === 2, ate < 2) + linhaDe('Agora', cenas[ate])
 }
-// O recado fala da escolha conferida: mexeu nela, ele sai. O lugar dele fica, para o botão que
-// está sendo tocado não fugir do dedo.
-function clearMessage() {
-  recado = []
-  $('#feedback').style.visibility = 'hidden'
-  $('#feedback').removeAttribute('data-resposta')
+
+// ── Simular: a pessoa muda um valor, prevê e compara ──
+const conta = (n) => contas[games[id].model](n)
+/** O gráfico das comparações guardadas e do valor de agora, que só aparece depois da previsão. */
+function colunas({ min, max }) {
+  const pontas = [conta(min), conta(max)],
+    acima = Math.max(0, ...pontas),
+    abaixo = Math.max(0, -Math.min(...pontas)),
+    parte = (y) => (Math.abs(y) / (acima + abaixo)) * 100
+  const coluna = (n, agora) => {
+    const vista = !agora || s.previu,
+      y = vista ? conta(n) : acima * 0.6
+    return (
+      '<div class="coluna' +
+      (agora ? ' agora' : '') +
+      (vista ? '' : ' escondida') +
+      (y < 0 ? ' negativa' : '') +
+      '"><i style="height:' +
+      Math.max(2, parte(y)) +
+      '%"><span>' +
+      (vista ? numero(y) : '?') +
+      '</span></i><b>' +
+      n +
+      '</b></div>'
+    )
+  }
+  return (
+    '<div class="colunas" aria-hidden="true" style="--zero:' +
+    parte(abaixo) +
+    '%">' +
+    s.logs.map((n) => coluna(n, false)).join('') +
+    coluna(s.num, true) +
+    '</div>'
+  )
 }
-/** O próximo passo, sem dar a resposta. */
-const tip = (g) => tela()?.dica ?? [g.hint, g.formula, g.clue][r]
-/** O que ainda falta antes de conferir. */
-function falta(g) {
-  if (tela()) return novas.pronta() ? '' : novas.falta()
-  if (r === 0 && seq.length < 3)
-    return ['Faltam três passos.', 'Faltam dois passos.', 'Falta um passo.'][seq.length]
-  if (r === 1 && !mexeu) return ['Falta ajustar:', g.param]
-  return r === 2 && choice < 0 ? 'Falta escolher uma resposta.' : ''
+function mostraSimulacao(jogo) {
+  if (jogo.model !== 'robo')
+    return (
+      (jogo.quadro?.[r] ?? []).map(([nome, valor]) => linhaDe(nome, valor)).join('') + colunas(jogo)
+    )
+  const y = conta(s.num)
+  return s.previu ? track(y) + '<p class="nota">' + trackText(y) + '</p>' : track(s.num, true)
 }
-/** O engano, sem o caminho. O segundo erro igual traz a dica e o terceiro, o exemplo. */
-function engano(g) {
-  const i = seq.findIndex((v, n) => v !== g.sequence[n])
-  const texto = [
-    ['Este passo veio cedo demais:', g.order[seq[i]]],
-    num < g.target ? g.low : g.high,
-    g.replies[choice],
-  ][r]
-  return fala.engano(id + '.' + r, texto, tip(g), g.exemplos[r])
+function simulacao() {
+  const jogo = games[id]
+  return (
+    carta(
+      'board',
+      (jogo.model === 'robo' ? '' : '<b class="titulo">' + jogo.out + '</b>') +
+        '<div class="mostra">' +
+        mostraSimulacao(jogo) +
+        '</div>',
+    ) +
+    carta(
+      'controls',
+      '<div class="ajuste" role="group" aria-label="' +
+        esc(jogo.param) +
+        '"><b id="param">' +
+        jogo.param +
+        '</b>' +
+        btn('less', 'Diminuir', icon('minus'), '', s.num === jogo.min) +
+        '<strong id="valor">' +
+        s.num +
+        '</strong>' +
+        btn('more', 'Aumentar', icon('plus'), '', s.num === jogo.max) +
+        '<input type="range" id="regua" aria-labelledby="param" min="' +
+        jogo.min +
+        '" max="' +
+        jogo.max +
+        '" value="' +
+        s.num +
+        '"></div><div class="dado resultado"><span>' +
+        jogo.out +
+        '</span><output for="regua">' +
+        (s.previu ? numero(conta(s.num)) : '?') +
+        '</output></div>' +
+        (s.logs.length
+          ? '<b class="titulo">Comparações guardadas</b>' +
+            grade(
+              [jogo.param, jogo.out],
+              s.logs.map((n) => [n, numero(conta(n))]),
+            )
+          : '') +
+        tool('pin', 'Guardar comparação', 'plus', 'step'),
+    )
+  )
 }
-/** A pergunta, as alternativas e o recado. */
-function narration(g) {
+function ajustar(n) {
+  const { min, max } = games[id]
+  s.num = Math.min(max, Math.max(min, n))
+  s.mexeu = true
+}
+
+// ── O palco ──
+/** O que a rodada mostra: o programa, a tabela, o desenho e o resultado do teste. */
+function quadro(t) {
+  const testou = t.prova && (busy || s.tested)
+  return (
+    (t.programa ? programa(t.programa, rodando() ? s.step - 1 : -1) : '') +
+    // O resultado do teste toma o lugar da tabela da pergunta: é a mesma, com uma coluna a mais.
+    (t.tabela && !testou ? tabela(t.tabela) : '') +
+    (t.desenho ? desenhos[t.desenho]() : '') +
+    (t.cenas ? chegada(t) : '') +
+    (t.prova && (testou || !t.tabela) ? prova(t) : '')
+  )
+}
+/** Os lugares do programa, na ordem em que ele roda. */
+const lugares = ({ titulo, fichas, certa, recuos = [] }) =>
+  '<div class="sub"><b>' +
+  titulo +
+  '</b><span>' +
+  s.list.filter((n) => n != null).length +
+  ' de ' +
+  certa.length +
+  '</span></div><div class="lugares">' +
+  certa
+    .map((_, j) => {
+      const n = s.list[j],
+        comando = 'drop:' + j
+      return btn(
+        comando,
+        n == null ? 'Posição ' + (j + 1) : 'Retirar ' + fichas[n],
+        '<b>' +
+          (j + 1) +
+          '</b><span>' +
+          (fichas[n] ?? '…') +
+          '</span>' +
+          (n == null ? '' : icon('x')),
+        'slot ' +
+          (n == null ? 'empty' : 'filled') +
+          (bad === comando ? ' bad' : '') +
+          (rodando() && s.step === j + 1 ? ' agora' : ''),
+        n == null,
+        'style="--recuo:' + (recuos[n] ?? 0) + '"',
+      )
+    })
+    .join('') +
+  '</div>'
+const passosDe = ({ fichas }) =>
+  '<p class="nota">' +
+  ORDENAR +
+  '</p><div class="pilha">' +
+  fichas
+    .map((v, n) => {
+      const lugar = s.list.indexOf(n)
+      return btn(
+        'add:' + n,
+        v,
+        (lugar < 0 ? icon('plus') : '<b class="vez">' + (lugar + 1) + '</b>') +
+          '<span>' +
+          v +
+          '</span>',
+        lugar < 0 ? '' : 'used',
+        false,
+        'aria-pressed="' + (lugar >= 0) + '"',
+      )
+    })
+    .join('') +
+  '</div>'
+/** Com mais de três destinos, ou com uma ficha para ler, a pessoa abre um item de cada vez. */
+const umPorVez = (t) => !!t.fichas || t.destinos?.length > 3
+const itensAbertos = ({ titulo, itens, destinos }) =>
+  (titulo ? '<b class="titulo">' + titulo + '</b>' : '') +
+  '<div class="pilha">' +
+  itens
+    .map((nome, i) => {
+      const destino = destinos[s.itens[i]]
+      return btn(
+        'item:' + i,
+        nome + (destino ? ' · ' + destino : ''),
+        '<span>' + nome + '</span>' + (destino ? '<b class="destino">' + destino + '</b>' : ''),
+        (s.sel === i ? 'on' : '') + (bad === 'item:' + i ? ' bad' : ''),
+        false,
+        'aria-pressed="' + (s.sel === i) + '" data-voice="' + esc(nome) + '"',
+      )
+    })
+    .join('') +
+  '</div>'
+const itemAberto = (t) =>
+  (t.fichas?.[s.sel] ?? []).map(([nome, valor]) => linhaDe(nome, valor)).join('') +
+  grupo(
+    t.nome ?? t.itens[s.sel],
+    t.destinos.map((v, b) => choice('pick:0:' + b, v, s.itens[s.sel] === b)),
+    true,
+  )
+const itensEmLinha = ({ itens, destinos }) =>
+  '<div class="linhas">' +
+  itens
+    .map((nome, i) =>
+      grupo(
+        nome,
+        destinos.map((v, b) => {
+          const marcado = s.itens[i] === b
+          return choice(
+            'mark:' + i + ':' + b,
+            v,
+            marcado,
+            marcado && bad === 'item:' + i ? 'bad' : '',
+          )
+        }),
+      ),
+    )
+    .join('') +
+  '</div>'
+function umCampo({ nome, exige, longo }, i) {
+  const parado = s.won || busy || pending ? ' disabled' : '',
+    comum = 'data-campo="' + i + '" autocomplete="off"' + parado
+  return (
+    '<label class="campo' +
+    (exige ? ' texto' : '') +
+    (bad === 'write:' + i ? ' errado' : '') +
+    '"><b>' +
+    nome +
+    '</b>' +
+    (longo
+      ? '<textarea ' + comum + ' rows="3" maxlength="200">' + esc(s.campos[i]) + '</textarea>'
+      : '<input type="text" ' +
+        comum +
+        (exige ? ' maxlength="160"' : ' inputmode="decimal" maxlength="8"') +
+        ' value="' +
+        esc(s.campos[i]) +
+        '">') +
+    '</label>'
+  )
+}
+/** O que a pessoa toca ou escreve, em blocos: a tela sem quadro põe um em cada carta. */
+function pecas(t) {
+  const preso = !!t.testes && s.seen.length < t.testes.itens.length
+  return [
+    t.testes &&
+      grupo(
+        t.testes.titulo,
+        t.testes.itens.map((nome, i) =>
+          choice(
+            'set:' + i,
+            nome,
+            s.sel === i,
+            '',
+            false,
+            (s.seen.includes(i) ? icon('check') : '') + nome,
+          ),
+        ),
+      ),
+    t.ordem && passosDe(t.ordem),
+    t.itens && (umPorVez(t) ? itemAberto(t) : itensEmLinha(t)),
+    t.campos?.map(umCampo).join(''),
+    ...(t.grupos ?? []).map(({ nome, opcoes, forma }, k) =>
+      grupo(
+        nome,
+        opcoes.map((v, b) => choice('pick:' + k + ':' + b, v, s.picks[k] === b, '', preso)),
+        forma === 'vertical',
+      ),
+    ),
+  ].filter(Boolean)
+}
+/** O que muda enquanto a pessoa escreve ou arrasta, sem refazer a peça que está na mão dela. */
+const mostra = () => (tela().simular ? mostraSimulacao(games[id]) : quadro(tela()))
+function scene() {
   const t = tela()
-  if (t)
-    return fala.ler(
-      [prompt(g), ...(t.programa ?? []).map((linha) => linha[1]), t.tabela?.linhas ?? []],
-      done ? [] : fala.opcoes($('.board')),
-      recado,
+  if (t.simular) return simulacao()
+  const blocos = pecas(t),
+    aVista = quadro(t),
+    montagem = t.ordem ? lugares(t.ordem) : t.itens && umPorVez(t) ? itensAbertos(t) : ''
+  if (aVista || montagem)
+    return (
+      carta('board', (aVista && '<div class="mostra">' + aVista + '</div>') + montagem) +
+      carta('controls', blocos.join(''))
     )
-  const escolhas = done ? [] : [[ORDENAR, g.order], g.param, g.choices][r]
-  const dados = (g.quadro?.[r] ?? []).map((linha) => linha.join(', '))
-  return fala.ler([prompt(g), ...dados], escolhas, recado)
+  const [primeiro, ...outros] = blocos
+  return outros.length
+    ? carta('board', primeiro) + carta('controls', outros.join(''))
+    : carta('board so', primeiro)
 }
-function advance() {
-  const g = games[id]
-  done = true
-  busy = false
-  const fim = r === 2 ? 'Atividade concluída.' : 'Etapa concluída.'
-  fala.acertou()
-  if (tela()) {
-    message([fim, tela().fim], 'certa')
-    board()
-  } else {
-    const passos = g.sequence.map((i) => g.order[i])
-    message([fim, [passos.join(' → '), g.done, g.why][r]], 'certa', [
-      fim,
-      ...[passos, [g.done], [g.why]][r],
-    ])
-    if (r === 1) {
-      previu = true
-      simulate()
+
+// ── As jogadas ──
+const ready = () => (tela().simular ? s.mexeu : novas.pronta())
+const falta = () => (tela().simular ? ['Falta ajustar:', games[id].param] : novas.falta())
+function move(k, a, b) {
+  if (k === 'less' || k === 'more') return ajustar(s.num + (k === 'less' ? -1 : 1))
+  if (k === 'pin') {
+    if (s.previu) {
+      s.logs = [...s.logs, s.num].slice(-3)
+      return false
     }
+    say = 'Primeiro faça a sua previsão e toque em Conferir.'
+    tone = 'info'
+    return true
   }
-  $('.board').inert = true
-  const ajudas = $('.board ~ .options')
-  ajudas.innerHTML = ouvir()
-  ajudas.hidden = !initial.narracao
-  const next = proxima()
-  $('#go').innerHTML =
-    button(
-      'next',
-      r < 2 ? phases()[r + 1] + ' →' : next < 0 ? 'Ver resultados' : 'Próxima atividade →',
-      'primary',
-    ) + button('retry', 'Testar de novo', 'sub')
-  $('#feedback').focus()
-  // O recado continua à vista, e o botão que segue também.
-  $('#go').scrollIntoView?.({ block: 'nearest' })
-}
-/** O engano de uma etapa do roteiro: o que aconteceu, depois a dica e, por fim, o exemplo. */
-function fail(texto) {
-  const g = games[id]
-  helped = true
-  board()
-  message(fala.engano(id + '.' + r, texto, tip(g), g.exemplos[r]), 'quase')
-  $('#feedback').focus()
-}
-function win() {
-  if (stars[id] > r) return advance()
-  entregar(novas.responder(id, r, s))
-}
-function entregar(answer) {
-  busy = true
-  $('#go').innerHTML = button('check', 'Salvando…', 'primary', 'disabled')
-  send({ type: 'submit', game: id, round: r, answer, helped })
-}
-/** O programa anda um passo por vez: a tela mostra cada um antes da resposta. */
-async function animate(passo, quantos, fim, ritmo) {
-  const vez = ++gen
-  busy = true
-  clearMessage()
-  for (let i = 0; i < quantos; i++) {
-    passo(i)
-    board()
-    await new Promise((ok) =>
-      setTimeout(ok, matchMedia('(prefers-reduced-motion: reduce)').matches ? 65 : ritmo),
-    )
-    if (vez !== gen) return
-  }
-  busy = false
-  fim()
+  if (k === 'ver') s.ver[a] = b
+  else if (k === 'add' && s.list.includes(a)) novas.mover('drop', s.list.indexOf(a))
+  else if (k === 'mark') {
+    s.sel = a
+    novas.mover('pick', 0, b)
+  } else novas.mover(k, a, b)
 }
 function check() {
-  const g = games[id]
-  if (falta(g)) return message(falta(g))
-  if (tela()) return novas.conferir()
-  const answer = [seq.map((i) => 's' + i), String(num), 'c' + choice][r]
-  const pass = [
-    seq.length === 3 && seq.every((v, i) => v === g.sequence[i]),
-    num === g.target,
-    choice === g.correct,
-  ][r]
-  if (!pass) {
-    helped = true
-    if (r === 1) {
-      previu = true
-      simulate()
-    }
-    message(engano(g), 'quase')
-    $('#feedback').focus()
-    return
-  }
-  if (stars[id] > r) {
-    advance()
-    return
-  }
-  entregar(answer)
+  if (!tela().simular) return novas.conferir()
+  const { target, low, high } = games[id]
+  s.previu = true
+  persist()
+  if (s.num === target) win()
+  else fail(s.num < target ? low : high)
 }
-main.oninput = (e) => {
-  const campo = e.target.dataset?.campo
-  if (campo !== undefined && !done && !busy) {
-    // Só o quadro muda: refazer a etapa inteira tiraria o cursor de quem está escrevendo.
-    novas.mover('write', Number(campo), e.target.value)
-    clearMessage()
-    $('#quadro').innerHTML = quadroDaTela()
-  }
-  if (e.target.id === 'n' && !done && !busy) {
-    num = Number(e.target.value)
-    mexeu = true
-    clearMessage()
-    simulate()
-  }
-}
-main.onkeydown = (e) => {
-  if (e.key !== 'Enter' || e.target.tagName !== 'INPUT' || done || busy) return
-  if (e.target.dataset.campo === undefined) return
-  e.preventDefault()
-  check()
-}
-main.onclick = (e) => {
-  const alvo = e.target.closest('button')?.dataset
-  const a = alvo?.action
-  if (alvo?.go && !busy && !done) return mexer(alvo.go)
-  if (!a || busy) return
-  const g = games[id]
-  if (a === 'exit') send({ type: 'exit' })
-  else if (a === 'map') map()
-  else if (a === 'notes') {
-    const dialog = document.querySelector('dialog')
-    dialog.innerHTML =
-      '<h2>Meu registro</h2><p>Escreva uma decisão que você mudaria. Não inclua dados pessoais. O texto fica nesta aba até você sair.</p><textarea aria-label="Reflexão" maxlength="2000"></textarea><div class="options">' +
-      button('save', 'Baixar texto', 'primary') +
-      button('close', 'Fechar', 'sub') +
-      '</div>'
-    const note = dialog.querySelector('textarea')
-    note.value = main.note || ''
-    note.oninput = () => {
-      main.note = note.value
-    }
-    dialog.onclick = (evt) => {
-      if (evt.target.dataset.action === 'save')
-        send({
-          type: 'diario',
-          text:
-            title +
-            '\n' +
-            ordem
-              .map((i) => [games[i], i])
-              .map(([g, i]) => g.title + ' · ' + stars[i] + '/3')
-              .join('\n') +
-            '\n' +
-            note.value,
-        })
-      if (evt.target.dataset.action === 'close') dialog.close()
-    }
-    dialog.showModal()
-  } else if (a.startsWith('open')) {
-    const i = Number(a.slice(4))
-    begin(i, stars[i] % 3)
-  } else if (a === 'next') {
-    send({ type: 'stopNarration' })
-    if (r < 2) begin(id, r + 1)
-    else {
-      const n = proxima()
-      if (n < 0) map()
-      else begin(n, stars[n])
-    }
-  } else if (a === 'retry' || a === 'reset') {
-    const old = helped
-    begin(id, r)
-    helped = old
-  } else if (a === 'hear') {
-    if (e.target.textContent === 'Parar') {
-      send({ type: 'stopNarration' })
-      e.target.textContent = 'Ouvir'
-    } else {
-      send({ type: 'narrate', texts: narration(g), id: ++voiceId })
-      e.target.textContent = 'Parar'
-    }
-  } else if (a === 'hint') {
-    helped = true
-    message(tip(g), 'dica')
-  } else if (a === 'exemplo') {
-    helped = true
-    message(g.exemplos[r], 'dica')
-  } else if (a === 'check') check()
-  else if (a === 'less' || a === 'more') {
-    num = Math.min(g.max, Math.max(g.min, num + (a === 'less' ? -1 : 1)))
-    mexeu = true
-    clearMessage()
-    simulate()
-  } else if (a === 'pin') {
-    if (!previu) return message('Primeiro faça a sua previsão e toque em Conferir.')
-    logs.push([num, readings[g.model](num)])
-    if (logs.length > 3) logs.shift()
-    simulate()
-  } else if (a.startsWith('step') || a.startsWith('pick')) {
-    const i = Number(a.at(-1))
-    if (r === 0) {
-      if (seq.includes(i)) seq.splice(seq.indexOf(i), 1)
-      else seq.push(i)
-    } else choice = i
-    clearMessage()
-    board()
-    $('[data-action="' + a + '"]').focus()
-  }
-}
-port.onmessage = ({ data }) => {
-  if (data.type === 'voice' && data.id === voiceId && $('[data-action="hear"]'))
-    $('[data-action="hear"]').textContent = 'Ouvir'
-  if (!busy || data.game !== id || data.round !== r) return
-  busy = false
-  if (data.saved) {
-    stars[id] = Math.max(stars[id], r + 1)
-    advance()
+/** A peça na mão da pessoa: escrever ou arrastar, do começo ao fim, é um passo só do Desfazer. */
+let naMao = null
+root.addEventListener('input', ({ target }) => {
+  const { campo } = target.dataset
+  if (campo === undefined && target.id !== 'regua') return
+  if (naMao !== target) passos.push(JSON.stringify(s))
+  naMao = target
+  aviso = null
+  tone = bad = ''
+  say = row()[1]
+  if (campo === undefined) {
+    ajustar(+target.value)
+    const { min, max } = games[id]
+    palco.querySelector('#valor').textContent = s.num
+    palco.querySelector('output').textContent = s.previu ? numero(conta(s.num)) : '?'
+    palco.querySelector('[data-go=less]').disabled = s.num === min
+    palco.querySelector('[data-go=more]').disabled = s.num === max
   } else {
-    message(
-      data.invalid
-        ? 'A atividade mudou. Volte à trilha e abra a versão atual.'
-        : 'A confirmação não chegou. Confira de novo para salvar sua etapa.',
-    )
-    board()
+    novas.mover('write', +campo, target.value)
+    target.closest('.campo').classList.remove('errado')
   }
+  const quadroDeAgora = palco.querySelector('.mostra')
+  if (quadroDeAgora) quadroDeAgora.innerHTML = mostra()
+  persist()
+  pintar()
+})
+root.addEventListener('change', () => {
+  naMao = null
+})
+root.addEventListener('keydown', (e) => {
+  if (e.key !== 'Enter' || e.target.tagName !== 'INPUT' || !e.target.dataset.campo) return
+  e.preventDefault()
+  act('check')
+})
+
+// ── Meu registro ──
+const ESTRELAS = [
+  'Nenhuma estrela ainda.',
+  'Uma estrela até agora.',
+  'Duas estrelas até agora.',
+  'Três estrelas.',
+]
+const treino = ({ treina, bncc }) => [
+  { titulo: 'O que você treina', texto: treina, icone: 'aprender', cor: 'roxo' },
+  {
+    titulo: 'Habilidades',
+    texto: new Intl.ListFormat('pt-BR').format(bncc),
+    icone: 'caderno',
+    cor: 'cinza',
+  },
+]
+const doMapa = () => nivel.ordem().map((i) => ({ ...games[i], estrelas: data.stars[i] }))
+const ondeEstou = (titulo, texto) => ({ titulo, texto, icone: 'mapa', cor: 'azul' })
+function deOndeEstou() {
+  if (id >= 0) {
+    const rodada = fim ? '' : 'Rodada ' + (r + 1) + ' de 3, ' + row()[0] + '. '
+    return [
+      {
+        linhas: [ondeEstou('Neste jogo', rodada + ESTRELAS[data.stars[id]]), ...treino(games[id])],
+      },
+    ]
+  }
+  const total = data.stars.reduce((a, b) => a + b, 0)
+  return [
+    { linhas: [ondeEstou('Neste mapa', total + ' de ' + games.length * 3 + ' estrelas.')] },
+    {
+      recolhido: 'O que cada parada treina',
+      dentro: doMapa().map((jogo, i) => ({
+        recolhido: `${i + 1}. ${jogo.title}: ${jogo.estrelas} de 3 estrelas`,
+        dentro: [{ linhas: treino(jogo) }],
+      })),
+    },
+  ]
 }
-map()
+const meuRegistro = () => ({
+  titulo: 'Meu registro',
+  simbolo: { icone: 'projeto', cor: 'roxo' },
+  conteudo: [
+    ...deOndeEstou(),
+    {
+      campo: {
+        nome: 'decisao',
+        rotulo: 'Escreva uma decisão que você mudaria',
+        valor: data.nota,
+        liga: { 'data-nota': 'nota' },
+      },
+      ate: 2000,
+    },
+    { texto: 'Não inclua dados pessoais. O texto fica aqui até você sair.', discreto: true },
+    {
+      botoes: [
+        {
+          nome: 'Baixar texto',
+          papel: 'outro',
+          icone: 'baixar',
+          liga: { 'data-go': 'baixarRegistro' },
+        },
+      ],
+    },
+  ],
+})
+function baixarRegistro() {
+  const linhas = doMapa().map(({ title, estrelas }) => title + ' · ' + estrelas + '/3')
+  port.postMessage({ type: 'diario', text: [roteiro.title, ...linhas, data.nota].join('\n') })
+}
+
+// ── O que este nível diz à tela ──
+const LUGARES = {
+  vagas: 'sala',
+  cadastro: 'sala',
+  contato: 'atelie',
+  comunicado: 'praca',
+  acesso: 'atelie',
+  pausa: 'sala',
+  arquivo: 'sala',
+  portaria: 'praca',
+  caixa: 'feira',
+  formatos: 'atelie',
+  troco: 'feira',
+  golpe: 'sala',
+  custo: 'lab',
+  rede: 'lab',
+  previsao: 'lab',
+  automatizar: 'oficina',
+  planejar: 'praca',
+  publicar: 'cinema',
+  profissoes: 'praca',
+  aviso: 'atelie',
+  sono: 'sala',
+  gerador: 'lab',
+  limites: 'lab',
+  robo: 'oficina',
+  replica: 'lab',
+  triagem: 'sala',
+  projeto: 'atelie',
+}
+Object.assign(nivel, {
+  registro: true,
+  diario: false,
+  ordem: () => roteiro.mapa ?? games.map((_, i) => i),
+  lugar: () => LUGARES[games[id].slug],
+  acao() {
+    const nome = tela().simular ? 'Conferir' : novas.acao()
+    return {
+      nome,
+      icone: /^Testar/.test(nome) ? 'play' : /internet/.test(nome) ? 'wifi-off' : 'check',
+    }
+  },
+  testando: () => row()[1],
+  aoAbrir() {
+    const t = tela()
+    if (t.simular) s = { num: games[id].min, mexeu: false, previu: false, logs: [], ...s }
+    if (t.itens && umPorVez(t)) s.sel = Math.max(0, s.sel)
+    if (t.tabela?.filtros) s.ver ??= t.tabela.filtros.map(() => 0)
+    naMao = null
+  },
+  aoErrar() {
+    s.helped = true
+  },
+  /** As rodadas de forma fixa vão à conta com as respostas que o manifesto já tinha. */
+  responder() {
+    if (roteiro.games[id].telas?.[r]) return novas.responder(id, r, s)
+    return [s.list.map((n) => 's' + n), String(s.num), 'c' + s.picks[0]][r]
+  },
+  leitura: () => [
+    (tela().programa ?? []).map(([, texto]) => texto),
+    tela().tabela?.linhas ?? games[id].quadro?.[r] ?? [],
+  ],
+  festa: () => [games[id].treina, games[id].why],
+  carta: () => [
+    { titulo: 'O que você treinou' },
+    { texto: games[id].treina },
+    { texto: games[id].why },
+    {
+      botoes: [
+        { nome: 'Meu registro', papel: 'outro', icone: 'projeto', liga: { 'data-go': 'adult' } },
+      ],
+    },
+  ],
+  naJanela(k) {
+    if (k !== 'baixarRegistro') return false
+    baixarRegistro()
+    return true
+  },
+})
+janelas.adult = meuRegistro
+
+comecar()

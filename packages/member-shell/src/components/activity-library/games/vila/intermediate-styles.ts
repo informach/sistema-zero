@@ -33,7 +33,7 @@ export const intermediateStyles = `.trade .bench,.ledger .bench,.freight .bench,
 .demotable .person,.demotable .entry{font-size:.94em;padding:.85em}
 .demotable[data-frame="1"]:is(.trade,.proof,.freight,.file,.offer) [data-a="act:1"]{outline:.24em solid #ed9a00;outline-offset:2px}
 .demotable.trade[data-frame="0"] [data-a="act:0"]{outline:.24em solid #ed9a00;outline-offset:2px}
-@media(max-width:1100px){.stepnote{max-width:24em}.playing .table .evidence .choice{font-size:1.14em}.gamebrand small{font-size:calc(.96 * var(--unit))}}
+@media(max-width:1100px){.stepnote{max-width:24em}.playing .table .evidence .choice{font-size:1.14em}}
 @media(min-width:601px) and (max-width:800px){.playing .table.trade .bench{gap:1em}.playing .trade .person{padding:.8em;min-width:12em}.playing .table .tile.case{width:21em}.playing .topline{justify-content:space-evenly}.playing .stepnote{order:4;max-width:95%;flex-basis:100%;justify-content:center}.playing .table .choice{font-size:1.23em}}
 @media(max-width:600px){
  .table .tile.case{min-width:0;width:46%;padding:.56em;min-height:11.8em}
@@ -49,10 +49,7 @@ export const intermediateStyles = `.trade .bench,.ledger .bench,.freight .bench,
  .playing .table .choice{font-size:1.1em}.playing .table .tick{width:1.79em;height:1.79em}
  .playing .response{gap:.43em}.playing .tools{flex-wrap:wrap}
  .table .evidence .choice{min-width:45%}
- .gamebrand small{font-size:calc(.85 * var(--unit))}
 }
-
-
 .lens{background:#ffdd70;box-shadow:0 .33em #ce8b21;color:#633b00;flex-direction:column;min-width:6.4em}
 .lens svg,.traveller svg{width:2.5em;height:2.5em;stroke-width:2.5}
 .traveller svg{color:#1447c4;background:white;border-radius:50%;padding:.4em;box-shadow:0 2px 6px #19294333}
@@ -70,7 +67,6 @@ export const intermediateStyles = `.trade .bench,.ledger .bench,.freight .bench,
  .playing .topline>.row,.playing .topline>.flag{flex-shrink:0}
  .win{padding:calc(1.48 * var(--unit));gap:calc(.8 * var(--unit))}
  .win .receipt{padding:calc(1.15 * var(--unit)) calc(2.1 * var(--unit))}
- .win .bubble{font-size:calc(1.36 * var(--unit))}
  .playing .bench{min-height:15.4em}
  .playing .table.proof .case,.playing .table.file .case{width:23.7em}
 }
@@ -105,7 +101,6 @@ export const intermediateStyles = `.trade .bench,.ledger .bench,.freight .bench,
  .playing .ledger .entry .row{flex-wrap:nowrap}
  .playing .ledger .entry b{font-size:1.28em}
 }
-
 @media(min-width:801px){
  .demotable.grow .growth .col .coins img{width:1.13em}
  .demotable.grow .growth .col .coins{max-width:7em}
@@ -114,7 +109,6 @@ export const intermediateStyles = `.trade .bench,.ledger .bench,.freight .bench,
  .income .tile{gap:.48em}
  .playing .income .topline .coins img{width:1.46em}
  .playing .topline .stepnote{line-height:1.04}
- .playing .table .topline .minibtn{white-space:nowrap}
 }
 @media (min-width:801px) and (max-height:780px){
  .playing .bench{min-height:14em}
@@ -140,8 +134,6 @@ export const intermediateStyles = `.trade .bench,.ledger .bench,.freight .bench,
  .playing .table .choice{min-height:44px}
  .playing .tools .primary{min-height:48px}
 }
-
-
 .training{font:800 calc(1.12 * var(--unit))/1.15 var(--display);color:#195093;padding:.55em .8em;background:#e2efff;border-radius:2em}
 .tutorial .between h2{margin:0}
 .tutorial .between{gap:.6em}
@@ -182,7 +174,6 @@ export const intermediateStyles = `.trade .bench,.ledger .bench,.freight .bench,
 .playing .response.compare{gap:.9em;background:#eaf1ff}
 .playing .compare .row{flex-wrap:nowrap}
 .playing .compare button{min-height:44px}
-.playing .table .topline .proofnote{font-size:1.15em}
 .table .topline .stepnote{line-height:1.12}
 .playing .table .tile.stall{overflow:hidden}
 .tile.stall .awning{border-radius:1em 1em 0 0}
@@ -206,10 +197,6 @@ export const intermediateStyles = `.trade .bench,.ledger .bench,.freight .bench,
  .tutorial .between h2{margin:0}
  .tutorial .between button{min-height:42px}
  .tutorial .screen{min-height:calc(13 * var(--unit))}
- .intro .story{padding:calc(2.3 * var(--unit)) calc(.8 * var(--unit)) calc(.7 * var(--unit));gap:calc(.3 * var(--unit))}
- .intro .story .bubble{padding:calc(.55 * var(--unit)) calc(.85 * var(--unit));min-height:calc(2.7 * var(--unit))}
- .intro .story h2{font-size:calc(1.48 * var(--unit))}
- .intro .tutorial{gap:calc(.64 * var(--unit));padding:calc(.7 * var(--unit))}
  .playing .bench .case .fact{font-size:1.18em}
  .playing .table .plate{padding:.52em .72em;max-width:47%}
  .playing .match .bench>.col>.row:first-child{width:100%}
@@ -221,7 +208,6 @@ export const intermediateStyles = `.trade .bench,.ledger .bench,.freight .bench,
  .playing .table.match .bench b{font-size:1.24em}
  .playing .table.match .bench>.col>.row>.tile img{max-width:4.3em}
  .playing .table .topline{gap:.5em}
- .playing .table .topline .proofnote{font-size:1.1em}
  .playing .table .trail{gap:.3em}
  .playing .table .trail span{flex-direction:column;gap:.16em}
  .playing .table.parts .slip{min-width:0;width:21%;padding:.6em .3em}
@@ -243,8 +229,6 @@ export const intermediateStyles = `.trade .bench,.ledger .bench,.freight .bench,
  .playing .table .evidence .choice{max-width:48%;padding:.4em .5em}
  .playing .table .evidence .flag{max-width:11em}
 }
-
-
 .yearsline{display:flex;gap:.35em}
 .yearsline .flag{font-size:1.15em;min-width:2em;padding:.32em;border-radius:.58em}
 dialog .pophead{margin-bottom:calc(.8 * var(--unit))}
@@ -293,8 +277,6 @@ dialog.fact h2{line-height:1.12}
  .tutorial .demotable.proof .lens{padding:.25em .75em}
  .tutorial .demotable.proof .lens svg{width:1.3em;height:1.3em}
 }
-
-
 dialog.fact{max-width:min(94vw,calc(48 * var(--unit)))}
 dialog.fact .pophead{position:sticky;top:0;pointer-events:none}
 dialog.fact .pophead button{pointer-events:auto}
@@ -317,15 +299,7 @@ dialog.fact .note p{font-size:calc(1.36 * var(--unit))}
  .playing .offer .bench>.col{gap:.42em}
  .playing .table.offer .bench .tile{padding:.46em;min-height:9em}
  .playing .table.offer .entry{padding:.3em}
- .side .mapfoot{display:flex;flex-wrap:nowrap}
- .side .mapfoot .mainbtn{min-height:44px}
- .side .mapfoot .pager button{height:44px}
- .side .mapfoot .pager{gap:calc(.35 * var(--unit))}
- .side .mapfoot .pager span{white-space:nowrap}
- .side .mission.chosen{outline:0}
 }
-
-
 @media(min-width:801px) and (max-width:1100px) and (orientation:portrait){
  .playing .table .topline{flex-wrap:wrap;justify-content:space-evenly}
  .playing .table .topline .stepnote{order:4;max-width:94%;flex-basis:100%;justify-content:center;text-align:center}
@@ -338,8 +312,6 @@ dialog.fact .note p{font-size:calc(1.36 * var(--unit))}
  .playing .topline{flex-wrap:wrap;justify-content:space-evenly}
  .playing .topline .stepnote{max-width:94%;order:4;flex-basis:100%;justify-content:center}
 }
-
-
 @media(min-width:801px) and (max-height:750px){
  main:has(.playing),main:has(.win){padding:10px 0;gap:calc(1 * var(--unit))}
  .playing{gap:calc(.75 * var(--unit))}
@@ -348,8 +320,6 @@ dialog.fact .note p{font-size:calc(1.36 * var(--unit))}
  .win .receipt{padding:calc(.85 * var(--unit)) calc(1.6 * var(--unit))}
  .win .receipt .col{gap:calc(.3 * var(--unit))}
 }
-
-
 @media(min-width:801px) and (max-height:660px){
  .playing .table:is(.half,.split) .tile img:not(.coins img){width:3.5em}
  .playing .table:is(.half,.split) .tile{min-height:10em;padding:.65em;gap:.48em}
@@ -358,8 +328,6 @@ dialog.fact .note p{font-size:calc(1.36 * var(--unit))}
  .playing .table:is(.half,.split){gap:.54em}
  .playing .table:is(.half,.split) .tile.source{padding:.75em}
 }
-
-
 @media(min-width:801px) and (max-height:660px){
  .playing .table.half .tile{width:16em}
  .playing .table.half .tile .coins{display:grid;grid-template-columns:repeat(6,1.43em);gap:.18em;max-width:none}

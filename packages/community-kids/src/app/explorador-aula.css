@@ -24,11 +24,6 @@
   color: #fff;
 }
 
-/* Num bloco com `overflow-wrap: anywhere`, o botão partia a palavra no meio ("Continua-r"). */
-.fx-botao--ex {
-  overflow-wrap: break-word;
-}
-
 [data-band="explorador"] .sz-overlay {
   background: rgb(15 26 51 / 0.66);
   backdrop-filter: none;

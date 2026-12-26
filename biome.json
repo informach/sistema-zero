@@ -161,6 +161,10 @@
       }
     },
     {
+      "includes": ["packages/community-kids/public/**/*.js"],
+      "linter": { "rules": { "style": { "useConst": "off" } } }
+    },
+    {
       "includes": ["**/tests/**", "**/scripts/**", "**/*.test.ts"],
       "linter": {
         "rules": {

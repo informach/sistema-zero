@@ -87,16 +87,6 @@ export function libraryActivityHref(
   return `/bibliotecas/atividade/${encodeURIComponent(activity.id)}?${query.toString()}`
 }
 
-/** O estado de cada atividade dentro da etapa biblioteca: Feita, a de agora (Começar) e Ainda não. */
-export function libraryActivityStates(
-  library: NonNullable<LearnerTrackItemView['library']>,
-): ('feita' | 'agora' | 'ainda-nao')[] {
-  const next = library.activities.findIndex((activity) => !activity.done)
-  return library.activities.map((activity, index) =>
-    activity.done ? 'feita' : index === next ? 'agora' : 'ainda-nao',
-  )
-}
-
 export type ItemAction = 'Rever' | 'Fazer de novo' | 'Continuar' | 'Começar'
 
 const aulas = (n: number) => (n === 1 ? '1 aula' : `${n} aulas`)

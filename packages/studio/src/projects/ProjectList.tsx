@@ -663,7 +663,7 @@ export function ProjectList({
               apoios={
                 <>
                   <Suspense fallback={null}>
-                    <Apoios lado="fim" />
+                    <Apoios so="apoios" />
                   </Suspense>
                   {themeProp === undefined ? <ThemeToggle className="sz-tool-icon-btn" /> : null}
                 </>

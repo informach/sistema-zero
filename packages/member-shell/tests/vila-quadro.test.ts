@@ -85,8 +85,12 @@ function rodada(tier: VilaTier, game: number, level: number, draft?: Partial<Vil
     toca,
     texto,
     raiz,
-    balao: () => texto('.playing .bubble'),
-    recado: () => raiz.querySelector('.bubble [data-resposta]'),
+    balao: () => texto('.kz-balao'),
+    /** O tipo do recado que está no balão e o que ele diz. */
+    recado: () => ({
+      tipo: raiz.querySelector('.kz-balao [data-resposta]')?.getAttribute('data-resposta'),
+      texto: texto('.kz-balao [role="status"]'),
+    }),
   }
 }
 const TODAS = NIVEIS.flatMap(([tier, jogos]) =>
@@ -114,9 +118,9 @@ test('vila · a pergunta fica na tela do começo ao acerto e cada recado entra e
     const vazia = rodada(tier, game, level)
     // O botão nunca fica apagado: sem nada feito, ele diz o que falta.
     await vazia.toca('check')
-    expect(`${onde} ${vazia.recado()?.getAttribute('data-resposta')}`).toBe(`${onde} quase`)
+    expect(`${onde} ${vazia.recado().tipo}`).toBe(`${onde} quase`)
     expect(vazia.balao()).toStartWith(vazia.cena.ask)
-    expect(vazia.raiz.querySelector('.playing.wrong')).toBeNull()
+    expect(vazia.raiz.querySelector('.playing.wrong') === null).toBe(true)
     desmonta()
 
     const certo = vazia.ficha.solution.accepted[0]
@@ -124,11 +128,11 @@ test('vila · a pergunta fica na tela do começo ao acerto e cada recado entra e
     if (certo.answer < 0) {
       const trocada = rodada(tier, game, level, { links: [1, 0] })
       await trocada.toca('check')
-      const primeiro = trocada.recado()?.textContent ?? ''
+      const primeiro = trocada.recado().texto
       expect(primeiro).toContain('Leia de novo')
       expect(primeiro).not.toMatch(/undefined|troque/i)
       await trocada.toca('check')
-      expect(trocada.recado()?.textContent).not.toBe(primeiro)
+      expect(trocada.recado().texto).not.toBe(primeiro)
       desmonta()
       continue
     }
@@ -141,35 +145,35 @@ test('vila · a pergunta fica na tela do começo ao acerto e cada recado entra e
     if (vilaSegredo({ tier, game, round: level + 1 }))
       expect(`${onde} ${mesaPronta}`).toMatch(/\?|\d → \d/)
     await jogo.toca('check')
-    expect(jogo.recado()?.textContent).toBe('Falta escolher a resposta. Toque em uma delas.')
+    expect(jogo.recado().texto).toBe('Falta escolher a resposta. Toque em uma delas.')
     const errada = jogo.cena.opts.findIndex((_, i) => i !== certo.answer)
     await jogo.toca(`answer:${errada}`)
     await jogo.toca('check')
-    const primeiro = jogo.recado()?.textContent ?? ''
+    const primeiro = jogo.recado().texto
     expect(`${onde} ${primeiro}`).toMatch(/Ainda não\. .{8}/)
     expect(primeiro).not.toMatch(/undefined|NaN/)
     expect(jogo.balao()).toContain(jogo.cena.q)
     await jogo.toca('check')
-    const segundo = jogo.recado()?.textContent ?? ''
+    const segundo = jogo.recado().texto
     expect(`${onde} ${segundo}`).not.toBe(`${onde} ${primeiro}`)
     await jogo.toca('hint')
-    expect(jogo.recado()?.getAttribute('data-resposta')).toBe('dica')
+    expect(jogo.recado().tipo).toBe('dica')
     // "Ouvir" lê a pergunta, todas as respostas e o recado.
     jogo.falas.length = 0
     await jogo.toca('hear')
     const ouvida = jogo.falas.flat()
-    for (const t of [jogo.cena.q, ...jogo.cena.opts, jogo.recado()?.textContent ?? '-'])
+    for (const t of [jogo.cena.q, ...jogo.cena.opts, jogo.recado().texto])
       expect(`${onde} ${ouvida.join(' | ')}`).toContain(t)
     await jogo.toca(`answer:${certo.answer}`)
     await jogo.toca('check')
     if (why !== undefined) {
-      expect(jogo.recado()?.getAttribute('data-resposta')).toBe('certa')
+      expect(jogo.recado().tipo).toBe('certa')
       expect(jogo.balao()).toContain(`${jogo.cena.q} ${jogo.cena.opts[certo.answer]}`)
       await jogo.toca('check')
-      expect(jogo.recado()?.textContent).toBe('Falta escolher uma das frases. Toque nela.')
+      expect(jogo.recado().texto).toBe('Falta escolher uma das frases. Toque nela.')
       await jogo.toca(`why:${why ? 0 : 1}`)
       await jogo.toca('check')
-      expect(jogo.recado()?.getAttribute('data-resposta')).toBe('quase')
+      expect(jogo.recado().tipo).toBe('quase')
       await jogo.toca(`why:${why}`)
       await jogo.toca('check')
     }
@@ -183,8 +187,10 @@ test('vila · errar em "Jogar de novo" não apaga a estrela', async () => {
   const jogo = rodada('basico', 1, 0, { a: 1 })
   await jogo.toca('answer:1')
   await jogo.toca('check')
-  expect(jogo.recado()?.getAttribute('data-resposta')).toBe('quase')
-  expect(jogo.raiz.querySelector('nav button')?.classList.contains('done')).toBe(true)
+  expect(jogo.recado().tipo).toBe('quase')
+  expect(jogo.raiz.querySelector('[data-a="round:0"]')?.getAttribute('aria-label')).toBe(
+    'Rodada 1, com estrela',
+  )
 })
 
 test('vila · o "?" some quando a criança acerta, com a conta no lugar', async () => {

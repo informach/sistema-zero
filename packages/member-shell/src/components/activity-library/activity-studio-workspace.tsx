@@ -4,6 +4,7 @@ import type { ActivityVariantStudio } from '@sistemazero/core/activity-library'
 import { StudioProjectPlayer } from '@sistemazero/studio/player'
 import { sanitizeProjectForHost } from '@sistemazero/studio/project-validation'
 import { Button } from '@sistemazero/ui/button'
+import { AvisoNoPalco, Botao, type EstadoDoGuardado } from '@sistemazero/ui/kids'
 import { type ComponentType, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { createTrainingRoundTracker, readTrainingRound } from '../../lib/training-round'
 import { EsperaDaFaixa } from '../estados/estados-da-faixa'
@@ -37,6 +38,11 @@ type ActivityStudioEditorProps = Readonly<{
   idleText?: string
   onRevision: (saved: SavedProject) => void
   onConflict: () => void
+  /**
+   * A tela da atividade no Kids: a barra dela diz se está guardado, e o Estúdio enche o palco. Sem
+   * ele, o andamento sai numa linha em cima do editor.
+   */
+  onEstado?: (estado: EstadoDoGuardado) => void
 }>
 
 export function ActivityStudioEditor(props: ActivityStudioEditorProps) {
@@ -63,6 +69,7 @@ function CurrentActivityStudioEditor({
   idleText = 'Seu projeto é salvo enquanto você trabalha.',
   onRevision,
   onConflict,
+  onEstado,
   onRetry,
   owner,
 }: ActivityStudioEditorProps & { onRetry(): void; owner: { key: string; writable: boolean } }) {
@@ -74,8 +81,8 @@ function CurrentActivityStudioEditor({
   const lastText = useRef('')
   // Repetir o MESMO salvamento (queda de rede) usa a mesma operação: nada de conflito falso.
   const pending = useRef<{ revision: number; text: string; operationId: string } | null>(null)
-  const callbacks = useRef({ onRevision, onConflict })
-  callbacks.current = { onRevision, onConflict }
+  const callbacks = useRef({ onRevision, onConflict, onEstado })
+  callbacks.current = { onRevision, onConflict, onEstado }
   // A discarded editor cannot retarget its autosave or deliver an ACK to its successor.
   const active = useRef(false)
   const ownedSource = useRef(source).current
@@ -129,6 +136,7 @@ function CurrentActivityStudioEditor({
         const text = JSON.stringify(project)
         if (text === lastText.current) return
         setSaving('saving')
+        if (active.current) callbacks.current.onEstado?.('guardando')
         const same = pending.current?.revision === revision.current && pending.current.text === text
         const operation =
           same && pending.current ? pending.current.operationId : crypto.randomUUID()
@@ -141,10 +149,14 @@ function CurrentActivityStudioEditor({
           // The owning target may still have a live parent while this editor flushes on exit.
           // Its callback stays on this keyed instance; it can never notify the next target.
           callbacks.current.onRevision(saved)
-          if (active.current) setSaving('saved')
+          if (active.current) {
+            setSaving('saved')
+            callbacks.current.onEstado?.('guardado')
+          }
         } catch (error) {
           if (!active.current) throw error
           setSaving('failed')
+          callbacks.current.onEstado?.('falhou')
           if (error instanceof ActivityRequestError && error.code === 'ATTEMPT_PROJECT_CONFLICT')
             callbacks.current.onConflict()
           throw error
@@ -154,6 +166,18 @@ function CurrentActivityStudioEditor({
     [key, readOnly, ownedSource, owner],
   )
 
+  if (failure && onEstado)
+    return (
+      <AvisoNoPalco
+        urgente
+        titulo={failure}
+        acoes={
+          <Botao papel="denovo" onClick={onRetry}>
+            Tentar de novo
+          </Botao>
+        }
+      />
+    )
   if (failure)
     return (
       <div className="flex flex-col items-start gap-2">
@@ -166,6 +190,17 @@ function CurrentActivityStudioEditor({
       </div>
     )
   if (!Studio || !initial) return <EsperaDaFaixa ferramenta="estudio" lugar="parte" />
+  const estudio = (
+    <Studio
+      initialProject={initial}
+      editingAccess={readOnly ? 'observer' : 'author'}
+      autoRun={!readOnly}
+      {...studioCuration(studio, readOnly)}
+      persistence={persistence}
+      blockUnloadWhenDirty={false}
+    />
+  )
+  if (onEstado) return <div className="absolute inset-0">{estudio}</div>
   return (
     <div className="flex flex-col gap-2">
       <p role="status" aria-live="polite" className="text-sm">
@@ -180,14 +215,7 @@ function CurrentActivityStudioEditor({
                 : idleText}
       </p>
       <div className="h-[36rem] min-h-[min(24rem,50dvh)] overflow-hidden rounded-2xl border border-border">
-        <Studio
-          initialProject={initial}
-          editingAccess={readOnly ? 'observer' : 'author'}
-          autoRun={!readOnly}
-          {...studioCuration(studio, readOnly)}
-          persistence={persistence}
-          blockUnloadWhenDirty={false}
-        />
+        {estudio}
       </div>
     </div>
   )
@@ -222,6 +250,7 @@ export function ActivityStudioWorkspace({
   studio,
   onRevision,
   onConflict,
+  onEstado,
 }: ActivityWorkspaceProps) {
   const source = useMemo<ActivityProjectSource>(
     () => ({
@@ -239,6 +268,7 @@ export function ActivityStudioWorkspace({
       studio={studio}
       onRevision={onRevision}
       onConflict={onConflict}
+      onEstado={onEstado}
     />
   )
 }

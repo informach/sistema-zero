@@ -12,12 +12,12 @@ import {
   VirtualGamepad,
 } from '@sistemazero/studio/player'
 import { sanitizeProjectForHost } from '@sistemazero/studio/project-validation'
-import { Button } from '@sistemazero/ui/button'
 import { useModalA11y } from '@sistemazero/ui/use-modal-a11y'
 import { Expand, Minimize2, RotateCcw } from 'lucide-react'
 import { type CSSProperties, type ReactNode, useCallback, useEffect, useRef, useState } from 'react'
 import { inertOutside } from '../lib/inert-outside'
 import { useReportActivityExpanded } from '../lib/lesson-activity-expansion'
+import { BotaoDaBarra } from './atividade/botao'
 import { useLearningPresentation } from './learning-execution-context'
 import { useLessonCopy } from './lesson-copy-context'
 import { useLessonPlayer } from './lesson-player-context'
@@ -196,19 +196,11 @@ export function ProjectPlayActivityView({
             <div className="sz-project-play-heading">{header}</div>
             <div className="sz-project-play-actions">
               <LessonVideoToggle expanded={expanded} className="min-h-11" />
-              <Button
-                type="button"
-                variant="outline"
-                className="min-h-11"
-                disabled={!ready && !failed}
-                onClick={restart}
-              >
-                <RotateCcw className="size-4" aria-hidden />
+              <BotaoDaBarra icone={RotateCcw} disabled={!ready && !failed} onClick={restart}>
                 Jogar de novo
-              </Button>
-              <Button
-                type="button"
-                variant="outline"
+              </BotaoDaBarra>
+              <BotaoDaBarra
+                icone={expanded ? Minimize2 : Expand}
                 aria-expanded={expanded}
                 hidden={presentation.keepLessonVisible}
                 // O vídeo flutuante da aula começa abaixo da saída, nunca por cima dela.
@@ -217,15 +209,9 @@ export function ProjectPlayActivityView({
                   event.currentTarget.focus({ preventScroll: true })
                   setInlineHeight(expanded ? null : (workspace.current?.offsetHeight ?? 0))
                 }}
-                className="min-h-11"
               >
-                {expanded ? (
-                  <Minimize2 className="size-4" aria-hidden />
-                ) : (
-                  <Expand className="size-4" aria-hidden />
-                )}
                 {expanded ? voltarDaAmpliacao : 'Ampliar jogo'}
-              </Button>
+              </BotaoDaBarra>
             </div>
           </div>
           <div className="sz-project-play-stage-area">

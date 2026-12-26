@@ -45,24 +45,6 @@ function brief() {
     '<br>Use as rodadas para testar uma ideia antes de decidir.</div>'
   )
 }
-function reportLink() {
-  return '<button class="memoLink" onclick="makeReport()">Revisar meu registro</button>'
-}
-function makeReport() {
-  const n = book.notes[game],
-    a = reportV(n)
-  const end = !!get('claim')
-  library.innerHTML =
-    '<div class="panel"><button class="dismiss" aria-label="Fechar" onclick="library.close()">×</button><h2>Registro de estratégias</h2><p>Revise as evidências e explique a decisão com suas palavras. Este registro fica no navegador.</p><div class="memoV">' +
-    esc(a.join('\n\n')) +
-    '</div>' +
-    flex(btn('Voltar ao diário', 'diary(' + end + ')') + btn('Salvar texto', 'exportMemo()')) +
-    '</div>'
-  library.scrollTop = 0
-}
-function exportMemo() {
-  send({ type: 'exportDiary', game: game + 1, text: library.querySelector('.memoV').innerText })
-}
 
 function speakBoard() {
   if (win && !showDraft) return get('instruction').innerText
@@ -107,7 +89,6 @@ function useModel(el) {
   el.remove()
   save()
   repeatQ()
-  mobileCheck()
   get('check').focus({ preventScroll: true })
 }
 function journalRecord() {
@@ -578,43 +559,6 @@ const walkR = {
     'Some os cubinhos de todas as peças, uma de cada vez.',
   ],
 }
-const heroArt = `<svg class="blueprint" viewBox="0 0 510 176" aria-hidden="true" fill="none">
-<defs>
-<linearGradient id="plane" x1=".3" y1="0" x2=".75" y2="1"><stop stop-color="#f5fdff"/><stop offset="1" stop-color="#b0dcff"/></linearGradient>
-<radialGradient id="ball" cx=".28" cy=".16" r=".86"><stop stop-color="#fff9b2"/><stop offset=".58" stop-color="#ffc24b"/><stop offset="1" stop-color="#fa8317"/></radialGradient>
-<linearGradient id="cone" x1="0" y1=".3" x2="1" y2=".7"><stop stop-color="#70ffef"/><stop offset=".48" stop-color="#33d9da"/><stop offset="1" stop-color="#0e9cc9"/></linearGradient>
-<pattern id="mesh" width="54" height="28" patternUnits="userSpaceOnUse"><path d="m0 0 54 28m-54 0 54-28" stroke="#d2eeff" stroke-width=".8" opacity=".28"/></pattern>
-<linearGradient id="fade"><stop stop-color="white" stop-opacity="0"/><stop offset=".36" stop-color="white"/></linearGradient>
-<mask id="floor"><rect y="0" width="510" height="180" fill="url(#fade)"/></mask>
-</defs>
-<path d="M0 135 280 1 510 90V176H0Z" fill="url(#mesh)" mask="url(#floor)"/>
-<g stroke="#d9efff" opacity=".7" stroke-dasharray="4 5"><path d="M35 141 324 -5M135 185 479 14M102 40l299 151M388 4v134l78 39M161 30v125"/></g>
-<g fill="#d9f7ff"><circle cx="161" cy="77.5" r="3"/><circle cx="388" cy="59" r="3"/><circle cx="455" cy="26" r="3"/><circle cx="84" cy="116" r="3"/></g>
-<path d="M144 122 242 72l111 51-101 51Z" fill="#093991" opacity=".33"/>
-<g stroke-linejoin="round" stroke-width="1.1"><path d="m195 57 59-30 59 30-59 30Z" fill="#f5fbff" stroke="#fff"/><path d="M195 57v65l59 30V87Z" fill="url(#plane)" stroke="#e7faff"/><path d="m254 87 59-30v65l-59 30Z" fill="#85bafc" stroke="#c6e7ff"/></g>
-<path d="M195 122l59-30V27m0 65 59 30" stroke="#306eda" stroke-dasharray="4 4" opacity=".65"/>
-<g stroke="#fff" opacity=".76"><path d="m199 44 56-28 58 29m-123 14v57"/><path d="m185 59h10m-10 57h10M195 41l6 7m109 1 6-7"/></g>
-<ellipse cx="361" cy="123" rx="60" ry="19" fill="#043490" opacity=".35"/>
-<path d="M333 112 378 23l45 89c12 29-100 29-90 0Z" fill="url(#cone)"/>
-<path d="M333 112c10-19 81-19 90 0M378 23v92h46" stroke="#f0ffff" stroke-dasharray="4 3" opacity=".72"/>
-<path d="M333 112c-10 29 102 29 90 0" stroke="#49eeeb"/>
-<ellipse cx="163" cy="145" rx="49" ry="12" fill="#043490" opacity=".46"/>
-<circle cx="178" cy="116" r="33" fill="url(#ball)"/>
-<ellipse cx="178" cy="116" rx="33" ry="12" transform="rotate(-20 178 116)" stroke="#fff9d8" stroke-dasharray="3 3" opacity=".83"/>
-<g stroke="#effbff" stroke-width="2" stroke-linecap="round"><path d="M105 52h17m-8.5-8.5v17M437 75l11 11m0-11-11 11M304 148h12m-6-6v12"/></g>
-</svg>`
-const areaArt = [
-  '<rect x="5" y="7" width="38" height="34" rx="7" fill="currentColor"/><path d="M24 7v34M5 24h38" opacity=".4"/><path d="M10 16h9m-4.5-4.5v9M29 16h9M11 29l7 7m0-7-7 7m18-5h9m-9 4h9"/>',
-  '<g transform="rotate(-42 24 26)"><rect x="3" y="16" width="43" height="18" rx="3" fill="currentColor"/><path d="M10 16v9m6-9v5m6-5v9m6-9v5m6-5v9m6-9v5"/></g><path d="M9 37h32V12Z" fill="currentColor" stroke="currentColor"/><path d="M24 33h12V23Z"/>',
-  '<path d="M9 34V21c0-6 7-6 10-3l10 10c4 4 10 2 10-4V10" stroke="currentColor" stroke-dasharray="3 4" stroke-width="3"/><g fill="currentColor"><circle cx="9" cy="36" r="6"/><path d="M29 13a10 10 0 0 1 20 0q0 6-10 17-10-11-10-17Z" transform="translate(-3)"/><circle cx="36" cy="13" r="3.5" fill="white"/></g>',
-  '<path d="M6 5v36h37M16 6v34m10-34v34m10-34v34M6 10h35M6 20h35M6 30h35" stroke="currentColor" opacity=".25"/><path d="m6 34 12-13 9 5L41 8" stroke="currentColor" stroke-width="3"/><g fill="currentColor"><circle cx="6" cy="34" r="4"/><circle cx="18" cy="21" r="4"/><circle cx="27" cy="26" r="4"/><circle cx="41" cy="8" r="4"/></g>',
-  '<g fill="currentColor"><path d="M4 14 23 4l19 10-19 10Z" opacity=".55"/><path d="M4 14v21l19 10V24Z" opacity=".82"/><path d="M42 14v21L23 45V24Z"/></g>',
-].map(
-  (x) =>
-    '<svg class="artR" viewBox="0 0 48 48" fill="none" stroke="white" stroke-linecap="round" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true">' +
-    x +
-    '</svg>',
-)
 const purpose = [
   'Montar o maior código possível e localizar duas pessoas em uma fila.',
   'Descobrir uma parcela desconhecida e conferir uma subtração pela soma.',
@@ -642,164 +586,11 @@ const purpose = [
   'Contar blocos, medir volumes e localizar um ponto no espaço.',
   'Montar um bloco com quatro peças e comparar projeções de uma estrutura.',
 ]
-const filter = '',
-  pendingOnly = false
 const fold = (s) =>
   s
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '')
     .toLowerCase()
-function filterMap() {
-  const search = fold(filter).trim().split(/\s+/)
-  let n = 0
-  document.querySelectorAll('.stop').forEach((el, i) => {
-    const keywords = fold(
-      [
-        [
-          'número posicional ordem estoque',
-          'saldo adição subtração',
-          'produto embalagens capacidade',
-          'resto mmc transporte ônibus',
-          'tempo relógio horas minuto padrão',
-          'régua medida quilograma massa',
-          'percentual desconto fração porcentagem',
-          'escala mapa área semelhança',
-          'piso perímetro área',
-          'conjuntos mediana estatística',
-          'combinação pares distribuição',
-          'gavetas divisórias distribuição',
-          'probabilidade moeda urna',
-          'lógica paridade argumento',
-          'caminho rotação distância coordenadas',
-          'tarifa função plano custo',
-          'equação bilhete sistema',
-          'raiz radicais potências',
-          'polinômio função aditiva',
-          'indução sequência soma',
-          'ângulo polígono',
-          'círculo setor pi',
-          'pitágoras seno trigonometria',
-          'geometria espacial pirâmide reta plano',
-          'peças projeções cubos montagem',
-        ][i],
-        String(i + 1).padStart(2, '0'),
-        contextIndex[i],
-        games[i][0],
-        islands[Math.floor(i / 5)],
-        purpose[i],
-        ...all(i).map((k) => data[k].t + ' ' + data[k].q),
-      ].join(' '),
-    )
-    el.hidden =
-      !(/^\d{1,2}$/.test(filter.trim())
-        ? Number(filter) === i + 1
-        : search.every((s) => keywords.includes(s))) ||
-      (pendingOnly && !isActive(i))
-    if (!el.hidden) n++
-  })
-  mapHighlight()
-  document.querySelectorAll('.areaR').forEach((s) => {
-    s.hidden = !s.querySelector('.stop:not([hidden])')
-  })
-  get('nothing').hidden = n !== 0
-  document.querySelector('.rAreas').classList.toggle('filtered', !!(filter || pendingOnly))
-  get('resetSearch').hidden = !filter
-  get('nothing').firstChild.textContent =
-    pendingOnly && !games.some((_, i) => isActive(i))
-      ? 'Você concluiu todos os jogos. '
-      : 'Nenhum jogo encontrado. '
-  get('pending').setAttribute('aria-pressed', pendingOnly)
-  get('found').textContent = filter || pendingOnly ? n + ' de 25 jogos' : '25 jogos'
-}
-function menu() {
-  closeCalculator()
-  send({ type: 'stopNarration' })
-  library.close()
-  get('play').hidden = true
-  const home = get('trail')
-  home.hidden = false
-  const finals = games.filter((_, i) => book.notes[i]?.solved || book.notes[i]?.earned).length,
-    total = games.reduce((s, _, g) => s + totalDone(g), 0),
-    recent = book.recent?.[0]
-  const next = recent != null && isActive(recent) ? recent : games.findIndex((_, j) => isActive(j))
-  const focus = next < 0 ? (recent ?? 24) : next,
-    start =
-      next < 0
-        ? 'Rever'
-        : book.retests[focus]
-          ? 'Retomar revisão'
-          : totalDone(focus) === 3
-            ? 'Desafio final'
-            : book.last[focus]
-              ? 'Continuar'
-              : 'Começar'
-  if (location.hash)
-    try {
-      history.replaceState(null, '', location.pathname + location.search)
-    } catch {}
-  home.innerHTML = `<div class="rWrap">
- <div class="rHead"><div class="eyebrow"><div class="bookR">${ui['book-open']}</div>${biblioteca.label}</div>
- <div class="tallyR"><div class="rProgress"><div>Rodadas <strong class="score">${total} / 75</strong></div><progress max="75" value="${total}" aria-label="Rodadas concluídas"></progress></div><div class="rProgress"><div>Desafios finais<strong class="score">${finals} / 25</strong></div><progress aria-label="Desafios concluídos" max="25" value="${finals}"></progress></div></div></div>
- <div class="feature">${heroArt}<div class="nextR"><div class="kicker"><b>Jogo ${String(focus + 1).padStart(2, '0')}</b> ${islands[Math.floor(focus / 5)]}</div>
- <div class="nextTitle">${games[focus][0]}</div><div class="purposeR">${purpose[focus]}</div>
- <button id="goMap" onclick="resumeGame(${focus})">${start} ${ui['arrow-right']}</button></div></div>
- <div class="toolsR"><div class="titleR"><h1>${biblioteca.title}</h1><span id="found" aria-live="polite"></span></div>
- <div class="findR">${ui.search}<input id="searchR" type="search" value="${esc(filter)}" oninput="filter=this.value;filterMap()" placeholder="Buscar assunto ou aplicação" aria-label="Buscar por assunto ou aplicação"><button id="resetSearch" aria-label="Limpar busca" onclick="filter=get('searchR').value='';filterMap();get('searchR').focus()">${ui.x}</button></div>
- <button id="pending" onclick="pendingOnly=!pendingOnly;filterMap()">${ui['circle-check']}Pendentes</button><button onclick="mapHelp()">${ui.compass}Como usar</button></div>
- <div class="rAreas">${islands
-   .map(
-     (name, k) =>
-       `<div class="areaR a${k}"><div class="areaName">${areaArt[k]}<h2>${name}</h2></div><div class="areaGroup">${range(
-         5,
-       )
-         .map((j) => {
-           const g = k * 5 + j,
-             res = totalDone(g),
-             done = !isActive(g),
-             status = goalText(g) || 'Não iniciado'
-           const started = book.last[g] || res > 0,
-             num = String(g + 1).padStart(2, '0')
-           return `<button title="${purpose[g]}" aria-label="${g + 1}. ${games[g][0]}. ${status}. ${purpose[g]}" class="stop" ${g === next ? 'aria-current="step"' : ''} onclick="resumeGame(${g})"><span class="numR${done ? ' completeR' : ''}">${done ? ui.check : num}</span><span class="topicR"><strong>${games[g][0]}</strong>${
-             book.retests[g]
-               ? '<em>Em revisão</em>'
-               : res === 3 && !done
-                 ? '<em>Desafio final</em>'
-                 : started && !done
-                   ? '<span class="trackR">' +
-                     rounds(g)
-                       .map(
-                         (a) =>
-                           '<i><u style="width:' +
-                           (100 * a.filter(complete).length) / a.length +
-                           '%"></u></i>',
-                       )
-                       .join('') +
-                     '</span>'
-                   : ''
-           }</span>${g === next ? ui.play : ui['chevron-right']}</button>`
-         })
-         .join('')}</div></div>`,
-   )
-   .join('')}</div>
- <div id="nothing" hidden>Nenhum jogo encontrado. <button onclick="filter='';pendingOnly=false;mapY=0;menu()">Ver todos</button></div>
- <div class="rFoot">${ui['circle-check']}<div id="storageStatus">Diário e rascunhos neste navegador</div><span></span><button class="voiceR" onclick="guideGame()">${ui['volume-2']}Ouvir</button></div></div>`
-  if (!stored) storageUnavailable()
-  filterMap()
-  home.scrollTop = mapY
-  if (game >= 0) {
-    const from = home.querySelectorAll('.stop')[game]
-    if (from && !from.hidden) {
-      from.focus({ preventScroll: true })
-      if (from.getBoundingClientRect().bottom > innerHeight || from.getBoundingClientRect().top < 0)
-        from.scrollIntoView({ block: 'nearest' })
-    } else get('searchR').focus({ preventScroll: true })
-  }
-}
-function mapHelp() {
-  openBox(
-    '<h2>Como usar o mapa</h2><p>Escolha um assunto ou procure uma aplicação, como “desconto”, “ônibus” ou “piso”. Você pode começar por qualquer jogo.</p><p>Ao iniciar um jogo, as estrelas mostram o progresso das três rodadas. Ao concluir uma etapa, use <b>Continuar</b> para chegar à próxima. Você pode interromper e voltar quando quiser.</p><p>Use a calculadora e as dicas quando quiser. Abra um exemplo resolvido para conhecer o método. Em telas pequenas, toque no livro ao lado da lâmpada. Guarde dois testes no diário para comparar estratégias. As explicações podem ser escritas ou orais. Não há gravação de voz.</p><p>No desafio final, escolha uma conclusão e o argumento que a sustenta.</p><button onclick="library.close()">Voltar ao mapa</button>',
-  )
-}
 function closeCalculator() {
   get('calcR')?.remove()
 }
@@ -977,59 +768,11 @@ function addSupports() {
             val +
             '</button>',
         )
-      n.addEventListener('input', mobileCheck)
     }
   }
-  // “Ver exemplo” fica no pé, ao lado da Dica, até a etapa terminar.
-  const exemplo = get('exampleButton')
-  exemplo.hidden = win || review
-  exemplo.onclick = worked
-  const icon = get('tray').querySelector('.purple')
-  if (icon)
-    icon.innerHTML =
-      ui['notebook-pen'] +
-      ((book.notes[game]?.tests || []).length === 2 ? 'Comparar A e B' : 'Diário de testes')
-}
-function guideGame() {
-  if (document.querySelector('.feature').hidden) {
-    say(get('nothing').innerText)
-    return
-  }
-  let g = 0,
-    txt = ''
-  for (let i = 0; i < games.length; i++) if (isActive(i)) g++
-  txt =
-    g === 0
-      ? 'Você concluiu todos os jogos.'
-      : g === 1
-        ? 'Falta um jogo.'
-        : 'Faltam ' + g + ' jogos.'
-  say(
-    biblioteca.title +
-      '. ' +
-      txt +
-      ' ' +
-      get('goMap').innerText +
-      ' ' +
-      document.querySelector('.nextTitle').innerText +
-      '. ' +
-      document.querySelector('.purposeR').innerText +
-      '. ' +
-      [...document.querySelectorAll('.stop:not([hidden])')]
-        .map((x) => x.innerText.replaceAll('\n', ' '))
-        .join('. '),
-  )
 }
 function gameOf(k) {
   return games.findIndex((x, g) => all(g).includes(k))
-}
-function goalText(g) {
-  if (!isActive(g)) return 'Concluído'
-  if (book.retests[g]) return 'Revisão'
-  if (totalDone(g) === 3) return 'Desafio final'
-  if (!book.last[g]) return ''
-  const r = rounds(g).findIndex((list) => !list.every(complete))
-  return 'Rodada ' + (r + 1) + ' de 3'
 }
 const contextIndex = games.map((g, i) =>
   [bridges[i][0], ...all(i).map((j) => walkR[data[j].t][0])].join(' '),
@@ -1164,7 +907,6 @@ function conferirItem(item) {
   draw()
   msg('Certo! ' + item.c, 2)
   get('answer').scrollIntoView({ block: 'nearest' })
-  mobileCheck()
 }
 function perguntaAtual() {
   const item = itemAtual()
@@ -2955,8 +2697,7 @@ function stageContinuation() {
   if (!openQ() && get('num')) {
     const input = get('num')
     input.addEventListener('input', () => {
-      const el = get('feedback')
-      if (!el.hidden) repeatQ()
+      if (tela.resposta) repeatQ()
     })
   }
   if (openQ() && get('written')) {
@@ -3093,7 +2834,7 @@ const finalFeedback = [
 function hearFinal() {
   const n = book.notes[game]
   const choices = [
-    ...library.querySelectorAll(
+    ...get('ponte').querySelectorAll(
       '.bridge h3,.bridge p,.bridge #claim button,.bridge #defend button',
     ),
   ]
@@ -3108,18 +2849,9 @@ window.addEventListener('message', (event) => {
   const { progress, completed } = event.data
   stored = event.data.stored === true
   narracao = event.data.narracao === true
-  document.body.classList.toggle('noVoice', !narracao)
-  get('audio').hidden = get('readagain').hidden = !narracao
-  get('zappy').parentElement.remove()
-  const calc = get('adultButton')
-  calc.onclick = calculator
-  calc.title = 'Calculadora'
-  calc.setAttribute('aria-label', calc.title)
-  calc.innerHTML = ui.calculator + '<span>Calculadora</span>'
   if (stored && progress?.done && progress.draft && progress.notes && progress.last) book = progress
   book.retests ??= {}
   for (const k of completed) book.done[k] = true
-  port.onmessage = ({ data }) =>
-    data.type === 'storageUnavailable' ? storageUnavailable() : result(data)
+  port.onmessage = receber
   menu()
 })

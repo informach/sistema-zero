@@ -1,13 +1,10 @@
 import { notFound, redirect } from 'next/navigation'
 import { LibraryActivities } from '@/app/(app)/bibliotecas/[libraryId]/library-activities'
 import { LibraryStep } from '@/components/kids/band-tracks/library-step'
-import { mapaDeComputacao } from '@/components/kids/computacao/catalogo'
-import { temMapaDoConstrutorEmDiante } from '@/components/kids/construtor/mapa-da-etapa'
-import { temMapaDoExplorador } from '@/components/kids/explorador/mapa-da-etapa'
+import { etapaTemMapa, provaDaEtapa } from '@/components/kids/bibliotecas/etapa-com-mapa'
 import { KidsBand } from '@/components/kids/kids-band'
 import { libraryActivityHref } from '@/lib/band-tracks'
 import { bandTrackReadonly } from '@/server/members'
-import { getKidsPlatformContext } from '@/server/platform-context'
 import { getSession } from '@/server/session'
 
 export const dynamic = 'force-dynamic'
@@ -30,46 +27,30 @@ export default async function EtapaBibliotecaPage({
   if (!session) redirect('/login')
   const { id, libraryId } = await params
   if (!UUID.test(id) || !UUID.test(libraryId)) notFound()
-  const [track, platform] = await Promise.all([bandTrackReadonly(id), getKidsPlatformContext()])
+  const track = await bandTrackReadonly(id)
   if (track === 'not-found') notFound()
   if (!track) throw new Error('Não foi possível abrir a trilha agora. Tente de novo.')
   const item = track.items.find(
     (entry) => entry.kind === 'library' && entry.id === libraryId.toLowerCase(),
   )
   if (!item?.library) notFound()
-  if (mapaDeComputacao(item.library.activities)) {
-    return (
-      <LibraryActivities
-        subjectKey={session.id}
-        libraryId={libraryId}
-        voltar={`/trilhas/${track.id}`}
-      />
-    )
-  }
   const { activities } = item.library
   const [unica] = activities
   // A biblioteca de uma atividade só (o desafio final) abre direto nela, sem lista no meio.
   if (unica && activities.length === 1)
     redirect(libraryActivityHref(track.id, item.library.libraryId, unica))
-  // No Explorador, Matemática e Educação financeira abrem o mesmo mapa da página Bibliotecas.
-  if (platform.presentationBand === 'explorador' && temMapaDoExplorador(activities))
-    return <LibraryActivities subjectKey={session.id} libraryId={libraryId} trilhaId={track.id} />
   const lista = (
     <KidsBand tone="creme" innerClassName="flex flex-col gap-(--fx-vao)">
-      <LibraryStep
-        trackId={track.id}
-        trackName={track.name}
-        item={item}
-        faixa={platform.presentationBand ?? track.ageBand}
-      />
+      <LibraryStep trackId={track.id} trackName={track.name} item={item} area={track.areaSlug} />
     </KidsBand>
   )
   // Se o acervo mudar entre a trilha e o mapa, a criança vê a lista da etapa, nunca uma página vazia.
-  return temMapaDoConstrutorEmDiante(activities) ? (
+  return etapaTemMapa(activities) ? (
     <LibraryActivities
       subjectKey={session.id}
       libraryId={libraryId}
       trilhaId={track.id}
+      final={provaDaEtapa(track, item)}
       semMapa={lista}
     />
   ) : (

@@ -183,9 +183,8 @@ test('a tentativa abre no plano do Arquiteto; a meta vai ao BFF, o método e a r
     />,
   )
   // Vindo da ficha (`?rodada=1`), a tentativa nova ainda abre no plano.
-  expect(await screen.findByText('OBMEP, nível 2: antes de começar, o seu plano')).toBeTruthy()
-  expect(screen.getByText('Simulado do Arquiteto')).toBeTruthy()
-  expect(screen.getByRole('complementary', { name: 'Plano da prova' })).toBeTruthy()
+  expect(await screen.findByText(/^OBMEP, nível 2: antes de começar, o seu plano/)).toBeTruthy()
+  expect(screen.getByText('OBMEP 2 · teste')).toBeTruthy()
   expect(screen.queryByText('Simulado do Inventor')).toBeNull()
   fireEvent.click(screen.getByRole('button', { name: '45 min' }))
   for (let i = 0; i < 40 && !calls.some((c) => c.method === 'PUT'); i++)
@@ -197,6 +196,7 @@ test('a tentativa abre no plano do Arquiteto; a meta vai ao BFF, o método e a r
   expect(calls.some((c) => c.method === 'GET' && c.url === `${attemptUrl}/plano`)).toBe(true)
   fireEvent.click(screen.getByRole('button', { name: 'Começar o simulado' }))
   expect(await screen.findByText('Trecho 1 de 3 · Questão 1 de 7')).toBeTruthy()
+  expect(screen.getByRole('complementary', { name: 'Plano da prova' })).toBeTruthy()
   const letra = errada(0).toUpperCase()
   fireEvent.click(screen.getByRole('button', { name: `Riscar a ${letra}` }))
   fireEvent.click(screen.getByRole('button', { name: new RegExp(`^${certa(0).toUpperCase()}: `) }))
@@ -237,10 +237,13 @@ test('entregue abre no resultado com "Mostrar o processo ao adulto"; a correçã
   })
   const calls = bffDa(entregue)
   render(<AttemptPlayer attemptId={PLAYER_IDS.attempt} />)
-  expect(await screen.findByText('Você entregou')).toBeTruthy()
+  expect(await screen.findByText('Você entregou o simulado')).toBeTruthy()
   expect(screen.getByText('Acertou 3 de 8')).toBeTruthy()
-  const chave = screen.getByRole('switch', { name: 'Mostrar o processo ao adulto' })
-  expect(chave.getAttribute('aria-checked')).toBe('false')
+  fireEvent.click(screen.getByRole('button', { name: 'Mostrar o processo ao adulto' }))
+  const chave = await screen.findByRole('button', {
+    name: /^Mostrar o processo ao adulto/,
+    pressed: false,
+  })
   fireEvent.click(chave)
   for (let i = 0; i < 40 && !calls.some((c) => c.method === 'PUT'); i++)
     await new Promise((ok) => setTimeout(ok, 5))
@@ -300,8 +303,8 @@ const props = {
 test('a ficha mostra os cartões do Arquiteto: Começar cria a tentativa e abre já na tentativa', async () => {
   const calls = ficha([])
   render(<ActivitySheet {...props} />)
-  expect(await screen.findByText('OBMEP, nível 2: antes de começar, o seu plano')).toBeTruthy()
-  expect(screen.getByText('Simulado do Arquiteto')).toBeTruthy()
+  expect(await screen.findByText(/^OBMEP, nível 2: antes de começar, o seu plano/)).toBeTruthy()
+  expect(screen.getByText('OBMEP 2 · teste')).toBeTruthy()
   expect(screen.getByText('Riscar alternativas')).toBeTruthy()
   expect(screen.queryByRole('button', { name: '38 min' })).toBeNull()
   fireEvent.click(screen.getByRole('button', { name: 'Começar' }))

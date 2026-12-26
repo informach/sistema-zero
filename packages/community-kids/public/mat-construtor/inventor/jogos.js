@@ -424,24 +424,16 @@ function products(t, a, b) {
       ),
   )
 }
-get('audio').insertAdjacentHTML(
-  'beforebegin',
-  '<button id="pocket" onclick="diary()" aria-label="Diário de testes" title="Diário de testes"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="16" height="18" rx="3"/><path d="M3 7h4M3 12h4M3 17h4M11 8h6M11 12h4"/></svg></button>',
-)
 
 window.addEventListener('message', (event) => {
   if (event.source !== parent || port || !event.ports[0]) return
   port = event.ports[0]
   const { progress, stored, completed, labs } = event.data
   narracao = event.data.narracao === true
-  get('audio').hidden = get('readagain').hidden = !narracao
   if (stored && progress?.done && progress.draft && progress.notes && progress.last) book = progress
   book.retests ??= {}
   for (const k of completed) book.done[k] = true
   for (const k of labs ?? []) if (data[k]) activeLabs.add(data[k].i)
-  port.onmessage = (event) => result(event.data)
+  port.onmessage = receber
   menu()
-  // O "Treinar: jogo NN" da correção do simulado do Inventor abre direto no jogo.
-  const pedido = event.data.jogo
-  if (Number.isInteger(pedido) && pedido >= 1 && pedido <= games.length) resumeGame(pedido - 1)
 })

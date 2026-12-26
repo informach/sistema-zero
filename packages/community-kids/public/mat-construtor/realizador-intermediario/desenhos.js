@@ -197,13 +197,8 @@ function syncFinal() {
       : ''
   fb.className = n.solved ? 'yes' : 'revise'
   get('transferNote').hidden = !n.solved
-  const next = library.querySelector('.panel > .flex .purple')
-  if (next) {
-    next.hidden = !n.solved
-    next.textContent = pendingGame() === -1 ? 'Ver mapa completo' : 'Próximo jogo →'
-  }
-  library.classList.toggle('finalDone', !!n.solved)
-  library.querySelector('.bridge>h3').textContent = n.solved
+  pintar()
+  get('ponte').querySelector('.bridge>h3').textContent = n.solved
     ? 'Resposta escolhida'
     : '1. Escolha uma resposta'
   get('defend').querySelector('h3').textContent = n.solved
@@ -211,7 +206,6 @@ function syncFinal() {
     : '2. Qual argumento sustenta sua resposta?'
   get('claim').dataset.state = yes ? 'yes' : n.tried != null ? 'no' : ''
   get('defend').dataset.state = n.solved ? 'yes' : n.reason != null ? 'no' : ''
-  if (n.solved) library.querySelector('h2').textContent = 'Desafio concluído'
 }
 function judge(j) {
   const n = book.notes[game]
@@ -232,11 +226,7 @@ function defend(t) {
   n.solved = t === 0
   save()
   syncFinal()
-  if (n.solved) {
-    library.scrollTop = 0
-    library.querySelector('h2').tabIndex = -1
-    library.querySelector('h2').focus({ preventScroll: true })
-  } else get('proofFeedback').scrollIntoView({ block: 'nearest' })
+  if (!n.solved) get('proofFeedback').scrollIntoView({ block: 'nearest' })
 }
 
 function enhance() {
@@ -561,7 +551,7 @@ function readQuestion(one) {
     D.q,
     get('instruction').innerText.replaceAll('✓', ''),
     win ? '' : ((!review && itemAtual()?.o) || options).join('. '),
-    get('feedback').textContent,
+    respostaDita(),
     one || (win && !showDraft) ? '' : speakBoard(),
     review ? stepCriteria().join('. ') : '',
     review && get('answer').querySelector('details.example[open]') ? D.e : '',
@@ -642,15 +632,6 @@ function addLiveTools() {
       if (n.nodeType === 3) n.remove()
     })
   }
-  if (!win && !review) {
-    const tabs = get('tray'),
-      prev = book.notes[game]?.tests || []
-    if (prev.length) {
-      const b = tabs.querySelector('.purple')
-      b.innerHTML = ui['notebook-pen'] + (prev.length === 2 ? 'Comparar A e B' : 'Diário · 1 teste')
-      b.setAttribute('aria-label', 'Diário de testes. ' + b.textContent)
-    }
-  }
   get('answer')
     .querySelectorAll('button')
     .forEach((b) => {
@@ -704,7 +685,7 @@ function learnHint() {
   book.aid ??= {}
   book.aid[id] = true
   const [a, b] = guidance()
-  msg(anotar(dito(a) && !get('feedback').textContent.includes(b) ? b : a))
+  msg(anotar(dito(a) && !respostaDita().includes(b) ? b : a))
 }
 
 function finishStage() {
@@ -727,8 +708,6 @@ function finishStage() {
         'Posição ' + (Array.from(b.parentElement.children).indexOf(b) + 1),
       )
   }
-  if (!get('feedback').hasAttribute('aria-live'))
-    get('feedback').setAttribute('aria-live', 'polite')
 
   if (win || review)
     active.querySelectorAll('input,button').forEach((b) => {
@@ -783,84 +762,9 @@ const circle = (x, y, r, c) =>
     '" fill-opacity=".18" stroke-width="3"/>'
 
 const stage = document.querySelector('article')
-get('check').onclick = mainAction
-function mainAction() {
-  if (get('check').classList.contains('jumpTo')) {
-    const a = get('answer'),
-      top = stage.getBoundingClientRect().top
-    stage.scrollTop += Math.max(0, a.getBoundingClientRect().top - top - 42)
-    mobileCheck()
-    return
-  }
-  verify()
-}
-function mobileCheck() {
-  if (get('play').inert) return
-  if (get('play').hidden || !D) return
-  const c = get('check'),
-    a = get('answer'),
-    r = a.getBoundingClientRect(),
-    sr = stage.getBoundingClientRect()
-  const jump =
-    !win &&
-    !review &&
-    !String((itemAtual() ? S.item : ans) ?? '').trim() &&
-    a.children.length &&
-    r.top + Math.min(r.height, 55) > sr.bottom + 2 &&
-    stage.scrollTop + stage.clientHeight < stage.scrollHeight - 3
-  const label = jump
-    ? 'Responder ↓'
-    : win
-      ? lastStep()
-        ? 'Desafio final →'
-        : 'Continuar →'
-      : review
-        ? 'Revisei'
-        : openQ() && !itemAtual()
-          ? 'Comparar'
-          : 'Conferir'
-  c.classList.toggle('jumpTo', !!jump)
-  if (c.textContent !== label) c.textContent = label
-  c.setAttribute('aria-label', jump ? 'Ir para a resposta' : label.replace(' →', ''))
-}
-// A pergunta fica na primeira linha do começo ao fim, e o recado entra embaixo dela. Se os dois não
-// couberem, o balão rola até o recado, e “Ler tudo” abre os dois.
-function updateSpeech() {
-  const s = get('speech')
-  s.classList.remove('trim')
-  get('expandQ').hidden = true
-  get('normal').textContent = D.q
-  if (s.scrollHeight > s.clientHeight + 3) {
-    get('expandQ').hidden = false
-    s.classList.add('trim')
-  }
-  s.scrollTop = get('feedback').hidden ? 0 : s.scrollHeight
-}
-function fullQuestion() {
-  const f = get('feedback')
-  openBox(
-    '<h2>' +
-      games[game][0] +
-      '</h2><p class="originalText">' +
-      esc(D.q) +
-      '</p>' +
-      (!f.hidden ? '<p class="expandedReply">' + esc(f.textContent) + '</p>' : '') +
-      flex(
-        (narracao ? btn('Ouvir', 'readQuestion(true)') : '') +
-          btn('Voltar à atividade', 'library.close()'),
-      ),
-  )
-}
-get('speech').insertAdjacentHTML(
-  'beforeend',
-  '<button id="expandQ" hidden onclick="fullQuestion()" aria-label="Ler enunciado e orientação completos">Ler tudo</button>',
-)
-stage.addEventListener('scroll', mobileCheck, { passive: true })
-stage.addEventListener('input', () => requestAnimationFrame(mobileCheck))
 window.addEventListener('resize', () => {
   if (!get('play').hidden) {
     updateSpeech()
-    mobileCheck()
   }
 })
 // Quadros dos casos novos: cada caso diz em `n.p` qual quadro usa, o título e os números dele.

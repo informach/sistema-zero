@@ -133,9 +133,9 @@ for (const faixa of FAIXAS)
     expect(p.texto()).toContain(`Questão 2 de ${total}`)
 
     if (faixa === 'explorador') {
-      // A bolinha da questão anterior volta para ela, com a resposta guardada.
-      expect(p.botoes().some((b) => p.nome(b) === 'Voltar à questão 2')).toBe(false)
-      await p.tocar('Voltar à questão 1')
+      // "Anterior" volta para a questão de antes, com a resposta guardada.
+      await p.tocar('Anterior')
+      expect(p.botoes().some((b) => p.nome(b) === 'Anterior')).toBe(false)
       expect(p.texto()).toContain(`Questão 1 de ${total}`)
       const marcada = p.botoes().find((b) => b.getAttribute('aria-pressed') === 'true')
       expect(marcada ? p.nome(marcada).slice(0, 1) : null).toBe(
@@ -151,13 +151,15 @@ for (const faixa of FAIXAS)
       if (i !== 3) await p.marcar(i === 1 ? errada : p.questoes[i]!.certa)
       for (let vez = 0; vez < 3; vez++) {
         if (i + 1 < total && p.texto().includes(`Questão ${i + 2} de ${total}`)) break
+        // A ação principal é sempre a última do pé.
         const seguir = p
           .botoes()
-          .find((b) =>
+          .filter((b) =>
             /^(Guardar e|Próxima|Continuar|Ir para|Ver as questões|Ver o plano|Revisar e entregar)/.test(
               p.nome(b),
             ),
           )
+          .at(-1)
         if (!seguir) break
         await p.tocar(p.nome(seguir))
       }

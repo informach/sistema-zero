@@ -925,36 +925,6 @@ function finalPrompt() {
     '</textarea></div>'
   )
 }
-function finishFlags() {
-  const cards = document.querySelectorAll('.stop')
-  cards.forEach((b, g) => {
-    const n = totalDone(g),
-      done = !!book.notes[g]?.solved
-    if (n === 3 && !book.retests[g]) {
-      const label = done ? 'Desafio final concluído' : 'Desafio final pendente'
-      b.querySelector('.disc').insertAdjacentHTML(
-        'beforeend',
-        '<span aria-hidden="true" title="' +
-          label +
-          '" class="flag ' +
-          (done ? 'finished' : '') +
-          '">' +
-          (done ? '✓' : '!') +
-          '</span>',
-      )
-      b.setAttribute('aria-label', b.getAttribute('aria-label') + ', ' + label)
-    }
-  })
-  const score = document.querySelector('.score')
-  const n = games.filter((_, g) => book.notes[g]?.solved).length
-  if (score && n) {
-    score.setAttribute(
-      'aria-label',
-      score.getAttribute('aria-label') + ', ' + n + ' desafios concluídos',
-    )
-    score.title = n + ' de 25 desafios finais concluídos'
-  }
-}
 function addLiveTools() {
   const input = get('num')
   if (input) {
@@ -975,14 +945,6 @@ function addLiveTools() {
     ;[...board.childNodes].forEach((n) => {
       if (n.nodeType === 3) n.remove()
     })
-  }
-  if (!win && !review) {
-    const prev = book.notes[game]?.tests || []
-    if (prev.length) {
-      const b = get('play').querySelector('[onclick="diary()"]')
-      b.textContent = prev.length === 2 ? 'Comparar A e B' : 'Diário · 1 teste'
-      b.setAttribute('aria-label', 'Diário de testes. ' + b.textContent)
-    }
   }
   get('board')
     .querySelectorAll('.lattice button')
@@ -1031,7 +993,7 @@ function readQuestion(one) {
       one && !win ? '' : get('instruction').innerText,
       review && !win ? 'Uma resposta possível: ' + D.e : '',
       ...(review && !win ? stepCriteria() : []),
-      get('feedback').hidden ? '' : get('feedback').textContent,
+      respostaDita(),
     ]
       .filter(Boolean)
       .join('. ')
@@ -1137,14 +1099,10 @@ window.addEventListener('message', (event) => {
   port = event.ports[0]
   const { progress, stored, completed, labs } = event.data
   narracao = event.data.narracao === true
-  get('audio').hidden = get('readagain').hidden = !narracao
   if (stored && progress?.done && progress.draft && progress.notes && progress.last) book = progress
   book.retests ??= {}
   for (const k of completed) book.done[k] = true
   for (const k of labs ?? []) if (data[k]) activeLabs.add(k)
-  port.onmessage = (event) => result(event.data)
+  port.onmessage = receber
   menu()
-  // O "Treinar: jogo NN" da correção do simulado do Arquiteto abre direto no jogo.
-  const pedido = event.data.jogo
-  if (Number.isInteger(pedido) && pedido >= 1 && pedido <= games.length) resumeGame(pedido - 1)
 })

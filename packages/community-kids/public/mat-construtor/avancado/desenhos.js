@@ -1,54 +1,3 @@
-function fit() {
-  const panel = document.querySelector('article'),
-    content = get('inside')
-  const cs = getComputedStyle(panel)
-  const h = panel.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom)
-  const w = panel.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight)
-  if (h < 10 || w < 10) return
-  function fits(z) {
-    content.style.zoom = z
-    const box = content.getBoundingClientRect()
-    return box.height <= h + 1 && content.scrollWidth * z <= w + 1
-  }
-  panel.classList.remove('room')
-  if (fits(1)) return
-  let lo = 0.25,
-    hi = 1
-  for (let k = 0; k < 6; k++) {
-    const test = (lo + hi) / 2
-    if (fits(test)) lo = test
-    else hi = test
-  }
-  if (lo < 0.83) {
-    content.style.zoom = 0.83
-    panel.classList.add('room')
-  } else content.style.zoom = lo
-}
-new ResizeObserver(fit).observe(document.querySelector('article'))
-document.fonts.ready.then(fit)
-function stats() {
-  solved = games[game].slice(1, 4).map((ids) => ids.some(complete))
-  get('no').innerText = game + 1
-  progress.innerHTML =
-    '<div class=stars>' +
-    range(3)
-      .map(
-        (j) =>
-          (j ? '<i class="' + (j <= round ? 'done' : '') + '"></i>' : '') +
-          '<button aria-label="Rodada ' +
-          (j + 1) +
-          '" class="' +
-          (solved[j] ? 'won ' : '') +
-          (j === round ? 'current' : '') +
-          '" aria-current="' +
-          (j === round ? 'step' : 'false') +
-          '" onclick="jump(' +
-          j +
-          ')"><svg viewBox="0 0 24 24"><path d="m12 2 3.1 6.6 7.2 1-5.2 5.1 1.3 7.1-6.4-3.4-6.4 3.4 1.3-7.1-5.2-5.1 7.2-1Z"/></svg></button>',
-      )
-      .join('') +
-    '</div>'
-}
 const svg = (w, h, inside) =>
     '<svg class=art viewBox="0 0 ' +
     w +
@@ -187,14 +136,14 @@ function route(x, y) {
     trace = [[px, py]],
     record = [11, 13].includes(game) && i !== 41,
     focus = game === 13 || i === 42
-  let blocks = i === 76 ? ['1,0', '1,1'] : [],
+  const blocks = i === 76 ? ['1,0', '1,1'] : [],
     dirs = [
       [1, 0],
       [0, 1],
       [-1, 0],
       [0, -1],
     ]
-  for (let j of s.a) {
+  for (const j of s.a) {
     px += dirs[j][0]
     py += dirs[j][1]
     trace.push([px, py])
@@ -255,11 +204,11 @@ function route(x, y) {
       )
       .join('') +
     tap('↶', 's.a.pop()', false, 'aria-label="Desfazer passo" ' + (!s.a.length ? 'disabled' : ''))
-  let end = px === x && py === y,
+  const end = px === x && py === y,
     route = s.a.join(''),
     image = svg(X(x) + 26, Y(0) + 26, h)
   if (record) {
-    let seen = s.b.includes(route)
+    const seen = s.b.includes(route)
     controls += tap(
       seen ? 'Já guardei' : 'Guardar',
       "s.b.push(s.a.join(''));s.a=[]",
@@ -267,23 +216,20 @@ function route(x, y) {
       end && !seen ? '' : 'disabled',
     )
     window.routesList = () => {
-      library.className = 'adult explain'
-      library.innerHTML =
-        '<div class=panelHead><h2>Caminhos guardados</h2>' +
-        btn('×', 'library.close()', false, 'aria-label="Fechar"') +
-        '</div><section><div class=caseList>' +
-        s.b
-          .map((t, j) =>
-            btn(
-              [...t].map((z) => 'DC'[z]).join(' ') +
-                (focus ? (through(t) ? ' · pelo ponto rosa' : ' · por fora') : ''),
-              'library.close();s.a=[...s.b[' + j + ']].map(Number);change()',
-            ),
-          )
-          .join('') +
-        '</div><p>D é direita e C é cima. Toque em um caminho para ver o desenho dele.</p></section>'
-      library.showModal()
-      library.scrollTop = 0
+      openBox(
+        '<div class=caseList>' +
+          s.b
+            .map((t, j) =>
+              btn(
+                [...t].map((z) => 'DC'[z]).join(' ') +
+                  (focus ? (through(t) ? ' · pelo ponto rosa' : ' · por fora') : ''),
+                'library.close();s.a=[...s.b[' + j + ']].map(Number);change()',
+              ),
+            )
+            .join('') +
+          '</div><p>D é direita e C é cima. Toque em um caminho para ver o desenho dele.</p>',
+        'Caminhos guardados',
+      )
     }
     return (
       image +
@@ -322,7 +268,7 @@ function tape(parts, total) {
   )
 }
 function clockAt(t) {
-  let c = 112,
+  const c = 112,
     hand = (v, r) => 'M112 112L' + (c + r * Math.sin(v)) + ' ' + (c - r * Math.cos(v))
   return svg(
     224,
@@ -367,7 +313,7 @@ function cubes(heights) {
         path('M40 -30l15 -11v31l-15 11Z', '#3073d5') +
         '</g>'
   })
-  let extra = Math.max(0, Math.max(...heights) - 5) * 31
+  const extra = Math.max(0, Math.max(...heights) - 5) * 31
   return svg(
     72 + heights.length * 60,
     200 + extra,
@@ -635,61 +581,24 @@ function table(labels, rows) {
     106,
   )
 }
-function chooseCase() {
-  const ids = games[game][round + 1]
-  library.className = 'adult'
-  library.innerHTML =
-    '<div class=panelHead><div><small>Rodada ' +
-    (round + 1) +
-    ' · ' +
-    ids.filter(complete).length +
-    ' de ' +
-    ids.length +
-    ' concluídos</small><h2>' +
-    games[game][0] +
-    '</h2></div>' +
-    btn('×', 'library.close()', false, 'aria-label="Fechar"') +
-    '</div><section><h3>Escolha um caso</h3><div class=caseList>' +
-    ids
-      .map((id, j) =>
-        btn(
-          '<small>' +
-            (complete(id) ? '✓ ' : '') +
-            'Caso ' +
-            (j + 1) +
-            (id === i ? ' · atual' : book.cases[id] && !complete(id) ? ' · em andamento' : '') +
-            '</small>' +
-            data[id][0].split('\n\n').at(-1),
-          'library.close();enter(game,round,' + j + ',false,true)',
-          id === i,
-        ),
-      )
-      .join('') +
-    '</div></section><div class=panelFoot>' +
-    btn('Voltar', 'library.close()') +
-    btn('Para o adulto', 'library.close();adult()') +
-    '</div>'
-  library.showModal()
-  library.scrollTop = 0
-}
 function saveShape(size) {
-  let a = s.a
+  const a = s.a
   if (a.length !== size)
     return msg('A peça precisa ter ' + size + ' casas. Você marcou ' + a.length + '.')
-  let seen = new Set([a[0]])
-  for (let j of seen)
-    for (let v of a)
+  const seen = new Set([a[0]])
+  for (const j of seen)
+    for (const v of a)
       if (Math.abs((v % 4) - (j % 4)) + Math.abs((v >> 2) - (j >> 2)) === 1) seen.add(v)
   if (seen.size < size)
     return msg('Tem casa solta. Todas precisam se encostar por um lado inteiro.')
-  let ids = range(8)
+  const ids = range(8)
     .map((r) => {
-      let coords = a.map((j) => {
-        let x = j % 4,
+      const coords = a.map((j) => {
+        const x = j % 4,
           y = j >> 2
         return [(r & 1 ? y : x) * (r & 2 ? -1 : 1), (r & 1 ? x : y) * (r & 4 ? -1 : 1)]
       })
-      let u = Math.min(...coords.map((c) => c[0])),
+      const u = Math.min(...coords.map((c) => c[0])),
         v = Math.min(...coords.map((c) => c[1]))
       return coords
         .map(([x, y]) => x - u + 4 * (y - v))

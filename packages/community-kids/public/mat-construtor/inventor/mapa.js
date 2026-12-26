@@ -4252,33 +4252,6 @@ const data = [
       'Qual informação se perde ao olhar a montagem apenas de frente?',
     ],
   ],
-  mapIcons = [
-    '\n<svg\n  class="lucide lucide-ruler"\n  xmlns="http://www.w3.org/2000/svg"\n  width="24"\n  height="24"\n  viewBox="0 0 24 24"\n  fill="none"\n  stroke="currentColor"\n  stroke-width="2"\n  stroke-linecap="round"\n  stroke-linejoin="round"\n>\n  <path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z" />\n  <path d="m14.5 12.5 2-2" />\n  <path d="m11.5 9.5 2-2" />\n  <path d="m8.5 6.5 2-2" />\n  <path d="m17.5 15.5 2-2" />\n</svg>\n',
-    '\n<svg\n  class="lucide lucide-chart-pie"\n  xmlns="http://www.w3.org/2000/svg"\n  width="24"\n  height="24"\n  viewBox="0 0 24 24"\n  fill="none"\n  stroke="currentColor"\n  stroke-width="2"\n  stroke-linecap="round"\n  stroke-linejoin="round"\n>\n  <path d="M21 12c.552 0 1.005-.449.95-.998a10 10 0 0 0-8.953-8.951c-.55-.055-.998.398-.998.95v8a1 1 0 0 0 1 1z" />\n  <path d="M21.21 15.89A10 10 0 1 1 8 2.83" />\n</svg>\n',
-    '\n<svg\n  class="lucide lucide-between-horizontal-start"\n  xmlns="http://www.w3.org/2000/svg"\n  width="24"\n  height="24"\n  viewBox="0 0 24 24"\n  fill="none"\n  stroke="currentColor"\n  stroke-width="2"\n  stroke-linecap="round"\n  stroke-linejoin="round"\n>\n  <rect width="13" height="7" x="8" y="3" rx="1" />\n  <path d="m2 9 3 3-3 3" />\n  <rect width="13" height="7" x="8" y="14" rx="1" />\n</svg>\n',
-    '\n<svg\n  class="lucide lucide-badge-percent"\n  xmlns="http://www.w3.org/2000/svg"\n  width="24"\n  height="24"\n  viewBox="0 0 24 24"\n  fill="none"\n  stroke="currentColor"\n  stroke-width="2"\n  stroke-linecap="round"\n  stroke-linejoin="round"\n>\n  <path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76" />\n  <path d="m15 9-6 6" />\n  <path d="M9 9h.01" />\n  <path d="M15 15h.01" />\n</svg>\n',
-    '\n<svg\n  class="lucide lucide-boxes"\n  xmlns="http://www.w3.org/2000/svg"\n  width="24"\n  height="24"\n  viewBox="0 0 24 24"\n  fill="none"\n  stroke="currentColor"\n  stroke-width="2"\n  stroke-linecap="round"\n  stroke-linejoin="round"\n>\n  <path d="M2.97 12.92A2 2 0 0 0 2 14.63v3.24a2 2 0 0 0 .97 1.71l3 1.8a2 2 0 0 0 2.06 0L12 19v-5.5l-5-3z" />\n  <path d="m7 16.5-4.74-2.85" />\n  <path d="m7 16.5 5-3" />\n  <path d="M7 16.5v5.17" />\n  <path d="M12 13.5V19l3.97 2.38a2 2 0 0 0 2.06 0l3-1.8a2 2 0 0 0 .97-1.71v-3.24a2 2 0 0 0-.97-1.71L17 10.5z" />\n  <path d="m17 16.5-5-3" />\n  <path d="m17 16.5 4.74-2.85" />\n  <path d="M17 16.5v5.17" />\n  <path d="M7.97 4.42A2 2 0 0 0 7 6.13v4.37l5 3 5-3V6.13a2 2 0 0 0-.97-1.71l-3-1.8a2 2 0 0 0-2.06 0z" />\n  <path d="M12 8 7.26 5.15" />\n  <path d="m12 8 4.74-2.85" />\n  <path d="M12 13.5V8" />\n</svg>\n',
-    '\n<svg\n  class="lucide lucide-calculator"\n  xmlns="http://www.w3.org/2000/svg"\n  width="24"\n  height="24"\n  viewBox="0 0 24 24"\n  fill="none"\n  stroke="currentColor"\n  stroke-width="2"\n  stroke-linecap="round"\n  stroke-linejoin="round"\n>\n  <rect width="16" height="20" x="4" y="2" rx="2" />\n  <line x1="8" x2="16" y1="6" y2="6" />\n  <line x1="16" x2="16" y1="14" y2="18" />\n  <path d="M16 10h.01" />\n  <path d="M12 10h.01" />\n  <path d="M8 10h.01" />\n  <path d="M12 14h.01" />\n  <path d="M8 14h.01" />\n  <path d="M12 18h.01" />\n  <path d="M8 18h.01" />\n</svg>\n',
-    '\n<svg\n  class="lucide lucide-divide"\n  xmlns="http://www.w3.org/2000/svg"\n  width="24"\n  height="24"\n  viewBox="0 0 24 24"\n  fill="none"\n  stroke="currentColor"\n  stroke-width="2"\n  stroke-linecap="round"\n  stroke-linejoin="round"\n>\n  <circle cx="12" cy="6" r="1" />\n  <line x1="5" x2="19" y1="12" y2="12" />\n  <circle cx="12" cy="18" r="1" />\n</svg>\n',
-    '\n<svg\n  class="lucide lucide-binary"\n  xmlns="http://www.w3.org/2000/svg"\n  width="24"\n  height="24"\n  viewBox="0 0 24 24"\n  fill="none"\n  stroke="currentColor"\n  stroke-width="2"\n  stroke-linecap="round"\n  stroke-linejoin="round"\n>\n  <rect x="14" y="14" width="4" height="6" rx="2" />\n  <rect x="6" y="4" width="4" height="6" rx="2" />\n  <path d="M6 20h4" />\n  <path d="M14 10h4" />\n  <path d="M6 14h2v6" />\n  <path d="M14 4h2v6" />\n</svg>\n',
-    '\n<svg\n  class="lucide lucide-package"\n  xmlns="http://www.w3.org/2000/svg"\n  width="24"\n  height="24"\n  viewBox="0 0 24 24"\n  fill="none"\n  stroke="currentColor"\n  stroke-width="2"\n  stroke-linecap="round"\n  stroke-linejoin="round"\n>\n  <path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z" />\n  <path d="M12 22V12" />\n  <polyline points="3.29 7 12 12 20.71 7" />\n  <path d="m7.5 4.27 9 5.15" />\n</svg>\n',
-    '\n<svg\n  class="lucide lucide-repeat"\n  xmlns="http://www.w3.org/2000/svg"\n  width="24"\n  height="24"\n  viewBox="0 0 24 24"\n  fill="none"\n  stroke="currentColor"\n  stroke-width="2"\n  stroke-linecap="round"\n  stroke-linejoin="round"\n>\n  <path d="m17 2 4 4-4 4" />\n  <path d="M3 11v-1a4 4 0 0 1 4-4h14" />\n  <path d="m7 22-4-4 4-4" />\n  <path d="M21 13v1a4 4 0 0 1-4 4H3" />\n</svg>\n',
-    '\n<svg\n  class="lucide lucide-workflow"\n  xmlns="http://www.w3.org/2000/svg"\n  width="24"\n  height="24"\n  viewBox="0 0 24 24"\n  fill="none"\n  stroke="currentColor"\n  stroke-width="2"\n  stroke-linecap="round"\n  stroke-linejoin="round"\n>\n  <rect width="8" height="8" x="3" y="3" rx="2" />\n  <path d="M7 11v4a2 2 0 0 0 2 2h4" />\n  <rect width="8" height="8" x="13" y="13" rx="2" />\n</svg>\n',
-    '\n<svg\n  class="lucide lucide-scale"\n  xmlns="http://www.w3.org/2000/svg"\n  width="24"\n  height="24"\n  viewBox="0 0 24 24"\n  fill="none"\n  stroke="currentColor"\n  stroke-width="2"\n  stroke-linecap="round"\n  stroke-linejoin="round"\n>\n  <path d="M12 3v18" />\n  <path d="m19 8 3 8a5 5 0 0 1-6 0zV7" />\n  <path d="M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1" />\n  <path d="m5 8 3 8a5 5 0 0 1-6 0zV7" />\n  <path d="M7 21h10" />\n</svg>\n',
-    '\n<svg\n  class="lucide lucide-cpu"\n  xmlns="http://www.w3.org/2000/svg"\n  width="24"\n  height="24"\n  viewBox="0 0 24 24"\n  fill="none"\n  stroke="currentColor"\n  stroke-width="2"\n  stroke-linecap="round"\n  stroke-linejoin="round"\n>\n  <path d="M12 20v2" />\n  <path d="M12 2v2" />\n  <path d="M17 20v2" />\n  <path d="M17 2v2" />\n  <path d="M2 12h2" />\n  <path d="M2 17h2" />\n  <path d="M2 7h2" />\n  <path d="M20 12h2" />\n  <path d="M20 17h2" />\n  <path d="M20 7h2" />\n  <path d="M7 20v2" />\n  <path d="M7 2v2" />\n  <rect x="4" y="4" width="16" height="16" rx="2" />\n  <rect x="8" y="8" width="8" height="8" rx="1" />\n</svg>\n',
-    '\n<svg\n  class="lucide lucide-list-checks"\n  xmlns="http://www.w3.org/2000/svg"\n  width="24"\n  height="24"\n  viewBox="0 0 24 24"\n  fill="none"\n  stroke="currentColor"\n  stroke-width="2"\n  stroke-linecap="round"\n  stroke-linejoin="round"\n>\n  <path d="M13 5h8" />\n  <path d="M13 12h8" />\n  <path d="M13 19h8" />\n  <path d="m3 17 2 2 4-4" />\n  <path d="m3 7 2 2 4-4" />\n</svg>\n',
-    '\n<svg\n  class="lucide lucide-axis-3d"\n  xmlns="http://www.w3.org/2000/svg"\n  width="24"\n  height="24"\n  viewBox="0 0 24 24"\n  fill="none"\n  stroke="currentColor"\n  stroke-width="2"\n  stroke-linecap="round"\n  stroke-linejoin="round"\n>\n  <path d="M13.5 10.5 15 9" />\n  <path d="M4 4v15a1 1 0 0 0 1 1h15" />\n  <path d="M4.293 19.707 6 18" />\n  <path d="m9 15 1.5-1.5" />\n</svg>\n',
-    '\n<svg\n  class="lucide lucide-route"\n  xmlns="http://www.w3.org/2000/svg"\n  width="24"\n  height="24"\n  viewBox="0 0 24 24"\n  fill="none"\n  stroke="currentColor"\n  stroke-width="2"\n  stroke-linecap="round"\n  stroke-linejoin="round"\n>\n  <path d="M9 5h8.5a1 1 0 0 1 0 7h-11a1 1 0 0 0 0 7H15" />\n  <circle cx="18" cy="19" r="3" />\n  <circle cx="6" cy="5" r="3" />\n</svg>\n',
-    '\n<svg\n  class="lucide lucide-grid-3x3"\n  xmlns="http://www.w3.org/2000/svg"\n  width="24"\n  height="24"\n  viewBox="0 0 24 24"\n  fill="none"\n  stroke="currentColor"\n  stroke-width="2"\n  stroke-linecap="round"\n  stroke-linejoin="round"\n>\n  <rect width="18" height="18" x="3" y="3" rx="2" />\n  <path d="M3 9h18" />\n  <path d="M3 15h18" />\n  <path d="M9 3v18" />\n  <path d="M15 3v18" />\n</svg>\n',
-    '\n<svg\n  class="lucide lucide-triangle"\n  xmlns="http://www.w3.org/2000/svg"\n  width="24"\n  height="24"\n  viewBox="0 0 24 24"\n  fill="none"\n  stroke="currentColor"\n  stroke-width="2"\n  stroke-linecap="round"\n  stroke-linejoin="round"\n>\n  <path d="M13.73 4a2 2 0 0 0-3.46 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z" />\n</svg>\n',
-    '\n<svg\n  class="lucide lucide-circle-dashed"\n  xmlns="http://www.w3.org/2000/svg"\n  width="24"\n  height="24"\n  viewBox="0 0 24 24"\n  fill="none"\n  stroke="currentColor"\n  stroke-width="2"\n  stroke-linecap="round"\n  stroke-linejoin="round"\n>\n  <path d="M10.1 2.182a10 10 0 0 1 3.8 0" />\n  <path d="M13.9 21.818a10 10 0 0 1-3.8 0" />\n  <path d="M17.609 3.721a10 10 0 0 1 2.69 2.7" />\n  <path d="M2.182 13.9a10 10 0 0 1 0-3.8" />\n  <path d="M20.279 17.609a10 10 0 0 1-2.7 2.69" />\n  <path d="M21.818 10.1a10 10 0 0 1 0 3.8" />\n  <path d="M3.721 6.391a10 10 0 0 1 2.7-2.69" />\n  <path d="M6.391 20.279a10 10 0 0 1-2.69-2.7" />\n</svg>\n',
-    '\n<svg\n  class="lucide lucide-flip-horizontal-2"\n  xmlns="http://www.w3.org/2000/svg"\n  width="24"\n  height="24"\n  viewBox="0 0 24 24"\n  fill="none"\n  stroke="currentColor"\n  stroke-width="2"\n  stroke-linecap="round"\n  stroke-linejoin="round"\n>\n  <path d="M10 12H8" />\n  <path d="M16 12h-2" />\n  <path d="M22 12h-2" />\n  <path d="M4 12H2" />\n  <path d="M7.298 20.288A1 1 0 0 0 8 22h8a1 1 0 0 0 .703-1.712l-3.991-3.99a1 1 0 0 0-1.424-.001z" />\n  <path d="M7.298 3.712A1 1 0 0 1 8 2h8a1 1 0 0 1 .703 1.712l-3.991 3.99a1 1 0 0 1-1.424.001z" />\n</svg>\n',
-    '\n<svg\n  class="lucide lucide-dice-5"\n  xmlns="http://www.w3.org/2000/svg"\n  width="24"\n  height="24"\n  viewBox="0 0 24 24"\n  fill="none"\n  stroke="currentColor"\n  stroke-width="2"\n  stroke-linecap="round"\n  stroke-linejoin="round"\n>\n  <rect width="18" height="18" x="3" y="3" rx="2" ry="2" />\n  <path d="M16 8h.01" />\n  <path d="M8 8h.01" />\n  <path d="M8 16h.01" />\n  <path d="M16 16h.01" />\n  <path d="M12 12h.01" />\n</svg>\n',
-    '\n<svg\n  class="lucide lucide-circle-dot"\n  xmlns="http://www.w3.org/2000/svg"\n  width="24"\n  height="24"\n  viewBox="0 0 24 24"\n  fill="none"\n  stroke="currentColor"\n  stroke-width="2"\n  stroke-linecap="round"\n  stroke-linejoin="round"\n>\n  <circle cx="12" cy="12" r="1" />\n  <circle cx="12" cy="12" r="10" />\n</svg>\n',
-    '\n<svg\n  class="lucide lucide-chart-column"\n  xmlns="http://www.w3.org/2000/svg"\n  width="24"\n  height="24"\n  viewBox="0 0 24 24"\n  fill="none"\n  stroke="currentColor"\n  stroke-width="2"\n  stroke-linecap="round"\n  stroke-linejoin="round"\n>\n  <path d="M3 3v16a2 2 0 0 0 2 2h16" />\n  <path d="M18 17V9" />\n  <path d="M13 17V5" />\n  <path d="M8 17v-3" />\n</svg>\n',
-    '\n<svg\n  class="lucide lucide-layers"\n  xmlns="http://www.w3.org/2000/svg"\n  width="24"\n  height="24"\n  viewBox="0 0 24 24"\n  fill="none"\n  stroke="currentColor"\n  stroke-width="2"\n  stroke-linecap="round"\n  stroke-linejoin="round"\n>\n  <path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z" />\n  <path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12" />\n  <path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17" />\n</svg>\n',
-    '\n<svg\n  class="lucide lucide-box"\n  xmlns="http://www.w3.org/2000/svg"\n  width="24"\n  height="24"\n  viewBox="0 0 24 24"\n  fill="none"\n  stroke="currentColor"\n  stroke-width="2"\n  stroke-linecap="round"\n  stroke-linejoin="round"\n>\n  <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z" />\n  <path d="m3.3 7 8.7 5 8.7-5" />\n  <path d="M12 22V12" />\n</svg>\n',
-  ],
   pieces = [
     {
       id: 'p1',
@@ -4307,54 +4280,6 @@ const data = [
     },
     { id: 'p3', nome: 'Peça 3', cor: '#a34a00', celulas: [[0, 0, 0]] },
   ]
-function menu() {
-  send({ type: 'stopNarration' })
-  if (library.open) library.close()
-  const home = get('trail'),
-    recent = book.recent?.[0]
-  const total = games.reduce((n, _, g) => n + totalDone(g), 0)
-  const next = recent != null && isActive(recent) ? recent : games.findIndex((_, j) => isActive(j))
-  const focus = next < 0 ? (recent ?? 24) : next
-  const action = next < 0 ? 'Jogar de novo' : book.last[focus] ? 'Continuar' : 'Começar'
-  get('play').hidden = true
-  home.hidden = false
-  document.body.dataset.theme = 0
-  if (location.hash)
-    try {
-      history.replaceState(null, '', location.pathname + location.search)
-    } catch {}
-  home.innerHTML = `<div class="mapTop"><div><strong>${biblioteca.label}</strong><h1>${biblioteca.title}</h1></div>
- <button id="goMap" onclick="resumeGame(${focus})"><img src="${pics[next < 0 ? 2 : 1]}" alt=""><span>${next < 0 ? 'Rever · ' + (focus + 1) : action + ' · ' + (focus + 1)}<br><b>${games[focus][0]}</b></span>➜</button>
- <div class="score" aria-label="${total} de 75 estrelas"><span>★</span> ${total} / 75</div>
- <button class="mapAudio" onclick="readMap()" aria-label="Ouvir" ${narracao ? '' : 'hidden'}>${get('audio').innerHTML}</button></div>
- <div class="isles">${islands
-   .map(
-     (
-       name,
-       k,
-     ) => `<section data-theme="${k}" aria-label="${name}"><h2>${name}</h2><div class="route">
- <svg class="road" preserveAspectRatio="none" viewBox="0 0 100 100" aria-hidden="true"><path d="M10 56 Q20 20 30 40 T50 56 T70 40 Q80 22 90 56" fill="none" stroke="var(--edge)" stroke-width="5" stroke-dasharray="5 10" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>
- ${games
-   .slice(k * 5, k * 5 + 5)
-   .map(([title, ...sets], idx) => {
-     const j = k * 5 + idx
-     return `<button class="stop" aria-label="${j + 1}. ${title}, ${totalDone(j)} de 3 estrelas" ${j === next ? 'aria-current="step"' : ''} onclick="resumeGame(${j})">
- <span class="disc">${mapIcons[j]}<b>${j + 1}</b><span class="mapStars">${sets
-   .slice(0, 3)
-   .map(
-     (ids) =>
-       '<i class="' +
-       (ids.every(complete) ? 'earned' : ids.some(complete) ? 'partial' : '') +
-       '">★</i>',
-   )
-   .join('')}</span></span><span>${title}</span></button>`
-   })
-   .join('')}</div></section>`,
-   )
-   .join('')}</div><div class="mapFoot">${downloadLink()}</div>`
-  home.scrollTop = mapY
-  if (game >= 0) home.querySelectorAll('.stop')[game].focus({ preventScroll: true })
-}
 const bridges = [
   [
     'A fita de 24 cm vira uma de 48 cm. Com seis partes iguais, cada parte…',
@@ -4533,14 +4458,7 @@ const bridges = [
   ],
 ]
 const get = (id) => document.getElementById(id),
-  range = (n) => Array.from({ length: n }, (_, j) => j),
-  islands = [
-    'Partes e relações',
-    'Números e operações',
-    'Regras e lógica',
-    'Espaço e formas',
-    'Dados e modelos',
-  ]
+  range = (n) => Array.from({ length: n }, (_, j) => j)
 let port,
   narracao = false
 const activeLabs = new Set()
@@ -4548,7 +4466,6 @@ function send(message) {
   port.postMessage(message)
 }
 let book = { last: {}, done: {}, notes: {}, draft: {} },
-  mapY = 0,
   game = -1,
   id,
   D,
@@ -4575,19 +4492,13 @@ function save() {
   if (game >= 0 && id != null)
     book.draft[id] = { S, ans, feedback: win ? detail : book.draft[id]?.feedback }
   send({ type: 'save', book })
+  anotarPasso()
 }
 function downloadLink() {
   return ''
 }
 function say(t) {
   if (narracao) send({ type: 'narrate', text: t.slice(0, 2000) })
-}
-function readMap() {
-  say(
-    'Matemática. Inventor. Básico. ' +
-      get('goMap').innerText +
-      '. Ou escolha um dos vinte e cinco jogos.',
-  )
 }
 // “Ouvir” lê sempre a pergunta e o que há para escolher; o recado do Zappy vem no fim.
 function speak() {
@@ -4606,21 +4517,12 @@ function speak() {
         D.q,
         asking() ? D.ask.q : '',
         list.length ? (D.order ? 'Passos: ' : 'Respostas: ') + list.join('; ') + '.' : '',
-        get('feedback').textContent,
+        respostaDita(),
       ]
         .filter(Boolean)
         .join(' '),
     ),
   )
-}
-function msg(s, p = 0) {
-  get('normal').textContent = D.q
-  const f = get('feedback')
-  f.hidden = s === D.q
-  f.textContent = f.hidden ? '' : s
-  f.className = p === 2 ? 'good' : ''
-  get('speech').scrollTop = f.hidden ? 0 : get('speech').scrollHeight
-  get('zappy').src = pics[p]
 }
 function repeatQ() {
   msg(D.q, 1)
@@ -4779,10 +4681,8 @@ function jump(j) {
   if (cases.includes(id)) return
   const k = cases.find((x) => !passed(x)) ?? cases[0]
   revisit(k)
-  get('progress').querySelectorAll('button')[j].focus({ preventScroll: true })
 }
 function resumeGame(g) {
-  if (!get('trail').hidden) mapY = get('trail').scrollTop
   game = g
   const session = book.retests[g]
   replay = !!session
@@ -4793,7 +4693,7 @@ function resumeGame(g) {
     enter(all(g).at(-1))
     win = true
     draw()
-    diary(true)
+    mostrarFim()
   } else revisit(first)
 }
 function replayGame() {
@@ -4806,7 +4706,7 @@ function lastStep() {
   return all(game).every(passed)
 }
 function proceed() {
-  if (lastStep()) return diary(true)
+  if (lastStep()) return mostrarFim()
   const list = all(game)
   revisit(
     list
@@ -4842,36 +4742,13 @@ function enter(k, reset = false) {
   book.last[game] = { id }
   book.recent = [game]
   save()
-  get('trail').hidden = true
-  get('play').hidden = false
-  document.body.dataset.theme = Math.floor(game / 5)
-  get('no').textContent = game + 1
-  get('nameTitle').textContent = games[game][0]
+  abrirTela()
   repeatQ()
   draw()
   document.querySelector('article').scrollTop = 0
 }
 function again() {
   enter(id, true)
-}
-function openBox(html) {
-  library.innerHTML =
-    '<div class="panel"><button class="dismiss" aria-label="Fechar" onclick="library.close()">×</button>' +
-    html +
-    '</div>'
-  library.showModal()
-  library.scrollTop = 0
-}
-function adult() {
-  openBox(
-    '<h2>Para acompanhar</h2><p>Peça uma previsão antes do teste. Mude apenas uma condição e compare com a previsão no diário. Uma explicação pode ser oral.</p><h3>Ponte</h3><p>' +
-      games[game][4] +
-      '</p><p>' +
-      all(game).filter(complete).length +
-      ' de ' +
-      all(game).length +
-      ' etapas concluídas. As explicações abertas são autoavaliadas. Os registros ficam neste navegador.</p><button onclick="library.close()">Voltar</button>',
-  )
 }
 function snapshots() {
   const n = book.notes[game],
@@ -4915,45 +4792,11 @@ function restoreTest(j) {
   book.draft[r.id] = structuredClone(r)
   enter(r.id)
 }
-function diary(end = false) {
-  book.notes[game] ??= {}
-  const n = book.notes[game]
-  openBox(
-    '<h2>' +
-      (end ? 'Desafio final' : 'Diário de testes') +
-      '</h2><p>' +
-      games[game][0] +
-      '</p>' +
-      (end ? bridge() + '<details><summary>Consultar o diário de testes</summary>' : '') +
-      '<div id=records>' +
-      snapshots() +
-      '</div>' +
-      ['Minha hipótese', 'O que testei e o que mudou', 'Ponte · ' + games[game][4]]
-        .map(
-          (t, j) =>
-            '<label>' +
-            t +
-            '<textarea maxlength="750" oninput="book.notes[game][' +
-            j +
-            ']=this.value;save()">' +
-            esc(n[j]) +
-            '</textarea></label>',
-        )
-        .join('') +
-      '<small>Registro opcional neste navegador. Você também pode explicar em voz alta.</small>' +
-      (end ? '</details>' : '') +
-      '<div class="flex"><button onclick="library.close();' +
-      (end ? 'menu()' : '') +
-      '">' +
-      (end ? 'Mapa' : 'Voltar ao teste') +
-      '</button>' +
-      (end ? '<button onclick="replayGame()">Jogar de novo</button>' : '') +
-      (end && game < 24
-        ? '<button class="purple" onclick="library.close();resumeGame(game+1)">Próximo jogo →</button>'
-        : '') +
-      '</div>',
-  )
-}
+const perguntasDoDiario = () => [
+  'Minha hipótese',
+  'O que testei e o que mudou',
+  'Ponte · ' + games[game][4],
+]
 function draw() {
   expected = null
   options = D.o
@@ -4966,33 +4809,10 @@ function draw() {
   const r = rounds(game),
     idx = r.findIndex((a) => a.includes(id)),
     list = r[idx]
-  get('progress').innerHTML =
-    '<div class="stars" role="group" aria-label="Rodada ' +
-    (idx + 1) +
-    ' de 3">' +
-    r
-      .map(
-        (a, j) =>
-          '<button type="button" onclick="jump(' +
-          j +
-          ')" aria-label="Rodada ' +
-          (j + 1) +
-          (a.every(passed) ? ', concluída' : '') +
-          '" aria-current="' +
-          (idx === j ? 'step' : 'false') +
-          '" class="orb ' +
-          (idx === j ? 'current ' : '') +
-          (a.every(passed) ? 'won' : '') +
-          '"><svg viewBox="0 0 24 24"><path d="m12 2 3.1 6.4 7 1-5.1 5 1.2 7-6.2-3.3-6.2 3.3 1.2-7-5.1-5 7-1Z"/></svg></button>',
-      )
-      .join('<i></i>') +
-    '</div>'
   get('board').innerHTML = art
   get('board').inert = win
   get('question').innerHTML =
-    '<span class="roundLabel">Rodada ' +
-    (idx + 1) +
-    ' de 3</span><span class="caseLabel">' +
+    '<span class="caseLabel">' +
     (D.transfer ? 'Novo caso' : D.lab ? 'Laboratório' : 'Etapa') +
     ' ' +
     (list.indexOf(id) + 1) +
@@ -5043,23 +4863,16 @@ function draw() {
             : '<input id="num" maxlength="160" autocomplete="off" inputmode="text" placeholder="Resposta" aria-label="Resposta" value="' +
               esc(ans) +
               '" oninput="ans=this.value;save()" onkeydown="if(event.key===\'Enter\')verify()">'
-  get('tray').innerHTML = '<button class="purple" onclick="diary()">✎ Diário de testes</button>'
+  get('tray').innerHTML = ''
   if (D.lab && activeLabs.has(D.i))
     get('tray').insertAdjacentHTML(
       'beforeend',
       btn('Continuar no laboratório', "send({type:'lab',id})"),
     )
   enhance()
-  get('check').classList.toggle('advancing', win)
-  get('check').textContent = win
-    ? lastStep()
-      ? 'Desafio final →'
-      : 'Continuar →'
-    : review
-      ? 'Já comparei'
-      : openQ() && !asking()
-        ? 'Comparar'
-        : 'Conferir'
+  dizerAcao(
+    win ? seguinte() : review ? 'Já comparei' : openQ() && !asking() ? 'Comparar' : 'Conferir',
+  )
 }
 function choose(j) {
   ans = options[j]
@@ -5153,7 +4966,7 @@ const missing = () => {
     : 'Escreva uma resposta antes de conferir.'
 }
 function verify() {
-  if (get('play').inert) return
+  if (tela.conferindo) return
   if (win) return proceed()
   if (ready) return msg(ready)
   if (D.kind === 'justification') {
@@ -5202,8 +5015,7 @@ function verify() {
     D.kind === 'pieces'
       ? pieces.map((_, j) => S.ar.flatMap((v, i) => (v === j + 1 ? [i] : [])))
       : []
-  get('play').inert = true
-  get('check').textContent = 'Conferindo…'
+  travar(true)
   send({
     type: 'submit',
     id,
@@ -5214,7 +5026,7 @@ function verify() {
   })
 }
 function result({ error, passed: accepted, lab, feedback }) {
-  get('play').inert = false
+  travar(false)
   draw()
   if (error) return msg('Não consegui salvar. Confira a conexão e tente novamente.')
   // O recado de quem trocou uma conta conhecida vale mais que a dica geral.

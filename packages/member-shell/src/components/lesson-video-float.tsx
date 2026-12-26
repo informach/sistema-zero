@@ -111,6 +111,7 @@ export function LessonVideoToggle({
     return (
       <BotaoDePainel
         icone={Tv}
+        emPeNoCelular
         aria-pressed={toggle.on}
         onClick={toggle.toggle}
         {...{ [VIDEO_TOGGLE_ATTR]: '' }}

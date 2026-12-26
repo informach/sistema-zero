@@ -1320,24 +1320,6 @@ function brief() {
     '<br>Use as rodadas para testar uma ideia antes de decidir.</div>'
   )
 }
-function reportLink() {
-  return '<button class="memoLink" onclick="makeReport()">Revisar meu registro</button>'
-}
-function makeReport() {
-  const n = book.notes[game],
-    a = reportV(n)
-  const end = !!get('claim')
-  library.innerHTML =
-    '<div class="panel"><button class="dismiss" aria-label="Fechar" onclick="library.close()">×</button><h2>Registro para a equipe</h2><p>Revise as evidências e explique a decisão com suas palavras. Este registro fica no navegador.</p><div class="memoV">' +
-    esc(a.join('\n\n')) +
-    '</div>' +
-    flex(btn('Voltar ao diário', 'diary(' + end + ')') + btn('Salvar texto', 'exportMemo()')) +
-    '</div>'
-  library.scrollTop = 0
-}
-function exportMemo() {
-  send({ type: 'exportDiary', game: game + 1, text: library.querySelector('.memoV').innerText })
-}
 /** Os dias da pergunta do calendário ("daqui a 1.000 dias"). */
 function daysAhead() {
   return Number(/a ([\d.]+) dias/.exec(D.q)?.[1].replace('.', '') ?? 0)
@@ -1920,7 +1902,6 @@ function useModel(el) {
   el.remove()
   save()
   repeatQ()
-  mobileCheck()
   get('check').focus({ preventScroll: true })
 }
 function journalRecord() {
@@ -1993,15 +1974,11 @@ window.addEventListener('message', (event) => {
   port = event.ports[0]
   const { progress, stored, completed } = event.data
   narracao = event.data.narracao === true
-  get('audio').hidden = get('readagain').hidden = !narracao
   if (stored && progress?.done && progress.draft && progress.notes && progress.last) book = progress
   book.retests ??= {}
   for (const k of completed) book.done[k] = true
-  port.onmessage = (event) => result(event.data)
+  port.onmessage = receber
   menu()
-  // O "Treinar: jogo NN" da correção do simulado do Visionário abre direto no jogo.
-  const pedido = event.data.jogo
-  if (Number.isInteger(pedido) && pedido >= 1 && pedido <= games.length) resumeGame(pedido - 1)
 })
 // —— Quadros das rodadas novas. Cada um lê os números da pergunta. ——
 const quadros = {

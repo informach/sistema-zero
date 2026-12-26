@@ -14,6 +14,7 @@ import roteiro from '../public/computacao-explorador/roteiro.json'
 import { mapaDeComputacao, ordemDosJogos, vila } from '../src/components/kids/computacao/catalogo'
 import { conectar, resposta } from '../src/components/kids/computacao/tentativas'
 import { PLAYER_IDS as ids, playerView } from './fixtures/activity-player-view'
+import { trechoDaResposta } from './support/computacao-tela'
 
 const dir = resolve(
   import.meta.dirname,
@@ -76,14 +77,13 @@ const source = readFileSync(
   resolve(import.meta.dirname, '../public/computacao-explorador/jogos.js'),
   'utf8',
 )
-const encode = runInNewContext(
-  source.slice(source.indexOf('function answer('), source.indexOf('let pending')) + ';answer',
-) as (
+const responder = runInNewContext(trechoDaResposta(source) + ';answer') as (
   game: number,
   round: number,
-  arr: (boolean | string | number)[],
-  stamp?: number,
+  estado: { arr: (boolean | string | number)[]; stamp?: number },
 ) => string | string[]
+const encode = (i: number, j: number, arr: (boolean | string | number)[], stamp?: number) =>
+  responder(i, j, { arr, stamp })
 function verify(i: number, j: number, answer: string | string[]) {
   const { home, variant } = games[i]!
   const workspace = variant.steps[j]!.workspace

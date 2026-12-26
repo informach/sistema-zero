@@ -2,7 +2,15 @@ import { describe, expect, test } from 'bun:test'
 import { Lightbulb } from 'lucide-react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { Botao, BotaoComFigura } from '../../src/kids/botao'
-import { emTexto, iconeDeTexto, type Jogo, TelaDeUmJogo, telaDoJogo } from '../../src/kids/moldura'
+import {
+  emTexto,
+  iconeDeTexto,
+  type Jogo,
+  janelaDoJogo,
+  TelaDeUmJogo,
+  TITULO_DA_JANELA,
+  telaDoJogo,
+} from '../../src/kids/moldura'
 
 /** O que só muda na escrita: a barra no fim da etiqueta, o apóstrofo e a imagem que o React adianta. */
 const igual = (texto: string) =>
@@ -81,5 +89,119 @@ describe('em texto', () => {
     const semMiolo = (texto = '') =>
       texto.replace(/<svg[^>]*stroke-width="([^"]+)"[^>]*>.*<\/svg>/, 'svg $1')
     expect(semMiolo(jogo)).toBe(semMiolo(lucide))
+  })
+
+  test('a abertura troca o palco pelo convite, as rodadas e a telinha, com um botão só', () => {
+    const jogo: Jogo = {
+      ...JOGO,
+      apoios: undefined,
+      palco: undefined,
+      dica: undefined,
+      botoes: undefined,
+      acao: undefined,
+      abertura: {
+        nomes: ['Experimentar', 'O que mudou?', 'Desafio'],
+        telinha: {
+          palco: '<div class="mesa"></div>',
+          legenda: 'Toque na maçã.',
+          deNovo: { 'data-go': 'again' },
+        },
+        chamando: true,
+        mao: '<svg data-mao=""></svg>',
+        acao: {
+          liga: { 'data-go': 'start' },
+          nome: 'Vamos!',
+          papel: 'seguir',
+        },
+      },
+    }
+    const abertura = telaDoJogo(jogo)
+    expect(igual(abertura)).toBe(igual(renderToStaticMarkup(<TelaDeUmJogo {...jogo} />)))
+    expect(abertura).toContain('São 3 rodadas')
+    expect(abertura).toContain('data-go="again"')
+    expect(abertura).toContain('<svg data-mao="">')
+    expect(abertura).toContain('<div class="mesa">')
+    expect(abertura.match(/kz-botao--seguir/g)).toHaveLength(1)
+    expect(abertura.match(/kz-balao"/g) ?? abertura.match(/kz-balao /g)).toHaveLength(1)
+    expect(abertura).not.toContain('kz-pe')
+    // Na Faísca não há lista para ler, e a placa tem o número da parada.
+    const faisca = telaDoJogo({
+      ...jogo,
+      numero: 4,
+      rodadas: undefined,
+      abertura: jogo.abertura && { ...jogo.abertura, nomes: undefined },
+    })
+    expect(faisca).not.toContain('rodadas')
+    expect(faisca).toContain('kz-balao--cima')
+    expect(faisca).toContain('kz-placa__numero">4</b>')
+    expect(faisca).not.toContain('kz-placa__lugar')
+    expect(faisca).toContain('data-com-palavra')
+  })
+
+  test('o fim do jogo toma o lugar das peças, com a carta quando há pergunta', () => {
+    const fim = telaDoJogo({
+      ...JOGO,
+      fala: undefined,
+      palco: undefined,
+      fim: {
+        cena: { pronta: '/vitoria.webp' },
+        carta: [
+          { titulo: 'Desafio para explicar' },
+          { campo: { nome: 'resposta', rotulo: 'Minha explicação', valor: 'a < b' } },
+        ],
+      },
+    })
+    expect(fim).toContain('Você fez o jogo todo!')
+    expect(fim).toContain('<label for="resposta">Minha explicação</label>')
+    expect(fim).toContain('>a &lt; b</textarea>')
+    expect(fim).not.toContain('kz-balao')
+    expect(fim).not.toContain('class="arena"')
+  })
+
+  test('a janela tem nome, fechar e o que o jogo pediu', () => {
+    const { classe, html } = janelaDoJogo({
+      titulo: 'Diário de testes',
+      simbolo: { icone: 'diario', cor: 'laranja' },
+      fechar: { 'data-go': 'close' },
+      conteudo: [
+        {
+          lista: { nome: 'qual', rotulo: 'Atividade' },
+          opcoes: [
+            { valor: '0', nome: 'Primeira' },
+            { valor: '1', nome: 'Segunda', escolhida: true },
+          ],
+        },
+        {
+          chave: {
+            nome: 'narrar',
+            rotulo: 'Narrar as rodadas',
+            ligada: true,
+            liga: { 'data-go': 'auto' },
+          },
+        },
+        { recolhido: 'Conferência', dentro: [{ cru: '<table></table>' }] },
+      ],
+      acoes: [{ liga: { 'data-go': 'close' }, nome: 'Voltar ao jogo', papel: 'outro' }],
+    })
+    expect(classe).toBe('kz-janela kz-janela--gaveta')
+    expect(html).toContain(`<h2 id="${TITULO_DA_JANELA}"`)
+    expect(html).toContain('<option value="1" selected="">Segunda</option>')
+    expect(html).toContain('data-go="auto" role="switch"')
+    expect(html).toContain('aria-checked="true"')
+    expect(html).toContain('<table></table>')
+    expect(html.split('data-go="close"')).toHaveLength(3)
+  })
+
+  test('a janela que pergunta leva o Zappy e o Ouvir ao lado do título', () => {
+    const { html } = janelaDoJogo({
+      largura: 'comum',
+      titulo: 'Quer parar agora?',
+      zappy: 'blob:zappy',
+      ouvir: { liga: { 'data-go': 'listen' }, estado: 'falando' },
+      fechar: { 'data-go': 'close' },
+    })
+    expect(html).toContain('src="blob:zappy"')
+    expect(html).toContain('data-go="listen"')
+    expect(html).toContain('data-estado="falando"')
   })
 })

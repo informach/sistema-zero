@@ -12,20 +12,18 @@ import {
   useCataloguePage,
 } from '@sistemazero/member-shell/components/activity-library/catalogue-page'
 import { EsqueletoDeLinhas } from '@sistemazero/member-shell/components/estados/esqueletos-de-lista'
+import {
+  AvisoDeFalha,
+  Botao,
+  Cartao,
+  Grade,
+  Ladrilho,
+  TituloDaParte,
+} from '@sistemazero/member-shell/components/kids'
 import { sessionFetch as fetch } from '@sistemazero/member-shell/lib/session-fetch'
-import { Button } from '@sistemazero/ui/button'
-import { ListTodo } from 'lucide-react'
+import { ChevronDown, ListTodo } from 'lucide-react'
 import Link from 'next/link'
 import { useCallback, useEffect, useState } from 'react'
-import {
-  FAISCA_ATIVIDADES_NAO_VIERAM,
-  FAISCA_PARA_FAZER_VAZIO,
-  FAISCA_PARA_FAZER_VAZIO_DETALHE,
-  FaiscaPedacoNaoVeio,
-  FaiscaVazio,
-  FaiscaVerMais,
-} from '@/components/kids/faisca/faisca-estados'
-import { useFaixaVisual } from '@/components/kids/moldura/faixa'
 
 /** Para onde a sugestão leva: a tentativa aberta, ou a ficha da revisão vigente para começar. */
 export function suggestionHref(suggestion: LearnerActivitySuggestion): string {
@@ -64,7 +62,6 @@ export function ToDoList({ subjectKey }: { subjectKey: string }) {
 }
 const suggestionKey = (item: LearnerActivitySuggestion) => item.suggestionId
 function SubjectToDoList({ subjectKey }: { subjectKey: string }) {
-  const faisca = useFaixaVisual() === 'faisca'
   const [sessionChanged, setSessionChanged] = useState(false)
   const load = useCallback(async (cursor: ActivitySuggestionCursor | null, signal: AbortSignal) => {
     const response = await fetch(`/api/bibliotecas/para-fazer?${cataloguePageQuery(cursor)}`, {
@@ -93,74 +90,59 @@ function SubjectToDoList({ subjectKey }: { subjectKey: string }) {
     }
   }, [])
   return (
-    <section aria-labelledby="para-fazer-titulo" className="flex flex-col gap-3">
-      <h2 id="para-fazer-titulo" className="flex items-center gap-2 text-xl font-semibold">
-        <ListTodo aria-hidden className="size-5" /> Para fazer
-      </h2>
+    <section
+      aria-labelledby="para-fazer-titulo"
+      className="flex flex-col gap-[calc(var(--fx-vao)*0.6)]"
+    >
+      <TituloDaParte id="para-fazer-titulo" ouvir={null}>
+        <span className="kz-linha">
+          <Ladrilho icone={ListTodo} cor="azul" /> Para fazer
+        </span>
+      </TituloDaParte>
       {sessionChanged ? (
         <p role="status">Abra esta página novamente para conferir as sugestões da sessão atual.</p>
       ) : !catalog.page && !catalog.error ? (
         <EsqueletoDeLinhas frase="Buscando o que é para fazer" quantas={2} />
-      ) : faisca && !catalog.page ? (
-        <FaiscaPedacoNaoVeio
-          titulo={FAISCA_ATIVIDADES_NAO_VIERAM}
-          tentarDeNovo={() => void catalog.reload()}
-          ouvir
-        />
-      ) : faisca && catalog.page?.items.length === 0 && !catalog.page.hasMore ? (
-        <FaiscaVazio frase={FAISCA_PARA_FAZER_VAZIO} detalhe={FAISCA_PARA_FAZER_VAZIO_DETALHE} />
-      ) : faisca && catalog.page?.items.length === 0 ? null : !catalog.page && catalog.error ? (
-        <p role="status" className="text-sm">
-          Não deu para ver as sugestões agora. Tente de novo mais tarde.
-        </p>
-      ) : catalog.page?.items.length === 0 ? (
-        <p className="text-sm">
+      ) : !catalog.page ? (
+        <>
+          <AvisoDeFalha>Não deu para ver as sugestões agora.</AvisoDeFalha>
+          <Botao papel="denovo" className="self-start" onClick={() => void catalog.reload()}>
+            Tentar de novo
+          </Botao>
+        </>
+      ) : catalog.page.items.length === 0 ? (
+        <p>
           {catalog.page.hasMore
             ? 'Ainda há sugestões para conferir.'
             : 'Quando alguém da sua família sugerir uma atividade, ela aparece aqui.'}
         </p>
       ) : (
-        <ul className="grid gap-3 sm:grid-cols-2">
-          {catalog.page?.items.map((suggestion) => (
+        <Grade colunas={2}>
+          {catalog.page.items.map((suggestion) => (
             <li key={suggestion.suggestionId}>
-              <Link
-                prefetch={false}
-                href={suggestionHref(suggestion)}
-                className="kids-carta flex min-h-11 flex-col gap-1 p-4"
-              >
-                <span className="font-semibold">
-                  {activityLearnerTitle(suggestion.activityTitle)}
-                </span>
-                <span className="text-sm">
+              <Cartao como={Link} prefetch={false} href={suggestionHref(suggestion)}>
+                <span className="kz-nome">{activityLearnerTitle(suggestion.activityTitle)}</span>
+                <span className="kz-apoio">
                   Sugestão da sua família · {suggestionStatus(suggestion.attempt?.state ?? null)}
                 </span>
-              </Link>
+              </Cartao>
             </li>
           ))}
-        </ul>
+        </Grade>
       )}
       {!sessionChanged && catalog.page && catalog.error ? (
-        faisca ? (
-          <FaiscaPedacoNaoVeio
-            titulo={FAISCA_ATIVIDADES_NAO_VIERAM}
-            tentarDeNovo={() => void catalog.more()}
-            ouvir
-          />
-        ) : (
-          <p role="status">Não deu para ver mais sugestões agora. Tente de novo.</p>
-        )
+        <AvisoDeFalha>Não deu para ver mais sugestões agora. Tente de novo.</AvisoDeFalha>
       ) : null}
       {!sessionChanged && catalog.page?.hasMore ? (
-        faisca ? (
-          <FaiscaVerMais carregando={catalog.loading} onClick={() => void catalog.more()} />
-        ) : (
-          <Button disabled={catalog.loading} onClick={() => void catalog.more()}>
-            Ver mais sugestões
-          </Button>
-        )
-      ) : null}
-      {!faisca && !sessionChanged && !catalog.page && catalog.error ? (
-        <Button onClick={() => void catalog.reload()}>Tentar de novo</Button>
+        <Botao
+          papel="outro"
+          icone={ChevronDown}
+          className="self-center"
+          disabled={catalog.loading}
+          onClick={() => void catalog.more()}
+        >
+          Ver mais sugestões
+        </Botao>
       ) : null}
     </section>
   )

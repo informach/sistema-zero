@@ -4,17 +4,18 @@
  * errado: quem fala é o `jogos.js` de cada nível, e uma conta com a medida de outro laboratório
  * derrubava a frase inteira. A criança errava e nada acontecia.
  */
-import { describe, expect, test } from 'bun:test'
+import { afterAll, describe, expect, test } from 'bun:test'
 import { readdirSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
-import { runInNewContext } from 'node:vm'
 import { getActivityLabEngine } from '@sistemazero/core/activity-labs/engine/registry'
+import { abrirMapa, fecharMapa, type NivelDeMatematica } from './support/mapa-de-matematica'
+
+afterAll(fecharMapa)
 
 const docs = resolve(
   import.meta.dirname,
   '../../../docs/aulas-interativas/arquiteto/bibliotecas/matematica-olimpica',
 )
-const telas = resolve(import.meta.dirname, '../public/mat-construtor')
 const SUJEIRA = /undefined|NaN|Infinity|null|\[object/
 
 const TEXTO_INTERNO =
@@ -28,41 +29,12 @@ const POSSIVEIS = [
 
 type Tentativa = { id: number; respostas: string[] }
 
-/** Os três roteiros do nível num navegador de mentira: `falas` guarda o que o Zappy diria. */
+/** O nível inteiro na tela do design system: `falas` guarda o que o Zappy diria. */
 function abrir(nivel: string) {
-  const roteiros = ['mapa.js', 'desenhos.js', 'jogos.js'].map((nome) =>
-    readFileSync(resolve(telas, `arquiteto-${nivel}`, nome), 'utf8'),
-  )
-  const elemento = () => ({
-    addEventListener() {},
-    insertAdjacentHTML() {},
-    scrollIntoView() {},
-    querySelectorAll: () => [],
-    querySelector: () => null,
-    classList: { toggle() {}, add() {}, remove() {} },
-    style: {},
-    dataset: {},
-    textContent: '',
-  })
-  const elementos = new Map<string, ReturnType<typeof elemento>>()
-  const mundo = {
-    innerWidth: 1366,
-    structuredClone,
-    requestAnimationFrame() {},
-    document: {
-      getElementById(id: string) {
-        const achado = elementos.get(id) ?? elemento()
-        elementos.set(id, achado)
-        return achado
-      },
-      querySelector: elemento,
-      querySelectorAll: () => [],
-    },
-    window: { addEventListener() {} },
-  }
-  const correr = runInNewContext(
-    `${roteiros.join('\n;\n')}
-    let falas = []
+  const { correr } = abrirMapa(
+    `arquiteto-${nivel}` as NivelDeMatematica,
+    {},
+    `let falas = []
     const enviados = []
     draw = () => {}
     save = () => {}
@@ -79,10 +51,8 @@ function abrir(nivel: string) {
       ready = tip = ''
       falas = []
       return typeof revisedTool === 'function' ? revisedTool() : tool()
-    }
-    ;(codigo) => eval(codigo)`,
-    mundo,
-  ) as (codigo: string) => unknown
+    }`,
+  )
   const pedir = <T>(codigo: string) => JSON.parse(String(correr(`JSON.stringify(${codigo})`))) as T
   return {
     pedir,
@@ -107,7 +77,7 @@ function abrir(nivel: string) {
     /** O que sai para o servidor quando a criança aperta Conferir. */
     enviar: (id: number, resposta: string) =>
       pedir<string>(
-        `(sentar(${id}), ans = ${JSON.stringify(resposta)}, get('play').inert = false, verify(), enviados.at(-1).answer)`,
+        `(sentar(${id}), ans = ${JSON.stringify(resposta)}, travar(false), verify(), enviados.at(-1).answer)`,
       ),
   }
 }

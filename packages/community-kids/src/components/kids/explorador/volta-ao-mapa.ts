@@ -40,6 +40,14 @@ export function voltaDeAprender(from: string | undefined): CourseBackTarget | nu
   return origem ? resolveCourseBack(origem) : null
 }
 
+/** A ficha da atividade: o começo de cada jogo, ou o que explica por que ele não abre. */
+export const enderecoDaAtividade = (
+  libraryId: string,
+  item: { activityId: string; revisionId: string },
+  from?: string,
+): string =>
+  `/bibliotecas/atividade/${item.activityId}?revisao=${item.revisionId}&biblioteca=${libraryId}${from ? `&de=${from}` : ''}`
+
 export function enderecoDaTentativa(
   attemptId: string,
   from: string | undefined,

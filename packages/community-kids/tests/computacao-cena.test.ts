@@ -14,6 +14,7 @@ import roteiro from '../public/computacao-construtor/avancado/roteiro.json'
 import { cena, mapaDeComputacao, ordemDosJogos } from '../src/components/kids/computacao/catalogo'
 import { conectar, resposta } from '../src/components/kids/computacao/tentativas'
 import { PLAYER_IDS as ids, playerView } from './fixtures/activity-player-view'
+import { abrirRodada, abrirTela, trechoDaResposta } from './support/computacao-tela'
 
 const dir = resolve(
   import.meta.dirname,
@@ -84,9 +85,11 @@ const js = readFileSync(
   resolve(import.meta.dirname, '../public/computacao-construtor/avancado/jogos.js'),
   'utf8',
 )
-const encode = runInNewContext(
-  js.slice(js.indexOf('function answer('), js.indexOf('let pending')) + ';answer',
-) as (i: number, j: number, state: object) => string | string[]
+const encode = runInNewContext(trechoDaResposta(js) + ';answer') as (
+  i: number,
+  j: number,
+  state: object,
+) => string | string[]
 function verify(i: number, j: number, state: object, variant = 0) {
   const g = games[i]!,
     v = g.variants[variant]!
@@ -151,7 +154,7 @@ test('o Core reconhece as 39 soluções e distingue erros em cada atividade', ()
 test('a tela aceita avisar a turma depois do teste do som', () => {
   // Os rótulos estavam trocados: "Após o teste" era recusado e "Ao montar" passava.
   expect(js).toContain(
-    "pair(1, 'Quando avisar?', ['Ao montar', 'Após o teste', 'Com a feira aberta'])",
+    "pergunta(1, 'Quando avisar?', ['Ao montar', 'Após o teste', 'Com a feira aberta'])",
   )
   expect(verify(3, 1, { sound: true, picks: [1, 0] })).toBe('not_yet')
 })
@@ -219,6 +222,41 @@ test('as estrelas das missões voltam pela tentativa mesmo sem rascunho local', 
 
       expect(session.stars[game]).toBe(count)
     }
+})
+
+test('a conferência da BNCC abre na faixa e no nível do mapa', async () => {
+  // Na tela comum o painel dizia só a faixa: abria o Arquiteto e o Visionário no Explorador.
+  for (const [faixa, nivel, mapa] of [
+    ['construtor', 'intermediario', 'construtor'],
+    ['construtor', 'avancado', 'construtor'],
+    ['inventor', 'avancado', 'horta'],
+    ['arquiteto', 'intermediario', 'estudio'],
+  ] as const) {
+    const tela = abrirTela(faixa, nivel, {})
+    await tela.esperar()
+    tela.responder({ type: 'janela', qual: 'matrix' })
+    tela.responder({ type: 'bncc', html: '<html lang="pt-BR"><body></body></html>' })
+    const quadro = tela.page.querySelector('dialog iframe')
+    expect(quadro?.getAttribute('srcdoc')).toContain(`data-faixa="${mapa}" data-nivel="${nivel}"`)
+  }
+})
+
+test('cada fonte comparada tem o seu Ouvir, e a que está tocando para', async () => {
+  const tela = abrirTela('construtor', 'avancado', {})
+  await abrirRodada(tela, 'construtor', 11)
+  for (const comando of ['page:0', 'page:1', 'compare']) tela.botao(comando)?.click()
+  const comandos = () =>
+    [...tela.page.querySelectorAll<HTMLButtonElement>('dialog article button')].map(
+      (b) => b.dataset.go,
+    )
+  const tocar = (comando: string) =>
+    tela.page.querySelector<HTMLButtonElement>(`dialog [data-go="${comando}"]`)?.click()
+  expect(comandos()).toEqual(['read:0', 'read:1'])
+  tocar('read:1')
+  expect(comandos()).toEqual(['read:0', 'calar'])
+  expect(tela.enviadas.at(-1)?.texts).toEqual(roteiro.sources[11][0]!.at(1)!.slice(2))
+  tocar('calar')
+  expect(comandos()).toEqual(['read:0', 'read:1'])
 })
 
 test('o painel associa as evidências das habilidades ao avançado', () => {

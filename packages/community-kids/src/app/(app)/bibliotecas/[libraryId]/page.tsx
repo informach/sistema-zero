@@ -1,4 +1,3 @@
-import { ActivityAssessmentList } from '@sistemazero/member-shell/components/activity-library/activity-assessment-list'
 import { notFound, redirect } from 'next/navigation'
 import { jogoPedido } from '@/components/kids/construtor/matematica/tela'
 import { getSession } from '@/server/session'
@@ -20,14 +19,14 @@ export default async function BibliotecaPage({
   // O "Treinar: jogo NN" do simulado abre o mapa direto no jogo.
   const jogo = jogoPedido((await searchParams)?.jogo)
   if (!UUID.test(libraryId)) notFound()
-  // A biblioteca dos jogos da Faísca abre no mapa (com a barra dela); as outras, na lista.
+  // Biblioteca com mapa abre no mapa; as outras, na lista.
   return (
     <LibraryActivities
       key={`${session.id}:${libraryId}`}
       subjectKey={session.id}
       libraryId={libraryId}
       jogo={jogo}
-      avaliacoes={<ActivityAssessmentList libraryId={libraryId} subjectKey={session.id} />}
+      comAvaliacoes
     />
   )
 }

@@ -277,7 +277,10 @@ function Desenho({
       )
     case 'grafico':
       return (
-        <span className="flex items-end gap-4 border-violet-300 border-b-4 px-4" aria-hidden="true">
+        <span
+          className="flex items-end gap-4 border-[var(--sz-line,#d6deea)] border-b-4 px-4"
+          aria-hidden="true"
+        >
           {d.colunas.map(({ figura, quantas }) => (
             <span key={figura} className="flex flex-col items-center gap-1 pb-1">
               {Array.from({ length: quantas }, (_, i) => (
@@ -334,7 +337,7 @@ function CenaDaPergunta({
     quadros.push(
       <span
         key="falta"
-        className="flex size-24 shrink-0 items-center justify-center rounded-3xl border-4 border-violet-300 border-dashed text-violet-400"
+        className="flex size-24 shrink-0 items-center justify-center rounded-3xl border-4 border-[var(--sz-card-step,#b9c6d9)] border-dashed text-[var(--sz-ink-muted,#46536e)]"
         style={{ ...BALOO, fontSize: 60 }}
         aria-hidden="true"
       >
@@ -347,7 +350,11 @@ function CenaDaPergunta({
         // biome-ignore lint/suspicious/noArrayIndexKey: a ordem dos quadros é a da história
         <span key={i} className="flex items-center gap-3">
           {i > 0 && cena.setas ? (
-            <ArrowRight className="size-9 text-violet-400" strokeWidth={4} aria-hidden="true" />
+            <ArrowRight
+              className="size-9 text-[var(--sz-action,#1b5cf3)]"
+              strokeWidth={4}
+              aria-hidden="true"
+            />
           ) : null}
           {quadro}
         </span>
@@ -386,10 +393,10 @@ export function Pergunta({
                   disabled={disabled}
                   onClick={() => (onDecide ?? onPlay)({ ...play, carta: i })}
                   className={cn(
-                    'fg-card flex min-h-40 w-full min-w-0 items-center justify-center rounded-3xl border-4 bg-white p-2 shadow-[0_5px_0_#c7d2fe] transition',
+                    'fg-card flex min-h-40 w-full min-w-0 items-center justify-center rounded-3xl border-4 bg-white p-2 shadow-[0_5px_0_var(--sz-card-step,#b9c6d9)] transition',
                     escolhida || ouvida === i
-                      ? 'border-violet-500 bg-violet-50'
-                      : 'border-violet-100',
+                      ? 'border-[var(--sz-action,#1b5cf3)] bg-[var(--kz-acao-suave,#e1ebff)]'
+                      : 'border-[var(--sz-line,#d6deea)]',
                     escolhida && marks.has(`carta-${i}`) && 'fg-wrong border-rose-400',
                   )}
                 >

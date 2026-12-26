@@ -182,7 +182,26 @@ async function montarNo(elemento: React.ReactElement) {
     container.remove()
   }
   montados.push(desmontar)
-  return { tocar, marcar, texto, tem, tela, botoes, nome, achar, esperar, container }
+  /** A opção cujo nome começa assim (o texto traz também a frase dela). */
+  const opcao = (comeco: string) => botoes().find((b) => nome(b).startsWith(comeco))
+  const escolher = async (comeco: string) => {
+    await act(async () => opcao(comeco)?.click())
+    await esperar()
+  }
+  return {
+    tocar,
+    marcar,
+    texto,
+    tem,
+    tela,
+    botoes,
+    nome,
+    achar,
+    opcao,
+    escolher,
+    esperar,
+    container,
+  }
 }
 
 function montar(
@@ -219,7 +238,7 @@ test('só com toques: sem meta, a calculadora no apoio, Ler em partes com o Ouvi
   // 1 · A abertura: sem pressa, calculadora permitida; sem meta é o padrão (a 38 do servidor não vale).
   expect(p.tela()).toBe('inicio')
   expect(p.container.querySelector('[data-simulado-realizador]') !== null).toBe(true)
-  expect(p.tem('Simulado do Realizador')).toBe(true)
+  expect(p.tem('Matemática · Realizador')).toBe(true)
   expect(p.tem('Prova intermediária: antes de começar, o seu plano')).toBe(true)
   expect(p.tem('Sem pressa: o tempo não entra no resultado.')).toBe(true)
   expect(p.tem('Meta de tempo por trecho (opcional)')).toBe(true)
@@ -238,9 +257,7 @@ test('só com toques: sem meta, a calculadora no apoio, Ler em partes com o Ouvi
   expect(p.tela()).toBe('questao')
   expect(p.tem('Antes da calculadora: quanto deve dar?')).toBe(true)
   await p.tocar('Calculadora e consulta')
-  expect(p.container.querySelector('aside[data-consulta]')?.getAttribute('data-consulta')).toBe(
-    'lado',
-  )
+  expect(p.container.querySelector('[data-consulta]') !== null).toBe(true)
   expect(p.tem('Use à vontade: a calculadora e a consulta não tiram ponto.')).toBe(true)
   expect(p.tem('Triângulo retângulo')).toBe(true)
   expect(ultima()?.support?.consulted).toBe(true)
@@ -259,7 +276,7 @@ test('só com toques: sem meta, a calculadora no apoio, Ler em partes com o Ouvi
   expect(visor()).toBe('Confira a conta')
   // Uma vez usada, fica: nada a mandar de novo.
   expect(interacoes().length).toBe(depoisDoIgual)
-  await p.tocar('Fechar')
+  await p.tocar('Voltar à questão')
 
   // 3 · Ler em partes: cobre a figura; o Ouvir lê as partes; "Ver a figura" volta.
   await p.tocar('Ler em partes')
@@ -293,17 +310,16 @@ test('só com toques: sem meta, a calculadora no apoio, Ler em partes com o Ouvi
   await p.tocar('Entregar o simulado')
   await p.esperar()
 
-  // 5 · O resultado: a calculadora e a consulta, "Quem vê o seu resumo" e "Depois:".
+  // 5 · O resultado: a calculadora e a consulta, e os caminhos para depois.
   expect(p.tela()).toBe('resultado')
   expect(p.tem('Acertou 2 de 3')).toBe(true)
   expect(p.tem('Usou a calculadora em 1 questão.')).toBe(true)
   expect(p.tem('Abriu a consulta em 1 questão.')).toBe(true)
   expect(p.tem('Duas voltas, sem meta de tempo.')).toBe(true)
-  expect(p.tem('Quem vê o seu resumo')).toBe(true)
-  expect(pressionado(p.achar('Só você'))).toBeUndefined()
-  expect(p.tem('O resumo fica só com você. Dá para mudar depois.')).toBe(true)
+  // Sem o servidor dos links, não há o que escolher.
+  expect(p.achar('Quem vê o seu resumo')).toBeUndefined()
   const depois = p.container.querySelector('nav[data-depois]')
-  expect(depois?.textContent).toBe('Depois:A questão abertaVer o seu resumo')
+  expect(depois?.textContent).toBe('Ver o seu resumoA questão aberta')
   const link = [...(depois?.querySelectorAll('a') ?? [])].find((a) =>
     a.textContent?.includes('Ver o seu resumo'),
   )
@@ -348,7 +364,8 @@ test('Educação Financeira usa a consulta da área e reserva a correção para 
   expect(p.tem('de 74 pontos')).toBe(false)
   await p.tocar('Ler em partes')
   expect(p.tem('O que pede')).toBe(true)
-  await p.tocar('Ver a figura')
+  // Sem figura nesta questão, as partes só se fecham.
+  await p.tocar('Fechar as partes')
   await p.tocar('Calculadora e consulta')
   expect(p.tem('Poder de compra')).toBe(true)
   expect(p.tem('Triângulo retângulo')).toBe(false)
@@ -379,34 +396,35 @@ test('quem vê o seu resumo: gerar o link com a rede caída volta e avisa; gerar
     origemDoLink: 'https://kids.exemplo',
   })
   expect(p.tela()).toBe('resultado')
+  await p.tocar('Quem vê o seu resumo')
   expect(resumo.chamadas).toEqual(['links'])
-  expect(pressionado(p.achar('Só você'))).toBe('true')
+  expect(pressionado(p.opcao('Só você'))).toBe('true')
 
   resumo.cair()
-  await p.tocar('Um resumo para quem acompanha')
+  await p.escolher('Um resumo para quem acompanha')
   expect(p.tem('Não deu para gerar o link agora. Tente de novo.')).toBe(true)
-  expect(pressionado(p.achar('Só você'))).toBe('true')
+  expect(pressionado(p.opcao('Só você'))).toBe('true')
   expect(p.container.querySelector('[data-link]') === null).toBe(true)
 
-  await p.tocar('Um resumo para quem acompanha')
+  await p.escolher('Um resumo para quem acompanha')
   expect(resumo.chamadas.filter((c) => c.startsWith('criar'))).toEqual([
     'criar:scores',
     'criar:scores',
   ])
-  expect(pressionado(p.achar('Um resumo para quem acompanha'))).toBe('true')
+  expect(pressionado(p.opcao('Um resumo para quem acompanha'))).toBe('true')
   const campo = p.container.querySelector<HTMLInputElement>('[data-link] input')
   expect(campo?.value).toBe(`https://kids.exemplo/resumo/${TOKEN}`)
   expect(p.container.querySelector('[data-validade]')?.textContent).toBe('vale até 03/03/2027')
   expect(p.achar('Copiar') !== undefined).toBe(true)
-  expect(p.tem('Você gera um link com os acertos')).toBe(true)
+  expect(p.tem('O link vale por 30 dias, e dá para desfazer antes.')).toBe(true)
 
   await p.tocar('Desfazer o link')
   expect(resumo.chamadas.at(-1)?.startsWith('desfazer:')).toBe(true)
-  expect(pressionado(p.achar('Só você'))).toBe('true')
+  expect(pressionado(p.opcao('Só você'))).toBe('true')
   expect(p.container.querySelector('[data-link]') === null).toBe(true)
 })
 
-test('a prova olímpica: "Como na OBMEP" grava a calculadora desligada e a folha vira só a consulta; no celular, Ler em partes acima da figura', async () => {
+test('a prova olímpica: "Como na OBMEP" grava a calculadora desligada e a folha vira só a consulta; no celular, a folha lembra a questão', async () => {
   const largura = Object.getOwnPropertyDescriptor(HTMLElement.prototype, 'clientWidth')
   try {
     const tentativa = tentativaDoSimulado(
@@ -428,28 +446,20 @@ test('a prova olímpica: "Como na OBMEP" grava a calculadora desligada e a folha
     await p.tocar('Consulta')
     expect(p.container.querySelector('[data-calculadora]') === null).toBe(true)
     expect(p.tem('Use à vontade: a consulta não tira ponto.')).toBe(true)
-    await p.tocar('Fechar')
+    await p.tocar('Voltar à questão')
 
-    // No celular: o botão fica acima da figura e a folha cobre a tela, com a questão lembrada.
+    // No celular: o plano, a consulta e o tempo descem para o pé; a folha lembra a questão.
     Object.defineProperty(HTMLElement.prototype, 'clientWidth', {
       configurable: true,
       get: () => 390,
     })
     const outra = tentativaDoSimulado(simuladoDoRealizadorDeTeste())
     const c = await montar(outra.view(), outra.api, {})
-    expect(c.container.querySelector('[data-retrato]') !== null).toBe(true)
+    expect(c.container.querySelector('[data-tamanho="celular"]') !== null).toBe(true)
     expect(c.tem('Calculadora permitida.')).toBe(true)
     await c.tocar('Começar')
-    const ordem = [
-      ...c.container.querySelectorAll(
-        '[data-ler-em-partes], [aria-label^="Figura"], svg[role="img"]',
-      ),
-    ]
-    expect(ordem[0]?.hasAttribute('data-ler-em-partes')).toBe(true)
+    expect(c.container.querySelector('[data-ler-em-partes]') !== null).toBe(true)
     await c.tocar('Calculadora e consulta')
-    expect(c.container.querySelector('aside[data-consulta]')?.getAttribute('data-consulta')).toBe(
-      'tela',
-    )
     expect(c.container.querySelector('[data-calculadora]') !== null).toBe(true)
     const lembrete = c.container.querySelector('[data-lembrete-da-questao]')?.textContent ?? ''
     expect(lembrete.startsWith('Questão 1: ')).toBe(true)

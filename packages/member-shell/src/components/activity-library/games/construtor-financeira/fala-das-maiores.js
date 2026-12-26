@@ -133,6 +133,15 @@ export function montarFala(agora) {
     partes: () => [feito(), pergunta(), recado()].filter(Boolean),
     // Para o leitor de tela: o recado novo, ou a pergunta que acabou de chegar.
     anuncio: () => recado() || [feito(), pergunta()].filter(Boolean).join(' '),
+    /** As três partes do balão, para a tela da biblioteca. */
+    noQuadro() {
+      const aviso = recado()
+      return {
+        feito: naMesmaLinha(feito()),
+        pergunta: naMesmaLinha(pergunta()),
+        resposta: aviso ? { tipo: marca(), texto: naMesmaLinha(aviso) } : null,
+      }
+    },
     balao() {
       const { field } = agora(),
         antes = feito(),

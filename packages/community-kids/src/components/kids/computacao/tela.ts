@@ -1,6 +1,9 @@
 import type { LibraryLearnerPresentation } from '@sistemazero/core/activity-library'
 import { libraryLearnerName } from '@sistemazero/core/activity-library/learner-names'
-import type { Nivel } from './catalogo'
+import { AGE_BAND_DEFINITIONS } from '@sistemazero/core/age-bands'
+import { NOME_DO_NIVEL } from '../bibliotecas/dados'
+import { documentoDoJogo, imagensDaMoldura } from '../bibliotecas/quadro/documento'
+import { faixaDeComputacao, type Nivel, nivelDoMapa } from './catalogo'
 import { textosDoJogo } from './falas'
 
 /** O nome que a criança lê neste mapa, com a matéria e a ordem ("Computação · 1 de 3"). */
@@ -33,6 +36,9 @@ export function roteiroDaTela<T extends object>(roteiro: T, nivel: Nivel) {
  * O jogo lê pelo primeiro nome do arquivo: `images.debinha`.
  */
 export const ROSTOS: Partial<Record<Nivel, readonly string[]>> = {
+  'construtor-avancado': ['debinha', 'dede'],
+  'inventor-basico': ['debinha-inventor', 'dede-inventor', 'julio'],
+  'inventor-intermediario': ['debinha-inventor', 'dede-inventor', 'helena', 'julio'],
   'arquiteto-basico': ['debinha-arquiteto', 'dede-arquiteto', 'julio'],
   'visionario-intermediario': ['debinha-visionario', 'dede-visionario', 'helena'],
 }
@@ -78,7 +84,6 @@ export async function carregarTela(signal: AbortSignal, nivel: Nivel = 'basico')
   const pasta = pastas[nivel]
   const text = async (name: string) => {
     const comum = nivel.startsWith('realizador-') && name !== 'roteiro.json'
-    if (comum && name === 'icons.json') return '{}'
     return (await resource((comum ? '/computacao-realizador/' : pasta) + name)).text()
   }
   async function url(path: string) {
@@ -92,7 +97,6 @@ export async function carregarTela(signal: AbortSignal, nivel: Nivel = 'basico')
   }
   const [
     style,
-    oficina,
     extra,
     baloo,
     nunito,
@@ -100,20 +104,22 @@ export async function carregarTela(signal: AbortSignal, nivel: Nivel = 'basico')
     roteiro,
     icons,
     fala,
+    tela,
+    palco,
     rodadas,
     ilhas,
     jogos,
     estudo,
   ] = await Promise.all([
-    nivel === 'construtor-intermediario' || nivel === 'construtor-avancado'
-      ? resource(pastas['construtor-basico'] + 'style.css').then((r) => r.text())
-      : !ilhasDoFaisca
-        ? ''
-        : resource(path + 'style.css').then((r) => r.text()),
-    nivel === 'construtor-avancado'
-      ? resource(pastas['construtor-intermediario'] + 'style.css').then((r) => r.text())
-      : '',
-    nivel !== 'basico' ? text('style.css') : '',
+    // O que os níveis da mesma faixa têm em comum.
+    nivel.startsWith('explorador-')
+      ? resource(pastas['explorador-basico'] + 'pecas.css').then((r) => r.text())
+      : nivel.startsWith('construtor-')
+        ? resource(pastas['construtor-basico'] + 'pecas.css').then((r) => r.text())
+        : !ilhasDoFaisca
+          ? ''
+          : resource(path + 'pecas.css').then((r) => r.text()),
+    text('style.css'),
     url(path + 'Baloo2.woff2'),
     url(path + 'Nunito.woff2'),
     Promise.all(
@@ -122,14 +128,19 @@ export async function carregarTela(signal: AbortSignal, nivel: Nivel = 'basico')
           name,
           '/zappy/' + name + '.webp',
         ]),
+        // Quem aparece desenhado no jogo, sem o círculo dos retratos.
+        ...(ilhasDoFaisca
+          ? ['debinha', 'dede']
+          : nivel === 'explorador-avancado'
+            ? ['debinha', 'dede']
+            : []
+        ).map((nome): [string, string] => [nome, '/ilustra/' + nome + '-flat-busto.webp']),
         ...(ilhasDoFaisca
           ? [
-              ...['debinha', 'dede', 'helena'].map((nome): [string, string] => [
-                nome,
-                '/ilustra/' + nome + '-flat-busto.webp',
-              ]),
               ['debinhaInteira', '/ilustra/debinha-flat.webp'] satisfies [string, string],
               ['dedeInteiro', '/ilustra/dede-flat.webp'] satisfies [string, string],
+              // `helena` é o rosto que a moldura põe na janela do adulto.
+              ['helenaBusto', '/ilustra/helena-flat-busto.webp'] satisfies [string, string],
             ]
           : []),
         ...(ROSTOS[nivel] ?? []).map((arquivo): [string, string] => [
@@ -141,6 +152,8 @@ export async function carregarTela(signal: AbortSignal, nivel: Nivel = 'basico')
     text('roteiro.json'),
     text('icons.json'),
     resource('/computacao-comum/fala.js').then((r) => r.text()),
+    resource('/computacao-comum/tela.js').then((r) => r.text()),
+    resource('/computacao-comum/palco.css').then((r) => r.text()),
     !comRodadas ? '' : resource('/computacao-comum/rodadas.js').then((r) => r.text()),
     !ilhasDoFaisca ? '' : resource(path + 'ilhas.js').then((r) => r.text()),
     text(!ilhasDoFaisca ? 'jogos.js?v=fala' : 'jogos.js?v=ilhas-fala'),
@@ -158,7 +171,7 @@ export async function carregarTela(signal: AbortSignal, nivel: Nivel = 'basico')
     'Próxima parada',
     'O jogo mudou. Vamos refazer esta rodada?',
     'Não consegui guardar a estrela. Vamos tentar de novo?',
-    ...textosDoJogo(fala, rodadas, ilhas, jogos),
+    ...textosDoJogo(fala, tela, rodadas, ilhas, jogos),
   ])
   const missao =
     nivel === 'inventor-intermediario'
@@ -172,32 +185,41 @@ export async function carregarTela(signal: AbortSignal, nivel: Nivel = 'basico')
     nivel,
   )
   falas.add(roteiroDoMapa.title)
+  const faixa = faixaDeComputacao(nivel)
+  const moldura = await imagensDaMoldura(faixa, signal)
   const config = JSON.stringify({
     estudo: estudo?.dados,
     arquivo: missao?.dados,
-    images: Object.fromEntries(images),
+    images: { ...Object.fromEntries(images), helena: moldura.helena },
+    cena: moldura.cena,
+    idade: AGE_BAND_DEFINITIONS[faixa].ageLabel,
+    onde: {
+      materia: 'computacao',
+      faixa: AGE_BAND_DEFINITIONS[faixa].defaultName,
+      nivel: NOME_DO_NIVEL[nivelDoMapa(nivel)],
+    },
     roteiro: roteiroDoMapa,
     icons: JSON.parse(icons),
   }).replaceAll('<', '\\u003c')
-  const html = `<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
- <style id="fontes">@font-face{font-family:Baloo;src:url(${baloo});font-weight:200 1000;font-display:swap}
- @font-face{font-family:Nunito;src:url(${nunito});font-weight:200 1000;font-display:swap}
- </style><style>${style}
-${oficina}
-${extra}</style></head><body><main></main><dialog></dialog><script>
- window.addEventListener('message',event=>{
- if(event.source!==parent||!event.ports[0])return
- const port=event.ports[0],initial=event.data
- const {images,roteiro,icons,arquivo,estudo}=${config}
- ${fala}
- ${rodadas}
- ${ilhas}
- ${jogos}
- // O "Treinar" do simulado: com o mapa pronto, abre o jogo pedido.
- const pedido=initial.jogo,alvo=Number.isInteger(pedido)&&document.querySelector('[data-go="open:'+pedido+'"],[data-go="review:'+pedido+'"],[data-action="open'+pedido+'"]')
- // Jogo já vencido abre para jogar de novo, e não no resumo dele.
- if(alvo){if(alvo.dataset.go)alvo.dataset.go='open:'+pedido;alvo.click()}
- },{once:true})
- </script></body></html>`
-  return { html, falas, pacote: missao?.pacote, material: estudo?.material }
+  return {
+    falas,
+    pacote: missao?.pacote,
+    material: estudo?.material,
+    html: documentoDoJogo({
+      faixa,
+      letras: { baloo, nunito },
+      css: `${palco}\n@layer nivel {\n${[style, extra].join('\n')}\n}`,
+      corpo: '<main></main><dialog></dialog>',
+      codigo: `window.addEventListener('message',event=>{
+if(event.source!==parent||!event.ports[0])return
+const port=event.ports[0],initial=event.data
+const {images,cena,idade,onde,roteiro,icons,arquivo,estudo}=${config}
+${fala}
+${tela}
+${rodadas}
+${ilhas}
+${jogos}
+},{once:true})`,
+    }),
+  }
 }

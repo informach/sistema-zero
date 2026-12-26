@@ -180,10 +180,17 @@ await runKidsComponentBrowser(
       .getByText('Jogue a versão mais recente do projeto.', { exact: true })
       .waitFor()
     assert.equal(
-      await page.getByRole('button', { name: 'Concluir atividade', exact: true }).isDisabled(),
-      true,
+      await page.getByRole('button', { name: 'Concluir atividade', exact: true }).count(),
+      0,
     )
     await capture('player-jogar-pendente')
+    await page.getByRole('button', { name: /Montar: Construir a regra/ }).click()
+    await page.getByRole('button', { name: 'Próxima etapa', exact: true }).waitFor()
+    await capture('player-montar')
+    await page.getByRole('button', { name: 'Recomeçar', exact: true }).click()
+    await capture('player-recomecar')
+    await page.getByRole('button', { name: 'Continuar o meu', exact: true }).click()
+    await page.getByRole('button', { name: /Jogar: Jogar o que criou/ }).click()
     await page.getByRole('checkbox', { name: 'Tive ajuda de alguém' }).check()
     await page.getByRole('button', { name: 'Joguei esta versão', exact: true }).click()
     await page.getByText('Partida registrada.', { exact: true }).waitFor()
@@ -197,18 +204,21 @@ await runKidsComponentBrowser(
       'withSupport',
     ])
     assert.equal(declared.body.projectRevision, 1)
-    await page.getByRole('button', { name: /Fechar: Contar o que mudou/ }).click()
+    await page.getByRole('button', { name: 'Próxima etapa', exact: true }).click()
     await page.getByLabel(/Conte o que você criou/).fill('Fiz o personagem pular mais alto.')
     await capture('player-fechar')
     await page.getByRole('button', { name: 'Terminei de contar', exact: true }).click()
-    await page.getByText('Tudo pronto. Você pode concluir a atividade.').waitFor()
+    await page.getByText('Guardado!', { exact: true }).waitFor()
     await page.getByRole('button', { name: 'Concluir atividade', exact: true }).click()
-    await page.getByText(/Você concluiu esta atividade/).waitFor()
+    await page.getByText('Você conseguiu!', { exact: true }).waitFor()
     assert.equal(await page.getByText(/\bXP\b|ranking/i).count(), 0)
+    await capture('player-festa')
+    await page.getByRole('button', { name: 'Ver meu jogo', exact: true }).click()
+    await page.getByText(/Você concluiu esta atividade/).waitFor()
     await capture('player-concluida')
 
     console.log(
-      'OK: player (jogar pendente bloqueia, partida com revisão, fechar e concluir sem XP), em cinco larguras sem rolagem lateral.',
+      'OK: player (etapas, partida com revisão, contar e concluir sem XP), em cinco larguras sem rolagem lateral.',
     )
   },
 )
