@@ -3533,7 +3533,7 @@
     {
       "clipe": "olitef-explorador-fundamentos-a10-p01",
       "aula": 10,
-      "duracaoEstimadaS": 69,
+      "duracaoEstimadaS": 80,
       "elenco": ["helena", "debinha-crianca", "dede-crianca"],
       "cenario": "rua-manha",
       "objetos": [
@@ -3573,7 +3573,7 @@
           "alvo": "calçada"
         },
         {
-          "ancora": "Qual dessas coisas já existia ontem?",
+          "ancora": "O que só mudou de dono?",
           "plano": "comparação"
         }
       ],
@@ -3639,26 +3639,26 @@
           "expressao": "satisfeita"
         },
         {
-          "ancora": "Qual dessas coisas já existia ontem?",
+          "ancora": "O que só mudou de dono?",
           "alvo": "cena",
           "mecanismo": "lugar vazio pulsando",
           "detalhe": "As três cenas lado a lado, paradas. Pausa de 3 s."
         },
         {
-          "ancora": "Qual dessas coisas já existia ontem?",
+          "ancora": "O que só mudou de dono?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
           "pausaS": 3
         },
         {
-          "ancora": "Qual dessas coisas já existia ontem?",
+          "ancora": "O que só mudou de dono?",
           "alvo": "debinha-crianca",
           "pose": "pensar",
           "expressao": "duvida"
         },
         {
-          "ancora": "Qual dessas coisas já existia ontem?",
+          "ancora": "O que só mudou de dono?",
           "alvo": "dede-crianca",
           "pose": "pensar",
           "expressao": "duvida"
@@ -3741,7 +3741,7 @@
     {
       "clipe": "olitef-explorador-fundamentos-a10-p02",
       "aula": 10,
-      "duracaoEstimadaS": 61,
+      "duracaoEstimadaS": 68,
       "elenco": ["helena", "debinha-crianca"],
       "cenario": "mesa-noticias",
       "objetos": [
@@ -3895,7 +3895,7 @@
           "ancora": "Agora é a sua vez!",
           "alvo": "jornal-vila",
           "mecanismo": "troca de estado",
-          "detalhe": "Três notícias viradas para baixo e os três desenhos com espaços vazios."
+          "detalhe": "Mostrar os cartões de pão, conserto e bola, os grupos e Conferir. Em seguida, mostrar as notícias e as siglas."
         },
         {
           "ancora": "Agora é a sua vez!",
@@ -3904,12 +3904,12 @@
           "expressao": "satisfeita"
         }
       ],
-      "terminaEm": "Três notícias viradas e três espaços vazios, com a cesta, o maestro e a padaria."
+      "terminaEm": "Os cartões de notícia e as siglas do segundo quadro, sem pares prontos."
     },
     {
       "clipe": "olitef-explorador-fundamentos-a11-p01",
       "aula": 11,
-      "duracaoEstimadaS": 53,
+      "duracaoEstimadaS": 54,
       "elenco": ["helena", "debinha-crianca"],
       "cenario": "mesa-cofrinho",
       "objetos": ["cofrinho", "ficha", "meme-cofrinho-cartola", "extrato-tres-linhas"],
@@ -4025,7 +4025,7 @@
     {
       "clipe": "olitef-explorador-fundamentos-a11-p02",
       "aula": 11,
-      "duracaoEstimadaS": 79,
+      "duracaoEstimadaS": 110,
       "elenco": ["helena", "dede-crianca"],
       "cenario": "caixas-calendario",
       "objetos": [
@@ -4221,7 +4221,7 @@
           "ancora": "se chama reserva de emergência",
           "alvo": "caixa-a-aberta",
           "mecanismo": "mover",
-          "detalhe": "Uma torneira pingando e um punhado de fichas ao lado, com o nome reserva de emergência; as fichas vão para a caixa A, a que já abre."
+          "detalhe": "Uma goteira no telhado e um punhado de fichas ao lado, com o nome reserva de emergência; as fichas vão para a caixa A, a que já abre."
         },
         {
           "ancora": "se chama reserva de emergência",
@@ -4233,7 +4233,7 @@
           "ancora": "Agora é a sua vez!",
           "alvo": "calendario-dias",
           "mecanismo": "troca de estado",
-          "detalhe": "O calendário volta para hoje, com as duas caixas fechadas e a seta de avançar."
+          "detalhe": "Mostrar as cinco fichas juntas, o destino do depósito e Conferir. Destacar Amanhã e Dia 5 e, no fim, os cartões e os dois grupos."
         },
         {
           "ancora": "Agora é a sua vez!",
@@ -4242,7 +4242,7 @@
           "expressao": "satisfeita"
         }
       ],
-      "terminaEm": "O calendário em hoje, as duas caixas fechadas e a seta de avançar; nada é escolhido."
+      "terminaEm": "Os cartões de planos e imprevistos e os dois grupos ainda vazios."
     },
     {
       "clipe": "olitef-explorador-fundamentos-a12-p01",

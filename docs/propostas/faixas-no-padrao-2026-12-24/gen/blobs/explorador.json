@@ -371,6 +371,14 @@
 "id": "094e18b266d3d4b5394926633843d637",
 "sha": "acbf2f2d18262508c96261853841c086ea3e473ba8216ee68c830aeab8e3984b"
 },
+"j-estreita-blocos": {
+"id": "ef706ed48fcd6d16655a3e463adfdb3e",
+"sha": "6b55814ffa98aee43b29779fa0da7a026c504a3545dfa392fc5d4fb0f20955dd"
+},
+"j-estreita-jogo": {
+"id": "c7f9799fbc21af7b7cea6814f60eae8c",
+"sha": "8d739e31d674474ffdac232cacc30ce36051074cd079ce68114ce7a0d7c433ca"
+},
 "j-livre-blocos": {
 "id": "d57f6db12e1ddc2e7715e3d28f0d09e8",
 "sha": "d05f5b971360e024c9b20be2d0de9f8a4c2d5ed76d2e42dc5d19ac232ce7c7fc"

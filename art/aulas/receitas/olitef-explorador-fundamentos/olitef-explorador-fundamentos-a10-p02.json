@@ -1,0 +1,444 @@
+{
+  "versao": 1,
+  "cenario": "clube-vila-rua",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 222,
+      "y": 135,
+      "escala": 1.1
+    },
+    {
+      "id": "debinha-crianca",
+      "x": 1654,
+      "y": 197,
+      "escala": 1.06
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "clube-vila-resumo-pib",
+      "id": "resumo-pib",
+      "x": 659,
+      "y": 199,
+      "escala": 1.35,
+      "ate": "Já são três"
+    },
+    {
+      "arte": "clube-vila-ipca",
+      "id": "nome-ipca",
+      "x": 427,
+      "y": 322,
+      "escala": 1,
+      "de": "IPCA Selic",
+      "ate": "Agora escute",
+      "mover": [
+        {
+          "em": "O IPCA fica",
+          "x": 427,
+          "y": 615,
+          "duracao": 0.66,
+          "arco": 14
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-ipca",
+      "id": "rotulo-ipca",
+      "x": 427,
+      "y": 586,
+      "escala": 1,
+      "de": "Agora escute",
+      "ate": "Agora é a sua vez"
+    },
+    {
+      "arte": "clube-vila-selic",
+      "id": "nome-selic",
+      "x": 802,
+      "y": 216,
+      "escala": 1,
+      "de": "Selic e PIB",
+      "ate": "Agora escute",
+      "mover": [
+        {
+          "em": "A Selic fica",
+          "x": 802,
+          "y": 615,
+          "duracao": 0.66,
+          "arco": 14
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-selic",
+      "id": "rotulo-selic",
+      "x": 802,
+      "y": 586,
+      "escala": 1,
+      "de": "Agora escute",
+      "ate": "Agora é a sua vez"
+    },
+    {
+      "arte": "clube-vila-pib",
+      "id": "nome-pib",
+      "x": 1177,
+      "y": 322,
+      "escala": 1,
+      "de": "PIB Que confusão",
+      "ate": "Agora escute",
+      "mover": [
+        {
+          "em": "o PIB fica",
+          "x": 1177,
+          "y": 615,
+          "duracao": 0.66,
+          "arco": 14
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-pib",
+      "id": "rotulo-pib",
+      "x": 1177,
+      "y": 586,
+      "escala": 1,
+      "de": "Agora escute",
+      "ate": "Agora é a sua vez"
+    },
+    {
+      "arte": "clube-vila-cestavila",
+      "id": "cestavila",
+      "x": 413,
+      "y": 272,
+      "escala": 0.83,
+      "de": "O IPCA fica",
+      "ate": "Agora escute"
+    },
+    {
+      "arte": "clube-vila-maestro-1",
+      "id": "maestro-1",
+      "x": 794,
+      "y": 167,
+      "escala": 0.98,
+      "de": "A Selic fica",
+      "ate": "Agora escute"
+    },
+    {
+      "arte": "clube-vila-forno",
+      "id": "forno",
+      "x": 1172,
+      "y": 204,
+      "escala": 0.91,
+      "de": "o PIB fica",
+      "ate": "Agora escute"
+    },
+    {
+      "arte": "clube-vila-bread",
+      "id": "assando",
+      "x": 1236,
+      "y": 314,
+      "escala": 1.66,
+      "de": "o PIB fica",
+      "ate": "Agora escute",
+      "mover": [
+        {
+          "em": "padaria trabalhando",
+          "x": 1298,
+          "y": 401,
+          "duracao": 0.87,
+          "arco": 12
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-cesta-cara",
+      "id": "cesta-cara",
+      "x": 653,
+      "y": 183,
+      "escala": 1,
+      "de": "Agora escute",
+      "ate": "Quando esquecer"
+    },
+    {
+      "arte": "clube-vila-cartao-ativo",
+      "id": "cartao-ativo",
+      "x": 403,
+      "y": 559,
+      "escala": 1,
+      "de": {
+        "fala": "O IPCA",
+        "offset": 0.28,
+        "vez": 2,
+        "fim": false
+      },
+      "ate": "comece pela pergunta",
+      "seca": true
+    },
+    {
+      "arte": "clube-vila-basket",
+      "id": "basket",
+      "x": 465,
+      "y": 290,
+      "escala": 1.87,
+      "de": "de preços de juros",
+      "ate": "Agora é a sua vez"
+    },
+    {
+      "arte": "clube-vila-dial",
+      "id": "dial",
+      "x": 840,
+      "y": 290,
+      "escala": 1.87,
+      "de": "de juros ou",
+      "ate": "Agora é a sua vez"
+    },
+    {
+      "arte": "clube-vila-factory",
+      "id": "factory",
+      "x": 1215,
+      "y": 290,
+      "escala": 1.87,
+      "de": "ou do que",
+      "ate": "Agora é a sua vez"
+    },
+    {
+      "arte": "clube-vila-notas-1",
+      "id": "notas-1",
+      "x": 586,
+      "y": 143,
+      "escala": 1,
+      "de": "Toque num cartão",
+      "ate": "Depois toque em cada",
+      "seca": true
+    },
+    {
+      "arte": "clube-vila-notas-0",
+      "id": "notas-0",
+      "x": 586,
+      "y": 143,
+      "escala": 1,
+      "de": "Depois toque em cada",
+      "seca": true
+    },
+    {
+      "arte": "clube-vila-grupos-tres",
+      "id": "escolher-caso",
+      "x": 610,
+      "y": 159,
+      "escala": 0.95,
+      "de": "Toque num cartão",
+      "ate": "depois no grupo"
+    },
+    {
+      "arte": "clube-vila-regiao-grupos",
+      "id": "regiao-grupos",
+      "x": 598,
+      "y": 445,
+      "escala": 1,
+      "de": "depois no grupo",
+      "ate": "Quando terminar"
+    },
+    {
+      "arte": "clube-vila-verificando",
+      "id": "verificando",
+      "x": 817,
+      "y": 658,
+      "escala": 1,
+      "de": "Quando terminar",
+      "ate": "Depois toque em cada",
+      "seca": true
+    },
+    {
+      "arte": "clube-vila-cerca-botao",
+      "id": "cerca-botao",
+      "x": 796,
+      "y": 641,
+      "escala": 0.96,
+      "de": "Quando terminar",
+      "ate": "Depois toque em cada"
+    },
+    {
+      "arte": "clube-vila-grupos-tres",
+      "id": "escolher-noticia",
+      "x": 610,
+      "y": 159,
+      "escala": 0.95,
+      "de": "Depois toque em cada",
+      "ate": "na sigla"
+    },
+    {
+      "arte": "clube-vila-grupos-tres",
+      "id": "escolher-sigla",
+      "x": 589,
+      "y": 442,
+      "escala": 1,
+      "de": "na sigla"
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "nome-ipca",
+      "plano": "detalhe",
+      "zoom": 1.37,
+      "centroX": 974,
+      "centroY": 456,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "O IPCA fica",
+      "ate": "Agora escute",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "notas-1",
+      "plano": "detalhe",
+      "zoom": 1.34,
+      "centroX": 960,
+      "centroY": 480,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Toque num cartão",
+      "ate": "Depois toque em cada",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "notas-0",
+      "plano": "detalhe",
+      "zoom": 1.34,
+      "centroX": 960,
+      "centroY": 480,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Depois toque em cada",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": "Já são três",
+      "pose": "mostrar-tres",
+      "segundos": 2.03
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": "Que confusão",
+      "pose": "e-agora",
+      "segundos": 2.02
+    },
+    {
+      "ator": "helena",
+      "em": "Vamos arrumar",
+      "pose": "apresentar",
+      "segundos": 1.68
+    },
+    {
+      "ator": "helena",
+      "em": "Qual dos três",
+      "pose": "escuta",
+      "segundos": 4.65,
+      "junto": true
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": "Qual dos três",
+      "pose": "pensar",
+      "segundos": 4.23,
+      "junto": true
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": {
+        "fala": "O IPCA",
+        "offset": 0.28,
+        "vez": 2,
+        "fim": false
+      },
+      "pose": "comemorar",
+      "segundos": 0.91
+    },
+    {
+      "ator": "helena",
+      "em": "Agora é a sua vez",
+      "pose": "apresentar",
+      "segundos": 1.43
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Os nomes ganham desenhos de referência.",
+      "ilustracao": "nome-ipca"
+    },
+    {
+      "acao": "A batuta recorda o ritmo dos juros.",
+      "ilustracao": "maestro-1"
+    },
+    {
+      "acao": "O pão sai do forno da Vila.",
+      "ilustracao": "assando"
+    },
+    {
+      "acao": "A alta do custo da cesta é a pista.",
+      "ilustracao": "cesta-cara"
+    },
+    {
+      "acao": "Os cartões levam a dois grupos e ao botão Conferir.",
+      "ilustracao": "notas-1"
+    },
+    {
+      "acao": "Cada notícia vai para uma das três siglas.",
+      "ilustracao": "notas-0"
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "debinha-crianca",
+      "fala": "Que confusão de letrinhas!",
+      "tomada": "fala-debinha-exp-fin-10-2",
+      "retiming": [
+        [0, 0],
+        [0.08, 0.08],
+        [0.15, 0.21],
+        [0.25, 0.28],
+        [0.6, 1.27],
+        [1.98, 1.32],
+        [2.02, 1.48],
+        [2.26, 2.47],
+        [2.71, 2.71]
+      ]
+    },
+    {
+      "ator": "helena",
+      "fala": "O IPCA! Quando esquecer a sigla, comece pela pergunta: a notícia fala de preços, de juros ou do que foi feito?",
+      "tomada": "fala-helena-exp-fin-10-sigla",
+      "regravacao": true
+    }
+  ],
+  "som": {
+    "ambiente": "jardim",
+    "volume": 0.38,
+    "efeitos": []
+  },
+  "tratamentoVoz": {
+    "sha256": "e606cf8a7745ff2c4a9da3cade6cb61b6ebdfedf56b2f07e882e0278c44038aa",
+    "tempos": [[7.14, 7.14], [7.65, 7.43], [7.9, 8.38], [8.1, 8.51], [8.69, 8.69]]
+  }
+}

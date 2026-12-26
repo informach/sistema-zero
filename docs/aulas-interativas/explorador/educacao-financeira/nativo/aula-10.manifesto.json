@@ -30,7 +30,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Separe o que entra no PIB de hoje.",
+                "prompt": "Toque em cada cartão e depois no grupo. No fim, toque em Conferir.",
                 "hints": [
                   "Pergunte de cada cartão: isso foi feito hoje?",
                   "Pense em duas casas da Vila. Elas ganharam a mesma quantia?"
@@ -40,16 +40,16 @@
                   "cena": 19,
                   "depois": "O PIB da Vila cresceu. Dá para saber quanto cada família ganhou?",
                   "leituras": [
-                    "O PIB soma o que foi feito num tempo, coisas e serviços. A Vila trabalhou hoje. Cartões. Pão quentinho, Bola usada, Conserto da bicicleta. Grupos. Entra no PIB de hoje, Já existia.",
+                    "O que a Vila fez hoje? Cartões. Pão quentinho, Bola usada, Conserto da bicicleta. Grupos. Entra no PIB de hoje, Só mudou de dono.",
                     "Sim, todas ganharam igual ou Não, o PIB não mostra isso."
                   ],
                   "figura": "village",
-                  "consulta": "O PIB soma o que foi feito num tempo, coisas e serviços. A Vila trabalhou hoje.",
+                  "consulta": "O que a Vila fez hoje?",
                   "painel": {
                     "tipo": "pares",
                     "itens": ["Pão quentinho", "Bola usada", "Conserto da bicicleta"],
-                    "destinos": ["Entra no PIB de hoje", "Já existia"],
-                    "figuras": ["bread", "ball", "bike"]
+                    "destinos": ["Entra no PIB de hoje", "Só mudou de dono"],
+                    "figuras": ["bread", "ball", "consertoVila"]
                   },
                   "respostas": ["Sim, todas ganharam igual", "Não, o PIB não mostra isso"]
                 },
@@ -58,7 +58,7 @@
                   "cena": 19,
                   "inicio": [0, 1, 0],
                   "fim": 1,
-                  "ajuste": "Um dos cartões fala de algo que já estava pronto antes. Procure qual.",
+                  "ajuste": "A bicicleta já existia. E o conserto, foi feito quando? Procure também o que só trocou de dono.",
                   "tente": "O PIB conta o que foi feito. Ele mostra o dinheiro de cada casa?",
                   "explanation": "O pão e o conserto foram feitos hoje, e a bola já existia. O PIB conta o que foi produzido, mas não conta quanto cada família ganhou."
                 }
@@ -71,7 +71,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Leve cada notícia para o número dela.",
+                "prompt": "Toque na notícia e depois na sigla que combina com ela.",
                 "hints": [
                   "Preços, juros ou produção? Decida isso antes da sigla.",
                   "O PIB fala de produção. A cesta fala de preços."
@@ -81,11 +81,11 @@
                   "cena": 20,
                   "depois": "O PIB cresceu. Isso quer dizer que a cesta ficou mais barata?",
                   "leituras": [
-                    "IPCA acompanha preços. Selic é a taxa de referência dos juros. PIB conta a produção. Cartões. Os juros subiram, A Vila produziu mais, A cesta ficou mais cara. Grupos. IPCA, Selic, PIB.",
+                    "A notícia fala de juros, produção ou preços? Cartões. Os juros subiram, A Vila produziu mais, A cesta ficou mais cara. Grupos. IPCA, Selic, PIB.",
                     "Não, são contas diferentes ou Sim, sempre."
                   ],
                   "figura": "paper",
-                  "consulta": "IPCA acompanha preços. Selic é a taxa de referência dos juros. PIB conta a produção.",
+                  "consulta": "A notícia fala de juros, produção ou preços?",
                   "painel": {
                     "tipo": "pares",
                     "itens": [

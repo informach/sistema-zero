@@ -787,7 +787,7 @@
     "casos": [
       {
         "cena": 19,
-        "prompt": "Separe o que entra no PIB de hoje.",
+        "prompt": "Toque em cada cartão e depois no grupo. No fim, toque em Conferir.",
         "hints": [
           "Pergunte de cada cartão: isso foi feito hoje?",
           "Pense em duas casas da Vila. Elas ganharam a mesma quantia?"
@@ -795,21 +795,21 @@
         "rever": "Na Vila, Debinha e Dedé viram o que foi feito hoje e o que já existia ontem. Toque num cartão e depois no grupo.",
         "config": {
           "leituras": [
-            "O PIB soma o que foi feito num tempo, coisas e serviços. A Vila trabalhou hoje. Cartões. Pão quentinho, Bola usada, Conserto da bicicleta. Grupos. Entra no PIB de hoje, Já existia.",
+            "O que a Vila fez hoje? Cartões. Pão quentinho, Bola usada, Conserto da bicicleta. Grupos. Entra no PIB de hoje, Só mudou de dono.",
             "Sim, todas ganharam igual ou Não, o PIB não mostra isso."
           ],
           "figura": "village",
-          "consulta": "O PIB soma o que foi feito num tempo, coisas e serviços. A Vila trabalhou hoje.",
+          "consulta": "O que a Vila fez hoje?",
           "painel": {
             "tipo": "pares",
             "itens": ["Pão quentinho", "Bola usada", "Conserto da bicicleta"],
-            "destinos": ["Entra no PIB de hoje", "Já existia"],
-            "figuras": ["bread", "ball", "bike"]
+            "destinos": ["Entra no PIB de hoje", "Só mudou de dono"],
+            "figuras": ["bread", "ball", "consertoVila"]
           },
           "respostas": ["Sim, todas ganharam igual", "Não, o PIB não mostra isso"]
         },
         "inicio": [0, 1, 0],
-        "ajuste": "Um dos cartões fala de algo que já estava pronto antes. Procure qual.",
+        "ajuste": "A bicicleta já existia. E o conserto, foi feito quando? Procure também o que só trocou de dono.",
         "depois": "O PIB da Vila cresceu. Dá para saber quanto cada família ganhou?",
         "fim": 1,
         "tente": "O PIB conta o que foi feito. Ele mostra o dinheiro de cada casa?",
@@ -817,7 +817,7 @@
       },
       {
         "cena": 20,
-        "prompt": "Leve cada notícia para o número dela.",
+        "prompt": "Toque na notícia e depois na sigla que combina com ela.",
         "hints": [
           "Preços, juros ou produção? Decida isso antes da sigla.",
           "O PIB fala de produção. A cesta fala de preços."
@@ -825,11 +825,11 @@
         "rever": "A cesta ficou com o IPCA, o maestro com a Selic e a padaria trabalhando com o PIB. Toque num cartão e depois no grupo.",
         "config": {
           "leituras": [
-            "IPCA acompanha preços. Selic é a taxa de referência dos juros. PIB conta a produção. Cartões. Os juros subiram, A Vila produziu mais, A cesta ficou mais cara. Grupos. IPCA, Selic, PIB.",
+            "A notícia fala de juros, produção ou preços? Cartões. Os juros subiram, A Vila produziu mais, A cesta ficou mais cara. Grupos. IPCA, Selic, PIB.",
             "Não, são contas diferentes ou Sim, sempre."
           ],
           "figura": "paper",
-          "consulta": "IPCA acompanha preços. Selic é a taxa de referência dos juros. PIB conta a produção.",
+          "consulta": "A notícia fala de juros, produção ou preços?",
           "painel": {
             "tipo": "pares",
             "itens": ["Os juros subiram", "A Vila produziu mais", "A cesta ficou mais cara"],
@@ -852,20 +852,24 @@
     "casos": [
       {
         "cena": 21,
-        "prompt": "Passe para o depósito só as fichas que Debinha trouxe.",
+        "prompt": "Passe para Depósito novo só as fichas que Debinha trouxe. Depois, toque em Conferir.",
         "hints": ["As três de antes já estavam no cofrinho.", "Quem trouxe a ficha nova?"],
         "rever": "Debinha abriu o cofrinho, colocou fichas e fechou de novo. Toque numa ficha para mudar de lado.",
         "config": {
           "leituras": [
-            "Debinha tinha 3 fichas e depositou mais 2. Não houve rendimento. De um lado, Saldo de antes. Do outro, Depósito novo.",
-            "De um depósito ou De um rendimento."
+            "Debinha tinha 3 fichas e depositou mais 2. Não houve rendimento. De um lado, Fichas juntas. Do outro, Depósito novo.",
+            "Amanhã, Debinha traz outra ficha de casa. De um depósito ou De um rendimento."
           ],
-          "figura": "account",
+          "figura": "pig",
           "consulta": "Debinha tinha 3 fichas e depositou mais 2. Não houve rendimento.",
           "painel": {
             "tipo": "moedas",
             "total": 5,
-            "lados": ["Saldo de antes", "Depósito novo"]
+            "lados": ["Fichas juntas", "Depósito novo"],
+            "mudanca": {
+              "consulta": "Amanhã, Debinha traz outra ficha de casa.",
+              "figura": "fichaAmanha"
+            }
           },
           "respostas": ["De um depósito", "De um rendimento"]
         },
@@ -878,7 +882,7 @@
       },
       {
         "cena": 22,
-        "prompt": "Avance os dias e ache a caixa que abre amanhã.",
+        "prompt": "Toque em Amanhã e depois em Dia 5. Quando cada caixa abre?",
         "hints": [
           "Compare as duas linhas: qual abre antes?",
           "Leia as duas linhas da última coluna."
@@ -917,7 +921,7 @@
       },
       {
         "cena": 44,
-        "prompt": "Separe as surpresas do plano que já tem dia.",
+        "prompt": "Toque num cartão e depois no grupo. É um plano ou um imprevisto?",
         "hints": [
           "Surpresa é o que ninguém marcou no calendário.",
           "O passeio já tem dia marcado?"
@@ -925,16 +929,16 @@
         "rever": "A reserva de emergência é para surpresas, e fica numa caixa que abre logo. Toque num cartão e depois no grupo.",
         "config": {
           "leituras": [
-            "Reserva de emergência é o dinheiro guardado para as surpresas. Cartões. Conserto da bicicleta, Passeio já marcado, Conserto do telhado. Grupos. Plano com dia marcado, Reserva de emergência.",
+            "Um gasto imprevisto pega a gente de surpresa. Cartões. Pneu furou de repente, Passeio já marcado, Surgiu uma goteira. Grupos. Plano com dia marcado, Reserva de emergência.",
             "Na que só abre em 10 anos ou Na que abre logo."
           ],
           "figura": "wallet",
-          "consulta": "Reserva de emergência é o dinheiro guardado para as surpresas.",
+          "consulta": "Um gasto imprevisto pega a gente de surpresa.",
           "painel": {
             "tipo": "pares",
-            "itens": ["Conserto da bicicleta", "Passeio já marcado", "Conserto do telhado"],
+            "itens": ["Pneu furou de repente", "Passeio já marcado", "Surgiu uma goteira"],
             "destinos": ["Plano com dia marcado", "Reserva de emergência"],
-            "figuras": ["bike", "calendar", "house"]
+            "figuras": ["consertoVila", "calendar", "goteiraVila"]
           },
           "respostas": ["Na que só abre em 10 anos", "Na que abre logo"]
         },

@@ -55,6 +55,16 @@ for n, aula in enumerate(curso['lessons'], 1):
         sem_tags = '\n\n'.join(TAG.sub('', p).strip() for p in audio.split('\n\n'))
         if sem_tags != parte['script']:
             falha(f'{chave}: a fala do ElevenLabs sem as tags não é o texto da fonte (rode a regeneração).')
+        # Uma inserção duplicada pode aparecer igual nas duas versões do roteiro.
+        # Preserve repetições curtas, usadas para contar e convidar a responder.
+        palavras = re.findall(r'\w+', sem_tags.casefold())
+        for tam in range(8, len(palavras) // 2 + 1):
+            inicio = next((i for i in range(len(palavras) - 2*tam + 1)
+                           if palavras[i:i+tam] == palavras[i+tam:i+2*tam]), None)
+            if inicio is not None:
+                trecho = ' '.join(palavras[inicio:inicio+tam])
+                falha(f'{chave}: trecho duplicado em sequência, confira "{trecho}".')
+                break
         for tag in TAG.findall(audio):
             if tag not in TAGS_PERMITIDAS:
                 falha(f'{chave}: tag de voz fora da lista da casa: {tag}')

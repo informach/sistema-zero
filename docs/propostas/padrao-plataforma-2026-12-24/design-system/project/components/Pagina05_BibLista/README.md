@@ -27,7 +27,7 @@ Escolher uma atividade de uma biblioteca que não tem mapa, como a de simulados.
 
 ## Outros estados desta página
 
-- Diagnósticos e simulados
+- Simulados
 - Biblioteca ainda vazia
 - Biblioteca que não veio
 
