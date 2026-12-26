@@ -9422,6 +9422,9 @@
   .kz-tecla[data-tipo="sinal"] {
     color: var(--sz-action);
   }
+  .kz-tecla[data-larga] {
+    grid-column: 1 / -1;
+  }
   .kz-tecla[data-tipo="palavra"] {
     font-size: var(--fx-apoio);
   }

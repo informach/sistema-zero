@@ -693,6 +693,8 @@ export type Tecla = {
   conteudo: ReactNode
   /** `sinal` azul (as contas); `palavra` com letra menor (Limpar, Apagar). */
   tipo?: 'sinal' | 'palavra'
+  /** Na linha inteira: o "=" da calculadora. */
+  larga?: boolean
   desligada?: boolean
 }
 
@@ -722,6 +724,7 @@ export function Teclas({
           type="button"
           aria-label={tecla.rotulo}
           data-tipo={tecla.tipo}
+          data-larga={tecla.larga ? '' : undefined}
           disabled={tecla.desligada}
           className="kz-carta kz-tecla"
           onClick={() => onTecla(tecla.id)}

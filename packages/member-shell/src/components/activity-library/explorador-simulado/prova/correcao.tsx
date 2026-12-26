@@ -20,13 +20,37 @@ import {
   Target,
 } from 'lucide-react'
 import type { ReactNode } from 'react'
+import type { TreinosDoSimulado } from '../estado'
 import { FiguraDaProva } from '../figuras/ilustracao'
-import type { Correcao, Questao } from '../modelo'
+import { type Correcao, type Questao, rotuloDaMissao } from '../modelo'
+import { rotuloDoJogo } from '../treino-computacao'
 import { AlternativasCorrigidas, BalaoDaProva } from './questao'
 import { type Leitura, PeDaProva, type TamanhoDaTela } from './tela'
 
 /** A correção de uma questão: a figura e as alternativas de um lado, a explicação do outro. */
 export type TreinoDaCorrecao = Readonly<{ rotulo: string; href: string }>
+
+/**
+ * O jogo da mesma ideia, do Inventor em diante: o que a prova indica, a missão ou o da aula. Sem
+ * endereço para ele, não há botão.
+ */
+export function treinoDaCorrecao(
+  { aula, missao, jogo: daProva }: Correcao,
+  enderecos: TreinosDoSimulado | null,
+  jogoDaAula: (aula: Correcao['aula']) => number | null,
+  rotuloDoTreino: (jogo: number) => string,
+): TreinoDaCorrecao | null {
+  const daAula = daProva || missao ? null : jogoDaAula(aula)
+  const [chave, rotulo] = daProva
+    ? [daProva.chave, rotuloDoJogo(daProva)]
+    : missao
+      ? [missao, rotuloDaMissao(missao)]
+      : daAula
+        ? [daAula, rotuloDoTreino(daAula)]
+        : [null, '']
+  const href = chave === null ? null : enderecos?.[chave]
+  return href ? { rotulo, href } : null
+}
 
 export function CorrecaoDaQuestao({
   leitura,
@@ -129,12 +153,15 @@ export function PeDaCorrecao({
   ultima,
   onPasso,
   onResultado,
+  children,
 }: Readonly<{
   tamanho: TamanhoDaTela
   primeira: boolean
   ultima: boolean
   onPasso: (passo: 1 | -1) => void
   onResultado: () => void
+  /** A consulta, quando não cabe na barra. */
+  children?: ReactNode
 }>) {
   return (
     <PeDaProva
@@ -158,6 +185,7 @@ export function PeDaCorrecao({
       <Botao papel="outro" icone={Grid3x3} onClick={onResultado}>
         Resultado
       </Botao>
+      {children}
     </PeDaProva>
   )
 }

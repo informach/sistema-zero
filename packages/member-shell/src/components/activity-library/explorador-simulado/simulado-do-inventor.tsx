@@ -2,9 +2,8 @@
 
 import type { ActivityPlayerView } from '@sistemazero/core/activity-attempts'
 import { Botao, BotaoComFigura } from '@sistemazero/ui/kids'
-import type { QuestaoNoPlano } from '@sistemazero/ui/kids/jogo'
 import { ArrowRight, Check, ChevronRight, Flag, Grid3x3 } from 'lucide-react'
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useMemo, useRef } from 'react'
 import { type FalasDoSimulado, type PropsDoSimulado, useSimulado } from './estado'
 import type { MidiaDaExplicacao } from './midia-da-explicacao'
 import {
@@ -12,7 +11,6 @@ import {
   explicacaoFeita,
   lerSimulado,
   type Questao,
-  rotuloDaMissao,
   type Simulado,
   textoDosPontos,
 } from './modelo'
@@ -40,7 +38,7 @@ import {
 } from './modelo-inventor-telas'
 import { useNotasDaRevisao } from './notas-da-revisao'
 import { type AcaoDaProva, useOutraProva } from './outra-prova'
-import { CorrecaoDaQuestao, PeDaCorrecao, type TreinoDaCorrecao } from './prova/correcao'
+import { CorrecaoDaQuestao, PeDaCorrecao, treinoDaCorrecao } from './prova/correcao'
 import { ProvaNaoAbriu, SeguirDeLa } from './prova/erros'
 import { RespostaExplicada, useExplicacao } from './prova/explicacao'
 import {
@@ -61,12 +59,17 @@ import {
   PlanoInteiro,
   ResultadoDaProva,
 } from './prova/momentos'
-import { trechosNoPlano } from './prova/plano'
+import {
+  LEGENDA_COM_CONFERI,
+  questoesDoTrecho,
+  trechosNoPlano,
+  unidadesNoPlano,
+  useMinutosDaProva,
+} from './prova/plano'
 import {
   AlternativasDaQuestao,
   BalaoDaProva,
   FolhaDaFigura,
-  type Legenda,
   PalcoDaQuestao,
   PlanoAoLado,
   RespostaEmNumero,
@@ -79,7 +82,6 @@ import {
   TelaDaProva,
   useTamanhoDaTela,
 } from './prova/tela'
-import { rotuloDoJogo } from './treino-computacao'
 
 /**
  * A prova do Inventor (11 e 12 anos): a do Construtor e, por cima, "Conferi" e "Vou verificar", o
@@ -90,13 +92,6 @@ import { rotuloDoJogo } from './treino-computacao'
 
 const RESPIRE =
   'Levante, estique os braços, beba água. Se quiser parar, pode sair: fica tudo guardado.'
-
-const LEGENDA: Legenda = [
-  { estado: 'respondida', nome: 'Respondida' },
-  { estado: 'conferida', nome: 'Conferi' },
-  { estado: 'marcada', nome: 'Vou verificar' },
-  { estado: 'pulada', nome: 'Pulada' },
-]
 
 export type PropsDoInventor = PropsDoSimulado &
   Readonly<{
@@ -208,14 +203,12 @@ export function PlayerDoInventor({
     conferidas,
     explicacoes,
     quantasMarcadas,
-    puladas,
     pausas,
     confirmar,
     setConfirmar,
     fala,
     entrega,
     treino,
-    encerrada,
     correcao,
     tempoAVista,
   } = estado
@@ -234,14 +227,7 @@ export function PlayerDoInventor({
   const grande = tamanho === 'grande'
   const celular = tamanho === 'celular'
 
-  // O relógio à vista anda de 15 em 15 segundos (os minutos na barra e no plano).
-  const [, setTique] = useState(0)
-  useEffect(() => {
-    if (!tempoAVista || encerrada) return
-    const id = setInterval(() => setTique((n) => n + 1), 15_000)
-    return () => clearInterval(id)
-  }, [tempoAVista, encerrada])
-  const minutos = Math.floor(estado.tempoDeProvaMs() / 60_000)
+  const minutos = useMinutosDaProva(estado)
   const tempo = (
     <BotaoDoTempo
       aVista={tempoAVista}
@@ -253,52 +239,14 @@ export function PlayerDoInventor({
   )
 
   // ── O plano: a questão em itens é uma só ──
-  const noPlano = unidades.map((u, k): QuestaoNoPlano & { trecho: number } => {
-    const feitos = u.passos.filter((i) => resp[i]).length
-    const inteira = feitos === u.passos.length
-    const verificar = u.passos.some((i) => resp[i] && marcadas[i])
-    const conferi = inteira && !verificar && u.passos.every((i) => conferidas[i])
-    const pulada = !feitos && u.passos.some((i) => puladas.has(i))
-    const dito = inteira
-      ? 'respondida'
-      : feitos
-        ? `${feitos} de ${u.passos.length} itens`
-        : pulada
-          ? 'pulada'
-          : 'sem resposta'
-    return {
-      numero: u.numero,
-      posicao: k,
-      trecho: u.trecho,
-      atual: tela === 'questao' && unidadeAtual === k,
-      estado: verificar
-        ? 'marcada'
-        : conferi
-          ? 'conferida'
-          : inteira
-            ? 'respondida'
-            : pulada
-              ? 'pulada'
-              : 'livre',
-      rotulo: `Questão ${u.numero}${u.itens ? ', itens a, b e c' : ''}, ${dito}${
-        conferi ? ', conferida' : verificar ? ', vai verificar' : ''
-      }`,
-    }
-  })
-  const plano = trechosNoPlano(trechos, noPlano, (t) => {
-    if (trechos === 1 && !tempoAVista) return null
-    const daqui = unidades.filter((u) => u.trecho === t)
-    const [a, b] = [daqui[0]?.numero, daqui[daqui.length - 1]?.numero]
-    return (
+  const noPlano = unidadesNoPlano(unidades, estado, tela === 'questao' ? unidadeAtual : null)
+  const plano = trechosNoPlano(trechos, noPlano, (t) =>
+    trechos === 1 && !tempoAVista ? null : (
       <span data-ritmo="">
-        {tempoAVista
-          ? `até uns ${ritmo[t]} min`
-          : a === b
-            ? `questão ${a}`
-            : `questões ${a} a ${b}`}
+        {tempoAVista ? `até uns ${ritmo[t]} min` : questoesDoTrecho(unidades, t)}
       </span>
-    )
-  })
+    ),
+  )
   const abrirUnidade = (k: number) => {
     const u = unidades[k]
     if (u) estado.irQuestao(u.passos.find((i) => !resp[i]) ?? (u.passos[0] as number))
@@ -345,18 +293,8 @@ export function PlayerDoInventor({
 
   // ── A correção ──
   const corr = correcao?.[q]
-  const treinoDa = ({ aula, missao, jogo: daProva }: Correcao): TreinoDaCorrecao | null => {
-    const jogo = jogoDaAulaDoInventor(aula)
-    const [chave, rotulo] = daProva
-      ? [daProva.chave, rotuloDoJogo(daProva)]
-      : missao
-        ? [missao, rotuloDaMissao(missao)]
-        : jogo
-          ? [jogo, rotuloDoTreinoDoInventor(jogo)]
-          : [null, '']
-    const href = chave === null ? null : treino?.[chave]
-    return href ? { rotulo, href } : null
-  }
+  const treinoDa = (c: Correcao) =>
+    treinoDaCorrecao(c, treino, jogoDaAulaDoInventor, rotuloDoTreinoDoInventor)
   const onTreinar = (href: string) =>
     abrirTreino ? abrirTreino(href) : globalThis.location?.assign(href)
   const itensCorrigidos: ItemCorrigido[] =
@@ -462,7 +400,9 @@ export function PlayerDoInventor({
               ? 'Guardar e seguir'
               : 'Próximo item'
             : rotuloDeSeguir(simulado, respondida, !grande)
-      const aoLado = grande ? <PlanoAoLado trechos={plano} legenda={LEGENDA} abrir={abrir} /> : null
+      const aoLado = grande ? (
+        <PlanoAoLado trechos={plano} legenda={LEGENDA_COM_CONFERI} abrir={abrir} />
+      ) : null
       const emNumero = (
         <RespostaEmNumero
           key={questao.stepId}
@@ -644,7 +584,7 @@ export function PlayerDoInventor({
           aviso={entrega.erro ?? estado.aviso}
           lugar={lugar}
           trechos={plano}
-          legenda={LEGENDA}
+          legenda={LEGENDA_COM_CONFERI}
           rotulo={`As ${M} questões`}
           abrir={abrir}
         />,

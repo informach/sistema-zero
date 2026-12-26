@@ -201,14 +201,15 @@ export function SegundaVolta({
   titulo,
   frase,
   pendentes,
-  abrir,
+  porque,
   texto,
 }: Readonly<{
   titulo: string
   /** "4 questões ficaram para a segunda volta:" */
   frase: string
   pendentes: TrechoNoPlano['questoes']
-  abrir: (indice: number) => void
+  /** "5: a conta é longa": por que a pessoa pulou, do Visionário em diante. */
+  porque: readonly string[]
   texto: string
 }>) {
   return (
@@ -217,7 +218,8 @@ export function SegundaVolta({
         <Zappy pose="happy" />
         <h2 className="kz-secao">{titulo}</h2>
         <p>{frase}</p>
-        <PlanoDaProva grande trechos={[{ questoes: pendentes }]} abrir={abrir} />
+        <PlanoDaProva grande trechos={[{ questoes: pendentes }]} />
+        {porque.length ? <Frases itens={porque} /> : null}
         <p className="kz-apoio">{texto}</p>
       </Folha>
     </Palco>
@@ -297,7 +299,7 @@ export function JanelaDeEntrega({
   return (
     <Janela
       titulo={QUER_ENTREGAR}
-      frase={aviso.replace(QUER_ENTREGAR, '').trim()}
+      frase={aviso.replace(QUER_ENTREGAR, '').replace(/\s+/g, ' ').trim()}
       figura={<Zappy pose="thinking" />}
       figuraEhZappy
       ouvir={<OuvirDaProva {...leitura} />}
@@ -500,8 +502,8 @@ export function BotaoDoTempo({
   aVista: boolean
   /** Os minutos de agora; null antes de começar. */
   minutos: number | null
-  /** Os minutos da prova. */
-  de: number
+  /** Os minutos da prova. No Realizador não aparecem: o tempo não entra no resultado. */
+  de?: number
   tamanho: TamanhoDaTela
   onAlternar: () => void
 }>) {
@@ -509,7 +511,9 @@ export function BotaoDoTempo({
     ? 'Mostrar o tempo'
     : minutos === null
       ? 'Tempo à vista'
-      : `${minutos} min de ${de}`
+      : de === undefined
+        ? `${minutos} min`
+        : `${minutos} min de ${de}`
   return (
     <BotaoComFigura
       icone={Clock}

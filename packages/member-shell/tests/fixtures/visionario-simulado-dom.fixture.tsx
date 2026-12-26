@@ -171,6 +171,17 @@ async function montar(
     ].map(nome)
   const ritmos = () =>
     [...container.querySelectorAll('aside [data-ritmo]')].map((s) => s.textContent ?? '')
+  /** Na correção não há plano ao lado: outra questão abre pelas notas do resultado. */
+  const corrigir = async (nota: string) => {
+    if (tela() === 'correcao') await tocar('Resultado')
+    await tocar(nota)
+  }
+  /** A opção cujo nome começa assim (o texto traz também a frase dela). */
+  const opcao = (comeco: string) => botoes().find((b) => nome(b).startsWith(comeco))
+  const escolher = async (comeco: string) => {
+    await act(async () => opcao(comeco)?.click())
+    await esperar()
+  }
   const desmontar = async () => {
     await act(async () => root.unmount())
     container.remove()
@@ -188,6 +199,9 @@ async function montar(
     tela,
     plano,
     ritmos,
+    corrigir,
+    opcao,
+    escolher,
     botoes,
     nome,
     achar,
@@ -232,7 +246,7 @@ test('só com toques: hoje eu faço, consulta, estimativa, pular com motivo, par
 
   // 1 · A abertura: estratégia, meta e "Hoje eu faço"; o que o adulto vê fica para o fim.
   expect(p.tela()).toBe('inicio')
-  expect(p.tem('Simulado do Visionário')).toBe(true)
+  expect(p.tem('Matemática · Visionário')).toBe(true)
   expect(p.tem('OBMEP, nível 3: antes de começar, o seu plano')).toBe(true)
   expect(p.tem('Hoje eu faço')).toBe(true)
   expect(p.tem('O que o adulto vê, você escolhe no fim e muda quando quiser.')).toBe(true)
@@ -242,25 +256,23 @@ test('só com toques: hoje eu faço, consulta, estimativa, pular com motivo, par
   expect(pressionado(p.achar('1 trecho hoje'))).toBe('true')
   await p.tocar('Começar o simulado')
 
-  // 2 · A folha de consulta abre no lugar do plano e manda `consulted` uma vez.
+  // 2 · A folha de consulta abre numa gaveta e manda `consulted` uma vez.
   expect(p.tela()).toBe('questao')
-  expect(p.achar('Consulta') !== undefined).toBe(true)
-  await p.tocar('Consulta')
-  const folha = () => p.container.querySelector('aside[data-consulta]')
-  expect(folha()?.getAttribute('data-consulta')).toBe('lado')
-  expect(p.container.querySelector('aside[aria-label="Plano da prova"]') === null).toBe(true)
+  await p.tocar('Folha de consulta')
+  const folha = () => p.container.querySelector('[data-consulta]')
+  expect(folha() !== null).toBe(true)
   expect(p.tem('Crescer por fator')).toBe(true)
   expect(ultima()).toMatchObject({ action: 'save', choiceId: null })
   expect(ultima()?.support?.consulted).toBe(true)
   const depoisDaConsulta = interacoes().length
-  await p.tocar('Fechar')
-  await p.tocar('Consulta')
+  await p.tocar('Voltar à questão')
+  await p.tocar('Folha de consulta')
   expect(interacoes().length).toBe(depoisDaConsulta)
-  await p.tocar('Fechar')
+  await p.tocar('Voltar à questão')
   expect(folha() === null).toBe(true)
   expect(p.container.querySelector('aside[aria-label="Plano da prova"]') !== null).toBe(true)
 
-  // 3 · A estimativa acima das alternativas: vale a mais nova; trocar pode, tirar não.
+  // 3 · A estimativa, embaixo da figura: vale a mais nova; trocar pode, tirar não.
   expect(p.container.querySelector('[data-estimativa]') !== null).toBe(true)
   await p.tocar('muito')
   expect(ultima()?.support?.estimate).toBe(2)
@@ -283,7 +295,7 @@ test('só com toques: hoje eu faço, consulta, estimativa, pular com motivo, par
   await p.tocar('A conta é longa')
   expect(ultima()?.support?.skipReason).toBe('long')
   expect(p.plano()).toContain('Questão 2, pulada')
-  expect(p.tem('pulada')).toBe(true)
+  expect(p.tem('Pulada')).toBe(true)
   await p.tocar('Pular por agora')
   await p.tocar('Só pular')
   expect(ultima()?.support?.skipReason).toBe('none')
@@ -320,7 +332,8 @@ test('só com toques: hoje eu faço, consulta, estimativa, pular com motivo, par
 
   // 7 · A segunda volta lembra o motivo e traz a dica.
   expect(p2.tela()).toBe('volta')
-  expect(p2.tem('2 questões ficaram para a segunda volta: 2 (a conta é longa), 3.')).toBe(true)
+  expect(p2.tem('2 questões ficaram para a segunda volta:')).toBe(true)
+  expect(p2.tem('2: a conta é longa')).toBe(true)
   await p2.tocar('Começar a segunda volta')
   expect(p2.tem('Segunda volta · você pulou: a conta é longa')).toBe(true)
   expect(p2.tem('Estime antes e risque as que fogem da faixa.')).toBe(true)
@@ -340,21 +353,23 @@ test('só com toques: hoje eu faço, consulta, estimativa, pular com motivo, par
   expect(p2.tem('Abriu a folha de consulta em 1 questão.')).toBe(true)
   expect(p2.tem('Pulou (a conta é longa): 2; acertou 1 depois.')).toBe(true)
   expect(p2.tem('Mostrar o processo ao adulto')).toBe(false)
-  expect(pressionado(p2.achar('Acertos e tempo'))).toBe('true')
-  const privacidade = () => p2.container.querySelector('[data-privacidade]')?.textContent ?? ''
-  expect(privacidade()).toContain('Como você conferiu, as estimativas, a consulta')
-  await p2.tocar('Também o processo')
+  await p2.tocar('O que o adulto vê')
+  expect(pressionado(p2.opcao('Acertos e tempo'))).toBe('true')
+  expect(p2.opcao('Também o processo')?.textContent).toContain(
+    'O adulto vê também como você conferiu, as estimativas',
+  )
+  await p2.escolher('Também o processo')
   expect(servidor.gravados.at(-1)).toEqual({ shareLevel: 'process' })
-  expect(pressionado(p2.achar('Também o processo'))).toBe('true')
-  expect(privacidade()).toContain('O adulto vê também como você conferiu')
+  expect(pressionado(p2.opcao('Também o processo'))).toBe('true')
   // Sem rede: o nível volta e aparece o aviso.
   servidor.cair(true)
-  await p2.tocar('Só que fiz a prova')
+  await p2.escolher('Só que fiz a prova')
   expect(servidor.gravados.at(-1)).toEqual({ shareLevel: 'done' })
-  expect(pressionado(p2.achar('Também o processo'))).toBe('true')
-  expect(pressionado(p2.achar('Só que fiz a prova'))).toBe('false')
+  expect(pressionado(p2.opcao('Também o processo'))).toBe('true')
+  expect(pressionado(p2.opcao('Só que fiz a prova'))).toBe('false')
   expect(p2.tem('Não deu para guardar agora. Tente de novo.')).toBe(true)
   servidor.cair(false)
+  await p2.tocar('Voltar ao resultado')
 
   // 9 · A correção: a estimativa e o Investigue (a conta é do core).
   await p2.tocar('Ver a correção')
@@ -367,15 +382,15 @@ test('só com toques: hoje eu faço, consulta, estimativa, pular com motivo, par
   await p2.esperar()
   expect(p2.tem('Com 10 meses: plano A 4 000, plano B 6 192.')).toBe(true)
   expect(p2.tem('O fator passou o acréscimo')).toBe(true)
-  // 10 · Depois de entregar, o plano abre a correção (nunca a questão).
-  await p2.tocar('Questão 3, acertou')
+  // 10 · Depois de entregar, cada nota abre a correção (nunca a questão).
+  await p2.corrigir('Questão 3, acertou')
   expect(p2.tela()).toBe('correcao')
   expect(p2.tem('Correção · Questão 3 de 9')).toBe(true)
   expect(p2.tem('Você não estimou nesta. A resposta estava em “perto do meio”.')).toBe(true)
   expect(p2.container.querySelector('[data-investigue]') === null).toBe(true)
 })
 
-test('a 2ª fase: a consulta por cima do enunciado, o item c em parte com os rótulos, e o Investigue do modelo e dos dados', async () => {
+test('a 2ª fase: a consulta na questão em itens, o item c em parte com os rótulos, e o Investigue do modelo e dos dados', async () => {
   const tentativa = tentativaDoSimulado(comItens)
   const servidor = planoFalso(tentativa.attemptId)
   const p = await montar(tentativa.view(), tentativa.api, { plano: servidor.plano })
@@ -384,14 +399,9 @@ test('a 2ª fase: a consulta por cima do enunciado, o item c em parte com os ró
   expect(p.tem('Hoje eu faço')).toBe(false)
   await p.tocar('Começar o simulado')
   await p.tocar('Questão 4, itens a, b e c, sem resposta')
-  expect(p.tem('itens a, b e c')).toBe(true)
-  await p.tocar('Consulta')
-  const folha = () => p.container.querySelector('aside[data-consulta]')
-  expect(folha()?.getAttribute('data-consulta')).toBe('sobre')
-  // Por cima do enunciado: o plano continua ao lado.
-  expect(p.container.querySelector('aside[aria-label="Plano da prova"]') !== null).toBe(true)
+  await p.tocar('Folha de consulta')
   expect(ultima()?.support?.consulted).toBe(true)
-  await p.tocar('Fechar')
+  await p.tocar('Voltar à questão')
   await p.digitar('10')
   await p.tocar('Próximo item')
   await p.tocar('Item c: falta')
@@ -432,15 +442,13 @@ test('a 2ª fase: a consulta por cima do enunciado, o item c em parte com os ró
   expect(p.tem('Item c: 6 de 10 pontos, pela sua revisão.')).toBe(true)
   expect(p.tem('o adulto confere')).toBe(false)
   // Na correção da questão em itens, o Investigue do modelo e dos dados.
-  await p.tocar('Ver a correção')
-  await p.tocar('Questão 4, itens a, b e c, vale treinar')
-  expect(p.tem('você confere')).toBe(true)
+  await p.corrigir('Questão 4, item c, você se deu 6')
+  expect(p.tem('Você confere pela rubrica')).toBe(true)
   expect(p.tem('do adulto')).toBe(false)
-  await p.tocar('Me dou 10')
+  await p.escolher('Me dou 10:')
   await p.tocar('Resultado')
   expect(p.tem('Item c: 10 de 10 pontos, pela sua revisão.')).toBe(true)
-  await p.tocar('Ver a correção')
-  await p.tocar('Questão 4, itens a, b e c, vale treinar')
+  await p.corrigir('Questão 4, item c, você se deu 10')
   expect(p.tem('Dois jeitos de resolver')).toBe(true)
   expect(p.container.querySelector('[data-investigue="model-vs-data"]') !== null).toBe(true)
   expect(p.tem('Investigue: a previsão, os dados e um modelo com teto')).toBe(true)
@@ -451,7 +459,7 @@ test('a 2ª fase: a consulta por cima do enunciado, o item c em parte com os ró
   expect(p.tem('ainda sem dados')).toBe(true)
 })
 
-test('no computador estreito: só "1 de 9", a estimativa numa linha e, nos itens, o plano pelo contador', async () => {
+test('no tablet: o plano, a consulta e o tempo descem para o pé', async () => {
   const largura = Object.getOwnPropertyDescriptor(HTMLElement.prototype, 'clientWidth')
   Object.defineProperty(HTMLElement.prototype, 'clientWidth', {
     configurable: true,
@@ -462,32 +470,20 @@ test('no computador estreito: só "1 de 9", a estimativa numa linha e, nos itens
       p.container.querySelector('aside[aria-label="Plano da prova"]') !== null
     const objetivas = tentativaDoSimulado(objetiva)
     const p = await montar(objetivas.view(), objetivas.api)
-    expect(p.container.querySelector('[data-retrato]') === null).toBe(true)
+    expect(p.container.querySelector('[data-tamanho="medio"]') !== null).toBe(true)
     await p.tocar('Começar o simulado')
-    expect(p.container.querySelector('[role="img"][aria-label="Questão 1 de 9"]') === null).toBe(
-      true,
-    )
-    expect(aoLado(p)).toBe(true)
-    // A estimativa abre com um toque e volta a ser uma linha com a escolha.
-    expect(p.container.querySelector('[data-estimativa]') === null).toBe(true)
-    await p.tocar('Estimar antes, se quiser')
-    await p.tocar('perto do meio')
-    expect(p.achar('Sua estimativa: perto do meio') !== undefined).toBe(true)
-    await p.desmontar()
-
-    const itens = tentativaDoSimulado(comItens)
-    const q = await montar(itens.view(), itens.api)
-    await q.tocar('Começar o simulado')
-    await q.tocar('Questão 4, itens a, b e c, sem resposta')
-    expect(aoLado(q)).toBe(false)
-    await q.tocar('Questão 4 de 7. Ver o plano da prova')
-    expect(aoLado(q)).toBe(true)
+    expect(aoLado(p)).toBe(false)
+    expect(p.achar('Folha de consulta') !== undefined).toBe(true)
+    await p.tocar('Mostrar o tempo')
+    expect(p.tem('0 min de ')).toBe(true)
+    await p.tocar('Plano da prova')
+    expect(p.tela()).toBe('revisar')
   } finally {
     if (largura) Object.defineProperty(HTMLElement.prototype, 'clientWidth', largura)
   }
 })
 
-test('no celular: a consulta cobre a tela e lembra a questão; "Pular" pede o motivo', async () => {
+test('no celular: a consulta lembra a questão; "Pular" pede o motivo', async () => {
   const largura = Object.getOwnPropertyDescriptor(HTMLElement.prototype, 'clientWidth')
   Object.defineProperty(HTMLElement.prototype, 'clientWidth', {
     configurable: true,
@@ -496,16 +492,15 @@ test('no celular: a consulta cobre a tela e lembra a questão; "Pular" pede o mo
   try {
     const tentativa = tentativaDoSimulado(objetiva)
     const p = await montar(tentativa.view(), tentativa.api, {})
-    expect(p.container.querySelector('[data-retrato]') !== null).toBe(true)
+    expect(p.container.querySelector('[data-tamanho="celular"]') !== null).toBe(true)
     expect(p.tem('Hoje eu faço')).toBe(true)
     expect(p.tem('O que o adulto vê, você escolhe no fim e muda quando quiser.')).toBe(true)
     await p.tocar('Começar')
-    await p.tocar('Folha de consulta')
-    const folha = p.container.querySelector('aside[data-consulta]')
-    expect(folha?.getAttribute('data-consulta')).toBe('tela')
+    await p.tocar('Consulta')
+    expect(p.container.querySelector('[data-consulta]') !== null).toBe(true)
     const lembrete = p.container.querySelector('[data-lembrete-da-questao]')?.textContent ?? ''
     expect(lembrete.startsWith('Questão 1: ')).toBe(true)
-    await p.tocar('Fechar')
+    await p.tocar('Voltar à questão')
     await p.tocar('Pular')
     expect(p.tem('Por que vai pular?')).toBe(true)
     await p.tocar('Quero pensar mais')
