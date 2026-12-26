@@ -50,6 +50,12 @@ export {
 export { MULTIPLAYER_LIMITS_V1 } from './limits'
 export type { NativeHostingRightsInput } from './native-hosting-policy'
 export { NativeHostingRightsInputSchema, resolveNativeHostingRights } from './native-hosting-policy'
+export {
+  decodePackedMillimetres,
+  encodePackedMillimetres,
+  PACKED_HEIGHTFIELD_MAX_CHARS,
+  PACKED_HEIGHTFIELD_MAX_MILLIMETRES,
+} from './packed-heightfield'
 export type {
   NativeStudioPublicationProvenance,
   NativeStudioPublicationProvenanceReply,

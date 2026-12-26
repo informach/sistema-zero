@@ -3,7 +3,7 @@ Licenças do Multiplayer do Sistema Zero, lançamento 1.0.0
 Este arquivo lista o que é de terceiros dentro deste pacote e a licença de cada parte. Cada
 texto aparece uma vez no fim, com o SHA-256 dele entre colchetes.
 
-== Kernel da partida (multiplayer_sim-8d3671312581272abae87319061a9b45574074bbf82a8fa6331c4453e0a32480.wasm) ==
+== Kernel da partida (multiplayer_sim-45d867e8ffbf46414576e0937b08b10990048d41a586af1bdceaa6b0ef12c80c.wasm) ==
 
 Compilado em Rust a partir da crate sistemazero-multiplayer-sim
 (licença declarada no Cargo.toml: MIT) e das crates do Cargo.lock abaixo.

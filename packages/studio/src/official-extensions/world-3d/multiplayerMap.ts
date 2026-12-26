@@ -15,7 +15,17 @@
  * - IMUTÁVEL: o mapa é congelado em profundidade e não guarda nada do documento do projeto. Cada
  *   sala nova começa dele; o que muda na partida são as entidades das regras, nunca o mapa.
  *
- * Água e cenário do Molda ainda não entram no kernel (dependências registradas na MP-38).
+ * Lote D do passo 3 (25/12/2026):
+ * - PRECISÃO DO CHÃO: a foto traz também a grade em que o motor anda (`field`, medida pelo script
+ *   da foto, `multiplayerField.ts`). Com a grade de 64 células (ou um divisor de 64), as 65 x 65
+ *   amostras já são os vértices do motor e o mapa sai como sempre (os mesmos bytes e hash). Com
+ *   outra grade, o chão vira PLACAS de heightfield empacotado na grade do motor
+ *   (`multiplayerTerrain.ts`), a menos de 6 mm do chão do motor em todo ponto; o que não couber
+ *   nos limites do kernel é recusado com o lugar e o que mudar.
+ * - ÁGUA: a regra do jogo individual (resgate a 1,1 m de fundura) entra como regra do kernel
+ *   (`multiplayerWater.ts`). A ponte sobre a água é recusada (o kernel ainda não tem a ponte).
+ * - CENÁRIO DO MOLDA: recusado com a frase própria e o que trocar (o kernel não tem a colisão dos
+ *   cenários do Molda, que é malha de triângulos).
  */
 import { canonicalJson, sha256Hex } from '@sistemazero/core/creations/content-fingerprint'
 import {
@@ -23,13 +33,45 @@ import {
   compileCollisionMap,
   type EntityDefinition,
   type EntityInstance,
+  encodePackedMillimetres,
   estimateRuleCost,
   MULTIPLAYER_LIMITS_V1,
   type RulesArtifact,
   validateRules,
 } from '@sistemazero/core/multiplayer'
 import { z } from 'zod'
-import type { World3dCollisionMapExport, World3dMapCollider } from './runtimeContract'
+import {
+  WORLD_3D_BRIDGE_MAX,
+  WORLD_3D_CAMPFIRE_MAX,
+  WORLD_3D_FIELD_MAX_SEG,
+  type World3dPhotoMeasures,
+} from './multiplayerField'
+import {
+  WORLD_3D_TILE_CELLS,
+  type World3dTerrainField,
+  type World3dTerrainTile,
+  world3dFieldHeight,
+  world3dTerrainTiles,
+  world3dTileHeights,
+  world3dTileSamples,
+} from './multiplayerTerrain'
+import {
+  WORLD_3D_WATER_PREFIX,
+  WORLD_3D_WATER_RESCUE_DEPTH,
+  type World3dWaterPlan,
+  world3dWaterAction,
+  world3dWaterBodies,
+  world3dWaterField,
+  world3dWaterPlan,
+} from './multiplayerWater'
+import type {
+  World3dCollisionMapExport,
+  World3dMapCollider,
+  World3dTerrainSamples,
+} from './runtimeContract'
+
+/** A foto do motor com a medida do script da foto (o chão, as fogueiras e as pontes). */
+export type World3dMapPhoto = World3dCollisionMapExport & World3dPhotoMeasures
 
 export const WORLD_3D_MAP_VERSION = 1
 
@@ -55,6 +97,8 @@ export type World3dMapIssueCode =
   | 'MAP_COLLIDERS_EXCEEDED'
   | 'MAP_ENTITIES_EXCEEDED'
   | 'MAP_GEOMETRY_EXCEEDED'
+  | 'MAP_TERRAIN_DETAIL_EXCEEDED'
+  | 'MAP_BRIDGE_WATER'
   | 'MAP_INVALID'
 
 /** Onde o mapa está mais cheio: o centro do quadro de 80 m e a posição dele na grade. */
@@ -94,10 +138,20 @@ export interface World3dPublishedMap {
    * publicado: o mesmo terreno com uma árvore mudada de lugar é outro mundo.
    */
   readonly colliders: readonly World3dMapCollider[]
+  /**
+   * Só no chão em placas (lote D): as 65 x 65 amostras da foto, para a tela conferir que abriu o
+   * mesmo mundo (no mapa de uma placa só, a conferência usa a própria placa).
+   */
+  readonly terrainCheck?: World3dTerrainSamples
 }
 
 export type World3dMapResult =
-  | { readonly ok: true; readonly map: World3dPublishedMap }
+  | {
+      readonly ok: true
+      readonly map: World3dPublishedMap
+      /** A água que entra nas regras (só quando o chão desce mais de 1,1 m abaixo dela). */
+      readonly water?: World3dWaterPlan
+    }
   | { readonly ok: false; readonly issues: readonly World3dMapIssue[] }
 
 export interface World3dMapOptions {
@@ -135,6 +189,21 @@ const snapshotSchema = z
       .max(50_000),
     waterLevel: number.nullable(),
     scene: z.literal('molda').nullable(),
+    field: z
+      .object({
+        seg: number.int().min(1).max(WORLD_3D_FIELD_MAX_SEG),
+        heights: z.array(number).max((WORLD_3D_FIELD_MAX_SEG + 1) ** 2),
+      })
+      .strict()
+      .optional(),
+    campfires: z
+      .array(z.object({ x: number, z: number }).strict())
+      .max(WORLD_3D_CAMPFIRE_MAX)
+      .optional(),
+    bridges: z
+      .array(z.object({ x1: number, z1: number, x2: number, z2: number, w: number }).strict())
+      .max(WORLD_3D_BRIDGE_MAX)
+      .optional(),
   })
   .strict()
   .refine(
@@ -147,7 +216,8 @@ const snapshotSchema = z
       map.bounds.minX >= -map.worldSize / 2 &&
       map.bounds.maxX <= map.worldSize / 2 &&
       map.bounds.minZ >= -map.worldSize / 2 &&
-      map.bounds.maxZ <= map.worldSize / 2,
+      map.bounds.maxZ <= map.worldSize / 2 &&
+      (!map.field || map.field.heights.length === (map.field.seg + 1) ** 2),
   )
 const captureSchema = z.union([
   snapshotSchema,
@@ -272,7 +342,7 @@ function deepFreeze<T>(value: T): T {
   return value
 }
 
-function unwrap(input: unknown): World3dCollisionMapExport | World3dMapIssue {
+function unwrap(input: unknown): World3dMapPhoto | World3dMapIssue {
   const parsed = captureSchema.safeParse(input)
   if (!parsed.success)
     return issue(
@@ -318,20 +388,11 @@ export async function compileWorld3dMap(
     return refuse(
       issue(
         'MAP_SCENE_UNSUPPORTED',
-        'Cenários do Molda ainda não entram no jogo junto.',
-        'Para jogar junto, use o terreno do próprio Mundo 3D.',
+        'Este mundo usa um cenário do Molda (o bloco de cenário, loadScene), que ainda não entra na partida com quatro jogadores: o jogo junto ainda não tem o chão e as paredes dos cenários do Molda.',
+        'Para jogar junto, troque o cenário pelo terreno do próprio Mundo 3D (os blocos de terreno, água e natureza). O original foi preservado.',
       ),
     )
   }
-  const waterLevel = exported.waterLevel
-  if (waterLevel !== null && exported.terrain.heights.some((height) => height < waterLevel))
-    return refuse(
-      issue(
-        'MAP_WATER_UNSUPPORTED',
-        'A água deste mundo ainda não tem colisão no jogo junto.',
-        'Use um mundo sem áreas alagadas para jogar junto. O original foi preservado.',
-      ),
-    )
   const { terrain } = exported
   if (
     terrain.rows < 2 ||
@@ -349,6 +410,43 @@ export async function compileWorld3dMap(
       ),
     )
   }
+  // A grade em que o motor anda (lote D): sem ela, a precisão do chão não pode ser garantida.
+  const field = exported.field ? fieldOf(exported) : null
+  if (!field) {
+    return refuse(
+      issue(
+        'MAP_INVALID',
+        'O chão deste mundo não foi medido na grade em que o personagem anda.',
+        'Abra o mundo de novo para ele ser medido outra vez.',
+      ),
+    )
+  }
+  const groundAt = (x: number, z: number) => world3dFieldHeight(field, exported.worldSize, x, z)
+  const waterLevel = exported.waterLevel
+  const wet = waterLevel !== null && field.heights.some((height) => height < waterLevel)
+  const bridges = exported.bridges ?? []
+  if (wet && bridges.length) {
+    const bridge = bridges[0]!
+    const place = locate(
+      (bridge.x1 + bridge.x2) / 2,
+      (bridge.z1 + bridge.z2) / 2,
+      exported.worldSize,
+    )
+    return refuse(
+      issue(
+        'MAP_BRIDGE_WATER',
+        'A ponte sobre a água ainda não entra no jogo junto: na partida o personagem não sobe na ponte e cairia na água.',
+        `Tire a ponte perto de x ${place.x}, z ${place.z} ou a água do mundo para jogar junto. O original foi preservado.`,
+        place,
+      ),
+    )
+  }
+  // Só quando o chão desce mais de 1,1 m abaixo da água um resgate é possível.
+  const water =
+    waterLevel !== null &&
+    field.heights.some((height) => height < waterLevel - WORLD_3D_WATER_RESCUE_DEPTH)
+      ? world3dWaterPlan(waterLevel, exported.campfires ?? [], groundAt)
+      : undefined
   const colliderBudget = Math.max(
     0,
     Math.min(limits.maxColliders, options.colliderBudget ?? limits.maxColliders),
@@ -359,13 +457,28 @@ export async function compileWorld3dMap(
   const where = densest ? ` perto de x ${densest.x}, z ${densest.z}` : ''
   const boxes = obstacleBoxes(exported)
   const unique = new Map(boxes.map((box) => [canonicalJson(box), box]))
-  // O terreno ocupa um colisor e uma entidade; as caixas vão de 16 em 16 por entidade.
-  const colliders = unique.size + 1
-  const entities = Math.ceil(unique.size / limits.maxTemplateColliders) + 1
-  const heightBytes =
-    limits.heightfieldGeometryBaseBytes +
-    terrain.rows * terrain.columns * limits.heightfieldGeometrySampleBytes
+  // Grade de 64 células (ou divisor de 64): as amostras da foto já são os vértices do motor e o
+  // mapa sai de uma placa só, como antes do lote D. Senão, placas na grade do motor.
+  const legacy = WORLD_3D_TILE_CELLS % field.seg === 0
+  const tiles = legacy ? [] : world3dTerrainTiles(field)
+  const tileCount = legacy ? 1 : tiles.length
+  const terrainEntities = Math.ceil(tileCount / limits.maxTemplateColliders)
+  // O terreno ocupa um colisor por placa; as caixas vão de 16 em 16 por entidade.
+  const colliders = unique.size + tileCount
+  const entities = Math.ceil(unique.size / limits.maxTemplateColliders) + terrainEntities
+  const heightBytes = legacy
+    ? limits.heightfieldGeometryBaseBytes +
+      terrain.rows * terrain.columns * limits.heightfieldGeometrySampleBytes
+    : tiles.reduce(
+        (sum, tile) =>
+          sum +
+          limits.heightfieldGeometryBaseBytes +
+          world3dTileSamples(tile) * limits.heightfieldGeometrySampleBytes,
+        0,
+      )
   const geometryBytes = heightBytes + unique.size * limits.primitiveGeometryByteBudget
+  const detail = legacy ? null : detailedWorld3dCell(field, tiles, exported.worldSize)
+  const detailWhere = detail ? ` perto de x ${detail.x}, z ${detail.z}` : ''
   const issues: World3dMapIssue[] = []
   if (colliders > colliderBudget) {
     issues.push(
@@ -389,12 +502,14 @@ export async function compileWorld3dMap(
   }
   if (geometryBytes > geometryBudget) {
     issues.push(
-      issue(
-        'MAP_GEOMETRY_EXCEEDED',
-        'O formato do mundo ficou grande demais para jogar junto.',
-        `Tire obstáculos${where} ou use um mundo menor.`,
-        densest,
-      ),
+      !legacy && heightBytes > geometryBudget / 2
+        ? terrainDetailIssue(detail, detailWhere)
+        : issue(
+            'MAP_GEOMETRY_EXCEEDED',
+            'O formato do mundo ficou grande demais para jogar junto.',
+            `Tire obstáculos${where} ou use um mundo menor.`,
+            densest,
+          ),
     )
   }
   if (issues.length) return refuse(...issues)
@@ -402,8 +517,8 @@ export async function compileWorld3dMap(
   const compiled = await compileCollisionMap({
     dimension: '3d',
     boxes: [...unique.values()],
-    firstEntityId: options.firstEntityId + 1,
-    colliderBudget: colliderBudget - 1,
+    firstEntityId: options.firstEntityId + terrainEntities,
+    colliderBudget: colliderBudget - tileCount,
   })
   if (!compiled.ok) {
     return refuse(
@@ -417,6 +532,143 @@ export async function compileWorld3dMap(
       ),
     )
   }
+  const ground = legacy
+    ? await legacyGround(exported, compiled.value.geometryHash)
+    : await tiledGround(exported, field, tiles, compiled.value.geometryHash)
+  const groundInstances: EntityInstance[] = ground.entities.map((definition, index) => ({
+    entityId: options.firstEntityId + index,
+    generation: 1,
+    definitionId: definition.id,
+    ownerSlot: null,
+    position: [0, 0, 0],
+    rotation: [0, 0, 0, 1],
+    fields: [],
+    playerBinding: false,
+  }))
+  const map: World3dPublishedMap = {
+    version: 1,
+    engineId: 'world-3d',
+    terrainHash: ground.terrainHash,
+    geometryHash: compiled.value.geometryHash,
+    worldSize: exported.worldSize,
+    bounds: { ...exported.bounds },
+    assets: [...ground.assets, ...compiled.value.assets],
+    entities: [...ground.entities, ...compiled.value.entities],
+    initialState: [...groundInstances, ...compiled.value.initialState],
+    budget: { colliders, entities, geometryBytes },
+    colliders: exported.colliders.map((collider) => ({ ...collider })),
+    ...(legacy
+      ? {}
+      : {
+          terrainCheck: {
+            rows: terrain.rows,
+            columns: terrain.columns,
+            heights: [...terrain.heights],
+            sizeX: terrain.sizeX,
+            sizeZ: terrain.sizeZ,
+          },
+        }),
+  }
+  return Object.freeze({
+    ok: true,
+    map: deepFreeze(JSON.parse(JSON.stringify(map))),
+    ...(water ? { water: deepFreeze(JSON.parse(JSON.stringify(water))) } : {}),
+  })
+}
+
+/** A grade da foto, conferida contra as 65 x 65 amostras do mesmo motor (a menos de 6 mm). */
+function fieldOf(photo: World3dMapPhoto): World3dTerrainField | null {
+  const field = photo.field
+  if (!field || field.heights.length !== (field.seg + 1) ** 2) return null
+  const { terrain, worldSize } = photo
+  if (terrain.sizeX !== worldSize || terrain.sizeZ !== worldSize) return null
+  for (let row = 0; row < terrain.rows; row++)
+    for (let column = 0; column < terrain.columns; column++) {
+      const x = -worldSize / 2 + (worldSize * column) / (terrain.columns - 1)
+      const z = -worldSize / 2 + (worldSize * row) / (terrain.rows - 1)
+      const seen = terrain.heights[row * terrain.columns + column]!
+      // A foto arredonda ao centímetro (5 mm) e a grade ao milímetro (0,5 mm).
+      if (Math.abs(world3dFieldHeight(field, worldSize, x, z) - seen) > 0.0056) return null
+    }
+  return { seg: field.seg, heights: field.heights }
+}
+
+/** O quadro de 80 m de um ponto. */
+function locate(x: number, z: number, worldSize: number): World3dMapLocation {
+  const half = worldSize / 2
+  const column = Math.max(0, Math.floor((x + half) / WORLD_3D_MAP_CELL))
+  const row = Math.max(0, Math.floor((z + half) / WORLD_3D_MAP_CELL))
+  return Object.freeze({
+    x: Math.round(x),
+    z: Math.round(z),
+    cell: Object.freeze({ column, row }),
+  })
+}
+
+/** O quadro de 80 m onde o chão pede mais amostras (onde os morros têm mais detalhe). */
+export function detailedWorld3dCell(
+  field: World3dTerrainField,
+  tiles: readonly World3dTerrainTile[],
+  worldSize: number,
+): World3dMapLocation | null {
+  const step = worldSize / field.seg
+  const half = worldSize / 2
+  const counts = new Map<string, { column: number; row: number; count: number }>()
+  for (const tile of tiles) {
+    // Cada vértice do kernel da placa conta no quadro onde cai.
+    for (let col = tile.x0; col <= tile.x0 + tile.w; col += tile.k)
+      for (let row = tile.z0; row <= tile.z0 + tile.h; row += tile.k) {
+        const column = Math.min(
+          Math.floor(worldSize / WORLD_3D_MAP_CELL),
+          Math.max(0, Math.floor((col * step) / WORLD_3D_MAP_CELL)),
+        )
+        const line = Math.min(
+          Math.floor(worldSize / WORLD_3D_MAP_CELL),
+          Math.max(0, Math.floor((row * step) / WORLD_3D_MAP_CELL)),
+        )
+        const key = `${column}:${line}`
+        const slot = counts.get(key) ?? { column, row: line, count: 0 }
+        slot.count++
+        counts.set(key, slot)
+      }
+  }
+  let best: { column: number; row: number; count: number } | null = null
+  for (const slot of counts.values())
+    if (
+      !best ||
+      slot.count > best.count ||
+      (slot.count === best.count &&
+        (slot.row < best.row || (slot.row === best.row && slot.column < best.column)))
+    )
+      best = slot
+  if (!best) return null
+  const centerOf = (index: number) =>
+    Math.round(Math.min(half, -half + (index + 0.5) * WORLD_3D_MAP_CELL))
+  return Object.freeze({
+    x: centerOf(best.column),
+    z: centerOf(best.row),
+    cell: Object.freeze({ column: best.column, row: best.row }),
+  })
+}
+
+function terrainDetailIssue(place: World3dMapLocation | null, where: string): World3dMapIssue {
+  return issue(
+    'MAP_TERRAIN_DETAIL_EXCEEDED',
+    'O chão deste mundo tem morros demais para o jogo junto medir com a mesma precisão do jogo sozinho.',
+    `Deixe o chão mais liso${where} (menos morros ou morros mais largos no bloco do terreno) ou use um mundo menor. O original foi preservado.`,
+    place,
+  )
+}
+
+type Ground = {
+  readonly terrainHash: string
+  readonly assets: CollisionAsset[]
+  readonly entities: EntityDefinition[]
+}
+
+/** Uma placa só, das 65 x 65 amostras da foto (os mesmos bytes e hash de antes do lote D). */
+async function legacyGround(exported: World3dMapPhoto, geometryHash: string): Promise<Ground> {
+  const { terrain } = exported
   const heights = kernelHeights(terrain)
   const terrainHash = await sha256Hex(
     canonicalJson({
@@ -425,7 +677,7 @@ export async function compileWorld3dMap(
       heightfield: { rows: terrain.columns, columns: terrain.rows, heights },
       size: [terrain.sizeX, terrain.sizeZ],
       bounds: exported.bounds,
-      geometryHash: compiled.value.geometryHash,
+      geometryHash,
     }),
   )
   const terrainId = `${WORLD_3D_TERRAIN_PREFIX}${terrainHash.slice(0, 40)}`
@@ -437,42 +689,91 @@ export async function compileWorld3dMap(
     scale: [terrain.sizeX, 1, terrain.sizeZ],
     heights,
   }
-  const ground: EntityDefinition = {
-    id: terrainId,
-    owner: 'world',
-    bodyKind: 'static',
-    controller: 'none',
-    maxInstances: 1,
-    fields: [],
-    colliders: [
-      { id: 'collider-00', assetId: field.id, position: [0, 0, 0], rotation: [0, 0, 0, 1] },
-    ],
-    physics: { ...PHYSICS },
-  }
-  const groundInstance: EntityInstance = {
-    entityId: options.firstEntityId,
-    generation: 1,
-    definitionId: terrainId,
-    ownerSlot: null,
-    position: [0, 0, 0],
-    rotation: [0, 0, 0, 1],
-    fields: [],
-    playerBinding: false,
-  }
-  const map: World3dPublishedMap = {
-    version: 1,
-    engineId: 'world-3d',
+  return {
     terrainHash,
-    geometryHash: compiled.value.geometryHash,
-    worldSize: exported.worldSize,
-    bounds: { ...exported.bounds },
-    assets: [field, ...compiled.value.assets],
-    entities: [ground, ...compiled.value.entities],
-    initialState: [groundInstance, ...compiled.value.initialState],
-    budget: { colliders, entities, geometryBytes },
-    colliders: exported.colliders.map((collider) => ({ ...collider })),
+    assets: [field],
+    entities: [
+      {
+        id: terrainId,
+        owner: 'world',
+        bodyKind: 'static',
+        controller: 'none',
+        maxInstances: 1,
+        fields: [],
+        colliders: [
+          { id: 'collider-00', assetId: field.id, position: [0, 0, 0], rotation: [0, 0, 0, 1] },
+        ],
+        physics: { ...PHYSICS },
+      },
+    ],
   }
-  return Object.freeze({ ok: true, map: deepFreeze(JSON.parse(JSON.stringify(map))) })
+}
+
+/**
+ * As placas da grade do motor, em heightfield empacotado (milímetros num texto: os números das
+ * regras custam 24 bytes cada no contrato). Até 16 placas por corpo estático: o primeiro é o
+ * `terreno-<hash>` (o que a ponte confere), os outros `map-chao-…`.
+ */
+async function tiledGround(
+  exported: World3dMapPhoto,
+  field: World3dTerrainField,
+  tiles: readonly World3dTerrainTile[],
+  geometryHash: string,
+): Promise<Ground> {
+  const world = exported.worldSize
+  const step = world / field.seg
+  const plates = tiles.map((tile) => ({
+    // O heightfield do kernel tem as linhas ao longo de z e as colunas ao longo de x (as amostras
+    // vão coluna por coluna); na placa única de 65 x 65 isso não aparecia (medido no lote D).
+    rows: tile.h / tile.k + 1,
+    columns: tile.w / tile.k + 1,
+    scale: [mm(tile.w * step), 1, mm(tile.h * step)] as [number, number, number],
+    position: [
+      mm(-world / 2 + (tile.x0 + tile.w / 2) * step),
+      0,
+      mm(-world / 2 + (tile.z0 + tile.h / 2) * step),
+    ] as [number, number, number],
+    millimetres: encodePackedMillimetres(world3dTileHeights(field, tile)),
+  }))
+  const terrainHash = await sha256Hex(
+    canonicalJson({
+      version: WORLD_3D_MAP_VERSION,
+      engineId: 'world-3d',
+      field: { seg: field.seg, plates },
+      size: [world, world],
+      bounds: exported.bounds,
+      geometryHash,
+    }),
+  )
+  const terrainId = `${WORLD_3D_TERRAIN_PREFIX}${terrainHash.slice(0, 40)}`
+  const assets: CollisionAsset[] = plates.map((plate, index) => ({
+    kind: 'packed-heightfield',
+    id: `${terrainId}-placa-${index}`,
+    rows: plate.rows,
+    columns: plate.columns,
+    scale: plate.scale,
+    millimetres: plate.millimetres,
+  }))
+  const entities: EntityDefinition[] = []
+  for (let start = 0; start < plates.length; start += limits.maxTemplateColliders) {
+    const index = entities.length
+    entities.push({
+      id: index === 0 ? terrainId : `map-chao-${terrainHash.slice(0, 16)}-${index}`,
+      owner: 'world',
+      bodyKind: 'static',
+      controller: 'none',
+      maxInstances: 1,
+      fields: [],
+      colliders: plates.slice(start, start + limits.maxTemplateColliders).map((plate, i) => ({
+        id: `collider-${String(i).padStart(2, '0')}`,
+        assetId: assets[start + i]!.id,
+        position: plate.position,
+        rotation: [0, 0, 0, 1],
+      })),
+      physics: { ...PHYSICS },
+    })
+  }
+  return { terrainHash, assets, entities }
 }
 
 export type World3dRulesResult =
@@ -506,6 +807,21 @@ export async function withWorld3dMap(rules: unknown, input: unknown): Promise<Wo
       ),
     ) as World3dRulesResult
   }
+  // A água também tem nome reservado: a ação do resgate e o campo da fogueira tocada.
+  if (
+    base.actions.some((action) => action.id.startsWith(WORLD_3D_WATER_PREFIX)) ||
+    base.entities.some((definition) =>
+      definition.fields.some((field) => field.id.startsWith(WORLD_3D_WATER_PREFIX)),
+    )
+  ) {
+    return refuse(
+      issue(
+        'MAP_INVALID',
+        'Estas regras usam um nome reservado à água do mundo (agua-).',
+        'Troque o nome da ação ou do campo que começa com agua- e compile de novo.',
+      ),
+    ) as World3dRulesResult
+  }
   const cost = estimateRuleCost(base)
   const firstEntityId =
     base.initialState.entities.reduce((max, entity) => Math.max(max, entity.entityId), 0) + 1
@@ -516,10 +832,22 @@ export async function withWorld3dMap(rules: unknown, input: unknown): Promise<Wo
     geometryBudget: limits.maxCollisionGeometryBytes - cost.collisionGeometryBytes,
   })
   if (!compiled.ok) return compiled
-  const { map } = compiled
+  const { map, water } = compiled
+  // A água (lote D): o resgate a 1,1 m de fundura, para os corpos dinâmicos dos jogadores.
+  const bodies = water ? world3dWaterBodies(base.entities, base.assets) : []
+  const rescued = new Set(bodies.map((body) => body.definition.id))
+  const withField = water !== undefined && water.campfires.length > 0
+  const ruleEntities = base.entities.map((definition) =>
+    withField && rescued.has(definition.id)
+      ? { ...definition, fields: [...definition.fields, world3dWaterField(water.campfires.length)] }
+      : definition,
+  )
+  const actions =
+    water && bodies.length ? [...base.actions, world3dWaterAction(water, bodies)] : base.actions
   const merged = {
     ...base,
-    entities: [...base.entities, ...map.entities],
+    actions,
+    entities: [...ruleEntities, ...map.entities],
     assets: [...base.assets, ...map.assets],
     initialState: {
       ...base.initialState,
@@ -528,11 +856,21 @@ export async function withWorld3dMap(rules: unknown, input: unknown): Promise<Wo
   }
   const checked = validateRules(JSON.parse(JSON.stringify(merged)))
   if (!checked.ok) {
+    const budget = checked.diagnostics.some((d) => d.code === 'RULES_BUDGET_EXCEEDED')
+    // O chão em placas é quem mais pesa nas regras: a recusa aponta onde ele tem mais detalhe.
+    if (budget && map.terrainCheck) {
+      const photo = unwrap(input)
+      const field = 'code' in photo ? null : fieldOf(photo)
+      const place = field
+        ? detailedWorld3dCell(field, world3dTerrainTiles(field), map.worldSize)
+        : null
+      return refuse(
+        terrainDetailIssue(place, place ? ` perto de x ${place.x}, z ${place.z}` : ''),
+      ) as World3dRulesResult
+    }
     return refuse(
       issue(
-        checked.diagnostics.some((d) => d.code === 'RULES_BUDGET_EXCEEDED')
-          ? 'MAP_GEOMETRY_EXCEEDED'
-          : 'MAP_INVALID',
+        budget ? 'MAP_GEOMETRY_EXCEEDED' : 'MAP_INVALID',
         'O mapa e as regras juntos não couberam no jogo junto.',
         'Tire obstáculos do mundo ou diminua quantas coisas as regras podem criar.',
         null,

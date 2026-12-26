@@ -15,6 +15,7 @@ import type { World3dCollisionMapExport } from '../../world-3d/runtimeContract'
 import {
   compileMultiplayerProject,
   isCampaignRefusal,
+  isMoldaSceneRefusal,
   isWorldBudgetRefusal,
   MultiplayerPythonParserFailure,
 } from '../compiler'
@@ -103,6 +104,14 @@ export async function compileForLab(
     // MP-35: a aventura que não cabe na partida diz a fase, o lugar e o que trocar.
     if (isCampaignRefusal(result.diagnostics))
       throw new LabProblem('campaign', detail, { sugestao: detail })
+    // Lote D: o cenário do Molda diz o bloco e o que trocar; o mundo recusado por outra razão
+    // (a ponte sobre a água, o cenário do Molda na foto) diz o lugar e o que mudar.
+    if (isMoldaSceneRefusal(result.diagnostics))
+      throw new LabProblem('scene', detail, { sugestao: detail })
+    if (
+      result.diagnostics.some((item) => item.path === '$.world' || item.path.startsWith('$.world.'))
+    )
+      throw new LabProblem('world-map', detail, { sugestao: detail })
     throw new LabProblem('rules', detail)
   }
   return {

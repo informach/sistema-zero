@@ -25,6 +25,11 @@ function geometryBytes(asset: CollisionAsset): number {
         limits.heightfieldGeometryBaseBytes +
         asset.heights.length * limits.heightfieldGeometrySampleBytes
       )
+    case 'packed-heightfield':
+      return (
+        limits.heightfieldGeometryBaseBytes +
+        asset.rows * asset.columns * limits.heightfieldGeometrySampleBytes
+      )
     default:
       return limits.primitiveGeometryByteBudget
   }

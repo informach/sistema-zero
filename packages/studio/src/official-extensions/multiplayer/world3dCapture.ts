@@ -15,7 +15,12 @@
  *   verdade não pode ser trocado, então o nome é sombreado: num módulo, por uma constante no topo;
  *   num script clássico, por um escopo `with` que só responde `mp`.
  * - Sem WebGL o mundo não abre: o script avisa na hora, em vez de esperar o prazo.
+ * - A foto leva também a MEDIDA do lote D (`world-3d/multiplayerField.ts`): a grade em que o
+ *   personagem anda (pelo `groundHeight` do motor), as fogueiras e as pontes, embrulhadas aqui
+ *   antes do código da criança. O motor individual não muda.
  */
+
+import { WORLD_3D_MEASURE_SOURCE } from '../world-3d/multiplayerField'
 
 export const LAB_WORLD_CAPTURE_MESSAGE = 'sz-multiplayer-lab-world-photo'
 /** O `mp` do quadro da foto: definido pelo script confiável, lido pelo código sombreado. */
@@ -71,6 +76,7 @@ export function worldCaptureScript(token: string): string {
   var exportDescriptor = api ? own(api, 'exportCollisionMap') : undefined;
   if (!exportDescriptor || typeof exportDescriptor.value !== 'function') { send({ ok: false, code: 'engine' }); return; }
   var photograph = exportDescriptor.value.bind(api);
+  var measure = (${WORLD_3D_MEASURE_SOURCE})(api);
   var every = window.setInterval.bind(window);
   var stopEvery = window.clearInterval.bind(window);
   var stringify = JSON.stringify;
@@ -80,7 +86,9 @@ export function worldCaptureScript(token: string): string {
     try { result = photograph(); } catch (error) { stopEvery(timer); send({ ok: false, code: 'engine' }); return; }
     if (!result || result.ok !== true) return;
     stopEvery(timer);
-    send({ ok: true, map: parse(stringify(result.map)) });
+    var measured;
+    try { measured = measure.finish(result.map); } catch (error) { send({ ok: false, code: 'engine' }); return; }
+    send({ ok: true, map: parse(stringify(measured)) });
   }, 100);
 })();`
 }

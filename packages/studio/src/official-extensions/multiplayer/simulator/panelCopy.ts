@@ -108,6 +108,8 @@ const ptBR = {
     'Este projeto tem código na página (index.html), que ainda não abre a partida com quatro jogadores neste motor. Seu projeto foi preservado.',
   'lab.problem.world-budget':
     'O mundo ficou grande demais para jogar junto. {sugestao} Seu projeto foi preservado.',
+  'lab.problem.world-map': 'O mundo ainda não abre a partida com quatro jogadores. {sugestao}',
+  'lab.problem.scene': '{sugestao}',
   'lab.problem.campaign':
     'A aventura ainda não cabe na partida com quatro jogadores. {sugestao} Seu projeto foi preservado.',
   'lab.problem.failed': 'A partida de teste parou. Seu projeto foi preservado.',
@@ -331,6 +333,8 @@ const en: Record<SimulatorCopyKey, string> = {
     'This project has code in the page (index.html), which does not open the four-player match in this engine yet. Your project was kept.',
   'lab.problem.world-budget':
     'The world got too big to play together. {sugestao} Your project was kept.',
+  'lab.problem.world-map': 'The world does not open the four-player match yet. {sugestao}',
+  'lab.problem.scene': '{sugestao}',
   'lab.problem.campaign':
     'The adventure does not fit the four-player match yet. {sugestao} Your project was kept.',
   'lab.problem.failed': 'The test match stopped. Your project was kept.',

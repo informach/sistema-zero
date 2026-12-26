@@ -4,16 +4,19 @@ import {
   MULTIPLAYER_LIMITS_V1,
   validateRules,
 } from '@sistemazero/core/multiplayer'
+import { decodePackedMillimetres } from '@sistemazero/core/multiplayer/packed-heightfield'
 import { compileGame3dAdvancedRules } from '../../multiplayer/adapters/__fixtures__/game3dAdvanced/rules'
+import { world3dPhotoMeasure } from '../multiplayerField'
 import {
   compileWorld3dMap,
   densestWorld3dCell,
   isWorld3dMapDefinition,
   WORLD_3D_TERRAIN_PREFIX,
+  type World3dMapPhoto,
   withWorld3dMap,
   world3dMapHashOf,
 } from '../multiplayerMap'
-import type { World3dCollisionMapExport, World3dCollisionMapResult } from '../runtimeContract'
+import type { World3dCollisionMapResult } from '../runtimeContract'
 import { loadStartedWorld, type WorldApi } from './kitHarness'
 
 /**
@@ -32,22 +35,27 @@ afterEach(() => {
   for (const api of loaded.splice(0)) api.disposeAll()
 })
 
-async function photo(build: (api: Api) => void, world = 120): Promise<World3dCollisionMapExport> {
+/** A foto com a medida do script da foto (lote D): a grade do chão, as fogueiras e as pontes. */
+async function photo(build: (api: Api) => void, world = 120): Promise<World3dMapPhoto> {
+  let measure: ReturnType<typeof world3dPhotoMeasure> | null = null
   const { api } = await loadStartedWorld((a) => {
+    measure = world3dPhotoMeasure(a)
     a.setup({ style: 'floresta', world })
     build(a as Api)
   })
   loaded.push(api as Api)
   const result = (api as Api).exportCollisionMap()
-  if (!result.ok) throw new Error(result.code)
-  return result.map
+  if (!result.ok || !measure) throw new Error(result.ok ? 'sem medida' : result.code)
+  return (measure as ReturnType<typeof world3dPhotoMeasure>).finish(result.map)
 }
 
+/** Um chão de 5 x 5 amostras: a grade do motor é a mesma (4 células, divisor de 64). */
 function synthetic(
-  colliders: World3dCollisionMapExport['colliders'],
-  extra: Partial<World3dCollisionMapExport> = {},
-): World3dCollisionMapExport {
+  colliders: World3dMapPhoto['colliders'],
+  extra: Partial<World3dMapPhoto> = {},
+): World3dMapPhoto {
   const n = 5
+  const heights = Array.from({ length: n * n }, (_, i) => i % n)
   return {
     version: 1,
     worldSize: 400,
@@ -62,6 +70,9 @@ function synthetic(
     colliders,
     waterLevel: null,
     scene: null,
+    field: { seg: n - 1, heights },
+    campfires: [],
+    bridges: [],
     ...extra,
   }
 }
@@ -75,7 +86,7 @@ const forest = (count: number, cx: number, cz: number) =>
   }))
 
 describe('Mundo 3D — mapa publicado', () => {
-  it('compila o terreno em heightfield transposto e os obstáculos em chunks de 16', async () => {
+  it('compila o terreno em placas na grade do motor e os obstáculos em chunks de 16', async () => {
     const exported = await photo((a) => a.scatter(60, 'arvores'))
     const result = await compileWorld3dMap(exported, { firstEntityId: 100 })
     if (!result.ok) throw new Error(JSON.stringify(result.issues))
@@ -83,18 +94,24 @@ describe('Mundo 3D — mapa publicado', () => {
     expect(map.terrainHash).toMatch(/^[0-9a-f]{64}$/)
     expect(Object.isFrozen(map)).toBe(true)
     expect(Object.isFrozen(map.entities[0])).toBe(true)
-    const field = map.assets[0]
-    if (field?.kind !== 'heightfield') throw new Error('sem terreno')
-    expect(field.rows).toBe(65)
-    expect(field.columns).toBe(65)
-    expect(field.scale).toEqual([120, 1, 120])
-    // O kernel lê as linhas ao longo de x: a amostra (x = 10, z = 3) vem da linha 3 da foto.
-    expect(field.heights[10 * 65 + 3]).toBe(exported.terrain.heights[3 * 65 + 10] as number)
+    // 120 m com os morros padrão: a grade do motor tem 100 células (não divide 64).
+    const seg = exported.field?.seg ?? 0
+    expect(seg).toBe(100)
+    const plate = map.assets[0]
+    if (plate?.kind !== 'packed-heightfield') throw new Error('sem placa')
+    expect(plate.rows).toBeLessThanOrEqual(65)
+    expect(plate.columns).toBeLessThanOrEqual(65)
+    // A primeira placa começa no canto (−60, −60) com passo de uma célula do motor (1,2 m); as
+    // amostras vão coluna (x) por coluna: a (x = 10, z = 3) é o vértice (coluna 10, linha 3).
+    const heights = decodePackedMillimetres(plate.millimetres, plate.rows * plate.columns)!
+    expect(heights[10 * plate.rows + 3]).toBe(exported.field!.heights[3 * (seg + 1) + 10]!)
+    expect(map.terrainCheck?.rows).toBe(65)
     const ground = map.entities[0]
     expect(ground?.id).toBe(`${WORLD_3D_TERRAIN_PREFIX}${map.terrainHash.slice(0, 40)}`)
     expect(map.initialState[0]?.entityId).toBe(100)
     const boxes = exported.colliders.length + 4
-    expect(map.budget.colliders).toBeLessThanOrEqual(boxes + 1)
+    const plates = map.assets.filter((asset) => asset.kind === 'packed-heightfield').length
+    expect(map.budget.colliders).toBeLessThanOrEqual(boxes + plates)
     expect(map.entities.length).toBe(map.budget.entities)
     for (const definition of map.entities.slice(1)) {
       expect(definition.id.startsWith('map-')).toBe(true)
@@ -113,7 +130,7 @@ describe('Mundo 3D — mapa publicado', () => {
       a.scatter(30, 'arvores')
       a.flatten(10, 10, 12)
     })
-    const hash = async (exported: World3dCollisionMapExport) => {
+    const hash = async (exported: World3dMapPhoto) => {
       const result = await compileWorld3dMap(exported, { firstEntityId: 1 })
       if (!result.ok) throw new Error('recusado')
       return result.map.terrainHash
@@ -125,13 +142,17 @@ describe('Mundo 3D — mapa publicado', () => {
     expect(await hash(moved)).not.toBe(await hash(other))
   })
 
-  it('um mundo de 600 m cabe em 65 x 65 amostras', async () => {
+  it('um mundo de 600 m com morros não cabe com a precisão do motor: recusa com o lugar', async () => {
+    // Lote D: antes cabia em 65 x 65 amostras (9 m entre elas, o chão do kernel longe do motor).
     const exported = await photo(() => {}, 600)
     expect(exported.worldSize).toBe(600)
+    expect(exported.field?.seg).toBe(320)
     const result = await compileWorld3dMap(exported, { firstEntityId: 1 })
-    expect(result.ok).toBe(true)
-    if (result.ok)
-      expect(result.map.assets[0]).toMatchObject({ rows: 65, columns: 65, scale: [600, 1, 600] })
+    if (result.ok) throw new Error('deveria recusar')
+    const found = result.issues.find((item) => item.code === 'MAP_TERRAIN_DETAIL_EXCEEDED')
+    expect(found?.location).not.toBeNull()
+    expect(found?.suggestion).toContain(`perto de x ${found?.location?.x}, z ${found?.location?.z}`)
+    expect(found?.suggestion).toContain('mundo menor')
   })
 
   it('obstáculos demais: recusa com o quadro mais cheio e a sugestão', async () => {

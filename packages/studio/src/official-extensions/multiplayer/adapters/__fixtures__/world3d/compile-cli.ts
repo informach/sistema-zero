@@ -18,12 +18,15 @@ if (import.meta.main) {
   const { compileWorld3dRules } = await import('./rules')
   const photo = await photographHeadless()
   const compiled = await compileWorld3dRules('competitive-action', kernelHash, photo)
-  process.stdout.write(
-    JSON.stringify({
-      rules: compiled.rules,
-      map: compiled.map,
-      rulesHash: compiled.compiled.manifest.rulesHash,
-    }),
+  const output = JSON.stringify({
+    rules: compiled.rules,
+    map: compiled.map,
+    rulesHash: compiled.compiled.manifest.rulesHash,
+  })
+  // Sai só depois de o texto inteiro passar pelo cano: com o chão em placas (lote D) as regras
+  // passam de 64 KiB, e um `exit` logo depois do `write` cortava o JSON no meio.
+  await new Promise<void>((done, fail) =>
+    process.stdout.write(output, (error) => (error ? fail(error) : done())),
   )
   process.exit(0)
 }
