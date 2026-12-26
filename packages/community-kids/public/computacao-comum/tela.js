@@ -568,7 +568,8 @@ function award(guardado) {
   log(true, nivel.acerto())
   tell(nivel.acerto(), 'yes')
 }
-async function animate(fn, count, done, ms = 430) {
+/** `parado` é o tempo de cada passo para quem pediu menos movimento. */
+async function animate(fn, count, done, ms = 430, parado = 65) {
   const tag = ++gen
   busy = true
   bad = ''
@@ -577,7 +578,7 @@ async function animate(fn, count, done, ms = 430) {
   render()
   for (let i = 0; i < count; i++) {
     await new Promise((resolve) =>
-      setTimeout(resolve, matchMedia('(prefers-reduced-motion: reduce)').matches ? 65 : ms),
+      setTimeout(resolve, matchMedia('(prefers-reduced-motion: reduce)').matches ? parado : ms),
     )
     if (tag !== gen) return
     fn(i)
@@ -805,7 +806,7 @@ const FECHAR = { 'data-go': 'close' }
 /**
  * As janelas do nível entram aqui: cada uma devolve o que a `moldura.janela` pede ou, no lugar do
  * `conteudo`, o `cru` (o HTML que só aquele jogo tem). Com `textos`, a janela tem o Ouvir ao lado do
- * título; com `voltar: false`, só as ações dela.
+ * título (a lista vazia é da janela que tem os seus próprios botões de ouvir); com `voltar: false`, só as ações dela.
  */
 const janelas = {
   sair: querParar,
@@ -860,7 +861,7 @@ function montarJanela() {
           ]
         : []),
     ],
-    ouvir: falada ? ouvir() : undefined,
+    ouvir: falada?.length ? ouvir() : undefined,
     ...resto,
   })
 }
