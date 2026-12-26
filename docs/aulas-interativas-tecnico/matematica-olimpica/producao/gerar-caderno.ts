@@ -8,7 +8,6 @@ import {
   cssDoCaderno,
   entrega,
   icone,
-  nota,
   passo,
   rodape,
   rotulo,
@@ -38,25 +37,10 @@ const colors: Record<string, string> = {
   pais: '#0b6b74',
   professores: '#121a30',
 }
-const names: Record<string, [string, string]> = {
-  faisca: ['DESCOBERTAS', 'MATEMÁTICAS'],
-  explorador: ['DETETIVES', 'DA MATEMÁTICA'],
-  construtor: ['CONSTRUINDO', 'SOLUÇÕES'],
-  inventor: ['ESTRATÉGIAS', 'MATEMÁTICAS'],
-  arquiteto: ['ARQUITETURA', 'DAS SOLUÇÕES'],
-  visionario: ['MATEMÁTICA', 'PARA PENSAR LONGE'],
-  realizador: ['RETOMAR', 'E AVANÇAR'],
-  pais: ['APOIAR', 'A PREPARAÇÃO'],
-  professores: ['ENSINAR', 'PARA OLIMPÍADAS'],
-}
 const outputs = []
 for (const book of books) {
   const c = catalog.find((x: any) => x.band === book.course),
-    out = resolve(
-      root,
-      c.pasta,
-      book.book.includes('prova') || book.book === 'correcao-comentada' ? 'simulados' : 'materiais',
-    )
+    out = resolve(root, c.pasta, 'simulados')
   const path = resolve(out, book.book + '.conteudo.json'),
     data = JSON.parse(readFileSync(path, 'utf8')),
     band = data.band
@@ -67,9 +51,7 @@ for (const book of books) {
       : 'adulto'
   const heroPath = resolve(common, 'assets/capas', 'matematica-' + family + '.png')
   const hero = encodeURI(relative(out, heroPath).replaceAll('\\', '/'))
-  let title = names[c.band]
-  if (book.book === 'cadernos-de-prova') title = ['SIMULADOS', 'DE MATEMÁTICA']
-  if (book.book === 'correcao-comentada') title = ['SIMULADOS', 'COMENTADOS']
+  const title = ['SIMULADOS', book.book === 'correcao-comentada' ? 'COMENTADOS' : 'DE MATEMÁTICA']
   let cover = capaHtml({
     arte: hero,
     iconeSelo: 'livro',
@@ -78,7 +60,7 @@ for (const book of books) {
     frase: esc(data.title),
     fraseBaixo: esc(data.subtitle),
     tema: 'capa--matematica',
-    selo: book.book === 'apostila' ? 'Apostila do curso' : esc(data.booktype),
+    selo: esc(data.booktype),
   })
   if (['realizador', 'pais', 'professores'].includes(c.band)) {
     const logoName = c.band === 'professores' ? 'escola' : 'familia'
@@ -102,36 +84,6 @@ for (const book of books) {
  .adult{font-family:Atkinson,Arial,sans-serif}.adult h1,.adult h2,.adult h3,.adult .passo-numero{font-family:Bricolage,Arial,sans-serif}.adult .math-text p{font-size:11.5pt;line-height:1.45}.adult .cartao{border-radius:10px}.adult .capa-titulo span{font-size:76px}.adult .capa-titulo em{font-size:65px}.page-no{font-size:8.5pt}.page-no .brand{max-width:88%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}@media print{body{background:transparent}.page{margin:0;box-shadow:none}}
  `
   const pageHTML = []
-  const opening = book.book === 'apostila'
-  if (opening) {
-    const startTitle =
-      c.band === 'faisca'
-        ? 'Vamos descobrir juntos'
-        : ['pais', 'professores'].includes(c.band)
-          ? 'Seu percurso nesta formação'
-          : 'Seu percurso de matemática'
-    const mapTexts =
-      c.band === 'faisca'
-        ? [
-            ['olho', 'Veja a aula', 'Acompanhe as descobertas no vídeo.'],
-            ['toque', 'Experimente', 'Mostre sua ideia no computador.'],
-            ['certo', 'Relembre', 'Consulte as imagens quando quiser.'],
-          ]
-        : ['pais', 'professores'].includes(c.band)
-          ? [
-              ['filme', 'Compreender', 'Acompanhe as explicações e os exemplos nos vídeos.'],
-              ['olho', 'Analisar', 'Examine os casos e as decisões de mediação.'],
-              ['certo', 'Aplicar', 'Planeje uma ação e reveja com os critérios do curso.'],
-            ]
-          : [
-              ['filme', 'Compreender', 'Acompanhe as ideias e os exemplos nos vídeos.'],
-              ['toque', 'Praticar', 'Experimente no computador e avance pelas bibliotecas.'],
-              ['certo', 'Relembrar', 'Consulte a apostila e aplique a ideia em outro problema.'],
-            ]
-    pageHTML.push(
-      `<section class="page opening" data-id="abertura"><div class="inner"><div class="cabecalho cabecalho--simples"><div class="cabecalho-texto"><div class="kicker">ANTES DE COMEÇAR</div><h2>${startTitle}</h2></div></div><div class="content"><img class="opening-art" src="${hero}" alt="Personagens oficiais investigando relações matemáticas"><div class="map-grid">${mapTexts.map(([icon, t, p]) => `<div class="map-card">${icone(icon)}<div><h3>${t}</h3><p>${p}</p></div></div>`).join('')}</div>${nota(c.band === 'faisca' ? 'Você pode ouvir, apontar, montar e desenhar.' : 'Consulte quando precisar. Faça pausas e retome os fundamentos necessários.')}</div></div>${rodape(esc(c.nome), '', 'Apostila do curso')}</section>`,
-    )
-  }
   for (const [i, p] of data.pages.entries()) {
     const simple = band === 'faisca' || ['realizador', 'pais', 'professores'].includes(c.band)
     const header = simple

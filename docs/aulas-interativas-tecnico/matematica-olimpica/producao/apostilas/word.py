@@ -293,7 +293,7 @@ class Livro:
         folga = len(d['aulas']) / len(d['indice']) < 24
         # Todas as folhas do índice usam a mesma letra: quem decide é a mais cheia.
         maior = max(sum(m['ate'] - m['de'] + 2 for m in modulos) for modulos in d['indice'])
-        cresce = (13.5, 6) if maior < 26 else (13, 4)
+        cresce = (13.5, 6) if maior < 26 else (13, 4) if maior < 29 else (12.4, 2)
         for i, modulos in enumerate(d['indice']):
             self.titulo('O que tem em cada aula' + (' (continuação)' if i else ''), 'Heading 1', TINTA, nova=True, depois=4)
             linhas = []
@@ -306,7 +306,7 @@ class Livro:
             letra, solta = cresce if folga else (10.4, 0.6) if len(linhas) + len(modulos) / 2 < 45 else (9.8, 0.2)
             for texto, pagina, cor in linhas:
                 if pagina is None:
-                    self.texto(texto, tam=letra + 1.6, negrito=True, tinta=cor, antes=10 if folga else 4, depois=3 if folga else 1, letra='Baloo 2')
+                    self.texto(texto, tam=letra + 1.6, negrito=True, tinta=cor, antes=(10 if maior < 29 else 8) if folga else 4, depois=3 if folga else 1, letra='Baloo 2')
                     continue
                 p = self.texto(texto, tam=letra, negrito=True, tinta=TINTA, depois=solta)
                 p.paragraph_format.tab_stops.add_tab_stop(Cm(0.9))

@@ -58,11 +58,5 @@
     "paginas": 87,
     "render": "tmp/matematica-olimpica/word-renderizado/docs__aulas-interativas__visionario__matematica-olimpica__simulados__correcao-comentada.pdf",
     "estado": "renderizado-no-word"
-  },
-  {
-    "arquivo": "docs/aulas-interativas/realizador/matematica-olimpica/materiais/apostila.docx",
-    "paginas": 294,
-    "render": "tmp/matematica-olimpica/word-renderizado/docs__aulas-interativas__realizador__matematica-olimpica__materiais__apostila.pdf",
-    "estado": "renderizado-no-word"
   }
 ]

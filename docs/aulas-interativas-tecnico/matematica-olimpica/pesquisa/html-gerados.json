@@ -68,12 +68,5 @@
     "html": "docs/aulas-interativas/visionario/matematica-olimpica/simulados/correcao-comentada.html",
     "conteudo": "docs/aulas-interativas/visionario/matematica-olimpica/simulados/correcao-comentada.conteudo.json",
     "output": "docs/aulas-interativas/visionario/matematica-olimpica/simulados/correcao-comentada.pdf"
-  },
-  {
-    "band": "realizador",
-    "stem": "apostila",
-    "html": "docs/aulas-interativas/realizador/matematica-olimpica/materiais/apostila.html",
-    "conteudo": "docs/aulas-interativas/realizador/matematica-olimpica/materiais/apostila.conteudo.json",
-    "output": "docs/aulas-interativas/realizador/matematica-olimpica/materiais/apostila.pdf"
   }
 ]

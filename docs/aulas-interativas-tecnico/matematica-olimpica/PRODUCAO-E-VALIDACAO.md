@@ -33,7 +33,7 @@ python $D/word.py construtor        # Word; mede no Word instalado e mantém um 
 
 `no-papel.json` guarda o que muda ao sair da tela: botões que não vão para a foto, desenhos que mostram só o começo de uma ferramenta (e por isso não vão) e as rodadas de montagem livre reescritas com números fixos.
 
-**As apostilas do Faísca, do Explorador, do Construtor, do Inventor, do Arquiteto, do Visionário, da família e de quem ensina** (`materiais/apostila.pdf` e `.docx`) têm gerador próprio. São duas páginas por aula, com os números, os desenhos e os exemplos do vídeo. As dos alunos trazem a explicação, um engano comum, as perguntas do “Sua vez” e as respostas no fim: a criança lê e resolve sozinha. No Faísca, um adulto lê em voz alta e a criança aponta, conta e fala. As dos adultos trazem a história da aula, as três ideias, dois casos para decidir e um quadro para a semana. O texto e os desenhos ficam em `aulas/*.ts`, escritos a partir do `curso-editorial.json`, dos roteiros e dos storyboards. O jeito de escrever, o tamanho dos textos e a conferência estão em [COMO-ESCREVER.md](producao/apostilas/COMO-ESCREVER.md). Mudou uma aula? Corrija a página dela e refaça (o gerador para se o título não for igual ao do curso):
+**As apostilas dos nove cursos** (`materiais/apostila.pdf` e `.docx`) têm gerador próprio. São duas páginas por aula, com os números, os desenhos e os exemplos do vídeo. As dos alunos trazem a explicação, um engano comum, as perguntas do “Sua vez” e as respostas no fim: a criança lê e resolve sozinha. No Faísca, um adulto lê em voz alta e a criança aponta, conta e fala. As dos adultos trazem a história da aula, as três ideias, dois casos para decidir e um quadro para a semana. O texto e os desenhos ficam em `aulas/*.ts`, escritos a partir do `curso-editorial.json`, dos roteiros e dos storyboards. O jeito de escrever, o tamanho dos textos e a conferência estão em [COMO-ESCREVER.md](producao/apostilas/COMO-ESCREVER.md). Mudou uma aula? Corrija a página dela e refaça (o gerador para se o título não for igual ao do curso):
 
 ```bash
 A=docs/aulas-interativas-tecnico/matematica-olimpica/producao/apostilas
@@ -47,6 +47,8 @@ bun $A/questoes.ts explorador 9-16   # as perguntas sem o gabarito, para outra p
 
 Depois de imprimir, olhe todas as páginas. A conferência automática pega texto fora da página, desenho pequeno e linha sobre texto, mas não pega um desenho errado.
 
+O que a leitura das aulas mostrou de errado ou confuso nas falas, faixa por faixa, está em [REVISAR-NOS-ROTEIROS.md](REVISAR-NOS-ROTEIROS.md). A apostila já está certa nesses pontos; a fala ainda não mudou.
+
 **Regras das provas citadas nas apostilas** (consulta em 25/12/2026, nos sites oficiais; o regulamento de 2027 não apareceu em nenhum dos dois). Quando sair um regulamento novo, confira estes números e troque o ano no texto das aulas 7 (família) e 6 (quem ensina):
 
 | O que a apostila diz | Fonte |
@@ -56,7 +58,7 @@ Depois de imprimir, olhe todas as páginas. A conferência automática pega text
 | Cada escola classifica um número limitado de alunos por nível, pelas notas | o mesmo regulamento, itens 4.6 e 4.7 |
 | OBMEP Mirim: 15 questões de múltipla escolha, 1 h 30 min nas duas fases, sem aparelho eletrônico | [regulamento da 5ª Olimpíada Mirim, 2026](https://olimpiadamirim.obmep.org.br/regulamento), itens 7.1, 9.4, 9.7, 12.5 e 12.7 |
 
-As outras apostilas e os simulados usam o gerador comum. Ele usa diretamente [visual.ts](../recursos/caderno-visual/visual.ts) e a [receita de capa e seções](../recursos/caderno-visual/README.md): `capaHtml`, `cssDoCaderno`, `cabecalho`, `caixa`, `passo`, `nota`, `entrega`, `icone` e `rodape`. A capa conserva arte superior, painel, pílula, título em duas cores e marca canônica. O nome do material é Apostila do curso, porque a preparação não é um projeto de jogo. As marcas adultas usam os arquivos canônicos correspondentes, sem recolorir.
+Os simulados do Explorador ao Visionário usam o gerador comum. Ele usa diretamente [visual.ts](../recursos/caderno-visual/visual.ts) e a [receita de capa e seções](../recursos/caderno-visual/README.md): `capaHtml`, `cssDoCaderno`, `cabecalho`, `caixa`, `passo`, `nota`, `entrega`, `icone` e `rodape`. A capa conserva arte superior, painel, pílula, título em duas cores e marca canônica. As marcas adultas usam os arquivos canônicos correspondentes, sem recolorir.
 
 A adaptação por perfil altera densidade, fonte, apoio visual, mediação e forma de resposta. Faísca tem ilustração dominante e comando curto. Nas faixas seguintes, diagramas conectam casos, registros e relações. No Realizador, a apresentação e o tratamento são adultos. [Didática por perfil](PERFIS-E-DIDATICA.md), [continuidade dos personagens](IDENTIDADE-E-PERSONAGENS.md).
 

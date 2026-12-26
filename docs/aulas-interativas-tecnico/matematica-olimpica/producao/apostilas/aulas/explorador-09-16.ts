@@ -510,11 +510,11 @@ export const aulas: AulaDoAluno[] = [
     engano: {
       t: 'Olho no engano: mesmo tanto, outra forma',
       quem: B,
-      diz: 'O buraco tem 4 quadradinhos. A minha peça também tem 4. Tem o mesmo tanto, então cabe!',
+      diz: 'O espaço tem 4 quadradinhos. A minha peça também tem 4. Tem o mesmo tanto, então cabe!',
       fig: desenho(
         640,
         120,
-        'Um buraco comprido de quatro quadradinhos, a peça quadrada de quatro, que não encaixa, e a peça comprida de quatro, que encaixa',
+        'Um espaço comprido de quatro quadradinhos, a peça quadrada de quatro, que não encaixa, e a peça comprida de quatro, que encaixa',
         ret(20, 40, 184, 46, { c: 'papel', b: 'noite', e: 2.5, tracejado: true }),
         ...[1, 2, 3].map((i) =>
           traco(
@@ -525,7 +525,7 @@ export const aulas: AulaDoAluno[] = [
             { e: 1.4, b: 'cinza' },
           ),
         ),
-        txt(112, 114, 'o buraco', { t: 17 }),
+        txt(112, 114, 'o espaço', { t: 17 }),
         malha(270, 2, 2, 2, 42, () => 'coralClaro'),
         txt(312, 114, 'a peça quadrada', { t: 17 }),
         errado(380, 44, 14),
@@ -557,7 +557,7 @@ export const aulas: AulaDoAluno[] = [
         r: '12 quadradinhos: 3, 6, 9, 12.',
       },
       {
-        p: 'O buraco é uma fila de 6 quadradinhos. Qual peça cabe nele: A ou B?',
+        p: 'O espaço é uma fila de 6 quadradinhos. Qual peça cabe nele: A ou B?',
         fig: desenho(
           640,
           62,

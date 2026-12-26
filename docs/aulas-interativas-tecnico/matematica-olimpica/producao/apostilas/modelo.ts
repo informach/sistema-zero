@@ -48,7 +48,7 @@ const dado = (arquivo: string) =>
 
 /**
  * Texto seguro para o HTML, com `**negrito**`. O valor fica na mesma linha do "R$", o milhar, na do resto do
- * número, e a pontuação, na da fração. Notação:
+ * número, e a pontuação e o sinal, na da fração. Notação:
  * `x^{2}`, `a_{n}`, `√{50}` e a fração em pé `{{3|4}}`.
  */
 export const t = (texto: string) =>
@@ -59,17 +59,22 @@ export const t = (texto: string) =>
     .replace(/R\$ (?=\d)/g, () => 'R$&nbsp;')
     .replace(/(?<!\d)(\d{1,3}) (?=\d{3}(?!\d))/g, (_, n) => `${n}&nbsp;`)
     .replace(/(\d) (?=(?:cm|dm|m|km|mm|g|kg|mg|mL|L|min|h)\b)/g, (_, n) => `${n}&nbsp;`)
-    .replace(/ ([+−×÷=]) (?=[\d(…])/g, (_, s) => `&nbsp;${s}&nbsp;`)
+    .replace(/(\d&nbsp;h) (?=\d{1,2}&nbsp;min)/g, (_, h) => `${h}&nbsp;`)
+    .replace(/ ([+−×÷=]) (?=[\d(…√]|\{\{)/g, (_, s) => `&nbsp;${s}&nbsp;`)
+    .replace(/(\d) ([×÷]) (?=[a-z](?![a-zà-ú]))/g, (_, n, s) => `${n}&nbsp;${s}&nbsp;`)
     .replaceAll(')(', ')&#8288;(')
     .replace(/\*\*(.+?)\*\*/g, (_, s) => `<b>${s}</b>`)
     .replace(/\^\{([^{}]*)\}/g, (_, s) => `<sup>${s}</sup>`)
     .replace(/_\{([^{}]*)\}/g, (_, s) => `<sub>${s}</sub>`)
     .replace(/√\{([^{}]*)\}/g, (_, s) => `<span class="raiz">√<i>${s}</i></span>`)
-    .replace(/\{\{([^{}|]*)\|([^{}|]*)\}\}((?:<\/b>)?)([.,;:?!”)]*)/g, (_, a, b, fecha, ponto) => {
-      const fra = `<span class="fra"><i>${a}</i><i>${b}</i></span>`
-      const fim = fecha ? `<span class="fim">${ponto}</span>` : ponto
-      return (ponto ? `<span class="junto">${fra}${fim}</span>` : fra) + fecha
-    })
+    .replace(
+      /((?:[\d.,]+)?&nbsp;[+−×÷=]&nbsp;)?\{\{([^{}|]*)\|([^{}|]*)\}\}((?:<\/b>)?)([.,;:?!”)]*)/g,
+      (_, antes = '', a, b, fecha, ponto) => {
+        const fra = `<span class="fra"><i>${a}</i><i>${b}</i></span>`
+        const fim = fecha ? `<span class="fim">${ponto}</span>` : ponto
+        return (antes || ponto ? `<span class="junto">${antes}${fra}${fim}</span>` : fra) + fecha
+      },
+    )
 export const ps = (l: string[]) => l.map((x) => `<p>${t(x)}</p>`).join('')
 
 export const css = `
