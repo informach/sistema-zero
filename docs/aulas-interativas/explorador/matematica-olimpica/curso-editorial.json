@@ -509,15 +509,15 @@
     {
       "id": "formas-e-posicoes",
       "numero": 3,
-      "titulo": "Reconhecer formas em qualquer posição",
+      "titulo": "Os cubinhos escondidos",
       "assunto": "formas-e-posicoes",
-      "teoria": "Eu girei este quadrado. A ponta ficou para baixo, mas ele continua com os mesmos lados e cantos. Para reconhecer uma forma, olhe suas partes, não só sua posição. Um desenho pode mostrar apenas a frente de uma construção. Quando olhamos de cima ou do lado, aparecem outras informações. Primeiro faça uma previsão. Depois compare as vistas e mostre o que descobriu. Você pode apontar, desenhar ou montar com peças.",
-      "erro": "Contar somente o que aparece como se fosse o sólido inteiro ou identificar quadrado apenas quando a base está horizontal.",
+      "teoria": "De frente, uma fila pode esconder outra. Olhe de cima para descobrir quantos cubinhos cabem numa camada cheia. Depois olhe de frente para contar as camadas. Se as torres tiverem alturas diferentes, conte cada uma e junte as quantidades.",
+      "erro": "Contar só os cubinhos visíveis ou imaginar que todas as torres têm a mesma altura.",
       "partes": [
         {
           "key": "ideia",
           "titulo": "De cima aparece o escondido",
-          "fala": "[upbeat, welcoming voice] O Dedé montou um muro com bloquinhos. [curious] De frente, eu vejo três bloquinhos. Será que o muro só tem três? [short pause] [engaging, energetic, conversational voice] Vamos olhar de cima. Olha só: atrás da primeira fila tem outra fila igual, que de frente ficava escondida. [confident, clear, unhurried voice] Uma fila de três e outra de três: seis bloquinhos nessa camada. [engaging, energetic, conversational voice] É como uma fila de pessoas: de frente, você só vê quem está na frente. [curious] Agora o Dedé põe outra camada igual em cima. Quantos bloquinhos o muro tem? [short pause] [pleased, lively voice] Seis embaixo e seis em cima: doze. Contando por camadas, nenhum bloquinho escondido fica de fora. [upbeat, encouraging voice] Mostre nos dedos quantas camadas o muro tem. [short pause] Duas camadas. Uma embaixo e outra em cima.",
+          "fala": "[upbeat, welcoming voice] O Dedé montou um muro com bloquinhos. Vamos descobrir quantos ele usou? [curious] De frente, eu vejo três bloquinhos. Será que o muro só tem três? [short pause] [engaging, energetic, conversational voice] Vamos olhar de cima. Olha só: atrás da primeira fila tem outra fila igual, que de frente ficava escondida. [confident, clear, unhurried voice] Uma fila de três e outra de três: seis bloquinhos nessa camada. [engaging, energetic, conversational voice] É como uma fila de pessoas: de frente, você só vê quem está na frente. [curious] Agora o Dedé põe outra camada igual em cima. Quantos bloquinhos o muro tem? [short pause] [pleased, lively voice] Seis embaixo e seis em cima: doze. Contando por camadas, nenhum bloquinho escondido fica de fora. [upbeat, encouraging voice] Mostre nos dedos quantas camadas o muro tem. [short pause] Duas camadas. Uma embaixo e outra em cima.",
           "naTela": [
             [
               "O Dedé montou um muro com bloquinhos.",
@@ -553,7 +553,7 @@
         {
           "key": "ideia-1",
           "titulo": "Cada torre tem a sua altura",
-          "fala": "[thoughtful] Contar por camadas ajuda a achar os bloquinhos escondidos. [upbeat, welcoming voice] A Debinha fez três torres de bloquinhos na mesa: uma de dois, uma de três e uma de quatro. [curious] Quantos bloquinhos tem nas três torres juntas? [short pause] [interested, animated voice] Daqui de cima, as três torres parecem iguais! [engaging, energetic, conversational voice] Olha só, Zappy: de cima só aparece o topo, e o topo não diz a altura. De frente, a altura aparece. E cada torre tem a sua: não dá para contar todas como se fossem a mais alta. [confident, clear, unhurried voice] Conto cada torre e junto: dois, mais três, cinco, mais quatro, nove. [pleased, lively voice] Nove bloquinhos! [upbeat, encouraging voice] Agora é a sua vez, com um bloco de cubinhos. Ele tem duas camadas, e em cada camada há duas filas de cinco cubinhos. [curious] Quantos cubinhos tem uma camada? [short pause] [upbeat, encouraging voice] Conte uma fila e depois junte a outra da mesma camada.",
+          "fala": "[thoughtful] Contar por camadas ajuda a achar os bloquinhos escondidos. [upbeat, welcoming voice] A Debinha fez três torres de bloquinhos na mesa: uma de dois, uma de três e uma de quatro. [curious] Quantos bloquinhos tem nas três torres juntas? [short pause] [interested, animated voice] Daqui de cima, as três torres parecem iguais! [engaging, energetic, conversational voice] Olha só, Zappy: de cima só aparece o topo, e o topo não diz a altura. De frente, a altura aparece. E cada torre tem a sua: não dá para contar todas como se fossem a mais alta. [confident, clear, unhurried voice] Conto cada torre e junto: dois, mais três, cinco, mais quatro, nove. [pleased, lively voice] Nove bloquinhos! [upbeat, encouraging voice] Agora é a sua vez, com um bloco de cubinhos. Ele tem duas camadas, e em cada camada há duas filas de cinco cubinhos. [curious] Quantos cubinhos tem uma camada? [short pause] [upbeat, encouraging voice] Toque em de cima. Conte as duas filas e escolha o número de cubinhos de uma camada. Depois, toque em de frente. Quantas camadas você vê? Junte as camadas para descobrir o total. No desafio das torres, olhe de frente e toque em cada torre para contar.",
           "naTela": [
             [
               "Contar por camadas ajuda a achar os bloquinhos escondidos.",
@@ -591,7 +591,7 @@
         {
           "key": "conferir",
           "titulo": "Olho no engano: o cubinho escondido",
-          "fala": "[upbeat, welcoming voice] O Dedé montou um cubo de bloquinhos: duas camadas, e em cada uma duas filas de dois. [interested, animated voice] Eu contei e deu sete bloquinhos! [curious] Será que são sete mesmo? [short pause] [reassuring, encouraging voice] O Dedé contou só o que aparece. Tem um bloquinho lá atrás, embaixo, que fica escondido. [confident, clear, unhurried voice] Contando por camadas: quatro em cima e quatro embaixo, oito. [engaging, energetic, conversational voice] Então, num bloco, conte por camadas, e não só o que você enxerga. [upbeat, encouraging voice] Aponte onde fica o bloquinho escondido. [short pause] O bloquinho escondido também ocupa espaço.",
+          "fala": "[upbeat, welcoming voice] O Dedé montou um cubo de bloquinhos: duas camadas, e em cada uma duas filas de dois. [interested, animated voice] Eu contei e deu sete bloquinhos! [curious] Será que são sete mesmo? [short pause] [reassuring, encouraging voice] O Dedé contou só o que aparece. Tem um bloquinho lá atrás, embaixo, que fica escondido. [confident, clear, unhurried voice] Contando por camadas: quatro em cima e quatro embaixo, oito. [engaging, energetic, conversational voice] Então, num bloco, conte por camadas, e não só o que você enxerga. [upbeat, encouraging voice] Aponte na camada de baixo o lugar do bloquinho que estava escondido. [short pause] Lá no fundo! Mesmo escondido, ele faz parte do cubo.",
           "naTela": [
             [
               "O Dedé montou um cubo de bloquinhos: duas camadas, e em cada uma duas filas de dois.",
@@ -615,7 +615,7 @@
               "o balão do 7 some; o Dedé sorri"
             ],
             [
-              "Aponte onde fica o bloquinho escondido.",
+              "Aponte na camada de baixo o lugar do bloquinho que estava escondido.",
               "pausa de 3 s: o cubo de volta, visto do canto; o lugar do escondido pulsa de leve"
             ]
           ]

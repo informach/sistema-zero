@@ -3,9 +3,9 @@
 import { vistasCamada } from '@sistemazero/core/activity-games/explorador/x1'
 import { type ReactNode, useEffect, useState } from 'react'
 import { cn } from '../../../../lib/cn'
-import { BALOO, em } from './m1-pecas'
+import { BALOO, em, Quadro, useRetrato } from './m1-pecas'
 import type { ExploradorGameProps } from './tipos'
-import { CartasX1, entraDepois, QuadroX1, Rotulo, X1_COR } from './x1-comum'
+import { CartasX1, entraDepois, Rotulo, X1_COR } from './x1-comum'
 
 /**
  * Aula 3 · As vistas do bloco (protótipo `E03-Vistas`). À esquerda, o painel com o desenho; à
@@ -245,6 +245,7 @@ export function VistasGame({
   onSay,
 }: ExploradorGameProps<'aula_exp_vistas'>) {
   const decide = onDecide ?? onPlay
+  const [ref, retrato] = useRetrato()
   const parado = disabled || mode === 'still'
   const m1 = config.momento === 1
   const [c, l, a] = config.bloco ?? [5, 2, 2]
@@ -486,7 +487,7 @@ export function VistasGame({
           onClick={() => tocaColuna(k)}
           className={cn('border-0 bg-transparent p-0', errouAlta && 'fg-wrong')}
           style={{
-            ...em(x, topo, H + 6, h * H + 6),
+            ...em(retrato ? x - 14 : x, topo, retrato ? STEP : H + 6, h * H + 6),
             borderRadius: 8,
             cursor: parado ? 'default' : 'pointer',
             zIndex: 6,
@@ -563,109 +564,119 @@ export function VistasGame({
     : ''
 
   return (
-    <QuadroX1>
-      <div
-        aria-hidden="true"
-        style={{
-          ...em(PX, PY, PW, PH),
-          borderRadius: 28,
-          background: '#fff',
-          boxShadow: `0 0 0 3px ${X1_COR.clara}`,
-        }}
-      />
-      <Rotulo left={PX + 24} top={PY + 14} tamanho={28}>
-        {NOME_VISTA[vista]}
-      </Rotulo>
-      {desenho}
-      {extras}
-      {botoes.map(([v, rotulo, tinta], i) => {
-        const on =
-          vista === v ||
-          (v === 'frente' && vista === 'frente2') ||
-          (v === 'bloco' && vista === 'camadas')
-        return (
-          <button
-            key={v}
-            type="button"
-            aria-label={rotulo}
-            aria-pressed={on}
-            disabled={parado}
-            onClick={() => ver(v)}
-            className="flex items-center justify-center border-0 active:translate-y-1"
-            style={{
-              ...em(704 + (i % 2) * 224, 24 + Math.floor(i / 2) * 92, 206, 76),
-              ...BALOO,
-              gap: 8,
-              padding: 0,
-              borderRadius: 24,
-              fontSize: 26,
-              cursor: parado ? 'default' : 'pointer',
-              background: on ? X1_COR.ilha : '#fff',
-              color: on ? '#fff' : X1_COR.funda,
-              boxShadow: on
-                ? `0 7px 0 ${X1_COR.ilhaEscura}`
-                : `0 0 0 3px ${X1_COR.clara}, 0 7px 0 3px ${X1_COR.linha}`,
-            }}
-          >
-            <span
-              aria-hidden="true"
-              style={{
-                width: 24,
-                height: 24,
-                flex: 'none',
-                borderRadius: 8,
-                background: tinta,
-                boxShadow: `inset 0 0 0 3px ${X1_COR.tinta}`,
-              }}
-            />
-            {rotulo}
-          </button>
-        )
-      })}
-      <Rotulo left={704} top={210} width={430} tamanho={32} alinhar="center">
-        {m1 ? (etapa2 ? 'o bloco todo?' : 'uma camada?') : 'quantos cubinhos?'}
-      </Rotulo>
-      {m1 && !etapa2 ? (
-        <CartasX1
-          opcoes={config.camada ?? []}
-          escolha={play.camada}
-          marks={marks}
-          certa={false}
-          disabled={parado}
-          onPick={(n) => decide({ ...play, camada: n })}
-          gap={14}
-          style={{ position: 'absolute', left: 708, top: 264 }}
-        />
-      ) : (
-        <CartasX1
-          opcoes={config.cartas}
-          escolha={play.resposta}
-          marks={marks}
-          certa={passou}
-          disabled={parado}
-          onPick={(n) => decide({ ...play, resposta: n })}
-          largura={m1 ? 130 : 96}
-          gap={m1 ? 14 : 12}
-          fonte={m1 ? 54 : 46}
-          folga={m1 ? 16 : 10}
-          style={{ position: 'absolute', left: 708, top: 264 }}
-        />
-      )}
-      {conta ? (
-        <span
-          aria-live="polite"
-          className="fg-pop"
+    <div className="w-full min-w-0" ref={ref}>
+      <Quadro largura={retrato ? 700 : 1152} altura={retrato ? 1172 : 552} fundo={X1_COR.quadro}>
+        <div
+          aria-hidden="true"
           style={{
-            ...em(704, 408, 430),
-            ...BALOO,
-            textAlign: 'center',
-            fontSize: 36,
-            color: X1_COR.verde,
+            ...em(PX, PY, PW, PH),
+            borderRadius: 28,
+            background: '#fff',
+            boxShadow: `0 0 0 3px ${X1_COR.clara}`,
           }}
+        />
+        <Rotulo left={PX + 24} top={PY + 14} tamanho={28}>
+          {NOME_VISTA[vista]}
+        </Rotulo>
+        {desenho}
+        {extras}
+        <div
+          style={
+            retrato
+              ? { ...em(-907, 534, 1152, 494), transform: 'scale(1.37)', transformOrigin: '0 0' }
+              : undefined
+          }
         >
-          {conta}
-        </span>
-      ) : null}
-    </QuadroX1>
+          {botoes.map(([v, rotulo, tinta], i) => {
+            const on =
+              vista === v ||
+              (v === 'frente' && vista === 'frente2') ||
+              (v === 'bloco' && vista === 'camadas')
+            return (
+              <button
+                key={v}
+                type="button"
+                aria-label={rotulo}
+                aria-pressed={on}
+                disabled={parado}
+                onClick={() => ver(v)}
+                className="flex items-center justify-center border-0 active:translate-y-1"
+                style={{
+                  ...em(704 + (i % 2) * 224, 24 + Math.floor(i / 2) * 92, 206, 76),
+                  ...BALOO,
+                  gap: 8,
+                  padding: 0,
+                  borderRadius: 24,
+                  fontSize: 26,
+                  cursor: parado ? 'default' : 'pointer',
+                  background: on ? X1_COR.ilha : '#fff',
+                  color: on ? '#fff' : X1_COR.funda,
+                  boxShadow: on
+                    ? `0 7px 0 ${X1_COR.ilhaEscura}`
+                    : `0 0 0 3px ${X1_COR.clara}, 0 7px 0 3px ${X1_COR.linha}`,
+                }}
+              >
+                <span
+                  aria-hidden="true"
+                  style={{
+                    width: 24,
+                    height: 24,
+                    flex: 'none',
+                    borderRadius: 8,
+                    background: tinta,
+                    boxShadow: `inset 0 0 0 3px ${X1_COR.tinta}`,
+                  }}
+                />
+                {rotulo}
+              </button>
+            )
+          })}
+          <Rotulo left={704} top={210} width={430} tamanho={32} alinhar="center">
+            {m1 ? (etapa2 ? 'o bloco todo?' : 'uma camada?') : 'quantos cubinhos?'}
+          </Rotulo>
+          {m1 && !etapa2 ? (
+            <CartasX1
+              opcoes={config.camada ?? []}
+              escolha={play.camada}
+              marks={marks}
+              certa={false}
+              disabled={parado}
+              onPick={(n) => decide({ ...play, camada: n })}
+              gap={14}
+              style={{ position: 'absolute', left: 708, top: 264 }}
+            />
+          ) : (
+            <CartasX1
+              opcoes={config.cartas}
+              escolha={play.resposta}
+              marks={marks}
+              certa={passou}
+              disabled={parado}
+              onPick={(n) => decide({ ...play, resposta: n })}
+              largura={m1 ? 130 : 96}
+              gap={m1 ? 14 : 12}
+              fonte={m1 ? 54 : 46}
+              folga={m1 ? 16 : 10}
+              style={{ position: 'absolute', left: 708, top: 264 }}
+            />
+          )}
+          {conta ? (
+            <span
+              aria-live="polite"
+              className="fg-pop"
+              style={{
+                ...em(704, 408, 430),
+                ...BALOO,
+                textAlign: 'center',
+                fontSize: 36,
+                color: X1_COR.verde,
+              }}
+            >
+              {conta}
+            </span>
+          ) : null}
+        </div>
+      </Quadro>
+    </div>
   )
 }

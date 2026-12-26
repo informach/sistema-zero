@@ -1,0 +1,340 @@
+{
+  "versao": 1,
+  "cenario": "clube-sala",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 209,
+      "y": 133,
+      "escala": 1.13
+    },
+    {
+      "id": "dede-crianca",
+      "x": 1662,
+      "y": 170,
+      "escala": 1.12
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "clube-detetive-muro",
+      "id": "frente",
+      "x": 567,
+      "y": 394,
+      "escala": 2.53,
+      "ate": {
+        "fala": "Vamos olhar",
+        "offset": 0.23,
+        "vez": 1,
+        "fim": false
+      },
+      "pulsar": [
+        {
+          "fala": "vejo três",
+          "offset": 0,
+          "vez": 1,
+          "fim": false
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-superior",
+      "id": "primeira",
+      "x": 613,
+      "y": 436,
+      "escala": 2.26,
+      "de": {
+        "fala": "Vamos olhar",
+        "offset": 0.26,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "É como uma",
+      "pulsar": [
+        {
+          "fala": "Uma fila de três",
+          "offset": 0,
+          "vez": 1,
+          "fim": false
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-superior",
+      "id": "fundo",
+      "x": 613,
+      "y": 210,
+      "escala": 2.26,
+      "de": "atrás da primeira",
+      "ate": "É como uma",
+      "pulsar": [
+        {
+          "fala": "outra de três",
+          "offset": 0,
+          "vez": 1,
+          "fim": false
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-cubos-6",
+      "id": "uma-camada",
+      "x": 1325,
+      "y": 394,
+      "escala": 0.93,
+      "de": "Seis bloquinhos",
+      "ate": "É como uma"
+    },
+    {
+      "arte": "clube-detetive-pessoa-2",
+      "id": "fila-2",
+      "x": 1165,
+      "y": 343,
+      "escala": 1.19,
+      "de": {
+        "fala": "É como uma",
+        "offset": 0.0,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Agora o Dedé",
+      "mover": [
+        {
+          "em": "de frente você",
+          "x": 863,
+          "y": 342,
+          "duracao": 0.79,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-pessoa-1",
+      "id": "fila-1",
+      "x": 860,
+      "y": 343,
+      "escala": 1.19,
+      "de": {
+        "fala": "É como uma",
+        "offset": 0.17,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Agora o Dedé",
+      "mover": []
+    },
+    {
+      "arte": "clube-detetive-pessoa-0",
+      "id": "fila-0",
+      "x": 555,
+      "y": 343,
+      "escala": 1.19,
+      "de": {
+        "fala": "É como uma",
+        "offset": 0.34,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Agora o Dedé",
+      "mover": [
+        {
+          "em": "de frente você",
+          "x": 863,
+          "y": 342,
+          "duracao": 0.79,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-nivel",
+      "id": "baixo",
+      "x": 761,
+      "y": 422,
+      "escala": 1,
+      "de": "Agora o Dedé",
+      "pulsar": []
+    },
+    {
+      "arte": "clube-detetive-nivel",
+      "id": "alto",
+      "x": 761,
+      "y": 158,
+      "escala": 1,
+      "de": "põe outra",
+      "mover": [
+        {
+          "em": "igual em cima",
+          "x": 761,
+          "y": 322,
+          "duracao": 0.83,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "Seis embaixo",
+            "offset": 0.41,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 761,
+          "y": 122,
+          "duracao": 0.76,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-cubos-6",
+      "id": "valor-inferior",
+      "x": 577,
+      "y": 636,
+      "escala": 1,
+      "de": {
+        "fala": "Seis embaixo",
+        "offset": 0.34,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Mostre nos dedos"
+    },
+    {
+      "arte": "clube-detetive-cubos-6",
+      "id": "valor-superior",
+      "x": 577,
+      "y": 258,
+      "escala": 1,
+      "de": "seis em cima",
+      "ate": "Mostre nos dedos"
+    },
+    {
+      "arte": "clube-detetive-cubos-12",
+      "id": "total",
+      "x": 1261,
+      "y": 406,
+      "escala": 1.25,
+      "de": "cima doze",
+      "ate": "Mostre nos dedos"
+    },
+    {
+      "arte": "clube-detetive-cubos-2",
+      "id": "dois-andares",
+      "x": 1296,
+      "y": 422,
+      "escala": 1.02,
+      "de": {
+        "fala": "Duas camadas",
+        "offset": 0.3,
+        "vez": 1,
+        "fim": false
+      }
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "primeira",
+      "plano": "detalhe",
+      "zoom": 1.45,
+      "centroX": 960,
+      "centroY": 476,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Olha só",
+      "ate": "É como uma",
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "dede-crianca"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": "montou um muro",
+      "pose": "apresentar",
+      "segundos": 1.98
+    },
+    {
+      "ator": "helena",
+      "em": "Será que",
+      "pose": "escuta",
+      "segundos": 2.91,
+      "junto": true
+    },
+    {
+      "ator": "dede-crianca",
+      "em": "muro só",
+      "pose": "pensar",
+      "segundos": 2.74,
+      "junto": true
+    },
+    {
+      "ator": "helena",
+      "em": "Quantos bloquinhos o muro",
+      "pose": "escuta",
+      "segundos": 2.68,
+      "junto": true
+    },
+    {
+      "ator": "dede-crianca",
+      "em": "Quantos bloquinhos o muro",
+      "pose": "pensar",
+      "segundos": 2.8,
+      "junto": true
+    },
+    {
+      "ator": "helena",
+      "em": "quantas camadas",
+      "pose": "escuta",
+      "segundos": 2.43,
+      "junto": true
+    },
+    {
+      "ator": "dede-crianca",
+      "em": {
+        "fala": "quantas camadas o muro tem",
+        "offset": 0.42,
+        "vez": 1,
+        "fim": true
+      },
+      "pose": "mostrar-dois",
+      "segundos": 3.43,
+      "junto": true
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "De frente, só se vê uma fila.",
+      "ilustracao": "frente"
+    },
+    {
+      "acao": "A vista superior revela outra fila de três.",
+      "ilustracao": "fundo"
+    },
+    {
+      "acao": "Vistos de frente, os colegas se escondem.",
+      "ilustracao": "fila-0"
+    },
+    {
+      "acao": "Juntar duas camadas de seis e separá-las para conferir.",
+      "ilustracao": "baixo"
+    },
+    {
+      "acao": "Dedé mostra dois dedos com a criança.",
+      "ilustracao": "dois-andares"
+    }
+  ],
+  "dialogos": [],
+  "som": {
+    "ambiente": "jardim",
+    "volume": 0.38,
+    "efeitos": []
+  }
+}

@@ -141,6 +141,9 @@ def make_course(band):
                     from explorador_video.verificacoes import ERRO,VERIFICACAO
                     a['verificacao']={**a['verificacao'],**VERIFICACAO.get(a['numero'],{})}
                     a['erro']=ERRO.get(a['numero'],a['erro'])
+                    # O tema do banco pode ser mais amplo que a experiência da faixa.
+                    for campo in ('titulo','teoria','erro'):
+                        if campo in v:a[campo]=v[campo]
     meta['apresentador']=('Helena, desenhada em flat 2D e com a voz do ElevenLabs; André, Débora e o Zappy dizem frases curtas com a própria voz.' if band=='realizador' else 'Helena, desenhada em flat 2D e com a voz do ElevenLabs; Dedé, Debinha e o Zappy dizem frases curtas com a própria voz.') if band in FLAT2D else 'A definir pela direção: Helena ou Júlio. Avatar em vídeo; nenhuma voz foi atribuída.'
     meta['aulas']=lessons
     return meta
@@ -214,8 +217,10 @@ def export_course(c,so_aulas=False):
         index.append(f'- {number}. [{lesson["titulo"]}]({ref}.roteiro.md)')
         script=[f'# Aula {number} · {lesson["titulo"]}\n',f'**Objetivo observável:** {lesson["objetivo"]}\n',f'**Pré-requisitos e apoio:** {lesson["prerequisitos"]} {c["apoio"]}\n','**Produção:** fala integral, com ilustrações matemáticas próprias. Nenhuma voz ou gravação é declarada pronta.\n','**Personagens:** toda criança ilustrada é Dedé ou Debinha, conforme as referências oficiais em `matematica-olimpica/assets/personagens/`. Preservar rosto, cabelo, óculos, proporções e estilo. Pose, expressão e figurino podem variar. O Zappy conduz as instruções da atividade; o avatar docente explica a matéria.\n']
         if faisca:
-            # Informe o acervo apenas para as aulas da Faísca já gravadas.
+            # O registro da produção acompanha as entregas sem precisar regenerar os roteiros.
             situacao_voz = 'A equipe guarda as tomadas e o projeto editável no acervo de produção.' if c['band'] == 'faisca' and number in (1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12) else 'Nenhuma voz ou gravação está pronta.'
+            if c['band']=='explorador':
+                situacao_voz='Veja as gravações e os editáveis na [revisão de produção](../producao-flat2d/REVISAO-DE-PRODUCAO.md).'
             script[3:5]=[f'**Produção:** vídeo em flat 2D montado no EdiSVG, com a voz da Helena gerada no ElevenLabs a partir do `.elevenlabs.txt` desta aula. Cena, câmera, atuação e pausas: [storyboard da aula](../producao-flat2d/aula-{number:02d}.storyboard.md) e `producao-flat2d/cenas.json`. {situacao_voz}\n','**Personagens:** Helena conduz e fala. Dedé e Debinha, na versão criança do acervo flat 2D (`art/aulas/flat-2d/`), atuam na cena e, nos clipes que o storyboard indica, dizem uma frase curta com a própria voz; toda criança ilustrada é um dos dois. O Zappy entra só nos clipes que o storyboard indica, com uma dúvida curta dita com a própria voz, e nunca dá a resposta; na página, ele acompanha o Faça você.\n','**Pausas:** cada `[short pause]` depois de uma pergunta ou de um pedido de gesto é a vez da criança. A imagem fica parada, a Helena fica em escuta, e a edição estende o silêncio ao tempo marcado no storyboard.\n']
         if c['band']=='inventor' and faisca:
             # Inventor em flat 2D: a versão Inventor (11 e 12 anos) do acervo, e a vez é de quem assiste.
