@@ -46,3 +46,17 @@ test('os dois canais de curso avulso levam o adulto à própria aula com os rót
     expect(output.value.body).not.toContain('Adicionar uma criança')
   }
 })
+
+test('a família encontra o acompanhamento e a opção de parar os resumos na aba Semana', () => {
+  for (const key of ['weekly-report', 'challenge-expiry-7d']) {
+    const template = seeds.find((seed) => seed.channel === 'email' && seed.key === key)
+    if (!template) throw new Error(key)
+    expect(template.body).toContain('Minha família')
+    expect(template.body).toContain('aba <strong>Semana</strong>')
+    expect(template.body).not.toContain('aba <strong>Progresso</strong>')
+    if (key === 'weekly-report') {
+      expect(template.body).toContain('Resumo da semana por e-mail')
+      expect(template.body).toContain('todas as crianças da sua conta')
+    }
+  }
+})
