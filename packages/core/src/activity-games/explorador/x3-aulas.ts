@@ -99,10 +99,10 @@ export const X3_AULAS: AulasExploradorDoGrupo = {
   // E11 · Cobrir e contar a área
   11: [
     {
-      prompt: 'Encaixe as peças no retângulo até cobrir tudo.',
+      prompt: 'Toque numa peça e depois num espaço vazio. Cubra todo o retângulo.',
       hints: [
-        'Toque numa peça e depois num quadradinho. Toque de novo na peça para girar.',
-        'Ficou algum buraco? Uma peça passou da borda?',
+        'Para virar a peça, toque nela e depois em Girar.',
+        'Se precisar recomeçar, toque numa peça do retângulo e depois na bandeja.',
       ],
       rever:
         'No vídeo: não ficou buraco, nada passou da borda e nenhuma peça ficou em cima da outra.',
@@ -137,10 +137,10 @@ export const X3_AULAS: AulasExploradorDoGrupo = {
       },
     },
     {
-      prompt: 'Quantos quadradinhos tem o retângulo todo?',
+      prompt: 'Quantos quadradinhos há ao todo, incluindo os laranjas?',
       hints: [
         'Conte os quadradinhos de uma linha. Quantas linhas iguais a ela há?',
-        'Tirar o pedaço diminui o que sobra.',
+        'Quando o laranja sair, conte só os quadradinhos que ficaram.',
       ],
       rever: 'No vídeo: conte uma linha: cinco. Tirar um pedaço diminui o que sobra.',
       config: {
@@ -167,7 +167,7 @@ export const X3_AULAS: AulasExploradorDoGrupo = {
             marca: 'linhas',
           },
         ],
-        proximo: 'Isso, 42! Agora tire o pedaço: arraste para fora ou toque nele.',
+        proximo: 'Isso, 42! Agora toque no pedaço laranja para tirar.',
         sobra: 36,
         whysSobra: [
           { value: 42, text: '42 era antes de tirar.', marca: 'buraco' },

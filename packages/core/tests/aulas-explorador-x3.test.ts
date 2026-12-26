@@ -283,7 +283,7 @@ describe('E11 · Cobrir e contar a área', () => {
       marks: ['carta-48', 'linhas'],
     })
     expect(check(m2, { area: 42 })).toMatchObject({
-      feedback: 'Isso, 42! Agora tire o pedaço: arraste para fora ou toque nele.',
+      feedback: 'Isso, 42! Agora toque no pedaço laranja para tirar.',
       marks: ['etapa-2'],
     })
     expect(check(m2, { area: 42, tirou: true })).toMatchObject({
