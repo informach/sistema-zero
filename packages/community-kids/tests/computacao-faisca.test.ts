@@ -389,8 +389,8 @@ test('recupera o convite do servidor sem depender da ordem das variantes ou dos 
   }
 })
 
-test('as seis paradas do básico abrem no convite, passam à rodada e voltam ao mapa, sem voz', async () => {
-  for (const nivel of ['basico'] as const) {
+test('as seis paradas abrem no convite, passam à rodada e voltam ao mapa, sem voz', async () => {
+  for (const nivel of ['basico', 'intermediario'] as const) {
     const tela = abrirTela('faisca', nivel, { narracao: false })
     const texto = (onde: string) => tela.page.querySelector(onde)?.textContent
     await tela.esperar()
@@ -410,8 +410,9 @@ test('as seis paradas do básico abrem no convite, passam à rodada e voltam ao 
   }
 })
 
-test('no básico, a rodada começada volta como estava, também com o rascunho da versão anterior', async () => {
-  const casos: [number, number, Record<string, unknown>, Record<string, unknown>][] = [
+test('a rodada começada volta como estava, também com o rascunho da versão anterior', async () => {
+  type Caso = [number, number, Record<string, unknown>, Record<string, unknown>]
+  const basico: Caso[] = [
     [0, 1, { filled: ['press', null] }, { filled: ['press', null] }],
     [0, 1, { filled: ['press', 'inventada'] }, { filled: [null, null] }],
     [1, 1, { filled: ['dish'] }, { filled: ['dish'] }],
@@ -421,93 +422,83 @@ test('no básico, a rodada começada volta como estava, também com o rascunho d
     [3, 2, { values: [0, 1] }, { values: [0, 1] }],
     [3, 2, { values: [0] }, { values: [1, 0] }],
   ]
-  for (const [jogo, r, guardada, esperada] of casos)
-    for (const draft of [
-      { r, ...guardada },
-      { r, s: guardada },
-    ]) {
-      const tela = abrirTela('faisca', 'basico', { stars: r, drafts: { [jogo]: draft } })
-      await abrirRodada(tela, 'faisca', jogo)
-      expect(JSON.parse(String(tela.correr('JSON.stringify(s)')))).toMatchObject(esperada)
-    }
+  const intermediario: Caso[] = [
+    [0, 0, { picks: ['clap', 'sun'] }, { picks: ['clap', null] }],
+    [0, 2, { change: 'bell', marked: [0, 0, 2, 9] }, { change: 'bell', marked: [0, 2] }],
+    [0, 2, { change: '', marked: [0, 2] }, { marked: [] }],
+    [3, 2, { used: ['keys', 'tablet'] }, { used: ['keys'] }],
+    [5, 0, { card: 'cake' }, { card: 'cake' }],
+    [5, 0, { card: 'pipa' }, { card: '' }],
+    [5, 2, { picks: ['bell', 'foot'] }, { picks: ['bell', null] }],
+  ]
+  for (const [nivel, casos] of Object.entries({ basico, intermediario }))
+    for (const [jogo, r, guardada, esperada] of casos)
+      for (const draft of [
+        { r, ...guardada },
+        { r, s: guardada },
+      ]) {
+        const inicio = { stars: r, drafts: { [jogo]: draft } }
+        const tela = abrirTela('faisca', nivel as 'basico' | 'intermediario', inicio)
+        await abrirRodada(tela, 'faisca', jogo)
+        expect(JSON.parse(String(tela.correr('JSON.stringify(s)')))).toMatchObject(esperada)
+      }
 })
 
 // O mesmo documento isolado da biblioteca, sem solicitar mídia nem acessar a conta.
-function scriptsDasIlhas(nivel: 'intermediario' | 'avancado') {
-  return ['../computacao-comum/fala.js', 'antigo.js', nivel + '/jogos.js']
+const scriptsDoAvancado = () =>
+  ['../computacao-comum/fala.js', 'antigo.js', 'avancado/jogos.js']
     .map((file) =>
       readFileSync(resolve(import.meta.dirname, '../public/computacao-faisca', file), 'utf8'),
     )
     .join('\n')
-}
 
-test('as doze paradas do intermediário e do avançado abrem e voltam ao mapa com o código comum e a voz desativada', () => {
-  for (const nivel of ['intermediario', 'avancado'] as const) {
-    const page = document.implementation.createHTMLDocument()
-    page.body.innerHTML = '<main></main><dialog></dialog>'
-    const guide = nivel === 'avancado' ? caminhos : ritmo
-    const messages: string[] = []
-    const play = runInNewContext(`${scriptsDasIlhas(nivel)}\nhandle`, {
-      document: page,
-      window: { scrollTo() {} },
-      // A demonstração da abertura espera o relógio: aqui ele não anda.
-      setTimeout: () => 0,
-      roteiro: roteiroDaTela(guide, nivel),
-      icons: {},
-      images: {},
-      port: {
-        postMessage(m: { type: string }) {
-          messages.push(m.type)
-        },
+test('as seis paradas do avançado abrem e voltam ao mapa com o código comum e a voz desativada', () => {
+  const page = document.implementation.createHTMLDocument()
+  page.body.innerHTML = '<main></main><dialog></dialog>'
+  const messages: string[] = []
+  const play = runInNewContext(`${scriptsDoAvancado()}\nhandle`, {
+    document: page,
+    window: { scrollTo() {} },
+    // A demonstração da abertura espera o relógio: aqui ele não anda.
+    setTimeout: () => 0,
+    roteiro: roteiroDaTela(caminhos, 'avancado'),
+    icons: {},
+    images: {},
+    port: {
+      postMessage(m: { type: string }) {
+        messages.push(m.type)
       },
-      initial: { stars: [0, 0, 0, 0, 0, 0], drafts: {}, last: 0, storage: true, narracao: false },
-    })
-    for (const [i, game] of guide.games.entries()) {
-      play(`open:${i}`)
-      expect(page.querySelector('h1')?.textContent).toContain(game.t)
-      play('play')
-      expect(page.querySelector('.bubble')?.textContent).toBe(String(game.rounds[0]?.[1]))
-      play('map')
-      expect(page.querySelectorAll('.node')).toHaveLength(6)
-    }
-    expect(messages).not.toContain('narrate')
-    expect(messages).not.toContain('submit')
+    },
+    initial: { stars: [0, 0, 0, 0, 0, 0], drafts: {}, last: 0, storage: true, narracao: false },
+  })
+  for (const [i, game] of caminhos.games.entries()) {
+    play(`open:${i}`)
+    expect(page.querySelector('h1')?.textContent).toContain(game.t)
+    play('play')
+    expect(page.querySelector('.bubble')?.textContent).toBe(String(game.rounds[0]?.[1]))
+    play('map')
+    expect(page.querySelectorAll('.node')).toHaveLength(6)
   }
+  expect(messages).not.toContain('narrate')
+  expect(messages).not.toContain('submit')
 })
 
-test('a retomada da pausa preserva a escolha e não decide por quem ainda não escolheu', () => {
-  const js = scriptsDasIlhas('intermediario')
-  for (const pause of [null, 'far', 'stretch', 'invalida']) {
-    const page = document.implementation.createHTMLDocument()
-    page.body.innerHTML = '<main></main><dialog></dialog>'
-    const draft = { r: 2, picks: [], marked: [], used: [], rest: true, pause }
-    runInNewContext(`${js}\nhandle('open:4'); handle('play')`, {
-      document: page,
-      window: { scrollTo() {} },
-      // A demonstração da abertura espera o relógio: aqui ele não anda.
-      setTimeout: () => 0,
-      roteiro: roteiroDaTela(ritmo, 'intermediario'),
-      icons: {},
-      images: {},
-      port: { postMessage() {} },
-      initial: {
-        stars: [0, 0, 0, 0, 2, 0],
-        drafts: { 4: draft },
-        last: 4,
-        storage: true,
-        narracao: false,
-      },
-    })
-    const escolhida = pause === 'far' || pause === 'stretch'
-    expect(page.querySelectorAll('[data-go^="pause:"]').length).toBe(escolhida ? 0 : 2)
-    expect(!!page.querySelector('[data-go="returned"]')).toBe(escolhida)
+test('a retomada da pausa preserva a escolha e não decide por quem ainda não escolheu', async () => {
+  const { restFar, restMove, breakAsk } = ritmo.cues
+  for (const [pause, recado] of [
+    [null, ''],
+    ['far', restFar],
+    ['stretch', restMove],
+    ['invalida', ''],
+  ] as const) {
+    const drafts = { 4: { r: 2, picks: [], marked: [], used: [], rest: true, pause } }
+    const tela = abrirTela('faisca', 'intermediario', { stars: 2, drafts, narracao: false })
+    await abrirRodada(tela, 'faisca', 4)
+    expect(tela.page.querySelectorAll('[data-go^="pause:"]').length).toBe(recado ? 0 : 2)
+    expect(!!tela.botao('returned')).toBe(!!recado)
     // As duas perguntas ficam no balão; o próximo passo vem embaixo delas.
-    const recado =
-      pause === 'far' ? ritmo.cues.restFar : pause === 'stretch' ? ritmo.cues.restMove : ''
-    expect(page.querySelector('.bubble [role="status"]')?.textContent).toBe(recado)
-    expect(page.querySelector('.bubble')?.textContent).toBe(
-      '✓ ' + ritmo.games[4]!.rounds[2]![1] + ritmo.cues.breakAsk + recado,
-    )
+    expect(tela.pergunta()).toBe('✓ ' + ritmo.games[4]!.rounds[2]![1] + breakAsk)
+    if (recado) expect(tela.recado().texto).toContain(recado)
   }
 })
 

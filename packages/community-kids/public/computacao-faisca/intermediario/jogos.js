@@ -1,86 +1,6 @@
-function seaArt(phone) {
-  if (phone)
-    return svg(
-      '0 0 360 710',
-      waves(360, 710, 25) +
-        [0, 1, 2]
-          .map((i) =>
-            g(
-              0,
-              136 + 224 * i,
-              1,
-              ground(180, 0, 0.745, 0.655, i) +
-                pine(i === 1 ? 303 : 55, -46, 0.64, i % 2) +
-                bush(i === 1 ? 67 : 306, -41, 0.5) +
-                [
-                  beacon(110, -53, 0.44) + musicNote(137, -96, 0.38, violet),
-                  hut(105, -54, 0.56),
-                  tent(107, -54, 0.52),
-                ][i] +
-                flowers(i === 1 ? 303 : 49, 39),
-            ),
-          )
-          .join('') +
-        boat(27, 247, 0.47) +
-        boat(327, 471, 0.48) +
-        line('M103 126H257Q350 245 255 350H103Q6 456 103 574H256', white, 5).replace(
-          '<path',
-          '<path stroke-dasharray="2 10"',
-        ),
-      'art',
-    )
-  let s =
-    waves(1200, 600, 67) +
-    ground(240, 368, 1, 1.15, 0) +
-    ground(601, 189, 0.916, 0.99, 1) +
-    ground(956, 359, 0.98, 1.14, 2)
-  s +=
-    pine(54, 327, 0.83, 2) +
-    pine(83, 302, 1.1) +
-    beacon(174, 262, 1) +
-    musicNote(229, 188, 0.89, violet) +
-    musicNote(104, 164, 0.59, blue) +
-    bush(133, 267, 0.83) +
-    bush(211, 262, 0.65) +
-    pine(253, 276, 0.66, 2) +
-    flowers(73, 381) +
-    flowers(391, 317) +
-    bush(415, 406, 0.68) +
-    pine(56, 410, 0.56) +
-    bush(62, 417, 0.48) +
-    pine(476, 160, 0.67) +
-    pine(527, 114, 1) +
-    hut(610, 115, 0.78) +
-    g(660, 9, 0.43, symbol('bell')) +
-    bush(567, 120, 0.55) +
-    bush(657, 112, 0.69) +
-    flowers(466, 203) +
-    pine(768, 212, 0.59, 1) +
-    bush(758, 219, 0.53) +
-    pine(779, 322, 0.62, 2) +
-    bush(777, 324, 0.54) +
-    tent(958, 267, 1.13) +
-    g(1034, 164, 0.49, symbol('ball')) +
-    bush(897, 270, 0.7) +
-    bush(1019, 262, 0.57) +
-    pine(1134, 383, 1.1, 2) +
-    bush(1122, 392, 0.66) +
-    flowers(977, 464) +
-    flowers(793, 424)
-  s +=
-    g(0, 0, 1, boat(570, 448, 0.94), 'class="sailing"') +
-    boat(1086, 110, 0.68) +
-    clouds(829, 70, 0.8) +
-    clouds(370, 130, 0.43) +
-    clouds(1111, 202, 0.57)
-  s += line(
-    'M148 344Q224 430 330 384Q444 319 507 190Q610 185 694 170Q786 212 864 363Q955 393 1062 328',
-    white,
-    10,
-  ).replace('<path', '<path stroke-dasharray="1 18"')
-  return svg('0 0 1200 600', s, 'art')
-}
-const frame = (body, cl = '') => svg('0 0 100 100', body, cl)
+// Computação da Faísca, intermediário: o que está no palco de cada rodada. A barra, a fala, o pé, as
+// janelas e o fim vêm da `computacao-comum/tela.js`; os desenhos, as peças e a abertura, do `../ilhas.js`.
+const pic = (k) => svg('0 0 100 100', symbol(k), 'pic')
 const violet = '#7542db',
   sky = '#97ddff',
   orange = '#ff8845'
@@ -237,9 +157,6 @@ function symbol(k) {
       return ''
   }
 }
-function tile(k) {
-  return frame(symbol(k), 'tile')
-}
 const musicNote = (x, y, s, c) =>
   g(x, y, s, line('M0 0V-35L28 -41V-5', c, 6) + el(-6, 1, 10, 7, c) + el(22, -5, 10, 7, c))
 function garland() {
@@ -378,36 +295,7 @@ function picnic(open, card, ok) {
         : g(193, 95, 2.1, symbol('box')))
   )
 }
-const canvas = (body, name = '') => svg('0 0 600 360', body, 'painting ' + name)
-function poster(i) {
-  if (i < 2)
-    return canvas(
-      (i ? lightsArt(true, -1) : stageBg()) +
-        [i ? 'moon' : 'clap', i ? 'sun' : 'foot', i ? 'moon' : 'clap', i ? 'sun' : 'foot']
-          .map((k, j) =>
-            g(
-              79 + 114 * j,
-              145,
-              1,
-              rect(0, 3, 99, 104, 18, '#c7bdfa') + rect(0, 0, 99, 98, 18, white) + symbol(k),
-            ),
-          )
-          .join(''),
-    )
-  if (i === 2)
-    return canvas(
-      house(true, true) + g(361, 172, 0.9, rect(0, 0, 100, 100, 13, white) + symbol('bell')),
-    )
-  if (i === 3)
-    return canvas(
-      stageBg() +
-        g(220, 105, 1.65, symbol('drum')) +
-        musicNote(167, 230, 1.4, yellow) +
-        musicNote(420, 208, 1.15, '#80faca'),
-    )
-  if (i === 4) return canvas(room(true, 66, false))
-  return canvas(picnic(true, 'ball', false))
-}
+const canvas = (body) => svg('0 0 600 360', body, 'painting')
 function farArt() {
   return (
     meadow() +
@@ -467,694 +355,6 @@ function lightsArt(ok, at) {
   )
 }
 
-function map() {
-  pending = null
-  seq++
-  busy = false
-  stopVoice()
-  view = 'map'
-  theme(2)
-  const next = current(),
-    target = next < 0 ? 5 : next
-  say = next < 0 ? allDone : data.stars[target] || data.drafts[target] ? cues.welcome : mapVoice
-  root.className = 'world'
-  const pos = [
-    [148, 344],
-    [330, 384],
-    [507, 190],
-    [678, 166],
-    [864, 363],
-    [1062, 328],
-  ]
-  const buttons = games
-    .map((a, i) => {
-      const n = data.stars[i],
-        here = next === i
-      return `<li class="spot ${here ? 'here' : ''}" style="--x:${pos[i][0] / 12}%;--y:${pos[i][1] / 6}%;--mx:${(i % 2 === 0 ? 103 : 257) / 3.6}%;--my:${(126 + Math.floor(i / 2) * 224) / 7.1}%;--col:${themes[a.c][0]};--dk:${themes[a.c][1]}">${btn('open:' + i, 'Parada ' + (i + 1) + ': ' + a.t + ', ' + n + ' de 3 estrelas', `<span class="circle">${icon(a.icon)}${here ? zappy('happy') : ''}<b>${i + 1}</b></span>${stars(n)}<span class="spotName">${a.t}</span>`, 'node', here ? 'aria-current="step"' : '')}</li>`
-    })
-    .join('')
-  root.innerHTML = `<header>${back()}<h1 class="subject"><i>${logo()}</i>${roteiro.title}</h1><div class="badge">${roteiro.label}</div><div class="space"></div><div class="btn score" aria-label="${total()} de 18 estrelas">${star(true)} ${total()} <small>/ 18</small></div>${sound()}</header>
- <div class="worldbody"><section class="ocean" aria-label="Mapa da biblioteca de Computação">${seaArt(false).replace('class="art"', 'class="art wide"')}${seaArt(true).replace('class="art"', 'class="art narrow" preserveAspectRatio="none"')}
- <div class="invitation">${next < 0 ? zappy('celebrating') : ''}${btn('open:' + target, next < 0 ? 'Jogar de novo' : 'Ir para ' + games[target].t, '<span><small>' + (next < 0 ? 'Todas as estrelas!' : data.stars[target] || data.drafts[target] ? 'Continuar' : total() ? 'Próxima parada' : 'Vamos brincar?') + '</small>' + (next < 0 ? 'Jogar de novo' : games[target].t) + '</span>' + icon('arrow-right'), 'islandPlay')}</div>
- <ol>${buttons}</ol>${names.map((t, i) => `<span class="floatName" style="--c:${themes[i][0]};--j:${i}">${t}</span>`).join('')}
- </section></div>
- <footer class="legend">${names
-   .concat('Desafio final')
-   .map((n, i) => `<span style="background:${themes[i][0]}">${n}</span>`)
-   .join('')}</footer>`
-  window.scrollTo(0, 0)
-}
-function openInfo() {
-  stopVoice()
-  const a = game()
-  const about = `<h2>Para o adulto</h2><p class="meta">${a.t} · BNCC ${a.code}</p><h3>O que a criança pratica</h3><p>${a.goal}</p><h3>Como brincar junto</h3><p>${a.adult}</p><h3>O que observar</h3><p>${a.see}</p><p>Você pode tocar ou mover as peças por ela. Deixe que ela decida, apontando, falando ou fazendo gestos.</p><p class="meta">${storage ? 'As estrelas ficam na conta. Os passos em andamento ficam neste navegador.' : 'As estrelas ficam na conta. Os passos em andamento ficam só nesta sessão.'} Elas indicam as rodadas concluídas. Observe também se a criança consegue repetir a ideia em outra situação.</p>`
-  modal.innerHTML = btn('close', 'Fechar', icon('x'), 'btn close') + about
-  modal.setAttribute('aria-labelledby', 'dialog-title')
-  modal.querySelector('h2').id = 'dialog-title'
-  if (!modal.open) modal.showModal()
-  modal.scrollTop = 0
-  modal.querySelector('.close').focus()
-}
-const kind = () => row()[0],
-  isPlan = () => ['duo', 'pair', 'lights', 'swap'].includes(kind())
-const model = () =>
-  ({
-    duo: ['clap', 'foot'],
-    pair: ['clap', 'foot', 'clap', 'foot'],
-    swap: ['clap', 'foot', 'clap', 'foot'],
-    light: ['sun', 'moon', 'sun', 'moon'],
-    foot: ['paw', 'shoe', 'paw', 'shoe'],
-    lights: ['moon', 'sun', 'moon', 'sun'],
-  })[kind()]
-function storeStep() {
-  if (view !== 'game' || busy || data.stars[id] === 3 || state.correct) return
-  const { picks, marked, change, used, opened, rest, card, pause, lamp, helped } = state
-  if (
-    picks.length ||
-    marked.length ||
-    change ||
-    used.length ||
-    opened ||
-    rest ||
-    card ||
-    lamp ||
-    helped
-  )
-    data.drafts[id] = { r, picks, marked, change, used, opened, rest, card, pause, lamp, helped }
-  else delete data.drafts[id]
-  save()
-}
-function start(resume = false) {
-  pending = null
-  stopVoice()
-  seq++
-  view = 'game'
-  busy = false
-  tone = ''
-  state = {
-    picks: [],
-    marked: [],
-    change: false,
-    used: [],
-    opened: false,
-    rest: false,
-    correct: false,
-    at: -1,
-  }
-  if (data.stars[id] < 3) {
-    data.last = id
-    const d = data.drafts[id]
-    state.helped = !!d?.helped
-    if (resume && d && d.r === r && [d.picks, d.marked, d.used].every(Array.isArray)) {
-      const pool =
-        kind() === 'lights'
-          ? ['moon', 'sun']
-          : kind() === 'send'
-            ? ['bell', 'clap']
-            : ['clap', 'foot']
-      state.picks = d.picks.slice(0, 2).map((k) => (pool.includes(k) ? k : null))
-      state.marked = [...new Set(d.marked.filter((n) => [0, 1, 2, 3].includes(n)))].slice(0, 2)
-      state.used = d.used.filter((k) => ['tablet', 'keys'].includes(k)).slice(0, 1)
-      state.change = d.change === 'drum' ? 'drum' : d.change ? 'bell' : false
-      state.card = ['ball', 'cake'].includes(d.card) ? d.card : null
-      state.pause = d.rest === true && ['far', 'stretch'].includes(d.pause) ? d.pause : null
-      for (const k of ['opened', 'rest', 'lamp']) state[k] = d[k] === true
-    }
-    save()
-  }
-  say = instruction()
-  render()
-  window.scrollTo(0, 0)
-  if (auto) narrate(false)
-}
-const invite = () => (data.invite === 'cake' ? 'cake' : 'ball')
-const party = () => invite() === 'cake'
-function instruction() {
-  const t = kind(),
-    s = state
-  if (t === 'save' && s.card) return s.card === 'ball' ? cues.saveBall : cues.saveCake
-  if (t === 'send')
-    return canRun()
-      ? cues.readySend
-      : s.picks.some(Boolean)
-        ? cues.one
-        : party()
-          ? cues.sendCake
-          : cues.sendBall
-  if (isPlan() && canRun()) return cues.ready
-  if (t === 'swap' && s.change)
-    return s.change === 'drum'
-      ? s.marked.length
-        ? cues.drumAgain
-        : cues.drumPredict
-      : s.marked.length
-        ? cues.bellAgain
-        : cues.predict
-  if (t === 'rest' && s.rest)
-    return !s.pause ? cues.breakAsk : s.pause === 'far' ? cues.restFar : cues.restMove
-  if (t === 'read' && s.opened) return cues.read
-  if (t === 'both' && s.used.length) return s.used.includes('keys') ? cues.pad : cues.keyboard
-  if (s.picks.some(Boolean)) return t === 'lights' ? cues.nextSun : cues.nextFoot
-  return row()[1]
-}
-/** As perguntas da rodada: a segunda aparece junto da primeira. */
-function ask() {
-  const t = kind(),
-    s = state,
-    q = row()[1]
-  if (t === 'send') return [party() ? cues.sendCake : cues.sendBall]
-  const depois =
-    t === 'save' && s.card
-      ? s.card === 'ball'
-        ? cues.saveBall
-        : cues.saveCake
-      : t === 'swap' && s.change
-        ? s.change === 'drum'
-          ? cues.drumPredict
-          : cues.predict
-        : t === 'rest' && s.rest
-          ? cues.breakAsk
-          : t === 'read' && s.opened
-            ? cues.read
-            : ''
-  return depois ? [fala.feita(q), depois] : [q]
-}
-/** A pergunta, as alternativas e o recado. Ao abrir, só os jogos de decidir leem as alternativas. */
-function narrate(tudo = true) {
-  if (state.correct) return speak(...fala.ler(ask(), say))
-  const t = kind(),
-    ler =
-      tudo ||
-      (t === 'save' && !state.card) ||
-      (t === 'swap' && !state.change) ||
-      (t === 'rest' && !state.pause) ||
-      t === 'feet'
-  speak(...fala.ler(ask(), t === 'send' && cues.listenCard, ler && alternativas(), say))
-}
-/** O que falta antes de conferir ou enviar. */
-function falta() {
-  const t = kind(),
-    n = state.picks.filter(Boolean).length
-  if (t === 'swap') {
-    if (!state.change) return 'Falta escolher o sino ou o tambor.'
-    return state.marked.length ? 'Falta marcar mais um lugar.' : 'Falta marcar dois lugares.'
-  }
-  if (t === 'pair') return 'Falta escolher um par.'
-  if (t === 'lights') return n ? 'Falta uma luz.' : 'Faltam duas luzes.'
-  return n ? 'Falta um som.' : 'Faltam dois sons.'
-}
-// "Veja como joga" de cada parada.
-const pecaDaDemo = (k) => '<div class="pickable">' + tile(k) + '<span>' + label[k] + '</span></div>'
-const fila = (fundo, ...ks) =>
-  canvas(
-    fundo +
-      ks
-        .map((k, j) =>
-          g(
-            79 + 114 * j,
-            145,
-            1,
-            rect(0, 3, 99, 104, 18, '#c7bdfa') +
-              rect(0, 0, 99, 98, 18, white) +
-              (k ? symbol(k) : ''),
-          ),
-        )
-        .join(''),
-  )
-const demos = [
-  {
-    pecas: ['bell', 'drum'],
-    cenas: [
-      () => fila(stageBg(), '', ''),
-      () => fila(stageBg(), 'drum', ''),
-      () => fila(stageBg(), 'drum', 'bell'),
-    ],
-    passos: [
-      [1, 'Toque em um som. Ele entra na batida!', 1],
-      [0, 'Depois, toque no próximo.', 2],
-    ],
-  },
-  {
-    pecas: ['ball', 'cake'],
-    cenas: [
-      () => fila(lightsArt(true, -1), 'ball', 'cake', 'ball', ''),
-      () => fila(lightsArt(true, -1), 'ball', 'cake', 'ball', 'cake'),
-    ],
-    passos: [[1, 'Olhe a fila e toque no que vem depois!', 1]],
-  },
-  {
-    pecas: ['lamp'],
-    cenas: [() => canvas(house(false, false)), () => canvas(house(false, true))],
-    passos: [[0, 'Toque na figura e veja o que ela faz!', 1]],
-  },
-  {
-    pecas: ['bell'],
-    cenas: [
-      () => canvas(stageBg() + g(220, 105, 1.65, symbol('bell'))),
-      () =>
-        canvas(
-          stageBg() +
-            g(220, 105, 1.65, symbol('bell')) +
-            musicNote(167, 230, 1.4, yellow) +
-            musicNote(420, 208, 1.15, '#80faca'),
-        ),
-    ],
-    passos: [[0, 'Toque na figura. O aparelho faz o som!', 1]],
-  },
-  {
-    pecas: ['down'],
-    cenas: [() => canvas(room(true, 66, false)), () => canvas(room(true, 109, false))],
-    passos: [[0, 'Toque na figura e veja o que muda!', 1]],
-  },
-  {
-    pecas: ['kite'],
-    cenas: [() => canvas(picnic(true, null, false)), () => canvas(picnic(true, 'kite', false))],
-    passos: [[0, 'Toque no desenho. Ele vai para a caixa!', 1]],
-  },
-]
-function canRun() {
-  return kind() === 'swap'
-    ? !!state.change && state.marked.length === 2
-    : state.picks.filter(Boolean).length === 2
-}
-const choice = (k, action = 'pick', name = label[k], extra = '') =>
-  btn(
-    action + ':' + k,
-    name,
-    tile(k) + '<span>' + name + '</span>',
-    'pickable ' +
-      extra +
-      (state.bad === action + ':' + k ? ' oops' : '') +
-      (state.selected === k && !state.bad ? ' good' : ''),
-  )
-const deck = (arr) => '<div class="deck">' + arr.map((k) => choice(k)).join('') + '</div>'
-const board = (scene, ctrl, cl = '') =>
-  '<div class="activity ' +
-  cl +
-  '"><div class="illustration">' +
-  scene +
-  '</div><div class="control">' +
-  ctrl +
-  '</div></div>'
-const wrap = (body, name) =>
-  '<div class="picture" role="img" aria-label="' + name + '">' + canvas(body) + '</div>'
-function planLine(repeat = false) {
-  const s = state
-  const slot = (i) => {
-    const v = s.picks[i]
-    return btn(
-      'remove:' + i,
-      v ? 'Retirar ' + label[v] : 'Lugar ' + (i + 1),
-      v ? tile(v) + '<i>' + icon('x') + '</i>' : i + 1,
-      'pocket ' + (v ? 'full ' : '') + (s.off === i ? 'mismatch' : ''),
-      v ? '' : 'disabled',
-    )
-  }
-  const flip = canRun() && s.picks[0] !== s.picks[1] && kind() !== 'send' && !s.correct
-  return (
-    '<div class="planline">' +
-    slot(0) +
-    (flip ? btn('reverse', cues.swap, icon('repeat-2'), 'flip') : icon('arrow-right')) +
-    slot(1) +
-    (repeat ? twice() : '') +
-    '</div>'
-  )
-}
-const twice = () => '<b class="twice" aria-label="Duas voltas">' + icon('repeat-2') + '2×</b>'
-function melody() {
-  const s = state,
-    t = kind(),
-    list = model(),
-    missing = t === 'light' ? 2 : t === 'foot' ? 3 : -1
-  const mark = t === 'swap' && s.change
-  const panels = list
-    .map((k, i) => {
-      const picked = s.marked.includes(i)
-      const v = mark && picked ? s.change : i === missing && !s.correct ? '' : k
-      const cls =
-        'note' +
-        (s.at === i ? ' glow' : '') +
-        (i === missing && !s.correct ? ' hole' : '') +
-        (mark && picked ? ' chosenNote' : '') +
-        (s.correct ? ' litNote' : '') +
-        (s.diff?.includes(i) ? ' mismatch' : '')
-      if (mark)
-        return btn(
-          'mark:' + i,
-          'Lugar ' + (i + 1) + ', ' + label[v],
-          tile(v),
-          cls,
-          'aria-pressed="' + picked + '"',
-        )
-      return (
-        '<span class="' +
-        cls +
-        '" role="img" aria-label="' +
-        (label[v] || 'Qual figura?') +
-        '">' +
-        (v ? tile(v) : '?') +
-        '</span>'
-      )
-    })
-    .join('')
-  const left =
-    '<div class="concert ' +
-    t +
-    '">' +
-    canvas(
-      t === 'foot'
-        ? trailArt()
-        : t === 'lights' || t === 'light'
-          ? lightsArt(s.correct, s.at)
-          : stageBg(),
-    ) +
-    '<div class="scoreline ' +
-    (list.length === 2 ? 'short' : '') +
-    '">' +
-    panels +
-    '</div>' +
-    (id === 0 && !mark ? btn('model', cues.listen, icon('play') + 'Modelo', 'model') : '') +
-    '</div>'
-  let right = ''
-  if (t === 'duo' || t === 'lights') {
-    right = planLine(t === 'lights') + deck(t === 'duo' ? ['foot', 'clap'] : ['sun', 'moon'])
-  } else if (t === 'pair') {
-    right =
-      '<div class="pairGroup">' +
-      [
-        ['foot', 'clap'],
-        ['clap', 'foot'],
-      ]
-        .map((p, i) =>
-          btn(
-            'pair:' + i,
-            p.map((x) => label[x]).join(', ') + ', duas vezes',
-            tile(p[0]) + tile(p[1]) + twice(),
-            'duet ' + (s.picks[0] === p[0] ? 'selected' : ''),
-            'aria-pressed="' + (s.picks[0] === p[0]) + '"',
-          ),
-        )
-        .join('') +
-      '</div>'
-  } else if (t === 'swap') {
-    right =
-      '<div class="planline">' +
-      (mark && !s.correct
-        ? btn(
-            'change',
-            cues.change,
-            tile(s.change) + '<i>' + icon('rotate-ccw') + '</i>',
-            'pocket full',
-          )
-        : '<span class="pocket full">' + tile(s.change || 'clap') + '</span>') +
-      icon('arrow-right') +
-      '<span class="pocket full">' +
-      tile('foot') +
-      '</span>' +
-      twice() +
-      '</div>' +
-      (mark
-        ? '<div class="prediction">' +
-          tile(s.change) +
-          [0, 1]
-            .map(
-              (i) =>
-                '<span class="' +
-                (s.marked.length > i ? 'done' : '') +
-                '">' +
-                (s.marked.length > i ? icon('check') : '?') +
-                '</span>',
-            )
-            .join('') +
-          '</div>'
-        : deck(['bell', 'drum']))
-  } else right = deck(t === 'light' ? ['moon', 'sun'] : ['shoe', 'paw'])
-  if (s.playing && !s.preview)
-    right +=
-      '<div class="ticker">' +
-      s.playing
-        .map((k, i) => '<span class="' + (s.at === i ? 'pulse' : '') + '">' + tile(k) + '</span>')
-        .join('') +
-      '</div>'
-  return board(left, right, 'rhythm')
-}
-function machines() {
-  const list = kind() === 'both' ? ['tablet', 'keys'] : [kind()]
-  return (
-    '<div class="machines ' +
-    (list.length === 1 ? 'single' : '') +
-    '">' +
-    list
-      .map((k) => {
-        const isKey = k === 'keys',
-          done = state.used.includes(k),
-          on = done || state.correct,
-          active = on ? 'drum' : state.bad?.startsWith(k + ':') ? 'bell' : ''
-        const keys = (isKey ? ['drum', 'bell'] : ['bell', 'drum'])
-          .map((n) => choice(n, k, label[n], on && n === 'drum' ? 'good' : ''))
-          .join('')
-        return (
-          '<div role="group" aria-label="' +
-          label[k] +
-          '" class="machine ' +
-          k +
-          (done ? ' played' : '') +
-          '"><div class="cap">' +
-          icon(isKey ? 'keyboard' : 'monitor') +
-          label[k] +
-          (on ? icon('check') : '') +
-          '</div><div class="deviceScreen ' +
-          (active ? 'hit' : '') +
-          '">' +
-          (isKey
-            ? btn('monitor', 'Tela do computador', active ? tile(active) : icon('music'), 'monitor')
-            : keys) +
-          '</div>' +
-          (isKey ? '<div class="keytray">' + keys + '</div>' : '') +
-          '</div>'
-        )
-      })
-      .join('') +
-    '</div>'
-  )
-}
-function stageContent() {
-  const s = state,
-    ok = s.correct,
-    t = kind()
-  if (id < 2) return melody()
-  if (id === 2) {
-    const wall = t === 'door'
-    const controls = deck(
-      t === 'visitor' ? ['lamp', 'knock'] : wall ? ['lamp', 'bell'] : ['bell', 'lamp'],
-    )
-    const base = wrap(
-      house(ok, s.lamp) + (busy ? ringing() : ''),
-      ok
-        ? 'Debinha abriu a porta.'
-        : s.lamp
-          ? 'A luz acendeu. A porta continua fechada.'
-          : 'A porta está fechada.',
-    )
-    if (wall)
-      return (
-        '<div class="houseScene">' + base + '<div class="doorplate">' + controls + '</div></div>'
-      )
-    return board(base, '<div class="remote">' + controls + '</div>')
-  }
-  if (id === 3) return machines()
-  if (id === 4) {
-    const garden =
-      s.pause === 'far'
-        ? farArt()
-        : room(r > 0 || ok, t === 'desk' ? (ok ? 58 : s.bad ? 109 : 97) : 66, !!s.pause)
-    const view = wrap(
-      garden + (t === 'desk' && !s.correct ? eyeLine() : ''),
-      s.pause
-        ? 'Debinha no jardim.'
-        : t === 'feet' && !ok
-          ? 'Debinha está com os pés no ar.'
-          : t === 'desk' && !ok
-            ? 'Debinha está com a tela baixa.'
-            : 'Debinha com apoio nos pés e a tela na altura do olhar.',
-    )
-    const tools =
-      t === 'feet'
-        ? deck(['ball', 'step'])
-        : t === 'desk'
-          ? deck(['up', 'down'])
-          : !s.rest
-            ? deck(['video', 'rest'])
-            : s.pause
-              ? btn('returned', 'Voltei!', icon('heart') + 'Voltei!', 'btn primary big')
-              : '<div class="pauseOptions">' +
-                ['far', 'stretch']
-                  .map((k) =>
-                    btn(
-                      'pause:' + k,
-                      cues[k],
-                      canvas(k === 'far' ? farArt() : room(true, 58, true)) + cues[k],
-                      'pickable',
-                    ),
-                  )
-                  .join('') +
-                '</div>'
-    return board(view, tools, s.rest ? 'outdoors' : '')
-  }
-  if (t === 'send') {
-    const rules = [
-      ['ball', 'clap'],
-      ['cake', 'bell'],
-    ]
-      .map(([a, b]) =>
-        btn(
-          'sample:' + b,
-          a === 'ball' ? cues.forBall : cues.forCake,
-          tile(a) + icon('arrow-right') + tile(b) + tile(b) + icon('volume-2'),
-          'rule ' + (a === invite() ? 'current' : ''),
-        ),
-      )
-      .join('')
-    const scene =
-      '<div class="codes"><div class="target">' +
-      tile(invite()) +
-      '<span>' +
-      (party() ? 'Lanche' : 'Jogar bola') +
-      '</span></div>' +
-      rules +
-      '</div>'
-    if (ok)
-      return board(
-        wrap(picnic(true, invite(), true), party() ? cues.receivedCake : row()[3]),
-        '<div class="receipt">' + tile(s.picks[0]) + tile(s.picks[1]) + icon('check') + '</div>',
-        'message',
-      )
-    return board(scene, planLine() + deck(['bell', 'clap']), 'message')
-  }
-  const save = t === 'save'
-  let box = wrap(
-    picnic(save ? !!s.card && !ok : s.opened, save && !ok ? s.card : ok ? invite() : null, false),
-    ok ? 'Convite guardado.' : s.opened ? 'Caixa aberta.' : 'Caixa de recados.',
-  )
-  if (!ok && ((save && s.card) || (!save && !s.opened)))
-    box = btn(
-      save ? 'keep' : 'unbox',
-      save ? cues.save : cues.box,
-      box + '<span>' + icon(save ? 'check' : 'hand') + (save ? cues.save : cues.box) + '</span>',
-      'pressBox unbox',
-    )
-  const tools = ok
-    ? '<div class="receipt">' + tile(invite()) + icon('check') + '</div>'
-    : save
-      ? '<div class="deck">' +
-        ['cake', 'ball']
-          .map((k) => choice(k, 'pick', label[k], s.card === k ? 'selected' : ''))
-          .join('') +
-        '</div>'
-      : s.opened
-        ? deck(['ball', 'cake'])
-        : ''
-  return board(box, tools, tools ? 'mailBox' : 'mailBox closed')
-}
-function render() {
-  storeStep()
-  const kind = row()[0],
-    sending = kind === 'send',
-    button = isPlan() || sending
-  const right = state.correct
-  root.innerHTML = `${topBar(r + (right ? 1 : 0))}
- <div class="prompt">${btn('repeat', right ? 'Ouvir o resultado' : 'Ouvir a pergunta de novo', zappy(right ? 'celebrating' : tone === 'error' ? 'thinking' : 'speaking'), 'mascot')}${balao()}</div>
- <section aria-label="Rodada ${r + 1} de 3" class="panel playground ${right ? 'win' : ''}"><div class="inner" ${busy || right ? 'inert' : ''}>${stageContent()}</div>${right ? '<div class="earned">' + star(true) + '</div>' : ''}</section>
- <footer class="actions">${right ? btn('next', r === 2 ? 'Ver as estrelas' : 'Próxima rodada', (r === 2 ? 'Ver as estrelas' : 'Próxima rodada') + icon('arrow-right'), 'btn primary big') : btn('hint', 'Dica', icon('lightbulb') + '<span>Dica</span>', 'btn sunny') + btn('restart', 'Recomeçar', icon('rotate-ccw') + '<span>Recomeçar</span>', 'btn rose') + (button ? btn('check', sending ? cues.send : 'Conferir', sending ? icon('send') + cues.send : icon('check') + 'Conferir', 'btn primary big') : '')}</footer>`
-  if (tone === 'tip' || tone === 'error') {
-    const target =
-      kind === 'send'
-        ? '.rule.current'
-        : kind === 'both'
-          ? '.machine:not(.played) .pickable'
-          : kind === 'keys'
-            ? '.keytray'
-            : kind === 'swap' && state.change
-              ? '.scoreline'
-              : kind === 'read' && !state.opened
-                ? '.unbox'
-                : kind === 'save' && state.card
-                  ? '.pressBox'
-                  : id < 2
-                    ? '.hole,.scoreline'
-                    : '.deck,.pauseOptions'
-    if (target) root.querySelector(target)?.classList.add('guide')
-  }
-
-  if (saving || pending) {
-    root.querySelector('.inner').inert = true
-    root.querySelector('header .back').disabled = saving
-    root.querySelector('footer').innerHTML = saving
-      ? '<span role="status">Guardando sua estrela…</span>'
-      : btn(
-          'retry',
-          'Tentar salvar de novo',
-          icon('rotate-ccw') + 'Tentar salvar de novo',
-          'btn primary',
-        )
-    if (!saving && keyboard) root.querySelector('[data-go="retry"]').focus()
-  } else if (busy)
-    root.querySelectorAll('.actions button,.adult,.listen').forEach((b) => {
-      b.disabled = true
-    })
-  if (keyboard && !busy && !modal.open) {
-    const focus = right
-      ? '.actions [data-go="next"]'
-      : tone === 'error'
-        ? '.mismatch,.inner button:not(:disabled)'
-        : null
-    if (focus) root.querySelector(focus)?.focus({ preventScroll: true })
-  }
-  if (view === 'game' && !busy && tone !== 'pass' && say === cues.ready)
-    root.querySelector('[data-go=check]')?.classList.add('ready')
-  if (right && root.querySelector('.actions').getBoundingClientRect().top > innerHeight - 30)
-    root.querySelector('.actions').scrollIntoView({ block: 'end' })
-}
-function finish() {
-  stopVoice()
-  seq++
-  view = 'finish'
-  const i = data.stars.findIndex((v, n) => v < 3 && n > id),
-    next = i < 0 ? data.stars.findIndex((v) => v < 3) : i
-  say = next === -1 ? allDone : prompts.done
-  root.innerHTML = `${topBar(null)}<div class="panel finish">${stars(3)}${zappy('celebrating')}<h2>${next < 0 ? 'Todas as estrelas!' : 'Você fez o jogo todo!'}</h2><p>${next < 0 ? '18 estrelas na sua trilha!' : 'Três rodadas, três estrelas.'}</p>${next !== -1 ? btn('open:' + next, 'Próxima parada: ' + games[next].t, `<span><small>Próxima parada · ${next + 1}</small>${games[next].t}</span>${icon('arrow-right')}`, 'btn primary big') : ''}<div>${btn('map', 'Voltar ao mapa', icon('map') + 'Voltar ao mapa', 'btn')}${btn('replay', 'Jogar de novo', icon('rotate-ccw') + 'Jogar de novo', 'btn')}</div></div>`
-  if (auto) speak(say, ...(next === -1 ? [] : ['Próxima parada', games[next].t]))
-  window.scrollTo(0, 0)
-}
-
-// A previsão é a posição marcada pela criança, não o som que o palco executa.
-function answer() {
-  switch (kind()) {
-    case 'duo':
-    case 'pair':
-    case 'lights':
-    case 'send':
-      return state.picks.join('-')
-    case 'swap':
-      return (
-        'p' +
-        [...state.marked]
-          .sort()
-          .map((x) => x + 1)
-          .join('')
-      )
-    case 'tablet':
-    case 'keys':
-    case 'both':
-      return [...state.used].sort().join('-')
-    case 'rest':
-      return state.rest && state.pause ? 'rest' : null
-    case 'save':
-      return state.card
-    default:
-      return state.selected
-  }
-}
 function soundEffect(k) {
   try {
     window.audioCtx ??= new AudioContext()
@@ -1205,356 +405,775 @@ function soundEffect(k) {
   } catch {}
 }
 
-const resultLine = () =>
-  kind() === 'swap' && state.change === 'drum'
-    ? cues.drumWin
-    : kind() === 'send' && party()
-      ? cues.receivedCake
-      : kind() === 'read'
-        ? party()
-          ? cues.recoveredCake
-          : cues.recoveredBall
-        : row()[3]
-function tip() {
-  const s = state,
-    t = kind()
+// ── A rodada ──
+const CONVITES = ['ball', 'cake']
+/** As figuras que cabem nos dois lugares do plano. */
+const SONS = {
+  duo: ['foot', 'clap'],
+  pair: ['foot', 'clap'],
+  lights: ['sun', 'moon'],
+  send: ['bell', 'clap'],
+}
+/** O que está no palco para copiar ou completar. */
+const MODELOS = {
+  duo: ['clap', 'foot'],
+  pair: ['clap', 'foot', 'clap', 'foot'],
+  swap: ['clap', 'foot', 'clap', 'foot'],
+  light: ['sun', 'moon', 'sun', 'moon'],
+  foot: ['paw', 'shoe', 'paw', 'shoe'],
+  lights: ['moon', 'sun', 'moon', 'sun'],
+}
+/** A resposta das rodadas de um toque só. */
+const CERTAS = {
+  light: 'sun',
+  foot: 'shoe',
+  door: 'bell',
+  screen: 'bell',
+  visitor: 'knock',
+  feet: 'step',
+  desk: 'up',
+}
+const convite = () => (data.invite === 'cake' ? 'cake' : 'ball')
+const lanche = () => convite() === 'cake'
+
+/** O que toca agora: `at` é a nota da vez, `sample` o combinado que se ouve e `diff` o que saiu errado. */
+const parado = () => ({ at: -1, tocando: null, sample: '', diff: [] })
+const fresh = () => ({
+  picks: [null, null],
+  marked: [],
+  used: [],
+  change: '',
+  card: '',
+  rest: false,
+  pause: '',
+  opened: false,
+  lamp: false,
+  picked: '',
+  ...parado(),
+})
+/** O rascunho deste navegador, só com o que ainda serve à rodada. */
+function guardado({ kind }, v) {
+  const lista = (nome) => (Array.isArray(v[nome]) ? v[nome] : []),
+    um = (nome, opcoes) => (opcoes.includes(v[nome]) ? v[nome] : ''),
+    change = um('change', ['bell', 'drum']),
+    rest = v.rest === true
+  return {
+    picks: [0, 1].map((i) => (SONS[kind]?.includes(lista('picks')[i]) ? v.picks[i] : null)),
+    marked: change ? [...new Set(lista('marked').filter((n) => integer(n, 0, 3)))].slice(0, 2) : [],
+    used: lista('used')
+      .filter((k) => ['tablet', 'keys'].includes(k))
+      .slice(0, 1),
+    change,
+    card: um('card', CONVITES),
+    rest,
+    pause: rest ? um('pause', ['far', 'stretch']) : '',
+    opened: v.opened === true,
+    lamp: v.lamp === true,
+  }
+}
+const ready = () =>
+  tipo() === 'swap' ? !!s.change && s.marked.length === 2 : s.picks.every(Boolean)
+/** O que falta antes de conferir ou enviar. */
+function falta() {
+  const t = tipo(),
+    n = s.picks.filter(Boolean).length
+  if (t === 'swap') {
+    if (!s.change) return 'Falta escolher o sino ou o tambor.'
+    return s.marked.length ? 'Falta marcar mais um lugar.' : 'Falta marcar dois lugares.'
+  }
+  if (t === 'pair') return 'Falta escolher um par.'
+  if (t === 'lights') return n ? 'Falta uma luz.' : 'Faltam duas luzes.'
+  return n ? 'Falta um som.' : 'Faltam dois sons.'
+}
+const PLANOS = ['duo', 'pair', 'lights', 'swap']
+/** O que o Zappy pede agora: a pergunta ou o próximo passo. */
+function recado() {
+  const t = tipo()
+  if (t === 'save' && s.card) return s.card === 'ball' ? cues.saveBall : cues.saveCake
+  if (t === 'send') {
+    if (ready()) return cues.readySend
+    if (s.picks.some(Boolean)) return cues.one
+    return lanche() ? cues.sendCake : cues.sendBall
+  }
+  if (PLANOS.includes(t) && ready()) return cues.ready
+  if (t === 'swap' && s.change) {
+    if (s.change === 'drum') return s.marked.length ? cues.drumAgain : cues.drumPredict
+    return s.marked.length ? cues.bellAgain : cues.predict
+  }
+  if (t === 'rest' && s.rest) {
+    if (!s.pause) return cues.breakAsk
+    return s.pause === 'far' ? cues.restFar : cues.restMove
+  }
+  if (t === 'read' && s.opened) return cues.read
+  if (t === 'both' && s.used.length) return s.used.includes('keys') ? cues.pad : cues.keyboard
+  if (s.picks.some(Boolean)) return t === 'lights' ? cues.nextSun : cues.nextFoot
+  return row()[1]
+}
+/** As perguntas da rodada: a segunda aparece junto da primeira. */
+function perguntas() {
+  const t = tipo(),
+    [, q] = row()
+  if (t === 'send') return [lanche() ? cues.sendCake : cues.sendBall]
+  const depois =
+    (t === 'save' && s.card && (s.card === 'ball' ? cues.saveBall : cues.saveCake)) ||
+    (t === 'swap' && s.change && (s.change === 'drum' ? cues.drumPredict : cues.predict)) ||
+    (t === 'rest' && s.rest && cues.breakAsk) ||
+    (t === 'read' && s.opened && cues.read)
+  return depois ? [fala.feita(q), depois] : [q]
+}
+/** O próximo passo, sem dar a resposta. */
+function dica() {
+  const t = tipo()
   if (t === 'swap' && s.change) return cues.predictTip
-  if (t === 'rest' && s.rest) return s.pause ? instruction() : cues.pauseTip
-  if (t === 'read' && s.opened) return party() ? cues.hintCake : cues.hintBall
+  if (t === 'rest' && s.rest) return s.pause ? recado() : cues.pauseTip
+  if (t === 'read' && s.opened) return lanche() ? cues.hintCake : cues.hintBall
   if (t === 'save' && s.card) return cues.keep
-  if (t === 'send') return party() ? cues.forCake : cues.forBall
-  if (t === 'both' && s.used.length) return instruction()
-  if (s.off >= 0) return cues.retry
+  if (t === 'send') return lanche() ? cues.forCake : cues.forBall
+  if (t === 'both' && s.used.length) return recado()
+  if (String(bad).startsWith('undo:')) return cues.retry
   return row()[2]
 }
-async function playLoop(preview = false) {
-  const t = kind(),
-    s = state,
-    n = seq
-  const target = model()
-  const notes = preview
-    ? target
-    : t === 'swap'
-      ? [s.change, 'foot', s.change, 'foot']
-      : t === 'duo'
-        ? s.picks
-        : [...s.picks, ...s.picks]
-  const compared =
-    t === 'swap' ? target.map((v, i) => (s.marked.includes(i) ? s.change : v)) : target
-  const diff = notes.map((v, i) => (v !== compared[i] ? i : -1)).filter((i) => i >= 0)
-  busy = true
-  tone = ''
-  s.playing = notes
-  s.preview = preview
-  s.diff = []
-  s.off = -1
-  for (let i = 0; i < notes.length; i++) {
-    if (n !== seq) return
-    s.at = i
-    render()
-    soundEffect(notes[i])
-    await wait(560)
-  }
-  if (n !== seq) return
-  s.at = -1
-  s.playing = null
-  busy = false
-  if (preview) {
-    render()
-    if (keyboard) root.querySelector('.model')?.focus()
-    return
-  }
-  if (!diff.length) return success()
-  if (t === 'swap') s.diff = diff
-  else if (t !== 'pair') s.off = diff[0] % 2
-  fail(t !== 'swap' && s.picks[0] === s.picks[1] ? cues.same : row()[4])
+/** O lugar do palco de que a dica e o engano falam. */
+function alvo() {
+  const t = tipo()
+  if (!guiando()) return ''
+  if (t === 'send') return 'combinado'
+  if (t === 'both') return s.used.includes('tablet') ? 'keys' : 'tablet'
+  if (t === 'keys') return 'keys'
+  if (t === 'foot' || t === 'light') return 'buraco'
+  if (id === 0) return 'partitura'
+  if ((t === 'read' && !s.opened) || (t === 'save' && s.card)) return 'caixa'
+  return 'opcoes'
 }
-async function effect(k) {
-  const n = seq
-  busy = true
-  state.selected = k
-  render()
+const guia = (onde) => (alvo() === onde ? ' guia' : '')
+
+// ── O palco ──
+const pintura = (desenho, nome) =>
+  '<div role="img" aria-label="' + nome + '">' + canvas(desenho) + '</div>'
+const escolher = (...ks) =>
+  opcoes(
+    ks.map((k) => peca(k, s.won && s.picked === k ? 'used' : '')),
+    guia('opcoes'),
+  )
+const duasVoltas = '<b class="voltas" aria-label="Duas voltas">' + icon('repeat-2') + '2×</b>'
+
+/** As figuras do palco, que se copiam, se completam ou, na troca do som, se marcam. */
+function partitura() {
+  const t = tipo(),
+    marcando = t === 'swap' && s.change,
+    buraco = { light: 2, foot: 3 }[t] ?? -1
+  return (
+    '<div class="partitura' +
+    (t === 'light' || t === 'lights' ? ' luzes' : '') +
+    guia('partitura') +
+    '">' +
+    MODELOS[t]
+      .map((k, i) => {
+        const marcada = marcando && s.marked.includes(i),
+          vazia = i === buraco && !s.won,
+          mostra = marcada ? s.change : k,
+          cls =
+            'nota' +
+            (s.at === i ? ' agora' : '') +
+            (vazia ? ' buraco' + guia('buraco') : '') +
+            (marcada ? ' marcada' : '') +
+            (s.won ? ' acesa' : '') +
+            (s.diff.includes(i) ? ' errada' : '')
+        if (marcando)
+          return btn(
+            'mark:' + i,
+            'Lugar ' + (i + 1) + ', ' + label[mostra],
+            pic(mostra),
+            cls + ' desenho',
+            false,
+            'aria-pressed="' + marcada + '"',
+          )
+        return (
+          '<span class="' +
+          cls +
+          '" role="img" aria-label="' +
+          (vazia ? 'Qual figura?' : label[mostra]) +
+          '">' +
+          (vazia ? '?' : pic(mostra)) +
+          '</span>'
+        )
+      })
+      .join('') +
+    '</div>'
+  )
+}
+/** O par que vai tocar duas vezes, na troca do som. */
+const par = () =>
+  '<div class="plano">' +
+  (s.change && !s.won
+    ? btn(
+        'change',
+        cues.change,
+        pic(s.change) + '<b class="tirar">' + icon('rotate-ccw') + '</b>',
+        'vaga desenho cheia',
+      )
+    : '<span class="vaga cheia">' + pic(s.change || 'clap') + '</span>') +
+  seta +
+  '<span class="vaga cheia">' +
+  pic('foot') +
+  '</span>' +
+  duasVoltas +
+  '</div>'
+/** Quantos lugares já foram marcados. */
+const lugaresMarcados = () =>
+  '<div class="marcados">' +
+  pic(s.change) +
+  [0, 1]
+    .map((i) => (s.marked.length > i ? '<b class="feita">' + icon('check') + '</b>' : '<b>?</b>'))
+    .join('') +
+  '</div>'
+function musica() {
+  const t = tipo(),
+    fundo = { foot: trailArt, light: () => lightsArt(s.won, s.at) }[t === 'lights' ? 'light' : t],
+    cena =
+      canvas((fundo ?? stageBg)()) +
+      partitura() +
+      (id === 0 && !s.won && !(t === 'swap' && s.change)
+        ? btn('model', cues.listen, icon('play') + 'Modelo', 'modelo')
+        : '')
+  let lado = ''
+  if (t === 'duo' || t === 'lights')
+    lado =
+      '<div class="plano">' +
+      lugares(s.picks, ready() && s.picks[0] !== s.picks[1] && !busy && !s.won ? trocar() : seta) +
+      (t === 'lights' ? duasVoltas : '') +
+      '</div>' +
+      escolher(...SONS[t])
+  else if (t === 'pair')
+    lado = [
+      ['foot', 'clap'],
+      ['clap', 'foot'],
+    ]
+      .map((dois, i) => {
+        const escolhido = s.picks[0] === dois[0]
+        return btn(
+          'pair:' + i,
+          dois.map((k) => label[k]).join(', ') + ', duas vezes',
+          dois.map((k) => pic(k)).join('') + duasVoltas,
+          'par' +
+            (escolhido ? (s.won ? ' used' : ' on') : '') +
+            (bad === 'pair:' + i ? ' bad' : ''),
+          false,
+          'aria-pressed="' + escolhido + '"',
+        )
+      })
+      .join('')
+  else if (t === 'swap') lado = par() + (s.change ? lugaresMarcados() : escolher('bell', 'drum'))
+  else lado = escolher(...(t === 'light' ? ['moon', 'sun'] : ['shoe', 'paw']))
+  if (s.tocando)
+    lado +=
+      '<div class="fita">' +
+      s.tocando
+        .map((k, i) => '<span class="' + (s.at === i ? 'agora' : '') + '">' + pic(k) + '</span>')
+        .join('') +
+      '</div>'
+  return mesa(cena, lado)
+}
+/** O tablet, que se toca na tela, e o computador, que se toca nas teclas. */
+function maquina(qual) {
+  const teclado = qual === 'keys',
+    tocou = s.used.includes(qual) || s.won,
+    errou = [s.at, bad].includes(qual + ':bell'),
+    soa = tocou ? 'drum' : errou ? 'bell' : '',
+    teclas = (teclado ? ['drum', 'bell'] : ['bell', 'drum'])
+      .map((k) => peca(k, tocou && k === 'drum' ? 'used' : '', { comando: qual + ':' + k }))
+      .join('')
+  return (
+    '<div role="group" aria-label="' +
+    label[qual] +
+    '" class="maquina ' +
+    qual +
+    '"><div class="nome' +
+    (tocou ? ' tocou' : '') +
+    '">' +
+    icon(teclado ? 'keyboard' : 'monitor') +
+    label[qual] +
+    (tocou ? icon('check') : '') +
+    '</div><div class="visor' +
+    (soa ? ' soa' : '') +
+    (teclado ? '' : guia(qual)) +
+    '">' +
+    (teclado
+      ? btn('monitor', 'Tela do computador', soa ? pic(soa) : icon('music'), 'monitor desenho')
+      : teclas) +
+    '</div>' +
+    (teclado ? '<div class="teclado' + guia(qual) + '">' + teclas + '</div>' : '') +
+    '</div>'
+  )
+}
+function casa() {
+  const t = tipo(),
+    cena = pintura(
+      house(s.won, s.lamp) + (s.at >= 0 ? ringing() : ''),
+      s.won
+        ? 'Debinha abriu a porta.'
+        : s.lamp
+          ? 'A luz acendeu. A porta continua fechada.'
+          : 'A porta está fechada.',
+    ),
+    botoes = escolher(
+      ...{ door: ['lamp', 'bell'], screen: ['bell', 'lamp'], visitor: ['lamp', 'knock'] }[t],
+    )
+  return t === 'door'
+    ? mesa(cena + '<div class="campainha">' + botoes + '</div>')
+    : mesa(cena, '<div class="telinha">' + botoes + '</div>')
+}
+function cantinho() {
+  const t = tipo(),
+    altura = t === 'desk' ? (s.won ? 58 : bad ? 109 : 97) : 66,
+    cena = pintura(
+      (s.pause === 'far' ? farArt() : room(r > 0 || s.won, altura, !!s.pause)) +
+        (t === 'desk' && !s.won ? eyeLine() : ''),
+      s.pause
+        ? 'Debinha no jardim.'
+        : t === 'feet' && !s.won
+          ? 'Debinha está com os pés no ar.'
+          : t === 'desk' && !s.won
+            ? 'Debinha está com a tela baixa.'
+            : 'Debinha com apoio nos pés e a tela na altura do olhar.',
+    )
+  if (s.pause) return mesa(cena)
+  if (s.rest)
+    return mesa(
+      cena,
+      opcoes(
+        ['far', 'stretch'].map((k) =>
+          peca(k, 'pausa', {
+            comando: 'pause:' + k,
+            nome: cues[k],
+            desenho: canvas(k === 'far' ? farArt() : room(true, 58, true)),
+          }),
+        ),
+        guia('opcoes'),
+      ),
+    )
+  return mesa(
+    cena,
+    escolher(...{ feet: ['ball', 'step'], desk: ['up', 'down'], rest: ['video', 'rest'] }[t]),
+  )
+}
+const recibo = (...ks) =>
+  '<div class="recibo">' + ks.map((k) => pic(k)).join('') + icon('check') + '</div>'
+/** Tocar num combinado faz ouvir os dois sons dele. */
+const combinado = (desenho, som) => {
+  const agora = (i) => (s.sample === som && s.at === i ? 'agora' : ''),
+    deste = desenho === convite()
+  return btn(
+    'sample:' + som,
+    desenho === 'ball' ? cues.forBall : cues.forCake,
+    pic(desenho) +
+      icon('arrow-right') +
+      [0, 1].map((i) => '<span class="' + agora(i) + '">' + pic(som) + '</span>').join('') +
+      icon('volume-2'),
+    'combinado' + (deste ? ' deste' + guia('combinado') : ''),
+  )
+}
+function enviar() {
+  if (s.won)
+    return mesa(
+      pintura(picnic(true, convite(), true), lanche() ? cues.receivedCake : row()[3]),
+      recibo(...s.picks),
+    )
+  return mesa(
+    '<div class="combinados"><div class="pedido">' +
+      pic(convite()) +
+      '<b>' +
+      (lanche() ? 'Lanche' : 'Jogar bola') +
+      '</b></div>' +
+      combinado('ball', 'clap') +
+      combinado('cake', 'bell') +
+      '</div>',
+    '<div class="plano">' +
+      lugares(s.picks, seta, s.sample ? -1 : s.at) +
+      '</div>' +
+      escolher(...SONS.send),
+  )
+}
+function caixa() {
+  const guardando = tipo() === 'save'
+  let cena = pintura(
+    picnic(
+      guardando ? !!s.card && !s.won : s.opened,
+      s.won ? convite() : guardando ? s.card : null,
+      false,
+    ),
+    s.won ? 'Convite guardado.' : s.opened ? 'Caixa aberta.' : 'Caixa de recados.',
+  )
+  if (!s.won && (guardando ? s.card : !s.opened)) {
+    const nome = guardando ? cues.save : cues.box
+    cena = btn(
+      guardando ? 'keep' : 'unbox',
+      nome,
+      cena + '<span>' + icon(guardando ? 'check' : 'hand') + nome + '</span>',
+      'caixa desenho' + guia('caixa'),
+    )
+  }
+  if (s.won) return mesa(cena, recibo(convite()))
+  if (guardando)
+    return mesa(
+      cena,
+      opcoes(
+        ['cake', 'ball'].map((k) => peca(k, s.card === k ? 'on' : '')),
+        guia('opcoes'),
+      ),
+    )
+  return s.opened ? mesa(cena, escolher(...CONVITES)) : mesa(cena)
+}
+function scene() {
+  const t = tipo()
+  if (id < 2) return musica()
+  if (id === 2) return casa()
+  if (id === 3)
+    return (
+      '<div class="maquinas">' +
+      (t === 'both' ? ['tablet', 'keys'] : [t]).map(maquina).join('') +
+      '</div>'
+    )
+  if (id === 4) return cantinho()
+  return t === 'send' ? enviar() : caixa()
+}
+
+// ── Os sons, um de cada vez ──
+/** Toca a lista e acende a nota da vez; `depois` vem quando o último som acaba. */
+function tocar(sons, depois, ms = 560) {
+  const nota = (i) => {
+    s.at = i < sons.length ? i : -1
+    if (i < sons.length) soundEffect(sons[i])
+  }
+  nota(0)
+  return animate((i) => nota(i + 1), sons.length, depois, ms, ms)
+}
+function ouvirModelo() {
+  Object.assign(s, parado())
+  tocar(MODELOS[tipo()], () => {
+    say = recado()
+    render()
+  })
+}
+function ouvirCombinado(som) {
+  Object.assign(s, parado(), { sample: som })
+  tocar(
+    [som, som],
+    () => {
+      s.sample = ''
+      tell(som === 'bell' ? cues.forCake : cues.forBall, 'info')
+    },
+    540,
+  )
+}
+function tocarPlano() {
+  const t = tipo(),
+    modelo = MODELOS[t],
+    sons =
+      t === 'swap'
+        ? [s.change, 'foot', s.change, 'foot']
+        : t === 'duo'
+          ? s.picks
+          : [...s.picks, ...s.picks],
+    // Na troca do som, o que se confere são os lugares que a criança marcou.
+    previsto = t === 'swap' ? modelo.map((k, i) => (s.marked.includes(i) ? s.change : k)) : modelo,
+    diff = sons.flatMap((k, i) => (k === previsto[i] ? [] : [i]))
+  Object.assign(s, parado(), { tocando: sons })
+  tocar(sons, () => {
+    s.tocando = null
+    if (!diff.length) return win()
+    if (t === 'swap') s.diff = diff
+    fail(
+      t !== 'swap' && s.picks[0] === s.picks[1] ? cues.same : row()[4],
+      t === 'pair'
+        ? 'pair:' + (s.picks[0] === 'clap' ? 1 : 0)
+        : t === 'swap'
+          ? ''
+          : 'undo:' + (diff[0] % 2),
+    )
+  })
+}
+function tocarRecado() {
+  const certo = lanche() ? 'bell' : 'clap',
+    errado = s.picks.findIndex((k) => k !== certo)
+  Object.assign(s, parado())
+  tocar(
+    [...s.picks],
+    () => {
+      if (errado < 0) return win()
+      fail(
+        s.picks[0] !== s.picks[1] ? cues.mixed : lanche() ? cues.badCake : cues.badBall,
+        'undo:' + errado,
+      )
+    },
+    540,
+  )
+}
+const check = () => (tipo() === 'send' ? tocarRecado() : tocarPlano())
+
+// ── As jogadas. `true` diz que a resposta já saiu ──
+function move(k, a) {
+  Object.assign(s, parado())
+  const cuidou = jogada(k, a)
+  if (!cuidou) say = recado()
+  return cuidou
+}
+function jogada(k, a) {
+  switch (k) {
+    case 'returned':
+      win()
+      return true
+    case 'keep':
+      data.invite = s.card
+      win()
+      return true
+    case 'pause':
+      s.pause = a
+      return false
+    case 'unbox':
+      s.opened = true
+      return false
+    case 'swap':
+      s.picks.reverse()
+      return false
+    case 'change':
+      s.change = ''
+      s.marked = []
+      return false
+    case 'undo':
+      s.picks[a] = null
+      return false
+    case 'pair':
+      s.picks = a ? ['clap', 'foot'] : ['foot', 'clap']
+      return false
+    case 'mark':
+      if (s.marked.includes(a)) s.marked = s.marked.filter((i) => i !== a)
+      else if (s.marked.length < 2) {
+        s.marked.push(a)
+        soundEffect(s.change)
+      } else {
+        tell(cues.move)
+        return true
+      }
+      return false
+    case 'keys':
+    case 'tablet':
+      return usar(k, a)
+    default:
+      return pegar(a)
+  }
+}
+function usar(qual, k) {
+  if (s.used.includes(qual)) return false
+  const comando = qual + ':' + k
   soundEffect(k)
-  await wait(k === 'bell' ? 840 : 490)
-  if (n === seq) success()
+  if (k === 'drum') s.used.push(qual)
+  s.at = comando
+  animate(
+    () => {
+      s.at = -1
+    },
+    1,
+    () => {
+      if (k === 'bell') fail(row()[4], comando)
+      else if (tipo() === 'both' && s.used.length < 2) tell(recado(), '')
+      else win()
+    },
+    420,
+    420,
+  )
+  return true
 }
-async function signalNotes(sample = '') {
-  const n = seq,
-    s = state
-  const desired = party() ? 'bell' : 'clap'
-  const notes = sample ? [sample, sample] : s.picks.slice()
-  busy = true
-  s.off = -1
-  tone = ''
-  render()
-  const strip = sample ? root.querySelector('[data-go="sample:' + sample + '"]') : null
-  for (let i = 0; i < 2; i++) {
-    if (n !== seq) return
-    const light = strip
-      ? strip.querySelectorAll('.tile')[i + 1]
-      : root.querySelectorAll('.pocket')[i]
-    light?.classList.add('pulse')
-    soundEffect(notes[i])
-    await wait(540)
-    light?.classList.remove('pulse')
-  }
-  if (n !== seq) return
-  busy = false
-  if (sample) {
-    render()
-    if (auto) speak(sample === 'bell' ? cues.forCake : cues.forBall)
-    if (keyboard) root.querySelector('[data-go="sample:' + sample + '"]')?.focus()
-    return
-  }
-  if (notes.every((k) => k === desired)) return success()
-  s.off = notes.findIndex((k) => k !== desired)
-  fail(notes[0] !== notes[1] ? cues.mixed : party() ? cues.badCake : cues.badBall)
-}
-async function playDevice(cmd, k) {
-  const s = state,
-    n = seq
-  if (s.used.includes(cmd)) return tell(instruction())
-  busy = true
-  const bad = k === 'bell'
-  if (bad) s.bad = cmd + ':bell'
-  else s.used.push(cmd)
-  tone = ''
-  render()
-  soundEffect(k)
-  await wait(420)
-  if (n !== seq) return
-  busy = false
-  if (bad) return fail(row()[4])
-  if (kind() === 'both' && s.used.length < 2) {
-    tell(instruction())
-    if (keyboard) root.querySelector('.machine:not(.played) .pickable')?.focus()
-    return
-  }
-  return success()
-}
-function handle(action) {
-  const [cmd, k] = action.split(':'),
-    i = Number(k)
-  if (cmd === 'listen') {
-    if (busy) return
-    if (document.querySelector('.voicing')) {
-      auto = false
-      stopVoice()
-      return
+function pegar(k) {
+  const t = tipo()
+  if (SONS[t]) {
+    const vaga = s.picks.indexOf(null)
+    if (vaga < 0) {
+      tell(t === 'send' ? cues.chooseAgain : cues.full)
+      return true
     }
-    auto = true
-    if (view === 'intro') demonstrar([game().t, say], 'Vamos!')
-    else if (view === 'map') speak(say, ...games.map((g) => g.t))
-    else if (view === 'game') narrate()
-    else speak(say)
-    return
-  }
-  if (cmd === 'repeat' && pending) return speak(say)
-  if (cmd === 'repeat') {
-    auto = true
-    if (!busy) narrate()
-    return
-  }
-  stopVoice()
-  if (saving) return
-  if (cmd === 'exit') {
-    port.postMessage({ type: 'exit' })
-    return
-  }
-  if (cmd === 'retry' && pending) return submit()
-  if (cmd === 'map') return map()
-  if (pending) return
-  if (cmd === 'open') return enter(i)
-  if (cmd === 'close') {
-    modal.close()
-    return
-  }
-  if (cmd === 'adult') {
-    return openInfo()
-  }
-  if (cmd === 'replay') {
-    r = 0
-    return start()
-  }
-  if (cmd === 'demo' && view === 'intro') return demonstrar([], 'Vamos!')
-  if (cmd === 'play' || cmd === 'restart') {
-    return start(cmd === 'play')
-  }
-  if (busy) return
-  if (cmd === 'next' && state.correct) {
-    if (r === 2) return finish()
-    r++
-    return start()
-  }
-  if (view !== 'game' || state.correct) return
-  const s = state,
-    t = kind()
-  if (cmd === 'hint') {
-    s.helped = true
-    return tell(tip(), 'tip')
-  }
-  s.bad = ''
-  s.selected = ''
-  s.off = -1
-  s.diff = []
-  if (cmd === 'model') return playLoop(true)
-  if (cmd === 'sample') return signalNotes(k)
-  if (cmd === 'monitor') return tell(cues.screen, 'tip')
-  if (cmd === 'check') {
-    if (!canRun()) return tell(falta())
-    return t === 'send' ? signalNotes() : playLoop()
-  }
-  if (cmd === 'returned' && s.pause) return success()
-  if (cmd === 'pause') {
-    s.pause = k
-    return tell(instruction())
-  }
-  if (cmd === 'keep' && s.card) {
-    data.invite = s.card
-    return success()
-  }
-  if (cmd === 'unbox') {
-    s.opened = true
-    return tell(instruction())
-  }
-  if (cmd === 'reverse') {
-    s.picks.reverse()
-    return tell(instruction())
-  }
-  if (cmd === 'change') {
-    s.change = false
-    s.marked = []
-    return tell(instruction())
-  }
-  if (cmd === 'remove') {
-    s.picks[i] = null
-    if (!s.picks.some(Boolean)) s.picks = []
-    return tell(instruction(), '', false)
-  }
-  if (cmd === 'pair') {
-    s.picks = i ? ['clap', 'foot'] : ['foot', 'clap']
-    return tell(instruction())
-  }
-  if (cmd === 'mark') {
-    if (s.marked.includes(i)) s.marked.splice(s.marked.indexOf(i), 1)
-    else if (s.marked.length < 2) {
-      s.marked.push(i)
-      soundEffect(s.change)
-    } else return tell(cues.move, 'tip')
-    return tell(instruction())
-  }
-  if (cmd === 'keys' || cmd === 'tablet') return playDevice(cmd, k)
-  if (cmd !== 'pick') return
-  if (t === 'duo' || t === 'lights' || t === 'send') {
-    if (canRun()) return tell(t === 'send' ? cues.chooseAgain : cues.full, 'tip')
-    if (s.picks.includes(null)) s.picks[s.picks.indexOf(null)] = k
-    else s.picks.push(k)
+    s.picks[vaga] = k
     soundEffect(k)
-    return tell(instruction(), '', canRun())
+    return false
   }
   if (t === 'save') {
     s.card = k
-    return tell(instruction())
-  }
-  if (t === 'read') {
-    if (k === invite()) {
-      s.selected = k
-      return success()
-    }
-    s.bad = action
-    return fail(party() ? cues.lostCake : cues.lostBall)
+    return false
   }
   if (t === 'swap') {
     s.change = k
     soundEffect(k)
-    return tell(instruction())
+    return false
   }
-  if (t === 'rest' && k === 'rest') {
+  if (k === 'rest') {
     s.rest = true
-    return tell(cues.breakAsk)
+    return false
   }
-  if (id === 2 && k === 'lamp') {
+  s.picked = k
+  if (k === 'lamp') {
     s.lamp = !s.lamp
-    s.bad = action
-    return fail(s.lamp ? row()[4] : cues.lightOff)
-  }
-  const answer = {
-    light: 'sun',
-    foot: 'shoe',
-    door: 'bell',
-    screen: 'bell',
-    visitor: 'knock',
-    feet: 'step',
-    desk: 'up',
-  }[t]
-  if (id === 2 && k === answer) return effect(k)
-  if (answer === k) {
-    s.selected = k
-    return success()
-  }
-  s.bad = action
-  fail(row()[4])
+    persist()
+    fail(s.lamp ? row()[4] : cues.lightOff, 'pick:lamp')
+  } else if (t === 'read') {
+    if (k === convite()) win()
+    else fail(lanche() ? cues.lostCake : cues.lostBall, 'pick:' + k)
+  } else if (k !== CERTAS[t]) fail(row()[4], 'pick:' + k)
+  else if (id === 2) tocar([k], win, k === 'bell' ? 840 : 490)
+  else win()
+  return true
 }
-document.addEventListener('keydown', (e) => {
-  if (
-    e.code !== 'Space' ||
-    modal.open ||
-    view !== 'game' ||
-    busy ||
-    pending ||
-    state.correct ||
-    !['keys', 'both'].includes(kind()) ||
-    (e.target.closest('button') && !e.target.closest('.monitor'))
+/** Vai para a conta o que a criança fez. Na troca do som, é a previsão que ela marcou. */
+function answer(game, round, { picks, marked, used, rest, pause, card, picked }) {
+  switch (games[game].rounds[round].kind) {
+    case 'duo':
+    case 'pair':
+    case 'lights':
+    case 'send':
+      return picks.join('-')
+    case 'swap':
+      return (
+        'p' +
+        [...marked]
+          .sort()
+          .map((i) => i + 1)
+          .join('')
+      )
+    case 'tablet':
+    case 'keys':
+    case 'both':
+      return [...used].sort().join('-')
+    case 'rest':
+      return rest && pause ? 'rest' : null
+    case 'save':
+      return card
+    default:
+      return picked
+  }
+}
+
+// ── O que este nível tem de seu na tela comum ──
+/** Uma fila de cartões sobre um fundo, para a telinha do "Veja como joga". */
+const fila = (fundo, ...ks) =>
+  canvas(
+    fundo +
+      ks
+        .map((k, j) =>
+          g(
+            79 + 114 * j,
+            145,
+            1,
+            rect(0, 3, 99, 104, 18, '#c7bdfa') +
+              rect(0, 0, 99, 98, 18, white) +
+              (k ? symbol(k) : ''),
+          ),
+        )
+        .join(''),
   )
-    return
-  e.preventDefault()
-  if (!e.repeat) {
-    keyboard = true
-    handle('keys:drum')
-  }
+Object.assign(nivel, {
+  acao() {
+    if (tipo() === 'send') return { nome: cues.send, icone: 'mail' }
+    if (tipo() === 'rest' && s.pause)
+      return { nome: cues.back, icone: 'heart', comando: 'returned' }
+    return PLANOS.includes(tipo()) ? { nome: 'Conferir', icone: 'check' } : null
+  },
+  pergunta: perguntas,
+  testando: () => perguntas().at(-1),
+  dica,
+  acerto() {
+    if (tipo() === 'swap' && s.change === 'drum') return cues.drumWin
+    if (tipo() === 'send' && lanche()) return cues.receivedCake
+    if (tipo() === 'read') return lanche() ? cues.recoveredCake : cues.recoveredBall
+    return row()[3]
+  },
+  decidir() {
+    const t = tipo()
+    return (
+      t === 'feet' ||
+      (t === 'save' && !s.card) ||
+      (t === 'swap' && !s.change) ||
+      (t === 'rest' && !s.pause)
+    )
+  },
+  leitura: () => tipo() === 'send' && !s.won && cues.listenCard,
+  aoAbrir() {
+    // No envio, a pergunta depende do convite que a criança guardou. Na pausa já escolhida, quem
+    // volta precisa saber o que fazer.
+    if (say === row()[1] || s.pause) say = recado()
+  },
+  comando(k, a) {
+    if (id < 0 || fim || s.won || !['model', 'sample', 'monitor'].includes(k)) return false
+    if (k === 'model') ouvirModelo()
+    else if (k === 'sample') ouvirCombinado(a)
+    else tell(cues.screen)
+    return true
+  },
+  foco(antes) {
+    const t = tipo()
+    if (t === 'swap' && s.change && antes.startsWith('pick:')) return '.partitura button'
+    if (antes === 'pick:rest') return '.opcoes button'
+    if (antes === 'unbox') return '.opcoes button'
+    return t === 'save' && s.card ? '.caixa' : null
+  },
+  demos: [
+    {
+      pecas: ['bell', 'drum'],
+      cenas: [
+        () => fila(stageBg(), '', ''),
+        () => fila(stageBg(), 'drum', ''),
+        () => fila(stageBg(), 'drum', 'bell'),
+      ],
+      passos: [
+        [1, 'Toque em um som. Ele entra na batida!', 1],
+        [0, 'Depois, toque no próximo.', 2],
+      ],
+    },
+    {
+      pecas: ['ball', 'cake'],
+      cenas: [
+        () => fila(lightsArt(true, -1), 'ball', 'cake', 'ball', ''),
+        () => fila(lightsArt(true, -1), 'ball', 'cake', 'ball', 'cake'),
+      ],
+      passos: [[1, 'Olhe a fila e toque no que vem depois!', 1]],
+    },
+    {
+      pecas: ['lamp'],
+      cenas: [() => canvas(house(false, false)), () => canvas(house(false, true))],
+      passos: [[0, 'Toque na figura e veja o que ela faz!', 1]],
+    },
+    {
+      pecas: ['bell'],
+      cenas: [
+        () => canvas(stageBg() + g(220, 105, 1.65, symbol('bell'))),
+        () =>
+          canvas(
+            stageBg() +
+              g(220, 105, 1.65, symbol('bell')) +
+              musicNote(167, 230, 1.4, yellow) +
+              musicNote(420, 208, 1.15, '#80faca'),
+          ),
+      ],
+      passos: [[0, 'Toque na figura. O aparelho faz o som!', 1]],
+    },
+    {
+      pecas: ['down'],
+      cenas: [() => canvas(room(true, 66, false)), () => canvas(room(true, 109, false))],
+      passos: [[0, 'Toque na figura e veja o que muda!', 1]],
+    },
+    {
+      pecas: ['kite'],
+      cenas: [() => canvas(picnic(true, null, false)), () => canvas(picnic(true, 'kite', false))],
+      passos: [[0, 'Toque no desenho. Ele vai para a caixa!', 1]],
+    },
+  ],
 })
-document.addEventListener('click', (e) => {
-  const b = e.target.closest('button[data-go]')
-  if (!b || b.disabled) return
-  keyboard = e.detail === 0
-  const act = b.dataset.go
-  handle(act)
-  if (keyboard && !modal.open && !busy && !['adult', 'close'].includes(act)) {
-    const next =
-      root.querySelector('.actions [data-go="next"]') ||
-      (view === 'map'
-        ? root.querySelector('.node[aria-current=step],.islandPlay')
-        : view === 'finish'
-          ? root.querySelector('.finish button')
-          : view === 'intro'
-            ? root.querySelector('[data-go="play"]')
-            : root.querySelector('.mismatch') ||
-              root.querySelector('[data-go="' + act + '"]:enabled') ||
-              root.querySelector('.inner button:enabled'))
-    if (view === 'game' && !state.correct) {
-      const preferred =
-        act === 'pick:bell' || act === 'pick:drum'
-          ? '.scoreline button'
-          : act === 'pick:rest'
-            ? '.pauseOptions button'
-            : act === 'unbox'
-              ? '.deck button'
-              : act === 'pick:ball' || act === 'pick:cake'
-                ? '.pressBox'
-                : null
-      const button = preferred ? root.querySelector(preferred) : null
-      if (button) return button.focus()
-    }
-    if (next) next.focus()
-  }
-})
-modal.addEventListener('click', (e) => {
-  if (e.target === modal && e.target.getBoundingClientRect().top > e.clientY) modal.close()
-})
+
+/** Nas teclas do computador, a barra de espaço também toca o tambor. */
 document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape' && !saving && !modal.open && view !== 'map') {
-    map()
-    root.querySelector('.node[aria-current=step],.islandPlay')?.focus()
-  }
+  const livre = id >= 0 && !abrindo && !fim && !busy && !pending && !modal.open && !s.won
+  if (e.code !== 'Space' || !livre || !['keys', 'both'].includes(tipo())) return
+  if (e.target.closest('button:not(.monitor)')) return
+  e.preventDefault()
+  if (!e.repeat) act('keys:drum')
 })
-map()
+
+comecar()

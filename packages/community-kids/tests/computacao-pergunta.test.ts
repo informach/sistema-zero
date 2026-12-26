@@ -143,6 +143,7 @@ for (const faixa of FAIXAS)
 
 for (const [faixa, nivel] of [
   ['faisca', 'basico'],
+  ['faisca', 'intermediario'],
   ['explorador', 'basico'],
   ['explorador', 'intermediario'],
   ['explorador', 'avancado'],

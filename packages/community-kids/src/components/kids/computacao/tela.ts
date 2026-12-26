@@ -45,7 +45,9 @@ export const ROSTOS: Partial<Record<Nivel, readonly string[]>> = {
 
 /** Os níveis que já jogam na tela comum (`computacao-comum/tela.js`), com as peças do design system. */
 export const naTelaComum = (nivel: Nivel) =>
-  /^(basico$|inventor-|arquiteto-|visionario-|explorador-|construtor-|realizador-)/.test(nivel)
+  /^((basico|intermediario)$|inventor-|arquiteto-|visionario-|explorador-|construtor-|realizador-)/.test(
+    nivel,
+  )
 
 // Como nos mapas de Matemática, o pai lê os recursos locais. O iframe mantém
 // origem opaca e recebe somente os dados dos jogos e uma porta privada.
