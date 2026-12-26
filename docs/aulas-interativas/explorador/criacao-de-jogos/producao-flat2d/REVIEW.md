@@ -46,7 +46,7 @@ Cada parte foi montada no editor só com os toques que a Helena manda.
 | Erro proposital e conclusão | Parte 2: rodar e ver que o cachorro espera o toque. Parte 3: tocar no pássaro sem programa e nada acontecer |
 | Pergunta, pausa e resposta | 0:28, 1:30 e 2:19, cada uma com 3 s de silêncio antes da resposta |
 | Escolha da criança | Parte 2: a Helena mostra os três sons, deixa a palma e diz que, no jogo dela, a criança escolhe. A palma se repete em "sua vez", com o lembrete "pode ser a palma ou outro som" |
-| Tempo de ver | 1 a 2 s sem fala depois de cada passo, com o resultado na tela. A velocidade da fala não mudou |
+| Ritmo da versão antiga | A espera de 1 a 2 segundos a cada passo deixou a fala fragmentada. Essa montagem foi descartada como referência de ritmo em 26/12. |
 | Vozes, boca e efeitos | Helena e Zappy. O Zappy fala só em 0:05. Uma palma por contato das mãos da Debinha |
 | Cortes, volume e fim | 33 cortes vistos quadro a quadro, emendas de 3 s em 0:49 e 2:09, −18,2 LUFS e pico de −2,5 dBFS |
 | Entrega | MP4 e legenda na pasta `Explorador/Criação de Jogos/02 - Cadê o pássaro`; editável e tomadas no acervo privado |

@@ -2,9 +2,9 @@
 
     python -B scripts/cursos/estudio/receita_cade_passaro.py [123]
 
-A tela, os enquadramentos e os gestos sobre o Estúdio vêm de receita_robo_explorador.py. O que muda é o ritmo: depois
-de cada passo a fala para (o tempo de ver do storyboard), e a mão, o toque e o resultado acontecem nesse silêncio. Por
-isso os instantes saem do Relogio, que soma as pausas de cenas.json às palavras alinhadas (cade-passaro-tempos.json).
+Registro da montagem de 24/12. As falas e a tela atuais exigem novas tomadas e outro alinhamento.
+Para o ritmo das novas aulas, use receita_robo_explorador.py. A mão acompanha a fala e o resultado
+permanece visível até a criança poder observar o que mudou.
 """
 import json
 import re

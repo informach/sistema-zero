@@ -119,14 +119,28 @@ describe('O robô explorador · da narração até o toque no player', () => {
       expect(falaLimpa(l.ancora).trim()).toMatch(/\?$/)
     }
   })
-  test('na vez da criança, cada passo tem o tempo de ver', () => {
-    for (const clipe of clipes) {
+  test('a explicação flui da gaveta ao bloco e há tempo para ver o jogo rodar', () => {
+    for (const clipe of clipes.slice(1)) {
       const vez = clipe.linhas.findIndex((l) => /sua vez/.test(l.ancora))
-      if (vez < 0) continue
-      const passos = clipe.linhas.slice(vez + 1).filter((l) => !/Verificar|planejou/.test(l.ancora))
-      expect(passos.length).toBeGreaterThan(2)
-      const semTempo = passos.filter((l) => !l.poses.some(([, , tempo]) => (tempo ?? 0) >= 1))
-      expect(semTempo.map((l) => l.ancora)).toEqual([])
+      expect(vez).toBeGreaterThan(0)
+      const passos = clipe.linhas.slice(vez + 1)
+      const rodar = passos.filter((l) => l.alvo === 'botao-rodar')
+      expect(rodar.length).toBeGreaterThan(0)
+      for (const l of rodar)
+        expect(l.poses.some(([, , s, junto]) => junto && (s ?? 0) >= 2)).toBe(true)
+      for (const l of clipe.linhas.filter(
+        (l) => l.funcao === 'abrir a gaveta' || l.funcao === 'mostrar o desenho e o nome do bloco',
+      )) {
+        expect(l.poses.some(([, , s]) => s)).toBe(false)
+      }
+      // A espera depende do trajeto. O último desafio tem três testes e o pulo extra.
+      for (const l of passos.filter((l) =>
+        /^Toque no (Começar|Andar|Som)\b|^Toque na seta|^Escolha a seta|^Se quiser, conte/.test(
+          l.ancora,
+        ),
+      )) {
+        expect(l.poses.some(([, , s]) => s)).toBe(false)
+      }
     }
   })
   test('a aula conta as casas em voz alta e escolhe o mesmo número no bloco', () => {

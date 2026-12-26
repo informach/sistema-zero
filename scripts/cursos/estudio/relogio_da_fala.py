@@ -59,6 +59,11 @@ class Relogio:
     def f(self, fala, mais=0., vez=None):
         return round(self.w[self.acha(fala, vez)[1]][2] + mais, 3)
 
+    def proxima(self, fala, mais=0., vez=None):
+        """Fim do destaque visual, já com a respiração natural ou o tempo de ação, se houver."""
+        prox = self.acha(fala, vez)[1] + 1
+        return round((self.w[prox][1] if prox < len(self.w) else self.fim) + mais, 3)
+
     def p(self, fala, mais=.02, vez=None):
         """Quando acaba a pausa que vem depois da frase. Basta o fim da frase que o storyboard marca."""
         fim = self.acha(fala, vez)[1]

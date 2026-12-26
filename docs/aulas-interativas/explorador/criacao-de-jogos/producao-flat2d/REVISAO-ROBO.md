@@ -1,4 +1,16 @@
-# O robô explorador · Revisão independente de 25/12/2026
+# O robô explorador · Montagem de 26/12/2026
+
+A versão de entrega tem “Ritmo revisto” no nome. A voz original da Helena e a participação do Zappy mantêm a mesma velocidade. As cinco partes conservam o roteiro. O tempo passou de 11min05,8s para 8min57,8s.
+
+- A mão chega à gaveta durante a explicação. Na vez da criança, o toque no bloco coincide com o nome e o encaixe acompanha a descrição do desenho. A câmera mostra a seta escolhida antes de ir para o palco.
+- O Dedé contorna a poça um passo por vez. A contagem no jogo acompanha as casas. O menu termina de mostrar as opções antes de destacar o quatro. Mantive a espera nas previsões, nos testes com Rodar e na chegada com palmas e pulo.
+- A orientação da quinta parte sobre a escolha livre do foguete continua valendo com a ressalva descrita abaixo. Na página, a pista começa por uma posição em que o percurso funciona. A fala não cobre todas as casas possíveis.
+- Conferi amostras de imagem das cinco partes, a conversa inicial, as contagens, a explicação do Som, as instruções da vez da criança e as quatro emendas. Não houve ensaio com alunos.
+- A validação de movimento, receitas e conteúdo passou em 108 testes. O gerador conferiu 51 clipes e 1.173 planos dos oito cursos. Para as próximas montagens, use `proxima` para manter o destaque até a próxima frase e `p` apenas onde uma pausa foi escrita.
+- O MP4 de 16.135 quadros tem 206 legendas, áudio de −18,4 LUFS e pico de −2,5 dB. As quatro emendas estão em 71,07, 204,73, 303,33 e 401,70 s. Os silêncios medidos nessas emendas foram 3,10, 3,22, 3,17 e 3,21 s. Reabri o EdAula e os cinco EdSVG. O teste verificou 61 quadros de diálogo do Zappy.
+- No áudio final, com o mesmo limiar de −36 dB, os intervalos de pelo menos um segundo passaram de 111 para 24, incluindo as quatro emendas. Efeitos também interrompem um silêncio, por isso esta é uma medida auxiliar. Para localizar possíveis sequências de fala fragmentada use `scripts/cursos/estudio/conferir_cortes.py`.
+
+## Histórico da versão substituída de 25/12/2026
 
 Revisei o MP4 de 19.974 quadros da montagem concluída em 25/12 às 22h55. A cópia de entrega corresponde ao hash do projeto. Conferi imagens amostradas nas cinco partes, legendas, a entrada do Zappy, o teste da chegada com som e o trecho de envio. Os 61 quadros da participação do Zappy passaram no teste de articulação do pacote reaberto.
 
