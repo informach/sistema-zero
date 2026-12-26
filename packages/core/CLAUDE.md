@@ -1,5 +1,20 @@
 # CLAUDE.md — @sistemazero/core
 
+## O registro Multiplayer versão 2: a troca de motor (`studio/project-multiplayer`, 26/12/2026)
+
+MP-31, recibo `docs/qa/multiplayer/MP-31-TROCA-DE-MOTOR-20261226.md`:
+- `StudioProjectMultiplayerSchema` é a união da versão 1 (como sempre: sem troca, byte a byte igual) e
+  da versão 2 (os mesmos campos e mais `engineSwitch`: `from`, `to` = o `engine` do registro, `ids`
+  com pares `[antes, depois]` de peças, objetos, ações, valores, objetivos, fases, equipes, formas e
+  as quatro vagas, `removed` com o que era do motor antigo e `previous`, a cópia exata do registro
+  anterior). O anterior guardado nunca guarda o anterior dele (um passo de desfazer).
+- `studioProjectMultiplayerIssue` lê as versões 1 e 2; 3 ou mais é formato futuro, também dentro de
+  `engineSwitch.previous`. A versão do mapa (`engineSwitch.version`) é própria.
+- O esquema confere a forma e a coerência entre motores (mesma linguagem, `to` igual ao motor, o
+  anterior no motor `from`, ids sem repetir, vagas sem mudar). A correspondência do mapa com as
+  regras fica no Estúdio (`assertMultiplayerRecord`), que tem o validador das regras.
+- Mudar este arquivo muda o perfil de validação do studio-runtime (regenerar).
+
 ## Jogo hospedado e artefato da sala: `multiplayer/hosted-play` e `studio/artifact-authorization` (24/12/2026)
 
 Contratos da MP-26 e da MP-27, pela recomendação aprovada de antemão pela dona (lista no recibo
