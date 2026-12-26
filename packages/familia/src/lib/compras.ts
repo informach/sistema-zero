@@ -92,10 +92,13 @@ export function primeiroCicloEmConferencia(
   )
 }
 
-export function podeIncluirExtra(sub: AssinaturaNaTela | null): boolean {
+/** A compra anual à vista não gera uma recorrência. A seção ainda exige gestão da
+ * cobrança e o Funil valida o contrato da casa, o pagador e o limite antes de cotar. */
+export function podeIncluirExtra(sub: AssinaturaNaTela | null, lotado?: boolean): boolean {
+  if (lotado === false) return false
+  if (!sub?.daFamilia) return lotado === true
   return Boolean(
-    sub?.daFamilia &&
-      sub.status === 'ACTIVE' &&
+    sub.status === 'ACTIVE' &&
       !sub.cancelRequestedAt &&
       sub.podeTrocarCartao &&
       !primeiroCicloEmConferencia(sub),

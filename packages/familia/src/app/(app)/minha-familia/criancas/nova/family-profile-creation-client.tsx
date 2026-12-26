@@ -27,6 +27,7 @@ import { apiGet } from '@/lib/api'
 import { confirmarHref } from '@/lib/confirmar'
 import { FAMILIA_ROUTES } from '@/lib/familia-routes'
 import { PRECO_DA_CRIANCA_EXTRA } from '@/lib/minha-familia'
+import { pacoteLotado, resumirVagas } from '@/lib/vagas-do-pacote'
 import { PRIMARY_ACTION, SECONDARY_ACTION } from '../../_components/parent-actions'
 import { childHref, FAMILY_PLANS_HREF, PARENT_SUPPORT_HREF } from '../../parent-routes'
 import { GuardianFeedback, guardianErrorCode } from '../../responsaveis/guardian-ui'
@@ -502,6 +503,8 @@ export function FamilyProfileWorkspace({
   const escolhida = sources.find(
     (item) => sourceKey(item.source) === source && item.allocated < item.profileCapacity,
   )
+  const saldo = family && loadedFamilyId === family.familyId ? resumirVagas(sources) : null
+  const semVagaNoPacote = saldo?.kind === 'pacote' && pacoteLotado(saldo)
   const vagaPronta = Boolean(escolhida) && !sourcesLoading && !sourcesError
   const ready =
     Boolean(family && terms?.guardianship && terms.ageDeclaration) &&
@@ -698,6 +701,44 @@ export function FamilyProfileWorkspace({
             <p className="text-muted-foreground">
               A criação de perfil por fonte ainda não foi aberta pela equipe. Tente mais tarde.
             </p>
+          </CartaoDaNovaCrianca>
+        </div>
+      ) : family &&
+        families.length === 1 &&
+        passo === 1 &&
+        !name &&
+        !nickname &&
+        !birthDate &&
+        !sourcesError &&
+        loadedFamilyId !== family.familyId ? (
+        <p role="status">Conferindo as vagas da sua família…</p>
+      ) : family && families.length === 1 && passo === 1 && semVagaNoPacote ? (
+        <div className="max-w-3xl">
+          <CartaoDaNovaCrianca titulo="Todas as vagas do pacote estão em uso">
+            <p>
+              Antes de preencher os dados da criança, confira as vagas. Quem paga o pacote pode
+              consultar as opções para incluir uma criança extra em Compras.
+            </p>
+            <Link href={FAMILIA_ROUTES.compras} prefetch={false} className="sz-btn self-start">
+              Ver vagas e compras
+            </Link>
+            <p>
+              Se a escola enviou um bilhete, use o código para aproveitar a vaga da escola sem
+              alterar o pacote da família.
+            </p>
+            <Link href="/bilhete" prefetch={false} className="sz-btn-outline self-start">
+              Usar o código da escola
+            </Link>
+            <button
+              type="button"
+              className="sz-btn-quiet self-start"
+              onClick={() => void refreshSources(family.familyId)}
+            >
+              Atualizar acessos disponíveis
+            </button>
+            <Link href="/minha-familia" prefetch={false} className="sz-link self-start">
+              Voltar para Minha família
+            </Link>
           </CartaoDaNovaCrianca>
         </div>
       ) : (
@@ -943,11 +984,11 @@ export function FamilyProfileWorkspace({
                         </span>
                       </span>
                       <Link
-                        href={FAMILY_PLANS_HREF}
+                        href={semVagaNoPacote ? FAMILIA_ROUTES.compras : FAMILY_PLANS_HREF}
                         prefetch={false}
                         className="sz-btn-outline min-h-11 px-4 text-[0.85rem]"
                       >
-                        Ver o pacote
+                        {semVagaNoPacote ? 'Ver vagas e compras' : 'Ver o pacote'}
                       </Link>
                     </li>
                   ) : null}
