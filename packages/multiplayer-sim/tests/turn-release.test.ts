@@ -6,14 +6,14 @@
  * a mesma entrada neutra que a soltura mandaria nas entidades de quem perdeu a vez.
  */
 import { expect, test } from 'bun:test'
-import { createSimulation, type Simulation } from '../src/session'
+import { createSimulation, type SimulationSession as Simulation } from '../src/session'
 import { load2dFixture } from './fixtures/replay-2d'
 import turtle from './fixtures/rules/turtle.json'
 
 const TURN = 30
 
 function turnRules() {
-  const rules = structuredClone(turtle) as typeof turtle & {
+  const rules = structuredClone(turtle) as unknown as {
     mode: string
     enabledModes: string[]
     phases: { mode: string; turnDurationTicks: number | null }[]

@@ -6,7 +6,7 @@
  */
 import { expect, test } from 'bun:test'
 import { validateRules } from '@sistemazero/core/multiplayer'
-import { createSimulation, type Simulation } from '../src/session'
+import { createSimulation, type SimulationSession as Simulation } from '../src/session'
 import { load2dFixture } from './fixtures/replay-2d'
 
 const HALF = [12 / 16 / 2, 15 / 16 / 2] as const
