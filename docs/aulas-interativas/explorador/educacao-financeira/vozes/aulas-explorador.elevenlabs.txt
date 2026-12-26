@@ -232,11 +232,11 @@ São dois depósitos de duas fichas. Com uma pausa, Dedé chega às seis na terc
 
 Metade é uma de duas partes iguais. De um lado, Grupo azul. Do outro, Grupo verde.
 
-Duas no azul ou Duas no verde ou Uma de cada lado.
+Chegaram duas fichas. Duas no azul, duas no verde ou uma de cada lado?
 
-Divida as fichas em duas partes iguais.
+Toque nas fichas para passar do azul para o verde. Deixe os grupos iguais.
 
-Uma para a azul, uma para a verde, e de novo.
+Passe uma ficha por vez do grupo maior para o menor.
 
 Cada grupo precisa crescer igual.
 
@@ -252,7 +252,7 @@ Agora são cinco em cada lado. A metade de oito é quatro, e a metade de dez é 
 
 Antes eram 10 fichas. Na oferta, o brinquedo custa 8. De um lado, Preço a pagar. Do outro, Desconto.
 
-5 fichas ou 2 fichas ou 8 fichas.
+Metade de desconto sobre dez. Você paga cinco fichas, duas fichas ou oito fichas?
 
 Passe para o desconto só o que a loja tirou.
 

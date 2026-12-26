@@ -257,7 +257,7 @@ AULAS = {
         elenco=['helena', 'debinha-crianca', 'dede-crianca', 'zappy'], cenario='mesa-gincana',
         objetos=['ficha', 'cartao-azul-circulo', 'cartao-verde-triangulo'],
         linhas=[
-            L('Debinha e Dedé vão dividir oito fichas da gincana da Vila', 'conjunto', 'Mesa da gincana: oito fichas em fila no meio; à esquerda o cartão azul com um círculo, à direita o cartão verde com um triângulo. Debinha de um lado, Dedé do outro, os dois de colete de gincana.', 'Helena `apresentar`; Debinha e Dedé `curiosa`', 'mesa', 'situar', 'cena', 'aparecer', pose='apresentar'),
+            L('Debinha e Dedé vão dividir oito fichas da gincana da Vila', 'conjunto', 'Mesa da gincana: oito fichas em fila no meio; à esquerda o cartão azul com um círculo, à direita o cartão verde com um triângulo. Debinha e Dedé apresentam os grupos.', 'Helena `apresentar`; Debinha e Dedé `curiosa`', 'mesa', 'situar', 'cena', 'aparecer', pose='apresentar'),
             L('Como dá para dividir sem errar?', 'superior', 'Fichas paradas no meio da mesa. **Pausa de 3 s.**', 'Helena `escuta`', 'tudo', 'participação: propor', 'ficha', 'lugar vazio pulsando', pose='escuta', pausa=3, plano_alvo='mesa'),
             L('Um jeito bom é dar uma ficha para cada lado', 'superior', 'As fichas vão uma para cada lado, alternando; as de lados opostos ficam alinhadas em pares.', 'Helena sai do quadro', 'cartões', 'repartir', 'ficha', 'separar e juntar', plano_alvo='mesa'),
             L('Pronto, quatro de cada lado', 'superior', 'Cada grupo acende ficha por ficha.', 'sem personagem no quadro', 'pares', 'conferir', 'ficha', 'contar', plano_alvo='mesa'),
@@ -266,7 +266,7 @@ AULAS = {
             L('depende de quantas fichas tem no todo', 'superior', 'Um contorno envolve os dois grupos juntos, o todo.', 'Helena `pensar`, expressão `atencao`', 'grupos', 'o todo decide', 'ficha', 'contorno progressivo', pose='pensar', plano_alvo='mesa'),
             L('Olha esta outra mesa, com seis fichas', 'superior', 'Corte para outra mesa: seis fichas em fila no meio e os dois cartões, azul com círculo e verde com triângulo.', 'Dedé `apresentar`; Debinha `apontar-d`', 'cartões', 'outro todo', 'ficha', 'aparecer', plano_alvo='mesa'),
             L('Mostre nos dedos.', 'superior', 'As seis fichas em fila, sem se separar. **Pausa de 4 s.**', 'Helena `escuta`, expressão `curiosa`; Debinha e Dedé pensam junto, de mãos fechadas na frente: os dedos só abrem na resposta', 'tudo', 'brincar: mostrar a metade nos dedos', 'ficha', 'lugar vazio pulsando', pose='escuta', pausa=4, plano_alvo='mesa', junto='pensar'),
-            L('Três para cada lado', 'superior', 'As fichas vão uma para cada lado, e cada grupo de três acende.', 'Helena `contar-dedos`, expressão `satisfeita`; Debinha e Dedé `comemorar`', 'cartões', 'conferir', 'ficha', 'separar e juntar', pose='contar-dedos', plano_alvo='mesa'),
+            L('Três para cada lado', 'superior', 'As fichas vão uma para cada lado, e cada grupo de três acende.', 'Helena e as crianças mostram três dedos depois da pausa', 'cartões', 'conferir', 'ficha', 'separar e juntar', pose='contar-dedos', plano_alvo='mesa'),
         ],
         termina='A mesa das seis fichas com três de cada lado, cada grupo junto do seu cartão.'),
     K + 'a05-p02': dict(
@@ -282,9 +282,9 @@ AULAS = {
             L('Duas fichas!', 'superior', 'As dez fichas do preço de antes aparecem em duas fileiras de cinco.', 'Helena `contar-dedos`, expressão `satisfeita`', 'etiquetas', 'conferir', 'ficha', 'aparecer', pose='contar-dedos', plano_alvo='fichas'),
             L('A gente separa oito de um lado', 'superior', 'Oito fichas deslizam para a área do que Dedé paga, uma fileira por vez; as outras ficam na área do desconto, marcada por uma tesourinha.', 'Helena sai do quadro', 'etiquetas', 'separar', 'ficha', 'separar e juntar', plano_alvo='fichas'),
             L('um é o que você paga, e o outro é o que sai do preço', 'superior', 'A área do que se paga acende, depois a área do desconto.', 'Helena volta, `apontar-e` e depois `apontar-d`', 'fichas', 'nomear os dois grupos', 'area-desconto-tesoura', 'comparar lado a lado', pose='apontar-d', plano_alvo='fichas'),
-            L('Agora é a sua vez!', 'conjunto', 'As dez fichas voltam a ficar juntas, com as duas áreas vazias ao lado do carrinho.', 'Helena `apresentar`, expressão `satisfeita`, olhando para a câmera', 'tudo', 'passar a vez', 'ficha', 'troca de estado', pose='apresentar'),
+            L('Agora é a sua vez!', 'conjunto', 'Primeiro as oito fichas no azul. Mostrar uma indo ao verde, o botão Conferir e as duas extras. Depois, as dez fichas ficam no Preço a pagar. Destacar Desconto e voltar às dez fichas para a outra oferta.', 'Helena `apresentar`, expressão `satisfeita`, olhando para a câmera', 'tudo', 'passar a vez', 'ficha', 'troca de estado', pose='apresentar'),
         ],
-        termina='Dez fichas juntas ao lado do carrinho, com as duas áreas vazias.'),
+        termina='Dez fichas do preço original e o carrinho, sem adiantar a metade.'),
     }),
 6: dict(
     objetivo='Ler o sinal de por cento como uma parte de cem, ligar 100%, 50% e 25% ao painel e achar 10% de um preço.',

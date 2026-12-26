@@ -1714,7 +1714,7 @@
           "ancora": "Debinha e Dedé vão dividir oito fichas da gincana da Vila",
           "alvo": "cena",
           "mecanismo": "aparecer",
-          "detalhe": "Mesa da gincana: oito fichas em fila no meio; à esquerda o cartão azul com um círculo, à direita o cartão verde com um triângulo. Debinha de um lado, Dedé do outro, os dois de colete de gincana."
+          "detalhe": "Mesa da gincana: oito fichas em fila no meio; à esquerda o cartão azul com um círculo, à direita o cartão verde com um triângulo. Debinha e Dedé apresentam os grupos."
         },
         {
           "ancora": "Debinha e Dedé vão dividir oito fichas da gincana da Vila",
@@ -1848,19 +1848,7 @@
           "ancora": "Três para cada lado",
           "alvo": "helena",
           "pose": "contar-dedos",
-          "expressao": "satisfeita"
-        },
-        {
-          "ancora": "Três para cada lado",
-          "alvo": "debinha-crianca",
-          "pose": "comemorar",
-          "expressao": "satisfeita"
-        },
-        {
-          "ancora": "Três para cada lado",
-          "alvo": "dede-crianca",
-          "pose": "comemorar",
-          "expressao": "satisfeita"
+          "expressao": "atencao"
         }
       ],
       "terminaEm": "A mesa das seis fichas com três de cada lado, cada grupo junto do seu cartão."
@@ -1868,7 +1856,7 @@
     {
       "clipe": "olitef-explorador-fundamentos-a05-p02",
       "aula": 5,
-      "duracaoEstimadaS": 63,
+      "duracaoEstimadaS": 85,
       "elenco": ["helena", "dede-crianca"],
       "cenario": "vitrine-brinquedos",
       "objetos": [
@@ -2020,7 +2008,7 @@
           "ancora": "Agora é a sua vez!",
           "alvo": "ficha",
           "mecanismo": "troca de estado",
-          "detalhe": "As dez fichas voltam a ficar juntas, com as duas áreas vazias ao lado do carrinho."
+          "detalhe": "Primeiro as oito fichas no azul. Mostrar uma indo ao verde, o botão Conferir e as duas extras. Depois, as dez fichas ficam no Preço a pagar. Destacar Desconto e voltar às dez fichas para a outra oferta."
         },
         {
           "ancora": "Agora é a sua vez!",
@@ -2029,7 +2017,7 @@
           "expressao": "satisfeita"
         }
       ],
-      "terminaEm": "Dez fichas juntas ao lado do carrinho, com as duas áreas vazias."
+      "terminaEm": "Dez fichas do preço original e o carrinho, sem adiantar a metade."
     },
     {
       "clipe": "olitef-explorador-fundamentos-a06-p01",

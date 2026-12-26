@@ -9,7 +9,12 @@ const par = z.tuple([xshortText, xshortText]).readonly()
 const linha = z.array(xshortText).min(3).max(4).readonly()
 const figura = z.string().regex(/^[a-zA-Z]{1,30}$/)
 const painel = z.discriminatedUnion('tipo', [
-  z.strictObject({ tipo: z.literal('moedas'), total: xint(2, 10), lados: par }),
+  z.strictObject({
+    tipo: z.literal('moedas'),
+    total: xint(2, 10),
+    lados: par,
+    mudanca: z.strictObject({ consulta: xshortText, figura }).optional(),
+  }),
   z.strictObject({
     tipo: z.literal('pares'),
     itens: z.array(xshortText).min(2).max(4).refine(xunique).readonly(),
