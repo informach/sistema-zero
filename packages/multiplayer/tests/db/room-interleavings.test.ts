@@ -64,7 +64,10 @@ const WORLDS_PER_RIG = 4
 const rigs: MultiplayerRig[] = []
 beforeAll(async () => {
   if (!process.env.MP_TEST_DATABASE_URL) return
-  for (let n = 0; n < RIGS; n++) rigs.push(await createMultiplayerRig())
+  // A trava de capacidade vale para o banco inteiro. Sem isolar os rigs, 24 mundos
+  // independentes disputavam a mesma trava e causavam timeout (55P03) no CI.
+  // Cada banco mantém quatro mundos em paralelo e a mesma concorrência dentro de cada fase.
+  for (let n = 0; n < RIGS; n++) rigs.push(await createMultiplayerRig({ isolatedDatabase: true }))
 }, 120_000)
 afterAll(async () => {
   await Promise.all(rigs.splice(0).map((rig) => rig.dispose()))
