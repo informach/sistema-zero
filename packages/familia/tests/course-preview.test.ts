@@ -1,8 +1,19 @@
 import { expect, test } from 'bun:test'
+import { readdirSync } from 'node:fs'
 import { FAMILY_STANDALONE_COURSES } from '@sistemazero/core/course/family-standalone-courses'
 import { loginMetadata, presentFamilyCourse, publicCourseCover } from '../src/lib/course-preview'
 
 const origin = 'https://familia.example.test'
+test('a pasta pública contém somente as capas das ofertas avulsas', () => {
+  const files = readdirSync(new URL('../public/marca/cursos/', import.meta.url), {
+    withFileTypes: true,
+  })
+  expect(files.every((entry) => entry.isFile())).toBe(true)
+  expect(files.map((entry) => entry.name).sort()).toEqual(
+    FAMILY_STANDALONE_COURSES.map(({ slug }) => `${slug}.jpg`).sort(),
+  )
+})
+
 test('cada link de curso usa sua capa pública, sem expor dados da sessão', async () => {
   for (const course of FAMILY_STANDALONE_COURSES) {
     const meta = loginMetadata(`/cursos/${course.slug}`, origin)
