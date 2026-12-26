@@ -115,11 +115,10 @@ export function WelcomeClient({
   const [nickname, setNickname] = useState(identity?.nickname ?? '')
   // A ordem do Set é a ordem em que a pessoa marcou; volta como o Auth guardou (lote 6).
   const [purposes, setPurposes] = useState<ReadonlySet<FamilyWelcomePurpose>>(() =>
-    identity?.welcomePurposes
-      ? new Set(identity.welcomePurposes)
-      : purposesForWelcomeAudience(identity?.welcomeAudience ?? null),
+    purposesForWelcomeAudience(identity?.welcomeAudience ?? null, identity?.welcomePurposes),
   )
-  const audience = welcomeAudienceForPurposes(purposes)
+  const [later, setLater] = useState(identity?.welcomeAudience === 'child_later')
+  const audience = welcomeAudienceForPurposes(purposes, later ? 'child_later' : null)
   function toggle(value: FamilyWelcomePurpose) {
     setPurposes((current) => {
       const next = new Set(current)
@@ -248,17 +247,18 @@ export function WelcomeClient({
       aria-labelledby={`${ids}-title`}
     >
       <div className="flex flex-col gap-2">
-        <span className="sz-kicker">Primeiro acesso</span>
+        <span className="sz-kicker">
+          {identity?.nickname ? 'Suas preferências' : 'Primeiro acesso'}
+        </span>
         <h1 id={`${ids}-title`} className="sz-h1">
-          Boas-vindas!
+          {identity?.nickname ? 'Seu Início' : 'Boas-vindas!'}
         </h1>
         <p className="sz-lead m-0">Três coisas e a sua área fica do seu jeito.</p>
       </div>
 
       <Passo numero={1} titulo="Como você se chama" tituloId={`${ids}-voce`}>
         <p className="m-0 text-muted-foreground text-xs">
-          Seu nome completo fica guardado e só aparece no certificado. Na comunidade, aparece o
-          apelido.
+          Use o nome que deve aparecer no certificado. Na comunidade, aparece o apelido.
         </p>
         <div className="grid gap-4 sm:grid-cols-2">
           <Field id={`${ids}-firstName`} label="Nome" error={errors.firstName}>
@@ -341,7 +341,8 @@ export function WelcomeClient({
         grupo
       >
         <p id={`${ids}-proposito-dica`} className="m-0 text-muted-foreground text-xs">
-          Marque quantas quiser. O seu Início começa pelo que você escolher.
+          Marque quantas quiser. Você pode estudar sem cadastrar uma criança e mudar de ideia
+          depois.
         </p>
         <div className="grid gap-3.5 md:grid-cols-3">
           {PURPOSES.map(({ value, icon: Icon, label, text, parte }) => {
@@ -387,6 +388,26 @@ export function WelcomeClient({
             )
           })}
         </div>
+        {purposes.has('acompanhar') ? (
+          <fieldset className="grid gap-1">
+            <legend className="font-bold">Quando quer cadastrar a criança?</legend>
+            {([false, true] as const).map((depois) => (
+              <label
+                key={String(depois)}
+                className="flex min-h-11 cursor-pointer items-center gap-3"
+              >
+                <input
+                  type="radio"
+                  name={`${ids}-quando`}
+                  checked={later === depois}
+                  disabled={busy}
+                  onChange={() => setLater(depois)}
+                />
+                {depois ? 'Mais tarde, quero começar por mim' : 'Agora'}
+              </label>
+            ))}
+          </fieldset>
+        ) : null}
       </Passo>
 
       <Passo numero={3} titulo="Como você prefere usar" tituloId={`${ids}-uso`}>
@@ -411,9 +432,11 @@ export function WelcomeClient({
         ) : null}
         <div className="flex flex-wrap items-center justify-between gap-3">
           <p className="m-0 min-w-0 flex-[1_1_20rem] text-muted-foreground text-xs">
-            {purposes.has('acompanhar') && !returnTo
-              ? 'Como você marcou “Acompanhar uma criança”, o próximo passo é cadastrar o perfil dela.'
-              : null}
+            {audience === 'child_later'
+              ? 'Você pode cadastrar a criança depois, em Minha família.'
+              : audience === 'me_and_child_now' && !returnTo
+                ? 'Como você marcou “Acompanhar uma criança”, o próximo passo é cadastrar o perfil dela.'
+                : null}
           </p>
           <button
             type="submit"
@@ -421,7 +444,7 @@ export function WelcomeClient({
             aria-busy={busy || undefined}
             className="sz-btn min-h-[3rem] px-7 text-[1.05rem] max-sm:w-full"
           >
-            Começar
+            {identity?.nickname ? 'Salvar alterações' : 'Começar'}
           </button>
         </div>
       </div>
@@ -446,7 +469,7 @@ function Passo({
 }) {
   const conteudo = (
     <>
-      <h2 id={tituloId} className="sz-h2">
+      <h2 id={tituloId} className="sz-h2 max-sm:pl-12">
         <span className="sr-only">Passo {numero}: </span>
         {titulo}
       </h2>
@@ -456,11 +479,11 @@ function Passo({
   return (
     <section
       aria-labelledby={tituloId}
-      className="sz-card grid grid-cols-[2.2rem_minmax(0,1fr)] gap-3.5 p-5 sm:grid-cols-[2.45rem_minmax(0,1fr)] sm:gap-5 sm:p-7"
+      className="sz-card relative grid grid-cols-[minmax(0,1fr)] gap-3.5 p-4 sm:grid-cols-[2.45rem_minmax(0,1fr)] sm:gap-5 sm:p-7"
     >
       <span
         aria-hidden="true"
-        className="grid size-9 place-items-center rounded-full bg-(--parte-conta) font-black text-(--pen-cartao) sm:size-10"
+        className="grid size-9 place-items-center rounded-full bg-(--parte-conta) max-sm:absolute max-sm:top-4 max-sm:left-4 font-black text-(--pen-cartao) sm:size-10"
       >
         {numero}
       </span>

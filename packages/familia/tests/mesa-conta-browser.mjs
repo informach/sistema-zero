@@ -461,7 +461,7 @@ await runFamiliaComponentBrowser(
               .first()
               .waitFor()
           await main.getByRole('button', { name: 'Ver detalhes' }).first().waitFor()
-          for (const filtro of ['Tudo', 'Assinatura', 'Cursos', 'Bibliotecas'])
+          for (const filtro of ['Tudo', 'Assinatura', 'Cursos'])
             await main.getByRole('button', { name: filtro, exact: true }).waitFor()
           assert.equal(pedidos.at(-1), '?limit=20&offset=0&scope=family')
         }

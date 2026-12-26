@@ -20,8 +20,8 @@ describe('acesso infantil por aparelho nos templates (10/10/2026)', () => {
   test('a preparação usa os rótulos reais e cobre a conta que nasce sem perfil', () => {
     for (const label of [
       'Minha família',
-      'Adicionar filho(a)',
-      'Acesso nos aparelhos',
+      'Adicionar uma criança',
+      'Limites e aparelhos',
       'Autorizar aparelho',
       'Gerar código',
       'Eu sou criador(a)',
@@ -46,7 +46,7 @@ describe('acesso infantil por aparelho nos templates (10/10/2026)', () => {
     expect(transition).toContain("variables: ['nome', 'link']")
     for (const text of [
       'sem usar a sua senha',
-      'Acesso nos aparelhos',
+      'Limites e aparelhos',
       'Autorizar aparelho',
       'Gerar código',
       'O Família mostra um código',
@@ -88,7 +88,7 @@ describe('acesso infantil por aparelho nos templates (10/10/2026)', () => {
       "key: 'challenge-not-started'",
       "key: 'challenge-day-one-complete'",
     )
-    expect(notStarted).toContain('Acesso nos aparelhos')
+    expect(notStarted).toContain('Limites e aparelhos')
     expect(notStarted).toContain("ctaButton('Abrir Minha família'")
   })
 

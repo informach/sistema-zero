@@ -52,7 +52,7 @@
 
 Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento 1 é o caso em que o vídeo 2 para; o momento 2 é um caso novo. O vídeo não mostra a resposta de nenhum dos dois.
 
-1. **Como no vídeo:** Leve o pino até o 340. Rever: “No vídeo: primeiro os saltos grandes, depois os pequenos.”
+1. **Como no vídeo:** Use as setas de 100 e de 10 para levar o pino até 340. Rever: “No vídeo: primeiro os saltos grandes, depois os pequenos.”
 2. **Agora outro caso:** Leve o pino até a bandeira. Conte os saltos. Rever: “No vídeo: os saltos contam o número.”
 3. **Agora um desafio:** Faça 45 mais 19 na reta. Dica: salte 20 e volte 1. Rever: “No vídeo: quarenta e cinco mais dezenove: salto vinte e volto um.”
 

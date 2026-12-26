@@ -5,7 +5,8 @@ import { studyCoursesOf } from '@sistemazero/member-shell/lib/course-view'
 import type { Metadata } from 'next'
 import { redirect } from 'next/navigation'
 import { PackageLockView } from '@/components/familia/package/package-lock-view'
-import { assinarHref, cursoHref, FAMILIA_ROUTES } from '@/lib/familia-routes'
+import { assinarHref, FAMILIA_ROUTES } from '@/lib/familia-routes'
+import { withParentCourses } from '@/lib/learn-shelves'
 import {
   courseBackLink,
   creditCourseNames,
@@ -24,6 +25,7 @@ import {
   listCatalog,
   listMyCourses,
   listParentCatalog,
+  listParentCourses,
 } from '@/server/members'
 import { shell } from '@/server/shell-context'
 
@@ -65,17 +67,19 @@ export default async function PackageLockPage({
   searchParams: Promise<{ curso?: string; ferramenta?: string; de?: string }>
 }) {
   const origin = readPackageLockOrigin(await searchParams)
-  const [catalog, parentCatalog, mine, credits, mural, tools, adults] = await Promise.all([
-    origin.kind === 'course' ? listCatalog().catch(() => null) : null,
-    // O curso para pais (catálogo Kids, `learner: parents`) também leva ao pacote.
-    origin.kind === 'course' ? listParentCatalog().catch(() => null) : null,
-    listMyCourses().catch(() => null),
-    readOwnCourseCredits(),
-    shell.hub.getSpaceReadonly(CREATOR_SHOWCASE_SLUGS.adult).catch(() => null),
-    origin.kind === 'tool' ? getCreativeToolsState() : null,
-    // "para você e para Rafael": o outro adulto, só no texto do cadeado de um curso.
-    origin.kind === 'course' ? readFamilyAdults() : null,
-  ])
+  const [catalog, parentCatalog, mine, parentMine, credits, mural, tools, adults] =
+    await Promise.all([
+      origin.kind === 'course' ? listCatalog().catch(() => null) : null,
+      // O curso para pais (catálogo Kids, `learner: parents`) também leva ao pacote.
+      origin.kind === 'course' ? listParentCatalog().catch(() => null) : null,
+      listMyCourses().catch(() => null),
+      listParentCourses().catch(() => null),
+      readOwnCourseCredits(),
+      shell.hub.getSpaceReadonly(CREATOR_SHOWCASE_SLUGS.adult).catch(() => null),
+      origin.kind === 'tool' ? getCreativeToolsState() : null,
+      // "para você e para Rafael": o outro adulto, só no texto do cadeado de um curso.
+      origin.kind === 'course' ? readFamilyAdults() : null,
+    ])
 
   const findIn = (read: typeof catalog) =>
     origin.kind === 'course' && read?.status === 200 && Array.isArray(read.body?.courses)
@@ -116,13 +120,13 @@ export default async function PackageLockPage({
     redirect(FAMILIA_ROUTES.criar)
   if (origin.kind === 'mural' && muralOpen(mural)) redirect(FAMILIA_ROUTES.mural)
 
-  const myCourses = mine?.status === 200 ? studyCoursesOf(mine.body) : null
-  // "Voltar ao curso" (prancha `Pacote`): quem chegou pelo cadeado de um curso volta a ele.
-  const back =
-    origin.kind === 'course' && course
-      ? { href: cursoHref(course.courseSlug), label: 'Voltar ao curso' }
-      : courseBackLink(myCourses)
-  const ownsCourse = (myCourses ?? []).some((entry) => entry.accessReason === 'direct-purchase')
+  const myCourses = withParentCourses(
+    mine?.status === 200 ? (studyCoursesOf(mine.body) ?? []) : [],
+    parentMine?.status === 200 ? (studyCoursesOf(parentMine.body) ?? []) : [],
+  )
+  // O curso da origem está trancado. Voltar a ele causava um 404 ou outro cadeado.
+  const back = courseBackLink(myCourses)
+  const ownsCourse = myCourses.some((entry) => entry.accessReason === 'direct-purchase')
 
   return (
     <PackageLockView

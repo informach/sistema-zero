@@ -126,14 +126,14 @@ describe('a frase-resumo do Início', () => {
         children: [],
         course: { hasNextLesson: false, courseCount: 2 },
       }),
-    ).toBe('Escolha um curso para continuar de onde parou.')
+    ).toBe('Escolha um dos seus cursos para começar.')
     expect(
       homeSummary({
         decisions: null,
         children: [],
         course: { hasNextLesson: false, courseCount: 0 },
       }),
-    ).toBe('Assim que sua compra for confirmada, seus cursos aparecem aqui.')
+    ).toBe('Encontre cursos para estudar no seu ritmo em Aprender.')
   })
 })
 

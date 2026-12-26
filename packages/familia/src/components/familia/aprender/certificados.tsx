@@ -147,7 +147,7 @@ export function Certificados({ dados }: { dados: CertificadosDados }) {
   const certificados = lista.state === 'ok' ? lista.value.certificates : []
   const previa = certificadoDaPrevia(certificados, escolhido)
   return (
-    <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,31rem)]">
+    <div className="grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_minmax(0,31rem)]">
       <section
         aria-labelledby="certificados-lista"
         className="sz-card flex min-w-0 flex-col gap-3 p-5 max-md:p-4"
@@ -176,7 +176,7 @@ export function Certificados({ dados }: { dados: CertificadosDados }) {
                 nivel="p"
                 icone={Star}
                 titulo="Nenhum certificado ainda."
-                texto="Cada curso concluído gera um certificado aqui."
+                texto="Os certificados dos cursos concluídos aparecem aqui."
                 acao={{ rotulo: 'Ver os cursos', href: FAMILIA_ROUTES.aprender }}
               />
             ) : (

@@ -184,7 +184,7 @@ describe.skipIf(!url)('ingresso da oficina no PostgreSQL real', () => {
     }
     const subscribe = createAccountSubscribe({
       family: stages.family,
-      catalog: { offerId: unused, quote: unused, libraryOffer: unused, libraryOffers: unused },
+      catalog: { offerId: unused, quote: unused },
       orders: service,
       workshopHolds,
       enabled: true,

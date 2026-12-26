@@ -111,7 +111,7 @@ export class SendCourseRemindersService {
     const familia = this.opts.adultAppUrl?.replace(/\/+$/, '')
     if (adult)
       return familia
-        ? `${familia}/cursos`
+        ? `${familia}/cursos/${encodeURIComponent(candidate.courseRef)}`
         : accessEndedLink(this.opts.funnelUrl, candidate.audience, 'curso-concluido')
     if (!familia && !this.opts.kidsAppUrl)
       return accessEndedLink(this.opts.funnelUrl, candidate.audience, 'curso-concluido')

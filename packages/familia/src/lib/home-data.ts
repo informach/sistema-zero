@@ -2,7 +2,10 @@ import type { AgeBand } from '@sistemazero/core/age-bands'
 import type { LearnerTracksView } from '@sistemazero/core/band-tracks'
 import type { ParentDashboard } from '@sistemazero/core/family-identity/parent-dashboard'
 import type { ParentGames } from '@sistemazero/core/family-identity/parent-games'
-import type { FamilyWelcomeAudience } from '@sistemazero/core/family-membership/nickname'
+import type {
+  FamilyWelcomeAudience,
+  FamilyWelcomePurpose,
+} from '@sistemazero/core/family-membership/nickname'
 import type { SchoolFamilyChildView } from '@sistemazero/core/institutions'
 import type { ParentLessonNotes } from '@sistemazero/core/learning/lesson-learner-notes'
 import type { LiveCatalogView } from '@sistemazero/core/live'
@@ -167,6 +170,9 @@ export interface HomeData {
    * Auth ou sem resposta: a linha sai.
    */
   boasVindas: FamilyWelcomeAudience | null
+  propositos?: readonly FamilyWelcomePurpose[]
+  diretorioFalhou?: boolean
+  cursosParaPaisFalharam?: boolean
   /** Sem criança: a última criação do Estúdio ("Seu jogo em andamento"). `null` com criança. */
   criacao: Read<HomeCreation | null> | null
   /** Sem criança: "No Mural", os jogos novos de adultos. `null` com criança. */

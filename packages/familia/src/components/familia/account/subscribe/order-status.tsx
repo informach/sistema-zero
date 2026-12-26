@@ -17,7 +17,7 @@ import {
 } from '@/lib/family-subscribe'
 
 /**
- * O andamento do pedido da assinatura (ou da biblioteca avulsa, `kind="library"`): a fase (Pix a pagar, em andamento, liberando, liberada,
+ * O andamento do pedido pela conta: a fase (Pix a pagar, em andamento, liberando, liberada,
  * em conferência, recusado, encerrado), o Pix com QR Code e copia e cola enquanto estiver aberto,
  * os valores (com o crédito do curso) e cada parte do pacote com o período, quando já liberada.
  */
@@ -146,18 +146,21 @@ export function OrderStatus({
         ) : null}
         {phase === 'done' ? (
           <>
-            {kind === 'library' ? (
-              <Link className="sz-btn" href={FAMILIA_ROUTES.bibliotecas}>
-                Ir para as bibliotecas
-              </Link>
-            ) : kind === 'workshop' || kind === 'workshop-group' ? (
+            {kind === 'workshop' || kind === 'workshop-group' ? (
               <Link className="sz-btn" href={FAMILIA_ROUTES.fazerJunto}>
                 Ver as oficinas
               </Link>
             ) : (
-              <Link className="sz-btn" href="/minha-familia">
-                Ir para Minha família
-              </Link>
+              <>
+                {kind === 'subscription' ? (
+                  <Link className="sz-btn" href={FAMILIA_ROUTES.aprender}>
+                    Começar pelos meus cursos
+                  </Link>
+                ) : null}
+                <Link className="sz-btn" href={FAMILIA_ROUTES.minhaFamilia}>
+                  Ir para Minha família
+                </Link>
+              </>
             )}
             <Link className="sz-btn sz-btn-outline" href="/conta/compras">
               Ver em Compras

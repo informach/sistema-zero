@@ -76,10 +76,18 @@ export function AreaX4({
   tema: t,
   label,
   children,
-}: Readonly<{ tema: TemaX4; label: string; children: ReactNode }>) {
+  largura = 1152,
+  altura = 552,
+}: Readonly<{
+  tema: TemaX4
+  label: string
+  children: ReactNode
+  largura?: number
+  altura?: number
+}>) {
   return (
     <section aria-label={label} className="flex justify-center">
-      <Quadro largura={1152} altura={552} fundo={t.board} borda={false}>
+      <Quadro largura={largura} altura={altura} fundo={t.board} borda={false}>
         <div
           aria-hidden="true"
           style={{

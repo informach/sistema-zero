@@ -18,7 +18,7 @@ import { RecadosCard } from '@/components/familia/home/recados-card'
 import { RitmoLinha } from '@/components/familia/home/ritmo-linha'
 import { VagaParaCrianca } from '@/components/familia/home/vaga-para-crianca'
 import { greetingFor } from '@/lib/course-levels'
-import { BOAS_VINDAS_HREF, MINHA_LISTA_HREF } from '@/lib/familia-routes'
+import { BOAS_VINDAS_HREF, FAMILIA_ROUTES, MINHA_LISTA_HREF } from '@/lib/familia-routes'
 import type { HomeData } from '@/lib/home-data'
 import { dataDoDia, homeSummary, saudacao } from '@/lib/home-summary'
 import {
@@ -66,7 +66,11 @@ export function Inicio({
   const resumo = {
     decisions: home.decisions.state === 'ok' ? home.decisions.value.count : null,
     children: home.children,
-    course: { hasNextLesson: Boolean(home.next), courseCount: home.myCourses.length },
+    course: {
+      hasNextLesson: Boolean(home.next) && cursoEmAndamento(home),
+      courseCount: home.myCourses.length,
+      incomplete: home.cursosParaPaisFalharam,
+    },
   }
   const summary = homeSummary(resumo)
   // A legenda mantém os nomes. A narração pública só usa a posição do perfil.
@@ -77,7 +81,7 @@ export function Inicio({
       name: home.children.length === 1 ? 'A criança' : `A criança ${i + 1}`,
     })),
   })
-  const primeiro = home.temCrianca ? null : welcomePurposesLine(home.boasVindas)
+  const primeiro = home.temCrianca ? null : welcomePurposesLine(home.boasVindas, home.propositos)
   return (
     <>
       <PageBand
@@ -97,14 +101,53 @@ export function Inicio({
             >
               Mudar o que aparece primeiro
             </Link>
+            {home.boasVindas === 'child_later' ? (
+              <Link
+                href={FAMILIA_ROUTES.minhaFamilia}
+                prefetch={false}
+                className="inline-flex min-h-11 items-center font-bold text-(--link)"
+              >
+                Minha família
+              </Link>
+            ) : null}
           </p>
         ) : null}
       </PageBand>
       <PageBody className="gap-6 max-md:gap-4 max-md:pt-5">
-        {!home.temCrianca && viewerId && home.boasVindas === 'me_and_child_now' ? (
-          <FamilySubscribeSetup viewerId={viewerId} trial>
-            <SemanaEmFamilia viewerId={viewerId} perfis={[]} convidar={resumo.decisions === 0} />
-          </FamilySubscribeSetup>
+        {home.temCrianca && home.decisions.state === 'falhou' ? (
+          <FalhaParcial parte="as decisões da sua família" />
+        ) : null}
+        {home.cursosParaPaisFalharam ? <FalhaParcial parte="os cursos para responsáveis" /> : null}
+        {home.diretorioFalhou ? (
+          <FalhaParcial parte="os perfis da sua família" />
+        ) : !home.temCrianca && viewerId && home.boasVindas === 'me_and_child_now' ? (
+          home.vagaParaCrianca ? (
+            <section
+              className="sz-card flex flex-wrap items-center justify-between gap-4 p-5"
+              aria-labelledby="adicionar-agora"
+            >
+              <div className="min-w-0 flex-1 basis-72">
+                <h2 className="sz-h2" id="adicionar-agora">
+                  Sua família no Kids
+                </h2>
+                <p className="mt-1 text-muted-foreground">
+                  Você tem vaga para cadastrar uma criança. Cada uma terá o próprio perfil e você
+                  acompanha o progresso em Minha família.
+                </p>
+              </div>
+              <Link
+                className="sz-btn max-sm:w-full"
+                prefetch={false}
+                href={FAMILIA_ROUTES.novaCrianca}
+              >
+                Adicionar uma criança
+              </Link>
+            </section>
+          ) : (
+            <FamilySubscribeSetup viewerId={viewerId} trial>
+              <SemanaEmFamilia viewerId={viewerId} perfis={[]} convidar={resumo.decisions === 0} />
+            </FamilySubscribeSetup>
+          )
         ) : home.children.length ? (
           <SemanaEmFamilia
             viewerId={viewerId}
@@ -115,7 +158,7 @@ export function Inicio({
         {home.temCrianca ? (
           <ComCrianca home={home} now={now} playUrl={playUrl} />
         ) : (
-          <SemCrianca home={home} now={now} />
+          <SemCrianca home={home} now={now} viewerId={viewerId} />
         )}
       </PageBody>
     </>
@@ -147,7 +190,15 @@ function Curso({
         etiqueta={etiqueta}
       />
     )
-  return <ProximoCurso capas={proximosCursos(home)} />
+  return (
+    <ProximoCurso
+      capas={proximosCursos(home)}
+      avulso={
+        home.myCourses.length > 0 &&
+        home.myCourses.every((item) => item.accessReason === 'direct-purchase')
+      }
+    />
+  )
 }
 
 function ComCrianca({ home, now, playUrl }: { home: HomeData; now: Date; playUrl: string | null }) {
@@ -226,12 +277,15 @@ function ComCrianca({ home, now, playUrl }: { home: HomeData; now: Date; playUrl
  * andamento" lado a lado, "Por onde seguir" nos tons das partes, "Minha lista" e "Para você" com,
  * ao lado, Recados, "No Mural", o cartão da vaga do plano (quando há) e a linha do ritmo.
  */
-function SemCrianca({ home, now }: { home: HomeData; now: Date }) {
+function SemCrianca({ home, now, viewerId }: { home: HomeData; now: Date; viewerId?: string }) {
   const emAndamento = cursoEmAndamento(home)
   const criacao = home.criacao?.state === 'ok' ? home.criacao.value : null
   const proximos = emAndamento ? [] : proximosCursos(home)
   const temCurso = emAndamento ? Boolean(home.nextCourse) : proximos.length > 0
-  const etiqueta = home.boasVindas ? 'Aprender para mim' : undefined
+  const etiqueta =
+    home.propositos?.includes('aprender') || (!home.propositos && home.boasVindas)
+      ? 'Aprender para mim'
+      : undefined
   const lista = minhaLista(home)
   const capas = paraVoce(home, 3, [
     ...lista.map((capa) => capa.courseId),
@@ -270,7 +324,11 @@ function SemCrianca({ home, now }: { home: HomeData; now: Date }) {
         <div className="flex flex-col gap-5 max-md:gap-4">
           <RecadosCard recados={home.recados} now={now} />
           {home.mural ? <MuralCard mural={home.mural} now={now} /> : null}
-          {home.vagaParaCrianca ? <VagaParaCrianca /> : null}
+          {home.vagaParaCrianca &&
+          !home.diretorioFalhou &&
+          (home.boasVindas === 'just_me' || !home.boasVindas) ? (
+            <VagaParaCrianca key={viewerId} viewerId={viewerId} />
+          ) : null}
           <RitmoLinha rhythm={home.rhythm} />
         </div>
       </div>

@@ -46,7 +46,7 @@ No estúdio de vídeo os oito formam um curso só, `criacao-de-jogos-explorador`
 A tela nova do Estúdio do Explorador entrou no app em 25/12/2026. Capture as peças dela antes de gravar: as antigas não servem mais.
 
 - **Continua igual para as falas:** gavetas e blocos com as mesmas figuras, e Rodar verde com a bandeira, em cima do jogo.
-- **Mudou:** Começo é branco, com a palavra e a setinha azuis. As falas de O robô explorador já dizem isso. As de O foguete na mesa 3D (partes 3 e 6) ainda dizem "o botão azul": corrija antes de gravar.
+- **Começo** é o botão branco com a setinha azul que volta. Mostre o toque em cima do palco, ao lado de Parar. Espere o personagem voltar ao ponto de partida antes de mover um objeto.
 
 ## Antes de gravar cada curso
 

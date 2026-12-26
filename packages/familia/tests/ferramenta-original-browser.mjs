@@ -77,19 +77,11 @@ await runFamiliaComponentBrowser(
     ]) {
       await page.goto(`${origin}/?ferramenta=pinta`)
       await page.getByRole('button', { name: 'Criar novo' }).first().click()
-      const dialogo = page.locator('[role=dialog]')
-      await dialogo
-        .getByRole('button', { name: new RegExp(tipo) })
-        .first()
-        .click()
-      await dialogo
-        .getByRole('button', { name: /Personagem/ })
-        .first()
-        .click()
-      await dialogo
-        .getByRole('button', { name: /^Médio/ })
-        .first()
-        .click()
+      const dialogo = page.getByRole('dialog')
+      for (const escolha of [new RegExp(tipo), /^Personagem/, /^Médio/]) {
+        await dialogo.getByRole('button', { name: escolha }).first().click()
+        await dialogo.getByRole('button', { name: 'Continuar', exact: true }).click()
+      }
       await dialogo.locator('input').first().fill(nome)
       await dialogo.getByRole('button', { name: 'Começar a desenhar' }).click()
       await page.getByRole('button', { name: 'Baixar' }).waitFor()

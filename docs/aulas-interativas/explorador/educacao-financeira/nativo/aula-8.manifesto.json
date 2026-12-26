@@ -77,7 +77,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Avance para hoje e compare as maçãs.",
+                "prompt": "Toque em Hoje. Compare quantas maçãs as mesmas dez fichas compram.",
                 "hints": ["Leia a linha de baixo.", "Pense nos outros preços da feira."],
                 "config": {
                   "mechanic": "aula_exp_financas",

@@ -140,8 +140,6 @@ function setup(options: { enabled?: boolean; hold?: LiveSeatHoldView } = {}) {
     catalog: {
       offerId: unused,
       quote: unused,
-      libraryOffer: unused,
-      libraryOffers: unused,
     },
     orders: {
       acceptedAt: unused,

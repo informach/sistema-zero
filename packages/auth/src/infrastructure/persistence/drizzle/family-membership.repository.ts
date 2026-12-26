@@ -178,7 +178,10 @@ export class DrizzleFamilyMembershipRepository implements FamilyMembershipReposi
             command.welcomePurposes !== undefined
               ? {
                   welcomePurposes: [...command.welcomePurposes],
-                  welcomeAudience: welcomeAudienceForPurposes(new Set(command.welcomePurposes)),
+                  welcomeAudience: welcomeAudienceForPurposes(
+                    new Set(command.welcomePurposes),
+                    command.welcomeAudience,
+                  ),
                 }
               : command.welcomeAudience === undefined
                 ? {}

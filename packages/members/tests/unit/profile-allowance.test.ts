@@ -109,6 +109,7 @@ describe('GetProfileAllowanceService', () => {
           (slug) =>
             ({
               slug,
+              audience: slug === 'curso-adulto' ? 'adult' : 'kids',
               status: slug === 'curso-pais' ? 'draft' : 'published',
               learner: slug === 'curso-pais' ? 'parents' : 'child',
             }) as never,
@@ -126,7 +127,7 @@ describe('GetProfileAllowanceService', () => {
         repositorio,
       )
 
-    test('falha na leitura dos cursos vale a régua de antes (nunca trava a criação)', async () => {
+    test('falha de leitura não confirma o teto histórico', async () => {
       const repo = new InMemoryEntitlementRepository()
       repo.seed(grant({ userId: 'pai', courseRef: 'curso-pais' }))
       const quebrado = {
@@ -134,13 +135,23 @@ describe('GetProfileAllowanceService', () => {
           throw new Error('banco fora')
         },
       }
-      expect(await comCursos(repo, quebrado).execute('pai')).toEqual({ maxProfiles: 3 })
+      await expect(comCursos(repo, quebrado).execute('pai')).rejects.toThrow('banco fora')
     })
 
     test('quem comprou só um curso para pais não libera perfil de filho (nem o teto do legado)', async () => {
       const repo = new InMemoryEntitlementRepository()
       repo.seed(grant({ userId: 'pai', courseRef: 'curso-pais' }))
       expect(await comCursos(repo).execute('pai')).toEqual({ maxProfiles: 0 })
+    })
+
+    test('um ou mais avulsos do adulto não criam vagas infantis implícitas', async () => {
+      const repo = new InMemoryEntitlementRepository()
+      repo.seed(grant({ userId: 'conta', courseRef: 'curso-adulto' }))
+      expect(await comCursos(repo).execute('conta')).toEqual({ maxProfiles: 0 })
+      repo.seed(grant({ userId: 'conta', courseRef: 'curso-pais' }))
+      expect(await comCursos(repo).execute('conta')).toEqual({ maxProfiles: 0 })
+      repo.seed(grant({ userId: 'conta', maxProfiles: 2 }))
+      expect(await comCursos(repo).execute('conta')).toEqual({ maxProfiles: 2 })
     })
 
     test('com uma compra para a criança, vale a régua de sempre', async () => {

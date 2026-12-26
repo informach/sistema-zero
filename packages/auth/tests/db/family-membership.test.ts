@@ -270,6 +270,22 @@ describe.skipIf(!configuredUrl)('pertença adulta à família no PostgreSQL real
     })
   })
 
+  test('adiar a inclusão preserva a ordem das escolhas e pode ser desfeito', async () => {
+    const s = stack()
+    const me = await session(s, await adult('Luna', 'Rosa'))
+    for (const [expectedVersion, welcomeAudience] of (
+      ['child_later', 'me_and_child_now'] as const
+    ).entries()) {
+      const input = { welcomeAudience, welcomePurposes: ['criar', 'acompanhar'] as const }
+      await s.membership.savePublicIdentity(me.actor, {
+        ...input,
+        expectedVersion,
+        requestId: randomUUID(),
+      })
+      expect(await s.membership.readPublicIdentity(me.actor)).toMatchObject(input)
+    }
+  })
+
   test('Mesa da família, lote 6: marcações das boas-vindas em ordem, sem apagar com a resposta antiga', async () => {
     const s = stack()
     const person = await adult('Joana', 'Prado')

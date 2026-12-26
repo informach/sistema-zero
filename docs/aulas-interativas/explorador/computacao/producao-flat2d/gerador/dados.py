@@ -247,7 +247,7 @@ CLIPES = [
             ('Quando a cena muda, a resposta também pode mudar.', 'comparacao', 'frase-desenhada', 'comparar-lado-a-lado', 'As duas cenas lado a lado, com a mesma frase: bola na cesta com o cartão do x, e bola no chão com o cartão do visto.', [(H, 'apresentar', 'descoberta')], 'as duas cenas', 'nomear a ideia', None, None),
         ],
         termina='as duas cenas lado a lado, cada uma com o seu cartão; Helena sorri para a câmera',
-        rever='A palavra não faz a frase dizer o contrário. Quando a cena muda, a resposta pode mudar.',
+        rever='Dizer “está dentro” é o contrário de dizer “não está dentro”. Olhe onde o robô está agora.',
     ),
     dict(
         aula=5, p=3, titulo='Não é verdade que', elenco=[H, DB], cenario='sala-do-clube',

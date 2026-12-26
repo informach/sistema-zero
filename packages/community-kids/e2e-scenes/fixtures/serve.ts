@@ -208,7 +208,8 @@ Bun.serve({
     // Only owned content-addressed generated artwork is served by this local fixture.
     if (/^\/edisvg\/[a-zA-Z]+\.[a-f0-9]{12}\.(?:edi-animation\.json|webp)$/.test(path))
       return new Response(Bun.file(resolve(app, '../edisvg/assets', path.slice('/edisvg/'.length))))
-    if (path === '/zappy/coin.webp') return new Response(Bun.file(resolve(app, `public${path}`)))
+    if (/^\/zappy\/(coin|happy|celebrating|speaking|thinking|sleeping)\.webp$/.test(path))
+      return new Response(Bun.file(resolve(app, `public${path}`)))
     if (/^\/ilustra\/[a-z-]+\.webp$/.test(path))
       return new Response(Bun.file(resolve(app, `public${path}`)))
     if (path === '/missing.edi-animation.json') return new Response(null, { status: 404 })
