@@ -5,9 +5,9 @@ import { type CSSProperties, useEffect, useState } from 'react'
 import { cn } from '../../../../lib/cn'
 import { useFaiscaDrag } from '../faisca-game-kit'
 import { useTemporizadores } from './a1-pecas'
-import { BALOO, em } from './m1-pecas'
+import { BALOO, em, Quadro, useRetrato } from './m1-pecas'
 import type { ExploradorGameProps } from './tipos'
-import { CartasX1, Conta, QuadroX1, Rotulo, X1_COR } from './x1-comum'
+import { CartasX1, Conta, Rotulo, X1_COR } from './x1-comum'
 
 /**
  * Aula 4 · A barra da história (protótipo `E04-Barras`). Em cima, a barra do todo em malha; embaixo,
@@ -77,27 +77,29 @@ function Barra({
             />
           ))
         : null}
-      <span
-        style={{
-          ...BALOO,
-          position: 'absolute',
-          left: '50%',
-          top: '50%',
-          transform: 'translate(-50%, -58%)',
-          minWidth: 52,
-          height: 52,
-          padding: '0 8px',
-          boxSizing: 'border-box',
-          borderRadius: 16,
-          background: '#fff',
-          color: X1_COR.funda,
-          fontSize: 40,
-          lineHeight: '54px',
-          textAlign: 'center',
-        }}
-      >
-        {texto}
-      </span>
+      {texto && (
+        <span
+          style={{
+            ...BALOO,
+            position: 'absolute',
+            left: '50%',
+            top: '50%',
+            transform: 'translate(-50%, -58%)',
+            minWidth: 52,
+            height: 52,
+            padding: '0 8px',
+            boxSizing: 'border-box',
+            borderRadius: 16,
+            background: '#fff',
+            color: X1_COR.funda,
+            fontSize: 40,
+            lineHeight: '54px',
+            textAlign: 'center',
+          }}
+        >
+          {texto}
+        </span>
+      )}
     </span>
   )
 }
@@ -139,8 +141,11 @@ export function BarrasGame({
   const decide = onDecide ?? onPlay
   const parado = disabled || mode === 'still'
   const m1 = config.momento === 1
-  const U = m1 ? 90 : 72
-  const BX = m1 ? 196 : 166
+  const [ref, retrato] = useRetrato()
+  const largura = retrato ? 528 : 1152
+  // A faixa de respostas precisa caber inteira, inclusive quando a peça passa do fim.
+  const U = retrato ? (m1 ? 48 : 38) : m1 ? 90 : 72
+  const BX = retrato ? (m1 ? 48 : 36) : m1 ? 196 : 166
   const TOP = 38
   const RAIL = m1 ? 160 : 150
   const total = config.total
@@ -252,95 +257,105 @@ export function BarrasGame({
   // ── momento 1 ──
   if (m1) {
     const pecas = config.pecas ?? []
-    const bandejaX = (i: number) => 96 + pecas.slice(0, i).reduce((soma, p) => soma + p * U + 40, 0)
+    const bandejaX = (i: number) =>
+      (retrato ? 28 : 96) +
+      pecas.slice(0, i).reduce((soma, p) => soma + p * U + (retrato ? 20 : 40), 0)
     const ocupa = noTrilho === null ? 0 : barrasOcupa(config, noTrilho)
     return (
-      <QuadroX1>
-        <div data-fg-drop="fora" aria-hidden="true" style={em(0, 0, 1152, 552)} />
-        <span
-          data-fg-drop="trilho"
-          aria-hidden="true"
-          style={{
-            ...em(BX, RAIL, total * U, H),
-            boxSizing: 'border-box',
-            border: `4px dashed ${X1_COR.linha}`,
-            borderRadius: 14,
-            background: '#fff',
-          }}
-        />
-        <span
-          aria-hidden="true"
-          style={{
-            ...em(BX + total * U, 24, 0, 236),
-            marginLeft: -3,
-            borderLeft: `6px dashed ${X1_COR.funda}`,
-            zIndex: 9,
-          }}
-        />
-        <div style={{ ...em(BX, TOP), zIndex: 10 }}>
-          <Barra n={total} u={U} cores={TODO} />
-        </div>
-        {play.encaixou ? (
-          <div
+      <div ref={ref} className="w-full min-w-0">
+        <Quadro largura={largura} altura={552} fundo={X1_COR.quadro}>
+          <div data-fg-drop="fora" aria-hidden="true" style={em(0, 0, largura, 552)} />
+          <span
             data-fg-drop="trilho"
-            role="img"
-            aria-label={`Barra ${parte}, no trilho`}
-            style={{ ...em(BX, RAIL), zIndex: 10 }}
-          >
-            <Barra n={parte} u={U} cores={PARTE} />
-          </div>
-        ) : (
-          solta({
-            id: 'parte',
-            n: parte,
-            x: BX,
-            y: 338,
-            cores: PARTE,
-            rotulo: `Barra ${parte}. Toque ou arraste para o trilho.`,
-            onToque: encaixar,
-            destaque: true,
-          })
-        )}
-        {play.encaixou
-          ? pecas.map((p, i) =>
-              p === noTrilho ? (
-                <div
-                  key={p}
-                  role="img"
-                  aria-label={`Barra ${p}, no trilho`}
-                  className={cn(!passou && 'fg-wrong')}
-                  style={{ ...em(BX + parte * U, RAIL), zIndex: 20 }}
-                >
-                  <Barra
-                    n={p}
-                    u={U}
-                    cores={COMPLETA}
-                    style={passou ? undefined : { boxShadow: `0 0 0 5px ${X1_COR.vermelho}` }}
-                  />
-                </div>
-              ) : (
-                solta({
-                  id: `peca-${p}`,
-                  n: p,
-                  x: bandejaX(i),
-                  y: 338,
-                  cores: COMPLETA,
-                  rotulo: `Barra ${p}. Toque ou arraste para o trilho.`,
-                  onToque: () => escolher(p),
-                })
-              ),
-            )
-          : null}
-        {noTrilho !== null && !passou && ocupa !== total ? (
-          <Sobra
-            x={ocupa > total ? BX + total * U : BX + ocupa * U}
-            y={RAIL}
-            w={Math.abs(ocupa - total) * U}
-            passou={ocupa > total}
+            aria-hidden="true"
+            style={{
+              ...em(BX, RAIL, total * U, H),
+              boxSizing: 'border-box',
+              border: `4px dashed ${X1_COR.linha}`,
+              borderRadius: 14,
+              background: '#fff',
+            }}
           />
-        ) : null}
-        {passou ? <Conta texto={`${parte} + ${certo} = ${total}`} left={416} top={260} /> : null}
-      </QuadroX1>
+          <span
+            aria-hidden="true"
+            style={{
+              ...em(BX + total * U, 24, 0, 236),
+              marginLeft: -3,
+              borderLeft: `6px dashed ${X1_COR.funda}`,
+              zIndex: 9,
+            }}
+          />
+          <div style={{ ...em(BX, TOP), zIndex: 10 }}>
+            <Barra n={total} u={U} cores={TODO} />
+          </div>
+          {play.encaixou ? (
+            <div
+              data-fg-drop="trilho"
+              role="img"
+              aria-label={`Barra ${parte}, no trilho`}
+              style={{ ...em(BX, RAIL), zIndex: 10 }}
+            >
+              <Barra n={parte} u={U} cores={PARTE} />
+            </div>
+          ) : (
+            solta({
+              id: 'parte',
+              n: parte,
+              x: BX,
+              y: 338,
+              cores: PARTE,
+              rotulo: `Barra ${parte}. Toque ou arraste para o trilho.`,
+              onToque: encaixar,
+              destaque: true,
+            })
+          )}
+          {play.encaixou
+            ? pecas.map((p, i) =>
+                p === noTrilho ? (
+                  <div
+                    key={p}
+                    role="img"
+                    aria-label={`Barra ${p}, no trilho`}
+                    className={cn(!passou && 'fg-wrong')}
+                    style={{ ...em(BX + parte * U, RAIL), zIndex: 20 }}
+                  >
+                    <Barra
+                      n={p}
+                      u={U}
+                      cores={COMPLETA}
+                      style={passou ? undefined : { boxShadow: `0 0 0 5px ${X1_COR.vermelho}` }}
+                    />
+                  </div>
+                ) : (
+                  solta({
+                    id: `peca-${p}`,
+                    n: p,
+                    x: bandejaX(i),
+                    y: 338,
+                    cores: COMPLETA,
+                    rotulo: `Barra ${p}. Toque ou arraste para o trilho.`,
+                    onToque: () => escolher(p),
+                  })
+                ),
+              )
+            : null}
+          {noTrilho !== null && !passou && ocupa !== total ? (
+            <Sobra
+              x={ocupa > total ? BX + total * U : BX + ocupa * U}
+              y={RAIL}
+              w={Math.abs(ocupa - total) * U}
+              passou={ocupa > total}
+            />
+          ) : null}
+          {passou ? (
+            <Conta
+              texto={`${parte} + ${certo} = ${total}`}
+              left={retrato ? 116 : 416}
+              top={retrato ? 340 : 260}
+            />
+          ) : null}
+        </Quadro>
+      </div>
     )
   }
 
@@ -350,121 +365,138 @@ export function BarrasGame({
   const cartas = config.cartas ?? []
   const ocupa = noTrilho === null ? 0 : barrasOcupa(config, noTrilho)
   return (
-    <QuadroX1>
-      <div data-fg-drop="fora" aria-hidden="true" style={em(0, 0, 1152, 552)} />
-      <span
-        data-fg-drop="trilho"
-        aria-hidden="true"
-        style={{
-          ...em(BX, RAIL, ate * U, H),
-          boxSizing: 'border-box',
-          border: `4px dashed ${X1_COR.linha}`,
-          borderRadius: 14,
-          background: '#fff',
-        }}
-      />
-      {tirou ? (
+    <div ref={ref} className="w-full min-w-0">
+      <Quadro largura={largura} altura={552} fundo={X1_COR.quadro}>
+        <div data-fg-drop="fora" aria-hidden="true" style={em(0, 0, largura, 552)} />
         <span
+          data-fg-drop="trilho"
           aria-hidden="true"
           style={{
-            ...em(BX + fim * U, RAIL, extra * U, H),
+            ...em(BX, RAIL, ate * U, H),
             boxSizing: 'border-box',
-            border: '4px dashed #dbe4f5',
+            border: `4px dashed ${X1_COR.linha}`,
             borderRadius: 14,
+            background: '#fff',
           }}
         />
-      ) : null}
-      <span
-        aria-hidden="true"
-        className="transition-[left] duration-300"
-        style={{
-          ...em(BX + ate * U, 24, 0, 220),
-          marginLeft: -3,
-          borderLeft: `6px dashed ${X1_COR.funda}`,
-          zIndex: 9,
-        }}
-      />
-      <div style={{ ...em(BX, TOP), zIndex: 10 }}>
-        <Barra n={ate} u={U} cores={TODO} />
-      </div>
-      {tirou ? (
-        <div style={{ ...em(BX + fim * U, TOP), zIndex: 9, opacity: 0.5 }}>
-          <Barra n={extra} u={U} cores={{ cor: '#ffe1cc', degrau: '#f0b48a' }} texto="" />
-        </div>
-      ) : null}
-      {noTrilho !== null
-        ? Array.from({ length: iguais }, (_, k) => (
-            <div
-              // biome-ignore lint/suspicious/noArrayIndexKey: as peças iguais, lado a lado
-              key={k}
-              role="img"
-              aria-label={`Peça ${noTrilho}`}
-              className="fg-pop"
-              style={{ ...em(BX + k * noTrilho * U, RAIL), zIndex: 12 }}
-            >
-              <Barra n={noTrilho} u={U} cores={COMPLETA} />
-            </div>
-          ))
-        : Array.from({ length: iguais }, (_, k) => (
-            <div
-              // biome-ignore lint/suspicious/noArrayIndexKey: as peças escondidas, lado a lado
-              key={k}
-              data-fg-drop="trilho"
-              role="img"
-              aria-label="Peça escondida"
-              style={{ ...em(BX + k * certo * U, RAIL), zIndex: 12 }}
-            >
-              <Barra n={certo} u={U} cores={ESCONDIDA} texto="?" grade={false} />
-            </div>
-          ))}
-      {noTrilho !== null && !passou && ocupa !== fim ? (
-        <Sobra
-          x={ocupa > fim ? BX + fim * U : BX + ocupa * U}
-          y={RAIL}
-          w={Math.abs(ocupa - fim) * U}
-          passou={ocupa > fim}
+        {tirou ? (
+          <span
+            aria-hidden="true"
+            style={{
+              ...em(BX + fim * U, RAIL, extra * U, H),
+              boxSizing: 'border-box',
+              border: '4px dashed #dbe4f5',
+              borderRadius: 14,
+            }}
+          />
+        ) : null}
+        <span
+          aria-hidden="true"
+          className="transition-[left] duration-300"
+          style={{
+            ...em(BX + ate * U, 24, 0, 220),
+            marginLeft: -3,
+            borderLeft: `6px dashed ${X1_COR.funda}`,
+            zIndex: 9,
+          }}
         />
-      ) : null}
-      {tirou ? (
-        <div
-          role="img"
-          aria-label={`${extra} unidades, fora`}
-          style={{ ...em(FORA.x, FORA.y), zIndex: 20, opacity: 0.45 }}
-        >
-          <Barra n={extra} u={U} cores={PARTE} />
+        <div style={{ ...em(BX, TOP), zIndex: 10 }}>
+          <Barra n={ate} u={U} cores={TODO} />
         </div>
-      ) : (
-        solta({
-          id: 'extra',
-          n: extra,
-          x: BX + fim * U,
-          y: RAIL,
-          cores: PARTE,
-          rotulo: `${extra} unidades. Toque ou arraste para fora.`,
-          onToque: encaixar,
-          destaque: true,
-          treme: marks.has('extra'),
-        })
-      )}
-      {passou ? (
-        <Conta
-          texto={`${Array(iguais).fill(certo).join(' + ')} + ${extra} = ${total}`}
-          left={166}
-          top={288}
-        />
-      ) : null}
-      <Rotulo left={126} top={420} width={200} alinhar="right">
-        cada peça:
-      </Rotulo>
-      <CartasX1
-        opcoes={cartas}
-        escolha={e}
-        marks={marks}
-        certa={passou}
-        disabled={parado}
-        onPick={escolher}
-        style={{ position: 'absolute', left: 356, top: 392 }}
-      />
-    </QuadroX1>
+        {tirou ? (
+          <div style={{ ...em(BX + fim * U, TOP), zIndex: 9, opacity: 0.5 }}>
+            <Barra n={extra} u={U} cores={{ cor: '#ffe1cc', degrau: '#f0b48a' }} texto="" />
+          </div>
+        ) : null}
+        {noTrilho !== null
+          ? Array.from({ length: iguais }, (_, k) => (
+              <div
+                // biome-ignore lint/suspicious/noArrayIndexKey: as peças iguais, lado a lado
+                key={k}
+                role="img"
+                aria-label={`Peça ${noTrilho}`}
+                className="fg-pop"
+                style={{ ...em(BX + k * noTrilho * U, RAIL), zIndex: 12 }}
+              >
+                <Barra n={noTrilho} u={U} cores={COMPLETA} />
+              </div>
+            ))
+          : Array.from({ length: iguais }, (_, k) => (
+              <div
+                // biome-ignore lint/suspicious/noArrayIndexKey: as peças escondidas, lado a lado
+                key={k}
+                data-fg-drop="trilho"
+                role="img"
+                aria-label="Peça escondida"
+                style={{ ...em(BX + k * certo * U, RAIL), zIndex: 12 }}
+              >
+                <Barra n={certo} u={U} cores={ESCONDIDA} texto="?" grade={false} />
+              </div>
+            ))}
+        {noTrilho !== null && !passou && ocupa !== fim ? (
+          <Sobra
+            x={ocupa > fim ? BX + fim * U : BX + ocupa * U}
+            y={RAIL}
+            w={Math.abs(ocupa - fim) * U}
+            passou={ocupa > fim}
+          />
+        ) : null}
+        {tirou && !passou ? (
+          <div
+            role="img"
+            aria-label={`${extra} unidades, fora`}
+            style={{
+              ...em(retrato ? 345 : FORA.x, retrato ? 265 : FORA.y),
+              zIndex: 20,
+              opacity: 0.45,
+            }}
+          >
+            <Barra n={extra} u={U} cores={PARTE} />
+          </div>
+        ) : (
+          solta({
+            id: 'extra',
+            n: extra,
+            x: BX + fim * U,
+            y: RAIL,
+            cores: PARTE,
+            rotulo: `${extra} unidades. Toque ou arraste para fora.`,
+            onToque: encaixar,
+            destaque: true,
+            treme: marks.has('extra'),
+          })
+        )}
+        {passou ? (
+          <Conta
+            texto={`${Array(iguais).fill(certo).join(' + ')} + ${extra} = ${total}`}
+            left={retrato ? 65 : 166}
+            top={288}
+          />
+        ) : null}
+        {tirou && (
+          <>
+            {(!retrato || !passou) && (
+              <Rotulo
+                left={retrato ? 38 : 126}
+                top={retrato ? 273 : 420}
+                width={200}
+                alinhar="right"
+              >
+                cada peça:
+              </Rotulo>
+            )}
+            <CartasX1
+              opcoes={cartas}
+              escolha={e}
+              marks={marks}
+              certa={passou}
+              disabled={parado}
+              onPick={escolher}
+              style={{ position: 'absolute', left: retrato ? 51 : 356, top: 392 }}
+            />
+          </>
+        )}
+      </Quadro>
+    </div>
   )
 }

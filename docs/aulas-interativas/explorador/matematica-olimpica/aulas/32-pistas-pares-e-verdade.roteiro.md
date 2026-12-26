@@ -4,7 +4,7 @@
 
 **Pré-requisitos e apoio:** Ler pistas curtas, com ajuda para a leitura se precisar. Leitura compartilhada, desenhos, materiais e instruções curtas. Passar do objeto ao desenho e depois ao símbolo.
 
-**Produção:** vídeo em flat 2D montado no EdiSVG, com a voz da Helena gerada no ElevenLabs a partir do `.elevenlabs.txt` desta aula. Cena, câmera, atuação e pausas: [storyboard da aula](../producao-flat2d/aula-32.storyboard.md) e `producao-flat2d/cenas.json`. Nenhuma voz ou gravação está pronta.
+**Produção:** vídeo em flat 2D montado no EdiSVG, com a voz da Helena gerada no ElevenLabs a partir do `.elevenlabs.txt` desta aula. Cena, câmera, atuação e pausas: [storyboard da aula](../producao-flat2d/aula-32.storyboard.md) e `producao-flat2d/cenas.json`. Veja as gravações e os editáveis na [revisão de produção](../producao-flat2d/REVISAO-DE-PRODUCAO.md).
 
 **Personagens:** Helena conduz e fala. Dedé e Debinha, na versão criança do acervo flat 2D (`art/aulas/flat-2d/`), atuam na cena e, nos clipes que o storyboard indica, dizem uma frase curta com a própria voz; toda criança ilustrada é um dos dois. O Zappy entra só nos clipes que o storyboard indica, com uma dúvida curta dita com a própria voz, e nunca dá a resposta; na página, ele acompanha o Faça você.
 
@@ -33,7 +33,7 @@
 **Fala para ElevenLabs:**
 
 ```text
-[upbeat, welcoming voice] O Dedé escondeu um carrinho, uma bola e um pião em três caixas: vermelha, azul e verde. [engaging, energetic, conversational voice] Há duas pistas. Uma: a bola não está na caixa azul. Outra: o carrinho está na vermelha. [curious] Qual pista você usa primeiro? [short pause] [confident, clear, unhurried voice] A do carrinho. A pista que só deixa um lugar vem primeiro: carrinho na vermelha. [engaging, energetic, conversational voice] Agora a bola: a vermelha já tem dono, e a azul não pode. Sobra a verde. [pleased, lively voice] E o pião fica na azul. Cada pista tirou um lugar, até sobrar um só. [engaging, energetic, conversational voice] É como montar um quebra-cabeça: você começa pela peça que só cabe num lugar. [upbeat, encouraging voice] Aponte com o dedo a pista que veio primeiro. [short pause] Agora clique em Próxima parte.
+[upbeat, welcoming voice] O Dedé escondeu um carrinho, uma bola e um pião em três caixas: vermelha, azul e verde. [engaging, energetic, conversational voice] Há duas pistas. Uma: a bola não está na caixa azul. Outra: o carrinho está na vermelha. [curious] Qual pista você usa primeiro? [short pause] [confident, clear, unhurried voice] A do carrinho. A pista que só deixa um lugar vem primeiro: carrinho na vermelha. [engaging, energetic, conversational voice] Agora a bola: a vermelha já tem dono, e a azul não pode. Sobra a verde. [pleased, lively voice] E o pião fica na azul. Cada pista tirou um lugar, até sobrar um só. [engaging, energetic, conversational voice] É como montar um quebra-cabeça: você começa pela peça que só cabe num lugar. [upbeat, encouraging voice] Aponte com o dedo a pista que veio primeiro. [short pause] A pista do carrinho já diz exatamente onde ele fica.
 ```
 
 ## Parte 2 · Par ou ímpar
@@ -45,7 +45,7 @@
 **Fala para ElevenLabs:**
 
 ```text
-[thoughtful] Uma boa pista tira lugares até sobrar um só. [upbeat, welcoming voice] A Debinha tem nove bonecos de papel e quer pôr todos em duplas para um desfile. [curious] Todos vão ter uma dupla? [short pause] [confident, clear, unhurried voice] Um par, dois pares, três, quatro. E sobrou um. [pleased, lively voice] Nove é ímpar: sobra um sozinho. Número par não deixa ninguém sozinho. [curious] E se chegar mais um boneco? [engaging, energetic, conversational voice] Boa, Zappy! O que estava sozinho ganha dupla: dez é par. Um a mais troca de ímpar para par. É como sapatos: em número par, cada pé tem o seu companheiro. [upbeat, encouraging voice] Junte os dedos de uma mão com os da outra: dez dedos, cinco pares. [short pause] Agora clique em Próxima parte.
+[thoughtful] Uma boa pista tira lugares até sobrar um só. [upbeat, welcoming voice] A Debinha tem nove bonecos de papel e quer pôr todos em duplas para um desfile. [curious] Todos vão ter uma dupla? [short pause] [confident, clear, unhurried voice] Um par, dois pares, três, quatro. E sobrou um. [pleased, lively voice] Nove é ímpar: sobra um sozinho. Número par não deixa ninguém sozinho. [curious] E se chegar mais um boneco? [engaging, energetic, conversational voice] Boa, Zappy! O que estava sozinho ganha dupla: dez é par. Um a mais troca de ímpar para par. É como sapatos: em número par, cada pé tem o seu companheiro. [upbeat, encouraging voice] Junte os dedos de uma mão com os da outra: dez dedos, cinco pares. [short pause] Cinco pares e nenhum dedo sozinho.
 ```
 
 ## Parte 3 · Quem fala a verdade
@@ -57,7 +57,7 @@
 **Fala para ElevenLabs:**
 
 ```text
-[thoughtful] Pistas, pares e agora frases: em tudo, a gente testa e tira o que não combina. [upbeat, welcoming voice] O Dedé escondeu um botão num destes três potes, e a Debinha vai achar. Só uma das placas é verdadeira. [engaging, energetic, conversational voice] Amarelo: o botão está aqui. Azul: o botão não está aqui. Roxo: o botão não está no amarelo. [curious] Em qual pote está o botão? [short pause] [confident, clear, unhurried voice] Eu testo um pote de cada vez. Botão no amarelo: a placa amarela e a azul são verdadeiras. São duas, não pode. Botão no roxo: a azul e a roxa são verdadeiras. São duas de novo, não pode. [pleased, lively voice] Botão no azul: só a placa roxa é verdadeira. Combinou! O botão está no azul. [engaging, energetic, conversational voice] Para saber quem fala a verdade, suponha um caso, confira todas as frases e veja se combina. [upbeat, encouraging voice] Agora é a sua vez, com duas pistas e três bichos: gato, cachorro e peixe. O bicho da Ana mora na água, e o do Beto não é o gato. [curious] Qual pista você usa primeiro? [short pause] [upbeat, encouraging voice] Para descobrir, clique em Próxima parte.
+[thoughtful] Pistas, pares e agora frases: em tudo, a gente testa e tira o que não combina. [upbeat, welcoming voice] O Dedé escondeu um botão num destes três potes, e a Debinha vai achar. Só uma das placas é verdadeira. [engaging, energetic, conversational voice] Amarelo: o botão está aqui. Azul: o botão não está aqui. Roxo: o botão não está no amarelo. [curious] Em qual pote está o botão? [short pause] [confident, clear, unhurried voice] Eu testo um pote de cada vez. Botão no amarelo: a placa amarela e a azul são verdadeiras. São duas, não pode. Botão no roxo: a azul e a roxa são verdadeiras. São duas de novo, não pode. [pleased, lively voice] Botão no azul: só a placa roxa é verdadeira. Combinou! O botão está no azul. [engaging, energetic, conversational voice] Para saber quem fala a verdade, suponha um caso, confira todas as frases e veja se combina. [upbeat, encouraging voice] Agora é a sua vez, com duas pistas e três bichos: gato, cachorro e peixe. O bicho da Ana mora na água, e o do Beto não é o gato. [curious] Qual pista você usa primeiro? [short pause] [upbeat, encouraging voice] Comece pela pista que deixa uma única possibilidade.
 ```
 
 ## Faça você

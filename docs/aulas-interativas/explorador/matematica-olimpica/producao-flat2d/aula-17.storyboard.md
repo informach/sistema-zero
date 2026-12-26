@@ -6,7 +6,7 @@ Fala completa e Na tela: [roteiro da aula](../aulas/17-calendario.roteiro.md). A
 
 ## Clipe video-17-ideia · Até a hora cheia, e depois o resto
 
-Duração estimada: 55 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `sala-tapete` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`
+Duração estimada: 56 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `sala-tapete` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -24,7 +24,7 @@ Duração estimada: 55 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 
 ## Clipe video-17-ideia-1 · A volta da semana e os meses
 
-Duração estimada: 54 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `quarto-do-dede` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`
+Duração estimada: 56 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `quarto-do-dede` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -43,7 +43,7 @@ Duração estimada: 54 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 
 ## Clipe video-17-aplicar · A casa de partida não conta
 
-Duração estimada: 58 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança · Cenário: `quarto-da-debinha` · Figurino: Helena `helena-aula`, Debinha criança `debinha-casa`
+Duração estimada: 61 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança · Cenário: `quarto-da-debinha` · Figurino: Helena `helena-aula`, Debinha criança `debinha-casa`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |

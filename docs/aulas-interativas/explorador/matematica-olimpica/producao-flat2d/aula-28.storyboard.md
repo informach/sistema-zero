@@ -6,7 +6,7 @@ Fala completa e Na tela: [roteiro da aula](../aulas/28-horas-e-minutos.roteiro.m
 
 ## Clipe video-28-ideia · Dois ponteiros, duas contagens
 
-Duração estimada: 56 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Zappy · Cenário: `sala-tapete` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`
+Duração estimada: 58 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Zappy · Cenário: `sala-tapete` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -27,7 +27,7 @@ Duração estimada: 56 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 
 ## Clipe video-28-aplicar · Quanto falta para a hora
 
-Duração estimada: 57 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança · Cenário: `quarto-da-debinha` · Figurino: Helena `helena-aula`, Debinha criança `debinha-casa`
+Duração estimada: 58 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança · Cenário: `quarto-da-debinha` · Figurino: Helena `helena-aula`, Debinha criança `debinha-casa`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |

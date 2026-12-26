@@ -1,7 +1,9 @@
 import { describe, expect, test } from 'bun:test'
 import { readFileSync } from 'node:fs'
+import { CENA_MONTAGEM } from '../arrumacaoAoVivo'
 import {
   CORES_DO_PALCO,
+  montagemDoPalco,
   palcoExploradorCss,
   palcoExploradorScript,
   paletaDaTela,
@@ -76,5 +78,60 @@ describe('o palco do Explorador segue a régua do design system', () => {
     const script = palcoExploradorScript('')
     expect(script.includes('`')).toBe(false)
     expect(/<\/s(cript|tyle)/i.test(script)).toBe(false)
+  })
+
+  test('a montagem para o jogo, destaca o Rodar e, com o programa velho, só avisa o Estúdio', () => {
+    const ouvintes: ((e: unknown) => void)[] = []
+    const estudio = {}
+    const avisos: unknown[] = []
+    const janela = {
+      parent: estudio,
+      addEventListener: (_: string, fn: (e: unknown) => void) => ouvintes.push(fn),
+      __szCenaVivaReport: ((info: unknown) => avisos.push(info)) as unknown,
+      __szCenaVivaParado: false,
+    }
+    const pagina = document.implementation.createHTMLDocument('')
+    new Function('window', 'document', montagemDoPalco)(janela, pagina)
+    const diz = (data: object, source: unknown = estudio) => {
+      for (const ouvinte of ouvintes) ouvinte({ source, data: { type: CENA_MONTAGEM, ...data } })
+    }
+    const raiz = pagina.documentElement
+
+    // O palco 3D ainda não chegou: ele já nasce parado.
+    diz({ parar: true, velho: false, testar: false })
+    expect(janela.__szCenaVivaParado).toBe(true)
+
+    const rodou: string[] = []
+    for (const nome of ['rodar', 'parar']) {
+      const botao = pagina.createElement('button')
+      botao.className = `sz-palco__b sz-palco__b--${nome}`
+      botao.addEventListener('click', () => {
+        rodou.push(nome)
+        if (typeof janela.__szCenaVivaReport === 'function')
+          janela.__szCenaVivaReport({ acao: nome })
+      })
+      pagina.body.append(botao)
+    }
+    const rodar = pagina.querySelector('button') as HTMLButtonElement
+
+    // De outra janela, nada.
+    diz({ parar: true, velho: true, testar: true }, {})
+    expect(rodou).toEqual([])
+    // Mudou um bloco: o palco para sem contar ao Estúdio (foi ele que pediu) e o Rodar se destaca.
+    diz({ parar: true, velho: true, testar: true })
+    expect(rodou).toEqual(['parar'])
+    expect(avisos).toEqual([])
+    expect(raiz.hasAttribute('data-sz-testar')).toBe(true)
+    // O programa velho não roda: o pedido vai ao Estúdio, que abre o documento novo.
+    rodar.click()
+    expect(rodou).toEqual(['parar'])
+    expect(avisos).toEqual([{ acao: 'rodar' }])
+    expect(raiz.hasAttribute('data-sz-testar')).toBe(false)
+    // Com o programa em dia, o Rodar do palco roda na hora.
+    diz({ parar: false, velho: false, testar: false })
+    rodar.click()
+    expect(rodou).toEqual(['parar', 'rodar'])
+    expect(janela.__szCenaVivaParado).toBe(false)
+    expect(palcoExploradorCss).toContain('[data-sz-testar] .sz-palco__b--rodar{')
   })
 })

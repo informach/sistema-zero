@@ -4,7 +4,7 @@
 
 **Pré-requisitos e apoio:** Contar lados e cantos. Leitura compartilhada, desenhos, materiais e instruções curtas. Passar do objeto ao desenho e depois ao símbolo.
 
-**Produção:** vídeo em flat 2D montado no EdiSVG, com a voz da Helena gerada no ElevenLabs a partir do `.elevenlabs.txt` desta aula. Cena, câmera, atuação e pausas: [storyboard da aula](../producao-flat2d/aula-26.storyboard.md) e `producao-flat2d/cenas.json`. Nenhuma voz ou gravação está pronta.
+**Produção:** vídeo em flat 2D montado no EdiSVG, com a voz da Helena gerada no ElevenLabs a partir do `.elevenlabs.txt` desta aula. Cena, câmera, atuação e pausas: [storyboard da aula](../producao-flat2d/aula-26.storyboard.md) e `producao-flat2d/cenas.json`. Veja as gravações e os editáveis na [revisão de produção](../producao-flat2d/REVISAO-DE-PRODUCAO.md).
 
 **Personagens:** Helena conduz e fala. Dedé e Debinha, na versão criança do acervo flat 2D (`art/aulas/flat-2d/`), atuam na cena e, nos clipes que o storyboard indica, dizem uma frase curta com a própria voz; toda criança ilustrada é um dos dois. O Zappy entra só nos clipes que o storyboard indica, com uma dúvida curta dita com a própria voz, e nunca dá a resposta; na página, ele acompanha o Faça você.
 
@@ -33,7 +33,7 @@
 **Fala para ElevenLabs:**
 
 ```text
-[upbeat, welcoming voice] O Dedé pendurou na parede um quadrado de papel, só que de ponta para cima. [interested, animated voice] Olha, agora ele virou um balão! [curious] Será que ele ainda é um quadrado? [short pause] [confident, clear, unhurried voice] Vamos conferir: quatro lados do mesmo tamanho e quatro cantos retos, como o canto de uma folha. [pleased, lively voice] Continua sendo um quadrado. Olhe os lados e os cantos, não a posição. [engaging, energetic, conversational voice] Cada canto da figura se chama vértice. O quadrado tem quatro lados e quatro vértices. Com três lados, é o triângulo. Com quatro cantos retos e dois tamanhos de lado, é o retângulo. Lados paralelos são como dois trilhos: nunca se encontram. O paralelogramo tem dois pares. O trapézio tem só um. [upbeat, encouraging voice] Desenhe no ar, com o dedo, um quadrado de ponta para cima. [short pause] Agora clique em Próxima parte.
+[upbeat, welcoming voice] O Dedé pendurou na parede um quadrado de papel, só que de ponta para cima. [interested, animated voice] Olha, agora ele virou um balão! [curious] Será que ele ainda é um quadrado? [short pause] [confident, clear, unhurried voice] Vamos conferir: quatro lados do mesmo tamanho e quatro cantos retos, como o canto de uma folha. [pleased, lively voice] Continua sendo um quadrado. Olhe os lados e os cantos, não a posição. [engaging, energetic, conversational voice] Cada canto da figura se chama vértice. O quadrado tem quatro lados e quatro vértices. Com três lados, é o triângulo. Com quatro cantos retos e dois tamanhos de lado, é o retângulo. Lados paralelos são como dois trilhos: nunca se encontram. O paralelogramo tem dois pares. O trapézio tem só um. [upbeat, encouraging voice] Desenhe no ar, com o dedo, um quadrado de ponta para cima. [short pause] Mesmo de ponta para cima, ele continua sendo um quadrado.
 ```
 
 ## Parte 2 · Figuras congruentes
@@ -45,7 +45,7 @@
 **Fala para ElevenLabs:**
 
 ```text
-[thoughtful] Girar uma figura não muda os lados nem os cantos dela. [upbeat, welcoming voice] A Debinha recortou três triângulos de papel quadriculado. [curious] Quais dois triângulos são iguaizinhos? [short pause] [confident, clear, unhurried voice] Conto os quadradinhos de cada lado. Depois giro um triângulo e ponho em cima do outro: bateu certinho. [pleased, lively voice] Figuras iguais em lados e cantos são congruentes. [curious] O maior tem o mesmo jeitinho. Ele também é? [engaging, energetic, conversational voice] Não, Zappy: os cantos são iguais, mas os lados são maiores. Congruente é igual nos dois. [upbeat, encouraging voice] Agora é a sua vez: separe as figuras pela quantidade de lados, mesmo as que estão viradas. [curious] Por onde você começa a contar os lados? [short pause] [upbeat, encouraging voice] Para descobrir, clique em Próxima parte.
+[thoughtful] Girar uma figura não muda os lados nem os cantos dela. [upbeat, welcoming voice] A Debinha recortou três triângulos de papel quadriculado. [curious] Quais dois triângulos são iguaizinhos? [short pause] [confident, clear, unhurried voice] Conto os quadradinhos de cada lado. Depois giro um triângulo e ponho em cima do outro: bateu certinho. [pleased, lively voice] Figuras iguais em lados e cantos são congruentes. [curious] O maior tem o mesmo jeitinho. Ele também é? [engaging, energetic, conversational voice] Não, Zappy: os cantos são iguais, mas os lados são maiores. Congruente é igual nos dois. [upbeat, encouraging voice] Agora é a sua vez: separe as figuras pela quantidade de lados, mesmo as que estão viradas. [curious] Por onde você começa a contar os lados? [short pause] [upbeat, encouraging voice] Escolha um canto. Quando voltar a ele, pare de contar.
 ```
 
 ## Faça você

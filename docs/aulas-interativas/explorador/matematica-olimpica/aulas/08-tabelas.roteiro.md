@@ -4,7 +4,7 @@
 
 **Pré-requisitos e apoio:** Retomar as representações e operações usadas nos exemplos; não pressupor domínio pela idade. Leitura compartilhada, desenhos, materiais e instruções curtas. Passar do objeto ao desenho e depois ao símbolo.
 
-**Produção:** vídeo em flat 2D montado no EdiSVG, com a voz da Helena gerada no ElevenLabs a partir do `.elevenlabs.txt` desta aula. Cena, câmera, atuação e pausas: [storyboard da aula](../producao-flat2d/aula-08.storyboard.md) e `producao-flat2d/cenas.json`. Nenhuma voz ou gravação está pronta.
+**Produção:** vídeo em flat 2D montado no EdiSVG, com a voz da Helena gerada no ElevenLabs a partir do `.elevenlabs.txt` desta aula. Cena, câmera, atuação e pausas: [storyboard da aula](../producao-flat2d/aula-08.storyboard.md) e `producao-flat2d/cenas.json`. Veja as gravações e os editáveis na [revisão de produção](../producao-flat2d/REVISAO-DE-PRODUCAO.md).
 
 **Personagens:** Helena conduz e fala. Dedé e Debinha, na versão criança do acervo flat 2D (`art/aulas/flat-2d/`), atuam na cena e, nos clipes que o storyboard indica, dizem uma frase curta com a própria voz; toda criança ilustrada é um dos dois. O Zappy entra só nos clipes que o storyboard indica, com uma dúvida curta dita com a própria voz, e nunca dá a resposta; na página, ele acompanha o Faça você.
 
@@ -33,7 +33,7 @@
 **Fala para ElevenLabs:**
 
 ```text
-[upbeat, welcoming voice] A Debinha fez uma pesquisa na família: qual é o seu bicho favorito? [engaging, energetic, conversational voice] Ela desenhou um gráfico. Cada quadradinho é uma pessoa, e embaixo de cada barra está o nome do bicho: cachorro, gato e peixe. [curious] Quantas pessoas responderam à pesquisa? [short pause] [engaging, energetic, conversational voice] Primeiro eu leio o nome de cada barra, para saber o que ela conta. Cada barra conta um bicho diferente. [confident, clear, unhurried voice] Então junto as três: quatro, mais dois, seis, mais um, sete. [pleased, lively voice] Sete pessoas responderam. [upbeat, encouraging voice] Aponte para a barra mais alta e diga o que ela conta. [short pause] [pleased, lively voice] É a do cachorro: quatro pessoas! [upbeat, encouraging voice] Agora clique em Próxima parte.
+[upbeat, welcoming voice] A Debinha fez uma pesquisa na família: qual é o seu bicho favorito? [engaging, energetic, conversational voice] Ela desenhou um gráfico. Cada quadradinho é uma pessoa, e embaixo de cada barra está o nome do bicho: cachorro, gato e peixe. [curious] Quantas pessoas responderam à pesquisa? [short pause] [engaging, energetic, conversational voice] Primeiro eu leio o nome de cada barra, para saber o que ela conta. Cada barra conta um bicho diferente. [confident, clear, unhurried voice] Então junto as três: quatro, mais dois, seis, mais um, sete. [pleased, lively voice] Sete pessoas responderam. [upbeat, encouraging voice] Aponte para a barra mais alta e diga o que ela conta. [short pause] [pleased, lively voice] É a do cachorro: quatro pessoas!
 ```
 
 ## Parte 2 · Só muda a barra que mudou
@@ -45,7 +45,7 @@
 **Fala para ElevenLabs:**
 
 ```text
-[thoughtful] O nome embaixo da barra diz o que ela conta. [upbeat, welcoming voice] A vovó chegou para o almoço e também respondeu à pesquisa da Debinha: o bicho favorito dela é o gato. [curious] Qual barra do gráfico vai mudar? [short pause] [engaging, energetic, conversational voice] Só a barra do gato ganha um quadradinho. A do cachorro e a do peixe continuam iguais, porque ninguém novo escolheu esses bichos. [pleased, lively voice] E o total passa de sete para oito: chegou uma pessoa. [engaging, energetic, conversational voice] Quando chega um dado novo, leia o nome e mude só a barra dele. [upbeat, encouraging voice] Agora é a sua vez, com um gráfico de frutas: maçã, banana e uva. [curious] Quantas frutas o gráfico conta ao todo? [short pause] [upbeat, encouraging voice] Para descobrir, clique em Próxima parte.
+[thoughtful] O nome embaixo da barra diz o que ela conta. [upbeat, welcoming voice] A vovó chegou para o almoço e também respondeu à pesquisa da Debinha: o bicho favorito dela é o gato. [curious] Qual barra do gráfico vai mudar? [short pause] [engaging, energetic, conversational voice] Só a barra do gato ganha um quadradinho. A do cachorro e a do peixe continuam iguais, porque ninguém novo escolheu esses bichos. [pleased, lively voice] E o total passa de sete para oito: chegou uma pessoa. [engaging, energetic, conversational voice] Quando chega um dado novo, leia o nome e mude só a barra dele. [upbeat, encouraging voice] Agora é a sua vez, com um gráfico de frutas: maçã, banana e uva. [curious] Quantas frutas o gráfico conta ao todo? [short pause] [upbeat, encouraging voice] Conte uma coluna de cada vez. Depois junte as três quantidades.
 ```
 
 ## Faça você
@@ -68,5 +68,5 @@ Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento
 **Fala para ElevenLabs:**
 
 ```text
-[upbeat, welcoming voice] O Dedé está brincando de feirante, e a tabela da banca dele diz: maçãs, cinco; bananas, três; todas as frutas, oito. [thoughtful] Ele quis saber quantas frutas tinha e somou as três linhas. [interested, animated voice] Cinco, mais três, mais oito: dezesseis frutas! [curious] O que aconteceu? [short pause] [reassuring, encouraging voice] A linha das todas as frutas já junta as maçãs e as bananas. Somando de novo, cada fruta foi contada duas vezes. [pleased, lively voice] A banca tem oito frutas, como a própria tabela já dizia. [engaging, energetic, conversational voice] Antes de somar, leia o nome de cada linha. [upbeat, encouraging voice] Explique com as suas palavras por que não são dezesseis frutas. [short pause] Quando terminar, clique em Concluir aula.
+[upbeat, welcoming voice] O Dedé está brincando de feirante, e a tabela da banca dele diz: maçãs, cinco; bananas, três; todas as frutas, oito. [thoughtful] Ele quis saber quantas frutas tinha e somou as três linhas. [interested, animated voice] Cinco, mais três, mais oito: dezesseis frutas! [curious] O que aconteceu? [short pause] [reassuring, encouraging voice] A linha das todas as frutas já junta as maçãs e as bananas. Somando de novo, cada fruta foi contada duas vezes. [pleased, lively voice] A banca tem oito frutas, como a própria tabela já dizia. [engaging, energetic, conversational voice] Antes de somar, leia o nome de cada linha. [upbeat, encouraging voice] Explique com as suas palavras por que não são dezesseis frutas. [short pause] Cada fruta entra na contagem uma vez só.
 ```

@@ -18,6 +18,7 @@ import { Check, CreditCard, Pause, Receipt, ShieldCheck } from 'lucide-react'
 import Link from 'next/link'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { toast } from 'sonner'
+import { useAssinaturaDaFamilia } from '@/components/familia/account/use-assinatura-da-familia'
 import {
   ConfirmarLink,
   useConfirmarQueEVoce,
@@ -41,6 +42,7 @@ import {
   juntarNomes,
   nomesDosAdultos,
   periodoDaAssinatura,
+  primeiroCicloEmConferencia,
   quantosAdultos,
   rotaDaAssinatura,
 } from '@/lib/compras'
@@ -49,7 +51,6 @@ import { formatCentsStr, formatDate } from '@/lib/format'
 import { PACKAGE_LOCK_PATH } from '@/lib/package-lock'
 import {
   type FamilyPaymentSummaryView,
-  type FamilySubscriptionsView,
   type MySubscriptionView,
   nextChargeDate,
   PAYMENT_METHOD_LABELS,
@@ -114,7 +115,10 @@ function PaymentStatusChip({ status }: { status: string }) {
   )
 }
 
-function SubscriptionStatusChip({ status }: { status: string }) {
+function SubscriptionStatusChip({ sub }: { sub: AssinaturaNaTela }) {
+  if (primeiroCicloEmConferencia(sub))
+    return <span className="sz-tag sz-tag-atencao">Pagamento em conferência</span>
+  const { status } = sub
   const label = SUBSCRIPTION_STATUS_LABELS[status] ?? status
   if (status === 'ACTIVE')
     return (
@@ -124,41 +128,6 @@ function SubscriptionStatusChip({ status }: { status: string }) {
       </span>
     )
   return <span className={cn('sz-tag', status === 'PENDING' && 'sz-tag-atencao')}>{label}</span>
-}
-
-/** A leitura da assinatura da família (Mesa da família, lote 6). */
-type LeituraDaFamilia =
-  | { kind: 'desligada' }
-  | { kind: 'lendo' }
-  | { kind: 'ok'; view: FamilySubscriptionsView }
-  | { kind: 'nenhuma' }
-  | { kind: 'falhou' }
-
-/** Sem família que veja a cobrança (ex-membro, sem família, assinatura comum): só as da conta. */
-const SEM_FAMILIA = new Set(['FAMILY_BILLING_SCOPE_REQUIRED', 'NOT_FOUND', 'OWN_ACCOUNT_REQUIRED'])
-
-function useAssinaturaDaFamilia(ligada: boolean) {
-  const [leitura, setLeitura] = useState<LeituraDaFamilia>(
-    ligada ? { kind: 'lendo' } : { kind: 'desligada' },
-  )
-  const ler = useCallback(async () => {
-    if (!ligada) return
-    setLeitura({ kind: 'lendo' })
-    try {
-      const view = await apiGet<FamilySubscriptionsView>('/api/payments/my/family-subscriptions')
-      if (!Array.isArray(view?.items) || !Array.isArray(view.adults))
-        throw new Error('Leitura torta')
-      setLeitura({ kind: 'ok', view })
-    } catch (error) {
-      const code = error && typeof error === 'object' && 'code' in error ? String(error.code) : ''
-      const status = error && typeof error === 'object' && 'status' in error ? error.status : 0
-      setLeitura(SEM_FAMILIA.has(code) || status === 404 ? { kind: 'nenhuma' } : { kind: 'falhou' })
-    }
-  }, [ligada])
-  useEffect(() => {
-    void ler()
-  }, [ler])
-  return { leitura, ler }
 }
 
 /** O aviso de uma ação recusada; o login antigo leva ao "Confirme que é você". */
@@ -208,11 +177,21 @@ export function SubscriptionsSection({
   const familia = leitura.kind === 'ok' ? leitura.view : null
   const assinaturas = assinaturasNaTela(familia, subs)
   const destaque = assinaturaEmDestaque(assinaturas)
+  const conferindo = destaque ? primeiroCicloEmConferencia(destaque) : false
   const prontas = !loading && leitura.kind !== 'lendo'
   // biome-ignore lint/correctness/useExhaustiveDependencies: o destaque é recriado a cada render; a página só precisa saber quando muda o que ela usa (id, estado e quem troca o cartão).
   useEffect(() => {
     if (prontas) onDestaque?.(destaque)
-  }, [prontas, destaque?.id, destaque?.status, destaque?.podeTrocarCartao, onDestaque])
+  }, [
+    prontas,
+    destaque?.id,
+    destaque?.status,
+    destaque?.podeTrocarCartao,
+    destaque?.daFamilia,
+    destaque?.cancelRequestedAt,
+    conferindo,
+    onDestaque,
+  ])
 
   async function pause(sub: AssinaturaNaTela) {
     setSendingPause(true)
@@ -245,7 +224,9 @@ export function SubscriptionsSection({
     try {
       // O motivo é opcional: ajuda a equipe a entender as saídas, sem travar o cancelamento.
       await apiSend(rotaDaAssinatura(sub), 'DELETE', reason ? { reason } : undefined)
-      const texto = 'Renovação cancelada. O acesso continua até o fim do período já pago.'
+      const texto = primeiroCicloEmConferencia(sub)
+        ? 'Renovação cancelada. Consulte a primeira cobrança no histórico.'
+        : 'Renovação cancelada. O acesso continua até o fim do período já pago.'
       toast.success(texto)
       setAviso({ texto, reauth: false, ok: true })
     } catch (error) {
@@ -276,7 +257,7 @@ export function SubscriptionsSection({
   const comebackId = comebackSubscriptionId(subs)
   const outras = assinaturas.filter((item) => item.id !== destaque.id)
   const ativa = destaque.status === 'ACTIVE' && !destaque.cancelRequestedAt
-  const next = proximaCobranca(destaque)
+  const next = conferindo ? null : proximaCobranca(destaque)
   const frase = familia ? fraseDosAdultos(familia, destaque) : null
   const adultos = familia && destaque.daFamilia ? nomesDosAdultos(familia.adults) : null
   const preco = formatCentsStr(destaque.amountInCents)
@@ -304,12 +285,12 @@ export function SubscriptionsSection({
               {destaque.description ?? 'Assinatura'}
             </h2>
           </div>
-          <SubscriptionStatusChip status={destaque.status} />
+          <SubscriptionStatusChip sub={destaque} />
         </div>
         <dl className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
           <Numero valor={preco} rotulo={periodoDaAssinatura(destaque.intervalMonths)} />
           <Numero
-            valor={next ? dayPt.format(next) : 'Sem nova cobrança'}
+            valor={next ? dayPt.format(next) : ativa ? 'Data a confirmar' : 'Sem nova cobrança'}
             rotulo={
               destaque.card
                 ? next
@@ -323,7 +304,7 @@ export function SubscriptionsSection({
           {adultos && familia ? (
             <Numero valor={quantosAdultos(familia.adults.length)} rotulo={adultos} />
           ) : null}
-          {criancas && destaque.daFamilia !== false ? (
+          {criancas && destaque.daFamilia && !conferindo && criancas.limite !== 0 ? (
             <Numero
               valor={criancasNoPlanoTexto(criancas)}
               rotulo={
@@ -341,6 +322,12 @@ export function SubscriptionsSection({
       destaque.cancelRequestedAt ||
       destaque.pendingOperation ? (
         <div className="flex flex-col gap-3 p-6 md:px-7">
+          {conferindo ? (
+            <p role="status">
+              Ainda não recebemos a confirmação do primeiro pagamento. Acompanhe a cobrança no
+              histórico abaixo antes de tentar assinar de novo.
+            </p>
+          ) : null}
           <SubscriptionOperationNotice operation={destaque.pendingOperation} />
           {destaque.cancelRequestedAt && destaque.status === 'ACTIVE' ? (
             <p role="status" className="text-muted-foreground">
@@ -368,7 +355,7 @@ export function SubscriptionsSection({
                   />
                 </Acao>
               ) : null}
-              {destaque.pause?.available ? (
+              {destaque.pause?.available && !conferindo ? (
                 <Acao texto="A renovação para e mandamos um lembrete em 30 ou 60 dias, como preferir.">
                   <button
                     type="button"
@@ -383,7 +370,13 @@ export function SubscriptionsSection({
                   </button>
                 </Acao>
               ) : null}
-              <Acao texto="Pela conta, sem telefonema. O acesso continua até o fim do período pago.">
+              <Acao
+                texto={
+                  conferindo
+                    ? 'Interrompe as próximas cobranças. A primeira ainda está em conferência.'
+                    : 'Pela conta, sem telefonema. O acesso continua até o fim do período pago.'
+                }
+              >
                 <button
                   type="button"
                   className="sz-btn-danger min-h-11 w-full"
@@ -544,11 +537,17 @@ export function SubscriptionsSection({
           }
         >
           <p className="text-muted-foreground">
-            Ninguém é cobrado de novo, e o{' '}
-            <strong className="text-foreground">
-              acesso continua até o fim do período já pago
-            </strong>
-            . Depois disso, a plataforma fica indisponível até uma nova assinatura.
+            {primeiroCicloEmConferencia(confirming) ? (
+              'O cancelamento interrompe as renovações. A primeira cobrança ainda está em conferência.'
+            ) : (
+              <>
+                Ninguém é cobrado de novo, e o{' '}
+                <strong className="text-foreground">
+                  acesso continua até o fim do período já pago
+                </strong>
+                . Depois disso, a plataforma fica indisponível até uma nova assinatura.
+              </>
+            )}
             {confirming.daFamilia && familia && familia.adults.length > 1
               ? ' Os adultos da família recebem o aviso.'
               : ''}
@@ -649,7 +648,7 @@ function OutraAssinatura({
             : null}
         </p>
       </div>
-      <SubscriptionStatusChip status={sub.status} />
+      <SubscriptionStatusChip sub={sub} />
       <SubscriptionOperationNotice operation={sub.pendingOperation} />
       {sub.pause?.reminder ? (
         <p role="status" className="basis-full text-muted-foreground">
@@ -665,7 +664,7 @@ function OutraAssinatura({
           onUpdated={onUpdated}
         />
       ) : null}
-      {ativa && sub.pause?.available ? (
+      {ativa && sub.pause?.available && !primeiroCicloEmConferencia(sub) ? (
         <button type="button" className="sz-btn-outline min-h-11" onClick={onPausar}>
           Pausar
         </button>

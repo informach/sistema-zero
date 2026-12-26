@@ -8,7 +8,8 @@ import { defineConfig, devices } from '@playwright/test'
  * `MP_ONLINE_STACK_KIDS=1`): Auth, borda, serviço de salas com o kernel certificado e o build de
  * produção do app Kids. A pessoa da equipe abre a sala no editor, no computador do projeto; os
  * aparelhos de cada navegador ficam no teste. As contas do ensaio são fixas e o caso muda a sala
- * delas: cada navegador roda com o seu ensaio (`--project`).
+ * delas: cada navegador roda com o seu ensaio (`--project`). O segundo caso (MP-57, parte 2) tem a
+ * criança abrindo a sala pelo app Kids (`MP_ONLINE_STACK_KIDS_STUDIO=1`).
  */
 const editorPort = Number(process.env.E2E_PORT ?? 5196)
 const stackPort = Number(process.env.MP_ONLINE_STACK_PORT ?? 5412)
@@ -52,6 +53,8 @@ export default defineConfig({
         MP_ONLINE_STACK_PORT: String(stackPort),
         MP_ONLINE_STACK_ORIGIN: baseURL,
         MP_ONLINE_STACK_KIDS: '1',
+        // MP-57 (parte 2): a criança abre a sala pelo app Kids e a segunda família.
+        MP_ONLINE_STACK_KIDS_STUDIO: '1',
         MP_ONLINE_STACK_KIDS_PORT: String(kidsPort),
         MULTIPLAYER_REQUIRE_QUALIFIED_KERNEL: '1',
       },

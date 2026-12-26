@@ -22,8 +22,26 @@ export const escalaDoDinheiro = () => escala
 /** A escala dos números das contas escritas sem R$: só no laboratório do Realizador sai de 1. */
 export const escalaDaConta = () => (contaNaEscala ? escala : 1)
 
-/** A escala do jogo `n` aberto: só o laboratório do Visionário e o do Realizador saem de 1. */
-export function usarEscalaDoJogo(tier, kind, n) {
+/** @type {AbortSignal | undefined} */
+let jogoAtual
+
+function aoFecharJogo() {
+  jogoAtual = undefined
+  escala = 1
+  contaNaEscala = false
+}
+
+/** A escala do jogo `n` aberto: só o laboratório do Visionário e o do Realizador saem de 1.
+ * @param {AbortSignal} [sinal]
+ */
+export function usarEscalaDoJogo(tier, kind, n, sinal) {
+  if (sinal?.aborted) return escala
+  // Há uma escala por tela, mesmo trocando de rodada. Fechar a tela anterior não afeta a nova.
+  if (sinal !== jogoAtual) {
+    jogoAtual?.removeEventListener('abort', aoFecharJogo)
+    jogoAtual = sinal
+    sinal?.addEventListener('abort', aoFecharJogo, { once: true })
+  }
   escala =
     kind !== 'lab' || typeof tier !== 'string'
       ? 1

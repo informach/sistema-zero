@@ -199,6 +199,7 @@ export function EntradaDoConvidado({ buscar = fetch as Buscar }: { buscar?: Busc
       <TelaDaSala topo={topo}>
         <JanelaDaSala
           modal={false}
+          focar
           icone={<Link2 className="size-9" aria-hidden />}
           cor="bg-muted-foreground text-white"
           titulo={invalido ? 'Este convite não vale mais' : 'Desta vez não deu'}

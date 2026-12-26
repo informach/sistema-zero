@@ -17,8 +17,8 @@ Escolher uma estratégia, mostrar a contagem e explicar com fala, desenho ou apo
 
 - 1. [Contar, comparar e transformar quantidades](aulas/01-contar-e-comparar.roteiro.md)
 - 2. [Blocos repetidos e sequências que crescem](aulas/02-sequencias-iniciais.roteiro.md)
-- 3. [Reconhecer formas em qualquer posição](aulas/03-formas-e-posicoes.roteiro.md)
-- 4. [Desenhar a relação que importa](aulas/04-problemas-com-desenho.roteiro.md)
+- 3. [Os cubinhos escondidos](aulas/03-formas-e-posicoes.roteiro.md)
+- 4. [O pedaço que falta](aulas/04-problemas-com-desenho.roteiro.md)
 - 5. [O que uma medida realmente conta](aulas/05-medir-e-comparar.roteiro.md)
 - 6. [Localizar, girar e mudar de perspectiva](aulas/06-orientacao-espacial.roteiro.md)
 - 7. [Contar com organização](aulas/07-contagem-inicial.roteiro.md)

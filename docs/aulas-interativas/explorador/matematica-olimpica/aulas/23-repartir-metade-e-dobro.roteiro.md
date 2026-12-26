@@ -4,7 +4,7 @@
 
 **Pré-requisitos e apoio:** Montar grupos iguais (aula 22). Leitura compartilhada, desenhos, materiais e instruções curtas. Passar do objeto ao desenho e depois ao símbolo.
 
-**Produção:** vídeo em flat 2D montado no EdiSVG, com a voz da Helena gerada no ElevenLabs a partir do `.elevenlabs.txt` desta aula. Cena, câmera, atuação e pausas: [storyboard da aula](../producao-flat2d/aula-23.storyboard.md) e `producao-flat2d/cenas.json`. Nenhuma voz ou gravação está pronta.
+**Produção:** vídeo em flat 2D montado no EdiSVG, com a voz da Helena gerada no ElevenLabs a partir do `.elevenlabs.txt` desta aula. Cena, câmera, atuação e pausas: [storyboard da aula](../producao-flat2d/aula-23.storyboard.md) e `producao-flat2d/cenas.json`. Veja as gravações e os editáveis na [revisão de produção](../producao-flat2d/REVISAO-DE-PRODUCAO.md).
 
 **Personagens:** Helena conduz e fala. Dedé e Debinha, na versão criança do acervo flat 2D (`art/aulas/flat-2d/`), atuam na cena e, nos clipes que o storyboard indica, dizem uma frase curta com a própria voz; toda criança ilustrada é um dos dois. O Zappy entra só nos clipes que o storyboard indica, com uma dúvida curta dita com a própria voz, e nunca dá a resposta; na página, ele acompanha o Faça você.
 
@@ -33,7 +33,7 @@
 **Fala para ElevenLabs:**
 
 ```text
-[upbeat, welcoming voice] A Debinha quer pôr quinze biscoitos em três pratos, sem que um tenha mais que o outro. [curious] Quantos biscoitos vão em cada prato? [short pause] [confident, clear, unhurried voice] Um para cada prato, e de novo, até acabar. Cada volta gasta três biscoitos. [pleased, lively voice] Cinco em cada prato. Quinze dividido em três partes iguais dá cinco. [engaging, energetic, conversational voice] Repartir é dar o mesmo tanto para cada um. E o tanto de um prato é a terça parte de quinze. O vezes confere: três pratos de cinco juntam quinze de novo. E se fossem dezesseis biscoitos? Cinco em cada prato, e sobra um. O que sobra se chama resto. É como dar as cartas de um jogo: uma para cada, até o monte acabar. [upbeat, encouraging voice] Mostre nos dedos quantos biscoitos ficaram em cada prato. [short pause] Agora clique em Próxima parte.
+[upbeat, welcoming voice] A Debinha quer pôr quinze biscoitos em três pratos, sem que um tenha mais que o outro. [curious] Quantos biscoitos vão em cada prato? [short pause] [confident, clear, unhurried voice] Um para cada prato, e de novo, até acabar. Cada volta gasta três biscoitos. [pleased, lively voice] Cinco em cada prato. Quinze dividido em três partes iguais dá cinco. [engaging, energetic, conversational voice] Repartir é dar o mesmo tanto para cada um. E o tanto de um prato é a terça parte de quinze. O vezes confere: três pratos de cinco juntam quinze de novo. E se fossem dezesseis biscoitos? Cinco em cada prato, e sobra um. O que sobra se chama resto. É como dar as cartas de um jogo: uma para cada, até o monte acabar. [upbeat, encouraging voice] Mostre nos dedos quantos biscoitos ficaram em cada prato. [short pause] Cada prato ficou com cinco. O biscoito que sobrou fica de fora.
 ```
 
 ## Parte 2 · Metade, dobro e triplo
@@ -45,7 +45,7 @@
 **Fala para ElevenLabs:**
 
 ```text
-[thoughtful] Repartir em três partes iguais dá a terça parte. [upbeat, welcoming voice] O Dedé tem oito carrinhos e quer guardar a metade numa caixa. [curious] Quantos carrinhos vão para a caixa? [short pause] [confident, clear, unhurried voice] Metade é repartir em duas partes iguais: quatro para cá, quatro para lá. A metade de oito é quatro. [curious] E o dobro, também reparte? [engaging, energetic, conversational voice] É o contrário, Zappy: o dobro de oito são oito e mais oito, dezesseis. O triplo junta três iguais: vinte e quatro. [pleased, lively voice] Então: a metade reparte em dois, e o dobro junta dois iguais. [engaging, energetic, conversational voice] E você também pode inventar um problema para a conta: diga o total e quem vai repartir igual. [upbeat, encouraging voice] Agora é a sua vez: reparta doze maçãs em três pratos iguais. [curious] Quantas maçãs vão ficar em cada prato? [short pause] [upbeat, encouraging voice] Para descobrir, clique em Próxima parte.
+[thoughtful] Repartir em três partes iguais dá a terça parte. [upbeat, welcoming voice] O Dedé tem oito carrinhos e quer guardar a metade numa caixa. [curious] Quantos carrinhos vão para a caixa? [short pause] [confident, clear, unhurried voice] Metade é repartir em duas partes iguais: quatro para cá, quatro para lá. A metade de oito é quatro. [curious] E o dobro, também reparte? [engaging, energetic, conversational voice] É o contrário, Zappy: o dobro de oito são oito e mais oito, dezesseis. O triplo junta três iguais: vinte e quatro. [pleased, lively voice] Então: a metade reparte em dois, e o dobro junta dois iguais. [engaging, energetic, conversational voice] E você também pode inventar um problema para a conta: diga o total e quem vai repartir igual. [upbeat, encouraging voice] Agora é a sua vez: reparta doze maçãs em três pratos iguais. [curious] Quantas maçãs vão ficar em cada prato? [short pause] [upbeat, encouraging voice] Distribua uma maçã por prato e continue até acabar.
 ```
 
 ## Faça você

@@ -1,3 +1,4 @@
+import { lerVagasDoPacote } from '@/server/vagas-do-pacote'
 import 'server-only'
 import { CREATOR_CLUB_SLUGS } from '@sistemazero/core/creations'
 import {
@@ -509,15 +510,20 @@ export async function readHome(
     // Sem perfil de criança: a vaga do plano decide se aparece o cartão de cadastrar uma criança.
     temCrianca || directory === null
       ? Promise.resolve(false)
-      : getProfileAllowanceReadonly()
-          .then((allowance) =>
-            canAddProfile(
-              resolveProfileAllowance({
-                status: allowance.status,
-                maxProfiles: allowance.body?.maxProfiles,
-              }),
-              0,
-            ),
+      : Promise.all([
+          getProfileAllowanceReadonly().catch(() => ({ status: 503, body: null })),
+          lerVagasDoPacote(session),
+        ])
+          .then(([allowance, vagas]) =>
+            vagas?.kind === 'pacote'
+              ? vagas.usadas < vagas.limite
+              : canAddProfile(
+                  resolveProfileAllowance({
+                    status: allowance.status,
+                    maxProfiles: allowance.body?.maxProfiles,
+                  }),
+                  0,
+                ),
           )
           .catch(() => false),
     // Sem perfil de criança: a resposta das boas-vindas, o jogo em andamento e o Mural.

@@ -95,6 +95,26 @@ export function arrumacaoAoVivo(
   return { arrumacao: to.arrumacao, desvio: to.linha - from.linha }
 }
 
+/** O palco arrumado é o mesmo nos dois códigos: o que mudou, se mudou, foram os programas. */
+export function mesmaArrumacao(aberto: string, novo: string): boolean {
+  const from = separarArrumacao(aberto)
+  const to = from && separarArrumacao(novo)
+  return !!from && !!to && JSON.stringify(from.arrumacao) === JSON.stringify(to.arrumacao)
+}
+
+/**
+ * O código sem o que não muda o jogo: quem está escolhido no palco e o comentário do alto, que a
+ * primeira edição acrescenta ao projeto da aula.
+ */
+export const codigoDoJogo = (code: string): string =>
+  code.replace(/^(?:\/\/.*\n|\s*\n)+/, '').replace(/^ *escolhido: ".*",\n/m, '')
+
+/**
+ * O Estúdio do Explorador monta com o jogo parado (26/12/2026): a prévia conta ao palco aberto se o
+ * programa dele ficou velho, se há mudança por testar e se é para parar (`palcoExplorador.ts`).
+ */
+export const CENA_MONTAGEM = 'sz:cena-viva-montagem'
+
 export const CENA_ARRUMAR = 'sz:cena-viva-arrumar'
 export const CENA_ARRUMADO = 'sz:cena-viva-arrumado'
 

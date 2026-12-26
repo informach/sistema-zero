@@ -4,7 +4,7 @@
 
 **Pré-requisitos e apoio:** Somar de 100 em 100 até 1000. Leitura compartilhada, desenhos, materiais e instruções curtas. Passar do objeto ao desenho e depois ao símbolo.
 
-**Produção:** vídeo em flat 2D montado no EdiSVG, com a voz da Helena gerada no ElevenLabs a partir do `.elevenlabs.txt` desta aula. Cena, câmera, atuação e pausas: [storyboard da aula](../producao-flat2d/aula-29.storyboard.md) e `producao-flat2d/cenas.json`. Nenhuma voz ou gravação está pronta.
+**Produção:** vídeo em flat 2D montado no EdiSVG, com a voz da Helena gerada no ElevenLabs a partir do `.elevenlabs.txt` desta aula. Cena, câmera, atuação e pausas: [storyboard da aula](../producao-flat2d/aula-29.storyboard.md) e `producao-flat2d/cenas.json`. Veja as gravações e os editáveis na [revisão de produção](../producao-flat2d/REVISAO-DE-PRODUCAO.md).
 
 **Personagens:** Helena conduz e fala. Dedé e Debinha, na versão criança do acervo flat 2D (`art/aulas/flat-2d/`), atuam na cena e, nos clipes que o storyboard indica, dizem uma frase curta com a própria voz; toda criança ilustrada é um dos dois. O Zappy entra só nos clipes que o storyboard indica, com uma dúvida curta dita com a própria voz, e nunca dá a resposta; na página, ele acompanha o Faça você.
 
@@ -33,7 +33,7 @@
 **Fala para ElevenLabs:**
 
 ```text
-[upbeat, welcoming voice] O Dedé vai fazer um litro de suco, mas só tem um copo de duzentos mililitros. [curious] Quantos copos cheios completam a jarra? [short pause] [engaging, energetic, conversational voice] Litro e mililitro medem o que cabe. O litro é a medida grande: 1 litro são 1000 mililitros. [confident, clear, unhurried voice] Um copo, duzentos. Quatrocentos, seiscentos, oitocentos, mil. [pleased, lively voice] Cinco copos enchem a jarra até a marca. [engaging, energetic, conversational voice] Com o peso é parecido: um quilo são mil gramas. Na feira, você escolhe: uma maçã, em gramas; uma melancia, em quilos. No rótulo da embalagem está escrito quanto tem. O sal de um biscoito é tão pouquinho que vem em miligramas: mil miligramas formam um grama. [upbeat, encouraging voice] Diga em voz alta: um litro, mil mililitros. [short pause] Agora clique em Próxima parte.
+[upbeat, welcoming voice] O Dedé vai fazer um litro de suco, mas só tem um copo de duzentos mililitros. [curious] Quantos copos cheios completam a jarra? [short pause] [engaging, energetic, conversational voice] Litro e mililitro medem o que cabe. O litro é a medida grande: 1 litro são 1000 mililitros. [confident, clear, unhurried voice] Um copo, duzentos. Quatrocentos, seiscentos, oitocentos, mil. [pleased, lively voice] Cinco copos enchem a jarra até a marca. [engaging, energetic, conversational voice] Com o peso é parecido: um quilo são mil gramas. Na feira, você escolhe: uma maçã, em gramas; uma melancia, em quilos. No rótulo da embalagem está escrito quanto tem. O sal de um biscoito é tão pouquinho que vem em miligramas: mil miligramas formam um grama. [upbeat, encouraging voice] Diga em voz alta: um litro, mil mililitros. [short pause] Um litro enche o mesmo espaço que mil mililitros.
 ```
 
 ## Parte 2 · Do milímetro ao metro
@@ -45,7 +45,7 @@
 **Fala para ElevenLabs:**
 
 ```text
-[thoughtful] Um litro são mil mililitros, e um quilo são mil gramas. [upbeat, welcoming voice] A Debinha quer uma fita de um metro para enfeitar a parede, e só tem pedaços de vinte e cinco centímetros. [curious] Quantos pedaços ela precisa emendar? [short pause] [confident, clear, unhurried voice] 1 metro são 100 centímetros. Vinte e cinco, cinquenta, setenta e cinco, cem. [pleased, lively voice] Quatro pedaços formam um metro. [curious] E uma formiga, eu meço em metros? [engaging, energetic, conversational voice] Fica melhor em milímetros, Zappy: são os risquinhos da régua. E 1 centímetro são 10 milímetros. Coisa grande, unidade grande. Coisa pequena, unidade pequena. Para uma sala, uso a trena: é uma fita comprida de medir. Para o peso, a balança. Para o tempo, o relógio. [upbeat, encouraging voice] Agora é a sua vez: encha a jarra até a marca de um litro. Há copos de quinhentos e de duzentos e cinquenta mililitros. [curious] Qual copo você vai pôr primeiro? [short pause] [upbeat, encouraging voice] Para descobrir, clique em Próxima parte.
+[thoughtful] Um litro são mil mililitros, e um quilo são mil gramas. [upbeat, welcoming voice] A Debinha quer uma fita de um metro para enfeitar a parede, e só tem pedaços de vinte e cinco centímetros. [curious] Quantos pedaços ela precisa emendar? [short pause] [confident, clear, unhurried voice] 1 metro são 100 centímetros. Vinte e cinco, cinquenta, setenta e cinco, cem. [pleased, lively voice] Quatro pedaços formam um metro. [curious] E uma formiga, eu meço em metros? [engaging, energetic, conversational voice] Fica melhor em milímetros, Zappy: são os risquinhos da régua. E 1 centímetro são 10 milímetros. Coisa grande, unidade grande. Coisa pequena, unidade pequena. Para uma sala, uso a trena: é uma fita comprida de medir. Para o peso, a balança. Para o tempo, o relógio. [upbeat, encouraging voice] Agora é a sua vez: encha a jarra até a marca de um litro. Há copos de quinhentos e de duzentos e cinquenta mililitros. [curious] Qual copo você vai pôr primeiro? [short pause] [upbeat, encouraging voice] Escolha um copo. Depois veja quanto falta para a marca.
 ```
 
 ## Faça você

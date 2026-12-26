@@ -6,7 +6,7 @@ Fala completa e Na tela: [roteiro da aula](../aulas/22-grupos-iguais-e-tabuada.r
 
 ## Clipe video-22-ideia · Vezes conta grupos iguais
 
-Duração estimada: 44 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Zappy · Cenário: `quintal` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`
+Duração estimada: 46 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Zappy · Cenário: `quintal` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -17,7 +17,7 @@ Duração estimada: 44 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 | 5 | “E se um vaso tiver só duas flores?” | conjunto | O Zappy aparece ao lado da cerca, longe dos vasos, e fala. | Zappy `falando` | vasos | propor o caso de fronteira |
 | 6 | “Aí não dá, Zappy: os grupos ficam diferentes.” | comparacao | Um vaso com duas flores aparece ao lado, com um sinal de diferente; depois some. | Zappy `pensando` | três vasos | nomear a ideia |
 | 7 | “É como comprar pacotes: todos têm o mesmo tanto, e basta saber quantos pacotes são.” | proximo (corte) | Desenho de 2 a 3 s: três pacotes iguais de biscoito, com quatro biscoitos em cada. | Helena `repouso` (satisfeita) | nada da cena principal | analogia |
-| 8 | “Conte de quatro em quatro nos dedos, até o terceiro vaso.” | conjunto (corte) | Volta ao quintal; os vasos parados. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `contar-dedos` (satisfeita), junto com quem assiste | tudo | passar a vez |
+| 8 | “Levante um dedo para cada vaso e conte as flores de quatro em quatro.” | conjunto (corte) | Volta ao quintal; os vasos parados. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `contar-dedos` (satisfeita), junto com quem assiste | tudo | passar a vez |
 
 **Voz do Zappy:** “E se um vaso tiver só duas flores?” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
@@ -27,7 +27,7 @@ Duração estimada: 44 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 
 ## Clipe video-22-aplicar · Trocar a ordem não muda o total
 
-Duração estimada: 78 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança · Cenário: `quarto-da-debinha` · Figurino: Helena `helena-aula`, Debinha criança `debinha-casa`
+Duração estimada: 80 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança · Cenário: `quarto-da-debinha` · Figurino: Helena `helena-aula`, Debinha criança `debinha-casa`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |

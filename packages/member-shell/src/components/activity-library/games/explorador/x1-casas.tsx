@@ -5,9 +5,9 @@ import { useEffect, useState } from 'react'
 import { cn } from '../../../../lib/cn'
 import { useFaiscaDrag } from '../faisca-game-kit'
 import { useTemporizadores } from './a1-pecas'
-import { BALOO, em, NUNITO } from './m1-pecas'
+import { BALOO, em, NUNITO, Quadro, useRetrato } from './m1-pecas'
 import type { ExploradorGameProps } from './tipos'
-import { QuadroX1, RotuloPequeno, X1_COR } from './x1-comum'
+import { RotuloPequeno, X1_COR } from './x1-comum'
 
 /**
  * Aula 1 · As casas do número (protótipo `E01-Casas`). À esquerda, o material do vídeo (placas,
@@ -132,7 +132,7 @@ function Painel({
         <g transform="translate(6 6)">
           {Array.from({ length: material[0] }, (_, i) => (
             // biome-ignore lint/suspicious/noArrayIndexKey: as placas do material, iguais
-            <Placa key={i} x={36 + i * 100} y={40} />
+            <Placa key={i} x={21 + i * 100} y={40} />
           ))}
           {Array.from({ length: material[1] }, (_, i) => (
             // biome-ignore lint/suspicious/noArrayIndexKey: as barras do material, iguais
@@ -189,6 +189,8 @@ export function CasasGame({
   onDecide,
   onSay,
 }: ExploradorGameProps<'aula_exp_casas'>) {
+  const [ref, retrato] = useRetrato()
+  const topo = config.material ? 390 : 192
   const decide = onDecide ?? onPlay
   const parado = disabled || mode === 'still'
   const [sel, setSel] = useState<number | null>(null)
@@ -242,135 +244,150 @@ export function CasasGame({
   })
 
   return (
-    <QuadroX1>
-      <Painel material={config.material} />
-      <svg
-        aria-hidden="true"
-        width="1152"
-        height="552"
-        style={{ ...em(0, 0), pointerEvents: 'none' }}
+    <div ref={ref} className="w-full min-w-0">
+      <Quadro
+        largura={retrato ? 600 : 1152}
+        altura={retrato ? topo + 534 : 552}
+        fundo={X1_COR.quadro}
       >
-        <path d="M604 30 V520" stroke={X1_COR.clara} strokeWidth="3" strokeDasharray="8 8" />
-      </svg>
-      {CASAS_NOMES.map((nome, c) => (
-        <button
-          key={nome}
-          type="button"
-          aria-label={nome}
-          disabled={parado}
-          onClick={() => tocarCasa(c)}
-          className="flex flex-col items-center border-0"
-          style={{
-            ...em(CASA_X[c] ?? 0, 38, 130, 120),
-            padding: '8px 0 0',
-            gap: 6,
-            borderRadius: '24px 24px 12px 12px',
-            background: '#fff',
-            boxShadow: `0 0 0 3px ${X1_COR.clara}`,
-            cursor: parado ? 'default' : 'pointer',
-            zIndex: 6,
-          }}
-        >
-          <Cabeca casa={c} />
-          <span style={{ ...BALOO, fontSize: 20, color: X1_COR.funda }}>{nome}</span>
-        </button>
-      ))}
-      {CASAS_NOMES.map((nome, c) => {
-        const cheia = vistas[c] !== null
-        const quer = sel !== null && !cheia
-        return (
-          <button
-            key={nome}
-            type="button"
-            data-fg-drop={`casa-${c}`}
-            aria-label={`Casa das ${nome}${cheia ? ', com cartão' : ', vazia'}`}
-            disabled={parado}
-            onClick={() => tocarCasa(c)}
-            className={cn('border-0 p-0', marks.has(`casa-${c}`) && 'fg-wrong')}
-            style={{
-              ...em(CASA_X[c] ?? 0, CASA_Y, 130, 130),
-              borderRadius: 26,
-              background: quer ? X1_COR.amareloClaro : '#fff',
-              boxShadow: quer ? `0 0 0 4px ${X1_COR.amarelo}` : `0 0 0 3px ${X1_COR.clara}`,
-              cursor: parado ? 'default' : 'pointer',
-              zIndex: 6,
-            }}
+        <Painel material={config.material} />
+        <div style={retrato ? em(-571, topo, 1152, 534) : undefined}>
+          <svg
+            aria-hidden="true"
+            width="1152"
+            height="552"
+            style={{ ...em(0, 0), pointerEvents: 'none' }}
           >
-            <svg width="130" height="130" viewBox="0 0 130 130" aria-hidden="true">
-              <rect
-                x="9"
-                y="9"
-                width="112"
-                height="112"
-                rx="20"
-                fill="none"
-                stroke={quer ? '#e8a317' : X1_COR.linha}
-                strokeWidth="4"
-                strokeDasharray="11 8"
-              />
-            </svg>
-          </button>
-        )
-      })}
-      <div
-        className="flex items-center justify-center"
-        style={{ ...em(626, 324, 490, 44), gap: 10, zIndex: 5 }}
-      >
-        <RotuloPequeno>o número:</RotuloPequeno>
-        <span
-          aria-live="polite"
-          style={{ ...BALOO, fontSize: 34, letterSpacing: '.08em', color: X1_COR.funda }}
-        >
-          {numero}
-        </span>
-      </div>
-      {config.cartas.map((valor, cartao) => {
-        const casa = casaDe(cartao)
-        const [x, y] =
-          casa >= 0 ? [(CASA_X[casa] ?? 0) + 10, CASA_Y + 10] : (BANDEJA[cartao] ?? [0, 0])
-        const escolhido = sel === cartao
-        const bound = drag.bind(`cartao-${cartao}`, parado)
-        return (
-          <div
-            // biome-ignore lint/suspicious/noArrayIndexKey: os cartões são fixos, pela posição na bandeja
-            key={cartao}
-            className="transition-[left,top] duration-200"
-            style={{ ...em(x, y, CARTAO, CARTAO), zIndex: 20 }}
-          >
+            <path
+              d={retrato ? 'M610 8 H1136' : 'M604 30 V520'}
+              stroke={X1_COR.clara}
+              strokeWidth="3"
+              strokeDasharray="8 8"
+            />
+          </svg>
+          {CASAS_NOMES.map((nome, c) => (
             <button
+              key={nome}
               type="button"
-              aria-label={`Cartão ${valor}`}
-              aria-pressed={escolhido}
+              aria-label={nome}
               disabled={parado}
-              onPointerDown={bound.onPointerDown}
-              onPointerMove={bound.onPointerMove}
-              onPointerUp={bound.onPointerUp}
-              onPointerCancel={bound.onPointerCancel}
-              onClick={drag.tap(() => tocarCartao(cartao))}
-              className={cn('border-0 p-0', treme && !voltou && casa >= 0 && 'fg-wrong')}
+              onClick={() => tocarCasa(c)}
+              className="flex flex-col items-center border-0"
               style={{
-                ...BALOO,
-                width: CARTAO,
-                height: CARTAO,
-                borderRadius: 24,
+                ...em(CASA_X[c] ?? 0, 38, 130, 120),
+                padding: '8px 0 0',
+                gap: 6,
+                borderRadius: '24px 24px 12px 12px',
                 background: '#fff',
-                fontSize: 64,
-                color: X1_COR.funda,
-                touchAction: 'none',
-                cursor: parado ? 'default' : 'grab',
-                boxShadow: escolhido
-                  ? `0 0 0 5px ${X1_COR.tinta}, 0 7px 0 5px ${X1_COR.tinta}`
-                  : casa >= 0
-                    ? `0 0 0 4px ${X1_COR.ilha}, 0 7px 0 4px ${X1_COR.ilhaEscura}`
-                    : `0 0 0 3px ${X1_COR.linha}, 0 7px 0 3px ${X1_COR.linha}`,
-                ...bound.style,
+                boxShadow: `0 0 0 3px ${X1_COR.clara}`,
+                cursor: parado ? 'default' : 'pointer',
+                zIndex: 6,
               }}
             >
-              {valor}
+              <Cabeca casa={c} />
+              <span style={{ ...BALOO, fontSize: retrato ? 24 : 20, color: X1_COR.funda }}>
+                {nome}
+              </span>
             </button>
+          ))}
+          {CASAS_NOMES.map((nome, c) => {
+            const cheia = vistas[c] !== null
+            const quer = sel !== null && !cheia
+            return (
+              <button
+                key={nome}
+                type="button"
+                data-fg-drop={`casa-${c}`}
+                aria-label={`Casa das ${nome}${cheia ? ', com cartão' : ', vazia'}`}
+                disabled={parado}
+                onClick={() => tocarCasa(c)}
+                className={cn('border-0 p-0', marks.has(`casa-${c}`) && 'fg-wrong')}
+                style={{
+                  ...em(CASA_X[c] ?? 0, CASA_Y, 130, 130),
+                  borderRadius: 26,
+                  background: quer ? X1_COR.amareloClaro : '#fff',
+                  boxShadow: quer ? `0 0 0 4px ${X1_COR.amarelo}` : `0 0 0 3px ${X1_COR.clara}`,
+                  cursor: parado ? 'default' : 'pointer',
+                  zIndex: 6,
+                }}
+              >
+                <svg width="130" height="130" viewBox="0 0 130 130" aria-hidden="true">
+                  <rect
+                    x="9"
+                    y="9"
+                    width="112"
+                    height="112"
+                    rx="20"
+                    fill="none"
+                    stroke={quer ? '#e8a317' : X1_COR.linha}
+                    strokeWidth="4"
+                    strokeDasharray="11 8"
+                  />
+                </svg>
+              </button>
+            )
+          })}
+          <div
+            className="flex items-center justify-center"
+            style={{ ...em(626, 324, 490, 44), gap: 10, zIndex: 5 }}
+          >
+            <RotuloPequeno>o número:</RotuloPequeno>
+            <span
+              aria-live="polite"
+              style={{ ...BALOO, fontSize: 34, letterSpacing: '.08em', color: X1_COR.funda }}
+            >
+              {numero}
+            </span>
           </div>
-        )
-      })}
-    </QuadroX1>
+          {config.cartas.map((valor, cartao) => {
+            const casa = casaDe(cartao)
+            const [x, y] =
+              casa >= 0 ? [(CASA_X[casa] ?? 0) + 10, CASA_Y + 10] : (BANDEJA[cartao] ?? [0, 0])
+            const escolhido = sel === cartao
+            const bound = drag.bind(`cartao-${cartao}`, parado)
+            return (
+              <div
+                // biome-ignore lint/suspicious/noArrayIndexKey: os cartões são fixos, pela posição na bandeja
+                key={cartao}
+                className="transition-[left,top] duration-200"
+                style={{ ...em(x, y, CARTAO, CARTAO), zIndex: 20 }}
+              >
+                <button
+                  type="button"
+                  aria-label={`Cartão ${valor}`}
+                  aria-pressed={escolhido}
+                  disabled={parado}
+                  onPointerDown={bound.onPointerDown}
+                  onPointerMove={bound.onPointerMove}
+                  onPointerUp={bound.onPointerUp}
+                  onPointerCancel={bound.onPointerCancel}
+                  onClick={drag.tap(() => tocarCartao(cartao))}
+                  className={cn('border-0 p-0', treme && !voltou && casa >= 0 && 'fg-wrong')}
+                  style={{
+                    ...BALOO,
+                    width: CARTAO,
+                    height: CARTAO,
+                    borderRadius: 24,
+                    background: '#fff',
+                    fontSize: 64,
+                    color: X1_COR.funda,
+                    touchAction: 'none',
+                    cursor: parado ? 'default' : 'grab',
+                    boxShadow: escolhido
+                      ? `0 0 0 5px ${X1_COR.tinta}, 0 7px 0 5px ${X1_COR.tinta}`
+                      : casa >= 0
+                        ? `0 0 0 4px ${X1_COR.ilha}, 0 7px 0 4px ${X1_COR.ilhaEscura}`
+                        : `0 0 0 3px ${X1_COR.linha}, 0 7px 0 3px ${X1_COR.linha}`,
+                    ...bound.style,
+                  }}
+                >
+                  {valor}
+                </button>
+              </div>
+            )
+          })}
+        </div>
+      </Quadro>
+    </div>
   )
 }

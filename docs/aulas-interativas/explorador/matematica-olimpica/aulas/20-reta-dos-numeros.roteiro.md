@@ -4,7 +4,7 @@
 
 **Pré-requisitos e apoio:** Ler números até 1000 (aula 19). Leitura compartilhada, desenhos, materiais e instruções curtas. Passar do objeto ao desenho e depois ao símbolo.
 
-**Produção:** vídeo em flat 2D montado no EdiSVG, com a voz da Helena gerada no ElevenLabs a partir do `.elevenlabs.txt` desta aula. Cena, câmera, atuação e pausas: [storyboard da aula](../producao-flat2d/aula-20.storyboard.md) e `producao-flat2d/cenas.json`. Nenhuma voz ou gravação está pronta.
+**Produção:** vídeo em flat 2D montado no EdiSVG, com a voz da Helena gerada no ElevenLabs a partir do `.elevenlabs.txt` desta aula. Cena, câmera, atuação e pausas: [storyboard da aula](../producao-flat2d/aula-20.storyboard.md) e `producao-flat2d/cenas.json`. Veja as gravações e os editáveis na [revisão de produção](../producao-flat2d/REVISAO-DE-PRODUCAO.md).
 
 **Personagens:** Helena conduz e fala. Dedé e Debinha, na versão criança do acervo flat 2D (`art/aulas/flat-2d/`), atuam na cena e, nos clipes que o storyboard indica, dizem uma frase curta com a própria voz; toda criança ilustrada é um dos dois. O Zappy entra só nos clipes que o storyboard indica, com uma dúvida curta dita com a própria voz, e nunca dá a resposta; na página, ele acompanha o Faça você.
 
@@ -33,7 +33,7 @@
 **Fala para ElevenLabs:**
 
 ```text
-[upbeat, welcoming voice] A Debinha brinca numa reta desenhada no chão da praça, com uma bandeirinha sem número. [engaging, energetic, conversational voice] Do zero até a bandeirinha, ela deu dois saltos de cem e cinco saltos de dez. [curious] Que número está na bandeirinha? [short pause] [confident, clear, unhurried voice] Os saltos contam o número: cem, duzentos. Depois, dez em dez: duzentos e dez, vinte, trinta, quarenta, cinquenta. [pleased, lively voice] Duzentos e cinquenta! [engaging, energetic, conversational voice] Para a direita, o número aumenta: é somar. Para a esquerda, ele diminui: é tirar. Do duzentos e cinquenta, volto trinta: três saltos de dez para a esquerda. Chego ao duzentos e vinte. É como uma escada: subir aumenta, descer diminui, e cada degrau conta. [upbeat, encouraging voice] Com o dedo no ar, dê os dois saltos grandes e os cinco pequenos. [short pause] Agora clique em Próxima parte.
+[upbeat, welcoming voice] A Debinha brinca numa reta desenhada no chão da praça, com uma bandeirinha sem número. [engaging, energetic, conversational voice] Do zero até a bandeirinha, ela deu dois saltos de cem e cinco saltos de dez. [curious] Que número está na bandeirinha? [short pause] [confident, clear, unhurried voice] Os saltos contam o número: cem, duzentos. Depois, dez em dez: duzentos e dez, vinte, trinta, quarenta, cinquenta. [pleased, lively voice] Duzentos e cinquenta! [engaging, energetic, conversational voice] Para a direita, o número aumenta: é somar. Para a esquerda, ele diminui: é tirar. Do duzentos e cinquenta, volto trinta: três saltos de dez para a esquerda. Chego ao duzentos e vinte. É como uma escada: subir aumenta, descer diminui, e cada degrau conta. [upbeat, encouraging voice] Com o dedo no ar, dê os dois saltos grandes e os cinco pequenos. [short pause] Dois de cem e cinco de dez. Chegamos a duzentos e cinquenta.
 ```
 
 ## Parte 2 · Perto de qual centena
@@ -45,7 +45,7 @@
 **Fala para ElevenLabs:**
 
 ```text
-[thoughtful] Na reta, os saltos mostram onde cada número mora. [upbeat, welcoming voice] O Dedé contou duzentos e oitenta botões e quer dizer isso de um jeito rápido. [curious] São quase duzentos ou quase trezentos botões? [short pause] [confident, clear, unhurried voice] Olhe na reta. Do duzentos e oitenta até o trezentos faltam vinte. De volta até o duzentos são oitenta. [pleased, lively voice] Vinte é mais perto. São quase trezentos botões: isso é estimar. [engaging, energetic, conversational voice] A reta ajuda até na conta de cabeça. Quarenta e cinco mais dezenove: salto vinte e volto um. [curious] Por que não dar dezenove saltinhos de um? [engaging, energetic, conversational voice] Daria certo, Zappy, mas demora mais. Primeiro os saltos grandes, depois os pequenos. [upbeat, encouraging voice] Agora é a sua vez: o pino está no zero e precisa chegar ao trezentos e quarenta. [curious] Quantos saltos de cem dá para dar sem passar? [short pause] [upbeat, encouraging voice] Para descobrir, clique em Próxima parte.
+[thoughtful] Na reta, os saltos mostram onde cada número mora. [upbeat, welcoming voice] O Dedé contou duzentos e oitenta botões e quer dizer isso de um jeito rápido. [curious] São quase duzentos ou quase trezentos botões? [short pause] [confident, clear, unhurried voice] Olhe na reta. Do duzentos e oitenta até o trezentos faltam vinte. De volta até o duzentos são oitenta. [pleased, lively voice] Vinte é mais perto. São quase trezentos botões: isso é estimar. [engaging, energetic, conversational voice] A reta ajuda até na conta de cabeça. Quarenta e cinco mais dezenove: salto vinte e volto um. [curious] Por que não dar dezenove saltinhos de um? [engaging, energetic, conversational voice] Daria certo, Zappy, mas demora mais. Primeiro os saltos grandes, depois os pequenos. [upbeat, encouraging voice] Agora é a sua vez: o pino está no zero e precisa chegar ao trezentos e quarenta. [curious] Quantos saltos de cem dá para dar sem passar? [short pause] [upbeat, encouraging voice] Veja onde o pino cai depois de cada salto grande.
 ```
 
 ## Faça você

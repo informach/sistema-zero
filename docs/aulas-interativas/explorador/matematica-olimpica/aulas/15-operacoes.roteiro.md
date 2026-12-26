@@ -4,7 +4,7 @@
 
 **Pré-requisitos e apoio:** Conferir o domínio dos fundamentos indicados no mapa do curso. Leitura compartilhada, desenhos, materiais e instruções curtas. Passar do objeto ao desenho e depois ao símbolo.
 
-**Produção:** vídeo em flat 2D montado no EdiSVG, com a voz da Helena gerada no ElevenLabs a partir do `.elevenlabs.txt` desta aula. Cena, câmera, atuação e pausas: [storyboard da aula](../producao-flat2d/aula-15.storyboard.md) e `producao-flat2d/cenas.json`. Nenhuma voz ou gravação está pronta.
+**Produção:** vídeo em flat 2D montado no EdiSVG, com a voz da Helena gerada no ElevenLabs a partir do `.elevenlabs.txt` desta aula. Cena, câmera, atuação e pausas: [storyboard da aula](../producao-flat2d/aula-15.storyboard.md) e `producao-flat2d/cenas.json`. Veja as gravações e os editáveis na [revisão de produção](../producao-flat2d/REVISAO-DE-PRODUCAO.md).
 
 **Personagens:** Helena conduz e fala. Dedé e Debinha, na versão criança do acervo flat 2D (`art/aulas/flat-2d/`), atuam na cena e, nos clipes que o storyboard indica, dizem uma frase curta com a própria voz; toda criança ilustrada é um dos dois. O Zappy entra só nos clipes que o storyboard indica, com uma dúvida curta dita com a própria voz, e nunca dá a resposta; na página, ele acompanha o Faça você.
 
@@ -33,7 +33,7 @@
 **Fala para ElevenLabs:**
 
 ```text
-[upbeat, welcoming voice] O Dedé quer guardar dez carrinhos em garagens de brinquedo, e em cada garagem cabem quatro. [curious] Quantas garagens ele precisa para guardar todos? [short pause] [confident, clear, unhurried voice] Uma garagem cheia guarda quatro. Duas guardam oito. [curious] Então duas garagens bastam, né? [engaging, energetic, conversational voice] Olha só, Zappy: sobraram dois carrinhos. Eles também precisam ficar guardados. [pleased, lively voice] Então são três garagens: duas cheias e uma com dois carrinhos. [engaging, energetic, conversational voice] É como um passeio de carro: se sobra uma pessoa, precisa de mais um carro, mesmo que ele vá meio vazio. [upbeat, encouraging voice] Mostre nos dedos quantas garagens o Dedé usou. [short pause] Agora clique em Próxima parte.
+[upbeat, welcoming voice] O Dedé quer guardar dez carrinhos em garagens de brinquedo, e em cada garagem cabem quatro. [curious] Quantas garagens ele precisa para guardar todos? [short pause] [confident, clear, unhurried voice] Uma garagem cheia guarda quatro. Duas guardam oito. [curious] Então duas garagens bastam, né? [engaging, energetic, conversational voice] Olha só, Zappy: sobraram dois carrinhos. Eles também precisam ficar guardados. [pleased, lively voice] Então são três garagens: duas cheias e uma com dois carrinhos. [engaging, energetic, conversational voice] É como um passeio de carro: se sobra uma pessoa, precisa de mais um carro, mesmo que ele vá meio vazio. [upbeat, encouraging voice] Mostre nos dedos quantas garagens o Dedé usou. [short pause] Três garagens. A última ficou com dois carrinhos.
 ```
 
 ## Parte 2 · A pergunta decide a sobra
@@ -45,7 +45,7 @@
 **Fala para ElevenLabs:**
 
 ```text
-[thoughtful] Para guardar todos os carrinhos, a sobra ganhou uma garagem. [upbeat, welcoming voice] A Debinha tem dez adesivos e quer dar quatro para cada amiga, num envelope. [curious] Quantas amigas ganham um envelope com quatro? [short pause] [confident, clear, unhurried voice] Um envelope com quatro, outro com quatro: oito adesivos. Sobram dois. [engaging, energetic, conversational voice] Dois adesivos não completam um envelope de quatro. Por isso, duas amigas ganham envelope, e os dois que sobraram ficam com a Debinha. Com os carrinhos, a sobra pediu mais uma garagem. Com os adesivos, a sobra não forma outro envelope. Quem decide é a pergunta. [upbeat, encouraging voice] Agora é a sua vez. São trinta e uma peças, e cabem cinco em cada caixa. [curious] Quantas caixas você precisa para guardar todas? [short pause] [upbeat, encouraging voice] Para descobrir, clique em Próxima parte.
+[thoughtful] Para guardar todos os carrinhos, a sobra ganhou uma garagem. [upbeat, welcoming voice] A Debinha tem dez adesivos e quer dar quatro para cada amiga, num envelope. [curious] Quantas amigas ganham um envelope com quatro? [short pause] [confident, clear, unhurried voice] Um envelope com quatro, outro com quatro: oito adesivos. Sobram dois. [engaging, energetic, conversational voice] Dois adesivos não completam um envelope de quatro. Por isso, duas amigas ganham envelope, e os dois que sobraram ficam com a Debinha. Com os carrinhos, a sobra pediu mais uma garagem. Com os adesivos, a sobra não forma outro envelope. Quem decide é a pergunta. [upbeat, encouraging voice] Agora é a sua vez. São trinta e uma peças, e cabem cinco em cada caixa. [curious] Quantas caixas você precisa para guardar todas? [short pause] [upbeat, encouraging voice] Encha uma caixa de cada vez e veja se ainda sobram peças.
 ```
 
 ## Faça você

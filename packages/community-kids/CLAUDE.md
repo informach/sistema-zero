@@ -37,15 +37,39 @@ Um menu só nas sete faixas: mudam os lugares (`platformNavItems` do `nav.ts`) e
 ## A abertura dos jogos das bibliotecas: "Veja como joga" (24/12/2026)
 
 Pedido dela: a demonstração parecia o próprio jogo, e a criança tentava jogar ali.
-- A demonstração é uma telinha menor (`faisca/demonstracao-do-jogo.tsx`, `inert`), com o jogo de verdade
-  dentro, encolhido por `encaixe.tsx`. "Vamos!" fica grande e amarelo logo abaixo, pulsa quando ela acaba, e o
+- Na Faísca e no Explorador, a demonstração é uma telinha menor (`jogos/demonstracao.tsx`, `inert`), com o jogo de verdade
+  dentro, encolhido por `jogos/encaixe.tsx`. "Vamos!" fica grande e amarelo logo abaixo, pulsa quando ela acaba, e o
   Zappy diz "Agora é a sua vez! Toque em Vamos". Um só "Ouvir"; as rodadas são só um sinal pequeno.
-- Os passos moram em `faisca/demonstracoes/` (`faisca.ts`, `explorador.ts`): a mão faz UMA jogada, do começo ao
+- Os passos moram em `jogos/demonstracoes/` (`faisca.ts`, `explorador.ts`): a mão faz UMA jogada, do começo ao
   fim (de 1 a 3 passos, cada um com fala), num exemplo DIFERENTE de todas as rodadas, para não dar a resposta.
   Jogo novo precisa da sua: `tests/faisca-demonstracoes.test.ts` cobra isso nos nove níveis.
 - Conferência em navegador: `tests/visual/varrer-aberturas.mjs --so=<nivel>` (a mão acha a peça, o toque muda a
   tela, o "Vamos!" cabe) e `varrer-atividades.mjs` (nada passa do cartão), com o
   `serve-activity-interactive-preview.ts` no ar.
+- Do Construtor ao Realizador, a primeira vez abre com o exemplo do próprio jogo e os nomes das rodadas (a moldura de
+  `packages/ui/src/kids/moldura`); a Computação do Explorador abre direto na rodada, porque há aulas gravadas assim. Nos
+  testes, passe pela abertura com `abrirRodada` (`tests/support/computacao-tela.ts`).
+
+## Os jogos em roteiro: Computação e Matemática das bibliotecas (25/12/2026)
+
+Rodam num `<iframe sandbox="allow-scripts">`, com origem opaca: o jogo não lê nada da plataforma nem da sessão. O mapa é da
+plataforma (`components/kids/bibliotecas`); a conversa entre os dois está em `bibliotecas/quadro/contrato.ts`, e o
+documento é montado em `bibliotecas/quadro/documento.ts`.
+- **Computação** (`public/computacao-<faixa>/`, com `components/kids/computacao/tela.ts`): cada nível tem `roteiro.json`
+  (os textos) e `jogos.js` (o palco); os três níveis do Realizador dividem o `jogos.js`. O comum fica em
+  `public/computacao-comum`: `tela.js`, `fala.js` e `rodadas.js` (as atividades descritas em `telas`).
+- **Matemática do Construtor ao Realizador** (`public/mat-construtor/<nível>/`, com `construtor/matematica/tela.ts`): o
+  comum são `tela.js`, `comum.js` e `tela.css`. O `tela.css` do `realizador-basico` vale nos três níveis do Realizador.
+- **Letra e imagem vão escritas dentro do documento**: a `tela.ts` lê o arquivo e o entrega ao jogo como `data:`, em
+  `images`. Siga assim: nenhum `jogos.js` aponta para um caminho do site. O rosto de quem aparece pelo nome é o da idade
+  da faixa (`ROSTOS`, em `computacao/tela.ts`), nunca a inicial numa bolinha (`tests/computacao-retratos.test.ts`).
+- **"Ver exemplo":** `exemplos` no roteiro, `exemplos.js` em Matemática (e `workedData` no Realizador). É sempre outro
+  caso, nunca a resposta da rodada.
+- **O recado do erro diz o que aconteceu na tela.** Se o teste parou antes de a luz acender, ele não fala da luz.
+- **Mudou o texto do `roteiro.json`?** Rode o gerador em `docs/aulas-interativas/<faixa>/bibliotecas/computacao` e publique
+  no Admin (`docs/operations/publicar-bibliotecas.md`). `tests/computacao-textos.test.ts` reprova o cadastro que ficou para
+  trás, e `tests/computacao-pergunta.test.ts` cobra a pergunta à vista, a dica e um exemplo por rodada.
+- O nome no alto é o da biblioteca (`libraryLearnerName`, no core), nunca escrito no roteiro.
 
 ## A festa do fim da aula mostra o jogo (24/12/2026)
 
@@ -100,6 +124,13 @@ Pedido dela: "Mostre para um adulto o que você fez" não dizia como. A frase sa
   sala e a partida (`components/kids/multiplayer/sala-de-jogo.tsx`) com o jogo da SALA. O tempo
   do dia chega pelo evento `sz:usage-tempo` da `UsageGuard` (aviso a 2 min; acabou, só a criança
   sai).
+- MP-57 (26/12/2026): a sala que recusa o lugar por estar cheia (`PLAYER_LIMIT`, o pedido aprovado
+  quando os quatro lugares já tinham dono) mostra "Desta vez não deu" com a frase da sala cheia,
+  nunca "Você não está mais nesta sala." a quem nem entrou. O leitor de tela ouve a partida
+  (`[data-sala-anuncio]`, `role="status"` sempre montado: "A partida começou." e, depois da queda,
+  "Você voltou para a partida."), e a recusa do pedido (`JanelaDaSala` com `focar`) recebe o foco ao
+  aparecer. Teste: `tests/multiplayer-sala-anuncios.test.tsx`; no navegador, o ensaio
+  `studio/e2e/multiplayer-online-dispositivos.spec.ts`.
 - Convidado: `/convidado` e `/convidado/sala/<id>`, cookie PRÓPRIO `sz_kids_convidado`
   (`server/guest-play-routes.ts`) e rotas `/api/convidado/*` (`server/guest-play.ts`, lista
   fechada; o proxy não pede a prova da sessão do app nelas). Testes:
@@ -133,10 +164,9 @@ lugar do servidor (sem login, backend nem dados de alunos).
 ## O Simulado do Realizador no Kids (19/12/2026)
 
 - `components/kids/realizador/simulado.ts`: `ehSimuladoDoRealizador(content)` = faixa `realizador`,
-  modo `assessment` e `lerSimulado` não nulo (a família não chega ao conteúdo). Ramos depois dos do
-  Visionário: `SimuladoDoRealizadorNaTentativa` (plano, `resumoDoSimulado`, "Depois:" com o resumo
-  e, só na intermediária, a questão aberta) e `SimuladoDoRealizadorNaFicha` (com "Não sabe por onde
-  começar? Faça a sondagem").
+  modo `assessment` e `lerSimulado` não nulo (a família não chega ao conteúdo). Só nele a tela do
+  simulado (`simulado/tela.tsx`) tem o resumo (`resumoDoSimulado`), a questão aberta (só na
+  intermediária) e, na ficha, "Não sabe por onde começar? Faça a sondagem".
 - `components/kids/realizador/provas.ts`: o mapa único `percurso → slug + título da biblioteca`. O
   catálogo da pessoa não traz o slug: `fichaDaProvaDoRealizador` acha a biblioteca pelo título e
   abre a atividade única dela; sem ela, a sondagem leva a `/trilhas`.
@@ -147,8 +177,6 @@ lugar do servidor (sem login, backend nem dados de alunos).
   vencido ou desfeito; 5xx vira recado). `robots.ts` libera `/resumo/` para o noindex ser lido.
 - BFF: `tentativas/[attemptId]/resumo`, `tentativas/[attemptId]/links` (+ `[linkId]`) e
   `realizador/sondagem`.
-- Treinar: `jogosDoRealizadorBasico()` + `construtor/matematica/catalogo-realizador.ts`; `mapa.tsx`
-  manda `jogo` no `realizador-basico`, e o `jogos.js` dele chama `resumeGame`.
 - Prévia: `/?simulado=realizador/exemplo`, `realizador/exemplo-olimpica` e as provas do gerador.
 - Testes: `tests/realizador-simulado.test.ts`, `tests/simulado-realizador-tela.test.tsx` +
   `fixtures/simulado-realizador.fixture.tsx` e `tests/realizador-resumo-publico.test.ts`.
@@ -195,6 +223,12 @@ baixo), como o Criar; só a criação aberta recolhe. Quem diz é o `galleryNav`
   seções abaixo saíram; o resto delas vale. O desenho está no member-shell ("A prova com as peças do
   design system"). A sondagem do Realizador (`realizador/sondagem.tsx`) usa as mesmas peças: a pessoa
   marca a resposta e toca em Próxima.
+- **"Treinar"** (`lib/simulado-treino.ts`): uma função por matéria, para as seis faixas e os três níveis,
+  `jogosDeMatematica(faixa, niveis)`, `jogosDeComputacao(faixa)` e `missoesDeFinancas(faixa)`. Cada uma acha a biblioteca do
+  nível como o mapa a reconhece (o acervo inteiro, com o endereço fixo e o nome só para ordenar a busca) e devolve o
+  endereço dela com `?jogo=NN`; no Explorador, Matemática devolve a ficha do jogo. Nível que a criança não alcança fica
+  de fora, e o botão some. As funções `jogosDo<Faixa>Basico` e os `catalogo-<faixa>.ts` saíram. Testes:
+  `tests/treino-matematica.test.ts` e os `tests/<faixa>-simulado.test.ts`.
 - **Biblioteca sem mapa** (`components/kids/bibliotecas/biblioteca-sem-mapa.tsx`): quando nenhum mapa
   reconhece o acervo, os cartões da `ListaDeAtividades`, a mesma da etapa biblioteca da trilha
   (`band-tracks/library-step.tsx`), com espera, vazia e "não veio". As estrelas vêm do `useEstrelas`;
@@ -210,14 +244,8 @@ baixo), como o Criar; só a criação aberta recolhe. Quem diz é o `galleryNav`
 ## O Simulado do Visionário no Kids (18/12/2026)
 
 - `components/kids/visionario/simulado.ts`: `ehSimuladoDoVisionario(content)` = faixa
-  `visionario`, modo `assessment` e `lerSimulado` não nulo. Ramos logo depois dos do Arquiteto:
-  `SimuladoDoVisionarioNaTentativa` e `SimuladoDoVisionarioNaFicha` (`visionario/simulado-tela.tsx`,
-  a mesma tela cheia do Arquiteto, com `faixa="visionario"`, o plano pela rota e
-  `viewerId`/`gravarFala`).
-- `lib/simulado-treino.ts`: `jogosDoVisionarioBasico()` pelo catálogo leve
-  `construtor/matematica/catalogo-visionario.ts` (o nível `visionario-basico`), pelo mesmo
-  `jogosDoBasicoPorJogo` do Arquiteto. `mapa.tsx` manda `jogo` também no `visionario-basico`, e
-  `public/mat-construtor/visionario-basico/jogos.js` chama `resumeGame(jogo - 1)` depois do `menu()`.
+  `visionario`, modo `assessment` e `lerSimulado` não nulo. A tela é a de todas as faixas, com o plano
+  pela rota e `viewerId`/`gravarFala`, como no Arquiteto.
 - Prévia: `/?simulado=visionario/exemplo` (com a 2ª fase em itens), `visionario/exemplo-objetiva`
   (com o plano do dia) e `visionario/obmep-3-fase-1` etc. quando o `.v2.json` existir.
 - Testes: `tests/visionario-simulado.test.ts` (detector, catálogo, Treinar, `jogos.js`) e
@@ -228,16 +256,9 @@ baixo), como o Criar; só a criação aberta recolhe. Quem diz é o `galleryNav`
 ## O Simulado do Arquiteto no Kids (18/12/2026)
 
 - `components/kids/arquiteto/simulado.ts`: `ehSimuladoDoArquiteto(content)` = faixa `arquiteto`,
-  modo `assessment` e `lerSimulado` não nulo. Ramos logo depois dos do Inventor, nas mesmas
-  condições: `SimuladoDoArquitetoNaTentativa` e `SimuladoDoArquitetoNaFicha`
-  (`arquiteto/simulado-tela.tsx`, tela cheia como a do Inventor), com `viewerId`/`gravarFala` como
-  o Inventor e o plano por `planoDoSimulado({base: '/api/bibliotecas', attemptId})` (a rota
+  modo `assessment` e `lerSimulado` não nulo. A tela é a de todas as faixas, com `viewerId`/`gravarFala`
+  como o Inventor e o plano por `planoDoSimulado({base: '/api/bibliotecas', attemptId})` (a rota
   `tentativas/[attemptId]/plano`). Mesmo com `?rodada=1`, a tentativa nova abre no "Meu plano".
-- `lib/simulado-treino.ts`: `jogosDoArquitetoBasico()` pelo catálogo leve
-  `construtor/matematica/catalogo-arquiteto.ts` (ids e títulos de `arquiteto-basico.json`, o
-  reconhecimento do nível `arquiteto-basico`) devolve `jogo → /bibliotecas/<biblioteca>?jogo=NN`.
-  `mapa.tsx` manda `jogo` também no `arquiteto-basico`, e
-  `public/mat-construtor/arquiteto-basico/jogos.js` chama `resumeGame(jogo - 1)` depois do `menu()`.
 - Prévia: `/?simulado=arquiteto/exemplo` e `arquiteto/exemplo-canguru` (a prova pequena dos testes;
   `arquiteto/obmep-2-fase-1` etc. quando o `.v2.json` existir); o plano fica na memória da página.
 - Testes: `tests/arquiteto-simulado.test.ts` (detector, catálogo, Treinar, `jogos.js`) e
@@ -248,17 +269,10 @@ baixo), como o Criar; só a criação aberta recolhe. Quem diz é o `galleryNav`
 ## O Simulado do Inventor no Kids (18/12/2026)
 
 - `components/kids/inventor/simulado.ts`: `ehSimuladoDoInventor(content)` = faixa `inventor`, modo
-  `assessment` e `lerSimulado` não nulo (escolha, número ou a questão em itens da 2ª fase). Ramos
-  logo depois dos do Construtor, nas mesmas condições: `SimuladoDoInventorNaTentativa` e
-  `SimuladoDoInventorNaFicha` (`inventor/simulado-tela.tsx`, tela cheia como a do Construtor). A
+  `assessment` e `lerSimulado` não nulo (escolha, número ou a questão em itens da 2ª fase). A
   tentativa recebe `viewerId` (o `x-sz-viewer` da `midiaDaExplicacao`) e `gravarFala`
   (`studioRecordedSpeechAllowed`, lido na `page.tsx` da tentativa com o `getGamificationReadonly`
   do layout, em cache): sem a permissão, o item c fica com Escrever e Desenhar.
-- `lib/simulado-treino.ts`: `jogosDoInventorBasico()` acha a biblioteca do Básico do Inventor pelo
-  catálogo leve `construtor/matematica/catalogo-inventor.ts` (ids e títulos de `inventor.json`, o
-  mesmo reconhecimento do nível `inventor` de `tentativas.ts`, importado sob demanda) e devolve
-  `jogo → /bibliotecas/<biblioteca>?jogo=NN`. `mapa.tsx` manda `jogo` também no nível `inventor`, e
-  `public/mat-construtor/inventor/jogos.js` chama `resumeGame(jogo - 1)` depois do `menu()`.
 - Prévia: `/?simulado=inventor/obmep-1-fase-1` (e `inventor/obmep-1-fase-2`, `inventor/canguru-e`,
   `inventor/adaptado-canguru-b` quando o `.v2.json` existir) e `inventor/exemplo` (a prova pequena
   dos testes); `&fala=1` liga o Falar; o desenho e a fala ficam no navegador.
@@ -269,36 +283,17 @@ baixo), como o Criar; só a criação aberta recolhe. Quem diz é o `galleryNav`
 ## O Simulado do Explorador e o do Construtor no Kids (17/12/2026)
 
 - `components/kids/explorador/simulado.ts`: `ehSimuladoDoExplorador(content)` = faixa
-  `explorador`, modo `assessment` e todos os passos de escolha. Ramos em `attempt-player.tsx`
-  (`SimuladoNaTentativa`, nas mesmas condições da Vila) e em `activity-sheet.tsx` (`SimuladoNaFicha`:
-  a ficha é a abertura; Começar e Continuar vão com `?rodada=1`, que abre já na questão; prova
-  entregue mostra "Ver o resultado"). A tela é a `FaiscaTelaDeJogo` (sem o menu) no azul do canvas.
+  `explorador`, modo `assessment` e todos os passos de escolha. A ficha é a abertura: Começar e
+  Continuar vão com `?rodada=1`, que abre já na questão; prova entregue mostra "Ver o resultado".
 - `components/kids/construtor/simulado.ts`: `ehSimuladoDoConstrutor(content)` = faixa
-  `construtor`, modo `assessment` e todos os passos de escolha ou de número. Ramos logo depois dos
-  do Explorador, nas mesmas condições: `SimuladoDoConstrutorNaTentativa` e
-  `SimuladoDoConstrutorNaFicha` (`construtor/simulado-tela.tsx`), o mesmo player com
-  `faixa="construtor"` numa tela cheia própria (sem o menu, `useTelaCheia` exportado da
-  `faisca-jogos`; a casca desenha o chão `#e9eef6` e a barra de borda a borda). As provas v1 de hoje
-  (só escolha, sem figura) também casam com o detector e abrem na casca nova.
-- `lib/simulado-treino.ts`: `jogosDoExploradorBasico()` lê `/api/bibliotecas` e acha a biblioteca
-  cujo acervo é SÓ de paradas do Explorador Básico (pelo título, como o mapa; as que dizem
-  "Explorador" no nome primeiro) e devolve `aula → /bibliotecas/atividade/<id>?revisao=…&biblioteca=…`
-  (a ficha do jogo). `jogosDoConstrutorBasico()` acha a biblioteca que o mapa do Construtor
-  reconhece como o Básico (acervo inteiro, até 10 páginas; `isConstructorBasicLibrary`;
-  desiste na primeira página com título de fora, pelo
-  `isConstructorBasicTitle`; "Construtor" no nome primeiro; o reconhecimento é importado sob
-  demanda) e devolve `aula → /bibliotecas/<biblioteca>?jogo=NN`. Falha ou nada achado: o
-  "Treinar" some.
+  `construtor`, modo `assessment` e todos os passos de escolha ou de número.
 - **`?jogo=NN` nos mapas de Matemática do Construtor em diante, em todos os níveis**: a página da
   biblioteca lê o parâmetro (`jogoPedido`, de `construtor/matematica/tela.ts`: 1–48, o resto é nada)
-  e passa por `LibraryActivities` ao `ConstructorMap`, que manda `jogo` na mensagem inicial ao iframe.
-  Nos Básicos o `jogos.js` chama `resumeGame(jogo - 1)`; nos outros quem abre é o
-  `public/mat-construtor/comum.js`, que o `gameDocument` põe no fim dos 15 mapas. Número que o nível
-  não tem deixa a criança no mapa. Em Educação financeira (`MapaDasFinancas` e `MapaDaVila`) o endereço troca
+  e passa por `LibraryActivities` ao mapa, que pede o jogo ao quadro (`{ type: 'jogar', jogo }`, contando de 0);
+  quem abre é o `resumeGame` de `public/mat-construtor/tela.js`. Número que o nível não tem deixa a criança no mapa. Em Educação financeira (`MapaDasFinancas` e `MapaDaVila`) o endereço troca
   o mapa pela missão; `missoesDeFinancas` (`lib/simulado-treino.ts`) acha as do Básico da faixa.
-- **A pergunta não sai do balão**: em `tela.html` ela mora no `#normal`; a dica e o retorno moram no
-  `#reply` (`role="status"`), e o `comum.js` marca nele `data-resposta` = `dica`, `certa` ou `quase`
-  (nunca "errada"). O visual lê esse atributo; não crie outra marca por nível.
+- **A pergunta não sai do balão**: a dica e o retorno entram embaixo dela (`role="status"`), e a caixa ganha
+  `data-resposta` = `dica`, `certa` ou `quase` (nunca "errada"). O balão é o da moldura; não crie outra marca por nível.
 - Prévia: `bun tests/visual/serve-activity-interactive-preview.ts` e `/?simulado=mirim-1-fase-1`
   (`&entregue=1`, `&tela=ficha`, `&pular=1`; aceita `mirim-1-fase-2` e `adaptado-canguru-p` quando o
   `.v2.json` existir). Construtor: `/?simulado=construtor/mirim-2-fase-1` (e
@@ -440,20 +435,12 @@ Canvas D4LynS8T4XhUbqWrAtQAgj; a cópia (geradores e uma foto por prancha) fica 
 
 ### Bibliotecas do Explorador
 
-- Computação: as cores ficam nas variáveis do `:root` dos três
-  `public/computacao-explorador/**/style.css`. O `jogos.js` avisa `{ type: 'tela', jogo }` e o
-  `mapa.tsx` marca `data-faisca-tela-cheia` no `<html>`, só em `explorador-*`: o jogo ocupa a tela.
-- Matemática: a Expedição dos Números mora em `faisca/faisca-mapa*`. O "Começar" abre a próxima
-  parada e acompanha a rolagem.
-- Por dentro da trilha, `temMapaDoExplorador` (`mapa-da-etapa.ts`) decide se a etapa abre o mapa; com
-  uma só atividade, abre a atividade.
+- O mapa é o da plataforma, o mesmo das outras faixas (`components/kids/bibliotecas`). Em Computação, as cores do palco
+  ficam no `:root` dos três `public/computacao-explorador/**/style.css`; o quadro fica ao lado do menu.
+- Por dentro da trilha, `etapaTemMapa` (`bibliotecas/etapa-com-mapa.ts`) decide, nas sete faixas, se a etapa abre o
+  mapa: só com a biblioteca inteira. Com uma só atividade, abre a atividade.
 - A origem `mapa-<trilha>` no `?de=` faz o jogo voltar ao mapa e o mapa à trilha. Nessas telas use
   `explorador/volta-ao-mapa.ts`, não `lib/activity-return`.
-- Do Construtor em diante vale o mesmo (24/12/2026): `temMapaDoConstrutorEmDiante`
-  (`construtor/mapa-da-etapa.ts`) reconhece no servidor os mapas de Matemática (pelos ids e títulos de
-  `matematica/niveis.ts`, sem importar o cliente das tentativas) e de Educação financeira. Se o acervo
-  mudar no meio do caminho, `semMapa` mostra a lista da etapa. Em Matemática o botão "Voltar para a trilha"
-  fica acima do quadro e some durante o jogo (o iframe avisa `{ type: 'tela', jogo }`).
 - **Biblioteca atualizada com partida aberta**: a partida guarda a edição em que nasceu, e o servidor
   recusa abrir outra enquanto ela existir. Matemática e Computação recomeçam na edição nova
   (`api.restart`) na primeira jogada; sem isso a criança ficava presa num erro para sempre.

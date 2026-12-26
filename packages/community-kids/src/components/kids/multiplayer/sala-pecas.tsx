@@ -3,7 +3,7 @@
 import { cn } from '@sistemazero/member-shell/lib/cn'
 import { useModalA11y } from '@sistemazero/ui/use-modal-a11y'
 import { CircleHelp, LogOut } from 'lucide-react'
-import { type ReactNode, useId } from 'react'
+import { type ReactNode, useEffect, useId } from 'react'
 
 /**
  * As peças comuns das telas da sala de jogo (MP-45 e MP-46, proposta aprovada em 23/12/2026): o topo
@@ -99,6 +99,7 @@ export function JanelaDaSala({
   onEsc,
   modal = true,
   alerta = false,
+  focar = false,
 }: {
   icone: ReactNode
   cor?: string
@@ -110,8 +111,16 @@ export function JanelaDaSala({
   modal?: boolean
   /** Aviso que a pessoa não pediu (conexão, tempo): o leitor de tela anuncia na hora. */
   alerta?: boolean
+  /**
+   * MP-57: a janela-página que troca a tela depois de um toque (a recusa do pedido) recebe o foco ao
+   * aparecer: o leitor de tela anuncia o título dela, em vez de ficar no botão que sumiu.
+   */
+  focar?: boolean
 }) {
   const ref = useModalA11y<HTMLDivElement>({ open: modal, onClose: onEsc ?? (() => {}) })
+  useEffect(() => {
+    if (focar && !modal) ref.current?.focus()
+  }, [focar, modal, ref])
   const tituloId = useId()
   const classe =
     'flex w-full max-w-[33.75rem] flex-col items-center gap-3.5 rounded-3xl border-2 border-border bg-card p-8 text-center text-card-foreground shadow-[0_6px_0_var(--border)] outline-none max-sm:p-6'

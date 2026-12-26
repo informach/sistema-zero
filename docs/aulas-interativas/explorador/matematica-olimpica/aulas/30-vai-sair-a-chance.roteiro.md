@@ -4,7 +4,7 @@
 
 **Pré-requisitos e apoio:** Comparar quantidades até 10. Leitura compartilhada, desenhos, materiais e instruções curtas. Passar do objeto ao desenho e depois ao símbolo.
 
-**Produção:** vídeo em flat 2D montado no EdiSVG, com a voz da Helena gerada no ElevenLabs a partir do `.elevenlabs.txt` desta aula. Cena, câmera, atuação e pausas: [storyboard da aula](../producao-flat2d/aula-30.storyboard.md) e `producao-flat2d/cenas.json`. Nenhuma voz ou gravação está pronta.
+**Produção:** vídeo em flat 2D montado no EdiSVG, com a voz da Helena gerada no ElevenLabs a partir do `.elevenlabs.txt` desta aula. Cena, câmera, atuação e pausas: [storyboard da aula](../producao-flat2d/aula-30.storyboard.md) e `producao-flat2d/cenas.json`. Veja as gravações e os editáveis na [revisão de produção](../producao-flat2d/REVISAO-DE-PRODUCAO.md).
 
 **Personagens:** Helena conduz e fala. Dedé e Debinha, na versão criança do acervo flat 2D (`art/aulas/flat-2d/`), atuam na cena e, nos clipes que o storyboard indica, dizem uma frase curta com a própria voz; toda criança ilustrada é um dos dois. O Zappy entra só nos clipes que o storyboard indica, com uma dúvida curta dita com a própria voz, e nunca dá a resposta; na página, ele acompanha o Faça você.
 
@@ -33,7 +33,7 @@
 **Fala para ElevenLabs:**
 
 ```text
-[upbeat, welcoming voice] A Debinha pôs quatro bolas num saco: três amarelas e uma azul. Ela vai tirar uma sem olhar. [curious] Que cor tem mais chance de sair? [short pause] [engaging, energetic, conversational voice] Primeiro, o que pode sair: amarela ou azul. São só esses dois resultados de cor. [pleased, lively voice] A amarela tem mais chance, porque há três amarelas e só uma azul. [interested, animated voice] Eu tirei a azul! [engaging, energetic, conversational voice] Pode acontecer! Mais chance não quer dizer certeza. A azul estava no saco, então também podia sair. É como olhar o céu cheio de nuvens escuras: a chuva tem muita chance, mas pode não vir. [upbeat, encouraging voice] Mostre nos dedos quantas bolas dão chance para a amarela. [short pause] Agora clique em Próxima parte.
+[upbeat, welcoming voice] A Debinha pôs quatro bolas num saco: três amarelas e uma azul. Ela vai tirar uma sem olhar. [curious] Que cor tem mais chance de sair? [short pause] [engaging, energetic, conversational voice] Primeiro, o que pode sair: amarela ou azul. São só esses dois resultados de cor. [pleased, lively voice] A amarela tem mais chance, porque há três amarelas e só uma azul. [interested, animated voice] Eu tirei a azul! [engaging, energetic, conversational voice] Pode acontecer! Mais chance não quer dizer certeza. A azul estava no saco, então também podia sair. É como olhar o céu cheio de nuvens escuras: a chuva tem muita chance, mas pode não vir. [upbeat, encouraging voice] Mostre nos dedos quantas bolas dão chance para a amarela. [short pause] Três amarelas. A azul também tem chance.
 ```
 
 ## Parte 2 · Certo e impossível
@@ -45,7 +45,7 @@
 **Fala para ElevenLabs:**
 
 ```text
-[thoughtful] Quem tem mais bolas no saco tem mais chance de sair. [upbeat, welcoming voice] O Dedé fez outro saco, com cinco bolas, todas verdes. [curious] Se ele tirar uma bola, dá para saber a cor antes? [short pause] [pleased, lively voice] Dá! Todas são verdes, então é certo que sai verde. [curious] E sair vermelha, tem alguma chance? [engaging, energetic, conversational voice] Nenhuma, Zappy: não há vermelha nesse saco. Impossível é o que não pode acontecer. [confident, clear, unhurried voice] Se eu puser uma vermelha com as cinco verdes, sair vermelha fica pouco provável, e sair verde, muito provável. [engaging, energetic, conversational voice] E se fossem cem verdes e uma vermelha? Seria improvável: quase nunca sai, mas pode sair. [upbeat, encouraging voice] Agora é a sua vez: ponha seis bolas no saco, azuis e vermelhas. A azul precisa ter mais chance. [curious] De qual cor você vai pôr mais bolas? [short pause] [upbeat, encouraging voice] Para descobrir, clique em Próxima parte.
+[thoughtful] Quem tem mais bolas no saco tem mais chance de sair. [upbeat, welcoming voice] O Dedé fez outro saco, com cinco bolas, todas verdes. [curious] Se ele tirar uma bola, dá para saber a cor antes? [short pause] [pleased, lively voice] Dá! Todas são verdes, então é certo que sai verde. [curious] E sair vermelha, tem alguma chance? [engaging, energetic, conversational voice] Nenhuma, Zappy: não há vermelha nesse saco. Impossível é o que não pode acontecer. [confident, clear, unhurried voice] Se eu puser uma vermelha com as cinco verdes, sair vermelha fica pouco provável, e sair verde, muito provável. [engaging, energetic, conversational voice] E se fossem cem verdes e uma vermelha? Seria improvável: quase nunca sai, mas pode sair. [upbeat, encouraging voice] Agora é a sua vez: ponha seis bolas no saco, azuis e vermelhas. A azul precisa ter mais chance. [curious] De qual cor você vai pôr mais bolas? [short pause] [upbeat, encouraging voice] Antes de testar, compare quantas bolas há de cada cor.
 ```
 
 ## Faça você

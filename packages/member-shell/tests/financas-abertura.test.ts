@@ -14,7 +14,7 @@ afterAll(async () => {
   if (ligouOHappyDom) await GlobalRegistrator.unregister()
 })
 
-async function abrir(tier: FinanceEdition, progresso: object = {}) {
+async function abrir(tier: FinanceEdition, progresso: object = {}, jogo = 1) {
   const { mountFinance } = await import(
     '../src/components/activity-library/games/construtor-financeira/board.js'
   )
@@ -23,9 +23,9 @@ async function abrir(tier: FinanceEdition, progresso: object = {}) {
   const board = mountFinance(element, {
     tier,
     screen: 'attempt',
-    game: 1,
+    game: jogo,
     level: 0,
-    progress: { done: {}, draft: {}, last: 1, rounds: {}, ...progresso },
+    progress: { done: {}, draft: {}, last: jogo, rounds: {}, ...progresso },
     speak: () => {},
     stop: () => {},
     onChange: () => {},
@@ -82,4 +82,37 @@ test('quem já ganhou uma estrela ou deixou uma rodada no meio volta direto para
     expect(tela.naAbertura()).toBe(false)
     tela.fechar()
   }
+})
+
+test('a última calculadora aberta conserva sua escala só até fechar', async () => {
+  const { escalaDaConta, escalaDoDinheiro } = await import(
+    '../src/components/activity-library/games/construtor-financeira/escala-do-dinheiro'
+  )
+  const { M } = await import(
+    '../src/components/activity-library/games/construtor-financeira/arquiteto-intermediario-calculos'
+  )
+  const anterior = await abrir('realizador', {}, 7)
+  expect([escalaDoDinheiro(), escalaDaConta()]).toEqual([20, 20])
+  anterior.fechar()
+  expect([escalaDoDinheiro(), escalaDaConta()]).toEqual([1, 1])
+  const atual = await abrir('visionario-intermediario')
+  expect([escalaDoDinheiro(), escalaDaConta()]).toEqual([5, 1])
+  atual.fechar()
+  expect(M(1000 * 1.005 ** 2)).toBe('R$ 1.010,03')
+  expect([escalaDoDinheiro(), escalaDaConta()]).toEqual([1, 1])
+})
+
+test('fechar uma tela antiga não muda a escala da tela atual', async () => {
+  const { escalaDoDinheiro, usarEscalaDoJogo } = await import(
+    '../src/components/activity-library/games/construtor-financeira/escala-do-dinheiro'
+  )
+  const anterior = new AbortController()
+  const atual = new AbortController()
+  usarEscalaDoJogo('realizador', 'lab', 7, anterior.signal)
+  usarEscalaDoJogo('visionario-intermediario', 'lab', 1, atual.signal)
+  anterior.abort()
+  usarEscalaDoJogo('realizador', 'lab', 7, anterior.signal)
+  expect(escalaDoDinheiro()).toBe(5)
+  atual.abort()
+  expect(escalaDoDinheiro()).toBe(1)
 })

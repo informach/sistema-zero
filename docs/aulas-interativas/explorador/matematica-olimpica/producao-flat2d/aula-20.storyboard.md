@@ -6,7 +6,7 @@ Fala completa e Na tela: [roteiro da aula](../aulas/20-reta-dos-numeros.roteiro.
 
 ## Clipe video-20-ideia · Saltos na reta dos números
 
-Duração estimada: 56 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança · Cenário: `praca` · Figurino: Helena `helena-aula`, Debinha criança `debinha-jardineira`
+Duração estimada: 59 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança · Cenário: `praca` · Figurino: Helena `helena-aula`, Debinha criança `debinha-jardineira`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -26,7 +26,7 @@ Duração estimada: 56 s (pela fala, com as pausas) · Elenco: Helena, Debinha c
 
 ## Clipe video-20-aplicar · Perto de qual centena
 
-Duração estimada: 61 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Zappy · Cenário: `sala-tapete` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`
+Duração estimada: 63 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Zappy · Cenário: `sala-tapete` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |

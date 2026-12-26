@@ -6,12 +6,12 @@ Fala completa e Na tela: [roteiro da aula](../aulas/27-espelho-dobra-e-deslize.r
 
 ## Clipe video-27-ideia · O outro lado do espelho
 
-Duração estimada: 52 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança, Zappy · Cenário: `quarto-da-debinha` · Figurino: Helena `helena-aula`, Debinha criança `debinha-casa`
+Duração estimada: 53 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança, Zappy · Cenário: `quarto-da-debinha` · Figurino: Helena `helena-aula`, Debinha criança `debinha-casa`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “A Debinha pintou meia borboleta num papel quadriculado e quer a outra metade.” | conjunto | Debinha no quarto com um papel quadriculado: meia borboleta à esquerda de uma linha rosa. Helena à esquerda. | Helena `apresentar` (curiosa); Debinha `repouso` | desenho | situar |
-| 2 | “Esta asa termina a três casas da linha.” | superior | Nada se mexe. **pausa de 3 s** | só a voz da Helena (`escuta`) | tudo | prever |
+| 2 | “Esta asa termina a três casas da linha. Onde ela termina do outro lado?” | superior | Nada se mexe. **pausa de 3 s** | só a voz da Helena (`escuta`) | tudo | prever |
 | 3 | “Conto da linha até a asa: uma, duas, três.” | superior | As casas acendem da linha para a esquerda e depois da linha para a direita. | só a voz da Helena | desenho | contar junto |
 | 4 | “É a mesma distância, do outro lado da linha.” | superior | As casas da outra metade se pintam, uma a uma. | só a voz da Helena | primeira metade | mostrar o resultado |
 | 5 | “Então é só copiar igualzinho do lado?” | conjunto | O Zappy aparece ao lado do papel, longe da borboleta, e fala. | Zappy `falando` | desenho | tentar o engano comum |
@@ -27,7 +27,7 @@ Duração estimada: 52 s (pela fala, com as pausas) · Elenco: Helena, Debinha c
 
 ## Clipe video-27-aplicar · O papel dobrado
 
-Duração estimada: 48 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `sala-mesa` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`
+Duração estimada: 52 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `sala-mesa` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |

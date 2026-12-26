@@ -4,7 +4,7 @@
 
 **Pré-requisitos e apoio:** Repartir em grupos iguais (aula 23). Leitura compartilhada, desenhos, materiais e instruções curtas. Passar do objeto ao desenho e depois ao símbolo.
 
-**Produção:** vídeo em flat 2D montado no EdiSVG, com a voz da Helena gerada no ElevenLabs a partir do `.elevenlabs.txt` desta aula. Cena, câmera, atuação e pausas: [storyboard da aula](../producao-flat2d/aula-24.storyboard.md) e `producao-flat2d/cenas.json`. Nenhuma voz ou gravação está pronta.
+**Produção:** vídeo em flat 2D montado no EdiSVG, com a voz da Helena gerada no ElevenLabs a partir do `.elevenlabs.txt` desta aula. Cena, câmera, atuação e pausas: [storyboard da aula](../producao-flat2d/aula-24.storyboard.md) e `producao-flat2d/cenas.json`. Veja as gravações e os editáveis na [revisão de produção](../producao-flat2d/REVISAO-DE-PRODUCAO.md).
 
 **Personagens:** Helena conduz e fala. Dedé e Debinha, na versão criança do acervo flat 2D (`art/aulas/flat-2d/`), atuam na cena e, nos clipes que o storyboard indica, dizem uma frase curta com a própria voz; toda criança ilustrada é um dos dois. O Zappy entra só nos clipes que o storyboard indica, com uma dúvida curta dita com a própria voz, e nunca dá a resposta; na página, ele acompanha o Faça você.
 
@@ -33,7 +33,7 @@
 **Fala para ElevenLabs:**
 
 ```text
-[upbeat, welcoming voice] O Dedé quer dividir um bolo com mais duas pessoas, e todos vão ganhar o mesmo tanto. [curious] Olhe dois jeitos de cortar em três. Em qual deles cada um ganha a terça parte? Qual bolo foi cortado do jeito certo? [short pause] [pleased, lively voice] O dos pedaços iguais. Só assim cada pedaço é a terça parte do bolo. [engaging, energetic, conversational voice] O nome da parte diz em quantos pedaços iguais eu cortei. Em dois, metade. Em três, terça parte. Em quatro, quarta parte. [confident, clear, unhurried voice] Em cinco, quinta parte. Em dez, décima parte. [engaging, energetic, conversational voice] É como uma barra de chocolate: quanto mais gente divide a barra, menor é o pedaço de cada um. [upbeat, encouraging voice] Aponte com o dedo o pedaço que é a terça parte do bolo. [short pause] Agora clique em Próxima parte.
+[upbeat, welcoming voice] O Dedé quer dividir um bolo com mais duas pessoas, e todos vão ganhar o mesmo tanto. [curious] Olhe dois jeitos de cortar em três. Em qual deles cada um ganha a terça parte? Qual bolo foi cortado do jeito certo? [short pause] [pleased, lively voice] O dos pedaços iguais. Só assim cada pedaço é a terça parte do bolo. [engaging, energetic, conversational voice] O nome da parte diz em quantos pedaços iguais eu cortei. Em dois, metade. Em três, terça parte. Em quatro, quarta parte. [confident, clear, unhurried voice] Em cinco, quinta parte. Em dez, décima parte. [engaging, energetic, conversational voice] É como uma barra de chocolate: quanto mais gente divide a barra, menor é o pedaço de cada um. [upbeat, encouraging voice] Aponte com o dedo o pedaço que é a terça parte do bolo. [short pause] Uma das três partes iguais é a terça parte.
 ```
 
 ## Parte 2 · A parte de uma coleção
@@ -45,7 +45,7 @@
 **Fala para ElevenLabs:**
 
 ```text
-[thoughtful] Cortar em três pedaços iguais dá a terça parte. [upbeat, welcoming voice] Na feira, a Debinha comprou vinte morangos e vai dar a quarta parte deles. [interested, animated voice] Mas eu não vou cortar os morangos! [curious] Quantos morangos são a quarta parte de vinte? [short pause] [confident, clear, unhurried voice] Nem precisa cortar. Quarta parte: reparto os vinte em quatro grupos iguais. Ficam cinco em cada grupo. [pleased, lively voice] Um desses grupos é a quarta parte: cinco morangos. [engaging, energetic, conversational voice] A parte também pode ser de uma coleção. É só repartir em grupos iguais e pegar um. [upbeat, encouraging voice] Agora é a sua vez, com uma barra de quatro partes iguais. Pinte a quarta parte dela. [curious] Quantas dessas partes você vai pintar? [short pause] [upbeat, encouraging voice] Para descobrir, clique em Próxima parte.
+[thoughtful] Cortar em três pedaços iguais dá a terça parte. [upbeat, welcoming voice] Na feira, a Debinha comprou vinte morangos e vai dar a quarta parte deles. [interested, animated voice] Mas eu não vou cortar os morangos! [curious] Quantos morangos são a quarta parte de vinte? [short pause] [confident, clear, unhurried voice] Nem precisa cortar. Quarta parte: reparto os vinte em quatro grupos iguais. Ficam cinco em cada grupo. [pleased, lively voice] Um desses grupos é a quarta parte: cinco morangos. [engaging, energetic, conversational voice] A parte também pode ser de uma coleção. É só repartir em grupos iguais e pegar um. [upbeat, encouraging voice] Agora é a sua vez, com uma barra de quatro partes iguais. Pinte a quarta parte dela. [curious] Quantas dessas partes você vai pintar? [short pause] [upbeat, encouraging voice] Confira se as quatro partes têm o mesmo tamanho antes de pintar.
 ```
 
 ## Faça você

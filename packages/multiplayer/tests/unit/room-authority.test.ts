@@ -163,6 +163,44 @@ describe('autoridade da sala online', () => {
     await room.dispose()
   })
 
+  test('a vaga que caiu solta o movimento que segurava: o personagem para no servidor', async () => {
+    // MP-39 a 43: a soltura da seta foi com o socket morto. Sem a soltura da sala, o controle
+    // guardado na velocidade faz o personagem correr sozinho a queda inteira.
+    const { room } = await opened([1, 2])
+    await room.step()
+    const x = () => room.state!.entities.find((item) => item.entityId === 2)!.position[0]!
+    room.receiveInput(2, 1, { seq: 7, tick: room.tick, action: 'move', values: [1, 0] })
+    await room.step()
+    await room.step()
+    const held = x()
+    await room.step()
+    expect(x()).toBeGreaterThan(held)
+    room.releaseMovement(2)
+    const frames: KernelFrame[] = []
+    await room.step((frame) => frames.push(frame))
+    expect(frames[0]!.inputs).toEqual([
+      { playerSlot: 2, seatEpoch: 1, seq: 8, tick: room.tick - 1, action: 'move', values: [0, 0] },
+    ])
+    const stopped = x()
+    for (let tick = 0; tick < 10; tick++) await room.step()
+    expect(x()).toBe(stopped)
+    // A vaga volta e anda de novo, com a sequência acima da soltura.
+    room.receiveInput(2, 1, { seq: 9, tick: room.tick, action: 'move', values: [1, 0] })
+    await room.step()
+    await room.step()
+    expect(x()).toBeGreaterThan(stopped)
+    await room.dispose()
+  })
+
+  test('sem movimento conhecido nem único, a queda não inventa controle', async () => {
+    const { room } = await opened([1, 2], cards)
+    room.releaseMovement(1)
+    const frames: KernelFrame[] = []
+    await room.step((frame) => frames.push(frame))
+    expect(frames[0]!.inputs).toEqual([])
+    await room.dispose()
+  })
+
   test('a ação de quem saiu é recusada; a saída vira evento no frame', async () => {
     const { room } = await opened([1, 2, 3])
     room.leave(3)

@@ -4,7 +4,7 @@
 
 **Pré-requisitos e apoio:** Retomar as representações e operações usadas nos exemplos; não pressupor domínio pela idade. Leitura compartilhada, desenhos, materiais e instruções curtas. Passar do objeto ao desenho e depois ao símbolo.
 
-**Produção:** vídeo em flat 2D montado no EdiSVG, com a voz da Helena gerada no ElevenLabs a partir do `.elevenlabs.txt` desta aula. Cena, câmera, atuação e pausas: [storyboard da aula](../producao-flat2d/aula-11.storyboard.md) e `producao-flat2d/cenas.json`. Nenhuma voz ou gravação está pronta.
+**Produção:** vídeo em flat 2D montado no EdiSVG, com a voz da Helena gerada no ElevenLabs a partir do `.elevenlabs.txt` desta aula. Cena, câmera, atuação e pausas: [storyboard da aula](../producao-flat2d/aula-11.storyboard.md) e `producao-flat2d/cenas.json`. Veja as gravações e os editáveis na [revisão de produção](../producao-flat2d/REVISAO-DE-PRODUCAO.md).
 
 **Personagens:** Helena conduz e fala. Dedé e Debinha, na versão criança do acervo flat 2D (`art/aulas/flat-2d/`), atuam na cena e, nos clipes que o storyboard indica, dizem uma frase curta com a própria voz; toda criança ilustrada é um dos dois. O Zappy entra só nos clipes que o storyboard indica, com uma dúvida curta dita com a própria voz, e nunca dá a resposta; na página, ele acompanha o Faça você.
 
@@ -33,7 +33,7 @@
 **Fala para ElevenLabs:**
 
 ```text
-[upbeat, welcoming voice] A Debinha está pondo piso no quarto da casa de bonecas: um chão de duas linhas de quatro quadradinhos. [engaging, energetic, conversational voice] Ela já pôs uma peça quadrada de quatro, bem no meio. Falta encaixar uma peça comprida, de dois quadradinhos, de cada lado. [curious] Deitada, a peça comprida cabe no espaço que sobrou de um lado? [short pause] [engaging, energetic, conversational voice] Deitada não cabe: ela passa da borda. [curious] E se a gente cortar o pedaço que sobra? [engaging, energetic, conversational voice] Nada de cortar, Zappy! Se eu giro a peça, ela entra certinha. Para conferir, olhe três coisas: não ficou buraco, nada passou da borda e nenhuma peça ficou em cima da outra. [confident, clear, unhurried voice] E o chão tem quantos quadradinhos? Duas linhas de quatro: quatro, oito. Esse tanto é a área do chão. [upbeat, encouraging voice] Mostre com as mãos como a Debinha girou a peça. [short pause] Agora clique em Próxima parte.
+[upbeat, welcoming voice] A Debinha está pondo piso no quarto da casa de bonecas: um chão de duas linhas de quatro quadradinhos. [engaging, energetic, conversational voice] Ela já pôs uma peça quadrada de quatro, bem no meio. Falta encaixar uma peça comprida, de dois quadradinhos, de cada lado. [curious] Deitada, a peça comprida cabe no espaço que sobrou de um lado? [short pause] [engaging, energetic, conversational voice] Deitada não cabe: ela passa da borda. [curious] E se a gente cortar o pedaço que sobra? [engaging, energetic, conversational voice] Nada de cortar, Zappy! Se eu giro a peça, ela entra certinha. Para conferir, olhe três coisas: não ficou buraco, nada passou da borda e nenhuma peça ficou em cima da outra. [confident, clear, unhurried voice] E o chão tem quantos quadradinhos? Duas linhas de quatro: quatro, oito. Esse tanto é a área do chão. [upbeat, encouraging voice] Mostre com as mãos como a Debinha girou a peça. [short pause] A peça virou e continuou do mesmo tamanho.
 ```
 
 ## Parte 2 · Linha por linha
@@ -45,7 +45,7 @@
 **Fala para ElevenLabs:**
 
 ```text
-[thoughtful] Uma peça que não cabe deitada pode caber girada. [upbeat, welcoming voice] O Dedé ganhou uma barra de chocolate de quadradinhos: duas linhas de cinco. [curious] Quantos quadradinhos tem a barra? [short pause] [confident, clear, unhurried voice] Conte uma linha: cinco. São duas linhas de cinco: cinco, dez. [engaging, energetic, conversational voice] Agora o Dedé comeu três quadradinhos. A barra ficou com um buraco. [curious] Quantos quadradinhos sobraram? [short pause] [pleased, lively voice] Dez menos três: sete. Tirar um pedaço diminui o que sobra. [upbeat, encouraging voice] Agora é a sua vez. Cubra o retângulo com as três peças, sem buraco e sem passar da borda. [curious] Quantos quadradinhos o retângulo tem? [short pause] [upbeat, encouraging voice] Para descobrir, clique em Próxima parte.
+[thoughtful] Uma peça que não cabe deitada pode caber girada. [upbeat, welcoming voice] O Dedé ganhou uma barra de chocolate de quadradinhos: duas linhas de cinco. [curious] Quantos quadradinhos tem a barra? [short pause] [confident, clear, unhurried voice] Conte uma linha: cinco. São duas linhas de cinco: cinco, dez. [engaging, energetic, conversational voice] Agora o Dedé comeu três quadradinhos. A barra ficou com um buraco. [curious] Quantos quadradinhos sobraram? [short pause] [pleased, lively voice] Dez menos três: sete. Tirar um pedaço diminui o que sobra. [upbeat, encouraging voice] Agora é a sua vez. Cubra o retângulo com as três peças, sem buraco e sem passar da borda. [curious] Quantos quadradinhos o retângulo tem? [short pause] [upbeat, encouraging voice] Cubra tudo e conte os quadradinhos de cada fila.
 ```
 
 ## Faça você
@@ -68,5 +68,5 @@ Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento
 **Fala para ElevenLabs:**
 
 ```text
-[upbeat, welcoming voice] No chão da casa de bonecas sobrou um buraco comprido, de quatro quadradinhos em fila. [thoughtful] A Debinha pegou uma peça quadrada de quatro quadradinhos. [interested, animated voice] Tem o mesmo tanto, então cabe! [curious] A peça quadrada cabe no buraco comprido? [short pause] [reassuring, encouraging voice] Não cabe. As duas têm quatro quadradinhos, mas a forma é diferente: uma é quadrada e a outra é comprida. [engaging, energetic, conversational voice] Ter o mesmo tanto de quadradinhos não quer dizer que encaixa. Confira a forma. [upbeat, encouraging voice] Desenhe no ar as duas formas: a quadrada e a comprida. [short pause] Quando terminar, clique em Concluir aula.
+[upbeat, welcoming voice] No chão da casa de bonecas sobrou um buraco comprido, de quatro quadradinhos em fila. [thoughtful] A Debinha pegou uma peça quadrada de quatro quadradinhos. [interested, animated voice] Tem o mesmo tanto, então cabe! [curious] A peça quadrada cabe no buraco comprido? [short pause] [reassuring, encouraging voice] Não cabe. As duas têm quatro quadradinhos, mas a forma é diferente: uma é quadrada e a outra é comprida. [engaging, energetic, conversational voice] Ter o mesmo tanto de quadradinhos não quer dizer que encaixa. Confira a forma. [upbeat, encouraging voice] Desenhe no ar as duas formas: a quadrada e a comprida. [short pause] Dá para mudar o formato e usar os mesmos quadradinhos.
 ```

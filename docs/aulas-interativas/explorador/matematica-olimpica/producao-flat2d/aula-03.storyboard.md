@@ -1,4 +1,4 @@
-# Aula 3 · Reconhecer formas em qualquer posição
+# Aula 3 · Os cubinhos escondidos
 
 Contar os cubinhos de um bloco por camadas e por colunas, lembrando dos que ficam escondidos. · Faça você: Quantos cubinhos tem uma camada do bloco? Depois, outro caso: Quantos cubinhos há nas três colunas juntas? · Ordem: vídeos 1 e 2, Faça você e vídeo 3 (o engano comum, que fecha a aula).
 
@@ -6,7 +6,7 @@ Fala completa e Na tela: [roteiro da aula](../aulas/03-formas-e-posicoes.roteiro
 
 ## Clipe video-3-ideia · De cima aparece o escondido
 
-Duração estimada: 54 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `sala-tapete` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`
+Duração estimada: 58 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `sala-tapete` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -25,7 +25,7 @@ Duração estimada: 54 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 
 ## Clipe video-3-ideia-1 · Cada torre tem a sua altura
 
-Duração estimada: 60 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança, Zappy · Cenário: `mesa-da-cozinha` · Figurino: Helena `helena-aula`, Debinha criança `debinha-casa`
+Duração estimada: 77 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança, Zappy · Cenário: `mesa-da-cozinha` · Figurino: Helena `helena-aula`, Debinha criança `debinha-casa`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -48,7 +48,7 @@ Duração estimada: 60 s (pela fala, com as pausas) · Elenco: Helena, Debinha c
 
 ## Clipe video-3-conferir · Olho no engano: o cubinho escondido
 
-Duração estimada: 39 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `sala-tapete` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`
+Duração estimada: 43 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `sala-tapete` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -58,7 +58,7 @@ Duração estimada: 39 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 | 4 | “O Dedé contou só o que aparece.” | detalhe | O cubo fica transparente por um instante e o bloquinho escondido pulsa. | só a voz da Helena | os outros bloquinhos | explicar o engano |
 | 5 | “Contando por camadas: quatro em cima e quatro embaixo, oito.” | superior | As duas camadas acendem, uma de cada vez, com 4 e 4; o 8 aparece grande. | só a voz da Helena | camadas | contar junto |
 | 6 | “Então, num bloco, conte por camadas, e não só o que você enxerga.” | medio | O balão do 7 some; o Dedé sorri. | Helena `apresentar` (satisfeita); Dedé `comemorar` | o 8 | nomear a ideia |
-| 7 | “Aponte onde fica o bloquinho escondido.” | conjunto | O cubo de volta, visto do canto; o lugar do escondido pulsa de leve. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `apontar-d` (satisfeita), junto com quem assiste | tudo | passar a vez |
+| 7 | “Aponte na camada de baixo o lugar do bloquinho que estava escondido.” | conjunto | O cubo de volta, visto do canto; o lugar do escondido pulsa de leve. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `apontar-d` (satisfeita), junto com quem assiste | tudo | passar a vez |
 
 **Voz do Dedé:** “Eu contei e deu sete bloquinhos!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 

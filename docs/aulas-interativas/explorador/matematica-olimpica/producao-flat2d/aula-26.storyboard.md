@@ -6,7 +6,7 @@ Fala completa e Na tela: [roteiro da aula](../aulas/26-figuras-planas-e-iguais.r
 
 ## Clipe video-26-ideia · Olhe os lados, não a posição
 
-Duração estimada: 59 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `quarto-do-dede` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`
+Duração estimada: 61 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `quarto-do-dede` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -28,7 +28,7 @@ Duração estimada: 59 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 
 ## Clipe video-26-aplicar · Figuras congruentes
 
-Duração estimada: 50 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança, Zappy · Cenário: `sala-mesa` · Figurino: Helena `helena-aula`, Debinha criança `debinha-casa`
+Duração estimada: 52 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança, Zappy · Cenário: `sala-mesa` · Figurino: Helena `helena-aula`, Debinha criança `debinha-casa`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
