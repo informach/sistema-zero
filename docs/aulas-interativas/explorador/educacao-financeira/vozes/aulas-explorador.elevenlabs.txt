@@ -822,11 +822,11 @@ Ele é como o ponteiro: a Selic pode mudar no caminho.
 
 O Tesouro Selic acompanha a Selic, que pode mudar. No Prefixado, a taxa já nasce decidida.
 
-CDB e debênture são empréstimos: alguém devolve. Quem compra uma parte vira um dos donos. Cartões. Uma fatia da fábrica, Debênture da fábrica, CDB do banco. Grupos. Empréstimo, Parte da empresa.
+CDB e debênture são empréstimos. Quem compra uma ação vira um dos donos. Cartões. Ação da fábrica, Debênture da fábrica, CDB do banco. Grupos. Empréstimo, Parte da empresa.
 
 O banco ou A fábrica ou A avó.
 
-Separe o empréstimo da parte da empresa.
+Toque em cada cartão e depois no grupo dele.
 
 Quem empresta espera a devolução.
 
@@ -842,7 +842,7 @@ A avó entregou as fichas. Quem pegou emprestado?
 
 Quem pegou emprestado foi a fábrica, então a fábrica devolve. A fatia é diferente: ninguém combinou devolver, e a avó virou uma das donas.
 
-O FGC protege a poupança e o CDB, até um limite. Debênture e ação ficam de fora. Cartões. CDB, Debênture, Poupança. Grupos. Com o escudo, Sem o escudo.
+Neste banco, o FGC protege a poupança e o CDB até um limite. O que fica de fora? Cartões. CDB, Debênture, Poupança. Grupos. Com o escudo, Sem o escudo.
 
 Sim, é a mesma vitrine ou Não, precisa ver a regra.
 
@@ -862,7 +862,7 @@ A debênture estava na mesma vitrine. Ela ganhou o escudo?
 
 Estar na mesma vitrine não basta. A regra do FGC diz o que fica protegido e até que valor.
 
-O FGC cuida dos bancos. O FGCoop cuida das cooperativas de crédito. Cartões. Conta na cooperativa, Debênture da fábrica, Poupança no banco. Grupos. FGC, FGCoop, Sem escudo.
+Lembre do banco e da cooperativa. Um dos três cartões fica sem escudo. Cartões. Conta na cooperativa, Debênture da fábrica, Poupança no banco. Grupos. FGC, FGCoop, Sem escudo.
 
 Sim, tudo ou Não, até um limite.
 
@@ -1386,7 +1386,7 @@ Só depois
 
 No dia da compra
 
-Uma fatia da fábrica
+Ação da fábrica
 
 Debênture da fábrica
 

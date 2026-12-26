@@ -1304,7 +1304,7 @@
     "casos": [
       {
         "cena": 31,
-        "prompt": "Separe o empréstimo da parte da empresa.",
+        "prompt": "Toque em cada cartão e depois no grupo dele.",
         "hints": [
           "Quem empresta espera a devolução.",
           "A fábrica, o banco ou a avó: quem ficou com as fichas?"
@@ -1312,16 +1312,16 @@
         "rever": "A avó de Debinha emprestou para a fábrica e também comprou uma fatia dela. Toque num cartão e depois no grupo.",
         "config": {
           "leituras": [
-            "CDB e debênture são empréstimos: alguém devolve. Quem compra uma parte vira um dos donos. Cartões. Uma fatia da fábrica, Debênture da fábrica, CDB do banco. Grupos. Empréstimo, Parte da empresa.",
+            "CDB e debênture são empréstimos. Quem compra uma ação vira um dos donos. Cartões. Ação da fábrica, Debênture da fábrica, CDB do banco. Grupos. Empréstimo, Parte da empresa.",
             "O banco ou A fábrica ou A avó."
           ],
           "figura": "factory",
-          "consulta": "CDB e debênture são empréstimos: alguém devolve. Quem compra uma parte vira um dos donos.",
+          "consulta": "CDB e debênture são empréstimos. Quem compra uma ação vira um dos donos.",
           "painel": {
             "tipo": "pares",
-            "itens": ["Uma fatia da fábrica", "Debênture da fábrica", "CDB do banco"],
+            "itens": ["Ação da fábrica", "Debênture da fábrica", "CDB do banco"],
             "destinos": ["Empréstimo", "Parte da empresa"],
-            "figuras": ["share", "factory", "bank"]
+            "figuras": ["fatiaVila", "emprestaVila", "bancoVilaCdb"]
           },
           "respostas": ["O banco", "A fábrica", "A avó"]
         },
@@ -1342,16 +1342,16 @@
         "rever": "O escudo tem uma regra: protege algumas coisas e outras ficam de fora, como o capacete. Toque num cartão e depois no grupo.",
         "config": {
           "leituras": [
-            "O FGC protege a poupança e o CDB, até um limite. Debênture e ação ficam de fora. Cartões. CDB, Debênture, Poupança. Grupos. Com o escudo, Sem o escudo.",
+            "Neste banco, o FGC protege a poupança e o CDB até um limite. O que fica de fora? Cartões. CDB, Debênture, Poupança. Grupos. Com o escudo, Sem o escudo.",
             "Sim, é a mesma vitrine ou Não, precisa ver a regra."
           ],
           "figura": "shield",
-          "consulta": "O FGC protege a poupança e o CDB, até um limite. Debênture e ação ficam de fora.",
+          "consulta": "Neste banco, o FGC protege a poupança e o CDB até um limite. O que fica de fora?",
           "painel": {
             "tipo": "pares",
             "itens": ["CDB", "Debênture", "Poupança"],
             "destinos": ["Com o escudo", "Sem o escudo"],
-            "figuras": ["bank", "factory", "pig"]
+            "figuras": ["bancoVilaCdb", "emprestaVila", "poupancaVila"]
           },
           "respostas": ["Sim, é a mesma vitrine", "Não, precisa ver a regra"]
         },
@@ -1372,16 +1372,16 @@
         "rever": "O FGC cuida dos bancos, e o FGCoop cuida das cooperativas de crédito. Toque num cartão e depois no grupo.",
         "config": {
           "leituras": [
-            "O FGC cuida dos bancos. O FGCoop cuida das cooperativas de crédito. Cartões. Conta na cooperativa, Debênture da fábrica, Poupança no banco. Grupos. FGC, FGCoop, Sem escudo.",
+            "Lembre do banco e da cooperativa. Um dos três cartões fica sem escudo. Cartões. Conta na cooperativa, Debênture da fábrica, Poupança no banco. Grupos. FGC, FGCoop, Sem escudo.",
             "Sim, tudo ou Não, até um limite."
           ],
           "figura": "shield",
-          "consulta": "O FGC cuida dos bancos. O FGCoop cuida das cooperativas de crédito.",
+          "consulta": "Lembre do banco e da cooperativa. Um dos três cartões fica sem escudo.",
           "painel": {
             "tipo": "pares",
             "itens": ["Conta na cooperativa", "Debênture da fábrica", "Poupança no banco"],
             "destinos": ["FGC", "FGCoop", "Sem escudo"],
-            "figuras": ["people", "factory", "bank"]
+            "figuras": ["coopVila", "emprestaVila", "poupancaVila"]
           },
           "respostas": ["Sim, tudo", "Não, até um limite"]
         },

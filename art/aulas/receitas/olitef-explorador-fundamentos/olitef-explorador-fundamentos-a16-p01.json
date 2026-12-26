@@ -1,0 +1,350 @@
+{
+  "versao": 1,
+  "cenario": "clube-vila-rua",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 212,
+      "y": 135,
+      "escala": 1.1
+    },
+    {
+      "id": "debinha-crianca",
+      "x": 1664,
+      "y": 197,
+      "escala": 1.06
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "clube-vila-avo",
+      "id": "avo",
+      "x": 454,
+      "y": 239,
+      "escala": 1.31,
+      "ate": "O papel desse"
+    },
+    {
+      "arte": "clube-vila-dez-da-avo",
+      "id": "dez-da-avo",
+      "x": 623,
+      "y": 641,
+      "escala": 0.96,
+      "ate": "O papel desse",
+      "mover": [
+        {
+          "em": "saem da avó",
+          "x": 1112,
+          "y": 637,
+          "duracao": 1.48,
+          "arco": 0
+        },
+        {
+          "em": {
+            "fala": "Foi ela",
+            "offset": 0.14,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 628,
+          "y": 640,
+          "duracao": 1.12,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-montadora",
+      "id": "montadora",
+      "x": 1109,
+      "y": 273,
+      "escala": 2.26,
+      "de": "No primeiro",
+      "ate": "O papel desse"
+    },
+    {
+      "arte": "clube-vila-fabrica-prensa",
+      "id": "fabrica-prensa",
+      "x": 882,
+      "y": 158,
+      "escala": 0.99,
+      "de": "comprar uma máquina",
+      "ate": "O papel desse"
+    },
+    {
+      "arte": "clube-vila-seta-cofre",
+      "id": "seta-cofre",
+      "x": 740,
+      "y": 371,
+      "escala": 1.92,
+      "de": "Olha a seta",
+      "ate": {
+        "fala": "A fábrica Foi ela",
+        "offset": 0.26,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-vila-via-volta",
+      "id": "via-volta",
+      "x": 722,
+      "y": 411,
+      "escala": 0.93,
+      "de": {
+        "fala": "A fábrica Foi ela",
+        "offset": 0.26,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "O papel desse"
+    },
+    {
+      "arte": "clube-vila-emprestavila",
+      "id": "emprestavila",
+      "x": 618,
+      "y": 257,
+      "escala": 2,
+      "de": "O papel desse",
+      "ate": "O segundo jeito"
+    },
+    {
+      "arte": "clube-vila-nome-debenture",
+      "id": "nome-debenture",
+      "x": 727,
+      "y": 637,
+      "escala": 1,
+      "de": "se chama debênture",
+      "ate": "O segundo jeito"
+    },
+    {
+      "arte": "clube-vila-montadora",
+      "id": "empresa",
+      "x": 543,
+      "y": 277,
+      "escala": 2.12,
+      "de": "O segundo jeito",
+      "ate": "Se a fábrica vai"
+    },
+    {
+      "arte": "clube-vila-pizza-vila",
+      "id": "pizza-vila",
+      "x": 1004,
+      "y": 249,
+      "escala": 1.48,
+      "de": "como uma pizza",
+      "ate": "e a avó comprou",
+      "seca": true
+    },
+    {
+      "arte": "clube-vila-quarto-pizza",
+      "id": "quarto-pizza",
+      "x": 1004,
+      "y": 249,
+      "escala": 1.48,
+      "de": "e a avó comprou",
+      "ate": "Aqui ninguém",
+      "seca": true
+    },
+    {
+      "arte": "clube-vila-fatia-empresa",
+      "id": "fatia-empresa",
+      "x": 1180,
+      "y": 246,
+      "escala": 1.53,
+      "de": "e a avó comprou",
+      "ate": "Aqui ninguém",
+      "mover": [
+        {
+          "em": {
+            "fala": "e a avó comprou",
+            "offset": 0.07,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1322,
+          "y": 142,
+          "duracao": 0.81,
+          "arco": 38
+        }
+      ],
+      "seca": true
+    },
+    {
+      "arte": "clube-vila-fatia-empresa",
+      "id": "acao",
+      "x": 1065,
+      "y": 284,
+      "escala": 2.04,
+      "de": "Aqui ninguém",
+      "ate": "Então a diferença"
+    },
+    {
+      "arte": "clube-vila-nome-acao",
+      "id": "nome-acao",
+      "x": 1051,
+      "y": 605,
+      "escala": 1,
+      "de": "É uma ação",
+      "ate": "Então a diferença"
+    },
+    {
+      "arte": "clube-vila-cota-sobe",
+      "id": "cota-sobe",
+      "x": 744,
+      "y": 457,
+      "escala": 1.27,
+      "de": "Se a fábrica vai",
+      "ate": "Se ela vai mal",
+      "mover": [
+        {
+          "em": "pode valer mais",
+          "x": 744,
+          "y": 256,
+          "duracao": 0.78,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-cota-desce",
+      "id": "cota-desce",
+      "x": 744,
+      "y": 258,
+      "escala": 1.27,
+      "de": "Se ela vai mal",
+      "ate": "Então a diferença",
+      "mover": [
+        {
+          "em": "pode valer menos",
+          "x": 744,
+          "y": 439,
+          "duracao": 0.83,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-nome-debenture",
+      "id": "emprestimo",
+      "x": 497,
+      "y": 542,
+      "escala": 1,
+      "de": "Então a diferença"
+    },
+    {
+      "arte": "clube-vila-emprestavila",
+      "id": "debenture",
+      "x": 476,
+      "y": 254,
+      "escala": 1.51,
+      "de": "Então a diferença"
+    },
+    {
+      "arte": "clube-vila-nome-acao",
+      "id": "rotulo-parte",
+      "x": 1105,
+      "y": 541,
+      "escala": 1,
+      "de": "e quem compra"
+    },
+    {
+      "arte": "clube-vila-fatiavila",
+      "id": "fatiavila",
+      "x": 1054,
+      "y": 234,
+      "escala": 1.46,
+      "de": "e quem compra"
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "emprestavila",
+      "plano": "detalhe",
+      "zoom": 1.4,
+      "centroX": 954,
+      "centroY": 463,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "O papel desse",
+      "ate": "O segundo jeito",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "debinha-crianca",
+      "em": "Olha a seta",
+      "pose": "apresentar",
+      "segundos": 2.13,
+      "alvo": "montadora"
+    },
+    {
+      "ator": "helena",
+      "em": "Quem combinou devolver",
+      "pose": "escuta",
+      "segundos": 4.39,
+      "junto": true
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": "Quem combinou devolver",
+      "pose": "pensar",
+      "segundos": 4.18,
+      "junto": true
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": "Aqui ninguém",
+      "pose": "apresentar",
+      "segundos": 1.75,
+      "alvo": "acao"
+    },
+    {
+      "ator": "helena",
+      "em": "na debênture",
+      "pose": "apresentar",
+      "segundos": 1.6,
+      "alvo": "debenture"
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "As fichas vão para a fábrica e voltam para a avó.",
+      "ilustracao": "dez-da-avo"
+    },
+    {
+      "acao": "O empréstimo ajuda a comprar uma máquina.",
+      "ilustracao": "fabrica-prensa"
+    },
+    {
+      "acao": "A fatia representa uma parte da empresa.",
+      "ilustracao": "quarto-pizza"
+    },
+    {
+      "acao": "A ação pode perder valor.",
+      "ilustracao": "cota-desce"
+    },
+    {
+      "acao": "O papel é o símbolo da dívida.",
+      "ilustracao": "debenture"
+    },
+    {
+      "acao": "A ação representa uma parte da fábrica.",
+      "ilustracao": "fatiavila"
+    }
+  ],
+  "dialogos": [],
+  "som": {
+    "ambiente": "jardim",
+    "volume": 0.38,
+    "efeitos": []
+  }
+}

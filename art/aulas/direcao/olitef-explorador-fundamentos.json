@@ -6467,7 +6467,7 @@
     {
       "clipe": "olitef-explorador-fundamentos-a16-p01",
       "aula": 16,
-      "duracaoEstimadaS": 58,
+      "duracaoEstimadaS": 61,
       "elenco": ["helena", "debinha-crianca"],
       "cenario": "cartoes-setas",
       "objetos": [
@@ -6666,7 +6666,7 @@
     {
       "clipe": "olitef-explorador-fundamentos-a16-p02",
       "aula": 16,
-      "duracaoEstimadaS": 60,
+      "duracaoEstimadaS": 63,
       "elenco": ["helena", "debinha-crianca"],
       "cenario": "vitrine-banco",
       "objetos": [
@@ -6830,7 +6830,7 @@
     {
       "clipe": "olitef-explorador-fundamentos-a16-p03",
       "aula": 16,
-      "duracaoEstimadaS": 55,
+      "duracaoEstimadaS": 71,
       "elenco": ["helena", "dede-crianca"],
       "cenario": "vitrine-banco",
       "objetos": [
@@ -6973,21 +6973,21 @@
           "alvo": "escudo-cooperativa",
           "mecanismo": "troca de estado",
           "detalhe": "As quatro letras acesas viram o começo da palavra cooperativa.",
-          "ocorrencia": 3
+          "ocorrencia": 4
         },
         {
           "ancora": "Cooperativa!",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "satisfeita",
-          "ocorrencia": 3
+          "ocorrencia": 4
         },
         {
           "ancora": "Cooperativa!",
           "alvo": "dede-crianca",
           "pose": "comemorar",
           "expressao": "satisfeita",
-          "ocorrencia": 3
+          "ocorrencia": 4
         },
         {
           "ancora": "Agora é a sua vez!",

@@ -5,7 +5,7 @@
 A fala vem de `roteiros/curso.json` e não é reescrita aqui. Cada âncora é um trecho exato da fala; o tempo vem do áudio gerado. Texto na cena só em números, letras de loja e rótulos curtos (no mínimo 56 px, até seis palavras); a fala explica.
 
 ## Clipe olitef-explorador-fundamentos-a16-p01 · Debênture ou pedacinho?
-Duração estimada: 58 s (pela fala, com 3 s de pausas) · Elenco: Helena, Debinha criança · Cenário: mesa da casa com os dois cartões e as setas
+Duração estimada: 61 s (pela fala, com 3 s de pausas) · Elenco: Helena, Debinha criança · Cenário: mesa da casa com os dois cartões e as setas
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -28,7 +28,7 @@ Duração estimada: 58 s (pela fala, com 3 s de pausas) · Elenco: Helena, Debin
 **Acervo usado:** elenco `helena`, `debinha-crianca`; cenário `cartoes-setas`; objetos `cartao-emprestimo`, `cartao-pedacinho`, `maquina-fabrica`, `fabrica-bicicletas`, `seta-emprestimo`, `seta-volta`, `seta-valor`, `meme-pizza`, `ficha`, `figurante-avo`. O que ainda falta desenhar está no [README](README.md).
 
 ## Clipe olitef-explorador-fundamentos-a16-p02 · FGC: um escudo com regras
-Duração estimada: 60 s (pela fala, com 3 s de pausas) · Elenco: Helena, Debinha criança · Cenário: vitrine de um banco da Vila
+Duração estimada: 63 s (pela fala, com 3 s de pausas) · Elenco: Helena, Debinha criança · Cenário: vitrine de um banco da Vila
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -49,7 +49,7 @@ Duração estimada: 60 s (pela fala, com 3 s de pausas) · Elenco: Helena, Debin
 **Acervo usado:** elenco `helena`, `debinha-crianca`; cenário `vitrine-banco`; objetos `cartao-emprestimo`, `predio-banco`, `seta-volta`, `ficha`, `escudo`, `capacete`, `joelheira`, `bicicleta`, `cartao-vitrine`. O que ainda falta desenhar está no [README](README.md).
 
 ## Clipe olitef-explorador-fundamentos-a16-p03 · O escudo das cooperativas
-Duração estimada: 55 s (pela fala, com 3 s de pausas) · Elenco: Helena, Dedé criança · Cenário: vitrine de um banco da Vila
+Duração estimada: 71 s (pela fala, com 3 s de pausas) · Elenco: Helena, Dedé criança · Cenário: vitrine de um banco da Vila
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
