@@ -8745,7 +8745,7 @@
       min-width: 0;
     }
     .kz-telinha__palco {
-      min-height: 34dvh;
+      min-height: var(--kz-telinha, 34dvh);
     }
     [data-band="faisca"] .kz-abertura .kz-balao > .kz-figura {
       width: calc(var(--fx-zappy) * 1.5);
