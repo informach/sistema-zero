@@ -4890,7 +4890,7 @@
       "clipe": "video-11-ideia",
       "aula": 11,
       "titulo": "Girar a peça para caber",
-      "duracaoEstimadaS": 64,
+      "duracaoEstimadaS": 75,
       "elenco": ["helena", "debinha-crianca", "zappy"],
       "figurino": {
         "helena": "helena-aula",
@@ -4900,19 +4900,19 @@
       "objetos": ["casa-de-bonecas", "piso-quadriculado", "peca-de-piso", "numeral-grande"],
       "planos": [
         {
-          "ancora": "A Debinha está pondo piso no quarto da casa de bonecas: um chão de duas linhas de quatro quadradinhos.",
+          "ancora": "Oi!",
           "plano": "conjunto",
           "alvo": "cena",
           "transicao": "continuidade"
         },
         {
-          "ancora": "Ela já pôs uma peça quadrada de quatro, bem no meio.",
+          "ancora": "Ela já pôs uma peça quadrada de quatro quadradinhos, bem no meio.",
           "plano": "superior",
           "alvo": "chao",
           "transicao": "corte"
         },
         {
-          "ancora": "Mostre com as mãos como a Debinha girou a peça.",
+          "ancora": "Estique um dedo de lado. Agora vire o dedo para cima, como a peça da Debinha.",
           "plano": "conjunto",
           "alvo": "peca-comprida",
           "transicao": "continuidade"
@@ -4920,24 +4920,19 @@
       ],
       "eventos": [
         {
-          "ancora": "A Debinha está pondo piso no quarto da casa de bonecas: um chão de duas linhas de quatro quadradinhos.",
+          "ancora": "Oi!",
           "alvo": "cena",
           "mecanismo": "aparecer",
-          "detalhe": "Debinha ajoelhada diante da casa de bonecas; ao lado, peças de piso. Helena à esquerda."
+          "detalhe": "Helena ao centro dá oi. Abre para a Debinha e a casinha. Vemos o quarto de cima."
         },
         {
-          "ancora": "A Debinha está pondo piso no quarto da casa de bonecas: um chão de duas linhas de quatro quadradinhos.",
+          "ancora": "Oi!",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "curiosa"
         },
         {
-          "ancora": "A Debinha está pondo piso no quarto da casa de bonecas: um chão de duas linhas de quatro quadradinhos.",
-          "alvo": "debinha-crianca",
-          "pose": "agachado"
-        },
-        {
-          "ancora": "Ela já pôs uma peça quadrada de quatro, bem no meio.",
+          "ancora": "Ela já pôs uma peça quadrada de quatro quadradinhos, bem no meio.",
           "alvo": "chao",
           "mecanismo": "aparecer",
           "detalhe": "Vista de cima do chão: a peça quadrada no meio, cobrindo as duas linhas, e uma coluna vazia de dois quadradinhos de cada lado; as duas peças compridas fora, deitadas."
@@ -4986,20 +4981,20 @@
           "detalhe": "Três marcas de conferido aparecem, uma a cada coisa falada: os cantos, a borda e as emendas."
         },
         {
-          "ancora": "E o chão tem quantos quadradinhos?",
+          "ancora": "Vamos contar quanto chão a gente cobriu?",
           "alvo": "linhas",
           "mecanismo": "contar",
           "detalhe": "As duas linhas acendem; o 8 e a palavra área aparecem grandes.",
           "manterOrigemVisivel": true
         },
         {
-          "ancora": "Mostre com as mãos como a Debinha girou a peça.",
+          "ancora": "Estique um dedo de lado. Agora vire o dedo para cima, como a peça da Debinha.",
           "alvo": "peca-comprida",
           "mecanismo": "contorno",
-          "detalhe": "Volta à casa de bonecas; a peça girada pulsa."
+          "detalhe": "Volta à casa de bonecas; uma mão acompanha a peça deitada e gira com ela até ficar em pé."
         },
         {
-          "ancora": "Mostre com as mãos como a Debinha girou a peça.",
+          "ancora": "Estique um dedo de lado. Agora vire o dedo para cima, como a peça da Debinha.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
@@ -5014,7 +5009,7 @@
           }
         },
         {
-          "ancora": "Mostre com as mãos como a Debinha girou a peça.",
+          "ancora": "Estique um dedo de lado. Agora vire o dedo para cima, como a peça da Debinha.",
           "alvo": "debinha-crianca",
           "pose": "girar-as-maos",
           "expressao": "satisfeita",
@@ -5030,7 +5025,7 @@
       "clipe": "video-11-ideia-1",
       "aula": 11,
       "titulo": "Linha por linha",
-      "duracaoEstimadaS": 49,
+      "duracaoEstimadaS": 77,
       "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -5058,14 +5053,14 @@
           "transicao": "continuidade"
         },
         {
-          "ancora": "Agora é a sua vez.",
+          "ancora": "Agora é a sua vez!",
           "plano": "medio-da-professora",
           "alvo": "palco-do-jogo",
           "transicao": "continuidade"
         },
         {
-          "ancora": "Quantos quadradinhos o retângulo tem?",
-          "plano": "conjunto",
+          "ancora": "Quando cobrir tudo, conte os quadradinhos e toque no número que mostra a área.",
+          "plano": "detalhe",
           "alvo": "retangulo",
           "transicao": "continuidade"
         }
@@ -5157,28 +5152,34 @@
           "pose": "comemorar"
         },
         {
-          "ancora": "Agora é a sua vez.",
+          "ancora": "Agora é a sua vez!",
           "alvo": "palco-do-jogo",
           "mecanismo": "troca-estado",
-          "detalhe": "Fusão para o palco do jogo da aula 11: o retângulo de quatro linhas de três e as três peças coloridas fora."
+          "detalhe": "Fusão para o palco do jogo da aula 11: o retângulo de quatro linhas de três e as três peças coloridas fora. A mão toca no laranja, em Girar e na primeira casa da grade."
         },
         {
-          "ancora": "Agora é a sua vez.",
+          "ancora": "Agora é a sua vez!",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "curiosa"
         },
         {
-          "ancora": "Quantos quadradinhos o retângulo tem?",
+          "ancora": "Quando cobrir tudo, conte os quadradinhos e toque no número que mostra a área.",
           "alvo": "retangulo",
-          "mecanismo": "lugar-vazio",
-          "detalhe": "Nenhuma peça entra."
+          "mecanismo": "aparecer",
+          "detalhe": "A mão indica a área de respostas, sem selecionar."
         },
         {
-          "ancora": "Quantos quadradinhos o retângulo tem?",
+          "ancora": "Conte cada linha até o fim.",
+          "alvo": "buraco",
+          "mecanismo": "mover",
+          "detalhe": "O destaque percorre uma linha inteira. A mão indica as cartas e depois o canto laranja, que sai da grade.",
+          "manterOrigemVisivel": true
+        },
+        {
+          "ancora": "E agora? Você conta a parte que saiu ou a que ficou?",
           "alvo": "helena",
           "pose": "escuta",
-          "expressao": "curiosa",
           "pausaS": 3,
           "espera": {
             "apos": "fim-da-ancora",
@@ -5189,16 +5190,16 @@
           }
         }
       ],
-      "terminaEm": "o retângulo do jogo vazio, com as três peças fora dele, nenhuma encaixada",
+      "terminaEm": "a grade maior e o pedaço destacado, com as opções de resposta",
       "origem": "docs/aulas-interativas/explorador/matematica-olimpica/producao-flat2d/cenas.json",
-      "direcao": "o retângulo do jogo vazio, com as três peças fora dele, nenhuma encaixada",
+      "direcao": "a grade maior e o pedaço destacado, com as opções de resposta",
       "locutor": "helena"
     },
     {
       "clipe": "video-11-conferir",
       "aula": 11,
       "titulo": "Olho no engano: mesmo tanto, outra forma",
-      "duracaoEstimadaS": 44,
+      "duracaoEstimadaS": 48,
       "elenco": ["helena", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -5208,7 +5209,7 @@
       "objetos": ["casa-de-bonecas", "peca-de-piso", "buraco-comprido"],
       "planos": [
         {
-          "ancora": "No chão da casa de bonecas sobrou um buraco comprido, de quatro quadradinhos em fila.",
+          "ancora": "No outro quarto da casa de bonecas, falta cobrir um espaço comprido, de quatro quadradinhos em fila.",
           "plano": "superior",
           "alvo": "buraco",
           "transicao": "corte"
@@ -5234,7 +5235,7 @@
       ],
       "eventos": [
         {
-          "ancora": "No chão da casa de bonecas sobrou um buraco comprido, de quatro quadradinhos em fila.",
+          "ancora": "No outro quarto da casa de bonecas, falta cobrir um espaço comprido, de quatro quadradinhos em fila.",
           "alvo": "buraco",
           "mecanismo": "aparecer",
           "detalhe": "Vista de cima: um buraco de 1 por 4 no piso."
@@ -5262,7 +5263,7 @@
           "expressao": "curiosa"
         },
         {
-          "ancora": "A peça quadrada cabe no buraco comprido?",
+          "ancora": "A peça quadrada cabe nesse espaço comprido?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
@@ -5276,7 +5277,7 @@
           }
         },
         {
-          "ancora": "A peça quadrada cabe no buraco comprido?",
+          "ancora": "A peça quadrada cabe nesse espaço comprido?",
           "alvo": "debinha-crianca",
           "pose": "pensar"
         },

@@ -2,12 +2,27 @@
 
 ## Revisão geral para 7 e 8 anos
 
-A fonte das falas é `docs/aulas-interativas-tecnico/matematica-olimpica/producao/explorador_video/`. Os 79 clipes das 32 aulas passaram pela conferência de roteiro, pausas, vozes e âncoras. Há 162 convites à participação. Os testes dos jogos passaram nos 24 arquivos da faixa. A validação visual e o teste de interação de cada aula aparecem abaixo conforme a produção avança.
+A fonte das falas é `docs/aulas-interativas-tecnico/matematica-olimpica/producao/explorador_video/`. Os 79 clipes das 32 aulas passaram pela conferência de roteiro, pausas, vozes e âncoras. A conferência após a aula 11 registra 163 convites à participação. Os testes dos jogos passaram nos 24 arquivos da faixa. A validação visual e o teste de interação de cada aula aparecem abaixo conforme a produção avança.
 
 - Removemos a leitura dos comandos de navegação. Depois de esperar a resposta, a professora confirma uma descoberta ou dá a primeira pista para jogar.
 - Uma pergunta sobre o 132 agora distingue as dezenas soltas das que já entraram na centena. Para doze flores, a criança mostra três grupos de quatro com três dedos.
 - Antes de gravar, comparar as instruções ao manifesto e jogar inclusive uma tentativa errada. Usar peças que a criança consiga contar, respeitar o tempo para ela pensar e reapresentar o problema se a parte começar em outro dia.
 - Para remontar, rodar o gerador da aula com Python em `scripts/cursos/estudio/` e seguir a receita do estúdio com o curso `matematica-olimpica-explorador`. O identificador do vídeo isolado pode se repetir entre faixas. Conferir o curso e a fala ao selecionar a gravação.
+
+## Como retomar a edição
+
+O ZIP de cada aula fica em `Editaveis/matematica-olimpica-explorador`. Para editar uma entrega em outro computador, transfira o ZIP inteiro. Abra o EdAula com a pasta de mídia ao lado e mantenha os arquivos EdSVG referenciados. O repositório guarda as receitas e as artes. O áudio gravado acompanha o pacote editável.
+
+Para alterar uma animação na fonte, use o gerador da aula em `scripts/cursos/estudio/`. Por exemplo, `python -B scripts/cursos/estudio/area_explorador.py` recria os desenhos e as três receitas da aula 11. Revise as alterações antes de montar e verifique novamente as pausas e as vozes sempre que trocar a gravação.
+
+| Aula | Gerador | Aula | Gerador |
+| --- | --- | --- | --- |
+| 1 | `figurinhas_explorador.py` | 7 | `tabela_explorador.py` |
+| 2 | `saltos_explorador.py` | 8 | `pesquisa_explorador.py` |
+| 3 | `camadas_explorador.py` | 9 | `equilibrio_explorador.py` |
+| 4 | `barras_explorador.py` | 10 | `bairro_explorador.py` |
+| 5 | `regua_explorador.py` | 11 | `area_explorador.py` |
+| 6 | `caminhos_explorador.py` | | |
 
 ## Aula 1 · Contar, comparar e transformar quantidades
 
@@ -72,3 +87,9 @@ A fonte das falas é `docs/aulas-interativas-tecnico/matematica-olimpica/produca
 - As três rotas do bairro mostram onde muda a curva. A mão segue o caminho laranja. No fim, Dedé conta cinco pontos e Helena marca os quatro intervalos do mesmo desenho.
 - Ampliei a atividade no celular, deixei a estrela e a contagem visíveis e esclareci como variar o percurso. Testei os seis caminhos, a repetição, desfazer e a rota da escola com o bebedouro em 390 × 844 e 1280 × 800. Passaram os dois testes no navegador e os 18 testes da lógica.
 - Ouvi o MP4 inteiro de 3min26,80s e reconferi a retomada da contagem e a troca com Dedé. Retirei um riso no tempo de resposta. Conferi as seis pausas, os cortes com 3,15 e 3,22 s e as 76 legendas. Áudio de −18,3 LUFS com pico de −2,6 dB. Reabri o EdAula e os três EdSVG e conferi os 139 quadros do diálogo.
+
+## Aula 11 · Compor sem perder a geometria
+
+- A casinha da Debinha mostra o que acontece com uma peça deitada e em pé. Uma mão gira junto e depois percorre os dois contornos. A barra do Dedé introduz a retirada de um pedaço.
+- Mostrei a peça laranja, o botão Girar e o encaixe no celular e no computador. O destaque para a escolha numérica abrange todas as opções. A linha do segundo desafio inclui a parte laranja até a criança tirá-la. Ajustei a bandeja e os números na atividade. Os 18 testes da lógica e as duas execuções no navegador passaram, incluindo erros, devolução, giro e as duas contagens.
+- Ouvi os 3min19,40s do MP4. Conferi sete pausas e as duas emendas de 3,20 e 3,19 s. São 74 legendas, áudio de −18,4 LUFS e pico de −2,6 dB. Reabri o EdAula e os três EdSVG e conferi os 73 quadros de diálogo do Zappy e os 87 da Debinha.

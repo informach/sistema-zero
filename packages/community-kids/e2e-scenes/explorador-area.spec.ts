@@ -1,0 +1,56 @@
+import { expect, test } from '@playwright/test'
+
+for (const [w, h] of [
+  [390, 844],
+  [1280, 800],
+] as const) {
+  test('Área · giro, bandeja, total e retirada em ' + w, async ({ browser }, info) => {
+    test.setTimeout(110000)
+    const page = await browser.newPage({ viewport: { width: w, height: h }, hasTouch: true })
+    page.setDefaultTimeout(6500)
+    const foto = async (nome: string) =>
+      page.screenshot({ path: info.outputPath(nome + w + '.png'), animations: 'disabled' })
+    const botao = (name: RegExp | string) => page.getByRole('button', { name, exact: true })
+    const tap = (name: RegExp | string) => botao(name).tap()
+
+    const casa = (n: number) => new RegExp('^Quadradinho ' + n + ', vazio')
+    await page.goto('/faca-voce?manifesto=explorador/matematica-olimpica/11')
+    await expect(botao(casa(1))).toBeVisible()
+    await foto('inicio')
+    await tap(/^Peça laranja/)
+    await tap('Girar a peça escolhida')
+    await expect(botao(/^Peça laranja.*deitada/)).toBeVisible()
+    await tap(casa(1))
+    await expect(botao(/^Peça laranja.*no retângulo/)).toBeVisible()
+    await foto('giro')
+    await tap(/^Peça laranja/)
+    await tap('Bandeja das peças')
+    await expect(botao(casa(1))).toBeVisible()
+    await tap(/^Peça laranja/)
+    await tap(casa(1))
+    await tap(/^Peça azul/)
+    await tap(casa(4))
+    await tap(/^Peça amarela/)
+    await tap(casa(7))
+    await expect(botao('12')).toBeVisible()
+    await foto('cheio')
+    await tap('14')
+    await tap('7')
+    await tap('12')
+    await tap('Agora outro caso')
+    await tap(/^O pedaço de/)
+    await tap('13')
+    await foto('grade')
+    await tap('48')
+    await tap('42')
+    await foto('tirar')
+    await tap(/^O pedaço de/)
+    await expect(botao('36')).toBeVisible()
+    await tap('42')
+    await foto('sobra')
+    await tap('36')
+    await foto('fim')
+    await expect(botao('Fazer de novo')).toBeVisible()
+    await page.close()
+  })
+}

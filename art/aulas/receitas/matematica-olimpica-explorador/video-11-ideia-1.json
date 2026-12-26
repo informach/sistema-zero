@@ -1,0 +1,1101 @@
+{
+  "versao": 1,
+  "cenario": "clube-sala",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 210,
+      "y": 163,
+      "escala": 1.1
+    },
+    {
+      "id": "dede-crianca",
+      "x": 1665,
+      "y": 219,
+      "escala": 1.07,
+      "de": "o dedé ganhou"
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "clube-detetive-area-lembra",
+      "id": "lembra",
+      "x": 784,
+      "y": 313,
+      "escala": 1,
+      "de": "pode caber",
+      "ate": "o dedé ganhou",
+      "seca": true,
+      "entrada": "fixa",
+      "giro": [
+        {
+          "de": "pode caber",
+          "ate": {
+            "fala": "pode caber",
+            "offset": 0.8,
+            "vez": 1,
+            "fim": false
+          },
+          "voltasPorSegundo": 0.3125
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-area-faixa",
+      "id": "faixa",
+      "x": 820,
+      "y": 419,
+      "escala": 1,
+      "ate": "pode caber",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-area-embalagem",
+      "id": "embalagem",
+      "x": 440,
+      "y": 264,
+      "escala": 1,
+      "de": "o dedé ganhou",
+      "ate": "agora é a sua",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-area-doce",
+      "id": "doce-0",
+      "x": 585,
+      "y": 334,
+      "escala": 1,
+      "de": "o dedé ganhou",
+      "ate": "agora é a sua",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-area-num-0",
+      "id": "num-0",
+      "x": 608,
+      "y": 357,
+      "escala": 1,
+      "de": {
+        "fala": "conte uma linha",
+        "offset": 0.0,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "agora o dedé"
+    },
+    {
+      "arte": "clube-detetive-area-doce",
+      "id": "doce-1",
+      "x": 735,
+      "y": 334,
+      "escala": 1,
+      "de": "o dedé ganhou",
+      "ate": "agora é a sua",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-area-num-1",
+      "id": "num-1",
+      "x": 758,
+      "y": 357,
+      "escala": 1,
+      "de": {
+        "fala": "conte uma linha",
+        "offset": 0.2,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "agora o dedé"
+    },
+    {
+      "arte": "clube-detetive-area-doce",
+      "id": "doce-2",
+      "x": 885,
+      "y": 334,
+      "escala": 1,
+      "de": "o dedé ganhou",
+      "ate": {
+        "fala": "comeu três",
+        "offset": 0.46,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-area-num-2",
+      "id": "num-2",
+      "x": 908,
+      "y": 357,
+      "escala": 1,
+      "de": {
+        "fala": "conte uma linha",
+        "offset": 0.4,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "agora o dedé"
+    },
+    {
+      "arte": "clube-detetive-area-doce",
+      "id": "doce-3",
+      "x": 1035,
+      "y": 334,
+      "escala": 1,
+      "de": "o dedé ganhou",
+      "ate": {
+        "fala": "comeu três",
+        "offset": 0.23,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-area-num-3",
+      "id": "num-3",
+      "x": 1058,
+      "y": 357,
+      "escala": 1,
+      "de": {
+        "fala": "conte uma linha",
+        "offset": 0.6000000000000001,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "agora o dedé"
+    },
+    {
+      "arte": "clube-detetive-area-doce",
+      "id": "doce-4",
+      "x": 1185,
+      "y": 334,
+      "escala": 1,
+      "de": "o dedé ganhou",
+      "ate": {
+        "fala": "comeu três",
+        "offset": 0.0,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-area-num-4",
+      "id": "num-4",
+      "x": 1208,
+      "y": 357,
+      "escala": 1,
+      "de": {
+        "fala": "conte uma linha",
+        "offset": 0.8,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "agora o dedé"
+    },
+    {
+      "arte": "clube-detetive-area-doce",
+      "id": "doce-5",
+      "x": 585,
+      "y": 484,
+      "escala": 1,
+      "de": "o dedé ganhou",
+      "ate": "agora é a sua",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-area-num-5",
+      "id": "num-5",
+      "x": 608,
+      "y": 507,
+      "escala": 1,
+      "de": {
+        "fala": "cinco dez",
+        "offset": 0.0,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "agora o dedé"
+    },
+    {
+      "arte": "clube-detetive-area-doce",
+      "id": "doce-6",
+      "x": 735,
+      "y": 484,
+      "escala": 1,
+      "de": "o dedé ganhou",
+      "ate": "agora é a sua",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-area-num-6",
+      "id": "num-6",
+      "x": 758,
+      "y": 507,
+      "escala": 1,
+      "de": {
+        "fala": "cinco dez",
+        "offset": 0.14,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "agora o dedé"
+    },
+    {
+      "arte": "clube-detetive-area-doce",
+      "id": "doce-7",
+      "x": 885,
+      "y": 484,
+      "escala": 1,
+      "de": "o dedé ganhou",
+      "ate": "agora é a sua",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-area-num-7",
+      "id": "num-7",
+      "x": 908,
+      "y": 507,
+      "escala": 1,
+      "de": {
+        "fala": "cinco dez",
+        "offset": 0.28,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "agora o dedé"
+    },
+    {
+      "arte": "clube-detetive-area-doce",
+      "id": "doce-8",
+      "x": 1035,
+      "y": 484,
+      "escala": 1,
+      "de": "o dedé ganhou",
+      "ate": "agora é a sua",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-area-num-8",
+      "id": "num-8",
+      "x": 1058,
+      "y": 507,
+      "escala": 1,
+      "de": {
+        "fala": "cinco dez",
+        "offset": 0.42000000000000004,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "agora o dedé"
+    },
+    {
+      "arte": "clube-detetive-area-doce",
+      "id": "doce-9",
+      "x": 1185,
+      "y": 484,
+      "escala": 1,
+      "de": "o dedé ganhou",
+      "ate": "agora é a sua",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-area-num-9",
+      "id": "num-9",
+      "x": 1208,
+      "y": 507,
+      "escala": 1,
+      "de": {
+        "fala": "cinco dez",
+        "offset": 0.56,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "agora o dedé"
+    },
+    {
+      "arte": "clube-detetive-area-buraco",
+      "id": "buraco",
+      "x": 885,
+      "y": 334,
+      "escala": 1,
+      "de": "veja o canto",
+      "ate": "agora é a sua"
+    },
+    {
+      "arte": "clube-detetive-area-eq-0",
+      "id": "eq-0",
+      "x": 615,
+      "y": 720,
+      "escala": 1,
+      "de": "cinco dez",
+      "ate": "agora o dedé"
+    },
+    {
+      "arte": "clube-detetive-area-eq-1",
+      "id": "eq-1",
+      "x": 615,
+      "y": 720,
+      "escala": 1,
+      "de": "sete tirar",
+      "ate": "agora é a sua"
+    },
+    {
+      "arte": "clube-detetive-area-monitor",
+      "id": "monitor",
+      "x": 51,
+      "y": 233,
+      "escala": 1,
+      "de": "no jogo cubra",
+      "ate": "quando cobrir",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-area-telefone",
+      "id": "telefone",
+      "x": 1220,
+      "y": 210,
+      "escala": 1,
+      "de": "no jogo cubra",
+      "ate": "quando cobrir",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-area-tela-mesa",
+      "id": "tela-mesa",
+      "x": 67,
+      "y": 251,
+      "escala": 0.94,
+      "de": "no jogo cubra",
+      "ate": "quando cobrir",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-area-laranja",
+      "id": "laranja-mesa",
+      "x": 746.62,
+      "y": 276.38,
+      "escala": 0.94,
+      "de": "no jogo cubra",
+      "ate": {
+        "fala": "toque em girar",
+        "offset": 0.7,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-area-selecao",
+      "id": "selecao-mesa",
+      "x": 740.04,
+      "y": 269.8,
+      "escala": 0.94,
+      "de": {
+        "fala": "toque na peça",
+        "offset": 0.74,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "toque em girar",
+        "offset": 0.7,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-area-girar",
+      "id": "girar-mesa",
+      "x": 476.84,
+      "y": 540.52,
+      "escala": 0.94,
+      "de": {
+        "fala": "toque na peça",
+        "offset": 0.74,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "quando cobrir",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-area-deitada",
+      "id": "deitada-mesa",
+      "x": 671.42,
+      "y": 351.58,
+      "escala": 0.94,
+      "de": {
+        "fala": "toque em girar",
+        "offset": 0.7,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "quando cobrir",
+      "seca": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "agora toque num",
+            "offset": 1.37,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 147.83999999999997,
+          "y": 333.72,
+          "duracao": 0.53,
+          "arco": 22
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "toque-mesa",
+      "x": 731.2416,
+      "y": 363.894,
+      "escala": 1.1092,
+      "de": "toque na peça",
+      "ate": "para deixar",
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "botao-mesa",
+      "x": 500.00159999999994,
+      "y": 583.8539999999999,
+      "escala": 1.1092,
+      "de": "para deixar",
+      "ate": "agora toque num",
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "encaixe-mesa",
+      "x": 124.94160000000001,
+      "y": 368.594,
+      "escala": 1.1092,
+      "de": "agora toque num",
+      "ate": "para encaixar",
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-area-tela-celular",
+      "id": "tela-celular",
+      "x": 1235,
+      "y": 259,
+      "escala": 0.77,
+      "de": "no jogo cubra",
+      "ate": "quando cobrir",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-area-laranja",
+      "id": "laranja-celular",
+      "x": 1511.43,
+      "y": 578.55,
+      "escala": 0.77,
+      "de": "no jogo cubra",
+      "ate": {
+        "fala": "toque em girar",
+        "offset": 0.7,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-area-selecao",
+      "id": "selecao-celular",
+      "x": 1506.04,
+      "y": 573.1600000000001,
+      "escala": 0.77,
+      "de": {
+        "fala": "toque na peça",
+        "offset": 0.74,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "toque em girar",
+        "offset": 0.7,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-area-girar",
+      "id": "girar-celular",
+      "x": 1570.72,
+      "y": 371.42,
+      "escala": 0.77,
+      "de": {
+        "fala": "toque na peça",
+        "offset": 0.74,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "quando cobrir",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-area-deitada",
+      "id": "deitada-celular",
+      "x": 1449.83,
+      "y": 640.1500000000001,
+      "escala": 0.77,
+      "de": {
+        "fala": "toque em girar",
+        "offset": 0.7,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "quando cobrir",
+      "seca": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "agora toque num",
+            "offset": 1.37,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 1288.9,
+          "y": 292.88,
+          "duracao": 0.53,
+          "arco": 22
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "toque-celular",
+      "x": 1498.8328,
+      "y": 650.237,
+      "escala": 0.9086,
+      "de": "toque na peça",
+      "ate": "para deixar",
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "botao-celular",
+      "x": 1589.6928,
+      "y": 406.91700000000003,
+      "escala": 0.9086,
+      "de": "para deixar",
+      "ate": "agora toque num",
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "encaixe-celular",
+      "x": 1270.1428,
+      "y": 321.447,
+      "escala": 0.9086,
+      "de": "agora toque num",
+      "ate": "para encaixar",
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-area-coberto",
+      "id": "coberto",
+      "x": 384,
+      "y": 251,
+      "escala": 1,
+      "de": "quando cobrir",
+      "ate": "na outra rodada",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-area-casa-0",
+      "id": "casa-0",
+      "x": 481,
+      "y": 350,
+      "escala": 1,
+      "de": {
+        "fala": "conte os quadradinhos",
+        "offset": 0.0,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "na outra rodada"
+    },
+    {
+      "arte": "clube-detetive-area-casa-1",
+      "id": "casa-1",
+      "x": 561,
+      "y": 350,
+      "escala": 1,
+      "de": {
+        "fala": "conte os quadradinhos",
+        "offset": 0.094,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "na outra rodada"
+    },
+    {
+      "arte": "clube-detetive-area-casa-2",
+      "id": "casa-2",
+      "x": 641,
+      "y": 350,
+      "escala": 1,
+      "de": {
+        "fala": "conte os quadradinhos",
+        "offset": 0.188,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "na outra rodada"
+    },
+    {
+      "arte": "clube-detetive-area-casa-3",
+      "id": "casa-3",
+      "x": 481,
+      "y": 430,
+      "escala": 1,
+      "de": {
+        "fala": "conte os quadradinhos",
+        "offset": 0.28200000000000003,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "na outra rodada"
+    },
+    {
+      "arte": "clube-detetive-area-casa-4",
+      "id": "casa-4",
+      "x": 561,
+      "y": 430,
+      "escala": 1,
+      "de": {
+        "fala": "conte os quadradinhos",
+        "offset": 0.376,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "na outra rodada"
+    },
+    {
+      "arte": "clube-detetive-area-casa-5",
+      "id": "casa-5",
+      "x": 641,
+      "y": 430,
+      "escala": 1,
+      "de": {
+        "fala": "conte os quadradinhos",
+        "offset": 0.47,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "na outra rodada"
+    },
+    {
+      "arte": "clube-detetive-area-casa-6",
+      "id": "casa-6",
+      "x": 481,
+      "y": 510,
+      "escala": 1,
+      "de": {
+        "fala": "conte os quadradinhos",
+        "offset": 0.5640000000000001,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "na outra rodada"
+    },
+    {
+      "arte": "clube-detetive-area-casa-7",
+      "id": "casa-7",
+      "x": 561,
+      "y": 510,
+      "escala": 1,
+      "de": {
+        "fala": "conte os quadradinhos",
+        "offset": 0.658,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "na outra rodada"
+    },
+    {
+      "arte": "clube-detetive-area-casa-8",
+      "id": "casa-8",
+      "x": 641,
+      "y": 510,
+      "escala": 1,
+      "de": {
+        "fala": "conte os quadradinhos",
+        "offset": 0.752,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "na outra rodada"
+    },
+    {
+      "arte": "clube-detetive-area-casa-9",
+      "id": "casa-9",
+      "x": 481,
+      "y": 590,
+      "escala": 1,
+      "de": {
+        "fala": "conte os quadradinhos",
+        "offset": 0.846,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "na outra rodada"
+    },
+    {
+      "arte": "clube-detetive-area-casa-10",
+      "id": "casa-10",
+      "x": 561,
+      "y": 590,
+      "escala": 1,
+      "de": {
+        "fala": "conte os quadradinhos",
+        "offset": 0.94,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "na outra rodada"
+    },
+    {
+      "arte": "clube-detetive-area-casa-11",
+      "id": "casa-11",
+      "x": 641,
+      "y": 590,
+      "escala": 1,
+      "de": {
+        "fala": "conte os quadradinhos",
+        "offset": 1.034,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "na outra rodada"
+    },
+    {
+      "arte": "clube-detetive-area-opcoes",
+      "id": "cartas",
+      "x": 800,
+      "y": 508,
+      "escala": 1,
+      "de": "no número que",
+      "ate": "na outra rodada"
+    },
+    {
+      "arte": "clube-detetive-area-todo",
+      "id": "todo",
+      "x": 384,
+      "y": 251,
+      "escala": 1,
+      "de": "na outra rodada",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-area-antes",
+      "id": "antes",
+      "x": 1060,
+      "y": 409,
+      "escala": 1,
+      "de": "na outra rodada",
+      "ate": "depois toque",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-area-linha",
+      "id": "linha",
+      "x": 456,
+      "y": 355,
+      "escala": 1,
+      "de": "conte cada linha",
+      "ate": "toque no total",
+      "frente": true,
+      "mover": [
+        {
+          "em": {
+            "fala": "conte cada linha",
+            "offset": 0.66,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 456,
+          "y": 405,
+          "duracao": 0.35,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-area-opcoes",
+      "id": "total",
+      "x": 1060,
+      "y": 610,
+      "escala": 1,
+      "de": "toque no total",
+      "ate": "depois toque"
+    },
+    {
+      "arte": "clube-detetive-area-instrucao",
+      "id": "instrucao",
+      "x": 1009,
+      "y": 410,
+      "escala": 1,
+      "de": "depois toque",
+      "ate": {
+        "fala": "depois toque",
+        "offset": 1.84,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-area-vazio",
+      "id": "vazio",
+      "x": 660,
+      "y": 359,
+      "escala": 1,
+      "de": {
+        "fala": "depois toque",
+        "offset": 1.84,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-area-retirar",
+      "id": "retirar",
+      "x": 660,
+      "y": 359,
+      "escala": 1,
+      "de": "na outra rodada",
+      "mover": [
+        {
+          "em": {
+            "fala": "depois toque",
+            "offset": 1.84,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 880,
+          "y": 359,
+          "duracao": 0.48,
+          "arco": 0
+        }
+      ],
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "tirar",
+      "x": 691,
+      "y": 427,
+      "escala": 1,
+      "de": "depois toque",
+      "ate": {
+        "fala": "depois toque",
+        "offset": 1.83,
+        "vez": 1,
+        "fim": false
+      },
+      "frente": true,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-area-depois",
+      "id": "depois",
+      "x": 1060,
+      "y": 409,
+      "escala": 1,
+      "de": "e agora você",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-area-linha",
+      "id": "sobram",
+      "x": 456,
+      "y": 455,
+      "escala": 1,
+      "de": "conte só os",
+      "mover": [
+        {
+          "em": {
+            "fala": "conte só os",
+            "offset": 1.21,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 456,
+          "y": 505,
+          "duracao": 0.42,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-area-opcoes",
+      "id": "resposta",
+      "x": 1060,
+      "y": 610,
+      "escala": 1,
+      "de": "toque na sua"
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "embalagem",
+      "plano": "detalhe",
+      "zoom": 1.38,
+      "centroX": 960,
+      "centroY": 534,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "conte uma linha",
+        "offset": 0.33,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "agora é a sua",
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "tela-mesa",
+      "plano": "detalhe",
+      "zoom": 1.01,
+      "centroX": 960,
+      "centroY": 536,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "no jogo cubra",
+      "ate": "quando cobrir",
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "coberto",
+      "plano": "detalhe",
+      "zoom": 1.4,
+      "centroX": 926,
+      "centroY": 510,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "quando cobrir",
+      "ate": "na outra rodada",
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "todo",
+      "plano": "detalhe",
+      "zoom": 1.41,
+      "centroX": 960,
+      "centroY": 512,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "na outra rodada",
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": "uma peça que",
+      "pose": "apresentar",
+      "segundos": 1.54,
+      "alvo": "faixa"
+    },
+    {
+      "ator": "dede-crianca",
+      "em": "quantos quadradinhos tem a barra",
+      "pose": "pensar",
+      "segundos": 2.07
+    },
+    {
+      "ator": "helena",
+      "em": "agora é a sua",
+      "pose": "apresentar",
+      "segundos": 1.52
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Dez partes na barra de chocolate.",
+      "ilustracao": "embalagem"
+    },
+    {
+      "acao": "Saem três quadradinhos.",
+      "ilustracao": "buraco"
+    },
+    {
+      "acao": "Seleção e giro da peça no computador.",
+      "ilustracao": "botao-mesa"
+    },
+    {
+      "acao": "Local do botão no celular.",
+      "ilustracao": "botao-celular"
+    },
+    {
+      "acao": "A criança tira o canto laranja depois de contar tudo.",
+      "ilustracao": "retirar"
+    },
+    {
+      "acao": "Conta somente as casas que ficaram.",
+      "ilustracao": "depois"
+    }
+  ],
+  "dialogos": [],
+  "som": {
+    "ambiente": "jardim",
+    "volume": 0.38,
+    "efeitos": []
+  },
+  "tratamentoVoz": {
+    "sha256": "65c6a56bfd4fbfc565a7941ca5a28139de00029ea1953c607ca76c7c30c4ae5e",
+    "tempos": [
+      [8.73, 8.73],
+      [9, 9.43],
+      [9.15, 9.91],
+      [9.95, 10],
+      [11.15, 11.38],
+      [11.94, 11.94],
+      [24.02, 24.02],
+      [24.34, 24.39],
+      [24.81, 24.81]
+    ]
+  }
+}

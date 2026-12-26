@@ -87,6 +87,24 @@ await runFamiliaComponentBrowser(
       'o Aprender não rola para o lado no celular',
     )
     await page.screenshot({ path: join(artifacts, 'aprender-390.png'), fullPage: true })
+
+    // O campo pode cortar a dica mesmo quando a página inteira cabe na tela.
+    await page.setViewportSize({ width: 320, height: 568 })
+    await assertFonts()
+    const busca = page.getByRole('searchbox', { name: 'Buscar curso' })
+    const medidas = await busca.evaluate((input) => {
+      const estilo = getComputedStyle(input, '::placeholder')
+      const contexto = document.createElement('canvas').getContext('2d')
+      contexto.font = `${estilo.fontWeight} ${estilo.fontSize} ${estilo.fontFamily}`
+      const largura =
+        input.clientWidth - parseFloat(estilo.paddingLeft) - parseFloat(estilo.paddingRight)
+      return { dica: contexto.measureText(input.placeholder).width, largura }
+    })
+    // Reservar espaço para navegadores em que a barra de rolagem ocupa parte da largura.
+    assert.ok(
+      medidas.dica + 16 <= medidas.largura,
+      `dica de ${medidas.dica}px no campo de ${medidas.largura}px a 320px`,
+    )
   },
 )
 console.log('learn-browser: ok')

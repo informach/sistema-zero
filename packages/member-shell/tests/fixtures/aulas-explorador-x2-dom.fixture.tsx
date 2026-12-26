@@ -250,16 +250,16 @@ test('E08 M2: prever a barra, +1 duas vezes na banana e o total 13', async () =>
 
 test('E09 M1: tirar inclina; o lado que subiu não perde; um grande e três pequenas', async () => {
   const game = await mount(momento(9, 1))
-  await game.tap('Peça pequena, prato da direita')
-  expect(game.said.at(-1)).toBe('A balança inclinou. Tire o mesmo dos dois lados.')
+  await game.tap('Peça amarela, prato da direita')
+  expect(game.said.at(-1)).toBe('A balança inclinou. Tire uma roxa do prato que desceu.')
   expect(game.container.textContent).toContain('inclinada')
-  await game.tap('Peça pequena, prato da direita')
+  await game.tap('Peça amarela, prato da direita')
   expect(game.said.at(-1)).toBe('Esse lado já subiu. Tire do outro lado.')
-  await game.tap('Peça grande, prato da esquerda')
-  await game.tap('Peça pequena, prato da direita')
-  await game.tap('Peça pequena, prato da direita')
+  await game.tap('Peça roxa, prato da esquerda')
+  await game.tap('Peça amarela, prato da direita')
+  await game.tap('Peça amarela, prato da direita')
   expect(game.said.at(-1)).toBe(
-    'Igual de novo: um grande contra as pequenas. Quanto vale um grande?',
+    'Reta de novo! Conte as amarelas que ficaram no prato. Quanto vale uma peça roxa?',
   )
   expect(game.state().play).toMatchObject({ fora: [2, 0, 3, 4] })
   await game.tap('6')
@@ -274,10 +274,12 @@ test('E09 M2: a caixa fica; tirar o mesmo dos dois lados; cada caixa vale 4', as
   await game.tap('Caixa, prato da esquerda')
   expect(game.said.at(-1)).toBe('A caixa fica: queremos saber quanto ela vale.')
   for (let k = 0; k < 4; k++) {
-    await game.tap('Peça pequena, prato da esquerda')
-    await game.tap('Peça pequena, prato da direita')
+    await game.tap('Peça amarela, prato da esquerda')
+    await game.tap('Peça amarela, prato da direita')
   }
-  expect(game.said.at(-1)).toBe('Ficaram só as caixas de um lado. Quanto vale cada caixa?')
+  expect(game.said.at(-1)).toBe(
+    'Divida as amarelas que ficaram em dois grupos iguais. Quanto vale cada caixa?',
+  )
   await game.tap('8')
   expect(await game.check()).toMatchObject({
     feedback: '8 é para as duas caixas juntas.',
