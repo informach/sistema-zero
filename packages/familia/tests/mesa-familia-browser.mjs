@@ -393,8 +393,12 @@ await runFamiliaComponentBrowser(
             await main.getByRole('radio', { name: /Compra da família/ }).isDisabled(),
             true,
           )
-          await main.getByRole('radio', { name: /Bolsa do Sistema Zero/ }).check()
-          await main.getByText(/Uma criança a mais custa R\$ 49,90 por mês/).waitFor()
+          const bolsa = main.getByRole('radio', { name: /Bolsa do Sistema Zero/ })
+          await bolsa.check()
+          assert.equal(await bolsa.isChecked(), true)
+          // Com uma vaga na bolsa, o cadastro não oferece outra compra.
+          assert.equal(await main.getByText('Criança extra no pacote da família').count(), 0)
+          assert.equal(await main.getByText(/Uma criança a mais custa/).count(), 0)
           await main.getByRole('link', { name: 'Usar o código' }).waitFor()
           await main.getByRole('heading', { name: 'Depois disso' }).waitFor()
         }
