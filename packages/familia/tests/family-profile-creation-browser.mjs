@@ -59,7 +59,8 @@ const familyId = randomUUID(),
       rationale: 'Declaração de nascimento para a participação educativa.',
     },
   }
-let sourceReads = 0,
+let pacoteCheio = true,
+  sourceReads = 0,
   admissionReads = 0,
   changed = false,
   uncertain = false,
@@ -81,13 +82,16 @@ await runFamiliaComponentBrowser(
         return send({
           families: [
             {
-              familyId: url.searchParams.has('cursor') ? familyId : otherFamilyId,
+              familyId: pacoteCheio || url.searchParams.has('cursor') ? familyId : otherFamilyId,
               version: 1,
               label: url.searchParams.has('cursor') ? 'Família de Ana' : 'Família de Bia',
               createdAt: '2026-12-01T12:00:00.000Z',
             },
           ],
-          page: { limit: 1, nextCursor: url.searchParams.has('cursor') ? null : otherFamilyId },
+          page: {
+            limit: 1,
+            nextCursor: pacoteCheio || url.searchParams.has('cursor') ? null : otherFamilyId,
+          },
         })
       if (url.pathname === '/api/familia/profile-requests') {
         const kind = url.searchParams.get('kind')
@@ -127,6 +131,12 @@ await runFamiliaComponentBrowser(
       }
       if (url.pathname === '/api/familia/familias/termos') return send(terms)
       if (url.pathname === `/api/familia/familias/${familyId}/fontes`) {
+        if (pacoteCheio) {
+          const lotado = sources(1)
+          lotado.sources[0].allocated = 2
+          lotado.sources[0].resources.push({ kind: 'digital_catalog', audience: 'family' })
+          return send(lotado)
+        }
         sourceReads++
         if (sourceReads === 3)
           return send(
@@ -213,6 +223,23 @@ await runFamiliaComponentBrowser(
       await page.evaluate(() => window.scrollTo(0, 0))
       await page.screenshot({ path: join(artifacts, name), fullPage: true })
     }
+    // Sem vagas no pacote, não pedir dados pessoais nem vender a base de novo.
+    await page.goto(`${origin}/minha-familia/criancas/nova`)
+    await page.getByRole('heading', { name: 'Todas as vagas do pacote estão em uso' }).waitFor()
+    assert.equal(await page.getByLabel(/Nome completo/).count(), 0)
+    assert.equal(
+      await page.getByRole('link', { name: 'Ver vagas e compras' }).getAttribute('href'),
+      '/conta/compras',
+    )
+    assert.equal(
+      await page.getByRole('link', { name: 'Usar o código da escola' }).getAttribute('href'),
+      '/bilhete',
+    )
+    await capture('sem-vaga-tablet.png')
+    pacoteCheio = false
+    await page.getByRole('button', { name: 'Atualizar acessos disponíveis' }).click()
+    await page.getByLabel(/Nome completo/).waitFor()
+    sourceReads = 0
     await page.goto(`${origin}/minha-familia/criancas/nova`)
     await page.getByRole('radio', { name: /Família de Ana/ }).waitFor()
     assert.equal(sourceReads, 0)
@@ -312,8 +339,11 @@ await runFamiliaComponentBrowser(
     })
     await page.waitForFunction(() => typeof window.__releaseProfileRequestLock === 'function')
     await page.getByRole('button', { name: 'Criar o perfil', exact: true }).click()
+    // A primeira aba precisa estar na fila antes da segunda para verificar o reenvio nela.
+    await page.waitForFunction(async () => (await navigator.locks.query()).pending.length === 1)
     await otherTab.getByRole('button', { name: 'Criar o perfil', exact: true }).click()
     await page.waitForFunction(async () => (await navigator.locks.query()).pending.length === 2)
+    await page.bringToFront()
     await page.evaluate(() => window.__releaseProfileRequestLock())
     await page.getByRole('button', { name: 'Reenviar o mesmo pedido', exact: true }).waitFor()
     await otherTab

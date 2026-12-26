@@ -10,6 +10,7 @@ import {
   fraseDosAdultos,
   juntarNomes,
   nomesDosAdultos,
+  podeIncluirExtra,
   rotaDaAssinatura,
   vagasDaCrianca,
 } from '../src/lib/compras'
@@ -56,6 +57,17 @@ describe('Compras: as assinaturas na tela', () => {
     expect(assinaturaEmDestaque(lista)?.id).toBe('fam')
     expect(assinaturasNaTela(null, [sub('a')])[0]?.daFamilia).toBe(false)
     expect(assinaturaEmDestaque([])).toBeNull()
+  })
+
+  test('o anual pago sem recorrência oferece a extra só após ocupar as vagas', () => {
+    expect(podeIncluirExtra(null)).toBe(false)
+    expect(podeIncluirExtra(null, false)).toBe(false)
+    expect(podeIncluirExtra(null, true)).toBe(true)
+    const mensal = assinaturasNaTela(familia(), [])[0]!
+    expect(podeIncluirExtra(mensal, false)).toBe(false)
+    expect(podeIncluirExtra(mensal, true)).toBe(true)
+    expect(podeIncluirExtra({ ...mensal, cyclesCompleted: 0 }, true)).toBe(false)
+    expect(podeIncluirExtra({ ...mensal, podeTrocarCartao: false }, true)).toBe(false)
   })
 
   test('pausar e cancelar pela rota da família ou pela da conta', () => {

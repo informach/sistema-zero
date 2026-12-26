@@ -11,7 +11,7 @@ import type { CriancaDaFamilia, CriancasNoPlano } from '@/lib/compras'
 import { FAMILIA_ROUTES } from '@/lib/familia-routes'
 import { readOrderId } from '@/lib/family-subscribe'
 import { canViewParentArea } from '@/lib/parent-view-session'
-import { textoDasVagas } from '@/lib/vagas-do-pacote'
+import { pacoteLotado, textoDasVagas } from '@/lib/vagas-do-pacote'
 import { readOwnCheckout } from '@/server/own-checkout'
 import { readParentLearnerDirectory } from '@/server/parent-learner-directory'
 import { readChildrenSchoolAccessReadonly } from '@/server/school-routes'
@@ -52,6 +52,7 @@ export default async function PurchasesPage({
   return (
     <ComprasView
       contaPropria={contaPropria}
+      lotacao={vagas?.then((v) => (v?.kind === 'pacote' ? pacoteLotado(v) : undefined))}
       vagas={
         vagas ? (
           <Suspense fallback={null}>
