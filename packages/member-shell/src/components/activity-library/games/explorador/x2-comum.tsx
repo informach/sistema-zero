@@ -91,10 +91,18 @@ function X2Estilos() {
 export function X2Area({
   tema,
   label,
+  largura = X2_LARGURA,
+  altura = X2_ALTURA,
   children,
-}: Readonly<{ tema: X2Tema; label: string; children: ReactNode }>) {
+}: Readonly<{
+  tema: X2Tema
+  label: string
+  largura?: number
+  altura?: number
+  children: ReactNode
+}>) {
   return (
-    <Quadro largura={X2_LARGURA} altura={X2_ALTURA} fundo={tema.board} borda={false}>
+    <Quadro largura={largura} altura={altura} fundo={tema.board} borda={false}>
       <X2Estilos />
       <section aria-label={label} className="x2-anima absolute inset-0">
         {children}

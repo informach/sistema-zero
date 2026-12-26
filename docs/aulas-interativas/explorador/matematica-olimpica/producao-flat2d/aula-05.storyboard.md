@@ -6,19 +6,19 @@ Fala completa e Na tela: [roteiro da aula](../aulas/05-medir-e-comparar.roteiro.
 
 ## Clipe video-5-ideia · Conte os espaços, não o número do fim
 
-Duração estimada: 53 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Zappy · Cenário: `mesa-da-cozinha` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`
+Duração estimada: 58 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Zappy · Cenário: `mesa-da-cozinha` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | “A régua do Dedé quebrou bem no começo e agora ela começa no dois.” | conjunto | Dedé à mesa com uma régua quebrada que começa no 2 e um lápis. Helena à esquerda. | Helena `apresentar` (curiosa); Dedé `sentado` | régua | situar |
 | 2 | “Ele pôs o lápis em cima: o lápis começa no dois e termina no sete.” | detalhe | O lápis sobre a régua, com a ponta de trás no 2 e a ponta de grafite no 7. | só a voz da Helena | régua | apresentar a medida |
-| 3 | “Quanto mede o lápis?” | detalhe | Nada se mexe. **pausa de 3 s** | Dedé `pensar` | tudo | prever |
+| 3 | “Cada espaço entre dois números vizinhos vale um centímetro. Quanto mede o lápis?” | detalhe | Nada se mexe. **pausa de 3 s** | Dedé `pensar` | tudo | prever |
 | 4 | “Termina no sete, então mede sete!” | detalhe | O Zappy aparece no canto da mesa, longe do lápis e da régua, e fala. | Zappy `falando` | régua e lápis | tentar o engano comum |
 | 5 | “Boa tentativa, Zappy.” | detalhe | O 7 ganha um contorno e depois apaga. | Zappy `pensando` | lápis | apontar a armadilha |
 | 6 | “Vamos contar os espaços entre o começo e o fim: um, dois, três, quatro, cinco.” | detalhe | Cada espaço de um centímetro acende sob o lápis, com o numeral grande. | só a voz da Helena | régua | contar junto |
 | 7 | “O lápis mede cinco centímetros.” | detalhe | O 5 aparece grande sobre o lápis. | só a voz da Helena | tudo | mostrar o resultado |
 | 8 | “É como subir do segundo ao sétimo andar no elevador: você sobe cinco andares, e não sete.” | proximo (corte) | Desenho de 2 a 3 s: o painel do elevador com o 2 e o 7 acesos e cinco andares entre eles. | Helena `repouso` (satisfeita) | nada da cena principal | analogia |
-| 9 | “Passe o dedo no ar de um tracinho a outro, contando os espaços.” | detalhe (corte) | Volta à régua; os espaços acesos parados. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `apontar-d` (satisfeita), junto com quem assiste | tudo | passar a vez |
+| 9 | “Comece no dois. Passe o dedo no ar até o sete, contando os espaços.” | detalhe (corte) | Volta à régua; os espaços acesos parados. **pausa de 4 s** | Helena `escuta` (atencao); Dedé `apontar-d` (satisfeita), junto com quem assiste | tudo | passar a vez |
 
 **Voz do Zappy:** “Termina no sete, então mede sete!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
@@ -28,7 +28,7 @@ Duração estimada: 53 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 
 ## Clipe video-5-ideia-1 · Mesma unidade para comparar
 
-Duração estimada: 61 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança, Dedé criança · Cenário: `praca` · Figurino: Helena `helena-aula`, Debinha criança `debinha-jardineira`, Dedé criança `dede-frio`
+Duração estimada: 82 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança, Dedé criança · Cenário: `praca` · Figurino: Helena `helena-aula`, Debinha criança `debinha-jardineira`, Dedé criança `dede-frio`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -38,7 +38,7 @@ Duração estimada: 61 s (pela fala, com as pausas) · Elenco: Helena, Debinha c
 | 4 | “Qual corda é mais comprida?” | conjunto | Nada se mexe. **pausa de 3 s** | Helena `escuta` (curiosa); Debinha `pensar`; Dedé `pensar` | tudo | prever |
 | 5 | “Cento e cinquenta parece muito mais que dois.” | detalhe | O 150 e o 2 lado a lado; as unidades cm e m ganham contorno. | só a voz da Helena | números | apontar a armadilha |
 | 6 | “Um metro tem cem centímetros.” | detalhe | Cada metro da corda da Debinha vira uma barra de 100 cm; o 200 aparece. | só a voz da Helena | corda do Dedé | trocar a unidade |
-| 7 | “Agora sim: duzentos é mais que cento e cinquenta.” | comparacao | As duas cordas esticadas lado a lado, na mesma escala, alinhadas no começo. | só a voz da Helena | tudo | mostrar o resultado |
+| 7 | “Agora sim!” | comparacao | As duas cordas esticadas lado a lado, na mesma escala, alinhadas no começo. | só a voz da Helena | tudo | mostrar o resultado |
 | 8 | “Para comparar medidas, deixe as duas na mesma unidade.” | medio | As cordas paradas; Debinha comemora. | Helena `apresentar` (satisfeita); Debinha `comemorar` | cordas | nomear a ideia |
 | 9 | “Agora é a sua vez, com uma fita em cima da régua.” | medio (fusao) | Fusão para o palco do jogo da aula 5: a régua de 10 cm e a fita sobre ela, do 5 ao 8. | Helena `apresentar` (curiosa) | palco | ponte |
 | 10 | “Quanto mede a fita?” | conjunto | Nenhum espaço da régua acende. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
@@ -49,19 +49,19 @@ Duração estimada: 61 s (pela fala, com as pausas) · Elenco: Helena, Debinha c
 
 ## Clipe video-5-conferir · Olho no engano: a mesa não cresceu
 
-Duração estimada: 41 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `mesa-da-cozinha` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`
+Duração estimada: 49 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `mesa-da-cozinha` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | “O Dedé mediu a mesa com palmos e contou seis.” | conjunto | A mesa da cozinha; palmos desenhados sobre a borda, uma fila pequena do Dedé (6) e uma fila grande da Helena (4). | Helena `apresentar` (curiosa); Dedé `apontar-d` | mesa | situar |
+| 1 | “Abra bem a mão.” | conjunto | A mesa da cozinha; palmos desenhados sobre a borda, uma fila pequena do Dedé (6) e uma fila grande da Helena (4). | Helena `apresentar` (curiosa); Dedé `apontar-d` | mesa | situar |
 | 2 | “A mesa ficou maior quando eu medi!” | conjunto | Dedé fala, com cara de espanto, olhando a mesa; nada mais se mexe. | Dedé `falando` | tudo | mostrar o engano |
 | 3 | “A mesa cresceu?” | conjunto | Nada se mexe. **pausa de 3 s** | Helena `escuta` (curiosa); Dedé `pensar` | tudo | prever |
 | 4 | “A mesa é a mesma.” | comparacao | As duas filas de palmos lado a lado, na mesma escala, cobrindo a mesma borda. | só a voz da Helena | mesa | explicar o engano |
 | 5 | “Quando a unidade muda, o número da medida muda junto, mas o tamanho da mesa não.” | medio | A mesa parada; o Dedé sorri. | Helena `apresentar` (satisfeita); Dedé `comemorar` | mesa | nomear a ideia |
-| 6 | “Meça alguma coisa perto de você com o seu palmo e conte quantos cabem.” | medio | A cena parada nos palmos. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `repouso` | tudo | passar a vez |
+| 6 | “Abra a mão como o Dedé. Na tela, acompanhe dois palmos com ele.” | medio | A mão do Dedé aberta. Os dois primeiros palmos se encaixam em sequência. **pausa de 4 s** | Helena `escuta` (atencao); Dedé `apontar-d` (satisfeita), junto com quem assiste | tudo | passar a vez |
 
 **Voz do Dedé:** “A mesa ficou maior quando eu medi!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
-**Último quadro:** a mesa com as duas medições lado a lado, enquanto quem assiste mede alguma coisa com o próprio palmo.
+**Último quadro:** a mesa com os dois primeiros palmos do Dedé encostados, enquanto quem assiste abre a mão.
 
 **Acervo usado:** `helena`, `dede-crianca`, cenário `mesa-da-cozinha`, objetos `palmo-desenhado`, `numeral-grande`. O que falta desenhar está no [README](README.md).

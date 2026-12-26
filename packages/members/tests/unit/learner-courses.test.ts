@@ -14,7 +14,7 @@ import { KidsJourneyUnavailableError } from '../../src/domain/kids-journey/kids-
 import { LearningIdentityUnavailableError } from '../../src/domain/learning/learning-identity.errors'
 
 function setup(
-  parentSchool?: import('../../src/application/access/parent-school').ParentSchoolAccess,
+  familyCourseAccess?: import('../../src/application/access/family-course-access').FamilyCourseAccess,
 ) {
   const base = Date.parse('2027-01-10T12:00:00Z'),
     creator = randomUUID(),
@@ -220,7 +220,7 @@ function setup(
     })
   let factsContext: LearningStorageContext | null = null
   const service = new LearnerCoursesService({
-    parentSchool,
+    familyCourseAccess,
     clock,
     own,
     recorded,

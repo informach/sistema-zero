@@ -15,8 +15,8 @@ import type { LiveLessonAccessPort } from '../../domain/ports/live-lesson-access
 import type { ProfileScopedAccessService } from '../access-check/profile-scoped-access.service'
 import type { KidsProfileRegistry } from '../gamification/get-gamification.service'
 import type { CourseAccessReason } from '../mappers/views'
+import { familyAdultSession, familyDigitalCourse } from './family-course-access'
 import { assertKidsProfileOfAccount, kidsProfileOfAccount } from './kids-profile-ownership'
-import { familyAdultSession, familyDigitalCourse } from './parent-school'
 
 /** O curso específico do Escola (as trilhas da formação, destino `escola`). */
 function isSchoolCourse(course: Pick<Course, 'origin' | 'destination'>): boolean {
@@ -95,7 +95,7 @@ export class CheckAccessService {
     private readonly adultCopies?: AdultJourneyCopies,
     private readonly schoolStaff?: SchoolStaffJourneyLicenses,
     private readonly profiles?: Pick<ProfileScopedAccessService, 'read'>,
-    private readonly parentSchool?: import('./parent-school').ParentSchoolAccess,
+    private readonly familyCourseAccess?: import('./family-course-access').FamilyCourseAccess,
   ) {}
 
   async requireBySlug(
@@ -216,7 +216,7 @@ export class CheckAccessService {
     course: Course,
     parents: boolean,
   ): Promise<CourseAccess | null> {
-    const family = await this.parentSchool?.(userId)
+    const family = await this.familyCourseAccess?.(userId)
     const now = this.clock()
     if (!family || family.validUntil <= now.getTime() || family.endsAt <= now.getTime()) return null
     return {

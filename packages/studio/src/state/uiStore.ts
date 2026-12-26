@@ -121,6 +121,11 @@ interface UIStore {
    * Escrito com `setState` pela prévia.
    */
   cenaRodadas: number
+  /**
+   * O Rodar apertado com o jogo escondido (`useClassicStage`): a prévia da Cena Viva do Explorador,
+   * que abre parada, desta vez abre rodando e apaga a marca.
+   */
+  cenaRodarAoAbrir: boolean
   /** As Versões do Explorador abertas (a barra de cima abre; o lembrete do palco também). */
   versoesAbertas: boolean
   /** O painel "Mais opções" da barra do design system está aberto, no lugar do jogo. */
@@ -188,6 +193,7 @@ export function createUIStore(): StoreApi<UIStore> {
     soundOff: false,
     cenaStageEditorOpen: false,
     cenaRodadas: 0,
+    cenaRodarAoAbrir: false,
     versoesAbertas: false,
     maisOpcoes: false,
     compartilhando: false,

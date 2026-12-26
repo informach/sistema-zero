@@ -1,4 +1,5 @@
 import { loadGameUiFont } from '../gameUiFont'
+import { CENA_MONTAGEM } from './arrumacaoAoVivo'
 import { CENA_DEITADA, CENA_VIVA_EXPLORADOR_HINT } from './stageHint'
 
 /**
@@ -26,6 +27,7 @@ export const CORES_DO_PALCO = {
   quaseTexto: '#5c4400',
   certo: '#005639',
   naoFoi: '#a32018',
+  amarelo: '#ffc02e',
 } as const
 
 const C = CORES_DO_PALCO
@@ -61,6 +63,10 @@ body{margin:0;background:#fff;color:var(--sz-ink);font-family:Nunito,system-ui,s
 .sz-palco__b:active{translate:0 5px;box-shadow:var(--contorno,0 0)}
 .sz-palco__b:focus-visible{outline:3px solid var(--sz-ink);outline-offset:-6px}
 .sz-palco__b--rodar{--cor:${C.verde};--degrau:${C.verdeDegrau};--desenho:${desenho(BANDEIRA, '#fff')}}
+[data-sz-testar] .sz-palco__b--rodar{--contorno:inset 0 0 0 4px ${C.amarelo}}
+/* A bandeira pulsa sem mover o alvo do toque. */
+@media (prefers-reduced-motion:no-preference){[data-sz-testar] .sz-palco__b--rodar::before{animation:sz-testar 1.2s ease-in-out infinite}}
+@keyframes sz-testar{50%{scale:1.16}}
 .sz-palco__b--parar{--cor:${C.vermelho};--degrau:${C.vermelhoDegrau};--desenho:${desenho(QUADRADO, '#fff')}}
 .sz-palco__b--comeco{--cor:#fff;--degrau:var(--sz-card-step);--contorno:0 0 0 2px var(--sz-line);box-shadow:var(--contorno),0 5px 0 2px var(--degrau);color:var(--sz-action)}
 .sz-palco__b--comeco::before{background:currentColor;mask:${desenho(VOLTA, '#000')} center/contain no-repeat}
@@ -104,7 +110,37 @@ ${CENA_DEITADA}{
 }
 `
 
-/** O texto que a prévia recebe: a dica do jeito, a folha e a letra das peças (Nunito). */
+/**
+ * O modo de montagem (26/12/2026): a criança muda um bloco e o jogo para, com cada um onde está; o
+ * Rodar fica em destaque até o próximo teste. O documento aberto não recebe código novo (CSP por
+ * hash): com o programa velho, o Rodar do palco só avisa o Estúdio, que abre o documento novo.
+ */
+export const montagemDoPalco = `(function () {
+  var velho = false, raiz = document.documentElement;
+  window.addEventListener('message', function (e) {
+    var d = e.data;
+    if (e.source !== window.parent || !d || d.type !== '${CENA_MONTAGEM}') return;
+    velho = d.velho === true;
+    raiz.toggleAttribute('data-sz-testar', d.testar === true);
+    if (d.parar !== true) return;
+    var parar = document.querySelector('.sz-palco__b--parar'), avisa = window.__szCenaVivaReport;
+    // O palco 3D chega depois do documento: ele já nasce parado.
+    if (!parar) { window.__szCenaVivaParado = true; return; }
+    // Quem parou foi a mudança no bloco, que o Estúdio já conhece.
+    window.__szCenaVivaReport = null;
+    try { parar.click(); } finally { window.__szCenaVivaReport = avisa; }
+  });
+  document.addEventListener('click', function (e) {
+    if (!e.target || !e.target.closest || !e.target.closest('.sz-palco__b--rodar')) return;
+    raiz.removeAttribute('data-sz-testar');
+    window.__szCenaVivaParado = false;
+    if (!velho) return;
+    e.stopImmediatePropagation();
+    if (typeof window.__szCenaVivaReport === 'function') window.__szCenaVivaReport({ acao: 'rodar' });
+  }, true);
+})();`
+
+/** O texto que a prévia recebe: a dica do jeito, a folha, a letra das peças (Nunito) e a montagem. */
 export function palcoExploradorScript(
   fonteCss: string,
   paleta: Readonly<Record<string, string>> = TOKENS_DA_PALETA,
@@ -113,7 +149,7 @@ export function palcoExploradorScript(
   return (
     `${CENA_VIVA_EXPLORADOR_HINT}(function(){var s=document.createElement("style");` +
     `s.textContent=${JSON.stringify(`${fonteCss}:root{${tokens.join('')}}${palcoExploradorCss}`)};` +
-    '(document.head||document.documentElement).appendChild(s)})();'
+    `(document.head||document.documentElement).appendChild(s)})();${montagemDoPalco}`
   )
 }
 

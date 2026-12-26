@@ -13,7 +13,8 @@ const COBERTA_MAX_MS = 4000
 /**
  * A foto do jogo que sai cobre o iframe até o jogo novo pintar (ver `preview/trocaSemPiscar.ts`).
  * `adiantar()` pede a foto assim que a criança muda algo: a prévia já espera a edição assentar, e a
- * foto chega nesse intervalo. `segurar(novo)` diz, durante o render, se o documento novo ainda
+ * foto chega nesse intervalo. Com o jogo parado à espera do Rodar (`semPrazo`, a montagem do
+ * Explorador), ela não envelhece: o Rodar não espera foto nenhuma. `segurar(novo)` diz, durante o render, se o documento novo ainda
  * espera a foto do atual.
  */
 export function useTrocaSemPiscar(
@@ -24,11 +25,16 @@ export function useTrocaSemPiscar(
   const [foto, setFoto] = useState<{ imagem: HTMLImageElement; identidade: string | null } | null>(
     null,
   )
-  const pedido = useRef<{ id: number; em: number; identidade: string | null } | null>(null)
+  const pedido = useRef<{
+    id: number
+    em: number
+    identidade: string | null
+    semPrazo: boolean
+  } | null>(null)
   const numero = useRef(0)
   const guardada = useRef<{
     imagem: HTMLImageElement
-    em: number
+    valeAte: number
     identidade: string | null
   } | null>(null)
   /** O documento que o último render segurou, e o que já tem relógio correndo. */
@@ -48,24 +54,23 @@ export function useTrocaSemPiscar(
     setResolvido(null)
   }, [identidade])
 
-  const pedir = useCallback(() => {
-    const agora = Date.now()
-    if (pedido.current && agora - pedido.current.em < PEDIDO_VALE_MS) return
-    const id = ++numero.current
-    pedido.current = { id, em: agora, identidade: identidadeRef.current }
-    iframeRef.current?.contentWindow?.postMessage({ type: TROCA_FOTO, id }, '*')
-  }, [iframeRef])
+  const pedir = useCallback(
+    (semPrazo = false) => {
+      const agora = Date.now()
+      if (pedido.current && agora - pedido.current.em < PEDIDO_VALE_MS) return
+      const id = ++numero.current
+      pedido.current = { id, em: agora, identidade: identidadeRef.current, semPrazo }
+      iframeRef.current?.contentWindow?.postMessage({ type: TROCA_FOTO, id }, '*')
+    },
+    [iframeRef],
+  )
 
   const liberar = useCallback((documento: string) => {
     if (relogio.current) clearTimeout(relogio.current.timer)
     relogio.current = null
     const pronta = guardada.current
     guardada.current = null
-    if (
-      pronta &&
-      pronta.identidade === identidadeRef.current &&
-      Date.now() - pronta.em < FOTO_VALE_MS
-    )
+    if (pronta && pronta.identidade === identidadeRef.current && Date.now() < pronta.valeAte)
       setFoto(pronta)
     setResolvido(documento)
   }, [])
@@ -85,7 +90,7 @@ export function useTrocaSemPiscar(
       return
     }
     if (relogio.current?.documento === documento) return
-    if (guardada.current && Date.now() - guardada.current.em < FOTO_VALE_MS) {
+    if (guardada.current && Date.now() < guardada.current.valeAte) {
       liberar(documento)
       return
     }
@@ -115,7 +120,12 @@ export function useTrocaSemPiscar(
       const chegou = (imagem: HTMLImageElement | null) => {
         if (pedido.current?.id !== atual.id) return
         pedido.current = null
-        if (imagem) guardada.current = { imagem, em: Date.now(), identidade: atual.identidade }
+        if (imagem)
+          guardada.current = {
+            imagem,
+            valeAte: atual.semPrazo ? Number.POSITIVE_INFINITY : Date.now() + FOTO_VALE_MS,
+            identidade: atual.identidade,
+          }
         if (relogio.current) liberar(relogio.current.documento)
       }
       if (!recebida.svg) chegou(null)

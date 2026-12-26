@@ -56,25 +56,16 @@ A conferência geral da trilha não substitui a do curso da vez. Confira tudo, a
 4. **A didática é clara e coerente:** uma ideia por vez, bloco novo apresentado antes de ser usado, pergunta com resposta, e nenhuma promessa que o jogo não cumpre.
 5. **A criança entende sozinha:** palavras simples, todos os detalhes à vista e um passo por frase. Escolher o personagem, abrir a gaveta, tocar no bloco, apertar Rodar e tocar no palco são passos diferentes, na fala e no recado da página.
 
-### O ritmo: a aula vai com calma
+### Ritmo de conversa e tempo para ver
 
-Não é falar devagar. A fala é a de sempre; o que muda é **não passar logo para o próximo passo**. Depois de cada passo a fala para, e a criança vê a mão chegar, o toque e o resultado antes de ouvir o seguinte.
+A Helena conversa com a criança. Cada ideia ganha uma explicação completa. Enquanto ela fala, a imagem mostra o lugar, a ação e a mudança. Uma nova frase pode continuar explicando o mesmo objeto.
 
-| Momento | Tempo de ver, sem fala |
-| --- | --- |
-| Bloco novo que acabou de entrar | 3 s |
-| Passo comum: escolher, tocar, rodar, ver o resultado | 2 s |
-| Gaveta aberta, antes de tocar no bloco | 1,5 s |
-| Cada opção mostrada num menu | cerca de 1 s |
-| Pergunta para pensar | 3 s, sem nada se mexer |
+- Na gaveta azul, por exemplo, a mão já chega quando a professora diz “gaveta azul”. A gaveta abre e a mão indica o Andar ao falar das duas pegadas. A criança vê o bloco encaixar e ouve para que ele serve. A câmera permanece no encaixe.
+- Ao apertar Rodar, espere o jogo terminar o trajeto, mostre o resultado e explique por que chegou ali. Se a explicação já dá tempo de ver, siga conversando. Quando a imagem precisar de mais tempo, deixe o trecho necessário sem voz.
+- Em uma pergunta para prever, espere cerca de três segundos antes da pista ou resposta. Se convidar a fazer junto, demonstre o gesto e dê tempo de acompanhar. As pausas de corte entre vídeos continuam separadas.
+- Na edição, ouça uma sequência inteira, inclusive a vez da criança. Se parecer uma lista ditada, junte a explicação. Se a câmera já saiu quando o bloco chegou ou o jogo terminou, reveja a entrada da mão e o corte.
 
-- Abrir a gaveta e tocar no bloco são dois passos, cada um com o seu tempo.
-- A mão se move devagar. O resultado fica parado na tela antes do corte.
-- O passo seguinte só começa quando o anterior terminou.
-- Na vez da criança o ritmo é o mesmo: é ali que ela repete junto.
-- A aula fica mais longa, e isso está certo. Não corte tempo de ver para reduzir minutos.
-
-Na produção em flat 2D, o tempo de ver é uma pausa com `junto: true` no storyboard: a voz gravada não muda, e a montagem abre o silêncio. Na trilha de jogos do Explorador ele já sai do gerador (`ver` e `calma` em `qa/faixa-explorador-cena-viva-videos.ts`).
+No gerador, `ver` e `calma` marcam apenas esperas escolhidas. Use `junto: true` para deixar a ação terminar enquanto a voz espera. A troca de frase, por si só, não acrescenta silêncio.
 
 ## Como decidir o formato de um curso
 

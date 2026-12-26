@@ -97,7 +97,22 @@ test.skipIf(!database)(
         },
       })
       await db.update(modules).set({ animation }).where(eq(modules.id, id))
-      const [beforeRetirement] = await db.select().from(modules).where(eq(modules.id, id))
+      // O arquivamento só existe a partir de 0145. Consulte as colunas das duas versões sob teste.
+      const readModule = () =>
+        db
+          .select({
+            id: modules.id,
+            courseId: modules.courseId,
+            title: modules.title,
+            summary: modules.summary,
+            animation: modules.animation,
+            sortOrder: modules.sortOrder,
+            createdAt: modules.createdAt,
+            updatedAt: modules.updatedAt,
+          })
+          .from(modules)
+          .where(eq(modules.id, id))
+      const [beforeRetirement] = await readModule()
       expect(beforeRetirement?.animation).toEqual(animation)
       expect(beforeRetirement?.createdAt.toISOString()).toBe(instant.toISOString())
       expect((await sql`select rive_url from members.modules where id = ${id}`)[0]?.rive_url).toBe(
@@ -122,7 +137,7 @@ test.skipIf(!database)(
       expect(
         await sql`select 1 from information_schema.columns where table_schema = 'members' and table_name = 'modules' and column_name = 'rive_url'`,
       ).toHaveLength(0)
-      const [afterRetirement] = await db.select().from(modules).where(eq(modules.id, id))
+      const [afterRetirement] = await readModule()
       expect(afterRetirement).toEqual(beforeRetirement)
     } finally {
       await sql.end({ timeout: 5 })

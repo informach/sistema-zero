@@ -155,6 +155,9 @@ AULAS = {
 
  # ───────────── Aula 4 · barras (jogo: aula_exp_barras)
  4: dict(
+  titulo='O pedaço que falta',
+  teoria='Comece as duas barras no mesmo lugar. O espaço que sobra mostra quanto falta para completar a menor. Se há dois potes com a mesma quantidade e algumas bolinhas soltas, separe as soltas e divida o resto igualmente entre os potes.',
+  erro='Desenhar barras iguais para quantidades diferentes ou dividir as bolinhas soltas junto com as dos potes.',
   objetivo='Desenhar barras alinhadas para achar a parte que falta e o valor de partes iguais.',
   clipes=[
    C('O pedaço que falta', [H, B], 'quarto-da-debinha', {B: 'debinha-casa'},
@@ -167,14 +170,14 @@ AULAS = {
     F('n', 'Do seis até o nove: sete, oito, nove. Faltam três.', 'detalhe', 'Três quadradinhos preenchem o pedaço vazio, um a cada número falado.', '', 'barra de cima', 'contar junto', 'contar', 'pedaco-vazio'),
     F('p', 'Três adesivos, e as duas barras ficam do mesmo tamanho.', 'detalhe', 'As barras alinhadas, do mesmo tamanho.', '', 'tudo', 'mostrar o resultado', 'nenhum', 'barras'),
     F('e', 'É como a barrinha de carregar do videogame: dá para ver quanto falta para encher.', 'proximo', 'Desenho de 2 a 3 s: uma barra de carregamento quase cheia, com o pedaço vazio no fim.', 'h:repouso/satisfeita', 'nada da cena principal', 'analogia', 'analogia', 'quadro-analogia', transicao='corte'),
-    F('u', 'Passe o dedo no ar pelo pedaço que faltava.', 'detalhe', 'Volta às barras; o pedaço completado pulsa.', 'h:escuta/atencao', 'tudo', 'passar a vez', 'contorno', 'pedaco-vazio', pausa=3, junto='apontar-d', transicao='corte'),
+    F('u', 'Passe o dedo no ar pelo pedaço que faltava.', 'detalhe', 'Volta às barras. Debinha acompanha com o dedo as três casas finais.', 'h:escuta/atencao', 'tudo', 'passar a vez', 'contorno', 'pedaco-vazio', pausa=3, junto='apontar-d', transicao='corte'),
     X('u', 'É o pedacinho de três que deixa as duas barras iguais.'),
    ]),
    C('Partes iguais e as soltas', [H, D], 'mesa-da-cozinha', {D: 'dede-casa'},
      ['pote', 'bolinha-de-gude', 'barra-em-escala', 'barra-do-jogo'],
      'o trilho de 8 com a barra de 5 fora dele e as peças 2, 3 e 4 ao lado, sem nenhuma encaixada', [
     F('t', 'Duas barras alinhadas no começo mostram o pedaço que falta.', 'medio', 'O desenho da ideia da parte 1, pequeno, ao lado da Helena.', 'h:apresentar/satisfeita', 'fundo', 'retomar a parte 1', 'aparecer', 'ideia-da-parte-1'),
-    F('w', 'O Dedé tem dois potes iguais de bolinhas de gude e mais três bolinhas soltas. Ao todo, são treze bolinhas.', 'conjunto', 'Dedé à mesa com dois potes fechados iguais e três bolinhas soltas. Helena à esquerda.', 'h:apresentar/curiosa d:sentado', 'potes', 'situar', 'aparecer', 'cena'),
+    F('w', 'O Dedé tem dois potes com a mesma quantidade de bolinhas de gude. E tem mais três bolinhas soltas. Ao todo, são treze bolinhas.', 'conjunto', 'Dedé à mesa com dois potes fechados iguais e três bolinhas soltas. Helena à esquerda.', 'h:apresentar/curiosa d:sentado', 'potes', 'situar', 'aparecer', 'cena'),
     F('c', 'Quantas bolinhas tem em cada pote?', 'conjunto', 'Nada se mexe.', 'h:escuta/curiosa d:pensar', 'tudo', 'prever', alvo='cena', pausa=3),
     F('e', 'No desenho, uma barra grande mostra as treze. Embaixo, um pedaço para cada pote, iguaizinhos, e um pedaço pequeno para as três soltas.', 'detalhe', 'Barra de 13 em cima; embaixo, dois pedaços iguais tracejados e um pedaço de 3, alinhados.', '', 'barras', 'desenhar a relação', 'barra', 'barras'),
     F('e', 'Primeiro eu tiro as três soltas. Sobram dez para os dois potes.', 'detalhe', 'O pedaço de 3 sai das duas barras; restam 10 em cima e os dois pedaços iguais embaixo.', '', 'pedaços iguais', 'tirar o que se conhece', 'mover', 'soltas'),
@@ -182,18 +185,18 @@ AULAS = {
     F('p', 'Cada pote tem cinco bolinhas. E, para conferir, cinco, mais cinco, mais três dá treze.', 'detalhe', 'As barras completas e alinhadas.', 'd:comemorar', 'tudo', 'mostrar o resultado', 'nenhum', 'barras'),
     F('u', 'Agora é a sua vez. A barra de cima tem oito, e a barra de baixo começa com cinco.', 'medio', 'Fusão para o palco do jogo da aula 4: o trilho de 8 e a barra de 5 fora dele.', 'h:apresentar/curiosa', 'palco', 'ponte', 'troca-estado', 'palco-do-jogo', transicao='fusao'),
     F('c', 'Qual peça completa a barra de baixo, sem passar e sem sobrar espaço?', 'conjunto', 'As peças 2, 3 e 4 ao lado; nenhuma se mexe.', 'h:escuta/curiosa', 'tudo', 'passar a vez', 'lugar-vazio', 'trilho', pausa=3),
-    X('u', 'Teste uma peça e veja se as duas barras terminam no mesmo lugar.'),
+    X('u', 'Toque na barra azul de cinco. Depois, toque na peça verde que completa a barra. No outro desafio, toque na peça azul de quatro para tirar as quatro unidades soltas. Quanto vale cada peça roxa?'),
    ]),
    C('Olho no engano: o desenho que não mostra', [H, D, B], 'mesa-da-cozinha', {D: 'dede-casa', B: 'debinha-casa'},
      ['folha-de-desenho', 'barra-em-escala', 'figurinha'],
-     'a barra da Debinha com o pedaço de três a mais em destaque, enquanto quem assiste mostra com as mãos', [
+     'a barra da Debinha com o pedaço de três a mais em destaque, enquanto quem assiste responde em voz alta', [
     F('w', 'A Debinha tem três figurinhas a mais que o Dedé, e o Dedé quis desenhar isso.', 'conjunto', 'Dedé e Debinha à mesa, com uma folha de desenho. Helena à esquerda.', 'h:apresentar/curiosa d:sentado b:sentado', 'mesa', 'situar', 'aparecer', 'cena'),
     F('t', 'Ele fez duas barras do mesmo tamanho, bem bonitas, com estrelinhas.', 'detalhe', 'Na folha, duas barras iguais enfeitadas com estrelinhas.', '', 'folha', 'mostrar o engano', 'aparecer', 'barras-iguais'),
     F('c', 'Esse desenho ajuda a resolver?', 'conjunto', 'Nada se mexe.', 'h:escuta/curiosa b:pensar d:repouso', 'tudo', 'prever', alvo='folha', pausa=3),
-    F('r', 'Ainda não, porque as barras iguais dizem que os dois têm o mesmo tanto. O desenho precisa mostrar a relação.', 'detalhe', 'As estrelinhas somem e as barras ficam lisas.', '', 'barras', 'explicar o engano', 'troca-estado', 'barras-iguais'),
+    F('r', 'Ainda não, porque as barras iguais dizem que os dois têm o mesmo tanto. Mas a Debinha tem três a mais!', 'detalhe', 'As estrelinhas somem e as barras ficam lisas.', '', 'barras', 'explicar o engano', 'troca-estado', 'barras-iguais'),
     F('e', 'Então a barra da Debinha fica mais comprida, alinhada no começo, com um pedaço de três a mais no fim.', 'detalhe', 'A barra de cima cresce e o pedaço de 3 a mais ganha contorno.', '', 'barra do Dedé', 'mostrar a relação', 'barra', 'pedaco-a-mais'),
-    F('e', 'Um bom desenho de matemática não precisa ser bonito. Ele precisa mostrar o que importa.', 'medio', 'As duas barras paradas; o Dedé faz cara de descoberta.', 'h:apresentar/satisfeita d:surpresa', 'barras', 'nomear a ideia', 'nenhum', 'cena'),
-    F('u', 'Mostre com as mãos, uma em cima da outra, qual barra é mais comprida.', 'medio', 'A cena parada nas barras.', 'h:escuta/atencao b:apontar-d', 'tudo', 'passar a vez', alvo='barras', pausa=3, junto='maos-paralelas'),
+    F('e', 'Viu como dá para enxergar as três figurinhas a mais?', 'medio', 'As duas barras paradas; o Dedé faz cara de descoberta.', 'h:apresentar/satisfeita d:surpresa', 'barras', 'nomear a ideia', 'nenhum', 'cena'),
+    F('u', 'De quem é a barra mais comprida? Diga o nome em voz alta.', 'medio', 'A cena parada nas barras.', 'h:escuta/atencao b:pensar', 'tudo', 'passar a vez', alvo='barras', pausa=3),
     X('p', 'A da Debinha!'),
    ]),
   ]),

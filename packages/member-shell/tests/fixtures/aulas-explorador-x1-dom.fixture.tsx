@@ -250,11 +250,14 @@ test('E04 M1: o 5 vai para o trilho; a 4 passa do 8; a 3 completa', async () => 
   await game.close()
 })
 
-test('E04 M2: escolher antes de tirar pede o 4; tirar e escolher 4 passa', async () => {
+test('E04 M2: as respostas só aparecem depois de tirar o 4; escolher 4 passa', async () => {
   const game = await mount(momento(4, 2))
-  await game.tap('4')
-  expect(await game.check()).toMatchObject({ feedback: 'Primeiro tire as 4 unidades.' })
-  await game.tap('4 unidades')
+  const respostas = () =>
+    [...game.container.querySelectorAll('button')].map((b) => b.getAttribute('aria-label'))
+  for (const n of ['3', '4', '5']) expect(respostas()).not.toContain(n)
+  expect(await game.check()).toMatchObject({ feedback: 'Tire as 4 unidades.', marks: ['etapa-1'] })
+  await game.tap('4 unidades. Toque ou arraste para fora.')
+  expect(respostas()).toEqual(expect.arrayContaining(['3', '4', '5']))
   expect(game.state().play).toMatchObject({ encaixou: true, escolha: null })
   expect(game.said.at(-1)).toBe('Tirou o 4. Quanto vale cada peça igual?')
   await game.tap('3')

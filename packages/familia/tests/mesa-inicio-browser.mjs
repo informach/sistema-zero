@@ -236,7 +236,7 @@ await runFamiliaComponentBrowser(
       assert.equal(await abrir.getAttribute('href'), '/cursos/transformando-o-vilao-em-aliado')
       assert.equal(
         await page.getByRole('link', { name: 'Conhecer outros cursos' }).getAttribute('href'),
-        '/aprender#escola-de-pais',
+        '/aprender#todos-os-cursos',
       )
       assert.equal(await page.getByText('Cadastrar uma criança', { exact: true }).count(), 0)
       await semRolagemLateral(page, 'avulso')

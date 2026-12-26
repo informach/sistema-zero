@@ -15,7 +15,7 @@
 - [Contar, comparar e transformar quantidades](aulas/01-contar-e-comparar.roteiro.md)
 - [Blocos repetidos e sequências que crescem](aulas/02-sequencias-iniciais.roteiro.md)
 - [Os cubinhos escondidos](aulas/03-formas-e-posicoes.roteiro.md)
-- [Desenhar a relação que importa](aulas/04-problemas-com-desenho.roteiro.md)
+- [O pedaço que falta](aulas/04-problemas-com-desenho.roteiro.md)
 
 ## Módulo 2 · O que uma medida realmente conta
 

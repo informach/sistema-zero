@@ -341,7 +341,7 @@ describe('presente pela oferta do catálogo', () => {
       'Presente gratuito, sem cartão e sem assinatura automática',
     ])
     expect(texto).toContain('Transformando o vilão em aliado')
-    expect(texto).toContain('na Escola de Pais')
+    expect(texto).toContain('abra o curso em Aprender')
     expect(texto).not.toMatch(/Mural|seu filho|perfil|Cadê|7 dias/)
     expect(P.seoTitle).toBe('Presente para pais: Transformando o vilão em aliado | Sistema Zero')
 
@@ -364,7 +364,7 @@ describe('presente pela oferta do catálogo', () => {
     expect(html).toContain('você confirma que tem 18 anos ou mais')
     expect(html).not.toMatch(/Mural|perfil da criança|responsável pela criança|7 dias/)
     const t = resgateCopy('kids', OFERTA_PAIS, 'pais')
-    expect(t.concluido.proximo).toContain('abra o curso em Aprender, na Escola de Pais')
+    expect(t.concluido.proximo).toContain('abra o curso em Aprender')
     expect(t.concluido.nota).toBe('Este presente não tem prazo e não gera cobrança.')
     expect(cursoParaPaisHref('https://kids.example.com', 'transformando-o-vilao-em-aliado')).toBe(
       'https://kids.example.com/pais/cursos/transformando-o-vilao-em-aliado',

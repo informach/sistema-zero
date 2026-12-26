@@ -199,7 +199,7 @@ const regua = defineExplorador(
           )
         }
         if (play.fita !== 0)
-          return xnotYet('Leve a fita até o zero para conferir.', resumo, ['etapa-2'])
+          return xnotYet('Acertou! Toque na fita rosa para levar até o zero.', resumo, ['etapa-2'])
         return xok(solution.explanation, resumo)
       }
       const metros = config.metros ?? 0

@@ -1278,7 +1278,7 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
           : undefined,
       vision && !advanced,
     )
-    usarEscalaDoJogo(host.tier, m.kind, n)
+    usarEscalaDoJogo(host.tier, m.kind, n, life.signal)
     exploring = festa = false
     antes = null
     marks = []

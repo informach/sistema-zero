@@ -38,7 +38,7 @@ await runFamiliaComponentBrowser(
     await lista.getByText('Educação financeira').first().waitFor()
     // O curso fora do acesso leva ao pacote na mesma aba (o cadeado que mostra valor).
     const todos = main.locator('#todos-os-cursos')
-    const pacote = todos.getByRole('link', { name: /Ver o pacote/ })
+    const pacote = todos.getByRole('link', { name: /Ver opções/ })
     assert.equal(await pacote.getAttribute('target'), null)
     assert.equal(await pacote.getAttribute('href'), '/pacote?curso=tecnologia-avulso')
     await page.screenshot({ path: join(artifacts, 'aprender-1280.png'), fullPage: true })

@@ -1,0 +1,928 @@
+{
+  "versao": 1,
+  "cenario": "clube-sala",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 207,
+      "y": 136,
+      "escala": 1.14
+    },
+    {
+      "id": "debinha-crianca",
+      "x": 1034,
+      "y": 206,
+      "escala": 1.17,
+      "de": "A Debinha está",
+      "ate": "Para achar"
+    },
+    {
+      "id": "zappy",
+      "x": 1602,
+      "y": 228,
+      "escala": 0.96,
+      "de": {
+        "fala": "olhe a mão",
+        "offset": 0.1,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Para achar"
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "clube-detetive-quintal",
+      "id": "quadras",
+      "x": 610,
+      "y": 227,
+      "escala": 0.81,
+      "ate": "A Debinha está"
+    },
+    {
+      "arte": "clube-detetive-pino-dede",
+      "id": "lembra",
+      "x": 636,
+      "y": 617,
+      "escala": 0.153,
+      "ate": "A Debinha está",
+      "mover": [
+        {
+          "em": "cada quadradinho",
+          "x": 764,
+          "y": 617,
+          "duracao": 0.52,
+          "arco": 12
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-bandeirinhas",
+      "id": "bandeirinhas",
+      "x": 490,
+      "y": 38,
+      "escala": 0.92,
+      "de": "A Debinha está",
+      "ate": "Para achar"
+    },
+    {
+      "arte": "clube-detetive-esquerda",
+      "id": "mao-dela",
+      "x": 510,
+      "y": 357,
+      "escala": 1.18,
+      "de": "olhe a mão",
+      "ate": "Para achar"
+    },
+    {
+      "arte": "clube-detetive-indo-1",
+      "id": "nossa",
+      "x": 1263,
+      "y": 631,
+      "escala": 1.22,
+      "de": "por isso a direita",
+      "ate": "Para achar"
+    },
+    {
+      "arte": "clube-detetive-pino-dede",
+      "id": "de-frente",
+      "x": 564,
+      "y": 219,
+      "escala": 0.8,
+      "de": "Para achar",
+      "ate": "Agora é a sua vez"
+    },
+    {
+      "arte": "clube-detetive-pino-costas",
+      "id": "de-costas",
+      "x": 1005,
+      "y": 219,
+      "escala": 0.8,
+      "de": "imagine você",
+      "ate": "Agora é a sua vez"
+    },
+    {
+      "arte": "clube-detetive-esquerda",
+      "id": "dele-frente",
+      "x": 514,
+      "y": 536,
+      "escala": 1.11,
+      "de": "Para achar",
+      "ate": "Agora é a sua vez"
+    },
+    {
+      "arte": "clube-detetive-indo-0",
+      "id": "dele-costas",
+      "x": 1270,
+      "y": 536,
+      "escala": 1.11,
+      "de": "olhando para onde",
+      "ate": "Agora é a sua vez"
+    },
+    {
+      "arte": "clube-detetive-mapa-jogo",
+      "id": "tela",
+      "x": 415,
+      "y": 211,
+      "escala": 1,
+      "de": "Agora é a sua vez",
+      "ate": "Depois no cruzamento",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-pino-debinha",
+      "id": "debinha-jogo",
+      "x": 467,
+      "y": 578,
+      "escala": 0.13,
+      "de": "Agora é a sua vez",
+      "ate": "Depois no cruzamento",
+      "mover": [
+        {
+          "em": "cada toque",
+          "x": 565,
+          "y": 578,
+          "duracao": 0.42,
+          "arco": 16
+        },
+        {
+          "em": "ou para cima",
+          "x": 565,
+          "y": 480,
+          "duracao": 0.34,
+          "arco": 6
+        },
+        {
+          "em": {
+            "fala": "Quando chegar",
+            "offset": 0.31,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 663,
+          "y": 480,
+          "duracao": 0.31,
+          "arco": 6
+        },
+        {
+          "em": {
+            "fala": "Quando chegar",
+            "offset": 0.63,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 761,
+          "y": 480,
+          "duracao": 0.31,
+          "arco": 6
+        },
+        {
+          "em": {
+            "fala": "Quando chegar",
+            "offset": 0.95,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 859,
+          "y": 480,
+          "duracao": 0.31,
+          "arco": 6
+        },
+        {
+          "em": {
+            "fala": "Quando chegar",
+            "offset": 1.27,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 859,
+          "y": 382,
+          "duracao": 0.31,
+          "arco": 6
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-passos-jogo",
+      "id": "trilha",
+      "x": 1067,
+      "y": 432,
+      "escala": 1,
+      "de": "Agora é a sua vez",
+      "ate": "Depois no cruzamento"
+    },
+    {
+      "arte": "clube-detetive-passo-botao-0",
+      "id": "botao-0",
+      "x": 1067,
+      "y": 265,
+      "escala": 1,
+      "de": "Agora é a sua vez",
+      "ate": "Depois no cruzamento"
+    },
+    {
+      "arte": "clube-detetive-passo-botao-1",
+      "id": "botao-1",
+      "x": 1215,
+      "y": 265,
+      "escala": 1,
+      "de": "Agora é a sua vez",
+      "ate": "Depois no cruzamento"
+    },
+    {
+      "arte": "clube-detetive-passo-botao-2",
+      "id": "botao-2",
+      "x": 1363,
+      "y": 265,
+      "escala": 1,
+      "de": "Agora é a sua vez",
+      "ate": "Depois no cruzamento"
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "clicar-dir",
+      "x": 1074,
+      "y": 325,
+      "escala": 0.91,
+      "de": "toque nas setas",
+      "ate": "ou para cima",
+      "frente": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "clicar-cima",
+      "x": 1228,
+      "y": 325,
+      "escala": 0.91,
+      "de": "ou para cima",
+      "ate": "Quantos passos ela",
+      "frente": true
+    },
+    {
+      "arte": "clube-detetive-cubos-1",
+      "id": "passinho-0",
+      "x": 603,
+      "y": 578,
+      "escala": 0.28,
+      "de": {
+        "fala": "cada toque",
+        "offset": 0.4,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Depois no cruzamento",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-cubos-1",
+      "id": "etapa-jogo-0",
+      "x": 1167,
+      "y": 463,
+      "escala": 0.32,
+      "de": {
+        "fala": "cada toque",
+        "offset": 0.4,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Depois no cruzamento",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-cubos-2",
+      "id": "passinho-1",
+      "x": 603,
+      "y": 480,
+      "escala": 0.28,
+      "de": {
+        "fala": "ou para cima",
+        "offset": 0.4,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Depois no cruzamento",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-cubos-2",
+      "id": "etapa-jogo-1",
+      "x": 1221,
+      "y": 463,
+      "escala": 0.32,
+      "de": {
+        "fala": "ou para cima",
+        "offset": 0.4,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Depois no cruzamento",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-cubos-3",
+      "id": "passinho-2",
+      "x": 701,
+      "y": 480,
+      "escala": 0.28,
+      "de": {
+        "fala": "Quando chegar",
+        "offset": 0.6,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Depois no cruzamento",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-cubos-3",
+      "id": "etapa-jogo-2",
+      "x": 1275,
+      "y": 463,
+      "escala": 0.32,
+      "de": {
+        "fala": "Quando chegar",
+        "offset": 0.6,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Depois no cruzamento",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-cubos-4",
+      "id": "passinho-3",
+      "x": 799,
+      "y": 480,
+      "escala": 0.28,
+      "de": {
+        "fala": "Quando chegar",
+        "offset": 0.9199999999999999,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Depois no cruzamento",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-cubos-4",
+      "id": "etapa-jogo-3",
+      "x": 1329,
+      "y": 463,
+      "escala": 0.32,
+      "de": {
+        "fala": "Quando chegar",
+        "offset": 0.9199999999999999,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Depois no cruzamento",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-cubos-5",
+      "id": "passinho-4",
+      "x": 897,
+      "y": 480,
+      "escala": 0.28,
+      "de": {
+        "fala": "Quando chegar",
+        "offset": 1.24,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Depois no cruzamento",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-cubos-5",
+      "id": "etapa-jogo-4",
+      "x": 1383,
+      "y": 463,
+      "escala": 0.32,
+      "de": {
+        "fala": "Quando chegar",
+        "offset": 1.24,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Depois no cruzamento",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-cubos-6",
+      "id": "passinho-5",
+      "x": 897,
+      "y": 382,
+      "escala": 0.28,
+      "de": {
+        "fala": "Quando chegar",
+        "offset": 1.56,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Depois no cruzamento",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-cubos-6",
+      "id": "etapa-jogo-5",
+      "x": 1437,
+      "y": 463,
+      "escala": 0.32,
+      "de": {
+        "fala": "Quando chegar",
+        "offset": 1.56,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Depois no cruzamento",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "rever-toque-0",
+      "x": 1074,
+      "y": 321,
+      "escala": 0.87,
+      "de": {
+        "fala": "Quando chegar",
+        "offset": 0.28,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Quando chegar",
+        "offset": 0.52,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true,
+      "frente": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "rever-toque-1",
+      "x": 1074,
+      "y": 321,
+      "escala": 0.87,
+      "de": {
+        "fala": "Quando chegar",
+        "offset": 0.6000000000000001,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Quando chegar",
+        "offset": 0.8400000000000001,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true,
+      "frente": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "rever-toque-2",
+      "x": 1074,
+      "y": 321,
+      "escala": 0.87,
+      "de": {
+        "fala": "Quando chegar",
+        "offset": 0.92,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Quando chegar",
+        "offset": 1.1600000000000001,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true,
+      "frente": true
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "rever-toque-3",
+      "x": 1228,
+      "y": 321,
+      "escala": 0.87,
+      "de": {
+        "fala": "Quando chegar",
+        "offset": 1.24,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Quando chegar",
+        "offset": 1.48,
+        "vez": 1,
+        "fim": false
+      },
+      "seca": true,
+      "frente": true
+    },
+    {
+      "arte": "clube-detetive-rotulo-passos",
+      "id": "rotulo-passos",
+      "x": 1092,
+      "y": 546,
+      "escala": 0.93,
+      "de": {
+        "fala": "toque no número",
+        "offset": 0.55,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Depois no cruzamento"
+    },
+    {
+      "arte": "clube-detetive-cubos-4",
+      "id": "botao-conta-0",
+      "x": 1077,
+      "y": 641,
+      "escala": 0.84,
+      "de": {
+        "fala": "toque no número",
+        "offset": 0.55,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Depois no cruzamento"
+    },
+    {
+      "arte": "clube-detetive-cubos-6",
+      "id": "botao-conta-1",
+      "x": 1219,
+      "y": 641,
+      "escala": 0.84,
+      "de": {
+        "fala": "toque no número",
+        "offset": 0.55,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Depois no cruzamento"
+    },
+    {
+      "arte": "clube-detetive-cubos-8",
+      "id": "botao-conta-2",
+      "x": 1361,
+      "y": 641,
+      "escala": 0.84,
+      "de": {
+        "fala": "toque no número",
+        "offset": 0.55,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Depois no cruzamento"
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "toque-seis",
+      "x": 1220,
+      "y": 720,
+      "escala": 0.88,
+      "de": {
+        "fala": "número de passos",
+        "offset": 0.42,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Depois no cruzamento",
+      "frente": true
+    },
+    {
+      "arte": "clube-detetive-cruzamento",
+      "id": "ruas",
+      "x": 412,
+      "y": 216,
+      "escala": 1,
+      "de": "Depois no cruzamento",
+      "ate": "Por último"
+    },
+    {
+      "arte": "clube-detetive-giro-e",
+      "id": "botao-seta-e",
+      "x": 687,
+      "y": 518,
+      "escala": 1,
+      "de": "Depois no cruzamento",
+      "ate": "Por último"
+    },
+    {
+      "arte": "clube-detetive-giro-d",
+      "id": "botao-seta-d",
+      "x": 1124,
+      "y": 518,
+      "escala": 1,
+      "de": "Depois no cruzamento",
+      "ate": "Por último"
+    },
+    {
+      "arte": "clube-detetive-giro-c",
+      "id": "botao-seta-c",
+      "x": 909,
+      "y": 242,
+      "escala": 1,
+      "de": "Depois no cruzamento",
+      "ate": "Por último"
+    },
+    {
+      "arte": "clube-detetive-giro-b",
+      "id": "botao-seta-b",
+      "x": 909,
+      "y": 678,
+      "escala": 1,
+      "de": "Depois no cruzamento",
+      "ate": "Por último"
+    },
+    {
+      "arte": "clube-detetive-pino-dede",
+      "id": "rua-frente",
+      "x": 898,
+      "y": 364,
+      "escala": 0.27,
+      "de": "Depois no cruzamento",
+      "ate": "ou de costas",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-pino-costas",
+      "id": "rua-costas",
+      "x": 898,
+      "y": 364,
+      "escala": 0.27,
+      "de": "ou de costas",
+      "ate": "Por último",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-olhar-chao",
+      "id": "de-frente-para-nos",
+      "x": 935,
+      "y": 583,
+      "escala": 1,
+      "de": "Depois no cruzamento",
+      "ate": "ou de costas",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-olhar-chao-cima",
+      "id": "de-costas-para-nos",
+      "x": 940,
+      "y": 338,
+      "escala": 0.71,
+      "de": "ou de costas",
+      "ate": "Por último",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-quarto",
+      "id": "planta",
+      "x": 579,
+      "y": 297,
+      "escala": 0.9,
+      "de": "Por último"
+    },
+    {
+      "arte": "clube-detetive-porta",
+      "id": "coloca-porta",
+      "x": 679,
+      "y": 149,
+      "escala": 0.86,
+      "de": "Por último",
+      "mover": [
+        {
+          "em": "depois num quadradinho",
+          "x": 587,
+          "y": 641,
+          "duracao": 0.49,
+          "arco": 12
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-janela",
+      "id": "coloca-janela",
+      "x": 801,
+      "y": 149,
+      "escala": 0.86,
+      "de": "Por último",
+      "mover": [
+        {
+          "em": "a janela na beirada",
+          "x": 925,
+          "y": 303,
+          "duracao": 0.49,
+          "arco": 12
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-cama",
+      "id": "coloca-cama",
+      "x": 923,
+      "y": 149,
+      "escala": 0.86,
+      "de": "Por último",
+      "mover": [
+        {
+          "em": "A mesa fica",
+          "x": 699,
+          "y": 417,
+          "duracao": 0.49,
+          "arco": 12
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-mesa-alta",
+      "id": "coloca-mesa-alta",
+      "x": 1045,
+      "y": 149,
+      "escala": 0.86,
+      "de": "Por último",
+      "mover": [
+        {
+          "em": "ao lado da cama",
+          "x": 812,
+          "y": 417,
+          "duracao": 0.49,
+          "arco": 12
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-conferir-quarto",
+      "id": "conferir-quarto",
+      "x": 985,
+      "y": 796,
+      "escala": 0.97,
+      "de": "ao lado da cama"
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "usar-peca",
+      "x": 685,
+      "y": 221,
+      "escala": 0.83,
+      "de": "toque numa peça",
+      "ate": "ponha a porta",
+      "frente": true,
+      "mover": [
+        {
+          "em": "depois num quadradinho",
+          "x": 590,
+          "y": 707,
+          "duracao": 0.49,
+          "arco": 12
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "tocar-confere",
+      "x": 1100,
+      "y": 860,
+      "escala": 0.81,
+      "de": "depois toque em conferir",
+      "frente": true
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "tela",
+      "plano": "detalhe",
+      "zoom": 1.4,
+      "centroX": 970,
+      "centroY": 517,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "toque nas setas",
+      "ate": "Depois no cruzamento",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca", "zappy"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "ruas",
+      "plano": "detalhe",
+      "zoom": 1.43,
+      "centroX": 965,
+      "centroY": 518,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Depois no cruzamento",
+      "ate": "Por último",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca", "zappy"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "planta",
+      "plano": "detalhe",
+      "zoom": 1.11,
+      "centroX": 953,
+      "centroY": 530,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Por último",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca", "zappy"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": "A Debinha está",
+      "pose": "apresentar",
+      "segundos": 2.39
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": "ela levanta",
+      "pose": "mao-direita",
+      "segundos": 18.45,
+      "junto": true
+    },
+    {
+      "ator": "helena",
+      "em": "Será que ela errou",
+      "pose": "escuta",
+      "segundos": 4.25,
+      "junto": true
+    },
+    {
+      "ator": "helena",
+      "em": "Para achar",
+      "pose": "apresentar",
+      "segundos": 2.14
+    },
+    {
+      "ator": "helena",
+      "em": "Quantos passos ela",
+      "pose": "escuta",
+      "segundos": 4.28,
+      "junto": true
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Debinha ergue a direita dela.",
+      "ilustracao": "mao-dela"
+    },
+    {
+      "acao": "A direita acompanha o Dedé quando ele muda o olhar.",
+      "ilustracao": "de-costas"
+    },
+    {
+      "acao": "A estrela fica quatro casas à direita e duas acima da partida.",
+      "ilustracao": "tela"
+    },
+    {
+      "acao": "Reconhecer a posição do Dedé no cruzamento.",
+      "ilustracao": "ruas"
+    },
+    {
+      "acao": "Levar a peça da porta para a parede.",
+      "ilustracao": "coloca-porta"
+    },
+    {
+      "acao": "Conferir a montagem do quarto.",
+      "ilustracao": "tocar-confere"
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "zappy",
+      "fala": "Ué, essa mão está do nosso lado esquerdo!",
+      "tomada": "fala-zappy-exp-mat-6",
+      "retiming": [[0, 0], [0.28, 0.09], [0.59, 0.55], [0.87, 0.81], [1.11, 1.1], [3.06, 3.06]]
+    }
+  ],
+  "som": {
+    "ambiente": "jardim",
+    "volume": 0.38,
+    "efeitos": []
+  },
+  "tratamentoVoz": {
+    "sha256": "f563a46a24e690e2c2cba905df19a07624245b605371f17d7481502438363e11",
+    "tempos": [[11.77, 11.77], [12.06, 12.17], [12.07, 12.44], [12.19, 12.88], [13.17, 13.17]]
+  }
+}

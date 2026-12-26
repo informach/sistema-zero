@@ -21,8 +21,8 @@ import type { CourseRepository } from '../../domain/ports/course-repository.port
 import type { EntitlementRepository } from '../../domain/ports/entitlement-repository.port'
 import type { LearningCourseCollectionReader } from '../../domain/ports/learning-course-collection-reader.port'
 import { computeProgress, resolveContinueLesson } from '../../domain/progress/progress'
+import { familyAdultSession, familyDigitalCourse } from '../access/family-course-access'
 import { assertKidsProfileOfAccount } from '../access/kids-profile-ownership'
-import { familyAdultSession, familyDigitalCourse } from '../access/parent-school'
 import type { KidsProfileRegistry } from '../gamification/get-gamification.service'
 import { lockedLessonSetForCourse } from '../lesson-locking/lesson-locking'
 import {
@@ -69,7 +69,7 @@ export class LearnerCoursesService {
         | 'findCoursesByIds'
         | 'adultJourneyReading'
       >
-      parentSchool?: import('../access/parent-school').ParentSchoolAccess
+      familyCourseAccess?: import('../access/family-course-access').FamilyCourseAccess
       facts: LearningCourseCollectionReader
       /** Lote FC1: o perfil Kids precisa estar admitido na conta (no lugar do currículo da Jornada). */
       kidsRegistry: KidsProfileRegistry
@@ -145,7 +145,7 @@ export class LearnerCoursesService {
       ownAccountId &&
       !commercialExempt &&
       !selection.master
-        ? await this.deps.parentSchool?.(ownAccountId)
+        ? await this.deps.familyCourseAccess?.(ownAccountId)
         : null
     const coveredByFamily = (course: Course) =>
       !!family &&

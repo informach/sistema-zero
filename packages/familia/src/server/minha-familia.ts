@@ -1,3 +1,4 @@
+import { lerVagasDoPacote } from '@/server/vagas-do-pacote'
 import 'server-only'
 import {
   type GuardianManagementView,
@@ -193,20 +194,26 @@ export async function readFamilyOverview(
   session: SessionUser,
   aluno?: string,
 ): Promise<VisaoGeralLida> {
-  const [directory, allowanceRes] = await Promise.all([
+  const [directory, allowanceRes, vagas] = await Promise.all([
     readParentLearnerDirectory(),
     getProfileAllowanceReadonly().catch(() => ({ status: 503, body: null })),
+    lerVagasDoPacote(session),
   ])
   if (directory.kind === 'unauthorized') return { kind: 'login' }
   if (directory.kind !== 'ok') return { kind: 'indisponivel' }
   const { legacy, guarded } = parentDirectoryGroups(directory.value)
-  const allowance = resolveProfileAllowance({
+  const antigo = resolveProfileAllowance({
     status: allowanceRes.status,
     maxProfiles: allowanceRes.body?.maxProfiles,
   })
+  const allowance =
+    vagas?.kind === 'indisponivel' && antigo.kind === 'none'
+      ? ({ kind: 'unavailable' } as const)
+      : antigo
+  const cadastro = vagas?.kind === 'pacote' || vagas?.kind === 'cadastro' ? vagas : null
   // A entrada adulta não depende de criança: sem filhos, a página mostra o lugar do primeiro com o
   // limite do plano. Só sem saber o limite (e sem criança) é que pede para tentar de novo.
-  if (!legacy.length && !guarded.length && allowance.kind === 'unavailable')
+  if (!cadastro && !legacy.length && !guarded.length && allowance.kind === 'unavailable')
     return { kind: 'indisponivel', reason: 'allowance' }
 
   const ids = [...legacy.map((profile) => profile.id), ...guarded.map((p) => p.profileId)]
@@ -328,9 +335,11 @@ export async function readFamilyOverview(
       criancas,
       decisoes,
       // A família da guarda nova escolhe a vaga no cadastro; o plano de antes tem o limite.
-      vaga: guarded.length
-        ? { kind: 'cadastro' }
-        : { kind: 'plano', allowance, usados: legacy.length },
+      vaga:
+        cadastro ??
+        (guarded.length
+          ? { kind: 'cadastro' }
+          : { kind: 'plano', allowance, usados: legacy.length }),
       adultos,
       arquipelago: guarded.length === 0,
       multiplayer: multiplayerControlsOffered(),

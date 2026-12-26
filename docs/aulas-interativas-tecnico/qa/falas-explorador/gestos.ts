@@ -36,7 +36,7 @@ export const APOIO = '[reassuring, encouraging voice]'
 
 export type Pose = LinhaDaCena['poses'][number]
 /**
- * `ver`: segundos em que a fala para depois do passo, para a criança ver a mão, o toque e o resultado.
+ * `ver`: mínimo excepcional de silêncio para uma ação que precisa continuar sozinha. A mão acompanha a fala.
  * `ancora`: só quando a frase se repete no clipe. Ela pode começar no fim da frase anterior.
  */
 export type Batida = Omit<LinhaDaCena, 'ancora'> & { diz: string; ver?: number; ancora?: string }
@@ -115,7 +115,7 @@ export const cena = (
   poses: Pose[],
   funcao: string,
   muda?: [string, string],
-  ver = 2,
+  ver = 0,
 ): Batida => ({
   diz,
   ver,
@@ -160,7 +160,7 @@ export const abertura = (diz: string, zappy: string): Parte[] => [
 /** O que a criança vai montar: o palco do jogo entra ao lado da Helena. */
 export const promessa = (diz: string, palco: string, imagem: string): Parte[] => [
   ENERGIA,
-  cena(diz, imagem, [h('apresentar')], 'mostrar o que ela vai fazer', [palco, 'aparecer'], 1.5),
+  cena(diz, imagem, [h('apresentar')], 'mostrar o que ela vai fazer', [palco, 'aparecer']),
 ]
 export const vamos = (imagem: string): Parte[] => [
   ANIMA,
@@ -203,7 +203,7 @@ export const brinca = (diz: string, imagem: string, s: number, ...outros: Pose[]
 
 // ── a tela ───────────────────────────────────────────────────────────────────────────────────
 /** Uma coisa da tela em destaque. */
-export const ve = (diz: string, alvo: string, imagem: string, ver = 2): Batida => ({
+export const ve = (diz: string, alvo: string, imagem: string, ver = 0): Batida => ({
   diz,
   ver,
   plano: 'detalhe',
@@ -215,7 +215,7 @@ export const ve = (diz: string, alvo: string, imagem: string, ver = 2): Batida =
   muda: [alvo, 'contorno-progressivo'],
 })
 /** O resultado no palco. */
-export const roda = (diz: string, alvo: string, imagem: string, ver = 2): Batida => ({
+export const roda = (diz: string, alvo: string, imagem: string, ver = 0): Batida => ({
   diz,
   ver,
   plano: 'próximo',
@@ -251,7 +251,6 @@ export const abre = (diz: string, gaveta: Gaveta): Batida => {
       diz,
       `gaveta-${gaveta}`,
       `A mão toca na gaveta ${cor}, ${nome}, na coluna da esquerda. A figura dela (${figura}) ganha um contorno, e a gaveta abre e mostra os blocos.`,
-      1.5,
     ),
     funcao: FUNCAO.abre,
   }
@@ -266,12 +265,12 @@ export const mostra = (diz: string, bloco: Bloco): Batida => ({
   funcao: FUNCAO.mostra,
 })
 /** O que o bloco faz, com o bloco de perto. */
-export const faz = (diz: string, alvo: string, imagem: string, ver = 2): Batida => ({
+export const faz = (diz: string, alvo: string, imagem: string, ver = 0): Batida => ({
   ...ve(diz, alvo, imagem, ver),
   funcao: FUNCAO.faz,
 })
-/** O toque: o bloco vai para a mesa e encaixa. Bloco novo pede 3 s para ver onde ele ficou. */
-export const toca = (diz: string, bloco: Bloco, onde: string, ver = 2): Batida => ({
+/** O toque: o bloco vai para a mesa e encaixa. O destaque continua durante a explicação do encaixe. */
+export const toca = (diz: string, bloco: Bloco, onde: string, ver = 0): Batida => ({
   ...ve(
     diz,
     `gaveta-${BLOCOS[bloco].gaveta}`,
@@ -280,9 +279,9 @@ export const toca = (diz: string, bloco: Bloco, onde: string, ver = 2): Batida =
   ),
   funcao: FUNCAO.toca,
 })
-export const NOVO = 3
+export const NOVO = 1.2
 /** Uma figura ou um número de dentro do bloco: o que é e como se troca. */
-export const muda = (diz: string, alvo: string, imagem: string, ver = 2): Batida => ({
+export const muda = (diz: string, alvo: string, imagem: string, ver = 0): Batida => ({
   ...ve(diz, alvo, imagem, ver),
   funcao: FUNCAO.muda,
 })
@@ -304,7 +303,7 @@ export const VERIFICAR_ONDE = 'Toque em Verificar projeto, o botão lá embaixo,
 /** A vez da criança: a mesa volta ao que ela tem, e cada instrução tem o seu plano. */
 export const vez = (mesa: string, ...passos: Parte[]): Parte[] => [
   ANIMA,
-  ve('Agora é a sua vez!', 'mesa', mesa, 1.5),
+  ve('Agora é a sua vez!', 'mesa', mesa),
   ...passos,
 ]
 /** A pergunta que a criança confere no palco antes de Verificar projeto. */
@@ -316,7 +315,7 @@ export const confere = (diz: string, alvo: string, imagem: string): Batida => ({
 export const ENVIO: Batida[] = [
   {
     diz: 'Quando gostar do resultado, toque em Enviar meu projeto, lá em cima.',
-    ver: 1.5,
+    ver: 0,
     plano: 'próximo',
     alvo: 'botao-enviar',
     imagem:
@@ -328,7 +327,7 @@ export const ENVIO: Batida[] = [
   },
   {
     diz: 'Se quiser, conte como foi montar o seu jogo.',
-    ver: 1.5,
+    ver: 0,
     plano: 'próximo',
     alvo: 'janela-do-envio',
     imagem:
@@ -340,7 +339,7 @@ export const ENVIO: Batida[] = [
   },
   {
     diz: 'Depois, toque em Enviar.',
-    ver: 1.5,
+    ver: 1.1,
     plano: 'próximo',
     alvo: 'janela-do-envio',
     imagem: 'Na janela de confirmação, a mão toca Enviar, com a caixinha ainda vazia.',
