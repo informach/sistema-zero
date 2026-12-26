@@ -499,9 +499,7 @@ function focar(antes) {
 }
 
 /** As peças crescem na tela grande e encolhem até caber; depois disso, quem rola é o palco. */
-function fit() {
-  const a = palco.querySelector('.arena')
-  if (!a?.clientHeight) return
+function encaixar(a) {
   // No tablet em pé quem toca é o dedo: a peça encolhe menos.
   const menor = innerWidth < innerHeight ? 0.9 : 0.8
   let z = Math.min(1.3, Math.max(1, Math.min(a.clientWidth / 1100, a.clientHeight / 540)))
@@ -510,6 +508,24 @@ function fit() {
     z = Math.max(menor, (z * a.clientHeight) / (a.scrollHeight + 3))
     a.style.setProperty('--fit', z)
   }
+  return a.scrollHeight - a.clientHeight
+}
+/** Quantas peças ficaram com o conteúdo maior que elas. */
+const apertadas = (a) =>
+  [...a.querySelectorAll(':scope > *, button')].filter((e) => e.scrollWidth > e.clientWidth + 1)
+    .length
+/** No tablet o plano fica embaixo do brinquedo. Quando os dois não cabem assim, vão lado a lado. */
+function fit() {
+  const a = palco.querySelector('.arena')
+  if (!a?.clientHeight) return
+  delete a.dataset.lado
+  const sobra = encaixar(a)
+  if (sobra <= 4 || innerWidth < 640 || innerWidth > innerHeight) return
+  const antes = apertadas(a)
+  a.dataset.lado = 'sim'
+  if (encaixar(a) < sobra && apertadas(a) <= antes) return
+  delete a.dataset.lado
+  encaixar(a)
 }
 window.addEventListener('resize', fit)
 
