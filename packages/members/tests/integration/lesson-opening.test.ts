@@ -93,7 +93,7 @@ describe('abertura conserva a navegação já guardada', () => {
     expect(
       (await request(`/lessons/${lessonId}/navigation`, 'PUT', { sectionId: first.id })).status,
     ).toBe(200)
-    expect((await save(109)).status).toBe(200)
+    expect((await save(115)).status).toBe(200)
     const partial = await (await request(`/courses/${course.slug}/lessons/${lessonId}`)).json()
     expect(partial.sectionProgress.sections[0].status).toBe('completed')
     expect(partial.sectionProgress.sections[1].status).toBe('available')
