@@ -62,7 +62,10 @@ const answer = () => auth.answers.shift() ?? auth.holds
 /** O direito do editor: o fim da cobertura e os blocos conquistados (`null`: prévia da equipe). */
 type EditorOutcome = { coverageEnd: Date | null; blocks?: readonly string[] | null }
 
-function setup(outcome: EditorOutcome | Error = { coverageEnd: null }): {
+function setup(
+  outcome: EditorOutcome | Error = { coverageEnd: null },
+  activeTeam?: (accountId: string) => Promise<boolean>,
+): {
   service: MultiplayerHostingService
   calls: { actor: FreeStudioActor; language: string }[]
 } {
@@ -81,6 +84,7 @@ function setup(outcome: EditorOutcome | Error = { coverageEnd: null }): {
   auth.slept = []
   const calls: { actor: FreeStudioActor; language: string }[] = []
   const service = new MultiplayerHostingService({
+    ...(activeTeam ? { activeTeam } : {}),
     parentControls: {
       async forChild(profileId) {
         expect(profileId).toBe(PROFILE)
@@ -223,7 +227,7 @@ describe('quem pode hospedar, pela regra do editor', () => {
     ])
   })
 
-  test('a reconferência da sala pergunta pela condição do autor, sem sessão, e nunca vale como prévia', async () => {
+  test('a reconferência da sala comum pergunta pela condição do autor e nunca vale como prévia', async () => {
     const { service, calls } = setup({ coverageEnd: null })
     // Licença sem fim: na criança o direito ainda acaba na prova (o Members fora fecha a sala).
     expect(await service.decide(ask({ edge: null }))).toEqual({
@@ -377,7 +381,64 @@ describe('quem pode hospedar, pela regra do editor', () => {
     expect(auth.asked).toEqual([])
   })
 
-  test('a prévia da equipe não tem fim nem reconferência (sem sessão ela não seria reconhecida)', async () => {
+  test('prévia da equipe de staging reconfirma papel e vínculo sem alterar a regra da criança', async () => {
+    let role = true
+    const checked: string[] = []
+    const { service, calls } = setup(undefined, async (id) => {
+      checked.push(id)
+      return role
+    })
+    family.controls.multiplayerHost = false
+    const start = ask({ edge: { ...studentEdge, 'x-auth-user-role': 'admin' } })
+    const resume = ask({ edge: null, teamPreview: true })
+    for (const input of [start, resume]) {
+      expect(await service.decide(input)).toMatchObject({
+        allowed: true,
+        policyVersion: 3,
+        accessEnd: new Date(NOW.getTime() + CHILD_PROOF_TTL_MS).toISOString(),
+        recheckAt: new Date(NOW.getTime() + CHILD_RECHECK_INTERVAL_MS).toISOString(),
+      })
+    }
+    expect(checked).toEqual([ACCOUNT, ACCOUNT])
+    expect(calls.map((c) => c.actor.privileged)).toEqual([true, true])
+    expect(auth.asked.map((c) => c.input)).toEqual([kidsAuthor, kidsAuthor])
+    expect(family.reads).toBe(0)
+    expect(await service.decide(ask({ edge: null }))).toEqual({
+      allowed: false,
+      reason: 'guardian',
+    })
+    expect(checked).toHaveLength(2)
+    expect(calls.at(-1)?.actor.privileged).toBe(false)
+    role = false
+    for (const input of [start, resume])
+      expect(await service.decide(input)).toEqual({ allowed: false, reason: 'session' })
+    role = true
+    auth.holds = false
+    expect(await service.decide(resume)).toEqual({ allowed: false, reason: 'session' })
+    auth.down = true
+    await expect(service.decide(resume)).rejects.toThrow('Auth fora do ar')
+    expect(calls).toHaveLength(3)
+  })
+
+  test('uma marca de prévia não vale na abertura, no lugar, com sessão ou sem prova configurada', async () => {
+    const { service, calls } = setup(undefined, async () => true)
+    const resume = ask({ edge: null, teamPreview: true })
+    for (const input of [ask({ teamPreview: true }), { ...resume, session: studySession }]) {
+      expect(await service.decide(input)).toEqual({ allowed: false, reason: 'session' })
+    }
+    await expect(
+      service.decide({
+        purpose: 'participate',
+        participant: kidsAuthor,
+        edge: null,
+        teamPreview: true,
+      }),
+    ).rejects.toThrow()
+    expect(calls).toHaveLength(0)
+    expect(await setup().service.decide(resume)).toEqual({ allowed: false, reason: 'session' })
+  })
+
+  test('sem a regra de staging a prévia continua sem prazo nem reconferência periódica', async () => {
     const { service } = setup({ coverageEnd: null })
     const staff = {
       'x-auth-user-id': ACCOUNT,

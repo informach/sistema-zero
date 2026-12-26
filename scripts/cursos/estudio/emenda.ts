@@ -5,7 +5,6 @@ import { pathToFileURL } from 'node:url'
 import { EDISVG_APP } from '../lib/edisvg'
 import type { Entry } from './catalogo'
 import { read, sha, work } from './kit'
-import { recipe } from './receita'
 
 const HZ = 48000
 /** Volume em volta do corte, de 0 a 1, comparado com o ponto mais alto da tomada. */
@@ -46,6 +45,8 @@ export function falaNaPausa(pcm: Buffer, lado: 'antes' | 'depois', intervalo: nu
 }
 
 export async function emendasCortadas(e: Entry) {
+  // A validação de áudio PCM pode rodar sozinha. Só a montagem usa o repositório do ediSVG.
+  const { recipe } = await import('./receita')
   const r = recipe.parse(JSON.parse(read(e.file)))
   if (!r.dialogos.length) return []
   const { limparEmenda, tratarTomada } = await import('./voz')
@@ -53,16 +54,16 @@ export async function emendasCortadas(e: Entry) {
     pathToFileURL(join(EDISVG_APP, '../../packages/edi-speech/src/phones.ts')).href
   )
   const base = join(work, e.take)
-  const { phones, words } = alignment(JSON.parse(read(base + '.json')))
+  const { phones, words } = alignment(JSON.parse(read(`${base}.json`)))
   const raw = execFileSync(
     'ffmpeg',
-    ['-v', 'error', '-i', base + '.mp3', '-ar', `${HZ}`, '-ac', '1', '-f', 's16le', '-'],
+    ['-v', 'error', '-i', `${base}.mp3`, '-ar', `${HZ}`, '-ac', '1', '-f', 's16le', '-'],
     { maxBuffer: 64e6, windowsHide: true },
   )
   if (r.tratamentoVoz)
     tratarTomada(
       { raw, phones, words },
-      sha(await Bun.file(base + '.mp3').bytes()),
+      sha(await Bun.file(`${base}.mp3`).bytes()),
       r.tratamentoVoz,
     )
   const erros: string[] = []

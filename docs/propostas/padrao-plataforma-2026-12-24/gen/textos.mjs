@@ -306,6 +306,7 @@ ${tabela(['Peça', 'Estreita', 'Celular'], [
 ## Estúdio
 
 - **Inteira:** blocos de um lado e jogo do outro.
+- **O jogo só começa no Rodar, no Explorador:** mudar um bloco para o jogo e chama o Rodar, com o contorno amarelo. Vale em todas as larguras. Peça: "Rodar, Parar e Começo".
 - **Estreita e celular:** Blocos e Jogo viram partes. Do Construtor em diante entra Mensagens. O Rodar acompanha a parte dos blocos.
 - **Jogo com a tela deitada e baixa, na Faísca e no Explorador:** personagens e cenários vão para o lado, e o palco usa a altura toda. Em pé, eles ficam embaixo do palco.
 - **O Ouvir diz:** "No quebra-cabeça, você monta os blocos. No controle, você vê o jogo."

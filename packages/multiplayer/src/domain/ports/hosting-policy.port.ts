@@ -66,6 +66,7 @@ export interface HostingPolicy {
    * aproxima. Permitido devolve o prazo novo; negado ou indisponível no prazo fecha a sala.
    */
   authorizeContinuation(input: {
+    readonly teamPreview?: true
     readonly origin: RoomOrigin
     readonly language: 'javascript' | 'python'
     readonly now: Date

@@ -260,7 +260,7 @@ export const X2_AULAS: AulasExploradorDoGrupo = {
       },
     },
     {
-      prompt: 'Qual barra vai mudar com as frutas que chegaram? Toque nela.',
+      prompt: 'Chegaram duas bananas. Toque na barra que vai mudar.',
       hints: [
         'Leia o nome da fruta que chegou. Só a barra dela muda.',
         'Toque +1 uma vez para cada banana que chegou.',

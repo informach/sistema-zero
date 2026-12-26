@@ -319,6 +319,16 @@ describe('reconferência de sala aberta', () => {
     recheckAt: HOUR_LATER,
   })
 
+  test('MP-24: a renovação não pode mudar o tipo da sala', async () => {
+    const preview = { ...opened, teamPreview: true as const }
+    const decision = allowed(HOUR_LATER)
+    if (!decision.allowed) throw new Error('esperava decisão positiva')
+    const team = { ...decision, policyVersion: 3 }
+    expect((await service(decision).rights.recheck(preview)).kind).toBe('denied')
+    expect((await service(team).rights.recheck(opened)).kind).toBe('denied')
+    expect((await service(team).rights.recheck(preview)).kind).toBe('allowed')
+  })
+
   test('renovado: guarda o prazo novo no banco antes de seguir', async () => {
     const next = new Date('2027-02-10T00:00:00.000Z')
     const { rights, writes } = service(allowed(next))

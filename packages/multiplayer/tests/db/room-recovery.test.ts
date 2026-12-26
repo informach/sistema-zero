@@ -49,16 +49,31 @@ const blob = () => ({
 })
 
 /** Uma sala aberta pelo processo A (o dono), num banco compartilhado entre testes. */
-async function setup(options: { isolatedDatabase?: true } = {}) {
+async function setup(options: { isolatedDatabase?: true; teamPreview?: true } = {}) {
   const rig = await createMultiplayerRig(options)
   rigs.push(rig)
   const kernel = await loadCommittedKernel()
   const publications = new ManifestPublications()
   const owner = randomUUID()
+  const policy = new ConstructionTeamPolicy()
+  if (options.teamPreview) {
+    const authorize = policy.authorizeRoom.bind(policy)
+    policy.authorizeRoom = async (input) => {
+      const decision = await authorize(input)
+      return decision.allowed
+        ? {
+            ...decision,
+            policyVersion: 3,
+            accessEnd: new Date(rig.clock.now().getTime() + 900_000),
+            recheckAt: new Date(rig.clock.now().getTime() + 300_000),
+          }
+        : decision
+    }
+  }
   const rooms = new RoomService({
     capacity: testCapacity(),
     db: rig.db.orm,
-    policy: new ConstructionTeamPolicy(),
+    policy,
     origins: publications,
     clock: rig.clock.now,
     processId: owner,
@@ -73,9 +88,9 @@ async function setup(options: { isolatedDatabase?: true } = {}) {
     idempotencyKey: key(),
   })
   const seat = await rooms.reserveSeat(host, { roomId: created.roomId, generation: 1 })
-  await a.open(created.roomId)
+  const opened = await a.open(created.roomId)
   await a.consume({ roomId: created.roomId, generation: 1, reservationId: seat.reservationId })
-  return { rig, rooms, a, store, roomId: created.roomId, host }
+  return { rig, rooms, a, store, roomId: created.roomId, host, opened }
 }
 
 const advance = (rig: MultiplayerRig, ms: number) =>
@@ -105,6 +120,36 @@ async function reasonOf(work: Promise<unknown>): Promise<string> {
   }
   throw new Error('aceitou o que devia recusar')
 }
+
+dbTest(
+  'MP-24: a política de prévia persiste entre processos, sem promover uma sala comum',
+  async () => {
+    for (const teamPreview of [true, false]) {
+      const { rig, store, roomId, opened, a } = await setup(
+        teamPreview ? { teamPreview: true } : {},
+      )
+      expect(!!opened.teamPreview).toBe(teamPreview)
+      advance(rig, limits.processLeaseMs + 1000)
+      const b = store(randomUUID())
+      const claim = await b.claimRecovery(roomId, 1)
+      if (claim.kind !== 'claimed') throw new Error(claim.kind)
+      expect(!!claim.opened.teamPreview).toBe(teamPreview)
+      const renewed = {
+        policyVersion: teamPreview ? 3 : 1,
+        rightsEpoch: 0,
+        accessEnd: new Date(rig.clock.now().getTime() + 900_000),
+        recheckAt: new Date(rig.clock.now().getTime() + 300_000),
+      }
+      expect(await a.extendAccess(roomId, 2, renewed)).toBe(false)
+      expect(await b.extendAccess(roomId, 1, renewed)).toBe(false)
+      expect(await b.extendAccess(roomId, 2, renewed)).toBe(true)
+      expect((await room(rig, roomId)).status).toBe('recovering')
+      advance(rig, limits.processLeaseMs + 1)
+      expect(await b.extendAccess(roomId, 2, renewed)).toBe(false)
+    }
+  },
+  30_000,
+)
 
 dbTest(
   'diário repetido ou com buraco é recusado na gravação; checkpoint nunca volta',

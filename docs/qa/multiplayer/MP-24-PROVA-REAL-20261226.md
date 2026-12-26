@@ -156,3 +156,38 @@ equipe pela condição da conta sem a borda. Fica para a frente do Multiplayer.
 ## Matriz
 
 Nada muda: a MP-24 continua `[ ]`.
+
+## Correção posterior à prova de 26/12, somente em staging
+
+A decisão foi reconfirmar o papel no Auth. O Members só aplica a política de prévia
+(versão 3) à sala nova que a equipe abre na própria sessão. Confere em paralelo o
+papel ativo da conta e a condição do autor, inclusive a guarda quando há perfil
+distinto. A regra do editor continua valendo. Na retomada o Multiplayer lê a
+versão gravada no banco e o Members repete as consultas. Sem prova positiva, a
+prévia não reabre. Salas antigas, convites e contas de estudante não recebem essa
+permissão. O navegador não escolhe a política.
+
+Com a sala aberta, a verificação se repete a cada cinco minutos. Uma negativa
+confirmada encerra a sala. Em caso de indisponibilidade, o último resultado vale
+no máximo quinze minutos desde a prova, respeitando qualquer fim anterior.
+
+Os testes locais cobrem o contrato HTTP do Multiplayer com o Members, a troca de
+processo com PostgreSQL, perda de papel, retirada de guarda e Auth indisponível.
+Para repetir a prova de campo, abra uma **nova** prévia com a equipe e dois
+convidados fictícios. Confira estado, placar e reconexão dos três participantes
+após a troca de processo e depois do reinício. A evidência da execução original
+acima continua sendo de duas salas fechadas.
+
+O ensaio local com três jogadores identificou também uma falha na gravação da
+renovação. A sala ainda está em `recovering` quando o Members responde. O banco
+só aceitava a atualização em `lobby` e `running`. O dono da geração nova agora
+pode gravar a prova nessa fase enquanto a posse e a janela de recuperação
+estiverem válidas. A transição para a partida continua dependendo do diário.
+
+Após o ajuste, os três clientes locais voltaram aos seus lugares em 5,93 s no
+ensaio de queda depois da persistência e antes da confirmação da jogada. O
+placar voltou igual para todos e reenviar a operação não duplicou a coleta.
+O ensaio usou PostgreSQL, o motor, as conexões de jogo e a decisão do Members,
+com respostas simuladas do Auth e do editor. O teste permanente em
+`tests/db/room-recovery.test.ts` verifica a gravação pela nova instância e as
+recusas por dono incorreto, geração antiga ou posse vencida.

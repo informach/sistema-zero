@@ -1,0 +1,310 @@
+{
+  "versao": 1,
+  "cenario": "clube-sala",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 229,
+      "y": 144,
+      "escala": 1.14
+    },
+    {
+      "id": "dede-crianca",
+      "x": 1665,
+      "y": 197,
+      "escala": 1.09
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "clube-detetive-mesa-feira",
+      "id": "banca",
+      "x": 568,
+      "y": 563,
+      "escala": 0.87,
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-caixa-macas",
+      "id": "macas",
+      "x": 577,
+      "y": 568,
+      "escala": 0.87,
+      "pulsar": [
+        {
+          "fala": "maçãs",
+          "offset": 0,
+          "vez": 1,
+          "fim": false
+        },
+        "a banca tem"
+      ]
+    },
+    {
+      "arte": "clube-detetive-caixa-bananas",
+      "id": "bananas",
+      "x": 955,
+      "y": 568,
+      "escala": 0.87,
+      "pulsar": [
+        {
+          "fala": "bananas",
+          "offset": 0,
+          "vez": 1,
+          "fim": false
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-ficha-feira",
+      "id": "tabela",
+      "x": 563,
+      "y": 258,
+      "escala": 0.87,
+      "de": "a tabela da banca"
+    },
+    {
+      "arte": "clube-detetive-fita-total",
+      "id": "todas",
+      "x": 586,
+      "y": 432,
+      "escala": 0.87,
+      "de": {
+        "fala": "olhe a última",
+        "offset": 0.24,
+        "vez": 1,
+        "fim": false
+      },
+      "pulsar": ["já mostra", "nome de cada linha"]
+    },
+    {
+      "arte": "clube-detetive-linha-feira-0",
+      "id": "tipo-0",
+      "x": 584,
+      "y": 269,
+      "escala": 0.87,
+      "de": {
+        "fala": "maçãs",
+        "offset": 0,
+        "vez": 1,
+        "fim": false
+      },
+      "pulsar": ["cinco mais"]
+    },
+    {
+      "arte": "clube-detetive-linha-feira-1",
+      "id": "tipo-1",
+      "x": 584,
+      "y": 350,
+      "escala": 0.87,
+      "de": {
+        "fala": "bananas",
+        "offset": 0,
+        "vez": 1,
+        "fim": false
+      },
+      "pulsar": ["três mais"]
+    },
+    {
+      "arte": "clube-detetive-linha-feira-2",
+      "id": "tipo-2",
+      "x": 584,
+      "y": 431,
+      "escala": 0.87,
+      "de": {
+        "fala": "todas as frutas",
+        "offset": 0,
+        "vez": 1,
+        "fim": false
+      },
+      "pulsar": ["mais oito"]
+    },
+    {
+      "arte": "clube-detetive-soma-errada",
+      "id": "engano",
+      "x": 655,
+      "y": 108,
+      "escala": 1,
+      "de": {
+        "fala": "dezesseis frutas",
+        "offset": 0,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "a banca tem"
+    },
+    {
+      "arte": "clube-detetive-juntar-frutas",
+      "id": "junta",
+      "x": 1255,
+      "y": 296,
+      "escala": 0.79,
+      "de": {
+        "fala": "olhe a última",
+        "offset": 0.24,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "a banca tem"
+    },
+    {
+      "arte": "clube-detetive-risco-feira",
+      "id": "duas-vezes",
+      "x": 906,
+      "y": 138,
+      "escala": 0.68,
+      "de": "esse oito",
+      "ate": "a banca tem"
+    },
+    {
+      "arte": "clube-detetive-soma-certa",
+      "id": "correto",
+      "x": 655,
+      "y": 108,
+      "escala": 1,
+      "de": "a banca tem"
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "tabela",
+      "plano": "detalhe",
+      "zoom": 1.35,
+      "centroX": 954,
+      "centroY": 561,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "ele quis saber",
+      "ate": "cinco mais",
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "tabela",
+      "plano": "detalhe",
+      "zoom": 1.19,
+      "centroX": 959,
+      "centroY": 505,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "olhe a última",
+        "offset": 0.24,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "a banca tem",
+      "compor": [
+        {
+          "ids": ["helena", "dede-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": "a tabela da banca",
+      "pose": "apresentar",
+      "segundos": 1.72,
+      "alvo": "banca"
+    },
+    {
+      "ator": "dede-crianca",
+      "em": "cinco mais",
+      "pose": "apresentar",
+      "segundos": 2.72,
+      "alvo": "tabela"
+    },
+    {
+      "ator": "helena",
+      "em": "o que aconteceu",
+      "pose": "escuta",
+      "segundos": 3.37,
+      "junto": true
+    },
+    {
+      "ator": "dede-crianca",
+      "em": "como a própria",
+      "pose": "apresentar",
+      "segundos": 1.9,
+      "alvo": "banca"
+    },
+    {
+      "ator": "helena",
+      "em": "antes de somar",
+      "pose": "apresentar",
+      "segundos": 1.82,
+      "alvo": "tabela"
+    },
+    {
+      "ator": "helena",
+      "em": "explique com",
+      "pose": "escuta",
+      "segundos": 4.98,
+      "junto": true
+    },
+    {
+      "ator": "dede-crianca",
+      "em": {
+        "fala": "cada fruta entra",
+        "offset": 0.32,
+        "vez": 1,
+        "fim": false
+      },
+      "pose": "apresentar",
+      "segundos": 1.57,
+      "alvo": "correto"
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "A banca contém cinco maçãs e três bananas.",
+      "ilustracao": "banca"
+    },
+    {
+      "acao": "Dedé soma as três linhas da tabela.",
+      "ilustracao": "engano"
+    },
+    {
+      "acao": "A chave mostra que o total representa as duas caixas.",
+      "ilustracao": "junta"
+    },
+    {
+      "acao": "A fruta entra uma vez só na soma.",
+      "ilustracao": "correto"
+    }
+  ],
+  "dialogos": [
+    {
+      "ator": "dede-crianca",
+      "fala": "Cinco, mais três, mais oito: dezesseis frutas!",
+      "tomada": "fala-dede-exp-mat-8"
+    }
+  ],
+  "som": {
+    "ambiente": "jardim",
+    "volume": 0.38,
+    "efeitos": []
+  },
+  "tratamentoVoz": {
+    "sha256": "30129139cfd797891d10f0b917189aa73c2a971616937c8b918bacb075d04bc8",
+    "tempos": [
+      [18.35, 18.35],
+      [19.21, 18.58],
+      [19.3, 18.67],
+      [19.34, 18.78],
+      [19.52, 19.59],
+      [20.03, 20.03]
+    ],
+    "silenciar": [[40.7, 40.99]]
+  }
+}

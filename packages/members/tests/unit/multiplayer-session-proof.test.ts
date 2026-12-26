@@ -24,6 +24,28 @@ function auth(reply: (body: unknown) => { status: number; body: unknown }) {
   return { proof: multiplayerSessionProof(env, () => NOW, fetchImpl), seen }
 }
 
+test('papel atual pela rota interna do Auth, só da conta pedida e sem reaproveitar a resposta', async () => {
+  let active = true
+  const { proof, seen } = auth(() => ({
+    status: 200,
+    body: [{ id: ACCOUNT, active, name: 'Equipe' }],
+  }))
+  expect(await proof.activeTeam(ACCOUNT)).toBe(true)
+  active = false
+  expect(await proof.activeTeam(ACCOUNT)).toBe(false)
+  expect(seen).toHaveLength(2)
+  expect(seen[0]?.url).toBe('http://auth.internal/auth/internal/staff-directory')
+  expect(seen[0]?.body).toEqual({ ids: [ACCOUNT] })
+  expect(seen[0]?.headers.get('x-internal-token')).toBe(TOKEN)
+  for (const body of [[], [{ id: PROFILE, active: true }]])
+    expect(await auth(() => ({ status: 200, body })).proof.activeTeam(ACCOUNT)).toBe(false)
+  for (const reply of [
+    { status: 200, body: [{ id: ACCOUNT, active: 'true' }] },
+    { status: 503, body: null },
+  ])
+    await expect(auth(() => reply).proof.activeTeam(ACCOUNT)).rejects.toThrow()
+})
+
 describe('a condição do autor da sala no Auth (Multiplayer 5.5)', () => {
   test('pergunta pela rota privada, com o token interno, e lê ativo ou não', async () => {
     for (const [state, expected] of [
