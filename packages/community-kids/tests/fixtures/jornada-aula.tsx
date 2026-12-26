@@ -322,6 +322,50 @@ const naParte = (sectionId: string) => ({ sectionId }) as LessonDetailView['lear
 /** `video`: a primeira parte, com um vídeo; `ultima`: a que termina a aula. */
 function aulaDa(cena: string): LessonDetailView {
   if (cena === 'ultima') return { ...lesson, learningProgress: naParte('parte-3') }
+  if (cena === 'breve' || cena === 'material') {
+    const breve = cena === 'breve'
+    const content = breve
+      ? { kind: 'coming_soon' }
+      : {
+          kind: 'materials',
+          items: [
+            { id: 'passos', kind: 'file', attachmentId: 'guia', label: 'Passo a passo do projeto' },
+            {
+              id: 'livro',
+              kind: 'link',
+              url: 'https://exemplo.test/livro',
+              label: 'Material do curso',
+            },
+          ],
+        }
+    const bloco = { id: cena, kind: content.kind, sortOrder: 0, content }
+    const pendencia = breve ? 'Espere a aula ficar pronta.' : 'Abra o livro.'
+    return {
+      ...lesson,
+      blocks: breve ? [bloco] : [...lesson.blocks, bloco],
+      sections: partes.map((parte, i) =>
+        i === 1 ? { ...parte, blockIds: breve ? [cena] : ['fala-2', cena] } : parte,
+      ),
+      sectionProgress: {
+        ...sectionProgress,
+        sections: sectionProgress.sections.map((parte, i) =>
+          i === 1
+            ? {
+                ...parte,
+                pendingItems: [
+                  {
+                    kind: breve ? 'LESSON_COMING_SOON' : 'MATERIAL_GATE_NOT_ACCESSED',
+                    text: pendencia,
+                  },
+                ],
+              }
+            : i === 2
+              ? { ...parte, status: 'locked' }
+              : parte,
+        ),
+      },
+    } as unknown as LessonDetailView
+  }
   if (cena !== 'video') return lesson
   const video = {
     id: 'video-1',
@@ -369,8 +413,8 @@ function DentroDaAula({ faixa, cena }: { faixa: AgeBand; cena: string }): ReactN
             <AltoDaAula
               curso={curso}
               aula={NOME}
-              partes={estadosDasPartes(aula.sections, lesson.sectionProgress, posicao)}
-              percentual={partesFeitas(lesson.sectionProgress, posicao)}
+              partes={estadosDasPartes(aula.sections, aula.sectionProgress, posicao)}
+              percentual={partesFeitas(aula.sectionProgress, posicao)}
               estrelas={1}
               moedas={120}
               aulas={{ aberta: !outlineCollapsed, onAbrir: toggleOutline }}

@@ -80,6 +80,8 @@ const ROTEIROS = [
   ['aula-trancada', 'cheia', 'AulaTrancada'],
   ['aula', 'cheia', 'Aula'],
   ['aula', 'video', 'AulaVideo'],
+  ['aula', 'breve', 'AulaBreve'],
+  ['aula', 'material', 'AulaMaterial'],
   ['aula', 'ultima', 'AulaUltima'],
   ['aula', 'cheia', 'AulaGaveta', null, { tocar: ['Aulas'], ate: 1023 }],
   ['aula', 'certa', 'ProjetoIsso'],
@@ -131,6 +133,13 @@ await runKidsComponentBrowser(
               .waitFor()
             // A espera só aparece depois de 0,4 s.
             await page.waitForTimeout(tela === 'retomada' ? 900 : 250)
+            if (cena === 'breve')
+              await page
+                .getByText('Esta aula ainda está sendo preparada', { exact: true })
+                .first()
+                .waitFor()
+            if (cena === 'material')
+              await page.getByText('Passo a passo do projeto', { exact: true }).first().waitFor()
             if (abrir) {
               await page.locator(`[data-tela] [aria-label^="${abrir}"]`).first().click()
               await page.locator('[role="dialog"], dialog[open]').first().waitFor()

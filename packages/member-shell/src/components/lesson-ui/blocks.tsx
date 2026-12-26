@@ -3,6 +3,7 @@
 import { CertificateBlockView } from '@sistemazero/member-shell/components/certificate-block'
 import { DialogueBlockView } from '@sistemazero/member-shell/components/dialogue-block'
 import { EbookBlockView } from '@sistemazero/member-shell/components/ebook/ebook-block'
+import { Recado } from '@sistemazero/member-shell/components/kids'
 import { useLessonPlayer } from '@sistemazero/member-shell/components/lesson-player-context'
 import { LessonVideo } from '@sistemazero/member-shell/components/lesson-video'
 import { MaterialsBlockView } from '@sistemazero/member-shell/components/materials-block'
@@ -309,6 +310,21 @@ function Materials({
  * de verdade é o backend.
  */
 function ComingSoon({ content }: { content: ComingSoonBlock }) {
+  if (usePecasDoKids()) {
+    const titulo = 'Esta aula ainda está sendo preparada'
+    const frase = 'Volte daqui a pouquinho, que ela vai estar te esperando!'
+    const mensagem = content.message?.trim()
+    return (
+      <Recado
+        className="kz-aula-em-breve"
+        titulo={titulo}
+        figura={<img src="/ilustra/cenas/julio.webp" alt="" />}
+        ouvir={mensagem ? [titulo] : [titulo, frase]}
+      >
+        {mensagem || frase}
+      </Recado>
+    )
+  }
   return (
     <div className="kids-unit-muted flex flex-col gap-3">
       {/* Chip NEUTRO de propósito: os coloridos são de ATIVIDADE (Assista, Responda,

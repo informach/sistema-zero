@@ -363,10 +363,32 @@ body:has(.kz-aula-resposta) .sz-lesson-nav-immersive {
 .kids-aula .sz-lesson-sections .sz-lesson-block {
   padding: var(--sz-activity-card-padding);
 }
-.kids-aula .sz-lesson-sections .sz-lesson-block:has(.sz-lesson-materials[data-kids]) {
+.kids-aula
+  .sz-lesson-sections
+  .sz-lesson-block:has(.sz-lesson-materials[data-kids], .kz-aula-em-breve) {
   background: transparent;
   box-shadow: none;
   padding: 0;
+}
+
+.kids-aula .sz-lesson-sections[data-layout="reading"]:has(.kz-aula-em-breve) {
+  max-width: 57.5rem;
+}
+.kids-aula .sz-lesson-sections[data-layout="reading"]:has(.sz-lesson-materials[data-kids]) {
+  max-width: 65rem;
+}
+.kids-aula .sz-lesson-block:has(.kz-aula-em-breve:only-child):only-child {
+  display: grid;
+  place-items: center;
+  min-height: calc(100dvh - 2 * var(--fx-toque) - 7rem);
+}
+.kz-aula-em-breve {
+  width: 100%;
+}
+.kz-aula-em-breve > img {
+  width: min(100%, calc(var(--fx-zappy) * 2.8));
+  height: auto;
+  object-fit: contain;
 }
 .sz-lesson-materials[data-kids] {
   container: materiais / inline-size;
