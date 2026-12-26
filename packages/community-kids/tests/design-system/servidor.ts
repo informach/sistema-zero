@@ -5,7 +5,8 @@ import ts from 'typescript'
 
 /**
  * O que o servidor não pode mandar para uma peça do navegador (`'use client'`): função, ícone solto e
- * componente. O React só recusa quando a página abre: os tipos, os testes e o build passam.
+ * componente. O React só recusa quando a página abre: os tipos, os testes e o build passam. Também acha o
+ * módulo que usa estado ou efeito e chegou ao servidor sem o `'use client'`: aí é o build que para.
  */
 
 const RAIZ = join(import.meta.dir, '../../../..')
@@ -237,7 +238,18 @@ function conferir(modulo: Modulo, achados: string[]) {
   olhar(modulo.fonte)
 }
 
-/** Anda das páginas pelos módulos do servidor e devolve o que não atravessa. */
+/** O que o React do servidor não tem: o build para quando um módulo sem `'use client'` importa. */
+const SO_DO_NAVEGADOR =
+  /^(?:use(?:State|Effect|LayoutEffect|InsertionEffect|Ref|Reducer|Context|SyncExternalStore|ImperativeHandle|Transition|DeferredValue|Optimistic|ActionState)|createContext|Component|PureComponent)$/
+
+function faltaUseClient(modulo: Modulo, achados: string[]) {
+  const onde = relative(RAIZ, modulo.arquivo).replaceAll('\\', '/')
+  for (const { de, nome } of modulo.importados.values())
+    if (de === 'react' && SO_DO_NAVEGADOR.test(nome))
+      achados.push(`${onde}:1 falta 'use client': ${nome}`)
+}
+
+/** Anda das páginas pelos módulos do servidor e devolve o que o servidor não aceita. */
 export function doServidorParaONavegador(
   paginas = 'src/app/**/{page,layout,template,not-found,loading,default}.tsx',
 ): { achados: string[]; modulos: number } {
@@ -252,6 +264,7 @@ export function doServidorParaONavegador(
     vistos.add(arquivo)
     const modulo = ler(arquivo)
     if (!modulo || modulo.doNavegador) continue
+    faltaUseClient(modulo, achados)
     conferir(modulo, achados)
     fila.push(...modulo.usados)
   }
