@@ -8461,6 +8461,20 @@
     .kz-paradas-em-lista__filtros > .kz-filtro > * {
       flex: 1;
     }
+    /* Até o Explorador as situações ficam à vista, de duas em duas. */
+    :is([data-band="faisca"], [data-band="explorador"])
+      .kz-paradas-em-lista__filtros
+      > .kz-filtro
+      > .kz-abas {
+      display: grid;
+      grid-template-columns: auto auto;
+    }
+    .kz-paradas-em-lista__filtros > .kz-filtro > .kz-abas > button {
+      padding-inline: 0.3em;
+      gap: 0.35em;
+      font-size: 1rem;
+      white-space: nowrap;
+    }
     /* Com frase embaixo do nome, as estrelas descem e o texto fica com a largura toda. */
     .kz-lista-do-lugar__parada:has(> .kz-lista-do-lugar__texto > :nth-child(2)) {
       display: grid;
