@@ -2,11 +2,14 @@
 /**
  * Prova de sala online na staging (MP-20 e MP-24 do Multiplayer), com uma conta de teste.
  *
- * Duas crianças da MESMA família de teste, cada uma com a própria sessão de estudo do Kids (o
- * estado do navegador que um Chromium isolado gravou: cookies, FORA do repositório). A primeira
- * abre a sala do projeto salvo na conta dela pelo BFF do Kids (`POST /api/multiplayer/salas`), gera
- * o convite; a segunda pede, a primeira aprova, e as duas entram pela borda com o host oficial do
- * navegador (`createHostSession` + `createGatewayJoin`, o mesmo do app), sem página.
+ * Perfis de teste, cada um com a própria sessão de estudo do Kids (o estado do navegador que um
+ * Chromium isolado gravou: cookies, FORA do repositório). A anfitriã abre a sala do projeto salvo
+ * na conta dela pelo BFF do Kids (`POST /api/multiplayer/salas`) e gera o convite; cada convidada
+ * (`--convidada`, uma ou mais) pede; se for de OUTRA família, o responsável dela aprova pela borda
+ * (`--borda` e `MP_PROVA_RESPONSAVEL_TOKEN`); a anfitriã aprova, e todas entram pela borda com o
+ * host oficial do navegador (`createHostSession` + `createGatewayJoin`, o mesmo do app), sem
+ * página. Desde 25/12 a criança que ainda não ganhou a extensão Multiplayer não abre sala
+ * (`EXTENSION_LOCKED`): a anfitriã da prova é a prévia da equipe.
  *
  * Durante `--minutos`, cada jogadora manda um `move` a cada `--passo-ms` e a prova mede a ida e
  * volta até o estado confirmado trazer aquele `seq` (`privateState.lastInputSeq`). Registra, em
@@ -34,16 +37,23 @@ const { values: args } = parseArgs({
   options: {
     kids: { type: 'string' },
     anfitria: { type: 'string' },
-    convidada: { type: 'string' },
+    convidada: { type: 'string', multiple: true },
     projeto: { type: 'string' },
     minutos: { type: 'string', default: '30' },
     'passo-ms': { type: 'string', default: '2000' },
     saida: { type: 'string' },
+    /**
+     * A borda (api-gateway), para a aprovação do responsável quando quem pede é de OUTRA família
+     * (o pedido nasce `guardian_pending`). O token da sessão regular do responsável vem só pela
+     * variável `MP_PROVA_RESPONSAVEL_TOKEN`, nunca por argumento nem pela saída.
+     */
+    borda: { type: 'string' },
   },
 })
-if (!args.kids || !args.anfitria || !args.convidada || !args.projeto || !args.saida) {
+const guestStates = args.convidada ?? []
+if (!args.kids || !args.anfitria || !guestStates.length || !args.projeto || !args.saida) {
   console.error(
-    'Uso: --kids <url> --anfitria <estado> --convidada <estado> --projeto <id> --saida <arq>',
+    'Uso: --kids <url> --anfitria <estado> --convidada <estado> [--convidada <estado>] --projeto <id> --saida <arq> [--borda <url>]',
   )
   process.exit(2)
 }
@@ -184,10 +194,14 @@ interface Player {
 }
 
 const host = await KidsBrowser.fromState('anfitria', args.anfitria)
-const guest = await KidsBrowser.fromState('convidada', args.convidada)
+const guests = await Promise.all(
+  guestStates.map((path, index) =>
+    KidsBrowser.fromState(index === 0 ? 'convidada' : `convidada${index + 1}`, path),
+  ),
+)
 await host.openPage()
-await guest.openPage()
-log('paginas-abertas')
+for (const guest of guests) await guest.openPage()
+log('paginas-abertas', { convidadas: guests.length })
 
 const created = await host.call(
   'POST',
@@ -360,47 +374,73 @@ async function connect(player: Player) {
 }
 
 const anfitria = newPlayer('anfitria', host)
-const convidada = newPlayer('convidada', guest)
+const convidadas = guests.map((guest) => newPlayer(guest.who, guest))
 await connect(anfitria)
 
-// Convite → pedido → aprovação (a mesma família: quem hospeda decide).
+/** O responsável da criança de outra família aprova pela borda, com a sessão regular dele. */
+async function guardianApproves(who: string, requestId: string) {
+  const token = process.env.MP_PROVA_RESPONSAVEL_TOKEN
+  if (!args.borda || !token) throw new Error(`${who}: pedido de outra família sem --borda e token`)
+  const response = await fetch(
+    `${new URL(args.borda).origin}/multiplayer/v1/guardian/admissions/${requestId}/approve`,
+    {
+      method: 'POST',
+      headers: { authorization: `Bearer ${token}`, 'content-type': 'application/json' },
+      body: '{}',
+    },
+  )
+  const body = (await response.json().catch(() => null)) as Record<string, any> | null
+  log('responsavel-aprovou', { who, httpStatus: response.status, status: body?.request?.status })
+}
+
+// Convite → pedido → (responsável, se for de outra família) → quem hospeda aprova.
 const invitation = await host.call('POST', `/api/multiplayer/salas/${roomId}/convite`, {})
 if (invitation.status !== 201)
   throw new Error(`convite: ${codeOf(invitation.data, invitation.status)}`)
 const code = String(invitation.data?.invitation?.code)
-const asked = await guest.call('POST', '/api/multiplayer/convites/pedido', { code })
-if (asked.status !== 201) throw new Error(`pedido: ${codeOf(asked.data, asked.status)}`)
-const requestId = String(asked.data?.request?.id)
-log('pedido', { status: asked.data?.request?.status })
-for (let i = 0; i < 20; i++) {
-  const pending = await host.call('GET', `/api/multiplayer/salas/${roomId}/pedidos`)
-  const mine = (pending.data?.requests ?? []).find((r: { id: string }) => r.id === requestId)
-  if (mine) {
-    const decided = await host.call(
-      'POST',
-      `/api/multiplayer/salas/${roomId}/pedidos/${requestId}/aprovar`,
-      {},
-    )
-    log('aprovado', { httpStatus: decided.status, status: decided.data?.request?.status })
-    break
+for (const convidada of convidadas) {
+  const guest = convidada.browser
+  const asked = await guest.call('POST', '/api/multiplayer/convites/pedido', { code })
+  if (asked.status !== 201)
+    throw new Error(`pedido ${guest.who}: ${codeOf(asked.data, asked.status)}`)
+  const requestId = String(asked.data?.request?.id)
+  log('pedido', { who: guest.who, status: asked.data?.request?.status })
+  if (asked.data?.request?.status === 'guardian_pending')
+    await guardianApproves(guest.who, requestId)
+  for (let i = 0; i < 20; i++) {
+    const pending = await host.call('GET', `/api/multiplayer/salas/${roomId}/pedidos`)
+    const mine = (pending.data?.requests ?? []).find((r: { id: string }) => r.id === requestId)
+    if (mine) {
+      const decided = await host.call(
+        'POST',
+        `/api/multiplayer/salas/${roomId}/pedidos/${requestId}/aprovar`,
+        {},
+      )
+      log('aprovado', {
+        who: guest.who,
+        httpStatus: decided.status,
+        status: decided.data?.request?.status,
+      })
+      break
+    }
+    await Bun.sleep(1000)
   }
-  await Bun.sleep(1000)
+  for (let i = 0; i < 20; i++) {
+    const seen = await guest.call('GET', `/api/multiplayer/pedidos/${requestId}`)
+    if (seen.data?.request?.status === 'approved') break
+    await Bun.sleep(1000)
+  }
+  await connect(convidada)
 }
-for (let i = 0; i < 20; i++) {
-  const seen = await guest.call('GET', `/api/multiplayer/pedidos/${requestId}`)
-  if (seen.data?.request?.status === 'approved') break
-  await Bun.sleep(1000)
-}
-await connect(convidada)
 
 // Prontas e começo (só quem hospeda começa).
 anfitria.session?.control('ready')
-convidada.session?.control('ready')
+for (const convidada of convidadas) convidada.session?.control('ready')
 await Bun.sleep(1500)
 anfitria.session?.control('start')
 log('comecou', { infoStatus: anfitria.session?.info?.status ?? null })
 
-const players = [anfitria, convidada]
+const players = [anfitria, ...convidadas]
 const directions = [
   [1, 0],
   [0, 1],
@@ -489,7 +529,7 @@ for (const player of players)
     revisaoFinal: player.lastSnapshot?.publicState.revision ?? null,
   })
 
-await convidada.session?.close()
+for (const convidada of convidadas) await convidada.session?.close()
 await anfitria.session?.close()
 const ended = await host.call('POST', `/api/multiplayer/salas/${roomId}/fim`, { generation })
 log('sala-encerrada', {
