@@ -338,7 +338,8 @@ describe('preciso de ajuda', () => {
     expect(botao(view, 'Enviar').disabled).toBe(true)
     tocar(view, 'Meu jogo')
     tocar(view, 'Enviar')
-    await view.findByText('Seu pedido foi!')
+    // O texto já existe antes do efeito que abre a janela com showModal().
+    await view.findByRole('dialog', { name: 'Seu pedido foi!' })
     expect(envios(chamadas)[0]).toEqual({
       operationId: expect.any(String),
       purpose: 'general_help',
