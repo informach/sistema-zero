@@ -2124,6 +2124,7 @@ const laboratorio = (dono) => {
     titulo: labNames[studio.owner],
     frase: 'Teste livre, sem estrelas.',
     cru: simulador(),
+    classe: 'lab',
     acoes: [botao('clearLab', 'Recomeçar', 'rotate-ccw')],
   }
 }

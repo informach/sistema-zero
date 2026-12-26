@@ -47,6 +47,23 @@
     justify-content: center;
     gap: 0.625rem;
   }
+  .kz-janela .do-jogo .medidor {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: calc(var(--fx-vao) * 0.5);
+    margin-block: calc(var(--fx-vao) * 0.5);
+  }
+  .kz-janela .do-jogo .medidor > strong {
+    width: 100%;
+    text-align: center;
+  }
+  .kz-janela .do-jogo .medidor > output {
+    min-width: 4em;
+    font-weight: 900;
+    text-align: center;
+  }
   .kz-janela .do-jogo video {
     display: block;
     width: 100%;

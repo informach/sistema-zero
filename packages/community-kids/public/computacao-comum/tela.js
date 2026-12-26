@@ -98,6 +98,8 @@ const nivel = {
   comando: () => false,
   /** Um comando da janela aberta. Devolve `true` quando já cuidou do foco. */
   naJanela: () => false,
+  /** A pessoa escreveu num campo do laboratório aberto. */
+  estudou() {},
   /** A rodada acabou de abrir, com o rascunho ou do zero. */
   aoAbrir() {},
   aoErrar() {},
@@ -682,6 +684,7 @@ document.addEventListener('input', ({ target }) => {
   if (estudo && studio) {
     if (target.inputMode === 'numeric') target.value = target.value.replace(/[^0-9]/g, '')
     studio[estudo] = target.value
+    nivel.estudou()
   }
   if (!nota) return
   if (de === undefined) data[nota] = target.value
@@ -820,13 +823,22 @@ function show(qual) {
   modal.scrollTop = rolagem
   if (keyboard && !mesma) modal.querySelector('.kz-janela__fechar').focus({ preventScroll: true })
 }
+/** O desenho que só aquele jogo tem, com o CSS do nível. */
+const casca = (cru, classe) => '<div class="do-jogo ' + classe + '">' + cru + '</div>'
 function montarJanela() {
-  const { cru, conteudo, acoes = [], textos, voltar = true, ...resto } = janelas[janela]()
+  const {
+    cru,
+    classe = janela,
+    conteudo,
+    acoes = [],
+    textos,
+    voltar = true,
+    ...resto
+  } = janelas[janela]()
   falada = textos ?? null
-  const casca = '<div class="do-jogo ' + janela + '">' + cru + '</div>'
   return moldura.janela({
     fechar: FECHAR,
-    conteudo: conteudo ?? (cru ? [{ cru: casca }] : []),
+    conteudo: conteudo ?? (cru ? [{ cru: casca(cru, classe) }] : []),
     acoes: [
       ...acoes,
       ...(voltar
@@ -909,6 +921,74 @@ function querParar() {
   }
 }
 
+// ── O teste livre do Arquiteto Avançado e do Visionário: prever, mexer e anotar ──
+const AJUDA_DO_TESTE =
+  'Peça uma previsão antes de testar. Em Simular, mude uma condição por vez. Use Anotar no diário para comparar os testes. As simulações são opcionais e não valem estrelas.'
+/** O número que a pessoa muda no teste. */
+const medidor = (nome, valor, noMenor, noMaior) =>
+  '<div class="medidor" role="group" aria-label="' +
+  nome +
+  '"><strong>' +
+  nome +
+  '</strong>' +
+  tool('decrease', 'Diminuir', 'minus', '', noMenor) +
+  '<output>' +
+  valor +
+  '</output>' +
+  tool('increase', 'Aumentar', 'plus', '', noMaior) +
+  '</div>'
+/** `studio.outcome` é o que o teste deu; `visto` diz que o desenho já conta isso. */
+function testeLivre({ titulo, pergunta, corpo, visto = false }) {
+  const { owner, guess, outcome, last } = studio
+  const antes = data.experiments.findLast((x) => x.id === owner)?.text
+  return {
+    largura: 'larga',
+    titulo,
+    frase: 'Teste livre, sem estrelas.',
+    conteudo: [
+      { texto: pergunta },
+      {
+        campo: {
+          nome: 'previsao',
+          rotulo: 'Minha previsão (opcional)',
+          valor: guess,
+          liga: { 'data-estudo': 'guess' },
+        },
+        dica: 'Se eu mudar…',
+        ate: 180,
+        linhasDoCampo: 1,
+      },
+      {
+        cru: casca(
+          corpo +
+            (visto ? '' : '<div role="status" class="note">' + outcome + '</div>') +
+            (last === outcome
+              ? '<small>Teste anotado no diário.</small>'
+              : antes && antes !== outcome
+                ? '<p class="previous"><b>Último registro</b><br>' + esc(antes) + '</p>'
+                : ''),
+          'lab',
+        ),
+      },
+    ],
+    acoes: [botao('capture', 'Anotar no diário', 'notebook-pen')],
+  }
+}
+function anotarTeste() {
+  const { owner, outcome, last } = studio,
+    guess = studio.guess.trim()
+  if (guess || last !== outcome) {
+    data.experiments.push({
+      id: owner,
+      text: (guess ? 'Previsão · ' + guess + ' / Resultado · ' : '') + outcome,
+    })
+    data.experiments = data.experiments.slice(-100)
+  }
+  studio.last = outcome
+  studio.guess = ''
+  save()
+}
+
 /** O teste por dentro, um quadro por vez. */
 function passoAPasso() {
   studio ??= { pos: 0, frames: nivel.quadros() }
@@ -988,7 +1068,7 @@ function paraOAdulto() {
       ...(id < 0
         ? outros.map(umaParada)
         : [{ recolhido: 'As outras paradas', dentro: outros.map(umaParada) }]),
-      ...(botoes.length ? [{ botoes }] : []),
+      ...botoes.map((um) => ({ botoes: [um] })),
       ...nivel.adulto.notas.map((texto) => ({ texto, discreto: true })),
       {
         texto:
