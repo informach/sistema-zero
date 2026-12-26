@@ -2,6 +2,7 @@ import type { AgeBand } from '@sistemazero/core/age-bands'
 import type { LearnerTrackItemView, LearnerTracksView } from '@sistemazero/core/band-tracks'
 import type { SavedCourseView } from '@sistemazero/core/learning-identity'
 import { isCourseDone } from '@/lib/course-levels'
+import { publicCourseCover } from '@/lib/course-preview'
 import type { CatalogCourseView, CourseProgress } from '@/lib/types'
 
 /**
@@ -12,10 +13,7 @@ export type LearnCourse = CatalogCourseView & {
   progress: CourseProgress | null
   /** Última aula efetivamente acessada, vinda de Meus cursos; o catálogo não inventa início. */
   continueLessonId?: string | null
-  /**
-   * Curso para pais (catálogo Kids, `learner: parents`): fica fora das trilhas 2D/3D e ganha a
-   * prateleira "Para pais" (proposta Família, #32: os cursos para pais saem do Kids).
-   */
+  /** Origem de leitura das aulas. A conta vê uma só lista de cursos. */
   forParents?: boolean
 }
 
@@ -41,7 +39,12 @@ export function learnCoursesOf(
     ...course,
     progress: byId.get(course.courseId)?.progress ?? null,
     continueLessonId: byId.get(course.courseId)?.continueLessonId ?? null,
-    ...(options.forParents ? { forParents: true } : {}),
+    ...(options.forParents
+      ? {
+          forParents: true,
+          coverImageUrl: course.coverImageUrl ?? publicCourseCover(course.courseSlug),
+        }
+      : {}),
   }))
 }
 
@@ -57,11 +60,6 @@ export function withParentCourses<T extends { courseId: string }>(
     }
   }
   return [...byId.values()]
-}
-
-/** A prateleira "Para pais": os cursos para pais, na ordem do catálogo. */
-export function parentShelf(courses: readonly LearnCourse[]): LearnCourse[] {
-  return courses.filter((course) => course.forParents === true)
 }
 
 /** Um curso salvo em "Minha lista" (`GET /members/courses/saved`, contrato do core). */

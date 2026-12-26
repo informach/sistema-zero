@@ -3,7 +3,7 @@ import { courseAccessNote } from '../src/components/community/course-access-note
 
 describe('a nota de acesso do curso (sem a Jornada)', () => {
   test('o avulso, o presente e o acesso guardado têm frase; o resto, nenhuma', () => {
-    expect(courseAccessNote('direct-purchase')).toBe('Seu curso avulso está liberado.')
+    expect(courseAccessNote('direct-purchase')).toBe('Seu curso está disponível.')
     expect(courseAccessNote('gift')).toBe('Este curso foi liberado como presente.')
     expect(courseAccessNote('retained')).toContain('continua liberado')
     expect(courseAccessNote('journey')).toBeNull()

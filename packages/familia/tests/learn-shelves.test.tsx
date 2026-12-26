@@ -9,7 +9,6 @@ import {
   type LearnCourse,
   learnCoursesOf,
   nextTrackCourse,
-  parentShelf,
   readLearnTab,
   savedShelf,
   shelfCourseState,
@@ -238,10 +237,17 @@ describe('os cursos para pais no Aprender (#32)', () => {
     expect(all.map((item) => item.courseId)).toEqual([adulto.courseId, pais.courseId])
   })
 
-  test('formam a prateleira Cursos para você', () => {
-    const adulto = course({ track: '2d' })
-    const pais = { ...course(), forParents: true }
-    expect(parentShelf([adulto, pais])).toEqual([pais])
+  test('a capa pública completa o catálogo sem dar acesso ou substituir uma capa cadastrada', () => {
+    const slug = 'pensar-tambem-se-treina'
+    const semCapa = course({ courseSlug: slug, coverImageUrl: null, hasAccess: false })
+    const [item] = learnCoursesOf([semCapa], [], { forParents: true })
+    expect(item?.coverImageUrl).toBe(`/marca/cursos/${slug}.jpg`)
+    expect(item?.hasAccess).toBe(false)
+    const capa = '/minha-capa.png'
+    expect(
+      learnCoursesOf([{ ...semCapa, coverImageUrl: capa }], [], { forParents: true })[0]
+        ?.coverImageUrl,
+    ).toBe(capa)
   })
 
   test('o rótulo do cartão é "Curso para você"', () => {

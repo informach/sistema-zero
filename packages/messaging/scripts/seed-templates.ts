@@ -346,14 +346,12 @@ export const seeds = [
       preheader: 'Entre com o código que chega no seu e-mail e assista à primeira aula.',
       title: 'Compra confirmada! Seu curso está liberado',
       content: [
+        p('Olá, {{nome}}! Você já pode começar <strong>{{curso}}</strong>.'),
         p(
-          'Olá, {{nome}}! Sua compra foi confirmada e o curso <strong>{{curso}}</strong> já está na sua conta, em Aprender, na Escola de Pais.',
+          'Se precisar entrar, escolha <strong>Com código por e-mail</strong>. Informe o e-mail da compra, toque em <strong>Enviar código</strong> e use os seis números que chegarem aqui.',
         ),
-        p(
-          'Para assistir, toque no botão abaixo e escolha <strong>Com código por e-mail</strong>. Digite o e-mail desta compra e toque em <strong>Enviar código</strong>: um código de 6 números chega neste e-mail em alguns segundos. Digite o código e toque em <strong>Entrar</strong>. No primeiro acesso, confirme seu nome e escolha um apelido antes de abrir o curso.',
-        ),
-        p('Você não precisa criar senha nem cadastrar criança para assistir.'),
-        ctaButton('Assistir ao curso', '{{link}}'),
+        ctaButton('Abrir meu curso', '{{link}}'),
+        p('Para continuar depois, abra <strong>Aprender</strong> no Sistema Zero Família.'),
         divider,
         small('Não achou o código? Confira também as pastas Spam e Promoções.'),
         fallbackLink('{{link}}'),
@@ -367,10 +365,10 @@ export const seeds = [
     name: 'Curso para pais liberado (WhatsApp)',
     variables: ['nome', 'curso', 'link'],
     body: [
-      'Olá, {{nome}}! Sua compra foi confirmada e o curso {{curso}} já está liberado na sua conta, em Aprender, na Escola de Pais.',
-      'Para assistir, abra o link abaixo e escolha Com código por e-mail. Digite o e-mail da compra, toque em Enviar código, digite o código de 6 números que chega no seu e-mail e toque em Entrar.',
+      'Olá, {{nome}}! Seu curso *{{curso}}* já está disponível no Sistema Zero Família.',
       '{{link}}',
-      'Você não precisa criar senha nem cadastrar criança para assistir.',
+      'Se precisar entrar, escolha *Com código por e-mail*, informe o e-mail da compra e toque em *Enviar código*.',
+      'Para continuar depois, abra *Aprender*.',
     ].join('\n\n'),
   },
   {
@@ -1383,7 +1381,7 @@ export const seeds = [
       title: 'A primeira aula do guia',
       content: [
         p(
-          'Olá, {{nome}}. O guia <strong>Transformando o vilão em aliado</strong> está liberado na sua conta, em Aprender, na Escola de Pais.',
+          'Olá, {{nome}}. O guia <strong>Transformando o vilão em aliado</strong> está liberado na sua conta, em Aprender.',
         ),
         p(
           'Na primeira aula, a Helena mostra como a tela que hoje vira briga em casa pode ajudar o seu filho a planejar, seguir um passo a passo e lidar com o erro. As aulas são curtas, e dá para assistir no celular ou no computador.',
@@ -1455,7 +1453,7 @@ export const seeds = [
       title: 'A primeira aula do curso',
       content: [
         p(
-          'Olá, {{nome}}. O curso <strong>Como ajudar seu filho autista a lidar com frustrações e evitar crises</strong> está liberado na sua conta, em Aprender, na Escola de Pais.',
+          'Olá, {{nome}}. O curso <strong>Como ajudar seu filho autista a lidar com frustrações e evitar crises</strong> está liberado na sua conta, em Aprender.',
         ),
         p(
           'Na primeira aula, a psicóloga Vivianne Lima parte de uma cena conhecida, a hora de parar uma brincadeira, para mostrar o que a crise pode estar dizendo. As aulas são curtas, e dá para assistir no celular ou no computador.',
@@ -1525,7 +1523,7 @@ export const seeds = [
       title: 'O curso está no Sistema Zero Família',
       content: [
         p(
-          'Olá, {{nome}}. O curso <strong>{{curso}}</strong> está liberado na sua conta, em Aprender, na Escola de Pais.',
+          'Olá, {{nome}}. O curso <strong>{{curso}}</strong> está liberado na sua conta, em Aprender.',
         ),
         p(
           'As aulas ficam no Sistema Zero Família, e você assiste no seu ritmo, no celular ou no computador.',

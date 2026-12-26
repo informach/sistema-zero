@@ -20,7 +20,7 @@ export class LearnerParentCatalogService {
   constructor(
     private readonly deps: {
       own: LearningOwnIdentityService
-      parentSchool?: import('../access/parent-school').ParentSchoolAccess
+      familyCourseAccess?: import('../access/family-course-access').FamilyCourseAccess
       catalog: LearningParentCatalogReader
     },
   ) {}
@@ -37,7 +37,7 @@ export class LearnerParentCatalogService {
         own.role !== null && isTeamRole(own.role),
         own.assertCurrent,
       ),
-      this.deps.parentSchool?.(own.context.accountId),
+      this.deps.familyCourseAccess?.(own.context.accountId),
     ])
     const at = own.assertCurrent()
     if (family && family.validUntil > at)

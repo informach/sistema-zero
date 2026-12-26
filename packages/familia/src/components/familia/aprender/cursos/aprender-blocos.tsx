@@ -27,7 +27,7 @@ import type { BandTrackCard, LearnCourse } from '@/lib/learn-shelves'
 
 /**
  * Os blocos do Aprender (Mesa da família, lote 4, prancha Aprender): "Continue assistindo",
- * "Trilhas para você", as capas de "Cursos para você", "Minha lista" e a tabela de "Todos os
+ * "Trilhas para você", as capas de "Meus cursos", "Minha lista" e a tabela de "Todos os
  * cursos". Só desenho: os dados chegam lidos (`AprenderData`), e o que falha diz que falhou.
  */
 
@@ -322,7 +322,7 @@ export function TrilhasParaVoce({ trilhas }: { trilhas: Read<BandTrackCard[]> })
   )
 }
 
-// ── Cursos para você ────────────────────────────────────────────────────────────────────────────
+// ── Meus cursos ────────────────────────────────────────────────────────────────────────────
 
 export function CapasDoAprender({
   cursos,
@@ -337,19 +337,19 @@ export function CapasDoAprender({
 }) {
   if (!cursos.length) return null
   return (
-    <section aria-labelledby="cursos-para-voce" className="flex min-w-0 flex-col gap-3.5">
+    <section aria-labelledby="meus-cursos" className="flex min-w-0 flex-col gap-3.5">
       <TituloDaSecao
-        id="cursos-para-voce"
+        id="meus-cursos"
         lado={
           <a
-            href="#todos-os-cursos"
+            href="?acesso=liberados#todos-os-cursos"
             className="inline-flex min-h-11 items-center font-bold text-(--link)"
           >
             Ver todos
           </a>
         }
       >
-        Cursos para você
+        Meus cursos
       </TituloDaSecao>
       <ul className="m-0 grid list-none grid-cols-[repeat(auto-fill,minmax(min(10.5rem,100%),1fr))] gap-4 p-0 lg:grid-cols-4">
         {cursos.map((course) => {
@@ -402,7 +402,7 @@ export function AcaoDoCurso({
         prefetch={false}
         className={cn('sz-btn-outline', BOTAO_PEQUENO, className)}
       >
-        {course.forParents ? 'Ver opções' : 'Ver o pacote'}
+        Ver opções
         <span className="sr-only">: {course.title}</span>
       </Link>
     )
@@ -493,10 +493,7 @@ export function MinhaListaCartao({
 /** A célula "Seu andamento": a barra com "4 de 7", Concluído, Não começou ou o pacote. */
 export function AndamentoNaTabela({ course }: { course: LearnCourse }) {
   const andamento = andamentoDoCurso(course)
-  if (andamento.kind === 'travado')
-    return (
-      <span className="text-[0.85rem]">{lockedCourseLink(course).note.replace(/\.$/, '')}</span>
-    )
+  if (andamento.kind === 'travado') return <span className="text-[0.85rem]">Sem acesso</span>
   if (andamento.kind === 'concluido')
     return (
       <span className="sz-tag sz-tag-ok">

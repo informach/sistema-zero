@@ -1,5 +1,5 @@
 ---
-import { parentSchoolCourse } from '@sistemazero/core/course/parent-school'
+import { standaloneFamilyCourse } from '@sistemazero/core/course/family-standalone-courses'
 import { precoDoDesafio } from '../../../funnels/desafio-primeiro-jogo/oferta/preco'
 import PreCheckoutModal from '../../../islands/PreCheckoutModal'
 import { getDeps } from '../../../server/deps'
@@ -12,7 +12,7 @@ import PresenteJanela from './PresenteJanela.astro'
 
 type Props = OfferPageData['bodyProps']
 const { f, priceReais, coupon, presente, access } = Astro.props
-const curso = parentSchoolCourse(f.productSku)
+const curso = standaloneFamilyCourse(f.productSku)
 if (!curso) throw new Error('Curso não registrado.')
 const preco = precoDoDesafio(priceReais, coupon)
 const cartao = presente
@@ -25,17 +25,17 @@ const cartao = presente
 const cta = cartao?.cta ?? 'Quero este curso'
 ---
 <PresenteLayout title={f.seoTitle} description={curso.intro} ready alvo="oferta" cta={cta}
- links={[{href:'#programa',label:'Programa'},{href:'#demonstracao',label:'Aula demonstrativa'}]}
+ links={[{href:'#programa',label:'Programa'}]}
  barra={{titulo:cartao?.precoFinal??preco.preco,texto:cartao?.condicao??'Pagamento único',cta,presente:cartao?.aberto}}
  indexavel={!presente} canonical={new URL(f.basePath,Astro.site??Astro.url).href} termosHref={`${f.basePath}/termos`}>
  <section class="c9-sec pk-pontilhado" id="programa">
   <div class="c9-wrap c9-lado c9-lado--topo">
    <div class="c9-pilha c9-gap-14 c9-b520">
-    <span class="c9-tag c9-cor--amarelo">Escola de Pais</span>
+    <span class="c9-tag c9-cor--amarelo">Curso online</span>
     <h1 class="c9-h2">{curso.title}</h1><p class="c9-p">{curso.intro}</p>
     <h2 class="c9-plano__nome">O que você vai explorar</h2>
     <ol>{curso.topics.map((topic,i)=><li class="c9-p">{i+1}. {topic}</li>)}</ol>
-    <p class="c9-p">Estude no seu ritmo no Sistema Zero Família. A assinatura mensal ou anual inclui toda a Escola de Pais enquanto o plano estiver ativo.</p>
+    <p class="c9-p">Estude no seu ritmo no Sistema Zero Família. Já assina? Encontre este curso em Aprender.</p>
    </div>
    <article class="c9-plano c9-plano--anual" id="oferta">
     {cartao?<><h2 class="c9-plano__nome">{cartao.etiqueta}</h2>
@@ -49,7 +49,6 @@ const cta = cartao?.cta ?? 'Quero este curso'
    </article>
   </div>
  </section>
- <section id="demonstracao" class="c9-sec"><div class="c9-wrap c9-pilha c9-gap-14"><span class="c9-tag c9-cor--amarelo">Aula demonstrativa</span><h2 class="c9-h2">{curso.sample}</h2><p class="c9-p">{curso.example}</p></div></section>
  {cartao&&<PresenteJanela cartao={cartao}/>}
  {!presente&&<PreCheckoutModal client:idle basePath={f.basePath} funnel={f.key} ofertaPadrao={Astro.props.offerPrimary?undefined:Astro.props.offerSlug} couponCode={preco.codigo}/>}
 </PresenteLayout>
