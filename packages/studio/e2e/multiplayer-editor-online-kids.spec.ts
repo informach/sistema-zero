@@ -2,6 +2,7 @@ import { execFileSync } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
 import AxeBuilder from '@axe-core/playwright'
 import { type Browser, expect, type Frame, type Page, test } from '@playwright/test'
+import { enterKidsCode } from './fixtures/kids-code-entry'
 
 /**
  * As telas da criança e do convidado na sala online (`playwright.multiplayer-online-kids.config.ts`):
@@ -185,14 +186,7 @@ test('a criança e o convidado entram pelo app Kids, jogam e reagem na sala aber
   await expect.poll(() => new URL(kid.url()).hash, { timeout: 10_000 }).toBe('')
   await semBarreiras(kid, 'body', 'o convite, sem login')
   await kid.getByRole('link', { name: 'Entrar com a minha conta' }).click()
-  await expect(kid.getByRole('heading', { name: 'Quem vai entrar?' })).toBeVisible({
-    timeout: 30_000,
-  })
-  await kid.getByRole('link', { name: /Eu sou criador\(a\)/ }).click()
-  await kid.getByLabel('Código de acesso').fill(child.code)
-  const enter = kid.getByRole('button', { name: 'Entrar', exact: true })
-  await expect(enter).toBeEnabled({ timeout: 30_000 })
-  await enter.click()
+  await enterKidsCode(kid, child.code, 'click')
   await kid.waitForURL(`${child.origin}/sala`, { timeout: 30_000 })
   await expect(invited).toBeVisible({ timeout: 30_000 })
   const ask = kid.getByRole('button', { name: 'Pedir para entrar' })
