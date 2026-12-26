@@ -65,6 +65,7 @@ function DaFaisca({ model, nome, temPinta }: DadosDoInicio) {
   const trilha = daTrilha(model.primary)
   return (
     <Destaque
+      lugar="inicio"
       id="inicio-comecar"
       pose="happy"
       sobre={convite}
@@ -328,6 +329,7 @@ function DasMaiores({ faixa, model, viewerId, preferencias }: DadosDoInicio) {
   return (
     <>
       <Destaque
+        lugar="inicio"
         id="inicio-comecar"
         ouvir={null}
         sobre={

@@ -82,10 +82,10 @@
     flex: none;
     width: 18px;
     height: 18px;
-    color: #ff9d5c;
+    color: var(--kz-menu-dias);
   }
   .kz-numero[data-de="xp"] > svg {
-    color: #8fb0ff;
+    color: var(--kz-menu-xp);
   }
   .kz-numero[data-de="moedas"] > svg {
     color: var(--kz-amarelo);
@@ -101,12 +101,12 @@
   }
   .kz-numeros--pagina .kz-numero {
     gap: 0.3em;
-    color: #a34700;
+    color: var(--kz-dias);
     font-weight: 900;
     font-size: var(--fx-texto);
   }
   .kz-numeros--pagina .kz-numero[data-de="moedas"] {
-    color: #8a6000;
+    color: var(--kz-moedas);
   }
   .kz-numeros--pagina .kz-numero[data-de="xp"] {
     color: var(--sz-action);
@@ -128,7 +128,7 @@
     gap: 10px;
     height: var(--kids-topo);
     padding: 0 28px;
-    color: #fff;
+    color: var(--kz-branco);
   }
   .kz-topo__logo {
     display: flex;
@@ -241,13 +241,13 @@
     position: absolute;
     right: 1%;
     bottom: 4%;
-    outline: calc(var(--kz-lado-medalha) / 46) solid #fff;
+    outline: calc(var(--kz-lado-medalha) / 46) solid var(--kz-branco);
   }
   .kz-festa-quadro {
     display: grid;
     padding: 20px 40px 0;
     border-radius: var(--fx-raio-janela);
-    background: #fff;
+    background: var(--kz-branco);
   }
   .kz-festa-quadro .kz-familia {
     height: calc(var(--fx-espera) * 0.85);
@@ -256,7 +256,7 @@
     width: calc(var(--fx-espera) * 1.4);
     max-width: 100%;
     aspect-ratio: 16 / 9;
-    border: 8px solid #fff;
+    border: 8px solid var(--kz-branco);
     border-radius: var(--fx-raio-carta);
     object-fit: cover;
   }
@@ -346,7 +346,7 @@
     border-radius: var(--fx-raio-carta);
     background: var(--kz-cor);
     box-shadow: 0 calc(var(--fx-relevo) + 1px) 0 var(--kz-degrau);
-    color: #fff;
+    color: var(--kz-branco);
     text-align: center;
   }
   .kz-rostos .kz-nome {
@@ -357,7 +357,7 @@
   .kz-rostos .kz-rostos__foto {
     width: calc(var(--fx-selo) * 1.3);
     height: calc(var(--fx-selo) * 1.3);
-    border: 4px solid #fff;
+    border: 4px solid var(--kz-branco);
     font-size: calc(var(--fx-selo) * 0.5);
   }
 
@@ -446,7 +446,7 @@
     overflow-y: auto;
     border: 0;
     background: var(--sz-menu);
-    color: #fff;
+    color: var(--kz-branco);
   }
   .kz-boa-noite[open] {
     display: grid;
@@ -470,8 +470,8 @@
   }
   /* O marinho do "Chamar um adulto" sumiria no fundo. */
   .kz-boa-noite .kz-botao--adulto {
-    --kz-cor: #3b4a6d;
-    --kz-degrau: #243152;
+    --kz-cor: var(--kz-noite-adulto);
+    --kz-degrau: var(--kz-noite-painel);
   }
   .kz-boa-noite .kz-titulo {
     color: inherit;
@@ -487,7 +487,7 @@
     width: 100%;
     height: auto;
     border-radius: var(--fx-raio-janela);
-    box-shadow: 0 0 0 3px #33415f;
+    box-shadow: 0 0 0 3px var(--kz-noite-contorno);
   }
   .kz-boa-noite__zappy {
     position: absolute;
@@ -503,7 +503,7 @@
     max-width: 100%;
     padding: 12px 26px 12px 12px;
     border-radius: var(--fx-raio-carta);
-    background: #243152;
+    background: var(--kz-noite-painel);
     text-align: left;
   }
   .kz-boa-noite__continua > img {
@@ -824,5 +824,5 @@
   position: fixed;
   inset: 0;
   z-index: 59;
-  background: rgb(15 26 51 / 0.66);
+  background: var(--kz-janela-veu);
 }

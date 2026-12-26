@@ -1,25 +1,52 @@
 {
   "telas": {
+    "packages/community-kids/src/app/global-error.tsx": {
+      "controle": 1
+    },
     "packages/community-kids/src/components/escola/school-tablet-watch.tsx": {
       "janela": 1
     },
-    "packages/community-kids/src/components/kids/construtor/construtor-aula.tsx": {
-      "classe": 7,
-      "cor": 12
+    "packages/community-kids/src/components/kids/aula/lista.tsx": {
+      "controle": 1
     },
-    "packages/community-kids/src/components/kids/explorador/explorador-aula.tsx": {
-      "classe": 3
+    "packages/community-kids/src/components/kids/clube/lista.tsx": {
+      "controle": 1
     },
-    "packages/community-kids/src/components/kids/inventor/inventor-aula.tsx": {
-      "classe": 7,
-      "cor": 15
+    "packages/community-kids/src/components/kids/convivio/anexos.tsx": {
+      "controle": 1
+    },
+    "packages/community-kids/src/components/kids/convivio/conversa-nova.tsx": {
+      "controle": 1
+    },
+    "packages/community-kids/src/components/kids/entrada/casas.tsx": {
+      "controle": 1
+    },
+    "packages/community-kids/src/components/kids/espaco/dias.tsx": {
+      "controle": 1
+    },
+    "packages/community-kids/src/components/kids/moldura/menu-da-conta.tsx": {
+      "controle": 1
+    },
+    "packages/community-kids/src/components/kids/multiplayer/entrada-do-convidado.tsx": {
+      "controle": 3
     },
     "packages/community-kids/src/components/kids/multiplayer/sala-de-jogo.tsx": {
-      "cor": 2
+      "controle": 4
     },
     "packages/community-kids/src/components/kids/multiplayer/sala-pecas.tsx": {
-      "janela": 2,
-      "cor": 1
+      "janela": 2
+    },
+    "packages/community-kids/src/components/kids/mural/cartao.tsx": {
+      "controle": 1
+    },
+    "packages/community-kids/src/components/kids/student-entry.tsx": {
+      "controle": 2
+    },
+    "packages/community-kids/src/components/kids/trilha/bau.tsx": {
+      "controle": 2
+    },
+    "packages/community-kids/src/components/kids/trilha/etapa.tsx": {
+      "controle": 1
     },
     "packages/community-kids/src/components/kids/usage-guard.tsx": {
       "janela": 2
@@ -191,12 +218,14 @@
     },
     "packages/ui/src/components/ui/use-modal-a11y.tsx": {
       "janela": 1
+    },
+    "packages/ui/src/styles/creator-theme.css": {
+      "classe": 7
     }
   },
   "folhas": {
-    "packages/community-kids/src/app/arquiteto.css": 82,
-    "packages/community-kids/src/app/explorador-aula.css": 60,
-    "packages/community-kids/src/app/faisca.css": 116,
+    "packages/community-kids/src/app/arquiteto.css": 39,
+    "packages/community-kids/src/app/faisca.css": 14,
     "packages/member-shell/src/styles/construtor-aula-financas.css": 703,
     "packages/member-shell/src/styles/explorador-aula-financas.css": 242,
     "packages/member-shell/src/styles/faisca-aula-aq-computacao.css": 566,
@@ -209,8 +238,7 @@
     "packages/member-shell/src/styles/faisca-aula-vs-computacao.css": 195,
     "packages/member-shell/src/styles/faisca-decisoes.css": 1233,
     "packages/member-shell/src/styles/faisca-games.css": 286,
-    "packages/member-shell/src/styles/faisca-planos.css": 942,
-    "packages/ui/src/styles/faixa-faisca.css": 80
+    "packages/member-shell/src/styles/faisca-planos.css": 942
   },
   "porFaixa": {
     "packages/community-kids/src/app/(app)/simulados/realizador/page.tsx": 1,

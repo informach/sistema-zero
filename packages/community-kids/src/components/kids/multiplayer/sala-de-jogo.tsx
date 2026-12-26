@@ -17,20 +17,11 @@ import {
   type RoomPlayerState,
   type StudioMultiplayerOnline,
 } from '@sistemazero/studio/multiplayer-room'
+import { Botao } from '@sistemazero/ui/kids'
 import { CircleHelp, Clock3, DoorOpen, Flag, LogOut, Wifi } from 'lucide-react'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { fraseDaRecusa } from './convite-api'
-import {
-  Apoio,
-  BOTAO,
-  BOTAO_CTA,
-  BOTAO_PERIGO,
-  Botoes,
-  Frase,
-  JanelaDaSala,
-  TopoSala,
-  Veu,
-} from './sala-pecas'
+import { Apoio, Botoes, Frase, JanelaDaSala, TopoSala, Veu } from './sala-pecas'
 
 /**
  * A sala de quem entra (MP-45 e MP-46; pranchas "na sala, esperando começar", "a partida", "a
@@ -421,14 +412,15 @@ export function SalaDeJogo({
               ? `Na sala: ${ocupados.length} de 4. Prontos: ${prontos.length}.`
               : 'Entrando na sala…'}
           </p>
-          <button
+          <Botao
+            className="min-w-[16.25rem] max-w-full"
             type="button"
-            className={cn(BOTAO, BOTAO_CTA, 'min-w-[16.25rem]')}
+            papel="projeto"
             disabled={estado.phase !== 'lobby' || (meuLugar !== null && prontos.includes(meuLugar))}
             onClick={() => player.ready()}
           >
             Estou pronto
-          </button>
+          </Botao>
         </main>
       )}
       <main
@@ -528,7 +520,7 @@ export function SalaDeJogo({
           <JanelaDaSala
             alerta
             icone={<Wifi className="size-9" aria-hidden />}
-            cor="bg-[var(--sz-parte-familia,#a64b00)] text-white"
+            cor="bg-[var(--sz-parte-familia,var(--kz-laranja))] text-white"
             titulo="Voltando para a partida…"
           >
             <Frase>A conexão caiu. Estamos tentando de novo sozinhos.</Frase>
@@ -552,13 +544,9 @@ export function SalaDeJogo({
                 : 'O tempo de cada dia é combinado com quem cuida de você.'}
             </Apoio>
             <Botoes>
-              <button
-                type="button"
-                className={cn(BOTAO, BOTAO_CTA)}
-                onClick={() => setJanela(null)}
-              >
+              <Botao type="button" papel="projeto" onClick={() => setJanela(null)}>
                 Entendi
-              </button>
+              </Botao>
             </Botoes>
           </JanelaDaSala>
         </Veu>
@@ -579,9 +567,9 @@ export function SalaDeJogo({
               sala.
             </Apoio>
             <Botoes>
-              <button type="button" className={BOTAO} onClick={() => setJanela(null)}>
+              <Botao type="button" papel="outro" onClick={() => setJanela(null)}>
                 Voltar ao jogo
-              </button>
+              </Botao>
             </Botoes>
           </JanelaDaSala>
         </Veu>
@@ -621,18 +609,18 @@ export function SalaDeJogo({
               ))}
             </fieldset>
             <Botoes>
-              <button
+              <Botao
                 type="button"
-                className={cn(BOTAO, BOTAO_CTA)}
+                papel="projeto"
                 disabled={!motivo || enviando}
                 aria-busy={enviando || undefined}
                 onClick={() => void denunciar()}
               >
                 Enviar
-              </button>
-              <button type="button" className={BOTAO} onClick={() => setJanela(null)}>
+              </Botao>
+              <Botao type="button" papel="outro" onClick={() => setJanela(null)}>
                 Voltar ao jogo
-              </button>
+              </Botao>
             </Botoes>
           </JanelaDaSala>
         </Veu>
@@ -648,12 +636,12 @@ export function SalaDeJogo({
           >
             <Frase>Obrigado por contar. Se quiser, saia da sala.</Frase>
             <Botoes>
-              <button type="button" className={cn(BOTAO, BOTAO_PERIGO)} onClick={() => void sair()}>
+              <Botao type="button" papel="tirar" onClick={() => void sair()}>
                 Sair da sala
-              </button>
-              <button type="button" className={BOTAO} onClick={() => setJanela(null)}>
+              </Botao>
+              <Botao type="button" papel="outro" onClick={() => setJanela(null)}>
                 Voltar ao jogo
-              </button>
+              </Botao>
             </Botoes>
           </JanelaDaSala>
         </Veu>
@@ -675,12 +663,12 @@ export function SalaDeJogo({
                   : 'Você para de jogar agora. Para voltar, abra o convite de novo e peça para entrar.'}
             </Frase>
             <Botoes>
-              <button type="button" className={cn(BOTAO, BOTAO_PERIGO)} onClick={() => void sair()}>
+              <Botao type="button" papel="tirar" onClick={() => void sair()}>
                 {estado.isHost ? 'Encerrar e sair' : 'Sair da sala'}
-              </button>
-              <button type="button" className={BOTAO} onClick={() => setJanela(null)}>
+              </Botao>
+              <Botao type="button" papel="outro" onClick={() => setJanela(null)}>
                 Continuar jogando
-              </button>
+              </Botao>
             </Botoes>
           </JanelaDaSala>
         </Veu>
@@ -690,7 +678,7 @@ export function SalaDeJogo({
         <Veu>
           <JanelaDaSala
             icone={<DoorOpen className="size-9" aria-hidden />}
-            cor="bg-[var(--sz-parte-comunidade,#00727a)] text-white"
+            cor="bg-[var(--sz-parte-comunidade,var(--kz-teal))] text-white"
             titulo={
               fim === 'fechou' || fim === 'escola-fechou'
                 ? 'A sala fechou'
@@ -716,13 +704,13 @@ export function SalaDeJogo({
               </>
             ) : null}
             <Botoes>
-              <a href={voltar} className={cn(BOTAO, BOTAO_CTA)}>
+              <Botao como="a" href={voltar} papel="projeto">
                 {escola
                   ? 'Voltar para as salas da turma'
                   : convidado
                     ? 'Voltar'
                     : 'Voltar para o Estúdio'}
-              </a>
+              </Botao>
             </Botoes>
           </JanelaDaSala>
         </Veu>

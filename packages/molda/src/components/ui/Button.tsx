@@ -1,3 +1,4 @@
+import { Botao, useDentroDaJanela } from '@sistemazero/ui/kids'
 /**
  * Botão base do Molda: alvos ≥44px (público kids), variantes por token
  * `mld-*`. CTA primário usa a pill "3D" de sombra dura (.mld-btn-3d, espelho
@@ -35,6 +36,25 @@ export function Button({
   /** React 19 entrega o `ref` como prop: ele segue no spread até o `<button>`. */
   ref?: Ref<HTMLButtonElement>
 }): JSX.Element {
+  const naJanela = useDentroDaJanela()
+  if (
+    naJanela &&
+    (variant === 'primary' ||
+      variant === 'danger' ||
+      (variant === 'outline' && props['aria-pressed'] == null))
+  ) {
+    return (
+      <Botao
+        {...props}
+        type={type ?? 'button'}
+        className={className}
+        icone={null}
+        papel={variant === 'primary' ? 'projeto' : variant === 'danger' ? 'tirar' : 'outro'}
+      >
+        {props.children}
+      </Botao>
+    )
+  }
   return (
     <button
       type={type ?? 'button'}

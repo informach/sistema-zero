@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { runKidsComponentBrowser } from './fixtures/kids-component-browser.mjs'
 
@@ -8,9 +9,13 @@ import { runKidsComponentBrowser } from './fixtures/kids-component-browser.mjs'
  * `--fotos` guarda tudo em `.cache/fase1-familias/jornada/`; `--so=inicio,curso` roda só essas
  * telas, `--faixa=faisca` só essa faixa e `--larguras=390,900x640` só esses tamanhos de tela.
  */
+const capas = JSON.parse(
+  readFileSync(new URL('./design-system/capas.json', import.meta.url), 'utf8'),
+)
 const fotos = process.argv.includes('--fotos')
 const valor = (nome) => process.argv.find((a) => a.startsWith(`--${nome}=`))?.split('=')[1]
 const so = valor('so')?.split(',')
+const nomes = valor('nome')?.split(',')
 const soFaixa = valor('faixa')?.split(',')
 /** [nome, largura, altura]: a altura, sem dizer, é a do celular ou a do computador. */
 const TELAS = (valor('larguras') ?? '1440,768,390').split(',').map((nome) => {
@@ -155,6 +160,34 @@ await runKidsComponentBrowser(
               }),
             )
             assert.deepEqual(fora, [], 'parada fora do caminho')
+            if (largura >= 1024 && cena === 'cheia' && capas[faixa][tela]) {
+              const [alturaMinima, texto, arte] = capas[faixa][tela]
+              const capa = page.locator(`.kz-destaque[data-lugar="${tela}"][data-com-arte]`)
+              assert.equal(await capa.count(), 1, 'capa da página')
+              const medidas = await capa.evaluate((el) => {
+                const css = getComputedStyle(el)
+                const [a, b] = css.gridTemplateColumns.split(' ').map(Number.parseFloat)
+                return { altura: Number.parseFloat(css.minHeight), texto: a, largura: a + b }
+              })
+              assert.equal(medidas.altura, alturaMinima, 'altura mínima da capa')
+              assert.ok(
+                Math.abs(medidas.texto - (medidas.largura * texto) / (texto + arte)) < 1,
+                'colunas da capa',
+              )
+            }
+            // O fim do jogo tem fundo escuro e largura limitada. Suas regras não
+            // podem atingir o fim da aula e deixar o título branco ou a aula à vista.
+            if (tela === 'aula' && (cena === 'fim' || cena === 'mural')) {
+              const fim = await page.locator('.kz-cheia').evaluate((el) => {
+                const box = el.getBoundingClientRect()
+                return {
+                  cobre: box.left === 0 && box.right === innerWidth && box.height === innerHeight,
+                  legivel: getComputedStyle(el.querySelector('h2')).color !== 'rgb(255, 255, 255)',
+                  pe: el.querySelector('footer').getBoundingClientRect().bottom <= innerHeight + 1,
+                }
+              })
+              assert.deepEqual(fim, { cobre: true, legivel: true, pe: true })
+            }
             const visto = await page.evaluate(() => {
               const janelas = [...document.querySelectorAll('[role="dialog"], dialog[open]')]
               const caixa = janelas.at(-1) ?? document.querySelector('[data-tela]')
@@ -233,7 +266,10 @@ await runKidsComponentBrowser(
       for (let faixa = fila.shift(); faixa; faixa = fila.shift()) {
         const antes = Date.now()
         const roteiros = ROTEIROS.filter(
-          ([tela, , , quais]) => (!so || so.includes(tela)) && (!quais || quais.includes(faixa)),
+          ([tela, , nome, quais]) =>
+            (!nomes || nomes.includes(nome)) &&
+            (!so || so.includes(tela)) &&
+            (!quais || quais.includes(faixa)),
         )
         // Cada navegação monta a aplicação inteira. Libera o contexto a cada quatro cenas
         // para não acumular centenas de documentos em três abas simultâneas no CI.

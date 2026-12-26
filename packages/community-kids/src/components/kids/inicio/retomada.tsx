@@ -98,6 +98,7 @@ export function Retomada(props: DaRetomada & { acao: HomeAction }) {
   const feitas = aula.partes.filter((parte) => parte.estado === 'feito').length
   return (
     <Destaque
+      lugar="inicio"
       id="inicio-retomar"
       pose="speaking"
       sobre={sobre}
@@ -189,6 +190,7 @@ export function TudoFeito({ faixa, quantas }: Pick<DadosDoInicio, 'faixa'> & { q
   const frase = 'Agora você escolhe: criar do seu jeito ou parar por aqui.'
   return (
     <Destaque
+      lugar="inicio"
       id="inicio-tudo-feito"
       cor="verde"
       pose="celebrating"

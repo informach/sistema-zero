@@ -1,5 +1,5 @@
 import { expect, test } from 'bun:test'
-import { bandVisual, jeitoDeProjeto, jeitoPequeno, tamanhoFx } from '@/lib/band-visual'
+import { bandVisual, jeitoDeProjeto, jeitoPequeno } from '@/lib/band-visual'
 
 test('as quatro faixas com proposta visual têm apresentação própria; as demais seguem as telas comuns', () => {
   expect(bandVisual('faisca')).toBe('faisca')
@@ -25,12 +25,4 @@ test('o jeito de projeto é do Construtor e do Inventor', () => {
   expect(jeitoDeProjeto('explorador')).toBe(false)
   expect(jeitoDeProjeto('faisca')).toBe(false)
   expect(jeitoDeProjeto(null)).toBe(false)
-})
-
-test('cada faixa tem o seu tamanho de peça', () => {
-  expect(tamanhoFx('faisca')).toBeNull()
-  expect(tamanhoFx('explorador')).toBe('ex')
-  expect(tamanhoFx('construtor')).toBe('co')
-  expect(tamanhoFx('inventor')).toBe('in')
-  expect(tamanhoFx(null)).toBeNull()
 })

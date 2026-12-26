@@ -1,3 +1,4 @@
+import { Botao, JanelaDoEditor, useJanelaDoKids } from '@sistemazero/ui/kids'
 /**
  * A janela que pergunta antes de algo sem volta (apagar o plano, voltar a uma versão). Nada de
  * `window.confirm`: a caixa do navegador não veste o tema nem fala a língua da casa.
@@ -44,10 +45,45 @@ export function ConfirmDialog({
 }) {
   const cardRef = useRef<HTMLDivElement | null>(null)
   const titleId = useId()
+  const kids = useJanelaDoKids()
   const bodyId = useId()
   useDialogFocus({ open, cardRef, busy, onClose, returnFocusTo })
 
   if (!open) return null
+  if (kids)
+    return (
+      <JanelaDoEditor
+        ref={cardRef}
+        ferramenta="pensa"
+        titulo={title}
+        id={titleId}
+        descricao={bodyId}
+        figura={art}
+        figuraEhZappy={false}
+        presa={busy}
+        onFechar={onClose}
+        acoes={
+          <>
+            <Botao
+              papel={tone === 'danger' ? 'tirar' : 'projeto'}
+              onClick={onConfirm}
+              disabled={busy}
+              ocupado={busy && (busyLabel ?? confirmLabel)}
+            >
+              {confirmLabel}
+            </Botao>
+            <Botao papel="outro" onClick={onClose} disabled={busy}>
+              {cancelLabel}
+            </Botao>
+          </>
+        }
+      >
+        <p id={bodyId} className="kz-janela__frase">
+          {body}
+        </p>
+        {error ? <p role="alert">{error}</p> : null}
+      </JanelaDoEditor>
+    )
 
   return (
     <div className="pz-scrim">

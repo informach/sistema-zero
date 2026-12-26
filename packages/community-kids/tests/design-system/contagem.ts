@@ -14,6 +14,7 @@ const FAIXAS = 'faisca|explorador|construtor|inventor|arquiteto|visionario|reali
 /** Os desenhos antigos. `--fx-toque` e as outras medidas da régua não entram. */
 const DESENHOS = {
   classe: /(?<![\w-])(?:(?:fx|aq)-[a-z]|sz-btn-gradient)/g,
+  controle: /<(?:button|input|textarea|select)\b/g,
   janela: /role="(?:alert)?dialog"|<dialog\b/g,
   cor: /-\[[^\]\s]*#[0-9a-f]{3,8}/gi,
 } as const
@@ -66,6 +67,17 @@ export function contar(): Trava {
     }
     const daFaixa = new RegExp(`(?:^|[/-])(?:${FAIXAS})(?:[-./]|$)`).test(nome)
     if (nome.endsWith('.css')) {
+      // Não deixar classes antigas voltarem disfarçadas em outra folha.
+      const classes = texto
+        .replace(/\/\*[\s\S]*?\*\//g, '')
+        .match(/\.(?:(?:fx|aq)-[a-z]|sz-btn-gradient)/g)
+      if (classes) trava.telas[nome] = { classe: classes.length }
+      if (nome.startsWith('packages/community-kids/src/')) {
+        const cores = texto
+          .replace(/\/\*[\s\S]*?\*\//g, '')
+          .match(/#[a-f\d]{3,8}\b|\b(?:rgba?|hsla?|oklch)\(\s*\d/gi)
+        if (cores) trava.telas[nome] = { ...trava.telas[nome], cor: cores.length }
+      }
       if (daFaixa) trava.folhas[nome] = texto.split('\n').length
       continue
     }
@@ -74,6 +86,7 @@ export function contar(): Trava {
     const doKids = DO_KIDS.some((pasta) => nome.startsWith(pasta))
     const contagem: Partial<Record<Desenho, number>> = {}
     for (const [desenho, busca] of Object.entries(DESENHOS) as [Desenho, RegExp][]) {
+      if (desenho === 'controle' && !nome.startsWith('packages/community-kids/src/')) continue
       if (desenho === 'cor' && !doKids) continue
       if (desenho === 'janela' && PROPRIAS[nome]) continue
       const vezes = texto.match(busca)?.length ?? 0

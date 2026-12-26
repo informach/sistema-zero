@@ -288,3 +288,64 @@ export function passo<T>(faixa: AgeBand, valores: Partial<Record<AgeBand, T>>): 
   }
   return valor
 }
+
+/** Altura mínima (px) e pesos das colunas de texto e arte nos três destaques do computador. */
+type Capa = readonly [altura: number, texto: number, arte: number]
+type Capas = Record<'inicio' | 'aprender' | 'curso', Capa>
+
+function capas(inicio: Capa, aprender: Capa, curso = aprender): Capas {
+  return { inicio, aprender, curso }
+}
+
+export const DESTAQUES = {
+  faisca: capas([400, 1, 1.15], [400, 1.25, 1], [400, 1, 1.15]),
+  explorador: capas([330, 1.05, 1.1], [350, 1.15, 1]),
+  construtor: capas([300, 1.05, 1.1], [316, 1.15, 1]),
+  inventor: capas([280, 1.05, 1.1], [296, 1.15, 1]),
+  arquiteto: capas([230, 1.05, 0.8], [246, 1.15, 0.8]),
+  visionario: capas([230, 1.05, 0.8], [246, 1.15, 0.8]),
+  realizador: capas([230, 1.05, 0.8], [246, 1.15, 0.8]),
+} satisfies Record<AgeBand, Capas>
+
+/** Em Criar, só estas três faixas têm a retomada colorida. As demais usam a linha compacta. */
+export const CAPA_CRIAR: Partial<Record<AgeBand, readonly [altura: number, largura: number]>> = {
+  explorador: [300, 400],
+  construtor: [230, 312],
+  inventor: [204, 280],
+}
+
+/** Acabamentos das propostas. O mesmo contraste vale no menu, na conta e nas janelas. */
+export const ACABAMENTOS = {
+  branco: '#fff',
+  preto: '#000',
+  'entrada-degrau': '#0a1020',
+  'menu-dias': '#ff9d5c',
+  'menu-xp': '#8fb0ff',
+  dias: '#a34700',
+  moedas: '#8a6000',
+  'noite-adulto': '#3b4a6d',
+  'noite-painel': '#243152',
+  'noite-contorno': '#33415f',
+  'personagem-fundo': '#ffd9a6',
+  'quarto-fundo': '#dbe6f7',
+  'medalha-contorno': '#b3c0d4',
+  'por-ganhar': '#aebbd0',
+  'certificado-fundo': '#fffdf5',
+  'liga-bronze': '#9a5a26',
+  'liga-ouro': '#8f5e00',
+  'liga-platina': '#1f7482',
+  'liga-diamante': '#4a63d6',
+  'podio-bronze': '#e6a86c',
+  'podio-prata': '#cbd5e6',
+  'etapa-aro': '#d7dfeb',
+  'etapa-feita': '#7a4a00',
+  'trilha-traco': '#c9d5e6',
+  'janela-veu': 'rgb(15 26 51 / 0.66)',
+  'janela-degrau': '#26324c',
+  'vidro-fino': 'rgb(255 255 255 / 0.1)',
+  vidro: 'rgb(255 255 255 / 0.2)',
+  'vidro-forte': 'rgb(255 255 255 / 0.25)',
+  'vidro-estrela': 'rgb(255 255 255 / 0.7)',
+  'trilha-sombra': 'rgb(15 23 42 / 0.06)',
+  'entrada-sombra': 'rgb(0 0 0 / 0.22)',
+} as const

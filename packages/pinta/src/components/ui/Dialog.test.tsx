@@ -1,6 +1,10 @@
 import { describe, expect, it } from 'bun:test'
+import { creatorPedagogicalPresentation } from '@sistemazero/core/creator-tools'
+import { CreatorPresentationProvider } from '@sistemazero/ui/creator-presentation'
+import { PecasDoKids } from '@sistemazero/ui/kids'
 import { fireEvent, render, screen } from '@testing-library/react'
 import { useState } from 'react'
+import { Button } from './Button'
 import { Dialog, handleDialogDocumentFocusIn, handleDialogDocumentKeyDown } from './Dialog'
 
 describe('Dialog', () => {
@@ -148,3 +152,33 @@ describe('Dialog', () => {
     }
   })
 })
+
+for (const faixa of ['inventor', 'realizador'] as const) {
+  it('janela, botão, atalhos e fechamento no Kids · ' + faixa, () => {
+    let fechou = false
+    const view = render(
+      <PecasDoKids>
+        <CreatorPresentationProvider value={creatorPedagogicalPresentation('pinta', faixa)}>
+          <Dialog
+            open
+            title="Mudar o nome"
+            onClose={() => {
+              fechou = true
+            }}
+          >
+            <Button variant="primary">Guardar</Button>
+          </Dialog>
+        </CreatorPresentationProvider>
+      </PecasDoKids>,
+    )
+    const janela = view.getByRole('dialog', { name: 'Mudar o nome' })
+    expect(janela.hasAttribute('data-pinta-dialog')).toBe(true)
+    expect(janela.classList.contains('kz-janela')).toBe(faixa === 'inventor')
+    expect(view.getByRole('button', { name: 'Guardar' }).classList.contains('kz-botao')).toBe(
+      faixa === 'inventor',
+    )
+    fireEvent.keyDown(janela, { key: 'Escape' })
+    expect(fechou).toBe(true)
+    view.unmount()
+  })
+}

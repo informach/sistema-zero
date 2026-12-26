@@ -170,7 +170,7 @@ export function FimDaAula({
   if (faixa === 'explorador' && ganhos) fala.push(`Você ganhou ${xp} XP e ${moedas} moedas.`)
   const miolo = (
     <>
-      <div className="kz-fim__alto">
+      <div className="kz-aula-fim__alto">
         <Figura>
           <Zappy pose="celebrating" />
         </Figura>
@@ -215,7 +215,7 @@ export function FimDaAula({
       <TelaCheia
         aria-labelledby={id}
         data-band={faixa}
-        className="kz-fim"
+        className="kz-aula-fim"
         emCartao={jovem}
         parada={Boolean(festas)}
         onFechar={onFechar}
@@ -272,7 +272,7 @@ function FaltaPublicar({ href }: { href: string }) {
       ? ['Falta publicar o projeto no Mural para o curso ficar completo.', 'Publicar no Mural']
       : ['Falta mostrar seu jogo no Mural.', 'Mostrar no Mural']
   return (
-    <Nota icone={ImageIcon} cor="rosa" className="kz-fim__mural">
+    <Nota icone={ImageIcon} cor="rosa" className="kz-aula-fim__mural">
       <b className="kz-nome">{frase}</b>
       <Botao papel="seguir" grande icone={ImageIcon} como={Link} href={href} prefetch={false}>
         {acao}
