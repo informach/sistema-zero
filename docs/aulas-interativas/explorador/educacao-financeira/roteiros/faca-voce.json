@@ -382,7 +382,10 @@
             "tipo": "moedas",
             "total": 8,
             "lados": ["Grupo azul", "Grupo verde"],
-            "mudanca": {"consulta": "Chegaram mais duas fichas. Os grupos tinham quatro cada um.", "figura": "duasNovas"}
+            "mudanca": {
+              "consulta": "Chegaram mais duas fichas. Os grupos tinham quatro cada um.",
+              "figura": "duasNovas"
+            }
           },
           "respostas": ["Duas no azul", "Duas no verde", "Uma de cada lado"]
         },
@@ -412,7 +415,10 @@
             "tipo": "moedas",
             "total": 10,
             "lados": ["Preço a pagar", "Desconto"],
-            "mudanca": {"consulta": "Outra oferta! O desconto é a metade das 10 fichas.", "figura": "outraOferta"}
+            "mudanca": {
+              "consulta": "Outra oferta! O desconto é a metade das 10 fichas.",
+              "figura": "outraOferta"
+            }
           },
           "respostas": ["5 fichas", "2 fichas", "8 fichas"]
         },
@@ -447,8 +453,11 @@
             "tipo": "pares",
             "itens": ["Uma de quatro partes", "O painel inteiro", "A metade"],
             "destinos": ["25%", "50%", "100%"],
-            "figuras": ["painelQuarto","painelTodo","painelMeio"],
-            "mudanca": {"consulta": "A turma pintou metade de azul e mais uma parte de laranja.", "figura":"painelSoma"}
+            "figuras": ["painelQuarto", "painelTodo", "painelMeio"],
+            "mudanca": {
+              "consulta": "A turma pintou metade de azul e mais uma parte de laranja.",
+              "figura": "painelSoma"
+            }
           },
           "respostas": ["25%", "75%", "100%"]
         },
@@ -478,7 +487,10 @@
             "tipo": "moedas",
             "total": 10,
             "lados": ["Preço a pagar", "Desconto"],
-            "mudanca": {"consulta":"Outro jogo! Divida 20 reais em dez grupos. Quanto vale um grupo?", "figura":"vinteReais"}
+            "mudanca": {
+              "consulta": "Outro jogo! Divida 20 reais em dez grupos. Quanto vale um grupo?",
+              "figura": "vinteReais"
+            }
           },
           "respostas": ["1 real", "2 reais", "10 reais"]
         },
