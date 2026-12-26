@@ -1901,10 +1901,7 @@ Object.assign(nivel, {
     id === 7 ? [PROPOSTA] : id === 0 ? [botao('lab', 'Testar outro caso', 'flask-conical')] : [],
   anotacao: (i) =>
     i === 7 && data.stars[7] === 3 ? [anotacao(i), { botoes: [PROPOSTA] }] : anotacao(i),
-  noDiario(i) {
-    const linhas = experiments(i)
-    return linhas.length ? [{ nome: 'Laboratório', linhas }] : []
-  },
+  noDiario: noLaboratorio,
   adulto: {
     ...nivel.adulto,
     ajuda: AJUDA_DO_TESTE,

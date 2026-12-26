@@ -50,13 +50,11 @@ const star = (on) => icon('star', on ? 'gold' : '')
  */
 const pequenos = /^(faisca|explorador)$/.test(document.documentElement.dataset.band)
 
+/** "Dedé" vira `dede`: o nome como chave. */
+const semAcento = (nome) => nome.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
 /** O retrato de uma pessoa da família, na idade da faixa: a `tela.ts` entrega em `images`. */
 const rosto = (nome, cl = 'face') =>
-  '<img class="' +
-  cl +
-  '" alt="" src="' +
-  images[nome.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()] +
-  '">'
+  '<img class="' + cl + '" alt="" src="' + images[semAcento(nome)] + '">'
 /** Uma previsão escrita numa janela. O que a pessoa digita vai para `studio.guess`. */
 const previsao = (rotulo, algarismos, travada, dica = '') =>
   '<label class="predict">' +
@@ -84,6 +82,8 @@ const botao = (comando, nome, desenho, resto = {}) => ({
 const nivel = {
   /** As classes do palco: é por elas que o CSS do nível conhece o jogo e a rodada. */
   classe: () => 'g' + id + ' r' + r,
+  /** A classe que dá as cores do assunto: no palco e no que é do jogo dentro das janelas. */
+  cor: () => '',
   /** O cenário atrás das peças. */
   lugar: () => 'lab',
   /** Os testes e as anotações, no pé e no fim. A faixa que não tem diário diz `false`. */
@@ -91,7 +91,7 @@ const nivel = {
   /** Os botões do alto do palco: `[comando, nome, desenho]`. */
   noPalco: () => [],
   /** Os botões ao lado de "Próxima rodada", depois do acerto. */
-  depois: () => [],
+  depois: () => (nivel.peca?.jogo === id && r === 2 ? [minhaPeca()] : []),
   /** O botão principal: `{ nome, icone, comando }`. */
   acao: () => ({ nome: action(), icone: actionIcon() }),
   /** Um comando que só este nível tem. Devolve `true` quando cuidou dele. */
@@ -100,6 +100,11 @@ const nivel = {
   naJanela: () => false,
   /** A pessoa escreveu num campo do laboratório aberto. */
   estudou() {},
+  /**
+   * O desenho que a pessoa assina e baixa no fim de um jogo: `{ jogo, nome, campo, exemplo, ate,
+   * baixar, mais, desenho() }`. O título dela vai em `data.headline`, e a frase, na explicação.
+   */
+  peca: null,
   /** A rodada acabou de abrir, com o rascunho ou do zero. */
   aoAbrir() {},
   aoErrar() {},
@@ -114,7 +119,7 @@ const nivel = {
   tocou: () => '',
   /** O que a voz lê na festa do fim, e a carta ao lado dela. */
   festa: () => [games[id].ask],
-  carta: () => cartaDoFim(),
+  carta: () => (nivel.peca?.jogo === id ? cartaDaPeca() : cartaDoFim()),
   /** A pergunta que o adulto pode fazer depois do jogo `i`. */
   paraPerguntar: (i) => games[i].ask,
   /** O que vai à conta para conferir. */
@@ -428,7 +433,7 @@ function render() {
   }
   pintar()
   const parado = busy || !!pending
-  palco.className = 'do-jogo palco ' + nivel.classe() + (s.won ? ' won' : '')
+  palco.className = 'do-jogo palco ' + nivel.cor() + ' ' + nivel.classe() + (s.won ? ' won' : '')
   const botoes = parado ? [] : nivel.noPalco()
   palco.innerHTML =
     '<div class="alto"><h2 tabindex="-1">' +
@@ -690,6 +695,8 @@ document.addEventListener('input', ({ target }) => {
   if (de === undefined) data[nota] = target.value
   else data[nota][de] = target.value
   save()
+  const previa = modal.querySelector('.previa')
+  if (previa) previa.innerHTML = nivel.peca.desenho()
 })
 
 // ── O fim do jogo ──
@@ -701,7 +708,7 @@ const explicacao = (i) => ({
     liga: { 'data-nota': 'answers', 'data-de': i },
   },
   dica: 'Eu testaria…',
-  ate: 420,
+  ate: nivel.peca?.jogo === i ? nivel.peca.ate : 420,
   linhasDoCampo: 2,
 })
 const ondeFica = () =>
@@ -824,7 +831,8 @@ function show(qual) {
   if (keyboard && !mesma) modal.querySelector('.kz-janela__fechar').focus({ preventScroll: true })
 }
 /** O desenho que só aquele jogo tem, com o CSS do nível. */
-const casca = (cru, classe) => '<div class="do-jogo ' + classe + '">' + cru + '</div>'
+const casca = (cru, classe) =>
+  '<div class="do-jogo ' + nivel.cor() + ' ' + classe + '">' + cru + '</div>'
 function montarJanela() {
   const {
     cru,
@@ -891,6 +899,12 @@ function comandoDaJanela(cmd) {
     if (k !== janela) anteriores.push({ janela, studio })
     studio = null
     return show(k)
+  } else if (janela === 'peca' && k === 'baixarPeca') {
+    baixarPeca()
+    return
+  } else if (janela === 'peca' && k === 'ampliar') {
+    studio = { grande: !studio?.grande }
+    show('peca')
   } else if (nivel.comando(k, valor(a), valor(b)) || nivel.naJanela(k, valor(a), valor(b))) return
   if (keyboard && modal.open)
     (
@@ -987,6 +1001,84 @@ function anotarTeste() {
   studio.last = outcome
   studio.guess = ''
   save()
+}
+
+/** O que a pessoa anotou no laboratório do jogo `i`, para o diário. */
+function noLaboratorio(i) {
+  const linhas = data.experiments.filter((x) => x.id === i).map((x) => x.text)
+  return linhas.length ? [{ nome: 'Laboratório', linhas }] : []
+}
+
+// ── A peça que a pessoa assina e baixa: o infográfico e o gráfico do Visionário ──
+const minhaPeca = () => botao('peca', nivel.peca.nome, 'chart-no-axes-column')
+const cartaDaPeca = () => [
+  { titulo: nivel.peca.nome },
+  { texto: 'Escreva o seu título e a sua frase. Eles aparecem no arquivo que você baixa.' },
+  { botoes: [minhaPeca(), DIARIO] },
+]
+janelas.peca = () => {
+  const { jogo, nome, campo, exemplo, baixar, mais = [], desenho } = nivel.peca
+  const { grande, falhou } = studio ?? {}
+  return {
+    largura: 'larga',
+    titulo: nome,
+    frase: 'O seu título e a sua frase aparecem no arquivo.',
+    conteudo: [
+      {
+        campo: {
+          nome: 'titulo-da-peca',
+          rotulo: campo,
+          valor: data.headline,
+          liga: { 'data-nota': 'headline' },
+        },
+        dica: exemplo,
+        ate: 32,
+        linhasDoCampo: 1,
+      },
+      { texto: games[jogo].ask },
+      { ...explicacao(jogo), dica: 'Uma leitura possível…' },
+      {
+        cru: casca(
+          '<div class="previa' +
+            (grande ? ' grande' : '') +
+            '" role="region" aria-label="Prévia" tabindex="0">' +
+            desenho() +
+            '</div>' +
+            tool('ampliar', grande ? 'Reduzir a prévia' : 'Ampliar a prévia', 'search'),
+          'peca',
+        ),
+      },
+      { texto: 'Evite nomes e informações pessoais.', discreto: true },
+    ],
+    acoes: [botao('baixarPeca', falhou ? 'Tentar baixar de novo' : baixar, 'download'), ...mais],
+  }
+}
+async function baixarPeca() {
+  try {
+    port.postMessage({ type: 'manual', png: await emPNG(nivel.peca.desenho()) })
+  } catch {
+    if (janela !== 'peca') return
+    studio = { ...studio, falhou: true }
+    show('peca')
+  }
+}
+/** O desenho em PNG, `vezes` maior. */
+async function emPNG(desenho, vezes = 1) {
+  const url = URL.createObjectURL(new Blob([desenho], { type: 'image/svg+xml;charset=utf-8' }))
+  try {
+    const imagem = new Image()
+    imagem.src = url
+    await imagem.decode()
+    const tela = document.createElement('canvas')
+    tela.width = imagem.naturalWidth * vezes
+    tela.height = imagem.naturalHeight * vezes
+    tela.getContext('2d').drawImage(imagem, 0, 0, tela.width, tela.height)
+    const png = await new Promise((resolve) => tela.toBlob(resolve, 'image/png'))
+    if (!png) throw Error('O navegador não montou a imagem.')
+    return png
+  } finally {
+    URL.revokeObjectURL(url)
+  }
 }
 
 /** O teste por dentro, um quadro por vez. */
@@ -1112,6 +1204,9 @@ function diario() {
         })),
       },
       ...[].concat(nivel.anotacao(pagina)),
+      ...(nivel.peca?.jogo === pagina && data.stars[pagina] === 3
+        ? [{ botoes: [minhaPeca()] }]
+        : []),
       ...(data.stars[pagina] === 3 ? [{ texto: games[pagina].ask }, explicacao(pagina)] : []),
       ...nivel.noDiario(pagina).map(({ nome, linhas }) => ({
         recolhido: linhas.length > 1 ? `${nome}: ${linhas.length} testes` : nome,
@@ -1155,29 +1250,39 @@ function conferencia() {
     cru: '<p>Abrindo a conferência…</p>',
   }
 }
+/** Como a conferência chama os mapas que ela já abre filtrados, do básico ao avançado. */
+const NA_CONFERENCIA = {
+  inventor: ['inventor', 'orbita', 'horta'],
+  arquiteto: ['festival', 'estudio', 'mostra'],
+  visionario: ['dados', 'cidade', 'sustentavel'],
+}
 function mostrarConferencia(html) {
-  const aviso = janela === 'matrix' && modal.querySelector('.matrix p')
+  const aviso = modal.querySelector('.matrix p')
   if (!aviso) return
   if (!html) {
     aviso.textContent = 'Não foi possível abrir a conferência agora.'
     return
   }
+  const { band } = document.documentElement.dataset,
+    noNivel = semAcento(onde.nivel)
+  const mapa = NA_CONFERENCIA[band]?.[['basico', 'intermediario', 'avancado'].indexOf(noNivel)]
   const quadro = document.createElement('iframe')
   quadro.title = 'Conferência da BNCC'
   quadro.setAttribute('sandbox', 'allow-scripts')
   quadro.srcdoc = html
     .replace('/*fontes*/', () => document.getElementById('fontes').textContent)
+    // Do Explorador: a janela `busca` abre direto na prática de pesquisa.
+    .replace('/*pratica*/', String(janela === 'busca'))
     .replace(
       '<html lang="pt-BR">',
-      '<html lang="pt-BR" data-faixa="' + document.documentElement.dataset.band + '">',
+      '<html lang="pt-BR" data-faixa="' + (mapa ?? band) + '" data-nivel="' + noNivel + '">',
     )
   aviso.replaceWith(quadro)
 }
 window.addEventListener('message', ({ source, data: dados }) => {
   if (
     dados?.type === 'observacoes' &&
-    janela === 'matrix' &&
-    source === modal.querySelector('iframe')?.contentWindow
+    source === modal.querySelector('.matrix iframe')?.contentWindow
   )
     port.postMessage({ type: 'observacoes', text: dados.text })
 })

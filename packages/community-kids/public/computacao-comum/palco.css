@@ -64,6 +64,24 @@
     font-weight: 900;
     text-align: center;
   }
+  .kz-janela .do-jogo .previous {
+    padding-inline-start: calc(var(--fx-vao) * 0.5);
+    border-inline-start: 4px solid var(--sz-line);
+  }
+  .kz-janela .do-jogo .previa {
+    overflow: auto;
+    margin-bottom: calc(var(--fx-vao) * 0.5);
+    border: var(--fx-contorno) solid var(--sz-line);
+    border-radius: var(--fx-raio);
+  }
+  .kz-janela .do-jogo .previa svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .kz-janela .do-jogo .previa.grande svg {
+    width: 70rem;
+  }
   .kz-janela .do-jogo video {
     display: block;
     width: 100%;
@@ -111,6 +129,9 @@
     --soft: var(--sz-ground-alt);
     --ink: var(--sz-ink);
     --gold: var(--kz-amarelo);
+    --bg: var(--sz-ground-alt);
+    --txt: var(--sz-ink-muted);
+    --line: var(--sz-line);
     --contorno: 0 0 0 var(--fx-contorno) var(--sz-line);
     --relevo: 0 var(--fx-relevo) 0 var(--fx-contorno) var(--sz-card-step);
   }
