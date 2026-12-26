@@ -352,10 +352,18 @@ async function runScenario(rig: MultiplayerRig, index: number, tally: Interleavi
       const observed: Record<string, Outcome> = {}
       if (phase.length === 1) observed[phase[0]!.id] = await execute(w, phase[0]!)
       else {
-        const settled = await Promise.allSettled(phase.map((op) => execute(w, op)))
-        for (const [n, result] of settled.entries()) {
-          if (result.status === 'rejected') throw result.reason
-          observed[phase[n]!.id] = result.value
+        // Cada operação registra o próprio desfecho. Aguarde inclusive as que
+        // terminam depois de uma rejeição antes de ler o banco ou liberar o rig.
+        const settled = await Promise.allSettled(
+          phase.map(async (op) => {
+            observed[op.id] = await execute(w, op)
+          }),
+        )
+        for (const result of settled) if (result.status === 'rejected') throw result.reason
+        for (const op of phase) {
+          if (!Object.hasOwn(observed, op.id)) throw new Error(`Sem desfecho para ${op.id}`)
+          if (observed[op.id] === 'skipped' && !w.skips.some((skip) => skip.op === op.id))
+            throw new Error(`Operação ${op.id} pulada sem registro de sala ausente`)
         }
       }
       const actual = normalized(await snapshot(rig, w))
