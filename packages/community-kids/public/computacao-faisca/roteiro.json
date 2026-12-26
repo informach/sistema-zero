@@ -234,7 +234,7 @@
       ]
     }
   ],
-  "label": {
+  "figuras": {
     "battery": "Pilha",
     "light": "Lâmpada",
     "press": "Apertar",
@@ -286,7 +286,6 @@
     ["#0f1a33", "#000000", "#d6deea", "#9fb3c8"]
   ],
   "names": ["Ilha dos passos", "Ilha das descobertas", "Ilha do cuidado"],
-  "profile": "Computação · Faísca · Básico",
   "mapVoice": "Vamos brincar? Escolha uma parada nas ilhas.",
   "allDone": "Você ganhou todas as estrelas! Que tal jogar de novo?",
   "prompts": {

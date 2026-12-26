@@ -11,6 +11,23 @@ export function nomeDaBiblioteca(nivel: Nivel): LibraryLearnerPresentation {
   return nome
 }
 
+/**
+ * O roteiro com o título e a etiqueta que a criança lê: os da biblioteca, os mesmos da lista e da
+ * trilha. Os dois campos são só do mapa: um roteiro que use o nome para outra coisa a perderia
+ * calado (em 25/12/2026, os nomes das figuras da Faísca viraram "undefined" assim).
+ */
+export function roteiroDaTela<T extends object>(roteiro: T, nivel: Nivel) {
+  for (const campo of ['title', 'label'] as const) {
+    const valor = (roteiro as Partial<Record<typeof campo, unknown>>)[campo]
+    if (valor !== undefined && typeof valor !== 'string')
+      throw new Error(
+        `O roteiro de ${nivel} usa "${campo}", que é o texto do mapa, para outra coisa.`,
+      )
+  }
+  const { title, label } = nomeDaBiblioteca(nivel)
+  return { ...roteiro, title, label }
+}
+
 // Como nos mapas de Matemática, o pai lê os recursos locais. O iframe mantém
 // origem opaca e recebe somente os dados dos jogos e uma porta privada.
 export async function carregarTela(signal: AbortSignal, nivel: Nivel = 'basico') {
@@ -134,21 +151,19 @@ export async function carregarTela(signal: AbortSignal, nivel: Nivel = 'basico')
     nivel === 'inventor-intermediario'
       ? (await import('./pacote')).prepararMissao(await text('mapa.svg'))
       : undefined
-  const nome = nomeDaBiblioteca(nivel)
-  falas.add(nome.title)
+  const roteiroDoMapa = roteiroDaTela(
+    JSON.parse(roteiro, (_, value) => {
+      if (typeof value === 'string') falas.add(value)
+      return value
+    }),
+    nivel,
+  )
+  falas.add(roteiroDoMapa.title)
   const config = JSON.stringify({
     estudo: estudo?.dados,
     arquivo: missao?.dados,
     images: Object.fromEntries(images),
-    // O título e a etiqueta que a criança lê são os da biblioteca, os mesmos da lista e da trilha.
-    roteiro: {
-      ...JSON.parse(roteiro, (_, value) => {
-        if (typeof value === 'string') falas.add(value)
-        return value
-      }),
-      title: nome.title,
-      label: nome.label,
-    },
+    roteiro: roteiroDoMapa,
     icons: JSON.parse(icons),
   }).replaceAll('<', '\\u003c')
   const html = `<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">

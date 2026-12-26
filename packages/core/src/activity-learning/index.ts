@@ -282,7 +282,7 @@ export function exploradorLessonOf(skillKey: string | null | undefined): number 
 export const ACTIVITY_ERROR_KIND_LABELS: Readonly<Record<ActivityErrorKind, string>> = {
   question: 'Respondeu outra pergunta',
   relation: 'Usou uma relação que não vale',
-  cases: 'Contou casos de menos ou de mais',
+  cases: 'Contou de menos ou de mais',
   test: 'Faltou testar no enunciado',
 }
 

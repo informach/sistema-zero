@@ -24,6 +24,7 @@ import {
   ordemDosJogos,
   titulos,
 } from '../src/components/kids/computacao/catalogo'
+import { roteiroDaTela } from '../src/components/kids/computacao/tela'
 import { conectar, resposta } from '../src/components/kids/computacao/tentativas'
 import { PLAYER_IDS as ids, playerView } from './fixtures/activity-player-view'
 
@@ -408,7 +409,7 @@ test('as dezoito paradas abrem e voltam ao mapa com o código comum e a voz desa
       window: { scrollTo() {} },
       // A demonstração da abertura espera o relógio: aqui ele não anda.
       setTimeout: () => 0,
-      roteiro: guide,
+      roteiro: roteiroDaTela(guide, nivel),
       icons: {},
       images: {},
       port: {
@@ -442,7 +443,7 @@ test('a retomada da pausa preserva a escolha e não decide por quem ainda não e
       window: { scrollTo() {} },
       // A demonstração da abertura espera o relógio: aqui ele não anda.
       setTimeout: () => 0,
-      roteiro: ritmo,
+      roteiro: roteiroDaTela(ritmo, 'intermediario'),
       icons: {},
       images: {},
       port: { postMessage() {} },

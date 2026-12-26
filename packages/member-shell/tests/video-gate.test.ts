@@ -66,13 +66,13 @@ describe('a tranca da atividade', () => {
     expect(gate).toEqual({ locked: true, videoBlockId: 'video', watchedFraction: 0 })
   })
 
-  test('Faísca espera 90% do vídeo da parte para abrir cada editor', () => {
+  test('a opção ligada exige 95% do vídeo da parte para abrir cada editor', () => {
     for (const kind of ['studio', 'pinta', 'molda', 'pensa']) {
       const editor = { id: 'editor', kind, content: { kind } }
-      const input = { ...base, includeEditors: true, blocks: [video, editor] }
+      const input = { ...base, blocks: [video, editor] }
       expect(videoGateFor(input).locked).toBe(true)
-      expect(videoGateFor({ ...input, learningProgress: assistido(0.89) }).locked).toBe(true)
-      expect(videoGateFor({ ...input, learningProgress: assistido(0.9) }).locked).toBe(false)
+      expect(videoGateFor({ ...input, learningProgress: assistido(0.94) }).locked).toBe(true)
+      expect(videoGateFor({ ...input, learningProgress: assistido(0.95) }).locked).toBe(false)
       expect(videoGateFor({ ...input, learningProgress: assistido(1, 'outra') }).locked).toBe(true)
       expect(videoGateFor({ ...input, sectionCompleted: true }).locked).toBe(false)
       expect(videoGateFor({ ...input, enabled: false }).locked).toBe(false)
@@ -81,16 +81,10 @@ describe('a tranca da atividade', () => {
         false,
       )
     }
-    expect(videoGateFor({ ...base, includeEditors: true, blocks: [video, livro] }).locked).toBe(
-      false,
-    )
+    expect(videoGateFor({ ...base, blocks: [video, livro] }).locked).toBe(false)
   })
 
-  test('sem a regra do Faísca, o Estúdio e o Pinta permitem montar junto', () => {
-    expect(videoGateFor({ ...base, blocks: [texto, video, estudio] }).locked).toBe(false)
-    const pinta: GateBlock = { id: 'pinta', kind: 'pinta', content: { kind: 'pinta' } }
-    expect(videoGateFor({ ...base, blocks: [video, pinta] }).locked).toBe(false)
-    // Com uma experiência na mesma seção, a tranca volta: ela pede o vídeo antes.
+  test('uma experiência e um editor na mesma parte ficam juntos sob o aviso', () => {
     expect(videoGateFor({ ...base, blocks: [video, estudio, cena] }).locked).toBe(true)
   })
 
@@ -98,18 +92,18 @@ describe('a tranca da atividade', () => {
     expect(videoGateFor({ ...base, blocks: [video, cena] }).locked).toBe(true)
   })
 
-  test('abre aos 90% assistidos, e conta o que foi visto', () => {
+  test('abre aos 95% assistidos, e conta o que foi visto', () => {
     const quase = videoGateFor({
       ...base,
       blocks: [video, cena],
-      learningProgress: assistido(0.45),
+      learningProgress: assistido(0.94),
     })
     expect(quase.locked).toBe(true)
-    expect(quase.watchedFraction).toBeCloseTo(0.45)
+    expect(quase.watchedFraction).toBeCloseTo(0.94)
     const visto = videoGateFor({
       ...base,
       blocks: [video, cena],
-      learningProgress: assistido(0.9),
+      learningProgress: assistido(0.95),
     })
     expect(visto.locked).toBe(false)
     expect(visto.videoBlockId).toBe('video')
@@ -195,10 +189,10 @@ describe('a tranca da atividade', () => {
       ...base,
       blocks: [video, cena],
       learningProgress: assistido(0.3),
-      localWatched: { video: { revision: 'r1', fraction: 0.92 } },
+      localWatched: { video: { revision: 'r1', fraction: 0.96 } },
     })
     expect(gate.locked).toBe(false)
-    expect(gate.watchedFraction).toBeCloseTo(0.92)
+    expect(gate.watchedFraction).toBeCloseTo(0.96)
     // A medida de um vídeo que a autora já trocou não vale.
     expect(
       videoGateFor({

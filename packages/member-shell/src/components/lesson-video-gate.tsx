@@ -14,8 +14,8 @@ export const VIDEO_GATE_DONE_MS = 8000
 
 /**
  * "Assistir ao vídeo antes da atividade" (03/10/2026): a atividade da direita trancada, com um
- * aviso por cima até a criança ver o vídeo. No Faísca, a opção do curso inclui
- * os editores. Nas demais faixas, vale para jogos prontos e experiências.
+ * aviso por cima até a criança ver o vídeo. Com a opção ligada, a espera vale para
+ * os editores, os jogos prontos e as experiências em qualquer faixa.
  *
  * ⚠️ O invólucro existe SEMPRE (com a tranca desligada ele só passa os filhos): ele embrulha os
  * editores da aula, que ficam montados entre as partes, e trocar a árvore os remontaria.

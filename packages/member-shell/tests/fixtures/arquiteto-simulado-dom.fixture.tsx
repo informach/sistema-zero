@@ -444,7 +444,7 @@ test('só com toques: o plano, riscar, conferir por, vou verificar, as duas volt
   expect(p.tem('Trecho 1: meta 30 min · levou 4 min')).toBe(true)
   expect(p.tem('Segunda volta e revisão:')).toBe(true)
   expect(p.tem('Respondeu outra pergunta: questões 1, 5')).toBe(true)
-  expect(p.tem('Contou casos de menos ou de mais: questão 6')).toBe(true)
+  expect(p.tem('Contou de menos ou de mais: questão 6')).toBe(true)
   expect(p.tem('Em branco: 2. Na correção, cada uma tem o seu caminho.')).toBe(true)
   expect(p.tem('Vale treinar')).toBe(true)
   expect(p.tem('como você conferiu e o que riscou só se você mostrar.')).toBe(true)

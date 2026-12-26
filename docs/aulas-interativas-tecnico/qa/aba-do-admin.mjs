@@ -27,7 +27,7 @@ async function abrirAba() {
     aguardando.get(d.id)?.(d)
     aguardando.delete(d.id)
   }
-  const avaliar = (expression, prazo = 90_000) =>
+  const avaliar = (expression, prazo = 60_000) =>
     new Promise((ok, nao) => {
       const id = ++n
       const t = setTimeout(() => {
@@ -65,12 +65,41 @@ async function abrirAba() {
   return { avaliar, fechar }
 }
 
-/** `chamar(caminho, metodo, corpo)` no Admin, no ritmo dos limites dele, e `fechar()`. */
-export async function abrirAdmin() {
-  const aba = await abrirAba()
+/**
+ * `chamar(caminho, metodo, corpo)` no Admin, no ritmo dos limites dele, e `fechar()`.
+ *
+ * Com pouca memória, o Chrome descarta a aba em segundo plano e a recarrega depois: o pedido que
+ * estava nela nunca responde. Nesse caso abre outra aba e repete o mesmo pedido, até três vezes.
+ */
+export async function abrirAdmin({ abrir = abrirAba, pausa = espera } = {}) {
+  let aba = abrir()
+  await aba
+  /** Vários pedidos percebem a queda juntos: só o primeiro troca a aba, os outros usam a nova. */
+  function trocar(caida) {
+    if (aba === caida) {
+      aba = caida
+        .then((velha) => velha.fechar())
+        .catch(() => {})
+        .then(abrir)
+      // Quem usar a aba nova vê o erro; sem ninguém esperando, ele não derruba o programa.
+      aba.catch(() => {})
+    }
+  }
+  async function naAba(expressao) {
+    for (let queda = 1; ; queda++) {
+      const atual = aba
+      try {
+        return await (await atual).avaliar(expressao)
+      } catch (e) {
+        if (queda > 3) throw e
+        await pausa(3000)
+        trocar(atual)
+      }
+    }
+  }
   const chamar = comRitmo(async (caminho, metodo, corpo) => {
     for (let tentativa = 1; ; tentativa++) {
-      const { status, valor } = await aba.avaliar(
+      const { status, valor } = await naAba(
         `fetch(${JSON.stringify(RAIZ + caminho)}, {
           method: ${JSON.stringify(metodo)},
           headers: { 'content-type': 'application/json' },
@@ -85,7 +114,7 @@ export async function abrirAdmin() {
       if (status === 429) throw recusado(`${metodo} ${caminho}: 429`)
       // O mesmo pedido, com o mesmo requestId: repetir não publica duas vezes.
       if ([502, 503, 504].includes(status) && tentativa < 20) {
-        await espera(Math.min(2500 * tentativa, 20_000))
+        await pausa(Math.min(2500 * tentativa, 20_000))
         continue
       }
       const e = valor?.error ?? valor
@@ -94,5 +123,5 @@ export async function abrirAdmin() {
       )
     }
   })
-  return { chamar, fechar: aba.fechar }
+  return { chamar, fechar: async () => (await aba).fechar() }
 }

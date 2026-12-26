@@ -394,6 +394,8 @@ test('o executor da rodada antiga do Turtle não muda a partida nova no servidor
     await b.page.waitForTimeout(300)
   }
   await expectPhase(b, 'playing', 1_000)
-  await online(b.page).getByRole('button', { name: 'Sair da sala' }).click()
+  // Quem ficou assume a sala. Só sair deixava a partida sem anfitrião até expirar e
+  // prendia a vaga da dupla nos próximos ensaios.
+  await online(b.page).getByRole('button', { name: 'Encerrar a sala' }).click()
   await expectPhase(b, 'closed')
 })

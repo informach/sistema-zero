@@ -8,10 +8,64 @@ import { lowerBuilder, operationName } from './lower-ir'
 import {
   CompilerProblem,
   compilerLimits,
+  type EngineCall,
   type LoweredSource,
   reservedKeys,
   type StaticCall,
 } from './source-map'
+
+/** Declarações da aventura lidas como dados (MP-35). */
+export const CAMPAIGN_DECLARATION_METHODS: ReadonlySet<string> = new Set([
+  'defineCampaign',
+  'defineCampaignStage',
+  'startCampaign',
+])
+/** Trocas de fase locais: na partida, quem troca a fase é o kernel (a saída da aventura). */
+export const CAMPAIGN_NAVIGATION_METHODS: ReadonlySet<string> = new Set([
+  'goToStage',
+  'nextStage',
+  'warpToStage',
+  'loadCampaign',
+  'restartAtCheckpoint',
+  'setCampaignCheckpoint',
+])
+const STATIC_INVALID = Symbol('static-invalid')
+/** Só literais JSON (como o leitor dos blocos de aventura): nada de constante, conta ou chamada. */
+function jsonLiteral(node: t.Node, budget: { nodes: number }, depth = 0): unknown {
+  if (--budget.nodes < 0 || depth > compilerLimits.depth) return STATIC_INVALID
+  if (t.isStringLiteral(node) || t.isBooleanLiteral(node)) return node.value
+  if (t.isNumericLiteral(node)) return Number.isFinite(node.value) ? node.value : STATIC_INVALID
+  if (t.isNullLiteral(node)) return null
+  if (t.isUnaryExpression(node) && node.operator === '-' && t.isNumericLiteral(node.argument))
+    return -node.argument.value
+  if (t.isArrayExpression(node)) {
+    const out: unknown[] = []
+    for (const element of node.elements) {
+      if (!element || t.isSpreadElement(element)) return STATIC_INVALID
+      const value = jsonLiteral(element, budget, depth + 1)
+      if (value === STATIC_INVALID) return STATIC_INVALID
+      out.push(value)
+    }
+    return out
+  }
+  if (t.isObjectExpression(node)) {
+    const out: Record<string, unknown> = {}
+    for (const property of node.properties) {
+      if (!t.isObjectProperty(property) || property.computed) return STATIC_INVALID
+      const key = t.isIdentifier(property.key)
+        ? property.key.name
+        : t.isStringLiteral(property.key)
+          ? property.key.value
+          : null
+      if (key === null || reservedKeys.has(key) || Object.hasOwn(out, key)) return STATIC_INVALID
+      const value = jsonLiteral(property.value, budget, depth + 1)
+      if (value === STATIC_INVALID) return STATIC_INVALID
+      out[key] = value
+    }
+    return out
+  }
+  return STATIC_INVALID
+}
 
 function member(node: t.Node): string[] | null {
   if (t.isIdentifier(node)) return [node.name]
@@ -55,7 +109,8 @@ export function lowerJavaScript(source: string, path: string): LoweredSource {
     )
   }
   const calls: StaticCall[] = [],
-    sourceMap: LoweredSource['sourceMap'] = []
+    sourceMap: LoweredSource['sourceMap'] = [],
+    engineCalls: EngineCall[] = []
   const declarations = new Set(
     tree.program.body.filter(t.isExpressionStatement).map((s) => s.expression),
   )
@@ -198,6 +253,26 @@ export function lowerJavaScript(source: string, path: string): LoweredSource {
     let childRules = inRules
     if (t.isCallExpression(node) || t.isOptionalCallExpression(node)) {
       const chain = member(node.callee)
+      const engineMethod = chain?.length === 2 && chain[0] === 'SZGameKit' ? chain[1]! : null
+      if (
+        engineMethod &&
+        (CAMPAIGN_DECLARATION_METHODS.has(engineMethod) ||
+          CAMPAIGN_NAVIGATION_METHODS.has(engineMethod))
+      ) {
+        const topLevel = declarations.has(node as t.Expression) && t.isCallExpression(node)
+        let value: unknown
+        if (topLevel && CAMPAIGN_DECLARATION_METHODS.has(engineMethod)) {
+          const args = node.arguments
+          const read =
+            args.length === 0
+              ? null
+              : args.length === 1 && t.isExpression(args[0])
+                ? jsonLiteral(args[0], { nodes: compilerLimits.nodes })
+                : STATIC_INVALID
+          value = read === STATIC_INVALID ? undefined : read
+        }
+        engineCalls.push({ method: engineMethod, value, topLevel, location: location(node) })
+      }
       if (chain?.[0] === 'mp') {
         const rules = chain[1] === 'rules',
           name = chain[rules ? 2 : 1]
@@ -284,5 +359,5 @@ export function lowerJavaScript(source: string, path: string): LoweredSource {
         read.node,
         'Uma constante usada nas regras não pode escapar para código local. Use uma cópia separada para a apresentação.',
       )
-  return { calls, sourceMap }
+  return { calls, sourceMap, engineCalls }
 }

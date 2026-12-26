@@ -101,7 +101,7 @@ test('a correção traz o tipo do engano (da escolha e do erro típico do númer
   expect(correcao[5]?.comparacao?.better).toBe(1)
   expect(enganosDoResultado(simulado, correcao)).toEqual([
     'Respondeu outra pergunta: questões 1, 5',
-    'Contou casos de menos ou de mais: questões 2, 6',
+    'Contou de menos ou de mais: questões 2, 6',
     'Em branco: 2. Na correção, cada uma tem o seu caminho.',
   ])
 })

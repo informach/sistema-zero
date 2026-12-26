@@ -5,6 +5,7 @@ import {
   type ActivityPlayerView,
   ActivityPlayerViewSchema,
   type RecordActivityInteractionCommand,
+  type SubmitActivityInteractionsCommand,
 } from '@sistemazero/core/activity-attempts'
 import {
   type ActivityInteractionDefinition,
@@ -744,7 +745,8 @@ type Resposta = {
   support?: ActivityInteractionSupport
 }
 export type Chamada = Readonly<{
-  metodo: 'get' | 'interact' | 'complete' | 'pause' | 'resume'
+  /** `submitAll`: a entrega. Uma linha por questão, todas com o mesmo `operationId`. */
+  metodo: 'get' | 'interact' | 'submitAll' | 'complete' | 'pause' | 'resume'
   action?: 'save' | 'submit'
   stepId?: string
   choiceId?: string | null
@@ -922,60 +924,58 @@ export function tentativaDoSimulado(
     version = 40
   }
 
-  const api = {
-    get: async (_id: string) => {
-      chamadas.push({ metodo: 'get' })
-      conferir('get')
-      return montar()
-    },
-    interact: async (_id: string, command: RecordActivityInteractionCommand) => {
+  /** Grava uma resposta ou a entrega inteira, como o Members: confere todas e só então grava. */
+  function gravar(
+    metodo: 'interact' | 'submitAll',
+    command: RecordActivityInteractionCommand | SubmitActivityInteractionsCommand,
+    itens: readonly SubmitActivityInteractionsCommand['items'][number][],
+  ) {
+    for (const item of itens)
       chamadas.push({
-        metodo: 'interact',
+        metodo,
         action: command.action,
-        stepId: command.stepId,
-        choiceId: command.state.kind === 'choice' ? command.state.choiceId : undefined,
-        ...(command.state.kind === 'numeric' || command.state.kind === 'justification'
-          ? {
-              answer: command.state.answer,
-              ...(command.state.blank ? { blank: true } : {}),
-            }
+        stepId: item.stepId,
+        choiceId: item.state.kind === 'choice' ? item.state.choiceId : undefined,
+        ...(item.state.kind === 'numeric' || item.state.kind === 'justification'
+          ? { answer: item.state.answer, ...(item.state.blank ? { blank: true } : {}) }
           : {}),
-        ...(command.state.kind === 'justification' && command.state.drawing
-          ? { drawing: command.state.drawing.key }
+        ...(item.state.kind === 'justification' && item.state.drawing
+          ? { drawing: item.state.drawing.key }
           : {}),
-        ...(command.state.kind === 'justification' && command.state.voice
-          ? { voice: command.state.voice.key }
+        ...(item.state.kind === 'justification' && item.state.voice
+          ? { voice: item.state.voice.key }
           : {}),
-        ...(command.state.kind === 'justification' && command.state.parts
-          ? { parts: command.state.parts }
+        ...(item.state.kind === 'justification' && item.state.parts
+          ? { parts: item.state.parts }
           : {}),
-        ...(command.state.kind === 'justification' && command.state.selfGrade !== undefined
-          ? { selfGrade: command.state.selfGrade }
+        ...(item.state.kind === 'justification' && item.state.selfGrade !== undefined
+          ? { selfGrade: item.state.selfGrade }
           : {}),
         operationId: command.operationId,
-        ...(command.support ? { support: command.support } : {}),
+        ...(item.support ? { support: item.support } : {}),
       })
-      conferir('interact')
-      const pedido = JSON.stringify({ ...command, operationId: undefined })
-      const recibo = operacoes.get(command.operationId)
-      if (recibo !== undefined) {
-        if (recibo !== pedido)
-          throw new ActivityRequestError(409, 'OPERATION_REUSED', 'A operação já tem outro pedido.')
-        return montar()
-      }
-      conferir('interact', command.expectedVersion)
-      if (state === 'completed' || state === 'paused')
-        throw new ActivityRequestError(409, 'ATTEMPT_NOT_OPEN', 'A tentativa não está aberta.')
-      const definicao = definicoes.get(command.stepId)
+    conferir(metodo)
+    const pedido = JSON.stringify({ ...command, operationId: undefined })
+    const recibo = operacoes.get(command.operationId)
+    if (recibo !== undefined) {
+      if (recibo !== pedido)
+        throw new ActivityRequestError(409, 'OPERATION_REUSED', 'A operação já tem outro pedido.')
+      return montar()
+    }
+    conferir(metodo, command.expectedVersion)
+    if (state === 'completed' || state === 'paused')
+      throw new ActivityRequestError(409, 'ATTEMPT_NOT_OPEN', 'A tentativa não está aberta.')
+    const novas = itens.map((item) => {
+      const definicao = definicoes.get(item.stepId)
+      const estado = item.state
       if (
         !definicao ||
-        (command.state.kind !== 'choice' &&
-          command.state.kind !== 'numeric' &&
-          command.state.kind !== 'justification') ||
-        command.state.kind !== definicao.kind
+        (estado.kind !== 'choice' &&
+          estado.kind !== 'numeric' &&
+          estado.kind !== 'justification') ||
+        estado.kind !== definicao.kind
       )
         throw new ActivityRequestError(400, 'INVALID', 'Resposta inválida.')
-      const estado = command.state
       // As partes do item c: a resposta é a junção com os rótulos da questão (como o servidor).
       if (
         estado.kind === 'justification' &&
@@ -989,26 +989,41 @@ export function tentativaDoSimulado(
           'A resposta precisa juntar as três partes do argumento.',
         )
       // O apoio junta com o anterior como o Members faz (o aparelho manda o acumulado: fica o maior).
-      const anterior = respostas.get(command.stepId)
-      const apoio = mergeActivityInteractionSupport(command, anterior)
-      respostas.set(command.stepId, {
-        state: estado,
-        submitted: command.action === 'submit',
-        recordedAt: relogio(),
-        withSupport: apoio.withSupport,
-        ...(apoio.support ? { support: apoio.support } : {}),
-      })
-      operacoes.set(command.operationId, pedido)
-      state = 'in_progress'
-      version++
-      if (falhasDepois.delete('interact'))
-        throw new ActivityRequestError(
-          0,
-          'NETWORK',
-          'Sem conexão. Seu trabalho continua aqui; tente de novo.',
-        )
+      const apoio = mergeActivityInteractionSupport(item, respostas.get(item.stepId))
+      return {
+        stepId: item.stepId,
+        resposta: {
+          state: estado,
+          submitted: command.action === 'submit',
+          recordedAt: relogio(),
+          withSupport: apoio.withSupport,
+          ...(apoio.support ? { support: apoio.support } : {}),
+        },
+      }
+    })
+    for (const { stepId, resposta } of novas) respostas.set(stepId, resposta)
+    operacoes.set(command.operationId, pedido)
+    state = 'in_progress'
+    version++
+    if (falhasDepois.delete(metodo))
+      throw new ActivityRequestError(
+        0,
+        'NETWORK',
+        'Sem conexão. Seu trabalho continua aqui; tente de novo.',
+      )
+    return montar()
+  }
+
+  const api = {
+    get: async (_id: string) => {
+      chamadas.push({ metodo: 'get' })
+      conferir('get')
       return montar()
     },
+    interact: async (_id: string, command: RecordActivityInteractionCommand) =>
+      gravar('interact', command, [command]),
+    submitAll: async (_id: string, command: SubmitActivityInteractionsCommand) =>
+      gravar('submitAll', command, command.items),
     complete: async (_id: string, expectedVersion: number) => {
       chamadas.push({ metodo: 'complete' })
       conferir('complete', expectedVersion)
@@ -1035,12 +1050,17 @@ export function tentativaDoSimulado(
   }
   return {
     api,
+    /** O corpo de `/interactions` como a rota o recebe: uma resposta ou a entrega (`items`). */
+    interactions: (id: string, body: unknown) =>
+      body && typeof body === 'object' && 'items' in body
+        ? api.submitAll(id, body as SubmitActivityInteractionsCommand)
+        : api.interact(id, body as RecordActivityInteractionCommand),
     view: montar,
     chamadas,
     /** A próxima chamada deste método cai (sem conexão), uma vez. */
     falhar: (metodo: Chamada['metodo']) => falhas.add(metodo),
     /** A próxima resposta deste método se perde depois de gravada (só `interact`), uma vez. */
-    falharDepois: (metodo: 'interact') => falhasDepois.add(metodo),
+    falharDepois: (metodo: 'interact' | 'submitAll') => falhasDepois.add(metodo),
     /** O apoio que o "servidor" guardou em cada questão (na ordem das questões). */
     apoios: () => content.steps.map((step) => respostas.get(step.id)?.support),
     attemptId,

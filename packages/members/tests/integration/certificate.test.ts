@@ -392,7 +392,7 @@ describe('Certificado — elegibilidade, emissão idempotente e validação', ()
     expect(replay.status).toBe(200)
     expect((await readJson(replay)).certificate.id).toBe(saved.certificate.id)
   })
-  test('aula com certificado e vídeo só conclui após emissão, 90% do vídeo e botão final', async () => {
+  test('aula com certificado e vídeo só conclui após emissão, 95% do vídeo e botão final', async () => {
     const { app, courses, entitlements, progress, learningRepository } = buildApp()
     const { slug, courseId, moduleId, lessonIds } = seedSampleCourse(courses)
     grantLifetime(entitlements, { userId: USER, courseRef: slug })
@@ -452,16 +452,16 @@ describe('Certificado — elegibilidade, emissão idempotente e validação', ()
     expect(
       (await detail()).sectionProgress.sections.map((s: { status: string }) => s.status),
     ).toEqual(['available', 'locked'])
-    expect((await watch(90)).status).not.toBe(200)
+    expect((await watch(95)).status).not.toBe(200)
     expect((await issue(app, lessonId, blockId)).status).toBe(200)
     expect(await progress.listCompletedLessonIds(USER, courseId)).not.toContain(lessonId)
     expect(
       (await detail()).sectionProgress.sections.map((s: { status: string }) => s.status),
     ).toEqual(['completed', 'available'])
-    expect((await watch(89)).status).toBe(200)
+    expect((await watch(94)).status).toBe(200)
     expect((await detail()).sectionProgress.completed).toBe(1)
     expect((await complete(app, lessonId)).status).not.toBe(200)
-    expect((await watch(90)).status).toBe(200)
+    expect((await watch(95)).status).toBe(200)
     expect((await detail()).sectionProgress.completed).toBe(2)
     expect(await progress.listCompletedLessonIds(USER, courseId)).not.toContain(lessonId)
     const finished = await complete(app, lessonId)

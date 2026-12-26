@@ -1,15 +1,20 @@
 import { describe, expect, test } from 'bun:test'
 import { CAMPAIGN_PHYSICS } from '../../game-2d-advanced/campaignPhysics'
+import { gameKitRuntime } from '../../game-2d-advanced/runtime'
 import { qualifiedKernel } from '../simulator/__tests__/kernel'
 import { roomConfig } from '../simulator/__tests__/scenarios'
 import { createLocalRoom } from '../simulator/controller'
 import type { LocalRoomController } from '../simulator/types'
 import { ADVANCED_LAYOUT, compileAdvancedRules } from './__fixtures__/game2dAdvanced/rules'
 import {
+  CAMPAIGN_FIXED_HZ,
   CAMPAIGN_KERNEL_DIFFERENCES,
+  CAMPAIGN_TERMINAL_FALL_PX,
+  campaignJumpApexPx,
   campaignKernelPhysics,
   GAME_2D_ADVANCED_KERNEL_PHYSICS,
   GAME_2D_ADVANCED_PIXELS_PER_UNIT,
+  KERNEL_INTEGRATION_HZ,
 } from './game2dAdvancedPhysics'
 
 const physics = GAME_2D_ADVANCED_KERNEL_PHYSICS
@@ -18,12 +23,28 @@ describe('física da campanha mapeada para o kernel', () => {
   test('as fórmulas partem da fonte canônica do motor', () => {
     const px = GAME_2D_ADVANCED_PIXELS_PER_UNIT
     expect(px).toBe(16)
-    expect(physics.hero.jumpSpeed).toBe(CAMPAIGN_PHYSICS.pulo / px)
+    // O impulso compensa os dois integradores (a campanha a 60 Hz, o kernel a 240 Hz): as duas
+    // parábolas do pulo ficam iguais (ver `campaignKernelPhysics`).
+    expect(physics.hero.jumpSpeed).toBe(
+      (CAMPAIGN_PHYSICS.pulo +
+        (CAMPAIGN_PHYSICS.gravidade * (1 / CAMPAIGN_FIXED_HZ + 1 / KERNEL_INTEGRATION_HZ)) / 2) /
+        px,
+    )
     expect(physics.hero.moveSpeed).toBe(CAMPAIGN_PHYSICS.andar / px)
     expect(physics.hero.gravityScale * 9.81).toBeCloseTo(CAMPAIGN_PHYSICS.gravidade / px, 10)
-    // A altura que a campanha promete: v²/2g = 205²/(2·520) px ≈ 2,53 tiles.
-    expect(physics.jumpHeight * px).toBeCloseTo(
-      (CAMPAIGN_PHYSICS.pulo * CAMPAIGN_PHYSICS.pulo) / (2 * CAMPAIGN_PHYSICS.gravidade),
+    // A altura que a campanha mostra é a do integrador discreto a 60 Hz: um pouco acima de
+    // v²/2g = 205²/(2·520) px ≈ 40,4 px, porque o passo do pulo anda o impulso inteiro.
+    const continuous =
+      (CAMPAIGN_PHYSICS.pulo * CAMPAIGN_PHYSICS.pulo) / (2 * CAMPAIGN_PHYSICS.gravidade)
+    expect(physics.jumpHeight * px).toBe(campaignJumpApexPx())
+    expect(campaignJumpApexPx()).toBeGreaterThan(continuous)
+    expect(campaignJumpApexPx() - continuous).toBeLessThan(
+      CAMPAIGN_PHYSICS.pulo / CAMPAIGN_FIXED_HZ,
+    )
+    // O teto de queda é o do motor: o número aqui é o mesmo do texto do runtime.
+    expect(gameKitRuntime).toContain(`var TERMINAL_FALL = ${CAMPAIGN_TERMINAL_FALL_PX};`)
+    expect(physics.hero.maxSpeed * px).toBeCloseTo(
+      Math.hypot(CAMPAIGN_TERMINAL_FALL_PX, CAMPAIGN_PHYSICS.andar),
       10,
     )
     // Plataforma do catálogo: alcance de 64 px; velocidade média do seno, que mantém o período
@@ -62,8 +83,11 @@ describe('física da campanha mapeada para o kernel', () => {
       }
       const measured = apex - ground
       console.log(JSON.stringify({ alturaMedida: measured, alturaDaCampanha: physics.jumpHeight }))
-      // O passo fixo do kernel (2 × 1/60 s por tick) fica até 0,1 tile abaixo da conta contínua.
-      expect(Math.abs(measured - physics.jumpHeight)).toBeLessThan(0.1)
+      // Os dois integradores andam a 60 Hz e o impulso compensa a ordem: o ápice do kernel é o da
+      // campanha a menos de um pixel (o kernel é lido a 30 Hz, perto do ápice a subida é ~0).
+      expect(Math.abs(measured - physics.jumpHeight)).toBeLessThan(
+        1 / GAME_2D_ADVANCED_PIXELS_PER_UNIT,
+      )
       expect(hero(room).position[1]).toBeCloseTo(ground, 2) // voltou ao chão
 
       // Andar: com a tecla segurada (entrada a cada tick), a velocidade é a da campanha.

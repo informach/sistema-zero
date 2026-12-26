@@ -112,7 +112,7 @@ describe('legacy lessons with two sections', () => {
   test.each([
     true,
     false,
-  ])('90% of played intervals unlocks a video-only section, backfill=%s', async (backfill) => {
+  ])('95% of played intervals unlocks a video-only section, backfill=%s', async (backfill) => {
     const ctx = setup(false, backfill)
     expect((await ctx.read()).sections).toHaveLength(2)
     expect((await ctx.read()).blocks.map((b) => b.id)).toEqual([ctx.videoId])
@@ -123,7 +123,7 @@ describe('legacy lessons with two sections', () => {
     ).toBe(423)
     expect((await ctx.watch(['0:45', '90:100'])).status).toBe(200)
     expect((await ctx.read()).sectionProgress?.completed).toBe(0)
-    expect((await ctx.watch(['45:89'])).status).toBe(200)
+    expect((await ctx.watch(['45:85'])).status).toBe(200)
     expect((await ctx.read()).sectionProgress?.completed).toBe(1)
     expect((await ctx.request(`/lessons/${ctx.lessonId}/complete`, 'POST')).status).toBe(409)
     expect((await ctx.quiz()).status).toBe(200)

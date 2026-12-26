@@ -233,7 +233,8 @@ function flowers(x, y) {
 
 const root = document.querySelector('main'),
   modal = document.querySelector('dialog')
-const { games, label, names, profile, themes, allDone, prompts, mapVoice, cues } = roteiro
+// `roteiro.label` é a etiqueta do mapa ("Computação · 1 de 3"); os nomes das figuras são `figuras`.
+const { games, figuras: label, names, themes, allDone, prompts, mapVoice, cues } = roteiro
 const data = {
   stars: [...initial.stars],
   last: initial.last,
@@ -330,7 +331,7 @@ function logo() {
 }
 
 function topBar(n) {
-  return `<header>${back()}<h1 class="subject"><i>${id + 1}</i><span><small>${profile}</small>${game().t}</span></h1><div class="space"></div>${n == null ? '' : stars(n, !state.correct)}${adult()}${sound()}</header>`
+  return `<header>${back()}<h1 class="subject"><i>${id + 1}</i><span><small>${roteiro.title}</small>${game().t}</span></h1><div class="space"></div>${n == null ? '' : stars(n, !state.correct)}${adult()}${sound()}</header>`
 }
 function enter(i) {
   stopVoice()

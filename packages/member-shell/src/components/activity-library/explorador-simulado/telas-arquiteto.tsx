@@ -5,6 +5,7 @@ import type { CSSProperties, ReactNode, Ref } from 'react'
 import { FONTE_BALOO, FONTE_NUNITO } from '../games/explorador/m1-pecas'
 import type { MidiaDaExplicacao } from './midia-da-explicacao'
 import {
+  alternativasCompridas,
   type Correcao,
   NOTAS_DO_ITEM,
   type NotaDoItem,
@@ -486,6 +487,7 @@ export function TelaQuestaoDoArquiteto({
   estreita?: boolean
 }>) {
   const n = questao.enunciado.length
+  const compridas = alternativasCompridas(questao)
   const topo = (
     <>
       <span style={rotuloDaTela(retrato)}>{rotuloDaQuestao}</span>
@@ -568,7 +570,7 @@ export function TelaQuestaoDoArquiteto({
                 style={{
                   fontFamily: FONTE_BALOO,
                   fontWeight: 800,
-                  fontSize: retrato ? 19 : a.label.length > 22 ? 18 : 22,
+                  fontSize: retrato ? 19 : compridas ? 18 : 22,
                   lineHeight: 1.1,
                   color: C.tinta,
                   textDecoration: riscada ? 'line-through' : 'none',

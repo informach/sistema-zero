@@ -216,6 +216,45 @@ export type RecordActivityInteractionCommand = z.infer<
   typeof RecordActivityInteractionCommandSchema
 >
 
+/** Quantas respostas cabem numa entrega (a prova mais longa tem 30 questões). */
+export const ACTIVITY_SUBMISSION_ITEMS_MAX = 60
+/**
+ * A entrega da prova: várias respostas num pedido só, pela mesma rota do `interactions` e com UMA
+ * operação e UMA versão. O servidor grava todas ou nenhuma. Uma a uma, 25 questões levavam 25
+ * idas ao servidor (uns 15 segundos na tela) e quase metade do limite de 60 por minuto.
+ */
+export const SubmitActivityInteractionsCommandSchema = z
+  .strictObject({
+    operationId,
+    expectedVersion: VersionSchema,
+    action: z.literal('submit'),
+    items: z
+      .array(
+        z.strictObject({
+          stepId: IdentityUuidSchema,
+          state: ActivityInteractionStateSchema,
+          withSupport: z.boolean(),
+          support: ActivityInteractionSupportSchema.optional(),
+        }),
+      )
+      .min(1)
+      .max(ACTIVITY_SUBMISSION_ITEMS_MAX),
+  })
+  .refine(
+    (command) => new Set(command.items.map((item) => item.stepId)).size === command.items.length,
+    'Cada questão entra uma vez só na entrega.',
+  )
+  .refine(
+    (command) =>
+      new TextEncoder().encode(JSON.stringify(command)).byteLength <=
+      ACTIVITY_INTERACTION_REQUEST_MAX_BYTES,
+    'A entrega ultrapassa o limite de tamanho permitido.',
+  )
+  .readonly()
+export type SubmitActivityInteractionsCommand = z.infer<
+  typeof SubmitActivityInteractionsCommandSchema
+>
+
 export const ActivityInteractionViewSchema = z
   .strictObject({
     stepId: IdentityUuidSchema,

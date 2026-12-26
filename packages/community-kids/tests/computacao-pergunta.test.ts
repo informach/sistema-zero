@@ -17,10 +17,35 @@ function perguntaDe(t: Tela) {
   caixa.querySelector('[role="status"]')?.remove()
   return caixa.textContent ?? ''
 }
+/** Um nome que faltou aparece como "undefined" no que a criança lê ou no que o leitor de tela diz. */
+const semNome = (t: Tela) => {
+  const main = t.page.querySelector('main')
+  const rotulos = [...(main?.querySelectorAll('[aria-label]') ?? [])].map((e) =>
+    e.getAttribute('aria-label'),
+  )
+  return /\bundefined\b|\bNaN\b|\[object /.test([main?.textContent, ...rotulos].join(' | '))
+}
 const zona = '.arena,.playground,.stage,.board,.scene,.inner'
 const comando = (b: HTMLElement) => b.dataset.go ?? b.dataset.action ?? ''
 const fora =
   /^(lab|inspect|adult|journal|map|exit|fonte|hint|exemplo|reset|listen|repeat|check|hear|play|playVoice|compose|headline|review|download)\b/
+
+for (const nivel of NIVEIS)
+  test(`faisca ${nivel}: toda figura do "Veja como joga" tem nome`, async () => {
+    const t = abrirTela('faisca', nivel, {})
+    for (let g = 0; g < t.roteiro.games.length; g++) {
+      t.botao(`open:${g}`)?.click()
+      await t.esperar()
+      const figuras = t.page.querySelector('.intro .roundList')?.children[0]?.textContent
+      expect({ jogo: g + 1, figuras: !!figuras, semNome: semNome(t) }).toEqual({
+        jogo: g + 1,
+        figuras: true,
+        semNome: false,
+      })
+      t.botao('map')?.click()
+      await t.esperar()
+    }
+  }, 30_000)
 
 for (const faixa of FAIXAS)
   for (const nivel of NIVEIS)
@@ -35,6 +60,7 @@ for (const faixa of FAIXAS)
           const pergunta = perguntaDe(t)
           if (!pergunta) defeito('sem pergunta no balão')
           const conferir = (passo: string) => {
+            if (semNome(t)) defeito('texto sem nome (undefined): ' + passo)
             if (!perguntaDe(t).includes(pergunta)) defeito('a pergunta sumiu: ' + passo)
           }
           const ouvir = () => {

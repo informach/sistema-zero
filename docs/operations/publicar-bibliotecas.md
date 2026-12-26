@@ -19,7 +19,8 @@ leva só as telas: **texto e questão novos aparecem depois de importar e public
 São milhares de atividades, e o gateway aceita 20 publicações por minuto: conte umas 3 horas e meia para
 4 mil. O roteiro já segura o ritmo (`comRitmo`). Numa aba em segundo plano o Chrome atrasa os relógios:
 deixe a aba à vista ou, melhor, use `publicar-bibliotecas.mjs`, na mesma pasta: ele roda no Node, abre uma
-aba só dele no Chrome já logado (com porta de depuração) e pode parar e recomeçar.
+aba só dele no Chrome já logado (com porta de depuração) e pode parar e recomeçar. Se o Chrome
+descartar essa aba por falta de memória, ele abre outra e repete o mesmo pedido.
 
 No fim, rode `node docs/aulas-interativas-tecnico/qa/recibo-das-bibliotecas.mjs lista.json`: ele só lê o
 Admin, confere se cada atividade dos arquivos está publicada com o título certo e se nenhuma que saiu
@@ -44,6 +45,11 @@ Passos do agente:
    `publicarTudo({ manifestos, resumo: { geral, criterio }, conta: window.conta = {} })`.
 4. Acompanhar `window.conta`: `fase`, `partes`, `itens`, `publicada`, `igual` e `falhas`.
 5. Resolver as falhas e chamar de novo. O que já está publicado com o mesmo conteúdo é pulado.
+
+Se a atividade mudar enquanto aguarda na fila, o roteiro registra a falha em `conta.falhas` e
+continua as demais. Compare a edição do Admin com o arquivo antes de repetir a importação.
+A conferência usa a versão do rascunho prevista na importação. Também vale quando o arquivo não
+mudou desde a última importação.
 
 O `resumo` diz a verdade sobre a conferência: quem revisou, quando, e que não houve teste com
 crianças. Conflito não se resolve no escuro: alguém editou a atividade no Admin, e é preciso olhar.
