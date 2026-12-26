@@ -529,6 +529,10 @@ function fit() {
 }
 window.addEventListener('resize', fit)
 
+/** No celular o botão do pé responde num balão que ficou lá em cima. */
+function mostrarBalao() {
+  root.querySelector('.kz-balao__caixa')?.scrollIntoView({ block: 'nearest' })
+}
 function tell(t, kind = 'tip', mark = '') {
   say = t
   tone = kind
@@ -724,11 +728,15 @@ function act(cmd) {
   if (k === 'hint' || k === 'exemplo') {
     s.helped = true
     persist()
-    return tell(k === 'hint' ? nivel.dica() : exemplo(), 'tip', bad)
+    tell(k === 'hint' ? nivel.dica() : exemplo(), 'tip', bad)
+    return mostrarBalao()
   }
   if (k === 'check') {
     aviso = null
-    if (!ready()) return tell(falta(), 'info')
+    if (!ready()) {
+      tell(falta(), 'info')
+      return mostrarBalao()
+    }
     delete s.feedback
     return check()
   }
