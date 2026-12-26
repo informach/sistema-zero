@@ -6,7 +6,7 @@ Fala completa e Na tela: [roteiro da aula](../aulas/23-repartir-metade-e-dobro.r
 
 ## Clipe video-23-ideia · O mesmo tanto para cada um
 
-Duração estimada: 59 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança · Cenário: `sala-mesa` · Figurino: Helena `helena-aula`, Debinha criança `debinha-casa`
+Duração estimada: 62 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança · Cenário: `sala-mesa` · Figurino: Helena `helena-aula`, Debinha criança `debinha-casa`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -26,7 +26,7 @@ Duração estimada: 59 s (pela fala, com as pausas) · Elenco: Helena, Debinha c
 
 ## Clipe video-23-aplicar · Metade, dobro e triplo
 
-Duração estimada: 59 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Zappy · Cenário: `sala-tapete` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`
+Duração estimada: 61 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Zappy · Cenário: `sala-tapete` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |

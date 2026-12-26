@@ -15,7 +15,7 @@ Fonte de produção. Depois dos três vídeos, a criança participa da seção F
 ```text
 [upbeat, welcoming voice] A avó de Debinha usou fichas de dois jeitos. No primeiro, ela emprestou dez fichas para a fábrica de bicicletas comprar uma máquina. Olha a seta: as fichas saem da avó e chegam à fábrica. Quem combinou devolver? A fábrica! Foi ela que pegou emprestado. O papel desse empréstimo para uma empresa se chama debênture.
 
-[engaging, energetic, conversational voice] O segundo jeito é diferente. A fábrica também foi dividida em pedacinhos, como uma pizza em fatias, e a avó comprou uma fatia. Aqui ninguém combinou devolver. A avó ficou com um pedacinho da fábrica.
+[engaging, energetic, conversational voice] O segundo jeito é diferente. A fábrica também foi dividida em pedacinhos, como uma pizza em fatias, e a avó comprou uma fatia. Aqui ninguém combinou devolver. A avó ficou com um pedacinho da fábrica. Esse pedacinho tem nome. É uma ação!
 
 [thoughtful] Se a fábrica vai bem, esse pedacinho pode valer mais. Se ela vai mal, pode valer menos. Então a diferença é esta: na debênture, a empresa precisa devolver, e quem compra um pedacinho vira um dos donos.
 ```
@@ -31,11 +31,11 @@ Fonte de produção. Depois dos três vídeos, a criança participa da seção F
 **Fala para ElevenLabs:**
 
 ```text
-[curious] Na debênture, quem devolve é a empresa. Na poupança e no CDB, é o banco. Mas o que acontece se um banco fechar e não conseguir devolver? Para isso existe uma proteção chamada FGC. Ela funciona como um escudo: se o banco não consegue, o escudo devolve o dinheiro guardado, até um limite.
+[curious] Na debênture, quem devolve é a empresa. Na poupança e no CDB, é o banco. Mas o que acontece se um banco fechar e não conseguir devolver? Para isso existe uma proteção chamada FGC. Ela funciona como um escudo: se um banco que participa fechar de vez, esse escudo pode devolver o dinheiro protegido, até um limite.
 
 [engaging, energetic, conversational voice] Só que esse escudo não protege tudo, e a regra diz o que fica dentro e o que fica fora. É como o capacete da bicicleta: ele protege a cabeça, mas não protege o joelho. Quem anda de bicicleta sabe disso e põe também a joelheira.
 
-[upbeat, encouraging voice] Por isso, antes de guardar, faça a pergunta: isto está na regra do FGC? A poupança e o CDB estão, até o limite. A debênture e a ação ficam de fora.
+[upbeat, encouraging voice] Por isso, antes de guardar, faça a pergunta: isto está na regra do FGC? A poupança e o CDB estão na regra do nosso banco, até o limite. A debênture e a ação ficam de fora.
 ```
 
 ## Parte 3. O escudo das cooperativas
@@ -49,9 +49,9 @@ Fonte de produção. Depois dos três vídeos, a criança participa da seção F
 **Fala para ElevenLabs:**
 
 ```text
-[upbeat, welcoming voice] A avó de Dedé guarda o dinheiro num lugar que parece um banco, mas tem outro nome: cooperativa de crédito. Lá, os donos são as próprias pessoas que guardam dinheiro. É como um clube: quem entra também é um pouco dono.
+[upbeat, welcoming voice] A avó de Dedé guarda o dinheiro num lugar que parece um banco, mas tem outro nome: cooperativa de crédito. Lá, os donos são os associados, as pessoas que fazem parte da cooperativa. É como um clube: quem entra também é um pouco dono.
 
-[curious] E se a cooperativa fechar e não conseguir devolver? Ela tem um escudo só dela, que se chama FGCoop. O FGC cuida dos bancos, e o FGCoop cuida das cooperativas de crédito. Os dois têm regra e têm limite. Escute o fim do nome, FGCoop. Ele lembra o começo de qual palavra? Cooperativa!
+[curious] E se a cooperativa fechar e não conseguir devolver? Ela tem um escudo só dela, que se chama FGCoop. O FGC cuida dos bancos que participam, e o FGCoop cuida das cooperativas de crédito que participam. Os dois têm regra e têm limite. Olhe e escute o fim do nome. FGCoop. Coop. Ele lembra o começo de qual palavra? Cooperativa!
 
-[engaging, energetic, conversational voice] Agora é a sua vez! Separe o empréstimo do pedacinho da empresa, use a regra do FGC e descubra qual escudo cuida de cada lugar.
+[engaging, energetic, conversational voice] Agora é a sua vez! Toque num cartão e depois no grupo dele. Primeiro, separe o empréstimo do pedacinho da empresa. Depois, veja o que tem o escudo do FGC. E no último desafio, escolha o escudo certo ou o grupo sem escudo. Quando separar os cartões de cada desafio, toque em Conferir.
 ```

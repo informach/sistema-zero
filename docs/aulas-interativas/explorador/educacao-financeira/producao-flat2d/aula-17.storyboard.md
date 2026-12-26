@@ -5,7 +5,7 @@
 A fala vem de `roteiros/curso.json` e não é reescrita aqui. Cada âncora é um trecho exato da fala; o tempo vem do áudio gerado. Texto na cena só em números, letras de loja e rótulos curtos (no mínimo 56 px, até seis palavras); a fala explica.
 
 ## Clipe olitef-explorador-fundamentos-a17-p01 · Ação: um pedacinho da empresa
-Duração estimada: 60 s (pela fala, com 3 s de pausas) · Elenco: Helena, Debinha criança · Cenário: sorveteria da Vila e a bifurcação dos dois caminhos
+Duração estimada: 64 s (pela fala, com 3 s de pausas) · Elenco: Helena, Debinha criança · Cenário: sorveteria da Vila e a bifurcação dos dois caminhos
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -18,7 +18,7 @@ Duração estimada: 60 s (pela fala, com 3 s de pausas) · Elenco: Helena, Debin
 | 7 | “Se vem o frio” | comparação | Caminho de baixo: casacos e cachecóis, a sorveteria vazia e oito fichas. | sem personagem no quadro | caminho de cima | pode cair |
 | 8 | “Em qual dos dois caminhos o preço caiu?” | comparação | Os dois caminhos parados, com o mesmo destaque. **Pausa de 3 s.** | Helena `escuta`, expressão `curiosa`; Debinha `pensar` | tudo | participação: escolher |
 | 9 | “No caminho do frio!” | comparação | As oito fichas ficam lado a lado com as dez, por pares; as duas sem par ganham contorno. | Helena `apontar-d`, expressão `satisfeita` | caminho de cima | conferir |
-| 10 | “ninguém sabe antes qual caminho vem” | comparação | Um ponto de interrogação no céu; os dois caminhos piscam juntos, com o mesmo destaque. | Helena `pensar`, expressão `duvida`; Debinha `pensar` | caminhos | incerteza |
+| 10 | “o frio não decide o preço” | comparação | Um ponto de interrogação no céu; os dois caminhos piscam juntos, com o mesmo destaque. | Helena `pensar`, expressão `duvida`; Debinha `pensar` | caminhos | incerteza |
 | 11 | “Por isso a ação é renda variável” | comparação | As palavras renda variável aparecem entre os dois caminhos. | Helena `apontar-d`, expressão `atencao` | caminhos | nomear |
 | 12 | “ninguém pode prometer que vai dar certo” | conjunto | Debinha guarda o pedacinho no bolso e olha a sorveteria. | Debinha `pensar`, expressão `atencao`; Helena `apresentar`, expressão `atencao` | bifurcação | guardar a ideia |
 
@@ -31,7 +31,7 @@ Duração estimada: 60 s (pela fala, com 3 s de pausas) · Elenco: Helena, Debin
 **Acervo usado:** elenco `helena`, `debinha-crianca`; cenário `sorveteria`; objetos `meme-pizza`, `fachada-quebra-cabeca`, `ficha`, `bifurcacao`, `sol`, `casacos`, `interrogacao`, `figurantes-fila`. O que ainda falta desenhar está no [README](README.md).
 
 ## Clipe olitef-explorador-fundamentos-a17-p02 · Dividendo: uma parte do lucro
-Duração estimada: 64 s (pela fala, com 3 s de pausas) · Elenco: Helena, Debinha criança · Cenário: sorveteria da Vila e a bifurcação dos dois caminhos
+Duração estimada: 77 s (pela fala, com 3 s de pausas) · Elenco: Helena, Debinha criança · Cenário: sorveteria da Vila e a bifurcação dos dois caminhos
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -45,12 +45,12 @@ Duração estimada: 64 s (pela fala, com 3 s de pausas) · Elenco: Helena, Debin
 | 8 | “Será que dá para ter certeza?” | conjunto | Um calendário com os próximos meses vazios. **Pausa de 3 s.** | Helena `escuta`, expressão `curiosa`; Debinha `pensar` | tudo | participação: duvidar |
 | 9 | “Não dá!” | conjunto | Um ponto de interrogação aparece em cada mês do calendário. | Helena `apresentar`, expressão `atencao`; Debinha `surpresa` | sorveteria | conferir |
 | 10 | “No inverno, a sorveteria pode vender pouco” | conjunto | Inverno: casacos, balcão vazio e o lugar do dividendo sem ficha. | Debinha de casaco, expressão `atencao` | fachada | quando não vem |
-| 11 | “Agora é a sua vez!” | comparação | O verão e o inverno lado a lado, cobertos, com a seta de avançar. | Helena `apresentar`, expressão `satisfeita`, olhando para a câmera | tudo | passar a vez |
+| 11 | “Agora é a sua vez!” | comparação | O quadro do preço com o botão Depois. Revele os dois números e compare com 10. Depois mostre o botão Inverno no segundo quadro e acompanhe a linha do dividendo. | Helena `apresentar`, expressão `satisfeita`, olhando para a câmera | tudo | passar a vez |
 
 **Voz da Debinha:** “Vou ganhar uma ficha todo mês!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dela entra no lugar.
 
 **Pausas de participação:** 1, somando 3 s. Nelas ninguém fala e nada se revela antes do fim; Helena fica em escuta, com a boca em repouso.
 
-**Último quadro:** O verão e o inverno lado a lado, cobertos, com a seta de avançar.
+**Último quadro:** O quadro do preço com o botão Depois. Revele os dois números e compare com 10. Depois mostre o botão Inverno no segundo quadro e acompanhe a linha do dividendo.
 
 **Acervo usado:** elenco `helena`, `debinha-crianca`; cenário `sorveteria`; objetos `bifurcacao`, `ficha`, `contas-da-loja`, `maquina-sorvete`, `pedacinhos-lojas`, `casacos`, `sol`. O que ainda falta desenhar está no [README](README.md).

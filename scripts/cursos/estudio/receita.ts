@@ -846,7 +846,7 @@ export function prepare(e: Entry, r: Recipe, out: string, draft: boolean) {
       for (const cue of obj.pulsar) {
         const t = time(cue)
         if (t - 0.12 < start || t + 0.32 > end) throw Error('Pulso fora da cena')
-        check(t - 0.12, t + 0.32, obj.id)
+        check(t - 0.12, t + 0.32, obj.id, junto)
         api.key(node, 'y', [
           [t - 0.12, 0],
           [t, -24],

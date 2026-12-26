@@ -1,0 +1,35 @@
+import { expect, test } from '@playwright/test'
+
+test.use({ viewport: { width: 390, height: 844 }, hasTouch: true })
+test('Pulos do sapo e figuras que se repetem', async ({ page }, info) => {
+  await page.goto('/faca-voce?manifesto=explorador/matematica-olimpica/2')
+  const btn = (name: string) => page.getByRole('button', { name, exact: true })
+  const tap = (name: string) => btn(name).tap()
+  const foto = async (nome: string) =>
+    page.screenshot({ path: info.outputPath(`${nome}.png`), animations: 'disabled' })
+  await expect(btn('Pular mais 3')).toBeVisible()
+  await foto('inicio')
+  expect((await btn('Pular mais 3').boundingBox())?.height).toBeGreaterThanOrEqual(44)
+  for (const n of [8, 11, 14]) {
+    await tap('Pular mais 3')
+    await expect(page.getByRole('button', { name: new RegExp(`Sapo no ${n}\\.`) })).toBeVisible()
+  }
+  await expect(page.locator('.fg-salto-na-reta')).toHaveCount(1)
+  await foto('pulos')
+  await tap('17')
+  await tap('14')
+  await tap('Agora outro caso')
+  await tap('Posição 4: estrela')
+  await tap('Posição 1: estrela')
+  await tap('Posição 2: círculo')
+  await tap('Posição 3: quadrado')
+  await expect(btn('quadrado')).toBeVisible()
+  await expect(page.getByText('27', { exact: true })).toBeVisible()
+  expect((await btn('Posição 1: estrela').boundingBox())?.width).toBeGreaterThanOrEqual(44)
+  await foto('fila')
+  await page.setViewportSize({ width: 1280, height: 850 })
+  await foto('larga')
+  await tap('círculo')
+  await tap('quadrado')
+  await expect(page.getByText(/O 30 fecha um bloco/).first()).toBeVisible()
+})

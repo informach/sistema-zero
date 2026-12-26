@@ -5,7 +5,7 @@
 A fala vem de `roteiros/curso.json` e não é reescrita aqui. Cada âncora é um trecho exato da fala; o tempo vem do áudio gerado. Texto na cena só em números, letras de loja e rótulos curtos (no mínimo 56 px, até seis palavras); a fala explica.
 
 ## Clipe olitef-explorador-fundamentos-a12-p01 · Três bilhetes
-Duração estimada: 67 s (pela fala, com 3 s de pausas) · Elenco: Helena, Debinha criança · Cenário: quadra da Vila e mesa com os três bilhetes
+Duração estimada: 77 s (pela fala, com 3 s de pausas) · Elenco: Helena, Debinha criança · Cenário: quadra da Vila e mesa com os três bilhetes
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -30,7 +30,7 @@ Duração estimada: 67 s (pela fala, com 3 s de pausas) · Elenco: Helena, Debin
 **Acervo usado:** elenco `helena`, `debinha-crianca`; cenário `quadra-bilhetes`; objetos `bola`, `bilhete`, `ficha`, `cadeado`, `ponteiro`, `figurantes-time`, `figurantes-adultos`. O que ainda falta desenhar está no [README](README.md).
 
 ## Clipe olitef-explorador-fundamentos-a12-p02 · Prefixada, pós-fixada e híbrida
-Duração estimada: 65 s (pela fala, com 3 s de pausas) · Elenco: Helena, Debinha criança · Cenário: mesa com os cartões, a cesta e a seta
+Duração estimada: 88 s (pela fala, com 3 s de pausas) · Elenco: Helena, Debinha criança · Cenário: mesa com os cartões, a cesta e a seta
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |

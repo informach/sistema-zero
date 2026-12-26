@@ -9,9 +9,9 @@ import {
 } from '@sistemazero/core/activity-games/explorador/x1'
 import { cn } from '../../../../lib/cn'
 import { useFaiscaDrag } from '../faisca-game-kit'
-import { BALOO, em, NUNITO } from './m1-pecas'
+import { BALOO, em, NUNITO, Quadro, useRetrato } from './m1-pecas'
 import type { ExploradorGameProps } from './tipos'
-import { CartasX1, QuadroX1, Rotulo, X1_COR } from './x1-comum'
+import { CartasX1, Rotulo, X1_COR } from './x1-comum'
 
 /**
  * Aula 2 · Os saltos da sequência (protótipo `E02-Saltos`). Momento 1: a reta numérica, o sapo no
@@ -23,14 +23,10 @@ import { CartasX1, QuadroX1, Rotulo, X1_COR } from './x1-comum'
  * `fila-i`), depois (`etapa-2`) as molduras, a faixa dos fins de bloco e as três figuras.
  */
 
-const X0 = 60
-const U = 52
 const LY = 318
-const X = (n: number) => X0 + n * U
 const CW = 84
 const CH = 120
 const CY = 64
-const cx = (i: number) => 46 + i * 98
 const C30 = 1006
 
 const FIG: Readonly<Record<SaltosFigura, Readonly<{ cor: string; d: string }>>> = {
@@ -99,6 +95,13 @@ function Reta({
   const salto = config.salto ?? 1
   const ate = config.ate ?? 20
   const termos = config.termos ?? 4
+  const [ref, retrato] = useRetrato()
+  const largura = retrato ? 610 : 1152
+  const X0 = retrato ? 34 : 60
+  const U = retrato ? (largura - 2 * X0) / ate : 52
+  const X = (n: number) => X0 + n * U
+  // Alternar as alturas evita que dois números vizinhos se cubram.
+  const linha = (n: number) => (retrato && n % 2 === 1 ? 53 : 0)
   const pulos = saltosPulos(config)
   /** Os pulos certos: o pulo errado (o último da jogada) não conta, o sapo fica antes dele. */
   const cadeia = saltosCadeia(config, play.chegadas)
@@ -139,232 +142,251 @@ function Reta({
   }
 
   return (
-    <QuadroX1>
-      {Array.from({ length: termos }, (_, i) => {
-        const n = sequencia[i]
-        const tem = n !== undefined
-        const ultimo = tem && i === sequencia.length - 1
-        return (
-          <span
-            // biome-ignore lint/suspicious/noArrayIndexKey: as casas dos termos, na ordem
-            key={i}
-            role="img"
-            aria-label={`${i + 1}º número: ${tem ? n : 'vazio'}`}
-            className={cn('flex flex-col items-center justify-center', ultimo && 'fg-pop')}
-            style={{
-              ...em(76 + i * 136, 24, 120, 100),
-              borderRadius: 22,
-              background: tem ? '#fff' : X1_COR.fundo3,
-              boxShadow: ultimo
-                ? `0 0 0 4px ${X1_COR.amarelo}`
-                : `0 0 0 3px ${tem ? X1_COR.linha : X1_COR.clara}`,
-            }}
-          >
-            <span style={{ ...NUNITO, fontSize: 17, color: X1_COR.cinzaTexto }}>
-              {i + 1}º número
-            </span>
+    <div ref={ref} className="w-full min-w-0">
+      <Quadro largura={largura} altura={retrato ? 676 : 552} fundo={X1_COR.quadro}>
+        {Array.from({ length: termos }, (_, i) => {
+          const n = sequencia[i]
+          const tem = n !== undefined
+          const ultimo = tem && i === sequencia.length - 1
+          return (
             <span
+              // biome-ignore lint/suspicious/noArrayIndexKey: as casas dos termos, na ordem
+              key={i}
+              role="img"
+              aria-label={`${i + 1}º número: ${tem ? n : 'vazio'}`}
+              className={cn('flex flex-col items-center justify-center', ultimo && 'fg-pop')}
               style={{
-                ...BALOO,
-                fontSize: 50,
-                lineHeight: 1.05,
-                color: tem ? X1_COR.funda : X1_COR.linha,
+                ...em(
+                  retrato ? 22 + i * (566 / termos) : 76 + i * 136,
+                  24,
+                  retrato ? 566 / termos - 12 : 120,
+                  100,
+                ),
+                borderRadius: 22,
+                background: tem ? '#fff' : X1_COR.fundo3,
+                boxShadow: ultimo
+                  ? `0 0 0 4px ${X1_COR.amarelo}`
+                  : `0 0 0 3px ${tem ? X1_COR.linha : X1_COR.clara}`,
               }}
             >
-              {tem ? n : '?'}
+              <span style={{ ...NUNITO, fontSize: retrato ? 22 : 17, color: X1_COR.cinzaTexto }}>
+                {i + 1}º número
+              </span>
+              <span
+                style={{
+                  ...BALOO,
+                  fontSize: 50,
+                  lineHeight: 1.05,
+                  color: tem ? X1_COR.funda : X1_COR.linha,
+                }}
+              >
+                {tem ? n : '?'}
+              </span>
             </span>
-          </span>
-        )
-      })}
-      {!feitos && !parado ? (
-        <button
-          type="button"
-          aria-label={`Pular mais ${salto}`}
-          onClick={pula}
-          className="border-0 active:translate-y-1"
-          style={{
-            ...em(652, 28, 170, 92),
-            ...BALOO,
-            borderRadius: 28,
-            background: X1_COR.ilha,
-            color: '#fff',
-            fontSize: 52,
-            boxShadow: `0 8px 0 ${X1_COR.ilhaEscura}`,
-            cursor: 'pointer',
-            zIndex: 8,
-          }}
-        >
-          +{salto}
-        </button>
-      ) : null}
-      {/* Onde o sapo pode cair: uma faixa por número da reta (o alvo do arraste). */}
-      {Array.from({ length: ate + 1 }, (_, n) => (
-        <div
-          // biome-ignore lint/suspicious/noArrayIndexKey: os números da reta, fixos
-          key={n}
-          data-fg-drop={`reta-${n}`}
-          aria-hidden="true"
-          style={{ ...em(X(n) - U / 2, 140, U, 260), zIndex: 2 }}
-        />
-      ))}
-      <svg
-        aria-hidden="true"
-        width="1152"
-        height="552"
-        style={{ ...em(0, 0), pointerEvents: 'none', zIndex: 3 }}
-      >
-        <path
-          d={`M${X0 - 20} ${LY} H${X(ate) + 20}`}
-          stroke={X1_COR.tinta}
-          strokeWidth="5"
-          strokeLinecap="round"
-        />
-        <path
-          d={Array.from({ length: ate + 1 }, (_, k) => `M${X(k)} ${LY - 14} V${LY + 14}`).join(' ')}
-          stroke={X1_COR.tinta}
-          strokeWidth="4"
-          strokeLinecap="round"
-        />
-        {Array.from({ length: ate + 1 }, (_, k) => (
-          <text
-            // biome-ignore lint/suspicious/noArrayIndexKey: os números da reta, fixos
-            key={k}
-            x={X(k)}
-            y={LY + 50}
-            textAnchor="middle"
-            fontSize="28"
-            fill={X1_COR.cinzaTexto}
-            style={BALOO}
+          )
+        })}
+        {!feitos && !parado ? (
+          <button
+            type="button"
+            aria-label={`Pular mais ${salto}`}
+            onClick={pula}
+            className="border-0 active:translate-y-1"
+            style={{
+              ...em(
+                retrato ? 202 : 652,
+                retrato ? 482 : 28,
+                retrato ? 206 : 170,
+                retrato ? 123 : 92,
+              ),
+              ...BALOO,
+              borderRadius: 28,
+              background: X1_COR.ilha,
+              color: '#fff',
+              fontSize: 52,
+              boxShadow: `0 8px 0 ${X1_COR.ilhaEscura}`,
+              cursor: 'pointer',
+              zIndex: 8,
+            }}
           >
-            {k}
-          </text>
-        ))}
-        {sequencia.slice(1).map((n, j) => (
-          <path
-            key={n}
-            d={arco(sequencia[j] ?? inicio, n, 150)}
-            stroke={contar ? '#e8a317' : X1_COR.ilha}
-            strokeWidth="5"
-            fill="none"
-            strokeLinecap="round"
-          />
-        ))}
-        {mostraRuim && ruim !== null ? (
-          <path
-            d={arco(pos, ruim, 120)}
-            stroke={X1_COR.vermelho}
-            strokeWidth="5"
-            fill="none"
-            strokeLinecap="round"
-            strokeDasharray="10 9"
-          />
+            +{salto}
+          </button>
         ) : null}
-      </svg>
-      {sequencia.slice(1).map((n, j) => {
-        const m = (X(sequencia[j] ?? inicio) + X(n)) / 2
-        return (
+        {/* Onde o sapo pode cair: uma faixa por número da reta (o alvo do arraste). */}
+        {Array.from({ length: ate + 1 }, (_, n) => (
+          <div
+            // biome-ignore lint/suspicious/noArrayIndexKey: os números da reta, fixos
+            key={n}
+            data-fg-drop={`reta-${n}`}
+            aria-hidden="true"
+            style={{ ...em(X(n) - U / 2, 140, U, 260), zIndex: 2 }}
+          />
+        ))}
+        <svg
+          aria-hidden="true"
+          width={largura}
+          height="552"
+          style={{ ...em(0, 0), pointerEvents: 'none', zIndex: 3 }}
+        >
+          <path
+            d={`M${X0 - 20} ${LY} H${X(ate) + 20}`}
+            stroke={X1_COR.tinta}
+            strokeWidth="5"
+            strokeLinecap="round"
+          />
+          <path
+            d={Array.from(
+              { length: ate + 1 },
+              (_, k) => `M${X(k)} ${LY - 14} V${LY + 14 + linha(k)}`,
+            ).join(' ')}
+            stroke={X1_COR.tinta}
+            strokeWidth="4"
+            strokeLinecap="round"
+          />
+          {Array.from({ length: ate + 1 }, (_, k) => (
+            <text
+              // biome-ignore lint/suspicious/noArrayIndexKey: os números da reta, fixos
+              key={k}
+              x={X(k)}
+              y={LY + 50 + linha(k)}
+              textAnchor="middle"
+              fontSize="28"
+              fill={X1_COR.cinzaTexto}
+              style={BALOO}
+            >
+              {k}
+            </text>
+          ))}
+          {sequencia.slice(1).map((n, j) => (
+            <path
+              key={n}
+              d={arco(sequencia[j] ?? inicio, n, 150)}
+              stroke={contar ? '#e8a317' : X1_COR.ilha}
+              strokeWidth="5"
+              fill="none"
+              strokeLinecap="round"
+            />
+          ))}
+          {mostraRuim && ruim !== null ? (
+            <path
+              d={arco(pos, ruim, 120)}
+              stroke={X1_COR.vermelho}
+              strokeWidth="5"
+              fill="none"
+              strokeLinecap="round"
+              strokeDasharray="10 9"
+            />
+          ) : null}
+        </svg>
+        {sequencia.slice(1).map((n, j) => {
+          const m = (X(sequencia[j] ?? inicio) + X(n)) / 2
+          return (
+            <span
+              key={n}
+              className={contar && marks.has('saltos') ? 'fg-wrong' : 'fg-pop'}
+              style={{
+                ...em(m - 32, 146, 64, 36),
+                ...BALOO,
+                borderRadius: 12,
+                background: contar ? X1_COR.amarelo : X1_COR.ilha,
+                color: contar ? X1_COR.tinta : '#fff',
+                textAlign: 'center',
+                fontSize: 26,
+                lineHeight: '36px',
+                zIndex: 4,
+              }}
+            >
+              {contar ? `${j + 1}º` : `+${salto}`}
+            </span>
+          )
+        })}
+        {sequencia.map((n, i) => (
           <span
             key={n}
-            className={contar && marks.has('saltos') ? 'fg-wrong' : 'fg-pop'}
+            aria-hidden="true"
+            className={i === sequencia.length - 1 ? 'fg-pop' : undefined}
             style={{
-              ...em(m - 32, 146, 64, 36),
+              ...em(X(n) - 24, 338 + linha(n), 48, 44),
               ...BALOO,
-              borderRadius: 12,
-              background: contar ? X1_COR.amarelo : X1_COR.ilha,
-              color: contar ? X1_COR.tinta : '#fff',
+              borderRadius: 14,
+              background: X1_COR.amarelo,
+              boxShadow: `0 0 0 3px ${X1_COR.amareloEscuro}`,
+              color: X1_COR.tinta,
               textAlign: 'center',
-              fontSize: 26,
-              lineHeight: '36px',
+              fontSize: 28,
+              lineHeight: '44px',
               zIndex: 4,
             }}
           >
-            {contar ? `${j + 1}º` : `+${salto}`}
+            {n}
           </span>
-        )
-      })}
-      {sequencia.map((n, i) => (
-        <span
-          key={n}
-          aria-hidden="true"
-          className={i === sequencia.length - 1 ? 'fg-pop' : undefined}
-          style={{
-            ...em(X(n) - 24, 338, 48, 44),
-            ...BALOO,
-            borderRadius: 14,
-            background: X1_COR.amarelo,
-            boxShadow: `0 0 0 3px ${X1_COR.amareloEscuro}`,
-            color: X1_COR.tinta,
-            textAlign: 'center',
-            fontSize: 28,
-            lineHeight: '44px',
-            zIndex: 4,
-          }}
+        ))}
+        {mostraRuim && ruim !== null ? (
+          <span
+            aria-hidden="true"
+            className="fg-wrong"
+            style={{
+              ...em(X(ruim) - 24, 338 + linha(ruim), 48, 44),
+              ...BALOO,
+              borderRadius: 14,
+              background: X1_COR.vermelhoClaro,
+              boxShadow: `0 0 0 3px ${X1_COR.vermelho}`,
+              color: X1_COR.vermelho,
+              textAlign: 'center',
+              fontSize: 28,
+              lineHeight: '44px',
+              zIndex: 4,
+            }}
+          >
+            {ruim}
+          </span>
+        ) : null}
+        <div
+          className="motion-safe:transition-[left] motion-safe:duration-[460ms] motion-safe:ease-linear"
+          style={{ ...em(X(pos) - 44, LY - 80, 88, 76), zIndex: 20 }}
         >
-          {n}
-        </span>
-      ))}
-      {mostraRuim && ruim !== null ? (
-        <span
-          aria-hidden="true"
-          className="fg-wrong"
-          style={{
-            ...em(X(ruim) - 24, 338, 48, 44),
-            ...BALOO,
-            borderRadius: 14,
-            background: X1_COR.vermelhoClaro,
-            boxShadow: `0 0 0 3px ${X1_COR.vermelho}`,
-            color: X1_COR.vermelho,
-            textAlign: 'center',
-            fontSize: 28,
-            lineHeight: '44px',
-            zIndex: 4,
-          }}
-        >
-          {ruim}
-        </span>
-      ) : null}
-      <div
-        className="transition-[left] duration-300"
-        style={{ ...em(X(pos) - 44, LY - 80, 88, 76), zIndex: 20 }}
-      >
-        <button
-          type="button"
-          aria-label={`Sapo no ${pos}. Toque para pular ${salto}, ou arraste.`}
-          disabled={parado}
-          onPointerDown={bound.onPointerDown}
-          onPointerMove={bound.onPointerMove}
-          onPointerUp={bound.onPointerUp}
-          onPointerCancel={bound.onPointerCancel}
-          onClick={drag.tap(pula)}
-          className="block border-0 bg-transparent p-0"
-          style={{
-            width: 88,
-            height: 76,
-            touchAction: 'none',
-            cursor: parado || feitos ? 'default' : 'grab',
-            ...bound.style,
-          }}
-        >
-          <Sapo />
-        </button>
-      </div>
-      {pergunta ? (
-        <>
-          <Rotulo left={206} top={428}>
-            {termos}º número?
-          </Rotulo>
-          <CartasX1
-            opcoes={config.cartas ?? []}
-            escolha={play.resposta}
-            marks={marks}
-            certa={passou}
-            disabled={parado}
-            onPick={(resposta) => decide({ ...play, resposta })}
-            style={{ position: 'absolute', left: 376, top: 402 }}
-          />
-        </>
-      ) : null}
-    </QuadroX1>
+          <button
+            type="button"
+            aria-label={
+              feitos ? `Sapo no ${pos}.` : `Sapo no ${pos}. Toque para pular ${salto}, ou arraste.`
+            }
+            disabled={parado || feitos}
+            onPointerDown={bound.onPointerDown}
+            onPointerMove={bound.onPointerMove}
+            onPointerUp={bound.onPointerUp}
+            onPointerCancel={bound.onPointerCancel}
+            onClick={drag.tap(pula)}
+            className="block border-0 bg-transparent p-0"
+            style={{
+              width: 88,
+              height: 76,
+              touchAction: 'none',
+              cursor: parado || feitos ? 'default' : 'grab',
+              ...bound.style,
+            }}
+          >
+            <span key={pos} className={cn('block', cadeia.length > 0 && 'fg-salto-na-reta')}>
+              <Sapo />
+            </span>
+          </button>
+        </div>
+        {pergunta ? (
+          <>
+            <Rotulo left={retrato ? 221 : 206} top={retrato ? 446 : 428}>
+              {termos}º número?
+            </Rotulo>
+            <CartasX1
+              opcoes={config.cartas ?? []}
+              escolha={play.resposta}
+              marks={marks}
+              certa={passou}
+              disabled={parado}
+              onPick={(resposta) => decide({ ...play, resposta })}
+              style={{ position: 'absolute', left: retrato ? 84 : 376, top: retrato ? 518 : 402 }}
+            />
+          </>
+        ) : null}
+      </Quadro>
+    </div>
   )
 }
 
@@ -405,184 +427,232 @@ function Fila({
     if (!blocoOk) return onSay('Primeiro toque no bloco que se repete.')
     decide({ ...play, figura })
   }
+  const [ref, retrato] = useRetrato()
+  const cx = (i: number) => (retrato ? 26 + (i % k) * 108 : 46 + i * 98)
+  const cy = (i: number) => (retrato ? 28 + Math.floor(i / k) * 150 : CY)
+  const abaixo = cy(mostra - 1) + CH + 32
   const fins = Array.from({ length: mostra / k }, (_, g) => (g + 1) * k - 1)
+  const contagem = Array.from({ length: Math.floor(posicao / k) }, (_, i) => (i + 1) * k)
+  const curta = contagem.length <= 10
 
   return (
-    <QuadroX1>
-      {blocoOk
-        ? fins.map((fim, g) => (
-            <span
-              key={fim}
-              aria-hidden="true"
-              className="fg-pop"
-              style={{
-                ...em(cx(g * k) - 6, CY - 10, k * CW + (k - 1) * 14 + 12, CH + 20),
-                boxSizing: 'border-box',
-                border: '5px dashed #e8a317',
-                borderRadius: 26,
-                background: 'rgba(255,192,46,.12)',
-              }}
-            />
-          ))
-        : null}
-      {Array.from({ length: mostra }, (_, i) => {
-        const tipo = bloco[i % k] ?? 'estrela'
-        const marcado = base.includes(i)
-        const fim = i % k === k - 1
-        const ruim = ruimFig === tipo
-        const tremeAqui = marks.has(`fila-${i}`)
-        return (
-          <button
-            // biome-ignore lint/suspicious/noArrayIndexKey: os cartões são a fila, na ordem
-            key={i}
-            type="button"
-            aria-label={`Posição ${i + 1}: ${SALTOS_NOMES[tipo]}`}
-            aria-pressed={marcado}
-            disabled={parado}
-            onClick={() => toca(i)}
-            className={cn('flex flex-col items-center border-0', (tremeAqui || ruim) && 'fg-wrong')}
-            style={{
-              ...em(cx(i), CY, CW, CH),
-              padding: '6px 0 0',
-              gap: 4,
-              borderRadius: 20,
-              background: '#fff',
-              cursor: parado ? 'default' : 'pointer',
-              zIndex: 6,
-              boxShadow:
-                ruim || tremeAqui
-                  ? `0 0 0 5px ${X1_COR.vermelho}`
-                  : marcado
-                    ? `0 0 0 5px ${X1_COR.amarelo}, 0 6px 0 5px #e8a317`
-                    : blocoOk && fim
-                      ? '0 0 0 4px #e8a317'
-                      : `0 0 0 3px ${X1_COR.clara}, 0 6px 0 3px ${X1_COR.linha}`,
-            }}
-          >
-            <span
-              style={{
-                ...BALOO,
-                fontSize: 26,
-                color: blocoOk && fim ? '#c2410c' : X1_COR.cinzaTexto,
-              }}
-            >
-              {i + 1}
-            </span>
-            <Figura tipo={tipo} />
-          </button>
-        )
-      })}
-      <span
-        aria-hidden="true"
-        style={{
-          ...em(922, 100, 76),
-          ...BALOO,
-          textAlign: 'center',
-          fontSize: 44,
-          color: X1_COR.cinzaTexto,
-        }}
+    <div ref={ref} className="w-full min-w-0">
+      <Quadro
+        largura={retrato ? 508 : 1152}
+        altura={retrato ? abaixo + (blocoOk ? 388 : 6) : 552}
+        fundo={X1_COR.quadro}
       >
-        …
-      </span>
-      <span
-        role="img"
-        aria-label={`Posição ${posicao}: ${passou && certa ? SALTOS_NOMES[certa] : 'escondida'}`}
-        className="flex flex-col items-center"
-        style={{
-          ...em(C30, CY, CW + 8, CH),
-          boxSizing: 'border-box',
-          paddingTop: 6,
-          gap: 4,
-          borderRadius: 20,
-          background: passou ? '#fff' : X1_COR.ilha,
-          boxShadow: passou
-            ? `0 0 0 5px ${X1_COR.verde}`
-            : blocoOk
-              ? `0 0 0 4px #e8a317, 0 6px 0 4px ${X1_COR.ilhaEscura}`
-              : `0 6px 0 ${X1_COR.ilhaEscura}`,
-          zIndex: 6,
-        }}
-      >
-        <span style={{ ...BALOO, fontSize: 26, color: passou ? '#c2410c' : '#fff' }}>
-          {posicao}
-        </span>
-        {passou && certa ? (
-          <Figura tipo={certa} />
-        ) : (
-          <span style={{ ...BALOO, fontSize: 52, color: '#fff' }}>?</span>
-        )}
-      </span>
-      {blocoOk ? (
-        <>
-          <span
-            aria-hidden="true"
-            style={{ ...em(46, 234, 300), ...NUNITO, fontSize: 20, color: X1_COR.cinzaTexto }}
-          >
-            fim do bloco:
-          </span>
-          {[
-            ...fins.map((fim) => ({ x: cx(fim) + 10, w: 64, t: String(fim + 1), cor: true })),
-            { x: 930, w: 60, t: '…', cor: false },
-            { x: 1012, w: 80, t: String(posicao), cor: true },
-          ].map((f, j) => (
-            <span
-              key={f.t}
-              aria-hidden="true"
-              style={{
-                ...em(f.x, 266, f.w, 54),
-                ...BALOO,
-                borderRadius: 16,
-                background: f.cor ? X1_COR.amarelo : 'transparent',
-                color: f.cor ? X1_COR.tinta : X1_COR.cinzaTexto,
-                textAlign: 'center',
-                fontSize: 34,
-                lineHeight: '54px',
-                animation: `fg-pop 0.4s ease-out ${(j * 0.35).toFixed(2)}s both`,
-              }}
-            >
-              {f.t}
-            </span>
-          ))}
-          <Rotulo left={126} top={412} width={180} alinhar="right">
-            no {posicao}:
-          </Rotulo>
-          {bloco.map((tipo, j) => {
-            const on = play.figura === tipo
-            const ok = on && passou
-            const ruim = on && ruimFig === tipo
-            return (
-              <button
-                key={tipo}
-                type="button"
-                aria-label={SALTOS_NOMES[tipo]}
-                aria-pressed={on}
-                disabled={parado}
-                onClick={() => escolher(tipo)}
-                className={cn(
-                  'grid place-items-center border-0 p-0 active:translate-y-1',
-                  ruim && 'fg-wrong',
-                )}
+        {blocoOk
+          ? fins.map((fim, g) => (
+              <span
+                key={fim}
+                aria-hidden="true"
+                className="fg-pop"
                 style={{
-                  ...em(336 + j * 190, 364, 150, 130),
-                  borderRadius: 30,
-                  cursor: parado ? 'default' : 'pointer',
-                  zIndex: 8,
-                  background: ok ? X1_COR.verdeClaro : ruim ? X1_COR.vermelhoClaro : '#fff',
-                  boxShadow: ok
-                    ? `0 0 0 5px ${X1_COR.verde}, 0 8px 0 5px ${X1_COR.verdeEscuro}`
-                    : ruim
-                      ? `0 0 0 5px ${X1_COR.vermelho}, 0 8px 0 5px ${X1_COR.vermelhoEscuro}`
-                      : on
-                        ? `0 0 0 5px ${X1_COR.ilha}, 0 8px 0 5px ${X1_COR.ilhaEscura}`
-                        : `0 0 0 3px ${X1_COR.clara}, 0 8px 0 3px ${X1_COR.linha}`,
+                  ...em(
+                    cx(g * k) - 6,
+                    cy(fim) - 10,
+                    k * CW + (k - 1) * (retrato ? 24 : 14) + 12,
+                    CH + 20,
+                  ),
+                  boxSizing: 'border-box',
+                  border: '5px dashed #e8a317',
+                  borderRadius: 26,
+                  background: 'rgba(255,192,46,.12)',
+                }}
+              />
+            ))
+          : null}
+        {Array.from({ length: mostra }, (_, i) => {
+          const tipo = bloco[i % k] ?? 'estrela'
+          const marcado = base.includes(i)
+          const fim = i % k === k - 1
+          const ruim = ruimFig === tipo
+          const tremeAqui = marks.has(`fila-${i}`)
+          return (
+            <button
+              // biome-ignore lint/suspicious/noArrayIndexKey: os cartões são a fila, na ordem
+              key={i}
+              type="button"
+              aria-label={`Posição ${i + 1}: ${SALTOS_NOMES[tipo]}`}
+              aria-pressed={marcado}
+              disabled={parado}
+              onClick={() => toca(i)}
+              className={cn(
+                'flex flex-col items-center border-0',
+                (tremeAqui || ruim) && 'fg-wrong',
+              )}
+              style={{
+                ...em(cx(i), cy(i), CW, CH),
+                padding: '6px 0 0',
+                gap: 4,
+                borderRadius: 20,
+                background: '#fff',
+                cursor: parado ? 'default' : 'pointer',
+                zIndex: 6,
+                boxShadow:
+                  ruim || tremeAqui
+                    ? `0 0 0 5px ${X1_COR.vermelho}`
+                    : marcado
+                      ? `0 0 0 5px ${X1_COR.amarelo}, 0 6px 0 5px #e8a317`
+                      : blocoOk && fim
+                        ? '0 0 0 4px #e8a317'
+                        : `0 0 0 3px ${X1_COR.clara}, 0 6px 0 3px ${X1_COR.linha}`,
+              }}
+            >
+              <span
+                style={{
+                  ...BALOO,
+                  fontSize: 26,
+                  color: blocoOk && fim ? '#c2410c' : X1_COR.cinzaTexto,
                 }}
               >
-                <Figura tipo={tipo} tamanho={92} />
-              </button>
-            )
-          })}
-        </>
-      ) : null}
-    </QuadroX1>
+                {i + 1}
+              </span>
+              <Figura tipo={tipo} />
+            </button>
+          )
+        })}
+        <span
+          aria-hidden="true"
+          style={{
+            ...em(retrato ? 322 : 922, retrato ? cy(mostra - 1) + 28 : 100, 76),
+            ...BALOO,
+            textAlign: 'center',
+            fontSize: 44,
+            color: X1_COR.cinzaTexto,
+          }}
+        >
+          …
+        </span>
+        <span
+          role="img"
+          aria-label={`Posição ${posicao}: ${passou && certa ? SALTOS_NOMES[certa] : 'escondida'}`}
+          className="flex flex-col items-center"
+          style={{
+            ...em(retrato ? 396 : C30, cy(mostra - 1), CW + 8, CH),
+            boxSizing: 'border-box',
+            paddingTop: 6,
+            gap: 4,
+            borderRadius: 20,
+            background: passou ? '#fff' : X1_COR.ilha,
+            boxShadow: passou
+              ? `0 0 0 5px ${X1_COR.verde}`
+              : blocoOk
+                ? `0 0 0 4px #e8a317, 0 6px 0 4px ${X1_COR.ilhaEscura}`
+                : `0 6px 0 ${X1_COR.ilhaEscura}`,
+            zIndex: 6,
+          }}
+        >
+          <span style={{ ...BALOO, fontSize: 26, color: passou ? '#c2410c' : '#fff' }}>
+            {posicao}
+          </span>
+          {passou && certa ? (
+            <Figura tipo={certa} />
+          ) : (
+            <span style={{ ...BALOO, fontSize: 52, color: '#fff' }}>?</span>
+          )}
+        </span>
+        {blocoOk ? (
+          <>
+            <span
+              aria-hidden="true"
+              style={{
+                ...em(retrato ? 29 : 46, retrato ? abaixo : 214, 480),
+                ...NUNITO,
+                fontSize: 26,
+                color: X1_COR.cinzaTexto,
+              }}
+            >
+              {curta ? 'Cada bloco termina em' : 'Observe o fim dos blocos'}
+            </span>
+            {(curta
+              ? contagem.map((t, j) => ({
+                  x: retrato ? 28 + (j % 5) * 92 : 46 + j * 104,
+                  w: 80,
+                  t: String(t),
+                  cor: true,
+                }))
+              : [
+                  ...fins.map((fim) => ({ x: cx(fim) + 10, w: 64, t: String(fim + 1), cor: true })),
+                  { x: 930, w: 60, t: '…', cor: false },
+                  { x: 1012, w: 80, t: '?', cor: false },
+                ]
+            ).map((f, j) => (
+              <span
+                key={f.t}
+                aria-hidden="true"
+                style={{
+                  ...em(
+                    retrato && !curta ? 16 + j * 79 : f.x,
+                    retrato ? abaixo + 56 + Math.floor(j / 5) * 64 : 266,
+                    f.w,
+                    54,
+                  ),
+                  ...BALOO,
+                  borderRadius: 16,
+                  background: f.cor ? X1_COR.amarelo : 'transparent',
+                  color: f.cor ? X1_COR.tinta : X1_COR.cinzaTexto,
+                  textAlign: 'center',
+                  fontSize: 34,
+                  lineHeight: '54px',
+                  animation: `fg-pop 0.4s ease-out ${(j * 0.35).toFixed(2)}s both`,
+                }}
+              >
+                {f.t}
+              </span>
+            ))}
+            <Rotulo
+              left={retrato ? 151 : 126}
+              top={retrato ? abaixo + 182 : 412}
+              width={180}
+              alinhar={retrato ? 'center' : 'right'}
+            >
+              no {posicao}:
+            </Rotulo>
+            {bloco.map((tipo, j) => {
+              const on = play.figura === tipo
+              const ok = on && passou
+              const ruim = on && ruimFig === tipo
+              return (
+                <button
+                  key={tipo}
+                  type="button"
+                  aria-label={SALTOS_NOMES[tipo]}
+                  aria-pressed={on}
+                  disabled={parado}
+                  onClick={() => escolher(tipo)}
+                  className={cn(
+                    'grid place-items-center border-0 p-0 active:translate-y-1',
+                    ruim && 'fg-wrong',
+                  )}
+                  style={{
+                    ...em(
+                      retrato ? 28 + j * 154 : 336 + j * 190,
+                      retrato ? abaixo + 234 : 364,
+                      retrato ? 138 : 150,
+                      retrato ? 114 : 130,
+                    ),
+                    borderRadius: 30,
+                    cursor: parado ? 'default' : 'pointer',
+                    zIndex: 8,
+                    background: ok ? X1_COR.verdeClaro : ruim ? X1_COR.vermelhoClaro : '#fff',
+                    boxShadow: ok
+                      ? `0 0 0 5px ${X1_COR.verde}, 0 8px 0 5px ${X1_COR.verdeEscuro}`
+                      : ruim
+                        ? `0 0 0 5px ${X1_COR.vermelho}, 0 8px 0 5px ${X1_COR.vermelhoEscuro}`
+                        : on
+                          ? `0 0 0 5px ${X1_COR.ilha}, 0 8px 0 5px ${X1_COR.ilhaEscura}`
+                          : `0 0 0 3px ${X1_COR.clara}, 0 8px 0 3px ${X1_COR.linha}`,
+                  }}
+                >
+                  <Figura tipo={tipo} tamanho={92} />
+                </button>
+              )
+            })}
+          </>
+        ) : null}
+      </Quadro>
+    </div>
   )
 }

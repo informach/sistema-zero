@@ -6,7 +6,7 @@ Fala completa e Na tela: [roteiro da aula](../aulas/18-extremos.roteiro.md). As 
 
 ## Clipe video-18-ideia · Testar todas antes de escolher
 
-Duração estimada: 54 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança · Cenário: `quintal` · Figurino: Helena `helena-aula`, Debinha criança `debinha-jardineira`
+Duração estimada: 55 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança · Cenário: `quintal` · Figurino: Helena `helena-aula`, Debinha criança `debinha-jardineira`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -24,7 +24,7 @@ Duração estimada: 54 s (pela fala, com as pausas) · Elenco: Helena, Debinha c
 
 ## Clipe video-18-aplicar · Será que existe uma melhor?
 
-Duração estimada: 52 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `quintal` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`
+Duração estimada: 54 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `quintal` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |

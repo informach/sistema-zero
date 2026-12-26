@@ -1,8 +1,8 @@
 """Explorador, módulos 7 e 8: aulas 26 a 32 (figuras planas, espelho e dobra, relógio, medidas, chance, pesquisa, pistas).
 
 O conteúdo da BNCC do 2º e do 3º ano e da prova que as aulas 1 a 18 não ensinavam (direção de 24/12/2026)."""
-from . import C, V, Z, Zp
-from .pecas import DESCOBRIR, PROXIMA, analogia, detalhe, gesto, nomear, passar, ponte, prever, retomar, situar
+from . import C, V, X, Z, Zp
+from .pecas import analogia, detalhe, gesto, nomear, passar, ponte, prever, retomar, situar
 
 H, D, B = 'helena', 'dede-crianca', 'debinha-crianca'
 
@@ -23,7 +23,7 @@ AULAS = {
     detalhe('e', 'Com três lados, é o triângulo. Com quatro cantos retos e dois tamanhos de lado, é o retângulo.', 'O triângulo e o retângulo aparecem, com os lados acesos e os nomes.', 'quadrado', 'dar nome às figuras', 'aparecer', 'triangulo-e-retangulo'),
     detalhe('e', 'Lados paralelos são como dois trilhos: nunca se encontram. O paralelogramo tem dois pares. O trapézio tem só um.', 'Os lados paralelos de cada figura acendem na mesma cor, com trilhos ao lado.', 'outras figuras', 'comparar os paralelos', 'comparar', 'paralelogramo-e-trapezio', plano='comparacao'),
     gesto('Desenhe no ar, com o dedo, um quadrado de ponta para cima.', 'Volta ao quarto; o quadrado de papel parado.', 'apontar-d', 'quadrado'),
-    PROXIMA,
+    X('u', 'Mesmo de ponta para cima, ele continua sendo um quadrado.'),
    ]),
    C('Figuras congruentes', [H, B, Zp], 'sala-mesa', {B: 'debinha-casa'},
      ['papel-quadriculado', 'figura-recortada', 'figuras-do-jogo'],
@@ -37,7 +37,7 @@ AULAS = {
     detalhe('e', 'Não, Zappy: os cantos são iguais, mas os lados são maiores. Congruente é igual nos dois.', 'O triângulo maior cobre o menor e sobra papel em volta.', 'triângulos iguais', 'responder ao caso', 'comparar', 'triangulo-maior', 'z:pensando', plano='comparacao'),
     ponte(26, 'Agora é a sua vez: separe as figuras pela quantidade de lados, mesmo as que estão viradas.', 'cinco figuras misturadas e duas caixas.'),
     passar('Por onde você começa a contar os lados?', 'Nenhuma figura sai do lugar.', 'figuras'),
-    DESCOBRIR,
+    X('u', 'Escolha um canto. Quando voltar a ele, pare de contar.'),
    ]),
   ]),
 
@@ -56,7 +56,7 @@ AULAS = {
     detalhe('e', 'Quase, Zappy: o espelho troca a esquerda pela direita. Copiar igual, sem virar, é deslizar.', 'Lado a lado: a asa no espelho, virada, e a asa deslizada, na mesma posição.', 'linha', 'comparar espelho e deslize', 'comparar', 'espelho-e-deslize', 'z:pensando', plano='comparacao'),
     analogia('É como olhar uma árvore numa poça de água: do outro lado da borda, tudo aparece virado.', 'uma árvore e o reflexo dela numa poça.'),
     gesto('Encoste as palmas das mãos: uma é o espelho da outra.', 'Volta ao quarto; a borboleta inteira, parada.', 'palma', 'borboleta'),
-    PROXIMA,
+    X('u', 'Uma palma fica de frente para a outra.'),
    ]),
    C('O papel dobrado', [H, D], 'sala-mesa', {D: 'dede-casa'},
      ['papel-dobrado', 'furador', 'malha-quadriculada', 'linha-de-espelho'],
@@ -70,7 +70,7 @@ AULAS = {
     nomear('A dobra funciona como o espelho. Essa linha se chama eixo de simetria.', 'O papel aberto, com a dobra acesa.'),
     ponte(27, 'Agora é a sua vez: a linha rosa é o espelho. Pinte o outro lado da figura.', 'a malha com a figura azul de um lado da linha.'),
     passar('Qual casa da figura está mais perto da linha?', 'Nenhuma casa pintada do outro lado.', 'malha'),
-    DESCOBRIR,
+    X('u', 'Observe a distância até a linha e procure a mesma distância do outro lado.'),
    ]),
   ]),
 
@@ -89,7 +89,7 @@ AULAS = {
     Z('O ponteiro está no dois. Não são dois minutos?', 'conjunto', 'O Zappy aparece no canto do tapete, longe do relógio, e fala.', '', 'relógio', 'tentar o engano comum'),
     detalhe('e', 'Não, Zappy: aquele dois é das horas. Para os minutos, conto de cinco em cinco.', 'Em volta do relógio aparecem 5, 10, 15, ao lado do 1, do 2 e do 3.', 'ponteiros', 'responder ao engano', 'aparecer', 'minutos-em-volta', 'z:pensando'),
     gesto('Conte comigo, de cinco em cinco, até o número seis do relógio.', 'Volta à sala; o relógio parado, com os minutos em volta.', 'contar-dedos', 'relogio', corte=False),
-    PROXIMA,
+    X('u', 'Cinco, dez, quinze, vinte, vinte e cinco, trinta minutos.'),
    ]),
    C('Quanto falta para a hora', [H, B], 'quarto-da-debinha', {B: 'debinha-casa'},
      ['relogio-digital', 'linha-do-tempo', 'numeral-grande', 'relogio-do-jogo'],
@@ -104,7 +104,7 @@ AULAS = {
     detalhe('e', 'E cada minuto tem sessenta segundos. Um segundo passa rápido: é o tempo de uma palma.', 'O ponteiro dos segundos dá uma volta; ao lado, duas mãos batem uma palma.', 'linha do tempo', 'mostrar os segundos', 'mover', 'ponteiro-dos-segundos'),
     ponte(28, 'Agora é a sua vez: o relógio marca três horas. Leve os ponteiros até três e vinte e cinco.', 'o relógio de ponteiros em 3 horas.'),
     passar('Em qual número o ponteiro grande vai parar?', 'Os ponteiros não andam.', 'relogio'),
-    DESCOBRIR,
+    X('u', 'Comece no doze e conte de cinco em cinco.'),
    ]),
   ]),
 
@@ -123,7 +123,7 @@ AULAS = {
     detalhe('e', 'Com o peso é parecido: um quilo são mil gramas. Na feira, você escolhe: uma maçã, em gramas; uma melancia, em quilos.', 'Uma maçã e uma melancia, cada uma na sua balança, com g e kg.', 'jarra', 'ligar ao quilo', 'comparar', 'gramas-e-quilos', plano='comparacao'),
     detalhe('e', 'No rótulo da embalagem está escrito quanto tem. O sal de um biscoito é tão pouquinho que vem em miligramas: mil miligramas formam um grama.', 'Um pacote de biscoito de perto: no rótulo, 200 g e, embaixo, sal 90 mg; os dois acendem na sua vez.', 'pacote', 'ler o rótulo', 'contorno', 'pacote-com-rotulo'),
     gesto('Diga em voz alta: um litro, mil mililitros.', 'Volta à mesa; a jarra cheia, parada.', 'comemorar', 'jarra'),
-    PROXIMA,
+    X('u', 'Um litro enche o mesmo espaço que mil mililitros.'),
    ]),
    C('Do milímetro ao metro', [H, B, Zp], 'quarto-da-debinha', {B: 'debinha-casa'},
      ['fita', 'regua', 'formiga', 'metro-de-costura', 'jarra-do-jogo'],
@@ -139,7 +139,7 @@ AULAS = {
     detalhe('e', 'Para uma sala, uso a trena: é uma fita comprida de medir. Para o peso, a balança. Para o tempo, o relógio.', 'A trena se estica no chão da sala; depois aparecem a balança com uma maçã e o relógio.', 'régua', 'escolher o instrumento', 'aparecer', 'instrumentos'),
     ponte(29, 'Agora é a sua vez: encha a jarra até a marca de um litro. Há copos de quinhentos e de duzentos e cinquenta mililitros.', 'a jarra vazia e os dois tipos de copo.'),
     passar('Qual copo você vai pôr primeiro?', 'Nenhuma água na jarra.', 'jarra'),
-    DESCOBRIR,
+    X('u', 'Escolha um copo. Depois veja quanto falta para a marca.'),
    ]),
   ]),
 
@@ -158,7 +158,7 @@ AULAS = {
     detalhe('e', 'Pode acontecer! Mais chance não quer dizer certeza. A azul estava no saco, então também podia sair.', 'A bola azul volta ao saco; as quatro bolas à vista.', 'amarelas', 'nomear a ideia', 'mover', 'bola-azul'),
     analogia('É como olhar o céu cheio de nuvens escuras: a chuva tem muita chance, mas pode não vir.', 'uma nuvem escura e um guarda-chuva fechado.'),
     gesto('Mostre nos dedos quantas bolas dão chance para a amarela.', 'Volta ao tapete; o saco parado.', 'contar-dedos', 'saco'),
-    PROXIMA,
+    X('u', 'Três amarelas. A azul também tem chance.'),
    ]),
    C('Certo e impossível', [H, D, Zp], 'quarto-do-dede', {D: 'dede-casa'},
      ['saco-de-pano', 'bola-verde', 'bola-vermelha', 'saco-do-jogo'],
@@ -173,7 +173,7 @@ AULAS = {
     detalhe('e', 'E se fossem cem verdes e uma vermelha? Seria improvável: quase nunca sai, mas pode sair.', 'O saco cresce, cheio de bolas verdes, com uma vermelha no meio.', 'bolas verdes', 'mostrar o improvável', 'troca-estado', 'saco-de-pano'),
     ponte(30, 'Agora é a sua vez: ponha seis bolas no saco, azuis e vermelhas. A azul precisa ter mais chance.', 'o saco vazio e as bolas das duas cores.'),
     passar('De qual cor você vai pôr mais bolas?', 'Nenhuma bola no saco.', 'saco'),
-    DESCOBRIR,
+    X('u', 'Antes de testar, compare quantas bolas há de cada cor.'),
    ]),
   ]),
 
@@ -192,7 +192,7 @@ AULAS = {
     detalhe('p', 'A coluna mais alta é a da laranja: é o suco que mais aparece. Ele tem a maior frequência. A do limão é a mais baixa: tem a menor frequência.', 'A coluna da laranja acende, e depois a do limão; o título "Suco preferido da turma" aparece em cima.', 'outras colunas', 'mostrar o resultado', 'contorno', 'coluna-laranja'),
     analogia('É como arrumar brinquedos em pilhas: na pilha certa, dá para ver de longe qual tem mais.', 'três pilhas de blocos de alturas diferentes.'),
     gesto('Mostre nos dedos quantas pessoas escolheram uva.', 'Volta à praça; o gráfico parado.', 'contar-dedos', 'colunas'),
-    PROXIMA,
+    X('u', 'Três pessoas escolheram uva.'),
    ]),
    C('O gráfico responde perguntas', [H, D, Zp], 'sala-mesa', {D: 'dede-casa'},
      ['grafico-de-colunas', 'tabela-de-votos', 'tabela-de-dupla-entrada', 'cartoes-do-jogo'],
@@ -208,7 +208,7 @@ AULAS = {
     detalhe('n', 'A pé e de manhã: sigo a linha, sigo a coluna, e elas se encontram no quatro.', 'A linha a pé e a coluna manhã acendem, e o 4 fica com um contorno.', 'outros números', 'ler o encontro', 'contorno', 'encontro'),
     ponte(31, 'Agora é a sua vez: conte as respostas da turma sobre a fruta preferida e monte o gráfico.', 'os cartões misturados e as três colunas vazias.'),
     passar('Qual fruta você vai contar primeiro?', 'Nenhum cartão marcado.', 'cartoes'),
-    DESCOBRIR,
+    X('u', 'Escolha uma fruta e conte cada cartão dela uma vez só.'),
    ]),
   ]),
 
@@ -227,7 +227,7 @@ AULAS = {
     detalhe('p', 'E o pião fica na azul. Cada pista tirou um lugar, até sobrar um só.', 'As três caixas se abrem com os brinquedos dentro.', 'tabela', 'mostrar o resultado', 'troca-estado', 'caixas', 'd:comemorar'),
     analogia('É como montar um quebra-cabeça: você começa pela peça que só cabe num lugar.', 'uma peça de canto entrando no quebra-cabeça.'),
     gesto('Aponte com o dedo a pista que veio primeiro.', 'Volta ao quarto; os dois cartões parados.', 'apontar-d', 'pistas'),
-    PROXIMA,
+    X('u', 'A pista do carrinho já diz exatamente onde ele fica.'),
    ]),
    C('Par ou ímpar', [H, B, Zp], 'praca', {B: 'debinha-jardineira'},
      ['pessoa-de-papel', 'numeral-grande', 'fila-de-pares', 'analogia-sapatos'],
@@ -241,7 +241,7 @@ AULAS = {
     detalhe('e', 'Boa, Zappy! O que estava sozinho ganha dupla: dez é par. Um a mais troca de ímpar para par.', 'O décimo boneco forma o par que faltava.', 'outros pares', 'responder ao caso', 'mover', 'boneco-novo', 'z:celebrando'),
     analogia('É como sapatos: em número par, cada pé tem o seu companheiro.', 'três pares de sapatos e um pé sozinho.'),
     gesto('Junte os dedos de uma mão com os da outra: dez dedos, cinco pares.', 'Volta à praça; as duplas paradas.', 'palma', 'pares'),
-    PROXIMA,
+    X('u', 'Cinco pares e nenhum dedo sozinho.'),
    ]),
    C('Quem fala a verdade', [H, D, B], 'sala-mesa', {D: 'dede-casa', B: 'debinha-casa'},
      ['pote-amarelo', 'pote-azul', 'pote-roxo', 'botao', 'placa-de-frase', 'tabela-de-pistas', 'bichos-do-jogo'],
@@ -256,7 +256,7 @@ AULAS = {
     nomear('Para saber quem fala a verdade, suponha um caso, confira todas as frases e veja se combina.', 'A tabela com os três testes, parada.'),
     ponte(32, 'Agora é a sua vez, com duas pistas e três bichos: gato, cachorro e peixe. O bicho da Ana mora na água, e o do Beto não é o gato.', 'a Ana, o Beto e o Caio de um lado e os três bichos do outro.'),
     passar('Qual pista você usa primeiro?', 'Ninguém sai do lugar.', 'pistas'),
-    DESCOBRIR,
+    X('u', 'Comece pela pista que deixa uma única possibilidade.'),
    ]),
   ]),
 }

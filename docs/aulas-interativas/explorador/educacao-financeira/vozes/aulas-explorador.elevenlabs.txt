@@ -606,11 +606,11 @@ A surpresa pode chegar amanhã. Que caixa ajuda?
 
 A surpresa não avisa o dia. Por isso, a reserva fica onde dá para usar logo: precisa de liquidez.
 
-O time vai dar fichas a Debinha. Veja o que cada bilhete combina. Cartões. Uma ficha por gol, Duas certas e uma por gol, Sempre três fichas. Grupos. Já decidido, Pode mudar, Os dois juntos.
+O time vai dar fichas a Debinha. Veja o que cada bilhete combina. Cartões. Uma ficha por gol, Duas certas e uma por gol, Sempre três fichas. Grupos. Sempre igual, Só por gol, Os dois juntos.
 
 Sim, sempre ou Não, algo pode dar errado.
 
-Leve cada bilhete para o grupo dele.
+Toque no bilhete e depois no grupo dele.
 
 Ache primeiro o bilhete que junta duas coisas.
 
@@ -626,7 +626,7 @@ O bilhete diz o que foi combinado. E se o time perder as fichas?
 
 O combinado mostra a regra. Mesmo assim, quem prometeu pode não conseguir pagar. Essa chance de dar errado se chama risco.
 
-Prefixada: já decidido. Pós-fixada: segue outro número. Híbrida: os dois. Cartões. Segue a Selic, 10% ao ano, já decidido, IPCA e mais 5% ao ano. Grupos. Prefixada, Pós-fixada, Híbrida.
+Prefixada: já decidido. Pós-fixada: segue outro número. Híbrida: os dois. Cartões. Segue a Selic, Taxa decidida antes, IPCA mais uma taxa já decidida. Grupos. Prefixada, Pós-fixada, Híbrida.
 
 A prefixada ou A pós-fixada ou Nenhuma delas.
 
@@ -646,11 +646,11 @@ Um dos cartões diz que segue a Selic. Que nome você deu a ele?
 
 A pós-fixada segue outro número, e aqui ela segue a Selic. Na prefixada, o número já estava decidido e não muda.
 
-O CDI rendeu 10 fichas. Cada combinado segue uma parte dele. Qual combinado rende a metade do CDI? 100% do CDI ou 50% do CDI.
+No jogo, o CDI rendeu 10 fichas em um dia. Compare os ganhos. Qual combinado rende a metade do CDI? 100% do CDI ou 50% do CDI.
 
-100 fichas ou 1 ficha ou 20 fichas.
+Agora o CDI rendeu vinte fichas. Cem fichas, uma ficha ou vinte fichas.
 
-O CDI rendeu 10 fichas. Cada combinado segue uma parte dele. CDI. 100% do CDI, 10. 50% do CDI, 10.
+No jogo, o CDI rendeu 10 fichas em um dia. Compare os ganhos. CDI. 100% do CDI, 10. 50% do CDI, 10.
 
 Combinado. 100% do CDI, 10. 50% do CDI, 5. Qual combinado rende a metade do CDI? 100% do CDI ou 50% do CDI.
 
@@ -664,7 +664,7 @@ Cem por cento do CDI é render o mesmo que ele, lado a lado. Avance uma coluna p
 
 A metade de dez é cinco. Procure essa linha.
 
-Em outro ano, o CDI rendeu 20 fichas. Quanto rende 100% do CDI?
+Em outro dia, o CDI rendeu 20 fichas. Quanto rende 100% do CDI?
 
 Cem por cento do CDI anda lado a lado com ele. Quanto o CDI rendeu?
 
@@ -690,11 +690,11 @@ A cesta tem pão, leite e fruta. Qual número acompanha preços?
 
 O IPCA acompanha uma cesta de muitos preços. A Selic e o CDI contam juros.
 
-A família guardou fichas na poupança no dia 5. A ficha a mais chega no próximo dia 5. Se tirar tudo no dia 20, o que a família leva? Só o que guardou ou O que guardou e a ficha a mais.
+Guardou em 5 de março. O próximo dia 5 é em abril. Veja quando a ficha extra chega. Se tirar tudo no dia 20, o que a família leva? Só o que guardou ou O que guardou e a ficha a mais.
 
 Não, só no banco ou Sim, é guardar para depois.
 
-A família guardou fichas na poupança no dia 5. A ficha a mais chega no próximo dia 5. Dia 5. Pode tirar? Sim. Ficha a mais, Ainda não.
+Guardou em 5 de março. O próximo dia 5 é em abril. Veja quando a ficha extra chega. Dia 5. Pode tirar? Sim. Ficha a mais, Ainda não.
 
 Dia 20. Pode tirar? Sim. Ficha a mais, Ainda não.
 
@@ -716,11 +716,11 @@ Debinha guarda fichas no cofrinho dela. Isso é guardar para depois?
 
 Poupar é guardar para depois, em casa ou no banco. Na poupança do banco, a ficha a mais só chega no aniversário.
 
-A família comprou títulos públicos. O combinado curto volta em 1 ano. O comprido volta em 10 anos. Cartões. Viagem do ano que vem, Festa daqui a 10 anos. Grupos. Combinado comprido, Combinado curto.
+A família vai esperar o prazo dos títulos. Curto dura 1 ano. Comprido dura 10 anos. Cartões. Viagem daqui a 1 ano, Festa daqui a 10 anos. Grupos. Combinado comprido, Combinado curto.
 
-A escola ou A família ou O Tesouro Nacional.
+O dinheiro saiu da família e foi para o cofre do governo. A escola, a família ou o Tesouro Nacional?
 
-Leve cada plano para o combinado certo.
+Toque no plano e no combinado com o mesmo prazo.
 
 Qual plano está mais perto de hoje?
 
@@ -728,7 +728,7 @@ Siga a seta do vídeo: para onde vai o dinheiro?
 
 A família de Debinha emprestou para o governo. Um combinado era curto e o outro, comprido. Toque num cartão e depois no grupo.
 
-O dinheiro precisa voltar antes do plano acontecer. Olhe os anos.
+Junte o plano de um ano ao prazo de um ano. Procure também o par de dez anos.
 
 Nos dois combinados, quem recebeu o dinheiro emprestado?
 
@@ -748,7 +748,7 @@ O título público é um empréstimo. Para quem?
 
 Debinha guarda no cofrinho, a poupança fica no banco, e o título público empresta para o governo. Toque num cartão e depois no grupo.
 
-Siga a seta do dinheiro em cada cartão, da família até o fim.
+O cofrinho fica em casa. A poupança é do banco. Quem recebe no título público?
 
 A família põe o dinheiro num título, para tentar ganhar um pouco mais. Que nome isso tem?
 
@@ -760,11 +760,11 @@ A família de Dedé comprou o Educa+, um título público para os estudos. Quand
 
 Sim, a vaga é certa ou Não, ele só ajuda a pagar.
 
-A família de Dedé comprou o Educa+, um título público para os estudos. Antes. Família, Guarda. Dedé, Cresce.
+A família de Dedé comprou o Educa+, um título público para os estudos. Antes. Família, Guarda. Mesada, ainda não.
 
-5 anos. Família, Recebe por mês. Dedé, Estuda.
+5 anos. Família, Recebe por mês. Mesada, todo mês.
 
-Depois. Família, Já recebeu. Dedé, Terminou. Quando o dinheiro volta mês a mês? Antes dos estudos ou Durante 5 anos ou Para sempre.
+Depois. Família, Já recebeu. Mesada, acabou. Quando o dinheiro volta mês a mês? Antes dos estudos ou Durante 5 anos ou Para sempre.
 
 Avance os anos do Educa+.
 
@@ -786,7 +786,7 @@ CDB é empréstimo para um banco. Título público é empréstimo para o governo
 
 Desconto ou Renda fixa ou Frete.
 
-Siga a seta e mostre quem devolve.
+Toque no cartão e em quem devolve o dinheiro.
 
 Quem pegou emprestado é quem devolve.
 
@@ -802,7 +802,7 @@ Lembre dos três bilhetes de Debinha, com a regra combinada no começo.
 
 O CDB e os títulos públicos são renda fixa: a regra do ganho é combinada no começo. O que muda é quem pegou emprestado e precisa devolver.
 
-Os três são títulos públicos. Cada nome conta uma regra. Cartões. Segue a Selic, Taxa decidida antes, Segue os preços e soma mais. Grupos. Tesouro Prefixado, Tesouro IPCA+, Tesouro Selic.
+Os três são títulos públicos. Cada nome conta uma regra. Cartões. Segue a Selic, Taxa decidida antes, IPCA mais uma taxa fixa. Grupos. Tesouro Prefixado, Tesouro IPCA+, Tesouro Selic.
 
 Só depois ou No dia da compra.
 
@@ -822,11 +822,11 @@ Ele é como o ponteiro: a Selic pode mudar no caminho.
 
 O Tesouro Selic acompanha a Selic, que pode mudar. No Prefixado, a taxa já nasce decidida.
 
-CDB e debênture são empréstimos: alguém devolve. Quem compra uma parte vira um dos donos. Cartões. Uma fatia da fábrica, Debênture da fábrica, CDB do banco. Grupos. Empréstimo, Parte da empresa.
+CDB e debênture são empréstimos. Quem compra uma ação vira um dos donos. Cartões. Ação da fábrica, Debênture da fábrica, CDB do banco. Grupos. Empréstimo, Parte da empresa.
 
 O banco ou A fábrica ou A avó.
 
-Separe o empréstimo da parte da empresa.
+Toque em cada cartão e depois no grupo dele.
 
 Quem empresta espera a devolução.
 
@@ -842,7 +842,7 @@ A avó entregou as fichas. Quem pegou emprestado?
 
 Quem pegou emprestado foi a fábrica, então a fábrica devolve. A fatia é diferente: ninguém combinou devolver, e a avó virou uma das donas.
 
-O FGC protege a poupança e o CDB, até um limite. Debênture e ação ficam de fora. Cartões. CDB, Debênture, Poupança. Grupos. Com o escudo, Sem o escudo.
+Neste banco, o FGC protege a poupança e o CDB até um limite. O que fica de fora? Cartões. CDB, Debênture, Poupança. Grupos. Com o escudo, Sem o escudo.
 
 Sim, é a mesma vitrine ou Não, precisa ver a regra.
 
@@ -862,7 +862,7 @@ A debênture estava na mesma vitrine. Ela ganhou o escudo?
 
 Estar na mesma vitrine não basta. A regra do FGC diz o que fica protegido e até que valor.
 
-O FGC cuida dos bancos. O FGCoop cuida das cooperativas de crédito. Cartões. Conta na cooperativa, Debênture da fábrica, Poupança no banco. Grupos. FGC, FGCoop, Sem escudo.
+Lembre do banco e da cooperativa. Um dos três cartões fica sem escudo. Cartões. Conta na cooperativa, Debênture da fábrica, Poupança no banco. Grupos. FGC, FGCoop, Sem escudo.
 
 Sim, tudo ou Não, até um limite.
 
@@ -884,7 +884,7 @@ O FGC e o FGCoop devolvem até um limite. Passou dele, o resto fica sem proteç�
 
 Uma ação da sorveteria custa 10 fichas. Imagine dois caminhos. Em qual caminho o preço caiu? No frio ou No verão.
 
-Só subir ou Só cair ou Subir, cair ou ficar igual.
+Se o preço subiu hoje, o que pode acontecer amanhã? Só subir, só cair ou subir, cair ou ficar igual?
 
 Uma ação da sorveteria custa 10 fichas. Imagine dois caminhos. Começo. No frio, 10. No verão, 10.
 
@@ -908,13 +908,13 @@ O preço de uma ação pode subir, cair ou ficar igual. Por isso ela é renda va
 
 Lucro é o que sobra depois de pagar tudo. Dividendo é a parte dividida entre os donos. Quando Debinha recebeu dividendo? No verão ou No inverno.
 
-Sim, todo verão ou Não, depende da empresa.
+No próximo verão, o dividendo já é certo? Sim, todo verão ou não, depende da empresa?
 
 Lucro é o que sobra depois de pagar tudo. Dividendo é a parte dividida entre os donos. Verão. Lucro, Teve. Dividendo, 1 ficha.
 
 Inverno. Lucro, Não teve. Dividendo, Nada. Quando Debinha recebeu dividendo? No verão ou No inverno.
 
-Avance do verão para o inverno.
+Toque em Inverno. Compare as duas colunas na linha do dividendo.
 
 Olhe a linha do dividendo.
 
@@ -932,7 +932,7 @@ O dividendo depende do lucro e do que a empresa decide dividir. Ele pode vir mai
 
 Renda fixa: a regra do ganho é combinada no começo. Renda variável: ninguém combina quanto vai render. Cartões. CDB, Ação, Título público. Grupos. Renda fixa, Renda variável.
 
-No CDB ou No título público ou Na B3.
+Onde quem vende a ação encontra quem compra? No CDB, no título público ou na B3?
 
 Separe renda fixa de renda variável.
 
@@ -948,11 +948,11 @@ Ela precisa de um lugar, como a feira. Como se chama a bolsa do Brasil?
 
 Na B3, a bolsa do Brasil, quem quer vender ações encontra quem quer comprar. O CDB e o título público são renda fixa.
 
-A B3 é um lugar para comprar e vender ações. O Ibovespa é um número que resume um grupo delas. Cartões. Ibovespa, B3. Grupos. Lugar, Número.
+Qual é o lugar do encontro? Qual é o número que funciona como um placar? Cartões. Ibovespa, B3. Grupos. Lugar, Número.
 
-Não, alguma pode ter caído ou Sim, todas subiram.
+O Ibovespa subiu. Todas as ações subiram? Não, alguma pode ter caído ou sim, todas subiram?
 
-Leve cada cartão para o grupo dele.
+Toque em um cartão e depois no grupo dele. Quando terminar, toque em Conferir.
 
 Em qual deles as pessoas se encontram?
 
@@ -964,15 +964,15 @@ A B3 é o lugar do encontro. O Ibovespa é o placar.
 
 O Ibovespa subiu. Todas as ações subiram?
 
-O time pode ganhar mesmo quando um jogador vai mal.
+Pense nas setas das lojas. Precisam apontar todas para o mesmo lado?
 
 O Ibovespa resume o grupo inteiro. Ele pode subir mesmo quando uma das ações caiu.
 
-Mesmo produto em duas lojas. Os valores são de brincadeira, em reais. Com tudo junto, qual loja custa menos? A ou B.
+A mesma mochila em duas lojas. Preços em reais. Com tudo junto, qual loja custa menos? A ou B.
 
-Parar e chamar um adulto de confiança ou Enviar a senha.
+Uma mensagem pede a senha para dar desconto. O que fazer? Parar e chamar um adulto de confiança ou enviar a senha?
 
-Mesmo produto em duas lojas. Os valores são de brincadeira, em reais. Preço. Loja A, 40. Loja B, 50.
+A mesma mochila em duas lojas. Preços em reais. Preço. Loja A, 40. Loja B, 50.
 
 Frete. Loja A, mais 15. Loja B, mais 0.
 
@@ -994,11 +994,11 @@ Não envie dados nem clique em links da mensagem. Pense em quem pode ajudar.
 
 B custa cinco reais a menos. Mesmo com desconto, não compartilhe senhas. Pare e peça ajuda a um adulto de confiança.
 
-Entraram 8 fichas. Saíram 3. A pergunta é quanto saiu. De um lado, Ficaram. Do outro, Saíram.
+Dedé tinha 8 fichas. Passe 3 para o lado Saíram. De um lado, Ficaram. Do outro, Saíram.
 
-3 ou 5 ou 8.
+Olhe o lado Ficaram. Quantas fichas ficaram? Três, cinco ou oito?
 
-Mostre com as fichas quanto saiu.
+Toque em cada ficha que saiu para pagar o lanche. Depois toque em Conferir.
 
 Passe para o outro lado só o que saiu.
 
@@ -1296,9 +1296,9 @@ Não, algo pode dar errado
 
 Segue a Selic
 
-10% ao ano, já decidido
+Taxa decidida antes
 
-IPCA e mais 5% ao ano
+IPCA mais uma taxa já decidida
 
 A prefixada
 
@@ -1336,7 +1336,7 @@ Não, só no banco
 
 Sim, é guardar para depois
 
-Viagem do ano que vem
+Viagem daqui a 1 ano
 
 Festa daqui a 10 anos
 
@@ -1380,15 +1380,13 @@ Renda fixa
 
 Frete
 
-Taxa decidida antes
-
-Segue os preços e soma mais
+IPCA mais uma taxa fixa
 
 Só depois
 
 No dia da compra
 
-Uma fatia da fábrica
+Ação da fábrica
 
 Debênture da fábrica
 

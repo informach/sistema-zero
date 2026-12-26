@@ -54,14 +54,14 @@
                     "colunas": ["Antes", "5 anos", "Depois"],
                     "linhas": [
                       ["Família", "Guarda", "Recebe por mês", "Já recebeu"],
-                      ["Dedé", "Cresce", "Estuda", "Terminou"]
+                      ["Mesada", "Ainda não", "Todo mês", "Acabou"]
                     ],
                     "pergunta": "Quando o dinheiro volta mês a mês?",
                     "opcoes": ["Antes dos estudos", "Durante 5 anos", "Para sempre"],
                     "narracao": [
-                      "A família de Dedé comprou o Educa+, um título público para os estudos. Antes. Família, Guarda. Dedé, Cresce.",
-                      "5 anos. Família, Recebe por mês. Dedé, Estuda.",
-                      "Depois. Família, Já recebeu. Dedé, Terminou. Quando o dinheiro volta mês a mês? Antes dos estudos ou Durante 5 anos ou Para sempre."
+                      "A família de Dedé comprou o Educa+, um título público para os estudos. Antes. Família, Guarda. Mesada, ainda não.",
+                      "5 anos. Família, Recebe por mês. Mesada, todo mês.",
+                      "Depois. Família, Já recebeu. Mesada, acabou. Quando o dinheiro volta mês a mês? Antes dos estudos ou Durante 5 anos ou Para sempre."
                     ]
                   },
                   "respostas": ["Sim, a vaga é certa", "Não, ele só ajuda a pagar"]
@@ -84,7 +84,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Siga a seta e mostre quem devolve.",
+                "prompt": "Toque no cartão e em quem devolve o dinheiro.",
                 "hints": [
                   "Quem pegou emprestado é quem devolve.",
                   "Nos dois, a regra do ganho é combinada no começo."
@@ -103,7 +103,7 @@
                     "tipo": "pares",
                     "itens": ["Título público", "CDB", "Educa+"],
                     "destinos": ["O banco devolve", "O governo devolve"],
-                    "figuras": ["paper", "bank", "school"]
+                    "figuras": ["publicoVila", "bancoVilaCdb", "estudoVila"]
                   },
                   "respostas": ["Desconto", "Renda fixa", "Frete"]
                 },
@@ -135,20 +135,16 @@
                   "cena": 46,
                   "depois": "No Tesouro Selic, quando a família sabe o ganho certo?",
                   "leituras": [
-                    "Os três são títulos públicos. Cada nome conta uma regra. Cartões. Segue a Selic, Taxa decidida antes, Segue os preços e soma mais. Grupos. Tesouro Prefixado, Tesouro IPCA+, Tesouro Selic.",
+                    "Os três são títulos públicos. Cada nome conta uma regra. Cartões. Segue a Selic, Taxa decidida antes, IPCA mais uma taxa fixa. Grupos. Tesouro Prefixado, Tesouro IPCA+, Tesouro Selic.",
                     "Só depois ou No dia da compra."
                   ],
                   "figura": "treasury",
                   "consulta": "Os três são títulos públicos. Cada nome conta uma regra.",
                   "painel": {
                     "tipo": "pares",
-                    "itens": [
-                      "Segue a Selic",
-                      "Taxa decidida antes",
-                      "Segue os preços e soma mais"
-                    ],
+                    "itens": ["Segue a Selic", "Taxa decidida antes", "IPCA mais uma taxa fixa"],
                     "destinos": ["Tesouro Prefixado", "Tesouro IPCA+", "Tesouro Selic"],
-                    "figuras": ["dial", "tag", "basket"]
+                    "figuras": ["posVila", "preVila", "hibridoVila"]
                   },
                   "respostas": ["Só depois", "No dia da compra"]
                 },

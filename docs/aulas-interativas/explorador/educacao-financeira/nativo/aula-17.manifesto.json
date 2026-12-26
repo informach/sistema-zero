@@ -41,13 +41,14 @@
                   "depois": "Se o preço subiu hoje, o que pode acontecer amanhã?",
                   "leituras": [
                     "Uma ação da sorveteria custa 10 fichas. Imagine dois caminhos. Em qual caminho o preço caiu? No frio ou No verão.",
-                    "Só subir ou Só cair ou Subir, cair ou ficar igual."
+                    "Se o preço subiu hoje, o que pode acontecer amanhã? Só subir, só cair ou subir, cair ou ficar igual?"
                   ],
-                  "figura": "share",
+                  "figura": "lojaGelada",
                   "consulta": "Uma ação da sorveteria custa 10 fichas. Imagine dois caminhos.",
                   "painel": {
                     "tipo": "quadro",
                     "colunas": ["Começo", "Depois"],
+                    "figurasLinhas": ["gorroFrio", "solVerao"],
                     "linhas": [["No frio", "10", "8"], ["No verão", "10", "12"]],
                     "pergunta": "Em qual caminho o preço caiu?",
                     "opcoes": ["No frio", "No verão"],
@@ -76,7 +77,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Avance do verão para o inverno.",
+                "prompt": "Toque em Inverno. Compare as duas colunas na linha do dividendo.",
                 "hints": [
                   "Olhe a linha do dividendo.",
                   "O dividendo sai do lucro. E se não sobrar lucro?"
@@ -87,13 +88,14 @@
                   "depois": "No próximo verão, o dividendo já é certo?",
                   "leituras": [
                     "Lucro é o que sobra depois de pagar tudo. Dividendo é a parte dividida entre os donos. Quando Debinha recebeu dividendo? No verão ou No inverno.",
-                    "Sim, todo verão ou Não, depende da empresa."
+                    "No próximo verão, o dividendo já é certo? Sim, todo verão ou não, depende da empresa?"
                   ],
-                  "figura": "ice",
+                  "figura": "lojaGelada",
                   "consulta": "Lucro é o que sobra depois de pagar tudo. Dividendo é a parte dividida entre os donos.",
                   "painel": {
                     "tipo": "quadro",
                     "colunas": ["Verão", "Inverno"],
+                    "figurasColunas": ["solVerao", "gorroFrio"],
                     "linhas": [["Lucro", "Teve", "Não teve"], ["Dividendo", "1 ficha", "Nada"]],
                     "pergunta": "Quando Debinha recebeu dividendo?",
                     "opcoes": ["No verão", "No inverno"],

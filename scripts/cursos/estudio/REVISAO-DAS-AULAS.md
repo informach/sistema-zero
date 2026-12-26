@@ -28,6 +28,7 @@ Consulte as [regras de montagem e os testes por jogo](../../../docs/aulas-intera
 - [ ] Use toque quando ele basta. Teste a posição em que o bloco entra. Se for preciso segurar e arrastar, mostre o percurso e a soltura. Em Repetir, confira se o segundo bloco ficou dentro ou fora. Para dois passos na mesma direção, prefira mudar o número em Andar.
 - [ ] Faça a mão chegar ao alvo antes do nome e tocar na palavra correspondente. Dê tempo a cada passo, retire a mão e mostre o resultado. Repita a sinalização até o último comando, inclusive na vez da criança.
 - [ ] **Mantenha o ritmo com calma.** Depois de cada passo a fala para, com a mão e o resultado na tela: 2 s no passo comum, 3 s no bloco novo e 1,5 s com a gaveta aberta. A fala continua na velocidade normal. No storyboard, é uma pausa com `junto: true`. No MP4, confira se a criança consegue ver cada resultado antes de ouvir o passo seguinte.
+- [ ] Se a fala pede para seguir um caminho com o dedo, o personagem deve acompanhar o trajeto enquanto a criança faz junto. Um único gesto de apontar guarda a posição inicial do alvo. Divida o caminho em pontos visíveis e direcione a mão para cada um com `junto=True`. Omita `segundos` nos gestos intermediários e defina a duração no último para voltar ao repouso uma única vez. Confira a mão no início, no meio e no fim da pausa. Veja a seta em `tesouro_explorador.py`.
 - [ ] Teste os controles na largura da aula. Um botão que aparece ao lado de “Ver como” no computador pode ficar embaixo no celular. Antes de exportar, avance quadro a quadro no instante de trocar a tela. O botão e seu destaque devem sair junto com o painel. Se a receita usa `seca: true` em um controle, confira a transição da base e das sobreposições.
 - [ ] Desenhe os botões na interface real. Com o Estúdio expandido, Verificar projeto fica à direita em Objetivos do projeto, abaixo do editor. Enviar meu projeto aparece na parte de entrega, na barra superior junto de Reduzir. Aproxime com os controles vizinhos visíveis. Diferencie esse botão do Enviar dentro da janela.
 - [ ] Confira o recado opcional “Como foi montar o seu jogo?” e o pedido de ajuda. Teste escrita e ditado, com e sem permissão de voz. Não prometa um microfone que pode estar indisponível.
@@ -80,3 +81,13 @@ Consulte as [regras de montagem e os testes por jogo](../../../docs/aulas-intera
 | Caminho do MP4, legenda, ZIP reaberto e links conferidos | |
 | Problema encontrado, correção na fonte e outros vídeos verificados | |
 | Limitações ou pendências antes da publicação | |
+
+## Falas breves e expressivas
+
+Quando o MFA relata que o tamanho da busca impediu o alinhamento, `alinha.py` tenta uma vez com uma busca mais ampla na mesma tomada. Não há nova gravação nessa tentativa. Se aparecer o aviso, escute as bordas e compare o começo e o fim de cada palavra com o movimento da boca. Confira também se o silêncio entre palavras é real. Ajuste os tempos do convidado em `retiming` e os da narração em `tratamentoVoz` conforme a gravação. Rode `conferir-dialogos.ts` e ouça a troca de vozes no MP4.
+
+## Conferência da entrega
+
+Rode `python -B scripts/cursos/estudio/conferir_cortes.py "pasta da unidade"` com Python 3.11 ou superior e FFmpeg. Use a pasta da montagem que contém `unidade.json`. Para conferir as cópias, acrescente `--video "aula.mp4" --legenda "aula.pt-BR.vtt" --pacote "aula.zip"` com os caminhos de entrega.
+
+O objetivo continua sendo uma pausa de três segundos entre partes. O verificador sinaliza para revisão um silêncio medido abaixo de 2,9 s ou margem inferior a 1,3 s de cada lado até o áudio ou a legenda. Confira de ouvido as emendas e os efeitos e reabra o editável. A comparação de arquivos exige as cópias originais, antes da edição.

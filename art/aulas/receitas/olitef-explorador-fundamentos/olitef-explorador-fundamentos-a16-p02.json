@@ -1,0 +1,361 @@
+{
+  "versao": 1,
+  "cenario": "clube-vila-rua",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 212,
+      "y": 135,
+      "escala": 1.1
+    },
+    {
+      "id": "debinha-crianca",
+      "x": 1658,
+      "y": 197,
+      "escala": 1.06,
+      "de": "Na poupança"
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "clube-vila-emprestavila",
+      "id": "emprestavila",
+      "x": 658,
+      "y": 308,
+      "escala": 1.87,
+      "ate": "Na poupança"
+    },
+    {
+      "arte": "clube-vila-poupancavila",
+      "id": "poupanca",
+      "x": 659,
+      "y": 203,
+      "escala": 1.81,
+      "de": "Na poupança",
+      "ate": "Mas o que acontece"
+    },
+    {
+      "arte": "clube-vila-bancovilacdb",
+      "id": "bancovilacdb",
+      "x": 659,
+      "y": 513,
+      "escala": 1.82,
+      "de": "e no CDB",
+      "ate": "Mas o que acontece"
+    },
+    {
+      "arte": "clube-vila-banco-fechou",
+      "id": "banco-fechou",
+      "x": 766,
+      "y": 282,
+      "escala": 1.64,
+      "de": "Mas o que acontece",
+      "ate": "Ela funciona"
+    },
+    {
+      "arte": "clube-vila-garantia-0",
+      "id": "chegada",
+      "x": 1092,
+      "y": 131,
+      "escala": 1.07,
+      "de": {
+        "fala": "Para isso existe",
+        "offset": 0.27,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Ela funciona",
+      "mover": [
+        {
+          "em": "proteção chamada",
+          "x": 791,
+          "y": 297,
+          "duracao": 0.8,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-garantia-0",
+      "id": "cobertura",
+      "x": 817,
+      "y": 165,
+      "escala": 0.88,
+      "de": "Ela funciona",
+      "ate": "Só que esse escudo"
+    },
+    {
+      "arte": "clube-vila-trava-caixa",
+      "id": "trava-caixa",
+      "x": 638,
+      "y": 498,
+      "escala": 1.26,
+      "de": "Ela funciona",
+      "ate": "Só que esse escudo"
+    },
+    {
+      "arte": "clube-vila-so-ate",
+      "id": "so-ate",
+      "x": 714,
+      "y": 733,
+      "escala": 1,
+      "de": "até um limite",
+      "ate": "Só que esse escudo"
+    },
+    {
+      "arte": "clube-vila-garantia-0",
+      "id": "selecao",
+      "x": 534,
+      "y": 292,
+      "escala": 1.01,
+      "de": "Só que esse escudo",
+      "ate": "É como o capacete"
+    },
+    {
+      "arte": "clube-vila-trava-caixa",
+      "id": "limite",
+      "x": 873,
+      "y": 347,
+      "escala": 1.1,
+      "de": "Só que esse escudo",
+      "ate": "É como o capacete"
+    },
+    {
+      "arte": "clube-vila-bike-vila",
+      "id": "bike-vila",
+      "x": 416,
+      "y": 459,
+      "escala": 1.82,
+      "de": "É como o capacete",
+      "ate": "Por isso antes"
+    },
+    {
+      "arte": "clube-vila-prancha-protege",
+      "id": "prancha-protege",
+      "x": 637,
+      "y": 213,
+      "escala": 1,
+      "de": "É como o capacete",
+      "ate": "Por isso antes"
+    },
+    {
+      "arte": "clube-vila-cabeca-ciclista",
+      "id": "cabeca-ciclista",
+      "x": 685,
+      "y": 297,
+      "escala": 1.27,
+      "de": "É como o capacete",
+      "ate": "Por isso antes"
+    },
+    {
+      "arte": "clube-vila-capacete-vila",
+      "id": "capacete-vila",
+      "x": 688,
+      "y": 156,
+      "escala": 1.27,
+      "de": "É como o capacete",
+      "ate": "Por isso antes",
+      "mover": [
+        {
+          "em": "da bicicleta",
+          "x": 688,
+          "y": 294,
+          "duracao": 0.45,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-perna-vila",
+      "id": "perna-vila",
+      "x": 1097,
+      "y": 289,
+      "escala": 1.3,
+      "de": "É como o capacete",
+      "ate": "Por isso antes"
+    },
+    {
+      "arte": "clube-vila-joelheira-vila",
+      "id": "joelheira-vila",
+      "x": 1254,
+      "y": 272,
+      "escala": 1.26,
+      "de": "põe também",
+      "ate": "Por isso antes"
+    },
+    {
+      "arte": "clube-vila-garantia-0",
+      "id": "regra-fgc",
+      "x": 805,
+      "y": 131,
+      "escala": 0.91,
+      "de": "Por isso antes",
+      "mover": [
+        {
+          "em": "A poupança e o CDB",
+          "x": 536,
+          "y": 131,
+          "duracao": 0.71,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-carta-vitrine-0",
+      "id": "carta-vitrine-0",
+      "x": 429,
+      "y": 486,
+      "escala": 1,
+      "de": "Por isso antes",
+      "mover": []
+    },
+    {
+      "arte": "clube-vila-carta-vitrine-1",
+      "id": "carta-vitrine-1",
+      "x": 699,
+      "y": 486,
+      "escala": 1,
+      "de": "Por isso antes",
+      "mover": []
+    },
+    {
+      "arte": "clube-vila-carta-vitrine-2",
+      "id": "carta-vitrine-2",
+      "x": 969,
+      "y": 486,
+      "escala": 1,
+      "de": "Por isso antes",
+      "mover": [
+        {
+          "em": "A debênture e a ação",
+          "x": 969,
+          "y": 597,
+          "duracao": 0.55,
+          "arco": 0
+        }
+      ]
+    },
+    {
+      "arte": "clube-vila-carta-vitrine-3",
+      "id": "carta-vitrine-3",
+      "x": 1239,
+      "y": 486,
+      "escala": 1,
+      "de": "Por isso antes",
+      "mover": [
+        {
+          "em": "A debênture e a ação",
+          "x": 1239,
+          "y": 597,
+          "duracao": 0.55,
+          "arco": 0
+        }
+      ]
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "cobertura",
+      "plano": "detalhe",
+      "zoom": 1.31,
+      "centroX": 961,
+      "centroY": 487,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Ela funciona",
+      "ate": "Só que esse escudo",
+      "compor": [
+        {
+          "ids": ["helena", "debinha-crianca"],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": "e não conseguir devolver",
+      "pose": "escuta",
+      "segundos": 4.31,
+      "junto": true
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": "se um banco fechar",
+      "pose": "pensar",
+      "segundos": 5.13,
+      "junto": true
+    },
+    {
+      "ator": "helena",
+      "em": "Só que esse escudo",
+      "pose": "pensar",
+      "segundos": 1.58
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": "mas não protege",
+      "pose": "apresentar",
+      "segundos": 1.67,
+      "alvo": "perna-vila"
+    },
+    {
+      "ator": "helena",
+      "em": "A poupança e o CDB estão",
+      "pose": "apresentar",
+      "segundos": 2.4,
+      "alvo": "carta-vitrine-0"
+    },
+    {
+      "ator": "debinha-crianca",
+      "em": "A debênture e a ação",
+      "pose": "apresentar",
+      "segundos": 1.59,
+      "alvo": "carta-vitrine-3"
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "A pergunta sobre o fechamento vem antes do escudo.",
+      "ilustracao": "banco-fechou"
+    },
+    {
+      "acao": "A proteção tem limite.",
+      "ilustracao": "cobertura"
+    },
+    {
+      "acao": "O capacete protege a cabeça.",
+      "ilustracao": "capacete-vila"
+    },
+    {
+      "acao": "O joelho recebe sua própria proteção.",
+      "ilustracao": "joelheira-vila"
+    },
+    {
+      "acao": "Só a poupança e o CDB da vitrine ficam sob o escudo.",
+      "ilustracao": "regra-fgc"
+    }
+  ],
+  "dialogos": [],
+  "som": {
+    "ambiente": "jardim",
+    "volume": 0.38,
+    "efeitos": []
+  },
+  "tratamentoVoz": {
+    "sha256": "330a2b7a2d0731e9857b88187e2b5cac0fc7e6d3c70f31156bdb201893ca4a03",
+    "tempos": [
+      [5.17, 5.17],
+      [5.37, 6.11],
+      [5.45, 6.31],
+      [5.66, 6.51],
+      [7.03, 6.54],
+      [7.17, 7.17],
+      [9.76, 9.82],
+      [10.34, 10.34]
+    ]
+  }
+}

@@ -6,7 +6,7 @@ Fala completa e Na tela: [roteiro da aula](../aulas/19-numeros-ate-o-milhar.rote
 
 ## Clipe video-19-ideia · Quanto vale cada casa
 
-Duração estimada: 61 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `quarto-do-dede` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`
+Duração estimada: 64 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `quarto-do-dede` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -18,7 +18,7 @@ Duração estimada: 61 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 | 6 | “O três está na casa das dezenas.” | detalhe | O 3 ganha contorno e os três pacotes de dez acendem embaixo dele. | só a voz da Helena | outras casas | ligar o algarismo ao valor |
 | 7 | “Dez unidades enchem uma dezena, e dez dezenas enchem uma centena.” | detalhe | Dez soltas viram um pacote; dez pacotes viram uma caixa. | só a voz da Helena | quadro | nomear a ideia |
 | 8 | “É como dinheiro: uma nota de dez e uma moeda de um têm o mesmo algarismo, e valem diferente.” | proximo (corte) | Desenho de 2 a 3 s: uma nota de dez reais ao lado de uma moeda de um real. | Helena `repouso` (satisfeita) | nada da cena principal | analogia |
-| 9 | “Mostre nos dedos quantas dezenas tem no cento e trinta e dois.” | conjunto (corte) | Volta ao quadro de casas, parado, ao lado do Dedé. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `contar-dedos` (satisfeita), junto com quem assiste | tudo | passar a vez |
+| 9 | “Mostre nos dedos quantos pacotes de dez estão fora da caixa de cem.” | conjunto (corte) | Volta ao quadro de casas, parado, ao lado do Dedé. **pausa de 3 s** | Helena `escuta` (atencao); Dedé `contar-dedos` (satisfeita), junto com quem assiste | tudo | passar a vez |
 
 **Último quadro:** o quadro de casas com 1, 3 e 2 e as figurinhas embaixo, enquanto quem assiste mostra nos dedos.
 
@@ -26,7 +26,7 @@ Duração estimada: 61 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 
 ## Clipe video-19-aplicar · Qual número é maior
 
-Duração estimada: 76 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança, Zappy · Cenário: `sala-mesa` · Figurino: Helena `helena-aula`, Debinha criança `debinha-casa`
+Duração estimada: 77 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança, Zappy · Cenário: `sala-mesa` · Figurino: Helena `helena-aula`, Debinha criança `debinha-casa`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |

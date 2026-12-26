@@ -1,8 +1,8 @@
 """Explorador, módulos 5 a 7: aulas 19 a 25 (números até o milhar, reta, contas com troca, vezes, repartir, partes, sólidos).
 
 O conteúdo da BNCC do 2º e do 3º ano e da prova que as aulas 1 a 18 não ensinavam (direção de 24/12/2026)."""
-from . import C, V, Z, Zp
-from .pecas import DESCOBRIR, PROXIMA, analogia, detalhe, gesto, nomear, passar, ponte, prever, retomar, situar
+from . import C, V, X, Z, Zp
+from .pecas import analogia, detalhe, gesto, nomear, passar, ponte, prever, retomar, situar
 
 H, D, B = 'helena', 'dede-crianca', 'debinha-crianca'
 
@@ -22,8 +22,8 @@ AULAS = {
     detalhe('e', 'O três está na casa das dezenas. Por isso ele vale trinta, não três.', 'O 3 ganha contorno e os três pacotes de dez acendem embaixo dele.', 'outras casas', 'ligar o algarismo ao valor', 'contorno', 'casa-das-dezenas'),
     detalhe('n', 'Dez unidades enchem uma dezena, e dez dezenas enchem uma centena. Então cada casa vale dez vezes a casa da direita.', 'Dez soltas viram um pacote; dez pacotes viram uma caixa.', 'quadro', 'nomear a ideia', 'separar-juntar', 'quadro-de-casas'),
     analogia('É como dinheiro: uma nota de dez e uma moeda de um têm o mesmo algarismo, e valem diferente.', 'uma nota de dez reais ao lado de uma moeda de um real.'),
-    gesto('Mostre nos dedos quantas dezenas tem no cento e trinta e dois.', 'Volta ao quadro de casas, parado, ao lado do Dedé.', 'contar-dedos', 'quadro-de-casas'),
-    PROXIMA,
+    gesto('Mostre nos dedos quantos pacotes de dez estão fora da caixa de cem.', 'Volta ao quadro de casas, parado, ao lado do Dedé.', 'contar-dedos', 'quadro-de-casas'),
+    X('u', 'Três pacotes fora da caixa! Juntos, eles valem trinta figurinhas.'),
    ]),
    C('Qual número é maior', [H, B, Zp], 'sala-mesa', {B: 'debinha-casa'},
      ['album-de-figurinhas', 'quadro-de-casas', 'numeral-grande', 'placa-de-mil', 'pecas-do-jogo'],
@@ -39,7 +39,7 @@ AULAS = {
     detalhe('n', 'E depois do cento e noventa e nove? Mais uma unidade: dez unidades viram uma dezena. Agora são dez dezenas: viram uma centena. Duzentos.', 'No quadro, o 199 ganha uma peça solta; as dez soltas viram um pacote, e os dez pacotes viram uma caixa: 200.', 'casas já cheias', 'mostrar as casas virando', 'separar-juntar', 'quadro-de-casas'),
     ponte(19, 'Agora é a sua vez, com o número duzentos e quarenta e três.', 'o quadro de casas vazio e as peças de cem, de dez e de um.'),
     passar('Quantas peças de cada tipo você vai pôr?', 'Nenhuma peça entra no quadro.', 'pecas'),
-    DESCOBRIR,
+    X('u', 'Comece pelas centenas e deixe as unidades para o fim.'),
    ]),
   ]),
 
@@ -59,7 +59,7 @@ AULAS = {
     detalhe('e', 'Do duzentos e cinquenta, volto trinta: três saltos de dez para a esquerda. Chego ao duzentos e vinte.', 'Três arcos pequenos voltam do 250 ao 220.', 'reta', 'tirar na reta', 'trajeto', 'saltos-de-volta'),
     analogia('É como uma escada: subir aumenta, descer diminui, e cada degrau conta.', 'uma escada com um número em cada degrau.'),
     gesto('Com o dedo no ar, dê os dois saltos grandes e os cinco pequenos.', 'Volta à praça; a reta e os saltos parados.', 'apontar-d', 'saltos'),
-    PROXIMA,
+    X('u', 'Dois de cem e cinco de dez. Chegamos a duzentos e cinquenta.'),
    ]),
    C('Perto de qual centena', [H, D, Zp], 'sala-tapete', {D: 'dede-casa'},
      ['pote-de-botoes', 'reta-numerica', 'numeral-grande', 'pino-do-jogo'],
@@ -74,7 +74,7 @@ AULAS = {
     nomear('Daria certo, Zappy, mas demora mais. Primeiro os saltos grandes, depois os pequenos.', 'A reta parada, com o salto grande e o passinho.'),
     ponte(20, 'Agora é a sua vez: o pino está no zero e precisa chegar ao trezentos e quarenta.', 'a reta de 0 a 500 com o pino no zero.'),
     passar('Quantos saltos de cem dá para dar sem passar?', 'O pino não anda.', 'pino'),
-    DESCOBRIR,
+    X('u', 'Veja onde o pino cai depois de cada salto grande.'),
    ]),
   ]),
 
@@ -94,7 +94,7 @@ AULAS = {
     detalhe('p', 'Ela ficou com quarenta e duas contas.', 'O 42 completo, com os quatro colares e as duas soltas ao lado.', 'tudo', 'mostrar o resultado', 'aparecer', 'resultado', 'b:comemorar'),
     analogia('É como guardar ovos numa caixa de dez: encheu, a caixa toda passa a contar como uma.', 'dez ovos entram numa caixa, que se fecha.'),
     gesto('Junte as duas mãos, com os dez dedos: é uma dezena.', 'Volta ao quarto; a conta parada.', 'palma', 'conta-armada'),
-    PROXIMA,
+    X('u', 'São dez dedos juntos. Uma dezena!'),
    ]),
    C('Abrir uma dezena para poder tirar', [H, D], 'sala-mesa', {D: 'dede-casa'},
      ['bloquinho', 'barra-de-dez', 'conta-armada', 'numeral-grande', 'blocos-do-jogo'],
@@ -109,7 +109,7 @@ AULAS = {
     detalhe('e', 'E você também pode inventar um problema para a conta: alguém tinha um tanto, e uma parte saiu.', 'A conta 43 − 18 vira a história do Dedé: os bloquinhos na mesa e a torre.', 'contas', 'mostrar como se inventa', 'aparecer', 'historia-da-conta'),
     ponte(21, 'Agora é a sua vez: trinta e oito mais vinte e cinco. Já há treze unidades juntas.', 'cinco dezenas e treze unidades, na conta armada.'),
     passar('Cabem treze unidades numa casa só?', 'Nenhuma troca feita.', 'unidades'),
-    DESCOBRIR,
+    X('u', 'Procure dez unidades que você possa trocar por uma dezena.'),
    ]),
   ]),
 
@@ -127,8 +127,8 @@ AULAS = {
     Z('E se um vaso tiver só duas flores?', 'conjunto', 'O Zappy aparece ao lado da cerca, longe dos vasos, e fala.', '', 'vasos', 'propor o caso de fronteira'),
     detalhe('e', 'Aí não dá, Zappy: os grupos ficam diferentes. Vezes conta grupos iguais.', 'Um vaso com duas flores aparece ao lado, com um sinal de diferente; depois some.', 'três vasos', 'nomear a ideia', 'comparar', 'vaso-diferente', 'z:pensando', plano='comparacao'),
     analogia('É como comprar pacotes: todos têm o mesmo tanto, e basta saber quantos pacotes são.', 'três pacotes iguais de biscoito, com quatro biscoitos em cada.'),
-    gesto('Conte de quatro em quatro nos dedos, até o terceiro vaso.', 'Volta ao quintal; os vasos parados.', 'contar-dedos', 'vasos'),
-    PROXIMA,
+    gesto('Levante um dedo para cada vaso e conte as flores de quatro em quatro.', 'Volta ao quintal; os vasos parados.', 'contar-dedos', 'vasos'),
+    X('u', 'Quatro, oito, doze. Chegamos ao terceiro vaso.'),
    ]),
    C('Trocar a ordem não muda o total', [H, B], 'quarto-da-debinha', {B: 'debinha-casa'},
      ['cartela-de-adesivos', 'adesivo', 'sinal-de-vezes', 'tabuada', 'numeral-grande', 'lapis'],
@@ -144,7 +144,7 @@ AULAS = {
     detalhe('e', 'E você também pode inventar um problema para a conta. Duas vezes seis: a Debinha tem duas cartelas, com seis adesivos em cada uma. Quantos adesivos são?', 'A conta 2 × 6 vira a história: duas cartelas com seis adesivos.', 'tabuada', 'mostrar como se inventa', 'aparecer', 'historia-da-conta'),
     ponte(22, 'Agora é a sua vez: monte quatro grupos com cinco lápis em cada um.', 'as fileiras vazias e os lápis ao lado.'),
     passar('Quantos lápis vão ser ao todo?', 'Nenhum lápis entra nas fileiras.', 'fileiras'),
-    DESCOBRIR,
+    X('u', 'Monte os quatro grupos e conte de cinco em cinco.'),
    ]),
   ]),
 
@@ -164,7 +164,7 @@ AULAS = {
     detalhe('e', 'E se fossem dezesseis biscoitos? Cinco em cada prato, e sobra um. O que sobra se chama resto.', 'Um biscoito a mais aparece ao lado dos três pratos e fica de fora, com contorno.', 'pratos', 'mostrar o resto', 'contorno', 'biscoito-que-sobra'),
     analogia('É como dar as cartas de um jogo: uma para cada, até o monte acabar.', 'cartas indo, uma a uma, para três lugares na mesa.'),
     gesto('Mostre nos dedos quantos biscoitos ficaram em cada prato.', 'Volta à mesa; os pratos parados.', 'contar-dedos', 'pratos'),
-    PROXIMA,
+    X('u', 'Cada prato ficou com cinco. O biscoito que sobrou fica de fora.'),
    ]),
    C('Metade, dobro e triplo', [H, D, Zp], 'sala-tapete', {D: 'dede-casa'},
      ['carrinho-de-brinquedo', 'caixa-de-brinquedo', 'numeral-grande', 'maca', 'prato'],
@@ -179,7 +179,7 @@ AULAS = {
     detalhe('e', 'E você também pode inventar um problema para a conta: diga o total e quem vai repartir igual.', 'A conta 8 ÷ 2 vira a história dos carrinhos repartidos em dois grupos.', 'grupos', 'mostrar como se inventa', 'aparecer', 'historia-da-conta'),
     ponte(23, 'Agora é a sua vez: reparta doze maçãs em três pratos iguais.', 'doze maçãs e três pratos vazios.'),
     passar('Quantas maçãs vão ficar em cada prato?', 'Nenhuma maçã vai para o prato.', 'pratos'),
-    DESCOBRIR,
+    X('u', 'Distribua uma maçã por prato e continue até acabar.'),
    ]),
   ]),
 
@@ -198,7 +198,7 @@ AULAS = {
     detalhe('n', 'Em cinco, quinta parte. Em dez, décima parte.', 'Mais dois bolos do mesmo tamanho, cortados em 5 e em 10.', 'bolos', 'completar os nomes', 'aparecer', 'quinta-e-decima'),
     analogia('É como uma barra de chocolate: quanto mais gente divide a barra, menor é o pedaço de cada um.', 'a mesma barra dividida em dois e em dez pedaços.'),
     gesto('Aponte com o dedo o pedaço que é a terça parte do bolo.', 'Volta à mesa; o bolo de três pedaços iguais, parado.', 'apontar-d', 'pedacos-iguais'),
-    PROXIMA,
+    X('u', 'Uma das três partes iguais é a terça parte.'),
    ]),
    C('A parte de uma coleção', [H, B], 'feira', {B: 'debinha-casa'},
      ['morango', 'pote', 'numeral-grande', 'barra-do-jogo'],
@@ -212,7 +212,7 @@ AULAS = {
     nomear('A parte também pode ser de uma coleção. É só repartir em grupos iguais e pegar um.', 'Os quatro grupos parados.'),
     ponte(24, 'Agora é a sua vez, com uma barra de quatro partes iguais. Pinte a quarta parte dela.', 'a barra com quatro partes iguais, sem pintura.'),
     passar('Quantas dessas partes você vai pintar?', 'Nenhuma parte pintada.', 'barra'),
-    DESCOBRIR,
+    X('u', 'Confira se as quatro partes têm o mesmo tamanho antes de pintar.'),
    ]),
   ]),
 
@@ -233,7 +233,7 @@ AULAS = {
     detalhe('e', 'O cubo e o bloco retangular são prismas: só têm faces planas, a de cima é igual à de baixo, e as dos lados são retângulos. O quadrado também é um retângulo.', 'As faces de cima e de baixo do cubo e do bloco acendem juntas; depois, as dos lados.', 'outras faces', 'dar nome aos prismas', 'contorno', 'faces-iguais'),
     analogia('A pirâmide é como o telhado de uma torre: embaixo, uma base, e em cima, uma ponta só.', 'uma torre com o telhado em pirâmide.'),
     gesto('Desenhe no ar, com o dedo, um círculo do cilindro.', 'Volta ao tapete; a lata e o chapéu parados.', 'apontar-d', 'cilindro-e-cone'),
-    PROXIMA,
+    X('u', 'O cilindro tem um círculo em cima e outro embaixo.'),
    ]),
    C('A caixa aberta', [H, D], 'quarto-do-dede', {D: 'dede-casa'},
      ['caixa-de-presente', 'planificacao-do-cubo', 'planificacao-da-piramide', 'planificacao-do-cilindro', 'objetos-do-jogo'],
@@ -247,7 +247,7 @@ AULAS = {
     detalhe('e', 'Onde duas faces se encontram há uma aresta. Onde as arestas se encontram há uma ponta, o vértice.', 'No cubo montado, uma aresta e um vértice acendem, um de cada vez.', 'cubo', 'dar nome às partes', 'contorno', 'aresta-e-vertice'),
     ponte(25, 'Agora é a sua vez: há um dado, uma lata, um chapéu e uma bola. Leve cada um ao sólido parecido.', 'os quatro objetos de um lado e os quatro sólidos do outro.'),
     passar('Qual deles tem dois círculos iguais?', 'Nenhum objeto sai do lugar.', 'objetos'),
-    DESCOBRIR,
+    X('u', 'Compare o alto e a base de cada objeto.'),
    ]),
   ]),
 }

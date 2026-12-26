@@ -140,6 +140,18 @@
     transform: translateX(6px);
   }
 }
+@media (prefers-reduced-motion: no-preference) {
+  .fg-salto-na-reta {
+    animation: fg-salto-na-reta 0.46s ease-in-out;
+  }
+}
+
+@keyframes fg-salto-na-reta {
+  50% {
+    transform: translateY(-75px);
+  }
+}
+
 @keyframes fg-hop {
   0%,
   100% {
