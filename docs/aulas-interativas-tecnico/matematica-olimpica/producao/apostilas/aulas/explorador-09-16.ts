@@ -337,7 +337,7 @@ export const aulas: AulaDoAluno[] = [
       {
         t: 'Todos os caminhos, sem esquecer nenhum',
         antes: [
-          'Debinha vai até a praça: 2 quarteirões para a direita e 1 para cima, em qualquer ordem. **Quantos caminhos diferentes ela pode fazer?**',
+          'Debinha também vai de casa até a padaria: 2 quarteirões para a direita e 1 para cima, em qualquer ordem. **Quantos caminhos diferentes ela pode fazer?**',
         ],
         fig: desenho(
           640,

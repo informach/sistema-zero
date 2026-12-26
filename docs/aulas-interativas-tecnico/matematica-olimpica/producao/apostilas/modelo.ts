@@ -78,7 +78,7 @@ export const css = `
 html,body{margin:0}
 body{font-family:Nunito,Arial,sans-serif;text-rendering:geometricPrecision;color:#33405c;font-size:12.4pt;line-height:1.42;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 h1,h2,h3{font-family:'Baloo 2',Arial,sans-serif;color:#0f1a33;margin:0;line-height:1.12;font-weight:800}
-p{margin:0}b{color:#0f1a33}
+p{margin:0;text-wrap:pretty}b{color:#0f1a33}
 svg{display:block;width:100%;height:100%}
 .pagina{position:relative;contain:size;width:210mm;height:297mm;padding:13mm 14mm 17mm;break-after:page;overflow:hidden;display:flex;flex-direction:column;--forte:#1d5be8;--clara:#e6eeff}
 .pagina:last-child{break-after:auto}

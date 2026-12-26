@@ -15,6 +15,7 @@ import pymupdf
 from PIL import Image
 from playwright.sync_api import sync_playwright
 
+sys.stdout.reconfigure(encoding='utf-8')
 RAIZ = Path(__file__).resolve().parents[5]
 CACHE = RAIZ / '.cache/apostilas'
 

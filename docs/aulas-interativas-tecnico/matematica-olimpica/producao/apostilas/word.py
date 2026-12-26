@@ -21,6 +21,7 @@ from docx.oxml.ns import qn
 from docx.shared import Cm, Pt, RGBColor
 from PIL import Image, ImageDraw
 
+sys.stdout.reconfigure(encoding='utf-8')
 AQUI = Path(__file__).resolve().parent
 RAIZ = AQUI.parents[4]
 CACHE = RAIZ / '.cache/apostilas'
