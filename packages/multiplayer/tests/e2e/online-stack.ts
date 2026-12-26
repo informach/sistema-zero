@@ -638,8 +638,16 @@ async function seedFamily(service: AuthService) {
 const family2 = KIDS_STUDIO && auth ? await seedSecondFamily(auth) : null
 async function seedSecondFamily(service: AuthService) {
   const guardian = await service.account({ role: 'customer', firstName: 'Responsável' })
-  const theo = await service.child({ accountId: guardian.id, name: 'Theo', publicNickname: 'cometa' })
-  const nina = await service.child({ accountId: guardian.id, name: 'Nina', publicNickname: 'planeta' })
+  const theo = await service.child({
+    accountId: guardian.id,
+    name: 'Theo',
+    publicNickname: 'cometa',
+  })
+  const nina = await service.child({
+    accountId: guardian.id,
+    name: 'Nina',
+    publicNickname: 'planeta',
+  })
   return {
     guardian,
     children: {

@@ -362,7 +362,8 @@ export function SalaDeJogo({
    * MP-57: o que o leitor de tela anuncia sem a pessoa pedir. Na espera, o "Na sala: …" da própria
    * tela; na partida, que ela começou e, depois de uma queda, que a pessoa voltou para ela.
    */
-  const anuncio = jogando && !fim ? (voltou ? 'Você voltou para a partida.' : 'A partida começou.') : ''
+  const anuncio =
+    jogando && !fim ? (voltou ? 'Você voltou para a partida.' : 'A partida começou.') : ''
 
   return (
     <div className="flex min-h-dvh flex-col bg-background text-foreground" data-sala-de-jogo="">

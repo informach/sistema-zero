@@ -455,7 +455,9 @@ test('MP-57: a criança no tablet e o convidado no celular, com toque, em duas r
     visitor.page.getByRole('heading', { name: 'Este convite não vale mais' }),
   ).toBeVisible({ timeout: 60_000 })
   // O leitor de tela: o foco vai para a janela da recusa, que ele anuncia pelo título.
-  await expect(visitor.page.getByRole('region', { name: 'Este convite não vale mais' })).toBeFocused()
+  await expect(
+    visitor.page.getByRole('region', { name: 'Este convite não vale mais' }),
+  ).toBeFocused()
   await semBarreiras(visitor.page, 'body', 'o convite que não vale, no celular')
   await cabeNaLargura(visitor.page, 'o convite que não vale, no celular')
   await visitor.page.getByRole('button', { name: 'Voltar' }).tap()
@@ -777,7 +779,13 @@ test('MP-57: a criança abre a sala pelo app Kids; quatro jogam, a quinta ouve q
   const g1 = await ensaio<{ origin: string; nickname: string; code: string; id: string }>(
     '/ensaio/kids/convidado?numero=21',
   )
-  const convidado1 = await abrirAparelho(browser, aparelhos.celular, REDE_BOA, 'convidado 1', 57_102)
+  const convidado1 = await abrirAparelho(
+    browser,
+    aparelhos.celular,
+    REDE_BOA,
+    'convidado 1',
+    57_102,
+  )
   await convidadoPede(convidado1, g1, convite)
   await guardianApprovesSomeone(`convidado&id=${g1.id}`)
   await anfitriaAprova(anfitria, g1.nickname)
@@ -880,7 +888,9 @@ test('MP-57: a criança abre a sala pelo app Kids; quatro jogam, a quinta ouve q
   await expect(tempo).toBeHidden()
   // No fim do dia, o relógio da página fecha a área (a janela "O tempo de hoje acabou", com o resto
   // da página parado) e a sala solta a Nina; a sala também tira o lugar dela no fim do direito.
-  const acabou = nina.page.getByRole('alertdialog', { name: /O tempo de hoje acabou|Por hoje é só/ })
+  const acabou = nina.page.getByRole('alertdialog', {
+    name: /O tempo de hoje acabou|Por hoje é só/,
+  })
   await expect(acabou).toBeVisible({
     timeout: Math.max(30_000, fimDoDiaDaNina - performance.now() + 30_000),
   })

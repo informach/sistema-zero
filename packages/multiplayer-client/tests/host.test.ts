@@ -545,18 +545,21 @@ describe('host do navegador (MP-21): suspensão e volta da aba', () => {
 
   test('MP-57: a rede de volta (o `online` da janela) acorda a volta que esperava a próxima tentativa', async () => {
     // A página de verdade (`browserPageLifecycle`) numa janela de mentira: o teste dispara o evento.
-    const listeners = new Map<string, () => void>()
-    const target = {
-      addEventListener(type: string, listener: () => void) {
-        listeners.set(type, listener)
+    const listeners = new Map<string, (event: { persisted?: boolean }) => void>()
+    const target = (prefix: string) => ({
+      addEventListener(type: string, listener: (event: { persisted?: boolean }) => void) {
+        listeners.set(`${prefix}:${type}`, listener)
       },
       removeEventListener(type: string) {
-        listeners.delete(type)
+        listeners.delete(`${prefix}:${type}`)
       },
-    }
+    })
     // A espera só acaba quando a sessão acaba: sem o acordar, a volta não sairia.
     const r = rig({
-      lifecycle: browserPageLifecycle({ ...target, document: { ...target } }),
+      lifecycle: browserPageLifecycle({
+        ...target('window'),
+        document: { ...target('document'), visibilityState: 'visible' },
+      }),
       sleep: (_ms, signal) =>
         new Promise<void>((resolve) => signal.addEventListener('abort', () => resolve())),
     })
@@ -565,7 +568,7 @@ describe('host do navegador (MP-21): suspensão e volta da aba', () => {
     await settle()
     expect(session.status).toBe('reconnecting')
     expect(r.admissions).toEqual([1])
-    listeners.get('online')?.()
+    listeners.get('window:online')?.({})
     await settle()
     await settle()
     expect(r.admissions).toEqual([1, 2])

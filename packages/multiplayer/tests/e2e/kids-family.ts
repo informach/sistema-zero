@@ -250,7 +250,12 @@ function kidsStudioRead(play: KidsPlay, request: Request, path: string): Respons
     return Response.json({
       xp: 0,
       streak: { current: 0, activeToday: false },
-      tools: { band: 'inventor', capabilities: ['studio', 'bridge'], upcoming: [], catalog: 'earned' },
+      tools: {
+        band: 'inventor',
+        capabilities: ['studio', 'bridge'],
+        upcoming: [],
+        catalog: 'earned',
+      },
       parentControls: {
         multiplayerHost: play.hosts.has(profileId),
         multiplayerParticipate: !play.participateOff.has(profileId),

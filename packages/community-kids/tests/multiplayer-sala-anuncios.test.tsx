@@ -105,9 +105,9 @@ describe('a sala de quem entra: sala cheia e o que o leitor de tela ouve', () =>
     expect(anuncio()).toBe('')
     sala.mudar({ ...base, phase: 'playing', room, info })
     expect(anuncio()).toBe('A partida começou.')
-    expect(
-      document.querySelector('[data-sala-anuncio]')?.getAttribute('role') === 'status',
-    ).toBe(true)
+    expect(document.querySelector('[data-sala-anuncio]')?.getAttribute('role') === 'status').toBe(
+      true,
+    )
     sala.mudar({ ...base, phase: 'playing', room, info, reconnecting: true })
     expect(
       (await screen.findByRole('alertdialog', { name: 'Voltando para a partida…' })) !== null,
