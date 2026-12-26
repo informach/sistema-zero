@@ -60,13 +60,15 @@ export const t = (texto: string) =>
     .replace(/(?<!\d)(\d{1,3}) (?=\d{3}(?!\d))/g, (_, n) => `${n}&nbsp;`)
     .replace(/(\d) (?=(?:cm|m|km|mm|g|kg|mg|mL|L|min|h)\b)/g, (_, n) => `${n}&nbsp;`)
     .replace(/ ([+−×÷=]) (?=[\d(])/g, (_, s) => `&nbsp;${s}&nbsp;`)
+    .replaceAll(')(', ')&#8288;(')
     .replace(/\*\*(.+?)\*\*/g, (_, s) => `<b>${s}</b>`)
     .replace(/\^\{([^{}]*)\}/g, (_, s) => `<sup>${s}</sup>`)
     .replace(/_\{([^{}]*)\}/g, (_, s) => `<sub>${s}</sub>`)
     .replace(/√\{([^{}]*)\}/g, (_, s) => `<span class="raiz">√<i>${s}</i></span>`)
     .replace(/\{\{([^{}|]*)\|([^{}|]*)\}\}((?:<\/b>)?)([.,;:?!”)]*)/g, (_, a, b, fecha, ponto) => {
       const fra = `<span class="fra"><i>${a}</i><i>${b}</i></span>`
-      return (ponto ? `<span class="junto">${fra}${ponto}</span>` : fra) + fecha
+      const fim = fecha ? `<span class="fim">${ponto}</span>` : ponto
+      return (ponto ? `<span class="junto">${fra}${fim}</span>` : fra) + fecha
     })
 export const ps = (l: string[]) => l.map((x) => `<p>${t(x)}</p>`).join('')
 
@@ -84,7 +86,7 @@ svg{display:block;width:100%;height:100%}
 .pagina:last-child{break-after:auto}
 .rodape{position:absolute;left:14mm;right:14mm;bottom:7mm;display:flex;justify-content:space-between;font-size:8.8pt;font-weight:700;color:#5d6a83}
 sup,sub{font-size:.7em;line-height:0}
-.raiz,.junto{white-space:nowrap}.raiz i{font-style:normal;border-top:.09em solid;padding:0 .08em}
+.raiz,.junto{white-space:nowrap}.fim{font-weight:400}.raiz i{font-style:normal;border-top:.09em solid;padding:0 .08em}
 .fra{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.02;font-size:.82em;margin:0 .12em}
 .fra i{font-style:normal;padding:0 .2em}.fra i+i{border-top:.09em solid}
 .explorador{font-size:13.2pt}.faisca{font-size:16.5pt;line-height:1.36}.construtor{font-size:12.8pt}.inventor{font-size:12.2pt}.arquiteto{font-size:11.6pt}.visionario,.realizador{font-size:11.2pt}

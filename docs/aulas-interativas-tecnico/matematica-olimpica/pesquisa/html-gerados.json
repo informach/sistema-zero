@@ -43,13 +43,6 @@
   },
   {
     "band": "arquiteto",
-    "stem": "apostila",
-    "html": "docs/aulas-interativas/arquiteto/matematica-olimpica/materiais/apostila.html",
-    "conteudo": "docs/aulas-interativas/arquiteto/matematica-olimpica/materiais/apostila.conteudo.json",
-    "output": "docs/aulas-interativas/arquiteto/matematica-olimpica/materiais/apostila.pdf"
-  },
-  {
-    "band": "arquiteto",
     "stem": "cadernos-de-prova",
     "html": "docs/aulas-interativas/arquiteto/matematica-olimpica/simulados/cadernos-de-prova.html",
     "conteudo": "docs/aulas-interativas/arquiteto/matematica-olimpica/simulados/cadernos-de-prova.conteudo.json",

@@ -49,14 +49,6 @@
   },
   {
     "course": "arquiteto",
-    "book": "apostila",
-    "arquivo": "docs\\aulas-interativas\\arquiteto\\matematica-olimpica\\materiais\\apostila.docx",
-    "paginasPlanejadas": 161,
-    "rodapeReservadoMm": 26,
-    "receita": "caderno-visual adaptado em OOXML; texto editável e capa ilustrada"
-  },
-  {
-    "course": "arquiteto",
     "book": "cadernos-de-prova",
     "arquivo": "docs\\aulas-interativas\\arquiteto\\matematica-olimpica\\simulados\\cadernos-de-prova.docx",
     "paginasPlanejadas": 51,

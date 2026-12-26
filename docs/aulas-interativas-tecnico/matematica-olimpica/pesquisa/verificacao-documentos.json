@@ -1,7 +1,7 @@
 {
-  "documentos": 13,
-  "paginasPDF": 1159,
-  "paginasWord": 1159,
+  "documentos": 12,
+  "paginasPDF": 998,
+  "paginasWord": 998,
   "errors": 0,
   "resultados": [
     {
@@ -79,19 +79,6 @@
       "word": {
         "paginas": 54,
         "menorIntervaloRodapePt": 297.79,
-        "errors": []
-      }
-    },
-    {
-      "arquivo": "docs/aulas-interativas/arquiteto/matematica-olimpica/materiais/apostila.pdf",
-      "pdf": {
-        "paginas": 161,
-        "menorIntervaloRodapePt": 46.42,
-        "errors": []
-      },
-      "word": {
-        "paginas": 161,
-        "menorIntervaloRodapePt": 105.15,
         "errors": []
       }
     },
