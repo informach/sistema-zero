@@ -789,16 +789,16 @@
   flex-wrap: wrap;
   min-height: 60px;
 }
-.ix-foto svg {
-  width: 32px;
-  height: 32px;
-  color: #6b4a2c;
+.ix-clube .ix-desenho > .ix-coelho {
+  width: clamp(64px, 22cqw, 136px);
+  flex: none;
 }
-.ix-foto .lucide-wheat {
-  color: #a06a00;
+.ix-clube .ix-foto > svg {
+  width: min(100%, 155px);
+  height: auto;
 }
-.ix-foto .lucide-carrot {
-  color: #cf5a12;
+.ix-clube .ix-foto > .ix-coelho {
+  width: min(70%, 84px);
 }
 /* O convite de agora, os botões dele e o mural. */
 .ix-convites {

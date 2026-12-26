@@ -160,7 +160,7 @@ ATIVIDADE = {
         tente='Uma receita de bolo responde o que o coelho come?',
     ),
     (11, 1): dict(
-        prompt='Abra o livro na parte certa para conferir o palpite.',
+        prompt='O que cobre o corpo do coelho? Abra a parte certa do livro para conferir o palpite.',
         depois='Compare: qual resposta o livro confirma?',
         hints=['Veja o nome do animal no índice.',
                'Leia o que o livro diz sobre o corpo do coelho.'],

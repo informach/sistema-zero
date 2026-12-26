@@ -466,7 +466,7 @@ Olhe o lugar marcado: é para ouvir ou para ver mexer? Troque o programa.
 
 O mesmo convite virou texto, som e animação. Quem lê, quem ouve e quem olha recebe a mensagem.
 
-“Eu quero saber o que a tartaruga come!” O Dedé foi pesquisar comigo no computador do clube. Aqui no curso, o lugar da pesquisa já está pronto, e você procura à vontade. Primeiro o Dedé escreveu só tartaruga, e olha o que veio: tartaruga de brinquedo, desenho de tartaruga e até um bolo em forma de tartaruga! Por que esse bolo não ajuda na nossa pergunta? Porque ele não conta o que o bicho come. A busca não sabe o que a gente quer, então traz tudo o que tem aquela palavra. Que palavras você juntaria? Tartaruga e comida! Com o nome do bicho e o que a gente quer saber, a busca fica mais certeira. Depois, a gente confere a resposta num livro de quem estuda o assunto, como o guia de animais.
+Oi! “Eu quero saber o que a tartaruga come!” O Dedé vai me ajudar. Aqui no clube, o lugar da pesquisa já está pronto, é de brincadeira. Primeiro o Dedé escreveu só tartaruga, e olha o que veio! Uma tartaruga de brinquedo, desenho de tartaruga e até um bolo em forma de tartaruga! Por que esse bolo não ajuda na nossa pergunta? Porque ele não conta o que o bicho come. A palavra tartaruga serve para tudo isso. Que palavras você juntaria? Tartaruga e comida! Agora dá para procurar a resposta numa página como o guia de animais. Sua vez! O que o coelho come? Toque nas palavras que ajudam a pesquisar. Depois, escolha o resultado que responde à pergunta.
 
 Pesquise o que o coelho come. Escolha as palavras da busca.
 
@@ -484,9 +484,9 @@ Uma receita de bolo responde o que o coelho come?
 
 No guia, o feno aparece na alimentação do coelho. Você conferiu a fonte.
 
-Depois de pesquisar, a gente confere. A Debinha quis saber se o pinguim voa, e eu perguntei com ela para um programa de inteligência artificial, que dá palpites. A resposta veio rapidinho: sim, o pinguim voa bem alto. Faça o joinha: para cima se você acha que o palpite está certo, ou para baixo se acha que não. “Mas a resposta veio com tanta certeza!” Pois é, Zappy, só que esse programa junta palavras que costumam aparecer juntas, e às vezes erra. Por isso a Debinha abriu o livro de animais, procurou pinguim no índice e achou a página: o pinguim tem asas, mas não voa. Ele nada muito bem. Joinha para baixo! O palpite e o livro disseram coisas diferentes, e quem tinha a explicação era o livro.
+Depois de pesquisar, a gente confere. A Debinha quis saber se o pinguim voa. Eu perguntei com ela para um programa de inteligência artificial, e olha só o palpite! Sim, o pinguim voa bem alto. Faça o joinha para cima se acha que está certo, ou para baixo se acha que não. “Mas a resposta veio com tanta certeza!” Pois é, Zappy. Mesmo assim o programa pode errar. A Debinha abriu o guia de animais, procurou pinguim no índice e achou a página. O pinguim tem asas, mas não voa. Ele nada muito bem! Joinha para baixo! Agora, o que cobre o corpo do coelho? A máquina deu um palpite. Toque na parte do livro sobre esse bicho. Depois escolha a resposta que o livro confirma.
 
-Abra o livro na parte certa para conferir o palpite.
+O que cobre o corpo do coelho? Abra a parte certa do livro para conferir o palpite.
 
 Veja o nome do animal no índice.
 
@@ -502,7 +502,7 @@ O palpite diz uma coisa e o livro diz outra. Em qual você confia?
 
 O palpite não servia. O livro ajudou a conferir a resposta.
 
-O livro ajudou a conferir um palpite. Na internet, a gente confere comparando os sites. Navegador é o programa que abre os sites, e existe mais de um. Eu abri dois, cada um com a sua busca, e o Dedé pesquisou nos dois se a tartaruga sai do casco. Um site diz que o casco é duro e faz parte do corpo dela. O outro diz que o casco é duro e que ela sai dele para tomar banho. O que os dois sites dizem igual? Que o casco é duro! O resto é diferente. Aí a gente olha quem escreveu: o primeiro é de uma bióloga, e o segundo é uma história inventada. Em qual você confia para aprender sobre bichos? No da bióloga! A tartaruga nunca sai do casco. Agora é a sua vez! Escolha as palavras para pesquisar o que o coelho come.
+O livro ajudou a conferir um palpite. E na internet? Navegador é o programa que abre os sites. Eu abri dois, e o Dedé pesquisou nos dois se a tartaruga sai do casco. Um site diz que o casco é duro e faz parte do corpo dela. O outro diz que o casco é duro e que ela sai dele para tomar banho. O que os dois sites dizem igual? Que o casco é duro! A gente olha quem escreveu: uma bióloga ou um contador de histórias? Em qual você confia para aprender sobre bichos? No da bióloga! O casco faz parte do corpo. Agora é a sua vez! Toque em Busca Lupa e em Busca Foguete. O que os dois sites dizem igual sobre o coelho? Escolha. Depois veja quem escreveu e toque no site em que você confia.
 
 Faça a pesquisa nos dois navegadores. O que os dois sites dizem igual?
 

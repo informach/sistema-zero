@@ -77,3 +77,9 @@ Comparei os trechos com voz às pausas de boca nos pacotes reabertos das aulas 1
 - Três garrafinhas trocam de lugar com suas etiquetas. O exemplo se repete na pasta do computador, com o nome junto de cada arquivo. Na segunda parte o original continua visível enquanto o gato da cópia ganha o chapéu.
 - A atividade usa novas ilustrações compartilhadas com o vídeo. O mural só mostra a prévia após Testar. No vídeo, o mesmo bolo aparece parado e dança. A demonstração final destaca os três lugares e Testar na posição do jogo, sem entregar a combinação. Os caminhos de Sol e Estrela passaram em explorador-arquivos.spec.ts, inclusive as pistas e a segunda tentativa após um erro.
 - Retirei a entrada duplicada da pergunta da Debinha e corrigi os tempos das bocas. Regravei a parte 3 por uma pronúncia ambígua. Escutei as trocas, conferi 184 quadros de diálogo e reabri o EdAula e três EdSVG. MP4 com 178,13 s, 30 fps, −18,3 LUFS, pico −2,4 dBTP e intervalos entre partes de 3,14 e 3,28 s.
+
+## 11 · Detetives da pesquisa
+
+- No vídeo, Dedé pergunta pela tartaruga e a criança distingue o bolo de um resultado útil. A pergunta sobre o coelho agora aparece antes do palpite da máquina no jogo. A Helena demonstra os dois joinhas em plano próximo. Depois de conferir o pinguim no guia, Helena e Debinha fazem o joinha para baixo.
+- A busca simulada final tem os dois botões no lugar. A página azul aparece primeiro e a verde depois. Conferi essa passagem no MP4. O teste explorador-pesquisa.spec.ts abriu as buscas na ordem inversa, verificou o bloqueio até a segunda, trocou textos e imagens nas duas páginas, percorreu seis erros com recuperação e concluiu a aula.
+- Reabri o EdAula com três EdSVG, conferi 142 quadros de diálogo e escutei as emendas. MP4 de 169,6 s a 30 fps, −18,3 LUFS, pico −2,5 dBTP. Os dois cortes têm 3,17 e 3,22 s de silêncio.

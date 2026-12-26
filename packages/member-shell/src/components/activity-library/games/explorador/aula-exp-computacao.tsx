@@ -320,7 +320,7 @@ const LIDO: Partial<Record<EmPartes, readonly [string, string]>> = {
     'A busca trouxe dois resultados. Receita: bolo em forma de coelho. Guia de animais: o coelho come feno.',
   ],
   sugestao: [
-    'Palpite da máquina: penas.',
+    'O que cobre o corpo do coelho? Palpite da máquina: penas.',
     'Palpite da máquina: penas. Livro: o corpo do coelho é coberto de pelos.',
   ],
   capa: ['Escolha uma figura para salvar a capa.', 'Encontre o mesmo nome entre as duas capas.'],
@@ -803,6 +803,88 @@ function DesenhoDoConvite({ nome }: { nome: string }) {
   )
 }
 
+function CoelhoDoGuia() {
+  return (
+    <svg
+      role="img"
+      aria-label="Coelho do guia de animais"
+      viewBox="0 0 156 174"
+      className="ix-coelho"
+    >
+      <g stroke="#44334e" strokeWidth="4.5" strokeLinejoin="round" strokeLinecap="round">
+        <circle cx="132" cy="136" r="18" fill="#fffaf1" />
+        <path d="M44 160C26 143 23 107 66 92C111 71 139 109 128 149L112 159Z" fill="#df9965" />
+        <path d="M56 128Q38 138 38 159H96V122" fill="#fff4dd" />
+        <path
+          d="M44 72C-10 -3 34 -19 57 53C57 -18 103 -7 78 60C112 66 125 117 88 126C45 139 6 123 13 96Q16 78 44 72Z"
+          fill="#fff9ec"
+        />
+        <path
+          d="M40 74Q69 47 91 66C111 77 110 97 95 106Q76 111 60 96Q56 78 40 74Z"
+          fill="#ebad71"
+          stroke="none"
+        />
+        <path d="M44 59L30 22M68 50Q69 29 77 17" stroke="#fa9d9a" strokeWidth="8" />
+        <path
+          d="M35 101Q27 106 17 98M35 108L10 110M78 104L101 99M80 109L104 112"
+          strokeWidth="2.5"
+        />
+        <path d="M47 105Q44 112 38 109M47 105Q51 112 56 108" strokeWidth="3" fill="none" />
+        <path d="M41 101Q47 98 52 101L47 105Z" fill="#ec767e" strokeWidth="2.5" />
+        <path
+          d="M52 151Q34 148 32 164H59L63 151M81 150Q62 149 60 164H91L93 151M92 148Q79 149 81 164H118Q137 159 126 139"
+          fill="#fff9ec"
+        />
+      </g>
+      <ellipse cx="34" cy="90" rx="6" ry="8" fill="#292742" />
+      <ellipse cx="67" cy="90" rx="6" ry="8" fill="#292742" />
+      <circle cx="36" cy="87" r="2" fill="#fff" />
+      <circle cx="69" cy="87" r="2" fill="#fff" />
+    </svg>
+  )
+}
+
+function ComidaDoCoelho({ muitas }: { muitas: boolean }) {
+  return (
+    <svg viewBox="0 0 162 75" aria-hidden>
+      <g
+        stroke="#945327"
+        fill="#ffdb6b"
+        strokeWidth="3"
+        strokeLinejoin="round"
+        strokeLinecap="round"
+      >
+        <path d="M9 62Q4 44 20 23L69 17Q89 25 80 57L61 67Z" />
+        <path
+          d="M64 24Q45 45 61 66M18 32L50 29M15 42L44 41M20 53L47 51M75 31L69 44M70 53L71 58"
+          fill="none"
+        />
+        <path d="M33 22Q18 39 25 63M53 19Q34 40 43 65" fill="none" strokeWidth="5" />
+      </g>
+      {Array.from({ length: muitas ? 4 : 1 }, (_, k) => (
+        <g
+          key={'raiz' + String(k)}
+          transform={'translate(' + (muitas ? 87 + k * 18 : 115) + ' 5) rotate(9)'}
+        >
+          <path
+            d="M9 21L0 7M9 21L13 3M9 21L18 12"
+            fill="none"
+            stroke="#138958"
+            strokeWidth="5"
+            strokeLinecap="round"
+          />
+          <path
+            d="M1 25Q0 17 10 17Q21 17 19 25L11 59Q8 65 7 58Z"
+            fill="#ff8e31"
+            stroke="#a34717"
+            strokeWidth="2.5"
+          />
+        </g>
+      ))}
+    </svg>
+  )
+}
+
 function CenaDupla({
   c,
   depois,
@@ -894,7 +976,7 @@ function CenaDupla({
     case 'sugestao':
       return (
         <>
-          <Rabbit />
+          <CoelhoDoGuia />
           <div className="ix-livro" aria-live="polite">
             {c === 'busca' ? (
               fim ? (
@@ -1139,12 +1221,8 @@ function DoisSites({
                         : 'Coelho, muito feno e uma cenoura'
                     }
                   >
-                    <Rabbit />
-                    <Wheat />
-                    {s.cenouras === 1 && <Wheat />}
-                    {Array.from({ length: s.cenouras }, (_, k) => (
-                      <Carrot key={'cenoura' + String(k)} />
-                    ))}
+                    <CoelhoDoGuia />
+                    <ComidaDoCoelho muitas={s.cenouras > 1} />
                   </span>
                 ) : (
                   <span>{s.texto}</span>

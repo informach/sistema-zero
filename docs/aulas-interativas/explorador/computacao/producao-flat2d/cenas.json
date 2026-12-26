@@ -5261,7 +5261,7 @@
       "clipe": "computacao-explorador-a11-p01",
       "aula": 11,
       "titulo": "As palavras da busca",
-      "duracaoEstimadaS": 59,
+      "duracaoEstimadaS": 56,
       "elenco": ["helena", "dede-crianca"],
       "cenario": "cantinho-de-leitura",
       "objetos": [
@@ -5298,7 +5298,7 @@
           "alvo": "bolo-tartaruga"
         },
         {
-          "ancora": "A busca não sabe o que a gente quer,",
+          "ancora": "A palavra tartaruga serve para tudo isso.",
           "plano": "detalhe",
           "alvo": "caixa-de-busca"
         },
@@ -5316,6 +5316,10 @@
           "ancora": "como o guia de animais.",
           "plano": "detalhe",
           "alvo": "guia-de-animais"
+        },
+        {
+          "ancora": "Sua vez!",
+          "plano": "medio-da-professora"
         }
       ],
       "eventos": [
@@ -5323,7 +5327,7 @@
           "ancora": "Eu quero saber o que a tartaruga come!",
           "alvo": "tartaruga",
           "mecanismo": "aparecer",
-          "detalhe": "Cantinho de leitura do clube com o computador; ao lado, uma tartaruga num aquário raso; o Dedé fala, olhando para ela"
+          "detalhe": "O Dedé pergunta sobre a tartaruga ao lado do prato com a interrogação"
         },
         {
           "ancora": "Eu quero saber o que a tartaruga come!",
@@ -5335,7 +5339,7 @@
           "ancora": "o lugar da pesquisa já está pronto,",
           "alvo": "computador",
           "mecanismo": "aparecer",
-          "detalhe": "A tela do computador do clube com uma estante de sites já separados; o Dedé diante dela"
+          "detalhe": "O campo da pesquisa simulada aparece entre Helena e Dedé"
         },
         {
           "ancora": "o lugar da pesquisa já está pronto,",
@@ -5347,7 +5351,7 @@
           "ancora": "Primeiro o Dedé escreveu só tartaruga,",
           "alvo": "caixa-de-busca",
           "mecanismo": "aparecer",
-          "detalhe": "A caixa de busca com o desenho de uma tartaruga e a palavra tartaruga"
+          "detalhe": "A palavra tartaruga aparece no campo"
         },
         {
           "ancora": "Primeiro o Dedé escreveu só tartaruga,",
@@ -5375,13 +5379,13 @@
           "pausaS": 4
         },
         {
-          "ancora": "A busca não sabe o que a gente quer,",
+          "ancora": "A palavra tartaruga serve para tudo isso.",
           "alvo": "caixa-de-busca",
           "mecanismo": "troca-de-estado",
-          "detalhe": "A caixa de busca ganha um ponto de interrogação"
+          "detalhe": "As três figuras permanecem com a palavra da busca"
         },
         {
-          "ancora": "A busca não sabe o que a gente quer,",
+          "ancora": "A palavra tartaruga serve para tudo isso.",
           "alvo": "helena",
           "pose": "pensar",
           "expressao": "duvida"
@@ -5390,7 +5394,7 @@
           "ancora": "Que palavras você juntaria?",
           "alvo": "caixa-de-busca",
           "mecanismo": "lugar-vazio-pulsando",
-          "detalhe": "Uma caixa de busca vazia pulsa de leve"
+          "detalhe": "Uma interrogação ocupa o campo"
         },
         {
           "ancora": "Que palavras você juntaria?",
@@ -5403,7 +5407,7 @@
           "ancora": "Tartaruga e comida!",
           "alvo": "caixa-de-busca",
           "mecanismo": "separar-e-juntar",
-          "detalhe": "A figura da tartaruga e a de um prato se encaixam lado a lado na caixa de busca, e chega um cartão com a tartaruga comendo folhas"
+          "detalhe": "Entram os dois termos, o bicho e o prato"
         },
         {
           "ancora": "Tartaruga e comida!",
@@ -5428,15 +5432,27 @@
           "alvo": "helena",
           "pose": "apontar-d",
           "expressao": "atencao"
+        },
+        {
+          "ancora": "Sua vez!",
+          "alvo": "busca",
+          "mecanismo": "aparecer",
+          "detalhe": "O coelho e as duas opções de busca aparecem sem destaque"
+        },
+        {
+          "ancora": "Sua vez!",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
         }
       ],
-      "terminaEm": "a caixa de busca com a tartaruga e o prato, e o guia de animais ao lado da tela; Helena sorri para a câmera"
+      "terminaEm": "o coelho do jogo e as duas buscas"
     },
     {
       "clipe": "computacao-explorador-a11-p02",
       "aula": 11,
       "titulo": "O palpite da máquina",
-      "duracaoEstimadaS": 55,
+      "duracaoEstimadaS": 52,
       "elenco": ["helena", "debinha-crianca", "zappy"],
       "cenario": "cantinho-de-leitura",
       "objetos": [
@@ -5454,11 +5470,11 @@
           "plano": "medio-da-professora"
         },
         {
-          "ancora": "eu perguntei com ela para um programa de inteligência artificial,",
+          "ancora": "Eu perguntei com ela para um programa de inteligência artificial,",
           "plano": "conjunto"
         },
         {
-          "ancora": "sim, o pinguim voa bem alto.",
+          "ancora": "Sim, o pinguim voa bem alto.",
           "plano": "detalhe",
           "alvo": "balao-de-palpite"
         },
@@ -5472,7 +5488,7 @@
           "alvo": "zappy"
         },
         {
-          "ancora": "junta palavras que costumam aparecer juntas,",
+          "ancora": "Mesmo assim o programa pode errar.",
           "plano": "detalhe",
           "alvo": "palavras-figura"
         },
@@ -5482,7 +5498,7 @@
           "alvo": "indice-com-figuras"
         },
         {
-          "ancora": "o pinguim tem asas, mas não voa.",
+          "ancora": "O pinguim tem asas, mas não voa.",
           "plano": "detalhe",
           "alvo": "pinguim-nadando"
         },
@@ -5491,7 +5507,7 @@
           "plano": "medio-da-professora"
         },
         {
-          "ancora": "O palpite e o livro disseram coisas diferentes,",
+          "ancora": "Agora, o que cobre o corpo do coelho?",
           "plano": "comparacao"
         }
       ],
@@ -5509,25 +5525,25 @@
           "expressao": "satisfeita"
         },
         {
-          "ancora": "eu perguntei com ela para um programa de inteligência artificial,",
+          "ancora": "Eu perguntei com ela para um programa de inteligência artificial,",
           "alvo": "tablet",
           "mecanismo": "aparecer",
-          "detalhe": "A Helena segura o tablet, com a Debinha ao lado; na tela, um robozinho de palpites com um balão de resposta"
+          "detalhe": "Debinha pensa na pergunta ao lado da figura do pinguim"
         },
         {
-          "ancora": "eu perguntei com ela para um programa de inteligência artificial,",
+          "ancora": "Eu perguntei com ela para um programa de inteligência artificial,",
           "alvo": "debinha-crianca",
           "pose": "apresentar",
           "expressao": "curiosa"
         },
         {
-          "ancora": "sim, o pinguim voa bem alto.",
+          "ancora": "Sim, o pinguim voa bem alto.",
           "alvo": "balao-de-palpite",
           "mecanismo": "aparecer",
           "detalhe": "O balão do palpite mostra um pinguim voando entre nuvens"
         },
         {
-          "ancora": "sim, o pinguim voa bem alto.",
+          "ancora": "Sim, o pinguim voa bem alto.",
           "alvo": "helena",
           "pose": "pensar",
           "expressao": "duvida"
@@ -5567,13 +5583,13 @@
           "tom": "[thoughtful]"
         },
         {
-          "ancora": "junta palavras que costumam aparecer juntas,",
+          "ancora": "Mesmo assim o programa pode errar.",
           "alvo": "palavras-figura",
           "mecanismo": "separar-e-juntar",
-          "detalhe": "Figuras de asa, pássaro e voar se juntam num balão, e o pinguim entra no meio por engano"
+          "detalhe": "Uma interrogação aparece ao lado do palpite"
         },
         {
-          "ancora": "junta palavras que costumam aparecer juntas,",
+          "ancora": "Mesmo assim o programa pode errar.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "atencao"
@@ -5582,7 +5598,7 @@
           "ancora": "procurou pinguim no índice",
           "alvo": "indice-com-figuras",
           "mecanismo": "trajeto",
-          "detalhe": "O livro aberto no índice com figuras; o dedo da Debinha desce até o pinguim"
+          "detalhe": "O contorno destaca a entrada Pinguim no índice ilustrado"
         },
         {
           "ancora": "procurou pinguim no índice",
@@ -5591,13 +5607,13 @@
           "expressao": "atencao"
         },
         {
-          "ancora": "o pinguim tem asas, mas não voa.",
+          "ancora": "O pinguim tem asas, mas não voa.",
           "alvo": "pinguim-nadando",
           "mecanismo": "troca-de-estado",
           "detalhe": "A página do livro: o pinguim nadando debaixo d'água"
         },
         {
-          "ancora": "o pinguim tem asas, mas não voa.",
+          "ancora": "O pinguim tem asas, mas não voa.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "descoberta"
@@ -5606,7 +5622,7 @@
           "ancora": "Joinha para baixo!",
           "alvo": "balao-de-palpite",
           "mecanismo": "troca-de-estado",
-          "detalhe": "O balão do palpite ganha um x, com o pinguim nadando ao lado"
+          "detalhe": "Helena e Debinha fazem o joinha para baixo. Um xis marca o palpite e o visto marca o guia"
         },
         {
           "ancora": "Joinha para baixo!",
@@ -5615,25 +5631,25 @@
           "expressao": "satisfeita"
         },
         {
-          "ancora": "O palpite e o livro disseram coisas diferentes,",
+          "ancora": "Agora, o que cobre o corpo do coelho?",
           "alvo": "livro-de-animais",
           "mecanismo": "comparar-lado-a-lado",
-          "detalhe": "O palpite e a página do livro lado a lado; a página ganha um visto"
+          "detalhe": "O coelho da atividade aparece com os capítulos Coelhos e Aves"
         },
         {
-          "ancora": "O palpite e o livro disseram coisas diferentes,",
+          "ancora": "Agora, o que cobre o corpo do coelho?",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "satisfeita"
         }
       ],
-      "terminaEm": "a página do livro com o visto e o palpite com o x, lado a lado; Helena sorri para a câmera"
+      "terminaEm": "o coelho e o livro da atividade"
     },
     {
       "clipe": "computacao-explorador-a11-p03",
       "aula": 11,
       "titulo": "Dois sites, lado a lado",
-      "duracaoEstimadaS": 60,
+      "duracaoEstimadaS": 58,
       "elenco": ["helena", "dede-crianca"],
       "cenario": "cantinho-de-leitura",
       "objetos": [
@@ -5677,7 +5693,7 @@
           "plano": "comparacao"
         },
         {
-          "ancora": "a gente olha quem escreveu:",
+          "ancora": "A gente olha quem escreveu:",
           "plano": "comparacao"
         },
         {
@@ -5723,7 +5739,7 @@
           "ancora": "o Dedé pesquisou nos dois",
           "alvo": "dois-navegadores",
           "mecanismo": "copiar",
-          "detalhe": "A figura da tartaruga e a do casco entram na busca da janela azul e, igual, na da verde"
+          "detalhe": "As mesmas palavras aparecem nas duas buscas"
         },
         {
           "ancora": "o Dedé pesquisou nos dois",
@@ -5766,7 +5782,7 @@
           "ancora": "Que o casco é duro!",
           "alvo": "casco",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "O casco ganha o mesmo contorno nas duas páginas"
+          "detalhe": "O mesmo contorno destaca Casco duro nas duas páginas"
         },
         {
           "ancora": "Que o casco é duro!",
@@ -5781,13 +5797,13 @@
           "expressao": "satisfeita"
         },
         {
-          "ancora": "a gente olha quem escreveu:",
+          "ancora": "A gente olha quem escreveu:",
           "alvo": "dois-navegadores",
           "mecanismo": "aparecer",
-          "detalhe": "Embaixo de cada página entra uma figura: uma lupa e um caderno de campo na azul, um livro de contos com estrelas na verde"
+          "detalhe": "A lupa identifica a bióloga e a estrela identifica quem conta histórias"
         },
         {
-          "ancora": "a gente olha quem escreveu:",
+          "ancora": "A gente olha quem escreveu:",
           "alvo": "helena",
           "pose": "apontar-d",
           "expressao": "atencao"
@@ -5803,7 +5819,7 @@
           "ancora": "No da bióloga!",
           "alvo": "site-da-biologa",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "A página azul ganha um visto; ao lado do computador, a tartaruga do aquário anda com o casco"
+          "detalhe": "Um visto destaca a página da bióloga"
         },
         {
           "ancora": "No da bióloga!",
@@ -5815,7 +5831,7 @@
           "ancora": "Agora é a sua vez!",
           "alvo": "helena",
           "mecanismo": "aparecer",
-          "detalhe": "Helena volta ao primeiro plano; as duas janelas vazias ao fundo"
+          "detalhe": "Helena apresenta as buscas Lupa e Foguete. O destaque passa de uma para a outra. Depois aparecem as páginas e o lugar do autor"
         },
         {
           "ancora": "Agora é a sua vez!",
@@ -5824,7 +5840,7 @@
           "expressao": "satisfeita"
         }
       ],
-      "terminaEm": "as duas janelas com a busca vazia ao fundo; Helena passa a vez"
+      "terminaEm": "as duas janelas com os locais das assinaturas em destaque"
     },
     {
       "clipe": "computacao-explorador-a12-p01",
