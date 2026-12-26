@@ -21,18 +21,32 @@
  * desfazer, mesmo salvamento. Tudo que muda o documento é UM commit. O trabalho mora no documento:
  * `arquiteto` (critérios, comparação, decisões, referências, cores, setas) e `visionario`.
  */
+
 import type { ArquitetoContexto, ArquitetoNota } from '@sistemazero/core/creations/arquiteto-work'
 import { resumoDosTestes } from '@sistemazero/core/creations/visionario-work'
+import {
+  Ajuste,
+  Ajustes,
+  Botao,
+  Instrumento,
+  Instrumentos,
+  LadoDaFerramenta,
+} from '@sistemazero/ui/kids'
+import { RodapeDaFerramenta } from '@sistemazero/ui/kids/galeria'
+import { Minus, Plus } from 'lucide-react'
 import { type JSX, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { COPY } from '../../../core/copy'
 import { newId } from '../../../core/id'
 import { snapshotVectorAsset } from '../../../core/vectorVersions'
 import type { PathfinderOp } from '../../../vector/pathfinder'
 import { usePintaApp } from '../../appContext'
-import { isPlainClick, usePintaHostChrome } from '../../hostChrome'
+import { usePintaHostChrome } from '../../hostChrome'
 import { useToast } from '../../ui/Toast'
-import { CarinhasButton } from '../Carinhas'
+import { BarraDoPinta } from '../BarraDoPinta'
+import { CoresDoDesenho } from '../CoresDoDesenho'
 import { useEditor, useEditorStores, useSession } from '../editorContext'
+import { MedidaDoQuadro } from '../MedidaDoQuadro'
+import { TECLAS_DO_PINTA, TelaDoPinta } from '../TelaDoPinta'
 import { useStudioResync } from '../useStudioResync'
 import { useVectorEditor } from '../vector/VectorEditorScope'
 import { VectorStage } from '../vector/VectorStage'
@@ -63,18 +77,16 @@ import {
   votar,
 } from './arquiteto'
 import { ARQUITETO_COPY as A } from './arquitetoCopy'
-import { FORMAS, type Forma, Miniatura, type Preenchimento, SeloGuardado } from './BarraVetorial'
+import { FORMAS, type Forma, Miniatura, type Preenchimento } from './BarraVetorial'
 import { Traco } from './ConstrutorEscolher'
 import { ConstrutorQuadros } from './ConstrutorQuadros'
 import { camadasDoDesenho, type DesenhoComCamadas, temCamadas } from './camadas'
 import { ExploradorTocador } from './ExploradorQuadros'
-import { FAISCA_ZAPPY_SRC, FaiscaOuvir } from './FaiscaZappy'
 import { CONSTRUTOR_THICKNESS, FAISCA_COLORS, FAISCA_START_COLOR, paintShape } from './faiscaEditor'
 import { useFaixaNaAula } from './faixaNaAula'
 import type { AlvoDoInventor } from './InventorCamadas'
 import { PainelDesenhar, useDesenharDoInventor } from './InventorDesenhar'
 import { PainelVersoes } from './InventorPaineis'
-import { IconeAjuda, IconeDesfazer, IconeEstrelaCheia, IconeRefazer, IconeVoltar } from './icones'
 import { INVENTOR_QUADROS_MAX, impressaoParaConferir } from './inventor'
 import { Festa, useProntoDaFaixa } from './ProntoDaFaixa'
 import { useArquivoVetorial } from './useArquivoVetorial'
@@ -99,6 +111,7 @@ import {
   SubabasDoTestar,
   type SubDoTestar,
 } from './VisionarioTarefas'
+import { useVerMexer } from './verMexer'
 import {
   comCriteriosDaParte,
   comIntencao,
@@ -148,16 +161,7 @@ const TAREFAS: ReadonlyArray<{ id: Tarefa; d: string }> = [
   { id: 'estados', d: 'M4 7h6v6H4zM14 11h6v6h-6zM10 10h4' },
 ]
 
-const BOTOES_DA_BARRA: ReadonlyArray<{
-  id: Exclude<PainelDoVisionario, 'atalhos'>
-  d: string
-}> = [
-  { id: 'proposta', d: 'M12 3l2.5 5 5.5.8-4 3.9.9 5.5L12 15.6 7.1 18.2 8 12.7 4 8.8 9.5 8z' },
-  { id: 'decisoes', d: 'M5 4h11l3 3v13H5zM9 10h6M9 14h6' },
-  { id: 'versoes', d: 'M12 8v4l3 2M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5' },
-  { id: 'entrega', d: 'M4 7l8-4 8 4v10l-8 4-8-4zM4 7l8 4 8-4M12 11v10' },
-  { id: 'apoios', d: 'M4 6h16M4 12h16M4 18h10' },
-]
+const PAINEIS = ['proposta', 'decisoes', 'versoes', 'entrega', 'apoios'] as const
 
 const MISTURAS: readonly PathfinderOp[] = ['unir', 'menos-frente', 'intersecao', 'excluir']
 
@@ -215,8 +219,6 @@ function VisionarioTela({
   } = useVectorEditor()
   const asset = useEditor((state) => state.asset) as DesenhoDoVisionario
   const savedAsset = useEditor((state) => state.savedAsset)
-  const canUndo = useEditor((state) => state.canUndo)
-  const canRedo = useEditor((state) => state.canRedo)
   const animationId = useSession((state) => state.animationId)
   const frameIndex = useSession((state) => state.frameIndex)
   // O modo aula (`FAIXA_NA_AULA`): só o que a professora liberou aparece (o resto SOME), sem
@@ -227,7 +229,7 @@ function VisionarioTela({
     () => VISIONARIO_TOOLS.filter((info) => visionarioLiberada(info, liberada)),
     [liberada],
   )
-  const { pronto, finishing, festa, fecharFesta } = useProntoDaFaixa()
+  const pronto = useProntoDaFaixa('visionario', onBack)
 
   const [tarefa, setTarefa] = useState<Tarefa>('desenhar')
   const [sub, setSub] = useState<SubDoTestar>('contextos')
@@ -482,6 +484,13 @@ function VisionarioTela({
           .map((shape) => shape.id),
       )
   }
+
+  const verMexer = useVerMexer({
+    tocando,
+    onTocando: setTocando,
+    menosMovimento: apoios.menosMovimento,
+    onFala: fala,
+  })
 
   function trocarTarefa(next: Tarefa, proximaSub?: SubDoTestar): void {
     setTarefa(next)
@@ -877,14 +886,12 @@ function VisionarioTela({
     tarefa !== 'desenhar' || tool === 'mao' ? null : (
       <div className="pin-inventor-carta">
         {tool === 'lapis' || tool === 'linha' || tool === 'apagar' || tool === 'caneta' ? (
-          <fieldset className="pin-inventor-segmentos" aria-label={COPY.construtor.grossura}>
+          <Ajustes nome={COPY.construtor.grossura}>
             {CONSTRUTOR_THICKNESS.map((item) => (
-              <button
+              <Ajuste
                 key={item.label}
-                type="button"
-                className="pin-inventor-segmento"
                 aria-label={item.label}
-                aria-pressed={grossura === item.width}
+                escolhido={grossura === item.width}
                 onClick={() => {
                   setGrossura(item.width)
                   armarTraco(cor, item.width)
@@ -894,146 +901,99 @@ function VisionarioTela({
                   className="pin-faisca-ponto"
                   style={{ width: item.dot / 1.5, height: item.dot / 1.5, background: cor }}
                 />
-              </button>
+              </Ajuste>
             ))}
-          </fieldset>
+          </Ajustes>
         ) : null}
         {tool === 'formas' ? (
-          <fieldset className="pin-inventor-segmentos" aria-label={COPY.construtor.formas}>
+          <Ajustes nome={COPY.construtor.formas}>
             {FORMAS.filter(
               (item) => FORMAS_DO_VISIONARIO.includes(item.tool) && liberada(item.tool),
             ).map((item) => (
-              <button
+              <Ajuste
                 key={item.id}
-                type="button"
-                className="pin-inventor-segmento"
                 aria-label={COPY.construtor.forma[item.id]}
-                aria-pressed={forma === item.id}
+                escolhido={forma === item.id}
                 onClick={() => {
                   setForma(item.id)
                   setTool(item.tool)
                 }}
               >
                 <Traco d={item.d} size={18} />
-              </button>
+              </Ajuste>
             ))}
-          </fieldset>
+          </Ajustes>
         ) : null}
         {tool === 'poligono' || tool === 'estrela' ? (
-          <fieldset
-            className="pin-inventor-segmentos pin-visionario-passo"
-            aria-label={tool === 'poligono' ? V.lados : V.pontas}
-          >
-            <button
-              type="button"
-              className="pin-inventor-segmento"
-              aria-label={V.menos(tool === 'poligono' ? V.lados : V.pontas)}
+          <Ajustes nome={tool === 'poligono' ? V.lados : V.pontas}>
+            <Ajuste
+              jeito="so-desenho"
+              desenho={<Minus aria-hidden="true" />}
+              nome={V.menos(tool === 'poligono' ? V.lados : V.pontas)}
               onClick={() =>
                 tool === 'poligono'
                   ? setPolygonSides(Math.max(3, polygonSides - 1))
                   : setStarTips(Math.max(3, starTips - 1))
               }
-            >
-              −
-            </button>
+            />
             <output className="pin-visionario-passo__valor" aria-live="polite">
               {tool === 'poligono' ? polygonSides : starTips}
             </output>
-            <button
-              type="button"
-              className="pin-inventor-segmento"
-              aria-label={V.mais(tool === 'poligono' ? V.lados : V.pontas)}
+            <Ajuste
+              jeito="so-desenho"
+              desenho={<Plus aria-hidden="true" />}
+              nome={V.mais(tool === 'poligono' ? V.lados : V.pontas)}
               onClick={() =>
                 tool === 'poligono'
                   ? setPolygonSides(Math.min(12, polygonSides + 1))
                   : setStarTips(Math.min(12, starTips + 1))
               }
-            >
-              +
-            </button>
-          </fieldset>
+            />
+          </Ajustes>
         ) : null}
         {DE_FORMA.includes(tool) ? (
-          <fieldset className="pin-inventor-segmentos" aria-label={COPY.construtor.comoFica}>
+          <Ajustes nome={COPY.construtor.comoFica}>
             {(['cheia', 'contorno', 'osDois'] as const).map((id) => (
-              <button
+              <Ajuste
                 key={id}
-                type="button"
-                className="pin-inventor-segmento"
-                aria-pressed={preenchimento === id}
+                escolhido={preenchimento === id}
                 onClick={() => {
                   setPreenchimento(id)
                   armarFormas(cor, id, grossura)
                 }}
               >
                 {COPY.construtor.preenchimento[id]}
-              </button>
+              </Ajuste>
             ))}
-          </fieldset>
+          </Ajustes>
         ) : null}
         {tool === 'balde' ? (
-          <fieldset className="pin-inventor-segmentos" aria-label={COPY.construtor.baldePinta}>
+          <Ajustes nome={COPY.construtor.baldePinta}>
             {(['fundo', 'contorno'] as const).map((id) => (
-              <button
-                key={id}
-                type="button"
-                className="pin-inventor-segmento"
-                aria-pressed={balde === id}
-                onClick={() => setBalde(id)}
-              >
+              <Ajuste key={id} escolhido={balde === id} onClick={() => setBalde(id)}>
                 {COPY.construtor.baldeModo[id]}
-              </button>
+              </Ajuste>
             ))}
-          </fieldset>
+          </Ajustes>
         ) : null}
         {tool === 'degrade' ? (
-          <fieldset className="pin-inventor-segmentos" aria-label={A.degradeAria}>
+          <Ajustes nome={A.degradeAria}>
             {(['horizontal', 'vertical', 'radial'] as const).map((id) => (
-              <button
-                key={id}
-                type="button"
-                className="pin-inventor-segmento"
-                onClick={() => degrade(id)}
-              >
+              <Ajuste key={id} onClick={() => degrade(id)}>
                 {A.degradePresets[id]}
-              </button>
+              </Ajuste>
             ))}
-            <button type="button" className="pin-inventor-segmento" onClick={() => degrade(null)}>
-              {A.semDegrade}
-            </button>
-          </fieldset>
+            <Ajuste onClick={() => degrade(null)}>{A.semDegrade}</Ajuste>
+          </Ajustes>
         ) : null}
         {tool === 'misturar' ? (
-          <fieldset className="pin-inventor-segmentos" aria-label={A.misturarAria}>
+          <Ajustes nome={A.misturarAria}>
             {MISTURAS.map((id) => (
-              <button
-                key={id}
-                type="button"
-                className="pin-inventor-segmento"
-                onClick={() => misturar(id)}
-              >
+              <Ajuste key={id} onClick={() => misturar(id)}>
                 {A.misturar[id]}
-              </button>
+              </Ajuste>
             ))}
-          </fieldset>
-        ) : null}
-        {comCor ? (
-          <fieldset
-            className="pin-inventor-cores"
-            aria-label={fase === 'prototipo' ? V.cinzasRotulo : COPY.faisca.colors}
-          >
-            {paleta.map((item) => (
-              <button
-                key={item.hex}
-                type="button"
-                className="pin-inventor-cor"
-                aria-label={item.name}
-                aria-pressed={cor.toLowerCase() === item.hex.toLowerCase()}
-                style={{ background: item.hex }}
-                onClick={() => escolherCor(item.hex)}
-              />
-            ))}
-          </fieldset>
+          </Ajustes>
         ) : null}
       </div>
     )
@@ -1051,220 +1011,130 @@ function VisionarioTela({
         : V.tarefaFala[tarefa]
 
   return (
-    <div
-      className="pin-faisca pin-faisca--explorador pin-faisca--construtor pin-faisca--inventor pin-faisca--arquiteto pin-faisca--visionario flex min-h-0 flex-1 flex-col"
-      data-pin-faisca=""
-      data-pin-faixa="visionario"
+    <TelaDoPinta
+      faixa="visionario"
+      barra={
+        <BarraDoPinta
+          onBack={onBack}
+          closing={closing}
+          miniatura={<Miniatura />}
+          paineis={{ ids: PAINEIS, aberto: painel, trocar: trocarPainel }}
+          pronto={pronto}
+        />
+      }
+      rodape={
+        <RodapeDaFerramenta
+          dica={textoDoRodape}
+          ouvir={apoios.ouvir || !apoios.zappySoQuandoPedir ? textoDoOuvir : null}
+          zappy={mostraZappy}
+          pedirDica={
+            apoios.zappySoQuandoPedir
+              ? { aberta: dicaAberta, onClick: () => setDicaAberta(!dicaAberta) }
+              : undefined
+          }
+          teclas={apoios.atalhos ? TECLAS_DO_PINTA : undefined}
+          onAtalhos={apoios.atalhos ? () => setPainel('atalhos') : undefined}
+        />
+      }
+      janelas={<Festa pronto={pronto} />}
     >
-      <header className="pin-faisca-barra">
-        {onBack ? (
-          <button
-            type="button"
-            className="pin-faisca-ib"
-            aria-label={A.voltar}
-            disabled={closing}
-            aria-busy={closing}
-            onClick={onBack}
-          >
-            <IconeVoltar />
-          </button>
-        ) : null}
-        <Miniatura />
-        <span className="pin-faisca-nome">
-          <span className="pin-faisca-nome__texto" title={asset.name}>
-            {asset.name}
-          </span>
-          <SeloGuardado />
-          {objetivo || publico ? (
-            <span className="pin-visionario-projeto">{V.projeto(objetivo, publico)}</span>
-          ) : null}
-        </span>
-        <span className="pin-faisca-divisoria" aria-hidden="true" />
-        <button
-          type="button"
-          className="pin-faisca-ib"
-          aria-label={COPY.faisca.undo}
-          disabled={!canUndo}
-          onClick={() => editor.getState().undo()}
-        >
-          <IconeDesfazer />
-        </button>
-        <button
-          type="button"
-          className="pin-faisca-ib"
-          aria-label={COPY.explorador.redo}
-          disabled={!canRedo}
-          onClick={() => editor.getState().redo()}
-        >
-          <IconeRefazer />
-        </button>
-        <CarinhasButton />
-        <span className="pin-faisca-espaco" />
-        {BOTOES_DA_BARRA.map((botao) => (
-          <button
-            key={botao.id}
-            type="button"
-            className="pin-construtor-pilula"
-            aria-expanded={painel === botao.id}
-            onClick={() => trocarPainel(botao.id)}
-          >
-            <Traco d={botao.d} size={19} />
-            {V.paineis[botao.id]}
-          </button>
-        ))}
-        {askHelp ? (
-          <a
-            className="pin-faisca-ajuda"
-            href={askHelp.href}
-            onClick={(event) => {
-              if (!askHelp.onNavigate || !isPlainClick(event)) return
-              event.preventDefault()
-              askHelp.onNavigate()
-            }}
-          >
-            <IconeAjuda />
-            {askHelp.label}
-          </a>
-        ) : null}
-        {aula.naAula ? (
-          <button
-            type="button"
-            className="pin-faisca-pronto"
-            disabled={finishing}
-            aria-busy={finishing}
-            onClick={pronto}
-          >
-            <IconeEstrelaCheia />
-            {COPY.faisca.done}
-          </button>
-        ) : null}
-      </header>
-      <div className="pin-faisca-linha">
-        <nav
-          aria-label={COPY.faisca.tools}
-          className="pin-faisca-trilho pin-arquiteto-trilho pin-visionario-trilho"
-        >
-          {GRUPOS_DO_TRILHO.map((grupo) => {
-            const doGrupo = ferramentas.filter((info) => info.grupo === grupo)
-            if (doGrupo.length === 0) return null
-            return (
-              <fieldset key={grupo} aria-label={V.grupos[grupo]} className="pin-visionario-grupo">
-                <p className="pin-visionario-grupo__nome" aria-hidden="true">
-                  {V.grupos[grupo]}
-                </p>
-                {doGrupo.map((info) => {
-                  const marca = info.nova && !usadas.includes(info.id as NovidadeDoVisionario)
-                  return (
-                    <button
-                      key={info.id}
-                      type="button"
-                      className="pin-faisca-inst"
-                      aria-pressed={tool === info.id}
-                      aria-keyshortcuts={info.tecla ?? undefined}
-                      title={A.ferramentaTitulo(info.label, info.tecla)}
-                      onClick={() => escolherFerramenta(info.id)}
-                    >
-                      <span
-                        className="pin-faisca-lad"
-                        style={{ background: info.tile, color: info.ink }}
-                      >
-                        <Traco d={info.d} size={20} />
-                      </span>
-                      {info.label}
-                      {marca ? (
-                        <>
-                          <span className="pin-visionario-nova" aria-hidden="true" />
-                          <span className="sr-only">{V.novaNestaFaixaSr}</span>
-                        </>
-                      ) : null}
-                      {apoios.atalhos && info.tecla ? (
-                        <span
-                          className="pin-inventor-tecla pin-inventor-tecla--canto"
-                          aria-hidden="true"
-                        >
-                          {info.tecla}
-                        </span>
-                      ) : null}
-                    </button>
-                  )
-                })}
-              </fieldset>
-            )
-          })}
-        </nav>
-        <div className="pin-faisca-centro pin-inventor-centro pin-arquiteto-centro">
-          <div className="pin-inventor-palco-barra">
-            <fieldset className="pin-inventor-tarefas" aria-label={A.tarefa}>
-              {TAREFAS.map((item) => (
-                <button
-                  key={item.id}
-                  type="button"
-                  className="pin-inventor-tarefa"
-                  aria-pressed={tarefa === item.id}
-                  onClick={() => trocarTarefa(item.id)}
-                >
-                  <Traco d={item.d} size={18} />
-                  {V.tarefas[item.id]}
-                </button>
+      <Instrumentos rotulo={COPY.faisca.tools} colunas={3} className="pin-visionario-trilho">
+        {GRUPOS_DO_TRILHO.map((grupo) => {
+          const doGrupo = ferramentas.filter((info) => info.grupo === grupo)
+          if (doGrupo.length === 0) return null
+          return (
+            <fieldset key={grupo} aria-label={V.grupos[grupo]} className="pin-visionario-grupo">
+              <p className="pin-visionario-grupo__nome" aria-hidden="true">
+                {V.grupos[grupo]}
+              </p>
+              {doGrupo.map((info) => (
+                <Instrumento
+                  key={info.id}
+                  nome={info.label}
+                  cor={info.cor}
+                  desenho={<Traco d={info.d} size={20} />}
+                  escolhido={tool === info.id}
+                  tecla={apoios.atalhos ? info.tecla : null}
+                  novo={
+                    info.nova &&
+                    !usadas.includes(info.id as NovidadeDoVisionario) &&
+                    V.novaNestaFaixaSr
+                  }
+                  aria-keyshortcuts={info.tecla ?? undefined}
+                  title={A.ferramentaTitulo(info.label, info.tecla)}
+                  onClick={() => escolherFerramenta(info.id)}
+                />
               ))}
             </fieldset>
-            <span className="pin-faisca-espaco" />
-            {tarefa === 'desenhar' ? (
-              <span className="pin-inventor-chip pin-inventor-dimensao" title={A.tamanhoDoQuadro}>
-                <span className="sr-only">{A.tamanhoDoQuadro}: </span>
-                {A.dimensao(quadro.width, quadro.height)}
-              </span>
-            ) : null}
-            {tarefa === 'comparar' && versaoA ? (
-              <button
-                type="button"
-                className="pin-construtor-mini"
-                aria-pressed={testarJogo}
-                onClick={() => {
-                  setTestarJogo(!testarJogo)
-                  fala(testarJogo ? A.testarSaiu : A.testarFala, true)
-                }}
+          )
+        })}
+      </Instrumentos>
+      <div className="pin-faisca-centro pin-inventor-centro pin-arquiteto-centro">
+        {objetivo || publico ? (
+          <p className="pin-visionario-projeto">{V.projeto(objetivo, publico)}</p>
+        ) : null}
+        <div className="pin-inventor-palco-barra">
+          <Ajustes juntos nome={A.tarefa}>
+            {TAREFAS.map((item) => (
+              <Ajuste
+                key={item.id}
+                escolhido={tarefa === item.id}
+                onClick={() => trocarTarefa(item.id)}
               >
-                {A.testarNoJogo}
-              </button>
-            ) : null}
-            {tarefa === 'testar' ? (
-              <SubabasDoTestar
-                sub={subVisivel}
-                subs={subs}
-                onSub={(id) => {
-                  setSub(id)
-                  fala(V.subFala[id], true)
-                }}
-              />
-            ) : null}
-          </div>
-          {estudo ? (
-            <div className="pin-arquiteto-estudo" role="status">
-              <span>{A.estudoFaixa(estudo.titulo)}</span>
-              <button type="button" className="pin-construtor-mini" onClick={sairDoEstudoAgora}>
-                {A.voltarAoDesenho}
-              </button>
-            </div>
-          ) : null}
-          {cartaDaFerramenta}
-          {novidade ? (
-            <CartaNova
-              id={null}
-              info={V.novidade[novidade]}
-              podeEstudar={!aula.naAula && !estudo}
-              onFechar={() => {
-                marcarUsada(novidade)
-                setNovidade(null)
+                <Traco d={item.d} size={18} />
+                {V.tarefas[item.id]}
+              </Ajuste>
+            ))}
+          </Ajustes>
+          <span className="pin-faisca-espaco" />
+          {tarefa === 'desenhar' ? <MedidaDoQuadro {...quadro} /> : null}
+          {tarefa === 'comparar' && versaoA ? (
+            <Ajuste
+              escolhido={testarJogo}
+              onClick={() => {
+                setTestarJogo(!testarJogo)
+                fala(testarJogo ? A.testarSaiu : A.testarFala, true)
               }}
-              onExperimentar={experimentar}
-              onUsar={() => {
-                marcarUsada(novidade)
-                setNovidade(null)
-                fala(A.usarFala, true)
+            >
+              {A.testarNoJogo}
+            </Ajuste>
+          ) : null}
+          {tarefa === 'testar' ? (
+            <SubabasDoTestar
+              sub={subVisivel}
+              subs={subs}
+              onSub={(id) => {
+                setSub(id)
+                fala(V.subFala[id], true)
               }}
             />
           ) : null}
+        </div>
+        {estudo ? (
+          <div className="pin-arquiteto-estudo" role="status">
+            <span>{A.estudoFaixa(estudo.titulo)}</span>
+            <Ajuste onClick={sairDoEstudoAgora}>{A.voltarAoDesenho}</Ajuste>
+          </div>
+        ) : null}
+        {novidade ? (
+          <CartaNova
+            id={null}
+            info={V.novidade[novidade]}
+            podeEstudar={!aula.naAula && !estudo}
+            onFechar={() => {
+              marcarUsada(novidade)
+              setNovidade(null)
+            }}
+            onExperimentar={experimentar}
+            onUsar={() => {
+              marcarUsada(novidade)
+              setNovidade(null)
+              fala(A.usarFala, true)
+            }}
+          />
+        ) : null}
+        <div className="pin-mesa">
+          {cartaDaFerramenta}
           {naFolha ? (
             <div className="pin-faisca-folha pin-construtor-folha pin-inventor-folha">
               <VectorStage
@@ -1298,267 +1168,240 @@ function VisionarioTela({
               shapes={doc.shapes}
             />
           )}
-          {tarefa === 'desenhar' ? (
-            fase === 'prototipo' ? (
-              <CinzasDoPrototipo cor={cor} onUsar={armarCor} />
-            ) : (
-              <CoresDoProjeto
-                asset={asset}
-                cor={cor}
-                onUsar={armarCor}
-                onCommit={commit}
-                onFala={fala}
-              />
-            )
-          ) : null}
-          {tarefa === 'estados' && personagem ? (
-            <ConstrutorQuadros
-              tocando={tocando}
-              onTocando={setTocando}
-              onFala={(texto) => fala(texto, false)}
-              opcoesDeMuda={[]}
-              max={INVENTOR_QUADROS_MAX}
-              soQuadros
-            />
-          ) : null}
         </div>
-        <aside
-          className="pin-faisca-lado pin-inventor-lado"
-          aria-label={tarefa === 'testar' ? V.subs[subVisivel] : V.colunaDa[tarefa]}
-        >
-          {tarefa === 'desenhar' ? (
-            <>
-              <FaseDoDesenhoBloco
-                fase={fase}
-                criterios={nomesDosCriterios}
-                resumo={resumo}
-                onFase={trocarFase}
-                onVerTestes={() =>
-                  trocarTarefa('testar', subs.includes('pessoas') ? 'pessoas' : 'contextos')
-                }
-              />
-              <PainelDesenhar
-                desenhar={desenhar}
-                apoios={apoios}
-                quadros={quadros}
-                deNovo={deNovo}
-                onAlvo={(novo) => escolherCamada(camadaAtiva, novo)}
-                onEscolher={escolherCamada}
-                onConferir={() => trocarTarefa('testar', 'contextos')}
-                onFala={fala}
-              />
-              <AlinharEDistribuir
-                nova={!usadas.includes('alinhar')}
-                podeDistribuir={canDistributeSelected}
-                onAbrir={() => {
-                  const primeira = !usadas.includes('alinhar')
-                  marcarUsada('alinhar')
-                  if (primeira) fala(V.alinharFala, true)
-                }}
-                onAlinhar={alinhar}
-                onDistribuir={distribuir}
-              />
-            </>
-          ) : tarefa === 'comparar' ? (
-            <ColunaComparar
-              onCriarCriterio={() => trocarTarefa('testar', 'contextos')}
-              work={workComparado}
-              placar={placar}
-              escolhida={escolhida}
-              temAlternativa={versaoA !== null}
-              onVotar={votarNoCriterio}
-              onFicar={ficar}
-              onContraexemplo={contraexemplo}
-              onFazer={alternativa}
-              {...(medida ? { medidos: { [medida.id]: medida.texto } } : {})}
-            />
-          ) : tarefa === 'testar' ? (
-            subVisivel === 'contextos' ? (
-              <>
-                <p className="pin-construtor-dica pin-visionario-nota">{V.contextosNota}</p>
-                <ColunaConferir
-                  work={work}
-                  disponiveis={disponiveis}
-                  ligados={ligadosVisiveis}
-                  impressao={impressao}
-                  onAlternar={alternarContexto}
-                  onMarcar={(id, pedido) => void marcar(id, pedido)}
-                  onNovo={criterioNovo}
-                />
-              </>
-            ) : subVisivel === 'pessoas' ? (
-              <ColunaPessoas
-                asset={assetDaProposta}
-                intencao={intencao}
-                preparo={preparo}
-                mostrar={mostrar}
-                onPreparo={(id) => setPreparo((agora) => ({ ...agora, [id]: !agora[id] }))}
-                onMostrar={mostrarAgora}
-                onIntencao={guardarIntencao}
-                onCommit={commit}
-                onFala={fala}
-                onVirarDecisao={virarDecisao}
-              />
-            ) : (
-              <ColunaCusto
-                asset={asset}
-                meta={metaDePeso(nomesDosCriterios)?.bytes ?? null}
-                estudo={estudo && simplificado ? simplificado : null}
-                {...(aula.naAula || estudo ? {} : { onSimplificar: simplificar })}
-              />
-            )
-          ) : asset.kind === 'vector-sprite' ? (
-            <>
-              <ColunaEstados
-                asset={asset}
-                setas={work.setas ?? []}
-                onSetas={(setas) => commit(comSetas(atual(), setas))}
-                onCommit={commit}
-                onFala={fala}
-              />
-              <IntencaoDoEstado asset={asset} onCommit={commit} onFala={fala} />
-            </>
-          ) : (
-            <p className="pin-construtor-dica">{A.cenarioSemEstados}</p>
-          )}
-        </aside>
-        {painel === 'proposta' ? (
-          <PainelProposta
-            asset={assetDaProposta}
-            daAula={aula.naAula ? aula.proposta : undefined}
-            onCommit={commit}
-            onFala={fala}
-            onFechar={() => setPainel(null)}
+        {tarefa === 'estados' && personagem ? (
+          <ConstrutorQuadros
+            tocando={tocando}
+            onTocando={setTocando}
+            onFala={(texto) => fala(texto, false)}
+            opcoesDeMuda={[]}
+            max={INVENTOR_QUADROS_MAX}
+            soQuadros
+            mexer={verMexer}
           />
-        ) : null}
-        {painel === 'decisoes' ? (
-          <PainelDecisoes
-            asset={asset}
-            partesDoPlano={partesDoPlano}
-            agora={Date.now()}
-            renderVoiceInput={adapter.renderVoiceInput}
-            onCommit={commit}
-            onFala={fala}
-            onFechar={() => setPainel(null)}
-          />
-        ) : null}
-        {painel === 'versoes' ? (
-          <PainelVersoes
-            versoes={asset.versions ?? []}
-            agora={Date.now()}
-            atual={{ width: doc.width, height: doc.height, shapes: doc.shapes }}
-            ocupado={ocupado}
-            onGuardar={guardarVersao}
-            onVoltar={voltarAVersao}
-            onFala={fala}
-            onFechar={() => setPainel(null)}
-            acoes={
-              <>
-                <p className="pin-construtor-dica">{V.versoesNota}</p>
-                <button
-                  type="button"
-                  className="pin-construtor-botao pin-arquiteto-roxo"
-                  onClick={alternativa}
-                >
-                  {A.fazerAlternativa}
-                </button>
-              </>
-            }
-          />
-        ) : null}
-        {painel === 'entrega' ? (
-          <PainelEntrega
-            asset={asset}
-            publico={publico}
-            comoUsar={comoUsar}
-            tamanho={tamanhoDoArquivo}
-            dimensao={A.dimensao(quadro.width, quadro.height)}
-            ocupado={ocupado}
-            // Na aula: sem arquivos sem exportar, nunca o "Trazer de volta" nem "Usar no jogo".
-            {...(aula.podeExportar
-              ? { onBaixar: () => void baixarEditavel(), onImagem: () => void exportarImagem() }
-              : {})}
-            {...(aula.naAula
-              ? {}
-              : {
-                  onTrazer: (file: File) => void trazerDeVolta(file),
-                  usar: {
-                    liberado: prontoParaOJogo(work, impressao).pronto,
-                    usando,
-                    onUsar: () => void usarNoJogo(),
-                  },
-                })}
-            onCommit={commit}
-            onFala={fala}
-            onFechar={() => setPainel(null)}
-          />
-        ) : null}
-        {painel === 'apoios' ? (
-          <PainelApoiosDoVisionario
-            asset={asset}
-            apoios={apoios}
-            askHelp={askHelp}
-            askGuidance={askGuidance}
-            {...(aula.naAula
-              ? {}
-              : {
-                  onEstudo: (nome: string) => {
-                    if (abrirUmEstudo(nome)) {
-                      setPainel(null)
-                      fala(A.estudoAberto, true)
-                    }
-                  },
-                })}
-            onDesafio={(nome) => {
-              if (criterioNovo(nome, null)) fala(V.desafioEntrou, true)
-            }}
-            onTrocar={(id) => {
-              if (id === 'menosMovimento') setTocando(false)
-              if (id === 'zappySoQuandoPedir') setDicaAberta(false)
-              setApoios((agora) => ({ ...agora, [id]: !agora[id] }))
-            }}
-            onCommit={commit}
-            onFala={fala}
-            onFechar={() => setPainel(null)}
-          />
-        ) : null}
-        {painel === 'atalhos' ? (
-          <PainelAtalhosDoArquiteto ferramentas={ferramentas} onFechar={() => setPainel(null)} />
         ) : null}
       </div>
-      <footer
-        className="pin-inventor-rodape pin-visionario-rodape"
-        data-zappy={mostraZappy ? '' : undefined}
-      >
-        {mostraZappy ? <img src={FAISCA_ZAPPY_SRC} alt="" width={32} height={32} /> : null}
-        <p role="status" className="pin-inventor-dica">
-          {textoDoRodape}
-        </p>
-        {apoios.ouvir || !apoios.zappySoQuandoPedir ? (
-          <FaiscaOuvir texto={textoDoOuvir} compacto />
-        ) : null}
-        {apoios.zappySoQuandoPedir ? (
-          <button
-            type="button"
-            className="pin-construtor-mini pin-visionario-dica"
-            aria-pressed={dicaAberta}
-            onClick={() => setDicaAberta(!dicaAberta)}
-          >
-            {dicaAberta ? V.fecharDica : V.pedirDica}
-          </button>
-        ) : null}
-        {apoios.atalhos ? (
-          <button
-            type="button"
-            className="pin-inventor-atalhos"
-            onClick={() => setPainel('atalhos')}
-          >
-            <kbd className="pin-inventor-tecla">?</kbd>
-            {A.todosAtalhos}
-          </button>
-        ) : null}
-      </footer>
-      {aula.naAula ? <Festa open={festa} onClose={fecharFesta} onGallery={null} /> : null}
-    </div>
+      <LadoDaFerramenta rotulo={tarefa === 'testar' ? V.subs[subVisivel] : V.colunaDa[tarefa]}>
+        {tarefa === 'desenhar' ? (
+          <>
+            <FaseDoDesenhoBloco
+              fase={fase}
+              criterios={nomesDosCriterios}
+              resumo={resumo}
+              onFase={trocarFase}
+              onVerTestes={() =>
+                trocarTarefa('testar', subs.includes('pessoas') ? 'pessoas' : 'contextos')
+              }
+            />
+            <PainelDesenhar
+              mexendo={tool === 'escolher' || tool === 'pontos' || tool === 'misturar'}
+              cores={
+                <>
+                  {comCor ? (
+                    <CoresDoDesenho
+                      nome={fase === 'prototipo' ? V.cinzasRotulo : undefined}
+                      rotulo={fase === 'prototipo' ? V.cinzasRotulo : COPY.explorador.colors}
+                      cores={paleta}
+                      cor={cor}
+                      onCor={escolherCor}
+                    />
+                  ) : null}
+                  {fase === 'prototipo' ? (
+                    <CinzasDoPrototipo cor={cor} onUsar={armarCor} />
+                  ) : (
+                    <CoresDoProjeto
+                      asset={asset}
+                      cor={cor}
+                      onUsar={armarCor}
+                      onCommit={commit}
+                      onFala={fala}
+                    />
+                  )}
+                </>
+              }
+              desenhar={desenhar}
+              apoios={apoios}
+              quadros={quadros}
+              deNovo={deNovo}
+              onAlvo={(novo) => escolherCamada(camadaAtiva, novo)}
+              onEscolher={escolherCamada}
+              onConferir={() => trocarTarefa('testar', 'contextos')}
+              onFala={fala}
+            />
+            <AlinharEDistribuir
+              nova={!usadas.includes('alinhar')}
+              podeDistribuir={canDistributeSelected}
+              onAbrir={() => {
+                const primeira = !usadas.includes('alinhar')
+                marcarUsada('alinhar')
+                if (primeira) fala(V.alinharFala, true)
+              }}
+              onAlinhar={alinhar}
+              onDistribuir={distribuir}
+            />
+          </>
+        ) : tarefa === 'comparar' ? (
+          <ColunaComparar
+            onCriarCriterio={() => trocarTarefa('testar', 'contextos')}
+            work={workComparado}
+            placar={placar}
+            escolhida={escolhida}
+            temAlternativa={versaoA !== null}
+            onVotar={votarNoCriterio}
+            onFicar={ficar}
+            onContraexemplo={contraexemplo}
+            onFazer={alternativa}
+            {...(medida ? { medidos: { [medida.id]: medida.texto } } : {})}
+          />
+        ) : tarefa === 'testar' ? (
+          subVisivel === 'contextos' ? (
+            <>
+              <p className="pin-construtor-dica pin-visionario-nota">{V.contextosNota}</p>
+              <ColunaConferir
+                work={work}
+                disponiveis={disponiveis}
+                ligados={ligadosVisiveis}
+                impressao={impressao}
+                onAlternar={alternarContexto}
+                onMarcar={(id, pedido) => void marcar(id, pedido)}
+                onNovo={criterioNovo}
+              />
+            </>
+          ) : subVisivel === 'pessoas' ? (
+            <ColunaPessoas
+              asset={assetDaProposta}
+              intencao={intencao}
+              preparo={preparo}
+              mostrar={mostrar}
+              onPreparo={(id) => setPreparo((agora) => ({ ...agora, [id]: !agora[id] }))}
+              onMostrar={mostrarAgora}
+              onIntencao={guardarIntencao}
+              onCommit={commit}
+              onFala={fala}
+              onVirarDecisao={virarDecisao}
+            />
+          ) : (
+            <ColunaCusto
+              asset={asset}
+              meta={metaDePeso(nomesDosCriterios)?.bytes ?? null}
+              estudo={estudo && simplificado ? simplificado : null}
+              {...(aula.naAula || estudo ? {} : { onSimplificar: simplificar })}
+            />
+          )
+        ) : asset.kind === 'vector-sprite' ? (
+          <>
+            <ColunaEstados
+              asset={asset}
+              setas={work.setas ?? []}
+              onSetas={(setas) => commit(comSetas(atual(), setas))}
+              onCommit={commit}
+              onFala={fala}
+            />
+            <IntencaoDoEstado asset={asset} onCommit={commit} onFala={fala} />
+          </>
+        ) : (
+          <p className="pin-construtor-dica">{A.cenarioSemEstados}</p>
+        )}
+      </LadoDaFerramenta>
+      {painel === 'proposta' ? (
+        <PainelProposta
+          asset={assetDaProposta}
+          daAula={aula.naAula ? aula.proposta : undefined}
+          onCommit={commit}
+          onFala={fala}
+          onFechar={() => setPainel(null)}
+        />
+      ) : null}
+      {painel === 'decisoes' ? (
+        <PainelDecisoes
+          asset={asset}
+          partesDoPlano={partesDoPlano}
+          agora={Date.now()}
+          renderVoiceInput={adapter.renderVoiceInput}
+          onCommit={commit}
+          onFala={fala}
+          onFechar={() => setPainel(null)}
+        />
+      ) : null}
+      {painel === 'versoes' ? (
+        <PainelVersoes
+          versoes={asset.versions ?? []}
+          agora={Date.now()}
+          atual={{ width: doc.width, height: doc.height, shapes: doc.shapes }}
+          ocupado={ocupado}
+          onGuardar={guardarVersao}
+          onVoltar={voltarAVersao}
+          onFala={fala}
+          onFechar={() => setPainel(null)}
+          acoes={
+            <>
+              <p className="pin-construtor-dica">{V.versoesNota}</p>
+              <Botao papel="projeto" onClick={alternativa}>
+                {A.fazerAlternativa}
+              </Botao>
+            </>
+          }
+        />
+      ) : null}
+      {painel === 'entrega' ? (
+        <PainelEntrega
+          asset={asset}
+          publico={publico}
+          comoUsar={comoUsar}
+          tamanho={tamanhoDoArquivo}
+          dimensao={A.dimensao(quadro.width, quadro.height)}
+          ocupado={ocupado}
+          // Na aula: sem arquivos sem exportar, nunca o "Trazer de volta" nem "Usar no jogo".
+          {...(aula.podeExportar
+            ? { onBaixar: () => void baixarEditavel(), onImagem: () => void exportarImagem() }
+            : {})}
+          {...(aula.naAula
+            ? {}
+            : {
+                onTrazer: (file: File) => void trazerDeVolta(file),
+                usar: {
+                  liberado: prontoParaOJogo(work, impressao).pronto,
+                  usando,
+                  onUsar: () => void usarNoJogo(),
+                },
+              })}
+          onCommit={commit}
+          onFala={fala}
+          onFechar={() => setPainel(null)}
+        />
+      ) : null}
+      {painel === 'apoios' ? (
+        <PainelApoiosDoVisionario
+          asset={asset}
+          apoios={apoios}
+          askHelp={askHelp}
+          askGuidance={askGuidance}
+          {...(aula.naAula
+            ? {}
+            : {
+                onEstudo: (nome: string) => {
+                  if (abrirUmEstudo(nome)) {
+                    setPainel(null)
+                    fala(A.estudoAberto, true)
+                  }
+                },
+              })}
+          onDesafio={(nome) => {
+            if (criterioNovo(nome, null)) fala(V.desafioEntrou, true)
+          }}
+          onTrocar={(id) => {
+            if (id === 'menosMovimento') setTocando(false)
+            if (id === 'zappySoQuandoPedir') setDicaAberta(false)
+            setApoios((agora) => ({ ...agora, [id]: !agora[id] }))
+          }}
+          onCommit={commit}
+          onFala={fala}
+          onFechar={() => setPainel(null)}
+        />
+      ) : null}
+      {painel === 'atalhos' ? (
+        <PainelAtalhosDoArquiteto ferramentas={ferramentas} onFechar={() => setPainel(null)} />
+      ) : null}
+    </TelaDoPinta>
   )
 }

@@ -362,5 +362,5 @@ test('a mesa do Explorador mantém as vistas e os ajustes acessíveis em retrato
   await page.getByRole('button', { name: 'Tamanho', exact: true }).click()
   await page.getByRole('button', { name: 'Girar', exact: true }).click()
   await page.getByRole('button', { name: 'Anel', exact: true }).click()
-  await expect(page.locator('.mld-fx-piece__name')).toHaveText('Anel')
+  await expect(page.locator('.mld-peca__nome h2')).toHaveText('Anel')
 })

@@ -3,6 +3,14 @@
 import { lessonCompletionRequirements } from '@sistemazero/core/learning'
 import { DialogueBlockView } from '@sistemazero/member-shell/components/dialogue-block'
 import {
+  BarraDePartes,
+  Botao,
+  Lembrete,
+  Progresso,
+  Selo,
+  Voltar,
+} from '@sistemazero/member-shell/components/kids'
+import {
   type LessonPlayerContextValue,
   LessonPlayerProvider,
 } from '@sistemazero/member-shell/components/lesson-player-context'
@@ -16,14 +24,13 @@ import { createMultiplayerOnlineAdapter } from '@sistemazero/member-shell/lib/mu
 import { schoolLessonDraftCloudFor } from '@sistemazero/member-shell/lib/school-lesson-draft-transport'
 import { sessionFetch } from '@sistemazero/member-shell/lib/session-fetch'
 import { useLessonRefresh, useLessonReread } from '@sistemazero/member-shell/lib/use-lesson-refresh'
-import { Spinner } from '@sistemazero/ui/spinner'
-import { CheckCircle2 } from 'lucide-react'
+import { Check, Users } from 'lucide-react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { KidsLessonBlocks } from '@/components/kids/kids-lesson-blocks'
-import { KidsLessonProgress } from '@/components/kids/kids-lesson-progress'
 import { KidsMascotAnimated } from '@/components/kids/mascot-animated'
+import { estadosDasPartes, partesFeitas } from '@/lib/andamento-da-aula'
 import { apiSend } from '@/lib/api'
 import { kidsLessonCompletionMessage } from '@/lib/lesson-completion-message'
 import { conclusaoRecusada } from '@/lib/lesson-copy'
@@ -155,6 +162,8 @@ function ResumedSchoolLessonPlayer({
     const i = lista.findIndex((s) => s.id === lesson.learningProgress?.sectionId)
     return { index: i >= 0 ? i : 0, total: lista.length }
   }, [lesson.sections, lesson.learningProgress?.sectionId])
+  const posicao = secao ?? posicaoInicial
+  const partes = estadosDasPartes(lesson.sections, lesson.sectionProgress, posicao)
   const [done, setDone] = useState<Done>(
     lesson.completed ? { kind: 'ok', text: 'Você já concluiu esta aula.' } : { kind: 'idle' },
   )
@@ -186,7 +195,7 @@ function ResumedSchoolLessonPlayer({
   }, [workKey, lesson.id, lesson.title, lesson.sections, lessonDrafts, secao?.index, refreshPage])
 
   async function callTeacher() {
-    const part = (lesson.sections ?? [])[secao?.index ?? posicaoInicial?.index ?? 0]?.title
+    const part = (lesson.sections ?? [])[posicao?.index ?? 0]?.title
     const result = await call(`/api/escola/atividades/${activityId}/ajuda`, {
       method: 'POST',
       body: part ? { part } : {},
@@ -295,20 +304,18 @@ function ResumedSchoolLessonPlayer({
 
   const completionAction =
     done.kind === 'ok' ? (
-      <span className="inline-flex items-center gap-2 font-extrabold text-[0.9375rem]">
-        <CheckCircle2 className="size-5 text-(--success-foreground)" aria-hidden />
+      <Selo tipo="feito" icone={Check}>
         Aula concluída
-      </span>
+      </Selo>
     ) : (
-      <button
-        type="button"
+      <Botao
+        papel="terminar"
+        disabled={completeBlocked}
+        ocupado={done.kind === 'busy' && 'Guardando'}
         onClick={() => void complete()}
-        disabled={done.kind === 'busy' || completeBlocked}
-        className="sz-btn-gradient h-12 gap-2 px-7 text-base disabled:cursor-not-allowed disabled:opacity-55"
       >
-        {done.kind === 'busy' ? <Spinner /> : <CheckCircle2 className="size-5" aria-hidden />}
         Concluir aula
-      </button>
+      </Botao>
     )
   const completionMessage =
     done.kind === 'ok' || done.kind === 'error'
@@ -318,32 +325,27 @@ function ResumedSchoolLessonPlayer({
   return (
     <LessonPlayerProvider value={playerContext}>
       <div className="flex flex-col gap-6">
-        <div className="mx-auto flex w-full max-w-[860px] flex-wrap items-center gap-3 md:gap-4">
-          <Link
+        <header className="kz-aula-alto">
+          <Voltar
+            como={Link}
             href={`/escola/atividades/${activityId}`}
             prefetch={false}
-            className="font-bold underline"
-          >
-            Voltar para a atividade
-          </Link>
-          <KidsLessonProgress
-            progress={lesson.sectionProgress}
-            posicao={secao ?? posicaoInicial}
-            atividades={requirements}
+            rotulo="Voltar para a atividade"
           />
-          <button
-            type="button"
-            className="inline-flex min-h-11 items-center rounded-2xl border-2 border-border px-4 font-bold"
-            onClick={() => void callTeacher()}
-          >
+          {partes.length < 2 ? (
+            <Progresso
+              feito={partesFeitas(lesson.sectionProgress, posicao, lesson.completed)}
+              total={100}
+              rotulo="Quanto da aula você já fez"
+            />
+          ) : (
+            <BarraDePartes estados={partes} />
+          )}
+          <Botao papel="adulto" emPeNoCelular="Professora" onClick={() => void callTeacher()}>
             Chamar a professora
-          </button>
-        </div>
-        {help ? (
-          <p role="status" className="mx-auto w-full max-w-[860px] font-bold">
-            {help}
-          </p>
-        ) : null}
+          </Botao>
+        </header>
+        {help ? <Lembrete icone={Users}>{help}</Lembrete> : null}
         <LessonSections
           key={`${sessionId}:${lesson.id}`}
           lesson={lesson}

@@ -148,7 +148,7 @@ async function abrir(
 
 const trilho = () => within(screen.getByRole('navigation', { name: COPY.faisca.tools }))
 const botao = (nome: string) => screen.getByRole('button', { name: nome }) as HTMLButtonElement
-const dica = () => document.querySelector('.pin-inventor-dica')?.textContent
+const dica = () => document.querySelector('.kz-rodape-da-ferramenta > p')?.textContent
 const esperar = (fn: () => void) => waitFor(fn, { timeout: 3000 })
 
 describe('o portão do Inventor', () => {
@@ -171,8 +171,8 @@ describe('o portão do Inventor', () => {
     ])
     expect(botoes[0]?.getAttribute('aria-pressed')).toBe('true')
     // A letra aparece no canto (apoio "Atalhos na tela", ligado ao abrir).
-    expect(botoes[7]?.querySelector('.pin-inventor-tecla')?.textContent).toBe('H')
-    expect(screen.queryByText(I.todosAtalhos) !== null).toBe(true)
+    expect(botoes[7]?.querySelector('.kz-instrumento__tecla')?.textContent).toBe('H')
+    expect(screen.queryByRole('button', { name: /Todos os atalhos/ }) !== null).toBe(true)
   })
 
   test('com o formato desligado (passo A) o Inventor segue no editor comum', async () => {
@@ -290,9 +290,11 @@ describe('o portão do Inventor', () => {
     expect(screen.queryByRole('dialog', { name: COPY.faisca.festaTitulo }) === null).toBe(true)
   })
 
-  test('fora da aula o Inventor não tem "Pronto!"', async () => {
+  test('fora da aula o "Pronto!" guarda e volta para Meus desenhos, sem festa', async () => {
     await abrir(robo())
-    expect(screen.queryByRole('button', { name: COPY.faisca.done }) === null).toBe(true)
+    fireEvent.click(botao(COPY.faisca.done))
+    await waitFor(() => expect(document.querySelector('.pin-faisca--inventor') === null).toBe(true))
+    expect(screen.queryByRole('dialog', { name: COPY.faisca.festaTitulo }) === null).toBe(true)
   })
 
   test('o Construtor não muda com o formato do Inventor ligado', async () => {
@@ -572,7 +574,7 @@ describe('os painéis', () => {
       ],
     })
     fireEvent.click(botao(I.plano))
-    const painel = within(screen.getByRole('dialog', { name: I.plano }))
+    const painel = within(screen.getByRole('complementary', { name: I.plano }))
     expect(painel.queryByText(I.planoIntroPensa) !== null).toBe(true)
     expect(painel.queryByText(I.espera('Corpo e cabeça')) !== null).toBe(true)
     fireEvent.click(
@@ -595,7 +597,7 @@ describe('os painéis', () => {
       ).toBe(2),
     )
     fireEvent.keyDown(document.body, { key: 'Escape' })
-    expect(screen.queryByRole('dialog', { name: I.plano }) === null).toBe(true)
+    expect(screen.queryByRole('complementary', { name: I.plano }) === null).toBe(true)
   })
 
   test('Registro: começo de frase, o Falar do host, Guardar e "Testei: confirmou"', async () => {
@@ -611,7 +613,7 @@ describe('os painéis', () => {
       },
     })
     fireEvent.click(botao(I.registro))
-    const painel = within(screen.getByRole('dialog', { name: I.registroTitulo }))
+    const painel = within(screen.getByRole('complementary', { name: I.registroTitulo }))
     expect(painel.queryByRole('button', { name: I.falarHipotese }) !== null).toBe(true)
     const campo = painel.getByRole('textbox', { name: I.novaHipotese }) as HTMLInputElement
     fireEvent.click(painel.getByRole('button', { name: I.inicios.desenhar[0].texto }))
@@ -638,7 +640,7 @@ describe('os painéis', () => {
   test('Arquivo: a ficha com o apelido, o crédito guardado no documento', async () => {
     await abrir(robo(), { authorNickname: 'Aninha' })
     fireEvent.click(botao(I.arquivo))
-    const painel = within(screen.getByRole('dialog', { name: I.arquivoTitulo }))
+    const painel = within(screen.getByRole('complementary', { name: I.arquivoTitulo }))
     expect(painel.queryByText(I.autoriaValor('Aninha')) !== null).toBe(true)
     expect(painel.queryByText('robo.pinta.json') !== null).toBe(true)
     expect(painel.queryByText(I.formatoValor) !== null).toBe(true)
@@ -657,7 +659,7 @@ describe('os painéis', () => {
   test('Versões: guardar com o "por quê", comparar lado a lado e voltar', async () => {
     await abrir(robo())
     fireEvent.click(botao(I.versoes))
-    const painel = within(screen.getByRole('dialog', { name: I.versoes }))
+    const painel = within(screen.getByRole('complementary', { name: I.versoes }))
     fireEvent.click(painel.getByRole('button', { name: I.guardarVersao }))
     expect(dica()).toBe(I.versaoSemNome)
     fireEvent.change(painel.getByRole('textbox', { name: I.nomeDaVersao }), {
@@ -693,9 +695,9 @@ describe('os painéis', () => {
     expect(
       screen.queryByRole('button', { name: I.acao.girarDir })?.textContent?.includes('45°'),
     ).toBe(true)
-    expect(document.querySelector('.pin-faisca-trilho .pin-inventor-tecla') === null).toBe(true)
+    expect(document.querySelector('.kz-instrumento__tecla') === null).toBe(true)
     fireEvent.keyDown(document.body, { key: '?' })
-    expect(screen.queryByRole('dialog', { name: I.atalhosTitulo }) !== null).toBe(true)
+    expect(screen.queryByRole('complementary', { name: I.atalhosTitulo }) !== null).toBe(true)
   })
 })
 

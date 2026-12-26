@@ -53,6 +53,7 @@ export const ajuda = (x = {}) => figura('circle-help', 'amarelo', x.t ?? 'Me aju
 export const falar = (x = {}) => figura('mic', 'azul', x.t ?? 'Falar', x)
 /** Tirar é a caixa cinza: dá para trazer de volta. vez: apaga de vez, com a lixeira vermelha. */
 export const tirar = (t = 'Tirar', x = {}) => x.vez ? figura('trash-2', 'vermelho', t, x) : figura('archive', 'cinza', t, x)
+export const surpresa = (x = {}) => figura('sparkles', 'roxo', 'Me surpreenda', x)
 export const desfazer = (x = {}) => figura('undo-2', 'cinza', 'Desfazer', x)
 export const vermais = (t = 'Ver mais') => outro(t, 'chevron-down')
 export const ouvir = (r) => r ? `<button type="button" class="ou r" aria-label="Ouvir">${ic('volume-2', 27)}</button>` : `<button type="button" class="ou">${ic('volume-2', 27)}Ouvir</button>`

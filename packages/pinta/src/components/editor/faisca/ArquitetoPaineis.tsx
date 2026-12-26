@@ -15,6 +15,14 @@ import {
   type ArquitetoReferenciaTipo,
   type ArquitetoWork,
 } from '@sistemazero/core/creations/arquiteto-work'
+import { ApoiosDaFerramenta } from '@sistemazero/ui/creator-presentation-controls'
+import {
+  Ajuste,
+  Ajustes,
+  Botao,
+  PAINEIS_DA_FERRAMENTA,
+  PainelDaFerramenta,
+} from '@sistemazero/ui/kids'
 import { type JSX, useState } from 'react'
 import { COPY } from '../../../core/copy'
 import type { PintaHostAdapter } from '../../../core/types'
@@ -31,7 +39,6 @@ import {
   trocarLado,
 } from './arquiteto'
 import { ARQUITETO_COPY as C } from './arquitetoCopy'
-import { Painel } from './ConstrutorPaineis'
 import type { DesenhoComCamadas } from './camadas'
 import type { ApoiosDoInventor } from './InventorDesenhar'
 
@@ -163,18 +170,13 @@ export function PainelDecisoes({
   }
 
   return (
-    <Painel rotulo={C.decisoesTitulo} titulo={C.decisoesTitulo} lado="direita" onFechar={onFechar}>
+    <PainelDaFerramenta titulo={C.decisoesTitulo} onFechar={onFechar}>
       <div className="pin-construtor-linha">
         <p className="pin-faisca-rotulo">{C.diario}</p>
         <span className="pin-faisca-espaco" />
-        <button
-          type="button"
-          className="pin-construtor-mini"
-          aria-expanded={aberto}
-          onClick={() => setAberto(!aberto)}
-        >
+        <Ajuste aria-expanded={aberto} onClick={() => setAberto(!aberto)}>
           {C.novaDecisao}
-        </button>
+        </Ajuste>
       </div>
       {aberto ? (
         <div className="pin-arquiteto-form">
@@ -240,9 +242,9 @@ export function PainelDecisoes({
             />
           </label>
           <div className="pin-construtor-linha">
-            <button type="button" className="pin-construtor-botao" onClick={guardarDecisao}>
+            <Botao papel="projeto" onClick={guardarDecisao}>
               {C.guardar}
-            </button>
+            </Botao>
             {renderVoiceInput ? renderVoiceInput({ rotulo: C.falarDecisao, onTexto: ouvir }) : null}
           </div>
         </div>
@@ -306,21 +308,12 @@ export function PainelDecisoes({
             }}
           />
         </label>
-        <button
-          type="button"
-          className="pin-construtor-botao"
-          aria-label={C.guardarPendenciaAria}
-          onClick={guardarPendencia}
-        >
+        <Botao papel="projeto" aria-label={C.guardarPendenciaAria} onClick={guardarPendencia}>
           {C.guardarPendencia}
-        </button>
+        </Botao>
       </div>
-      {partesDoPlano.length > 0 ? (
-        <button type="button" className="pin-construtor-mini" onClick={trazerDoPlano}>
-          {C.trazerDoPlano}
-        </button>
-      ) : null}
-    </Painel>
+      {partesDoPlano.length > 0 ? <Ajuste onClick={trazerDoPlano}>{C.trazerDoPlano}</Ajuste> : null}
+    </PainelDaFerramenta>
   )
 }
 
@@ -376,7 +369,7 @@ export function PainelArquivoDoArquiteto({
   }
 
   return (
-    <Painel rotulo={C.arquivoTitulo} titulo={C.arquivoTitulo} lado="direita" onFechar={onFechar}>
+    <PainelDaFerramenta titulo={C.arquivoTitulo} onFechar={onFechar}>
       <p className="pin-faisca-rotulo">{C.referencias}</p>
       {referencias.length === 0 ? (
         <p className="pin-construtor-dica">{C.semReferencias}</p>
@@ -399,19 +392,13 @@ export function PainelArquivoDoArquiteto({
           ))}
         </ul>
       )}
-      <fieldset className="pin-inventor-segmentos" aria-label={C.tipoDaReferencia}>
+      <Ajustes colunas="linha" nome={C.tipoDaReferencia}>
         {ARQUITETO_REFERENCIA_TIPOS.map((id) => (
-          <button
-            key={id}
-            type="button"
-            className="pin-inventor-segmento"
-            aria-pressed={tipo === id}
-            onClick={() => setTipo(id)}
-          >
+          <Ajuste key={id} escolhido={tipo === id} onClick={() => setTipo(id)}>
             {C.tipos[id]}
-          </button>
+          </Ajuste>
         ))}
-      </fieldset>
+      </Ajustes>
       <label className="pin-construtor-campo">
         <span className="sr-only">{C.nomeDaReferencia}</span>
         <input
@@ -436,36 +423,26 @@ export function PainelArquivoDoArquiteto({
             }}
           />
         </label>
-        <button type="button" className="pin-construtor-botao" onClick={guardar}>
+        <Botao papel="projeto" onClick={guardar}>
           {C.guardar}
-        </button>
+        </Botao>
       </div>
       {onBaixar ? (
-        <button
-          type="button"
-          className="pin-construtor-mini pin-inventor-arquivo"
-          disabled={ocupado}
-          onClick={onBaixar}
-        >
+        <Ajuste className="pin-inventor-arquivo" disabled={ocupado} onClick={onBaixar}>
           {I.baixarEditavel} <span>.pinta.json · {tamanho}</span>
-        </button>
+        </Ajuste>
       ) : null}
       {onImagem ? (
         <>
-          <button
-            type="button"
-            className="pin-construtor-mini pin-inventor-arquivo"
-            disabled={ocupado}
-            onClick={onImagem}
-          >
+          <Ajuste className="pin-inventor-arquivo" disabled={ocupado} onClick={onImagem}>
             {I.exportarImagem} <span>PNG · {dimensao}</span>
-          </button>
+          </Ajuste>
           <p className="pin-construtor-dica">{I.imagemNota}</p>
         </>
       ) : null}
       {onTrazer ? (
         <>
-          <label className="pin-construtor-mini pin-inventor-arquivo pin-inventor-trazer">
+          <label className="kz-ajuste pin-inventor-arquivo pin-inventor-trazer">
             {I.trazerDeVolta}
             <input
               type="file"
@@ -481,7 +458,7 @@ export function PainelArquivoDoArquiteto({
           <p className="pin-construtor-dica">{I.trazerNota}</p>
         </>
       ) : null}
-    </Painel>
+    </PainelDaFerramenta>
   )
 }
 
@@ -506,24 +483,17 @@ export function PainelApoiosDoArquiteto({
     { id: 'tritanopia', ...C.apoioTritanopia },
   ]
   return (
-    <Painel rotulo={C.paineis.apoios} titulo={C.paineis.apoios} lado="direita" onFechar={onFechar}>
-      {lista.map(({ id, nome, nota }) => (
-        <button
-          key={id}
-          type="button"
-          role="switch"
-          aria-checked={apoios[id]}
-          className="pin-construtor-apoio"
-          onClick={() => onTrocar(id)}
-        >
-          <span className="pin-construtor-apoio__texto">
-            <b>{nome}</b>
-            <span>{nota}</span>
-          </span>
-          <span className="pin-construtor-chave" aria-hidden="true" />
-        </button>
-      ))}
-    </Painel>
+    <PainelDaFerramenta titulo={PAINEIS_DA_FERRAMENTA.apoios.nome} onFechar={onFechar}>
+      <ApoiosDaFerramenta
+        apoios={lista.map(({ id, nome, nota }) => ({
+          id,
+          nome,
+          frase: nota,
+          ligado: apoios[id],
+          trocar: () => onTrocar(id),
+        }))}
+      />
+    </PainelDaFerramenta>
   )
 }
 
@@ -541,7 +511,7 @@ export function PainelAtalhosDoArquiteto({
     ...I.atalhosExtras,
   ]
   return (
-    <Painel rotulo={I.atalhosTitulo} titulo={I.atalhosTitulo} lado="direita" onFechar={onFechar}>
+    <PainelDaFerramenta titulo={I.atalhosTitulo} onFechar={onFechar}>
       <dl className="pin-inventor-ficha">
         {linhas.map((item) => (
           <div key={`${item.tecla}-${item.nome}`} className="pin-inventor-ficha__linha">
@@ -552,6 +522,6 @@ export function PainelAtalhosDoArquiteto({
           </div>
         ))}
       </dl>
-    </Painel>
+    </PainelDaFerramenta>
   )
 }

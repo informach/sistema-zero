@@ -9,7 +9,7 @@ Mostra de onde a pessoa parou e o próximo passo, com a arte ao lado.
 
 ## Como é
 
-- **Partes:** A linha de cima, os selos, o nome, o andamento, os botões e a arte. No celular a arte fica em cima.
+- **Partes:** A linha de cima, os selos, o nome, o andamento, os botões e a arte, que vai até a borda. Quando o texto é alto, a capa aparece inteira, como um quadro, sem cortar ninguém. No celular a arte fica em cima.
 - **Texto:** "Curso · aula 3 de 5". O nome é o do curso, da trilha ou da criação.
 - **Para todos usarem:** O nome dá título ao bloco, e a arte não é lida.
 

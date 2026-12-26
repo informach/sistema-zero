@@ -1,0 +1,61 @@
+import { AvisoDaBarra, Botao } from '@sistemazero/ui/kids'
+import { Dizer } from '@sistemazero/ui/kids/galeria'
+import { Download } from 'lucide-react'
+import type { usePensaBoard } from './usePensaBoard'
+
+const NAO_GUARDOU = [
+  'Não consegui guardar.',
+  'Seu quadro continua aberto. Tente de novo antes de sair.',
+] as const
+
+/** Embaixo da barra: a sessão que só olha, o que não foi guardado e o que acabou de não dar. */
+export function AvisosDoQuadro({
+  estado,
+  soVer,
+  aula,
+  aviso,
+  aoBaixar,
+}: {
+  estado: ReturnType<typeof usePensaBoard>
+  soVer: boolean
+  aula: boolean
+  aviso: string
+  aoBaixar: () => void
+}) {
+  // A gravação que falhou deixa o quadro por guardar; o resto do que dá errado já diz o que é.
+  const naoGuardou = estado.error && estado.dirty
+  return (
+    <>
+      {soVer ? (
+        <AvisoDaBarra
+          estado="falta"
+          titulo={
+            aula
+              ? 'Este quadro está em modo de visualização.'
+              : 'A sessão de suporte permite somente consultar.'
+          }
+        />
+      ) : null}
+      {estado.error ? (
+        <AvisoDaBarra
+          estado="falhou"
+          titulo={naoGuardou ? NAO_GUARDOU[0] : estado.error}
+          ouvir={<Dizer frases={naoGuardou ? NAO_GUARDOU : [estado.error]} />}
+          acao={
+            <>
+              <Botao papel="denovo" disabled={estado.busy} onClick={() => void estado.save()}>
+                Tentar de novo
+              </Botao>
+              <Botao papel="outro" icone={Download} onClick={aoBaixar}>
+                Baixar minha edição
+              </Botao>
+            </>
+          }
+        >
+          {naoGuardou ? NAO_GUARDOU[1] : null}
+        </AvisoDaBarra>
+      ) : null}
+      {aviso ? <AvisoDaBarra estado="falta" titulo={aviso} /> : null}
+    </>
+  )
+}

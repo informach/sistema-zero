@@ -112,6 +112,15 @@ export function Guardado({
   )
 }
 
+/** Uma estrela só, para juntar a um nome ou a um botão que já diz o que ela vale. */
+export function Estrela({ cheia }: { cheia: boolean }) {
+  return (
+    <span className="kz-estrelas" aria-hidden>
+      <Star strokeWidth={1.8} data-cheia={cheia || undefined} />
+    </span>
+  )
+}
+
 /** As estrelas do jogo: "2 de 3 estrelas". */
 export function Estrelas({
   acesas,

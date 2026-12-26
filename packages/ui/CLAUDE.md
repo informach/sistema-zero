@@ -17,10 +17,14 @@ O design system "Sistema Zero Kids" (fonte: `docs/propostas/padrao-plataforma-20
   `Janela`, `Festa` e `Recado` de lá pedem `ouvir` (as frases fixas, ou `null` quando não há o que
   ler): assim nenhuma tela esquece a voz.
 - **Página do servidor** (sem `'use client'`) não passa função nem ícone solto para uma peça: o React
-  recusa em produção e os testes não pegam. A parte com ícone ou clique vira um componente do cliente.
+  recusa, e só quando a página abre. A parte com ícone ou clique vira um componente do cliente. Quem
+  confere é `packages/community-kids/tests/design-system/servidor.test.ts`.
 - **Janela, festa ou recado?** `Janela` pergunta ou responde por cima da tela; `Festa` comemora o que é
   raro, em tela cheia, e vira cartão do Arquiteto em diante (os prêmios vão em `Ganhos`); `Recado` ocupa
   o lugar do que faltou, e com `daPagina` é a página inteira.
+- **`dialog:modal` tem `z-index` de propósito.** O navegador já põe a janela por cima de tudo, mas a barra
+  que divide as colunas da aula (`react-resizable-panels`) ouve o toque na página inteira e só o devolve a
+  quem declara estar acima dela. Sem isso, a faixa da janela em cima da barra não responde.
 - **A cor do botão vem do papel** (`seguir` amarelo, `terminar` verde, `denovo` e `projeto` azul,
   `adulto` marinho, `tirar` vermelho, `outro` branco). A tela não passa cor, letra nem altura:
   `className` só posiciona.
@@ -399,3 +403,13 @@ os testes de contrato, sem substituir a compilação Tailwind e a conferência n
 - Módulos leves, com entrada própria: `/caixa` (`useCaixaDosTirados`, a caixa de 30 dias), `/host` (o que o app
   fornece: voz, links, cursos) e `/nomes` (sugestão, repetido e cópia). O resto da galeria entra por `lazy`.
 - Testes: `tests/kids/galeria.test.tsx` aqui; os que pedem DOM, em `community-kids/tests`.
+
+## O que falta e os objetivos (25/12/2026)
+
+- `src/kids/o-que-falta.tsx` (`OQueFalta`): o caminho no pé da aula, um desenho por passo, igual ao do bloco que o pede. A
+  porcentagem (`conta`) só entra do Inventor em diante; quem decide é a tela.
+- `src/kids/objetivos.tsx` (`ObjetivosDoProjeto`): a barra com uma parte por objetivo. `comFiguras` na Faísca e no
+  Explorador; `comSelo` ("Passou", "Ainda não") do Construtor em diante. A barra é só para os olhos: o leitor de tela lê a
+  conta e o estado em cada frase.
+- `AbasDaTela`: no celular, sem largura, o desenho sobe e nenhuma parte sai da tela.
+- Testes: `tests/kids/para-seguir.test.tsx`.

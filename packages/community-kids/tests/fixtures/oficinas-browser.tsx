@@ -1,21 +1,27 @@
 import '../e2e/fixtures/edisvg-process.js'
 import { isAgeBand } from '@sistemazero/core/age-bands'
-import { FocusModeProvider } from '@sistemazero/member-shell/components/creator/focus-mode'
+import { ProjetoDoKids } from '@sistemazero/member-shell/components/live/kids/projeto'
+import { LiveContinuedCreation } from '@sistemazero/member-shell/components/live/live-continued-creation'
 import { PecasDoKids } from '@sistemazero/ui/kids'
 import { AppRouterContext } from 'next/dist/shared/lib/app-router-context.shared-runtime'
 import { PathnameContext } from 'next/dist/shared/lib/hooks-client-context.shared-runtime'
 import type { ReactNode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { LiveRoomClient } from '../../src/app/(app)/oficinas/aulas/[id]/live-room-client'
+import { FocusModeProvider } from '../../src/components/kids/focus-mode'
 import { KidsBand } from '../../src/components/kids/kids-band'
+import { MainContainer } from '../../src/components/kids/main-container'
+import { AltoDaPagina } from '../../src/components/kids/moldura/alto-da-pagina'
 import { EstadosDaFaixaKids } from '../../src/components/kids/moldura/estados-da-faixa-kids'
+import { voltarPara } from '../../src/components/kids/nav'
 import { Oficinas } from '../../src/components/kids/oficinas/oficinas'
 import { PlatformSupports } from '../../src/components/kids/platform-supports'
 import { agenda, DIA, encontro } from './oficinas-de-mentira'
+import { type CenaDoProjeto, PROJETO } from './projeto-de-mentira'
 import { AULA, type CenaDaSala, CRIANCA, sala } from './sala-de-mentira'
 
 /**
- * As oficinas nas sete faixas, sozinhas: `?faixa=<faixa>&tela=<agenda|sala>&cena=<cheia|…>`. As telas
+ * As oficinas nas sete faixas, sozinhas: `?faixa=<faixa>&tela=<agenda|sala|projeto>&cena=<cheia|…>`. As telas
  * são as do app; os encontros, a sala e o BFF são de mentira. Na sala, a cena `caiu` abre a chamada e
  * depois deixa de responder.
  */
@@ -65,6 +71,8 @@ window.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
       version: 1,
       expiresAt: new Date(Date.now() + DIA),
     })
+  if (url.pathname.startsWith('/api/live/workspaces/'))
+    return Response.json({ error: { message: 'Confira a internet.' } }, { status: 503 })
   if (url.pathname.startsWith('/api/')) return Response.json({ ok: true })
   return fetchDaPagina(input, init)
 }) as typeof window.fetch
@@ -75,22 +83,36 @@ const TELAS: Record<string, () => ReactNode> = {
       <Oficinas viewerId={CRIANCA} />
     </KidsBand>
   ),
+  // O projeto depois do encontro; `nao` é o projeto que não veio.
+  projeto: () => (
+    <KidsBand tone="creme" larga innerClassName="flex flex-col gap-(--fx-vao)">
+      <AltoDaPagina
+        titulo="Meu projeto da oficina"
+        frase="Continue criando no mesmo projeto que você começou com a turma."
+        fala={['Meu projeto da oficina']}
+        voltar={voltarPara('/criar')}
+      />
+      {cena === 'nao' ? (
+        <LiveContinuedCreation workspaceId="missao" />
+      ) : (
+        <ProjetoDoKids {...PROJETO[cena as CenaDoProjeto]} />
+      )}
+    </KidsBand>
+  ),
   sala: () => (
-    <FocusModeProvider viewerId={CRIANCA}>
-      <div className="kids-aula px-4 pt-6 pb-40 md:px-8 md:pt-8 md:pb-32">
-        <LiveRoomClient
-          sessionId="missao"
-          initialRoom={sala(cenaDaSala)}
-          initialLesson={AULA}
-          viewerId={CRIANCA}
-          viewerWatermark={null}
-          lessonDraftsEnabled={false}
-          helpRequests
-          voiceInput={false}
-          faixa={faixa}
-        />
-      </div>
-    </FocusModeProvider>
+    <div className="kids-aula pt-6 pb-40 md:pt-8 md:pb-32">
+      <LiveRoomClient
+        sessionId="missao"
+        initialRoom={sala(cenaDaSala)}
+        initialLesson={AULA}
+        viewerId={CRIANCA}
+        viewerWatermark={null}
+        lessonDraftsEnabled={false}
+        helpRequests
+        voiceInput={false}
+        faixa={faixa}
+      />
+    </div>
   ),
 }
 const montar = TELAS[tela]
@@ -116,14 +138,25 @@ createRoot(raiz).render(
     <AppRouterContext.Provider value={router}>
       <PathnameContext.Provider value={tela === 'sala' ? '/oficinas/aulas/missao' : '/oficinas'}>
         <PlatformSupports band={faixa} viewerId={CRIANCA} readOnly={false}>
-          {/* Na agenda, o lugar do menu lateral no computador; a sala é uma tela sem menu. */}
-          <main
-            data-sz-pagina
-            data-tela={tela}
-            className={`min-h-dvh bg-background ${tela === 'agenda' ? 'lg:pl-(--fx-menu)' : ''}`}
-          >
-            <EstadosDaFaixaKids>{montar()}</EstadosDaFaixaKids>
-          </main>
+          <FocusModeProvider viewerId={CRIANCA}>
+            {tela === 'sala' ? (
+              // A sala no lugar que o app dá a ela: a tela inteira, sem o alto nem a barra do celular.
+              <div data-tela={tela} className="flex min-h-dvh flex-col bg-background">
+                <MainContainer>
+                  <EstadosDaFaixaKids>{montar()}</EstadosDaFaixaKids>
+                </MainContainer>
+              </div>
+            ) : (
+              // Na agenda, o lugar do menu lateral no computador.
+              <main
+                data-sz-pagina
+                data-tela={tela}
+                className={`min-h-dvh bg-background ${tela === 'agenda' ? 'lg:pl-(--fx-menu)' : ''}`}
+              >
+                <EstadosDaFaixaKids>{montar()}</EstadosDaFaixaKids>
+              </main>
+            )}
+          </FocusModeProvider>
         </PlatformSupports>
       </PathnameContext.Provider>
     </AppRouterContext.Provider>

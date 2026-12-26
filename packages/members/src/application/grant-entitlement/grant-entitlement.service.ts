@@ -1,5 +1,5 @@
 import { type BillingPeriod, readBillingPeriod } from '@sistemazero/core/billing'
-import { isCourseSale, STANDALONE_COURSE_ACCESS } from '@sistemazero/core/course/standalone'
+import { isCourseSale } from '@sistemazero/core/course/standalone'
 import type { Logger } from '@sistemazero/core/logging'
 import { addUtcCalendarMonths } from '@sistemazero/core/time'
 import { EntitlementAggregate } from '../../domain/entitlement/entitlement.aggregate'
@@ -14,6 +14,7 @@ import {
   MURAL_GIFT_ACCESS,
   type MuralAudience,
 } from '../../domain/entitlement/mural-visitor'
+import { computeFixedExpiry, paidCourseExpiry } from '../../domain/entitlement/purchase-expiry'
 import type {
   CatalogGateway,
   ResolvedOffer,
@@ -110,13 +111,6 @@ export class GrantEntitlementService {
         ? computeFixedExpiry(startsAt, accessPolicy.durationValue, accessPolicy.durationUnit)
         : null
 
-    // Uma cobrança vitalícia emitida antes da transição pode chegar depois dela.
-    // Mantemos o snapshot pago. Só a matrícula do curso principal adota o prazo novo.
-    const legacyCourse =
-      accessPolicy.mode === 'lifetime' &&
-      offer.accessPolicy?.mode === STANDALONE_COURSE_ACCESS.accessMode &&
-      offer.accessPolicy.durationValue === STANDALONE_COURSE_ACCESS.accessDurationValue &&
-      offer.accessPolicy.durationUnit === STANDALONE_COURSE_ACCESS.accessDurationUnit
     let granted = 0
     for (const item of offer.items) {
       const snapshot: EntitlementSnapshot = {
@@ -146,11 +140,10 @@ export class GrantEntitlementService {
         applied = await this.grantSubscription(cmd, item, snapshot, subscription, billingPeriod)
       } else {
         const expiresAt =
-          legacyCourse &&
           item.isPrimary &&
           item.fulfillment?.accessType === 'course' &&
           isCourseSale(item.kind, 'one_time', offer.offerSlug)
-            ? addUtcCalendarMonths(cmd.grantedAt, STANDALONE_COURSE_ACCESS.accessDurationValue)
+            ? paidCourseExpiry(startsAt, fixedExpiry)
             : fixedExpiry
         applied = await this.grantOneTime(cmd, item, snapshot, expiresAt)
       }
@@ -460,27 +453,6 @@ export function resolvePurchasedAccessPolicy(
     }
   }
   return { mode: 'lifetime', durationValue: null, durationUnit: null }
-}
-
-/**
- * Fim de uma compra única por prazo fixo. Dias são blocos exatos de 24h em UTC;
- * meses seguem o calendário e limitam o dia ao último dia do mês de destino.
- */
-export function computeFixedExpiry(
-  grantedAt: Date,
-  durationValue: number,
-  durationUnit: 'days' | 'months',
-): Date {
-  let expiresAt: Date
-  if (durationUnit === 'days') {
-    expiresAt = new Date(grantedAt.getTime() + durationValue * 86_400_000)
-  } else {
-    expiresAt = addUtcCalendarMonths(grantedAt, durationValue)
-  }
-  if (Number.isNaN(expiresAt.getTime())) {
-    throw new InvalidPurchasedAccessPolicyError('Prazo fixo excede o calendário suportado')
-  }
-  return expiresAt
 }
 
 /** Fim do ciclo recorrente: mês-calendário em UTC + carência configurada. */

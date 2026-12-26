@@ -6,8 +6,9 @@ import { fingirNavegacao } from './support/rota'
  * Contrato de LAYOUT do `MainContainer` para apps embarcados. "App embarcado NÃO rola a
  * janela" e "é de borda a borda" só se provam em browser (happy-dom não faz layout), mas
  * as CLASSES são o mecanismo — e classe some em limpeza sem ninguém perceber. Trava:
- *  - o regime de altura das rotas embarcadas (mobile calc + `md:h-dvh` + `md:min-h-[34rem]`
- *    + `overflow-hidden`) — sem o min-height, janela desktop < ~544px CLIPA o pé do app;
+ *  - o regime de altura das rotas embarcadas (galeria: calc com o alto do celular até `lg`;
+ *    criação aberta: a tela inteira, `h-dvh`, sem o alto e sem a barra; as duas com
+ *    `md:min-h-[34rem]` + `overflow-hidden`) — sem o min-height, janela desktop < ~544px CLIPA o pé do app;
  *  - BORDA A BORDA (07/09/2026): nenhum padding lateral/superior, nenhuma calha, nenhum
  *    puxador dentro do <main> — o botão do menu e o selo vivem na barra da ferramenta;
  *  - o ramo normal SEM o regime (páginas comuns rolam a janela, como sempre);
@@ -69,15 +70,16 @@ describe('MainContainer: regime de altura + borda a borda dos apps embarcados', 
       const cls = main.className.split(' ')
       for (const token of [
         'flex',
-        'h-[calc(100dvh-var(--kids-topo))]',
         'min-h-0',
         'w-full',
         'flex-col',
         'overflow-hidden',
-        'pb-(--kids-barra)',
         'md:min-h-[34rem]',
-        // A galeria segue com o menu: no tablet em pé ficam o alto e a barra do celular.
-        ...(GALERIAS.includes(path) ? ['lg:h-dvh', 'lg:flex-none'] : ['md:h-dvh', 'md:flex-none']),
+        // A galeria segue com o menu: até 1024px ficam o alto e a barra do celular. Com a criação
+        // aberta os dois saem, e a altura é a da tela.
+        ...(GALERIAS.includes(path)
+          ? ['h-[calc(100dvh-var(--kids-topo))]', 'pb-(--kids-barra)', 'lg:h-dvh', 'lg:flex-none']
+          : ['h-dvh', 'flex-none', '[--kids-barra:0px]']),
       ]) {
         expect(cls).toContain(token)
       }
@@ -120,8 +122,9 @@ describe('MainContainer: regime de altura + borda a borda dos apps embarcados', 
     const main = view.getByRole('main')
     expect(main.classList.contains('lg:h-dvh')).toBe(true)
     fireEvent.click(view.getByRole('button', { name: 'Abrir editor' }))
-    expect(main.classList.contains('md:h-dvh')).toBe(true)
-    expect(main.classList.contains('md:pb-0')).toBe(true)
+    expect(main.classList.contains('h-dvh')).toBe(true)
+    expect(main.className).not.toContain('--kids-topo')
+    expect(main.className).not.toContain('pb-')
     expect(main.classList.contains('w-full')).toBe(true)
     expect(main.className).not.toContain('max-w-')
     expect(main.className).not.toContain('px-')
@@ -134,8 +137,10 @@ describe('MainContainer: regime de altura + borda a borda dos apps embarcados', 
     // de móveis sem caminho de rolagem — é a razão de existirem duas réguas.
     const main = mainFor('/quarto')
     expect(main.className).not.toContain('overflow-hidden')
-    expect(main.className).not.toContain('md:h-dvh')
+    expect(main.className).not.toContain('h-dvh')
     expect(main.className).toContain('flex-1')
+    // A barra do celular sai com o quarto aberto, e nada reserva o lugar dela.
+    expect(main.classList.contains('[--kids-barra:0px]')).toBe(true)
   })
 
   it('página comum fica FORA do regime (a janela rola, como sempre)', () => {
@@ -146,11 +151,8 @@ describe('MainContainer: regime de altura + borda a borda dos apps embarcados', 
   })
 
   it('página comum é em FAIXAS: largura toda e ZERO padding lateral', () => {
-    // O `max-w-5xl` que travava aqui não sumiu, desceu um nível: quem centraliza
-    // na largura de leitura agora é a `KidsBand` de cada seção (mesmo
-    // `mx-auto w-full max-w-5xl px-4 md:px-8`). O <main> precisa ser mais LARGO que
-    // o texto para a cor da faixa sangrar até a borda — é a mudança estrutural do
-    // redesenho de 09/2026, e é a única razão pela qual a régua saiu daqui.
+    // Quem centraliza e dá a margem (`--fx-margem`) é a `KidsBand` de cada seção: o <main>
+    // precisa ser mais largo que o texto para a cor ir até a borda.
     const main = mainFor('/perfil')
     expect(main.className).toContain('w-full')
     expect(main.className).not.toContain('max-w-5xl')
@@ -175,9 +177,9 @@ describe('MainContainer: regime de altura + borda a borda dos apps embarcados', 
     expect(main.className).not.toContain('max-w-5xl')
   })
 
-  it('a sala da oficina ao vivo conserva o padding original', () => {
+  it('a sala da oficina ao vivo não põe margem dos lados: quem põe é a tela da sala', () => {
     const main = mainFor('/oficinas/aulas/oficina-1')
-    expect(main.classList.contains('md:px-8')).toBe(true)
+    expect(main.className).not.toContain('px-')
     expect(main.className).not.toContain('--kids-lesson-gutter')
   })
 

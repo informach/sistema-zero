@@ -13,7 +13,9 @@ import { fingirNavegacao } from './support/rota'
 await fingirNavegacao({
   useRouter: () => ({ refresh: () => {}, push: () => {} }),
 })
-const { LessonCelebration } = await import('../src/components/kids/lesson-celebration')
+const { LessonCelebration } = await import(
+  '@sistemazero/member-shell/components/lesson-ui/celebration'
+)
 const { AcabouDeGanhar } = await import('../src/components/kids/espaco/conquistas')
 const { DiasSeguidos } = await import('../src/components/kids/espaco/dias')
 

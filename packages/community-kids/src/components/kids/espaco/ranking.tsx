@@ -61,6 +61,16 @@ export function RankingELiga({
   }, [])
   const nenhum = liga.situacao !== 'ok' && mes.situacao !== 'ok'
   const { situacao } = aba === 'liga' ? liga : mes
+  const naFaisca = useFaixa() === 'faisca'
+  const abas = nenhum ? null : (
+    <Abas
+      rotulo="Qual placar mostrar"
+      abas={ABAS}
+      aberta={aba}
+      onAbrir={setAba}
+      className="self-start"
+    />
+  )
   return (
     <KidsBand tone="creme" innerClassName="flex flex-col gap-(--fx-vao)">
       <AltoDaPagina
@@ -73,10 +83,10 @@ export function RankingELiga({
         }
         voltar={voltarPara('/perfil')}
       >
-        {nenhum ? null : (
-          <Abas rotulo="Qual placar mostrar" abas={ABAS} aberta={aba} onAbrir={setAba} />
-        )}
+        {naFaisca ? null : abas}
       </AltoDaPagina>
+      {/* Com as letras da Faísca, o título e as abas não cabem na mesma linha. */}
+      {naFaisca ? abas : null}
       {situacao !== 'ok' ? (
         <SemPlacar situacao={situacao} />
       ) : aba === 'liga' ? (
@@ -150,6 +160,7 @@ function SemPlacar({ situacao }: { situacao: keyof typeof SEM_PLACAR }) {
   if (faixa === 'faisca' && situacao !== 'conferir')
     return (
       <Recado
+        daPagina
         pose="happy"
         titulo="Aqui você brinca no seu ritmo"
         ouvir={['Aqui você brinca no seu ritmo.', 'O ranking está desligado.']}

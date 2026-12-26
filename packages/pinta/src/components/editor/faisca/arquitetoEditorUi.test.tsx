@@ -29,6 +29,7 @@ import {
   FAIXA_NO_PIXEL,
 } from '@sistemazero/core/creations/named-versions'
 import { creatorPedagogicalPresentation } from '@sistemazero/core/creator-tools'
+import { PAINEIS_DA_FERRAMENTA } from '@sistemazero/ui/kids'
 import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { COPY } from '../../../core/copy'
 import {
@@ -159,7 +160,7 @@ async function abrir(asset: PintaAsset, adapter: Partial<PintaHostAdapter> = {})
 const trilho = () => within(screen.getByRole('navigation', { name: COPY.faisca.tools }))
 const tarefas = () => within(screen.getByRole('group', { name: A.tarefa }))
 const botao = (nome: string) => screen.getByRole('button', { name: nome }) as HTMLButtonElement
-const dica = () => document.querySelector('.pin-inventor-dica')?.textContent
+const dica = () => document.querySelector('.kz-rodape-da-ferramenta > p')?.textContent
 const esperar = (fn: () => void) => waitFor(fn, { timeout: 4000 })
 
 test('o mesmo desenho reabre nas sete faixas e chega intacto ao editor comum', async () => {
@@ -198,7 +199,9 @@ test('o mesmo desenho reabre nas sete faixas e chega intacto ao editor comum', a
 describe('o portão do Arquiteto', () => {
   test('com o formato ligado: a barra, as tarefas e o trilho com as letras comuns', async () => {
     await abrir(cenario([retangulo('a', AMARELO)]))
-    for (const nome of Object.values(A.paineis))
+    for (const nome of (['decisoes', 'versoes', 'arquivo', 'apoios'] as const).map(
+      (id) => PAINEIS_DA_FERRAMENTA[id].nome,
+    ))
       expect(screen.queryByRole('button', { name: nome }) !== null).toBe(true)
     for (const nome of Object.values(A.tarefas))
       expect(tarefas().queryByRole('button', { name: new RegExp(`^${nome}$`) }) !== null).toBe(true)
@@ -219,7 +222,7 @@ describe('o portão do Arquiteto', () => {
       'H',
     ])
     // As novas desta faixa levam a marca até a primeira vez (no nome acessível também).
-    const novas = botoes.filter((b) => b.querySelector('.pin-arquiteto-nova-ponto') !== null)
+    const novas = botoes.filter((b) => b.querySelector('.kz-instrumento__novo') !== null)
     expect(novas.map((b) => b.textContent?.replace(A.novaSr, '').replace(/[A-Z]$/, ''))).toEqual([
       'Pontos',
       'Caneta',
@@ -228,8 +231,7 @@ describe('o portão do Arquiteto', () => {
       'Misturar',
     ])
     expect(botoes[0]?.getAttribute('aria-pressed')).toBe('true')
-    // Fora da aula não há "Pronto!".
-    expect(screen.queryByRole('button', { name: COPY.faisca.done }) === null).toBe(true)
+    expect(screen.queryByRole('button', { name: COPY.faisca.done }) !== null).toBe(true)
   })
 
   test('com o formato desligado (passo A) o Arquiteto segue no editor comum; o pixel também', async () => {
@@ -275,7 +277,7 @@ describe('o portão do Arquiteto', () => {
     expect(dica()).toBe(A.usarFala)
     const caneta = trilho().getByRole('button', { name: 'Caneta' })
     expect(caneta.getAttribute('aria-pressed')).toBe('true')
-    expect(caneta.querySelector('.pin-arquiteto-nova-ponto') === null).toBe(true)
+    expect(caneta.querySelector('.kz-instrumento__novo') === null).toBe(true)
     expect(localStorage.getItem('sz:pinta:arquiteto:usadas')).toBe('["caneta"]')
   })
 })
@@ -393,6 +395,21 @@ describe('as tarefas', () => {
     await esperar(() => expect(xDoQuadro3()).toBe(40))
   })
 
+  test('Estados: Ver mexer e Papel de seda ficam na fila de quadros', async () => {
+    await abrir(guardia())
+    fireEvent.click(tarefas().getByRole('button', { name: A.tarefas.estados }))
+    const fila = within(screen.getByRole('region', { name: COPY.construtor.quadros }))
+    const seda = fila.getByRole('button', { name: COPY.construtor.papelDeSeda })
+    const antes = seda.getAttribute('aria-pressed')
+    fireEvent.click(seda)
+    expect(seda.getAttribute('aria-pressed')).not.toBe(antes)
+    fireEvent.click(fila.getByRole('button', { name: COPY.inventor.verMexer }))
+    expect(screen.queryByRole('img', { name: COPY.explorador.verMexer }) !== null).toBe(true)
+    // Trocar de tarefa para o desenho.
+    fireEvent.click(tarefas().getByRole('button', { name: A.tarefas.desenhar }))
+    expect(screen.queryByRole('img', { name: COPY.explorador.verMexer }) === null).toBe(true)
+  })
+
   test('Estados: a seta vai para o documento num commit; um Desfazer a tira', async () => {
     await abrir(guardiaComEstados())
     fireEvent.click(tarefas().getByRole('button', { name: A.tarefas.estados }))
@@ -447,7 +464,7 @@ describe('as tarefas', () => {
       JSON.stringify([{ de: 'andando', para: 'parado', quando: 'quando para' }]),
     )
     await abrir(asset)
-    fireEvent.click(botao(A.paineis.versoes))
+    fireEvent.click(botao(PAINEIS_DA_FERRAMENTA.versoes.nome))
     fireEvent.change(screen.getByRole('textbox', { name: COPY.inventor.nomeDaVersao }), {
       target: { value: 'Antes da capa' },
     })
@@ -486,7 +503,7 @@ describe('Conferir em contextos', () => {
     expect(pilulas.queryByRole('button', { name: A.contexto.tritanopia }) === null).toBe(true)
     fireEvent.click(pilulas.getByRole('button', { name: A.contexto.deuteranopia }))
     expect(contextos()).toContain('deuteranopia')
-    fireEvent.click(botao(A.paineis.apoios))
+    fireEvent.click(botao(PAINEIS_DA_FERRAMENTA.apoios.nome))
     fireEvent.click(screen.getByRole('switch', { name: new RegExp(A.apoioTritanopia.nome) }))
     fireEvent.click(botao(COPY.construtor.fechar))
     fireEvent.click(pilulas.getByRole('button', { name: A.contexto.tritanopia }))
@@ -683,8 +700,8 @@ describe('os painéis', () => {
         ],
       }),
     )
-    fireEvent.click(botao(A.paineis.decisoes))
-    const painel = within(screen.getByRole('dialog', { name: A.decisoesTitulo }))
+    fireEvent.click(botao(PAINEIS_DA_FERRAMENTA.decisoes.nome))
+    const painel = within(screen.getByRole('complementary', { name: A.decisoesTitulo }))
     fireEvent.click(painel.getByRole('button', { name: A.novaDecisao }))
     // Sem o Falar do host, o botão não aparece.
     expect(painel.queryByRole('button', { name: A.falarDecisao }) === null).toBe(true)
@@ -719,8 +736,8 @@ describe('os painéis', () => {
         )
       },
     })
-    fireEvent.click(botao(A.paineis.decisoes))
-    const painel = within(screen.getByRole('dialog', { name: A.decisoesTitulo }))
+    fireEvent.click(botao(PAINEIS_DA_FERRAMENTA.decisoes.nome))
+    const painel = within(screen.getByRole('complementary', { name: A.decisoesTitulo }))
     fireEvent.click(painel.getByRole('button', { name: A.novaDecisao }))
     expect(painel.queryByRole('button', { name: A.falarDecisao }) !== null).toBe(true)
     const ouvir = (texto: string) => act(() => (falar as unknown as (texto: string) => void)(texto))
@@ -743,8 +760,8 @@ describe('os painéis', () => {
 
   test('Arquivo: a referência com "sugestão do Zappy"; Versões com "Fazer uma alternativa"', async () => {
     await abrir(cenario([retangulo('a', AMARELO)]))
-    fireEvent.click(botao(A.paineis.arquivo))
-    const arquivo = within(screen.getByRole('dialog', { name: A.arquivoTitulo }))
+    fireEvent.click(botao(PAINEIS_DA_FERRAMENTA.arquivo.nome))
+    const arquivo = within(screen.getByRole('complementary', { name: A.arquivoTitulo }))
     fireEvent.click(arquivo.getByRole('button', { name: A.tipos.zappy }))
     fireEvent.change(arquivo.getByRole('textbox', { name: A.nomeDaReferencia }), {
       target: { value: 'Contorno claro' },
@@ -755,8 +772,8 @@ describe('os painéis', () => {
     fireEvent.click(arquivo.getByRole('button', { name: A.guardar }))
     await esperar(() => expect(trabalho()?.referencias?.[0]?.tipo).toBe('zappy'))
     expect(arquivo.queryByText(COPY.inventor.trazerDeVolta) !== null).toBe(true)
-    fireEvent.click(botao(A.paineis.versoes))
-    expect(screen.queryByRole('dialog', { name: A.arquivoTitulo }) === null).toBe(true)
+    fireEvent.click(botao(PAINEIS_DA_FERRAMENTA.versoes.nome))
+    expect(screen.queryByRole('complementary', { name: A.arquivoTitulo }) === null).toBe(true)
     fireEvent.click(botao(A.fazerAlternativa))
     await esperar(() => expect(trabalho()?.comparacao?.a).toBeTruthy())
   })
@@ -805,14 +822,15 @@ describe('o modo aula', () => {
     expect(screen.queryByRole('button', { name: A.usarNoJogo }) === null).toBe(true)
     fireEvent.click(tarefas().getByRole('button', { name: A.tarefas.desenhar }))
     // Arquivo: sem baixar (o bloco não deixou exportar) e sem "Trazer de volta".
-    fireEvent.click(botao(A.paineis.arquivo))
+    fireEvent.click(botao(PAINEIS_DA_FERRAMENTA.arquivo.nome))
     expect(document.querySelector('.pin-inventor-arquivo') === null).toBe(true)
     expect(screen.queryByText(COPY.inventor.trazerDeVolta) === null).toBe(true)
-    fireEvent.click(botao(A.paineis.arquivo))
+    fireEvent.click(botao(PAINEIS_DA_FERRAMENTA.arquivo.nome))
     // Sem Voltar; o "Pronto!" é o último da barra.
-    expect(screen.queryByRole('button', { name: A.voltar }) === null).toBe(true)
-    const barra = document.querySelector('.pin-faisca-barra')
-    expect(barra?.lastElementChild?.textContent).toBe(COPY.faisca.done)
+    expect(screen.queryByRole('button', { name: COPY.faisca.back }) === null).toBe(true)
+    expect(document.querySelector('.kz-editor__fim')?.lastElementChild?.textContent).toBe(
+      COPY.faisca.done,
+    )
     fireEvent.click(botao(COPY.faisca.done))
     await waitFor(() => expect(onFinish.mock.calls.length).toBe(1))
     const festa = () =>
@@ -839,7 +857,7 @@ describe('o modo aula', () => {
       expect(document.querySelector('.pin-faisca--arquiteto') !== null).toBe(true),
     )
     expect(trilho().getAllByRole('button')).toHaveLength(13)
-    fireEvent.click(botao(A.paineis.arquivo))
+    fireEvent.click(botao(PAINEIS_DA_FERRAMENTA.arquivo.nome))
     expect(document.querySelectorAll('.pin-inventor-arquivo').length).toBe(2)
     expect(screen.queryByText(COPY.inventor.trazerDeVolta) === null).toBe(true)
     const pronto = botao(COPY.faisca.done)

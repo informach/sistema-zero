@@ -71,8 +71,8 @@ export function AltoDaAula({
   estrelas: number
   /** `null` esconde. */
   moedas: number | null
-  /** A lista de aulas do curso, na tela menor. */
-  aulas: { readonly aberta: boolean; readonly onAbrir: () => void }
+  /** A lista de aulas do curso, na tela menor. `null` esconde. */
+  aulas: { readonly aberta: boolean; readonly onAbrir: () => void } | null
 }) {
   const faixa = useFaixa() ?? 'construtor'
   const faisca = faixa === 'faisca'
@@ -119,7 +119,7 @@ export function AltoDaAula({
         </b>
       ) : null}
       {jovem ? <ComoFazer /> : null}
-      <VerAulas {...aulas} />
+      {aulas ? <VerAulas {...aulas} /> : null}
     </header>
   )
 }

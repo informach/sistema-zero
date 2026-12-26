@@ -66,21 +66,12 @@ export const FAISCA_SCENE_COPY = {
       return `Pintou ${article} ${name}!`
     },
     undone: 'Voltou como era.',
-    submitted: 'Enviado! A equipe vai ver a sua criação.',
-    party: 'Que bonito! Conte para alguém o que você fez.',
   },
   listen: 'Ouvir',
   zappy: 'Zappy',
   bar: {
-    back: 'Voltar para Minhas criações',
-    /** Na Faísca a galeria se chama "Meus modelos" (19/12/2026). */
-    backFaisca: 'Voltar para Meus modelos',
-    undo: 'Desfazer',
+    back: 'Voltar para Meus modelos',
     done: 'Pronto!',
-    saved: 'Guardado',
-    saving: 'Guardando',
-    dirty: 'Guardando',
-    failed: 'Não guardou',
   },
   rail: 'Peças para pôr na mesa',
   turn: {
@@ -109,12 +100,13 @@ export const FAISCA_SCENE_COPY = {
   colors: 'Cores',
   stage: 'A mesa com a sua criação',
   party: {
-    title: 'Pronto!',
-    picture: 'A sua criação',
+    title: 'Seu modelo ficou pronto!',
+    saved: 'Está guardado em Meus modelos.',
+    savedInLesson: 'Ele já está guardado.',
+    sent: 'Enviado! A equipe vai ver o seu modelo.',
+    picture: 'O seu modelo',
     keep: 'Continuar',
-    gallery: 'Minhas criações',
-    /** Na Faísca a galeria se chama "Meus modelos" (19/12/2026). */
-    galleryFaisca: 'Meus modelos',
+    gallery: 'Meus modelos',
   },
 } as const
 
@@ -527,8 +519,6 @@ export const CONSTRUTOR_SCENE_COPY = {
     two: '2 vistas',
     boneco: 'Boneco',
     measure: 'Medir',
-    bonecoNote: 'Boneco · 2 blocos',
-    heights: 'blocos',
   },
   predict: {
     region: 'Prever antes de mudar',
@@ -617,7 +607,6 @@ export const CONSTRUTOR_SCENE_COPY = {
   },
   plan: {
     title: (nome: string) => `Plano de ${nome}`,
-    region: 'Plano do modelo',
     fromPensa: 'Veio do plano do jogo, no Pensa',
     columns: ['Fazer', 'Fazendo', 'Feito'] as const,
     item: (nome: string, coluna: string, proxima: string) =>
@@ -806,7 +795,6 @@ export const INVENTOR_SCENE_COPY = {
       glb: 'O modelo para o jogo foi para Downloads.',
       glbFailed: 'Não deu para fazer o modelo para o jogo agora.',
       restored: (nome: string) => `"${nome}" voltou como uma criação nova em Minhas criações.`,
-      restoreFailed: 'Esse arquivo não abriu. Confira se é um .molda.json.',
     },
   },
   rail: 'Peças para pôr na mesa',
@@ -925,6 +913,7 @@ export const INVENTOR_SCENE_COPY = {
           : ''
       }`,
     irConferir: 'Conferir no jogo',
+    mexer: 'Mexer na peça',
     partes: 'Partes',
     grupoLinha: (nome: string, n: number) => `${nome} (${n})`,
     olho: (escondida: boolean, nome: string) => `${escondida ? 'Mostrar' : 'Esconder'} ${nome}`,
@@ -993,6 +982,11 @@ export const INVENTOR_SCENE_COPY = {
     pesoMedindo: 'Medindo o peso do modelo para o jogo…',
     pesoFalhou: 'Não deu para medir o peso agora.',
     usar: 'Usar no jogo',
+    foi: 'O modelo foi para o jogo',
+    foiCamera: (camera: string) => `Ele entrou com a câmera ${camera}.`,
+    guardou: 'O modelo está guardado',
+    guardouComo: 'No Estúdio, traga o modelo pelo "Trazer do Molda".',
+    ficar: 'Ficar no Molda',
     faltam: { tamanho: 'o tamanho', visivel: 'o que a câmera mostra', contato: 'o contato' },
   },
   panels: {
@@ -1180,7 +1174,6 @@ export type ArquitetoTarefaId = 'montar' | 'prever' | 'relacoes' | 'pintar' | 'a
 export type ArquitetoReferencialId = 'mundo' | 'peca' | 'vista'
 
 export const ARQUITETO_SCENE_COPY = {
-  stageLabel: (vista: string, name: string) => `${name}, vista ${vista}`,
   tarefas: {
     group: 'Tarefa',
     montar: 'Montar',
@@ -1227,7 +1220,6 @@ export const ARQUITETO_SCENE_COPY = {
     },
   },
   escolhida: 'Escolhida',
-  escolherOutra: 'Toque numa peça no palco para escolher outra.',
   semPeca: 'Escolha uma peça no palco.',
   /** No lugar do nome de uma peça que já saiu do modelo (relação velha). */
   pecaSumiu: 'peça que saiu',

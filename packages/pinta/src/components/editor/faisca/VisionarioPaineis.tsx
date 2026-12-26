@@ -22,14 +22,19 @@ import {
   VISIONARIO_WORK_LIMITS,
 } from '@sistemazero/core/creations/visionario-work'
 import type { LessonBriefView } from '@sistemazero/core/learning/lesson-brief'
-import { type JSX, type ReactNode, useState } from 'react'
+import {
+  type ApoioDaFerramenta,
+  ApoiosDaFerramenta,
+} from '@sistemazero/ui/creator-presentation-controls'
+import { Ajuste, Ajustes, Botao, PainelDaFerramenta } from '@sistemazero/ui/kids'
+import { Minus, Plus, X } from 'lucide-react'
+import { type JSX, useState } from 'react'
 import { COPY } from '../../../core/copy'
 import type { PintaHostChromeAskHelp } from '../../../core/types'
 import { isPlainClick } from '../../hostChrome'
 import type { ApoiosDoArquiteto } from './ArquitetoPaineis'
 import { comArquiteto, limpar, novaReferencia, trabalhoDe } from './arquiteto'
 import { ARQUITETO_COPY as A } from './arquitetoCopy'
-import { Painel } from './ConstrutorPaineis'
 import {
   ajustarReal,
   avancarMarco,
@@ -61,10 +66,10 @@ export interface ApoiosDoVisionario extends ApoiosDoArquiteto {
 }
 
 /** Um link do host (o "Como fazer", o "Pedir orientação"): o clique simples navega pelo host. */
-function LinkDoHost({ link, className }: { link: PintaHostChromeAskHelp; className: string }) {
+function LinkDoHost({ link }: { link: PintaHostChromeAskHelp }) {
   return (
     <a
-      className={className}
+      className="kz-ajuste"
       href={link.href}
       onClick={(event) => {
         if (!link.onNavigate || !isPlainClick(event)) return
@@ -187,7 +192,7 @@ export function PainelProposta<A extends DocumentoDaFaixa>({
   }
 
   return (
-    <Painel rotulo={V.propostaTitulo} titulo={V.propostaTitulo} lado="direita" onFechar={onFechar}>
+    <PainelDaFerramenta titulo={V.propostaTitulo} onFechar={onFechar}>
       {daAula ? (
         <div className="pin-visionario-da-aula">
           <p className="pin-faisca-rotulo">{V.daParte}</p>
@@ -241,9 +246,9 @@ export function PainelProposta<A extends DocumentoDaFaixa>({
               onChange={(event) => setPublico(event.target.value)}
             />
           </label>
-          <button type="button" className="pin-construtor-botao" onClick={guardarObjetivo}>
+          <Botao papel="projeto" onClick={guardarObjetivo}>
             {V.guardarProposta}
-          </button>
+          </Botao>
         </div>
       )}
       <p className="pin-faisca-rotulo">{V.criterios}</p>
@@ -277,9 +282,9 @@ export function PainelProposta<A extends DocumentoDaFaixa>({
             }}
           />
         </label>
-        <button type="button" className="pin-construtor-botao" onClick={guardarCriterio}>
+        <Botao papel="projeto" onClick={guardarCriterio}>
           {V.guardarCriterio}
-        </button>
+        </Botao>
       </div>
       <div className="pin-arquiteto-pendencias">
         {(['primeira', 'fora'] as const).map((lado) => (
@@ -323,9 +328,9 @@ export function PainelProposta<A extends DocumentoDaFaixa>({
             }}
           />
         </label>
-        <button type="button" className="pin-construtor-botao" onClick={guardarItem}>
+        <Botao papel="projeto" onClick={guardarItem}>
           {V.guardarItem}
-        </button>
+        </Botao>
       </div>
       <p className="pin-faisca-rotulo">{V.marcos}</p>
       {marcos.length === 0 ? (
@@ -358,9 +363,7 @@ export function PainelProposta<A extends DocumentoDaFaixa>({
                 </span>
               ) : null}
               <span className="pin-construtor-linha pin-inventor-quebra">
-                <button
-                  type="button"
-                  className="pin-construtor-mini"
+                <Ajuste
                   aria-label={`${V.avancarMarco(m.estado)}: ${m.nome}`}
                   onClick={() => {
                     const next = avancarMarco(asset, m.id)
@@ -371,30 +374,24 @@ export function PainelProposta<A extends DocumentoDaFaixa>({
                   }}
                 >
                   {V.avancarMarco(m.estado)}
-                </button>
+                </Ajuste>
                 {m.estado === 'feito' ? (
                   <>
-                    <button
-                      type="button"
-                      className="pin-construtor-mini"
-                      aria-label={`${V.levouMenos}: ${m.nome}`}
+                    <Ajuste
+                      jeito="so-desenho"
+                      desenho={<Minus aria-hidden="true" />}
+                      nome={`${V.levouMenos}: ${m.nome}`}
                       onClick={() => onCommit(ajustarReal(asset, m.id, -1))}
-                    >
-                      −
-                    </button>
-                    <button
-                      type="button"
-                      className="pin-construtor-mini"
-                      aria-label={`${V.levouMais}: ${m.nome}`}
+                    />
+                    <Ajuste
+                      jeito="so-desenho"
+                      desenho={<Plus aria-hidden="true" />}
+                      nome={`${V.levouMais}: ${m.nome}`}
                       onClick={() => onCommit(ajustarReal(asset, m.id, 1))}
-                    >
-                      +
-                    </button>
+                    />
                   </>
                 ) : (
-                  <button
-                    type="button"
-                    className="pin-construtor-mini"
+                  <Ajuste
                     aria-expanded={renegociando === m.id}
                     aria-label={`${V.renegociar}: ${m.nome}`}
                     onClick={() => {
@@ -404,7 +401,7 @@ export function PainelProposta<A extends DocumentoDaFaixa>({
                     }}
                   >
                     {V.renegociar}
-                  </button>
+                  </Ajuste>
                 )}
               </span>
               {renegociando === m.id ? (
@@ -430,13 +427,9 @@ export function PainelProposta<A extends DocumentoDaFaixa>({
                       onChange={(event) => setRecado(event.target.value)}
                     />
                   </label>
-                  <button
-                    type="button"
-                    className="pin-construtor-botao"
-                    onClick={() => guardarRenegociacao(m.id)}
-                  >
+                  <Botao papel="projeto" onClick={() => guardarRenegociacao(m.id)}>
                     {V.guardarRenegociacao}
-                  </button>
+                  </Botao>
                 </div>
               ) : null}
             </li>
@@ -467,11 +460,11 @@ export function PainelProposta<A extends DocumentoDaFaixa>({
             onChange={(event) => setEstimativa(Number(event.target.value) || 1)}
           />
         </label>
-        <button type="button" className="pin-construtor-botao" onClick={guardarMarco}>
+        <Botao papel="projeto" onClick={guardarMarco}>
           {V.guardarMarco}
-        </button>
+        </Botao>
       </div>
-    </Painel>
+    </PainelDaFerramenta>
   )
 }
 
@@ -565,7 +558,7 @@ export function PainelEntrega<A extends DocumentoDaFaixa>({
   }
 
   return (
-    <Painel rotulo={V.entregaTitulo} titulo={V.entregaTitulo} lado="direita" onFechar={onFechar}>
+    <PainelDaFerramenta titulo={V.entregaTitulo} onFechar={onFechar}>
       <p className="pin-construtor-dica">{V.fichaNota}</p>
       <dl className="pin-inventor-ficha">
         <div className="pin-inventor-ficha__linha">
@@ -599,25 +592,20 @@ export function PainelEntrega<A extends DocumentoDaFaixa>({
                     <b>{A.comoInformou}</b> {ref.como}
                   </span>
                 ) : null}
-                <fieldset
-                  className="pin-inventor-segmentos"
-                  aria-label={`${V.licenca}: ${ref.nome}`}
-                >
+                <Ajustes colunas="linha" nome={`${V.licenca}: ${ref.nome}`}>
                   {VISIONARIO_LICENCAS.map((id) => (
-                    <button
+                    <Ajuste
                       key={id}
-                      type="button"
-                      className="pin-inventor-segmento"
-                      aria-pressed={licenca === id}
+                      escolhido={licenca === id}
                       onClick={() => {
                         if (onCommit(comLicenca(asset, ref.id, id)))
                           onFala(V.licencaFala(ref.nome, VISIONARIO_LICENCA_ROTULOS[id]), false)
                       }}
                     >
                       {VISIONARIO_LICENCA_ROTULOS[id]}
-                    </button>
+                    </Ajuste>
                   ))}
-                </fieldset>
+                </Ajustes>
                 <div className="pin-construtor-linha">
                   <label className="pin-construtor-campo">
                     <span className="sr-only">{`${V.comoEntrou}: ${ref.nome}`}</span>
@@ -631,9 +619,7 @@ export function PainelEntrega<A extends DocumentoDaFaixa>({
                       }
                     />
                   </label>
-                  <button
-                    type="button"
-                    className="pin-construtor-mini"
+                  <Ajuste
                     aria-label={`${V.guardarComo}: ${ref.nome}`}
                     disabled={rascunho.trim() === guardado}
                     onClick={() => {
@@ -641,7 +627,7 @@ export function PainelEntrega<A extends DocumentoDaFaixa>({
                     }}
                   >
                     {V.guardarComo}
-                  </button>
+                  </Ajuste>
                 </div>
               </li>
             )
@@ -649,19 +635,13 @@ export function PainelEntrega<A extends DocumentoDaFaixa>({
         </ul>
       )}
       <p className="pin-faisca-rotulo">{V.novoCredito}</p>
-      <fieldset className="pin-inventor-segmentos" aria-label={V.tipoDoCredito}>
+      <Ajustes colunas="linha" nome={V.tipoDoCredito}>
         {ARQUITETO_REFERENCIA_TIPOS.map((id) => (
-          <button
-            key={id}
-            type="button"
-            className="pin-inventor-segmento"
-            aria-pressed={tipo === id}
-            onClick={() => setTipo(id)}
-          >
+          <Ajuste key={id} escolhido={tipo === id} onClick={() => setTipo(id)}>
             {V.tipos[id]}
-          </button>
+          </Ajuste>
         ))}
-      </fieldset>
+      </Ajustes>
       <label className="pin-construtor-campo">
         <span className="sr-only">{V.nomeDoCredito}</span>
         <input
@@ -683,9 +663,9 @@ export function PainelEntrega<A extends DocumentoDaFaixa>({
             onChange={(event) => setComo(event.target.value)}
           />
         </label>
-        <button type="button" className="pin-construtor-botao" onClick={guardarCredito}>
+        <Botao papel="projeto" onClick={guardarCredito}>
           {A.guardar}
-        </button>
+        </Botao>
       </div>
       <p className="pin-faisca-rotulo">{V.limites}</p>
       {limites.length === 0 ? (
@@ -696,14 +676,12 @@ export function PainelEntrega<A extends DocumentoDaFaixa>({
             <li key={item.id} className="pin-construtor-linha pin-visionario-limite">
               <span>{item.texto}</span>
               <span className="pin-faisca-espaco" />
-              <button
-                type="button"
-                className="pin-construtor-mini"
-                aria-label={`${V.tirarLimite}: ${item.texto}`}
+              <Ajuste
+                jeito="so-desenho"
+                desenho={<X aria-hidden="true" />}
+                nome={`${V.tirarLimite}: ${item.texto}`}
                 onClick={() => onCommit(tirarLimite(asset, item.id))}
-              >
-                ×
-              </button>
+              />
             </li>
           ))}
         </ul>
@@ -722,51 +700,38 @@ export function PainelEntrega<A extends DocumentoDaFaixa>({
             }}
           />
         </label>
-        <button type="button" className="pin-construtor-botao" onClick={guardarLimite}>
+        <Botao papel="projeto" onClick={guardarLimite}>
           {V.guardarLimite}
-        </button>
+        </Botao>
       </div>
-      <button type="button" className="pin-construtor-mini" onClick={trazerLimites}>
-        {V.trazerLimites}
-      </button>
+      <Ajuste onClick={trazerLimites}>{V.trazerLimites}</Ajuste>
       <div className="pin-visionario-arquivos">
         {onBaixar ? (
-          <button
-            type="button"
-            className="pin-construtor-mini pin-inventor-arquivo"
-            disabled={ocupado}
-            onClick={onBaixar}
-          >
+          <Ajuste className="pin-inventor-arquivo" disabled={ocupado} onClick={onBaixar}>
             {I.baixarEditavel} <span>.pinta.json · {tamanho}</span>
-          </button>
+          </Ajuste>
         ) : null}
         {onImagem ? (
-          <button
-            type="button"
-            className="pin-construtor-mini pin-inventor-arquivo"
-            disabled={ocupado}
-            onClick={onImagem}
-          >
+          <Ajuste className="pin-inventor-arquivo" disabled={ocupado} onClick={onImagem}>
             {I.exportarImagem} <span>PNG · {dimensao}</span>
-          </button>
+          </Ajuste>
         ) : null}
         {usar ? (
           <>
             <p className="pin-construtor-dica">{A.usarNota}</p>
-            <button
-              type="button"
-              className="pin-construtor-botao pin-construtor-botao--verde pin-inventor-usar"
+            <Botao
+              papel="terminar"
               aria-disabled={!usar.liberado || usar.usando}
               aria-busy={usar.usando}
               onClick={usar.onUsar}
             >
               {A.usarNoJogo}
-            </button>
+            </Botao>
           </>
         ) : null}
         {onTrazer ? (
           <>
-            <label className="pin-construtor-mini pin-inventor-arquivo pin-inventor-trazer">
+            <label className="kz-ajuste pin-inventor-arquivo pin-inventor-trazer">
               {I.trazerDeVolta}
               <input
                 type="file"
@@ -784,7 +749,7 @@ export function PainelEntrega<A extends DocumentoDaFaixa>({
         ) : null}
       </div>
       <p className="pin-construtor-dica pin-visionario-mural">{V.muralNota}</p>
-    </Painel>
+    </PainelDaFerramenta>
   )
 }
 
@@ -802,7 +767,7 @@ export function PainelApoiosDoVisionario<A extends DocumentoDaFaixa>({
   onFala,
   onFechar,
   chaves: soEstas,
-  children,
+  maisUm,
 }: {
   /** O documento (vetor ou pixel): só os campos `arquiteto` e `visionario`. */
   asset: A
@@ -822,7 +787,7 @@ export function PainelApoiosDoVisionario<A extends DocumentoDaFaixa>({
   /** Só estas chaves (o pixel não tem números, graus nem original). Ausente = todas. */
   chaves?: readonly (keyof ApoiosDoVisionario)[]
   /** Chaves a mais da tela, depois das de sempre (o papel de seda do pixel). */
-  children?: ReactNode
+  maisUm?: ApoioDaFerramenta
 }): JSX.Element {
   const I = COPY.inventor
   const aprender = trabalhoDoVisionario(asset).aprender ?? []
@@ -852,7 +817,7 @@ export function PainelApoiosDoVisionario<A extends DocumentoDaFaixa>({
   }
 
   return (
-    <Painel rotulo={V.apoiosTitulo} titulo={V.apoiosTitulo} lado="direita" onFechar={onFechar}>
+    <PainelDaFerramenta titulo={V.apoiosTitulo} onFechar={onFechar}>
       {onEstudo ? (
         <>
           <p className="pin-faisca-rotulo">{V.comecar}</p>
@@ -896,7 +861,7 @@ export function PainelApoiosDoVisionario<A extends DocumentoDaFaixa>({
             <li key={item.id} className="pin-construtor-linha pin-visionario-aprender">
               <span>{item.texto}</span>
               <span className="pin-faisca-espaco" />
-              {askHelp ? <LinkDoHost link={askHelp} className="pin-construtor-mini" /> : null}
+              {askHelp ? <LinkDoHost link={askHelp} /> : null}
             </li>
           ))}
         </ul>
@@ -915,37 +880,29 @@ export function PainelApoiosDoVisionario<A extends DocumentoDaFaixa>({
             }}
           />
         </label>
-        <button type="button" className="pin-construtor-botao" onClick={anotar}>
+        <Botao papel="projeto" onClick={anotar}>
           {V.anotar}
-        </button>
+        </Botao>
       </div>
       {askGuidance ? (
         <div className="pin-inventor-bloco">
-          <LinkDoHost
-            link={askGuidance}
-            className="pin-construtor-botao pin-visionario-orientacao"
-          />
+          <LinkDoHost link={askGuidance} />
           <p className="pin-construtor-dica">{V.orientacaoNota}</p>
         </div>
       ) : null}
       <p className="pin-faisca-rotulo">{V.comoATelaTrabalha}</p>
-      {chaves.map(({ id, nome, nota }) => (
-        <button
-          key={id}
-          type="button"
-          role="switch"
-          aria-checked={apoios[id]}
-          className="pin-construtor-apoio"
-          onClick={() => onTrocar(id)}
-        >
-          <span className="pin-construtor-apoio__texto">
-            <b>{nome}</b>
-            <span>{nota}</span>
-          </span>
-          <span className="pin-construtor-chave" aria-hidden="true" />
-        </button>
-      ))}
-      {children}
-    </Painel>
+      <ApoiosDaFerramenta
+        apoios={[
+          ...chaves.map(({ id, nome, nota }) => ({
+            id,
+            nome,
+            frase: nota,
+            ligado: apoios[id],
+            trocar: () => onTrocar(id),
+          })),
+          ...(maisUm ? [maisUm] : []),
+        ]}
+      />
+    </PainelDaFerramenta>
   )
 }

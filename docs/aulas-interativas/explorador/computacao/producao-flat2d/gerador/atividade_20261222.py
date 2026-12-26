@@ -38,7 +38,7 @@ ATIVIDADE = {
     ),
     (2, 0): dict(
         hints=['Ponha o dedo no robô e conte as casas até a bandeira.',
-               'Quantas casas o robô precisa subir? E quantas andar para o lado?'],
+               'Quantas casas o robô precisa subir? E quantas precisa andar para a direita?'],
     ),
     (2, 1): dict(
         hints=['Teste e veja em qual seta o robô para.',
@@ -73,6 +73,10 @@ ATIVIDADE = {
         tente='O robô não saiu do lugar. O que a palavra NÃO faz com a frase?',
     ),
     (5, 1): dict(
+        prompt='Olhe a nova cena. É verdade que o robô está dentro da caixa?',
+        hints=['Procure o robô. Ele está dentro ou fora da caixa?',
+               'Apareceu a palavra “não”? Agora a frase diz o contrário.'],
+        explanation='O robô ficou fora da caixa. Por isso é verdade que ele não está dentro dela.',
         ajuste='Olhe a caixa: o robô está lá dentro?',
         tente='Leia a frase com NÃO e olhe a cena de novo.',
     ),

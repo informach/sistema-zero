@@ -680,12 +680,11 @@ export function FamilyProfileWorkspace({
           <FamilySubscribeSetup viewerId={parentId} trial>
             <CartaoDaNovaCrianca titulo="Confira o acesso da sua família">
               <p>
-                Volte ao Início para conferir os sete dias de presente ou os acessos da sua família.
-                Para cadastrar uma criança, você precisa de uma vaga e da permissão de administrar a
-                família.
+                Confira os acessos disponíveis em Minha família. Para cadastrar uma criança, você
+                precisa de uma vaga e da permissão de administrar a família.
               </p>
-              <Link className="sz-btn self-start" href="/" prefetch={false}>
-                Voltar ao Início
+              <Link className="sz-btn self-start" href="/minha-familia" prefetch={false}>
+                Ver Minha família
               </Link>
               <Link href={PARENT_SUPPORT_HREF} prefetch={false}>
                 Pedir ajuda à equipe

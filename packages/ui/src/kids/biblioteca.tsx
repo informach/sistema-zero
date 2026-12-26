@@ -1,10 +1,10 @@
 import { clsx } from 'clsx'
-import { Play } from 'lucide-react'
-import type { ComponentPropsWithoutRef, ElementType, ReactNode } from 'react'
+import { Check, Flag, Play } from 'lucide-react'
+import type { ComponentPropsWithoutRef, CSSProperties, ElementType, ReactNode } from 'react'
 import { Desenho } from './icone'
 import { Ladrilho } from './ladrilho'
 import type { CorDeFuncao } from './regua'
-import { Estrelas } from './selo'
+import { Estrela, Estrelas } from './selo'
 import { etiqueta, type Icone, tinta } from './tipos'
 
 /**
@@ -53,6 +53,24 @@ export function Placa({
   )
 }
 
+type PropsDaParada = {
+  nome: string
+  numero?: number
+  icone: Icone
+  cor: CorDeFuncao
+  /** `null` quando as estrelas não vieram: somem, em vez de zerar. */
+  estrelas?: number | null
+  total?: number
+  agora?: boolean
+  /** O nome das três rodadas, no lugar da fileira de estrelas (Computação, do Inventor em diante). */
+  rodadas?: readonly string[]
+  /** A bandeira amarela de quem ainda deve alguma coisa: "Falta o desafio final". */
+  falta?: string
+  /** A largura do nome, em px, quando o mapa já calculou as linhas. */
+  larguraDoNome?: number
+  className?: string
+}
+
 /** Uma parada do mapa: abre um jogo. Lida como "Parada 3, Onde guardar?, 2 de 3 estrelas". */
 export function Parada<C extends ElementType = 'button'>({
   como,
@@ -63,37 +81,19 @@ export function Parada<C extends ElementType = 'button'>({
   estrelas,
   total = 3,
   agora = false,
+  rodadas,
+  falta,
+  larguraDoNome,
   className,
   ...resto
-}: {
-  como?: C
-  nome: string
-  numero?: number
-  icone: Icone
-  cor: CorDeFuncao
-  /** `null` quando as estrelas não vieram: somem, em vez de zerar. */
-  estrelas?: number | null
-  total?: number
-  agora?: boolean
-  className?: string
-} & Omit<
-  ComponentPropsWithoutRef<C>,
-  | 'como'
-  | 'nome'
-  | 'numero'
-  | 'icone'
-  | 'cor'
-  | 'estrelas'
-  | 'total'
-  | 'agora'
-  | 'className'
-  | 'children'
->) {
+}: { como?: C } & PropsDaParada &
+  Omit<ComponentPropsWithoutRef<C>, 'como' | 'children' | keyof PropsDaParada>) {
   const Etiqueta = etiqueta(como, 'button')
   const partes = [
     numero ? `Parada ${numero}` : null,
     nome,
     estrelas == null ? null : `${estrelas} de ${total} estrelas`,
+    falta ?? null,
   ].filter(Boolean)
   return (
     <Etiqueta
@@ -107,14 +107,69 @@ export function Parada<C extends ElementType = 'button'>({
       <span className="kz-parada__bola">
         <Desenho icone={icone} />
         {numero ? <b className="kz-parada__numero">{numero}</b> : null}
+        {falta ? (
+          <span className="kz-parada__falta" title={falta}>
+            <Desenho icone={Flag} traco={3} />
+          </span>
+        ) : null}
       </span>
-      <b className="kz-parada__nome">{nome}</b>
-      {estrelas == null ? null : (
+      <b
+        className="kz-parada__nome"
+        style={larguraDoNome ? ({ maxWidth: `${larguraDoNome}px` } as CSSProperties) : undefined}
+      >
+        {nome}
+      </b>
+      {estrelas == null ? null : rodadas?.length ? (
+        <span className="kz-parada__rodadas" aria-hidden>
+          {rodadas.map((rodada, i) => (
+            <span key={rodada}>
+              <Estrela cheia={i < estrelas} />
+              {rodada}
+            </span>
+          ))}
+        </span>
+      ) : (
         <span className="kz-parada__estrelas" aria-hidden>
           <Estrelas acesas={estrelas} total={total} />
         </span>
       )}
     </Etiqueta>
+  )
+}
+
+/** A placa de um lugar do mapa: o nome e quantas paradas dele já ficaram prontas. */
+export function PlacaDoLugar({
+  nome,
+  feitas,
+  total,
+  cor,
+  pequena = false,
+}: {
+  nome: string
+  /** `null` quando as estrelas não vieram: a conta some. */
+  feitas: number | null
+  total: number
+  cor: CorDeFuncao
+  pequena?: boolean
+}) {
+  return (
+    <span className="kz-placa-do-lugar" data-pequena={pequena || undefined} style={tinta(cor)}>
+      <b className="kz-nome">
+        {feitas === total ? <Desenho icone={Check} traco={3.6} /> : null}
+        {nome}
+      </b>
+      {feitas === null ? null : (
+        <>
+          <span>
+            {feitas} de {total}
+          </span>
+          {/* Só do Visionário em diante. A conta acima já diz o mesmo para o leitor de tela. */}
+          <span aria-hidden className="kz-placa-do-lugar__barra">
+            <i style={{ width: `${(feitas / total) * 100}%` }} />
+          </span>
+        </>
+      )}
+    </span>
   )
 }
 

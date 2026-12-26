@@ -134,7 +134,8 @@ async function abrir(
 const trilho = () => within(screen.getByRole('navigation', { name: COPY.faisca.tools }))
 const instrumento = (nome: string) => trilho().getByRole('button', { name: nome })
 const palco = () => screen.getByRole('img', { name: COPY.a11y.drawArea })
-const fala = () => document.querySelector('.pin-faisca-lado .pin-faisca-balao p')?.textContent
+const fala = () =>
+  document.querySelector('.kz-lado-da-ferramenta .kz-zappy-da-ferramenta p')?.textContent
 const botao = (nome: string) => screen.getByRole('button', { name: nome }) as HTMLButtonElement
 /** O `onChange` do host vem depois do autosave (1 s): espera com folga. */
 const esperar = (fn: () => void) => waitFor(fn, { timeout: 3000 })
@@ -150,10 +151,16 @@ describe('o portão do Construtor', () => {
         .map((b) => b.textContent),
     ).toEqual(['Escolher', 'Lápis', 'Linha', 'Formas', 'Balde', 'Apagar', 'Pegar cor'])
     expect(instrumento('Escolher').getAttribute('aria-pressed')).toBe('true')
-    for (const nome of [C.plano, C.versoes, C.apoios, C.conferir, COPY.explorador.redo])
+    // O Conferir fica ao lado do "Pronto!".
+    for (const nome of [
+      C.plano,
+      C.versoes,
+      C.conferir,
+      C.apoios,
+      COPY.explorador.redo,
+      COPY.faisca.done,
+    ])
       expect(screen.queryByRole('button', { name: nome }) !== null).toBe(true)
-    // "Pronto!" é da Faísca e do Explorador: aqui é o Conferir.
-    expect(screen.queryByRole('button', { name: COPY.faisca.done }) === null).toBe(true)
   })
 })
 
@@ -256,7 +263,7 @@ describe('o portão do Construtor: o que fica no editor comum', () => {
       screen.queryByRole('dialog', { name: COPY.faisca.festaTitulo }) as HTMLElement | null
     await waitFor(() => expect(dialogoDaFesta() !== null).toBe(true))
     const festa = within(dialogoDaFesta() as HTMLElement)
-    expect(festa.queryByText(COPY.faisca.festaFala) !== null).toBe(true)
+    expect(festa.queryByText(COPY.faisca.festaEnviado) !== null).toBe(true)
     expect(festa.queryByRole('button', { name: COPY.faisca.meusDesenhos }) === null).toBe(true)
   })
 
@@ -615,7 +622,7 @@ describe('Ver no cenário', () => {
     })
     await abrir(personagem({ projectRef: { id: 'jogo', name: 'Jogo' } }), {}, [outroJogo, doJogo])
     fireEvent.click(botao(C.verNoCenario))
-    const escolha = within(screen.getByRole('dialog', { name: C.escolherCenario }))
+    const escolha = within(screen.getByRole('complementary', { name: C.escolherCenario }))
     // Os do mesmo jogo primeiro.
     expect(
       escolha.getAllByRole('button', { name: /fase-1|praia/ }).map((b) => b.textContent),
@@ -636,9 +643,12 @@ describe('Ver no cenário', () => {
     await abrir(cenario(), {}, [personagem()])
     fireEvent.click(botao(C.verComPersonagem))
     fireEvent.click(
-      within(screen.getByRole('dialog', { name: C.escolherPersonagem })).getByRole('button', {
-        name: 'heroi',
-      }),
+      within(screen.getByRole('complementary', { name: C.escolherPersonagem })).getByRole(
+        'button',
+        {
+          name: 'heroi',
+        },
+      ),
     )
     expect(palco().querySelector('[data-pin-vista="frente"] svg') !== null).toBe(true)
   })
@@ -654,7 +664,7 @@ describe('o Plano', () => {
       ],
     })
     fireEvent.click(botao(C.plano))
-    const plano = within(screen.getByRole('dialog', { name: C.planoTitulo }))
+    const plano = within(screen.getByRole('complementary', { name: C.planoTitulo }))
     expect(plano.queryByText(C.planoDoPensa) !== null).toBe(true)
     fireEvent.click(plano.getByRole('button', { name: C.passarPara('Herói', 'Fazer', 'fazendo') }))
     expect(fala()).toBe(C.planoFala.fazendo('Herói'))
@@ -670,7 +680,7 @@ describe('o Plano', () => {
   test('sem missão, a criança escreve as partes', async () => {
     await abrir(personagem())
     fireEvent.click(botao(C.plano))
-    const plano = within(screen.getByRole('dialog', { name: C.planoTitulo }))
+    const plano = within(screen.getByRole('complementary', { name: C.planoTitulo }))
     fireEvent.change(plano.getByRole('textbox', { name: C.nomeDaParte }), {
       target: { value: 'Capa' },
     })
@@ -687,7 +697,7 @@ describe('as Versões', () => {
   test('guardar, comparar e voltar a uma versão (o de agora fica como "Antes de voltar")', async () => {
     await abrir(cenario([retangulo(10, 'fundo', 'a')]))
     fireEvent.click(botao(C.versoes))
-    let painel = within(screen.getByRole('dialog', { name: C.versoes }))
+    let painel = within(screen.getByRole('complementary', { name: C.versoes }))
     expect(painel.queryByText(C.versoesConta(0, 12)) !== null).toBe(true)
     fireEvent.click(painel.getByRole('button', { name: C.guardarVersao }))
     expect(fala()).toBe(C.versaoSemNome)
@@ -704,7 +714,7 @@ describe('as Versões', () => {
     expect(document.querySelector('[data-pin-comparar]') !== null).toBe(true)
     expect(fala()).toBe(C.comparando('Um quadrado'))
     fireEvent.click(botao(C.versoes))
-    painel = within(screen.getByRole('dialog', { name: C.versoes }))
+    painel = within(screen.getByRole('complementary', { name: C.versoes }))
     fireEvent.click(painel.getByRole('button', { name: C.voltarAVersao('Um quadrado') }))
     expect(fala()).toBe(C.voltou('Um quadrado'))
     await esperar(() =>
@@ -770,7 +780,7 @@ describe('o Conferir', () => {
         },
       })
       fireEvent.click(botao(C.conferir))
-      const conferir = within(screen.getByRole('dialog', { name: C.conferir }))
+      const conferir = within(screen.getByRole('complementary', { name: C.conferirTitulo }))
       const caixa = (texto: string) => conferir.getByRole('checkbox', { name: new RegExp(texto) })
       expect(caixa(C.check.camadas).getAttribute('aria-checked')).toBe('false')
       expect(caixa(C.check.versao).getAttribute('aria-checked')).toBe('false')
@@ -806,7 +816,7 @@ describe('o Conferir', () => {
       })
       fireEvent.click(botao(C.guardarVersao))
       fireEvent.click(botao(C.conferir))
-      const final = within(screen.getByRole('dialog', { name: C.conferir }))
+      const final = within(screen.getByRole('complementary', { name: C.conferirTitulo }))
       expect(final.queryByText(C.tudoConferido) !== null).toBe(true)
       fireEvent.click(final.getByRole('button', { name: C.usarNoJogo }))
       await esperar(() => expect(enviados).toEqual([asset.id]))

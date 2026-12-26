@@ -10,11 +10,14 @@ import type { Icone } from './tipos'
  */
 export function Foto({
   src,
+  alt = '',
   icone = Image,
   figura,
   className,
 }: {
-  src: string | null | undefined
+  src?: string | null
+  /** Só quando a imagem conta algo que não está escrito ao lado. */
+  alt?: string
   /** O desenho de quando ainda não há arte. */
   icone?: Icone
   /** No lugar do desenho: a imagem da ferramenta onde a criação foi feita. */
@@ -23,7 +26,7 @@ export function Foto({
 }) {
   return (
     <span className={clsx('kz-foto', className)}>
-      {src ? <img src={src} alt="" loading="lazy" /> : (figura ?? <Desenho icone={icone} />)}
+      {src ? <img src={src} alt={alt} loading="lazy" /> : (figura ?? <Desenho icone={icone} />)}
     </span>
   )
 }

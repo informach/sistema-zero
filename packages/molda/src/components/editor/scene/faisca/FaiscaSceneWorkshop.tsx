@@ -1,9 +1,8 @@
-import { SceneFaceTool } from '../../model/Carinhas3D'
 /**
  * ⭐ O Molda da Faísca (16/12/2026, prancha 3 do canvas aprovado): a oficina de 5 e 6 anos.
  * Uma coisa por vez, alvos grandes, nada de câmera livre, eixos, números ou arquivos.
  *
- * - Barra (`FaiscaSceneBar`): Voltar, nome e "Guardado", Desfazer, Apoios, "Me ajuda", "Pronto!".
+ * - Barra (`BarraDoMolda`): a das quatro ferramentas, com os painéis de cada faixa.
  * - Trilho: cinco peças (Bloco, Bola, Tubo, Cone, Telhado). O toque põe a peça EM CIMA da
  *   escolhida, ou no chão livre (`addScenePrimitiveStacked`), e já a escolhe. Um desfazer.
  * - Palco: a mesa presa em quatro paradas (`setTurntableStop`), a bandeirinha num canto, o Zappy
@@ -15,38 +14,46 @@ import { SceneFaceTool } from '../../model/Carinhas3D'
  * (`useSceneViewport`); só a casca é outra.
  *
  * ⭐ O Explorador (17/12/2026, prancha 3 do canvas do Explorador) usa ESTA oficina com
- * `band="explorador"`, nunca uma cópia: a régua menor (`.mld-fx--explorador`), sete peças (mais
+ * `band="explorador"`, nunca uma cópia: a régua da faixa dele, sete peças (mais
  * Rampa e Anel), Refazer na barra, o Mexer e Olhar no alto do palco (Mesa, Frente, Lado e Cima;
  * no Olhar as peças ficam paradas), o "Ver de 3 jeitos", as casas da mesa e a coluna com
  * Mover | Tamanho | Girar, Copiar, Tirar e oito cores. Cada ação continua sendo UM desfazer. As
  * outras faixas não passam por aqui.
  *
  * ⭐ O Construtor (17/12/2026, prancha 3 do canvas do Construtor) também usa ESTA oficina, com
- * `band="construtor"` (`.mld-fx--explorador.mld-fx--construtor`): a casca e o palco são os
- * mesmos; a barra troca os Apoios por Plano, Versões e Apoios e o "Pronto!" pelo Conferir, e o
+ * `band="construtor"`: a casca e o palco são os mesmos; a barra ganha Plano, Versões, Conferir e
+ * Apoios, o "Pronto!" guarda e volta para a galeria, e o
  * resto (a coluna com Peça escolhida e Partes, os quatro jeitos, o boneco, o Medir, o Prever) mora
  * no `useConstrutorScene` e no `ConstrutorSceneParts`. Sem Pintar nem Animar.
  *
  * ⭐ O Inventor (17/12/2026, prancha 3 do canvas "Pinta e Molda para o Inventor") também usa ESTA
- * oficina, com `band="inventor"` (`.mld-fx--explorador.mld-fx--construtor.mld-fx--inventor`): a
- * barra com Plano, Versões, Registro, Arquivo e Apoios (sem "Pronto!"), as tarefas Montar |
+ * oficina, com `band="inventor"`: a barra com Plano, Versões, Registro, Arquivo e Apoios, as
+ * tarefas Montar |
  * Pintar | Animar | Conferir no jogo, as vistas embaixo do palco com as "4 vistas", o rodapé com o
  * Zappy e os atalhos. O resto mora no `useInventorScene` e no `InventorSceneParts`.
  *
  * ⭐ O Arquiteto (17/12/2026, prancha 4 do canvas "Pinta e Molda para o Arquiteto") também usa ESTA
- * oficina, com `band="arquiteto"` (`.mld-fx--inventor.mld-fx--arquiteto`): o Inventor por baixo
+ * oficina, com `band="arquiteto"`: o Inventor por baixo
  * (escolha, vistas, Montar, Pintar, Animar, Conferir, painéis e rodapé) e, por cima, as tarefas
  * Prever e Relações, o referencial com os eixos, o "o que esta vista não mostra", as cores com nome,
  * o ponto de giro e a Guardiã ao lado (`useArquitetoScene` e `ArquitetoSceneParts`).
  *
  * ⭐ O Visionário (18/12/2026, canvas "Pinta e Molda para o Visionário") também usa ESTA oficina, com
- * `band="visionario"` (`.mld-fx--inventor.mld-fx--arquiteto.mld-fx--visionario`): o Arquiteto por
+ * `band="visionario"`: o Arquiteto por
  * baixo (e o Inventor por baixo dele) e, por cima, as tarefas Montar | Escala | Vistas | Pintar |
  * Animar | Testar, os metros, as cotas, o pivô à vista, a Proposta, a Entrega e os Apoios
  * (`useVisionarioScene` e `VisionarioSceneParts`).
  */
 
-import { useCreatorPresentationController } from '@sistemazero/ui/creator-presentation'
+import {
+  Ajuste,
+  Ajustes,
+  CoresDaFerramenta,
+  Instrumento,
+  Instrumentos,
+  LadoDaFerramenta,
+} from '@sistemazero/ui/kids'
+import { ZappyDaFerramenta } from '@sistemazero/ui/kids/galeria'
 import {
   type JSX,
   type KeyboardEvent,
@@ -98,24 +105,27 @@ import { type MoldaPlatformListen, useOptionalMoldaApp } from '../../../appConte
 import { Button } from '../../../ui/Button'
 import { isMoldaDialogOpen } from '../../../ui/Dialog'
 import { isTypingTarget } from '../../../ui/interaction'
+import { useCarinhas3D } from '../../model/Carinhas3D'
 import { type ResyncToStudio, useStudioResync } from '../../useStudioResync'
-import type { SceneExitMode } from '../SceneExitControl'
+import { BarraDoMolda } from '../BarraDoMolda'
+import { FestaDoModelo, ModeloNoJogo } from '../FestaDoModelo'
+import { PecaEscolhida } from '../PecaDoModelo'
+import { type SceneExitMode, useSceneExit } from '../SceneExitControl'
 import type { RestoreSceneProject } from '../SceneProjectRestore'
 import { SceneSaveProtection } from '../SceneSaveProtection'
 import { SceneStorageNotice } from '../SceneStorageNotice'
 import { adjustScene } from '../sceneAdjustment'
+import { type FaixaDaOficina, TelaDoMolda } from '../TelaDoMolda'
 import { useSceneWorkshop } from '../useSceneWorkshop'
-import { Acao } from './Acao'
-import { ArquitetoBarTools, ArquitetoDecisoes } from './ArquitetoPaineis'
+import { ArquitetoDecisoes, paineisDoArquiteto } from './ArquitetoPaineis'
 import { ArquitetoSide, ArquitetoStageLayer, ArquitetoStageTop } from './ArquitetoSceneParts'
 import {
-  ConstrutorBarCheck,
-  ConstrutorBarTools,
   ConstrutorDialogs,
   ConstrutorLookBar,
   ConstrutorMapa2D,
   ConstrutorSide,
   ConstrutorStageLayer,
+  paineisDoConstrutor,
 } from './ConstrutorSceneParts'
 import { CONSTRUTOR_PIECES } from './construtorScene'
 import {
@@ -133,9 +143,7 @@ import {
   exploradorShorter,
   exploradorThumbnails,
 } from './exploradorScene'
-import { FaiscaFesta } from './FaiscaFesta'
 import { FaiscaIcon, FaiscaPieceDrawing } from './FaiscaIcons'
-import { FaiscaApoios, FaiscaSceneBar } from './FaiscaSceneBar'
 import { FaiscaSceneStage } from './FaiscaSceneStage'
 import {
   EXPLORADOR_COLORS,
@@ -152,13 +160,13 @@ import {
 } from './faiscaScene'
 import { useMoldaFaixaPode } from './faixaNaAula'
 import {
-  InventorBarTools,
   InventorDialogs,
   InventorFooter,
   InventorSide,
   InventorStageLayer,
   InventorStageTop,
   InventorViewBar,
+  paineisDoInventor,
 } from './InventorSceneParts'
 import { INVENTOR_PIECES, inventorArquivo } from './inventorScene'
 import { useArquitetoScene } from './useArquitetoScene'
@@ -167,7 +175,7 @@ import { useInventorScene } from './useInventorScene'
 import { useVisionarioScene } from './useVisionarioScene'
 import { VisionarioPaineis } from './VisionarioPaineis'
 import {
-  VisionarioBarTools,
+  paineisDoVisionario,
   VisionarioFooter,
   VisionarioSide,
   VisionarioStageLayer,
@@ -176,15 +184,6 @@ import {
 
 const copy = FAISCA_SCENE_COPY
 const xcopy = EXPLORADOR_SCENE_COPY
-
-/** As faixas desta oficina; a escolha é do `SceneWorkshopHost` pela faixa, nunca pelo layout. */
-export type FaiscaSceneBand =
-  | 'faisca'
-  | 'explorador'
-  | 'construtor'
-  | 'inventor'
-  | 'arquiteto'
-  | 'visionario'
 
 export function FaiscaSceneWorkshop({
   band = 'faisca',
@@ -205,7 +204,7 @@ export function FaiscaSceneWorkshop({
    * `arquiteto` = a do Arquiteto (17/12/2026) e `visionario` = a do Visionário (18/12/2026); sem
    * ela, a da Faísca de sempre.
    */
-  band?: FaiscaSceneBand
+  band?: FaixaDaOficina
   editor: EditorStore<MoldaSceneDocument>
   storage?: SceneStorageObserver
   recovery?: SceneRecoveryController
@@ -258,8 +257,6 @@ export function FaiscaSceneWorkshop({
   const savedAsset = useStore(editor, (state) => state.savedAsset)
   const adapter = useOptionalMoldaApp()?.adapter
   const planParts = adapter?.planParts
-  // Os apoios de uso da plataforma moram na carta Apoios do Construtor (quando o host os dá).
-  const platformSupports = useCreatorPresentationController() !== null
   const setWorkshopMessage = workshop.setMessage
   const studioSync = useStudioResync({
     savedAsset,
@@ -613,6 +610,11 @@ export function FaiscaSceneWorkshop({
       return false
     }
   }
+  /** A foto grande das janelas: a mesa como a criança está vendo, ou a miniatura guardada. */
+  function fotoDaMesa(): string | null {
+    const [x, , z] = turntableDirection(stop)
+    return viewport?.captureImage?.(480, Math.atan2(x, z)) ?? editor.getState().asset.thumb ?? null
+  }
   async function done() {
     if (doneBusy) return
     setDoneBusy(true)
@@ -633,9 +635,7 @@ export function FaiscaSceneWorkshop({
       // Na aula o "Pronto!" envia o bloco; só com o envio feito vem a festa (o bloco mostra o
       // porquê quando não deu).
       if (aula.aoTerminar && !(await aula.aoTerminar())) return
-      // A foto grande da festa: a mesa como a criança está vendo, ou a miniatura guardada.
-      const [x, , z] = turntableDirection(stop)
-      setParty(viewport?.captureImage?.(480, Math.atan2(x, z)) ?? state.asset.thumb ?? null)
+      setParty(fotoDaMesa())
     } catch {
       workshop.setMessage(COPY.scene.exit.failed)
     } finally {
@@ -643,7 +643,7 @@ export function FaiscaSceneWorkshop({
     }
   }
   function onKeyDown(event: KeyboardEvent<HTMLElement>) {
-    if (event.defaultPrevented || isMoldaDialogOpen() || party !== false) return
+    if (event.defaultPrevented || isMoldaDialogOpen() || party !== false || inv.usou) return
     // O Visionário fecha primeiro a carta das cotas e os painéis dele.
     if (visionario && vis.onKey(event)) {
       event.preventDefault()
@@ -688,381 +688,363 @@ export function FaiscaSceneWorkshop({
     else if (inventor && inv.onKey(event)) event.preventDefault()
   }
 
+  const carinhas = useCarinhas3D({
+    model: document,
+    selected,
+    run,
+    disabled: locked || !aula.pecas,
+  })
+  const saida = useSceneExit({
+    editor,
+    cancelPreview: workshop.cancelGesture,
+    backup,
+    onExit: onExit ?? (() => undefined),
+    beforeExit: () => studioSync.prepareExit(editor.getState().savedAsset),
+  })
+  const paineis = visionario
+    ? paineisDoVisionario(vis, arq, inv)
+    : arquiteto
+      ? paineisDoArquiteto(arq, inv)
+      : inventor
+        ? paineisDoInventor(inv)
+        : construtor
+          ? paineisDoConstrutor(kit)
+          : undefined
+  // O nome que a criança deu a uma peça só sai na voz do aparelho.
+  const zappy = construtor ? (
+    <ZappyDaFerramenta texto={kit.phrase.text} daCrianca={kit.phrase.own} />
+  ) : (
+    <ZappyDaFerramenta texto={phrase} />
+  )
+
   return (
-    <section
-      aria-label={document.name}
-      data-molda-theme={theme}
-      data-mld-faisca={explorador || construtor || inventor ? undefined : ''}
-      data-mld-explorador={explorador ? '' : undefined}
-      data-mld-construtor={construtor ? '' : undefined}
-      data-mld-inventor={inventor && !arquiteto ? '' : undefined}
-      data-mld-arquiteto={arquiteto && !visionario ? '' : undefined}
-      data-mld-visionario={visionario ? '' : undefined}
+    <TelaDoMolda
+      faixa={band}
+      nome={document.name}
+      tema={theme}
+      listen={listen}
       onKeyDown={onKeyDown}
-      className={
-        visionario
-          ? 'mld-fx mld-fx--explorador mld-fx--construtor mld-fx--inventor mld-fx--arquiteto mld-fx--visionario'
-          : arquiteto
-            ? 'mld-fx mld-fx--explorador mld-fx--construtor mld-fx--inventor mld-fx--arquiteto'
-            : inventor
-              ? 'mld-fx mld-fx--explorador mld-fx--construtor mld-fx--inventor'
-              : construtor
-                ? 'mld-fx mld-fx--explorador mld-fx--construtor'
-                : explorador
-                  ? 'mld-fx mld-fx--explorador'
-                  : 'mld-fx'
+      barra={
+        <BarraDoMolda
+          faixa={band}
+          editor={editor}
+          onVoltar={onExit ? () => workshop.requestTransition(saida.leave) : null}
+          carinhas={carinhas}
+          paineis={paineis}
+          desfazer={inventor ? inv.undo : construtor ? kit.undo : undo}
+          refazer={inventor ? inv.redo : construtor ? kit.redo : explorador ? redo : undefined}
+          pronto={{
+            // Do Construtor em diante a festa é da aula: fora dela, o último botão guarda e volta.
+            terminar:
+              construtor || inventor
+                ? aula.aoTerminar || !onExit
+                  ? () => void done()
+                  : () => workshop.requestTransition(saida.leave)
+                : () => void done(),
+            ocupado: doneBusy,
+          }}
+        />
+      }
+      avisos={
+        <>
+          <SceneSaveProtection editor={editor} recovery={recovery} backup={backup} />
+          {storage && <SceneStorageNotice observer={storage} />}
+        </>
+      }
+      rodape={
+        visionario ? (
+          <VisionarioFooter vis={vis} inv={inv} />
+        ) : inventor ? (
+          <InventorFooter kit={inv} />
+        ) : null
+      }
+      janelas={
+        <>
+          {saida.dialog}
+          {carinhas.janela}
+          {party !== false ? (
+            <FestaDoModelo
+              foto={party}
+              enviado={Boolean(aula.aoTerminar)}
+              aoContinuar={() => setParty(false)}
+              aoSair={
+                onExit
+                  ? () => {
+                      setParty(false)
+                      onExit('saved')
+                    }
+                  : undefined
+              }
+            />
+          ) : null}
+          {inventor && inv.usou ? (
+            <ModeloNoJogo
+              foto={fotoDaMesa()}
+              foi={inv.usou === 'sent'}
+              camera={INVENTOR_SCENE_COPY.cameras.palco[inv.camera]}
+              aoFicar={inv.fecharUsou}
+              aoAbrirEstudio={
+                onExit && adapter?.studioOwned && adapter.onOpenStudio
+                  ? () => adapter.onOpenStudio?.()
+                  : undefined
+              }
+            />
+          ) : null}
+          {studioSync.review && (
+            <section
+              aria-label={COPY.scene.glbExport.changes}
+              className="border-t border-mld-border p-3"
+            >
+              <p className="font-semibold">{COPY.scene.glbExport.studio.review}</p>
+              <ul className="list-disc pl-5 text-sm">
+                {studioSync.review.losses.map((loss) => (
+                  <li key={loss}>{loss}</li>
+                ))}
+              </ul>
+              <div className="mt-2 flex flex-wrap gap-2">
+                <Button onClick={() => void studioSync.approveReview()}>
+                  {COPY.scene.glbExport.studio.accept}
+                </Button>
+                <Button variant="outline" onClick={studioSync.dismissReview}>
+                  {COPY.scene.glbExport.studio.keep}
+                </Button>
+              </div>
+            </section>
+          )}
+        </>
       }
     >
-      <FaiscaSceneBar
-        faceTool={
-          <SceneFaceTool
-            model={document}
-            selected={selected}
-            run={run}
-            disabled={locked || !aula.pecas}
-          />
-        }
-        editor={editor}
-        name={document.name}
-        onExit={onExit}
-        beforeExit={() => studioSync.prepareExit(editor.getState().savedAsset)}
-        backup={backup}
-        cancelPreview={workshop.cancelGesture}
-        requestTransition={workshop.requestTransition}
-        onUndo={inventor ? inv.undo : construtor ? kit.undo : undo}
-        onRedo={inventor ? inv.redo : construtor ? kit.redo : explorador ? redo : undefined}
-        onDone={() => void done()}
-        doneBusy={doneBusy}
-        {...(band === 'faisca' ? { backLabel: FAISCA_SCENE_COPY.bar.backFaisca } : {})}
+      {/* Peças trancadas na aula: o trilho some (nada de cadeado). */}
+      {aula.pecas ? (
+        <Instrumentos rotulo={copy.rail}>
+          {inventor ? <p className="sr-only">{INVENTOR_SCENE_COPY.railTitle}</p> : null}
+          {pieces.map((entry, index) => (
+            <Instrumento
+              key={entry.id}
+              nome={entry.label}
+              cor={entry.cor}
+              desenho={<FaiscaPieceDrawing piece={entry.id} size={24} />}
+              title={inventor ? INVENTOR_SCENE_COPY.railAdd(entry.label) : undefined}
+              // No Olhar do Construtor o toque explica por que nada entra (aria-disabled).
+              disabled={locked && !construtor}
+              aria-disabled={(construtor && locked) || undefined}
+              onClick={() => (inventor ? inv.add(index) : construtor ? kit.add(index) : add(index))}
+            />
+          ))}
+        </Instrumentos>
+      ) : null}
+      <FaiscaSceneStage
+        workshop={workshop}
+        transform={transform}
+        factory={viewportFactory}
+        stop={stop}
+        fala={band === 'faisca' ? phrase : undefined}
+        onViewport={setViewport}
+        onTurn={turn}
+        onMove={move}
         {...(construtor
           ? {
-              tools: <ConstrutorBarTools kit={kit} />,
-              finish: <ConstrutorBarCheck kit={kit} />,
+              band,
+              view,
+              locked,
+              onSelect: kit.pick,
+              label: CONSTRUTOR_SCENE_COPY.stage[view],
+              top: <ConstrutorLookBar kit={kit} looking={looking} view={view} />,
+              overlay: <ConstrutorStageLayer kit={kit} looking={looking} />,
+              beside: kit.dois ? (
+                <ConstrutorMapa2D
+                  kit={kit}
+                  document={document}
+                  vista={view === 'top' ? 'front' : 'top'}
+                  looking={looking}
+                />
+              ) : null,
             }
           : {})}
         {...(inventor
           ? {
-              tools: visionario ? (
-                <VisionarioBarTools vis={vis} arq={arq} inv={inv} />
-              ) : arquiteto ? (
-                <>
-                  <ArquitetoBarTools arq={arq} />
-                  <InventorBarTools kit={inv} />
-                </>
-              ) : (
-                <InventorBarTools kit={inv} />
+              band,
+              // O Arquiteto: a vista de lado no Conferir (critério) e o toque das relações.
+              view: arquiteto ? arq.mais.palco.view : inv.palco.view,
+              quad: arquiteto ? arq.mais.palco.quad : inv.palco.quad,
+              // O Visionário: "Ver só a peça escolhida" (o isolamento de sessão da oficina).
+              // e o Corte (só nas Vistas, só na tela).
+              ...(visionario
+                ? { isolation: vis.isolation, projection: vis.projection, section: vis.section }
+                : {}),
+              groundLabels: inv.apoios.casas,
+              onSelect: arquiteto ? arq.pick : inv.pick,
+              label: INVENTOR_SCENE_COPY.stage.label(
+                inv.tarefa === 'conferir'
+                  ? INVENTOR_SCENE_COPY.cameras.rotulo
+                  : INVENTOR_SCENE_COPY.vistas[inv.vista],
+                document.name,
               ),
-              finish: false,
+              top: visionario ? (
+                <VisionarioStageTop vis={vis} arq={arq} />
+              ) : arquiteto ? (
+                <ArquitetoStageTop arq={arq} />
+              ) : (
+                <InventorStageTop kit={inv} />
+              ),
+              overlay: visionario ? (
+                <VisionarioStageLayer vis={vis} arq={arq} inv={inv} name={document.name} />
+              ) : arquiteto ? (
+                <ArquitetoStageLayer arq={arq} inv={inv} name={document.name} />
+              ) : (
+                <InventorStageLayer kit={inv} name={document.name} />
+              ),
+              bottom: <InventorViewBar kit={inv} />,
             }
           : {})}
-        // Na aula, o Construtor e o Inventor também têm o "Pronto!" que envia o bloco.
-        doneAlso={aula.naAula}
-      />
-      <SceneSaveProtection editor={editor} recovery={recovery} backup={backup} />
-      {storage && <SceneStorageNotice observer={storage} />}
-      <div className="mld-fx-body">
-        {/* Peças trancadas na aula: o trilho some (nada de cadeado). */}
-        {aula.pecas ? (
-          <nav aria-label={copy.rail} className="mld-fx-rail">
-            {inventor ? <p className="mld-inv-rotulo">{INVENTOR_SCENE_COPY.railTitle}</p> : null}
-            {pieces.map((entry, index) => (
-              <button
-                key={entry.id}
-                type="button"
-                className="mld-fx-inst"
-                title={inventor ? INVENTOR_SCENE_COPY.railAdd(entry.label) : undefined}
-                // No Olhar do Construtor o toque explica por que nada entra (aria-disabled).
-                disabled={locked && !construtor}
-                aria-disabled={(construtor && locked) || undefined}
-                onClick={() =>
-                  inventor ? inv.add(index) : construtor ? kit.add(index) : add(index)
-                }
-              >
-                <span className="mld-fx-lad" style={{ background: entry.tile }}>
-                  <FaiscaPieceDrawing
-                    piece={entry.id}
-                    size={explorador || construtor || inventor ? 24 : 34}
-                  />
-                </span>
-                {entry.label}
-              </button>
-            ))}
-          </nav>
-        ) : null}
-        <FaiscaSceneStage
-          workshop={workshop}
-          transform={transform}
-          factory={viewportFactory}
-          stop={stop}
-          phrase={inventor ? inv.phrase.text : construtor ? kit.phrase.text : phrase}
-          // Frase com o nome que a criança deu não vai para a voz da plataforma.
-          listen={(construtor && kit.phrase.own) || inventor ? undefined : listen}
-          onViewport={setViewport}
-          onTurn={turn}
-          onMove={move}
-          {...(construtor
-            ? {
-                band,
-                view,
-                locked,
-                onSelect: kit.pick,
-                label: CONSTRUTOR_SCENE_COPY.stage[view],
-                top: <ConstrutorLookBar kit={kit} looking={looking} view={view} />,
-                overlay: <ConstrutorStageLayer kit={kit} looking={looking} />,
-                beside: kit.dois ? (
-                  <ConstrutorMapa2D
-                    kit={kit}
-                    document={document}
-                    vista={view === 'top' ? 'front' : 'top'}
-                    looking={looking}
-                  />
-                ) : null,
-              }
-            : {})}
-          {...(inventor
-            ? {
-                band,
-                // O Arquiteto: a vista de lado no Conferir (critério) e o toque das relações.
-                view: arquiteto ? arq.mais.palco.view : inv.palco.view,
-                quad: arquiteto ? arq.mais.palco.quad : inv.palco.quad,
-                // O Visionário: "Ver só a peça escolhida" (o isolamento de sessão da oficina).
-                // e o Corte (só nas Vistas, só na tela).
-                ...(visionario
-                  ? { isolation: vis.isolation, projection: vis.projection, section: vis.section }
-                  : {}),
-                groundLabels: inv.apoios.casas,
-                onSelect: arquiteto ? arq.pick : inv.pick,
-                label: INVENTOR_SCENE_COPY.stage.label(
-                  inv.tarefa === 'conferir'
-                    ? INVENTOR_SCENE_COPY.cameras.rotulo
-                    : INVENTOR_SCENE_COPY.vistas[inv.vista],
-                  document.name,
-                ),
-                top: visionario ? (
-                  <VisionarioStageTop vis={vis} arq={arq} />
-                ) : arquiteto ? (
-                  <ArquitetoStageTop arq={arq} />
-                ) : (
-                  <InventorStageTop kit={inv} />
-                ),
-                overlay: visionario ? (
-                  <VisionarioStageLayer vis={vis} arq={arq} inv={inv} name={document.name} />
-                ) : arquiteto ? (
-                  <ArquitetoStageLayer arq={arq} inv={inv} name={document.name} />
-                ) : (
-                  <InventorStageLayer kit={inv} name={document.name} />
-                ),
-                bottom: <InventorViewBar kit={inv} />,
-              }
-            : {})}
-          {...(explorador
-            ? {
-                band,
-                view,
-                locked,
-                onSelect: pick,
-                label: xcopy.stage[view],
-                top: (
-                  <ExploradorLookBar
-                    looking={looking}
-                    view={view}
-                    three={three}
-                    onMode={changeMode}
-                    onView={pickView}
-                    onTurn={() => turn(1)}
-                    onThree={() => setThree((before) => !before)}
-                  />
-                ),
-                overlay: thumbs ? <ExploradorTresJeitos thumbs={thumbs} /> : null,
-              }
-            : {})}
-        />
-        {visionario ? (
-          <VisionarioSide vis={vis} arq={arq} inv={inv} document={document} />
-        ) : arquiteto ? (
-          <ArquitetoSide arq={arq} inv={inv} document={document} />
-        ) : inventor ? (
-          <InventorSide kit={inv} document={document} />
-        ) : construtor ? (
-          <ConstrutorSide kit={kit} looking={looking} document={document} />
-        ) : explorador ? (
-          <ExploradorPieceColumn
-            region={copy.piece.region}
-            title={primary ? copy.pieceTitle(piece) : copy.noPiece}
-            swatch={pieceSwatch ?? (primary ? '#C4D5EA' : null)}
-            onde={onde ? xcopy.onde(onde.casas, onde.apoio) : null}
-            casa={onde?.casas.de ?? null}
-            chosen={chosen}
-            locked={locked}
-            jeito={jeito}
-            colors={colors}
-            color={pieceColor}
-            colorsLabel={copy.colors}
-            actions={{
-              jeito: pickJeito,
-              move,
-              bigger: () => scale(FAISCA_SCALE_STEP),
-              smaller: () => scale(1 / FAISCA_SCALE_STEP),
-              longer: () => stretch('longer'),
-              shorter: () => stretch('shorter'),
-              thicker: () => stretch('thicker'),
-              thinner: () => stretch('thinner'),
-              turn: (direction) => spin([0, 90 * direction, 0], xcopy.say.quarter),
-              lay: () => spin([90, 0, 0], xcopy.say.laid),
-              stand: () => spin([-90, 0, 0], xcopy.say.stood),
-              copy: duplicate,
-              remove,
-              paint,
-            }}
-          />
-        ) : (
-          <aside aria-label={copy.piece.region} className="mld-fx-side">
-            <div className="mld-fx-piece">
-              <span className="mld-fx-piece__tile" aria-hidden="true">
-                <span
-                  className="mld-fx-piece__swatch"
-                  style={{ background: pieceSwatch ?? (primary ? '#C4D5EA' : 'transparent') }}
+        {...(explorador
+          ? {
+              band,
+              view,
+              locked,
+              onSelect: pick,
+              label: xcopy.stage[view],
+              top: (
+                <ExploradorLookBar
+                  looking={looking}
+                  view={view}
+                  three={three}
+                  onMode={changeMode}
+                  onView={pickView}
+                  onTurn={() => turn(1)}
+                  onThree={() => setThree((before) => !before)}
                 />
-              </span>
-              <h2 className="mld-fx-piece__name">
-                {primary ? copy.pieceTitle(piece) : copy.noPiece}
-              </h2>
-            </div>
-            {aula.pecas ? (
-              <div className="mld-fx-actions">
-                <Acao disabled={!chosen} onClick={() => scale(FAISCA_SCALE_STEP)}>
-                  <FaiscaIcon.bigger />
-                  {copy.piece.bigger}
-                </Acao>
-                <Acao disabled={!chosen} onClick={() => scale(1 / FAISCA_SCALE_STEP)}>
-                  <FaiscaIcon.smaller />
-                  {copy.piece.smaller}
-                </Acao>
-                <Acao
-                  disabled={!chosen}
-                  onClick={() => spin([0, 45, 0], piece === 'bola' ? copy.say.ball : copy.say.spun)}
-                >
-                  <FaiscaIcon.rotate />
-                  {copy.piece.rotate}
-                </Acao>
-                <Acao
-                  disabled={!chosen}
-                  onClick={() =>
-                    spin([90, 0, 0], piece === 'bola' ? copy.say.ball : copy.say.tipped)
-                  }
-                >
-                  <FaiscaIcon.tip />
-                  {copy.piece.tip}
-                </Acao>
-                <Acao disabled={!chosen} onClick={() => lift(1)}>
-                  <FaiscaIcon.up />
-                  {copy.piece.up}
-                </Acao>
-                <Acao disabled={!chosen} onClick={() => lift(-1)}>
-                  <FaiscaIcon.down />
-                  {copy.piece.down}
-                </Acao>
-                <Acao disabled={!chosen} onClick={duplicate}>
-                  <FaiscaIcon.copy />
-                  {copy.piece.copy}
-                </Acao>
-                <Acao className="mld-fx-acao--tirar" disabled={!chosen} onClick={remove}>
-                  <FaiscaIcon.remove />
-                  {copy.piece.remove}
-                </Acao>
-              </div>
-            ) : null}
-            {aula.cor ? (
-              <fieldset aria-label={copy.colors} className="mld-fx-cores">
-                {FAISCA_COLORS.map((color) => (
-                  <button
-                    key={color.hex}
-                    type="button"
-                    aria-label={color.name}
-                    aria-pressed={pieceColor === color.hex}
-                    disabled={!chosen}
-                    className="mld-fx-cor"
-                    style={{ background: color.hex }}
-                    onClick={() => paint(color.hex)}
-                  />
-                ))}
-              </fieldset>
-            ) : null}
-          </aside>
-        )}
-      </div>
-      {construtor ? (
-        <ConstrutorDialogs
-          kit={kit}
-          name={document.name}
-          platformSupports={platformSupports ? <FaiscaApoios /> : null}
-        />
-      ) : null}
+              ),
+              overlay: thumbs ? <ExploradorTresJeitos thumbs={thumbs} /> : null,
+            }
+          : {})}
+      />
+      {visionario ? (
+        <VisionarioSide vis={vis} arq={arq} inv={inv} document={document} />
+      ) : arquiteto ? (
+        <ArquitetoSide arq={arq} inv={inv} document={document} />
+      ) : inventor ? (
+        <InventorSide kit={inv} document={document} />
+      ) : construtor ? (
+        <ConstrutorSide kit={kit} looking={looking} document={document}>
+          {zappy}
+        </ConstrutorSide>
+      ) : explorador ? (
+        <ExploradorPieceColumn
+          region={copy.piece.region}
+          title={primary ? copy.pieceTitle(piece) : copy.noPiece}
+          swatch={pieceSwatch ?? (primary ? '#C4D5EA' : null)}
+          onde={onde ? xcopy.onde(onde.casas, onde.apoio) : null}
+          casa={onde?.casas.de ?? null}
+          chosen={chosen}
+          locked={locked}
+          jeito={jeito}
+          colors={colors}
+          color={pieceColor}
+          colorsLabel={copy.colors}
+          actions={{
+            jeito: pickJeito,
+            move,
+            bigger: () => scale(FAISCA_SCALE_STEP),
+            smaller: () => scale(1 / FAISCA_SCALE_STEP),
+            longer: () => stretch('longer'),
+            shorter: () => stretch('shorter'),
+            thicker: () => stretch('thicker'),
+            thinner: () => stretch('thinner'),
+            turn: (direction) => spin([0, 90 * direction, 0], xcopy.say.quarter),
+            lay: () => spin([90, 0, 0], xcopy.say.laid),
+            stand: () => spin([-90, 0, 0], xcopy.say.stood),
+            copy: duplicate,
+            remove,
+            paint,
+          }}
+        >
+          {zappy}
+        </ExploradorPieceColumn>
+      ) : (
+        <LadoDaFerramenta rotulo={copy.piece.region}>
+          <PecaEscolhida
+            cor={pieceSwatch ?? (primary ? '#C4D5EA' : null)}
+            nome={primary ? copy.pieceTitle(piece) : copy.noPiece}
+          />
+          {aula.pecas ? (
+            <Ajustes nome={copy.piece.region} colunas={2}>
+              <Ajuste jeito="embaixo" disabled={!chosen} onClick={() => scale(FAISCA_SCALE_STEP)}>
+                <FaiscaIcon.bigger />
+                {copy.piece.bigger}
+              </Ajuste>
+              <Ajuste
+                jeito="embaixo"
+                disabled={!chosen}
+                onClick={() => scale(1 / FAISCA_SCALE_STEP)}
+              >
+                <FaiscaIcon.smaller />
+                {copy.piece.smaller}
+              </Ajuste>
+              <Ajuste
+                jeito="embaixo"
+                disabled={!chosen}
+                onClick={() => spin([0, 45, 0], piece === 'bola' ? copy.say.ball : copy.say.spun)}
+              >
+                <FaiscaIcon.rotate />
+                {copy.piece.rotate}
+              </Ajuste>
+              <Ajuste
+                jeito="embaixo"
+                disabled={!chosen}
+                onClick={() => spin([90, 0, 0], piece === 'bola' ? copy.say.ball : copy.say.tipped)}
+              >
+                <FaiscaIcon.tip />
+                {copy.piece.tip}
+              </Ajuste>
+              <Ajuste jeito="embaixo" disabled={!chosen} onClick={() => lift(1)}>
+                <FaiscaIcon.up />
+                {copy.piece.up}
+              </Ajuste>
+              <Ajuste jeito="embaixo" disabled={!chosen} onClick={() => lift(-1)}>
+                <FaiscaIcon.down />
+                {copy.piece.down}
+              </Ajuste>
+              <Ajuste jeito="embaixo" disabled={!chosen} onClick={duplicate}>
+                <FaiscaIcon.copy />
+                {copy.piece.copy}
+              </Ajuste>
+              <Ajuste jeito="embaixo" tirar disabled={!chosen} onClick={remove}>
+                <FaiscaIcon.remove />
+                {copy.piece.remove}
+              </Ajuste>
+            </Ajustes>
+          ) : null}
+          {aula.cor ? (
+            <CoresDaFerramenta
+              nome={copy.colors}
+              cores={FAISCA_COLORS.map((color) => ({
+                id: color.hex,
+                nome: color.name,
+                hex: color.hex,
+              }))}
+              escolhida={pieceColor}
+              parada={!chosen}
+              onCor={paint}
+            />
+          ) : null}
+        </LadoDaFerramenta>
+      )}
+      {construtor ? <ConstrutorDialogs kit={kit} name={document.name} /> : null}
       {inventor ? (
         <>
-          {visionario ? (
-            <VisionarioFooter vis={vis} inv={inv} listen={listen} />
-          ) : (
-            <InventorFooter kit={inv} listen={listen} />
-          )}
           <InventorDialogs
             kit={inv}
             document={document}
-            platformSupports={platformSupports ? <FaiscaApoios /> : null}
             voice={adapter?.renderVoiceInput}
             authorNickname={adapter?.authorNickname ?? null}
             onRestore={onRestore}
             viewportFactory={viewportFactory}
           />
           {arquiteto ? <ArquitetoDecisoes arq={arq} document={document} /> : null}
-          {visionario ? (
-            <VisionarioPaineis
-              vis={vis}
-              inv={inv}
-              document={document}
-              platformSupports={platformSupports ? <FaiscaApoios /> : null}
-            />
-          ) : null}
+          {visionario ? <VisionarioPaineis vis={vis} inv={inv} document={document} /> : null}
         </>
       ) : null}
-      {party !== false ? (
-        <FaiscaFesta
-          picture={party}
-          submitted={Boolean(aula.aoTerminar)}
-          listen={listen}
-          {...(band === 'faisca' ? { galleryLabel: FAISCA_SCENE_COPY.party.galleryFaisca } : {})}
-          onContinue={() => setParty(false)}
-          onGallery={
-            onExit
-              ? () => {
-                  setParty(false)
-                  onExit('saved')
-                }
-              : undefined
-          }
-        />
-      ) : null}
-      {studioSync.review && (
-        <section
-          aria-label={COPY.scene.glbExport.changes}
-          className="border-t border-mld-border p-3"
-        >
-          <p className="font-semibold">{COPY.scene.glbExport.studio.review}</p>
-          <ul className="list-disc pl-5 text-sm">
-            {studioSync.review.losses.map((loss) => (
-              <li key={loss}>{loss}</li>
-            ))}
-          </ul>
-          <div className="mt-2 flex flex-wrap gap-2">
-            <Button onClick={() => void studioSync.approveReview()}>
-              {COPY.scene.glbExport.studio.accept}
-            </Button>
-            <Button variant="outline" onClick={studioSync.dismissReview}>
-              {COPY.scene.glbExport.studio.keep}
-            </Button>
-          </div>
-        </section>
-      )}
-    </section>
+    </TelaDoMolda>
   )
 }

@@ -1,6 +1,7 @@
 'use client'
 
-import { Check, CircleAlert, Info } from 'lucide-react'
+import { Botao, Espera, Linha, Lista, Selo } from '@sistemazero/member-shell/components/kids'
+import { ArrowLeft, Check, CloudUpload, DoorOpen, TriangleAlert } from 'lucide-react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useCallback, useEffect, useRef, useState } from 'react'
@@ -13,6 +14,7 @@ import {
   schoolWorkSnapshot,
   subscribeSchoolWork,
 } from '@/lib/school-tablet-work'
+import { RecadoDaPorta } from '../kids/entrada/porta'
 import { SchoolFullFrame } from './school-full-frame'
 import { useSchoolApi } from './school-session'
 
@@ -22,8 +24,6 @@ type ExitState =
   | { kind: 'leaving' }
   | { kind: 'done'; items: SchoolWorkItem[] }
   | { kind: 'offline' }
-
-const CARD = 'flex flex-col gap-5 rounded-3xl border border-border bg-card p-8 shadow-sm'
 
 /** Espera as gravações em andamento voltarem (até `limitMs`; sem prazo, decide na hora). */
 function settled(limitMs: number): Promise<void> {
@@ -120,115 +120,94 @@ export function SchoolExit({
   return (
     <SchoolFullFrame institutionName={institutionName} deviceLabel={deviceLabel}>
       {state.kind === 'checking' || state.kind === 'leaving' ? (
-        <p role="status" aria-busy="true" className={CARD}>
-          Conferindo se está tudo salvo
-        </p>
+        <Espera icone={CloudUpload} titulo="Conferindo se está tudo salvo" ouvir={null} />
       ) : state.kind === 'pending' ? (
-        <section className={CARD} aria-labelledby="k6-falta">
-          <span
-            aria-hidden
-            className="flex size-20 items-center justify-center self-center rounded-full bg-(--band-amarelo)"
-          >
-            <CircleAlert className="size-10" />
-          </span>
-          <h1 id="k6-falta" className="sz-display text-center text-[clamp(2rem,4vw,2.75rem)]">
-            Ainda não está tudo salvo
-          </h1>
-          <ul className="flex flex-col gap-2">
-            {state.items.map((item) => (
-              <li
-                key={item.key}
-                className="flex items-center gap-3 rounded-2xl bg-(--band-creme) px-4 py-3"
+        <RecadoDaPorta
+          titulo="Ainda não está tudo salvo"
+          ouvir={null}
+          acoes={
+            <>
+              <Botao
+                como={Link}
+                papel="seguir"
+                icone={ArrowLeft}
+                href="/escola"
+                prefetch={false}
+                onClick={(event) => {
+                  event.preventDefault()
+                  void backToWork()
+                }}
               >
-                <span className="flex-1">{item.label}</span>
-                <span className="font-bold">{SCHOOL_WORK_LABELS[item.state]}</span>
-              </li>
-            ))}
-          </ul>
-          <div className="flex flex-wrap gap-3">
-            <Link
-              href="/escola"
-              prefetch={false}
-              onClick={(event) => {
-                event.preventDefault()
-                void backToWork()
-              }}
-              className="kids-marca inline-flex min-h-14 flex-1 items-center justify-center rounded-2xl px-6 font-bold text-lg"
-            >
-              Voltar e terminar
-            </Link>
-            <button
-              type="button"
-              onClick={() => void leave()}
-              className="inline-flex min-h-14 flex-1 items-center justify-center rounded-2xl border-2 border-border px-6 font-bold"
-            >
-              Sair mesmo assim
-            </button>
-          </div>
-        </section>
+                Voltar e terminar
+              </Botao>
+              <Botao papel="outro" icone={DoorOpen} onClick={() => void leave()}>
+                Sair mesmo assim
+              </Botao>
+            </>
+          }
+        >
+          <Trabalhos itens={state.items} />
+        </RecadoDaPorta>
       ) : state.kind === 'offline' ? (
-        <section className={CARD} aria-labelledby="k6-internet">
-          <h1 id="k6-internet" className="sz-display text-center text-3xl">
-            A internet caiu
-          </h1>
-          <p className="text-center text-lg">
-            O tablet não conseguiu sair agora. Tente de novo ou chame a professora.
-          </p>
-          <button
-            type="button"
-            onClick={() => void leave()}
-            className="kids-marca inline-flex min-h-14 items-center justify-center rounded-2xl px-6 font-bold text-lg"
-          >
-            Tentar de novo
-          </button>
-        </section>
+        <RecadoDaPorta
+          titulo="A internet caiu"
+          ouvir={null}
+          acoes={
+            <Botao papel="denovo" onClick={() => void leave()}>
+              Tentar de novo
+            </Botao>
+          }
+        >
+          <p>O tablet não conseguiu sair agora. Tente de novo ou chame a professora.</p>
+        </RecadoDaPorta>
       ) : (
-        <section className={`${CARD} items-center text-center`} aria-labelledby="k6-pronto">
-          <span
-            aria-hidden
-            className="flex size-24 items-center justify-center rounded-full bg-(--band-menta)"
-          >
-            <Check className="size-12" />
-          </span>
-          <h1 id="k6-pronto" className="sz-display text-[clamp(2rem,4vw,2.75rem)]">
-            {`Tudo salvo, ${nickname}!`}
-          </h1>
-          <p className="text-lg text-muted-foreground">
+        <RecadoDaPorta
+          pose="celebrating"
+          titulo={`Tudo salvo, ${nickname}!`}
+          ouvir={null}
+          acoes={
+            <Botao
+              papel="terminar"
+              grande
+              onClick={() => {
+                resetSchoolWork()
+                navigate('/escola/entrar')
+              }}
+            >
+              Pronto, pode passar o tablet
+            </Botao>
+          }
+        >
+          <p>
             Seu trabalho está guardado na nuvem. Na próxima aula ele estará aqui, em qualquer tablet
             da escola.
           </p>
-          <ul className="flex w-full flex-col gap-2 text-left">
-            {state.items.length ? (
-              state.items.map((item) => (
-                <li
-                  key={item.key}
-                  className="flex items-center gap-3 rounded-2xl bg-(--band-ceu) px-4 py-3"
-                >
-                  <Check className="size-5 shrink-0" aria-hidden />
-                  <span className="flex-1">{item.label}</span>
-                  <span className="font-bold">{SCHOOL_WORK_LABELS[item.state]}</span>
-                </li>
-              ))
-            ) : (
-              <li className="rounded-2xl bg-(--band-ceu) px-4 py-3">Nada ficou pela metade.</li>
-            )}
-          </ul>
-          <button
-            type="button"
-            onClick={() => {
-              resetSchoolWork()
-              navigate('/escola/entrar')
-            }}
-            className="kids-marca inline-flex min-h-14 w-full items-center justify-center rounded-2xl px-6 font-bold text-lg"
-          >
-            Pronto, pode passar o tablet
-          </button>
-        </section>
+          {state.items.length ? <Trabalhos itens={state.items} /> : <p>Nada ficou pela metade.</p>}
+        </RecadoDaPorta>
       )}
-      <p className="flex items-start gap-2 rounded-2xl bg-card px-4 py-3 text-sm">
-        <Info className="mt-0.5 size-4 shrink-0" aria-hidden />
+      <p className="kz-texto text-center text-balance">
         Se a internet cair, o tablet avisa antes de sair. O próximo colega não vê nada seu.
       </p>
     </SchoolFullFrame>
+  )
+}
+
+/** O que a criança fez nesta vez e como cada coisa ficou. */
+function Trabalhos({ itens }: { itens: readonly SchoolWorkItem[] }) {
+  return (
+    <Lista juntas className="kz-entrada__lista">
+      {itens.map(({ key, label, state }) => {
+        const pronto = state === 'saved' || state === 'sent'
+        return (
+          <Linha
+            key={key}
+            icone={pronto ? Check : TriangleAlert}
+            cor={pronto ? 'verde' : 'amarelo'}
+            nome={label}
+            lado={<Selo tipo={pronto ? 'feito' : 'novo'}>{SCHOOL_WORK_LABELS[state]}</Selo>}
+          />
+        )
+      })}
+    </Lista>
   )
 }

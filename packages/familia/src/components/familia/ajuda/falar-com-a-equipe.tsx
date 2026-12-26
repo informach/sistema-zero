@@ -99,7 +99,7 @@ export function FalarComAEquipe({
           <p className="m-0 text-[0.9rem] text-muted-foreground">
             Escolha o assunto. Cada um vai para quem cuida dele.
           </p>
-          <ul className="m-0 grid list-none grid-cols-1 gap-3 p-0 sm:grid-cols-3">
+          <ul className="m-0 grid list-none gap-3 p-0 [grid-template-columns:repeat(auto-fit,minmax(min(8rem,100%),1fr))]">
             {CUSTOMER_TICKET_QUEUES.map((fila) => {
               const Icone = ICONE[fila]
               return (
@@ -107,7 +107,7 @@ export function FalarComAEquipe({
                   <a
                     href={hrefDoAberto({ kind: 'fila', fila })}
                     onClick={(event) => abrir(event, { kind: 'fila', fila })}
-                    className="flex w-full flex-col gap-2 rounded-2xl border-[1.5px] border-(--linha-forte) bg-card p-4 text-foreground no-underline hover:border-(--pen-tinta-suave)"
+                    className="flex w-full min-w-0 flex-col gap-2 rounded-2xl [overflow-wrap:anywhere] border-[1.5px] border-(--linha-forte) bg-card p-4 text-foreground no-underline hover:border-(--pen-tinta-suave)"
                   >
                     <span className={cn('sz-ico', TOM[fila])}>
                       <Icone aria-hidden />

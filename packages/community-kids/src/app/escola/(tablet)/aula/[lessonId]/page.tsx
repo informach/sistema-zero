@@ -1,3 +1,5 @@
+import { Botao, Recado } from '@sistemazero/member-shell/components/kids'
+import { ListChecks } from 'lucide-react'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { z } from 'zod'
@@ -11,8 +13,6 @@ import {
 } from '@/server/school-tablet'
 
 export const dynamic = 'force-dynamic'
-
-const CARD = 'flex flex-col gap-3 rounded-3xl border border-border bg-card p-6 shadow-sm'
 
 /**
  * C2 (Sistema Zero Escola): a aula da Jornada no tablet com o player comum, pela vaga da escola da
@@ -42,15 +42,24 @@ export default async function SchoolLessonPage({
   )
   if (!activity)
     return (
-      <section className={CARD}>
-        <h1 className="sz-display text-3xl">Abra a aula pela atividade</h1>
-        <p className="text-muted-foreground">
-          No tablet da escola, a aula abre pela atividade que a professora mandou.
-        </p>
-        <Link href="/escola/atividades" prefetch={false} className="self-start font-bold underline">
-          Ver as atividades
-        </Link>
-      </section>
+      <Recado
+        daPagina="verde"
+        titulo="Abra a aula pela atividade"
+        ouvir={null}
+        acoes={
+          <Botao
+            como={Link}
+            papel="seguir"
+            icone={ListChecks}
+            href="/escola/atividades"
+            prefetch={false}
+          >
+            Ver as atividades
+          </Botao>
+        }
+      >
+        No tablet da escola, a aula abre pela atividade que a professora mandou.
+      </Recado>
     )
   const [read, classRooms] = await Promise.all([
     readSchoolPlayer(activity.content.parentId, lesson.data.toLowerCase()),
@@ -59,20 +68,21 @@ export default async function SchoolLessonPage({
   if (read.state === 'missing') notFound()
   if (read.state !== 'ready')
     return (
-      <section className={CARD}>
-        <h1 className="sz-display text-3xl">
-          {read.state === 'refused' || read.state === 'locked'
+      <Recado
+        daPagina="verde"
+        titulo={
+          read.state === 'refused' || read.state === 'locked'
             ? 'Esta aula ainda não abriu para você'
-            : 'A aula não abriu agora'}
-        </h1>
-        <p className="text-muted-foreground">
-          {read.state === 'refused'
-            ? 'Ela ainda não está liberada na sua escola. Chame a professora.'
-            : read.state === 'locked'
-              ? SCHOOL_LESSON_LOCKED_TEXT
-              : 'Tente de novo daqui a pouco ou chame a professora.'}
-        </p>
-      </section>
+            : 'A aula não abriu agora'
+        }
+        ouvir={null}
+      >
+        {read.state === 'refused'
+          ? 'Ela ainda não está liberada na sua escola. Chame a professora.'
+          : read.state === 'locked'
+            ? SCHOOL_LESSON_LOCKED_TEXT
+            : 'Tente de novo daqui a pouco ou chame a professora.'}
+      </Recado>
     )
   return (
     <SchoolLessonPlayer

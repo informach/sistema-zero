@@ -4,15 +4,15 @@ Os oito roteiros foram reescritos em 24/12/2026, com tudo explicado passo a pass
 
 | Ordem | Curso | A ideia | Vídeos | Tempo estimado | Storyboard |
 | --- | --- | --- | --- | --- | --- |
-| 1 | O robô explorador | Um programa é uma lista de ordens. O robô faz uma por vez, de cima para baixo. | 5 | 12 min 31 s | [storyboard](o-robo-explorador.storyboard.md) |
+| 1 | O robô explorador | Um programa é uma lista de ordens. O robô faz uma por vez, de cima para baixo. | 5 | 12 min 33 s | [storyboard](o-robo-explorador.storyboard.md) |
 | 2 | Cadê o pássaro? | Cada personagem tem o seu programa. O toque em um não mexe no outro. | 6 | 13 min 42 s | [storyboard](cade-o-passaro.storyboard.md) |
 | 3 | O peixe vai e volta | O que está dentro do Repetir acontece de novo. O que está fora acontece uma vez. | 6 | 12 min 44 s | [storyboard](o-peixe-vai-e-volta.storyboard.md) |
 | 4 | Guarda-estrelas | O placar guarda um número. Cada regra do jogo muda esse número. | 7 | 14 min 00 s | [storyboard](guarda-estrelas.storyboard.md) |
 | 5 | Decola, foguete! | O programa pode fazer uma pergunta. Se a resposta é sim, ele faz o que está dentro. | 7 | 15 min 02 s | [storyboard](decola-foguete.storyboard.md) |
 | 6 | O resgate do sapo | Um personagem pode avisar o outro. Uma história grande é feita de pedaços pequenos. | 8 | 16 min 57 s | [storyboard](o-resgate-do-sapo.storyboard.md) |
-| 7 | O foguete na mesa 3D | Na mesa 3D existe a altura. Para pousar, o foguete desce o mesmo tanto que subiu. | 6 | 13 min 36 s | [storyboard](o-foguete-na-mesa-3d.storyboard.md) |
+| 7 | O foguete na mesa 3D | Na mesa 3D existe a altura. Para pousar, o foguete desce o mesmo tanto que subiu. | 6 | 13 min 42 s | [storyboard](o-foguete-na-mesa-3d.storyboard.md) |
 | 8 | Meu jogo de explorador | Um jogo tem personagem, uma regra e um final. Para melhorar, mude uma coisa e teste. | 6 | 12 min 47 s | [storyboard](meu-jogo-de-explorador.storyboard.md) |
-| | **Total** | | **51** | **111 min 19 s** | |
+| | **Total** | | **51** | **111 min 27 s** | |
 
 No estúdio de vídeo os oito formam um curso só, `criacao-de-jogos-explorador`, com o número de produção na ordem da tabela. Entregue um MP4 por aula, com 3 s entre as partes.
 
@@ -23,7 +23,7 @@ No estúdio de vídeo os oito formam um curso só, `criacao-de-jogos-explorador`
 - **Gavetas à vista:** no Estúdio do Explorador elas ficam na coluna da esquerda, com a figura e o nome embaixo, sempre no mesmo lugar. A fala diz a cor e a figura da gaveta e, depois, o desenho e o nome do bloco.
 - **A receita de cada bloco:** onde ele mora, como é, o que faz e o que mudou na mesa, com um gesto por frase e no máximo um bloco nunca visto por parte. Está nas [Diretrizes](../../../../aulas-interativas-tecnico/DIRETRIZES-PEDAGOGICAS.md#a-receita-para-explicar-um-bloco-direção-de-24122026).
 - **Direção:** a fala, a seta e o movimento dizem a mesma coisa. Quem demonstra dá um passo, para, e só então dá o próximo.
-- **Mudar alguém de lugar** pede o jogo parado: primeiro Começo, o botão azul, depois o dedo no personagem.
+- **Mudar alguém de lugar** pede o jogo parado: primeiro Começo, o botão branco com a setinha que volta, depois o dedo no personagem.
 - **Ritmo:** a fala segue normal, e a aula vai com calma. Depois de cada passo a fala para (*Tempo de ver*): a mão chega devagar, toca, e o resultado fica na tela antes do próximo passo. Abrir a gaveta e tocar no bloco são dois passos. Nunca mostre o passo seguinte com o anterior ainda acontecendo.
 - **Pausas:** a pergunta termina, vem o silêncio, e só depois a resposta aparece. Na pausa de brincar, os personagens fazem o gesto junto com a criança.
 - **Botões:** Verificar projeto fica à direita na faixa Objetivos do projeto, embaixo do editor. Enviar meu projeto fica na barra de cima, ao lado de Reduzir. Eles nunca aparecem soltos.
@@ -41,13 +41,12 @@ No estúdio de vídeo os oito formam um curso só, `criacao-de-jogos-explorador`
 
 1920 × 1080, 30 fps. Tudo o que importa fica entre x 84 e 1836 e entre y 92 e 1008.
 
-## A tela do Estúdio: esperar a nova
+## A tela do Estúdio: a nova já está no app
 
-**Não grave voz nem vídeo antes de a tela nova do Estúdio do Explorador estar pronta no app.** Ela foi escolhida em 24/12/2026 e ainda não foi implementada. O desenho está em `docs/propostas/faixas-no-padrao-2026-12-24/gen/t7c-sugestao.mjs`.
+A tela nova do Estúdio do Explorador entrou no app em 25/12/2026. Capture as peças dela antes de gravar: as antigas não servem mais.
 
 - **Continua igual para as falas:** gavetas e blocos com as mesmas figuras, e Rodar verde com a bandeira, em cima do jogo.
-- **Muda:** Começo passa a ser branco, com a palavra e a setinha azuis. As falas que dizem "Começo, o botão azul" estão em O robô explorador (última parte) e em O foguete na mesa 3D (partes 3 e 6).
-- **Quando a tela estiver no app:** compare todas as falas com ela, capture de novo as peças do Estúdio e só então grave.
+- **Começo** é o botão branco com a setinha azul que volta. Mostre o toque em cima do palco, ao lado de Parar. Espere o personagem voltar ao ponto de partida antes de mover um objeto.
 
 ## Antes de gravar cada curso
 

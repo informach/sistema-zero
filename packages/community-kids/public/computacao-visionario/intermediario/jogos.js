@@ -2145,20 +2145,15 @@ const receipt = (items) =>
   '<div class="receipt">' +
   items.map((x) => '<div>' + icon(x[0]) + '<b>' + x[1] + '</b></div>').join('') +
   '</div>'
+const rosto = (nome) =>
+  '<img alt="" src="' + images[{ Debinha: 'debinha', Dedé: 'dede', Helena: 'helena' }[nome]] + '">'
 const feed = (arr, pick) =>
   '<div class="feed">' +
   arr
     .map((n, i) =>
       pick
-        ? choice(
-            'mark:' + i,
-            i + 1 + ' · ' + n,
-            s.marked.includes(i),
-            '',
-            false,
-            '<i class="avatar' + n[0] + '">' + n[0] + '</i>' + n,
-          )
-        : '<div><i class="avatar' + n[0] + '">' + n[0] + '</i>' + n + '</div>',
+        ? choice('mark:' + i, i + 1 + ' · ' + n, s.marked.includes(i), '', false, rosto(n) + n)
+        : '<div>' + rosto(n) + n + '</div>',
     )
     .join('') +
   '</div>'

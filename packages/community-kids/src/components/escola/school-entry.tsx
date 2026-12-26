@@ -1,26 +1,21 @@
 'use client'
 
+import { Botao, Campo, Lembrete } from '@sistemazero/member-shell/components/kids'
 import type {
   SchoolBadgePreviewView,
   SchoolTabletDeviceView,
 } from '@sistemazero/member-shell/lib/school-tablet'
-import { Info } from 'lucide-react'
+import { ArrowLeft, Check, Clock, LogIn, Tablet, TriangleAlert } from 'lucide-react'
 import { type FormEvent, useState } from 'react'
-import { nicknameInitial, schoolTabletErrorText } from '@/lib/school-tablet'
+import { schoolTabletErrorText } from '@/lib/school-tablet'
 import { resetSchoolWork } from '@/lib/school-tablet-work'
+import { CartaoDaPorta, TopoDaPorta } from '../kids/entrada/porta'
+import { KidsAvatar } from '../kids/kids-avatar'
 import { BadgeCamera } from './badge-camera'
 import { SchoolFullFrame } from './school-full-frame'
 import { useSchoolApi } from './school-session'
 
 type Credential = { code: string } | { qr: string }
-
-const CARD = 'flex flex-col gap-4 rounded-3xl border border-border bg-card p-6 shadow-sm'
-const BUTTON =
-  'kids-marca inline-flex min-h-14 items-center justify-center rounded-2xl px-6 font-bold text-lg disabled:opacity-60'
-const BUTTON2 =
-  'inline-flex min-h-12 items-center justify-center rounded-2xl border-2 border-border bg-card px-5 font-bold'
-const INPUT =
-  'min-h-16 w-full rounded-2xl border-2 border-border bg-card px-4 text-center font-bold text-3xl uppercase tracking-[0.3em]'
 
 const LEFT_TEXT = {
   parado: 'O tablet saiu sozinho depois de 10 minutos parado.',
@@ -115,131 +110,127 @@ export function SchoolEntry({
 
   const institutionName = device?.institutionName ?? null
   return (
-    <SchoolFullFrame institutionName={institutionName} deviceLabel={device?.label ?? null} wide>
-      {left && !badge ? (
-        <p role="status" className="rounded-2xl bg-(--band-amarelo) px-4 py-3 font-bold">
-          {LEFT_TEXT[left]}
-        </p>
-      ) : null}
-      {message ? (
-        <p role="alert" className="rounded-2xl bg-(--band-creme) px-4 py-3 font-bold">
-          {message}
-        </p>
+    <SchoolFullFrame institutionName={institutionName} deviceLabel={device?.label ?? null}>
+      {(left && !badge) || message ? (
+        <div className="kz-entrada__aviso">
+          {left && !badge ? <Lembrete icone={Clock}>{LEFT_TEXT[left]}</Lembrete> : null}
+          {message ? (
+            <Lembrete urgente icone={TriangleAlert}>
+              {message}
+            </Lembrete>
+          ) : null}
+        </div>
       ) : null}
       {!device ? (
-        <section
-          className="mx-auto flex w-full max-w-2xl flex-col gap-5"
-          aria-labelledby="k1-preparar"
-        >
-          <div className="flex flex-col gap-2">
-            <h1 id="k1-preparar" className="sz-display text-[clamp(2rem,4vw,3rem)]">
-              Este tablet ainda não está pronto
-            </h1>
-            <p className="text-lg text-muted-foreground">
-              Um adulto da escola prepara o tablet uma vez. No app Escola, em Tablets da escola, ele
-              gera um código que vale 10 minutos.
-            </p>
-          </div>
-          <form className={CARD} onSubmit={(event) => void prepare(event)}>
-            <label htmlFor="k1-codigo-tablet" className="font-bold text-lg">
-              Código do tablet
-            </label>
-            <input
-              id="k1-codigo-tablet"
-              className={INPUT}
+        <CartaoDaPorta titulo="k1-preparar">
+          <TopoDaPorta
+            id="k1-preparar"
+            pose="thinking"
+            titulo="Este tablet ainda não está pronto"
+            texto="Um adulto da escola prepara o tablet uma vez. No app Escola, em Tablets da escola, ele gera um código que vale 10 minutos."
+            ouvir={null}
+          />
+          <form onSubmit={(event) => void prepare(event)}>
+            <Campo
+              rotulo="Código do tablet"
+              className="kz-entrada__letras"
               autoComplete="off"
               autoCapitalize="characters"
               maxLength={12}
               value={deviceCode}
               onChange={(event) => setDeviceCode(event.target.value)}
             />
-            <button type="submit" className={BUTTON} disabled={busy}>
-              {busy ? 'Preparando' : 'Preparar o tablet'}
-            </button>
+            <Botao
+              papel="seguir"
+              icone={Tablet}
+              grande
+              cheio
+              type="submit"
+              ocupado={busy && 'Preparando'}
+            >
+              Preparar o tablet
+            </Botao>
           </form>
-        </section>
+        </CartaoDaPorta>
+      ) : badge ? (
+        // Uma pergunta por vez: com o crachá lido, a câmera sai e fica só o "É você?".
+        <CartaoDaPorta titulo="k1-e-voce" estreita>
+          <h1 id="k1-e-voce" className="kz-titulo text-center">
+            É você?
+          </h1>
+          <div className="flex flex-col items-center gap-2 text-center">
+            <span aria-hidden>
+              <KidsAvatar name={badge.preview.nickname} size="xl" />
+            </span>
+            <h2 className="kz-titulo">{badge.preview.nickname}</h2>
+            <p>{`${badge.preview.className} · ${badge.preview.institutionName}`}</p>
+          </div>
+          <Botao
+            papel="seguir"
+            icone={LogIn}
+            grande
+            cheio
+            ocupado={busy && 'Entrando'}
+            onClick={() => void enter()}
+          >
+            Sou eu, entrar
+          </Botao>
+          <Botao
+            papel="outro"
+            icone={ArrowLeft}
+            cheio
+            onClick={() => {
+              setBadge(null)
+              setCode('')
+            }}
+          >
+            Não sou eu
+          </Botao>
+        </CartaoDaPorta>
       ) : (
-        <>
-          <div className="flex flex-col gap-2">
-            <h1 className="sz-display text-[clamp(2rem,4.4vw,3rem)]">Oi! Mostre o seu crachá</h1>
-            <p className="text-muted-foreground text-xl">
-              Aponte o crachá para a câmera ou digite o código dele.
-            </p>
-          </div>
-          <div className="grid gap-6 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
-            <div className={CARD}>
-              <BadgeCamera onQr={(qr) => void check({ qr })} />
-              <form
-                className="flex flex-col gap-3"
-                onSubmit={(event) => {
-                  event.preventDefault()
-                  if (code.trim()) void check({ code: code.trim() })
-                }}
-              >
-                <label htmlFor="k1-codigo-cracha" className="font-bold text-lg">
-                  Ou digite o código
-                </label>
-                <input
-                  id="k1-codigo-cracha"
-                  className={INPUT}
-                  autoComplete="off"
-                  autoCapitalize="characters"
-                  maxLength={9}
-                  value={code}
-                  onChange={(event) => setCode(event.target.value)}
-                />
-                <button type="submit" className={BUTTON2} disabled={busy || !code.trim()}>
-                  Conferir o código
-                </button>
-              </form>
-            </div>
-            <div className="flex flex-col gap-4">
-              {badge ? (
-                <section
-                  className={`${CARD} items-center border-(--band-menta) text-center`}
-                  aria-labelledby="k1-e-voce"
-                >
-                  <p id="k1-e-voce" className="font-bold text-muted-foreground uppercase">
-                    É você?
-                  </p>
-                  <span
-                    aria-hidden
-                    className="flex size-24 items-center justify-center rounded-full bg-(--sz-kids-amarelo) font-bold text-(--sz-kids-navy) text-4xl"
-                  >
-                    {nicknameInitial(badge.preview.nickname)}
-                  </span>
-                  <h2 className="sz-display text-3xl">{badge.preview.nickname}</h2>
-                  <p className="text-muted-foreground">{`${badge.preview.className} · ${badge.preview.institutionName}`}</p>
-                  <button
-                    type="button"
-                    className={`${BUTTON} w-full`}
-                    disabled={busy}
-                    onClick={() => void enter()}
-                  >
-                    {busy ? 'Entrando' : 'Sou eu, entrar'}
-                  </button>
-                  <button
-                    type="button"
-                    className={`${BUTTON2} w-full`}
-                    onClick={() => {
-                      setBadge(null)
-                      setCode('')
-                    }}
-                  >
-                    Não sou eu
-                  </button>
-                </section>
-              ) : null}
-              <p className="flex items-start gap-2 rounded-2xl bg-card px-4 py-3 text-sm">
-                <Info className="mt-0.5 size-4 shrink-0" aria-hidden />
-                {institutionName
-                  ? `Este tablet é da escola. Só entra quem tem crachá da ${institutionName}.`
-                  : 'Este tablet é da escola. Só entra quem tem crachá desta escola.'}
-              </p>
-            </div>
-          </div>
-        </>
+        <CartaoDaPorta titulo="k1-cracha">
+          <TopoDaPorta
+            id="k1-cracha"
+            titulo="Oi! Mostre o seu crachá"
+            texto="Aponte o crachá para a câmera ou digite o código dele."
+            ouvir={null}
+          />
+          <BadgeCamera onQr={(qr) => void check({ qr })} />
+          <form
+            onSubmit={(event) => {
+              event.preventDefault()
+              if (code.trim()) void check({ code: code.trim() })
+            }}
+          >
+            <Campo
+              rotulo="Ou digite o código"
+              className="kz-entrada__letras"
+              autoComplete="off"
+              autoCapitalize="characters"
+              maxLength={9}
+              value={code}
+              onChange={(event) => setCode(event.target.value)}
+            />
+            <Botao
+              papel="projeto"
+              icone={Check}
+              cheio
+              type="submit"
+              disabled={!code.trim()}
+              ocupado={busy && 'Conferindo'}
+            >
+              Conferir o código
+            </Botao>
+          </form>
+        </CartaoDaPorta>
       )}
+      {device ? (
+        <p className="kz-texto text-center text-balance">
+          {institutionName
+            ? `Este tablet é da escola. Só entra quem tem crachá da ${institutionName}.`
+            : 'Este tablet é da escola. Só entra quem tem crachá desta escola.'}
+        </p>
+      ) : null}
     </SchoolFullFrame>
   )
 }

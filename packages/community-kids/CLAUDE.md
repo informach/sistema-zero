@@ -19,7 +19,8 @@ Um menu só nas sete faixas: mudam os lugares (`platformNavItems` do `nav.ts`) e
   desenho das linhas é das peças (`ItemDoMenu`, `QuadradoDoMenu`, `MenuAberto`, `Contagem`); `app/moldura.css` só diz
   onde elas ficam. Seção nova no menu = item no `NAV_ITEMS` com `cor`, nunca marcação à parte.
 - **Largura:** nas páginas e nas galerias das ferramentas o menu do lado começa em 1024px (no tablet em pé valem o
-  alto e a barra); na aula, na criação aberta, no personagem e no quarto, em 768px, recolhido. Quem decide é
+  alto e a barra); na aula, na criação aberta, no personagem, no quarto e na sala ao vivo, em 768px, recolhido, e
+  abaixo disso o alto e a barra saem: a tela é da atividade, e a saída é o Voltar ou o Sair dela. Quem decide é
   `menuDoLadoDesde`. `--kids-topo` e `--kids-barra` (medida pela própria barra, 0 sem ela) são as únicas alturas que o
   resto do app lê: nunca `3.5rem` nem `pb-24` à mão.
 - **Hidratação:** o menu chega por `<Suspense>` depois da página, e uma criação pode já ter aberto. `useMenuDaPagina`
@@ -56,6 +57,17 @@ Pedido dela: "Mostre para um adulto o que você fez" não dizia como. A frase sa
 - **"Mostrar no Mural"** ao lado do aviso de que falta publicar: leva a `<curso>#publicar`, onde moram os
   passos. A autorização da família não mudou.
 - Testes: `tests/ver-meu-jogo.test.tsx`, `lesson-sections.test.tsx` ("trocar de parte é na hora").
+
+## A entrada e o tablet da escola nas peças do design system (25/12/2026)
+
+- **Entrada:** `kids/entrada/*`, `student-entry.tsx` e `escola/school-entry.tsx`, com `app/entrada.css` (só o fundo
+  marinho e onde o cartão fica). Quem entra ainda não tem faixa: valem as medidas da Faísca (`:root` do `regua.css`).
+  Prova: `node tests/entrada-browser.mjs [--fotos] [--so=porta,quem,codigo]`.
+- **Tablet da escola** (`components/escola/*`): as mesmas peças e a mesma régua, com o menu reduzido (Início,
+  Atividades, Ranking, Recados e Mural da escola). Peça que a página do servidor passa a uma tela `'use client'` não
+  leva função nem ícone solto. Prova: `node tests/escola-<tela>-browser.mjs` (fotos em `.cache`), quatro larguras.
+- **Sair** (`school-exit.tsx`) confere primeiro o que ainda está gravando ou não foi mandado, mostra cada trabalho com o
+  estado em texto e só então encerra o crachá. Tudo salvo é o recado "Tudo salvo", com "Pronto, pode passar o tablet".
 
 ## A sala da turma no tablet (Multiplayer na escola, 23/12/2026)
 
@@ -341,6 +353,8 @@ design system. Entre as faixas muda só o tamanho, a frase (do Construtor em dia
 - **Números** (`numeros-da-pagina.tsx`): só do Explorador ao Inventor e só nas páginas principais. Do
   Arquiteto em diante eles moram no menu, e a Faísca não vê contagem. É componente de SERVIDOR: tela
   `'use client'` recebe pronto, em `numeros` ou `numerosDoAlto`.
+- **Onde o celular fica sem o menu** (aula, criação aberta, personagem, quarto e sala ao vivo), a tela
+  tem o Voltar também enquanto abre e quando dá erro (`VoltarDoCelular`, em `estados-do-app.tsx`).
 - **No celular** o Ouvir e os Apoios ficam só com o desenho, a frase e a ação descem e os números
   ficam na barra de cima. No tablet a ação, quando existe, toma o lugar dos números; com mais de uma,
   todas descem juntas para a linha de baixo.
@@ -399,11 +413,10 @@ fica dentro da peça, por `desde(faixa, …)` ou `medidaDaFaixa`. As contas são
 Canvas D4LynS8T4XhUbqWrAtQAgj; a cópia (geradores e uma foto por prancha) fica em
 `docs/propostas/explorador-plataforma-2026-12-24/`.
 
-- **Peças** em `components/kids/explorador/pagina.tsx`, até as telas que ainda as usam (oficinas e
-  bibliotecas) passarem para as peças do design system. O Ouvir só lê frase da plataforma. Os `Dialog`
+- **Peças**: as do design system (`@sistemazero/member-shell/components/kids`). O Ouvir só lê frase da plataforma. Os `Dialog`
   comuns ganham o desenho pelo CSS (`app/explorador-aula.css`, `[data-band="explorador"] .sz-modal`).
-- **Aula**: o "Me ajuda" abre `ajuda-da-aula.tsx` (o app desenha o pedido pelo `renderHelpForm` do
-  `LessonSections`) e "Para seguir" diz só o que falta, com Ouvir.
+- **Aula**: o "Me ajuda", no pé, abre `ajuda-da-aula.tsx` (o app desenha o pedido pelo `renderHelpForm` do
+  `LessonSections`), e o caminho do que falta fica ao lado dele, com Ouvir.
 
 ### Bibliotecas do Explorador
 
@@ -1745,8 +1758,7 @@ de número, menu ⋯ acessível) em `app/pais/_components/parent-ui.tsx`.
   ⚠️ `welcome_opened` conta UMA vez por conta e navegador (a marca `welcome-seen`): o guia
   acompanha a família por várias páginas e contava a cada volta à Família.
 - **A grade "Quem vai criar hoje?" (11/10/2026, pedido dela como diretor de arte):** `/perfis` usa
-  a MESMA moldura da entrada pelo login (`AuthSplitShell`: logo + painel da marca); antes ela
-  boiava sem logo num chão vazio. Na escolha de perfil o título e a frase ficam no eixo do meio
+  a MESMA porta da entrada pelo login (`PortaDoKids`, ver "Entrada, festas, avisos, baú e ajuda"). Na escolha de perfil o título e a frase ficam no eixo do meio
   (com um perfil só o cartão nasce centrado e o título à esquerda o deixava torto); o formulário
   do código segue alinhado à esquerda. No cartão, a ação vem logo depois do nome, em pílula
   ("Entrar" na cor de ação, "Pedir código" em cinza), e os avisos ("Último perfil usado", acesso
@@ -3373,8 +3385,7 @@ o caminho da Comunidade. O Mural e o Clube fechados são de `convivio/fechado.ts
 - **Link:** a página de continuidade com UTM, `comunidadeContinuarUrl(origem)` em `lib/links.ts`
   (`…/kids/comunidade-dos-criadores/oferta/continuar?utm_source=plataforma&utm_medium=app&utm_content=<origem>`),
   aqui `ferramenta-<estudio|pinta|pensa|molda>`. Os outros links da Comunidade usam o mesmo helper com
-  origem própria: `perfis-nao-incluidos` (`ProfilesNotIncluded`), `pais-limite-perfis`
-  (`ProfileAllowanceNote`), `criar-oficinas-ao-vivo` (`/criar`). A constante `COMUNIDADE_OFERTA_URL`
+  origem própria: `criar-oficinas-ao-vivo` (`/criar`). A constante `COMUNIDADE_OFERTA_URL`
   (sem UTM) segue como base. Constante nomeada, NÃO env.
 - **Guarda:** `tests/ferramenta-fechada.test.tsx` trava as palavras, o botão e o endereço, e
   `tests/copy-produto-bloqueado.test.ts` reprova "tudo liberado" em qualquer texto de tela do `src/`.
@@ -3429,15 +3440,7 @@ o caminho da Comunidade. O Mural e o Clube fechados são de `convivio/fechado.ts
   login recente e o convite da data), `tests/guide-components.test.tsx` (a recusa da data na
   edição) e `tests/copy-produto-bloqueado.test.tsx` (a volta de quem já chegou ao posto).
 
-### O molde das telas de recado (11/09/2026)
-
-Essas telas não têm imagem-modelo, então seguem a régua das que têm. Todas passam por
-**`kids-recado.tsx`** (`KidsRecado`): faixa creme, cartão branco no meio com a arte, a pílula amarela
-do motivo (`chip`), o h1, as frases, os botões em pílula chapada e a letrinha miúda (`footnote`);
-`closing` abre a faixa lilás com um `KidsClosingCard` (a Comunidade dos Criadores no produto
-bloqueado). Usam o molde: `KidsLockedProduct`, `KidsJourneyLockedProduct`, `KidsJourneyLockedStudio`,
-`KidsLockedCourse` e `KidsLockedSpace`. Antes cada uma escrevia a coluna à mão, e quatro já tinham drifado
-(duas sem faixa, três tamanhos de título, dois botões).
+### O recado dentro das rotas de ferramenta (11/09/2026)
 
 ⚠️ **Nas rotas de ferramenta (Estúdio, Pinta, Pensa, Molda) o recado vai dentro do
 `ToolRouteRecado`** (`tool-route-recado.tsx`, `<ToolRouteRecado screen={KidsLockedPinta} />`).
@@ -3449,25 +3452,11 @@ e reserva o espaço dela (`--kids-barra`), que a última faixa devolve e pinta: 
 janela alta. `tests/tool-route-recado.test.tsx` trava o par e varre as cinco páginas: nenhuma
 devolve um `Kids*` solto.
 
-### As telas fora do `(app)` e os estados de erro (11/09/2026)
+### As telas fora do `(app)` e os estados de erro
 
-Também sem imagem-modelo, na mesma régua. Uma tela INTEIRA fora do grupo `(app)` (a grade de
-perfis, o formulário e as compras dos pais, `/responsavel`, o Atendimento) usa **`KidsScreen`**
-(`kids-screen.tsx`): um `<main>` com uma faixa só, do topo ao pé. A classe da faixa,
-`KIDS_SCREEN_BAND`, anula o `last:-mb-24 last:pb-24` da `KidsBand` (fora do `(app)` não há barra de
-abas por baixo, e a margem abriria 96px de rolagem à toa) e centra o conteúdo na altura;
-`align="start"` deixa as telas de LISTA no alto. As telas de recado inteiras (`ProfilesUnavailable`,
-`ProfilesNotIncluded`, o 404 da raiz e os `error.tsx` do `/jogar` e do `/validar`) passam a mesma
-classe pelo `bandClassName` do `KidsRecado`.
-- O `error.tsx` do `(app)` e a validação do certificado (`/validar/[id]`) também são `KidsRecado`,
-  sem a pílula do motivo (foi a gente que tropeçou, ou é um veredito). O `global-error.tsx` fica
-  de fora: ele não recebe o `globals.css`.
-- Entrar, esqueci e redefinir: o `Card` do ui com `AUTH_CARD`/`AUTH_TITLE` (`auth-card.ts`). O
-  `Card` pinta com utilitárias, então o `.kids-carta` (em camada) perderia para elas. O painel de
-  marca virou o herói azul (`.kids-marca`), sem as bolhas e as estrelinhas.
-- Os `Button` do ui nessas telas ganham a pílula e os 44px pelo CONTÊINER
-  (`[&_button]:min-h-11 [&_button]:rounded-full`): o ui desenha 36px com cantos de 8px, e o
-  `perfis-client` está a poucas linhas do teto de 600 do `component-boundaries`.
+Tudo o que abre sem o menu usa a porta da entrada (`PortaDoKids`): ver "Entrada, festas, avisos, baú e
+ajuda". O `global-error.tsx` fica de fora, porque não recebe o `globals.css`.
+
 - Perfil público (`/crianca/[id]`): herói azul como o do Meu perfil, e a seta volta para a
   Comunidade (`inner` do item no `nav.ts`). O Quarto ganhou cabeçalho com a seta para Meu espaço
   (`quarto-header.tsx`, o mesmo no `loading.tsx`).
@@ -3493,21 +3482,9 @@ o `kids-space-content.tsx` só compõe e o `kids-space-view-client.tsx` (teto de
 - **Faixas:** cabeçalho no creme, Mural no menta e Clube no azul-claro, fechamento no lilás. O
   "Publicar um jogo" do fechamento do Mural usa a MESMA régua do remix (`onRemix` presente = posse do
   Estúdio + Estúdio livre na jornada), para nunca levar a criança a uma tela trancada.
-- **Clube:** o nome do espaço mora DENTRO do herói azul (`KidsHero titleAs="h1"`), com o sino e os
-  Combinados em pílula branca (`ClubeCombinados variant="heroi"`). O estado vazio do canal usa
-  `emptyTitle`/`emptyText` (`channel-presentation.ts`): as MESMAS palavras do `emptyState`, partidas
-  em título e frase. A pílula creme "Escreva uma mensagem para a turma…" abre o mesmo formulário do
-  "Começar conversa" e leva o FOCO ao título dele: ela fica no pé da lista e o formulário abre no
-  topo do cartão, então sem isso a criança clicava e, na vista dela, nada acontecia. Os combinados (`COMBINADOS`, exportado) aparecem também no fechamento.
+- **Clube:** as telas moram em `components/kids/clube/` e usam o cabeçalho e as peças do design system.
 - **Autor sem foto** mostra a INICIAL na bolinha (`Rosto`, em `convivio/quem-fez.tsx`), e não o boneco
   genérico igual para todo mundo.
-- ⚠️ **O sino mora no herói, e o herói não pode cortar** (full review de 11/09/2026): só a forma
-  `alto` do `KidsHero` tem `overflow-hidden` (a ilustração); na `faixa` a lista do sino sumia no
-  meio do azul. A lista abre para a DIREITA no celular (lá o sino fica à esquerda, e ancorada à
-  direita ela saía da tela) e para a esquerda do `md` em diante. O botão e a lista pintam
-  `text-foreground`: dentro do herói a tinta herdada é a branca da marca, e o ícone e os títulos
-  saíam brancos sobre o cartão branco. Abrir mostra as respostas NOVAS (guardadas na hora do
-  clique) e só então as marca como vistas; antes, marcar zerava a lista no mesmo clique.
 - **O Clube não rola de lado no celular:** a grade é `grid-cols-1` (a coluna `auto` crescia até
   a fileira inteira de canais) e a fileira é `relative` (o "com novidades" `sr-only` é absoluto e
   escapava do recorte). Medido a 390px: a página rolava 62px de lado. Testes:
@@ -3654,23 +3631,12 @@ bandejas sem nenhum caminho de rolagem — o mesmo defeito que obrigou a existir
   mostrar. ⚠️ A saída segue `window.location.assign(returnTo)` e o comentário de lá ficou MAIS
   importante: no desktop o avatar do menu agora está na tela durante a edição, e só um reload
   duro o atualiza.
-- **O quarto mantém o cabeçalho** (`quarto-header.tsx`) sem um segundo botão de menu. O shell
-  desenha a alça, inclusive durante o `loading.tsx`, então o controle não pula.
-- ⭐ **"Adequar o layout" virou uma regra de CSS.** A `KidsBand` mede 73.25rem (a coluna à direita
-  do menu a 1440px), então esconder o menu só CENTRALIZAVA o quarto. As faixas do quarto levam
-  `kids-band-foco` e o `globals.css` solta a régua para `73.25rem + --kids-menu-width` quando a
-  barra está com `aria-hidden="true"`. ⚠️ O estado vem do contexto pelo ARIA via `:has()`, sem
-  prop nova nem client component a mais — a mesma receita do rodapé imersivo da aula, e a
-  transição de 300ms casa com a da barra.
-  ⚠️⚠️ **A regra tem de ficar FORA de camada**, como está: a régua que ela precisa derrotar é a
-  utilitária `max-w-[73.25rem]` do `KidsBand`, e dentro de `@layer components` ela seria emitida,
-  legível e MUDA. `tests/quarto-foco.test.tsx` conta as camadas abertas antes da regra.
-  ⚠️ **As DUAS faixas levam a classe, e o `loading.tsx` também.** Só o palco crescendo deixaria o
-  cabeçalho 134px indentado em relação à borda do quarto; e o esqueleto sem a classe faria a
-  página saltar 268px de largura no primeiro quadro em que os dados chegam.
-  ⚠️ Consequência medida e aceita: a 1440px com o menu escondido, o palco `aspect-[3/2]` vai de
-  1044×696 para 1312×875, ou seja, ganha 268px de largura e empurra as bandejas 179px para baixo.
-  Se isso incomodar, o teto vai no palco (`room-canvas.tsx`), não na faixa.
+- ⭐ **A margem e a largura da página moram só na `KidsBand`** (25/12/2026): a margem é a medida
+  `--fx-margem` da régua da faixa (52px na Faísca a 36px no Realizador, 28px no tablet, 16px no
+  celular), a mesma das galerias, e a largura para em `--kids-content-width` (`globals.css`), a
+  coluna ao lado do menu a 1440px. Página nova não escreve margem própria. A sala da oficina usa a
+  mesma medida por dentro (`LiveRoomClient`); a aula tem a sua (`--kids-lesson-gutter`), por causa
+  dos puxadores.
 - ⚠️ As duas telas nascem com o menu recolhido a CADA entrada: o estado do foco é por visita e
   por rota (não há preferência guardada). Abaixo de 768px o botão não existe, porque a barra da
   esquerda também não.
@@ -5050,11 +5016,15 @@ Uma tela só para as sete faixas, nas peças do design system. A faixa vem de `u
 
 ## Entrada, festas, avisos, baú e ajuda (25/12/2026)
 
-**A entrada vale para todas as faixas** (ainda não se sabe quem é): `components/kids/entrada/`
-(`PortaDoKids`, `CasasDoCodigo`, `TecladoDoNumero`, `AjudaParaEntrar`). `MolduraDaEntrada` põe a porta
-em `/login/aluno` e `/ajuda/entrar`; o resto do `(auth)` segue no `AuthSplitShell`. O campo do código e
-o do número são inputs de verdade, transparentes, por cima das casas. Número recusado e excesso de
-tentativas param a tela (`pinRefused`); erro de conexão nunca marca o campo. Prova:
+**A entrada vale para todas as faixas** (ainda não se sabe quem é, e a régua dá as medidas da Faísca):
+`components/kids/entrada/`, com o arranjo em `app/entrada.css`. `PortaDoKids` é o fundo escuro com a
+marca, em todo o `(auth)`, em `/perfis` e nas páginas públicas. Dentro dela, um de três: `QuemEEsse` (a
+pergunta e um cartão por escolha), `CartaoDaPorta` com `TopoDaPorta` (código, número secreto, ajuda,
+suporte) ou `RecadoDaPorta` (o jogo, o resumo, o certificado e os perfis que não vieram; com `figura` e
+sem Ouvir quando quem lê é um adulto). `ChamarDaEntrada` é o "Chamar um adulto" em branco, porque o
+marinho some nesse fundo. O campo do código e o do número são inputs de verdade, transparentes, por
+cima das casas. Número recusado e excesso de tentativas param a tela (`pinRefused`); erro de conexão
+nunca marca o campo. Prova:
 `node tests/entrada-browser.mjs [--fotos]`.
 
 **Todo o resto é uma peça só para as sete faixas**, em `components/kids/moldura/`. A faixa vem de
@@ -5101,6 +5071,8 @@ elas dividem em `convivio/`. A faixa vem de `useFaixa()` dentro da tela.
   teto de 625 linhas (`component-boundaries`).
 - Texto escrito por pessoa (nome do jogo, recado) usa `OuvirTexto`, a voz do aparelho; nunca o `ouvir`.
 - As oito reações são desenhos na tela; o hub continua recebendo o emoji (`convivio/reacoes.tsx`).
+- O cartão do alto com o Zappy, no Mural e no Clube, é um só: `convivio/cartao-do-zappy.tsx`. No celular
+  o Zappy fica ao lado das palavras, e os botões ocupam a largura embaixo.
 - Espaço de outra criança fechado, apagado ou com endereço errado mostra a mesma tela, sem dizer de
   quem é. Até o Explorador ele não tem posição nem conquistas.
 - `?jogo=<playId>` e `?thread=<id>` abrem a publicação depois da primeira lista, uma vez por visita.

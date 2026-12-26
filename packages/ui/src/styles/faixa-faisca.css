@@ -1,8 +1,7 @@
 /*
  * As primitivas da apresentação da Faísca (5–6 anos), comuns às páginas do Kids e às galerias das
  * ferramentas (galeria do Estúdio da Faísca, 18/12/2026, canvas "Galeria do Estúdio da Faísca"):
- * o bloco de cor com degrau, a peça branca, o balão do Zappy, o botão grande, o "Ouvir", a carta e
- * a espera. Saíram de `community-kids/src/app/faisca.css` com os MESMOS nomes e regras, para o
+ * o balão do Zappy, o botão grande, o "Ouvir" e a carta. O que é novo nasce em `src/kids`. Saíram de `community-kids/src/app/faisca.css` com os MESMOS nomes e regras, para o
  * Estúdio (pacote) desenhar as mesmas peças sem copiar o desenho. O Kids importa este arquivo antes
  * do `faisca.css` (as regras de lá que mudam estas, como `fx-botao--ex`, continuam vindo depois).
  *
@@ -10,192 +9,6 @@
  * `@layer components` para as utilitárias do Tailwind continuarem vencendo.
  */
 @layer components {
-  /* Ladrilhos de projetos nas quatro galerias. As figuras e as cores vêm de cada ferramenta. */
-  .fx-projeto {
-    display: flex;
-    min-width: 0;
-    flex-direction: column;
-    gap: 0.625rem;
-  }
-  .fx-bloco.fx-projeto__foto {
-    position: relative;
-    display: block;
-    width: 100%;
-    aspect-ratio: 4 / 3;
-    padding: 0;
-    border: 0;
-    cursor: pointer;
-  }
-  .fx-projeto__foto > img {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-  .fx-projeto__selo {
-    position: absolute;
-    top: 0.625rem;
-    inset-inline-start: 0.625rem;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.375rem;
-    padding: 0.3125rem 0.75rem 0.3125rem 0.5rem;
-    border-radius: 999px;
-    font-weight: 800;
-    font-size: 0.9375rem;
-    color: #fff;
-    background: var(--fx-cor);
-    box-shadow: 0 0 0 2px #fff;
-  }
-  .fx-projeto__selo[data-lugar="outro"] {
-    background: var(--sz-ink-muted, #46536e);
-  }
-  .fx-projeto__abrindo {
-    position: absolute;
-    inset: 0;
-    display: grid;
-    place-items: center;
-    background: rgb(15 26 51 / 0.62);
-    color: #fff;
-    font-weight: 900;
-    font-size: 1.375rem;
-  }
-  .fx-projeto__linha {
-    position: relative;
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-  }
-  .fx-projeto__nome {
-    flex: 1;
-    min-width: 0;
-    padding-inline-start: 0.25rem;
-    font-weight: 800;
-    font-size: 1.3125rem;
-    line-height: 1.2;
-    overflow-wrap: anywhere;
-  }
-  .fx-projeto__mais {
-    display: grid;
-    flex: none;
-    place-items: center;
-    width: 3.5rem;
-    height: 3.5rem;
-    border: 0;
-    border-radius: 1.125rem;
-    background: #fff;
-    color: var(--sz-ink, #0f1a33);
-    cursor: pointer;
-    box-shadow:
-      0 0 0 2px var(--sz-line, #d6deea),
-      0 4px 0 2px var(--sz-card-step, #b9c6d9);
-  }
-  .fx-projeto__menu {
-    position: absolute;
-    inset-inline-end: 0;
-    bottom: calc(100% + 1rem);
-    z-index: 5;
-    display: flex;
-    width: min(17rem, 100%);
-    box-sizing: border-box;
-    flex-direction: column;
-    gap: 0.25rem;
-    padding: 0.625rem;
-    border-radius: 1.5rem;
-    background: #fff;
-    box-shadow:
-      0 0 0 2px var(--sz-line, #d6deea),
-      0 6px 0 2px var(--sz-card-step, #b9c6d9),
-      0 18px 40px rgb(15 26 51 / 0.18);
-  }
-  .fx-projeto-menu__item {
-    display: flex;
-    align-items: center;
-    gap: 0.875rem;
-    width: 100%;
-    min-height: 3.75rem;
-    padding: 0 1rem;
-    border: 0;
-    border-radius: 1rem;
-    background: #fff;
-    color: var(--sz-ink, #0f1a33);
-    font: inherit;
-    font-weight: 800;
-    font-size: 1.25rem;
-    text-align: start;
-    cursor: pointer;
-    touch-action: manipulation;
-  }
-  .fx-projeto-menu__item:hover {
-    background: var(--sz-over-action, #e2ebff);
-  }
-  .fx-projeto-menu__icone {
-    display: grid;
-    flex: none;
-    place-items: center;
-    width: 2.5rem;
-    height: 2.5rem;
-    border-radius: 0.75rem;
-    background: var(--sz-over-action, #e2ebff);
-    color: var(--fx-cor);
-  }
-  .fx-projeto-menu__item--tirar .fx-projeto-menu__icone {
-    background: #fde8ef;
-    color: #a3134f;
-  }
-  .fx-projeto__foto:focus-visible,
-  .fx-projeto__mais:focus-visible,
-  .fx-projeto-menu__item:focus-visible {
-    outline: 4px solid var(--sz-ink, #0f1a33);
-    outline-offset: 4px;
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .fx-bloco.fx-projeto__foto {
-      transition: none;
-    }
-  }
-
-  /* Bloco de cor clicável (Aprender, Criar, Meu espaço, as ferramentas, os temas da ajuda). */
-  .fx-bloco {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-    border-radius: 1.875rem;
-    color: #fff;
-    background: var(--fx-cor);
-    box-shadow: 0 8px 0 var(--fx-degrau);
-    transition:
-      translate 0.12s ease,
-      box-shadow 0.12s ease;
-  }
-  .fx-bloco:hover {
-    translate: 0 -2px;
-    box-shadow: 0 10px 0 var(--fx-degrau);
-  }
-  .fx-bloco:active {
-    translate: 0 6px;
-    box-shadow: 0 2px 0 var(--fx-degrau);
-  }
-  .fx-bloco:focus-visible {
-    outline: 4px solid var(--sz-ink);
-    outline-offset: 4px;
-  }
-
-  /* Peça branca sobre a cor (o ícone grande dos blocos, as setas). */
-  .fx-peca {
-    display: grid;
-    place-items: center;
-    border-radius: 1.5rem;
-    background: #fff;
-    box-shadow: 0 6px 0 rgb(0 0 0 / 0.22);
-  }
-  /* O ladrilho da imagem da ferramenta: é desenho dentro do cartão, não botão, então sem relevo. */
-  .fx-peca--plana {
-    box-shadow: none;
-  }
-
   /* Balão de fala do Zappy, com a ponta virada para ele. */
   .fx-balao {
     position: relative;
@@ -320,12 +133,11 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .fx-bloco,
   .fx-botao {
     transition: none;
   }
 }
-[data-sz-reduced-motion="true"] :is(.fx-bloco, .fx-botao) {
+[data-sz-reduced-motion="true"] .fx-botao {
   transition: none;
   translate: none;
 }
@@ -339,26 +151,6 @@
   .fx-espera {
     animation: fx-espera-aparece 0.2s ease-out 0.4s both;
   }
-  .fx-espera-figura {
-    animation: fx-espera-flutua 2.4s ease-in-out infinite;
-  }
-  .fx-pontos {
-    display: inline-flex;
-    gap: 0.625rem;
-  }
-  .fx-pontos > span {
-    width: 1rem;
-    height: 1rem;
-    border-radius: 9999px;
-    background: var(--fx-cor, var(--sz-action));
-    animation: fx-espera-pula 1.2s ease-in-out infinite;
-  }
-  .fx-pontos > span:nth-child(2) {
-    animation-delay: 0.15s;
-  }
-  .fx-pontos > span:nth-child(3) {
-    animation-delay: 0.3s;
-  }
 }
 
 @keyframes fx-espera-aparece {
@@ -368,33 +160,4 @@
   to {
     opacity: 1;
   }
-}
-@keyframes fx-espera-flutua {
-  0%,
-  100% {
-    translate: 0 0;
-  }
-  50% {
-    translate: 0 -0.5rem;
-  }
-}
-@keyframes fx-espera-pula {
-  0%,
-  60%,
-  100% {
-    translate: 0 0;
-  }
-  30% {
-    translate: 0 -0.625rem;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .fx-espera-figura,
-  .fx-pontos > span {
-    animation: none;
-  }
-}
-[data-sz-reduced-motion="true"] :is(.fx-espera-figura, .fx-pontos > span) {
-  animation: none !important;
 }

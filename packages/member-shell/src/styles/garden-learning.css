@@ -242,11 +242,6 @@
   line-height: 1.6;
   margin-top: 0.25rem;
 }
-/* A figura da pergunta (o programa em blocos) respira embaixo da frase. */
-.sz-previsao-pergunta h3 img {
-  margin-top: 0.75rem;
-}
-
 .sz-garden-quiz {
   display: grid;
   gap: 1rem;

@@ -9,8 +9,8 @@ Fica embaixo de todo jogo, com os mesmos três botões nos mesmos lugares.
 
 ## Como é
 
-- **Partes:** Dica e Recomeçar à esquerda, Conferir à direita.
-- **Texto:** Dica, Recomeçar, Conferir. Depois do acerto, "Próxima rodada" e "Próxima parada".
+- **Partes:** À esquerda, nesta ordem: Dica, Recomeçar e, do Construtor em diante, Desfazer e o caderno ou diário, onde ele existe. À direita, uma ação só.
+- **Texto:** Dica, Recomeçar, Desfazer, Conferir. Depois do acerto, "Próxima rodada" e "Próxima parada".
 - **Para todos usarem:** Toda peça de arrastar também funciona tocando. O botão da ação nunca fica desligado: tocado antes da hora, ele diz o que falta.
 
 ## O que muda por faixa
@@ -19,5 +19,5 @@ Só o tamanho. A ação fica sempre no pé, uma só: "Testar" no jogo que roda u
 
 ## No código
 
-- **Parte de:** GameStage (`faisca-game-stage.tsx`)
+- **Peça:** `TelaDoJogo` e `PeDoJogo`, em `packages/ui/src/kids/jogo.tsx`
 - **Substitui:** Os pés da Vila, de Finanças, de Matemática e das sete Computações

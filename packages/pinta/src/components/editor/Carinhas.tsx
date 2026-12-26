@@ -7,8 +7,9 @@ import {
 } from '@sistemazero/core/character-face'
 import { FaceChoices, FaceOptions, labels, type Tab } from '@sistemazero/ui/character-face'
 import { useCreatorPresentation } from '@sistemazero/ui/creator-presentation'
+import { Dizer } from '@sistemazero/ui/kids/galeria'
 import { Check, Maximize2, RotateCcw, RotateCw, Smile, Trash2, X } from 'lucide-react'
-import { type PointerEvent, useEffect, useId, useMemo, useRef, useState } from 'react'
+import { type JSX, type PointerEvent, useEffect, useId, useMemo, useRef, useState } from 'react'
 import { activeShapesOf, flattenActiveOf } from '../../core/assetEdit'
 import {
   type AnimatedSpriteAsset,
@@ -18,8 +19,9 @@ import {
 import { bitmapToPngDataUrl } from '../../export/png'
 import { VectorFrameSvg } from '../../vector/VectorFrameSvg'
 import { useEditor, useEditorStores, useSession } from './editorContext'
-import { FaiscaOuvir } from './faisca/FaiscaZappy'
-export function CarinhasButton({ standalone = false }: { standalone?: boolean }) {
+
+/** O botão da ferramenta original. */
+export function CarinhasButton(): JSX.Element | null {
   const [open, setOpen] = useState(false)
   const sprite = useEditor((s) => isAnimatedSpriteKind(s.asset))
   if (!sprite) return null
@@ -27,21 +29,19 @@ export function CarinhasButton({ standalone = false }: { standalone?: boolean })
     <>
       <button
         type="button"
-        className={standalone ? 'pin-face-launch' : 'pin-faisca-ib'}
-        title="Carinhas"
-        aria-label="Carinhas"
+        className="pin-face-launch"
         aria-haspopup="dialog"
         onClick={() => setOpen(true)}
       >
         <Smile size={24} />
-        {standalone && 'Carinhas'}
+        Carinhas
       </button>
-      {open && <Editor close={() => setOpen(false)} />}
+      {open ? <CarinhasDialog close={() => setOpen(false)} /> : null}
     </>
   )
 }
 
-function Editor({ close }: { close: () => void }) {
+export function CarinhasDialog({ close }: { close: () => void }): JSX.Element | null {
   const asset = useEditor((s) => s.asset)
   return isAnimatedSpriteKind(asset) ? <FaceDialog asset={asset} close={close} /> : null
 }
@@ -107,7 +107,7 @@ function FaceDialog({ asset, close }: { asset: AnimatedSpriteAsset; close: () =>
       <header>
         <Smile />
         <h2 id={title}>Carinhas</h2>
-        {young && <FaiscaOuvir texto={hint} compacto />}
+        {young && <Dizer frases={[hint]} />}
         <button type="button" aria-label="Fechar" onClick={close}>
           <X />
         </button>
@@ -195,7 +195,7 @@ function FaceDialog({ asset, close }: { asset: AnimatedSpriteAsset; close: () =>
           </button>
         )}
         <button type="button" onClick={close}>
-          Cancelar
+          Agora não
         </button>
         <button type="button" className="pf-save" onClick={() => save(face)}>
           <Check size={20} />

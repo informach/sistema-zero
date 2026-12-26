@@ -98,6 +98,7 @@ export {
   Setas,
   Tabela,
   TelaCheia,
+  type TipoDoSelo,
   tinta,
   useChamarAdulto,
   usePecasDoKids,

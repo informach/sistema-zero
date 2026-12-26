@@ -77,7 +77,12 @@ describe('apelido do adulto', () => {
       'me_and_child_now',
     )
     expect([...purposesForWelcomeAudience('me_and_child_now')]).toEqual(['aprender', 'acompanhar'])
-    expect([...purposesForWelcomeAudience('child_later')]).toEqual(['aprender'])
+    expect([...purposesForWelcomeAudience('child_later')]).toEqual(['aprender', 'acompanhar'])
+    expect([...purposesForWelcomeAudience('child_later', ['criar', 'acompanhar'])]).toEqual([
+      'criar',
+      'acompanhar',
+    ])
+    expect(welcomeAudienceForPurposes(new Set(['criar']), 'child_later')).toBe('just_me')
     expect(purposesForWelcomeAudience(null).size).toBe(0)
   })
 })

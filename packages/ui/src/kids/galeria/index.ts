@@ -39,3 +39,4 @@ export type {
 export { JanelaDeTrazer, useEscolherArquivo } from './trazer'
 export { DESFAZER_MS } from './use-galeria'
 export { VersaoNova } from './versao-nova'
+export { RodapeDaFerramenta, type VozDaAula, VozDaFerramenta, ZappyDaFerramenta } from './voz'

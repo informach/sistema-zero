@@ -4,11 +4,15 @@
  * O nome é o TEXTO do botão, e é ele o nome acessível: os testes e o e2e acham "Mover" e
  * "Caixa" pelo papel e pelo nome, então virar ladrilho não muda nenhuma consulta. `ink` pinta só
  * o ícone (a cor da forma); ligado (`pressed`), o ladrilho inteiro fica azul com a tinta clara.
+ *
+ * No Kids ele é o `Instrumento` da plataforma, com a cor da função.
  */
 
 import { useCreatorPresentation } from '@sistemazero/ui/creator-presentation'
+import { Instrumento, usePecasDoKids } from '@sistemazero/ui/kids'
 import { clsx } from 'clsx'
 import type { ButtonHTMLAttributes, CSSProperties, JSX, ReactNode, Ref } from 'react'
+import { corDoDesenho } from '../../ui/corDoDesenho'
 import type { LucideIcon } from '../../ui/icons'
 
 /** A grade dos ladrilhos: duas colunas na coluna; uma fileira só quando ela deita (abaixo de `lg`). */
@@ -44,6 +48,23 @@ export function SceneTile({
   ref?: Ref<HTMLButtonElement>
 }): JSX.Element {
   const presentation = useCreatorPresentation()
+  if (usePecasDoKids())
+    return (
+      <Instrumento
+        {...props}
+        nome={label}
+        cor={corDoDesenho(Icon)}
+        desenho={
+          <>
+            <Icon />
+            {dot && <span className="mld-tile-dot" style={{ background: dot }} />}
+          </>
+        }
+        escolhido={pressed}
+        className={className}
+        style={style}
+      />
+    )
   const resolvedStyle = {
     ...style,
     ...(ink ? { '--mld-tile-ink': ink } : {}),

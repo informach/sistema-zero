@@ -59,7 +59,8 @@ async function abrir(
 const trilho = () => within(screen.getByRole('navigation', { name: COPY.faisca.tools }))
 const instrumento = (nome: string) => trilho().getByRole('button', { name: nome })
 const palco = () => screen.getByRole('img', { name: COPY.a11y.drawArea })
-const fala = () => document.querySelector('.pin-faisca-lado .pin-faisca-balao p')?.textContent
+const fala = () =>
+  document.querySelector('.kz-lado-da-ferramenta .kz-zappy-da-ferramenta p')?.textContent
 
 /** happy-dom não faz layout: o palco ganha a medida do desenho (480 x 360, zoom 1). */
 function medirPalco(width = 480, height = 360): HTMLElement {
@@ -117,9 +118,9 @@ describe('a barra da Faísca', () => {
   test('Voltar, nome com "Guardado", Desfazer e Pronto!; sem Tamanho, Baixar, Usar no Estúdio, Refazer e atalhos', async () => {
     const asset = { ...desenho(), projectRef: { id: 'jogo', name: 'Meu jogo' } }
     await abrir(asset, { sendToStudio: () => ({ ok: true }) })
-    const barra = within(document.querySelector('.pin-faisca-barra') as HTMLElement)
+    const barra = within(document.querySelector('.kz-editor') as HTMLElement)
     expect(barra.getByRole('button', { name: COPY.faisca.back })).toBeTruthy()
-    expect(barra.getByText('meu-gato')).toBeTruthy()
+    expect(barra.getByText('Meu gato')).toBeTruthy()
     expect(barra.getByRole('status').textContent).toBe(COPY.faisca.saved)
     expect(barra.getByRole('button', { name: COPY.faisca.undo })).toBeTruthy()
     expect(barra.getByRole('button', { name: COPY.faisca.done })).toBeTruthy()
@@ -212,9 +213,8 @@ describe('o trilho e as cartas', () => {
     expect(
       within(mexer)
         .getAllByRole('button')
-        .map((b) => b.getAttribute('aria-label')),
+        .map((b) => b.getAttribute('aria-label') ?? b.textContent),
     ).toEqual(['Levar', 'Maior', 'Menor', 'Copiar', 'Na frente', 'Atrás', 'Tirar'])
-    // Os rótulos ficam embaixo dos ícones.
     expect(mexer.textContent).toBe('LevarMaiorMenorCopiarNa frenteAtrásTirar')
     fireEvent.click(instrumento('Apagar'))
     expect(grupo(COPY.faisca.thickness) !== null).toBe(true)
@@ -620,7 +620,7 @@ describe('o Pronto!', () => {
     const pedidos: string[] = []
     await abrir(desenho(), {
       renderPlatformListen: ({ textos }) => {
-        pedidos.push(textos[0] ?? '')
+        pedidos.push(...textos)
         return null
       },
     })

@@ -62,8 +62,6 @@ await runFamiliaComponentBrowser(
           hasMore: true,
         })
       }
-      if (url.pathname.endsWith('/bibliotecas/vitrine'))
-        return send({ includedInSubscription: true, items: [], nextCursor: null, hasMore: false })
       if (url.pathname.endsWith('/sugestoes') && request.method === 'GET')
         return send({
           suggestions: suggested ? [suggestion] : [],

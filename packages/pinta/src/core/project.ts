@@ -1342,7 +1342,9 @@ export function isTilesetKind(asset: ReferenceAsset): asset is AnyTilesetAsset {
 /** Sprites animados dos dois estilos — as ops de animation/frames.ts servem os dois. */
 export type AnimatedSpriteAsset = PixelSpriteAsset | VectorSpriteAsset
 
-export function isAnimatedSpriteKind(asset: PintaAsset): asset is AnimatedSpriteAsset {
+export function isAnimatedSpriteKind(
+  asset: Pick<PintaAsset, 'kind'>,
+): asset is AnimatedSpriteAsset {
   return asset.kind === 'pixel-sprite' || asset.kind === 'vector-sprite'
 }
 

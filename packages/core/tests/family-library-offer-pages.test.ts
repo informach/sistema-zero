@@ -1,9 +1,8 @@
 import { expect, test } from 'bun:test'
 import {
-  FamilyAccountLibraryOffersRequestSchema,
-  FamilyAccountLibraryOffersViewSchema,
   FamilyLibraryOfferListSchema,
   FamilyLibraryOfferLookupViewSchema,
+  FamilyLibraryOfferPageQuerySchema,
 } from '../src/commerce/family-order'
 
 test('dynamic offer contracts bound pages, preserve empty continuation and refuse ambiguous state', () => {
@@ -12,7 +11,7 @@ test('dynamic offer contracts bound pages, preserve empty continuation and refus
     libraryId: '00000000-0000-4000-8000-000000000103',
     scopeHash: 'a'.repeat(64),
   }
-  expect(FamilyAccountLibraryOffersRequestSchema.parse({ q: '  ROBOT ' })).toEqual({
+  expect(FamilyLibraryOfferPageQuerySchema.parse({ q: '  ROBOT ' })).toEqual({
     limit: 20,
     q: 'robot',
   })
@@ -24,25 +23,13 @@ test('dynamic offer contracts bound pages, preserve empty continuation and refus
     { after: 'a'.repeat(601) },
     { familyId: cursor.libraryId },
   ])
-    expect(FamilyAccountLibraryOffersRequestSchema.safeParse(body).success).toBe(false)
+    expect(FamilyLibraryOfferPageQuerySchema.safeParse(body).success).toBe(false)
   expect(
     FamilyLibraryOfferListSchema.parse({ items: [], hasMore: true, nextCursor: cursor }).hasMore,
   ).toBe(true)
   expect(
     FamilyLibraryOfferListSchema.safeParse({ items: [], hasMore: false, nextCursor: cursor })
       .success,
-  ).toBe(false)
-  expect(
-    FamilyAccountLibraryOffersViewSchema.safeParse({
-      includedInSubscription: true,
-      items: [],
-      hasMore: true,
-      nextCursor: {
-        purpose: 'family_account_library_offers_v1',
-        scopeHash: 'b'.repeat(64),
-        catalogue: cursor,
-      },
-    }).success,
   ).toBe(false)
   const item = {
     libraryId: cursor.libraryId,

@@ -38,7 +38,7 @@ function SeloDaAula({ aula }: { aula: AulaDoCurso }) {
     )
   if (aula.estado === 'agora')
     return (
-      <Selo tipo="novo" icone={Play}>
+      <Selo tipo="agora" icone={Play}>
         Agora
       </Selo>
     )

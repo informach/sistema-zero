@@ -1,15 +1,12 @@
 'use client'
 
 import type { GalleryDeliveryConfig } from '@sistemazero/core/learning'
-import { Button } from '@sistemazero/ui/button'
-import { Dialog } from '@sistemazero/ui/dialog'
-import { Check, Images, Send } from 'lucide-react'
 import { useRef, useState } from 'react'
 import { apiSend } from '../lib/api'
 import { LessonDraftOutdatedError } from '../lib/lesson-draft-cloud'
 import { type LessonGalleryWork, lessonGalleryWorkDeliverable } from '../lib/lesson-gallery-works'
 import type { LessonBlockView } from '../lib/types'
-import { EsqueletoDeCriacoes } from './estados/esqueletos-de-lista'
+import { EntregaPelaGaleria, JanelaDaGaleria, nomeDaFerramenta } from './atividade/galeria'
 import { useLessonCopy } from './lesson-copy-context'
 import { useLessonPlayer } from './lesson-player-context'
 
@@ -89,7 +86,7 @@ export function LessonGalleryWorks({
   const request = useRef<{ key: string; id: string } | null>(null)
   const submitted =
     confirmed || (tool === 'studio' ? block.studioState?.submitted : block.pintaState?.submitted)
-  const label = tool === 'pinta' ? 'Pinta' : 'Estúdio'
+  const label = nomeDaFerramenta(tool)
   const permitted =
     player &&
     (!player.submissionAllowedBlockIds || player.submissionAllowedBlockIds.includes(block.id))
@@ -190,111 +187,61 @@ export function LessonGalleryWorks({
   }
 
   const instruction = tool === 'pinta' ? copy.instrucaoPinta : copy.instrucaoEstudio
-  const saved = choices.filter((choice) => choice.deliverable)
+  const saved = choices.filter((choice) => choice.deliverable).length
   return (
-    <div className="space-y-4 rounded-2xl border bg-card p-5" data-lesson-gallery-works>
-      {player?.renderInstruction?.(instruction) ?? <p>{instruction}</p>}
-      {submitted && (
-        <p role="status" className="flex items-center gap-2 text-sm">
-          <Check aria-hidden className="size-5" /> {galeria.recebido}
-        </p>
-      )}
-      <Button
-        type="button"
-        disabled={!permitted || !player?.lessonDrafts}
-        onClick={() => {
-          setOpen(true)
-          void load()
-        }}
-      >
-        <Images aria-hidden className="size-5" />{' '}
-        {submitted ? 'Enviar outra versão' : copy.escolher}
-      </Button>
-      <Dialog
-        open={open}
-        onClose={() => {
-          if (!busy.current) setOpen(false)
-        }}
-        title={copy.janela}
-        description={
-          config.maxItems === 1
-            ? 'Escolha um trabalho para enviar.'
-            : `Escolha de ${config.minItems} a ${config.maxItems} trabalhos para enviar.`
-        }
-        className="max-w-3xl"
-        footer={
-          <Button
-            type="button"
-            onClick={submit}
-            disabled={loading || sending || selected.length < config.minItems}
-          >
-            <Send aria-hidden className="size-4" />
-            {sending ? 'Enviando…' : galeria.enviar(selected.length)}
-          </Button>
-        }
-      >
-        <div className="space-y-4">
-          <div className="flex justify-end">
-            <Button
-              type="button"
-              variant="outline"
-              size="sm"
-              disabled={loading || sending}
-              onClick={() => load()}
-            >
-              {copy.atualizar}
-            </Button>
-          </div>
-          {error && (
-            <p role="alert" className="text-sm text-destructive">
-              {error}
-            </p>
-          )}
-          {loading ? <EsqueletoDeCriacoes frase={copy.abrindo} quantos={3} /> : null}
-          {!loading && !error && saved.length === 0 && <p>{copy.vazio(label)}</p>}
-          {!loading && !error && saved.length > 0 && saved.length < config.minItems && (
-            <p>{copy.faltam(config.minItems, saved.length, label)}</p>
-          )}
-          <div className="grid max-h-[45dvh] grid-cols-1 gap-3 overflow-y-auto sm:grid-cols-2">
-            {choices.map((choice) => {
-              const checked = selected.some((item) => item.blockId === choice.blockId)
-              const hint = choice.deliverable
-                ? undefined
-                : `gallery-work-${block.id}-${choice.blockId}`
-              return (
-                <label
-                  key={choice.blockId}
-                  className={`space-y-1 rounded-xl border-2 p-3 ${choice.deliverable ? 'cursor-pointer' : 'cursor-not-allowed opacity-70'} ${checked ? 'border-primary bg-primary/5' : 'border-border'}`}
-                >
-                  <span className="flex items-start gap-2 text-sm">
-                    <input
-                      type={config.maxItems === 1 ? 'radio' : 'checkbox'}
-                      name={`gallery-works-${block.id}`}
-                      checked={checked}
-                      disabled={
-                        sending ||
-                        loading ||
-                        !choice.deliverable ||
-                        (!checked && config.maxItems > 1 && selected.length >= config.maxItems)
-                      }
-                      aria-describedby={hint}
-                      onChange={() => toggle(choice)}
-                      className="mt-0.5 size-5 shrink-0 accent-primary"
-                    />
-                    <span className="break-words font-medium">{choice.name}</span>
-                  </span>
-                  <span className="block text-xs text-muted-foreground">{choice.label}</span>
-                  {hint && (
-                    <span id={hint} className="block text-sm text-muted-foreground">
-                      {copy.naoGuardado}
-                    </span>
-                  )}
-                </label>
-              )
-            })}
-          </div>
-        </div>
-      </Dialog>
-    </div>
+    <EntregaPelaGaleria
+      instrucao={player?.renderInstruction?.(instruction) ?? <p>{instruction}</p>}
+      recebido={submitted ? galeria.recebido : null}
+      escolher={copy.escolher}
+      parada={!permitted || !player?.lessonDrafts}
+      onAbrir={() => {
+        setOpen(true)
+        void load()
+      }}
+    >
+      {open ? (
+        <JanelaDaGaleria
+          id={block.id}
+          titulo={copy.janela}
+          frase={
+            config.maxItems === 1
+              ? 'Escolha um trabalho para enviar.'
+              : `Escolha de ${config.minItems} a ${config.maxItems} trabalhos para enviar.`
+          }
+          atualizar={copy.atualizar}
+          ferramenta={tool}
+          trabalhos={choices.map((choice) => ({
+            id: choice.blockId,
+            nome: choice.name,
+            parte: choice.label,
+            ...(choice.deliverable ? {} : { travado: copy.naoGuardado }),
+          }))}
+          escolhidos={selected.map((item) => item.blockId)}
+          minimo={config.minItems}
+          maximo={config.maxItems}
+          onEscolher={(blockId) => {
+            const choice = choices.find((item) => item.blockId === blockId)
+            if (choice) toggle(choice)
+          }}
+          abrindo={copy.abrindo}
+          aviso={
+            saved === 0
+              ? copy.vazio(label)
+              : saved < config.minItems
+                ? copy.faltam(config.minItems, saved, label)
+                : null
+          }
+          carregando={loading}
+          enviando={sending}
+          enviar={galeria.enviar(selected.length)}
+          falha={error}
+          onAtualizar={() => void load()}
+          onEnviar={() => void submit()}
+          onFechar={() => {
+            if (!busy.current) setOpen(false)
+          }}
+        />
+      ) : null}
+    </EntregaPelaGaleria>
   )
 }

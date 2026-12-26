@@ -57,10 +57,3 @@ export function schoolWallListText(status: number, code: string | null): string 
   if (status === 404) return 'O mural da escola abre para quem está matriculado.'
   return SCHOOL_WALL_TEXTS.unavailable
 }
-
-/** As cores do cartão (o título no lugar da capa: nenhum arquivo do jogo sai para a lista). */
-const TILES = ['--band-ceu', '--band-menta', '--band-amarelo', '--band-lilas', '--band-rosa']
-
-export function schoolWallTile(index: number): string {
-  return `var(${TILES[index % TILES.length] ?? '--band-ceu'})`
-}

@@ -187,7 +187,7 @@
       0 0 0 calc(var(--fx-contorno) + 2px) var(--sz-action),
       0 var(--fx-relevo) 0 calc(var(--fx-contorno) + 2px) var(--sz-action-step);
   }
-  .kz-botao[aria-pressed="true"] > svg {
+  .kz-botao[aria-pressed="true"] > .lucide-heart {
     fill: currentColor;
   }
   .kz-painel-botao.kz-painel-botao[aria-pressed="true"] {
@@ -201,6 +201,7 @@
     .kz-ouvir,
     .kz-abas button,
     .kz-escolha,
+    .kz-opcao,
     .kz-porta,
     .kz-criacao__foto,
     .kz-parada,
@@ -537,6 +538,57 @@
   .kz-quiz-contagem li[data-estado="agora"] {
     background: var(--kz-azul);
   }
+  /* A previsão: a cena de um lado e a pergunta do outro. */
+  .kz-quiz-previsao {
+    display: grid;
+    gap: calc(var(--fx-vao) * 0.8);
+    font-size: var(--fx-texto);
+  }
+  .kz-quiz-previsao__lados {
+    display: grid;
+    align-items: center;
+    gap: calc(var(--fx-vao) * 0.8);
+  }
+  .kz-quiz-previsao__lados > * {
+    min-width: 0;
+  }
+  .kz-quiz-previsao__cena {
+    display: grid;
+    gap: 0.5em;
+    padding: calc(var(--fx-vao) * 0.5);
+  }
+  .kz-quiz-previsao__pergunta {
+    display: grid;
+    gap: calc(var(--fx-vao) * 0.6);
+  }
+  @media (width >= 64rem) {
+    .kz-quiz-previsao__lados {
+      grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr);
+    }
+  }
+  /* "Você achou" ao lado de "Aconteceu". */
+  .kz-quiz-par {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.6em;
+    margin: 0;
+  }
+  .kz-quiz-par > div {
+    padding: 0.6em 0.8em;
+    border-radius: var(--fx-raio);
+    background: var(--kz-quase-suave);
+    color: var(--kz-quase-texto);
+  }
+  .kz-quiz-par > [data-certa] {
+    background: var(--kz-certo-suave);
+    color: var(--kz-certo-texto);
+  }
+  .kz-quiz-par dt {
+    color: inherit;
+  }
+  .kz-quiz-par dd {
+    margin: 0;
+  }
   .kz-quiz-alto {
     display: flex;
     flex-wrap: wrap;
@@ -775,6 +827,9 @@
       padding-block: calc(var(--fx-vao) * 0.5);
       text-align: start;
     }
+    [data-band="faisca"] .kz-porta--mao .kz-porta__texto > .kz-nome {
+      font-size: calc(var(--fx-secao) * 1.1);
+    }
   }
 
   .kz-escolhas {
@@ -865,7 +920,21 @@
     background: var(--kz-quase-suave);
     color: var(--kz-quase-texto);
   }
-  .kz-escolha:disabled {
+  /* No quiz a resposta fica no contorno: verde na certa, laranja na que a pessoa marcou. */
+  .kz-escolha--resposta[data-resposta] {
+    --kz-cor: var(--kz-laranja);
+    --kz-degrau: var(--kz-laranja-degrau);
+    background: var(--sz-card);
+    box-shadow:
+      0 0 0 calc(var(--fx-contorno) + 2px) var(--kz-cor),
+      0 var(--fx-relevo) 0 calc(var(--fx-contorno) + 2px) var(--kz-degrau);
+    color: var(--sz-ink);
+  }
+  .kz-escolha--resposta[data-resposta="certa"] {
+    --kz-cor: var(--kz-verde);
+    --kz-degrau: var(--kz-verde-degrau);
+  }
+  .kz-escolha:is(:disabled, [aria-disabled="true"]) {
     cursor: default;
   }
   /* Cartões grandes, com a figura em cima, até o Explorador. */
@@ -960,6 +1029,36 @@
   @media (width >= 60rem) {
     .kz-escolhas--foto[data-colunas="5"] {
       grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+  }
+
+  /* As respostas do quiz com figura: a letra e a palavra embaixo ou, no celular, ao lado. */
+  .kz-escolhas--foto .kz-escolha--resposta {
+    font-weight: 900;
+    font-size: var(--fx-letra);
+  }
+  .kz-escolhas--foto .kz-escolha--resposta .kz-ladrilho {
+    position: static;
+  }
+  .kz-escolha__pe {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    justify-content: center;
+    gap: calc(var(--fx-icone) * 0.6);
+    min-width: 0;
+  }
+  @media (width < 40rem) {
+    .kz-escolhas--foto .kz-escolha--resposta {
+      flex-direction: row;
+      align-items: center;
+    }
+    .kz-escolhas--foto .kz-escolha--resposta > .kz-foto {
+      flex: none;
+      width: 42%;
+    }
+    .kz-escolha__pe {
+      justify-content: start;
     }
   }
 
@@ -1087,6 +1186,13 @@
   @media (width >= 64rem) {
     .kz-grade {
       grid-template-columns: repeat(var(--kz-colunas), minmax(0, 1fr));
+    }
+  }
+  /* Ao lado do menu, um cartão com o desenho e o nome na mesma linha (ou o rosto, o nome e o Ouvir)
+     fica apertado demais em três colunas: até 1280px valem as do tablet. */
+  @media (64rem <= width < 80rem) {
+    .kz-grade:has(.kz-porta, .kz-conquista, .kz-item, .kz-criacao__pe > :nth-child(3)) {
+      grid-template-columns: repeat(var(--kz-no-tablet), minmax(0, 1fr));
     }
   }
 
@@ -1235,6 +1341,9 @@
     gap: calc(var(--fx-vao) * 0.55);
     min-width: 0;
     padding: var(--fx-vao);
+  }
+  .kz-destaque__texto > * {
+    max-width: 100%;
   }
   .kz-destaque__texto > p,
   .kz-destaque__sobre > p {
@@ -1606,18 +1715,24 @@
   }
   .kz-bolinhas {
     --kz-lado: calc(var(--fx-ladrilho) * 0.88);
+    --kz-entre: calc(var(--fx-vao) * 0.7);
     display: flex;
-    flex-wrap: wrap;
     align-items: center;
-    gap: calc(var(--fx-vao) * 0.4) calc(var(--fx-vao) * 0.7);
+    gap: var(--kz-entre);
+    max-width: 100%;
+  }
+  /* A fila fica sempre numa linha só: com muitas etapas o vão diminui, e a bolinha encolhe se precisar. */
+  .kz-bolinhas:has(> :nth-child(7)) {
+    --kz-entre: calc(var(--fx-vao) * 0.4);
   }
   .kz-bolinhas > i {
     position: relative;
     display: grid;
-    flex: none;
+    flex: 0 1 auto;
     place-items: center;
     width: var(--kz-lado);
-    height: var(--kz-lado);
+    min-width: 0;
+    aspect-ratio: 1;
     border-radius: 999px;
     background: rgb(15 26 51 / 0.25);
     color: #fff;
@@ -1627,7 +1742,7 @@
   }
   .kz-bolinhas > i > svg {
     width: 52%;
-    height: 52%;
+    height: auto;
   }
   .kz-bolinhas > i[data-estado="feito"] {
     background: var(--kz-amarelo);
@@ -1636,14 +1751,13 @@
   }
   .kz-bolinhas > i[data-estado="agora"] {
     width: calc(var(--kz-lado) * 1.2);
-    height: calc(var(--kz-lado) * 1.2);
     background: var(--sz-action);
     box-shadow: 0 0 0 4px #fff;
   }
   .kz-bolinhas > i:not(:last-child)::after {
     position: absolute;
-    inset-inline-start: calc(100% + var(--fx-vao) * 0.15);
-    width: calc(var(--fx-vao) * 0.4);
+    inset-inline-start: calc(100% + var(--kz-entre) * 0.2);
+    width: calc(var(--kz-entre) * 0.6);
     height: 4px;
     border-radius: 9px;
     background: rgb(255 255 255 / 0.5);
@@ -1654,11 +1768,12 @@
   }
   .kz-bolinhas--menor {
     --kz-lado: max(1rem, calc(var(--fx-ladrilho) * 0.35));
-    gap: calc(var(--kz-lado) * 0.4);
+  }
+  .kz-bolinhas.kz-bolinhas--menor {
+    --kz-entre: calc(var(--kz-lado) * 0.4);
   }
   .kz-bolinhas--menor > i:is([data-estado="agora"], [data-estado="depois"]) {
     width: var(--kz-lado);
-    height: var(--kz-lado);
     background: rgb(255 255 255 / 0.35);
     box-shadow: none;
   }
@@ -1769,17 +1884,17 @@
   }
 
   /* ── As cores da plataforma: cada amostra pinta com a própria paleta ── */
-  .kz-cores {
+  .kz-paletas {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: calc(var(--fx-vao) * 0.5) calc(var(--fx-vao) * 0.4);
   }
   @media (width >= 40rem) {
-    .kz-cores {
+    .kz-paletas {
       grid-template-columns: repeat(3, minmax(0, 1fr));
     }
   }
-  .kz-cor {
+  .kz-paleta {
     position: relative;
     display: flex;
     flex-direction: column;
@@ -1796,7 +1911,7 @@
     font-size: var(--fx-apoio);
     cursor: pointer;
   }
-  .kz-cor__tinta {
+  .kz-paleta__tinta {
     display: grid;
     place-items: center;
     width: 100%;
@@ -1806,47 +1921,47 @@
     box-shadow: inset 0 calc(var(--fx-relevo) * -1) 0 var(--sz-action-step);
     color: #fff;
   }
-  .kz-cor__tinta > svg {
+  .kz-paleta__tinta > svg {
     width: calc(var(--fx-toque) * 0.5);
     height: calc(var(--fx-toque) * 0.5);
   }
-  .kz-cor:has(:checked) {
+  .kz-paleta:has(:checked) {
     background: var(--kz-acao-suave);
     box-shadow: 0 0 0 4px var(--sz-action);
   }
-  .kz-cor:has(:focus-visible) {
+  .kz-paleta:has(:focus-visible) {
     outline: 3px solid var(--sz-ink);
     outline-offset: 5px;
   }
-  .kz-cor:has(:disabled) {
+  .kz-paleta:has(:disabled) {
     opacity: 0.6;
     cursor: default;
   }
   /* Na Faísca, só a bola da cor. */
-  .kz-cores[data-bolas] {
+  .kz-paletas[data-bolas] {
     display: flex;
     flex-wrap: wrap;
     gap: calc(var(--fx-vao) * 0.6);
     padding: 7px;
   }
-  .kz-cores[data-bolas] > .kz-cor {
+  .kz-paletas[data-bolas] > .kz-paleta {
     padding: 0;
     border-radius: 50%;
     background: none;
     box-shadow: none;
   }
-  .kz-cores[data-bolas] .kz-cor__tinta {
+  .kz-paletas[data-bolas] .kz-paleta__tinta {
     width: calc(var(--fx-toque) * 1.2);
     height: calc(var(--fx-toque) * 1.2);
     border-radius: 50%;
     box-shadow: 0 var(--fx-relevo) 0 var(--sz-card-step);
   }
-  .kz-cores[data-bolas] > .kz-cor:has(:checked) .kz-cor__tinta {
+  .kz-paletas[data-bolas] > .kz-paleta:has(:checked) .kz-paleta__tinta {
     box-shadow:
       0 0 0 4px #fff,
       0 0 0 8px var(--sz-ink);
   }
-  .kz-cores[data-bolas] .kz-cor__nome {
+  .kz-paletas[data-bolas] .kz-paleta__nome {
     position: absolute;
     overflow: hidden;
     width: 1px;
@@ -2783,6 +2898,14 @@
     font-weight: 900;
     font-size: var(--fx-letra);
   }
+  .kz-linha > .kz-campo {
+    flex: 1 1 0%;
+    min-width: 0;
+  }
+  .kz-linha > .kz-campo ~ :is(.kz-ajuste, .kz-botao) {
+    flex: none;
+    align-self: flex-end;
+  }
   /* O botão ao lado da caixa não encolhe; no celular ele desce. */
   .kz-campo > .kz-linha > .kz-botao {
     flex: none;
@@ -2987,8 +3110,22 @@
   .kz-balao--largo .kz-balao__caixa {
     flex: 1;
   }
-  /* No celular o Zappy sobe e o balão fica com a largura toda. */
+  /* No celular quem fala fica pequeno ao lado, e a caixa pega o resto da linha. Só no celular muito
+     estreito a figura sobe. */
   @media (width < 40rem) {
+    .kz-balao:not(.kz-balao--cima) {
+      gap: 0.875rem;
+      width: 100%;
+    }
+    .kz-balao:not(.kz-balao--cima) > .kz-figura {
+      width: min(var(--fx-zappy), 3.75rem);
+      height: min(var(--fx-zappy), 3.75rem);
+    }
+    .kz-balao:not(.kz-balao--cima) > .kz-balao__caixa {
+      flex: 1;
+    }
+  }
+  @media (width < 22rem) {
     .kz-balao {
       flex-direction: column;
       align-items: stretch;
@@ -3050,6 +3187,14 @@
     justify-content: flex-end;
     gap: 1.125rem;
   }
+  /* As abas cabem inteiras na linha: quem divide é o título. */
+  .kz-cabecalho__lado:has(> .kz-abas) {
+    flex-shrink: 0;
+  }
+  /* A ação que só às vezes existe (os avisos da equipe) não deixa uma linha vazia no lugar. */
+  .kz-cabecalho__lado:empty {
+    display: none;
+  }
   .kz-cabecalho__numeros,
   .kz-cabecalho__apoios {
     flex: none;
@@ -3086,12 +3231,32 @@
       justify-content: flex-start;
     }
   }
-  /* No tablet, a ação da página ocupa o lugar dos números; com mais de uma, elas descem juntas. */
+  /* No tablet, a ação da página ocupa o lugar dos números. */
   @media (width < 64rem) {
     .kz-cabecalho:has(.kz-cabecalho__lado) .kz-cabecalho__numeros {
       display: none;
     }
-    .kz-cabecalho:has(.kz-cabecalho__lado > :nth-child(2)) {
+  }
+  /* No tablet, em pé ou deitado, mais de uma ação, o nome comprido e as abas descem. */
+  @media (width < 80rem) {
+    .kz-cabecalho:is([data-desce], :has(.kz-cabecalho__lado > :is(:nth-child(2), .kz-abas))) {
+      & > .kz-linha {
+        flex-wrap: wrap;
+      }
+      & .kz-cabecalho__centro {
+        flex-basis: 0;
+      }
+      & .kz-cabecalho__lado {
+        order: 1;
+        flex-basis: 100%;
+        justify-content: flex-start;
+      }
+    }
+  }
+  /* Com as letras maiores, as abas só cabem ao lado do título na tela larga. */
+  @media (width < 90rem) {
+    :is([data-band="explorador"], [data-band="construtor"], [data-band="inventor"])
+      .kz-cabecalho:has(.kz-cabecalho__lado > .kz-abas) {
       & > .kz-linha {
         flex-wrap: wrap;
       }
@@ -3182,6 +3347,22 @@
     gap: calc(var(--fx-icone) * 0.6);
     padding-inline: calc(var(--fx-toque) + 4px);
     text-wrap: balance;
+  }
+  /* No celular, com símbolo e Ouvir, a pergunta fica na linha de baixo com a largura toda. */
+  @media (width < 30rem) {
+    .kz-janela__titulo:has(> :first-child:not(.kz-secao)):has(> .kz-ouvir) {
+      flex-wrap: wrap;
+      justify-content: center;
+      padding-inline: 0;
+    }
+    .kz-janela__miolo[data-alinhado="esquerda"]
+      .kz-janela__titulo:has(> :first-child:not(.kz-secao)):has(> .kz-ouvir) {
+      justify-content: start;
+    }
+    .kz-janela__titulo:has(> :first-child:not(.kz-secao)):has(> .kz-ouvir) > .kz-secao {
+      flex: 1 0 100%;
+      order: 1;
+    }
   }
   /* Com a figura em cima, o X já não está na linha do título. */
   .kz-janela__miolo > * + .kz-janela__titulo {
@@ -3681,6 +3862,12 @@
   }
   :is([data-band="faisca"], [data-band="explorador"]) .kz-resposta__porque {
     display: none;
+  }
+  @media (width < 40rem) {
+    .kz-resposta > :is(.kz-botao, .kz-acoes),
+    .kz-resposta > .kz-acoes > .kz-botao {
+      flex: 1 1 100%;
+    }
   }
 
   /* ── Barra do mapa e do jogo ── */
@@ -4422,6 +4609,19 @@
   .kz-editor .kz-ouvir--apoios > svg {
     width: calc(var(--fx-toque) * 0.46);
     height: calc(var(--fx-toque) * 0.46);
+  }
+  /* No Realizador, com lugar, a palavra fica ao lado do desenho, como nos outros botões da barra. */
+  @container kz-editor (width >= 80rem) {
+    [data-palavras] > .kz-editor .kz-ouvir--apoios {
+      gap: 0.45em;
+      width: auto;
+      padding: 0 0.8em;
+      font-size: calc(var(--fx-letra) * 0.92);
+    }
+    [data-palavras] > .kz-editor .kz-ouvir--apoios > svg {
+      width: var(--fx-icone);
+      height: var(--fx-icone);
+    }
   }
   /*
    * Tablet: saem o lápis (o nome continua tocável) e a palavra dos botões compridos, que fica no nome
@@ -5741,7 +5941,32 @@
   .kz-painel__alto > :last-child {
     margin-inline-start: auto;
   }
+  /* ── A mesma criação em duas versões, lado a lado na janela ── */
+  .kz-duas-versoes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+    gap: calc(var(--fx-vao) * 0.8);
+    width: 100%;
+  }
+  .kz-duas-versoes > section {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    min-width: 0;
+    padding: 0.875rem;
+    border-radius: var(--fx-raio-carta);
+    background: var(--sz-ground);
+    text-align: start;
+  }
+  .kz-duas-versoes .kz-foto {
+    background: var(--sz-card);
+  }
+  .kz-duas-versoes .kz-botao {
+    margin-top: auto;
+  }
   .kz-painel__pe {
+    display: grid;
+    gap: calc(var(--fx-vao) * 0.6);
     margin-top: auto;
   }
   .kz-opcoes {
@@ -5868,6 +6093,94 @@
   .kz-lugar-do-painel > .kz-painel {
     align-self: stretch;
   }
+  /* No fim da coluna da direita, embaixo do que a ferramenta tem nela. */
+  .kz-zappy-da-ferramenta {
+    --fx-zappy: 4.5rem;
+    margin-top: auto;
+  }
+  .kz-zappy-da-ferramenta :is(.kz-balao, .kz-balao__caixa) {
+    box-sizing: border-box;
+    width: 100%;
+  }
+  .kz-zappy-da-ferramenta .kz-balao__caixa {
+    flex-wrap: wrap;
+    font-size: var(--fx-texto);
+  }
+  /* Nenhuma palavra quebra no meio: se não couber ao lado, o Ouvir desce. */
+  .kz-zappy-da-ferramenta .kz-balao__texto {
+    flex: 1 1 min-content;
+    min-width: min-content;
+  }
+  .kz-rodape-da-ferramenta {
+    --fx-toque: 2.75rem;
+    --fx-ouvir: 2.75rem;
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 0.625rem;
+    padding: 0.375rem 1rem 0.5rem;
+    background: var(--sz-card);
+    box-shadow: 0 -2px 0 var(--sz-line);
+    font-size: 0.875rem;
+    font-weight: 800;
+  }
+  .kz-rodape-da-ferramenta > p {
+    min-width: 0;
+    margin: 0;
+  }
+  .kz-rodape-da-ferramenta > .kz-botao {
+    font-size: 0.875rem;
+  }
+  .kz-rodape-da-ferramenta > :is(.kz-rodape-da-ferramenta__teclas, .kz-botao:last-child) {
+    flex: none;
+    margin-inline-start: auto;
+  }
+  .kz-rodape-da-ferramenta > .kz-rodape-da-ferramenta__teclas + .kz-botao {
+    margin-inline-start: 0;
+  }
+  .kz-rodape-da-ferramenta__teclas {
+    display: flex;
+    gap: 0.875rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    color: var(--sz-ink-muted);
+    white-space: nowrap;
+  }
+  .kz-rodape-da-ferramenta__teclas > li > kbd {
+    display: inline-grid;
+    min-width: 1.375rem;
+    place-items: center;
+    padding: 0.125rem 0.3125rem;
+    border-radius: 0.375rem;
+    background: var(--sz-ground);
+    color: var(--sz-ink);
+    font: 900 0.75rem / 1.2 inherit;
+    font-family: inherit;
+  }
+  /* Em tela estreita não há teclado à mão, e o espaço é da dica. */
+  @media (width < 64rem) {
+    .kz-rodape-da-ferramenta__teclas {
+      display: none;
+    }
+  }
+  @media (width < 40rem) {
+    .kz-rodape-da-ferramenta__teclas + .kz-botao {
+      display: none;
+    }
+  }
+  /* No celular, "Carinhas" e "Pronto!" ficam largos, perto do trabalho. */
+  .kz-lugar-do-fim {
+    display: flex;
+    gap: calc(var(--fx-vao) * 0.5);
+    padding: calc(var(--fx-vao) * 0.3) calc(var(--fx-vao) * 0.5) calc(var(--fx-vao) * 0.5);
+  }
+  .kz-lugar-do-fim:empty {
+    display: none;
+  }
+  .kz-lugar-do-fim > .kz-botao {
+    flex: 1 1 auto;
+  }
   /* No celular o painel sobe de baixo, e o trabalho continua à vista na metade de cima. */
   @media (width < 40rem) {
     .kz-lugar-do-painel > .kz-painel {
@@ -5878,6 +6191,520 @@
       max-height: 56dvh;
       border-radius: var(--fx-raio-carta) var(--fx-raio-carta) 0 0;
       box-shadow: 0 -2px 0 var(--sz-line);
+    }
+  }
+
+  /* ── A ferramenta com uma criação aberta: a mesma tela no Pinta e no Molda ── */
+  .kz-ferramenta {
+    --kz-trilho: 6.75rem;
+    --kz-coluna: 20.5rem;
+    --kz-papel:
+      0 0 0 var(--fx-contorno) var(--sz-line),
+      0 var(--fx-relevo) 0 var(--fx-contorno) var(--sz-card-step);
+    --kz-marcado:
+      0 0 0 calc(var(--fx-contorno) + 1px) var(--sz-action),
+      0 var(--fx-relevo) 0 calc(var(--fx-contorno) + 1px) var(--sz-action-step);
+    container: kz-ferramenta / inline-size;
+    display: flex;
+    flex: 1 1 0%;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+    background: var(--sz-ground);
+    color: var(--sz-ink);
+  }
+  .kz-ferramenta__mesa {
+    position: relative;
+    display: flex;
+    flex: 1 1 0%;
+    min-width: 0;
+    min-height: 0;
+  }
+  .kz-instrumentos {
+    --kz-lado: var(--fx-ladrilho);
+    box-sizing: border-box;
+    display: grid;
+    flex: none;
+    grid-auto-rows: max-content;
+    align-content: start;
+    gap: calc(var(--fx-relevo) + var(--fx-vao) * 0.3) 0.6875rem;
+    width: var(--kz-trilho);
+    padding: calc(var(--fx-vao) * 0.6) 0.75rem 1.5rem;
+    overflow-y: auto;
+    background: var(--sz-card);
+    box-shadow: 2px 0 0 var(--sz-line);
+    scrollbar-width: none;
+  }
+  .kz-instrumentos[data-colunas="2"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 11.5rem;
+  }
+  .kz-instrumentos[data-colunas="3"] {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    width: 15.75rem;
+  }
+  .kz-instrumento {
+    position: relative;
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25rem;
+    min-width: 0;
+    min-height: max(2.75rem, var(--fx-toque));
+    padding: calc(var(--fx-vao) * 0.28) 3px;
+    border: 0;
+    border-radius: var(--fx-raio);
+    background: var(--sz-card);
+    box-shadow: var(--kz-papel);
+    color: var(--sz-ink);
+    font-family: inherit;
+    font-weight: 900;
+    font-size: max(0.875rem, calc(var(--fx-apoio) * 0.92));
+    line-height: 1.1;
+    text-align: center;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .kz-instrumento[aria-pressed="true"] {
+    background: var(--kz-acao-suave);
+    box-shadow: var(--kz-marcado);
+  }
+  .kz-instrumento:is(:disabled, [aria-disabled="true"]) {
+    opacity: 0.45;
+    cursor: default;
+  }
+  :is(.kz-instrumento, .kz-cor, .kz-ajuste):focus-visible {
+    outline: 3px solid var(--sz-ink);
+    outline-offset: 4px;
+  }
+  .kz-instrumento__tecla {
+    position: absolute;
+    top: 4px;
+    right: 6px;
+    min-width: 1.125rem;
+    padding: 0 3px;
+    border-radius: 0.375rem;
+    background: var(--sz-ground);
+    color: var(--sz-ink-muted);
+    font-family: inherit;
+    font-weight: 900;
+    font-size: 0.75rem;
+    line-height: 1.125rem;
+  }
+  .kz-instrumento__novo {
+    position: absolute;
+    top: 6px;
+    left: 6px;
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background: var(--sz-action);
+  }
+  .kz-lado-da-ferramenta {
+    box-sizing: border-box;
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    gap: calc(var(--fx-vao) * 0.75);
+    width: min(var(--kz-coluna), 34cqw);
+    padding: calc(var(--fx-vao) * 0.7) calc(var(--fx-vao) * 0.75);
+    overflow-y: auto;
+    background: var(--sz-card);
+    box-shadow: -2px 0 0 var(--sz-line);
+  }
+  .kz-lado-da-ferramenta > * {
+    flex-shrink: 0;
+  }
+  .kz-ferramenta__mesa:has(> .kz-lugar-do-painel > *) > .kz-lado-da-ferramenta {
+    display: none;
+  }
+  .kz-cores {
+    display: grid;
+    grid-template-columns: repeat(var(--kz-colunas, 6), minmax(0, 1fr));
+    justify-items: center;
+    gap: 0.6875rem 0.375rem;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  .kz-cores > legend {
+    margin-bottom: calc(var(--fx-vao) * 0.4);
+    padding: 0;
+    font-weight: 900;
+    font-size: calc(var(--fx-texto) * 1.08);
+    line-height: 1.2;
+  }
+  .kz-cor {
+    position: relative;
+    width: calc(var(--fx-ouvir) * 0.84);
+    height: calc(var(--fx-ouvir) * 0.84);
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    box-shadow: inset 0 0 0 2px rgb(15 26 51 / 0.19);
+    cursor: pointer;
+  }
+  /* A bolinha é menor que o dedo; o toque, não. */
+  .kz-cor::after {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: max(100%, 2.75rem);
+    height: max(100%, 2.75rem);
+    border-radius: 50%;
+    content: "";
+    translate: -50% -50%;
+  }
+  .kz-cor[aria-pressed="true"] {
+    box-shadow:
+      0 0 0 3px var(--sz-card),
+      0 0 0 6px var(--sz-ink);
+  }
+  .kz-cor:disabled {
+    opacity: 0.45;
+    cursor: default;
+  }
+  .kz-nome-do-pedaco,
+  .kz-pedaco > details > summary {
+    margin: 0;
+    color: var(--sz-ink);
+    font-weight: 900;
+    font-size: var(--fx-letra);
+    line-height: 1.25;
+  }
+  .kz-pedaco,
+  .kz-pedaco__dentro {
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--fx-vao) * 0.5);
+    min-width: 0;
+  }
+  .kz-pedaco--abre {
+    flex: none;
+    margin-inline: calc(var(--fx-vao) * -0.75);
+    padding-inline: calc(var(--fx-vao) * 0.75);
+    border-top: 2px solid var(--sz-line);
+  }
+  /* Um embaixo do outro, o risco de cima já separa. */
+  .kz-lado-da-ferramenta > .kz-pedaco--abre {
+    margin-top: calc(var(--fx-vao) * -0.5);
+  }
+  .kz-pedaco > details > summary {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    border-radius: var(--fx-raio);
+    list-style: none;
+    cursor: pointer;
+  }
+  .kz-pedaco > details > summary::-webkit-details-marker {
+    display: none;
+  }
+  .kz-pedaco > details > summary:focus-visible {
+    outline: 3px solid var(--sz-ink);
+    outline-offset: 2px;
+  }
+  .kz-pedaco > details > summary > b {
+    flex: 1;
+    min-width: 0;
+  }
+  .kz-pedaco > details > summary > svg {
+    width: var(--fx-icone);
+    height: var(--fx-icone);
+    flex: none;
+  }
+  .kz-pedaco > details[open] > summary > svg {
+    rotate: 180deg;
+  }
+  .kz-pedaco__dentro {
+    padding-bottom: calc(var(--fx-vao) * 0.5);
+  }
+  .kz-ajustes {
+    display: grid;
+    gap: calc(var(--fx-relevo) + var(--fx-vao) * 0.25) 0.5rem;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  .kz-ajustes[data-colunas="2"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .kz-ajustes[data-colunas="3"] {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .kz-ajustes[data-colunas="4"] {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .kz-ajustes[data-colunas="linha"] {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: calc(var(--fx-relevo) + 0.25rem) 0.5rem;
+  }
+  .kz-ajustes > legend {
+    margin-bottom: 0.375rem;
+    padding: 0;
+    color: var(--sz-ink-muted);
+    font-weight: 800;
+    font-size: var(--fx-apoio);
+    line-height: 1.3;
+  }
+  .kz-ajuste {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45em;
+    min-width: max(2.75rem, var(--fx-ouvir));
+    min-height: max(2.75rem, var(--fx-ouvir));
+    padding: 0.25rem 0.7em;
+    border: 0;
+    border-radius: calc(var(--fx-raio) * 0.9);
+    background: var(--sz-card);
+    box-shadow:
+      0 0 0 var(--fx-contorno) var(--sz-line),
+      0 var(--fx-relevo) 0 var(--fx-contorno) var(--sz-card-step);
+    color: var(--sz-ink);
+    font-family: inherit;
+    font-weight: 900;
+    font-size: max(0.875rem, calc(var(--fx-letra) * 0.86));
+    line-height: 1.1;
+    text-align: center;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  /* No fim da coluna dos instrumentos (a Grade, o Espelho): a palavra cabe ao lado do desenho. */
+  .kz-instrumentos .kz-ajuste {
+    gap: 0.3125rem;
+    padding-inline: 0.25rem;
+  }
+  .kz-ajuste > svg {
+    flex: none;
+    width: 1.35em;
+    height: 1.35em;
+  }
+  .kz-ajuste--so-desenho {
+    width: var(--fx-toque);
+    height: var(--fx-toque);
+    padding: 0;
+  }
+  .kz-ajuste--so-desenho > svg {
+    width: 48%;
+    height: 48%;
+  }
+  .kz-ajuste--embaixo {
+    flex-direction: column;
+    gap: 0.1875rem;
+    min-height: max(3.25rem, var(--fx-toque));
+    padding: 0.375rem 0.375rem;
+    font-size: max(0.875rem, calc(var(--fx-apoio) * 0.95));
+  }
+  .kz-ajuste--embaixo > svg {
+    width: 1.75em;
+    height: 1.75em;
+  }
+  .kz-ajuste--tirar {
+    color: var(--kz-vermelho);
+  }
+  .kz-ajuste:is([aria-pressed="true"], [aria-expanded="true"]) {
+    background: var(--kz-acao-suave);
+    box-shadow:
+      0 0 0 calc(var(--fx-contorno) + 1px) var(--sz-action),
+      0 var(--fx-relevo) 0 calc(var(--fx-contorno) + 1px) var(--sz-action-step);
+  }
+  .kz-ajuste:is(:disabled, [aria-disabled="true"]) {
+    opacity: 0.45;
+    cursor: default;
+  }
+  :is(.kz-lado-da-ferramenta, .kz-painel) .kz-ajustes[data-colunas="linha"] > .kz-ajuste {
+    flex: 1 1 auto;
+  }
+  .kz-ajustes[data-juntos] {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+    padding: 0.25rem;
+    border-radius: calc(var(--fx-raio) * 0.9 + 0.25rem);
+    background: var(--sz-card);
+    box-shadow:
+      0 0 0 var(--fx-contorno) var(--sz-line),
+      0 var(--fx-relevo) 0 var(--fx-contorno) var(--sz-card-step);
+  }
+  .kz-ajustes[data-juntos] > .kz-ajuste {
+    background: transparent;
+    box-shadow: none;
+  }
+  .kz-ajustes[data-juntos] > .kz-ajuste[aria-pressed="true"] {
+    background: var(--sz-action);
+    color: #fff;
+  }
+  /* Janela baixa (o tablet deitado): os instrumentos ficam mais juntos e continuam todos à vista. */
+  @media (height < 46rem) {
+    .kz-instrumentos {
+      --kz-lado: min(var(--fx-ladrilho), 1.875rem);
+      gap: calc(var(--fx-relevo) + 0.3125rem) 0.5rem;
+      padding-block: 0.625rem 1rem;
+    }
+    .kz-instrumento {
+      gap: 1px;
+      min-height: 2.75rem;
+      padding-block: 0.25rem;
+    }
+  }
+  /* Muitos instrumentos numa janela que não é alta: dois a dois, para nenhum ficar escondido. */
+  @media (height < 54rem) {
+    @container kz-ferramenta (width >= 40rem) {
+      .kz-instrumentos[data-colunas="1"]:has(
+          > :nth-child(9),
+          > :nth-child(8):not(.kz-instrumento)
+        ) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        width: 12.75rem;
+      }
+      .kz-instrumentos[data-colunas="1"]:has(> :nth-child(9), > :nth-child(8):not(.kz-instrumento))
+        > :not(.kz-instrumento) {
+        grid-column: 1 / -1;
+      }
+    }
+  }
+  /* O tablet em pé: a coluna da direita desce para baixo do trabalho. */
+  @container kz-ferramenta (width < 56rem) {
+    .kz-ferramenta__mesa {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      grid-template-rows: minmax(0, 1fr) auto;
+    }
+    .kz-instrumentos {
+      grid-row: 1 / -1;
+    }
+    .kz-lado-da-ferramenta {
+      grid-column: 2;
+      width: auto;
+      max-height: 36dvh;
+      box-shadow: 0 -2px 0 var(--sz-line);
+    }
+  }
+  /* O celular: a mesa rola inteira, com os instrumentos sempre à vista. */
+  @container kz-ferramenta (width < 40rem) {
+    .kz-ferramenta__mesa {
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+    }
+    .kz-ferramenta__mesa > * {
+      flex: none;
+    }
+    .kz-instrumentos.kz-instrumentos {
+      --kz-lado: min(var(--fx-ladrilho), 2.125rem);
+      position: sticky;
+      bottom: 0;
+      z-index: 4;
+      display: flex;
+      gap: 0.5rem;
+      width: auto;
+      margin-top: auto;
+      padding: 0.5rem 0.5rem 0.75rem;
+      overflow-x: auto;
+      box-shadow: 0 -2px 0 var(--sz-line);
+      order: 1;
+    }
+    .kz-instrumentos > :is(p, h2, h3) {
+      display: none;
+    }
+    .kz-instrumento {
+      flex: 1 0 3.5rem;
+      min-width: 3.5rem;
+      min-height: 4rem;
+      padding: 0.25rem 1px;
+      box-shadow: none;
+      font-size: 0.8125rem;
+    }
+    .kz-instrumento[aria-pressed="true"] {
+      box-shadow: inset 0 0 0 3px var(--sz-action);
+    }
+    .kz-instrumento__tecla {
+      display: none;
+    }
+    .kz-lado-da-ferramenta {
+      max-height: none;
+      padding: 0.5rem 1rem 1rem;
+      overflow: visible;
+      background: var(--sz-ground);
+      box-shadow: none;
+    }
+    .kz-cores {
+      gap: 0.5rem;
+    }
+    .kz-cores > legend {
+      display: none;
+    }
+    .kz-cor {
+      width: 2.75rem;
+      height: 2.75rem;
+    }
+  }
+  [data-band="explorador"] .kz-ferramenta {
+    --kz-trilho: 7.625rem;
+  }
+  [data-band="construtor"] .kz-ferramenta {
+    --kz-trilho: 7.125rem;
+  }
+  /* A Faísca tem poucas cores, e cada uma é grande. */
+  [data-band="faisca"] {
+    .kz-ferramenta {
+      --kz-trilho: 8.25rem;
+      --kz-coluna: 17rem;
+    }
+    .kz-cores {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.875rem;
+    }
+    .kz-cor {
+      width: 4.125rem;
+      height: 4.125rem;
+    }
+    @container kz-ferramenta (width < 56rem) {
+      .kz-cores {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+      }
+    }
+    /* No celular os instrumentos dela ficam em cima do trabalho, grandes, em duas linhas. */
+    @container kz-ferramenta (width < 40rem) {
+      .kz-cores {
+        gap: 0.5rem;
+      }
+      .kz-cor {
+        width: 2.75rem;
+        height: 2.75rem;
+      }
+      .kz-ferramenta__mesa > .kz-lugar-do-fim {
+        padding-top: 0.75rem;
+        background: var(--sz-card);
+        order: -2;
+      }
+      .kz-instrumentos.kz-instrumentos {
+        position: static;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0.75rem 0.5rem;
+        margin: 0;
+        padding: 0.5rem 0.75rem 1rem;
+        box-shadow: 0 2px 0 var(--sz-line);
+        order: -1;
+      }
+      .kz-instrumento {
+        min-height: 5rem;
+        box-shadow: var(--kz-papel);
+        font-size: 1rem;
+      }
+      .kz-instrumento[aria-pressed="true"] {
+        box-shadow: var(--kz-marcado);
+      }
     }
   }
 
@@ -6025,8 +6852,22 @@
     line-height: 1.625rem;
     text-align: center;
   }
-  [data-band="faisca"] .kz-parada__numero {
-    display: none;
+  .kz-parada__falta {
+    position: absolute;
+    top: -6px;
+    right: -8px;
+    display: grid;
+    place-items: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: 999px;
+    background: var(--kz-amarelo);
+    box-shadow: 0 0 0 2px #fff;
+    color: var(--sz-ink);
+  }
+  .kz-parada__falta > svg {
+    width: 1rem;
+    height: 1rem;
   }
   .kz-parada__nome,
   .kz-parada__estrelas {
@@ -6036,17 +6877,233 @@
   .kz-parada__nome {
     max-width: calc(var(--fx-parada) * 2.1);
     margin-top: 0.5rem;
-    padding: 0.2em 0.75em;
+    padding: 3px 0.75rem;
     border-radius: 1em;
     font-weight: 900;
     font-size: var(--fx-apoio);
-    line-height: 1.2;
+    line-height: 1.25;
+    text-align: center;
     text-wrap: balance;
   }
   .kz-parada__estrelas {
     --kz-estrela-lado: 1.0625rem;
     padding: 2px 8px;
     line-height: 0;
+  }
+  /* As três rodadas com nome (Computação, do Inventor em diante). */
+  .kz-parada__rodadas {
+    --kz-estrela-lado: 1.0625rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 7px 12px 7px 9px;
+    border-radius: 0.875rem;
+    background: #fff;
+    font-weight: 700;
+    font-size: var(--fx-apoio);
+    line-height: 1.25;
+    text-align: start;
+    white-space: nowrap;
+  }
+  .kz-parada__rodadas > span {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  /* Faísca: bola grande, o número à direita, as estrelas e o nome soltos em cima da ilha. */
+  [data-band="faisca"] .kz-parada__bola {
+    box-shadow:
+      0 calc(var(--fx-parada) * 0.09) 0 var(--kz-degrau, rgb(0 0 0 / 0.3)),
+      0 0 0 calc(var(--fx-parada) * 0.06) #fff;
+  }
+  [data-band="faisca"] .kz-parada__bola > svg {
+    width: 54%;
+    height: 54%;
+  }
+  [data-band="faisca"] .kz-parada[data-agora="true"] .kz-parada__bola {
+    box-shadow:
+      0 calc(var(--fx-parada) * 0.09) 0 var(--kz-degrau, rgb(0 0 0 / 0.3)),
+      0 0 0 calc(var(--fx-parada) * 0.06) #fff,
+      0 0 0 calc(var(--fx-parada) * 0.13) var(--kz-amarelo);
+  }
+  [data-band="faisca"] .kz-parada__numero {
+    top: calc(var(--fx-parada) * -0.1);
+    right: calc(var(--fx-parada) * -0.12);
+    left: auto;
+    display: grid;
+    place-items: center;
+    min-width: calc(var(--fx-parada) * 0.38);
+    height: calc(var(--fx-parada) * 0.38);
+    padding: 0;
+    box-shadow: 0 3px 0 rgb(15 26 51 / 0.24);
+    font-weight: 800;
+    font-size: calc(var(--fx-parada) * 0.23);
+    font-family: var(--font-display, "Baloo 2", sans-serif);
+    line-height: 1;
+  }
+  [data-band="faisca"] .kz-parada__estrelas {
+    --kz-estrela-lado: calc(var(--kz-letra-da-parada, var(--fx-cartao)) * 1.12);
+    order: 1;
+    margin-top: calc(var(--fx-parada) * 0.12);
+    padding: 0;
+    background: none;
+  }
+  [data-band="faisca"] .kz-parada__nome {
+    order: 2;
+    margin: 0;
+    padding: 0;
+    background: none;
+    font-weight: 800;
+    font-size: var(--kz-letra-da-parada, var(--fx-cartao));
+    font-family: var(--font-display, "Baloo 2", sans-serif);
+    line-height: 1.08;
+    text-shadow:
+      0 0 3px #fff,
+      0 0 3px #fff,
+      0 0 5px #fff,
+      0 0 6px #fff;
+  }
+  /* ── O mapa das bibliotecas ── */
+  /* O mar, na cor de cada matéria. */
+  .kz-mar {
+    background: linear-gradient(175deg, #ceeefd 0%, #aae3f6 55%, #92daef 100%);
+  }
+  .kz-mar[data-materia="financas"]:not([data-band="faisca"], [data-band="faisca"] *) {
+    background: linear-gradient(175deg, #d5f5ee 0%, #aee8dd 55%, #93dccf 100%);
+  }
+  .kz-mar[data-materia="computacao"]:not([data-band="faisca"], [data-band="faisca"] *) {
+    background: linear-gradient(175deg, #e0e6ff 0%, #c3d0fb 55%, #aebff6 100%);
+  }
+  .kz-mapa {
+    position: relative;
+  }
+  .kz-mapa__arte {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .kz-mapa__paradas {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .kz-mapa__paradas > li {
+    position: absolute;
+    display: flex;
+    justify-content: center;
+    pointer-events: none;
+  }
+  .kz-mapa__paradas > li > * {
+    max-width: 100%;
+    pointer-events: auto;
+  }
+  .kz-mapa__paradas > li[data-apagada] {
+    opacity: 0.55;
+  }
+  .kz-mapa__paradas > .kz-mapa__fim {
+    transform: translateX(-50%);
+  }
+  .kz-mapa__placa {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    width: max-content;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--sz-ink);
+    font: inherit;
+    transform: translateY(-50%);
+  }
+  .kz-mapa__placa[data-no-meio] {
+    transform: translate(-50%, -50%);
+  }
+  .kz-mapa__placa--abre {
+    gap: 0.4rem;
+    min-height: 3.5rem;
+    cursor: pointer;
+  }
+  .kz-mapa__placa--abre > svg {
+    flex: none;
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+  .kz-mapa__zappy {
+    position: absolute;
+    pointer-events: none;
+  }
+  .kz-placa-do-lugar {
+    display: block;
+    min-width: 0;
+    padding: 6px 14px 7px;
+    border-radius: calc(var(--fx-raio) * 0.8);
+    background: var(--kz-cor);
+    box-shadow:
+      0 0 0 3px #fff,
+      0 5px 0 3px rgb(15 26 51 / 0.16);
+    color: #fff;
+    font-weight: 700;
+    text-align: center;
+  }
+  .kz-placa-do-lugar > .kz-nome {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    color: inherit;
+    font-size: var(--fx-cartao);
+  }
+  .kz-placa-do-lugar[data-pequena] > .kz-nome {
+    font-size: max(1rem, calc(var(--fx-cartao) * 0.8));
+  }
+  .kz-placa-do-lugar > .kz-nome > svg {
+    flex: none;
+    width: 1.125rem;
+    height: 1.125rem;
+  }
+  .kz-placa-do-lugar > span {
+    display: block;
+    font-size: var(--fx-apoio);
+    line-height: 1.25;
+  }
+  .kz-placa-do-lugar > .kz-placa-do-lugar__barra {
+    display: none;
+    height: 7px;
+    margin: 5px 0 2px;
+    border-radius: 999px;
+    background: rgb(255 255 255 / 0.34);
+  }
+  :is([data-band="visionario"], [data-band="realizador"])
+    .kz-placa-do-lugar
+    > .kz-placa-do-lugar__barra {
+    display: block;
+  }
+  .kz-placa-do-lugar__barra > i {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--kz-amarelo);
+  }
+  /* Na Faísca o nome das ilhas fica embaixo do mapa. */
+  .kz-mapa__legenda {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.625rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .kz-mapa__legenda > li {
+    display: flex;
+    align-items: center;
+    min-height: 2.625rem;
+    padding: 0 1.1rem;
+    border-radius: 999px;
+    background: var(--kz-cor);
+    color: #fff;
+    font-weight: 900;
+    font-size: var(--fx-apoio);
   }
   .kz-convite {
     display: flex;
@@ -6832,6 +7889,348 @@
   [aria-checked="true"] > .kz-chave::after {
     right: 5px;
     left: auto;
+  }
+
+  /* ── A tela do jogo das bibliotecas: barra, fala, palco e pé ── */
+  .kz-jogo {
+    container: kz-jogo / inline-size;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-height: 100%;
+    background: var(--sz-ground);
+    color: var(--sz-ink);
+  }
+  .kz-jogo > .kz-barra {
+    position: relative;
+    z-index: 1;
+  }
+  .kz-jogo__corpo {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: calc(var(--fx-vao) * 0.6);
+    min-width: 0;
+    padding: calc(var(--fx-vao) * 0.6) calc(var(--fx-vao) * 0.8);
+  }
+  .kz-jogo__na-barra {
+    display: contents;
+  }
+  .kz-jogo__no-pe {
+    display: none;
+  }
+  .kz-barra__meio {
+    display: flex;
+    flex: 1;
+    justify-content: center;
+    min-width: 0;
+  }
+  .kz-barra__acoes {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: calc(var(--fx-vao) * 0.35);
+  }
+
+  .kz-rodadas {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.625rem;
+  }
+  .kz-rodadas__qual {
+    font-weight: 900;
+    font-size: var(--fx-apoio);
+    white-space: nowrap;
+  }
+  :is([data-band="faisca"], [data-band="explorador"]) .kz-rodadas__qual {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .kz-rodadas__fila {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    min-height: calc(var(--fx-toque) * 0.8);
+    padding: 3px;
+    border-radius: 999px;
+    background: var(--sz-ground);
+  }
+  .kz-rodadas__fila > .kz-estrelas {
+    padding-inline: calc(var(--fx-toque) * 0.22);
+  }
+  .kz-rodadas__uma {
+    display: grid;
+    width: max(2.75rem, calc(var(--fx-toque) * 0.78));
+    height: max(2.75rem, calc(var(--fx-toque) * 0.78));
+    padding: 0;
+    place-items: center;
+    border: 0;
+    border-radius: 999px;
+    background: none;
+    color: inherit;
+    font: inherit;
+    font-size: var(--fx-apoio);
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .kz-rodadas__uma[aria-current] {
+    background: var(--sz-card);
+    box-shadow: inset 0 0 0 3px var(--sz-action);
+  }
+  .kz-rodadas__uma:disabled {
+    cursor: default;
+  }
+
+  .kz-palco {
+    position: relative;
+    display: flex;
+    flex: 1;
+    min-width: 0;
+    min-height: 22.5rem;
+    overflow: hidden;
+  }
+  .kz-palco__lugar,
+  .kz-palco__fundo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+  .kz-palco__frente {
+    position: relative;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    justify-content: center;
+    gap: calc(var(--fx-vao) * 0.7);
+    min-width: 0;
+    padding: calc(var(--fx-vao) * 0.9);
+  }
+  .kz-palco__frente[data-solto] {
+    padding: 0;
+  }
+
+  .kz-pe-do-jogo {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: calc(var(--fx-vao) * 0.5);
+    padding: calc(var(--fx-vao) * 0.5) calc(var(--fx-vao) * 0.8);
+    background: var(--sz-card);
+    box-shadow: 0 -2px 0 var(--sz-line);
+  }
+  .kz-pe-do-jogo__acao {
+    display: flex;
+    gap: calc(var(--fx-vao) * 0.5);
+    margin-inline-start: auto;
+  }
+
+  @container kz-jogo (width < 56.25rem) {
+    .kz-jogo__na-barra {
+      display: none;
+    }
+    .kz-jogo__no-pe {
+      display: contents;
+    }
+    .kz-jogo__no-pe > * {
+      order: 1;
+    }
+    .kz-pe-do-jogo__acao {
+      order: 2;
+    }
+    .kz-barra--do-jogo .kz-placa__faixa {
+      display: none;
+    }
+  }
+  /* No celular as rodadas descem para baixo da barra e o pé vira uma grade de dois. */
+  @container kz-jogo (width < 40rem) {
+    .kz-jogo > .kz-barra,
+    .kz-jogo__corpo,
+    .kz-pe-do-jogo {
+      padding-inline: 0.875rem;
+    }
+    .kz-barra--do-jogo {
+      flex-wrap: wrap;
+    }
+    .kz-barra--do-jogo > .kz-placa {
+      flex: 0 1 auto;
+      max-width: calc(100% - 2 * var(--fx-toque) - var(--fx-vao));
+    }
+    .kz-barra--do-jogo .kz-placa__lugar {
+      display: none;
+    }
+    .kz-barra__acoes {
+      margin-inline-start: auto;
+    }
+    .kz-barra__meio {
+      flex: 1 1 100%;
+      order: 1;
+    }
+    .kz-barra__meio:empty {
+      display: none;
+    }
+    .kz-palco__frente:not([data-solto]) {
+      padding: calc(var(--fx-vao) * 0.5);
+    }
+    .kz-pe-do-jogo {
+      gap: 0.75rem;
+    }
+    .kz-pe-do-jogo > .kz-botao,
+    .kz-jogo__no-pe > .kz-botao,
+    .kz-pe-do-jogo__acao {
+      flex: 1 1 calc(50% - 0.375rem);
+      min-width: 0;
+    }
+    .kz-jogo__no-pe > :first-child {
+      order: 0;
+    }
+    .kz-pe-do-jogo__acao > .kz-botao {
+      flex: 1;
+    }
+  }
+
+  [data-band="faisca"] .kz-jogo__adulto {
+    width: var(--fx-toque);
+    height: var(--fx-toque);
+    padding: 0;
+    border-radius: var(--fx-raio);
+  }
+  [data-band="faisca"] .kz-jogo__adulto > span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  @container kz-jogo (width < 40rem) {
+    .kz-jogo__adulto {
+      width: var(--fx-toque);
+      height: var(--fx-toque);
+      padding: 0;
+      border-radius: var(--fx-raio);
+    }
+    .kz-jogo__adulto > span {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+  }
+
+  /* ── O alto do mapa: o convite, os níveis e o que a biblioteca tem a mais ── */
+  .kz-conta-do-mapa,
+  .kz-conta-do-mapa > b {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
+    font-weight: 900;
+    font-size: var(--fx-texto);
+    white-space: nowrap;
+  }
+  .kz-conta-do-mapa {
+    gap: calc(var(--fx-vao) * 0.8);
+  }
+  .kz-conta-do-mapa > .kz-conta-do-mapa__materia {
+    display: none;
+  }
+  .kz-conta-do-mapa__final {
+    display: flex;
+    color: var(--kz-laranja);
+  }
+  .kz-conta-do-mapa__final > svg {
+    width: var(--fx-icone);
+    height: var(--fx-icone);
+  }
+  .kz-alto-do-mapa {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--fx-vao) * 0.6);
+    padding: calc(var(--fx-vao) * 0.8) var(--fx-margem) 0;
+  }
+  .kz-alto-do-mapa > div {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: calc(var(--fx-icone) * 0.6);
+  }
+  .kz-alto-do-mapa__niveis {
+    margin-inline-start: auto;
+  }
+  .kz-jogo > .kz-mapa {
+    align-self: center;
+  }
+  .kz-pe-do-mapa {
+    display: flex;
+    justify-content: center;
+    padding: 0 1rem calc(var(--fx-margem) * 1.1);
+  }
+  @container kz-jogo (width < 56.25rem) {
+    .kz-alto-do-mapa {
+      padding-inline: 1.5rem;
+    }
+  }
+  @container kz-jogo (width < 40rem) {
+    .kz-conta-do-mapa > .kz-conta-do-mapa__materia {
+      display: inline;
+    }
+    .kz-alto-do-mapa {
+      gap: 0.75rem;
+      padding: 0.875rem 1rem 0;
+    }
+    .kz-alto-do-mapa > div {
+      gap: 0.75rem;
+    }
+    .kz-alto-do-mapa > div > * {
+      flex: 1 1 100%;
+      margin-inline: 0;
+    }
+    /* Os botões a mais vão de dois em dois; o que sobra sozinho ocupa a linha. */
+    .kz-alto-do-mapa > div + div > .kz-botao {
+      flex-basis: calc(50% - 0.375rem);
+    }
+  }
+
+  /* Faísca: sem faixas brancas. A barra e o pé ficam soltos no fundo, e o pé vai no meio. */
+  [data-band="faisca"] .kz-jogo > .kz-barra,
+  [data-band="faisca"] .kz-pe-do-jogo {
+    background: none;
+    box-shadow: none;
+  }
+  [data-band="faisca"] .kz-jogo .kz-rodadas__fila {
+    background: var(--sz-card);
+    box-shadow: 0 0 0 var(--fx-contorno) var(--sz-line);
+  }
+  [data-band="faisca"] .kz-pe-do-jogo {
+    justify-content: center;
+    padding-top: 0;
+  }
+  [data-band="faisca"] .kz-pe-do-jogo__acao {
+    margin-inline-start: 0;
+  }
+  @container kz-jogo (width < 40rem) {
+    [data-band="faisca"] .kz-barra--do-jogo {
+      flex-wrap: nowrap;
+      justify-content: space-between;
+    }
+    [data-band="faisca"] .kz-barra--do-jogo > .kz-placa {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+    [data-band="faisca"] .kz-barra__meio {
+      flex: 1;
+      order: 0;
+    }
   }
 }
 

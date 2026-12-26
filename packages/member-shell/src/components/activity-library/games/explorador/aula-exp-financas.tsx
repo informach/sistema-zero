@@ -97,8 +97,8 @@ export function AulaExpFinancas({ play, config, marks, disabled, onPlay, onDecid
       : t.tipo === 'moedas'
         ? 'Toque ou arraste. Para devolver, toque de novo.'
         : coluna < t.colunas.length - 1
-          ? 'O que será que vai aparecer?'
-          : 'Compare as duas linhas.'
+          ? `Toque em ${t.colunas[coluna + 1]} para abrir a próxima coluna.`
+          : 'Compare os valores e toque na sua resposta.'
   function alternativas(opcoes: readonly string[], final: boolean) {
     return (
       <div className="ex-opcoes">

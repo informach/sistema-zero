@@ -126,8 +126,12 @@ export function trilhasDa(faixa: AgeBand): LearnerTracksView {
     free: [],
     allAges: [],
     review: anterior
-      ? ['Criação de Jogos', 'Matemática', 'Computação'].map((nome, i) => ({
-          ...outra(120 + i, nome, 'matematica', 4, 4),
+      ? [
+          ['Criação de Jogos', 'criacao-de-jogos'] as const,
+          ['Matemática', 'matematica'] as const,
+          ['Computação', 'computacao'] as const,
+        ].map(([nome, area], i) => ({
+          ...outra(120 + i, nome, area, 4, 4),
           name: `${nome} · ${NOME[anterior]}`,
           ageBand: anterior,
         }))

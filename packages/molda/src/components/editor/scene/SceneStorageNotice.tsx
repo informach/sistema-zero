@@ -1,7 +1,7 @@
+import { AvisoDaBarra, Botao } from '@sistemazero/ui/kids'
 import { useEffect, useSyncExternalStore } from 'react'
 import { COPY } from '../../../core/copy'
 import type { SceneStorageObserver } from '../../../state/sceneStorageObserver'
-import { Button } from '../../ui/Button'
 
 export function SceneStorageNotice({ observer }: { observer: SceneStorageObserver }) {
   const snapshot = useSyncExternalStore(
@@ -36,16 +36,14 @@ export function SceneStorageNotice({ observer }: { observer: SceneStorageObserve
             : null
   if (!message) return null
   return (
-    <div className="flex flex-wrap items-center gap-2 border-b border-mld-border bg-mld-surface px-3 py-2">
-      <p
-        role={snapshot.issue ? 'alert' : 'status'}
-        className="min-w-0 flex-1 text-sm text-mld-text"
-      >
-        {message}
-      </p>
-      <Button className="text-sm" onClick={() => void observer.refresh()}>
-        {copy.check}
-      </Button>
-    </div>
+    <AvisoDaBarra
+      estado={snapshot.issue ? 'falhou' : 'aqui'}
+      titulo={message}
+      acao={
+        <Botao papel="denovo" onClick={() => void observer.refresh()}>
+          {copy.check}
+        </Botao>
+      }
+    />
   )
 }

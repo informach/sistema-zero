@@ -1,17 +1,16 @@
 'use client'
 
+import { Botao } from '@sistemazero/member-shell/components/kids'
+import { House } from 'lucide-react'
+import Link from 'next/link'
 import { useEffect } from 'react'
-import { KidsRecado } from '@/components/kids/kids-recado'
-import { KIDS_SCREEN_BAND } from '@/components/kids/kids-screen'
-import { KidsMascot } from '@/components/kids/mascot'
+import { PortaDoKids, RecadoDaPorta } from '@/components/kids/entrada/porta'
 import { reportClientError } from '@/lib/report-error'
 
 /**
- * Error boundary da página PÚBLICA `/jogar/[id]` (sem login, aberta por
- * família/amigos). O `<Player>` renderiza FORA do try/catch da carga, então um
- * throw em render (canvas/WebGL perdido, snapshot legado malformado) cairia na
- * tela branca crua do Next — péssima primeira impressão. Aqui mostra um recado
- * gentil + "tentar de novo". Renderiza dentro do root layout (globals aplicados).
+ * Error boundary da página PÚBLICA `/jogar/[id]` (sem login, aberta por família e amigos). O
+ * `<Player>` renderiza FORA do try/catch da carga: um throw no render (canvas perdido, versão antiga
+ * mal formada) cairia na tela branca crua do Next.
  */
 export default function JogarError({
   error,
@@ -21,26 +20,27 @@ export default function JogarError({
   reset: () => void
 }) {
   useEffect(() => {
-    // Rota anônima → sem sessão, mas o beacon `/api/client-error` é same-origin e
-    // sem gate de sessão: o crash do player chega ao Sentry mesmo aqui.
+    // Rota anônima: o beacon `/api/client-error` é same-origin e sem gate de sessão.
     console.error(error)
     reportClientError(error)
   }, [error])
 
   return (
-    <main className="flex min-h-dvh flex-col">
-      <KidsRecado
-        bandClassName={KIDS_SCREEN_BAND}
-        art={<KidsMascot expression="thinking" className="size-24" />}
-        title="Ops! O jogo não quis abrir"
-        actions={
-          <button type="button" onClick={() => reset()} className="sz-btn-gradient px-6">
-            Tentar de novo
-          </button>
+    <PortaDoKids inicio="/">
+      <RecadoDaPorta
+        titulo="O jogo não abriu"
+        ouvir={['O jogo não abriu.', 'Aperte Tentar de novo.']}
+        acoes={
+          <>
+            <Botao papel="denovo" grande onClick={reset}>
+              Tentar de novo
+            </Botao>
+            <Botao como={Link} papel="outro" icone={House} grande href="/">
+              Ir para o Início
+            </Botao>
+          </>
         }
-      >
-        <p>Pode ter sido um tropeço aqui. Tenta de novo? 🎮</p>
-      </KidsRecado>
-    </main>
+      />
+    </PortaDoKids>
   )
 }

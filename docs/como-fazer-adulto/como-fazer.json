@@ -92,7 +92,7 @@
           {
             "id": "inicio",
             "title": "Abra o Início",
-            "body": "Procure a aula que começou. Se ela aparecer, use a opção de continuar."
+            "body": "Procure o título no **Início**. Se ainda não assistiu, abra a capa ou clique em **Começar o curso**. Se já iniciou, use a opção de continuar a aula."
           },
           {
             "id": "curso",
@@ -148,8 +148,8 @@
           },
           {
             "id": "familia",
-            "title": "Acompanhe sua família",
-            "body": "Abra **Minha família** para escolher um perfil e conferir o que você pode acompanhar. Para autorizar um navegador, escolha **Acesso nos aparelhos** no cartão desse perfil. Em **Criações**, confira jogos do Estúdio, desenhos do Pinta, modelos do Molda e ideias do Pensa. Quem pode tomar decisões pelo perfil tem até 30 dias após **Tirar daqui** para usar **Trazer de volta** em um item salvo na conta."
+            "title": "Escolha quando incluir as crianças",
+            "body": "Para cadastrar uma criança ou acompanhar uma que já tem perfil, veja [como usar Minha família](/como-fazer/primeiros-minha-familia). Se preferir esperar, você pode começar pelos seus próprios cursos."
           },
           {
             "id": "perfil",
@@ -366,9 +366,7 @@
           {
             "id": "ajuda",
             "title": "Abra a Ajuda",
-            "body": "Clique em **Ajuda**, no menu. No celular, clique em **Mais** e depois em **Ajuda**.",
-            "imageUrl": "https://cdn.sistemazero.com.br/adulto/como-fazer/primeiros-achar-um-passo-a-passo/ajuda-0edd3215ce4ea6b2.webp",
-            "imageAlt": "Página Ajuda com o título Em que a gente pode ajudar e o item Ajuda marcado no menu da esquerda."
+            "body": "Abra **Ajuda**. No celular, toque na sua foto ou nas iniciais, no alto da tela, e escolha **Ajuda e passo a passo**."
           },
           {
             "id": "buscar",
@@ -380,8 +378,7 @@
           {
             "id": "colecoes",
             "title": "Ou escolha uma coleção",
-            "body": "No quadro **Como fazer**, clique numa coleção, como Aulas e cursos ou Estúdio, para ver os tutoriais dela. Na página **Como fazer**, os resultados mudam enquanto você escreve em **Buscar tutorial**.",
-            "imageAlt": "Quadro escuro Como fazer da página Ajuda com as coleções e a quantidade de tutoriais de cada uma."
+            "body": "Em **Passo a passo em destaque**, abra uma coleção ou clique em **Ver todos** para consultar a biblioteca de ajuda."
           },
           {
             "id": "ler",
@@ -392,8 +389,7 @@
           {
             "id": "equipe",
             "title": "Fale com a equipe, se precisar",
-            "body": "Não achou? No fim da página **Como fazer**, clique em **Falar com a equipe** e veja [como abrir um chamado](/como-fazer/conta-abrir-chamado).",
-            "imageAlt": "Fim da página Como fazer com a frase Não encontrou o que procurava? e o link Falar com a equipe destacado."
+            "body": "Se precisar, volte à **Ajuda** e procure **Falar com a equipe**. Veja [como abrir um chamado](/como-fazer/conta-abrir-chamado)."
           }
         ],
         "related": ["conta-abrir-chamado", "primeiros-letra-maior"]
@@ -424,10 +420,8 @@
         "steps": [
           {
             "id": "aumentar",
-            "title": "Aumente a página",
-            "body": "Segure a tecla Ctrl e pressione a tecla de mais (+). Cada vez que pressionar, a página fica um pouco maior. No Mac, use a tecla Command no lugar do Ctrl.",
-            "imageUrl": "https://cdn.sistemazero.com.br/adulto/como-fazer/primeiros-letra-maior/aumentar-0a045f12f93284c2.webp",
-            "imageAlt": "Página Início ampliada, com a letra e os botões bem maiores que o normal."
+            "title": "Aumente o texto no Família",
+            "body": "Em **Conta**, abra **Como prefiro usar** e ligue **Texto maior**. No celular, toque na foto ou nas iniciais para achar essa opção. No computador, você também pode ampliar a página com Ctrl e a tecla de mais (+)."
           },
           {
             "id": "diminuir",
@@ -446,6 +440,61 @@
           }
         ],
         "related": ["estudio-aumentar-os-blocos", "primeiros-achar-um-passo-a-passo"]
+      }
+    },
+    {
+      "slug": "primeiros-minha-familia",
+      "collection": "primeiros-passos",
+      "position": 7,
+      "draft": {
+        "title": "Como cadastrar e acompanhar uma ou mais crianças",
+        "summary": "Comece por você ou cadastre cada criança no seu tempo. Veja como autorizar o aparelho e acompanhar a semana.",
+        "keywords": [
+          "filho",
+          "filha",
+          "criança",
+          "Kids",
+          "perfil",
+          "assinatura",
+          "vaga",
+          "aparelho",
+          "cadastro",
+          "mais tarde",
+          "progresso",
+          "Minha família"
+        ],
+        "steps": [
+          {
+            "id": "quando",
+            "title": "Escolha quando começar",
+            "body": "Nas boas-vindas, marque **Acompanhar uma criança**. Escolha **Agora** ou **Mais tarde, quero começar por mim**. Se escolher mais tarde, abra **Minha família** pelo Início quando quiser. Você continua com seus cursos."
+          },
+          {
+            "id": "perfil",
+            "title": "Crie um perfil por criança",
+            "body": "Em **Minha família**, confira as vagas e escolha **Adicionar uma criança**. Preencha os dados, escolha a vaga e leia as declarações antes de confirmar em **Criar o perfil**. Se o perfil já existe, abra o que está cadastrado."
+          },
+          {
+            "id": "aparelho",
+            "title": "Prepare o aparelho",
+            "body": "Quando o perfil estiver ativo, abra a página da criança e escolha **Limites e aparelhos**. Clique em **Autorizar aparelho**, dê um nome, escolha o prazo e clique em **Gerar código**."
+          },
+          {
+            "id": "kids",
+            "title": "Abra o Kids",
+            "body": "No aparelho da criança, abra o Sistema Zero Kids, clique em **Eu sou criador(a)** e digite o código do aparelho. Não use sua senha nem o código do seu e-mail. Para outra criança, repita os passos pelo perfil dela."
+          },
+          {
+            "id": "semana",
+            "title": "Acompanhe cada perfil",
+            "body": "Volte ao Família, abra **Minha família** e escolha a criança. Em **Semana**, veja as atividades. Em **Criações**, veja os trabalhos dela. Confira o nome do perfil antes de mudar limites ou autorizações."
+          }
+        ],
+        "related": [
+          "primeiros-continuar-o-curso",
+          "conta-compras-e-assinatura",
+          "conta-abrir-chamado"
+        ]
       }
     },
     {
@@ -3332,8 +3381,8 @@
       "collection": "conta",
       "position": 0,
       "draft": {
-        "title": "Como criar a sua senha no primeiro acesso",
-        "summary": "Abra o link da mensagem de boas-vindas, crie a sua senha e entre pela primeira vez.",
+        "title": "Como entrar pela primeira vez depois da compra",
+        "summary": "Entre com o e-mail da compra, confirme seu nome e encontre seu curso. A senha é opcional.",
         "keywords": [
           "primeiro acesso",
           "criar senha",
@@ -3352,36 +3401,28 @@
         "steps": [
           {
             "id": "link",
-            "title": "Abra o link da mensagem",
-            "body": "Depois da compra, chega por e-mail e por WhatsApp uma mensagem de boas-vindas com um link para criar a sua senha. Clique no botão da mensagem para abrir a página **Criar a sua senha**.",
-            "imageUrl": "https://cdn.sistemazero.com.br/adulto/como-fazer/conta-primeiro-acesso/link-e682cae6829a7925.webp",
-            "imageAlt": "Página Criar a sua senha com o palco Boas-vindas à comunidade e os três próximos passos."
+            "title": "Entre com o e-mail da compra",
+            "body": "Use o e-mail da compra. Na entrada do Família, escolha **Com código por e-mail**. Veja [como receber e usar o código](/como-fazer/conta-entrar-com-codigo). Se já entrou, vá direto às boas-vindas ou ao curso."
           },
           {
             "id": "senha",
-            "title": "Escolha a senha",
-            "body": "Escreva a senha em **Senha nova**, com pelo menos 10 caracteres, e repita a mesma em **Repita a senha**. Depois, clique em **Salvar senha**.",
-            "imageUrl": "https://cdn.sistemazero.com.br/adulto/como-fazer/conta-primeiro-acesso/senha-d25c723a40b09fbe.webp",
-            "imageAlt": "Formulário Criar a sua senha com os campos Senha nova e Repita a senha preenchidos e o botão Salvar senha destacado."
+            "title": "Se preferir, crie uma senha",
+            "body": "Se a mensagem oferecer um link para criar senha e você quiser usá-lo, escolha uma **Senha nova** com pelo menos 10 caracteres. Em **Repita a senha**, escreva a mesma e clique em **Salvar senha**. Depois entre com o e-mail da compra."
           },
           {
             "id": "entrar",
-            "title": "Entre na comunidade",
-            "body": "Quando aparecer **Senha criada**, clique em **Ir para entrar**. Na tela **Entrar**, escreva o **E-mail** da compra e a **Senha** e clique em **Entrar**.",
-            "imageAlt": "Cartão Senha criada com o botão Ir para entrar destacado."
+            "title": "Escolha como quer começar",
+            "body": "Nas **Boas-vindas**, confira o nome para o certificado e escolha um **Apelido público**. Para fazer o seu curso, marque **Aprender para mim**. Você pode ajustar o tamanho do texto e as legendas. Clique em **Começar**."
           },
           {
             "id": "aula",
-            "title": "Comece a primeira aula",
-            "body": "No **Início**, clique em **Continuar a aula 1**, no cartão da sua próxima aula. Em **Seus cursos**, o botão **Começar agora** faz o mesmo.",
-            "imageAlt": "Página Início de uma conta nova com o cartão da aula 1 e o botão Continuar a aula 1 destacado."
+            "title": "Abra seu curso",
+            "body": "Se o curso não abrir, procure o título no **Início** ou em **Aprender**. Se você comprou mais de um, escolha por qual começar. Para estudar, não precisa cadastrar uma criança."
           },
           {
             "id": "link-ruim",
-            "title": "Se o link não funcionar",
-            "body": "Se aparecer **Este link venceu**, **Este link não vale mais** ou **Este link está incompleto**, clique em **Pedir um código por e-mail** (ou em **Esqueci minha senha**) e crie a senha com o código que chega no seu e-mail.",
-            "imageUrl": "https://cdn.sistemazero.com.br/adulto/como-fazer/conta-primeiro-acesso/link-ruim-98b4581f141a34aa.webp",
-            "imageAlt": "Página Este link venceu com o botão Pedir um código por e-mail destacado."
+            "title": "Se o link venceu ou o curso não apareceu",
+            "body": "Se o link para criar senha venceu, entre com o código por e-mail. Se a compra não aparecer, confira o endereço usado no pagamento e [fale com a equipe](/como-fazer/conta-abrir-chamado)."
           }
         ],
         "related": [
@@ -3414,9 +3455,7 @@
           {
             "id": "modo",
             "title": "Escolha entrar com código",
-            "body": "Na tela **Entrar**, clique em **Com código no e-mail**.",
-            "imageUrl": "https://cdn.sistemazero.com.br/adulto/como-fazer/conta-entrar-com-codigo/modo-0b3b0dc07d433138.webp",
-            "imageAlt": "Tela Entrar com as opções Com senha e Com código no e-mail, e Com código no e-mail destacado."
+            "body": "Na entrada do Família, escolha **Com código por e-mail**. Você pode usar essa opção mesmo que nunca tenha criado uma senha."
           },
           {
             "id": "email",
@@ -3435,9 +3474,7 @@
           {
             "id": "reenviar",
             "title": "Se o código não chegar",
-            "body": "Clique em **Reenviar código** ou em **Usar outro e-mail**. O código funciona para quem já criou a senha da conta. No primeiro acesso, veja [como criar a sua senha](/como-fazer/conta-primeiro-acesso).",
-            "imageUrl": "https://cdn.sistemazero.com.br/adulto/como-fazer/conta-entrar-com-codigo/reenviar-e3fc7ee95cc4a2f0.webp",
-            "imageAlt": "Formulário com o aviso do código enviado e os links Reenviar código e Usar outro e-mail."
+            "body": "Confira o endereço e a pasta de spam. Se necessário, peça outro código e use o mais recente. Não compartilhe o código com ninguém."
           }
         ],
         "related": ["conta-trocar-a-senha", "conta-primeiro-acesso"]
@@ -3534,10 +3571,8 @@
           },
           {
             "id": "comunidade",
-            "title": "Mude o nome na comunidade",
-            "body": "O nome que aparece para a comunidade fica em **Na comunidade**, no campo **Nome de exibição**. Depois de mudar, clique em **Salvar preferências**.",
-            "imageUrl": "https://cdn.sistemazero.com.br/adulto/como-fazer/conta-mudar-nome-e-telefone/comunidade-af472feb3b54d8ab.webp",
-            "imageAlt": "Cartão Identidade na comunidade com o campo Nome de exibição e o botão Salvar preferências destacado."
+            "title": "Confira seu apelido",
+            "body": "Para conferir o **Apelido público**, abra **Você no Sistema Zero** em Conta e escolha **Mudar as respostas**. Ao terminar, clique em **Salvar alterações**."
           },
           {
             "id": "email",
@@ -3803,34 +3838,27 @@
           {
             "id": "abrir",
             "title": "Abra as compras",
-            "body": "Clique no cartão com a sua foto, no pé do menu, e depois em **Compras e assinatura**. No celular, ela fica em **Mais**.",
-            "imageUrl": "https://cdn.sistemazero.com.br/adulto/como-fazer/conta-compras-e-assinatura/abrir-5c186ec8694d8508.webp",
-            "imageAlt": "Menu do perfil aberto com o item Compras e assinatura destacado."
+            "body": "Abra **Conta** e escolha **Compras e assinatura**. No celular, toque na sua foto ou nas iniciais no alto da tela para encontrar essa opção."
           },
           {
             "id": "assinatura",
             "title": "Veja a assinatura",
-            "body": "Em **Minha assinatura** aparecem o valor, o cartão e a data aproximada da próxima cobrança. Clique em **Atualizar assinaturas** para ver a situação mais recente.",
-            "imageAlt": "Faixa escura de Compras e assinatura com o cartão Minha assinatura, o valor, o final do cartão e a próxima cobrança."
+            "body": "Se tiver assinatura, confira o período pago e a próxima cobrança, quando houver. Para mudar o cartão, veja [como trocar o cartão](/como-fazer/conta-trocar-o-cartao)."
           },
           {
             "id": "compras",
             "title": "Veja cada compra",
-            "body": "Em **Histórico de compras**, clique numa linha para abrir **Detalhes da compra**, com descrição, valor, método, data e status.",
-            "imageUrl": "https://cdn.sistemazero.com.br/adulto/como-fazer/conta-compras-e-assinatura/compras-fdf69e28df5ccb15.webp",
-            "imageAlt": "Janela Detalhes da compra com a descrição, o valor, o método, a data e o status."
+            "body": "Em **Histórico**, escolha **Cursos** ou **Assinatura**. Abra uma compra para ver **Detalhes da compra**. Cada curso avulso tem seu próprio prazo de acesso."
           },
           {
             "id": "cancelar",
-            "title": "Cancele, se quiser",
-            "body": "Clique em **Cancelar assinatura**. Na janela, confirme em **Cancelar assinatura** ou clique em **Manter assinatura** para desistir.",
-            "imageAlt": "Janela Cancelar assinatura? com os botões Manter assinatura e Cancelar assinatura."
+            "title": "Se quiser, cancele a renovação",
+            "body": "Escolha **Cancelar a renovação**. Confira a data indicada e confirme em **Cancelar a renovação**. Para sair sem cancelar, use **Manter assinatura**."
           },
           {
             "id": "acesso",
             "title": "Saiba até quando vai o acesso",
-            "body": "Depois de cancelar, você não é cobrado de novo, e o acesso continua até o fim do período já pago. Dúvidas sobre pagamento podem ir por [chamado](/como-fazer/conta-abrir-chamado).",
-            "imageAlt": "Cartão da assinatura com o status Cancelada e a data do cancelamento."
+            "body": "O acesso por assinatura vai até o fim do período pago. Um curso avulso que ainda estiver no prazo continua disponível na sua conta. Para tirar dúvidas, [fale com a equipe](/como-fazer/conta-abrir-chamado)."
           }
         ],
         "related": ["conta-trocar-o-cartao", "conta-abrir-chamado"]
@@ -3862,14 +3890,12 @@
           {
             "id": "abrir",
             "title": "Abra a assinatura",
-            "body": "Clique no cartão com a sua foto, no pé do menu, e depois em **Compras e assinatura**. No celular, ela fica em **Mais**.",
-            "imageAlt": "Faixa escura de Compras e assinatura com o cartão Minha assinatura."
+            "body": "Abra **Conta** e escolha **Compras e assinatura**. No celular, toque na sua foto ou nas iniciais no alto da tela para encontrar essa opção."
           },
           {
             "id": "alterar",
-            "title": "Clique em Alterar cartão",
-            "body": "Em **Minha assinatura**, clique em **Alterar cartão**. A janela **Alterar cartão da assinatura** avisa que não há cobrança imediata: o novo cartão vale para as próximas cobranças, e o preço e a data da assinatura não mudam.",
-            "imageAlt": "Cartão Minha assinatura com o botão Alterar cartão destacado ao lado de Cancelar assinatura."
+            "title": "Escolha Trocar o cartão",
+            "body": "Na assinatura que você paga, escolha **Trocar o cartão**. Se a tela pedir, confirme que é você. A mudança vale para as próximas cobranças."
           },
           {
             "id": "preencher",
@@ -3885,9 +3911,8 @@
           },
           {
             "id": "recusada",
-            "title": "Se uma cobrança foi recusada",
-            "body": "No **Histórico de compras**, a cobrança recusada no cartão traz o botão **Conferir regularização**. Clique nele e em **Conferir cobrança**, preencha o cartão, marque a autorização e clique em **Atualizar cartão e pagar**.",
-            "imageAlt": "Linha de uma cobrança recusada no Histórico de compras com o botão Conferir regularização destacado."
+            "title": "Se houver uma cobrança recusada",
+            "body": "Em **Histórico**, abra a cobrança recusada. Se aparecer **Conferir regularização**, use essa opção e siga as orientações."
           }
         ],
         "related": ["conta-compras-e-assinatura", "conta-abrir-chamado"]
@@ -3917,23 +3942,17 @@
           {
             "id": "abrir",
             "title": "Abra o atendimento",
-            "body": "Clique em **Ajuda**, no menu, e desça até **Atendimento**. Clique em **Abrir chamado**.",
-            "imageUrl": "https://cdn.sistemazero.com.br/adulto/como-fazer/conta-abrir-chamado/abrir-0cfa38795a320ef9.webp",
-            "imageAlt": "Parte Atendimento da página Ajuda com o botão Abrir chamado destacado."
+            "body": "Em **Ajuda**, procure **Falar com a equipe** e escolha o assunto. Para uma compra que ainda não aparece, use **Acesso, conta e compra**."
           },
           {
             "id": "preencher",
             "title": "Conte o que aconteceu",
-            "body": "Preencha o **Assunto**, escolha o tema em **Sobre o que você precisa de ajuda?** e escreva em **Como podemos ajudar?** o que você tentou fazer e o que apareceu na tela.",
-            "imageUrl": "https://cdn.sistemazero.com.br/adulto/como-fazer/conta-abrir-chamado/preencher-de2428d5baa257d4.webp",
-            "imageAlt": "Formulário do chamado com os campos Assunto, Sobre o que você precisa de ajuda? e Como podemos ajudar? preenchidos."
+            "body": "Preencha **Assunto** e os demais campos. Conte o que aconteceu e em qual tela. Não inclua senhas, códigos de acesso ou números de cartão."
           },
           {
             "id": "enviar",
             "title": "Envie",
-            "body": "Clique em **Enviar chamado**. A conversa abre, e o chamado fica na lista do **Atendimento**.",
-            "imageUrl": "https://cdn.sistemazero.com.br/adulto/como-fazer/conta-abrir-chamado/enviar-cf99062df6445b39.webp",
-            "imageAlt": "Botão Enviar chamado destacado no fim do formulário."
+            "body": "Revise e clique em **Enviar chamado**. A conversa fica em **Seus chamados**, na página de Ajuda."
           },
           {
             "id": "resposta",

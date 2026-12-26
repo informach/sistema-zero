@@ -4,12 +4,12 @@ Guarda o que ajuda sem precisar ficar à vista.
 
 ## Quando usar
 
-- **Usar:** Em Como aprender, em Explorar outros percursos e em Relembrar por onde continuar.
+- **Usar:** Em Como aprender, em Explorar outros percursos, em Relembrar por onde continuar e nas perguntas do adulto da ajuda para entrar.
 - **Não usar:** Para esconder o que a pessoa precisa para continuar.
 
 ## Como é
 
-- **Partes:** O quadradinho, o nome e a seta para baixo. Dentro de um cartão, só o nome em azul e a seta. Numa lista dentro do cartão, `conta` diz quanto há em cada linha.
+- **Partes:** O quadradinho, o nome e a seta para baixo. Dentro de um cartão, só o nome em azul e a seta. Numa lista dentro do cartão, `conta` diz quanto há em cada linha. As perguntas do adulto, na ajuda para entrar, são linhas sem quadradinho (`emLinha`).
 - **Texto:** O nome diz o que há dentro.
 - **Para todos usarem:** Abre pelo teclado e diz se está aberto.
 

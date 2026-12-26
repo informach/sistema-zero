@@ -30,7 +30,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Abra o final e compare com o começo.",
+                "prompt": "Toque em Depois. Compare o preço da ação no frio e no verão.",
                 "hints": [
                   "Compare o número de cada linha com as dez do começo.",
                   "Lembre da sorveteria no verão e no frio."

@@ -4,10 +4,22 @@
  * Conferir do Inventor, a meta escrita na Proposta) e Coerência (as Relações do Arquiteto). Só
  * desenha: estado e ações no `useVisionarioScene`.
  */
+
 import {
   VISIONARIO_BATE,
   VISIONARIO_WORK_LIMITS,
 } from '@sistemazero/core/creations/visionario-work'
+import {
+  Ajuste,
+  Ajustes,
+  Botao,
+  Campo,
+  CampoDeLista,
+  NomeDoPedaco,
+  Pedaco,
+  Selo,
+} from '@sistemazero/ui/kids'
+import { X } from 'lucide-react'
 import type { JSX } from 'react'
 import { VISIONARIO_SCENE_COPY } from '../../../../core/faiscaSceneCopy'
 import type { MoldaSceneDocument } from '../../../../scene/document'
@@ -16,7 +28,7 @@ import { InventorConferir } from './InventorSceneParts'
 import type { ArquitetoScene } from './useArquitetoScene'
 import type { InventorScene } from './useInventorScene'
 import type { VisionarioScene } from './useVisionarioScene'
-import { VisionarioChave as Chave, VisionarioRotulo as Rotulo } from './VisionarioUi'
+import { VisionarioChave as Chave } from './VisionarioUi'
 import { visionarioMetros } from './visionarioScene'
 
 const copy = VISIONARIO_SCENE_COPY
@@ -37,24 +49,18 @@ export function VisionarioTestar({
   const aba = vis.abas.includes(vis.aba) ? vis.aba : (vis.abas[0] ?? 'custo')
   return (
     <>
-      <fieldset aria-label={t.group} className="mld-fx-seg mld-arq-seg3">
+      <Ajustes nome={t.group} colunas="linha">
         {vis.abas.map((id) => (
-          <button
-            key={id}
-            type="button"
-            className="mld-fx-pill"
-            aria-pressed={aba === id}
-            onClick={() => vis.pickAba(id)}
-          >
+          <Ajuste key={id} escolhido={aba === id} onClick={() => vis.pickAba(id)}>
             {t.abas[id]}
-          </button>
+          </Ajuste>
         ))}
-      </fieldset>
+      </Ajustes>
       {aba === 'pessoas' ? <Pessoas vis={vis} /> : null}
       {aba === 'custo' ? <Custo vis={vis} inv={inv} /> : null}
       {aba === 'coerencia' ? (
         <>
-          <p className="mld-fx-nota">{t.coerencia.nota}</p>
+          <p className="kz-apoio">{t.coerencia.nota}</p>
           <ArquitetoRelacoes arq={arq} document={document} />
         </>
       ) : null}
@@ -68,21 +74,18 @@ function Pessoas({ vis }: { vis: VisionarioScene }): JSX.Element {
   const r = vis.resumo
   return (
     <>
-      <section aria-label={p.tarefa} className="mld-arq-bloco">
-        <label className="mld-arq-campo">
-          {p.tarefa}
-          <input
-            name="teste-tarefa"
-            type="text"
-            value={vis.tarefaTexto}
-            maxLength={VISIONARIO_WORK_LIMITS.texto}
-            placeholder={p.tarefaDica}
-            onChange={(event) => vis.setTarefaTexto(event.target.value)}
-          />
-        </label>
-        <p className="mld-fx-nota">{p.tarefaNota}</p>
+      <Pedaco nome={p.tarefa} escrito={false}>
+        <Campo
+          rotulo={p.tarefa}
+          name="teste-tarefa"
+          value={vis.tarefaTexto}
+          maxLength={VISIONARIO_WORK_LIMITS.texto}
+          placeholder={p.tarefaDica}
+          onChange={(event) => vis.setTarefaTexto(event.target.value)}
+        />
+        <p className="kz-apoio">{p.tarefaNota}</p>
         {vis.induz.length ? (
-          <p role="status" className="mld-vis-aviso">
+          <p role="status" className="mld-caixa">
             {p.induz(vis.induz.map((w) => `"${w}"`).join(', '))}
           </p>
         ) : null}
@@ -92,114 +95,92 @@ function Pessoas({ vis }: { vis: VisionarioScene }): JSX.Element {
           on={vis.podeParar}
           onToggle={() => vis.setPodeParar(!vis.podeParar)}
         />
-        <p className="mld-fx-nota">{p.consentimento}</p>
-      </section>
+        <p className="kz-apoio">{p.consentimento}</p>
+      </Pedaco>
       {pronto ? (
         <form
           aria-label={p.registrar}
-          className="mld-arq-nova"
+          className="mld-caixa"
           onSubmit={(event) => {
             event.preventDefault()
             vis.registrar()
           }}
         >
-          <label className="mld-arq-campo">
-            {p.quem}
-            <input
-              name="teste-quem"
-              type="text"
-              value={vis.quem}
-              maxLength={VISIONARIO_WORK_LIMITS.quem}
-              placeholder={p.quemDica}
-              onChange={(event) => vis.setQuem(event.target.value)}
-            />
-          </label>
-          <p className="mld-fx-nota">{p.quemNota}</p>
-          <label className="mld-arq-campo">
-            {p.fez}
-            <input
-              name="teste-fez"
-              type="text"
-              value={vis.fez}
-              maxLength={VISIONARIO_WORK_LIMITS.texto}
-              placeholder={p.fezDica}
-              onChange={(event) => vis.setFez(event.target.value)}
-            />
-          </label>
-          <fieldset aria-label={p.bate} className="mld-fx-seg mld-arq-seg3">
+          <Campo
+            rotulo={p.quem}
+            name="teste-quem"
+            value={vis.quem}
+            maxLength={VISIONARIO_WORK_LIMITS.quem}
+            placeholder={p.quemDica}
+            onChange={(event) => vis.setQuem(event.target.value)}
+          />
+          <p className="kz-apoio">{p.quemNota}</p>
+          <Campo
+            rotulo={p.fez}
+            name="teste-fez"
+            value={vis.fez}
+            maxLength={VISIONARIO_WORK_LIMITS.texto}
+            placeholder={p.fezDica}
+            onChange={(event) => vis.setFez(event.target.value)}
+          />
+          <Ajustes nome={p.bate} colunas="linha">
             {VISIONARIO_BATE.map((id) => (
-              <button
-                key={id}
-                type="button"
-                className="mld-fx-pill"
-                aria-pressed={vis.bate === id}
-                onClick={() => vis.setBate(id)}
-              >
+              <Ajuste key={id} escolhido={vis.bate === id} onClick={() => vis.setBate(id)}>
                 {p.bates[id]}
-              </button>
+              </Ajuste>
             ))}
-          </fieldset>
-          <label className="mld-arq-campo">
-            {p.barreira}
-            <input
-              name="teste-barreira"
-              type="text"
-              value={vis.barreira}
-              maxLength={VISIONARIO_WORK_LIMITS.texto}
-              placeholder={p.barreiraDica}
-              onChange={(event) => vis.setBarreira(event.target.value)}
-            />
-          </label>
+          </Ajustes>
+          <Campo
+            rotulo={p.barreira}
+            name="teste-barreira"
+            value={vis.barreira}
+            maxLength={VISIONARIO_WORK_LIMITS.texto}
+            placeholder={p.barreiraDica}
+            onChange={(event) => vis.setBarreira(event.target.value)}
+          />
           {vis.proposta.criterios.length ? (
-            <label className="mld-arq-campo">
-              {p.criterio}
-              <select
-                name="teste-criterio"
-                value={vis.criterio}
-                onChange={(event) => vis.setCriterio(event.target.value)}
-              >
-                <option value="">{p.semCriterio}</option>
-                {vis.proposta.criterios.map((c) => (
-                  <option key={c.id} value={c.id}>
-                    {c.nome}
-                  </option>
-                ))}
-              </select>
-            </label>
+            <CampoDeLista
+              rotulo={p.criterio}
+              name="teste-criterio"
+              value={vis.criterio}
+              onChange={(event) => vis.setCriterio(event.target.value)}
+            >
+              <option value="">{p.semCriterio}</option>
+              {vis.proposta.criterios.map((c) => (
+                <option key={c.id} value={c.id}>
+                  {c.nome}
+                </option>
+              ))}
+            </CampoDeLista>
           ) : null}
-          <button type="submit" className="mld-fx-azul">
+          <Botao type="submit" papel="projeto">
             {p.registrar}
-          </button>
+          </Botao>
         </form>
       ) : null}
-      <section aria-label={p.registros} className="mld-arq-bloco">
-        <Rotulo>{p.registros}</Rotulo>
+      <Pedaco nome={p.registros}>
         {vis.testes.length ? (
           <>
-            <p role="status" className="mld-vis-resumo">
+            <p role="status">
               {p.resumo(r.entenderam, r.validos)}
               {r.emParte ? ` ${p.emParte(r.emParte)}` : ''}
               {r.induzidos ? ` ${p.induzidos(r.induzidos)}` : ''}
             </p>
             {r.barreiras.length ? (
-              <p className="mld-fx-nota">{p.barreiras(r.barreiras.join('; '))}</p>
+              <p className="kz-apoio">{p.barreiras(r.barreiras.join('; '))}</p>
             ) : null}
-            <ul className="mld-inv-lista mld-vis-testes">
+            <ul className="mld-lista">
               {vis.testes.map((teste) => (
-                <li key={teste.id} className="mld-vis-teste" data-bate={teste.bate}>
-                  <div className="mld-fx-linha">
+                <li key={teste.id} className="mld-caixa" data-bate={teste.bate}>
+                  <div className="kz-linha">
                     <b>{teste.quem}</b>
-                    <span className="mld-arq-chip" data-bate={teste.bate}>
-                      {p.bates[teste.bate]}
-                    </span>
-                    <button
-                      type="button"
-                      className="mld-fx-mini"
+                    <Selo data-bate={teste.bate}>{p.bates[teste.bate]}</Selo>
+                    <Ajuste
+                      jeito="so-desenho"
+                      desenho={<X aria-hidden />}
                       aria-label={p.tirar(teste.quem)}
                       onClick={() => vis.tirarTeste(teste.id)}
-                    >
-                      ×
-                    </button>
+                    />
                   </div>
                   <span>{teste.entendeu}</span>
                   {teste.barreira ? (
@@ -208,23 +189,17 @@ function Pessoas({ vis }: { vis: VisionarioScene }): JSX.Element {
                     </span>
                   ) : null}
                   {teste.barreira || teste.bate !== 'sim' ? (
-                    <button
-                      type="button"
-                      className="mld-fx-mini mld-fx-mini--opcao"
-                      onClick={() => vis.virarDecisao(teste.id)}
-                    >
-                      {p.virar}
-                    </button>
+                    <Ajuste onClick={() => vis.virarDecisao(teste.id)}>{p.virar}</Ajuste>
                   ) : null}
                 </li>
               ))}
             </ul>
           </>
         ) : (
-          <p className="mld-fx-nota">{p.vazio}</p>
+          <p className="kz-apoio">{p.vazio}</p>
         )}
-        <p className="mld-fx-nota">{p.nota}</p>
-      </section>
+        <p className="kz-apoio">{p.nota}</p>
+      </Pedaco>
     </>
   )
 }
@@ -284,28 +259,26 @@ function Custo({ vis, inv }: { vis: VisionarioScene; inv: InventorScene }): JSX.
   ]
   return (
     <>
-      <section aria-label={c.rotulo} className="mld-arq-bloco">
-        <Rotulo>{c.rotulo}</Rotulo>
-        <dl className="mld-vis-custo">
+      <Pedaco nome={c.rotulo}>
+        <dl className="mld-ficha">
           {linhas.map((linha) => (
             <div
               key={linha.id}
-              className="mld-vis-custo__linha"
               data-custo={linha.id}
               data-ok={linha.ok === null ? undefined : linha.ok ? 'sim' : 'nao'}
             >
               <dt>{linha.nome}</dt>
               <dd>
                 <b>{linha.valor}</b>
-                {linha.nota ? <span className="mld-fx-sub">{linha.nota}</span> : null}
+                {linha.nota ? <span className="kz-apoio">{linha.nota}</span> : null}
               </dd>
             </div>
           ))}
         </dl>
-        <p className="mld-fx-nota">{c.nota}</p>
-        <p className="mld-fx-nota">{copy.cotas.nota}</p>
-      </section>
-      <Rotulo>{c.noJogo}</Rotulo>
+        <p className="kz-apoio">{c.nota}</p>
+        <p className="kz-apoio">{copy.cotas.nota}</p>
+      </Pedaco>
+      <NomeDoPedaco>{c.noJogo}</NomeDoPedaco>
       <InventorConferir kit={inv} />
     </>
   )

@@ -115,6 +115,14 @@ describe('o próximo curso do Início (lote FC1)', () => {
         ?.courseSlug,
     ).toBe('livre')
   })
+  test('o avulso não fica atrás de uma trilha nova e não substitui uma aula em andamento', () => {
+    const track = view([{ slug: 'trilha', done: false }])
+    const bought = { ...mine('compra', 0), accessReason: 'direct-purchase' }
+    expect(nextTrackCourse(track, [mine('trilha', 0), bought])).toBe(bought)
+    expect(nextTrackCourse(track, [mine('trilha', 1), bought])?.courseSlug).toBe('trilha')
+    const ongoing = { ...bought, ...mine('avulso', 1) }
+    expect(nextTrackCourse(track, [mine('trilha', 0), bought, ongoing])).toBe(ongoing)
+  })
   test('sem trilha, o continuar de sempre; concluído e vazio não são alvo', () => {
     const courses = [mine('feito', 4), mine('vazio', 0, 0), mine('novo', 0), mine('andamento', 1)]
     expect(nextTrackCourse(null, courses)?.courseSlug).toBe('andamento')
@@ -226,7 +234,7 @@ describe('os cursos para pais no Aprender (#32)', () => {
     const adulto = course()
     const pais = { ...course(), forParents: true }
     const repetido = { ...adulto, forParents: true }
-    const all = withParentCourses([adulto], [pais, repetido])
+    const all = withParentCourses([adulto, adulto], [pais, repetido, pais])
     expect(all.map((item) => item.courseId)).toEqual([adulto.courseId, pais.courseId])
   })
 

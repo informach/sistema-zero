@@ -13,6 +13,7 @@ export function Cabecalho({
   apoios,
   numeros,
   children,
+  ladoDesce = false,
   tituloRef,
   className,
 }: {
@@ -27,12 +28,14 @@ export function Cabecalho({
   numeros?: ReactNode
   /** A ação da página, à direita do título. */
   children?: ReactNode
+  /** Uma ação só, de nome comprido: no tablet ela desce inteira, em vez de quebrar em linhas. */
+  ladoDesce?: boolean
   /** Para levar o foco ao título quando a tela troca sem trocar de página. */
   tituloRef?: Ref<HTMLHeadingElement>
   className?: string
 }) {
   return (
-    <header className={clsx('kz-cabecalho', className)}>
+    <header className={clsx('kz-cabecalho', className)} data-desce={ladoDesce || undefined}>
       <div className="kz-linha">
         {voltar}
         <div className="kz-cabecalho__centro">

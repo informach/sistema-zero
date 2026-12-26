@@ -9,16 +9,28 @@
  * O texto da pessoa (nomes, testes, critérios, créditos) fica só na tela; o Ouvir lê só as frases
  * fixas da plataforma.
  */
+
 import { VISIONARIO_ESCALAS } from '@sistemazero/core/creations/visionario-work'
-import { type JSX, useState } from 'react'
+import type { PaineisDaBarra } from '@sistemazero/ui/kids'
+import {
+  Ajuste,
+  Ajustes,
+  Botao,
+  LadoDaFerramenta,
+  NomeDoPedaco,
+  Pedaco,
+  Selo,
+} from '@sistemazero/ui/kids'
+import { RodapeDaFerramenta } from '@sistemazero/ui/kids/galeria'
+import { Eye, Ruler, Scissors, X } from 'lucide-react'
+import type { JSX } from 'react'
 import {
   ARQUITETO_SCENE_COPY,
   VISIONARIO_SCENE_COPY,
   type VisionarioTarefaId,
 } from '../../../../core/faiscaSceneCopy'
 import type { MoldaSceneDocument } from '../../../../scene/document'
-import type { MoldaPlatformListen } from '../../../appContext'
-import { ArquitetoBarTools } from './ArquitetoPaineis'
+import { paineisDoArquiteto } from './ArquitetoPaineis'
 import {
   ArquitetoCoresComNome,
   ArquitetoFerramentas,
@@ -28,7 +40,6 @@ import {
   ArquitetoPrever,
   ArquitetoReferencial,
 } from './ArquitetoSceneParts'
-import { FAISCA_ZAPPY_SRC, FaiscaListen } from './FaiscaZappy'
 import { type MoldaFaixaPode, useMoldaFaixaPode } from './faixaNaAula'
 import {
   InventorAnimar,
@@ -36,12 +47,13 @@ import {
   InventorMontar,
   InventorPintar,
   InventorStageLayer,
+  teclasDoInventor,
 } from './InventorSceneParts'
 import type { ArquitetoScene } from './useArquitetoScene'
-import { type InventorScene, inventorTecla } from './useInventorScene'
+import type { InventorScene } from './useInventorScene'
 import type { VisionarioScene } from './useVisionarioScene'
 import { VisionarioTestar } from './VisionarioTestar'
-import { VisionarioChave as Chave, VisionarioRotulo as Rotulo } from './VisionarioUi'
+import { VisionarioChave as Chave } from './VisionarioUi'
 import {
   VISIONARIO_EIXOS,
   VISIONARIO_FATORES,
@@ -55,31 +67,6 @@ import {
 const copy = VISIONARIO_SCENE_COPY
 const arqCopy = ARQUITETO_SCENE_COPY
 
-function Icone({ d }: { d: string }): JSX.Element {
-  return (
-    <svg
-      width={19}
-      height={19}
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth={2.4}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <path d={d} />
-    </svg>
-  )
-}
-
-const ICONE = {
-  proposta: 'M12 3l2.5 5 5.5.8-4 3.9.9 5.5L12 15.6 7.1 18.2 8 12.7 4 8.8 9.5 8z',
-  versoes: 'M12 8v4l3 2M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5',
-  entrega: 'M4 7l8-4 8 4v10l-8 4-8-4zM4 7l8 4 8-4M12 11v10',
-  apoios: 'M4 6h16M4 12h16M4 18h10',
-} as const
-
 /**
  * As tarefas que a aula deixa ver (fora da aula, todas): Pintar só com cor liberada e Animar só com
  * `animate.create`. Trancada SOME.
@@ -90,46 +77,19 @@ export function visionarioTarefasDaAula(aula: MoldaFaixaPode): readonly Visionar
   )
 }
 
-/** Os botões da barra: Proposta, Decisões, Versões, Entrega e Apoios (um painel por vez). */
-export function VisionarioBarTools({
-  vis,
-  arq,
-  inv,
-}: {
-  vis: VisionarioScene
-  arq: ArquitetoScene
-  inv: InventorScene
-}): JSX.Element {
-  const botao = (id: 'proposta' | 'entrega' | 'apoios') => (
-    <button
-      key={id}
-      type="button"
-      className="mld-fx-pill mld-fx-pill--barra"
-      aria-expanded={vis.painel === id}
-      onClick={() => vis.openPainel(id)}
-    >
-      <Icone d={ICONE[id]} />
-      {copy.barra[id]}
-    </button>
-  )
-  return (
-    <>
-      {botao('proposta')}
-      <ArquitetoBarTools arq={arq} />
-      <button
-        type="button"
-        className="mld-fx-pill mld-fx-pill--barra"
-        aria-expanded={inv.painel === 'versoes'}
-        onClick={() => inv.openPainel('versoes')}
-      >
-        <Icone d={ICONE.versoes} />
-        {copy.barra.versoes}
-      </button>
-      {botao('entrega')}
-      {botao('apoios')}
-    </>
-  )
-}
+/** Os botões da barra: a Proposta e a Entrega são desta faixa. */
+export const paineisDoVisionario = (
+  vis: VisionarioScene,
+  arq: ArquitetoScene,
+  inv: InventorScene,
+): PaineisDaBarra => ({
+  ids: ['proposta', 'decisoes', 'versoes', 'entrega', 'apoios'],
+  aberto: vis.painel ?? paineisDoArquiteto(arq, inv).aberto,
+  trocar: (id) =>
+    id === 'proposta' || id === 'entrega' || id === 'apoios'
+      ? vis.openPainel(id)
+      : paineisDoArquiteto(arq, inv).trocar(id),
+})
 
 /** O alto do palco: as seis tarefas, quanto vale um bloco e a Guardiã ao lado. */
 export function VisionarioStageTop({
@@ -141,30 +101,19 @@ export function VisionarioStageTop({
 }): JSX.Element {
   const aula = useMoldaFaixaPode()
   return (
-    <div className="mld-inv-topo mld-arq-topo mld-vis-topo">
-      <fieldset
-        aria-label={copy.tarefas.group}
-        className="mld-fx-seg mld-inv-tarefas mld-arq-tarefas"
-      >
+    <div className="mld-alto">
+      <Ajustes nome={copy.tarefas.group} juntos>
         {visionarioTarefasDaAula(aula).map((id) => (
-          <button
-            key={id}
-            type="button"
-            className="mld-fx-pill"
-            aria-pressed={vis.tarefa === id}
-            onClick={() => vis.pickTarefa(id)}
-          >
+          <Ajuste key={id} escolhido={vis.tarefa === id} onClick={() => vis.pickTarefa(id)}>
             {copy.tarefas[id]}
             {id === 'testar' && arq.quebradas ? (
-              <span className="mld-arq-alerta">{arq.quebradas}</span>
+              <span className="mld-conta">{arq.quebradas}</span>
             ) : null}
-          </button>
+          </Ajuste>
         ))}
-      </fieldset>
-      <span className="mld-fx-olhar__space" />
-      <span className="mld-arq-chip mld-vis-bloco">
-        {copy.metros.bloco(visionarioMetros(vis.escala))}
-      </span>
+      </Ajustes>
+      <span className="mld-cresce" />
+      <Selo>{copy.metros.bloco(visionarioMetros(vis.escala))}</Selo>
       <ArquitetoGuardiaBotao arq={arq} />
     </div>
   )
@@ -191,31 +140,27 @@ export function VisionarioStageLayer({
           src={arq.guardia.url}
           alt={arqCopy.guardia.alt}
           draggable={false}
-          className="mld-arq-guardia"
+          className="mld-guardia"
         />
       ) : null}
       {vis.estudo ? (
-        <div role="status" className="mld-vis-estudo">
+        <div role="status" className="mld-estudo">
           <span>{copy.estudo.faixa(copy.apoios.estudos[vis.estudo.id].nome)}</span>
-          <button type="button" className="mld-fx-mini" onClick={vis.voltarDoEstudo}>
-            {copy.estudo.voltar}
-          </button>
+          <Ajuste onClick={vis.voltarDoEstudo}>{copy.estudo.voltar}</Ajuste>
         </div>
       ) : null}
       {vis.tarefa === 'vistas' && vis.cartao ? (
         <section
           aria-label={conica ? copy.vistas.distorce : copy.vistas.naoMostra}
-          className="mld-arq-esconde"
+          className="mld-aviso-da-vista"
         >
-          <Rotulo>{conica ? copy.vistas.distorce : copy.vistas.naoMostra}</Rotulo>
-          {vis.cartao === 'iso' ? (
-            <p className="mld-arq-esconde__texto">{copy.vistas.iso}</p>
-          ) : null}
+          <NomeDoPedaco>{conica ? copy.vistas.distorce : copy.vistas.naoMostra}</NomeDoPedaco>
+          {vis.cartao === 'iso' ? <p className="kz-apoio">{copy.vistas.iso}</p> : null}
           {conica ? (
-            <p className="mld-arq-esconde__texto">{copy.vistas.conica}</p>
+            <p className="kz-apoio">{copy.vistas.conica}</p>
           ) : (
             arq.naoMostra.map((texto) => (
-              <p key={texto} className="mld-arq-esconde__texto">
+              <p key={texto} className="kz-apoio">
                 {texto}
               </p>
             ))
@@ -241,34 +186,33 @@ export function VisionarioSide({
   const aula = useMoldaFaixaPode()
   const tarefa = vis.tarefa
   return (
-    <aside
-      aria-label={copy.coluna[tarefa]}
-      className="mld-fx-side mld-inv-side mld-arq-side mld-vis-side"
-    >
+    <LadoDaFerramenta rotulo={copy.coluna[tarefa]}>
       {tarefa === 'montar' ? (
         <>
-          <InventorEscolhida kit={inv} />
+          <InventorEscolhida kit={inv} document={document} />
           <ArquitetoReferencial
             arq={arq}
             valores={vis.numeros}
             rotulo={copy.metros.rotulo}
             notaExtra={`${copy.metros.bloco(visionarioMetros(vis.escala))}. ${copy.metros.nota}`}
           />
-          <Pivo vis={vis} />
-          <Isolar vis={vis} />
-          {aula.pecas ? (
-            <>
-              <Chave
-                nome={copy.prever.nome}
-                texto={copy.prever.texto}
-                on={vis.prever}
-                onToggle={vis.togglePrever}
-              />
-              {vis.prever ? <ArquitetoPrever arq={arq} inv={inv} /> : null}
-            </>
-          ) : null}
+          <Pedaco nome={copy.pivo.rotulo} abre>
+            <Pivo vis={vis} />
+            <Isolar vis={vis} />
+            {aula.pecas ? (
+              <>
+                <Chave
+                  nome={copy.prever.nome}
+                  texto={copy.prever.texto}
+                  on={vis.prever}
+                  onToggle={vis.togglePrever}
+                />
+                {vis.prever ? <ArquitetoPrever arq={arq} inv={inv} /> : null}
+              </>
+            ) : null}
+          </Pedaco>
           <ArquitetoFerramentas arq={arq} novas={false} rotulo={copy.ferramentas} />
-          <Cotas vis={vis} />
+          <Cotas vis={vis} abre />
           <InventorMontar kit={inv} document={document} teclas />
         </>
       ) : null}
@@ -281,16 +225,18 @@ export function VisionarioSide({
       {tarefa === 'vistas' ? <Vistas vis={vis} inv={inv} /> : null}
       {tarefa === 'pintar' ? (
         <>
-          <InventorEscolhida kit={inv} />
+          <InventorEscolhida kit={inv} document={document} />
           <ArquitetoCoresComNome arq={arq} />
           <InventorPintar kit={inv} document={document} />
         </>
       ) : null}
       {tarefa === 'animar' ? (
         <>
-          <InventorEscolhida kit={inv} />
+          <InventorEscolhida kit={inv} document={document} />
           {aula.pode('model.pivot') ? <ArquitetoPontoDeGiro arq={arq} /> : null}
-          <Pivo vis={vis} />
+          <Pedaco nome={copy.pivo.rotulo}>
+            <Pivo vis={vis} />
+          </Pedaco>
           <ArquitetoPoses arq={arq} />
           <InventorAnimar kit={inv} document={document} />
         </>
@@ -298,118 +244,97 @@ export function VisionarioSide({
       {tarefa === 'testar' ? (
         <VisionarioTestar vis={vis} arq={arq} inv={inv} document={document} />
       ) : null}
-    </aside>
+    </LadoDaFerramenta>
   )
 }
 
 function Pivo({ vis }: { vis: VisionarioScene }): JSX.Element {
   const p = vis.pivoMetros
-  return (
-    <section aria-label={copy.pivo.rotulo} className="mld-arq-bloco">
-      <Rotulo>{copy.pivo.rotulo}</Rotulo>
-      <p className="mld-fx-nota">{p ? copy.pivo.texto(p[0], p[1], p[2]) : copy.pivo.sem}</p>
-    </section>
-  )
+  return <p className="kz-apoio">{p ? copy.pivo.texto(p[0], p[1], p[2]) : copy.pivo.sem}</p>
 }
 
 function Isolar({ vis }: { vis: VisionarioScene }): JSX.Element {
   return (
-    <div className="mld-arq-bloco">
-      <button
-        type="button"
-        className="mld-fx-mini mld-fx-mini--opcao"
-        aria-pressed={vis.isolar}
-        onClick={vis.toggleIsolar}
-      >
+    <>
+      <Ajuste escolhido={vis.isolar} desenho={<Eye aria-hidden />} onClick={vis.toggleIsolar}>
         {vis.isolar ? copy.isolar.todas : copy.isolar.ver}
-      </button>
-      <p className="mld-fx-nota">{copy.isolar.nota}</p>
-    </div>
+      </Ajuste>
+      <p className="kz-apoio">{copy.isolar.nota}</p>
+    </>
   )
 }
 
 /** A ferramenta Cotas (K), nova nesta faixa: medidas em metros desenhadas no modelo. */
-function Cotas({ vis }: { vis: VisionarioScene }): JSX.Element {
+function Cotas({ vis, abre = false }: { vis: VisionarioScene; abre?: boolean }): JSX.Element {
   const k = copy.cotas
   return (
-    <section aria-label={k.rotulo} className="mld-arq-bloco">
-      <Rotulo>{k.rotulo}</Rotulo>
-      <button
-        type="button"
-        className="mld-fx-mini mld-arq-ferramenta"
-        aria-pressed={vis.cotasOn}
+    <Pedaco
+      nome={k.rotulo}
+      abre={abre}
+      aberto
+      chamado={vis.cotasOn ? 'cotas' : null}
+      selo={abre && !vis.cotasUsadas ? <Selo tipo="feito">{k.nova}</Selo> : null}
+    >
+      <Ajuste
+        escolhido={vis.cotasOn}
+        desenho={<Ruler aria-hidden />}
         title={`${k.nome} (${k.tecla})`}
         aria-keyshortcuts={k.tecla}
         onClick={vis.pickCotas}
       >
         {k.nome}
-        {vis.cotasUsadas ? null : <span className="mld-arq-selo mld-vis-novo">{k.nova}</span>}
-      </button>
+      </Ajuste>
       {vis.cotasOn && vis.novidade ? (
-        <section aria-label={k.nome} className="mld-arq-novidade mld-vis-novidade">
-          <b className="mld-arq-novidade__titulo">{k.nome}</b>
-          <p className="mld-fx-nota">
+        <section aria-label={k.nome} className="mld-caixa">
+          <b className="kz-nome">{k.nome}</b>
+          <p className="kz-apoio">
             <b>{k.oQueFaz}: </b>
             {k.faz}
           </p>
-          <p className="mld-fx-nota">
+          <p className="kz-apoio">
             <b>{k.quandoUsar}: </b>
             {k.quando}
           </p>
-          <button type="button" className="mld-fx-azul" onClick={vis.fecharNovidade}>
+          <Botao papel="projeto" onClick={vis.fecharNovidade}>
             {k.usar}
-          </button>
+          </Botao>
           {/* Numa cópia do modelo; na aula (e com outro estudo aberto) não aparece. */}
           {vis.podeEstudar ? (
-            <button
-              type="button"
-              className="mld-fx-mini mld-fx-mini--opcao"
-              onClick={vis.experimentarCotas}
-            >
-              {k.experimentar}
-            </button>
+            <Ajuste onClick={vis.experimentarCotas}>{k.experimentar}</Ajuste>
           ) : null}
         </section>
       ) : null}
       {vis.cotasOn ? (
-        <div className="mld-fx-grade2">
+        <Ajustes colunas={2}>
           {VISIONARIO_EIXOS.map((eixo) => (
-            <button
-              key={eixo}
-              type="button"
-              className="mld-fx-mini"
-              disabled={!vis.pieceId}
-              onClick={() => vis.cotar(eixo)}
-            >
+            <Ajuste key={eixo} disabled={!vis.pieceId} onClick={() => vis.cotar(eixo)}>
               {k.cotar[eixo]}
-            </button>
+            </Ajuste>
           ))}
-        </div>
+        </Ajustes>
       ) : null}
       {vis.cotas.length ? (
-        <ul className="mld-inv-lista mld-vis-cotas">
+        <ul className="mld-lista">
           {vis.cotas.map((linha) => {
             const nome = vis.nomeDe(linha.cota.peca)
             return (
-              <li key={linha.cota.id} className="mld-vis-cota">
+              <li key={linha.cota.id} className="mld-item">
                 <span>{k.item(nome, linha.cota.eixo, linha.rotulo)}</span>
-                <button
-                  type="button"
-                  className="mld-fx-mini"
+                <Ajuste
+                  jeito="so-desenho"
+                  desenho={<X aria-hidden />}
                   aria-label={k.tirar(nome, linha.cota.eixo)}
                   onClick={() => vis.tirarCota(linha.cota.id)}
-                >
-                  ×
-                </button>
+                />
               </li>
             )
           })}
         </ul>
       ) : (
-        <p className="mld-fx-nota">{k.vazio}</p>
+        <p className="kz-apoio">{k.vazio}</p>
       )}
-      <p className="mld-fx-nota">{k.nota}</p>
-    </section>
+      <p className="kz-apoio">{k.nota}</p>
+    </Pedaco>
   )
 }
 
@@ -423,34 +348,28 @@ function Escala({ vis }: { vis: VisionarioScene }): JSX.Element {
   const folga = m?.escolhida ? m.escolhida.altura - m.guardia : null
   return (
     <>
-      <section aria-label={e.rotulo} className="mld-arq-bloco">
-        <Rotulo>{e.rotulo}</Rotulo>
-        <fieldset aria-label={e.metrosPorBloco} className="mld-fx-seg mld-arq-seg3">
+      <Pedaco nome={e.rotulo}>
+        <Ajustes nome={e.metrosPorBloco} colunas="linha">
           {VISIONARIO_ESCALAS.map((valor) => (
-            <button
+            <Ajuste
               key={valor}
-              type="button"
-              className="mld-fx-pill"
-              aria-pressed={vis.escala === valor}
+              escolhido={vis.escala === valor}
               onClick={() => vis.pickEscala(valor)}
             >
               {visionarioMetros(valor)}
-            </button>
+            </Ajuste>
           ))}
-        </fieldset>
-        <p className="mld-fx-nota mld-vis-escala__nota">
-          {e.nota[String(vis.escala) as '0.5' | '0.8' | '1']}
-        </p>
-      </section>
-      <section aria-label={e.medidas} className="mld-arq-bloco">
-        <Rotulo>{e.medidas}</Rotulo>
-        <dl className="mld-inv-ficha mld-vis-medidas">
-          <div className="mld-inv-ficha__linha">
+        </Ajustes>
+        <p className="kz-apoio">{e.nota[String(vis.escala) as '0.5' | '0.8' | '1']}</p>
+      </Pedaco>
+      <Pedaco nome={e.medidas}>
+        <dl className="mld-ficha">
+          <div>
             <dt>{e.guardia}</dt>
             <dd>{m ? visionarioMetros(m.guardia) : '·'}</dd>
           </div>
           {m?.escolhida ? (
-            <div className="mld-inv-ficha__linha">
+            <div>
               <dt>{e.escolhida}</dt>
               <dd>
                 {visionarioMetros(m.escolhida.altura)} × {visionarioMetros(m.escolhida.largura)}
@@ -458,7 +377,7 @@ function Escala({ vis }: { vis: VisionarioScene }): JSX.Element {
             </div>
           ) : null}
           {m?.modelo ? (
-            <div className="mld-inv-ficha__linha">
+            <div>
               <dt>{e.modelo}</dt>
               <dd>
                 {visionarioMetros(m.modelo.altura)} × {visionarioMetros(m.modelo.largura)},{' '}
@@ -468,7 +387,7 @@ function Escala({ vis }: { vis: VisionarioScene }): JSX.Element {
           ) : null}
         </dl>
         {folga !== null ? (
-          <p className="mld-arq-escala__frase" data-ok={folga >= -0.005 || undefined}>
+          <p className="kz-apoio" data-ok={folga >= -0.005 || undefined}>
             {Math.abs(folga) < 0.005
               ? e.raspando
               : folga > 0
@@ -476,24 +395,17 @@ function Escala({ vis }: { vis: VisionarioScene }): JSX.Element {
                 : e.naoPassa(visionarioMetros(-folga))}
           </p>
         ) : null}
-      </section>
-      <section aria-label={e.escalar} className="mld-arq-bloco">
-        <Rotulo>{e.escalar}</Rotulo>
-        <fieldset aria-label={e.escalar} className="mld-fx-seg mld-arq-seg3">
+      </Pedaco>
+      <Pedaco nome={e.escalar}>
+        <Ajustes nome={e.escalar} colunas="linha">
           {VISIONARIO_FATORES.map((f) => (
-            <button
-              key={f}
-              type="button"
-              className="mld-fx-pill"
-              aria-pressed={vis.fator === f}
-              onClick={() => vis.pickFator(f)}
-            >
+            <Ajuste key={f} escolhido={vis.fator === f} onClick={() => vis.pickFator(f)}>
               {FATOR_NOME[String(f) as '1' | '1.5' | '2']}
-            </button>
+            </Ajuste>
           ))}
-        </fieldset>
+        </Ajustes>
         {vis.crescer ? (
-          <table className="mld-vis-crescer">
+          <table className="kz-nome">
             <tbody>
               {(
                 [
@@ -511,13 +423,13 @@ function Escala({ vis }: { vis: VisionarioScene }): JSX.Element {
             </tbody>
           </table>
         ) : null}
-        <p className="mld-fx-nota">{vis.fator === 1 ? e.notaUm : e.notaFator}</p>
+        <p className="kz-apoio">{vis.fator === 1 ? e.notaUm : e.notaFator}</p>
         {aula.pecas && vis.fator !== 1 ? (
-          <button type="button" className="mld-fx-azul" onClick={vis.aplicarFator}>
+          <Botao papel="projeto" onClick={vis.aplicarFator}>
             {e.aplicar(FATOR_NOME[String(vis.fator) as '1.5' | '2'])}
-          </button>
+          </Botao>
         ) : null}
-      </section>
+      </Pedaco>
     </>
   )
 }
@@ -528,28 +440,20 @@ function Vistas({ vis, inv }: { vis: VisionarioScene; inv: InventorScene }): JSX
   return (
     <>
       {inv.vista === 'perspectiva' ? (
-        <section aria-label={v.projecao} className="mld-arq-bloco">
-          <Rotulo>{v.projecao}</Rotulo>
-          <fieldset aria-label={v.projecao} className="mld-fx-seg mld-arq-seg2">
+        <Pedaco nome={v.projecao}>
+          <Ajustes nome={v.projecao} colunas="linha">
             {VISIONARIO_PROJECOES.map((id) => (
-              <button
-                key={id}
-                type="button"
-                className="mld-fx-pill"
-                aria-pressed={vis.projecao === id}
-                onClick={() => vis.pickProjecao(id)}
-              >
+              <Ajuste key={id} escolhido={vis.projecao === id} onClick={() => vis.pickProjecao(id)}>
                 {v.projecoes[id]}
-              </button>
+              </Ajuste>
             ))}
-          </fieldset>
-        </section>
+          </Ajustes>
+        </Pedaco>
       ) : null}
-      <section aria-label={v.rotulo} className="mld-arq-bloco">
-        <Rotulo>{v.rotulo}</Rotulo>
-        <ul className="mld-inv-lista mld-vis-vistas">
+      <Pedaco nome={v.rotulo}>
+        <ul className="mld-lista">
           {VISIONARIO_VISTAS_CARTAO.map((id) => (
-            <li key={id} className="mld-vis-vista" data-atual={vis.cartao === id || undefined}>
+            <li key={id} className="mld-caixa" data-atual={vis.cartao === id || undefined}>
               <b>{v.cartao[id].nome}</b>
               <span>
                 <b>{v.mostra}</b> {v.cartao[id].mostra}
@@ -560,8 +464,8 @@ function Vistas({ vis, inv }: { vis: VisionarioScene; inv: InventorScene }): JSX
             </li>
           ))}
         </ul>
-        <p className="mld-fx-nota">{v.medir}</p>
-      </section>
+        <p className="kz-apoio">{v.medir}</p>
+      </Pedaco>
       <Corte vis={vis} />
     </>
   )
@@ -578,54 +482,50 @@ function Corte({ vis }: { vis: VisionarioScene }): JSX.Element {
   const corte = vis.corte
   const valor = corte ? Math.round(corte.t * 100) : 50
   return (
-    <section aria-label={k.rotulo} className="mld-arq-bloco mld-vis-corte">
-      <Rotulo>{k.rotulo}</Rotulo>
-      <button
-        type="button"
-        className="mld-fx-mini mld-arq-ferramenta"
-        aria-pressed={!!corte}
+    <Pedaco nome={k.rotulo}>
+      <Ajuste
+        desenho={<Scissors aria-hidden />}
+        escolhido={!!corte}
         title={`${k.nome} (${k.tecla})`}
         aria-keyshortcuts={k.tecla}
         onClick={vis.pickCorte}
       >
         {k.nome}
-        {vis.corteUsado ? null : <span className="mld-arq-selo mld-vis-novo">{k.nova}</span>}
-      </button>
+        {vis.corteUsado ? null : <Selo tipo="feito">{k.nova}</Selo>}
+      </Ajuste>
       {corte && vis.novidadeCorte ? (
-        <section aria-label={k.nome} className="mld-arq-novidade mld-vis-novidade">
-          <b className="mld-arq-novidade__titulo">{k.nome}</b>
-          <p className="mld-fx-nota">
+        <section aria-label={k.nome} className="mld-caixa">
+          <b className="kz-nome">{k.nome}</b>
+          <p className="kz-apoio">
             <b>{k.oQueFaz}: </b>
             {k.faz}
           </p>
-          <p className="mld-fx-nota">
+          <p className="kz-apoio">
             <b>{k.quandoUsar}: </b>
             {k.quando}
           </p>
-          <button type="button" className="mld-fx-azul" onClick={vis.fecharNovidadeCorte}>
+          <Botao papel="projeto" onClick={vis.fecharNovidadeCorte}>
             {k.usar}
-          </button>
+          </Botao>
         </section>
       ) : null}
       {corte ? (
         <>
-          <fieldset aria-label={k.eixos.group} className="mld-fx-seg mld-arq-seg3">
+          <Ajustes nome={k.eixos.group} colunas="linha">
             {EIXOS_DO_CORTE.map((eixo) => (
-              <button
+              <Ajuste
                 key={eixo}
-                type="button"
-                className="mld-fx-pill"
-                aria-pressed={corte.eixo === eixo}
+                escolhido={corte.eixo === eixo}
                 onClick={() => vis.pickEixoCorte(eixo)}
               >
                 {k.eixos[eixo]}
-              </button>
+              </Ajuste>
             ))}
-          </fieldset>
-          <div className="mld-vis-corte__regua">
-            <span className="mld-vis-corte__rotulo" aria-hidden="true">
+          </Ajustes>
+          <div className="mld-corte">
+            <span className="kz-apoio" aria-hidden="true">
               {k.onde}
-              <b className="mld-vis-corte__valor">{k.valor(valor)}</b>
+              <b>{k.valor(valor)}</b>
             </span>
             <input
               type="range"
@@ -639,85 +539,44 @@ function Corte({ vis }: { vis: VisionarioScene }): JSX.Element {
               onChange={(event) => vis.moverCorte(Number(event.currentTarget.value))}
             />
           </div>
-          <div className="mld-fx-grade2">
-            <button
-              type="button"
-              className="mld-fx-mini mld-fx-mini--opcao"
-              aria-pressed={corte.invertido}
-              onClick={vis.inverterCorte}
-            >
+          <Ajustes colunas={2}>
+            <Ajuste escolhido={corte.invertido} onClick={vis.inverterCorte}>
               {k.inverter}
-            </button>
-            <button type="button" className="mld-fx-mini" onClick={vis.tirarCorte}>
-              {k.tirar}
-            </button>
-          </div>
+            </Ajuste>
+            <Ajuste onClick={vis.tirarCorte}>{k.tirar}</Ajuste>
+          </Ajustes>
         </>
       ) : null}
-      <p className="mld-fx-nota">{k.nota}</p>
-    </section>
+      <p className="kz-apoio">{k.nota}</p>
+    </Pedaco>
   )
 }
 
-/**
- * O rodapé: a linha de estado e o Ouvir (só frases fixas), os atalhos e o "Pedir uma dica". O Zappy
- * só aparece quando a pessoa pede a dica.
- */
+/** O Zappy só aparece quando a pessoa pede a dica. */
 export function VisionarioFooter({
   vis,
   inv,
-  listen,
 }: {
   vis: VisionarioScene
   inv: InventorScene
-  listen?: MoldaPlatformListen
 }): JSX.Element {
-  const [missing, setMissing] = useState(false)
   const dica = copy.dica[vis.tarefa]
   return (
-    <footer className="mld-inv-rodape mld-vis-rodape" data-dica={vis.dica || undefined}>
-      {vis.dica && !missing ? (
-        <img
-          src={FAISCA_ZAPPY_SRC}
-          alt=""
-          width={32}
-          height={32}
-          className="mld-inv-rodape__zappy"
-          onError={() => setMissing(true)}
-        />
-      ) : null}
-      <p role="status" aria-live="polite" className="mld-inv-rodape__dica">
-        {vis.dica ? dica : inv.phrase.text}
-      </p>
-      {/* O texto da pessoa (nomes, testes) fica só na tela: o Ouvir lê a frase fixa da tarefa. */}
-      <FaiscaListen
-        text={vis.dica ? dica : inv.phrase.own ? copy.frase[vis.tarefa] : inv.phrase.text}
-        listen={listen}
-      />
-      <button
-        type="button"
-        className="mld-fx-mini mld-vis-pedir"
-        aria-pressed={vis.dica}
-        onClick={vis.toggleDica}
-      >
-        {vis.dica ? copy.rodape.fechar : copy.rodape.pedir}
-      </button>
-      {inv.apoios.atalhos ? (
-        <span className="mld-inv-atalhos">
-          <span className="mld-inv-tecla">{inventorTecla('tool.move').toUpperCase()}</span>
-          {copy.rodape.atalhos.mover}
-          <span className="mld-inv-tecla">{inventorTecla('tool.rotate').toUpperCase()}</span>
-          {copy.rodape.atalhos.girar}
-          <span className="mld-inv-tecla">{inventorTecla('tool.scale').toUpperCase()}</span>
-          {copy.rodape.atalhos.tamanho}
-          <span className="mld-inv-tecla">1–5</span>
-          {copy.rodape.atalhos.vistas}
-          <span className="mld-inv-tecla">{copy.cotas.tecla}</span>
-          {copy.rodape.atalhos.cotas}
-          <span className="mld-inv-tecla">{copy.corte.tecla}</span>
-          {copy.rodape.atalhos.corte}
-        </span>
-      ) : null}
-    </footer>
+    <RodapeDaFerramenta
+      dica={vis.dica ? dica : inv.phrase.text}
+      // O texto da pessoa (nomes, testes) fica só na tela: o Ouvir lê a frase fixa da tarefa.
+      ouvir={vis.dica ? dica : inv.phrase.own ? copy.frase[vis.tarefa] : inv.phrase.text}
+      zappy={vis.dica}
+      pedirDica={{ aberta: vis.dica, onClick: vis.toggleDica }}
+      teclas={
+        inv.apoios.atalhos
+          ? [
+              ...teclasDoInventor(),
+              [copy.cotas.tecla, copy.rodape.atalhos.cotas],
+              [copy.corte.tecla, copy.rodape.atalhos.corte],
+            ]
+          : []
+      }
+    />
   )
 }

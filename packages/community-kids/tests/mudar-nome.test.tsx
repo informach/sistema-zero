@@ -77,7 +77,7 @@ function fixture(
   }
 }
 async function nickname() {
-  return await screen.findByLabelText<HTMLInputElement>('Meu apelido')
+  return await screen.findByLabelText<HTMLInputElement>(/^Meu (nome|apelido)$/)
 }
 function save() {
   fireEvent.click(screen.getByRole('button', { name: 'Guardar' }))

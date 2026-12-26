@@ -13,7 +13,7 @@ import {
 } from '@sistemazero/ui/kids'
 import { Textarea } from '@sistemazero/ui/textarea'
 import { Check, CheckCheck, CheckCircle2, Lightbulb, Send, Share2, Undo2 } from 'lucide-react'
-import { type ReactNode, useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { VoiceInputButton } from '../voice-input/voice-input-button'
 import { ZappyOuvirButton } from '../zappy-ouvir-button'
 import { useFaixaDaAtividade } from './faixa'
@@ -35,7 +35,8 @@ export interface RecadoDoEnvio {
   voz: { viewerId: string | null; destaque: boolean } | null
 }
 
-function Recado({ recado, parado }: { recado: RecadoDoEnvio; parado: boolean }) {
+/** O campo do recado, com o "Falar" quando a fala está ligada. */
+export function Recado({ recado, parado }: { recado: RecadoDoEnvio; parado: boolean }) {
   const kids = usePecasDoKids()
   const caixa = {
     id: recado.id,

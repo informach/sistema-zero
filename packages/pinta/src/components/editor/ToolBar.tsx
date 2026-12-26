@@ -1,4 +1,5 @@
 import { useCreatorPresentation } from '@sistemazero/ui/creator-presentation'
+import { usePecasDoKids } from '@sistemazero/ui/kids'
 /**
  * Caixa de ferramentas do motor pixel (layout de programa de desenho): em cima
  * os TAMANHOS do traço, no meio as ferramentas em DUAS colunas (com os toggles
@@ -93,6 +94,7 @@ export function ToolBar({
   orientation?: 'vertical' | 'horizontal'
 }): JSX.Element {
   const vertical = orientation === 'vertical'
+  const kids = usePecasDoKids()
   const presentation = useCreatorPresentation()
   const [expansion, setExpanded] = useState<boolean | null>(null)
   const expanded = expansion ?? presentation?.detail === 'expanded'
@@ -439,7 +441,7 @@ export function ToolBar({
     >
       <div className={`shrink-0 ${TOOL_GRID}`}>{brushSizes}</div>
       {divider}
-      {disclosure}
+      {kids ? null : disclosure}
       <div className="relative flex min-h-0 flex-1 flex-col">
         <div
           ref={middleRef}
@@ -448,7 +450,10 @@ export function ToolBar({
           {groups.map((group, index) => (
             <Fragment key={group.name}>
               {index > 0 ? divider : null}
-              <div className={TOOL_GRID}>{group.nodes}</div>
+              <div className={TOOL_GRID}>
+                {group.nodes}
+                {kids && index === groups.length - 1 ? disclosure : null}
+              </div>
             </Fragment>
           ))}
         </div>
