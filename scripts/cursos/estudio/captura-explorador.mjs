@@ -115,6 +115,7 @@ const FORA = [
 const navegador = await chromium.launch()
 async function pagina(busca, projeto = true) {
   const p = await navegador.newPage({ viewport: TELA, hasTouch: true })
+  p.setDefaultTimeout(12000)
   await p.goto(`${base}/?${new URLSearchParams(busca)}`, { timeout: 60000 })
   const pronta = projeto ? p.getByRole('treeitem').first() : p.locator('iframe').first()
   await pronta.waitFor({ timeout: 60000 })
@@ -210,7 +211,7 @@ async function daParte(curso, c, parte) {
   await parar(p)
   pecas[`base-${parte}`] = await ler(p, {
     seletor: '[data-estudio]',
-    fora: [...FORA, '.sz-pro-pill'],
+    fora: [...FORA, '[data-sz-selo-do-jogo]'],
     recortar: ['[data-lista]', '[data-cartao]'],
   })
   pecas['botao-verificar'] = await lugar(p.getByRole('button', { name: 'Verificar projeto' }))
@@ -218,22 +219,17 @@ async function daParte(curso, c, parte) {
     pecas['botao-enviar'] = await lugar(p.getByRole('button', { name: 'Enviar meu projeto' }))
     await p.getByRole('button', { name: 'Enviar meu projeto' }).tap()
     await p.waitForTimeout(700)
-    await p
-      .locator('[role="dialog"]')
-      .filter({ hasText: 'Enviar o seu projeto?' })
-      .last()
-      .evaluate((el) => el.setAttribute('data-janela', ''))
+    const janela = p.getByRole('dialog').filter({ hasText: 'Enviar o seu projeto?' }).last()
+    await janela.evaluate((el) => el.setAttribute('data-janela', ''))
     pecas.envio = await ler(p, { seletor: '[data-janela]' })
-    pecas['pergunta-do-envio'] = await lugar(
-      p.locator('[role="dialog"] label[for="studio-teacher-message"]'),
-    )
+    pecas['pergunta-do-envio'] = await lugar(janela.getByText('Como foi montar o seu jogo?'))
     pecas['caixa-do-envio'] = await lugar(p.locator('#studio-teacher-message'))
     pecas['botao-confirmar'] = await lugar(
-      p.locator('[role="dialog"]').getByRole('button', { name: 'Enviar', exact: true }),
+      janela.getByRole('button', { name: 'Enviar', exact: true }),
     )
   }
   if (parte === c.partes[0]) {
-    pecas['selo-parado'] = await ler(p, { seletor: '.sz-pro-pill' })
+    pecas['selo-parado'] = await ler(p, { seletor: '[data-sz-selo-do-jogo]' })
     pecas.palco = await palco(p)
     // A mãozinha do Estúdio fica de fora: no vídeo quem toca é a mão da professora.
     pecas.fantasma = await ler(p, {
@@ -244,8 +240,8 @@ async function daParte(curso, c, parte) {
       pecas[`botao-${nome}`] = await lugar(quadro(p).locator('button').nth(i))
     await quadro(p).locator('button').first().click({ force: true })
     await p.waitForTimeout(500)
-    pecas['selo-rodando'] = await ler(p, { seletor: '.sz-pro-pill' })
-    pecas.lixeira = await lugar(p.locator('.blocklyTrash').first())
+    pecas['selo-rodando'] = await ler(p, { seletor: '[data-sz-selo-do-jogo]' })
+    pecas.lixeira = await lugar(p.getByRole('button', { name: 'Lixeira', exact: true }))
     for (const g of c.gavetas) {
       await p.getByRole('treeitem', { name: g, exact: true }).tap()
       await p.waitForTimeout(450)

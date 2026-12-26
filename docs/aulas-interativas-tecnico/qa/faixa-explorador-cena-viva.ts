@@ -765,7 +765,7 @@ export const CURSOS: readonly CursoExplorador[] = [
         titulo: 'O caminho do seu jeito',
         livre: true,
         objetivo: 'Mudar o foguete de lugar, consertar o caminho e enviar.',
-        ponte: `Toque em Começo, o botão azul. Leve o foguete com o dedo para a casa que você quiser. Aperte Rodar. Se o robô não chegar, conte as casas e mude o número. Se precisar, mude a seta também. Rode de novo. ${ENVIAR}`,
+        ponte: `Toque em Começo, o botão branco com a setinha que volta. Leve o foguete com o dedo para a casa que você quiser. Aperte Rodar. Se o robô não chegar, conte as casas e mude o número. Se precisar, mude a seta também. Rode de novo. ${ENVIAR}`,
         depois: trilhaDoRobo(
           [
             andar('cima', 1),
