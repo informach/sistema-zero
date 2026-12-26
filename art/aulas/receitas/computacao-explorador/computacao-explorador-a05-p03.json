@@ -27,9 +27,7 @@
       "escala": 0.88,
       "de": "Olha os dois balões",
       "ate": "Depois troque",
-      "pulsar": [
-        "o vermelho é grande"
-      ]
+      "pulsar": ["o vermelho é grande"]
     },
     {
       "arte": "clube-balao-a",
@@ -39,9 +37,7 @@
       "escala": 0.56,
       "de": "Olha os dois balões",
       "ate": "Depois troque",
-      "pulsar": [
-        "azul é pequeno"
-      ]
+      "pulsar": ["azul é pequeno"]
     },
     {
       "arte": "clube-fala-maior",
@@ -177,9 +173,7 @@
       "y": 597,
       "escala": 1.17,
       "de": "Agora é a sua vez",
-      "pulsar": [
-        "Toque em verdadeiro"
-      ]
+      "pulsar": ["Toque em verdadeiro"]
     },
     {
       "arte": "clube-cartao-f",
@@ -188,9 +182,7 @@
       "y": 597,
       "escala": 1.17,
       "de": "Agora é a sua vez",
-      "pulsar": [
-        "ou falso"
-      ]
+      "pulsar": ["ou falso"]
     },
     {
       "arte": "clube-duas-torres",
@@ -213,9 +205,7 @@
       "ate": "Olha os dois balões",
       "compor": [
         {
-          "ids": [
-            "helena"
-          ],
+          "ids": ["helena"],
           "dx": 722,
           "dy": -66,
           "escala": 1
@@ -234,10 +224,7 @@
       "ate": "Depois troque",
       "compor": [
         {
-          "ids": [
-            "helena",
-            "debinha-crianca"
-          ],
+          "ids": ["helena", "debinha-crianca"],
           "ocultar": true,
           "firme": true
         }
@@ -255,10 +242,7 @@
       "ate": "Agora é a sua vez",
       "compor": [
         {
-          "ids": [
-            "helena",
-            "debinha-crianca"
-          ],
+          "ids": ["helena", "debinha-crianca"],
           "ocultar": true,
           "firme": true
         }
@@ -406,19 +390,6 @@
   },
   "tratamentoVoz": {
     "sha256": "7468f7e569f819a35a83ee2539773295ead026069a5af360bbb81ed254a94f77",
-    "tempos": [
-      [
-        27.09,
-        27.09
-      ],
-      [
-        27.96,
-        27.69
-      ],
-      [
-        28.27,
-        28.27
-      ]
-    ]
+    "tempos": [[27.09, 27.09], [27.96, 27.69], [28.27, 28.27]]
   }
 }

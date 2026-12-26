@@ -26,9 +26,7 @@
       "escala": 1.81,
       "de": "Agora presta atenção",
       "ate": "A bola está na cesta",
-      "pulsar": [
-        "muda tudo não"
-      ]
+      "pulsar": ["muda tudo não"]
     },
     {
       "arte": "clube-tapetinho",
@@ -170,9 +168,7 @@
       "ate": "Agora presta atenção",
       "compor": [
         {
-          "ids": [
-            "helena"
-          ],
+          "ids": ["helena"],
           "dx": 722,
           "dy": -66,
           "escala": 1
@@ -191,10 +187,7 @@
       "ate": "Faça o joinha",
       "compor": [
         {
-          "ids": [
-            "helena",
-            "dede-crianca"
-          ],
+          "ids": ["helena", "dede-crianca"],
           "ocultar": true,
           "firme": true
         }

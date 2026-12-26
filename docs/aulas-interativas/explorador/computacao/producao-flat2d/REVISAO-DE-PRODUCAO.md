@@ -33,3 +33,10 @@ A sequência passa de selecionar pistas a ordenar passos, repetir, negar e divid
 - No jogo, a bandeira tem espaço próprio acima da locomotiva. A casa atual e as já percorridas têm destaques distintos. A previsão fica ao lado da contagem realizada. O teste por toque explorador-trem.spec.ts cobriu erros de regra e de contagem, correção, posição da bandeira e conclusão dos dois momentos.
 - Conferi as emendas do Dedé e do Zappy, separei a entrada do Zappy da voz da Helena e corrigi o início de “Três passos” na saída da pausa. A conferência de boca passou nos 144 quadros dos dois convidados, inclusive nos dois EdSVG reabertos a partir do ZIP.
 - MP4 com 3.521 quadros, −18,3 LUFS e pico verdadeiro de −2,6 dB. O corte de 60,03 s tem 3,24 s de silêncio. A contagem da segunda parte dura 4,06 s. Cópias verificadas por hash. Aguarda validação editorial.
+
+## 5 · Verdadeiro ou falso?
+
+- No primeiro exemplo, a câmera se aproxima do polegar da Helena e o cartão correspondente aparece ao lado da mão. O Zappy propõe uma frase falsa sem cobrir a cadeira ou o urso. O Dedé e a Debinha fazem o gesto de resposta depois da pausa de reflexão.
+- A mesma bola permanece na cesta quando muda a frase. Em seguida, a frase fica parada e a bola sai da cesta. A comparação dos balões mostra o que fazer quando a frase começa com “não é verdade que”. O final apresenta os botões, a mudança da frase e as torres.
+- A caixa ganhou fundo, borda e frente e o robô fica claramente dentro ou ao lado dela. O vídeo usa as formas da própria atividade. O teste explorador-verdade.spec.ts cobriu as seis decisões com erros e novas tentativas. Após integrar a correção da bandeira do mapa, os sete testes por toque das aulas 1 a 5 passaram juntos.
+- O pacote reabriu com um EdAula e três EdSVG. Conferi 163 quadros das falas do Zappy e do Dedé e ouvi as seis pausas. O MP4 tem 5.433 quadros, −18,4 LUFS e pico verdadeiro de −2,6 dB. Há 3,17 s de silêncio nas duas emendas, aos 56,23 s e 113,77 s. Arquivos de entrega conferidos por hash. Falta validação editorial.

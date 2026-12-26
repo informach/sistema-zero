@@ -202,9 +202,7 @@
       "ate": "Eu digo uma frase",
       "compor": [
         {
-          "ids": [
-            "helena"
-          ],
+          "ids": ["helena"],
           "dx": 722,
           "dy": -66,
           "escala": 1
@@ -234,11 +232,7 @@
       "ate": "Quem decide",
       "compor": [
         {
-          "ids": [
-            "helena",
-            "dede-crianca",
-            "zappy"
-          ],
+          "ids": ["helena", "dede-crianca", "zappy"],
           "ocultar": true,
           "firme": true
         }
@@ -393,23 +387,6 @@
   },
   "tratamentoVoz": {
     "sha256": "f5b56f241d0ff5ad3db1d205a01a8ea2458784034ae6bb82344721179ba2310f",
-    "tempos": [
-      [
-        24.8,
-        24.8
-      ],
-      [
-        26.41,
-        25.72
-      ],
-      [
-        26.5,
-        26.02
-      ],
-      [
-        26.81,
-        26.81
-      ]
-    ]
+    "tempos": [[24.8, 24.8], [26.41, 25.72], [26.5, 26.02], [26.81, 26.81]]
   }
 }
