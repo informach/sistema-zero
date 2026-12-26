@@ -164,26 +164,26 @@ export function Rodadas({
 export function Palco({
   lugar,
   solto = false,
+  noChao = false,
   aviso,
   className,
   style,
   children,
   ...resto
 }: {
-  noChao = false,
   lugar?: LugarDoPalco
   /** O `AvisoCurto` por cima das peças: o passo do exemplo, a rodada que voltou ao começo. */
   aviso?: ReactNode
   /** As peças ocupam o palco inteiro, sem a margem de dentro. */
   solto?: boolean
+  /** As peças apoiadas embaixo, no chão do lugar: a turma na abertura e na pausa. */
+  noChao?: boolean
   style?: CSSProperties
 } & ComponentPropsWithoutRef<'div'>) {
   return (
     <div {...resto} className={clsx('kz-carta kz-palco', className)} style={style}>
       {lugar ? (
         <span
-  /** As peças apoiadas embaixo, no chão do lugar: a turma na abertura e na pausa. */
-  noChao?: boolean
           className="kz-palco__lugar"
           aria-hidden
           // biome-ignore lint/security/noDangerouslySetInnerHtml: desenho fixo de `fundos.ts`
@@ -210,20 +210,20 @@ export function PeDoJogo({
   dica,
   apoio,
   acao,
+  emPilha = false,
   children,
 }: {
   dica?: ReactNode
   apoio?: ApoioDoJogo
   acao?: ReactNode
+  /** No celular, um botão por linha, com a ação primeiro: as pausas e o resultado da prova. */
+  emPilha?: boolean
   children?: ReactNode
-  emPilha = false,
 }) {
   return (
     <footer className="kz-pe-do-jogo" data-em-pilha={emPilha || undefined}>
       {dica}
       {apoio ? <span className="kz-jogo__no-pe">{apoio('pe')}</span> : null}
-  /** No celular, um botão por linha, com a ação primeiro: as pausas e o resultado da prova. */
-  emPilha?: boolean
       {children}
       {acao ? <span className="kz-pe-do-jogo__acao">{acao}</span> : null}
     </footer>

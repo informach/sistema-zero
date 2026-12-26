@@ -7892,6 +7892,7 @@
   .kz-jogo {
     container: kz-jogo / inline-size;
     display: flex;
+    flex: 1 0 auto;
     flex-direction: column;
     width: 100%;
     min-height: 100%;
@@ -7903,7 +7904,6 @@
     background: linear-gradient(175deg, #ceeefd 0%, #aae3f6 55%, #92daef 100%);
   }
   .kz-mar[data-materia="financas"]:not([data-band="faisca"], [data-band="faisca"] *) {
-    flex: 1 0 auto;
     background: linear-gradient(175deg, #d5f5ee 0%, #aee8dd 55%, #93dccf 100%);
   }
   .kz-mar[data-materia="computacao"]:not([data-band="faisca"], [data-band="faisca"] *) {
@@ -8103,6 +8103,13 @@
     .kz-pe-do-jogo__acao > .kz-botao {
       flex: 1;
     }
+    .kz-pe-do-jogo[data-em-pilha] > .kz-botao,
+    .kz-pe-do-jogo[data-em-pilha] > .kz-pe-do-jogo__acao {
+      flex-basis: 100%;
+    }
+    .kz-pe-do-jogo[data-em-pilha] > .kz-pe-do-jogo__acao {
+      order: -1;
+    }
   }
 
   [data-band="faisca"] .kz-jogo__adulto {
@@ -8116,13 +8123,6 @@
     width: 1px;
     height: 1px;
     overflow: hidden;
-    .kz-pe-do-jogo[data-em-pilha] > .kz-botao,
-    .kz-pe-do-jogo[data-em-pilha] > .kz-pe-do-jogo__acao {
-      flex-basis: 100%;
-    }
-    .kz-pe-do-jogo[data-em-pilha] > .kz-pe-do-jogo__acao {
-      order: -1;
-    }
     clip-path: inset(50%);
   }
   @container kz-jogo (width < 40rem) {
@@ -8581,11 +8581,38 @@
     grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
     gap: calc(var(--fx-vao) * 0.5);
   }
+  .kz-folhas[data-divisao="uma"] {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 51.25rem;
+    margin-inline: auto;
+  }
   .kz-folhas__pilha {
     display: flex;
     flex-direction: column;
     gap: calc(var(--fx-vao) * 0.5);
     min-width: 0;
+  }
+  /* A abertura não tem palco em volta: as duas colunas enchem a tela. */
+  .kz-jogo__corpo > .kz-folhas {
+    flex: 1;
+  }
+  .kz-folha > .kz-botao {
+    align-self: flex-start;
+  }
+  .kz-com-a-turma {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    align-items: end;
+    gap: calc(var(--fx-vao) * 0.8);
+    width: 100%;
+    max-width: 66.25rem;
+    margin: auto auto 0;
+  }
+  .kz-com-a-turma > .kz-folha {
+    align-self: center;
+  }
+  .kz-palco__frente[data-no-chao] {
+    justify-content: flex-end;
   }
   .kz-folha {
     display: flex;
@@ -8620,6 +8647,84 @@
   .kz-folha--conversa > :is(.kz-topico, .kz-pilulas, .kz-frases) {
     width: 100%;
     text-align: start;
+  }
+
+  /* A figura da questão e o papel transparente de rabiscar. */
+  .kz-riscavel {
+    position: relative;
+    display: grid;
+    flex: 1;
+    align-items: center;
+    min-height: 13rem;
+    border-radius: calc(var(--fx-raio) * 0.9);
+  }
+  .kz-riscavel[data-menor] {
+    flex: none;
+    min-height: 0;
+  }
+  .kz-riscavel[data-menor] > * {
+    max-width: 23.75rem;
+  }
+  .kz-riscavel[data-riscando] {
+    box-shadow: 0 0 0 4px var(--kz-rosa);
+  }
+  .kz-riscavel > :not([data-rabisco]) {
+    width: 100%;
+    max-width: 32.5rem;
+    max-height: 100%;
+    margin-inline: auto;
+  }
+  .kz-riscavel > [data-rabisco] {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    fill: none;
+    stroke: var(--kz-rosa);
+    stroke-width: 5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    pointer-events: none;
+  }
+  .kz-riscavel > [data-rabisco="ligado"] {
+    cursor: crosshair;
+    pointer-events: auto;
+    touch-action: none;
+  }
+
+  /* O papel em branco de desenhar a resposta. */
+  .kz-papel {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    border-radius: var(--fx-raio);
+    background: #fff;
+    box-shadow: inset 0 0 0 3px var(--kz-rosa);
+  }
+  .kz-papel > :is(img, svg) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .kz-papel > svg {
+    fill: none;
+    stroke: var(--kz-rosa);
+    stroke-width: 5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .kz-papel > svg[data-rabisco="ligado"] {
+    cursor: crosshair;
+    touch-action: none;
+  }
+  .kz-papel > span {
+    position: absolute;
+    inset: auto 0.75rem 0.5rem;
+    color: var(--sz-ink-muted);
+    font-size: var(--fx-apoio);
+    font-weight: 700;
+    pointer-events: none;
   }
 
   .kz-alternativas {
@@ -8759,39 +8864,12 @@
     background: var(--sz-card);
     box-shadow: inset 0 0 0 2px var(--kz-traco);
     color: var(--sz-ink);
-  .kz-folhas[data-divisao="uma"] {
-    grid-template-columns: minmax(0, 1fr);
-    max-width: 51.25rem;
-    margin-inline: auto;
-  }
     font-family: var(--font-display, "Baloo 2", "Trebuchet MS", sans-serif);
     font-weight: 800;
     font-size: 1.1em;
     line-height: 1;
     cursor: pointer;
     touch-action: manipulation;
-  /* A abertura não tem palco em volta: as duas colunas enchem a tela. */
-  .kz-jogo__corpo > .kz-folhas {
-    flex: 1;
-  }
-  .kz-folha > .kz-botao {
-    align-self: flex-start;
-  }
-  .kz-com-a-turma {
-    display: grid;
-    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-    align-items: end;
-    gap: calc(var(--fx-vao) * 0.8);
-    width: 100%;
-    max-width: 66.25rem;
-    margin: auto auto 0;
-  }
-  .kz-com-a-turma > .kz-folha {
-    align-self: center;
-  }
-  .kz-palco__frente[data-no-chao] {
-    justify-content: flex-end;
-  }
   }
   .kz-questao:disabled {
     cursor: default;
@@ -8827,84 +8905,6 @@
     border: 3px dashed var(--kz-traco);
     box-shadow: none;
   }
-  /* A figura da questão e o papel transparente de rabiscar. */
-  .kz-riscavel {
-    position: relative;
-    display: grid;
-    flex: 1;
-    align-items: center;
-    min-height: 13rem;
-    border-radius: calc(var(--fx-raio) * 0.9);
-  }
-  .kz-riscavel[data-menor] {
-    flex: none;
-    min-height: 0;
-  }
-  .kz-riscavel[data-menor] > * {
-    max-width: 23.75rem;
-  }
-  .kz-riscavel[data-riscando] {
-    box-shadow: 0 0 0 4px var(--kz-rosa);
-  }
-  .kz-riscavel > :not([data-rabisco]) {
-    width: 100%;
-    max-width: 32.5rem;
-    max-height: 100%;
-    margin-inline: auto;
-  }
-  .kz-riscavel > [data-rabisco] {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    fill: none;
-    stroke: var(--kz-rosa);
-    stroke-width: 5;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-    pointer-events: none;
-  }
-  .kz-riscavel > [data-rabisco="ligado"] {
-    cursor: crosshair;
-    pointer-events: auto;
-    touch-action: none;
-  }
-
-  /* O papel em branco de desenhar a resposta. */
-  .kz-papel {
-    position: relative;
-    width: 100%;
-    overflow: hidden;
-    border-radius: var(--fx-raio);
-    background: #fff;
-    box-shadow: inset 0 0 0 3px var(--kz-rosa);
-  }
-  .kz-papel > :is(img, svg) {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-  }
-  .kz-papel > svg {
-    fill: none;
-    stroke: var(--kz-rosa);
-    stroke-width: 5;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-  }
-  .kz-papel > svg[data-rabisco="ligado"] {
-    cursor: crosshair;
-    touch-action: none;
-  }
-  .kz-papel > span {
-    position: absolute;
-    inset: auto 0.75rem 0.5rem;
-    color: var(--sz-ink-muted);
-    font-size: var(--fx-apoio);
-    font-weight: 700;
-    pointer-events: none;
-  }
-
   .kz-questao[aria-current] {
     box-shadow: inset 0 0 0 4px var(--sz-action);
   }
@@ -8949,6 +8949,13 @@
     height: 0.8125rem;
   }
 
+  .kz-onde > b {
+    white-space: nowrap;
+  }
+  .kz-onde > .kz-progresso {
+    width: 8rem;
+  }
+
   /* O plano ao lado da questão, no computador. */
   .kz-plano-ao-lado {
     display: flex;
@@ -8991,6 +8998,35 @@
     color: var(--kz-quase-texto);
   }
 
+  .kz-festa-da-prova {
+    --kz-cena: min(21rem, 38dvh);
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    gap: calc(var(--fx-vao) * 0.4);
+    min-width: 0;
+    color: #fff;
+    text-align: center;
+  }
+  .kz-festa-da-prova > p {
+    margin: 0;
+    font-weight: 800;
+  }
+  .kz-festa-da-prova > .kz-linha {
+    justify-content: center;
+  }
+  .kz-festa-da-prova > .kz-festa-da-prova__conta {
+    padding: 0.15em 0.8em;
+    border-radius: 999px;
+    background: #fff;
+    color: var(--kz-noite);
+    font-family: var(--font-display, "Baloo 2", "Trebuchet MS", sans-serif);
+    font-size: var(--fx-secao);
+  }
+  .kz-folhas[data-divisao="resultado"] .kz-festa-da-prova {
+    --kz-cena: min(12.5rem, 24dvh);
+  }
+
   .kz-topico {
     display: flex;
     align-items: flex-start;
@@ -9010,6 +9046,62 @@
   .kz-topico__texto > p {
     margin: 0;
     white-space: pre-line;
+  }
+
+  .kz-criterios {
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--fx-vao) * 0.36);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .kz-criterio {
+    display: flex;
+    align-items: baseline;
+    gap: 0.7em;
+    font-weight: 700;
+    text-align: start;
+  }
+  .kz-criterio > .kz-nome {
+    flex: none;
+    min-width: 2.6em;
+  }
+
+  .kz-valor-para-mexer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 0.6em;
+    font-weight: 800;
+  }
+  .kz-valor-para-mexer > input {
+    flex: 1 1 10rem;
+    min-width: 0;
+    height: max(2.75rem, var(--fx-toque) * 0.8);
+    margin: 0;
+    accent-color: var(--sz-action);
+  }
+  .kz-barras {
+    display: grid;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .kz-barras > li {
+    display: grid;
+    grid-template-columns: minmax(5rem, 8rem) minmax(0, 1fr) max-content;
+    align-items: center;
+    gap: 0.6em;
+    font-size: var(--fx-apoio);
+    font-weight: 800;
+  }
+  .kz-barras i {
+    height: 0.75rem;
+    min-width: 0.1875rem;
+    border-radius: 999px;
+    background: var(--kz-cor);
   }
 
   .kz-frases {
@@ -9127,18 +9219,14 @@
   }
   .kz-tecla > svg {
     width: calc(var(--fx-icone) * 0.9);
-  .kz-onde > b {
-    white-space: nowrap;
-  }
-  .kz-onde > .kz-progresso {
-    width: 8rem;
-  }
-
     height: calc(var(--fx-icone) * 0.9);
   }
 
   @container kz-jogo (width < 56.25rem) {
     .kz-folhas[data-divisao] {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .kz-com-a-turma {
       grid-template-columns: minmax(0, 1fr);
     }
     .kz-folhas[data-divisao="fila"] {
@@ -9155,6 +9243,9 @@
     .kz-turma,
     .kz-festa-da-prova {
       --kz-cena: 9rem;
+    }
+    .kz-riscavel {
+      min-height: 8rem;
     }
   }
     [data-band="arquiteto"],
@@ -9177,35 +9268,6 @@ html:not([data-sz-ouvir="true"]):is(
   .kz-ouvir:not(.kz-ouvir--apoios, [data-ouvir="sempre"] *),
 html:not([data-sz-ouvir="true"])
   :is([data-band="arquiteto"], [data-band="visionario"], [data-band="realizador"])
-  .kz-festa-da-prova {
-    --kz-cena: min(21rem, 38dvh);
-    display: grid;
-    align-content: center;
-    justify-items: center;
-    gap: calc(var(--fx-vao) * 0.4);
-    min-width: 0;
-    color: #fff;
-    text-align: center;
-  }
-  .kz-festa-da-prova > p {
-    margin: 0;
-    font-weight: 800;
-  }
-  .kz-festa-da-prova > .kz-linha {
-    justify-content: center;
-  }
-  .kz-festa-da-prova > .kz-festa-da-prova__conta {
-    padding: 0.15em 0.8em;
-    border-radius: 999px;
-    background: #fff;
-    color: var(--kz-noite);
-    font-family: var(--font-display, "Baloo 2", "Trebuchet MS", sans-serif);
-    font-size: var(--fx-secao);
-  }
-  .kz-folhas[data-divisao="resultado"] .kz-festa-da-prova {
-    --kz-cena: min(12.5rem, 24dvh);
-  }
-
   .kz-ouvir:not(.kz-ouvir--apoios, [data-ouvir="sempre"] *),
 html[data-sz-ouvir="false"] .kz-ouvir:not(.kz-ouvir--apoios) {
   display: none;
@@ -9227,62 +9289,6 @@ html[data-sz-ouvir="false"] .kz-ouvir:not(.kz-ouvir--apoios) {
   }
 }
 @keyframes kz-corre {
-  .kz-criterios {
-    display: flex;
-    flex-direction: column;
-    gap: calc(var(--fx-vao) * 0.36);
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-  .kz-criterio {
-    display: flex;
-    align-items: baseline;
-    gap: 0.7em;
-    font-weight: 700;
-    text-align: start;
-  }
-  .kz-criterio > .kz-nome {
-    flex: none;
-    min-width: 2.6em;
-  }
-
-  .kz-valor-para-mexer {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.25rem 0.6em;
-    font-weight: 800;
-  }
-  .kz-valor-para-mexer > input {
-    flex: 1 1 10rem;
-    min-width: 0;
-    height: max(2.75rem, var(--fx-toque) * 0.8);
-    margin: 0;
-    accent-color: var(--sz-action);
-  }
-  .kz-barras {
-    display: grid;
-    gap: 0.5rem;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-  .kz-barras > li {
-    display: grid;
-    grid-template-columns: minmax(5rem, 8rem) minmax(0, 1fr) max-content;
-    align-items: center;
-    gap: 0.6em;
-    font-size: var(--fx-apoio);
-    font-weight: 800;
-  }
-  .kz-barras i {
-    height: 0.75rem;
-    min-width: 0.1875rem;
-    border-radius: 999px;
-    background: var(--kz-cor);
-  }
-
   from {
     left: -45%;
   }
@@ -9318,9 +9324,3 @@ html[data-sz-ouvir="false"] .kz-ouvir:not(.kz-ouvir--apoios) {
 [data-sz-reduced-motion="true"] .kz-espera__linha::after {
   animation: none;
 }
-    .kz-com-a-turma {
-      grid-template-columns: minmax(0, 1fr);
-    }
-    .kz-riscavel {
-      min-height: 8rem;
-    }
