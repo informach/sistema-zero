@@ -123,6 +123,7 @@ export class DrizzleMessageRepository
   constructor(
     private readonly db: Database,
     private readonly clock: Clock = systemClock,
+    private readonly whatsappTestRecipient?: string,
   ) {}
 
   private qualifiedReceipt(
@@ -433,6 +434,10 @@ export class DrizzleMessageRepository
         .where(
           and(
             eq(messages.channel, 'whatsapp'),
+            // Filtrar antes do claim preserva status, tentativas e prioridade dos outros destinos.
+            this.whatsappTestRecipient === undefined
+              ? undefined
+              : eq(messages.recipientPhone, this.whatsappTestRecipient),
             inArray(messages.status, ['QUEUED', 'SCHEDULED', 'SENDING']),
             lte(messages.scheduledAt, now),
             lte(messages.nextAttemptAt, now),

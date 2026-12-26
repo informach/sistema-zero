@@ -90,7 +90,7 @@ export function createApplication(env: Env): Application {
 
   // Repositórios
   const templates = new DrizzleTemplateRepository(db)
-  const messages = new DrizzleMessageRepository(db)
+  const messages = new DrizzleMessageRepository(db, systemClock, env.WA_TEST_RECIPIENT)
   const senders = new DrizzleSenderRepository(db)
   const instances = new DrizzleWhatsAppInstanceRepository(db)
   const suppressions = new DrizzleSuppressionRepository(db)
@@ -271,6 +271,7 @@ export function createApplication(env: Env): Application {
     logger,
     async start() {
       outboxPoller.start()
+      if (env.WA_TEST_RECIPIENT) logger.info('whatsapp.test_recipient.restricted')
       sendWorker.start()
       if (env.PG_LISTEN_ENABLED) {
         await notifications.listen(PG_CHANNELS.outbox, () => outboxPoller.wake())
