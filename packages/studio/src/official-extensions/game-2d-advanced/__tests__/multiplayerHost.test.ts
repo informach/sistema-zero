@@ -273,3 +273,93 @@ test('a variante Multiplayer não entra no motor que o jogo individual carrega',
   expect(gameKitRuntime.includes('registerGameKit')).toBe(false)
   expect(gameKitMultiplayerRuntime.includes('registerGameKit')).toBe(true)
 })
+
+describe('a aventura na partida (MP-35, lote C)', () => {
+  const tiles = (block: number) => [
+    '................',
+    '................',
+    '................',
+    `${'.'.repeat(block)}#${'.'.repeat(15 - block)}`,
+    '................',
+    '################',
+  ]
+  const stage = (id: string, block: number, nextStage = '') => ({
+    schemaVersion: 1 as const,
+    id,
+    world: 1,
+    order: 1,
+    theme: 'campo',
+    width: 16,
+    height: 6,
+    tiles: tiles(block),
+    entities: [{ kind: 'hero' as const, id: 'inicio', x: 2, y: 4 }],
+    triggers: [],
+    timeLimit: 0,
+    ...(nextStage ? { nextStage } : {}),
+  })
+  async function adventure() {
+    const run = multiplayer()
+    await startPlaying(run.h, 256, 96)
+    run.h.api.defineCampaign({
+      id: 'festa',
+      version: 1,
+      firstStage: 'campo-1',
+      players: 1,
+      seed: 1,
+      requiredGems: 0,
+    })
+    run.h.api.defineCampaignStage(stage('campo-1', 3, 'campo-2'))
+    run.h.api.defineCampaignStage(stage('campo-2', 11))
+    run.h.api.startCampaign('campo-1')
+    run.h.api.setState('jogando')
+    return run
+  }
+  let clock = 0
+  const frames = (h: ReturnType<typeof multiplayer>['h'], count: number) => {
+    for (let index = 0; index < count; index++) {
+      clock += 1000 / 60
+      h.nextFrame(clock)
+    }
+  }
+  const drewTileAt = (x: number, y: number) =>
+    spy.rects.some((rect) => rect[0] === x && rect[1] === y && rect[2] === 16 && rect[3] === 16)
+
+  test('as fases na ordem do projeto; mostrar a fase da partida para a aventura local', async () => {
+    const { h, native } = await adventure()
+    expect(native.campaign.stages()).toEqual([
+      { id: 'campo-1', width: 16, height: 6 },
+      { id: 'campo-2', width: 16, height: 6 },
+    ])
+    // Antes da partida mostrar uma fase, a aventura individual anda como sempre.
+    const before = h.api.campaignHero()!.x
+    h.fire('keydown', { key: 'ArrowRight', repeat: false, preventDefault() {} })
+    frames(h, 10)
+    expect(h.api.campaignHero()!.x).toBeGreaterThan(before)
+    // A partida mostra a fase 2: o herói local para, o cenário é o da fase 2 (o bloco solto na
+    // coluna 11) e não o da fase 1 (coluna 3).
+    expect(native.campaign.show(1)).toBe(true)
+    const frozen = h.api.campaignHero()!.x
+    spy.clear()
+    frames(h, 10)
+    expect(h.api.campaignHero()!.x).toBe(frozen)
+    expect(drewTileAt(11 * 16, 3 * 16)).toBe(true)
+    expect(drewTileAt(3 * 16, 3 * 16)).toBe(false)
+    // "Jogar de novo" do projeto carrega a fase local outra vez; a partida continua mandando.
+    h.api.restartGame()
+    h.api.setState('jogando')
+    spy.clear()
+    frames(h, 10)
+    expect(drewTileAt(11 * 16, 3 * 16)).toBe(true)
+    expect(drewTileAt(3 * 16, 3 * 16)).toBe(false)
+    expect(native.campaign.show(7)).toBe(false)
+    expect(native.campaign.show(-1)).toBe(false)
+    // Sem a fase da partida, o cenário dela some (a aventura local não volta sozinha).
+    native.campaign.hide()
+    spy.clear()
+    frames(h, 2)
+    expect(drewTileAt(11 * 16, 3 * 16)).toBe(false)
+    native.dispose()
+    expect(native.campaign.stages()).toEqual([])
+    expect(native.campaign.show(0)).toBe(false)
+  })
+})

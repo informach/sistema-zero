@@ -1,5 +1,6 @@
 import { lazy, Suspense, useEffect, useId, useMemo, useRef, useState } from 'react'
-import { cn, IconArrowLeft, IconBook, IconFile } from '#ui'
+import { IconArrowLeft, IconBook } from '#ui'
+import { LadrilhoDoArquivo } from '../../../components/code/LadrilhoDoArquivo'
 import { ProFileTree, type ProFileTreeProps } from '../../../components/code/ProFileTree'
 import { proFileBaseName, proFileKind } from '../../../components/code/proFileKinds'
 import type { ProExample } from '../../../core/proExamples'
@@ -216,12 +217,7 @@ export function ProNavigator({
                           )
                       }}
                     >
-                      <span
-                        aria-hidden="true"
-                        className={cn('sz-pro-tile sz-pro-tile--sm', `sz-pro-tile--${kind.tone}`)}
-                      >
-                        {kind.short || <IconFile />}
-                      </span>
+                      <LadrilhoDoArquivo menor kind={kind} />
                       <span className="min-w-0 flex-1">
                         <span className="sz-pro-row__name font-mono">{reference.exportName}</span>
                         <span className="sz-pro-row__hint">{reference.path}</span>
@@ -375,12 +371,7 @@ export function ProNavigator({
                       aria-label={path}
                       onClick={() => items[0] && onResult(items[0])}
                     >
-                      <span
-                        aria-hidden="true"
-                        className={cn('sz-pro-tile sz-pro-tile--sm', `sz-pro-tile--${kind.tone}`)}
-                      >
-                        {kind.short || <IconFile />}
-                      </span>
+                      <LadrilhoDoArquivo menor kind={kind} />
                       <span className="min-w-0 flex-1">
                         <span className="sz-pro-row__name">{proFileBaseName(path)}</span>
                         <span className="sz-pro-row__hint">{path}</span>
@@ -389,12 +380,7 @@ export function ProNavigator({
                   ) : (
                     <>
                       <p className="m-0 mb-1 flex items-center gap-2 text-xs font-black">
-                        <span
-                          aria-hidden="true"
-                          className={cn('sz-pro-tile sz-pro-tile--sm', `sz-pro-tile--${kind.tone}`)}
-                        >
-                          {kind.short || <IconFile />}
-                        </span>
+                        <LadrilhoDoArquivo menor kind={kind} />
                         <span className="min-w-0 truncate" title={path}>
                           {proFileBaseName(path)}
                         </span>

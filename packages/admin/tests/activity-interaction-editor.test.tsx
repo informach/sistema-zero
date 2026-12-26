@@ -476,8 +476,10 @@ test('jogo da Faísca: as 39 rodadas do Avançado carregam, valem e o cartão co
           solution: round.solution,
         })
         expect(faiscaValid(value)).toBe(true)
-        // O desenho e as regras do Avançado vêm da rodada pronta: o aviso aparece.
-        expect(editor.container.textContent).toContain('Brincadeira do Avançado')
+        // O desenho e as regras do Avançado vêm da rodada pronta: o aviso aparece. A pergunta de três
+        // cartas é a mesma brincadeira em todos os níveis.
+        if (round.config.mechanic !== 'pergunta')
+          expect(editor.container.textContent).toContain('Brincadeira do Avançado')
       }
     // Cartão do jogo 1 (carros de três): a errada explica, a certa passa.
     const first = FAISCA_AVANCADO_ACTIVITIES[0]?.rounds[2]

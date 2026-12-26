@@ -3,7 +3,6 @@
 import {
   type ExploradorArrow,
   type ExploradorBootDirection,
-  type ExploradorShape,
   FAISCA_CARD_LETTERS,
   type FaiscaCardOption,
   type FaiscaGameConfig,
@@ -11,16 +10,20 @@ import {
   faiscaCardReading,
   isExploradorGame,
 } from '@sistemazero/core/activity-games'
+import type { CSSProperties } from 'react'
 import { cn } from '../../../lib/cn'
+import { ZappyStill } from '../../lesson-ui/mascot'
 import { ZappyOuvirButton } from '../../zappy-ouvir-button'
+import { BICHO } from './av-c-comum'
 import { BEAD_HEX } from './counting-games'
 import { FiguraDoAno } from './explorador/ano-figuras'
+import { FiguraDoTrem } from './explorador/trem-figuras'
 import { Dots, FAISCA_DAY_STYLE, FAISCA_PERSON_STYLE } from './faisca-game-kit'
 import { FiguraPlano, PecasPlano } from './plano-pecas'
 
 /**
  * Cartão de desafio (rodada 3 do Intermediário): a figura parada vem de quem chama; aqui ficam as
- * cinco alternativas de A a E, no formato das provas. Uma escolha por vez; a certa só o servidor
+ * alternativas de A a E (três na Faísca até o Intermediário), no formato das provas. Uma escolha por vez; a certa só o servidor
  * sabe. Toda alternativa é um botão grande, com o nome falado no `aria-label` e no Ouvir.
  */
 export function FaiscaCardOptions({
@@ -29,29 +32,34 @@ export function FaiscaCardOptions({
   disabled,
   marks,
   onChoose,
-  alvoDoOuvir = null,
+  semOuvir = false,
 }: Readonly<{
   config: FaiscaGameConfig
   choice: number | null
   disabled: boolean
   marks: ReadonlySet<string>
   onChoose: (index: number) => void
-  /** Explorador: o lado do Ouvir das alternativas, já desfazendo a escala do palco (56 px na tela). */
-  alvoDoOuvir?: number | null
+  /** Explorador: o Ouvir das alternativas fica junto do Testar, fora daqui (`CartaoOuvir`). */
+  semOuvir?: boolean
 }>) {
   const card = config.card
   if (!card) return null
   return (
     <fieldset className="@container/cartao flex flex-col gap-3" disabled={disabled}>
-      <legend className="sr-only">Escolha uma alternativa, de A até E</legend>
-      <div className="flex justify-end">
-        <ZappyOuvirButton
-          textos={[faiscaCardReading(card, eitherOf(config))]}
-          rotulo="Ouvir as alternativas"
-          style={alvoDoOuvir ? { height: alvoDoOuvir, minWidth: alvoDoOuvir } : undefined}
-        />
-      </div>
-      <div className="grid grid-cols-3 gap-2 @min-[34rem]/cartao:grid-cols-5 sm:gap-3">
+      <legend className="sr-only">
+        Escolha uma alternativa, de A até {FAISCA_CARD_LETTERS[card.options.length - 1]}
+      </legend>
+      {semOuvir ? null : (
+        <div className="flex justify-end">
+          <CartaoOuvir config={config} card={card} />
+        </div>
+      )}
+      <div
+        className={cn(
+          'grid grid-cols-3 gap-2 sm:gap-3',
+          card.options.length > 3 && '@min-[34rem]/cartao:grid-cols-5',
+        )}
+      >
         {card.options.map((option, index) => {
           const letter = FAISCA_CARD_LETTERS[index] ?? ''
           const chosen = choice === index
@@ -85,6 +93,61 @@ export function FaiscaCardOptions({
         })}
       </div>
     </fieldset>
+  )
+}
+
+/** O Ouvir que lê as alternativas do cartão. */
+export function CartaoOuvir({
+  config,
+  card,
+  style,
+}: Readonly<{
+  config: FaiscaGameConfig
+  card: NonNullable<FaiscaGameConfig['card']>
+  style?: CSSProperties
+}>) {
+  return (
+    <ZappyOuvirButton
+      textos={[leituraDoCartao(config, card)]}
+      rotulo="Ouvir as alternativas"
+      style={style}
+    />
+  )
+}
+
+/** As alternativas lidas em voz alta: “A, cinco. B, sete.” */
+export function leituraDoCartao(
+  config: FaiscaGameConfig,
+  card: NonNullable<FaiscaGameConfig['card']>,
+): string {
+  return faiscaCardReading(card, eitherOf(config))
+}
+
+/** O rosto de quem está na fila ou na cadeira. */
+function Rosto({ item, size }: Readonly<{ item: keyof typeof FAISCA_PERSON_STYLE; size: number }>) {
+  if (item === 'zappy')
+    return (
+      <span style={{ width: size, height: size }}>
+        <ZappyStill className="size-full" />
+      </span>
+    )
+  if (item === 'debinha' || item === 'dede')
+    return <FiguraPlano icon={item === 'debinha' ? 'lia' : 'leo'} size={size} />
+  const Bicho = BICHO[item as keyof typeof BICHO]
+  if (Bicho)
+    return (
+      <span style={{ width: size, height: size }}>
+        <Bicho className="size-full" />
+      </span>
+    )
+  const person = FAISCA_PERSON_STYLE[item]
+  return (
+    <span
+      className="flex size-9 items-center justify-center rounded-full text-lg font-black text-white sm:size-12 sm:text-xl"
+      style={{ background: person.color }}
+    >
+      {person.initial}
+    </span>
   )
 }
 
@@ -127,7 +190,11 @@ function OptionDrawing({
           </>
         )
       return (
-        <span className="flex flex-col items-center gap-2 text-violet-800" aria-hidden="true">
+        <span
+          data-fg-pontos
+          className="flex flex-col items-center gap-2 text-violet-800"
+          aria-hidden="true"
+        >
           {option.value > 0 ? <Dots count={option.value} /> : <span className="h-3" />}
           <span className="text-3xl font-black leading-none">{option.value}</span>
         </span>
@@ -148,8 +215,15 @@ function OptionDrawing({
     case 'pessoas': {
       if (!option.ids.length)
         return (
-          <span className="text-5xl font-black text-violet-400" aria-hidden="true">
-            ?
+          <span className="flex flex-col items-center" aria-hidden="true">
+            <span className="text-3xl font-black text-violet-400">?</span>
+            {config.mechanic === 'casas' ? (
+              <span className="flex items-center">
+                {config.items.map((item) => (
+                  <Rosto key={item} item={item} size={34} />
+                ))}
+              </span>
+            ) : null}
           </span>
         )
       return (
@@ -164,12 +238,7 @@ function OptionDrawing({
                   </span>
                 ) : null}
                 <span className="flex flex-col items-center">
-                  <span
-                    className="flex size-9 items-center justify-center rounded-full text-lg font-black text-white sm:size-12 sm:text-xl"
-                    style={{ background: person.color }}
-                  >
-                    {person.initial}
-                  </span>
+                  <Rosto item={item} size={option.ids.length > 1 ? 44 : 68} />
                   <span className="text-xs font-bold text-slate-600 sm:text-sm">{person.name}</span>
                 </span>
               </span>
@@ -181,11 +250,12 @@ function OptionDrawing({
     case 'casa': {
       const columns = config.mechanic === 'caminho' ? config.columns : 1
       const rows = config.mechanic === 'caminho' ? config.rows : 1
+      const quantas = config.card?.options.length ?? 5
       const size = 14
       return (
         <svg
           viewBox={`0 0 ${columns * size} ${rows * size}`}
-          className="h-16 w-auto max-w-full"
+          className={cn('w-auto max-w-full', quantas > 3 ? 'h-16' : 'h-24')}
           aria-hidden="true"
         >
           {Array.from({ length: columns * rows }, (_, index) => {
@@ -397,14 +467,25 @@ function OptionDrawing({
       )
     }
     case 'forma':
-      return <FormaDrawing shape={option.shape} />
+      return (
+        <svg viewBox="0 0 60 60" className="size-14" aria-hidden="true">
+          <FiguraDoTrem shape={option.shape} />
+        </svg>
+      )
     case 'seta':
       return <SetaDrawing arrow={option.arrow} />
     case 'caixa':
       return <CaixaDrawing w={option.w} d={option.d} h={option.h} />
     case 'texto':
-      // Número grande, hora ou uma letra: do mesmo tamanho das cartas de número.
-      if (!option.figura && option.label.length <= 5)
+      // Número grande, hora ou uma letra: do mesmo tamanho das cartas de número. Só quando todas as
+      // alternativas são assim (ou números): uma palavra curta maior que as outras pareceria a resposta certa.
+      if (
+        config.card?.options.every(
+          (cada) =>
+            cada.kind === 'numero' ||
+            (cada.kind === 'texto' && !cada.figura && cada.label.length <= 5),
+        )
+      )
         return (
           <span className="text-4xl font-black leading-none text-violet-800" aria-hidden="true">
             {option.label}
@@ -412,6 +493,7 @@ function OptionDrawing({
         )
       return (
         <span
+          data-fg-texto={option.figura ? 'figura' : 'so'}
           className="flex flex-col items-center gap-1 text-center text-xl leading-tight font-black text-slate-800 sm:text-2xl"
           aria-hidden="true"
         >
@@ -422,38 +504,6 @@ function OptionDrawing({
     case 'bota':
       return <BotaDrawing aponta={option.aponta} espelhada={option.espelhada} />
   }
-}
-
-/** Formas do Explorador (cartões do E02): desenho simples, cor própria. */
-function FormaDrawing({ shape }: Readonly<{ shape: ExploradorShape }>) {
-  const fill = SHAPE_HEX[shape]
-  return (
-    <svg viewBox="0 0 40 40" className="size-14" aria-hidden="true">
-      {shape === 'bola' ? <circle cx={20} cy={20} r={15} fill={fill} /> : null}
-      {shape === 'quadrado' ? <rect x={6} y={6} width={28} height={28} rx={3} fill={fill} /> : null}
-      {shape === 'triangulo' ? <polygon points="20,5 36,34 4,34" fill={fill} /> : null}
-      {shape === 'estrela' ? (
-        <polygon
-          points="20,3 24.7,14.5 37,15.3 27.5,23.2 30.6,35.3 20,28.6 9.4,35.3 12.5,23.2 3,15.3 15.3,14.5"
-          fill={fill}
-        />
-      ) : null}
-      {shape === 'coracao' ? (
-        <path
-          d="M20 35 C6 25 3 17 7 11 C11 5 18 7 20 12 C22 7 29 5 33 11 C37 17 34 25 20 35 Z"
-          fill={fill}
-        />
-      ) : null}
-    </svg>
-  )
-}
-
-const SHAPE_HEX: Record<ExploradorShape, string> = {
-  estrela: '#f59e0b',
-  bola: '#ef4444',
-  quadrado: '#3b82f6',
-  triangulo: '#10b981',
-  coracao: '#ec4899',
 }
 
 /** Setas do Explorador (cartões do E06): a direção do passo do robô. */

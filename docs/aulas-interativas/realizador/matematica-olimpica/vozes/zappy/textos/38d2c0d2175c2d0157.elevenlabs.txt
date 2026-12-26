@@ -1,0 +1,1 @@
+[engaging, conversational voice] Um programa cobra a entrada pela idade. Menos de 12 anos: R$ 10. De 12 a 59 anos: R$ 20. A partir de 60 anos: R$ 10. Quantos reais paga uma família com 8, 35, 38 e 61 anos?

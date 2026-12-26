@@ -6,9 +6,14 @@
   "contentVersion": 2,
   "library": {
     "slug": "educacao-financeira-realizador-responsaveis-avancado",
-    "title": "Educação financeira • Pais • avancado",
+    "title": "Educação financeira • Famílias • Avançado",
     "description": "Autoria Sistema Zero. Preparação e retomadas com dificuldade relativa à faixa. Importação cria rascunhos; publicação é uma etapa distinta.",
-    "curriculumFramework": null
+    "curriculumFramework": null,
+    "learner": {
+      "title": "Um Plano para a Família",
+      "invitation": "Rotina possível, expectativas claras e um plano para seguir juntos.",
+      "label": "Para a família · 3 de 3"
+    }
   },
   "activities": [
     {

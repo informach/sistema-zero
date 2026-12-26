@@ -12,8 +12,7 @@ import type {
 } from '@sistemazero/molda'
 import { MOLDA_MAX_READ_VERSION } from '@sistemazero/molda/assets'
 import type { MoldaToolAccess } from '@sistemazero/molda/tools'
-import { PensaMissionLayout } from '@sistemazero/ui/pensa-mission-panel'
-import { RefreshCw } from 'lucide-react'
+import { CreatorPresentationProvider } from '@sistemazero/ui/creator-presentation'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { concluirMolda } from '../../lib/arquipelago-molda'
@@ -34,15 +33,20 @@ import {
 import { createCloudMirroredPintaPersistence } from '../../lib/pinta-cloud-persistence'
 import { pintaHiddenDrawings } from '../../lib/pinta-hidden-drawings'
 import { createStudioGameMarks, MOLDA_MODEL_MARKS_API } from '../../lib/studio-game-marks'
-import { EsperaDaFaixa, NaoAbriuDaFaixa } from '../estados/estados-da-faixa'
+import { EsperaDaFaixa } from '../estados/estados-da-faixa'
+import { ComAjudaAoLado, useAjudaAoLado } from './ajuda-ao-lado'
 import { EMBEDDED_APP_FRAME, EmbeddedAppLoadingBody } from './embedded-app-loading'
 import { ExploradorHostDaFerramenta } from './explorador-host'
-import { useFaiscaEditorHost } from './faisca-editor-help'
 import { quietGuardianInbox } from './faisca-tool-host'
 import { useFocusMode } from './focus-mode'
 import { inventorVoiceInput } from './inventor-host'
 import { type MoldaGuidePersistence, MoldaMissionGuide } from './molda-mission-guide'
-import { PensaMissionBlocked } from './pensa-mission-blocked'
+import {
+  enderecoDoPlano,
+  FerramentaNaoAbriu,
+  MissaoDeOutraPessoa,
+  MissaoNaoAbriu,
+} from './nao-abriu'
 import { usePintaAccount } from './pinta-account-scope'
 import { useCreatorPresentationState } from './use-creator-presentation-state'
 import { HostChromeAnnouncer, useHostChrome } from './use-host-chrome'
@@ -161,7 +165,7 @@ export function MoldaClient({
   const { setWorkspaceActive } = useFocusMode()
   // A tela da Faísca: o "Me ajuda" na barra e, com a oficina aberta, sem o menu do Kids.
   const [workspaceOpen, setWorkspaceOpen] = useState(false)
-  const { askHelp, helpDialog } = useFaiscaEditorHost('molda', presentation?.band, workspaceOpen)
+  const { askHelp, ajuda } = useAjudaAoLado('molda', presentation?.band, workspaceOpen, viewerId)
   // Os arquivos que o responsável mandou pela aba "Criações" do Família: a galeria importa como
   // dona e confirma. Só a criança na própria sessão (o BFF recusa o resto).
   const guardianInbox = useMemo(
@@ -504,103 +508,70 @@ export function MoldaClient({
     // comunidade, e idêntica à da espera anterior — é o que faz a troca ser
     // invisível em vez de um piscar.
     <div className={EMBEDDED_APP_FRAME}>
-      {helpDialog}
       {loadError ? (
-        <NaoAbriuDaFaixa
-          ferramenta="molda"
-          tentarDeNovo={() => void loadMolda()}
-          padrao={
-            <div className="grid flex-1 place-items-center p-6 text-center">
-              <div className="flex max-w-sm flex-col items-center gap-3">
-                <p className="font-semibold">Não consegui carregar o Molda.</p>
-                <button
-                  type="button"
-                  onClick={() => void loadMolda()}
-                  className="inline-flex min-h-11 items-center gap-2 rounded-full bg-primary px-4 font-bold text-primary-foreground"
-                >
-                  <RefreshCw className="size-4" /> Tentar de novo
-                </button>
-              </div>
-            </div>
-          }
-        />
+        <FerramentaNaoAbriu ferramenta="molda" tentarDeNovo={() => void loadMolda()} />
       ) : mod === null ? (
         <EmbeddedAppLoadingBody label="Carregando o Molda…" ferramenta="molda" />
       ) : taskId && handoff.status !== 'success' ? (
-        <div className="grid flex-1 place-content-center gap-4 p-6">
-          {handoff.error ? (
-            <p role="status">{handoff.error}</p>
-          ) : (
-            <EsperaDaFaixa ferramenta="pensa" frase="Buscando o Guia do Pensa" />
-          )}
-          {handoff.status === 'error' ? (
-            <button
-              type="button"
-              onClick={handoff.retry}
-              className="min-h-11 rounded-xl border px-4 font-bold"
-            >
-              Tentar novamente
-            </button>
-          ) : null}
-        </div>
+        handoff.status === 'error' ? (
+          <MissaoNaoAbriu motivo={handoff.error} tentarDeNovo={handoff.retry} />
+        ) : (
+          <EsperaDaFaixa ferramenta="pensa" frase="Buscando o seu plano" />
+        )
       ) : handoff.data && !canOpenPensaMission(handoff.data) ? (
         // A missão é de quem programa (ou de outra artista que já começou): sem o guia e sem
         // concluir, com o caminho de volta ao plano.
-        <PensaMissionBlocked
-          reason={handoff.data.availability.message}
-          onBackToPlan={() =>
-            router.push(`/pensa?plano=${encodeURIComponent(handoff.data!.project.id)}`)
-          }
+        <MissaoDeOutraPessoa
+          motivo={handoff.data.availability.message}
+          aoVoltar={() => router.push(enderecoDoPlano(handoff.data?.project.id))}
         />
       ) : (
         <>
           {/* A região viva do selo fica no HOST (sempre montada; só offline/erro falam). */}
           <HostChromeAnnouncer text={announcement} />
-          {/* A missão do Pensa é uma coluna PRÓPRIA à direita (ou uma faixa embaixo, na tela
-              estreita): nunca cobre as ferramentas, o palco nem Peças e propriedades, que
-              encolhem juntos no espaço que sobra. */}
-          <PensaMissionLayout
-            panel={
-              missionSession && persistence ? (
-                <MoldaMissionGuide
-                  session={missionSession}
-                  persistence={persistence}
-                  onOpenAsset={(assetId) =>
-                    setOpenRequest((current) => ({ assetId, revision: current.revision + 1 }))
-                  }
-                  hasOpenCreation={async () => {
-                    const gallery: MoldaGuidePersistence = persistence
-                    const all = gallery.listSummaries
-                      ? await gallery.listSummaries()
-                      : await gallery.loadAll()
-                    return all.some((asset) => mod.isMoldaAssetOpen(asset.id))
-                  }}
-                />
-              ) : null
-            }
-          >
-            {/* O wrapper dá ao `h-full` do Molda uma altura definida. ⚠️ O Provider vem do MESMO
-                módulo do `import()` que montou o app: dois módulos seriam dois contextos. */}
-            <div className="flex min-h-0 flex-1 flex-col">
-              <ExploradorHostDaFerramenta
-                viewerId={viewerId}
-                enabled={audience === 'kids'}
-                voice={voiceInputEnabled}
-                context="Molda: o nome do meu modelo"
-                pinta={pintaAvailable}
-              >
-                <mod.MoldaHostChromeProvider value={hostChrome}>
-                  <mod.MoldaApp
-                    onCompletionControlChange={registerControl}
-                    key={openRequest.revision}
-                    adapter={adapter}
-                    onWorkspaceChange={onWorkspaceChange}
-                    {...(persistence ? { persistence } : {})}
-                  />
-                </mod.MoldaHostChromeProvider>
-              </ExploradorHostDaFerramenta>
-            </div>
-          </PensaMissionLayout>
+          {/* O wrapper dá ao `h-full` do Molda uma altura definida. ⚠️ O Provider vem do MESMO
+              módulo do `import()` que montou o app: dois módulos seriam dois contextos. */}
+          <div className="flex min-h-0 flex-1 flex-col">
+            <ExploradorHostDaFerramenta
+              viewerId={viewerId}
+              enabled={audience === 'kids'}
+              voice={voiceInputEnabled}
+              context="Molda: o nome do meu modelo"
+              pinta={pintaAvailable}
+            >
+              <ComAjudaAoLado ajuda={ajuda}>
+                <div className="flex min-h-0 flex-1 flex-col">
+                  <mod.MoldaHostChromeProvider value={hostChrome}>
+                    <mod.MoldaApp
+                      onCompletionControlChange={registerControl}
+                      key={openRequest.revision}
+                      adapter={adapter}
+                      onWorkspaceChange={onWorkspaceChange}
+                      {...(persistence ? { persistence } : {})}
+                    />
+                  </mod.MoldaHostChromeProvider>
+                </div>
+                {missionSession && persistence ? (
+                  <CreatorPresentationProvider value={presentation ?? null}>
+                    <MoldaMissionGuide
+                      session={missionSession}
+                      persistence={persistence}
+                      onOpenAsset={(assetId) =>
+                        setOpenRequest((current) => ({ assetId, revision: current.revision + 1 }))
+                      }
+                      hasOpenCreation={async () => {
+                        const gallery: MoldaGuidePersistence = persistence
+                        const all = gallery.listSummaries
+                          ? await gallery.listSummaries()
+                          : await gallery.loadAll()
+                        return all.some((asset) => mod.isMoldaAssetOpen(asset.id))
+                      }}
+                    />
+                  </CreatorPresentationProvider>
+                ) : null}
+              </ComAjudaAoLado>
+            </ExploradorHostDaFerramenta>
+          </div>
         </>
       )}
     </div>

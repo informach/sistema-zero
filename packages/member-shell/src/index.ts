@@ -10,6 +10,7 @@ import { createArquipelagoRoutes } from './routes/arquipelago'
 import { createArquipelagoClubeRoutes } from './routes/arquipelago-clube'
 import { createCenariosRoutes } from './routes/cenarios'
 import { createCertificateRoutes } from './routes/certificate'
+import { createComoFazerRoutes } from './routes/como-fazer'
 import { createCreationCleanupWorkerRoutes } from './routes/creation-cleanup'
 import { createCreationsRoutes } from './routes/creations'
 import { createCurrentOwnedLessonAccess } from './routes/current-owned-lesson-creations'
@@ -179,6 +180,7 @@ export function composeShell(context: ShellContext) {
       muralPedidos,
     }),
     ...createHelpdeskRoutes({ gateway, session, audience: cfg.audience }),
+    ...createComoFazerRoutes({ gateway, audience: cfg.audience }),
     ...createArquipelagoRoutes({
       gateway,
       profiles,

@@ -182,12 +182,15 @@ export function QuemVeOSeuResumo({
   api,
   origem,
   onFala,
+  computacao = false,
 }: Readonly<{
   retrato: boolean
   api: ResumoDoSimulado | null
   /** A origem do Kids para montar o link (padrão: a da página). */
   origem?: string
   onFala?: (fala: string) => void
+  /** A prova de Computação: a frase sem a calculadora e as estimativas. */
+  computacao?: boolean
 }>) {
   const [links, setLinks] = useState<readonly LinkNaTela[]>([])
   const [nivel, setNivel] = useState<NivelDoResumo>('me')
@@ -322,7 +325,7 @@ export function QuemVeOSeuResumo({
         data-privacidade=""
         style={{ fontSize: retrato ? 12 : 13, fontWeight: 700, color: C.cinza, lineHeight: 1.35 }}
       >
-        {textoDoNivelDoResumo(nivel)}
+        {textoDoNivelDoResumo(nivel, computacao)}
       </span>
       {atual && nivel !== 'me' ? (
         <div

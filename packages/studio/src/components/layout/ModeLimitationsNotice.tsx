@@ -2,7 +2,7 @@ import type { JSX } from 'react'
 import { useMemo } from 'react'
 import type { ExtraFile } from '#core'
 import { countAdvancedIR } from '#ir'
-import { Badge } from '#ui'
+import { AvisoDaArea } from '#ui'
 import { javaScriptProject } from '../../core/editableProject'
 import { useProjectStore } from '../../state/projectStore'
 
@@ -30,20 +30,20 @@ export function ModeLimitationsNotice(): JSX.Element | null {
   if (!hasExtras && advancedCount === 0) return null
 
   return (
-    <div className="flex flex-wrap items-center gap-x-3 gap-y-1 border-b border-sz-warn/30 bg-sz-warn/10 px-3 py-1.5 text-xs text-sz-fg-soft">
-      <Badge tone="warn">Só no Código</Badge>
-      {hasExtras && (
+    <AvisoDaArea>
+      <strong>Só no Código.</strong>{' '}
+      {hasExtras ? (
         <span>
           {extraFiles.length} arquivo(s) extra(s) ({formatNames(extraFiles)}) aparecem e são
-          editáveis só no modo Código — foram preservados.
+          editáveis só no modo Código. Eles continuam guardados.{' '}
         </span>
-      )}
-      {advancedCount > 0 && (
+      ) : null}
+      {advancedCount > 0 ? (
         <span>
           {advancedCount} trecho(s) viraram blocos “Código avançado” (ainda sem bloco próprio).
         </span>
-      )}
-    </div>
+      ) : null}
+    </AvisoDaArea>
   )
 }
 

@@ -188,6 +188,20 @@ describe('section progression', () => {
       { kind: 'other', text: 'Termine o experimento' },
     ])
   })
+  test('os passos vão só na parte aberta, com os já feitos', () => {
+    const passos = [
+      { kind: 'VIDEO_GATE_NOT_WATCHED' as const, text: 'Veja o vídeo', done: true },
+      { kind: 'project-check' as const, text: 'Cumpra os objetivos', done: false },
+    ]
+    const state = sectionProgressView(
+      'revision',
+      ['a', 'b', 'c'].map((id) => ({ id, title: id })),
+      new Set(['a']),
+      new Map(),
+      { steps: new Map(['a', 'b', 'c'].map((id) => [id, passos])) },
+    )
+    expect(state.sections.map((s) => s.steps)).toEqual([undefined, passos, undefined])
+  })
   test('publication rejects missing, foreign and participation-only criteria', () => {
     const section = {
       ...defaultLessonSection('s', 'Começo', ['q']),

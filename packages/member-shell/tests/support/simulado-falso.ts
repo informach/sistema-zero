@@ -5,6 +5,7 @@ import {
   type ActivityPlayerView,
   ActivityPlayerViewSchema,
   type RecordActivityInteractionCommand,
+  type SubmitActivityInteractionsCommand,
 } from '@sistemazero/core/activity-attempts'
 import {
   type ActivityInteractionDefinition,
@@ -323,10 +324,17 @@ export function simuladoDoInventorDeTeste(): ActivityPublicationContent {
   })
   const contexto =
     'Mesas quadradas são juntadas em fila. Cada mesa tem uma cadeira em cima e uma embaixo, e há uma cadeira em cada ponta da fila.'
-  const passos: { tema: string; aula: number; interaction: Record<string, unknown> }[] = [
+  /** `da`: a questão publicada de onde a interação veio, com o "Treinar" que ela mesma escreve. */
+  const passos: {
+    tema: string
+    aula: number
+    da?: number
+    interaction: Record<string, unknown>
+  }[] = [
     {
       tema: 'Comparar frações de um mesmo inteiro',
       aula: 2,
+      da: 0,
       interaction: base(0).workspace.interaction,
     },
     {
@@ -339,7 +347,7 @@ export function simuladoDoInventorDeTeste(): ActivityPublicationContent {
         '10% de 80 é 8 e 5% é 4: o desconto é 12. Fica 80 − 12 = 68.\n\nEm símbolos: 80 × 0,85 = 68',
       ),
     },
-    { tema: 'Porcentagem', aula: 3, interaction: base(1).workspace.interaction },
+    { tema: 'Porcentagem', aula: 3, da: 1, interaction: base(1).workspace.interaction },
     {
       tema: 'Mesas em fila (item a)',
       aula: 9,
@@ -384,7 +392,7 @@ export function simuladoDoInventorDeTeste(): ActivityPublicationContent {
         figure: figura,
       },
     },
-    { tema: 'Números negativos', aula: 21, interaction: base(2).workspace.interaction },
+    { tema: 'Números negativos', aula: 21, da: 2, interaction: base(2).workspace.interaction },
     {
       tema: 'Medir com a régua',
       aula: 30,
@@ -395,7 +403,7 @@ export function simuladoDoInventorDeTeste(): ActivityPublicationContent {
         'Do 3 ao 15 são 12 centímetros: conte os espaços, não as marcas.',
       ),
     },
-    { tema: 'Coordenadas', aula: 10, interaction: base(3).workspace.interaction },
+    { tema: 'Coordenadas', aula: 10, da: 3, interaction: base(3).workspace.interaction },
   ]
   const chave = (i: number) => `questao-${String(i + 1).padStart(2, '0')}`
   const steps = passos.map((p, i) => ({
@@ -408,6 +416,9 @@ export function simuladoDoInventorDeTeste(): ActivityPublicationContent {
       ...base(i % 4).learning,
       skillKey: `inventor-aula-${String(p.aula).padStart(2, '0')}`,
       sourceItemId: `exam.mo.teste.v2.${i + 1}`,
+      // A questão escrita aqui não tem destino próprio: o "Treinar" dela sai da aula.
+      problemFamilyKey:
+        p.da === undefined ? 'simulado-inventor:teste' : base(p.da).learning.problemFamilyKey,
     },
   }))
   const criterio = content.criteria[0] ?? {}
@@ -734,7 +745,8 @@ type Resposta = {
   support?: ActivityInteractionSupport
 }
 export type Chamada = Readonly<{
-  metodo: 'get' | 'interact' | 'complete' | 'pause' | 'resume'
+  /** `submitAll`: a entrega. Uma linha por questão, todas com o mesmo `operationId`. */
+  metodo: 'get' | 'interact' | 'submitAll' | 'complete' | 'pause' | 'resume'
   action?: 'save' | 'submit'
   stepId?: string
   choiceId?: string | null
@@ -767,9 +779,14 @@ const IDS = {
  */
 export function tentativaDoSimulado(
   publicacao: ActivityPublicationContent,
-  opcoes: Readonly<{ attemptId?: string; respostas?: readonly (string | null)[] }> = {},
+  opcoes: Readonly<{
+    attemptId?: string
+    respostas?: readonly (string | null)[]
+    /** A forma da prova (padrão: a primeira). */
+    variante?: number
+  }> = {},
 ) {
-  const variant = publicacao.variants[0]
+  const variant = publicacao.variants[opcoes.variante ?? 0]
   if (!variant) throw new Error('Prova sem variante.')
   const content = toLearnerActivityContent(publicacao, variant.id)
   if (!content) throw new Error('Prova sem conteúdo da criança.')
@@ -907,60 +924,58 @@ export function tentativaDoSimulado(
     version = 40
   }
 
-  const api = {
-    get: async (_id: string) => {
-      chamadas.push({ metodo: 'get' })
-      conferir('get')
-      return montar()
-    },
-    interact: async (_id: string, command: RecordActivityInteractionCommand) => {
+  /** Grava uma resposta ou a entrega inteira, como o Members: confere todas e só então grava. */
+  function gravar(
+    metodo: 'interact' | 'submitAll',
+    command: RecordActivityInteractionCommand | SubmitActivityInteractionsCommand,
+    itens: readonly SubmitActivityInteractionsCommand['items'][number][],
+  ) {
+    for (const item of itens)
       chamadas.push({
-        metodo: 'interact',
+        metodo,
         action: command.action,
-        stepId: command.stepId,
-        choiceId: command.state.kind === 'choice' ? command.state.choiceId : undefined,
-        ...(command.state.kind === 'numeric' || command.state.kind === 'justification'
-          ? {
-              answer: command.state.answer,
-              ...(command.state.blank ? { blank: true } : {}),
-            }
+        stepId: item.stepId,
+        choiceId: item.state.kind === 'choice' ? item.state.choiceId : undefined,
+        ...(item.state.kind === 'numeric' || item.state.kind === 'justification'
+          ? { answer: item.state.answer, ...(item.state.blank ? { blank: true } : {}) }
           : {}),
-        ...(command.state.kind === 'justification' && command.state.drawing
-          ? { drawing: command.state.drawing.key }
+        ...(item.state.kind === 'justification' && item.state.drawing
+          ? { drawing: item.state.drawing.key }
           : {}),
-        ...(command.state.kind === 'justification' && command.state.voice
-          ? { voice: command.state.voice.key }
+        ...(item.state.kind === 'justification' && item.state.voice
+          ? { voice: item.state.voice.key }
           : {}),
-        ...(command.state.kind === 'justification' && command.state.parts
-          ? { parts: command.state.parts }
+        ...(item.state.kind === 'justification' && item.state.parts
+          ? { parts: item.state.parts }
           : {}),
-        ...(command.state.kind === 'justification' && command.state.selfGrade !== undefined
-          ? { selfGrade: command.state.selfGrade }
+        ...(item.state.kind === 'justification' && item.state.selfGrade !== undefined
+          ? { selfGrade: item.state.selfGrade }
           : {}),
         operationId: command.operationId,
-        ...(command.support ? { support: command.support } : {}),
+        ...(item.support ? { support: item.support } : {}),
       })
-      conferir('interact')
-      const pedido = JSON.stringify({ ...command, operationId: undefined })
-      const recibo = operacoes.get(command.operationId)
-      if (recibo !== undefined) {
-        if (recibo !== pedido)
-          throw new ActivityRequestError(409, 'OPERATION_REUSED', 'A operação já tem outro pedido.')
-        return montar()
-      }
-      conferir('interact', command.expectedVersion)
-      if (state === 'completed' || state === 'paused')
-        throw new ActivityRequestError(409, 'ATTEMPT_NOT_OPEN', 'A tentativa não está aberta.')
-      const definicao = definicoes.get(command.stepId)
+    conferir(metodo)
+    const pedido = JSON.stringify({ ...command, operationId: undefined })
+    const recibo = operacoes.get(command.operationId)
+    if (recibo !== undefined) {
+      if (recibo !== pedido)
+        throw new ActivityRequestError(409, 'OPERATION_REUSED', 'A operação já tem outro pedido.')
+      return montar()
+    }
+    conferir(metodo, command.expectedVersion)
+    if (state === 'completed' || state === 'paused')
+      throw new ActivityRequestError(409, 'ATTEMPT_NOT_OPEN', 'A tentativa não está aberta.')
+    const novas = itens.map((item) => {
+      const definicao = definicoes.get(item.stepId)
+      const estado = item.state
       if (
         !definicao ||
-        (command.state.kind !== 'choice' &&
-          command.state.kind !== 'numeric' &&
-          command.state.kind !== 'justification') ||
-        command.state.kind !== definicao.kind
+        (estado.kind !== 'choice' &&
+          estado.kind !== 'numeric' &&
+          estado.kind !== 'justification') ||
+        estado.kind !== definicao.kind
       )
         throw new ActivityRequestError(400, 'INVALID', 'Resposta inválida.')
-      const estado = command.state
       // As partes do item c: a resposta é a junção com os rótulos da questão (como o servidor).
       if (
         estado.kind === 'justification' &&
@@ -974,26 +989,41 @@ export function tentativaDoSimulado(
           'A resposta precisa juntar as três partes do argumento.',
         )
       // O apoio junta com o anterior como o Members faz (o aparelho manda o acumulado: fica o maior).
-      const anterior = respostas.get(command.stepId)
-      const apoio = mergeActivityInteractionSupport(command, anterior)
-      respostas.set(command.stepId, {
-        state: estado,
-        submitted: command.action === 'submit',
-        recordedAt: relogio(),
-        withSupport: apoio.withSupport,
-        ...(apoio.support ? { support: apoio.support } : {}),
-      })
-      operacoes.set(command.operationId, pedido)
-      state = 'in_progress'
-      version++
-      if (falhasDepois.delete('interact'))
-        throw new ActivityRequestError(
-          0,
-          'NETWORK',
-          'Sem conexão. Seu trabalho continua aqui; tente de novo.',
-        )
+      const apoio = mergeActivityInteractionSupport(item, respostas.get(item.stepId))
+      return {
+        stepId: item.stepId,
+        resposta: {
+          state: estado,
+          submitted: command.action === 'submit',
+          recordedAt: relogio(),
+          withSupport: apoio.withSupport,
+          ...(apoio.support ? { support: apoio.support } : {}),
+        },
+      }
+    })
+    for (const { stepId, resposta } of novas) respostas.set(stepId, resposta)
+    operacoes.set(command.operationId, pedido)
+    state = 'in_progress'
+    version++
+    if (falhasDepois.delete(metodo))
+      throw new ActivityRequestError(
+        0,
+        'NETWORK',
+        'Sem conexão. Seu trabalho continua aqui; tente de novo.',
+      )
+    return montar()
+  }
+
+  const api = {
+    get: async (_id: string) => {
+      chamadas.push({ metodo: 'get' })
+      conferir('get')
       return montar()
     },
+    interact: async (_id: string, command: RecordActivityInteractionCommand) =>
+      gravar('interact', command, [command]),
+    submitAll: async (_id: string, command: SubmitActivityInteractionsCommand) =>
+      gravar('submitAll', command, command.items),
     complete: async (_id: string, expectedVersion: number) => {
       chamadas.push({ metodo: 'complete' })
       conferir('complete', expectedVersion)
@@ -1020,12 +1050,17 @@ export function tentativaDoSimulado(
   }
   return {
     api,
+    /** O corpo de `/interactions` como a rota o recebe: uma resposta ou a entrega (`items`). */
+    interactions: (id: string, body: unknown) =>
+      body && typeof body === 'object' && 'items' in body
+        ? api.submitAll(id, body as SubmitActivityInteractionsCommand)
+        : api.interact(id, body as RecordActivityInteractionCommand),
     view: montar,
     chamadas,
     /** A próxima chamada deste método cai (sem conexão), uma vez. */
     falhar: (metodo: Chamada['metodo']) => falhas.add(metodo),
     /** A próxima resposta deste método se perde depois de gravada (só `interact`), uma vez. */
-    falharDepois: (metodo: 'interact') => falhasDepois.add(metodo),
+    falharDepois: (metodo: 'interact' | 'submitAll') => falhasDepois.add(metodo),
     /** O apoio que o "servidor" guardou em cada questão (na ordem das questões). */
     apoios: () => content.steps.map((step) => respostas.get(step.id)?.support),
     attemptId,

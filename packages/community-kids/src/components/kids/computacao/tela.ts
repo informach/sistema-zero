@@ -1,4 +1,32 @@
+import type { LibraryLearnerPresentation } from '@sistemazero/core/activity-library'
+import { libraryLearnerName } from '@sistemazero/core/activity-library/learner-names'
 import type { Nivel } from './catalogo'
+import { textosDoJogo } from './falas'
+
+/** O nome que a criança lê neste mapa, com a matéria e a ordem ("Computação · 1 de 3"). */
+export function nomeDaBiblioteca(nivel: Nivel): LibraryLearnerPresentation {
+  const slug = `computacao-${nivel.includes('-') ? nivel : `faisca-${nivel}`}`
+  const nome = libraryLearnerName(slug)
+  if (!nome) throw new Error(`Biblioteca sem nome para a criança: ${slug}`)
+  return nome
+}
+
+/**
+ * O roteiro com o título e a etiqueta que a criança lê: os da biblioteca, os mesmos da lista e da
+ * trilha. Os dois campos são só do mapa: um roteiro que use o nome para outra coisa a perderia
+ * calado (em 25/12/2026, os nomes das figuras da Faísca viraram "undefined" assim).
+ */
+export function roteiroDaTela<T extends object>(roteiro: T, nivel: Nivel) {
+  for (const campo of ['title', 'label'] as const) {
+    const valor = (roteiro as Partial<Record<typeof campo, unknown>>)[campo]
+    if (valor !== undefined && typeof valor !== 'string')
+      throw new Error(
+        `O roteiro de ${nivel} usa "${campo}", que é o texto do mapa, para outra coisa.`,
+      )
+  }
+  const { title, label } = nomeDaBiblioteca(nivel)
+  return { ...roteiro, title, label }
+}
 
 // Como nos mapas de Matemática, o pai lê os recursos locais. O iframe mantém
 // origem opaca e recebe somente os dados dos jogos e uma porta privada.
@@ -10,6 +38,10 @@ export async function carregarTela(signal: AbortSignal, nivel: Nivel = 'basico')
   }
   const path = '/computacao-faisca/'
   const ilhasDoFaisca = !nivel.includes('-')
+  // Os níveis com atividades descritas no roteiro (`telas`).
+  const comRodadas = /^(inventor-|arquiteto-(?!basico)|visionario-intermediario|realizador-)/.test(
+    nivel,
+  )
   const pastas: Record<Nivel, string> = {
     'realizador-basico': '/computacao-realizador/basico/',
     'realizador-intermediario': '/computacao-realizador/intermediario/',
@@ -49,36 +81,63 @@ export async function carregarTela(signal: AbortSignal, nivel: Nivel = 'basico')
       reader.readAsDataURL(blob)
     })
   }
-  const [style, oficina, extra, baloo, nunito, images, roteiro, icons, ilhas, jogos, estudo] =
-    await Promise.all([
-      nivel === 'construtor-intermediario' || nivel === 'construtor-avancado'
-        ? resource(pastas['construtor-basico'] + 'style.css').then((r) => r.text())
-        : !ilhasDoFaisca
-          ? ''
-          : resource(path + 'style.css').then((r) => r.text()),
-      nivel === 'construtor-avancado'
-        ? resource(pastas['construtor-intermediario'] + 'style.css').then((r) => r.text())
-        : '',
-      nivel !== 'basico' ? text('style.css') : '',
-      url(path + 'Baloo2.woff2'),
-      url(path + 'Nunito.woff2'),
-      Promise.all(
-        ['happy', 'speaking', 'thinking', 'celebrating'].map(async (name) => [
+  const [
+    style,
+    oficina,
+    extra,
+    baloo,
+    nunito,
+    images,
+    roteiro,
+    icons,
+    fala,
+    rodadas,
+    ilhas,
+    jogos,
+    estudo,
+  ] = await Promise.all([
+    nivel === 'construtor-intermediario' || nivel === 'construtor-avancado'
+      ? resource(pastas['construtor-basico'] + 'style.css').then((r) => r.text())
+      : !ilhasDoFaisca
+        ? ''
+        : resource(path + 'style.css').then((r) => r.text()),
+    nivel === 'construtor-avancado'
+      ? resource(pastas['construtor-intermediario'] + 'style.css').then((r) => r.text())
+      : '',
+    nivel !== 'basico' ? text('style.css') : '',
+    url(path + 'Baloo2.woff2'),
+    url(path + 'Nunito.woff2'),
+    Promise.all(
+      [
+        ...['happy', 'speaking', 'thinking', 'celebrating'].map((name): [string, string] => [
           name,
-          await url('/zappy/' + name + '.webp'),
+          '/zappy/' + name + '.webp',
         ]),
-      ),
-      text('roteiro.json'),
-      text('icons.json'),
-      !ilhasDoFaisca ? '' : resource(path + 'ilhas.js').then((r) => r.text()),
-      text(!ilhasDoFaisca ? 'jogos.js' : 'jogos.js?v=ilhas'),
-      nivel === 'arquiteto-intermediario'
-        ? Promise.all([import('./estudio'), url(pasta + 'chamada.mp4')]).then(([m, video]) =>
-            m.prepararEstudio(video),
-          )
-        : undefined,
-    ])
-  // Somente textos do roteiro editorial e controles do jogo podem ir à rota de voz.
+        ...(ilhasDoFaisca
+          ? [
+              ...['debinha', 'dede', 'helena'].map((nome): [string, string] => [
+                nome,
+                '/ilustra/' + nome + '-flat-busto.webp',
+              ]),
+              ['debinhaInteira', '/ilustra/debinha-flat.webp'] satisfies [string, string],
+              ['dedeInteiro', '/ilustra/dede-flat.webp'] satisfies [string, string],
+            ]
+          : []),
+      ].map(async ([name, arquivo]) => [name, await url(arquivo)]),
+    ),
+    text('roteiro.json'),
+    text('icons.json'),
+    resource('/computacao-comum/fala.js').then((r) => r.text()),
+    !comRodadas ? '' : resource('/computacao-comum/rodadas.js').then((r) => r.text()),
+    !ilhasDoFaisca ? '' : resource(path + 'ilhas.js').then((r) => r.text()),
+    text(!ilhasDoFaisca ? 'jogos.js?v=fala' : 'jogos.js?v=ilhas-fala'),
+    nivel === 'arquiteto-intermediario'
+      ? Promise.all([import('./estudio'), url(pasta + 'chamada.mp4')]).then(([m, video]) =>
+          m.prepararEstudio(video),
+        )
+      : undefined,
+  ])
+  // Somente textos do roteiro editorial e do próprio jogo podem ir à rota de voz.
   const falas = new Set([
     'Vamos!',
     'Continuar o jogo',
@@ -86,19 +145,25 @@ export async function carregarTela(signal: AbortSignal, nivel: Nivel = 'basico')
     'Próxima parada',
     'O jogo mudou. Vamos refazer esta rodada?',
     'Não consegui guardar a estrela. Vamos tentar de novo?',
+    ...textosDoJogo(fala, rodadas, ilhas, jogos),
   ])
   const missao =
     nivel === 'inventor-intermediario'
       ? (await import('./pacote')).prepararMissao(await text('mapa.svg'))
       : undefined
+  const roteiroDoMapa = roteiroDaTela(
+    JSON.parse(roteiro, (_, value) => {
+      if (typeof value === 'string') falas.add(value)
+      return value
+    }),
+    nivel,
+  )
+  falas.add(roteiroDoMapa.title)
   const config = JSON.stringify({
     estudo: estudo?.dados,
     arquivo: missao?.dados,
     images: Object.fromEntries(images),
-    roteiro: JSON.parse(roteiro, (_, value) => {
-      if (typeof value === 'string') falas.add(value)
-      return value
-    }),
+    roteiro: roteiroDoMapa,
     icons: JSON.parse(icons),
   }).replaceAll('<', '\\u003c')
   const html = `<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -111,8 +176,14 @@ ${extra}</style></head><body><main></main><dialog></dialog><script>
  if(event.source!==parent||!event.ports[0])return
  const port=event.ports[0],initial=event.data
  const {images,roteiro,icons,arquivo,estudo}=${config}
+ ${fala}
+ ${rodadas}
  ${ilhas}
  ${jogos}
+ // O "Treinar" do simulado: com o mapa pronto, abre o jogo pedido.
+ const pedido=initial.jogo,alvo=Number.isInteger(pedido)&&document.querySelector('[data-go="open:'+pedido+'"],[data-go="review:'+pedido+'"],[data-action="open'+pedido+'"]')
+ // Jogo já vencido abre para jogar de novo, e não no resumo dele.
+ if(alvo){if(alvo.dataset.go)alvo.dataset.go='open:'+pedido;alvo.click()}
  },{once:true})
  </script></body></html>`
   return { html, falas, pacote: missao?.pacote, material: estudo?.material }

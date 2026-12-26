@@ -2,6 +2,7 @@
 
 import {
   ACTIVITY_CHECK_METHOD_LABELS,
+  ACTIVITY_CHECK_METHOD_LABELS_COMPUTACAO,
   ACTIVITY_ERROR_KIND_LABELS,
   type ActivityAssessmentExplained,
   ActivityAssessmentGradeSchema,
@@ -46,11 +47,17 @@ const MOTIVO_DE_PULAR: Readonly<Record<string, string>> = {
   none: 'só pulou',
 }
 
+/** O nível do jogo que treina a questão, quando não é o Básico. */
+const NIVEL_DO_JOGO = { intermediario: 'Intermediário', avancado: 'Avançado' } as const
+
 /** Como a pessoa fez a questão (Visionário, nível "também o processo"): uma linha curta. */
-function comoFez(question: ActivityAssessmentQuestion) {
+function comoFez(
+  question: ActivityAssessmentQuestion,
+  metodos: typeof ACTIVITY_CHECK_METHOD_LABELS,
+) {
   return [
     question.checkMethod
-      ? ACTIVITY_CHECK_METHOD_LABELS[question.checkMethod].toLowerCase()
+      ? metodos[question.checkMethod].toLowerCase()
       : question.flagged
         ? 'ficou de verificar'
         : '',
@@ -331,6 +338,9 @@ export function ActivityAssessmentReportView({
       </div>
     )
   const simulado = report.format === 'explorador_simulado'
+  // A prova de Computação não oferece a meta de tempo nem a conta de volta.
+  const semMeta = report.subject === 'computacao'
+  const metodos = semMeta ? ACTIVITY_CHECK_METHOD_LABELS_COMPUTACAO : ACTIVITY_CHECK_METHOD_LABELS
   const visionario = report.shareLevel === 'scores' || report.shareLevel === 'process'
   const explained = report.questions.flatMap((question) =>
     question.explained ? [{ question, explained: question.explained }] : [],
@@ -424,7 +434,7 @@ export function ActivityAssessmentReportView({
               {report.plan.strategy === 'two_passes'
                 ? 'Fez em duas voltas: primeiro as que sabia, depois as que ficaram'
                 : 'Fez na ordem, uma de cada vez'}
-              , com a meta de {report.plan.goalMinutes} min por trecho.
+              {semMeta ? '.' : `, com a meta de ${report.plan.goalMinutes} min por trecho.`}
               {report.plan.todaySections
                 ? ` Planejou ${report.plan.todaySections === 1 ? '1 trecho' : '2 trechos'} por dia.`
                 : ''}
@@ -448,8 +458,7 @@ export function ActivityAssessmentReportView({
             <>
               {report.checkMethods?.map((entry) => (
                 <p key={entry.method} className="text-sm">
-                  {ACTIVITY_CHECK_METHOD_LABELS[entry.method]} em {entry.questions}: acertou{' '}
-                  {entry.correct}.
+                  {metodos[entry.method]} em {entry.questions}: acertou {entry.correct}.
                 </p>
               ))}
               {report.markedQuestions !== null ? (
@@ -511,7 +520,7 @@ export function ActivityAssessmentReportView({
                 ) : (
                   aboutDuration(section.activeSeconds)
                 )}
-                {report.plan ? ` (meta ${report.plan.goalMinutes} min)` : ''}
+                {report.plan && !semMeta ? ` (meta ${report.plan.goalMinutes} min)` : ''}
               </span>
             ))}
           </p>
@@ -612,11 +621,11 @@ export function ActivityAssessmentReportView({
                   {question.errorHint ?? ''}
                 </td>
                 {processo && visionario ? (
-                  <td className="p-2 text-muted-foreground">{comoFez(question)}</td>
+                  <td className="p-2 text-muted-foreground">{comoFez(question, metodos)}</td>
                 ) : processo ? (
                   <td className="p-2">
                     {question.checkMethod
-                      ? ACTIVITY_CHECK_METHOD_LABELS[question.checkMethod]
+                      ? metodos[question.checkMethod]
                       : question.flagged
                         ? 'ficou de verificar'
                         : ''}
@@ -677,9 +686,13 @@ export function ActivityAssessmentReportView({
               </p>
               <ul className="flex flex-col gap-2">
                 {report.practice.map((item) => (
-                  <li key={item.game ?? item.lesson} className="text-sm">
+                  <li
+                    key={`${item.level ?? 'basico'}-${item.game ?? item.lesson}`}
+                    className="text-sm"
+                  >
                     <strong>
-                      Jogo {two(item.game ?? item.lesson)} · {item.title}
+                      Jogo {two(item.game ?? item.lesson)}
+                      {item.level ? ` do ${NIVEL_DO_JOGO[item.level]}` : ''} · {item.title}
                       {item.skill ? ` (${lowerFirst(item.skill)})` : ''}:
                     </strong>{' '}
                     {item.home}

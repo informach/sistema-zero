@@ -8,7 +8,12 @@
     "slug": "avaliacao-realizador-base",
     "title": "Avaliação reservada · Prova de base · Realizador",
     "description": "A prova de base do Realizador: contas do dia a dia (troco, porcentagem, frações, medidas, horários e tabelas). 15 questões em 3 trechos, com figura, calculadora e consulta, \"Antes da calculadora: quanto deve dar?\", \"Ler em partes\", plano da prova e do dia, duas voltas e leitura pelo Zappy. A correção traz dois caminhos, o que cada engano indica, um \"E se…?\" e onde a conta aparece na vida. Simulado autoral da plataforma. Não é prova oficial nem tem nota de corte.",
-    "curriculumFramework": null
+    "curriculumFramework": null,
+    "learner": {
+      "title": "Prova de base: contas do dia a dia",
+      "invitation": "Troco, porcentagem, medidas, horários e tabelas.",
+      "label": "Matemática · simulado"
+    }
   },
   "activities": [
     {
@@ -294,7 +299,7 @@
                 },
                 "learning": {
                   "skillKey": "realizador-aula-54",
-                  "problemFamilyKey": "simulado-realizador:base",
+                  "problemFamilyKey": "simulado-realizador:base:treino-basico-02",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.realizador.base.1"
@@ -389,7 +394,7 @@
                 },
                 "learning": {
                   "skillKey": "realizador-aula-20",
-                  "problemFamilyKey": "simulado-realizador:base",
+                  "problemFamilyKey": "simulado-realizador:base:treino-basico-07",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.realizador.base.2"
@@ -484,7 +489,7 @@
                 },
                 "learning": {
                   "skillKey": "realizador-aula-05",
-                  "problemFamilyKey": "simulado-realizador:base",
+                  "problemFamilyKey": "simulado-realizador:base:treino-basico-06",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.realizador.base.3"
@@ -583,7 +588,7 @@
                 },
                 "learning": {
                   "skillKey": "realizador-aula-02",
-                  "problemFamilyKey": "simulado-realizador:base",
+                  "problemFamilyKey": "simulado-realizador:base:treino-basico-05",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.realizador.base.4"
@@ -678,7 +683,7 @@
                 },
                 "learning": {
                   "skillKey": "realizador-aula-08",
-                  "problemFamilyKey": "simulado-realizador:base",
+                  "problemFamilyKey": "simulado-realizador:base:treino-intermediario-05",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.realizador.base.5"
@@ -777,7 +782,7 @@
                 },
                 "learning": {
                   "skillKey": "realizador-aula-11",
-                  "problemFamilyKey": "simulado-realizador:base",
+                  "problemFamilyKey": "simulado-realizador:base:treino-basico-09",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.realizador.base.6"
@@ -875,7 +880,7 @@
                 },
                 "learning": {
                   "skillKey": "realizador-aula-36",
-                  "problemFamilyKey": "simulado-realizador:base",
+                  "problemFamilyKey": "simulado-realizador:base:treino-basico-08",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.realizador.base.7"
@@ -975,7 +980,7 @@
                 },
                 "learning": {
                   "skillKey": "realizador-aula-51",
-                  "problemFamilyKey": "simulado-realizador:base",
+                  "problemFamilyKey": "simulado-realizador:base:treino-basico-05",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.realizador.base.8"
@@ -1073,7 +1078,7 @@
                 },
                 "learning": {
                   "skillKey": "realizador-aula-56",
-                  "problemFamilyKey": "simulado-realizador:base",
+                  "problemFamilyKey": "simulado-realizador:base:treino-basico-04",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.realizador.base.9"
@@ -1173,7 +1178,7 @@
                 },
                 "learning": {
                   "skillKey": "realizador-aula-58",
-                  "problemFamilyKey": "simulado-realizador:base",
+                  "problemFamilyKey": "simulado-realizador:base:treino-basico-10",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.realizador.base.10"
@@ -1273,7 +1278,7 @@
                 },
                 "learning": {
                   "skillKey": "realizador-aula-21",
-                  "problemFamilyKey": "simulado-realizador:base",
+                  "problemFamilyKey": "simulado-realizador:base:treino-basico-08",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.realizador.base.11"
@@ -1368,7 +1373,7 @@
                 },
                 "learning": {
                   "skillKey": "realizador-aula-49",
-                  "problemFamilyKey": "simulado-realizador:base",
+                  "problemFamilyKey": "simulado-realizador:base:treino-basico-03",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.realizador.base.12"
@@ -1467,7 +1472,7 @@
                 },
                 "learning": {
                   "skillKey": "realizador-aula-34",
-                  "problemFamilyKey": "simulado-realizador:base",
+                  "problemFamilyKey": "simulado-realizador:base:treino-basico-07",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.realizador.base.13"
@@ -1566,7 +1571,7 @@
                 },
                 "learning": {
                   "skillKey": "realizador-aula-08",
-                  "problemFamilyKey": "simulado-realizador:base",
+                  "problemFamilyKey": "simulado-realizador:base:treino-basico-10",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.realizador.base.14"
@@ -1661,7 +1666,7 @@
                 },
                 "learning": {
                   "skillKey": "realizador-aula-55",
-                  "problemFamilyKey": "simulado-realizador:base",
+                  "problemFamilyKey": "simulado-realizador:base:treino-basico-02",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.realizador.base.15"

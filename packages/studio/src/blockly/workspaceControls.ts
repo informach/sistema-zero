@@ -76,7 +76,7 @@ const DOCK_WEIGHT = 10
 class DockCard implements Blockly.IPositionable {
   readonly id = 'szDockCard'
   readonly element: SVGRectElement
-  /** O traço entre o zoom e a lixeira (Faísca e Explorador, pelo CSS). */
+  /** O traço entre o zoom e a lixeira. */
   private readonly line: SVGLineElement
 
   constructor(private readonly workspace: Blockly.WorkspaceSvg) {
@@ -136,21 +136,19 @@ class DockCard implements Blockly.IPositionable {
 }
 
 /**
- * O desenho dos botões de zoom da Faísca e do Explorador (canvas "Cena Viva: blocos e palco redesenhados",
+ * O desenho dos botões de zoom da Faísca (canvas "Cena Viva: blocos e palco redesenhados",
  * 15/12/2026): círculo branco com fio e o sinal azul-escuro, desenhado ATRÁS da figura do Blockly,
- * dentro do grupo de cada botão (anda com ele). O CSS das duas deixa a figura transparente (ela
- * continua recebendo o toque). O Explorador tem também o "centralizar", com a mira.
+ * dentro do grupo de cada botão (anda com ele). O CSS dela deixa a figura transparente (ela
+ * continua recebendo o toque).
  */
 function dressZoomButtons(workspace: Blockly.WorkspaceSvg): void {
   const zoom = workspace.zoomControls_ as unknown as {
     zoomInGroup?: SVGGElement | null
     zoomOutGroup?: SVGGElement | null
-    zoomResetGroup?: SVGGElement | null
   } | null
   const buttons: [SVGGElement | null | undefined, string][] = [
     [zoom?.zoomInGroup, 'M16 10v12M10 16h12'],
     [zoom?.zoomOutGroup, 'M10 16h12'],
-    [zoom?.zoomResetGroup, 'M16 7v5M16 20v5M7 16h5M20 16h5M16 15.9v.2'],
   ]
   for (const [group, d] of buttons) {
     if (!group || group.querySelector(':scope > .sz-dock-botao')) continue
@@ -174,8 +172,8 @@ function removeZoomReset(workspace: Blockly.WorkspaceSvg): void {
 }
 
 export interface WorkspaceControlsOptions {
-  /** Faísca e Explorador: zoom e lixeira num cartão só; `withoutReset` tira o "centralizar". */
-  dock?: { withoutReset: boolean }
+  /** Faísca: zoom e lixeira num cartão só, sem o "centralizar". */
+  dock?: boolean
 }
 
 /** O desenho em vetor do SDK, na mesma pasta de mídia da injeção. */
@@ -205,7 +203,7 @@ export function installWorkspaceControls(
       capabilities: [Blockly.ComponentManager.Capability.POSITIONABLE],
     })
   if (options.dock) {
-    if (options.dock.withoutReset) removeZoomReset(workspace)
+    removeZoomReset(workspace)
     if (!manager.getComponent('szDockCard'))
       manager.addComponent({
         component: new DockCard(workspace),

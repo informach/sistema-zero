@@ -8,7 +8,12 @@
     "slug": "matematica-inventor-avancado",
     "title": "Matemática · Inventor · Avançado",
     "description": "25 jogos em cinco áreas. Explore três rodadas, registre seus testes no diário e resolva o desafio final de cada jogo.",
-    "curriculumFramework": null
+    "curriculumFramework": null,
+    "learner": {
+      "title": "Casos Impossíveis",
+      "invitation": "Dá para garantir? Dá para provar que não dá? Aqui um exemplo só não basta.",
+      "label": "Matemática · 3 de 3"
+    }
   },
   "activities": [
     {
@@ -17,7 +22,7 @@
       "contentVersion": 3,
       "content": {
         "title": "Toda solução ou somente uma?",
-        "description": "Lógica, argumentos e provas. Pela única pista Gato antes de Raposa, como classificar a afirmação “Panda está no meio”?",
+        "description": "Lógica, argumentos e provas. Só há uma pista: o Gato vem antes da Raposa. O Panda fica no meio sempre (é necessário), às vezes (é possível) ou nunca (é impossível)?",
         "objectives": [
           {
             "key": "investigar",
@@ -44,7 +49,7 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Pela única pista Gato antes de Raposa, como classificar a afirmação “Panda está no meio”?\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
+        "startingInstructions": "Só há uma pista: o Gato vem antes da Raposa. O Panda fica no meio sempre (é necessário), às vezes (é possível) ou nunca (é impossível)?\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -95,7 +100,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Pela única pista Gato antes de Raposa, como classificar a afirmação “Panda está no meio”?",
+                    "prompt": "Só há uma pista: o Gato vem antes da Raposa. O Panda fica no meio sempre (é necessário), às vezes (é possível) ou nunca (é impossível)?",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -107,7 +112,7 @@
                       },
                       "activity": {
                         "title": "Toda solução ou somente uma?",
-                        "prompt": "Pela única pista Gato antes de Raposa, como classificar a afirmação “Panda está no meio”?",
+                        "prompt": "Só há uma pista: o Gato vem antes da Raposa. O Panda fica no meio sempre (é necessário), às vezes (é possível) ou nunca (é impossível)?",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -128,7 +133,7 @@
                         },
                         "activity": {
                           "title": "Toda solução ou somente uma?",
-                          "prompt": "Pela única pista Gato antes de Raposa, como classificar a afirmação “Panda está no meio”?",
+                          "prompt": "Comece de outra fila, com a mesma pista: o Gato vem antes da Raposa. O Panda no meio é necessário (sempre), só possível (às vezes) ou impossível (nunca)?",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -212,7 +217,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Pela única pista Gato antes de Raposa, como classificar a afirmação “Panda está no meio”?",
+                    "prompt": "Só há uma pista: o Gato vem antes da Raposa. O Panda fica no meio sempre (é necessário), às vezes (é possível) ou nunca (é impossível)?",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -224,7 +229,7 @@
                       },
                       "activity": {
                         "title": "Toda solução ou somente uma?",
-                        "prompt": "Pela única pista Gato antes de Raposa, como classificar a afirmação “Panda está no meio”?",
+                        "prompt": "Só há uma pista: o Gato vem antes da Raposa. O Panda fica no meio sempre (é necessário), às vezes (é possível) ou nunca (é impossível)?",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -245,7 +250,7 @@
                         },
                         "activity": {
                           "title": "Toda solução ou somente uma?",
-                          "prompt": "Pela única pista Gato antes de Raposa, como classificar a afirmação “Panda está no meio”?",
+                          "prompt": "Comece de outra fila, com a mesma pista: o Gato vem antes da Raposa. O Panda no meio é necessário (sempre), só possível (às vezes) ou impossível (nunca)?",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
@@ -318,7 +323,7 @@
               },
               "status": "reviewed",
               "rationale": "Compara todas as configurações compatíveis com uma pista e distingue uma afirmação possível de uma necessária.",
-              "objective": "Investigar a situação proposta: Pela única pista Gato antes de Raposa, como classificar a afirmação “Panda está no meio”?",
+              "objective": "Investigar a situação proposta: Só há uma pista: o Gato vem antes da Raposa. O Panda fica no meio sempre (é necessário), às vezes (é possível) ou nunca (é impossível)?",
               "prerequisites": [
                 "Compreender as pistas ou hipóteses fornecidas e distinguir uma afirmação de sua negação."
               ],
@@ -352,8 +357,8 @@
       "key": "mo.inventor.fracoes.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 01",
-        "description": "Resolver, conferir e explicar uma relação de fracoes.",
+        "title": "Metade antes ou terço antes?",
+        "description": "Frações: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -421,24 +426,34 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Duas pessoas usam uma coleção de 48 peças: A usa metade e depois um terço do restante. B usa um terço e depois metade do restante. Compare o que sobra e explique.",
+                    "prompt": "Debinha e Dedé têm 48 peças cada um. Debinha usa metade e depois um terço do que sobrou. Dedé usa um terço e depois metade do que sobrou. Com quantas peças cada um fica?",
                     "hints": [
-                      "Marque qual é o todo antes e depois de cada ação.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Siga um dos dois de cada vez. O que sobra depois do primeiro uso?",
+                      "Debinha fica com 24 e ainda usa um terço disso. 24 ÷ 3 = 8. Quanto sobra?"
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "Ambas deixam 16. Os fatores de sobra são 1/2 e 2/3; em qualquer ordem, sobra (1/2)×(2/3)=1/3 do total.",
-                      "rubric": [
-                        "Atualiza a base em cada etapa.",
-                        "Calcula ou representa as duas sobras.",
-                        "Explica por que os fatores produzem a mesma proporção."
+                      "value": 16,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 24,
+                          "feedback": "24 é o que Debinha tem depois da primeira vez. Ela ainda usa um terço dessas 24."
+                        },
+                        {
+                          "value": 32,
+                          "feedback": "32 é o que Dedé tem depois da primeira vez. Ele ainda usa metade dessas 32."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "8 é o que Debinha usa na segunda vez. A pergunta quer o que sobra."
+                        }
                       ],
-                      "explanation": "Ambas deixam 16. Os fatores de sobra são 1/2 e 2/3; em qualquer ordem, sobra (1/2)×(2/3)=1/3 do total."
+                      "explanation": "Debinha: metade de 48 são 24. Um terço de 24 são 8, e sobram 16. Dedé: um terço de 48 são 16, e sobram 32. Metade de 32 são 16, e sobram 16. Os dois ficam com 16."
                     },
                     "representationTools": "math-board"
                   }
@@ -472,7 +487,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Fracoes",
+              "topic": "Frações",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -508,8 +523,8 @@
       "key": "mo.inventor.fracoes.advanced.2",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 02",
-        "description": "Resolver, conferir e explicar uma relação de fracoes.",
+        "title": "Quanto cai para voltar?",
+        "description": "Resolver, conferir e explicar: desfazer um aumento.",
         "objectives": [
           {
             "key": "objetivo",
@@ -577,24 +592,42 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Duas pessoas usam uma coleção de 60 peças: A usa metade e depois um terço do restante. B usa um terço e depois metade do restante. Compare o que sobra e explique.",
+                    "prompt": "Um preço subiu 25%. Qual é a porcentagem de queda que leva o preço de volta ao valor de antes?",
                     "hints": [
-                      "Marque qual é o todo antes e depois de cada ação.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Comece com R$ 100. Com o aumento, ele vai a R$ 125. Quantos reais precisam sair?",
+                      "Precisam sair 25 dos 125 reais. Que parte de 125 é isso?"
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "Ambas deixam 20. Os fatores de sobra são 1/2 e 2/3; em qualquer ordem, sobra (1/2)×(2/3)=1/3 do total.",
-                      "rubric": [
-                        "Atualiza a base em cada etapa.",
-                        "Calcula ou representa as duas sobras.",
-                        "Explica por que os fatores produzem a mesma proporção."
+                      "value": 20,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 25,
+                          "feedback": "25% de 125 é mais que 25. O preço cairia demais."
+                        },
+                        {
+                          "value": 80,
+                          "feedback": "80% é o que fica. A pergunta é quanto cai."
+                        },
+                        {
+                          "value": 125,
+                          "feedback": "125 é o preço novo, em reais."
+                        },
+                        {
+                          "value": 50,
+                          "feedback": "50% é a metade de 125."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "5% de 125 são só R$ 6,25."
+                        }
                       ],
-                      "explanation": "Ambas deixam 20. Os fatores de sobra são 1/2 e 2/3; em qualquer ordem, sobra (1/2)×(2/3)=1/3 do total."
+                      "explanation": "Saem 25 de 125 reais, que é um quinto: 20%."
                     },
                     "representationTools": "math-board"
                   }
@@ -628,7 +661,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Fracoes",
+              "topic": "Frações",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -664,8 +697,8 @@
       "key": "mo.inventor.fracoes.advanced.3",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 03",
-        "description": "Resolver, conferir e explicar uma relação de fracoes.",
+        "title": "Um suco aguado demais",
+        "description": "Resolver, conferir e explicar: mudar a mistura.",
         "objectives": [
           {
             "key": "objetivo",
@@ -733,24 +766,38 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Duas pessoas usam uma coleção de 72 peças: A usa metade e depois um terço do restante. B usa um terço e depois metade do restante. Compare o que sobra e explique.",
+                    "prompt": "Um copo tem 200 mL de mistura, e 10% é suco. Quantos mL de suco puro você põe para o suco passar a ser 20%?",
                     "hints": [
-                      "Marque qual é o todo antes e depois de cada ação.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "A água não muda. Quantos mL de água há no copo?",
+                      "São 180 mL de água. No fim, ela é 80% da mistura."
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "Ambas deixam 24. Os fatores de sobra são 1/2 e 2/3; em qualquer ordem, sobra (1/2)×(2/3)=1/3 do total.",
-                      "rubric": [
-                        "Atualiza a base em cada etapa.",
-                        "Calcula ou representa as duas sobras.",
-                        "Explica por que os fatores produzem a mesma proporção."
+                      "value": 25,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 20,
+                          "feedback": "Com mais 20 são 40 mL de suco em 220. Dá menos que 20%."
+                        },
+                        {
+                          "value": 40,
+                          "feedback": "40 é 20% de 200. Mas a mistura cresce quando entra suco."
+                        },
+                        {
+                          "value": 10,
+                          "feedback": "Com mais 10 são 30 mL de suco em 210."
+                        },
+                        {
+                          "value": 45,
+                          "feedback": "45 é todo o suco no fim. 20 já estavam no copo."
+                        }
                       ],
-                      "explanation": "Ambas deixam 24. Os fatores de sobra são 1/2 e 2/3; em qualquer ordem, sobra (1/2)×(2/3)=1/3 do total."
+                      "explanation": "Os 180 mL de água são 80% de 225. A mistura vai de 200 a 225: entram 25 mL."
                     },
                     "representationTools": "math-board"
                   }
@@ -784,7 +831,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Fracoes",
+              "topic": "Frações",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -820,8 +867,8 @@
       "key": "mo.inventor.fracoes.advanced.4",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 04",
-        "description": "Resolver, conferir e explicar uma relação de fracoes.",
+        "title": "De 25% direto para 40%",
+        "description": "Resolver, conferir e explicar: da parte para outra parte.",
         "objectives": [
           {
             "key": "objetivo",
@@ -889,24 +936,39 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Duas pessoas usam uma coleção de 24 peças: A usa metade e depois um terço do restante. B usa um terço e depois metade do restante. Compare o que sobra e explique.",
-                    "hints": [
-                      "Marque qual é o todo antes e depois de cada ação.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
-                    ],
-                    "kind": "justification",
+                    "prompt": "25% de um número é 30. Quanto é 40% desse número?",
+                    "hints": ["Se 25% é 30, quanto é 5%?", "5% é 6. Quantas vezes 5% cabe em 40%?"],
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "Ambas deixam 8. Os fatores de sobra são 1/2 e 2/3; em qualquer ordem, sobra (1/2)×(2/3)=1/3 do total.",
-                      "rubric": [
-                        "Atualiza a base em cada etapa.",
-                        "Calcula ou representa as duas sobras.",
-                        "Explica por que os fatores produzem a mesma proporção."
+                      "value": 48,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 120,
+                          "feedback": "120 é o número inteiro."
+                        },
+                        {
+                          "value": 45,
+                          "feedback": "45 somou 15. As partes crescem multiplicando."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "12 é 40% de 30. O 30 já é uma parte."
+                        },
+                        {
+                          "value": 75,
+                          "feedback": "75 dividiu 30 por 40%."
+                        },
+                        {
+                          "value": 46,
+                          "feedback": "46 somou 16. As partes crescem multiplicando."
+                        }
                       ],
-                      "explanation": "Ambas deixam 8. Os fatores de sobra são 1/2 e 2/3; em qualquer ordem, sobra (1/2)×(2/3)=1/3 do total."
+                      "explanation": "5% é 6, e 40% são 8 partes dessas: 8 × 6 = 48."
                     },
                     "representationTools": "math-board"
                   }
@@ -940,7 +1002,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Fracoes",
+              "topic": "Frações",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -976,8 +1038,8 @@
       "key": "mo.inventor.porcentagem.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 05",
-        "description": "Resolver, conferir e explicar uma relação de porcentagem.",
+        "title": "Sobe 20%, desce 20%",
+        "description": "Porcentagem: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1045,24 +1107,38 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma quantidade aumenta 20% e depois diminui 20%. Ela volta ao início? Prove com fatores e explique a diferença entre as bases.",
+                    "prompt": "Um jogo custava 100 moedas. O preço subiu 20% e depois caiu 20%. Quantas moedas ele custa agora?",
                     "hints": [
-                      "Diga a qual quantidade a porcentagem se refere em cada etapa.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "O desconto é de 20% do preço novo, não do antigo.",
+                      "100 + 20 = 120. Quanto é 20% de 120? Tire do 120."
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "Não. O fator é 1,2×0,8=0,96: fica 4% abaixo do início. O desconto usa a base já aumentada.",
-                      "rubric": [
-                        "Usa bases sucessivas.",
-                        "Calcula o fator 0,96.",
-                        "Interpreta a redução de 4% sobre a base inicial."
+                      "value": 96,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 100,
+                          "feedback": "O desconto foi de 20% de 120, que é mais que 20."
+                        },
+                        {
+                          "value": 80,
+                          "feedback": "80 é 100 − 20. O preço já tinha subido para 120."
+                        },
+                        {
+                          "value": 120,
+                          "feedback": "120 é depois do aumento. Falta o desconto."
+                        },
+                        {
+                          "value": 24,
+                          "feedback": "24 é o valor do desconto. Tire do 120."
+                        }
                       ],
-                      "explanation": "Não. O fator é 1,2×0,8=0,96: fica 4% abaixo do início. O desconto usa a base já aumentada."
+                      "explanation": "100 + 20 = 120. Depois, 20% de 120 são 24: 120 − 24 = 96. Não voltou a 100, porque o desconto foi sobre um preço maior."
                     },
                     "representationTools": "math-board"
                   }
@@ -1132,8 +1208,8 @@
       "key": "mo.inventor.proporcao.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 06",
-        "description": "Resolver, conferir e explicar uma relação de proporcao.",
+        "title": "Dedé e a área dobrada",
+        "description": "Proporção: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1201,10 +1277,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma figura é ampliada com todos os comprimentos dobrados. Um colega diz que a área também dobra. Mostre se isso é correto e explique.",
+                    "prompt": "Um retângulo de 3 por 2 teve todos os lados dobrados. Dedé diz que a área também dobrou. Ele está certo? Conte com números.",
                     "hints": [
-                      "Mantenha as grandezas e a unidade identificadas ao comparar a razão.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Conte os quadradinhos antes e depois.",
+                      "Antes: 3 × 2 = 6. Depois: 6 × 4 = 24. Quantas vezes 6 cabe em 24?"
                     ],
                     "kind": "justification",
                     "config": {
@@ -1212,13 +1288,12 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "Não: a área quadruplica. Um retângulo de lados x,y passa a 2x,2y e sua área vira 4xy; a decomposição em unidades quadradas mostra o mesmo fator.",
+                      "sampleResponse": "Dedé errou: a área não dobra, ela fica 4 vezes a de antes. O retângulo de 3 por 2 tem 6 quadradinhos. Com os lados dobrados ele é 6 por 4 e tem 24. O comprimento dobrou e a largura também: 2 × 2 = 4.",
                       "rubric": [
-                        "Distingue comprimento e área.",
-                        "Apresenta uma demonstração ou decomposição.",
-                        "Explica o fator quadrático."
+                        "Calculei a área antes e depois.",
+                        "Disse quantas vezes ela ficou maior."
                       ],
-                      "explanation": "Não: a área quadruplica. Um retângulo de lados x,y passa a 2x,2y e sua área vira 4xy; a decomposição em unidades quadradas mostra o mesmo fator."
+                      "explanation": "Dedé errou: a área não dobra, ela fica 4 vezes a de antes. O retângulo de 3 por 2 tem 6 quadradinhos. Com os lados dobrados ele é 6 por 4 e tem 24. O comprimento dobrou e a largura também: 2 × 2 = 4."
                     },
                     "representationTools": "math-board"
                   }
@@ -1252,7 +1327,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Proporcao",
+              "topic": "Proporção",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -1288,8 +1363,8 @@
       "key": "mo.inventor.perimetro.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 07",
-        "description": "Resolver, conferir e explicar uma relação de perimetro.",
+        "title": "Oito quadradinhos enfileirados",
+        "description": "Perímetro: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1357,24 +1432,38 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Usando 8 quadradinhos em um retângulo de duas linhas, compare seu perímetro com o de uma fila com os mesmos quadradinhos. Qual é maior e por quê?",
+                    "prompt": "Com 8 quadradinhos de lado 1 cm, dá para montar uma fila ou um retângulo de duas linhas. Quantos centímetros mede o contorno da fila?",
                     "hints": [
-                      "Acompanhe somente o contorno externo; observe bordas compartilhadas.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Conte os lados de cima, os de baixo e as duas pontas.",
+                      "Em cima são 8 e embaixo são 8. Cada ponta tem 1."
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "O retângulo 2×4 tem perímetro 12; a fila 1×8 tem perímetro 18. A fila tem mais bordas expostas.",
-                      "rubric": [
-                        "Mantém a área de 2a unidades.",
-                        "Compara dois retângulos válidos.",
-                        "Relaciona o perímetro às bordas externas."
+                      "value": 18,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 12,
+                          "feedback": "12 cm é o contorno do retângulo de duas linhas. A pergunta quer a fila."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "8 é a quantidade de quadradinhos. O contorno é a volta por fora."
+                        },
+                        {
+                          "value": 16,
+                          "feedback": "Você contou em cima e embaixo. Faltaram as duas pontas."
+                        },
+                        {
+                          "value": 32,
+                          "feedback": "Você contou também os lados encostados. Eles ficam por dentro."
+                        }
                       ],
-                      "explanation": "O retângulo 2×4 tem perímetro 12; a fila 1×8 tem perímetro 18. A fila tem mais bordas expostas."
+                      "explanation": "Na fila, são 8 cm em cima, 8 cm embaixo e 1 cm em cada ponta: 8 + 8 + 1 + 1 = 18 cm. No retângulo de duas linhas, o contorno mede 12 cm. A área é a mesma, mas ele esconde mais lados por dentro."
                     },
                     "representationTools": "math-board"
                   }
@@ -1408,7 +1497,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Perimetro",
+              "topic": "Perímetro",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -1444,8 +1533,8 @@
       "key": "mo.inventor.perimetro.advanced.2",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 08",
-        "description": "Resolver, conferir e explicar uma relação de perimetro.",
+        "title": "Quantos antigos cabem no novo?",
+        "description": "Resolver, conferir e explicar: ampliar e contar quantos cabem.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1513,24 +1602,42 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Usando 10 quadradinhos em um retângulo de duas linhas, compare seu perímetro com o de uma fila com os mesmos quadradinhos. Qual é maior e por quê?",
+                    "prompt": "Um retângulo de 3 cm por 2 cm teve todos os lados multiplicados por 3. Quantos retângulos iguais ao antigo cabem no novo?",
                     "hints": [
-                      "Acompanhe somente o contorno externo; observe bordas compartilhadas.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Quantos antigos cabem numa fileira do novo?",
+                      "Cabem 3 em cada fileira. Quantas fileiras são?"
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "O retângulo 2×5 tem perímetro 14; a fila 1×10 tem perímetro 22. A fila tem mais bordas expostas.",
-                      "rubric": [
-                        "Mantém a área de 2a unidades.",
-                        "Compara dois retângulos válidos.",
-                        "Relaciona o perímetro às bordas externas."
+                      "value": 9,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 3,
+                          "feedback": "3 cabem numa fileira só."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "6 é a área do antigo, em centímetros quadrados."
+                        },
+                        {
+                          "value": 54,
+                          "feedback": "54 é a área do novo, em centímetros quadrados."
+                        },
+                        {
+                          "value": 27,
+                          "feedback": "27 multiplicou por 3 uma vez a mais."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "12 somou os lados. Conte as fileiras."
+                        }
                       ],
-                      "explanation": "O retângulo 2×5 tem perímetro 14; a fila 1×10 tem perímetro 22. A fila tem mais bordas expostas."
+                      "explanation": "O novo mede 9 por 6. Cabem 3 fileiras de 3: 3 × 3 = 9."
                     },
                     "representationTools": "math-board"
                   }
@@ -1564,7 +1671,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Perimetro",
+              "topic": "Perímetro",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -1600,8 +1707,8 @@
       "key": "mo.inventor.perimetro.advanced.3",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 09",
-        "description": "Resolver, conferir e explicar uma relação de perimetro.",
+        "title": "Quatro viram dez, e seis?",
+        "description": "Resolver, conferir e explicar: ampliar uma figura.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1669,24 +1776,42 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Usando 12 quadradinhos em um retângulo de duas linhas, compare seu perímetro com o de uma fila com os mesmos quadradinhos. Qual é maior e por quê?",
+                    "prompt": "Numa foto ampliada, um lado de 4 cm passou a ter 10 cm. O outro lado tinha 6 cm. Quantos centímetros ele tem agora?",
                     "hints": [
-                      "Acompanhe somente o contorno externo; observe bordas compartilhadas.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Cada 2 cm da foto antiga viraram quantos na nova?",
+                      "Cada 2 cm viraram 5 cm. Quantos grupos de 2 há em 6?"
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "O retângulo 2×6 tem perímetro 16; a fila 1×12 tem perímetro 26. A fila tem mais bordas expostas.",
-                      "rubric": [
-                        "Mantém a área de 2a unidades.",
-                        "Compara dois retângulos válidos.",
-                        "Relaciona o perímetro às bordas externas."
+                      "value": 15,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 12,
+                          "feedback": "12 somou 6 nos dois lados. Ampliar multiplica os dois pelo mesmo número."
+                        },
+                        {
+                          "value": 60,
+                          "feedback": "60 é 10 × 6. Compare primeiro o 4 com o 10."
+                        },
+                        {
+                          "value": 20,
+                          "feedback": "20 é o dobro de 10. O outro lado não era o dobro."
+                        },
+                        {
+                          "value": 24,
+                          "feedback": "24 é a área da foto antiga."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "5 é o que cada 2 cm viraram."
+                        }
                       ],
-                      "explanation": "O retângulo 2×6 tem perímetro 16; a fila 1×12 tem perímetro 26. A fila tem mais bordas expostas."
+                      "explanation": "Cada 2 cm viraram 5 cm. Em 6 há 3 grupos de 2: 3 × 5 = 15 cm."
                     },
                     "representationTools": "math-board"
                   }
@@ -1720,7 +1845,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Perimetro",
+              "topic": "Perímetro",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -1756,8 +1881,8 @@
       "key": "mo.inventor.perimetro.advanced.4",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 10",
-        "description": "Resolver, conferir e explicar uma relação de perimetro.",
+        "title": "Metade a mais em cada lado",
+        "description": "Resolver, conferir e explicar: porcentagem de aumento da área.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1825,24 +1950,42 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Usando 4 quadradinhos em um retângulo de duas linhas, compare seu perímetro com o de uma fila com os mesmos quadradinhos. Qual é maior e por quê?",
+                    "prompt": "Todos os lados de um quadrado cresceram 50%. Quantos por cento a área cresceu?",
                     "hints": [
-                      "Acompanhe somente o contorno externo; observe bordas compartilhadas.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Escolha um quadrado de lado 2. Com mais 50%, quanto mede o lado?",
+                      "O lado foi de 2 para 3, e a área, de 4 para 9. Compare o aumento com o 4."
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "O retângulo 2×2 tem perímetro 8; a fila 1×4 tem perímetro 10. A fila tem mais bordas expostas.",
-                      "rubric": [
-                        "Mantém a área de 2a unidades.",
-                        "Compara dois retângulos válidos.",
-                        "Relaciona o perímetro às bordas externas."
+                      "value": 125,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 50,
+                          "feedback": "O lado cresceu 50%. A área cresce mais, porque são duas medidas."
+                        },
+                        {
+                          "value": 100,
+                          "feedback": "100% seria o dobro da área. De 4 para 9 é mais que o dobro."
+                        },
+                        {
+                          "value": 225,
+                          "feedback": "225% é a área nova. A pergunta é quanto ela cresceu."
+                        },
+                        {
+                          "value": 150,
+                          "feedback": "150% é o lado novo."
+                        },
+                        {
+                          "value": 25,
+                          "feedback": "25% é menos do que o lado cresceu."
+                        }
                       ],
-                      "explanation": "O retângulo 2×2 tem perímetro 8; a fila 1×4 tem perímetro 10. A fila tem mais bordas expostas."
+                      "explanation": "A área foi de 4 para 9: cresceu 5. E 5 é 125% de 4."
                     },
                     "representationTools": "math-board"
                   }
@@ -1876,7 +2019,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Perimetro",
+              "topic": "Perímetro",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -1912,8 +2055,8 @@
       "key": "mo.inventor.area.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 11",
-        "description": "Resolver, conferir e explicar uma relação de area.",
+        "title": "Um triângulo de base oito",
+        "description": "Área: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1981,24 +2124,38 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um triângulo e um retângulo têm a mesma base e a mesma altura perpendicular. Compare suas áreas e explique usando uma composição.",
+                    "prompt": "Um triângulo tem base 8 cm e altura 5 cm. Quantos centímetros quadrados tem a área dele?",
                     "hints": [
-                      "Marque a superfície contada e explique a unidade quadrada.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Complete o retângulo com uma cópia do triângulo.",
+                      "O retângulo tem 8 × 5 = 40. Quantos triângulos cabem nele?"
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "O triângulo tem metade da área do retângulo. Duas cópias congruentes do triângulo formam um paralelogramo com essa base e altura; a área total é base×altura.",
-                      "rubric": [
-                        "Usa altura perpendicular.",
-                        "Apresenta composição ou decomposição válida.",
-                        "Conclui a razão de metade."
+                      "value": 20,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 40,
+                          "feedback": "40 é a área do retângulo. O triângulo é a metade."
+                        },
+                        {
+                          "value": 13,
+                          "feedback": "13 é 8 + 5. Para a área, multiplique."
+                        },
+                        {
+                          "value": 80,
+                          "feedback": "80 é o dobro do retângulo. O triângulo é a metade dele."
+                        },
+                        {
+                          "value": 26,
+                          "feedback": "26 é o contorno do retângulo. A pergunta quer a área."
+                        }
                       ],
-                      "explanation": "O triângulo tem metade da área do retângulo. Duas cópias congruentes do triângulo formam um paralelogramo com essa base e altura; a área total é base×altura."
+                      "explanation": "O retângulo tem 8 × 5 = 40, e nele cabem dois triângulos iguais: 40 ÷ 2 = 20."
                     },
                     "representationTools": "math-board"
                   }
@@ -2032,7 +2189,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Area",
+              "topic": "Área",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -2068,8 +2225,8 @@
       "key": "mo.inventor.cubos.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 12",
-        "description": "Resolver, conferir e explicar uma relação de cubos.",
+        "title": "Poucos cubos, a mesma vista",
+        "description": "Cubos, blocos e vistas: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2137,24 +2294,38 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma vista de frente mostra alturas 2 e 2; uma vista de lado também mostra 2 e 2. O alvo é uma base 2×2, sem cubos suspensos. As vistas obrigam a existência de oito cubos? Dê duas montagens e justifique.",
+                    "prompt": "Numa base de 2 por 2, a vista de frente mostra alturas 2 e 2. A vista de lado também. Qual é o menor número de cubos que dá essas vistas?",
                     "hints": [
-                      "Diferencie cubos, faces e vistas; confira o que pode ficar escondido.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Uma coluna atrás da outra fica escondida. Dá para tirar alguma?",
+                      "Deixe só duas colunas de altura 2, em cantos opostos. Confira a frente e o lado."
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "Não. Quatro colunas de altura 2 usam oito cubos. Duas colunas de altura 2 em cantos diagonais e as outras vazias usam quatro e produzem as mesmas alturas máximas em cada vista.",
-                      "rubric": [
-                        "Constrói duas montagens sem cubos suspensos.",
-                        "Confere as duas projeções.",
-                        "Distingue informação de vista e contagem total."
+                      "value": 4,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 8,
+                          "feedback": "8 é com as quatro colunas cheias. Dá para tirar algumas."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "Com 6 as vistas dão certo, mas ainda dá para tirar cubos."
+                        },
+                        {
+                          "value": 2,
+                          "feedback": "Com uma coluna só, falta altura num dos lados."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "Com 5 as vistas dão certo, mas ainda dá para tirar cubos."
+                        }
                       ],
-                      "explanation": "Não. Quatro colunas de altura 2 usam oito cubos. Duas colunas de altura 2 em cantos diagonais e as outras vazias usam quatro e produzem as mesmas alturas máximas em cada vista."
+                      "explanation": "Duas colunas de 2, em cantos opostos, mostram 2 e 2 de frente e de lado. São 4 cubos."
                     },
                     "representationTools": "math-board"
                   }
@@ -2188,7 +2359,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Cubos",
+              "topic": "Cubos, blocos e vistas",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -2224,8 +2395,8 @@
       "key": "mo.inventor.divisibilidade.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 13",
-        "description": "Resolver, conferir e explicar uma relação de divisibilidade.",
+        "title": "Três seguidos na tabuada do três",
+        "description": "Divisibilidade: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2293,10 +2464,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Prove que a soma de três inteiros consecutivos é divisível por três. Depois diga se o produto deles também é divisível por três e por quê.",
+                    "prompt": "Por que a soma de três números seguidos está sempre na tabuada do 3? Conte com um exemplo.",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Tire 1 do maior e dê para o menor. Como ficam os três?",
+                      "Em 7, 8 e 9, o 9 dá 1 para o 7. Ficam três números iguais."
                     ],
                     "kind": "justification",
                     "config": {
@@ -2304,13 +2475,12 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "A soma é n+(n+1)+(n+2)=3(n+1). Entre três consecutivos há um múltiplo de três, então o produto também é divisível por três.",
+                      "sampleResponse": "Em três números seguidos, o maior dá 1 para o menor e os três ficam iguais ao do meio. A soma é 3 vezes o do meio. Por exemplo, 7 + 8 + 9 = 3 × 8 = 24.",
                       "rubric": [
-                        "Representa os três consecutivos.",
-                        "Demonstra a soma.",
-                        "Justifica a existência de um fator múltiplo de três."
+                        "Dei um exemplo com três números seguidos.",
+                        "Mostrei que a soma é 3 vezes algum número."
                       ],
-                      "explanation": "A soma é n+(n+1)+(n+2)=3(n+1). Entre três consecutivos há um múltiplo de três, então o produto também é divisível por três."
+                      "explanation": "Em três números seguidos, o maior dá 1 para o menor e os três ficam iguais ao do meio. A soma é 3 vezes o do meio. Por exemplo, 7 + 8 + 9 = 3 × 8 = 24."
                     },
                     "representationTools": "math-board"
                   }
@@ -2380,8 +2550,8 @@
       "key": "mo.inventor.mdc.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 14",
-        "description": "Resolver, conferir e explicar uma relação de mdc.",
+        "title": "Duas tiras, pedaços iguais",
+        "description": "Divisores e múltiplos em comum: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2449,24 +2619,38 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Você tem tiras de 24 e 36 cm. Quer cortá-las em pedaços iguais do maior comprimento inteiro possível, sem sobra. Qual comprimento serve? Por que não pode ser maior?",
+                    "prompt": "Uma tira mede 24 cm e a outra mede 36 cm. Você vai cortar as duas em pedaços iguais, sem sobra. Quantos centímetros tem o maior pedaço que serve para as duas tiras?",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "O pedaço precisa caber certinho nas duas tiras. Teste um tamanho no quadro.",
+                      "Alguns que servem: 2, 3, 4, 6. Procure um maior que caiba em 24 e em 36."
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "12 cm, o MDC. Um comprimento que serve deve dividir os dois; todo divisor comum é no máximo o MDC.",
-                      "rubric": [
-                        "Traduz ausência de sobra em divisibilidade.",
-                        "Calcula o MDC.",
-                        "Justifica maximalidade."
+                      "value": 12,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 6,
+                          "feedback": "Pedaços de 6 cm servem para as duas tiras. Mas existe um maior."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "Pedaços de 4 cm servem para as duas tiras. Mas existe um maior."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "Pedaços de 3 cm servem para as duas tiras. Mas existe um maior."
+                        },
+                        {
+                          "value": 24,
+                          "feedback": "24 cm cabe na primeira tira. Na de 36 cm, sobra um pedaço."
+                        }
                       ],
-                      "explanation": "12 cm, o MDC. Um comprimento que serve deve dividir os dois; todo divisor comum é no máximo o MDC."
+                      "explanation": "Os pedaços que servem para 24 e para 36 são 1, 2, 3, 4, 6 e 12. O maior é 12 cm: 24 ÷ 12 = 2 e 36 ÷ 12 = 3."
                     },
                     "representationTools": "math-board"
                   }
@@ -2500,7 +2684,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Mdc",
+              "topic": "Máximo divisor comum",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -2536,8 +2720,8 @@
       "key": "mo.inventor.mdc.advanced.2",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 15",
-        "description": "Resolver, conferir e explicar uma relação de mdc.",
+        "title": "Quadrados que gastam a folha toda",
+        "description": "Resolver, conferir e explicar: maior quadrado que cabe.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2605,24 +2789,42 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Você tem tiras de 30 e 45 cm. Quer cortá-las em pedaços iguais do maior comprimento inteiro possível, sem sobra. Qual comprimento serve? Por que não pode ser maior?",
+                    "prompt": "Uma folha de 30 cm por 45 cm vai ser cortada em quadrados iguais, os maiores possíveis, sem sobra. Quantos quadrados saem?",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Primeiro ache o maior lado que divide 30 e 45 sem sobra.",
+                      "O lado mede 15 cm. Quantos cabem em 30? E em 45?"
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "15 cm, o MDC. Um comprimento que serve deve dividir os dois; todo divisor comum é no máximo o MDC.",
-                      "rubric": [
-                        "Traduz ausência de sobra em divisibilidade.",
-                        "Calcula o MDC.",
-                        "Justifica maximalidade."
+                      "value": 6,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 15,
+                          "feedback": "15 é o lado do quadrado, em centímetros."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "5 somou 2 com 3. São 2 fileiras de 3."
+                        },
+                        {
+                          "value": 54,
+                          "feedback": "54 usa quadrados de 5 cm. Dá para usar maiores."
+                        },
+                        {
+                          "value": 2,
+                          "feedback": "2 é quantos cabem num lado só."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "3 é quantos cabem num lado só."
+                        }
                       ],
-                      "explanation": "15 cm, o MDC. Um comprimento que serve deve dividir os dois; todo divisor comum é no máximo o MDC."
+                      "explanation": "O lado é 15 cm. Cabem 2 em 30 e 3 em 45: 2 × 3 = 6 quadrados."
                     },
                     "representationTools": "math-board"
                   }
@@ -2656,7 +2858,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Mdc",
+              "topic": "Máximo divisor comum",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -2692,8 +2894,8 @@
       "key": "mo.inventor.mdc.advanced.3",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 16",
-        "description": "Resolver, conferir e explicar uma relação de mdc.",
+        "title": "Sacolas iguais de uva e coco",
+        "description": "Resolver, conferir e explicar: repartir sem sobra.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2761,24 +2963,42 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Você tem tiras de 36 e 54 cm. Quer cortá-las em pedaços iguais do maior comprimento inteiro possível, sem sobra. Qual comprimento serve? Por que não pode ser maior?",
+                    "prompt": "Dedé tem 36 balas de uva e 48 de coco. Ele monta sacolas iguais, com os dois sabores, sem sobrar bala. Quantas sacolas dá para montar, no máximo?",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "A quantidade de sacolas precisa dividir 36 e 48 sem sobra.",
+                      "Teste 4, 6, 9, 12... Quais dividem os dois?"
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "18 cm, o MDC. Um comprimento que serve deve dividir os dois; todo divisor comum é no máximo o MDC.",
-                      "rubric": [
-                        "Traduz ausência de sobra em divisibilidade.",
-                        "Calcula o MDC.",
-                        "Justifica maximalidade."
+                      "value": 12,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 6,
+                          "feedback": "6 dá certo, mas dá para montar mais."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "4 dá certo, mas dá para montar mais."
+                        },
+                        {
+                          "value": 36,
+                          "feedback": "48 balas de coco não se repartem em 36 sacolas iguais."
+                        },
+                        {
+                          "value": 7,
+                          "feedback": "7 são as balas de cada sacola."
+                        },
+                        {
+                          "value": 84,
+                          "feedback": "84 são todas as balas."
+                        }
                       ],
-                      "explanation": "18 cm, o MDC. Um comprimento que serve deve dividir os dois; todo divisor comum é no máximo o MDC."
+                      "explanation": "O maior número que divide 36 e 48 é 12. Cada sacola leva 3 de uva e 4 de coco."
                     },
                     "representationTools": "math-board"
                   }
@@ -2812,7 +3032,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Mdc",
+              "topic": "Máximo divisor comum",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -2848,8 +3068,8 @@
       "key": "mo.inventor.mdc.advanced.4",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 17",
-        "description": "Resolver, conferir e explicar uma relação de mdc.",
+        "title": "Três fitas sem desperdício",
+        "description": "Resolver, conferir e explicar: cortar três fitas.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2917,24 +3137,42 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Você tem tiras de 12 e 18 cm. Quer cortá-las em pedaços iguais do maior comprimento inteiro possível, sem sobra. Qual comprimento serve? Por que não pode ser maior?",
+                    "prompt": "Três fitas medem 12 cm, 18 cm e 30 cm. Você corta todas em pedaços iguais, os maiores possíveis, sem sobra. Quantos pedaços saem ao todo?",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Ache o maior tamanho que divide 12, 18 e 30 sem sobra.",
+                      "Cada pedaço mede 6 cm. Quantos saem de cada fita?"
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "6 cm, o MDC. Um comprimento que serve deve dividir os dois; todo divisor comum é no máximo o MDC.",
-                      "rubric": [
-                        "Traduz ausência de sobra em divisibilidade.",
-                        "Calcula o MDC.",
-                        "Justifica maximalidade."
+                      "value": 10,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 6,
+                          "feedback": "6 é o tamanho de cada pedaço, em centímetros."
+                        },
+                        {
+                          "value": 20,
+                          "feedback": "20 usa pedaços de 3 cm. Dá para usar maiores."
+                        },
+                        {
+                          "value": 30,
+                          "feedback": "30 usa pedaços de 2 cm. Dá para usar maiores."
+                        },
+                        {
+                          "value": 60,
+                          "feedback": "60 é a soma das fitas, em centímetros."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "5 saem só da maior fita."
+                        }
                       ],
-                      "explanation": "6 cm, o MDC. Um comprimento que serve deve dividir os dois; todo divisor comum é no máximo o MDC."
+                      "explanation": "Pedaços de 6 cm: 2, 3 e 5. Ao todo, 2 + 3 + 5 = 10."
                     },
                     "representationTools": "math-board"
                   }
@@ -2968,7 +3206,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Mdc",
+              "topic": "Máximo divisor comum",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -3004,8 +3242,8 @@
       "key": "mo.inventor.paridade.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 18",
-        "description": "Resolver, conferir e explicar uma relação de paridade.",
+        "title": "O dominó cobre o tabuleiro todo?",
+        "description": "Pares e ímpares: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3073,24 +3311,35 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um tabuleiro 5×5 alterna duas cores e tem os quatro cantos da mesma cor. Pode ser coberto por dominós 1×2 sem cortar nem sobrepor? Apresente uma razão geral.",
+                    "prompt": "Dá para cobrir um tabuleiro de 5 por 5 casas com dominós de 2 casas, sem cortar e sem sobrepor?",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Conte as casas do tabuleiro. Cada dominó cobre 2.",
+                      "São 5 × 5 = 25 casas. Dá para juntar 25 de 2 em 2?"
                     ],
-                    "kind": "justification",
+                    "kind": "choice",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "choices": [
+                        {
+                          "id": "opcao-f06ee942a5573ec979acf17d",
+                          "label": "Sim, com 12 dominós"
+                        },
+                        {
+                          "id": "opcao-b3fd2faa823783da665bc143",
+                          "label": "Não, sempre sobra uma casa"
+                        },
+                        {
+                          "id": "opcao-ff4a4b7abd250ef2a2f59350",
+                          "label": "Sim, com 13 dominós"
+                        }
+                      ]
                     },
                     "solution": {
-                      "sampleResponse": "Não. Há 25 casas, número ímpar, e cada dominó cobre duas. Também há 13 casas de uma cor e 12 da outra, enquanto cada dominó cobre uma de cada.",
-                      "rubric": [
-                        "Apresenta uma obstrução geral.",
-                        "Relaciona cada dominó a duas casas ou às cores.",
-                        "Conclui impossibilidade sem depender de tentativas."
-                      ],
-                      "explanation": "Não. Há 25 casas, número ímpar, e cada dominó cobre duas. Também há 13 casas de uma cor e 12 da outra, enquanto cada dominó cobre uma de cada."
+                      "answerId": "opcao-b3fd2faa823783da665bc143",
+                      "explanation": "São 25 casas, e cada dominó cobre 2. Sempre sobra uma.",
+                      "feedbackByChoiceId": {
+                        "opcao-f06ee942a5573ec979acf17d": "12 dominós cobrem 24 casas. São 25.",
+                        "opcao-ff4a4b7abd250ef2a2f59350": "13 dominós cobrem 26 casas. São só 25."
+                      }
                     },
                     "representationTools": "math-board"
                   }
@@ -3124,7 +3373,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Paridade",
+              "topic": "Pares e ímpares",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -3160,8 +3409,8 @@
       "key": "mo.inventor.gavetas.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 19",
-        "description": "Resolver, conferir e explicar uma relação de gavetas.",
+        "title": "Quantas meias pretas na gaveta?",
+        "description": "Resolver, conferir e explicar: quantas pretas havia.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3229,24 +3478,42 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é a menor quantidade de peças que garante pelo menos 5 numa das 4 caixas? Prove que sua quantidade garante e que uma a menos não garante.",
+                    "prompt": "Uma gaveta tem 6 meias azuis e algumas pretas. O menor número de meias que garante uma de cada cor é 10. Quantas pretas há?",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "No maior azar, as primeiras meias saem todas da mesma cor. Pode ser a azul?",
+                      "A 10ª meia trouxe a outra cor. Quantas iguais saíram antes dela? Azuis só há 6."
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "17. Sem 5, cada caixa comporta no máximo 4, total 16. Essa distribuição é possível; acrescentar uma força o objetivo.",
-                      "rubric": [
-                        "Calcula o limite do pior caso.",
-                        "Prova a garantia.",
-                        "Constrói distribuição que falha com uma peça a menos."
+                      "value": 9,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 10,
+                          "feedback": "A 10ª meia já é da outra cor. Conte as que saíram antes dela."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "Você fez 10 − 6. No maior azar, as azuis não saem primeiro."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "Com 6 pretas, 7 meias já garantiriam uma de cada cor."
+                        },
+                        {
+                          "value": 16,
+                          "feedback": "Você somou 10 e 6. As 10 meias já incluem o maior azar."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "Com 3 pretas, o maior azar seria tirar as 6 azuis primeiro. Bastariam 7 meias."
+                        }
                       ],
-                      "explanation": "17. Sem 5, cada caixa comporta no máximo 4, total 16. Essa distribuição é possível; acrescentar uma força o objetivo."
+                      "explanation": "No maior azar saem todas as pretas antes da primeira azul. São 9 pretas, e a 10ª meia é azul."
                     },
                     "representationTools": "math-board"
                   }
@@ -3280,7 +3547,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Gavetas",
+              "topic": "Garantir no pior caso",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -3316,8 +3583,8 @@
       "key": "mo.inventor.gavetas.advanced.2",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 20",
-        "description": "Resolver, conferir e explicar uma relação de gavetas.",
+        "title": "Cinco chaves, cinco cadeados",
+        "description": "Resolver, conferir e explicar: testes no maior azar.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3385,24 +3652,42 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é a menor quantidade de peças que garante pelo menos 6 numa das 5 caixas? Prove que sua quantidade garante e que uma a menos não garante.",
+                    "prompt": "Cada uma de 5 chaves abre um de 5 cadeados. Testar é pôr uma chave num cadeado. Qual é o menor número de testes que garante saber a chave de cada cadeado?",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Fique com uma chave só. No maior azar, quantos cadeados você testa com ela?",
+                      "Se 4 cadeados não abrem, a 1ª chave é do 5º. Foram 4 testes. Sobram 4 chaves e 4 cadeados."
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "26. Sem 6, cada caixa comporta no máximo 5, total 25. Essa distribuição é possível; acrescentar uma força o objetivo.",
-                      "rubric": [
-                        "Calcula o limite do pior caso.",
-                        "Prova a garantia.",
-                        "Constrói distribuição que falha com uma peça a menos."
+                      "value": 10,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 25,
+                          "feedback": "25 é testar toda chave em todo cadeado. Cada par que você descobre sai da conta."
+                        },
+                        {
+                          "value": 15,
+                          "feedback": "Você somou 5 + 4 + 3 + 2 + 1. Se 4 cadeados não abrem, o 5º nem precisa de teste."
+                        },
+                        {
+                          "value": 20,
+                          "feedback": "Você contou 4 testes para cada chave. A cada par descoberto, sobra um cadeado a menos."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "Com 4 testes você garante só a 1ª chave."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "Um teste por chave só dá certo com muita sorte."
+                        }
                       ],
-                      "explanation": "26. Sem 6, cada caixa comporta no máximo 5, total 25. Essa distribuição é possível; acrescentar uma força o objetivo."
+                      "explanation": "A 1ª chave pede 4 testes, a 2ª pede 3, a 3ª pede 2 e a 4ª pede 1. A 5ª é a que sobrou: 4 + 3 + 2 + 1 = 10."
                     },
                     "representationTools": "math-board"
                   }
@@ -3436,7 +3721,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Gavetas",
+              "topic": "Garantir no pior caso",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -3472,8 +3757,8 @@
       "key": "mo.inventor.gavetas.advanced.3",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 21",
-        "description": "Resolver, conferir e explicar uma relação de gavetas.",
+        "title": "Sete números e um resto repetido",
+        "description": "Resolver, conferir e explicar: restos como caixas.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3541,24 +3826,42 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é a menor quantidade de peças que garante pelo menos 3 numa das 6 caixas? Prove que sua quantidade garante e que uma a menos não garante.",
+                    "prompt": "Com 7 números inteiros quaisquer, dois deles têm sempre o mesmo resto na divisão por um certo número. Qual é o maior número que garante isso?",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Na divisão por 3, há 3 restos possíveis. Cada resto é uma caixa.",
+                      "São 7 números. Quantos restos pode haver para algum se repetir com certeza?"
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "13. Sem 3, cada caixa comporta no máximo 2, total 12. Essa distribuição é possível; acrescentar uma força o objetivo.",
-                      "rubric": [
-                        "Calcula o limite do pior caso.",
-                        "Prova a garantia.",
-                        "Constrói distribuição que falha com uma peça a menos."
+                      "value": 6,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 7,
+                          "feedback": "Na divisão por 7 há 7 restos. Os 7 números podem ter restos diferentes."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "3 garante, mas há um número maior."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "Na divisão por 8 há 8 restos. Dá para não repetir nenhum."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "5 garante, mas há um número maior."
+                        },
+                        {
+                          "value": 2,
+                          "feedback": "2 garante, mas há um número maior."
+                        }
                       ],
-                      "explanation": "13. Sem 3, cada caixa comporta no máximo 2, total 12. Essa distribuição é possível; acrescentar uma força o objetivo."
+                      "explanation": "Na divisão por 6 há 6 restos. São 7 números, então um resto se repete. Por 7, já não é garantido."
                     },
                     "representationTools": "math-board"
                   }
@@ -3592,7 +3895,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Gavetas",
+              "topic": "Garantir no pior caso",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -3628,8 +3931,8 @@
       "key": "mo.inventor.gavetas.advanced.4",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 22",
-        "description": "Resolver, conferir e explicar uma relação de gavetas.",
+        "title": "Duas de uva, uma de limão",
+        "description": "Resolver, conferir e explicar: garantia com dois pedidos.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3697,24 +4000,42 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é a menor quantidade de peças que garante pelo menos 4 numa das 2 caixas? Prove que sua quantidade garante e que uma a menos não garante.",
+                    "prompt": "Um saco tem 6 balas de uva, 5 de limão e 4 de coco. Quantas você tira, sem olhar, para garantir 2 de uva e 1 de limão?",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Há dois azares para testar: faltar uva ou faltar limão.",
+                      "Sem limão, podem sair 6 de uva e 4 de coco. Com uma uva só, saem 5 de limão e 4 de coco."
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "7. Sem 4, cada caixa comporta no máximo 3, total 6. Essa distribuição é possível; acrescentar uma força o objetivo.",
-                      "rubric": [
-                        "Calcula o limite do pior caso.",
-                        "Prova a garantia.",
-                        "Constrói distribuição que falha com uma peça a menos."
+                      "value": 11,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 3,
+                          "feedback": "3 só com muita sorte."
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "Com 9, podem sair 5 de limão e 4 de coco."
+                        },
+                        {
+                          "value": 10,
+                          "feedback": "Com 10, podem sair 6 de uva e 4 de coco, sem nenhuma de limão."
+                        },
+                        {
+                          "value": 15,
+                          "feedback": "15 são todas as balas."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "12 garante, mas dá para tirar menos."
+                        }
                       ],
-                      "explanation": "7. Sem 4, cada caixa comporta no máximo 3, total 6. Essa distribuição é possível; acrescentar uma força o objetivo."
+                      "explanation": "O pior azar são 10 balas: 6 de uva e 4 de coco. A 11ª só pode ser de limão."
                     },
                     "representationTools": "math-board"
                   }
@@ -3748,7 +4069,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Gavetas",
+              "topic": "Garantir no pior caso",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -3784,8 +4105,8 @@
       "key": "mo.inventor.equacao.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 23",
-        "description": "Resolver, conferir e explicar uma relação de equacao.",
+        "title": "Da área até o lado",
+        "description": "Equações: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3853,24 +4174,38 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma pessoa escreve x²=16 e conclui que x=4. A conclusão contém todas as soluções reais? Justifique e depois explique o que muda se x for uma medida de comprimento positiva.",
+                    "prompt": "Um quadrado tem área de 16 cm². Quantos centímetros mede o lado dele?",
                     "hints": [
-                      "Diga o domínio e substitua a resposta nas condições originais.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "O lado, vezes ele mesmo, dá a área. Teste um número.",
+                      "3 × 3 = 9. Ainda é pouco. Tente o próximo lado."
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "As soluções reais são 4 e −4. Se x representa comprimento positivo, só 4 é admissível.",
-                      "rubric": [
-                        "Encontra as duas raízes.",
-                        "Confere ambas na equação.",
-                        "Distingue solução algébrica e restrição contextual."
+                      "value": 4,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 8,
+                          "feedback": "8 × 8 = 64. Você somou dois lados; procure um número vezes ele mesmo."
+                        },
+                        {
+                          "value": 16,
+                          "feedback": "16 é a área. A pergunta quer o lado."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "5 × 5 = 25, que passa de 16."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "3 × 3 = 9, que é menos que 16."
+                        }
                       ],
-                      "explanation": "As soluções reais são 4 e −4. Se x representa comprimento positivo, só 4 é admissível."
+                      "explanation": "4 × 4 = 16. Então o lado mede 4. O 4 é a raiz quadrada de 16."
                     },
                     "representationTools": "math-board"
                   }
@@ -3904,7 +4239,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Equacao",
+              "topic": "Equações",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -3940,8 +4275,8 @@
       "key": "mo.inventor.equacao.advanced.2",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 24",
-        "description": "Resolver, conferir e explicar uma relação de equacao.",
+        "title": "Quadrado de lado quebrado",
+        "description": "Resolver, conferir e explicar: raiz que não é exata.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4009,24 +4344,42 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma pessoa escreve x²=25 e conclui que x=5. A conclusão contém todas as soluções reais? Justifique e depois explique o que muda se x for uma medida de comprimento positiva.",
+                    "prompt": "Um quadrado tem área de 50 cm². O lado não é um número inteiro. Qual inteiro está mais perto dele?",
                     "hints": [
-                      "Diga o domínio e substitua a resposta nas condições originais.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Que número vezes ele mesmo chega perto de 50?",
+                      "6 × 6 = 36 e 8 × 8 = 64. Teste o que fica no meio."
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "As soluções reais são 5 e −5. Se x representa comprimento positivo, só 5 é admissível.",
-                      "rubric": [
-                        "Encontra as duas raízes.",
-                        "Confere ambas na equação.",
-                        "Distingue solução algébrica e restrição contextual."
+                      "value": 7,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 8,
+                          "feedback": "8 × 8 = 64. Fica longe de 50."
+                        },
+                        {
+                          "value": 25,
+                          "feedback": "25 é metade de 50. O lado vezes ele mesmo é que dá a área."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "5 × 5 = 25. Falta muito."
+                        },
+                        {
+                          "value": 10,
+                          "feedback": "10 × 10 = 100. Passa muito."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "6 × 6 = 36. Há um número que chega mais perto."
+                        }
                       ],
-                      "explanation": "As soluções reais são 5 e −5. Se x representa comprimento positivo, só 5 é admissível."
+                      "explanation": "7 × 7 = 49, quase 50. O lado mede um pouco mais que 7 cm."
                     },
                     "representationTools": "math-board"
                   }
@@ -4060,7 +4413,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Equacao",
+              "topic": "Equações",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -4096,8 +4449,8 @@
       "key": "mo.inventor.equacao.advanced.3",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 25",
-        "description": "Resolver, conferir e explicar uma relação de equacao.",
+        "title": "Quadrados perfeitos até cem",
+        "description": "Resolver, conferir e explicar: quadrados perfeitos.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4165,24 +4518,42 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma pessoa escreve x²=36 e conclui que x=6. A conclusão contém todas as soluções reais? Justifique e depois explique o que muda se x for uma medida de comprimento positiva.",
+                    "prompt": "Um quadrado perfeito é um número vezes ele mesmo, como 25, que é 5 × 5. Quantos há de 1 até 100?",
                     "hints": [
-                      "Diga o domínio e substitua a resposta nas condições originais.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Comece: 1 × 1, 2 × 2, 3 × 3. Até qual número dá para ir?",
+                      "O último é 100. Ele é qual número vezes ele mesmo?"
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "As soluções reais são 6 e −6. Se x representa comprimento positivo, só 6 é admissível.",
-                      "rubric": [
-                        "Encontra as duas raízes.",
-                        "Confere ambas na equação.",
-                        "Distingue solução algébrica e restrição contextual."
+                      "value": 10,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 9,
+                          "feedback": "Confira o último: 100 também é quadrado perfeito."
+                        },
+                        {
+                          "value": 50,
+                          "feedback": "50 seria metade dos números. Eles são bem menos."
+                        },
+                        {
+                          "value": 11,
+                          "feedback": "11 × 11 = 121. Passa de 100."
+                        },
+                        {
+                          "value": 25,
+                          "feedback": "25 é um deles. A pergunta quer quantos são."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "5 parou no 25. Continue."
+                        }
                       ],
-                      "explanation": "As soluções reais são 6 e −6. Se x representa comprimento positivo, só 6 é admissível."
+                      "explanation": "De 1 × 1 até 10 × 10: são 10 quadrados perfeitos."
                     },
                     "representationTools": "math-board"
                   }
@@ -4216,7 +4587,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Equacao",
+              "topic": "Equações",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -4252,8 +4623,8 @@
       "key": "mo.inventor.equacao.advanced.4",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 26",
-        "description": "Resolver, conferir e explicar uma relação de equacao.",
+        "title": "De 40 até um quadrado perfeito",
+        "description": "Resolver, conferir e explicar: chegar a um quadrado perfeito.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4321,24 +4692,42 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma pessoa escreve x²=4 e conclui que x=2. A conclusão contém todas as soluções reais? Justifique e depois explique o que muda se x for uma medida de comprimento positiva.",
+                    "prompt": "Qual é o menor número que você soma a 40 para chegar a um quadrado perfeito?",
                     "hints": [
-                      "Diga o domínio e substitua a resposta nas condições originais.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Quadrados perfeitos: 25, 36, 49, 64... Qual é o primeiro depois do 40?",
+                      "O primeiro depois do 40 é o 49. Quanto falta?"
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "As soluções reais são 2 e −2. Se x representa comprimento positivo, só 2 é admissível.",
-                      "rubric": [
-                        "Encontra as duas raízes.",
-                        "Confere ambas na equação.",
-                        "Distingue solução algébrica e restrição contextual."
+                      "value": 9,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 4,
+                          "feedback": "4 leva ao 36, mas tirando. Aqui você soma."
+                        },
+                        {
+                          "value": 7,
+                          "feedback": "7 é o lado: 7 × 7 = 49. Quanto falta do 40 até o 49?"
+                        },
+                        {
+                          "value": 49,
+                          "feedback": "49 é o quadrado perfeito. Quanto falta do 40 até ele?"
+                        },
+                        {
+                          "value": 24,
+                          "feedback": "24 chega ao 64, mas há um quadrado perfeito antes."
+                        },
+                        {
+                          "value": 10,
+                          "feedback": "50 não é quadrado perfeito."
+                        }
                       ],
-                      "explanation": "As soluções reais são 2 e −2. Se x representa comprimento positivo, só 2 é admissível."
+                      "explanation": "O próximo quadrado perfeito é 49. Do 40 até o 49 faltam 9."
                     },
                     "representationTools": "math-board"
                   }
@@ -4372,7 +4761,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Equacao",
+              "topic": "Equações",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -4408,8 +4797,8 @@
       "key": "mo.inventor.potencias.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 27",
-        "description": "Resolver, conferir e explicar uma relação de potencias.",
+        "title": "Dois quadrados viram um",
+        "description": "Potências e raízes: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4477,24 +4866,38 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma pessoa afirma que a raiz quadrada de (16+25) é sempre 9. Dê uma conta que teste a afirmação e explique o erro geral.",
+                    "prompt": "Um quadrado usa 9 quadradinhos e outro usa 16. Junte todos e monte um quadrado só. Quantos quadradinhos tem cada lado dele?",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Junte primeiro todos os quadradinhos. Só depois procure o lado.",
+                      "9 + 16 = 25. Que número, vezes ele mesmo, dá 25?"
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "(a+b)²=a²+2ab+b², e 2ab>0 para estes a,b positivos. Logo a raiz de a²+b² é menor que a+b.",
-                      "rubric": [
-                        "Compara quadrados ou dá contraexemplo correto.",
-                        "Explica a parcela 2ab.",
-                        "Não distribui raiz sobre soma."
+                      "value": 5,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 7,
+                          "feedback": "3 + 4 = 7 junta os lados. Um quadrado de lado 7 usa 49 quadradinhos."
+                        },
+                        {
+                          "value": 25,
+                          "feedback": "25 é a quantidade de quadradinhos. A pergunta quer o lado."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "4 é o lado do quadrado de 16. Faltam os outros 9."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "3 é o lado do quadrado de 9. Faltam os outros 16."
+                        }
                       ],
-                      "explanation": "(a+b)²=a²+2ab+b², e 2ab>0 para estes a,b positivos. Logo a raiz de a²+b² é menor que a+b."
+                      "explanation": "9 + 16 = 25, e 5 × 5 = 25. O lado mede 5. Somar os lados 3 e 4 daria 7, que não serve."
                     },
                     "representationTools": "math-board"
                   }
@@ -4528,7 +4931,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Potencias",
+              "topic": "Potências e raízes",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -4564,8 +4967,8 @@
       "key": "mo.inventor.potencias.advanced.2",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 28",
-        "description": "Resolver, conferir e explicar uma relação de potencias.",
+        "title": "Juntar quadrados, formar outro",
+        "description": "Potências e raízes: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4633,24 +5036,38 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma pessoa afirma que a raiz quadrada de (25+36) é sempre 11. Dê uma conta que teste a afirmação e explique o erro geral.",
+                    "prompt": "Um quadrado usa 36 quadradinhos e outro usa 64. Junte todos e monte um quadrado só. Quantos quadradinhos tem cada lado dele?",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Junte primeiro todos os quadradinhos. Só depois procure o lado.",
+                      "36 + 64 = 100. Que número, vezes ele mesmo, dá 100?"
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "(a+b)²=a²+2ab+b², e 2ab>0 para estes a,b positivos. Logo a raiz de a²+b² é menor que a+b.",
-                      "rubric": [
-                        "Compara quadrados ou dá contraexemplo correto.",
-                        "Explica a parcela 2ab.",
-                        "Não distribui raiz sobre soma."
+                      "value": 10,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 14,
+                          "feedback": "6 + 8 = 14 junta os lados. Um quadrado de lado 14 usa 196 quadradinhos."
+                        },
+                        {
+                          "value": 100,
+                          "feedback": "100 é a quantidade de quadradinhos. A pergunta quer o lado."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "8 é o lado do quadrado de 64. Faltam os outros 36."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "6 é o lado do quadrado de 36. Faltam os outros 64."
+                        }
                       ],
-                      "explanation": "(a+b)²=a²+2ab+b², e 2ab>0 para estes a,b positivos. Logo a raiz de a²+b² é menor que a+b."
+                      "explanation": "36 + 64 = 100, e 10 × 10 = 100. O lado mede 10. Somar os lados 6 e 8 daria 14, que não serve."
                     },
                     "representationTools": "math-board"
                   }
@@ -4684,7 +5101,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Potencias",
+              "topic": "Potências e raízes",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -4720,8 +5137,8 @@
       "key": "mo.inventor.potencias.advanced.3",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 29",
-        "description": "Resolver, conferir e explicar uma relação de potencias.",
+        "title": "Quadrado pequeno mais quadrado grande",
+        "description": "Potências e raízes: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4789,24 +5206,38 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma pessoa afirma que a raiz quadrada de (36+9) é sempre 9. Dê uma conta que teste a afirmação e explique o erro geral.",
+                    "prompt": "Um quadrado usa 25 quadradinhos e outro usa 144. Junte todos e monte um quadrado só. Quantos quadradinhos tem cada lado dele?",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Junte primeiro todos os quadradinhos. Só depois procure o lado.",
+                      "25 + 144 = 169. Que número, vezes ele mesmo, dá 169?"
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "(a+b)²=a²+2ab+b², e 2ab>0 para estes a,b positivos. Logo a raiz de a²+b² é menor que a+b.",
-                      "rubric": [
-                        "Compara quadrados ou dá contraexemplo correto.",
-                        "Explica a parcela 2ab.",
-                        "Não distribui raiz sobre soma."
+                      "value": 13,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 17,
+                          "feedback": "5 + 12 = 17 junta os lados. Um quadrado de lado 17 usa 289 quadradinhos."
+                        },
+                        {
+                          "value": 169,
+                          "feedback": "169 é a quantidade de quadradinhos. A pergunta quer o lado."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "12 é o lado do quadrado de 144. Faltam os outros 25."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "5 é o lado do quadrado de 25. Faltam os outros 144."
+                        }
                       ],
-                      "explanation": "(a+b)²=a²+2ab+b², e 2ab>0 para estes a,b positivos. Logo a raiz de a²+b² é menor que a+b."
+                      "explanation": "25 + 144 = 169, e 13 × 13 = 169. O lado mede 13. Somar os lados 5 e 12 daria 17, que não serve."
                     },
                     "representationTools": "math-board"
                   }
@@ -4840,7 +5271,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Potencias",
+              "topic": "Potências e raízes",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -4876,8 +5307,8 @@
       "key": "mo.inventor.potencias.advanced.4",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 30",
-        "description": "Resolver, conferir e explicar uma relação de potencias.",
+        "title": "Dá para montar lado seis?",
+        "description": "Potências e raízes: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4945,10 +5376,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma pessoa afirma que a raiz quadrada de (4+16) é sempre 6. Dê uma conta que teste a afirmação e explique o erro geral.",
+                    "prompt": "Um quadrado usa 4 quadradinhos e outro usa 16. Os lados são 2 e 4. Juntando tudo, dá para montar um quadrado de lado 6? Conte por quê.",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Junte os quadradinhos. Quantos são ao todo?",
+                      "4 + 16 = 20. E um quadrado de lado 6, quantos quadradinhos usa?"
                     ],
                     "kind": "justification",
                     "config": {
@@ -4956,13 +5387,12 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "(a+b)²=a²+2ab+b², e 2ab>0 para estes a,b positivos. Logo a raiz de a²+b² é menor que a+b.",
+                      "sampleResponse": "Não dá. 4 + 16 são 20 quadradinhos, e um quadrado de lado 6 usa 6 × 6 = 36. Os lados 2 e 4 somam 6, mas somar os lados não é o mesmo que somar os quadradinhos.",
                       "rubric": [
-                        "Compara quadrados ou dá contraexemplo correto.",
-                        "Explica a parcela 2ab.",
-                        "Não distribui raiz sobre soma."
+                        "Contei os quadradinhos que existem.",
+                        "Contei quantos o quadrado de lado 6 usa."
                       ],
-                      "explanation": "(a+b)²=a²+2ab+b², e 2ab>0 para estes a,b positivos. Logo a raiz de a²+b² é menor que a+b."
+                      "explanation": "Não dá. 4 + 16 são 20 quadradinhos, e um quadrado de lado 6 usa 6 × 6 = 36. Os lados 2 e 4 somam 6, mas somar os lados não é o mesmo que somar os quadradinhos."
                     },
                     "representationTools": "math-board"
                   }
@@ -4996,7 +5426,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Potencias",
+              "topic": "Potências e raízes",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -5032,8 +5462,8 @@
       "key": "mo.inventor.angulos.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 31",
-        "description": "Resolver, conferir e explicar uma relação de angulos.",
+        "title": "O ângulo do lado de fora",
+        "description": "Ângulos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5101,24 +5531,42 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Em um triângulo, o ângulo externo num vértice é igual à soma dos dois internos não adjacentes. Prove essa relação.",
+                    "prompt": "Dois ângulos de um triângulo medem 50° e 60°. Quantos graus mede o ângulo de fora, no terceiro canto?",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Os três ângulos de dentro somam 180°. Quanto mede o terceiro?",
+                      "O terceiro é 180 − 50 − 60 = 70. Dentro e fora, juntos, fazem 180."
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "O externo e o interno adjacente somam 180°. Os três internos também somam 180°. Subtrair o adjacente nas duas expressões deixa a soma dos outros dois.",
-                      "rubric": [
-                        "Usa suplementares.",
-                        "Usa a soma interna do triângulo.",
-                        "Relaciona as duas igualdades."
+                      "value": 110,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 70,
+                          "feedback": "70° é o ângulo de dentro. A pergunta quer o de fora."
+                        },
+                        {
+                          "value": 180,
+                          "feedback": "180° é a soma dos três de dentro."
+                        },
+                        {
+                          "value": 120,
+                          "feedback": "120 é 180 − 60. Ache primeiro o terceiro ângulo de dentro."
+                        },
+                        {
+                          "value": 130,
+                          "feedback": "130 é 180 − 50. Ache primeiro o terceiro ângulo de dentro."
+                        },
+                        {
+                          "value": 250,
+                          "feedback": "O ângulo de fora e o de dentro, juntos, fazem 180°."
+                        }
                       ],
-                      "explanation": "O externo e o interno adjacente somam 180°. Os três internos também somam 180°. Subtrair o adjacente nas duas expressões deixa a soma dos outros dois."
+                      "explanation": "O terceiro ângulo mede 180 − 50 − 60 = 70 graus. O de fora mede 180 − 70 = 110. É o mesmo que 50 + 60."
                     },
                     "representationTools": "math-board"
                   }
@@ -5152,7 +5600,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Angulos",
+              "topic": "Ângulos",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -5188,8 +5636,8 @@
       "key": "mo.inventor.circulo.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 32",
-        "description": "Resolver, conferir e explicar uma relação de circulo.",
+        "title": "Cubos que a vista não conta",
+        "description": "Resolver, conferir e explicar: o máximo de cubos com as mesmas vistas.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5257,24 +5705,38 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O raio de um círculo dobra. Compare o comprimento da circunferência e a área e explique por que os fatores são diferentes.",
+                    "prompt": "Numa base de 2 por 2, a vista de frente mostra torres de 2 e 1. A vista de lado também mostra 2 e 1. Quantos cubos a construção pode ter, no máximo?",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Só uma casa da base pode ter torre de 2. Qual é ela?",
+                      "A torre de 2 fica onde as duas vistas mostram 2. Quanto cabe em cada uma das outras três casas?"
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "Comprimento dobra: 2π·2r=2(2πr). Área quadruplica: π(2r)²=4πr².",
-                      "rubric": [
-                        "Usa as duas relações corretas.",
-                        "Identifica fator linear e quadrático.",
-                        "Distingue as grandezas e unidades."
+                      "value": 5,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 3,
+                          "feedback": "3 é o menor número de cubos."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "6 põe duas torres de 2. Uma das vistas mudaria."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "8 é o bloco cheio. As vistas mostrariam 2 e 2."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "4 dá certo, mas cabe mais um cubo."
+                        }
                       ],
-                      "explanation": "Comprimento dobra: 2π·2r=2(2πr). Área quadruplica: π(2r)²=4πr²."
+                      "explanation": "Uma torre de 2 e três torres de 1: 2 + 1 + 1 + 1 = 5 cubos."
                     },
                     "representationTools": "math-board"
                   }
@@ -5308,7 +5770,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "inventor",
-              "topic": "Circulo",
+              "topic": "Círculo e circunferência",
               "difficulty": {
                 "from": "advanced",
                 "to": "advanced"
@@ -5344,8 +5806,8 @@
       "key": "mo.inventor.coordenadas.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 33",
-        "description": "Resolver, conferir e explicar uma relação de coordenadas.",
+        "title": "Parada no meio do caminho",
+        "description": "Coordenadas: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5413,24 +5875,35 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Os pontos A=(0,0), B=(4,0), C=(4,3) formam um triângulo. Encontre o ponto médio de AC e explique por que ele equidista dos três vértices.",
+                    "prompt": "Que ponto fica bem no meio do caminho reto de A (0, 0) até C (4, 6)?",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "O ponto do meio anda metade para o lado e metade para cima.",
+                      "De A até C são 4 para o lado e 6 para cima. Qual é a metade de cada um?"
                     ],
-                    "kind": "justification",
+                    "kind": "choice",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "choices": [
+                        {
+                          "id": "opcao-d9be5fa3adc725a6919a36c4",
+                          "label": "(4, 3)"
+                        },
+                        {
+                          "id": "opcao-dc4307c0856536f8d790253f",
+                          "label": "(2, 3)"
+                        },
+                        {
+                          "id": "opcao-f64870f1c33a5090b84693cf",
+                          "label": "(2, 6)"
+                        }
+                      ]
                     },
                     "solution": {
-                      "sampleResponse": "M=(2; 1,5), onde 1,5 é a coordenada vertical. MA=MC=2,5; MB também é raiz de 2²+1,5²=2,5. É o ponto médio da hipotenusa de um triângulo retângulo.",
-                      "rubric": [
-                        "Calcula o ponto médio.",
-                        "Compara as três distâncias.",
-                        "Explica a relação geométrica ou algébrica."
-                      ],
-                      "explanation": "M=(2; 1,5), onde 1,5 é a coordenada vertical. MA=MC=2,5; MB também é raiz de 2²+1,5²=2,5. É o ponto médio da hipotenusa de um triângulo retângulo."
+                      "answerId": "opcao-dc4307c0856536f8d790253f",
+                      "explanation": "A metade de 4 é 2 e a metade de 6 é 3. O ponto do meio é (2, 3).",
+                      "feedbackByChoiceId": {
+                        "opcao-d9be5fa3adc725a6919a36c4": "O x também se divide ao meio: a metade de 4.",
+                        "opcao-f64870f1c33a5090b84693cf": "O y também se divide ao meio: a metade de 6."
+                      }
                     },
                     "representationTools": "math-board"
                   }
@@ -5500,8 +5973,8 @@
       "key": "mo.inventor.contagem.advanced.1",
       "contentVersion": 2,
       "content": {
-        "title": "Avançado · Desafio 34",
-        "description": "Resolver, conferir e explicar uma relação de contagem.",
+        "title": "AB e BA contam separado",
+        "description": "Contagem: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5569,24 +6042,38 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Forme códigos de duas letras distintas usando 6 letras. Trocar a ordem muda o código. Depois explique como a resposta muda se a ordem deixar de importar.",
+                    "prompt": "Com 6 letras, forme códigos de duas letras diferentes. AB e BA são códigos diferentes. Quantos são?",
                     "hints": [
-                      "Defina o que distingue dois resultados e organize os casos sem repetição.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Escolha a primeira letra. Quantas letras sobram para a segunda?",
+                      "São 6 escolhas para a primeira. Sobram 5 para a segunda: 6 × 5 = ?"
                     ],
-                    "kind": "justification",
+                    "kind": "numeric",
                     "config": {
-                      "answerLabel": "Mostre ou explique sua ideia",
-                      "maxLength": 4000
+                      "answerLabel": "Sua resposta",
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "sampleResponse": "Com ordem: 30. Sem ordem: 15. Cada par não ordenado aparece em duas ordens, e as letras são distintas.",
-                      "rubric": [
-                        "Distingue com e sem ordem.",
-                        "Conta sem repetição.",
-                        "Justifica a divisão por dois."
+                      "value": 30,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 15,
+                          "feedback": "15 conta AB e BA como um código só. Aqui eles são diferentes."
+                        },
+                        {
+                          "value": 36,
+                          "feedback": "36 inclui AA, BB e os outros com a letra repetida."
+                        },
+                        {
+                          "value": 11,
+                          "feedback": "11 é 6 + 5. Cada primeira letra combina com 5 segundas."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "12 é 6 × 2. Para cada primeira letra sobram 5."
+                        }
                       ],
-                      "explanation": "Com ordem: 30. Sem ordem: 15. Cada par não ordenado aparece em duas ordens, e as letras são distintas."
+                      "explanation": "São 6 escolhas para a primeira letra e 5 para a segunda: 6 × 5 = 30 códigos."
                     },
                     "representationTools": "math-board"
                   }

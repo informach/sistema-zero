@@ -69,9 +69,7 @@ describe('CelebrationWatcher', () => {
     localStorage.setItem(toolsKey, stored(REV_1, sprites[0]!.blockIds))
     respondWith(spritesMaisColisoes)
     render(<CelebrationWatcher toolsRevision={REV_2} ownsStudio={true} profileKey={PERFIL} />)
-    expect((await screen.findByRole('dialog')).getAttribute('aria-label')).toBe(
-      'Você ganhou 💥 Colisões!',
-    )
+    expect(await screen.findByRole('dialog', { name: 'Você ganhou Colisões!' })).toBeTruthy()
   })
 
   it('acesso desconhecido não busca nem toca no snapshot anterior', async () => {
@@ -143,10 +141,9 @@ describe('CelebrationWatcher — as festas das trilhas', () => {
         bandCelebration={band}
       />,
     )
-    expect((await screen.findByRole('dialog')).getAttribute('aria-label')).toBe(
-      'Sua faixa nova: Construtor',
-    )
-    expect(screen.getByText('Feliz aniversário, Raio Azul!')).toBeTruthy()
+    expect(
+      await screen.findByRole('dialog', { name: 'Feliz aniversário, Raio Azul!' }),
+    ).toBeTruthy()
     expect(screen.getByText('Presente: +100 moedas')).toBeTruthy()
     fireEvent.click(screen.getByRole('link', { name: 'Gastar no quarto' }))
     await waitFor(() => expect(screen.queryByRole('dialog') === null).toBe(true))
@@ -192,16 +189,12 @@ describe('CelebrationWatcher — as festas das trilhas', () => {
         trackRewards={[reward({}), reward({ kind: 'challenge', id: 'curso-1', xp: 35, coins: 17 })]}
       />,
     )
-    expect((await screen.findByRole('dialog')).getAttribute('aria-label')).toBe(
-      'Você completou a trilha!',
-    )
+    expect(await screen.findByRole('dialog', { name: 'Você completou a trilha!' })).toBeTruthy()
     expect(screen.getByText('+100 XP')).toBeTruthy()
     expect(screen.getByText('+60 moedas')).toBeTruthy()
     fireEvent.click(screen.getByRole('button', { name: 'Continuar' }))
-    await waitFor(() =>
-      expect(screen.getByRole('dialog').getAttribute('aria-label')).toBe('Você foi além!'),
-    )
-    expect(screen.getByText('+35 XP · em dobro')).toBeTruthy()
+    expect(await screen.findByRole('dialog', { name: 'Você foi além!' })).toBeTruthy()
+    expect(screen.getByText('+35 XP, em dobro')).toBeTruthy()
     expect(screen.getByText('+17 moedas')).toBeTruthy()
   })
 

@@ -40,6 +40,7 @@ const API_KEYS = [
   'setAngle',
   'drawText',
   'cameraShake',
+  'cameraFollow',
   'restartGame',
   'width',
   'height',

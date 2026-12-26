@@ -1,3 +1,4 @@
+import { libraryLearnerName } from '@sistemazero/core/activity-library/learner-names'
 import { M } from './arquiteto-intermediario-calculos'
 import midQuestions from './realizador-intermediario-pratica.json'
 export const stylesRI = `.riMini,.riBrief,.riCompare{font-weight:800;color:#173e8d;background:#edf4ff;border-radius:16px;border:1px solid #b5cdfb;padding:11px 14px;line-height:1.3;font-size:16px}
@@ -18,7 +19,7 @@ export const stylesRI = `.riMini,.riBrief,.riCompare{font-weight:800;color:#173e
 #library .riCriteria{display:flex;gap:10px;align-items:center;margin:7px 0;cursor:pointer;font-size:16px}
 #library .riCriteria input{width:23px;height:23px;flex:none}
 #library .quizVA label{display:flex;gap:12px;align-items:center;flex-wrap:wrap;font-weight:900}
-#library .quizVA textarea{font:750 17px Nunito,sans-serif;padding:14px;border:2px solid #9cbaf1;border-radius:12px;resize:vertical}
+#library .quizVA textarea{font:750 17px var(--font-nunito,Nunito),sans-serif;padding:14px;border:2px solid #9cbaf1;border-radius:12px;resize:vertical}
 #library .riBank section{background:#f2f6ff;padding:8px 12px;display:flex;align-items:center;gap:8px;border-radius:14px}
 #library .riBank section b{flex:1}
 #library .riBank img{width:38px;height:38px}
@@ -30,7 +31,7 @@ export const stylesRI = `.riMini,.riBrief,.riCompare{font-weight:800;color:#173e
 @media(min-width:741px) and (max-width:1080px){#trail .tabs{gap:6px}#trail .tabs button{font-size:14px;padding:7px}#trail .tabs small{display:none}}
 @media(max-width:740px){#library .riBank section{display:grid;grid-template-columns:1fr 1fr}#library .riBank b{grid-column:span 2}#library .riBank img{display:none}#library .riCompare small{width:100%}#library .riCompare button{font-size:14px;padding:6px}#library .riCompare{padding:10px}#library .riBank section button:only-of-type{grid-column:span 2}#play .riMini{padding:9px;font-size:15px}#library .vFoot button{white-space:normal}#play .endActions button{font-size:14px}#work .riBrief{margin-bottom:8px}}
 #library .riFields{display:grid;grid-template-columns:1.6fr 1fr;gap:10px}
-#library .riFields>*{min-width:0;width:100%;height:46px;font:800 17px Nunito,sans-serif;color:#142c57;border:2px solid #a5bef5;border-radius:12px;padding:6px 12px;background:#fff}
+#library .riFields>*{min-width:0;width:100%;height:46px;font:800 17px var(--font-nunito,Nunito),sans-serif;color:#142c57;border:2px solid #a5bef5;border-radius:12px;padding:6px 12px;background:#fff}
 #library #bankInfo{font-weight:800;color:#38527d;font-size:16px}
 #library .riBank section{flex-shrink:0}
 #library .riBank .doneRI{background:#e2faf2;color:#00654b;border-color:#449e88;box-shadow:0 3px #91cabe}
@@ -63,7 +64,7 @@ export const stylesRI = `.riMini,.riBrief,.riCompare{font-weight:800;color:#173e
 #library .sensitivityRI summary{min-height:42px;font-size:17px;cursor:pointer;line-height:1.3;padding:10px 14px;color:#1047bf}
 #library .sensitivityRI[open]{padding:0 14px 12px}
 #library .sensitivityRI[open] summary{padding-left:0}
-.sensitivityRI svg{display:block;width:100%;font:800 17px Nunito,sans-serif;fill:#233b5d;cursor:crosshair}
+.sensitivityRI svg{display:block;width:100%;font:800 17px var(--font-nunito,Nunito),sans-serif;fill:#233b5d;cursor:crosshair}
 #library .chartLegend,#library .edgeRI{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:7px 20px}
 #library .chartLegend{font-size:16px;color:#145adb}
 #library .chartLegend b:nth-child(2){color:#7436ba}
@@ -169,51 +170,51 @@ export function mountStudy({
         'Divida o fator de crescimento do saldo pelo da cesta. O resultado é maior ou menor que 1?',
         'Para voltar um período, divida pelo fator de crescimento. Repita até chegar a hoje.',
         'Some todos os custos obrigatórios para o mesmo prazo de uso.',
-        'Identifique se a pergunta inclui ou exclui o capital inicial.',
+        'Ache 20% da renda e compare com os gastos aceitos.',
         'Confira o setor de cada operação antes de escolher o órgão responsável.',
         'Qual indicador acompanha os preços ao consumidor?',
-        'Procure a regra que informa quando o rendimento é creditado.',
+        'Calcule os juros de um mês sobre a dívida.',
         'Compare uma regra de taxa fixa com uma regra atrelada ao desempenho de um indicador.',
         'Converta cada prazo em meses para comparar o número de pagamentos.',
         'Procure as condições de disponibilidade do serviço nos horários de manutenção.',
         'Compare emprestar a um emissor com ser dono de um imóvel.',
         'Identifique o tipo de instituição emissora antes de comparar os depósitos.',
-        'O mesmo aplicativo oferece ativos distintos. Confira o tipo de cada um.',
+        'Some todas as parcelas de cada contrato. Compare os totais, e não só a parcela.',
         'Investigue a composição da carteira de cada fundo.',
         'Compare os ativos dos índices que os fundos acompanham.',
         'Além da venda, o investidor recebeu outros valores durante o período?',
         'Use 70% como fator decimal e mantenha a unidade anual.',
-        'Some os créditos elegíveis do mesmo conglomerado e compare com o teto informado.',
+        'Ache um doze avos do salário e multiplique pelos meses que contam.',
       ]
   const routesRI = [
     [
       'wallet',
       'Planejar com prazos',
       'Confira o saldo de hoje, a meta mensal e a data em que o recurso ficará disponível.',
-      [4, 6, 43, 46],
+      [4, 6, 43, 16],
     ],
     [
       'basket',
       'Avaliar uma compra',
-      'Inclua frete, mudança de preço, parcelas e sobras na decisão.',
-      [5, 8, 11, 47],
+      'Inclua frete, mudança de preço e parcelas na decisão.',
+      [5, 8, 11, 12],
     ],
     [
       'phone',
       'Conferir uma oferta',
       'Distinga uma cobrança real de uma mensagem e confira a proteção de cada produto.',
-      [2, 27, 29, 37],
+      [2, 27, 29, 36],
     ],
     [
       'graph',
       'Comparar rendimentos',
       'Separe juros de aportes e confronte o retorno com as datas e os preços.',
-      [10, 18, 25, 45],
+      [10, 15, 18, 25],
     ],
   ]
   const pathsR = advanced?.routesRI ?? routesRI
   const reviewIds = advanced?.reviewIds ?? [
-    1, 4, 5, 6, 8, 9, 10, 11, 12, 27, 15, 16, 17, 18, 20, 35, 41, 42, 23, 39,
+    1, 4, 5, 6, 8, 9, 10, 11, 12, 27, 15, 16, 17, 18, 20, 35, 41, 22, 23, 39,
   ]
   const topicsRI = [
     ['Finanças básicas', 0, 10],
@@ -312,9 +313,9 @@ export function mountStudy({
         done +
         ' DE 84 QUESTÕES · ' +
         range(6).filter((i) => count(i + 43) === 3).length +
-        ' DE 6 LABORATÓRIOS</small><h2 tabindex="-1">Prática por tema</h2></div>' +
+        ' DE 6 JOGOS</small><h2 tabindex="-1">Prática por tema</h2></div>' +
         xclose() +
-        '</div><div class="riFields"><input type="search" id="bankQuery" aria-label="Buscar na prática por tema ou número" placeholder="Tema ou nº"><select id="bankFilter" aria-label="Filtrar prática"><option value="all">Todos os tipos</option><option value="pending">A concluir</option><option value="choice">Escolha</option><option value="numeric">Cálculo</option><option value="write">Justificativa</option><option value="lab">Laboratório</option></select></div><div id="bankInfo" role="status"></div><div id="findV" class="riBank"></div><div class="vFoot">' +
+        '</div><div class="riFields"><input type="search" id="bankQuery" aria-label="Buscar na prática por tema ou número" placeholder="Tema ou nº"><select id="bankFilter" aria-label="Filtrar prática"><option value="all">Todos os tipos</option><option value="pending">A concluir</option><option value="choice">Escolha</option><option value="numeric">Cálculo</option><option value="write">Justificativa</option><option value="lab">Jogo</option></select></div><div id="bankInfo" role="status"></div><div id="findV" class="riBank"></div><div class="vFoot">' +
         btn('reviewRI', 'Revisão') +
         btn(
           'exportRI',
@@ -368,13 +369,7 @@ export function mountStudy({
                 ]
               })
             : kind === 'all' || kind === 'lab' || (kind === 'pending' && count(id) < 3)
-              ? [
-                  btn(
-                    'goV:' + id,
-                    'Laboratório · ' + count(id) + '/3',
-                    count(id) === 3 ? 'doneRI' : '',
-                  ),
-                ]
+              ? [btn('goV:' + id, 'Jogar · ' + count(id) + '/3', count(id) === 3 ? 'doneRI' : '')]
               : []
         if (!actions.length) return []
         return [
@@ -667,7 +662,10 @@ export function mountStudy({
     if (record.done || record.seen) show()
   }
   function exportRI() {
-    const rows = ['Realizador · Educação Financeira · Prática e revisão']
+    const rows = [
+      libraryLearnerName('educacao-financeira-realizador-intermediario').title +
+        ' · Prática e revisão',
+    ]
     for (const [key, v] of Object.entries(answersRI())) {
       const review = key.startsWith('r'),
         [j, k = 0] = key.replace('r', '').split('-').map(Number),

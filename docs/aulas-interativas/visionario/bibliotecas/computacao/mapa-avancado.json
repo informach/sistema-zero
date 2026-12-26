@@ -19,11 +19,11 @@
       "atividade": "computacao-visionario-avancado-limites",
       "titulo": "Quando o modelo deve parar",
       "bncc": ["EM13CO05"],
-      "rodadas": ["Uma vaga por horário", "O custo de incluir", "Sem informação"],
+      "rodadas": ["Dá para automatizar?", "Vai terminar?", "A promessa do verificador"],
       "evidencias": [
-        "Reconstitui a alocação e identifica um pedido ignorado.",
-        "Compara duas políticas por espera média e exclusão.",
-        "Demonstra um contraexemplo e propõe revisão humana com contestação."
+        "Distingue o que dá para automatizar, o que demora demais e o que falta definir.",
+        "Separa o que a execução observada permite afirmar do que continua sem resposta.",
+        "Explica por que nenhum verificador decide se qualquer programa termina e prevê a revisão humana."
       ]
     },
     {
@@ -58,7 +58,7 @@
       "rodadas": ["A evidência do piloto", "Uma objeção", "Uma contraproposta"],
       "evidencias": [
         "Quantifica a diferença e limita a conclusão ao piloto.",
-        "Seleciona uma mídia e usa um teste para responder à objeção.",
+        "Encontra o defeito que o teste não cobriu e diz isso com clareza.",
         "Negocia escopo e critério de revisão dentro do orçamento."
       ]
     },
@@ -70,7 +70,7 @@
       "rodadas": ["Crédito da adaptação", "Imagem e finalidade", "Termos de distribuição"],
       "evidencias": [
         "Aplica condições de atribuição e indicação de alterações.",
-        "Corrige dois usos fora da autorização registrada.",
+        "Respeita a finalidade autorizada para uma imagem e para um dado pessoal.",
         "Delimita a distribuição e mantém um canal de revisão dos direitos."
       ]
     },

@@ -1,0 +1,1 @@
+[engaging, conversational voice] O ângulo de dentro em C mede 180 menos 50 menos 60 é igual a 70°. O de fora completa 180°: 180 menos 70 é igual a 110°, que é 50 mais 60. Isso vale sempre: os dois casos completam o mesmo ângulo C até 180°.

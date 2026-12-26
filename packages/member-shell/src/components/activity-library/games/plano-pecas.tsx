@@ -1,6 +1,7 @@
 'use client'
 import { type EtapaDoPlano, NOMES_DO_PLANO } from '@sistemazero/core/activity-games'
 import { ArrowRight } from 'lucide-react'
+import { ROSTO_DA_FAMILIA } from '../rostos-da-familia'
 import { FaiscaFinArt } from './faisca-fin-art'
 
 type Peca = EtapaDoPlano['scene'][number]
@@ -14,6 +15,39 @@ const extras = {
       <rect x="48" y="44" width="24" height="28" rx="6" fill="#ffc928" />
       <circle cx="60" cy="55" r="4" fill="#8a5a1c" />
       <path d="M60 57v7" stroke="#8a5a1c" />
+    </g>
+  ),
+  /** A volta para casa. O carrinho é só brinquedo. */
+  onibus: (
+    <g>
+      <path d="M8 34q0-14 14-14h78q12 0 12 14v56H8Z" fill="#ffc928" />
+      <path d="M8 74h104v16H8z" fill="#eda91c" />
+      <path d="M8 74h104" stroke="#fff3c4" strokeWidth="5" />
+      <rect x="16" y="32" width="22" height="26" rx="5" fill="#bfe3ff" />
+      <rect x="44" y="32" width="22" height="26" rx="5" fill="#bfe3ff" />
+      <rect x="73" y="32" width="26" height="50" rx="5" fill="#e6f1ff" />
+      <path d="M86 32v50" stroke="#8aa0c2" />
+      <circle cx="33" cy="92" r="14" fill="#24345c" />
+      <circle cx="33" cy="92" r="6" fill="#c3d0e4" />
+      <circle cx="86" cy="92" r="14" fill="#24345c" />
+      <circle cx="86" cy="92" r="6" fill="#c3d0e4" />
+    </g>
+  ),
+  /** A entrega: a moto com a caixa atrás. */
+  moto: (
+    <g>
+      <rect x="6" y="18" width="46" height="42" rx="7" fill="#dcae6e" />
+      <path d="M6 32h46" stroke="#a9763a" />
+      <path d="M22 18h14v18H22z" fill="#f3d58a" />
+      <path d="M14 66h50q10 0 14-10l4-12h10l10 34" stroke="#ef4444" strokeWidth="13" />
+      <path d="M80 40V26h16" stroke="#24345c" strokeWidth="8" />
+      <path d="M34 64h32q-2 12-14 12H34Z" fill="#24345c" />
+      <circle cx="28" cy="92" r="18" fill="#24345c" />
+      <circle cx="28" cy="92" r="8" fill="#c3d0e4" />
+      <circle cx="98" cy="92" r="18" fill="#24345c" />
+      <circle cx="98" cy="92" r="8" fill="#c3d0e4" />
+      <path d="M46 92h34" stroke="#8aa0c2" strokeWidth="8" />
+      <circle cx="96" cy="48" r="6" fill="#ffc928" />
     </g>
   ),
   ingresso: (
@@ -83,7 +117,26 @@ const extras = {
       <path d="M71 86l8 8 15-16" stroke="#fff" strokeWidth="7" />
     </g>
   ),
+  /** A bolsa de valores: o painel do preço que sobe e desce, e a troca da moeda pela ação. */
   bolsa: (
+    <g>
+      <rect x="10" y="8" width="100" height="66" rx="12" fill="#24345c" />
+      <rect x="17" y="15" width="86" height="52" rx="7" fill="#e6f1ff" />
+      <path d="M26 56 44 36l14 12 18-24" stroke="#37b36c" strokeWidth="7" />
+      <path d="M66 22h12v12" stroke="#37b36c" strokeWidth="7" />
+      <path d="M84 30v22m-8-8 8 9 8-9" stroke="#ef4444" strokeWidth="7" />
+      <circle cx="28" cy="96" r="17" fill="#e89a14" />
+      <circle cx="28" cy="94" r="16" fill="#ffc02e" />
+      <path d="m28 84 3 7 8 1-6 5 2 8-7-4-7 4 2-8-6-5 8-1Z" fill="#fff3c4" />
+      <path d="M50 88h20m-6-6 7 6-7 6M70 104H50m6-6-7 6 7 6" stroke="#5b7bb5" strokeWidth="5" />
+      <rect x="78" y="78" width="32" height="36" rx="6" fill="#fff3cf" />
+      <circle cx="94" cy="93" r="10" fill="#ffb02e" />
+      <path d="M95 92V82a10 10 0 0 1 10 10z" fill="#f9669f" />
+      <path d="M86 108h16" stroke="#d9a53a" />
+    </g>
+  ),
+  /** A loja e a barraca da feira. */
+  loja: (
     <g>
       <path d="M16 40h88v64q0 6-6 6H22q-6 0-6-6Z" fill="#ffd66b" />
       <path d="M64 64h26v46H64z" fill="#2f6bea" />
@@ -100,52 +153,54 @@ const extras = {
       />
     </g>
   ),
-  lia: (
+  lia: <image href={ROSTO_DA_FAMILIA.Debinha} width={120} height={120} />,
+  protegida: <image href="/ilustra/debinha-flat-capa.webp" width={120} height={120} />,
+  leo: <image href={ROSTO_DA_FAMILIA.Dedé} width={120} height={120} />,
+  chuva: (
     <g>
-      <path d="M20 112Q20 82 60 80T100 112Z" fill="#f9669f" />
-      <path d="M50 72h20v12q-10 8-20 0Z" fill="#b06f45" />
-      <circle cx="24" cy="34" r="19" fill="#5a3527" />
-      <circle cx="96" cy="34" r="19" fill="#5a3527" />
-      <circle cx="60" cy="46" r="37" fill="#5a3527" />
-      <circle cx="60" cy="52" r="29" fill="#c98254" />
-      <path d="M29 50Q28 18 60 16T91 50Q78 44 70 30 54 46 29 50Z" fill="#5a3527" />
-      <circle cx="49" cy="55" r="4.5" fill="#0f1a33" />
-      <circle cx="71" cy="55" r="4.5" fill="#0f1a33" />
-      <ellipse cx="41" cy="64" rx="5" ry="3" fill="#ef6a6a" opacity=".5" />
-      <ellipse cx="79" cy="64" rx="5" ry="3" fill="#ef6a6a" opacity=".5" />
-      <path d="M53 65q7 7 14 0" stroke="#5c2316" />
-      <path d="M30 20 14 9v22zm0 0 16-11v22z" fill="#ffc928" />
-      <circle cx="30" cy="20" r="5" fill="#ef9a12" />
+      <path d="M36 84l-8 18m33-18-8 18m33-18-8 18" stroke="#38a3f5" strokeWidth={8} />
+      <path d="M30 78C-2 78 0 38 27 36 38 2 80 8 86 37 121 34 119 78 91 78Z" fill="#c3d5ec" />
+      <path d="M86 37c35-3 33 41 5 41H50q38-6 36-41Z" fill="#a6bfdf" />
+      <path d="M36 40q6-16 20-18" stroke="#fff" strokeWidth={6} opacity={0.8} />
     </g>
   ),
-  protegida: (
+  /** Duas maçãs num saquinho só: quem leva, leva as duas. */
+  saquinho: (
     <g>
-      <path d="M10 112 22 82Q6 62 20 34 32 6 60 6T100 34Q114 62 98 82L110 112Z" fill="#ffcf3f" />
-      <path d="M60 6Q88 6 100 34 114 62 98 82L110 112H60Z" fill="#f2b526" />
-      <circle cx="60" cy="50" r="34" fill="#5a3527" />
-      <circle cx="60" cy="54" r="28" fill="#c98254" />
-      <path d="M31 50Q32 22 60 22T89 50Q78 44 70 32 54 46 31 50Z" fill="#5a3527" />
-      <circle cx="49" cy="56" r="4.5" fill="#0f1a33" />
-      <circle cx="71" cy="56" r="4.5" fill="#0f1a33" />
-      <path d="M53 66q7 7 14 0" stroke="#5c2316" />
-      <path d="M60 90v22" stroke="#c98a0c" />
-      <path d="M13 12 7 25M114 14l-6 13M7 50 3 60M117 62l-5 12" stroke="#38a3f5" strokeWidth="6" />
+      {[34, 74].map((x) => (
+        <g key={x} transform={`translate(${x - 26} 2) scale(.46)`}>
+          <path d="M60 34q0-16 7-24" stroke="#7a4a21" strokeWidth="9" />
+          <path d="M67 24q10-19 34-14-7 21-34 14z" fill="#4cb857" />
+          <path
+            d="M60 36q-19-14-36 0-19 19-5 48 15 29 31 26 10-3 20 0 16 3 31-26 14-29-5-48-17-14-36 0z"
+            fill="#ef4444"
+          />
+          <ellipse cx="33" cy="56" rx="7" ry="12" fill="#ff9d95" transform="rotate(20 33 56)" />
+        </g>
+      ))}
+      <path
+        d="M14 42l8-7 9 7 9-7 10 7 10-7 10 7 10-7 9 7 9-7 8 7-6 64q-1 8-9 8H29q-8 0-9-8Z"
+        fill="#dcae6e"
+      />
+      <path d="M16 58l88 0-5 48q-1 8-9 8H29q-8 0-9-8Z" fill="#cf9b57" />
     </g>
   ),
-  leo: (
+  sim: (
     <g>
-      <path d="M20 112Q20 82 60 80T100 112Z" fill="#4f8df5" />
-      <path d="M50 72h20v12q-10 8-20 0Z" fill="#e8ad75" />
-      <circle cx="60" cy="48" r="35" fill="#7a4327" />
-      <circle cx="60" cy="54" r="29" fill="#ffd0a0" />
-      <circle cx="49" cy="56" r="4.5" fill="#0f1a33" />
-      <circle cx="71" cy="56" r="4.5" fill="#0f1a33" />
-      <ellipse cx="41" cy="65" rx="5" ry="3" fill="#fb7185" opacity=".55" />
-      <ellipse cx="79" cy="65" rx="5" ry="3" fill="#fb7185" opacity=".55" />
-      <path d="M53 66q7 7 14 0" stroke="#8c3a22" />
-      <path d="M24 38Q24 6 60 6T96 38Z" fill="#2f6bea" />
-      <path d="M52 34h54q6 0 6 5t-6 5H52Z" fill="#1c4cb8" />
-      <circle cx="60" cy="8" r="5" fill="#ffc928" />
+      <circle cx="60" cy="60" r="50" fill="#37b36c" />
+      <path d="M36 62l17 17 32-36" stroke="#fff" strokeWidth="13" />
+    </g>
+  ),
+  nao: (
+    <g>
+      <circle cx="60" cy="60" r="50" fill="#ef4444" />
+      <path d="M42 42l36 36M78 42 42 78" stroke="#fff" strokeWidth="13" />
+    </g>
+  ),
+  ninguem: (
+    <g>
+      <circle cx="60" cy="60" r="46" fill="#f1f6fd" stroke="#8aa0c2" strokeDasharray="12 12" />
+      <path d="M42 60h36" stroke="#8aa0c2" strokeWidth="11" />
     </g>
   ),
   conta: (
@@ -195,7 +250,7 @@ export function Preco({ value, day = false }: { value: number; day?: boolean }) 
       <b>{value}</b>
       {!day && (
         <>
-          <span className="sr-only">{value === 1 ? ' moeda' : ' moedas'}</span>
+          <span className="sr-only">{value === 1 ? ' moedinha' : ' moedinhas'}</span>
           {dots.slice(0, value).map((n) => (
             <i key={n} />
           ))}

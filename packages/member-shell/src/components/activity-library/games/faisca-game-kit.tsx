@@ -29,6 +29,7 @@ import {
   ManhaArte,
   MeioDiaArte,
   NoiteArte,
+  OvinhosNaFolhaArte,
   OvosArte,
   PeixeArte,
   PintinhoArte,
@@ -51,7 +52,7 @@ export type FaiscaGameProps<M extends FaiscaGameMechanic> = Readonly<{
   marks: ReadonlySet<string>
   onPlay: (play: FaiscaGamePlayOf<M>) => void
   /**
-   * O botão que decide a rodada (Voar!, Mostrar, Pronto!, Medir com dois blocos): muda a jogada e
+   * O botão que decide a rodada (Voar!, Conferir, Medir com dois blocos): muda a jogada e
    * confere na hora. Fora de um palco que confere, é o mesmo que `onPlay`.
    */
   onDecide?: (play: FaiscaGamePlayOf<M>) => void
@@ -80,6 +81,7 @@ export const PICTURE_NAMES: Record<FaiscaPicture, string> = {
   tarde: 'tarde',
   noite: 'noite',
   ovos: 'ovinhos',
+  ovinhos: 'ovinhos na folha',
   lagarta: 'lagarta',
   casulo: 'casulo',
   borboleta: 'borboleta',
@@ -100,6 +102,7 @@ const PICTURE_ART: Record<FaiscaPicture, ComponentType<{ className?: string }>> 
   tarde: TardeArte,
   noite: NoiteArte,
   ovos: OvosArte,
+  ovinhos: OvinhosNaFolhaArte,
   lagarta: LagartaArte,
   casulo: CasuloArte,
   borboleta: BorboletaArte,
@@ -130,8 +133,11 @@ export const FAISCA_DAY_STYLE = [
   { short: 'SÁB', name: 'sábado', color: '#8b5cf6' },
 ] as const
 
-/** Crianças da fila e bichos das casas: cor do crachá e nome falado. */
+/** Crianças da fila e bichos das casas: cor do crachá e nome falado (a família não usa crachá). */
 export const FAISCA_PERSON_STYLE = {
+  debinha: { name: 'Debinha', color: '#f9669f', initial: '' },
+  dede: { name: 'Dedé', color: '#4f8df5', initial: '' },
+  zappy: { name: 'Zappy', color: '#8b5cf6', initial: '' },
   ana: { name: 'Ana', color: '#ec4899', initial: 'A' },
   bia: { name: 'Bia', color: '#8b5cf6', initial: 'B' },
   caio: { name: 'Caio', color: '#0ea5e9', initial: 'C' },

@@ -1,0 +1,126 @@
+import { conferirTelas } from './fixtures/conferir-telas.mjs'
+import { runKidsComponentBrowser } from './fixtures/kids-component-browser.mjs'
+
+/**
+ * A galeria das quatro ferramentas nas sete faixas, no Chromium. `--fotos` guarda tudo em
+ * `.cache/fase1-familias/galerias/`; `--so=pinta` roda uma ferramenta, `--faixa=faisca`, uma faixa, e
+ * `--nome=GalBusca`, uma tela.
+ */
+const valor = (nome) => process.argv.find((a) => a.startsWith(`--${nome}=`))?.split('=')[1]
+const so = valor('so')
+const soFaixa = valor('faixa')
+const soNome = valor('nome')
+const FAIXAS = [
+  'faisca',
+  'explorador',
+  'construtor',
+  'inventor',
+  'arquiteto',
+  'visionario',
+  'realizador',
+]
+const botao = (nome) => (p) => p.getByRole('button', { name: nome, exact: true }).first().click()
+
+/** [ferramenta, cena, nome da foto, faixas, toques] */
+const TELAS = [
+  ['estudio', 'cheia', 'GalEstudio', FAIXAS],
+  ['pinta', 'cheia', 'GalPinta', FAIXAS],
+  ['molda', 'cheia', 'GalMolda', FAIXAS],
+  ['pensa', 'cheia', 'GalPensa', FAIXAS],
+  ['estudio', 'vazia', 'GalEstudioVazia', FAIXAS],
+  ['pensa', 'vazia', 'GalPensaVazia', FAIXAS],
+  ['pinta', 'falha', 'GalNao', FAIXAS],
+  ['pinta', 'sumiu', 'GalSumiu', ['faisca', 'explorador', 'arquiteto']],
+  ['pinta', 'espera', 'GalEspera', ['faisca', 'construtor', 'realizador']],
+  [
+    'pinta',
+    'caixa',
+    'GalCaixa',
+    ['explorador', 'construtor', 'realizador'],
+    (p) =>
+      p
+        .getByRole('button', { name: /Tirei daqui|Ver e trazer de volta/ })
+        .first()
+        .click(),
+  ],
+  ['estudio', 'cheia', 'GalMais', FAIXAS, botao('Mais opções de O robô e o sapo')],
+  ['pinta', 'cheia', 'GalNome', ['construtor', 'arquiteto'], botao('Mudar o nome de O castelo')],
+  [
+    'pinta',
+    'cheia',
+    'GalNome',
+    ['explorador'],
+    async (p) => {
+      await botao('Mais opções de O castelo')(p)
+      await p.getByRole('button', { name: /Mudar o nome/ }).click()
+    },
+  ],
+  [
+    'estudio',
+    'cheia',
+    'GalNomeJogo',
+    ['construtor', 'arquiteto'],
+    async (p) => {
+      await botao('Mais opções de O robô e o sapo')(p)
+      await botao('Mudar o nome')(p)
+    },
+  ],
+  ['pinta', 'cheia', 'GalTirei', ['construtor', 'realizador'], botao('Tirar daqui O castelo')],
+  [
+    'pinta',
+    'copia',
+    'GalCopiaNao',
+    ['construtor', 'realizador'],
+    botao('Fazer uma cópia de O castelo'),
+  ],
+  [
+    'pinta',
+    'cheia',
+    'GalSelecionar',
+    ['inventor', 'realizador'],
+    async (p) => {
+      await botao('Selecionar')(p)
+      await botao('Escolher O castelo')(p)
+    },
+  ],
+  [
+    'estudio',
+    'cheia',
+    'GalBusca',
+    ['construtor', 'visionario'],
+    (p) => p.getByRole('searchbox').fill('robo'),
+  ],
+  [
+    'estudio',
+    'cheia',
+    'GalSemBusca',
+    ['construtor', 'visionario'],
+    (p) => p.getByRole('searchbox').fill('dinossauro'),
+  ],
+]
+
+await runKidsComponentBrowser(
+  {
+    entry: 'tests/fixtures/galerias-browser.tsx',
+    artifacts: 'galerias',
+    sessionId: '11111111-1111-4111-8111-111111111111',
+    api: (_req, _url, send) => send({ error: { code: 'NOT_USED' } }, 404),
+  },
+  (navegador) =>
+    conferirTelas(navegador, {
+      fotos: process.argv.includes('--fotos'),
+      pausa: 450,
+      roteiros: TELAS.filter(
+        ([ferramenta, , nome]) => (!so || ferramenta === so) && (!soNome || nome === soNome),
+      ).flatMap(([ferramenta, cena, nome, faixas, toques]) =>
+        faixas
+          .filter((faixa) => !soFaixa || faixa === soFaixa)
+          .map((faixa) => ({
+            nome: `${nome}-${faixa}`,
+            endereco: `faixa=${faixa}&ferramenta=${ferramenta}&cena=${cena}`,
+            toques,
+          })),
+      ),
+    }),
+)
+console.log('As galerias das quatro ferramentas conferidas no navegador.')

@@ -1,4 +1,6 @@
 import data from './catalog-data.json'
+import { casoDoInventor, PESSOAS_DA_FILA } from './client/inventor'
+import { casoDoVisionario } from './client/visionario'
 import type { ToolFamilyId, ToolLaunch } from './types'
 
 export const ACTIVITY_LAB_ENGINE_VERSION = 'missao-saber-labs-e26917c-v1'
@@ -20,6 +22,9 @@ export function findActivityLabMode(launch: Pick<ToolLaunch, 'family' | 'mode'>)
 }
 
 export function activityLabChoices(launch: ToolLaunch): readonly string[] | undefined {
+  if (casoDoInventor(launch)?.kind === 'order') return PESSOAS_DA_FILA
+  const doVisionario = casoDoVisionario(launch)
+  if (doVisionario) return doVisionario.choices
   const key = `${launch.family}.${launch.mode}.${launch.grade}.${launch.variant}`
   const contexts = data.choiceContexts as Record<string, number>
   const index = contexts[key]

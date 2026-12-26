@@ -30,12 +30,13 @@ import { CENA_MAX_STARS, CENA_POSE_TILT } from './stateVocabulary'
  * segunda casca, a conferência por execução do studio-runtime (`runtime/check-models-ready.mjs`)
  * o lê para esperar as peças do Molda da mesa 3D (`'3d'`) antes dos passos de um objetivo.
  *
- * No jeito do Explorador (proposta visual de 11/12/2026, pranchas F1, F2 e P6), lido da dica
- * `__szCenaVivaJeito` que só o Estúdio põe na prévia (`stageHint.ts`): os botões ganham o nome
- * embaixo, o Parar deixa tudo onde está (para comparar), o Começo volta ao começo, o placar mostra
- * o número ao lado das estrelas, o selo "Repetindo: vez N de M" aparece embaixo do palco e as
- * linhas que rodam vão ao Estúdio pelo aviso `__szCenaVivaPassos` (ele acende os blocos). Sem a
- * dica (Faísca, outras faixas, player, conferência), o palco é o de sempre.
+ * No jeito do Explorador (página 7c do canvas dele, 24/12/2026), lido da dica `__szCenaVivaJeito`
+ * que só o Estúdio põe na prévia (`stageHint.ts`): o palco é claro, com a palavra dentro dos botões,
+ * o Parar deixa tudo onde está (para comparar), o Começo volta ao começo, o placar mostra o número
+ * ao lado das estrelas, o selo "Repetindo: vez N de M" aparece embaixo do palco e as linhas que
+ * rodam vão ao Estúdio pelo aviso `__szCenaVivaPassos` (ele acende os blocos). Aqui ficam só as
+ * classes `sz-palco__*`: a folha é do Estúdio (`palcoExplorador.ts`) e vai junto da dica. Sem a
+ * dica (outras faixas, player, conferência), o palco é o de sempre.
  *
  * Regras do texto: JS ES5, SEM crase nem interpolação; o DOM nasce em `mount`.
  */
@@ -101,10 +102,13 @@ export const cenaStageShellSource = `
   }
   function el(tag, style, parent) {
     var node = document.createElement(tag);
-    if (style) node.style.cssText = style;
+    if (style && style.charAt(0) === '.') node.className = style.slice(1);
+    else if (style) node.style.cssText = style;
     if (parent) parent.appendChild(node);
     return node;
   }
+  /** No Explorador, a classe da folha do Estúdio (palcoExplorador.ts); nos outros, o estilo de sempre. */
+  function veste(classe, style) { return P.explorador ? '.sz-palco' + classe : style; }
   function clock() { return (window.performance && performance.now) ? performance.now() : Date.now(); }
   /** O tempo das animações: parado durante a pausa de quem hospeda. */
   function now() { return P && P.pausedAt !== null ? P.pausedAt : clock(); }
@@ -173,7 +177,6 @@ export const cenaStageShellSource = `
   var FLAG_SVG = svg('<path d="M14 42V6" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M14 8h20l-5 7 5 7H14" fill="#fff"/>', 40);
   var STOP_SVG = svg('<rect x="10" y="10" width="28" height="28" rx="5" fill="#fff"/>', 34);
   var BACK_SVG = svg('<path d="M15 13a15 15 0 1 1-4 13" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M9 5v10h10" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>', 34);
-  var LOOP_SVG = svg('<path d="M10 20a14 14 0 0 1 24-8l4 4M38 28a14 14 0 0 1-24 8l-4-4" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M38 8v8h-8M10 40v-8h8" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>', 22);
   /** Um modelo do Molda no palco 2D (o modelo não tem imagem pronta). */
   var CUBE_SVG = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><path d="M24 6l16 9v18l-16 9-16-9V15z" fill="#9b7bff"/><path d="M24 6l16 9-16 9-16-9z" fill="#c4b0ff"/><path d="M24 24v18l16-9V15z" fill="#6a4fd0"/></svg>');
 
@@ -216,16 +219,15 @@ export const cenaStageShellSource = `
 
   // ---------------------------------------------------------------- montagem
   function bigButton(parent, label, colour, icon, onPress, name) {
-    // O Explorador lê palavras curtas: o nome embaixo do botão (o rótulo acessível é o mesmo).
-    var box = name ? el('span', 'display:flex;flex-direction:column;align-items:center;gap:4px;color:#cbd4e8;font-size:13px;font-weight:800', parent) : parent;
-    // A Faísca e o Explorador reduzem as margens, os botões e as estrelas conforme a largura da prévia.
-    var size = name ? 'clamp(46px,14vw,62px)' : P.guia ? 'clamp(44px,14vw,58px)' : '72px';
-    var b = el('button', 'display:inline-flex;align-items:center;justify-content:center;width:' + size + ';height:' + size + ';border-radius:999px;border:0;cursor:pointer;background:' + colour + ';box-shadow:inset 0 -5px 0 rgba(0,0,0,.25),0 3px 0 rgba(0,0,0,.25);touch-action:manipulation', box);
+    // A Faísca reduz as margens, os botões e as estrelas conforme a largura da prévia.
+    var size = P.guia ? 'clamp(44px,14vw,58px)' : '72px';
+    var b = el('button', name ? '.sz-palco__b sz-palco__b--' + name.toLowerCase().replace('ç', 'c') : 'display:inline-flex;align-items:center;justify-content:center;width:' + size + ';height:' + size + ';border-radius:999px;border:0;cursor:pointer;background:' + colour + ';box-shadow:inset 0 -5px 0 rgba(0,0,0,.25),0 3px 0 rgba(0,0,0,.25);touch-action:manipulation', parent);
     b.type = 'button';
     b.setAttribute('aria-label', label);
-    b.innerHTML = icon;
+    // O Explorador lê palavras curtas: a palavra dentro do botão (o rótulo acessível é o mesmo).
+    if (name) b.textContent = name;
+    else b.innerHTML = icon;
     b.addEventListener('click', onPress);
-    if (name) el('span', '', box).textContent = name;
     return b;
   }
   function mount(info) {
@@ -242,6 +244,7 @@ export const cenaStageShellSource = `
       P.actors[a.quem] = { quem: a.quem, col: a.col, row: a.row, startCol: a.col, startRow: a.row, fromCol: a.col, fromRow: a.row, level: 0, fromLevel: 0, t0: 0, dur: 0, jump0: 0, jumpDur: 0, visible: true, size: 1, face: '', frame: 1, flip: false };
       P.order.push(a.quem);
     });
+    P.frente = P.order.slice();
     P.escolhido = isName(info.escolhido) && P.actors[info.escolhido] ? info.escolhido : (P.order[0] || '');
     P.parado = info.parado === true;
     // Na aula, à espera da bandeira: ela pulsa e ninguém fica escolhido.
@@ -264,16 +267,16 @@ export const cenaStageShellSource = `
   }
 
   function build() {
-    P = { actors: {}, order: [], drag: null, parado: false, celebrate: 0, pausedAt: null, drawReset: null };
+    P = { actors: {}, order: [], frente: [], drag: null, parado: false, celebrate: 0, pausedAt: null, drawReset: null };
     var jeito = window.__szCenaVivaJeito, ex = P.explorador = jeito === 'explorador';
     // O Estúdio guia também a Faísca (F6): Começo, Parar que deixa tudo onde está, rastro e bloco
     // aceso; sem os textos do Explorador (nomes, número das estrelas, "vez N de M").
     var guia = P.guia = ex || jeito === 'faisca';
-    document.body.style.cssText = 'margin:0;background:#1b2547;font-family:' + FONT + ';height:100vh;overflow:hidden';
-    var root = el('div', 'display:flex;flex-direction:column;height:100vh;background:#1b2547', document.body);
+    if (!ex) document.body.style.cssText = 'margin:0;background:#1b2547;font-family:' + FONT + ';height:100vh;overflow:hidden';
+    var root = el('div', veste('', 'display:flex;flex-direction:column;height:100vh;background:#1b2547'), document.body);
     root.setAttribute('data-sz-cena-viva', VIEW.kind);
-    var bar = el('div', 'display:flex;align-items:center;justify-content:space-between;height:' + BAR + 'px;box-sizing:border-box;padding:0 20px;gap:12px;flex:none', root);
-    var buttons = el('div', 'display:flex;gap:14px;align-items:center', bar);
+    var bar = el('div', veste('__barra', 'display:flex;align-items:center;justify-content:space-between;height:' + BAR + 'px;box-sizing:border-box;padding:0 20px;gap:12px;flex:none'), root);
+    var buttons = el('div', veste('__botoes', 'display:flex;gap:14px;align-items:center'), bar);
     P.playButton = bigButton(buttons, 'Rodar', '#1fa35b', FLAG_SVG, function () {
       P.parado = false;
       report({ acao: 'rodar' });
@@ -295,11 +298,9 @@ export const cenaStageShellSource = `
       report({ acao: 'parar' });
     }, ex && 'Começo');
     // Sem título na barra do palco (C4, 12/12/2026): o cabeçalho do Estúdio já diz "Jogo".
-    // O Explorador lê o número: "Estrelas" em cima, as estrelas e o número ao lado.
-    var score = ex ? el('div', 'display:flex;flex-direction:column;align-items:flex-end;gap:4px', bar) : bar;
-    if (ex) el('span', 'color:#8e9bba;font-weight:900;font-size:13px;letter-spacing:.08em;text-transform:uppercase', score).textContent = 'Estrelas';
-    var row = ex ? el('div', 'display:flex;align-items:center;gap:8px', score) : score;
-    P.placar = el('div', 'display:flex;gap:8px', row);
+    // O Explorador lê o número ao lado das estrelas.
+    var row = ex ? el('div', '.sz-palco__estrelas', bar) : bar;
+    P.placar = el('div', ex ? '' : 'display:flex;gap:8px', row);
     P.placar.setAttribute('role', 'img');
     if (guia && !ex) {
       bar.style.padding = '0 min(3vw,20px)';
@@ -307,22 +308,19 @@ export const cenaStageShellSource = `
       P.placar.style.gap = 'min(1vw,8px)';
     }
     if (ex) {
-      P.starNumber = el('span', 'color:#fff;font-weight:900;font-size:24px;min-width:1ch', row);
+      P.starNumber = el('span', '', row);
       P.starNumber.setAttribute('aria-hidden', 'true');
       P.starNumber.setAttribute('data-sz-cena-estrelas', '');
     }
     // Só aparece quando um recurso novo é usado; os projetos anteriores conservam o palco.
-    P.observations = el('div', 'display:none;align-items:center;gap:10px;flex-wrap:wrap;padding:0 20px 12px;color:#fff;font-size:14px;font-weight:800', root);
+    P.observations = el('div', veste('__avisos', 'display:none;align-items:center;gap:10px;flex-wrap:wrap;padding:0 20px 12px;color:#fff;font-size:14px;font-weight:800'), root);
     P.observations.setAttribute('data-sz-cena-observations', '');
-    var stageBox = P.stageBox = el('div', 'position:relative;flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center;background:#22305d', root);
+    var stageBox = P.stageBox = el('div', veste('__cena', 'position:relative;flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center;background:#22305d'), ex ? el('div', '.sz-palco__area', root) : root);
     P.surface = viewBuild(stageBox);
     if (ex) {
       // "Repetindo: vez N de M" (prancha P6): a volta do Repetir que está rodando.
-      P.loop = el('div', 'display:none;position:absolute;left:12px;bottom:12px;align-items:center;gap:12px;padding:8px 14px 8px 8px;border-radius:14px;background:rgba(13,20,38,.88);color:#cbd4e8;font-weight:800;font-size:17px', stageBox);
+      P.loop = el('div', '.sz-palco__repetindo', stageBox);
       P.loop.setAttribute('data-sz-cena-repetindo', '');
-      var mark = el('span', 'width:34px;height:34px;border-radius:10px;background:#e0701a;display:flex;align-items:center;justify-content:center', P.loop);
-      mark.innerHTML = LOOP_SVG;
-      P.loopText = el('span', '', P.loop);
     }
     P.surface.addEventListener('pointerdown', onPointerDown);
     window.addEventListener('pointermove', onPointerMove);
@@ -356,6 +354,7 @@ export const cenaStageShellSource = `
       a.row = a.fromRow = a.startRow; a.level = a.fromLevel = 0;
       a.dur = 0; a.jumpDur = 0; a.visible = true; a.size = 1; a.face = ''; a.frame = 1; a.flip = false; a.trail = [];
     });
+    P.frente = P.order.slice();
     P.agindo = null;
     P.light = P.info ? P.info.light !== false : true;
     if (P.info) P.scene = P.info.scene;
@@ -369,7 +368,7 @@ export const cenaStageShellSource = `
       var up = typeof P.stars === 'number' && count > P.stars;
       P.stars = count;
       var html = '';
-      for (var i = 0; i < STATE_ICONS.maxStars; i++) html += starSvg(i < count, P.explorador ? 'clamp(24px,20vw - 45px,44px)' : P.guia ? 'min(10vw,44px)' : 44);
+      for (var i = 0; i < STATE_ICONS.maxStars; i++) html += starSvg(i < count, P.guia ? 'min(10vw,44px)' : 44);
       P.placar.innerHTML = html;
       P.placar.setAttribute('aria-label', 'Placar: ' + count + ' de ' + STATE_ICONS.maxStars + ' estrelas');
       if (P.starNumber) P.starNumber.textContent = String(count);
@@ -391,7 +390,7 @@ export const cenaStageShellSource = `
     if (!P || !P.loop) return 0;
     var on = !!loop && loop.de > 0;
     P.loop.style.display = on ? 'flex' : 'none';
-    P.loopText.textContent = on ? 'Repetindo: vez ' + loop.vez + ' de ' + loop.de : '';
+    P.loop.textContent = on ? 'Repetindo: vez ' + loop.vez + ' de ' + loop.de : '';
     return 0;
   }
   /** As linhas do script que rodam agora vão ao Estúdio (acender os blocos) e a volta ao selo. */
@@ -406,14 +405,14 @@ export const cenaStageShellSource = `
   function observation(kind, label) {
     if (P.chips[kind]) return P.chips[kind];
     P.observations.style.display = 'flex';
-    var node = el('div', 'display:flex;align-items:center;gap:6px;min-height:44px;padding:4px 10px;border-radius:12px;background:#1b2540;box-sizing:border-box;max-width:100%', P.observations);
+    var node = el('div', veste('__observacao', 'display:flex;align-items:center;gap:6px;min-height:44px;padding:4px 10px;border-radius:12px;background:#1b2540;box-sizing:border-box;max-width:100%'), P.observations);
     node.setAttribute('data-sz-cena-observation', kind);
     node.setAttribute('role', 'img');
     var text = el('span', '', node);
     text.textContent = label;
-    var image = el('img', 'width:44px;height:44px;object-fit:contain', node);
+    var image = el('img', P.explorador ? '' : 'width:44px;height:44px;object-fit:contain', node);
     image.alt = '';
-    var result = el('span', 'font-size:24px;line-height:1', node);
+    var result = el('span', P.explorador ? '' : 'font-size:24px;line-height:1', node);
     result.setAttribute('aria-hidden', 'true');
     P.chips[kind] = { node: node, image: image, result: result };
     return P.chips[kind];
@@ -440,7 +439,8 @@ export const cenaStageShellSource = `
     var chip = observation('condition', 'Último teste');
     chip.image.src = picture;
     chip.result.textContent = result ? '✓' : '✕';
-    chip.result.style.color = result ? '#6ee7a5' : '#ffb4a9';
+    if (P.explorador) chip.result.setAttribute('data-foi', result ? 'sim' : 'nao');
+    else chip.result.style.color = result ? '#6ee7a5' : '#ffb4a9';
     chip.node.setAttribute('aria-label', 'Último teste: ' + (light ? (condition === 'luz-acesa' ? 'luz acesa' : 'luz apagada') : count + ' estrelas') + '? ' + (result ? 'Sim.' : 'Não.'));
     return 0;
   }
@@ -449,7 +449,7 @@ export const cenaStageShellSource = `
     P.lastNotice = message;
     if (!P.noticeNode) {
       P.observations.style.display = 'flex';
-      P.noticeNode = el('div', 'flex-basis:100%;padding:10px 12px;border-radius:12px;background:#5c3514;color:#fff0d1;line-height:1.4', P.observations);
+      P.noticeNode = el('div', veste('__recado', 'flex-basis:100%;padding:10px 12px;border-radius:12px;background:#5c3514;color:#fff0d1;line-height:1.4'), P.observations);
       P.noticeNode.setAttribute('role', 'status');
       P.noticeNode.setAttribute('data-sz-cena-notice', '');
     }
@@ -511,6 +511,7 @@ export const cenaStageShellSource = `
     if (busy) {
       P.order.splice(P.order.indexOf(a.quem), 1);
       P.order.push(a.quem);
+      P.frente = P.order.slice();
     }
     // A7: um som curto de "encaixou" (o som do Jogo 2D obedece ao mudo do projeto).
     G.playSound(880, 70);
@@ -565,6 +566,12 @@ export const cenaStageShellSource = `
       a.fromRow = at.row; a.fromLevel = at.level; a.level = level || 0;
       // O rastro (F6, só com o Estúdio guiando): as últimas casas por onde passou.
       if (P.guia && (col !== a.col || row !== a.row)) (a.trail = (a.trail || []).slice(-5)).push({ col: a.col, row: a.row });
+      // Quem começa a andar passa na frente dos outros e fica lá. A ordem da criança (\`P.order\`) não muda:
+      // no recomeço, cada um volta à camada em que foi posto.
+      if (col !== a.col || row !== a.row || a.level !== a.fromLevel) {
+        P.frente.splice(P.frente.indexOf(name), 1);
+        P.frente.push(name);
+      }
       a.col = col; a.row = row; a.t0 = t; a.dur = ms;
       return 0;
     },

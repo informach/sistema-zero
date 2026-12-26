@@ -19,14 +19,14 @@ Jogar, dizer o que achou e, se quiser, fazer a própria versão.
 | Construtor | Entram comentário escrito, três começos de frase, oito reações com número, Copiar link e Cartão. |
 | Inventor | Os começos de frase falam de teste, sugestão e dúvida. |
 | Arquiteto | Saem os começos de frase. Entra o quadro com decisões, próximo teste e créditos. |
-| Visionário | No lugar do quadro ficam a descrição e de onde o jogo veio. |
+| Visionário | No lugar do quadro ficam a descrição e de onde vieram os desenhos e os sons. |
 | Realizador | Igual à anterior. |
 
 ## Regras
 
 - O comentário aparece primeiro só para quem escreveu, com “A equipe está olhando”.
 - Reação é ícone com número, sem emoji.
-- Com acesso de presente, o aviso ocupa o lugar de comentar e o resto funciona.
+- Com acesso de presente, o aviso ocupa o lugar de comentar e não há “Fazer a minha versão”. O resto funciona.
 
 ## Outros estados desta página
 

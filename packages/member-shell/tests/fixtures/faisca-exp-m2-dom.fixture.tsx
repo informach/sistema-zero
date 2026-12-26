@@ -9,6 +9,10 @@ import { EXPLORADOR_M2_ACTIVITIES } from '@sistemazero/core/activity-games/catal
 import { evaluateFaiscaGame } from '@sistemazero/core/activity-games/evaluate'
 import { exploradorCardFigure } from '../../src/components/activity-library/games/explorador'
 import { M2_PACE } from '../../src/components/activity-library/games/explorador/m2-comum'
+import {
+  PedidoDaVez,
+  type PedidosDoJogo,
+} from '../../src/components/activity-library/games/explorador/pedido-da-vez'
 import { FaiscaGameFields } from '../../src/components/activity-library/games/faisca-game-fields'
 import type { FaiscaGameMode } from '../../src/components/activity-library/games/faisca-game-kit'
 
@@ -35,22 +39,29 @@ async function mount(item: FaiscaCatalogRound, mode: FaiscaGameMode = 'play') {
   const container = document.createElement('div')
   document.body.append(container)
   const root = createRoot(container)
+  // A pergunta da vez vai para o balão do Zappy; aqui ela fica guardada para conferir.
+  const pedidos: Record<keyof PedidosDoJogo, string | null> = { parte: null, porque: null }
+  const dizer = (qual: keyof PedidosDoJogo, pergunta: string | null) => {
+    pedidos[qual] = pergunta
+  }
   const render = () =>
     root.render(
-      <FaiscaGameFields
-        id="jogo"
-        config={item.config}
-        state={state}
-        disabled={disabled}
-        marks={marks}
-        mode={mode}
-        onChange={(next) => {
-          state = next
-          marks = new Set()
-          render()
-        }}
-        onSay={(text) => said.push(text)}
-      />,
+      <PedidoDaVez.Provider value={dizer}>
+        <FaiscaGameFields
+          id="jogo"
+          config={item.config}
+          state={state}
+          disabled={disabled}
+          marks={marks}
+          mode={mode}
+          onChange={(next) => {
+            state = next
+            marks = new Set()
+            render()
+          }}
+          onSay={(text) => said.push(text)}
+        />
+      </PedidoDaVez.Provider>,
     )
   await act(async () => render())
   const buttons = () => [...container.querySelectorAll<HTMLButtonElement>('button')]
@@ -84,6 +95,7 @@ async function mount(item: FaiscaCatalogRound, mode: FaiscaGameMode = 'play') {
   const noDots = () =>
     expect(container.querySelectorAll('.rounded-full.bg-current')).toHaveLength(0)
   return {
+    pedido: () => pedidos.porque ?? pedidos.parte,
     container,
     buttons,
     tap,
@@ -398,7 +410,7 @@ test('E07 R3: o cartão (12) e o brinquedo da tabela de fotos', async () => {
   expect(toy.count('Tirar foto: ')).toBe(12)
   for (let i = 0; i < 12; i++) await toy.tap('Tirar foto: ')
   expect(toy.count('Foto: ')).toBe(12)
-  expect(toy.said.at(-1)).toBe('A tabela está cheia! Quantas fotos?')
+  expect(toy.said.at(-1)).toBe('A tabela está cheia! Agora conte as fotos.')
   await toy.carta(7)
   expect(toy.said.at(-1)).toBe('Somar não vale. Conte as fotos da tabela.')
   await toy.carta(10)
@@ -431,7 +443,8 @@ test('E08 R1: os votos nas colunas; a maçã ganha por 1', async () => {
     await game.tap(`Coluna da ${nomes[vote]}`)
   }
   expect(game.count('Voto: ')).toBe(0)
-  expect(game.said.at(-1)).toBe('Pronto! Qual fruta ganhou? Por quantos votos a mais que a banana?')
+  expect(game.said.at(-1)).toBe('Pronto! O gráfico está cheio.')
+  expect(game.pedido()).toBe('Qual fruta ganhou? Ela tem quantos votos a mais que a banana?')
   await game.carta(4)
   expect(game.evaluate()).toMatchObject({
     result: 'not_yet',

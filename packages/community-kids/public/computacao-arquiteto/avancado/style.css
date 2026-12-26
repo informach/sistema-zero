@@ -802,6 +802,14 @@ textarea {
   width: 7rem;
   margin: 0;
 }
+/* A letra cresce com a largura: numa área pouco mais larga que alta (menu lateral aberto), nome,
+   “Começar” e os cinco controles não cabem na mesma linha. Os dois apoios ficam só com o ícone. */
+@media (max-aspect-ratio: 8 / 5) {
+  .map button.adult span,
+  .map button.journal span {
+    display: none;
+  }
+}
 @media (max-width: 1150px) {
   button.adult span,
   button.journal span {
@@ -3497,7 +3505,7 @@ dialog.journal .entries .good b {
 }
 .map .lanes {
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  grid-template-rows: repeat(5, minmax(0, 1fr));
+  grid-template-rows: repeat(7, minmax(0, 1fr));
   gap: 1.35dvh 1.2vw;
 }
 .map .lane {
@@ -3568,7 +3576,7 @@ dialog.journal .entries .good b {
 .map .lane.active {
   border-color: var(--accent);
 }
-@media (max-width: 1050px), (max-height: 663px) {
+@media (max-width: 1050px), (orientation: landscape) {
   .map .lane {
     grid-template-columns: 13% 1fr auto;
     grid-template-areas: "art name stars" "art trail trail";
@@ -3592,10 +3600,30 @@ dialog.journal .entries .good b {
     font-size: 0.92rem;
   }
 }
+/* Sete linhas de atividades cabem na tela deitada */
+@media (orientation: landscape) {
+  .map .title h1 {
+    font-size: 1.65rem;
+    white-space: nowrap;
+  }
+  .map .lanes {
+    gap: 1dvh 1.2vw;
+  }
+  .map .lane .stop i {
+    width: 1.72rem;
+    height: 1.72rem;
+  }
+  .map .lane .trail:before {
+    top: 0.8rem;
+  }
+  .map .lane .stop {
+    gap: 0.16rem;
+  }
+}
 @media (max-width: 740px) and (orientation: portrait) {
   .map .lanes {
     grid-template-columns: 1fr;
-    grid-template-rows: repeat(10, minmax(0, 1fr));
+    grid-template-rows: repeat(13, minmax(0, 1fr));
     gap: 1dvh;
   }
   .map .lane {

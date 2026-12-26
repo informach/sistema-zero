@@ -2,6 +2,8 @@
 
 [gentle, encouraging voice] Ponha o 5 na frente e ache os dois números. Depois o 6.
 
+[gentle, encouraging voice] O zero pode ir na frente? Conte os jeitos para cada carta da frente.
+
 [warm, curious voice] Por que não falta nenhum?
 
 [warm, clear voice] 1. Porque eu tentei muitas vezes.
@@ -21,6 +23,8 @@
 [warm, playful voice] O 1 099 ganha mais 1. O Dedé diz: somar 1 sempre muda só o algarismo das unidades. Vale sempre?
 
 [gentle, encouraging voice] Dez pontos não cabem nas unidades. E dez barras?
+
+[gentle, encouraging voice] Olhe as casas que estavam com 9 antes de somar 1.
 
 [warm, curious voice] Quando muda mais de um algarismo?
 
@@ -48,7 +52,7 @@
 
 [gentle, encouraging voice] Seis seria sem o zero. O zero não pode ir na frente.
 
-[gentle, encouraging voice] Faltou um: dois com 3 na frente e dois com 4.
+[gentle, encouraging voice] Faltou um. Conte os que começam com 3 e os que começam com 4.
 
 [gentle, encouraging voice] Esses são só os que começam com 3.
 
@@ -58,7 +62,11 @@
 
 [warm, playful voice] Invente o seu colar: escolha um bloco de 3 contas. Toque nas contas embaixo.
 
+[gentle, encouraging voice] Toque em três contas. Use pelo menos duas cores.
+
 [gentle, encouraging voice] Até onde chegam os blocos inteiros antes do 20?
+
+[gentle, encouraging voice] Conte de 3 em 3 sem passar do 20. Quantas contas sobram?
 
 [warm, curious voice] Como saber sem montar até 20?
 
@@ -76,7 +84,7 @@
 
 [cheerful, celebrating voice] Seis blocos dão 18. A 20ª é a segunda do bloco. Vale para qualquer colar de 3!
 
-[warm, playful voice] A posição 21 é quadrado. Toque nas casas de 21 a 26 que também são quadrado. Depois, Pronto.
+[warm, playful voice] A casa 21 é um quadrado. Quais outras também são? Toque nelas, até a 26. Depois, em Pronto.
 
 [gentle, encouraging voice] Do quadrado até o próximo quadrado são 3 passos.
 
@@ -100,9 +108,11 @@
 
 [cheerful, celebrating voice] Isso! Do 22 ao 25 são 3 passos: o bloco recomeça na estrela.
 
-[warm, playful voice] De frente, 2 e 2. De lado, 2 e 2. O Dedé diz: com essas vistas, precisa de 8 cubos. Vale sempre?
+[warm, playful voice] De frente, 2 e 2. De lado, 2 e 2. O Dedé diz: com essas vistas, precisa de 8 cubos. Está certo?
 
 [gentle, encouraging voice] Uma torre de 2 na frente pode esconder a casa de trás.
+
+[gentle, encouraging voice] Olhe as casas vazias da planta. Por que elas não aparecem de frente nem de lado?
 
 [warm, curious voice] Por que 4 cubos bastam?
 
@@ -123,6 +133,8 @@
 [warm, playful voice] Monte essa vista de frente com o menor número de cubos. O tracejado é o que tem que aparecer.
 
 [gentle, encouraging voice] De frente, só a torre mais alta de cada coluna aparece.
+
+[gentle, encouraging voice] Olhe de frente: que torre cada coluna precisa mostrar?
 
 [warm, curious voice] Por que não dá com menos de 6?
 
@@ -158,9 +170,11 @@
 
 [cheerful, celebrating voice] Isso! 3 + 2 + 2 + 1 = 8, e a caixa de 2 por 2 por 2 tem 8 lugares.
 
-[warm, playful voice] A Debinha é a 5ª da esquerda e a 7ª da direita. O Dedé diz: é só somar, a fila tem 12. Vale sempre?
+[warm, playful voice] A Debinha é a 5ª da esquerda e a 7ª da direita. O Dedé diz: é só somar e tirar 1. Está certo?
 
 [gentle, encouraging voice] Conte da direita até a Debinha. Ela conta nas duas pontas.
+
+[gentle, encouraging voice] Quem entrou na contagem da esquerda e na da direita?
 
 [warm, curious voice] Por que não é 5 + 7?
 
@@ -172,7 +186,7 @@
 
 [gentle, encouraging voice] Numa fila curta também acontece: conte a Debinha.
 
-[gentle, encouraging voice] As duas contagens valem. O problema é a Debinha contada duas vezes.
+[gentle, encouraging voice] As duas contagens valem. Mas a Debinha entrou nas duas.
 
 [gentle, encouraging voice] Ela está nas duas contagens: 5 + 7 − 1 = 11.
 
@@ -184,27 +198,29 @@
 
 [cheerful, celebrating voice] Dois problemas, a mesma resposta: 8.
 
-[warm, playful voice] Numa fila, o Téo é o 6º da esquerda e o 4º da direita. Quantas crianças há na fila?
+[warm, playful voice] Numa fila, o Dedé é o 6º da esquerda e o 4º da direita. Quantas crianças há na fila?
 
 [warm, clear voice, reading options slowly] A, dez. B, nove. C, onze. D, oito. E, dois.
 
-[warm, playful voice] O Téo é o 6º da esquerda. Use mais e menos até ele ficar 4º da direita.
+[warm, playful voice] O Dedé é o 6º da esquerda. Use mais e menos até ele ficar 4º da direita.
 
-[gentle, encouraging voice] Conte da direita até o Téo. Ele conta nas duas pontas.
+[gentle, encouraging voice] Conte da direita até o Dedé. Ele conta nas duas pontas.
 
-[gentle, encouraging voice] Somou 6 + 4: o Téo entrou duas vezes.
+[gentle, encouraging voice] Somou 6 + 4: o Dedé entrou duas vezes.
 
-[gentle, encouraging voice] O Téo entra uma vez, não duas a mais.
+[gentle, encouraging voice] O Dedé entra uma vez, não duas a mais.
 
-[gentle, encouraging voice] Tirou o Téo duas vezes: ele está na fila.
+[gentle, encouraging voice] Tirou o Dedé duas vezes: ele está na fila.
 
 [gentle, encouraging voice] Dois é a diferença entre 6 e 4.
 
-[cheerful, celebrating voice] Isso! O Téo está nas duas contagens: 6 + 4 − 1 = 9.
+[cheerful, celebrating voice] Isso! O Dedé está nas duas contagens: 6 + 4 − 1 = 9.
 
-[warm, playful voice] A mesa tem 120 cm. Com peças de 10 deu 12; com peças de 15 deu 8. O que o Dedé diz vale sempre?
+[warm, playful voice] A mesa deu 12 peças de 10 e 8 peças de 15. O Dedé diz: um dos dois errou. Está certo?
 
 [gentle, encouraging voice] Encha a trilha de cima com as amarelas. Depois a de baixo.
+
+[gentle, encouraging voice] Compare as duas peças: qual cobre mais mesa de cada vez?
 
 [warm, curious voice] Por que com a peça maior o número é menor?
 
@@ -246,9 +262,11 @@
 
 [cheerful, celebrating voice] Isso! Palmo maior, número menor: 4 palmos do pai.
 
-[warm, playful voice] A: girar e depois espelhar. B: espelhar e depois girar. O que a Debinha diz vale sempre?
+[warm, playful voice] A Debinha diz: girar e espelhar dá igual a espelhar e girar. Está certo?
 
 [gentle, encouraging voice] Faça o caminho A até o fim. Depois o B.
+
+[gentle, encouraging voice] Para ser sempre igual, todos os casos precisam dar igual.
 
 [warm, curious voice] O que mostra que a Debinha errou?
 
@@ -258,13 +276,13 @@
 
 [warm, clear voice] 3. Um caso deu diferente: já basta.
 
-[gentle, encouraging voice] Não precisa: um só caso já mostra que não é sempre.
+[gentle, encouraging voice] Não precisa: um caso diferente já mostra que não é igual.
 
 [gentle, encouraging voice] Com um círculo daria igual. A bota mostra para onde virou.
 
-[gentle, encouraging voice] Girar e espelhar: bico para baixo. Espelhar e girar: bico para cima. Um caso derruba o 'sempre'!
+[gentle, encouraging voice] Girar e espelhar: bico para baixo. Espelhar e girar: bico para cima. Não é igual!
 
-[cheerful, celebrating voice] Girar e espelhar: bico para baixo. Espelhar e girar: bico para cima. Um caso derruba o 'sempre'!
+[cheerful, celebrating voice] Girar e espelhar: bico para baixo. Espelhar e girar: bico para cima. Não é igual!
 
 [warm, playful voice] O robô repete: anda 2 e vira à direita. Toque em Uma repetição até ele voltar ao começo.
 
@@ -294,6 +312,8 @@
 
 [gentle, encouraging voice] Comece pelos códigos com A na frente: AB, AC, AD.
 
+[gentle, encouraging voice] Conte os códigos que começam com A. Quantas letras podem ficar na frente?
+
 [warm, curious voice] Por que são 12?
 
 [warm, clear voice] 1. 4 letras na frente; 3 atrás de cada.
@@ -313,6 +333,8 @@
 [warm, playful voice] E se a ordem não importar? AB e BA viram a mesma dupla. Toque num código e depois no seu par.
 
 [gentle, encouraging voice] Ache o espelho do código: AB e BA.
+
+[gentle, encouraging voice] Cada dupla aparece em dois códigos: AB e BA.
 
 [cheerful, celebrating voice] Cada dupla aparece duas vezes: 20 é o dobro de 10. Vale para qualquer número de letras!
 
@@ -338,6 +360,10 @@
 
 [gentle, encouraging voice] Passe cubos da torre de 12 para a de 5.
 
+[gentle, encouraging voice] Nivele de novo. Depois olhe quem ficou no meio da fila.
+
+[gentle, encouraging voice] Olhe a fila em ordem. Onde fica a planta que cresceu?
+
 [warm, curious voice] Por que a do meio não mudou?
 
 [warm, clear voice] 1. Porque 36 é muito grande.
@@ -354,31 +380,33 @@
 
 [cheerful, celebrating voice] A nivelada pulou de 8 para 16. A do meio ficou 7!
 
-[warm, playful voice] Cinco plantas. A nivelada é 9 e a do meio é 9. Toque em +10 na maior e olhe as plaquinhas.
+[warm, playful voice] De manhã fez 18 graus. À tarde, 26. Leve o termômetro até o número bem no meio dos dois.
 
-[gentle, encouraging voice] Olhe a plaquinha da do meio cada vez que a maior cresce.
+[gentle, encouraging voice] Ande um grau para cima do 18 e um para baixo do 26, até os dois se encontrarem.
 
-[cheerful, celebrating voice] Por maior que seja a última, a do meio continua 9.
+[gentle, encouraging voice] Comece no 18 e conte os graus até o 26.
 
-[warm, playful voice] As notas foram 6, 8, 10, 12 e 39. Pondo em ordem, qual é a do meio?
+[cheerful, celebrating voice] Isso! De 18 até 26 são 8 graus. O meio fica 4 graus acima do 18: no 22.
 
-[warm, clear voice, reading options slowly] A, 15. B, 39. C, dez. D, doze. E, oito.
+[warm, playful voice] A Debinha tem 9 reais, o Dedé tem 2 e o Zappy tem 7. Eles juntam e repartem igual. Quanto cada um recebe?
 
-[warm, playful voice] Ponha as notas nos lugares, da menor para a maior. Depois toque no lugar do meio.
+[warm, clear voice, reading options slowly] A, três. B, seis. C, sete. D, nove. E, 18.
 
-[gentle, encouraging voice] Ponha as notas da menor para a maior. A do meio é a terceira.
+[warm, playful voice] Aqui estão todas as moedas juntas. Reparta entre os três.
 
-[gentle, encouraging voice] 15 é a nivelada, não a do meio.
+[gentle, encouraging voice] Primeiro junte o dinheiro dos três. Depois reparta em 3 partes iguais.
 
-[gentle, encouraging voice] 39 é a maior: fica no fim da fila.
+[gentle, encouraging voice] Três são os amigos. A pergunta é sobre os reais.
 
-[gentle, encouraging voice] 12 é a quarta da fila. A do meio é a terceira.
+[gentle, encouraging voice] Sete é o que o Zappy tinha. Junte tudo antes de repartir.
 
-[gentle, encouraging voice] 8 é a segunda. Conte: são cinco notas.
+[gentle, encouraging voice] Nove é o que a Debinha tinha. Junte tudo antes de repartir.
 
-[cheerful, celebrating voice] Isso! Em ordem, a do meio é 10.
+[gentle, encouraging voice] Esse é o dinheiro dos três juntos. Falta repartir.
 
-[warm, playful voice] O Dedé tem sempre o triplo. A Debinha diz: passar 5 sempre deixa iguais. Vale sempre?
+[cheerful, celebrating voice] Isso! 9 mais 2 mais 7 são 18 reais. 18 repartido em 3 dá 6 para cada um.
+
+[warm, playful voice] O Dedé começa com o triplo da Debinha. Ela diz: se ele passar 5 para mim, ficamos iguais. Vale sempre?
 
 [gentle, encouraging voice] Teste 4 no pote da Debinha. Depois procure o que dá certo.
 
@@ -412,6 +440,8 @@
 
 [gentle, encouraging voice] Primeiro chegue à praça por um lado. Depois saia pelos dois.
 
+[gentle, encouraging voice] Conte os jeitos até a praça. Quantos jeitos de sair há para cada um?
+
 [warm, curious voice] Por que são 4?
 
 [warm, clear voice] 1. 2 + 2.
@@ -431,6 +461,8 @@
 [warm, playful voice] As esquinas da borda já têm 1. Toque nas outras: cada uma soma a de baixo com a da esquerda.
 
 [gentle, encouraging voice] Cada esquina soma a de baixo com a da esquerda.
+
+[gentle, encouraging voice] Primeiro ache quantos passam pela praça. Depois tire do total.
 
 [cheerful, celebrating voice] Passam 4 × 2 = 8. Todos são 15. Evitam 15 − 8 = 7.
 
@@ -456,6 +488,8 @@
 
 [gentle, encouraging voice] Corte e ponha um triângulo em cima do outro.
 
+[gentle, encouraging voice] Junte os dois triângulos. Que figura eles formam?
+
 [warm, curious voice] Por que é a metade?
 
 [warm, clear voice] 1. Porque o triângulo tem 3 lados.
@@ -472,33 +506,37 @@
 
 [cheerful, celebrating voice] Dois triângulos iguais fazem o retângulo de 12: cada um tem 6.
 
-[warm, playful voice] Mesma base e mesma altura do retângulo. O Dedé diz: esse torto tem área diferente. Vale sempre?
+[warm, playful voice] Cortei dois retângulos iguais ao meio, cada um de um jeito. Ponha uma metade em cima da outra.
 
-[gentle, encouraging voice] Corte o retângulo em dois pela linha da ponta.
+[gentle, encouraging voice] Mova a figura amarela até cobrir o máximo da azul.
 
-[cheerful, celebrating voice] Cada pedaço é metade do seu retângulo: o torto também tem 6!
+[gentle, encouraging voice] Conte os quadradinhos que ficaram de fora em cada figura.
 
-[warm, playful voice] Um retângulo tem 20 quadradinhos. Com a mesma base e altura, qual é a área do triângulo?
+[cheerful, celebrating voice] Isso! Sobra 1 quadradinho de cada uma. As duas têm 6: a forma mudou, o tamanho não.
 
-[warm, clear voice, reading options slowly] A, 20. B, 40. C, dez. D, cinco. E, 15.
+[warm, playful voice] Um retângulo tem 4 quadradinhos de um lado e 3 do outro. Qual pedaço é a metade dele?
 
-[warm, playful voice] Corte na linha da ponta e vire os dois pedaços de fora.
+[warm, clear voice, reading options slowly] A, a cruz. B, a letra U. C, o degrau. D, a faixa. E, o quadrado.
 
-[gentle, encouraging voice] O triângulo é a metade do retângulo.
+[warm, playful voice] Pinte metade do retângulo e conte os quadradinhos pintados.
 
-[gentle, encouraging voice] Esse é o retângulo inteiro.
+[gentle, encouraging voice] Conte os quadradinhos do retângulo. Depois reparta em duas partes iguais.
 
-[gentle, encouraging voice] Dobrou. O triângulo é a metade.
+[gentle, encouraging voice] A cruz tem 5 quadradinhos. Falta 1 para a metade.
 
-[gentle, encouraging voice] Cinco seria um quarto.
+[gentle, encouraging voice] A letra U tem 7 quadradinhos. Passou da metade.
 
-[gentle, encouraging voice] Não é tirar 5: é a metade de 20.
+[gentle, encouraging voice] A faixa tem 8 quadradinhos. São duas das três fileiras.
 
-[cheerful, celebrating voice] Isso! Mesma base e mesma altura: metade de 20, 10.
+[gentle, encouraging voice] O quadrado tem 4 quadradinhos. É a terça parte.
 
-[warm, playful voice] O sinal toca 7 vezes, de 3 em 3 segundos. O Dedé diz: 7 vezes 3, 21 segundos. Vale sempre?
+[cheerful, celebrating voice] Isso! O retângulo tem 12 quadradinhos. A metade tem 6, mesmo com outra forma.
+
+[warm, playful voice] O sinal toca 7 vezes, de 3 em 3 segundos. O Dedé diz: 7 vezes 3, passam 21 segundos. Está certo?
 
 [gentle, encouraging voice] Conte os espaços entre os toques, não os toques.
+
+[gentle, encouraging voice] Conte os toques e os espaços entre eles. São iguais?
 
 [warm, curious voice] Por que não é 7 vezes 3?
 
@@ -512,7 +550,7 @@
 
 [gentle, encouraging voice] Todos os toques são iguais. Conte os intervalos.
 
-[gentle, encouraging voice] Com 10 segundos também seria 6 intervalos.
+[gentle, encouraging voice] Com 10 segundos também seriam 6 intervalos.
 
 [cheerful, celebrating voice] Entre 7 toques há 6 intervalos: 6 vezes 3, 18 segundos.
 
@@ -544,6 +582,8 @@
 
 [gentle, encouraging voice] Ponha 2 em cada caixa.
 
+[gentle, encouraging voice] Com 2 em cada caixa, quantas bolinhas cabem? E a próxima?
+
 [warm, curious voice] Por que 11 garante?
 
 [warm, clear voice] 1. Porque 11 é ímpar.
@@ -574,7 +614,7 @@
 
 [gentle, encouraging voice] Espalhe 4 em cada caixa. Depois, mais uma.
 
-[gentle, encouraging voice] Com 9 já garante: 4 e 4 mais uma.
+[gentle, encouraging voice] Dez garante, mas dá com menos. A pergunta é o mínimo.
 
 [gentle, encouraging voice] Com 8 dá 4 e 4: nenhuma tem 5.
 
@@ -587,6 +627,8 @@
 [warm, playful voice] No quintal há 5 animais e 14 patas. Toque para trocar galinha e cachorro. Quantos cachorros?
 
 [gentle, encouraging voice] Comece com todas galinhas: 10 patas.
+
+[gentle, encouraging voice] Troque uma galinha por um cachorro. O que muda nas patas?
 
 [warm, curious voice] Por que só 2 cachorros dá 14?
 
@@ -608,6 +650,8 @@
 
 [gentle, encouraging voice] Só os triângulos podem derrubar a frase.
 
+[gentle, encouraging voice] Quantos cartões bastam para a frase deixar de valer?
+
 [warm, curious voice] O que mostra que a Debinha errou?
 
 [warm, clear voice] 1. Precisa que nenhum triângulo seja listrado.
@@ -624,27 +668,29 @@
 
 [cheerful, celebrating voice] Um caso derruba o “todo”. Não precisa que todos sejam lisos!
 
-[warm, playful voice] Dois irmãos têm juntos 12 anos. Um tem 4 anos a mais que o outro. Quantos anos tem o mais novo?
+[warm, playful voice] O Dedé somou dois números ímpares. Como é o resultado?
 
-[warm, clear voice, reading options slowly] A, seis. B, oito. C, quatro. D, dois. E, cinco.
+[warm, clear voice, reading options slowly] A, sempre ímpar. B, às vezes par, às vezes ímpar. C, sempre maior que 10. D, sempre par. E, sempre 8.
 
-[warm, playful voice] Mude a idade do mais novo. O mais velho tem sempre 4 a mais. Quando juntos dão 12?
+[warm, playful voice] Faça cada conta e leve para par ou para ímpar.
 
-[gentle, encouraging voice] Tire os 4 a mais: os 8 que sobram se dividem em 2.
+[gentle, encouraging voice] Teste com números pequenos: 1 mais 1, 3 mais 1, 3 mais 5.
 
-[gentle, encouraging voice] 6 e 6 somam 12, mas aí ninguém é mais velho.
+[gentle, encouraging voice] 3 mais 5 são 8. O 8 é par.
 
-[gentle, encouraging voice] 8 é o mais velho.
+[gentle, encouraging voice] Procure uma soma de dois ímpares que dê ímpar. Achou?
 
-[gentle, encouraging voice] Com 2 e 6 a diferença é 4, mas somam só 8.
+[gentle, encouraging voice] 1 mais 1 são 2.
 
-[gentle, encouraging voice] 5 e 7 somam 12, mas a diferença é 2.
+[gentle, encouraging voice] 9 mais 3 são 12.
 
-[cheerful, celebrating voice] Isso! O mais novo tem 4 e o mais velho, 8.
+[cheerful, celebrating voice] Isso! Cada ímpar tem um que sobra dos pares. Juntando os dois que sobram, forma mais um par.
 
-[warm, playful voice] São 15 balas em pratinhos de 3. O Dedé diz: 4 pratos de 3 e sobram 3. Pronto, terminei. Vale sempre?
+[warm, playful voice] São 15 balas em pratinhos de 3. O Dedé diz: 4 pratos de 3 e sobram 3. Pronto, terminei. Está certo?
 
 [gentle, encouraging voice] As balas soltas dão para mais um prato?
+
+[gentle, encouraging voice] Cada prato leva 3. O que dá para fazer com 3 soltas?
 
 [warm, curious voice] Por que não podiam sobrar 3?
 
@@ -665,6 +711,8 @@
 [warm, playful voice] Grupos de 5. Mude o total de balas e guarde o resto. Quais restos podem sobrar?
 
 [gentle, encouraging voice] Mude o total de um em um e veja as soltas.
+
+[gentle, encouraging voice] Junte 5 balas soltas. O que elas formam?
 
 [warm, curious voice] Por que nunca sobra 5?
 
@@ -704,11 +752,15 @@
 
 [gentle, encouraging voice] Ponha um bloco grande sobre os pequenos.
 
+[gentle, encouraging voice] Veja quantos pequenos cabem em um grande. Depois conte para todos os grandes.
+
 [cheerful, celebrating voice] 1 grande = 2 pequenos. 10 grandes = 20 pequenos, para qualquer fita!
 
-[warm, playful voice] A leva 8 copinhos; B, 5 canecas. A Debinha diz: a que leva mais medidas é sempre maior. Vale sempre?
+[warm, playful voice] A jarra A leva 8 copinhos. A jarra B leva 5 canecas de 3 copinhos. A Debinha diz: a B é maior. Está certo?
 
 [gentle, encouraging voice] Para comparar, meça as duas com o mesmo copinho.
+
+[gentle, encouraging voice] O que leva mais: a caneca ou o copinho?
 
 [warm, curious voice] Por que a B é maior, se levou menos medidas?
 
@@ -744,9 +796,11 @@
 
 [cheerful, celebrating voice] Isso! 3 pesos de 200 gramas: peso maior, número menor.
 
-[warm, playful voice] O Dedé diz: de 28 de abril a 3 de maio são 6 dias, porque são 6 datas. Vale sempre?
+[warm, playful voice] O Dedé diz: de 28 de abril a 3 de maio há 6 datas, mas só passam 5 dias. Está certo?
 
 [gentle, encouraging voice] Conte os pulos, não os quadradinhos.
+
+[gentle, encouraging voice] Olhe a data da partida. O sapo já tinha pulado ali?
 
 [warm, curious voice] Por que 6 datas e só 5 dias?
 
@@ -762,11 +816,13 @@
 
 [gentle, encouraging voice] Todo mês começa no 1. O que conta são os pulos.
 
-[cheerful, celebrating voice] Seis datas, cinco pulos: passaram 5 dias.
+[cheerful, celebrating voice] Seis datas, cinco pulos: passaram 5 dias. O Dedé acertou!
 
 [warm, playful voice] Da partida, 27 de maio, até a chegada, 4 de junho: quantos dias? Primeiro pule até o fim do mês.
 
 [gentle, encouraging voice] Primeiro até o fim de maio. Depois o resto.
+
+[gentle, encouraging voice] Some os pulos de maio com os pulos de junho.
 
 [cheerful, celebrating voice] 4 até o fim de maio, mais 4: 8 dias. Vale para qualquer virada de mês!
 
@@ -782,15 +838,17 @@
 
 [gentle, encouraging voice] Fez 29 − 2: o mês virou.
 
-[gentle, encouraging voice] São só 3 pulos: 30, 1 e 2.
+[gentle, encouraging voice] Abril acaba no dia 30. Conte os pulos de novo.
 
 [gentle, encouraging voice] 31 é quanto tem um mês grande.
 
 [cheerful, celebrating voice] Isso! Três pulos: 30, 1 e 2. Passaram 3 dias.
 
-[warm, playful voice] A Debinha achou o 3 por 6, de contorno 18, e diz que é o menor. Prove: ache todos os retângulos com 18 quadradinhos.
+[warm, playful voice] Com 18 quadradinhos, faça todos os retângulos. Qual tem o menor contorno?
 
 [gentle, encouraging voice] Comece com largura 1.
+
+[gentle, encouraging voice] Que larguras você testou? Falta alguma?
 
 [warm, curious voice] Como saber que 18 é o menor?
 
@@ -798,19 +856,21 @@
 
 [warm, clear voice] 2. Porque 18 é par.
 
-[warm, clear voice] 3. Testei todas as larguras até 3.
+[warm, clear voice] 3. Testei 1, 2 e 3. A 4 e a 5 não fecham, e a 6 repete a 3.
 
 [gentle, encouraging voice] Achar um não prova. Precisa ver todos.
 
 [gentle, encouraging voice] Ser par não prova. A lista completa prova.
 
-[gentle, encouraging voice] Contornos 38, 22 e 18. Testou todos: o 3 por 6 é o menor!
+[gentle, encouraging voice] Os contornos são 38, 22 e 18. As larguras 4 e 5 não fecham, e a 6 repete o 3 por 6. O menor é 18!
 
 [cheerful, celebrating voice] 1 por 18, 2 por 9 e 3 por 6: o menor contorno é 18.
 
 [warm, playful voice] O retângulo 3 por 4 tem contorno 14. O Dedé diz: tirar um quadradinho sempre diminui o contorno. Vale sempre?
 
 [gentle, encouraging voice] Experimente tirar o quadradinho de um canto.
+
+[gentle, encouraging voice] Conte os palitos que saíram e os que entraram.
 
 [warm, curious voice] Por que o contorno não mudou?
 
@@ -828,23 +888,23 @@
 
 [cheerful, celebrating voice] No canto saem dois palitos e entram dois: o contorno fica 14.
 
-[warm, playful voice] Com 12 quadradinhos, quantos retângulos diferentes dá para montar? O deitado e o em pé contam como um.
+[warm, playful voice] Com 24 quadradinhos, quantos retângulos diferentes dá para montar? O deitado e o em pé contam como um.
 
-[warm, clear voice, reading options slowly] A, seis. B, doze. C, três. D, dois. E, quatro.
+[warm, clear voice, reading options slowly] A, oito. B, 24. C, quatro. D, três. E, cinco.
 
-[warm, playful voice] Mude a largura e guarde no álbum cada retângulo de 12 quadradinhos.
+[warm, playful voice] Mude a largura e guarde no álbum cada retângulo de 24 quadradinhos.
 
 [gentle, encouraging voice] Tente larguras 1, 2, 3… O deitado conta como o em pé.
 
 [gentle, encouraging voice] Contou deitado e em pé como diferentes.
 
-[gentle, encouraging voice] 12 são os quadradinhos.
+[gentle, encouraging voice] 24 são os quadradinhos.
 
-[gentle, encouraging voice] Faltou um: 1 por 12, 2 por 6 e 3 por 4.
+[gentle, encouraging voice] Faltou um. Teste as larguras 1, 2, 3 e 4.
 
-[gentle, encouraging voice] Com largura 5 sobra quadradinho: não fecha.
+[gentle, encouraging voice] Com largura 5 sobram quadradinhos: não fecha.
 
-[cheerful, celebrating voice] Isso! 1 por 12, 2 por 6 e 3 por 4: são 3.
+[cheerful, celebrating voice] Isso! 1 por 24, 2 por 12, 3 por 8 e 4 por 6: são 4.
 
 [warm, playful voice] Há 9 centenas, 14 dezenas e 10 unidades. Troque até cada casa ter menos de 10.
 
@@ -855,6 +915,8 @@
 [warm, playful voice] Agora do maior para o menor. Toque nos números.
 
 [gentle, encouraging voice] O milhar é igual em todos. Vá para a casa seguinte.
+
+[gentle, encouraging voice] Do 2034 ao 2040 são 6. E do 2040 ao 2043?
 
 [cheerful, celebrating voice] Isso! De 2034 até 2043 são 9: do 34 ao 43.
 
@@ -886,6 +948,8 @@
 
 [gentle, encouraging voice] Conte em voz alta a cada salto.
 
+[gentle, encouraging voice] Conte de novo: 60, 120, 180… até o 480.
+
 [cheerful, celebrating voice] Isso! 8 saltos de 60 chegam ao 480.
 
 [warm, playful voice] Um sapo está no 150 e outro no 450. Eles saltam do mesmo tamanho e se encontram no meio. Onde?
@@ -912,9 +976,11 @@
 
 [cheerful, celebrating voice] Isso! 500 menos 236 são 264. E 264 mais 236 volta para 500.
 
-[warm, playful voice] Monte três contas de mais diferentes que dão 500.
+[warm, playful voice] Monte três contas de mais que dão 500. 300 + 200 e 200 + 300 contam como a mesma.
 
 [gentle, encouraging voice] Aumente um número e diminua o outro do mesmo tanto.
+
+[gentle, encouraging voice] Faça a conta de cada lado do sinal e compare.
 
 [cheerful, celebrating voice] Isso! Se um número ganha 50 e o outro perde 50, o total não muda.
 
@@ -946,13 +1012,15 @@
 
 [gentle, encouraging voice] Primeiro, quantas coisas e o preço de cada uma. Depois, o que diminui o total.
 
+[gentle, encouraging voice] Ache o total das bolas. Depois tire o desconto.
+
 [cheerful, celebrating voice] Isso! 4 vezes 6 são 24. Com o desconto de 5, são 19 reais.
 
 [warm, playful voice] São 4 caixas. Cada caixa tem 3 pacotes, e cada pacote tem 5 lápis. Quantos lápis há?
 
 [warm, clear voice, reading options slowly] A, doze. B, 20. C, 30. D, 35. E, 60.
 
-[warm, playful voice] Cada figura é um pacote com 5 lápis. Monte as 4 caixas.
+[warm, playful voice] Cada fileira é uma caixa. Cada pacote tem 5 lápis. Monte as 4 caixas.
 
 [gentle, encouraging voice] Primeiro os pacotes, depois os lápis.
 
@@ -966,19 +1034,23 @@
 
 [cheerful, celebrating voice] Isso! 4 vezes 3 são 12 pacotes. 12 vezes 5 são 60 lápis.
 
-[warm, playful voice] Reparta 36 bolinhas em 4 partes iguais.
+[warm, playful voice] Que valores dá para pagar com este dinheiro, sem receber troco?
 
-[gentle, encouraging voice] Use o botão de uma para cada parte.
+[gentle, encouraging voice] Comece com uma nota só. Depois junte duas e, por fim, as três.
 
-[cheerful, celebrating voice] Isso! 36 dividido por 4 dá 9. E 4 vezes 9 são 36.
+[gentle, encouraging voice] Conte também 1, 2 e 5 reais: cada um usa uma peça só.
+
+[cheerful, celebrating voice] Isso! Dá para pagar 1, 2, 3, 5, 6, 7 e 8 reais: são 7 valores.
 
 [warm, playful voice] Reparta 27 estrelas em 3 partes iguais.
 
-[gentle, encouraging voice] Se chegarem mais 2, dá uma para cada parte?
+[gentle, encouraging voice] Dê uma para cada parte, até acabar.
+
+[gentle, encouraging voice] Chegaram mais 2 estrelas. Dá uma para cada parte?
 
 [cheerful, celebrating voice] Isso! 27 cabe certinho. As outras 2 não dão uma para cada parte: sobram.
 
-[warm, playful voice] Um pacote dá 8 biscoitos para cada uma de 5 crianças. Se fossem 4 crianças, quantos cada uma ganharia?
+[warm, playful voice] 5 crianças dividiram um pacote. Cada uma ganhou 8 biscoitos. E se fossem só 4 crianças? Quantos cada uma ganharia?
 
 [warm, clear voice, reading options slowly] A, sete. B, oito. C, nove. D, dez. E, 40.
 
@@ -996,17 +1068,19 @@
 
 [cheerful, celebrating voice] Isso! 5 vezes 8 são 40. 40 para 4 crianças dá 10.
 
-[warm, playful voice] O terreno tem 12 quadrados iguais. Pinte a terça parte.
-
-[gentle, encouraging voice] Reparta 12 em 3 partes iguais.
-
-[cheerful, celebrating voice] Isso! 4 quadrados são a terça parte de 12.
-
 [warm, playful voice] São 20 quadrados. Pinte a décima parte deles.
 
 [gentle, encouraging voice] Reparta 20 em 10 partes iguais.
 
+[gentle, encouraging voice] Quantas vezes esse pedaço cabe no inteiro?
+
 [cheerful, celebrating voice] Isso! A décima parte é 2. Duas décimas partes são 4, e 4 é a quinta parte de 20.
+
+[warm, playful voice] O terreno tem 12 quadrados. Pinte a terça parte. Depois, pinte a metade do que sobrou.
+
+[gentle, encouraging voice] Reparta os 12 em 3 partes iguais e pinte uma. Conte quantos sobraram.
+
+[cheerful, celebrating voice] Isso! A terça parte de 12 são 4. Sobraram 8, e a metade de 8 são 4. Ao todo, 8 pintados.
 
 [warm, playful voice] Uma barra tem 16 quadradinhos. Comi a metade e depois a metade do que sobrou. Quantos ficaram?
 
@@ -1026,15 +1100,19 @@
 
 [cheerful, celebrating voice] Isso! Ficaram 8 e, depois, 4. Comi 12.
 
-[warm, playful voice] Quatro caixas abertas. Leve cada uma ao sólido que ela forma.
+[warm, playful voice] Prisma tem duas faces iguais, uma em cada ponta, e lados retangulares. Quais caixas abertas formam um prisma?
 
 [gentle, encouraging voice] Comece pelas que têm círculo ou triângulo.
 
-[cheerful, celebrating voice] Isso! O prisma tem duas faces iguais, uma em cima e outra embaixo, e só faces planas.
+[gentle, encouraging voice] Conte a face de cima, a de baixo e as que ficam em volta.
+
+[cheerful, celebrating voice] Isso! O cubo e o bloco retangular são prismas, e cada um tem 6 faces.
 
 [warm, playful voice] Quantos vértices tem cada sólido? Vértice é o canto onde as arestas se encontram.
 
 [gentle, encouraging voice] Conte também os cantos escondidos atrás.
+
+[gentle, encouraging voice] Conte as de cima, as de baixo e as que ligam as duas.
 
 [cheerful, celebrating voice] Isso! O cubo tem 4 arestas em cima, 4 embaixo e 4 em pé: 12.
 
@@ -1066,9 +1144,11 @@
 
 [gentle, encouraging voice] Leve uma casa por vez.
 
+[gentle, encouraging voice] Compare as duas: o tamanho, a forma e o lugar.
+
 [cheerful, celebrating voice] Isso! Só o lugar mudou. Lados, cantos e posição ficaram iguais: é uma translação.
 
-[warm, playful voice] Uma figura tem 2 fileiras com 2 quadradinhos. Quantos quadrados há nela, contando os de todos os tamanhos?
+[warm, playful voice] Quantos quadrados há nesta figura? Conte os pequenos e o grande.
 
 [warm, clear voice, reading options slowly] A, um. B, dois. C, quatro. D, cinco. E, oito.
 
@@ -1092,11 +1172,13 @@
 
 [cheerful, celebrating voice] Isso! Em cima virou embaixo, e as distâncias ficaram iguais.
 
-[warm, playful voice] Dobrei o papel na linha deitada e fiz 3 furos. Marque os outros.
+[warm, playful voice] Dobrei o papel duas vezes, nas duas linhas, e fiz 3 furos. Marque todos os outros.
 
-[gentle, encouraging voice] Conte as casas até a dobra.
+[gentle, encouraging voice] Leve cada furo para o outro lado da linha em pé. Depois leve todos para baixo.
 
-[cheerful, celebrating voice] Isso! Duas dobras fazem 4 camadas: 3 vezes 4 são 12.
+[gentle, encouraging voice] Uma dobra faz 2 camadas. Duas fazem 4. E três?
+
+[cheerful, celebrating voice] Isso! As camadas dobram a cada vez: 2, 4, 8. Um furo atravessa as 8.
 
 [warm, playful voice] A letra F ficou na frente de um espelho em pé. Como ela aparece?
 
@@ -1126,6 +1208,8 @@
 
 [gentle, encouraging voice] De noite, some 12: 7 horas viram 19.
 
+[gentle, encouraging voice] Volte 35 minutos e chegue às 19:00. Quantos ainda faltam voltar?
+
 [cheerful, celebrating voice] Isso! 35 minutos antes eram 19:00. Volte mais 15: 18:45.
 
 [warm, playful voice] O relógio mostra 2 horas, 58 minutos e 40 segundos. Quantos segundos faltam para 2 horas e 59 minutos?
@@ -1148,17 +1232,21 @@
 
 [warm, playful voice] Iguale a balança: 3 quilos e 250 gramas.
 
-[gentle, encouraging voice] Quatro pesos de 250 gramas formam 1 quilo.
+[gentle, encouraging voice] Dois pesos de 500 gramas formam 1 quilo. Quantos formam 3 quilos?
+
+[gentle, encouraging voice] São 2 gramas. Junte os miligramas de cada um.
 
 [cheerful, celebrating voice] Isso! 1 grama tem 1000 miligramas: 2 gramas são 2000 miligramas.
 
-[warm, playful voice] Encha o balde de 3 litros com potes de 500 mL.
+[warm, playful voice] Encha o balde de 2 litros e meio com potes de 500 mL.
 
 [gentle, encouraging voice] Dois potes fazem 1 litro.
 
-[cheerful, celebrating voice] Isso! O copo é a metade do pote: precisa do dobro, 12.
+[gentle, encouraging voice] Em cada pote de 500 mL cabem 2 copos de 250 mL.
 
-[warm, playful voice] Uma trilha tem 2 quilômetros. Lia já andou 1 quilômetro e 400 metros. Quantos metros faltam?
+[cheerful, celebrating voice] Isso! O copo é a metade do pote: precisa do dobro, 10.
+
+[warm, playful voice] Uma trilha tem 2 quilômetros. A Debinha já andou 1 quilômetro e 400 metros. Quantos metros faltam?
 
 [warm, clear voice, reading options slowly] A, 160. B, 400. C, 600. D, 1400. E, 1600.
 
@@ -1186,6 +1274,8 @@
 
 [gentle, encouraging voice] Reparta as 10 bolas entre as duas cores.
 
+[gentle, encouraging voice] A bola volta para o saco. A mesma cor pode sair de novo?
+
 [cheerful, celebrating voice] Isso! Chance igual não promete resultado igual. Às vezes sai mais de uma cor.
 
 [warm, playful voice] Jogo dois dados e somo. Por que a soma 7 sai mais que a soma 12?
@@ -1210,13 +1300,17 @@
 
 [gentle, encouraging voice] Ache a linha da bola e desça pela coluna do 2º ano.
 
+[gentle, encouraging voice] Desça pela coluna do 3º ano e procure o maior número.
+
 [cheerful, celebrating voice] Isso! No 3º ano, o livro apareceu 9 vezes: é a maior frequência.
 
-[warm, playful voice] Monte o gráfico das frutas. Depois pense no que mudaria.
+[warm, playful voice] A turma marcou o tempo de 20 dias. Conte e monte o gráfico.
 
-[gentle, encouraging voice] Some 3 só na coluna da banana.
+[gentle, encouraging voice] Toque num dia para marcar que já contou.
 
-[cheerful, celebrating voice] Isso! A banana iria de 4 para 7: empata com a maçã e não passa a uva.
+[gentle, encouraging voice] Compare a coluna do sol com o total de dias.
+
+[cheerful, celebrating voice] Isso! Foram 10 dias de sol em 20. É a metade.
 
 [warm, playful voice] No gráfico, cada desenho vale 2 votos. A maçã tem 5 desenhos e a uva tem 3. Quantos votos a maçã tem a mais?
 
@@ -1236,11 +1330,11 @@
 
 [cheerful, celebrating voice] Isso! 2 desenhos a mais, cada um vale 2: são 4 votos.
 
-[warm, playful voice] Descubra o bicho de cada criança.
+[warm, playful voice] Descubra o bicho de cada um.
 
 [gentle, encouraging voice] Procure a pista que só serve para um bicho.
 
-[cheerful, celebrating voice] Isso! Caio tem o gato, Ana o cachorro, Duda o passarinho e Beto o peixe.
+[cheerful, celebrating voice] Isso! Júlio tem o gato, Debinha o cachorro, Helena o passarinho e Dedé o peixe.
 
 [warm, playful voice] Complete o quadro. Em cada linha e em cada coluna, cada figura aparece uma vez só.
 
@@ -1254,13 +1348,13 @@
 
 [warm, playful voice] Cada fileira é um time, com 3 bolas: uma para cada jogo dele. Cada jogo aparece em duas fileiras.
 
-[gentle, encouraging voice] O jogo de A com B é o mesmo de B com A.
+[gentle, encouraging voice] O jogo do azul com o verde é o mesmo do verde com o azul.
 
 [gentle, encouraging voice] Esses são os jogos de um time só.
 
 [gentle, encouraging voice] Quatro são os times.
 
-[gentle, encouraging voice] Conte assim: A joga com B, C e D. B ainda joga com C e D. C ainda joga com D.
+[gentle, encouraging voice] O azul joga 3 vezes. O jogo do verde com o azul já foi contado. Conte de novo.
 
 [gentle, encouraging voice] Contou cada jogo duas vezes.
 

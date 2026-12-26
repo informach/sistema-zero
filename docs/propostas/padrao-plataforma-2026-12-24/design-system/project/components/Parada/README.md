@@ -27,5 +27,5 @@ A parada abre um jogo; o convite no alto leva direto para a parada certa.
 
 ## No código
 
-- **Parte de:** `public/computacao-faisca` (desenho) e `faisca-mapa.tsx` (código)
+- **Peça:** `Parada` e `Convite`, em `packages/ui/src/kids/biblioteca.tsx`
 - **Substitui:** Os 8 desenhos de mapa e a lista `library-step.tsx`

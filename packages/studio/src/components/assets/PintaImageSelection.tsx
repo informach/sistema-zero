@@ -9,7 +9,7 @@ import { PYTHON_PINTA_WORLD_FEATURE } from '@sistemazero/core/studio/python-runt
 import { selectStudioRuntimeRelease } from '@sistemazero/core/studio/runtime-catalog'
 import { useEffect, useMemo, useState } from 'react'
 import type { ProjectAsset } from '#core'
-import { Button } from '#ui'
+import { Abrindo, Button, ListaDaJanela, NotaDaJanela } from '#ui'
 import { assertPintaImageFits, pintaImageTargetLimits } from '../../asset-library/pintaImageTarget'
 import { isPythonProject } from '../../core/editableProject'
 import { projectUsesPgzero } from '../../core/pgzeroMediaPaths'
@@ -242,117 +242,99 @@ export default function PintaImageSelection({
       </div>
       <div className="flex flex-wrap gap-3">
         {modes.length > 1 ? (
-          <label className="flex flex-col gap-1 text-sm">
-            {t('pintaImport.image.mode')}
-            <select
-              aria-label={t('pintaImport.image.mode')}
-              disabled={busy}
-              value={mode}
-              className="min-h-11 rounded border border-sz-border bg-sz-bg px-2"
-              onChange={(event) => {
-                revokePreview()
-                setMode(event.currentTarget.value as PintaImageMode)
-              }}
-            >
-              {modes.map((item) => (
-                <option key={item} value={item}>
-                  {t(`pintaImport.image.mode.${item}`)}
-                </option>
-              ))}
-            </select>
-          </label>
-        ) : null}
-        {facts?.kind === 'frame' && mode === 'frame' ? (
-          <label className="flex flex-col gap-1 text-sm">
-            {t('pintaImport.image.animation')}
-            <select
-              aria-label={t('pintaImport.image.animation')}
-              disabled={busy}
-              value={animationId}
-              className="min-h-11 rounded border border-sz-border bg-sz-bg px-2"
-              onChange={(event) => {
-                revokePreview()
-                setAnimationId(event.currentTarget.value)
-                setPosition(0)
-              }}
-            >
-              {!animation ? (
-                <option value={animationId}>{t('pintaImport.image.selectionMissing')}</option>
-              ) : null}
-              {facts.animations.map((item) => (
-                <option key={item.id} value={item.id}>
-                  {item.name}
-                </option>
-              ))}
-            </select>
-          </label>
-        ) : null}
-        {single && (facts?.kind === 'frame' || facts?.kind === 'tile') ? (
-          <label className="flex flex-col gap-1 text-sm">
-            {t(facts.kind === 'frame' ? 'pintaImport.image.frame' : 'pintaImport.image.tile')}
-            <select
-              aria-label={t(
-                facts.kind === 'frame' ? 'pintaImport.image.frame' : 'pintaImport.image.tile',
-              )}
-              disabled={busy || count === 0}
-              value={position}
-              className="min-h-11 rounded border border-sz-border bg-sz-bg px-2"
-              onChange={(event) => {
-                revokePreview()
-                setPosition(Number(event.currentTarget.value))
-              }}
-            >
-              {position >= count ? (
-                <option value={position}>{t('pintaImport.image.selectionMissing')}</option>
-              ) : null}
-              {Array.from({ length: count }, (_, index) => (
-                // biome-ignore lint/suspicious/noArrayIndexKey: The contract selects positions, not persistent frame identities.
-                <option key={index} value={index}>
-                  {index + 1} / {count}
-                </option>
-              ))}
-            </select>
-          </label>
-        ) : null}
-        <label className="flex flex-col gap-1 text-sm">
-          {t('pintaImport.image.scale')}
-          <select
-            aria-label={t('pintaImport.image.scale')}
+          <ListaDaJanela
+            rotulo={t('pintaImport.image.mode')}
             disabled={busy}
-            value={scale}
-            className="min-h-11 rounded border border-sz-border bg-sz-bg px-2"
+            value={mode}
             onChange={(event) => {
               revokePreview()
-              setScale(Number(event.currentTarget.value))
+              setMode(event.currentTarget.value as PintaImageMode)
             }}
           >
-            {scaleOptions.map((value) => (
-              <option key={value} value={value}>
-                {value * 100}%
+            {modes.map((item) => (
+              <option key={item} value={item}>
+                {t(`pintaImport.image.mode.${item}`)}
               </option>
             ))}
-          </select>
-        </label>
+          </ListaDaJanela>
+        ) : null}
+        {facts?.kind === 'frame' && mode === 'frame' ? (
+          <ListaDaJanela
+            rotulo={t('pintaImport.image.animation')}
+            disabled={busy}
+            value={animationId}
+            onChange={(event) => {
+              revokePreview()
+              setAnimationId(event.currentTarget.value)
+              setPosition(0)
+            }}
+          >
+            {!animation ? (
+              <option value={animationId}>{t('pintaImport.image.selectionMissing')}</option>
+            ) : null}
+            {facts.animations.map((item) => (
+              <option key={item.id} value={item.id}>
+                {item.name}
+              </option>
+            ))}
+          </ListaDaJanela>
+        ) : null}
+        {single && (facts?.kind === 'frame' || facts?.kind === 'tile') ? (
+          <ListaDaJanela
+            rotulo={t(
+              facts.kind === 'frame' ? 'pintaImport.image.frame' : 'pintaImport.image.tile',
+            )}
+            disabled={busy || count === 0}
+            value={position}
+            onChange={(event) => {
+              revokePreview()
+              setPosition(Number(event.currentTarget.value))
+            }}
+          >
+            {position >= count ? (
+              <option value={position}>{t('pintaImport.image.selectionMissing')}</option>
+            ) : null}
+            {Array.from({ length: count }, (_, index) => (
+              // biome-ignore lint/suspicious/noArrayIndexKey: The contract selects positions, not persistent frame identities.
+              <option key={index} value={index}>
+                {index + 1} / {count}
+              </option>
+            ))}
+          </ListaDaJanela>
+        ) : null}
+        <ListaDaJanela
+          rotulo={t('pintaImport.image.scale')}
+          disabled={busy}
+          value={scale}
+          onChange={(event) => {
+            revokePreview()
+            setScale(Number(event.currentTarget.value))
+          }}
+        >
+          {scaleOptions.map((value) => (
+            <option key={value} value={value}>
+              {value * 100}%
+            </option>
+          ))}
+        </ListaDaJanela>
       </div>
       {mode === 'frame' ? (
-        <p className="text-sm text-sz-fg-soft">{t('pintaImport.image.staticFrame')}</p>
+        <p className="kz-apoio m-0 text-sm text-sz-fg-soft">{t('pintaImport.image.staticFrame')}</p>
       ) : null}
       {mode === 'tilemap' ? (
-        <p className="text-sm text-sz-fg-soft">{t('pintaImport.image.fullMap')}</p>
+        <p className="kz-apoio m-0 text-sm text-sz-fg-soft">{t('pintaImport.image.fullMap')}</p>
       ) : null}
       {mode && isPintaImageDataKind(mode) ? (
-        <p className="text-sm text-sz-fg-soft">{t(`pintaImport.image.${mode}Data`)}</p>
+        <p className="kz-apoio m-0 text-sm text-sz-fg-soft">{t(`pintaImport.image.${mode}Data`)}</p>
       ) : null}
       {output === 'svg' ? (
-        <p className="text-sm text-sz-fg-soft">
+        <p className="kz-apoio m-0 text-sm text-sz-fg-soft">
           {t(turtleShape ? 'pintaImport.image.turtleShape' : 'pintaImport.image.vector')}
         </p>
       ) : null}
-      {preview.phase === 'loading' ? <p role="status">{t('pintaImport.image.preparing')}</p> : null}
+      {preview.phase === 'loading' ? <Abrindo>{t('pintaImport.image.preparing')}</Abrindo> : null}
       {preview.phase === 'error' ? (
-        <p role="alert" className="text-sm text-red-400">
-          {preview.message}
-        </p>
+        <NotaDaJanela tom="falha">{preview.message}</NotaDaJanela>
       ) : null}
       {preview.phase === 'ready' && preview.key === recipeKey ? (
         <figure className="flex flex-col items-center gap-2 rounded border border-sz-border bg-sz-panel-soft p-3">

@@ -1,5 +1,6 @@
 import { creatorBandDeProjeto, creatorBandLayout } from '@sistemazero/core/creator-tools'
 import { useCreatorPresentation } from '@sistemazero/ui/creator-presentation'
+import { Caixinha } from '@sistemazero/ui/kids'
 import { type ReactNode, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
 import { createPortal } from 'react-dom'
 import { COPY } from '../../../core/copy'
@@ -636,21 +637,18 @@ function SceneCanvasAttempt({
                     : copy.gizmoHint
                   : copy.areaHint
   const throughBox = (areaTool !== 'point' || componentSelection) && (
-    <label className="flex min-h-11 items-center gap-2 text-sm">
-      <input
-        type="checkbox"
-        name="selectThrough"
-        checked={through || xray}
-        disabled={xray}
-        onChange={(event) => setThrough(event.target.checked)}
-        className="size-5 accent-mld-accent"
-      />
+    <Caixinha
+      name="selectThrough"
+      checked={through || xray}
+      disabled={xray}
+      onChange={(event) => setThrough(event.target.checked)}
+    >
       {skinPaintSettings
         ? copy.skinPaint.through
         : componentSelection
           ? copy.componentThrough
           : copy.selectThrough}
-    </label>
+    </Caixinha>
   )
   const paintModes = look && (
     <Button

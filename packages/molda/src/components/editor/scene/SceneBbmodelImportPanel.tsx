@@ -1,3 +1,4 @@
+import { Caixinha } from '@sistemazero/ui/kids'
 import { BBMODEL_ANIMATION_IMPORT_COPY as movement } from '../../../core/bbmodelAnimationImportCopy'
 import { BBMODEL_IMPORT_COPY as copy } from '../../../core/bbmodelImportCopy'
 import { BBMODEL_IMPORT_ISSUE_COPY } from '../../../core/bbmodelImportIssueCopy'
@@ -11,7 +12,6 @@ import { SceneImportPreview } from './SceneImportPreview'
 import { SceneImportReport } from './SceneImportReport'
 import { SceneImportStatus } from './SceneImportStatus'
 import type { SceneImportPanelProps } from './sceneImportPanelTypes'
-import { importChoice } from './sceneImportStyles'
 import { useSceneBbmodelImport } from './useSceneBbmodelImport'
 
 export function SceneBbmodelImportPanel({
@@ -92,16 +92,13 @@ export function SceneBbmodelImportPanel({
             </p>
           </SceneImportReport>
           <p className="rounded-xl border border-mld-border p-3 text-sm font-bold">{copy.add}</p>
-          <label className={importChoice}>
-            <input
-              name="bbmodelAccept"
-              type="checkbox"
-              className="mt-0.5 size-5 shrink-0 accent-mld-accent"
-              checked={stage.accepted}
-              onChange={(event) => task.accept(event.target.checked)}
-            />
+          <Caixinha
+            name="bbmodelAccept"
+            checked={stage.accepted}
+            onChange={(event) => task.accept(event.target.checked)}
+          >
             {copy.accept}
-          </label>
+          </Caixinha>
           {(stage.error || blocked) && (
             <p role="alert" className="text-sm text-mld-danger">
               {stage.error ?? copy.pendingPose}

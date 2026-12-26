@@ -28,7 +28,19 @@ import { withPrivateLearningStorage } from './private-learning-storage'
 import { transientSqlFailure } from './transient-sql-failure'
 
 type Tx = Parameters<Parameters<Database['transaction']>[0]>[0]
-type LibraryRow = { libraryId: string; title: string; description: string; createdAt: string }
+type LibraryRow = {
+  libraryId: string
+  slug: string
+  title: string
+  description: string
+  label: string | null
+  createdAt: string
+}
+/** O nome, o convite e a etiqueta da criança; sem eles, o nome e a descrição internos. */
+const learnerLibrary = sql`l.id as "libraryId",l.slug,coalesce(l.learner->>'title',l.title) as title,
+          coalesce(l.learner->>'invitation',l.description) as description,l.learner->>'label' as label`
+const libraryItem = ({ label, ...library }: Omit<LibraryRow, 'createdAt'>) =>
+  label ? { ...library, label } : library
 type ActivityRow = {
   activityId: string
   revisionId: string
@@ -171,7 +183,7 @@ export class DrizzleActivityCatalogueReader implements ActivityCatalogueReader {
     return this.read(current, async (tx, budget) => {
       await budget()
       const rows = await tx.execute<LibraryRow>(sql`
-        select l.id as "libraryId",l.title,l.description,${exact(sql`l.created_at`)} as "createdAt"
+        select ${learnerLibrary},${exact(sql`l.created_at`)} as "createdAt"
         from members.activity_libraries l where l.state='published' and ${lower(cursor, sql`l`)}
         and exists(select 1 from members.activities a join members.activity_revisions r on r.id=a.current_revision_id
           left join members.activity_revision_withdrawals w on w.revision_id=r.id
@@ -181,7 +193,7 @@ export class DrizzleActivityCatalogueReader implements ActivityCatalogueReader {
         last = items.at(-1)
       const hasMore = rows.length > query.limit
       return ActivityCatalogueLibraryPageSchema.parse({
-        items: items.map(({ createdAt: _at, ...item }) => item),
+        items: items.map(({ createdAt: _at, ...item }) => libraryItem(item)),
         hasMore,
         nextCursor:
           hasMore && last
@@ -193,14 +205,12 @@ export class DrizzleActivityCatalogueReader implements ActivityCatalogueReader {
   async library(current: ActivityCatalogueAuthority, libraryId: string) {
     return this.read(current, async (tx, budget) => {
       await budget()
-      const [row] = await tx.execute<
-        Omit<LibraryRow, 'createdAt'>
-      >(sql`select l.id as "libraryId",l.title,l.description
+      const [row] = await tx.execute<Omit<LibraryRow, 'createdAt'>>(sql`select ${learnerLibrary}
         from members.activity_libraries l where l.id=${libraryId}::uuid and l.state='published'
         and exists(select 1 from members.activities a join members.activity_revisions r on r.id=a.current_revision_id
           left join members.activity_revision_withdrawals w on w.revision_id=r.id
           where a.library_id=l.id and ${active})`)
-      return row ?? null
+      return row ? libraryItem(row) : null
     })
   }
   async currentRevision(

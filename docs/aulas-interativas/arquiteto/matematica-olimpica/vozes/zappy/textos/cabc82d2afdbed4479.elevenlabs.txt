@@ -1,0 +1,1 @@
+[engaging, conversational voice] Júlio lança dois dados e diz que todas as somas, de 2 a 12, têm a mesma chance. Calcule a chance de sair soma 2 e a de sair soma 7. Ele está certo?

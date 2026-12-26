@@ -85,6 +85,8 @@ function composeSession(options: Game2dAdvancedAuthoringSessionOptions, claimOpe
   let closePresentation = () => {}
   const base = createGame2dAdvancedRuntimeBridge({
     ...options.engine,
+    // A aventura na partida (MP-35): a fase da tela é a do kernel, pela porta nativa do motor.
+    campaign: options.native.campaign,
     presentation: {
       stageSize,
       render(draw, drawHud) {
@@ -156,6 +158,8 @@ function composeSession(options: Game2dAdvancedAuthoringSessionOptions, claimOpe
       ...options,
       presentation: native.presentation,
       onConfirmed(snapshot) {
+        // A fase antes das réplicas: cada uma vai para a fase dela (a da tela ou escondida).
+        base.campaignPhase(snapshot.publicState.phaseId)
         adapter.applyParticipant(snapshot, snapshot.effects)
       },
     })

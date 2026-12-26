@@ -1,9 +1,6 @@
 'use client'
 
-import {
-  type ExploradorHost,
-  ExploradorHostProvider,
-} from '@sistemazero/ui/creator-gallery-band-host'
+import { type ExploradorHost, ExploradorHostProvider } from '@sistemazero/ui/kids/galeria/host'
 import { type ReactNode, useMemo } from 'react'
 import { inventorVoiceInput } from './inventor-host'
 import { renderZappyPlatformListen } from './zappy-platform-listen'

@@ -9,6 +9,7 @@ import {
   recados,
   words,
 } from '../../../../../packages/community-kids/public/computacao-explorador/intermediario/roteiro.json'
+import { libraryLearnerName } from '../../../../../packages/core/src/activity-library/learner-names'
 import { diagnoseActivityDraft } from '../../../../../packages/core/src/activity-library/publication-readiness'
 import {
   ActivityManifestSchema,
@@ -21,17 +22,17 @@ const temas = [
   [
     'trem',
     'pc-repeticao',
-    'Montar o par de carimbos e alterar a contagem sem reconstruir a sequência.',
+    'Montar o grupo de carimbos que se repete e separar o vagão que é diferente.',
   ],
   [
     'danca',
     'pc-repeticao',
-    'Corrigir a ordem de dois movimentos e criar uma dança que se repete três vezes.',
+    'Corrigir a ordem de dois movimentos e criar uma dança de três movimentos que se repete.',
   ],
   [
     'caixa',
     'pc-logica-decisoes',
-    'Comparar uma frase e sua negação antes e depois de guardar a bola.',
+    'Comparar uma frase e sua negação e contar as bolas antes e depois de guardar mais uma.',
   ],
   [
     'sons',
@@ -43,11 +44,7 @@ const temas = [
     'pc-codigos-maquinas',
     'Combinar desenho, texto e recado sonoro para convidar alguém para a mesma festa.',
   ],
-  [
-    'tablet',
-    'pc-logica-decisoes',
-    'Proteger a conta e os dados de outra pessoa no tablet compartilhado.',
-  ],
+  ['tablet', 'pc-logica-decisoes', 'Proteger a conta e a senha e cuidar do tablet compartilhado.'],
 ] as const
 const festas = { ride: 'Passeio de trem', dance: 'Dança do robô' }
 type Festa = keyof typeof festas
@@ -84,18 +81,26 @@ function interaction(i: number, j: number, row: string[], event: Festa) {
           { moon: words.moon, star: words.star },
           { mode: 'exact', order: ['star', 'moon'] },
         )
+      if (j === 1)
+        return choice(
+          'star-moon-moon-3',
+          {
+            'star-moon-moon-1': 'Estrela, lua, lua · uma vez',
+            'star-moon-moon-3': 'Estrela, lua, lua · três vezes',
+            'star-star-moon-3': 'Estrela, estrela, lua · três vezes',
+            'star-moon-moon-4': 'Estrela, lua, lua · quatro vezes',
+          },
+          'Há três vagões iguais, com estrela, lua e lua. Que grupo se repete, e quantas vezes?',
+        )
       return choice(
-        j === 1 ? 'voltas-3' : 'voltas-4',
+        'voltas-3-fim-star',
         {
-          'voltas-1': 'Uma vez',
-          'voltas-2': 'Duas vezes',
-          'voltas-3': 'Três vezes',
-          'voltas-4': 'Quatro vezes',
-          'voltas-5': 'Cinco vezes',
+          'voltas-4-fim-star': 'Quatro voltas e depois três estrelas',
+          'voltas-3-fim-moon': 'Três voltas e depois três luas',
+          'voltas-3-fim-star': 'Três voltas e depois três estrelas',
+          'voltas-2-fim-star': 'Duas voltas e depois três estrelas',
         },
-        j === 1
-          ? 'Há três vagões. Quantas vezes repetir o par de carimbos para preencher todos?'
-          : 'Chegou mais um vagão. Quantas voltas do par são necessárias agora para os quatro vagões?',
+        'São quatro vagões. Três levam estrela, lua e lua. O último leva três estrelas. Qual plano enche o trem?',
       )
     case 1:
       if (j < 2)
@@ -106,19 +111,19 @@ function interaction(i: number, j: number, row: string[], event: Festa) {
       return order(
         {
           jump: words.jump,
-          'voltas-3': 'Repetir os dois primeiros movimentos três vezes',
+          'voltas-2': 'Repetir os três movimentos duas vezes',
           clap: words.clap,
           wave: words.wave,
         },
         {
           mode: 'precedence',
           constraints: [
-            ['clap', 'voltas-3'],
-            ['jump', 'voltas-3'],
-            ['wave', 'voltas-3'],
+            ['clap', 'voltas-2'],
+            ['jump', 'voltas-2'],
+            ['wave', 'voltas-2'],
           ],
         },
-        'Coloque dois movimentos diferentes no começo. Deixe o movimento que sobrou em terceiro e o comando de repetir no fim.',
+        'Coloque os três movimentos na ordem que você quiser e deixe o comando de repetir no fim.',
       )
     case 2:
       if (!j)
@@ -139,23 +144,23 @@ function interaction(i: number, j: number, row: string[], event: Festa) {
           'A bola está dentro da caixa. Qual frase nega “A caixa está vazia” e indica o valor correto?',
         )
       return choice(
-        'no-yes',
+        'yes-no',
         {
           'yes-no': 'Verdadeiro e falso',
           'no-yes': 'Falso e verdadeiro',
           'yes-yes': 'As duas verdadeiras',
           'no-no': 'As duas falsas',
         },
-        'Depois de guardar a bola, avalie na ordem “A caixa está vazia” e “A caixa não está vazia”.',
+        'A caixa tinha 2 bolas e entrou mais uma. Avalie na ordem “Há 3 bolas na caixa” e “Não há 3 bolas na caixa”.',
       )
     case 3:
       if (!j) return choice('key', { mic: words.mic, key: words.key })
       if (j === 1)
         return choice('mic-out', {
-          'key-out': 'Teclado e alto-falante',
+          'key-out': 'Teclado musical e alto-falante',
           'mic-off': 'Microfone sem saída',
           'mic-out': 'Microfone e alto-falante',
-          'key-off': 'Teclado sem saída',
+          'key-off': 'Teclado musical sem saída',
         })
       return choice(
         'power',
@@ -190,11 +195,14 @@ function interaction(i: number, j: number, row: string[], event: Festa) {
       return choice(event, recados, 'Qual recado convida para a festa “' + festas[event] + '”?')
     case 5:
       if (!j) return choice('exit', { hide: words.hide, exit: words.exit, pass: words.pass })
-      if (j === 1) return choice('adult', { prize: words.prize, adult: words.adult })
-      return order(
-        { exit: words.exit, adult: words.adult },
-        { mode: 'exact', order: ['adult', 'exit'] },
-      )
+      if (j === 1)
+        return choice('adult', { prize: words.prize, half: words.half, adult: words.adult })
+      return choice('cup-edge-cable', {
+        cup: 'Só o copo de água',
+        'cup-edge-cable': 'O copo de água, o tablet na beirada e o fio rasgado',
+        'cup-edge-cover': 'O copo de água, o tablet na beirada e a capa',
+        'book-cover': 'O livro e a capa',
+      })
     default:
       throw Error('Missão desconhecida')
   }
@@ -209,8 +217,9 @@ const manifest = ActivityManifestSchema.parse({
     slug: key,
     title: 'Computação • Explorador • Intermediário',
     description:
-      'Estação dos Comandos para crianças de 7 e 8 anos. Seis missões sobre repetição, negação, entrada e saída, criação de convites e segurança digital.',
+      'Estação dos Comandos para crianças de 7 e 8 anos. Seis missões sobre repetição, negação, entrada e saída, criação de convites, senha e cuidado com o aparelho.',
     curriculumFramework: 'BNCC',
+    learner: libraryLearnerName(key),
   },
   activities: games.map((game, i) => {
     const [slug, primaryArea, goal] = temas[i]!

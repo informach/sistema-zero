@@ -6,13 +6,16 @@ import {
   faiscaGameDecides,
   faiscaGameHasCheckButton,
   faiscaPagina,
+  faltaNaDecisao,
   isFaiscaGameAnswered,
+  mesaDecisao,
   parseFaiscaGameState,
 } from '../src/activity-games'
 import {
   createFaiscaFinancasAvancadoManifest,
   DECISOES_FINANCEIRAS,
 } from '../src/activity-games/catalog-decisoes'
+import { enganoDaDecisao } from '../src/activity-games/decisoes-enganos'
 import { evaluateFaiscaGame } from '../src/activity-games/evaluate'
 import {
   ActivityInteractionDefinitionSchema,
@@ -106,6 +109,14 @@ test('as 51 rodadas validam no servidor, sem gabarito no conteúdo infantil', ()
       const play = { ...start.play, moves }
       const waiting = { ...start, play }
       expect(isFaiscaGameAnswered(config, waiting)).toBe(false)
+      // O botão ligado diz o que falta na mesa, em cada passo, e cala quando ela está pronta.
+      for (const [i] of moves.entries()) {
+        const { counts } = mesaDecisao(scene, moves.slice(0, i))
+        expect(faltaNaDecisao(scene, counts)).toMatch(
+          /^(Falta|Tem|Passou|Não ficou|Sobrou)[^{}]+\.$/,
+        )
+      }
+      expect(faltaNaDecisao(scene, mesaDecisao(scene, moves).counts)).toBeNull()
       expect(() =>
         parseFaiscaGameState(config, { ...start, play: { ...play, moves: [], answer: 0 } }),
       ).toThrow()
@@ -122,9 +133,16 @@ test('as 51 rodadas validam no servidor, sem gabarito no conteúdo infantil', ()
         expect(faiscaGameDecides(config, start, end)).toBe(false)
         const res = evaluateFaiscaGame(config, solution, end)
         expect(res.result).toBe(solution.accepted.includes(answer) ? 'passed' : 'not_yet')
-        expect(res.feedback).toBe(
-          solution.accepted.includes(answer) ? solution.explanation : solution.hint,
-        )
+        // Certa: a conta. Errada: o engano daquela resposta, que não é a dica nem a explicação.
+        const engano = enganoDaDecisao(config, answer)
+        if (solution.accepted.includes(answer)) {
+          expect(engano).toBeNull()
+          expect(res.feedback).toBe(solution.explanation)
+        } else {
+          if (!engano) throw Error(`Faltou o engano: ${config.game}.${config.round} ${answer}`)
+          expect(res.feedback).toBe(engano)
+          expect([solution.hint, solution.explanation]).not.toContain(engano)
+        }
       }
     }
   }

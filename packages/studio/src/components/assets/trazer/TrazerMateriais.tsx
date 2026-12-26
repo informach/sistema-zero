@@ -1,6 +1,8 @@
-import { type JSX, type KeyboardEvent, useId, useMemo, useRef, useState } from 'react'
+import { Desenho, usePecasDoKids } from '@sistemazero/ui/kids'
+import { Check, Copy, Download, Lock } from 'lucide-react'
+import { type JSX, type KeyboardEvent, useMemo, useRef, useState } from 'react'
 import { PROJECT_ASSET_LIMITS, type ProjectAsset, projectAssetBudgetChars } from '#core'
-import { Button, Modal } from '#ui'
+import { Button, Modal, PeDaJanela } from '#ui'
 import { personalIdOf } from '../../../asset-library/personalSync'
 import { useT } from '../../../studio/i18n'
 import type { StudioMoldaCreationSummary } from '../../../studio/molda-library'
@@ -10,8 +12,9 @@ import { creation3DNoteKey, creationBlockedFor3D } from '../has3DConsumer'
 import { useMoldaImporter } from '../importers/useMoldaImporter'
 import { usePintaImporter } from '../importers/usePintaImporter'
 import { useTeamImporter } from '../importers/useTeamImporter'
+import { EstadoDaGaleria, textosDaGaleria } from '../pecasDaGaleria'
 import { teamArtNeeds3D } from '../TeamImportDialog'
-import { Miniatura, SeloDoItem, tipoComDetalhe } from './TrazerPecas'
+import { BarraDoTrazer, FiltroDeTipo, Miniatura, SeloDoItem, tipoComDetalhe } from './TrazerPecas'
 import {
   bytesDoDataUrl,
   combinaComABusca,
@@ -111,9 +114,11 @@ export default function TrazerMateriais({
     () => [...itensPorFonte.pinta, ...itensPorFonte.molda, ...itensPorFonte.equipe],
     [itensPorFonte],
   )
+  const galeria = fonte === 'molda' ? molda : fonte === 'equipe' ? equipe : pinta
   const fase = (f: TrazerFonte) =>
     f === 'pinta' ? pinta.load.phase : f === 'molda' ? molda.load.phase : equipe.load.phase
 
+  const kids = usePecasDoKids()
   const [busca, setBusca] = useState('')
   const [ordem, setOrdem] = useState<TrazerOrdem>('novos')
   const [vista, setVista] = useState<TrazerVista>('grade')
@@ -127,7 +132,6 @@ export default function TrazerMateriais({
   const [copiado, setCopiado] = useState(false)
   const [agora] = useState(() => Date.now())
   const buscaRef = useRef<HTMLInputElement>(null)
-  const ordemId = useId()
 
   const daFonte = itensPorFonte[fonte]
   const tiposDaFonte: readonly TrazerTipo[] =
@@ -356,26 +360,33 @@ export default function TrazerMateriais({
                   : t('trazerMateriais.marcados.misturar'))}
             </p>
           </div>
-          <Button
-            variant="ghost"
-            size="sm"
-            disabled={marcados.size === 0 || !!trazendo}
-            onClick={() => setMarcados(new Set())}
-          >
-            {t('trazerMateriais.desmarcar')}
-          </Button>
-          <Button
-            variant="primary"
-            size="sm"
-            disabled={marcados.size === 0 || !!trazendo}
-            onClick={() => void trazerMarcados()}
-          >
-            {marcados.size === 0
-              ? t('trazerMateriais.trazer')
-              : marcados.size === 1
-                ? t('trazerMateriais.trazer.um')
-                : t('trazerMateriais.trazer.n', { n: marcados.size })}
-          </Button>
+          <PeDaJanela
+            outra={
+              <Button
+                variant="ghost"
+                size="sm"
+                disabled={marcados.size === 0 || !!trazendo}
+                onClick={() => setMarcados(new Set())}
+              >
+                {t('trazerMateriais.desmarcar')}
+              </Button>
+            }
+            principal={
+              <Button
+                variant="primary"
+                size="sm"
+                icone={Download}
+                disabled={marcados.size === 0 || !!trazendo}
+                onClick={() => void trazerMarcados()}
+              >
+                {marcados.size === 0
+                  ? t('trazerMateriais.trazer')
+                  : marcados.size === 1
+                    ? t('trazerMateriais.trazer.um')
+                    : t('trazerMateriais.trazer.n', { n: marcados.size })}
+              </Button>
+            }
+          />
         </>
       )}
     </div>
@@ -388,6 +399,7 @@ export default function TrazerMateriais({
       title={t('trazerMateriais.titulo')}
       // O `!` vence o `max-w-[640px]` da base do Modal (o `cn` só junta as classes).
       className="sz-trazer-m__janela w-[1240px] max-w-[96vw]!"
+      kids={{ largura: 'inteira' }}
       footer={barra}
     >
       {/* biome-ignore lint/a11y/noStaticElementInteractions: os atalhos valem na janela inteira. */}
@@ -396,7 +408,7 @@ export default function TrazerMateriais({
           <div
             role="tablist"
             aria-label={t('trazerMateriais.fontes')}
-            className="sz-trazer-m__fontes"
+            className={kids ? 'kz-abas' : 'sz-trazer-m__fontes'}
           >
             {fontes.map((f) => (
               <button
@@ -405,7 +417,7 @@ export default function TrazerMateriais({
                 role="tab"
                 aria-selected={fonte === f}
                 onClick={() => trocarFonte(f)}
-                className="sz-trazer-m__fonte"
+                className={kids ? undefined : 'sz-trazer-m__fonte'}
               >
                 {t(`trazerMateriais.fonte.${f}`)}
                 {fase(f) === 'ready' ? ` · ${itensPorFonte[f].length}` : ''}
@@ -423,29 +435,15 @@ export default function TrazerMateriais({
         <div className="sz-trazer-m__corpo" role="tabpanel">
           <aside className="sz-trazer-m__filtros">
             <p className="sz-trazer-m__filtro-titulo">{t('trazerMateriais.filtro.tipo')}</p>
-            <fieldset className="sz-trazer__grupo">
-              <legend className="sr-only">{t('trazerMateriais.filtro.tipo')}</legend>
-              <button
-                type="button"
-                aria-pressed={tipo === null}
-                onClick={() => setTipo(null)}
-                className="sz-trazer-m__filtro"
-              >
-                {t('trazer.todos')} <span className="sz-trazer__numero">{daFonte.length}</span>
-              </button>
-              {tiposDaFonte.map((cada) => (
-                <button
-                  key={cada}
-                  type="button"
-                  aria-pressed={tipo === cada}
-                  onClick={() => setTipo(tipo === cada ? null : cada)}
-                  className="sz-trazer-m__filtro"
-                >
-                  {t(`trazer.tipos.${cada}`)}{' '}
-                  <span className="sz-trazer__numero">{contagens.get(cada) ?? 0}</span>
-                </button>
-              ))}
-            </fieldset>
+            <FiltroDeTipo
+              emColuna
+              legenda={t('trazerMateriais.filtro.tipo')}
+              tipos={tiposDaFonte}
+              total={daFonte.length}
+              contagens={contagens}
+              tipo={tipo}
+              onTipo={setTipo}
+            />
             <p className="sz-trazer-m__filtro-titulo">{t('trazerMateriais.filtro.uso')}</p>
             <fieldset className="sz-trazer__grupo">
               <legend className="sr-only">{t('trazerMateriais.filtro.uso')}</legend>
@@ -482,105 +480,38 @@ export default function TrazerMateriais({
           </aside>
 
           <div className="sz-trazer-m__principal">
-            <div className="sz-trazer__barra">
-              <input
-                ref={buscaRef}
-                type="search"
-                name="trazer-materiais-busca"
-                autoComplete="off"
-                value={busca}
-                onChange={(e) => setBusca(e.currentTarget.value)}
-                aria-label={t(`trazerMateriais.busca.${fonte}`)}
-                placeholder={`${t(`trazerMateriais.busca.${fonte}`)}  ( / )`}
-                className="sz-trazer__busca"
-              />
-              <label htmlFor={ordemId} className="sz-trazer__rotulo">
-                {t('trazer.ordem')}
-              </label>
-              <select
-                id={ordemId}
-                value={ordem}
-                onChange={(e) => setOrdem(e.currentTarget.value as TrazerOrdem)}
-                className="sz-trazer__ordem"
-              >
-                <option value="novos">{t('trazer.ordem.novos')}</option>
-                <option value="antigos">{t('trazer.ordem.antigos')}</option>
-                <option value="nome">{t('trazer.ordem.nome')}</option>
-              </select>
-              <fieldset className="sz-trazer__grupo sz-trazer__vistas">
-                <legend className="sr-only">{t('trazer.vista')}</legend>
-                {(['grade', 'lista'] as const).map((v) => (
-                  <button
-                    key={v}
-                    type="button"
-                    aria-pressed={vista === v}
-                    onClick={() => setVista(v)}
-                    className="sz-trazer__vista"
-                  >
-                    {t(`trazerMateriais.vista.${v}`)}
-                    {v === 'grade' ? (
-                      // Some quando a janela estreita tira colunas (o número deixaria de valer).
-                      <span className="sz-trazer-m__por-linha">
-                        {' · '}
-                        {t('trazerMateriais.vista.porLinha')}
-                      </span>
-                    ) : null}
-                  </button>
-                ))}
-              </fieldset>
-            </div>
+            <BarraDoTrazer
+              nome="trazer-materiais-busca"
+              rotulo={t(`trazerMateriais.busca.${fonte}`)}
+              atalho="/"
+              caixa={buscaRef}
+              busca={busca}
+              onBusca={setBusca}
+              ordem={ordem}
+              onOrdem={setOrdem}
+              vista={vista}
+              onVista={setVista}
+              nomeDaVista={(v) => (
+                <>
+                  {t(`trazerMateriais.vista.${v}`)}
+                  {v === 'grade' ? (
+                    // Some quando a janela estreita tira colunas (o número deixaria de valer).
+                    <span className="sz-trazer-m__por-linha">
+                      {' · '}
+                      {t('trazerMateriais.vista.porLinha')}
+                    </span>
+                  ) : null}
+                </>
+              )}
+            />
 
-            {fase(fonte) === 'loading' ? (
-              <p role="status" className="text-sm text-sz-fg-soft">
-                {t(
-                  fonte === 'molda'
-                    ? 'moldaImport.loading'
-                    : fonte === 'equipe'
-                      ? 'teamImport.loading'
-                      : 'pintaImport.loading',
-                )}
-              </p>
-            ) : null}
-            {fase(fonte) === 'error' ? (
-              <div role="alert" className="flex flex-wrap items-center gap-2">
-                <p className="text-sm text-sz-fg-soft">
-                  {t(
-                    fonte === 'molda'
-                      ? 'moldaImport.loadError'
-                      : fonte === 'equipe'
-                        ? 'teamImport.loadError'
-                        : 'pintaImport.loadError',
-                  )}
-                </p>
-                <Button
-                  variant="subtle"
-                  size="sm"
-                  onClick={
-                    fonte === 'molda'
-                      ? molda.reload
-                      : fonte === 'equipe'
-                        ? equipe.reload
-                        : pinta.reload
-                  }
-                >
-                  {t('pintaImport.retry')}
-                </Button>
-              </div>
-            ) : null}
-            {fase(fonte) === 'ready' && daFonte.length === 0 ? (
-              <p className="text-sm text-sz-fg-soft">
-                {t(
-                  fonte === 'molda'
-                    ? 'moldaImport.empty'
-                    : fonte === 'equipe'
-                      ? 'teamImport.empty'
-                      : 'pintaImport.empty',
-                )}
-              </p>
-            ) : null}
-            {fase(fonte) === 'ready' && daFonte.length > 0 && visiveis.length === 0 ? (
-              <p className="text-sm text-sz-fg-soft">{t('pintaImport.noResults')}</p>
-            ) : null}
+            <EstadoDaGaleria
+              fase={fase(fonte)}
+              quantos={daFonte.length}
+              visiveis={visiveis.length}
+              textos={textosDaGaleria(t, fonte === 'equipe' ? 'teamImport' : `${fonte}Import`)}
+              onRetry={galeria.reload}
+            />
 
             {visiveis.length > 0 ? (
               <ul
@@ -620,7 +551,15 @@ export default function TrazerMateriais({
                         data-marcado={marcado ? '' : undefined}
                       >
                         <span aria-hidden="true" className="sz-trazer-m__caixa">
-                          {bloqueio ? '🔒' : marcado ? '✓' : ''}
+                          {kids ? (
+                            bloqueio || marcado ? (
+                              <Desenho icone={bloqueio ? Lock : Check} />
+                            ) : null
+                          ) : bloqueio ? (
+                            '🔒'
+                          ) : marcado ? (
+                            '✓'
+                          ) : null}
                         </span>
                         <Miniatura item={item} />
                         <code className="sz-trazer__nome" title={nomeNoProjeto(item)}>
@@ -660,6 +599,7 @@ export default function TrazerMateriais({
                 <Button
                   variant="subtle"
                   size="sm"
+                  icone={Copy}
                   aria-label={t('trazerMateriais.copiarNome', { nome: nomeNoProjeto(focado) })}
                   onClick={() => copiar(nomeNoProjeto(focado))}
                 >

@@ -39,84 +39,6 @@ main
     background: var(--fx-cor, var(--sz-action));
     box-shadow: 0 8px 0 var(--fx-degrau, var(--sz-action-step));
   }
-  .fx-hero-arte {
-    position: absolute;
-    inset: 0;
-    line-height: 0;
-  }
-  .fx-hero-arte > svg,
-  .fx-hero-arte > img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-  }
-  .fx-hero :where(h1, h2).fx-sombra {
-    text-shadow: 0 3px 0 rgb(0 0 0 / 0.18);
-  }
-
-  /* As estrelas acesas (amarelo da marca com o degrau âmbar) e as apagadas. */
-  .fx-estrela {
-    color: #c9d3e3;
-  }
-  .fx-estrela[data-acesa="true"] {
-    color: var(--sz-yellow);
-    filter: drop-shadow(0 2px 0 #b98100);
-  }
-  /* A estrela que ainda dá para ganhar (Início, 15/12/2026): miolo claro e contorno dourado
-     tracejado, para não ler como "errou". */
-  [data-para-ganhar] > .fx-estrela:not([data-acesa="true"]) {
-    color: #fff7dc;
-    stroke: #b98100;
-    stroke-width: 1.75;
-    stroke-dasharray: 3 2.5;
-  }
-
-  /* Menu da Faísca: ladrilho colorido atrás do ícone, item mais alto. */
-  .fx-menu-item {
-    display: flex;
-    min-height: 4.25rem;
-    align-items: center;
-    gap: 1rem;
-    border-radius: 1.25rem;
-    padding: 0.5rem 0.75rem;
-    font-weight: 800;
-    font-size: 1.25rem;
-    color: var(--menu-texto);
-  }
-  .fx-menu-item:hover {
-    background: var(--menu-vidro);
-    color: #fff;
-  }
-  .fx-menu-item[aria-current="page"] {
-    background: var(--menu-2);
-    color: #fff;
-    box-shadow: inset 0 0 0 3px var(--sz-action-light);
-  }
-  .fx-ladrilho {
-    display: grid;
-    flex: none;
-    place-items: center;
-    width: 3.25rem;
-    height: 3.25rem;
-    border-radius: 1rem;
-    color: #fff;
-    background: var(--fx-cor);
-    box-shadow: inset 0 -4px 0 rgb(0 0 0 / 0.18);
-  }
-
-  /* Explorador: o menu tem cinco itens e os Recados no rodapé, então tudo é um passo menor. */
-  .fx-menu-item--ex {
-    min-height: 3.75rem;
-    gap: 0.875rem;
-    border-radius: 1.125rem;
-    font-size: 1.1875rem;
-  }
-  .fx-ladrilho--ex {
-    width: 2.75rem;
-    height: 2.75rem;
-    border-radius: 0.875rem;
-  }
   .fx-botao--ex {
     min-height: 3.625rem;
     padding: 0 1.625rem;
@@ -129,27 +51,6 @@ main
     border-radius: 1.375rem;
     font-size: 1.5rem;
   }
-
-  /*
-   * Construtor (proposta visual de 11/12/2026): o menu tem grupos abertos com filhos, então os
-   * itens são mais um passo menores; o grupo de que a criança está dentro fica marcado.
-   */
-  .fx-menu-item--co {
-    min-height: 3.125rem;
-    gap: 0.75rem;
-    border-radius: 1rem;
-    padding: 0.375rem 0.625rem;
-    font-size: 1.0625rem;
-  }
-  .fx-menu-item--co[data-dentro="true"] {
-    color: #fff;
-  }
-  .fx-ladrilho--co {
-    width: 2.375rem;
-    height: 2.375rem;
-    border-radius: 0.75rem;
-    box-shadow: inset 0 -3px 0 rgb(0 0 0 / 0.18);
-  }
   .fx-botao--co {
     min-height: 3.25rem;
     padding: 0 1.375rem;
@@ -161,28 +62,6 @@ main
     padding: 0 2rem;
     border-radius: 1.25rem;
     font-size: 1.3125rem;
-  }
-
-  /*
-   * Inventor (proposta visual de 11/12/2026): o menu tem também Oficinas e Ranking, então é o mais
-   * denso das quatro faixas. O roxo da faixa (`#6b3fd1`, a cor padrão do Inventor no core) marca o
-   * que é da investigação: o diário, a hipótese, a Ponte.
-   */
-  .fx-menu-item--in {
-    min-height: 3rem;
-    gap: 0.75rem;
-    border-radius: 0.875rem;
-    padding: 0.3125rem 0.625rem;
-    font-size: 1rem;
-  }
-  .fx-menu-item--in[data-dentro="true"] {
-    color: #fff;
-  }
-  .fx-ladrilho--in {
-    width: 2.25rem;
-    height: 2.25rem;
-    border-radius: 0.6875rem;
-    box-shadow: inset 0 -3px 0 rgb(0 0 0 / 0.18);
   }
   .fx-botao--in {
     min-height: 3.125rem;
@@ -232,31 +111,6 @@ main
       0 3px 0 2px color-mix(in oklab, var(--sz-action) 55%, black);
   }
 
-  /* O que veio do Zappy: borda tracejada roxa e o selo "Zappy". */
-  .fx-ia {
-    border: 2px dashed #8b5cf6;
-    border-radius: 1rem;
-    background: color-mix(in oklab, #8b5cf6 8%, white);
-  }
-
-  /* Barra de progresso com relevo (missões, aula). */
-  .fx-barra {
-    display: flex;
-    height: 1rem;
-    overflow: hidden;
-    border-radius: 999px;
-    background: #dde5f0;
-  }
-  .fx-barra > i {
-    display: block;
-    height: 100%;
-    border-radius: 999px;
-    background: var(--fx-cor, var(--sz-green));
-    box-shadow:
-      inset 0 -4px 0 rgb(0 0 0 / 0.12),
-      inset 0 4px 0 rgb(255 255 255 / 0.3);
-  }
-
   /* Um passo do plano (aula, Pensa): feito, agora e depois. */
   .fx-passo {
     display: flex;
@@ -303,7 +157,7 @@ main
    rodadas ou o fim de um jogo estão abertos (`FaiscaTelaDeJogo` marca o <html>), o menu do Kids
    sai: a barra da esquerda, a de cima e a de abas do celular. O aviso de tempo de uso, as festas
    e a faixa do suporte ficam fora da linha do menu e continuam aparecendo. Fora de camada, para
-   vencer as utilitárias do `<main>` (o `pb-24` da barra de abas).
+   vencer as utilitárias do `<main>` (a reserva da barra do celular).
    ============================================================ */
 html[data-faisca-tela-cheia] .kids-shell-row > :not(:has(> main)),
 html[data-faisca-tela-cheia] .kids-shell-row > :has(> main) > :not(main) {

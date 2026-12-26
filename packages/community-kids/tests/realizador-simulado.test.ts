@@ -11,19 +11,14 @@ import {
   tentativaDoSimulado,
 } from '../../member-shell/tests/support/simulado-falso'
 import { ehSimuladoDoArquiteto } from '../src/components/kids/arquiteto/simulado'
-import {
-  isRealizadorBasicLibrary,
-  TOTAL_ATIVIDADES_DO_REALIZADOR,
-} from '../src/components/kids/construtor/matematica/catalogo-realizador'
 import realizador from '../src/components/kids/construtor/matematica/realizador-basico.json'
-import { constructorLevel } from '../src/components/kids/construtor/matematica/tentativas'
 import {
   ehProvaIntermediaria,
   PROVAS_DO_REALIZADOR as PROVAS,
 } from '../src/components/kids/realizador/provas'
 import { ehSimuladoDoRealizador } from '../src/components/kids/realizador/simulado'
 import { ehSimuladoDoVisionario } from '../src/components/kids/visionario/simulado'
-import { fichaDaProvaDoRealizador, jogosDoRealizadorBasico } from '../src/lib/simulado-treino'
+import { fichaDaProvaDoRealizador, jogosDeMatematica } from '../src/lib/simulado-treino'
 
 const content = tentativaDoSimulado(simuladoDoRealizadorDeTeste()).view().content
 const doVisionario = tentativaDoSimulado(simuladoDoVisionarioDeTeste()).view().content
@@ -60,7 +55,7 @@ const item = (activityId: string, title: string, n: number) => ({
   levels: null,
 })
 
-/** As bibliotecas da pessoa, com o acervo paginado de 20 em 20 como o BFF. */
+/** As bibliotecas da pessoa, com o acervo paginado pelo `limit` do pedido, como o BFF. */
 function rede(acervos: Record<string, [string, string][]>) {
   const nomes = Object.keys(acervos)
   const urls: string[] = []
@@ -83,12 +78,14 @@ function rede(acervos: Record<string, [string, string][]>) {
     const match = /\/api\/bibliotecas\/acervo\/([^?]+)\?(.*)$/.exec(url)
     const i = nomes.findIndex((_, k) => uuid('9d', k + 1) === match?.[1])
     const todos = (acervos[nomes[i] ?? ''] ?? []).map(([id, t], k) => item(id, t, k + 1))
-    const depois = new URLSearchParams(match?.[2]).get('after')
+    const pedido = new URLSearchParams(match?.[2])
+    const depois = pedido.get('after')
+    const limite = Number(pedido.get('limit') ?? 20)
     const inicio = depois
       ? todos.findIndex((x) => x.activityId === (JSON.parse(depois) as { id: string }).id) + 1
       : 0
-    const parte = todos.slice(inicio, inicio + 20)
-    const fim = inicio + 20 >= todos.length
+    const parte = todos.slice(inicio, inicio + limite)
+    const fim = inicio + limite >= todos.length
     return Response.json({
       items: parte,
       nextCursor: fim
@@ -105,24 +102,17 @@ function rede(acervos: Record<string, [string, string][]>) {
   return { buscar, urls }
 }
 
-test('o catálogo leve reconhece o acervo do Básico do Realizador como o mapa (nível realizador-basico)', () => {
-  const itens = acervo.map(([id, t], k) => item(id, t, k + 1))
-  expect(TOTAL_ATIVIDADES_DO_REALIZADOR).toBe(acervo.length)
-  expect(isRealizadorBasicLibrary(itens)).toBe(true)
-  expect(constructorLevel(itens)).toBe('realizador-basico')
-  expect(isRealizadorBasicLibrary(itens.slice(1))).toBe(false)
-})
-
 test('Treinar: acha a biblioteca do Básico do Realizador e abre o mapa no jogo; sem ela, some', async () => {
   const { buscar } = rede({
     'Avaliação reservada · Prova intermediária · Realizador': [[uuid('9b', 999), 'Prova']],
     'Matemática · Realizador · Básico': acervo,
   })
-  const jogos = await jogosDoRealizadorBasico(buscar)
-  expect(Object.keys(jogos)).toHaveLength(25)
+  const jogos = await jogosDeMatematica('realizador', ['basico'], buscar)
+  // O jogo pelo número (a prova sem destino) e pela posição do jogo escrito na questão.
+  expect(Object.keys(jogos)).toHaveLength(50)
   expect(jogos[18]).toBe(`/bibliotecas/${uuid('9d', 2)}?jogo=18`)
   const incompleta = rede({ 'Matemática · Realizador · Básico': acervo.slice(0, 100) })
-  expect(await jogosDoRealizadorBasico(incompleta.buscar)).toEqual({})
+  expect(await jogosDeMatematica('realizador', ['basico'], incompleta.buscar)).toEqual({})
 })
 
 test('a ficha da prova pela biblioteca do mapa único; sem ela (ou a olímpica do Visionário), null', async () => {

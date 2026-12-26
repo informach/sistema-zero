@@ -1,6 +1,6 @@
 # Computação para adultos e EJA
 
-As 18 atividades têm três etapas. Organize uma ação, altere as entradas de uma simulação e use o resultado para tomar uma decisão em outro contexto. O mapa registra as etapas confirmadas pela plataforma. As notas pessoais ficam na aba e podem ser baixadas como texto.
+As 27 atividades têm três etapas. O Básico começa por seis atividades de entrada, para quem nunca estudou Computação: arquivos, ordem e repetição, um valor que o programa guarda, tabelas, achar um erro e golpes. Onze atividades usam a mesma sequência: organizar uma ação, alterar as entradas de uma simulação e tomar uma decisão. As outras têm um formato próprio do assunto, como filtrar uma tabela, escrever um rótulo, preencher um molde ou abrir a ficha de cada arquivo. O mapa registra as etapas confirmadas pela plataforma. As notas pessoais ficam na aba e podem ser baixadas como texto.
 
 | Nível | Contexto | Evidências |
 | --- | --- | --- |
@@ -12,6 +12,6 @@ A [matriz do curso](../../computacao/roteiros/BNCC.md) apresenta as 26 habilidad
 
 ## Conferência
 
-Na raiz, execute `bun docs/aulas-interativas/realizador/bibliotecas/computacao/gerar.ts`. O gerador usa o Biome instalado no repositório para formatar os três manifestos e os três mapas. A fonte de cada nível fica em `packages/community-kids/public/computacao-realizador`. Ao editar os roteiros, use `bunx biome format --write packages/community-kids/public/computacao-realizador/*/roteiro.json` na raiz. A validação usa o Core e a correção de tentativas. Rode `bun test ./tests/computacao-oficina-realizador.test.ts` em `packages/community-kids`.
+Na raiz, execute `bun docs/aulas-interativas/realizador/bibliotecas/computacao/gerar.ts`. O gerador usa o Biome instalado no repositório para formatar os três manifestos e os três mapas. A fonte de cada nível fica em `packages/community-kids/public/computacao-realizador`. As etapas em `telas` usam o motor comum `packages/community-kids/public/computacao-comum/rodadas.js`, e `mapa` diz a ordem dos cartões: as chaves das atividades antigas continuam no começo do manifesto. Ao editar os roteiros, use `bunx biome format --write packages/community-kids/public/computacao-realizador/*/roteiro.json` na raiz. A validação usa o Core e a correção de tentativas. Rode `bun test ./tests/computacao-oficina-realizador.test.ts` em `packages/community-kids`.
 
 Importe os três manifestos em ordem, preservando as chaves de atividade. Na trilha publicada, mantenha o curso primeiro e a avaliação final depois das bibliotecas.

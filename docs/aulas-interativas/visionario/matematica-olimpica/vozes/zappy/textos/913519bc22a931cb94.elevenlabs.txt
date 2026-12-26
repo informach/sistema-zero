@@ -1,0 +1,1 @@
+[engaging, conversational voice] Numa malha, vá de (0, 0) até (4, 2) andando só para a direita ou para cima. Quantos caminhos evitam o ponto (3, 1)?

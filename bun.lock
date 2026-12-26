@@ -1197,6 +1197,7 @@
       "dependencies": {
         "@sistemazero/core": "workspace:*",
         "@sistemazero/ui": "workspace:*",
+        "lucide-react": "^0.546.0",
       },
       "devDependencies": {
         "@happy-dom/global-registrator": "^20.10.2",
@@ -1293,6 +1294,7 @@
         "csso": "^5.0.5",
         "fflate": "^0.8.2",
         "idb-keyval": "^6.2.1",
+        "lucide-react": "^0.546.0",
         "monaco-editor": "^0.52.2",
         "parse5": "8.1.1",
         "react-resizable-panels": "^2.1.9",

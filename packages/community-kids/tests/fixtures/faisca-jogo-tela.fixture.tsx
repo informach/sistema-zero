@@ -1,7 +1,7 @@
 import { afterEach, expect, mock, test } from 'bun:test'
 import { FAISCA_BASICO_ACTIVITIES } from '@sistemazero/core/activity-games/catalog'
 import { ACTIVITY_INTERACTION_VERSION } from '@sistemazero/core/activity-interactions'
-import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
+import { cleanup, fireEvent, screen, waitFor, within } from '@testing-library/react'
 import { forwardRef, type ReactNode } from 'react'
 import { PLAYER_IDS, playerView } from './activity-player-view'
 
@@ -15,6 +15,7 @@ FAISCA_PACE.count = 5
 // rodada, a gaveta do adulto, o Sair que guarda e a tela de fim com a próxima parada.
 const pushes: string[] = []
 mock.module('next/navigation', () => ({
+  usePathname: () => '/bibliotecas',
   useRouter: () => ({ push: (url: string) => pushes.push(url), refresh() {} }),
 }))
 mock.module('next/link', () => ({
@@ -43,6 +44,8 @@ mock.module('@sistemazero/studio/player', () => ({
 mock.module('@sistemazero/studio/project-validation', () => ({
   sanitizeProjectForHost: (project: unknown) => project,
 }))
+const { renderNaFaixa } = await import('../support/plataforma')
+const render = renderNaFaixa('faisca')
 const { AttemptPlayer } = await import(
   '../../src/app/(app)/bibliotecas/tentativa/[attemptId]/attempt-player'
 )

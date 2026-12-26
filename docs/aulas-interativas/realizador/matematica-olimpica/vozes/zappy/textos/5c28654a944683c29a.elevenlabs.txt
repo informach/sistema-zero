@@ -1,0 +1,1 @@
+[engaging, conversational voice] Um programa começa com 200. Ele divide o número por 2 até ficar menor que 10. Quantas divisões ele faz?

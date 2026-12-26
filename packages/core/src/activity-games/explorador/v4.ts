@@ -2,9 +2,12 @@ import { z } from 'zod'
 import { card, cardSolution, type FaiscaCardOption } from '../comum'
 import {
   defineExplorador,
+  exploradorPrimeiroAPlaca,
+  xconcordaCom,
   xconcordou,
   xescolheuPorque,
   xexplanation,
+  xfalaCerta,
   xint,
   xnotYet,
   xok,
@@ -302,10 +305,10 @@ const piorcaso = defineExplorador(
         const espalha = piorcasoEspalha(config.caixas, config.quer)
         const summary = `Caixas ${play.caixas.join(', ')}.`
         if (play.veredito == null)
-          return xnotYet('Primeiro diga: vale sempre ou não vale?', 'Sem resposta à placa.')
+          return xnotYet(exploradorPrimeiroAPlaca(config.placa), 'Sem resposta à placa.')
         if (total < espalha)
           return play.veredito === 'certo'
-            ? xnotYet(solution.agree ?? 'Será? Teste no material.', 'Disse que vale sempre.')
+            ? xnotYet(solution.agree ?? 'Será? Teste no material.', 'Concordou com a placa.')
             : xnotYet(
                 `Use as ${espalha} bolinhas do monte, sem deixar ${config.quer} numa caixa.`,
                 summary,
@@ -559,10 +562,10 @@ const provar = defineExplorador(
         return xporqueAvalia(config, solution, play.porque, xok(solution.explanation, summary))
       }
       if (play.veredito == null)
-        return xnotYet('Primeiro diga: vale sempre ou não vale?', 'Sem resposta à placa.')
+        return xnotYet(exploradorPrimeiroAPlaca(config.placa), 'Sem resposta à placa.')
       if (!provarAchou(config, play)) {
         if (play.veredito === 'certo' && !(play.virados ?? []).length)
-          return xnotYet(solution.agree ?? 'Será? Teste no material.', 'Disse que vale sempre.')
+          return xnotYet(solution.agree ?? 'Será? Teste no material.', 'Concordou com a placa.')
         const forma = PROVAR_FORMA_NOME[config.regra?.forma ?? 'triangulo']
         return xnotYet(
           `Vire os cartões. Procure um ${forma.um} que não é ${config.regra?.listrado === false ? 'liso' : 'listrado'}.`,
@@ -776,10 +779,10 @@ const resto = defineExplorador(
         return xporqueAvalia(config, solution, play.porque, xok(solution.explanation, summary))
       }
       if (play.veredito == null)
-        return xnotYet('Primeiro diga: vale sempre ou não vale?', 'Sem resposta à placa.')
+        return xnotYet(exploradorPrimeiroAPlaca(config.placa), 'Sem resposta à placa.')
       if (!play.quinto)
         return play.veredito === 'certo'
-          ? xnotYet(solution.agree ?? 'Será? Teste no material.', 'Disse que vale sempre.', [
+          ? xnotYet(solution.agree ?? 'Será? Teste no material.', 'Concordou com a placa.', [
               'soltas',
             ])
           : xnotYet('As balas soltas dão para mais um prato?', 'Ainda não fez o prato.', ['soltas'])
@@ -874,6 +877,8 @@ const unidadeSolution = z
     whys: unidadeWhys.optional(),
     /** R2: o porquê de “Vale sempre” (a Debinha errou). */
     agree: xshortText.optional(),
+    /** A fala da placa é verdadeira. */
+    falaCerta: xfalaCerta,
     porque: xporqueSolucao.optional(),
     explanation: xexplanation,
     card: cardSolution.optional(),
@@ -989,10 +994,14 @@ const unidade = defineExplorador(
       if (config.stage === 'desenho') {
         const despejadas = play.despejadas ?? []
         if (play.veredito == null)
-          return xnotYet('Primeiro diga: vale sempre ou não vale?', 'Sem resposta à placa.')
+          return xnotYet(exploradorPrimeiroAPlaca(config.placa), 'Sem resposta à placa.')
         if (despejadas.length < (config.canecas ?? 0)) {
           if (play.veredito === 'certo' && !despejadas.length)
-            return xnotYet(solution.agree ?? 'Será? Teste no material.', 'Disse que vale sempre.')
+            return xconcordaCom(
+              solution,
+              solution.agree ?? 'Será? Teste no material.',
+              'Concordou com a placa.',
+            )
           return xnotYet(
             'Para comparar, meça as duas com o mesmo copinho.',
             `Despejou ${despejadas.length}.`,

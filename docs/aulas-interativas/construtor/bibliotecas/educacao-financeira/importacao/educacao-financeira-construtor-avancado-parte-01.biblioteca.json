@@ -8,7 +8,12 @@
     "slug": "educacao-financeira-construtor-avancado",
     "title": "Educação financeira • Construtor • Avançado",
     "description": "Autoria Sistema Zero. Preparação e retomadas com dificuldade relativa à faixa. Importação cria rascunhos; publicação é uma etapa distinta.",
-    "curriculumFramework": null
+    "curriculumFramework": null,
+    "learner": {
+      "title": "O Grande Projeto",
+      "invitation": "Dois planos, dois prazos e muitas pistas. Qual deles fica de pé?",
+      "label": "Educação financeira · 3 de 3"
+    }
   },
   "activities": [
     {

@@ -1,7 +1,7 @@
 /**
  * Slug seguro para nome de arquivo de download (ZIP). Tira acentos, espacos e
  * simbolos; cai em `projeto` quando sobra vazio. Mesma intencao do slug do
- * `ProjectCard.downloadAsJSON`, so que tambem normaliza acentos (Andre -> andre).
+ * `downloadProjectAsJSON`, so que tambem normaliza acentos (Andre -> andre).
  */
 export function sanitizeBaseFilename(name: string): string {
   const safe = name

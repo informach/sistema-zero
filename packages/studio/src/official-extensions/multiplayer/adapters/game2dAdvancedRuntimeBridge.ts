@@ -29,6 +29,11 @@ import {
   type Unsubscribe,
   validatePresentation,
 } from '../adapter-runtime-contract'
+import {
+  CAMPAIGN_STAGE_STRIDE,
+  campaignStageIndex,
+  campaignStageOfX,
+} from './game2dAdvancedCampaignIds'
 import type { Game2dControl, Game2dControlEvent } from './game2dRuntimeBridge'
 
 /** O recorte da API do runtime que a ponte usa. */
@@ -43,6 +48,7 @@ export type Game2dAdvancedBridgeApi = Pick<
   | 'setAngle'
   | 'drawText'
   | 'cameraShake'
+  | 'cameraFollow'
   | 'restartGame'
   | 'width'
   | 'height'
@@ -69,6 +75,18 @@ export interface Game2dAdvancedReplicaAppearance {
   readonly image?: string | null
   /** Campo de apresentação que, verdadeiro, esconde a réplica (ex.: `field.taken`). */
   readonly hiddenWhen?: string
+  /** Nunca desenhada: o chão e os espinhos da aventura são o cenário da fase (MP-35). */
+  readonly hidden?: boolean
+}
+
+/**
+ * A aventura na partida (MP-35, lote C), pela porta nativa do motor: as fases na ordem do
+ * projeto e a fase que a tela mostra. Com ela, a ponte põe cada réplica na fase dela (o kernel
+ * guarda as fases lado a lado) e esconde o que é de outra fase.
+ */
+export interface Game2dAdvancedCampaignView {
+  stages(): readonly Readonly<{ id: string; width: number; height: number }>[]
+  show(index: number): boolean
 }
 
 /** Como as teclas viram as ações de entrada das regras. */
@@ -127,6 +145,7 @@ export interface Game2dAdvancedBridgeOptions {
     stageSize(): Readonly<{ width: number; height: number }> | null
     render(draw: () => void, drawHud: () => void): Unsubscribe
   }
+  readonly campaign?: Game2dAdvancedCampaignView
 }
 
 /** O lado do anfitrião: a prévia passa a fábrica do projeto, para, reinicia ou descarta. */
@@ -141,6 +160,11 @@ export interface Game2dAdvancedRuntimeHost extends Game2dAdvancedRuntimeBridge {
   resume(): void
   /** Remove todas as réplicas e invalida os handles (troca de sala ou de adaptador). */
   clear(): void
+  /**
+   * A fase das regras do estado confirmado (antes de aplicar as réplicas dele). Numa fase da
+   * aventura, a tela mostra o cenário dela e a câmera segue o próprio herói.
+   */
+  campaignPhase(phaseId: string): void
   /** Descarte final: réplicas, ganchos, listeners e assinaturas. Idempotente. */
   dispose(): void
 }
@@ -152,6 +176,8 @@ interface Replica {
   kind: number
   /** A entidade é do jogador desta janela (catálogo `owned`). */
   owned: boolean
+  /** A última vista aplicada (a troca de fase põe de novo todas as réplicas). */
+  view: AuthorizedEntityView
 }
 
 const MOVE_KEYS: Readonly<Record<string, number>> = {
@@ -218,6 +244,11 @@ export function createGame2dAdvancedRuntimeBridge(
   /** Quantas vezes a fábrica embrulhada rodou (para saber se o restart já registrou os ganchos). */
   let factoryRuns = 0
   const readStage = options.presentation?.stageSize.bind(options.presentation)
+  const campaign = options.campaign
+  let campaignStages: readonly Readonly<{ id: string; width: number; height: number }>[] = []
+  /** A fase da aventura que a tela mostra (-1: a partida não está numa fase da aventura). */
+  let campaignIndex = -1
+  let followed: GameKitEntity | null = null
   const registerPresentation = options.presentation?.render.bind(options.presentation)
   let stopPresentation: Unsubscribe | null = null
 
@@ -311,16 +342,49 @@ export function createGame2dAdvancedRuntimeBridge(
     return (readStage ? readStage() : null) ?? { width: api.width(), height: api.height() }
   }
 
+  /**
+   * Na aventura: o canto do personagem em px da fase dele (x a partir do começo da fase, y para
+   * baixo a partir do topo), ou `null` quando ele está em outra fase que não a da tela.
+   */
+  function campaignPlace(
+    size: { w: number; h: number },
+    position: readonly [number, number, number],
+  ): { x: number; y: number } | null {
+    const index = campaignStageOfX(position[0])
+    const stage = campaignStages[index]
+    if (index !== campaignIndex || !stage) return null
+    const scale = descriptor.unitsPerKernelUnit
+    return {
+      x: (position[0] - index * CAMPAIGN_STAGE_STRIDE) * scale - size.w / 2,
+      y: (stage.height - position[1]) * scale - size.h / 2,
+    }
+  }
+
+  /** A câmera segue o próprio herói pela fase (o mundo é o tamanho da fase). */
+  function follow(replica: Replica) {
+    const stage = campaignStages[campaignIndex]
+    if (!stage || followed === replica.character) return
+    followed = replica.character
+    const scale = descriptor.unitsPerKernelUnit
+    api.cameraFollow(replica.character, stage.width * scale, stage.height * scale)
+  }
+
   function place(replica: Replica, view: AuthorizedEntityView) {
+    replica.view = view
     const appearance = options.appearance[replica.kind]
     const size = { w: replica.character.w, h: replica.character.h }
-    const { x, y } = game2dAdvancedPosition(descriptor, stageSize(), size, view.position)
-    api.placeCharacter(replica.character, x, y)
+    const inCampaign = campaign && campaignIndex >= 0
+    const spot = inCampaign
+      ? campaignPlace(size, view.position)
+      : game2dAdvancedPosition(descriptor, stageSize(), size, view.position)
+    if (spot) api.placeCharacter(replica.character, spot.x, spot.y)
     api.setAngle(replica.character, game2dAdvancedAngle(descriptor, view.rotation))
-    const hidden = appearance?.hiddenWhen
-      ? view.presentation[appearance.hiddenWhen] === true
-      : false
+    const hidden =
+      appearance?.hidden === true ||
+      (inCampaign && !spot) ||
+      (appearance?.hiddenWhen ? view.presentation[appearance.hiddenWhen] === true : false)
     api.setOpacity(replica.character, hidden ? 0 : 100)
+    if (inCampaign && spot && view.presentation.owned === true) follow(replica)
     replica.owned = view.presentation.owned === true
     if (appearance)
       replica.character.color =
@@ -331,7 +395,8 @@ export function createGame2dAdvancedRuntimeBridge(
 
   function drawReplicas() {
     if (disposed) return
-    for (const replica of replicas.values()) api.drawCharacter(replica.character)
+    for (const replica of replicas.values())
+      if (options.appearance[replica.kind]?.hidden !== true) api.drawCharacter(replica.character)
   }
   function drawHud() {
     if (disposed || !hudText) return
@@ -371,6 +436,7 @@ export function createGame2dAdvancedRuntimeBridge(
   function dropAll(keepHud: boolean) {
     replicas.clear()
     byEntity.clear()
+    followed = null
     if (!keepHud) hudText = ''
     generation++
   }
@@ -419,6 +485,7 @@ export function createGame2dAdvancedRuntimeBridge(
         character,
         kind,
         owned: presentation.owned === true,
+        view,
       }
       replicas.set(handle.localId, replica)
       byEntity.set(view.entityId, handle.localId)
@@ -504,6 +571,18 @@ export function createGame2dAdvancedRuntimeBridge(
           if (!disposed) registerHooks()
         }
       }
+    },
+    campaignPhase(phaseId) {
+      alive()
+      if (!campaign) return
+      const index = campaignStageIndex(phaseId)
+      if (index === campaignIndex) return
+      // As fases vêm do motor desta tela, na ordem em que o projeto as definiu (a mesma do
+      // compilador); a fase que a tela não conhece fica sem cenário e sem réplicas.
+      campaignStages = campaign.stages()
+      campaignIndex = index >= 0 && campaign.show(index) ? index : -1
+      followed = null
+      for (const replica of replicas.values()) place(replica, replica.view)
     },
     restart() {
       alive()

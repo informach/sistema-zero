@@ -3,7 +3,7 @@
 import { Button } from '@sistemazero/ui/button'
 import { Dialog } from '@sistemazero/ui/dialog'
 import { type ReactNode, useEffect, useState } from 'react'
-import { pageSessionId } from '../lib/session-fetch'
+import { type MotivoDaSessao, pageSessionId } from '../lib/session-fetch'
 
 export interface DocumentSessionBoundaryCopy {
   title: string
@@ -25,21 +25,26 @@ export function DocumentSessionBoundary({
   storageKey = 'sz:kids:session-change',
   janela,
 }: {
-  copy: DocumentSessionBoundaryCopy
   checkUrl: string
   storageKey?: string
-  /** A janela da faixa no lugar da de sempre; ela mesma leva de volta à entrada. */
-  janela?: ReactNode
-}) {
-  const [changed, setChanged] = useState(false)
+} & (
+  | { copy: DocumentSessionBoundaryCopy; janela?: undefined }
+  /** A janela do Kids no lugar da de sempre. Ela conta o motivo e leva de volta à entrada. */
+  | { copy?: undefined; janela: (motivo: MotivoDaSessao) => ReactNode }
+)) {
+  const [motivo, setMotivo] = useState<MotivoDaSessao | null>(null)
   useEffect(() => {
     // Captura a identidade antes de qualquer troca de perfil neste navegador.
     const original = pageSessionId()
     let disposed = false
     let checking = false
-    const changed = () => setChanged(true)
+    // Outra pessoa entrou vale mais que "passou do tempo": é o que impede guardar no nome errado.
+    const cobrir = (novo: MotivoDaSessao) =>
+      setMotivo((antes) => (antes === 'mudou' ? antes : novo))
+    const changed = (event: Event) =>
+      cobrir((event as CustomEvent<{ motivo?: MotivoDaSessao } | null>).detail?.motivo ?? 'mudou')
     const onStorage = (event: StorageEvent) => {
-      if (event.key === storageKey) setChanged(true)
+      if (event.key === storageKey) cobrir('mudou')
     }
     const check = async () => {
       if (document.visibilityState === 'hidden' || checking) return
@@ -51,7 +56,8 @@ export function DocumentSessionBoundary({
         })
         if (!response.ok) return
         const current: { sessionId?: string | null } = await response.json()
-        if (!disposed && current.sessionId !== original) setChanged(true)
+        if (disposed || current.sessionId === original) return
+        cobrir(current.sessionId ? 'mudou' : 'entrar')
       } catch {
         /* Rede fora não significa troca de perfil. */
       } finally {
@@ -75,13 +81,13 @@ export function DocumentSessionBoundary({
       window.clearInterval(timer)
     }
   }, [checkUrl, storageKey])
-  if (janela) return changed ? janela : null
+  if (janela) return motivo ? janela(motivo) : null
   // Fechar (o X, o Esc ou o fundo) também revalida: continuar nesta página salvaria em nome
   // de quem não está mais aqui. Não há "fechar e seguir" — só o caminho de volta.
   const reopen = () => window.location.assign(copy.href)
   return (
     <Dialog
-      open={changed}
+      open={motivo !== null}
       onClose={reopen}
       closeLabel="Fechar e abrir de novo"
       title={copy.title}

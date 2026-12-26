@@ -97,11 +97,11 @@ test('o aviso cabe no celular', async ({ page }, info) => {
   await expect(card).toBeInViewport({ ratio: 1 })
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
   await page.screenshot({ path: info.outputPath('aviso-390.png'), fullPage: true })
-  // O percentual assistido acrescenta outra linha: Ouvir e Ver o vídeo continuam alcançáveis.
+  // A barra do vídeo acrescenta outra linha: Ouvir e Ver o vídeo continuam alcançáveis.
   await play(page)
   await expect.poll(() => videoTime(page)).toBeGreaterThan(0.5)
   await page.locator('video').evaluate((video: HTMLVideoElement) => video.pause())
-  await expect(page.getByText(/Você já viu \d+% do vídeo/)).toBeVisible()
+  await expect(card.getByRole('progressbar', { name: 'Quanto do vídeo você já viu' })).toBeVisible()
   // O aviso precisa caber na altura reservada no fluxo, inclusive depois de mostrar progresso.
   // Se transbordar, o fim da página pode deixar a ação de vídeo sob o rodapé fixo.
   const bounds = await page.locator('.sz-lesson-video-gate-host').evaluate((host) => ({

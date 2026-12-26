@@ -12,7 +12,7 @@ import {
 // com a prova da sessão. A regra real da aula decide: com o quiz por fazer, "Concluir aula" fica
 // travado e o rodapé diz o que falta. "Chamar a professora" manda o recado da atividade.
 // A aula não tem partes de autor: o player comum monta duas, o texto e "Faça o quiz", e o quiz abre
-// pela apresentação ("Hora do desafio!" e "Começar!"), como no Kids de casa.
+// pela apresentação ("Hora do desafio!" e "Começar"), como no Kids de casa.
 await runSchoolTabletBrowser(
   { artifacts: 'escola-c2-aula', overrides: () => null },
   async ({ page, origin, artifacts, assertFonts, posts }) => {
@@ -22,7 +22,7 @@ await runSchoolTabletBrowser(
     await page.getByText('Hora do desafio!').waitFor()
     assert.equal(await page.getByRole('button', { name: 'Concluir aula' }).isDisabled(), true)
     await page.getByText('Passe no quiz da aula para concluir').first().waitFor()
-    await page.getByRole('button', { name: 'Começar!' }).click()
+    await page.getByRole('button', { name: 'Começar' }).click()
     await page.getByText('Quando o farol acende?').waitFor()
     const navigation = posts.find(
       (p) =>

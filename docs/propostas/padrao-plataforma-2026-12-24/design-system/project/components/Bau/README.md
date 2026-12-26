@@ -4,7 +4,7 @@ Guarda o prêmio e abre quando a unidade termina.
 
 ## Quando usar
 
-- **Usar:** No fim de cada unidade da trilha e de cada módulo do curso.
+- **Usar:** No fim de cada unidade da trilha. O curso não tem baú: o prêmio dos módulos sai no da unidade.
 - **Não usar:** Para prêmio de missão ou de jogo.
 
 ## Como é
@@ -19,5 +19,5 @@ O tamanho. A abertura é a animação do ediSVG nas sete faixas.
 
 ## No código
 
-- **Parte de:** `track-chest.tsx`, `chest-icon.tsx` e as artes `chest` e `chestOpen` de `packages/edisvg`
+- **Peça:** `BauDaUnidade`, em `packages/community-kids/src/components/kids/trilha/bau.tsx`, com o `ArteDoBau`. As janelas estão em `moldura/janelas-do-bau.tsx`
 - **Substitui:** O baú antigo em Rive e a caixa cinza do Realizador

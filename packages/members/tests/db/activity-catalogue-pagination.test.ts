@@ -324,6 +324,20 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       expect(
         (await h.call(h.studentHeaders(kid), 'GET', '/members/activity-libraries?limit=21')).status,
       ).toBe(400)
+      // As atividades de uma biblioteca vêm até 100 por vez: o mapa espera o acervo inteiro.
+      for (const [limit, status] of [
+        [100, 200],
+        [101, 400],
+      ])
+        expect(
+          (
+            await h.call(
+              h.studentHeaders(kid),
+              'GET',
+              `/members/activity-libraries/${hostLibrary}/activities?limit=${limit}`,
+            )
+          ).status,
+        ).toBe(status!)
       h.state.authDown = true
       try {
         expect(

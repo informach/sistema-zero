@@ -13,8 +13,9 @@ export const OBMEP_2_FASE_2: ProvaDoArquiteto = {
   questoes: [
     {
       tipo: 'itens',
-      tema: 'Dois descontos seguidos não se somam',
+      tema: 'Dois descontos seguidos',
       aula: 11,
+      treino: { nivel: 'intermediario', jogo: 12, caso: 'porcentagem-n2-2#8' },
       enunciado:
         'Uma bicicleta custa 200 reais. A loja dá 20% de desconto e, para quem paga à vista, mais 10% de desconto sobre o novo preço.',
       figura: {
@@ -114,8 +115,9 @@ export const OBMEP_2_FASE_2: ProvaDoArquiteto = {
     },
     {
       tipo: 'itens',
-      tema: 'Dois tipos de ingresso: o sistema e a conta que não fecha',
+      tema: 'Dois tipos de ingresso',
       aula: 28,
+      treino: { nivel: 'intermediario', jogo: 16, caso: 'equacoes-recuperacao-2#2' },
       enunciado:
         'No teatro, a inteira custa 30 reais e a meia, 15 reais. Toda sessão lota: são vendidos sempre 50 ingressos.',
       figura: {
@@ -216,8 +218,9 @@ export const OBMEP_2_FASE_2: ProvaDoArquiteto = {
     },
     {
       tipo: 'itens',
-      tema: 'Apertos de mão: a regra e o número que nunca aparece',
+      tema: 'Apertos de mão',
       aula: 3,
+      treino: { nivel: 'intermediario', jogo: 2, caso: 'contagem-casos-4#1' },
       enunciado:
         'Numa festa, cada pessoa aperta a mão de todas as outras uma vez. Cada linha da figura é um aperto de mão.',
       figura: {
@@ -319,8 +322,9 @@ export const OBMEP_2_FASE_2: ProvaDoArquiteto = {
     },
     {
       tipo: 'itens',
-      tema: 'Ampliar uma figura: o contorno e a área crescem diferente',
+      tema: 'Contorno e área na ampliação',
       aula: 15,
+      treino: { nivel: 'avancado', jogo: 23, caso: 'mo.arquiteto.proporcao.advanced.1' },
       enunciado:
         'A planta de uma sala é um retângulo de 4 cm por 3 cm. O arquiteto amplia o desenho: cada medida fica 3 vezes maior.',
       figura: {
@@ -417,8 +421,9 @@ export const OBMEP_2_FASE_2: ProvaDoArquiteto = {
     },
     {
       tipo: 'itens',
-      tema: 'Pitágoras em escada: a diagonal da caixa e a rota pelas paredes',
+      tema: 'Diagonal da caixa e rota pelas paredes',
       aula: 16,
+      treino: { nivel: 'intermediario', jogo: 22, caso: 'pitagoras-5#3' },
       enunciado:
         'Uma caixa tem fundo de 4 cm por 3 cm e 12 cm de altura. A e B são cantos opostos: A embaixo, B no alto.',
       figura: {
@@ -522,8 +527,9 @@ export const OBMEP_2_FASE_2: ProvaDoArquiteto = {
     },
     {
       tipo: 'itens',
-      tema: 'Fichas que viram de duas em duas: o que nunca muda',
+      tema: 'Fichas que viram: o que não muda',
       aula: 22,
+      treino: { nivel: 'avancado', jogo: 9, caso: 'laboratorio.l15.processo-copos#1' },
       enunciado:
         'Dez fichas têm um lado azul e o outro branco. Começam todas com o azul para cima. Cada jogada vira exatamente duas fichas, quaisquer.',
       figura: {

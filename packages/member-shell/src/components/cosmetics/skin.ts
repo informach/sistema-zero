@@ -1,9 +1,8 @@
 /**
  * A PELE dos editores 3D (avatar e espaço) — os mesmos componentes no Kids e na comunidade adulta.
  *
- * `skin="kids"` é o padrão e é o desenho de sempre: as telas do Kids não leem nada deste arquivo
- * além das MENSAGENS que a lógica compartilhada emite (os avisos de salvar, comprar, colocar), e
- * essas frases estão aqui exatamente como eram. `skin="adult"` (direção de arte de 18/10/2026) troca
+ * `skin="kids"` é o padrão: as telas do Kids não leem nada deste arquivo além das MENSAGENS que a
+ * lógica compartilhada emite (os avisos de salvar, comprar, colocar). `skin="adult"` (direção de arte de 18/10/2026) troca
  * o texto e o desenho: frases de adulto para adulto, sem emoji, ícones de linha no lugar das
  * figurinhas e as classes `sz-cos-*` que moram em `familia/src/app/cosmetics-adult.css`.
  *
@@ -22,7 +21,7 @@ export type CosmeticsSkin = 'kids' | 'adult'
 
 // ── Mensagens da LÓGICA compartilhada (toasts) ─────────────────────────────────────────────
 
-/** O que o configurador do avatar avisa. O Kids lê as frases de sempre, letra por letra. */
+/** O que o configurador do avatar avisa numa faixa curta, sem janela. */
 export interface AvatarMessages {
   notEnoughCoins: string
   buyRefused: string
@@ -30,25 +29,16 @@ export interface AvatarMessages {
   buyFailed: string
   photoNotUpdated: string
   photoTaken: string
-  savedAndLeaving: string
-  saved: string
-  saveFailed: string
-  /** O voltar quando a gravação falhou: avisa e só sai no segundo toque. */
-  exitUnsaved: string
 }
 
 export const AVATAR_MESSAGES: Record<CosmeticsSkin, AvatarMessages> = {
   kids: {
-    notEnoughCoins: 'Você ainda não tem moedas suficientes!',
-    buyRefused: 'Não consegui comprar.',
-    bought: 'Desbloqueado! 🎉',
-    buyFailed: 'Não consegui comprar agora.',
-    photoNotUpdated: 'Avatar salvo, mas a foto não atualizou agora.',
-    photoTaken: 'Foto nova no seu avatar! 📸',
-    savedAndLeaving: 'Avatar salvo! 😄',
-    saved: 'Mudanças salvas! 😄',
-    saveFailed: 'Não consegui salvar agora. Tente de novo!',
-    exitUnsaved: 'Não consegui salvar seu avatar. Toque em voltar de novo para sair assim mesmo.',
+    notEnoughCoins: 'Ainda faltam moedas para esta peça.',
+    buyRefused: 'Não deu agora. Suas moedas continuam com você.',
+    bought: 'Agora é seu!',
+    buyFailed: 'Não deu agora. Suas moedas continuam com você.',
+    photoNotUpdated: 'A foto não saiu. Tente de novo.',
+    photoTaken: 'Ficou ótima! A foto já mudou.',
   },
   adult: {
     notEnoughCoins: 'Você ainda não tem moedas suficientes.',
@@ -57,12 +47,12 @@ export const AVATAR_MESSAGES: Record<CosmeticsSkin, AvatarMessages> = {
     buyFailed: 'Não consegui desbloquear agora. Tente de novo.',
     photoNotUpdated: 'Avatar salvo, mas a foto não atualizou agora.',
     photoTaken: 'Foto do avatar atualizada.',
-    savedAndLeaving: 'Avatar salvo.',
-    saved: 'Mudanças salvas.',
-    saveFailed: 'Não consegui salvar agora. Tente de novo.',
-    exitUnsaved: 'Não consegui salvar o avatar. Para sair sem salvar, clique em Voltar de novo.',
   },
 }
+
+/** O Voltar da tela adulta quando a gravação falhou: avisa e só sai no segundo toque. */
+export const ADULT_AVATAR_EXIT_UNSAVED =
+  'Não consegui salvar o avatar. Para sair sem salvar, clique em Voltar de novo.'
 
 /** O que o construtor do espaço (o quarto do Kids) avisa. */
 export interface RoomMessages {

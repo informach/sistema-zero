@@ -1,6 +1,9 @@
 'use client'
 
-import type { ActivityPlayerView } from '@sistemazero/core/activity-attempts'
+import type {
+  ActivityPlayerView,
+  SubmitActivityInteractionsCommand,
+} from '@sistemazero/core/activity-attempts'
 import type {
   ActivityCheckMethod,
   ActivityEstimateBand,
@@ -23,6 +26,7 @@ import {
   estimativasGuardadas,
   explicacaoFeita,
   explicacoesGuardadas,
+  lotesDaEntrega,
   type MedidasDoSimulado,
   type MedidorDoSimulado,
   marcadasGuardadas,
@@ -37,6 +41,9 @@ import {
   type Simulado,
   trechoQueTerminaEm,
 } from './modelo'
+import type { AcharOutraProva } from './outra-prova'
+import type { NivelDoJogo } from './treino-computacao'
+import { niveisDoTreino } from './treino-matematica'
 
 /**
  * O estado e o servidor do simulado, comuns às cascas do Explorador, do Construtor, do Inventor e
@@ -46,8 +53,8 @@ import {
  * Inventor), as pausas, a medição, a fila do `save`, a entrega e a correção. A casca só desenha e
  * escolhe as falas.
  *
- * - Cada toque é salvo (`save`, sem resultado). Entregar envia (`submit`) cada questão, com a
- *   resposta ou com o branco, e encerra (`complete`). O servidor só devolve a certa e o caminho
+ * - Cada toque é salvo (`save`, sem resultado). Entregar envia (`submit`) todas as questões num
+ *   pedido só, com a resposta ou com o branco, e encerra (`complete`). O servidor só devolve a certa e o caminho
  *   (`assessmentReview`) com a prova encerrada.
  * - "Pular" é só do aparelho: as puladas e a última questão vista ficam no `localStorage`
  *   (`sz-simulado-<faixa>:<tentativa>`) para voltar outro dia na mesma questão. Sem esse registro
@@ -83,9 +90,12 @@ export type FaixaDoSimulado =
 export type Confianca = 'conferi' | 'verificar'
 export type SimuladoApi = Pick<
   ActivityPlayerApi,
-  'get' | 'interact' | 'complete' | 'pause' | 'resume'
+  'get' | 'interact' | 'submitAll' | 'complete' | 'pause' | 'resume'
 >
-/** `aula → endereço do jogo da mesma aula` (o host acha a biblioteca do Básico da faixa). */
+/**
+ * A posição (`chaveDoTreino`: o jogo escrito na questão, a missão ou a aula) → o endereço do jogo. O
+ * host acha as bibliotecas da faixa.
+ */
 export type TreinosDoSimulado = Readonly<Record<number, string>>
 
 export type Tela = 'inicio' | 'questao' | 'pausa' | 'revisar' | 'volta' | 'resultado' | 'correcao'
@@ -137,8 +147,21 @@ export type PropsDoSimulado = Readonly<{
   /** Abrir já na questão (a ficha mostrou a abertura e a criança tocou Começar ou Continuar). */
   pularAbertura?: boolean
   /** Os jogos para treinar, lidos uma vez quando o resultado aparece; sem eles, o botão some. */
-  treinos?: () => Promise<TreinosDoSimulado>
+  /**
+   * A prova de Educação financeira treina nas missões dela (`financas`) e a de Computação, nos jogos
+   * de Computação da faixa (`computacao`), não no jogo da aula.
+   */
+  treinos?: (
+    prova: Readonly<{
+      financas: boolean
+      computacao?: boolean
+      /** Matemática: os níveis dos jogos que a correção oferece. */
+      niveis?: readonly NivelDoJogo[]
+    }>,
+  ) => Promise<TreinosDoSimulado>
   abrirTreino?: (href: string) => void
+  /** Fazer de novo, ou outra forma da mesma atividade: procurada quando o resultado aparece. */
+  outraProva?: AcharOutraProva
   /** O relógio da medição, em milissegundos (`performance.now`); os testes passam um falso. */
   relogio?: () => number
 }>
@@ -393,6 +416,10 @@ export function useSimulado({
     id: string
     support: ActivityInteractionSupport
   } | null>(null)
+  const entregaPedida = useRef<{
+    chave: string
+    comando: SubmitActivityInteractionsCommand
+  } | null>(null)
   const relogioAtual = useRef(relogio ?? agoraDoAparelho)
   relogioAtual.current = relogio ?? agoraDoAparelho
   const [medidor] = useState(() =>
@@ -452,23 +479,31 @@ export function useSimulado({
     }
   }, [naQuestao, medidor, chave])
 
+  const correcao = useMemo(
+    () => (encerrada ? corrigir(simulado, encerrada) : null),
+    [simulado, encerrada],
+  )
+
   // Os jogos para treinar: uma leitura só, quando o resultado aparece.
   useEffect(() => {
-    if (!encerrada || !treinos || pediuTreinos.current) return
+    if (!correcao || !treinos || pediuTreinos.current) return
     pediuTreinos.current = true
-    treinos()
+    const financas = correcao.some((c) => c.missao !== undefined)
+    treinos({
+      financas,
+      ...(simulado.materia === 'computacao'
+        ? { computacao: true }
+        : financas
+          ? {}
+          : { niveis: niveisDoTreino(correcao) }),
+    })
       .then((achados) => {
         if (montado.current) setTreino(achados)
       })
       .catch(() => {
         if (montado.current) setTreino({})
       })
-  }, [encerrada, treinos])
-
-  const correcao = useMemo(
-    () => (encerrada ? corrigir(simulado, encerrada) : null),
-    [simulado, encerrada],
-  )
+  }, [correcao, treinos, simulado.materia])
 
   // ── Servidor ──
   const riscaEm = (index: number) => comRiscar && simulado.questoes[index]?.tipo === 'escolha'
@@ -536,20 +571,40 @@ export function useSimulado({
       explicacoesRef.current[index],
     )
 
-  async function registrar(index: number, action: 'save' | 'submit') {
-    const stepId = (simulado.questoes[index] as Questao).stepId
+  /** Outra tela mexeu na tentativa: relê a versão e tenta uma vez (a resposta é a da criança). */
+  async function comVersaoNova(enviar: () => Promise<void>) {
     const abrir = async () => {
       if (view.current.attempt.state === 'paused')
         view.current = await api.resume(attemptId, view.current.attempt.version)
     }
-    const enviar = async () => {
-      const anterior = view.current.interactions?.find((item) => item.stepId === stepId)
+    await abrir()
+    try {
+      await enviar()
+    } catch (falha) {
+      if (!(falha instanceof ActivityRequestError) || falha.status !== 409) throw falha
+      view.current = await api.get(attemptId)
+      if (provaEncerrada(view.current)) throw falha
+      await abrir()
+      await enviar()
+    }
+  }
+  /** A resposta da questão com a ajuda já declarada. */
+  function respostaDe(index: number, entregar: boolean) {
+    const stepId = (simulado.questoes[index] as Questao).stepId
+    const anterior = view.current.interactions?.find((item) => item.stepId === stepId)
+    return {
+      stepId,
+      state: estadoDe(index, entregar),
+      withSupport: anterior?.withSupport ?? false,
+    }
+  }
+
+  const salvar = (index: number) =>
+    comVersaoNova(async () => {
       const comando = {
         expectedVersion: view.current.attempt.version,
-        stepId,
-        action,
-        state: estadoDe(index, action === 'submit'),
-        withSupport: anterior?.withSupport ?? false,
+        action: 'save' as const,
+        ...respostaDe(index, false),
       }
       // Repetir o MESMO comando (queda de rede) usa o mesmo id e o MESMO apoio, congelado no
       // primeiro envio: o tempo anda, mas a repetição tem de ser idêntica para o servidor não
@@ -567,19 +622,32 @@ export function useSimulado({
         support: operacao.current.support,
         operationId: operacao.current.id,
       })
-    }
-    await abrir()
-    try {
-      await enviar()
-    } catch (falha) {
-      // Outra tela mexeu na tentativa: relê a versão e tenta uma vez (a resposta é a da criança).
-      if (!(falha instanceof ActivityRequestError) || falha.status !== 409) throw falha
-      view.current = await api.get(attemptId)
-      if (provaEncerrada(view.current)) throw falha
-      await abrir()
-      await enviar()
-    }
-  }
+    })
+
+  /**
+   * Entrega as questões num pedido só: uma a uma, a criança esperava uns 15 segundos na tela
+   * "Entregando…". Repetir a mesma entrega manda o mesmo pedido, como no `salvar`.
+   */
+  const entregarQuestoes = (indices: readonly number[]) =>
+    comVersaoNova(async () => {
+      const expectedVersion = view.current.attempt.version
+      const respostas = indices.map((index) => respostaDe(index, true))
+      const chaveDoPedido = JSON.stringify([expectedVersion, respostas, indices.map(marcasDe)])
+      if (entregaPedida.current?.chave !== chaveDoPedido)
+        entregaPedida.current = {
+          chave: chaveDoPedido,
+          comando: {
+            operationId: crypto.randomUUID(),
+            expectedVersion,
+            action: 'submit',
+            items: respostas.map((resposta, i) => ({
+              ...resposta,
+              support: apoioDe(indices[i] as number),
+            })),
+          },
+        }
+      view.current = await api.submitAll(attemptId, entregaPedida.current.comando)
+    })
 
   function guardar(index: number) {
     fila.current = fila.current.then(async () => {
@@ -605,7 +673,7 @@ export function useSimulado({
         return
       }
       try {
-        await registrar(index, 'save')
+        await salvar(index)
         naoGuardadas.current.delete(index)
         if (!naoGuardadas.current.size && montado.current) setAviso(null)
       } catch {
@@ -621,17 +689,16 @@ export function useSimulado({
     setFala(falas.entregando)
     try {
       await fila.current
-      for (const [index, questao] of simulado.questoes.entries()) {
-        const desejado = estadoDe(index, true)
+      const faltamEntregar = simulado.questoes.flatMap((questao, index) => {
         const atual = view.current.interactions?.find((item) => item.stepId === questao.stepId)
-        if (
+        const emDia =
           atual?.submitted &&
-          mesmoEstado(atual.state, desejado) &&
+          mesmoEstado(atual.state, estadoDe(index, true)) &&
           bandeiraEmDia(index, atual.support)
-        )
-          continue
-        await registrar(index, 'submit')
-      }
+        return emDia ? [] : [index]
+      })
+      for (const lote of lotesDaEntrega(faltamEntregar, (index) => respostaDe(index, true)))
+        await entregarQuestoes(lote)
       if (!provaEncerrada(view.current)) {
         try {
           view.current = await api.complete(attemptId, view.current.attempt.version)

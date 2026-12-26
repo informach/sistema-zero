@@ -11,7 +11,12 @@
       "tema": "A fração do que sobrou, não do total",
       "aula": 2,
       "jogo": 1,
-      "prompt": "A Bia tem 120 figurinhas. Primeiro, ela dá um terço delas à irmã. Depois, dá um quarto das que sobraram a um amigo.",
+      "treino": {
+        "nivel": "basico",
+        "jogo": 1,
+        "caso": "mo.inventor.fracoes.basic.3"
+      },
+      "prompt": "Debinha tem 120 figurinhas. Primeiro, ela dá um terço delas a Dedé. Depois, dá um quarto das que sobraram a Júlio.",
       "itens": [
         {
           "item": "a",
@@ -40,6 +45,11 @@
       "tema": "Mesas e cadeiras: a regra que nunca dá ímpar",
       "aula": 9,
       "jogo": 11,
+      "treino": {
+        "nivel": "basico",
+        "jogo": 11,
+        "caso": "padroes-1#2"
+      },
       "prompt": "Mesas quadradas são juntadas em fila. Cada mesa tem uma cadeira em cima e uma embaixo, e há uma cadeira em cada ponta da fila.",
       "itens": [
         {
@@ -69,6 +79,11 @@
       "tema": "Quadrado mágico 3 × 3: completar e saber por que o centro é 5",
       "aula": 27,
       "jogo": 13,
+      "treino": {
+        "nivel": "basico",
+        "jogo": 13,
+        "caso": "mo.inventor.quadrados-magicos.basic.2"
+      },
       "prompt": "Os números de 1 a 9 vão nas nove casas de um quadrado 3 × 3, um em cada casa. Cada linha, cada coluna e cada diagonal tem a mesma soma.",
       "itens": [
         {
@@ -96,6 +111,11 @@
       "tema": "Códigos sem letras vizinhas iguais: cada letra a mais dobra",
       "aula": 19,
       "jogo": 5,
+      "treino": {
+        "nivel": "basico",
+        "jogo": 5,
+        "caso": "mo.inventor.contagem.basic.1"
+      },
       "prompt": "Um código usa só as letras A, B e C, que podem se repetir, mas nunca lado a lado: ABA vale, AAB não vale.",
       "itens": [
         {
@@ -108,7 +128,7 @@
         {
           "item": "b",
           "pontos": 6,
-          "pergunta": "Quantos códigos de 3 letras existem? Organize numa árvore.",
+          "pergunta": "Quantos códigos de 3 letras existem? Se ajudar, rabisque uma árvore na figura.",
           "answer": "12",
           "unit": "códigos"
         },
@@ -125,6 +145,11 @@
       "tema": "Dominós no tabuleiro sem dois cantos: a cor que não muda",
       "aula": 18,
       "jogo": 8,
+      "treino": {
+        "nivel": "basico",
+        "jogo": 8,
+        "caso": "mo.inventor.paridade.basic.3"
+      },
       "prompt": "Um tabuleiro 4 × 4 é pintado como o de xadrez. Tiram-se os dois cantos opostos, ambos claros: de cima à esquerda e de baixo à direita. Um dominó cobre duas casas vizinhas.",
       "itens": [
         {
@@ -154,7 +179,12 @@
       "tema": "Cantos recortados: a área muda e o contorno não",
       "aula": 12,
       "jogo": 17,
-      "prompt": "Um retângulo de papel quadriculado tem 10 quadradinhos de comprimento e 8 de altura. De cada um dos quatro cantos, recorta-se um pedaço de 2 quadradinhos de comprimento e 1 de altura.",
+      "treino": {
+        "nivel": "basico",
+        "jogo": 17,
+        "caso": "medidas-recuperacao-2#3"
+      },
+      "prompt": "Um retângulo numa malha tem 10 quadradinhos de comprimento e 8 de altura. De cada um dos quatro cantos, recorta-se um pedaço de 2 quadradinhos de comprimento e 1 de altura.",
       "itens": [
         {
           "item": "a",

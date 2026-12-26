@@ -27,5 +27,5 @@ Ocupa o lugar do que não apareceu e diz o próximo passo.
 
 ## No código
 
-- **Parte de:** ExploradorRecado (`explorador/pagina.tsx`) e EstadoDaLista
+- **Peça:** `Recado`, em `packages/ui/src/kids/avisos.tsx`. Falha no Kids: `PaginaNaoVeio` e `NaoAbriu` (`moldura/nao-abriu.tsx`), com "Tentar de novo" e uma outra saída
 - **Substitui:** KidsRecado, KidsEmptyState, os `kids-locked-*`, FaiscaVazio, FaiscaNaoAbriu, HomeRetry e os textos soltos

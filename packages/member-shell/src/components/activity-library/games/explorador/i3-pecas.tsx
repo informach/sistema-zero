@@ -55,6 +55,7 @@ export function I3Quadro({
   return (
     <div
       ref={caixa}
+      data-fg-quadro=""
       className="relative max-w-full"
       style={{ width: largura, minWidth: 0, flexShrink: 1, aspectRatio: `${largura} / ${altura}` }}
     >
@@ -66,6 +67,7 @@ export function I3Quadro({
           transform: escala === null ? 'scale(0)' : escala < 1 ? `scale(${escala})` : undefined,
           visibility: escala === null ? 'hidden' : undefined,
           transformOrigin: 'top left',
+          ['--fg-quadro' as string]: escala ?? 1,
         }}
       >
         <FaiscaEscala.Provider value={fora * (escala ?? 1)}>{children}</FaiscaEscala.Provider>
@@ -265,54 +267,33 @@ export function I3Botao({
  */
 export function I3Figura({
   label,
+  topo,
   largo,
   retrato,
-}: Readonly<{ label: string; largo: ReactNode; retrato: ReactNode }>) {
+}: Readonly<{
+  label: string
+  /** Onde o quadro começa, em cada formato (a pergunta fica só no balão, sem lugar vazio aqui). */
+  topo: readonly [largo: number, retrato: number]
+  largo: ReactNode
+  retrato: ReactNode
+}>) {
   const [medida, emPe] = useRetrato()
-  const [w, h] = emPe ? [342, 236] : [1104, 262]
+  const [w, fim] = emPe ? [342, 236] : [1104, 262]
+  const y = topo[emPe ? 1 : 0]
+  const h = fim - y
   return (
     <div ref={medida} className="w-full">
       <svg
         role="img"
         aria-label={label}
-        viewBox={`0 0 ${w} ${h}`}
+        viewBox={`0 ${y} ${w} ${h}`}
         className="mx-auto block h-auto w-full"
         style={{ maxWidth: w }}
       >
-        <rect width={w} height={h} rx={emPe ? 18 : 22} style={{ fill: M3_COR.fundo }} />
+        <rect y={y} width={w} height={h} rx={emPe ? 18 : 22} style={{ fill: M3_COR.fundo }} />
         {emPe ? retrato : largo}
       </svg>
     </div>
-  )
-}
-
-/** As linhas de texto da figura do cartão (a última em roxo, a pergunta). */
-export function I3FiguraTexto({
-  linhas,
-  retrato,
-}: Readonly<{ linhas: readonly string[]; retrato: boolean }>) {
-  const fs = retrato ? 16 : 26
-  const passo = retrato ? 22 : 34
-  const y0 = retrato ? 24 : 38
-  return (
-    <>
-      {linhas.map((linha, index) => (
-        <text
-          key={linha}
-          x={retrato ? 171 : 552}
-          y={y0 + index * passo}
-          textAnchor="middle"
-          style={{
-            fontFamily: M3_NUNITO,
-            fontWeight: 900,
-            fontSize: retrato ? fs : Math.min(fs, Math.floor(1060 / (linha.length * 0.54))),
-            fill: index === linhas.length - 1 ? M3_COR.funda : M3_COR.tinta,
-          }}
-        >
-          {linha}
-        </text>
-      ))}
-    </>
   )
 }
 

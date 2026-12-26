@@ -14,18 +14,19 @@ export const OBMEP_1_FASE_2: ProvaDoInventor = {
       tipo: 'itens',
       tema: 'A fração do que sobrou, não do total',
       aula: 2,
+      treino: { nivel: 'basico', jogo: 1, caso: 'mo.inventor.fracoes.basic.3' },
       enunciado:
-        'A Bia tem 120 figurinhas. Primeiro, ela dá um terço delas à irmã. Depois, dá um quarto das que sobraram a um amigo.',
+        'Debinha tem 120 figurinhas. Primeiro, ela dá um terço delas a Dedé. Depois, dá um quarto das que sobraram a Júlio.',
       figura: {
         desenho: 'in2-barra-fracoes',
-        titulo: 'As figurinhas da Bia e as duas doações',
+        titulo: 'As figurinhas de Debinha e as duas doações',
         descricao:
-          'Uma barra inteira com a legenda 120 figurinhas. Embaixo, dois cartões em ordem: primeiro, um terço para a irmã; depois, um quarto do que sobrou para o amigo.',
+          'Uma barra inteira com a legenda 120 figurinhas. Embaixo, dois cartões em ordem: primeiro, um terço para Dedé; depois, um quarto do que sobrou para Júlio.',
         valores: {
           total: 120,
           coisa: 'figurinhas',
-          primeiro: ['um terço', 'para a irmã'],
-          segundo: ['um quarto do', 'que sobrou', 'para o amigo'],
+          primeiro: ['um terço', 'para Dedé'],
+          segundo: ['um quarto do', 'que sobrou', 'para Júlio'],
         },
       },
       itens: [
@@ -36,11 +37,11 @@ export const OBMEP_1_FASE_2: ProvaDoInventor = {
           erros: [
             {
               valor: 40,
-              porque: 'Essa é a parte que foi para a irmã. A pergunta é o que ficou com a Bia.',
+              porque: 'Essa é a parte que foi para Dedé. A pergunta é o que ficou com Debinha.',
             },
           ],
           comoPensar:
-            'Divida a barra das 120 em 3 partes iguais: cada parte tem 120 ÷ 3 = 40. Uma parte vai para a irmã e ficam 2 partes: 40 + 40 = 80.',
+            'Divida a barra das 120 em 3 partes iguais: cada parte tem 120 ÷ 3 = 40. Uma parte vai para Dedé e ficam 2 partes: 40 + 40 = 80.',
         },
         {
           pergunta: 'Quantas figurinhas sobram depois das duas doações?',
@@ -54,11 +55,11 @@ export const OBMEP_1_FASE_2: ProvaDoInventor = {
             },
             {
               valor: 20,
-              porque: 'Essa é a parte que foi para o amigo. A pergunta é o que ficou com a Bia.',
+              porque: 'Essa é a parte que foi para Júlio. A pergunta é o que ficou com Debinha.',
             },
           ],
           comoPensar:
-            'Agora a barra é a das 80 que sobraram. Dividida em 4 partes iguais, cada uma tem 80 ÷ 4 = 20. Uma vai para o amigo e ficam 3: 20 + 20 + 20 = 60.',
+            'Agora a barra é a das 80 que sobraram. Dividida em 4 partes iguais, cada uma tem 80 ÷ 4 = 20. Uma vai para Júlio e ficam 3: 20 + 20 + 20 = 60.',
         },
         {
           pergunta:
@@ -79,6 +80,7 @@ export const OBMEP_1_FASE_2: ProvaDoInventor = {
       tipo: 'itens',
       tema: 'Mesas e cadeiras: a regra que nunca dá ímpar',
       aula: 9,
+      treino: { nivel: 'basico', jogo: 11, caso: 'padroes-1#2' },
       enunciado:
         'Mesas quadradas são juntadas em fila. Cada mesa tem uma cadeira em cima e uma embaixo, e há uma cadeira em cada ponta da fila.',
       figura: {
@@ -150,6 +152,7 @@ export const OBMEP_1_FASE_2: ProvaDoInventor = {
       tipo: 'itens',
       tema: 'Quadrado mágico 3 × 3: completar e saber por que o centro é 5',
       aula: 27,
+      treino: { nivel: 'basico', jogo: 13, caso: 'mo.inventor.quadrados-magicos.basic.2' },
       enunciado:
         'Os números de 1 a 9 vão nas nove casas de um quadrado 3 × 3, um em cada casa. Cada linha, cada coluna e cada diagonal tem a mesma soma.',
       figura: {
@@ -223,6 +226,7 @@ export const OBMEP_1_FASE_2: ProvaDoInventor = {
       tipo: 'itens',
       tema: 'Códigos sem letras vizinhas iguais: cada letra a mais dobra',
       aula: 19,
+      treino: { nivel: 'basico', jogo: 5, caso: 'mo.inventor.contagem.basic.1' },
       enunciado:
         'Um código usa só as letras A, B e C, que podem se repetir, mas nunca lado a lado: ABA vale, AAB não vale.',
       figura: {
@@ -251,7 +255,8 @@ export const OBMEP_1_FASE_2: ProvaDoInventor = {
             'Comece por A: AB e AC. Por B: BA e BC. Por C: CA e CB. São 3 começos com 2 jeitos cada: 6 códigos.',
         },
         {
-          pergunta: 'Quantos códigos de 3 letras existem? Organize numa árvore.',
+          pergunta:
+            'Quantos códigos de 3 letras existem? Se ajudar, rabisque uma árvore na figura.',
           resposta: 12,
           unidade: 'códigos',
           erros: [
@@ -288,6 +293,7 @@ export const OBMEP_1_FASE_2: ProvaDoInventor = {
       tipo: 'itens',
       tema: 'Dominós no tabuleiro sem dois cantos: a cor que não muda',
       aula: 18,
+      treino: { nivel: 'basico', jogo: 8, caso: 'mo.inventor.paridade.basic.3' },
       enunciado:
         'Um tabuleiro 4 × 4 é pintado como o de xadrez. Tiram-se os dois cantos opostos, ambos claros: de cima à esquerda e de baixo à direita. Um dominó cobre duas casas vizinhas.',
       figura: {
@@ -357,8 +363,9 @@ export const OBMEP_1_FASE_2: ProvaDoInventor = {
       tipo: 'itens',
       tema: 'Cantos recortados: a área muda e o contorno não',
       aula: 12,
+      treino: { nivel: 'basico', jogo: 17, caso: 'medidas-recuperacao-2#3' },
       enunciado:
-        'Um retângulo de papel quadriculado tem 10 quadradinhos de comprimento e 8 de altura. De cada um dos quatro cantos, recorta-se um pedaço de 2 quadradinhos de comprimento e 1 de altura.',
+        'Um retângulo numa malha tem 10 quadradinhos de comprimento e 8 de altura. De cada um dos quatro cantos, recorta-se um pedaço de 2 quadradinhos de comprimento e 1 de altura.',
       figura: {
         desenho: 'in2-recortes',
         titulo: 'O retângulo com os quatro cantos recortados',

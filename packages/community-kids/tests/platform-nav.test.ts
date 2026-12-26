@@ -1,17 +1,25 @@
 import { describe, expect, test } from 'bun:test'
 import { AGE_BANDS } from '@sistemazero/core/age-bands'
-import { platformNavItems, visibleNavItems } from '../src/components/kids/nav'
+import { platformNavItems } from '../src/components/kids/nav'
 
 describe('menu da plataforma por idade pessoal', () => {
-  test('Faísca tem quatro entradas diretas', () => {
+  test('Faísca tem cinco entradas diretas, com o Mural', () => {
     const items = platformNavItems('faisca')
-    expect(items.map((item) => item.label)).toEqual(['Início', 'Aprender', 'Criar', 'Meu espaço'])
+    expect(items.map((item) => item.label)).toEqual([
+      'Início',
+      'Aprender',
+      'Criar',
+      'Mural',
+      'Meu espaço',
+    ])
     expect(items.every((item) => !item.children)).toBe(true)
   })
-  test('Explorador vai direto ao Mural', () => {
-    const item = platformNavItems('explorador').find((item) => item.label === 'Mural')
-    expect(item?.href).toBe('/mural-dos-criadores')
-    expect(item?.children).toBeUndefined()
+  test('Faísca e Explorador vão direto ao Mural', () => {
+    for (const band of ['faisca', 'explorador'] as const) {
+      const item = platformNavItems(band).find((item) => item.label === 'Mural')
+      expect(item?.href).toBe('/mural-dos-criadores')
+      expect(item?.children).toBeUndefined()
+    }
   })
   test('Oficinas aparece no menu principal a partir de Inventor', () => {
     for (const band of AGE_BANDS) {
@@ -34,11 +42,11 @@ describe('menu da plataforma por idade pessoal', () => {
   })
 })
 
-test('Mural direto do Explorador conserva a restrição comercial', () => {
-  const items = visibleNavItems(platformNavItems('explorador'), {
-    arquipelagoLiberado: false,
-    rankingShown: false,
-    walls: { hideCreators: true },
-  })
-  expect(items.some((item) => item.href === '/mural-dos-criadores')).toBe(false)
+test('o Mural direto conserva a restrição comercial', () => {
+  for (const band of ['faisca', 'explorador'] as const)
+    expect(
+      platformNavItems(band, { hideCreators: true }).some(
+        (item) => item.href === '/mural-dos-criadores',
+      ),
+    ).toBe(false)
 })

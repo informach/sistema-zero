@@ -13,10 +13,16 @@ import type { FaiscaCardOption, FaiscaGameConfig, FaiscaGameSolution } from './s
  */
 const round = (
   prompt: string,
-  hint: string,
+  /** A dica; com mais de uma parte na rodada, uma lista: a da primeira, a da segunda… */
+  hint: string | readonly string[],
   config: FaiscaGameConfig,
   solution: FaiscaGameSolution,
-): FaiscaCatalogRound => ({ prompt, hints: [hint], config, solution })
+): FaiscaCatalogRound => ({
+  prompt,
+  hints: typeof hint === 'string' ? [hint] : hint,
+  config,
+  solution,
+})
 
 const numbers = (...values: number[]): FaiscaCardOption[] =>
   values.map((value) => ({ kind: 'numero', value }))
@@ -76,7 +82,10 @@ export const EXPLORADOR_I3_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
       ),
       round(
         'Os sacos são iguais. Tire o mesmo dos dois lados até sobrar um saco sozinho.',
-        'Primeiro tire um saco de cada lado.',
+        [
+          'Primeiro tire um saco de cada lado.',
+          'O saco sozinho pesa o mesmo que os cubos do outro prato. Conte os cubos.',
+        ],
         {
           mechanic: 'trocas',
           stage: 'desenho',
@@ -207,25 +216,27 @@ export const EXPLORADOR_I3_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
         },
       ),
       round(
-        'De um retângulo de 8 por 5, cortei um pedaço de 3 por 2. A Debinha diz que sobraram 40. Está certo?',
+        'De um retângulo de 8 por 5, cortei um pedaço de 3 por 2. A Debinha diz que sobraram 34. Está certo?',
         'Conte as fileiras de 8.',
         {
           mechanic: 'dobrar',
           stage: 'desenho',
           retangulo: [8, 5],
           pedaco: [3, 2],
-          placa: { quem: 'debinha', texto: 'sobraram 40.' },
+          placa: { quem: 'debinha', texto: 'sobraram 34.' },
           options: [34, 40, 6, 46],
         },
         {
           mechanic: 'dobrar',
           answer: 34,
           whys: [
-            { value: 40, text: 'Esse é o da Debinha: ela esqueceu o pedaço.' },
+            { value: 40, text: 'Quarenta é o retângulo inteiro. Falta tirar o pedaço.' },
             { value: 6, text: 'Seis é o pedaço que saiu.' },
             { value: 46, text: 'Somou o pedaço em vez de tirar.' },
           ],
-          explanation: 'Cinco fileiras de 8 são 40. Menos o pedaço de 6: 34.',
+          agree: 'Isso! Agora mostre: conte o retângulo e tire o pedaço.',
+          falaCerta: true,
+          explanation: 'Cinco fileiras de 8 são 40. Menos o pedaço de 6: 34. A Debinha acertou!',
         },
       ),
       round(

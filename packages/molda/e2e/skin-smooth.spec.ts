@@ -28,7 +28,7 @@ test('Suavizar forças mistura os pontos escolhidos, um passo por clique', async
     mimeType: 'application/json',
     buffer: Buffer.from(JSON.stringify(sceneToJson(source))),
   })
-  await page.getByRole('button', { name: 'Modelo Braço macio', exact: true }).click()
+  await page.getByRole('button', { name: 'Abrir Braço macio', exact: true }).click()
   const pieces = page.getByRole('tab', { name: 'Peças', exact: true })
   if (await pieces.isVisible()) await pieces.click()
   await page.getByRole('button', { name: 'Escolher braço', exact: true }).click()

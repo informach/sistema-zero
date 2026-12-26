@@ -1,5 +1,8 @@
 import type { LearnerActivityContent } from '@sistemazero/core/activity-library'
-import { lerSimulado } from '@sistemazero/member-shell/components/activity-library/explorador-simulado/modelo'
+import {
+  faixaDoSimulado,
+  lerSimulado,
+} from '@sistemazero/member-shell/components/activity-library/explorador-simulado/modelo'
 
 /**
  * O Simulado do Realizador (fim da trilha de Matemática, 18 anos ou mais): uma prova em modo
@@ -10,11 +13,13 @@ import { lerSimulado } from '@sistemazero/member-shell/components/activity-libra
  * A família das questões (`simulado-realizador:…`) não chega ao conteúdo da pessoa: a faixa e o
  * modo bastam (as provas antigas do Realizador, cópias das das crianças, também casam e abrem na
  * casca nova).
+ *
+ * O simulado final de Computação da faixa usa a mesma casca, com os textos dele.
  */
 export function ehSimuladoDoRealizador(content: LearnerActivityContent): boolean {
   return (
-    content.ageBand === 'realizador' &&
     content.interactionPolicy?.mode === 'assessment' &&
+    faixaDoSimulado(content) === 'realizador' &&
     lerSimulado(content) !== null
   )
 }

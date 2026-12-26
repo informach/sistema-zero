@@ -58,9 +58,9 @@ function Figurinha({ cor }: Readonly<{ cor: string }>) {
 }
 
 /** A casa de cada figurinha na mesa, com o tremidinho do protótipo. */
-const casa = (i: number) => ({
-  x: 28 + (i % 8) * 72 + ((i * 37) % 19) - 9,
-  y: 66 + Math.floor(i / 8) * 90 + ((i * 53) % 23) - 11,
+const casa = (i: number, colunas: number) => ({
+  x: 28 + (i % colunas) * 76 + ((i * 37) % 13) - 6,
+  y: 64 + Math.floor(i / colunas) * 88 + ((i * 53) % 17) - 8,
 })
 
 /**
@@ -92,14 +92,20 @@ function Loja({
   const aberto = packed.findIndex((count) => count < 10)
   const tres = packed.length > 4
   const envH = tres ? 110 : 132
-  const linhas = Math.ceil(loose / 8)
-  const mesaH = Math.max(tres ? 280 : 300, 66 + (linhas - 1) * 90 + 68 + 22)
+  /** Muitas figurinhas pedem a mesa mais larga (menos fileiras); com poucas, ela fica menor. */
+  const colunas = loose > 24 ? 9 : 6
+  const linhas = Math.ceil(loose / colunas)
+  const mesaH = Math.max(tres ? 280 : 300, 64 + (linhas - 1) * 88 + 72 + 20)
   const temCartas = mode !== 'toy' && Boolean(config.options?.length)
   const envRows = Math.ceil(packed.length / (tres ? 3 : 2))
   const direitaH = Math.max(mesaH, envRows * (envH + 18) + (temCartas ? 150 : 0))
 
   function guardar(id: number, alvo: number) {
     if (disabled || guardadas.includes(id)) return
+    if (config.palpite && play.palpite == null) {
+      onSay('Primeiro o seu palpite. Toque num dos números.')
+      return
+    }
     if (alvo < 0) {
       onSay('Todos os envelopes estão cheios!')
       return
@@ -119,9 +125,7 @@ function Loja({
         `Fechou mais um envelope! Conte: ${extenso(cheios)} dezenas e ${extenso(resto)} soltas. Volte ao cartão e escolha.`,
       )
     else if (resto < 10)
-      onSay(
-        `${maiuscula(extenso(cheios))} envelopes cheios! As que sobraram não fecham outro. Quantas figurinhas há?`,
-      )
+      onSay(`${maiuscula(extenso(cheios))} envelopes cheios! As que sobraram não fecham outro.`)
     else onSay('Fechou! Dez figurinhas.')
   }
 
@@ -239,6 +243,27 @@ function Loja({
       </button>
     )
   }
+  /** Antes de contar vem o palpite (“perto de quantas?”); com ele dado, entram as cartas. */
+  const semPalpite = Boolean(config.palpite) && play.palpite == null
+  const palpites = (largura: number, altura: number, fonte: number) => (
+    <div className="flex flex-col gap-2">
+      <span style={{ ...NUNITO, fontSize: 24, color: COR.noite }}>Seu palpite: perto de…</span>
+      <CartasDeAlgarismo
+        options={config.palpite ?? []}
+        value={null}
+        disabled={disabled}
+        marks={marks}
+        label="Seu palpite: perto de quantas?"
+        onPick={(palpite) => {
+          onPlay({ ...play, palpite })
+          onSay(`Seu palpite: perto de ${palpite}. Agora guarde de 10 em 10 e confira.`)
+        }}
+        largura={largura}
+        altura={altura}
+        fonte={fonte}
+      />
+    </div>
+  )
   const cartas = (largura: number, altura: number, fonte: number) => (
     <CartasDeAlgarismo
       options={config.options ?? []}
@@ -284,7 +309,11 @@ function Loja({
           {packed.map((count, k) =>
             envelope(count, k, em(8 + k * (envW + 10), envY, envW, 74), 28),
           )}
-          {temCartas ? <div style={em(8, cartasY)}>{cartas(cartaW, 74, 40)}</div> : null}
+          {temCartas ? (
+            <div style={em(8, cartasY)}>
+              {semPalpite ? palpites(cartaW, 52, 32) : cartas(cartaW, 74, 40)}
+            </div>
+          ) : null}
         </Quadro>
       </div>
     )
@@ -293,7 +322,7 @@ function Loja({
   return (
     <div ref={medida}>
       <Cena>
-        <Quadro largura={640} altura={mesaH} fundo={COR.madeira}>
+        <Quadro largura={40 + colunas * 76} altura={mesaH} fundo={COR.madeira}>
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-0"
@@ -302,7 +331,7 @@ function Loja({
           <span style={{ ...em(22, 20), ...NUNITO, fontSize: 22, color: COR.madeiraTexto }}>
             Mesa da loja
           </span>
-          {figurinhas(casa, 58, 68)}
+          {figurinhas((id) => casa(id, colunas), 64, 72)}
         </Quadro>
         <Quadro largura={448} altura={direitaH} fundo="transparent" borda={false}>
           <div
@@ -319,18 +348,7 @@ function Loja({
           </div>
           {temCartas ? (
             <div style={em(6, envRows * (envH + 18) + 8)}>
-              <span
-                style={{
-                  ...NUNITO,
-                  fontSize: 22,
-                  color: COR.noite,
-                  display: 'block',
-                  marginBottom: 14,
-                }}
-              >
-                Quantas figurinhas?
-              </span>
-              {cartas(98, 100, 46)}
+              {semPalpite ? palpites(120, 84, 42) : cartas(98, 100, 46)}
             </div>
           ) : null}
         </Quadro>
@@ -343,6 +361,8 @@ function Loja({
 
 const BARRA = { w: 236, h: 44 }
 const BOLA = 44
+/** As peças da loja, que a criança toca: maiores, para o dedo acertar também em tela baixa. */
+const DA_LOJA = { barraW: 316, barraH: 68, bola: 68 }
 
 /** Um pacote de dez (barra com dez risquinhos) ou uma figurinha solta (bolinha). */
 function Peca({
@@ -401,7 +421,7 @@ function Comparar({
     onPlay({ ...play, ...next })
     const agora = have + next.tens * 10 + next.ones
     if (agora > goal)
-      onSay(`Passou! Agora a Debinha tem ${agora}. Toque numa peça dela para devolver.`)
+      onSay(`Passou! Agora Debinha tem ${agora}. Toque numa peça dela para devolver.`)
   }
   const dar = (barra: boolean) => mudar(barra ? { tens: tens + 1, ones } : { tens, ones: ones + 1 })
   const devolver = (barra: boolean) =>
@@ -441,13 +461,13 @@ function Comparar({
     ...Array.from({ length: shop.tens - tens }, (_, k) => ({
       key: `loja-barra-${k}`,
       x: 22,
-      y: 56 + k * 50,
+      y: 54 + k * 76,
       barra: true,
     })),
     ...Array.from({ length: shop.ones - ones }, (_, k) => ({
       key: `loja-bola-${k}`,
-      x: 22 + (k % 4) * 70,
-      y: 250 + Math.floor(k / 4) * 60,
+      x: 22 + (k % 5) * 76,
+      y: 300 + Math.floor(k / 5) * 84,
       barra: false,
     })),
   ]
@@ -455,6 +475,13 @@ function Comparar({
     const id = item.key
     const b = drag.bind(id, disabled)
     const arrastando = drag.dragging === id
+    const [w, h] = daLoja
+      ? item.barra
+        ? [DA_LOJA.barraW, DA_LOJA.barraH]
+        : [DA_LOJA.bola, DA_LOJA.bola]
+      : item.barra
+        ? [BARRA.w, BARRA.h]
+        : [BOLA, BOLA]
     return (
       <button
         key={item.key}
@@ -469,7 +496,7 @@ function Comparar({
         onPointerCancel={b.onPointerCancel}
         onClick={drag.tap(() => (daLoja ? dar(item.barra) : devolver(item.barra)))}
         style={{
-          ...em(item.x, item.y, item.barra ? BARRA.w : BOLA, item.barra ? BARRA.h : BOLA),
+          ...em(item.x, item.y, w, h),
           touchAction: 'none',
           cursor: 'grab',
           zIndex: arrastando ? 30 : 3,
@@ -480,6 +507,8 @@ function Comparar({
           barra={item.barra}
           cor={daLoja ? COR.amarelo : COR.azul}
           riscos="rgba(15,26,51,.55)"
+          largura={w}
+          margem={daLoja ? 6 : 4}
         />
       </button>
     )
@@ -717,7 +746,7 @@ function Comparar({
           ))}
           {ganhos.map((item) => peca(item, false))}
         </Quadro>
-        <Quadro largura={334} altura={516} fundo={COR.madeira} borda={false}>
+        <Quadro largura={420} altura={516} fundo={COR.madeira} borda={false}>
           <div
             data-fg-drop="loja"
             className="absolute inset-0"
@@ -782,21 +811,10 @@ export function FigurinhasCartao({
     <svg
       role="img"
       aria-label={`${maiuscula(extenso(envelopes))} envelopes com dez figurinhas cada e ${soltas} figurinhas soltas.`}
-      viewBox="0 0 1104 262"
+      viewBox="0 53 1104 209"
       className="h-auto w-full"
     >
-      <rect x="0" y="0" width="1104" height="262" rx="22" fill={COR.fundo} />
-      <text
-        x="552"
-        y="44"
-        textAnchor="middle"
-        fontFamily="Nunito, sans-serif"
-        fontWeight="900"
-        fontSize="28"
-        fill={COR.tinta}
-      >
-        {`Qual número tem ${envelopes} dezenas e ${soltas} unidades?`}
-      </text>
+      <rect y="53" width="1104" height="209" rx="22" fill={COR.fundo} />
       <g fontFamily="'Baloo 2', sans-serif" fontWeight="800" fontSize="34" fill={COR.noite}>
         {Array.from({ length: envelopes }, (_, i) => (
           // biome-ignore lint/suspicious/noArrayIndexKey: envelopes iguais
@@ -845,7 +863,7 @@ export function FigurinhasCartao({
         textAnchor="middle"
         fontFamily="Nunito, sans-serif"
         fontWeight="900"
-        fontSize="22"
+        fontSize="24"
         fill={COR.cinzaTexto}
       >
         {`${soltas} soltas`}

@@ -63,7 +63,7 @@ export const EXPLORADOR_INTERMEDIARIO_STOPS: readonly FaiscaTrailStop[] = [
     title: 'A fita do metro e o troco',
     mechanic: 'metro',
     island: 2,
-    skill: 'Metro, centímetro e troco',
+    skill: 'Reais e centavos, troco e centímetros',
     home: 'Brinquem de lojinha com moedas: o troco se conta “subindo” do preço até a nota.',
     basico: 5,
   },

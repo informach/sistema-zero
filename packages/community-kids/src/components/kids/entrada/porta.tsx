@@ -94,7 +94,7 @@ export function TopoDaPorta({
         </h1>
         {texto ? <p className="m-0 mt-1.5 font-extrabold text-lg leading-snug">{texto}</p> : null}
       </div>
-      <ZappyOuvirButton textos={ouvir} compacto className="fx-ouvir shrink-0" />
+      <ZappyOuvirButton textos={ouvir} compacto />
     </div>
   )
 }

@@ -1,6 +1,7 @@
 'use client'
 
 import type { FaiscaGameConfigOf } from '@sistemazero/core/activity-games'
+import { exploradorPrimeiroAPlaca } from '@sistemazero/core/activity-games/explorador/base'
 import {
   unidadeEquilibra,
   unidadeLonge,
@@ -21,12 +22,12 @@ import {
   PALCO,
   Palco4,
   Texto,
-  TextoSvg,
 } from './i4-comum'
 import { em, useRetrato } from './m1-pecas'
+import { usePedidoDaVez } from './pedido-da-vez'
 import { PlacaConferir } from './placa-conferir'
 import type { ExploradorGameProps } from './tipos'
-import { PorqueV4, TituloV4 } from './v4-comum'
+import { PorqueV4 } from './v4-comum'
 
 /**
  * V16 · Unidade grande, número pequeno (protótipos `V16-Unidade` e `V16-Unidade-celular`). R1 a
@@ -210,11 +211,8 @@ function FitaR1({
 
   function medir(q: 'p' | 'g') {
     if (disabled || !e1) return
-    const ambos = (q === 'p' || medP) && (q === 'g' || medG)
     onPlay({ ...play, ...(q === 'p' ? { medP: true } : { medG: true }) })
-    onSay(
-      `${q === 'p' ? `${pequenos} blocos pequenos.` : `${pequenos / razao} blocos grandes.`}${ambos ? ' Um bloco grande vale quantos pequenos?' : ''}`,
-    )
+    onSay(`${q === 'p' ? `${pequenos} blocos pequenos.` : `${pequenos / razao} blocos grandes.`}`)
   }
   function abrir(k: number) {
     if (disabled || !e1) return
@@ -230,9 +228,7 @@ function FitaR1({
       return
     }
     setAbertos([])
-    onSay(
-      `Um grande cobre ${EXTENSO[razao] ?? razao} pequenos! Outra fita mede ${longe} grandes. Quantos pequenos ela mede?`,
-    )
+    onSay(`Um grande cobre ${EXTENSO[razao] ?? razao} pequenos!`)
   }
 
   const erro1 = e1 ? unidadePrimeiraErro(config, play.primeira) : null
@@ -257,20 +253,18 @@ function FitaR1({
   const verP = e1 ? medP : play.resposta === unidadeLonge(config)
   const verG = e1 ? medG : true
   const verCartas = e1 ? medP && medG : true
+  usePedidoDaVez(
+    e1
+      ? verCartas
+        ? 'Um bloco grande vale quantos pequenos?'
+        : null
+      : `Outra fita mede ${longe} blocos grandes. Quantos pequenos ela mede?`,
+  )
   const contaP = verP ? String(nP) : '?'
   const contaG = verG ? String(nG) : '?'
 
   return (
     <Palco4 medida={medida} largura={W} altura={retrato ? 480 : PALCO.largo.H}>
-      <TituloV4 retrato={retrato}>
-        {e1
-          ? retrato
-            ? 'Meça a fita com os blocos.'
-            : 'Meça a fita com blocos pequenos e com blocos grandes.'
-          : retrato
-            ? `Outra fita: mede ${longe} grandes.`
-            : `Outra fita mede ${longe} grandes. Quantos pequenos ela mede?`}
-      </TituloV4>
       {(['p', 'g'] as const).map((k) => {
         const aceso = k === 'p' ? marcaP : marcaG
         return (
@@ -404,8 +398,8 @@ function FitaR1({
             x={retrato ? 216 : 36}
             y={retrato ? 54 : 320}
             w={retrato ? 142 : 330}
-            h={retrato ? 80 : 68}
-            size={retrato ? 20 : 22}
+            h={80}
+            size={retrato ? 20 : 26}
             style={{ lineHeight: 1.05 }}
           >
             {retrato ? (
@@ -423,8 +417,8 @@ function FitaR1({
             x={retrato ? 216 : 386}
             y={retrato ? 178 : 320}
             w={retrato ? 142 : 330}
-            h={retrato ? 80 : 68}
-            size={retrato ? 20 : 22}
+            h={80}
+            size={retrato ? 20 : 26}
             style={{ lineHeight: 1.05 }}
           >
             {retrato ? (
@@ -438,36 +432,22 @@ function FitaR1({
         </>
       ) : null}
       {verCartas ? (
-        <>
-          <Texto
-            x={retrato ? 218 : 36}
-            y={retrato ? 300 : 414}
-            w={retrato ? 140 : 390}
-            size={retrato ? 18 : 26}
-          >
-            {e1
-              ? 'Um bloco grande vale quantos pequenos?'
-              : retrato
-                ? `${longe} grandes: quantos pequenos?`
-                : 'Quantos pequenos?'}
-          </Texto>
-          <Cartas4
-            key={e1 ? 'primeira' : 'final'}
-            options={(e1 ? config.primeira?.options : config.options) ?? []}
-            escolha={(e1 ? play.primeira : play.resposta) ?? null}
-            marks={marcas}
-            disabled={disabled}
-            onPick={(n) => (e1 ? escolher1(n) : (onDecide ?? onPlay)({ ...play, resposta: n }))}
-            x={retrato ? 8 : 446}
-            y={retrato ? 402 : 408}
-            w={retrato ? 80 : 150}
-            h={retrato ? 72 : 100}
-            size={retrato ? 40 : 50}
-            gap={retrato ? 10 : 16}
-            largura={retrato ? 350 : 680}
-            legenda="Cartas com números"
-          />
-        </>
+        <Cartas4
+          key={e1 ? 'primeira' : 'final'}
+          options={(e1 ? config.primeira?.options : config.options) ?? []}
+          escolha={(e1 ? play.primeira : play.resposta) ?? null}
+          marks={marcas}
+          disabled={disabled}
+          onPick={(n) => (e1 ? escolher1(n) : (onDecide ?? onPlay)({ ...play, resposta: n }))}
+          x={retrato ? 8 : 446}
+          y={retrato ? 402 : 408}
+          w={retrato ? 80 : 150}
+          h={retrato ? 72 : 100}
+          size={retrato ? 40 : 50}
+          gap={retrato ? 10 : 16}
+          largura={retrato ? 350 : 680}
+          legenda="Cartas com números"
+        />
       ) : null}
     </Palco4>
   )
@@ -492,12 +472,17 @@ function JarrasR2({
   const despejadas = play.despejadas ?? []
   const nd = despejadas.length
   const fase = play.veredito == null ? 'placa' : nd >= canecas ? 'porque' : 'despejar'
+  usePedidoDaVez(
+    fase === 'despejar'
+      ? 'Despeje cada caneca da jarra B em copinhos. Depois compare as jarras.'
+      : null,
+  )
   const W = retrato ? PALCO.retrato.W : PALCO.largo.W
 
   function despejar(i: number) {
     if (disabled) return
     if (fase === 'placa') {
-      onSay('Primeiro diga: vale sempre ou não vale?')
+      onSay(exploradorPrimeiroAPlaca(config.placa))
       return
     }
     if (despejadas.includes(i)) {
@@ -548,11 +533,6 @@ function JarrasR2({
 
   return (
     <Palco4 medida={medida} largura={W} altura={PALCO.largo.H}>
-      <TituloV4 retrato={retrato}>
-        {retrato
-          ? 'Qual jarra é maior?'
-          : `A jarra A leva ${copinhos} copinhos. A jarra B leva ${canecas} canecas. Qual é maior?`}
-      </TituloV4>
       <span style={retrato ? em(32, 36) : em(126, 58)}>
         <Jarra nome="A" w={retrato ? 100 : 134} h={retrato ? 150 : 200} larga={false} />
       </span>
@@ -778,9 +758,6 @@ function BalancaBrinquedo({
 
   return (
     <Palco4 medida={medida} largura={W} altura={retrato ? 460 : 530}>
-      <TituloV4 retrato={retrato}>
-        {`O pacote equilibra ${quantos} pesos de ${antes} g. E com pesos de ${peso} g?`}
-      </TituloV4>
       <span
         style={{
           ...(retrato ? em(177, 158, 12, 140) : em(568, 178, 16, 182)),
@@ -919,18 +896,18 @@ function BalancaBrinquedo({
             disabled={travado}
             onClick={por}
             x={276}
-            y={400}
+            y={392}
             w={320}
-            h={68}
+            h={82}
           />
           <Botao4
             label="Tirar um"
             disabled={travado}
             onClick={tirar}
             x={626}
-            y={400}
+            y={392}
             w={220}
-            h={68}
+            h={82}
           />
           <Texto x={276} y={488} size={26} live>
             {`Pesos de ${peso} g: ${n} · ${g} gramas`}
@@ -959,7 +936,7 @@ function pesoFig(x: number, y: number, s: number, gramas: number, key: string) {
         y="44"
         textAnchor="middle"
         fontWeight="800"
-        fontSize="17"
+        fontSize="23"
         style={{ fontFamily: BALOO4.fontFamily, fill: TINTA }}
       >
         {gramas}
@@ -1052,31 +1029,10 @@ function UnidadeFigura({ config }: Readonly<{ config: Config }>) {
   const label = `${q} A balança equilibrada: o pacote de um lado e ${quantos} pesos de ${antes} gramas do outro.`
   return (
     <div ref={medida}>
-      <FiguraI4 retrato={retrato} label={label}>
-        {retrato ? (
-          <>
-            <TextoSvg x={171} y={24} size={16}>
-              {`Um pacote equilibra ${quantos} pesos de ${antes} g.`}
-            </TextoSvg>
-            <TextoSvg x={171} y={46} size={16}>
-              {`Com pesos de ${peso} g, quantos`}
-            </TextoSvg>
-            <TextoSvg x={171} y={68} size={16}>
-              equilibram o pacote?
-            </TextoSvg>
-            {balancaFig(171, 160, 100, 120, 0.9, 0.6, 3, quantos, antes)}
-          </>
-        ) : (
-          <>
-            <TextoSvg x={552} y={38} size={25}>
-              {`Um pacote equilibra ${quantos} pesos de ${antes} gramas.`}
-            </TextoSvg>
-            <TextoSvg x={552} y={70} size={25}>
-              {`Com pesos de ${peso} gramas, quantos equilibram o pacote?`}
-            </TextoSvg>
-            {balancaFig(552, 190, 230, 240, 1.3, 1.0, 3, quantos, antes)}
-          </>
-        )}
+      <FiguraI4 retrato={retrato} recorte={retrato ? [98, 236] : [92, 262]} label={label}>
+        {retrato
+          ? balancaFig(171, 160, 100, 120, 0.9, 0.6, 3, quantos, antes)
+          : balancaFig(552, 190, 230, 240, 1.3, 1.0, 3, quantos, antes)}
       </FiguraI4>
     </div>
   )

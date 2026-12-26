@@ -90,7 +90,8 @@ test('um Mural e um Clube atendem sete faixas com os mesmos IDs e filtragem ante
       }
       expect(view.id).toBe(space.id)
       expect(view.audienceBand).toBe(band)
-      expect(view.canInteract).toBe(band !== 'faisca')
+      // A Faísca convive no Mural; no Clube ela só lê.
+      expect(view.canInteract).toBe(band !== 'faisca' || slug === 'mural-dos-criadores')
       const response = await f.app.handle(
         jsonRequest('GET', `/hub/channels/${space.channelId}/threads?limit=1`, {
           headers: viewer.headers,
@@ -118,7 +119,7 @@ test('um Mural e um Clube atendem sete faixas com os mesmos IDs e filtragem ante
     }
   }
 })
-test('Faísca não interage; aluno não escolhe faixa por corpo; canal não desliga a mediação', async () => {
+test('Faísca não conversa no Clube; aluno não escolhe faixa por corpo; canal não desliga a mediação', async () => {
   const f = await fixture(),
     club = f.spaces.get('clube-dos-criadores')!
   for (const band of ['faisca', 'explorador', 'construtor', 'realizador'] as const) {

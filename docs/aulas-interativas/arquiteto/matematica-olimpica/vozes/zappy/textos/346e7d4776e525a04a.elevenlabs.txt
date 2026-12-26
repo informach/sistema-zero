@@ -1,0 +1,1 @@
+[engaging, conversational voice] O 4,5 é maior que 0,00045. Então o 4,5 precisa ser dividido por 10 várias vezes.

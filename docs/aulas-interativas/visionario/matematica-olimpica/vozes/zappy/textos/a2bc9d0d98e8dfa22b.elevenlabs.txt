@@ -1,0 +1,1 @@
+[engaging, conversational voice] Um fluxograma divide n por 2 quando n é par e faz 3 vezes n mais 1 quando é ímpar. Ele repete até n chegar a 1. Começando em 6, quantas vezes ele repete?

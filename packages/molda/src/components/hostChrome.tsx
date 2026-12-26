@@ -1,9 +1,8 @@
 /**
- * Chrome do HOST dentro do Molda (11/09/2026, lote 6b): o botão de esconder o menu lateral da
- * comunidade, a seta da galeria de volta para Criar e o selo "Guardado na sua conta" entram no
- * cabeçalho da galeria e na barra do editor, desenhados com os botões e os tons do PRÓPRIO Molda.
- * O host (community-kids) só manda DADOS pelo `MoldaHostChromeProvider`, nunca um elemento
- * pronto. Sem Provider (playground sem `?host=1`, testes) o contexto é `null` e nada aparece.
+ * O que a casa (community-kids) põe dentro do Molda: na barra do editor, o botão de esconder o menu
+ * lateral e o selo da conta; no alto da galeria, a volta para Criar e a conta (desenhadas pela galeria
+ * comum). A casa só manda DADOS pelo `MoldaHostChromeProvider`, nunca um elemento pronto. Sem Provider
+ * (playground sem `?host=1`, testes) o contexto é `null` e nada aparece.
  *
  * Cópia por VALOR do `hostChrome.tsx` do Pinta: os dois pacotes não se importam, e o botão do
  * menu, a seta e a pílula da nuvem são as MESMAS receitas de `@sistemazero/ui/tool-chrome.css`
@@ -13,12 +12,10 @@ import { clsx } from 'clsx'
 import { createContext, type JSX, type MouseEvent, useContext } from 'react'
 import type {
   MoldaHostChrome,
-  MoldaHostChromeBack,
   MoldaHostChromeMenu,
   MoldaHostChromeStatus,
 } from '../core/hostChrome'
 import {
-  ArrowLeft,
   Cloud,
   CloudDownload,
   CloudOff,
@@ -60,29 +57,7 @@ export function HostMenuButton({ menu }: { menu: MoldaHostChromeMenu }): JSX.Ele
   )
 }
 
-/**
- * A seta da GALERIA de volta à seção do host: o mesmo quadrado do menu, ao lado dele, com o
- * nome no `aria-label` ("Voltar para Criar"). É um link de verdade: o clique simples chama
- * `onNavigate` e o clique com Ctrl/Cmd/Shift/Alt ou com o botão do meio fica com o navegador
- * (abrir em outra aba).
- */
-export function HostBackLink({ back }: { back: MoldaHostChromeBack }): JSX.Element {
-  return (
-    <a
-      href={back.href}
-      aria-label={back.label}
-      className="sz-tool-back"
-      onClick={(event) => {
-        if (!isPlainClick(event)) return
-        event.preventDefault()
-        back.onNavigate()
-      }}
-    >
-      <ArrowLeft aria-hidden="true" />
-    </a>
-  )
-}
-
+/** O clique simples é da casa; com Ctrl/Cmd/Shift/Alt ou o botão do meio, fica com o navegador. */
 export function isPlainClick(event: MouseEvent): boolean {
   return (
     event.button === 0 &&
@@ -115,35 +90,14 @@ const BAR_TONE_CLASSES: Record<MoldaHostChromeStatus['tone'], string> = {
 }
 
 /**
- * O selo da nuvem. No cabeçalho da galeria (`variant="header"`) é a PÍLULA compartilhada
- * `.sz-tool-status` (a mesma do Pinta e do Estúdio), com a frase inteira. Na BARRA do editor
- * (`variant="bar"`) é a pílula pequena: em REPOUSO (guardado) só a nuvem, com o nome no `title`,
+ * O selo da conta na barra do editor: em REPOUSO (guardado) só a nuvem, com o nome no `title`,
  * como nas telas-modelo; guardando e buscando também só o ícone (com o rótulo a barra mudava de
  * largura a cada salvamento); offline e erro mostram o texto sempre.
  * Quem ANUNCIA offline/erro ao leitor é a região viva do host (`aria-live="off"` aqui, de
  * propósito).
  */
-export function HostCloudStatus({
-  status,
-  variant,
-}: {
-  status: MoldaHostChromeStatus
-  variant: 'bar' | 'header'
-}): JSX.Element {
+export function HostCloudStatus({ status }: { status: MoldaHostChromeStatus }): JSX.Element {
   const Icon = STATUS_ICONS[status.icon]
-  if (variant === 'header') {
-    return (
-      <span
-        role="status"
-        aria-live="off"
-        title={status.text}
-        className={clsx('sz-tool-status', `sz-tool-status--${status.tone}`)}
-      >
-        <Icon aria-hidden="true" />
-        {status.text}
-      </span>
-    )
-  }
   // Só o que pede atenção (sem internet, não consegui) escreve na barra. Guardando e buscando
   // ficam no ícone, com a frase no `title`: com o rótulo, a barra mudava de largura a cada
   // salvamento automático e as pílulas ao lado trocavam de desenho junto.

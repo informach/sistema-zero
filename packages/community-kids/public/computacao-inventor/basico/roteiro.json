@@ -11,10 +11,10 @@
       "stops": ["Tipos de dados", "Programe o placar", "Duas partidas"],
       "rounds": [
         [
-          "Separe os dados",
-          "Toque em cada dado e no grupo certo. Depois escolha o tipo de dado que o placar devolve.",
-          "Aspas indicam texto. Um apelido pode parecer um número. Os pontos servem para calcular. O bônus responde a uma pergunta.",
-          "Você separou apelidos, pontos e bônus. O programa lê os três e devolve um total numérico."
+          "O que entra, o que sai",
+          "Toque em cada dado e no grupo certo. Depois escolha a saída, o que o programa calcula e mostra no fim.",
+          "Aspas indicam texto. Um apelido pode parecer um número. Os pontos entram na conta. O bônus responde sim ou não.",
+          "Os seis dados são as entradas: texto, número e sim ou não. A saída é o total, que o programa calcula com elas."
         ],
         [
           "Monte o programa",
@@ -29,14 +29,20 @@
           "As duas partidas começaram em zero. O apelido ficou guardado e cada total usou só seus próprios lances."
         ]
       ],
-      "ask": "Se o placar zerasse a cada lance, quantos pontos sobrariam no fim da segunda partida? Como você sabe?"
+      "ask": "Se o placar zerasse a cada lance, quantos pontos sobrariam no fim da segunda partida? Como você sabe?",
+      "exemplos": [
+        "Exemplo: “12B” entre aspas é texto. + 8 é número, porque entra na conta. “Passou de fase?” recebe sim ou não.",
+        "Exemplo: os lances são 4, 2 com estrela e 5. A soma vai a 4, depois 4 + 2 + 2 = 8 e depois 8 + 5 = 13. Só a estrela ganha 2 a mais.",
+        "Exemplo: a primeira partida somou 9. Se o total não volta a zero, a segunda começa em 9, e todos os resultados saem 9 a mais."
+      ],
+      "icons": ["hash", "code-xml", "bug"]
     },
     {
       "title": "A foto em pacotes",
       "bncc": "EF06CO07",
       "icon": "network",
       "area": "Redes",
-      "adult": "Use cartões numerados em dois trajetos. Troque a ordem de entrega e peça à criança que reconstrua a foto, explicando como percebeu a ausência de um pacote.",
+      "adult": "A criança envia a foto por dois caminhos, põe os pacotes em ordem pelo número e descobre qual deles falta. Pergunte como ela percebeu a ausência.",
       "stops": ["Dividir e enviar", "Reconstruir", "Recuperar"],
       "rounds": [
         [
@@ -58,7 +64,13 @@
           "O pacote que faltava completou a foto. Foi suficiente reenviar só aquela parte."
         ]
       ],
-      "ask": "Se os pacotes viessem sem número, como você saberia onde encaixar um pedaço de céu?"
+      "ask": "Se os pacotes viessem sem número, como você saberia onde encaixar um pedaço de céu?",
+      "exemplos": [
+        "Exemplo: numa foto de 6 pacotes, três vão por um caminho e três pelo outro. A base só monta a foto quando os 6 chegam.",
+        "Exemplo: chegaram 3, 1, 4, 2. Toque no 1, depois no 2, no 3 e no 4. Vale o número da etiqueta, e não a ordem de chegada.",
+        "Exemplo: a foto tem 5 partes e chegaram 2, 5, 1, 2, 4. Contando de 1 a 5, falta o 3. O 2 repetido não ocupa o lugar dele."
+      ],
+      "icons": ["network", "images", "package-search"]
     },
     {
       "title": "Revisão entre colegas",
@@ -70,7 +82,7 @@
       "rounds": [
         [
           "O que aconteceu?",
-          "Investigue o relato de Iara. Teste a mesma pista nas duas telas. Deixe selecionada a combinação que esconde os pontos.",
+          "Investigue o relato da Debinha. Teste a mesma pista nas duas telas. Deixe selecionada a combinação que esconde os pontos.",
           "Teste a mesma pista em telas de tamanhos diferentes. Em qual combinação o relógio cobre os pontos?",
           "Na pista de gelo, os pontos aparecem no computador e ficam cobertos no celular. Agora a equipe pode repetir o teste."
         ],
@@ -78,16 +90,22 @@
           "Reescreva o recado",
           "Troque o recado “Tá tudo errado!” por três trechos. Diga onde testou, o que viu e o que sugere.",
           "Comece pelo teste. Depois descreva o que aparece na tela. Termine com um pedido que a equipe possa experimentar.",
-          "Seu recado informa o contexto, descreve o problema e propõe uma ação. Iara tem como verificar a sugestão."
+          "Seu recado informa o contexto, descreve o problema e propõe uma ação. Debinha tem como verificar a sugestão."
         ],
         [
           "Responda à colega",
-          "Iara fez uma mudança. Teste a nova tela e monte uma resposta que reconheça a ajuda e combine a próxima verificação.",
+          "Debinha fez uma mudança. Teste a nova tela e monte uma resposta que reconheça a ajuda e combine a próxima verificação.",
           "Verifique se os dois números estão visíveis. Conte o resultado sem supor que a mudança funcionou em todos os aparelhos.",
-          "Você reconheceu a contribuição de Iara, informou o resultado e combinou outro teste."
+          "Você reconheceu a contribuição da Debinha, informou o resultado e combinou outro teste."
         ]
       ],
-      "ask": "Como você contaria o mesmo problema a alguém que ainda não conhece a pista?"
+      "ask": "Como você contaria o mesmo problema a alguém que ainda não conhece a pista?",
+      "exemplos": [
+        "Exemplo: um botão some quando a frase é comprida. Para achar o problema, teste a mesma frase nas duas telas e mude uma coisa por vez.",
+        "Exemplo: “Testei no celular pequeno. O botão Sair ficou fora da tela. Que tal subir um pouco?” Diz onde testou, o que viu e o que sugere.",
+        "Exemplo: “Obrigado, Dedé! O botão agora aparece no celular. Falta olhar no tablet.” Agradece, conta o resultado e combina o próximo teste."
+      ],
+      "icons": ["search", "pencil", "messages-square"]
     },
     {
       "title": "Duas opiniões",
@@ -116,12 +134,247 @@
           "Na simulação, o grupo percebeu o fim e conseguiu ler a pontuação. Sua proposta atende às duas necessidades."
         ]
       ],
-      "ask": "O que faria se uma pessoa ainda tivesse dificuldade para ler a pontuação?"
+      "ask": "O que faria se uma pessoa ainda tivesse dificuldade para ler a pontuação?",
+      "exemplos": [
+        "Exemplo: “Quero a música alta” é a preferência. “Assim escuto da arquibancada” é o motivo. Procure o motivo de cada pessoa.",
+        "Exemplo: “Entendo que a música alta incomoda quem está perto. Prefiro assim porque ajuda quem está longe.” Primeiro o outro, depois a sua razão.",
+        "Exemplo: numa sala escura, um toque curto avisa o fim sem cobrir a tela. Para avaliar, pergunte a três colegas se perceberam e se leram os pontos."
+      ],
+      "icons": ["ear", "message-square-text", "gamepad-2"]
+    },
+    {
+      "title": "Da entrada à saída",
+      "area": "Programação",
+      "bncc": "EF06CO05 · EF06CO01",
+      "stops": ["Separar", "Descobrir", "Consertar"],
+      "icons": ["split", "search", "hash"],
+      "adult": "O estudante olha um problema e diz o que o programa precisa receber, o que ele devolve e o que não faz diferença. Depois descobre a regra de uma máquina pelos testes e conserta uma entrada com o tipo de dado errado.",
+      "ask": "Escolha um aplicativo que você usa. O que entra nele e o que sai?",
+      "rounds": [
+        [
+          "O passeio da turma",
+          "Um programa calcula quantos ônibus alugar para o passeio. Para esse programa, cada ficha é entrada, saída ou não serve?",
+          "Entrada é o que o programa precisa saber antes da conta. Saída é a resposta que ele devolve. O que não muda a conta fica de fora.",
+          "Entram 84 pessoas e 42 lugares. Saem 2 ônibus. A cor não muda a conta."
+        ],
+        [
+          "A máquina misteriosa",
+          "A máquina recebe dois números e devolve um. Faça os três testes, descubra o que ela faz e diga o que sai com 5 e 2.",
+          "Faça a mesma conta nos três testes. A regra só serve se acertar os três.",
+          "A máquina multiplica: 5 vezes 2 é 10. A regra acertou os três testes, e não só o primeiro."
+        ],
+        [
+          "O programa parou",
+          "O programa pergunta quantas pessoas vão e separa 2 lanches para cada uma. Digitaram “sete” e ele parou. Que tipo de dado ele esperava, e o que digitar?",
+          "Para multiplicar, o programa precisa de um dado com que dá para fazer conta.",
+          "O programa esperava um número. Com 7 na entrada, a saída é 14 lanches."
+        ]
+      ],
+      "exemplos": [
+        "Exemplo: para calcular o troco, entram o preço e o dinheiro pago. Sai o troco. A cor da carteira não entra na conta.",
+        "Exemplo: outra máquina faz 2 e 9 virar 7, e 4 e 10 virar 6. Ela tira o menor do maior. Com 3 e 8 sai 5.",
+        "Exemplo: a idade “doze” é texto. Para saber quantos anos faltam para 18, o programa precisa do número 12."
+      ],
+      "telas": [
+        {
+          "desenho": "passeio",
+          "titulo": "Fichas do problema",
+          "itens": [
+            "Pessoas no passeio · 84",
+            "Lugares em cada ônibus · 42",
+            "Cor dos ônibus · azul",
+            "Ônibus para alugar · ?"
+          ],
+          "nome": "Esta ficha é…",
+          "destinos": ["Entrada", "Saída", "Não serve"],
+          "certa": [0, 0, 2, 1],
+          "enganos": [
+            "Com 84 ou com 20 pessoas, a resposta muda. O programa precisa saber isso antes da conta.",
+            "Um ônibus de 20 lugares leva menos gente do que um de 42. O programa precisa saber isso antes da conta.",
+            "Um ônibus azul e um verde levam a mesma quantidade de pessoas.",
+            "O número de ônibus ainda tem uma interrogação. É isso que o programa vai descobrir."
+          ]
+        },
+        {
+          "desenho": "maquina",
+          "testes": {
+            "titulo": "Entram na máquina",
+            "itens": ["3 e 4", "1 e 6", "0 e 8"],
+            "falta": "Falta fazer os três testes na máquina."
+          },
+          "grupos": [
+            {
+              "nome": "O que a máquina faz?",
+              "forma": "wide",
+              "opcoes": [
+                "Soma os dois números",
+                "Multiplica os dois números",
+                "Soma os dois e junta mais 5"
+              ],
+              "certa": 1,
+              "enganos": [
+                "Somando, 3 e 4 dariam 7. A máquina devolveu 12.",
+                null,
+                "Com 3 e 4 dá 12, mas com 1 e 6 daria 12 também. A máquina devolveu 6."
+              ]
+            },
+            {
+              "nome": "Entram 5 e 2. O que sai?",
+              "opcoes": ["7", "10", "12"],
+              "certa": 1,
+              "enganos": [
+                "7 é 5 mais 2. Essa máquina não soma.",
+                null,
+                "12 saiu quando entraram 3 e 4. Agora entram 5 e 2."
+              ]
+            }
+          ]
+        },
+        {
+          "desenho": "lanches",
+          "acao": "Executar",
+          "passos": 2,
+          "grupos": [
+            {
+              "nome": "O programa esperava…",
+              "opcoes": ["Texto", "Número", "Sim ou não"],
+              "certa": 1,
+              "enganos": [
+                "“sete” já é um texto, e foi com ele que o programa parou.",
+                null,
+                "Sim ou não não diz quantas pessoas vão."
+              ]
+            },
+            {
+              "nome": "O que digitar agora?",
+              "opcoes": ["7 pessoas", "SETE", "7"],
+              "certa": 2,
+              "enganos": [
+                "Com a palavra junto, “7 pessoas” continua sendo um texto.",
+                "Letra maiúscula não muda o tipo. “SETE” ainda é um texto.",
+                null
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Conte a solução",
+      "area": "Programação",
+      "bncc": "EF06CO03",
+      "stops": ["Ordenar", "Completar", "Generalizar"],
+      "icons": ["list-ordered", "message-square-text", "users"],
+      "adult": "O estudante escreve uma solução com precisão: põe os passos em ordem, encontra o passo que faltou e escolhe a explicação que serve para qualquer número de jogadores. Cada escolha é testada na tela.",
+      "ask": "Conte, passo a passo, como achar a maior carta de um baralho. Outra pessoa conseguiria seguir?",
+      "rounds": [
+        [
+          "Do zero ao total",
+          "Dedé vai explicar ao computador como somar os pontos de três rodadas. Ponha os passos na ordem e teste.",
+          "Antes de somar, o total precisa começar em algum número. O resultado só aparece quando as rodadas acabam.",
+          "O total começou em 0, somou 4, 6 e 5 e mostrou 15. Cada passo ficou claro, e o computador conseguiu seguir."
+        ],
+        [
+          "O passo que faltou",
+          "No jogo, a rodada com estrela vale 2 pontos a mais. O total certo é 11, mas a explicação deu 9. Que passo faltou, e onde ele entra?",
+          "Siga a explicação com o dedo na rodada da estrela. Em que momento os 2 pontos deveriam entrar?",
+          "Com o passo da estrela logo depois da soma, o total foi de 3 para 9 e terminou em 11."
+        ],
+        [
+          "Serve para qualquer turma?",
+          "O clube quer achar o maior placar com 2, 5 ou 30 jogadores. Qual explicação serve sempre? Teste com 5 jogadores.",
+          "Troque o número de jogadores e leia a explicação de novo. Algum jogador ficou de fora?",
+          "Guardar o maior e comparar com o próximo, até acabar, serve para 2, 5 ou 30 jogadores. O maior placar era 45."
+        ]
+      ],
+      "exemplos": [
+        "Exemplo: para contar os livros de uma estante, comece em 0, some 1 a cada livro, repita até o último e diga o total.",
+        "Exemplo: numa receita, “asse o bolo” veio antes de “ligue o forno”. O passo que faltou entra antes de assar, e não no fim.",
+        "Exemplo: para achar a pessoa mais alta, guarde a primeira, compare com a próxima e fique com a mais alta, até a última pessoa da fila."
+      ],
+      "telas": [
+        {
+          "desenho": "soma",
+          "acao": "Executar",
+          "passos": 4,
+          "ordem": {
+            "titulo": "Explicação do Dedé",
+            "vaga": "Escolha um passo",
+            "fichas": [
+              "Se ainda houver rodada, repita a soma",
+              "Mostre o total",
+              "Comece com o total em 0",
+              "Some ao total os pontos da rodada"
+            ],
+            "certa": [2, 3, 0, 1],
+            "enganos": [
+              "O computador parou logo no começo: ele ainda não sabe em que número o total começa.",
+              "No passo 2, o total ainda é 0. Nenhuma rodada foi somada até aqui.",
+              "O computador mostrou 4. As outras duas rodadas ficaram de fora."
+            ]
+          }
+        },
+        {
+          "desenho": "estrela",
+          "acao": "Executar",
+          "passos": 3,
+          "grupos": [
+            {
+              "nome": "Que passo faltou?",
+              "forma": "wide",
+              "opcoes": [
+                "Some mais 2 em toda rodada",
+                "Se a rodada teve estrela, some mais 2",
+                "Se a rodada teve estrela, volte o total a 0"
+              ],
+              "certa": 1,
+              "enganos": [
+                "Só uma rodada teve estrela. Assim, as três ganhariam 2 pontos.",
+                null,
+                "Assim, os pontos das rodadas anteriores sumiriam."
+              ]
+            },
+            {
+              "nome": "Onde ele entra?",
+              "forma": "wide",
+              "opcoes": ["Antes do passo 1", "Entre os passos 2 e 3", "Depois do passo 4"],
+              "certa": 1,
+              "enganos": [
+                "O passo 1 põe o total em 0 e apaga o que foi somado antes.",
+                null,
+                "O passo 4 já mostrou o total. Somar depois não muda o que apareceu na tela."
+              ]
+            }
+          ]
+        },
+        {
+          "desenho": "placares",
+          "acao": "Executar",
+          "passos": 5,
+          "grupos": [
+            {
+              "nome": "Qual explicação serve?",
+              "forma": "wide",
+              "opcoes": [
+                "Compare o placar do jogador 1 com o do jogador 2. Mostre o maior dos dois",
+                "Olhe todos os placares com atenção. Veja quem ganhou e mostre na tela",
+                "Guarde o primeiro placar. Veja um por um e, se for maior, troque. No fim, mostre"
+              ],
+              "certa": 2,
+              "enganos": [
+                "A explicação só olhou dois jogadores e mostrou 30. Há um placar maior entre os outros três.",
+                "“Veja quem ganhou” não diz como comparar. O computador não soube o que fazer.",
+                null
+              ]
+            }
+          ]
+        }
+      ]
     }
   ],
   "evidence": [
     [
-      "Classifica texto, número e valor lógico nos dados de entrada e identifica a saída.",
+      "Classifica texto, número e valor lógico nas entradas e reconhece a saída do programa.",
       "Monta sequência, repetição e condição. Compara previsão e resultado.",
       "Localiza o primeiro estado incorreto e testa duas partidas sem apagar o apelido."
     ],
@@ -139,6 +392,16 @@
       "Distingue duas opiniões e seus motivos.",
       "Reconstitui a posição alheia antes de discordar.",
       "Testa uma solução que atende às duas necessidades."
+    ],
+    [
+      "Separa os dados do passeio em entrada, saída e o que o programa não usa.",
+      "Testa a máquina com três pares de números, descobre que ela multiplica e prevê a saída 10 para 5 e 2.",
+      "Reconhece que o programa esperava um número e corrige a entrada de “sete” para 7."
+    ],
+    [
+      "Ordena os quatro passos que calculam o total e obtém 15 no teste.",
+      "Encontra o passo do bônus que faltou, coloca no lugar certo e o total passa de 9 para 11.",
+      "Escolhe a explicação que acha o maior placar com qualquer número de jogadores."
     ]
   ],
   "msg": {
@@ -148,13 +411,13 @@
     "agreed": "Na votação, cada pessoa indicou se gostou do efeito. Isso mostra se as duas conseguiram usar o jogo?",
     "checkpoint": "Você marcou uma linha. O que o placar deve guardar de uma partida para outra?",
     "select": "Agora toque no grupo que combina com o dado selecionado.",
-    "outputPrompt": "Agora identifique o tipo de dado que o placar devolve ao calcular o total.",
+    "outputPrompt": "Esses seis dados entram no programa. O que ele calcula e mostra no fim?",
     "inspect": "Observe os valores em cada linha. Escolha a primeira diferença e mude a regra de início.",
     "pack": "Observe a posição destacada. Qual número deveria ocupar esse lugar? Desfaça as peças até poder corrigi-lo.",
     "ready": "Os blocos já estão no lugar. Faça uma previsão e execute o programa para conferir.",
     "intro": "Escolha uma atividade do Rali Lunar. Cada uma tem três rodadas.",
     "finish": "Você completou todas as atividades do Rali Lunar.",
-    "output": "Que tipo de dado permite somar os pontos do próximo lance ao total que já aparece no placar?",
+    "output": "Isso o jogo já recebe pronto. A saída é o que o programa calcula com as entradas.",
     "types": "Confira o cartão destacado. Ele serve para identificar alguém, calcular um total ou indicar se houve bônus?",
     "start": "A soma precisa de um valor inicial antes da primeira leitura. Toque no bloco destacado para retirá-lo.",
     "loop": "Leia os lances um a um. A soma e a verificação do bônus precisam ficar dentro da repetição.",
@@ -171,11 +434,11 @@
     "context": "Indique em qual pista e em qual tamanho de tela o problema apareceu.",
     "fact": "Descreva o que cobriu os pontos. Evite atribuir uma intenção a quem fez o jogo.",
     "request": "Qual frase sugere uma mudança que a colega pode testar sem ser atacada?",
-    "reply": "Reconheça o trabalho de Iara e diga apenas o que você conseguiu verificar.",
+    "reply": "Reconheça o trabalho da Debinha e diga apenas o que você conseguiu verificar.",
     "follow": "Ainda falta observar outra situação. Proponha um novo teste para a equipe simulada.",
     "views": "Volte às mensagens e compare cada motivo com as palavras da pessoa que escreveu.",
-    "other": "Essa frase não representa a preocupação de quem pensa diferente. Leia o motivo da outra pessoa.",
-    "respect": "Apresente uma razão para a sua escolha. Evite julgar a pessoa ou a habilidade dela.",
+    "other": "Essa frase não é o que a pessoa disse. Leia o motivo dela na mensagem.",
+    "respect": "Isso só diz do que você gosta. Escolha a frase que explica o motivo.",
     "invisible": "O placar ficou visível, mas não há nenhum sinal de chegada. Como destacar o fim da corrida?",
     "covered": "A chegada ficou evidente, mas o efeito cobriu os pontos. Experimente outra posição.",
     "poll": "Uma votação mede preferência. Como verificar se os dois objetivos foram atendidos?",
@@ -183,6 +446,7 @@
     "arrived": "Os quatro pacotes chegaram à base. Confira o envio.",
     "delivered": "O pacote que faltava chegou. Confira se a imagem está completa.",
     "run": "Acompanhe o teste.",
+    "pacote": "Veja o pacote a caminho.",
     "restart": "Rodada reiniciada. Se foi por engano, toque em Desfazer."
   },
   "chats": [

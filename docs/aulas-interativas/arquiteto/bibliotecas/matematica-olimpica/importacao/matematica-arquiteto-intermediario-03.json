@@ -8,7 +8,12 @@
     "slug": "matematica-arquiteto-intermediario",
     "title": "Matemática · Arquiteto · Intermediário",
     "description": "25 jogos em cinco áreas. Explore três rodadas, registre seus testes no diário e resolva o desafio final de cada jogo.",
-    "curriculumFramework": null
+    "curriculumFramework": null,
+    "learner": {
+      "title": "Por Trás das Fórmulas",
+      "invitation": "Antes de decorar, descubra de onde vem: ciclos, escalas, triângulos e chances.",
+      "label": "Matemática · 2 de 3"
+    }
   },
   "activities": [
     {
@@ -101,7 +106,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Comece em a₀ e aplique a mesma regra a cada passo. Qual é o valor depois da quantidade de passos escolhida? Compare multiplicar o anterior e somar uma constante com somar dois termos anteriores.",
+                    "prompt": "Comece em 1. A cada passo, dobre e some 1. Que número aparece depois de 4 passos?",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -113,11 +118,11 @@
                       },
                       "activity": {
                         "title": "A saída volta para a máquina",
-                        "prompt": "Comece em a₀ e aplique a mesma regra a cada passo. Qual é o valor depois da quantidade de passos escolhida? Compare multiplicar o anterior e somar uma constante com somar dois termos anteriores.",
+                        "prompt": "Comece em 1. A cada passo, dobre e some 1. Que número aparece depois de 4 passos?",
                         "prediction": "O que você acha que vai acontecer? Faça uma previsão antes de mexer.",
                         "observation": "Mude uma coisa de cada vez. O que mudou? O que permaneceu igual?",
                         "explanationPrompt": "Como a representação ajuda a explicar sua resposta?",
-                        "answerLabel": "Sua resposta",
+                        "answerLabel": "Que número aparece?",
                         "answerHint": "Decimais e frações são aceitos. A unidade já está no enunciado.",
                         "inputSymbols": ["decimal", "fraction"]
                       },
@@ -137,11 +142,11 @@
                         },
                         "activity": {
                           "title": "A saída volta para a máquina",
-                          "prompt": "Comece em a₀ e aplique a mesma regra a cada passo. Qual é o valor depois da quantidade de passos escolhida? Compare multiplicar o anterior e somar uma constante com somar dois termos anteriores.",
+                          "prompt": "Comece em 2. A cada passo, dobre e tire 1. Que número aparece depois de 5 passos?",
                           "prediction": "O que você acha que vai acontecer? Faça uma previsão antes de mexer.",
                           "observation": "Mude uma coisa de cada vez. O que mudou? O que permaneceu igual?",
                           "explanationPrompt": "Como a representação ajuda a explicar sua resposta?",
-                          "answerLabel": "Sua resposta",
+                          "answerLabel": "Que número aparece?",
                           "answerHint": "Decimais e frações são aceitos. A unidade já está no enunciado.",
                           "inputSymbols": ["decimal", "fraction"]
                         },
@@ -224,7 +229,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Comece em a₀ e aplique a mesma regra a cada passo. Qual é o valor depois da quantidade de passos escolhida? Compare multiplicar o anterior e somar uma constante com somar dois termos anteriores.",
+                    "prompt": "Comece em 1. A cada passo, dobre e some 1. Que número aparece depois de 4 passos?",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -236,11 +241,11 @@
                       },
                       "activity": {
                         "title": "A saída volta para a máquina",
-                        "prompt": "Comece em a₀ e aplique a mesma regra a cada passo. Qual é o valor depois da quantidade de passos escolhida? Compare multiplicar o anterior e somar uma constante com somar dois termos anteriores.",
+                        "prompt": "Comece em 1. A cada passo, dobre e some 1. Que número aparece depois de 4 passos?",
                         "prediction": "O que você acha que vai acontecer? Faça uma previsão antes de mexer.",
                         "observation": "Mude uma coisa de cada vez. O que mudou? O que permaneceu igual?",
                         "explanationPrompt": "Como a representação ajuda a explicar sua resposta?",
-                        "answerLabel": "Sua resposta",
+                        "answerLabel": "Que número aparece?",
                         "answerHint": "Decimais e frações são aceitos. A unidade já está no enunciado.",
                         "inputSymbols": ["decimal", "fraction"]
                       },
@@ -260,11 +265,11 @@
                         },
                         "activity": {
                           "title": "A saída volta para a máquina",
-                          "prompt": "Comece em a₀ e aplique a mesma regra a cada passo. Qual é o valor depois da quantidade de passos escolhida? Compare multiplicar o anterior e somar uma constante com somar dois termos anteriores.",
+                          "prompt": "Comece em 2. A cada passo, dobre e tire 1. Que número aparece depois de 5 passos?",
                           "prediction": "O que você acha que vai acontecer? Faça uma previsão antes de mexer.",
                           "observation": "Mude uma coisa de cada vez. O que mudou? O que permaneceu igual?",
                           "explanationPrompt": "Como a representação ajuda a explicar sua resposta?",
-                          "answerLabel": "Sua resposta",
+                          "answerLabel": "Que número aparece?",
                           "answerHint": "Decimais e frações são aceitos. A unidade já está no enunciado.",
                           "inputSymbols": ["decimal", "fraction"]
                         },
@@ -449,7 +454,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Comece em n e avance o número de passos indicado no relógio. Qual é a posição final? Cada volta completa vale zero no relógio modular.",
+                    "prompt": "Este relógio tem as casas de 0 a 5. Depois do 5 vem o 0. Você saiu do 0 e já andou 23 casas. Agora dê 3 saltos de 2 casas. Em que casa você para?",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -461,11 +466,11 @@
                       },
                       "activity": {
                         "title": "Grupos e relógio de restos",
-                        "prompt": "Comece em n e avance o número de passos indicado no relógio. Qual é a posição final? Cada volta completa vale zero no relógio modular.",
+                        "prompt": "Este relógio tem as casas de 0 a 5. Depois do 5 vem o 0. Você saiu do 0 e já andou 23 casas. Agora dê 3 saltos de 2 casas. Em que casa você para?",
                         "prediction": "O que você acha que vai acontecer? Faça uma previsão antes de mexer.",
                         "observation": "Mude uma coisa de cada vez. O que mudou? O que permaneceu igual?",
                         "explanationPrompt": "Que propriedade explica o resultado para qualquer quantidade permitida, além dos exemplos observados?",
-                        "answerLabel": "Sua resposta",
+                        "answerLabel": "Em que casa?",
                         "answerHint": "Você pode escrever decimal com vírgula ou uma fração, como 1/2.",
                         "inputSymbols": ["decimal", "fraction"]
                       },
@@ -491,11 +496,11 @@
                         },
                         "activity": {
                           "title": "Grupos e relógio de restos",
-                          "prompt": "Comece em n e avance o número de passos indicado no relógio. Qual é a posição final? Cada volta completa vale zero no relógio modular.",
+                          "prompt": "Agora o relógio tem as casas de 0 a 7. Você saiu do 0 e já andou 35 casas. Dê 4 saltos de 3 casas. Em que casa você para?",
                           "prediction": "O que você acha que vai acontecer? Faça uma previsão antes de mexer.",
                           "observation": "Mude uma coisa de cada vez. O que mudou? O que permaneceu igual?",
                           "explanationPrompt": "Que propriedade explica o resultado para qualquer quantidade permitida, além dos exemplos observados?",
-                          "answerLabel": "Sua resposta",
+                          "answerLabel": "Em que casa?",
                           "answerHint": "Você pode escrever decimal com vírgula ou uma fração, como 1/2.",
                           "inputSymbols": ["decimal", "fraction"]
                         },
@@ -584,7 +589,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Comece em n e avance o número de passos indicado no relógio. Qual é a posição final? Cada volta completa vale zero no relógio modular.",
+                    "prompt": "Este relógio tem as casas de 0 a 5. Depois do 5 vem o 0. Você saiu do 0 e já andou 23 casas. Agora dê 3 saltos de 2 casas. Em que casa você para?",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -596,11 +601,11 @@
                       },
                       "activity": {
                         "title": "Grupos e relógio de restos",
-                        "prompt": "Comece em n e avance o número de passos indicado no relógio. Qual é a posição final? Cada volta completa vale zero no relógio modular.",
+                        "prompt": "Este relógio tem as casas de 0 a 5. Depois do 5 vem o 0. Você saiu do 0 e já andou 23 casas. Agora dê 3 saltos de 2 casas. Em que casa você para?",
                         "prediction": "O que você acha que vai acontecer? Faça uma previsão antes de mexer.",
                         "observation": "Mude uma coisa de cada vez. O que mudou? O que permaneceu igual?",
                         "explanationPrompt": "Que propriedade explica o resultado para qualquer quantidade permitida, além dos exemplos observados?",
-                        "answerLabel": "Sua resposta",
+                        "answerLabel": "Em que casa?",
                         "answerHint": "Você pode escrever decimal com vírgula ou uma fração, como 1/2.",
                         "inputSymbols": ["decimal", "fraction"]
                       },
@@ -626,11 +631,11 @@
                         },
                         "activity": {
                           "title": "Grupos e relógio de restos",
-                          "prompt": "Comece em n e avance o número de passos indicado no relógio. Qual é a posição final? Cada volta completa vale zero no relógio modular.",
+                          "prompt": "Agora o relógio tem as casas de 0 a 7. Você saiu do 0 e já andou 35 casas. Dê 4 saltos de 3 casas. Em que casa você para?",
                           "prediction": "O que você acha que vai acontecer? Faça uma previsão antes de mexer.",
                           "observation": "Mude uma coisa de cada vez. O que mudou? O que permaneceu igual?",
                           "explanationPrompt": "Que propriedade explica o resultado para qualquer quantidade permitida, além dos exemplos observados?",
-                          "answerLabel": "Sua resposta",
+                          "answerLabel": "Em que casa?",
                           "answerHint": "Você pode escrever decimal com vírgula ou uma fração, como 1/2.",
                           "inputSymbols": ["decimal", "fraction"]
                         },
@@ -827,7 +832,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Agrupe a quantidade em grupos do tamanho indicado. Qual é o resto da divisão de n pelo divisor? O resto deve ser não negativo e menor que o divisor.",
+                    "prompt": "Monte grupos de 5 com 23 peças. Quantas peças sobram?",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -839,11 +844,11 @@
                       },
                       "activity": {
                         "title": "Grupos e relógio de restos",
-                        "prompt": "Agrupe a quantidade em grupos do tamanho indicado. Qual é o resto da divisão de n pelo divisor? O resto deve ser não negativo e menor que o divisor.",
+                        "prompt": "Monte grupos de 5 com 23 peças. Quantas peças sobram?",
                         "prediction": "O que você acha que vai acontecer? Faça uma previsão antes de mexer.",
                         "observation": "Mude uma coisa de cada vez. O que mudou? O que permaneceu igual?",
                         "explanationPrompt": "Que propriedade explica o resultado para qualquer quantidade permitida, além dos exemplos observados?",
-                        "answerLabel": "Sua resposta",
+                        "answerLabel": "Quantas sobram?",
                         "answerHint": "Você pode escrever decimal com vírgula ou uma fração, como 1/2.",
                         "inputSymbols": ["decimal", "fraction"]
                       },
@@ -869,11 +874,11 @@
                         },
                         "activity": {
                           "title": "Grupos e relógio de restos",
-                          "prompt": "Agrupe a quantidade em grupos do tamanho indicado. Qual é o resto da divisão de n pelo divisor? O resto deve ser não negativo e menor que o divisor.",
+                          "prompt": "Agora são 35 peças em grupos de 6. Quantas peças sobram?",
                           "prediction": "O que você acha que vai acontecer? Faça uma previsão antes de mexer.",
                           "observation": "Mude uma coisa de cada vez. O que mudou? O que permaneceu igual?",
                           "explanationPrompt": "Que propriedade explica o resultado para qualquer quantidade permitida, além dos exemplos observados?",
-                          "answerLabel": "Sua resposta",
+                          "answerLabel": "Quantas sobram?",
                           "answerHint": "Você pode escrever decimal com vírgula ou uma fração, como 1/2.",
                           "inputSymbols": ["decimal", "fraction"]
                         },
@@ -962,7 +967,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Agrupe a quantidade em grupos do tamanho indicado. Qual é o resto da divisão de n pelo divisor? O resto deve ser não negativo e menor que o divisor.",
+                    "prompt": "Monte grupos de 5 com 23 peças. Quantas peças sobram?",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -974,11 +979,11 @@
                       },
                       "activity": {
                         "title": "Grupos e relógio de restos",
-                        "prompt": "Agrupe a quantidade em grupos do tamanho indicado. Qual é o resto da divisão de n pelo divisor? O resto deve ser não negativo e menor que o divisor.",
+                        "prompt": "Monte grupos de 5 com 23 peças. Quantas peças sobram?",
                         "prediction": "O que você acha que vai acontecer? Faça uma previsão antes de mexer.",
                         "observation": "Mude uma coisa de cada vez. O que mudou? O que permaneceu igual?",
                         "explanationPrompt": "Que propriedade explica o resultado para qualquer quantidade permitida, além dos exemplos observados?",
-                        "answerLabel": "Sua resposta",
+                        "answerLabel": "Quantas sobram?",
                         "answerHint": "Você pode escrever decimal com vírgula ou uma fração, como 1/2.",
                         "inputSymbols": ["decimal", "fraction"]
                       },
@@ -1004,11 +1009,11 @@
                         },
                         "activity": {
                           "title": "Grupos e relógio de restos",
-                          "prompt": "Agrupe a quantidade em grupos do tamanho indicado. Qual é o resto da divisão de n pelo divisor? O resto deve ser não negativo e menor que o divisor.",
+                          "prompt": "Agora são 35 peças em grupos de 6. Quantas peças sobram?",
                           "prediction": "O que você acha que vai acontecer? Faça uma previsão antes de mexer.",
                           "observation": "Mude uma coisa de cada vez. O que mudou? O que permaneceu igual?",
                           "explanationPrompt": "Que propriedade explica o resultado para qualquer quantidade permitida, além dos exemplos observados?",
-                          "answerLabel": "Sua resposta",
+                          "answerLabel": "Quantas sobram?",
                           "answerHint": "Você pode escrever decimal com vírgula ou uma fração, como 1/2.",
                           "inputSymbols": ["decimal", "fraction"]
                         },
@@ -1205,7 +1210,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Agrupe a quantidade em grupos do tamanho indicado. Qual é o resto da divisão de n pelo divisor? O resto deve ser não negativo e menor que o divisor.",
+                    "prompt": "Você tem 40 peças e enche caixas de 7. Quantas peças ficam sem caixa cheia?",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -1217,17 +1222,17 @@
                       },
                       "activity": {
                         "title": "Grupos e relógio de restos",
-                        "prompt": "Agrupe a quantidade em grupos do tamanho indicado. Qual é o resto da divisão de n pelo divisor? O resto deve ser não negativo e menor que o divisor.",
+                        "prompt": "Você tem 40 peças e enche caixas de 7. Quantas peças ficam sem caixa cheia?",
                         "prediction": "O que você acha que vai acontecer? Faça uma previsão antes de mexer.",
                         "observation": "Mude uma coisa de cada vez. O que mudou? O que permaneceu igual?",
                         "explanationPrompt": "Que propriedade explica o resultado para qualquer quantidade permitida, além dos exemplos observados?",
-                        "answerLabel": "Sua resposta",
+                        "answerLabel": "Quantas sobram?",
                         "answerHint": "Você pode escrever decimal com vírgula ou uma fração, como 1/2.",
                         "inputSymbols": ["decimal", "fraction"]
                       },
                       "initialState": {
-                        "n": 23,
-                        "divisor": 5,
+                        "n": 40,
+                        "divisor": 7,
                         "modulus": 6,
                         "exponent": 4,
                         "other": 18,
@@ -1247,17 +1252,17 @@
                         },
                         "activity": {
                           "title": "Grupos e relógio de restos",
-                          "prompt": "Agrupe a quantidade em grupos do tamanho indicado. Qual é o resto da divisão de n pelo divisor? O resto deve ser não negativo e menor que o divisor.",
+                          "prompt": "Agora são 50 peças e caixas de 8. Quantas peças ficam sem caixa cheia?",
                           "prediction": "O que você acha que vai acontecer? Faça uma previsão antes de mexer.",
                           "observation": "Mude uma coisa de cada vez. O que mudou? O que permaneceu igual?",
                           "explanationPrompt": "Que propriedade explica o resultado para qualquer quantidade permitida, além dos exemplos observados?",
-                          "answerLabel": "Sua resposta",
+                          "answerLabel": "Quantas sobram?",
                           "answerHint": "Você pode escrever decimal com vírgula ou uma fração, como 1/2.",
                           "inputSymbols": ["decimal", "fraction"]
                         },
                         "initialState": {
-                          "n": 35,
-                          "divisor": 6,
+                          "n": 50,
+                          "divisor": 8,
                           "modulus": 8,
                           "exponent": 5,
                           "other": 24,
@@ -1340,7 +1345,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Agrupe a quantidade em grupos do tamanho indicado. Qual é o resto da divisão de n pelo divisor? O resto deve ser não negativo e menor que o divisor.",
+                    "prompt": "Você tem 40 peças e enche caixas de 7. Quantas peças ficam sem caixa cheia?",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -1352,17 +1357,17 @@
                       },
                       "activity": {
                         "title": "Grupos e relógio de restos",
-                        "prompt": "Agrupe a quantidade em grupos do tamanho indicado. Qual é o resto da divisão de n pelo divisor? O resto deve ser não negativo e menor que o divisor.",
+                        "prompt": "Você tem 40 peças e enche caixas de 7. Quantas peças ficam sem caixa cheia?",
                         "prediction": "O que você acha que vai acontecer? Faça uma previsão antes de mexer.",
                         "observation": "Mude uma coisa de cada vez. O que mudou? O que permaneceu igual?",
                         "explanationPrompt": "Que propriedade explica o resultado para qualquer quantidade permitida, além dos exemplos observados?",
-                        "answerLabel": "Sua resposta",
+                        "answerLabel": "Quantas sobram?",
                         "answerHint": "Você pode escrever decimal com vírgula ou uma fração, como 1/2.",
                         "inputSymbols": ["decimal", "fraction"]
                       },
                       "initialState": {
-                        "n": 23,
-                        "divisor": 5,
+                        "n": 40,
+                        "divisor": 7,
                         "modulus": 6,
                         "exponent": 4,
                         "other": 18,
@@ -1382,17 +1387,17 @@
                         },
                         "activity": {
                           "title": "Grupos e relógio de restos",
-                          "prompt": "Agrupe a quantidade em grupos do tamanho indicado. Qual é o resto da divisão de n pelo divisor? O resto deve ser não negativo e menor que o divisor.",
+                          "prompt": "Agora são 50 peças e caixas de 8. Quantas peças ficam sem caixa cheia?",
                           "prediction": "O que você acha que vai acontecer? Faça uma previsão antes de mexer.",
                           "observation": "Mude uma coisa de cada vez. O que mudou? O que permaneceu igual?",
                           "explanationPrompt": "Que propriedade explica o resultado para qualquer quantidade permitida, além dos exemplos observados?",
-                          "answerLabel": "Sua resposta",
+                          "answerLabel": "Quantas sobram?",
                           "answerHint": "Você pode escrever decimal com vírgula ou uma fração, como 1/2.",
                           "inputSymbols": ["decimal", "fraction"]
                         },
                         "initialState": {
-                          "n": 35,
-                          "divisor": 6,
+                          "n": 50,
+                          "divisor": 8,
                           "modulus": 8,
                           "exponent": 5,
                           "other": 24,
@@ -1577,7 +1582,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Troque as posições das letras sem mudar suas quantidades. Marque todas as palavras distintas e conte quantas existem. Não conte novamente uma palavra só porque duas letras iguais trocaram de lugar.",
+                    "prompt": "Troque as letras de CASA de lugar. Quantas palavras diferentes aparecem? Trocar um A pelo outro A não muda nada.",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -1589,16 +1594,29 @@
                       },
                       "activity": {
                         "title": "Letras iguais não criam novas palavras",
-                        "prompt": "Troque as posições das letras sem mudar suas quantidades. Marque todas as palavras distintas e conte quantas existem. Não conte novamente uma palavra só porque duas letras iguais trocaram de lugar.",
+                        "prompt": "Troque as letras de CASA de lugar. Quantas palavras diferentes aparecem? Trocar um A pelo outro A não muda nada.",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
-                        "answerLabel": "Quantidade"
+                        "answerLabel": "Quantas palavras?"
                       },
                       "initialState": {
                         "kind": "word",
-                        "word": "ARARA",
-                        "selected": []
+                        "word": "CASA",
+                        "selected": [
+                          "AACS",
+                          "AASC",
+                          "ACAS",
+                          "ACSA",
+                          "ASAC",
+                          "ASCA",
+                          "CAAS",
+                          "CASA",
+                          "CSAA",
+                          "SAAC",
+                          "SACA",
+                          "SCAA"
+                        ]
                       },
                       "transfer": {
                         "launch": {
@@ -1609,16 +1627,77 @@
                         },
                         "activity": {
                           "title": "Letras iguais não criam novas palavras",
-                          "prompt": "Troque as posições das letras sem mudar suas quantidades. Marque todas as palavras distintas e conte quantas existem. Não conte novamente uma palavra só porque duas letras iguais trocaram de lugar.",
+                          "prompt": "Agora troque as letras de BANANA. Quantas palavras diferentes aparecem? Letras iguais não fazem palavra nova.",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
-                          "answerLabel": "Quantidade"
+                          "answerLabel": "Quantas palavras?"
                         },
                         "initialState": {
                           "kind": "word",
                           "word": "BANANA",
-                          "selected": []
+                          "selected": [
+                            "AAABNN",
+                            "AAANBN",
+                            "AAANNB",
+                            "AABANN",
+                            "AABNAN",
+                            "AABNNA",
+                            "AANABN",
+                            "AANANB",
+                            "AANBAN",
+                            "AANBNA",
+                            "AANNAB",
+                            "AANNBA",
+                            "ABAANN",
+                            "ABANAN",
+                            "ABANNA",
+                            "ABNAAN",
+                            "ABNANA",
+                            "ABNNAA",
+                            "ANAABN",
+                            "ANAANB",
+                            "ANABAN",
+                            "ANABNA",
+                            "ANANAB",
+                            "ANANBA",
+                            "ANBAAN",
+                            "ANBANA",
+                            "ANBNAA",
+                            "ANNAAB",
+                            "ANNABA",
+                            "ANNBAA",
+                            "BAAANN",
+                            "BAANAN",
+                            "BAANNA",
+                            "BANAAN",
+                            "BANANA",
+                            "BANNAA",
+                            "BNAAAN",
+                            "BNAANA",
+                            "BNANAA",
+                            "BNNAAA",
+                            "NAAABN",
+                            "NAAANB",
+                            "NAABAN",
+                            "NAABNA",
+                            "NAANAB",
+                            "NAANBA",
+                            "NABAAN",
+                            "NABANA",
+                            "NABNAA",
+                            "NANAAB",
+                            "NANABA",
+                            "NANBAA",
+                            "NBAAAN",
+                            "NBAANA",
+                            "NBANAA",
+                            "NBNAAA",
+                            "NNAAAB",
+                            "NNAABA",
+                            "NNABAA",
+                            "NNBAAA"
+                          ]
                         }
                       }
                     },
@@ -1692,7 +1771,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Troque as posições das letras sem mudar suas quantidades. Marque todas as palavras distintas e conte quantas existem. Não conte novamente uma palavra só porque duas letras iguais trocaram de lugar.",
+                    "prompt": "Troque as letras de CASA de lugar. Quantas palavras diferentes aparecem? Trocar um A pelo outro A não muda nada.",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -1704,16 +1783,29 @@
                       },
                       "activity": {
                         "title": "Letras iguais não criam novas palavras",
-                        "prompt": "Troque as posições das letras sem mudar suas quantidades. Marque todas as palavras distintas e conte quantas existem. Não conte novamente uma palavra só porque duas letras iguais trocaram de lugar.",
+                        "prompt": "Troque as letras de CASA de lugar. Quantas palavras diferentes aparecem? Trocar um A pelo outro A não muda nada.",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
-                        "answerLabel": "Quantidade"
+                        "answerLabel": "Quantas palavras?"
                       },
                       "initialState": {
                         "kind": "word",
-                        "word": "ARARA",
-                        "selected": []
+                        "word": "CASA",
+                        "selected": [
+                          "AACS",
+                          "AASC",
+                          "ACAS",
+                          "ACSA",
+                          "ASAC",
+                          "ASCA",
+                          "CAAS",
+                          "CASA",
+                          "CSAA",
+                          "SAAC",
+                          "SACA",
+                          "SCAA"
+                        ]
                       },
                       "transfer": {
                         "launch": {
@@ -1724,16 +1816,77 @@
                         },
                         "activity": {
                           "title": "Letras iguais não criam novas palavras",
-                          "prompt": "Troque as posições das letras sem mudar suas quantidades. Marque todas as palavras distintas e conte quantas existem. Não conte novamente uma palavra só porque duas letras iguais trocaram de lugar.",
+                          "prompt": "Agora troque as letras de BANANA. Quantas palavras diferentes aparecem? Letras iguais não fazem palavra nova.",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
-                          "answerLabel": "Quantidade"
+                          "answerLabel": "Quantas palavras?"
                         },
                         "initialState": {
                           "kind": "word",
                           "word": "BANANA",
-                          "selected": []
+                          "selected": [
+                            "AAABNN",
+                            "AAANBN",
+                            "AAANNB",
+                            "AABANN",
+                            "AABNAN",
+                            "AABNNA",
+                            "AANABN",
+                            "AANANB",
+                            "AANBAN",
+                            "AANBNA",
+                            "AANNAB",
+                            "AANNBA",
+                            "ABAANN",
+                            "ABANAN",
+                            "ABANNA",
+                            "ABNAAN",
+                            "ABNANA",
+                            "ABNNAA",
+                            "ANAABN",
+                            "ANAANB",
+                            "ANABAN",
+                            "ANABNA",
+                            "ANANAB",
+                            "ANANBA",
+                            "ANBAAN",
+                            "ANBANA",
+                            "ANBNAA",
+                            "ANNAAB",
+                            "ANNABA",
+                            "ANNBAA",
+                            "BAAANN",
+                            "BAANAN",
+                            "BAANNA",
+                            "BANAAN",
+                            "BANANA",
+                            "BANNAA",
+                            "BNAAAN",
+                            "BNAANA",
+                            "BNANAA",
+                            "BNNAAA",
+                            "NAAABN",
+                            "NAAANB",
+                            "NAABAN",
+                            "NAABNA",
+                            "NAANAB",
+                            "NAANBA",
+                            "NABAAN",
+                            "NABANA",
+                            "NABNAA",
+                            "NANAAB",
+                            "NANABA",
+                            "NANBAA",
+                            "NBAAAN",
+                            "NBAANA",
+                            "NBANAA",
+                            "NBNAAA",
+                            "NNAAAB",
+                            "NNAABA",
+                            "NNABAA",
+                            "NNBAAA"
+                          ]
                         }
                       }
                     },
@@ -1909,7 +2062,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Cada dupla aperta as mãos uma vez. Contar os cumprimentos de cada pessoa conta cada aperto duas vezes. Quantos apertos distintos há?",
+                    "prompt": "4 pessoas apertam as mãos, uma vez cada dupla. Quantos apertos acontecem?",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -1921,11 +2074,11 @@
                       },
                       "activity": {
                         "title": "Conte as pontas e os pares",
-                        "prompt": "Cada dupla aperta as mãos uma vez. Contar os cumprimentos de cada pessoa conta cada aperto duas vezes. Quantos apertos distintos há?",
+                        "prompt": "4 pessoas apertam as mãos, uma vez cada dupla. Quantos apertos acontecem?",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Descreva como organizou a contagem e por que nenhum caso foi repetido ou esquecido.",
-                        "answerLabel": "Quantidade de casos ou fichas"
+                        "answerLabel": "Quantos apertos?"
                       },
                       "initialState": {
                         "kind": "arrangement",
@@ -1944,11 +2097,11 @@
                         },
                         "activity": {
                           "title": "Conte as pontas e os pares",
-                          "prompt": "Cada dupla aperta as mãos uma vez. Contar os cumprimentos de cada pessoa conta cada aperto duas vezes. Quantos apertos distintos há?",
+                          "prompt": "Agora são 5 pessoas. Cada dupla aperta as mãos uma vez. Quantos apertos acontecem?",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Descreva como organizou a contagem e por que nenhum caso foi repetido ou esquecido.",
-                          "answerLabel": "Quantidade de casos ou fichas"
+                          "answerLabel": "Quantos apertos?"
                         },
                         "initialState": {
                           "kind": "arrangement",
@@ -2030,7 +2183,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Cada dupla aperta as mãos uma vez. Contar os cumprimentos de cada pessoa conta cada aperto duas vezes. Quantos apertos distintos há?",
+                    "prompt": "4 pessoas apertam as mãos, uma vez cada dupla. Quantos apertos acontecem?",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -2042,11 +2195,11 @@
                       },
                       "activity": {
                         "title": "Conte as pontas e os pares",
-                        "prompt": "Cada dupla aperta as mãos uma vez. Contar os cumprimentos de cada pessoa conta cada aperto duas vezes. Quantos apertos distintos há?",
+                        "prompt": "4 pessoas apertam as mãos, uma vez cada dupla. Quantos apertos acontecem?",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Descreva como organizou a contagem e por que nenhum caso foi repetido ou esquecido.",
-                        "answerLabel": "Quantidade de casos ou fichas"
+                        "answerLabel": "Quantos apertos?"
                       },
                       "initialState": {
                         "kind": "arrangement",
@@ -2065,11 +2218,11 @@
                         },
                         "activity": {
                           "title": "Conte as pontas e os pares",
-                          "prompt": "Cada dupla aperta as mãos uma vez. Contar os cumprimentos de cada pessoa conta cada aperto duas vezes. Quantos apertos distintos há?",
+                          "prompt": "Agora são 5 pessoas. Cada dupla aperta as mãos uma vez. Quantos apertos acontecem?",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Descreva como organizou a contagem e por que nenhum caso foi repetido ou esquecido.",
-                          "answerLabel": "Quantidade de casos ou fichas"
+                          "answerLabel": "Quantos apertos?"
                         },
                         "initialState": {
                           "kind": "arrangement",
@@ -2253,7 +2406,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Escolha uma equipe entre as pessoas. A mesma equipe em outra ordem continua sendo uma só escolha.",
+                    "prompt": "Quantas duplas diferentes dá para formar com 4 pessoas? A dupla Debinha e Dedé é a mesma que Dedé e Debinha.",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -2265,11 +2418,11 @@
                       },
                       "activity": {
                         "title": "Uma equipe, sem cargos",
-                        "prompt": "Escolha uma equipe entre as pessoas. A mesma equipe em outra ordem continua sendo uma só escolha.",
+                        "prompt": "Quantas duplas diferentes dá para formar com 4 pessoas? A dupla Debinha e Dedé é a mesma que Dedé e Debinha.",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Descreva como organizou a contagem e por que nenhum caso foi repetido ou esquecido.",
-                        "answerLabel": "Quantidade de casos ou fichas"
+                        "answerLabel": "Quantas duplas?"
                       },
                       "initialState": {
                         "kind": "arrangement",
@@ -2288,11 +2441,11 @@
                         },
                         "activity": {
                           "title": "Uma equipe, sem cargos",
-                          "prompt": "Escolha uma equipe entre as pessoas. A mesma equipe em outra ordem continua sendo uma só escolha.",
+                          "prompt": "Agora são 5 pessoas. Quantas duplas diferentes dá para formar? A ordem não importa.",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Descreva como organizou a contagem e por que nenhum caso foi repetido ou esquecido.",
-                          "answerLabel": "Quantidade de casos ou fichas"
+                          "answerLabel": "Quantas duplas?"
                         },
                         "initialState": {
                           "kind": "arrangement",
@@ -2374,7 +2527,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Escolha uma equipe entre as pessoas. A mesma equipe em outra ordem continua sendo uma só escolha.",
+                    "prompt": "Quantas duplas diferentes dá para formar com 4 pessoas? A dupla Debinha e Dedé é a mesma que Dedé e Debinha.",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -2386,11 +2539,11 @@
                       },
                       "activity": {
                         "title": "Uma equipe, sem cargos",
-                        "prompt": "Escolha uma equipe entre as pessoas. A mesma equipe em outra ordem continua sendo uma só escolha.",
+                        "prompt": "Quantas duplas diferentes dá para formar com 4 pessoas? A dupla Debinha e Dedé é a mesma que Dedé e Debinha.",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Descreva como organizou a contagem e por que nenhum caso foi repetido ou esquecido.",
-                        "answerLabel": "Quantidade de casos ou fichas"
+                        "answerLabel": "Quantas duplas?"
                       },
                       "initialState": {
                         "kind": "arrangement",
@@ -2409,11 +2562,11 @@
                         },
                         "activity": {
                           "title": "Uma equipe, sem cargos",
-                          "prompt": "Escolha uma equipe entre as pessoas. A mesma equipe em outra ordem continua sendo uma só escolha.",
+                          "prompt": "Agora são 5 pessoas. Quantas duplas diferentes dá para formar? A ordem não importa.",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Descreva como organizou a contagem e por que nenhum caso foi repetido ou esquecido.",
-                          "answerLabel": "Quantidade de casos ou fichas"
+                          "answerLabel": "Quantas duplas?"
                         },
                         "initialState": {
                           "kind": "arrangement",
@@ -2597,7 +2750,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Há uma ficha A para cada posição menos uma e uma ficha B. Troque a posição de B e conte as palavras distintas. As fichas A são indistinguíveis.",
+                    "prompt": "Você tem 2 fichas A iguais e 1 ficha B. Quantas filas diferentes dá para fazer com as 3?",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -2609,11 +2762,11 @@
                       },
                       "activity": {
                         "title": "Filas com letras repetidas",
-                        "prompt": "Há uma ficha A para cada posição menos uma e uma ficha B. Troque a posição de B e conte as palavras distintas. As fichas A são indistinguíveis.",
+                        "prompt": "Você tem 2 fichas A iguais e 1 ficha B. Quantas filas diferentes dá para fazer com as 3?",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Descreva como organizou a contagem e por que nenhum caso foi repetido ou esquecido.",
-                        "answerLabel": "Quantidade de casos ou fichas"
+                        "answerLabel": "Quantas filas?"
                       },
                       "initialState": {
                         "kind": "arrangement",
@@ -2632,11 +2785,11 @@
                         },
                         "activity": {
                           "title": "Filas com letras repetidas",
-                          "prompt": "Há uma ficha A para cada posição menos uma e uma ficha B. Troque a posição de B e conte as palavras distintas. As fichas A são indistinguíveis.",
+                          "prompt": "Agora são 3 fichas A iguais e 1 ficha B. Quantas filas diferentes dá para fazer com as 4?",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Descreva como organizou a contagem e por que nenhum caso foi repetido ou esquecido.",
-                          "answerLabel": "Quantidade de casos ou fichas"
+                          "answerLabel": "Quantas filas?"
                         },
                         "initialState": {
                           "kind": "arrangement",
@@ -2718,7 +2871,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Há uma ficha A para cada posição menos uma e uma ficha B. Troque a posição de B e conte as palavras distintas. As fichas A são indistinguíveis.",
+                    "prompt": "Você tem 2 fichas A iguais e 1 ficha B. Quantas filas diferentes dá para fazer com as 3?",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -2730,11 +2883,11 @@
                       },
                       "activity": {
                         "title": "Filas com letras repetidas",
-                        "prompt": "Há uma ficha A para cada posição menos uma e uma ficha B. Troque a posição de B e conte as palavras distintas. As fichas A são indistinguíveis.",
+                        "prompt": "Você tem 2 fichas A iguais e 1 ficha B. Quantas filas diferentes dá para fazer com as 3?",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Descreva como organizou a contagem e por que nenhum caso foi repetido ou esquecido.",
-                        "answerLabel": "Quantidade de casos ou fichas"
+                        "answerLabel": "Quantas filas?"
                       },
                       "initialState": {
                         "kind": "arrangement",
@@ -2753,11 +2906,11 @@
                         },
                         "activity": {
                           "title": "Filas com letras repetidas",
-                          "prompt": "Há uma ficha A para cada posição menos uma e uma ficha B. Troque a posição de B e conte as palavras distintas. As fichas A são indistinguíveis.",
+                          "prompt": "Agora são 3 fichas A iguais e 1 ficha B. Quantas filas diferentes dá para fazer com as 4?",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Descreva como organizou a contagem e por que nenhum caso foi repetido ou esquecido.",
-                          "answerLabel": "Quantidade de casos ou fichas"
+                          "answerLabel": "Quantas filas?"
                         },
                         "initialState": {
                           "kind": "arrangement",
@@ -2947,7 +3100,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Marque quais estudantes participam de quais clubes. Quantos vínculos estudante–clube existem? Conte por estudante e depois por clube; ambas as somas precisam contar os mesmos vínculos.",
+                    "prompt": "A tabela mostra quem participa de cada clube. Quantas inscrições há ao todo?",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -2959,11 +3112,11 @@
                       },
                       "activity": {
                         "title": "Contar vínculos por linha ou coluna",
-                        "prompt": "Marque quais estudantes participam de quais clubes. Quantos vínculos estudante–clube existem? Conte por estudante e depois por clube; ambas as somas precisam contar os mesmos vínculos.",
+                        "prompt": "A tabela mostra quem participa de cada clube. Quantas inscrições há ao todo?",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
-                        "answerLabel": "Quantidade"
+                        "answerLabel": "Quantas inscrições?"
                       },
                       "initialState": {
                         "kind": "relations",
@@ -2991,18 +3144,18 @@
                         },
                         "activity": {
                           "title": "Contar vínculos por linha ou coluna",
-                          "prompt": "Marque quais estudantes participam de quais clubes. Quantos vínculos estudante–clube existem? Conte por estudante e depois por clube; ambas as somas precisam contar os mesmos vínculos.",
+                          "prompt": "Esta é outra turma. Quantas inscrições há ao todo na tabela?",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
-                          "answerLabel": "Quantidade"
+                          "answerLabel": "Quantas inscrições?"
                         },
                         "initialState": {
                           "kind": "relations",
                           "links": [
                             true,
                             true,
-                            false,
+                            true,
                             true,
                             true,
                             false,
@@ -3086,7 +3239,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Marque quais estudantes participam de quais clubes. Quantos vínculos estudante–clube existem? Conte por estudante e depois por clube; ambas as somas precisam contar os mesmos vínculos.",
+                    "prompt": "A tabela mostra quem participa de cada clube. Quantas inscrições há ao todo?",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -3098,11 +3251,11 @@
                       },
                       "activity": {
                         "title": "Contar vínculos por linha ou coluna",
-                        "prompt": "Marque quais estudantes participam de quais clubes. Quantos vínculos estudante–clube existem? Conte por estudante e depois por clube; ambas as somas precisam contar os mesmos vínculos.",
+                        "prompt": "A tabela mostra quem participa de cada clube. Quantas inscrições há ao todo?",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
-                        "answerLabel": "Quantidade"
+                        "answerLabel": "Quantas inscrições?"
                       },
                       "initialState": {
                         "kind": "relations",
@@ -3130,18 +3283,18 @@
                         },
                         "activity": {
                           "title": "Contar vínculos por linha ou coluna",
-                          "prompt": "Marque quais estudantes participam de quais clubes. Quantos vínculos estudante–clube existem? Conte por estudante e depois por clube; ambas as somas precisam contar os mesmos vínculos.",
+                          "prompt": "Esta é outra turma. Quantas inscrições há ao todo na tabela?",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
-                          "answerLabel": "Quantidade"
+                          "answerLabel": "Quantas inscrições?"
                         },
                         "initialState": {
                           "kind": "relations",
                           "links": [
                             true,
                             true,
-                            false,
+                            true,
                             true,
                             true,
                             false,
@@ -3333,7 +3486,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na linha selecionada, qual percentual dos livros está na coluna 1? O denominador é o total daquela linha, não o total da tabela.",
+                    "prompt": "Olhe só a linha 1. Quantos por cento dos livros dela estão na coluna 1?",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -3345,11 +3498,11 @@
                       },
                       "activity": {
                         "title": "Qual é a base do percentual?",
-                        "prompt": "Na linha selecionada, qual percentual dos livros está na coluna 1? O denominador é o total daquela linha, não o total da tabela.",
+                        "prompt": "Olhe só a linha 1. Quantos por cento dos livros dela estão na coluna 1?",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
-                        "answerLabel": "Percentual (de 0 a 100)",
+                        "answerLabel": "Quantos por cento?",
                         "inputSymbols": ["decimal", "fraction"]
                       },
                       "initialState": {
@@ -3368,11 +3521,11 @@
                         },
                         "activity": {
                           "title": "Qual é a base do percentual?",
-                          "prompt": "Na linha selecionada, qual percentual dos livros está na coluna 1? O denominador é o total daquela linha, não o total da tabela.",
+                          "prompt": "Olhe só a linha 2. Quantos por cento dos livros dela estão na coluna 1?",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
-                          "answerLabel": "Percentual (de 0 a 100)",
+                          "answerLabel": "Quantos por cento?",
                           "inputSymbols": ["decimal", "fraction"]
                         },
                         "initialState": {
@@ -3454,7 +3607,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Na linha selecionada, qual percentual dos livros está na coluna 1? O denominador é o total daquela linha, não o total da tabela.",
+                    "prompt": "Olhe só a linha 1. Quantos por cento dos livros dela estão na coluna 1?",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -3466,11 +3619,11 @@
                       },
                       "activity": {
                         "title": "Qual é a base do percentual?",
-                        "prompt": "Na linha selecionada, qual percentual dos livros está na coluna 1? O denominador é o total daquela linha, não o total da tabela.",
+                        "prompt": "Olhe só a linha 1. Quantos por cento dos livros dela estão na coluna 1?",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
-                        "answerLabel": "Percentual (de 0 a 100)",
+                        "answerLabel": "Quantos por cento?",
                         "inputSymbols": ["decimal", "fraction"]
                       },
                       "initialState": {
@@ -3489,11 +3642,11 @@
                         },
                         "activity": {
                           "title": "Qual é a base do percentual?",
-                          "prompt": "Na linha selecionada, qual percentual dos livros está na coluna 1? O denominador é o total daquela linha, não o total da tabela.",
+                          "prompt": "Olhe só a linha 2. Quantos por cento dos livros dela estão na coluna 1?",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
-                          "answerLabel": "Percentual (de 0 a 100)",
+                          "answerLabel": "Quantos por cento?",
                           "inputSymbols": ["decimal", "fraction"]
                         },
                         "initialState": {
@@ -3683,7 +3836,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Quantos livros a coluna 2 tem a mais que a coluna 1? Some todas as linhas; se houver menos livros, use um número negativo.",
+                    "prompt": "Some as três linhas. Quantos livros a coluna 2 tem a mais que a coluna 1?",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -3695,11 +3848,11 @@
                       },
                       "activity": {
                         "title": "Somar colunas e comparar totais",
-                        "prompt": "Quantos livros a coluna 2 tem a mais que a coluna 1? Some todas as linhas; se houver menos livros, use um número negativo.",
+                        "prompt": "Some as três linhas. Quantos livros a coluna 2 tem a mais que a coluna 1?",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
-                        "answerLabel": "Quantidade de livros",
+                        "answerLabel": "Quantos livros a mais?",
                         "inputSymbols": ["negative"]
                       },
                       "initialState": {
@@ -3718,11 +3871,11 @@
                         },
                         "activity": {
                           "title": "Somar colunas e comparar totais",
-                          "prompt": "Quantos livros a coluna 2 tem a mais que a coluna 1? Some todas as linhas; se houver menos livros, use um número negativo.",
+                          "prompt": "Esta é outra tabela. Quantos livros a coluna 2 tem a mais que a coluna 1?",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
-                          "answerLabel": "Quantidade de livros",
+                          "answerLabel": "Quantos livros a mais?",
                           "inputSymbols": ["negative"]
                         },
                         "initialState": {
@@ -3804,7 +3957,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Quantos livros a coluna 2 tem a mais que a coluna 1? Some todas as linhas; se houver menos livros, use um número negativo.",
+                    "prompt": "Some as três linhas. Quantos livros a coluna 2 tem a mais que a coluna 1?",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -3816,11 +3969,11 @@
                       },
                       "activity": {
                         "title": "Somar colunas e comparar totais",
-                        "prompt": "Quantos livros a coluna 2 tem a mais que a coluna 1? Some todas as linhas; se houver menos livros, use um número negativo.",
+                        "prompt": "Some as três linhas. Quantos livros a coluna 2 tem a mais que a coluna 1?",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
-                        "answerLabel": "Quantidade de livros",
+                        "answerLabel": "Quantos livros a mais?",
                         "inputSymbols": ["negative"]
                       },
                       "initialState": {
@@ -3839,11 +3992,11 @@
                         },
                         "activity": {
                           "title": "Somar colunas e comparar totais",
-                          "prompt": "Quantos livros a coluna 2 tem a mais que a coluna 1? Some todas as linhas; se houver menos livros, use um número negativo.",
+                          "prompt": "Esta é outra tabela. Quantos livros a coluna 2 tem a mais que a coluna 1?",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
-                          "answerLabel": "Quantidade de livros",
+                          "answerLabel": "Quantos livros a mais?",
                           "inputSymbols": ["negative"]
                         },
                         "initialState": {
@@ -4027,7 +4180,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual frase nega corretamente “Todos os alunos resolveram pelo menos um problema”?",
+                    "prompt": "“Todos os alunos resolveram pelo menos um problema.” Essa frase é falsa. O que é certo que aconteceu?",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -4039,11 +4192,11 @@
                       },
                       "activity": {
                         "title": "Todo ou existe?",
-                        "prompt": "Qual frase nega corretamente “Todos os alunos resolveram pelo menos um problema”?",
+                        "prompt": "“Todos os alunos resolveram pelo menos um problema.” Essa frase é falsa. O que é certo que aconteceu?",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
-                        "answerLabel": "Sua conclusão",
+                        "answerLabel": "O que é certo?",
                         "choices": [
                           "Nenhum aluno resolveu um problema",
                           "Existe um aluno que não resolveu nenhum problema",
@@ -4064,16 +4217,16 @@
                         },
                         "activity": {
                           "title": "Todo ou existe?",
-                          "prompt": "Qual frase nega corretamente “Todos os alunos resolveram pelo menos um problema”?",
+                          "prompt": "Agora a frase é outra: “Existe um problema que ninguém resolveu.” Ela é falsa. O que é certo que aconteceu?",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
-                          "answerLabel": "Sua conclusão",
+                          "answerLabel": "O que é certo?",
                           "choices": [
-                            "Nenhum aluno resolveu um problema",
-                            "Existe um aluno que não resolveu nenhum problema",
-                            "Todos resolveram todos os problemas",
-                            "Existe um problema que ninguém resolveu"
+                            "Todos os alunos resolveram todos os problemas",
+                            "Cada aluno resolveu pelo menos um problema",
+                            "Cada problema foi resolvido por pelo menos um aluno",
+                            "Nenhum aluno resolveu nenhum problema"
                           ]
                         },
                         "initialState": {
@@ -4152,7 +4305,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual frase nega corretamente “Todos os alunos resolveram pelo menos um problema”?",
+                    "prompt": "“Todos os alunos resolveram pelo menos um problema.” Essa frase é falsa. O que é certo que aconteceu?",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -4164,11 +4317,11 @@
                       },
                       "activity": {
                         "title": "Todo ou existe?",
-                        "prompt": "Qual frase nega corretamente “Todos os alunos resolveram pelo menos um problema”?",
+                        "prompt": "“Todos os alunos resolveram pelo menos um problema.” Essa frase é falsa. O que é certo que aconteceu?",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
-                        "answerLabel": "Sua conclusão",
+                        "answerLabel": "O que é certo?",
                         "choices": [
                           "Nenhum aluno resolveu um problema",
                           "Existe um aluno que não resolveu nenhum problema",
@@ -4189,16 +4342,16 @@
                         },
                         "activity": {
                           "title": "Todo ou existe?",
-                          "prompt": "Qual frase nega corretamente “Todos os alunos resolveram pelo menos um problema”?",
+                          "prompt": "Agora a frase é outra: “Existe um problema que ninguém resolveu.” Ela é falsa. O que é certo que aconteceu?",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
-                          "answerLabel": "Sua conclusão",
+                          "answerLabel": "O que é certo?",
                           "choices": [
-                            "Nenhum aluno resolveu um problema",
-                            "Existe um aluno que não resolveu nenhum problema",
-                            "Todos resolveram todos os problemas",
-                            "Existe um problema que ninguém resolveu"
+                            "Todos os alunos resolveram todos os problemas",
+                            "Cada aluno resolveu pelo menos um problema",
+                            "Cada problema foi resolvido por pelo menos um aluno",
+                            "Nenhum aluno resolveu nenhum problema"
                           ]
                         },
                         "initialState": {
@@ -4385,7 +4538,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A promoção vale somente para grupos completos: leve L e pague P. Qual é o preço efetivo de cada unidade levada em um grupo? Compare preço da etiqueta, total pago e unidades recebidas.",
+                    "prompt": "Cada suco custa R$ 6. Na promoção, você leva 4 e paga 3. Quanto sai cada suco?",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -4397,11 +4550,11 @@
                       },
                       "activity": {
                         "title": "Levar mais e pagar menos unidades",
-                        "prompt": "A promoção vale somente para grupos completos: leve L e pague P. Qual é o preço efetivo de cada unidade levada em um grupo? Compare preço da etiqueta, total pago e unidades recebidas.",
+                        "prompt": "Cada suco custa R$ 6. Na promoção, você leva 4 e paga 3. Quanto sai cada suco?",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
-                        "answerLabel": "Seu valor em R$",
+                        "answerLabel": "Quanto sai cada suco, em reais",
                         "answerHint": "Arredonde apenas a resposta final aos centavos. Não é preciso escrever R$.",
                         "inputSymbols": ["decimal", "fraction"]
                       },
@@ -4423,11 +4576,11 @@
                         },
                         "activity": {
                           "title": "Levar mais e pagar menos unidades",
-                          "prompt": "A promoção vale somente para grupos completos: leve L e pague P. Qual é o preço efetivo de cada unidade levada em um grupo? Compare preço da etiqueta, total pago e unidades recebidas.",
+                          "prompt": "Agora cada suco custa R$ 9. Na promoção, você leva 5 e paga 3. Quanto sai cada suco?",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
-                          "answerLabel": "Seu valor em R$",
+                          "answerLabel": "Quanto sai cada suco, em reais",
                           "answerHint": "Arredonde apenas a resposta final aos centavos. Não é preciso escrever R$.",
                           "inputSymbols": ["decimal", "fraction"]
                         },
@@ -4512,7 +4665,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A promoção vale somente para grupos completos: leve L e pague P. Qual é o preço efetivo de cada unidade levada em um grupo? Compare preço da etiqueta, total pago e unidades recebidas.",
+                    "prompt": "Cada suco custa R$ 6. Na promoção, você leva 4 e paga 3. Quanto sai cada suco?",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -4524,11 +4677,11 @@
                       },
                       "activity": {
                         "title": "Levar mais e pagar menos unidades",
-                        "prompt": "A promoção vale somente para grupos completos: leve L e pague P. Qual é o preço efetivo de cada unidade levada em um grupo? Compare preço da etiqueta, total pago e unidades recebidas.",
+                        "prompt": "Cada suco custa R$ 6. Na promoção, você leva 4 e paga 3. Quanto sai cada suco?",
                         "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                         "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                         "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
-                        "answerLabel": "Seu valor em R$",
+                        "answerLabel": "Quanto sai cada suco, em reais",
                         "answerHint": "Arredonde apenas a resposta final aos centavos. Não é preciso escrever R$.",
                         "inputSymbols": ["decimal", "fraction"]
                       },
@@ -4550,11 +4703,11 @@
                         },
                         "activity": {
                           "title": "Levar mais e pagar menos unidades",
-                          "prompt": "A promoção vale somente para grupos completos: leve L e pague P. Qual é o preço efetivo de cada unidade levada em um grupo? Compare preço da etiqueta, total pago e unidades recebidas.",
+                          "prompt": "Agora cada suco custa R$ 9. Na promoção, você leva 5 e paga 3. Quanto sai cada suco?",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
-                          "answerLabel": "Seu valor em R$",
+                          "answerLabel": "Quanto sai cada suco, em reais",
                           "answerHint": "Arredonde apenas a resposta final aos centavos. Não é preciso escrever R$.",
                           "inputSymbols": ["decimal", "fraction"]
                         },
@@ -4747,7 +4900,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um triângulo isósceles tem base 2a e lados iguais c. A altura divide a base ao meio. Qual é a área? Primeiro encontre a altura perpendicular; o lado inclinado não é a altura. Para resultados irracionais, use 3 casas decimais.",
+                    "prompt": "Um triângulo isósceles tem base 6 e dois lados iguais de 5. Qual é a área dele?",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -4759,11 +4912,11 @@
                       },
                       "activity": {
                         "title": "Construir e medir triângulos",
-                        "prompt": "Um triângulo isósceles tem base 2a e lados iguais c. A altura divide a base ao meio. Qual é a área? Primeiro encontre a altura perpendicular; o lado inclinado não é a altura. Para resultados irracionais, use 3 casas decimais.",
+                        "prompt": "Um triângulo isósceles tem base 6 e dois lados iguais de 5. Qual é a área dele?",
                         "prediction": "O que você acha que vai acontecer? Faça uma previsão antes de mexer.",
                         "observation": "Mude uma coisa de cada vez. O que mudou? O que permaneceu igual?",
                         "explanationPrompt": "Como a representação ajuda a explicar sua resposta?",
-                        "answerLabel": "Sua área em unidades quadradas",
+                        "answerLabel": "Qual é a área?",
                         "answerHint": "A unidade do campo já está incluída. Use decimal com vírgula ou uma fração; tolerância de 0,001 para aproximações.",
                         "inputSymbols": ["decimal", "fraction"]
                       },
@@ -4787,11 +4940,11 @@
                         },
                         "activity": {
                           "title": "Construir e medir triângulos",
-                          "prompt": "Um triângulo isósceles tem base 2a e lados iguais c. A altura divide a base ao meio. Qual é a área? Primeiro encontre a altura perpendicular; o lado inclinado não é a altura. Para resultados irracionais, use 3 casas decimais.",
+                          "prompt": "Agora um triângulo isósceles tem base 10 e dois lados iguais de 13. Qual é a área dele?",
                           "prediction": "O que você acha que vai acontecer? Faça uma previsão antes de mexer.",
                           "observation": "Mude uma coisa de cada vez. O que mudou? O que permaneceu igual?",
                           "explanationPrompt": "Como a representação ajuda a explicar sua resposta?",
-                          "answerLabel": "Sua área em unidades quadradas",
+                          "answerLabel": "Qual é a área?",
                           "answerHint": "A unidade do campo já está incluída. Use decimal com vírgula ou uma fração; tolerância de 0,001 para aproximações.",
                           "inputSymbols": ["decimal", "fraction"]
                         },
@@ -4878,7 +5031,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um triângulo isósceles tem base 2a e lados iguais c. A altura divide a base ao meio. Qual é a área? Primeiro encontre a altura perpendicular; o lado inclinado não é a altura. Para resultados irracionais, use 3 casas decimais.",
+                    "prompt": "Um triângulo isósceles tem base 6 e dois lados iguais de 5. Qual é a área dele?",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -4890,11 +5043,11 @@
                       },
                       "activity": {
                         "title": "Construir e medir triângulos",
-                        "prompt": "Um triângulo isósceles tem base 2a e lados iguais c. A altura divide a base ao meio. Qual é a área? Primeiro encontre a altura perpendicular; o lado inclinado não é a altura. Para resultados irracionais, use 3 casas decimais.",
+                        "prompt": "Um triângulo isósceles tem base 6 e dois lados iguais de 5. Qual é a área dele?",
                         "prediction": "O que você acha que vai acontecer? Faça uma previsão antes de mexer.",
                         "observation": "Mude uma coisa de cada vez. O que mudou? O que permaneceu igual?",
                         "explanationPrompt": "Como a representação ajuda a explicar sua resposta?",
-                        "answerLabel": "Sua área em unidades quadradas",
+                        "answerLabel": "Qual é a área?",
                         "answerHint": "A unidade do campo já está incluída. Use decimal com vírgula ou uma fração; tolerância de 0,001 para aproximações.",
                         "inputSymbols": ["decimal", "fraction"]
                       },
@@ -4918,11 +5071,11 @@
                         },
                         "activity": {
                           "title": "Construir e medir triângulos",
-                          "prompt": "Um triângulo isósceles tem base 2a e lados iguais c. A altura divide a base ao meio. Qual é a área? Primeiro encontre a altura perpendicular; o lado inclinado não é a altura. Para resultados irracionais, use 3 casas decimais.",
+                          "prompt": "Agora um triângulo isósceles tem base 10 e dois lados iguais de 13. Qual é a área dele?",
                           "prediction": "O que você acha que vai acontecer? Faça uma previsão antes de mexer.",
                           "observation": "Mude uma coisa de cada vez. O que mudou? O que permaneceu igual?",
                           "explanationPrompt": "Como a representação ajuda a explicar sua resposta?",
-                          "answerLabel": "Sua área em unidades quadradas",
+                          "answerLabel": "Qual é a área?",
                           "answerHint": "A unidade do campo já está incluída. Use decimal com vírgula ou uma fração; tolerância de 0,001 para aproximações.",
                           "inputSymbols": ["decimal", "fraction"]
                         },
@@ -5109,7 +5262,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Mova o pé da altura alterando p e q. Os três triângulos retângulos são semelhantes. Responda a medida selecionada: altura, cateto esquerdo, cateto direito ou hipotenusa. Relacione as projeções com h²=pq e cateto²=projeção·hipotenusa.",
+                    "prompt": "A altura divide a hipotenusa deste triângulo retângulo em 9 e 16. Quanto mede a altura?",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -5121,11 +5274,11 @@
                       },
                       "activity": {
                         "title": "A altura encontra a hipotenusa",
-                        "prompt": "Mova o pé da altura alterando p e q. Os três triângulos retângulos são semelhantes. Responda a medida selecionada: altura, cateto esquerdo, cateto direito ou hipotenusa. Relacione as projeções com h²=pq e cateto²=projeção·hipotenusa.",
+                        "prompt": "A altura divide a hipotenusa deste triângulo retângulo em 9 e 16. Quanto mede a altura?",
                         "prediction": "O que você acha que vai acontecer? Faça uma previsão antes de mexer.",
                         "observation": "Mude uma coisa de cada vez. O que mudou? O que permaneceu igual?",
                         "explanationPrompt": "Como a representação ajuda a explicar sua resposta?",
-                        "answerLabel": "Sua resposta",
+                        "answerLabel": "Quanto mede a altura?",
                         "answerHint": "Comprimentos e áreas usam as unidades indicadas; não escreva a unidade. Use 3 casas decimais se precisar.",
                         "inputSymbols": ["decimal", "fraction"]
                       },
@@ -5144,11 +5297,11 @@
                         },
                         "activity": {
                           "title": "A altura encontra a hipotenusa",
-                          "prompt": "Mova o pé da altura alterando p e q. Os três triângulos retângulos são semelhantes. Responda a medida selecionada: altura, cateto esquerdo, cateto direito ou hipotenusa. Relacione as projeções com h²=pq e cateto²=projeção·hipotenusa.",
+                          "prompt": "Agora a altura divide a hipotenusa em 4 e 9. Quanto mede o lado esquerdo do triângulo grande? Use 3 casas depois da vírgula.",
                           "prediction": "O que você acha que vai acontecer? Faça uma previsão antes de mexer.",
                           "observation": "Mude uma coisa de cada vez. O que mudou? O que permaneceu igual?",
                           "explanationPrompt": "Como a representação ajuda a explicar sua resposta?",
-                          "answerLabel": "Sua resposta",
+                          "answerLabel": "Quanto mede o lado esquerdo?",
                           "answerHint": "Comprimentos e áreas usam as unidades indicadas; não escreva a unidade. Use 3 casas decimais se precisar.",
                           "inputSymbols": ["decimal", "fraction"]
                         },
@@ -5230,7 +5383,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Mova o pé da altura alterando p e q. Os três triângulos retângulos são semelhantes. Responda a medida selecionada: altura, cateto esquerdo, cateto direito ou hipotenusa. Relacione as projeções com h²=pq e cateto²=projeção·hipotenusa.",
+                    "prompt": "A altura divide a hipotenusa deste triângulo retângulo em 9 e 16. Quanto mede a altura?",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -5242,11 +5395,11 @@
                       },
                       "activity": {
                         "title": "A altura encontra a hipotenusa",
-                        "prompt": "Mova o pé da altura alterando p e q. Os três triângulos retângulos são semelhantes. Responda a medida selecionada: altura, cateto esquerdo, cateto direito ou hipotenusa. Relacione as projeções com h²=pq e cateto²=projeção·hipotenusa.",
+                        "prompt": "A altura divide a hipotenusa deste triângulo retângulo em 9 e 16. Quanto mede a altura?",
                         "prediction": "O que você acha que vai acontecer? Faça uma previsão antes de mexer.",
                         "observation": "Mude uma coisa de cada vez. O que mudou? O que permaneceu igual?",
                         "explanationPrompt": "Como a representação ajuda a explicar sua resposta?",
-                        "answerLabel": "Sua resposta",
+                        "answerLabel": "Quanto mede a altura?",
                         "answerHint": "Comprimentos e áreas usam as unidades indicadas; não escreva a unidade. Use 3 casas decimais se precisar.",
                         "inputSymbols": ["decimal", "fraction"]
                       },
@@ -5265,11 +5418,11 @@
                         },
                         "activity": {
                           "title": "A altura encontra a hipotenusa",
-                          "prompt": "Mova o pé da altura alterando p e q. Os três triângulos retângulos são semelhantes. Responda a medida selecionada: altura, cateto esquerdo, cateto direito ou hipotenusa. Relacione as projeções com h²=pq e cateto²=projeção·hipotenusa.",
+                          "prompt": "Agora a altura divide a hipotenusa em 4 e 9. Quanto mede o lado esquerdo do triângulo grande? Use 3 casas depois da vírgula.",
                           "prediction": "O que você acha que vai acontecer? Faça uma previsão antes de mexer.",
                           "observation": "Mude uma coisa de cada vez. O que mudou? O que permaneceu igual?",
                           "explanationPrompt": "Como a representação ajuda a explicar sua resposta?",
-                          "answerLabel": "Sua resposta",
+                          "answerLabel": "Quanto mede o lado esquerdo?",
                           "answerHint": "Comprimentos e áreas usam as unidades indicadas; não escreva a unidade. Use 3 casas decimais se precisar.",
                           "inputSymbols": ["decimal", "fraction"]
                         },
@@ -5451,7 +5604,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A hipotenusa c e um cateto a são conhecidos. Qual é o outro cateto? A hipotenusa é sempre maior que cada cateto; aqui c deve permanecer maior que a. Para resultados irracionais, use 3 casas decimais.",
+                    "prompt": "Neste triângulo retângulo, a hipotenusa mede 5 e um cateto mede 3. Quanto mede o outro cateto?",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -5463,11 +5616,11 @@
                       },
                       "activity": {
                         "title": "Construir e medir triângulos",
-                        "prompt": "A hipotenusa c e um cateto a são conhecidos. Qual é o outro cateto? A hipotenusa é sempre maior que cada cateto; aqui c deve permanecer maior que a. Para resultados irracionais, use 3 casas decimais.",
+                        "prompt": "Neste triângulo retângulo, a hipotenusa mede 5 e um cateto mede 3. Quanto mede o outro cateto?",
                         "prediction": "O que você acha que vai acontecer? Faça uma previsão antes de mexer.",
                         "observation": "Mude uma coisa de cada vez. O que mudou? O que permaneceu igual?",
                         "explanationPrompt": "Como a representação ajuda a explicar sua resposta?",
-                        "answerLabel": "Sua medida em unidades de comprimento",
+                        "answerLabel": "Quanto mede o outro cateto?",
                         "answerHint": "A unidade do campo já está incluída. Use decimal com vírgula ou uma fração; tolerância de 0,001 para aproximações.",
                         "inputSymbols": ["decimal", "fraction"]
                       },
@@ -5491,11 +5644,11 @@
                         },
                         "activity": {
                           "title": "Construir e medir triângulos",
-                          "prompt": "A hipotenusa c e um cateto a são conhecidos. Qual é o outro cateto? A hipotenusa é sempre maior que cada cateto; aqui c deve permanecer maior que a. Para resultados irracionais, use 3 casas decimais.",
+                          "prompt": "Agora a hipotenusa mede 13 e um cateto mede 5. Quanto mede o outro cateto?",
                           "prediction": "O que você acha que vai acontecer? Faça uma previsão antes de mexer.",
                           "observation": "Mude uma coisa de cada vez. O que mudou? O que permaneceu igual?",
                           "explanationPrompt": "Como a representação ajuda a explicar sua resposta?",
-                          "answerLabel": "Sua medida em unidades de comprimento",
+                          "answerLabel": "Quanto mede o outro cateto?",
                           "answerHint": "A unidade do campo já está incluída. Use decimal com vírgula ou uma fração; tolerância de 0,001 para aproximações.",
                           "inputSymbols": ["decimal", "fraction"]
                         },
@@ -5582,7 +5735,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A hipotenusa c e um cateto a são conhecidos. Qual é o outro cateto? A hipotenusa é sempre maior que cada cateto; aqui c deve permanecer maior que a. Para resultados irracionais, use 3 casas decimais.",
+                    "prompt": "Neste triângulo retângulo, a hipotenusa mede 5 e um cateto mede 3. Quanto mede o outro cateto?",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -5594,11 +5747,11 @@
                       },
                       "activity": {
                         "title": "Construir e medir triângulos",
-                        "prompt": "A hipotenusa c e um cateto a são conhecidos. Qual é o outro cateto? A hipotenusa é sempre maior que cada cateto; aqui c deve permanecer maior que a. Para resultados irracionais, use 3 casas decimais.",
+                        "prompt": "Neste triângulo retângulo, a hipotenusa mede 5 e um cateto mede 3. Quanto mede o outro cateto?",
                         "prediction": "O que você acha que vai acontecer? Faça uma previsão antes de mexer.",
                         "observation": "Mude uma coisa de cada vez. O que mudou? O que permaneceu igual?",
                         "explanationPrompt": "Como a representação ajuda a explicar sua resposta?",
-                        "answerLabel": "Sua medida em unidades de comprimento",
+                        "answerLabel": "Quanto mede o outro cateto?",
                         "answerHint": "A unidade do campo já está incluída. Use decimal com vírgula ou uma fração; tolerância de 0,001 para aproximações.",
                         "inputSymbols": ["decimal", "fraction"]
                       },
@@ -5622,11 +5775,11 @@
                         },
                         "activity": {
                           "title": "Construir e medir triângulos",
-                          "prompt": "A hipotenusa c e um cateto a são conhecidos. Qual é o outro cateto? A hipotenusa é sempre maior que cada cateto; aqui c deve permanecer maior que a. Para resultados irracionais, use 3 casas decimais.",
+                          "prompt": "Agora a hipotenusa mede 13 e um cateto mede 5. Quanto mede o outro cateto?",
                           "prediction": "O que você acha que vai acontecer? Faça uma previsão antes de mexer.",
                           "observation": "Mude uma coisa de cada vez. O que mudou? O que permaneceu igual?",
                           "explanationPrompt": "Como a representação ajuda a explicar sua resposta?",
-                          "answerLabel": "Sua medida em unidades de comprimento",
+                          "answerLabel": "Quanto mede o outro cateto?",
                           "answerHint": "A unidade do campo já está incluída. Use decimal com vírgula ou uma fração; tolerância de 0,001 para aproximações.",
                           "inputSymbols": ["decimal", "fraction"]
                         },
@@ -5819,7 +5972,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Os lados a e b são catetos de um triângulo retângulo. Construa um quadrado em cada lado. Qual é a hipotenusa? Compare a² + b² com a área do quadrado maior. Para resultados irracionais, use 3 casas decimais.",
+                    "prompt": "Os quadrados dos catetos 3 e 4 têm áreas 9 e 16. O quadrado da hipotenusa tem a soma dessas áreas. Quanto mede a hipotenusa?",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -5831,11 +5984,11 @@
                       },
                       "activity": {
                         "title": "Construir e medir triângulos",
-                        "prompt": "Os lados a e b são catetos de um triângulo retângulo. Construa um quadrado em cada lado. Qual é a hipotenusa? Compare a² + b² com a área do quadrado maior. Para resultados irracionais, use 3 casas decimais.",
+                        "prompt": "Os quadrados dos catetos 3 e 4 têm áreas 9 e 16. O quadrado da hipotenusa tem a soma dessas áreas. Quanto mede a hipotenusa?",
                         "prediction": "O que você acha que vai acontecer? Faça uma previsão antes de mexer.",
                         "observation": "Mude uma coisa de cada vez. O que mudou? O que permaneceu igual?",
                         "explanationPrompt": "Como a representação ajuda a explicar sua resposta?",
-                        "answerLabel": "Sua medida em unidades de comprimento",
+                        "answerLabel": "Quanto mede a hipotenusa?",
                         "answerHint": "A unidade do campo já está incluída. Use decimal com vírgula ou uma fração; tolerância de 0,001 para aproximações.",
                         "inputSymbols": ["decimal", "fraction"]
                       },
@@ -5859,11 +6012,11 @@
                         },
                         "activity": {
                           "title": "Construir e medir triângulos",
-                          "prompt": "Os lados a e b são catetos de um triângulo retângulo. Construa um quadrado em cada lado. Qual é a hipotenusa? Compare a² + b² com a área do quadrado maior. Para resultados irracionais, use 3 casas decimais.",
+                          "prompt": "Agora os catetos medem 5 e 12. Quanto mede a hipotenusa?",
                           "prediction": "O que você acha que vai acontecer? Faça uma previsão antes de mexer.",
                           "observation": "Mude uma coisa de cada vez. O que mudou? O que permaneceu igual?",
                           "explanationPrompt": "Como a representação ajuda a explicar sua resposta?",
-                          "answerLabel": "Sua medida em unidades de comprimento",
+                          "answerLabel": "Quanto mede a hipotenusa?",
                           "answerHint": "A unidade do campo já está incluída. Use decimal com vírgula ou uma fração; tolerância de 0,001 para aproximações.",
                           "inputSymbols": ["decimal", "fraction"]
                         },
@@ -5950,7 +6103,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Os lados a e b são catetos de um triângulo retângulo. Construa um quadrado em cada lado. Qual é a hipotenusa? Compare a² + b² com a área do quadrado maior. Para resultados irracionais, use 3 casas decimais.",
+                    "prompt": "Os quadrados dos catetos 3 e 4 têm áreas 9 e 16. O quadrado da hipotenusa tem a soma dessas áreas. Quanto mede a hipotenusa?",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -5962,11 +6115,11 @@
                       },
                       "activity": {
                         "title": "Construir e medir triângulos",
-                        "prompt": "Os lados a e b são catetos de um triângulo retângulo. Construa um quadrado em cada lado. Qual é a hipotenusa? Compare a² + b² com a área do quadrado maior. Para resultados irracionais, use 3 casas decimais.",
+                        "prompt": "Os quadrados dos catetos 3 e 4 têm áreas 9 e 16. O quadrado da hipotenusa tem a soma dessas áreas. Quanto mede a hipotenusa?",
                         "prediction": "O que você acha que vai acontecer? Faça uma previsão antes de mexer.",
                         "observation": "Mude uma coisa de cada vez. O que mudou? O que permaneceu igual?",
                         "explanationPrompt": "Como a representação ajuda a explicar sua resposta?",
-                        "answerLabel": "Sua medida em unidades de comprimento",
+                        "answerLabel": "Quanto mede a hipotenusa?",
                         "answerHint": "A unidade do campo já está incluída. Use decimal com vírgula ou uma fração; tolerância de 0,001 para aproximações.",
                         "inputSymbols": ["decimal", "fraction"]
                       },
@@ -5990,11 +6143,11 @@
                         },
                         "activity": {
                           "title": "Construir e medir triângulos",
-                          "prompt": "Os lados a e b são catetos de um triângulo retângulo. Construa um quadrado em cada lado. Qual é a hipotenusa? Compare a² + b² com a área do quadrado maior. Para resultados irracionais, use 3 casas decimais.",
+                          "prompt": "Agora os catetos medem 5 e 12. Quanto mede a hipotenusa?",
                           "prediction": "O que você acha que vai acontecer? Faça uma previsão antes de mexer.",
                           "observation": "Mude uma coisa de cada vez. O que mudou? O que permaneceu igual?",
                           "explanationPrompt": "Como a representação ajuda a explicar sua resposta?",
-                          "answerLabel": "Sua medida em unidades de comprimento",
+                          "answerLabel": "Quanto mede a hipotenusa?",
                           "answerHint": "A unidade do campo já está incluída. Use decimal com vírgula ou uma fração; tolerância de 0,001 para aproximações.",
                           "inputSymbols": ["decimal", "fraction"]
                         },
@@ -6187,7 +6340,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Construa um triângulo com lados a, b e c. Ele é acutângulo, retângulo ou obtusângulo? Compare o quadrado do maior lado com a soma dos quadrados dos outros dois. Para resultados irracionais, use 3 casas decimais.",
+                    "prompt": "Um triângulo tem lados 3, 4 e 5. Ele é acutângulo, retângulo ou obtusângulo?",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -6199,11 +6352,11 @@
                       },
                       "activity": {
                         "title": "Construir e medir triângulos",
-                        "prompt": "Construa um triângulo com lados a, b e c. Ele é acutângulo, retângulo ou obtusângulo? Compare o quadrado do maior lado com a soma dos quadrados dos outros dois. Para resultados irracionais, use 3 casas decimais.",
+                        "prompt": "Um triângulo tem lados 3, 4 e 5. Ele é acutângulo, retângulo ou obtusângulo?",
                         "prediction": "O que você acha que vai acontecer? Faça uma previsão antes de mexer.",
                         "observation": "Mude uma coisa de cada vez. O que mudou? O que permaneceu igual?",
                         "explanationPrompt": "Como a representação ajuda a explicar sua resposta?",
-                        "answerLabel": "Classificação",
+                        "answerLabel": "Que tipo é?",
                         "answerHint": "A unidade do campo já está incluída. Use decimal com vírgula ou uma fração; tolerância de 0,001 para aproximações.",
                         "choices": ["acutângulo", "retângulo", "obtusângulo"]
                       },
@@ -6227,18 +6380,18 @@
                         },
                         "activity": {
                           "title": "Construir e medir triângulos",
-                          "prompt": "Construa um triângulo com lados a, b e c. Ele é acutângulo, retângulo ou obtusângulo? Compare o quadrado do maior lado com a soma dos quadrados dos outros dois. Para resultados irracionais, use 3 casas decimais.",
+                          "prompt": "Agora um triângulo tem lados 4, 5 e 6. Ele é acutângulo, retângulo ou obtusângulo?",
                           "prediction": "O que você acha que vai acontecer? Faça uma previsão antes de mexer.",
                           "observation": "Mude uma coisa de cada vez. O que mudou? O que permaneceu igual?",
                           "explanationPrompt": "Como a representação ajuda a explicar sua resposta?",
-                          "answerLabel": "Classificação",
+                          "answerLabel": "Que tipo é?",
                           "answerHint": "A unidade do campo já está incluída. Use decimal com vírgula ou uma fração; tolerância de 0,001 para aproximações.",
                           "choices": ["acutângulo", "retângulo", "obtusângulo"]
                         },
                         "initialState": {
-                          "a": 5,
-                          "b": 12,
-                          "c": 13,
+                          "a": 4,
+                          "b": 5,
+                          "c": 6,
                           "angle": 45,
                           "secondAngle": 60,
                           "radius": 4,
@@ -6318,7 +6471,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Construa um triângulo com lados a, b e c. Ele é acutângulo, retângulo ou obtusângulo? Compare o quadrado do maior lado com a soma dos quadrados dos outros dois. Para resultados irracionais, use 3 casas decimais.",
+                    "prompt": "Um triângulo tem lados 3, 4 e 5. Ele é acutângulo, retângulo ou obtusângulo?",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -6330,11 +6483,11 @@
                       },
                       "activity": {
                         "title": "Construir e medir triângulos",
-                        "prompt": "Construa um triângulo com lados a, b e c. Ele é acutângulo, retângulo ou obtusângulo? Compare o quadrado do maior lado com a soma dos quadrados dos outros dois. Para resultados irracionais, use 3 casas decimais.",
+                        "prompt": "Um triângulo tem lados 3, 4 e 5. Ele é acutângulo, retângulo ou obtusângulo?",
                         "prediction": "O que você acha que vai acontecer? Faça uma previsão antes de mexer.",
                         "observation": "Mude uma coisa de cada vez. O que mudou? O que permaneceu igual?",
                         "explanationPrompt": "Como a representação ajuda a explicar sua resposta?",
-                        "answerLabel": "Classificação",
+                        "answerLabel": "Que tipo é?",
                         "answerHint": "A unidade do campo já está incluída. Use decimal com vírgula ou uma fração; tolerância de 0,001 para aproximações.",
                         "choices": ["acutângulo", "retângulo", "obtusângulo"]
                       },
@@ -6358,18 +6511,18 @@
                         },
                         "activity": {
                           "title": "Construir e medir triângulos",
-                          "prompt": "Construa um triângulo com lados a, b e c. Ele é acutângulo, retângulo ou obtusângulo? Compare o quadrado do maior lado com a soma dos quadrados dos outros dois. Para resultados irracionais, use 3 casas decimais.",
+                          "prompt": "Agora um triângulo tem lados 4, 5 e 6. Ele é acutângulo, retângulo ou obtusângulo?",
                           "prediction": "O que você acha que vai acontecer? Faça uma previsão antes de mexer.",
                           "observation": "Mude uma coisa de cada vez. O que mudou? O que permaneceu igual?",
                           "explanationPrompt": "Como a representação ajuda a explicar sua resposta?",
-                          "answerLabel": "Classificação",
+                          "answerLabel": "Que tipo é?",
                           "answerHint": "A unidade do campo já está incluída. Use decimal com vírgula ou uma fração; tolerância de 0,001 para aproximações.",
                           "choices": ["acutângulo", "retângulo", "obtusângulo"]
                         },
                         "initialState": {
-                          "a": 5,
-                          "b": 12,
-                          "c": 13,
+                          "a": 4,
+                          "b": 5,
+                          "c": 6,
                           "angle": 45,
                           "secondAngle": 60,
                           "radius": 4,
@@ -6555,7 +6708,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Escolha losango ou trapézio. Trace as perpendiculares e use Pitágoras nos triângulos formados. Responda a medida selecionada. No trapézio isósceles, a diferença entre bases é dividida em duas projeções iguais; no retângulo, fica toda em um lado. No losango, cada cateto é metade de uma diagonal.",
+                    "prompt": "Um trapézio retângulo tem bases de 10 e 6, e o lado inclinado mede 5. Qual é a área?",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -6567,11 +6720,11 @@
                       },
                       "activity": {
                         "title": "Descobrir a altura antes da área",
-                        "prompt": "Escolha losango ou trapézio. Trace as perpendiculares e use Pitágoras nos triângulos formados. Responda a medida selecionada. No trapézio isósceles, a diferença entre bases é dividida em duas projeções iguais; no retângulo, fica toda em um lado. No losango, cada cateto é metade de uma diagonal.",
+                        "prompt": "Um trapézio retângulo tem bases de 10 e 6, e o lado inclinado mede 5. Qual é a área?",
                         "prediction": "O que você acha que vai acontecer? Faça uma previsão antes de mexer.",
                         "observation": "Mude uma coisa de cada vez. O que mudou? O que permaneceu igual?",
                         "explanationPrompt": "Como a representação ajuda a explicar sua resposta?",
-                        "answerLabel": "Sua resposta",
+                        "answerLabel": "Qual é a área?",
                         "answerHint": "Comprimentos e áreas usam as unidades indicadas; não escreva a unidade. Use 3 casas decimais se precisar.",
                         "inputSymbols": ["decimal", "fraction"]
                       },
@@ -6595,11 +6748,11 @@
                         },
                         "activity": {
                           "title": "Descobrir a altura antes da área",
-                          "prompt": "Escolha losango ou trapézio. Trace as perpendiculares e use Pitágoras nos triângulos formados. Responda a medida selecionada. No trapézio isósceles, a diferença entre bases é dividida em duas projeções iguais; no retângulo, fica toda em um lado. No losango, cada cateto é metade de uma diagonal.",
+                          "prompt": "Agora um losango tem diagonais de 6 e 8. Quanto mede cada lado?",
                           "prediction": "O que você acha que vai acontecer? Faça uma previsão antes de mexer.",
                           "observation": "Mude uma coisa de cada vez. O que mudou? O que permaneceu igual?",
                           "explanationPrompt": "Como a representação ajuda a explicar sua resposta?",
-                          "answerLabel": "Sua resposta",
+                          "answerLabel": "Quanto mede o lado?",
                           "answerHint": "Comprimentos e áreas usam as unidades indicadas; não escreva a unidade. Use 3 casas decimais se precisar.",
                           "inputSymbols": ["decimal", "fraction"]
                         },
@@ -6686,7 +6839,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Escolha losango ou trapézio. Trace as perpendiculares e use Pitágoras nos triângulos formados. Responda a medida selecionada. No trapézio isósceles, a diferença entre bases é dividida em duas projeções iguais; no retângulo, fica toda em um lado. No losango, cada cateto é metade de uma diagonal.",
+                    "prompt": "Um trapézio retângulo tem bases de 10 e 6, e o lado inclinado mede 5. Qual é a área?",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -6698,11 +6851,11 @@
                       },
                       "activity": {
                         "title": "Descobrir a altura antes da área",
-                        "prompt": "Escolha losango ou trapézio. Trace as perpendiculares e use Pitágoras nos triângulos formados. Responda a medida selecionada. No trapézio isósceles, a diferença entre bases é dividida em duas projeções iguais; no retângulo, fica toda em um lado. No losango, cada cateto é metade de uma diagonal.",
+                        "prompt": "Um trapézio retângulo tem bases de 10 e 6, e o lado inclinado mede 5. Qual é a área?",
                         "prediction": "O que você acha que vai acontecer? Faça uma previsão antes de mexer.",
                         "observation": "Mude uma coisa de cada vez. O que mudou? O que permaneceu igual?",
                         "explanationPrompt": "Como a representação ajuda a explicar sua resposta?",
-                        "answerLabel": "Sua resposta",
+                        "answerLabel": "Qual é a área?",
                         "answerHint": "Comprimentos e áreas usam as unidades indicadas; não escreva a unidade. Use 3 casas decimais se precisar.",
                         "inputSymbols": ["decimal", "fraction"]
                       },
@@ -6726,11 +6879,11 @@
                         },
                         "activity": {
                           "title": "Descobrir a altura antes da área",
-                          "prompt": "Escolha losango ou trapézio. Trace as perpendiculares e use Pitágoras nos triângulos formados. Responda a medida selecionada. No trapézio isósceles, a diferença entre bases é dividida em duas projeções iguais; no retângulo, fica toda em um lado. No losango, cada cateto é metade de uma diagonal.",
+                          "prompt": "Agora um losango tem diagonais de 6 e 8. Quanto mede cada lado?",
                           "prediction": "O que você acha que vai acontecer? Faça uma previsão antes de mexer.",
                           "observation": "Mude uma coisa de cada vez. O que mudou? O que permaneceu igual?",
                           "explanationPrompt": "Como a representação ajuda a explicar sua resposta?",
-                          "answerLabel": "Sua resposta",
+                          "answerLabel": "Quanto mede o lado?",
                           "answerHint": "Comprimentos e áreas usam as unidades indicadas; não escreva a unidade. Use 3 casas decimais se precisar.",
                           "inputSymbols": ["decimal", "fraction"]
                         },
@@ -6917,7 +7070,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Ajuste as três dimensões do bloco retangular. Calcule primeiro a diagonal da base e depois a diagonal espacial. Quanto mede a diagonal espacial?",
+                    "prompt": "Um bloco mede 3 por 4 no fundo e 6 de altura. Quanto mede a linha de um canto ao canto oposto, por dentro? Use 3 casas.",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -6929,11 +7082,11 @@
                       },
                       "activity": {
                         "title": "De um vértice ao oposto",
-                        "prompt": "Ajuste as três dimensões do bloco retangular. Calcule primeiro a diagonal da base e depois a diagonal espacial. Quanto mede a diagonal espacial?",
+                        "prompt": "Um bloco mede 3 por 4 no fundo e 6 de altura. Quanto mede a linha de um canto ao canto oposto, por dentro? Use 3 casas.",
                         "prediction": "Antes de mexer, o que você acha que vai acontecer? Pode escolher uma ideia ou fazer uma montagem.",
                         "observation": "Mude uma coisa de cada vez. O que mudou e o que ficou igual?",
                         "explanationPrompt": "Use sua montagem para explicar como você chegou à resposta.",
-                        "answerLabel": "Diagonal espacial em cm",
+                        "answerLabel": "Quanto mede a linha?",
                         "answerHint": "Use decimal ou fração. Quando necessário, arredonde para 4 casas decimais.",
                         "inputSymbols": ["decimal", "fraction"]
                       },
@@ -6965,11 +7118,11 @@
                         },
                         "activity": {
                           "title": "De um vértice ao oposto",
-                          "prompt": "Ajuste as três dimensões do bloco retangular. Calcule primeiro a diagonal da base e depois a diagonal espacial. Quanto mede a diagonal espacial?",
+                          "prompt": "Agora o bloco mede 4 por 4 no fundo e 6 de altura. Quanto mede a linha de um canto ao canto oposto, por dentro? Use 3 casas.",
                           "prediction": "Antes de mexer, o que você acha que vai acontecer? Pode escolher uma ideia ou fazer uma montagem.",
                           "observation": "Mude uma coisa de cada vez. O que mudou e o que ficou igual?",
                           "explanationPrompt": "Use sua montagem para explicar como você chegou à resposta.",
-                          "answerLabel": "Diagonal espacial em cm",
+                          "answerLabel": "Quanto mede a linha?",
                           "answerHint": "Use decimal ou fração. Quando necessário, arredonde para 4 casas decimais.",
                           "inputSymbols": ["decimal", "fraction"]
                         },
@@ -7064,7 +7217,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Ajuste as três dimensões do bloco retangular. Calcule primeiro a diagonal da base e depois a diagonal espacial. Quanto mede a diagonal espacial?",
+                    "prompt": "Um bloco mede 3 por 4 no fundo e 6 de altura. Quanto mede a linha de um canto ao canto oposto, por dentro? Use 3 casas.",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -7076,11 +7229,11 @@
                       },
                       "activity": {
                         "title": "De um vértice ao oposto",
-                        "prompt": "Ajuste as três dimensões do bloco retangular. Calcule primeiro a diagonal da base e depois a diagonal espacial. Quanto mede a diagonal espacial?",
+                        "prompt": "Um bloco mede 3 por 4 no fundo e 6 de altura. Quanto mede a linha de um canto ao canto oposto, por dentro? Use 3 casas.",
                         "prediction": "Antes de mexer, o que você acha que vai acontecer? Pode escolher uma ideia ou fazer uma montagem.",
                         "observation": "Mude uma coisa de cada vez. O que mudou e o que ficou igual?",
                         "explanationPrompt": "Use sua montagem para explicar como você chegou à resposta.",
-                        "answerLabel": "Diagonal espacial em cm",
+                        "answerLabel": "Quanto mede a linha?",
                         "answerHint": "Use decimal ou fração. Quando necessário, arredonde para 4 casas decimais.",
                         "inputSymbols": ["decimal", "fraction"]
                       },
@@ -7112,11 +7265,11 @@
                         },
                         "activity": {
                           "title": "De um vértice ao oposto",
-                          "prompt": "Ajuste as três dimensões do bloco retangular. Calcule primeiro a diagonal da base e depois a diagonal espacial. Quanto mede a diagonal espacial?",
+                          "prompt": "Agora o bloco mede 4 por 4 no fundo e 6 de altura. Quanto mede a linha de um canto ao canto oposto, por dentro? Use 3 casas.",
                           "prediction": "Antes de mexer, o que você acha que vai acontecer? Pode escolher uma ideia ou fazer uma montagem.",
                           "observation": "Mude uma coisa de cada vez. O que mudou e o que ficou igual?",
                           "explanationPrompt": "Use sua montagem para explicar como você chegou à resposta.",
-                          "answerLabel": "Diagonal espacial em cm",
+                          "answerLabel": "Quanto mede a linha?",
                           "answerHint": "Use decimal ou fração. Quando necessário, arredonde para 4 casas decimais.",
                           "inputSymbols": ["decimal", "fraction"]
                         },
@@ -7313,7 +7466,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Escolha um poliedro convexo e observe suas faces. Conte vértices V, arestas A e faces F. Qual é o valor de V − A + F? Esta investigação usa apenas poliedros convexos.",
+                    "prompt": "Conte os vértices (cantos), as arestas (linhas) e as faces (lados planos) do bloco. Quanto dá vértices − arestas + faces?",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -7325,11 +7478,11 @@
                       },
                       "activity": {
                         "title": "Vértices, arestas e faces",
-                        "prompt": "Escolha um poliedro convexo e observe suas faces. Conte vértices V, arestas A e faces F. Qual é o valor de V − A + F? Esta investigação usa apenas poliedros convexos.",
+                        "prompt": "Conte os vértices (cantos), as arestas (linhas) e as faces (lados planos) do bloco. Quanto dá vértices − arestas + faces?",
                         "prediction": "Antes de mexer, o que você acha que vai acontecer? Pode escolher uma ideia ou fazer uma montagem.",
                         "observation": "Mude uma coisa de cada vez. O que mudou e o que ficou igual?",
                         "explanationPrompt": "Use sua montagem para explicar como você chegou à resposta.",
-                        "answerLabel": "Valor de V − A + F",
+                        "answerLabel": "Quanto dá a conta?",
                         "answerHint": "Responda com um número inteiro."
                       },
                       "initialState": {
@@ -7360,11 +7513,11 @@
                         },
                         "activity": {
                           "title": "Vértices, arestas e faces",
-                          "prompt": "Escolha um poliedro convexo e observe suas faces. Conte vértices V, arestas A e faces F. Qual é o valor de V − A + F? Esta investigação usa apenas poliedros convexos.",
+                          "prompt": "Agora conte os vértices (cantos), as arestas (linhas) e as faces (lados planos) da pirâmide. Quanto dá vértices − arestas + faces?",
                           "prediction": "Antes de mexer, o que você acha que vai acontecer? Pode escolher uma ideia ou fazer uma montagem.",
                           "observation": "Mude uma coisa de cada vez. O que mudou e o que ficou igual?",
                           "explanationPrompt": "Use sua montagem para explicar como você chegou à resposta.",
-                          "answerLabel": "Valor de V − A + F",
+                          "answerLabel": "Quanto dá a conta?",
                           "answerHint": "Responda com um número inteiro."
                         },
                         "initialState": {
@@ -7458,7 +7611,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Escolha um poliedro convexo e observe suas faces. Conte vértices V, arestas A e faces F. Qual é o valor de V − A + F? Esta investigação usa apenas poliedros convexos.",
+                    "prompt": "Conte os vértices (cantos), as arestas (linhas) e as faces (lados planos) do bloco. Quanto dá vértices − arestas + faces?",
                     "hints": [],
                     "kind": "lab",
                     "config": {
@@ -7470,11 +7623,11 @@
                       },
                       "activity": {
                         "title": "Vértices, arestas e faces",
-                        "prompt": "Escolha um poliedro convexo e observe suas faces. Conte vértices V, arestas A e faces F. Qual é o valor de V − A + F? Esta investigação usa apenas poliedros convexos.",
+                        "prompt": "Conte os vértices (cantos), as arestas (linhas) e as faces (lados planos) do bloco. Quanto dá vértices − arestas + faces?",
                         "prediction": "Antes de mexer, o que você acha que vai acontecer? Pode escolher uma ideia ou fazer uma montagem.",
                         "observation": "Mude uma coisa de cada vez. O que mudou e o que ficou igual?",
                         "explanationPrompt": "Use sua montagem para explicar como você chegou à resposta.",
-                        "answerLabel": "Valor de V − A + F",
+                        "answerLabel": "Quanto dá a conta?",
                         "answerHint": "Responda com um número inteiro."
                       },
                       "initialState": {
@@ -7505,11 +7658,11 @@
                         },
                         "activity": {
                           "title": "Vértices, arestas e faces",
-                          "prompt": "Escolha um poliedro convexo e observe suas faces. Conte vértices V, arestas A e faces F. Qual é o valor de V − A + F? Esta investigação usa apenas poliedros convexos.",
+                          "prompt": "Agora conte os vértices (cantos), as arestas (linhas) e as faces (lados planos) da pirâmide. Quanto dá vértices − arestas + faces?",
                           "prediction": "Antes de mexer, o que você acha que vai acontecer? Pode escolher uma ideia ou fazer uma montagem.",
                           "observation": "Mude uma coisa de cada vez. O que mudou e o que ficou igual?",
                           "explanationPrompt": "Use sua montagem para explicar como você chegou à resposta.",
-                          "answerLabel": "Valor de V − A + F",
+                          "answerLabel": "Quanto dá a conta?",
                           "answerHint": "Responda com um número inteiro."
                         },
                         "initialState": {
@@ -7626,8 +7779,8 @@
       "key": "mo.arquiteto.divisibilidade.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 01",
-        "description": "Resolver, conferir e explicar uma relação de divisibilidade.",
+        "title": "Triplicou, somou um, e o resto?",
+        "description": "Divisibilidade: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -7695,10 +7848,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um número deixa resto 2 na divisão por 5. Qual resto seu triplo mais 1 deixa por 5?",
+                    "prompt": "Um número deixa resto 2 na divisão por 5. Você faz o triplo dele e soma 1. Qual é o resto agora, também por 5?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Escolha um número fácil que deixa resto 2, como o 7.",
+                      "O triplo de 7 é 21. Some 1 e divida por 5. Quanto sobra?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -7708,8 +7861,29 @@
                     "solution": {
                       "value": 2.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "3×2+1=7, cujo resto por 5 é 2."
+                      "misreads": [
+                        {
+                          "value": 7,
+                          "feedback": "7 passa de 5. Ainda dá para tirar um grupo de 5."
+                        },
+                        {
+                          "value": 1,
+                          "feedback": "1 é o resto só do triplo. Falta somar 1."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "3 é o que falta para o próximo múltiplo de 5. Ou você só somou 2 + 1. Faça o triplo primeiro."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "Você somou 1 duas vezes ou esqueceu o triplo. Teste com o número 7."
+                        },
+                        {
+                          "value": 0,
+                          "feedback": "Com o 7 dá 22. O 22 não está na tabuada do 5."
+                        }
+                      ],
+                      "explanation": "O resto 2 vira 3 × 2 + 1 = 7. E 7 = 5 + 2. O resto é 2. Com o 7: 21 + 1 = 22, que também deixa 2."
                     },
                     "representationTools": "math-board"
                   }
@@ -7779,12 +7953,12 @@
       "key": "mo.arquiteto.mdc.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 02",
-        "description": "Resolver, conferir e explicar uma relação de mdc.",
+        "title": "Duas luzes piscam juntas",
+        "description": "Usar MMC e MDC em encontros, engrenagens e pisos.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Usar MMC e MDC em encontros, engrenagens e pisos.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -7848,10 +8022,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Dois sinais repetem a cada 24 e 36 segundos. Tocam juntos agora. Daqui a quantos segundos voltam a coincidir?",
+                    "prompt": "Duas luzes piscam juntas agora. Uma pisca a cada 8 segundos e a outra a cada 12. Daqui a quantos segundos elas piscam juntas de novo?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Quando a primeira pisca? 8, 16, 24… E a segunda?",
+                      "A segunda pisca em 12, 24, 36… Qual número está nas duas filas?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -7862,10 +8036,27 @@
                       }
                     },
                     "solution": {
-                      "value": 72.0,
+                      "value": 24,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "MMC(24,36)=72."
+                      "misreads": [
+                        {
+                          "value": 20,
+                          "feedback": "Você somou 8 + 12. Procure um número que esteja nas duas filas."
+                        },
+                        {
+                          "value": 96,
+                          "feedback": "Em 96 elas piscam juntas, mas não é a primeira vez."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "4 divide os dois. A pergunta é o contrário: um múltiplo dos dois."
+                        },
+                        {
+                          "value": 48,
+                          "feedback": "Em 48 elas piscam juntas, mas não é a primeira vez."
+                        }
+                      ],
+                      "explanation": "8, 16, 24 e 12, 24. O primeiro número nas duas filas é 24."
                     },
                     "representationTools": "math-board"
                   }
@@ -7899,7 +8090,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Mdc",
+              "topic": "Divisores e múltiplos em comum",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -7935,12 +8126,12 @@
       "key": "mo.arquiteto.mdc.intermediate.2",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 03",
-        "description": "Resolver, conferir e explicar uma relação de mdc.",
+        "title": "Piscadas juntas em dois minutos",
+        "description": "Usar MMC e MDC em encontros, engrenagens e pisos.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Usar MMC e MDC em encontros, engrenagens e pisos.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -8004,24 +8195,42 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Dois sinais repetem a cada 8 e 12 segundos. Tocam juntos agora. Daqui a quantos segundos voltam a coincidir?",
+                    "prompt": "Duas luzes piscam juntas agora. Uma pisca a cada 8 segundos e a outra a cada 12. Nos próximos 2 minutos, quantas vezes elas piscam juntas, sem contar agora?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "De quantos em quantos segundos elas piscam juntas?",
+                      "É de 24 em 24 segundos. 2 minutos têm 120 segundos."
                     ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"],
-                      "unit": {
-                        "symbol": "s"
-                      }
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 24.0,
+                      "value": 5,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "MMC(8,12)=24."
+                      "misreads": [
+                        {
+                          "value": 6,
+                          "feedback": "Você contou a piscada de agora."
+                        },
+                        {
+                          "value": 24,
+                          "feedback": "24 é o tempo entre dois encontros."
+                        },
+                        {
+                          "value": 25,
+                          "feedback": "Você somou as piscadas das duas. Conte só as juntas."
+                        },
+                        {
+                          "value": 15,
+                          "feedback": "Você contou só a primeira luz."
+                        },
+                        {
+                          "value": 10,
+                          "feedback": "Você contou só a segunda luz."
+                        }
+                      ],
+                      "explanation": "Elas se encontram a cada 24 segundos. 120 ÷ 24 = 5 vezes."
                     },
                     "representationTools": "math-board"
                   }
@@ -8055,7 +8264,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Mdc",
+              "topic": "Divisores e múltiplos em comum",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -8091,12 +8300,12 @@
       "key": "mo.arquiteto.mdc.intermediate.3",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 04",
-        "description": "Resolver, conferir e explicar uma relação de mdc.",
+        "title": "Três ônibus saem ao mesmo tempo",
+        "description": "Usar MMC e MDC em encontros, engrenagens e pisos.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Usar MMC e MDC em encontros, engrenagens e pisos.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -8160,24 +8369,45 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Dois sinais repetem a cada 12 e 18 segundos. Tocam juntos agora. Daqui a quantos segundos voltam a coincidir?",
+                    "prompt": "Três ônibus saem juntos agora. Um sai a cada 4 minutos, outro a cada 6 e outro a cada 10. Daqui a quantos minutos os três saem juntos de novo?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Primeiro junte 4 e 6. Quando esses dois saem juntos?",
+                      "Eles saem juntos a cada 12 minutos. Agora encontre com o 10."
                     ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
                       "acceptedForms": ["integer", "decimal", "fraction"],
                       "unit": {
-                        "symbol": "s"
+                        "symbol": "min"
                       }
                     },
                     "solution": {
-                      "value": 36.0,
+                      "value": 60,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "MMC(12,18)=36."
+                      "misreads": [
+                        {
+                          "value": 20,
+                          "feedback": "20 é múltiplo de 4 e de 10, mas não de 6. E você somou os três."
+                        },
+                        {
+                          "value": 240,
+                          "feedback": "240 serve, mas não é a primeira vez."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "12 não é múltiplo de 10."
+                        },
+                        {
+                          "value": 30,
+                          "feedback": "30 não é múltiplo de 4."
+                        },
+                        {
+                          "value": 120,
+                          "feedback": "120 serve, mas não é a primeira vez."
+                        }
+                      ],
+                      "explanation": "4 e 6 se encontram a cada 12. 12 e 10 se encontram em 60."
                     },
                     "representationTools": "math-board"
                   }
@@ -8211,7 +8441,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Mdc",
+              "topic": "Divisores e múltiplos em comum",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -8247,12 +8477,12 @@
       "key": "mo.arquiteto.mdc.intermediate.4",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 05",
-        "description": "Resolver, conferir e explicar uma relação de mdc.",
+        "title": "Engrenagens de volta ao começo",
+        "description": "Usar MMC e MDC em encontros, engrenagens e pisos.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Usar MMC e MDC em encontros, engrenagens e pisos.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -8316,24 +8546,38 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Dois sinais repetem a cada 16 e 24 segundos. Tocam juntos agora. Daqui a quantos segundos voltam a coincidir?",
+                    "prompt": "Duas engrenagens giram juntas. A pequena tem 24 dentes e a grande, 36. Quantas voltas a pequena dá até as duas voltarem à posição do começo?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Depois de quantos dentes as duas completam voltas inteiras?",
+                      "São 72 dentes. Quantas voltas de 24 são?"
                     ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"],
-                      "unit": {
-                        "symbol": "s"
-                      }
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 48.0,
+                      "value": 3,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "MMC(16,24)=48."
+                      "misreads": [
+                        {
+                          "value": 2,
+                          "feedback": "2 são as voltas da grande."
+                        },
+                        {
+                          "value": 72,
+                          "feedback": "72 são os dentes que passaram. Falta dividir por 24."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "12 divide 24 e 36. Aqui você precisa de um múltiplo dos dois."
+                        },
+                        {
+                          "value": 36,
+                          "feedback": "Com 36 voltas também volta, mas existe um número menor."
+                        }
+                      ],
+                      "explanation": "72 é o menor múltiplo de 24 e de 36. 72 ÷ 24 = 3 voltas da pequena."
                     },
                     "representationTools": "math-board"
                   }
@@ -8367,7 +8611,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Mdc",
+              "topic": "Divisores e múltiplos em comum",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -8403,8 +8647,8 @@
       "key": "mo.arquiteto.paridade.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 06",
-        "description": "Resolver, conferir e explicar uma relação de paridade.",
+        "title": "Três ímpares podem dar par?",
+        "description": "Pares e ímpares: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -8472,10 +8716,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "É possível que a soma de três números ímpares seja par? Explique por pares ou por expressões.",
+                    "prompt": "A soma de três números ímpares pode ser par? Como você sabe?",
                     "hints": [
-                      "Teste um caso pequeno e registre sua estratégia.",
-                      "Explique por que a ideia funciona para todos os casos permitidos."
+                      "Some dois ímpares, como 3 + 5. Deu par ou ímpar?",
+                      "Dois ímpares dão um par. Agora junte mais um ímpar."
                     ],
                     "kind": "justification",
                     "config": {
@@ -8483,12 +8727,12 @@
                       "maxLength": 4000
                     },
                     "solution": {
-                      "sampleResponse": "Não. Dois ímpares somam um par; somar outro ímpar produz ímpar.",
+                      "sampleResponse": "Não. Dois ímpares somam um par. Um par com mais um ímpar dá ímpar. Isso vale para quaisquer três ímpares.",
                       "rubric": [
-                        "Usa a paridade de cada parcela.",
-                        "Explica a soma dos três, não só um exemplo."
+                        "Disse o que dá somar dois ímpares.",
+                        "Juntei o terceiro e disse por que vale sempre."
                       ],
-                      "explanation": "Não. Dois ímpares somam um par; somar outro ímpar produz ímpar."
+                      "explanation": "Não. Dois ímpares somam um par. Um par com mais um ímpar dá ímpar. Isso vale para quaisquer três ímpares."
                     },
                     "representationTools": "math-board"
                   }
@@ -8522,7 +8766,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Paridade",
+              "topic": "Pares e ímpares",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -8558,8 +8802,8 @@
       "key": "mo.arquiteto.gavetas.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 07",
-        "description": "Resolver, conferir e explicar uma relação de gavetas.",
+        "title": "Uma caixa com quatro, com certeza",
+        "description": "Garantir no pior caso: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -8627,10 +8871,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é a menor quantidade de peças que garante pelo menos quatro numa mesma caixa, usando 6 caixas?",
+                    "prompt": "Você guarda bolinhas em 6 caixas. Quantas bolinhas, no mínimo, garantem que alguma caixa tenha pelo menos 4?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Tente evitar: quantas bolinhas cabem em cada caixa sem chegar a 4?",
+                      "Com 3 em cada uma das 6 caixas, nenhuma tem 4. Quantas são? E com mais uma?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -8640,8 +8884,29 @@
                     "solution": {
                       "value": 19.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Sem quatro, cabem no máximo três por caixa: 18; mais uma garante quatro."
+                      "misreads": [
+                        {
+                          "value": 18,
+                          "feedback": "Com 18, dá para pôr 3 em cada caixa. Nenhuma tem 4. Falta uma."
+                        },
+                        {
+                          "value": 24,
+                          "feedback": "Com 24 você garante, mas dá com menos. Quantas cabem com 3 em cada caixa?"
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "Quatro bolinhas podem ficar em caixas diferentes."
+                        },
+                        {
+                          "value": 25,
+                          "feedback": "Você encheu cada caixa com 4. O pior caso é 3 em cada uma."
+                        },
+                        {
+                          "value": 7,
+                          "feedback": "Com 7 você garante 2 numa caixa. Aqui são 4."
+                        }
+                      ],
+                      "explanation": "Com 3 em cada caixa são 6 × 3 = 18, e nenhuma tem 4. Mais uma bolinha garante: 18 + 1 = 19."
                     },
                     "representationTools": "math-board"
                   }
@@ -8675,7 +8940,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Gavetas",
+              "topic": "Garantir no pior caso",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -8711,12 +8976,12 @@
       "key": "mo.arquiteto.gavetas.intermediate.2",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 08",
-        "description": "Resolver, conferir e explicar uma relação de gavetas.",
+        "title": "Três aniversários no mesmo mês",
+        "description": "Garantir um resultado pensando no pior caso.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Garantir um resultado pensando no pior caso.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -8780,10 +9045,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é a menor quantidade de peças que garante pelo menos quatro numa mesma caixa, usando 2 caixas?",
+                    "prompt": "Num grupo, com certeza 3 pessoas fazem aniversário no mesmo mês. Quantas pessoas, no mínimo, tem esse grupo?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Quantas pessoas cabem sem nenhum mês chegar a 3?",
+                      "Com 2 em cada um dos 12 meses, são 24. E mais uma?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -8791,10 +9056,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 7.0,
+                      "value": 25,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Sem quatro, cabem no máximo três por caixa: 6; mais uma garante quatro."
+                      "misreads": [
+                        {
+                          "value": 24,
+                          "feedback": "Com 24, ainda dá para pôr 2 em cada mês."
+                        },
+                        {
+                          "value": 36,
+                          "feedback": "36 é mais do que precisa. Pense em 2 em cada mês."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "As 3 podem ser de meses diferentes."
+                        },
+                        {
+                          "value": 13,
+                          "feedback": "Com 13 há certeza de 2 no mesmo mês, e não de 3."
+                        }
+                      ],
+                      "explanation": "Com 24 pessoas, dá para pôr 2 em cada mês. A 25ª faz algum mês chegar a 3."
                     },
                     "representationTools": "math-board"
                   }
@@ -8828,7 +9110,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Gavetas",
+              "topic": "Garantir no pior caso",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -8864,12 +9146,12 @@
       "key": "mo.arquiteto.gavetas.intermediate.3",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 09",
-        "description": "Resolver, conferir e explicar uma relação de gavetas.",
+        "title": "Uma ficha de cada cor",
+        "description": "Garantir um resultado pensando no pior caso.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Garantir um resultado pensando no pior caso.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -8933,10 +9215,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é a menor quantidade de peças que garante pelo menos quatro numa mesma caixa, usando 3 caixas?",
+                    "prompt": "Um saco tem 8 fichas azuis, 5 verdes e 2 rosas. Sem olhar, quantas você tira para ter certeza de ter uma de cada cor?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Qual é o pior caso: que cor demora mais a aparecer?",
+                      "No pior caso saem todas as azuis e todas as verdes antes: 8 + 5."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -8944,10 +9226,31 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 10.0,
+                      "value": 14,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Sem quatro, cabem no máximo três por caixa: 9; mais uma garante quatro."
+                      "misreads": [
+                        {
+                          "value": 3,
+                          "feedback": "As 3 podem ser da mesma cor."
+                        },
+                        {
+                          "value": 13,
+                          "feedback": "Com 13, podem ter saído só azuis e verdes."
+                        },
+                        {
+                          "value": 15,
+                          "feedback": "15 são todas as fichas. Não precisa tirar todas."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "As 4 podem ser todas azuis."
+                        },
+                        {
+                          "value": 11,
+                          "feedback": "Você deixou a verde por último. A rosa demora mais, porque são só 2."
+                        }
+                      ],
+                      "explanation": "No pior caso saem as 8 azuis e as 5 verdes: 13 fichas. A 14ª é rosa."
                     },
                     "representationTools": "math-board"
                   }
@@ -8981,7 +9284,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Gavetas",
+              "topic": "Garantir no pior caso",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -9017,12 +9320,12 @@
       "key": "mo.arquiteto.gavetas.intermediate.4",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 10",
-        "description": "Resolver, conferir e explicar uma relação de gavetas.",
+        "title": "Nove números, linhas empatadas",
+        "description": "Garantir um resultado pensando no pior caso.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Garantir um resultado pensando no pior caso.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -9086,10 +9389,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Qual é a menor quantidade de peças que garante pelo menos quatro numa mesma caixa, usando 4 caixas?",
+                    "prompt": "Num quadrado mágico 3 × 3, você usa os números de 1 a 9, um em cada casa. As linhas têm todas a mesma soma. Qual é a soma de cada linha?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Quanto dá a soma de 1 até 9?",
+                      "A soma de todos é 45. Ela se divide em 3 linhas iguais."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -9097,10 +9400,31 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 13.0,
+                      "value": 15,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Sem quatro, cabem no máximo três por caixa: 12; mais uma garante quatro."
+                      "misreads": [
+                        {
+                          "value": 45,
+                          "feedback": "45 é a soma dos nove números. Divida pelas 3 linhas."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "Você dividiu 45 por 9. São 3 linhas, e não 9."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "Confira a soma de 1 a 9. Ela dá 45."
+                        },
+                        {
+                          "value": 18,
+                          "feedback": "Confira a soma de 1 a 9. Ela dá 45."
+                        },
+                        {
+                          "value": 10,
+                          "feedback": "Cada linha tem 3 números, e não 2."
+                        }
+                      ],
+                      "explanation": "1 + 2 + … + 9 = 45. São 3 linhas com a mesma soma: 45 ÷ 3 = 15."
                     },
                     "representationTools": "math-board"
                   }
@@ -9134,7 +9458,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Gavetas",
+              "topic": "Garantir no pior caso",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -9170,8 +9494,8 @@
       "key": "mo.arquiteto.equacao.intermediate.1",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 11",
-        "description": "Resolver, conferir e explicar uma relação de equacao.",
+        "title": "O maior tem dois a mais",
+        "description": "Equações: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -9239,10 +9563,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Dois números somam 10; a diferença entre o maior e o menor é 2. Qual é o maior?",
+                    "prompt": "Dois números somam 10. O maior tem 2 a mais que o menor. Qual é o maior?",
                     "hints": [
-                      "Diga o domínio e substitua a resposta nas condições originais.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Tire 2 de 10. O que sobra são dois números iguais.",
+                      "10 − 2 = 8. O menor é 8 ÷ 2. E o maior?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -9252,8 +9576,29 @@
                     "solution": {
                       "value": 6.0,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Somando as equações, duas vezes o maior é 12; maior=6."
+                      "misreads": [
+                        {
+                          "value": 4,
+                          "feedback": "4 é o menor. A pergunta pede o maior."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "Você dividiu 10 ao meio. Um tem 2 a mais."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "8 são os dois sem os 2 a mais. Falta dividir por 2."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "12 são dois números iguais ao maior. Falta dividir por 2."
+                        },
+                        {
+                          "value": 7,
+                          "feedback": "Você somou 2 na metade. A metade já tem uma parte dos 2."
+                        }
+                      ],
+                      "explanation": "10 − 2 = 8, e 8 ÷ 2 = 4 é o menor. O maior é 4 + 2 = 6."
                     },
                     "representationTools": "math-board"
                   }
@@ -9287,7 +9632,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Equacao",
+              "topic": "Equações",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -9323,12 +9668,12 @@
       "key": "mo.arquiteto.equacao.intermediate.2",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 12",
-        "description": "Resolver, conferir e explicar uma relação de equacao.",
+        "title": "A diferença passou da soma",
+        "description": "Escrever e resolver um sistema de duas equações.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Escrever e resolver um sistema de duas equações.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -9343,7 +9688,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF08MA08",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF08MA07",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mapa do Arquiteto · 17 · Duas condições. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -9392,10 +9750,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Dois números somam 7; a diferença entre o maior e o menor é 3. Qual é o maior?",
+                    "prompt": "x + y = 5 e x − y = 9. Quanto vale y?",
                     "hints": [
-                      "Diga o domínio e substitua a resposta nas condições originais.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Some as duas equações. O y some?",
+                      "2x = 14, então x = 7. Agora ache o y em x + y = 5."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -9403,10 +9761,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 5.0,
+                      "value": -2,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Somando as equações, duas vezes o maior é 10; maior=5."
+                      "misreads": [
+                        {
+                          "value": 7,
+                          "feedback": "7 é o x. A pergunta é o y."
+                        },
+                        {
+                          "value": 2,
+                          "feedback": "7 + 2 = 9, mas precisa dar 5. Falta o sinal."
+                        },
+                        {
+                          "value": -4,
+                          "feedback": "Some as duas equações: 2x = 14."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "Falta dividir e olhar o sinal. Some as duas equações."
+                        }
+                      ],
+                      "explanation": "Somando: 2x = 14, x = 7. Então 7 + y = 5, e y = −2."
                     },
                     "representationTools": "math-board"
                   }
@@ -9440,7 +9815,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Equacao",
+              "topic": "Equações",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -9476,12 +9851,12 @@
       "key": "mo.arquiteto.equacao.intermediate.3",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 13",
-        "description": "Resolver, conferir e explicar uma relação de equacao.",
+        "title": "Retrato falado de um número",
+        "description": "Escrever e resolver um sistema de duas equações.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Escrever e resolver um sistema de duas equações.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -9496,7 +9871,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF08MA08",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF08MA07",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mapa do Arquiteto · 17 · Duas condições. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -9545,10 +9933,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Dois números somam 9; a diferença entre o maior e o menor é 3. Qual é o maior?",
+                    "prompt": "Um número tem dois algarismos, que somam 12. O das dezenas é o dobro do das unidades. Que número é?",
                     "hints": [
-                      "Diga o domínio e substitua a resposta nas condições originais.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Chame as unidades de u. Quanto valem as dezenas?",
+                      "As dezenas são 2u. 2u + u = 12."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -9556,10 +9944,31 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 6.0,
+                      "value": 84,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Somando as equações, duas vezes o maior é 12; maior=6."
+                      "misreads": [
+                        {
+                          "value": 48,
+                          "feedback": "No 48, o das unidades é que é o dobro. Troque a ordem."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "4 é o algarismo das unidades. Escreva o número inteiro."
+                        },
+                        {
+                          "value": 93,
+                          "feedback": "9 + 3 = 12, mas 9 não é o dobro de 3."
+                        },
+                        {
+                          "value": 63,
+                          "feedback": "6 é o dobro de 3, mas 6 + 3 = 9."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "12 é a soma dos algarismos."
+                        }
+                      ],
+                      "explanation": "2u + u = 12, então u = 4. As dezenas são 8. O número é 84."
                     },
                     "representationTools": "math-board"
                   }
@@ -9593,7 +10002,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Equacao",
+              "topic": "Equações",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"
@@ -9629,12 +10038,12 @@
       "key": "mo.arquiteto.equacao.intermediate.4",
       "contentVersion": 2,
       "content": {
-        "title": "Intermediário · Desafio 14",
-        "description": "Resolver, conferir e explicar uma relação de equacao.",
+        "title": "As idades de pai e filho",
+        "description": "Escrever e resolver um sistema de duas equações.",
         "objectives": [
           {
             "key": "objetivo",
-            "observableResult": "Selecionar uma representação, resolver o problema e conferir sua resposta.",
+            "observableResult": "Escrever e resolver um sistema de duas equações.",
             "criterionKeys": ["resposta"]
           }
         ],
@@ -9649,7 +10058,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF08MA08",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF08MA07",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mapa do Arquiteto · 17 · Duas condições. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -9698,10 +10120,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Dois números somam 7; a diferença entre o maior e o menor é 1. Qual é o maior?",
+                    "prompt": "Um pai e um filho têm 50 anos juntos. Daqui a 5 anos, o pai terá o triplo da idade do filho. Quantos anos o filho tem hoje?",
                     "hints": [
-                      "Diga o domínio e substitua a resposta nas condições originais.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Quantos anos terão juntos daqui a 5 anos?",
+                      "Terão 60. O pai fica com 3 partes e o filho, com 1."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -9709,10 +10131,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 4.0,
+                      "value": 10,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Somando as equações, duas vezes o maior é 8; maior=4."
+                      "misreads": [
+                        {
+                          "value": 15,
+                          "feedback": "15 é a idade dele daqui a 5 anos."
+                        },
+                        {
+                          "value": 40,
+                          "feedback": "40 é a idade do pai hoje."
+                        },
+                        {
+                          "value": 12.5,
+                          "feedback": "O triplo é daqui a 5 anos, e não hoje."
+                        },
+                        {
+                          "value": 13.75,
+                          "feedback": "Cada um ganha 5 anos: a soma vira 60, e não 55."
+                        }
+                      ],
+                      "explanation": "Daqui a 5 anos somam 60: são 4 partes de 15. O filho terá 15, então hoje tem 10."
                     },
                     "representationTools": "math-board"
                   }
@@ -9746,7 +10185,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "arquiteto",
-              "topic": "Equacao",
+              "topic": "Equações",
               "difficulty": {
                 "from": "intermediate",
                 "to": "intermediate"

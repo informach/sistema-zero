@@ -8,7 +8,12 @@
     "slug": "computacao-faisca-intermediario",
     "title": "Computação • Faísca • Intermediário",
     "description": "Seis jogos em três ilhas para crianças de 5 e 6 anos. Criar ritmos, usar aparelhos, combinar pausas e enviar convites com sons.",
-    "curriculumFramework": "BNCC"
+    "curriculumFramework": "BNCC",
+    "learner": {
+      "title": "A Banda do Zappy",
+      "invitation": "Repita a batida, acenda as luzes e mande o convite com som.",
+      "label": "Computação · 2 de 3"
+    }
   },
   "activities": [
     {
@@ -379,7 +384,7 @@
                     "solution": {
                       "answerId": "shoe",
                       "feedbackByChoiceId": {
-                        "paw": "Duas patinhas juntas mudam a fila. Tente o outro desenho."
+                        "paw": "Duas patinhas juntas mudam a fila."
                       },
                       "explanation": "Patinha e sapato. A fila ficou completa!"
                     }
@@ -554,17 +559,17 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Bia está em casa. Como avisar que chegamos?",
+        "startingInstructions": "Debinha está em casa. Como avisar que chegamos?",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
           "Mostre como apertar um botão de brinquedo. Depois, compare com a tela. Pergunte o que aconteceu dentro da casa.",
-          "A criança liga o toque à chegada de Bia, mesmo quando a aparência e o lugar do controle mudam?"
+          "A criança liga o toque à chegada de Debinha, mesmo quando a aparência e o lugar do controle mudam?"
         ],
         "professionalGuidance": [
           "Perceber que o botão na parede e o símbolo na tela podem fazer a mesma campainha tocar.",
-          "A criança liga o toque à chegada de Bia, mesmo quando a aparência e o lugar do controle mudam?",
+          "A criança liga o toque à chegada de Debinha, mesmo quando a aparência e o lugar do controle mudam?",
           "Mostre como apertar um botão de brinquedo. Depois, compare com a tela. Pergunte o que aconteceu dentro da casa."
         ],
         "variants": [
@@ -615,7 +620,7 @@
                       "feedbackByChoiceId": {
                         "lamp": "A luz acendeu. Qual botão faz barulho?"
                       },
-                      "explanation": "Dlim, dlom! Bia ouviu e abriu a porta."
+                      "explanation": "Dlim, dlom! Debinha ouviu e abriu a porta."
                     }
                   }
                 },
@@ -630,7 +635,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Agora chame a Bia pela tela.",
+                    "prompt": "Agora chame a Debinha pela tela.",
                     "hints": ["Procure na tela o mesmo sino da porta."],
                     "kind": "choice",
                     "config": {
@@ -648,9 +653,9 @@
                     "solution": {
                       "answerId": "bell",
                       "feedbackByChoiceId": {
-                        "lamp": "Você ligou a luz. Que desenho chama a Bia?"
+                        "lamp": "Você ligou a luz. Que desenho chama a Debinha?"
                       },
-                      "explanation": "O sino da tela também chamou a Bia!"
+                      "explanation": "O sino da tela também chamou a Debinha!"
                     }
                   }
                 },
@@ -683,9 +688,9 @@
                     "solution": {
                       "answerId": "knock",
                       "feedbackByChoiceId": {
-                        "lamp": "A luz mudou. Para chamar a Bia, procure a mão."
+                        "lamp": "A luz mudou, mas ninguém abriu a porta."
                       },
-                      "explanation": "Toc, toc! Um desenho diferente chamou a Bia."
+                      "explanation": "Toc, toc! Um desenho diferente chamou a Debinha."
                     }
                   }
                 },
@@ -716,7 +721,7 @@
                 "to": "intermediate"
               },
               "status": "reviewed",
-              "rationale": "A criança liga o toque à chegada de Bia, mesmo quando a aparência e o lugar do controle mudam?",
+              "rationale": "A criança liga o toque à chegada de Debinha, mesmo quando a aparência e o lugar do controle mudam?",
               "objective": "Perceber que o botão na parede e o símbolo na tela podem fazer a mesma campainha tocar.",
               "prerequisites": [
                 "Indicar uma figura por toque, fala ou gesto, com apoio se precisar."
@@ -911,8 +916,8 @@
                     "solution": {
                       "answerId": "keys-tablet",
                       "feedbackByChoiceId": {
-                        "tablet": "O sino tocou. Tente o desenho do tambor.",
-                        "keys": "O sino tocou. Tente o desenho do tambor."
+                        "tablet": "Agora faça o som no outro aparelho.",
+                        "keys": "Agora faça o som no outro aparelho."
                       },
                       "explanation": "Dois jeitos de fazer o mesmo som!"
                     }
@@ -1048,7 +1053,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Os pés da Bia estão no ar. O que ajuda a apoiar?",
+                    "prompt": "Os pés da Debinha estão no ar. O que ajuda a apoiar?",
                     "hints": ["Escolha uma base firme que fique perto dos pés."],
                     "kind": "choice",
                     "config": {
@@ -1066,7 +1071,7 @@
                     "solution": {
                       "answerId": "step",
                       "feedbackByChoiceId": {
-                        "ball": "A bola rola. Procure uma base firme."
+                        "ball": "A bola rola. Os pés continuam sem apoio."
                       },
                       "explanation": "Agora os pés descansam no apoio!"
                     }
@@ -1083,8 +1088,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A tela está baixa. Como deixar a Bia olhando para a frente?",
-                    "hints": ["Escolha a seta que aponta para cima."],
+                    "prompt": "A tela está baixa. Como deixar a Debinha olhando para a frente?",
+                    "hints": ["Para onde a tela precisa ir para a Debinha não abaixar a cabeça?"],
                     "kind": "choice",
                     "config": {
                       "choices": [
@@ -1101,9 +1106,9 @@
                     "solution": {
                       "answerId": "up",
                       "feedbackByChoiceId": {
-                        "down": "Assim a tela fica baixa. Tente a outra seta."
+                        "down": "Assim a tela fica mais baixa ainda."
                       },
-                      "explanation": "A tela subiu! Bia pode olhar para a frente."
+                      "explanation": "A tela subiu! Debinha pode olhar para a frente."
                     }
                   }
                 },
@@ -1136,7 +1141,7 @@
                     "solution": {
                       "answerId": "rest",
                       "feedbackByChoiceId": {
-                        "video": "Outro vídeo pode esperar. Que tal descansar?"
+                        "video": "Com outro vídeo, os olhos não descansam."
                       },
                       "explanation": "Pausa feita! Podemos voltar quando quisermos."
                     }
@@ -1237,17 +1242,17 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "Vamos mandar um convite para a Bia com sons?",
+        "startingInstructions": "Vamos mandar um convite para a Debinha com sons?",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
           "Combinem que duas palmas chamam para jogar bola e dois toques de sino chamam para o lanche. O envio é de faz de conta. Depois troquem os sons e brinquem longe da tela.",
-          "A criança recupera o convite e o representa em outra linguagem? Peça que faça o som combinado e mostre como Bia entende."
+          "A criança recupera o convite e o representa em outra linguagem? Peça que faça o som combinado e mostre como Debinha entende."
         ],
         "professionalGuidance": [
           "Guardar, recuperar e transmitir o mesmo recado por desenho e por um som combinado.",
-          "A criança recupera o convite e o representa em outra linguagem? Peça que faça o som combinado e mostre como Bia entende.",
+          "A criança recupera o convite e o representa em outra linguagem? Peça que faça o som combinado e mostre como Debinha entende.",
           "Combinem que duas palmas chamam para jogar bola e dois toques de sino chamam para o lanche. O envio é de faz de conta. Depois troquem os sons e brinquem longe da tela."
         ],
         "variants": [
@@ -1348,7 +1353,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Duas palmas para jogar bola. Dois sinos para o lanche. Monte os sons para chamar a Bia para jogar bola.",
+                    "prompt": "Duas palmas para jogar bola. Dois sinos para o lanche. Monte os sons para chamar a Debinha para jogar bola.",
                     "hints": ["Duas palmas para jogar bola."],
                     "kind": "choice",
                     "config": {
@@ -1378,7 +1383,7 @@
                         "bell-clap": "Os sons ficaram diferentes. Veja como eles se repetem.",
                         "bell-bell": "Os sinos chamam para o lanche. E para jogar bola?"
                       },
-                      "explanation": "Duas palmas! Bia entendeu e trouxe a bola."
+                      "explanation": "Duas palmas! Debinha entendeu e trouxe a bola."
                     }
                   }
                 },
@@ -1484,7 +1489,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Duas palmas para jogar bola. Dois sinos para o lanche. Monte os sons para chamar a Bia para o lanche.",
+                    "prompt": "Duas palmas para jogar bola. Dois sinos para o lanche. Monte os sons para chamar a Debinha para o lanche.",
                     "hints": ["Dois sinos para o lanche."],
                     "kind": "choice",
                     "config": {
@@ -1514,7 +1519,7 @@
                         "clap-bell": "Os sons ficaram diferentes. Veja como eles se repetem.",
                         "bell-clap": "Os sons ficaram diferentes. Veja como eles se repetem."
                       },
-                      "explanation": "Dois sinos! Bia entendeu e trouxe o bolo."
+                      "explanation": "Dois sinos! Debinha entendeu e trouxe o bolo."
                     }
                   }
                 },
@@ -1545,7 +1550,7 @@
                 "to": "intermediate"
               },
               "status": "reviewed",
-              "rationale": "A criança recupera o convite e o representa em outra linguagem? Peça que faça o som combinado e mostre como Bia entende.",
+              "rationale": "A criança recupera o convite e o representa em outra linguagem? Peça que faça o som combinado e mostre como Debinha entende.",
               "objective": "Guardar, recuperar e transmitir o mesmo recado por desenho e por um som combinado.",
               "prerequisites": [
                 "Indicar uma figura por toque, fala ou gesto, com apoio se precisar."

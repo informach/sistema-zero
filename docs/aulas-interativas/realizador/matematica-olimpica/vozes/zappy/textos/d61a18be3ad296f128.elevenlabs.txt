@@ -1,0 +1,1 @@
+[engaging, conversational voice] Uma sequência começa com 1 e 5. Cada termo seguinte é a soma dos dois anteriores. Qual é o quinto termo?

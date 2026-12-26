@@ -7,6 +7,7 @@ import {
   missions,
   words,
 } from '../../../../../packages/community-kids/public/computacao-explorador/roteiro.json'
+import { libraryLearnerName } from '../../../../../packages/core/src/activity-library/learner-names'
 import { diagnoseActivityDraft } from '../../../../../packages/core/src/activity-library/publication-readiness'
 import {
   ActivityManifestSchema,
@@ -163,10 +164,11 @@ function interaction(i: number, j: number, row: string[]) {
       })
     case 4:
       if (j === 2)
-        return choice('camera-mic', {
-          'camera-pen': 'Foto e anotação',
-          'camera-mic': 'Foto e gravação',
-          'mic-pen': 'Gravação e anotação',
+        return choice('tablet-camera-mic', {
+          'desktop-camera-mic': 'Computador de mesa, com foto e gravação',
+          'tablet-camera-pen': 'Tablet, com foto e anotação',
+          'tablet-camera-mic': 'Tablet, com foto e gravação',
+          'tablet-mic-pen': 'Tablet, com gravação e anotação',
         })
       return choice(j === 0 ? 'camera' : 'mic', {
         camera: 'Tirar uma foto',
@@ -206,6 +208,7 @@ const manifest = ActivityManifestSchema.parse({
     description:
       'Vila dos Comandos para crianças de 7 e 8 anos. Seis missões para experimentar instruções, criar mapas e desenhos, usar o tablet e interpretar dados.',
     curriculumFramework: 'BNCC',
+    learner: libraryLearnerName(key),
   },
   activities: games.map((game, i) => {
     const [slug, primaryArea, goal, steps] = temas[i]!

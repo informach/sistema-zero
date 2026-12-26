@@ -52,7 +52,7 @@ export function StudioRuntimeNotice({
         <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:flex-wrap sm:justify-center">
           <Button className="min-h-11" onClick={onRetry}>
             <RefreshCw aria-hidden="true" className="size-4" />
-            Tentar novamente
+            Tentar de novo
           </Button>
           <Button variant="outline" className="min-h-11" onClick={onExit}>
             Voltar à galeria

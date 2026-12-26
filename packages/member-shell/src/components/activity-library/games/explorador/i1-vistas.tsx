@@ -11,6 +11,7 @@ import { cn } from '../../../../lib/cn'
 import { FAISCA_PACE } from '../faisca-game-kit'
 import { AcaoI, CartasI, QuadroI, RotuloI } from './i1-pecas'
 import { BALOO, COR, em, NUNITO, useRetrato } from './m1-pecas'
+import { usePedidoDaVez } from './pedido-da-vez'
 import { PlacaConferir } from './placa-conferir'
 import type { ExploradorGameProps } from './tipos'
 
@@ -391,20 +392,6 @@ function Planta({
         <span
           aria-hidden="true"
           style={{
-            ...BALOO,
-            ...em(L.q.x, L.q.y, L.q.w),
-            fontSize: L.q.fs,
-            lineHeight: 1.12,
-            color: COR.noite,
-          }}
-        >
-          {toy
-            ? 'A construção da planta. Como ela fica de frente?'
-            : 'Monte uma construção que, de frente, fique assim:'}
-        </span>
-        <span
-          aria-hidden="true"
-          style={{
             ...em(L.persp.x, L.persp.y, L.persp.w, L.persp.h),
             borderRadius: retrato ? 16 : 24,
             background: '#fff',
@@ -561,6 +548,9 @@ function Torres({
   const placa = config.placa ?? { quem: 'debinha' as const, texto: '' }
   const aberta = play.veredito == null
   const separadas = Boolean(play.separou)
+  usePedidoDaVez(
+    aberta ? null : separadas ? 'Quantos cubos há ao todo?' : 'Separe as torres e conte os cubos.',
+  )
   const cores = [CORES.azul, CORES.verde, CORES.laranja]
 
   function responder(veredito: 'certo' | 'errado') {
@@ -571,7 +561,7 @@ function Torres({
   function separar() {
     if (parado) return
     onPlay({ ...play, separou: true })
-    onSay('Cada cubo ganhou um número. Os amarelos estavam escondidos. Quantos são ao todo?')
+    onSay('Cada cubo ganhou um número. Os amarelos estavam escondidos.')
   }
   const faces: Face[] = []
   const numeros: ReactNode[] = []
@@ -632,20 +622,6 @@ function Torres({
   return (
     <div ref={medida}>
       <QuadroI largura={L.W} altura={L.H} corte={retrato ? 36 : 0}>
-        <span
-          aria-hidden="true"
-          style={{
-            ...BALOO,
-            ...em(L.q.x, L.q.y, L.q.w),
-            fontSize: L.q.fs,
-            lineHeight: 1.12,
-            color: COR.noite,
-          }}
-        >
-          {retrato
-            ? 'Três torres em fila, vistas de um canto.'
-            : 'Três torres em fila, vistas de um canto. Quantos cubos há?'}
-        </span>
         <div
           role="img"
           aria-label={
@@ -665,7 +641,7 @@ function Torres({
         {aberta ? (
           <div style={{ ...em(L.placa.x, L.placa.y, L.placa.w), zIndex: 35 }}>
             <PlacaConferir
-              className="[&_button]:whitespace-nowrap [&_button]:!min-h-[68px]"
+              className="[&_button]:whitespace-nowrap"
               placa={placa}
               disabled={parado}
               onResponder={responder}
@@ -778,26 +754,11 @@ export function VistasCartao({ plan }: Readonly<{ plan: readonly number[] }>) {
       />
     </g>
   )
-  const texto = {
-    textAnchor: 'middle' as const,
-    fontFamily: 'Nunito, sans-serif',
-    fontWeight: 900,
-    fill: COR.tinta,
-  }
   if (retrato)
     return (
       <div ref={medida}>
-        <svg role="img" aria-label={aria} viewBox="0 0 342 236" className="h-auto w-full">
-          <rect width="342" height="236" rx="18" fill={COR.fundo} />
-          <text x="171" y="24" {...texto} fontSize="16">
-            Na vista de cima, cada número diz
-          </text>
-          <text x="171" y="45" {...texto} fontSize="16">
-            quantos cubos há ali.
-          </text>
-          <text x="171" y="68" {...texto} fontSize="16">
-            {q2}
-          </text>
+        <svg role="img" aria-label={aria} viewBox="0 61 342 175" className="h-auto w-full">
+          <rect y="61" width="342" height="175" rx="18" fill={COR.fundo} />
           {planta(110, 80, 50, 6, 30, 15)}
           {olho(193, 214, 0.62)}
           <text
@@ -815,17 +776,16 @@ export function VistasCartao({ plan }: Readonly<{ plan: readonly number[] }>) {
     )
   return (
     <div ref={medida}>
-      <svg role="img" aria-label={aria} viewBox="0 0 1104 262" className="h-auto w-full">
-        <rect width="1104" height="262" rx="22" fill={COR.fundo} />
-        <text x="552" y="40" {...texto} fontSize="26">{`${q1} ${q2}`}</text>
-        {planta(440, 62, 74, 8, 44, 22)}
+      <svg role="img" aria-label={aria} viewBox="0 37 1104 225" className="h-auto w-full">
+        <rect y="37" width="1104" height="225" rx="22" fill={COR.fundo} />
+        {planta(440, 62, 74, 8, 44, 24)}
         {olho(601, 238, 0.7)}
         <text
           x="636"
           y="245"
           fontFamily="Nunito, sans-serif"
           fontWeight="900"
-          fontSize="20"
+          fontSize="24"
           fill={COR.cinzaTexto}
         >
           olhe daqui

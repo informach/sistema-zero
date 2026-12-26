@@ -4861,25 +4861,9 @@ body #library .panel {
   margin: 0;
   line-height: 1.2;
 }
-body #play .side button.learnR {
-  display: flex;
-  align-items: center;
-  justify-content: start;
-  gap: 9px;
-  padding: 9px 12px;
-  min-height: 42px;
-  border-radius: 11px;
-  border: 1px solid #dae3f2;
-  color: #20416b;
-  background: #f8faff;
-  font-size: 15px;
-  width: 100%;
-}
-body #play .side button.learnR:hover,
 body #play .side button.fromPanel:hover {
   background: #e3efff;
 }
-.learnR svg,
 .workedR svg,
 .finalTools svg {
   width: 19px;
@@ -4888,10 +4872,6 @@ body #play .side button.fromPanel:hover {
   stroke-width: 2;
   flex: none;
   fill: none;
-}
-.learnR svg:last-child {
-  margin-left: auto;
-  width: 16px;
 }
 body #play .side #tray :is(button.keep, button.purple) {
   min-height: 40px;
@@ -4966,11 +4946,6 @@ body #play .side #tray button:hover {
   border-color: #3d73ed;
 }
 @media (max-width: 740px) {
-  body #play .side button.learnR {
-    font-size: 14px;
-    min-height: 39px;
-    padding: 8px 10px;
-  }
   #play .side #answer .fromPanel {
     font-size: 14px;
     min-height: 38px;
@@ -5380,4 +5355,7 @@ body #play #speech #feedback {
 
 body.noVoice .voiceR {
   display: none !important;
+}
+body #play .bottom #exampleButton {
+  border: 1px solid #dbe2ee;
 }

@@ -8,7 +8,12 @@
     "slug": "avaliacao-realizador-aberta",
     "title": "Avaliação reservada · Prova intermediária · questão aberta · Realizador",
     "description": "A questão aberta da prova intermediária: uma decisão com números, em itens a e b (resposta em número) e c (a recomendação em três partes, com o que ainda falta saber), escrita, desenhada ou falada. Calculadora e consulta à mão. Simulado autoral da plataforma. Não é prova oficial nem tem nota de corte.",
-    "curriculumFramework": null
+    "curriculumFramework": null,
+    "learner": {
+      "title": "Questão aberta: uma decisão com números",
+      "invitation": "Uma situação só, para calcular e explicar.",
+      "label": "Matemática · simulado"
+    }
   },
   "activities": [
     {
@@ -144,7 +149,7 @@
                 },
                 "learning": {
                   "skillKey": "realizador-aula-35",
-                  "problemFamilyKey": "simulado-realizador:aberta:q1:a",
+                  "problemFamilyKey": "simulado-realizador:aberta:treino-intermediario-16:q1:a",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.realizador.aberta.1a"
@@ -208,7 +213,7 @@
                 },
                 "learning": {
                   "skillKey": "realizador-aula-35",
-                  "problemFamilyKey": "simulado-realizador:aberta:q1:b",
+                  "problemFamilyKey": "simulado-realizador:aberta:treino-intermediario-16:q1:b",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.realizador.aberta.1b"
@@ -300,7 +305,7 @@
                 },
                 "learning": {
                   "skillKey": "realizador-aula-35",
-                  "problemFamilyKey": "simulado-realizador:aberta:q1:c",
+                  "problemFamilyKey": "simulado-realizador:aberta:treino-intermediario-16:q1:c",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.realizador.aberta.1c"

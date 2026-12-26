@@ -8,7 +8,12 @@
     "slug": "avaliacao-canguru-c",
     "title": "Avaliação reservada · Canguru C · 9º ano",
     "description": "Simulado autoral de formato correspondente. Não é prova oficial nem instrumento com dificuldade ou nota de corte calibradas.",
-    "curriculumFramework": null
+    "curriculumFramework": null,
+    "learner": {
+      "title": "Simulado do Canguru C",
+      "invitation": "30 questões, com pausa quando você quiser e a correção no final.",
+      "label": "Simulado · 9º ano"
+    }
   },
   "activities": [
     {

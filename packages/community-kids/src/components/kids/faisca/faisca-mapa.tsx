@@ -34,9 +34,10 @@ import {
   ilhaCurta,
   ilhasDaLegenda,
   materiaDoNivel,
+  NOME_CURTO,
   NOME_DA_EXPEDICAO,
-  NOME_DO_NIVEL,
   nomeDoMapa,
+  nomeParaCrianca,
   type QualMapa,
   tituloDaBiblioteca,
 } from './faisca-mapa-dados'
@@ -139,9 +140,9 @@ export function falaDoMapa(paradas: readonly FaiscaParada[], situacoes: readonly
   if (parada.level === 'financas-basico')
     return `Toque numa parada para brincar com as moedinhas. ${onde}`
   if (parada.level === 'avancado')
-    return `Nível Avançado! Aqui você inventa, acha todos e descobre quando eu erro. ${onde}`
+    return `Esta é a Ilha dos Mistérios! Aqui você inventa, acha todos e descobre quando eu erro. ${onde}`
   return parada.level === 'intermediario'
-    ? `Nível Intermediário! Agora cada jogo junta duas ideias. ${onde}`
+    ? `Esta é a Ilha das Surpresas! Agora cada jogo junta duas ideias. ${onde}`
     : `Toque numa parada para brincar. ${onde}`
 }
 
@@ -580,7 +581,8 @@ export type FaiscaNivel = Readonly<{
 
 /**
  * Os níveis da Matemática de um perfil (Faísca ou Explorador) pela lista de bibliotecas da criança
- * (só os que ela tem), reconhecidos pelo título publicado (“Matemática · Explorador · Básico”).
+ * (só os que ela tem), reconhecidos pelo endereço fixo (`matematica-explorador-basico`): o nome que
+ * a criança lê é outro ("A Floresta dos Números"). O nome interno só vale sem o endereço.
  */
 const NIVEIS = [
   { level: 'basico', pontos: 1 },
@@ -588,23 +590,25 @@ const NIVEIS = [
   { level: 'avancado', pontos: 3 },
 ] as const
 export function faiscaNiveis(
-  bibliotecas: readonly { libraryId: string; title: string }[],
+  bibliotecas: DadosDoMapa['bibliotecas'],
   atual: string,
   perfil: QualMapa['perfil'] = 'faisca',
 ): FaiscaNivel[] {
-  const titulos = NIVEIS.map(({ level }) => tituloDaBiblioteca({ perfil, level }))
+  const ehDoNivel = (b: DadosDoMapa['bibliotecas'][number], level: QualMapa['level']) =>
+    b.slug
+      ? b.slug === `matematica-${perfil}-${level}`
+      : b.title.trim() === tituloDaBiblioteca({ perfil, level })
   // Fora de uma biblioteca da Matemática (a Educação financeira), não há troca de nível.
   const daMatematica = bibliotecas.some(
-    (each) => each.libraryId === atual && titulos.includes(each.title.trim()),
+    (each) => each.libraryId === atual && NIVEIS.some(({ level }) => ehDoNivel(each, level)),
   )
   if (!daMatematica) return []
   return NIVEIS.flatMap(({ level, pontos }) => {
-    const titulo = tituloDaBiblioteca({ perfil, level })
-    const biblioteca = bibliotecas.find((each) => each.title.trim() === titulo)
+    const biblioteca = bibliotecas.find((each) => ehDoNivel(each, level))
     return biblioteca
       ? [
           {
-            nome: NOME_DO_NIVEL[level],
+            nome: NOME_CURTO[perfil][level],
             pontos,
             href: `/bibliotecas/${biblioteca.libraryId}`,
             atual: biblioteca.libraryId === atual,
@@ -623,12 +627,15 @@ export function FaiscaMapaBarra({
   niveis,
   estrelas,
   fala,
+  titulo,
   materia = 'matematica',
 }: {
   voltar: Readonly<{ href: string; label: string }>
   niveis: readonly FaiscaNivel[]
   estrelas: number
   fala: string
+  /** O nome que a criança lê (“A Ilha dos Bichinhos”). */
+  titulo: string
   materia?: FaiscaMateria
 }) {
   const financas = materia === 'financas'
@@ -668,7 +675,7 @@ export function FaiscaMapaBarra({
             </svg>
           )}
         </span>
-        <span className="truncate">{financas ? 'Educação financeira' : 'Matemática'}</span>
+        <span className="truncate">{titulo}</span>
       </h1>
       <NiveisDoMapa niveis={niveis} />
       <span className="hidden flex-1 md:block" />
@@ -684,7 +691,7 @@ export function FaiscaMapaBarra({
       <ZappyOuvirButton
         textos={[fala]}
         rotulo="Ouvir o Zappy"
-        className="min-h-14 shrink-0 gap-2 !rounded-[1.1rem] !border-0 !bg-[#ffc02e] px-5 font-black !text-[#0f1a33] text-xl shadow-[0_6px_0_#b98100] hover:!bg-[#ffcb52] max-sm:w-14 max-sm:px-0 sm:min-h-[4.25rem] sm:!rounded-[1.4rem] [&>svg]:size-6 max-sm:[&>span]:sr-only"
+        className="max-sm:[&>span]:sr-only"
       />
     </div>
   )
@@ -747,7 +754,7 @@ const CasaSchema = z.object({
  * Sem eles, o mapa abre igual (nenhuma estrela, a primeira parada como a de agora).
  */
 export type DadosDoMapa = Readonly<{
-  bibliotecas: readonly { libraryId: string; title: string }[]
+  bibliotecas: readonly { libraryId: string; slug?: string; title: string }[]
   attempts: readonly ActivityAttemptCard[]
   rodadas: ReadonlyMap<string, number>
 }>
@@ -911,11 +918,7 @@ export function FaiscaBibliotecaMapaTela({
   if (nivel === 'financas-intermediario' || nivel === 'financas-avancado')
     return (
       <section
-        aria-label={
-          nivel === 'financas-avancado'
-            ? 'Mapa da biblioteca · Avançado'
-            : 'Mapa da biblioteca · Intermediário'
-        }
+        aria-label={nomeDoMapa({ perfil: trilha.perfil, level: nivel })}
         className="w-full flex-1 bg-[#e9eef5]"
       >
         <MapaDosPlanos header {...{ paradas, situacoes, estrelas, href, fala }} />
@@ -924,6 +927,7 @@ export function FaiscaBibliotecaMapaTela({
     )
   const qual: QualMapa = { perfil: trilha.perfil, level: nivel }
   const explorador = qual.perfil === 'explorador'
+  const nome = nomeParaCrianca(qual)
   const niveis = faiscaNiveis(dados.bibliotecas, libraryId, qual.perfil)
   const ganhas = estrelas.reduce((soma, each) => soma + each, 0)
   return (
@@ -942,8 +946,8 @@ export function FaiscaBibliotecaMapaTela({
         {explorador ? (
           <ExpedicaoMapaBarra
             voltar={voltar}
-            titulo={NOME_DA_EXPEDICAO}
-            subtitulo={tituloDaBiblioteca(qual)}
+            titulo={nome.title}
+            subtitulo={`${NOME_DA_EXPEDICAO} · ${nome.label.split(' · ')[1]}`}
             niveis={<NiveisDoMapa niveis={niveis} expedicao />}
             estrelas={ganhas}
             total={paradas.length * 3}
@@ -956,6 +960,7 @@ export function FaiscaBibliotecaMapaTela({
             niveis={niveis}
             estrelas={ganhas}
             fala={fala}
+            titulo={nome.title}
             materia={materiaDoNivel(nivel)}
           />
         )}

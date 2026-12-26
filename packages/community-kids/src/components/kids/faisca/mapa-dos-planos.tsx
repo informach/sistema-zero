@@ -1,10 +1,7 @@
 'use client'
 import { BUILTIN_ART } from '@sistemazero/edisvg/builtins'
 import { FaiscaFinArt } from '@sistemazero/member-shell/components/activity-library/games/faisca-fin-art'
-import {
-  FAISCA_OUVIR_BARRA,
-  FaiscaAdultDrawer,
-} from '@sistemazero/member-shell/components/activity-library/games/faisca-game-chrome'
+import { FaiscaAdultDrawer } from '@sistemazero/member-shell/components/activity-library/games/faisca-game-chrome'
 import { FiguraPlano } from '@sistemazero/member-shell/components/activity-library/games/plano-pecas'
 import { ZappyStill } from '@sistemazero/member-shell/components/lesson-ui/mascot'
 import { ZappyOuvirButton } from '@sistemazero/member-shell/components/zappy-ouvir-button'
@@ -12,6 +9,7 @@ import { ArrowLeft, ArrowRight, Star, Users } from 'lucide-react'
 import Link from 'next/link'
 import { type ComponentProps, useId, useRef, useState } from 'react'
 import type { FaiscaMapa } from './faisca-mapa'
+import { nomeParaCrianca } from './faisca-mapa-dados'
 
 const stops = [
   ['Mercadinho', 'cesta', 115, 565],
@@ -83,6 +81,10 @@ export function MapaDosPlanos({ paradas, situacoes, estrelas, href, fala, header
   const advanced = paradas[0]?.level === 'financas-avancado'
   const titleMap = advanced ? 'Moedinhas e planos' : 'Moedinhas e escolhas'
   const short = (title: string) => (advanced ? title.replace(/ · Moedinhas e planos$/, '') : title)
+  const nome = nomeParaCrianca({
+    perfil: 'faisca',
+    level: advanced ? 'financas-avancado' : 'financas-intermediario',
+  })
   const [chosen, choose] = useState<number | null>(null)
   const [adult, showAdult] = useState(false)
   const side = useRef<HTMLElement>(null)
@@ -136,10 +138,8 @@ export function MapaDosPlanos({ paradas, situacoes, estrelas, href, fala, header
               <FiguraPlano icon="moeda" size={44} />
             </span>
             <span>
-              {titleMap}
-              <small>
-                Educação Financeira · Faísca · Nível {advanced ? 'avançado' : 'intermediário'}
-              </small>
+              {nome.title}
+              <small>{nome.label}</small>
             </span>
           </h1>
           <span>
@@ -150,7 +150,7 @@ export function MapaDosPlanos({ paradas, situacoes, estrelas, href, fala, header
             <Users />
             <span>Para o adulto</span>
           </button>
-          <ZappyOuvirButton textos={[msg, group.title]} className={FAISCA_OUVIR_BARRA} />
+          <ZappyOuvirButton textos={[msg, group.title]} />
         </div>
       )}
       <div className="fp-route">

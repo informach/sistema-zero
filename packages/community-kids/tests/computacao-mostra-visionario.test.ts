@@ -104,9 +104,9 @@ test('o avaliador aceita as 21 soluções sem receber anotações pessoais', () 
     { picks: [1, 0] },
     { picks: [9] },
     { picks: [7, -1] },
-    { picks: [1, 0] },
-    { picks: [1, 40] },
-    { picks: [1, 0] },
+    { picks: [0, 2, 1] },
+    { picks: [0, 2, 2] },
+    { picks: [1, 1] },
     { picks: [0, 1] },
     { picks: [35, 55] },
     { picks: [1, 0] },
@@ -114,7 +114,7 @@ test('o avaliador aceita as 21 soluções sem receber anotações pessoais', () 
     { picks: [1, 0] },
     { picks: [2, 1] },
     { picks: [30, 0] },
-    { picks: [1, 0] },
+    { picks: [1, 1] },
     { picks: [1, 1, 0] },
     { picks: [1, 0] },
     { picks: [0, 1] },
@@ -134,14 +134,38 @@ test('o avaliador aceita as 21 soluções sem receber anotações pessoais', () 
     ).toEqual(encode(i, j, play))
   }
 })
-test('rejeita limites errados, fila incompleta, inversão de tarefas e publicação aberta', () => {
+test('rejeita limites errados, certeza sem prova, inversão de tarefas e publicação aberta', () => {
   expect(verify(0, 1, { picks: [8] })).toBe('not_yet')
-  expect(verify(1, 1, { picks: [0, 0] })).toBe('not_yet')
+  expect(verify(1, 1, { picks: [0, 1, 1] })).toBe('not_yet')
   expect(verify(2, 1, { picks: [35, 50] })).toBe('not_yet')
   expect(verify(3, 0, { list: [0, 2, 1] })).toBe('not_yet')
   expect(verify(4, 2, { picks: [1, 1, 1] })).toBe('not_yet')
   expect(verify(5, 2, { picks: [0, 0] })).toBe('not_yet')
   expect(verify(6, 2, { picks: [0] })).toBe('not_yet')
+  // A terceira escolha: vagas com vírgula, ligar sem ler e repetir o teste que já foi feito.
+  expect(verify(0, 0, { picks: [1, 2] })).toBe('not_yet')
+  expect(verify(2, 2, { picks: [1, 2] })).toBe('not_yet')
+  expect(verify(4, 1, { picks: [1, 2] })).toBe('not_yet')
+})
+test('a regra de vagas e a volta do sinal mostram na tela o engano da terceira escolha', () => {
+  const trecho = (de: string, ate: string) => js.slice(js.indexOf(de), js.indexOf(ate))
+  const { compile, cycle } = runInNewContext(
+    trecho('function compile(', 'function programBench(') +
+      js.slice(js.indexOf('function cycle('), js.indexOf('function simulation(')) +
+      ';({ compile, cycle })',
+  ) as {
+    compile: (tipo: number, max: number) => { run: (x: unknown) => boolean }
+    cycle: (...x: unknown[]) => { on: boolean }[]
+  }
+  const passa = (tipo: number) => ['Horta', '', 2.5, 3].map((x) => compile(tipo, 6).run(x))
+  expect(passa(0)).toEqual([false, false, false, true])
+  expect(passa(1)).toEqual([true, false, true, true])
+  expect(passa(2)).toEqual([false, false, true, true])
+  const bomba = (valida: boolean, direto: boolean) =>
+    cycle([29, null, null, 60], 35, 55, true, valida, direto).map((x) => x.on)
+  expect(bomba(true, false)).toEqual([true, false, false, false])
+  expect(bomba(false, false)).toEqual([true, false, true, false])
+  expect(bomba(true, true)).toEqual([true, false, false, true])
 })
 test('os três mapas do Visionário reúnem as 26 habilidades do Ensino Médio', () => {
   const codes = new Set<string>()

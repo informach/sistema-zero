@@ -8,17 +8,19 @@
   "durationMinutes": 100,
   "questions": [
     {
-      "prompt": "Uma compra no crédito aparece para pagar na próxima fatura. Como registrá-la no orçamento?",
-      "options": [
-        "Como se fosse renda nova.",
-        "Só quando o limite do cartão acabar.",
-        "Como compromisso com a data e o valor da fatura.",
-        "Só depois de pagar juros.",
-        "No orçamento da loja, sem registrar o do comprador."
-      ],
-      "correctAnswer": "Como compromisso com a data e o valor da fatura.",
-      "explanation": "Pagar depois muda o vencimento, mas a compra já compromete parte do orçamento.",
+      "prompt": "Na feira da escola, um kit custa R$ 60 e a entrega custa R$ 6. A equipe tem R$ 76. Quanto sobra depois da compra?",
+      "options": ["R$ 6", "R$ 22", "R$ 10", "R$ 16", "R$ 66"],
+      "correctAnswer": "R$ 10",
+      "explanation": "O kit com a entrega custa 60 + 6 = R$ 66. Sobram 76 − 66 = R$ 10.",
       "responseType": "choice",
+      "tema": "Troco com entrega",
+      "missao": 26,
+      "feedbackByChoice": {
+        "R$ 6": "R$ 6 é só o preço da entrega.",
+        "R$ 16": "Você tirou só o kit. Faltou a entrega de R$ 6.",
+        "R$ 22": "Você tirou o kit e somou a entrega. A entrega também é gasto.",
+        "R$ 66": "Esse é o total da compra. Falta tirar dos R$ 76."
+      },
       "key": "olitef-inventor-simulado-autoral-v3-q01",
       "family": "avaliacao-reservada-inventor-v3-1",
       "reservedForAssessment": true,
@@ -27,17 +29,19 @@
       "points": 3
     },
     {
-      "prompt": "Uma pessoa compara seu rendimento com a inflação. Qual comparação faz sentido?",
-      "options": [
-        "Comparar somente os nomes dos produtos.",
-        "Usar apenas o rendimento anunciado antes dos custos.",
-        "Usar o rendimento líquido e a inflação do mesmo período.",
-        "Comparar qualquer taxa anual com a inflação de um dia.",
-        "Somar a inflação ao saldo final como se fosse depósito."
-      ],
-      "correctAnswer": "Usar o rendimento líquido e a inflação do mesmo período.",
-      "explanation": "A comparação de poder de compra usa grandezas do mesmo período e considera os custos.",
+      "prompt": "Uma conta de R$ 250 tem 10% de desconto para quem paga hoje. Quanto se paga hoje?",
+      "options": ["R$ 275", "R$ 240", "R$ 225", "R$ 25", "R$ 200"],
+      "correctAnswer": "R$ 225",
+      "explanation": "10% de R$ 250 são R$ 25. Com o desconto, 250 − 25 = R$ 225.",
       "responseType": "choice",
+      "tema": "Desconto em porcentagem",
+      "missao": 8,
+      "feedbackByChoice": {
+        "R$ 25": "R$ 25 é o desconto. Falta tirar dos R$ 250.",
+        "R$ 200": "Aqui saíram R$ 50, que são 20% de R$ 250.",
+        "R$ 240": "Você tirou R$ 10. Mas 10% de R$ 250 são R$ 25.",
+        "R$ 275": "Você somou os R$ 25. Desconto diminui o preço."
+      },
       "key": "olitef-inventor-simulado-autoral-v3-q02",
       "family": "avaliacao-reservada-inventor-v3-2",
       "reservedForAssessment": true,
@@ -46,11 +50,19 @@
       "points": 3
     },
     {
-      "prompt": "Na feira da escola. A equipe recebeu 250 reais. Dos 90 reais previstos para materiais, metade foi paga agora. Quanto ainda está em caixa antes dos próximos pagamentos?",
-      "options": ["R$ 205,00", "R$ 250,00", "R$ 295,00", "R$ 45,00", "R$ 160,00"],
-      "correctAnswer": "R$ 205,00",
-      "explanation": "O caixa só registra o que já saiu: R$ 250,00 menos R$ 45,00.",
+      "prompt": "Na feira da escola, a equipe recebeu R$ 250. Os materiais custam R$ 90, e metade já foi paga. Quanto há no caixa agora?",
+      "options": ["R$ 205", "R$ 250", "R$ 295", "R$ 160", "R$ 45"],
+      "correctAnswer": "R$ 205",
+      "explanation": "Metade de R$ 90 são R$ 45. No caixa há 250 − 45 = R$ 205. A outra metade ainda vai sair.",
       "responseType": "choice",
+      "tema": "O que já saiu do caixa",
+      "missao": 4,
+      "feedbackByChoice": {
+        "R$ 45": "R$ 45 é o que já foi pago. Falta tirar dos R$ 250.",
+        "R$ 160": "Você tirou os R$ 90 inteiros. Só metade já saiu do caixa.",
+        "R$ 250": "Esse era o dinheiro antes do pagamento. Metade dos materiais já foi paga.",
+        "R$ 295": "Você somou os R$ 45. Pagamento tira dinheiro do caixa."
+      },
       "key": "olitef-inventor-simulado-autoral-v3-q03",
       "family": "avaliacao-reservada-inventor-v3-3",
       "reservedForAssessment": true,
@@ -59,11 +71,19 @@
       "points": 3
     },
     {
-      "prompt": "Na feira da escola. Um fornecedor pede 60 reais à vista. Outro cobra 3 parcelas de 22 reais, sem taxa além das parcelas. Quanto custa a oferta parcelada no total?",
-      "options": ["R$ 60,00", "R$ 66,00", "R$ 62,00", "R$ 22,00", "R$ 63,00"],
-      "correctAnswer": "R$ 66,00",
-      "explanation": "Multiplique cada parcela de R$ 22,00 por 3.",
+      "prompt": "Uma cesta de frutas custava R$ 60 e passou a custar R$ 66. De quanto por cento foi o aumento?",
+      "options": ["5%", "10%", "9%", "6%", "110%"],
+      "correctAnswer": "10%",
+      "explanation": "O preço subiu 66 − 60 = R$ 6. Como 10% de R$ 60 são R$ 6, o aumento foi de 10%.",
       "responseType": "choice",
+      "tema": "Aumento em porcentagem",
+      "missao": 8,
+      "feedbackByChoice": {
+        "5%": "5% de R$ 60 são só R$ 3. O preço subiu R$ 6.",
+        "6%": "O preço subiu R$ 6, não 6%. Compare esses R$ 6 com os R$ 60 de antes.",
+        "9%": "Você comparou os R$ 6 com o preço novo. O aumento se compara com o preço antigo, de R$ 60.",
+        "110%": "O preço novo é 110% do antigo. O aumento é só a parte que passou de 100%."
+      },
       "key": "olitef-inventor-simulado-autoral-v3-q04",
       "family": "avaliacao-reservada-inventor-v3-4",
       "reservedForAssessment": true,
@@ -72,11 +92,25 @@
       "points": 3
     },
     {
-      "prompt": "Na feira da escola. Uma cesta que custava 60 reais passou a custar 66 reais. Qual foi o aumento percentual dessa cesta?",
-      "options": ["15%", "9%", "5%", "20%", "10%"],
-      "correctAnswer": "10%",
-      "explanation": "A diferença é 6 reais. Compare a diferença com o preço inicial, de 60 reais.",
+      "prompt": "Em março, Júlio comprou um tênis no cartão de crédito. A fatura vence em abril. Quando essa compra entra no orçamento dele?",
+      "options": [
+        "Nunca, porque quem paga é o banco.",
+        "Só quando o limite do cartão acabar.",
+        "Só no mês em que a fatura for paga.",
+        "Só se ele pagar a fatura com atraso.",
+        "Já em março, com o valor e a data da fatura."
+      ],
+      "correctAnswer": "Já em março, com o valor e a data da fatura.",
+      "explanation": "A compra foi feita em março, e a conta chega em abril. Anotar logo separa o dinheiro da fatura e evita gastar duas vezes o mesmo valor.",
       "responseType": "choice",
+      "tema": "Compra no cartão entra no orçamento",
+      "missao": 4,
+      "feedbackByChoice": {
+        "Só no mês em que a fatura for paga.": "Se deixar para abril, Júlio pode gastar em março um dinheiro que já tem dono.",
+        "Só se ele pagar a fatura com atraso.": "O atraso traz juros. Mas a compra conta mesmo com a fatura em dia.",
+        "Só quando o limite do cartão acabar.": "O limite é quanto o banco deixa gastar. Ele não é dinheiro de Júlio.",
+        "Nunca, porque quem paga é o banco.": "O banco paga a loja, e depois Júlio paga o banco, na fatura."
+      },
       "key": "olitef-inventor-simulado-autoral-v3-q05",
       "family": "avaliacao-reservada-inventor-v3-5",
       "reservedForAssessment": true,
@@ -85,11 +119,19 @@
       "points": 3
     },
     {
-      "prompt": "Na feira da escola. Uma simulação aplica juros simples de 10% por período a 250 reais durante 3 períodos. Qual é só o total de juros?",
-      "options": ["R$ 0,00", "R$ 25,00", "R$ 50,00", "R$ 325,00", "R$ 75,00"],
-      "correctAnswer": "R$ 75,00",
-      "explanation": "Cada período rende R$ 25,00 sobre o capital inicial. Multiplique por 3.",
+      "prompt": "Helena aplicou R$ 250 a juros simples de 10% ao ano. Quanto ela ganha só de juros em 3 anos?",
+      "options": ["R$ 30", "R$ 25", "R$ 325", "R$ 82,75", "R$ 75"],
+      "correctAnswer": "R$ 75",
+      "explanation": "10% de R$ 250 são R$ 25 por ano. Em 3 anos, são 3 × 25 = R$ 75.",
       "responseType": "choice",
+      "tema": "Juros simples",
+      "missao": 9,
+      "feedbackByChoice": {
+        "R$ 25": "R$ 25 são os juros de um ano. São 3 anos.",
+        "R$ 30": "Você fez 3 × 10. Mas 10% de R$ 250 são R$ 25 por ano, não R$ 10.",
+        "R$ 82,75": "Essa é a conta dos juros compostos. Nos juros simples, os 10% são sempre sobre os R$ 250.",
+        "R$ 325": "Esse é o saldo no fim. A pergunta pede só os juros."
+      },
       "key": "olitef-inventor-simulado-autoral-v3-q06",
       "family": "avaliacao-reservada-inventor-v3-6",
       "reservedForAssessment": true,
@@ -98,11 +140,19 @@
       "points": 4
     },
     {
-      "prompt": "Na feira da escola. Num modelo sem taxas ou aportes, 250 reais rendem 10% de juros compostos por rodada. Qual é o saldo após duas rodadas?",
-      "options": ["R$ 327,50", "R$ 250,00", "R$ 302,50", "R$ 300,00", "R$ 275,00"],
-      "correctAnswer": "R$ 302,50",
-      "explanation": "Na primeira rodada, o saldo chega a R$ 275,00. Na segunda, aplique 10% sobre esse novo saldo.",
+      "prompt": "A equipe quer juntar R$ 250 para a feira. Já tem R$ 90 e vai guardar R$ 60 por mês, durante 3 meses. No fim, quanto vai passar da meta?",
+      "options": ["R$ 270", "R$ 180", "R$ 20", "R$ 90", "R$ 160"],
+      "correctAnswer": "R$ 20",
+      "explanation": "Os três depósitos somam 3 × 60 = R$ 180. Com os R$ 90 do começo, são R$ 270. Passa da meta em 270 − 250 = R$ 20.",
       "responseType": "choice",
+      "tema": "Meta com depósitos",
+      "missao": 6,
+      "feedbackByChoice": {
+        "R$ 90": "R$ 90 é o que a equipe já tinha no começo.",
+        "R$ 160": "R$ 160 é o que falta no começo: 250 − 90.",
+        "R$ 180": "R$ 180 são os três depósitos. Faltou somar os R$ 90 que já havia.",
+        "R$ 270": "Esse é o total guardado. A pergunta pede só o que passa dos R$ 250."
+      },
       "key": "olitef-inventor-simulado-autoral-v3-q07",
       "family": "avaliacao-reservada-inventor-v3-7",
       "reservedForAssessment": true,
@@ -111,11 +161,25 @@
       "points": 4
     },
     {
-      "prompt": "Na feira da escola. O kit custa 60 reais e a entrega custa mais 6. O orçamento é de 76 reais. Quanto sobra?",
-      "options": ["R$ 6,00", "R$ 66,00", "R$ 16,00", "R$ 10,00", "R$ 60,00"],
-      "correctAnswer": "R$ 10,00",
-      "explanation": "Some kit e entrega: R$ 66,00. Depois tire esse valor do orçamento.",
+      "prompt": "Em um ano, o dinheiro de Helena rendeu 6%, já sem o imposto. No mesmo ano, os preços subiram 8%. O que mudou para ela?",
+      "options": [
+        "Tem mais reais e compra mais.",
+        "Tem os mesmos reais e compra menos.",
+        "Tem menos reais e compra menos.",
+        "Tem mais reais, mas compra menos.",
+        "Tem menos reais, mas compra mais."
+      ],
+      "correctAnswer": "Tem mais reais, mas compra menos.",
+      "explanation": "Quem tinha R$ 100 ficou com R$ 106. Mas o que custava R$ 100 passou a custar R$ 108. O dinheiro cresceu menos que os preços.",
       "responseType": "choice",
+      "tema": "Rendimento e inflação no mesmo período",
+      "missao": 12,
+      "feedbackByChoice": {
+        "Tem mais reais e compra mais.": "Ela tem mais reais. Mas os preços subiram mais que o dinheiro dela.",
+        "Tem menos reais e compra menos.": "O dinheiro rendeu 6%. Em reais, ela tem mais que antes.",
+        "Tem menos reais, mas compra mais.": "É o contrário: os reais aumentaram, e os preços subiram ainda mais.",
+        "Tem os mesmos reais e compra menos.": "Ela compra menos, sim. Mas o dinheiro rendeu 6% e não ficou igual."
+      },
       "key": "olitef-inventor-simulado-autoral-v3-q08",
       "family": "avaliacao-reservada-inventor-v3-8",
       "reservedForAssessment": true,
@@ -124,11 +188,19 @@
       "points": 4
     },
     {
-      "prompt": "Na feira da escola. A equipe já separou 90 reais para uma meta de 250 reais. Vai guardar mais 60 reais por mês durante 3 meses. Qual será a diferença entre o total guardado e a meta? Responda com o valor positivo.",
-      "options": ["R$ 250,00", "R$ 60,00", "R$ 0,00", "R$ 20,00", "R$ 90,00"],
-      "correctAnswer": "R$ 20,00",
-      "explanation": "O total guardado será R$ 270,00. Compare com a meta de R$ 250,00.",
+      "prompt": "Júlio aplicou R$ 250 a juros compostos de 10% ao ano. Qual é o saldo depois de 2 anos?",
+      "options": ["R$ 300", "R$ 270", "R$ 52,50", "R$ 302,50", "R$ 275"],
+      "correctAnswer": "R$ 302,50",
+      "explanation": "No primeiro ano, 250 + 25 = R$ 275. No segundo, 10% de R$ 275 são R$ 27,50. O saldo chega a R$ 302,50.",
       "responseType": "choice",
+      "tema": "Juros compostos",
+      "missao": 10,
+      "feedbackByChoice": {
+        "R$ 52,50": "Esses são só os juros. O saldo inclui os R$ 250 aplicados.",
+        "R$ 270": "Você somou R$ 10 por ano. A taxa é de 10%, e 10% de R$ 250 são R$ 25.",
+        "R$ 275": "Esse é o saldo depois de um ano. Falta o segundo.",
+        "R$ 300": "Essa é a conta dos juros simples. No segundo ano, os 10% são sobre R$ 275."
+      },
       "key": "olitef-inventor-simulado-autoral-v3-q09",
       "family": "avaliacao-reservada-inventor-v3-9",
       "reservedForAssessment": true,
@@ -137,11 +209,19 @@
       "points": 5
     },
     {
-      "prompt": "Na feira da escola. Um pagamento de 250 reais pode ser feito hoje com redução de 10%. Qual é o valor a pagar?",
-      "options": ["R$ 225,00", "R$ 250,00", "R$ 25,00", "R$ 275,00", "R$ 200,00"],
-      "correctAnswer": "R$ 225,00",
-      "explanation": "A redução é de R$ 25,00. Subtraia do preço original.",
+      "prompt": "À vista, um jogo custa R$ 200. A prazo, são R$ 50 de entrada e 3 parcelas de R$ 60. Quanto por cento a mais custa a prazo?",
+      "options": ["15%", "13%", "25%", "30%", "115%"],
+      "correctAnswer": "15%",
+      "explanation": "A prazo, são 50 + 3 × 60 = R$ 230, ou R$ 30 a mais. 10% de R$ 200 são R$ 20, e 5% são R$ 10. Juntos, 15%.",
       "responseType": "choice",
+      "tema": "Quanto custa a mais a prazo",
+      "missao": 11,
+      "feedbackByChoice": {
+        "13%": "Você comparou os R$ 30 a mais com o total a prazo. A comparação é com o preço à vista.",
+        "25%": "R$ 50 são 25% de R$ 200. Mas R$ 50 é a entrada, não a diferença.",
+        "30%": "São R$ 30 a mais, não 30%. Compare os R$ 30 com os R$ 200 à vista.",
+        "115%": "O total a prazo é 115% do preço à vista. A pergunta pede só a parte a mais."
+      },
       "key": "olitef-inventor-simulado-autoral-v3-q10",
       "family": "avaliacao-reservada-inventor-v3-10",
       "reservedForAssessment": true,
@@ -150,17 +230,25 @@
       "points": 5
     },
     {
-      "prompt": "Uma aplicação promete pagar 90% de uma taxa que mudará no futuro. O que o contrato já permite saber?",
+      "prompt": "O aplicativo do Banco Sol vende um CDB feito pelo Banco Lua. Quem tem de devolver o dinheiro a quem comprou?",
       "options": [
-        "Que a taxa nunca cairá.",
-        "Que o rendimento será de 90% do dinheiro aplicado.",
-        "Que não existe risco de crédito.",
-        "O valor final exato em reais.",
-        "A regra de cálculo, que será aplicada à taxa do período."
+        "O governo federal.",
+        "Os dois bancos, metade cada um.",
+        "A bolsa de valores.",
+        "O Banco Sol.",
+        "O Banco Lua."
       ],
-      "correctAnswer": "A regra de cálculo, que será aplicada à taxa do período.",
-      "explanation": "O percentual da referência é conhecido. O valor futuro da referência ainda pode mudar.",
+      "correctAnswer": "O Banco Lua.",
+      "explanation": "Quem faz o CDB pega o dinheiro emprestado e tem de devolver. Aqui, foi o Banco Lua.",
       "responseType": "choice",
+      "tema": "Quem deve a quem",
+      "missao": 20,
+      "feedbackByChoice": {
+        "O Banco Sol.": "O Banco Sol só vendeu, como uma loja. Quem pegou o dinheiro emprestado foi outro banco.",
+        "Os dois bancos, metade cada um.": "Vender não divide a dívida. Ela é toda de quem fez o CDB.",
+        "O governo federal.": "O governo deve nos títulos do Tesouro. CDB é dívida de banco.",
+        "A bolsa de valores.": "A bolsa é o lugar onde se compram e vendem ações. Ela não fez esse CDB."
+      },
       "key": "olitef-inventor-simulado-autoral-v3-q11",
       "family": "avaliacao-reservada-inventor-v3-11",
       "reservedForAssessment": true,
@@ -169,17 +257,19 @@
       "points": 3
     },
     {
-      "prompt": "O pagamento vence em uma semana. Um título só pode ser vendido depois de um mês. Qual condição deve entrar na decisão?",
-      "options": [
-        "O vencimento da despesa muda quando se compra o título.",
-        "O nome do emissor substitui a data de acesso.",
-        "A existência de inflação elimina a diferença de prazo.",
-        "A taxa mais alta antecipa a data de venda.",
-        "O dinheiro precisa estar disponível até a data de pagar a despesa."
-      ],
-      "correctAnswer": "O dinheiro precisa estar disponível até a data de pagar a despesa.",
-      "explanation": "O prazo de acesso limita o uso do dinheiro, mesmo que haja rendimento.",
+      "prompt": "Júlio quer um título público que acompanhe a alta dos preços e ainda pague uma taxa combinada. Qual combina com ele?",
+      "options": ["Tesouro Prefixado", "Uma LCI", "Um CDB", "Tesouro Selic", "Tesouro IPCA+"],
+      "correctAnswer": "Tesouro IPCA+",
+      "explanation": "O IPCA mede a alta dos preços. O Tesouro IPCA+ paga essa alta e mais uma taxa combinada no começo.",
       "responseType": "choice",
+      "tema": "Título que acompanha a inflação",
+      "missao": 30,
+      "feedbackByChoice": {
+        "Tesouro Selic": "O Tesouro Selic acompanha a taxa básica de juros, não os preços.",
+        "Tesouro Prefixado": "No Prefixado, a taxa inteira é combinada no começo. Ela não acompanha os preços.",
+        "Uma LCI": "Quem compra uma LCI empresta a um banco. Ela não é título público.",
+        "Um CDB": "Quem compra um CDB empresta a um banco. Ele não é título público."
+      },
       "key": "olitef-inventor-simulado-autoral-v3-q12",
       "family": "avaliacao-reservada-inventor-v3-12",
       "reservedForAssessment": true,
@@ -188,17 +278,25 @@
       "points": 3
     },
     {
-      "prompt": "O aplicativo do Banco Sol oferece um CDB emitido pelo Banco Lua. Quem assume a dívida com quem investiu?",
+      "prompt": "Um investimento tem carência de 90 dias e vence em um ano. Depois da carência, dá para resgatar em qualquer dia. Quando é possível fazer o primeiro resgate?",
       "options": [
-        "O Banco Lua.",
-        "O governo federal.",
-        "Os dois em partes iguais.",
-        "A bolsa de valores.",
-        "O Banco Sol."
+        "Depois de completar 90 dias.",
+        "Depois de um ano e 90 dias.",
+        "Depois de 30 dias.",
+        "Só depois de um ano.",
+        "No dia da aplicação."
       ],
-      "correctAnswer": "O Banco Lua.",
-      "explanation": "O nome do emissor identifica quem tomou o empréstimo. A vitrine do aplicativo pode ser de outro banco.",
+      "correctAnswer": "Depois de completar 90 dias.",
+      "explanation": "Carência é o tempo em que o dinheiro fica preso. Passados os 90 dias, o resgate fica livre até o vencimento.",
       "responseType": "choice",
+      "tema": "Carência e vencimento",
+      "missao": 44,
+      "feedbackByChoice": {
+        "No dia da aplicação.": "Carência é tempo de espera. Nesse dia, ela está só começando.",
+        "Depois de 30 dias.": "Com 30 dias, ainda faltam 60 para a carência acabar.",
+        "Só depois de um ano.": "Um ano é o vencimento, o fim do contrato. Aqui o resgate pode vir antes.",
+        "Depois de um ano e 90 dias.": "Os dois prazos não se somam. A carência corre dentro do ano."
+      },
       "key": "olitef-inventor-simulado-autoral-v3-q13",
       "family": "avaliacao-reservada-inventor-v3-13",
       "reservedForAssessment": true,
@@ -207,17 +305,25 @@
       "points": 3
     },
     {
-      "prompt": "Uma corretora oferece uma debênture de uma empresa. Quem é o devedor?",
+      "prompt": "Uma empresa pegou dinheiro emprestado com Helena. No dia combinado, a empresa ficou sem dinheiro para pagar. Que risco apareceu?",
       "options": [
-        "O administrador do índice de ações.",
-        "A empresa emissora da debênture.",
-        "A corretora em qualquer situação.",
-        "Quem comprou o papel.",
-        "O Banco Central."
+        "O risco de câmbio.",
+        "O risco de crédito.",
+        "O risco de liquidez.",
+        "O risco de mercado.",
+        "O risco de inflação."
       ],
-      "correctAnswer": "A empresa emissora da debênture.",
-      "explanation": "Distribuir o investimento e emitir a dívida são papéis diferentes.",
+      "correctAnswer": "O risco de crédito.",
+      "explanation": "Risco de crédito é a chance de quem deve não pagar. Ele existe mesmo com a data e o valor combinados.",
       "responseType": "choice",
+      "tema": "Risco de crédito",
+      "missao": 16,
+      "feedbackByChoice": {
+        "O risco de liquidez.": "Liquidez é a facilidade de vender o investimento e pegar o dinheiro. Aqui, quem deve não pagou.",
+        "O risco de mercado.": "Esse é o risco de o preço mudar antes do fim do prazo. Aqui, o problema foi o pagamento.",
+        "O risco de inflação.": "Esse é o risco de o dinheiro voltar comprando menos. Aqui, ele nem voltou.",
+        "O risco de câmbio.": "Câmbio é a troca de moedas, como real por dólar. Aqui não há outra moeda."
+      },
       "key": "olitef-inventor-simulado-autoral-v3-q14",
       "family": "avaliacao-reservada-inventor-v3-14",
       "reservedForAssessment": true,
@@ -226,17 +332,25 @@
       "points": 4
     },
     {
-      "prompt": "Uma debênture é oferecida no aplicativo de um banco. Que conclusão sobre o FGC é correta?",
+      "prompt": "Um CDB paga 90% do CDI, uma taxa que muda com o tempo. O que já se sabe no dia da aplicação?",
       "options": [
-        "A maior taxa garante cobertura maior.",
-        "A venda pelo banco não torna a debênture elegível à garantia ordinária.",
-        "A garantia cobre qualquer perda na revenda.",
-        "Toda dívida de empresa é um depósito bancário.",
-        "Tudo que aparece no aplicativo recebe cobertura."
+        "Que o dinheiro vai crescer 90%.",
+        "A regra da conta, que é 90% do CDI.",
+        "Que ele vai render mais que a inflação.",
+        "Que o CDI não vai cair.",
+        "O valor em reais no fim do prazo."
       ],
-      "correctAnswer": "A venda pelo banco não torna a debênture elegível à garantia ordinária.",
-      "explanation": "O local de contratação não muda o tipo do produto nem suas regras de cobertura.",
+      "correctAnswer": "A regra da conta, que é 90% do CDI.",
+      "explanation": "A regra já está combinada, mas o número depende do CDI. Se o CDI for de 10% no ano, por exemplo, o CDB rende 9%.",
       "responseType": "choice",
+      "tema": "Taxa que muda",
+      "missao": 17,
+      "feedbackByChoice": {
+        "O valor em reais no fim do prazo.": "O CDI ainda vai mudar. Sem ele, não dá para saber o valor no fim.",
+        "Que o dinheiro vai crescer 90%.": "São 90% do CDI, não 90% do dinheiro. Com o CDI a 10%, o ganho é de 9%.",
+        "Que o CDI não vai cair.": "O CDI pode subir ou cair. O contrato não promete isso.",
+        "Que ele vai render mais que a inflação.": "A inflação também muda. No começo, ninguém sabe qual das duas vai ser maior."
+      },
       "key": "olitef-inventor-simulado-autoral-v3-q15",
       "family": "avaliacao-reservada-inventor-v3-15",
       "reservedForAssessment": true,
@@ -245,17 +359,25 @@
       "points": 4
     },
     {
-      "prompt": "Houve retirada da poupança antes do aniversário do depósito. Que informação ajuda a entender o próximo crédito de rendimento?",
+      "prompt": "O aplicativo de um banco vende uma debênture de uma fábrica. Quem deve o dinheiro? O FGC protege?",
       "options": [
-        "A regra de aniversário e o menor saldo do período.",
-        "A marca do cartão da conta.",
-        "A data da próxima fatura do cartão.",
-        "O rendimento passado do Ibovespa.",
-        "O preço atual de uma ação."
+        "A fábrica deve, e o FGC não protege.",
+        "A fábrica deve, e o FGC protege.",
+        "Ninguém deve, pois quem compra vira sócio.",
+        "O banco deve, e o FGC protege.",
+        "O banco deve, e o FGC não protege."
       ],
-      "correctAnswer": "A regra de aniversário e o menor saldo do período.",
-      "explanation": "Ter acesso ao dinheiro e receber o rendimento são condições diferentes.",
+      "correctAnswer": "A fábrica deve, e o FGC não protege.",
+      "explanation": "Debênture é um empréstimo a uma empresa. Aqui, quem deve é a fábrica. O FGC cobre produtos de banco, como CDB, LCI e poupança.",
       "responseType": "choice",
+      "tema": "Debênture",
+      "missao": 21,
+      "feedbackByChoice": {
+        "A fábrica deve, e o FGC protege.": "Quem deve é mesmo a fábrica. Mas a venda no aplicativo do banco não dá a proteção do FGC.",
+        "O banco deve, e o FGC protege.": "O banco só vendeu. A dívida é da fábrica, e o FGC não protege debênture.",
+        "O banco deve, e o FGC não protege.": "O FGC não protege mesmo. Mas quem pegou o dinheiro emprestado foi a fábrica.",
+        "Ninguém deve, pois quem compra vira sócio.": "Vira sócio quem compra ação. Quem compra debênture empresta, e a fábrica tem de pagar."
+      },
       "key": "olitef-inventor-simulado-autoral-v3-q16",
       "family": "avaliacao-reservada-inventor-v3-16",
       "reservedForAssessment": true,
@@ -264,17 +386,25 @@
       "points": 4
     },
     {
-      "prompt": "Uma empresa emitiu um título de dívida e ficou sem caixa para pagar na data combinada. Qual risco apareceu?",
+      "prompt": "Helena depositou R$ 1.000 na poupança no dia 10. No dia 4 do mês seguinte, tirou R$ 400. No dia 10, o rendimento entra sobre qual valor?",
       "options": [
-        "O de receber tudo antes do prazo.",
-        "O de o índice de preços deixar de existir.",
-        "O de crédito, ligado à capacidade de pagar.",
-        "O de perder a senha do aplicativo.",
-        "O de o dinheiro mudar de moeda."
+        "R$ 400, o valor que saiu.",
+        "R$ 0, pois houve um saque.",
+        "R$ 600, o menor saldo do mês.",
+        "R$ 1.000, o maior saldo do mês.",
+        "R$ 800, a média dos dois saldos."
       ],
-      "correctAnswer": "O de crédito, ligado à capacidade de pagar.",
-      "explanation": "Mesmo com data e valor combinados, o emissor pode atrasar ou deixar de pagar.",
+      "correctAnswer": "R$ 600, o menor saldo do mês.",
+      "explanation": "Só rende o dinheiro que ficou o mês todo. Depois do saque, restaram 1.000 − 400 = R$ 600.",
       "responseType": "choice",
+      "tema": "Aniversário da poupança",
+      "missao": 29,
+      "feedbackByChoice": {
+        "R$ 1.000, o maior saldo do mês.": "Os R$ 400 saíram antes do dia 10. Eles não completaram o mês.",
+        "R$ 400, o valor que saiu.": "Esses R$ 400 já não estão na conta. Rende o que ficou.",
+        "R$ 800, a média dos dois saldos.": "A poupança não faz média. Ela usa o menor saldo do mês.",
+        "R$ 0, pois houve um saque.": "O saque só tira o rendimento da parte que saiu. O resto ficou o mês inteiro."
+      },
       "key": "olitef-inventor-simulado-autoral-v3-q17",
       "family": "avaliacao-reservada-inventor-v3-17",
       "reservedForAssessment": true,
@@ -283,17 +413,25 @@
       "points": 5
     },
     {
-      "prompt": "Um depósito tem carência de 90 dias e vencimento em um ano. O contrato permite resgate diário depois da carência. Quando é possível pedir o primeiro resgate?",
+      "prompt": "O Copom baixou a meta da Selic. Júlio tem um empréstimo com parcela fixa de R$ 120. Quanto ele paga no mês seguinte?",
       "options": [
-        "Somente após um ano.",
-        "A partir do segundo dia.",
-        "No dia do depósito.",
-        "Depois de completar os 90 dias.",
-        "Apenas depois de receber juros duas vezes."
+        "Nada, até a próxima reunião do Copom.",
+        "Mais de R$ 120, para o banco não perder.",
+        "Menos de R$ 120, pois a Selic caiu.",
+        "R$ 120, como está no contrato.",
+        "O valor que o Copom decidir."
       ],
-      "correctAnswer": "Depois de completar os 90 dias.",
-      "explanation": "Carência é o tempo de espera para poder resgatar. O vencimento marca o fim do contrato.",
+      "correctAnswer": "R$ 120, como está no contrato.",
+      "explanation": "O Copom decide a meta da Selic, que influencia os juros dos contratos novos. Na parcela fixa, vale o que foi combinado.",
       "responseType": "choice",
+      "tema": "Selic e parcela fixa",
+      "missao": 13,
+      "feedbackByChoice": {
+        "Menos de R$ 120, pois a Selic caiu.": "A Selic mexe com os juros dos contratos novos. A parcela fixa já estava combinada.",
+        "Mais de R$ 120, para o banco não perder.": "O banco não pode mudar uma parcela fixa por causa da Selic.",
+        "Nada, até a próxima reunião do Copom.": "A reunião do Copom não adia contas. A parcela vence no dia combinado.",
+        "O valor que o Copom decidir.": "O Copom decide a meta da Selic. Ele não muda o contrato de cada pessoa."
+      },
       "key": "olitef-inventor-simulado-autoral-v3-q18",
       "family": "avaliacao-reservada-inventor-v3-18",
       "reservedForAssessment": true,
@@ -302,17 +440,19 @@
       "points": 5
     },
     {
-      "prompt": "Um ETF tem como objetivo acompanhar um índice de ações. O que esse objetivo significa?",
-      "options": [
-        "O fundo garante que sempre haverá ganho.",
-        "O fundo procura reproduzir o desempenho de uma referência segundo sua estratégia.",
-        "O índice se torna devedor de quem investe.",
-        "Todos os ETFs contêm uma única ação.",
-        "A compra vira um depósito bancário com a mesma proteção."
-      ],
-      "correctAnswer": "O fundo procura reproduzir o desempenho de uma referência segundo sua estratégia.",
-      "explanation": "O índice orienta a estratégia. O valor da cota e o resultado podem variar.",
+      "prompt": "Júlio comprou uma ação por R$ 40, recebeu R$ 3 de dividendo e vendeu a ação por R$ 38. Sem custos, qual foi o resultado?",
+      "options": ["Ganhou R$ 3.", "Ganhou R$ 1.", "Ganhou R$ 41.", "Perdeu R$ 5.", "Perdeu R$ 2."],
+      "correctAnswer": "Ganhou R$ 1.",
+      "explanation": "Entraram 38 + 3 = R$ 41. A ação custou R$ 40. O ganho foi de 41 − 40 = R$ 1.",
       "responseType": "choice",
+      "tema": "Ação e dividendo",
+      "missao": 23,
+      "feedbackByChoice": {
+        "Ganhou R$ 3.": "R$ 3 é só o dividendo. A venda foi por R$ 2 a menos que a compra.",
+        "Ganhou R$ 41.": "R$ 41 é tudo o que entrou. Falta tirar os R$ 40 da compra.",
+        "Perdeu R$ 2.": "Você comparou só os preços, 40 e 38. Faltou o dividendo de R$ 3.",
+        "Perdeu R$ 5.": "Você tirou o dividendo. Dividendo é dinheiro que entra."
+      },
       "key": "olitef-inventor-simulado-autoral-v3-q19",
       "family": "avaliacao-reservada-inventor-v3-19",
       "reservedForAssessment": true,
@@ -321,17 +461,25 @@
       "points": 3
     },
     {
-      "prompt": "Uma pessoa diz que comprar uma cota de FII equivale a receber um aluguel fixo garantido. O que precisa corrigir?",
+      "prompt": "Helena comprou uma cota de um FII, um fundo que investe em imóveis. Dedé pensa que ela vai receber um aluguel fixo e garantido. O que está errado nessa ideia?",
       "options": [
-        "Todo fundo é obrigado a distribuir exatamente o mesmo valor a cada mês.",
-        "A cota dá direito a morar em qualquer imóvel do fundo.",
-        "Todo FII garante o capital pelo FGC.",
-        "Os resultados e o preço da cota podem variar, conforme o fundo e seus ativos.",
-        "O preço da cota só muda quando um prédio é vendido."
+        "O preço da cota só muda se um prédio for vendido.",
+        "Quem garante o dinheiro da cota é o FGC.",
+        "O pagamento só muda uma vez por ano.",
+        "O pagamento e o preço da cota podem mudar.",
+        "Nada, pois todo FII paga sempre o mesmo valor."
       ],
-      "correctAnswer": "Os resultados e o preço da cota podem variar, conforme o fundo e seus ativos.",
-      "explanation": "Distribuições variáveis e oscilação das cotas fazem parte do risco.",
+      "correctAnswer": "O pagamento e o preço da cota podem mudar.",
+      "explanation": "O fundo divide o que recebe de aluguel. Se um imóvel fica vazio, entra menos. E o preço da cota sobe e desce na bolsa.",
       "responseType": "choice",
+      "tema": "Fundo imobiliário",
+      "missao": 36,
+      "feedbackByChoice": {
+        "O pagamento só muda uma vez por ano.": "Ele pode mudar de um mês para o outro, conforme o que o fundo recebe.",
+        "Quem garante o dinheiro da cota é o FGC.": "O FGC cobre produtos de banco, como o CDB. Cota de fundo não entra.",
+        "O preço da cota só muda se um prédio for vendido.": "A cota é negociada na bolsa. O preço pode mudar todo dia.",
+        "Nada, pois todo FII paga sempre o mesmo valor.": "Se uma sala fica vazia, entra menos aluguel. O pagamento pode diminuir."
+      },
       "key": "olitef-inventor-simulado-autoral-v3-q20",
       "family": "avaliacao-reservada-inventor-v3-20",
       "reservedForAssessment": true,

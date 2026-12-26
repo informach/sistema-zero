@@ -8,7 +8,12 @@
     "slug": "avaliacao-mirim-2-fase-1",
     "title": "Avaliação reservada · Mirim 2 · 1ª fase",
     "description": "Simulado autoral no formato da prova Mirim 2 · 1ª fase: 15 questões com figura, em 3 trechos com pausa, plano da prova e leitura pelo Zappy. Não é prova oficial nem tem nota de corte.",
-    "curriculumFramework": null
+    "curriculumFramework": null,
+    "learner": {
+      "title": "Simulado da OBMEP Mirim 2 · 1ª fase",
+      "invitation": "15 questões, com pausa quando você quiser e a correção no final.",
+      "label": "Simulado · 4º e 5º anos"
+    }
   },
   "activities": [
     {
@@ -268,7 +273,7 @@
                 },
                 "learning": {
                   "skillKey": "construtor-aula-01",
-                  "problemFamilyKey": "simulado-construtor:mirim-2-fase-1",
+                  "problemFamilyKey": "simulado-construtor:mirim-2-fase-1:treino-basico-17",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.mirim-2-fase-1.v2.1"
@@ -342,7 +347,7 @@
                 },
                 "learning": {
                   "skillKey": "construtor-aula-04",
-                  "problemFamilyKey": "simulado-construtor:mirim-2-fase-1",
+                  "problemFamilyKey": "simulado-construtor:mirim-2-fase-1:treino-basico-04",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.mirim-2-fase-1.v2.2"
@@ -414,7 +419,7 @@
                 },
                 "learning": {
                   "skillKey": "construtor-aula-03",
-                  "problemFamilyKey": "simulado-construtor:mirim-2-fase-1",
+                  "problemFamilyKey": "simulado-construtor:mirim-2-fase-1:treino-avancado-16",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.mirim-2-fase-1.v2.3"
@@ -486,7 +491,7 @@
                 },
                 "learning": {
                   "skillKey": "construtor-aula-08",
-                  "problemFamilyKey": "simulado-construtor:mirim-2-fase-1",
+                  "problemFamilyKey": "simulado-construtor:mirim-2-fase-1:treino-intermediario-13",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.mirim-2-fase-1.v2.4"
@@ -561,7 +566,7 @@
                 },
                 "learning": {
                   "skillKey": "construtor-aula-11",
-                  "problemFamilyKey": "simulado-construtor:mirim-2-fase-1",
+                  "problemFamilyKey": "simulado-construtor:mirim-2-fase-1:treino-basico-11",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.mirim-2-fase-1.v2.5"
@@ -635,7 +640,7 @@
                 },
                 "learning": {
                   "skillKey": "construtor-aula-13",
-                  "problemFamilyKey": "simulado-construtor:mirim-2-fase-1",
+                  "problemFamilyKey": "simulado-construtor:mirim-2-fase-1:treino-intermediario-25",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.mirim-2-fase-1.v2.6"
@@ -707,7 +712,7 @@
                 },
                 "learning": {
                   "skillKey": "construtor-aula-10",
-                  "problemFamilyKey": "simulado-construtor:mirim-2-fase-1",
+                  "problemFamilyKey": "simulado-construtor:mirim-2-fase-1:treino-intermediario-07",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.mirim-2-fase-1.v2.7"
@@ -780,7 +785,7 @@
                 },
                 "learning": {
                   "skillKey": "construtor-aula-09",
-                  "problemFamilyKey": "simulado-construtor:mirim-2-fase-1",
+                  "problemFamilyKey": "simulado-construtor:mirim-2-fase-1:treino-avancado-17",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.mirim-2-fase-1.v2.8"
@@ -854,7 +859,7 @@
                 },
                 "learning": {
                   "skillKey": "construtor-aula-05",
-                  "problemFamilyKey": "simulado-construtor:mirim-2-fase-1",
+                  "problemFamilyKey": "simulado-construtor:mirim-2-fase-1:treino-intermediario-03",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.mirim-2-fase-1.v2.9"
@@ -926,7 +931,7 @@
                 },
                 "learning": {
                   "skillKey": "construtor-aula-15",
-                  "problemFamilyKey": "simulado-construtor:mirim-2-fase-1",
+                  "problemFamilyKey": "simulado-construtor:mirim-2-fase-1:treino-intermediario-19",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.mirim-2-fase-1.v2.10"
@@ -1001,7 +1006,7 @@
                 },
                 "learning": {
                   "skillKey": "construtor-aula-16",
-                  "problemFamilyKey": "simulado-construtor:mirim-2-fase-1",
+                  "problemFamilyKey": "simulado-construtor:mirim-2-fase-1:treino-intermediario-19",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.mirim-2-fase-1.v2.11"
@@ -1073,7 +1078,7 @@
                 },
                 "learning": {
                   "skillKey": "construtor-aula-21",
-                  "problemFamilyKey": "simulado-construtor:mirim-2-fase-1",
+                  "problemFamilyKey": "simulado-construtor:mirim-2-fase-1:treino-basico-21",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.mirim-2-fase-1.v2.12"
@@ -1089,7 +1094,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Para 4 bolos, a Debinha usa 6 ovos. Do mesmo jeito, quantos ovos ela usa para 10 bolos?",
+                    "prompt": "Para 4 bolos, Debinha usa 6 ovos. Do mesmo jeito, quantos ovos ela usa para 10 bolos?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
@@ -1133,8 +1138,8 @@
                     },
                     "figure": {
                       "kind": "explorador",
-                      "title": "A receita da Debinha",
-                      "description": "O cartão da receita da Debinha: 4 bolos, uma seta com a palavra usam e 6 ovos.",
+                      "title": "A receita de Debinha",
+                      "description": "O cartão da receita de Debinha: 4 bolos, uma seta com a palavra usam e 6 ovos.",
                       "desenho": "co-receita",
                       "valores": {
                         "dona": "Debinha",
@@ -1146,7 +1151,7 @@
                 },
                 "learning": {
                   "skillKey": "construtor-aula-14",
-                  "problemFamilyKey": "simulado-construtor:mirim-2-fase-1",
+                  "problemFamilyKey": "simulado-construtor:mirim-2-fase-1:treino-basico-14",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.mirim-2-fase-1.v2.13"
@@ -1220,7 +1225,7 @@
                 },
                 "learning": {
                   "skillKey": "construtor-aula-23",
-                  "problemFamilyKey": "simulado-construtor:mirim-2-fase-1",
+                  "problemFamilyKey": "simulado-construtor:mirim-2-fase-1:treino-intermediario-21",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.mirim-2-fase-1.v2.14"
@@ -1291,7 +1296,7 @@
                 },
                 "learning": {
                   "skillKey": "construtor-aula-24",
-                  "problemFamilyKey": "simulado-construtor:mirim-2-fase-1",
+                  "problemFamilyKey": "simulado-construtor:mirim-2-fase-1:treino-basico-24",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.mirim-2-fase-1.v2.15"

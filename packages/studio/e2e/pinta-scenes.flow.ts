@@ -46,15 +46,12 @@ test('autoria: criar 32 camadas, desfazer/refazer, salvar e reabrir', async ({
   seed.layers = seed.layers.filter((layer) => layer.name === 'Chão')
   expect(seed.layers).toHaveLength(1)
   await page.goto(`/?faixa=arquiteto&namespace=autoria-${Date.now()}`)
-  await page
-    .locator('input[type=file]')
-    .first()
-    .setInputFiles({
-      name: 'inicio.pinta.json',
-      mimeType: 'application/json',
-      buffer: Buffer.from(JSON.stringify(envelope)),
-    })
-  const open = page.getByRole('button', { name: 'Abrir vila-e-floresta (Mapa)', exact: true })
+  await page.locator('input[type=file][accept^=".pinta.json"]').setInputFiles({
+    name: 'inicio.pinta.json',
+    mimeType: 'application/json',
+    buffer: Buffer.from(JSON.stringify(envelope)),
+  })
+  const open = page.getByRole('button', { name: 'Abrir vila-e-floresta', exact: true })
   await open.click()
   const tip = page.getByRole('button', { name: 'Entendi!', exact: true })
   if (await tip.isVisible()) await tip.click()
@@ -93,8 +90,8 @@ test('Vila: importar, editar, desfazer, refazer, reabrir e testar o mapa real', 
   const errors: string[] = []
   page.on('pageerror', (e) => errors.push(e.message))
   await page.goto(`/?faixa=arquiteto&namespace=e2e-${Date.now()}`)
-  await page.locator('input[type=file]').first().setInputFiles(fixture)
-  const open = page.getByRole('button', { name: 'Abrir vila-e-floresta (Mapa)', exact: true })
+  await page.locator('input[type=file][accept^=".pinta.json"]').setInputFiles(fixture)
+  const open = page.getByRole('button', { name: 'Abrir vila-e-floresta', exact: true })
   await expect(open).toBeVisible()
   await open.click()
   const tip = page.getByRole('button', { name: 'Entendi!', exact: true })

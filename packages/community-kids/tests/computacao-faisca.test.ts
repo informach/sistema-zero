@@ -24,6 +24,7 @@ import {
   ordemDosJogos,
   titulos,
 } from '../src/components/kids/computacao/catalogo'
+import { roteiroDaTela } from '../src/components/kids/computacao/tela'
 import { conectar, resposta } from '../src/components/kids/computacao/tentativas'
 import { PLAYER_IDS as ids, playerView } from './fixtures/activity-player-view'
 
@@ -187,6 +188,93 @@ test('retoma pelo histórico e só concede a última estrela após concluir no s
   expect(commands.length).toBe(3)
 })
 
+test('com a partida aberta numa edição anterior, a jogada recomeça na edição nova', async () => {
+  const game = games[0]!
+  const item = items[0]!
+  const template = playerView({ content: game })
+  const passos = game.steps.map((s) => ({
+    stepId: s.id,
+    done: false,
+    stage: 'play' as const,
+    latestRevision: 0,
+  }))
+  const antiga: ActivityPlayerView = {
+    ...template,
+    attempt: {
+      ...template.attempt,
+      variantId: game.variantId,
+      revisionId: '7c0e6f0a-4d5b-4f58-9a56-0f6a5f3f9c11',
+    },
+    missing: [],
+    steps: passos,
+  }
+  const recomecada = '0b5f6a77-6f1d-4a39-8e0c-6f7f1f0f2a22'
+  let atual: ActivityPlayerView = {
+    ...antiga,
+    attempt: { ...antiga.attempt, id: recomecada, revisionId: item.revisionId, version: 1 },
+  }
+  const recomecos: [string, number][] = []
+  const api = {
+    ...createActivityPlayerApi('/api/bibliotecas'),
+    get: async (id: string) => (id === recomecada ? atual : antiga),
+    restart: async (id: string, version: number) => {
+      recomecos.push([id, version])
+      return atual
+    },
+    interact: async (id: string, raw: unknown) => {
+      expect(id).toBe(recomecada)
+      const cmd = RecordActivityInteractionCommandSchema.parse(raw)
+      atual = {
+        ...atual,
+        interactions: [
+          {
+            stepId: cmd.stepId,
+            state: cmd.state,
+            result: 'passed',
+            summary: 'Ok',
+            feedback: 'Ok',
+            recordedAt: new Date().toISOString(),
+            withSupport: cmd.withSupport,
+          },
+        ],
+      }
+      return atual
+    },
+  }
+  const session = await conectar(
+    ids.library,
+    [item],
+    new AbortController().signal,
+    api,
+    async (url, init) => {
+      // Nunca pede uma partida nova por fora: o servidor recusa enquanto a anterior está aberta.
+      expect(init?.method).toBeUndefined()
+      return String(url).includes('/acesso/')
+        ? Response.json({
+            title: 'Computação',
+            description: '',
+            libraryId: ids.library,
+            libraryLicenseId: ids.license,
+          })
+        : Response.json([
+            {
+              attemptId: ids.attempt,
+              activityId: item.activityId,
+              activityTitle: item.title,
+              libraryId: ids.library,
+              sharedSessionId: null,
+              state: 'in_progress',
+              updatedAt: new Date().toISOString(),
+            },
+          ])
+    },
+  )
+  expect(session.stars).toEqual([0])
+  await session.submit({ game: 0, round: 0, answer: answers[0]![0]!, helped: false })
+  expect(session.stars).toEqual([1])
+  expect(recomecos).toEqual([[ids.attempt, antiga.attempt.version]])
+})
+
 const second = parseActivityManifestJson(read('intermediario.json'))
 if (second.kind !== 'library') throw Error()
 const middle = second.activities.map((a) => {
@@ -303,7 +391,7 @@ test('recupera o convite do servidor sem depender da ordem das variantes ou dos 
 // O mesmo documento isolado da biblioteca, sem solicitar mídia nem acessar a conta.
 function scriptsDasIlhas(nivel: 'basico' | 'intermediario' | 'avancado') {
   const jogo = nivel === 'basico' ? 'jogos.js' : nivel + '/jogos.js'
-  return ['ilhas.js', jogo]
+  return ['../computacao-comum/fala.js', 'ilhas.js', jogo]
     .map((file) =>
       readFileSync(resolve(import.meta.dirname, '../public/computacao-faisca', file), 'utf8'),
     )
@@ -319,7 +407,9 @@ test('as dezoito paradas abrem e voltam ao mapa com o código comum e a voz desa
     const play = runInNewContext(`${scriptsDasIlhas(nivel)}\nhandle`, {
       document: page,
       window: { scrollTo() {} },
-      roteiro: guide,
+      // A demonstração da abertura espera o relógio: aqui ele não anda.
+      setTimeout: () => 0,
+      roteiro: roteiroDaTela(guide, nivel),
       icons: {},
       images: {},
       port: {
@@ -351,7 +441,9 @@ test('a retomada da pausa preserva a escolha e não decide por quem ainda não e
     runInNewContext(`${js}\nhandle('open:4'); handle('play')`, {
       document: page,
       window: { scrollTo() {} },
-      roteiro: ritmo,
+      // A demonstração da abertura espera o relógio: aqui ele não anda.
+      setTimeout: () => 0,
+      roteiro: roteiroDaTela(ritmo, 'intermediario'),
       icons: {},
       images: {},
       port: { postMessage() {} },
@@ -366,12 +458,12 @@ test('a retomada da pausa preserva a escolha e não decide por quem ainda não e
     const escolhida = pause === 'far' || pause === 'stretch'
     expect(page.querySelectorAll('[data-go^="pause:"]').length).toBe(escolhida ? 0 : 2)
     expect(!!page.querySelector('[data-go="returned"]')).toBe(escolhida)
+    // As duas perguntas ficam no balão; o próximo passo vem embaixo delas.
+    const recado =
+      pause === 'far' ? ritmo.cues.restFar : pause === 'stretch' ? ritmo.cues.restMove : ''
+    expect(page.querySelector('.bubble [role="status"]')?.textContent).toBe(recado)
     expect(page.querySelector('.bubble')?.textContent).toBe(
-      pause === 'far'
-        ? ritmo.cues.restFar
-        : pause === 'stretch'
-          ? ritmo.cues.restMove
-          : ritmo.cues.breakAsk,
+      '✓ ' + ritmo.games[4]!.rounds[2]![1] + ritmo.cues.breakAsk + recado,
     )
   }
 })
@@ -480,7 +572,7 @@ test('o avaliador admite as ordens livres, mas exige os passos do sino e as deci
   const answers = [
     ['wait-cross', ['sand', 'bridge', 'flag'], 'safe'],
     ['hat', 'umbrella-flower', ['sun', 'flower', 'bia']],
-    [door, door, door],
+    [door, door, [...door, 'close']],
     [['hand', 'clap', 'show'], ['leaf', 'star', 'print'], 'match-exit'],
     ['kite', 'ball', 'stamp-kite'],
     ['picture', ['name', 'address', 'lock'], 'adult'],
@@ -501,10 +593,10 @@ test('o avaliador admite as ordens livres, mas exige os passos do sino e as deci
         for (const option of def.config.choices)
           if (option.id !== expected) expect(verify(option.id)).toBe('not_yet')
       } else {
-        const [a, b, c] = expected as [string, string, string]
-        expect(verify([b, a, c])).toBe(i === 2 ? 'not_yet' : 'passed')
-        expect(verify([a, c, b])).toBe('not_yet')
-        expect(() => resposta(step, [a, b, b])).toThrow()
+        const [a, b, c, ...resto] = expected as [string, string, string, ...string[]]
+        expect(verify([b, a, c, ...resto])).toBe(i === 2 ? 'not_yet' : 'passed')
+        expect(verify([a, c, b, ...resto])).toBe('not_yet')
+        expect(() => resposta(step, [a, b, b, ...resto])).toThrow()
       }
     }
   }

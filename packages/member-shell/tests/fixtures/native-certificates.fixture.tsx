@@ -7,7 +7,7 @@ Object.defineProperty(globalThis, 'IS_REACT_ACT_ENVIRONMENT', { value: true, con
 const { act } = await import('react'),
   { createRoot } = await import('react-dom/client'),
   { CertificateBlockView } = await import('../../src/components/certificate-block'),
-  { OwnCertificates } = await import('../../src/components/own-certificates'),
+  { useOwnCertificates } = await import('../../src/lib/use-own-certificates'),
   { MaterialsBlockView } = await import('../../src/components/materials-block'),
   { LessonContentLocationProvider } = await import('../../src/components/lesson-content-location'),
   { LessonPlayerProvider } = await import('../../src/components/lesson-player-context')
@@ -43,6 +43,28 @@ const id = '11111111-1111-4111-8111-111111111111',
   },
   issued = { ...available, certificateId: id, issued: true, serial: certificate.serial, issuedAt },
   tick = () => new Promise((resolve) => setTimeout(resolve, 5))
+
+/** A tela mais simples que mostra tudo o que a leitura entrega. */
+function Lista() {
+  const lido = useOwnCertificates()
+  if (lido.sessionChanged) return <p>A sessão mudou</p>
+  return (
+    <>
+      {lido.pendingReview ? <p>conferindo</p> : null}
+      {lido.certificates?.map((item) => (
+        <p key={item.id}>
+          {item.courseTitle} {item.studentName} {item.serial}
+          {item.available ? null : ' não dá para baixar'}
+        </p>
+      ))}
+      {lido.hasMore ? (
+        <button type="button" onClick={lido.loadMore}>
+          Carregar mais
+        </button>
+      ) : null}
+    </>
+  )
+}
 
 async function host() {
   const el = document.createElement('div')
@@ -205,12 +227,11 @@ test('lista pagina por UTC6, explica pendências e não baixa um certificado rev
     })
   try {
     await act(async () => {
-      h.root.render(<OwnCertificates />)
+      h.root.render(<Lista />)
       await tick()
     })
-    expect(h.el.textContent).toContain('precisam ser conferidos')
-    expect(h.el.textContent).toContain('indisponível para download')
-    expect(h.el.textContent).not.toContain('Nenhum certificado')
+    expect(h.el.textContent).toContain('conferindo')
+    expect(h.el.textContent).toContain('não dá para baixar')
     await act(async () => {
       button(h.el, 'Carregar mais').click()
       await tick()
@@ -218,7 +239,7 @@ test('lista pagina por UTC6, explica pendências e não baixa um certificado rev
     expect(calls[1]).toContain(encodeURIComponent(cursor.issuedAt))
     expect(h.el.textContent).toContain('Segundo curso')
     expect(h.el.textContent).toContain('Curso concluído')
-    expect(h.el.textContent).toContain('precisam ser conferidos')
+    expect(h.el.textContent).toContain('conferindo')
   } finally {
     await h.close()
     restore()
@@ -231,7 +252,7 @@ test('resposta tardia após troca de sessão não restaura nome ou certificado a
     restore = replaceFetch(async () => pending.promise)
   try {
     await act(async () => {
-      h.root.render(<OwnCertificates />)
+      h.root.render(<Lista />)
       await tick()
     })
     await act(async () => {
@@ -259,7 +280,7 @@ test('preferência em outra aba não troca a sessão; o sinal real descarta cert
     restore = replaceFetch(async () => pending.promise)
   try {
     await act(async () => {
-      h.root.render(<OwnCertificates />)
+      h.root.render(<Lista />)
     })
     await act(async () => {
       window.dispatchEvent(new StorageEvent('storage', { key: 'sz:scene:sons', newValue: 'nao' }))

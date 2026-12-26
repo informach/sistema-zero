@@ -2,6 +2,7 @@
 
 import { filaDeVoz, roteiroDoZappy, type SceneVozes } from '@sistemazero/core/learning/voice'
 import { Button } from '@sistemazero/ui/button'
+import { Ouvir, usePecasDoKids } from '@sistemazero/ui/kids'
 import { Loader2, Square, Volume2 } from 'lucide-react'
 import { type CSSProperties, useEffect, useRef } from 'react'
 import { cn } from '../lib/cn'
@@ -10,7 +11,10 @@ import type { ZappyGreeting } from '../lib/zappy-greeting'
 import { useNarracaoZappy } from './use-narracao-zappy'
 import { usePoliticaDeVoz } from './voz-zappy-plataforma'
 
-/** O botão da plataforma, das bibliotecas e das aulas. */
+/**
+ * O botão da plataforma, das bibliotecas e das aulas. No Kids, o desenho é a peça `Ouvir` do design
+ * system; no Família e na Escola, o botão da casa.
+ */
 export function ZappyOuvirButton({
   textos,
   roteiros,
@@ -53,6 +57,7 @@ export function ZappyOuvirButton({
   /** Medidas que o host calcula (o alvo de 56 px do Explorador dentro do palco que encolhe). */
   style?: CSSProperties
 }) {
+  const pecasDoKids = usePecasDoKids()
   const politica = usePoliticaDeVoz()
   const voz = useNarracaoZappy(
     textoLivre || saudacao === null,
@@ -86,6 +91,26 @@ export function ZappyOuvirButton({
     else voz.falar(textos, vozes, roteiros, audioUrl)
   }
   falarRef.current = falar
+  const tocar = () => (ocupado ? parar() : falar())
+  if (pecasDoKids)
+    return (
+      <Ouvir
+        estado={
+          carregando
+            ? 'carregando'
+            : voz.falando
+              ? 'falando'
+              : voz.indisponivel
+                ? 'indisponivel'
+                : 'parado'
+        }
+        rotulo={rotulo}
+        redondo={compacto}
+        className={cn('sz-zappy-ouvir', className)}
+        style={style}
+        onClick={tocar}
+      />
+    )
   return (
     <Button
       type="button"
@@ -108,13 +133,7 @@ export function ZappyOuvirButton({
               : rotulo
       }
       aria-busy={carregando || undefined}
-      onClick={() => {
-        if (ocupado) {
-          parar()
-          return
-        }
-        falar()
-      }}
+      onClick={tocar}
     >
       {carregando ? (
         <Loader2 size={compacto ? 22 : 16} aria-hidden className="animate-spin" />

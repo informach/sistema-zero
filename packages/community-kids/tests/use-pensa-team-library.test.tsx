@@ -1,6 +1,6 @@
 import { afterEach, expect, mock, test } from 'bun:test'
+import { MissaoDeOutraPessoa } from '@sistemazero/member-shell/components/creator/nao-abriu'
 import { fireEvent, render, renderHook, screen, waitFor } from '@testing-library/react'
-import { PensaMissionBlocked } from '../src/components/kids/pensa-mission-blocked'
 import { usePensaTeamLibrary } from '../src/components/kids/use-pensa-team-library'
 import { pensaStudioProjectId } from '../src/lib/pensa-studio-link'
 import {
@@ -92,15 +92,15 @@ test('plano solo, quem só desenha, ou nenhuma arte entregue: sem botão', async
   }
 })
 
-test('a missão bloqueada: a frase do servidor (ou a de reserva) e o "Voltar ao plano"', () => {
+test('a missão bloqueada: a frase do servidor (ou a de reserva) e o "Voltar para o plano"', () => {
   const onBack = mock(() => {})
   const view = render(
-    <PensaMissionBlocked reason="Essa missão é de quem programa o jogo." onBackToPlan={onBack} />,
+    <MissaoDeOutraPessoa motivo="Essa missão é de quem programa o jogo." aoVoltar={onBack} />,
   )
-  expect(screen.getByRole('status').textContent).toBe('Essa missão é de quem programa o jogo.')
-  fireEvent.click(screen.getByRole('button', { name: 'Voltar ao plano' }))
+  expect(screen.getByRole('heading').textContent).toBe('Essa missão é de quem programa o jogo.')
+  fireEvent.click(screen.getByRole('button', { name: 'Voltar para o plano' }))
   expect(onBack).toHaveBeenCalledTimes(1)
   view.unmount()
-  render(<PensaMissionBlocked reason={null} onBackToPlan={onBack} />)
-  expect(screen.getByRole('status').textContent).toBe('Essa missão é de outra pessoa da equipe.')
+  render(<MissaoDeOutraPessoa motivo={null} aoVoltar={onBack} />)
+  expect(screen.getByRole('heading').textContent).toBe('Essa missão é de outra pessoa da equipe.')
 })

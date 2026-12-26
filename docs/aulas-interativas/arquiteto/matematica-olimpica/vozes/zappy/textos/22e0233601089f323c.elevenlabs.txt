@@ -1,0 +1,1 @@
+[engaging, conversational voice] Pegue um número de dois algarismos, troque a ordem e tire o menor do maior: 72 menos 27, 83 menos 38, 41 menos 14. Qual é o maior número que divide todos esses resultados?

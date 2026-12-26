@@ -1,0 +1,1 @@
+[engaging, conversational voice] Qual é o maior número que divide 36 e 54 sem sobra? Ele se chama máximo divisor comum (MDC).

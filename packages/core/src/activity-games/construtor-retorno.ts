@@ -1,12 +1,31 @@
 import type { ConstructorPlay, ConstructorSolution } from './construtor-financas'
 import { advancedGames, type ConstructorConfig } from './construtor-financas'
 
+/** O engano, com a ficha que a criança pôs. A dica da rodada fica para o botão Dica e para o erro seguinte. */
+export function reverFicha(
+  lugar: number,
+  ficha: readonly string[] | undefined,
+  dica: string,
+  ordem = false,
+) {
+  const onde = `Reveja ${ordem ? 'a etapa' : 'o bilhete'} ${lugar}. `
+  if (!ficha) return onde + dica
+  const [, nome = '', texto = ''] = ficha
+  return (
+    onde +
+    `Você pôs a ficha ${nome}: “${texto.replace(/\.$/, '')}”. ` +
+    (ordem ? 'Isso vem agora?' : 'Combina com esse bilhete?')
+  )
+}
+type Fichas = readonly (readonly string[])[]
+
 // Chamado somente no avaliador, depois de conferir todas as combinações aceitas.
 export function orientarNovaTentativa(
   kind: string,
   hint: string,
   play: ConstructorPlay,
   solution: ConstructorSolution,
+  fichas?: Fichas,
 ) {
   const target = solution.accepted[0]
   if (!target) return hint
@@ -22,15 +41,17 @@ export function orientarNovaTentativa(
         return 'O total está certo. Troque moedas por notas para usar até três peças.'
       return delta > 0
         ? `Ainda falta R$ ${delta}. Escolha outra peça.`
-        : `Devolva R$ ${-delta} ao tocar nas peças do caixa.`
+        : `Passou R$ ${-delta}. Toque nas peças que você pôs para tirar.`
     }
     case 'pix':
       return x > a
-        ? 'Leo recebeu mais do que precisava. Devolva um pouco.'
-        : 'Veja quanto já chegou à conta de Leo. Envie mais um pouco.'
+        ? 'Dedé recebeu mais do que precisava. Devolva um pouco.'
+        : 'Veja quanto já chegou à conta de Dedé. Envie mais um pouco.'
+    case 'chart':
+      return `O ponto do dia ${x + 1} não é o mais alto. Veja se a linha sobe mais em outro dia.`
     case 'link': {
       const i = v.findIndex((value, index) => value !== target[index])
-      return `Reveja o bilhete ${i + 1}. ${hint}`
+      return reverFicha(i + 1, fichas?.[v[i] ?? -1], hint)
     }
     case 'weeks':
       return x > a
@@ -43,7 +64,9 @@ export function orientarNovaTentativa(
         if (difference < 0) return `Na loja ${label} ainda falta produto. Adicione outro pacote.`
         if (difference > 0) return `Na loja ${label} dá para tirar um pacote. Confira a quantidade.`
       }
-      return 'As duas lojas têm produto suficiente. Compare os totais com o frete.'
+      return (v[2] ?? -1) < 0
+        ? 'As cestas estão prontas. Agora escolha uma loja.'
+        : 'As duas lojas têm produto suficiente. Compare os totais com o frete.'
     }
     case 'fraction':
       return count(v) < count(target)
@@ -63,18 +86,24 @@ export function orientarNovaTentativa(
       return x !== a
         ? `No lanche, ${x < a ? 'coloque mais' : 'devolva'} ${Math.abs(x - a)}.`
         : y < b
-          ? `Ainda faltam ${b - y} no cofrinho.`
+          ? `Ainda ${b - y === 1 ? 'falta' : 'faltam'} ${b - y} no cofrinho.`
           : 'Devolva o que passou da meta.'
     case 'prices':
-      return v.slice(0, 3).every(Boolean)
-        ? 'Compare o total da cesta com os R$ 12 de antes.'
-        : 'Ainda há preços antigos. Toque em cada etiqueta que falta.'
+      return !v.slice(0, 3).every(Boolean)
+        ? 'Ainda há preços antigos. Toque em cada etiqueta que falta.'
+        : (v[3] ?? -1) < 0
+          ? 'As etiquetas estão certas. Falta marcar o que aconteceu com o total.'
+          : 'Compare o total da cesta com os R$ 12 de antes.'
     case 'ledger':
       return v.some((value, i) => value && !target[i])
         ? 'Confira o dia e o sinal de cada recibo marcado. Um deles não entra nesta conta.'
         : 'Ainda falta um recibo. Confira o que entrou e o que saiu.'
     case 'plans':
-      return x === 3 ? hint : 'Abra os dois planos para comparar as datas antes de escolher.'
+      return x !== 3
+        ? 'Abra os dois planos para comparar as datas antes de escolher.'
+        : y < 0
+          ? 'Você abriu os dois planos. Falta escolher um deles.'
+          : hint
     case 'race':
       return x < a
         ? 'Os saldos ainda empatam. Avance mais uma rodada.'
@@ -90,6 +119,7 @@ export function orientarIntermediario(
   hint: string,
   play: ConstructorPlay,
   solution: ConstructorSolution,
+  fichas?: Fichas,
 ) {
   const v = play.values
   const [x = 0, y = 0] = v
@@ -97,7 +127,7 @@ export function orientarIntermediario(
   switch (kind) {
     case 'trade':
       return !x
-        ? 'Leo não quer a pipa. A banca quer comprá-la.'
+        ? 'Dedé não quer a pipa. A banca quer comprá-la.'
         : !y
           ? 'Confira o saldo. Se faltar, desfaça a venda.'
           : 'Sobrou menos que a meta. Devolva a bola e reveja a venda.'
@@ -122,15 +152,21 @@ export function orientarIntermediario(
     case 'village':
       return x !== 4 && x !== 8
         ? 'Confira se o valor menor, somado a ele mesmo, dá o maior.'
-        : 'Compare a soma com a renda do começo.'
+        : y < 0
+          ? 'A divisão está certa. Falta marcar se o total mudou.'
+          : 'Compare a soma com a renda do começo.'
     case 'tenths':
       return x !== a
         ? 'Observe quantos blocos representam 80% da faixa.'
-        : 'A faixa inteira vale 10%. Qual é o valor de oito blocos?'
+        : y < 0
+          ? 'Os blocos estão certos. Falta escolher a taxa.'
+          : 'A faixa inteira vale 10%. Qual é o valor de oito blocos?'
     case 'payout':
       return x !== a
         ? 'Complete o calendário de cinco anos. Cada linha tem 12 meses.'
-        : 'Qual título paga por esse período?'
+        : y < 0
+          ? 'O calendário está certo. Falta escolher o título.'
+          : 'Qual título paga por esse período?'
     case 'fund':
     case 'inspect':
     case 'maturity':
@@ -156,11 +192,15 @@ export function orientarIntermediario(
         ? 'O banco Lua está em outro grupo. Retire o valor dele.'
         : !x || !v[2]
           ? 'Procure o grupo Sol nos dois aplicativos.'
-          : 'Calcule só a diferença entre o total do grupo e R$ 250 mil.'
+          : (v[3] ?? -1) < 0
+            ? 'Os valores do grupo Sol estão certos. Falta marcar quanto passou do limite.'
+            : 'Calcule só a diferença entre o total do grupo e R$ 250 mil.'
     case 'rent':
       return v.slice(0, 3).filter(Boolean).length !== 2
         ? 'Deixe apenas uma sala vazia. As outras devem estar alugadas.'
-        : 'Compare os aluguéis de agora com R$ 30.'
+        : (v[3] ?? -1) < 0
+          ? 'As salas estão certas. Falta marcar o que aconteceu com a renda.'
+          : 'Compare os aluguéis de agora com R$ 30.'
     case 'race':
       return x !== a
         ? 'Avance até a rodada pedida e compare os saldos.'
@@ -174,13 +214,17 @@ export function orientarIntermediario(
         ? 'Um plano marcado só libera depois do prazo. Confira as datas.'
         : 'Veja se há mais algum plano disponível a tempo.'
     case 'date':
-      return x !== a ? 'Compare a data da missão com a linha do tempo.' : hint
+      return x !== a
+        ? 'Compare a data da missão com a linha do tempo.'
+        : y < 0
+          ? 'O dia está certo. Falta marcar se o rendimento já entrou.'
+          : hint
     case 'ledger':
       return v.some((value, i) => value && !solution.accepted[0]?.[i])
         ? 'Um dos valores marcados não entra na conta. ' + hint
-        : 'Ainda falta um movimento. ' + hint
+        : 'Ainda falta um valor. ' + hint
     default:
-      return orientarNovaTentativa(kind, hint, play, solution)
+      return orientarNovaTentativa(kind, hint, play, solution, fichas)
   }
 }
 
@@ -226,11 +270,9 @@ export function orientarAvancado(
         ? h
         : 'O relatório precisa de duas frases. Toque para incluir ou retirar.'
     case 'link': {
-      if (round === 3) return `Reveja a etapa ${i + 1}. ${h}`
       const card = v[i] ?? -1
       if (card < 0) return `Falta preencher o bilhete ${i + 1}.`
-      const row = 'rows' in scene ? scene.rows?.[card] : undefined
-      return `Reveja o bilhete ${i + 1}. ` + (row ? row[1] + '. ' + row[2] : h)
+      return reverFicha(i + 1, 'rows' in scene ? scene.rows?.[card] : undefined, h, round === 3)
     }
     case 'ledger': {
       const item = v.findIndex((value, index) => value && !target[index])
@@ -241,7 +283,9 @@ export function orientarAvancado(
     case 'rent':
       return v.slice(0, 3).filter(Boolean).length !== 1
         ? 'Deixe apenas uma sala alugada e as outras vazias.'
-        : 'Compare os aluguéis de agora com R$ 30.'
+        : (v[3] ?? -1) < 0
+          ? 'As salas estão certas. Falta marcar o que aconteceu com a renda.'
+          : 'Compare os aluguéis de agora com R$ 30.'
     case 'discount':
       if (round === 2)
         return !x
@@ -274,7 +318,7 @@ export function orientarAvancado(
           (y < b ? 'Aumente' : 'Diminua') +
           ' o resultado. Confira o preço do final ' +
           (round === 2 ? 'B' : 'A') +
-          ' e a distribuição.'
+          ' e o dividendo.'
         )
       return 'Abra os dois finais antes de concluir.'
     case 'time':

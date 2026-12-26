@@ -55,7 +55,7 @@ export function RoomCanvas({
   /** Convite do editor vazio (a pele adulta passa o dela; o padrão é o do Kids). */
   emptyHint?: string
   /** Classes a mais na moldura. O editor do Kids troca o 3:2 pela altura do espaço que sobra
-   * (a câmera encaixa o quarto em qualquer formato: `use-responsive-zoom.ts`). */
+   * (a câmera encaixa o quarto em qualquer formato: `morada-room-scene.tsx`). */
   className?: string
 }) {
   // Alternativa textual da cena 3D p/ leitores de tela (no modo `view`, ex.: perfil público de um

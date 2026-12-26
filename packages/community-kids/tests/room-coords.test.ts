@@ -11,7 +11,7 @@ import {
   wallToWorld,
   worldToCell,
   worldToWallCell,
-} from '../src/components/kids/room/coords'
+} from '@sistemazero/member-shell/components/cosmetics/room/coords'
 
 describe('effectiveFootprint', () => {
   test('rot 0/2 mantém w×h; 90°/270° trocam largura×altura', () => {

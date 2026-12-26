@@ -4,10 +4,13 @@
 
 O Members pode devolver `familyCommunity` na prova curta de um aluno. O Hub só aplica esse
 benefício ao Mural e ao Clube dos Criadores pessoais do Kids, com slug e referência oficiais.
-Não vale para uma cópia da sala, canal com outra licença, escola ou área de adultos. A chave
-do responsável continua fechando o Clube. Faísca pode ver e jogar, sem interagir. Nas demais
-faixas infantis, o envio ao Mural exige aceite vigente e moderação. Abaixo de 13 anos ou sem
-data confiável, exige também aprovação do projeto. Atualizar o Hub antes do Members.
+Não vale para uma cópia da sala, canal com outra licença, escola ou área de adultos. A chave do
+responsável continua fechando o Clube. A Faísca joga, reage, usa as frases prontas e mostra o
+próprio jogo no Mural; no Clube ela só lê (`cohortAllows`). Em toda faixa infantil, o envio ao Mural
+exige aceite vigente. No piloto de staging, o servidor pode liberar um jogo aprovado na triagem
+sem novo pedido ao responsável, inclusive na Faísca. Fora do piloto, o fluxo anterior exige
+aprovação por projeto abaixo de 13 anos ou sem data confiável. Atualizar o Hub antes do Members.
+Veja [Jogos no Mural do Kids em staging](../../docs/implantacao/explorador-visual/mural-staging.md).
 
 ## Apagar a própria resposta e "Mais recentes" (16/12/2026, Mesa da família, lote 5, migration 0045)
 

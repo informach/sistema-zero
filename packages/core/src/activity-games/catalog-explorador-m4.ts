@@ -1,4 +1,5 @@
 import type { FaiscaCatalogActivity, FaiscaCatalogRound } from './catalog'
+import { rodadaDoAno, textos } from './explorador/ano-rodadas'
 import { EXPLORADOR_BASICO_STOPS } from './explorador-basico'
 import type { FaiscaCardOption, FaiscaGameConfig, FaiscaGameSolution } from './schemas'
 
@@ -11,10 +12,23 @@ import type { FaiscaCardOption, FaiscaGameConfig, FaiscaGameSolution } from './s
  */
 const round = (
   prompt: string,
-  hint: string,
+  /** A dica; com mais de uma parte na rodada, uma lista: a da primeira, a da segunda… */
+  hint: string | readonly string[],
   config: FaiscaGameConfig,
   solution: FaiscaGameSolution,
-): FaiscaCatalogRound => ({ prompt, hints: [hint], config, solution })
+): FaiscaCatalogRound => ({
+  prompt,
+  hints: typeof hint === 'string' ? [hint] : hint,
+  config,
+  solution,
+})
+
+/** Uma rodada com o quadro do conteúdo do ano, dentro de um jogo de 1 a 18. */
+const doAno = (
+  prompt: string,
+  hint: string | readonly string[],
+  { config, solution }: ReturnType<typeof rodadaDoAno>,
+) => round(prompt, hint, config, solution)
 
 const numbers = (...values: number[]): FaiscaCardOption[] =>
   values.map((value) => ({ kind: 'numero', value }))
@@ -112,7 +126,7 @@ export const EXPLORADOR_M4_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
               'Com azar, as duas primeiras são verdes.',
               'Ainda podem vir só verdes.',
               '',
-              'Com 6 já é certo.',
+              'Com 7 funciona, mas dá com menos.',
               'Pode vir amarela, mas não é certeza.',
             ],
           },
@@ -124,24 +138,25 @@ export const EXPLORADOR_M4_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
   {
     ...stop(14, 'o-codigo-dos-simbolos'),
     rounds: [
-      round(
-        'Estrela mais estrela dá 14. Reparta os 14 cubos nos dois saquinhos de estrela.',
-        'Os dois saquinhos são estrelas: ponha o mesmo número em cada um. Toque no saquinho para escolher onde vão os cubos.',
-        {
-          mechanic: 'codigo',
-          stage: 'objeto',
-          symbols: ['estrela', 'lua'],
-          clues: [
-            { terms: [0, 0], total: 14 },
-            { terms: [0, 1], total: 11 },
-          ],
-          cubes: [14, 12],
-        },
-        {
-          mechanic: 'codigo',
-          values: [7, 4],
-          explanation: 'A lua vale 4! Sete e quatro dão onze.',
-        },
+      doAno(
+        'Na roleta, 1 é A, 2 é B, 3 é L e 4 é O. Que palavra é 2, 4, 3, 1?',
+        [
+          'Ache o número 2 na roleta. Que letra está com ele?',
+          'Comece pela letra L. Que número está com ela na roleta?',
+        ],
+        rodadaDoAno(
+          { tipo: 'ordenar', itens: textos('A', 'B', 'L', 'O'), roleta: [2, 4, 3, 1] },
+          'Isso! O código 2, 4, 3, 1 é BOLA. E LOBO é 3, 4, 2, 4: a letra O aparece duas vezes.',
+          {
+            certo: [1, 3, 2, 0],
+            depois: 'O código escreveu BOLA. Agora faça o contrário: que código escreve LOBO?',
+            cartas: [
+              ['3, 4, 2, 1', 'Esse escreve LOBA. Olhe a última letra.'],
+              ['3, 4, 2, 4', ''],
+              ['4, 2, 4, 3', 'Esse começa com O. LOBO começa com L.'],
+            ],
+          },
+        ),
       ),
       round(
         'Cada símbolo vale sempre o mesmo. Mude os valores até as três pistas ficarem verdes.',
@@ -189,7 +204,7 @@ export const EXPLORADOR_M4_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
               'Cinco é o coração.',
               '',
               'Oito é a pista toda.',
-              'Faça 8 menos 5.',
+              'Com 2, coração mais estrela daria 7, não 8.',
               'Somou. A estrela é o que falta para 8.',
             ],
           },
@@ -202,8 +217,11 @@ export const EXPLORADOR_M4_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
     ...stop(15, 'as-caixas-da-fabrica'),
     rounds: [
       round(
-        'Ponha 6 bolinhos em cada bandeja. Depois conte quantos são ao todo.',
-        'Toque nos bolinhos: eles vão para a bandeja que ainda não tem 6. Depois conte de 6 em 6.',
+        'Ponha 6 biscoitos em cada bandeja. Depois conte quantos são ao todo.',
+        [
+          'Toque nos biscoitos: eles vão para a bandeja que ainda não tem 6. Depois conte de 6 em 6.',
+          'Conte de 6 em 6: um número para cada bandeja.',
+        ],
         {
           mechanic: 'bandejas',
           stage: 'objeto',
@@ -218,14 +236,14 @@ export const EXPLORADOR_M4_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
           mechanic: 'bandejas',
           answer: 24,
           whys: whys(
-            [10, 'Dez é 4 mais 6. São 4 bandejas de 6: conte 6, 12, 18, 24.'],
+            [10, 'Dez é 4 mais 6. São 4 bandejas com 6 em cada uma.'],
             [18, 'Dezoito são só 3 bandejas. Falta a última!'],
           ),
-          explanation: 'Isso! Quatro bandejas de 6: 24 bolinhos.',
+          explanation: 'Isso! Quatro bandejas de 6: 24 biscoitos.',
         },
       ),
       round(
-        'São 23 bolinhos e cada caixa leva 4. Guarde todos os bolinhos.',
+        'São 23 biscoitos e cada caixa leva 4. Encha as caixas.',
         'Encha as caixas. Os que sobram também precisam de uma caixa!',
         {
           mechanic: 'bandejas',
@@ -242,13 +260,13 @@ export const EXPLORADOR_M4_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
           answer: 6,
           whys: whys(
             [5, 'E os 3 que sobraram? Eles também precisam de caixa.'],
-            [3, 'Três são os bolinhos que sobram. Conte as caixas.'],
+            [3, 'Três são os biscoitos que sobram. Conte as caixas.'],
           ),
           explanation: 'Isso! Cinco caixas cheias e mais uma para os 3 que sobraram: 6 caixas.',
         },
       ),
       round(
-        'Dezessete bolinhos em caixas de 5. Quantas caixas, no mínimo, para guardar todos?',
+        'Dezessete biscoitos em caixas de 5. Quantas caixas, no mínimo, para guardar todos?',
         'Encha as caixas de 5. Sobrou algum? Ele precisa de caixa também.',
         {
           mechanic: 'bandejas',
@@ -260,7 +278,7 @@ export const EXPLORADOR_M4_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
           ask: 'caixas',
           card: {
             options: numbers(3, 4, 2, 12, 22),
-            toyPrompt: 'Guarde os 17 bolinhos nas caixas de 5. Pegue mais caixas se precisar.',
+            toyPrompt: 'Guarde os 17 biscoitos nas caixas de 5. Pegue mais caixas se precisar.',
           },
         },
         {
@@ -270,7 +288,7 @@ export const EXPLORADOR_M4_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
           card: {
             answer: 1,
             reasons: [
-              'Ficam 2 bolinhos de fora!',
+              'Ficam 2 biscoitos de fora!',
               '',
               'Duas caixas guardam só 10.',
               'Doze é tirar 5 de 17.',
@@ -304,7 +322,7 @@ export const EXPLORADOR_M4_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
       ),
       round(
         'A mesa mede 6 palitos. E com borrachas, quantas?',
-        'Cubra a mesa com borrachas e conte. Cada palito cabe 2 borrachas.',
+        'Cubra a mesa com borrachas e conte. Em cada palito cabem 2 borrachas.',
         {
           mechanic: 'jarras',
           stage: 'desenho',

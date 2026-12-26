@@ -19,5 +19,5 @@ Só o tamanho, o canto e o degrau.
 
 ## No código
 
-- **Parte de:** `explorador/pagina.tsx` (VoltarPara) com a receita de `.sz-apoios__fechar`
+- **Peça:** `Voltar`, em `packages/ui/src/kids/quadrado.tsx`. No Kids, o nome do lugar vem de `voltarPara`, em `nav.ts`
 - **Substitui:** Os 49 desenhos de voltar da plataforma, das bibliotecas e das ferramentas

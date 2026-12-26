@@ -118,7 +118,7 @@ export const cenaView3DSource = `
   }
 
   function viewBuild(box) {
-    var canvas = el('canvas', 'display:block;max-width:100%;max-height:100%;aspect-ratio:1180/600;touch-action:none', box);
+    var canvas = el('canvas', veste('__tela', 'display:block;max-width:100%;max-height:100%;aspect-ratio:1180/600;touch-action:none'), box);
     canvas.id = 'tela';
     canvas.setAttribute('role', 'img');
     canvas.setAttribute('aria-label', 'Palco');
@@ -135,7 +135,7 @@ export const cenaView3DSource = `
       unavailable = true;
       warn('este aparelho não desenha 3D: ' + error);
       // Sem WebGL: um aviso para o adulto, em vez de um palco escuro e calado.
-      var notice = el('div', 'position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#cbd4e8;font-weight:800;font-size:18px;text-align:center;padding:24px', box);
+      var notice = el('div', veste('__sem3d', 'position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#cbd4e8;font-weight:800;font-size:18px;text-align:center;padding:24px'), box);
       notice.setAttribute('role', 'alert');
       notice.textContent = 'Este aparelho não mostra a mesa 3D. O programa continua o mesmo no palco 2D.';
     }

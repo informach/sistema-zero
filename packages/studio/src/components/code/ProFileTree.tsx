@@ -1,21 +1,16 @@
+import { BotaoDePainel } from '@sistemazero/ui/kids'
+import { Plus } from 'lucide-react'
 import type { JSX } from 'react'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { ProjectTree } from '#core'
-import {
-  cn,
-  IconChevronDown,
-  IconChevronRight,
-  IconFile,
-  IconFolder,
-  IconLock,
-  IconPlus,
-  Menu,
-} from '#ui'
+import { cn, IconChevronDown, IconChevronRight, IconFolder, IconLock, IconPlus, Menu } from '#ui'
 import { isPythonProject } from '../../core/editableProject'
 import { ProNewFileDialog } from '../../modes/pro/workspace/ProNewFileDialog'
 import { useProjectStore } from '../../state/projectStore'
 import type { ProWorkspaceIntent } from '../../state/proWorkspaceOperations'
 import { useT } from '../../studio/i18n'
+import { useTelaDoKids } from '../../studio/useTelaDoKids'
+import { LadrilhoDoArquivo } from './LadrilhoDoArquivo'
 import { isProConfigPath, proFileKind } from './proFileKinds'
 import { buildTreeView, type TreeViewNode } from './proTreeView'
 
@@ -55,6 +50,7 @@ export function ProFileTree({
   operationsBusy = false,
 }: ProFileTreeProps): JSX.Element {
   const t = useT()
+  const kids = useTelaDoKids()
   const tree = useProjectStore((s) => s.project?.tree ?? EMPTY_TREE)
   const addProFile = useProjectStore((s) => s.addProFile)
   const addProDir = useProjectStore((s) => s.addProDir)
@@ -231,9 +227,10 @@ export function ProFileTree({
                   )
                 ) : null}
               </span>
-              <span aria-hidden="true" className={cn('sz-pro-tile', `sz-pro-tile--${kind.tone}`)}>
-                {kind.short || (isDir ? <IconFolder /> : kind.config ? <IconLock /> : <IconFile />)}
-              </span>
+              <LadrilhoDoArquivo
+                kind={kind}
+                icone={isDir ? <IconFolder /> : kind.config ? <IconLock /> : undefined}
+              />
               <span className="min-w-0 flex-1">
                 <span className="sz-pro-row__name">{node.name}</span>
                 <span className="sz-pro-row__hint">{hint}</span>
@@ -306,17 +303,26 @@ export function ProFileTree({
     <aside className="flex h-full w-full flex-col bg-sz-panel">
       <header className="flex items-center justify-between gap-2 px-3 pt-3 pb-2">
         <h2 className="m-0 text-base font-black">{t('pro.files')}</h2>
-        <button
-          type="button"
-          className="sz-pro-btn sz-pro-btn--sm sz-pro-btn--primary"
-          disabled={observer || operationsBusy}
-          onClick={() => {
-            setCreating({})
-          }}
-        >
-          <IconPlus />
-          <span>{t('pro.files.new')}</span>
-        </button>
+        {kids ? (
+          <BotaoDePainel
+            icone={Plus}
+            className="sz-lado__novo"
+            disabled={observer || operationsBusy}
+            onClick={() => setCreating({})}
+          >
+            {t('pro.files.new')}
+          </BotaoDePainel>
+        ) : (
+          <button
+            type="button"
+            className="sz-pro-btn sz-pro-btn--sm sz-pro-btn--primary"
+            disabled={observer || operationsBusy}
+            onClick={() => setCreating({})}
+          >
+            <IconPlus />
+            <span>{t('pro.files.new')}</span>
+          </button>
+        )}
       </header>
       <div className="flex-1 overflow-auto px-2 pb-2">
         <p className="sz-pro-section-label">{t('pro.files.yours')}</p>

@@ -8,7 +8,12 @@
     "slug": "educacao-financeira-arquiteto-avancado",
     "title": "Educação financeira • Arquiteto • Avançado",
     "description": "Autoria Sistema Zero. Preparação e retomadas com dificuldade relativa à faixa. Importação cria rascunhos; publicação é uma etapa distinta.",
-    "curriculumFramework": null
+    "curriculumFramework": null,
+    "learner": {
+      "title": "O Jogo dos Juros",
+      "invitation": "Quem ganha, quem paga e quanto sobra de verdade quando o tempo entra na conta.",
+      "label": "Educação financeira · 3 de 3"
+    }
   },
   "activities": [
     {

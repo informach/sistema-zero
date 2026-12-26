@@ -8,7 +8,12 @@
     "slug": "avaliacao-mirim-1-fase-1",
     "title": "Avaliação reservada · Mirim 1 · 1ª fase",
     "description": "Simulado autoral no formato da prova Mirim 1 · 1ª fase: 15 questões com figura, em 3 trechos com pausa, lidas pelo Zappy. Não é prova oficial nem tem nota de corte.",
-    "curriculumFramework": null
+    "curriculumFramework": null,
+    "learner": {
+      "title": "Simulado da OBMEP Mirim 1 · 1ª fase",
+      "invitation": "15 questões, com pausa quando você quiser e a correção no final.",
+      "label": "Simulado · 2º e 3º anos"
+    }
   },
   "activities": [
     {
@@ -44,7 +49,7 @@
         "criteria": [
           {
             "key": "questao-01",
-            "statement": "Questão 1: Centenas e o valor de cada casa.",
+            "statement": "Questão 1: O número que falta.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -52,7 +57,7 @@
           },
           {
             "key": "questao-02",
-            "statement": "Questão 2: O número que falta.",
+            "statement": "Questão 2: Centenas e o valor de cada casa.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -212,6 +217,78 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
+                    "prompt": "Que número falta? 5 mais o número escondido dá 9.",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "14"
+                        },
+                        {
+                          "id": "b",
+                          "label": "9"
+                        },
+                        {
+                          "id": "c",
+                          "label": "4"
+                        },
+                        {
+                          "id": "d",
+                          "label": "3"
+                        },
+                        {
+                          "id": "e",
+                          "label": "5"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "c",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "Somou 5 e 9. A pergunta é quanto falta do 5 até o 9.",
+                        "b": "9 é o total, não o que falta.",
+                        "d": "Conte de novo: 6, 7, 8, 9. São 4.",
+                        "e": "5 + 5 = 10, passa do 9."
+                      },
+                      "explanation": "Do 5 até o 9: 6, 7, 8, 9. Faltam 4."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "A conta com um número escondido",
+                      "description": "5 mais um quadrado com ponto de interrogação é igual a 9.",
+                      "desenho": "escondido",
+                      "valores": {
+                        "a": 5,
+                        "total": 9
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "explorador-aula-21",
+                  "problemFamilyKey": "simulado-explorador:mirim-1-fase-1:treino-avancado-21",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.mirim-1-fase-1.v2.1"
+                },
+                "criterionKeys": ["questao-01"],
+                "assets": []
+              },
+              {
+                "key": "questao-02",
+                "title": "Questão 2",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
                     "prompt": "Um número tem 5 centenas, 4 dezenas e 2 unidades. Qual é esse número?",
                     "hints": [],
                     "kind": "choice",
@@ -269,79 +346,7 @@
                 },
                 "learning": {
                   "skillKey": "explorador-aula-01",
-                  "problemFamilyKey": "simulado-explorador:mirim-1-fase-1",
-                  "purpose": "assessment",
-                  "domain": "common",
-                  "sourceItemId": "exam.mo.mirim-1-fase-1.v2.1"
-                },
-                "criterionKeys": ["questao-01"],
-                "assets": []
-              },
-              {
-                "key": "questao-02",
-                "title": "Questão 2",
-                "learnerDocument": null,
-                "workspace": {
-                  "kind": "interactive",
-                  "interaction": {
-                    "version": 1,
-                    "prompt": "Que número falta? 5 mais o número escondido dá 9.",
-                    "hints": [],
-                    "kind": "choice",
-                    "config": {
-                      "choices": [
-                        {
-                          "id": "a",
-                          "label": "14"
-                        },
-                        {
-                          "id": "b",
-                          "label": "9"
-                        },
-                        {
-                          "id": "c",
-                          "label": "4"
-                        },
-                        {
-                          "id": "d",
-                          "label": "3"
-                        },
-                        {
-                          "id": "e",
-                          "label": "5"
-                        },
-                        {
-                          "id": "blank",
-                          "label": "Deixar esta questão em branco"
-                        }
-                      ]
-                    },
-                    "solution": {
-                      "answerId": "c",
-                      "feedbackByChoiceId": {
-                        "blank": "Ficou em branco.",
-                        "a": "Somou 5 e 9. A pergunta é quanto falta do 5 até o 9.",
-                        "b": "9 é o total, não o que falta.",
-                        "d": "Conte de novo: 6, 7, 8, 9. São 4.",
-                        "e": "5 + 5 = 10, passa do 9."
-                      },
-                      "explanation": "Do 5 até o 9: 6, 7, 8, 9. Faltam 4."
-                    },
-                    "figure": {
-                      "kind": "explorador",
-                      "title": "A conta com um número escondido",
-                      "description": "5 mais um quadrado com ponto de interrogação é igual a 9.",
-                      "desenho": "escondido",
-                      "valores": {
-                        "a": 5,
-                        "total": 9
-                      }
-                    }
-                  }
-                },
-                "learning": {
-                  "skillKey": "explorador-aula-15",
-                  "problemFamilyKey": "simulado-explorador:mirim-1-fase-1",
+                  "problemFamilyKey": "simulado-explorador:mirim-1-fase-1:treino-basico-19",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.mirim-1-fase-1.v2.2"
@@ -434,7 +439,7 @@
                 },
                 "learning": {
                   "skillKey": "explorador-aula-02",
-                  "problemFamilyKey": "simulado-explorador:mirim-1-fase-1",
+                  "problemFamilyKey": "simulado-explorador:mirim-1-fase-1:treino-basico-02",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.mirim-1-fase-1.v2.3"
@@ -506,7 +511,7 @@
                 },
                 "learning": {
                   "skillKey": "explorador-aula-30",
-                  "problemFamilyKey": "simulado-explorador:mirim-1-fase-1",
+                  "problemFamilyKey": "simulado-explorador:mirim-1-fase-1:treino-basico-30",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.mirim-1-fase-1.v2.4"
@@ -579,7 +584,7 @@
                 },
                 "learning": {
                   "skillKey": "explorador-aula-05",
-                  "problemFamilyKey": "simulado-explorador:mirim-1-fase-1",
+                  "problemFamilyKey": "simulado-explorador:mirim-1-fase-1:treino-basico-05",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.mirim-1-fase-1.v2.5"
@@ -653,7 +658,7 @@
                 },
                 "learning": {
                   "skillKey": "explorador-aula-08",
-                  "problemFamilyKey": "simulado-explorador:mirim-1-fase-1",
+                  "problemFamilyKey": "simulado-explorador:mirim-1-fase-1:treino-basico-08",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.mirim-1-fase-1.v2.6"
@@ -669,7 +674,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Bia colou três figuras no vidro da janela. De dentro, ela vê esta ordem. Dedé está do lado de fora. Que ordem ele vê, da esquerda para a direita?",
+                    "prompt": "Debinha colou três figuras no vidro da janela. De dentro, ela vê esta ordem. Dedé está do lado de fora. Que ordem ele vê, da esquerda para a direita?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
@@ -704,7 +709,7 @@
                       "answerId": "d",
                       "feedbackByChoiceId": {
                         "blank": "Ficou em branco.",
-                        "a": "Essa é a ordem que a Bia vê, do lado de dentro.",
+                        "a": "Essa é a ordem que a Debinha vê, do lado de dentro.",
                         "b": "A estrela está no meio. Ela continua no meio para os dois.",
                         "c": "As pontas trocaram, mas a estrela precisa ficar no meio.",
                         "e": "O sol fica na ponta direita para quem está fora."
@@ -714,18 +719,18 @@
                     "figure": {
                       "kind": "explorador",
                       "title": "As figuras no vidro",
-                      "description": "Uma janela vista de dentro, com três figuras no vidro. Da esquerda para a direita: sol, estrela e coração. A Bia está do lado de dentro.",
+                      "description": "Uma janela vista de dentro, com três figuras no vidro. Da esquerda para a direita: sol, estrela e coração. A Debinha está do lado de dentro.",
                       "desenho": "ano-vidro",
                       "valores": {
                         "formas": ["sol", "estrela", "coracao"],
-                        "nome": "Bia"
+                        "nome": "Debinha"
                       }
                     }
                   }
                 },
                 "learning": {
-                  "skillKey": "explorador-aula-03",
-                  "problemFamilyKey": "simulado-explorador:mirim-1-fase-1",
+                  "skillKey": "explorador-aula-27",
+                  "problemFamilyKey": "simulado-explorador:mirim-1-fase-1:treino-basico-27",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.mirim-1-fase-1.v2.7"
@@ -816,7 +821,7 @@
                 },
                 "learning": {
                   "skillKey": "explorador-aula-06",
-                  "problemFamilyKey": "simulado-explorador:mirim-1-fase-1",
+                  "problemFamilyKey": "simulado-explorador:mirim-1-fase-1:treino-intermediario-06",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.mirim-1-fase-1.v2.8"
@@ -887,7 +892,7 @@
                 },
                 "learning": {
                   "skillKey": "explorador-aula-25",
-                  "problemFamilyKey": "simulado-explorador:mirim-1-fase-1",
+                  "problemFamilyKey": "simulado-explorador:mirim-1-fase-1:treino-basico-25",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.mirim-1-fase-1.v2.9"
@@ -960,7 +965,7 @@
                 },
                 "learning": {
                   "skillKey": "explorador-aula-27",
-                  "problemFamilyKey": "simulado-explorador:mirim-1-fase-1",
+                  "problemFamilyKey": "simulado-explorador:mirim-1-fase-1:treino-basico-27",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.mirim-1-fase-1.v2.10"
@@ -1032,7 +1037,7 @@
                 },
                 "learning": {
                   "skillKey": "explorador-aula-22",
-                  "problemFamilyKey": "simulado-explorador:mirim-1-fase-1",
+                  "problemFamilyKey": "simulado-explorador:mirim-1-fase-1:treino-basico-22",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.mirim-1-fase-1.v2.11"
@@ -1104,7 +1109,7 @@
                 },
                 "learning": {
                   "skillKey": "explorador-aula-28",
-                  "problemFamilyKey": "simulado-explorador:mirim-1-fase-1",
+                  "problemFamilyKey": "simulado-explorador:mirim-1-fase-1:treino-basico-17",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.mirim-1-fase-1.v2.12"
@@ -1176,7 +1181,7 @@
                 },
                 "learning": {
                   "skillKey": "explorador-aula-04",
-                  "problemFamilyKey": "simulado-explorador:mirim-1-fase-1",
+                  "problemFamilyKey": "simulado-explorador:mirim-1-fase-1:treino-basico-04",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.mirim-1-fase-1.v2.13"
@@ -1248,7 +1253,7 @@
                 },
                 "learning": {
                   "skillKey": "explorador-aula-14",
-                  "problemFamilyKey": "simulado-explorador:mirim-1-fase-1",
+                  "problemFamilyKey": "simulado-explorador:mirim-1-fase-1:treino-basico-14",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.mirim-1-fase-1.v2.14"
@@ -1323,7 +1328,7 @@
                 },
                 "learning": {
                   "skillKey": "explorador-aula-17",
-                  "problemFamilyKey": "simulado-explorador:mirim-1-fase-1",
+                  "problemFamilyKey": "simulado-explorador:mirim-1-fase-1:treino-basico-17",
                   "purpose": "assessment",
                   "domain": "common",
                   "sourceItemId": "exam.mo.mirim-1-fase-1.v2.15"
@@ -1373,14 +1378,13 @@
           "skillKeys": [
             "explorador-aula-01",
             "explorador-aula-02",
-            "explorador-aula-03",
             "explorador-aula-04",
             "explorador-aula-05",
             "explorador-aula-06",
             "explorador-aula-08",
             "explorador-aula-14",
-            "explorador-aula-15",
             "explorador-aula-17",
+            "explorador-aula-21",
             "explorador-aula-22",
             "explorador-aula-25",
             "explorador-aula-27",

@@ -416,7 +416,7 @@ export async function run(p) {
             : {}),
           modality: 'recorded',
           sequentialLock: true,
-          videoBeforeActivity: false,
+          videoBeforeActivity: c.ageBand === 'faisca',
         })
       let tree = await call('/courses/' + course.id)
       const lessonResults = []

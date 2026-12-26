@@ -1,6 +1,7 @@
 'use client'
 
 import type { FaiscaGameConfigOf } from '@sistemazero/core/activity-games'
+import { exploradorPrimeiroAPlaca } from '@sistemazero/core/activity-games/explorador/base'
 import {
   COFRE_FORMA_NOME,
   COFRE_NOME,
@@ -25,6 +26,7 @@ import {
   TextoSvg,
 } from './i4-comum'
 import { em, useRetrato } from './m1-pecas'
+import { usePedidoDaVez } from './pedido-da-vez'
 import { PlacaConferir } from './placa-conferir'
 import type { ExploradorGameProps } from './tipos'
 
@@ -496,6 +498,11 @@ function RegraGame({
   const cartoes = config.cartoes ?? []
   const regra = config.regra ?? 'triangulo'
   const placaVisivel = marks.has('placa') || play.veredito !== null
+  usePedidoDaVez(
+    placaVisivel && config.placa
+      ? `${config.placa.quem === 'dede' ? 'O Dedé' : 'A Debinha'} diz: ${config.placa.texto} Está certo?`
+      : null,
+  )
   const lis = `i14lis-${id}`
   const L = retrato
     ? {
@@ -564,14 +571,14 @@ function RegraGame({
   }
   function tocarCartao(i: number) {
     if (placaVisivel) {
-      onSay(`Agora diga: ${config.placa?.quem === 'dede' ? 'o Dedé' : 'a Debinha'} está certa?`)
+      onSay(exploradorPrimeiroAPlaca(config.placa))
       return
     }
     setSel(sel === i ? null : i)
   }
   function tocarCaixa(onde: 'pode' | 'nao') {
     if (placaVisivel) {
-      onSay(`Agora diga: ${config.placa?.quem === 'dede' ? 'o Dedé' : 'a Debinha'} está certa?`)
+      onSay(exploradorPrimeiroAPlaca(config.placa))
       return
     }
     if (sel === null) {
@@ -621,9 +628,7 @@ function RegraGame({
             strokeLinejoin="round"
           />
         </svg>
-        <span style={{ ...BALOO4, fontSize: L.fsRegra, color: I4.funda }}>
-          {`A regra da caixa: todo cartão ${regra === 'triangulo' ? 'triangular' : regra === 'circulo' ? 'redondo' : 'quadrado'} é listrado.`}
-        </span>
+        <span style={{ ...BALOO4, fontSize: L.fsRegra, color: I4.funda }}>A regra da caixa</span>
       </div>
       {caixas.map(([onde, nome, cor, fundo, linha], k) => {
         const [x, y, w, h] = L.box[k] ?? L.box[0]
@@ -924,6 +929,7 @@ function CofreFigura({ config }: Readonly<{ config: Config }>) {
     <div ref={medida}>
       <FiguraI4
         retrato={retrato}
+        recorte={retrato ? [0, 168] : [0, 156]}
         label={`${pergunta}. Quanto vale ${COFRE_NOME[simbolos[ask] ?? 'bola'].f ? 'a' : 'o'} ${nome(ask)}?`}
       >
         {retrato ? (
@@ -950,13 +956,6 @@ function CofreFigura({ config }: Readonly<{ config: Config }>) {
               strokeWidth="3"
             />
             {p2 ? linha(p2, 44, 120, 36, 30, 30) : null}
-            <TextoSvg x={232} y={198} size={24} anchor="end">
-              Quanto vale
-            </TextoSvg>
-            {desenho(simbolos[ask] ?? 'bola', 260, 190, 34)}
-            <TextoSvg x={284} y={199} size={26} anchor="start">
-              ?
-            </TextoSvg>
           </>
         ) : (
           <>
@@ -982,13 +981,6 @@ function CofreFigura({ config }: Readonly<{ config: Config }>) {
               strokeWidth="4"
             />
             {p2 ? linha(p2, 690, 80, 62, 60, 48) : null}
-            <TextoSvg x={680} y={216} size={38} anchor="end">
-              {`Quanto vale ${COFRE_NOME[simbolos[ask] ?? 'bola'].f ? 'a' : 'o'} ${nome(ask)}`}
-            </TextoSvg>
-            {desenho(simbolos[ask] ?? 'bola', 722, 203, 58)}
-            <TextoSvg x={760} y={217} size={40} anchor="start">
-              ?
-            </TextoSvg>
           </>
         )}
       </FiguraI4>

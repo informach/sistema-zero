@@ -1,5 +1,6 @@
 import { ActivityPlayer } from '@sistemazero/member-shell/components/activity-library/activity-player'
 import { createActivityPlayerApi } from '@sistemazero/member-shell/components/activity-library/activity-player-api'
+import { PecasDoKids } from '@sistemazero/ui/kids'
 import { AppRouterContext } from 'next/dist/shared/lib/app-router-context.shared-runtime'
 import { useMemo } from 'react'
 import { createRoot } from 'react-dom/client'
@@ -56,4 +57,8 @@ function Fixture() {
 }
 const root = document.getElementById('root')
 if (!root) throw new Error('Raiz da prova ausente.')
-createRoot(root).render(<Fixture />)
+createRoot(root).render(
+  <PecasDoKids>
+    <Fixture />
+  </PecasDoKids>,
+)

@@ -199,13 +199,13 @@ function ProjectHeader(props: ProjectWorkspaceProps) {
         <button
           type="button"
           className="pz-btn pz-btn--card pz-btn--square"
-          aria-label="Voltar aos meus jogos"
+          aria-label="Voltar para Meus planos de jogos"
           disabled={props.composer.voiceBusy}
           onClick={onBack}
         >
           <ArrowLeftIcon size={20} />
         </button>
-        {narrow ? null : <PensaMark size="md" />}
+        {narrow ? null : <PensaMark />}
         <div className="pz-head__title">
           {renaming ? (
             <form

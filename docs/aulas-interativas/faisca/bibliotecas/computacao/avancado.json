@@ -8,7 +8,12 @@
     "slug": "computacao-faisca-avancado",
     "title": "Computação • Faísca • Avançado",
     "description": "Seis jogos em três ilhas para crianças de 5 e 6 anos. Comparar caminhos, ajustar planos, combinar sinais e proteger dados pessoais.",
-    "curriculumFramework": "BNCC"
+    "curriculumFramework": "BNCC",
+    "learner": {
+      "title": "O Jardim Secreto",
+      "invitation": "A ponte muda de lugar e o sino avisa. Ache a saída do jardim.",
+      "label": "Computação · 3 de 3"
+    }
   },
   "activities": [
     {
@@ -119,13 +124,18 @@
                         {
                           "id": "wait-cross",
                           "label": "Esperar a ponte baixar e atravessar"
+                        },
+                        {
+                          "id": "swim",
+                          "label": "Nadar"
                         }
                       ]
                     },
                     "solution": {
                       "answerId": "wait-cross",
                       "feedbackByChoiceId": {
-                        "cross": "Ainda tem um vão. Vamos esperar?"
+                        "cross": "Ainda tem um vão no meio da ponte.",
+                        "swim": "O rio é fundo. Procure um jeito de passar por cima."
                       },
                       "explanation": "Você esperou a ponte baixar e atravessou!"
                     }
@@ -351,13 +361,18 @@
                         {
                           "id": "hat",
                           "label": "Boné"
+                        },
+                        {
+                          "id": "gloves",
+                          "label": "Luvas"
                         }
                       ]
                     },
                     "solution": {
                       "answerId": "hat",
                       "feedbackByChoiceId": {
-                        "boots": "As botas protegem os pés. E a cabeça?"
+                        "boots": "As botas protegem os pés. E a cabeça?",
+                        "gloves": "As luvas protegem as mãos. E a cabeça?"
                       },
                       "explanation": "Com o boné, o rosto fica na sombra!"
                     }
@@ -375,7 +390,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Chove e há uma poça no portão do sol. Como chegar sem se molhar?",
-                    "hints": ["Procure o guarda-chuva."],
+                    "hints": ["Qual deles cobre a cabeça e os ombros?"],
                     "kind": "choice",
                     "config": {
                       "choices": [
@@ -390,14 +405,19 @@
                         {
                           "id": "hat-flower",
                           "label": "Boné e portão da flor"
+                        },
+                        {
+                          "id": "boots-flower",
+                          "label": "Botas e portão da flor"
                         }
                       ]
                     },
                     "solution": {
                       "answerId": "umbrella-flower",
                       "feedbackByChoiceId": {
-                        "umbrella-sun": "O boné deixa os ombros na chuva.",
-                        "hat-flower": "O boné deixa os ombros na chuva."
+                        "umbrella-sun": "O portão do sol tem uma poça. Onde o chão está seco?",
+                        "hat-flower": "O boné deixa os ombros na chuva.",
+                        "boots-flower": "As botas protegem os pés. E a cabeça?"
                       },
                       "explanation": "Você se protegeu e passou longe da poça!"
                     }
@@ -421,7 +441,7 @@
                       "steps": [
                         {
                           "id": "bia",
-                          "label": "Chegar à Bia"
+                          "label": "Chegar à Debinha"
                         },
                         {
                           "id": "sun",
@@ -436,7 +456,7 @@
                     "solution": {
                       "mode": "precedence",
                       "constraints": [["flower", "bia"], ["sun", "bia"]],
-                      "explanation": "Os dois portões levam até a Bia!"
+                      "explanation": "Os dois portões levam até a Debinha!"
                     }
                   }
                 },
@@ -497,7 +517,7 @@
         "criteria": [
           {
             "key": "rodada-1",
-            "statement": "Chame a Bia.",
+            "statement": "Chame a Debinha.",
             "verification": "interactive_check",
             "scope": "creator_action",
             "requiresAuthorialChange": false,
@@ -529,18 +549,18 @@
             "practice": "playing"
           }
         ],
-        "startingInstructions": "A Bia está lá dentro. Como vamos entrar?",
+        "startingInstructions": "A Debinha está lá dentro. Como vamos entrar?",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "A criança faz o papel de Bia e segue as figuras. Primeiro toca o sino, espera a porta abrir e entra. Depois pode inverter duas figuras e testar de novo.",
+          "A criança faz o papel de Debinha e segue as figuras. Primeiro toca o sino, espera a porta abrir e entra. Na última rodada, também fecha a porta. Depois pode inverter duas figuras e testar de novo.",
           "A criança reconhece onde a sequência parou e usa as figuras para explicar o plano?"
         ],
         "professionalGuidance": [
           "Criar, executar e reorganizar uma sequência de ações. Depois da experiência, dar o nome de algoritmo ao plano de passos.",
           "A criança reconhece onde a sequência parou e usa as figuras para explicar o plano?",
-          "A criança faz o papel de Bia e segue as figuras. Primeiro toca o sino, espera a porta abrir e entra. Depois pode inverter duas figuras e testar de novo."
+          "A criança faz o papel de Debinha e segue as figuras. Primeiro toca o sino, espera a porta abrir e entra. Na última rodada, também fecha a porta. Depois pode inverter duas figuras e testar de novo."
         ],
         "variants": [
           {
@@ -564,14 +584,14 @@
             "steps": [
               {
                 "key": "rodada-1",
-                "title": "Chame a Bia",
+                "title": "Chame a Debinha",
                 "learnerDocument": null,
                 "workspace": {
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Organize os passos para entrar depois que a Bia abrir a porta.",
-                    "hints": ["Toque o sino. Depois, espere a Bia abrir."],
+                    "prompt": "Organize os passos para entrar depois que a Debinha abrir a porta.",
+                    "hints": ["Toque o sino. Depois, espere a Debinha abrir."],
                     "kind": "ordering",
                     "config": {
                       "steps": [
@@ -592,7 +612,7 @@
                     "solution": {
                       "mode": "exact",
                       "order": ["bell", "wait", "enter"],
-                      "explanation": "Você esperou a Bia abrir e entrou!"
+                      "explanation": "Você esperou a Debinha abrir e entrou!"
                     }
                   }
                 },
@@ -607,8 +627,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Organize os passos para entrar depois que a Bia abrir a porta.",
-                    "hints": ["O sino chama a Bia. O que ela faz antes de você entrar?"],
+                    "prompt": "Organize os passos para entrar depois que a Debinha abrir a porta.",
+                    "hints": ["O sino chama a Debinha. O que ela faz antes de você entrar?"],
                     "kind": "ordering",
                     "config": {
                       "steps": [
@@ -644,11 +664,15 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Organize os passos para entrar depois que a Bia abrir a porta.",
+                    "prompt": "Organize os passos para entrar na casa da Debinha e fechar a porta.",
                     "hints": ["A porta precisa abrir antes de você entrar."],
                     "kind": "ordering",
                     "config": {
                       "steps": [
+                        {
+                          "id": "close",
+                          "label": "Fechar"
+                        },
                         {
                           "id": "enter",
                           "label": "Entrar"
@@ -665,7 +689,7 @@
                     },
                     "solution": {
                       "mode": "exact",
-                      "order": ["bell", "wait", "enter"],
+                      "order": ["bell", "wait", "enter", "close"],
                       "explanation": "Esse plano de passos se chama algoritmo!"
                     }
                   }
@@ -800,14 +824,14 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Ponha primeiro o gesto de sair, depois o outro e mostre o primeiro à Bia.",
+                    "prompt": "Ponha primeiro o gesto de sair, depois o outro e mostre o primeiro à Debinha.",
                     "hints": ["Pode ser um aceno ou uma palma."],
                     "kind": "ordering",
                     "config": {
                       "steps": [
                         {
                           "id": "show",
-                          "label": "Mostrar à Bia"
+                          "label": "Mostrar à Debinha"
                         },
                         {
                           "id": "clap",
@@ -822,7 +846,7 @@
                     "solution": {
                       "mode": "precedence",
                       "constraints": [["hand", "show"], ["clap", "show"]],
-                      "explanation": "Bia entendeu o gesto e foi até a saída!"
+                      "explanation": "Debinha entendeu o gesto e foi até a saída!"
                     }
                   }
                 },
@@ -875,7 +899,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "O que fazer ao ver o sinal combinado?",
-                    "hints": ["Olhe a placa. Qual desenho fica junto do gesto?"],
+                    "hints": ["Olhe a faixa verde. Que desenho está do lado do gesto?"],
                     "kind": "choice",
                     "config": {
                       "choices": [
@@ -896,8 +920,8 @@
                     "solution": {
                       "answerId": "match-exit",
                       "feedbackByChoiceId": {
-                        "stay": "Olhe o desenho da placa outra vez.",
-                        "match-stay": "Olhe o desenho da placa outra vez."
+                        "stay": "Os dois sinais pedem para sair.",
+                        "match-stay": "Os dois sinais pedem para sair."
                       },
                       "explanation": "Dois sinais diferentes, um só recado!"
                     }
@@ -1045,13 +1069,18 @@
                         {
                           "id": "kite",
                           "label": "Pipa"
+                        },
+                        {
+                          "id": "star",
+                          "label": "Estrela"
                         }
                       ]
                     },
                     "solution": {
                       "answerId": "kite",
                       "feedbackByChoiceId": {
-                        "ball": "Essa é a bola. Procure a pipa."
+                        "ball": "Essa é a bola. Procure a pipa.",
+                        "star": "Essa é a estrela. Procure a pipa."
                       },
                       "explanation": "A turma viu a pipa no desenho!"
                     }
@@ -1078,6 +1107,10 @@
                           "label": "Pipa"
                         },
                         {
+                          "id": "star",
+                          "label": "Estrela"
+                        },
+                        {
                           "id": "ball",
                           "label": "Bola"
                         }
@@ -1086,7 +1119,8 @@
                     "solution": {
                       "answerId": "ball",
                       "feedbackByChoiceId": {
-                        "kite": "Esse recado fala da pipa. E a bola?"
+                        "kite": "Esse recado fala da pipa. E a bola?",
+                        "star": "Esse recado fala das estrelas. E a bola?"
                       },
                       "explanation": "A turma ouviu o convite para jogar bola!"
                     }
@@ -1119,6 +1153,10 @@
                         {
                           "id": "stamp-ball",
                           "label": "Desenho da bola"
+                        },
+                        {
+                          "id": "stamp-star",
+                          "label": "Desenho da estrela"
                         }
                       ]
                     },
@@ -1126,7 +1164,8 @@
                       "answerId": "stamp-kite",
                       "feedbackByChoiceId": {
                         "voice-kite": "Sem som, a turma não ouve o recado.",
-                        "stamp-ball": "Sem som, a turma não ouve o recado."
+                        "stamp-ball": "Essa é a bola. Procure a pipa.",
+                        "stamp-star": "Essa é a estrela. Procure a pipa."
                       },
                       "explanation": "Com o desenho, todos viram o convite!"
                     }
@@ -1263,7 +1302,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Qual figura pode ir no mural sem mostrar seu nome?",
-                    "hints": ["A pipa não mostra o nome nem a casa."],
+                    "hints": ["Qual das figuras não conta nada sobre você?"],
                     "kind": "choice",
                     "config": {
                       "choices": [
@@ -1274,13 +1313,18 @@
                         {
                           "id": "picture",
                           "label": "Desenho"
+                        },
+                        {
+                          "id": "address",
+                          "label": "Endereço"
                         }
                       ]
                     },
                     "solution": {
                       "answerId": "picture",
                       "feedbackByChoiceId": {
-                        "name": "Seu nome fica com você. Escolha o desenho."
+                        "name": "Esse cartão mostra o seu nome.",
+                        "address": "Esse cartão mostra onde você mora."
                       },
                       "explanation": "Só o desenho foi para o mural!"
                     }
@@ -1298,7 +1342,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Guarde o nome e o endereço no cofre.",
-                    "hints": ["Toque no crachá e na casa."],
+                    "hints": ["Quais figuras contam quem você é e onde mora?"],
                     "kind": "ordering",
                     "config": {
                       "steps": [
@@ -1352,7 +1396,7 @@
                     "solution": {
                       "answerId": "adult",
                       "feedbackByChoiceId": {
-                        "send": "Não envie seu endereço. Peça ajuda."
+                        "send": "Com o endereço, a pessoa descobre onde você mora."
                       },
                       "explanation": "Você pediu ajuda sem enviar seus dados!"
                     }

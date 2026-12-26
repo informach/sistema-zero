@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 import { cn } from '../../../../lib/cn'
-import { PALCO, Texto } from './i4-comum'
+import { PALCO } from './i4-comum'
 import { em } from './m1-pecas'
 import { PainelPorque, porqueAberto } from './porque'
 
@@ -11,23 +11,6 @@ import { PainelPorque, porqueAberto } from './porque'
  * desenhos usam as peças do Intermediário do mesmo acampamento (`i4-comum.tsx`: o palco do
  * protótipo, 1152 × 552 no computador e 366 × 552 no celular em pé, os botões e as cartas).
  */
-
-/** O título do palco (Baloo 28 no computador, 18 no celular, como nos protótipos). */
-export function TituloV4({
-  retrato,
-  w,
-  children,
-}: Readonly<{ retrato: boolean; w?: number; children: string }>) {
-  return retrato ? (
-    <Texto x={8} y={6} w={w ?? 350} size={18}>
-      {children}
-    </Texto>
-  ) : (
-    <Texto x={36} y={18} w={w ?? 1080} size={28}>
-      {children}
-    </Texto>
-  )
-}
 
 /**
  * O painel do porquê, como o `porque_html` do protótipo: cobre o palco do `top` para baixo (o

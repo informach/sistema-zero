@@ -30,30 +30,39 @@ describe('coins — streakMilestoneCoins', () => {
 })
 
 describe('coins — applyDailyCap', () => {
+  const moedas = (...valores: [string, number][]) =>
+    valores.map(([sourceType, amount]) => ({ sourceType, amount }))
+
   test('abaixo do teto → concede integral', () => {
-    const r = applyDailyCap([5, 15], 0, DAILY_COIN_CAP)
-    expect(r.granted).toEqual([5, 15])
-    expect(r.totalGranted).toBe(20)
-    expect(r.capped).toBe(false)
+    const ganhos = moedas(['lesson_complete', 5], ['quiz_passed', 15])
+    expect(applyDailyCap(ganhos, 0, DAILY_COIN_CAP)).toEqual({
+      grants: ganhos,
+      counted: 20,
+      capped: false,
+    })
   })
 
   test('corta no teto, descartando o excedente em ordem', () => {
-    const r = applyDailyCap([5, 15], 95, 100) // só 5 de espaço
-    expect(r.granted).toEqual([5, 0])
-    expect(r.totalGranted).toBe(5)
-    expect(r.capped).toBe(true)
+    // Só 5 de espaço.
+    const r = applyDailyCap(moedas(['lesson_complete', 5], ['quiz_passed', 15]), 95, 100)
+    expect(r).toEqual({ grants: moedas(['lesson_complete', 5]), counted: 5, capped: true })
   })
 
-  test('teto já atingido → tudo zero', () => {
-    const r = applyDailyCap([5], 100, 100)
-    expect(r.granted).toEqual([0])
-    expect(r.totalGranted).toBe(0)
-    expect(r.capped).toBe(true)
+  test('teto já atingido → nada entra', () => {
+    const r = applyDailyCap(moedas(['lesson_complete', 5]), 100, 100)
+    expect(r).toEqual({ grants: [], counted: 0, capped: true })
   })
 
-  test('corte parcial de um único candidato', () => {
-    const r = applyDailyCap([15], 90, 100) // espaço 10
-    expect(r.granted).toEqual([10])
-    expect(r.capped).toBe(true)
+  test('corte parcial de um único ganho', () => {
+    const r = applyDailyCap(moedas(['quiz_passed', 15]), 90, 100)
+    expect(r).toEqual({ grants: moedas(['quiz_passed', 10]), counted: 10, capped: true })
+  })
+
+  test('o baú entra inteiro com o teto cheio e não gasta o limite do dia', () => {
+    const bau = moedas(['unit_complete', 15], ['track_chest', 300])
+    expect(applyDailyCap(bau, 100, 100)).toEqual({ grants: bau, counted: 0, capped: false })
+    const junto = applyDailyCap([...moedas(['track_chest', 300], ['lesson_complete', 5])], 95, 100)
+    expect(junto.grants.map((ganho) => ganho.amount)).toEqual([300, 5])
+    expect(junto).toMatchObject({ counted: 5, capped: false })
   })
 })

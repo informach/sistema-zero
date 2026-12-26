@@ -10,7 +10,7 @@ entre elas. O porquê de cada escolha está em "Do Guia de Perfis Pedagógicos a
 - Tudo tem Ouvir com a palavra, e cada tela pede uma coisa por vez.
 - Figuras fazem o papel das frases. Falar vem antes de escrever.
 - Menu com cinco itens: Início, Aprender, Criar, Mural e Meu espaço.
-- O Mural é para ver, jogar, tocar em "Gostei!" e mandar um recadinho escolhendo uma figura. Para mostrar um jogo, a criança chama um adulto.
+- O Mural é para ver, jogar, tocar em "Gostei!" e mandar um recadinho escolhendo uma figura, sem texto escrito. Para mostrar um jogo, a criança chama um adulto.
 - Zappy grande nos balões, nas esperas e nas festas de tela cheia.
 - Galeria sem busca e sem arquivos. Meu espaço com três portas grandes.
 
@@ -27,6 +27,7 @@ entre elas. O porquê de cada escolha está em "Do Guia de Perfis Pedagógicos a
 - O Ouvir fica só com o desenho. Embaixo do título entra uma frase curta.
 - O Mural passa a fazer parte da Comunidade, com Clube e Nossa turma. "Me ajuda" passa a se chamar "Como fazer".
 - "Chamar um adulto" aparece só quando algo está fechado.
+- O Zappy entra nas ferramentas para conversar e ajudar. O Pinta ganha as funções completas e o Molda, o nível intermediário.
 - A aula mostra "Parte 2 de 5", e a resposta vem com explicação.
 - Nas ferramentas entram Plano, Versões e Conferir; nas galerias, filtros e a vista em tabela.
 - Nas bibliotecas entra o caderno. A abertura do jogo aparece só na primeira vez.
@@ -34,15 +35,17 @@ entre elas. O porquê de cada escolha está em "Do Guia de Perfis Pedagógicos a
 ## Inventor, 11 e 12 anos
 
 - Entram Oficinas no menu e Meu diário no Meu espaço.
+- O Estúdio ganha a Ponte: os blocos com o código ao lado. Antes do Inventor ela não aparece.
 - Nas ferramentas entram Registro e arquivos.
 - A parada mostra as três rodadas, e a data mostra a hora.
 - Dedé e Debinha passam a ter 11 anos.
 
 ## Arquiteto, 13 e 14 anos
 
-- A tela fica mais densa e os números da semana ficam no pé do menu.
+- A tela fica mais densa e os números da semana (dias, XP e moedas) ficam no pé do menu.
 - O Ouvir sai da tela e volta para quem liga "Botão para ouvir" em Apoios. "Chamar um adulto" não aparece mais.
 - Esperas e festas passam da tela cheia para um cartão. As janelas ficam sem figura.
+- O Estúdio ganha o Pro, com código escrito, para quem já terminou um curso naquela linguagem. O Molda passa ao nível profissional.
 - Nas ferramentas entra Decisões. No mapa entra "Todas as paradas", com busca.
 - O certificado ganha "Copiar link".
 - Dedé e Debinha passam a ter 13 anos.
@@ -50,7 +53,7 @@ entre elas. O porquê de cada escolha está em "Do Guia de Perfis Pedagógicos a
 ## Visionário, 15 a 17 anos
 
 - O visual é o do Arquiteto: o mesmo menu, as mesmas cores, o mesmo relevo e o Zappy.
-- Entram Proposta, Entrega e o portfólio. Cada lugar do mapa mostra uma barra de progresso.
+- Entram Proposta e Entrega. As criações do Estúdio, do Pinta, do Molda e do Pensa aparecem em cartões grandes, três por linha. Cada lugar do mapa mostra uma barra de progresso.
 - Dedé e Debinha passam a ter 16 anos.
 
 ## Realizador, 18 anos ou mais
@@ -77,7 +80,7 @@ Medidas em pixels. "Botões maiores", em Apoios, usa os tamanhos da faixa anteri
 | Selo da etapa de agora | 144 | 112 | 104 | 98 | 90 | 88 | 86 |
 | Distância de uma etapa à outra no caminho | 260 | 228 | 210 | 198 | 184 | 180 | 176 |
 | Zappy ao lado do balão | 118 | 100 | 84 | 72 | 60 | 56 | 52 |
-| Canto do botão | 22 | 18 | 16 | 15 | 14 | 14 | 14 |
+| Canto do botão (o botão grande soma 3) | 22 | 18 | 16 | 15 | 14 | 14 | 14 |
 | Canto do cartão | 28 | 26 | 24 | 22 | 20 | 20 | 20 |
 | Canto da janela | 36 | 32 | 28 | 26 | 22 | 22 | 22 |
 | Altura do degrau | 5 | 5 | 4 | 4 | 4 | 4 | 4 |
@@ -86,6 +89,8 @@ Medidas em pixels. "Botões maiores", em Apoios, usa os tamanhos da faixa anteri
 | Margem da página no computador | 52 | 48 | 44 | 40 | 40 | 38 | 36 |
 | Largura do menu | 276 | 268 | 260 | 252 | 240 | 236 | 232 |
 | Largura da janela | 880 | 736 | 680 | 640 | 600 | 600 | 600 |
+| Janela larga: duas colunas, comparar ou escolher | 1000 | 960 | 900 | 860 | 800 | 800 | 800 |
+| Janela inteira: materiais e galerias | 1240 | 1240 | 1240 | 1240 | 1240 | 1240 | 1240 |
 | Título da página | 56 | 48 | 44 | 42 | 38 | 36 | 34 |
 | Título de parte da página | 36 | 32 | 28 | 26 | 24 | 23 | 22 |
 | Nome no cartão | 24 | 22 | 21 | 20 | 19 | 19 | 18 |

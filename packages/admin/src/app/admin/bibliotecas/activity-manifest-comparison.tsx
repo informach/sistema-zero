@@ -8,6 +8,8 @@ const labels: Record<string, string> = {
   slug: 'Endereço da biblioteca',
   description: 'Descrição',
   curriculumFramework: 'Currículo de referência',
+  learner: 'Nome para a criança',
+  invitation: 'Convite',
   objectives: 'Objetivos',
   observableResult: 'O que observar',
   criteria: 'Critérios de conclusão',

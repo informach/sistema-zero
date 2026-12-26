@@ -1,0 +1,1 @@
+[engaging, conversational voice] Um código tem 2 letras e depois 1 algarismo. As 26 letras e os 10 algarismos podem se repetir. Quantos códigos existem?

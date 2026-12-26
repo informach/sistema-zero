@@ -5,6 +5,34 @@ export const M = (x) =>
     .replace(/\u00a0/g, ' ')
 const cash = M,
   num = (x) => x.toLocaleString('pt-BR', { maximumFractionDigits: 2 })
+// Nas etiquetas, as duas porcentagens são de 10% quando a rodada não diz outra.
+export const taxas = (v) => [v.p1 ?? 10, v.p2 ?? 10]
+export const partes = (p) => p + '% = 1 de ' + 100 / p + ' partes iguais'
+// Os juros podem parar na segunda ou na terceira rodada.
+export const rodadaDosJuros = (v) =>
+  v.period === 3
+    ? { antes: 'Após 2 rodadas', ganho: 'terceiro ganho', vez: 'terceira rodada', n: 3 }
+    : { antes: 'Após 1 rodada', ganho: 'segundo ganho', vez: 'segunda rodada', n: 2 }
+export const contasDosJuros = (v, escolhida) => {
+  const linhas = ['1ª rodada · ' + M(v.a) + ' + ' + M(v.gain) + ' = ' + M(v.a + v.gain)]
+  if (v.period === 3)
+    linhas.push(
+      '2ª rodada · ' + M(v.a + v.gain) + ' + ' + M(v.prev - v.a - v.gain) + ' = ' + M(v.prev),
+    )
+  if (escolhida >= 0) {
+    const ganho = (v.opts[escolhida] * v.tax) / 100
+    linhas.push(
+      rodadaDosJuros(v).n +
+        'ª rodada · ' +
+        M(v.prev) +
+        ' + ' +
+        M(ganho) +
+        ' = ' +
+        M(v.prev + ganho),
+    )
+  }
+  return linhas.join('<br>')
+}
 export function intermediateModel(scene) {
   const v = { ...scene.visual }
   if (v.offers) v.cost = (i, q) => (q ? v.offers[i][1] * q + v.offers[i][2] : 0)
@@ -63,7 +91,9 @@ function describe(kind, v, s) {
       const amounts = v.arr.filter((_, i) => s[i]).map((t) => t[0])
       const sum = amounts.reduce((a, b) => a + b, 0)
       return amounts.length
-        ? amounts.map((v, i) => (v < 0 ? '− ' + -v : (i ? '+ ' : '') + v)).join(' ') +
+        ? amounts
+            .map((v, i) => (v < 0 ? '− ' : i ? '+ ' : '') + M(Math.abs(v)).replace('R$ ', ''))
+            .join(' ') +
             ' = ' +
             (sum < 0 ? 'menos ' : '') +
             M(Math.abs(sum))
@@ -96,11 +126,15 @@ function describe(kind, v, s) {
       return x
         ? y < 0
           ? 'Novo preço · ' + M(b)
-          : M(b) + ' − ' + M(y ? v.discount : v.inc) + ' = ' + M(b - (y ? v.discount : v.inc))
+          : M(b) +
+            ' − ' +
+            M(((y ? b : a) * taxas(v)[1]) / 100) +
+            ' = ' +
+            M(b - ((y ? b : a) * taxas(v)[1]) / 100)
         : 'Preço inicial · ' + M(a)
     case 'growth':
       return x < 0
-        ? 'Escolha a base para a segunda rodada.'
+        ? 'Escolha a base para a ' + rodadaDosJuros(v).vez + '.'
         : v.tax +
             '% de ' +
             M(v.opts[x]) +
@@ -202,6 +236,11 @@ export const extraArt = {
   repair7:
     '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" stroke="#0f1a33" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-width="4"><circle cx="26" cy="80" r="22" fill="#fafafa"/><circle cx="94" cy="80" r="22" fill="#fafafa"/><path d="M26 80l18-35h36L55 80H26m29 0L39 30M94 80L76 18h19M28 29h21" stroke-width="7"/><path d="M26 80l18-35h36L55 80H26m29 0L39 30M94 80L76 18h19" stroke="#29ddfe" stroke-width="5"/><path fill="#ffcf15" stroke-width="2" d="M60 24l5 10 11 1-8 8 2 11-10-5-10 5 2-11-8-8 11-1Z"/></svg>',
 }
+// O Caderno de palavras: o botão do livro e a janela. O básico do Construtor carrega só esta parte.
+export const wordStyles = `#play .bottom #notebook{background:#e3f1ff;color:#1141ad;box-shadow:0 4px #7498dc;border:2px solid #9ebeff}
+#library .wordTitle{display:flex;align-items:center;gap:18px}#library .wordTitle img{width:74px;height:74px}#library .wordTitle h2{margin:0}
+#library .notepad{padding:15px;background:var(--paper);border:2px solid var(--edge);border-radius:18px}#library .wordActions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}#library .wordActions button{padding:12px 18px}
+`
 export const extraStyles = `.swapline,.offerline,.pocket,.swapline>div,.timelines,.timelines button,.timelines button>div{display:flex;align-items:center;justify-content:center;gap:10px}
 .swapline{padding:18px 10px;gap:4%;justify-content:space-around;background:linear-gradient(#ffe7b5,#fff9e7);color:#702d15}
 .swapline>div{flex-direction:column;gap:2px;min-width:0;font-size:clamp(15px,1.6vw,22px)}
@@ -238,10 +277,7 @@ export const extraStyles = `.swapline,.offerline,.pocket,.swapline>div,.timeline
 .monthsGrid b{flex:none}.monthsGrid .blocks i{height:24px;border-radius:6px;font-size:14px}.indexList{gap:5px}.indexList img.pic{height:55px;width:min(5vw,62px)}.funds .boxy{min-height:195px;justify-content:space-evenly}
 .tableSim{display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center;gap:16px 6px;padding:14px;background:var(--paper);border-radius:20px;border:2px solid var(--edge)}.tableSim span{font-weight:900}
 .hours{width:100%;gap:6px;padding-block:6px}.hours span{flex:1;background:#d5f5e6;font-weight:950;display:grid;padding:14px 0;gap:4px;border-radius:14px;color:#04543c}.hours .pause{background:#ffdfb0;color:#702c04}.hours .current{outline:4px solid #184bd7;outline-offset:1px}.hours small{font-size:14px}.limitTrack{position:relative}.limitTrack .fill{width:100%;max-width:none}.limitTrack>i{position:absolute;left:71.43%;top:-5px;bottom:-5px;width:5px;background:#1c233c;box-shadow:0 0 0 2px white;border-radius:10px}
-#play .bottom #notebook{background:#e3f1ff;color:#1141ad;box-shadow:0 4px #7498dc;border:2px solid #9ebeff}
-#library .wordTitle{display:flex;align-items:center;gap:18px}#library .wordTitle img{width:74px;height:74px}#library .wordTitle h2{margin:0}
-#library .notepad{padding:15px;background:var(--paper);border:2px solid var(--edge);border-radius:18px}#library .wordActions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}#library .wordActions button{padding:12px 18px}
-#play .bottom #check{min-width:0}#play .bottom #check.passed{flex-basis:auto}
+${wordStyles}#play .bottom #check{min-width:0}#play .bottom #check.passed{flex-basis:auto}
 @media(max-width:740px){
  .labCards button{padding:10px 3px;font-size:15px!important}.labCards button img.pic{height:55px}.hours{gap:4px}.hours span{font-size:15px}.hours small{font-size:11px}.hours .current{outline-width:3px}.tableSim{padding:9px 6px;font-size:15px}.indexList img.pic{width:min(9vw,55px);height:44px}.monthsGrid .blocks{gap:2px}.monthsGrid .blocks i{font-size:11px;height:20px;border-radius:4px}.transfers button{font-size:15px!important;padding:7px;gap:2px}.transfers svg{width:18px}.funds .boxy{min-height:190px}.blocks i{height:48px}
  #play .bottom{gap:7px}#play .bottom button:not(#check){width:44px;min-width:0;height:46px}#play .bottom #check{padding-inline:5px}#play .bottom #check.passed{font-size:16px}
@@ -303,7 +339,7 @@ export function readData(m, s) {
       ]
     case 'result':
       return [
-        'Distribuição de ' + M(v.div) + '. Custos de ' + M(v.fee) + '.',
+        'Dividendo de ' + M(v.div) + '. Custos de ' + M(v.fee) + '.',
         ...(s[0] & 1 ? ['Venda no final A por ' + M(v.low) + '.'] : []),
         ...(s[0] & 2 ? ['Venda no final B por ' + M(v.high) + '.'] : []),
       ]
@@ -322,7 +358,13 @@ export function readData(m, s) {
         ? ['Educa+ por cinco anos. RendA+ por vinte anos.']
         : ['O aniversário da poupança é no dia ' + v.due + '.']
     case 'growth':
-      return ['Começamos com ' + M(v.a) + '. Após uma rodada, temos ' + M(v.prev) + '.']
+      return [
+        'Começamos com ' +
+          M(v.a) +
+          (v.period === 3 ? '. Após duas rodadas, temos ' : '. Após uma rodada, temos ') +
+          M(v.prev) +
+          '.',
+      ]
     case 'limit':
       return [
         'Aplicativo A, grupo Sol, R$ 150 mil. Aplicativo B, grupo Lua, R$ 80 mil. Aplicativo B, grupo Sol, R$ 120 mil.',
@@ -379,7 +421,7 @@ export function intermediateBoard({
         total = l + rr
       const account = (img, name, v) =>
         `<div class="boxy">${pic(img)}<strong>${name} · ${M(v)}</strong>${strip(v, total)}</div>`
-      h = `<div class="duo flowAccounts">${account(pix ? 'lia' : 'house', pix ? 'Lia' : 'Casa A', l)}${account(pix ? 'shop' : 'blueHouse', pix ? 'Loja' : 'Casa B', rr)}</div><div class="move transfers ${pix ? '' : 'reverse'}">${btn('inc:0:-1', ico(pix ? 'ArrowLeft' : 'ArrowRight') + (pix ? ' Devolver R$ 2' : ' Para B · R$ 1'), '', !x ? 'disabled' : '')}${btn('inc:0:1', (pix ? 'Enviar R$ 2 ' : 'Para A · R$ 1 ') + ico(pix ? 'ArrowRight' : 'ArrowLeft'), '', x === (pix ? 15 : 12) ? 'disabled' : '')}</div>`
+      h = `<div class="duo flowAccounts">${account(pix ? 'lia' : 'house', pix ? 'Debinha' : 'Casa A', l)}${account(pix ? 'shop' : 'blueHouse', pix ? 'Loja' : 'Casa B', rr)}</div><div class="move transfers ${pix ? '' : 'reverse'}">${btn('inc:0:-1', ico(pix ? 'ArrowLeft' : 'ArrowRight') + (pix ? ' Devolver R$ 2' : ' Para B · R$ 1'), '', !x ? 'disabled' : '')}${btn('inc:0:1', (pix ? 'Enviar R$ 2 ' : 'Para A · R$ 1 ') + ico(pix ? 'ArrowRight' : 'ArrowLeft'), '', x === (pix ? 15 : 12) ? 'disabled' : '')}</div>`
       if (!pix)
         h += '<div class="move">' + set(1, 0, 'Total igual') + set(1, 1, 'Total mudou') + '</div>'
       break
@@ -475,7 +517,7 @@ export function intermediateBoard({
       const payment = x === 2 ? v.sale - 1 : v.sale * x,
         bal = v.start + payment - v.p * y
       const owned = y ? 'ball' : x ? 'wallet' : 'kite'
-      h = `<div class="store swap"><div class="awning"></div><div class="swapline"><div class="person">${pic('lia')}<b>Lia</b></div><div class="goods" id="mygoods">${pic(owned)}<b>${y ? 'Minha bola' : x ? 'Saldo de Lia' : 'Minha pipa'}</b></div><div class="goods">${pic(y ? 'wallet' : 'ball')}<b>${y ? 'Pago' : cash(v.p)}</b></div><div class="person">${pic('leo')}<b>Leo</b></div></div>
+      h = `<div class="store swap"><div class="awning"></div><div class="swapline"><div class="person">${pic('lia')}<b>Debinha</b></div><div class="goods" id="mygoods">${pic(owned)}<b>${y ? 'Minha bola' : x ? 'Meu saldo' : 'Minha pipa'}</b></div><div class="goods">${pic(y ? 'wallet' : 'ball')}<b>${y ? 'Pago' : cash(v.p)}</b></div><div class="person">${pic('leo')}<b>Dedé</b></div></div>
  <div class="offerline">${!x && r ? btn('set:0:2', pic('shop') + 'Vender por ' + M(v.sale - 1)) : ''}${btn('set:0:' + (x ? 0 : 1), pic('market') + (x ? 'Desfazer venda' : 'Vender por ' + M(v.sale)), x ? 'sold' : '', y ? 'disabled' : '')}${btn('set:1:' + (y ? 0 : 1), pic('ball') + (y ? 'Devolver bola' : 'Comprar por ' + M(v.p)), y ? 'sold' : '')}</div></div>
  <div class="pocket">${pic('wallet')}${bal ? tokens(bal) : '<b>Carteira vazia</b>'}</div>`
       c = `<div class="first">Início · ${M(v.start)}${x ? '<br>Venda da pipa · + ' + M(payment) : ''}${y ? '<br>Compra da bola · − ' + M(v.p) : ''}</div>`
@@ -488,8 +530,8 @@ export function intermediateBoard({
       break
     }
     case 'discount': {
-      h = `<div class="duo tagmove">${panel('tag', 'Antes', cash(a))}${panel('basket', v.reverse ? 'Com desconto' : 'Com aumento', x ? cash(b) : '—')}</div><div class="move">${btn('set:0:1', x ? (v.reverse ? '✓ Menos ' : '✓ Mais ') + cash(v.inc) : v.reverse ? 'Aplicar desconto de 10%' : 'Aplicar aumento de 10%', bg(x), x ? 'disabled' : '')}</div>${x ? '<strong>Calcular 10% de ' + (v.reverse ? 'aumento' : 'desconto') + ' sobre…</strong><div class="move">' + set(1, 0, cash(a)) + set(1, 1, cash(b)) + '</div>' : ''}`
-      c = '<div class="first">10% = 1 de 10 partes</div>'
+      h = `<div class="duo tagmove">${panel('tag', 'Antes', cash(a))}${panel('basket', v.reverse ? 'Com desconto' : 'Com aumento', x ? cash(b) : '—')}</div><div class="move">${btn('set:0:1', x ? (v.reverse ? '✓ Menos ' : '✓ Mais ') + cash(v.inc) : v.reverse ? 'Aplicar desconto de ' + taxas(v)[0] + '%' : 'Aplicar aumento de ' + taxas(v)[0] + '%', bg(x), x ? 'disabled' : '')}</div>${x ? '<strong>Calcular ' + taxas(v)[1] + '% de ' + (v.reverse ? 'aumento' : 'desconto') + ' sobre…</strong><div class="move">' + set(1, 0, cash(a)) + set(1, 1, cash(b)) + '</div>' : ''}`
+      c = '<div class="first">' + partes(taxas(v)[1]) + '</div>'
       break
     }
     case 'link':
@@ -527,10 +569,9 @@ export function intermediateBoard({
       break
     }
     case 'growth': {
-      const prev = (V) => cash(V),
-        selected = x < 0 ? 0 : (v.opts[x] * v.tax) / 100
-      h = `<div class="duo bases">${panel('coin', 'Início', prev(a))}${panel('jar', 'Após 1 rodada', prev(v.prev))}</div><strong>Base para o segundo ganho</strong><div class="move">${v.opts.map((p, i) => set(0, i, cash(p))).join('')}</div>`
-      c = `<div class="first">1ª rodada · ${cash(a)} + ${cash(v.gain)} = ${cash(v.prev)}${x < 0 ? '' : '<br>2ª rodada · ' + cash(v.prev) + ' + ' + cash(selected) + ' = ' + cash(v.prev + selected)}</div>`
+      const prev = (V) => cash(V)
+      h = `<div class="duo bases">${panel('coin', 'Início', prev(a))}${panel('jar', rodadaDosJuros(v).antes, prev(v.prev))}</div><strong>Base para o ${rodadaDosJuros(v).ganho}</strong><div class="move">${v.opts.map((p, i) => set(0, i, cash(p))).join('')}</div>`
+      c = '<div class="first">' + contasDosJuros(v, x) + '</div>'
       if (r === 1)
         c += '<small>Bases testadas · ' + [1, 2, 4].filter((k) => y & k).length + ' de 3</small>'
       break
@@ -590,7 +631,7 @@ export function intermediateBoard({
       break
 
     case 'ledger':
-      h = `<div class="receipts">${v.arr.map(([val, name, img], i) => btn('flip:' + i, pic(img) + '<span>' + name + '<strong>' + (val < 0 ? '−' : '+') + ' R$ ' + Math.abs(val) + '</strong></span>' + (S[i] ? ico('CircleCheck') : ico('Plus')), bg(S[i]), pr(S[i]))).join('')}</div>`
+      h = `<div class="receipts">${v.arr.map(([val, name, img], i) => btn('flip:' + i, pic(img) + '<span>' + name + '<strong>' + (val < 0 ? '−' : '+') + ' ' + cash(Math.abs(val)) + '</strong></span>' + (S[i] ? ico('CircleCheck') : ico('Plus')), bg(S[i]), pr(S[i]))).join('')}</div>`
       break
     case 'shop':
       h = `<div class="duo">${v.offers
@@ -645,12 +686,12 @@ export function intermediateBoard({
     case 'result':
       h = `<div class="duo">${[v.low, v.high].map((p, i) => btn('see:' + (1 << i), pic(i ? 'plant' : 'graph') + '<strong>Final ' + (i ? 'B' : 'A') + '</strong><span>' + (x & (1 << i) ? 'Venda · ' + cash(p) : 'Ver preço') + '</span>', 'boxy ' + (x & (1 << i) ? 'chosen' : ''))).join('')}</div>${steps(1, y, 'resultado', -12, 12, y === 0 ? 'R$ 0' : (y > 0 ? 'Ganho ' : 'Perda ') + cash(Math.abs(y)))}`
       c =
-        '<div class="first">Distribuição · ' +
+        '<div class="first">Dividendo · ' +
         cash(v.div) +
         '<br>Custos · ' +
         cash(v.fee) +
         '</div>' +
-        (x === 3 ? '<small>Venda − compra + distribuição − custos</small>' : '')
+        (x === 3 ? '<small>Venda + dividendo − compra − custos</small>' : '')
       break
   }
   if (m.kind === 'link' && phase !== 'work')

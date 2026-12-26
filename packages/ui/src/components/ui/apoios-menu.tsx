@@ -87,7 +87,7 @@ export function ApoiosMenu({
   aviso?: string | null
   /** Os interruptores esperam (a leitura do perfil ainda não chegou), sem o aviso de consulta. */
   ocupado?: boolean
-  /** Uma ação a mais embaixo do aviso (o "Tentar novamente" da leitura que falhou). */
+  /** Uma ação a mais embaixo do aviso (o "Tentar de novo" da leitura que falhou). */
   extra?: ReactNode
   className?: string
 }) {

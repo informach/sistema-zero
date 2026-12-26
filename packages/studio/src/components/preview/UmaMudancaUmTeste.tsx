@@ -1,10 +1,11 @@
+import { BotaoDeDesenho } from '@sistemazero/ui/kids'
+import { History } from 'lucide-react'
 import { type JSX, useEffect, useRef, useState } from 'react'
-import { cn, IconHistory, IconSpeaker } from '#ui'
-import { speak, speechAvailable } from '../../core/deviceSpeech'
 import { javaScriptProject } from '../../core/editableProject'
 import { useProjectStore } from '../../state/projectStore'
 import { useUIStore, useUIStoreApi } from '../../state/uiStore'
 import { useStudioConfig } from '../../studio/config'
+import { OuvirFrase } from '../OuvirFrase'
 
 /**
  * "Uma mudança, um teste" (proposta visual do Explorador de 11/12/2026, prancha F2; L8): o lembrete
@@ -13,8 +14,8 @@ import { useStudioConfig } from '../../studio/config'
  * escolher um personagem não contam) e sugere rodar depois de cada uma, como o guia do Explorador
  * pede (depuração guiada, uma correção de cada vez). Com as Versões ligadas, leva a elas ("Voltar
  * a uma versão"). Na aula, que manda pôr dois ou três blocos e só então rodar, o lembrete não
- * corrige quem seguiu a instrução: só convida a rodar (24/12/2026). É uma linha só, com o Ouvir e as
- * Versões em botões redondos: a altura do palco é do jogo, dos personagens e dos cenários.
+ * corrige quem seguiu a instrução: só convida a rodar (24/12/2026). É uma linha só, amarela quando
+ * há mudança por testar: a altura é do palco, dos personagens e dos cenários.
  *
  * Só no jeito do Explorador (`features.explorador`, que o host liga só num projeto da Cena Viva).
  * Textos em português, como a dica do Zappy da faixa: o Explorador é das plataformas em português.
@@ -71,38 +72,22 @@ function Lembrete(): JSX.Element {
   // O Estúdio da aula é o que não tem a loja de extensões (`studio-block` do member-shell).
   const aula = !config.extensions
   const frase = fraseDoTeste(mudancas, aula)
-  const alerta = mudancas > 1 && !aula
   return (
     <section
       aria-label="Uma mudança, um teste"
       data-sz-uma-mudanca=""
       data-mudancas={mudancas}
-      className={cn('sz-lembrete', alerta && 'sz-lembrete--alerta')}
+      className="sz-jogo__lembrete"
     >
-      <p role="status" className="sz-lembrete__frase">
-        {frase}
-      </p>
-      {speechAvailable() ? (
-        <button
-          type="button"
-          className="sz-lembrete__btn"
-          aria-label="Ouvir"
-          title="Ouvir"
-          onClick={() => speak(frase, { fixa: true })}
-        >
-          <IconSpeaker />
-        </button>
-      ) : null}
+      <p role="status">{frase}</p>
+      <OuvirFrase texto={frase} />
       {config.extensions ? (
-        <button
-          type="button"
-          className="sz-lembrete__btn"
-          aria-label="Voltar a uma versão"
-          title="Voltar a uma versão"
+        <BotaoDeDesenho
+          menor
+          rotulo="Voltar a uma versão"
+          icone={History}
           onClick={() => ui.setState({ versoesAbertas: true })}
-        >
-          <IconHistory />
-        </button>
+        />
       ) : null}
     </section>
   )

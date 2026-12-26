@@ -3,9 +3,11 @@
 import type { FaiscaGamePlay } from '@sistemazero/core/activity-games'
 import type { CSSProperties, ReactNode } from 'react'
 import { cn } from '../../../lib/cn'
+import { ZappyStill } from '../../lesson-ui/mascot'
 import { CachorroArte, CoelhoArte, CriancaCorpo, GatoArte } from './faisca-arte'
 import type { FaiscaRound } from './faisca-av-kit'
 import { FAISCA_DAY_STYLE } from './faisca-game-kit'
+import { FiguraPlano } from './plano-pecas'
 
 /**
  * Peças comuns do grupo C do Faísca Avançado (jogos 09–13): o desenho fluido, as cores da ilha, os
@@ -358,6 +360,10 @@ export const BICHO = {
 
 /** As crianças das casas: cada uma com o seu cabelo, a sua pele e a sua roupa. */
 export const CRIANCA = {
+  debinha: { nome: 'Debinha', indice: 0, roupa: '#f368a6' },
+  dede: { nome: 'Dedé', indice: 1, roupa: '#1b5cf3' },
+  zappy: { nome: 'Zappy', indice: 2, roupa: '#8b5cf6' },
+  // Só em publicações antigas.
   lia: { nome: 'Lia', indice: 0, roupa: '#f368a6' },
   teo: { nome: 'Téo', indice: 1, roupa: '#1b5cf3' },
   bia: { nome: 'Bia', indice: 2, roupa: '#0f9a55' },
@@ -379,6 +385,18 @@ export function FiguraDaCasa({ item, tamanho }: Readonly<{ item: ItemDeCasa; tam
       </span>
     )
   }
+  if (item === 'zappy')
+    return (
+      <span style={lado}>
+        <ZappyStill className="size-full" />
+      </span>
+    )
+  if (item === 'debinha' || item === 'dede')
+    return (
+      <span style={lado} className="[&>svg]:size-full">
+        <FiguraPlano icon={item === 'debinha' ? 'lia' : 'leo'} size={120} />
+      </span>
+    )
   const quem = CRIANCA[item]
   return (
     <svg viewBox="0 0 64 72" aria-hidden="true" style={lado}>

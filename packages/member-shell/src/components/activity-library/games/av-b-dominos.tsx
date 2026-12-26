@@ -390,14 +390,7 @@ export function DominosAv({
   return (
     <div className="@container flex w-full flex-col gap-4">
       {config.claim ? (
-        <PlacaDoZappy
-          config={config}
-          round={round}
-          onSay={onSay}
-          disabled={disabled}
-          mostre="Mostre! Cubra o máximo que der e aperte Não dá!"
-          entaoMostre="Então cubra tudo!"
-        />
+        <PlacaDoZappy config={config} round={round} onSay={onSay} disabled={disabled} />
       ) : null}
       <div className="flex flex-col gap-4 @min-[54rem]:flex-row">
         <div

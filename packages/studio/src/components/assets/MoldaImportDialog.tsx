@@ -1,5 +1,5 @@
 import { type JSX, useEffect, useState } from 'react'
-import { Button, Modal } from '#ui'
+import { AvisoDaArea, Button, Modal, NotaDaJanela } from '#ui'
 import { normalizeSearchText } from '../../core/searchText'
 import { useStudioConfig } from '../../studio/config'
 import { useT } from '../../studio/i18n'
@@ -12,6 +12,15 @@ import {
 import { creation3DNoteKey, creationBlockedFor3D } from './has3DConsumer'
 import { useMoldaImporter } from './importers/useMoldaImporter'
 import { MoldaScenesPanel } from './MoldaScenesPanel'
+import {
+  CartaoDaGaleria,
+  EstadoDaGaleria,
+  ProcurarNaGaleria,
+  RevisaoDaCriacao,
+  textosDaGaleria,
+} from './pecasDaGaleria'
+import { GradeDosMateriais } from './tabs/common'
+import type { TrazerTipo } from './trazer/trazerModel'
 
 /**
  * Modal "Trazer do Molda" — o fluxo PULL das criações 3D: lista TODAS as criações da
@@ -45,17 +54,16 @@ export function moldaCreationNeeds3D(kind: StudioMoldaCreationSummary['kind']): 
   return kind !== 'texture'
 }
 
+export const TIPO_DA_CRIACAO: Record<StudioMoldaCreationSummary['kind'], TrazerTipo> = {
+  model: 'modelo',
+  texture: 'textura',
+  sky: 'ceu',
+}
+
 const KIND_LABEL_KEY: Record<StudioMoldaCreationSummary['kind'], string> = {
   model: 'moldaImport.kind.model',
   texture: 'moldaImport.kind.texture',
   sky: 'moldaImport.kind.sky',
-}
-
-/** Emoji do tipo — fallback visual quando a criação não tem miniatura. */
-const KIND_EMOJI: Record<StudioMoldaCreationSummary['kind'], string> = {
-  model: '🧊',
-  texture: '🧱',
-  sky: '🌤️',
 }
 
 export function MoldaImportDialog({ onClose, onImported }: MoldaImportDialogProps): JSX.Element {
@@ -103,20 +111,13 @@ export function MoldaImportDialog({ onClose, onImported }: MoldaImportDialogProp
       onClose={onClose}
       title={t('moldaImport.title')}
       className="w-[680px] max-w-[92vw]"
-      footer={
-        <Button variant="ghost" size="sm" onClick={onClose}>
-          {t('moldaImport.close')}
-        </Button>
-      }
+      closeLabel={t('moldaImport.close')}
     >
       <div className="flex flex-col gap-3">
         {erroDeAcesso && (
-          <div role="alert" className="text-sm text-sz-fg-soft">
-            <p>{erroDeAcesso}</p>
-            <Button size="sm" variant="ghost" onClick={() => setTentativaDeAcesso((v) => v + 1)}>
-              {t('moldaImport.retry')}
-            </Button>
-          </div>
+          <AvisoDaArea urgente tentarDeNovo={() => setTentativaDeAcesso((v) => v + 1)}>
+            {erroDeAcesso}
+          </AvisoDaArea>
         )}
         {cenariosDisponiveis && adapter?.cenarios && (
           <fieldset
@@ -145,15 +146,12 @@ export function MoldaImportDialog({ onClose, onImported }: MoldaImportDialogProp
           <>
             <p className="text-sm text-sz-fg-soft">{t('moldaImport.subtitle')}</p>
 
-            <input
-              type="search"
-              name="molda-creation-search"
-              autoComplete="off"
-              value={query}
-              onChange={(e) => setQuery(e.currentTarget.value)}
-              aria-label={t('moldaImport.search.label')}
-              placeholder={t('moldaImport.search.placeholder')}
-              className="h-9 min-w-0 rounded-md border border-sz-border bg-sz-bg px-3 text-sm font-normal text-sz-fg outline-none focus:border-sz-accent"
+            <ProcurarNaGaleria
+              nome="molda-creation-search"
+              rotulo={t('moldaImport.search.label')}
+              dica={t('moldaImport.search.placeholder')}
+              busca={query}
+              onBusca={setQuery}
             />
 
             {error && faisca ? (
@@ -163,51 +161,22 @@ export function MoldaImportDialog({ onClose, onImported }: MoldaImportDialogProp
                 onBack={onClose}
               />
             ) : error ? (
-              <p
-                role="alert"
-                className="rounded-md border border-red-500/40 bg-red-500/10 px-3 py-2 text-xs text-red-400"
-              >
-                {error}
-              </p>
+              <NotaDaJanela tom="falha">{error}</NotaDaJanela>
             ) : null}
 
             {review && (
-              <section
-                aria-label={t('moldaImport.review.title')}
-                className="rounded-md border border-sz-border p-3"
-              >
-                <p className="text-sm font-semibold">
-                  {t('moldaImport.review.title')}: {review.creation.name}
-                </p>
-                <p className="text-sm">{t('moldaImport.review.hint')}</p>
-                <ul className="list-disc pl-5 text-sm">
-                  {review.losses.map((loss) => (
-                    <li key={loss}>{loss}</li>
-                  ))}
-                </ul>
-                <div className="mt-3 flex flex-wrap gap-2">
-                  <Button
-                    disabled={busyId !== null}
-                    onClick={() => void handleAdd(review.creation, review.token)}
-                  >
-                    {t('moldaImport.review.accept')}
-                  </Button>
-                  <Button variant="ghost" onClick={() => setReview(null)}>
-                    {t('moldaImport.review.cancel')}
-                  </Button>
-                </div>
-              </section>
+              <RevisaoDaCriacao
+                nome={review.creation.name}
+                perdas={review.losses}
+                ocupado={busyId !== null}
+                onAceitar={() => void handleAdd(review.creation, review.token)}
+                onDesistir={() => setReview(null)}
+              />
             )}
 
             {someoneNeeds3D ? (
               <p role="note" className="text-xs text-sz-fg-soft">
                 {t(creation3DNoteKey(gate))}
-              </p>
-            ) : null}
-
-            {load.phase === 'loading' ? (
-              <p role="status" className="text-sm text-sz-fg-soft">
-                {t('moldaImport.loading')}
               </p>
             ) : null}
 
@@ -217,93 +186,48 @@ export function MoldaImportDialog({ onClose, onImported }: MoldaImportDialogProp
                 onRetry={reload}
                 onBack={onClose}
               />
-            ) : load.phase === 'error' ? (
-              <div role="alert" className="flex flex-wrap items-center gap-2">
-                <p className="text-sm text-sz-fg-soft">{t('moldaImport.loadError')}</p>
-                <Button variant="subtle" size="sm" onClick={reload}>
-                  {t('moldaImport.retry')}
-                </Button>
-              </div>
-            ) : null}
-
-            {load.phase === 'ready' && load.creations.length === 0 ? (
-              <p className="text-sm text-sz-fg-soft">{t('moldaImport.empty')}</p>
-            ) : null}
-
-            {load.phase === 'ready' && load.creations.length > 0 && visible.length === 0 ? (
-              <p className="text-sm text-sz-fg-soft">{t('moldaImport.noResults')}</p>
-            ) : null}
+            ) : (
+              <EstadoDaGaleria
+                fase={load.phase}
+                quantos={load.phase === 'ready' ? load.creations.length : 0}
+                visiveis={visible.length}
+                textos={textosDaGaleria(t, 'moldaImport')}
+                onRetry={reload}
+              />
+            )}
 
             {visible.length > 0 ? (
-              <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+              <GradeDosMateriais>
                 {visible.map((creation) => {
                   const added = inProject.has(creation.id)
                   const blocked = creationBlockedFor3D(creation.kind, gate)
                   return (
-                    <li
+                    <CartaoDaGaleria
                       key={creation.id}
-                      className="flex flex-col gap-2 rounded-md border border-sz-border bg-sz-panel-soft p-2"
+                      nome={creation.name}
+                      miniatura={creation.thumbDataUrl}
+                      pixelado={creation.kind === 'texture'}
+                      tipo={TIPO_DA_CRIACAO[creation.kind]}
+                      detalhes={[t(KIND_LABEL_KEY[creation.kind])]}
+                      noProjeto={added && t('moldaImport.inProject')}
                     >
-                      <div className="flex items-center gap-2">
-                        {creation.thumbDataUrl ? (
-                          <img
-                            src={creation.thumbDataUrl}
-                            alt=""
-                            width={48}
-                            height={48}
-                            loading="lazy"
-                            className="h-12 w-12 shrink-0 rounded bg-sz-bg object-contain"
-                            style={
-                              creation.kind === 'texture'
-                                ? { imageRendering: 'pixelated' }
-                                : undefined
-                            }
-                          />
-                        ) : (
-                          <span
-                            aria-hidden="true"
-                            className="flex h-12 w-12 shrink-0 items-center justify-center rounded bg-sz-bg text-2xl"
-                          >
-                            {KIND_EMOJI[creation.kind]}
-                          </span>
-                        )}
-                        <div className="flex min-w-0 flex-1 flex-col gap-0.5">
-                          <span
-                            className="truncate font-mono text-xs text-sz-fg"
-                            title={creation.name}
-                          >
-                            {creation.name}
-                          </span>
-                          <span className="text-[10px] text-sz-fg-soft">
-                            {t(KIND_LABEL_KEY[creation.kind])}
-                          </span>
-                        </div>
-                      </div>
-                      <div className="flex min-h-8 items-center justify-end gap-2">
-                        {/* Já no projeto → SÓ o selinho (mesma decisão do Pinta: sem
-                        "Adicionar de novo"). */}
-                        {added ? (
-                          <span className="inline-flex items-center text-xs font-semibold text-emerald-500">
-                            {t('moldaImport.inProject')}
-                          </span>
-                        ) : (
-                          <Button
-                            variant="primary"
-                            size="sm"
-                            disabled={busyId !== null || blocked}
-                            title={blocked ? t(creation3DNoteKey(gate)) : undefined}
-                            onClick={() => void handleAdd(creation)}
-                          >
-                            {busyId === creation.id
-                              ? t('moldaImport.adding')
-                              : t('moldaImport.add')}
-                          </Button>
-                        )}
-                      </div>
-                    </li>
+                      {/* Já no projeto: só o selo (mesma decisão do Pinta, sem "Adicionar de
+                          novo"). */}
+                      {added ? null : (
+                        <Button
+                          variant="primary"
+                          size="sm"
+                          disabled={busyId !== null || blocked}
+                          title={blocked ? t(creation3DNoteKey(gate)) : undefined}
+                          onClick={() => void handleAdd(creation)}
+                        >
+                          {busyId === creation.id ? t('moldaImport.adding') : t('moldaImport.add')}
+                        </Button>
+                      )}
+                    </CartaoDaGaleria>
                   )
                 })}
-              </ul>
+              </GradeDosMateriais>
             ) : null}
           </>
         )}

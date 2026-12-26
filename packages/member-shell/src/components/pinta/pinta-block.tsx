@@ -1,6 +1,5 @@
 'use client'
 
-import { creatorBandVisual } from '@sistemazero/core/creator-tools/band-visual'
 import { lessonBriefView } from '@sistemazero/core/learning/lesson-brief'
 import { PintaLessonModelSchema } from '@sistemazero/core/learning/pinta-lesson-model'
 import { useCreatorPresentationState } from '../creator/use-creator-presentation-state'
@@ -24,22 +23,10 @@ import {
   workshopAssetBundleToJson,
 } from '@sistemazero/pinta/assets/lesson'
 import { Button } from '@sistemazero/ui/button'
-import { Dialog } from '@sistemazero/ui/dialog'
 import { useBodyScrollLock } from '@sistemazero/ui/scroll-lock'
 import { Spinner } from '@sistemazero/ui/spinner'
-import { Textarea } from '@sistemazero/ui/textarea'
-import {
-  ArrowLeftRight,
-  CheckCheck,
-  CheckCircle2,
-  Download,
-  Maximize2,
-  Minimize2,
-  Pencil,
-  Send,
-} from 'lucide-react'
-import dynamic from 'next/dynamic'
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { ArrowLeftRight, Download, Pencil } from 'lucide-react'
+import { type ReactNode, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { apiGet, apiSend } from '../../lib/api'
 import { cn } from '../../lib/cn'
 import { useReportActivityExpanded } from '../../lib/lesson-activity-expansion'
@@ -53,6 +40,15 @@ import {
 } from '../../lib/pinta-lesson-document'
 import { resolvePintaSeed } from '../../lib/pinta-seed'
 import type { PintaBlock, PintaStateView, PintaSubmissionResultView } from '../../lib/types'
+import { AcoesDaAtividade } from '../atividade/acoes'
+import {
+  EstadoDoEnvio,
+  type FalhaDoEnvio,
+  JanelaDeEnvio,
+  quandoFoiEnviado,
+} from '../atividade/enviar'
+import { useFaixaDaAtividade } from '../atividade/faixa'
+import { OutraVersao } from '../atividade/outra-versao'
 import { renderZappyPlatformListen } from '../creator/zappy-platform-listen'
 import { EsperaDaFaixa, NaoAbriuDaFaixa } from '../estados/estados-da-faixa'
 import { useLessonCopy } from '../lesson-copy-context'
@@ -64,8 +60,6 @@ import {
 } from '../lesson-draft-status'
 import { useLessonPlayer } from '../lesson-player-context'
 import { useLessonSection } from '../lesson-section-context'
-import { EXPANDED_EXIT_ATTR, EXPANDED_EXIT_EDITOR, LessonVideoToggle } from '../lesson-video-float'
-import { VoiceInputButton } from '../voice-input/voice-input-button'
 import {
   migrateHistoricalPintaRecovery,
   type PintaDocumentDraftDeps,
@@ -76,12 +70,6 @@ import {
 } from './lesson-pinta-document'
 import { pintaDraftProducer } from './lesson-pinta-draft'
 import { loadPintaLessonModule, type PintaLessonModule } from './pinta-loader'
-
-// Só o Explorador vê as duas versões lado a lado: as outras faixas não pagam por ela.
-const DuasVersoesDoExplorador = dynamic(
-  () => import('../lesson-ui/duas-versoes-explorador').then((m) => m.DuasVersoesDoExplorador),
-  { ssr: false },
-)
 
 /** O módulo do Pinta é carregado só no client (IndexedDB/canvas não existem no SSR). */
 type PintaComponent = PintaLessonModule['PintaLesson']
@@ -109,6 +97,7 @@ export function PintaBlockView({
   content,
   pintaState,
   fillHeight = false,
+  rotulo,
 }: {
   blockId: string
   blockRevision?: string
@@ -116,9 +105,11 @@ export function PintaBlockView({
   pintaState: PintaStateView | null
   /** A aula guiada do kids estica o editor; a página normal usa altura fixa. */
   fillHeight?: boolean
+  /** O rótulo da parte: no Kids, ele divide a linha com os botões. */
+  rotulo?: ReactNode
 }) {
   const player = useLessonPlayer()
-  const explorador = creatorBandVisual(player?.creatorBand) === 'explorador'
+  const { kids } = useFaixaDaAtividade()
   const creatorPresentation = useCreatorPresentationState({
     tool: 'pinta',
     band: player?.creatorBand ?? null,
@@ -151,7 +142,7 @@ export function PintaBlockView({
   const [submitted, setSubmitted] = useState(pintaState?.submitted ?? false)
   const [submittedAt, setSubmittedAt] = useState<string | null>(pintaState?.submittedAt ?? null)
   const [reviewed, setReviewed] = useState<boolean>(pintaState?.reviewed ?? false)
-  const [error, setError] = useState<string | null>(null)
+  const [error, setError] = useState<FalhaDoEnvio | null>(null)
   const [confirmOpen, setConfirmOpen] = useState(false)
   const [message, setMessage] = useState('')
   // O recado tem texto que veio da fala (botão "Falar"): a equipe vê o chip "falado".
@@ -389,6 +380,7 @@ export function PintaBlockView({
     if (!handle || !channel || !blockRevision || !player?.viewerId) return false
     setSubmitting(true)
     setError(null)
+    let guardado = false
     try {
       const snapshot = await handle.captureDocument()
       if (!snapshot)
@@ -407,6 +399,7 @@ export function PintaBlockView({
         confirmed.fingerprint !== fingerprint
       )
         throw Error('O desenho da conta mudou. Confira antes de enviar de novo.')
+      guardado = true
       const note = message.trim()
       const key = JSON.stringify({
         blockRevision,
@@ -449,9 +442,11 @@ export function PintaBlockView({
       player.refreshAfterStudio?.()
       return true
     } catch (err) {
-      setError(
-        err instanceof Error ? err.message : 'Não consegui enviar o seu desenho. Tente de novo.',
-      )
+      setError({
+        frase:
+          err instanceof Error ? err.message : 'Não consegui enviar o seu desenho. Tente de novo.',
+        guardado,
+      })
       return false
     } finally {
       setSubmitting(false)
@@ -527,12 +522,15 @@ export function PintaBlockView({
   const download = useCallback(async () => {
     const snapshot = await handleRef.current?.captureUnsavedDocument()
     if (!snapshot) {
-      setError('Não consegui conferir a cópia inteira. Mantenha esta aula aberta e tente de novo.')
+      setError({
+        frase: 'Não consegui conferir a cópia inteira. Mantenha esta aula aberta e tente de novo.',
+        guardado: false,
+      })
       return
     }
     const portable = await workshopAssetBundleToJson(snapshot.root, snapshot.assets)
     if (!portable.ok) {
-      setError('Não consegui conferir todas as peças do desenho.')
+      setError({ frase: 'Não consegui conferir todas as peças do desenho.', guardado: false })
       return
     }
     const url = URL.createObjectURL(new Blob([portable.json], { type: 'application/json' }))
@@ -590,7 +588,8 @@ export function PintaBlockView({
       )}
     >
       <div className="flex flex-wrap items-center justify-end gap-2">
-        <span className="mr-auto">
+        <div className="mr-auto flex flex-wrap items-center gap-3">
+          {kids ? rotulo : null}
           <LessonDraftStatus
             state={draftState}
             tool="pinta"
@@ -603,56 +602,48 @@ export function PintaBlockView({
                 new Promise<false>((resolve) => setTimeout(() => resolve(false), 3_000)),
               ])
               if (!saved) {
-                setError(
-                  'Não consegui guardar a edição aberta. Baixe o desenho antes de atualizar.',
-                )
+                setError({
+                  frase:
+                    'Não consegui guardar a edição aberta. Baixe o desenho antes de atualizar.',
+                  guardado: false,
+                })
                 return
               }
               window.location.reload()
             }}
           />
-        </span>
-        <LessonVideoToggle expanded={expanded} size="sm" />
-        {hasOther ? (
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={() => {
-              setOtherNote(null)
-              setOtherOpen(true)
-            }}
-            disabled={!ready || swapping}
-          >
-            <ArrowLeftRight className="size-4" />
-            {rascunho.outraVersao}
-          </Button>
-        ) : null}
-        <Button variant="outline" size="sm" onClick={download} disabled={!ready}>
-          <Download className="size-4" />
-          Baixar o desenho
-        </Button>
-        <Button
-          variant="outline"
-          size="sm"
-          onClick={() => setExpanded((v) => !v)}
-          // O vídeo flutuante da aula nunca cobre a saída; num editor ele nasce embaixo (a barra de ferramentas mora logo abaixo daqui).
-          {...(expanded ? { [EXPANDED_EXIT_ATTR]: EXPANDED_EXIT_EDITOR } : {})}
-        >
-          {expanded ? <Minimize2 className="size-4" /> : <Maximize2 className="size-4" />}
-          {expanded ? 'Reduzir' : 'Expandir'}
-        </Button>
-        {/* C2: a sessão que não alcança o envio do desenho mostra o texto no rodapé (o tablet da
-            escola envia desde o C2b, pelo BFF do crachá). */}
-        {podeEnviar && (
-          <Button
-            size="sm"
-            onClick={() => setConfirmOpen(true)}
-            disabled={submitting || !ready || !channel || !blockRevision}
-          >
-            {submitting ? <Spinner /> : <Send className="size-4" />}
-            {submitted ? 'Enviar de novo' : pinta.enviar}
-          </Button>
-        )}
+        </div>
+        <AcoesDaAtividade
+          cheia={expanded}
+          outras={[
+            hasOther && {
+              rotulo: rascunho.outraVersao,
+              icone: ArrowLeftRight,
+              parada: !ready || swapping,
+              onClick: () => {
+                setOtherNote(null)
+                setOtherOpen(true)
+              },
+            },
+            {
+              rotulo: 'Baixar o desenho',
+              icone: Download,
+              parada: !ready,
+              onClick: () => void download(),
+            },
+          ]}
+          ampliar={{ onClick: () => setExpanded((v) => !v) }}
+          enviar={
+            podeEnviar
+              ? {
+                  rotulo: submitted ? 'Enviar de novo' : pinta.enviar,
+                  enviando: submitting,
+                  parada: !ready || !channel || !blockRevision,
+                  onClick: () => setConfirmOpen(true),
+                }
+              : null
+          }
+        />
       </div>
 
       <div
@@ -680,7 +671,7 @@ export function PintaBlockView({
                   variant="outline"
                   onClick={() => setLoadAttempt((attempt) => attempt + 1)}
                 >
-                  Tentar novamente
+                  Tentar de novo
                 </Button>
               </div>
             }
@@ -716,39 +707,29 @@ export function PintaBlockView({
         )}
       </div>
 
-      {error ? <p className="text-sm text-destructive">{error}</p> : null}
-
-      {submitted ? (
-        <div className="space-y-1">
-          <p className="inline-flex items-center gap-2 text-sm text-accent dark:text-primary">
-            <CheckCircle2 className="size-4" />
-            {pinta.enviado(submittedAt ? new Date(submittedAt).toLocaleString('pt-BR') : null)}
-          </p>
-          {mudouDepoisDoEnvio ? (
-            <p className="sz-lesson-draft-outdated text-sm font-medium">{rascunho.mudouDesenho}</p>
-          ) : null}
-          {contaNote ? <p className="text-sm text-muted-foreground">{contaNote}</p> : null}
-          {reviewed ? (
-            <p className="flex items-center gap-2 text-sm text-success">
-              <CheckCheck className="size-4" />
-              {pinta.visto}
-            </p>
-          ) : null}
-        </div>
-      ) : (
-        <p className="text-xs text-muted-foreground">
-          {player?.deliveryUnavailable?.pinta && content.purpose !== 'experiment'
-            ? player.deliveryUnavailable.pinta
+      <EstadoDoEnvio
+        enviado={submitted}
+        frase={
+          submitted
+            ? pinta.enviado(quandoFoiEnviado(submittedAt, kids))
             : player?.submissionAllowedBlockIds &&
                 !player.submissionAllowedBlockIds.includes(blockId)
               ? pinta.continueDesenhando
-              : pinta.paraConcluir}
-        </p>
-      )}
+              : kids
+                ? null
+                : pinta.paraConcluir
+        }
+        semEnvio={content.purpose === 'experiment' ? null : player?.deliveryUnavailable?.pinta}
+        mudou={mudouDepoisDoEnvio ? rascunho.mudouDesenho : null}
+        conta={contaNote}
+        visto={reviewed ? pinta.visto : null}
+        falha={error}
+        onTentar={() => void submit()}
+      />
 
-      {explorador && otherOpen ? (
-        <DuasVersoesDoExplorador
-          titulo="Este desenho mudou em outro computador."
+      {otherOpen ? (
+        <OutraVersao
+          coisa="desenho"
           icone={Pencil}
           carregar={lerVersoes}
           trocando={swapping}
@@ -757,88 +738,33 @@ export function PintaBlockView({
           onFechar={() => setOtherOpen(false)}
         />
       ) : null}
-      <Dialog
-        open={otherOpen && !explorador}
-        onClose={() => setOtherOpen(false)}
-        title={rascunho.outraVersaoTitulo}
-        footer={
-          <>
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={() => setOtherOpen(false)}
-              disabled={swapping}
-            >
-              Cancelar
-            </Button>
-            <Button size="sm" onClick={() => void doSwap()} disabled={swapping}>
-              {swapping ? <Spinner /> : <ArrowLeftRight className="size-4" />}
-              {rascunho.trazer}
-            </Button>
-          </>
-        }
-      >
-        <p className="text-sm text-muted-foreground">{rascunho.outraVersaoExplica}</p>
-        {otherNote ? <p className="mt-2 text-sm text-destructive">{otherNote}</p> : null}
-      </Dialog>
 
-      <Dialog
-        open={confirmOpen}
-        onClose={() => setConfirmOpen(false)}
-        title={submitted ? pinta.confirmarReenviar : pinta.confirmarEnviar}
-        footer={
-          <>
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={() => setConfirmOpen(false)}
-              disabled={submitting}
-            >
-              Cancelar
-            </Button>
-            <Button
-              size="sm"
-              onClick={() => {
-                setConfirmOpen(false)
-                void submit()
-              }}
-              disabled={submitting || voiceBusy}
-            >
-              <Send className="size-4" />
-              Enviar
-            </Button>
-          </>
-        }
-      >
-        <div className="space-y-3 text-sm">
-          <p className="text-muted-foreground">{submitted ? pinta.vaiVerDeNovo : pinta.vaiVer}</p>
-          <label className="block space-y-1">
-            <span className="font-medium">Quer escrever um recado? (opcional)</span>
-            <Textarea
-              id={`pinta-teacher-message-${blockId}`}
-              value={message}
-              onChange={(e) => {
-                setMessage(e.target.value.slice(0, MESSAGE_MAX))
-                if (!e.target.value.trim()) setMessageSpoken(false)
-              }}
-              rows={3}
-              placeholder="Ex.: desenhei o meu personagem com a capa vermelha!"
-            />
-          </label>
-          {player?.voiceInput ? (
-            <VoiceInputButton
-              teamMessage
-              viewerId={player.viewerId}
-              value={message}
-              maxLength={MESSAGE_MAX}
-              onChange={setMessage}
-              onSpoken={() => setMessageSpoken(true)}
-              onBusyChange={setVoiceBusy}
-              textareaId={`pinta-teacher-message-${blockId}`}
-            />
-          ) : null}
-        </div>
-      </Dialog>
+      {confirmOpen ? (
+        <JanelaDeEnvio
+          titulo={submitted ? pinta.confirmarReenviar : pinta.confirmarEnviar}
+          frases={[submitted ? pinta.vaiVerDeNovo : pinta.vaiVer]}
+          rotulo="Enviar"
+          capa={async () => (await lerVersoes()).daqui.capa}
+          recado={{
+            id: `pinta-teacher-message-${blockId}`,
+            pergunta: 'Quer escrever um recado?',
+            exemplo: 'Ex.: desenhei o meu personagem com a capa vermelha!',
+            texto: message,
+            maximo: MESSAGE_MAX,
+            onMudar: setMessage,
+            onFalado: setMessageSpoken,
+            onOcupado: setVoiceBusy,
+            voz: player?.voiceInput ? { viewerId: player.viewerId, destaque: false } : null,
+          }}
+          enviando={submitting}
+          parado={voiceBusy}
+          onEnviar={() => {
+            setConfirmOpen(false)
+            void submit()
+          }}
+          onFechar={() => setConfirmOpen(false)}
+        />
+      ) : null}
     </div>
   )
 }

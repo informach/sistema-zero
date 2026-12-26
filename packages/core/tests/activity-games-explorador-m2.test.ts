@@ -70,7 +70,7 @@ describe('catálogo do Explorador, acampamento 2', () => {
       expect(activity.rounds[2].config.card).toBeDefined()
       expect(activity.rounds[0].config.card).toBeUndefined()
       expect(activity.rounds[1].config.card).toBeUndefined()
-      for (const item of activity.rounds) expect(item.hints).toHaveLength(1)
+      for (const item of activity.rounds) expect([1, 2, 3]).toContain(item.hints.length)
     }
   })
 

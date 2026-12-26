@@ -8,17 +8,48 @@
   "durationMinutes": 100,
   "questions": [
     {
-      "prompt": "Recebimentos de um trabalho autônomo variam a cada mês. Que prática ajuda a evitar comprometer uma renda que talvez não entre?",
+      "prompt": "Júlio trabalha por conta própria, e o que ele recebe muda todo mês. Que hábito evita assumir contas com um dinheiro que pode não entrar?",
       "options": [
-        "Contar como recebido todo orçamento enviado a clientes.",
-        "Comprar tudo parcelado para neutralizar a variação.",
-        "Assumir que o melhor mês vai se repetir.",
-        "Planejar as despesas fixas com um valor conservador e ajustar o restante após receber.",
-        "Somar o limite do cartão à renda mensal."
+        "Parcelar tudo para os meses ficarem iguais.",
+        "Somar o limite do cartão à renda.",
+        "Planejar os gastos fixos pelo melhor mês do ano.",
+        "Planejar os gastos fixos pelo mês mais fraco.",
+        "Contar os orçamentos enviados como dinheiro recebido."
       ],
-      "correctAnswer": "Planejar as despesas fixas com um valor conservador e ajustar o restante após receber.",
-      "explanation": "Separar dinheiro recebido de valores esperados ajuda a ajustar compromissos quando a renda oscila.",
+      "correctAnswer": "Planejar os gastos fixos pelo mês mais fraco.",
+      "explanation": "Quando a renda muda, os gastos fixos precisam caber no mês fraco. O que passar disso vira folga ou reserva.",
       "responseType": "choice",
+      "tema": "Renda que muda todo mês",
+      "missao": 4,
+      "feedbackByChoice": {
+        "Planejar os gastos fixos pelo melhor mês do ano.": "O melhor mês pode não se repetir. Nos outros, faltaria dinheiro.",
+        "Contar os orçamentos enviados como dinheiro recebido.": "Um orçamento enviado ainda pode ser recusado.",
+        "Somar o limite do cartão à renda.": "O limite é crédito. Usar cria uma dívida a pagar.",
+        "Parcelar tudo para os meses ficarem iguais.": "Parcelas são contas fixas. Num mês fraco, elas continuam chegando."
+      },
+      "config": {
+        "readingParts": {
+          "know": ["Júlio trabalha por conta própria.", "O que ele recebe muda todo mês."],
+          "asks": "Um hábito que evita contar com dinheiro que pode não entrar."
+        }
+      },
+      "solution": {
+        "errorKindByChoice": {
+          "Planejar os gastos fixos pelo melhor mês do ano.": "relation",
+          "Contar os orçamentos enviados como dinheiro recebido.": "relation",
+          "Somar o limite do cartão à renda.": "relation",
+          "Parcelar tudo para os meses ficarem iguais.": "relation"
+        },
+        "alternatePath": {
+          "label": "com números",
+          "text": "Nos últimos meses entraram R$ 2.800, R$ 4.100 e R$ 3.300. Com gastos fixos de até R$ 2.800, nenhum deles fecharia no vermelho."
+        },
+        "variation": {
+          "prompt": "E nos meses bons?",
+          "answer": "O que passa do mês fraco pode ir para a reserva, que cobre os meses ruins."
+        },
+        "whereItAppears": "No planejamento de quem é autônomo, MEI ou recebe comissão."
+      },
       "key": "olitef-realizador-simulado-autoral-v3-q01",
       "family": "avaliacao-reservada-realizador-v3-1",
       "reservedForAssessment": true,
@@ -27,17 +58,48 @@
       "points": 3
     },
     {
-      "prompt": "Uma profissional autônoma emitiu uma nota fiscal hoje, mas o cliente paga em 45 dias. Como registrar o valor no controle de caixa de hoje?",
+      "prompt": "Helena percebeu que fez um Pix para um golpista. O que ela deve fazer primeiro?",
       "options": [
-        "Como limite de crédito sem juros.",
-        "Como desconto sobre os impostos já pagos.",
-        "Como despesa fixa do mês.",
-        "Como valor a receber, separado do saldo disponível.",
-        "Como dinheiro já recebido e pronto para gastar."
+        "Ligar para o número que pediu o Pix.",
+        "Registrar o boletim e só depois falar com o banco.",
+        "Fazer outro Pix para cancelar o primeiro.",
+        "Contestar o Pix no aplicativo do banco.",
+        "Esperar alguns dias para ver se devolvem."
       ],
-      "correctAnswer": "Como valor a receber, separado do saldo disponível.",
-      "explanation": "A emissão documenta a operação. O caixa aumenta quando o dinheiro efetivamente entra.",
+      "correctAnswer": "Contestar o Pix no aplicativo do banco.",
+      "explanation": "O banco abre o pedido de devolução, chamado MED, e tenta bloquear o dinheiro na conta de quem recebeu. Depois, guarde as provas e registre o boletim de ocorrência.",
       "responseType": "choice",
+      "tema": "Pix para um golpista",
+      "missao": 27,
+      "feedbackByChoice": {
+        "Esperar alguns dias para ver se devolvem.": "O golpista costuma tirar o dinheiro depressa. Cada minuto conta.",
+        "Ligar para o número que pediu o Pix.": "Esse número pode ser do golpista. Use o canal do seu banco.",
+        "Fazer outro Pix para cancelar o primeiro.": "Um novo Pix não cancela o anterior. Só aumenta a perda.",
+        "Registrar o boletim e só depois falar com o banco.": "O boletim ajuda, mas pode vir depois. Quem pede o bloqueio do dinheiro é o banco."
+      },
+      "config": {
+        "readingParts": {
+          "know": ["Helena fez um Pix para um golpista."],
+          "asks": "O que fazer em primeiro lugar."
+        }
+      },
+      "solution": {
+        "errorKindByChoice": {
+          "Esperar alguns dias para ver se devolvem.": "relation",
+          "Ligar para o número que pediu o Pix.": "relation",
+          "Fazer outro Pix para cancelar o primeiro.": "relation",
+          "Registrar o boletim e só depois falar com o banco.": "test"
+        },
+        "alternatePath": {
+          "label": "pela urgência",
+          "text": "O dinheiro pode sumir em minutos, então o banco vem primeiro. As provas e o boletim ajudam na análise e vêm logo depois."
+        },
+        "variation": {
+          "prompt": "O dinheiro volta com certeza?",
+          "answer": "Não. Depende da análise e de ainda haver dinheiro para bloquear. Por isso é preciso agir logo."
+        },
+        "whereItAppears": "Quando uma mensagem, uma loja ou um atendente falso leva a pessoa a fazer um Pix."
+      },
       "key": "olitef-realizador-simulado-autoral-v3-q02",
       "family": "avaliacao-reservada-realizador-v3-2",
       "reservedForAssessment": true,
@@ -46,11 +108,51 @@
       "points": 3
     },
     {
-      "prompt": "Uma turma recebeu R$ 800 de inscrições e pagou R$ 115 de sinal. Ainda precisa quitar outros R$ 115 reservados no caixa. Quanto está livre para novas despesas?",
-      "options": ["R$ 230,00", "R$ 570,00", "R$ 800,00", "R$ 685,00", "R$ 115,00"],
-      "correctAnswer": "R$ 570,00",
-      "explanation": "Além dos 115 reais já pagos, outros 115 estão comprometidos. Restam 570 reais livres.",
+      "prompt": "Helena recebe R$ 3.200 líquidos. Paga R$ 1.460 de aluguel e contas e R$ 920 de comida e transporte. Separa R$ 400 para a reserva. Quanto fica livre?",
+      "options": ["R$ 1.740", "R$ 420", "R$ 2.780", "R$ 820", "R$ 1.340"],
+      "correctAnswer": "R$ 420",
+      "explanation": "Tudo o que já tem destino soma 1.460 + 920 + 400 = R$ 2.780. Livres, ficam 3.200 − 2.780 = R$ 420.",
       "responseType": "choice",
+      "tema": "Quanto fica livre no mês",
+      "missao": 43,
+      "feedbackByChoice": {
+        "R$ 820": "Faltou separar os R$ 400 da reserva.",
+        "R$ 1.740": "Você tirou só o aluguel e as contas.",
+        "R$ 1.340": "Faltaram os R$ 920 de comida e transporte.",
+        "R$ 2.780": "R$ 2.780 é tudo o que já tem destino."
+      },
+      "config": {
+        "estimate": {
+          "bands": ["menos de R$ 500", "R$ 500 a R$ 1.500", "mais de R$ 1.500"]
+        },
+        "readingParts": {
+          "know": [
+            "Recebe R$ 3.200 líquidos.",
+            "Aluguel e contas: R$ 1.460.",
+            "Comida e transporte: R$ 920.",
+            "Reserva: R$ 400."
+          ],
+          "asks": "Quanto sobra sem destino."
+        }
+      },
+      "solution": {
+        "errorKindByChoice": {
+          "R$ 820": "cases",
+          "R$ 1.740": "cases",
+          "R$ 1.340": "cases",
+          "R$ 2.780": "question"
+        },
+        "alternatePath": {
+          "label": "passo a passo",
+          "text": "3.200 − 1.460 = 1.740. 1.740 − 920 = 820. 820 − 400 = R$ 420."
+        },
+        "variation": {
+          "prompt": "E se aparecer um conserto de R$ 500?",
+          "answer": "Faltariam R$ 80. A reserva pode cobrir, porque é para isso que ela serve."
+        },
+        "estimateBand": 0,
+        "whereItAppears": "Ao fechar o mês e decidir se cabe uma assinatura ou uma parcela nova."
+      },
       "key": "olitef-realizador-simulado-autoral-v3-q03",
       "family": "avaliacao-reservada-realizador-v3-3",
       "reservedForAssessment": true,
@@ -59,11 +161,46 @@
       "points": 3
     },
     {
-      "prompt": "Um curso custa R$ 160 à vista ou seis mensalidades de R$ 28. Sem outras taxas, qual é o acréscimo percentual total sobre o preço à vista?",
-      "options": ["6%", "10%", "28%", "8%", "5%"],
+      "prompt": "Um curso custa R$ 160 à vista ou 6 parcelas de R$ 28. Quantos por cento o parcelado custa a mais que à vista?",
+      "options": ["17,5%", "4,8%", "105%", "8%", "5%"],
       "correctAnswer": "5%",
-      "explanation": "O total é de 168 reais. Os 8 reais a mais representam 5% de 160 reais.",
+      "explanation": "6 × 28 = R$ 168. São R$ 8 a mais. 8 ÷ 160 = 5%.",
       "responseType": "choice",
+      "tema": "Quanto custa parcelar",
+      "missao": 11,
+      "feedbackByChoice": {
+        "8%": "R$ 8 é a diferença em reais. Falta comparar com R$ 160.",
+        "17,5%": "28 ÷ 160 compara uma parcela só. Some as seis.",
+        "4,8%": "Você comparou os R$ 8 com R$ 168. A base é o preço à vista.",
+        "105%": "105% é o total parcelado comparado com o preço à vista. A pergunta é o que passa de 100%."
+      },
+      "config": {
+        "estimate": {
+          "bands": ["menos de 10%", "10% a 20%", "mais de 20%"]
+        },
+        "readingParts": {
+          "know": ["À vista: R$ 160.", "Parcelado: 6 parcelas de R$ 28."],
+          "asks": "Quantos por cento o parcelado custa a mais."
+        }
+      },
+      "solution": {
+        "errorKindByChoice": {
+          "8%": "test",
+          "17,5%": "relation",
+          "4,8%": "relation",
+          "105%": "question"
+        },
+        "alternatePath": {
+          "label": "pelo total",
+          "text": "168 ÷ 160 = 1,05. O que passa de 1 é o acréscimo: 5%."
+        },
+        "variation": {
+          "prompt": "E com parcelas de R$ 30?",
+          "answer": "O total seria R$ 180: R$ 20 a mais, ou 12,5%."
+        },
+        "estimateBand": 0,
+        "whereItAppears": "Ao escolher entre pagar à vista e parcelar no cartão ou no carnê."
+      },
       "key": "olitef-realizador-simulado-autoral-v3-q04",
       "family": "avaliacao-reservada-realizador-v3-4",
       "reservedForAssessment": true,
@@ -72,11 +209,52 @@
       "points": 3
     },
     {
-      "prompt": "Uma mensalidade subiu de R$ 160 para R$ 200. Qual desconto sobre o novo preço faria a mensalidade voltar ao valor anterior?",
-      "options": ["16%", "25%", "20%", "10%", "40%"],
-      "correctAnswer": "20%",
-      "explanation": "A redução de 40 reais é calculada sobre 200 reais. A base do desconto é o preço novo.",
+      "prompt": "Helena deve R$ 1.200 no cartão, a 12% ao mês, e R$ 900 na loja, a 3% ao mês. Os pagamentos mínimos estão em dia e sobraram R$ 300. Onde usar esse dinheiro para pagar menos juros?",
+      "options": [
+        "Na poupança, para as próximas parcelas.",
+        "Na loja, que tem a dívida menor.",
+        "No cartão, que cobra a taxa maior.",
+        "Em nenhuma, porque os mínimos estão em dia.",
+        "Metade em cada dívida."
+      ],
+      "correctAnswer": "No cartão, que cobra a taxa maior.",
+      "explanation": "R$ 300 a menos no cartão evitam R$ 36 de juros no mês seguinte. Na loja, evitariam R$ 9.",
       "responseType": "choice",
+      "tema": "Qual dívida pagar primeiro",
+      "missao": 37,
+      "feedbackByChoice": {
+        "Na loja, que tem a dívida menor.": "O tamanho da dívida não diz quanto ela cresce. A taxa diz.",
+        "Metade em cada dívida.": "Cada R$ 100 na loja evita R$ 3 de juros. No cartão, evita R$ 12.",
+        "Na poupança, para as próximas parcelas.": "A poupança rende menos de 1% ao mês. A dívida do cartão cresce 12%.",
+        "Em nenhuma, porque os mínimos estão em dia.": "O que fica em aberto continua gerando juros."
+      },
+      "config": {
+        "readingParts": {
+          "know": [
+            "Cartão: R$ 1.200, a 12% ao mês.",
+            "Loja: R$ 900, a 3% ao mês.",
+            "Sobraram R$ 300."
+          ],
+          "asks": "Onde os R$ 300 evitam mais juros."
+        }
+      },
+      "solution": {
+        "errorKindByChoice": {
+          "Na loja, que tem a dívida menor.": "relation",
+          "Metade em cada dívida.": "relation",
+          "Na poupança, para as próximas parcelas.": "relation",
+          "Em nenhuma, porque os mínimos estão em dia.": "relation"
+        },
+        "alternatePath": {
+          "label": "por R$ 100",
+          "text": "R$ 100 no cartão custam R$ 12 por mês. R$ 100 na loja custam R$ 3. Pagar primeiro a mais cara economiza mais."
+        },
+        "variation": {
+          "prompt": "E depois de acabar com a dívida do cartão?",
+          "answer": "O dinheiro que ia para o cartão passa a diminuir a dívida da loja."
+        },
+        "whereItAppears": "Ao sair do vermelho com mais de uma dívida ao mesmo tempo."
+      },
       "key": "olitef-realizador-simulado-autoral-v3-q05",
       "family": "avaliacao-reservada-realizador-v3-5",
       "reservedForAssessment": true,
@@ -85,11 +263,64 @@
       "points": 3
     },
     {
-      "prompt": "Em um contrato de R$ 800, os juros simples são de 2% ao mês por seis meses. Quanto se paga ao final, somando principal e juros, sem outras cobranças?",
-      "options": ["R$ 96,00", "R$ 880,00", "R$ 960,00", "R$ 816,00", "R$ 896,00"],
-      "correctAnswer": "R$ 896,00",
-      "explanation": "Cada mês acrescenta 16 reais. Em seis meses, o total é de 800 mais 96 reais.",
+      "prompt": "Um contrato de R$ 800 cobra juros simples de 2% ao mês. Quanto se paga ao fim de seis meses, somando o valor emprestado e os juros?",
+      "options": ["R$ 96", "R$ 812", "R$ 900,93", "R$ 816", "R$ 896"],
+      "correctAnswer": "R$ 896",
+      "explanation": "2% de R$ 800 são R$ 16 por mês. Em seis meses, R$ 96. 800 + 96 = R$ 896.",
       "responseType": "choice",
+      "tema": "Juros simples",
+      "missao": 9,
+      "feedbackByChoice": {
+        "R$ 96": "R$ 96 são só os juros. Falta somar os R$ 800.",
+        "R$ 816": "Você contou um mês só. São seis.",
+        "R$ 812": "Você somou R$ 12. São 12% de R$ 800, ou R$ 96.",
+        "R$ 900,93": "Essa é a conta dos juros compostos. Nos simples, cada mês cobra os mesmos R$ 16."
+      },
+      "config": {
+        "estimate": {
+          "bands": ["menos de R$ 850", "R$ 850 a R$ 950", "mais de R$ 950"]
+        },
+        "readingParts": {
+          "know": [
+            "Valor emprestado: R$ 800.",
+            "Juros simples de 2% ao mês.",
+            "Prazo: seis meses."
+          ],
+          "asks": "O total a pagar, com os juros."
+        }
+      },
+      "solution": {
+        "errorKindByChoice": {
+          "R$ 96": "question",
+          "R$ 816": "cases",
+          "R$ 812": "test",
+          "R$ 900,93": "relation"
+        },
+        "alternatePath": {
+          "label": "pela taxa total",
+          "text": "6 × 2% = 12%. 800 × 1,12 = R$ 896."
+        },
+        "variation": {
+          "prompt": "E com juros compostos?",
+          "answer": "Seriam cerca de R$ 900,93. Em prazos longos, a diferença cresce."
+        },
+        "estimateBand": 1,
+        "investigate": {
+          "kind": "linear-vs-factor",
+          "label": "meses",
+          "min": 0,
+          "max": 60,
+          "value": 6,
+          "thousands": "dot",
+          "params": {
+            "start": 800,
+            "add": 16,
+            "ratePercent": 2,
+            "names": ["Juros simples", "Juros compostos"]
+          }
+        },
+        "whereItAppears": "Em acordos e em contas atrasadas que cobram juros simples por mês."
+      },
       "key": "olitef-realizador-simulado-autoral-v3-q06",
       "family": "avaliacao-reservada-realizador-v3-6",
       "reservedForAssessment": true,
@@ -98,11 +329,46 @@
       "points": 4
     },
     {
-      "prompt": "Uma reserva de R$ 800 rendeu 5% no primeiro ano e 10% no segundo, sem saques, aportes ou custos. Qual foi o ganho total em reais?",
-      "options": ["R$ 124,00", "R$ 120,00", "R$ 80,00", "R$ 40,00", "R$ 924,00"],
-      "correctAnswer": "R$ 124,00",
-      "explanation": "Depois do primeiro ano há 840 reais. O segundo acrescenta 84 reais. O ganho somado é de 124 reais.",
+      "prompt": "Uma mensalidade subiu de R$ 160 para R$ 200. Que desconto sobre o preço novo traz de volta o valor de antes?",
+      "options": ["20%", "80%", "40%", "25%", "10%"],
+      "correctAnswer": "20%",
+      "explanation": "A diferença é R$ 40. Comparada com o preço novo, 40 ÷ 200 = 20%.",
       "responseType": "choice",
+      "tema": "Desconto que traz o preço de volta",
+      "missao": 8,
+      "feedbackByChoice": {
+        "25%": "25% foi o aumento, calculado sobre R$ 160. O desconto é sobre R$ 200.",
+        "40%": "R$ 40 é a diferença em reais. Falta comparar com R$ 200.",
+        "80%": "80% é a parte que se continua pagando. O desconto é o resto.",
+        "10%": "10% de R$ 200 são R$ 20. O preço iria só a R$ 180."
+      },
+      "config": {
+        "estimate": {
+          "bands": ["menos de 25%", "exatamente 25%", "mais de 25%"]
+        },
+        "readingParts": {
+          "know": ["Antes: R$ 160.", "Agora: R$ 200."],
+          "asks": "O desconto, em porcentagem do preço novo."
+        }
+      },
+      "solution": {
+        "errorKindByChoice": {
+          "25%": "relation",
+          "40%": "test",
+          "80%": "question",
+          "10%": "test"
+        },
+        "alternatePath": {
+          "label": "na calculadora",
+          "text": "160 ÷ 200 = 0,80. Pagar 80% do preço é ter 20% de desconto."
+        },
+        "variation": {
+          "prompt": "E se o preço tivesse dobrado, de R$ 160 para R$ 320?",
+          "answer": "Um desconto de 50% já traria o valor de volta."
+        },
+        "estimateBand": 0,
+        "whereItAppears": "Ao negociar o reajuste da escola, do aluguel ou de um plano."
+      },
       "key": "olitef-realizador-simulado-autoral-v3-q07",
       "family": "avaliacao-reservada-realizador-v3-7",
       "reservedForAssessment": true,
@@ -111,11 +377,52 @@
       "points": 4
     },
     {
-      "prompt": "Uma pessoa recebe R$ 3.200 líquidos no mês. Aluguel e contas somam R$ 1.460, comida e transporte somam R$ 920 e a reserva planejada é de R$ 400. Quanto fica livre depois das três separações?",
-      "options": ["R$ 1.740,00", "R$ 820,00", "R$ 420,00", "R$ 1.340,00", "R$ 400,00"],
-      "correctAnswer": "R$ 420,00",
-      "explanation": "Some 1.460 + 920 + 400 = 2.780. Subtraia do rendimento de 3.200 reais.",
+      "prompt": "Uma aplicação rendeu 8% no ano, já sem impostos e taxas. Os preços subiram 5%. De quanto foi o ganho real?",
+      "options": [
+        "Exatamente 8%.",
+        "Exatamente 3%.",
+        "Cerca de 2,86%.",
+        "Exatamente 13%.",
+        "Cerca de 13,4%."
+      ],
+      "correctAnswer": "Cerca de 2,86%.",
+      "explanation": "1,08 ÷ 1,05 dá cerca de 1,0286. O dinheiro compra perto de 2,86% a mais do que antes.",
       "responseType": "choice",
+      "tema": "Ganho real",
+      "missao": 25,
+      "feedbackByChoice": {
+        "Exatamente 3%.": "Subtrair dá uma ideia, mas o ganho é medido com os preços já mais altos. Dá um pouco menos.",
+        "Exatamente 8%.": "8% é o ganho em reais, antes de olhar os preços.",
+        "Exatamente 13%.": "Você somou as duas altas. A alta dos preços tira parte do ganho.",
+        "Cerca de 13,4%.": "Você multiplicou 1,08 por 1,05. Aqui é preciso dividir."
+      },
+      "config": {
+        "estimate": {
+          "bands": ["menos de 3%", "exatamente 3%", "mais de 3%"]
+        },
+        "readingParts": {
+          "know": ["A aplicação rendeu 8%, já sem descontos.", "Os preços subiram 5%."],
+          "asks": "Quanto o dinheiro passou a comprar a mais."
+        }
+      },
+      "solution": {
+        "errorKindByChoice": {
+          "Exatamente 3%.": "relation",
+          "Exatamente 8%.": "question",
+          "Exatamente 13%.": "relation",
+          "Cerca de 13,4%.": "relation"
+        },
+        "alternatePath": {
+          "label": "com R$ 100",
+          "text": "O saldo vai a R$ 108 e a cesta, a R$ 105. Os R$ 3 que sobram são 3 ÷ 105 de uma cesta, cerca de 2,86%."
+        },
+        "variation": {
+          "prompt": "E se os preços também subissem 8%?",
+          "answer": "O ganho real seria zero."
+        },
+        "estimateBand": 0,
+        "whereItAppears": "Ao ver se a aplicação ou o aumento do salário venceu a inflação."
+      },
       "key": "olitef-realizador-simulado-autoral-v3-q08",
       "family": "avaliacao-reservada-realizador-v3-8",
       "reservedForAssessment": true,
@@ -124,11 +431,50 @@
       "points": 4
     },
     {
-      "prompt": "Uma dívida vence hoje. À vista custa R$ 990. O parcelamento tem entrada de R$ 360 e duas parcelas de R$ 350. Quanto a mais custa parcelar, considerando só esses pagamentos?",
-      "options": ["R$ 700,00", "R$ 70,00", "R$ 10,00", "R$ 360,00", "R$ 60,00"],
-      "correctAnswer": "R$ 70,00",
-      "explanation": "O parcelamento soma 360 + 350 + 350 = 1.060 reais. A diferença é de 70 reais.",
+      "prompt": "Uma reserva de R$ 800 rendeu 5% no primeiro ano e 10% no segundo. Não houve saques nem depósitos. Qual foi o ganho nos dois anos?",
+      "options": ["R$ 924", "R$ 124", "R$ 120", "R$ 40", "R$ 84"],
+      "correctAnswer": "R$ 124",
+      "explanation": "No primeiro ano, 5% de R$ 800 são R$ 40, e o saldo vai a R$ 840. No segundo, 10% de R$ 840 são R$ 84. O ganho é 40 + 84 = R$ 124.",
       "responseType": "choice",
+      "tema": "Juros sobre juros",
+      "missao": 10,
+      "feedbackByChoice": {
+        "R$ 120": "Os 10% do segundo ano valem sobre R$ 840, não sobre R$ 800.",
+        "R$ 84": "R$ 84 é só o ganho do segundo ano.",
+        "R$ 40": "R$ 40 é só o ganho do primeiro ano.",
+        "R$ 924": "R$ 924 é o saldo final. Falta tirar os R$ 800 do começo."
+      },
+      "config": {
+        "estimate": {
+          "bands": ["menos de R$ 100", "R$ 100 a R$ 150", "mais de R$ 150"]
+        },
+        "readingParts": {
+          "know": [
+            "A reserva começou com R$ 800.",
+            "Rendeu 5% no primeiro ano.",
+            "Rendeu 10% no segundo."
+          ],
+          "asks": "O ganho dos dois anos juntos, em reais."
+        }
+      },
+      "solution": {
+        "errorKindByChoice": {
+          "R$ 120": "relation",
+          "R$ 84": "cases",
+          "R$ 40": "cases",
+          "R$ 924": "question"
+        },
+        "alternatePath": {
+          "label": "na calculadora",
+          "text": "800 × 1,05 × 1,10 = 924. 924 − 800 = R$ 124."
+        },
+        "variation": {
+          "prompt": "E se os 10% viessem no primeiro ano e os 5% no segundo?",
+          "answer": "O ganho seria o mesmo: 800 × 1,10 × 1,05 = 924."
+        },
+        "estimateBand": 1,
+        "whereItAppears": "Ao acompanhar uma aplicação que teve taxas diferentes a cada ano."
+      },
       "key": "olitef-realizador-simulado-autoral-v3-q09",
       "family": "avaliacao-reservada-realizador-v3-9",
       "reservedForAssessment": true,
@@ -137,11 +483,50 @@
       "points": 5
     },
     {
-      "prompt": "No planejamento de um curso profissional. Uma aplicação rende 25% em um período, sem custos. Quanto é preciso aplicar hoje para chegar a 1000 reais no fim desse período?",
-      "options": ["R$ 800,00", "R$ 200,00", "R$ 1.000,00", "R$ 1.200,00", "R$ 600,00"],
-      "correctAnswer": "R$ 800,00",
-      "explanation": "Divida R$ 1.000,00 pelo fator correspondente a 100% + 25%.",
+      "prompt": "Para pagar um curso, Júlio quer ter R$ 2.420 daqui a dois anos. A aplicação rende 10% ao ano, sem custos. Quanto ele precisa aplicar hoje?",
+      "options": ["R$ 2.000", "R$ 2.017", "R$ 2.200", "R$ 2.420", "R$ 1.936"],
+      "correctAnswer": "R$ 2.000",
+      "explanation": "2.420 ÷ 1,10 = 2.200, o valor daqui a um ano. 2.200 ÷ 1,10 = R$ 2.000, o valor de hoje.",
       "responseType": "choice",
+      "tema": "Quanto aplicar hoje",
+      "missao": 26,
+      "feedbackByChoice": {
+        "R$ 2.200": "Você descontou um ano só. São dois.",
+        "R$ 1.936": "Você tirou 20% de R$ 2.420. O caminho é dividir por 1,10 duas vezes.",
+        "R$ 2.017": "Você dividiu por 1,20, somando as taxas. Em dois anos, o crescimento é de 1,10 × 1,10 = 1,21.",
+        "R$ 2.420": "Esse é o valor do futuro. Aplicando tudo isso hoje, ele teria mais do que precisa."
+      },
+      "config": {
+        "estimate": {
+          "bands": ["menos de R$ 1.900", "R$ 1.900 a R$ 2.150", "mais de R$ 2.150"]
+        },
+        "readingParts": {
+          "know": [
+            "Meta: R$ 2.420.",
+            "Prazo: dois anos.",
+            "A aplicação rende 10% ao ano, sem custos."
+          ],
+          "asks": "O valor a aplicar hoje, de uma vez."
+        }
+      },
+      "solution": {
+        "errorKindByChoice": {
+          "R$ 2.200": "cases",
+          "R$ 1.936": "relation",
+          "R$ 2.017": "relation",
+          "R$ 2.420": "question"
+        },
+        "alternatePath": {
+          "label": "conferindo de volta",
+          "text": "R$ 2.000 rendem R$ 200 no primeiro ano. R$ 2.200 rendem R$ 220 no segundo. Total: R$ 2.420."
+        },
+        "variation": {
+          "prompt": "E se a aplicação rendesse 8% ao ano?",
+          "answer": "2.420 ÷ 1,1664 dá cerca de R$ 2.075. Com taxa menor, é preciso aplicar mais."
+        },
+        "estimateBand": 1,
+        "whereItAppears": "Ao planejar um curso, uma viagem ou a entrada de um carro com data marcada."
+      },
       "key": "olitef-realizador-simulado-autoral-v3-q10",
       "family": "avaliacao-reservada-realizador-v3-10",
       "reservedForAssessment": true,
@@ -150,17 +535,48 @@
       "points": 5
     },
     {
-      "prompt": "Uma aplicação acompanha 100% do CDI e cobra uma tarifa fixa mensal. Com o mesmo prazo e taxa, em qual saldo a mesma tarifa consome maior proporção do capital?",
+      "prompt": "A meta da Selic caiu de 9% para 8% ao ano. O que muda para um depósito novo na poupança?",
       "options": [
-        "No maior saldo aplicado.",
-        "Só no saldo de prazo maior que um ano.",
-        "No menor saldo aplicado.",
-        "Só no saldo que superar o CDI.",
-        "Nos dois na mesma proporção."
+        "Continua em 0,5% ao mês, mais a TR.",
+        "Deixa de render até a meta subir.",
+        "Passa a render 70% da meta, mais a TR.",
+        "Passa a render 70% da meta, sem a TR.",
+        "Passa a render 8% ao ano."
       ],
-      "correctAnswer": "No menor saldo aplicado.",
-      "explanation": "Dividir a mesma tarifa por uma base menor resulta em um percentual maior.",
+      "correctAnswer": "Passa a render 70% da meta, mais a TR.",
+      "explanation": "O limite é 8,5% ao ano. Com a meta até esse valor, o depósito novo rende 70% dela, mais a TR, uma taxa do Banco Central.",
       "responseType": "choice",
+      "tema": "A regra da poupança",
+      "missao": 41,
+      "feedbackByChoice": {
+        "Continua em 0,5% ao mês, mais a TR.": "Essa regra vale com a meta acima de 8,5% ao ano. Agora ela está em 8%.",
+        "Passa a render 8% ao ano.": "A poupança paga só uma parte da meta.",
+        "Passa a render 70% da meta, sem a TR.": "A TR entra nas duas regras.",
+        "Deixa de render até a meta subir.": "A poupança rende com qualquer meta. O que muda é a regra."
+      },
+      "config": {
+        "readingParts": {
+          "know": ["A meta era 9% ao ano.", "Agora é 8% ao ano."],
+          "asks": "A regra que vale para um depósito novo."
+        }
+      },
+      "solution": {
+        "errorKindByChoice": {
+          "Continua em 0,5% ao mês, mais a TR.": "test",
+          "Passa a render 8% ao ano.": "relation",
+          "Passa a render 70% da meta, sem a TR.": "relation",
+          "Deixa de render até a meta subir.": "relation"
+        },
+        "alternatePath": {
+          "label": "com números",
+          "text": "70% de 8% são 5,6% ao ano, mais a TR. Antes, eram 0,5% ao mês, mais a TR."
+        },
+        "variation": {
+          "prompt": "E se a meta parasse em 8,5%?",
+          "answer": "Já valeria a regra dos 70%. O limite entra nela."
+        },
+        "whereItAppears": "Ao comparar a poupança com um CDB ou com o Tesouro quando a Selic muda."
+      },
       "key": "olitef-realizador-simulado-autoral-v3-q11",
       "family": "avaliacao-reservada-realizador-v3-11",
       "reservedForAssessment": true,
@@ -169,17 +585,52 @@
       "points": 3
     },
     {
-      "prompt": "Uma pessoa precisa ter dinheiro disponível para uma manutenção urgente. A primeira aplicação libera em dia útil e a segunda tem carência de seis meses. Qual informação é decisiva antes de considerar retorno?",
+      "prompt": "Duas pessoas têm a mesma aplicação, com a mesma taxa e a mesma tarifa de R$ 10 por mês. Uma tem R$ 1.000 e a outra, R$ 10.000. Para quem a tarifa pesa mais?",
       "options": [
-        "Se o anúncio menciona “reserva” em alguma parte.",
-        "Se o nome da segunda aplicação parece mais seguro.",
-        "Quando o dinheiro pode cair na conta em relação à data da manutenção.",
-        "Se a aplicação cobra uma taxa mensal.",
-        "Se o investimento de seis meses é anunciado com taxa maior."
+        "Para nenhuma, porque a taxa é a mesma.",
+        "Para quem tem R$ 10.000.",
+        "Para quem tem R$ 1.000.",
+        "Só dá para saber no vencimento.",
+        "Igual para as duas, porque a tarifa é a mesma."
       ],
-      "correctAnswer": "Quando o dinheiro pode cair na conta em relação à data da manutenção.",
-      "explanation": "O recurso precisa estar disponível quando a despesa vence. A data de resgate é uma condição diferente da taxa.",
+      "correctAnswer": "Para quem tem R$ 1.000.",
+      "explanation": "R$ 10 são 1% de R$ 1.000 e só 0,1% de R$ 10.000. Quanto menor o saldo, mais a tarifa leva do ganho.",
       "responseType": "choice",
+      "tema": "O peso da tarifa",
+      "missao": 25,
+      "feedbackByChoice": {
+        "Para quem tem R$ 10.000.": "R$ 10 são uma parte muito pequena de R$ 10.000: só 0,1%.",
+        "Igual para as duas, porque a tarifa é a mesma.": "O valor é igual, mas a parte do saldo é diferente: 1% e 0,1%.",
+        "Para nenhuma, porque a taxa é a mesma.": "A taxa igual não apaga a tarifa. Ela sai do saldo todo mês.",
+        "Só dá para saber no vencimento.": "Os dados já bastam: compare R$ 10 com cada saldo."
+      },
+      "config": {
+        "readingParts": {
+          "know": [
+            "A taxa e a tarifa são iguais.",
+            "A tarifa é de R$ 10 por mês.",
+            "Os saldos são R$ 1.000 e R$ 10.000."
+          ],
+          "asks": "Em qual saldo a tarifa leva a maior parte."
+        }
+      },
+      "solution": {
+        "errorKindByChoice": {
+          "Para quem tem R$ 10.000.": "relation",
+          "Igual para as duas, porque a tarifa é a mesma.": "relation",
+          "Para nenhuma, porque a taxa é a mesma.": "relation",
+          "Só dá para saber no vencimento.": "test"
+        },
+        "alternatePath": {
+          "label": "pelo rendimento",
+          "text": "Com taxa de 1% ao mês, R$ 1.000 rendem R$ 10, e a tarifa leva tudo. R$ 10.000 rendem R$ 100, e sobram R$ 90."
+        },
+        "variation": {
+          "prompt": "E sem a tarifa?",
+          "answer": "As duas renderiam a mesma porcentagem."
+        },
+        "whereItAppears": "Ao escolher uma conta ou uma aplicação que cobra um valor fixo por mês."
+      },
       "key": "olitef-realizador-simulado-autoral-v3-q12",
       "family": "avaliacao-reservada-realizador-v3-12",
       "reservedForAssessment": true,
@@ -188,17 +639,42 @@
       "points": 3
     },
     {
-      "prompt": "Uma pessoa tem o salário e quase toda a carteira ligados à mesma empresa. Qual cenário afeta as duas fontes ao mesmo tempo?",
-      "options": [
-        "Uma troca de banco para receber o salário.",
-        "Uma crise na empresa que reduza empregos e o valor das ações.",
-        "A atualização do aplicativo da corretora.",
-        "Uma mudança na data de emissão do extrato.",
-        "O desdobramento das ações sem mudança de valor total."
-      ],
-      "correctAnswer": "Uma crise na empresa que reduza empregos e o valor das ações.",
-      "explanation": "Uma dificuldade no empregador pode atingir renda do trabalho e patrimônio ao mesmo tempo.",
+      "prompt": "Qual órgão fiscaliza o fundo de pensão dos funcionários de uma empresa?",
+      "options": ["Susep.", "Previc.", "Banco Central.", "FGC.", "CVM."],
+      "correctAnswer": "Previc.",
+      "explanation": "Fundo de pensão é um plano fechado, só para um grupo de trabalhadores. Quem fiscaliza a previdência fechada é a Previc.",
       "responseType": "choice",
+      "tema": "Quem fiscaliza",
+      "missao": 29,
+      "feedbackByChoice": {
+        "Susep.": "A Susep cuida dos seguros e dos planos abertos, vendidos a qualquer pessoa.",
+        "CVM.": "A CVM cuida das ações, dos fundos de investimento e de outros papéis.",
+        "Banco Central.": "O Banco Central cuida dos bancos e das financeiras.",
+        "FGC.": "O FGC não fiscaliza. Ele devolve depósitos cobertos quando um banco quebra."
+      },
+      "config": {
+        "readingParts": {
+          "know": ["O fundo é só para os funcionários da empresa."],
+          "asks": "O órgão que fiscaliza esse tipo de plano."
+        }
+      },
+      "solution": {
+        "errorKindByChoice": {
+          "Susep.": "relation",
+          "CVM.": "relation",
+          "Banco Central.": "relation",
+          "FGC.": "relation"
+        },
+        "alternatePath": {
+          "label": "por eliminação",
+          "text": "Seguros e planos abertos, Susep. Ações e fundos de investimento, CVM. Bancos, Banco Central. Sobra a previdência fechada, com a Previc."
+        },
+        "variation": {
+          "prompt": "E um PGBL que o banco vende a qualquer cliente?",
+          "answer": "É um plano aberto. Quem fiscaliza é a Susep."
+        },
+        "whereItAppears": "Quando o desconto do fundo de pensão ou o extrato do plano parece errado."
+      },
       "key": "olitef-realizador-simulado-autoral-v3-q13",
       "family": "avaliacao-reservada-realizador-v3-13",
       "reservedForAssessment": true,
@@ -207,17 +683,45 @@
       "points": 3
     },
     {
-      "prompt": "Um CDB do mesmo emissor foi comprado por duas corretoras. Para avaliar o limite ordinário do FGC por pessoa e conglomerado, o que muda ao usar duas corretoras?",
-      "options": [
-        "Os créditos do mesmo emissor continuam somados para esse limite.",
-        "A segunda corretora cria um segundo limite para o emissor.",
-        "Toda a cobertura é perdida por haver duas compras.",
-        "O limite passa a ser definido pelo prazo dos títulos.",
-        "Apenas a compra de maior valor é considerada."
-      ],
-      "correctAnswer": "Os créditos do mesmo emissor continuam somados para esse limite.",
-      "explanation": "O canal de distribuição não muda o emissor. A apuração leva em conta o conglomerado e as regras vigentes de cobertura.",
+      "prompt": "Júlio comprou CDBs do mesmo banco por duas corretoras: R$ 150 mil em cada uma. Se o banco quebrar, quanto o FGC cobre, no máximo?",
+      "options": ["R$ 250 mil", "R$ 300 mil", "R$ 50 mil", "R$ 500 mil", "R$ 150 mil"],
+      "correctAnswer": "R$ 250 mil",
+      "explanation": "O banco que emitiu é o mesmo. A soma é R$ 300 mil, e o limite é R$ 250 mil por pessoa em cada grupo de bancos. R$ 50 mil ficam fora.",
       "responseType": "choice",
+      "tema": "Limite do FGC",
+      "missao": 22,
+      "feedbackByChoice": {
+        "R$ 300 mil": "A corretora só vende. O limite vale para o banco que emitiu os CDBs.",
+        "R$ 150 mil": "As duas compras contam, até completar R$ 250 mil.",
+        "R$ 500 mil": "Duas corretoras não criam dois limites. O banco é um só.",
+        "R$ 50 mil": "R$ 50 mil é o que fica sem cobertura."
+      },
+      "config": {
+        "readingParts": {
+          "know": [
+            "Os CDBs são do mesmo banco.",
+            "Foram R$ 150 mil por corretora, em duas corretoras."
+          ],
+          "asks": "O máximo que o FGC cobre."
+        }
+      },
+      "solution": {
+        "errorKindByChoice": {
+          "R$ 300 mil": "relation",
+          "R$ 150 mil": "cases",
+          "R$ 500 mil": "relation",
+          "R$ 50 mil": "question"
+        },
+        "alternatePath": {
+          "label": "por quem deve",
+          "text": "Pergunte quem deve o dinheiro. É o mesmo banco, nas duas compras. Por isso elas se somam."
+        },
+        "variation": {
+          "prompt": "E se metade fosse de um banco de outro grupo?",
+          "answer": "Os R$ 300 mil ficariam cobertos: R$ 150 mil em cada grupo."
+        },
+        "whereItAppears": "Ao comprar CDBs de bancos menores pelo aplicativo de uma corretora."
+      },
       "key": "olitef-realizador-simulado-autoral-v3-q14",
       "family": "avaliacao-reservada-realizador-v3-14",
       "reservedForAssessment": true,
@@ -226,17 +730,48 @@
       "points": 4
     },
     {
-      "prompt": "Um título prefixado paga um único valor fixo daqui a três anos. Se a taxa exigida pelo mercado subir, sem mudança nos fluxos ou no risco, o que ocorre com o preço de venda hoje?",
+      "prompt": "Helena quer guardar a reserva de emergência. O dinheiro pode ser preciso em qualquer dia, até no fim de semana. Qual opção combina mais com isso?",
       "options": [
-        "Cai para oferecer ao novo comprador uma taxa maior.",
-        "Fica igual ao valor a receber no vencimento.",
-        "Sobe na mesma proporção da taxa.",
-        "Passa a acompanhar diariamente a inflação.",
-        "Dobra porque o prazo é superior a um ano."
+        "Tesouro Reserva, com resgate todos os dias.",
+        "Fundo com resgate em 30 dias.",
+        "LCI com prazo mínimo de 6 meses.",
+        "CDB de 120% do CDI que só paga em dois anos.",
+        "Tesouro IPCA+ com vencimento em 2045."
       ],
-      "correctAnswer": "Cai para oferecer ao novo comprador uma taxa maior.",
-      "explanation": "Para o mesmo pagamento futuro, descontar por uma taxa maior reduz o valor presente.",
+      "correctAnswer": "Tesouro Reserva, com resgate todos os dias.",
+      "explanation": "A reserva precisa estar à mão e não perder valor no resgate. O Tesouro Reserva pode ser resgatado todos os dias, com uma pausa só entre 0 h e 1 h.",
       "responseType": "choice",
+      "tema": "Onde deixar a reserva",
+      "missao": 34,
+      "feedbackByChoice": {
+        "LCI com prazo mínimo de 6 meses.": "Durante os 6 meses, o dinheiro fica preso.",
+        "Fundo com resgate em 30 dias.": "O dinheiro só chegaria um mês depois do pedido.",
+        "CDB de 120% do CDI que só paga em dois anos.": "A taxa é maior, mas o dinheiro só volta em dois anos.",
+        "Tesouro IPCA+ com vencimento em 2045.": "O preço de venda dele muda todo dia. Vender antes pode dar perda."
+      },
+      "config": {
+        "readingParts": {
+          "know": ["É uma reserva de emergência.", "O dinheiro pode ser preciso em qualquer dia."],
+          "asks": "A opção que devolve o dinheiro quando for preciso."
+        }
+      },
+      "solution": {
+        "errorKindByChoice": {
+          "LCI com prazo mínimo de 6 meses.": "relation",
+          "Fundo com resgate em 30 dias.": "test",
+          "CDB de 120% do CDI que só paga em dois anos.": "relation",
+          "Tesouro IPCA+ com vencimento em 2045.": "relation"
+        },
+        "alternatePath": {
+          "label": "por eliminação",
+          "text": "A LCI, o fundo e o CDB demoram a devolver o dinheiro. O IPCA+ pode valer menos no dia da venda. Sobra o Tesouro Reserva."
+        },
+        "variation": {
+          "prompt": "E o dinheiro da aposentadoria, daqui a 20 anos?",
+          "answer": "Aí o prazo longo não atrapalha. O Tesouro IPCA+ ou o RendA+ podem servir."
+        },
+        "whereItAppears": "Ao decidir onde deixar o dinheiro do conserto, do remédio ou do mês sem trabalho."
+      },
       "key": "olitef-realizador-simulado-autoral-v3-q15",
       "family": "avaliacao-reservada-realizador-v3-15",
       "reservedForAssessment": true,
@@ -245,17 +780,52 @@
       "points": 4
     },
     {
-      "prompt": "Uma profissional paga aluguel no dia 5 e recebe no dia 20. O total mensal recebido supera as despesas, mas o saldo inicial é zero. O que o fluxo por data revela?",
+      "prompt": "Júlio vai aplicar R$ 10.000 por 400 dias. Um CDB rende 12% no período e paga 17,5% de imposto sobre o ganho. Uma LCI rende 10%, sem imposto. Qual deixa mais dinheiro?",
       "options": [
-        "Um crédito já disponível no dia 5.",
-        "Um saldo positivo em todos os dias do mês.",
-        "Uma perda anual inevitável.",
-        "Uma falta de caixa antes da entrada do dia 20.",
-        "Uma redução automática do aluguel."
+        "A LCI, com R$ 1.760 a mais.",
+        "O CDB, com R$ 200 a mais.",
+        "As duas deixam o mesmo.",
+        "A LCI, com R$ 10 a mais.",
+        "O CDB, com R$ 210 a mais."
       ],
-      "correctAnswer": "Uma falta de caixa antes da entrada do dia 20.",
-      "explanation": "O total mensal pode ser positivo mesmo com falta de dinheiro na data de um compromisso.",
+      "correctAnswer": "A LCI, com R$ 10 a mais.",
+      "explanation": "O CDB rende R$ 1.200 e paga R$ 210 de imposto: ficam R$ 990. A LCI rende R$ 1.000, sem imposto. A diferença é R$ 10.",
       "responseType": "choice",
+      "tema": "Aplicação com e sem imposto",
+      "missao": 35,
+      "feedbackByChoice": {
+        "O CDB, com R$ 200 a mais.": "Faltou o imposto: 17,5% de R$ 1.200 são R$ 210.",
+        "O CDB, com R$ 210 a mais.": "R$ 210 é o imposto do CDB, não a diferença entre os dois.",
+        "A LCI, com R$ 1.760 a mais.": "Você cobrou o imposto sobre os R$ 11.200. Ele vale só para o ganho.",
+        "As duas deixam o mesmo.": "O CDB deixa R$ 990 de ganho e a LCI, R$ 1.000."
+      },
+      "config": {
+        "readingParts": {
+          "know": [
+            "São R$ 10.000 por 400 dias.",
+            "CDB: 12%, com 17,5% de imposto sobre o ganho.",
+            "LCI: 10%, sem imposto."
+          ],
+          "asks": "Qual deixa mais, e quanto a mais."
+        }
+      },
+      "solution": {
+        "errorKindByChoice": {
+          "O CDB, com R$ 200 a mais.": "test",
+          "O CDB, com R$ 210 a mais.": "question",
+          "A LCI, com R$ 1.760 a mais.": "relation",
+          "As duas deixam o mesmo.": "test"
+        },
+        "alternatePath": {
+          "label": "por porcentagem",
+          "text": "Do ganho do CDB ficam 82,5%: 12% × 0,825 = 9,9%. A LCI rende 10%."
+        },
+        "variation": {
+          "prompt": "E se o CDB rendesse 13%?",
+          "answer": "13% × 0,825 = 10,725%. O CDB deixaria R$ 1.072,50, mais que a LCI."
+        },
+        "whereItAppears": "Ao comparar uma aplicação isenta com outra que paga imposto de renda."
+      },
       "key": "olitef-realizador-simulado-autoral-v3-q16",
       "family": "avaliacao-reservada-realizador-v3-16",
       "reservedForAssessment": true,
@@ -264,11 +834,52 @@
       "points": 4
     },
     {
-      "prompt": "Uma aplicação rendeu R$ 300 antes dos descontos. Só houve retenção de 20% sobre o rendimento. Quanto desse ganho ficou com a pessoa?",
-      "options": ["R$ 360,00", "R$ 300,00", "R$ 60,00", "R$ 280,00", "R$ 240,00"],
-      "correctAnswer": "R$ 240,00",
-      "explanation": "Vinte por cento de 300 são 60 reais. Subtraindo os 60 retidos, sobram 240 reais.",
+      "prompt": "Helena tem um Tesouro IPCA+ que vence em 2035 e precisa vender agora. Desde a compra, a taxa dos títulos novos iguais subiu muito. O que deve acontecer com o preço de venda?",
+      "options": [
+        "Subir, porque o título repõe a inflação.",
+        "Ficar igual ao valor pago na compra.",
+        "Subir junto com a taxa dos títulos novos.",
+        "Ficar igual ao valor do vencimento.",
+        "Cair, e ela pode receber menos do que pagou."
+      ],
+      "correctAnswer": "Cair, e ela pode receber menos do que pagou.",
+      "explanation": "Quem compra hoje pode escolher um título novo, que paga mais. Para o antigo competir, o preço dele precisa cair.",
       "responseType": "choice",
+      "tema": "Vender o Tesouro antes do prazo",
+      "missao": 32,
+      "feedbackByChoice": {
+        "Subir junto com a taxa dos títulos novos.": "É o contrário. Com títulos novos pagando mais, o antigo só vende se ficar mais barato.",
+        "Ficar igual ao valor pago na compra.": "O preço muda todo dia, conforme a taxa dos títulos novos.",
+        "Ficar igual ao valor do vencimento.": "O valor do vencimento só é pago em 2035.",
+        "Subir, porque o título repõe a inflação.": "Repor a inflação é a regra para quem fica até o fim. Na venda, conta o preço do dia."
+      },
+      "config": {
+        "readingParts": {
+          "know": [
+            "O título vence em 2035.",
+            "Helena precisa vender agora.",
+            "A taxa dos títulos novos subiu muito."
+          ],
+          "asks": "Para que lado vai o preço de venda."
+        }
+      },
+      "solution": {
+        "errorKindByChoice": {
+          "Subir junto com a taxa dos títulos novos.": "relation",
+          "Ficar igual ao valor pago na compra.": "relation",
+          "Ficar igual ao valor do vencimento.": "question",
+          "Subir, porque o título repõe a inflação.": "relation"
+        },
+        "alternatePath": {
+          "label": "com números simples",
+          "text": "Um título paga R$ 1.100 em um ano. Com taxa de 10%, ele vale R$ 1.000 hoje. Se a taxa vai a 12%, vale cerca de R$ 982."
+        },
+        "variation": {
+          "prompt": "E se ela esperar até 2035?",
+          "answer": "Recebe a inflação do período mais a taxa combinada na compra."
+        },
+        "whereItAppears": "Ao precisar do dinheiro do Tesouro antes do vencimento."
+      },
       "key": "olitef-realizador-simulado-autoral-v3-q17",
       "family": "avaliacao-reservada-realizador-v3-17",
       "reservedForAssessment": true,
@@ -277,17 +888,48 @@
       "points": 5
     },
     {
-      "prompt": "Para pagar uma despesa urgente, uma pessoa vende por R$ 940 um título comprado por R$ 1.000. Sem outros pagamentos, custos ou impostos, qual foi o resultado realizado?",
+      "prompt": "Júlio quer uma renda extra todo mês, de 2045 a 2064, para completar a aposentadoria. Qual título do Tesouro combina com isso?",
       "options": [
-        "Um ganho de R$ 940.",
-        "Uma perda de R$ 940.",
-        "Resultado zero por ser renda fixa.",
-        "Um ganho de R$ 60.",
-        "Uma perda de R$ 60."
+        "O IPCA+ que vence em 2045.",
+        "O Tesouro Selic, porque rende todo dia.",
+        "O RendA+ que começa a pagar em 2064.",
+        "O Educa+ que começa a pagar em 2045.",
+        "O RendA+ que começa a pagar em 2045."
       ],
-      "correctAnswer": "Uma perda de R$ 60.",
-      "explanation": "O preço de saída foi 60 reais menor que o de entrada. A venda antecipada realizou a perda.",
+      "correctAnswer": "O RendA+ que começa a pagar em 2045.",
+      "explanation": "O RendA+ paga 240 parcelas mensais, que são 20 anos, corrigidas pela inflação. Começando em 2045, ele vai até 2064.",
       "responseType": "choice",
+      "tema": "Renda na aposentadoria",
+      "missao": 33,
+      "feedbackByChoice": {
+        "O Educa+ que começa a pagar em 2045.": "O Educa+ paga por 5 anos. A renda acabaria em 2049.",
+        "O IPCA+ que vence em 2045.": "Ele paga tudo de uma vez em 2045, sem parcelas mensais.",
+        "O RendA+ que começa a pagar em 2064.": "A renda só começaria no último ano que ele planejou.",
+        "O Tesouro Selic, porque rende todo dia.": "Render todo dia não é pagar todo mês. O Tesouro Selic não tem parcelas mensais."
+      },
+      "config": {
+        "readingParts": {
+          "know": ["A renda é mensal.", "Vai de 2045 a 2064."],
+          "asks": "O título que paga todo mês nesse período."
+        }
+      },
+      "solution": {
+        "errorKindByChoice": {
+          "O Educa+ que começa a pagar em 2045.": "cases",
+          "O IPCA+ que vence em 2045.": "relation",
+          "O RendA+ que começa a pagar em 2064.": "test",
+          "O Tesouro Selic, porque rende todo dia.": "relation"
+        },
+        "alternatePath": {
+          "label": "pelas datas",
+          "text": "De 2045 a 2064 são 20 anos. 20 × 12 = 240 parcelas. Só o RendA+ paga por esse tempo."
+        },
+        "variation": {
+          "prompt": "Esse título substitui o INSS?",
+          "answer": "Não. Ele é um complemento, que a pessoa junta por conta própria."
+        },
+        "whereItAppears": "Ao planejar quanto falta para a aposentadoria além do INSS."
+      },
       "key": "olitef-realizador-simulado-autoral-v3-q18",
       "family": "avaliacao-reservada-realizador-v3-18",
       "reservedForAssessment": true,
@@ -296,11 +938,50 @@
       "points": 5
     },
     {
-      "prompt": "Uma carteira tem metade do valor em uma ação e a outra metade em dinheiro parado. A ação cai 10% e o dinheiro permanece igual. Sem outros movimentos, quanto a carteira perde em percentual?",
+      "prompt": "Metade do dinheiro de Helena está em ações de uma empresa e metade em uma conta sem rendimento. As ações caem 10%. Quanto ela perde do total?",
       "options": ["10%", "20%", "50%", "5%", "0%"],
       "correctAnswer": "5%",
-      "explanation": "A queda atingiu metade da carteira. Dez por cento de metade do patrimônio correspondem a cinco por cento do total.",
+      "explanation": "A queda pegou metade do dinheiro. Metade de 10% são 5% do total.",
       "responseType": "choice",
+      "tema": "Quanto a queda pesa na carteira",
+      "missao": 48,
+      "feedbackByChoice": {
+        "10%": "10% é a queda das ações. Só metade do dinheiro está nelas.",
+        "20%": "Você dobrou a queda. Só metade do dinheiro caiu, então o total perde metade de 10%.",
+        "50%": "50% é a parte que está em ações, não a perda.",
+        "0%": "A parte da conta não compensa a queda. Ela só fica igual."
+      },
+      "config": {
+        "estimate": {
+          "bands": ["menos de 10%", "exatamente 10%", "mais de 10%"]
+        },
+        "readingParts": {
+          "know": [
+            "Metade está em ações.",
+            "Metade está em uma conta sem rendimento.",
+            "As ações caíram 10%."
+          ],
+          "asks": "A perda, em porcentagem do total."
+        }
+      },
+      "solution": {
+        "errorKindByChoice": {
+          "10%": "test",
+          "20%": "relation",
+          "50%": "question",
+          "0%": "relation"
+        },
+        "alternatePath": {
+          "label": "com R$ 1.000",
+          "text": "Os R$ 500 em ações caem para R$ 450. Os outros R$ 500 não mudam. O total vai a R$ 950: perda de 5%."
+        },
+        "variation": {
+          "prompt": "E se os R$ 500 em ações estivessem divididos entre cinco empresas, e só uma caísse 10%?",
+          "answer": "A perda seria de R$ 10, ou 1% do total. Dividir assim se chama diversificar."
+        },
+        "estimateBand": 0,
+        "whereItAppears": "Ao ver quanto uma queda da bolsa pesa em tudo o que a pessoa guardou."
+      },
       "key": "olitef-realizador-simulado-autoral-v3-q19",
       "family": "avaliacao-reservada-realizador-v3-19",
       "reservedForAssessment": true,
@@ -309,17 +990,48 @@
       "points": 3
     },
     {
-      "prompt": "Uma ação comprada por R$ 40 foi vendida por R$ 38 após pagar R$ 3 em dividendos. Sem custos ou impostos, qual foi o resultado total por ação?",
+      "prompt": "Uma ação foi comprada por R$ 40 e vendida por R$ 38. No período, ela pagou R$ 3 em dividendos. Sem custos ou impostos, qual foi o resultado?",
       "options": [
-        "Perda de R$ 5.",
+        "Ganho de R$ 3.",
         "Ganho de R$ 1.",
         "Perda de R$ 2.",
-        "Ganho de R$ 3.",
+        "Perda de R$ 5.",
         "Resultado zero."
       ],
       "correctAnswer": "Ganho de R$ 1.",
-      "explanation": "A venda e os dividendos somam 41 reais. O custo de compra foi de 40 reais.",
+      "explanation": "Entraram 38 + 3 = R$ 41. A compra custou R$ 40. O ganho é R$ 1.",
       "responseType": "choice",
+      "tema": "Resultado de uma ação",
+      "missao": 40,
+      "feedbackByChoice": {
+        "Perda de R$ 2.": "Essa é só a queda do preço. Faltaram os dividendos.",
+        "Perda de R$ 5.": "Você tirou os dividendos. Eles são dinheiro que entrou.",
+        "Ganho de R$ 3.": "R$ 3 são só os dividendos. Faltou a queda do preço.",
+        "Resultado zero.": "Os R$ 3 cobrem a queda de R$ 2, e ainda sobra dinheiro."
+      },
+      "config": {
+        "readingParts": {
+          "know": ["Compra: R$ 40.", "Venda: R$ 38.", "Dividendos: R$ 3."],
+          "asks": "O resultado, juntando tudo."
+        }
+      },
+      "solution": {
+        "errorKindByChoice": {
+          "Perda de R$ 2.": "cases",
+          "Perda de R$ 5.": "relation",
+          "Ganho de R$ 3.": "cases",
+          "Resultado zero.": "test"
+        },
+        "alternatePath": {
+          "label": "por partes",
+          "text": "Na venda, ela perdeu 40 − 38 = R$ 2. Os dividendos trouxeram R$ 3. Sobra R$ 1."
+        },
+        "variation": {
+          "prompt": "E se os dividendos fossem de R$ 2?",
+          "answer": "O resultado seria zero: 38 + 2 = 40."
+        },
+        "whereItAppears": "Ao fazer as contas de uma ação que caiu, mas pagou dividendos."
+      },
       "key": "olitef-realizador-simulado-autoral-v3-q20",
       "family": "avaliacao-reservada-realizador-v3-20",
       "reservedForAssessment": true,

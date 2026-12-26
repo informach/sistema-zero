@@ -11,11 +11,11 @@ Fica embaixo de todo jogo, com os mesmos três botões nos mesmos lugares.
 
 - **Partes:** Dica e Recomeçar à esquerda, Conferir à direita.
 - **Texto:** Dica, Recomeçar, Conferir. Depois do acerto, "Próxima rodada" e "Próxima parada".
-- **Para todos usarem:** Toda peça de arrastar também funciona tocando.
+- **Para todos usarem:** Toda peça de arrastar também funciona tocando. O botão da ação nunca fica desligado: tocado antes da hora, ele diz o que falta.
 
 ## O que muda por faixa
 
-Só o tamanho. O jogo que roda algo tem "Testar" no palco, e o Conferir continua no pé.
+Só o tamanho. A ação fica sempre no pé, uma só: "Testar" no jogo que roda um plano, "Conferir" nos outros.
 
 ## No código
 

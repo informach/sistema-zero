@@ -119,6 +119,7 @@ export function A2Prancha({
           height: altura,
           transform: escala < 1 ? `scale(${escala})` : undefined,
           transformOrigin: 'top left',
+          ['--fg-quadro' as string]: escala,
         }}
       >
         <FaiscaEscala.Provider value={fora * escala}>{children}</FaiscaEscala.Provider>

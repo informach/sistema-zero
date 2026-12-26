@@ -35,7 +35,6 @@ export function PalettePicker({
   readOnly = false,
   labelledBy,
   aparencia = 'bolinhas',
-  faixa = null,
   className,
 }: {
   /** O perfil dono da escolha — vira o `x-sz-viewer`, que o BFF confere. */
@@ -57,17 +56,15 @@ export function PalettePicker({
    */
   labelledBy?: string
   /**
-   * `cartoes` (Meu espaço do Kids, 12/12/2026): amostras grandes em cartões com o nome da paleta,
-   * no tamanho e no relevo da faixa (`.sz-amostra`, em `@sistemazero/ui/band-controls.css`). Sem a
-   * prop, as caixinhas redondas de sempre (o Família as veste pelo CSS dele).
+   * No Kids, as amostras são do design system (`kz-cores`): `cartoes` traz o nome de cada cor e
+   * `bolas` é a da Faísca. Sem a prop, as caixinhas redondas de sempre (o Família as veste pelo CSS
+   * dele).
    */
-  aparencia?: 'bolinhas' | 'cartoes'
-  /** A faixa da apresentação, para o desenho dos cartões. */
-  faixa?: string | null
+  aparencia?: 'bolinhas' | 'cartoes' | 'bolas'
   className?: string
 }) {
   const grupo = useId()
-  const cartoes = aparencia === 'cartoes'
+  const noKids = aparencia !== 'bolinhas'
   const [escolhida, setEscolhida] = useState<Palette | null>(initial)
   const [erro, setErro] = useState<string | null>(null)
   const [salvando, setSalvando] = useState(false)
@@ -217,14 +214,16 @@ export function PalettePicker({
   return (
     <fieldset className={cn('min-w-0', className)} disabled={readOnly}>
       {labelledBy ? null : <legend className="font-semibold text-sm">Cor do seu perfil</legend>}
-      <p className={cn('text-muted-foreground text-sm', labelledBy ? null : 'mt-1')}>
-        Escolha uma cor e a plataforma inteira muda com ela.
-      </p>
+      {noKids ? null : (
+        <p className={cn('text-muted-foreground text-sm', labelledBy ? null : 'mt-1')}>
+          Escolha uma cor e a plataforma inteira muda com ela.
+        </p>
+      )}
       <div
         role="radiogroup"
         aria-labelledby={labelledBy || grupo}
-        className={cartoes ? 'sz-amostras mt-3' : 'mt-3 flex flex-wrap gap-3'}
-        data-faixa={cartoes ? (faixa ?? undefined) : undefined}
+        className={noKids ? 'kz-cores' : 'mt-3 flex flex-wrap gap-3'}
+        data-bolas={aparencia === 'bolas' ? '' : undefined}
       >
         {labelledBy ? null : (
           <span id={grupo} className="sr-only">
@@ -233,34 +232,22 @@ export function PalettePicker({
         )}
         {PALETTES.map((palette) => {
           const ativa = escolhida === palette
-          if (cartoes)
+          if (noKids)
             return (
-              <label
-                key={palette}
-                data-sz-palette={palette}
-                data-ativa={ativa ? 'true' : undefined}
-                className={cn('sz-amostra', readOnly && 'cursor-not-allowed opacity-60')}
-              >
+              <label key={palette} data-sz-palette={palette} className="kz-cor">
                 <input
                   type="radio"
                   name={`sz-palette-${grupo}`}
                   value={palette}
                   checked={ativa}
                   onChange={() => escolher(palette)}
-                  className="sr-only"
+                  className="kz-so-leitor"
                 />
-                {/* A cor de verdade (o `--sz-action` da própria paleta), com duas barrinhas de
-                    "tela" e a marca não-cromática da escolhida. */}
-                <span aria-hidden className="sz-amostra__cor">
-                  <i style={{ width: '38%' }} />
-                  <i style={{ width: '22%', opacity: 0.6 }} />
-                  {ativa ? (
-                    <span className="sz-amostra__marca">
-                      <Check className="size-4" />
-                    </span>
-                  ) : null}
+                {/* A cor de verdade: o `--sz-action` da própria paleta. */}
+                <span aria-hidden className="kz-cor__tinta">
+                  {ativa ? <Check strokeWidth={4} /> : null}
                 </span>
-                <span className="sz-amostra__nome">{PALETTE_LABELS[palette]}</span>
+                <span className="kz-cor__nome">{PALETTE_LABELS[palette]}</span>
               </label>
             )
           return (
@@ -299,7 +286,10 @@ export function PalettePicker({
           )
         })}
       </div>
-      <p role="status" className="mt-2 min-h-5 text-muted-foreground text-sm">
+      <p
+        role="status"
+        className={noKids && !readOnly ? 'sr-only' : 'mt-2 min-h-5 text-muted-foreground text-sm'}
+      >
         {readOnly
           ? 'Sessão de suporte: a cor não pode ser alterada aqui.'
           : salvando

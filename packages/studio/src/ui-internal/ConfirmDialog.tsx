@@ -1,5 +1,6 @@
 import type { JSX, ReactNode } from 'react'
 import { Button } from './Button'
+import { BotaoDeDesistir, PeDaJanela } from './formulario'
 import { Modal } from './Modal'
 
 export interface ConfirmDialogProps {
@@ -7,7 +8,8 @@ export interface ConfirmDialogProps {
   title: string
   children: ReactNode
   confirmLabel: string
-  cancelLabel: string
+  /** Sem ele: "Agora não" no Kids e "Cancelar" nos outros apps. */
+  cancelLabel?: string
   onConfirm: () => void | Promise<void>
   onCancel: () => void
   danger?: boolean
@@ -25,26 +27,28 @@ export function ConfirmDialog({
   danger,
   busy,
 }: ConfirmDialogProps): JSX.Element | null {
+  const principal = (
+    <Button
+      variant={danger ? 'danger' : 'primary'}
+      size="sm"
+      onClick={() => void onConfirm()}
+      disabled={busy}
+    >
+      {confirmLabel}
+    </Button>
+  )
+  const outra = (
+    <BotaoDeDesistir onClick={onCancel} disabled={busy}>
+      {cancelLabel}
+    </BotaoDeDesistir>
+  )
   return (
     <Modal
       open={open}
       onClose={busy ? () => undefined : onCancel}
       title={title}
-      footer={
-        <>
-          <Button variant="ghost" size="sm" onClick={onCancel} disabled={busy}>
-            {cancelLabel}
-          </Button>
-          <Button
-            variant={danger ? 'danger' : 'primary'}
-            size="sm"
-            onClick={() => void onConfirm()}
-            disabled={busy}
-          >
-            {confirmLabel}
-          </Button>
-        </>
-      }
+      kids={{ largura: 'comum', presa: busy }}
+      footer={<PeDaJanela principal={principal} outra={outra} />}
     >
       {children}
     </Modal>

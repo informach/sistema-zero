@@ -3,6 +3,7 @@ import { spawnSync } from 'node:child_process'
 import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
+import { AGE_BANDS } from '../../packages/core/src/age-bands/vocabulary'
 import {
   STAGING_DEPLOYMENT_TIMEOUT_MS,
   STAGING_ROLLOUT_TIMEOUT_MS,
@@ -18,7 +19,7 @@ const { jobs } = Bun.YAML.parse(workflow) as {
       name?: string
       needs?: string[]
       if?: string
-      strategy?: { 'fail-fast'?: boolean; matrix?: { shard?: number[] } }
+      strategy?: { 'fail-fast'?: boolean; matrix?: { shard?: number[]; parte?: number[] } }
       steps: Array<{
         name: string
         run?: string
@@ -44,6 +45,21 @@ test('cenas completas rodam em paralelo e continuam obrigatórias nas duas promo
   expect(jobs['deploy-staging']?.needs).toContain('community-kids-e2e')
   expect(jobs['deploy-staging']?.needs).toContain('community-kids-scenes')
   expect(productionCiJobs).toContain('community-kids-scenes')
+})
+
+test('as telas do Kids cobrem as sete faixas em cinco partes obrigatórias', () => {
+  const telas = jobs['community-kids-telas']
+  if (!telas) throw new Error('A bateria das telas precisa existir.')
+  const provas = telas.steps.flatMap((step) => step.run?.match(/\S+-browser\.mjs.*/g) ?? [])
+  const faixas = provas.flatMap((prova) => /--faixa=(\S+)/.exec(prova)?.[1]?.split(',') ?? [])
+  expect(faixas.toSorted()).toEqual([...AGE_BANDS].toSorted())
+  const arquivos = provas.map((prova) => prova.split(' ')[0]).filter((p) => !p?.includes('jornada'))
+  expect(new Set(arquivos).size).toBe(arquivos.length)
+  const partes = telas.strategy?.matrix?.parte ?? []
+  expect(partes).toEqual([1, 2, 3, 4, 5])
+  for (const parte of partes) expect(productionCiJobs).toContain(`community-kids-telas-${parte}`)
+  expect(telas.strategy?.['fail-fast']).toBe(false)
+  expect(jobs['deploy-staging']?.needs).toContain('community-kids-telas')
 })
 
 test('a new push cannot cancel an active staging validation or deployment wave', () => {
@@ -199,6 +215,7 @@ test('CI and deployment budgets preserve individual proofs and other job deadlin
     'studio-storage-macos': 15,
     'desktop-windows': 20,
     'community-kids-e2e': 75,
+    'community-kids-telas': 45,
     'community-kids-scenes': 45,
     'virada-browser': 15,
     'studio-e2e-chromium': 50,

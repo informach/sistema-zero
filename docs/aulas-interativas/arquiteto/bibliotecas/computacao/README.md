@@ -19,11 +19,11 @@ O Básico trabalha seis das 33 habilidades previstas para a faixa. A busca por c
 
 1. Importar [basico.json](basico.json) no Admin com a chave `computacao-arquiteto-basico`. Conferir o [mapa das rodadas e evidências](mapa-basico.json), a faixa e a variante **Explorar o Festival em Código**. Publicar as seis atividades e a biblioteca e vinculá-la à trilha de Computação do Arquiteto.
 2. Abrir pelo catálogo e pela trilha. Conferir a retomada das estrelas pela conta após recarregar e em outro navegador. O diário, os testes dos laboratórios e as respostas livres ficam no navegador por aluno, biblioteca e revisões. Baixar o diário antes de trocar de dispositivo.
-3. Em **Para o adulto**, abrir a conferência da BNCC. As observações são temporárias e podem ser baixadas. Os registros de observação e os textos livres não compõem a resposta enviada ao avaliador.
+3. Em **Sobre esta biblioteca**, abrir a conferência da BNCC. As observações são temporárias e podem ser baixadas. Os registros de observação e os textos livres não compõem a resposta enviada ao avaliador.
 
 ## Intermediário
 
-**Estúdio em Rede** reúne dez atividades e 30 rodadas para estudantes de 13 e 14 anos. O mapa permite escolher a atividade. As rodadas avançam em sequência, com uma estrela por etapa confirmada na conta. O desafio final pede que o estudante explique o que mudou entre a previsão e o resultado.
+**Estúdio em Rede** reúne 13 atividades e 39 rodadas para estudantes de 13 e 14 anos. O mapa permite escolher a atividade. As rodadas avançam em sequência, com uma estrela por etapa confirmada na conta. O desafio final pede que o estudante explique o que mudou entre a previsão e o resultado.
 
 | Atividade | BNCC | Evidência a observar |
 | --- | --- | --- |
@@ -37,6 +37,9 @@ O Básico trabalha seis das 33 habilidades previstas para a faixa. A busca por c
 | Uma sala mais segura | EF08CO09, EF08CO10 | Analisa termos de uso e revê a regra de acesso diante de uma objeção da equipe. |
 | Uma manchete em três meios | EF09CO10 | Cruza vídeo ou transcrição, boletim e gráfico para distinguir inscrições de presenças. |
 | A imagem da campanha | EF09CO09, EF08CO07 | Substitui um retrato sem consentimento, preserva o crédito e verifica a fonte e o alcance da publicação. |
+| Como o post chega ao feed | EF08CO07 | Calcula os pontos dos posts, muda a conta do feed e compara quantas pessoas cada correção alcança. |
+| Conta tomada | EF08CO10 | Explica o que o código no celular barra, calcula o tempo para descobrir uma senha e apaga os rastros no computador. |
+| O programa da portaria | EF69CO02, EF69CO03 | Monta cinco blocos com uma decisão dentro da repetição, prevê a saída com a fila vazia e corrige um bloco fora do lugar. |
 
 O Intermediário trabalha 14 habilidades da matriz. Somadas às seis do Básico, são 20 das 33 previstas para a faixa. As outras 13 estão no planejamento do Avançado. A porta retoma EF07CO02 como apoio, sem somar essa habilidade novamente.
 
@@ -44,13 +47,13 @@ Em **Simular**, peça uma previsão e mude uma condição por vez. Confira no di
 
 ### Cadastro e verificação do Intermediário
 
-1. Importar [intermediario.json](intermediario.json) no Admin com a chave `computacao-arquiteto-intermediario`. Conferir o [mapa](mapa-intermediario.json), as dez atividades e a variante **Explorar o Estúdio em Rede**. Publicar as atividades e a biblioteca e vinculá-la à trilha de Computação do Arquiteto.
+1. Importar [intermediario.json](intermediario.json) no Admin com a chave `computacao-arquiteto-intermediario`. Conferir o [mapa](mapa-intermediario.json), as 13 atividades e a variante **Explorar o Estúdio em Rede**. Publicar as atividades e a biblioteca e vinculá-la à trilha de Computação do Arquiteto.
 2. Abrir pelo catálogo e pela trilha. Interromper uma rodada e verificar a retomada no navegador. Depois de criar o cartaz, acessar a conta em outro navegador. Conferir estrelas, ilustração, chamada e cores. O diário, as respostas livres e os rascunhos ficam no dispositivo.
-3. Baixar o contrato, o pacote GZIP, o original recuperado e o cartaz com créditos. Em **Para o adulto**, conferir as 14 habilidades e baixar o registro de observação antes de fechar o painel.
+3. Baixar o contrato, o pacote GZIP, o original recuperado e o cartaz com créditos. Em **Sobre esta biblioteca**, conferir as 14 habilidades e baixar o registro de observação antes de fechar o painel.
 
 ## Avançado
 
-**Mostra em Movimento** tem dez atividades para 13 e 14 anos. O estudante escolhe uma atividade no mapa, resolve as três rodadas em sequência e pode explicar sua solução. Nos dez simuladores, pode registrar uma previsão, mudar uma condição e comparar o resultado com o teste anterior. Esses testes são livres e não dão estrelas.
+**Mostra em Movimento** tem 13 atividades para 13 e 14 anos. O estudante escolhe uma atividade no mapa, resolve as três rodadas em sequência e pode explicar sua solução. Nos simuladores das dez primeiras, pode registrar uma previsão, mudar uma condição e comparar o resultado com o teste anterior. Esses testes são livres e não dão estrelas.
 
 | Atividade | BNCC | Evidência a observar |
 | --- | --- | --- |
@@ -64,6 +67,11 @@ Em **Simular**, peça uma previsão e mude uma condição por vez. Confira no di
 | O problema do bairro | EF09CO06 | Distinguir dados públicos de uma vistoria fictícia e priorizar uma intervenção com indicador verificável. |
 | Tecnologia e trabalho | EF09CO07 · EF09CO08 | Avaliar efeitos da automação e propor acesso, revisão e formação dentro de um orçamento. |
 | Destino da estrutura | EF69CO12 | Relacionar produção, suporte, vida útil, gasto anual, reparo e destinação responsável. |
+| O caminho mais rápido | EF09CO01 | Somar os tempos dos corredores, ordenar as salas pela distância e refazer a conta quando um corredor fecha. |
+| Conversa com o guarda | EF09CO01 | Montar uma conversa em árvore, testar todos os caminhos, achar a ligação que falta e contar os finais. |
+| O programa das vagas | EF69CO02 · EF69CO03 | Montar sete blocos com repetição e decisão, prever a saída com outros pedidos e acrescentar uma contagem. |
+
+O programa cresce com o nível: três blocos no Básico, cinco no Intermediário, com uma decisão dentro da repetição, e sete no Avançado, com um bloco que sobra.
 
 O estudante controla as duas equipes e as duas bilheterias simuladas. A conclusão é individual. Para EF08CO04 e EF09CO02, o diário permite observar a contribuição individual. Uma revisão conjunta opcional, com mediação, permite avaliar a colaboração real separadamente.
 
@@ -71,10 +79,10 @@ A [tabela 9587 do IBGE](https://sidra.ibge.gov.br/tabela/9587) fornece as propor
 
 ### Cadastro e verificação do Avançado
 
-1. Importar [avancado.json](avancado.json) no Admin com a chave `computacao-arquiteto-avancado`. Conferir as dez atividades no [mapa de evidências](mapa-avancado.json) e a variante **Explorar a Mostra em Movimento**. Publicar as atividades e a biblioteca e vinculá-la à trilha de Computação do Arquiteto.
+1. Importar [avancado.json](avancado.json) no Admin com a chave `computacao-arquiteto-avancado`. Conferir as 13 atividades no [mapa de evidências](mapa-avancado.json) e a variante **Explorar a Mostra em Movimento**. Publicar as atividades e a biblioteca e vinculá-la à trilha de Computação do Arquiteto.
 2. Abrir a biblioteca pela trilha. Testar duas soluções para a passagem compartilhada e conferir o conflito ao escolher o mesmo trajeto no mesmo turno. Fechar a ponte, testar uma espera e isolar uma sala no simulador.
 3. Interromper uma tentativa e conferir o rascunho no navegador. Verificar a retomada das estrelas em outro navegador com a mesma conta. O diário, os testes livres e os textos da proposta ficam no dispositivo.
-4. Baixar a proposta de intervenção e o diário. Em **Para o adulto**, conferir as 13 habilidades do Avançado e baixar o registro de observação antes de fechar o painel.
+4. Baixar a proposta de intervenção e o diário. Em **Sobre esta biblioteca**, conferir as 15 habilidades do Avançado e baixar o registro de observação antes de fechar o painel.
 
 ## Manutenção
 
@@ -82,7 +90,7 @@ O [roteiro do Básico](../../../../../packages/community-kids/public/computacao-
 
 O [roteiro do Intermediário](../../../../../packages/community-kids/public/computacao-arquiteto/intermediario/roteiro.json) inclui as orientações específicas para cada erro. O vídeo da campanha é fictício. Os materiais são gerados com ilustrações e textos da atividade.
 
-O [roteiro do Avançado](../../../../../packages/community-kids/public/computacao-arquiteto/avancado/roteiro.json) reúne enunciados, dicas e opções. O gerador e o mapa compartilham essas opções. Na rede, o critério de sucesso é chegar sem conflito pelos corredores disponíveis.
+O [roteiro do Avançado](../../../../../packages/community-kids/public/computacao-arquiteto/avancado/roteiro.json) reúne enunciados, dicas e opções. O gerador e o mapa compartilham essas opções. As três últimas atividades do Intermediário e do Avançado são descritas em `telas` no roteiro e desenhadas pelo [rodadas.js](../../../../../packages/community-kids/public/computacao-comum/rodadas.js), o mesmo do Inventor. Na rede, o critério de sucesso é chegar sem conflito pelos corredores disponíveis.
 
 ```sh
 bun docs/aulas-interativas/arquiteto/bibliotecas/computacao/basico.ts

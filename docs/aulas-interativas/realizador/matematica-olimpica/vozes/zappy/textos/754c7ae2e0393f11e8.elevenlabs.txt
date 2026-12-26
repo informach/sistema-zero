@@ -1,0 +1,1 @@
+[engaging, conversational voice] Comece pela caixa A. Com 5 objetos nela, há 1 jeito. Com 4, o outro objeto vai para B ou para C: são 2 jeitos. Siga até A ficar vazia e some.

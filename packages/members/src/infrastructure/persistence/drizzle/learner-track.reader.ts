@@ -126,7 +126,7 @@ export class DrizzleLearnerTrackReader implements LearnerTrackReader {
     )
     const items = await this.db.execute<ItemRow>(sql`
       select i.track_id, i.kind, coalesce(i.course_id, i.activity_id, i.library_id) as id,
-        c.origin, c.destination, c.audience::text as audience, c.learner, c.slug, coalesce(c.title, r.title, lib.title, '') as title, c.subtitle, c.cover_image_url,
+        c.origin, c.destination, c.audience::text as audience, c.learner, c.slug, coalesce(c.title, r.title, lib.learner->>'title', lib.title, '') as title, c.subtitle, c.cover_image_url,
         case i.kind when 'course' then c.trail_badge when 'activity' then r.content ->> 'trailBadge'
           when 'library' then lib.trail_badge end as trail_badge,
         c.presenter_name, coalesce(c.age_band, r.content -> 'record' ->> 'ageBand') as age_band, i.challenge,

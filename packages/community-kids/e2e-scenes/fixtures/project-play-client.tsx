@@ -12,6 +12,7 @@ import { LessonPreviewProvider } from '@sistemazero/member-shell/components/less
 import { ProjectPlayActivityView } from '@sistemazero/member-shell/components/project-play-activity'
 import { KIDS_LESSON_COPY } from '@sistemazero/member-shell/lib/lesson-copy-kids'
 import { createEmptyProject } from '@sistemazero/studio/project'
+import { PecasDoKids } from '@sistemazero/ui/kids'
 import { useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import ilha from '../../../../docs/aulas-interativas/arquivados/a-ilha-do-farol/ilha-aula-1.manifesto.json'
@@ -146,15 +147,17 @@ const doExplorador: ManifestoDaCenaViva | null = cursoDoExplorador
 
 // O vocabulário da criança, como o `KidsLessonCopy` em volta da área logada do app.
 createRoot(root).render(
-  <LessonCopyProvider value={KIDS_LESSON_COPY}>
-    {location.search === '?ilha' ? (
-      <JogoDaFaixa curso="a-ilha-do-farol" manifesto={ilha} />
-    ) : doExplorador ? (
-      <JogoDaFaixa curso={doExplorador.lessonSlug} manifesto={doExplorador} faixa="explorador" />
-    ) : doCurso ? (
-      <JogoDaFaixa curso={doCurso.lessonSlug} manifesto={doCurso} />
-    ) : (
-      <ProjectPlayFixture />
-    )}
-  </LessonCopyProvider>,
+  <PecasDoKids>
+    <LessonCopyProvider value={KIDS_LESSON_COPY}>
+      {location.search === '?ilha' ? (
+        <JogoDaFaixa curso="a-ilha-do-farol" manifesto={ilha} />
+      ) : doExplorador ? (
+        <JogoDaFaixa curso={doExplorador.lessonSlug} manifesto={doExplorador} faixa="explorador" />
+      ) : doCurso ? (
+        <JogoDaFaixa curso={doCurso.lessonSlug} manifesto={doCurso} />
+      ) : (
+        <ProjectPlayFixture />
+      )}
+    </LessonCopyProvider>
+  </PecasDoKids>,
 )

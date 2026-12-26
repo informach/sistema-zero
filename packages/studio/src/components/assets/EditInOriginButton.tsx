@@ -1,5 +1,7 @@
+import { Pencil } from 'lucide-react'
 import type { JSX } from 'react'
 import type { CreationOrigin } from './creationOrigin'
+import { AcaoDoMaterial } from './tabs/common'
 
 /**
  * "✏️ Editar": abre o app de origem (Pinta ou Molda) já naquela criação. Botão de
@@ -18,8 +20,10 @@ export function EditInOriginButton({
 }): JSX.Element {
   const app = origin === 'pinta' ? 'Pinta' : 'Molda'
   return (
-    <button
-      type="button"
+    <AcaoDoMaterial
+      icone={Pencil}
+      nome={`Editar ${assetName} no ${app}`}
+      soDesenho
       aria-label={`Editar ${assetName} no ${app}`}
       title={
         origin === 'pinta'
@@ -30,6 +34,6 @@ export function EditInOriginButton({
       onClick={onClick}
     >
       ✏️ Editar
-    </button>
+    </AcaoDoMaterial>
   )
 }

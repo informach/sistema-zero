@@ -186,6 +186,7 @@
     "csso": "^5.0.5",
     "fflate": "^0.8.2",
     "idb-keyval": "^6.2.1",
+    "lucide-react": "^0.546.0",
     "monaco-editor": "^0.52.2",
     "parse5": "8.1.1",
     "react-resizable-panels": "^2.1.9",

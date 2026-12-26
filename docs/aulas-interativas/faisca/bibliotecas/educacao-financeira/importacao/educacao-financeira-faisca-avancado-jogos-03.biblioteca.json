@@ -8,7 +8,12 @@
     "slug": "educacao-financeira-faisca-avancado",
     "title": "Educação financeira • Faísca • Avançado",
     "description": "Moedinhas e planos. Compare compras, prazos e combinados em oito paradas e um baú, com três rodadas por jogo.",
-    "curriculumFramework": null
+    "curriculumFramework": null,
+    "learner": {
+      "title": "O Cofrinho dos Planos",
+      "invitation": "Compare, espere e combine: seu cofrinho tem um plano para cumprir.",
+      "label": "Educação financeira · 3 de 3"
+    }
   },
   "activities": [
     {
@@ -511,7 +516,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Lia tem um cartão de débito. A conta está vazia.",
+        "startingInstructions": "Debinha tem um cartão de débito. A conta está vazia.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -741,19 +746,19 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Lia já tem uma capa. Ela quer uma bola.",
+        "startingInstructions": "Debinha já tem uma capa. Ela quer uma bola.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "O que falta na mochila de Lia?",
+          "O que falta na mochila da Debinha?",
           "Deixe a criança tocar e tentar de novo: o jogo mostra onde olhar. Se ela pedir, toque em Dica juntos; não conte a resposta.",
           "Usem tampinhas para representar as fichas da história."
         ],
         "professionalGuidance": [
           "Escolher entre duas opções por uma necessidade visível na história.",
           "Preparação para a OLITEF. Observe como a criança revê uma escolha quando uma condição muda.",
-          "O que falta na mochila de Lia?"
+          "O que falta na mochila da Debinha?"
         ],
         "variants": [
           {
@@ -783,8 +788,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Descubra se Lia já guardou o preço da bola.",
-                    "hints": ["Veja se Lia está protegida e se guardou o suficiente."],
+                    "prompt": "Descubra se Debinha já guardou o preço da bola.",
+                    "hints": ["Veja se Debinha está protegida e se guardou o suficiente."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "decisoes",
@@ -794,7 +799,7 @@
                     "solution": {
                       "mechanic": "decisoes",
                       "accepted": [0],
-                      "hint": "Veja se Lia está protegida e se guardou o suficiente.",
+                      "hint": "Veja se Debinha está protegida e se guardou o suficiente.",
                       "explanation": "Com a capa e as fichas guardadas, a bola já é uma opção."
                     }
                   }
@@ -817,7 +822,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Abra as pistas do material que Lia ganhou.",
+                    "prompt": "Abra as pistas do material que Debinha ganhou.",
                     "hints": [
                       "Ela já tem caderno e lápis. Qual brincadeira pode ficar para depois?"
                     ],
@@ -1471,7 +1476,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Guarde um cartão de duas fichas.",
+                    "prompt": "Guarde mais duas fichas no cofrinho da bola.",
                     "hints": ["Procure algum espaço vazio na fileira da bola."],
                     "kind": "faisca_game",
                     "config": {
@@ -1505,8 +1510,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Complete a fileira com cartões de duas fichas.",
-                    "hints": ["Cada cartão cobre dois espaços. Conte os cartões novos."],
+                    "prompt": "Complete a fileira. Entram duas fichas de cada vez.",
+                    "hints": ["Cada vez entram duas fichas. Conte os pares de fichas novas."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "decisoes",
@@ -1516,8 +1521,8 @@
                     "solution": {
                       "mechanic": "decisoes",
                       "accepted": [1],
-                      "hint": "Cada cartão cobre dois espaços. Conte os cartões novos.",
-                      "explanation": "Dois cartões trouxeram quatro fichas. Agora há oito."
+                      "hint": "Cada vez entram duas fichas. Conte os pares de fichas novas.",
+                      "explanation": "Duas vezes duas são quatro fichas novas. Agora há oito."
                     }
                   }
                 },
@@ -1539,8 +1544,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Complete o pote, duas fichas por vez.",
-                    "hints": ["Deixe as duas primeiras no pote. Conte só os cartões que chegaram."],
+                    "prompt": "Complete o cofrinho. Entram duas fichas de cada vez.",
+                    "hints": [
+                      "As duas primeiras já estavam no cofrinho. Conte só os pares que chegaram."
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "decisoes",
@@ -1550,8 +1557,8 @@
                     "solution": {
                       "mechanic": "decisoes",
                       "accepted": [2],
-                      "hint": "Deixe as duas primeiras no pote. Conte só os cartões que chegaram.",
-                      "explanation": "Três cartões de duas fichas completaram a meta."
+                      "hint": "As duas primeiras já estavam no cofrinho. Conte só os pares que chegaram.",
+                      "explanation": "Três vezes duas são seis. Com as duas do cofrinho, deu oito."
                     }
                   }
                 },
@@ -1700,7 +1707,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Guarde duas fichas no cofrinho.",
-                    "hints": ["Confira as fichas que estão fora do porquinho."],
+                    "hints": ["Confira as fichas que estão fora do cofrinho."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "decisoes",
@@ -1710,7 +1717,7 @@
                     "solution": {
                       "mechanic": "decisoes",
                       "accepted": [0],
-                      "hint": "Confira as fichas que estão fora do porquinho.",
+                      "hint": "Confira as fichas que estão fora do cofrinho.",
                       "explanation": "Você guardou duas para depois e deixou duas para hoje."
                     }
                   }
@@ -1745,7 +1752,7 @@
                       "mechanic": "decisoes",
                       "accepted": [1],
                       "hint": "O tempo passou. Alguma ficha entrou ou saiu?",
-                      "explanation": "As quatro continuam lá. Nesta caixa não há rendimento."
+                      "explanation": "As quatro continuam lá. Esta caixa só guarda. Ela não dá ficha a mais."
                     }
                   }
                 },
@@ -1768,7 +1775,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Guarde as duas e abra a caixa depois.",
-                    "hints": ["Conte as quatro de antes e as duas que Lia colocou."],
+                    "hints": ["Conte as quatro de antes e as duas que Debinha colocou."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "decisoes",
@@ -1778,8 +1785,8 @@
                     "solution": {
                       "mechanic": "decisoes",
                       "accepted": [4],
-                      "hint": "Conte as quatro de antes e as duas que Lia colocou.",
-                      "explanation": "Agora são seis. A diferença veio das duas que Lia guardou."
+                      "hint": "Conte as quatro de antes e as duas que Debinha colocou.",
+                      "explanation": "Agora são seis. A diferença veio das duas que Debinha guardou."
                     }
                   }
                 },
@@ -1929,7 +1936,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Use quatro no suco e guarde duas no porquinho.",
+                    "prompt": "Use quatro no suco e guarde duas no cofrinho.",
                     "hints": ["Conte as livres sem mexer no que foi guardado."],
                     "kind": "faisca_game",
                     "config": {
@@ -2009,7 +2016,7 @@
                       "mechanic": "decisoes",
                       "accepted": [2],
                       "hint": "As duas do cofrinho são para depois. Olhe só as livres.",
-                      "explanation": "Você pode gastar até três sem abrir o porquinho."
+                      "explanation": "Você pode gastar até três sem abrir o cofrinho."
                     }
                   }
                 },
@@ -2117,7 +2124,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "A caixa B devolve mais. A festa é na rodada dois.",
+        "startingInstructions": "A caixa B devolve mais. A festa é daqui a dois dias.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -2159,8 +2166,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Teste as duas caixas até a festa.",
-                    "hints": ["Compare a bandeira da festa com a hora de abrir B."],
+                    "prompt": "Toque nas duas caixas. Veja o dia em que cada uma abre.",
+                    "hints": ["Compare o dia da festa com o dia em que a caixa B abre."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "decisoes",
@@ -2170,7 +2177,7 @@
                     "solution": {
                       "mechanic": "decisoes",
                       "accepted": [0],
-                      "hint": "Compare a bandeira da festa com a hora de abrir B.",
+                      "hint": "Compare o dia da festa com o dia em que a caixa B abre.",
                       "explanation": "B dá mais fichas, mas só abre depois da festa."
                     }
                   }
@@ -2193,7 +2200,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Teste outra vez. Quais abrem até a festa?",
+                    "prompt": "Toque nas duas caixas outra vez.",
                     "hints": ["A festa mudou. Veja se a caixa B ainda está fechada na festa."],
                     "kind": "faisca_game",
                     "config": {
@@ -2205,7 +2212,7 @@
                       "mechanic": "decisoes",
                       "accepted": [2],
                       "hint": "A festa mudou. Veja se a caixa B ainda está fechada na festa.",
-                      "explanation": "Na quinta rodada as duas já abriram. O prazo agora serve para ambas."
+                      "explanation": "A festa é daqui a cinco dias. Até lá, as duas já abriram."
                     }
                   }
                 },
@@ -2227,7 +2234,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Veja os prazos e as fichas das caixas.",
+                    "prompt": "Veja o dia e as fichas de cada caixa.",
                     "hints": ["Pode abrir no dia da festa. Compare as duas quantidades."],
                     "kind": "faisca_game",
                     "config": {
@@ -2239,7 +2246,7 @@
                       "mechanic": "decisoes",
                       "accepted": [1],
                       "hint": "Pode abrir no dia da festa. Compare as duas quantidades.",
-                      "explanation": "B abre na hora da festa e libera sete. A libera cinco."
+                      "explanation": "B abre no dia da festa e libera sete. A libera cinco."
                     }
                   }
                 },
@@ -2345,7 +2352,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Uma caixa abre hoje. Outra, daqui a três rodadas.",
+        "startingInstructions": "Uma caixa abre hoje. A outra abre daqui a três dias.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -2387,8 +2394,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Teste as duas caixas para a quarta rodada.",
-                    "hints": ["Se as duas abrem a tempo, o que mais você gostaria de saber?"],
+                    "prompt": "Precisamos das fichas daqui a quatro dias. Toque nas duas caixas.",
+                    "hints": [
+                      "Procure quantas fichas cada caixa devolve. A tela mostra esse número?"
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "decisoes",
@@ -2398,7 +2407,7 @@
                     "solution": {
                       "mechanic": "decisoes",
                       "accepted": [1],
-                      "hint": "Se as duas abrem a tempo, o que mais você gostaria de saber?",
+                      "hint": "Procure quantas fichas cada caixa devolve. A tela mostra esse número?",
                       "explanation": "As duas abrem a tempo. Falta saber quanto cada uma devolve."
                     }
                   }
@@ -2421,7 +2430,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Confira quais abrem até a segunda rodada.",
+                    "prompt": "Toque nas duas caixas. Veja quais abrem até lá.",
                     "hints": ["A caixa de hoje já está aberta. Quando a outra abre?"],
                     "kind": "faisca_game",
                     "config": {
@@ -2433,7 +2442,7 @@
                       "mechanic": "decisoes",
                       "accepted": [0],
                       "hint": "A caixa de hoje já está aberta. Quando a outra abre?",
-                      "explanation": "A já está aberta. B só abre na terceira rodada."
+                      "explanation": "A já está aberta. B só abre daqui a três dias."
                     }
                   }
                 },
@@ -2455,7 +2464,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Teste as caixas para a segunda rodada.",
+                    "prompt": "Precisamos das fichas daqui a dois dias. Toque nas duas caixas.",
                     "hints": ["As fichas da caixa fechada ainda não podem sair."],
                     "kind": "faisca_game",
                     "config": {
@@ -2573,7 +2582,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Dois empréstimos começam com quatro fichas cada.",
+        "startingInstructions": "Quem empresta fica sem as fichas por um tempo. No dia combinado, elas voltam com mais uma.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -2615,7 +2624,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Abra os cartões dos dois combinados.",
+                    "prompt": "Toque nos dois combinados e veja o dia de cada um.",
                     "hints": ["Os dois começam com quatro. Compare os calendários."],
                     "kind": "faisca_game",
                     "config": {
@@ -2649,8 +2658,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Compare as duas datas de devolução.",
-                    "hints": ["Veja qual data fica antes da bandeira."],
+                    "prompt": "Toque nos dois combinados. Veja o dia em que cada um devolve.",
+                    "hints": ["Ache a bandeira. Qual papel devolve antes dela?"],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "decisoes",
@@ -2660,8 +2669,8 @@
                     "solution": {
                       "mechanic": "decisoes",
                       "accepted": [0],
-                      "hint": "Veja qual data fica antes da bandeira.",
-                      "explanation": "A prevê devolver na segunda rodada. B só na quarta."
+                      "hint": "Ache a bandeira. Qual papel devolve antes dela?",
+                      "explanation": "A devolve daqui a dois dias. B só devolve daqui a quatro."
                     }
                   }
                 },
@@ -2683,8 +2692,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Confira quanto volta e quando.",
-                    "hints": ["A data da própria festa também vale. Veja os totais."],
+                    "prompt": "Veja quantas fichas voltam e em que dia.",
+                    "hints": ["O dia da bandeira também vale. Compare as fichas dos dois papéis."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "decisoes",
@@ -2694,7 +2703,7 @@
                     "solution": {
                       "mechanic": "decisoes",
                       "accepted": [1],
-                      "hint": "A data da própria festa também vale. Veja os totais.",
+                      "hint": "O dia da bandeira também vale. Compare as fichas dos dois papéis.",
                       "explanation": "Os dois prazos servem. B combina devolver seis em vez de cinco."
                     }
                   }
@@ -2801,19 +2810,19 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Lia emprestou fichas ao governo num título público.",
+        "startingInstructions": "O governo cuida da rua, da escola e do hospital. Para fazer uma ponte, ele pede fichas emprestadas.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
         "homeGuidance": [
-          "Quem recebeu as fichas de Lia?",
+          "Quem recebeu as fichas da Debinha?",
           "Deixe a criança tocar e tentar de novo: o jogo mostra onde olhar. Se ela pedir, toque em Dica juntos; não conte a resposta.",
           "Usem tampinhas para representar as fichas da história."
         ],
         "professionalGuidance": [
           "Identificar quem recebeu um empréstimo no desenho de um título público.",
           "Preparação para a OLITEF. Observe como a criança revê uma escolha quando uma condição muda.",
-          "Quem recebeu as fichas de Lia?"
+          "Quem recebeu as fichas da Debinha?"
         ],
         "variants": [
           {
@@ -2878,7 +2887,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Leve a ficha a quem pediu desta vez.",
-                    "hints": ["Siga o novo pedido. Quem ficou com a ficha de Lia?"],
+                    "hints": ["Siga o novo pedido. Quem ficou com a ficha da Debinha?"],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "decisoes",
@@ -2888,7 +2897,7 @@
                     "solution": {
                       "mechanic": "decisoes",
                       "accepted": [1],
-                      "hint": "Siga o novo pedido. Quem ficou com a ficha de Lia?",
+                      "hint": "Siga o novo pedido. Quem ficou com a ficha da Debinha?",
                       "explanation": "O banco recebeu. Mudou quem precisa devolver."
                     }
                   }
@@ -2912,7 +2921,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Mostre quem recebe no novo combinado.",
-                    "hints": ["Num título público, siga a seta até o prédio do governo."],
+                    "hints": ["No título público, siga a seta até o prédio do governo."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "decisoes",
@@ -2922,8 +2931,8 @@
                     "solution": {
                       "mechanic": "decisoes",
                       "accepted": [3],
-                      "hint": "Num título público, siga a seta até o prédio do governo.",
-                      "explanation": "Quem recebe pelo título público é o governo. Ele combina a devolução."
+                      "hint": "No título público, siga a seta até o prédio do governo.",
+                      "explanation": "No título público, quem pede emprestado é o governo. É ele quem devolve."
                     }
                   }
                 },
@@ -3029,7 +3038,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Uma ação é um pedacinho de uma empresa.",
+        "startingInstructions": "A padaria foi dividida em pedacinhos iguais. Debinha comprou um. Esse pedacinho se chama ação.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -3106,7 +3115,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Veja o preço de hoje e teste o que pode vir depois.",
-                    "hints": ["O que já aconteceu é diferente do que ainda pode acontecer."],
+                    "hints": ["Olhe o caminho do que pode vir depois. Quantas fichas ele mostra?"],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "decisoes",
@@ -3115,9 +3124,9 @@
                     },
                     "solution": {
                       "mechanic": "decisoes",
-                      "accepted": [1],
-                      "hint": "O que já aconteceu é diferente do que ainda pode acontecer.",
-                      "explanation": "Subiu uma ficha hoje. Depois o preço pode cair."
+                      "accepted": [0],
+                      "hint": "Olhe o caminho do que pode vir depois. Quantas fichas ele mostra?",
+                      "explanation": "Hoje ela subiu para seis. Amanhã pode cair para quatro."
                     }
                   }
                 },
@@ -3257,7 +3266,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Na bolsa, Lia compra uma ação de Léo.",
+        "startingInstructions": "Esta bolsa não é de carregar. É o lugar onde as pessoas compram e vendem ações.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -3300,7 +3309,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Faça a troca e veja o novo preço.",
-                    "hints": ["Veja o que aconteceu depois da troca por cinco."],
+                    "hints": ["Olhe a etiqueta nova. Ela continua em cinco?"],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "decisoes",
@@ -3309,9 +3318,9 @@
                     },
                     "solution": {
                       "mechanic": "decisoes",
-                      "accepted": [1],
-                      "hint": "Veja o que aconteceu depois da troca por cinco.",
-                      "explanation": "A bolsa organiza a troca. O preço ainda pode cair."
+                      "accepted": [0],
+                      "hint": "Olhe a etiqueta nova. Ela continua em cinco?",
+                      "explanation": "O preço pode mudar, sim. Ele foi de cinco para quatro."
                     }
                   }
                 },
@@ -3368,7 +3377,7 @@
                   "interaction": {
                     "version": 1,
                     "prompt": "Faça a troca e abra a nova etiqueta.",
-                    "hints": ["Compare o que Lia pagou com o que receberia agora."],
+                    "hints": ["Compare o que Debinha pagou com o que receberia agora."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "decisoes",
@@ -3378,7 +3387,7 @@
                     "solution": {
                       "mechanic": "decisoes",
                       "accepted": [2],
-                      "hint": "Compare o que Lia pagou com o que receberia agora.",
+                      "hint": "Compare o que Debinha pagou com o que receberia agora.",
                       "explanation": "Pagou cinco. Receberia três. A diferença é de duas fichas."
                     }
                   }
@@ -3485,7 +3494,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Emprestar tem um combinado. Participar é virar sócio.",
+        "startingInstructions": "Quem empresta recebe de volta. Quem compra um pedacinho da padaria vira dono junto.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -3527,7 +3536,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Teste os dois caminhos da participação.",
+                    "prompt": "A ação custou cinco. Teste os dois caminhos dela.",
                     "hints": ["Veja se o outro caminho de cinco também subiu."],
                     "kind": "faisca_game",
                     "config": {
@@ -3539,7 +3548,7 @@
                       "mechanic": "decisoes",
                       "accepted": [1],
                       "hint": "Veja se o outro caminho de cinco também subiu.",
-                      "explanation": "Só subiu naquele caminho. O preço da participação pode cair."
+                      "explanation": "Ela só subiu naquele caminho. No outro, caiu para quatro."
                     }
                   }
                 },

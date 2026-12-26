@@ -116,4 +116,45 @@ describe('Explorador: o conteúdo do ano (aulas e paradas 19 a 32)', () => {
       Math.max(...[0, 1, 2, 3, 4].map((l) => letras.filter((x) => x === l).length)),
     ).toBeLessThan(16)
   })
+
+  const naBiblioteca = (onde: string) => {
+    const r = daBiblioteca.find((rodada) => rodada.onde === onde)
+    if (!r) throw new Error(`Falta a rodada ${onde}`)
+    if (r.config.mechanic !== 'aula_exp_ano' || r.solution.mechanic !== 'aula_exp_ano')
+      throw new Error(`${onde} não é do ano`)
+    return { ...r, config: r.config, solution: r.solution }
+  }
+
+  test('na conta de menos, o recado conta quanto saiu e só pede a troca com o valor certo', () => {
+    const r = naBiblioteca('intermediário 21.2')
+    const fala = (valores: number[]) => jogar(r, { valores, resposta: r.solution.resposta })
+    // 203 − 85: abrir a centena deixa 10 dezenas. É o passo certo, então nada de "Trocar".
+    expect(fala([0, 1, 10, 3]).feedback).toBe('Ainda não saiu nada. A conta pede para tirar 85.')
+    expect(fala([0, 1, 9, 8]).feedback).toBe('Até agora saíram 5. A conta pede para tirar 85.')
+    expect(fala([0, 1, 0, 8]).feedback).toBe(
+      'Saíram 95, mais do que 85. Ponha de volta o que passou.',
+    )
+    expect(fala([0, 0, 11, 8]).feedback).toContain('toque em Trocar')
+    expect(fala([0, 1, 1, 8]).result).toBe('passed')
+  })
+
+  test('4 vezes 6 e 6 vezes 4 servem no problema inventado, sem misturar os dois', () => {
+    const r = naBiblioteca('avançado 22.2')
+    const joga = (bolas: number, preco: number) =>
+      jogar(r, { valores: [0, bolas, preco, 1, 1, 0], resposta: r.solution.resposta }).result
+    expect(joga(0, 2)).toBe('passed')
+    expect(joga(1, 0)).toBe('passed')
+    expect(joga(0, 0)).toBe('not_yet')
+    expect(joga(1, 2)).toBe('not_yet')
+  })
+
+  test('a cena é só do cartão e mostra valores que cabem no quadro', () => {
+    const { config } = naBiblioteca('básico 30.3')
+    expect(config.cena).toBeDefined()
+    const { card, ...semCartao } = config
+    expect(card).toBeDefined()
+    expect(FaiscaGameConfigSchema.safeParse(semCartao).success).toBe(false)
+    const torta = { ...config, cena: { valores: [999] } }
+    expect(FaiscaGameConfigSchema.safeParse(torta).success).toBe(false)
+  })
 })

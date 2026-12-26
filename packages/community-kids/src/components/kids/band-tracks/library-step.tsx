@@ -1,3 +1,4 @@
+import { activityLearnerTitle } from '@sistemazero/core/activity-library/activity-title'
 import { bandTrackLibraryProgress, type LearnerTrackItemView } from '@sistemazero/core/band-tracks'
 import { ArrowLeft, Check, LibraryBig, Play } from 'lucide-react'
 import Link from 'next/link'
@@ -106,7 +107,7 @@ export function LibraryStep({
                     prefetch={false}
                     className="min-w-0 flex-1 font-extrabold leading-tight"
                   >
-                    {activity.title}
+                    {activityLearnerTitle(activity.title)}
                   </Link>
                   {state === 'feita' ? (
                     <span className="rounded-full bg-[#e3f6ea] px-3 py-1 font-extrabold text-[#0b7a3e] text-sm">
@@ -117,7 +118,7 @@ export function LibraryStep({
                       href={href}
                       prefetch={false}
                       className={botao}
-                      aria-label={`Começar: ${activity.title}`}
+                      aria-label={`Começar: ${activityLearnerTitle(activity.title)}`}
                     >
                       <Play className="size-4" fill="currentColor" aria-hidden />
                       Começar

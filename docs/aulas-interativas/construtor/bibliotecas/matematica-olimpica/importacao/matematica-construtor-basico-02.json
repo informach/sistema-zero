@@ -8,7 +8,12 @@
     "slug": "matematica-construtor-basico",
     "title": "Matemática · Construtor · Básico",
     "description": "25 jogos em cinco ilhas. Em cada jogo, explore duas rodadas e resolva um cartão de desafio. Volte ao mapa para acompanhar suas estrelas.",
-    "curriculumFramework": null
+    "curriculumFramework": null,
+    "learner": {
+      "title": "Oficina dos Quebra-Cabeças",
+      "invitation": "Um bloco escondido, uma régua sem o zero e a última peça. Qual você encaixa primeiro?",
+      "label": "Matemática · 1 de 3"
+    }
   },
   "activities": [
     {
@@ -16,8 +21,8 @@
       "key": "mo.construtor.relogio.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 18",
-        "description": "Resolver, conferir e explicar uma relação de relogio.",
+        "title": "Um filme bem curtinho",
+        "description": "Relógio e horas: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -85,21 +90,40 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma tarefa começa às 9h e dura 25 minutos. Quantos minutos depois das 9h ela termina?",
+                    "prompt": "O filme começou às 9h40 e durou 35 minutos. A que horas terminou?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Primeiro ande até as 10h. Quantos minutos já passaram?",
+                      "Até as 10h foram 20 minutos. Ande os que faltam para 35."
                     ],
-                    "kind": "numeric",
+                    "kind": "choice",
                     "config": {
-                      "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"]
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "9h75"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "10h05"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "10h15"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "9h15"
+                        }
+                      ]
                     },
                     "solution": {
-                      "value": 25.0,
-                      "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Termina às 9h25; o intervalo é 25 minutos."
+                      "answerId": "opcao-3",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "9h75 não existe. Com 60 minutos começa outra hora.",
+                        "opcao-2": "10h05 é só 25 minutos depois das 9h40.",
+                        "opcao-4": "9h15 é antes das 9h40. O filme ainda nem tinha começado."
+                      },
+                      "explanation": "Das 9h40 às 10h são 20 minutos. Faltam 15: 10h15."
                     },
                     "representationTools": "math-board"
                   }
@@ -133,7 +157,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Relogio",
+              "topic": "Relógio e horas",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -169,8 +193,8 @@
       "key": "mo.construtor.relogio.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 19",
-        "description": "Resolver, conferir e explicar uma relação de relogio.",
+        "title": "Treino antes e depois das dez",
+        "description": "Relógio e horas: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -238,21 +262,45 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma tarefa começa às 9h e dura 30 minutos. Quantos minutos depois das 9h ela termina?",
+                    "prompt": "O treino começou às 9h50 e terminou às 10h20. Quanto tempo durou?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Quanto falta para dar 10h, saindo das 9h50?",
+                      "Até as 10h são 10 minutos. Junte os minutos das 10h às 10h20."
                     ],
-                    "kind": "numeric",
+                    "kind": "choice",
                     "config": {
-                      "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"]
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "70 minutos"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "20 minutos"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "1 hora e 30 minutos"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "40 minutos"
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "30 minutos"
+                        }
+                      ]
                     },
                     "solution": {
-                      "value": 30.0,
-                      "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Termina às 9h30; o intervalo é 30 minutos."
+                      "answerId": "opcao-5",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "70 é 50 mais 20. Das 9h50 às 10h não passam 50 minutos.",
+                        "opcao-2": "20 minutos é só a parte depois das 10h.",
+                        "opcao-3": "1 hora e 30 minutos depois das 9h50 já são 11h20.",
+                        "opcao-4": "40 minutos depois das 9h50 já são 10h30."
+                      },
+                      "explanation": "Das 9h50 às 10h são 10 minutos. Das 10h às 10h20 são 20. 10 + 20 = 30 minutos."
                     },
                     "representationTools": "math-board"
                   }
@@ -286,7 +334,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Relogio",
+              "topic": "Relógio e horas",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -322,8 +370,8 @@
       "key": "mo.construtor.relogio.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 20",
-        "description": "Resolver, conferir e explicar uma relação de relogio.",
+        "title": "Quando a música começou?",
+        "description": "Relógio e horas: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -391,21 +439,45 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma tarefa começa às 9h e dura 35 minutos. Quantos minutos depois das 9h ela termina?",
+                    "prompt": "A aula de música terminou às 10h10. Ela durou 35 minutos. A que horas começou?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Volte primeiro das 10h10 até as 10h. Quantos minutos foram?",
+                      "Você já voltou 10 minutos. Volte mais 25 a partir das 10h."
                     ],
-                    "kind": "numeric",
+                    "kind": "choice",
                     "config": {
-                      "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"]
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "10h45"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "9h35"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "9h45"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "9h25"
+                        },
+                        {
+                          "id": "opcao-5",
+                          "label": "10h25"
+                        }
+                      ]
                     },
                     "solution": {
-                      "value": 35.0,
-                      "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Termina às 9h35; o intervalo é 35 minutos."
+                      "answerId": "opcao-2",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "10h45 é depois do fim da aula. O começo vem antes.",
+                        "opcao-3": "Das 9h45 às 10h10 são 25 minutos. A aula durou 35.",
+                        "opcao-4": "Das 9h25 às 10h10 são 45 minutos. A aula durou 35.",
+                        "opcao-5": "10h25 é depois das 10h10. A aula já tinha terminado."
+                      },
+                      "explanation": "Volte 10 minutos: 10h. Volte mais 25: 9h35."
                     },
                     "representationTools": "math-board"
                   }
@@ -439,7 +511,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Relogio",
+              "topic": "Relógio e horas",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -475,8 +547,8 @@
       "key": "mo.construtor.regua.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 21",
-        "description": "Resolver, conferir e explicar uma relação de regua.",
+        "title": "Fita que começa no três",
+        "description": "Medir com a régua: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -544,10 +616,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma fita começa na marca 2 e termina na marca 8 de uma régua em centímetros. Quanto mede?",
+                    "prompt": "Uma fita começa na marca 3 da régua e termina na marca 9. Quantos centímetros ela mede?",
                     "hints": [
-                      "Use a mesma unidade e observe a diferença entre início e fim.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Marque os espaços da régua que ficam embaixo da fita.",
+                      "Comece no espaço entre o 3 e o 4. Pare no 9."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -558,156 +630,188 @@
                       }
                     },
                     "solution": {
-                      "value": 6.0,
+                      "value": 6,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "8−2=6 cm."
+                      "misreads": [
+                        {
+                          "value": 9,
+                          "feedback": "9 é onde a fita termina. Ela não começa no zero."
+                        },
+                        {
+                          "value": 7,
+                          "feedback": "7 é o número de marcas. Entre elas há um espaço a menos."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "12 é 3 mais 9. A fita vai de uma marca até a outra."
+                        }
+                      ],
+                      "explanation": "Do 3 ao 9 são 6 espaços de 1 cm: 9 − 3 = 6 cm."
                     },
                     "representationTools": "math-board",
                     "figure": {
                       "kind": "illustration",
-                      "title": "Observe e mostre sua ideia",
-                      "description": "Uma fita começa na marca 2 e termina na marca 8 de uma régua em centímetros. Quanto mede?",
+                      "title": "Observe o desenho",
+                      "description": "Régua de 0 a 10. A fita vai da marca 3 até a marca 9.",
                       "width": 800,
-                      "height": 440,
+                      "height": 300,
                       "elements": [
                         {
+                          "shape": "line",
+                          "points": [[40, 190], [760, 190]],
+                          "color": "ink",
+                          "dashed": false
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[40.0, 190], [40.0, 215]],
+                          "color": "ink",
+                          "dashed": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [33.3, 248.4],
+                          "text": "0",
+                          "size": 24,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[112.0, 190], [112.0, 215]],
+                          "color": "ink",
+                          "dashed": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [105.3, 248.4],
+                          "text": "1",
+                          "size": 24,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[184.0, 190], [184.0, 215]],
+                          "color": "ink",
+                          "dashed": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [177.3, 248.4],
+                          "text": "2",
+                          "size": 24,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[256.0, 190], [256.0, 215]],
+                          "color": "ink",
+                          "dashed": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [249.3, 248.4],
+                          "text": "3",
+                          "size": 24,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[328.0, 190], [328.0, 215]],
+                          "color": "ink",
+                          "dashed": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [321.3, 248.4],
+                          "text": "4",
+                          "size": 24,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[400.0, 190], [400.0, 215]],
+                          "color": "ink",
+                          "dashed": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [393.3, 248.4],
+                          "text": "5",
+                          "size": 24,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[472.0, 190], [472.0, 215]],
+                          "color": "ink",
+                          "dashed": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [465.3, 248.4],
+                          "text": "6",
+                          "size": 24,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[544.0, 190], [544.0, 215]],
+                          "color": "ink",
+                          "dashed": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [537.3, 248.4],
+                          "text": "7",
+                          "size": 24,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[616.0, 190], [616.0, 215]],
+                          "color": "ink",
+                          "dashed": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [609.3, 248.4],
+                          "text": "8",
+                          "size": 24,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[688.0, 190], [688.0, 215]],
+                          "color": "ink",
+                          "dashed": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [681.3, 248.4],
+                          "text": "9",
+                          "size": 24,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[760.0, 190], [760.0, 215]],
+                          "color": "ink",
+                          "dashed": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [746.6, 248.4],
+                          "text": "10",
+                          "size": 24,
+                          "color": "ink"
+                        },
+                        {
                           "shape": "rect",
-                          "origin": [209.44444444444446, 145],
-                          "width": 433.33333333333337,
-                          "height": 65,
+                          "origin": [256.0, 110],
+                          "width": 432.0,
+                          "height": 56,
                           "color": "teal",
                           "outline": false
-                        },
-                        {
-                          "shape": "line",
-                          "points": [[65.0, 240], [65.0, 270]],
-                          "color": "ink",
-                          "dashed": false
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [60.0, 310],
-                          "text": "0",
-                          "size": 22,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "line",
-                          "points": [[137.22222222222223, 240], [137.22222222222223, 270]],
-                          "color": "ink",
-                          "dashed": false
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [132.22222222222223, 310],
-                          "text": "1",
-                          "size": 22,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "line",
-                          "points": [[209.44444444444446, 240], [209.44444444444446, 270]],
-                          "color": "ink",
-                          "dashed": false
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [204.44444444444446, 310],
-                          "text": "2",
-                          "size": 22,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "line",
-                          "points": [[281.6666666666667, 240], [281.6666666666667, 270]],
-                          "color": "ink",
-                          "dashed": false
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [276.6666666666667, 310],
-                          "text": "3",
-                          "size": 22,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "line",
-                          "points": [[353.8888888888889, 240], [353.8888888888889, 270]],
-                          "color": "ink",
-                          "dashed": false
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [348.8888888888889, 310],
-                          "text": "4",
-                          "size": 22,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "line",
-                          "points": [[426.11111111111114, 240], [426.11111111111114, 270]],
-                          "color": "ink",
-                          "dashed": false
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [421.11111111111114, 310],
-                          "text": "5",
-                          "size": 22,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "line",
-                          "points": [[498.33333333333337, 240], [498.33333333333337, 270]],
-                          "color": "ink",
-                          "dashed": false
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [493.33333333333337, 310],
-                          "text": "6",
-                          "size": 22,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "line",
-                          "points": [[570.5555555555557, 240], [570.5555555555557, 270]],
-                          "color": "ink",
-                          "dashed": false
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [565.5555555555557, 310],
-                          "text": "7",
-                          "size": 22,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "line",
-                          "points": [[642.7777777777778, 240], [642.7777777777778, 270]],
-                          "color": "ink",
-                          "dashed": false
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [637.7777777777778, 310],
-                          "text": "8",
-                          "size": 22,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "line",
-                          "points": [[715.0, 240], [715.0, 270]],
-                          "color": "ink",
-                          "dashed": false
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [710.0, 310],
-                          "text": "9",
-                          "size": 22,
-                          "color": "ink"
                         }
                       ]
                     }
@@ -742,7 +846,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Regua",
+              "topic": "Medir com a régua",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -778,8 +882,8 @@
       "key": "mo.construtor.regua.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 22",
-        "description": "Resolver, conferir e explicar uma relação de regua.",
+        "title": "Do dois ao sete na régua",
+        "description": "Medir com a régua: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -847,10 +951,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma fita começa na marca 3 e termina na marca 6 de uma régua em centímetros. Quanto mede?",
+                    "prompt": "Uma fita começa na marca 2 da régua e termina na marca 7. Quantos centímetros ela mede?",
                     "hints": [
-                      "Use a mesma unidade e observe a diferença entre início e fim.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Marque os espaços da régua que ficam embaixo da fita.",
+                      "Comece no espaço entre o 2 e o 3. Pare no 7."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -861,130 +965,162 @@
                       }
                     },
                     "solution": {
-                      "value": 3.0,
+                      "value": 5,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "6−3=3 cm."
+                      "misreads": [
+                        {
+                          "value": 7,
+                          "feedback": "7 é onde a fita termina. Ela não começa no zero."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "6 é o número de marcas. Entre elas há um espaço a menos."
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "9 é 2 mais 7. A fita vai de uma marca até a outra."
+                        }
+                      ],
+                      "explanation": "Do 2 ao 7 são 5 espaços de 1 cm: 7 − 2 = 5 cm."
                     },
                     "representationTools": "math-board",
                     "figure": {
                       "kind": "illustration",
-                      "title": "Observe e mostre sua ideia",
-                      "description": "Uma fita começa na marca 3 e termina na marca 6 de uma régua em centímetros. Quanto mede?",
+                      "title": "Observe o desenho",
+                      "description": "Régua de 0 a 8. A fita vai da marca 2 até a marca 7.",
                       "width": 800,
-                      "height": 440,
+                      "height": 300,
                       "elements": [
                         {
+                          "shape": "line",
+                          "points": [[40, 190], [760, 190]],
+                          "color": "ink",
+                          "dashed": false
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[40.0, 190], [40.0, 215]],
+                          "color": "ink",
+                          "dashed": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [33.3, 248.4],
+                          "text": "0",
+                          "size": 24,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[130.0, 190], [130.0, 215]],
+                          "color": "ink",
+                          "dashed": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [123.3, 248.4],
+                          "text": "1",
+                          "size": 24,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[220.0, 190], [220.0, 215]],
+                          "color": "ink",
+                          "dashed": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [213.3, 248.4],
+                          "text": "2",
+                          "size": 24,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[310.0, 190], [310.0, 215]],
+                          "color": "ink",
+                          "dashed": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [303.3, 248.4],
+                          "text": "3",
+                          "size": 24,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[400.0, 190], [400.0, 215]],
+                          "color": "ink",
+                          "dashed": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [393.3, 248.4],
+                          "text": "4",
+                          "size": 24,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[490.0, 190], [490.0, 215]],
+                          "color": "ink",
+                          "dashed": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [483.3, 248.4],
+                          "text": "5",
+                          "size": 24,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[580.0, 190], [580.0, 215]],
+                          "color": "ink",
+                          "dashed": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [573.3, 248.4],
+                          "text": "6",
+                          "size": 24,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[670.0, 190], [670.0, 215]],
+                          "color": "ink",
+                          "dashed": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [663.3, 248.4],
+                          "text": "7",
+                          "size": 24,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[760.0, 190], [760.0, 215]],
+                          "color": "ink",
+                          "dashed": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [753.3, 248.4],
+                          "text": "8",
+                          "size": 24,
+                          "color": "ink"
+                        },
+                        {
                           "shape": "rect",
-                          "origin": [343.57142857142856, 145],
-                          "width": 278.57142857142856,
-                          "height": 65,
+                          "origin": [220.0, 110],
+                          "width": 450.0,
+                          "height": 56,
                           "color": "teal",
                           "outline": false
-                        },
-                        {
-                          "shape": "line",
-                          "points": [[65.0, 240], [65.0, 270]],
-                          "color": "ink",
-                          "dashed": false
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [60.0, 310],
-                          "text": "0",
-                          "size": 22,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "line",
-                          "points": [[157.85714285714286, 240], [157.85714285714286, 270]],
-                          "color": "ink",
-                          "dashed": false
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [152.85714285714286, 310],
-                          "text": "1",
-                          "size": 22,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "line",
-                          "points": [[250.71428571428572, 240], [250.71428571428572, 270]],
-                          "color": "ink",
-                          "dashed": false
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [245.71428571428572, 310],
-                          "text": "2",
-                          "size": 22,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "line",
-                          "points": [[343.57142857142856, 240], [343.57142857142856, 270]],
-                          "color": "ink",
-                          "dashed": false
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [338.57142857142856, 310],
-                          "text": "3",
-                          "size": 22,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "line",
-                          "points": [[436.42857142857144, 240], [436.42857142857144, 270]],
-                          "color": "ink",
-                          "dashed": false
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [431.42857142857144, 310],
-                          "text": "4",
-                          "size": 22,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "line",
-                          "points": [[529.2857142857143, 240], [529.2857142857143, 270]],
-                          "color": "ink",
-                          "dashed": false
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [524.2857142857143, 310],
-                          "text": "5",
-                          "size": 22,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "line",
-                          "points": [[622.1428571428571, 240], [622.1428571428571, 270]],
-                          "color": "ink",
-                          "dashed": false
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [617.1428571428571, 310],
-                          "text": "6",
-                          "size": 22,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "line",
-                          "points": [[715.0, 240], [715.0, 270]],
-                          "color": "ink",
-                          "dashed": false
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [710.0, 310],
-                          "text": "7",
-                          "size": 22,
-                          "color": "ink"
                         }
                       ]
                     }
@@ -1019,7 +1155,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Regua",
+              "topic": "Medir com a régua",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -1055,8 +1191,8 @@
       "key": "mo.construtor.regua.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 23",
-        "description": "Resolver, conferir e explicar uma relação de regua.",
+        "title": "Fita que para entre duas marcas",
+        "description": "Resolver e conferir um problema sobre medida com meio centímetro.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1124,10 +1260,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma fita começa na marca 4 e termina na marca 8 de uma régua em centímetros. Quanto mede?",
+                    "prompt": "Uma fita começa na marca 7 da régua e termina em 15,5. Quantos centímetros ela mede?",
                     "hints": [
-                      "Use a mesma unidade e observe a diferença entre início e fim.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Quantos espaços inteiros a fita cobre a partir do 7?",
+                      "Meio espaço vale 0,5 cm. Junte aos inteiros."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1138,156 +1274,266 @@
                       }
                     },
                     "solution": {
-                      "value": 4.0,
+                      "value": 8.5,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "8−4=4 cm."
+                      "misreads": [
+                        {
+                          "value": 15.5,
+                          "feedback": "15,5 é onde a fita termina. Ela não começa no zero."
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "No último espaço a fita cobre só a metade."
+                        },
+                        {
+                          "value": 22.5,
+                          "feedback": "22,5 é 7 mais 15,5. O pedaço da régua antes do 7 não tem fita."
+                        }
+                      ],
+                      "explanation": "Do 7 ao 15 são 8 espaços. Mais meio espaço: 8,5 cm."
                     },
                     "representationTools": "math-board",
                     "figure": {
                       "kind": "illustration",
-                      "title": "Observe e mostre sua ideia",
-                      "description": "Uma fita começa na marca 4 e termina na marca 8 de uma régua em centímetros. Quanto mede?",
+                      "title": "Observe o desenho",
+                      "description": "Régua de 0 a 16. A fita começa na marca 7 e termina no meio do espaço entre o 15 e o 16.",
                       "width": 800,
-                      "height": 440,
+                      "height": 300,
                       "elements": [
                         {
+                          "shape": "line",
+                          "points": [[40, 190], [760, 190]],
+                          "color": "ink",
+                          "dashed": false
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[40.0, 190], [40.0, 215]],
+                          "color": "ink",
+                          "dashed": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [34.4, 247.0],
+                          "text": "0",
+                          "size": 20,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[85.0, 190], [85.0, 215]],
+                          "color": "ink",
+                          "dashed": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [79.4, 247.0],
+                          "text": "1",
+                          "size": 20,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[130.0, 190], [130.0, 215]],
+                          "color": "ink",
+                          "dashed": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [124.4, 247.0],
+                          "text": "2",
+                          "size": 20,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[175.0, 190], [175.0, 215]],
+                          "color": "ink",
+                          "dashed": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [169.4, 247.0],
+                          "text": "3",
+                          "size": 20,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[220.0, 190], [220.0, 215]],
+                          "color": "ink",
+                          "dashed": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [214.4, 247.0],
+                          "text": "4",
+                          "size": 20,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[265.0, 190], [265.0, 215]],
+                          "color": "ink",
+                          "dashed": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [259.4, 247.0],
+                          "text": "5",
+                          "size": 20,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[310.0, 190], [310.0, 215]],
+                          "color": "ink",
+                          "dashed": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [304.4, 247.0],
+                          "text": "6",
+                          "size": 20,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[355.0, 190], [355.0, 215]],
+                          "color": "ink",
+                          "dashed": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [349.4, 247.0],
+                          "text": "7",
+                          "size": 20,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[400.0, 190], [400.0, 215]],
+                          "color": "ink",
+                          "dashed": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [394.4, 247.0],
+                          "text": "8",
+                          "size": 20,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[445.0, 190], [445.0, 215]],
+                          "color": "ink",
+                          "dashed": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [439.4, 247.0],
+                          "text": "9",
+                          "size": 20,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[490.0, 190], [490.0, 215]],
+                          "color": "ink",
+                          "dashed": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [478.8, 247.0],
+                          "text": "10",
+                          "size": 20,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[535.0, 190], [535.0, 215]],
+                          "color": "ink",
+                          "dashed": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [523.8, 247.0],
+                          "text": "11",
+                          "size": 20,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[580.0, 190], [580.0, 215]],
+                          "color": "ink",
+                          "dashed": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [568.8, 247.0],
+                          "text": "12",
+                          "size": 20,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[625.0, 190], [625.0, 215]],
+                          "color": "ink",
+                          "dashed": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [613.8, 247.0],
+                          "text": "13",
+                          "size": 20,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[670.0, 190], [670.0, 215]],
+                          "color": "ink",
+                          "dashed": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [658.8, 247.0],
+                          "text": "14",
+                          "size": 20,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[715.0, 190], [715.0, 215]],
+                          "color": "ink",
+                          "dashed": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [703.8, 247.0],
+                          "text": "15",
+                          "size": 20,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[760.0, 190], [760.0, 215]],
+                          "color": "ink",
+                          "dashed": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [748.8, 247.0],
+                          "text": "16",
+                          "size": 20,
+                          "color": "ink"
+                        },
+                        {
                           "shape": "rect",
-                          "origin": [353.8888888888889, 145],
-                          "width": 288.8888888888889,
-                          "height": 65,
+                          "origin": [355.0, 110],
+                          "width": 382.5,
+                          "height": 56,
                           "color": "teal",
                           "outline": false
-                        },
-                        {
-                          "shape": "line",
-                          "points": [[65.0, 240], [65.0, 270]],
-                          "color": "ink",
-                          "dashed": false
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [60.0, 310],
-                          "text": "0",
-                          "size": 22,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "line",
-                          "points": [[137.22222222222223, 240], [137.22222222222223, 270]],
-                          "color": "ink",
-                          "dashed": false
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [132.22222222222223, 310],
-                          "text": "1",
-                          "size": 22,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "line",
-                          "points": [[209.44444444444446, 240], [209.44444444444446, 270]],
-                          "color": "ink",
-                          "dashed": false
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [204.44444444444446, 310],
-                          "text": "2",
-                          "size": 22,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "line",
-                          "points": [[281.6666666666667, 240], [281.6666666666667, 270]],
-                          "color": "ink",
-                          "dashed": false
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [276.6666666666667, 310],
-                          "text": "3",
-                          "size": 22,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "line",
-                          "points": [[353.8888888888889, 240], [353.8888888888889, 270]],
-                          "color": "ink",
-                          "dashed": false
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [348.8888888888889, 310],
-                          "text": "4",
-                          "size": 22,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "line",
-                          "points": [[426.11111111111114, 240], [426.11111111111114, 270]],
-                          "color": "ink",
-                          "dashed": false
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [421.11111111111114, 310],
-                          "text": "5",
-                          "size": 22,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "line",
-                          "points": [[498.33333333333337, 240], [498.33333333333337, 270]],
-                          "color": "ink",
-                          "dashed": false
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [493.33333333333337, 310],
-                          "text": "6",
-                          "size": 22,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "line",
-                          "points": [[570.5555555555557, 240], [570.5555555555557, 270]],
-                          "color": "ink",
-                          "dashed": false
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [565.5555555555557, 310],
-                          "text": "7",
-                          "size": 22,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "line",
-                          "points": [[642.7777777777778, 240], [642.7777777777778, 270]],
-                          "color": "ink",
-                          "dashed": false
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [637.7777777777778, 310],
-                          "text": "8",
-                          "size": 22,
-                          "color": "ink"
-                        },
-                        {
-                          "shape": "line",
-                          "points": [[715.0, 240], [715.0, 270]],
-                          "color": "ink",
-                          "dashed": false
-                        },
-                        {
-                          "shape": "text",
-                          "origin": [710.0, 310],
-                          "text": "9",
-                          "size": 22,
-                          "color": "ink"
                         }
                       ]
                     }
@@ -1322,7 +1568,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Regua",
+              "topic": "Medir com a régua",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -1358,8 +1604,8 @@
       "key": "mo.construtor.regua.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 24",
-        "description": "Resolver, conferir e explicar uma relação de regua.",
+        "title": "Onde a fita termina?",
+        "description": "Medir com a régua: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1427,10 +1673,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma fita começa na marca 5 e termina na marca 10 de uma régua em centímetros. Quanto mede?",
+                    "prompt": "Uma fita de 8 cm começa na marca 5 da régua. Em que marca ela termina?",
                     "hints": [
-                      "Use a mesma unidade e observe a diferença entre início e fim.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Ponha o começo da fita no 5. Ela vai para a direita.",
+                      "Marque 8 espaços a partir do 5. Em que marca você parou?"
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1441,181 +1687,277 @@
                       }
                     },
                     "solution": {
-                      "value": 5.0,
+                      "value": 13,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "10−5=5 cm."
+                      "misreads": [
+                        {
+                          "value": 8,
+                          "feedback": "8 é o tamanho da fita. Ela começa no 5, não no zero."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "Do 5 ao 12 são só 7 cm. A fita tem 8."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "3 é 8 menos 5. A fita começa no 5 e vai para a direita."
+                        }
+                      ],
+                      "explanation": "Do 5, ande 8 cm para a direita: 5 + 8 = 13."
                     },
                     "representationTools": "math-board",
                     "figure": {
                       "kind": "illustration",
-                      "title": "Observe e mostre sua ideia",
-                      "description": "Uma fita começa na marca 5 e termina na marca 10 de uma régua em centímetros. Quanto mede?",
+                      "title": "Observe o desenho",
+                      "description": "Régua de 0 a 16. Uma seta marca o 5, onde começa a fita de 8 cm.",
                       "width": 800,
-                      "height": 440,
+                      "height": 300,
                       "elements": [
                         {
-                          "shape": "rect",
-                          "origin": [360.4545454545455, 145],
-                          "width": 295.4545454545455,
-                          "height": 65,
-                          "color": "teal",
-                          "outline": false
+                          "shape": "line",
+                          "points": [[40, 190], [760, 190]],
+                          "color": "ink",
+                          "dashed": false
                         },
                         {
                           "shape": "line",
-                          "points": [[65.0, 240], [65.0, 270]],
+                          "points": [[40.0, 190], [40.0, 215]],
                           "color": "ink",
                           "dashed": false
                         },
                         {
                           "shape": "text",
-                          "origin": [60.0, 310],
+                          "origin": [34.4, 247.0],
                           "text": "0",
-                          "size": 22,
+                          "size": 20,
                           "color": "ink"
                         },
                         {
                           "shape": "line",
-                          "points": [[124.0909090909091, 240], [124.0909090909091, 270]],
+                          "points": [[85.0, 190], [85.0, 215]],
                           "color": "ink",
                           "dashed": false
                         },
                         {
                           "shape": "text",
-                          "origin": [119.0909090909091, 310],
+                          "origin": [79.4, 247.0],
                           "text": "1",
-                          "size": 22,
+                          "size": 20,
                           "color": "ink"
                         },
                         {
                           "shape": "line",
-                          "points": [[183.1818181818182, 240], [183.1818181818182, 270]],
+                          "points": [[130.0, 190], [130.0, 215]],
                           "color": "ink",
                           "dashed": false
                         },
                         {
                           "shape": "text",
-                          "origin": [178.1818181818182, 310],
+                          "origin": [124.4, 247.0],
                           "text": "2",
-                          "size": 22,
+                          "size": 20,
                           "color": "ink"
                         },
                         {
                           "shape": "line",
-                          "points": [[242.27272727272728, 240], [242.27272727272728, 270]],
+                          "points": [[175.0, 190], [175.0, 215]],
                           "color": "ink",
                           "dashed": false
                         },
                         {
                           "shape": "text",
-                          "origin": [237.27272727272728, 310],
+                          "origin": [169.4, 247.0],
                           "text": "3",
-                          "size": 22,
+                          "size": 20,
                           "color": "ink"
                         },
                         {
                           "shape": "line",
-                          "points": [[301.3636363636364, 240], [301.3636363636364, 270]],
+                          "points": [[220.0, 190], [220.0, 215]],
                           "color": "ink",
                           "dashed": false
                         },
                         {
                           "shape": "text",
-                          "origin": [296.3636363636364, 310],
+                          "origin": [214.4, 247.0],
                           "text": "4",
-                          "size": 22,
+                          "size": 20,
                           "color": "ink"
                         },
                         {
                           "shape": "line",
-                          "points": [[360.4545454545455, 240], [360.4545454545455, 270]],
+                          "points": [[265.0, 190], [265.0, 215]],
                           "color": "ink",
                           "dashed": false
                         },
                         {
                           "shape": "text",
-                          "origin": [355.4545454545455, 310],
+                          "origin": [259.4, 247.0],
                           "text": "5",
-                          "size": 22,
+                          "size": 20,
                           "color": "ink"
                         },
                         {
                           "shape": "line",
-                          "points": [[419.54545454545456, 240], [419.54545454545456, 270]],
+                          "points": [[310.0, 190], [310.0, 215]],
                           "color": "ink",
                           "dashed": false
                         },
                         {
                           "shape": "text",
-                          "origin": [414.54545454545456, 310],
+                          "origin": [304.4, 247.0],
                           "text": "6",
-                          "size": 22,
+                          "size": 20,
                           "color": "ink"
                         },
                         {
                           "shape": "line",
-                          "points": [[478.6363636363636, 240], [478.6363636363636, 270]],
+                          "points": [[355.0, 190], [355.0, 215]],
                           "color": "ink",
                           "dashed": false
                         },
                         {
                           "shape": "text",
-                          "origin": [473.6363636363636, 310],
+                          "origin": [349.4, 247.0],
                           "text": "7",
-                          "size": 22,
+                          "size": 20,
                           "color": "ink"
                         },
                         {
                           "shape": "line",
-                          "points": [[537.7272727272727, 240], [537.7272727272727, 270]],
+                          "points": [[400.0, 190], [400.0, 215]],
                           "color": "ink",
                           "dashed": false
                         },
                         {
                           "shape": "text",
-                          "origin": [532.7272727272727, 310],
+                          "origin": [394.4, 247.0],
                           "text": "8",
-                          "size": 22,
+                          "size": 20,
                           "color": "ink"
                         },
                         {
                           "shape": "line",
-                          "points": [[596.8181818181819, 240], [596.8181818181819, 270]],
+                          "points": [[445.0, 190], [445.0, 215]],
                           "color": "ink",
                           "dashed": false
                         },
                         {
                           "shape": "text",
-                          "origin": [591.8181818181819, 310],
+                          "origin": [439.4, 247.0],
                           "text": "9",
-                          "size": 22,
+                          "size": 20,
                           "color": "ink"
                         },
                         {
                           "shape": "line",
-                          "points": [[655.909090909091, 240], [655.909090909091, 270]],
+                          "points": [[490.0, 190], [490.0, 215]],
                           "color": "ink",
                           "dashed": false
                         },
                         {
                           "shape": "text",
-                          "origin": [650.909090909091, 310],
+                          "origin": [478.8, 247.0],
                           "text": "10",
-                          "size": 22,
+                          "size": 20,
                           "color": "ink"
                         },
                         {
                           "shape": "line",
-                          "points": [[715.0, 240], [715.0, 270]],
+                          "points": [[535.0, 190], [535.0, 215]],
                           "color": "ink",
                           "dashed": false
                         },
                         {
                           "shape": "text",
-                          "origin": [710.0, 310],
+                          "origin": [523.8, 247.0],
                           "text": "11",
-                          "size": 22,
+                          "size": 20,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[580.0, 190], [580.0, 215]],
+                          "color": "ink",
+                          "dashed": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [568.8, 247.0],
+                          "text": "12",
+                          "size": 20,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[625.0, 190], [625.0, 215]],
+                          "color": "ink",
+                          "dashed": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [613.8, 247.0],
+                          "text": "13",
+                          "size": 20,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[670.0, 190], [670.0, 215]],
+                          "color": "ink",
+                          "dashed": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [658.8, 247.0],
+                          "text": "14",
+                          "size": 20,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[715.0, 190], [715.0, 215]],
+                          "color": "ink",
+                          "dashed": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [703.8, 247.0],
+                          "text": "15",
+                          "size": 20,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[760.0, 190], [760.0, 215]],
+                          "color": "ink",
+                          "dashed": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [748.8, 247.0],
+                          "text": "16",
+                          "size": 20,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "line",
+                          "points": [[265.0, 95], [265.0, 186]],
+                          "color": "amber",
+                          "dashed": false
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [264.0, 89.1],
+                          "text": "A fita começa aqui",
+                          "size": 26,
+                          "color": "amber"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [282.6, 139.1],
+                          "text": "Fita de 8 cm",
+                          "size": 26,
                           "color": "ink"
                         }
                       ]
@@ -1651,7 +1993,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Regua",
+              "topic": "Medir com a régua",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -1687,8 +2029,8 @@
       "key": "mo.construtor.fracoes.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 25",
-        "description": "Resolver, conferir e explicar uma relação de fracoes.",
+        "title": "Doze centímetros em seis pedaços",
+        "description": "Frações: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1756,10 +2098,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma fita de 12 cm é repartida em seis partes iguais. Quanto mede cada parte?",
+                    "prompt": "Uma fita de 12 cm foi cortada em 6 partes iguais. Quanto mede cada parte?",
                     "hints": [
-                      "Marque qual é o todo antes e depois de cada ação.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Comece com 1 cm em cada parte. As 6 partes cobrem a fita toda?",
+                      "Compare as 6 partes com a fita de 12 cm. Elas têm que terminar juntas."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -1770,10 +2112,23 @@
                       }
                     },
                     "solution": {
-                      "value": 2.0,
+                      "value": 2,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "12÷6=2 cm."
+                      "misreads": [
+                        {
+                          "value": 1,
+                          "feedback": "6 partes de 1 cm fazem só 6 cm. A fita tem 12."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "6 partes de 3 cm fazem 18 cm. A fita tem 12."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "6 partes de 4 cm fazem 24 cm. A fita tem 12."
+                        }
+                      ],
+                      "explanation": "6 partes de 2 cm fazem 12 cm: 12 ÷ 6 = 2."
                     },
                     "representationTools": "math-board"
                   }
@@ -1807,7 +2162,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Fracoes",
+              "topic": "Frações",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -1843,8 +2198,8 @@
       "key": "mo.construtor.fracoes.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 26",
-        "description": "Resolver, conferir e explicar uma relação de fracoes.",
+        "title": "Metade em cima e embaixo",
+        "description": "Resolver e conferir um problema sobre metade de uma figura.",
         "objectives": [
           {
             "key": "objetivo",
@@ -1912,24 +2267,34 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma fita de 18 cm é repartida em seis partes iguais. Quanto mede cada parte?",
+                    "prompt": "Metade da fita de cima está pintada. A fita de baixo tem 6 partes iguais. Quantas partes você pinta para ficar igual?",
                     "hints": [
-                      "Marque qual é o todo antes e depois de cada ação.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Pinte uma parte. O amarelo já chegou ao meio?",
+                      "A metade divide as 6 partes em dois grupos iguais."
                     ],
                     "kind": "numeric",
                     "config": {
                       "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"],
-                      "unit": {
-                        "symbol": "cm"
-                      }
+                      "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 3.0,
+                      "value": 3,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "18÷6=3 cm."
+                      "misreads": [
+                        {
+                          "value": 2,
+                          "feedback": "Com 2 partes o amarelo não chega ao meio da fita."
+                        },
+                        {
+                          "value": 1,
+                          "feedback": "1 parte de 6 é um pedaço pequeno. A metade é maior."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "Com 4 partes o amarelo passa do meio da fita."
+                        }
+                      ],
+                      "explanation": "Pintar 3 de 6 partes cobre metade da fita: 3/6 é igual a 1/2."
                     },
                     "representationTools": "math-board"
                   }
@@ -1963,7 +2328,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Fracoes",
+              "topic": "Frações",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -1999,8 +2364,8 @@
       "key": "mo.construtor.fracoes.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 27",
-        "description": "Resolver, conferir e explicar uma relação de fracoes.",
+        "title": "Três partes de uma fita cortada",
+        "description": "Frações: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2068,10 +2433,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma fita de 24 cm é repartida em seis partes iguais. Quanto mede cada parte?",
+                    "prompt": "Uma fita de 48 cm foi cortada em 8 partes iguais. Quanto medem 3 partes juntas?",
                     "hints": [
-                      "Marque qual é o todo antes e depois de cada ação.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Descubra primeiro quanto mede uma parte: 48 dividido por 8.",
+                      "Cada parte mede 6 cm. Agora junte 3 partes."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2082,10 +2447,27 @@
                       }
                     },
                     "solution": {
-                      "value": 4.0,
+                      "value": 18,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "24÷6=4 cm."
+                      "misreads": [
+                        {
+                          "value": 6,
+                          "feedback": "6 cm é uma parte só. São 3 partes juntas."
+                        },
+                        {
+                          "value": 16,
+                          "feedback": "16 é 48 dividido por 3. A fita foi cortada em 8 partes."
+                        },
+                        {
+                          "value": 24,
+                          "feedback": "24 cm são 4 partes. A pergunta quer 3."
+                        },
+                        {
+                          "value": 11,
+                          "feedback": "11 é 8 mais 3. Falta descobrir quanto mede cada parte."
+                        }
+                      ],
+                      "explanation": "Cada parte mede 48 ÷ 8 = 6 cm. 3 partes: 6 + 6 + 6 = 18 cm."
                     },
                     "representationTools": "math-board"
                   }
@@ -2119,7 +2501,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Fracoes",
+              "topic": "Frações",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -2155,8 +2537,8 @@
       "key": "mo.construtor.fracoes.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 28",
-        "description": "Resolver, conferir e explicar uma relação de fracoes.",
+        "title": "De que tamanho era a fita?",
+        "description": "Frações: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2224,10 +2606,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma fita de 30 cm é repartida em seis partes iguais. Quanto mede cada parte?",
+                    "prompt": "Uma fita foi cortada em 6 partes iguais. 3 partes juntas medem 15 cm. Quanto media a fita inteira?",
                     "hints": [
-                      "Marque qual é o todo antes e depois de cada ação.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Descubra primeiro quanto mede uma parte. 3 partes medem 15 cm.",
+                      "Cada parte mede 5 cm. Agora junte as 6 partes."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2238,10 +2620,27 @@
                       }
                     },
                     "solution": {
-                      "value": 5.0,
+                      "value": 30,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "30÷6=5 cm."
+                      "misreads": [
+                        {
+                          "value": 90,
+                          "feedback": "90 é 15 vezes 6. Os 15 cm já são 3 partes."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "5 cm é uma parte só. A pergunta quer a fita inteira."
+                        },
+                        {
+                          "value": 18,
+                          "feedback": "18 é 15 mais 3. O 3 é o número de partes, não de centímetros."
+                        },
+                        {
+                          "value": 45,
+                          "feedback": "45 cm são 9 partes. A fita tinha 6."
+                        }
+                      ],
+                      "explanation": "Cada parte mede 15 ÷ 3 = 5 cm. A fita inteira: 6 × 5 = 30 cm."
                     },
                     "representationTools": "math-board"
                   }
@@ -2275,7 +2674,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Fracoes",
+              "topic": "Frações",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -2311,8 +2710,8 @@
       "key": "mo.construtor.porcentagem.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 29",
-        "description": "Resolver, conferir e explicar uma relação de porcentagem.",
+        "title": "Um pedaço chamado 25%",
+        "description": "Porcentagem: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2380,10 +2779,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Quanto é 25% de 40?",
+                    "prompt": "25% é 1 de 4 partes iguais. Quanto é 25% de 40?",
                     "hints": [
-                      "Diga a qual quantidade a porcentagem se refere em cada etapa.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Reparta os 40 em 4 partes iguais.",
+                      "Pense no número que, repetido 4 vezes, dá 40."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2391,10 +2790,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 10.0,
+                      "value": 10,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "25% é um quarto: 40÷4=10."
+                      "misreads": [
+                        {
+                          "value": 4,
+                          "feedback": "4 é o número de partes. A pergunta quer quanto há em uma."
+                        },
+                        {
+                          "value": 20,
+                          "feedback": "20 é a metade de 40: são 2 das 4 partes."
+                        },
+                        {
+                          "value": 15,
+                          "feedback": "4 partes de 15 dão 60. O total é 40."
+                        }
+                      ],
+                      "explanation": "40 em 4 partes iguais: 40 ÷ 4 = 10. Cada parte é 25%."
                     },
                     "representationTools": "math-board"
                   }
@@ -2464,8 +2876,8 @@
       "key": "mo.construtor.porcentagem.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 30",
-        "description": "Resolver, conferir e explicar uma relação de porcentagem.",
+        "title": "Cinquenta por cento de sessenta",
+        "description": "Porcentagem: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2533,10 +2945,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Quanto é 25% de 60?",
+                    "prompt": "50% são 2 de 4 partes iguais, ou a metade. Quanto é 50% de 60?",
                     "hints": [
-                      "Diga a qual quantidade a porcentagem se refere em cada etapa.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Reparta os 60 em 4 partes iguais. Quanto há em cada uma?",
+                      "Cada parte tem 15. 50% são 2 partes."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2544,10 +2956,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 15.0,
+                      "value": 30,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "25% é um quarto: 60÷4=15."
+                      "misreads": [
+                        {
+                          "value": 15,
+                          "feedback": "15 é uma parte só: 25%."
+                        },
+                        {
+                          "value": 50,
+                          "feedback": "50 é o número da porcentagem. O total é 60."
+                        },
+                        {
+                          "value": 45,
+                          "feedback": "45 são 3 das 4 partes: 75%."
+                        }
+                      ],
+                      "explanation": "50% é a metade: 60 ÷ 2 = 30."
                     },
                     "representationTools": "math-board"
                   }
@@ -2617,8 +3042,8 @@
       "key": "mo.construtor.porcentagem.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 31",
-        "description": "Resolver, conferir e explicar uma relação de porcentagem.",
+        "title": "Três pedaços fazem 75%",
+        "description": "Porcentagem: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2686,10 +3111,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Quanto é 25% de 80?",
+                    "prompt": "75% são 3 de 4 partes iguais. Quanto é 75% de 80?",
                     "hints": [
-                      "Diga a qual quantidade a porcentagem se refere em cada etapa.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Reparta os 80 em 4 partes iguais. Quanto há em cada uma?",
+                      "Cada parte tem 20. 75% são 3 partes."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2697,10 +3122,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 20.0,
+                      "value": 60,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "25% é um quarto: 80÷4=20."
+                      "misreads": [
+                        {
+                          "value": 20,
+                          "feedback": "20 é uma parte só: 25%."
+                        },
+                        {
+                          "value": 40,
+                          "feedback": "40 é a metade: 50%."
+                        },
+                        {
+                          "value": 75,
+                          "feedback": "75 é o número da porcentagem. O total é 80."
+                        },
+                        {
+                          "value": 80,
+                          "feedback": "80 são as 4 partes: 100%."
+                        }
+                      ],
+                      "explanation": "Cada parte tem 80 ÷ 4 = 20. 3 partes: 20 + 20 + 20 = 60."
                     },
                     "representationTools": "math-board"
                   }
@@ -2770,8 +3212,8 @@
       "key": "mo.construtor.porcentagem.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 32",
-        "description": "Resolver, conferir e explicar uma relação de porcentagem.",
+        "title": "Dez por cento, uma fatia fina",
+        "description": "Porcentagem: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2839,10 +3281,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Quanto é 25% de 100?",
+                    "prompt": "10% é 1 de 10 partes iguais. Quanto é 10% de 70?",
                     "hints": [
-                      "Diga a qual quantidade a porcentagem se refere em cada etapa.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Reparta os 70 em 10 partes iguais.",
+                      "Pense no número que, repetido 10 vezes, dá 70."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -2850,10 +3292,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 25.0,
+                      "value": 7,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "25% é um quarto: 100÷4=25."
+                      "misreads": [
+                        {
+                          "value": 10,
+                          "feedback": "10 é o número de partes. A pergunta quer quanto há em uma."
+                        },
+                        {
+                          "value": 60,
+                          "feedback": "60 é 70 menos 10. Aqui os 70 se repartem em 10 partes."
+                        },
+                        {
+                          "value": 35,
+                          "feedback": "35 é a metade de 70: 50%."
+                        },
+                        {
+                          "value": 14,
+                          "feedback": "14 são 2 das 10 partes: 20%."
+                        }
+                      ],
+                      "explanation": "70 em 10 partes iguais: 70 ÷ 10 = 7."
                     },
                     "representationTools": "math-board"
                   }
@@ -2923,8 +3382,8 @@
       "key": "mo.construtor.proporcao.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 33",
-        "description": "Resolver, conferir e explicar uma relação de proporcao.",
+        "title": "Duas claras, seis escuras",
+        "description": "Proporção: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -2992,10 +3451,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Para cada 2 peças claras há 6 escuras. Se há 4 claras, quantas escuras mantêm a razão?",
+                    "prompt": "Para cada 2 peças claras há 6 escuras. Com 4 peças claras, quantas são as escuras?",
                     "hints": [
-                      "Mantenha as grandezas e a unidade identificadas ao comparar a razão.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Ponha mais um modelo igual. Quantas claras há agora?",
+                      "As claras dobraram. As escuras também dobram."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3003,10 +3462,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 12.0,
+                      "value": 12,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Dobrar uma quantidade exige dobrar a outra para conservar a razão."
+                      "misreads": [
+                        {
+                          "value": 6,
+                          "feedback": "6 são as escuras de 1 modelo. Com 4 claras são 2 modelos."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "8 só soma 2 às escuras. Cada modelo novo traz mais 6."
+                        },
+                        {
+                          "value": 10,
+                          "feedback": "10 é 4 mais 6. A pergunta quer só as escuras."
+                        }
+                      ],
+                      "explanation": "4 claras são 2 modelos. Cada um tem 6 escuras: 6 + 6 = 12."
                     },
                     "representationTools": "math-board"
                   }
@@ -3040,7 +3512,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Proporcao",
+              "topic": "Proporção",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -3076,8 +3548,8 @@
       "key": "mo.construtor.proporcao.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 34",
-        "description": "Resolver, conferir e explicar uma relação de proporcao.",
+        "title": "Três claras para cinco escuras",
+        "description": "Proporção: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3145,10 +3617,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Para cada 3 peças claras há 3 escuras. Se há 6 claras, quantas escuras mantêm a razão?",
+                    "prompt": "Para cada 3 peças claras há 5 escuras. Com 9 peças claras, quantas são as escuras?",
                     "hints": [
-                      "Mantenha as grandezas e a unidade identificadas ao comparar a razão.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Ponha modelos iguais até ter 9 peças claras. Quantos modelos são?",
+                      "São 3 modelos. Cada um tem 5 escuras."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3156,10 +3628,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 6.0,
+                      "value": 15,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Dobrar uma quantidade exige dobrar a outra para conservar a razão."
+                      "misreads": [
+                        {
+                          "value": 11,
+                          "feedback": "11 só soma 2 às claras. Cada modelo traz 3 claras e 5 escuras."
+                        },
+                        {
+                          "value": 10,
+                          "feedback": "10 são as escuras de 2 modelos. Com 9 claras são 3."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "5 são as escuras de 1 modelo só."
+                        }
+                      ],
+                      "explanation": "9 claras são 3 modelos. Cada um tem 5 escuras: 3 × 5 = 15."
                     },
                     "representationTools": "math-board"
                   }
@@ -3193,7 +3678,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Proporcao",
+              "topic": "Proporção",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -3229,8 +3714,8 @@
       "key": "mo.construtor.proporcao.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 35",
-        "description": "Resolver, conferir e explicar uma relação de proporcao.",
+        "title": "O mosaico no espelho",
+        "description": "Resolver e conferir um problema sobre simetria no espelho.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3298,10 +3783,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Para cada 4 peças claras há 4 escuras. Se há 8 claras, quantas escuras mantêm a razão?",
+                    "prompt": "O mosaico fica igual dos dois lados do espelho. O lado direito já começou a ser pintado. Quantos quadradinhos faltam pintar?",
                     "hints": [
-                      "Mantenha as grandezas e a unidade identificadas ao comparar a razão.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Quantos quadradinhos estão pintados do lado esquerdo?",
+                      "Procure no lado direito os que já têm par."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3309,10 +3794,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 8.0,
+                      "value": 5,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Dobrar uma quantidade exige dobrar a outra para conservar a razão."
+                      "misreads": [
+                        {
+                          "value": 7,
+                          "feedback": "7 são os pintados do lado esquerdo. O direito já tem 2."
+                        },
+                        {
+                          "value": 2,
+                          "feedback": "2 são os que já estão pintados no direito."
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "9 junta os pintados dos dois lados. Faltam menos."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "Com 6, um quadradinho não teria par do outro lado."
+                        }
+                      ],
+                      "explanation": "O lado esquerdo tem 7 pintados e o direito já tem 2: 7 − 2 = 5."
                     },
                     "representationTools": "math-board"
                   }
@@ -3346,7 +3848,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Proporcao",
+              "topic": "Proporção",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -3382,8 +3884,8 @@
       "key": "mo.construtor.proporcao.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 36",
-        "description": "Resolver, conferir e explicar uma relação de proporcao.",
+        "title": "Das escuras para as claras",
+        "description": "Proporção: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3451,10 +3953,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Para cada 5 peças claras há 5 escuras. Se há 10 claras, quantas escuras mantêm a razão?",
+                    "prompt": "Para cada 4 peças claras há 3 escuras. Com 15 peças escuras, quantas são as claras?",
                     "hints": [
-                      "Mantenha as grandezas e a unidade identificadas ao comparar a razão.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Cada modelo tem 3 escuras. Quantos modelos dão 15 escuras?",
+                      "São 5 modelos. Cada um tem 4 claras."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3462,10 +3964,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 10.0,
+                      "value": 20,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Dobrar uma quantidade exige dobrar a outra para conservar a razão."
+                      "misreads": [
+                        {
+                          "value": 16,
+                          "feedback": "16 só soma 1 às escuras. Cada modelo traz 4 claras e 3 escuras."
+                        },
+                        {
+                          "value": 60,
+                          "feedback": "60 é 4 vezes 15. As 15 escuras não são 15 modelos."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "12 são as claras de 3 modelos. Com 15 escuras são 5."
+                        },
+                        {
+                          "value": 24,
+                          "feedback": "24 são as claras de 6 modelos. Com 15 escuras são 5."
+                        }
+                      ],
+                      "explanation": "15 escuras são 5 modelos. Cada um tem 4 claras: 5 × 4 = 20."
                     },
                     "representationTools": "math-board"
                   }
@@ -3499,7 +4018,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Proporcao",
+              "topic": "Proporção",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -3535,8 +4054,8 @@
       "key": "mo.construtor.perimetro.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 37",
-        "description": "Resolver, conferir e explicar uma relação de perimetro.",
+        "title": "Cartão baixinho e comprido",
+        "description": "Perímetro: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3604,10 +4123,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um retângulo tem lados 2 cm e 6 cm. Qual é o perímetro?",
+                    "prompt": "Um cartão mede 5 cm de largura e 2 cm de altura. Quanto mede o contorno?",
                     "hints": [
-                      "Acompanhe somente o contorno externo; observe bordas compartilhadas.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Toque nos lados, um por um, até dar a volta.",
+                      "São 2 lados de 5 cm e 2 lados de 2 cm. Junte os quatro."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3618,38 +4137,51 @@
                       }
                     },
                     "solution": {
-                      "value": 16.0,
+                      "value": 14,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "2+6+2+6=16 cm."
+                      "misreads": [
+                        {
+                          "value": 7,
+                          "feedback": "7 é uma largura e uma altura. O contorno tem 4 lados."
+                        },
+                        {
+                          "value": 10,
+                          "feedback": "10 é a parte de dentro: 2 fileiras de 5. O contorno é só a borda."
+                        },
+                        {
+                          "value": 12,
+                          "feedback": "12 são 3 lados. Falta 1 lado de 2 cm."
+                        }
+                      ],
+                      "explanation": "São 4 lados: 5 + 2 + 5 + 2 = 14 cm."
                     },
                     "representationTools": "math-board",
                     "figure": {
                       "kind": "illustration",
-                      "title": "Observe e mostre sua ideia",
-                      "description": "Um retângulo tem lados 2 cm e 6 cm. Qual é o perímetro?",
+                      "title": "Observe o desenho",
+                      "description": "Um cartão com 5 cm de largura e 2 cm de altura.",
                       "width": 800,
-                      "height": 440,
+                      "height": 306,
                       "elements": [
                         {
                           "shape": "rect",
-                          "origin": [170, 110],
-                          "width": 420,
-                          "height": 210,
+                          "origin": [180.0, 40],
+                          "width": 440.0,
+                          "height": 176.0,
                           "color": "teal",
                           "outline": true
                         },
                         {
                           "shape": "text",
-                          "origin": [345, 365],
-                          "text": "2 cm",
+                          "origin": [366.4, 266.5],
+                          "text": "5 cm",
                           "size": 30,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
-                          "origin": [620, 230],
-                          "text": "6 cm",
+                          "origin": [646.4, 138.5],
+                          "text": "2 cm",
                           "size": 30,
                           "color": "ink"
                         }
@@ -3686,7 +4218,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Perimetro",
+              "topic": "Perímetro",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -3722,8 +4254,8 @@
       "key": "mo.construtor.perimetro.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 38",
-        "description": "Resolver, conferir e explicar uma relação de perimetro.",
+        "title": "Um cartão de lados iguais",
+        "description": "Perímetro: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3791,10 +4323,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um retângulo tem lados 3 cm e 3 cm. Qual é o perímetro?",
+                    "prompt": "Um cartão quadrado tem 3 cm em cada lado. Quanto mede o contorno?",
                     "hints": [
-                      "Acompanhe somente o contorno externo; observe bordas compartilhadas.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Toque nos lados, um por um, até dar a volta.",
+                      "São 4 lados de 3 cm. Junte os quatro."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3805,37 +4337,50 @@
                       }
                     },
                     "solution": {
-                      "value": 12.0,
+                      "value": 12,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "3+3+3+3=12 cm."
+                      "misreads": [
+                        {
+                          "value": 9,
+                          "feedback": "9 são 3 lados. O quadrado tem 4."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "6 são só 2 lados. O quadrado tem 4."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "3 cm é um lado só."
+                        }
+                      ],
+                      "explanation": "O quadrado tem 4 lados iguais: 3 + 3 + 3 + 3 = 12 cm."
                     },
                     "representationTools": "math-board",
                     "figure": {
                       "kind": "illustration",
-                      "title": "Observe e mostre sua ideia",
-                      "description": "Um retângulo tem lados 3 cm e 3 cm. Qual é o perímetro?",
+                      "title": "Observe o desenho",
+                      "description": "Um cartão quadrado com 3 cm em cada lado.",
                       "width": 800,
-                      "height": 440,
+                      "height": 380,
                       "elements": [
                         {
                           "shape": "rect",
-                          "origin": [170, 110],
-                          "width": 420,
-                          "height": 210,
+                          "origin": [275.0, 40],
+                          "width": 250.0,
+                          "height": 250.0,
                           "color": "teal",
                           "outline": true
                         },
                         {
                           "shape": "text",
-                          "origin": [345, 365],
+                          "origin": [366.4, 340.5],
                           "text": "3 cm",
                           "size": 30,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
-                          "origin": [620, 230],
+                          "origin": [551.4, 175.5],
                           "text": "3 cm",
                           "size": 30,
                           "color": "ink"
@@ -3873,7 +4418,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Perimetro",
+              "topic": "Perímetro",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -3909,8 +4454,8 @@
       "key": "mo.construtor.perimetro.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 39",
-        "description": "Resolver, conferir e explicar uma relação de perimetro.",
+        "title": "A volta completa no cartão",
+        "description": "Perímetro: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -3978,10 +4523,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um retângulo tem lados 4 cm e 4 cm. Qual é o perímetro?",
+                    "prompt": "Um cartão mede 5 cm por 3 cm. Quanto mede o contorno?",
                     "hints": [
-                      "Acompanhe somente o contorno externo; observe bordas compartilhadas.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "O cartão tem 2 lados de 5 cm e 2 lados de 3 cm.",
+                      "Uma largura e uma altura dão 8. Faltam os outros 2 lados."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -3992,38 +4537,55 @@
                       }
                     },
                     "solution": {
-                      "value": 16.0,
+                      "value": 16,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "4+4+4+4=16 cm."
+                      "misreads": [
+                        {
+                          "value": 8,
+                          "feedback": "8 é uma largura e uma altura. O contorno tem 4 lados."
+                        },
+                        {
+                          "value": 15,
+                          "feedback": "15 é a parte de dentro: 3 fileiras de 5. O contorno é só a borda."
+                        },
+                        {
+                          "value": 13,
+                          "feedback": "13 são 3 lados. Falta 1 lado de 3 cm."
+                        },
+                        {
+                          "value": 11,
+                          "feedback": "11 são 3 lados. Falta 1 lado de 5 cm."
+                        }
+                      ],
+                      "explanation": "São 4 lados: 5 + 3 + 5 + 3 = 16 cm."
                     },
                     "representationTools": "math-board",
                     "figure": {
                       "kind": "illustration",
-                      "title": "Observe e mostre sua ideia",
-                      "description": "Um retângulo tem lados 4 cm e 4 cm. Qual é o perímetro?",
+                      "title": "Observe o desenho",
+                      "description": "Um cartão com 5 cm de largura e 3 cm de altura.",
                       "width": 800,
-                      "height": 440,
+                      "height": 380,
                       "elements": [
                         {
                           "shape": "rect",
-                          "origin": [170, 110],
-                          "width": 420,
-                          "height": 210,
+                          "origin": [191.7, 40],
+                          "width": 416.7,
+                          "height": 250.0,
                           "color": "teal",
                           "outline": true
                         },
                         {
                           "shape": "text",
-                          "origin": [345, 365],
-                          "text": "4 cm",
+                          "origin": [366.4, 340.5],
+                          "text": "5 cm",
                           "size": 30,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
-                          "origin": [620, 230],
-                          "text": "4 cm",
+                          "origin": [634.7, 175.5],
+                          "text": "3 cm",
                           "size": 30,
                           "color": "ink"
                         }
@@ -4060,7 +4622,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Perimetro",
+              "topic": "Perímetro",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -4096,8 +4658,8 @@
       "key": "mo.construtor.perimetro.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 40",
-        "description": "Resolver, conferir e explicar uma relação de perimetro.",
+        "title": "Do contorno até o lado",
+        "description": "Perímetro: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4165,10 +4727,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um retângulo tem lados 5 cm e 5 cm. Qual é o perímetro?",
+                    "prompt": "O contorno de um quadrado mede 20 cm. Quanto mede cada lado?",
                     "hints": [
-                      "Acompanhe somente o contorno externo; observe bordas compartilhadas.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "O quadrado tem 4 lados iguais. Juntos, eles medem 20 cm.",
+                      "Reparta 20 em 4 partes iguais."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4179,39 +4741,70 @@
                       }
                     },
                     "solution": {
-                      "value": 20.0,
+                      "value": 5,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "5+5+5+5=20 cm."
+                      "misreads": [
+                        {
+                          "value": 4,
+                          "feedback": "4 é o número de lados. A pergunta quer a medida de um."
+                        },
+                        {
+                          "value": 10,
+                          "feedback": "10 cm são 2 lados juntos."
+                        },
+                        {
+                          "value": 80,
+                          "feedback": "80 é 4 vezes 20. Um lado é menor que o contorno."
+                        },
+                        {
+                          "value": 16,
+                          "feedback": "16 é 20 menos 4. Aqui os 20 cm se repartem nos 4 lados."
+                        }
+                      ],
+                      "explanation": "Os 20 cm se repartem em 4 lados iguais: 20 ÷ 4 = 5 cm."
                     },
                     "representationTools": "math-board",
                     "figure": {
                       "kind": "illustration",
-                      "title": "Observe e mostre sua ideia",
-                      "description": "Um retângulo tem lados 5 cm e 5 cm. Qual é o perímetro?",
+                      "title": "Observe o desenho",
+                      "description": "Um quadrado com contorno de 20 cm. A medida dos lados está com uma interrogação.",
                       "width": 800,
-                      "height": 440,
+                      "height": 380,
                       "elements": [
                         {
                           "shape": "rect",
-                          "origin": [170, 110],
-                          "width": 420,
-                          "height": 210,
+                          "origin": [275.0, 40],
+                          "width": 250.0,
+                          "height": 250.0,
                           "color": "teal",
                           "outline": true
                         },
                         {
                           "shape": "text",
-                          "origin": [345, 365],
-                          "text": "5 cm",
+                          "origin": [366.4, 340.5],
+                          "text": "? cm",
                           "size": 30,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
-                          "origin": [620, 230],
-                          "text": "5 cm",
+                          "origin": [551.4, 175.5],
+                          "text": "? cm",
                           "size": 30,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [337.3, 156.8],
+                          "text": "Contorno",
+                          "size": 28,
+                          "color": "ink"
+                        },
+                        {
+                          "shape": "text",
+                          "origin": [360.8, 194.8],
+                          "text": "20 cm",
+                          "size": 28,
                           "color": "ink"
                         }
                       ]
@@ -4247,7 +4840,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Perimetro",
+              "topic": "Perímetro",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -4283,8 +4876,8 @@
       "key": "mo.construtor.area.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 41",
-        "description": "Resolver, conferir e explicar uma relação de area.",
+        "title": "Duas fileiras cobrem o chão",
+        "description": "Área: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4352,10 +4945,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um retângulo tem 2 linhas e 6 colunas de quadradinhos unitários. Qual é a área?",
+                    "prompt": "O chão tem 2 fileiras com 6 quadradinhos cada uma. Quantos quadradinhos cobrem o chão?",
                     "hints": [
-                      "Marque a superfície contada e explique a unidade quadrada.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Pinte a primeira fileira. Já são 6 quadradinhos.",
+                      "A outra fileira também tem 6. Junte as duas."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4363,10 +4956,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 12.0,
+                      "value": 12,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "2×6=12 unidades quadradas."
+                      "misreads": [
+                        {
+                          "value": 8,
+                          "feedback": "8 é 2 mais 6. São 2 fileiras, e cada uma tem 6."
+                        },
+                        {
+                          "value": 16,
+                          "feedback": "16 é a medida do contorno. A pergunta quer o chão todo."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "6 é uma fileira só. São 2."
+                        }
+                      ],
+                      "explanation": "São 2 fileiras de 6: 6 + 6 = 12 quadradinhos."
                     },
                     "representationTools": "math-board",
                     "figure": {
@@ -4505,7 +5111,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Area",
+              "topic": "Área",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -4541,8 +5147,8 @@
       "key": "mo.construtor.area.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 42",
-        "description": "Resolver, conferir e explicar uma relação de area.",
+        "title": "Chão de três fileiras",
+        "description": "Área: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4610,10 +5216,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um retângulo tem 3 linhas e 3 colunas de quadradinhos unitários. Qual é a área?",
+                    "prompt": "O chão tem 3 fileiras com 5 quadradinhos cada uma. Quantos quadradinhos cobrem o chão?",
                     "hints": [
-                      "Marque a superfície contada e explique a unidade quadrada.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Pinte uma fileira. Já são 5 quadradinhos.",
+                      "Cada fileira aumenta a conta em 5. São 3 fileiras."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4621,88 +5227,149 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 9.0,
+                      "value": 15,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "3×3=9 unidades quadradas."
+                      "misreads": [
+                        {
+                          "value": 8,
+                          "feedback": "8 é 3 mais 5. São 3 fileiras, e cada uma tem 5."
+                        },
+                        {
+                          "value": 10,
+                          "feedback": "10 são 2 fileiras. O chão tem 3."
+                        },
+                        {
+                          "value": 16,
+                          "feedback": "16 é a medida do contorno. A pergunta quer o chão todo."
+                        }
+                      ],
+                      "explanation": "São 3 fileiras de 5: 3 × 5 = 15 quadradinhos."
                     },
                     "representationTools": "math-board",
                     "figure": {
                       "kind": "illustration",
-                      "title": "Observe e mostre sua ideia",
-                      "description": "Um retângulo tem 3 linhas e 3 colunas de quadradinhos unitários. Qual é a área?",
+                      "title": "Observe o desenho",
+                      "description": "Um chão com 3 fileiras de 5 quadradinhos.",
                       "width": 800,
-                      "height": 440,
+                      "height": 246,
                       "elements": [
                         {
                           "shape": "rect",
-                          "origin": [100, 70],
-                          "width": 65,
-                          "height": 65,
+                          "origin": [245, 30],
+                          "width": 62,
+                          "height": 62,
                           "color": "teal",
                           "outline": true
                         },
                         {
                           "shape": "rect",
-                          "origin": [165, 70],
-                          "width": 65,
-                          "height": 65,
+                          "origin": [307, 30],
+                          "width": 62,
+                          "height": 62,
                           "color": "teal",
                           "outline": true
                         },
                         {
                           "shape": "rect",
-                          "origin": [230, 70],
-                          "width": 65,
-                          "height": 65,
+                          "origin": [369, 30],
+                          "width": 62,
+                          "height": 62,
                           "color": "teal",
                           "outline": true
                         },
                         {
                           "shape": "rect",
-                          "origin": [100, 135],
-                          "width": 65,
-                          "height": 65,
+                          "origin": [431, 30],
+                          "width": 62,
+                          "height": 62,
                           "color": "teal",
                           "outline": true
                         },
                         {
                           "shape": "rect",
-                          "origin": [165, 135],
-                          "width": 65,
-                          "height": 65,
+                          "origin": [493, 30],
+                          "width": 62,
+                          "height": 62,
                           "color": "teal",
                           "outline": true
                         },
                         {
                           "shape": "rect",
-                          "origin": [230, 135],
-                          "width": 65,
-                          "height": 65,
+                          "origin": [245, 92],
+                          "width": 62,
+                          "height": 62,
                           "color": "teal",
                           "outline": true
                         },
                         {
                           "shape": "rect",
-                          "origin": [100, 200],
-                          "width": 65,
-                          "height": 65,
+                          "origin": [307, 92],
+                          "width": 62,
+                          "height": 62,
                           "color": "teal",
                           "outline": true
                         },
                         {
                           "shape": "rect",
-                          "origin": [165, 200],
-                          "width": 65,
-                          "height": 65,
+                          "origin": [369, 92],
+                          "width": 62,
+                          "height": 62,
                           "color": "teal",
                           "outline": true
                         },
                         {
                           "shape": "rect",
-                          "origin": [230, 200],
-                          "width": 65,
-                          "height": 65,
+                          "origin": [431, 92],
+                          "width": 62,
+                          "height": 62,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [493, 92],
+                          "width": 62,
+                          "height": 62,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [245, 154],
+                          "width": 62,
+                          "height": 62,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [307, 154],
+                          "width": 62,
+                          "height": 62,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [369, 154],
+                          "width": 62,
+                          "height": 62,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [431, 154],
+                          "width": 62,
+                          "height": 62,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [493, 154],
+                          "width": 62,
+                          "height": 62,
                           "color": "teal",
                           "outline": true
                         }
@@ -4739,7 +5406,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Area",
+              "topic": "Área",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -4775,8 +5442,8 @@
       "key": "mo.construtor.area.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 43",
-        "description": "Resolver, conferir e explicar uma relação de area.",
+        "title": "O que o tapete não cobre",
+        "description": "Área: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -4844,10 +5511,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um retângulo tem 4 linhas e 4 colunas de quadradinhos unitários. Qual é a área?",
+                    "prompt": "O chão tem 4 fileiras com 6 quadradinhos cada uma. Um tapete cobre 5 deles. Quantos quadradinhos ficam à vista?",
                     "hints": [
-                      "Marque a superfície contada e explique a unidade quadrada.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Descubra primeiro o chão todo: 4 fileiras de 6.",
+                      "O chão todo tem 24. Tire os 5 que o tapete cobre."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -4855,144 +5522,261 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 16.0,
+                      "value": 19,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "4×4=16 unidades quadradas."
+                      "misreads": [
+                        {
+                          "value": 24,
+                          "feedback": "24 é o chão todo. O tapete cobre 5."
+                        },
+                        {
+                          "value": 29,
+                          "feedback": "29 é 24 mais 5. O tapete esconde quadradinhos."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "5 são os que estão embaixo do tapete."
+                        }
+                      ],
+                      "explanation": "O chão tem 4 × 6 = 24 quadradinhos. 24 − 5 = 19 à vista."
                     },
                     "representationTools": "math-board",
                     "figure": {
                       "kind": "illustration",
-                      "title": "Observe e mostre sua ideia",
-                      "description": "Um retângulo tem 4 linhas e 4 colunas de quadradinhos unitários. Qual é a área?",
+                      "title": "Observe o desenho",
+                      "description": "Um chão com 4 fileiras de 6 quadradinhos. O tapete cobre 5 quadradinhos da fileira de cima.",
                       "width": 800,
-                      "height": 440,
+                      "height": 308,
                       "elements": [
                         {
                           "shape": "rect",
-                          "origin": [100, 70],
-                          "width": 65,
-                          "height": 65,
+                          "origin": [214, 30],
+                          "width": 62,
+                          "height": 62,
                           "color": "teal",
                           "outline": true
                         },
                         {
                           "shape": "rect",
-                          "origin": [165, 70],
-                          "width": 65,
-                          "height": 65,
+                          "origin": [220, 36],
+                          "width": 50,
+                          "height": 50,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [276, 30],
+                          "width": 62,
+                          "height": 62,
                           "color": "teal",
                           "outline": true
                         },
                         {
                           "shape": "rect",
-                          "origin": [230, 70],
-                          "width": 65,
-                          "height": 65,
+                          "origin": [282, 36],
+                          "width": 50,
+                          "height": 50,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [338, 30],
+                          "width": 62,
+                          "height": 62,
                           "color": "teal",
                           "outline": true
                         },
                         {
                           "shape": "rect",
-                          "origin": [295, 70],
-                          "width": 65,
-                          "height": 65,
+                          "origin": [344, 36],
+                          "width": 50,
+                          "height": 50,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [400, 30],
+                          "width": 62,
+                          "height": 62,
                           "color": "teal",
                           "outline": true
                         },
                         {
                           "shape": "rect",
-                          "origin": [100, 135],
-                          "width": 65,
-                          "height": 65,
+                          "origin": [406, 36],
+                          "width": 50,
+                          "height": 50,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [462, 30],
+                          "width": 62,
+                          "height": 62,
                           "color": "teal",
                           "outline": true
                         },
                         {
                           "shape": "rect",
-                          "origin": [165, 135],
-                          "width": 65,
-                          "height": 65,
+                          "origin": [468, 36],
+                          "width": 50,
+                          "height": 50,
+                          "color": "amber",
+                          "outline": false
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [524, 30],
+                          "width": 62,
+                          "height": 62,
                           "color": "teal",
                           "outline": true
                         },
                         {
                           "shape": "rect",
-                          "origin": [230, 135],
-                          "width": 65,
-                          "height": 65,
+                          "origin": [214, 92],
+                          "width": 62,
+                          "height": 62,
                           "color": "teal",
                           "outline": true
                         },
                         {
                           "shape": "rect",
-                          "origin": [295, 135],
-                          "width": 65,
-                          "height": 65,
+                          "origin": [276, 92],
+                          "width": 62,
+                          "height": 62,
                           "color": "teal",
                           "outline": true
                         },
                         {
                           "shape": "rect",
-                          "origin": [100, 200],
-                          "width": 65,
-                          "height": 65,
+                          "origin": [338, 92],
+                          "width": 62,
+                          "height": 62,
                           "color": "teal",
                           "outline": true
                         },
                         {
                           "shape": "rect",
-                          "origin": [165, 200],
-                          "width": 65,
-                          "height": 65,
+                          "origin": [400, 92],
+                          "width": 62,
+                          "height": 62,
                           "color": "teal",
                           "outline": true
                         },
                         {
                           "shape": "rect",
-                          "origin": [230, 200],
-                          "width": 65,
-                          "height": 65,
+                          "origin": [462, 92],
+                          "width": 62,
+                          "height": 62,
                           "color": "teal",
                           "outline": true
                         },
                         {
                           "shape": "rect",
-                          "origin": [295, 200],
-                          "width": 65,
-                          "height": 65,
+                          "origin": [524, 92],
+                          "width": 62,
+                          "height": 62,
                           "color": "teal",
                           "outline": true
                         },
                         {
                           "shape": "rect",
-                          "origin": [100, 265],
-                          "width": 65,
-                          "height": 65,
+                          "origin": [214, 154],
+                          "width": 62,
+                          "height": 62,
                           "color": "teal",
                           "outline": true
                         },
                         {
                           "shape": "rect",
-                          "origin": [165, 265],
-                          "width": 65,
-                          "height": 65,
+                          "origin": [276, 154],
+                          "width": 62,
+                          "height": 62,
                           "color": "teal",
                           "outline": true
                         },
                         {
                           "shape": "rect",
-                          "origin": [230, 265],
-                          "width": 65,
-                          "height": 65,
+                          "origin": [338, 154],
+                          "width": 62,
+                          "height": 62,
                           "color": "teal",
                           "outline": true
                         },
                         {
                           "shape": "rect",
-                          "origin": [295, 265],
-                          "width": 65,
-                          "height": 65,
+                          "origin": [400, 154],
+                          "width": 62,
+                          "height": 62,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [462, 154],
+                          "width": 62,
+                          "height": 62,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [524, 154],
+                          "width": 62,
+                          "height": 62,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [214, 216],
+                          "width": 62,
+                          "height": 62,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [276, 216],
+                          "width": 62,
+                          "height": 62,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [338, 216],
+                          "width": 62,
+                          "height": 62,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [400, 216],
+                          "width": 62,
+                          "height": 62,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [462, 216],
+                          "width": 62,
+                          "height": 62,
+                          "color": "teal",
+                          "outline": true
+                        },
+                        {
+                          "shape": "rect",
+                          "origin": [524, 216],
+                          "width": 62,
+                          "height": 62,
                           "color": "teal",
                           "outline": true
                         }
@@ -5029,7 +5813,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Area",
+              "topic": "Área",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -5065,8 +5849,8 @@
       "key": "mo.construtor.area.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 44",
-        "description": "Resolver, conferir e explicar uma relação de area.",
+        "title": "Chão com um canto faltando",
+        "description": "Área: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5134,10 +5918,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um retângulo tem 5 linhas e 5 colunas de quadradinhos unitários. Qual é a área?",
+                    "prompt": "Um chão teria 5 fileiras com 5 quadradinhos, mas falta um canto de 2 fileiras com 2. Quantos quadradinhos ele tem?",
                     "hints": [
-                      "Marque a superfície contada e explique a unidade quadrada.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Imagine o quadrado inteiro: 5 fileiras de 5.",
+                      "O quadrado inteiro teria 25. O canto que falta tem 4."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5145,216 +5929,197 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 25.0,
+                      "value": 21,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "5×5=25 unidades quadradas."
+                      "misreads": [
+                        {
+                          "value": 25,
+                          "feedback": "25 é o quadrado inteiro. Falta um canto."
+                        },
+                        {
+                          "value": 23,
+                          "feedback": "23 tira só 2. O canto que falta tem 2 fileiras de 2."
+                        },
+                        {
+                          "value": 29,
+                          "feedback": "29 junta o canto. Ele está faltando no chão."
+                        }
+                      ],
+                      "explanation": "O quadrado inteiro teria 25. O canto tem 2 × 2 = 4. 25 − 4 = 21."
                     },
                     "representationTools": "math-board",
                     "figure": {
                       "kind": "illustration",
-                      "title": "Observe e mostre sua ideia",
-                      "description": "Um retângulo tem 5 linhas e 5 colunas de quadradinhos unitários. Qual é a área?",
+                      "title": "Observe o desenho",
+                      "description": "Um chão de 5 fileiras com 5 quadradinhos, sem o canto de cima à direita, de 2 fileiras com 2.",
                       "width": 800,
-                      "height": 440,
+                      "height": 370,
                       "elements": [
                         {
                           "shape": "rect",
-                          "origin": [100.0, 70.0],
-                          "width": 58.0,
-                          "height": 58.0,
+                          "origin": [245, 30],
+                          "width": 62,
+                          "height": 62,
                           "color": "teal",
                           "outline": true
                         },
                         {
                           "shape": "rect",
-                          "origin": [158.0, 70.0],
-                          "width": 58.0,
-                          "height": 58.0,
+                          "origin": [307, 30],
+                          "width": 62,
+                          "height": 62,
                           "color": "teal",
                           "outline": true
                         },
                         {
                           "shape": "rect",
-                          "origin": [216.0, 70.0],
-                          "width": 58.0,
-                          "height": 58.0,
+                          "origin": [369, 30],
+                          "width": 62,
+                          "height": 62,
                           "color": "teal",
                           "outline": true
                         },
                         {
                           "shape": "rect",
-                          "origin": [274.0, 70.0],
-                          "width": 58.0,
-                          "height": 58.0,
+                          "origin": [245, 92],
+                          "width": 62,
+                          "height": 62,
                           "color": "teal",
                           "outline": true
                         },
                         {
                           "shape": "rect",
-                          "origin": [332.0, 70.0],
-                          "width": 58.0,
-                          "height": 58.0,
+                          "origin": [307, 92],
+                          "width": 62,
+                          "height": 62,
                           "color": "teal",
                           "outline": true
                         },
                         {
                           "shape": "rect",
-                          "origin": [100.0, 128.0],
-                          "width": 58.0,
-                          "height": 58.0,
+                          "origin": [369, 92],
+                          "width": 62,
+                          "height": 62,
                           "color": "teal",
                           "outline": true
                         },
                         {
                           "shape": "rect",
-                          "origin": [158.0, 128.0],
-                          "width": 58.0,
-                          "height": 58.0,
+                          "origin": [245, 154],
+                          "width": 62,
+                          "height": 62,
                           "color": "teal",
                           "outline": true
                         },
                         {
                           "shape": "rect",
-                          "origin": [216.0, 128.0],
-                          "width": 58.0,
-                          "height": 58.0,
+                          "origin": [307, 154],
+                          "width": 62,
+                          "height": 62,
                           "color": "teal",
                           "outline": true
                         },
                         {
                           "shape": "rect",
-                          "origin": [274.0, 128.0],
-                          "width": 58.0,
-                          "height": 58.0,
+                          "origin": [369, 154],
+                          "width": 62,
+                          "height": 62,
                           "color": "teal",
                           "outline": true
                         },
                         {
                           "shape": "rect",
-                          "origin": [332.0, 128.0],
-                          "width": 58.0,
-                          "height": 58.0,
+                          "origin": [431, 154],
+                          "width": 62,
+                          "height": 62,
                           "color": "teal",
                           "outline": true
                         },
                         {
                           "shape": "rect",
-                          "origin": [100.0, 186.0],
-                          "width": 58.0,
-                          "height": 58.0,
+                          "origin": [493, 154],
+                          "width": 62,
+                          "height": 62,
                           "color": "teal",
                           "outline": true
                         },
                         {
                           "shape": "rect",
-                          "origin": [158.0, 186.0],
-                          "width": 58.0,
-                          "height": 58.0,
+                          "origin": [245, 216],
+                          "width": 62,
+                          "height": 62,
                           "color": "teal",
                           "outline": true
                         },
                         {
                           "shape": "rect",
-                          "origin": [216.0, 186.0],
-                          "width": 58.0,
-                          "height": 58.0,
+                          "origin": [307, 216],
+                          "width": 62,
+                          "height": 62,
                           "color": "teal",
                           "outline": true
                         },
                         {
                           "shape": "rect",
-                          "origin": [274.0, 186.0],
-                          "width": 58.0,
-                          "height": 58.0,
+                          "origin": [369, 216],
+                          "width": 62,
+                          "height": 62,
                           "color": "teal",
                           "outline": true
                         },
                         {
                           "shape": "rect",
-                          "origin": [332.0, 186.0],
-                          "width": 58.0,
-                          "height": 58.0,
+                          "origin": [431, 216],
+                          "width": 62,
+                          "height": 62,
                           "color": "teal",
                           "outline": true
                         },
                         {
                           "shape": "rect",
-                          "origin": [100.0, 244.0],
-                          "width": 58.0,
-                          "height": 58.0,
+                          "origin": [493, 216],
+                          "width": 62,
+                          "height": 62,
                           "color": "teal",
                           "outline": true
                         },
                         {
                           "shape": "rect",
-                          "origin": [158.0, 244.0],
-                          "width": 58.0,
-                          "height": 58.0,
+                          "origin": [245, 278],
+                          "width": 62,
+                          "height": 62,
                           "color": "teal",
                           "outline": true
                         },
                         {
                           "shape": "rect",
-                          "origin": [216.0, 244.0],
-                          "width": 58.0,
-                          "height": 58.0,
+                          "origin": [307, 278],
+                          "width": 62,
+                          "height": 62,
                           "color": "teal",
                           "outline": true
                         },
                         {
                           "shape": "rect",
-                          "origin": [274.0, 244.0],
-                          "width": 58.0,
-                          "height": 58.0,
+                          "origin": [369, 278],
+                          "width": 62,
+                          "height": 62,
                           "color": "teal",
                           "outline": true
                         },
                         {
                           "shape": "rect",
-                          "origin": [332.0, 244.0],
-                          "width": 58.0,
-                          "height": 58.0,
+                          "origin": [431, 278],
+                          "width": 62,
+                          "height": 62,
                           "color": "teal",
                           "outline": true
                         },
                         {
                           "shape": "rect",
-                          "origin": [100.0, 302.0],
-                          "width": 58.0,
-                          "height": 58.0,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [158.0, 302.0],
-                          "width": 58.0,
-                          "height": 58.0,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [216.0, 302.0],
-                          "width": 58.0,
-                          "height": 58.0,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [274.0, 302.0],
-                          "width": 58.0,
-                          "height": 58.0,
-                          "color": "teal",
-                          "outline": true
-                        },
-                        {
-                          "shape": "rect",
-                          "origin": [332.0, 302.0],
-                          "width": 58.0,
-                          "height": 58.0,
+                          "origin": [493, 278],
+                          "width": 62,
+                          "height": 62,
                           "color": "teal",
                           "outline": true
                         }
@@ -5391,7 +6156,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Area",
+              "topic": "Área",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -5427,8 +6192,8 @@
       "key": "mo.construtor.cubos.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 45",
-        "description": "Resolver, conferir e explicar uma relação de cubos.",
+        "title": "Um cubo feito de cubinhos",
+        "description": "Cubos, blocos e vistas: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5496,10 +6261,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um bloco tem 2 cubinhos de comprimento, 2 de largura e 2 de altura, sem vazios. Quantos cubinhos há?",
+                    "prompt": "Um bloco tem 2 cubinhos de comprimento, 2 de largura e 2 de altura. Quantos cubinhos ele tem?",
                     "hints": [
-                      "Diferencie cubos, faces e vistas; confira o que pode ficar escondido.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Separe as camadas. Quantos cubinhos há na de baixo?",
+                      "A camada de baixo tem 4. A de cima é igual."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5507,10 +6272,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 8.0,
+                      "value": 8,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "São duas camadas com 4 cubos: 8."
+                      "misreads": [
+                        {
+                          "value": 7,
+                          "feedback": "7 são os que aparecem no desenho. Há 1 cubinho escondido."
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "4 cubinhos são uma camada só. O bloco tem 2 camadas."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "6 é 2 mais 2 mais 2. Conte os cubinhos de cada camada."
+                        }
+                      ],
+                      "explanation": "Cada camada tem 2 × 2 = 4 cubinhos. São 2 camadas: 4 + 4 = 8."
                     },
                     "representationTools": "math-board",
                     "figure": {
@@ -5592,7 +6370,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Cubos",
+              "topic": "Cubos, blocos e vistas",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -5628,8 +6406,8 @@
       "key": "mo.construtor.cubos.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 46",
-        "description": "Resolver, conferir e explicar uma relação de cubos.",
+        "title": "O bloco de dois andares",
+        "description": "Cubos, blocos e vistas: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5697,10 +6475,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um bloco tem 3 cubinhos de comprimento, 2 de largura e 2 de altura, sem vazios. Quantos cubinhos há?",
+                    "prompt": "Um bloco tem 3 cubinhos de comprimento, 2 de largura e 2 de altura. Quantos cubinhos ele tem?",
                     "hints": [
-                      "Diferencie cubos, faces e vistas; confira o que pode ficar escondido.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Separe as camadas. Quantos cubinhos há na de baixo?",
+                      "A camada de baixo tem 6. A de cima é igual."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5708,10 +6486,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 12.0,
+                      "value": 12,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "São duas camadas com 6 cubos: 12."
+                      "misreads": [
+                        {
+                          "value": 10,
+                          "feedback": "10 são os que aparecem no desenho. Há 2 cubinhos escondidos."
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "6 cubinhos são uma camada só. O bloco tem 2 camadas."
+                        },
+                        {
+                          "value": 7,
+                          "feedback": "7 é 3 mais 2 mais 2. Conte os cubinhos de cada camada."
+                        }
+                      ],
+                      "explanation": "Cada camada tem 3 × 2 = 6 cubinhos. São 2 camadas: 6 + 6 = 12."
                     },
                     "representationTools": "math-board",
                     "figure": {
@@ -5793,7 +6584,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Cubos",
+              "topic": "Cubos, blocos e vistas",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -5829,8 +6620,8 @@
       "key": "mo.construtor.cubos.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 47",
-        "description": "Resolver, conferir e explicar uma relação de cubos.",
+        "title": "Três andares de cubinhos",
+        "description": "Cubos, blocos e vistas: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -5898,10 +6689,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um bloco tem 4 cubinhos de comprimento, 2 de largura e 2 de altura, sem vazios. Quantos cubinhos há?",
+                    "prompt": "Um bloco tem 4 cubinhos de comprimento, 2 de largura e 3 de altura. Quantos cubinhos ele tem?",
                     "hints": [
-                      "Diferencie cubos, faces e vistas; confira o que pode ficar escondido.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Quantos cubinhos cabem na camada de baixo? São 2 fileiras de 4.",
+                      "Cada camada tem 8 cubinhos. Junte as 3 camadas."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -5909,56 +6700,73 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 16.0,
+                      "value": 24,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "São duas camadas com 8 cubos: 16."
+                      "misreads": [
+                        {
+                          "value": 9,
+                          "feedback": "9 é 4 mais 2 mais 3. Conte os cubinhos de cada camada."
+                        },
+                        {
+                          "value": 18,
+                          "feedback": "18 são os que aparecem no desenho. Há 6 cubinhos escondidos."
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "8 cubinhos são uma camada só. O bloco tem 3 camadas."
+                        },
+                        {
+                          "value": 16,
+                          "feedback": "16 são 2 camadas. O bloco tem 3."
+                        }
+                      ],
+                      "explanation": "Cada camada tem 4 × 2 = 8 cubinhos. São 3 camadas: 8 + 8 + 8 = 24."
                     },
                     "representationTools": "math-board",
                     "figure": {
                       "kind": "illustration",
-                      "title": "Observe e mostre sua ideia",
-                      "description": "Um bloco tem 4 cubinhos de comprimento, 2 de largura e 2 de altura, sem vazios. Quantos cubinhos há?",
+                      "title": "Observe o desenho",
+                      "description": "Um bloco com 4 cubinhos de comprimento, 2 de largura e 3 de altura.",
                       "width": 800,
-                      "height": 440,
+                      "height": 470,
                       "elements": [
                         {
                           "shape": "polygon",
-                          "points": [[180, 150], [460, 150], [560, 80], [280, 80]],
+                          "points": [[190, 130], [470, 130], [570, 60], [290, 60]],
                           "color": "blue",
                           "outline": true
                         },
                         {
                           "shape": "polygon",
-                          "points": [[180, 150], [460, 150], [460, 330], [180, 330]],
+                          "points": [[190, 130], [470, 130], [470, 380], [190, 380]],
                           "color": "teal",
                           "outline": true
                         },
                         {
                           "shape": "polygon",
-                          "points": [[460, 150], [560, 80], [560, 260], [460, 330]],
+                          "points": [[470, 130], [570, 60], [570, 310], [470, 380]],
                           "color": "violet",
                           "outline": true
                         },
                         {
                           "shape": "text",
-                          "origin": [285, 390],
-                          "text": "4",
-                          "size": 31,
+                          "origin": [204.6, 427.8],
+                          "text": "4 de comprimento",
+                          "size": 28,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
-                          "origin": [575, 190],
-                          "text": "2",
-                          "size": 31,
+                          "origin": [8.8, 264.8],
+                          "text": "3 de altura",
+                          "size": 28,
                           "color": "ink"
                         },
                         {
                           "shape": "text",
-                          "origin": [100, 250],
-                          "text": "2",
-                          "size": 31,
+                          "origin": [575.9, 244.8],
+                          "text": "2 de largura",
+                          "size": 28,
                           "color": "ink"
                         }
                       ]
@@ -5994,7 +6802,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Cubos",
+              "topic": "Cubos, blocos e vistas",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -6030,8 +6838,8 @@
       "key": "mo.construtor.cubos.basic.4",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 48",
-        "description": "Resolver, conferir e explicar uma relação de cubos.",
+        "title": "A caixa já tem cubinhos",
+        "description": "Cubos, blocos e vistas: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -6099,10 +6907,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um bloco tem 5 cubinhos de comprimento, 2 de largura e 2 de altura, sem vazios. Quantos cubinhos há?",
+                    "prompt": "Uma caixa mede 5 cubinhos de comprimento, 2 de largura e 2 de altura. Já há 12 cubinhos dentro. Quantos ainda cabem?",
                     "hints": [
-                      "Diferencie cubos, faces e vistas; confira o que pode ficar escondido.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Descubra primeiro quantos cubinhos cabem na caixa vazia.",
+                      "Na caixa cabem 20. Tire os 12 que já estão dentro."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -6110,10 +6918,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 20.0,
+                      "value": 8,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "São duas camadas com 10 cubos: 20."
+                      "misreads": [
+                        {
+                          "value": 20,
+                          "feedback": "20 é a caixa cheia. Já há 12 cubinhos dentro."
+                        },
+                        {
+                          "value": 32,
+                          "feedback": "32 é 20 mais 12. Os 12 já ocupam lugar na caixa."
+                        },
+                        {
+                          "value": 10,
+                          "feedback": "10 é uma camada só. Falta descontar os 12."
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "9 é 5 mais 2 mais 2. Conte os cubinhos de cada camada."
+                        }
+                      ],
+                      "explanation": "Na caixa cabem 5 × 2 × 2 = 20 cubinhos. Já há 12: 20 − 12 = 8."
                     },
                     "representationTools": "math-board",
                     "figure": {
@@ -6195,7 +7020,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Cubos",
+              "topic": "Cubos, blocos e vistas",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -6231,8 +7056,8 @@
       "key": "mo.construtor.transformacoes.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 49",
-        "description": "Resolver, conferir e explicar uma relação de transformacoes.",
+        "title": "Sete quartos de volta",
+        "description": "Transformações de figuras: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -6300,21 +7125,40 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Uma seta aponta para cima. Quantos quartos de volta no mesmo sentido a trazem à direção inicial?",
+                    "prompt": "Uma seta aponta para a direita. Ela dá 7 quartos de volta, no sentido do relógio. Para onde aponta no fim?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Com 4 quartos a seta dá a volta inteira e aponta para a direita de novo.",
+                      "Dos 7 quartos, tire os 4 da volta inteira. Gire só os 3 que sobram."
                     ],
-                    "kind": "numeric",
+                    "kind": "choice",
                     "config": {
-                      "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal", "fraction"]
+                      "choices": [
+                        {
+                          "id": "opcao-1",
+                          "label": "Para a direita"
+                        },
+                        {
+                          "id": "opcao-2",
+                          "label": "Para cima"
+                        },
+                        {
+                          "id": "opcao-3",
+                          "label": "Para baixo"
+                        },
+                        {
+                          "id": "opcao-4",
+                          "label": "Para a esquerda"
+                        }
+                      ]
                     },
                     "solution": {
-                      "value": 4.0,
-                      "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "Quatro quartos de volta completam uma volta."
+                      "answerId": "opcao-2",
+                      "feedbackByChoiceId": {
+                        "opcao-1": "Para a direita é com 4 ou com 8 quartos. Foram 7.",
+                        "opcao-3": "Para baixo é com 1 ou com 5 quartos. Foram 7.",
+                        "opcao-4": "Para a esquerda é com 2 ou com 6 quartos. Foram 7."
+                      },
+                      "explanation": "4 quartos dão a volta inteira. Faltam 3: para baixo, para a esquerda, para cima."
                     },
                     "representationTools": "math-board"
                   }
@@ -6348,7 +7192,7 @@
           "pedagogicalClassifications": [
             {
               "ageBand": "construtor",
-              "topic": "Transformacoes",
+              "topic": "Transformações de figuras",
               "difficulty": {
                 "from": "basic",
                 "to": "basic"
@@ -6384,8 +7228,8 @@
       "key": "mo.construtor.conjuntos.basic.1",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 50",
-        "description": "Resolver, conferir e explicar uma relação de conjuntos.",
+        "title": "A criança que faz os dois",
+        "description": "Conjuntos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -6453,10 +7297,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um grupo tem 8 participantes; 2 usam somente A e os demais somente B. Quantos usam B?",
+                    "prompt": "No clube, todas as crianças jogam bola ou nadam. 5 jogam bola e 4 nadam. 1 delas faz os dois. Quantas crianças há no clube?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Ache o nome que está nas duas listas.",
+                      "Conte cada nome uma vez só, mesmo o que está nas duas listas."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -6464,10 +7308,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 6.0,
+                      "value": 8,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "8−2=6."
+                      "misreads": [
+                        {
+                          "value": 9,
+                          "feedback": "9 conta duas vezes quem faz os dois."
+                        },
+                        {
+                          "value": 10,
+                          "feedback": "10 é 5 mais 4 mais 1. Quem faz os dois já está nas duas listas."
+                        },
+                        {
+                          "value": 7,
+                          "feedback": "7 deixa de fora quem faz os dois."
+                        }
+                      ],
+                      "explanation": "5 + 4 = 9, mas uma criança foi contada duas vezes: 9 − 1 = 8."
                     },
                     "representationTools": "math-board"
                   }
@@ -6537,8 +7394,8 @@
       "key": "mo.construtor.conjuntos.basic.2",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 51",
-        "description": "Resolver, conferir e explicar uma relação de conjuntos.",
+        "title": "Bola, natação ou as duas?",
+        "description": "Conjuntos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -6606,10 +7463,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um grupo tem 6 participantes; 3 usam somente A e os demais somente B. Quantos usam B?",
+                    "prompt": "No clube, todas as crianças jogam bola ou nadam. 6 jogam bola e 5 nadam. 2 delas fazem os dois. Quantas crianças há no clube?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Ache os nomes que estão nas duas listas.",
+                      "As duas listas somam 11 nomes. 2 deles estão repetidos."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -6617,10 +7474,23 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 3.0,
+                      "value": 9,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "6−3=3."
+                      "misreads": [
+                        {
+                          "value": 11,
+                          "feedback": "11 conta duas vezes quem faz os dois."
+                        },
+                        {
+                          "value": 13,
+                          "feedback": "13 é 6 mais 5 mais 2. Quem faz os dois já está nas duas listas."
+                        },
+                        {
+                          "value": 7,
+                          "feedback": "7 deixa de fora quem faz os dois."
+                        }
+                      ],
+                      "explanation": "6 + 5 = 11, mas 2 crianças foram contadas duas vezes: 11 − 2 = 9."
                     },
                     "representationTools": "math-board"
                   }
@@ -6690,8 +7560,8 @@
       "key": "mo.construtor.conjuntos.basic.3",
       "contentVersion": 2,
       "content": {
-        "title": "Básico · Desafio 52",
-        "description": "Resolver, conferir e explicar uma relação de conjuntos.",
+        "title": "Quem não joga e não nada?",
+        "description": "Conjuntos: resolver, conferir e explicar como pensou.",
         "objectives": [
           {
             "key": "objetivo",
@@ -6759,10 +7629,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Um grupo tem 8 participantes; 4 usam somente A e os demais somente B. Quantos usam B?",
+                    "prompt": "O clube tem 12 crianças. 7 jogam bola, 6 nadam e 3 fazem os dois. Quantas não fazem nenhum dos dois?",
                     "hints": [
-                      "Represente as quantidades e identifique a pergunta.",
-                      "Procure a relação que permanece ou organize os casos."
+                      "Descubra quantas fazem alguma coisa. Quem faz os dois conta uma vez só.",
+                      "10 crianças fazem alguma coisa. O clube tem 12."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -6770,10 +7640,27 @@
                       "acceptedForms": ["integer", "decimal", "fraction"]
                     },
                     "solution": {
-                      "value": 4.0,
+                      "value": 2,
                       "tolerance": 0,
-                      "misreads": [],
-                      "explanation": "8−4=4."
+                      "misreads": [
+                        {
+                          "value": 10,
+                          "feedback": "10 são as crianças que jogam bola, nadam ou fazem os dois."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "5 não jogam bola, mas algumas delas nadam."
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "9 é 12 menos 3. Falta contar quem faz só um dos dois."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "3 são as que fazem os dois."
+                        }
+                      ],
+                      "explanation": "7 + 6 − 3 = 10 crianças fazem alguma coisa. 12 − 10 = 2 não fazem."
                     },
                     "representationTools": "math-board"
                   }

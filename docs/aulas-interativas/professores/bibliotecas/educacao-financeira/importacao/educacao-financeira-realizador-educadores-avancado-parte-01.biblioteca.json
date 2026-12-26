@@ -6,9 +6,14 @@
   "contentVersion": 2,
   "library": {
     "slug": "educacao-financeira-realizador-educadores-avancado",
-    "title": "Educação financeira • Educadores • avancado",
+    "title": "Educação financeira • Educadores • Avançado",
     "description": "Autoria Sistema Zero. Preparação e retomadas com dificuldade relativa à faixa. Importação cria rascunhos; publicação é uma etapa distinta.",
-    "curriculumFramework": null
+    "curriculumFramework": null,
+    "learner": {
+      "title": "Do Plano à Prática",
+      "invitation": "Problemas por dificuldade, matriz, evidência e um plano de ensino seu.",
+      "label": "Para quem ensina · 3 de 3"
+    }
   },
   "activities": [
     {

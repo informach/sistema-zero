@@ -32,6 +32,7 @@ Achar quem ajuda ou ver como se faz.
 
 - Um assunto da ajuda
 - Uma explicação
+- Uma explicação, com a ferramenta ainda não liberada
 - Procurando na ajuda
 - Procura sem resposta
 - Um assunto ainda sem explicação

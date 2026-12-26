@@ -1,1 +1,0 @@
-[engaging, conversational voice] P(x) é igual a x ao quadrado menos 3x mais 5. Calcule P(1).

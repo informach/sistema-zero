@@ -7,11 +7,11 @@ import { IDBFactory } from 'fake-indexeddb'
 import { type ReactNode, useState } from 'react'
 import { handoffFixture, PROFILE_ID } from '../../../pensa/src/components/pensa.fixture'
 import { missionSessionFixture } from '../../../ui/tests/mission-fixture'
+import { fingirNavegacao } from '../support/rota'
 
 // CÓPIAS das exportações, não os namespaces: o `mock.module` do Bun reescreve as exportações
 // vivas, e restaurar com o namespace guardado devolveria o falso aos arquivos seguintes (ver o
 // `pinta-client.test.tsx`).
-const actualNavigation = { ...(await import('next/navigation')) }
 const actualMolda = { ...(await import('@sistemazero/molda')) }
 const actualPinta = { ...(await import('@sistemazero/pinta')) }
 const originalCreatePaletteLibraryStore = actualPinta.createPaletteLibraryStore
@@ -98,12 +98,11 @@ function ObservedMoldaApp({
   )
 }
 
-mock.module('next/navigation', () => ({
-  ...actualNavigation,
+await fingirNavegacao({
   usePathname: () => '/molda',
   useRouter: () => router,
   useSearchParams: () => query,
-}))
+})
 
 mock.module('@sistemazero/molda', () => ({
   ...actualMolda,
@@ -250,7 +249,7 @@ test('falha após ligar a biblioteca solta a ponte antes de tentar novamente', a
   const before = paletteBridgeDetaches
   const view = render(<MoldaClient viewerId={null} studioAvailable={false} />)
   try {
-    await screen.findByText('Não consegui carregar o Molda.')
+    await screen.findByText('O Molda não abriu agora')
     expect(paletteBridgeDetaches).toBe(before + 1)
     failMoldaPersistence = false
     fireEvent.click(screen.getByRole('button', { name: 'Tentar de novo' }))
@@ -261,7 +260,6 @@ test('falha após ligar a biblioteca solta a ponte antes de tentar novamente', a
 })
 
 afterAll(() => {
-  mock.module('next/navigation', () => actualNavigation)
   mock.module('@sistemazero/molda', () => actualMolda)
   mock.module('@sistemazero/pinta', () => actualPinta)
   mock.module('@sistemazero/studio/personal-assets', () => actualPersonal)
@@ -428,7 +426,7 @@ test('missão ocupada mostra a frase autorizada e volta ao plano sem montar o Mo
   ).not.toBeNull()
   expect(screen.queryByTestId('molda-opened')).toBeNull()
   router.push.mockClear()
-  fireEvent.click(screen.getByRole('button', { name: 'Voltar ao plano' }))
+  fireEvent.click(screen.getByRole('button', { name: 'Voltar para o plano' }))
   expect(router.push).toHaveBeenCalledWith(`/pensa?plano=${handoff.project.id}`)
 })
 

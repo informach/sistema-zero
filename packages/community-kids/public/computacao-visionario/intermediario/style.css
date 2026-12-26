@@ -284,16 +284,12 @@ dialog > small,
 }
 .trail {
   position: absolute;
-  left: 16.66%;
-  width: 66.66%;
+  left: 12.5%;
+  width: 75%;
   height: 48%;
   top: 9%;
   color: var(--track);
   pointer-events: none;
-}
-.track:last-child .trail {
-  width: 50%;
-  left: 25%;
 }
 .lane {
   height: 100%;
@@ -1286,7 +1282,7 @@ dialog .chart {
   }
   .lanes {
     gap: 9px;
-    grid-template-rows: 3fr 3fr 2.25fr;
+    grid-template-rows: repeat(3, 1fr);
   }
   .track {
     display: flex;
@@ -2556,10 +2552,6 @@ dialog .chart {
     display: none;
   }
 }
-.track:last-child .trail {
-  width: 75%;
-  left: 12.5%;
-}
 .track:last-child .name strong {
   font-size: clamp(15px, 1.37vw, 22px);
 }
@@ -2770,7 +2762,7 @@ dialog .chart {
 }
 @media (max-width: 745px) and (min-height: 451px) {
   .lanes {
-    grid-template-rows: 3fr 3fr 4fr;
+    grid-template-rows: repeat(3, 1fr);
   }
   .lane .pin {
     height: clamp(24px, 4.2vh, 44px);

@@ -191,7 +191,7 @@ function Fitas({ v }: Readonly<{ v: Valores }>) {
 
 /** Gráfico de barras deitadas, com linha a cada 1 e número a cada 2. */
 function Barras({ v }: Readonly<{ v: Valores }>) {
-  const nomes = lista<string>(v, 'nomes', ['Ana', 'Dedé', 'Debinha', 'Bia']).slice(0, 4)
+  const nomes = lista<string>(v, 'nomes', ['Júlio', 'Dedé', 'Debinha', 'Helena']).slice(0, 4)
   const quantos = lista<number>(v, 'quantos', [6, 8, 3, 5])
   const ate = Math.min(12, num(v, 'ate', 10))
   const u = 350 / ate

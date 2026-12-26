@@ -7,7 +7,7 @@ Juntar num lugar só o que a escola pediu, o que a família sugeriu e o que fico
 1. Voltar para Aprender e o título
 2. Fala do Zappy
 3. Da escola
-4. Da sua família
+4. Da família
 5. O que você começou
 6. “Você já fez”, no Explorador, ou “Cada coisa no seu lugar”, do Construtor em diante
 

@@ -7,10 +7,15 @@ import { adminHeaders, buildApp, jsonRequest, learnerHeaders } from '../helpers'
 // Convívio do Explorador (24/12/2026): no Mural o elogio é uma frase pronta, conferida aqui; no
 // Clube a conversa é livre e a resposta pode citar um jogo que esteja no Mural.
 
-async function cena(band: AgeBand, autor: string = randomUUID(), leitor = randomUUID()) {
+async function cena(
+  band: AgeBand,
+  autor: string = randomUUID(),
+  leitor = randomUUID(),
+  slug = `s-${randomUUID().slice(0, 6)}`,
+) {
   const ctx = buildApp({ fixturePersonalBand: band })
   const space = await ctx.repo.createSpace({
-    slug: `s-${randomUUID().slice(0, 6)}`,
+    slug,
     name: 'Mural',
     description: null,
     iconUrl: null,
@@ -58,7 +63,7 @@ test('no Mural do Explorador só entra frase pronta; o texto livre é recusado',
   const livre = await pedir('POST', `/hub/threads/${jogo.id}/comments`, { body: 'Moro na rua 7' })
   expect(livre.status).toBe(403)
   const frase = await pedir('POST', `/hub/threads/${jogo.id}/comments`, {
-    body: `${FRASES_DO_MURAL[0].texto}!`,
+    body: `${FRASES_DO_MURAL.explorador[0].texto}!`,
   })
   expect(frase.status).toBe(201)
   // Editar a frase para um texto livre também não passa.
@@ -67,6 +72,36 @@ test('no Mural do Explorador só entra frase pronta; o texto livre é recusado',
     version: frase.body.version,
   })
   expect(editado.status).toBe(403)
+})
+
+test('a Faísca reage e usa as frases dela no Mural, sem conversa escrita', async () => {
+  const { channelId, jogo, pedir } = await cena(
+    'faisca',
+    undefined,
+    undefined,
+    'mural-dos-criadores',
+  )
+  for (const frase of FRASES_DO_MURAL.faisca) {
+    const reagiu = await pedir('POST', `/hub/threads/${jogo.id}/reactions`, { emoji: frase.emoji })
+    expect(reagiu.status).toBe(200)
+  }
+  const comentarios = `/hub/threads/${jogo.id}/comments`
+  expect((await pedir('POST', comentarios, { body: 'Moro na rua 7' })).status).toBe(403)
+  // A frase é a da própria faixa: a do Explorador não vale aqui.
+  expect((await pedir('POST', comentarios, { body: 'Me fez rir' })).status).toBe(403)
+  expect((await pedir('POST', comentarios, { body: 'Ficou lindo!' })).status).toBe(201)
+  const conversa = await pedir('POST', `/hub/channels/${channelId}/threads`, {
+    title: 'Oi',
+    body: 'Quem quer jogar?',
+  })
+  expect(conversa.status).toBe(403)
+})
+
+test('fora do Mural a Faísca só lê', async () => {
+  const { jogo, pedir } = await cena('faisca')
+  expect((await pedir('GET', `/hub/threads/${jogo.id}`)).status).toBe(200)
+  const reagiu = await pedir('POST', `/hub/threads/${jogo.id}/reactions`, { emoji: '❤️' })
+  expect(reagiu.status).toBe(403)
 })
 
 test('as outras faixas seguem comentando com as próprias palavras', async () => {

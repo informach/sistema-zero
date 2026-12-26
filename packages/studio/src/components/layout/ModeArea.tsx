@@ -1,3 +1,4 @@
+import { ArrowLeftRight, CodeXml, Puzzle } from 'lucide-react'
 import type { JSX } from 'react'
 import { Suspense } from 'react'
 import type { IDEMode } from '#core'
@@ -10,8 +11,15 @@ import { useProjectStore } from '../../state/projectStore'
 import { SectionErrorFallback } from './ErrorViews'
 import { EditorSkeleton } from './LoadingViews'
 
-function ModeFallback({ name }: { name: string }): JSX.Element {
-  return <EditorSkeleton message={`Carregando modo ${name}…`} />
+/** O que a criança lê enquanto o editor de cada modo chega. */
+const ABRINDO = {
+  Blocos: { titulo: 'Abrindo os blocos', icone: Puzzle },
+  Ponte: { titulo: 'Abrindo a Ponte', icone: ArrowLeftRight },
+  Código: { titulo: 'Abrindo o código', icone: CodeXml },
+} as const
+
+function ModeFallback({ name }: { name: keyof typeof ABRINDO }): JSX.Element {
+  return <EditorSkeleton message={`Carregando modo ${name}…`} kids={ABRINDO[name]} />
 }
 
 export interface ModeAreaProps {

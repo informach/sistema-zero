@@ -30,15 +30,12 @@ test('conjunto na oficina: apagar por ponteiro, desfazer/refazer e reabrir conse
   if (!first) throw Error('Camada ausente')
   first.cells[0] = 0
   await page.goto(`/?faixa=arquiteto&namespace=brush-set-${info.project.name}-${Date.now()}`)
-  await page
-    .locator('input[type=file]')
-    .first()
-    .setInputFiles({
-      name: 'conjunto.pinta.json',
-      mimeType: 'application/json',
-      buffer: Buffer.from(galleryToPintaJson(assets)),
-    })
-  const open = page.getByRole('button', { name: new RegExp(`^Abrir ${original.name} \\(`) })
+  await page.locator('input[type=file][accept^=".pinta.json"]').setInputFiles({
+    name: 'conjunto.pinta.json',
+    mimeType: 'application/json',
+    buffer: Buffer.from(galleryToPintaJson(assets)),
+  })
+  const open = page.getByRole('button', { name: `Abrir ${original.name}`, exact: true })
   await open.click()
   const tip = page.getByRole('button', { name: 'Entendi!', exact: true })
   if (await tip.isVisible()) await tip.click()

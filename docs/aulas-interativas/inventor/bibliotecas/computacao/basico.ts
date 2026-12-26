@@ -6,11 +6,13 @@ import {
   evidence,
   games,
 } from '../../../../../packages/community-kids/public/computacao-inventor/basico/roteiro.json'
+import { libraryLearnerName } from '../../../../../packages/core/src/activity-library/learner-names'
 import { diagnoseActivityDraft } from '../../../../../packages/core/src/activity-library/publication-readiness'
 import {
   ActivityManifestSchema,
   materializeActivityManifestContent,
 } from '../../../../../packages/core/src/activity-manifests'
+import { respostasDaRodada } from './rodadas'
 
 const key = 'computacao-inventor-basico'
 const sourceNamespace = 'informach.computacao'
@@ -35,6 +37,16 @@ const temas = [
     'opinioes',
     'pc-logica-decisoes',
     'Reconhecer razões diferentes, defender uma posição sem ataque e testar se a chegada preserva a leitura do placar.',
+  ],
+  [
+    'entrada-saida',
+    'pc-dados-organizados',
+    'Separar entradas e saídas de um problema, descobrir por testes a regra de uma máquina e corrigir o tipo de um dado.',
+  ],
+  [
+    'solucao',
+    'pc-algoritmos-sequencia',
+    'Descrever uma solução com precisão: ordenar os passos, completar o que falta e escolher a explicação que serve para qualquer quantidade.',
   ],
 ] as const
 function interaction(i: number, j: number, row: string[]) {
@@ -66,15 +78,17 @@ function interaction(i: number, j: number, row: string[]) {
   const exact = (labels: Record<string, string>, sequence: string[]) =>
     order(labels, { mode: 'exact', order: sequence })
 
+  const nova = respostasDaRodada(games[i]!, j)
+  if (nova) return choice(nova.certa, nova.opcoes)
   switch (i) {
     case 0:
       if (!j)
         return choice('types-012021-1', {
           'types-012021-1':
-            'Apelidos como texto, pontos como números, bônus lógico e total numérico',
-          'types-012021-0': 'Total como texto',
+            'Apelidos como texto, pontos como números, bônus lógico e o total como saída',
+          'types-012021-0': 'O apelido como saída',
           mixed: 'Tipos de entrada trocados',
-          'types-012021-2': 'Total lógico',
+          'types-012021-2': 'O bônus como saída',
         })
       if (j === 1)
         return choice('loop-8', {
@@ -139,7 +153,7 @@ function interaction(i: number, j: number, row: string[]) {
     case 3:
       if (!j)
         return choice('reasons-01', {
-          'reasons-01': 'Davi quer perceber o fim e Mel quer ler os pontos',
+          'reasons-01': 'Dedé quer perceber o fim e Júlio quer ler os pontos',
           'reasons-10': 'Inverter os motivos',
           'reasons-00': 'Ambos querem perceber o fim',
           'reasons-11': 'Ambos querem ler os pontos',
@@ -172,6 +186,7 @@ const manifest = ActivityManifestSchema.parse({
     description:
       'Rali Lunar para 11 e 12 anos. Programe e depure um placar, reconstrua uma foto enviada em pacotes e teste ideias com colegas simulados.',
     curriculumFramework: 'BNCC',
+    learner: libraryLearnerName(key),
   },
   activities: games.map((game, i) => {
     const [slug, primaryArea, goal] = temas[i]!

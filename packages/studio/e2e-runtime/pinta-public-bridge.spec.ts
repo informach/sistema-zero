@@ -15,7 +15,7 @@ for (const projection of ['hexagonal', 'isometric'] as const) {
         globalThis.providerProbe.showPintaPlayButton(namespace, projection),
       { namespace, projection },
     )
-    await page.getByRole('button', { name: `Abrir ${name} (Mapa)`, exact: true }).click()
+    await page.getByRole('button', { name: `Abrir ${name}`, exact: true }).click()
     await expect(page.locator(`[data-projected-map-editor="${projection}"]`)).toBeVisible()
     await page.getByRole('button', { name: 'Jogar meu mapa', exact: true }).click()
     const result: {
@@ -68,7 +68,7 @@ test('the real Pinta play button creates a complete regional game on first use',
     (namespace) => globalThis.providerProbe.showPintaPlayButton(namespace),
     namespace,
   )
-  await page.getByRole('button', { name: `Abrir ${name} (Mapa)`, exact: true }).click()
+  await page.getByRole('button', { name: `Abrir ${name}`, exact: true }).click()
   const grid = page.getByRole('img', { name: 'Grade do mapa', exact: true })
   await expect(grid).toBeVisible()
   const canvas = await grid.evaluate((element) => ({

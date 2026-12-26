@@ -20,17 +20,22 @@
         [
           "Chuva no festival",
           "Na chuva, chegaram duas pessoas a mais no terceiro turno. Altere essa entrada e preveja a fila ao fim do quarto turno.",
-          "No terceiro turno, troque cinco chegadas por sete. A equipe continua atendendo até três por vez.",
+          "Mude só o turno em que choveu. Depois refaça a conta a partir dele.",
           "Com duas chegadas extras e o mesmo limite, a fila final passou de duas para quatro pessoas.",
           "Revise a nova entrada e transporte o saldo de cada turno para o próximo. A previsão é para o fim do quarto turno."
         ],
         [
-          "A pausa que faltava",
-          "Sem chuva, a portaria fez uma pausa de um turno. Compare os saldos com a simulação. Quando foi a pausa e qual hipótese falhou?",
+          "A diferença apareceu",
+          "Sem chuva, a fila medida ficou diferente da prevista. Em que turno a diferença começou? E o que pode explicar?",
           "Compare os saldos previstos com os observados. Onde aparece a primeira diferença?",
-          "A pausa no segundo turno explica os cinco que ficaram. O teste mostra por que vale confrontar o modelo com observações.",
-          "A diferença começa no primeiro turno em que a fila observada supera a prevista. As chegadas foram medidas."
+          "Em T2 havia três pessoas na fila e chegaram duas. A medida foi cinco, então ninguém foi atendido. A portaria parou nesse turno.",
+          "Some a fila anterior com quem chegou. Depois compare com a fila medida."
         ]
+      ],
+      "exemplos": [
+        "Exemplo: a fila tinha 2, chegaram 6 e a equipe atende até 5. 2 + 6 = 8 e 8 − 5 = 3. O saldo registrado é 3.",
+        "Exemplo: os saldos eram 1, 4 e 2. Se chega 1 pessoa a mais no segundo turno, o saldo dele vira 5 e o do terceiro vira 3. Refaça a conta a partir da mudança.",
+        "Exemplo: a previsão era 0, 2, 1 e a medida foi 0, 4, 3. O turno 1 bate. A diferença começa no turno 2, e é ali que algo mudou."
       ]
     },
     {
@@ -62,6 +67,11 @@
           "A senha N4 esperou onze minutos. O gráfico facilita comparar durações e a tabela permite verificar o registro.",
           "Use as barras para comparar todas as durações. Observe os códigos, inclusive os da entrada Sul."
         ]
+      ],
+      "exemplos": [
+        "Exemplo: quero as notas da turma B maiores que 7. B com 7 fica de fora, porque 7 não é maior que 7. A com 9 também fica, por ser de outra turma.",
+        "Exemplo: há 4, 8 e uma medida que falhou. A média usa só as duas que existem: 4 + 8 = 12 e 12 ÷ 2 = 6.",
+        "Exemplo: numa tabela com 11, 6 e 14, o maior é 14. No gráfico, é a barra mais comprida. Depois veja de quem é o 14."
       ]
     },
     {
@@ -75,7 +85,7 @@
         [
           "Aproveite o contador",
           "O contador antigo soma os itens da lista. Monte um programa de dois blocos para contar entradas válidas, inclusive reentradas.",
-          "Primeiro remova os cancelados. O contador continua sabendo contar a lista que recebeu.",
+          "Que leitura da lista não pode entrar na conta? Qual bloco tira só ela?",
           "O filtro adapta a entrada. O contador antigo ainda serve e as reentradas continuam na conta.",
           "Use apenas o filtro necessário e o contador. Contar antes de filtrar transforma a lista em um número."
         ],
@@ -93,6 +103,11 @@
           "O mesmo programa passou nos três lotes. Testar um caso vazio ajuda a evitar erros ao reutilizar código.",
           "Ignore leituras canceladas e conte cada código válido uma única vez em cada lote."
         ]
+      ],
+      "exemplos": [
+        "Exemplo: para contar os livros bons de uma caixa, tire os rasgados e depois conte. Se contar antes, os rasgados entram na conta.",
+        "Exemplo: a lista tem Helena cancelada, Helena válida e Júlio válido. Tire a cancelada, junte os nomes repetidos e conte: 2 pessoas.",
+        "Exemplo: o lote tem A válida, A válida, B cancelada e C válida. Sem a cancelada, sobram A, A e C. São 2 pessoas diferentes."
       ]
     },
     {
@@ -124,6 +139,11 @@
           "A suspeita foi registrada na simulação. O canal oficial não precisa do seu código para receber o alerta.",
           "Evite responder ou usar contatos enviados pelo remetente. Registre a denúncia e peça ajuda pelo aplicativo."
         ]
+      ],
+      "exemplos": [
+        "Exemplo: antes o álbum era só da família, e agora qualquer um com o link abre. Isso mudou. O título já aparecia antes, então não conta.",
+        "Exemplo: para mostrar um texto sem deixar ninguém mexer, escolha só leitura. Para não dizer onde você está, desligue a localização.",
+        "Exemplo: alguém pediu por mensagem a senha do jogo. Sem responder, toque em denunciar. Depois abra a ajuda pelo próprio jogo."
       ]
     },
     {
@@ -151,10 +171,15 @@
         [
           "Quem decide?",
           "Distribua as quatro tarefas entre ferramentas digitais e responsáveis pelas decisões do evento.",
-          "Medir e calcular cabem aos instrumentos. Aprovar o som e responder pela segurança da rota cabem às pessoas.",
+          "Se essa tarefa der errado, quem responde por ela?",
           "A tecnologia mede e sugere. A equipe considera o contexto e assume a decisão final.",
           "Separe o que é medido ou calculado de uma decisão que exige avaliação do contexto."
         ]
+      ],
+      "exemplos": [
+        "Exemplo: o pico está em −15 e a faixa vai de −10 a −6. Com +7, ele vai a −8 e entra na faixa. Depois disso, ouça.",
+        "Exemplo: a rota X leva 10 minutos e está fechada. A Y leva 22 e a Z, 17. Com prazo de 20, só a Z serve.",
+        "Exemplo: a balança mede o peso do pão. Decidir se o pão está bom para vender é com o padeiro."
       ]
     },
     {
@@ -182,10 +207,15 @@
         [
           "O que podemos afirmar?",
           "Compare os dois dias no mesmo horário de pico. Escolha uma manchete sustentada pelos registros e pelo tipo de estudo.",
-          "Às dezoito horas, compare dez com nove minutos. O registro não isola o efeito do aplicativo.",
+          "Em que hora a entrada ficou mais cheia? E o que mais pode ter mudado de sexta para sábado?",
           "A espera média caiu um minuto no pico observado. O registro não demonstra qual foi a causa.",
           "Compare o mesmo horário e evite atribuir a mudança a uma causa que o relatório não testou."
         ]
+      ],
+      "exemplos": [
+        "Exemplo: um jornal cita um estudo, e um perfil copia o jornal. A ordem é estudo, jornal, perfil.",
+        "Exemplo: o anúncio diz “de 8 para 4”. Procure na tabela onde está o 8 e onde está o 4, com o dia e a hora.",
+        "Exemplo: às 12h, o ônibus levou 30 minutos na segunda e 27 na terça. “Foi 3 minutos mais rápido” cabe. “Por causa da faixa nova” ninguém testou."
       ]
     },
     {
@@ -199,14 +229,14 @@
         [
           "Um mapa do processo",
           "Organize o infográfico para que um visitante entenda o que entra no modelo, o que a equipe faz e qual saldo sobra.",
-          "Comece com a fila e as chegadas. Mostre o atendimento antes de exibir o saldo.",
+          "O que alguém que nunca viu a portaria precisa saber primeiro para entender o número final?",
           "A sequência mostra como seis pessoas disponíveis se tornam três atendimentos e três pessoas à espera.",
           "Uma pessoa que lê da esquerda para a direita precisa encontrar os dados antes do resultado."
         ],
         [
           "Uma legenda útil",
           "Monte a legenda para o público identificar o que as barras medem e quanto tempo dura cada turno.",
-          "As barras representam pessoas que ainda esperam. Cada turno dura cinco minutos.",
+          "As pessoas contadas na barra já entraram ou ainda esperam?",
           "A legenda informa quantidade, unidade e duração. O leitor pode conferir o movimento da fila.",
           "Use pessoas na fila como unidade das barras e identifique a duração real de cada turno."
         ],
@@ -217,6 +247,11 @@
           "O infográfico reúne processo, dados e limite da previsão. Você pode baixar o resultado para revisar ou apresentar.",
           "Inclua a condição que pode alterar a previsão e escolha um estilo para o material."
         ]
+      ],
+      "exemplos": [
+        "Exemplo: numa receita, primeiro vêm os ingredientes, depois o preparo e por fim quantas porções ela rende.",
+        "Exemplo: “Altura da barra: litros de água. Cada barra: 1 dia.” A legenda diz o que se mede e em quanto tempo.",
+        "Exemplo: “A conta supõe 1 litro por pessoa. Num dia quente, pode faltar.” A ressalva diz o que faria a conta mudar."
       ]
     },
     {
@@ -242,12 +277,17 @@
           "Compare os intervalos antes, entre e depois das duas pausas. O limite vale para todos os blocos."
         ],
         [
-          "Depois do evento",
-          "A reprodução automática prolongou a sessão até tarde. Ajuste o aplicativo e escolha o que observar para avaliar a mudança.",
-          "Retire o início automático do próximo vídeo. Procure um sinal ligado ao horário de uso e ao descanso.",
-          "Desligar a reprodução automática pode facilitar a decisão de parar. Um registro de horários ajuda a avaliar o efeito, sem dar diagnóstico.",
-          "Uma configuração não garante como alguém vai se sentir. Use um registro de uso e descanso para comparar os dias."
+          "O que a tela quer?",
+          "Três recursos do aplicativo seguram a pessoa na tela. Qual deles levou a sessão até 23h15? Qual deles faz a pessoa se comparar com os outros?",
+          "Pense no que cada recurso faz sozinho: começa algo, mostra um número ou chama a atenção.",
+          "O vídeo que começa sozinho tira a hora de parar. A contagem de curtidas convida a se comparar. Mudou um ajuste? Anote por uma semana a hora em que parou e a hora em que dormiu.",
+          "Veja um recurso por vez e o que ele provoca em quem usa."
         ]
+      ],
+      "exemplos": [
+        "Exemplo: durante uma prova, silencie os jogos e deixe tocar só a ligação da família.",
+        "Exemplo: uma viagem de 90 minutos tem blocos de até 30. Duas paradas, aos 30 e aos 60, deixam três blocos de 30.",
+        "Exemplo: num jogo, o placar com os amigos convida a se comparar. Já o prêmio que vence hoje dá pressa de entrar."
       ]
     }
   ],
@@ -290,7 +330,7 @@
     [
       "Relaciona notificações, interrupção e disponibilidade.",
       "Planeja pausas e interpreta a maior duração contínua de uso.",
-      "Relaciona uso noturno e descanso sem deduzir um diagnóstico."
+      "Relaciona recursos do aplicativo ao tempo de tela e à comparação com os outros."
     ]
   ],
   "msg": {
@@ -319,11 +359,11 @@
     "A marca diz que o tempo passou de dez para cinco minutos. Na sexta foram seis e dez minutos. No sábado, cinco e nove.",
     "O pico foi às dezoito horas nos dois dias. Nesse horário a espera foi de dez minutos na sexta e nove no sábado.",
     "Duas pessoas já esperam e quatro chegam. A equipe atende três pessoas.",
-    "A fila restante foi de três, duas, quatro e duas pessoas. Os turnos duraram cinco minutos.",
+    "A fila restante foi de três, duas, quatro e duas pessoas. O primeiro turno começou às catorze horas e o segundo, às catorze e cinco.",
     "A previsão supõe até três atendimentos por turno sem interrupções.",
     "Há cinco avisos sociais e um aviso urgente em uma hora.",
     "Distribua duas pausas entre os minutos dez, vinte, trinta, quarenta e cinquenta.",
-    "Às dez e meia da noite, há três vídeos de quinze minutos na fila."
+    "Às 22h30 começou um vídeo de quinze minutos. Havia mais dois na fila."
   ],
   "why": [
     [
@@ -335,8 +375,10 @@
       "A entrada está correta. Leve a fila restante do terceiro turno para o quarto antes de fazer a previsão."
     ],
     [
-      "Compare os saldos observados e calculados, começando no primeiro turno. Onde eles deixam de coincidir?",
-      "O turno está certo. As chegadas foram registradas. Qual suposição sobre o trabalho da equipe falhou?"
+      "Em T1, a fila medida foi igual à prevista.",
+      "Nesse turno a fila já estava diferente. A diferença começou antes.",
+      "As chegadas foram contadas na entrada e são as mesmas da previsão.",
+      "Com a equipe mais rápida, a fila ficaria menor. Ela ficou maior."
     ],
     [
       "A pergunta trata só da entrada Norte. Confira a coluna de entrada antes de aplicar o limite.",
@@ -422,9 +464,9 @@
       "A sessão continua até completar uma hora. Confira o tempo depois da última pausa."
     ],
     [
-      "O próximo vídeo ainda começa sem uma decisão sua. Que configuração muda esse comportamento?",
-      "Curtidas medem reações de outras pessoas. Qual registro ajuda a comparar o descanso?",
-      "O ajuste pode ajudar, mas não garante o fim do cansaço. Escolha algo que possa observar ao longo do tempo."
+      "Às 22h45 o vídeo acabou, e a pessoa não tocou em nada. O que fez a sessão continuar?",
+      "Esse recurso prolonga a sessão. Qual deles mostra quanto os outros agradaram?",
+      "O aviso vermelho dá pressa de abrir. Qual recurso mostra quanto os outros agradaram?"
     ]
   ],
   "answers": [

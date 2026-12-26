@@ -10,23 +10,31 @@ export const NOMES_DO_PLANO = {
   pipa: 'Pipa',
   bola: 'Bola',
   carrinho: 'Transporte',
+  onibus: 'Passagem de ônibus',
+  moto: 'Entrega',
   capa: 'Capa',
   guardachuva: 'Guarda-chuva',
   carteira: 'Carteira',
   cofrinho: 'Cofrinho',
-  moeda: 'Moeda',
+  moeda: 'Moedinha',
   cesta: 'Cesta',
   acao: 'Ação',
   ingresso: 'Entrada',
   emprestimo: 'Empréstimo',
-  bolsa: 'Bolsa',
+  bolsa: 'Bolsa de ações',
+  loja: 'Lojinha',
   governo: 'Governo',
   conta: 'Conta',
   cartao: 'Cartão',
   dia: 'Dia',
-  lia: 'Lia',
-  leo: 'Léo',
-  protegida: 'Lia com capa',
+  lia: 'Debinha',
+  leo: 'Dedé',
+  protegida: 'Debinha com capa',
+  chuva: 'Chuva',
+  saquinho: 'Saquinho com duas maçãs',
+  sim: 'Sim',
+  nao: 'Não',
+  ninguem: 'Ninguém',
   bau: 'Caixa',
   relogio: 'Relógio',
 } as const
@@ -44,6 +52,8 @@ export const pecaDoPlano = z
       'pipa',
       'bola',
       'carrinho',
+      'onibus',
+      'moto',
       'capa',
       'guardachuva',
       'carteira',
@@ -54,6 +64,7 @@ export const pecaDoPlano = z
       'ingresso',
       'emprestimo',
       'bolsa',
+      'loja',
       'governo',
       'conta',
       'cartao',
@@ -61,6 +72,11 @@ export const pecaDoPlano = z
       'lia',
       'leo',
       'protegida',
+      'chuva',
+      'saquinho',
+      'sim',
+      'nao',
+      'ninguem',
       'bau',
       'relogio',
     ]),
@@ -116,6 +132,8 @@ export const regraDoPlano = z
   .strictObject({
     accepted: z.array(z.array(numero).min(1).max(4).readonly()).min(1).max(8).readonly(),
     hint: texto,
+    /** Um recado por opção, quando a parte é escolher uma. Na falta dele, vale o `hint`. */
+    enganos: z.array(texto).max(5).readonly().optional(),
   })
   .readonly()
 
@@ -155,5 +173,43 @@ export function prontoNoPlano(step: EtapaDoPlano, m: Movimento) {
       return step.options.every((item, i) => m.amounts[i] === item.pieces[0]?.value)
     default:
       return m.picks.length === 1
+  }
+}
+/** Marca da conferência: a parte está certa e falta outra. É avanço, não engano. */
+export const PARTE_CERTA = 'parte-certa'
+/** O pedaço que a criança já pode conferir: a parte aberta e as anteriores a ela. */
+export function parteProntaNoPlano(
+  steps: readonly EtapaDoPlano[],
+  play: Pick<JogadaDoPlano, 'step' | 'moves'>,
+) {
+  return steps.slice(0, play.step + 1).every((step, i) => {
+    const move = play.moves[i]
+    return !!move && prontoNoPlano(step, move)
+  })
+}
+/** O que ainda falta para conferir esta parte, dito para a criança. `null` quando está pronta. */
+export function faltaNoPlano(step: EtapaDoPlano, m: Movimento): string | null {
+  if (prontoNoPlano(step, m)) return null
+  switch (step.mode) {
+    case 'cesta':
+      if (!m.picks.length) return 'Falta pôr uma fruta e um doce na cesta.'
+      return m.picks.some((i) => i < 2)
+        ? 'Falta pôr um doce na cesta.'
+        : 'Falta pôr uma fruta na cesta.'
+    case 'plano':
+      if (!m.picks.length) return 'Falta escolher um brinquedo e um lanche.'
+      return m.picks.some((i) => i < 2)
+        ? 'Falta escolher um lanche.'
+        : 'Falta escolher um brinquedo.'
+    case 'comparar':
+      return m.trials.length
+        ? 'Falta testar a outra. Toque nela.'
+        : 'Falta testar. Toque em cada uma.'
+    case 'dividir':
+      return 'Falta moedinha. Encha todos os espaços vazios.'
+    case 'transferir':
+      return 'Falta levar. Toque no lugar que vai receber.'
+    default:
+      return 'Falta escolher. Toque em uma figura.'
   }
 }

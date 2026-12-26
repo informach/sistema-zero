@@ -8,7 +8,12 @@
     "slug": "educacao-financeira-faisca-basico",
     "title": "Educação financeira • Faísca • Básico",
     "description": "9 jogos de dinheiro para 5 e 6 anos, com três rodadas cada: pagar, escolher, guardar e planejar com moedinhas, e o baú do Desafio da Faísca. Situações do dia a dia, com a voz do Zappy e sem precisar ler.",
-    "curriculumFramework": null
+    "curriculumFramework": null,
+    "learner": {
+      "title": "O Mercadinho da Vila",
+      "invitation": "Pague com moedinhas, escolha o lanche e encha o cofrinho da bola.",
+      "label": "Educação financeira · 1 de 3"
+    }
   },
   "activities": [
     {
@@ -63,9 +68,9 @@
           "As moedinhas do jogo valem 1. Em casa, tampinhas ou botões servem de moedinha para brincar de feira."
         ],
         "professionalGuidance": [
-          "A criança arrasta (ou toca na moedinha e depois na fruta) uma moedinha por fruta e paga no botão Pagar. Rodadas: trocar quatro moedinhas e contar quantas frutas (4); o pedido da vovó, duas maçãs e uma banana com cinco moedinhas (sobram 2); pão, suco e maçã com três moedinhas, com o pirulito fora da lista.",
+          "A criança arrasta (ou toca na moedinha e depois na fruta) uma moedinha por fruta e paga no botão Pagar. Rodadas: trocar quatro moedinhas e contar quantas frutas (4); a nota de dois reais vale quantas moedas de um real (2); pão, suco e duas maçãs com seis moedinhas, com o pirulito fora da lista (sobram 2).",
           "Objetivo: a troca e a correspondência um a um, primeira ideia de dinheiro como meio de troca. Base das questões de compra e troco da OLITEF e da OBMEP Mirim.",
-          "Observe se a criança passa uma moedinha de cada vez e se para quando a lista acaba. Na rodada 2, veja se conta a sobra sem recontar tudo."
+          "Observe se a criança passa uma moedinha de cada vez e se para quando a lista acaba. Na rodada 3, veja se conta a sobra sem recontar tudo."
         ],
         "variants": [
           {
@@ -152,45 +157,72 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A vovó pediu duas maçãs e uma banana. Compre só o pedido e conte o que sobrou.",
-                    "hints": [
-                      "Olhe a lista da vovó: duas maçãs e uma banana. Depois conte as moedinhas que ficaram."
-                    ],
+                    "prompt": "Esta nota vale dois reais. Ela vale quantas moedas de um real?",
+                    "hints": ["Cada moeda vale um real. Junte moedas até dar dois reais."],
                     "kind": "faisca_game",
                     "config": {
-                      "mechanic": "mercado",
-                      "coins": 5,
-                      "items": [
+                      "mechanic": "pergunta",
+                      "cena": {
+                        "quadros": [
+                          {
+                            "tipo": "figuras",
+                            "itens": [
+                              {
+                                "figura": "nota-de-dois"
+                              }
+                            ]
+                          }
+                        ],
+                        "setas": true,
+                        "falta": true
+                      },
+                      "cartas": [
                         {
-                          "id": "maca",
-                          "product": "maca",
-                          "price": 1
+                          "fala": "Uma moeda.",
+                          "desenho": {
+                            "tipo": "figuras",
+                            "itens": [
+                              {
+                                "figura": "moeda-de-um"
+                              }
+                            ]
+                          }
                         },
                         {
-                          "id": "banana",
-                          "product": "banana",
-                          "price": 1
+                          "fala": "Duas moedas.",
+                          "desenho": {
+                            "tipo": "figuras",
+                            "itens": [
+                              {
+                                "figura": "moeda-de-um",
+                                "quantas": 2
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "fala": "Três moedas.",
+                          "desenho": {
+                            "tipo": "figuras",
+                            "itens": [
+                              {
+                                "figura": "moeda-de-um",
+                                "quantas": 3
+                              }
+                            ]
+                          }
                         }
-                      ],
-                      "goal": "pedido",
-                      "order": ["maca", "banana", "maca"],
-                      "ask": "sobra",
-                      "options": [1, 2, 3],
-                      "theme": "feira"
+                      ]
                     },
                     "solution": {
-                      "mechanic": "mercado",
-                      "whys": [
-                        {
-                          "value": 1,
-                          "text": "Foram três frutas, três moedinhas. Das cinco, quantas ficaram?"
-                        },
-                        {
-                          "value": 3,
-                          "text": "Conte as frutas da sacola: foram três moedinhas para a barraca."
-                        }
+                      "mechanic": "pergunta",
+                      "certa": 1,
+                      "porques": [
+                        "Uma moeda vale só um real. A nota vale dois.",
+                        "",
+                        "Três moedas valem três reais. É mais do que a nota."
                       ],
-                      "explanation": "Três frutas custam três moedinhas. Das cinco, sobram duas."
+                      "explanation": "Isso! Uma nota de dois reais vale duas moedas de um real."
                     }
                   }
                 },
@@ -413,7 +445,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Escolha duas coisas diferentes para o piquenique que dá para pagar com cinco moedinhas.",
+                    "prompt": "Escolha duas coisas diferentes. Elas juntas podem custar até cinco moedinhas.",
                     "hints": ["Some as bolinhas dos dois preços. Precisa dar cinco ou menos."],
                     "kind": "faisca_game",
                     "config": {
@@ -793,8 +825,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Hora do lanche! Cabem duas coisas. O que mata a fome?",
-                    "hints": ["Pense no que a gente come e bebe no lanche."],
+                    "prompt": "Hora do lanche! Escolha duas coisas para comer ou beber. Doce fica para outra hora.",
+                    "hints": [
+                      "Uma coisa é para brincar ou para lanchar? Leve só o que é do lanche."
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "mochila",
@@ -833,7 +867,7 @@
                       "notes": [
                         {
                           "id": "pirulito",
-                          "text": "O pirulito é doce, mas não é lanche que alimenta."
+                          "text": "O pirulito é um doce. Doce fica para outra hora. Troque por outra coisa do lanche."
                         },
                         {
                           "id": "carrinho",
@@ -844,7 +878,7 @@
                           "text": "A pipa fica para depois do lanche."
                         }
                       ],
-                      "explanation": "Suco, maçã ou pão: duas coisas que alimentam no lanche."
+                      "explanation": "Isso! Suco, maçã e pão são do lanche. Você levou dois deles."
                     }
                   }
                 },
@@ -866,7 +900,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Agora tem preço! Três moedinhas e lugar para duas coisas do lanche.",
+                    "prompt": "Você tem três moedinhas. Compre duas coisas para o lanche. Doce fica para outra hora.",
                     "hints": ["Escolha comida que cabe nas três moedinhas."],
                     "kind": "faisca_game",
                     "config": {
@@ -903,7 +937,7 @@
                       "notes": [
                         {
                           "id": "pirulito",
-                          "text": "O pirulito cabe nas moedinhas, mas não mata a fome."
+                          "text": "O pirulito é um doce. Doce fica para outra hora. Troque por outra coisa do lanche."
                         },
                         {
                           "id": "carrinho",
@@ -1027,9 +1061,9 @@
           "As moedinhas do jogo valem 1. Em casa, tampinhas ou botões servem de moedinha para brincar de feira."
         ],
         "professionalGuidance": [
-          "O mesmo produto nas barracas do Sol e da Lua, com preços diferentes. Rodadas: um suco (Lua mais barata); suco e pão, cada um mais barato numa barraca (gasta 4 de 6); maçã, suco e pão com cinco moedinhas e a pergunta da sobra (1).",
+          "O mesmo produto nas barracas do Sol e da Lua, com preços diferentes. Rodadas: um suco (Lua mais barata); o menor preço entre 21, 12 e 19 reais, com barras de dez (12); maçã, suco e pão com cinco moedinhas e a pergunta da sobra (1).",
           "Objetivo: comparar preços e escolher onde comprar, com o troco como verificação. Tema recorrente na OLITEF (pesquisa de preço).",
-          "Observe se a criança compara os dois preços antes de tocar e se, na rodada 2, escolhe a barraca de cada coisa separadamente."
+          "Observe se a criança compara os dois preços antes de tocar e se, na rodada 3, escolhe a barraca de cada coisa separadamente."
         ],
         "variants": [
           {
@@ -1106,44 +1140,56 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Agora você precisa de um suco e um pão. Onde comprar cada um?",
-                    "hints": ["Compare cada coisa separado: o suco num lugar, o pão no outro."],
+                    "prompt": "A mesma bola custa vinte e um, doze ou dezenove reais. Qual é o menor preço?",
+                    "hints": ["Olhe primeiro as barras de dez. Se empatar, olhe os soltos."],
                     "kind": "faisca_game",
                     "config": {
-                      "mechanic": "mercado",
-                      "coins": 6,
-                      "items": [
+                      "mechanic": "pergunta",
+                      "cena": {
+                        "quadros": [
+                          {
+                            "tipo": "figuras",
+                            "itens": [
+                              {
+                                "figura": "bola"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      "cartas": [
                         {
-                          "id": "suco-sol",
-                          "product": "suco",
-                          "price": 3,
-                          "stall": "sol"
+                          "fala": "Vinte e um reais.",
+                          "desenho": {
+                            "tipo": "numero",
+                            "valor": 21
+                          }
                         },
                         {
-                          "id": "pao-sol",
-                          "product": "pao",
-                          "price": 2,
-                          "stall": "sol"
+                          "fala": "Doze reais.",
+                          "desenho": {
+                            "tipo": "numero",
+                            "valor": 12
+                          }
                         },
                         {
-                          "id": "suco-lua",
-                          "product": "suco",
-                          "price": 2,
-                          "stall": "lua"
-                        },
-                        {
-                          "id": "pao-lua",
-                          "product": "pao",
-                          "price": 3,
-                          "stall": "lua"
+                          "fala": "Dezenove reais.",
+                          "desenho": {
+                            "tipo": "numero",
+                            "valor": 19
+                          }
                         }
-                      ],
-                      "goal": "sobrar",
-                      "order": ["suco", "pao"]
+                      ]
                     },
                     "solution": {
-                      "mechanic": "mercado",
-                      "explanation": "Suco na Lua (dois) e pão no Sol (dois): quatro moedinhas, sobram duas."
+                      "mechanic": "pergunta",
+                      "certa": 1,
+                      "porques": [
+                        "Vinte e um tem duas barras de dez. Procure um preço com uma barra só.",
+                        "",
+                        "Dezenove tem uma barra e nove soltos. Outro preço tem menos soltos."
+                      ],
+                      "explanation": "Isso! Doze é o menor preço: uma barra de dez e só dois soltos."
                     }
                   }
                 },
@@ -1421,7 +1467,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O carrinho custa três. Chega uma moedinha por dia, e o sorvete fica no caminho.",
+                    "prompt": "Junte três moedinhas para comprar o carrinho. Cuidado com o sorvete!",
                     "hints": ["Uma moedinha por dia: em quantos dias o cofrinho chega a três?"],
                     "kind": "faisca_game",
                     "config": {
@@ -1470,7 +1516,7 @@
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "cofrinho",
-                      "income": [2, 2, 2, 2],
+                      "income": [2, 2, 2, 2, 2],
                       "items": [
                         {
                           "id": "bola",
@@ -1644,8 +1690,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Hoje dá para o pirulito. Esperando um dia, dá para a pipa. Qual você escolhe?",
-                    "hints": ["A pipa custa quatro. Se guardar hoje, amanhã chegam mais duas."],
+                    "prompt": "Você quer a pipa. Ela custa quatro. Hoje é melhor comprar o pirulito ou guardar?",
+                    "hints": [
+                      "Hoje você tem duas moedinhas. Amanhã chegam mais duas. Dá para a pipa se você guardar?"
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "cofrinho",
@@ -1666,7 +1714,7 @@
                     },
                     "solution": {
                       "mechanic": "cofrinho",
-                      "explanation": "Esperando um dia, as duas de hoje e as duas de amanhã compram a pipa."
+                      "explanation": "Isso! Duas de hoje e duas de amanhã: quatro moedinhas. A pipa é sua!"
                     }
                   }
                 },
@@ -1688,8 +1736,10 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Amanhã vai chover. O guarda-chuva custa três. E o sorvete de hoje?",
-                    "hints": ["Pense no amanhã: com chuva, o que você vai precisar?"],
+                    "prompt": "Amanhã vai chover. Junte três moedinhas para o guarda-chuva.",
+                    "hints": [
+                      "Hoje você tem duas moedinhas. Amanhã chega mais uma. Guarde as de hoje."
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "cofrinho",
@@ -1710,7 +1760,7 @@
                     },
                     "solution": {
                       "mechanic": "cofrinho",
-                      "explanation": "Guardando o sorvete de hoje, amanhã dá para o guarda-chuva da chuva."
+                      "explanation": "Isso! Duas de hoje e uma de amanhã: três moedinhas. Você não vai se molhar!"
                     }
                   }
                 },
@@ -1732,8 +1782,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Três dias até a festa! O bolo custa quatro. Cuidado: no caminho tem pirulito e sorvete.",
-                    "hints": ["Uma, mais uma, mais duas. Se gastar no caminho, o bolo chega?"],
+                    "prompt": "Junte quatro moedinhas para o bolo da festa.",
+                    "hints": ["Guarde um dia de cada vez. Conte as moedinhas do cofrinho."],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "cofrinho",
@@ -1908,7 +1958,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Cinco moedinhas e três potes. O suco pede duas e a pipa também. E o resto?",
+                    "prompt": "Ponha duas no pote do lanche e duas no pote do brincar. O que sobrar vai para o cofrinho.",
                     "hints": [
                       "Encha primeiro o lanche e o brincar. O que sobrar vai para o cofrinho."
                     ],
@@ -1957,7 +2007,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Seis moedinhas. O pão pede duas e o pirulito uma. Guarde o resto!",
+                    "prompt": "Agora são seis. Ponha duas no pote do lanche e uma no pote do brincar. O que sobrar vai para o cofrinho.",
                     "hints": [
                       "Depois do lanche e do brincar, conte as que sobraram para o cofrinho."
                     ],
@@ -2006,7 +2056,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Quatro moedinhas. A maçã pede duas e a pipa três: não dá para as duas hoje!",
+                    "prompt": "Você tem quatro moedinhas. Primeiro pague a maçã, que custa duas. Guarde o resto.",
                     "hints": [
                       "O lanche vem primeiro. O que sobra pode ir para a pipa ou para o cofrinho."
                     ],
@@ -2626,7 +2676,7 @@
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "cofrinho",
-                      "income": [3, 3, 3],
+                      "income": [3, 3, 3, 3],
                       "items": [
                         {
                           "id": "carrinho",

@@ -75,7 +75,8 @@ test('montagem com resultados ocultos mantém os dados e controles sem devolver 
   const proof = createActivityLabInteraction({
     family: 'L15',
     mode: 'inducao-somas-desigualdades',
-    grade: 12,
+    // No 12º ano vale a prova própria do Visionário, conferida abaixo.
+    grade: 11,
     variant: 1,
   })
   const proofHtml = renderToStaticMarkup(
@@ -90,6 +91,22 @@ test('montagem com resultados ocultos mantém os dados e controles sem devolver 
   expect(proofHtml).not.toContain('Usar a hipótese somente para n')
   expect(proofHtml).not.toContain('Comparar 2n + 2 com n + 2 usando o domínio')
   expect(proofHtml).not.toContain('Acrescentar:')
+  const doVisionario = createActivityLabInteraction({
+    family: 'L15',
+    mode: 'inducao-somas-desigualdades',
+    grade: 12,
+    variant: 1,
+  })
+  const htmlDoVisionario = renderToStaticMarkup(
+    createElement(LogicTool, {
+      launch: doVisionario.config.launch,
+      state: doVisionario.config.initialState,
+      onChange: () => {},
+      hideResults: true,
+    }),
+  )
+  expect(htmlDoVisionario).toContain('2ⁿ ≥ n + 1 para todo n a partir de 1.')
+  for (const ponto of doVisionario.solution.rubric) expect(htmlDoVisionario).not.toContain(ponto)
 })
 
 test('símbolos matemáticos mantêm seleção e cursor sem executar expressões', () => {

@@ -8,7 +8,12 @@
     "slug": "educacao-financeira-inventor-avancado",
     "title": "Educação financeira • Inventor • Avançado",
     "description": "Autoria Sistema Zero. Preparação e retomadas com dificuldade relativa à faixa. Importação cria rascunhos; publicação é uma etapa distinta.",
-    "curriculumFramework": null
+    "curriculumFramework": null,
+    "learner": {
+      "title": "O Cofre Aberto",
+      "invitation": "Veja por dentro o que rende, o que protege e o que só parece lucro.",
+      "label": "Educação financeira · 3 de 3"
+    }
   },
   "activities": [
     {

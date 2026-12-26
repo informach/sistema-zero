@@ -47,13 +47,14 @@ function api(_request, url, send) {
   const acervo = Object.values(acervos).find((a) => a.biblioteca.libraryId === id)
   if (acervo && tipo === 'acesso') return send(acervo.biblioteca)
   if (acervo) {
-    // De 20 em 20, como o servidor.
+    // Do tamanho pedido em `limit`, como o servidor.
+    const limite = Number(url.searchParams.get('limit') ?? 20)
     const depois = url.searchParams.get('after')
     const inicio = depois
       ? acervo.items.findIndex((i) => i.activityId === JSON.parse(depois).id) + 1
       : 0
-    const items = acervo.items.slice(inicio, inicio + 20)
-    const hasMore = inicio + 20 < acervo.items.length
+    const items = acervo.items.slice(inicio, inicio + limite)
+    const hasMore = inicio + limite < acervo.items.length
     return send({
       items,
       hasMore,
@@ -119,7 +120,7 @@ await runKidsComponentBrowser(
         ['parque', 'Parque das Descobertas'],
       ]) {
         await abrir(mapa(nivel, true), largura, altura)
-        const quadro = page.frameLocator('iframe[title^="Computação"]')
+        const quadro = page.frameLocator(`iframe[title="${nome}"]`)
         await quadro.getByRole('heading', { name: nome }).waitFor()
         await conferirLargura(`${nivel}/${largura}`)
         const cores = await quadro.locator('header .brand').evaluate((el) => ({
@@ -168,9 +169,12 @@ await runKidsComponentBrowser(
       }
 
       // ── Matemática: a Expedição ──
-      for (const nome of ['expedicao', 'expedicaoLonga']) {
+      for (const [nome, lugar] of [
+        ['expedicao', 'A Floresta dos Números'],
+        ['expedicaoLonga', 'A Montanha dos Enigmas'],
+      ]) {
         await abrir(mapa(nome, true), largura, altura)
-        await page.getByRole('heading', { name: 'Expedição dos Números' }).waitFor()
+        await page.getByRole('heading', { name: lugar }).waitFor()
         const comecar = page.getByRole('link', { name: /^Começar: / })
         await comecar.waitFor()
         await page.waitForTimeout(fotos ? 500 : 100)

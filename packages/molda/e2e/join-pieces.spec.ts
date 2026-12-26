@@ -22,7 +22,7 @@ test('Unir peças junta dois cilindros sobrepostos numa peça só', async ({ pag
     mimeType: 'application/json',
     buffer: Buffer.from(JSON.stringify(sceneToJson(source))),
   })
-  await page.getByRole('button', { name: 'Modelo Unir', exact: true }).click()
+  await page.getByRole('button', { name: 'Abrir Unir', exact: true }).click()
   await page.getByRole('button', { name: COPY.scene.select('Base'), exact: true }).click()
   await page
     .getByRole('button', { name: COPY.scene.select('Ponta'), exact: true })

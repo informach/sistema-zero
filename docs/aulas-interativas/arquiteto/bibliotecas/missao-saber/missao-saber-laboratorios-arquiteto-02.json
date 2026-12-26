@@ -8,7 +8,12 @@
     "slug": "missao-saber-laboratorios-arquiteto",
     "title": "Missão Saber · Laboratórios · Arquiteto",
     "description": "Investigações de matemática com dois casos, previsão, montagens, observação e explicação. Anos e faixas seguem os vínculos da fonte e precisam de revisão editorial antes de publicar.",
-    "curriculumFramework": null
+    "curriculumFramework": null,
+    "learner": {
+      "title": "Laboratório dos Porquês",
+      "invitation": "Preveja o resultado, teste em dois casos e explique o motivo.",
+      "label": "Matemática · laboratório"
+    }
   },
   "activities": [
     {
@@ -3910,16 +3915,16 @@
                         },
                         "activity": {
                           "title": "Todo ou existe?",
-                          "prompt": "Qual frase nega corretamente “Todos os alunos resolveram pelo menos um problema”?",
+                          "prompt": "Qual frase nega corretamente “Existe um problema que ninguém resolveu”?",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
                           "answerLabel": "Sua conclusão",
                           "choices": [
-                            "Nenhum aluno resolveu um problema",
-                            "Existe um aluno que não resolveu nenhum problema",
-                            "Todos resolveram todos os problemas",
-                            "Existe um problema que ninguém resolveu"
+                            "Todos os alunos resolveram todos os problemas",
+                            "Cada aluno resolveu pelo menos um problema",
+                            "Cada problema foi resolvido por pelo menos um aluno",
+                            "Nenhum aluno resolveu nenhum problema"
                           ]
                         },
                         "initialState": {
@@ -4035,16 +4040,16 @@
                         },
                         "activity": {
                           "title": "Todo ou existe?",
-                          "prompt": "Qual frase nega corretamente “Todos os alunos resolveram pelo menos um problema”?",
+                          "prompt": "Qual frase nega corretamente “Existe um problema que ninguém resolveu”?",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
                           "answerLabel": "Sua conclusão",
                           "choices": [
-                            "Nenhum aluno resolveu um problema",
-                            "Existe um aluno que não resolveu nenhum problema",
-                            "Todos resolveram todos os problemas",
-                            "Existe um problema que ninguém resolveu"
+                            "Todos os alunos resolveram todos os problemas",
+                            "Cada aluno resolveu pelo menos um problema",
+                            "Cada problema foi resolvido por pelo menos um aluno",
+                            "Nenhum aluno resolveu nenhum problema"
                           ]
                         },
                         "initialState": {
@@ -4262,16 +4267,16 @@
                         },
                         "activity": {
                           "title": "Negar dois quantificadores",
-                          "prompt": "Qual frase nega “Existe um aluno que resolveu todos os problemas”? O universo de alunos e de problemas não é vazio.",
+                          "prompt": "Qual frase nega “Existe um problema que todos os alunos resolveram”? O universo de alunos e de problemas não é vazio.",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
                           "answerLabel": "Sua conclusão",
                           "choices": [
                             "Nenhum aluno resolveu nenhum problema",
-                            "Todos resolveram pelo menos um problema",
+                            "Todos os alunos resolveram pelo menos um problema",
                             "Para cada aluno, existe um problema que ele não resolveu",
-                            "Existe um problema que ninguém resolveu"
+                            "Para cada problema, existe um aluno que não o resolveu"
                           ]
                         },
                         "initialState": {
@@ -4387,16 +4392,16 @@
                         },
                         "activity": {
                           "title": "Negar dois quantificadores",
-                          "prompt": "Qual frase nega “Existe um aluno que resolveu todos os problemas”? O universo de alunos e de problemas não é vazio.",
+                          "prompt": "Qual frase nega “Existe um problema que todos os alunos resolveram”? O universo de alunos e de problemas não é vazio.",
                           "prediction": "Antes de mudar a montagem, o que você acha que vai acontecer?",
                           "observation": "Mude uma condição de cada vez. O que se manteve e o que mudou?",
                           "explanationPrompt": "Explique sua resposta usando a montagem e as condições da tarefa.",
                           "answerLabel": "Sua conclusão",
                           "choices": [
                             "Nenhum aluno resolveu nenhum problema",
-                            "Todos resolveram pelo menos um problema",
+                            "Todos os alunos resolveram pelo menos um problema",
                             "Para cada aluno, existe um problema que ele não resolveu",
-                            "Existe um problema que ninguém resolveu"
+                            "Para cada problema, existe um aluno que não o resolveu"
                           ]
                         },
                         "initialState": {

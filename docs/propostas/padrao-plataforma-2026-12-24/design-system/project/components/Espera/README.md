@@ -19,5 +19,5 @@ Cena com o Zappy até o Inventor. Do Arquiteto em diante, cartão com o Zappy me
 
 ## No código
 
-- **Parte de:** `faixa/esperas.tsx`
+- **Peça:** `Espera` e `EsperaCurta`, em `packages/ui/src/kids/avisos.tsx`. No Kids, `moldura/esperas.tsx`; para a página inteira, `moldura/pagina-chegando.tsx`
 - **Substitui:** Todas as telas que só têm um texto e o esqueleto cinza

@@ -11,6 +11,11 @@
       "tema": "Frações na reta numérica",
       "aula": 21,
       "jogo": 3,
+      "treino": {
+        "nivel": "basico",
+        "jogo": 3,
+        "caso": "mo.inventor.medidas-unidades.basic.3"
+      },
       "prompt": "Na reta, cada inteiro está dividido em 4 partes iguais. O ponto P fica 3 marcas depois do 1. Que número P marca?",
       "correctChoice": "C",
       "answer": "7/4",
@@ -21,19 +26,29 @@
       "tema": "Troco com decimais",
       "aula": 23,
       "jogo": 6,
-      "prompt": "Léo comprou um caderno de R$ 12,75 e uma caneta de R$ 3,60. Pagou com uma nota de R$ 20. Quanto recebeu de troco?",
+      "treino": {
+        "nivel": "basico",
+        "jogo": 6,
+        "caso": "mo.inventor.trocas-posicionais.basic.2"
+      },
+      "prompt": "Dedé comprou um caderno de R$ 12,75 e uma caneta de R$ 3,60. Pagou com uma nota de R$ 20. Quanto recebeu de troco?",
       "correctChoice": "A",
       "answer": "R$ 3,65",
       "points": 3
     },
     {
       "numero": 3,
-      "tema": "Porcentagem de 10% em 10%",
-      "aula": 3,
-      "jogo": 4,
-      "prompt": "Uma escola tem 240 alunos, e 35% deles vão a pé para a aula. Quantos alunos vão a pé?",
+      "tema": "Folha dobrada e furada",
+      "aula": 10,
+      "jogo": 15,
+      "treino": {
+        "nivel": "basico",
+        "jogo": 11,
+        "caso": "padroes-1#5"
+      },
+      "prompt": "Uma folha foi dobrada ao meio duas vezes. Depois, a folha dobrada levou 2 furos. Quantos furos aparecem quando a folha é aberta?",
       "correctChoice": "D",
-      "answer": "84",
+      "answer": "8",
       "points": 3
     },
     {
@@ -41,6 +56,11 @@
       "tema": "Intervalo de dias no calendário",
       "aula": 31,
       "jogo": 10,
+      "treino": {
+        "nivel": "basico",
+        "jogo": 10,
+        "caso": "mo.inventor.calendario.basic.2"
+      },
       "prompt": "A feira de ciências vai de 27 de abril a 5 de maio, contando o primeiro e o último dia. Quantos dias dura a feira?",
       "correctChoice": "B",
       "answer": "9",
@@ -51,6 +71,11 @@
       "tema": "Simetria em relação a um eixo",
       "aula": 10,
       "jogo": 15,
+      "treino": {
+        "nivel": "basico",
+        "jogo": 15,
+        "caso": "mo.inventor.coordenadas.basic.4"
+      },
       "prompt": "Na malha, a casinha é simétrica em relação à reta vertical tracejada, que passa pelo 5. Seu canto P está em (2, 4). Onde fica o canto correspondente?",
       "correctChoice": "E",
       "answer": "(8, 4)",
@@ -61,6 +86,11 @@
       "tema": "Da vista de cima à vista de frente",
       "aula": 13,
       "jogo": 25,
+      "treino": {
+        "nivel": "basico",
+        "jogo": 24,
+        "caso": "mo.inventor.cubos.basic.3"
+      },
       "prompt": "Na vista de cima, cada número diz quantos cubos há naquela pilha. Quantos quadrados aparecem na vista de frente da montagem?",
       "correctChoice": "B",
       "answer": "9",
@@ -71,7 +101,12 @@
       "tema": "Padrão de palitos",
       "aula": 9,
       "jogo": 11,
-      "prompt": "Com palitos, Teo forma quadrados em fila: 1 quadrado usa 4 palitos, 2 usam 7, e 3 usam 10. Quantos palitos são necessários para 20 quadrados?",
+      "treino": {
+        "nivel": "basico",
+        "jogo": 11,
+        "caso": "padroes-1#4"
+      },
+      "prompt": "Com palitos, Dedé forma quadrados em fila: 1 quadrado usa 4 palitos, 2 usam 7, e 3 usam 10. Quantos palitos são necessários para 20 quadrados?",
       "correctChoice": "D",
       "answer": "61",
       "points": 3
@@ -81,6 +116,11 @@
       "tema": "Ler um gráfico de colunas com escala",
       "aula": 1,
       "jogo": 5,
+      "treino": {
+        "nivel": "basico",
+        "jogo": 23,
+        "caso": "mo.inventor.dados.basic.1"
+      },
       "prompt": "O gráfico mostra os pontos de quatro times numa gincana. Quantos pontos o time Azul fez a mais que o time Verde?",
       "correctChoice": "A",
       "answer": "12",
@@ -91,6 +131,11 @@
       "tema": "Área por decomposição",
       "aula": 26,
       "jogo": 18,
+      "treino": {
+        "nivel": "basico",
+        "jogo": 17,
+        "caso": "mo.inventor.perimetro.basic.2"
+      },
       "prompt": "O piso é um retângulo de 10 m por 8 m sem um canto de 4 m por 3 m. Qual é a área do piso?",
       "correctChoice": "E",
       "answer": "68 m²",
@@ -98,12 +143,17 @@
     },
     {
       "numero": 10,
-      "tema": "Ângulos do triângulo com dois lados iguais",
-      "aula": 11,
-      "jogo": 18,
-      "prompt": "Um triângulo tem dois lados iguais. O ângulo entre esses dois lados mede 40°. Quanto mede cada um dos outros dois ângulos?",
+      "tema": "Encaixar duas peças iguais",
+      "aula": 12,
+      "jogo": 17,
+      "treino": {
+        "nivel": "basico",
+        "jogo": 17,
+        "caso": "mo.inventor.perimetro.basic.2"
+      },
+      "prompt": "Duas peças iguais à da figura se encaixam, sem buraco e sem sobrepor, e formam um retângulo. Quantos quadradinhos medem os lados dele?",
       "correctChoice": "C",
-      "answer": "70°",
+      "answer": "10 por 4",
       "points": 4
     },
     {
@@ -111,6 +161,11 @@
       "tema": "Restos e ciclos num colar",
       "aula": 5,
       "jogo": 7,
+      "treino": {
+        "nivel": "basico",
+        "jogo": 7,
+        "caso": "mo.inventor.multiplicar-decompor.basic.2"
+      },
       "prompt": "Um colar segue a ordem azul, azul, vermelha, amarela, verde, e repete. Quantas contas azuis há entre as 83 primeiras?",
       "correctChoice": "A",
       "answer": "34",
@@ -121,6 +176,11 @@
       "tema": "Árvore de escolhas",
       "aula": 14,
       "jogo": 5,
+      "treino": {
+        "nivel": "basico",
+        "jogo": 5,
+        "caso": "mo.inventor.contagem.basic.1"
+      },
       "prompt": "Uma bandeira tem 3 listras. Há 4 cores, e duas listras vizinhas não podem ter a mesma cor. Quantas bandeiras diferentes dá para pintar?",
       "correctChoice": "D",
       "answer": "36",
@@ -131,6 +191,11 @@
       "tema": "Duas balanças em equilíbrio",
       "aula": 8,
       "jogo": 12,
+      "treino": {
+        "nivel": "basico",
+        "jogo": 12,
+        "caso": "mo.inventor.equacao.basic.4"
+      },
       "prompt": "Na balança 1, duas bolas e um cubo equilibram 48 g. Na balança 2, uma bola equilibra um cubo e mais 6 g. Quanto pesa uma bola?",
       "correctChoice": "B",
       "answer": "18 g",
@@ -138,12 +203,17 @@
     },
     {
       "numero": 14,
-      "tema": "Média de dois grupos",
-      "aula": 20,
-      "jogo": 23,
-      "prompt": "Na gincana, os 10 alunos do 6º A fizeram, em média, 6 pontos. Os 20 do 6º B fizeram, em média, 9. Qual é a média dos 30 alunos?",
+      "tema": "Robô que repete a lista de ordens",
+      "aula": 28,
+      "jogo": 13,
+      "treino": {
+        "nivel": "basico",
+        "jogo": 16,
+        "caso": "laboratorio.l07.giros#1"
+      },
+      "prompt": "O robô segue as 3 ordens da lista e recomeça da primeira. Ele faz a lista inteira 7 vezes. Em que figura ele para?",
       "correctChoice": "E",
-      "answer": "8",
+      "answer": "estrela",
       "points": 4
     },
     {
@@ -151,6 +221,11 @@
       "tema": "Escala de uma planta",
       "aula": 4,
       "jogo": 4,
+      "treino": {
+        "nivel": "intermediario",
+        "jogo": 17,
+        "caso": "medidas-4#6"
+      },
       "prompt": "Na planta, cada 2 cm valem 1 m. O quarto mede 8 cm por 6 cm na planta. Qual é a área do quarto de verdade?",
       "correctChoice": "C",
       "answer": "12 m²",
@@ -158,12 +233,17 @@
     },
     {
       "numero": 16,
-      "tema": "Chance com dois dados",
-      "aula": 16,
-      "jogo": 22,
-      "prompt": "Rafa lança dois dados comuns e soma os pontos. Qual é a chance de a soma dar 10?",
+      "tema": "O cubo que tomba",
+      "aula": 13,
+      "jogo": 25,
+      "treino": {
+        "nivel": "basico",
+        "jogo": 25,
+        "caso": "mo.inventor.oficina-pecas.basic#1"
+      },
+      "prompt": "A planificação vira um cubo, com a face A no chão. O cubo tomba 10 vezes, sempre para o mesmo lado. Que face fica no chão no fim?",
       "correctChoice": "A",
-      "answer": "1/12",
+      "answer": "C",
       "points": 4
     },
     {
@@ -171,6 +251,11 @@
       "tema": "Garantir no pior caso",
       "aula": 15,
       "jogo": 9,
+      "treino": {
+        "nivel": "basico",
+        "jogo": 9,
+        "caso": "mo.inventor.gavetas.basic.4"
+      },
       "prompt": "Numa caixa fechada há 5 lápis vermelhos, 7 azuis e 9 verdes. Sem olhar, quantos é preciso tirar, no mínimo, para garantir um de cada cor?",
       "correctChoice": "D",
       "answer": "17",
@@ -181,9 +266,14 @@
       "tema": "Verdade e mentira",
       "aula": 17,
       "jogo": 14,
-      "prompt": "Na ilha, cada um sempre diz a verdade ou sempre mente. Duda diz: “Enzo mente”. Enzo diz: “Iara mente”. Iara diz: “Duda e Enzo mentem”. Quem diz a verdade?",
+      "treino": {
+        "nivel": "avancado",
+        "jogo": 7,
+        "caso": "logica-5#5"
+      },
+      "prompt": "Na ilha, cada um sempre diz a verdade ou sempre mente. Debinha diz: “Dedé mente”. Dedé diz: “Júlio mente”. Júlio diz: “Debinha e Dedé mentem”. Quem diz a verdade?",
       "correctChoice": "B",
-      "answer": "Só o Enzo",
+      "answer": "Só Dedé",
       "points": 5
     },
     {
@@ -191,19 +281,29 @@
       "tema": "O que não muda: o resto por 3",
       "aula": 18,
       "jogo": 8,
-      "prompt": "Gabi tem uma folha. A cada vez, ela pega um pedaço e o corta em 4. Depois de alguns cortes, quantos pedaços ela pode ter?",
+      "treino": {
+        "nivel": "basico",
+        "jogo": 8,
+        "caso": "mo.inventor.paridade.basic.4"
+      },
+      "prompt": "Debinha tem uma folha. A cada vez, ela pega um pedaço e o corta em 4. Depois de alguns cortes, quantos pedaços ela pode ter?",
       "correctChoice": "E",
       "answer": "40",
       "points": 5
     },
     {
       "numero": 20,
-      "tema": "Quadrado mágico",
+      "tema": "Descobrir a regra da máquina e voltar",
       "aula": 27,
       "jogo": 13,
-      "prompt": "No quadrado mágico, cada linha, coluna e diagonal tem a mesma soma. Que número vai na casa da estrela?",
+      "treino": {
+        "nivel": "intermediario",
+        "jogo": 12,
+        "caso": "padroes-recuperacao-1#3"
+      },
+      "prompt": "A máquina multiplica por um número e depois soma outro, sempre os mesmos. Veja a tabela. Que número entrou para sair 61?",
       "correctChoice": "C",
-      "answer": "19",
+      "answer": "20",
       "points": 5
     },
     {
@@ -211,7 +311,12 @@
       "tema": "Contar códigos pela soma dos algarismos",
       "aula": 19,
       "jogo": 5,
-      "prompt": "O cadeado tem 3 rodas, cada uma de 0 a 9. Lia só lembra que os três algarismos somam 6. Quantos códigos têm essa soma?",
+      "treino": {
+        "nivel": "basico",
+        "jogo": 5,
+        "caso": "mo.inventor.contagem.basic.4"
+      },
+      "prompt": "O cadeado tem 3 rodas, cada uma de 0 a 9. Debinha só lembra que os três algarismos somam 6. Quantos códigos têm essa soma?",
       "correctChoice": "A",
       "answer": "28",
       "points": 5
@@ -221,6 +326,11 @@
       "tema": "Montagem pelas três vistas (mínimo)",
       "aula": 13,
       "jogo": 25,
+      "treino": {
+        "nivel": "avancado",
+        "jogo": 20,
+        "caso": "mo.inventor.cubos.advanced.1"
+      },
       "prompt": "As três vistas mostram uma montagem de cubos iguais. A vista de cima tem 6 quadrados. No mínimo, quantos cubos a montagem tem?",
       "correctChoice": "E",
       "answer": "11",
@@ -228,12 +338,17 @@
     },
     {
       "numero": 23,
-      "tema": "Maior área com cerca fixa",
-      "aula": 32,
-      "jogo": 17,
-      "prompt": "Com 20 m de cerca, Bruno cerca um canteiro retangular encostado num muro, que fecha um dos lados. Os lados medem metros inteiros. Qual é a maior área possível?",
+      "tema": "A menor diferença com cartões",
+      "aula": 7,
+      "jogo": 6,
+      "treino": {
+        "nivel": "basico",
+        "jogo": 6,
+        "caso": "mo.inventor.extremos.basic.2"
+      },
+      "prompt": "Use quatro dos cinco cartões para formar dois números de dois algarismos. Qual é a menor diferença possível entre os dois números?",
       "correctChoice": "B",
-      "answer": "50 m²",
+      "answer": "3",
       "points": 5
     },
     {
@@ -241,6 +356,11 @@
       "tema": "Três caixas em barras",
       "aula": 8,
       "jogo": 12,
+      "treino": {
+        "nivel": "basico",
+        "jogo": 12,
+        "caso": "mo.inventor.equacao.basic.3"
+      },
       "prompt": "Três caixas têm juntas 75 figurinhas. A segunda tem o dobro da primeira, e a terceira tem 5 a mais que a segunda. Quantas há na terceira?",
       "correctChoice": "C",
       "answer": "33",

@@ -1,3 +1,4 @@
+import { CodeXml } from 'lucide-react'
 import { lazy, type ReactNode, Suspense, useRef, useState } from 'react'
 import { Panel, PanelGroup, PanelResizeHandle } from 'react-resizable-panels'
 import {
@@ -147,7 +148,14 @@ function PythonClassicProjectWorkspace({
   // antes saiu, redesenho de 11/2026).
   const pythonFiles = Object.keys(project.files).filter((file) => file.endsWith('.py'))
   const source = (
-    <Suspense fallback={<EditorSkeleton message="Carregando o código Python…" />}>
+    <Suspense
+      fallback={
+        <EditorSkeleton
+          message="Carregando o código Python…"
+          kids={{ titulo: 'Abrindo o código', icone: CodeXml }}
+        />
+      }
+    >
       <SourceEditor
         activeFile={path}
         onActiveFileChange={changeFile}

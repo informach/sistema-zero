@@ -3,9 +3,9 @@
 import type {
   LearningBlockProgress,
   LessonLearningProgress,
+  LessonObjectiveView,
   PlatformActionResult,
   ProjectObjectiveResult,
-  ProjectObjectiveView,
   SectionProgressView,
   VideoWatchCoverage,
 } from '@sistemazero/core/learning'
@@ -134,7 +134,7 @@ export interface LessonPlayerContextValue {
     sectionId: string
     revision: string
     blockId: string
-    objectives?: ProjectObjectiveView[]
+    objectives?: LessonObjectiveView[]
     savedResults?: ProjectObjectiveResult[]
   }
   submissionAllowedBlockIds?: string[]
@@ -147,6 +147,8 @@ export interface LessonPlayerContextValue {
    * aluno; kids = rótulo do perfil ("Perfil <id8>", sem PII do responsável).
    */
   viewerWatermark: string | null
+  /** O nome e a capa do curso e de quem estuda, para o certificado e o quiz do Kids. */
+  doCurso?: { titulo: string; capa: string | null; aluno: string | null }
   /**
    * Id da sessão (no kids = PERFIL ativo; no adulto = conta). Isola o rascunho LOCAL do Estúdio
    * por perfil — irmãos no mesmo navegador não misturam o trabalho. `null` fora do player.
@@ -198,12 +200,10 @@ export interface LessonPlayerContextValue {
    */
   helpOrigin?: { kind: 'workshop_occurrence'; occurrenceId: string } | null
   /**
-   * O pedido de ajuda desenhado pelo app (a janela do Explorador, 24/12/2026). Com ele, o botão do
-   * rodapé e o formulário embutido não aparecem: quem abre é o app, pelo `helpOpener`.
+   * O pedido de ajuda desenhado pelo app (a janela do Kids, 24/12/2026), no lugar do formulário do
+   * rodapé. Quem abre é o "Preciso de ajuda" do rodapé.
    */
   renderHelpForm?: (form: LessonHelpFormView) => ReactNode
-  /** O `LessonSections` põe aqui a função que abre o pedido (`null` quando a aula não oferece). */
-  helpOpener?: { current: (() => void) | null }
   /**
    * `false` desenha os links do "Como fazer" (`/como-fazer/<slug>`) como TEXTO. A biblioteca de
    * ajuda é da área da criança: nos cursos para pais do Kids a sessão do responsável não a abre.

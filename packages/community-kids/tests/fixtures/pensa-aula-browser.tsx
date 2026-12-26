@@ -2,6 +2,7 @@ import { type AgeBand, AgeBandSchema } from '@sistemazero/core/age-bands'
 import { emptyPensaBoard } from '@sistemazero/core/pensa'
 import { LessonPlayerProvider } from '@sistemazero/member-shell/components/lesson-player-context'
 import { CreatorLessonBlocks } from '@sistemazero/member-shell/components/lesson-ui/blocks'
+import { PecasDoKids } from '@sistemazero/ui/kids'
 import { useState } from 'react'
 import { createRoot } from 'react-dom/client'
 
@@ -62,4 +63,8 @@ function Fixture() {
 }
 const root = document.getElementById('root')
 if (!root) throw new Error('Raiz ausente')
-createRoot(root).render(<Fixture />)
+createRoot(root).render(
+  <PecasDoKids>
+    <Fixture />
+  </PecasDoKids>,
+)

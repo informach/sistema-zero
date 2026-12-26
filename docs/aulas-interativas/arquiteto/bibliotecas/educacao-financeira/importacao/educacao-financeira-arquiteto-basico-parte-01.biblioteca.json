@@ -8,7 +8,12 @@
     "slug": "educacao-financeira-arquiteto-basico",
     "title": "Educação financeira • Arquiteto • Básico",
     "description": "Autoria Sistema Zero. Preparação e retomadas com dificuldade relativa à faixa. Importação cria rascunhos; publicação é uma etapa distinta.",
-    "curriculumFramework": null
+    "curriculumFramework": null,
+    "learner": {
+      "title": "Pra Onde Foi Meu Dinheiro?",
+      "invitation": "Parcelas, oferta relâmpago e taxa escondida. Siga o rastro até o último real.",
+      "label": "Educação financeira · 1 de 3"
+    }
   },
   "activities": [
     {

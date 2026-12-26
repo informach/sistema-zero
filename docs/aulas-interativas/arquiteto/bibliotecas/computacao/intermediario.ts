@@ -6,11 +6,13 @@ import {
   evidence,
   games,
 } from '../../../../../packages/community-kids/public/computacao-arquiteto/intermediario/roteiro.json'
+import { libraryLearnerName } from '../../../../../packages/core/src/activity-library/learner-names'
 import { diagnoseActivityDraft } from '../../../../../packages/core/src/activity-library/publication-readiness'
 import {
   ActivityManifestSchema,
   materializeActivityManifestContent,
 } from '../../../../../packages/core/src/activity-manifests'
+import { respostasDaRodada } from '../../../inventor/bibliotecas/computacao/rodadas'
 
 const key = 'computacao-arquiteto-intermediario'
 const sourceNamespace = 'informach.computacao'
@@ -66,6 +68,21 @@ const temas = [
     'pc-dados-organizados',
     'Criar um cartaz, documentar autoria e escolher fonte e público de acordo com as condições de uso.',
   ],
+  [
+    'feed',
+    'pc-dados-organizados',
+    'Calcular os pontos de cada post, mudar a conta que ordena o feed e comparar o alcance de duas formas de corrigir um boato.',
+  ],
+  [
+    'conta',
+    'pc-logica-decisoes',
+    'Explicar o que a verificação em duas etapas barra, calcular o tempo para descobrir uma senha e apagar os rastros deixados num computador compartilhado.',
+  ],
+  [
+    'portaria',
+    'pc-algoritmos-sequencia',
+    'Montar um programa com uma decisão dentro de uma repetição, prever a saída com outras filas e corrigir um bloco fora do lugar.',
+  ],
 ] as const
 function interaction(i: number, j: number, row: string[]) {
   const [title, prompt, hint, explanation] = row
@@ -95,6 +112,8 @@ function interaction(i: number, j: number, row: string[]) {
       solution: { mode: 'exact', order: indices.map((n) => steps[n]!.id), explanation },
     }
   }
+  const nova = respostasDaRodada(games[i]!, j)
+  if (nova) return choice(nova.certa, nova.opcoes)
   switch (i * 3 + j) {
     case 0:
       return choice('libera', {
@@ -134,16 +153,17 @@ function interaction(i: number, j: number, row: string[]) {
         outra: 'Percorrer até o fim ou errar a contagem',
       })
     case 7:
-      return choice('inserir', {
-        apagar: 'Substituir uma reserva',
-        inserir: 'Inserir na segunda posição e deslocar os maiores à direita',
-        outra: 'Deslocar a partir de outra posição',
+      return choice('dois', {
+        inverter: 'Mover os menores',
+        dois: 'Mover os maiores e deslocar 2 cartões quando o 23 entra',
+        contagem: 'Mover os maiores e deslocar outra quantidade',
       })
     case 8:
-      return choice('preservar', {
-        inverter: 'Deslocar os menores',
-        remover: 'Excluir a última reserva',
-        preservar: 'Deslocar os maiores e informar ausência sem alterar a fila',
+      return choice('metades', {
+        sequencial: 'Abrir desde o primeiro cartão',
+        lado: 'Abrir o do meio e seguir para os menores que 42',
+        metades: 'Abrir o do meio, seguir para os maiores e usar no máximo 3 aberturas',
+        'pior-caso': 'Seguir pelas metades e errar a quantidade no pior caso',
       })
     case 9:
       return order(['Provedor', 'Servidor do estúdio', 'Roteador da escola'], [2, 0, 1])
@@ -155,8 +175,8 @@ function interaction(i: number, j: number, row: string[]) {
       })
     case 11:
       return choice('local', {
-        local: 'Manter impressão e leitura local, sem emissão remota',
-        outra: 'Confundir a disponibilidade dos serviços',
+        local: 'Funcionam a impressora e o site com endereço guardado',
+        outra: 'Confundir quais pedidos dependem do DNS',
       })
     case 12:
       return choice('posicao', {
@@ -191,16 +211,16 @@ function interaction(i: number, j: number, row: string[]) {
         nome: 'Trocar somente a extensão',
       })
     case 18:
-      return choice('disco', {
-        rede: 'Ativar na conexão',
-        disco: 'Proteger o conteúdo gravado no disco',
-        trajeto: 'Limitar a proteção ao trajeto',
+      return choice('vdod', {
+        outra: 'TBMB',
+        vdod: 'VDOD',
+        'para-tras': 'PXIX',
       })
     case 19:
-      return choice('tls', {
-        nome: 'Renomear o arquivo',
-        tls: 'Usar TLS entre aplicativo e servidor',
-        pasta: 'Proteger apenas a pasta',
+      return choice('todas', {
+        chave: 'Parar em uma chave que não forma palavra',
+        todas: 'Chave 3, que dá CASA, entre 25 chaves possíveis',
+        quantas: 'Chave 3, com outra quantidade de chaves',
       })
     case 20:
       return choice('camadas', {
@@ -209,9 +229,9 @@ function interaction(i: number, j: number, row: string[]) {
       })
     case 21:
       return choice('turma', {
-        anuncio: 'Escolher o termo A',
-        turma: 'Escolher B para limitar à sessão da turma',
-        outra: 'Atribuir publicidade ao termo B',
+        anuncio: 'Marcar uma cláusula que o app precisa ter',
+        turma: 'Achar as cláusulas 2, 3 e 5 e negar os pedidos',
+        outra: 'Achar as cláusulas e aceitar mesmo assim',
       })
     case 22:
       return choice('papeis', {
@@ -282,9 +302,9 @@ function interaction(i: number, j: number, row: string[]) {
       })
     case 29:
       return choice('agenda', {
-        repasse: 'Usar repasse anônimo',
-        agenda: 'Confirmar na agenda e compartilhar no mural restrito',
-        aberto: 'Enviar ao canal aberto',
+        repasse: 'Usar o horário do repasse anônimo',
+        agenda: 'Confirmar na agenda e contar 27 pessoas no terceiro repasse',
+        aberto: 'Confirmar na agenda e errar a conta do repasse',
       })
     default:
       throw Error('Rodada desconhecida')
@@ -302,6 +322,7 @@ const manifest = ActivityManifestSchema.parse({
     description:
       'Estúdio em Rede para 13 e 14 anos. Programe a entrada, ordene reservas, simule uma rede e crie uma campanha com fontes e créditos.',
     curriculumFramework: 'BNCC',
+    learner: libraryLearnerName(key),
   },
   activities: games.map((game, i) => {
     const [slug, primaryArea, goal] = temas[i]!

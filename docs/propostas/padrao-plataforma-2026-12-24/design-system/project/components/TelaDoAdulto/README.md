@@ -19,5 +19,5 @@ Faísca e Explorador: sempre à mão. Construtor e Inventor: só quando algo est
 
 ## No código
 
-- **Parte de:** TelaDoAdulto (`explorador/convivio-pecas.tsx`)
+- **Peça:** `TelaDoAdulto`, em `packages/ui/src/kids/adulto.tsx`. No Kids, `ChamarAdulto` e `VerComAdulto`, na `moldura`
 - **Substitui:** chame-um-adulto e MostrarParaUmAdulto

@@ -69,8 +69,8 @@ function InitialAssetOpener({
 }: {
   id: string | undefined
   onOpen: (id: string) => void
-  /** `true` = a galeria já conta que a criação sumiu, sem o aviso flutuante. */
-  onMissing: () => boolean
+  /** A galeria conta que a criação sumiu. */
+  onMissing: () => void
 }): null {
   const ready = useGallery((state) => state.loaded && !state.syncing)
   const exists = useGallery((state) => id !== undefined && state.assets.some((a) => a.id === id))
@@ -79,17 +79,15 @@ function InitialAssetOpener({
   const unreadable = unlistedReadIssues(persistence.getReadIssues?.() ?? [], listed).some(
     (issue) => issue.id === id,
   )
-  const { showToast } = useToast()
   const done = useRef(false)
   useEffect(() => {
     if (!id || done.current || !ready) return
     done.current = true
     if (exists && !unreadable) onOpen(id)
-    // Criação que não está neste aparelho (nem desceu da nuvem): a galeria abre e AVISA,
-    // em vez de ficar muda (o "Editar" do Estúdio chega por aqui).
-    else if (unreadable || !onMissing())
-      showToast(unreadable ? COPY.gallery.recoveryHint : COPY.gallery.creationGone)
-  }, [id, ready, exists, unreadable, onOpen, onMissing, showToast])
+    // A criação não está neste aparelho nem desceu da nuvem (o "Editar" do Estúdio chega por aqui).
+    // A que está e não abre já aparece na galeria, com a cópia para baixar.
+    else if (!unreadable) onMissing()
+  }, [id, ready, exists, unreadable, onOpen, onMissing])
   return null
 }
 
@@ -201,6 +199,7 @@ export function MoldaApp({
   }, [editorOpen, onWorkspaceChange])
   /** Todo modelo abre na oficina 3D. A leitura converte arquivos antigos quando necessário. */
   function open(assetId: string): void {
+    setMissingModel(false)
     const summary = gallery.getState().getById(assetId)
     setScreen({ type: 'editor', assetId, workshop: summary?.kind === 'model' })
   }
@@ -223,13 +222,9 @@ export function MoldaApp({
     })
   }, [gallery, onChange])
 
-  // O Explorador tem a página "Este modelo não está mais aqui", com o caminho para a caixa.
-  const contaQueSumiu = adapterValue.presentation?.band === 'explorador'
+  // O endereço pedia uma criação que não está mais aqui: a galeria conta e leva até a caixa.
   const [missingModel, setMissingModel] = useState(false)
-  const onMissing = useCallback(() => {
-    setMissingModel(contaQueSumiu)
-    return contaQueSumiu
-  }, [contaQueSumiu])
+  const onMissing = useCallback(() => setMissingModel(true), [])
   const context = useMemo(
     () => ({
       adapter: adapterValue,

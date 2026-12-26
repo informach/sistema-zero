@@ -16,7 +16,7 @@ test('paleta usa uma borda e mostra o nome da peça acima das ações', async ({
     mimeType: 'application/json',
     buffer: Buffer.from(JSON.stringify(sceneToJson(source))),
   })
-  await page.getByRole('button', { name: 'Modelo paleta-layout', exact: true }).click()
+  await page.getByRole('button', { name: 'Abrir paleta-layout', exact: true }).click()
   await page.getByRole('button', { name: COPY.scene.select('Cilindro'), exact: true }).click()
   const panel = page.getByRole('region', { name: 'Ajustes do contexto' })
   await panel.getByText('Paletas: Arcade', { exact: true }).click()

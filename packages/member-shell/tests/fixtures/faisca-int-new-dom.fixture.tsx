@@ -114,27 +114,26 @@ test('espelho: quem copia igual ouve que no espelho fica virado', async () => {
   expect(result.feedback).toContain('copiou igual')
 })
 
-test('roda: as rodadas 1 e 2 andando com o Zappy e tocando o dia', async () => {
+test('roda: a rodada 1 andando com o Zappy e tocando o dia', async () => {
   expect(
     await play(round(9, 0), async (tap) => {
-      await tap('Andar um dia')
-      await tap('Andar um dia')
-      await tap('Quarta')
+      for (let i = 0; i < 3; i++) await tap('Andar um dia')
+      await tap('Segunda')
     }),
   ).toMatchObject({ result: 'passed' })
-  const game = await mount(round(9, 1))
+  const game = await mount(round(9, 0))
   for (let step = 0; step < 3; step++) await game.tap('Andar um dia')
   expect(game.state().play).toMatchObject({ zappy: 1 })
   expect(game.said.at(-1)).toBe('Segunda.')
   await game.tap('Voltar um dia')
   expect(game.state().play).toMatchObject({ zappy: 0 })
   await game.tap('Segunda')
-  expect(evaluateFaiscaGame(round(9, 1).config, round(9, 1).solution, game.state())).toMatchObject({
+  expect(evaluateFaiscaGame(round(9, 0).config, round(9, 0).solution, game.state())).toMatchObject({
     result: 'passed',
   })
   await game.close()
   // Escolher o dia sem dar a volta: a dica fala da roda.
-  const wrong = await play(round(9, 1), (tap) => tap('Sábado'))
+  const wrong = await play(round(9, 0), (tap) => tap('Sábado'))
   expect(wrong).toMatchObject({ result: 'not_yet', marks: ['dia-6'] })
 })
 

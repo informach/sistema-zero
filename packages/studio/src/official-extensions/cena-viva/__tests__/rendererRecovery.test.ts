@@ -100,6 +100,7 @@ function harness(attempts: Attempt[]) {
     'MODELS3D',
     'createSzModels',
     'el',
+    'veste',
     'COLS',
     'ROWS',
     'ResizeObserver',
@@ -114,6 +115,8 @@ function harness(attempts: Attempt[]) {
     {},
     () => ({ cancelAll: () => {}, disposeAll: () => {} }),
     el,
+    // Sem a dica do Explorador, o palco usa o estilo de sempre.
+    (_classe: string, estilo: string) => estilo,
     6,
     4,
     undefined,

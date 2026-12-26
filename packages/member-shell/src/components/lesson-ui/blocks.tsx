@@ -10,13 +10,14 @@ import { MoldaBlockView } from '@sistemazero/member-shell/components/molda/molda
 import { PintaBlockView } from '@sistemazero/member-shell/components/pinta/pinta-block'
 import { StudioBlockView } from '@sistemazero/member-shell/components/studio/studio-block'
 import type { StudioShareResult } from '@sistemazero/studio'
+import { type CorDeFuncao, RotuloDaAtividade, usePecasDoKids } from '@sistemazero/ui/kids'
 import {
   Award,
   Backpack,
+  Blocks,
   BookOpenText,
   Box,
   Clapperboard,
-  Code2,
   Gamepad2,
   Hammer,
   Headphones,
@@ -26,7 +27,7 @@ import {
   Palette,
 } from 'lucide-react'
 import { usePathname, useRouter } from 'next/navigation'
-import { useState } from 'react'
+import { type ReactNode, useState } from 'react'
 import { cn } from '../../lib/cn'
 import { parseLessonBlock } from '../../lib/lesson-block-content'
 import { isLessonPath } from '../../lib/lesson-path'
@@ -76,20 +77,35 @@ export function CreatorLessonBlocks({
   )
 }
 
+type TemaDoRotulo = 'kids-unit-cyan' | 'kids-unit-lime' | 'kids-unit-verde' | 'kids-unit-muted'
+const COR_DO_TEMA: Partial<Record<TemaDoRotulo, CorDeFuncao>> = {
+  'kids-unit-cyan': 'azul',
+  'kids-unit-lime': 'laranja',
+  'kids-unit-verde': 'verde',
+}
+
 /**
- * Chip de atividade (cores da marca via temas de unidade — mapa literal). Desenho das
- * telas-modelo (11/09/2026): cor SÓLIDA por tipo de atividade (Assista azul, Responda
- * laranja, Crie verde), sem o gradiente que o "Crie" usava, e o rótulo em Nunito.
+ * O rótulo de cada atividade, na cor da função: Assista azul, Responda laranja, Crie roxo. No Kids é a
+ * peça do design system; no Família e na Escola, a pílula do tema da aula.
  */
 function BlockChip({
   icon: Icon,
   label,
   themeClass,
+  cor = COR_DO_TEMA[themeClass],
 }: {
   icon: LucideIcon
   label: string
-  themeClass: 'kids-unit-cyan' | 'kids-unit-lime' | 'kids-unit-verde' | 'kids-unit-muted'
+  themeClass: TemaDoRotulo
+  /** A cor no Kids, quando não é a do tema. */
+  cor?: CorDeFuncao
 }) {
+  if (usePecasDoKids())
+    return (
+      <RotuloDaAtividade icone={Icon} cor={cor}>
+        {label}
+      </RotuloDaAtividade>
+    )
   return (
     <span
       className={cn(
@@ -101,6 +117,31 @@ function BlockChip({
       <Icon className="size-3.5" aria-hidden />
       {label}
     </span>
+  )
+}
+
+/**
+ * Estúdio, Pinta e Molda dentro da aula. No Kids o rótulo da parte vai para a linha dos botões, que
+ * a própria atividade desenha; no Família e na Escola ele fica em cima.
+ */
+function AtividadeDeCriar({
+  icone,
+  nome,
+  className,
+  children,
+}: {
+  icone: LucideIcon
+  nome: string
+  className?: string
+  children: (rotulo: ReactNode) => ReactNode
+}) {
+  const kids = usePecasDoKids()
+  const chip = <BlockChip icon={icone} label={nome} themeClass="kids-unit-verde" cor="roxo" />
+  return (
+    <div className={cn('kids-unit-verde flex flex-col gap-3', className)}>
+      {kids ? null : chip}
+      {children(kids ? chip : null)}
+    </div>
   )
 }
 
@@ -179,27 +220,31 @@ function BlockRenderer({
       return <CreatorStudioBlock block={block} content={content} enableShare={enableStudioShare} />
     case 'pinta':
       return (
-        <div className="kids-unit-verde flex flex-col gap-3">
-          <BlockChip icon={Palette} label="Desenhe" themeClass="kids-unit-verde" />
-          <PintaBlockView
-            blockId={block.id}
-            blockRevision={block.blockRevision}
-            content={content}
-            pintaState={block.pintaState ?? null}
-          />
-        </div>
+        <AtividadeDeCriar icone={Palette} nome="Desenhe">
+          {(rotulo) => (
+            <PintaBlockView
+              rotulo={rotulo}
+              blockId={block.id}
+              blockRevision={block.blockRevision}
+              content={content}
+              pintaState={block.pintaState ?? null}
+            />
+          )}
+        </AtividadeDeCriar>
       )
     case 'molda':
       return (
-        <div className="kids-unit-verde flex flex-col gap-3">
-          <BlockChip icon={Box} label="Modele" themeClass="kids-unit-verde" />
-          <MoldaBlockView
-            blockId={block.id}
-            blockRevision={block.blockRevision}
-            content={content}
-            moldaState={block.moldaState ?? null}
-          />
-        </div>
+        <AtividadeDeCriar icone={Box} nome="Modele">
+          {(rotulo) => (
+            <MoldaBlockView
+              rotulo={rotulo}
+              blockId={block.id}
+              blockRevision={block.blockRevision}
+              content={content}
+              moldaState={block.moldaState ?? null}
+            />
+          )}
+        </AtividadeDeCriar>
       )
     case 'pensa':
       return (
@@ -321,19 +366,23 @@ export function CreatorStudioBlock({
     else router.refresh()
   }
   return (
-    <div className={cn('kids-unit-verde flex flex-col gap-3', fillHeight && 'min-h-0 flex-1')}>
-      <BlockChip icon={Code2} label="Crie" themeClass="kids-unit-verde" />
-      <StudioBlockView
-        blockId={block.id}
-        blockRevision={block.blockRevision}
-        content={content}
-        studioState={block.studioState ?? null}
-        enableShare={enableShare && Boolean(content.showcase?.enabled)}
-        onShared={setShared}
-        fillHeight={fillHeight}
-      />
-      {shared ? <MuralCelebration result={shared} onClose={closeShare} /> : null}
-    </div>
+    <AtividadeDeCriar icone={Blocks} nome="Crie" className={cn(fillHeight && 'min-h-0 flex-1')}>
+      {(rotulo) => (
+        <>
+          <StudioBlockView
+            blockId={block.id}
+            blockRevision={block.blockRevision}
+            content={content}
+            studioState={block.studioState ?? null}
+            enableShare={enableShare && Boolean(content.showcase?.enabled)}
+            onShared={setShared}
+            fillHeight={fillHeight}
+            rotulo={rotulo}
+          />
+          {shared ? <MuralCelebration result={shared} onClose={closeShare} /> : null}
+        </>
+      )}
+    </AtividadeDeCriar>
   )
 }
 

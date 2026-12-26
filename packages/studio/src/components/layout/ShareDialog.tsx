@@ -1,9 +1,20 @@
 import { aiQuotaScopeOf, isAiQuotaError } from '@sistemazero/core/ai-credits'
 import { COMBINADOS_DO_MURAL } from '@sistemazero/core/mural/pedidos'
 import { useCreatorPresentation } from '@sistemazero/ui/creator-presentation'
-import type { ChangeEvent, JSX } from 'react'
+import { Botao, Escolhas, Pergunta, usePecasDoKids } from '@sistemazero/ui/kids'
+import { ArrowLeft, Camera, Copy, Images, Play, School, Send, Sparkles, Upload } from 'lucide-react'
+import type { ChangeEvent, JSX, ReactNode } from 'react'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { Button, IconCheckCircle, IconLink, Modal } from '#ui'
+import {
+  Button,
+  CaixinhaDaJanela,
+  CampoDaJanela,
+  IconCheckCircle,
+  IconLink,
+  Modal,
+  NotaDaJanela,
+  useRotuloDaJanela,
+} from '#ui'
 import { isPythonProject } from '../../core/editableProject'
 import {
   juntarTestei,
@@ -33,6 +44,7 @@ import {
   type StudioShareWalls,
 } from '../../studio/share'
 import { INVENTOR_COPY } from '../inventor/inventorCopy'
+import { OuvirFrase } from '../OuvirFrase'
 import { Spinner } from './LoadingViews'
 import { ProPublicationHistory } from './ProPublicationHistory'
 
@@ -132,6 +144,9 @@ export function ShareDialog({ open, onClose, adapter }: ShareDialogProps): JSX.E
   const [zappy, setZappy] = useState<'' | 'nenhuma' | 'ideias' | 'codigo'>('')
   // A faixa Construtor (prancha P10 da proposta de 11/12/2026): a conferência antes de mostrar e o
   // "De onde veio" dos recursos, que vai ao host como dado do post (`origem`), fora da descrição.
+  const kids = usePecasDoKids()
+  const rotulo = useRotuloDaJanela()
+  const apoio = kids ? 'kz-apoio m-0' : 'm-0 text-sz-fg-mute text-xs'
   const construtor = useStudioConfig().construtor
   // O Inventor (prancha P11 da proposta dele): o resumo vira "Como jogar" e entra o "O que você
   // fez e testou", numa linha do post antes do "De onde veio".
@@ -613,7 +628,7 @@ export function ShareDialog({ open, onClose, adapter }: ShareDialogProps): JSX.E
     ? t('share.wall.moveAction')
     : updating
       ? t('share.update.action')
-      : t('share.publish')
+      : t(kids ? 'share.kids.publish' : 'share.publish')
   // O título fala do mural escolhido; sem escolha ou nos Criadores, as frases de sempre.
   const dialogTitle =
     updating && !moving
@@ -621,8 +636,8 @@ export function ShareDialog({ open, onClose, adapter }: ShareDialogProps): JSX.E
         ? t('share.update.title')
         : t('share.update.title.wall', { wall: chosenWall.name })
       : creatorsChosen || !chosenWall
-        ? t('share.title')
-        : t('share.title.wall', { wall: chosenWall.name })
+        ? t(kids ? 'share.kids.title' : 'share.title')
+        : t(kids ? 'share.kids.title.wall' : 'share.title.wall', { wall: chosenWall.name })
   const fromWall = findWall(currentWallId)
   const moveNote =
     moving && chosenWall
@@ -639,53 +654,478 @@ export function ShareDialog({ open, onClose, adapter }: ShareDialogProps): JSX.E
     }
   }
 
-  // Rodapé: sucesso → Fechar; senão → Cancelar + Publicar (gated).
-  const footer = result ? (
-    <Button variant="primary" size="sm" onClick={onClose}>
-      {t('share.close')}
+  const pedido = (
+    <Button
+      key="pedido"
+      variant="primary"
+      size="sm"
+      icone={Send}
+      disabled={
+        !ready || publishing || (familyStep && !COMBINADOS_DO_MURAL.every((_, i) => checked[i]))
+      }
+      onClick={() => void doPublish()}
+      title={
+        noWalls
+          ? t('share.wall.none')
+          : gameUnchanged
+            ? (adapter.unchangedMessage ?? t('share.unchanged'))
+            : !ready
+              ? t('share.needAll')
+              : undefined
+      }
+    >
+      {publishing ? (
+        <Ocupado>{updating ? t('share.update.publishing') : t('share.publishing')}</Ocupado>
+      ) : familyStep ? (
+        t('share.family.ask')
+      ) : (
+        primaryLabel
+      )}
     </Button>
-  ) : (
-    <>
-      <Button variant="ghost" size="sm" onClick={onClose} disabled={publishing}>
-        {t('share.cancel')}
-      </Button>
-      <Button
-        variant="primary"
-        size="sm"
-        disabled={
-          !ready || publishing || (familyStep && !COMBINADOS_DO_MURAL.every((_, i) => checked[i]))
+  )
+  const desistir = (
+    <Button key="desistir" variant="ghost" size="sm" onClick={onClose} disabled={publishing}>
+      {t(kids ? 'share.kids.cancel' : 'share.cancel')}
+    </Button>
+  )
+
+  if (result && kids)
+    return (
+      <JogoCompartilhado
+        capa={coverPreviewSrc}
+        result={result}
+        mural={chosenWall && !creatorsChosen ? chosenWall.name : null}
+        copied={copied}
+        onCopy={() => void copyLink()}
+        onClose={onClose}
+      />
+    )
+
+  const intro = updating
+    ? t('share.update.intro')
+    : creatorsChosen || !chosenWall
+      ? t(kids ? 'share.kids.intro' : 'share.intro')
+      : t('share.intro.wall', { wall: chosenWall.name })
+
+  /** Onde publicar (lote 17): só com dois murais ou mais. */
+  const murais =
+    wallList && wallList.length > 1 ? (
+      kids ? (
+        <Pergunta titulo={t('share.wall.heading')}>
+          <Escolhas
+            rotulo={t('share.wall.heading')}
+            emLinha
+            desligada={publishing}
+            opcoes={wallList.map((wall) => ({
+              id: wall.id,
+              texto: wall.name,
+              frase: wall.audience || undefined,
+              figura:
+                wall.id === STUDIO_CREATORS_WALL_ID
+                  ? { icone: Images, cor: 'azul' as const }
+                  : { icone: School, cor: 'verde' as const },
+            }))}
+            escolhidas={chosenWall ? [chosenWall.id] : []}
+            onEscolher={chooseWall}
+          />
+        </Pergunta>
+      ) : (
+        <fieldset className="space-y-2">
+          <legend className={rotulo}>{t('share.wall.heading')}</legend>
+          {wallList.map((wall) => (
+            <label
+              key={wall.id}
+              className="flex items-start gap-2 rounded-md border border-sz-border bg-sz-bg px-3 py-2"
+            >
+              <input
+                type="radio"
+                name="share-wall"
+                value={wall.id}
+                checked={chosenWall?.id === wall.id}
+                onChange={() => chooseWall(wall.id)}
+                disabled={publishing}
+                className="mt-0.5"
+              />
+              <span>
+                <span className="block font-medium text-sm text-sz-fg">{wall.name}</span>
+                {wall.audience ? (
+                  <span className="block text-sz-fg-mute text-xs">{wall.audience}</span>
+                ) : null}
+              </span>
+            </label>
+          ))}
+        </fieldset>
+      )
+    ) : null
+
+  const campoDoTitulo = titleEditable ? (
+    <CampoDaJanela
+      rotulo={t('share.step.title.label')}
+      name="share-title"
+      autoComplete="off"
+      value={title}
+      maxLength={MAX_TITLE}
+      onChange={(e: ChangeEvent<HTMLInputElement>) => {
+        editedFields.current.title = true
+        setTitle(e.target.value)
+      }}
+    />
+  ) : null
+
+  /**
+   * O botão de escrever só existe quando o host fornece `generateDescription` (Estúdio completo) e
+   * a conta ainda tem créditos. Na aula não aparece: o resumo que veio do admin é só editado.
+   */
+  const resumo = (
+    <div className={kids ? 'sz-publicar__parte' : undefined}>
+      <CampoDaJanela
+        rotulo={inventor ? INVENTOR_COPY.mural.comoJogar : t('share.field.summary')}
+        nota={inventor ? INVENTOR_COPY.mural.comoJogarNota : undefined}
+        conta={`${description.length}/${MAX_DESCRIPTION}`}
+        linhas={3}
+        name="share-description"
+        autoComplete="off"
+        value={description}
+        maxLength={MAX_DESCRIPTION}
+        placeholder={t('share.step.describe.placeholder')}
+        onChange={(e: ChangeEvent<HTMLTextAreaElement>) => {
+          editedFields.current.description++
+          setDescription(e.target.value.slice(0, MAX_DESCRIPTION))
+        }}
+        disabled={generating}
+      />
+      {adapter.generateDescription && !aiExhausted ? (
+        <div className={kids ? undefined : 'mt-1 flex justify-end'}>
+          <Button
+            variant="ghost"
+            size="sm"
+            icone={Sparkles}
+            onClick={regenerate}
+            disabled={generating || aiUses >= MAX_AI_GENERATIONS}
+            aria-label={t('share.ai.button')}
+          >
+            {generating ? (
+              <Ocupado>{t('share.step.describe.generating')}</Ocupado>
+            ) : description ? (
+              t('share.step.describe.regenerate')
+            ) : (
+              t('share.step.describe.generate')
+            )}
+          </Button>
+        </div>
+      ) : null}
+      {adapter.generateDescription && aiExhausted ? (
+        <p className={apoio} role="status">
+          {t(aiExhausted === 'month' ? 'share.ai.quota.month' : 'share.ai.quota.day')}
+        </p>
+      ) : null}
+      {adapter.generateDescription &&
+      !aiExhausted &&
+      aiUses >= MAX_AI_GENERATIONS &&
+      !generating ? (
+        <p className={apoio} role="status">
+          {t('share.ai.capped')}
+        </p>
+      ) : null}
+    </div>
+  )
+
+  const oQueTestei = inventor ? (
+    <div data-sz-share-inventor="">
+      <CampoDaJanela
+        rotulo={INVENTOR_COPY.mural.testei}
+        conta={`${testei.length}/${LIMITE_DO_TESTEI}`}
+        linhas={2}
+        name="share-tested"
+        autoComplete="off"
+        value={testei}
+        maxLength={LIMITE_DO_TESTEI}
+        placeholder={INVENTOR_COPY.mural.testeiExemplo}
+        onChange={(e: ChangeEvent<HTMLTextAreaElement>) =>
+          setTestei(e.target.value.slice(0, LIMITE_DO_TESTEI))
         }
-        onClick={() => void doPublish()}
-        title={
-          noWalls
-            ? t('share.wall.none')
-            : gameUnchanged
-              ? (adapter.unchangedMessage ?? t('share.unchanged'))
-              : !ready
-                ? t('share.needAll')
-                : undefined
-        }
+        disabled={publishing}
+      />
+    </div>
+  ) : null
+
+  /** A autoria do Arquiteto. */
+  const sobreOProjeto = autoria ? (
+    <fieldset className="sz-publicar__sobre" disabled={publishing}>
+      <legend className={rotulo}>Sobre o seu projeto</legend>
+      {(
+        [
+          ['O que você decidiu e por quê', decision, setDecision],
+          ['O que ainda quer testar', nextTest, setNextTest],
+          ['Créditos e referências', credits, setCredits],
+        ] as const
+      ).map(([nome, valor, mudar]) => (
+        <CampoDaJanela
+          key={nome}
+          rotulo={nome}
+          linhas={2}
+          value={valor}
+          maxLength={400}
+          onChange={(e: ChangeEvent<HTMLTextAreaElement>) => mudar(e.target.value)}
+        />
+      ))}
+      <label className="kz-campo">
+        <span>Teve ajuda do Zappy?</span>
+        <select
+          value={zappy}
+          onChange={(e) => setZappy(e.target.value as typeof zappy)}
+          className="kz-campo__caixa"
+        >
+          <option value="">Escolha</option>
+          <option value="nenhuma">Não</option>
+          <option value="ideias">Sim, com ideias e perguntas</option>
+          <option value="codigo">Sim, com um trecho de código que eu adaptei</option>
+        </select>
+      </label>
+    </fieldset>
+  ) : null
+
+  const conferencia = construtor ? (
+    <div
+      className={kids ? 'sz-publicar__dois' : 'grid gap-4 sm:grid-cols-2'}
+      data-sz-share-construtor=""
+    >
+      <fieldset className="m-0 min-w-0 border-0 p-0">
+        <legend className={rotulo}>{t('share.check.title')}</legend>
+        {(['own', 'origin', 'privacy'] as const).map((chave) => (
+          <CaixinhaDaJanela
+            key={chave}
+            checked={conferido[chave]}
+            disabled={publishing}
+            onChange={(e) => setConferido((antes) => ({ ...antes, [chave]: e.target.checked }))}
+          >
+            {t(`share.check.${chave}`)}
+          </CaixinhaDaJanela>
+        ))}
+      </fieldset>
+      <div className={kids ? 'sz-publicar__origem' : 'space-y-1.5 text-sm text-sz-fg'}>
+        <span className={rotulo}>{t('share.origin.title')}</span>
+        <ul className="m-0 list-none space-y-1 p-0">
+          {linhasDaOrigem.length ? (
+            linhasDaOrigem.map((linha) => <li key={linha}>{linha}</li>)
+          ) : (
+            <li>{t('share.origin.none')}</li>
+          )}
+        </ul>
+        <p className={apoio}>{t('share.origin.note')}</p>
+      </div>
+    </div>
+  ) : null
+
+  const capa = (
+    <div className={kids ? 'sz-publicar__capa' : 'space-y-2'}>
+      <span className={rotulo}>{t('share.cover.heading')}</span>
+      {coverPreviewSrc ? (
+        <img
+          src={coverPreviewSrc}
+          alt=""
+          width={768}
+          height={432}
+          className={kids ? undefined : 'max-h-48 w-auto rounded-md border border-sz-border'}
+        />
+      ) : (
+        <p
+          className={
+            kids
+              ? 'sz-publicar__sem-capa'
+              : 'rounded-md border border-sz-border border-dashed bg-sz-bg px-3 py-4 text-center text-sz-fg-mute text-sm'
+          }
+        >
+          {cover?.kind === 'model'
+            ? t('share.cover.modelReady')
+            : cover?.kind === 'verified'
+              ? 'A capa será criada a partir da versão verificada do jogo.'
+              : t('share.cover.empty')}
+        </p>
+      )}
+      {cover?.kind === 'preset' && !coverNote ? (
+        <p className={apoio}>{t('share.cover.usingAdmin')}</p>
+      ) : null}
+      {cover?.kind === 'current' && !coverNote ? (
+        <p className={apoio}>{t('share.cover.usingCurrent')}</p>
+      ) : null}
+      {coverNote ? (
+        <p className={apoio} role="status">
+          {coverNote}
+        </p>
+      ) : null}
+      <div className="flex flex-wrap items-center gap-2">
+        <Button
+          variant={kids ? 'ghost' : 'primary'}
+          size="sm"
+          icone={Camera}
+          onClick={() => void generateCover()}
+          disabled={capturing}
+        >
+          {capturing ? (
+            <Ocupado>{t('share.step.cover.capturing')}</Ocupado>
+          ) : (
+            t('share.cover.generate')
+          )}
+        </Button>
+        {convite && project && !updating && creatorsChosen ? (
+          <Button
+            size="sm"
+            variant="subtle"
+            disabled={capturing || generating}
+            onClick={() => {
+              editedFields.current = {
+                title: true,
+                description: editedFields.current.description + 1,
+              }
+              setTitle(project.name)
+              setDescription(convite)
+              setCover({ kind: 'model' })
+              setCoverNote(null)
+            }}
+          >
+            {t('share.cover.model')}
+          </Button>
+        ) : null}
+        <Button
+          variant="subtle"
+          size="sm"
+          icone={Upload}
+          onClick={() => fileRef.current?.click()}
+          disabled={capturing}
+        >
+          {t('share.cover.upload')}
+        </Button>
+        {updating && status?.coverUrl && cover?.kind !== 'current' ? (
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={() => {
+              setCover({ kind: 'current' })
+              setCoverNote(null)
+            }}
+            disabled={capturing}
+          >
+            {t('share.cover.keepCurrent')}
+          </Button>
+        ) : null}
+        {adapter.presetCoverUrl && cover?.kind !== 'preset' ? (
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={() => {
+              setCover({ kind: 'preset' })
+              setCoverNote(null)
+            }}
+            disabled={capturing}
+          >
+            {t('share.cover.useAdmin')}
+          </Button>
+        ) : null}
+        <input
+          ref={fileRef}
+          type="file"
+          name="share-cover-file"
+          accept="image/png,image/jpeg,image/webp"
+          className="hidden"
+          onChange={onPickFile}
+        />
+      </div>
+    </div>
+  )
+
+  /**
+   * O tema do mês (game jam), só com `adapter.challenge`. Atualizar não muda o tema: ele fica no
+   * mês da primeira publicação.
+   */
+  const temaDoMes =
+    adapter.challenge && challengeOffered ? (
+      <CaixinhaDaJanela
+        name="join-monthly-challenge"
+        checked={joinChallenge}
+        onChange={(e) => setJoinChallenge(e.target.checked)}
+        disabled={publishing}
+        ajuda={joinChallenge ? t('share.challenge.hint') : undefined}
+        className="rounded-md border border-sz-border bg-sz-bg px-3 py-2"
       >
-        {publishing ? (
-          <span className="flex items-center gap-1.5">
-            <Spinner className="h-3.5 w-3.5" />
-            {updating ? t('share.update.publishing') : t('share.publishing')}
-          </span>
-        ) : familyStep ? (
-          t('share.family.ask')
-        ) : (
-          primaryLabel
-        )}
-      </Button>
+        {kids ? null : <span aria-hidden="true">🏆 </span>}
+        {t('share.challenge.label', { title: adapter.challenge.title })}
+      </CaixinhaDaJanela>
+    ) : null
+
+  const avisos = (
+    <>
+      {/* Um mural só, que não é o dos Criadores: quem vê aparece logo abaixo. */}
+      {wallList && wallList.length === 1 && chosenWall && !creatorsChosen && !moving ? (
+        <p className={apoio}>{chosenWall.audience}</p>
+      ) : null}
+      {noWalls ? <NotaDaJanela>{t('share.wall.none')}</NotaDaJanela> : null}
+      {statusLoading ? (
+        <p className={apoio} role="status">
+          <Ocupado>{t('share.status.loading')}</Ocupado>
+        </p>
+      ) : null}
+      {updating && status?.hidden ? (
+        <p className={apoio} role="status">
+          {t('share.update.hidden')}
+        </p>
+      ) : null}
+      {gameUnchanged ? (
+        <NotaDaJanela>{adapter.unchangedMessage ?? t('share.unchanged')}</NotaDaJanela>
+      ) : null}
     </>
   )
+
+  const oQueFica = (
+    <NotaDaJanela tom="atencao">
+      {moveNote ??
+        t(
+          updating
+            ? 'share.update.keeps'
+            : kids
+              ? 'share.kids.keeps'
+              : 'share.step.confirm.irreversible',
+        )}
+    </NotaDaJanela>
+  )
+
+  /** Opção escondida do Estúdio completo: um post novo em vez de atualizar. */
+  const comoNovo =
+    adapter.allowNewPost && status?.published && !wallDiffers ? (
+      <details className="text-sm">
+        <summary className="cursor-pointer text-sz-fg-soft text-xs">
+          {t('share.newPost.more')}
+        </summary>
+        <CaixinhaDaJanela
+          name="share-as-new-post"
+          checked={asNewPost}
+          onChange={(e) => {
+            setAsNewPost(e.target.checked)
+            if (e.target.checked && cover?.kind === 'current') setCover(null)
+            if (!e.target.checked && status?.coverUrl && cover === null)
+              setCover({ kind: 'current' })
+          }}
+          disabled={publishing}
+          ajuda={t('share.newPost.hint')}
+          className="mt-2"
+        >
+          {t('share.newPost.label')}
+        </CaixinhaDaJanela>
+      </details>
+    ) : null
+
+  const falha = errorMsg ? (
+    <NotaDaJanela tom="falha">{t('share.error', { reason: errorMsg })}</NotaDaJanela>
+  ) : null
 
   return (
     <Modal
       open={open}
       onClose={publishing ? () => {} : onClose}
       title={dialogTitle}
-      footer={footer}
+      closeLabel={result ? t('share.close') : undefined}
+      footer={result ? undefined : kids ? [pedido, desistir] : [desistir, pedido]}
+      kids={{ presa: publishing, frase: familyStep || moving ? undefined : intro }}
     >
       {publicationId && adapter.publication && !asNewPost && (
         <ProPublicationHistory
@@ -698,21 +1138,20 @@ export function ShareDialog({ open, onClose, adapter }: ShareDialogProps): JSX.E
         <div className="space-y-3">
           <p className="font-bold">{t('share.family.intro')}</p>
           {COMBINADOS_DO_MURAL.map(({ titulo }, index) => (
-            <label key={titulo} className="flex cursor-pointer items-center gap-3 py-2">
-              <input
-                type="checkbox"
-                disabled={publishing}
-                checked={!!checked[index]}
-                onChange={(e) => {
-                  const next = checked.slice()
-                  next[index] = e.target.checked
-                  setChecked(next)
-                }}
-              />
+            <CaixinhaDaJanela
+              key={titulo}
+              disabled={publishing}
+              checked={!!checked[index]}
+              onChange={(e) => {
+                const next = checked.slice()
+                next[index] = e.target.checked
+                setChecked(next)
+              }}
+            >
               {titulo}
-            </label>
+            </CaixinhaDaJanela>
           ))}
-          {errorMsg ? <p role="alert">{errorMsg}</p> : null}
+          {errorMsg ? <NotaDaJanela tom="falha">{errorMsg}</NotaDaJanela> : null}
         </div>
       ) : result?.familyReview === 'requested' ? (
         <p role="status">{t('share.family.sent')}</p>
@@ -773,448 +1212,140 @@ export function ShareDialog({ open, onClose, adapter }: ShareDialogProps): JSX.E
             )}
           </div>
         </div>
-      ) : (
-        <div className="space-y-4">
-          {moving ? null : (
-            <p className="text-sz-fg-soft text-sm">
-              {updating
-                ? t('share.update.intro')
-                : creatorsChosen || !chosenWall
-                  ? t('share.intro')
-                  : t('share.intro.wall', { wall: chosenWall.name })}
-            </p>
-          )}
-          {/* Um mural só, que não é o dos Criadores: quem vê aparece logo abaixo. */}
-          {wallList && wallList.length === 1 && chosenWall && !creatorsChosen && !moving ? (
-            <p className="text-sz-fg-mute text-xs">{chosenWall.audience}</p>
-          ) : null}
-          {noWalls ? (
-            <p
-              role="status"
-              className="rounded-md border border-sz-border bg-sz-bg px-3 py-2 text-sz-fg text-sm"
-            >
-              {t('share.wall.none')}
-            </p>
-          ) : null}
-          {statusLoading ? (
-            <p className="flex items-center gap-1.5 text-sz-fg-mute text-xs" role="status">
-              <Spinner className="h-3.5 w-3.5" />
-              {t('share.status.loading')}
-            </p>
-          ) : null}
-          {updating && status?.hidden ? (
-            <p className="text-sz-fg-soft text-xs" role="status">
-              {t('share.update.hidden')}
-            </p>
-          ) : null}
-          {gameUnchanged ? (
-            <p
-              role="status"
-              className="rounded-md border border-sz-border bg-sz-bg px-3 py-2 text-sz-fg text-sm"
-            >
-              {adapter.unchangedMessage ?? t('share.unchanged')}
-            </p>
-          ) : null}
-
-          {/* Onde publicar (lote 17): só com dois murais ou mais. */}
-          {wallList && wallList.length > 1 ? (
-            <fieldset className="space-y-2">
-              <legend className="mb-1 block font-medium text-sz-fg-soft text-xs">
-                {t('share.wall.heading')}
-              </legend>
-              {wallList.map((wall) => (
-                <label
-                  key={wall.id}
-                  className="flex items-start gap-2 rounded-md border border-sz-border bg-sz-bg px-3 py-2"
-                >
-                  <input
-                    type="radio"
-                    name="share-wall"
-                    value={wall.id}
-                    checked={chosenWall?.id === wall.id}
-                    onChange={() => chooseWall(wall.id)}
-                    disabled={publishing}
-                    className="mt-0.5"
-                  />
-                  <span>
-                    <span className="block font-medium text-sm text-sz-fg">{wall.name}</span>
-                    {wall.audience ? (
-                      <span className="block text-sz-fg-mute text-xs">{wall.audience}</span>
-                    ) : null}
-                  </span>
-                </label>
-              ))}
-            </fieldset>
-          ) : null}
-
-          {titleEditable ? (
-            <label className="block">
-              <span className="mb-1 block font-medium text-sz-fg-soft text-xs">
-                {t('share.step.title.label')}
-              </span>
-              <input
-                name="share-title"
-                autoComplete="off"
-                aria-label={t('share.step.title.label')}
-                value={title}
-                maxLength={MAX_TITLE}
-                onChange={(e) => {
-                  editedFields.current.title = true
-                  setTitle(e.target.value)
-                }}
-                className="w-full rounded-md border border-sz-border bg-sz-bg px-3 py-2 text-sm text-sz-fg"
-              />
-            </label>
-          ) : null}
-
-          {/* Resumo */}
-          <label className="block">
-            <span className="mb-1 block font-medium text-sz-fg-soft text-xs">
-              {inventor ? INVENTOR_COPY.mural.comoJogar : t('share.field.summary')}
-            </span>
-            {inventor ? (
-              <span className="mb-1 block text-sz-fg-mute text-xs">
-                {INVENTOR_COPY.mural.comoJogarNota}
-              </span>
-            ) : null}
-            <textarea
-              name="share-description"
-              autoComplete="off"
-              aria-label={inventor ? INVENTOR_COPY.mural.comoJogar : t('share.field.summary')}
-              value={description}
-              maxLength={MAX_DESCRIPTION}
-              rows={3}
-              placeholder={t('share.step.describe.placeholder')}
-              onChange={(e) => {
-                editedFields.current.description++
-                setDescription(e.target.value.slice(0, MAX_DESCRIPTION))
-              }}
-              disabled={generating}
-              className="w-full resize-none rounded-md border border-sz-border bg-sz-bg px-3 py-2 text-sm text-sz-fg disabled:opacity-60"
-            />
-            <div className="mt-1 flex items-center justify-between gap-2">
-              <span className="text-sz-fg-mute text-xs">
-                {description.length}/{MAX_DESCRIPTION}
-              </span>
-              {/* Botão de IA SÓ quando o host fornece `generateDescription` (Estúdio
-                  Completo) E a quota de IA da conta não esgotou. Na AULA não aparece —
-                  o resumo do admin é só editado. */}
-              {adapter.generateDescription && !aiExhausted ? (
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  onClick={regenerate}
-                  disabled={generating || aiUses >= MAX_AI_GENERATIONS}
-                  aria-label={t('share.ai.button')}
-                >
-                  {generating ? (
-                    <span className="flex items-center gap-1.5">
-                      <Spinner className="h-3.5 w-3.5" />
-                      {t('share.step.describe.generating')}
-                    </span>
-                  ) : description ? (
-                    t('share.step.describe.regenerate')
-                  ) : (
-                    t('share.step.describe.generate')
-                  )}
-                </Button>
-              ) : null}
-            </div>
-            {adapter.generateDescription && aiExhausted ? (
-              <p className="mt-1 text-sz-fg-mute text-xs" role="status">
-                {t(aiExhausted === 'month' ? 'share.ai.quota.month' : 'share.ai.quota.day')}
-              </p>
-            ) : null}
-            {adapter.generateDescription &&
-            !aiExhausted &&
-            aiUses >= MAX_AI_GENERATIONS &&
-            !generating ? (
-              <p className="mt-1 text-sz-fg-mute text-xs" role="status">
-                {t('share.ai.capped')}
-              </p>
-            ) : null}
-          </label>
-
-          {inventor ? (
-            <label className="block" data-sz-share-inventor="">
-              <span className="mb-1 block font-medium text-sz-fg-soft text-xs">
-                {INVENTOR_COPY.mural.testei}
-              </span>
-              <textarea
-                name="share-tested"
-                autoComplete="off"
-                aria-label={INVENTOR_COPY.mural.testei}
-                value={testei}
-                maxLength={LIMITE_DO_TESTEI}
-                rows={2}
-                placeholder={INVENTOR_COPY.mural.testeiExemplo}
-                onChange={(e) => setTestei(e.target.value.slice(0, LIMITE_DO_TESTEI))}
-                disabled={publishing}
-                className="w-full resize-none rounded-md border border-sz-border bg-sz-bg px-3 py-2 text-sm text-sz-fg disabled:opacity-60"
-              />
-              <span className="text-sz-fg-mute text-xs">
-                {testei.length}/{LIMITE_DO_TESTEI}
-              </span>
-            </label>
-          ) : null}
-
-          {autoria ? (
-            <fieldset className="space-y-3" disabled={publishing}>
-              <legend className="mb-1 font-medium text-sz-fg-soft text-xs">
-                Sobre o seu projeto
-              </legend>
-              {(
-                [
-                  ['O que você decidiu e por quê', decision, setDecision],
-                  ['O que ainda quer testar', nextTest, setNextTest],
-                  ['Créditos e referências', credits, setCredits],
-                ] as const
-              ).map(([rotulo, valor, mudar]) => (
-                <label key={rotulo} className="block">
-                  <span className="mb-1 block text-sz-fg-soft text-xs">{rotulo}</span>
-                  <textarea
-                    value={valor}
-                    maxLength={400}
-                    rows={2}
-                    onChange={(e) => mudar(e.target.value)}
-                    className="w-full resize-none rounded-md border border-sz-border bg-sz-bg px-3 py-2 text-sm text-sz-fg"
-                  />
-                </label>
-              ))}
-              <label className="block">
-                <span className="mb-1 block text-sz-fg-soft text-xs">Teve ajuda do Zappy?</span>
-                <select
-                  value={zappy}
-                  onChange={(e) => setZappy(e.target.value as typeof zappy)}
-                  className="w-full rounded-md border border-sz-border bg-sz-bg px-3 py-2 text-sm text-sz-fg"
-                >
-                  <option value="">Escolha</option>
-                  <option value="nenhuma">Não</option>
-                  <option value="ideias">Sim, com ideias e perguntas</option>
-                  <option value="codigo">Sim, com um trecho de código que eu adaptei</option>
-                </select>
-              </label>
-            </fieldset>
-          ) : null}
-          {construtor ? (
-            <div className="grid gap-4 sm:grid-cols-2" data-sz-share-construtor="">
-              <fieldset className="space-y-1.5">
-                <legend className="mb-1 font-medium text-sz-fg-soft text-xs">
-                  {t('share.check.title')}
-                </legend>
-                {(['own', 'origin', 'privacy'] as const).map((chave) => (
-                  <label key={chave} className="flex items-start gap-2 text-sm text-sz-fg">
-                    <input
-                      type="checkbox"
-                      checked={conferido[chave]}
-                      disabled={publishing}
-                      onChange={(e) =>
-                        setConferido((antes) => ({ ...antes, [chave]: e.target.checked }))
-                      }
-                      className="mt-0.5 size-4"
-                    />
-                    {t(`share.check.${chave}`)}
-                  </label>
-                ))}
-              </fieldset>
-              <div className="space-y-1.5">
-                <span className="mb-1 block font-medium text-sz-fg-soft text-xs">
-                  {t('share.origin.title')}
-                </span>
-                <ul className="m-0 list-none space-y-1 p-0 text-sm text-sz-fg">
-                  {linhasDaOrigem.length ? (
-                    linhasDaOrigem.map((linha) => <li key={linha}>{linha}</li>)
-                  ) : (
-                    <li>{t('share.origin.none')}</li>
-                  )}
-                </ul>
-                <p className="text-sz-fg-mute text-xs">{t('share.origin.note')}</p>
-              </div>
-            </div>
-          ) : null}
-
-          {/* Capa */}
-          <div className="space-y-2">
-            <span className="block font-medium text-sz-fg-soft text-xs">
-              {t('share.cover.heading')}
-            </span>
-            {coverPreviewSrc ? (
-              <img
-                src={coverPreviewSrc}
-                alt=""
-                width={768}
-                height={432}
-                className="max-h-48 w-auto rounded-md border border-sz-border"
-              />
-            ) : (
-              <p className="rounded-md border border-sz-border border-dashed bg-sz-bg px-3 py-4 text-center text-sz-fg-mute text-sm">
-                {cover?.kind === 'model'
-                  ? t('share.cover.modelReady')
-                  : cover?.kind === 'verified'
-                    ? 'A capa será criada a partir da versão verificada do jogo.'
-                    : t('share.cover.empty')}
-              </p>
-            )}
-            {cover?.kind === 'preset' && !coverNote ? (
-              <p className="text-sz-fg-mute text-xs">{t('share.cover.usingAdmin')}</p>
-            ) : null}
-            {cover?.kind === 'current' && !coverNote ? (
-              <p className="text-sz-fg-mute text-xs">{t('share.cover.usingCurrent')}</p>
-            ) : null}
-            {coverNote ? (
-              <p className="text-sz-fg-soft text-xs" role="status">
-                {coverNote}
-              </p>
-            ) : null}
-            <div className="flex flex-wrap items-center gap-2">
-              {/* "Gerar capa" é a ação PRINCIPAL (print) — botão primário, destacado. */}
-              <Button
-                variant="primary"
-                size="sm"
-                onClick={() => void generateCover()}
-                disabled={capturing}
-              >
-                {capturing ? (
-                  <span className="flex items-center gap-1.5">
-                    <Spinner className="h-3.5 w-3.5" />
-                    {t('share.step.cover.capturing')}
-                  </span>
-                ) : (
-                  t('share.cover.generate')
-                )}
-              </Button>
-              {convite && project && !updating && creatorsChosen ? (
-                <Button
-                  size="sm"
-                  variant="subtle"
-                  disabled={capturing || generating}
-                  onClick={() => {
-                    editedFields.current = {
-                      title: true,
-                      description: editedFields.current.description + 1,
-                    }
-                    setTitle(project.name)
-                    setDescription(convite)
-                    setCover({ kind: 'model' })
-                    setCoverNote(null)
-                  }}
-                >
-                  {t('share.cover.model')}
-                </Button>
-              ) : null}
-              {/* Upload é ÚLTIMO recurso → o MENOS destacado (subtle). */}
-              <Button
-                variant="subtle"
-                size="sm"
-                onClick={() => fileRef.current?.click()}
-                disabled={capturing}
-              >
-                {t('share.cover.upload')}
-              </Button>
-              {updating && status?.coverUrl && cover?.kind !== 'current' ? (
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  onClick={() => {
-                    setCover({ kind: 'current' })
-                    setCoverNote(null)
-                  }}
-                  disabled={capturing}
-                >
-                  {t('share.cover.keepCurrent')}
-                </Button>
-              ) : null}
-              {adapter.presetCoverUrl && cover?.kind !== 'preset' ? (
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  onClick={() => {
-                    setCover({ kind: 'preset' })
-                    setCoverNote(null)
-                  }}
-                  disabled={capturing}
-                >
-                  {t('share.cover.useAdmin')}
-                </Button>
-              ) : null}
-              <input
-                ref={fileRef}
-                type="file"
-                name="share-cover-file"
-                accept="image/png,image/jpeg,image/webp"
-                className="hidden"
-                onChange={onPickFile}
-              />
+      ) : kids ? (
+        <div className="sz-publicar">
+          {avisos}
+          {murais}
+          <div className="sz-publicar__dois">
+            {capa}
+            <div className="sz-publicar__parte">
+              {campoDoTitulo}
+              {resumo}
+              {temaDoMes}
             </div>
           </div>
-
-          {/* Desafio do mês (game jam) — só com adapter.challenge (posse Clube+Estúdio).
-              Atualizar não muda o desafio: ele fica no mês da 1ª publicação. */}
-          {adapter.challenge && challengeOffered ? (
-            <label className="flex items-start gap-2 rounded-md border border-sz-border bg-sz-bg px-3 py-2">
-              <input
-                type="checkbox"
-                name="join-monthly-challenge"
-                checked={joinChallenge}
-                onChange={(e) => setJoinChallenge(e.target.checked)}
-                disabled={publishing}
-                className="mt-0.5"
-              />
-              <span>
-                <span className="block font-medium text-sm text-sz-fg">
-                  <span aria-hidden="true">🏆 </span>
-                  {t('share.challenge.label', { title: adapter.challenge.title })}
-                </span>
-                {joinChallenge ? (
-                  <span className="block text-sz-fg-mute text-xs">{t('share.challenge.hint')}</span>
-                ) : null}
-              </span>
-            </label>
-          ) : null}
-
-          <p
-            role="alert"
-            className="rounded-md border border-sz-warn/40 bg-sz-warn/10 px-3 py-2 text-sz-warn text-xs"
-          >
-            {moveNote ??
-              (updating ? t('share.update.keeps') : t('share.step.confirm.irreversible'))}
-          </p>
-
-          {/* Opção escondida do Estúdio Completo: um post NOVO em vez de atualizar. */}
-          {adapter.allowNewPost && status?.published && !wallDiffers ? (
-            <details className="text-sm">
-              <summary className="cursor-pointer text-sz-fg-soft text-xs">
-                {t('share.newPost.more')}
-              </summary>
-              <label className="mt-2 flex items-start gap-2">
-                <input
-                  type="checkbox"
-                  name="share-as-new-post"
-                  checked={asNewPost}
-                  onChange={(e) => {
-                    setAsNewPost(e.target.checked)
-                    if (e.target.checked && cover?.kind === 'current') setCover(null)
-                    if (!e.target.checked && status?.coverUrl && cover === null)
-                      setCover({ kind: 'current' })
-                  }}
-                  disabled={publishing}
-                  className="mt-0.5"
-                />
-                <span>
-                  <span className="block text-sz-fg">{t('share.newPost.label')}</span>
-                  <span className="block text-sz-fg-mute text-xs">{t('share.newPost.hint')}</span>
-                </span>
-              </label>
-            </details>
-          ) : null}
-
-          {errorMsg ? (
-            <p className="text-sz-error text-sm" role="alert">
-              {t('share.error', { reason: errorMsg })}
-            </p>
-          ) : null}
+          {oQueTestei}
+          {sobreOProjeto}
+          {conferencia}
+          {oQueFica}
+          {comoNovo}
+          {falha}
+        </div>
+      ) : (
+        <div className="space-y-4">
+          {moving ? null : <p className="text-sz-fg-soft text-sm">{intro}</p>}
+          {avisos}
+          {murais}
+          {campoDoTitulo}
+          {resumo}
+          {oQueTestei}
+          {sobreOProjeto}
+          {conferencia}
+          {capa}
+          {temaDoMes}
+          {oQueFica}
+          {comoNovo}
+          {falha}
         </div>
       )}
+    </Modal>
+  )
+}
+
+/** Enquanto faz: a rodinha e a palavra. No Kids o botão parado já diz. */
+function Ocupado({ children }: { children: ReactNode }): JSX.Element {
+  return (
+    <span className="flex items-center gap-1.5">
+      <Spinner className="h-3.5 w-3.5" />
+      {children}
+    </span>
+  )
+}
+
+/** O fim, no Kids: a capa do jogo, o que aconteceu e para onde ir. */
+function JogoCompartilhado({
+  capa,
+  result,
+  mural,
+  copied,
+  onCopy,
+  onClose,
+}: {
+  capa: string | null
+  result: StudioShareResult
+  /** O mural da escola ou da turma; `null` no Mural dos Criadores. */
+  mural: string | null
+  copied: boolean
+  onCopy: () => void
+  onClose: () => void
+}): JSX.Element {
+  const t = useT()
+  const parado = result.awaitingModeration || result.familyReview === 'requested'
+  const caso = result.familyReview === 'requested' ? 'family' : parado ? 'review' : 'done'
+  const titulo =
+    caso !== 'done'
+      ? t(`share.kids.${caso}.title`)
+      : result.moved
+        ? t('share.kids.moved.title')
+        : result.updated
+          ? t('share.kids.updated.title')
+          : mural
+            ? t('share.kids.done.title.wall', { wall: mural })
+            : t('share.kids.done.title')
+  const frase = caso === 'done' ? t('share.kids.done.body') : t(`share.kids.${caso}.body`)
+  return (
+    <Modal
+      open
+      onClose={onClose}
+      title={titulo}
+      kids={{
+        aEsquerda: false,
+        frase,
+        figura: capa ? <img src={capa} alt="" className="sz-publicar__foto" /> : undefined,
+        figuraEhZappy: false,
+        ouvir: mural ? undefined : <OuvirFrase texto={`${titulo} ${frase}`} />,
+      }}
+      footer={
+        parado ? (
+          <Botao papel="seguir" icone={ArrowLeft} onClick={onClose}>
+            {t('share.kids.back')}
+          </Botao>
+        ) : (
+          <>
+            {result.muralUrl ? (
+              <Botao
+                papel="seguir"
+                icone={Images}
+                como="a"
+                href={result.muralUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {t('share.success.openMural')}
+              </Botao>
+            ) : null}
+            {result.playUrl ? (
+              <>
+                <Botao
+                  papel="outro"
+                  icone={Play}
+                  como="a"
+                  href={result.playUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {t('share.success.openPlay')}
+                </Botao>
+                <Botao papel="outro" icone={Copy} onClick={onCopy}>
+                  {t(copied ? 'share.success.copied' : 'share.kids.copyLink')}
+                </Botao>
+              </>
+            ) : null}
+          </>
+        )
+      }
+    >
+      {result.notice ? <NotaDaJanela>{result.notice}</NotaDaJanela> : null}
     </Modal>
   )
 }

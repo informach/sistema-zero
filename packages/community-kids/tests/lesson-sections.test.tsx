@@ -28,7 +28,7 @@ import {
 import type { LessonDetailView } from '@sistemazero/member-shell/lib/types'
 import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { useState } from 'react'
-import { FaiscaRespostaFaixa } from '../src/components/kids/faisca/faisca-aula'
+import { RespostaDoProjeto } from '../src/components/kids/aula/resposta'
 import { KidsLessonCopy } from '../src/components/kids/kids-lesson-copy'
 
 import {
@@ -180,10 +180,10 @@ describe('aula por seções', () => {
             feedback
               ? (forwardAction) => (
                   <div data-testid="resposta-faixa">
-                    <FaiscaRespostaFaixa
+                    <RespostaDoProjeto
                       resposta={{ passed: true, objectives: [] }}
                       onFechar={() => {}}
-                      continuationAction={forwardAction}
+                      seguir={forwardAction}
                     />
                   </div>
                 )
@@ -326,9 +326,9 @@ describe('aula por seções', () => {
         />
       </LessonPlayerProvider>,
     )
-    // A regra dos 90% saiu de baixo do vídeo (02/10/2026): a faixa do rodapé já diz, na voz
+    // A regra dos 95% saiu de baixo do vídeo (02/10/2026): a faixa do rodapé já diz, na voz
     // da criança, quanto falta ("Veja o vídeo até o fim (você já viu 0%)").
-    expect(screen.queryByText(/assistido|veja 90%|Você pode continuar/)).toBeNull()
+    expect(screen.queryByText(/assistido|veja 95%|Você pode continuar/)).toBeNull()
   })
   test.each([
     false,
@@ -956,7 +956,7 @@ describe('aula por seções', () => {
     expect(screen.getByRole('heading', { name: /Preparar/ })).toBeTruthy()
     expect(screen.getByText('1 de 3 seções concluídas · 33,3%')).toBeTruthy()
     fail = false
-    fireEvent.click(screen.getByRole('button', { name: 'Tentar novamente' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Tentar de novo' }))
     await screen.findByRole('heading', { name: 'Observar' })
     expect(input.isConnected).toBe(true)
     expect(screen.getByRole('button', { name: 'Próxima parte' }).hasAttribute('disabled')).toBe(
@@ -1290,7 +1290,7 @@ describe('aula por seções', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Próxima parte' }))
     const aviso = await screen.findByRole('alert')
     expect(aviso.textContent).toContain('O perfil mudou. Abra a aula de novo.')
-    expect(screen.queryByRole('button', { name: 'Tentar novamente' })).toBeNull()
+    expect(screen.queryByRole('button', { name: 'Tentar de novo' })).toBeNull()
   })
 
   test('a troca de seção sobrevive ao fechamento da aba', async () => {

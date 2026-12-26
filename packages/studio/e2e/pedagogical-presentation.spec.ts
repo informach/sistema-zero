@@ -5,30 +5,30 @@ test.use({ viewport: { width: 1280, height: 900 } })
 
 // A galeria do playground também segue a faixa. Conferir o nome acessível em cada uma.
 const startByBand = {
-  faisca: 'Criar um jogo',
-  explorador: 'Começar: Começar do zero',
+  faisca: /^Criar um jogo/,
+  explorador: /^Começar do zero/,
   construtor: 'Novo projeto',
   inventor: 'Novo projeto',
-  arquiteto: '+ Novo projeto',
-  visionario: '+ Novo projeto',
-  realizador: '+ Novo projeto',
-} satisfies Record<(typeof AGE_BANDS)[number], string>
+  arquiteto: 'Novo projeto',
+  visionario: 'Novo projeto',
+  realizador: 'Novo projeto',
+} satisfies Record<(typeof AGE_BANDS)[number], string | RegExp>
 
 for (const band of AGE_BANDS) {
   test(`${band}: cria, edita e retoma com a apresentação automática`, async ({ page }, info) => {
     const errors: string[] = []
     page.on('pageerror', (cause) => errors.push(cause.message))
     await page.goto(`/?faixa=${band}`)
-    await page.getByRole('button', { name: startByBand[band], exact: true }).click()
+    await page.getByRole('button', { name: startByBand[band] }).first().click()
     const criaNoPalco = band === 'faisca' || band === 'explorador'
     if (criaNoPalco) {
-      // Nas duas faixas, a criança escolhe o palco e o Estúdio dá o nome inicial.
-      // Na Faísca a pergunta é uma janela; no Explorador, uma página da galeria, com o nome depois.
-      const onde =
-        band === 'faisca'
-          ? page.getByRole('dialog', { name: 'Onde vai ser o seu jogo?' })
-          : page.locator('body')
+      // Nas duas faixas a criança escolhe o lugar; na Faísca o jogo nasce com nome, no Explorador ela
+      // confere o nome antes de abrir.
+      const onde = page.getByRole('dialog', { name: 'Onde vai ser o seu jogo?' })
       await onde.getByRole('button', { name: /^No palco/ }).click()
+      await onde
+        .getByRole('button', { name: band === 'faisca' ? 'Começar' : 'Continuar', exact: true })
+        .click()
       if (band === 'explorador') await page.getByRole('button', { name: 'Criar e abrir' }).click()
     } else {
       await page.getByRole('dialog').getByRole('textbox').fill('minha-ideia')
@@ -69,7 +69,7 @@ for (const band of AGE_BANDS) {
       await page.getByRole('button', { name: 'Parar', exact: true }).click()
       await page.getByRole('button', { name: 'Rodar', exact: true }).click()
     }
-    await expect(page.getByText('Salvo', { exact: true })).toBeVisible()
+    await expect(page.getByText('Guardado', { exact: true })).toBeVisible()
     await page.screenshot({ path: info.outputPath('desktop.png') })
     await page.setViewportSize({ width: 768, height: 1024 })
     await page.screenshot({ path: info.outputPath('tablet.png') })

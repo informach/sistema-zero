@@ -801,12 +801,8 @@ for (const game of games)
         await page.getByTitle('Voltar à lista de projetos', { exact: true }).click()
         await expect(page.locator('.monaco-editor')).toHaveCount(0)
         await expect(page.locator(frameSelector)).toHaveCount(0)
-        const savedCard = page.locator('article').filter({
-          has: page.getByRole('button', { name: `Abrir projeto ${name}`, exact: true }),
-        })
-        await expect(savedCard).toHaveCSS('display', 'flex')
-        await savedCard
-          .getByRole('button', { name: 'Abrir', exact: true })
+        await page
+          .getByRole('button', { name: `Abrir ${name}`, exact: true })
           .click({ timeout: 15_000 })
         await expect
           .poll(() => page.evaluate(() => studioFreeProbe.saved()), { timeout: 30_000 })

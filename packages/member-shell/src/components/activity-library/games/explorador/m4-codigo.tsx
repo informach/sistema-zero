@@ -658,7 +658,7 @@ export function codigoFigura(config: Config) {
   return (
     <FiguraM4
       label={`${falas.join(' ')} Quanto vale ${ask === 'estrela' || ask === 'lua' || ask === 'bolinha' ? 'a' : 'o'} ${ask}?`}
-      pergunta={`Cada símbolo vale sempre o mesmo. Quanto vale ${ask === 'estrela' || ask === 'lua' || ask === 'bolinha' ? 'a' : 'o'} ${ask}?`}
+      topo={51}
     >
       {config.clues.slice(0, 2).map((clue, index) => (
         // biome-ignore lint/suspicious/noArrayIndexKey: a ordem das pistas é fixa

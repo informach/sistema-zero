@@ -6,8 +6,8 @@ import {
   learnerToolsForSession,
 } from '@sistemazero/member-shell/lib/learner-tools'
 import { isVoiceInputConfigured } from '@sistemazero/member-shell/server/voice-transcribe'
-import { KidsLockedPensa } from '@/components/kids/kids-locked-pensa'
-import { KidsPensaUnavailable } from '@/components/kids/kids-pensa-unavailable'
+import { FerramentaForaDoAcesso } from '@/components/kids/ferramenta-fechada'
+import { FerramentaNaoAbriu } from '@/components/kids/moldura/nao-abriu'
 import { PensaClient } from '@/components/kids/pensa-client'
 import { ToolRouteRecado } from '@/components/kids/tool-route-recado'
 import { getEnv } from '@/lib/env'
@@ -24,6 +24,9 @@ import { shell } from '@/server/shell-context'
 import { studioGate } from '@/server/studio-gate'
 
 export const dynamic = 'force-dynamic'
+
+/** Não deu para conferir o acesso agora: é diferente de estar fechada para esta pessoa. */
+const NAO_ABRIU = <ToolRouteRecado screen={<FerramentaNaoAbriu ferramenta="pensa" />} />
 
 /** A licença abre os quadros manuais em todas as faixas. O planejador antigo e a ajuda
  * opcional conservam sua autorização de IA, idade e controles parentais próprios. */
@@ -43,18 +46,22 @@ export default async function PensaPage({
     getSession(),
   ])
   // Os recados rolam na própria caixa: a rota trava a altura na janela (ver `ToolRouteRecado`).
-  if (res.status !== 200) return <ToolRouteRecado screen={KidsPensaUnavailable} />
+  if (res.status !== 200) return NAO_ABRIU
   const hasAccess = res.body?.access?.pensa === true
   if (!hasAccess) {
     const lockedTools = gam?.status === 200 ? learnerTools(gam.body) : null
     const opensAt = toolOpensAtBand('pensa', lockedTools)
     const earned = toolInBand('pensa', lockedTools)
-    return <ToolRouteRecado screen={<KidsLockedPensa opensAt={opensAt} earned={earned} />} />
+    return (
+      <ToolRouteRecado
+        screen={<FerramentaForaDoAcesso ferramenta="pensa" opensAt={opensAt} earned={earned} />}
+      />
+    )
   }
-  if (gam?.status !== 200) return <ToolRouteRecado screen={KidsPensaUnavailable} />
+  if (gam?.status !== 200) return NAO_ABRIU
   // As ferramentas da faixa (Trilhas por faixa, T8); sem a leitura, indisponível.
   const tools = learnerTools(gam.body)
-  if (!tools) return <ToolRouteRecado screen={KidsPensaUnavailable} />
+  if (!tools) return NAO_ABRIU
   const comIa = hasTool(tools, 'pensa') && hasTool(tools, 'ai')
   const aiAllowed = comIa && aiChatAllowed(gam.body)
   // Só a faixa que teria a conversa conta que ela foi desligada, e por quem.

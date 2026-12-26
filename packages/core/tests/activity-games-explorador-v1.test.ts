@@ -120,7 +120,7 @@ describe('catálogo do Explorador Avançado, acampamento 1', () => {
         expect(parseFaiscaGameState(config, start)).toEqual(start)
         expect(isFaiscaGameAnswered(config, start)).toBe(false)
         expect(item.prompt.split(/\s+/).length).toBeLessThanOrEqual(24)
-        expect(item.hints).toHaveLength(1)
+        expect([1, 2, 3]).toContain(item.hints.length)
         const definition = ActivityInteractionDefinitionSchema.parse({
           version: ACTIVITY_INTERACTION_VERSION,
           kind: 'faisca_game',
@@ -159,7 +159,7 @@ describe('catálogo do Explorador Avançado, acampamento 1', () => {
       [1, 1, 0, 'Seis seria sem o zero. O zero não pode ir na frente.'],
       [2, 2, 0, 'O 23 vem logo depois: é círculo.'],
       [3, 2, 0, 'Cabem 4: as peças têm 8 cubinhos.'],
-      [4, 1, 0, 'Somou 6 + 4: o Téo entrou duas vezes.'],
+      [4, 1, 0, 'Somou 6 + 4: o Dedé entrou duas vezes.'],
     ]
     for (const [number, right, wrong, why] of cases) {
       const item = at(number, 2)
@@ -232,7 +232,7 @@ describe('V01 Nenhum número fica de fora', () => {
       result: 'not_yet',
       feedback: 'Será? Ponha o ponto e faça as trocas.',
     })
-    expect(check(r2, {})).toMatchObject({ feedback: 'Primeiro decida: vale sempre ou não vale?' })
+    expect(check(r2, {})).toMatchObject({ feedback: 'Primeiro diga: vale sempre ou não vale?' })
     const pronto = { veredito: 'errado', ponto: true, trocas: 2 }
     invalid(r2, { veredito: 'errado', ponto: false, trocas: 1 })
     invalid(r2, { veredito: 'errado', ponto: true, trocas: 1, answer: 1100 })
@@ -395,7 +395,7 @@ describe('V03 Menos cubos, mesma vista', () => {
       result: 'not_yet',
       feedback: 'Será? Tente montar com menos de 8.',
     })
-    expect(check(r1, {})).toMatchObject({ feedback: 'Primeiro decida: vale sempre ou não vale?' })
+    expect(check(r1, {})).toMatchObject({ feedback: 'Primeiro diga: está certo ou não está?' })
     invalid(r1, { heights: [1, 0, 0, 0] })
     invalid(r1, { veredito: 'errado', heights: [3, 0, 0, 0] })
     const v = { veredito: 'errado' }
@@ -482,7 +482,7 @@ describe('V04 Contado duas vezes', () => {
     expect(decides(r1, {}, { veredito: 'errado' })).toBe(false)
     expect(check(r1, { veredito: 'certo' })).toMatchObject({
       result: 'not_yet',
-      feedback: 'Será? Monte a fila e conte.',
+      feedback: 'Isso! Agora mostre: monte a fila e conte.',
     })
     expect(check(r1, { veredito: 'errado' })).toMatchObject({
       feedback: 'Use mais e menos até a Debinha ser a 7ª da direita.',
@@ -494,7 +494,7 @@ describe('V04 Contado duas vezes', () => {
     expect(decides(r1, certa, { ...certa, answer: 12 })).toBe(true)
     expect(check(r1, { ...certa, answer: 12 })).toMatchObject({
       result: 'not_yet',
-      feedback: 'Esse é o do Dedé: a Debinha entrou duas vezes.',
+      feedback: 'Somou 5 e 7 e contou a Debinha duas vezes.',
       marks: ['carta-12', 'marcada'],
     })
     expect(check(r1, { ...certa, answer: 13 })).toMatchObject({
@@ -512,7 +512,7 @@ describe('V04 Contado duas vezes', () => {
       'Ela está nas duas contagens: 5 + 7 − 1 = 11.',
     )
     expect(check(r1, { ...certa, answer: 11, porque: 1 })).toMatchObject({
-      feedback: 'As duas contagens valem. O problema é a Debinha contada duas vezes.',
+      feedback: 'As duas contagens valem. Mas a Debinha entrou nas duas.',
     })
     expect(
       faiscaGameSolutionIssue(r1.config, { ...r1.solution, answer: 12 } as typeof r1.solution),

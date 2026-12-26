@@ -1,15 +1,18 @@
 'use client'
 
-import { CreatorNarrationProvider } from '@sistemazero/ui/creator-presentation-controls'
+import {
+  CreatorNarrationProvider,
+  type NarracaoDoHost,
+} from '@sistemazero/ui/creator-presentation-controls'
 import type { ReactNode } from 'react'
 import { VozDoZappyNaPlataforma } from './voz-zappy-plataforma'
 import { ZappyOuvirButton } from './zappy-ouvir-button'
 
-const orientacao = (help: string) => (
+const orientacao: NarracaoDoHost = (help, cheio = false) => (
   <ZappyOuvirButton
     className="sz-tool-btn-menu"
-    compacto
-    textos={[help]}
+    compacto={!cheio}
+    textos={typeof help === 'string' ? [help] : help}
     rotulo="Ouvir orientação"
   />
 )

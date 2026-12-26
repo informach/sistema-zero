@@ -82,7 +82,7 @@ describe('catálogo do Explorador Avançado, acampamento 5', () => {
         expect(parseFaiscaGameState(config, start)).toEqual(start)
         expect(isFaiscaGameAnswered(config, start)).toBe(false)
         expect(item.prompt.split(/\s+/).length).toBeLessThanOrEqual(24)
-        expect(item.hints).toHaveLength(1)
+        expect([1, 2, 3]).toContain(item.hints.length)
         expect(faiscaGameHasCheckButton(config)).toBe(false)
         const definition = ActivityInteractionDefinitionSchema.parse({
           version: ACTIVITY_INTERACTION_VERSION,
@@ -105,7 +105,7 @@ describe('catálogo do Explorador Avançado, acampamento 5', () => {
     const cases = [
       [17, 1, 0, '4 são as datas: 29, 30, 1 e 2. Os dias são os pulos.'],
       [18, 2, 0, 'Contou deitado e em pé como diferentes.'],
-      [18, 2, 4, 'Com largura 5 sobra quadradinho: não fecha.'],
+      [18, 2, 4, 'Com largura 5 sobram quadradinhos: não fecha.'],
     ] as const
     for (const [number, right, wrong, why] of cases) {
       const item = at(number, 2)
@@ -137,13 +137,13 @@ describe('V17 · Dias e datas', () => {
     const item = at(17, 0)
     expect(check(item, {})).toMatchObject({
       result: 'not_yet',
-      feedback: 'Primeiro diga: vale sempre ou não vale?',
+      feedback: 'Primeiro diga: está certo ou não está?',
     })
     expect(decides(item, {}, { veredito: 'certo' })).toBe(true)
     expect(decides(item, {}, { veredito: 'errado' })).toBe(false)
     expect(check(item, { veredito: 'certo' })).toMatchObject({
       result: 'not_yet',
-      feedback: 'Será? Pule de dia em dia, da partida até a chegada.',
+      feedback: 'Isso! Agora mostre: pule de dia em dia até a chegada.',
     })
     expect(check(item, { veredito: 'errado', pulos: 2 })).toMatchObject({
       feedback: 'Pule de dia em dia até a chegada, no 3 de maio.',
@@ -161,7 +161,7 @@ describe('V17 · Dias e datas', () => {
     const base = { veredito: 'errado', pulos: 5 }
     expect(check(item, { ...base, answer: 6 })).toMatchObject({
       result: 'not_yet',
-      feedback: 'Esse é o do Dedé: ele contou as datas.',
+      feedback: 'Seis são as datas. Conte os pulos de uma para a outra.',
       marks: ['carta-6', 'datas'],
     })
     expect(check(item, { ...base, answer: 7 })).toMatchObject({
@@ -214,7 +214,7 @@ describe('V17 · Dias e datas', () => {
       feedback: 'Escolha nas cartas quantos dias ao todo.',
     })
     expect(check(item, { etapa: 2, answer: 9 })).toMatchObject({
-      feedback: 'Contou as datas: são 9 datas e 8 pulos.',
+      feedback: 'Nove são as datas. Conte os pulos de uma para a outra.',
       marks: ['carta-9', 'datas'],
     })
     expect(check(item, { etapa: 2, answer: 7 })).toMatchObject({
@@ -323,7 +323,8 @@ describe('V18 · Ninguém tem contorno menor', () => {
     })
     expect(check(item, { ...todos, porque: 2 })).toMatchObject({
       result: 'passed',
-      feedback: 'Contornos 38, 22 e 18. Testou todos: o 3 por 6 é o menor!',
+      feedback:
+        'Os contornos são 38, 22 e 18. As larguras 4 e 5 não fecham, e a 6 repete o 3 por 6. O menor é 18!',
     })
     expect(decides(item, todos, { ...todos, porque: 2 })).toBe(true)
   })
@@ -376,9 +377,11 @@ describe('V18 · Ninguém tem contorno menor', () => {
     })
   })
 
-  test('R3: o brinquedo é o álbum com 12 quadradinhos', () => {
+  test('R3: o brinquedo é o álbum com 24 quadradinhos', () => {
     const item = at(18, 2)
-    expect(check(item, { album: ['1x12', '2x6', '3x4'] })).toMatchObject({ result: 'not_yet' })
+    expect(check(item, { album: ['1x24', '2x12', '3x8', '4x6'] })).toMatchObject({
+      result: 'not_yet',
+    })
     expect(() => check(item, { achei: true })).toThrow()
     const solution = item.solution as { card: { answer: number; reasons: readonly string[] } }
     expect(

@@ -60,7 +60,8 @@ export const README = `Um padrão só para toda a plataforma, com sete tamanhos.
 ## Aparelhos
 
 - Computador primeiro. No tablet deitado, o mesmo arranjo com menos margem. No tablet em pé e no celular, o menu vai para baixo.
-- No celular, os botões da janela ocupam a largura e a ação principal fica sempre à vista.`
+- No celular, os botões da janela ocupam a largura e a ação principal fica sempre à vista.
+- O que acontece com cada peça quando a tela encolhe, em cada faixa, está em "Telas menores".`
 export const FAIXAS_MD = `# O que muda em cada faixa
 
 O desenho é um só, com poucos detalhes por faixa. As funções partem do que cada faixa tem hoje no app; esta lista mostra o que muda
@@ -73,7 +74,7 @@ entre elas. O porquê de cada escolha está em "Do Guia de Perfis Pedagógicos a
 - Tudo tem Ouvir com a palavra, e cada tela pede uma coisa por vez.
 - Figuras fazem o papel das frases. Falar vem antes de escrever.
 - Menu com cinco itens: Início, Aprender, Criar, Mural e Meu espaço.
-- O Mural é para ver, jogar, tocar em "Gostei!" e mandar um recadinho escolhendo uma figura. Para mostrar um jogo, a criança chama um adulto.
+- O Mural é para ver, jogar, tocar em "Gostei!" e mandar um recadinho escolhendo uma figura, sem texto escrito. Para mostrar um jogo, a criança chama um adulto.
 - Zappy grande nos balões, nas esperas e nas festas de tela cheia.
 - Galeria sem busca e sem arquivos. Meu espaço com três portas grandes.
 
@@ -90,6 +91,7 @@ entre elas. O porquê de cada escolha está em "Do Guia de Perfis Pedagógicos a
 - O Ouvir fica só com o desenho. Embaixo do título entra uma frase curta.
 - O Mural passa a fazer parte da Comunidade, com Clube e Nossa turma. "Me ajuda" passa a se chamar "Como fazer".
 - "Chamar um adulto" aparece só quando algo está fechado.
+- O Zappy entra nas ferramentas para conversar e ajudar. O Pinta ganha as funções completas e o Molda, o nível intermediário.
 - A aula mostra "Parte 2 de 5", e a resposta vem com explicação.
 - Nas ferramentas entram Plano, Versões e Conferir; nas galerias, filtros e a vista em tabela.
 - Nas bibliotecas entra o caderno. A abertura do jogo aparece só na primeira vez.
@@ -97,15 +99,17 @@ entre elas. O porquê de cada escolha está em "Do Guia de Perfis Pedagógicos a
 ## Inventor, 11 e 12 anos
 
 - Entram Oficinas no menu e Meu diário no Meu espaço.
+- O Estúdio ganha a Ponte: os blocos com o código ao lado. Antes do Inventor ela não aparece.
 - Nas ferramentas entram Registro e arquivos.
 - A parada mostra as três rodadas, e a data mostra a hora.
 - Dedé e Debinha passam a ter 11 anos.
 
 ## Arquiteto, 13 e 14 anos
 
-- A tela fica mais densa e os números da semana ficam no pé do menu.
+- A tela fica mais densa e os números da semana (dias, XP e moedas) ficam no pé do menu.
 - O Ouvir sai da tela e volta para quem liga "Botão para ouvir" em Apoios. "Chamar um adulto" não aparece mais.
 - Esperas e festas passam da tela cheia para um cartão. As janelas ficam sem figura.
+- O Estúdio ganha o Pro, com código escrito, para quem já terminou um curso naquela linguagem. O Molda passa ao nível profissional.
 - Nas ferramentas entra Decisões. No mapa entra "Todas as paradas", com busca.
 - O certificado ganha "Copiar link".
 - Dedé e Debinha passam a ter 13 anos.
@@ -225,13 +229,79 @@ Meu espaço leva a personagem, quarto, criações, certificados e ranking. Perso
 ## Arquipélago
 
 É um mundo 3D: abre com o menu recolhido e a alça. A espera, o Voltar e os avisos são os da plataforma.`
+export const MENORES_MD = `# Telas menores
+
+Quando a tela encolhe, a pessoa precisa achar as mesmas coisas. Vale em especial para quem ainda não lê: na Faísca e no Explorador
+nenhuma parte da tela pode virar só uma palavra pequena.
+
+## Os três tamanhos
+
+${tabela(['Tamanho', 'Largura', 'Onde acontece'], [
+  ['Inteira', '1024 ou mais', 'Computador e tablet deitado'],
+  ['Estreita', 'de 640 a 1023', 'Tablet em pé, janela pequena no computador, ferramenta aberta dentro da aula'],
+  ['Celular', 'menos de 640', 'Celular'],
+])}
+
+Nas ferramentas vale o espaço que elas têm, não o tamanho do aparelho. O Estúdio dentro de uma aula pode ficar estreito num
+computador grande.
+
+## Regras das sete faixas
+
+1. Nenhuma função some. O que não cabe entra em "Mais opções", com o mesmo desenho e a mesma palavra.
+2. O que ficava lado a lado vira partes, com a peça "Partes em tela menor": largura toda, desenho e palavra, a aberta em azul.
+3. Alvo de 44 ou mais. A ação principal fica à vista, sem rolar.
+4. Nada rola para o lado, a não ser uma fileira de desenhos (gavetas de blocos, tintas) que mostra que continua.
+5. Um botão que perde a palavra continua com o nome para o leitor de tela.
+6. O texto não encolhe abaixo dos mínimos de letra. O que diminui é o desenho de enfeite e o espaço.
+
+## O que muda por faixa
+
+${tabela(['Faixa', 'Tela estreita e celular'], [
+  ['Faísca', 'O desenho é maior que a letra e a palavra continua junto, embaixo dele quando falta espaço. O Ouvir fica na linha das partes e diz onde está cada coisa pelo desenho. No Estúdio com o tablet em pé, "Deite o tablet", com figura e voz, para os blocos e o jogo ficarem lado a lado. Filtros continuam à vista, com desenho.'],
+  ['Explorador', 'Desenho e palavra juntos, com o Ouvir na linha das partes. Filtros continuam à vista, com desenho. O Estúdio funciona em pé e deitado.'],
+  ['Construtor', 'Desenho e palavra nas partes, sem Ouvir nessa linha. O Ouvir do título fica só com o desenho. Os filtros viram uma lista que abre.'],
+  ['Inventor', 'Igual ao Construtor. A Ponte troca blocos e código por partes.'],
+  ['Arquiteto, Visionário e Realizador', 'Só a palavra nas partes, sem Ouvir nessa linha.'],
+])}
+
+## O que cada peça faz
+
+${tabela(['Peça', 'Estreita', 'Celular'], [
+  ['Menu', 'Vai para baixo, com desenho e nome', 'Igual'],
+  ['Cabeçalho da página', 'A ação fica no lugar dos números. O Ouvir fica só com o desenho abaixo de 800', 'Voltar, título e Ouvir numa linha; frase e ação embaixo; os números vão para a barra de cima; Apoios só com o desenho'],
+  ['Janela', 'Igual', 'Ocupa a largura; os botões também, um embaixo do outro, com o principal primeiro'],
+  ['Balão do Zappy', 'Igual', 'O Zappy sobe e o balão ocupa a largura'],
+  ['Cartões', 'De três para duas colunas', 'Uma coluna; na Faísca as portas viram linhas com figura'],
+  ['Tabela', 'Vira cartões', 'Igual'],
+  ['Abas', 'Igual', 'Ocupam a largura e quebram em duas linhas se preciso'],
+  ['Filtro', 'Até o Explorador, à vista; depois, lista que abre (abaixo de 768)', 'Igual'],
+  ['Procurar', 'Ocupa a linha toda (abaixo de 768)', 'Igual'],
+  ['Partes da aula', 'No Explorador fica escrito só o nome da parte de agora', 'O nome da parte de agora'],
+  ['Barra das ferramentas', 'O nome do projeto é o último a encurtar: antes dele, Guardado fica só com o desenho e a miniatura sai (na Faísca ela fica). Versões, Apoios e ajuda entram em "Mais opções" (abaixo de 896)', 'Voltar, nome, "Mais opções" e o último botão'],
+  ['Painel do editor', 'Abre por cima do trabalho, do lado direito', 'Sobe de baixo e deixa o trabalho à vista na metade de cima'],
+  ['Espera, aviso e festa', 'Desenho em cima, texto embaixo', 'Igual, com o desenho menor'],
+])}
+
+## Estúdio
+
+- **Inteira:** blocos de um lado e jogo do outro.
+- **Estreita e celular:** Blocos e Jogo viram partes. Do Construtor em diante entra Mensagens. O Rodar acompanha a parte dos blocos.
+- **Jogo com a tela deitada e baixa, na Faísca e no Explorador:** personagens e cenários vão para o lado, e o palco usa a altura toda. Em pé, eles ficam embaixo do palco.
+- **O Ouvir diz:** "No quebra-cabeça, você monta os blocos. No controle, você vê o jogo."
+- No celular as gavetas dos blocos ficam em cima, numa fileira, com o desenho e o nome.
+- **Estúdio de código, no celular:** Arquivos, Código, Jogo e Saída são as partes. Uma bolinha ao lado de Jogo mostra se ele está rodando.
+
+## Outras ferramentas
+
+- **Pensa, no celular:** Plano, Conversa e Carta do jogo.
+- **Molda, em tela estreita:** o painel da criação vira Peças, Pintura ou Movimentos, e Ajustar ou Pose.`
 export const PALAVRAS_MD = `# As palavras da tela
 
 ${tabela(['Use sempre', 'No lugar de'], [
   ['Voltar para (nome do lugar)', 'Sair, Fechar, Voltar ao início'], ['Conferir', 'Verificar, Corrigir, Checar, Testar resposta'], ['Tentar de novo', 'Tentar novamente, Recarregar, Atualizar'],
   ['Testar de novo', 'Tentar de novo, quando é um projeto rodando'], ['Recomeçar', 'Reiniciar, Limpar tudo'], ['Dica', 'Pista, Ajuda do jogo'], ['Pronto!', 'Concluir, Finalizar, Terminar (nas ferramentas)'],
   ['Guardado e Guardando', 'Salvo, Salvando, Sincronizado'], ['Guardar', 'Salvar'], ['Agora não', 'Cancelar, Não, Depois'], ['Ver mais', 'Carregar mais, Mostrar mais'], ['Tirar daqui e Trazer de volta', 'Excluir, Deletar, Desfazer exclusão'],
-  ['Trazer um arquivo e Baixar', 'Importar, Exportar'], ['Pôr no Mural', 'Publicar, Compartilhar, Colocar no Mural'], ['Minhas criações', 'Meu acervo, Meus projetos'], ['Meu personagem', 'Meu avatar'], ['Meu quarto', 'Meu ambiente 3D'],
+  ['Trazer um arquivo e Baixar', 'Importar, Exportar'], ['Compartilhar (o botão do Estúdio) e Pôr no Mural (o passo seguinte)', 'Publicar, Colocar no Mural'], ['Minhas criações', 'Meu acervo, Meus projetos'], ['Meu personagem', 'Meu avatar'], ['Meu quarto', 'Meu ambiente 3D'],
   ['Meus certificados', 'Certificados'], ['Ranking e liga', 'Minha liga, Ranking dos Criadores'], ['Recados', 'Mensagens, Recados da equipe'], ['Área da família', 'Área dos pais'], ['Chamar um adulto', 'Chame seus pais, Peça ajuda'], ['Caminho e Lista', 'Trilha, Mapa, Visão em lista'],
   ['Parada, rodada', 'Atividade, fase, nível, etapa (nos mapas)'],
 ])}
@@ -254,7 +324,7 @@ Toda tela passa por esta lista antes de ser mostrada.
 5. A mesma voz do começo ao fim. Sem a voz do Zappy pronta, não há Ouvir.
 6. Um desenho para cada significado.
 7. Texto inteiro: sem corte, sem reticências no nome de parada, aula ou criação.
-8. Alvo de 44 ou mais.
+8. Alvo de 44 ou mais. A exceção é a peça pequena que vem em fileira, como a tinta da paleta e a parada do mapa no celular: 36 ou mais, com respiro em volta.
 9. Contraste de 4,5 para 1 no texto e de 3 para 1 em ícone, contorno e título grande.
 10. Nada escondido atrás de outra coisa: alça, opções e avisos não cobrem botão nem desenho.
 11. A tela é usada inteira. Uma criação aberta vai de borda a borda.

@@ -2,7 +2,7 @@ import { M } from './intermediario'
 
 const num = (x) => x.toLocaleString('pt-BR', { maximumFractionDigits: 2 })
 const range = (k) => Array.from({ length: k }, (_, i) => i)
-export const investigationStyles = `#trail .groupStars{display:block;font:900 14px/1.2 Nunito;letter-spacing:.2px;color:var(--dark);margin:6px auto 0}
+export const investigationStyles = `#trail .groupStars{display:block;font:900 14px/1.2 var(--font-nunito,Nunito),sans-serif;letter-spacing:.2px;color:var(--dark);margin:6px auto 0}
 @media(max-width:740px){#trail .groupStars{display:inline;margin-left:12px}}
 @media(max-width:900px) and (min-width:621px){#trail .groupStars{font-size:13px}}
 @media(min-width:621px) and (max-width:800px) and (min-height:960px){#trail section .groupStars{margin:0;white-space:nowrap}}
@@ -14,7 +14,7 @@ export const investigationStyles = `#trail .groupStars{display:block;font:900 14
 .squares i,.spanTime i{font-style:normal;background:white;padding:7px 3px;border-radius:8px;border:2px solid var(--edge)}
 .squares i{height:22px}.squares .done{background:#27c3ac;border-color:#086854}
 .squares.ref .done:nth-child(n+11){background:#ffba56;border-color:#be6300}
-.spanTime i{flex:1;text-align:center}.spanTime .off{background:#ffcf89;color:#703100}.spanTime .on{outline:3px solid var(--dark)}
+.spanTime i{flex:1;text-align:center}.spanTime .off{background:#ffcf89;color:#703100}.spanTime .on{outline:3px solid var(--dark);color:var(--dark)}
 .contrastLab .legend{font-size:.89em}.contrastLab .legend+span{font-size:.9em}
 #inside:has(.chart) .side{gap:10px}.contrastLab:has(.chart){gap:4px}
 #play .receipts strong{font-variant-numeric:tabular-nums}
@@ -66,7 +66,7 @@ export const investigationStyles = `#trail .groupStars{display:block;font:900 14
 #play .meterTitle:has(.monthKey){width:100%;padding-inline:4px;gap:12px}
 #play .contrastLab .legend,#library .contrastLab .legend{display:flex;gap:4px;align-items:center;justify-content:space-between;font-size:clamp(14px,1.06vw,18px);flex-wrap:wrap}
 #play .contrastLab .legend b:only-child{color:#50309f}
-#play .chart,#library .chart{margin:auto;height:clamp(96px,14.5vh,150px);font:800 13px Nunito,sans-serif;max-width:100%}
+#play .chart,#library .chart{margin:auto;height:clamp(96px,14.5vh,150px);font:800 13px var(--font-nunito,Nunito),sans-serif;max-width:100%}
 #library .chart{height:150px}
 #play .resultFile{background:var(--paper);border-color:var(--edge);font-size:clamp(17px,1.48vw,22px)}
 #play .resultFile div{border-color:var(--edge);color:var(--dark)}
@@ -153,7 +153,8 @@ export function investigationModel(m) {
         s[0] + s[1] === 1 ? '1 plano selecionado' : s[0] + s[1] + ' planos selecionados'
       break
     case 'bill':
-      m.calc = ([x]) => (x < 4 ? 'Já somou ' + M(x * v.b) : 'Diferença · ' + M(x * v.b - v.p))
+      m.calc = ([x]) =>
+        x < v.a ? 'Já somou ' + M(v.c + x * v.b) : 'Diferença · ' + M(v.c + x * v.b - v.p)
       break
     case 'result': {
       const prev = m.calc
@@ -315,13 +316,13 @@ export function investigationLab(n, r, x, v, strip) {
   if (n === 45)
     return wrap(
       '<b>Meta · ' +
-        num(r ? 1600 : 1350) +
+        num(v.meta) +
         ' g úteis</b>' +
-        strip(x * 675, r ? 1600 : 1350) +
+        strip(x * v.util, v.meta) +
         '<span>' +
-        num(Math.abs(x * 675 - (r ? 1600 : 1350))) +
+        num(Math.abs(x * v.util - v.meta)) +
         ' g ' +
-        (x * 675 >= (r ? 1600 : 1350) ? 'de sobra' : 'a completar') +
+        (x * v.util >= v.meta ? 'de sobra' : 'a completar') +
         '</span>',
     )
   if (n === 40)
@@ -348,10 +349,10 @@ export function investigationLab(n, r, x, v, strip) {
           .map(
             (i) =>
               '<i class="' +
-              (i === 1 || i === 2 ? 'off ' : '') +
+              (i === 2 ? 'off ' : '') +
               (Math.floor(x / 2) === i ? 'on' : '') +
               '">' +
-              (i + 12) +
+              ((i + 22) % 24) +
               'h</i>',
           )
           .join('') +
@@ -360,7 +361,7 @@ export function investigationLab(n, r, x, v, strip) {
   if (n === 20 || n === 31)
     return wrap(
       '<b>Renda mensal</b><div class="squares">' +
-        range(20)
+        range(v.hi)
           .map((i) => '<i class="' + (i < x ? 'done' : '') + '"></i>')
           .join('') +
         '</div><small>Cada bloco representa 12 pagamentos.</small>',
@@ -448,15 +449,24 @@ export function detailNotes(S, m, detail) {
       m.calc(S)
     )
   if (m.kind === 'weeks')
-    return S[0] + ' sem. · ' + M(v.b + S[0] * v.d) + ' guardados · ' + m.calc(S)
+    return (
+      S[0] +
+      (v.unit !== 'meses' ? ' sem.' : S[0] === 1 ? ' mês' : ' meses') +
+      ' · ' +
+      M(v.b + S[0] * v.d) +
+      ' guardados · ' +
+      m.calc(S)
+    )
   if (m.kind === 'bill')
-    return S[0] + (S[0] === 1 ? ' parcela' : ' parcelas') + ' · ' + M(S[0] * v.b) + ' no total.'
+    return (
+      S[0] + (S[0] === 1 ? ' parcela' : ' parcelas') + ' · ' + M(v.c + S[0] * v.b) + ' no total.'
+    )
   if (m.kind === 'inspect' && S[1] < 0)
     return (
       (v.items
         .filter((row, i) => S[0] & (1 << i))
         .map((row) => row[1])
-        .join(' + ') || 'Nenhuma pista aberta') + ' · Sem escolha'
+        .join(' + ') || 'Nenhuma pista aberta') + ' · Sem resposta'
     )
   if (m.kind === 'basket')
     return (
@@ -525,9 +535,7 @@ export function drift(old, recent, tip, m, n) {
       '.'
     )
   if (m.kind === 'result')
-    return (
-      'O valor da distribuição permaneceu em ' + M(v.div) + '. Quanto você recuperou com a venda A?'
-    )
+    return 'O dividendo continuou em ' + M(v.div) + '. Quanto você recuperou com a venda A?'
   return tip
 }
 export function flightOfTrade(a, i, j, m, root) {

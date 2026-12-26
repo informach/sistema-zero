@@ -4,14 +4,18 @@ import type { ActivityInteractionView } from '@sistemazero/core/activity-attempt
 import {
   type ActivityFaiscaGameState,
   type FaiscaGameConfig,
+  faiscaGameClaim,
   faiscaGameDecides,
   faiscaGameHasCheckButton,
   isExploradorGame,
+  isFaiscaGameAnswered,
+  leituraDasCartas,
 } from '@sistemazero/core/activity-games'
 import { ArrowLeft, Check, Lightbulb, RotateCcw, Star, ToyBrick } from 'lucide-react'
 import {
   type CSSProperties,
   type RefObject,
+  useCallback,
   useEffect,
   useLayoutEffect,
   useRef,
@@ -21,12 +25,28 @@ import { cn } from '../../../lib/cn'
 import { ZappyStill } from '../../lesson-ui/mascot'
 import { ZappyOuvirButton } from '../../zappy-ouvir-button'
 import { DecisaoStage } from './decisao-stage'
-import { FaiscaCardOptions } from './faisca-card'
+import {
+  avancouNoExplorador,
+  marcasQueAbrem,
+  PedidoDaVez,
+  type PedidosDoJogo,
+  SEM_PEDIDOS,
+} from './explorador/pedido-da-vez'
+import { LEITURA_DA_PLACA } from './faisca-av-kit'
+import { CartaoOuvir, FaiscaCardOptions, leituraDoCartao } from './faisca-card'
 import { faiscaCardFigure } from './faisca-card-figure'
-import { falaDaRodada } from './faisca-fala'
+import {
+  dicasDaParte,
+  falaDaRodada,
+  faltaNoJogo,
+  palavraSolta,
+  pedidoDaVez,
+  pedidoDoExplorador,
+} from './faisca-fala'
 import { FaiscaGameFields } from './faisca-game-fields'
 import { FaiscaEscala, GameButton } from './faisca-game-kit'
 import { PlanoStage } from './plano-stage'
+import { useRecadoDoErro } from './recado-do-erro'
 
 /** Dica e Recomeçar: os quadrados grandes do canvas (72 × 80 no celular, 84 no computador). */
 const CONTROLE =
@@ -44,7 +64,8 @@ const BAIXA = {
   balao:
     '[@media(max-height:800px)]:min-h-0 [@media(max-height:800px)]:py-2 [@media(max-height:800px)]:text-lg sm:[@media(max-height:800px)]:py-2 sm:[@media(max-height:800px)]:text-2xl',
   painel: '[@media(max-height:800px)]:p-2 sm:[@media(max-height:800px)]:p-4',
-  controles: '[@media(max-height:800px)]:gap-2 sm:[@media(max-height:800px)]:gap-3',
+  controles:
+    '[@media(max-height:800px)]:mt-1.5 [@media(max-height:800px)]:gap-2 sm:[@media(max-height:800px)]:gap-3',
   controle:
     '[@media(max-height:800px)]:h-16 [@media(max-height:800px)]:w-16 sm:[@media(max-height:800px)]:size-16',
   conferir:
@@ -112,10 +133,15 @@ export function larguraQuePassa(inner: HTMLElement): number {
   return Math.ceil(lado * 2)
 }
 
-/** Dentro de uma caixa que recorta ou rola: não aparece fora do desenho. */
+/**
+ * Dentro de uma caixa que recorta ou rola: não aparece fora do desenho. O quadro que tem escala
+ * própria (`data-fg-quadro`) conta como recortado: na hora da medida, o de dentro ainda está com a
+ * escala da largura anterior, e contar com ele fazia o jogo trocar de tamanho a cada quadro.
+ */
 function recortada(peca: Element, inner: Element): boolean {
   for (let acima = peca.parentElement; acima && acima !== inner; acima = acima.parentElement)
-    if (getComputedStyle(acima).overflowX !== 'visible') return true
+    if (acima.dataset.fgQuadro !== undefined || getComputedStyle(acima).overflowX !== 'visible')
+      return true
   return false
 }
 
@@ -166,9 +192,12 @@ function usePreencher(
       const abaixo = fundoDoPalco - caixa.bottom
       const topo = caixa.top + window.scrollY
       const sobra = window.innerHeight - topo - abaixo - FOLGA - padY - extra.current.px
-      // A altura do desenho montado numa largura (medida na hora, sem a escala, e desfeita).
+      // A altura do desenho montado numa largura (medida na hora, sem a escala, e desfeita). As
+      // letras e os botões que desfazem a escala leem `--fg-escala`: cada tentativa é medida com a
+      // escala dela, senão o tamanho de um muda o do outro e a tela fica oscilando.
       const estiloAntes = inner.style.cssText
-      const altoCom = (montagem: number) => {
+      const altoCom = (montagem: number, cada: number) => {
+        inner.style.setProperty('--fg-escala', String(cada))
         inner.style.width = `${montagem}px`
         inner.style.transform = 'none'
         inner.style.marginLeft = '0px'
@@ -177,12 +206,18 @@ function usePreencher(
       // A largura só limita o crescer (no celular, o desenho começa do tamanho dele); a altura
       // limita os dois lados.
       const teto = Math.min(ESCALA_MAX, Math.max(1, largura / LARGURA_BASE))
-      const naLargura = Math.max(ESCALA_MIN, Math.min(teto, sobra / altoCom(largura)))
+      const maiorQueCabe = (alto: number) => Math.max(ESCALA_MIN, Math.min(teto, sobra / alto))
+      let naLargura = maiorQueCabe(altoCom(largura, 1))
+      for (let passo = 0; passo < 7; passo++) {
+        const antes = naLargura
+        naLargura = maiorQueCabe(altoCom(largura, antes))
+        if (Math.abs(naLargura - antes) < 0.004) break
+      }
       let escala = naLargura
       let montagem = largura
       if (naLargura >= 1) {
         // Para crescer, o desenho é montado mais estreito (largura ÷ escala) e ampliado.
-        escala = Math.max(1, Math.min(teto, sobra / altoCom(largura / naLargura)))
+        escala = Math.max(1, Math.min(teto, sobra / altoCom(largura / naLargura, naLargura)))
         montagem = largura / escala
       } else {
         // Para diminuir há dois jeitos: montar na largura (o desenho fica mais estreito, no meio) ou
@@ -190,7 +225,7 @@ function usePreencher(
         // cabe é achada por busca (o que corre em linhas fica mais baixo quando alarga: os cartões).
         // Fica o que deixa o jogo maior; o da largura serve ao que tem a altura presa à largura (a
         // folha de desenhar em pé, as malhas).
-        const cabe = (cada: number) => altoCom(largura / cada) * cada <= sobra
+        const cabe = (cada: number) => altoCom(largura / cada, cada) * cada <= sobra
         if (cabe(ESCALA_MIN)) {
           let baixo = ESCALA_MIN
           let acima = 1
@@ -207,15 +242,21 @@ function usePreencher(
       }
       // O desenho de largura fixa que não cabe na montagem (as cobrinhas com as setas) passaria da
       // caixa: ele é montado na largura de que precisa e diminui na mesma medida.
-      let alto = altoCom(montagem)
+      let alto = altoCom(montagem, escala)
       for (let passo = 0; passo < 3; passo++) {
         const passa = larguraQuePassa(inner)
         if (passa <= 1) break
         montagem += passa
         escala = Math.min(escala, largura / montagem)
-        alto = altoCom(montagem)
+        alto = altoCom(montagem, escala)
         if (alto * escala > sobra) escala = Math.max(ESCALA_MIN, sobra / alto)
         if (montagem * escala > largura) escala = largura / montagem
+      }
+      // A letra que cresceu para desfazer a escala pode ter deixado o desenho mais alto.
+      for (let passo = 0; passo < 5; passo++) {
+        alto = altoCom(montagem, escala)
+        if (alto * escala <= sobra + 0.5 || escala <= ESCALA_MIN) break
+        escala = Math.max(ESCALA_MIN, sobra / alto)
       }
       inner.style.cssText = estiloAntes
       const altura = alto * escala
@@ -298,7 +339,22 @@ function GameStage({
   onDecide,
   preencher = false,
 }: GameStageProps) {
-  const [said, setSaid] = useState<string | null>(null)
+  const [said, falar] = useState<string | null>(null)
+  /** O que o Zappy disse por último: a pista e o que falta contam como recado marcado. */
+  const [tipo, setTipo] = useState<'dica' | 'quase' | undefined>()
+  /**
+   * Nas bibliotecas a pergunta fica no alto do balão o tempo todo e o recado entra embaixo. As
+   * peças das aulas (`aula_*`) seguem com a fala no lugar da pergunta: os vídeos já mostram assim.
+   * Os jogos do ano do Explorador (`aula_exp_ano`) são da biblioteca, apesar do nome.
+   */
+  const doAno = config.mechanic === 'aula_exp_ano'
+  const fixa = doAno || !config.mechanic.startsWith('aula_')
+  const setSaid = (texto: string | null, novo?: 'dica' | 'quase') => {
+    // Uma palavra solta ("bola", "3") já está no desenho: no balão ela não diz nada.
+    if (fixa && texto !== null && palavraSolta(texto)) return
+    falar(texto)
+    setTipo(novo)
+  }
   const card = config.card
   /** No cartão de desafio: a criança está no cartão ou testando no brinquedo. */
   const [view, setView] = useState<'cartao' | 'brinquedo'>('cartao')
@@ -315,7 +371,23 @@ function GameStage({
     config.mechanic === 'aula_exp_financas' ||
     config.mechanic === 'aula_exp_ano' ||
     config.mechanic === 'aula_ct_financas'
-  const segundoGesto = aulaPorEtapas && result?.marks?.includes('etapa-2')
+  /**
+   * A parte aberta pela última conferência (a segunda pergunta, o porquê) não fecha quando a criança
+   * pede a dica: a dica apaga o resultado, mas a jogada é a mesma.
+   */
+  const aberta = useRef<Readonly<{ play: unknown; marks: readonly string[] }> | null>(null)
+  if (fixa && result?.marks)
+    aberta.current = { play: state.play, marks: marcasQueAbrem(result.marks) }
+  const partes = fixa && !result && aberta.current?.play === state.play ? aberta.current.marks : []
+  /** As perguntas que o próprio jogo pôs no balão (`usePedidoDaVez`). */
+  const [pedidos, setPedidos] = useState<PedidosDoJogo>(SEM_PEDIDOS)
+  const pedir = useCallback(
+    (qual: keyof PedidosDoJogo, texto: string | null) =>
+      setPedidos((antes) => (antes[qual] === texto ? antes : { ...antes, [qual]: texto })),
+    [],
+  )
+  const segundoGesto =
+    aulaPorEtapas && (result?.marks?.includes('etapa-2') || partes.includes('etapa-2'))
   const prever =
     config.mechanic === 'aula_ct_financas' &&
     config.previsao &&
@@ -338,27 +410,69 @@ function GameStage({
   const passed = !delayed && result?.result === 'passed'
   const checked = !delayed && (result?.result === 'passed' || result?.result === 'not_yet')
   useEffect(() => {
-    if (checked && result?.feedback) setSaid(null)
+    if (checked && result?.feedback) falar(null)
   }, [checked, result?.feedback])
   const balloon =
     said ?? (checked && result?.feedback && !toy ? falaDaRodada(result.feedback) : asked)
   /** A primeira parte está certa e falta o resto: é avanço, não engano (`avancouNaAula`). */
-  const avancou = checked && !passed && avancouNaAula(config.mechanic, result?.marks ?? [])
+  const avancou =
+    checked &&
+    !passed &&
+    (avancouNaAula(config.mechanic, result?.marks ?? []) ||
+      avancouNoExplorador(result?.marks ?? [], pedidos.porque !== null))
+  // No jogo do ano, a dica da segunda pergunta é outra: a do quadro já não serve.
+  const noAno =
+    doAno && state.play.mechanic === 'aula_exp_ano' && 'depois' in config && config.depois
+  const segundaDoAno =
+    noAno &&
+    (segundoGesto || (state.play.mechanic === 'aula_exp_ano' && state.play.resposta !== null))
+      ? noAno
+      : null
+  // Na Faísca, a rodada que troca de pedido no meio também pode trazer a dica do segundo.
+  const segundoPedido = fixa ? pedidoDaVez(config, state) : null
+  const dicas =
+    segundaDoAno || (segundoPedido && hints.length > 1)
+      ? hints.slice(1)
+      : dicasDaParte(config, hints, pedidos)
+  const retorno = useRecadoDoErro(checked ? result : undefined, dicas, avancou)
+  const etapa = !fixa
+    ? null
+    : segundaDoAno
+      ? { feita: falaDaRodada(prompt), pergunta: segundaDoAno }
+      : (pedidoDoExplorador(config, state, prompt, pedidos) ?? segundoPedido)
+  const pergunta = etapa?.pergunta ?? falaDaRodada(prompt)
+  const dito = said === pergunta ? null : said
+  const devolvido = checked && retorno && retorno !== pergunta ? falaDaRodada(retorno) : null
+  const recado = toy ? (dito ?? asked) : (dito ?? devolvido)
+  const resposta = dito
+    ? tipo
+    : !toy && checked && recado
+      ? passed || avancou
+        ? 'certa'
+        : 'quase'
+      : undefined
   const palco = useRef<HTMLElement>(null)
   const painel = useRef<HTMLDivElement>(null)
   const dentro = useRef<HTMLDivElement>(null)
   const area = usePreencher(preencher, passed, palco, painel, dentro)
   /**
-   * No Explorador o palco encolhe no celular em pé: os botões do cartão (Testar, Voltar e o Ouvir
-   * das alternativas) crescem na mesma medida para ficarem com pelo menos 56 px na tela, a meta dos
-   * canvas do Explorador. A Faísca não muda.
+   * Na página da biblioteca o palco encolhe em tela baixa: os botões do cartão (Testar, Voltar e o
+   * Ouvir das alternativas) e a letra deles crescem na mesma medida, para ficarem com pelo menos
+   * 56 px e letra de 17 px na tela, e os dois ficam juntos. Dentro da aula o palco não encolhe, e o
+   * cartão da Faísca continua como nos vídeos gravados.
    */
   const explorador = isExploradorGame(config)
-  // A altura respeita o mínimo do tema: `height` (e não `minHeight`) não troca o mínimo do tema por
-  // um menor, o que fazia o botão encolher e disparava outra medição a cada quadro.
-  const alvoReal = explorador && area && area.escala < 1 ? Math.ceil(56 / area.escala) : null
-  const alvoDoCartao = alvoReal ? { height: alvoReal } : undefined
-  const marks = new Set(!delayed && result?.result === 'not_yet' ? (result.marks ?? []) : [])
+  const comandosJuntos = explorador || preencher
+  // As duas medidas desfazem a escala pelo CSS (`--fg-escala`, ver `usePreencher`), e não por um
+  // número do React: assim cada tentativa de escala já é medida com o botão e a letra dela. É
+  // `height`, e não `minHeight`, para não trocar o mínimo do tema por um menor.
+  const medidasDoCartao = preencher
+  const alvoDoCartao: CSSProperties | undefined = medidasDoCartao
+    ? { fontSize: 'var(--fg-letra)', height: 'var(--fg-ouvir)' }
+    : undefined
+  const marks = new Set(
+    !delayed && result?.result === 'not_yet' ? (result.marks ?? []) : delayed ? [] : partes,
+  )
   if (aulaPorEtapas && passed) {
     marks.add('concluida')
     if (config.mechanic === 'aula_ct_financas' && config.previsao) {
@@ -380,10 +494,22 @@ function GameStage({
     if (retornoLocal && !disabled) retornoRef.current?.scrollIntoView?.({ block: 'nearest' })
   }, [retornoLocal, disabled])
   const locked = disabled || readOnly || passed
+  /** A última jogada devolvida e quando: o toque duplo não troca o recado antes da leitura. */
+  const devolvida = useRef<Readonly<{ jogada: string; em: number }> | null>(null)
+  const jogada = JSON.stringify(state)
+  useEffect(() => {
+    if (checked && !passed && result?.recordedAt) devolvida.current = { jogada, em: Date.now() }
+  }, [checked, passed, result?.recordedAt, jogada])
   /** Cada mudança do jogo: a que decide já confere (no brinquedo do cartão, nada confere). */
   function play(next: ActivityFaiscaGameState, decided = false) {
+    // A mesma resposta de novo, depois de devolvida: confere outra vez, em vez de só apagar o recado.
+    // Nos jogos com Conferir nada mudou: o recado fica, e o botão é que confere de novo.
+    const deNovo = fixa && devolvida.current?.jogada === jogada && JSON.stringify(next) === jogada
+    if (deNovo && faiscaGameHasCheckButton(config)) return
+    if (deNovo && checked && Date.now() - (devolvida.current?.em ?? 0) < 1200) return
     setSaid(null)
-    if (!delayed && !toy && (decided || faiscaGameDecides(config, state, next))) onDecide(next)
+    if (!delayed && !toy && (decided || deNovo || faiscaGameDecides(config, state, next)))
+      onDecide(next)
     else onChange(next)
   }
   return (
@@ -407,7 +533,7 @@ function GameStage({
               ? 'Mostrar a pergunta de novo'
               : 'Ouvir a pergunta de novo'
           }
-          onClick={() => setSaid(asked)}
+          onClick={() => setSaid(fixa ? null : asked)}
           className="fg-zappy shrink-0 rounded-full"
         >
           <ZappyStill
@@ -420,7 +546,7 @@ function GameStage({
           />
         </button>
         <div
-          role="status"
+          role={fixa ? undefined : 'status'}
           className={cn(
             'fg-balloon sz-display relative flex min-h-20 min-w-0 flex-1 flex-wrap items-center gap-3 rounded-3xl border-4 bg-white p-3 text-xl leading-[1.15] sm:px-6 sm:py-4 sm:text-[1.75rem]',
             preencher && BAIXA.balao,
@@ -432,15 +558,39 @@ function GameStage({
           )}
         >
           {/* A palavra comprida nunca entra embaixo do Ouvir: sem espaço, o botão desce de linha. */}
-          <p className="min-w-min flex-1">
-            {config.mechanic === 'aula_ct_financas' && !passed && balloon !== asked && (
-              <span className="mb-2 block text-base font-bold text-slate-700">{asked}</span>
-            )}
-            {balloon}
-          </p>
+          {fixa ? (
+            <div className="min-w-min flex-1">
+              {etapa && !passed && <small className="block">✓ {etapa.feita}</small>}
+              <p className={recado ? 'mb-2 text-base font-bold text-slate-700' : undefined}>
+                {pergunta}
+              </p>
+              <div role="status" data-resposta={resposta}>
+                {recado && <p>{recado}</p>}
+              </div>
+            </div>
+          ) : (
+            <p className="min-w-min flex-1">
+              {config.mechanic === 'aula_ct_financas' && !passed && balloon !== asked && (
+                <span className="mb-2 block text-base font-bold text-slate-700">{asked}</span>
+              )}
+              {balloon}
+            </p>
+          )}
           <ZappyOuvirButton
-            key={balloon}
-            textos={[balloon]}
+            key={fixa ? `${pergunta} ${recado}` : balloon}
+            textos={
+              fixa
+                ? [
+                    ...(recado ? [recado] : []),
+                    ...(passed ? [] : [pergunta]),
+                    ...(faiscaGameClaim(config) && !state.verdict ? [LEITURA_DA_PLACA] : []),
+                    ...(card && !toy && !passed ? [leituraDoCartao(config, card)] : []),
+                    ...(config.mechanic === 'pergunta' && !passed
+                      ? [leituraDasCartas(config)]
+                      : []),
+                  ]
+                : [balloon]
+            }
             rotulo="Ouvir o Zappy"
             className={explorador ? 'min-h-14 min-w-14' : undefined}
           />
@@ -449,7 +599,7 @@ function GameStage({
       <div
         ref={painel}
         className={cn(
-          'relative flex flex-col justify-center rounded-[1.75rem] bg-white p-3 sm:rounded-[2.25rem] sm:p-6',
+          'fg-painel relative flex flex-col justify-center rounded-[1.75rem] bg-white p-3 sm:rounded-[2.25rem] sm:p-6',
           preencher && BAIXA.painel,
           passed && 'pointer-events-none',
         )}
@@ -476,102 +626,115 @@ function GameStage({
             data-fg-escala={area ? area.escala.toFixed(2) : undefined}
             style={
               area && area.escala !== 1
-                ? {
+                ? ({
+                    '--fg-escala': area.escala,
                     width: area.montagem,
                     marginLeft: (area.largura - area.montagem * area.escala) / 2,
                     transform: `scale(${area.escala})`,
                     transformOrigin: 'top left',
                     transitionProperty: 'none',
-                  }
+                  } as CSSProperties)
                 : { transitionProperty: 'none' }
             }
           >
-            <FaiscaEscala.Provider value={area?.escala ?? 1}>
-              {card ? (
-                <div
-                  className="fg-cartao flex flex-col gap-4"
-                  data-fg-expedicao={explorador && !toy ? '' : undefined}
-                  style={
-                    alvoReal ? ({ '--fg-ouvir': `${alvoReal}px` } as CSSProperties) : undefined
-                  }
-                >
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="rounded-full bg-violet-100 px-4 py-1 text-base font-black text-violet-700">
-                      {toy ? 'Brinquedo do cartão' : 'Cartão de desafio'}
-                    </span>
-                    {toy ? (
-                      <GameButton
-                        label="Voltar ao cartão"
-                        tone="violet"
-                        style={alvoDoCartao}
-                        onClick={() => setView('cartao')}
-                      >
-                        <ArrowLeft className="size-6" aria-hidden="true" /> Voltar ao cartão
-                      </GameButton>
-                    ) : (
-                      <GameButton
-                        label="Testar no brinquedo"
-                        tone="violet"
-                        style={alvoDoCartao}
-                        disabled={locked}
-                        onClick={() => {
-                          setSaid(null)
-                          setView('brinquedo')
-                          if (!state.tested) {
-                            onChange({ ...state, tested: true })
-                            onHint()
-                          }
-                        }}
-                      >
-                        <ToyBrick className="size-6" aria-hidden="true" /> Testar no brinquedo
-                      </GameButton>
-                    )}
-                  </div>
-                  <div data-fg-view={toy ? 'brinquedo' : 'cartao'}>
-                    {(!toy && faiscaCardFigure(config)) || (
-                      <FaiscaGameFields
-                        id={stepId}
+            <PedidoDaVez.Provider value={fixa ? pedir : null}>
+              <FaiscaEscala.Provider value={area?.escala ?? 1}>
+                {card ? (
+                  <div
+                    className="fg-cartao flex flex-col gap-4"
+                    data-fg-expedicao={comandosJuntos && !toy ? '' : undefined}
+                    data-fg-brinquedo={comandosJuntos && toy ? '' : undefined}
+                    style={
+                      medidasDoCartao
+                        ? ({
+                            '--fg-ouvir': 'max(56px, calc(56px / var(--fg-escala, 1)))',
+                            '--fg-letra': 'calc(17px / var(--fg-escala, 1))',
+                          } as CSSProperties)
+                        : undefined
+                    }
+                  >
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span className="rounded-full bg-violet-100 px-4 py-1 text-base font-black text-violet-700">
+                        {toy ? 'Brinquedo do cartão' : 'Cartão de desafio'}
+                      </span>
+                      {toy ? (
+                        <GameButton
+                          label="Voltar ao cartão"
+                          tone="violet"
+                          style={alvoDoCartao}
+                          onClick={() => setView('cartao')}
+                        >
+                          <ArrowLeft className="size-6" aria-hidden="true" /> Voltar ao cartão
+                        </GameButton>
+                      ) : (
+                        <GameButton
+                          label="Testar no brinquedo"
+                          tone="violet"
+                          style={alvoDoCartao}
+                          disabled={locked}
+                          onClick={() => {
+                            setSaid(null)
+                            setView('brinquedo')
+                            if (!state.tested) {
+                              onChange({ ...state, tested: true })
+                              onHint()
+                            }
+                          }}
+                        >
+                          <ToyBrick className="size-6" aria-hidden="true" />{' '}
+                          {comandosJuntos ? 'Testar' : 'Testar no brinquedo'}
+                        </GameButton>
+                      )}
+                      {comandosJuntos && !toy ? (
+                        <CartaoOuvir config={config} card={card} style={alvoDoCartao} />
+                      ) : null}
+                    </div>
+                    <div data-fg-view={toy ? 'brinquedo' : 'cartao'}>
+                      {(!toy && faiscaCardFigure(config)) || (
+                        <FaiscaGameFields
+                          id={stepId}
+                          config={config}
+                          state={state}
+                          disabled={locked}
+                          marks={toy ? new Set() : marks}
+                          mode={toy ? 'toy' : 'still'}
+                          onChange={(next) => {
+                            setSaid(null)
+                            onChange(next)
+                          }}
+                          onDecide={(next) => {
+                            setSaid(null)
+                            onChange(next)
+                          }}
+                          onSay={setSaid}
+                        />
+                      )}
+                    </div>
+                    {toy ? null : (
+                      <FaiscaCardOptions
                         config={config}
-                        state={state}
+                        choice={state.choice ?? null}
                         disabled={locked}
-                        marks={toy ? new Set() : marks}
-                        mode={toy ? 'toy' : 'still'}
-                        onChange={(next) => {
-                          setSaid(null)
-                          onChange(next)
-                        }}
-                        onDecide={(next) => {
-                          setSaid(null)
-                          onChange(next)
-                        }}
-                        onSay={setSaid}
+                        marks={marks}
+                        onChoose={(choice) => play({ ...state, choice })}
+                        semOuvir={comandosJuntos}
                       />
                     )}
                   </div>
-                  {toy ? null : (
-                    <FaiscaCardOptions
-                      config={config}
-                      choice={state.choice ?? null}
-                      disabled={locked}
-                      marks={marks}
-                      onChoose={(choice) => play({ ...state, choice })}
-                      alvoDoOuvir={alvoReal}
-                    />
-                  )}
-                </div>
-              ) : (
-                <FaiscaGameFields
-                  id={stepId}
-                  config={config}
-                  state={state}
-                  disabled={locked}
-                  marks={marks}
-                  onChange={(next) => play(next)}
-                  onDecide={(next) => play(next, true)}
-                  onSay={setSaid}
-                />
-              )}
-            </FaiscaEscala.Provider>
+                ) : (
+                  <FaiscaGameFields
+                    id={stepId}
+                    config={config}
+                    state={state}
+                    disabled={locked}
+                    marks={marks}
+                    onChange={(next) => play(next)}
+                    onDecide={(next) => play(next, true)}
+                    onSay={setSaid}
+                  />
+                )}
+              </FaiscaEscala.Provider>
+            </PedidoDaVez.Provider>
           </div>
         </div>
         {passed ? (
@@ -624,9 +787,9 @@ function GameStage({
                         ? 2
                         : 1
                       : 0
-                    : Math.min(hintCount, hints.length - 1)
+                    : Math.min(hintCount, dicas.length - 1)
                 if (hintCount < hints.length) onHint()
-                setSaid(hints[index] ?? null)
+                setSaid((segundoGesto ? hints : dicas)[index] ?? null, 'dica')
               }}
             >
               <Lightbulb className="size-9 sm:size-10" aria-hidden="true" />
@@ -651,8 +814,13 @@ function GameStage({
             <GameButton
               label="Conferir"
               tone="ilha"
-              disabled={!canCheck || toy}
-              onClick={onCheck}
+              disabled={fixa ? disabled || toy : !canCheck || toy}
+              onClick={() => {
+                // Ligado sempre: antes da jogada ele diz o que falta.
+                if (fixa && !isFaiscaGameAnswered(config, state))
+                  setSaid(faltaNoJogo(config, state), 'quase')
+                else if (canCheck) onCheck()
+              }}
               className={cn(
                 'sz-display min-h-20 min-w-0 flex-1 rounded-[1.6rem] px-4 text-3xl max-[480px]:px-2 max-[480px]:text-[1.4rem] sm:min-h-24 sm:max-w-[24rem] sm:rounded-[2rem] sm:px-8 sm:text-[2.5rem]',
                 preencher && BAIXA.conferir,

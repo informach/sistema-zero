@@ -1,19 +1,34 @@
 'use client'
 
-import { createContext, useContext } from 'react'
+import type { AgeBand } from '@sistemazero/core/age-bands'
+import { type ComponentType, createContext, type ReactNode, useContext } from 'react'
+import type { TelasDaSala } from './telas-da-sala'
 
-/**
- * O que o app liga na sala ao vivo da criança, pela faixa dela.
- * - `perguntaParaQuemConduz`: o Inventor (proposta visual de 11/12/2026, prancha P12) pode mandar
- *   a pergunta só para quem conduz; a turma não vê.
- */
+/** O alto da página do app: Voltar, título, Ouvir e Apoios. */
+export type AltoDaSala = ComponentType<{
+  titulo: string
+  frase?: ReactNode
+  /** O que o Ouvir lê: só frase da plataforma. */
+  fala: readonly string[]
+}>
+
+/** O rosto de quem conduz a turma. */
+export type RostoDeQuemConduz = ComponentType<{ nome: string | null; grande?: boolean }>
+
+/** O que o app liga na sala ao vivo de quem participa. */
 export interface LiveRoomOptions {
+  /** O Inventor pode mandar a pergunta só para quem conduz; a turma não vê. */
   perguntaParaQuemConduz: boolean
-  /**
-   * O Explorador (proposta de 24/12/2026, pranchas OficinaPreparar e OficinaGravacao): a tela
-   * "Tudo pronto para entrar?" antes da sala e o cartão do encontro que já aconteceu.
-   */
-  explorador?: { avatarPhotoUrl: string | null }
+  /** O desenho da sala. O Kids passa `TELAS_DO_KIDS`; sem ele, a comunidade adulta. */
+  telas?: TelasDaSala
+  /** O que as telas do Kids pedem ao app. */
+  kids?: {
+    faixa: AgeBand
+    /** O personagem que a turma vê com a câmera desligada. */
+    avatarPhotoUrl: string | null
+    Alto: AltoDaSala
+    Rosto: RostoDeQuemConduz
+  }
 }
 
 const LiveRoomOptionsContext = createContext<LiveRoomOptions>({ perguntaParaQuemConduz: false })
@@ -22,4 +37,11 @@ export const LiveRoomOptionsProvider = LiveRoomOptionsContext.Provider
 
 export function useLiveRoomOptions(): LiveRoomOptions {
   return useContext(LiveRoomOptionsContext)
+}
+
+/** Dentro das telas do Kids, que só existem com o app ligado. */
+export function useSalaDoKids() {
+  const { kids } = useContext(LiveRoomOptionsContext)
+  if (!kids) throw new Error('As telas do Kids da sala pedem o LiveRoomOptionsProvider com `kids`.')
+  return kids
 }

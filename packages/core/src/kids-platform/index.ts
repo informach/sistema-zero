@@ -80,8 +80,8 @@ export function kidsPlatformPresentation(band: AgeBand | null): KidsPlatformPres
   return {
     band,
     directNavigation: young || band === null,
-    showCommunity: band !== null && band !== 'faisca',
-    communityLabel: band === 'explorador' ? 'Mural' : 'Comunidade',
+    showCommunity: band !== null,
+    communityLabel: young ? 'Mural' : 'Comunidade',
     showWorkshops: band !== null && !young && band !== 'construtor',
     helpLabel: young ? 'Me ajuda' : 'Como fazer',
     startTitle,

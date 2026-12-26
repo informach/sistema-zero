@@ -5,9 +5,6 @@ import { useProjectStore } from '../../state/projectStore'
 import { resolveLearning, STANDALONE_CONFIG, StudioConfigProvider } from '../../studio/config'
 import type { StudioExtensionPresentation } from '../../studio/extension-presentation'
 import { JavaScriptExtensionsPanel } from '../extensions/JavaScriptExtensionsPanel'
-import { ImportButton } from './ImportButton'
-// A leitura do arquivo chega sob demanda: já carregada, o `act` de um teste a alcança.
-import './importProjectFile'
 import { type NewProjectCreateOptions, NewProjectModal } from './NewProjectModal'
 
 const noop = () => undefined
@@ -57,12 +54,12 @@ describe('new creation presentation', () => {
         }}
       />,
     )
-    expect(screen.getByRole('radio', { name: /^Cena Viva/ })).toBeTruthy()
-    expect(screen.getByRole('radio', { name: /^Jogo 2D Já/ })).toBeTruthy()
-    expect(screen.queryByRole('radio', { name: /^Jogo 2D Avançado/ })).toBeNull()
-    expect(screen.queryByRole('radio', { name: /^Jogo 3D/ })).toBeNull()
+    expect(screen.getByRole('button', { name: /^Cena Viva/ })).toBeTruthy()
+    expect(screen.getByRole('button', { name: /^Jogo 2D Já/ })).toBeTruthy()
+    expect(screen.queryByRole('button', { name: /^Jogo 2D Avançado/ }) === null).toBe(true)
+    expect(screen.queryByRole('button', { name: /^Jogo 3D/ }) === null).toBe(true)
     fireEvent.click(screen.getByRole('button', { name: 'Mais criações' }))
-    fireEvent.click(screen.getByRole('radio', { name: /^Jogo 2D Avançado/ }))
+    fireEvent.click(screen.getByRole('button', { name: /^Jogo 2D Avançado/ }))
     await act(async () => {
       fireEvent.click(createButton())
     })
@@ -84,8 +81,8 @@ describe('new creation presentation', () => {
         extensionPresentation={emptyOffer}
       />,
     )
-    expect(screen.queryByRole('radio', { name: /^Jogo 2D/ })).toBeNull()
-    expect(screen.queryByRole('radio', { name: /^Jogo 3D/ })).toBeNull()
+    expect(screen.queryByRole('button', { name: /^Jogo 2D/ }) === null).toBe(true)
+    expect(screen.queryByRole('button', { name: /^Jogo 3D/ }) === null).toBe(true)
     await act(async () => {
       fireEvent.click(createButton())
     })
@@ -138,10 +135,10 @@ describe('new creation presentation', () => {
           }}
         />,
       )
-      const selected = screen.getByRole('radio', {
+      const selected = screen.getByRole('button', {
         name: previous === 'blank' ? /^Em branco/ : /^Jogo 2D Já/,
-      }) as HTMLInputElement
-      expect(selected.checked).toBe(true)
+      })
+      expect(selected.getAttribute('aria-pressed')).toBe('true')
       expect((screen.getByRole('textbox') as HTMLInputElement).value).toBe('Nome que inventei')
       await act(async () => {
         fireEvent.click(createButton())
@@ -164,16 +161,14 @@ describe('new creation presentation', () => {
         extensionPresentation={{ ...entry, detail: 'expanded' }}
       />,
     )
-    expect((screen.getByRole('radio', { name: /^Jogo 2D Já/ }) as HTMLInputElement).checked).toBe(
-      true,
-    )
-    expect(
-      (screen.getByRole('radio', { name: /^Jogo 2D Avançado/ }) as HTMLInputElement).checked,
-    ).toBe(false)
+    const marcado = (nome: RegExp) =>
+      screen.getByRole('button', { name: nome }).getAttribute('aria-pressed')
+    expect(marcado(/^Jogo 2D Já/)).toBe('true')
+    expect(marcado(/^Jogo 2D Avançado/)).toBe('false')
   })
 })
 
-describe('existing projects and imports', () => {
+describe('existing projects', () => {
   const config = {
     ...STANDALONE_CONFIG,
     learning: resolveLearning({
@@ -196,38 +191,8 @@ describe('existing projects and imports', () => {
     )
     expect(screen.getByText('Jogo 3D')).toBeTruthy()
     expect(screen.getByRole('button', { name: /^Tirar do jogo$/ })).toBeTruthy()
-    expect(screen.queryByText('Jogo 2D')).toBeNull()
-    expect(screen.queryByRole('button', { name: /^Pôr no meu jogo$/ })).toBeNull()
+    expect(screen.queryByText('Jogo 2D') === null).toBe(true)
+    expect(screen.queryByRole('button', { name: /^Pôr no meu jogo$/ }) === null).toBe(true)
     expect(JSON.stringify(useProjectStore.getState().project)).toBe(before)
-  })
-
-  it('imports an authorized old engine with an empty new offer and preserves the file', async () => {
-    const project = createEmptyProject('imported-old', 'Outro jogo antigo')
-    project.installedExtensions = [{ id: 'game-3d', version: '1.0.0', installedAt: 1 }]
-    const source = JSON.stringify(project)
-    const file = new File([source], 'antigo.json', { type: 'application/json' })
-    const original = useProjectStore.getState().importProjectFromJSON
-    const importProject = mock(async (_snapshot: unknown) => ({ project, warnings: [] }))
-    const onImported = mock((_id: string) => undefined)
-    useProjectStore.setState({ importProjectFromJSON: importProject as unknown as typeof original })
-    try {
-      const view = render(
-        <StudioConfigProvider value={config}>
-          <ImportButton allowedExtensions={['game-3d']} onImported={onImported} />
-        </StudioConfigProvider>,
-      )
-      const input = view.container.querySelector<HTMLInputElement>('input[type="file"]')!
-      Object.defineProperty(input, 'files', { value: [file], configurable: true })
-      await act(async () => {
-        fireEvent.change(input)
-      })
-      expect(importProject).toHaveBeenCalledTimes(1)
-      expect(importProject.mock.calls[0]?.[0]).toEqual(project)
-      expect(onImported).toHaveBeenCalledWith(project.id)
-      expect(screen.queryByText(/ainda vai ganhar nas aventuras/)).toBeNull()
-      expect(await file.text()).toBe(source)
-    } finally {
-      useProjectStore.setState({ importProjectFromJSON: original })
-    }
   })
 })

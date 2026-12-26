@@ -110,17 +110,17 @@ test('avançado · cada teste da investigação explora o caso próprio do relat
   // A alternativa certa é uma comparação ou uma frase, não o número do resultado.
   const porExtenso: Record<number, string> = {
     12: 'zero',
-    44: 'segundo mês',
-    46: 'tarde',
-    47: 'A, por R$ 6',
+    42: 'janeiro de 2026',
+    47: 'total pago',
   }
   const errados: string[] = []
   jogos.forEach((jogo, i) => {
     const n = i + 1
     expect(gabarito[i]?.rounds[2]?.investigation).toBe(3)
-    if (!jogo.rounds.some((m) => m.kind === 'lab')) return
     const teste = testes[n],
       meta = metas[n]
+    // Os jogos próprios de 25/12/2026 têm teste mesmo sem laboratório.
+    if (meta === undefined && !jogo.rounds.some((m) => m.kind === 'lab')) return
     if (!teste || meta === undefined) {
       errados.push(`jogo ${n}: sem teste ou sem meta`)
       return

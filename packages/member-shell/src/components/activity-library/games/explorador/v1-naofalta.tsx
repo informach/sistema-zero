@@ -13,6 +13,7 @@ import { cn } from '../../../../lib/cn'
 import { useFaiscaDrag } from '../faisca-game-kit'
 import { AcaoI, QuadroI } from './i1-pecas'
 import { BALOO, COR, em, useRetrato } from './m1-pecas'
+import { usePedidoDaVez } from './pedido-da-vez'
 import { PlacaConferir } from './placa-conferir'
 import { porqueAberto } from './porque'
 import type { ExploradorGameProps } from './tipos'
@@ -319,14 +320,9 @@ function ArvoreDoAlbum({
     <div ref={medida}>
       <QuadroI largura={W} altura={H}>
         {retrato ? null : (
-          <>
-            <TextoV tamanho={26} style={em(76, 6)}>
-              Forme números com cartas diferentes
-            </TextoV>
-            <TextoV tamanho={26} style={em(636, 6)}>
-              Álbum
-            </TextoV>
-          </>
+          <TextoV tamanho={26} style={em(636, 6)}>
+            Álbum
+          </TextoV>
         )}
         {sobe ? null : (
           <>
@@ -530,6 +526,13 @@ function QuadroMilhar({
   const decidiu = play.veredito != null
   const verCartas = decidiu && trocas >= precisa
   const verBotoes = decidiu && !verCartas
+  usePedidoDaVez(
+    verCartas
+      ? 'Que número ficou?'
+      : verBotoes
+        ? 'Ponha o ponto no quadro e faça as trocas.'
+        : null,
+  )
   const verPorque =
     Boolean(config.porque) && play.answer != null && porqueAberto(marks, play.porque)
 
@@ -552,9 +555,7 @@ function QuadroMilhar({
     const depois = naofaltaQuadro(numero, true, trocas + 1)
     const outra = naofaltaCasaCheia(depois)
     onPlay({ ...play, trocas: trocas + 1 })
-    onSay(
-      `Dez ${PECA[k]} viraram ${VIRA[k]}. ${outra > 0 ? `Agora são dez ${PECA[outra]}!` : 'Quanto ficou?'}`,
-    )
+    onSay(`Dez ${PECA[k]} viraram ${VIRA[k]}.${outra > 0 ? ` Agora são dez ${PECA[outra]}!` : ''}`)
   }
 
   const K = L.K
@@ -630,10 +631,6 @@ function QuadroMilhar({
   return (
     <div ref={medida}>
       <QuadroI largura={W} altura={H}>
-        <TextoV tamanho={L.head.fs} style={em(L.head.x, L.head.y)}>
-          O número <b style={{ fontSize: L.head.fs + 4 }}>{exploradorMilhar(numero)}</b> ganha mais
-          1.
-        </TextoV>
         <div role="list" aria-label="Quadro de milhares, centenas, dezenas e unidades">
           {NOMES_MCDU.map((nome, i) => {
             const v = vals[i] ?? 0
@@ -701,26 +698,21 @@ function QuadroMilhar({
           </>
         ) : null}
         {verCartas ? (
-          <>
-            <TextoV tamanho={L.cartas.lfs} style={em(L.cartas.x, L.cartas.ly)}>
-              Quanto ficou?
-            </TextoV>
-            <CartasV
-              options={config.options ?? []}
-              value={play.answer ?? null}
-              disabled={disabled || verPorque}
-              marks={marks}
-              onPick={(answer) => onPlay({ ...play, answer })}
-              label="Quanto ficou?"
-              largura={L.cartas.w}
-              altura={L.cartas.h}
-              fonte={L.cartas.fs}
-              colunas={2}
-              gap={L.cartas.gap}
-              texto={exploradorMilhar}
-              style={{ ...em(L.cartas.x, L.cartas.y), zIndex: 30 }}
-            />
-          </>
+          <CartasV
+            options={config.options ?? []}
+            value={play.answer ?? null}
+            disabled={disabled || verPorque}
+            marks={marks}
+            onPick={(answer) => onPlay({ ...play, answer })}
+            label="Quanto ficou?"
+            largura={L.cartas.w}
+            altura={L.cartas.h}
+            fonte={L.cartas.fs}
+            colunas={2}
+            gap={L.cartas.gap}
+            texto={exploradorMilhar}
+            style={{ ...em(L.cartas.x, L.cartas.y), zIndex: 30 }}
+          />
         ) : null}
         {decidiu ? null : (
           <div style={{ ...em(L.placa.x, L.placa.y, L.placa.w), zIndex: 35 }}>
@@ -871,11 +863,6 @@ function ArvoreQueBrota({
   return (
     <div ref={medida}>
       <QuadroI largura={W} altura={H}>
-        <TextoV tamanho={L.texto.fs} style={{ ...em(L.texto.x, L.texto.y, W - 2 * L.texto.x) }}>
-          {retrato
-            ? 'Toque na carta que vai na frente.'
-            : 'Toque na carta que vai na frente. Os galhos mostram os números.'}
-        </TextoV>
         <svg
           aria-hidden="true"
           width={W}
@@ -956,25 +943,8 @@ export function NaoFaltaCartao({ digits }: Readonly<{ digits: readonly number[] 
   if (retrato)
     return (
       <div ref={medida}>
-        <svg role="img" aria-label={aria} viewBox="0 0 342 236" className="h-auto w-full">
-          <rect width="342" height="236" rx="18" fill={COR.fundo} />
-          {[
-            `Com as cartas ${lista}, quantos números`,
-            'de três algarismos, sem repetir carta,',
-            'dá para formar?',
-          ].map((linha, i) => (
-            <text
-              key={linha}
-              x="171"
-              y={22 + i * 21}
-              textAnchor="middle"
-              {...texto}
-              fontSize="15"
-              fill={COR.tinta}
-            >
-              {linha}
-            </text>
-          ))}
+        <svg role="img" aria-label={aria} viewBox="0 61 342 175" className="h-auto w-full">
+          <rect y="61" width="342" height="175" rx="18" fill={COR.fundo} />
           {digits.map((d, i) => (
             // biome-ignore lint/suspicious/noArrayIndexKey: as três cartas fixas
             <g key={i} transform={`translate(${40 + i * 100} 80)`}>
@@ -1005,14 +975,8 @@ export function NaoFaltaCartao({ digits }: Readonly<{ digits: readonly number[] 
     )
   return (
     <div ref={medida}>
-      <svg role="img" aria-label={aria} viewBox="0 0 1104 262" className="h-auto w-full">
-        <rect width="1104" height="262" rx="22" fill={COR.fundo} />
-        <text x="552" y="40" textAnchor="middle" {...texto} fontSize="26" fill={COR.tinta}>
-          {`Com as cartas ${lista}, quantos números de três algarismos,`}
-        </text>
-        <text x="552" y="76" textAnchor="middle" {...texto} fontSize="26" fill={COR.tinta}>
-          sem repetir carta, dá para formar?
-        </text>
+      <svg role="img" aria-label={aria} viewBox="0 75 1104 187" className="h-auto w-full">
+        <rect y="75" width="1104" height="187" rx="22" fill={COR.fundo} />
         {digits.map((d, i) => (
           // biome-ignore lint/suspicious/noArrayIndexKey: as três cartas fixas
           <g key={i} transform={`translate(${140 + i * 140} 100)`}>
@@ -1022,9 +986,9 @@ export function NaoFaltaCartao({ digits }: Readonly<{ digits: readonly number[] 
             </text>
           </g>
         ))}
-        <path d="M580 165 h40" stroke={COR.cinzaTexto} strokeWidth="4" strokeLinecap="round" />
+        <path d="M562 165 h40" stroke={COR.cinzaTexto} strokeWidth="4" strokeLinecap="round" />
         <path
-          d="M610 153 l14 12 -14 12"
+          d="M592 153 l14 12 -14 12"
           fill="none"
           stroke={COR.cinzaTexto}
           strokeWidth="4"
@@ -1042,7 +1006,7 @@ export function NaoFaltaCartao({ digits }: Readonly<{ digits: readonly number[] 
               strokeWidth="3"
               strokeDasharray="10 8"
             />
-            <text x="60" y="142" textAnchor="middle" {...texto} fontSize="22" fill={COR.noite}>
+            <text x="60" y="142" textAnchor="middle" {...texto} fontSize="24" fill={COR.noite}>
               {n}
             </text>
           </g>

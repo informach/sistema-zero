@@ -216,6 +216,45 @@ export type RecordActivityInteractionCommand = z.infer<
   typeof RecordActivityInteractionCommandSchema
 >
 
+/** Quantas respostas cabem numa entrega (a prova mais longa tem 30 questões). */
+export const ACTIVITY_SUBMISSION_ITEMS_MAX = 60
+/**
+ * A entrega da prova: várias respostas num pedido só, pela mesma rota do `interactions` e com UMA
+ * operação e UMA versão. O servidor grava todas ou nenhuma. Uma a uma, 25 questões levavam 25
+ * idas ao servidor (uns 15 segundos na tela) e quase metade do limite de 60 por minuto.
+ */
+export const SubmitActivityInteractionsCommandSchema = z
+  .strictObject({
+    operationId,
+    expectedVersion: VersionSchema,
+    action: z.literal('submit'),
+    items: z
+      .array(
+        z.strictObject({
+          stepId: IdentityUuidSchema,
+          state: ActivityInteractionStateSchema,
+          withSupport: z.boolean(),
+          support: ActivityInteractionSupportSchema.optional(),
+        }),
+      )
+      .min(1)
+      .max(ACTIVITY_SUBMISSION_ITEMS_MAX),
+  })
+  .refine(
+    (command) => new Set(command.items.map((item) => item.stepId)).size === command.items.length,
+    'Cada questão entra uma vez só na entrega.',
+  )
+  .refine(
+    (command) =>
+      new TextEncoder().encode(JSON.stringify(command)).byteLength <=
+      ACTIVITY_INTERACTION_REQUEST_MAX_BYTES,
+    'A entrega ultrapassa o limite de tamanho permitido.',
+  )
+  .readonly()
+export type SubmitActivityInteractionsCommand = z.infer<
+  typeof SubmitActivityInteractionsCommandSchema
+>
+
 export const ActivityInteractionViewSchema = z
   .strictObject({
     stepId: IdentityUuidSchema,
@@ -741,6 +780,11 @@ export const ActivityAttemptCardSchema = z
     state: ActivityAttemptStateSchema,
     sharedSessionId: IdentityUuidSchema.nullable(),
     updatedAt: InstantSchema,
+    /**
+     * A forma que a pessoa fez. Só vem no histórico de uma atividade (`history=true`), que quem
+     * pede já sabe ler: esta ficha é fechada, e um app antigo recusaria o campo novo.
+     */
+    variantId: IdentityUuidSchema.optional(),
   })
   .readonly()
 export type ActivityAttemptCard = z.infer<typeof ActivityAttemptCardSchema>
@@ -748,8 +792,10 @@ export type ActivityAttemptCard = z.infer<typeof ActivityAttemptCardSchema>
 export const LearnerLibraryCardSchema = z
   .strictObject({
     libraryId: IdentityUuidSchema,
+    slug: z.string().optional(),
     title: z.string(),
     description: z.string(),
+    label: z.string().optional(),
     /** Concessão que cobre a biblioteca, para o pedido de início (o servidor confere de novo). */
     libraryLicenseId: IdentityUuidSchema,
   })

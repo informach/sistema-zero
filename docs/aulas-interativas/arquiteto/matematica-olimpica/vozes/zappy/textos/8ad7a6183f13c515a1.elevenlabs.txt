@@ -1,0 +1,1 @@
+[engaging, conversational voice] O número n deixa resto 3 na divisão por 4. Que resto deixam n mais 1 e n vezes n? Por que isso vale para todo n assim?

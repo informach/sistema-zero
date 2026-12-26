@@ -40,9 +40,14 @@ describe.skipIf(!accessRightsDatabaseUrl)('resultado agregado do simulado (Admin
     'x-auth-user-status': 'active',
   }
 
-  async function publishAssessment(twoVariants = false) {
+  async function publishAssessment(twoVariants = false, questions = 1) {
     const base = interactiveFixture()
-    const variants = [...base.variants]
+    const variants = base.variants.map((variant) => ({
+      ...variant,
+      steps: Array.from({ length: questions }, (_, index) =>
+        variant.steps.map((step) => (index ? { ...step, id: randomUUID() } : step)),
+      ).flat(),
+    }))
     if (twoVariants) {
       const first = variants[0]!
       variants.push({
@@ -140,6 +145,79 @@ describe.skipIf(!accessRightsDatabaseUrl)('resultado agregado do simulado (Admin
     )
     expect(result.status).toBe(200)
   }
+
+  test('a entrega da prova grava todas as respostas de uma vez, ou nenhuma', async () => {
+    const f = await publishAssessment(false, 3)
+    const kid = h.child()
+    let view = await f.start(kid)
+    const [um, dois, tres] = view.content.steps.map((step) => step.id)
+    const support = { access: false, solutionHint: false, openedHints: 0 }
+    // A primeira já estava salva, com tempo e leitura: a entrega conserva os dois.
+    view = await respond(kid, view, {
+      action: 'save',
+      state: incorrect,
+      support: { ...support, access: true, readAloud: 1, activeSeconds: 30 },
+    })
+    const entregar = (command: Record<string, unknown>) =>
+      h.call(
+        h.studentHeaders(kid),
+        'POST',
+        `/members/activity-attempts/${view.attempt.id}/interactions`,
+        command,
+      )
+    const item = (stepId: string | undefined, state: unknown) => ({
+      stepId,
+      state,
+      withSupport: false,
+      support,
+    })
+    const comando = {
+      operationId: randomUUID(),
+      expectedVersion: view.attempt.version,
+      action: 'submit',
+      items: [item(um, correct), item(dois, incorrect), item(tres, correct)],
+    }
+    const antes = JSON.stringify(view.interactions)
+    const invalida = await entregar({
+      ...comando,
+      items: [item(um, correct), item(dois, { kind: 'choice', choiceId: 'a' })],
+    })
+    expect(invalida.status).toBe(400)
+    const intacta = await h.call(
+      h.studentHeaders(kid),
+      'GET',
+      `/members/activity-attempts/${view.attempt.id}`,
+    )
+    expect(JSON.stringify(ActivityPlayerViewSchema.parse(intacta.body).interactions)).toBe(antes)
+
+    const entregue = await entregar(comando)
+    expect(entregue.status).toBe(200)
+    const depois = ActivityPlayerViewSchema.parse(entregue.body)
+    expect(depois.attempt.version).toBe(view.attempt.version + 1)
+    expect(depois.interactions?.map((i) => [i.stepId, i.submitted, i.result]).sort()).toEqual(
+      [um, dois, tres].map((id) => [id, true, 'pending']).sort(),
+    )
+    expect(depois.interactions?.find((i) => i.stepId === um)?.support).toMatchObject({
+      access: true,
+      readAloud: 1,
+      activeSeconds: 30,
+    })
+    // A mesma entrega de novo (a resposta se perdeu na rede) não grava outra vez.
+    const repetida = await entregar(comando)
+    expect(repetida.status).toBe(200)
+    expect(ActivityPlayerViewSchema.parse(repetida.body).attempt.version).toBe(
+      depois.attempt.version,
+    )
+    await complete(kid, depois)
+    const resultado = await h.call(
+      team,
+      'GET',
+      `/members/admin/library-activities/${f.activityId}/assessment-results`,
+    )
+    expect(ActivityAssessmentResultsSchema.parse(resultado.body).revisions[0]?.averageCorrect).toBe(
+      2,
+    )
+  })
 
   test('duas variantes na revisão mantêm as entregas e médias separadas', async () => {
     const f = await publishAssessment(true)

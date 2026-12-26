@@ -7,7 +7,12 @@ import {
 import type { FaiscaCatalogRound } from '@sistemazero/core/activity-games/catalog'
 import { EXPLORADOR_V2_ACTIVITIES } from '@sistemazero/core/activity-games/catalog-explorador-v2'
 import { evaluateFaiscaGame } from '@sistemazero/core/activity-games/evaluate'
+import { rodadaAntiga } from '../../../core/tests/fixtures/explorador-rodadas-antigas'
 import { exploradorCardFigure } from '../../src/components/activity-library/games/explorador'
+import {
+  PedidoDaVez,
+  type PedidosDoJogo,
+} from '../../src/components/activity-library/games/explorador/pedido-da-vez'
 import { V2_PACE } from '../../src/components/activity-library/games/explorador/v2-nivelar'
 import { FaiscaGameFields } from '../../src/components/activity-library/games/faisca-game-fields'
 import type { FaiscaGameMode } from '../../src/components/activity-library/games/faisca-game-kit'
@@ -34,22 +39,29 @@ async function mount(item: FaiscaCatalogRound, mode: FaiscaGameMode = 'play') {
   const container = document.createElement('div')
   document.body.append(container)
   const root = createRoot(container)
+  // A pergunta da vez vai para o balão do Zappy; aqui ela fica guardada para conferir.
+  const pedidos: Record<keyof PedidosDoJogo, string | null> = { parte: null, porque: null }
+  const dizer = (qual: keyof PedidosDoJogo, pergunta: string | null) => {
+    pedidos[qual] = pergunta
+  }
   const render = () =>
     root.render(
-      <FaiscaGameFields
-        id="jogo"
-        config={item.config}
-        state={state}
-        disabled={false}
-        marks={marks}
-        mode={mode}
-        onChange={(next) => {
-          state = next
-          marks = new Set()
-          render()
-        }}
-        onSay={(text) => said.push(text)}
-      />,
+      <PedidoDaVez.Provider value={dizer}>
+        <FaiscaGameFields
+          id="jogo"
+          config={item.config}
+          state={state}
+          disabled={false}
+          marks={marks}
+          mode={mode}
+          onChange={(next) => {
+            state = next
+            marks = new Set()
+            render()
+          }}
+          onSay={(text) => said.push(text)}
+        />
+      </PedidoDaVez.Provider>,
     )
   await act(async () => render())
   const buttons = () => [...container.querySelectorAll<HTMLButtonElement>('button')]
@@ -100,6 +112,7 @@ async function mount(item: FaiscaCatalogRound, mode: FaiscaGameMode = 'play') {
   const noDots = () =>
     expect(container.querySelectorAll('.rounded-full.bg-current')).toHaveLength(0)
   return {
+    pedido: () => pedidos.porque ?? pedidos.parte,
     container,
     tap,
     carta,
@@ -149,7 +162,7 @@ test('V05 R1 (contraexemplo): a placa, as duas trilhas, a sobra e o porquê', as
   expect(exploradorCardFigure(item.config)).toBeNull()
   // As caixas só aparecem depois da placa.
   expect(game.count('Caixa de peças')).toBe(0)
-  await game.texto('Vale sempre')
+  await game.texto('Está certo')
   expect(await game.conferir()).toMatchObject({
     result: 'not_yet',
     feedback: 'Será? Meça com as duas peças.',
@@ -237,8 +250,8 @@ test('V06 R1 (contraexemplo): a placa, os dois caminhos na ordem dos botões e o
   game.noDots()
   expect(exploradorCardFigure(item.config)).toBeNull()
   await game.tap('Caminho A, 1: Girar')
-  expect(game.said.at(-1)).toBe('Primeiro responda: o que a Debinha diz vale sempre?')
-  await game.texto('Não vale')
+  expect(game.said.at(-1)).toBe('Primeiro diga: está certo ou não está?')
+  await game.texto('Não está')
   expect(game.said.at(-1)).toBe('Vamos testar. Faça os dois caminhos, na ordem dos botões.')
   await game.tap('Caminho A, 2: Espelhar')
   expect(game.said.at(-1)).toBe('Neste caminho, primeiro gira.')
@@ -268,7 +281,7 @@ test('V06 R1 (contraexemplo): a placa, os dois caminhos na ordem dos botões e o
 test('V06 R1: “Vale sempre” devolve o engano e libera os caminhos', async () => {
   const item = round(6, 0)
   const game = await mount(item)
-  await game.texto('Vale sempre')
+  await game.texto('Está certo')
   expect(await game.conferir()).toMatchObject({
     result: 'not_yet',
     feedback: 'Será? Faça os dois caminhos e compare.',
@@ -289,9 +302,8 @@ test('V06 R2 (vale sempre): 4 repetições fecham o quadrado; depois de 100, no 
   await game.tap('Uma repetição')
   expect(game.said.at(-1)).toBe('3 repetições. Ainda não voltou ao começo.')
   await game.tap('Uma repetição')
-  expect(game.said.at(-1)).toBe(
-    'Voltou ao começo: 4 repetições fecham o quadrado. Depois de 100 repetições, onde ele está?',
-  )
+  expect(game.said.at(-1)).toBe('Voltou ao começo: 4 repetições fecham o quadrado.')
+  expect(game.pedido()).toBe('Depois de 100 repetições, onde o robô está?')
   expect(game.count('Uma repetição')).toBe(0)
   await game.tap('do outro lado', 0, true)
   expect(await game.conferir()).toMatchObject({
@@ -397,8 +409,9 @@ test('V07 R2 (vale sempre): ligar as 6 duplas e escolher as duplas com 5 letras'
     await game.tap(`Código ${a}`, 0, true)
     await game.tap(`Código ${b}`, 0, true)
   }
-  expect(game.said.at(-1)).toBe(
-    '12 códigos, 6 duplas. Com 5 letras são 20 códigos. Quantas duplas sem ordem?',
+  expect(game.said.at(-1)).toBe('12 códigos, 6 duplas.')
+  expect(game.pedido()).toBe(
+    'Com 5 letras são 20 códigos. Quantas duplas, se a ordem não importar?',
   )
   await game.carta(20)
   expect(await game.conferir()).toMatchObject({
@@ -455,9 +468,8 @@ test('V08 R1 (contraexemplo): nivelar, a planta que cresce, os dois botões e o 
   expect(game.said).toContain('Niveladas! A nivelada é 8. A do meio é 7.')
   await game.wait(20)
   expect(game.play<{ segunda: boolean }>().segunda).toBe(true)
-  expect(game.said.at(-1)).toBe(
-    'A planta de 12 cresceu: agora mede 36. O que o Dedé diz vale sempre?',
-  )
+  expect(game.said.at(-1)).toBe('Niveladas! A nivelada é 8. A do meio é 7.')
+  expect(game.pedido()).toBe('A planta de 12 cresceu para 36. O que o Dedé diz vale sempre?')
   expect(game.count('Nivelar de novo')).toBe(0)
   await game.texto('Não vale')
   expect(game.said.at(-1)).toBe('Vamos ver. Toque em Nivelar de novo e em Pôr em ordem.')
@@ -481,17 +493,16 @@ test('V08 R1 (contraexemplo): nivelar, a planta que cresce, os dois botões e o 
   await game.close()
 })
 
-test('V08 R2 (vale sempre): +10 na maior duas vezes e a do meio com 115', async () => {
-  const item = round(8, 1)
+test('V08 R2 (de antes): +10 na maior duas vezes e a do meio com 115', async () => {
+  const item = rodadaAntiga('a8.2')
   const game = await mount(item)
   game.noDots()
   expect(game.container.querySelector('[aria-label="Nivelada: 9"]')).not.toBeNull()
   await game.tap('+10 na maior')
-  expect(game.said.at(-1)).toBe('A maior mede 25. A nivelada subiu para 11. E a do meio?')
+  expect(game.said.at(-1)).toBe('A maior mede 25. A nivelada subiu para 11. Olhe a do meio.')
   await game.tap('+10 na maior')
-  expect(game.said.at(-1)).toBe(
-    'A maior mede 35. A nivelada é 13 e a do meio continua 9. Se a maior medir 115, quanto fica a do meio?',
-  )
+  expect(game.said.at(-1)).toBe('A maior mede 35. A nivelada é 13 e a do meio continua 9.')
+  expect(game.pedido()).toBe('Se a maior medir 115, quanto fica a do meio?')
   expect(game.container.querySelector('[aria-label="A do meio: 9"]')).not.toBeNull()
   await game.carta(29)
   expect(await game.conferir()).toMatchObject({
@@ -509,8 +520,8 @@ test('V08 R2 (vale sempre): +10 na maior duas vezes e a do meio com 115', async 
   await game.close()
 })
 
-test('V08 R3: o cartão das notas e o brinquedo da fila', async () => {
-  const item = round(8, 2)
+test('V08 R3 (de antes): o cartão das notas e o brinquedo da fila', async () => {
+  const item = rodadaAntiga('a8.3')
   expectCard(item, 2, 0, '15 é a nivelada, não a do meio.')
   await expectStill(item)
   const toy = await mount(item, 'toy')
@@ -544,7 +555,9 @@ test('no celular em pé, as 12 rodadas desenham o retrato do protótipo e jogam 
   try {
     for (const number of [5, 6, 7, 8])
       for (const index of [0, 1, 2]) {
-        const item = round(number, index)
+        // As rodadas 2 e 3 do jogo 8 agora são quadros do conteúdo do ano; aqui vale a peça de antes.
+        const item =
+          number === 8 && index ? rodadaAntiga(index === 1 ? 'a8.2' : 'a8.3') : round(number, index)
         const game = await mount(item, index === 2 ? 'toy' : 'play')
         game.noDots()
         expect(game.buttons().length).toBeGreaterThan(0)
@@ -555,7 +568,7 @@ test('no celular em pé, as 12 rodadas desenham o retrato do protótipo e jogam 
       }
     // V05 R1 em pé: a placa, as trilhas em pé e o porquê empilhado.
     const game = await mount(round(5, 0))
-    await game.texto('Não vale')
+    await game.texto('Não está')
     for (let i = 0; i < 12; i++) await game.tap('Caixa de peças de 10')
     for (let i = 0; i < 8; i++) await game.tap('Caixa de peças de 15')
     expect(await game.conferir()).toMatchObject({ marks: ['porque'] })

@@ -1,3 +1,4 @@
+import { libraryLearnerName } from '@sistemazero/core/activity-library/learner-names'
 import { M, mil, num, pct } from './arquiteto-intermediario-calculos'
 import { EXPERIMENTOS_VI, GRAFICOS_VI, OUTROS_TESTES_VI } from './visionario-intermediario-casos'
 import defaultPractice from './visionario-pratica.json'
@@ -156,7 +157,7 @@ const viSounds = [
   'Mude a condição e confira se a conclusão continua válida.',
   'Teste as duas opções de cada ficha. Registre a evidência que sustenta sua decisão.',
   'Confira a decisão, a evidência e o que faria você mudar de ideia.',
-  'O que Bia aceita',
+  'O que Debinha aceita',
   'Só dinheiro',
   'O jogo',
   'Como obter o livro',
@@ -174,13 +175,13 @@ const viSounds = [
 
 const changedTests = {
   1: [
-    'O que Bia aceita',
+    'O que Debinha aceita',
     ['Só dinheiro', 'O jogo'],
     0,
     String,
     'Como obter o livro',
     (a) => (a === 'O jogo' ? 'Troca direta' : 'Vender e pagar'),
-    'Compare os caminhos antes de vender. Se Caio entregar o jogo a Bia, não poderá vendê-lo a Duda.',
+    'Compare os caminhos antes de vender. Se Dedé entregar o jogo a Debinha, não poderá vendê-lo ao vizinho.',
   ],
   19: [
     'Momento do saque',
@@ -610,14 +611,18 @@ export function mountNotebook({
   })
   const xclose = () => btn('close', ico('X'), 'cross', title('Fechar'))
   function finder() {
-    const macro = (i) =>
-      [23, 24, 38, 39, 40].includes(i) || (adult && i === 48)
-        ? 3
-        : [15, 16, 17, 18, 19, 20, 21, 22, 30, 31, 32, 33, 34, 35, 36, 37, 41, 42, 46, 48].includes(
-              i,
-            )
-          ? 2
-          : 1
+    // O Realizador e o Visionário têm jogos próprios (25/12/2026), então cada um tem a sua lista de temas.
+    const temas = adult
+      ? {
+          variavel: [23, 24, 38, 39, 40, 48],
+          // no Realizador, os jogos 31, 37 e 42 falam de dívida e de rescisão: são finanças básicas
+          fixa: [15, 16, 17, 18, 19, 20, 21, 22, 30, 32, 33, 34, 35, 36, 41],
+        }
+      : {
+          variavel: [23, 24, 38, 39],
+          fixa: [16, 17, 18, 19, 20, 21, 22, 25, 30, 32, 34, 35, 36, 41],
+        }
+    const macro = (i) => (temas.variavel.includes(i) ? 3 : temas.fixa.includes(i) ? 2 : 1)
     vOpen(
       'finder',
       'Buscar no percurso',
@@ -1274,8 +1279,8 @@ export function mountNotebook({
       'caderno-visionario-intermediario',
       [
         adult
-          ? 'Educação Financeira · Realizador · Intermediário'
-          : 'Educação Financeira · Visionário · Intermediário',
+          ? libraryLearnerName('educacao-financeira-realizador-intermediario').title
+          : libraryLearnerName('educacao-financeira-visionario-intermediario').title,
         ...recordKeys().map((k) => proofV(book.entries[k], k)),
       ].join('\n\n'),
     )

@@ -1,3 +1,4 @@
+import { Caixinha } from '@sistemazero/ui/kids'
 import { OBJ_IMPORT_COPY as copy } from '../../../core/objImportCopy'
 import { OBJ_IMPORT_ISSUE_COPY } from '../../../core/objImportIssueCopy'
 import { Button } from '../../ui/Button'
@@ -8,7 +9,6 @@ import { SceneImportReport } from './SceneImportReport'
 import { SceneImportStatus } from './SceneImportStatus'
 import { SceneObjImportOptions } from './SceneObjImportOptions'
 import type { SceneImportPanelProps } from './sceneImportPanelTypes'
-import { importChoice as choice } from './sceneImportStyles'
 import { useSceneObjImport } from './useSceneObjImport'
 
 export function SceneObjImportPanel({
@@ -71,16 +71,13 @@ export function SceneObjImportPanel({
             )}
           </SceneImportReport>
           <p className="rounded-xl border border-mld-border p-3 text-sm font-bold">{copy.add}</p>
-          <label className={choice}>
-            <input
-              name="objAccept"
-              type="checkbox"
-              className="mt-0.5 size-5 shrink-0 accent-mld-accent"
-              checked={stage.accepted}
-              onChange={(event) => task.accept(event.target.checked)}
-            />
+          <Caixinha
+            name="objAccept"
+            checked={stage.accepted}
+            onChange={(event) => task.accept(event.target.checked)}
+          >
             {copy.accept}
-          </label>
+          </Caixinha>
           {(stage.error || blocked) && (
             <p role="alert" className="text-sm text-mld-danger">
               {stage.error ?? copy.pendingPose}

@@ -203,7 +203,7 @@ test('recarregar e matar a aba no meio da migração nunca deixa projeto pela me
   await current.goto('/')
   for (const project of projects)
     await expect(
-      current.getByRole('button', { name: `Abrir projeto ${project.name}`, exact: true }),
+      current.getByRole('button', { name: `Abrir ${project.name}`, exact: true }),
     ).toBeVisible({ timeout: 60_000 })
   await expect(current.getByText('Preservado — peça ajuda para abrir')).toHaveCount(0)
   expect(await observe(current, 'final')).toBe(TOTAL)

@@ -301,7 +301,7 @@ function StudioProClientSession({
             className="underline"
             onClick={() => setLoadAttempt((attempt) => attempt + 1)}
           >
-            Tentar novamente
+            Tentar de novo
           </button>
         </div>
       ) : mod && (!viewerId || prepareProject) ? (
@@ -313,7 +313,7 @@ function StudioProClientSession({
                 {handoff.error ??
                   'Esta missão não está vinculada a este jogo. Seu projeto continua aberto.'}
                 <button type="button" className="ml-2 underline" onClick={handoff.retry}>
-                  Tentar novamente
+                  Tentar de novo
                 </button>
               </div>
             )}

@@ -19,5 +19,5 @@ Só o tamanho. Falar fica à vista até o Explorador e, depois, dentro do campo.
 
 ## No código
 
-- **Parte de:** `GameStage` (`faisca-game-stage.tsx`)
+- **Peça:** `BotaoComFigura`, em `packages/ui/src/kids/botao.tsx`. As ações prontas (dica, recomeçar, desfazer, ajuda) já trazem o desenho e a palavra
 - **Substitui:** "Pista", "Reiniciar", lâmpadas sozinhas e os outros nomes da Dica

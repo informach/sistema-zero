@@ -1,4 +1,5 @@
 import { type ActivityAttemptCard, isOpenAttemptState } from '@sistemazero/core/activity-attempts'
+import { activityLearnerTitle } from '@sistemazero/core/activity-library/activity-title'
 import type { LearnerTracksView } from '@sistemazero/core/band-tracks'
 import type { CreativeToolId } from '@sistemazero/core/journey'
 import { type HomeEvidence, kidsHomeState } from '@sistemazero/core/kids-platform'
@@ -58,7 +59,7 @@ function courseAction(course: HomeCourse, resume: boolean): HomeAction {
 }
 const attemptAction = (attempt: ActivityAttemptCard): HomeAction => ({
   kind: 'activity',
-  title: attempt.activityTitle,
+  title: activityLearnerTitle(attempt.activityTitle),
   href: `/bibliotecas/tentativa/${attempt.attemptId}`,
   description:
     attempt.state === 'completed'
@@ -167,6 +168,8 @@ export function homeModel(
     primary,
     alternatives,
     hasReadFailure: evidence.includes('unavailable'),
+    /** Sem os cursos não dá para dizer de onde continuar; o resto da página segue. */
+    cursosFalharam: sources.courses === null,
     completedTrack: main && main.total > 0 && main.done === main.total ? main : null,
   }
 }

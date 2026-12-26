@@ -265,7 +265,6 @@ interface ShowcaseDestination {
 }
 
 interface DestinationOptions {
-  modeloConferido?: boolean
   /** A oficina ao vivo e a auto-publicação antiga só vão ao Mural dos Criadores (regra adotada 63). */
   creatorsOnly?: boolean
   /** A oficina ao vivo não passa pela guarda do Mural dos Criadores (a vaga é por criança). */
@@ -488,36 +487,18 @@ export class ShowcaseService {
       now: new Date(input.now.getTime()),
     }
   }
-  private modoDeEnvio(actor: Actor, space: ShowcaseDestination['space'], modeloConferido = false) {
-    return modeloConferido &&
-      pilotoMural(process.env) &&
-      actor.kidsContext &&
-      this.consent &&
-      space.slug === CREATOR_SHOWCASE_SLUGS.kids &&
-      space.wallKind === 'criadores' &&
-      !space.institution &&
-      space.audience === 'kids'
-      ? 'read'
-      : 'publish'
-  }
-
   private async assertPublicationDestination(
     actor: Actor,
     thread: Thread,
     channelId: string,
     expectedBand?: AgeBand | null,
-    modeloConferido = false,
   ) {
     const space = await this.read.findSpaceByChannelId(thread.channelId)
     if (
       thread.channelId !== channelId ||
       (expectedBand !== undefined && (thread.publishedKidsBand ?? null) !== expectedBand) ||
       !space ||
-      !(await this.access.cohortAllows(
-        await this.accessActor(actor),
-        space,
-        this.modoDeEnvio(actor, space, modeloConferido),
-      )) ||
+      !(await this.access.cohortAllows(await this.accessActor(actor), space, 'publish')) ||
       !(await this.access.threadInAudience(await this.accessActor(actor), space, thread))
     )
       throw new PostingNotAllowedError(
@@ -530,16 +511,9 @@ export class ShowcaseService {
     actor: Actor,
     channelId: string,
     expectedBand?: AgeBand | null,
-    modeloConferido = false,
   ) {
     if ('thread' in outcome && outcome.thread)
-      await this.assertPublicationDestination(
-        actor,
-        outcome.thread,
-        channelId,
-        expectedBand,
-        modeloConferido,
-      )
+      await this.assertPublicationDestination(actor, outcome.thread, channelId, expectedBand)
     if (outcome.state === 'finalized')
       return {
         ...outcome,
@@ -1090,14 +1064,7 @@ export class ShowcaseService {
     if (space.audience !== audience)
       throw new PostingNotAllowedError('O projeto e o destino precisam pertencer ao mesmo público')
     if (space.wallKind === 'criadores') {
-      // Só este fluxo pode mostrar um jogo da Faísca. Conversas e outros murais não mudam.
-      if (
-        !(await this.access.cohortAllows(
-          await this.accessActor(actor),
-          space,
-          this.modoDeEnvio(actor, space, options.modeloConferido),
-        ))
-      )
+      if (!(await this.access.cohortAllows(await this.accessActor(actor), space, 'publish')))
         throw new PostingNotAllowedError('Este destino não permite a publicação deste perfil.')
       if (!options.skipCreatorsGuard) await this.assertNotVisitorOnly(actor, space, audience)
       await this.assertPublicationConsent(actor)
@@ -1676,9 +1643,7 @@ export class ShowcaseService {
       cmd.spaceSlug,
       audience,
       actor,
-      cmd.liveWorkspace
-        ? { creatorsOnly: true, skipCreatorsGuard: true }
-        : { modeloConferido: Boolean(cmd.triagem?.modelo) },
+      cmd.liveWorkspace ? { creatorsOnly: true, skipCreatorsGuard: true } : {},
     )
     const channel = destination.channel
 
@@ -1841,7 +1806,6 @@ export class ShowcaseService {
         actor,
         channel.id,
         candidate.publishedKidsBand ?? null,
-        Boolean(cmd.triagem?.modelo && candidate.status === 'visible'),
       )
     if (!cmd.reservationId) throw new ValidationError('Prepare a publicação antes de finalizar.')
     const finalized = await this.threads.finalizeStudioPublication(
@@ -1854,7 +1818,6 @@ export class ShowcaseService {
       finalized.thread,
       channel.id,
       candidate.publishedKidsBand ?? null,
-      Boolean(cmd.triagem?.modelo && candidate.status === 'visible'),
     )
     const deduped = finalized.deduped
     // O vínculo gravado com o tópico entra na resposta: o nome público sai certo (não "Criador(a)").

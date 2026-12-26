@@ -1,6 +1,7 @@
 'use client'
 
 import type { MoldeDoVestuario } from '@sistemazero/arquipelago-contracts'
+import type { AgeBand } from '@sistemazero/core/age-bands'
 import dynamic from 'next/dynamic'
 import type { AvatarReturnPath } from '../../../lib/avatar-return'
 import { EsperaDaFaixa } from '../../estados/estados-da-faixa'
@@ -22,12 +23,6 @@ const AdultAvatarConfiguratorLoader = dynamic(
   { ssr: false, loading: () => <AdultConfiguratorLoading /> },
 )
 
-/** A tela do Explorador (24/12/2026) mora num módulo próprio: as outras faixas não a baixam. */
-const AvatarConfiguratorExplorador = dynamic(
-  () => import('./configurator-explorador').then((m) => m.AvatarConfiguratorExplorador),
-  { ssr: false, loading: () => <ConfiguratorLoading /> },
-)
-
 function AdultConfiguratorLoading() {
   return (
     <div className="sz-cos-av" data-state="loading">
@@ -38,40 +33,36 @@ function AdultConfiguratorLoading() {
   )
 }
 
+/** No lugar da mesa, do mesmo tamanho dela: sem cobrir o menu do Kids no computador. */
 function ConfiguratorLoading() {
   return (
-    // Espelha a raiz do configurador: imersivo no celular, em fluxo a partir do `md` (senão o
-    // esqueleto cobriria a barra da esquerda enquanto o 3D carrega).
-    <div className="fixed inset-0 z-50 flex flex-col items-center justify-center gap-3 bg-background md:static md:z-auto md:h-full md:min-h-0 md:flex-1">
-      <EsperaDaFaixa ferramenta="personagem" />
+    <div className="kz-montar">
+      <div className="kz-montar__meio">
+        <EsperaDaFaixa ferramenta="personagem" />
+      </div>
     </div>
   )
 }
 
-/** `skin="adult"`: a pele da comunidade adulta (padrão: a do Kids, como sempre foi). */
+/** `skin="adult"`: a pele da comunidade adulta (padrão: a do Kids). */
 export function AvatarConfiguratorClient({
   returnTo,
   skin = 'kids',
   onReturn,
   festa,
-  visual,
+  faixa,
   rostos,
 }: {
   returnTo: AvatarReturnPath
   skin?: CosmeticsSkin
   onReturn?: (saved: boolean) => void
   festa?: MoldeDoVestuario['festa']
-  /** O desenho da faixa, quando ela tem o seu. */
-  visual?: 'explorador'
+  /** No Kids. Sem ela, a que o Kids pôs na raiz do documento. */
+  faixa?: AgeBand | null
   /** Os rostos da pergunta "Quais roupas você quer ver?" (as imagens moram no app). */
   rostos?: { menina: string; menino: string }
 }) {
-  // Fundo da cena casa com o tema DA COMUNIDADE (hoje só claro), não com a
-  // preferência do SO — igual ao Estúdio (`studio-full-client`). Cosmético; `resolvedTheme` pode
-  // vir `undefined` na 1ª render (pré-hidratação) → claro por padrão, ajusta ao montar.
-  // ⚠️ O tema escuro não existe nesta plataforma desde 11/09/2026: este valor era uma
-  // CONSTANTE calculada por um hook. Trocar por literal é apagar código morto, não mudar
-  // comportamento. Se o eixo claro/escuro voltar, ele volta com atributo e hook próprios.
+  // O tema escuro não existe nesta plataforma desde 11/09/2026.
   if (skin === 'adult')
     return (
       <AdultAvatarConfiguratorLoader
@@ -81,14 +72,13 @@ export function AvatarConfiguratorClient({
         festa={festa}
       />
     )
-  if (visual === 'explorador')
-    return (
-      <AvatarConfiguratorExplorador
-        returnTo={returnTo}
-        onReturn={onReturn}
-        festa={festa}
-        rostos={rostos}
-      />
-    )
-  return <AvatarConfigurator dark={false} returnTo={returnTo} onReturn={onReturn} festa={festa} />
+  return (
+    <AvatarConfigurator
+      faixa={faixa}
+      returnTo={returnTo}
+      onReturn={onReturn}
+      festa={festa}
+      rostos={rostos}
+    />
+  )
 }

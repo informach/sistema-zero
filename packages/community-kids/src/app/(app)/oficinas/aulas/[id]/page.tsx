@@ -1,5 +1,4 @@
 import { loadLiveRoomInitial } from '@sistemazero/member-shell/server/live-room-initial'
-import { bandVisual } from '@/lib/band-visual'
 import { getEnv } from '@/lib/env'
 import { getAvatarReadonly } from '@/server/members'
 import { messageVoiceFor } from '@/server/message-voice'
@@ -18,15 +17,14 @@ export const dynamic = 'force-dynamic'
 export default async function LiveLessonPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params
   // A sala e a aula já no primeiro quadro (sem "Abrindo…" pulando para a aula).
-  const [session, profileRes, initial, platform] = await Promise.all([
+  const [session, profileRes, initial, platform, avatar] = await Promise.all([
     getSession(),
     shell.auth.getMyProfileReadonly(),
     loadLiveRoomInitial(shell.gateway, id),
     getKidsPlatformContext().catch(() => null),
+    getAvatarReadonly().catch(() => null),
   ])
   const mine = profileRes.status === 200 ? profileRes.body.profile : null
-  const visual = bandVisual(platform?.presentationBand)
-  const avatar = visual === 'explorador' ? await getAvatarReadonly().catch(() => null) : null
   const activeProfile = mine && mine.id === session?.id ? mine : undefined
   return (
     <LiveRoomClient
@@ -39,9 +37,7 @@ export default async function LiveLessonPage({ params }: { params: Promise<{ id:
         getEnv().LESSON_DRAFTS_ENABLED && session?.act?.mode !== 'readonly' && Boolean(session?.id)
       }
       helpRequests={session?.kids?.kind === 'student'}
-      // O Inventor pergunta só para quem conduz (prancha P12).
-      perguntaParaQuemConduz={visual === 'inventor'}
-      explorador={visual === 'explorador'}
+      faixa={platform?.presentationBand}
       avatarPhotoUrl={avatar?.status === 200 ? (avatar.body?.photoUrl ?? null) : null}
       voiceInput={await messageVoiceFor(session, activeProfile ?? null)}
     />

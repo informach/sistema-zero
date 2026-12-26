@@ -50,6 +50,9 @@ export const CHECK_NAMES = [
   'solo-intact',
   'deterministic-replay',
   'immutable-world-reset',
+  // Jogo 2D Avançado (MP-35): a trajetória do herói no kernel com a aventura compilada é a da
+  // campanha individual, com as mesmas fases e entradas (`controllerParity.ts`).
+  'controller-parity',
   // Alvo `pro` (MP-44): o projeto Pro convertido de verdade, antes dos cenários.
   'pro-descriptor',
   'pro-altered-copy',

@@ -2,139 +2,139 @@ Simulado de educação financeira
 
 Escute a situação e cada alternativa antes de escolher.
 
-Questão 1. Uma compra em três parcelas sem juros foi aprovada no cartão. O que registrar no orçamento?
+Questão 1. O PIB de uma cidade cresceu 4% no ano. No mesmo ano, o rio que passa por ela ficou mais poluído. O que dá para concluir?
 
-Alternativa A. Uma parcela apenas quando sobra dinheiro.
+Alternativa A. A poluição do rio fez o PIB crescer 4%.
 
-Alternativa B. O preço total como renda disponível.
+Alternativa B. O PIB está errado, porque o rio piorou.
 
-Alternativa C. O valor de cada parcela no mês de sua fatura.
+Alternativa C. A produção cresceu, mas o PIB não mede a saúde do rio.
 
-Alternativa D. Somente o limite restante do cartão.
+Alternativa D. A produção da cidade caiu por causa da poluição.
 
-Alternativa E. Apenas o valor da primeira parcela.
+Alternativa E. A vida de todas as famílias melhorou 4%.
 
-Questão 2. O preço da cesta subiu 8% e o dinheiro guardado cresceu 5% líquidos no mesmo período. O que mudou em relação à cesta?
+Questão 2. A equipe do torneio tem R$ 400. Dos R$ 130 previstos para materiais, metade foi paga hoje. Quanto há em caixa agora?
 
-Alternativa A. O poder de compra permaneceu igual.
+Alternativa A. R$ 65
 
-Alternativa B. O poder de compra subiu 5%.
+Alternativa B. R$ 270
 
-Alternativa C. O saldo em reais diminuiu.
+Alternativa C. R$ 205
 
-Alternativa D. A cesta ficou mais barata em reais.
+Alternativa D. R$ 465
 
-Alternativa E. O dinheiro compra uma fração menor da cesta.
+Alternativa E. R$ 335
 
-Questão 3. Na organização de um torneio. A equipe recebeu 400 reais. Dos 130 reais previstos para materiais, metade foi paga agora. Quanto ainda está em caixa antes dos próximos pagamentos?
+Questão 3. O dinheiro guardado de Helena cresceu 5%, já sem os descontos. No mesmo período, a cesta de compras subiu 8%. O que mudou para ela?
 
-Alternativa A. R$ 465,00
+Alternativa A. A cesta de compras ficou 3% mais barata.
 
-Alternativa B. R$ 335,00
+Alternativa B. O dinheiro compra uma parte menor da cesta.
 
-Alternativa C. R$ 270,00
+Alternativa C. O dinheiro compra 5% a mais da cesta.
 
-Alternativa D. R$ 65,00
+Alternativa D. O dinheiro compra a mesma cesta de antes.
 
-Alternativa E. R$ 400,00
+Alternativa E. O saldo em reais diminuiu 3%.
 
-Questão 4. Na organização de um torneio. Um fornecedor pede 80 reais à vista. Outro cobra 4 parcelas de 22 reais, sem taxa além das parcelas. Quanto custa a oferta parcelada no total?
+Questão 4. Um gráfico de barras mostra o preço de um tênis: R$ 100 em maio e R$ 110 em junho. O eixo começa em R$ 95, e não em zero. De quantos por cento foi a alta?
 
-Alternativa A. R$ 84,00
+Alternativa A. 110%
 
-Alternativa B. R$ 88,00
+Alternativa B. 10%
 
-Alternativa C. R$ 80,00
+Alternativa C. 200%
 
-Alternativa D. R$ 82,00
+Alternativa D. 15%
 
-Alternativa E. R$ 22,00
+Alternativa E. 9%
 
-Questão 5. Na organização de um torneio. Uma cesta que custava 80 reais passou a custar 92 reais. Qual foi o aumento percentual dessa cesta?
+Questão 5. O Copom subiu a meta da Selic de 9% para 10% ao ano. O que tende a acontecer com o crédito?
 
-Alternativa A. 15%
+Alternativa A. Os empréstimos novos ficam mais caros.
 
-Alternativa B. 14%
+Alternativa B. Os preços das lojas sobem 1%.
 
-Alternativa C. 30%
+Alternativa C. Todas as dívidas antigas passam a cobrar 10% ao ano.
 
-Alternativa D. 20%
+Alternativa D. Nada muda, porque a Selic só vale para o governo.
 
-Alternativa E. 7,5%
+Alternativa E. Os empréstimos novos ficam mais baratos.
 
-Questão 6. Na organização de um torneio. Uma simulação aplica juros simples de 15% por período a 400 reais durante 4 períodos. Qual é só o total de juros?
+Questão 6. Uma dívida de R$ 400 cresce 15% ao mês, com juros compostos. De quanto ela fica depois de dois meses sem nenhum pagamento?
 
-Alternativa A. R$ 240,00
+Alternativa A. R$ 529
 
-Alternativa B. R$ 180,00
+Alternativa B. R$ 430
 
-Alternativa C. R$ 640,00
+Alternativa C. R$ 129
 
-Alternativa D. R$ 0,00
+Alternativa D. R$ 460
 
-Alternativa E. R$ 60,00
+Alternativa E. R$ 520
 
-Questão 7. Na organização de um torneio. Num modelo sem taxas ou aportes, 400 reais rendem 15% de juros compostos por rodada. Qual é o saldo após duas rodadas?
+Questão 7. Um celular custa R$ 1.200 à vista ou 10 parcelas de R$ 132. Quantos por cento o parcelado custa a mais que à vista?
 
-Alternativa A. R$ 400,00
+Alternativa A. 13,2%
 
-Alternativa B. R$ 520,00
+Alternativa B. 9%
 
-Alternativa C. R$ 460,00
+Alternativa C. 12%
 
-Alternativa D. R$ 589,00
+Alternativa D. 110%
 
-Alternativa E. R$ 529,00
+Alternativa E. 10%
 
-Questão 8. Na organização de um torneio. O preço de 80 reais sobe 12 reais e depois recebe 15% de desconto sobre o preço novo. Qual é o valor final, arredondado em centavos?
+Questão 8. Um produto de R$ 80 subiu 15%. Depois, a loja deu 15% de desconto sobre o preço novo. Qual é o preço final?
 
-Alternativa A. R$ 68,00
+Alternativa A. R$ 92
 
-Alternativa B. R$ 80,00
+Alternativa B. R$ 68
 
-Alternativa C. R$ 92,00
+Alternativa C. R$ 80
 
 Alternativa D. R$ 78,20
 
-Alternativa E. R$ 104,00
+Alternativa E. R$ 104
 
-Questão 9. Na organização de um torneio. A equipe já separou 130 reais para uma meta de 400 reais. Vai guardar mais 80 reais por mês durante 4 meses. Qual será a diferença entre o total guardado e a meta? Responda com o valor positivo.
+Questão 9. R$ 600 viraram R$ 672 em 4 meses, com juros simples. Qual foi a taxa ao mês?
 
-Alternativa A. R$ 0,00
+Alternativa A. 12%
 
-Alternativa B. R$ 80,00
+Alternativa B. 18%
 
-Alternativa C. R$ 400,00
+Alternativa C. 2,7%
 
-Alternativa D. R$ 130,00
+Alternativa D. 28%
 
-Alternativa E. R$ 50,00
+Alternativa E. 3%
 
-Questão 10. Na organização de um torneio. Um pagamento de 400 reais pode ser feito hoje com redução de 15%. Qual é o valor a pagar?
+Questão 10. O saldo de uma aplicação cresceu 21%. No mesmo período, os preços subiram 10%. De quanto foi o ganho real?
 
-Alternativa A. R$ 60,00
+Alternativa A. 21%
 
-Alternativa B. R$ 280,00
+Alternativa B. 2,1%
 
-Alternativa C. R$ 460,00
+Alternativa C. 31%
 
-Alternativa D. R$ 340,00
+Alternativa D. 10%
 
-Alternativa E. R$ 400,00
+Alternativa E. 11%
 
-Questão 11. Um título paga 100% do CDI. Se o CDI cair e ficar mais baixo, o que ocorre com o rendimento bruto dos próximos dias, mantida a regra?
+Questão 11. Um CDB paga 100% do CDI. Se o CDI cair, o que ocorre com o rendimento dos próximos dias?
 
-Alternativa A. O prazo do título diminui.
+Alternativa A. Passa a ser pago em outra data.
 
-Alternativa B. O saldo acumulado volta ao valor inicial.
+Alternativa B. Aumenta, para compensar a queda.
 
-Alternativa C. A taxa de rendimento acompanha a queda do CDI.
+Alternativa C. Diminui, acompanhando o CDI.
 
-Alternativa D. A taxa fica presa ao CDI do dia da compra.
+Alternativa D. O que já rendeu é devolvido.
 
-Alternativa E. O título passa a pagar 100% de lucro.
+Alternativa E. Continua igual até o vencimento.
 
-Questão 12. Um resgate demora dois dias úteis depois do pedido. O dinheiro precisa chegar até sexta. Sem feriados, em que dia fazer o pedido no máximo, antes do horário de corte?
+Questão 12. O dinheiro de um resgate cai na conta dois dias úteis depois do pedido. Ele precisa chegar até sexta-feira. Sem feriados, qual é o último dia para pedir?
 
 Alternativa A. Sexta-feira.
 
@@ -142,102 +142,102 @@ Alternativa B. Quarta-feira.
 
 Alternativa C. Quinta-feira.
 
-Alternativa D. Segunda-feira depois do prazo.
+Alternativa D. Segunda-feira da mesma semana.
 
-Alternativa E. Sábado.
+Alternativa E. Terça-feira.
 
-Questão 13. Uma empresa oferece ações e debêntures comuns sem conversão. Em qual papel a pessoa se torna credora da empresa?
+Questão 13. Uma empresa vende ações e debêntures comuns. Quem se torna credor dela, isto é, empresta dinheiro e tem a receber de volta?
 
-Alternativa A. Na debênture.
+Alternativa A. Quem compra a debênture.
 
-Alternativa B. Na ação.
+Alternativa B. Quem compra a ação.
 
-Alternativa C. No papel que for vendido primeiro.
+Alternativa C. Quem vende a ação para outra pessoa.
 
-Alternativa D. Em ambos, porque foram emitidos pela empresa.
+Alternativa D. Quem compra qualquer um dos dois papéis.
 
-Alternativa E. Em nenhum, porque só um banco pode ter credores.
+Alternativa E. A corretora que vende os papéis.
 
-Questão 14. Dois depósitos elegíveis à proteção do FGC estão no mesmo banco. Como conferir se o saldo de uma pessoa cabe no limite por instituição ou conglomerado?
+Questão 14. Helena tem dois CDBs, em dois bancos do mesmo grupo. Como conferir se eles cabem no limite do FGC, de R$ 250 mil por pessoa em cada grupo?
 
-Alternativa A. Separar os limites pela cor dos cartões.
+Alternativa A. Somar os CDBs e as ações que ela tem no banco.
 
-Alternativa B. Comparar só as taxas dos depósitos.
+Alternativa B. Comparar a soma com R$ 500 mil, porque são dois bancos.
 
-Alternativa C. Aplicar um limite separado para cada depósito.
+Alternativa C. Comparar cada CDB com R$ 250 mil.
 
-Alternativa D. Contar apenas o depósito mais antigo.
+Alternativa D. Conferir só o CDB de maior valor.
 
-Alternativa E. Somar os créditos elegíveis dessa pessoa no banco e nas demais instituições do mesmo conglomerado.
+Alternativa E. Somar os dois CDBs e comparar com R$ 250 mil.
 
-Questão 15. Um título pode ser vendido antes do vencimento por preço variável. Qual é um risco dessa venda?
+Questão 15. Helena compara duas aplicações de R$ 1.000 pelo mesmo prazo. O CDB rende 10% e paga 20% de imposto sobre o ganho. A LCI rende 8,5% e não paga imposto. Qual deixa mais dinheiro?
 
-Alternativa A. Uma venda antecipada garante o valor previsto para o vencimento.
+Alternativa A. As duas deixam o mesmo.
 
-Alternativa B. A venda muda quem emitiu o título.
+Alternativa B. O CDB, com R$ 20 a mais.
 
-Alternativa C. Receber menos do que se esperava mesmo que o emissor continue pagando normalmente.
+Alternativa C. A LCI, com R$ 5 a mais.
 
-Alternativa D. O prazo contratado deixa de existir para todos.
+Alternativa D. O CDB, com R$ 15 a mais.
 
-Alternativa E. Toda queda de preço prova que o emissor deixou de pagar.
+Alternativa E. A LCI, com R$ 205 a mais.
 
-Questão 16. Uma pessoa sacou todo um depósito de poupança antes de completar o primeiro mês. O que acontece com o rendimento desse primeiro período?
+Questão 16. Júlio depositou na poupança em 5 de maio e sacou tudo em 2 de junho. O que ele recebe de rendimento por esse período?
 
-Alternativa A. Recebe uma taxa maior por sair antes.
+Alternativa A. Nada, porque sacar cedo tem multa.
 
-Alternativa B. Recebe o mês inteiro.
+Alternativa B. Metade do rendimento do mês.
 
-Alternativa C. O depósito retirado antes do aniversário não recebe esse rendimento.
+Alternativa C. Nada, porque o depósito não completou o mês.
 
-Alternativa D. Recebe sempre metade do mês.
+Alternativa D. O rendimento dos 28 dias em que o dinheiro ficou lá.
 
-Alternativa E. Recebe juros proporcionais a cada hora.
+Alternativa E. O rendimento de um mês inteiro.
 
-Questão 17. Uma pessoa precisa pagar matrícula em data próxima. Um Tesouro Educa+ só iniciará os pagamentos bem depois. O que deve conferir?
+Questão 17. Júlio quer receber uma quantia todo mês, de 2030 a 2034, para pagar uma faculdade. Qual título do Tesouro combina com isso?
 
-Alternativa A. Se haverá um pagamento ligado à nota do estudante.
+Alternativa A. O RendA+ que começa a pagar em 2030.
 
-Alternativa B. Se o início e o calendário do fluxo atendem à despesa na data necessária.
+Alternativa B. O Educa+ que começa a pagar em 2030.
 
-Alternativa C. Se a escola aceita o título como se fosse moeda.
+Alternativa C. O Tesouro Selic, porque rende todo dia.
 
-Alternativa D. Se todo título paga integralmente no primeiro dia.
+Alternativa D. O Prefixado que vence em 2034.
 
-Alternativa E. Se o nome do título reserva uma vaga.
+Alternativa E. O Educa+ que começa a pagar em 2034.
 
-Questão 18. Uma bolsa de estudos exige comprovar o pagamento da matrícula em janeiro. O único título disponível vence em março e não permite saída antecipada. Qual é o problema?
+Questão 18. Um título paga R$ 1.100 daqui a um ano. Júlio pagou R$ 1.030 por ele. Depois, os títulos novos iguais passaram a render 10% ao ano. Por quanto o dele deve ser vendido hoje?
 
-Alternativa A. O emissor certamente deixará de pagar.
+Alternativa A. R$ 1.030
 
-Alternativa B. O título paga a matrícula automaticamente.
+Alternativa B. R$ 1.133
 
-Alternativa C. O valor de março vale como pagamento em janeiro.
+Alternativa C. R$ 1.100
 
-Alternativa D. O vencimento ocorre depois da data em que o dinheiro é necessário.
+Alternativa D. R$ 1.000
 
-Alternativa E. Um prazo maior sempre reduz o valor investido.
+Alternativa E. R$ 990
 
-Questão 19. Um ETF replica uma cesta de empresas de um único setor. Que risco ainda pode atingir muitas posições ao mesmo tempo?
+Questão 19. Um ETF, fundo que segue um índice, reúne ações de 20 empresas do mesmo setor. O que pode derrubar quase todas de uma vez?
 
-Alternativa A. A troca de cartão de quem comprou cotas.
+Alternativa A. A venda de algumas cotas do fundo.
 
-Alternativa B. A mudança de senha de um cotista.
+Alternativa B. A falência de uma só empresa.
 
-Alternativa C. A data de aniversário de uma conta de poupança.
+Alternativa C. A troca de corretora de quem investe.
 
-Alternativa D. Uma mudança de regra que eleve os custos de todo o setor.
+Alternativa D. Uma regra que encareça todo o setor.
 
-Alternativa E. Uma venda feita por uma única loja do bairro.
+Alternativa E. A alta das ações de outro setor.
 
-Questão 20. Um fundo imobiliário recebe aluguéis de um único prédio. Metade das salas fica vazia e os outros contratos continuam iguais. Qual efeito é possível?
+Questão 20. Helena comprou uma ação por R$ 20. Recebeu R$ 1 de dividendo e vendeu a ação por R$ 23. Sem custos, qual foi o resultado?
 
-Alternativa A. A receita de aluguéis cair e o valor distribuído diminuir.
+Alternativa A. Ganho de R$ 4.
 
-Alternativa B. Os cotistas virarem donos diretos de salas específicas.
+Alternativa B. Ganho de R$ 1.
 
-Alternativa C. O fundo passar a pagar juros fixos.
+Alternativa C. Ganho de R$ 24.
 
-Alternativa D. O preço da cota dobrar por contrato.
+Alternativa D. Ganho de R$ 2.
 
-Alternativa E. Os aluguéis das salas vazias ficarem garantidos pela bolsa.
+Alternativa E. Ganho de R$ 3.

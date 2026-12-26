@@ -45,7 +45,7 @@ const items = games.map((g) => ({
   learningArea: 'computacao',
   publishedAt: new Date().toISOString(),
 }))
-test('o Estúdio em Rede exige as dez atividades, a área, a faixa e as variantes do intermediário', () => {
+test('o Estúdio em Rede exige as treze atividades, a área, a faixa e as variantes do intermediário', () => {
   expect(mapaDeComputacao(items)).toBe('arquiteto-intermediario')
   expect(ordemDosJogos([...items].reverse())).toEqual(items)
   expect(ordemDosJogos(items.slice(1))).toBeNull()
@@ -53,10 +53,10 @@ test('o Estúdio em Rede exige as dez atividades, a área, a faixa e as variante
   expect(ordemDosJogos(items.map((a) => ({ ...a, variants: [] })))).toBeNull()
   expect(ordemDosJogos(items.map((a) => ({ ...a, learningArea: 'matematica' })))).toBeNull()
 })
-test('as 30 rodadas e suas evidências correspondem ao roteiro e às 14 habilidades do nível', () => {
+test('as 39 rodadas e suas evidências correspondem ao roteiro e às 14 habilidades do nível', () => {
   const map = JSON.parse(readFileSync(resolve(dir, 'mapa-intermediario.json'), 'utf8'))
   expect(map.biblioteca).toBe('computacao-arquiteto-intermediario')
-  expect(map.paradas).toHaveLength(10)
+  expect(map.paradas).toHaveLength(13)
   expect(games.map((g) => g.title)).toEqual([...estudio])
   for (const [i, g] of games.entries()) {
     const game = roteiro.games[i]!
@@ -95,8 +95,13 @@ const js = readFileSync(
   resolve(import.meta.dirname, '../public/computacao-arquiteto/intermediario/jogos.js'),
   'utf8',
 )
+const rodadas = readFileSync(
+  resolve(import.meta.dirname, '../public/computacao-comum/rodadas.js'),
+  'utf8',
+)
 const encode = runInNewContext(
-  js.slice(js.indexOf('function answer('), js.indexOf('let pending')) + ';answer',
+  rodadas + js.slice(js.indexOf('function answer('), js.indexOf('let pending')) + ';answer',
+  { games: roteiro.games },
 ) as (i: number, j: number, state: object, art?: number) => string | string[]
 function verify(i: number, j: number, state: object, art = 1) {
   const g = games[i]!,
@@ -113,26 +118,32 @@ function verify(i: number, j: number, state: object, art = 1) {
 const plays = [
   [{ picks: [1, 2, 0] }, { picks: [0, 1, 2] }, { picks: [1, 0] }],
   [{ list: [1, 2, 0] }, { picks: [1, 0] }, { picks: [0, 1] }],
-  [{ picks: [1, 1] }, { picks: [1, 1] }, { picks: [0, 1] }],
+  [{ picks: [1, 1] }, { picks: [0, 1] }, { picks: [1, 1, 0] }],
   [{ list: [2, 0, 1] }, { picks: [1, 0] }, { picks: [0, 1, 0] }],
   [{ picks: [1, 0] }, { picks: [1, 1] }, { list: [2, 0, 1] }],
   [{ picks: [1, 0] }, { picks: [0, 1] }, { picks: [1, 0] }],
-  [{ picks: [0, 1] }, { picks: [1, 0] }, { picks: [0, 2, 1] }],
+  [{ picks: [2, 1] }, { picks: [2, 1] }, { picks: [0, 2, 1] }],
   [{ picks: [1, 0] }, { picks: [1, 0] }, { picks: [1, 1] }],
   [{ picks: [0, 1] }, { picks: [1, 1] }, { picks: [1, 0] }],
-  [{ picks: [1, 0] }, { picks: [1, 0] }, { picks: [1, 0] }],
+  [{ picks: [1, 0] }, { picks: [1, 0] }, { picks: [1, 1] }],
+  [{ list: [1, 2, 0] }, { picks: [2, 2] }, { picks: [1, 1] }],
+  [{ picks: [1, 2] }, { picks: [1, 2] }, { itens: [0, 1, 1, 2] }],
+  [{ list: [3, 1, 4, 0, 2] }, { picks: [1, 0] }, { picks: [2, 2] }],
 ]
 const mistakes = [
   [{ picks: [0, 2, 0] }, { picks: [1, 1, 2] }, { picks: [0, 0] }],
   [{ list: [2, 1, 0] }, { picks: [0, 0] }, { picks: [1, 1] }],
-  [{ picks: [0, 1] }, { picks: [0, 1] }, { picks: [1, 1] }],
+  [{ picks: [0, 1] }, { picks: [1, 1] }, { picks: [0, 1, 0] }],
   [{ list: [0, 2, 1] }, { picks: [0, 0] }, { picks: [1, 1, 0] }],
   [{ picks: [0, 0] }, { picks: [0, 1] }, { list: [0, 2, 1] }],
   [{ picks: [0, 0] }, { picks: [1, 1] }, { picks: [0, 0] }],
-  [{ picks: [1, 1] }, { picks: [0, 0] }, { picks: [1, 2, 1] }],
+  [{ picks: [0, 2] }, { picks: [2, 2] }, { picks: [1, 2, 1] }],
   [{ picks: [0, 0] }, { picks: [0, 0] }, { picks: [0, 1] }],
   [{ picks: [1, 1] }, { picks: [0, 1] }, { picks: [0, 0] }],
   [{ picks: [0, 0] }, { picks: [0, 0] }, { picks: [0, 0] }],
+  [{ list: [2, 1, 0] }, { picks: [0, 1] }, { picks: [2, 0] }],
+  [{ picks: [1, 0] }, { picks: [0, 2] }, { itens: [1, 1, 1, 2] }],
+  [{ list: [3, 4, 1, 0, 2] }, { picks: [2, 0] }, { picks: [0, 0] }],
 ]
 test('o Core distingue as respostas e as alternativas válidas, sem enviar notas pessoais', () => {
   for (const [i, rounds] of plays.entries()) {
@@ -152,10 +163,11 @@ test('o Core distingue as respostas e as alternativas válidas, sem enviar notas
   expect(verify(9, 1, { picks: [0, 0] }, 2)).toBe('passed')
   expect(verify(9, 1, { picks: [1, 0] }, 2)).toBe('not_yet')
   expect(verify(0, 1, { picks: [0, 2, 1] })).toBe('not_yet')
-  expect(verify(2, 1, { picks: [1, 0] })).toBe('not_yet')
+  expect(verify(2, 1, { picks: [0, 2] })).toBe('not_yet')
+  expect(verify(2, 2, { picks: [1, 1, 2] })).toBe('not_yet')
   expect(verify(6, 2, { picks: [0, 2, 2] })).toBe('not_yet')
 })
-test('as estrelas das dez atividades voltam pela tentativa mesmo sem rascunho local', async () => {
+test('as estrelas das treze atividades voltam pela tentativa mesmo sem rascunho local', async () => {
   for (const game of plays.keys())
     for (const count of [1, 2, 3]) {
       const item = items[game]!,
@@ -259,7 +271,7 @@ test('os materiais preservam a autoria, a compactação e as combinações autor
 
 // Garante que toda combinação aceita pelo mapa também é aceita pelo manifesto,
 // inclusive quando várias escolhas representam a mesma solução pedagógica.
-test('o Core e o mapa concordam nas 240 combinações completas', () => {
+test('o Core e o mapa concordam nas 263 combinações completas', () => {
   const tasks = runInNewContext(
     js.slice(js.indexOf('const states ='), js.indexOf('const transition =')) +
       js.slice(js.indexOf('const pairs ='), js.indexOf('function task()')) +
@@ -288,5 +300,5 @@ test('o Core e o mapa concordam nas 240 combinações completas', () => {
       count++
     }
   }
-  expect(count).toBe(240)
+  expect(count).toBe(263)
 })

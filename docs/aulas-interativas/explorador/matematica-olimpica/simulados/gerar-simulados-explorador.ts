@@ -15,6 +15,10 @@ import { readFileSync } from 'node:fs'
 import { readFile, writeFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 import { deriveCompletionPolicy } from '../../../../../packages/core/src/activity-attempts'
+import {
+  type TreinoDaQuestao,
+  trechoDoTreino,
+} from '../../../../../packages/core/src/activity-games/jogos-de-matematica'
 import { ActivityInteractionFigureSchema } from '../../../../../packages/core/src/activity-interactions'
 import { ActivityPublicationContentSchema } from '../../../../../packages/core/src/activity-library/content'
 import {
@@ -53,6 +57,30 @@ function formatar(path: string, value: unknown) {
 
 const texto = (a: AlternativaDaProva) => (typeof a === 'string' ? a : a.texto)
 const nn = (n: number) => String(n).padStart(2, '0')
+
+/** As rodadas dos jogos de cada nível, pela chave da atividade na biblioteca. */
+const RODADAS = {
+  basico: rodadasDe('matematica-explorador-basico-04.json'),
+  intermediario: rodadasDe('matematica-explorador-intermediario-04.json'),
+  avancado: rodadasDe('matematica-explorador-avancado-03.json'),
+}
+function rodadasDe(arquivo: string): ReadonlyMap<string, number> {
+  const manifesto = ActivityManifestSchema.parse(
+    JSON.parse(
+      readFileSync(aqui(`../../bibliotecas/matematica-olimpica/importacao/${arquivo}`), 'utf8'),
+    ),
+  )
+  if (manifesto.kind !== 'library') throw new Error(`${arquivo}: não é uma biblioteca.`)
+  return new Map(manifesto.activities.map((a) => [a.key, a.content.variants[0]?.steps.length ?? 0]))
+}
+
+const NIVEL_NA_CHAVE = { basico: 'basic', intermediario: 'intermediate', avancado: 'advanced' }
+/** O jogo e a rodada que treinam a questão, como nas outras faixas: `caso` é "chave#rodada". */
+const treinoDe = ({ treino }: QuestaoDaProva): TreinoDaQuestao => ({
+  nivel: treino.nivel,
+  jogo: treino.jogo,
+  caso: `mo.explorador.jogo.${NIVEL_NA_CHAVE[treino.nivel]}.${nn(treino.jogo)}#${treino.rodada}`,
+})
 const palavras = (s: string) => s.split(/\s+/).filter(Boolean).length
 
 /** O padrão do canvas, conferido em cada questão. */
@@ -64,6 +92,9 @@ function conferir(prova: ProvaDoExplorador): string[] {
     contagem[q.certa] = (contagem[q.certa] ?? 0) + 1
     if (palavras(q.enunciado) > 30) erros.push(`${onde}: enunciado com mais de 30 palavras.`)
     if (q.aula < 1 || q.aula > 32) erros.push(`${onde}: aula fora do curso (1–32).`)
+    const [chave = ''] = treinoDe(q).caso.split('#')
+    if (q.treino.rodada > (RODADAS[q.treino.nivel].get(chave) ?? 0))
+      erros.push(`${onde}: o jogo do treino não existe (${chave}, rodada ${q.treino.rodada}).`)
     const textos = q.alternativas.map(texto)
     if (new Set(textos).size !== 5) erros.push(`${onde}: alternativas repetidas.`)
     for (const k of [0, 1, 2, 3, 4] as const) {
@@ -142,7 +173,7 @@ function passo(prova: ProvaDoExplorador, q: QuestaoDaProva, i: number) {
     },
     learning: {
       skillKey: `explorador-aula-${nn(q.aula)}`,
-      problemFamilyKey: `simulado-explorador:${prova.arquivo}${q.pontos ? `:${q.pontos}pts` : ''}`,
+      problemFamilyKey: `simulado-explorador:${prova.arquivo}${trechoDoTreino(treinoDe(q))}${q.pontos ? `:${q.pontos}pts` : ''}`,
       purpose: 'assessment',
       domain: 'common',
       sourceItemId: `exam.mo.${prova.arquivo}.v2.${i + 1}`,
@@ -224,6 +255,7 @@ function privado(prova: ProvaDoExplorador) {
       numero: i + 1,
       tema: q.tema,
       aula: q.aula,
+      treino: treinoDe(q),
       prompt: q.enunciado,
       correctChoice: 'ABCDE'[q.certa],
       answer: texto(q.alternativas[q.certa]),

@@ -1,0 +1,281 @@
+/*
+ * A aula nas sete faixas: o alto, o pé, a resposta de cada verificação e o fim. As peças vêm de
+ * `@sistemazero/ui/kids`; aqui fica só o lugar de cada uma, com as medidas da régua (`--fx-*`).
+ *
+ * Fora de `@layer` de propósito: os ganchos `sz-lesson-*` do tema da aula (`creator-theme.css`)
+ * também estão fora, e uma regra em camada perderia para eles.
+ */
+
+/* ── O alto ── */
+.kz-aula-alto {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--fx-vao) * 0.6);
+  width: 100%;
+  color: var(--sz-ink);
+}
+.kz-aula-alto__nome {
+  display: flex;
+  flex: 0 1 auto;
+  flex-direction: column;
+  min-width: 0;
+  max-width: 34%;
+}
+.kz-aula-alto__nome:last-child {
+  max-width: none;
+}
+.kz-aula-alto .kz-numero {
+  color: var(--kz-quase-texto);
+  font-weight: 900;
+  font-size: var(--fx-texto);
+}
+.kz-aula-alto :is(.kz-botao, .kz-numero, .kz-estrelas) {
+  flex: none;
+}
+/* O fundo da aula é o cinza da trilha. */
+.kz-aula-alto .kz-progresso__trilho {
+  height: calc(var(--fx-ladrilho) * 0.45);
+  background: var(--sz-card);
+  box-shadow: inset 0 0 0 2px var(--sz-card-step);
+}
+@media (width < 40rem) {
+  .kz-aula-alto__nome {
+    display: none;
+  }
+}
+/* No tablet quem encolhe é o nome, que quebra em duas linhas: a barra continua dizendo quanto falta. */
+@media (width >= 40rem) {
+  .kz-aula-alto > :is(.kz-barra-partes, .kz-progresso) {
+    flex: 1 1 10rem;
+    min-width: 9rem;
+  }
+}
+
+/* ── O texto com markdown dentro das peças: a letra é a da peça ── */
+:is(.kz-balao__texto, .kz-quiz-porque) > .lesson-prose {
+  color: inherit;
+  font-size: inherit;
+  line-height: inherit;
+}
+/* A letra da peça já é 800: o negrito do `.lesson-prose` (700) sairia mais fino que o resto. */
+:is(.kz-balao__texto, .kz-quiz-porque) > .lesson-prose strong {
+  font-weight: 900;
+}
+:is(.kz-balao__texto, .kz-quiz-porque) > .lesson-prose :is(p, ul, ol) {
+  margin-block: 0.35em;
+}
+:is(.kz-balao__texto, .kz-quiz-porque) > .lesson-prose > :first-child:is(p, ul, ol, h1, h2, h3) {
+  margin-top: 0;
+}
+:is(.kz-balao__texto, .kz-quiz-porque) > .lesson-prose > :last-child:is(p, ul, ol, h1, h2, h3) {
+  margin-bottom: 0;
+}
+
+/* ── O rótulo dos blocos interativos ──
+   Eles saem do member-shell sem passar pelos blocos da aula, então a pílula chega por aqui. */
+[data-band] .sz-lesson-sections .sz-lesson-chip[data-chip] {
+  --unit: var(--kz-verde);
+  gap: 0.45em;
+  padding: 0.45em 1em;
+  font-weight: 900;
+  font-size: var(--fx-apoio);
+  line-height: 1.1;
+  letter-spacing: 0.02em;
+}
+[data-band] .sz-lesson-sections .sz-lesson-chip[data-chip="book"] {
+  --unit: var(--kz-azul);
+}
+[data-band] .sz-lesson-sections .sz-lesson-chip > svg {
+  width: 1.35em;
+  height: 1.35em;
+}
+
+/* ── O pé ── */
+.sz-lesson-sections .sz-lesson-nav-immersive:has(.kz-botao) {
+  border-top: 2px solid var(--sz-line);
+  padding: calc(var(--fx-vao) * 0.4) max(1rem, calc(var(--fx-vao) * 0.8));
+}
+/* O caminho divide a linha com os botões. A frase quebra dentro dela; os desenhos não encolhem: sem
+   lugar para eles, os botões de seguir descem. */
+.sz-lesson-nav-inner:has(.kz-botao) > div:first-child:has(.kz-falta) {
+  flex: 1 1 20rem;
+}
+@media (width >= 40rem) {
+  .sz-lesson-nav-inner:has(.kz-botao) > div:first-child:has(.kz-falta) {
+    min-width: min-content;
+  }
+}
+@media (width < 40rem) {
+  .sz-lesson-nav-inner:has(.kz-botao) .sz-lesson-nav-prev:disabled {
+    display: none;
+  }
+  /* Sem o aviso no meio, os três botões cabem numa linha: a "Próxima parte" quebra em duas. */
+  .sz-lesson-nav-inner:has(.kz-botao):not(:has(.kz-falta, .sz-lesson-live-wait)) {
+    flex-wrap: nowrap;
+  }
+  .sz-lesson-nav-inner:has(.kz-botao):not(:has(.kz-falta, .sz-lesson-live-wait)) > div:first-child {
+    flex: none;
+  }
+  .sz-lesson-nav-inner:has(.kz-botao) > div:last-child {
+    min-width: 0;
+  }
+}
+
+/* ── A resposta da verificação, no lugar do pé ── */
+.kz-aula-resposta {
+  position: fixed;
+  inset-inline: 0;
+  bottom: var(--sz-lesson-tabs-height, calc(3.5rem + env(safe-area-inset-bottom)));
+  z-index: 45;
+  display: grid;
+  min-height: var(--sz-lesson-nav-height, 0);
+  outline: none;
+}
+.kz-aula-resposta > .kz-resposta {
+  padding-inline: max(1rem, calc(var(--fx-vao) * 0.8));
+  border-radius: 0;
+}
+body:has(.kz-aula-resposta) .sz-lesson-nav-immersive {
+  visibility: hidden;
+}
+@media (width >= 48rem) {
+  .kz-aula-resposta {
+    bottom: 0;
+  }
+  .kids-shell-row:has(aside.kids-menu:not([aria-hidden="true"])) .kz-aula-resposta {
+    left: var(--kids-menu-width);
+  }
+}
+@media (width >= 64rem) {
+  .kids-aula:has(#kids-lesson-outline:not([aria-hidden="true"])) .kz-aula-resposta {
+    right: var(--lesson-outline-width);
+  }
+}
+
+/* ── A lista de aulas ──
+   A coluna, a alça e o rodapé leem a MESMA largura (`--lesson-outline-width`). */
+.kids-shell-row:has(#kids-lesson-outline) {
+  --lesson-outline-width: min(23.75rem, 92vw);
+}
+@media (width >= 64rem) {
+  .kids-shell-row:has(:is([data-band="faisca"], [data-band="explorador"]) #kids-lesson-outline) {
+    --lesson-outline-width: 26.25rem;
+  }
+}
+.kz-lista-de-aulas {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: calc(var(--fx-vao) * 0.7);
+  min-height: 0;
+  padding: calc(var(--fx-vao) * 0.8);
+  overflow-y: auto;
+  color: var(--sz-ink);
+  font-weight: 800;
+  font-size: var(--fx-texto);
+}
+.kz-lista-de-aulas__alto,
+.kz-lista-de-aulas li {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+}
+.kz-lista-de-aulas :is(h2, h3) {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.kz-lista-de-aulas nav {
+  display: grid;
+  gap: calc(var(--fx-vao) * 0.8);
+}
+.kz-lista-de-aulas ol {
+  display: grid;
+  gap: 0.4em;
+  margin: 0.6em 0 0;
+  padding: 0;
+  list-style: none;
+}
+.kz-lista-de-aulas li > :is(a, div) {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 0.7em;
+  min-width: 0;
+  min-height: calc(var(--fx-toque) + 6px);
+  padding: 0.4em 0.6em;
+  border-radius: var(--fx-raio);
+  color: inherit;
+  line-height: 1.25;
+  text-decoration: none;
+}
+.kz-lista-de-aulas li > a:hover {
+  background: var(--sz-ground);
+}
+.kz-lista-de-aulas li > a[aria-current] {
+  background: var(--kz-acao-suave);
+  box-shadow: inset 0 0 0 3px var(--sz-action);
+}
+.kz-lista-de-aulas li > a:focus-visible {
+  outline: 3px solid var(--sz-ink);
+  outline-offset: 2px;
+}
+.kz-lista-de-aulas :is(.kz-nome, .kz-apoio) {
+  display: block;
+  overflow-wrap: anywhere;
+}
+
+/* ── O fim ── */
+.kz-fim[data-band="faisca"] {
+  background: var(--sz-card);
+}
+.kz-fim__alto {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--fx-vao) * 0.7);
+  text-align: start;
+}
+.kz-fim__alto > .kz-figura {
+  --kz-vezes: 1.4;
+}
+.kz-fim[data-band="faisca"] .kz-fim__alto {
+  display: grid;
+  grid-template-columns: auto auto;
+  row-gap: calc(var(--fx-vao) * 0.5);
+}
+.kz-fim[data-band="faisca"] .kz-fim__alto > .kz-figura {
+  grid-column: 1 / -1;
+  justify-self: center;
+}
+.kz-fim[data-band="faisca"] .kz-titulo {
+  color: var(--kz-quase-texto);
+}
+.kz-fim[data-band="faisca"] .kz-feitos {
+  max-width: 40rem;
+}
+.kz-fim__mural.kz-nota {
+  width: 100%;
+  background: var(--kz-quase-suave);
+  color: var(--kz-quase-texto);
+}
+.kz-fim__mural > .kz-nota__texto {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(var(--fx-vao) * 0.5);
+}
+.kz-conte {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--fx-vao) * 0.55);
+  width: 100%;
+}
+@media (width < 40rem) {
+  .kz-fim__alto,
+  .kz-fim[data-band="faisca"] .kz-fim__alto {
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+  }
+}

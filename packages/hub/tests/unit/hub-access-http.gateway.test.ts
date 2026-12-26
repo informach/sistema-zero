@@ -352,7 +352,7 @@ test('pacote abre apenas os espaços pessoais e mantém a faixa e a chave dos pa
         accessConfig: { ...space.accessConfig, communities: ['clube-dos-criadores'] },
       }
       expect(await service.canAccessSpace(actor, space)).toBe(true)
-      expect(await service.canInteractSpace(actor, space)).toBe(band !== 'faisca')
+      expect(await service.canInteractSpace(actor, space)).toBe(true)
       expect(
         (await service.accountCommunityAccess(actor, [space.slug], space)).familyCommunity,
       ).toBe(true)

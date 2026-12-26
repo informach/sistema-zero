@@ -209,7 +209,7 @@ async function rotaDoSimulado(
       op === undefined
         ? await tentativa.api.get(id)
         : op === 'interactions'
-          ? await tentativa.api.interact(id, RecordActivityInteractionCommandSchema.parse(body))
+          ? await tentativa.interactions(id, body)
           : op === 'complete'
             ? await tentativa.api.complete(id, body.expectedVersion)
             : op === 'pause'

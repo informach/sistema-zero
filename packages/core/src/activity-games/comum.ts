@@ -21,6 +21,10 @@ export const FAISCA_HOUSE_ITEMS = [
   'gato',
   'cachorro',
   'coelho',
+  'debinha',
+  'dede',
+  'zappy',
+  // Só em publicações antigas: o conteúdo novo usa a família.
   'ana',
   'bia',
   'caio',
@@ -66,6 +70,7 @@ export const ANO_FIGURAS = [
   'uva',
   'laranja',
   'bolinha',
+  'moeda',
   'flor',
   'lapis',
   'meia',
@@ -84,6 +89,16 @@ export const ANO_FIGURAS = [
   'letra-a',
   'letra-f',
   'letra-f-espelhada',
+  'carrinho',
+  'roda',
+  'cadeira',
+  'cadeira-quebrada',
+  'pacote-lapis',
+  'camisa-azul',
+  'camisa-verde',
+  'camisa-vermelha',
+  'camisa-amarela',
+  'espelho',
 ] as const
 export type AnoFigura = (typeof ANO_FIGURAS)[number]
 
@@ -101,12 +116,12 @@ export const paperMark = z
   .strictObject({ shape: z.enum(FAISCA_PAPER_SHAPES), x: int(0, 7), y: int(0, 4) })
   .readonly()
 const cardOption = z.discriminatedUnion('kind', [
-  /** Educação financeira: uma compra do planejamento (uma ou duas peças). */
+  /** Educação financeira: uma compra do planejamento (de uma a três peças). */
   z
     .strictObject({
       kind: z.literal('compra'),
       label: shortText,
-      pieces: z.array(pecaDoPlano).min(1).max(2).readonly(),
+      pieces: z.array(pecaDoPlano).min(1).max(3).readonly(),
     })
     .readonly(),
   /**
@@ -170,12 +185,14 @@ const cardOption = z.discriminatedUnion('kind', [
 ])
 export type FaiscaCardOption = z.infer<typeof cardOption>
 /**
- * Cartão de desafio: a figura é o próprio brinquedo da rodada, parado; as 5 alternativas ficam aqui
+ * Cartão de desafio: a figura é o próprio brinquedo da rodada, parado; as alternativas ficam aqui
  * e a certa fica na solução privada. “Testar no brinquedo” abre a mesma configuração e vira apoio.
+ * São cinco, como na prova. Na Faísca podem ser três (`cartaoIssue`): quem ainda não lê precisa
+ * guardar de cabeça o que ouviu.
  */
 export const card = z
   .strictObject({
-    options: z.array(cardOption).length(5).refine(unique).readonly(),
+    options: z.array(cardOption).min(3).max(5).refine(unique).readonly(),
     /** O que o Zappy diz quando a criança abre o brinquedo. */
     toyPrompt: shortText,
   })
@@ -186,6 +203,12 @@ export type FaiscaCard = z.infer<typeof card>
 export const cardSolution = z
   .strictObject({
     answer: int(0, 4),
-    reasons: z.array(z.string().trim().max(300)).length(5).readonly(),
+    reasons: z.array(z.string().trim().max(300)).min(3).max(5).readonly(),
   })
   .readonly()
+
+/** Quantas alternativas o cartão tem: cinco em todas as faixas; na Faísca, também três. */
+export function cartaoIssue(total: number, faisca: boolean): string | null {
+  if (total === 5 || (faisca && total === 3)) return null
+  return faisca ? 'O cartão tem três ou cinco alternativas.' : 'O cartão tem cinco alternativas.'
+}

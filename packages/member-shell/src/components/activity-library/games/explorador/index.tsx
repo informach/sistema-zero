@@ -40,6 +40,7 @@ import { M5_FIGURAS, M5_JOGOS } from './m5-jogos'
 import { N1_FIGURAS, N1_JOGOS } from './n1-jogos'
 import { N2_FIGURAS, N2_JOGOS } from './n2-jogos'
 import { N3_FIGURAS, N3_JOGOS } from './n3-jogos'
+import { Pergunta } from './pergunta'
 import { Q1_FIGURAS, Q1_JOGOS } from './q1-jogos'
 import { Q2_FIGURAS, Q2_JOGOS } from './q2-jogos'
 import type { ExploradorFiguras, ExploradorJogos } from './tipos'
@@ -98,6 +99,7 @@ const JOGOS: ExploradorJogos = {
   aula_financas: AulaFinancas,
   aula_exp_financas: AulaExpFinancas,
   aula_exp_ano: AulaExpAno,
+  pergunta: Pergunta,
   aula_ct_financas: AulaCtFinancas,
   ...A2_JOGOS,
   ...A3_JOGOS,

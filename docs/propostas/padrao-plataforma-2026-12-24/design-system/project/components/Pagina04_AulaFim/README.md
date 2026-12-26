@@ -15,7 +15,7 @@ Mostrar o que foi feito e por onde seguir.
 | Faixa | O que muda |
 | --- | --- |
 | Faísca | Três estrelas, uma frase e um botão. |
-| Explorador | XP, moedas e previsão. “Conte o que você mudou”, com respostas de tocar, falar ou desenhar. |
+| Explorador | XP, moedas e previsão. “Conte o que você mudou”, com respostas de tocar, escrever, falar ou desenhar. |
 | Construtor | Entram os casos testados e os dias seguidos. A resposta é escrita ou falada. |
 | Inventor | “Investigação concluída!”, com testes e hipóteses. A resposta separa o que sabe, supõe e vai verificar. |
 | Arquiteto | Vira cartão, com a liga e “O que você fez”. A pergunta do fim sai. |

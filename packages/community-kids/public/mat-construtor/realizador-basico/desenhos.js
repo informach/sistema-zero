@@ -49,8 +49,6 @@ function matches(cells, target) {
   return false
 }
 function workshop(j) {
-  tip =
-    'Observe as duas camadas. A peça 3 ocupa cinco posições. Gire a base e compare as duas vistas antes de encaixar as demais.'
   if (!j)
     return panel(
       'Previsão · três peças',
@@ -127,7 +125,6 @@ function workshop(j) {
   )
 }
 function compareBlocks() {
-  tip = 'Mude a profundidade e observe de frente. Depois, confira de cima.'
   const v = S.face || 0,
     u = S.u || 1
   return panel(
@@ -261,14 +258,14 @@ function enhance() {
         .join('') +
       '</div>',
   )
-  if (openQ() && !win && !review)
+  if (openQ() && !win && !review && !itemAtual())
     get('answer').insertAdjacentHTML(
       'beforeend',
       '<button class="oral" onclick="oralExplain()">Expliquei em voz alta</button>',
     )
   const input = get('num')
   if (input) {
-    const frac = /fração|chance|probabilidade|litro|metros|razão/i.test(D.q)
+    const frac = !openQ() && /fração|chance|probabilidade|litro|metros|razão/i.test(D.q)
     input.placeholder = frac ? 'Número ou fração' : 'Digite sua resposta'
     input.inputMode = 'text'
   }
@@ -316,9 +313,17 @@ const fmt = (x) => Number(x.toFixed(3)).toLocaleString('pt-BR'),
   gold = '#ffbc28',
   teal = '#138875'
 function sample() {
-  const oral = ans === 'Expliquei em voz alta'
+  const oral = ans === 'Expliquei em voz alta',
+    modelo =
+      '<details class="example" open><summary>Uma resposta possível</summary><p>' +
+      esc(D.e) +
+      '</p></details>'
+  if (!String(ans).trim())
+    return '<div class="self">' + modelo + flex(btn('Escrever a minha', 'backToIdea()')) + '</div>'
   return (
-    '<div class="self"><b>O que já expliquei?</b>' +
+    '<div class="self">' +
+    modelo +
+    '<b>O que a sua explicação já diz?</b><small>Marque só o que você escreveu ou falou.</small>' +
     stepCriteria()
       .map(
         (t, i) =>
@@ -333,15 +338,11 @@ function sample() {
           '</span></label>',
       )
       .join('') +
-    '<details class="example"><summary>Ver uma resposta possível</summary><p>' +
-    esc(D.e) +
-    '</p></details>' +
     (S.firstTry && S.firstTry !== String(ans) && S.firstTry !== 'Expliquei em voz alta'
       ? '<details class="example"><summary>Comparar com minha primeira ideia</summary><p>' +
         esc(S.firstTry) +
         '</p></details>'
       : '') +
-    '' +
     flex(btn(oral ? 'Explicar de novo' : 'Editar minha ideia', 'backToIdea()')) +
     '</div>'
   )
@@ -459,8 +460,8 @@ function fitControls() {
     ) +
     (model
       ? spots.length
-        ? 'O tracejado indica o encaixe. Toque nas células para editar a peça.'
-        : 'Sem espaço nessa posição. Tente outra orientação.'
+        ? 'O tracejado mostra onde a peça entra. Toque nas casas para pôr ou tirar um cubinho.'
+        : 'Assim a peça não cabe. Gire ou tombe de novo.'
       : '')
   )
 }
@@ -578,33 +579,34 @@ const chip = (s, c = 'var(--paper)') =>
 const num = (k, l, v, m = 0, M = 1000, inc = 1) => field(k, l, v, m, M, inc)
 const swapView = (a, b) => toggleRow('view', [a, b], S.view || 0)
 function resetTest() {
-  if (!win && (S.touched || String(ans).trim())) {
+  if (!win && (S.touched || S.feitas || String(ans).trim())) {
     book.notes[game] ??= {}
     book.notes[game].backup = structuredClone({ id, S, ans, review })
     enter(id, true)
     msg('Etapa reiniciada. Abra o diário para recuperar a tentativa anterior.')
   } else enter(id, true)
 }
+// Lê sempre a pergunta, a parte de agora, as alternativas e o recado que estiver na tela.
 function readQuestion(one) {
-  const board = get('board')
-  const labs = speakBoard()
   const spoken = [
     D.q,
-    labs,
+    get('instruction').innerText.replaceAll('✓', ''),
+    win ? '' : ((!review && itemAtual()?.o) || options).join('. '),
     get('feedback').textContent,
-    one || win ? '' : get('instruction').innerText,
-    one ? '' : options.join('. '),
+    one || (win && !showDraft) ? '' : speakBoard(),
     review ? stepCriteria().join('. ') : '',
     review && get('answer').querySelector('details.example[open]') ? D.e : '',
   ]
     .filter(Boolean)
     .join('. ')
+    .replace(/([.?!…])\.(?= |$)/g, '$1')
   say(
     spoken
       .replaceAll('×', ' vezes ')
       .replaceAll('÷', ' dividido por ')
       .replaceAll('−', ' menos ')
       .replaceAll('²', ' ao quadrado ')
+      .replaceAll('³', ' ao cubo ')
       .replaceAll('π', ' pi ')
       .replaceAll('=', ' igual a '),
   )
@@ -690,13 +692,13 @@ function addLiveTools() {
 function stepCriteria() {
   if (D.i === 91)
     return [
-      'Comparei um total par e um ímpar antes e depois da retirada.',
-      'Expliquei por que retirar um par preserva o resto na divisão por dois.',
+      'Comparei uma quantidade par e uma ímpar, antes e depois.',
+      'Expliquei que sai um par inteiro.',
     ]
   if (D.i === 92)
     return [
-      'Usei a regra a partir do formato do cartão.',
-      'Distingui a regra original da afirmação inversa.',
+      'Disse que a regra vale para todos os triangulares.',
+      'Disse que este cartão é um deles.',
     ]
   return D.rubric.length
     ? D.rubric
@@ -713,25 +715,19 @@ function traceDisplay(r) {
 function normalizedAnswer() {
   return String(ans).trim().replaceAll('−', '-')
 }
-function clue() {
-  if (tip) return tip
-
-  return D.hint?.startsWith('Represente as quantidades') ? prompts[game] : D.hint || prompts[game]
-}
+// As duas dicas na ordem. A que já apareceu num recado de erro não volta primeiro.
 function learnHint() {
   book.aid ??= {}
   book.aid[id] = true
-  save()
-  let a = firstHint() || clue(),
-    b = nextHint() || D.hint || prompts[game]
-  if (b === a || b.startsWith('Teste um caso pequeno')) b = prompts[game]
-  msg(get('feedback').textContent === a ? b : a)
+  const [a, b] = guidance()
+  msg(anotar(dito(a) && !get('feedback').textContent.includes(b) ? b : a))
 }
 
 function finishStage() {
   const { i, j } = D
   const active = get('board')
-  if (!win && !review && openQ()) get('written').placeholder = 'Minha ideia e como testei…'
+  if (!win && !review && openQ() && !itemAtual())
+    get('written').placeholder = 'Minha ideia e como testei…'
   for (const b of active.querySelectorAll('button')) {
     if (b.classList.contains('on')) b.setAttribute('aria-pressed', 'true')
     if (b.closest('.lattice') && b.textContent === '·')
@@ -864,7 +860,7 @@ function mobileCheck() {
   const jump =
     !win &&
     !review &&
-    !String(ans).trim() &&
+    !String((itemAtual() ? S.item : ans) ?? '').trim() &&
     a.children.length &&
     r.top + Math.min(r.height, 55) > sr.bottom + 2 &&
     stage.scrollTop + stage.clientHeight < stage.scrollHeight - 3
@@ -876,45 +872,25 @@ function mobileCheck() {
         : 'Continuar →'
       : review
         ? 'Revisei'
-        : openQ()
+        : openQ() && !itemAtual()
           ? 'Comparar'
           : 'Conferir'
   c.classList.toggle('jumpTo', !!jump)
   if (c.textContent !== label) c.textContent = label
   c.setAttribute('aria-label', jump ? 'Ir para a resposta' : label.replace(' →', ''))
 }
+// A pergunta fica na primeira linha do começo ao fim, e o recado entra embaixo dela. Se os dois não
+// couberem, o balão rola até o recado, e “Ler tudo” abre os dois.
 function updateSpeech() {
-  const s = get('speech'),
-    f = get('feedback'),
-    n = get('normal')
+  const s = get('speech')
   s.classList.remove('trim')
   get('expandQ').hidden = true
-  n.textContent = D.q
-  const short = ''
-  const long = s.scrollHeight > s.clientHeight + 3
-  if (long) {
-    if (f.hidden) {
-      const split = D.q.split('\n\n')
-      if (short) n.textContent = short
-    } else n.textContent = ''
-  }
-  get('expandQ').hidden = !long
-  if (long) {
+  get('normal').textContent = D.q
+  if (s.scrollHeight > s.clientHeight + 3) {
+    get('expandQ').hidden = false
     s.classList.add('trim')
-    s.scrollTop = 0
-    if (f.hidden && s.scrollHeight > s.clientHeight + 3) {
-      let words = n.textContent.split(' '),
-        l = 0,
-        h = words.length
-      while (l < h) {
-        const m = Math.ceil((h + l) / 2)
-        n.textContent = words.slice(0, m).join(' ') + '…'
-        if (s.scrollHeight > s.clientHeight + 2) h = m - 1
-        else l = m
-      }
-      n.textContent = words.slice(0, l).join(' ') + '…'
-    }
-  } else s.scrollTop = 0
+  }
+  s.scrollTop = get('feedback').hidden ? 0 : s.scrollHeight
 }
 function fullQuestion() {
   const f = get('feedback')
@@ -943,3 +919,480 @@ window.addEventListener('resize', () => {
     mobileCheck()
   }
 })
+// Quadros dos casos novos: cada caso diz em `n.p` qual quadro usa, o título e os números dele.
+// O quadro ajuda a fazer a conta. O valor pedido fica com “?” até a etapa ser conferida (S.fim).
+const qNum = (x, casas = 4) =>
+    Number(x).toLocaleString('pt-BR', { maximumFractionDigits: casas }).replace('-', '−'),
+  qCores = ['#147eaa', '#138875', '#c3376d', '#b97700', '#8fa3c4'],
+  qNota = (t) => '<div class="meterText">' + t + '</div>',
+  qDiz = (n, ...v) => (n == null ? '' : qNota(typeof n === 'function' ? n(...v) : n)),
+  qLinhas = (a) => qNota(a.filter(Boolean).join('<br>')),
+  qCaixa = (x, y, w, h, c = qCores[0], f = 1) =>
+    '<rect x="' +
+    x +
+    '" y="' +
+    y +
+    '" width="' +
+    w +
+    '" height="' +
+    h +
+    '" rx="3" fill="' +
+    c +
+    '" fill-opacity="' +
+    f +
+    '"/>',
+  qPonto = (x, y, r = 6, c = qCores[2]) =>
+    '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="' + c + '"/>',
+  qRoda = (x, y, r, c = qCores[0]) =>
+    '<circle cx="' +
+    x +
+    '" cy="' +
+    y +
+    '" r="' +
+    r +
+    '" fill="' +
+    c +
+    '" fill-opacity=".16" stroke="' +
+    c +
+    '" stroke-width="3"/>',
+  qForma = (p, c = qCores[0]) =>
+    '<polygon points="' +
+    p +
+    '" fill="' +
+    c +
+    '" fill-opacity=".16" stroke="' +
+    c +
+    '" stroke-width="3" stroke-linejoin="round"/>',
+  qTexto = (x, y, t, lado = 'middle') =>
+    '<text x="' + x + '" y="' + y + '" text-anchor="' + lado + '">' + t + '</text>',
+  // Bolinha clara com um número dentro.
+  qBola = (x, y, t, c, r) =>
+    '<circle cx="' +
+    x +
+    '" cy="' +
+    y +
+    '" r="' +
+    r +
+    '" fill="#fff" stroke="' +
+    c +
+    '" stroke-width="3"/>' +
+    qTexto(x, y + 5, t),
+  // O que a pessoa digitou sem o ponto de milhar aparece com ele: 10000 vira 10.000.
+  qMilhar = (t) => String(t ?? '').replace(/^\d{4,}$/, (n) => qNum(n)),
+  qResposta = () => (S.fim ? esc(qMilhar(ans)) : '?'),
+  // Numa pergunta em partes, o valor do item k só aparece depois de respondido.
+  qItem = (k, x) => (openQ() && !win && !review && (S.feitas || 0) <= k ? '?' : x)
+// Botões de menos e mais, com um salto maior quando a faixa de valores é comprida.
+function qPasso(o, v) {
+  const d = o.d ?? 1,
+    vai = (x) => 'edit({x:' + Number(Math.min(o.z, Math.max(o.a, x)).toFixed(6)) + '})',
+    bot = (s, x, l) => btn(s, vai(x), false, (x < v ? v <= o.a : v >= o.z) ? 'disabled ' + l : l),
+    nome = o.l + '"'
+  return flex(
+    (o.g
+      ? bot('− ' + qNum(o.g), v - o.g, 'aria-label="Diminuir ' + qNum(o.g) + ' em ' + nome)
+      : '') +
+      bot('−', v - d, 'aria-label="Diminuir ' + nome) +
+      '<b>' +
+      o.l +
+      ' ' +
+      (o.w ? o.w(v) : qNum(v)) +
+      '</b>' +
+      bot('+', v + d, 'aria-label="Aumentar ' + nome) +
+      (o.g
+        ? bot('+ ' + qNum(o.g), v + o.g, 'aria-label="Aumentar ' + qNum(o.g) + ' em ' + nome)
+        : ''),
+  )
+}
+function qBarras(valores, nomes, o = {}) {
+  const alto = o.t ?? Math.max(1, ...valores),
+    larg = 336 / valores.length,
+    Y = (v) => 150 - (v / alto) * 122
+  let risco = ''
+  if (o.e)
+    for (let v = 0; v <= alto + 1e-9; v += o.e)
+      risco += line(44, Y(v), 390, Y(v), '#d3dced', 1.5) + qTexto(38, Y(v) + 5, qNum(v), 'end')
+  return svg(
+    risco +
+      line(44, 150, 390, 150, '#8fa3c4', 2) +
+      valores
+        .map((v, k) => {
+          const x = 50 + larg * (k + 0.5),
+            some = v == null
+          return (
+            (some
+              ? ''
+              : qCaixa(
+                  x - larg * 0.32,
+                  Y(v),
+                  larg * 0.64,
+                  150 - Y(v),
+                  qCores[o.c?.[k] ?? 0],
+                  0.85,
+                )) +
+            (o.e && !some
+              ? ''
+              : o.m != null && !some
+                ? qTexto(x, 143, qNum(v)).replace('<text', '<text style="fill:#fff"')
+                : qTexto(x, some ? 140 : Y(v) - 7, some ? qResposta() : qNum(v))) +
+            qTexto(x, 173, nomes[k])
+          )
+        })
+        .join('') +
+      (o.m == null
+        ? ''
+        : line(44, Y(o.m), 390, Y(o.m), qCores[2], 4) + qTexto(38, Y(o.m) + 5, qNum(o.m), 'end')),
+  )
+}
+const quadros = {
+  // Escolher um valor e ver a conta com ele.
+  teste(o) {
+    const v = S.x ?? o.i ?? o.a
+    return [(o.v?.(v) ?? '') + big(o.f(v)) + qDiz(o.n, v), qPasso(o, v)]
+  },
+  // Linhas que se abrem uma a uma. O resultado da última linha aberta só aparece ao abrir a seguinte.
+  tabela(o) {
+    const total = o.l.length,
+      abertas = S.fim ? total : Math.min(total, S.k ?? o.i ?? 1),
+      alto = Math.min(30, 160 / (total + 1)),
+      larg = o.c.map(
+        (c, j) =>
+          Math.max(
+            c.length,
+            ...o.l.map((r) => (typeof r[j] === 'function' ? 5 : String(r[j]).length)),
+          ) + 2,
+      ),
+      soma = larg.reduce((a, b) => a + b, 0),
+      meio = (j) => (400 * (larg.slice(0, j).reduce((a, b) => a + b, 0) + larg[j] / 2)) / soma,
+      linha = (r, k, valores) =>
+        qCaixa(4, 8 + alto * k, 392, alto - 3, qCores[4], k ? 0.18 : 0.42) +
+        valores.map((x, j) => qTexto(meio(j), 8 + alto * k + alto / 2 + 4, x)).join('')
+    return [
+      svg(
+        linha(o.c, 0, o.c) +
+          o.l
+            .slice(0, abertas)
+            .map((r, k) =>
+              linha(
+                r,
+                k + 1,
+                r.map((x, j) =>
+                  typeof x === 'function'
+                    ? x()
+                    : x === '?'
+                      ? qResposta()
+                      : !o.s && j === r.length - 1 && k === abertas - 1 && k < total - 1
+                        ? '?'
+                        : x,
+                ),
+              ),
+            )
+            .join(''),
+      ) + qDiz(o.n),
+      total > (o.i ?? 1)
+        ? flex(
+            btn(
+              o.b ?? 'Abrir a próxima linha',
+              'edit({k:' + (abertas + 1) + '})',
+              false,
+              abertas >= total ? 'disabled' : '',
+            ) +
+              btn(
+                'Voltar ao começo',
+                'edit({k:' + (o.i ?? 1) + '})',
+                false,
+                abertas === (o.i ?? 1) ? 'disabled' : '',
+              ),
+          )
+        : '',
+    ]
+  },
+  // Barras. Com `e`, a pessoa lê o valor na escala. Com `m`, ela sobe e desce uma linha para nivelar.
+  colunas(o) {
+    const v = S.x ?? o.i,
+      nivel = o.m ? v : null,
+      sobra = (s) => o.v.reduce((a, x) => a + Math.max(0, s * (x - v)), 0)
+    return [
+      qBarras(o.v, o.l, { e: o.e, t: o.t, c: o.c, m: nivel }) +
+        (o.m
+          ? qNota(
+              'Acima da linha: ' +
+                qNum(sobra(1)) +
+                ' · Falta para chegar à linha: ' +
+                qNum(sobra(-1)),
+            )
+          : '') +
+        qDiz(o.n, v),
+      o.m ? qPasso({ l: 'Linha em', ...o.m }, v) : '',
+    ]
+  },
+  // Uma linha com marcas e um ponto que anda.
+  reta(o) {
+    const v = S.x ?? o.i,
+      X = (x) => 24 + (352 * (x - o.a)) / (o.z - o.a),
+      marcas = []
+    for (let x = o.a; x <= o.z + 1e-9; x += o.e) marcas.push(Number(x.toFixed(6)))
+    return [
+      svg(
+        line(14, 100, 386, 100, '#8fa3c4', 3) +
+          marcas
+            .map(
+              (x) =>
+                line(X(x), 92, X(x), 108, '#8fa3c4', 2) + qTexto(X(x), 130, o.w ? o.w(x) : qNum(x)),
+            )
+            .join('') +
+          (o.m || [])
+            .map(
+              ([x, t, c = 0], k) =>
+                qPonto(X(x), 100, 7, qCores[c]) + qTexto(X(x), k % 2 ? 160 : 74, t),
+            )
+            .join('') +
+          (v == null
+            ? ''
+            : qPonto(X(v), 100, 10, qCores[2]) +
+              (o.de == null ? '' : line(X(o.de), 100, X(v), 100, qCores[2], 6))),
+      ) + qDiz(o.n, v),
+      v == null ? '' : qPasso({ d: o.e, ...o }, v),
+    ]
+  },
+  // Curvas no plano, com um cursor que lê os valores.
+  grafico(o) {
+    const [a, z, ex] = o.x,
+      [b, t, ey] = o.y,
+      v = S.x ?? o.i,
+      // Número comprido no eixo de pé pede mais margem.
+      L = t < 10000 ? 48 : 62,
+      X = (x) => L + ((386 - L) * (x - a)) / (z - a),
+      Y = (y) => 158 - (140 * (y - b)) / (t - b),
+      dentro = (y) => y >= b - 1e-9 && y <= t + 1e-9
+    let risco = ''
+    for (let x = a; x <= z + 1e-9; x += ex)
+      risco += line(X(x), 18, X(x), 158, '#dfe6f2', 1) + qTexto(X(x), 177, qNum(x))
+    for (let y = b; y <= t + 1e-9; y += ey)
+      risco += line(L, Y(y), 386, Y(y), '#dfe6f2', 1) + qTexto(L - 6, Y(y) + 5, qNum(y), 'end')
+    if (a < 0 && z > 0) risco += line(X(0), 18, X(0), 158, '#8fa3c4', 2)
+    if (b < 0 && t > 0) risco += line(L, Y(0), 386, Y(0), '#8fa3c4', 2)
+    const curva = (f, c) => {
+      let d = ''
+      for (let k = 0, solta = true, antes = 0; k <= 240; k++) {
+        const x = a + ((z - a) * k) / 240,
+          y = f(x)
+        // Onde a regra muda de repente, a curva se parte em duas.
+        if (Math.abs(y - antes) > (t - b) / 10) solta = true
+        antes = y
+        if (!Number.isFinite(y) || !dentro(y)) solta = true
+        else {
+          d += (solta ? 'M' : 'L') + X(x).toFixed(1) + ' ' + Y(y).toFixed(1)
+          solta = false
+        }
+      }
+      return (
+        '<path d="' +
+        d +
+        '" fill="none" stroke="' +
+        c +
+        '" stroke-width="3.5" stroke-linejoin="round"/>'
+      )
+    }
+    return [
+      svg(
+        risco +
+          (o.p || []).map(([x, y]) => qPonto(X(x), Y(y), 5, qCores[4])).join('') +
+          (o.f || []).map(([f], k) => curva(f, qCores[k])).join('') +
+          (v == null
+            ? ''
+            : line(X(v), 18, X(v), 158, qCores[2], 1.5) +
+              (o.f || [])
+                .map(([f]) => (dentro(f(v)) ? qPonto(X(v), Y(f(v)), 6, qCores[2]) : ''))
+                .join('')),
+      ) +
+        (v == null || !o.f
+          ? ''
+          : qNota(
+              (o.lx ?? 'x') +
+                ' = ' +
+                qNum(v) +
+                o.f.map(([f, nome]) => ' · ' + (nome ?? 'y') + ' = ' + qNum(f(v), 2)).join(''),
+            )) +
+        qDiz(o.n, v),
+      v == null ? '' : qPasso({ l: o.lx ?? 'x', a, z, d: o.d ?? ex, g: o.g }, v),
+    ]
+  },
+  // Casos escritos um a um: a pessoa marca os que servem.
+  marcar(o) {
+    const marcas = S.fim ? o.g.flatMap((x, k) => (o.r(x, k) ? [k] : [])) : S.pa || []
+    return [
+      '<div class="flex">' +
+        o.g
+          .map((x, k) =>
+            btn(
+              x,
+              'qMarca(' + k + ')',
+              marcas.includes(k),
+              'aria-pressed="' + marcas.includes(k) + '"',
+            ),
+          )
+          .join('') +
+        '</div>' +
+        qNota((o.t ?? 'Marcados') + ': ' + marcas.length + (o.de ? ' de ' + o.g.length : '')),
+      flex(btn('Limpar', 'edit({pa:[]})', false, marcas.length ? '' : 'disabled')),
+    ]
+  },
+  // Uma faixa dividida em partes iguais.
+  partes(o) {
+    const k = S.x ?? o.i ?? 0,
+      larg = 372 / o.n
+    return [
+      svg(
+        range(o.n)
+          .map((j) =>
+            qCaixa(
+              14 + larg * j,
+              58,
+              larg - 4,
+              62,
+              j < k ? qCores[0] : qCores[4],
+              j < k ? 0.9 : 0.35,
+            ),
+          )
+          .join('') +
+          (o.t == null ? '' : qTexto(200, 36, 'A faixa inteira: ' + (o.w ? o.w(o.t) : qNum(o.t)))) +
+          (o.t == null || o.f ? '' : qTexto(200, 152, k + (k === 1 ? ' parte' : ' partes'))),
+      ) +
+        qNota(
+          o.f
+            ? o.f(k)
+            : k + ' de ' + o.n + ' partes: ' + (o.w ? o.w((k * o.t) / o.n) : qNum((k * o.t) / o.n)),
+        ),
+      qPasso({ l: 'Partes', a: 0, z: o.n }, k),
+    ]
+  },
+  // Pessoas ou peças em grupos. O botão apaga quem não interessa.
+  pontos(o) {
+    const k = S.k ?? 0,
+      por = o.c ?? 20,
+      total = o.g.reduce((a, [n]) => a + n, 0),
+      vao = Math.min(376 / por, 128 / Math.ceil(total / por)),
+      quem = o.g.flatMap(([n], j) => Array(n).fill(j)),
+      vale = (j) => !k || o.q[k - 1][1].includes(j)
+    return [
+      svg(
+        quem
+          .map((j, i) =>
+            qPonto(
+              200 + ((i % por) - (por - 1) / 2) * vao,
+              14 + (Math.floor(i / por) + 0.5) * vao,
+              vao * 0.38,
+              vale(j) ? qCores[j] : '#e4e9f2',
+            ),
+          )
+          .join('') +
+          o.g
+            .map(([, nome], j) => {
+              const x = 12 + (388 / o.g.length) * j
+              return qPonto(x + 4, 172, 6, qCores[j]) + qTexto(x + 15, 177, nome, 'start')
+            })
+            .join(''),
+      ) + qDiz(o.n),
+      o.q
+        ? flex([['Todos'], ...o.q].map(([t], j) => btn(t, 'edit({k:' + j + '})', j === k)).join(''))
+        : '',
+    ]
+  },
+  // Um desenho e as contas que se abrem uma de cada vez.
+  figura(o) {
+    const passos = o.p || [],
+      k = S.fim ? passos.length : (S.k ?? 0),
+      v = S.x ?? o.i
+    return [
+      (o.v ? svg(o.v(v, k)) : '') + qDiz(o.n, v) + (k ? qLinhas(passos.slice(0, k)) : ''),
+      (o.z == null ? '' : qPasso(o, v)) +
+        (o.b ? flex(o.b(v)) : '') +
+        (passos.length
+          ? flex(
+              btn(
+                k ? 'Mais um passo' : 'Começar a conta',
+                'edit({k:' + (k + 1) + '})',
+                false,
+                k >= passos.length ? 'disabled' : '',
+              ) + btn('Esconder', 'edit({k:0})', false, k ? '' : 'disabled'),
+            )
+          : ''),
+    ]
+  },
+  // Pôr os valores em ordem, tocando do menor para o maior.
+  ordem(o) {
+    const certa = range(o.v.length).sort((a, b) => o.v[a] - o.v[b]),
+      fila = S.fim ? certa : S.o || [],
+      vao = 380 / o.v.length
+    return [
+      svg(
+        range(o.v.length)
+          .map(
+            (k) =>
+              qCaixa(
+                12 + vao * k,
+                62,
+                vao - 6,
+                58,
+                fila[k] == null ? qCores[4] : qCores[0],
+                fila[k] == null ? 0.25 : 0.16,
+              ) +
+              qTexto(9 + vao * (k + 0.5), 97, fila[k] == null ? '·' : qNum(o.v[fila[k]])) +
+              qTexto(9 + vao * (k + 0.5), 146, k + 1 + 'º'),
+          )
+          .join(''),
+      ) +
+        qNota(
+          fila.length < o.v.length
+            ? 'Toque nos valores, do menor para o maior.'
+            : 'Todos os valores estão na fila.',
+        ),
+      flex(
+        o.v
+          .map((x, k) =>
+            btn(qNum(x), 'qFila(' + k + ')', fila.includes(k), fila.includes(k) ? 'disabled' : ''),
+          )
+          .join('') + btn('Recomeçar a fila', 'edit({o:[]})', false, fila.length ? '' : 'disabled'),
+      ),
+    ]
+  },
+}
+function qMarca(k) {
+  const pa = S.pa || []
+  edit({ pa: pa.includes(k) ? pa.filter((x) => x !== k) : [...pa, k] })
+}
+function qFila(k) {
+  const fila = S.o || [],
+    menor = Math.min(...D.n.p[2].v.filter((_, j) => !fila.includes(j)))
+  if (D.n.p[2].v[k] !== menor)
+    return msg('Ainda há um valor menor que ' + qNum(D.n.p[2].v[k]) + '.')
+  edit({ o: [...fila, k] })
+}
+function quadro() {
+  const [tipo, titulo, o] = D.n.p,
+    [dentro, controles] = quadros[tipo](o)
+  return panel(titulo, dentro, controles)
+}
+// O valor montado no quadro, quando ele mesmo pode ser a resposta.
+function valorDoQuadro() {
+  const o = D.n.p[2]
+  if (!o.u || !S.touched) return null
+  return D.n.p[0] === 'marcar' ? (S.pa || []).length : (S.x ?? null)
+}
+// O quadro resolvido, que aparece depois do acerto.
+function quadroResolvido() {
+  const o = D.n.p[2]
+  return {
+    fim: true,
+    x: o.fim
+      ? o.fim(ans)
+      : o.u
+        ? number(ans)
+        : typeof o.r === 'number'
+          ? o.r
+          : D.n.p[0] === 'partes'
+            ? o.n
+            : (S.x ?? o.i),
+  }
+}

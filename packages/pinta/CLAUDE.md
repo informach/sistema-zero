@@ -1,48 +1,48 @@
 # CLAUDE.md — @sistemazero/pinta
 
-## A galeria "Meus desenhos" da Faísca (19/12/2026)
+## A galeria "Meus desenhos" (25/12/2026)
 
-Canvas "Galeria do Pinta da Faísca (5–6 anos): proposta" (https://claude.ai/artifact/Sywifu1ChSZM3WeJjM9x1k);
-decisões dela: modelos com as figuras da Cena Viva, cenário nasce `meu-cenario`, "Tirar daqui"
-guarda 30 dias (o host, lote 2), nome novo só pelo Família. Só a Faísca muda.
-- **Onde:** com `bandVisual === 'faisca'` a `GalleryScreen` troca as três faixas pela
-  `gallery/faisca/FaiscaDrawingsGallery.tsx`, carregada SOB DEMANDA. Leitura, criação, nuvem, caixa
-  do responsável, avisos (`avisos`, formato novo e recuperação) e janelas (`dialogs`) seguem na
-  `GalleryScreen`; a galeria só desenha. O arranjo é o da galeria do Estúdio da Faísca (`.pin-fx-*`
-  no fim do `pinta.css`, sem camada e com `[data-pinta-theme]`), sobre as peças `fx-*` de
-  `@sistemazero/ui/faixa-faisca.css` (o playground passou a importar).
-- **Tela:** "Meus desenhos" com o Ouvir da página (nunca nome de desenho), o selo de guardar e os
-  Apoios (`FaiscaApoios`); o Zappy; "Continuar" (o mais novo); "Desenhar" (a janela personagem ou
-  cenário, `JanelaDesenhar`) e "Começar de um modelo"; ladrilhos 4:3, "Ver mais desenhos" depois
-  de 6. Saem busca, filtros, cartão lilás e as três ações à vista.
-- **Ladrilho:** a miniatura é o botão (`GalleryEntryThumb`, exportada do `AssetCard`), selo pelo
-  papel (`faiscaTipoDoDesenho`: personagem e cenário vetoriais; o resto "Outro desenho"), o nome
-  como a criança lê (`core/displayName.ts`: hífen vira espaço, acento só nas palavras da
-  plataforma) com o Ouvir da voz do APARELHO, segurar 550 ms diz o nome, "⋯" com "Fazer uma cópia"
-  (`gallery.duplicate`, o número vem do `uniqueName`) e "Tirar daqui" (some na hora, Desfazer por
-  6 s; ao vencer, ao abrir outro, ao fechar o aviso ou ao desmontar chama `onRemove`, que hoje é o
-  `gallery.remove`). Peças usadas por um mapa recusam antes (`drawingInUse`).
-- **Modelos** (`faisca/faiscaModelos.ts`, `FaiscaModelosDialog.tsx`): fantasminha e céu com sol do
-  catálogo + gato, sapo, peixe, estrela, praia e lagoa da Cena Viva, criados por
-  `gallery.createPrepared`. ⭐ As figuras são lidas NA HORA do `@sistemazero/core/cena-art`
-  (`templates/cenaViva.ts`, `svgParaFormas`): `circle`/`ellipse`/`rect`/`path` (M/L/H/V/C/Q/T/Z) e
-  `g` com scale/rotate/translate viram formas do Pinta, caminho só com M/L/C/Z absolutos; elemento
-  desconhecido LANÇA (o teste pega a arte nova). Personagem 128 com os dois desenhos do palco
-  (animação "mexer"), cenário 590 x 300 (o palco à metade). Ficam FORA do `PINTA_TEMPLATES`.
-- **Estados:** espera (`fx-espera` com o pincel), primeira vez ("Vamos fazer o seu primeiro
-  desenho?"), leitura que falha ("Seus desenhos não vieram agora…", "Tentar de novo", "Desenhar
-  mesmo assim"; nunca o vazio) e o desenho do responsável ("Chegou um desenho que um adulto mandou
-  para você.", com "Ver" no primeiro que chegou; o toast antigo segue nas outras faixas).
-- **Marcas do host (lote 2):** `PintaHostAdapter.drawingMarks?` (`PintaDrawingMarks`, o contrato do
-  Estúdio) e `state/drawingMarks.ts` (`usePintaDrawingMarks`): lido uma vez por galeria, depois da
-  primeira leitura; os tirados somem em TODA faixa (os nomes seguem em uso: `takenNames` sai de
-  `allAssets`), os vencidos neste aparelho são apagados pelo relógio do SERVIDOR (`checkedAt`; sem
-  ele, só esconde) e o nome novo é aplicado com `uniqueName`. Com o adaptador, o "Tirar daqui" grava
-  a marca em vez de apagar. Teste: o bloco "as marcas do host" de `faiscaGalleryUi.test.tsx`.
-- Frases em `faisca/faiscaGaleriaCopy.ts`, FORA do `COPY` (o player regional gerado não muda).
-- Testes: `gallery/faisca/faiscaGalleryUi.test.tsx`, `templates/cenaViva.test.ts`,
-  `core/displayName.test.ts`; ajustados `galleryHeaderUi`, `faiscaEditorUi` e
-  `pedagogicalPresentationUi` (o cenário nasce `meu-cenario`).
+Uma só nas sete faixas, com as peças do design system: `gallery/galeria-de-desenhos.tsx` monta a
+`Galeria` de `@sistemazero/ui/kids/galeria` (a mesma do Estúdio, do Molda e do Pensa). O que cada
+faixa mostra sai de `regrasDaGaleria('pinta', faixa)`; sem faixa (Família, Escola, playground) vale
+o Realizador. As galerias próprias da Faísca e do Explorador e os cartões e janelas antigos saíram.
+- `GalleryScreen.tsx` só liga: lê o acervo, as marcas do host e o pedido do jogo.
+- **Começar:** `comecar-um-desenho.tsx` são as perguntas (o jeito, o que é, o tamanho, os prontos) e
+  o nome; `o-que-desenhar.ts` tem os papéis e os tamanhos de cada faixa; `desenhos-prontos.ts`, os
+  modelos; `criar-um-desenho.tsx` grava e abre. Escolher um tamanho marca, sem avançar. O começo
+  vem com o Médio marcado. O número escrito à mão usa `CustomSizeFields`/`customSize.ts`; no
+  Explorador, `MaisEMenos`.
+- **Pedido do jogo** (`initialIntent`): no Explorador é uma tela (`desenho-para-o-jogo.tsx`); do
+  Construtor em diante, a janela de começar já vem com o papel e o jeito marcados.
+- **Arquivos:** `trazer-um-desenho.tsx` + `ler-arquivo.ts`, `trazer-um-mapa.tsx`,
+  `trazer-uma-foto.tsx` + `foto-em-desenho.ts` (só desce quando alguém traz uma foto; no Inventor
+  pergunta antes de onde ela veio e guarda em `credits`), `baixar-desenhos.ts` ("Baixar tudo" e a
+  seleção, `pack-pinta.zip`; o mapa leva as peças dele). O Construtor baixa; trazer é do Inventor em
+  diante; até o Explorador, nada de arquivo.
+- **Nome:** até o Explorador a criança escreve qualquer nome; `core/freeName.ts` deriva o do arquivo
+  e o projeto guarda `title?`, que entra na impressão digital do conteúdo (aba antiga recusa a chave
+  e pede para atualizar). Do Construtor em diante o nome é o do arquivo (`nomes.ts`).
+- **Miniatura:** `miniatura.tsx` (`FotoDoDesenho` nos cartões, `AssetThumb` para quem só quer o
+  desenho). Pinta só perto da área visível, com um observador por área que rola; a lista mostra 60
+  por vez do Construtor em diante.
+- **Marcas do host:** `PintaHostAdapter.drawingMarks?` (`PintaDrawingMarks`, o contrato do Estúdio)
+  e `state/drawingMarks.ts`. Os tirados somem em toda faixa e o nome deles segue em uso (`todos`);
+  os vencidos são apagados pelo relógio do SERVIDOR (`checkedAt`; sem ele, só esconde); o nome novo
+  entra com `uniqueName`. Sem as marcas, tirar apaga de vez, com pergunta antes.
+- **Recuperação:** `mudancas-guardadas.tsx` + `versoes-guardadas.ts`: a criança escolhe entre as
+  duas versões, com figura e data; o jovem baixa os arquivos ou pede ajuda pelos recados do host.
+- Leitura que falha com a lista vazia mostra o erro, nunca a primeira vez. O desenho que sumiu é
+  dito na galeria em todas as faixas. `openAsset` devolve uma promessa: até ela terminar a galeria
+  mostra a espera, e se não abriu ela volta a responder.
+- **Modelos da Faísca:** fantasminha e céu com sol do catálogo + gato, sapo, peixe, estrela, praia e
+  lagoa da Cena Viva, lidos NA HORA do `@sistemazero/core/cena-art` (`templates/cenaViva.ts`,
+  `svgParaFormas`: `circle`/`ellipse`/`rect`/`path` M/L/H/V/C/Q/T/Z e `g` com
+  scale/rotate/translate; elemento desconhecido LANÇA). Personagem 128 com os dois desenhos do
+  palco, cenário 590 x 300. Ficam FORA do `PINTA_TEMPLATES`.
+- As frases novas ficam FORA do `COPY` (o player regional gerado não muda).
+- Testes: `gallery/galeria-de-desenhos.test.tsx`, `gallery/trazer-uma-foto.test.tsx`,
+  `templates/cenaViva.test.ts`, `core/displayName.test.ts`; as telas em navegador, em
+  `community-kids/tests/galerias-de-verdade-browser.mjs`.
 
 
 ## A Faísca no celular (19/12/2026)
@@ -66,7 +66,7 @@ dedo que desenha sem rolar a tela; não há teste automático de layout.
 Decisão dela: a faixa de dicas que abria no editor mais atrapalhava. Saíram o `CoachMarks`, o
 teste dele e o `COPY.coach`; o editor abre direto. As provas que clicavam em "Entendi!" já tratavam
 a dica como opcional. As regras `[data-band]` do `pinta.css` leem `var(--fx-*, <Realizador>)`: o
-Família marca a raiz com a faixa sem o `faixa-tokens.css` do Kids.
+Família marca a raiz com a faixa sem o `regua.css` do Kids (`packages/ui/src/kids`).
 ## O Pinta do Visionário (18/12/2026)
 
 Plano: `~/.claude/plans/implemmente-a-proposta-transient-spindle.md` (§2, §5), prancha 3 do canvas
@@ -721,8 +721,7 @@ editor com `band="explorador"`). Pixel e mapa seguem no editor comum.
   as mostra com o Ouvir. "Pronto!" faz `flush()` e abre a festa (`Dialog`): a criação grande, a
   frase da festa, "Continuar" e "Meus desenhos" (o mesmo caminho do Voltar).
 - **Galeria da Faísca**: sem Trazer foto, Trazer de volta, Trazer mapa, Baixar tudo e Selecionar
-  (nem no erro de leitura). "Começar de um modelo" só mostra modelos vetoriais
-  (`templateStyle` → `TemplatePicker style`).
+  (nem no erro de leitura). "Começar de um modelo" só mostra modelos vetoriais.
 
 **Contrato novo** (`core/types.ts`, exportado no index):
 - `PintaHostAdapter.renderPlatformListen?({ textos, rotulo? })`: o Ouvir do host (voz do Zappy). Sem
@@ -818,7 +817,7 @@ apagado nem regravado. O Pinta da aula não tem oficina: persistência própria,
 
 ### Regiões e "Mundo gigante" (etapa 1, sem flag)
 
-- **Criar:** cartão "Mundo gigante" no passo de tamanho do `NewAssetDialog` (1024 × 768 peças;
+- **Criar:** cartão "Mundo gigante" no passo de tamanho de `comecar-um-desenho.tsx` (1024 × 768 peças;
   só ocupa espaço onde se pinta). Aparece quando o armazenamento é a oficina e não há pedido de arte
   de missão.
 - **Editar:** `RegionMapWorkspace.tsx` e a janela focal (`FocalEditorScreen`/`FocalRegionMapStage`).
@@ -1420,7 +1419,7 @@ discordam por construção. **No Estúdio a mesma técnica é segura** porque l�
 FIXA (`h-72` = 288px) e o reservado casa com ela — por isso a regra do `studio.css` FICA.
 
 ⭐ **Não se perdeu otimização:** o custo real é pintar o canvas da miniatura, e isso já é
-preguiçoso por `IntersectionObserver` (`useNearViewport` no `AssetCard`, `paint={near}`). O que o
+preguiçoso por `IntersectionObserver` (`useNearViewport` em `gallery/miniatura.tsx`). O que o
 `content-visibility` poupava a mais era o layout de meia dúzia de nós.
 
 > Sempre consulte o Context7 (docs atualizadas) antes de mexer em lib/framework, e use
@@ -1498,7 +1497,7 @@ planeja → **Pinta desenha** → Estúdio constrói. Biblioteca INTERNA do mono
   Criação aberto por `/pinta?missao=<id>` — abre o
   "Criar novo" pré-configurado UMA vez no mount (`takeInitialIntent` no appContext consome via
   ref; voltar do editor à galeria NÃO reabre). Com `artKind`, escolher o ESTILO pula o passo de
-  tipo (`NewAssetDialog.initialRole` mapeia sprite/background/tileset → kind do estilo), o nome
+  tipo (`PAPEL_DO_PEDIDO`, em `gallery/o-que-desenhar.ts`), o nome
   vem sugerido (`heroi`/`cenario`/`pecas` com sufixo anti-colisão) e o topo mostra o selo
   "Desenho para o jogo: <nome>". Fechar o diálogo descarta o intent.
 
@@ -1537,9 +1536,9 @@ renderiza em volta do `<PintaApp>`. Sem Provider (playground, adulto, `<PintaLes
   mostram o texto sempre); no cabeçalho (`variant="header"`) a PÍLULA compartilhada
   `.sz-tool-status(--tom)` com a frase inteira; `aria-live="off"` — quem anuncia é o host.
 - Editor: menu ANTES do Voltar (agrupados num `flex shrink-0 items-center gap-1`); status logo
-  depois do `<SaveBadge />`. Galeria: ver §"A galeria das telas-modelo (11/09/2026)" (menu + seta
-  de volta para Criar + a pílula do selo, com a conta em repouso); a linha `COPY.gallery.syncing`
-  só aparece SEM status do host (senão "Buscando…" 2×). O editor IGNORA `back` e `account`.
+  depois do `<SaveBadge />`. Na galeria, a volta para Criar e o
+  "Guardado" vão no alto da galeria comum; "Buscando os desenhos da sua conta" só aparece SEM
+  status do host. O botão do menu fica só no editor. O editor IGNORA `back` e `account`.
 - ⚠️ O host tem que importar o `tool-chrome.css` (o kids e o playground importam); sem ele as
   classes `sz-tool-*` não existem — por isso os diálogos e as barras do editor, que rodam também no
   admin/adulto, seguem nas variantes `pin-*` do `Button`.
@@ -1547,72 +1546,8 @@ renderiza em volta do `<PintaApp>`. Sem Provider (playground, adulto, `<PintaLes
   importar React — por isso é dado, não elemento.
 - Testes: `components/hostChromeUi.test.tsx` (galeria, editor, sem Provider, nulls),
   `lesson/pintaLessonHostChrome.test.tsx` (a aula embrulhada no Provider não mostra nada),
-  `components/gallery/galleryHeaderUi.test.tsx` (as duas linhas) e `styles/tokens.test.ts` (a
+  e `styles/tokens.test.ts` (a
   ponte `--color-pin-*` → `--sz-tool-*` nos dois temas).
-
-## A galeria das telas-modelo (11/09/2026)
-
-A galeria virou o MESMO desenho da "Meus Jogos" do Estúdio (a imagem-modelo dela; plano
-`o-design-da-plataforma-composed-gray.md`, lote 7, passo 6): três FAIXAS de borda a borda que
-rolam juntas dentro de `[data-pin-scroll-root]` (`.sz-tool-bands`, receitas de
-`@sistemazero/ui/tool-chrome.css`, que o host importa):
-- **creme** (`<header>`): [menu][seta] (`HostMenuButton` + `HostBackLink` em
-  `components/hostChrome.tsx`: o quadrado `.sz-tool-back` com o nome no `aria-label`, "Voltar para
-  Criar"; clique simples chama `back.onNavigate`, com Ctrl/Cmd/Shift/Alt ou o botão do meio fica
-  com o navegador) + h1 `.sz-tool-title` + `.sz-tool-subtitle`; à direita SÓ o que a imagem tem
-  ali: a pílula do selo (`status ?? account` em repouso, tom ok), "Trazer foto" (pílula quieta) e
-  "Criar novo" (pílula primária). Linha 2 (`.sz-tool-toolbar mt-7`): os dois trilhos de chips, com
-  ÍCONES DE LINHA no lugar dos emojis (Grid3x3/Shapes; PersonStanding/Image/Puzzle/Map; o "Todos"
-  sem ícone; a legend continua visível) e a busca. A 1172px (1440 com o menu) a busca cai para a
-  própria linha: os dois trilhos somam ~964px.
-- **céu**: a grade `.sz-tool-grid` compartilhada (auto-fill de 13,75rem, 4 colunas de ~242px a
-  1172px; a grade própria de 164px saiu) com o cartão **"Criar novo"** na FRENTE
-  (`.sz-tool-card--new`; nome acessível "Criar novo Comece um desenho do zero.", e o botão do
-  cabeçalho segue "Criar novo" EXATO: os testes usam o nome exato, nunca o regex). Com seções por
-  jogo do Pensa ele mora nos "Desenhos avulsos" (que aparecem só com ele, se preciso); some com
-  busca ou filtro; no modo seleção FICA, desligado (sumir faria todos os desenhos andarem uma casa
-  na grade, a mesma régua das ações do cartão). A galeria vazia mostra o recado e o cartão sozinho
-  (o botão "Começar meu primeiro desenho" e a copy `emptyCta` saíram).
-- **lilás** (sempre que a galeria carregou, INCLUSIVE vazia: num aparelho novo trazer os desenhos
-  de volta é o primeiro passo): `.sz-tool-cta-card` com "N desenhos guardados na sua conta" (só com
-  `account`), "neste aparelho" sem ela, "Nenhum desenho … ainda" com zero; e o arquivo dos
-  desenhos em pílulas creme: "Selecionar" e "Baixar tudo" (com desenhos, fora do modo seleção) e
-  "Trazer de volta". ⚠️ Os três SAÍRAM do cabeçalho (a 1172px os cinco botões iam para uma 2ª e
-  uma 3ª linha; o Molda move o "Baixar tudo" do mesmo jeito). Os dois `<input type=file>` seguem
-  no cabeçalho, SEMPRE montados (o cartão lilás não existe carregando).
-- **Cartão do desenho** (`AssetCard`): `.sz-tool-card` branco (a borda na cor do papel saiu; o
-  tipo fica no chip), o nome EM CIMA em `.sz-tool-card-title` com o chip do papel e o selinho do
-  estilo, a miniatura na caixa cinza-clara `.sz-tool-cover` (`AssetThumb surface="cover"`; o
-  seletor "Trazer um desenho" do vetor segue com o xadrez, `surface="checker"`, porque roda também
-  na aula e no admin, sem a folha), e as três ações de 44px embaixo.
-- **Barra do modo seleção**: virou a IRMÃ de baixo da área que rola (`data-pin-selection-bar`,
-  `shrink-0`), não mais `sticky` + espaçador `mt-auto`: com a última faixa esticando até o pé
-  (`min-height: 100%`), um sticky depois dela faria a galeria SEMPRE rolar a altura da barra.
-  Continua assentada no rodapé com a galeria curta ou comprida, e não cobre a última fileira.
-- `Button` ganhou `pill|pillPrimary|pillSoft` (as receitas `.sz-tool-pill--quiet|primary|creme`
-  SEM a base de utilitárias do Button: utilitária vence `@layer components`, e a pílula sairia com
-  44px, 16px e peso 700 no mouse). `.pin-gallery-card` com `contain-intrinsic-size: auto 246px
-  326px`.
-- Medido no playground (1172x900, que é 1440 com o menu de 268): faixa creme de 268px (a imagem
-  tem 215: é a linha a mais da busca), cartões de 242x326, busca de 280, "Criar novo" 135x40;
-  escuro e 375px conferidos, sem rolagem lateral. No celular a grade tem uma coluna e o cartão fica
-  alto (capa quadrada de ~319px): revisar no lote 9 (celular).
-- Testes: `galleryHeaderUi.test.tsx` (as três faixas, os botões de cada lugar, o cartão novo, a
-  capa, o lilás com e sem desenhos), `gallerySelectionUi.test.tsx` (barra irmã, cartão desligado)
-  e `hostChromeUi.test.tsx` (seta com Ctrl-clique, seta sem menu, conta em repouso x aparelho, o
-  selo vence a conta, o editor ignora a seta).
-
-### A galeria por faixa (11/12/2026)
-
-`GalleryScreen` pergunta `useCreatorGalleryBand()` (`@sistemazero/ui/creator-gallery-band`, que lê
-`creatorBandVisual` do core). Sem faixa e do Inventor em diante: tudo acima, sem mudança. Faísca: a
-abertura com o Zappy e o "Desenhar" ENORME (o do cabeçalho sai; o "Criar novo" fica), os filtros e
-a busca dentro do "Procurar" (`<details>`), o `AssetCard layout="block"` na `.sz-tool-grid--blocks`
-com as três ações à vista embaixo do bloco (sem menu: o "⋮" no cartão foi rejeitado por ela).
-Explorador: a frase e o "Novo desenho" (= o "Criar novo", que sai do cabeçalho), cartões de sempre.
-Construtor: "Na sua faixa: Completo", o "Novo projeto" (= "Criar novo"), a tabela
-(`layout="row"`, `<li>` dentro de `CreatorGalleryTable`) com "Mudou …" e o "Ordenar" na linha 2. O
-cartão "Criar novo" da grade só existe sem faixa. Testes: `galleryHeaderUi.test.tsx` (um por faixa).
 
 ## A barra do editor das telas-modelo (11/09/2026)
 
@@ -1792,7 +1727,7 @@ barra sticky. Ganho: 232-288px → ~204px (1920) / ~256px (1366 com sidebar) at�
 
 ## Arquitetura
 
-- **Fluxo de criação (`NewAssetDialog`)**: 4 passos — ESTILO (Pixel art | Vetor, lembra o último
+- **Fluxo de criação (`comecar-um-desenho.tsx`)**: 4 passos do Construtor em diante — ESTILO (Pixel art | Vetor, lembra o último
   via `galleryStore.lastStyle`) → TIPO (mesmos papéis nos 2 estilos) → tamanho → nome. Mapa
   habilita com QUALQUER tileset (badge de estilo no seletor). **Tamanho PERSONALIZADO
   (08/2026)**: card "Personalizado" no passo de tamanho — cenários (16..512 pixel / 16..2048
@@ -1802,8 +1737,6 @@ barra sticky. Ganho: 232-288px → ~204px (1920) / ~256px (1366 com sidebar) at�
   REAL ("300x200"/"96"/"50x40") é derivada dos campos a cada render — `buildInput`, o
   `galleryStore` e as fábricas ficam INTOCADOS (elas já clampam). Formulário compartilhado
   `CustomSizeFields` (`inputMode="numeric"`, faixa/erro num `role=status`, padrão do nameError).
-  ⚠️ O card Personalizado NÃO auto-avança (selecionar só revela o formulário; os presets
-  continuam avançando ao toque) — não copiar o `setStep` dos presets para ele.
 ## Tamanho do desenho: deitado na criação e mutável no editor (13/08/2026)
 
 Dois pedidos dela, no mesmo assunto: **"lá no Pinta só dá para criar quadrado"** e **"percebi no
@@ -2113,31 +2046,21 @@ Pedido dela: "sem teto, igual o Estúdio", com busca e filtros. **`PINTA_LIMITS.
 morreu**: `create/duplicate/createFromTemplate/importAssets` e o `importPintaJson` não contam
 mais desenhos (o `uniqueName` da galeria vai até `-999`; o `suggestName` idem). O que limita é o
 orçamento portátil de 32 MiB do backup (`PintaStorageBudgetError`, recado próprio) e, na nuvem, os
-tetos do members. `core/gallerySearch.ts` (puro): `matchesGalleryFilters(asset, {query, style,
-role})` — busca por NOME/TIPO/JOGO com a normalização do nome (sem acento, minúsculas, espaços →
-hífen; vários termos casam TODOS), filtro de ESTILO (pixel × vetor; o mapa aparece nos dois) e
-de TIPO (personagem/cenário/peças/mapa por `assetRole`), combinados (E). `GalleryScreen`: campo
-`type="search"` (Esc/X limpam), chips exclusivos (`FilterChips`, `aria-pressed`), contador
-"N desenhos de M" (`role="status"`), vazio com "Limpar busca e filtros"; a filtragem acontece
-ANTES do agrupamento por jogo do Pensa (seção some quando nada nela casa). Testes:
-`core/gallerySearch.test.ts`, `components/gallery/gallerySearchUi.test.tsx` (inclui 80 desenhos
-sem teto), `galleryStore.test.ts` (150 criações + sufixo além de 99).
+tetos do members. A busca (nome, tipo e jogo), os filtros e a
+ordem da tela são os da galeria comum; `core/filtros-da-galeria.ts` (puro) só diz quem combina com
+cada estilo (o mapa aparece nos dois) e tipo. Testes:
+`core/filtros-da-galeria.test.ts`, `galleryStore.test.ts` (150 criações + sufixo além de 99).
 
-**Galeria grande sem travar (19/08/2026):** `AssetCard` é `memo` com callbacks por id
-(`onOpen(id)`/`onRename(id)`/…); miniaturas REDUZIDAS (`paintBitmapCapped`/`thumbTargetSize`,
+**Galeria grande sem travar (19/08/2026):** miniaturas REDUZIDAS (`paintBitmapCapped`/`thumbTargetSize`,
 `GALLERY_THUMB_MAX_PX = 192` — vale para os cards da galeria E para o seletor "Trazer um
 desenho" do vetor, que usa o mesmo `AssetThumb`; o EDITOR e o que é inserido seguem 1:1 — o
 WYSIWYG do seletor é de CONTEÚDO, não de resolução) pintadas só perto da área visível
 (`useNearViewport`: um `IntersectionObserver` por RAIZ rolável — a galeria rola em
-`data-pin-scroll-root`, não na janela; sem IO pinta já) e
-`.pin-gallery-card { content-visibility: auto }` (todos os cards FICAM no DOM — nada de lib de
-janela); filtragem memoizada (`core/gallerySearch.ts` `filterGalleryAssets` com `searchableText`
-em `WeakMap`, `useDeferredValue` nos filtros); histórico com total corrente (`history.ts`);
-`flattenCellAt` por célula no `TilemapEditor.paintCells`; `ImportImageDialog` é `lazy` (com
-aviso "Abrindo a foto..." enquanto o pedaço carrega). Medição:
+`data-pin-scroll-root`, não na janela; sem IO pinta já); histórico com total corrente (`history.ts`);
+`flattenCellAt` por célula no `TilemapEditor.paintCells`; `trazer-uma-foto.tsx` é `lazy`. Medição:
 `core/perf.ts` (flag `localStorage['sz:perf']='1'`/`?szperf=1`; spans `pinta:gallery:load|rendered`,
 `pinta:persist` (`budget`/`write`), `pinta:thumb:paint`, `pinta:backup:warmup`);
-`components/gallery/galleryLoad.perf.test.tsx` e `state/persistence.test.ts` (contadores do mock
+`components/gallery/galeria-de-desenhos.perf.test.tsx` e `state/persistence.test.ts` (contadores do mock
 de IDB, `idbMockStats()`) registram tempo sem assertar.
 
 ## Importar como Personagem, área de transferência do APP e atalhos de AÇÃO (18/08/2026)
@@ -2146,14 +2069,13 @@ Três pedidos dela no mesmo dia. **Personagem só pixel art; colar entre estilos
 vetor como figura; vetor no pixel só avisa** (decisões dela). Revisado no mesmo dia (teclado ABNT2,
 Mac, extras do pedaço colado, Caneta, curadoria).
 
-- **"Trazer uma foto" → Personagem** (`ImportImageDialog`, 1º cartão): `resizeContain`
+- **"Trazer uma foto" → Personagem** (`gallery/trazer-uma-foto.tsx`, 1ª escolha): `resizeContain`
   (`import/quantize.ts`) escala PROPORCIONAL e centraliza com sobra TRANSPARENTE — personagem
   nunca corta (o cover do cenário cortaria braço/orelha); imagem menor que o quadro é AMPLIADA
   (o `downscaleRGBA` amplia por nearest). Presets `SPRITE_FRAME_SIZES` + Personalizado
   (`customSizeSpecFor('pixel-sprite')`, largura × altura). Vira `createPixelSpriteAsset` com
   `animations[0].frames = [[bitmap]]` — ⚠️ bitmap e `frameWidth/Height` saem do MESMO
-  `effectiveSizeKey`, senão o sanitize descarta e o desenho some da galeria. Estado do personagem é
-  PRÓPRIO (`spriteSizeKey`/`spriteCustomValues`): a chave do cenário ("240x180") não é quadro. A
+  `effectiveSizeKey`, senão o sanitize descarta e o desenho some da galeria. A
   prévia é AMPLIADA por inteiro (um 16×16 num canvas de 16 px não deixa avaliar a quantização).
 - **`state/clipboardStore.ts`** (zustand por instância; `PintaAppContextValue.clipboard`): a área de
   transferência SAIU da sessão do editor (que morre ao voltar à galeria) e do `clipboardRef` do
@@ -2251,7 +2173,7 @@ Mac, extras do pedaço colado, Caneta, curadoria).
 - ⚠️ **Gotcha de teste que custou uma hora**: em `waitFor`, esperar um elemento SUMIR (o "Voltar"
   ao sair do editor) leva ~8 s neste ambiente (happy-dom + polling); esperar o card seguinte
   APARECER resolve em ms. `clipboardUi.test.tsx` e `PintaApp.test.tsx` fazem assim.
-- Testes: `quantize.test.ts` (`resizeContain`), `ImportImageDialog.test.tsx` (Personagem, Médio e
+- Testes: `quantize.test.ts` (`resizeContain`), `gallery/trazer-uma-foto.test.tsx` (Personagem
   deitado 16×8), `clipboardStore.test.ts`, `ops.test.ts` (`remapBitmapColors`), `selection.test.ts`
   (`paintedBounds`), `clipboardUi.test.tsx` (pixel→pixel com remap; extras junto do carimbo e um
   Ctrl+Z só; Ctrl+D sem tocar no clipboard; Ctrl+A vazio; vetor no pixel avisa; vetor 480×360→48×48
@@ -2752,7 +2674,7 @@ texto selecionado.
 
 Decisão da dona: desenho de VETOR entra como as formas de verdade (agrupadas, ainda editáveis
 ponto a ponto) e desenho de PIXEL ART entra como uma FIGURA. `vector/insertAsset.ts` faz a
-triagem; `core/assetThumb.ts` (extraído do `AssetCard`) diz qual é a "cara" de cada asset.
+triagem; `core/assetThumb.ts` (puro) diz qual é a "cara" de cada asset.
 
 - ⭐ **Entra exatamente o que a MINIATURA da galeria mostra**, e o seletor reusa o próprio
   `AssetThumb` do card. O seletor é WYSIWYG por construção, não por coincidência. Shapes ocultos
@@ -3507,15 +3429,14 @@ nave pixel-sprite, chao-de-grama tileset [tem 1 peça PLATAFORMA, vitrine do F2]
 mapa 20×15 2 camadas + tileset companheiro no MESMO build, fantasminha vetor, ceu-com-sol vetor).
 `galleryStore.createFromTemplate` (orçamento de bytes c/ companheiros, `firstFreeName`, projectRef sanitizado em
 TODOS, persiste na ordem do build = tileset antes do mapa). Wizard: 3º cartão "✨ Modelos prontos"
-no passo de estilo → passo `template` (TemplatePicker, miniatura real por kind) → nome pré-preenchido;
-bolinhas por ramo. Teste-guarda `catalog.test.ts` (todo build passa sanitize, células<tileCount, ids
+no passo de estilo → passo `template` (miniatura real por kind) → nome pré-preenchido. Teste-guarda `catalog.test.ts` (todo build passa sanitize, células<tileCount, ids
 frescos).
 
 **Importar imagem ("Trazer uma foto")**: `import/` — `quantize.ts` PURO (`downscaleRGBA` box+alpha
 premult, `resizeCover` cover+crop central, `sliceIndexedTiles` usa `ceil`, completa bordas com
 transparência, dedupe+pula vazias+`tooMany`, `detectTileSize` = MENOR peça que cabe
 no teto ⚠️ [maior daria 1 peça p/ imagem do tamanho de 1 tile]), `decodeImage.ts` BROWSER (ctx antes
-do `createImageBitmap`, cap 2048, accept png/jpeg/webp — `null` no happy-dom). `ImportImageDialog`
+do `createImageBitmap`, cap 2048, accept png/jpeg/webp — `null` no happy-dom). `gallery/foto-em-desenho.ts`
 (cenário `pixel-background` cover-crop OU peças `tileset` fatiado → entra por `galleryStore.
 importAssets`). Imagem pequena ainda produz uma peça preenchida nas sobras; imagem sem nenhum
 pixel visível mostra erro específico, usa Arcade na prévia e nunca anuncia "0 cores" nem importa
@@ -4175,28 +4096,16 @@ Dois pedidos da artista no mesmo dia; design travado em plano com review adversa
 
 ### F1 — "Baixar seleção" (pack distribuível)
 
-Modo "Selecionar" na galeria (`GalleryScreen` + `AssetCard`): a MINIATURA vira alternador
-(`aria-pressed`, check + anel; props PRIMITIVAS `selectable`/`selected` + `onToggleSelect(id)`
-estável — NUNCA o Set, senão o `memo` re-renderiza a galeria a cada toque), as 3 ações do card
-ficam `disabled` (sumir mudaria a altura e a grade pulava) e uma barra STICKY no rodapé do
-scroll root mostra "N selecionados · Baixar seleção · Cancelar". Esc sai do modo (sem atropelar
-o Esc da busca nem o de Dialog aberto — guarda `[data-pinta-dialog]`). Download =
-`zipGallery(expandSelection(...).assets)` → **`pack-pinta.zip`** (o MESMO envelope do backup:
-restaurável pelo "Trazer de volta" sem uma linha nova; alunos importam e criam os próprios packs).
-
-O estado/ciclo de vida fica em `components/gallery/useGallerySelection.ts`: entrada/saída,
-toggle, limpar, poda de ids, Escape, contagem viva e snapshot por identidade para não encerrar
-uma seleção alterada enquanto o ZIP era montado. `GalleryScreen` só renderiza e coordena o download.
+O modo "Selecionar" é o da galeria comum (Construtor em diante): a miniatura vira alternador e a
+barra do pé mostra quantos foram escolhidos. `gallery/baixar-desenhos.ts` faz o download:
+`zipGallery(expandSelection(...).assets)` → **`pack-pinta.zip`** (o MESMO envelope do backup, que
+"Trazer um arquivo" abre; alunos importam e criam os próprios packs).
 
 - **`core/gallerySelection.ts` `expandSelection(assets, selectedIds)`**: mapa selecionado leva o
   TILESET dele junto (decisão dela — sem as peças o restauro recusa o mapa; toast avisa), dedupe,
   peças ANTES do mapa, órfão entra (paridade com "Baixar tudo"), id fantasma ignorado.
-- ⚠️ **Sticky de verdade exigiu `pb-0` no scroll root em modo seleção**: o clamp do `bottom: 0` é
-  o CONTENT box do container — com `p-4/p-6` a barra flutuava 24px acima do rodapé (medido no
-  Chrome). O contador NÃO é `role=status` (o da busca é o único status da tela).
-- Testes: `gallerySelection.test.ts` (puros) + `gallerySelectionUi.test.tsx` (entra/sai/Esc,
-  toggle, disabled, download decodificado de volta com o tileset auto). QA browser feito
-  (44px, barra flush em qualquer scroll, 375px sem rolagem lateral).
+- Testes: `gallerySelection.test.ts` (puros) e `gallery/galeria-de-desenhos.test.tsx` (o pacote volta
+  com as peças do mapa).
 
 ### F2 — Paletas personalizadas (embutidas no desenho + biblioteca na conta)
 
@@ -4423,7 +4332,7 @@ a MEMÓRIA (pós-merge o disco pode ter mais que 24 — coerente com "teto só d
 na biblioteca desmarca o menu (snapshot ≠ salva, por design — a linha sintética cobre o buraco).
 
 Testes novos: linha sintética (paletteUi), foto transparente → arcade sem chave + foto de 2
-cores com round-trip (ImportImageDialog), fronteira do alfa 127/128 (paletteFromImage), conteúdo
+cores com round-trip (`trazer-uma-foto.test.tsx`), fronteira do alfa 127/128 (paletteFromImage), conteúdo
 byte-idêntico do backup entre variantes (projectJson). Verde: pinta 1114 + typecheck + biome +
 typecheck kids; QA browser (linha sintética marcada+focada e Enter mantém; foco pós-Limpar cai
 no Cancelar).
@@ -4444,8 +4353,6 @@ no Cancelar).
   específico do pack. Assim, conteúdo parcial correto não mascara um backup corrompido.
 - `quantizeToIndexed` e seus helpers/testes mortos saíram; `quantizeFrames` foi para `core/`, onde
   exportação GIF e importação de paleta podem depender dele sem inverter camadas.
-- `useGallerySelection` retirou de `GalleryScreen` o ciclo do modo, poda, Escape, contagem e
-  snapshot assíncrono. Há prova direta de que uma seleção alterada durante o ZIP não é encerrada.
 
 O desenho desta rodada está em
 `docs/plans/2026-08-27-pinta-members-full-review-corrections-design.md`.
@@ -4753,9 +4660,7 @@ Três revisores (estado/eventos · CSS/cascata/criança · testes). Os achados q
   `vector/hitTest.test.ts` ("TEXTO girado"), com o anti-vácuo do mesmo ponto sem o giro.
 - **Vínculo inicial de arte:** somente uma missão com uma única parte e nenhuma entrega pode propor o vínculo inicial. O editor faz flush antes e o host confirma a gravação na conta; várias partes exigem associação explícita. Atualizações de recolhimento não gravam progresso.
 - **[MÉDIO] `openAsset`/`closeEditor` do contexto viraram `useCallback`**: o `context` depende do
-  adapter, e com eles nascendo inline o `onOpenCard` da galeria mudava de identidade a cada clique
-  na seta, quebrando o `memo` de TODOS os cartões — contra o invariante escrito no próprio
-  `AssetCard`.
+  adapter, e com eles nascendo inline tudo o que os recebe redesenhava a cada clique na seta.
 - **[BAIXO] Texto TRANCADO com a ferramenta Texto AVISA** em vez de atravessar: atravessando, ele
   caía no palco e criava um texto novo por cima, reproduzindo o "selecionei para editar e ele
   apagou" justamente para a forma que a criança protegeu.
@@ -5111,11 +5016,3 @@ As provas CE/Wasm compõem o código no fonte do projeto QA; isso não instala
 novos módulos no runtime público nem homologa PGZero/Raylib do navegador.
 O fix de elipse subnormal deve conferir no gerador do pygame legado. Provas:
 `docs/pinta-cenarios/missao-completa-2026-11-18/qa/adaptadores-python-regionais-2026-11-22/`.
-
-## "Meus desenhos" do Explorador (24/12/2026)
-
-- Galeria em `src/components/gallery/explorador/`, sobre as peças comuns de `@sistemazero/ui`.
-- Nome livre: a criança escreve qualquer nome; `core/freeName.ts` deriva o nome do arquivo e o projeto guarda `title?`.
-- `title` entra na impressão digital do conteúdo; aba antiga recusa a chave e pede para atualizar.
-- `MudancaGuardada` + `versoesGuardadas.ts`: escolha entre duas versões, com figura e data.
-- Leitura que falha com a lista vazia mostra o erro, nunca "a primeira vez".

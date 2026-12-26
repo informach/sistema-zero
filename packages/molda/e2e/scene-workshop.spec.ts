@@ -21,6 +21,7 @@ import { prepareSceneAnimation } from '../src/scene/sampleAnimation'
 import { readGlb } from '../src/testing/glbRead'
 import { animatedScene, sceneAnimationClip } from '../src/testing/sceneAnimation'
 import { makeSceneSkinFixture } from '../src/testing/sceneSkin'
+import { criarModeloComNome, criarModeloNoExplorador } from './criar'
 
 /** Chaves do IndexedDB do playground: é assim que se prova a promoção, não pela tela. */
 async function storageKeys(page: Page): Promise<string[]> {
@@ -74,19 +75,13 @@ async function waitForThumb(page: Page, id: string): Promise<void> {
 }
 
 async function createModel(page: Page, name: string): Promise<void> {
-  await page.getByRole('button', { name: 'Criar novo' }).click()
-  await page.getByText('Mais opções para começar', { exact: true }).click()
-  await page.getByRole('button', { name: 'Configurar modelo' }).click()
-  await page.getByRole('button', { name: 'Continuar' }).click()
-  // Pelo RÓTULO: se o campo perder a associação, este teste reprova junto.
-  await page.getByLabel('Nome', { exact: true }).fill(name)
-  await page.getByRole('button', { name: 'Criar', exact: true }).click()
+  await criarModeloComNome(page, name)
 }
 
 /** Sai da oficina guardando: a volta é para a galeria do APP, não para a lista da oficina. */
 async function backToGallery(page: Page): Promise<void> {
   await page.getByRole('button', { name: 'Meus projetos' }).click()
-  await expect(page.getByRole('heading', { name: 'Minhas criações 3D' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Meus modelos' })).toBeVisible()
 }
 
 test('criar pelo fluxo de sempre abre a oficina nova já promovida, e voltar traz a miniatura', async ({
@@ -95,7 +90,7 @@ test('criar pelo fluxo de sempre abre a oficina nova já promovida, e voltar tra
   const pageErrors: string[] = []
   page.on('pageerror', (error) => pageErrors.push(error.message))
   await page.goto('/?')
-  await expect(page.getByRole('heading', { name: 'Minhas criações 3D' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Meus modelos' })).toBeVisible()
 
   await createModel(page, 'robo-e2e')
   // A oficina montou: estes controles não existem no editor antigo.
@@ -115,7 +110,7 @@ test('criar pelo fluxo de sempre abre a oficina nova já promovida, e voltar tra
 
   await waitForThumb(page, id)
   await backToGallery(page)
-  await expect(page.getByRole('button', { name: 'Modelo robo-e2e' })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Abrir robo-e2e' })).toBeVisible()
   // A foto do palco chega à galeria como imagem de verdade, não como o cubo de reserva.
   const photo = page.getByRole('img', { name: /robo-e2e/ })
   await expect(photo).toBeVisible({ timeout: 10_000 })
@@ -130,22 +125,22 @@ test('criar pelo fluxo de sempre abre a oficina nova já promovida, e voltar tra
 
   // Recarregar mantém a criação na geração seguinte, sem voltar para o editor antigo.
   await page.reload()
-  await expect(page.getByRole('button', { name: 'Modelo robo-e2e' })).toBeVisible()
-  await page.getByRole('button', { name: 'Modelo robo-e2e' }).click()
+  await expect(page.getByRole('button', { name: 'Abrir robo-e2e' })).toBeVisible()
+  await page.getByRole('button', { name: 'Abrir robo-e2e' }).click()
   await expect(page.getByRole('button', { name: 'Mover', exact: true })).toBeVisible()
   expect(pageErrors).toEqual([])
 })
 
-for (const [band, start, width] of [
-  ['faisca', 'Montar', 320],
-  ['explorador', 'Novo modelo', 390],
+for (const [band, width] of [
+  ['faisca', 320],
+  ['explorador', 390],
 ] as const) {
   test(`${band}: mesa e ações da peça continuam acessíveis no celular`, async ({ page }) => {
     await page.setViewportSize({ width, height: width === 320 ? 568 : 844 })
     await page.goto(`/?faixa=${band}`)
     const button = (name: string) => page.getByRole('button', { name, exact: true })
-    await button(start).click()
-    if (band === 'explorador') await button('Criar modelo').click()
+    if (band === 'faisca') await page.getByRole('button', { name: /^Montar/ }).click()
+    else await criarModeloNoExplorador(page)
     await button('Bola').click()
     const stage = page.locator('.mld-fx-stage__canvas').first()
     await expect(stage).toBeVisible()
@@ -330,8 +325,8 @@ test('grade e imagem de apoio são da sessão, o passo é do perfil; o ZIP resta
   await page
     .locator('input[name="molda-backup"]')
     .setInputFiles({ name: backup.name, mimeType: 'application/zip', buffer: backup.bytes })
-  await expect(page.getByRole('button', { name: 'Modelo backup-e2e-2', exact: true })).toBeVisible()
-  await page.getByRole('button', { name: 'Modelo backup-e2e-2', exact: true }).click()
+  await expect(page.getByRole('button', { name: 'Abrir backup-e2e-2', exact: true })).toBeVisible()
+  await page.getByRole('button', { name: 'Abrir backup-e2e-2', exact: true }).click()
   await expect(page.getByRole('button', { name: 'Mover', exact: true })).toBeVisible()
   await expect(page.getByRole('button', { name: 'Mostrar grade', exact: true })).toHaveAttribute(
     'aria-pressed',
@@ -360,22 +355,20 @@ test('falha ao carregar a oficina preserva a criação e oferece recuperação p
   await expect(page.getByRole('button', { name: 'Recarregar página', exact: true })).toBeVisible()
   expect(failed).toBe(true)
   await page.getByRole('button', { name: 'Recarregar página', exact: true }).click()
-  await expect(
-    page.getByRole('button', { name: 'Modelo recuperar-e2e', exact: true }),
-  ).toBeVisible()
-  await page.getByRole('button', { name: 'Modelo recuperar-e2e', exact: true }).click()
+  await expect(page.getByRole('button', { name: 'Abrir recuperar-e2e', exact: true })).toBeVisible()
+  await page.getByRole('button', { name: 'Abrir recuperar-e2e', exact: true }).click()
   await expect(page.getByRole('button', { name: 'Mover', exact: true })).toBeVisible()
 })
 
 async function restoreProject(page: Page, source: MoldaSceneDocument, url = '/?') {
   await page.goto(url)
-  await expect(page.getByRole('heading', { name: 'Minhas criações 3D' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Meus modelos' })).toBeVisible()
   await page.locator('input[name="molda-backup"]').setInputFiles({
     name: 'projeto.molda.json',
     mimeType: 'application/json',
     buffer: Buffer.from(JSON.stringify(sceneToJson(source))),
   })
-  await page.getByRole('button', { name: `Modelo ${source.name}`, exact: true }).click()
+  await page.getByRole('button', { name: `Abrir ${source.name}`, exact: true }).click()
   await expect(page.getByRole('button', { name: 'Imagem de apoio', exact: true })).toBeEnabled()
 }
 
@@ -429,7 +422,7 @@ for (const theme of ['claro', 'escuro']) {
     const backup = JSON.parse(await readFile(path, 'utf8'))
     expect(backup.nodes).not.toEqual(sceneToJson(source).nodes)
     await page.reload()
-    await page.getByRole('button', { name: 'Modelo Recuperar carrinho', exact: true }).click()
+    await page.getByRole('button', { name: 'Abrir Recuperar carrinho', exact: true }).click()
     const recovery = page.getByRole('dialog', {
       name: 'Encontramos suas últimas mudanças',
       exact: true,
@@ -490,7 +483,7 @@ test('a child can spin a resized cylinder wheel, record and export GLB to both d
     mimeType: 'application/json',
     buffer: Buffer.from(JSON.stringify(sceneToJson(source))),
   })
-  await page.getByRole('button', { name: 'Modelo Giro da roda', exact: true }).click()
+  await page.getByRole('button', { name: 'Abrir Giro da roda', exact: true }).click()
   await page.getByRole('button', { name: 'Escolher roda', exact: true }).click()
   await page.getByRole('button', { name: 'Animar', exact: true }).click()
   await page.getByRole('button', { name: 'Girar', exact: true }).click()
@@ -703,7 +696,7 @@ test('pintura 2D e prévia 3D compartilham pixels, desfazer e reabertura; movime
   ).toBeVisible()
   await page.getByRole('button', { name: COPY.scene.animationPause, exact: true }).click()
   await backToGallery(page)
-  await page.getByRole('button', { name: 'Modelo pintura-e2e', exact: true }).click()
+  await page.getByRole('button', { name: 'Abrir pintura-e2e', exact: true }).click()
   const reopened = await nativeProject(page)
   expect(reopened.images).toEqual(painted.images)
   expect(reopened.animations).toEqual(rigidEmptyAnimations(animated).animations)
@@ -754,7 +747,7 @@ test('duas abas detectam revisão externa e preservam a cópia local para recupe
   const original = await nativeProject(page)
   const second = await context.newPage()
   await second.goto('/?')
-  await second.getByRole('button', { name: 'Modelo abas-e2e', exact: true }).click()
+  await second.getByRole('button', { name: 'Abrir abas-e2e', exact: true }).click()
   await expect(second.getByRole('button', { name: 'Imagem de apoio', exact: true })).toBeEnabled()
   await page.bringToFront()
   await page.getByText('Adicionar', { exact: true }).click()
@@ -810,7 +803,7 @@ test('vinte aberturas liberam o contexto gráfico e mantêm a memória limitada'
   await createModel(page, 'memoria-e2e')
   for (let cycle = 1; cycle <= 20; cycle++) {
     if (cycle > 1)
-      await page.getByRole('button', { name: 'Modelo memoria-e2e', exact: true }).click()
+      await page.getByRole('button', { name: 'Abrir memoria-e2e', exact: true }).click()
     await expect(page.getByRole('button', { name: 'Imagem de apoio', exact: true })).toBeEnabled()
     await expect
       .poll(() =>
@@ -831,7 +824,7 @@ test('vinte aberturas liberam o contexto gráfico e mantêm a memória limitada'
       // The gallery heading appears before its asynchronous project list. Compare the same
       // loaded screen in every sample, rather than a loading tree with a populated gallery.
       await expect(
-        page.getByRole('button', { name: 'Modelo memoria-e2e', exact: true }),
+        page.getByRole('button', { name: 'Abrir memoria-e2e', exact: true }),
       ).toBeVisible()
       await cdp.send('HeapProfiler.collectGarbage')
       let dom = await cdp.send('Memory.getDOMCounters')

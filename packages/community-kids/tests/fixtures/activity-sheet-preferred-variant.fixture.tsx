@@ -1,12 +1,15 @@
 import { afterEach, expect, mock, test } from 'bun:test'
-import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { act, cleanup, fireEvent, screen, waitFor } from '@testing-library/react'
 import { PLAYER_IDS, playerView } from './activity-player-view'
 
 const pushes: string[] = []
 mock.module('next/navigation', () => ({
+  usePathname: () => '/bibliotecas',
   useRouter: () => ({ push: (url: string) => pushes.push(url), refresh() {} }),
 }))
 mock.module('@/components/kids/mascot', () => ({ KidsMascot: () => null }))
+const { renderNaFaixa } = await import('../support/plataforma')
+const render = renderNaFaixa('explorador')
 const { ActivitySheet } = await import(
   '../../src/app/(app)/bibliotecas/atividade/[activityId]/activity-sheet'
 )

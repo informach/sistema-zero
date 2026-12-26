@@ -105,7 +105,7 @@
     "id": "3d386ce1-007f-5f05-a045-150401392a1d",
     "atividade": "O peso escondido",
     "etapa": 9,
-    "tipo": "justification"
+    "tipo": "choice"
   },
   {
     "id": "04496291-7f09-5dfb-9048-cf3e815bfbe6",
@@ -165,41 +165,41 @@
     "id": "04496291-7f09-5dfb-9048-cf3e815bfbe6",
     "atividade": "Balanças com números",
     "etapa": 9,
-    "tipo": "justification"
+    "tipo": "choice"
   },
   {
     "id": "caf01fbb-4d7e-58d2-9bd1-0c3af1dade12",
-    "atividade": "Balanças e trocas: novo encontro 1",
+    "atividade": "Caixa e peso contra onze quilos",
     "etapa": 0,
     "tipo": "numeric"
   },
   {
     "id": "caf01fbb-4d7e-58d2-9bd1-0c3af1dade12",
-    "atividade": "Balanças e trocas: novo encontro 1",
+    "atividade": "Caixa e peso contra onze quilos",
     "etapa": 1,
     "tipo": "numeric"
   },
   {
     "id": "caf01fbb-4d7e-58d2-9bd1-0c3af1dade12",
-    "atividade": "Balanças e trocas: novo encontro 1",
+    "atividade": "Caixa e peso contra onze quilos",
     "etapa": 2,
     "tipo": "choice"
   },
   {
     "id": "b8209ddc-6473-551d-a621-5a68e106d44b",
-    "atividade": "Balanças e trocas: novo encontro 2",
+    "atividade": "Duas caixas gêmeas em equilíbrio",
     "etapa": 0,
     "tipo": "numeric"
   },
   {
     "id": "b8209ddc-6473-551d-a621-5a68e106d44b",
-    "atividade": "Balanças e trocas: novo encontro 2",
+    "atividade": "Duas caixas gêmeas em equilíbrio",
     "etapa": 1,
     "tipo": "numeric"
   },
   {
     "id": "b8209ddc-6473-551d-a621-5a68e106d44b",
-    "atividade": "Balanças e trocas: novo encontro 2",
+    "atividade": "Duas caixas gêmeas em equilíbrio",
     "etapa": 2,
     "tipo": "choice"
   },
@@ -357,7 +357,7 @@
     "id": "775a19e6-ea53-5e1a-af1a-c32db1fa799a",
     "atividade": "Caminhos com regras",
     "etapa": 9,
-    "tipo": "justification"
+    "tipo": "choice"
   },
   {
     "id": "4b1ccf0d-1b58-5a52-8a95-7a8207d78b73",
@@ -417,7 +417,7 @@
     "id": "4b1ccf0d-1b58-5a52-8a95-7a8207d78b73",
     "atividade": "Labirintos e becos",
     "etapa": 9,
-    "tipo": "justification"
+    "tipo": "choice"
   },
   {
     "id": "1ee7edf2-8d8f-584e-923c-ca45726bc8f0",
@@ -477,41 +477,41 @@
     "id": "1ee7edf2-8d8f-584e-923c-ca45726bc8f0",
     "atividade": "Escolher o caminho",
     "etapa": 9,
-    "tipo": "justification"
+    "tipo": "choice"
   },
   {
     "id": "ac513fa0-1ec9-574a-afaa-5941d5a174de",
-    "atividade": "Caminhos e escolhas: novo encontro 1",
+    "atividade": "Da casa à escola pela praça",
     "etapa": 0,
     "tipo": "numeric"
   },
   {
     "id": "ac513fa0-1ec9-574a-afaa-5941d5a174de",
-    "atividade": "Caminhos e escolhas: novo encontro 1",
+    "atividade": "Da casa à escola pela praça",
     "etapa": 1,
     "tipo": "numeric"
   },
   {
     "id": "ac513fa0-1ec9-574a-afaa-5941d5a174de",
-    "atividade": "Caminhos e escolhas: novo encontro 1",
+    "atividade": "Da casa à escola pela praça",
     "etapa": 2,
     "tipo": "numeric"
   },
   {
     "id": "71d098f3-9cff-5050-ae16-039aa42078da",
-    "atividade": "Caminhos e escolhas: novo encontro 2",
+    "atividade": "Três portas e três escadas",
     "etapa": 0,
     "tipo": "numeric"
   },
   {
     "id": "71d098f3-9cff-5050-ae16-039aa42078da",
-    "atividade": "Caminhos e escolhas: novo encontro 2",
+    "atividade": "Três portas e três escadas",
     "etapa": 1,
     "tipo": "numeric"
   },
   {
     "id": "71d098f3-9cff-5050-ae16-039aa42078da",
-    "atividade": "Caminhos e escolhas: novo encontro 2",
+    "atividade": "Três portas e três escadas",
     "etapa": 2,
     "tipo": "numeric"
   },
@@ -621,41 +621,41 @@
     "id": "bc359594-6be9-530f-9de2-53c67ff28cc0",
     "atividade": "Dobrar, cortar e abrir",
     "etapa": 9,
-    "tipo": "justification"
+    "tipo": "choice"
   },
   {
     "id": "df68e482-ca31-5cbe-9ee8-1075e7b93716",
-    "atividade": "Montar figuras: novo encontro 1",
+    "atividade": "Azuis e amarelos no desenho",
     "etapa": 0,
     "tipo": "numeric"
   },
   {
     "id": "df68e482-ca31-5cbe-9ee8-1075e7b93716",
-    "atividade": "Montar figuras: novo encontro 1",
+    "atividade": "Azuis e amarelos no desenho",
     "etapa": 1,
     "tipo": "numeric"
   },
   {
     "id": "df68e482-ca31-5cbe-9ee8-1075e7b93716",
-    "atividade": "Montar figuras: novo encontro 1",
+    "atividade": "Azuis e amarelos no desenho",
     "etapa": 2,
     "tipo": "numeric"
   },
   {
     "id": "9913345a-e5f0-553c-9ccf-ced66d8258c3",
-    "atividade": "Montar figuras: novo encontro 2",
+    "atividade": "Um tapete azul e amarelo",
     "etapa": 0,
     "tipo": "numeric"
   },
   {
     "id": "9913345a-e5f0-553c-9ccf-ced66d8258c3",
-    "atividade": "Montar figuras: novo encontro 2",
+    "atividade": "Um tapete azul e amarelo",
     "etapa": 1,
     "tipo": "numeric"
   },
   {
     "id": "9913345a-e5f0-553c-9ccf-ced66d8258c3",
-    "atividade": "Montar figuras: novo encontro 2",
+    "atividade": "Um tapete azul e amarelo",
     "etapa": 2,
     "tipo": "numeric"
   },
@@ -765,61 +765,61 @@
     "id": "61f2fe9f-1075-5928-bdc3-145b3c360b99",
     "atividade": "De quantas maneiras?",
     "etapa": 9,
-    "tipo": "justification"
+    "tipo": "numeric"
   },
   {
     "id": "847ef170-b69c-520e-8e3e-4a897903cd76",
     "atividade": "A balança de cabide",
     "etapa": 0,
-    "tipo": "justification"
+    "tipo": "choice"
   },
   {
     "id": "847ef170-b69c-520e-8e3e-4a897903cd76",
     "atividade": "A balança de cabide",
     "etapa": 1,
-    "tipo": "justification"
+    "tipo": "numeric"
   },
   {
     "id": "847ef170-b69c-520e-8e3e-4a897903cd76",
     "atividade": "A balança de cabide",
     "etapa": 2,
-    "tipo": "justification"
+    "tipo": "ordering"
   },
   {
     "id": "f9af3a48-a400-518c-84fb-c9f6b21cb915",
     "atividade": "A contagem da casa",
     "etapa": 0,
-    "tipo": "justification"
+    "tipo": "numeric"
   },
   {
     "id": "f9af3a48-a400-518c-84fb-c9f6b21cb915",
     "atividade": "A contagem da casa",
     "etapa": 1,
-    "tipo": "justification"
+    "tipo": "numeric"
   },
   {
     "id": "f9af3a48-a400-518c-84fb-c9f6b21cb915",
     "atividade": "A contagem da casa",
     "etapa": 2,
-    "tipo": "justification"
+    "tipo": "numeric"
   },
   {
     "id": "85387bbf-2a6e-52c1-aee5-c53150185fd2",
     "atividade": "Um dia medido",
     "etapa": 0,
-    "tipo": "justification"
+    "tipo": "choice"
   },
   {
     "id": "85387bbf-2a6e-52c1-aee5-c53150185fd2",
     "atividade": "Um dia medido",
     "etapa": 1,
-    "tipo": "justification"
+    "tipo": "numeric"
   },
   {
     "id": "85387bbf-2a6e-52c1-aee5-c53150185fd2",
     "atividade": "Um dia medido",
     "etapa": 2,
-    "tipo": "justification"
+    "tipo": "choice"
   },
   {
     "id": "5b176c11-7b14-5f90-8428-065783c4243e",
@@ -975,41 +975,41 @@
     "id": "02de76f6-7970-5c96-9547-51a8da9dd50a",
     "atividade": "Giros e voltas",
     "etapa": 9,
-    "tipo": "justification"
+    "tipo": "choice"
   },
   {
     "id": "ddab3072-fef0-565a-8b82-90a5ca6a40d5",
-    "atividade": "Localizar e mover: novo encontro 1",
+    "atividade": "O robô que volta três casas",
     "etapa": 0,
     "tipo": "numeric"
   },
   {
     "id": "ddab3072-fef0-565a-8b82-90a5ca6a40d5",
-    "atividade": "Localizar e mover: novo encontro 1",
+    "atividade": "O robô que volta três casas",
     "etapa": 1,
     "tipo": "choice"
   },
   {
     "id": "ddab3072-fef0-565a-8b82-90a5ca6a40d5",
-    "atividade": "Localizar e mover: novo encontro 1",
+    "atividade": "O robô que volta três casas",
     "etapa": 2,
     "tipo": "numeric"
   },
   {
     "id": "82eb0550-92f9-52cf-9f30-7afcc1f164e8",
-    "atividade": "Localizar e mover: novo encontro 2",
+    "atividade": "Vai, volta e vai",
     "etapa": 0,
     "tipo": "numeric"
   },
   {
     "id": "82eb0550-92f9-52cf-9f30-7afcc1f164e8",
-    "atividade": "Localizar e mover: novo encontro 2",
+    "atividade": "Vai, volta e vai",
     "etapa": 1,
     "tipo": "choice"
   },
   {
     "id": "82eb0550-92f9-52cf-9f30-7afcc1f164e8",
-    "atividade": "Localizar e mover: novo encontro 2",
+    "atividade": "Vai, volta e vai",
     "etapa": 2,
     "tipo": "numeric"
   },
@@ -1071,41 +1071,41 @@
     "id": "81c0afd4-093f-5f64-b2ed-a627f448b822",
     "atividade": "Padrões que dão voltas",
     "etapa": 9,
-    "tipo": "justification"
+    "tipo": "choice"
   },
   {
     "id": "e609df72-c4f0-53ce-a13e-6a41126398e8",
-    "atividade": "Descobrir padrões: novo encontro 1",
+    "atividade": "Depois do vinte vem quem?",
     "etapa": 0,
     "tipo": "numeric"
   },
   {
     "id": "e609df72-c4f0-53ce-a13e-6a41126398e8",
-    "atividade": "Descobrir padrões: novo encontro 1",
+    "atividade": "Depois do vinte vem quem?",
     "etapa": 1,
     "tipo": "choice"
   },
   {
     "id": "e609df72-c4f0-53ce-a13e-6a41126398e8",
-    "atividade": "Descobrir padrões: novo encontro 1",
+    "atividade": "Depois do vinte vem quem?",
     "etapa": 2,
     "tipo": "numeric"
   },
   {
     "id": "0b0319c1-b582-5280-8a18-d846dd5a5ddc",
-    "atividade": "Descobrir padrões: novo encontro 2",
+    "atividade": "Escada de sete em sete",
     "etapa": 0,
     "tipo": "numeric"
   },
   {
     "id": "0b0319c1-b582-5280-8a18-d846dd5a5ddc",
-    "atividade": "Descobrir padrões: novo encontro 2",
+    "atividade": "Escada de sete em sete",
     "etapa": 1,
     "tipo": "choice"
   },
   {
     "id": "0b0319c1-b582-5280-8a18-d846dd5a5ddc",
-    "atividade": "Descobrir padrões: novo encontro 2",
+    "atividade": "Escada de sete em sete",
     "etapa": 2,
     "tipo": "numeric"
   },
@@ -1263,7 +1263,7 @@
     "id": "99fbb73a-4db3-5cbc-83dd-03fff63bd1bd",
     "atividade": "Completar a tabela",
     "etapa": 9,
-    "tipo": "justification"
+    "tipo": "choice"
   },
   {
     "id": "67355956-9acb-5757-90d8-fa8db64e6367",
@@ -1323,7 +1323,7 @@
     "id": "67355956-9acb-5757-90d8-fa8db64e6367",
     "atividade": "Perguntas para a tabela",
     "etapa": 9,
-    "tipo": "justification"
+    "tipo": "choice"
   },
   {
     "id": "d1487c29-7d4b-5c17-ad96-625b447f247d",
@@ -1353,7 +1353,7 @@
     "id": "d1487c29-7d4b-5c17-ad96-625b447f247d",
     "atividade": "Horas e minutos",
     "etapa": 4,
-    "tipo": "numeric"
+    "tipo": "choice"
   },
   {
     "id": "d1487c29-7d4b-5c17-ad96-625b447f247d",
@@ -1479,7 +1479,7 @@
     "id": "c489b148-c837-5bdf-9a8c-3dec9de0dc49",
     "atividade": "Comprimentos",
     "etapa": 9,
-    "tipo": "justification"
+    "tipo": "choice"
   },
   {
     "id": "f48c33a1-b407-5669-96e5-07f0e270ec64",
@@ -1539,7 +1539,7 @@
     "id": "f48c33a1-b407-5669-96e5-07f0e270ec64",
     "atividade": "Peso e capacidade",
     "etapa": 9,
-    "tipo": "justification"
+    "tipo": "choice"
   },
   {
     "id": "1b268860-87ca-5e13-a0b0-84f56d6fa05a",
@@ -1599,41 +1599,41 @@
     "id": "1b268860-87ca-5e13-a0b0-84f56d6fa05a",
     "atividade": "Medir para resolver",
     "etapa": 9,
-    "tipo": "justification"
-  },
-  {
-    "id": "910c38d5-f1e0-51a6-ac22-4e41df215aef",
-    "atividade": "Tempo e medidas: novo encontro 1",
-    "etapa": 0,
     "tipo": "numeric"
   },
   {
     "id": "910c38d5-f1e0-51a6-ac22-4e41df215aef",
-    "atividade": "Tempo e medidas: novo encontro 1",
+    "atividade": "Oficina no meio da tarde",
+    "etapa": 0,
+    "tipo": "numeric"
+  },
+  {
+    "id": "910c38d5-f1e0-51a6-ac22-4e41df215aef",
+    "atividade": "Oficina no meio da tarde",
     "etapa": 1,
     "tipo": "numeric"
   },
   {
     "id": "910c38d5-f1e0-51a6-ac22-4e41df215aef",
-    "atividade": "Tempo e medidas: novo encontro 1",
+    "atividade": "Oficina no meio da tarde",
     "etapa": 2,
     "tipo": "numeric"
   },
   {
     "id": "29d8b24a-2c23-5fd9-9074-04b58e3f3c63",
-    "atividade": "Tempo e medidas: novo encontro 2",
+    "atividade": "O filme das dez horas",
     "etapa": 0,
-    "tipo": "numeric"
+    "tipo": "choice"
   },
   {
     "id": "29d8b24a-2c23-5fd9-9074-04b58e3f3c63",
-    "atividade": "Tempo e medidas: novo encontro 2",
+    "atividade": "O filme das dez horas",
     "etapa": 1,
     "tipo": "numeric"
   },
   {
     "id": "29d8b24a-2c23-5fd9-9074-04b58e3f3c63",
-    "atividade": "Tempo e medidas: novo encontro 2",
+    "atividade": "O filme das dez horas",
     "etapa": 2,
     "tipo": "numeric"
   },
@@ -1759,607 +1759,607 @@
   },
   {
     "id": "506c3da8-303a-5da0-bf14-94a769f7e701",
-    "atividade": "Intermediário · Desafio 01",
+    "atividade": "Quatro algarismos, o maior número",
     "etapa": 0,
     "tipo": "numeric"
   },
   {
     "id": "db1c22c2-a54e-50a6-a426-4698597a36c7",
-    "atividade": "Intermediário · Desafio 02",
+    "atividade": "Pequeno com cinco algarismos",
     "etapa": 0,
     "tipo": "numeric"
   },
   {
     "id": "61fa5268-7474-5cd1-b0cd-ff363940a367",
-    "atividade": "Intermediário · Desafio 03",
+    "atividade": "Pertinho de sessenta mil",
     "etapa": 0,
     "tipo": "numeric"
   },
   {
     "id": "e134fa03-98df-5ff8-a5dd-11783c8e532a",
-    "atividade": "Intermediário · Desafio 04",
+    "atividade": "Onde cabem doze dezenas?",
     "etapa": 0,
     "tipo": "numeric"
   },
   {
     "id": "f1c9399e-b5e3-5e8e-9a4f-3a1c8b962a20",
-    "atividade": "Intermediário · Desafio 05",
+    "atividade": "Três caixas contra uma",
     "etapa": 0,
     "tipo": "numeric"
   },
   {
     "id": "3c0ef131-533f-52c9-b179-5b59bb6a05a7",
-    "atividade": "Intermediário · Desafio 06",
+    "atividade": "Três números coloridos",
     "etapa": 0,
     "tipo": "numeric"
   },
   {
     "id": "e57508ad-6593-534d-a25a-73eb2f3a89c7",
-    "atividade": "Intermediário · Desafio 07",
+    "atividade": "Uma caixa a mais deste lado",
     "etapa": 0,
     "tipo": "numeric"
   },
   {
     "id": "527b7faf-e50d-59c8-bfb3-dd7cf49a23c7",
-    "atividade": "Intermediário · Desafio 08",
+    "atividade": "Pensei, dobrei e tirei cinco",
     "etapa": 0,
     "tipo": "numeric"
   },
   {
     "id": "66aaf03b-059b-5ef0-acb7-13502ddda00c",
-    "atividade": "Intermediário · Desafio 09",
+    "atividade": "Figura número vinte e oito",
     "etapa": 0,
-    "tipo": "justification"
+    "tipo": "choice"
   },
   {
     "id": "db72757a-a9ee-5a13-a8c3-0461bafcfd2f",
-    "atividade": "Intermediário · Desafio 10",
+    "atividade": "Em que lugar está o 40?",
     "etapa": 0,
-    "tipo": "justification"
+    "tipo": "numeric"
   },
   {
     "id": "33f7a2da-a1a7-57ad-bbbd-52f426ff9b87",
-    "atividade": "Intermediário · Desafio 11",
+    "atividade": "Somando de meio em meio",
     "etapa": 0,
-    "tipo": "justification"
+    "tipo": "numeric"
   },
   {
     "id": "eebbc246-b7db-5f47-a088-086a4bcd7094",
-    "atividade": "Intermediário · Desafio 12",
+    "atividade": "Quem ocupa o lugar 31?",
     "etapa": 0,
-    "tipo": "justification"
+    "tipo": "choice"
   },
   {
     "id": "3467d07b-3194-511a-bc5a-904be64e1df6",
-    "atividade": "Intermediário · Desafio 13",
+    "atividade": "Quantos separam Debinha de Dedé?",
     "etapa": 0,
     "tipo": "numeric"
   },
   {
     "id": "67fd947f-d20b-5403-b382-03a2a7a9f03c",
-    "atividade": "Intermediário · Desafio 14",
+    "atividade": "Uma fila em três pedaços",
     "etapa": 0,
     "tipo": "numeric"
   },
   {
     "id": "7cb1ca3d-9590-56b4-8be2-8fc1d5a4f61d",
-    "atividade": "Intermediário · Desafio 15",
+    "atividade": "Fila contada das duas pontas",
     "etapa": 0,
     "tipo": "numeric"
   },
   {
     "id": "8948f92e-fcab-5a55-ad84-a671cbedacdc",
-    "atividade": "Intermediário · Desafio 16",
+    "atividade": "Dedé bem no meio",
     "etapa": 0,
     "tipo": "numeric"
   },
   {
     "id": "d2f76b64-4e2f-5f15-ac08-417af1441f10",
-    "atividade": "Intermediário · Desafio 17",
+    "atividade": "Um passeio em minutos",
     "etapa": 0,
     "tipo": "numeric"
   },
   {
     "id": "1db61ccc-5aee-5a03-b2b3-12fd7582f070",
-    "atividade": "Intermediário · Desafio 18",
+    "atividade": "Quanto tempo na natação?",
     "etapa": 0,
-    "tipo": "numeric"
+    "tipo": "choice"
   },
   {
     "id": "b34a8871-c15f-50bc-a3eb-1ccaef4072e6",
-    "atividade": "Intermediário · Desafio 19",
+    "atividade": "Vinte minutos para o lanche",
     "etapa": 0,
     "tipo": "numeric"
   },
   {
     "id": "bc51a541-e5cb-58c2-a92b-27b6b5d97a5f",
-    "atividade": "Intermediário · Desafio 20",
+    "atividade": "Vôlei mais longo que futebol",
     "etapa": 0,
     "tipo": "numeric"
   },
   {
     "id": "0dd18a66-86d3-5470-aaf0-38d8a1434039",
-    "atividade": "Intermediário · Desafio 21",
+    "atividade": "Medida que começa quebrada",
     "etapa": 0,
     "tipo": "numeric"
   },
   {
     "id": "db06159e-4f52-52b9-8caf-a1adab82a380",
-    "atividade": "Intermediário · Desafio 22",
+    "atividade": "Largada na marca dois e meio",
     "etapa": 0,
     "tipo": "numeric"
   },
   {
     "id": "2f4d0970-72f1-519d-9eda-e16f13e23846",
-    "atividade": "Intermediário · Desafio 23",
+    "atividade": "Três quartos no tracinho certo",
     "etapa": 0,
     "tipo": "numeric"
   },
   {
     "id": "8986340e-b66f-5d03-9930-5c63c98abddd",
-    "atividade": "Intermediário · Desafio 24",
+    "atividade": "O sétimo tracinho da reta",
     "etapa": 0,
     "tipo": "numeric"
   },
   {
     "id": "99bfab37-7e22-5fa2-85bc-fc4e60d1ce5d",
-    "atividade": "Intermediário · Desafio 25",
+    "atividade": "Um terço do que sobrou",
     "etapa": 0,
     "tipo": "numeric"
   },
   {
     "id": "1fa44f89-8b89-55c5-b51e-523892c2e617",
-    "atividade": "Intermediário · Desafio 26",
+    "atividade": "Quantas peças Debinha gastou?",
     "etapa": 0,
     "tipo": "numeric"
   },
   {
     "id": "a42cea56-e71d-5263-b313-dc0580004c87",
-    "atividade": "Intermediário · Desafio 27",
+    "atividade": "Barras iguais, cortes diferentes",
     "etapa": 0,
     "tipo": "numeric"
   },
   {
     "id": "39f9b964-cddd-5a26-b2a1-d73fe79618a0",
-    "atividade": "Intermediário · Desafio 28",
+    "atividade": "Dez peças depois dos gastos",
     "etapa": 0,
     "tipo": "numeric"
   },
   {
     "id": "5b252613-170f-5584-8134-b83a04d6acb0",
-    "atividade": "Intermediário · Desafio 29",
+    "atividade": "Quem comeu mais chocolate?",
     "etapa": 0,
-    "tipo": "numeric"
+    "tipo": "choice"
   },
   {
     "id": "aa386a1e-84a0-5469-8da6-8915b6170753",
-    "atividade": "Intermediário · Desafio 30",
+    "atividade": "O jogo em promoção",
     "etapa": 0,
     "tipo": "numeric"
   },
   {
     "id": "e692893e-da1b-51b0-ad49-0feea50c85f3",
-    "atividade": "Intermediário · Desafio 31",
+    "atividade": "Subiu, depois caiu",
     "etapa": 0,
     "tipo": "numeric"
   },
   {
     "id": "f2b0297f-14b3-55d2-937b-5f75964ad1fc",
-    "atividade": "Intermediário · Desafio 32",
+    "atividade": "Troco da mochila com desconto",
     "etapa": 0,
     "tipo": "numeric"
   },
   {
     "id": "dff9ba25-3de0-5cc3-a3af-290eaeb9139b",
-    "atividade": "Intermediário · Desafio 33",
+    "atividade": "Uma rua de três centímetros",
     "etapa": 0,
     "tipo": "numeric"
   },
   {
     "id": "8529e862-8537-5b83-ae7a-3327c39fc908",
-    "atividade": "Intermediário · Desafio 34",
+    "atividade": "Entre o três e o quatro",
     "etapa": 0,
     "tipo": "numeric"
   },
   {
     "id": "36efaf8a-db90-56e3-8a93-b437acb225d6",
-    "atividade": "Intermediário · Desafio 35",
+    "atividade": "Como a rua cabe no mapa?",
     "etapa": 0,
     "tipo": "numeric"
   },
   {
     "id": "5ee7e477-8a3c-5dc9-9f0b-e9b2c91e332b",
-    "atividade": "Intermediário · Desafio 36",
+    "atividade": "Dois pedaços de caminho no mapa",
     "etapa": 0,
     "tipo": "numeric"
   },
   {
     "id": "1ae20b5c-5a7f-55aa-86cc-71ce186e2d34",
-    "atividade": "Intermediário · Desafio 37",
+    "atividade": "Duas mesas e uma fita",
     "etapa": 0,
     "tipo": "numeric"
   },
   {
     "id": "ca050ac9-646b-58a2-bd79-465151cd6990",
-    "atividade": "Intermediário · Desafio 38",
+    "atividade": "Fita em volta de três mesas",
     "etapa": 0,
     "tipo": "numeric"
   },
   {
     "id": "514c6133-226b-5ec0-9c5d-24b2b45fd48c",
-    "atividade": "Intermediário · Desafio 39",
+    "atividade": "Dois tapetes encostados",
     "etapa": 0,
     "tipo": "numeric"
   },
   {
     "id": "a131c265-950c-5ac1-b608-79ffc4ac81f7",
-    "atividade": "Intermediário · Desafio 40",
+    "atividade": "Tapetes em forma de L",
     "etapa": 0,
     "tipo": "numeric"
   },
   {
     "id": "197c9f41-5894-5e65-a5c0-0a4810eb383a",
-    "atividade": "Intermediário · Desafio 41",
+    "atividade": "Um buraco no piso",
     "etapa": 0,
     "tipo": "numeric"
   },
   {
     "id": "29cc7f06-a81b-515a-98b0-60e190ee4650",
-    "atividade": "Intermediário · Desafio 42",
+    "atividade": "A volta toda do tapete",
     "etapa": 0,
     "tipo": "numeric"
   },
   {
     "id": "630bdcc3-6c88-5d58-874b-11cb229c8c4f",
-    "atividade": "Intermediário · Desafio 43",
+    "atividade": "Dois pedaços a menos no piso",
     "etapa": 0,
     "tipo": "numeric"
   },
   {
     "id": "f4b610c2-a0c9-50d0-a9c2-c1ad73fadef2",
-    "atividade": "Intermediário · Desafio 44",
+    "atividade": "O pedaço que saiu do piso",
     "etapa": 0,
     "tipo": "numeric"
   },
   {
     "id": "422787ca-8ce8-54e3-b9f1-949f8960d94d",
-    "atividade": "Intermediário · Desafio 45",
+    "atividade": "Torres em escadinha",
     "etapa": 0,
     "tipo": "numeric"
   },
   {
     "id": "288165d5-e398-580e-92dc-d1a7a07cc3f6",
-    "atividade": "Intermediário · Desafio 46",
+    "atividade": "Cubinhos para empatar as torres",
     "etapa": 0,
     "tipo": "numeric"
   },
   {
     "id": "0b5752e8-3448-5367-8b55-b92b98016d5a",
-    "atividade": "Intermediário · Desafio 47",
+    "atividade": "Passa cubinho de torre em torre",
     "etapa": 0,
     "tipo": "numeric"
   },
   {
     "id": "28358ce9-c7c0-51c6-8ed4-5363bc6e0aac",
-    "atividade": "Intermediário · Desafio 48",
+    "atividade": "A próxima torre tem mais um",
     "etapa": 0,
     "tipo": "numeric"
   },
   {
     "id": "016f03a3-0e48-5e80-977e-d0c3d42d3f2b",
-    "atividade": "Intermediário · Desafio 49",
+    "atividade": "Treze toques na roda-gigante",
     "etapa": 0,
-    "tipo": "numeric"
+    "tipo": "choice"
   },
   {
     "id": "c0923251-229b-57f4-8707-0f023807990a",
-    "atividade": "Intermediário · Desafio 50",
+    "atividade": "Ponteiros em canto reto",
     "etapa": 0,
-    "tipo": "numeric"
+    "tipo": "choice"
   },
   {
     "id": "0dbc9317-2df4-52f6-b516-2401158fce72",
-    "atividade": "Intermediário · Desafio 51",
+    "atividade": "Onde para a cabine azul?",
     "etapa": 0,
-    "tipo": "numeric"
+    "tipo": "choice"
   },
   {
     "id": "fa9004cf-e87b-514a-8457-a4430fe687b5",
-    "atividade": "Intermediário · Desafio 52",
+    "atividade": "O relógio visto no espelho",
     "etapa": 0,
-    "tipo": "numeric"
+    "tipo": "choice"
   },
   {
     "id": "5b33d6c1-4512-5856-9139-12ae1b6922c3",
-    "atividade": "Intermediário · Desafio 53",
+    "atividade": "Clube da bola e do xadrez",
     "etapa": 0,
     "tipo": "numeric"
   },
   {
     "id": "be77f8f8-694c-52c6-a258-f18009b0419e",
-    "atividade": "Intermediário · Desafio 54",
+    "atividade": "Bolinha tirada sem olhar",
     "etapa": 0,
-    "tipo": "numeric"
+    "tipo": "choice"
   },
   {
     "id": "8fcde953-a0da-5131-8a93-4d6f465e560d",
-    "atividade": "Intermediário · Desafio 55",
+    "atividade": "Manga ou uva, nunca as duas",
     "etapa": 0,
     "tipo": "numeric"
   },
   {
     "id": "f7194c11-7e88-586e-acb1-6cb324be4c2e",
-    "atividade": "Intermediário · Desafio 56",
+    "atividade": "Quem nada também corre?",
     "etapa": 0,
     "tipo": "numeric"
   },
   {
     "id": "ac4aff75-6936-579d-acd9-114d1474491e",
-    "atividade": "Intermediário · Desafio 57",
+    "atividade": "Um crachá proibido",
     "etapa": 0,
     "tipo": "numeric"
   },
   {
     "id": "16443951-b519-5b12-9ae7-8293cf43df23",
-    "atividade": "Intermediário · Desafio 58",
+    "atividade": "Placares com vitória do Azul",
     "etapa": 0,
     "tipo": "numeric"
   },
   {
     "id": "42338f08-5452-5a1b-9c48-8dbec5d56709",
-    "atividade": "Intermediário · Desafio 59",
+    "atividade": "A estrela perdeu duas molduras",
     "etapa": 0,
     "tipo": "numeric"
   },
   {
     "id": "c6693d30-f1c6-5b51-bbb3-039fa02bda94",
-    "atividade": "Intermediário · Desafio 60",
+    "atividade": "O torneio de cinco times",
     "etapa": 0,
     "tipo": "numeric"
   },
   {
     "id": "4804911f-7bbd-5a8a-ab75-cedf6f80ef73",
-    "atividade": "Intermediário · Desafio 61",
+    "atividade": "Um ponto fechado no caminho",
     "etapa": 0,
     "tipo": "numeric"
   },
   {
     "id": "22ce80b7-80d4-5ef1-988b-fea47653c3e7",
-    "atividade": "Intermediário · Desafio 62",
+    "atividade": "Rotas do robô até a estrela",
     "etapa": 0,
     "tipo": "numeric"
   },
   {
     "id": "8a0128cb-db2e-561c-aa7c-7a4ebf772463",
-    "atividade": "Intermediário · Desafio 63",
+    "atividade": "Parada obrigatória no ponto rosa",
     "etapa": 0,
     "tipo": "numeric"
   },
   {
     "id": "6a08cac9-2d47-5e2c-8544-9ef848e55f9b",
-    "atividade": "Intermediário · Desafio 64",
+    "atividade": "Listrado é sempre triângulo?",
     "etapa": 0,
-    "tipo": "justification"
+    "tipo": "choice"
   },
   {
     "id": "0e95fc73-421e-5111-bfa2-ffe0f73bc8fd",
-    "atividade": "Intermediário · Desafio 65",
+    "atividade": "Quem é o dono do cão?",
     "etapa": 0,
-    "tipo": "numeric"
+    "tipo": "choice"
   },
   {
     "id": "1b96fe11-7100-5108-a016-07d8bee0c4a7",
-    "atividade": "Intermediário · Desafio 66",
+    "atividade": "Logo depois do primeiro lugar",
     "etapa": 0,
-    "tipo": "numeric"
+    "tipo": "choice"
   },
   {
     "id": "067c23c3-0d65-506e-b765-efa1ddf40e88",
-    "atividade": "Intermediário · Desafio 67",
+    "atividade": "Três caixas e uma verdade",
     "etapa": 0,
-    "tipo": "numeric"
+    "tipo": "choice"
   },
   {
     "id": "d9bc1f13-9ac8-57a7-9d52-d1ab8b69d396",
-    "atividade": "Intermediário · Desafio 68",
+    "atividade": "Quem ficou com a uva?",
     "etapa": 0,
-    "tipo": "numeric"
+    "tipo": "choice"
   },
   {
     "id": "27796ca0-f8b1-5952-8181-0bb7c041300e",
-    "atividade": "Intermediário · Desafio 69",
+    "atividade": "Treze bolas em caixas",
     "etapa": 0,
     "tipo": "numeric"
   },
   {
     "id": "10852738-f86b-5fa1-ab7a-bbe4e38ac564",
-    "atividade": "Intermediário · Desafio 70",
+    "atividade": "O barco de três lugares",
     "etapa": 0,
     "tipo": "numeric"
   },
   {
     "id": "98b374f6-a493-58b4-8e83-0fd7703dd55b",
-    "atividade": "Intermediário · Desafio 71",
+    "atividade": "A página que não encheu",
     "etapa": 0,
     "tipo": "numeric"
   },
   {
     "id": "f002bdbb-95c3-56bd-81aa-da3bafdc9de5",
-    "atividade": "Intermediário · Desafio 72",
+    "atividade": "Lugares vazios na última mesa",
     "etapa": 0,
     "tipo": "numeric"
   },
   {
     "id": "1b265df8-ecc9-5d01-9213-c8ceda0e75b9",
-    "atividade": "Intermediário · Desafio 73",
+    "atividade": "Dois zeros no meio da conta",
     "etapa": 0,
     "tipo": "numeric"
   },
   {
     "id": "49ad7e69-296f-561b-ac90-a541d04cc08d",
-    "atividade": "Intermediário · Desafio 74",
+    "atividade": "Quanto falta para o álbum?",
     "etapa": 0,
     "tipo": "numeric"
   },
   {
     "id": "a3d6411e-a983-53f1-9557-cfac2a12914b",
-    "atividade": "Intermediário · Desafio 75",
+    "atividade": "Uma cidade em número redondo",
     "etapa": 0,
     "tipo": "numeric"
   },
   {
     "id": "04109694-6b67-5b1b-8007-43c95606dad8",
-    "atividade": "Intermediário · Desafio 76",
+    "atividade": "Qual deles fica mais perto?",
     "etapa": 0,
     "tipo": "numeric"
   },
   {
     "id": "cbefc7a9-1df9-5b03-a314-9d660549a743",
-    "atividade": "Intermediário · Desafio 77",
+    "atividade": "Um canteiro em quatro partes",
     "etapa": 0,
     "tipo": "numeric"
   },
   {
     "id": "95081cdc-4a3e-5f63-8378-aedbfd168f64",
-    "atividade": "Intermediário · Desafio 78",
+    "atividade": "Tinta em três lados do cubinho",
     "etapa": 0,
     "tipo": "numeric"
   },
   {
     "id": "7acbb9eb-a8b1-58ed-98f7-c6ae475c8ca4",
-    "atividade": "Intermediário · Desafio 79",
+    "atividade": "As partes que Dedé esqueceu",
     "etapa": 0,
     "tipo": "numeric"
   },
   {
     "id": "26e05755-e38d-5950-a7e8-6fd3d5fabc75",
-    "atividade": "Intermediário · Desafio 80",
+    "atividade": "Quantos azulejos no painel?",
     "etapa": 0,
     "tipo": "numeric"
   },
   {
     "id": "d973b572-8b4e-536b-b78a-1dca5403d900",
-    "atividade": "Intermediário · Desafio 81",
+    "atividade": "Adesivos sem pacote",
     "etapa": 0,
     "tipo": "numeric"
   },
   {
     "id": "cb07b0e9-0109-55f3-b8af-26e83882e1c4",
-    "atividade": "Intermediário · Desafio 82",
+    "atividade": "Todos a bordo para a festa",
     "etapa": 0,
     "tipo": "numeric"
   },
   {
     "id": "07ae7274-1fc2-52eb-9eee-30c24f8860b4",
-    "atividade": "Intermediário · Desafio 83",
+    "atividade": "O último pacote de adesivos",
     "etapa": 0,
     "tipo": "numeric"
   },
   {
     "id": "d252f358-07a9-5cea-aeb8-45e738af23fb",
-    "atividade": "Intermediário · Desafio 84",
+    "atividade": "Voltas no trenzinho",
     "etapa": 0,
     "tipo": "numeric"
   },
   {
     "id": "d689526c-b35f-5b51-bd0f-8ee2c96dbc9d",
-    "atividade": "Intermediário · Desafio 85",
+    "atividade": "Quanto ainda cabe na caixa?",
     "etapa": 0,
     "tipo": "numeric"
   },
   {
     "id": "11398d4c-828d-5459-b234-6e2b4f38c5d4",
-    "atividade": "Intermediário · Desafio 86",
+    "atividade": "Arroz e feijão na mesma caixa",
     "etapa": 0,
     "tipo": "numeric"
   },
   {
     "id": "c6ec6ec9-6b91-5704-830d-de3c8653f8d2",
-    "atividade": "Intermediário · Desafio 87",
+    "atividade": "Mais um pacote na sacola?",
     "etapa": 0,
     "tipo": "numeric"
   },
   {
     "id": "8aa21cef-6420-5f44-a351-a42564b181e4",
-    "atividade": "Intermediário · Desafio 88",
+    "atividade": "O livro que pesou demais",
     "etapa": 0,
     "tipo": "numeric"
   },
   {
     "id": "afcac001-c8f7-5ec2-9731-f25bbf63c4ae",
-    "atividade": "Intermediário · Desafio 89",
+    "atividade": "Apito final, que horas são?",
     "etapa": 0,
-    "tipo": "numeric"
+    "tipo": "choice"
   },
   {
     "id": "2ba65380-e8c4-5384-959e-a2b4c613c915",
-    "atividade": "Intermediário · Desafio 90",
+    "atividade": "Que horas acaba o teatro?",
     "etapa": 0,
-    "tipo": "numeric"
+    "tipo": "choice"
   },
   {
     "id": "faba73b7-0b3b-5f11-a71e-637bc0ae92ba",
-    "atividade": "Intermediário · Desafio 91",
+    "atividade": "Que horas o filme começou?",
     "etapa": 0,
-    "tipo": "numeric"
+    "tipo": "choice"
   },
   {
     "id": "51a5346c-1ecc-535e-a6e4-8d290805eb54",
-    "atividade": "Intermediário · Desafio 92",
+    "atividade": "Ônibus com parada no caminho",
     "etapa": 0,
-    "tipo": "numeric"
+    "tipo": "choice"
   },
   {
     "id": "ed8db0cf-3544-5109-a319-36e851ff67d0",
-    "atividade": "Intermediário · Desafio 93",
+    "atividade": "O retângulo de menor contorno",
     "etapa": 0,
     "tipo": "numeric"
   },
   {
     "id": "828c812b-c037-520f-a8c6-eb725109adaf",
-    "atividade": "Intermediário · Desafio 94",
+    "atividade": "A folha dobrada duas vezes",
     "etapa": 0,
-    "tipo": "numeric"
+    "tipo": "choice"
   },
   {
     "id": "3a2bd381-f9c4-5367-a3cf-829c02dd3d8c",
-    "atividade": "Intermediário · Desafio 95",
+    "atividade": "Caça aos cantos retos",
     "etapa": 0,
     "tipo": "numeric"
   },
   {
     "id": "63247105-8ce7-521c-93e6-dfbd185c2b34",
-    "atividade": "Intermediário · Desafio 96",
+    "atividade": "O quadrado perdeu uma ponta",
     "etapa": 0,
     "tipo": "numeric"
   },
   {
     "id": "5bc37072-17ef-50c6-9d00-b4f49a8abd96",
-    "atividade": "Intermediário · Desafio 97",
+    "atividade": "Quatro cantos retos, quais figuras?",
     "etapa": 0,
-    "tipo": "numeric"
+    "tipo": "choice"
   },
   {
     "id": "ce090af0-57f6-505a-af88-bebbeed6d695",
-    "atividade": "Intermediário · Desafio 98",
+    "atividade": "Guardando bolinhas sem olhar",
     "etapa": 0,
     "tipo": "numeric"
   },
   {
     "id": "e2e91052-04d3-5d44-8e3f-0d96bcf83fc2",
-    "atividade": "Intermediário · Desafio 99",
+    "atividade": "A roleta para no azul?",
     "etapa": 0,
-    "tipo": "numeric"
+    "tipo": "choice"
   },
   {
     "id": "cba7fe96-11cf-5cc3-8855-a78aee9980e7",
-    "atividade": "Intermediário · Desafio 100",
+    "atividade": "Três meias da mesma cor",
     "etapa": 0,
     "tipo": "numeric"
   },
   {
     "id": "3fa4011c-9c47-578a-ab6f-bd06c6e706e8",
-    "atividade": "Intermediário · Desafio 101",
+    "atividade": "Uva e limão no mesmo pote",
     "etapa": 0,
     "tipo": "numeric"
   },
@@ -2379,6 +2379,6 @@
     "id": "d1f91fee-1b5d-5880-ab07-0ff7d88fbcfd",
     "atividade": "Oficina de peças · Intermediário",
     "etapa": 2,
-    "tipo": "justification"
+    "tipo": "choice"
   }
 ]

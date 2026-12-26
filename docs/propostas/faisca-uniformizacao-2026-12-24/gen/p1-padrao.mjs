@@ -13,7 +13,7 @@ pr('Main', 'Os botões da Faísca', 'padrao', 1600, folha('Os botões da Faísca
   lin(denovo(), 'Tentar de novo', 'Quando algo não abriu, não guardou ou a resposta ainda não deu certo.') +
   lin(adulto(), 'Chamar um adulto', 'Tudo o que é decisão de adulto: conta, compra, férias, sair do aparelho.') +
   lin(outro('Voltar ao mapa', 'map'), 'A outra escolha', 'O segundo caminho, sempre branco, ao lado do botão principal.') +
-  lin(tirar(), 'Tirar', 'Vermelho só aparece para tirar ou parar. Nunca para recomeçar.') +
+  lin(tirar(), 'Tirar', 'Caixa cinza, porque dá para trazer de volta. O vermelho fica para apagar de vez ou parar.') +
   lin(dica(), 'Dica', 'Sempre com a palavra. Acaba o botão só com a lâmpada e o nome “Pista”.') +
   lin(recomecar(), 'Recomeçar', 'Sempre com a palavra. Acabam o rosa e o nome “Reiniciar”.') +
   lin(ajuda(), 'Me ajuda', 'Nas ferramentas, na aula e em Recados.') +

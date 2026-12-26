@@ -98,7 +98,7 @@ function Murais({ v }: Readonly<{ v: Valores }>) {
     [5, 1],
   ]).slice(0, 2)
   const pintadas = lista<number>(v, 'pintadas', [4, 0])
-  const nomes = lista<string>(v, 'nomes', ['Ana', 'Caio'])
+  const nomes = lista<string>(v, 'nomes', ['Debinha', 'Dedé'])
   const w = 210,
     h = 130,
     y0 = 56
@@ -880,28 +880,25 @@ function Roleta({ v }: Readonly<{ v: Valores }>) {
   )
 }
 
-/** Uma criança com um balão de fala (até 4 linhas). */
+/** Debinha (ou Dedé), no desenho da plataforma, com um balão de fala (até 4 linhas). */
 function Balao({ v }: Readonly<{ v: Valores }>) {
   const linhas = lista<string>(v, 'linhas', [
     'Todo número que',
     'termina em 4 é',
     'múltiplo de 4!',
   ]).slice(0, 4)
+  const nome = txt(v, 'nome', 'Debinha')
   return (
     <>
-      <circle cx={84} cy={150} r={34} fill="#f6d8ae" stroke={TINTA} strokeWidth={4} />
-      <path d="M38 262 q0 -72 46 -72 q46 0 46 72z" fill="#9fb5e8" stroke={TINTA} strokeWidth={4} />
-      <circle cx={73} cy={146} r={3.5} fill={TINTA} />
-      <circle cx={95} cy={146} r={3.5} fill={TINTA} />
-      <path
-        d="M74 162 q10 8 20 0"
-        fill="none"
-        stroke={TINTA}
-        strokeWidth={3}
-        strokeLinecap="round"
+      <image
+        href={`/ilustra/${nome === 'Dedé' ? 'dede' : 'debinha'}-flat-rosto.webp`}
+        x={18}
+        y={132}
+        width={132}
+        height={132}
       />
       <Txt x={84} y={290} size={22}>
-        {txt(v, 'nome', 'Léo')}
+        {nome}
       </Txt>
       <path
         d="M170 30 H490 Q506 30 506 46 V194 Q506 210 490 210 H214 L150 250 L180 210 H170 Q154 210 154 194 V46 Q154 30 170 30Z"

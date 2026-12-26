@@ -127,6 +127,15 @@ describe('falas do canvas', () => {
     expect(faiscaHouseClueSpeech({ item: 'gato', rule: 'em', slot: 1 })).toBe(
       'O gato mora na casa amarela.',
     )
+    expect(faiscaHouseClueSpeech({ item: 'coelho', rule: 'direita', other: 'gato' })).toBe(
+      'O coelho mora à direita do gato.',
+    )
+    expect(faiscaHouseClueSpeech({ item: 'debinha', rule: 'antes', other: 'dede' })).toBe(
+      'Debinha é mais alta que Dedé.',
+    )
+    expect(faiscaHouseClueSpeech({ item: 'dede', rule: 'antes', other: 'zappy' })).toBe(
+      'Dedé é mais alto que Zappy.',
+    )
   })
 
   test('a torre que parece 8 gira sozinha; contar a menos separa', () => {

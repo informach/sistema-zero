@@ -5,7 +5,9 @@ import type { ProvaDoConstrutor } from './tipos'
  * autorais em 3 blocos de 8 (3, 4 e 5 pontos), todas com figura e correção sem álgebra. A criança
  * não vê pontos nem desconto; ficam no relatório. Os temas seguem o canvas: o que a 1ª fase já
  * cobre sobe um degrau numa situação nova; as três caixas com o dobro e os sinais que tocam juntos
- * aparecem uma vez cada, com as barras e a linha do tempo desenhadas. A certa aparece 5 vezes em
+ * aparecem uma vez cada, com as barras e a linha do tempo desenhadas. Fração de oitavos,
+ * porcentagem, chance e contorno com medida ficam nas outras provas: aqui entram a peça que
+ * completa, a folha furada, a vista de trás, a fila e o quadro sem repetir. A certa aparece 5 vezes em
  * A, B, C e E e 4 vezes em D.
  */
 export const CANGURU_P: ProvaDoConstrutor = {
@@ -17,6 +19,7 @@ export const CANGURU_P: ProvaDoConstrutor = {
     {
       tema: 'Quantas dezenas cabem num número',
       aula: 19,
+      treino: { nivel: 'basico', jogo: 17, caso: 'mo.construtor.decimal.basic.4' },
       pontos: 3,
       enunciado: 'No cofre há 2350 reais. Quantas notas de 10 reais formam esse mesmo valor?',
       figura: {
@@ -40,6 +43,7 @@ export const CANGURU_P: ProvaDoConstrutor = {
     {
       tema: 'A régua que não começa no zero',
       aula: 22,
+      treino: { nivel: 'basico', jogo: 22, caso: 'mo.construtor.regua.basic.3' },
       pontos: 3,
       enunciado:
         'A régua quebrou e agora começa no 5. O lápis vai do 7 ao 16. Quantos centímetros mede o lápis?',
@@ -64,6 +68,7 @@ export const CANGURU_P: ProvaDoConstrutor = {
     {
       tema: 'Ler o relógio e somar minutos',
       aula: 2,
+      treino: { nivel: 'basico', jogo: 2, caso: 'mo.construtor.relogio.basic.2' },
       pontos: 3,
       enunciado:
         'O relógio mostra a hora em que o treino começou. Ele durou 50 minutos. A que horas o treino terminou?',
@@ -88,30 +93,36 @@ export const CANGURU_P: ProvaDoConstrutor = {
     {
       tema: 'Padrão que se repete em ciclos',
       aula: 3,
+      treino: { nivel: 'intermediario', jogo: 16, caso: 'padroes-iniciais-3#4' },
       pontos: 3,
       enunciado:
-        'Ana, Bia, Caio, Dedé e Edu escrevem os números em ordem, um de cada vez: Ana escreve 1, Bia 2, e assim por diante. Quem escreve o 48?',
+        'Debinha, Dedé, Helena, Júlio e Zappy escrevem os números em ordem, um de cada vez: Debinha escreve 1, Dedé 2, e assim por diante. Quem escreve o 48?',
       figura: {
         desenho: 'cop-ciclo',
         titulo: 'Quem escreve cada número',
         descricao:
-          'Uma tabela com as colunas Ana, Bia, Caio, Dedé e Edu. Nas linhas: 1 a 5, 6 a 10 e 11 a 15. Depois, reticências e a pergunta: 48, quem?',
-        valores: { nomes: ['Ana', 'Bia', 'Caio', 'Dedé', 'Edu'], linhas: 3, pergunta: '48: quem?' },
+          'Uma tabela com as colunas Debinha, Dedé, Helena, Júlio e Zappy. Nas linhas: 1 a 5, 6 a 10 e 11 a 15. Depois, reticências e a pergunta: 48, quem?',
+        valores: {
+          nomes: ['Debinha', 'Dedé', 'Helena', 'Júlio', 'Zappy'],
+          linhas: 3,
+          pergunta: '48: quem?',
+        },
       },
-      alternativas: ['Edu', 'Caio', 'Bia', 'Dedé', 'Ana'],
+      alternativas: ['Zappy', 'Helena', 'Dedé', 'Júlio', 'Debinha'],
       certa: 1,
       porques: {
-        0: 'O Edu escreve os números da tabuada do 5, como o 45 e o 50. O 48 não está nela.',
-        2: 'A Bia escreve o 47: parou um antes.',
-        3: 'O Dedé escreve o 49: passou um.',
-        4: 'A Ana escreve o 46, que começa a volta depois do 45.',
+        0: 'Zappy escreve os números da tabuada do 5, como o 45 e o 50. O 48 não está nela.',
+        2: 'Dedé escreve o 47: parou um antes.',
+        3: 'Júlio escreve o 49: passou um.',
+        4: 'Debinha escreve o 46, que começa a volta depois do 45.',
       },
       comoPensar:
-        'A cada volta, o Edu escreve 5, 10, 15, 20… Ele escreve o 45. Depois vêm a Ana com o 46, a Bia com o 47 e o Caio com o 48.',
+        'A cada volta, Zappy escreve 5, 10, 15, 20… Ele escreve o 45. Depois vêm Debinha com o 46, Dedé com o 47 e Helena com o 48.',
     },
     {
       tema: 'Ler a escala do gráfico',
       aula: 11,
+      treino: { nivel: 'basico', jogo: 11, caso: 'mo.construtor.dados.basic.1' },
       pontos: 3,
       enunciado:
         'O gráfico mostra quantos livros a turma leu em cada mês. Quantos livros a turma leu nos quatro meses juntos?',
@@ -143,6 +154,7 @@ export const CANGURU_P: ProvaDoConstrutor = {
     {
       tema: 'A vista de cima diz a altura das torres',
       aula: 6,
+      treino: { nivel: 'intermediario', jogo: 15, caso: 'laboratorio.l19.pecas-e-faces-ocultas' },
       pontos: 3,
       enunciado:
         'Na vista de cima, cada número diz quantos cubos há na torre. Quantos cubos é preciso tirar para nenhuma torre ficar com mais de 2?',
@@ -172,6 +184,7 @@ export const CANGURU_P: ProvaDoConstrutor = {
     {
       tema: 'Completar pela simetria',
       aula: 7,
+      treino: { nivel: 'basico', jogo: 14, caso: 'mo.construtor.proporcao.basic.3' },
       pontos: 3,
       enunciado:
         'Pinte só os quadradinhos que faltam para espelhar o desenho na linha tracejada. Quantos ficarão pintados ao todo?',
@@ -206,57 +219,80 @@ export const CANGURU_P: ProvaDoConstrutor = {
         'Os 4 quadradinhos fora da coluna do meio ganham um espelho do outro lado: 4 + 4 = 8. Os 2 da coluna do meio já são o próprio espelho. Ao todo, 8 + 2 = 10.',
     },
     {
-      tema: 'Frações do mesmo inteiro',
-      aula: 4,
+      tema: 'A peça que completa a figura',
+      aula: 6,
+      treino: {
+        nivel: 'intermediario',
+        jogo: 15,
+        caso: 'mo.construtor.oficina-pecas.intermediate#2',
+      },
       pontos: 3,
       enunciado:
-        'A pizza tem 8 fatias iguais. O Dedé comeu um quarto da pizza e a Debinha, três oitavos. Quantas fatias sobraram?',
+        'Falta uma peça para completar o quadrado de 4 por 4. A peça pode girar. Qual é ela?',
       figura: {
-        desenho: 'cop-pizza',
-        titulo: 'A pizza em 8 fatias',
-        descricao: 'Uma pizza redonda cortada em 8 fatias iguais, nenhuma marcada.',
-        valores: { fatias: 8 },
+        desenho: 'co-malha-l',
+        titulo: 'O quadrado incompleto',
+        descricao:
+          'Um quadrado de 4 por 4 quadradinhos com um buraco. Faltam os 3 últimos quadradinhos da fileira de cima e o 2º da fileira logo abaixo.',
+        valores: {
+          celulas: [
+            [1, 1],
+            [1, 2],
+            [3, 2],
+            [4, 2],
+            [1, 3],
+            [2, 3],
+            [3, 3],
+            [4, 3],
+            [1, 4],
+            [2, 4],
+            [3, 4],
+            [4, 4],
+          ],
+        },
       },
-      alternativas: ['5', '1', '4', '6', '3'],
+      alternativas: ['fila de 4', 'peça em T', 'peça em Z', 'quadrado de 2 por 2', 'peça em L'],
       certa: 4,
       porques: {
-        0: '5 são as fatias comidas: 2 do Dedé e 3 da Debinha.',
-        1: 'Achou que um quarto são 4 fatias. Um quarto de 8 fatias são 2.',
-        2: 'Juntou um quarto e três oitavos como 4 oitavos. Um quarto são 2 oitavos.',
-        3: 'Tirou só as fatias do Dedé.',
+        0: 'Em cima faltam só 3 em fila. O outro que falta está embaixo.',
+        1: 'No T, o quadradinho sozinho fica no meio da fila de 3. Aqui ele fica na ponta.',
+        2: 'O Z tem duas filas de 2. No buraco há uma fila de 3.',
+        3: 'O quadrado tem 2 em cima e 2 embaixo. No buraco são 3 em cima e 1 embaixo.',
       },
       comoPensar:
-        'Um quarto de 8 fatias são 2 fatias. Três oitavos são 3 fatias. Comeram 2 + 3 = 5; sobraram 8 − 5 = 3.',
+        'Olhe só o buraco. Em cima faltam 3 em fila. Embaixo falta 1, bem na ponta dessa fila. Uma fila de 3 com mais 1 na ponta é a peça em L.',
     },
 
     // 9–16 · 4 pontos
     {
-      tema: 'O lado encostado sai do contorno',
-      aula: 8,
+      tema: 'Folha dobrada e furada',
+      aula: 7,
+      treino: { nivel: 'intermediario', jogo: 14, caso: 'composicao-de-figuras-3#2' },
       pontos: 4,
       enunciado:
-        'Dois retângulos iguais, de 5 cm por 2 cm, são encostados pelo lado de 5 cm. Quantos centímetros tem o contorno da nova figura?',
+        'Dedé dobrou uma folha ao meio duas vezes. Depois fez 2 furos nela, longe das dobras. Quantos furos aparecem quando a folha abre?',
       figura: {
-        desenho: 'cop-retangulos',
-        titulo: 'Dois retângulos que vão se encostar',
+        desenho: 'papel-dobrado',
+        titulo: 'A folha dobrada duas vezes',
         descricao:
-          'Dois retângulos iguais na malha de 1 cm, de 5 cm por 2 cm, um em cima do outro, com setas mostrando que vão se encostar pelo lado de 5 cm.',
-        valores: { largura: 5, altura: 2 },
+          'Três desenhos em ordem: a folha aberta, a folha dobrada ao meio e a folha dobrada ao meio de novo, com 2 furos. Embaixo, a pergunta: ao abrir, quantos?',
+        valores: { dobras: 2, furos: 2 },
       },
-      alternativas: ['28', '18', '20', '14', '23'],
+      alternativas: ['4', '8', '2', '6', '16'],
       certa: 1,
       porques: {
-        0: 'Somou os dois contornos. O lado encostado deixa de ser contorno nas duas peças.',
-        2: '20 é a área, em quadradinhos de 1 cm.',
-        3: '14 é o contorno de um retângulo só.',
-        4: 'Tirou o lado encostado só uma vez. Ele estava nos dois contornos.',
+        0: 'Contou 2 camadas. Com duas dobras, a folha fica com 4 camadas.',
+        2: '2 são os furos que se veem na folha dobrada.',
+        3: 'Somou as 4 camadas com os 2 furos. Cada furo atravessa as 4 camadas.',
+        4: 'Contou 8 camadas. Isso pede três dobras.',
       },
       comoPensar:
-        'Juntos, eles formam um retângulo de 5 cm por 4 cm. Ande pelo contorno: 5 + 4 + 5 + 4 = 18 cm.',
+        'A primeira dobra faz 2 camadas. A segunda faz 4. Cada furo atravessa as 4 camadas e vira 4 furos. São 4 + 4 = 8.',
     },
     {
       tema: 'O caminho mais rápido',
       aula: 10,
+      treino: { nivel: 'intermediario', jogo: 9, caso: 'caminhos-2#1' },
       pontos: 4,
       enunciado:
         'Os números dizem quantos minutos leva cada trecho de rua. Qual é o menor tempo para ir da casa até a escola?',
@@ -284,9 +320,10 @@ export const CANGURU_P: ProvaDoConstrutor = {
     {
       tema: 'Combinações pela árvore',
       aula: 9,
+      treino: { nivel: 'basico', jogo: 9, caso: 'mo.construtor.contagem.basic.2' },
       pontos: 4,
       enunciado:
-        'A Debinha tem 3 blusas, 2 saias e 2 bonés. Ela sai com uma blusa, uma saia e um boné. De quantos jeitos diferentes ela pode se vestir?',
+        'Debinha tem 3 blusas, 2 saias e 2 bonés. Ela sai com uma blusa, uma saia e um boné. De quantos jeitos diferentes ela pode se vestir?',
       figura: {
         desenho: 'arvore-escolhas',
         titulo: 'A árvore das roupas',
@@ -306,31 +343,43 @@ export const CANGURU_P: ProvaDoConstrutor = {
         'Cada blusa vai com 2 saias: são 6 pares. Cada par vai com 2 bonés: 6 vezes 2 = 12 jeitos.',
     },
     {
-      tema: 'O que o resto diz',
-      aula: 21,
+      tema: 'A construção vista de trás',
+      aula: 6,
+      treino: {
+        nivel: 'intermediario',
+        jogo: 15,
+        caso: 'mo.construtor.oficina-pecas.intermediate#3',
+      },
       pontos: 4,
       enunciado:
-        'O Dedé tem 50 figurinhas e cada página do álbum tem 6 espaços. Ele enche uma página de cada vez. Quantas figurinhas faltam para completar a última página?',
+        'Você vê a construção de frente. Debinha olha por trás. Da esquerda para a direita, que alturas ela vê?',
       figura: {
-        desenho: 'cop-album',
-        titulo: 'As figurinhas e o álbum',
-        descricao: 'Uma pilha de 50 figurinhas e uma página vazia do álbum com 6 espaços.',
-        valores: { figurinhas: 50, espacos: 6 },
+        desenho: 'cp-cubos',
+        titulo: 'A construção vista de frente',
+        descricao:
+          'Uma construção de cubos com 3 torres de largura e 2 de fundo. De frente, da esquerda para a direita, aparecem alturas de 2, 3 e 1. A palavra frente está escrita embaixo.',
+        valores: {
+          torres: [
+            [2, 1, 1],
+            [1, 3, 1],
+          ],
+        },
       },
-      alternativas: ['4', '2', '8', '9', '6'],
+      alternativas: ['1, 3 e 2', '2, 3 e 1', '1, 1 e 2', '3, 2 e 1', '2, 4 e 3'],
       certa: 0,
       porques: {
-        1: '2 é o resto: as figurinhas que ficam na última página. Faltam as outras.',
-        2: '8 são as páginas cheias.',
-        3: '9 são as páginas usadas, contando a última.',
-        4: '6 é uma página inteira. A última já tem 2.',
+        1: 'Essa é a vista de frente. Por trás, a esquerda e a direita se trocam.',
+        2: 'Contou só a fileira de trás. A torre de 3 é mais alta e aparece por cima.',
+        3: 'Pôs as alturas em ordem de tamanho. Siga a ordem em que as torres estão.',
+        4: 'Somou as duas fileiras. Em cada lugar aparece só a torre mais alta.',
       },
       comoPensar:
-        '8 páginas cheias usam 48 figurinhas. Sobram 2 para a 9ª página, que tem 6 espaços: faltam 6 − 2 = 4.',
+        'De frente aparecem 2, 3 e 1. Quem olha por trás vê os mesmos lugares na ordem contrária: 1, 3 e 2. Em cada lugar vale a torre mais alta.',
     },
     {
       tema: 'Quem não está em nenhum grupo',
       aula: 16,
+      treino: { nivel: 'avancado', jogo: 21, caso: 'mo.construtor.conjuntos.advanced.1' },
       pontos: 4,
       enunciado:
         'Na turma de 30 alunos, 18 têm cachorro, 10 têm gato e 6 têm os dois. Quantos alunos não têm nem cachorro nem gato?',
@@ -353,32 +402,34 @@ export const CANGURU_P: ProvaDoConstrutor = {
         'Só cachorro: 18 − 6 = 12. Só gato: 10 − 6 = 4. Com os 6 dos dois, são 12 + 4 + 6 = 22 com bicho. Sem nenhum: 30 − 22 = 8.',
     },
     {
-      tema: 'Duas porcentagens da mesma base',
-      aula: 13,
+      tema: 'A fila contada dos dois lados',
+      aula: 12,
+      treino: { nivel: 'intermediario', jogo: 11, caso: 'mo.construtor.fila.intermediate.2' },
       pontos: 4,
       enunciado:
-        'O muro tem 40 tijolos. A turma pintou 25% dos tijolos de azul e 10% de vermelho. Cada tijolo recebeu no máximo uma cor. Quantos tijolos ficaram sem pintar?',
+        'Debinha é a 6ª da frente para trás. Helena é a 4ª de trás para a frente. Entre as duas há 3 pessoas. Quantas pessoas há na fila?',
       figura: {
-        desenho: 'cop-muro',
-        titulo: 'O muro de 40 tijolos',
+        desenho: 'fila-duas-pistas',
+        titulo: 'A fila de Debinha e Helena',
         descricao:
-          'Um muro de 4 fileiras de 10 tijolos, nenhum pintado. Embaixo: 40 tijolos, 25% azul e 10% vermelho.',
-        valores: { colunas: 10, linhas: 4 },
+          'Uma fila de pessoas, da frente para trás. Debinha é a 6ª da frente. Atrás dela vêm 3 pessoas e depois Helena, que é a 4ª de trás. Reticências mostram que há mais pessoas nas pontas.',
+        valores: { frente: 6, tras: 4, entre: 3, nomeA: 'Debinha', nomeB: 'Helena' },
       },
-      alternativas: ['14', '26', '5', '65', '30'],
+      alternativas: ['10', '13', '15', '14', '12'],
       certa: 1,
       porques: {
-        0: '14 são os pintados: 10 azuis e 4 vermelhos.',
-        2: 'Tirou 35 tijolos. 25% e 10% são partes de 40, não números de tijolos.',
-        3: '65% é a parte sem pintar, não o número de tijolos.',
-        4: 'Tirou só os azuis.',
+        0: 'Somou 6 e 4 e esqueceu as 3 pessoas que estão entre as duas.',
+        2: 'Contou Debinha e Helena de novo, junto com as pessoas do meio.',
+        3: 'Contou uma delas duas vezes. O 6 já conta Debinha, e o 4 já conta Helena.',
+        4: 'Contou só 2 pessoas entre as duas. São 3.',
       },
       comoPensar:
-        '25% é um quarto: um quarto de 40 são 10 tijolos. 10% é um décimo: 4 tijolos. Pintaram 14; sem pintar: 40 − 14 = 26.',
+        'Da frente até Debinha são 6 pessoas, com ela. Entre as duas há 3. De Helena até o fim são 4, com ela. Juntando: 6 + 3 + 4 = 13.',
     },
     {
       tema: 'De um mês para o outro',
       aula: 23,
+      treino: { nivel: 'basico', jogo: 23, caso: 'mo.construtor.calendario.basic.4' },
       pontos: 4,
       enunciado:
         'O dia 1º de março foi um domingo. Março tem 31 dias. Em que dia da semana cai o dia 1º de abril?',
@@ -403,6 +454,7 @@ export const CANGURU_P: ProvaDoConstrutor = {
     {
       tema: 'Trocar na balança',
       aula: 5,
+      treino: { nivel: 'intermediario', jogo: 1, caso: 'balancas-2#5' },
       pontos: 4,
       enunciado:
         'Na balança 1, 3 bolas pesam o mesmo que 2 blocos. Na balança 2, há 6 blocos. Quantas bolas é preciso pôr no prato vazio para equilibrar?',
@@ -436,6 +488,7 @@ export const CANGURU_P: ProvaDoConstrutor = {
     {
       tema: 'Garantir uma de cada no pior caso',
       aula: 15,
+      treino: { nivel: 'intermediario', jogo: 19, caso: 'mo.construtor.gavetas.intermediate.4' },
       pontos: 5,
       enunciado:
         'No pote há 6 balas de morango, 4 de uva e 3 de limão. Sem olhar, quantas balas é preciso tirar para ter certeza de uma de cada sabor?',
@@ -464,6 +517,7 @@ export const CANGURU_P: ProvaDoConstrutor = {
     {
       tema: 'Contar pelo que falta',
       aula: 9,
+      treino: { nivel: 'intermediario', jogo: 4, caso: 'mo.construtor.contagem.intermediate.3' },
       pontos: 5,
       enunciado:
         'O cadeado tem 2 rodinhas, cada uma com os números de 1 a 5. Quantas senhas diferentes têm pelo menos um 5?',
@@ -488,6 +542,7 @@ export const CANGURU_P: ProvaDoConstrutor = {
     {
       tema: 'Provar que é o maior',
       aula: 24,
+      treino: { nivel: 'basico', jogo: 24, caso: 'mo.construtor.extremos.basic.4' },
       pontos: 5,
       enunciado:
         'Os algarismos de um número somam 10, e nenhum algarismo se repete. Qual é o maior número assim?',
@@ -536,6 +591,7 @@ export const CANGURU_P: ProvaDoConstrutor = {
     {
       tema: 'Sinais que tocam juntos',
       aula: 3,
+      treino: { nivel: 'avancado', jogo: 17, caso: 'mo.construtor.ciclo.advanced.3' },
       pontos: 5,
       enunciado:
         'Às 9h, o sino e a buzina tocaram juntos. O sino toca a cada 6 minutos; a buzina, a cada 8. Quando tocam juntos pela 2ª vez depois disso?',
@@ -560,9 +616,10 @@ export const CANGURU_P: ProvaDoConstrutor = {
     {
       tema: 'Três caixas com o dobro, em barras',
       aula: 18,
+      treino: { nivel: 'basico', jogo: 18, caso: 'mo.construtor.operacoes.basic.3' },
       pontos: 5,
       enunciado:
-        'A Debinha guardou 42 lápis em três caixas. A do meio tem o dobro da menor, e a maior tem o dobro da do meio. Quantos lápis há na maior?',
+        'Debinha guardou 42 lápis em três caixas. A do meio tem o dobro da menor, e a maior tem o dobro da do meio. Quantos lápis há na maior?',
       figura: {
         desenho: 'cop-caixas',
         titulo: 'As três caixas em barras',
@@ -584,6 +641,7 @@ export const CANGURU_P: ProvaDoConstrutor = {
     {
       tema: 'Montar o cubo pela planificação',
       aula: 6,
+      treino: { nivel: 'basico', jogo: 6, caso: 'mo.construtor.oficina-pecas.basic#1' },
       pontos: 5,
       enunciado: 'Com esta planificação, monta-se um cubo. Que número fica na face oposta ao 1?',
       figura: {
@@ -615,33 +673,48 @@ export const CANGURU_P: ProvaDoConstrutor = {
         'Deixe o 3 no chão. O 1, o 2 e o 4 sobem e viram as paredes de trás, da esquerda e da direita. O 5, preso ao 4, fecha a frente, e o 6 vira a tampa. A frente fica oposta ao fundo: o 5 é oposto ao 1.',
     },
     {
-      tema: 'Chance com casos igualmente prováveis',
-      aula: 9,
+      tema: 'O quadro sem figura repetida',
+      aula: 12,
+      treino: { nivel: 'intermediario', jogo: 19, caso: 'mo.construtor.dados.intermediate.1' },
       pontos: 5,
       enunciado:
-        'Em cada roleta, as partes têm a mesma chance de sair. A Debinha gira as duas e soma os números. Qual é a chance de a soma dar 4?',
+        'Complete o quadro com estrela, lua, sol e coração, sem repetir figura na linha nem na coluna. Que figura fica no lugar do “?”?',
       figura: {
-        desenho: 'cop-roletas',
-        titulo: 'As duas roletas',
+        desenho: 'ano-latino',
+        titulo: 'O quadro das quatro figuras',
         descricao:
-          'Duas roletas com ponteiro. A roleta 1 tem 3 partes iguais: 1, 2 e 3. A roleta 2 tem 2 partes iguais: 1 e 2.',
+          'Um quadro de 4 linhas e 4 colunas. Na 1ª linha: coração, vazia, lua, vazia. Na 2ª: vazia, vazia, estrela, ponto de interrogação. Na 3ª: sol, lua, vazia, estrela. A 4ª linha está vazia.',
         valores: {
-          roletas: [
-            [1, 2, 3],
-            [1, 2],
+          casas: [
+            'coracao',
+            '-',
+            'lua',
+            '-',
+            '-',
+            '-',
+            'estrela',
+            '?',
+            'sol',
+            'lua',
+            '-',
+            'estrela',
+            '-',
+            '-',
+            '-',
+            '-',
           ],
         },
       },
-      alternativas: ['1 em 6', '2 em 6', '1 em 4', '1 em 5', '4 em 6'],
+      alternativas: ['estrela', 'coração', 'sol', 'lua', 'cabe mais de uma'],
       certa: 1,
       porques: {
-        0: 'Achou só o 2 com 2. O 3 com 1 também dá 4.',
-        2: 'Tratou as somas 2, 3, 4 e 5 como igualmente prováveis. A soma 3 sai de dois jeitos.',
-        3: 'Contou as partes das duas roletas. Os casos são os pares de números.',
-        4: '4 em 6 é a chance de a soma não dar 4.',
+        0: 'A estrela já está na linha e na coluna do “?”.',
+        2: 'O sol da última coluna só pode ficar na 1ª linha. Então ele não serve aqui.',
+        3: 'A lua da 2ª linha só pode ficar na 1ª casa. Ali já não cabem coração, sol nem estrela.',
+        4: 'Só uma serve. Procure primeiro as casas em que só cabe uma figura.',
       },
       comoPensar:
-        'Cada número da roleta 1 vai com cada número da roleta 2: são 6 casos, todos com a mesma chance. A soma dá 4 em 2 deles, 2 com 2 e 3 com 1: 2 em 6.',
+        'Na 1ª linha faltam estrela e sol. A última coluna já tem estrela: ali vai o sol. Na 2ª linha, a 1ª casa só pode ser lua. Faltam coração e sol, e o sol já está na última coluna. No “?” vai o coração.',
     },
   ],
 }

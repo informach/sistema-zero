@@ -146,6 +146,11 @@ export interface HarnessEnvironment {
   readonly target?: AdapterTarget
   /** As checagens do alvo feitas na preparação (só `pro`). */
   readonly targetChecks?: readonly TargetCheck[]
+  /**
+   * Checagens do motor que não dependem das telas, por modo: no Jogo 2D Avançado, a
+   * `controller-parity` (MP-35), a trajetória do kernel contra a da campanha individual.
+   */
+  engineChecks?(mode: MultiplayerMode): Promise<readonly TargetCheck[]>
   readonly descriptor?: AdapterPresentationDescriptor
   createPresentation?(slot: PlayerSlot, rules: unknown): Promise<HarnessPresentation>
   readonly name: AdapterEvidence['environment']
@@ -1085,6 +1090,9 @@ export async function runAdapterVerification(
   }
   for (const scenario of selected)
     stateHashes[scenario.name] = await runScenario(request, scenario, ledger)
+  if (!request.scenarios && request.environment.engineChecks)
+    for (const check of await request.environment.engineChecks(request.mode))
+      ledger.expect(check.name, 'campanha', check.passed, () => check.detail ?? 'reprovou')
   if (!request.scenarios) {
     // Evidência completa: toda checagem do contrato precisa ter sido exercida por algum cenário.
     const seen = new Set(ledger.list().map((check) => check.name))
@@ -1093,6 +1101,7 @@ export async function runAdapterVerification(
         name !== 'checks-complete' &&
         name !== 'deterministic-replay' &&
         !(name === 'immutable-world-reset' && request.engineId !== 'world-3d') &&
+        !(name === 'controller-parity' && request.engineId !== 'game-2d-advanced') &&
         !(request.target !== 'pro' && PRO_TARGET_CHECKS.some((check) => check === name)) &&
         !name.startsWith('export-') &&
         !seen.has(name),

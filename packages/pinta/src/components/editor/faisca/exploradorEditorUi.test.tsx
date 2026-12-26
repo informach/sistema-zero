@@ -591,30 +591,6 @@ describe('o que fica como estava', () => {
     await waitFor(() => expect(botao(COPY.faisca.done).disabled).toBe(false))
     expect(screen.queryByRole('dialog') === null).toBe(true)
   })
-
-  test('a galeria do Explorador não traz nem baixa arquivo', async () => {
-    const asset = desenho()
-    render(
-      <PintaApp
-        persistence={createMemoryPersistence([asset])}
-        adapter={{ presentation: EXPLORADOR }}
-      />,
-    )
-    await waitFor(() =>
-      expect(screen.queryByRole('button', { name: 'Continuar Meu gato' }) !== null).toBe(true),
-    )
-    for (const nome of [
-      COPY.gallery.importImage,
-      COPY.gallery.restore,
-      COPY.scene.trazerMapa,
-      COPY.gallery.downloadAll,
-      COPY.gallery.select,
-    ])
-      expect(screen.queryByRole('button', { name: nome }) === null).toBe(true)
-    fireEvent.click(screen.getByRole('button', { name: /^(?!Ouvir).*Um lugar/ }))
-    expect(await screen.findByText('Como você quer desenhar?')).toBeTruthy()
-    expect(screen.getByRole('button', { name: /^(?!Ouvir).*Com formas/ })).toBeTruthy()
-  })
 })
 
 describe('partes.ts', () => {

@@ -125,6 +125,40 @@ const emblems = [
         path('M1 71L9 92L17 71Z', '#ffccaa', dark, 3),
       18,
     ),
+  g(
+    46,
+    8,
+    1,
+    path('M-8 44L46 4L100 44Z', '#f34980', dark, 4) +
+      rect(4, 42, 84, 50, 4, dark) +
+      rect(8, 46, 76, 42, 3, '#fff09f') +
+      rep(
+        2,
+        (i) => rect(16 + i * 34, 53, 26, 26, 3, dark) + rect(19 + i * 34, 56, 20, 20, 2, blue),
+      ),
+  ),
+  g(
+    56,
+    6,
+    1,
+    rect(-4, 0, 24, 74, 12, dark) +
+      dot(8, 80, 19, dark) +
+      rect(0, 4, 16, 70, 8, white) +
+      dot(8, 80, 14, '#f34980') +
+      rect(4, 30, 8, 46, 4, '#f34980') +
+      rep(3, (i) => rect(44 + i * 24, 66 - i * 18, 18, 30 + i * 18, 4, dark)) +
+      rep(3, (i) => rect(47 + i * 24, 69 - i * 18, 12, 24 + i * 18, 2, [green, gold, blue][i])),
+  ),
+  g(
+    52,
+    6,
+    1,
+    line('M20 44V26Q20 4 42 4T64 26V44', dark, 12) +
+      rect(4, 40, 76, 54, 11, dark) +
+      rect(8, 44, 68, 46, 8, gold) +
+      dot(42, 62, 8, dark) +
+      line('M42 64V78', dark, 7),
+  ),
 ]
 const badge = (i) =>
   svg(
@@ -216,7 +250,7 @@ const data = {
   log: Array.isArray(notebook.log)
     ? notebook.log
         .slice(-90)
-        .filter((x) => integer(x?.id, 0, 5) && integer(x.r, 0, 2))
+        .filter((x) => integer(x?.id, 0, games.length - 1) && integer(x.r, 0, 2))
         .map((x) => ({
           id: x.id,
           r: x.r,
@@ -232,6 +266,11 @@ function restore() {
   for (const i of games.keys()) {
     const draft = initial.drafts[i]
     if (!integer(draft?.r, 0, 2) || draft.r > data.stars[i]) continue
+    if (novas.tem(i)) {
+      const guardado = novas.retomar(i, draft)
+      if (guardado) data.drafts[i] = guardado
+      continue
+    }
     const v = draft.s
     if (v === null) {
       data.drafts[i] = { r: draft.r, s: null }
@@ -314,7 +353,9 @@ let id = -1,
   voice = 0
 const total = () => data.stars.reduce((a, b) => a + b, 0),
   row = () => games[id].rounds[r]
-const after = (i) => [1, 2, 3, 4, 5, 6].map((j) => (i + j) % 6).find((n) => data.stars[n] < 3) ?? -1
+const teto = games.length * 3
+const after = (i) =>
+  games.map((_, j) => (i + 1 + j) % games.length).find((n) => data.stars[n] < 3) ?? -1
 const esc = (t) =>
   String(t)
     .replaceAll('&', '&amp;')
@@ -374,11 +415,19 @@ function speak(...texts) {
   voiceUI(true)
   port.postMessage({ type: 'narrate', id: voice, texts })
 }
-function narration() {
+// Ao abrir a rodada, a fala é curta. O botão Ouvir lê também as alternativas.
+function narration(completa = true) {
   if (modal.open) return [games[id].ask]
-  if (id < 0) return [title, total() === 18 ? msg.finish : msg.intro, ...games.map((g) => g.title)]
-  if (tone || say !== row()[1]) return [say]
-  return [row()[0], say, ...(voiceCase[id * 3 + r] || [])]
+  if (id < 0)
+    return [title, total() === teto ? msg.finish : msg.intro, ...games.map((g) => g.title)]
+  if (s.won) return fala.ler(row()[1], say)
+  return fala.ler(
+    row()[0],
+    row()[1],
+    voiceCase[id * 3 + r],
+    completa && fala.opcoes(root.querySelector('.arena')),
+    say,
+  )
 }
 const listen = () =>
   !initial.narracao ? '' : tool('listen', 'Ouvir', 'volume-2', 'sun listen', busy)
@@ -393,7 +442,7 @@ function map() {
   s = {}
   hush()
   const n = data.last,
-    all = total() === 18 && !data.drafts[n],
+    all = total() === teto && !data.drafts[n],
     a = all ? 0 : data.stars[n] < 3 || data.drafts[n] ? n : after(n),
     nextRound = data.drafts[a]?.r ?? data.stars[a] % 3,
     v = all ? 'Jogar de novo' : total() || data.drafts[n] ? 'Continuar' : 'Começar'
@@ -403,7 +452,9 @@ function map() {
     btn('exit', 'Voltar à trilha', icon('arrow-left'), 'back') +
     '<div class="title"><small>' +
     label +
-    '</small><h1>Mapa de atividades</h1></div></div>' +
+    '</small><h1>' +
+    title +
+    '</h1></div></div>' +
     btn(
       'open:' + a,
       v + ' ' + games[a].title + ', rodada ' + (nextRound + 1),
@@ -411,7 +462,7 @@ function map() {
         '<div><small>' +
         v +
         ' · ' +
-        (data.drafts[a] || data.stars[a] % 3 ? 'Rodada ' + (nextRound + 1) : 'Horta em Rede') +
+        (data.drafts[a] || data.stars[a] % 3 ? 'Rodada ' + (nextRound + 1) : a + 1) +
         '</small><strong>' +
         games[a].title +
         '</strong></div>' +
@@ -422,7 +473,9 @@ function map() {
     '<div class="tools"><b class="total">' +
     star(true) +
     total() +
-    ' / 18</b>' +
+    ' / ' +
+    teto +
+    '</b>' +
     diaryBtn() +
     tool('adult', 'Para o adulto', 'users', 'adult', busy) +
     listen() +
@@ -484,14 +537,14 @@ function start(state, silent = false) {
   resetUndo = null
   bad = tone = ''
   say = row()[1]
-  s = { ...fresh(), ...state }
+  s = { ...(novas.tem(id) ? novas.estado() : fresh()), ...state }
   persist()
   render()
   if (keyboard) {
     const h = root.querySelector('h2')
     ;(h.offsetHeight ? h : root.querySelector('.back')).focus()
   }
-  if (!silent && data.auto) speak(...narration())
+  if (!silent && data.auto) speak(...narration(false))
 }
 function render() {
   const prev = document.activeElement?.dataset.go,
@@ -517,10 +570,10 @@ function render() {
     listen() +
     '</div></header><div class="say">' +
     zap(win ? 'celebrating' : tone ? 'thinking' : 'speaking') +
-    '<div role="status" class="bubble ' +
+    '<div class="bubble ' +
     tone +
     '">' +
-    say +
+    fala.balao(row()[1], say, tone) +
     '</div></div><section class="stage"><div class="stageTitle"><h2 tabindex="-1">' +
     row()[0] +
     '</h2>' +
@@ -542,13 +595,8 @@ function render() {
               : id === 5 && r === 2
                 ? tool('files', 'Baixar', 'download')
                 : ''
-          : tool(
-              'hint',
-              tone === 'tip' ? 'Tarefa' : 'Dica',
-              tone === 'tip' ? 'clipboard' : 'lightbulb',
-              'sun',
-              busy,
-            ) +
+          : tool('hint', 'Dica', 'lightbulb', 'sun', busy) +
+            tool('exemplo', 'Ver exemplo', 'play', 'recover', busy) +
             (resetUndo
               ? tool('recover', 'Desfazer', 'undo-2', 'recover')
               : btn(
@@ -564,7 +612,7 @@ function render() {
           instructions,
           win ? 'arrow-right' : actionIcon(),
           'main',
-          busy || (!win && !ready()),
+          busy,
         )) +
     '</footer>'
   if (pending)
@@ -598,8 +646,10 @@ function tell(t, kind = 'tip', mark = '') {
   tone = kind
   bad = mark
   render()
-  if (data.auto && t !== msg.run) speak(t)
+  if (data.auto && t !== msg.run) speak(...[].concat(t))
 }
+const exemplo = () => games[id].exemplos[r]
+const engano = (t) => fala.engano(id + '.' + r, t, row()[2], exemplo())
 function log(ok, t) {
   data.log.push({ id, r, ok, t, move: describe() })
   data.log = data.log.slice(-90)
@@ -607,10 +657,11 @@ function log(ok, t) {
 }
 function fail(t, k = '') {
   log(false, t)
-  tell(t, 'oops', k)
+  tell(engano(t), 'oops', k)
 }
 // Somente identificadores de alternativas do manifesto passam à API.
 function answer(i, j, state) {
+  if (novas.tem(i)) return novas.responder(i, j, state)
   const {
     list,
     picks: [a, b, c],
@@ -628,7 +679,7 @@ function answer(i, j, state) {
       return a !== 0 ? 'or' : b === 1 ? 'only-a' : 'other'
     case 2:
       if (!j) return list.join() === '3,0,2' ? 'h7' : 'other'
-      if (j === 1) return ['other', 'duplicate', 'missing'][a]
+      if (j === 1) return ['other', 'duplicate', 'missing', 'none'][a]
       return a !== 1 ? 'again' : b === 1 ? 'ack' : 'silent'
     case 3:
       if (!j) return list.join() === '1,3,0,2' ? 'production' : 'other'
@@ -821,13 +872,17 @@ function act(cmd) {
   if (k === 'hint') {
     s.helped = true
     persist()
+    return tell(row()[2], 'tip', bad)
   }
-  if (k === 'hint') return tone === 'tip' ? tell(row()[1], '') : tell(row()[2])
+  if (k === 'exemplo') {
+    s.helped = true
+    persist()
+    return tell(exemplo(), 'tip', bad)
+  }
   if (k === 'check') {
-    if (ready()) {
-      resetUndo = null
-      check()
-    }
+    if (!ready()) return tell(falta(), 'info')
+    resetUndo = null
+    check()
     return
   }
   if (k === 'hear' || k === 'headline' || k === 'review') return move(k, +a, +b)
@@ -897,13 +952,13 @@ function show(mode) {
     html = inspectBody()
   }
   if (mode === 'sources') {
-    name = 'Pesquisa extra com adulto'
+    name = 'Pesquisa extra'
     html =
       '<h2>' +
       name +
-      '</h2><p>Pesquisa opcional. Os pontos do jogo são fictícios. Com um adulto, abra um localizador em nova aba e confirme o tipo de material, o ponto e o horário. É preciso ter internet.</p>' +
+      '</h2><p>Pesquisa opcional. Os pontos do jogo são fictícios. Abra um localizador em nova aba e confira o tipo de material, o ponto e o horário. É preciso ter internet.</p>' +
       refs +
-      '<p>Se fizer a pesquisa, anote o ponto público, a fonte e a data. Não escreva o endereço de casa. Peça ajuda para manusear os itens.</p><label>Minha pesquisa com um adulto<textarea maxlength="440" rows="4" placeholder="Ponto público, materiais, fonte e data">' +
+      '<p>Se fizer a pesquisa, anote o ponto público, a fonte e a data. Não escreva o endereço de casa nem mexa em pilha estufada ou vazando.</p><label>Minha pesquisa<textarea maxlength="440" rows="4" placeholder="Ponto público, materiais, fonte e data">' +
       esc(data.fieldwork || '') +
       '</textarea></label><small>O registro fica no diário da atividade 5.</small>' +
       tool('close', 'Voltar', 'arrow-left')
@@ -957,7 +1012,7 @@ function show(mode) {
   }
   if (mode === 'prize') {
     const n = after(id)
-    name = total() === 18 ? 'Missão completa!' : 'Atividade concluída!'
+    name = total() === teto ? 'Missão completa!' : 'Atividade concluída!'
     html =
       zap('celebrating') +
       '<h2>' +
@@ -968,7 +1023,9 @@ function show(mode) {
       games[id].title +
       ' · ' +
       total() +
-      ' de 18 estrelas</p><div class="ask"><b>Desafio para explicar</b><p>' +
+      ' de ' +
+      teto +
+      ' estrelas</p><div class="ask"><b>Desafio para explicar</b><p>' +
       games[id].ask +
       '</p>' +
       listen() +
@@ -984,7 +1041,7 @@ function show(mode) {
           : id === 5
             ? tool('wall', 'Abrir mural local', 'newspaper', 'extra')
             : id === 4
-              ? tool('sources', 'Pesquisa extra com adulto', 'book-open', 'extra')
+              ? tool('sources', 'Pesquisa extra', 'book-open', 'extra')
               : '') +
       '<div class="actions">' +
       tool('home', 'Mapa', 'layout-grid') +
@@ -1003,7 +1060,11 @@ function show(mode) {
       label +
       '</small><h2>' +
       name +
-      '</h2><p>11 e 12 anos · 6 atividades · 18 rodadas</p>' +
+      '</h2><p>11 e 12 anos · ' +
+      games.length +
+      ' atividades · ' +
+      teto +
+      ' rodadas</p>' +
       (initial.narracao
         ? '<label><input type="checkbox" ' +
           (data.auto ? 'checked' : '') +
@@ -1049,7 +1110,9 @@ function show(mode) {
     html =
       '<small>Horta em Rede · ' +
       total() +
-      ' de 18 estrelas</small><h2>' +
+      ' de ' +
+      teto +
+      ' estrelas</small><h2>' +
       name +
       '</h2><p>Anote sua hipótese e compare com o resultado. Evite dados pessoais. ' +
       (persistent
@@ -1130,9 +1193,7 @@ function pageOf(i) {
   const items = data.log.filter((v) => v.id === i).reverse()
   modal.querySelector('#pages').innerHTML =
     (i === 4 && data.fieldwork
-      ? '<details><summary>Pesquisa extra com adulto</summary><p>' +
-        esc(data.fieldwork) +
-        '</p></details>'
+      ? '<details><summary>Pesquisa extra</summary><p>' + esc(data.fieldwork) + '</p></details>'
       : '') +
     (i === 1 && data.tests.length
       ? '<details><summary>Laboratório da rega · ' +
@@ -1195,12 +1256,12 @@ function pageOf(i) {
 }
 
 function saveJournal() {
-  const lines = [label, title, total() + ' de 18 estrelas']
+  const lines = [label, title, total() + ' de ' + teto + ' estrelas']
   games.forEach((v, i) => {
     lines.push('', v.title, data.notes[i] || '')
     if (data.answers[i]) lines.push(v.ask, data.answers[i])
     if (i === 1 && data.tests.length) lines.push('Laboratório da rega', ...data.tests)
-    if (i === 4 && data.fieldwork) lines.push('Pesquisa extra com adulto', data.fieldwork)
+    if (i === 4 && data.fieldwork) lines.push('Pesquisa extra', data.fieldwork)
     if (i === 0 && data.experiments.length) lines.push('Laboratório da chuva', ...data.experiments)
     for (const t of data.log.filter((t) => t.id === i))
       lines.push('Rodada ' + (t.r + 1) + ' · ' + (t.ok ? 'Concluída' : 'Rever'), t.move, t.t)
@@ -1553,6 +1614,15 @@ const fresh = () => ({
   tick: 0,
   probe: -1,
 })
+// O que chegou do envio H8, na ordem de chegada. O terceiro é de outro envio.
+const chegada = [
+    ['H8 · 5/5', 'e feche'],
+    ['H8 · 1/5', 'Ligue'],
+    ['H7 · 3/5', 'horta'],
+    ['H8 · 2/5', 'a água'],
+    ['H8 · 4/5', '2 min'],
+  ],
+  recado = ['Ligue', 'a água', 'por', '2 min', 'e feche']
 const packNames = ['H7 · 2/3 · a', 'H4 · 1/3 · Parar', 'H7 · 3/3 · horta', 'H7 · 1/3 · Regar']
 const sets = [
   ['Descer uma linha', 'Retirar no chão', 'Criar no alto', 'Apagar tudo'],
@@ -1825,10 +1895,12 @@ function network() {
   const nodes = !r
     ? s.list.map((i) => (i == null ? '—' : packNames[i].split(' · ').at(-1)))
     : r === 1
-      ? ['Ligar', s.tested && s.picks[0] === 2 ? 'por' : '…', '2 min']
+      ? s.tested && s.picks[0] === 2
+        ? recado
+        : chegada.map((x) => x[1])
       : ['Abrir', 'uma', 'vez']
   const title = ['H7', 'H8', 'H9'][r],
-    label = !r ? 'Receptor · ' + title : r === 1 ? 'H8 · partes recebidas' : 'H9 · já executada'
+    label = !r ? 'Receptor · ' + title : r === 1 ? 'H8 · pacotes que chegaram' : 'H9 · já executada'
   const status = !r
     ? s.list.includes(null)
       ? 'Preencha a posição ' + (s.list.indexOf(null) + 1) + ' para continuar.'
@@ -1838,13 +1910,15 @@ function network() {
         ? s.picks[0] === 2
           ? 'H8 completa · pronta para confirmar'
           : s.picks[0] === 1
-            ? '3/3 repetido · a lacuna continua'
-            : 'H7 é outro envio · continua faltando 2/3'
+            ? '5/5 repetido · a lacuna continua'
+            : s.picks[0] === 3
+              ? 'A mensagem continua sem abrir'
+              : 'H7 é outro envio · a lacuna continua'
         : busy
           ? s.step === 0
             ? 'Pedido enviado ao transmissor'
             : 'Resposta a caminho'
-          : 'A parte do meio não chegou.'
+          : '5 pacotes · a mensagem não abre'
       : s.tested
         ? (s.picks[0] ? '1 rega' : '2 regas') +
           ' · ' +
@@ -1863,16 +1937,22 @@ function network() {
     icon(r === 2 ? 'mail' : 'package') +
     '<i></i><b>Receptor</b></div>'
   return block(
-    sub(label, '3 partes') +
+    sub(label, r === 1 ? '5 partes' : '3 partes') +
       strip +
       '<div class="wire">' +
       icon('radio') +
-      rep(3, (i) => {
+      rep(nodes.length, (i) => {
         const v = nodes[i],
           filled = v && v !== '…' && v !== '—',
           foreign = !r && s.list[i] === 1
         const tag =
-          !r && filled ? packNames[s.list[i]].split(' · ').slice(0, 2).join(' · ') : i + 1 + '/3'
+          !r && filled
+            ? packNames[s.list[i]].split(' · ').slice(0, 2).join(' · ')
+            : r === 1
+              ? nodes === recado
+                ? 'H8 · ' + (i + 1) + '/5'
+                : chegada[i][0]
+              : i + 1 + '/3'
         return (
           '<span class="' +
           (filled ? 'arrived' : '') +
@@ -1901,7 +1981,12 @@ function network() {
       ? build()
       : r === 1
         ? cap('rotate-ccw', 'Pedir novamente') +
-          group(0, 'Qual pacote deve voltar?', ['H7 · 2/3', 'H8 · 3/3', 'H8 · 2/3'], 'vertical')
+          group(
+            0,
+            'Qual pacote deve voltar?',
+            ['H7 · 3/5', 'H8 · 5/5', 'H8 · 3/5', 'Nada, já são 5 pacotes'],
+            'vertical',
+          )
         : group(0, 'Ao receber H9 outra vez', ['Abrir de novo', 'Manter fechada']) +
           group(1, 'Resposta ao transmissor', ['Ficar em silêncio', 'Confirmar H9']),
   )
@@ -2112,14 +2197,14 @@ function disposal() {
   }
   return block(
     sub('Pesquisa', 'Duas fontes') +
-      note('A · Mensagem sem autor nem data. “Pode deixar tudo na praça.”') +
+      note('A · Página de uma loja, de dois anos atrás, com três endereços.') +
       note('B · Localizador de uma entidade de coleta, com busca por ponto e tipo de material.') +
-      tool('sources', 'Extra com adulto', 'book-open', 'links'),
+      tool('sources', 'Pesquisa extra', 'book-open', 'links'),
     group(0, 'Onde conferir?', ['Fonte A', 'Fonte B']) +
       group(
         1,
         'Que risco pode diminuir?',
-        ['Contaminação do solo e da água', 'Falha na internet'],
+        ['Contaminação do solo e da água', 'O ponto de coleta ficar cheio'],
         'vertical',
       ),
   )
@@ -2217,22 +2302,322 @@ function downloadIssue(n = data.issues.length - 1) {
       caption: ed.caption || '',
     })
 }
-const scene = () => [rain, sensorGame, network, machine, disposal, bulletin][id]()
+// Os desenhos das rodadas descritas no roteiro (`telas`, em `computacao-comum/rodadas.js`).
+const listas = ['stack', 'library']
+const { meio, cartao, simbolo } = traco
+const quadro = (alt, corpo, altura = 220) => traco.imagem(alt, corpo, altura, '#d8f1ff', 'garden')
+const folha = (x, y, w, h, c = white) => cartao(x, y, w, h, c, dark)
+const vidros = [blue, gold, '#f34980', green]
+/** Uma janela no traço da rotina; `s` diz o que já foi desenhado. */
+const janela = (x, y, l, { quadrado = true, dividida = true, cores = true, redonda = false }) => {
+  if (!quadrado) return ''
+  const lado = l / 2,
+    canto = redonda ? lado : l * 0.08
+  const tinta = cores
+    ? dividida
+      ? vidros
+      : [blue, blue, blue, blue]
+    : [white, white, white, white]
+  const fatia = (i) => {
+    const px = x + (i % 2) * lado,
+      py = y + (i > 1 ? lado : 0)
+    if (!redonda) return rect(px, py, lado, lado, 0, tinta[i])
+    const [cx, cy] = [x + lado, y + lado]
+    const [ax, ay, bx, by] = [
+      [x, cy, cx, y],
+      [cx, y, x + l, cy],
+      [cx, y + l, x, cy],
+      [x + l, cy, cx, y + l],
+    ][i]
+    return path(`M${cx} ${cy}L${ax} ${ay}A${lado} ${lado} 0 0 1 ${bx} ${by}Z`, tinta[i])
+  }
+  const grosso = Math.max(3, l * 0.05)
+  return (
+    rep(4, fatia) +
+    (dividida ? line(`M${x + lado} ${y}V${y + l}M${x} ${y + lado}H${x + l}`, dark, grosso) : '') +
+    rect(x, y, l, l, canto, 'none').replace(
+      'fill="none"',
+      'fill="none" stroke="' + dark + '" stroke-width="' + grosso + '"',
+    )
+  )
+}
+const ruaDasCasas = [2, 3, 1]
+/** A rua com três casas; `como(n)` diz como fica a janela n, ou nada para a vaga vazia. */
+const rua = (como) => {
+  let n = 0
+  return (
+    rect(0, 176, 480, 44, 0, '#55bc91') +
+    ruaDasCasas
+      .map((janelas, c) => {
+        const x = 12 + c * 156
+        return (
+          path(
+            `M${x - 4} 92L${x + 72} 48L${x + 148} 92Z`,
+            ['#f34980', '#ff9137', '#8058fc'][c],
+            dark,
+            4,
+          ) +
+          folha(x + 4, 90, 136, 100, '#fff6d6') +
+          rep(janelas, (i) => {
+            const feita = como(n++, c),
+              l = feita?.grande ? 58 : 34
+            const cx = x + 72 + (i - (janelas - 1) / 2) * 43,
+              cy = 140
+            return feita
+              ? janela(cx - l / 2, cy - l / 2, l, feita)
+              : rect(cx - 17, cy - 17, 34, 34, 4, 'none').replace(
+                  'fill="none"',
+                  'fill="none" stroke="#a99b6d" stroke-width="3" stroke-dasharray="6 7"',
+                )
+          }) +
+          meio(x + 72, 212, 'Casa ' + (c + 1), 18, dark)
+        )
+      })
+      .join('')
+  )
+}
+const temperaturas = [28, 31, 33, 29, 34]
+const dias = ['Seg', 'Ter', 'Qua', 'Qui', 'Sex']
+/** Segue o programa da média até o passo `n`: a conta guardada e o que apareceu na tela. */
+function fazerMedia(list, n) {
+  let conta = null,
+    mostrado = null
+  for (const k of list.slice(0, n)) {
+    if (k === 4) conta = 0
+    if (k === 1 && conta !== null) conta += temperaturas.reduce((a, b) => a + b, 0)
+    if (k === 0 && conta !== null) conta /= 5
+    if (k === 3 && conta !== null) conta /= 2
+    if (k === 2) mostrado = conta
+  }
+  return { conta, mostrado }
+}
+const semanas = [
+  { nome: 'Esta semana', media: 31, maior: 34 },
+  { nome: 'Outra semana', media: 30, maior: 33 },
+]
+const desenhos = {
+  janela(s) {
+    const feitos = s.won ? 3 : s.step,
+      list = s.list.slice(0, feitos)
+    const quadrado = list.includes(2),
+      dividida = quadrado && list.indexOf(3) > list.indexOf(2),
+      cores = quadrado && list.indexOf(0) > list.indexOf(2)
+    return quadro(
+      !feitos
+        ? 'A folha ainda está vazia.'
+        : [
+            quadrado ? 'Quadrado desenhado' : 'Ainda sem quadrado',
+            dividida ? 'dividido em quatro vidros' : 'sem divisão',
+            cores ? 'colorido' : 'sem cor',
+            list.includes(1) ? 'com um telhado' : '',
+          ]
+            .filter(Boolean)
+            .join(', '),
+      folha(110, 12, 260, 196) +
+        (list.includes(1) ? path('M150 66L240 20L330 66Z', '#f34980', dark, 5) : '') +
+        (quadrado
+          ? janela(180, 74, 120, { dividida, cores })
+          : meio(240, 126, feitos ? 'Nada para mudar' : 'Folha vazia', 20, '#5a6288')),
+    )
+  },
+  rua(s) {
+    const n = s.won ? 6 : s.step
+    return quadro(
+      'Três casas, com 2, 3 e 1 janelas. Janelas desenhadas: ' + n,
+      rua((i) => i < n && {}) +
+        meio(240, 30, n ? 'Chamadas da rotina: ' + n : 'Uma janela em cada vaga', 21, dark),
+    )
+  },
+  reforma(s) {
+    const n = s.won ? 6 : s.step,
+      onde = s.picks[0],
+      grande = s.picks[1] === 2
+    const mudou = (i) => (n ? (onde === 1 ? true : onde === 2 ? i < Math.min(n, 2) : i < n) : false)
+    const mudancas = !n ? 0 : onde === 1 ? 1 : onde === 2 ? 1 : n
+    return quadro(
+      'Janelas redondas: ' + [0, 1, 2, 3, 4, 5].filter(mudou).length + ' de 6.',
+      rua((i, casa) => ({ redonda: mudou(i), grande: n > 0 && grande && casa === 2 })) +
+        meio(240, 30, 'Mudanças no programa: ' + mudancas, 21, dark),
+    )
+  },
+  medidas(s) {
+    const modo = s.won ? 1 : s.picks[0]
+    return quadro(
+      temperaturas.map((t, i) => dias[i] + ' ' + t + ' graus').join(', ') +
+        '. Guardado: ' +
+        (['só 34', temperaturas.join(', '), 'só 155'][modo] ?? 'nada ainda'),
+      temperaturas
+        .map((t, i) => {
+          const h = (t - 20) * 6
+          return (
+            rect(38 + i * 88, 116 - h, 52, h, 7, dark) +
+            rect(42 + i * 88, 120 - h, 44, h - 4, 4, t > 30 ? '#ff9137' : gold) +
+            meio(64 + i * 88, 108, t, 22, dark) +
+            meio(64 + i * 88, 138, dias[i], 18, dark)
+          )
+        })
+        .join('') +
+        text(16, 164, 'O programa guardou:', 18, dark) +
+        (modo === 1
+          ? temperaturas
+              .map(
+                (t, i) =>
+                  folha(16 + i * 90, 172, 86, 58) +
+                  meio(59 + i * 90, 200, t, 24, dark) +
+                  meio(59 + i * 90, 221, 'posição ' + (i + 1), 17, '#5a6288'),
+              )
+              .join('')
+          : folha(16, 172, 448, 58) +
+            meio(240, 210, ['34', '', '155'][modo] ?? 'Nada ainda', 26, dark)),
+      240,
+    )
+  },
+  media(s) {
+    const { conta, mostrado } = fazerMedia(s.list, s.won ? 4 : s.step)
+    return quadro(
+      'Lista: ' +
+        temperaturas.join(', ') +
+        '. Conta: ' +
+        (conta ?? 'sem valor') +
+        '. Na tela: ' +
+        (mostrado ?? 'nada') +
+        '.',
+      temperaturas
+        .map((t, i) => folha(16 + i * 90, 14, 86, 54) + meio(59 + i * 90, 51, t, 28, dark))
+        .join('') +
+        folha(16, 86, 218, 118, '#fff6d6') +
+        meio(125, 118, 'Conta do programa', 19, dark) +
+        meio(125, 178, conta ?? '?', 48, '#633ad9') +
+        folha(246, 86, 218, 118, '#255d9f') +
+        meio(355, 118, 'Na tela', 19) +
+        meio(355, 178, mostrado === null ? '—' : mostrado + ' graus', 34),
+    )
+  },
+  aviso(s) {
+    const vistas = s.won ? 2 : s.step
+    const liga = ({ media, maior }) =>
+      [media >= 30, maior > 30, media > 30][s.won ? 2 : s.picks[0]] ?? false
+    return quadro(
+      semanas
+        .map(
+          (v, i) =>
+            v.nome +
+            ', média ' +
+            v.media +
+            (i < vistas ? (liga(v) ? ', aviso ligado' : ', aviso desligado') : ''),
+        )
+        .join('. '),
+      semanas
+        .map((v, i) => {
+          const aceso = i < vistas && liga(v),
+            x = 14 + i * 232
+          return (
+            folha(x, 14, 220, 192, aceso ? '#fff09f' : white) +
+            meio(x + 110, 46, v.nome, 21, dark) +
+            meio(x + 110, 76, 'Média ' + v.media + ' graus', 21, '#633ad9') +
+            simbolo(x + 110, 124, 'bell', aceso ? '#c2410c' : '#7d84a5', 2.7) +
+            meio(
+              x + 110,
+              188,
+              i < vistas ? (aceso ? 'Aviso ligado' : 'Aviso desligado') : 'Sem teste',
+              20,
+              dark,
+            )
+          )
+        })
+        .join(''),
+    )
+  },
+  perfil() {
+    return quadro(
+      'Ficha pública do Dedé. Cachorro: Pipoca. Nasceu em 2014. Time: Falcões.',
+      folha(16, 12, 448, 196) +
+        rect(19, 15, 442, 44, 9, '#633ad9') +
+        text(36, 46, 'Dedé · ficha pública', 24) +
+        dot(82, 122, 42, dark) +
+        dot(82, 122, 38, '#dfd3ff') +
+        simbolo(82, 122, 'users', '#633ad9', 2.2) +
+        text(144, 96, 'Cachorro: Pipoca', 23, dark) +
+        text(144, 134, 'Nasceu em: 2014', 23, dark) +
+        text(144, 172, 'Time: Falcões', 23, dark),
+    )
+  },
+  contas(s) {
+    const [quais, como] = s.picks,
+      feito = s.won || s.step > 0
+    const chave = (i) => {
+      if (!feito || quais === 2 || (quais === 0 && i)) return ['Senha antiga', '#ff9137']
+      return como === 0
+        ? ['Antiga + 1', '#ff9137']
+        : como === 1
+          ? ['Nova, repetida', blue]
+          : ['Nova e só dela', [green, blue, '#8058fc'][i]]
+    }
+    return quadro(
+      ['Jogo', 'E-mail', 'Escola'].map((nome, i) => nome + ': ' + chave(i)[0]).join('. '),
+      ['Jogo', 'E-mail', 'Escola']
+        .map((nome, i) => {
+          const [t, c] = chave(i),
+            x = 12 + i * 156
+          return (
+            folha(x, 14, 146, 190) +
+            meio(x + 73, 46, nome, 24, dark) +
+            dot(x + 73, 102, 36, dark) +
+            dot(x + 73, 102, 32, c) +
+            simbolo(x + 73, 102, 'key-round', white, 1.9) +
+            meio(x + 73, 166, t, 17, dark) +
+            (i ? '' : meio(x + 73, 190, 'vazou', 18, '#c2410c'))
+          )
+        })
+        .join(''),
+    )
+  },
+  mensagem(s) {
+    const a = s.won ? 1 : s.step ? s.picks[0] : -1
+    const depois = [
+      ['Na mesma conversa', '“Pode abrir, é seguro!”'],
+      ['Debinha, por ligação', '“Eu não mandei nada!”'],
+      ['No computador', 'O programa já começou a agir'],
+    ][a]
+    return quadro(
+      'Mensagem da conta da Debinha: Kkk abre logo, é só hoje! Arquivo jogo_gratis.exe. ' +
+        (depois?.join(': ') ?? ''),
+      folha(16, 12, 448, 118) +
+        text(34, 42, 'Conta da Debinha', 19, '#633ad9') +
+        text(34, 72, 'Kkk abre logo, é só hoje!', 23, dark) +
+        folha(30, 84, 250, 38, '#ffe3d2') +
+        simbolo(52, 103, 'file-warning', '#a03a2a', 1.05) +
+        text(74, 110, 'jogo_gratis.exe', 20, dark) +
+        (depois
+          ? folha(16, 142, 448, 68, a === 1 ? '#dcfbef' : '#ffe3d2') +
+            text(34, 168, depois[0], 17, '#5a6288') +
+            text(34, 196, depois[1], 22, dark)
+          : folha(16, 142, 448, 68, '#f5f1ff') + meio(240, 183, 'O que Dedé faz agora?', 21, dark)),
+    )
+  },
+}
+const scene = () =>
+  novas.tem(id) ? novas.cena() : [rain, sensorGame, network, machine, disposal, bulletin][id]()
 const action = () =>
-  id === 5 && r === 2
-    ? 'Publicar'
-    : id === 2 && r === 1
-      ? 'Pedir reenvio'
-      : id < 2 && !(id === 1 && !r)
-        ? 'Executar'
-        : 'Conferir'
+  novas.tem(id)
+    ? novas.acao()
+    : id === 5 && r === 2
+      ? 'Publicar'
+      : id === 2 && r === 1
+        ? 'Pedir reenvio'
+        : id < 2 && !(id === 1 && !r)
+          ? 'Executar'
+          : 'Conferir'
 const actionIcon = () =>
-  action() === 'Executar'
-    ? 'play'
-    : action() === 'Publicar' || action() === 'Pedir reenvio'
-      ? 'send'
-      : 'check'
+  novas.tem(id)
+    ? novas.icone()
+    : action() === 'Executar'
+      ? 'play'
+      : action() === 'Publicar' || action() === 'Pedir reenvio'
+        ? 'send'
+        : 'check'
 function ready() {
+  if (novas.tem(id)) return novas.pronta()
   const [a, b, c] = s.picks,
     both = a >= 0 && b >= 0
   return [
@@ -2244,7 +2629,37 @@ function ready() {
     [both && (c >= 0 || !!s.custom?.trim()), both, a >= 0 && s.tested],
   ][id][r]
 }
+// O que falta para o botão da ação, com o nome que está na tela.
+function falta() {
+  if (novas.tem(id)) return novas.falta()
+  const [a, b] = s.picks,
+    vaga = s.list.indexOf(null)
+  if ((id < 4 && !r && id !== 1) || (id === 1 && r === 1))
+    return fala.lugar(vaga < 0 ? s.list.length : vaga)
+  if (!id) return msg.clearPick
+  if (id === 1 && !r)
+    return s.list.length
+      ? 'Falta escolher mais um campo.'
+      : 'Falta escolher os dois campos da ficha.'
+  if (id === 3 && r === 1 && s.seen.length < 2)
+    return s.seen.length
+      ? 'Falta simular a outra opção.'
+      : 'Falta simular as duas opções: reparo e troca.'
+  if (id === 4 && !r)
+    return [
+      'Falta escolher o destino do cabo bom.',
+      'Falta escolher o destino da pilha usada.',
+      'Falta escolher o destino do sensor quebrado.',
+    ][s.targets.findIndex((x) => x < 0)]
+  if (id === 4 && r === 1 && s.seen.length < 3)
+    return s.seen.length
+      ? 'Falta abrir as outras fichas do guia.'
+      : 'Falta abrir as três fichas do guia.'
+  if (id === 5 && r === 2 && !s.tested) return 'Falta revisar a página.'
+  return fala.grupo(root.querySelector('.arena'), (n) => s.picks[n] >= 0)
+}
 function move(k, a, b) {
+  if (novas.tem(id)) return novas.mover(k, a, b)
   if (k === 'hear') {
     speak(articles[draft().topic])
     return true
@@ -2288,6 +2703,7 @@ function move(k, a, b) {
   }
 }
 function check() {
+  if (novas.tem(id)) return novas.conferir()
   const [a, b, c] = s.picks
   const miss = (i, msg) => fail(msg, 'pick:' + i + ':' + s.picks[i])
   const play = (n, done, time = 400) => {
@@ -2326,10 +2742,12 @@ function check() {
       12,
       () => {
         const n = s.intervals.map((v) => rainRun(v).at(-1).created)
-        if (r === 1)
-          return n[0] === 6 && n[1] === 3 ? win() : fail(n[0] > 6 || n[1] > 3 ? msg.more : msg.rain)
+        if (r === 1) {
+          if (n[0] !== 6) return fail(n[0] > 6 ? msg.moreA : msg.rainA)
+          return n[1] === 3 ? win() : fail(n[1] > 3 ? msg.moreB : msg.rainB)
+        }
         return n[2] !== 4
-          ? fail(n[2] > 4 ? msg.more : msg.rain)
+          ? fail(n[2] > 4 ? msg.moreC : msg.rainC)
           : a !== 1
             ? miss(0, msg.clear)
             : win()
@@ -2357,7 +2775,7 @@ function check() {
         r === 1
           ? a === 2
             ? win()
-            : miss(0, a === 1 ? msg.duplicate : msg.packet)
+            : miss(0, a === 3 ? msg.none : a === 1 ? msg.duplicate : msg.packet)
           : a !== 1 || b !== 1
             ? miss(a !== 1 ? 0 : 1, a ? msg.confirm : b ? msg.repeat : msg.ack)
             : win(),
@@ -2397,6 +2815,7 @@ function check() {
   win()
 }
 function describe() {
+  if (novas.tem(id)) return novas.descrever()
   const out = [...root.querySelectorAll('.group .on')].map((x) => x.textContent).join(' · ')
   if (!id && r)
     return (
