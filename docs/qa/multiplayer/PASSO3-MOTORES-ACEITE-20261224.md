@@ -101,8 +101,8 @@ estado real do kernel contém somente o privado da própria vaga`, `members-host
 | Plataforma móvel, salto, coleta; três modos e híbrido | `mp35-integration-review.test.ts`; `adapters/game2dAdvanced.test.ts` | a |
 | Parâmetros da campanha; hash muda com a física; respawn e perigos | `game2dAdvancedPhysics.test.ts`; `game2dAdvanced.test.ts::espinhos e respawn…` | a |
 | Compilação dos blocos de campanha para o kernel (chão, herói, moeda, espinhos, queda, ponto de retorno, plataforma, saída, tempo), com recusa do que não cabe | `adapters/game2dAdvancedCampaign.test.ts`; `compiler/campaign.test.ts`; `editorHost/labCompile.test.ts::a aventura que não cabe…` ([lote C](PASSO3-FISICA-LOTE-C-20261225.md)) | a |
-| `controller-parity` (trajetória contra a campanha) | `tests/multiplayer/controller-parity.test.ts`; `mp35-integration-review.test.ts::o adapter avançado conserva o resultado do replay canônico`: controle a 1 px nos três modos ([lote C](PASSO3-FISICA-LOTE-C-20261225.md)) | a (controle) |
-| Contato a 1 px (pouso andando, borda, quina) | medido e relatado: até 4,1 px em x e 18,7 px em y (zona morta e quina do resolvedor da campanha, CCD do kernel) | d (decisão: mudar a campanha ou o CCD do kernel) |
+| `controller-parity` (trajetória contra a campanha) | `tests/multiplayer/controller-parity.test.ts`; `mp35-integration-review.test.ts::o adapter avançado conserva o resultado do replay canônico`: os sete trechos (controle e contato) a 1 px nos três modos ([lote C](PASSO3-FISICA-LOTE-C-20261225.md), [lote C2](PASSO3-KERNEL-CONTATO-TURNOS-C2-20261226.md)) | a |
+| Contato a 1 px (pouso andando, borda, quina) | o herói da aventura é corpo de peças (`tile-platformer`, kernel `ede89f6d…`): o kernel reproduz o resolvedor de peças da campanha; diferença máxima 6·10⁻¹⁴ px ([lote C2](PASSO3-KERNEL-CONTATO-TURNOS-C2-20261226.md)); `multiplayer-sim/tests/tile-contact.test.ts` | a |
 | Estágios da campanha durante a partida (a saída troca a fase em todas as telas) | `game2dAdvancedCampaign.test.ts`; `game2dAdvancedCampaignPresentation.test.ts`; `multiplayerHost.test.ts::a aventura na partida…` ([lote C](PASSO3-FISICA-LOTE-C-20261225.md)) | a |
 | Água, escada, plataforma de passar por baixo, bloco de prêmio, inimigos, guardião, poder e gatilhos na partida | recusados com a fase, o lugar e o que fazer | c |
 | Online cooperação nos três navegadores | `multiplayer-editor-online.spec.ts` (`ENGINES`) | a |
@@ -254,6 +254,15 @@ a regra do jogo individual a pé; o mundo detalhado demais e a ponte sobre a ág
 lugar. O cenário do Molda continua recusado, agora com o bloco, o lugar e o que trocar: no kernel ele
 pede colisor de malha e limites v2.
 
+## Lote C2 (26/12/2026)
+
+O [lote C2](PASSO3-KERNEL-CONTATO-TURNOS-C2-20261226.md) (kernel `ede89f6d…`) fechou o contato a 1 px
+da MP-35 sem mexer na campanha: o herói da aventura é um corpo de peças (`tile-platformer`) que o
+kernel resolve com o mesmo resolvedor de peças da campanha, e a `controller-parity` passa nos sete
+trechos com diferença de 6·10⁻¹⁴ px. Nos turnos (todos os motores), quem perde a vez solta o controle:
+o kernel aplica a entrada neutra nas entidades da vaga ao passar a vez, e o ensaio online prova a vez
+passando com a seta apertada. Essas linhas saíram da tabela abaixo.
+
 ## O que falta (passo 3)
 
 | MP | Item | Classe | Estimativa |
@@ -269,8 +278,9 @@ pede colisor de malha e limites v2.
 | MP-33 | Cenários comuns do harness nos cinco motores Python | c | 16–24 h |
 | MP-33 | `adapter-support.json` por SHA e catálogo só com o homologado | c | 12–16 h |
 | MP-33 | Valores `choice` e `entity-ref` nos cenários | b | 4 h |
-| MP-34 a 38 | ~~Online em turnos e em ação, reconexão online e fim de direito com a tela aberta~~ feito no [lote B](PASSO3-ONLINE-LOTE-B-20261225.md); resta o defeito do kernel nos turnos (a soltura fora da vez é recusada e a velocidade fica), que pede corte de lançamento | d | decisão |
-| MP-35 | Contato a 1 px na `controller-parity` (zona morta e quina do resolvedor da campanha, ou o CCD do herói no kernel) | d (decisão), depois c | 8–16 h |
+| MP-34 a 38 | ~~Online em turnos e em ação, reconexão online e fim de direito com a tela aberta~~ feito no [lote B](PASSO3-ONLINE-LOTE-B-20261225.md); ~~o defeito do kernel nos turnos~~ corrigido no [lote C2](PASSO3-KERNEL-CONTATO-TURNOS-C2-20261226.md) | — | feito |
+| MP-35 | ~~Contato a 1 px na `controller-parity`~~ feito no [lote C2](PASSO3-KERNEL-CONTATO-TURNOS-C2-20261226.md) | — | feito |
+| MP-35 | A plataforma móvel da campanha individual derruba o herói ~1 s depois do pouso (medido no lote C2; o kernel não copia) | d (mexe no jogo individual) | decisão |
 | MP-35 | Água, escada, plataforma de passar por baixo, bloco de prêmio, inimigos, guardião, poder e gatilhos na aventura da partida | c | 24 h+ |
 | MP-35 | Dica própria da aventura recusada na sala online (como `world-budget`) | c | 3 h, depois do lote B |
 | MP-36 a 38 | Cenário do Molda no kernel (colisor de malha, limites v2, módulo das cenas na prévia e na foto) | d (decisão de contrato), depois c | 40 h+ |
