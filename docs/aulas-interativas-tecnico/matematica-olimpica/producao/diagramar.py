@@ -1,7 +1,7 @@
 """Apostilas e provas: páginas compostas e conferência de limites.
 
 O Caderno de desafios e as Resoluções saem de `caderno-de-desafios/`; o do Faísca e do Explorador, de `caderno-da-familia/`.
-As apostilas do Faísca, do Explorador, do Construtor, do Inventor, do Arquiteto, da família e de quem ensina saem de `apostilas/`.
+As apostilas do Faísca, do Explorador, do Construtor, do Inventor, do Arquiteto, do Visionário, da família e de quem ensina saem de `apostilas/`.
 """
 from pathlib import Path
 import json
@@ -9,7 +9,7 @@ from gerar_conteudo import ROOT,COMMON,BANDS,folder,dump
 from ilustracoes import concept,question_figure,save_png
 from linguagem import short_caption
 
-APOSTILAS_NOVAS=('faisca','explorador','construtor','inventor','arquiteto','pais','professores')
+APOSTILAS_NOVAS=('faisca','explorador','construtor','inventor','arquiteto','visionario','pais','professores')
 
 def para(text,**kw):return dict(type='text',text=text,**kw)
 def pic(path,height=270,alt=''):return dict(type='image',path=Path(path).relative_to(ROOT).as_posix(),height=height,alt=alt)

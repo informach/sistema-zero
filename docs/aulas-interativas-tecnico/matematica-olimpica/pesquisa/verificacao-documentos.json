@@ -1,7 +1,7 @@
 {
-  "documentos": 12,
-  "paginasPDF": 998,
-  "paginasWord": 998,
+  "documentos": 11,
+  "paginasPDF": 801,
+  "paginasWord": 801,
   "errors": 0,
   "resultados": [
     {
@@ -105,19 +105,6 @@
       "word": {
         "paginas": 90,
         "menorIntervaloRodapePt": 291.07,
-        "errors": []
-      }
-    },
-    {
-      "arquivo": "docs/aulas-interativas/visionario/matematica-olimpica/materiais/apostila.pdf",
-      "pdf": {
-        "paginas": 197,
-        "menorIntervaloRodapePt": 50.87,
-        "errors": []
-      },
-      "word": {
-        "paginas": 197,
-        "menorIntervaloRodapePt": 105.15,
         "errors": []
       }
     },

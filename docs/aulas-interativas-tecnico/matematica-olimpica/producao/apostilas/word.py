@@ -291,6 +291,9 @@ class Livro:
             return
         # Com poucas aulas por página, o índice cresce para não ficar miúdo no alto da folha.
         folga = len(d['aulas']) / len(d['indice']) < 24
+        # Todas as folhas do índice usam a mesma letra: quem decide é a mais cheia.
+        maior = max(sum(m['ate'] - m['de'] + 2 for m in modulos) for modulos in d['indice'])
+        cresce = (13.5, 6) if maior < 26 else (13, 4)
         for i, modulos in enumerate(d['indice']):
             self.titulo('O que tem em cada aula' + (' (continuação)' if i else ''), 'Heading 1', TINTA, nova=True, depois=4)
             linhas = []
@@ -300,7 +303,7 @@ class Livro:
             if i == len(d['indice']) - 1:
                 linhas.append(('\tRespostas do “Sua vez”', d['respostasNa'], forte))
             # Uma página cheia aperta a letra, para o índice não passar para a folha seguinte.
-            letra, solta = (13.5, 6) if folga else (10.4, 0.6) if len(linhas) + len(modulos) / 2 < 45 else (9.8, 0.2)
+            letra, solta = cresce if folga else (10.4, 0.6) if len(linhas) + len(modulos) / 2 < 45 else (9.8, 0.2)
             for texto, pagina, cor in linhas:
                 if pagina is None:
                     self.texto(texto, tam=letra + 1.6, negrito=True, tinta=cor, antes=10 if folga else 4, depois=3 if folga else 1, letra='Baloo 2')

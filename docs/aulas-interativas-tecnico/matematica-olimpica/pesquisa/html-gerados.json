@@ -57,13 +57,6 @@
   },
   {
     "band": "visionario",
-    "stem": "apostila",
-    "html": "docs/aulas-interativas/visionario/matematica-olimpica/materiais/apostila.html",
-    "conteudo": "docs/aulas-interativas/visionario/matematica-olimpica/materiais/apostila.conteudo.json",
-    "output": "docs/aulas-interativas/visionario/matematica-olimpica/materiais/apostila.pdf"
-  },
-  {
-    "band": "visionario",
     "stem": "cadernos-de-prova",
     "html": "docs/aulas-interativas/visionario/matematica-olimpica/simulados/cadernos-de-prova.html",
     "conteudo": "docs/aulas-interativas/visionario/matematica-olimpica/simulados/cadernos-de-prova.conteudo.json",

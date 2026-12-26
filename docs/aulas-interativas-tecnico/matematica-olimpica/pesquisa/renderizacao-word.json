@@ -48,12 +48,6 @@
     "estado": "renderizado-no-word"
   },
   {
-    "arquivo": "docs/aulas-interativas/visionario/matematica-olimpica/materiais/apostila.docx",
-    "paginas": 197,
-    "render": "tmp/matematica-olimpica/word-renderizado/docs__aulas-interativas__visionario__matematica-olimpica__materiais__apostila.pdf",
-    "estado": "renderizado-no-word"
-  },
-  {
     "arquivo": "docs/aulas-interativas/visionario/matematica-olimpica/simulados/cadernos-de-prova.docx",
     "paginas": 51,
     "render": "tmp/matematica-olimpica/word-renderizado/docs__aulas-interativas__visionario__matematica-olimpica__simulados__cadernos-de-prova.pdf",
