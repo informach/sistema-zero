@@ -106,12 +106,15 @@ AULAS = {
 
  # ───────────── Aula 3 · camadas e colunas (jogo: aula_exp_vistas)
  3: dict(
+  titulo='Os cubinhos escondidos',
+  teoria='De frente, uma fila pode esconder outra. Olhe de cima para descobrir quantos cubinhos cabem numa camada cheia. Depois olhe de frente para contar as camadas. Se as torres tiverem alturas diferentes, conte cada uma e junte as quantidades.',
+  erro='Contar só os cubinhos visíveis ou imaginar que todas as torres têm a mesma altura.',
   objetivo='Contar os cubinhos de um bloco por camadas e por colunas, lembrando dos que ficam escondidos.',
   clipes=[
    C('De cima aparece o escondido', [H, D], 'sala-tapete', {D: 'dede-casa'},
      ['bloquinho-de-montar', 'muro-de-bloquinhos', 'numeral-grande', 'analogia-fila-de-pessoas'],
      'o muro de duas camadas visto de cima, com a camada de baixo marcada, enquanto quem assiste mostra nos dedos', [
-    F('w', 'O Dedé montou um muro com bloquinhos.', 'conjunto', 'Dedé sentado no tapete ao lado de um muro de bloquinhos visto de frente: uma fila de três. Helena à esquerda.', 'h:apresentar/curiosa d:sentado', 'muro', 'situar', 'aparecer', 'cena'),
+    F('w', 'O Dedé montou um muro com bloquinhos. Vamos descobrir quantos ele usou?', 'conjunto', 'Dedé sentado no tapete ao lado de um muro de bloquinhos visto de frente: uma fila de três. Helena à esquerda.', 'h:apresentar/curiosa d:sentado', 'muro', 'situar', 'aparecer', 'cena'),
     F('c', 'De frente, eu vejo três bloquinhos. Será que o muro só tem três?', 'conjunto', 'Nada se mexe.', 'h:escuta/curiosa d:pensar', 'tudo', 'prever', alvo='muro', pausa=3, ancora='Será que o muro só tem três?'),
     F('e', 'Vamos olhar de cima. Olha só: atrás da primeira fila tem outra fila igual, que de frente ficava escondida.', 'superior', 'Vista de cima desenhada para isso: duas filas de três; a fila de trás acende.', '', 'fila da frente', 'mostrar o escondido', 'troca-estado', 'fila-de-tras'),
     F('n', 'Uma fila de três e outra de três: seis bloquinhos nessa camada.', 'superior', 'Os bloquinhos acendem um a um com o numeral; o 6 fica grande.', '', 'bloquinhos contados', 'contar junto', 'contar', 'camada'),
@@ -134,7 +137,7 @@ AULAS = {
     F('p', 'Nove bloquinhos!', 'conjunto', 'O 9 ao lado das torres.', 'h:apresentar/satisfeita b:comemorar', 'tudo', 'mostrar o resultado', 'nenhum', 'cena'),
     F('u', 'Agora é a sua vez, com um bloco de cubinhos. Ele tem duas camadas, e em cada camada há duas filas de cinco cubinhos.', 'medio', 'Fusão para o palco do jogo da aula 3: o bloco de cubinhos, visto de frente.', 'h:apresentar/curiosa', 'palco', 'ponte', 'troca-estado', 'palco-do-jogo', transicao='fusao'),
     F('c', 'Quantos cubinhos tem uma camada?', 'conjunto', 'O bloco parado, sem números.', 'h:escuta/curiosa', 'tudo', 'passar a vez', alvo='bloco', pausa=3),
-    X('u', 'Conte uma fila e depois junte a outra da mesma camada.'),
+    X('u', 'Toque em de cima. Conte as duas filas e escolha o número de cubinhos de uma camada. Depois, toque em de frente. Quantas camadas você vê? Junte as camadas para descobrir o total. No desafio das torres, olhe de frente e toque em cada torre para contar.'),
    ]),
    C('Olho no engano: o cubinho escondido', [H, D], 'sala-tapete', {D: 'dede-casa'},
      ['cubo-de-bloquinhos', 'numeral-grande', 'vista-de-cima'],
@@ -145,8 +148,8 @@ AULAS = {
     F('r', 'O Dedé contou só o que aparece. Tem um bloquinho lá atrás, embaixo, que fica escondido.', 'detalhe', 'O cubo fica transparente por um instante e o bloquinho escondido pulsa.', '', 'os outros bloquinhos', 'explicar o engano', 'contorno', 'escondido'),
     F('n', 'Contando por camadas: quatro em cima e quatro embaixo, oito.', 'superior', 'As duas camadas acendem, uma de cada vez, com 4 e 4; o 8 aparece grande.', '', 'camadas', 'contar junto', 'contar', 'camadas'),
     F('e', 'Então, num bloco, conte por camadas, e não só o que você enxerga.', 'medio', 'O balão do 7 some; o Dedé sorri.', 'h:apresentar/satisfeita d:comemorar', 'o 8', 'nomear a ideia', 'troca-estado', 'balao-7'),
-    F('u', 'Aponte onde fica o bloquinho escondido.', 'conjunto', 'O cubo de volta, visto do canto; o lugar do escondido pulsa de leve.', 'h:escuta/atencao d:repouso', 'tudo', 'passar a vez', 'lugar-vazio', 'escondido', pausa=3, junto='apontar-d'),
-    X('u', 'O bloquinho escondido também ocupa espaço.'),
+    F('u', 'Aponte na camada de baixo o lugar do bloquinho que estava escondido.', 'conjunto', 'O cubo de volta, visto do canto; o lugar do escondido pulsa de leve.', 'h:escuta/atencao d:repouso', 'tudo', 'passar a vez', 'lugar-vazio', 'escondido', pausa=3, junto='apontar-d'),
+    X('u', 'Lá no fundo! Mesmo escondido, ele faz parte do cubo.'),
    ]),
   ]),
 
