@@ -180,8 +180,8 @@ export const MESA_DAS_FINANCAS = `
 .do-jogo :is(small, .cap, figcaption) { font-size: max(0.875rem, 0.8em); }
 
 /* ── Botões, respostas e campos de dentro do jogo ── */
-/* A nota no caixa e o mês de um gráfico são o desenho do jogo: tocam, mas não têm cara de botão. */
-.do-jogo button:where(:not(.piece, .plot2 *, .columns *)) {
+/* A nota no caixa, a compra e o mês do gráfico são desenho do jogo: tocam, sem cara de botão. */
+.do-jogo button:where(:not(.piece, .goodsRemove, .plot2 *, .columns *)) {
   min-width: 2.75rem;
   min-height: max(2.75rem, calc(var(--fx-toque) * 0.8));
   padding: 0.45em 0.9em;
