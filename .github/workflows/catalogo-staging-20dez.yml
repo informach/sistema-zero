@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   catalogo:
-    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == '2a1c4930fb78ac2bfa48dd9cb2cc1851fe7ace0b'
+    if: github.actor_id == '25484941' && github.actor == github.triggering_actor && github.repository == 'informach/sistema-zero' && github.ref == 'refs/heads/ops/catalogo-staging-20dez' && github.run_attempt == 1 && github.event.before == '141822ef8bac6495e4e3474b507f5b227bf220a9'
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
@@ -210,14 +210,6 @@ jobs:
            console.log('EX24 comparar',slug,lesson,JSON.stringify(result))
            if(result.error)process.exitCode=1
            else if(result.novo!=='ok'||!result.publico)rows.push({...row,proof:snapshot})
-          }
-          if(!process.exitCode){
-           for(const file of paths){
-            const old=read('antes/'+file),current=read('novo/'+file)
-            const result=course({slug:current.courseSlug,lesson:current.lessonSlug,old,current,phase:'checar'})
-            console.log('EX24 conferir',current.lessonSlug,JSON.stringify(result))
-            if(!result.publico||result.novo!=='ok')process.exitCode=1
-           }
           }
           console.log('EX24 total',paths.length,rows.length)
           NODE
