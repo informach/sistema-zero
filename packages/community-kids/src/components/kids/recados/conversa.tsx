@@ -1,10 +1,10 @@
 'use client'
 
-import { EsqueletoDeLinhas } from '@sistemazero/member-shell/components/estados/esqueletos-de-lista'
 import {
   AvisoDeFalha,
   Botao,
   Cartao,
+  Espera,
   Foto,
   Ladrilho,
   quandoFoi,
@@ -108,7 +108,7 @@ export function RecadoAberto({
         voltar={voltarPara(RECADOS)}
       />
       {estado === 'lendo' ? (
-        <EsqueletoDeLinhas frase="Abrindo o recado" quantas={2} />
+        <Espera className="kz-abrindo-recado" titulo="Abrindo o recado" ouvir={null} />
       ) : estado === 'sumiu' ? (
         <NaoAchei />
       ) : estado === 'falhou' || !conversa ? (

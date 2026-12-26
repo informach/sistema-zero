@@ -889,3 +889,34 @@
   z-index: 59;
   background: var(--kz-janela-veu);
 }
+
+@layer components {
+  :has(> .kz-abrindo-recado),
+  .kz-jogo.kz-mapa-pendente {
+    min-height: 100dvh;
+  }
+  @media (width < 64rem) {
+    :has(> .kz-abrindo-recado),
+    .kz-jogo.kz-mapa-pendente {
+      min-height: calc(100dvh - var(--kids-topo) - var(--kids-barra));
+    }
+  }
+  .kz-mapa-pendente > .kz-alto-do-mapa {
+    display: none;
+  }
+  .kz-mapa-pendente__mar {
+    display: flex;
+    flex: 1;
+    min-height: 0;
+    background: url("/mapas/mar-da-espera.svg") center / cover no-repeat;
+  }
+  .kz-mapa-pendente .kz-no-lugar > .kz-carta {
+    width: fit-content;
+    max-width: 100%;
+    flex: none;
+  }
+  .kz-abrindo-recado .kz-espera__titulo,
+  .kz-mapa-pendente .kz-espera__titulo {
+    flex-direction: column;
+  }
+}

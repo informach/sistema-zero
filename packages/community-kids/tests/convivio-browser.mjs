@@ -305,6 +305,51 @@ const ROTEIROS = {
   realizador: [...DAS_MAIORES({ comPedido: false }), ...RECADOS(RELATANDO)],
 }
 
+const responderRecado = async (p) => {
+  const campo = p.locator('main textarea').first()
+  if (await campo.isVisible()) {
+    await campo.fill('Fiz o teste. Obrigado!')
+    await tocar('Enviar')(p)
+  } else {
+    await p
+      .getByRole('button', { name: /Consegui|Entendi|Obrigado|Testei/ })
+      .first()
+      .click()
+  }
+}
+const OUTROS_ESTADOS = [
+  ['clube', 'terminou', 'ClubeTerminou', depois(abrirConversa, esperar('Ver outras conversas'))],
+  [
+    'recado',
+    'abrindo',
+    'RecadoAbrindo',
+    depois(esperar('Abrindo o recado'), (p) => p.waitForTimeout(750)),
+  ],
+  [
+    'recado',
+    'enviando',
+    'RecadoEnviando',
+    depois(esperar(/Um som curto/), responderRecado, esperar('Enviando')),
+  ],
+  [
+    'recado',
+    'aula',
+    'RecadoRespostaNao',
+    depois(esperar(/Tire um e teste de novo/), responderRecado, esperar(/Não foi agora/)),
+  ],
+]
+for (const [faixa, lista] of Object.entries(ROTEIROS)) {
+  if (faixa === 'faisca') continue
+  lista.push(...OUTROS_ESTADOS)
+  if (faixa !== 'explorador')
+    lista.push([
+      'clube',
+      'cheia',
+      'ClubeCombinados',
+      depois(esperar('Meu peixe não para de pular!'), tocar('Combinados')),
+    ])
+}
+
 await runKidsComponentBrowser(
   {
     entry: 'tests/fixtures/convivio-browser.tsx',

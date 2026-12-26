@@ -104,6 +104,7 @@ const jogos = [
 ]
 const conversas = [
   publicacao('conversa', {
+    isLocked: cena === 'terminou',
     channelId: 'geral',
     isShowcase: false,
     title: 'Meu peixe não para de pular!',
@@ -136,6 +137,7 @@ const aviso = {
 }
 
 function antes({ caminho, metodo }: Chamada): Response | null {
+  if (cena === 'relato-falha' && metodo === 'POST') return new Response('{}', { status: 503 })
   if (cena === 'falha' && /\/threads(\?|$)/.test(caminho) && metodo === 'GET')
     return new Response('{}', { status: 503 })
   if (caminho === '/api/mural/pedidos')
@@ -291,7 +293,19 @@ const hub = hubDeMentira({
   },
   antes,
 })
-window.fetch = Object.assign(hub.responder, { preconnect() {} }) as typeof fetch
+const responder = async (input: RequestInfo | URL, init?: RequestInit) => {
+  const url = new URL(input instanceof Request ? input.url : String(input), location.href)
+  if (
+    (cena === 'abrindo' && url.pathname.endsWith('/teacher-threads/t1')) ||
+    (cena === 'enviando' && url.pathname.endsWith('/teacher-threads/t1/messages'))
+  ) {
+    return new Promise<Response>((_, rejeitar) => {
+      init?.signal?.addEventListener('abort', () => rejeitar(init.signal?.reason), { once: true })
+    })
+  }
+  return hub.responder(input, init)
+}
+window.fetch = Object.assign(responder, { preconnect() {} }) as typeof fetch
 if (params.get('combinados') !== '1') localStorage.setItem(`sz:kids:clube:onboarded:${EU}`, '1')
 else localStorage.removeItem(`sz:kids:clube:onboarded:${EU}`)
 

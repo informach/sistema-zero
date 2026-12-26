@@ -15,6 +15,7 @@ await fingirNavegacao({
   usePathname: () => caminho,
   useRouter: () => ({ refresh() {}, push() {}, replace() {}, prefetch() {} }),
 })
+const { EstadoDoMapa } = await import('../src/components/kids/bibliotecas/estado-do-mapa')
 const { EsperaKids } = await import('../src/components/kids/moldura/esperas')
 const { EstadosDaFaixaKids } = await import('../src/components/kids/moldura/estados-da-faixa-kids')
 const { FaixaDaAula } = await import('../src/components/kids/moldura/faixa')
@@ -204,4 +205,31 @@ describe('a página chegando', () => {
       '/cursos/sapo',
     )
   })
+})
+
+describe('moldura enquanto o mapa abre', () => {
+  const voltar = { href: '/trilhas/jogos', label: 'Voltar para a trilha' }
+  for (const faixa of AGE_BANDS) {
+    const dados = { faixa, voltar, nivel: 'basico', titulo: 'Mapa de atividades' } as const
+    test(`${faixa} mantém a saída, o mar da matéria e o aviso de demora`, () => {
+      const { container } = render(naFaixa(faixa, <EstadoDoMapa {...dados} materia="matematica" />))
+      expect(container.querySelector('.kz-mar')?.getAttribute('data-materia')).toBe('matematica')
+      expect(screen.getByRole('status').textContent).toContain('Abrindo o mapa')
+      expect(container.querySelector('a')?.getAttribute('href')).toBe(voltar.href)
+      demorar()
+      expect(container.textContent).toContain('Suas estrelas estão guardadas.')
+      expect(temBotao('Tentar de novo')).toBe(true)
+      expect(container.querySelectorAll('a[href="/trilhas/jogos"]')).toHaveLength(2)
+    })
+    test(`${faixa} pode repetir a leitura do mapa depois de uma falha`, () => {
+      const tentar = mock(() => {})
+      const { container } = render(
+        naFaixa(faixa, <EstadoDoMapa {...dados} materia="computacao" falha={tentar} />),
+      )
+      expect(container.querySelector('.kz-mar')?.getAttribute('data-materia')).toBe('computacao')
+      expect(container.textContent).toContain('O mapa não abriu agora')
+      fireEvent.click(screen.getByRole('button', { name: 'Tentar de novo' }))
+      expect(tentar).toHaveBeenCalledTimes(1)
+    })
+  }
 })
