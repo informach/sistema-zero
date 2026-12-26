@@ -257,5 +257,6 @@ export const MESA_DAS_FINANCAS = `
   /* Três fichas na largura do celular: a margem delas dá lugar à palavra comprida. */
   .cards { gap: 0.375rem; }
   .cards > button { padding-inline: 0.25rem; }
+  .chart2 .axisY { font-size: 0.75rem; }
 }
 `
