@@ -65,7 +65,7 @@ export type AberturaDeUmJogo = {
  * A primeira vez num jogo, do Construtor em diante: o convite, os nomes das rodadas e o exemplo numa
  * tela pequena, antes da primeira rodada. Depois disso o jogo abre onde a pessoa parou.
  */
-export const aberturaComExemplo = ({
+export const aberturaComExemplo = <Telinha,>({
   crianca,
   vamos,
   ...abertura
@@ -74,9 +74,12 @@ export const aberturaComExemplo = ({
   crianca: boolean
   /** Os atributos do "Vamos!". */
   vamos: Liga
-} & Pick<AberturaDeUmJogo, 'nomes' | 'telinha'>): {
+  nomes?: readonly string[]
+  /** Em Educação financeira ela vai sem o `palco`, que é o do próprio jogo. */
+  telinha: Telinha
+}): {
   convite: string
-  abertura: AberturaDeUmJogo
+  abertura: Pick<AberturaDeUmJogo, 'nomes' | 'acao'> & { telinha: Telinha }
 } => ({
   convite: crianca ? 'Veja o exemplo. Depois é a sua vez!' : 'Veja o exemplo antes de começar.',
   abertura: { ...abertura, acao: { nome: 'Vamos!', papel: 'seguir', liga: vamos } },
