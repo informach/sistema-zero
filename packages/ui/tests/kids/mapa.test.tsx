@@ -109,6 +109,28 @@ describe('montarMapa', () => {
     expect(faisca.placas).toEqual([])
   })
 
+  test('sem parada de agora, o caminho só fica amarelo até a primeira que falta', () => {
+    const amarelos = (feitas: number, extras = {}) => {
+      const lugares = lugaresDe([4, 5], feitas, extras)
+      const { arte } = montarMapa({
+        banda: 'arquiteto',
+        materia: 'financas',
+        largura: 1160,
+        lugares,
+        fim: { tipo: 'parte', nome: 'Fundamentos' },
+        agora: null,
+      })
+      const trecho = /<path d="([^"]*)" fill="none" stroke="#ffc02e"/.exec(arte)?.[1] ?? ''
+      return trecho.split('M').length - 1
+    }
+    // A parada de agora pode estar na outra parte do mapa.
+    expect(amarelos(0)).toBe(0)
+    expect(amarelos(3)).toBe(3)
+    expect(amarelos(9)).toBe(9)
+    // Sem as estrelas, o mapa não diz que já foi tudo andado.
+    expect(amarelos(9, { estrelas: null })).toBe(0)
+  })
+
   test('todo nome de grupo tem um desenho', () => {
     expect(marcoDoLugar('Banco da vila')).toBe('banco')
     expect(marcoDoLugar('foguete')).toBe('foguete')

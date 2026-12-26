@@ -422,7 +422,9 @@ export function montarMapa(pedido: PedidoDoMapa): MapaMontado {
 
   const altura = Math.round(y + 14)
   const pedacos = caminho(pontos)
-  const ate = agora === null ? pedacos.length + 1 : pontos.findIndex((p) => chegou(p.numero, agora))
+  // Sem a parada de agora aqui (ela pode estar na outra parte), vale a primeira que ainda falta.
+  const alvo = agora ?? lugares.flatMap((l) => l.paradas).find((p) => !p.estrelas)?.numero
+  const ate = alvo === undefined ? -1 : pontos.findIndex((p) => chegou(p.numero, alvo))
   const andado = ate < 0 ? pedacos : pedacos.slice(0, ate)
   const grossura = celular ? 7 : 9
   let nuvens = nuvem(W * 0.44, 40, 0.55) + nuvem(W * 0.8, 74, 0.5)
