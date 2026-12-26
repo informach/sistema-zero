@@ -6764,7 +6764,7 @@
       "clipe": "computacao-explorador-a12-p01",
       "aula": 12,
       "titulo": "A foto do Dedé",
-      "duracaoEstimadaS": 62,
+      "duracaoEstimadaS": 58,
       "elenco": ["helena", "dede-crianca", "debinha-crianca"],
       "cenario": "sala-do-clube-em-festa",
       "objetos": [
@@ -6812,7 +6812,7 @@
           "transicao": "continuidade"
         },
         {
-          "ancora": "o Dedé balançou a cabeça: não.",
+          "ancora": "O Dedé fez sinal de não.",
           "plano": "proximo",
           "alvo": "dede-crianca",
           "transicao": "continuidade"
@@ -6843,6 +6843,11 @@
           "plano": "proximo",
           "alvo": "foto-do-bolo",
           "transicao": "continuidade"
+        },
+        {
+          "ancora": "Agora sua colega aparece na foto.",
+          "plano": "medio-da-professora",
+          "transicao": "continuidade"
         }
       ],
       "eventos": [
@@ -6850,7 +6855,7 @@
           "ancora": "Na festa do Dedé,",
           "alvo": "sala-do-clube-em-festa",
           "mecanismo": "aparecer",
-          "detalhe": "A sala do clube em festa; o Dedé com a cara suja de bolo e a Debinha com o tablet"
+          "detalhe": "Helena apresenta a festa do Dedé"
         },
         {
           "ancora": "Na festa do Dedé,",
@@ -6862,7 +6867,7 @@
           "ancora": "a Debinha tirou uma foto dele",
           "alvo": "foto-dede-com-bolo",
           "mecanismo": "aparecer",
-          "detalhe": "Clique: a foto do Dedé sujo de bolo aparece na tela do tablet"
+          "detalhe": "A foto aparece em close, com glacê na bochecha"
         },
         {
           "ancora": "a Debinha tirou uma foto dele",
@@ -6886,7 +6891,7 @@
           "ancora": "a foto mostra o Dedé,",
           "alvo": "foto-dede-com-bolo",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "O rosto do Dedé na foto ganha um contorno"
+          "detalhe": "A seta some e a foto fica diante do grupo"
         },
         {
           "ancora": "a foto mostra o Dedé,",
@@ -6898,7 +6903,7 @@
           "ancora": "a foto pode ser copiada e chegar a gente que ele nem conhece.",
           "alvo": "icone-grupo",
           "mecanismo": "copiar",
-          "detalhe": "Em pensamento, com contorno pontilhado: a foto vira várias cópias, que saem do grupo para carinhas cinza. Depois tudo volta para uma foto só",
+          "detalhe": "Três cópias da foto alcançam o grupo",
           "manterOrigemVisivel": true
         },
         {
@@ -6911,7 +6916,7 @@
           "ancora": "Dedé, posso mandar essa foto para o grupo?",
           "alvo": "balao-posso-mandar",
           "mecanismo": "aparecer",
-          "detalhe": "A Debinha fala e mostra a foto ao Dedé; acima, um balão com a foto e um ponto de interrogação"
+          "detalhe": "A Debinha pergunta ao Dedé com a foto visível"
         },
         {
           "ancora": "Dedé, posso mandar essa foto para o grupo?",
@@ -6920,16 +6925,16 @@
           "expressao": "curiosa"
         },
         {
-          "ancora": "o Dedé balançou a cabeça: não.",
+          "ancora": "O Dedé fez sinal de não.",
           "alvo": "dede-crianca",
-          "pose": "balancar-cabeca-nao",
+          "pose": "mao-pare",
           "expressao": "neutra"
         },
         {
           "ancora": "A Debinha respeitou,",
           "alvo": "pasta-com-cadeado",
           "mecanismo": "mover",
-          "detalhe": "A seta até o grupo some; a foto entra numa pasta com cadeado desenhado",
+          "detalhe": "A foto entra na pasta e o cadeado aparece",
           "manterOrigemVisivel": true
         },
         {
@@ -6956,7 +6961,7 @@
           "ancora": "Perguntar é um jeito de cuidar do outro.",
           "alvo": "debinha-crianca",
           "mecanismo": "aparecer",
-          "detalhe": "A Debinha e o Dedé sorriem um para o outro, com a pasta fechada entre eles"
+          "detalhe": "O cadeado fechado lembra o cuidado com a foto"
         },
         {
           "ancora": "Perguntar é um jeito de cuidar do outro.",
@@ -6994,25 +6999,37 @@
           "ancora": "Uma foto do bolo, por exemplo!",
           "alvo": "foto-do-bolo",
           "mecanismo": "aparecer",
-          "detalhe": "A Debinha mostra uma foto só do bolo com as velas; a seta até o grupo volta"
+          "detalhe": "O bolo ocupa a foto, sem ninguém ao redor"
         },
         {
           "ancora": "Uma foto do bolo, por exemplo!",
           "alvo": "debinha-crianca",
           "pose": "comemorar",
           "expressao": "satisfeita"
+        },
+        {
+          "ancora": "Agora sua colega aparece na foto.",
+          "alvo": "atividade",
+          "mecanismo": "aparecer",
+          "detalhe": "A foto da colega e as duas etapas da atividade"
+        },
+        {
+          "ancora": "Agora sua colega aparece na foto.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
         }
       ],
-      "terminaEm": "a foto do bolo na mão da Debinha e a pasta com cadeado fechada; Helena sorri para a câmera",
+      "terminaEm": "a foto da colega que aparece no jogo",
       "origem": "docs/aulas-interativas/explorador/computacao/producao-flat2d/cenas.json",
-      "direcao": "a foto do bolo na mão da Debinha e a pasta com cadeado fechada; Helena sorri para a câmera",
+      "direcao": "a foto da colega que aparece no jogo",
       "locutor": "helena"
     },
     {
       "clipe": "computacao-explorador-a12-p02",
       "aula": 12,
       "titulo": "Pedido inesperado",
-      "duracaoEstimadaS": 60,
+      "duracaoEstimadaS": 55,
       "elenco": ["helena", "dede-crianca"],
       "cenario": "sala-do-clube",
       "objetos": [
@@ -7038,13 +7055,13 @@
           "transicao": "continuidade"
         },
         {
-          "ancora": "mande o seu endereço e ganhe cem moedas!",
+          "ancora": "Mande o seu endereço e ganhe cem moedas!",
           "plano": "detalhe",
           "alvo": "aviso-desenhado-endereco",
           "transicao": "continuidade"
         },
         {
-          "ancora": "vou falar com todas as letras.",
+          "ancora": "Opa, cuidado!",
           "plano": "medio-da-professora",
           "transicao": "continuidade"
         },
@@ -7083,6 +7100,11 @@
           "ancora": "Pode ser alguém da sua família",
           "plano": "conjunto",
           "transicao": "continuidade"
+        },
+        {
+          "ancora": "Agora apareceu um pedido de senha no jogo.",
+          "plano": "medio-da-professora",
+          "transicao": "continuidade"
         }
       ],
       "eventos": [
@@ -7090,7 +7112,7 @@
           "ancora": "A gente cuida da foto dos outros",
           "alvo": "cofre",
           "mecanismo": "aparecer",
-          "detalhe": "A pasta com cadeado da parte anterior, pequena, ao lado da Helena"
+          "detalhe": "O cadeado retoma o cuidado com a foto"
         },
         {
           "ancora": "A gente cuida da foto dos outros",
@@ -7102,7 +7124,7 @@
           "ancora": "O Dedé está jogando no tablet,",
           "alvo": "jogo-colorido",
           "mecanismo": "aparecer",
-          "detalhe": "O Dedé sentado com o tablet; um jogo colorido na tela"
+          "detalhe": "O jogo aparece no tablet ao lado do Dedé"
         },
         {
           "ancora": "O Dedé está jogando no tablet,",
@@ -7111,19 +7133,19 @@
           "expressao": "satisfeita"
         },
         {
-          "ancora": "mande o seu endereço e ganhe cem moedas!",
+          "ancora": "Mande o seu endereço e ganhe cem moedas!",
           "alvo": "aviso-desenhado-endereco",
           "mecanismo": "aparecer",
           "detalhe": "Aviso desenhado e inerte: uma casinha com ponto de interrogação e uma pilha de moedas. Sem texto, sem campo e sem botão"
         },
         {
-          "ancora": "mande o seu endereço e ganhe cem moedas!",
+          "ancora": "Mande o seu endereço e ganhe cem moedas!",
           "alvo": "dede-crianca",
           "pose": "surpresa",
           "expressao": "duvida"
         },
         {
-          "ancora": "vou falar com todas as letras.",
+          "ancora": "Opa, cuidado!",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "atencao"
@@ -7132,7 +7154,7 @@
           "ancora": "Endereço, senha, foto e o nome da sua escola",
           "alvo": "cofre",
           "mecanismo": "contar",
-          "detalhe": "Quatro ícones aparecem um por vez (casinha, cadeado, câmera e escola) e cada um entra num cofre desenhado",
+          "detalhe": "A casa, a chave, a foto e a escola aparecem na ordem da fala",
           "manterOrigemVisivel": true
         },
         {
@@ -7145,7 +7167,7 @@
           "ancora": "Com o endereço, um estranho descobre onde você mora.",
           "alvo": "icone-casinha",
           "mecanismo": "trajeto",
-          "detalhe": "Dentro do cofre, a casinha; uma linha pontilhada tenta sair dela e para na porta fechada do cofre",
+          "detalhe": "A casa em destaque representa o lugar onde a criança mora",
           "manterOrigemVisivel": true
         },
         {
@@ -7158,7 +7180,7 @@
           "ancora": "você para, não responde e chama um adulto de confiança.",
           "alvo": "quadros-do-combinado",
           "mecanismo": "aparecer",
-          "detalhe": "Três quadros, um por vez: uma mão de pare, um balão vazio riscado e a Helena chegando"
+          "detalhe": "A pausa, o balão riscado e o retrato da professora entram em sequência"
         },
         {
           "ancora": "você para, não responde e chama um adulto de confiança.",
@@ -7170,7 +7192,7 @@
           "ancora": "O Dedé fez isso:",
           "alvo": "dede-crianca",
           "mecanismo": "mover",
-          "detalhe": "O Dedé deixa o tablet na mesa e acena; a Helena chega ao lado dele",
+          "detalhe": "Dedé sinaliza que parou e chamou Helena",
           "manterOrigemVisivel": true
         },
         {
@@ -7232,18 +7254,30 @@
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "satisfeita"
+        },
+        {
+          "ancora": "Agora apareceu um pedido de senha no jogo.",
+          "alvo": "atividade",
+          "mecanismo": "aparecer",
+          "detalhe": "A mensagem é apenas uma ilustração, sem campo para digitar"
+        },
+        {
+          "ancora": "Agora apareceu um pedido de senha no jogo.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
         }
       ],
-      "terminaEm": "o Dedé e a Helena lado a lado, com o tablet parado na mesa",
+      "terminaEm": "a mensagem do jogo pedindo uma senha e o segundo passo de pedir ajuda",
       "origem": "docs/aulas-interativas/explorador/computacao/producao-flat2d/cenas.json",
-      "direcao": "o Dedé e a Helena lado a lado, com o tablet parado na mesa",
+      "direcao": "a mensagem do jogo pedindo uma senha e o segundo passo de pedir ajuda",
       "locutor": "helena"
     },
     {
       "clipe": "computacao-explorador-a12-p03",
       "aula": 12,
       "titulo": "Antes de devolver",
-      "duracaoEstimadaS": 61,
+      "duracaoEstimadaS": 59,
       "elenco": ["helena", "dede-crianca", "debinha-crianca"],
       "cenario": "sala-do-clube",
       "objetos": [
@@ -7278,7 +7312,7 @@
           "transicao": "continuidade"
         },
         {
-          "ancora": "outra pessoa podia apagar tudo",
+          "ancora": "O Dedé não mexeu.",
           "plano": "detalhe",
           "alvo": "desenhos-da-debinha",
           "transicao": "continuidade"
@@ -7296,7 +7330,7 @@
           "transicao": "continuidade"
         },
         {
-          "ancora": "Fechar a janela não basta,",
+          "ancora": "Fechar a janela pode deixar a conta aberta.",
           "plano": "comparacao",
           "transicao": "corte"
         },
@@ -7329,7 +7363,7 @@
           "ancora": "A gente guarda bem a senha e o endereço.",
           "alvo": "cofre",
           "mecanismo": "aparecer",
-          "detalhe": "O cofre da parte anterior, fechado, ao lado da Helena"
+          "detalhe": "O cadeado retoma o cuidado com os dados"
         },
         {
           "ancora": "A gente guarda bem a senha e o endereço.",
@@ -7341,7 +7375,7 @@
           "ancora": "O tablet do clube é de todos.",
           "alvo": "tablet",
           "mecanismo": "aparecer",
-          "detalhe": "O tablet do clube na mesa da sala, com um adesivo da lâmpada"
+          "detalhe": "As pessoas do clube aparecem no tablet compartilhado"
         },
         {
           "ancora": "O tablet do clube é de todos.",
@@ -7353,7 +7387,7 @@
           "ancora": "desenhou e foi brincar.",
           "alvo": "tablet",
           "mecanismo": "mover",
-          "detalhe": "A Debinha deixa o tablet ligado na mesa e sai do quadro",
+          "detalhe": "Os desenhos aparecem na conta da Debinha e ela sai do quadro",
           "manterOrigemVisivel": true
         },
         {
@@ -7366,7 +7400,7 @@
           "ancora": "os desenhos dela estavam ali, abertos!",
           "alvo": "desenhos-da-debinha",
           "mecanismo": "aparecer",
-          "detalhe": "O Dedé pega o tablet; na tela, três desenhos da Debinha"
+          "detalhe": "Dedé chega e a câmera mostra os três desenhos abertos"
         },
         {
           "ancora": "os desenhos dela estavam ali, abertos!",
@@ -7375,13 +7409,13 @@
           "expressao": "descoberta"
         },
         {
-          "ancora": "outra pessoa podia apagar tudo",
+          "ancora": "O Dedé não mexeu.",
           "alvo": "desenhos-da-debinha",
           "mecanismo": "troca-de-estado",
-          "detalhe": "Os três desenhos somem um por um num balão de pensamento; na tela, continuam lá"
+          "detalhe": "Os desenhos continuam na tela sem mudança"
         },
         {
-          "ancora": "outra pessoa podia apagar tudo",
+          "ancora": "O Dedé não mexeu.",
           "alvo": "helena",
           "pose": "pensar",
           "expressao": "atencao"
@@ -7404,7 +7438,7 @@
           "ancora": "Sair da conta!",
           "alvo": "botao-sair",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "O botão Sair ganha um contorno; a Debinha volta e toca nele, e os desenhos ficam guardados"
+          "detalhe": "O botão Sair ganha contorno na conta da Debinha"
         },
         {
           "ancora": "Sair da conta!",
@@ -7413,13 +7447,13 @@
           "expressao": "satisfeita"
         },
         {
-          "ancora": "Fechar a janela não basta,",
+          "ancora": "Fechar a janela pode deixar a conta aberta.",
           "alvo": "janela-fechada",
           "mecanismo": "comparar-lado-a-lado",
-          "detalhe": "De um lado, a janela fechada e os desenhos que voltam com um toque; do outro, a conta fechada com um cadeado"
+          "detalhe": "A janela some e volta com os desenhos abertos. O cursor toca em Sair e a tela pede para entrar"
         },
         {
-          "ancora": "Fechar a janela não basta,",
+          "ancora": "Fechar a janela pode deixar a conta aberta.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "atencao"
@@ -7428,7 +7462,7 @@
           "ancora": "a gente põe um apelido.",
           "alvo": "cartao-apelido",
           "mecanismo": "aparecer",
-          "detalhe": "Um cartão de jogador com uma máscara no lugar do rosto e uma linha vazia para o nome"
+          "detalhe": "O cartão de apelido mostra uma interrogação"
         },
         {
           "ancora": "a gente põe um apelido.",
@@ -7454,7 +7488,7 @@
           "ancora": "Raio Azul!",
           "alvo": "cartao-apelido",
           "mecanismo": "troca-de-estado",
-          "detalhe": "O cartão do raio azul acende, e o do crachá vai para o cofre",
+          "detalhe": "Um visto confirma a escolha de Raio Azul",
           "ocorrencia": 2
         },
         {
@@ -7468,7 +7502,7 @@
           "ancora": "Agora é a sua vez!",
           "alvo": "helena",
           "mecanismo": "aparecer",
-          "detalhe": "Helena se aproxima da câmera; o tablet na mesa ao fundo, com o aviso parado"
+          "detalhe": "Aparecem o tablet da Ana e depois a pergunta sobre o apelido"
         },
         {
           "ancora": "Agora é a sua vez!",
@@ -7477,9 +7511,9 @@
           "expressao": "satisfeita"
         }
       ],
-      "terminaEm": "o tablet na mesa com o aviso inerte, o Dedé e a Helena lado a lado; Helena passa a vez",
+      "terminaEm": "o tablet com a conta da Ana e o espaço para o apelido, como no jogo",
       "origem": "docs/aulas-interativas/explorador/computacao/producao-flat2d/cenas.json",
-      "direcao": "o tablet na mesa com o aviso inerte, o Dedé e a Helena lado a lado; Helena passa a vez",
+      "direcao": "o tablet com a conta da Ana e o espaço para o apelido, como no jogo",
       "locutor": "helena"
     }
   ]

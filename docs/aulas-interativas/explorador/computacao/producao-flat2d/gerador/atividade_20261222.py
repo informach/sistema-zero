@@ -168,7 +168,7 @@ ATIVIDADE = {
         tente='O palpite diz uma coisa e o livro diz outra. Em qual você confia?',
     ),
     (12, 0): dict(
-        hints=['A foto é um pouco da sua colega. Quem decide se ela aparece?',
+        hints=['Quem aparece na foto? Você já sabe se ela quer ir para o mural?',
                'Ela disse não. O que pode ir no lugar da foto?'],
         ajuste='Ainda não sabemos se ela quer aparecer. O que fazer antes?',
         tente='Ela disse que não. A foto pode ir?',

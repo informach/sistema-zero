@@ -1047,3 +1047,25 @@
   right: -15px;
   top: -10px;
 }
+.ix-clube .ix-desenho > .ix-retrato {
+  width: min(48%, 156px);
+  height: auto;
+  flex: none;
+}
+.ix-clube .ix-pedido {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border: 3px solid #8a4b21;
+  background: #fff0c9;
+  color: #482d18;
+  border-radius: 22px 22px 22px 4px;
+  padding: 14px;
+  max-width: 340px;
+}
+.ix-clube .ix-pedido svg {
+  width: 44px;
+  height: auto;
+  flex: none;
+  fill: #ffcd46;
+}

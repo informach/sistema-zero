@@ -4,7 +4,7 @@ O [inventário](REVISAO-2026-12-25.md) conta 78 aulas em 11 cursos. Um vídeo de
 
 | Curso | Aulas | Estado |
 | --- | ---: | --- |
-| [Computação](computacao/producao-flat2d/REVISAO-DE-PRODUCAO.md) | 12 | 1 a 11 entregues para validação |
+| [Computação](computacao/producao-flat2d/REVISAO-DE-PRODUCAO.md) | 12 | 1 a 12 entregues para validação |
 | Matemática olímpica | 32 | A produzir |
 | Educação financeira | 19 | A produzir |
 | O robô explorador | 1 | [Versão de 25/12 revisada](criacao-de-jogos/producao-flat2d/REVISAO-ROBO.md). Orientação de jogo ajustada na fonte |
@@ -23,6 +23,8 @@ Use o [guia do estúdio](../../../scripts/cursos/estudio/README.md) e a [ficha d
 A aula 9 de Computação usa `python -B scripts/cursos/estudio/registros_explorador.py` e `explorador-registros.spec.ts`. Os intervalos ESCUTA_DE_SOM em gerar.py preservam a narração e reservam espaço para a gravação. Confira os dois exemplos ouvindo a mixagem final.
 
 Na aula 10, use `python -B scripts/cursos/estudio/arquivos_explorador.py` e `explorador-arquivos.spec.ts`. Ao editar DesenhoDoConvite no jogo, regenere os cartões e confira a cópia, o original e o mural.
+
+A aula 12 usa `python -B scripts/cursos/estudio/mural_explorador.py` e `explorador-mural.spec.ts`. Confira a recusa da colega, o gesto de pare e o botão Sair dentro do tablet. O desenho da colega é extraído do jogo.
 
 A aula 11 usa `python -B scripts/cursos/estudio/pesquisa_explorador.py` e `explorador-pesquisa.spec.ts`. Compare as duas buscas da demonstração com o jogo. A figura do coelho é compartilhada.
 

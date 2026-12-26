@@ -83,3 +83,13 @@ Comparei os trechos com voz às pausas de boca nos pacotes reabertos das aulas 1
 - No vídeo, Dedé pergunta pela tartaruga e a criança distingue o bolo de um resultado útil. A pergunta sobre o coelho agora aparece antes do palpite da máquina no jogo. A Helena demonstra os dois joinhas em plano próximo. Depois de conferir o pinguim no guia, Helena e Debinha fazem o joinha para baixo.
 - A busca simulada final tem os dois botões no lugar. A página azul aparece primeiro e a verde depois. Conferi essa passagem no MP4. O teste explorador-pesquisa.spec.ts abriu as buscas na ordem inversa, verificou o bloqueio até a segunda, trocou textos e imagens nas duas páginas, percorreu seis erros com recuperação e concluiu a aula.
 - Reabri o EdAula com três EdSVG, conferi 142 quadros de diálogo e escutei as emendas. MP4 de 169,6 s a 30 fps, −18,3 LUFS, pico −2,5 dBTP. Os dois cortes têm 3,17 e 3,22 s de silêncio.
+
+## 12 · O mural é de todos
+
+- A Debinha pergunta ao Dedé antes de compartilhar. O gesto de recusa, a pasta fechada e a alternativa da foto do bolo aparecem em sequência. O jogo usa uma colega diferente e permite praticar o respeito à resposta dela. O vídeo e o jogo compartilham o retrato da colega.
+- A mensagem inesperada pede o endereço no exemplo e a senha na atividade. O pedido é ilustrado, sem caixa de texto. Helena e Dedé mostram a palma durante o ensaio. A tela da galeria deixa claro que fechar uma janela pode manter a conta aberta. O botão Sair aparece dentro dela. Conferimos as orientações com os guias [Internet Segura](https://internetsegura.br/pdf/guias/guia-internet-segura-grafica.pdf#page=16) e [Cartilha de Segurança para Internet](https://cartilha.cert.br/livro/cartilha-seguranca-internet.pdf#page=77).
+- O teste explorador-mural.spec.ts percorreu as seis escolhas, incluindo correção e conclusão. Ouvi a troca com a Debinha e os cortes do MP4. Duração de 178,17 s a 30 fps, −18,3 LUFS e pico −2,6 dBTP. Cortes de 3,24 e 3,20 s. Reabri o EdAula com três EdSVG e conferi os 76 quadros de diálogo.
+
+## Verificação do curso
+
+As 12 aulas entregues têm MP4, legenda em português e ZIP correspondente à mesma montagem. Conferi os hashes dos 12 pares e contei 32 EdSVG nos pacotes. O teste dos controles das 12 aulas passou, assim como os 17 testes de navegador do Explorador, incluindo as atividades de Computação. Falta observar o uso com crianças.

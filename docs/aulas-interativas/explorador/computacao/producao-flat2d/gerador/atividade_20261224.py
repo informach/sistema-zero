@@ -100,12 +100,12 @@ MOMENTO = {
     ),
     12: dict(
         prompt='Você terminou de usar o tablet da turma. O que fazer antes de devolver?',
-        depois='O jogo pede um nome. Qual apelido não conta quem você é?',
-        hints=['A conta continua aberta quando a janela fecha?', 'Qual nome não diz a sua família nem a sua escola?'],
+        depois='O jogo pede um nome. Qual apelido dá menos pistas sobre você?',
+        hints=['Fechar a janela garante que você saiu da conta?', 'Qual nome não diz a sua família nem a sua escola?'],
         cena='sair', planos=[[1, 1]],
-        ajuste='A janela fechou, mas a conta ainda está aberta. O que falta?',
+        ajuste='A janela fechou. A conta pode continuar aberta. O que falta?',
         tente='Esse nome conta quem você é e onde estuda. Procure um apelido.',
-        explanation='A conta ficou fechada, e o apelido não conta quem você é. Seus desenhos continuam guardados.',
+        explanation='Você saiu da conta e escolheu um apelido sem seu nome nem sua escola.',
     ),
     3: dict(
         titulo='Cada máquina, um comando',
@@ -142,7 +142,7 @@ MOMENTO = {
 # O que pode acontecer quando a gente compartilha (aula 12).
 RETORNO_12 = [
     'Você respeitou a escolha da colega, e a foto dela não se espalha. O desenho foi para o mural.',
-    'Você parou e pediu ajuda. Com a senha guardada, ninguém entra na sua conta.',
+    'Você parou e pediu ajuda a um adulto de confiança sem mandar a senha.',
 ]
 
 

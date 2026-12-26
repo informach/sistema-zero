@@ -286,7 +286,7 @@ const escolhas: Record<EmPartes, readonly [Dupla, Dupla, string]> = {
       [UserRound, 'Ana Lima, Escola Sol'],
       [Zap, 'Raio Azul'],
     ],
-    'Conta fechada e apelido no jogo',
+    'Você saiu e escolheu um apelido',
   ],
 }
 /** As duas páginas da pesquisa simulada: um navegador, uma busca e um site de cada lado. */
@@ -325,7 +325,7 @@ const LIDO: Partial<Record<EmPartes, readonly [string, string]>> = {
   ],
   capa: ['Escolha uma figura para salvar a capa.', 'Encontre o mesmo nome entre as duas capas.'],
   edicao: ['Escolha um desenho para copiar.', 'A versão nova tem uma estrela.'],
-  mural: ['Foto da turma.', 'Um colega disse: prefiro que não.'],
+  mural: ['Foto da colega.', 'A colega disse: prefiro que não.'],
   segredo: ['A mensagem diz: mande a senha para ganhar!', 'A mensagem ficou sem resposta.'],
   maquinas: ['A calculadora mostra 2 e 3.', 'O robô está longe da bandeira.'],
   pintar: ['Cartaz para pintar.', 'Falta o programa para pintar o cartaz.'],
@@ -349,7 +349,7 @@ const LIDO: Partial<Record<EmPartes, readonly [string, string]>> = {
   ],
   sair: [
     'O tablet da turma está com a conta da Ana aberta.',
-    'O jogo pergunta: qual é o seu nome?',
+    'Você saiu da conta. Agora o jogo pede um apelido.',
   ],
 }
 /** "Livro • pelos" vira "Livro, pelos" na fala. */
@@ -885,6 +885,82 @@ function ComidaDoCoelho({ muitas }: { muitas: boolean }) {
   )
 }
 
+function RetratoDaColega() {
+  return (
+    <svg viewBox="0 0 190 167" role="img" aria-label="Foto da colega" className="ix-retrato">
+      <rect
+        x="4"
+        y="4"
+        width="182"
+        height="159"
+        rx="12"
+        fill="#fff"
+        stroke="#26395b"
+        strokeWidth="6"
+      />
+      <rect x="14" y="14" width="162" height="132" rx="7" fill="#a5defa" />
+      <path d="M15 146V121Q70 91 175 117V146Z" fill="#64bd89" />
+      <path d="M48 146Q52 114 95 114Q139 114 142 146Z" fill="#894fdb" />
+      <path d="M87 110V121Q95 132 104 121V110" fill="#a65a3d" />
+      <g fill="#3f2434">
+        <circle cx="48" cy="46" r="23" />
+        <circle cx="142" cy="46" r="23" />
+        <circle cx="95" cy="71" r="48" />
+      </g>
+      <g fill="#bf734b">
+        <circle cx="58" cy="89" r="11" />
+        <circle cx="132" cy="89" r="11" />
+        <path d="M58 78Q82 75 97 54Q111 75 132 78C142 134 48 134 58 78Z" />
+      </g>
+      <ellipse cx="80" cy="88" rx="4.4" ry="6" fill="#241c37" />
+      <ellipse cx="111" cy="88" rx="4.4" ry="6" fill="#241c37" />
+      <path
+        d="M88 103Q95 107 102 103"
+        stroke="#612b30"
+        strokeWidth="4"
+        strokeLinecap="round"
+        fill="none"
+      />
+      <path
+        d="M54 65Q64 45 76 42M113 42Q132 51 135 65"
+        stroke="#ffcd44"
+        strokeWidth="6"
+        fill="none"
+        strokeLinecap="round"
+      />
+    </svg>
+  )
+}
+
+function DesenhoDaFeira() {
+  return (
+    <svg
+      viewBox="0 0 190 167"
+      role="img"
+      aria-label="Desenho da barraca da feira"
+      className="ix-retrato"
+    >
+      <rect
+        x="4"
+        y="4"
+        width="182"
+        height="159"
+        rx="12"
+        fill="#fff9db"
+        stroke="#653a2a"
+        strokeWidth="6"
+      />
+      <path d="M33 61H157V140H33Z" fill="#c9efff" stroke="#653a2a" strokeWidth="6" />
+      <path d="M18 63L48 22H142L171 63Z" fill="#f65566" stroke="#653a2a" strokeWidth="5" />
+      <path d="M65 25H82L75 60H49ZM108 25H125L141 60H115Z" fill="#fff" />
+      <circle cx="61" cy="90" r="14" fill="#eb4656" />
+      <circle cx="95" cy="91" r="16" fill="#ffac17" />
+      <circle cx="130" cy="88" r="15" fill="#159673" />
+      <path d="M25 105H165V140H25Z" stroke="#653a2a" strokeWidth="5" fill="#ffcf62" />
+    </svg>
+  )
+}
+
 function CenaDupla({
   c,
   depois,
@@ -1098,11 +1174,11 @@ function CenaDupla({
         <>
           <div className="ix-monitor ix-conta-aberta">
             {depois ? <LockKeyhole /> : <Picture />}
-            <span>{depois ? 'Conta fechada' : 'Conta da Ana'}</span>
+            <span>{depois ? 'Você saiu' : 'Conta da Ana'}</span>
           </div>
           {depois && (
             <div className="ix-livro">
-              <span>Seu nome no jogo:</span>
+              <span>Apelido no jogo</span>
               <b>{fim ? 'Raio Azul' : '?'}</b>
             </div>
           )}
@@ -1132,29 +1208,31 @@ function CenaDupla({
       ) : depois ? (
         <>
           <Pause />
-          Sem resposta
+          Sem responder
         </>
       ) : (
         <>
-          <KeyRound />
-          <span>“Mande a senha para ganhar!”</span>
+          <div className="ix-pedido">
+            <KeyRound aria-hidden />
+            <span>“Mande a senha para ganhar!”</span>
+          </div>
         </>
       )
     case 'mural':
       return fim ? (
         <>
-          <Picture />
+          <DesenhoDaFeira />
           Feira do clube
         </>
       ) : depois ? (
         <>
-          <UserRound />
+          <RetratoDaColega />
           “Prefiro que não.”
         </>
       ) : (
         <>
-          <Users />
-          Foto da turma
+          <RetratoDaColega />
+          Foto da colega
         </>
       )
     default:
