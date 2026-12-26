@@ -335,7 +335,12 @@ const LIDO: Partial<Record<EmPartes, readonly [string, string]>> = {
     'Não é verdade que a torre amarela é mais alta que a azul.',
   ],
   aparelhos: ['Passeio da turma na horta.', 'O pacote chegou ao caixa do mercado.'],
-  computador: ['A mão quer mandar o movimento.', 'O desenho está pronto na tela.'],
+  letra: ['Envie a letra A.', 'Falta escolher onde ver a letra.'],
+  som: ['Faça a campainha tocar.', 'Falta escolher por onde o som vai sair.'],
+  computador: [
+    'Desenhe uma flor movendo a mão na mesa.',
+    'A flor está pronta. Falta passar para o papel.',
+  ],
   formas: ['Falta um pixel no coração.', 'A data tem dia, mês e ano.'],
   sair: [
     'O tablet da turma está com a conta da Ana aberta.',
@@ -630,6 +635,106 @@ function MissaoDigital({
   )
 }
 
+function CaminhoDoSinal({
+  c,
+  depois,
+  fim,
+}: {
+  c: 'letra' | 'som' | 'computador'
+  depois: boolean
+  fim: boolean
+}) {
+  const entrada = { letra: Keyboard, som: Hand, computador: Mouse }
+  const saida = { letra: Monitor, som: Volume2, computador: Printer }
+  const Entrada = depois ? entrada[c] : CircleHelp
+  const Saida = fim ? saida[c] : CircleHelp
+  const meta = { letra: 'Letra A', som: 'Campainha', computador: 'Desenho da flor' }
+  const resultado = {
+    letra: 'Letra A na tela',
+    som: 'Campainha ligada',
+    computador: 'Flor impressa',
+  }
+  return (
+    <div className="ix-sinal" role="img" aria-label={fim ? resultado[c] : meta[c]}>
+      <Entrada />
+      <ArrowRight />
+      <svg viewBox="0 0 100 96" aria-hidden="true">
+        {c === 'som' ? (
+          <>
+            <path
+              d="M39 17a11 11 0 0 1 22 0M39 76a11 11 0 1 0 22 0"
+              fill="#fe9055"
+              stroke="#26395f"
+              strokeWidth="5"
+            />
+            <path
+              d="M15 74C15 63 25 68 25 43C25 5 75 5 75 43C75 68 85 63 85 74Z"
+              fill={depois ? '#ffbe36' : '#fff7d4'}
+              stroke="#26395f"
+              strokeWidth="5"
+            />
+            <path
+              d="M39 43Q39 35 45 31"
+              fill="none"
+              stroke="white"
+              strokeWidth="6"
+              strokeLinecap="round"
+            />
+            {fim && (
+              <path
+                d="M13 12Q-3 32 11 53M87 12Q103 32 89 53"
+                fill="none"
+                stroke="#325be1"
+                strokeWidth="5"
+              />
+            )}
+          </>
+        ) : (
+          <>
+            <rect
+              x="15"
+              y="7"
+              width="70"
+              height="81"
+              rx="8"
+              fill="white"
+              stroke="#213968"
+              strokeWidth="4"
+            />
+            {c === 'letra' ? (
+              <path
+                d="M31 69L48 24H52L69 69M38 54H62"
+                fill="none"
+                stroke={depois ? '#164ad8' : '#526482'}
+                strokeWidth="9"
+                strokeLinecap="round"
+              />
+            ) : (
+              <>
+                <path
+                  d="M50 52V77 M50 72Q33 72 30 57Q47 59 50 72 M50 69Q71 65 70 55Q56 55 50 69"
+                  stroke="#187556"
+                  strokeWidth="3"
+                  fill="#3ac799"
+                />
+                <path
+                  d="M41 26C43 12 59 12 60 26C76 20 79 39 66 41C78 54 57 60 50 49C41 61 25 54 33 41C21 38 24 22 41 26"
+                  fill={depois ? '#ff749a' : 'white'}
+                  stroke="#a22554"
+                  strokeWidth="3"
+                />
+                <circle cx="50" cy="37" r="8" fill="#ffcb30" />
+              </>
+            )}
+          </>
+        )}
+      </svg>
+      <ArrowRight />
+      <Saida />
+    </div>
+  )
+}
+
 function CenaDupla({
   c,
   depois,
@@ -774,21 +879,10 @@ function CenaDupla({
           <Camera />
         </>
       )
+    case 'som':
+    case 'letra':
     case 'computador':
-      return (
-        <>
-          <Hand />
-          {depois && <Mouse />}
-          <ArrowRight />
-          <div className="ix-monitor">{depois ? <Flower2 /> : <CircleHelp />}</div>
-          {depois && (
-            <>
-              <ArrowRight />
-              {fim ? <Printer /> : <CircleHelp />}
-            </>
-          )}
-        </>
-      )
+      return <CaminhoDoSinal c={c} depois={depois} fim={fim} />
     case 'formas':
       return (
         <>
@@ -874,25 +968,9 @@ function CenaDupla({
         <>
           {depois ? <Icon /> : <CircleHelp />}
           <ArrowRight />
-          <div className="ix-monitor">
-            {fim ? (
-              c === 'letra' ? (
-                'A'
-              ) : (
-                <AudioLines />
-              )
-            ) : depois ? (
-              c === 'letra' ? (
-                'A'
-              ) : (
-                <Sparkles />
-              )
-            ) : (
-              <Bot />
-            )}
-          </div>
+          <div className="ix-monitor">{fim ? <AudioLines /> : depois ? <Sparkles /> : <Bot />}</div>
           <ArrowRight />
-          {fim ? c === 'som' ? <Volume2 /> : c === 'letra' ? <Monitor /> : <Mic /> : <CircleHelp />}
+          {fim ? <Mic /> : <CircleHelp />}
         </>
       )
   }

@@ -17,11 +17,15 @@ const { evaluateAnimation } = await import(
 )
 for (const row of rows) {
   // O pacote reaberto é uma versão congelada que pode vir de outro computador.
-  const folder = pacote ? join(pacote, 'media') : paths(row, false).folder
+  const montagem = pacote ? undefined : paths(row, false)
+  const folder = pacote ? join(pacote, 'media') : montagem?.folder
   if (!pacote) {
     const estado = report(row)
     if (!estado.voz || estado.erro)
       throw Error(`${row.id} · ${estado.erro || 'Monte a aula com voz antes de conferir.'}`)
+    // A exportação recusa esses avisos. Mostre-os antes de renderizar o vídeo.
+    const avisos = montagem?.state?.avisos
+    if (avisos?.length) throw Error(`${row.id} · ${avisos.join(' · ')}`)
   }
   if (!folder) throw Error(`Projeto ausente em ${row.id}`)
   const project = JSON.parse(read(join(folder, `${row.c.clipe}.edisvg`)))

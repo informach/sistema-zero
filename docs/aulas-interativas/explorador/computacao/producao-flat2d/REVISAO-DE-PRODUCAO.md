@@ -58,3 +58,9 @@ Comparei os trechos com voz às pausas de boca nos pacotes reabertos das aulas 1
 - O convite de cada parte explica as duas escolhas. A criança pinta um cartaz, planeja a gravação de um convite e escolhe o que usar na horta e no caixa. Antes, a última fala voltava ao cartaz.
 - No jogo, os desenhos do cartaz e do convite mudam depois da seleção. O teste explorador-aparelhos.spec.ts em 390 × 844 errou e corrigiu cada uma das seis escolhas e chegou à conclusão da aula.
 - Conferi os sons e o movimento da boca ao entrar e sair a voz do Zappy. Corrigi o começo de “O mouse!” que entrava na pausa. Reabri o pacote com um EdAula e três EdSVG e verifiquei os 92 quadros de diálogo. MP4 com 5.428 quadros a 30 fps, −18,3 LUFS e pico de −2,4 dB. As duas emendas têm 3,22 s de silêncio. Entrega verificada por hash, aguardando validação editorial.
+
+## 8 · O caminho do sinal
+
+- Dedé aperta o 3 na demonstração e durante a pausa. Conferi o contato do dedo nos dois momentos. O visor muda, a porta abre e a imagem da TV troca com o controle. Na cozinha, a Helena aperta o botão. Conferi a contagem, o apito depois da palavra e a Debinha lendo. No computador as setas distinguem a entrada da saída.
+- Cada parte termina com a tarefa certa. A letra A aparece, a campainha toca e a impressora entrega a flor. O jogo mostra os mesmos desenhos e a leitura em voz alta acompanha a etapa. Em explorador-sinal.spec.ts verifiquei cada erro, recuperação e conclusão. O botão Tocar sino só aparece após acertar as escolhas e dispara os dois sons. A regressão da aula 7 passou.
+- A conferência anterior à renderização agora indica os avisos da montagem que impediriam a exportação. Reabri o EdAula e três EdSVG, conferi os 102 quadros da fala do Zappy e escutei as trocas de voz e pausas. O MP4 tem 5.126 quadros, −18,2 LUFS, pico de −2,6 dB e 3,26 e 3,21 s de silêncio nas emendas. Entrega conferida por hash, aguardando validação editorial.

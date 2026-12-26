@@ -3947,13 +3947,14 @@
       "clipe": "computacao-explorador-a08-p01",
       "aula": 8,
       "titulo": "O botão do elevador",
-      "duracaoEstimadaS": 55,
+      "duracaoEstimadaS": 53,
       "elenco": ["helena", "dede-crianca"],
       "cenario": "hall-do-elevador",
       "objetos": [
         "elevador",
         "painel-de-botoes",
         "visor-do-andar",
+        "placa-do-clube",
         "linha-pontilhada",
         "diagrama-entra-sai",
         "controle-da-televisao"
@@ -3976,7 +3977,7 @@
           "transicao": "continuidade"
         },
         {
-          "ancora": "o aperto do dedo entra no elevador,",
+          "ancora": "O botão recebe o toque.",
           "plano": "detalhe",
           "alvo": "linha-pontilhada",
           "transicao": "continuidade"
@@ -3988,17 +3989,12 @@
           "transicao": "continuidade"
         },
         {
-          "ancora": "alguma coisa entra e alguma coisa sai.",
-          "plano": "comparacao",
-          "transicao": "corte"
-        },
-        {
-          "ancora": "o dedo apertando é a entrada.",
-          "plano": "medio-da-professora",
+          "ancora": "Aperte junto com o Dedé!",
+          "plano": "conjunto",
           "transicao": "continuidade"
         },
         {
-          "ancora": "aponte, no painel, onde aparece a resposta do elevador.",
+          "ancora": "E onde dá para ver em que andar o elevador está?",
           "plano": "detalhe",
           "alvo": "painel-de-botoes",
           "transicao": "continuidade"
@@ -4010,9 +4006,14 @@
           "transicao": "continuidade"
         },
         {
-          "ancora": "No controle da televisão é assim também:",
+          "ancora": "No controle da televisão é assim também.",
           "plano": "comparacao",
           "transicao": "corte"
+        },
+        {
+          "ancora": "Agora é com você!",
+          "plano": "medio-da-professora",
+          "transicao": "continuidade"
         }
       ],
       "eventos": [
@@ -4020,7 +4021,7 @@
           "ancora": "o Dedé pega o elevador.",
           "alvo": "elevador",
           "mecanismo": "aparecer",
-          "detalhe": "Hall com o elevador de porta aberta; o Dedé entra"
+          "detalhe": "O Dedé está junto ao painel do elevador"
         },
         {
           "ancora": "o Dedé pega o elevador.",
@@ -4032,7 +4033,7 @@
           "ancora": "Ele aperta o botão do terceiro andar,",
           "alvo": "painel-de-botoes",
           "mecanismo": "troca-de-estado",
-          "detalhe": "Painel com os botões 1, 2 e 3; o dedo do Dedé aperta o 3"
+          "detalhe": "O Dedé encosta o indicador no 3, que acende"
         },
         {
           "ancora": "Ele aperta o botão do terceiro andar,",
@@ -4044,7 +4045,7 @@
           "ancora": "a porta fecha e o elevador sobe.",
           "alvo": "visor-do-andar",
           "mecanismo": "troca-de-estado",
-          "detalhe": "O 3 acende com um anel; a porta fecha; o visor do andar muda de 1 para 2 e para 3"
+          "detalhe": "As portas se encontram e o visor sobe de 1 a 3"
         },
         {
           "ancora": "a porta fecha e o elevador sobe.",
@@ -4053,14 +4054,14 @@
           "expressao": "curiosa"
         },
         {
-          "ancora": "o aperto do dedo entra no elevador,",
+          "ancora": "O botão recebe o toque.",
           "alvo": "linha-pontilhada",
           "mecanismo": "trajeto",
-          "detalhe": "Uma linha pontilhada sai do botão e entra no elevador, com a seta para dentro",
+          "detalhe": "O botão recebe destaque e aparece a palavra entrada",
           "manterOrigemVisivel": true
         },
         {
-          "ancora": "o aperto do dedo entra no elevador,",
+          "ancora": "O botão recebe o toque.",
           "alvo": "helena",
           "pose": "apontar-d",
           "expressao": "atencao"
@@ -4069,7 +4070,7 @@
           "ancora": "A resposta é a saída.",
           "alvo": "linha-pontilhada",
           "mecanismo": "trajeto",
-          "detalhe": "Outra linha pontilhada sai do elevador e chega ao visor do andar e à porta abrindo, com a seta para fora",
+          "detalhe": "A porta abre no terceiro andar e aparece a palavra saída",
           "manterOrigemVisivel": true
         },
         {
@@ -4079,25 +4080,7 @@
           "expressao": "descoberta"
         },
         {
-          "ancora": "alguma coisa entra e alguma coisa sai.",
-          "alvo": "diagrama-entra-sai",
-          "mecanismo": "aparecer",
-          "detalhe": "Diagrama simples: uma seta entrando numa caixa e outra saindo dela"
-        },
-        {
-          "ancora": "alguma coisa entra e alguma coisa sai.",
-          "alvo": "helena",
-          "pose": "apresentar",
-          "expressao": "satisfeita"
-        },
-        {
-          "ancora": "o dedo apertando é a entrada.",
-          "alvo": "helena",
-          "pose": "apertar-no-ar",
-          "expressao": "curiosa"
-        },
-        {
-          "ancora": "o dedo apertando é a entrada.",
+          "ancora": "Aperte junto com o Dedé!",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
@@ -4112,14 +4095,20 @@
           }
         },
         {
-          "ancora": "o dedo apertando é a entrada.",
+          "ancora": "Aperte junto com o Dedé!",
+          "alvo": "dede-crianca",
+          "pose": "apontar-d",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "Aperte junto com o Dedé!",
           "alvo": "dede-crianca",
           "pose": "apertar-no-ar",
           "expressao": "satisfeita",
           "junto": true
         },
         {
-          "ancora": "aponte, no painel, onde aparece a resposta do elevador.",
+          "ancora": "E onde dá para ver em que andar o elevador está?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
@@ -4136,7 +4125,7 @@
           "ancora": "No número que muda!",
           "alvo": "visor-do-andar",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "O visor do andar ganha um contorno e muda de 1 para 2 e para 3"
+          "detalhe": "A moldura aparece ao redor do visor"
         },
         {
           "ancora": "No número que muda!",
@@ -4145,29 +4134,41 @@
           "expressao": "satisfeita"
         },
         {
-          "ancora": "No controle da televisão é assim também:",
+          "ancora": "No controle da televisão é assim também.",
           "alvo": "controle-da-televisao",
           "mecanismo": "trajeto",
-          "detalhe": "Um dedo aperta o controle, a linha pontilhada entra na televisão, e a imagem da tela troca",
+          "detalhe": "O botão do controle acende e a televisão troca de canal",
           "manterOrigemVisivel": true
         },
         {
-          "ancora": "No controle da televisão é assim também:",
+          "ancora": "No controle da televisão é assim também.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "descoberta"
+        },
+        {
+          "ancora": "Agora é com você!",
+          "alvo": "placa-do-clube",
+          "mecanismo": "aparecer",
+          "detalhe": "Dois lugares para escolher como enviar e mostrar a letra A"
+        },
+        {
+          "ancora": "Agora é com você!",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
         }
       ],
-      "terminaEm": "o controle e a televisão ligados pela linha pontilhada, com a imagem trocada; Helena sorri para a câmera",
+      "terminaEm": "Helena convida a enviar e mostrar a letra A",
       "origem": "docs/aulas-interativas/explorador/computacao/producao-flat2d/cenas.json",
-      "direcao": "o controle e a televisão ligados pela linha pontilhada, com a imagem trocada; Helena sorri para a câmera",
+      "direcao": "Helena convida a enviar e mostrar a letra A",
       "locutor": "helena"
     },
     {
       "clipe": "computacao-explorador-a08-p02",
       "aula": 8,
       "titulo": "Para os olhos e os ouvidos",
-      "duracaoEstimadaS": 53,
+      "duracaoEstimadaS": 57,
       "elenco": ["helena", "debinha-crianca", "zappy"],
       "cenario": "cozinha-do-clube",
       "objetos": [
@@ -4182,7 +4183,7 @@
       ],
       "planos": [
         {
-          "ancora": "Nas máquinas, alguma coisa entra",
+          "ancora": "Quando a gente aperta o botão,",
           "plano": "medio-da-professora",
           "transicao": "continuidade"
         },
@@ -4192,35 +4193,30 @@
           "transicao": "continuidade"
         },
         {
-          "ancora": "Olha o micro-ondas da cozinha do clube:",
+          "ancora": "Olha o micro-ondas da cozinha do clube.",
           "plano": "conjunto",
           "transicao": "continuidade"
         },
         {
-          "ancora": "a Debinha aperta o botão",
+          "ancora": "Eu aperto o botão",
           "plano": "detalhe",
           "alvo": "micro-ondas",
           "transicao": "continuidade"
         },
         {
-          "ancora": "essa saída é para os olhos.",
+          "ancora": "Essa saída é para os olhos.",
           "plano": "detalhe",
           "alvo": "visor-do-micro-ondas",
           "transicao": "continuidade"
         },
         {
-          "ancora": "essa saída é para os ouvidos.",
+          "ancora": "Essa saída é para os ouvidos.",
           "plano": "detalhe",
           "alvo": "ondas-de-som",
           "transicao": "continuidade"
         },
         {
-          "ancora": "Tem saída que a gente vê",
-          "plano": "comparacao",
-          "transicao": "corte"
-        },
-        {
-          "ancora": "Como ela vai saber que a pipoca ficou pronta?",
+          "ancora": "como ela vai saber que a pipoca ficou pronta?",
           "plano": "conjunto",
           "transicao": "continuidade"
         },
@@ -4230,7 +4226,7 @@
           "transicao": "continuidade"
         },
         {
-          "ancora": "aponte no micro-ondas uma saída para os olhos.",
+          "ancora": "E qual é a saída que ela pode ver?",
           "plano": "conjunto",
           "transicao": "continuidade"
         },
@@ -4239,17 +4235,22 @@
           "plano": "detalhe",
           "alvo": "visor-do-micro-ondas",
           "transicao": "continuidade"
+        },
+        {
+          "ancora": "Agora faça uma campainha funcionar.",
+          "plano": "medio-da-professora",
+          "transicao": "continuidade"
         }
       ],
       "eventos": [
         {
-          "ancora": "Nas máquinas, alguma coisa entra",
+          "ancora": "Quando a gente aperta o botão,",
           "alvo": "micro-ondas",
           "mecanismo": "aparecer",
-          "detalhe": "O desenho de uma seta entrando numa caixa e outra saindo dela, pequeno, ao lado da Helena"
+          "detalhe": "Helena lembra como a máquina recebe um pedido e responde"
         },
         {
-          "ancora": "Nas máquinas, alguma coisa entra",
+          "ancora": "Quando a gente aperta o botão,",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "satisfeita"
@@ -4267,68 +4268,56 @@
           "expressao": "curiosa"
         },
         {
-          "ancora": "Olha o micro-ondas da cozinha do clube:",
+          "ancora": "Olha o micro-ondas da cozinha do clube.",
           "alvo": "micro-ondas",
           "mecanismo": "aparecer",
-          "detalhe": "Cozinha com o micro-ondas na bancada; a Debinha segura um saquinho de pipoca"
+          "detalhe": "A Debinha observa o micro-ondas com o saco de pipoca"
         },
         {
-          "ancora": "Olha o micro-ondas da cozinha do clube:",
+          "ancora": "Olha o micro-ondas da cozinha do clube.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "curiosa"
         },
         {
-          "ancora": "a Debinha aperta o botão",
+          "ancora": "Eu aperto o botão",
           "alvo": "micro-ondas",
           "mecanismo": "trajeto",
-          "detalhe": "O dedo aperta o botão; uma linha pontilhada entra no micro-ondas",
+          "detalhe": "Helena aperta o botão do micro-ondas",
           "manterOrigemVisivel": true
         },
         {
-          "ancora": "a Debinha aperta o botão",
-          "alvo": "debinha-crianca",
-          "pose": "apontar-d",
-          "expressao": "atencao"
-        },
-        {
-          "ancora": "essa saída é para os olhos.",
-          "alvo": "visor-do-micro-ondas",
-          "mecanismo": "troca-de-estado",
-          "detalhe": "A luz de dentro acende e o visor conta 3, 2, 1; um ícone de olho aparece ao lado"
-        },
-        {
-          "ancora": "essa saída é para os olhos.",
+          "ancora": "Eu aperto o botão",
           "alvo": "helena",
           "pose": "apontar-d",
           "expressao": "atencao"
         },
         {
-          "ancora": "essa saída é para os ouvidos.",
-          "alvo": "ondas-de-som",
+          "ancora": "Essa saída é para os olhos.",
+          "alvo": "visor-do-micro-ondas",
           "mecanismo": "troca-de-estado",
-          "detalhe": "Ondas de som saem do micro-ondas; um ícone de ouvido aparece ao lado do de olho"
+          "detalhe": "A luz acende e o relógio faz a contagem regressiva"
         },
         {
-          "ancora": "essa saída é para os ouvidos.",
+          "ancora": "Essa saída é para os olhos.",
+          "alvo": "helena",
+          "pose": "apontar-d",
+          "expressao": "atencao"
+        },
+        {
+          "ancora": "Essa saída é para os ouvidos.",
+          "alvo": "ondas-de-som",
+          "mecanismo": "troca-de-estado",
+          "detalhe": "O micro-ondas apita e aparecem ondas de som"
+        },
+        {
+          "ancora": "Essa saída é para os ouvidos.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "descoberta"
         },
         {
-          "ancora": "Tem saída que a gente vê",
-          "alvo": "icone-olho",
-          "mecanismo": "comparar-lado-a-lado",
-          "detalhe": "Duas colunas: o olho com uma lâmpada e uma tela; o ouvido com um apito e notas musicais"
-        },
-        {
-          "ancora": "Tem saída que a gente vê",
-          "alvo": "helena",
-          "pose": "apresentar",
-          "expressao": "satisfeita"
-        },
-        {
-          "ancora": "Como ela vai saber que a pipoca ficou pronta?",
+          "ancora": "como ela vai saber que a pipoca ficou pronta?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
@@ -4345,7 +4334,7 @@
           "ancora": "Pelo apito!",
           "alvo": "ondas-de-som",
           "mecanismo": "troca-de-estado",
-          "detalhe": "O micro-ondas apita, as ondas de som chegam à Debinha, e ela se vira"
+          "detalhe": "O apito soa, as ondas aparecem e a Debinha comemora"
         },
         {
           "ancora": "Pelo apito!",
@@ -4354,7 +4343,7 @@
           "expressao": "satisfeita"
         },
         {
-          "ancora": "aponte no micro-ondas uma saída para os olhos.",
+          "ancora": "E qual é a saída que ela pode ver?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
@@ -4371,25 +4360,37 @@
           "ancora": "A luz de dentro ou os números do relógio!",
           "alvo": "visor-do-micro-ondas",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "A luz e depois o visor ganham contorno"
+          "detalhe": "A luz e depois o visor ganham destaque"
         },
         {
           "ancora": "A luz de dentro ou os números do relógio!",
           "alvo": "helena",
           "pose": "apontar-d",
           "expressao": "satisfeita"
+        },
+        {
+          "ancora": "Agora faça uma campainha funcionar.",
+          "alvo": "campainha",
+          "mecanismo": "aparecer",
+          "detalhe": "Um sino e dois espaços para escolher a entrada e a saída"
+        },
+        {
+          "ancora": "Agora faça uma campainha funcionar.",
+          "alvo": "helena",
+          "pose": "apresentar",
+          "expressao": "satisfeita"
         }
       ],
-      "terminaEm": "a luz e os números do micro-ondas acesos, com a Debinha ao lado",
+      "terminaEm": "Helena mostra o sino da campainha",
       "origem": "docs/aulas-interativas/explorador/computacao/producao-flat2d/cenas.json",
-      "direcao": "a luz e os números do micro-ondas acesos, com a Debinha ao lado",
+      "direcao": "Helena mostra o sino da campainha",
       "locutor": "helena"
     },
     {
       "clipe": "computacao-explorador-a08-p03",
       "aula": 8,
       "titulo": "O computador recebe e responde",
-      "duracaoEstimadaS": 59,
+      "duracaoEstimadaS": 55,
       "elenco": ["helena", "dede-crianca"],
       "cenario": "mesa-do-computador",
       "objetos": [
@@ -4400,11 +4401,12 @@
         "impressora",
         "caixa-de-som",
         "diagrama-entra-sai",
-        "notas-musicais"
+        "ondas-de-som",
+        "placa-do-clube"
       ],
       "planos": [
         {
-          "ancora": "alguma coisa entra e alguma coisa sai.",
+          "ancora": "Uma entrada leva informação à máquina.",
           "plano": "medio-da-professora",
           "transicao": "continuidade"
         },
@@ -4425,13 +4427,13 @@
           "transicao": "corte"
         },
         {
-          "ancora": "a tela mostra, a caixa de som toca,",
+          "ancora": "A tela mostra, a caixa de som toca,",
           "plano": "detalhe",
           "alvo": "caixa-de-som",
           "transicao": "continuidade"
         },
         {
-          "ancora": "O Dedé vai cantar,",
+          "ancora": "O Dedé vai gravar um recado.",
           "plano": "proximo",
           "alvo": "microfone",
           "transicao": "continuidade"
@@ -4448,7 +4450,7 @@
           "transicao": "continuidade"
         },
         {
-          "ancora": "ela sai por onde?",
+          "ancora": "por onde sai o som?",
           "plano": "conjunto",
           "transicao": "continuidade"
         },
@@ -4459,7 +4461,7 @@
           "transicao": "continuidade"
         },
         {
-          "ancora": "Se a peça manda para o computador,",
+          "ancora": "A voz entrou e o som saiu.",
           "plano": "comparacao",
           "transicao": "corte"
         },
@@ -4471,13 +4473,13 @@
       ],
       "eventos": [
         {
-          "ancora": "alguma coisa entra e alguma coisa sai.",
+          "ancora": "Uma entrada leva informação à máquina.",
           "alvo": "diagrama-entra-sai",
           "mecanismo": "aparecer",
-          "detalhe": "O diagrama de entrar e sair, pequeno, ao lado da Helena"
+          "detalhe": "Helena relembra o caminho do sinal"
         },
         {
-          "ancora": "alguma coisa entra e alguma coisa sai.",
+          "ancora": "Uma entrada leva informação à máquina.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "satisfeita"
@@ -4486,7 +4488,7 @@
           "ancora": "E no computador do clube?",
           "alvo": "computador",
           "mecanismo": "aparecer",
-          "detalhe": "A mesa do computador com todas as peças; o Dedé sentado diante dela"
+          "detalhe": "Os dois lados da mesa recebem as peças por ordem de uso"
         },
         {
           "ancora": "E no computador do clube?",
@@ -4504,7 +4506,7 @@
           "ancora": "O teclado manda as letras.",
           "alvo": "teclado",
           "mecanismo": "trajeto",
-          "detalhe": "Uma seta sai do teclado e entra no computador; depois, a mesma coisa com o mouse e com o microfone, cada um na sua frase",
+          "detalhe": "O teclado, o mouse e o microfone aparecem em sequência",
           "manterOrigemVisivel": true
         },
         {
@@ -4517,7 +4519,7 @@
           "ancora": "São as peças de entrada.",
           "alvo": "teclado",
           "mecanismo": "contorno-progressivo",
-          "detalhe": "Teclado, mouse e microfone ficam juntos, com setas apontando para o computador"
+          "detalhe": "A seta aponta das três peças de entrada para o computador"
         },
         {
           "ancora": "São as peças de entrada.",
@@ -4526,26 +4528,26 @@
           "expressao": "descoberta"
         },
         {
-          "ancora": "a tela mostra, a caixa de som toca,",
+          "ancora": "A tela mostra, a caixa de som toca,",
           "alvo": "caixa-de-som",
           "mecanismo": "trajeto",
-          "detalhe": "Setas saem do computador para a tela, para a caixa de som e para a impressora, uma de cada vez",
+          "detalhe": "Aparecem a tela, a caixa de som e a impressora, em sequência",
           "manterOrigemVisivel": true
         },
         {
-          "ancora": "a tela mostra, a caixa de som toca,",
+          "ancora": "A tela mostra, a caixa de som toca,",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "satisfeita"
         },
         {
-          "ancora": "O Dedé vai cantar,",
+          "ancora": "O Dedé vai gravar um recado.",
           "alvo": "microfone",
           "mecanismo": "aparecer",
-          "detalhe": "O Dedé se ajeita na cadeira e respira fundo; todas as peças ficam apagadas"
+          "detalhe": "O Dedé entra ao lado das peças"
         },
         {
-          "ancora": "O Dedé vai cantar,",
+          "ancora": "O Dedé vai gravar um recado.",
           "alvo": "dede-crianca",
           "pose": "apresentar",
           "expressao": "satisfeita"
@@ -4568,7 +4570,7 @@
           "ancora": "Pelo microfone!",
           "alvo": "microfone",
           "mecanismo": "trajeto",
-          "detalhe": "Notas saem do Dedé, passam pelo microfone e entram no computador",
+          "detalhe": "A moldura destaca o microfone e aparece o sinal da voz",
           "manterOrigemVisivel": true
         },
         {
@@ -4578,7 +4580,7 @@
           "expressao": "satisfeita"
         },
         {
-          "ancora": "ela sai por onde?",
+          "ancora": "por onde sai o som?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
@@ -4595,7 +4597,7 @@
           "ancora": "Pela caixa de som!",
           "alvo": "caixa-de-som",
           "mecanismo": "trajeto",
-          "detalhe": "As notas saem do computador pela caixa de som, e o Dedé balança a cabeça",
+          "detalhe": "A moldura destaca a caixa de som e aparecem ondas sonoras",
           "manterOrigemVisivel": true
         },
         {
@@ -4605,13 +4607,13 @@
           "expressao": "satisfeita"
         },
         {
-          "ancora": "Se a peça manda para o computador,",
+          "ancora": "A voz entrou e o som saiu.",
           "alvo": "diagrama-entra-sai",
           "mecanismo": "comparar-lado-a-lado",
-          "detalhe": "As três entradas de um lado, as três saídas do outro e o computador no meio"
+          "detalhe": "As três entradas aparecem de um lado, as três saídas do outro e o computador no meio"
         },
         {
-          "ancora": "Se a peça manda para o computador,",
+          "ancora": "A voz entrou e o som saiu.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "descoberta"
@@ -4620,7 +4622,7 @@
           "ancora": "Agora é a sua vez!",
           "alvo": "placa-do-clube",
           "mecanismo": "aparecer",
-          "detalhe": "Helena volta ao primeiro plano; ao fundo, a placa do clube apagada e uma campainha"
+          "detalhe": "Helena mostra a flor do desenho e o papel"
         },
         {
           "ancora": "Agora é a sua vez!",
@@ -4629,9 +4631,9 @@
           "expressao": "satisfeita"
         }
       ],
-      "terminaEm": "placa do clube apagada e campainha quieta ao fundo; Helena passa a vez",
+      "terminaEm": "Helena mostra o desenho e a folha de papel",
       "origem": "docs/aulas-interativas/explorador/computacao/producao-flat2d/cenas.json",
-      "direcao": "placa do clube apagada e campainha quieta ao fundo; Helena passa a vez",
+      "direcao": "Helena mostra o desenho e a folha de papel",
       "locutor": "helena"
     },
     {

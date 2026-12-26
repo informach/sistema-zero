@@ -115,15 +115,22 @@ ATIVIDADE = {
         explanation='O tablet tem câmera e é fácil de levar. O leitor lê as listrinhas e o computador procura o preço.',
     ),
     (8, 0): dict(
+        prompt='Toque na peça que envia a letra A.',
+        depois='A letra entrou. Onde ela pode aparecer?',
         hints=['Por qual peça uma letra entra?',
                'Em que parte a letra pode aparecer?'],
         ajuste='A câmera manda imagens. Qual peça manda letras?',
     ),
     (8, 1): dict(
+        prompt='Na campainha, qual peça recebe o toque?',
+        explanation='O botão recebe o toque e a caixa de som responde. Para ouvir, toque em Tocar sino.',
         hints=['Qual peça recebe o seu dedo?',
                'Qual peça toca o sino?'],
         ajuste='A tela de saída só mostra. Por onde o toque entra?',
         tente='Som é para os ouvidos. Qual saída faz barulho?',
+    ),
+    (8, 2): dict(
+        prompt='Para desenhar, qual peça acompanha a mão na mesa?',
     ),
     (9, 0): dict(
         prompt='Guarde quantas folhas o ramo tem.',
