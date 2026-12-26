@@ -48,3 +48,11 @@ Os roteiros e os storyboards contêm 42 clipes. Os 19 manifestos levam a 47 desa
 - A rodada nova usa `painel.mudanca` para mostrar duas fichas chegando às duas equipes com quatro em cada uma. Na outra promoção, dez fichas voltam a ficar juntas. Conferi a atividade em tela de 390 × 844, com devolução, erro, segunda tentativa, mudança dos valores e conclusão em `explorador-metade.spec.ts`. Os 19 testes de reconstrução passaram.
 - Rode `python -B scripts/cursos/estudio/metade_explorador.py` e formate as receitas e `metade-vila.json` com Biome. Confira a pausa na primeira pergunta e o “Oba” do Dedé se mudar a gravação.
 - O MP4 de 136,57 s a 30 fps tem 3,26 s de silêncio no corte, −18,5 LUFS e pico de −2,6 dBTP. Conferi o áudio, os 147 quadros de diálogo do Zappy e do Dedé e a reabertura do EdAula com dois EdSVG. Os cinco testes de gestos passaram, inclusive a verificação da espera para mostrar os três dedos.
+
+## 6 · Por cento
+
+- As fileiras ocupam o painel de dez por dez. A metade cobre cinco colunas. A cruz separa os quatro quadrantes e fica visível durante a pausa. Helena e Debinha mostram quatro dedos na resposta. O Zappy e a legenda da metade ocupam lados opostos.
+- O preço de dez reais se divide em dez moedas de um real. O desconto leva uma moeda e o preço passa a nove reais. As duas barras de comprimentos diferentes mostram que a parte pintada depende do tamanho do todo.
+- A prática agora desenha os painéis de 25%, 50% e 100% nos cartões. Na segunda pergunta, o painel da soma usa cores distintas sem sobreposição. Quando o preço muda, a tela troca a divisão anterior por vinte fichas em dez grupos. O teste `explorador-porcentagem.spec.ts` cobre erro, correção, leitura dos dois saldos, troca de preço e conclusão em 390 × 844.
+- Para reproduzir os novos desenhos e as receitas, rode `python -B scripts/cursos/estudio/porcentagem_explorador.py` e formate as receitas e `porcentagem-vila.json` com Biome. Se a voz mudar, reveja a saída do Zappy antes do “Isso” da Helena.
+- O MP4 de 136,8 s a 30 fps tem 3,16 s de silêncio no corte, −18,4 LUFS e pico de −2,5 dBTP. Ouvi as trocas de voz, a passagem de parte e o convite final. Conferi 186 quadros de diálogo no pacote reaberto com um EdAula e dois EdSVG. Os 24 testes de regras financeiras e gestos passaram.

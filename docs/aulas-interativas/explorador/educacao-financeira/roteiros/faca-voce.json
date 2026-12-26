@@ -430,7 +430,7 @@
     "casos": [
       {
         "cena": 11,
-        "prompt": "Leve cada parte do painel para o número dela.",
+        "prompt": "Toque num cartão. Depois toque no número que combina com a parte pintada.",
         "hints": [
           "O painel tem cem quadradinhos. Quantos cabem em cada parte?",
           "Junte os cinquenta com os vinte e cinco."
@@ -439,14 +439,16 @@
         "config": {
           "leituras": [
             "O painel tem 100 quadradinhos. Por cento quer dizer: de cada cem. Cartões. Uma de quatro partes, O painel inteiro, A metade. Grupos. 25%, 50%, 100%.",
-            "25% ou 75% ou 100%."
+            "Cinquenta por cento em azul e mais vinte e cinco em laranja. Vinte e cinco, setenta e cinco ou cem por cento?"
           ],
-          "figura": "flag",
+          "figura": "pincel",
           "consulta": "O painel tem 100 quadradinhos. Por cento quer dizer: de cada cem.",
           "painel": {
             "tipo": "pares",
             "itens": ["Uma de quatro partes", "O painel inteiro", "A metade"],
-            "destinos": ["25%", "50%", "100%"]
+            "destinos": ["25%", "50%", "100%"],
+            "figuras": ["painelQuarto","painelTodo","painelMeio"],
+            "mudanca": {"consulta": "A turma pintou metade de azul e mais uma parte de laranja.", "figura":"painelSoma"}
           },
           "respostas": ["25%", "75%", "100%"]
         },
@@ -468,14 +470,15 @@
         "config": {
           "leituras": [
             "O jogo custa 10 reais e tem 10% de desconto. Cada ficha vale 1 real. De um lado, Preço a pagar. Do outro, Desconto.",
-            "1 real ou 2 reais ou 10 reais."
+            "Vinte reais em dez grupos iguais. Um grupo vale um real, dois reais ou dez reais?"
           ],
-          "figura": "tag",
+          "figura": "jogoDeMesa",
           "consulta": "O jogo custa 10 reais e tem 10% de desconto. Cada ficha vale 1 real.",
           "painel": {
             "tipo": "moedas",
             "total": 10,
-            "lados": ["Preço a pagar", "Desconto"]
+            "lados": ["Preço a pagar", "Desconto"],
+            "mudanca": {"consulta":"Outro jogo! Divida 20 reais em dez grupos. Quanto vale um grupo?", "figura":"vinteReais"}
           },
           "respostas": ["1 real", "2 reais", "10 reais"]
         },

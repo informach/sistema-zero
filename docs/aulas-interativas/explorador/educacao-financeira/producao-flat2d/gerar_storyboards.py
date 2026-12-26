@@ -304,7 +304,7 @@ AULAS = {
             L('são dois jeitos de dizer a mesma parte', 'próximo', 'A palavra metade e o número 50% lado a lado, embaixo da parte pintada.', 'Helena `apresentar`, expressão `satisfeita`', 'painel', 'conferir', 'painel-cem', 'comparar lado a lado', pose='apresentar', plano_alvo='painel'),
             L('dividir o painel em quatro partes iguais e pintar uma', 'próximo', 'Duas linhas dividem o painel em quatro partes iguais de cinco por cinco quadradinhos; uma se enche de cor e 25% aparece embaixo.', 'Helena `apontar-d`, expressão `atencao`', 'três partes em branco', 'uma de quatro partes', 'painel-cem', 'separar e juntar', pose='apontar-d', plano_alvo='painel'),
             L('Mostre nos dedos.', 'próximo', 'O painel dividido em quatro, com uma parte pintada. **Pausa de 4 s.**', 'Helena `escuta`, expressão `curiosa`; quem está na cena pensa junto, de mãos fechadas na frente: os dedos só abrem na resposta', 'tudo', 'brincar: contar nos dedos', 'painel-cem', 'lugar vazio pulsando', pose='escuta', pausa=4, plano_alvo='painel', junto='pensar'),
-            L('Quatro! Quatro partes', 'próximo', 'As quatro partes se pintam uma por vez e 100% aparece embaixo.', 'Helena `contar-dedos`, expressão `satisfeita`; Debinha `comemorar`', 'moldura do painel', 'conferir', 'painel-cem', 'contar', pose='contar-dedos', plano_alvo='painel'),
+            L('Quatro! Quatro partes', 'próximo', 'As quatro partes se pintam uma por vez e 100% aparece embaixo.', 'Helena e Debinha mostram quatro dedos depois da pausa', 'moldura do painel', 'conferir', 'painel-cem', 'contar', pose='contar-dedos', plano_alvo='painel'),
         ],
         termina='O painel com as quatro partes pintadas, 25% em cada uma e 100% embaixo.'),
     K + 'a06-p02': dict(
@@ -320,9 +320,9 @@ AULAS = {
             L('De quantos reais é o desconto?', 'comparação', 'As dez moedas em fila e um espaço vazio com a palavra desconto. **Pausa de 3 s.**', 'Helena volta, `escuta`, expressão `curiosa`; Dedé `pensar`', 'tudo', 'participação: achar uma parte', 'moeda-real', 'lugar vazio pulsando', pose='escuta', pausa=3),
             L('De um real!', 'comparação', 'Uma moeda vai para o espaço do desconto; as nove que ficam acendem uma vez.', 'Helena `apontar-d`, expressão `satisfeita`; Dedé `comemorar`', 'nove moedas', 'conferir', 'moeda-real', 'mover', pose='apontar-d'),
             L('Ele diz o tamanho da parte', 'comparação', 'O sinal de por cento ao lado de duas fileiras pintadas de tamanhos diferentes: um preço pequeno e um preço grande.', 'Helena `apresentar`, expressão `atencao`', 'moedas', 'sintetizar', 'painel-cem', 'comparar lado a lado', pose='apresentar'),
-            L('Agora é a sua vez!', 'comparação', 'O painel em branco e as dez moedas de volta em fila, com o espaço do desconto vazio.', 'Helena `apresentar`, expressão `satisfeita`, olhando para a câmera', 'tudo', 'passar a vez', 'painel-cem', 'troca de estado', pose='apresentar'),
+            L('Agora é a sua vez!', 'comparação', 'Os três cartões do painel aparecem sobre os grupos. A metade e outro quarto se pintam em cores diferentes. Em seguida aparecem as dez fichas no Preço a pagar e o espaço de Desconto vazio. O novo jogo custa vinte reais.', 'Helena `apresentar`, expressão `satisfeita`, olhando para a câmera', 'tudo', 'passar a vez', 'painel-cem', 'troca de estado', pose='apresentar'),
         ],
-        termina='O painel em branco, as dez moedas em fila e o espaço do desconto vazio.'),
+        termina='O novo preço de vinte reais com dez grupos iguais.'),
     }),
 7: dict(
     objetivo='Separar o emprestado do juro de cada rodada, conhecer a taxa e comparar o juro simples com os juros compostos.',

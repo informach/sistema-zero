@@ -2169,13 +2169,7 @@
           "ancora": "Quatro! Quatro partes",
           "alvo": "helena",
           "pose": "contar-dedos",
-          "expressao": "satisfeita"
-        },
-        {
-          "ancora": "Quatro! Quatro partes",
-          "alvo": "debinha-crianca",
-          "pose": "comemorar",
-          "expressao": "satisfeita"
+          "expressao": "atencao"
         }
       ],
       "terminaEm": "O painel com as quatro partes pintadas, 25% em cada uma e 100% embaixo."
@@ -2183,7 +2177,7 @@
     {
       "clipe": "olitef-explorador-fundamentos-a06-p02",
       "aula": 6,
-      "duracaoEstimadaS": 67,
+      "duracaoEstimadaS": 88,
       "elenco": ["helena", "dede-crianca"],
       "cenario": "loja-jogos",
       "objetos": ["painel-cem", "jogo-caixa", "cartaz-dez-por-cento", "moeda-real", "etiqueta"],
@@ -2341,7 +2335,7 @@
           "ancora": "Agora é a sua vez!",
           "alvo": "painel-cem",
           "mecanismo": "troca de estado",
-          "detalhe": "O painel em branco e as dez moedas de volta em fila, com o espaço do desconto vazio."
+          "detalhe": "Os três cartões do painel aparecem sobre os grupos. A metade e outro quarto se pintam em cores diferentes. Em seguida aparecem as dez fichas no Preço a pagar e o espaço de Desconto vazio. O novo jogo custa vinte reais."
         },
         {
           "ancora": "Agora é a sua vez!",
@@ -2350,7 +2344,7 @@
           "expressao": "satisfeita"
         }
       ],
-      "terminaEm": "O painel em branco, as dez moedas em fila e o espaço do desconto vazio."
+      "terminaEm": "O novo preço de vinte reais com dez grupos iguais."
     },
     {
       "clipe": "olitef-explorador-fundamentos-a07-p01",
