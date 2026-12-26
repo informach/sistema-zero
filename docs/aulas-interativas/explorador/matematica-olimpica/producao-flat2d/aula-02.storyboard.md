@@ -6,13 +6,13 @@ Fala completa e Na tela: [roteiro da aula](../aulas/02-sequencias-iniciais.rotei
 
 ## Clipe video-2-ideia · Entre os números ficam os saltos
 
-Duração estimada: 54 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança, Zappy · Cenário: `escada-do-predio` · Figurino: Helena `helena-aula`, Debinha criança `debinha-jardineira`
+Duração estimada: 59 s (pela fala, com as pausas) · Elenco: Helena, Debinha criança, Zappy · Cenário: `escada-do-predio` · Figurino: Helena `helena-aula`, Debinha criança `debinha-jardineira`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | “A Debinha sobe a escada do prédio de dois em dois degraus.” | conjunto | Escada vista de lado, com os degraus numerados; Debinha no degrau 1. Helena à esquerda. | Helena `apresentar` (curiosa); Debinha `repouso` | escada | situar |
-| 2 | “Ela começa no degrau um, depois pisa no três, no cinco e no sete.” | detalhe | A Debinha pula de degrau em degrau; cada degrau pisado acende com o numeral grande (1, 3, 5, 7) e um arco marca cada pulo. | só a voz da Helena | degraus não pisados | mostrar a sequência |
-| 3 | “Do primeiro número até o quarto, quantos pulos ela deu?” | superior | Os quatro números acesos e os arcos apagados. **pausa de 3 s** | Debinha `pensar` | tudo | prever |
+| 1 | “A Debinha inventou um jogo.” | conjunto | Helena e Debinha apresentam a escada numerada com o sapinho no degrau 1. | Helena `apresentar` (curiosa); Debinha `repouso` | escada | situar |
+| 2 | “Ele começa no degrau um.” | detalhe | O sapinho pousa no 3, no 5 e no 7. Destacar o 1 e os pousos. | só a voz da Helena | degraus não pisados | mostrar a sequência |
+| 3 | “Do primeiro número até o quarto, quantos pulos o sapinho deu?” | superior | Os quatro números acesos e os arcos apagados. **pausa de 3 s** | Debinha `pensar` | tudo | prever |
 | 4 | “Um, três, cinco, sete: quatro pulos!” | superior | O Zappy aparece no canto de cima, longe dos degraus e dos arcos, e fala; os arcos continuam apagados. | Zappy `falando` | números e arcos | tentar o engano comum |
 | 5 | “Boa tentativa, Zappy.” | superior | O degrau 1 fica cinza. | Zappy `pensando` | números | apontar a armadilha |
 | 6 | “Um pulo até o três, outro até o cinco, outro até o sete: três pulos.” | superior | Cada arco acende quando é contado. | só a voz da Helena | números | contar junto |
@@ -28,7 +28,7 @@ Duração estimada: 54 s (pela fala, com as pausas) · Elenco: Helena, Debinha c
 
 ## Clipe video-2-ideia-1 · O bloco que volta
 
-Duração estimada: 62 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `quintal-festa-junina` · Figurino: Helena `helena-aula`, Dedé criança `dede-junino`
+Duração estimada: 79 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança · Cenário: `quintal-festa-junina` · Figurino: Helena `helena-aula`, Dedé criança `dede-junino`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -40,15 +40,15 @@ Duração estimada: 62 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 | 6 | “Contando de três em três: três, seis, nove, doze.” | detalhe | Os numerais acendem na contagem e o 12 se liga às azuis. | só a voz da Helena | blocos | contar junto |
 | 7 | “Então a bandeirinha doze é azul.” | detalhe | O lugar 12 recebe uma bandeirinha azul. | Helena `apresentar` (satisfeita); Dedé `comemorar` | tudo | mostrar o resultado |
 | 8 | “Agora é a sua vez, com o sapo.” | medio (fusao) | Fusão para o palco do jogo da aula 2: a reta de casas numeradas e o sapo no 5. | Helena `apresentar` (curiosa) | palco | ponte |
-| 9 | “Em que número ele chega no quarto número da sequência?” | conjunto | O sapo parado no 5; nenhum arco desenhado. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
+| 9 | “O cinco já é o primeiro número. Onde o sapo vai parar para completar a quarta casa da fila?” | conjunto | O sapo parado no 5; nenhum arco desenhado. **pausa de 3 s** | Helena `escuta` (curiosa) | tudo | passar a vez |
 
-**Último quadro:** o sapo parado no 5 da reta numerada, sem nenhum salto feito.
+**Último quadro:** o lugar 30 escondido e os grupos de figuras, sem mostrar a resposta.
 
 **Acervo usado:** `helena`, `dede-crianca`, cenário `quintal-festa-junina`, objetos `bandeirinha`, `barbante`, `arco-de-grupo`, `numeral-grande`, `sapo`, `reta-de-casas`. O que falta desenhar está no [README](README.md).
 
 ## Clipe video-2-conferir · Olho no engano: dois tipos, três no bloco
 
-Duração estimada: 42 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `mesa-da-cozinha` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`, Debinha criança `debinha-casa`
+Duração estimada: 44 s (pela fala, com as pausas) · Elenco: Helena, Dedé criança, Debinha criança · Cenário: `mesa-da-cozinha` · Figurino: Helena `helena-aula`, Dedé criança `dede-casa`, Debinha criança `debinha-casa`
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -57,7 +57,7 @@ Duração estimada: 42 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 | 3 | “O Dedé tem razão?” | conjunto | Nada se mexe. **pausa de 3 s** | Helena `escuta` (curiosa); Debinha `pensar`; Dedé `repouso` | tudo | prever |
 | 4 | “Tem dois tipos de conta, é verdade.” | detalhe | Um arco envolve cada grupo de três contas, uma de cada vez. | só a voz da Helena | contas | explicar o engano |
 | 5 | “Então, para achar o bloco, procure onde a fila recomeça igual, e não quantos tipos de figura aparecem.” | medio | Os arcos parados; Dedé faz cara de descoberta. | Helena `apresentar` (satisfeita); Dedé `surpresa` | arcos | nomear a ideia |
-| 6 | “Bata palmas no ritmo do colar: uma palma para cada conta, e uma pausa quando o bloco recomeça.” | medio | As contas acendem uma a uma, no ritmo das palmas da Helena. **pausa de 3 s** | Helena `palma` (atencao); Dedé `palma` (satisfeita); Debinha `palma` (satisfeita), junto com quem assiste | tudo | passar a vez |
+| 6 | “Bata palmas com a gente. Uma palma para cada pecinha do colar. Três palmas, uma pausa e mais três palmas.” | medio | As contas acendem uma a uma, no ritmo das palmas da Helena. **pausa de 5 s** | Helena `palma` (atencao); Dedé `palma` (satisfeita); Debinha `palma` (satisfeita), junto com quem assiste | tudo | passar a vez |
 
 **Voz do Dedé:** “O bloco tem duas contas: estrela e bola!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 

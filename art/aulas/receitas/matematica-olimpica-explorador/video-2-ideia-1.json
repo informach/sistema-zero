@@ -1,0 +1,826 @@
+{
+  "versao": 1,
+  "cenario": "clube-sala",
+  "esperaViva": true,
+  "atores": [
+    {
+      "id": "helena",
+      "x": 200,
+      "y": 144,
+      "escala": 1.14
+    },
+    {
+      "id": "dede-crianca",
+      "x": 1684,
+      "y": 216,
+      "escala": 1.05,
+      "de": "O Dedé está",
+      "ate": "Agora é a sua"
+    }
+  ],
+  "pecas": [
+    {
+      "arte": "clube-detetive-saltar",
+      "id": "saltar",
+      "x": 455,
+      "y": 264,
+      "escala": 1.05,
+      "ate": "O Dedé está"
+    },
+    {
+      "arte": "clube-detetive-fio",
+      "id": "fio",
+      "x": 306,
+      "y": 319,
+      "escala": 1,
+      "de": "O Dedé está",
+      "ate": "Agora é a sua"
+    },
+    {
+      "arte": "clube-detetive-bloco",
+      "id": "moldura-0",
+      "x": 317,
+      "y": 297,
+      "escala": 0.99,
+      "de": "Repare no",
+      "ate": "Agora é a sua"
+    },
+    {
+      "arte": "clube-detetive-bandeira-0",
+      "id": "bandeira-festa-0",
+      "x": 321,
+      "y": 327,
+      "escala": 0.82,
+      "de": {
+        "fala": "vermelha",
+        "offset": 0,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Agora é a sua",
+      "pulsar": [
+        {
+          "fala": "vermelha",
+          "offset": 0,
+          "vez": 3,
+          "fim": false
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-bandeira-1",
+      "id": "bandeira-festa-1",
+      "x": 427,
+      "y": 327,
+      "escala": 0.82,
+      "de": {
+        "fala": "amarela",
+        "offset": 0,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Agora é a sua",
+      "pulsar": [
+        {
+          "fala": "amarela",
+          "offset": 0,
+          "vez": 3,
+          "fim": false
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-bandeira-2",
+      "id": "bandeira-festa-2",
+      "x": 533,
+      "y": 327,
+      "escala": 0.82,
+      "de": {
+        "fala": "azul",
+        "offset": 0,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Agora é a sua",
+      "pulsar": [
+        {
+          "fala": "azul",
+          "offset": 0,
+          "vez": 3,
+          "fim": false
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-digito-3",
+      "id": "fim-3",
+      "x": 533,
+      "y": 553,
+      "escala": 0.9,
+      "de": "no três",
+      "ate": "Agora é a sua",
+      "pulsar": [
+        {
+          "fala": "três seis nove doze",
+          "offset": 0.0,
+          "vez": 1,
+          "fim": false
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-bloco",
+      "id": "moldura-3",
+      "x": 635,
+      "y": 297,
+      "escala": 0.99,
+      "de": {
+        "fala": "Repare no",
+        "offset": 0.49,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Agora é a sua"
+    },
+    {
+      "arte": "clube-detetive-bandeira-0",
+      "id": "bandeira-festa-3",
+      "x": 639,
+      "y": 327,
+      "escala": 0.82,
+      "de": {
+        "fala": "vermelha",
+        "offset": 0,
+        "vez": 2,
+        "fim": false
+      },
+      "ate": "Agora é a sua"
+    },
+    {
+      "arte": "clube-detetive-bandeira-1",
+      "id": "bandeira-festa-4",
+      "x": 745,
+      "y": 327,
+      "escala": 0.82,
+      "de": {
+        "fala": "amarela",
+        "offset": 0,
+        "vez": 2,
+        "fim": false
+      },
+      "ate": "Agora é a sua"
+    },
+    {
+      "arte": "clube-detetive-bandeira-2",
+      "id": "bandeira-festa-5",
+      "x": 851,
+      "y": 327,
+      "escala": 0.82,
+      "de": {
+        "fala": "azul",
+        "offset": 0,
+        "vez": 2,
+        "fim": false
+      },
+      "ate": "Agora é a sua"
+    },
+    {
+      "arte": "clube-detetive-digito-6",
+      "id": "fim-6",
+      "x": 851,
+      "y": 553,
+      "escala": 0.9,
+      "de": "no seis",
+      "ate": "Agora é a sua",
+      "pulsar": [
+        {
+          "fala": "três seis nove doze",
+          "offset": 0.78,
+          "vez": 1,
+          "fim": false
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-bloco",
+      "id": "moldura-6",
+      "x": 953,
+      "y": 297,
+      "escala": 0.99,
+      "de": "Olha onde fica",
+      "ate": "Agora é a sua"
+    },
+    {
+      "arte": "clube-detetive-bandeira-0",
+      "id": "bandeira-festa-6",
+      "x": 957,
+      "y": 327,
+      "escala": 0.82,
+      "de": {
+        "fala": "Olha onde fica",
+        "offset": 0.0,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Agora é a sua"
+    },
+    {
+      "arte": "clube-detetive-bandeira-1",
+      "id": "bandeira-festa-7",
+      "x": 1063,
+      "y": 327,
+      "escala": 0.82,
+      "de": {
+        "fala": "Olha onde fica",
+        "offset": 0.15,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Agora é a sua"
+    },
+    {
+      "arte": "clube-detetive-bandeira-2",
+      "id": "bandeira-festa-8",
+      "x": 1169,
+      "y": 327,
+      "escala": 0.82,
+      "de": {
+        "fala": "Olha onde fica",
+        "offset": 0.3,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Agora é a sua"
+    },
+    {
+      "arte": "clube-detetive-digito-9",
+      "id": "fim-9",
+      "x": 1169,
+      "y": 553,
+      "escala": 0.9,
+      "de": "no nove",
+      "ate": "Agora é a sua",
+      "pulsar": [
+        {
+          "fala": "três seis nove doze",
+          "offset": 1.56,
+          "vez": 1,
+          "fim": false
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-bloco",
+      "id": "moldura-9",
+      "x": 1271,
+      "y": 297,
+      "escala": 0.99,
+      "de": "Então a bandeirinha",
+      "ate": "Agora é a sua"
+    },
+    {
+      "arte": "clube-detetive-bandeira-0",
+      "id": "bandeira-festa-9",
+      "x": 1275,
+      "y": 327,
+      "escala": 0.82,
+      "de": {
+        "fala": "Contando de",
+        "offset": 0.0,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Agora é a sua"
+    },
+    {
+      "arte": "clube-detetive-bandeira-1",
+      "id": "bandeira-festa-10",
+      "x": 1381,
+      "y": 327,
+      "escala": 0.82,
+      "de": {
+        "fala": "Contando de",
+        "offset": 0.33,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Agora é a sua"
+    },
+    {
+      "arte": "clube-detetive-misterio",
+      "id": "ultima",
+      "x": 1487,
+      "y": 328,
+      "escala": 0.84,
+      "de": "A fila vai crescer",
+      "ate": "Então a bandeirinha"
+    },
+    {
+      "arte": "clube-detetive-bandeira-2",
+      "id": "bandeira-festa-11",
+      "x": 1487,
+      "y": 327,
+      "escala": 0.82,
+      "de": "Então a bandeirinha",
+      "ate": "Agora é a sua"
+    },
+    {
+      "arte": "clube-detetive-digito-12",
+      "id": "fim-12",
+      "x": 1487,
+      "y": 553,
+      "escala": 0.9,
+      "de": "A fila vai crescer",
+      "ate": "Agora é a sua",
+      "pulsar": [
+        {
+          "fala": "três seis nove doze",
+          "offset": 2.34,
+          "vez": 1,
+          "fim": false
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-reta",
+      "id": "reta",
+      "x": 355,
+      "y": 605,
+      "escala": 1,
+      "de": "Agora é a sua",
+      "ate": "escolha o número",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-fila",
+      "id": "fila",
+      "x": 531,
+      "y": 146,
+      "escala": 1,
+      "de": "Agora é a sua",
+      "ate": "Depois nas figuras"
+    },
+    {
+      "arte": "clube-detetive-digito-5",
+      "id": "primeiro",
+      "x": 565,
+      "y": 206,
+      "escala": 0.72,
+      "de": "Agora é a sua",
+      "ate": "Depois nas figuras",
+      "pulsar": [
+        {
+          "fala": "O cinco já",
+          "offset": 0,
+          "vez": 1,
+          "fim": false
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-mais-tres",
+      "id": "mais-tres",
+      "x": 1242,
+      "y": 171,
+      "escala": 1,
+      "de": "Agora é a sua",
+      "ate": "Quando a fila",
+      "pulsar": [
+        {
+          "fala": "Toque no mais",
+          "offset": 0.43,
+          "vez": 1,
+          "fim": false
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-sapo",
+      "id": "no-jogo",
+      "x": 634,
+      "y": 529,
+      "escala": 1.53,
+      "de": "Agora é a sua",
+      "ate": "escolha o número",
+      "mover": [
+        {
+          "em": {
+            "fala": "Toque no mais",
+            "offset": 0.62,
+            "vez": 1,
+            "fim": false
+          },
+          "x": 820,
+          "y": 529,
+          "duracao": 0.58,
+          "arco": 129
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-curva",
+      "id": "um-salto",
+      "x": 681,
+      "y": 440,
+      "escala": 1,
+      "de": {
+        "fala": "Toque no mais",
+        "offset": 0.62,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "escolha o número"
+    },
+    {
+      "arte": "clube-detetive-digito-8",
+      "id": "segundo",
+      "x": 730,
+      "y": 206,
+      "escala": 0.72,
+      "de": {
+        "fala": "Toque no mais",
+        "offset": 1.24,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "Depois nas figuras"
+    },
+    {
+      "arte": "clube-detetive-dedo",
+      "id": "toque-mais",
+      "x": 1272,
+      "y": 240,
+      "escala": 0.85,
+      "de": {
+        "fala": "Toque no mais",
+        "offset": 0.31,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": {
+        "fala": "Toque no mais",
+        "offset": 1.29,
+        "vez": 1,
+        "fim": false
+      },
+      "junto": true
+    },
+    {
+      "arte": "clube-detetive-quarta",
+      "id": "pergunta-jogo",
+      "x": 512,
+      "y": 705,
+      "escala": 0.82,
+      "de": "escolha o número",
+      "ate": "Depois nas figuras",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-opcoes",
+      "id": "opcoes",
+      "x": 822,
+      "y": 699,
+      "escala": 1,
+      "de": "escolha o número",
+      "ate": "Depois nas figuras",
+      "seca": true
+    },
+    {
+      "arte": "clube-detetive-bloco",
+      "id": "figuras-0",
+      "x": 363,
+      "y": 313,
+      "escala": 1.09,
+      "de": {
+        "fala": "toque no primeiro",
+        "offset": 0.0,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-detetive-figura-fila-1",
+      "id": "simbolo-0",
+      "x": 368,
+      "y": 345,
+      "escala": 0.89,
+      "de": "Depois nas figuras",
+      "pulsar": [
+        {
+          "fala": "toque no primeiro",
+          "offset": 0.0,
+          "vez": 1,
+          "fim": false
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-figura-fila-2",
+      "id": "simbolo-1",
+      "x": 486,
+      "y": 345,
+      "escala": 0.89,
+      "de": "Depois nas figuras",
+      "pulsar": [
+        {
+          "fala": "toque no primeiro",
+          "offset": 0.42,
+          "vez": 1,
+          "fim": false
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-figura-fila-3",
+      "id": "simbolo-2",
+      "x": 604,
+      "y": 345,
+      "escala": 0.89,
+      "de": "Depois nas figuras",
+      "pulsar": [
+        {
+          "fala": "toque no primeiro",
+          "offset": 0.84,
+          "vez": 1,
+          "fim": false
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-bloco",
+      "id": "figuras-3",
+      "x": 717,
+      "y": 313,
+      "escala": 1.09,
+      "de": {
+        "fala": "toque no primeiro",
+        "offset": 0.66,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-detetive-figura-fila-4",
+      "id": "simbolo-3",
+      "x": 722,
+      "y": 345,
+      "escala": 0.89,
+      "de": "Depois nas figuras"
+    },
+    {
+      "arte": "clube-detetive-figura-fila-5",
+      "id": "simbolo-4",
+      "x": 840,
+      "y": 345,
+      "escala": 0.89,
+      "de": "Depois nas figuras"
+    },
+    {
+      "arte": "clube-detetive-figura-fila-6",
+      "id": "simbolo-5",
+      "x": 958,
+      "y": 345,
+      "escala": 0.89,
+      "de": "Depois nas figuras"
+    },
+    {
+      "arte": "clube-detetive-bloco",
+      "id": "figuras-6",
+      "x": 1071,
+      "y": 313,
+      "escala": 1.09,
+      "de": {
+        "fala": "toque no primeiro",
+        "offset": 1.32,
+        "vez": 1,
+        "fim": false
+      }
+    },
+    {
+      "arte": "clube-detetive-figura-fila-7",
+      "id": "simbolo-6",
+      "x": 1076,
+      "y": 345,
+      "escala": 0.89,
+      "de": "Depois nas figuras"
+    },
+    {
+      "arte": "clube-detetive-figura-fila-8",
+      "id": "simbolo-7",
+      "x": 1194,
+      "y": 345,
+      "escala": 0.89,
+      "de": "Depois nas figuras"
+    },
+    {
+      "arte": "clube-detetive-figura-fila-9",
+      "id": "simbolo-8",
+      "x": 1312,
+      "y": 345,
+      "escala": 0.89,
+      "de": "Depois nas figuras"
+    },
+    {
+      "arte": "clube-detetive-numero-oculto",
+      "id": "numero-oculto",
+      "x": 1512,
+      "y": 345,
+      "escala": 0.89,
+      "de": "Depois nas figuras",
+      "pulsar": [
+        {
+          "fala": "lugar trinta",
+          "offset": 0,
+          "vez": 1,
+          "fim": false
+        }
+      ]
+    },
+    {
+      "arte": "clube-detetive-contar-fila",
+      "id": "contar-fila",
+      "x": 407,
+      "y": 630,
+      "escala": 1,
+      "de": "Conte de três"
+    }
+  ],
+  "camera": [
+    {
+      "alvo": "fio",
+      "plano": "detalhe",
+      "zoom": 1.33,
+      "centroX": 950,
+      "centroY": 439,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Repare no",
+      "ate": "A fila vai crescer",
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "dede-crianca"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "fio",
+      "plano": "detalhe",
+      "zoom": 1.33,
+      "centroX": 950,
+      "centroY": 439,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Olha onde fica",
+      "ate": "Agora é a sua",
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "dede-crianca"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "reta",
+      "plano": "detalhe",
+      "zoom": 1.31,
+      "centroX": 998,
+      "centroY": 490,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": {
+        "fala": "Toque no mais",
+        "offset": 0.35,
+        "vez": 1,
+        "fim": false
+      },
+      "ate": "escolha o número",
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "dede-crianca"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "opcoes",
+      "plano": "detalhe",
+      "zoom": 2.16,
+      "centroX": 925,
+      "centroY": 772,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "escolha o número",
+      "ate": "Depois nas figuras",
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "dede-crianca"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    },
+    {
+      "alvo": "simbolo-3",
+      "plano": "detalhe",
+      "zoom": 1.36,
+      "centroX": 992,
+      "centroY": 487,
+      "entradaS": 0,
+      "saidaS": 0,
+      "de": "Que figura fica",
+      "compor": [
+        {
+          "ids": [
+            "helena",
+            "dede-crianca"
+          ],
+          "ocultar": true,
+          "firme": true
+        }
+      ]
+    }
+  ],
+  "gestos": [
+    {
+      "ator": "helena",
+      "em": "a gente conta",
+      "pose": "apresentar",
+      "segundos": 1.26
+    },
+    {
+      "ator": "dede-crianca",
+      "em": "Qual vai ser",
+      "pose": "pensar",
+      "segundos": 3.3,
+      "junto": true
+    },
+    {
+      "ator": "helena",
+      "em": "Agora é a sua",
+      "pose": "apresentar",
+      "segundos": 1.5
+    },
+    {
+      "ator": "helena",
+      "em": "Onde o sapo vai",
+      "pose": "escuta",
+      "segundos": 3.94,
+      "junto": true
+    }
+  ],
+  "situacoes": [
+    {
+      "acao": "Recordar as quatro casas e os três arcos.",
+      "ilustracao": "saltar"
+    },
+    {
+      "acao": "Identificar a cor que fecha cada grupo.",
+      "ilustracao": "bandeira-festa-2"
+    },
+    {
+      "acao": "Prever a cor da décima segunda bandeira.",
+      "ilustracao": "ultima"
+    },
+    {
+      "acao": "Tocar no mais três e acompanhar um salto.",
+      "ilustracao": "no-jogo"
+    },
+    {
+      "acao": "Buscar o primeiro grupo da fila e localizar a pergunta.",
+      "ilustracao": "numero-oculto"
+    }
+  ],
+  "dialogos": [],
+  "som": {
+    "ambiente": "jardim",
+    "volume": 0.38,
+    "efeitos": [
+      {
+        "em": {
+          "fala": "Toque no mais",
+          "offset": 1.24,
+          "vez": 1,
+          "fim": false
+        },
+        "efeito": "madeira",
+        "volume": 0.13
+      }
+    ]
+  }
+}

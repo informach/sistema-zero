@@ -63,7 +63,7 @@ Depois do vídeo 2, o jogo da aula, acompanhado pelo Zappy na página. O momento
 
 **Clipe:** `video-13-conferir`
 
-**Na tela:** No "Agora é o Dedé que tira meias da mesma gaveta, no escuro.", o mesmo quarto à noite; Dedé de pijama diante da gaveta. Helena à esquerda, iluminada. No "Ele tirou duas, e as duas saíram azuis.", duas meias azuis saem da gaveta. No "Duas meias já garantem um par!", Dedé fala, erguendo as duas meias azuis; nada mais se mexe. No "Duas meias garantem?", pausa de 3 s: nada se mexe. No "Dessa vez deu certo, mas não é certeza.", lado a lado, na mesma escala: a jogada do Dedé com duas azuis e outra jogada possível com uma azul e uma branca. No "Pode dar certo é quando às vezes dá e às vezes não.", o Dedé faz cara de descoberta. No "Diga em voz alta: pode dar certo com duas meias.", pausa de 3 s: as duas jogadas paradas.
+**Na tela:** No "Agora é o Dedé que tira meias da mesma gaveta, no escuro.", o mesmo quarto à noite; Dedé de pijama diante da gaveta. Helena à esquerda, iluminada. No "Ele tirou duas, e as duas saíram azuis.", duas meias azuis saem da gaveta. No "Duas meias já garantem um par!", Dedé fala, erguendo as duas meias azuis; nada mais se mexe. No "Duas meias garantem?", pausa de 3 s: nada se mexe. No "Dessa vez deu certo, mas não é certeza.", lado a lado, na mesma escala: a jogada do Dedé com duas azuis e outra jogada possível com uma azul e uma branca. No "Pode dar certo é quando às vezes dá e às vezes não.", o Dedé faz cara de descoberta. No "Diga em voz alta: pode dar certo com duas meias. Com certeza dá certo com três.", pausa de 3 s: as duas jogadas paradas.
 
 **Fala para ElevenLabs:**
 

@@ -57,7 +57,7 @@ TAG_DO_TOM = {'[curious]': 'c', '[thoughtful]': 't', '[confident, clear, unhurri
 def F(tag, texto, plano, imagem, atuacao, parado, funcao, mecanismo='nenhum', alvo='cena', pausa=None, transicao=None, ancora=None, junto=None):
     """Um trecho da fala com a sua linha da folha. `atuacao`: 'h:pose/expressao d:pose b:pose' (vazio = só a voz).
     `pausa`: segundos da vez de quem assiste (põe [short pause] depois do trecho). `ancora`: o trecho literal em
-    que o evento começa (padrão: a primeira frase do texto).
+    que o evento começa (padrão: a primeira frase do texto ou o trecho inteiro nas pausas).
     `junto`: na pausa de brincar, a pose que o Dedé e a Debinha do clipe fazem junto com quem assiste. Na pausa de
     descobrir ela não entra: ninguém mostra a resposta."""
     return dict(tag=tag, texto=texto, linha=dict(ancora=ancora, plano=plano, imagem=imagem, atuacao=atuacao, parado=parado,
@@ -113,7 +113,11 @@ def montar(clipe):
         anterior = tag
         if s['linha'] is not None:
             linha = dict(s['linha'])
-            linha['ancora'] = linha['ancora'] or primeira_frase(s['texto'])
+            # A criança precisa ouvir a instrução inteira antes de participar.
+            padrao = s['texto'] if linha['pausaS'] else primeira_frase(s['texto'])
+            linha['ancora'] = linha['ancora'] or padrao
+            if linha['pausaS'] and not s['texto'].rstrip('.!?').endswith(linha['ancora'].rstrip('.!?')):
+                raise ValueError(f"Pausa antes do final da instrução: {s['texto']}")
             if linha['ancora'] not in s['texto']:
                 raise ValueError(f'âncora fora do trecho: {linha["ancora"]!r}')
             if linha['pausaS']:

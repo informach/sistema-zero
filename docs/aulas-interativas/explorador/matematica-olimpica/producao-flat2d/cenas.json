@@ -553,7 +553,7 @@
       "clipe": "video-2-ideia",
       "aula": 2,
       "titulo": "Entre os números ficam os saltos",
-      "duracaoEstimadaS": 54,
+      "duracaoEstimadaS": 59,
       "elenco": ["helena", "debinha-crianca", "zappy"],
       "figurino": {
         "helena": "helena-aula",
@@ -563,17 +563,17 @@
       "objetos": ["degrau-numerado", "arco-de-salto", "numeral-grande", "analogia-mao-aberta"],
       "planos": [
         {
-          "ancora": "A Debinha sobe a escada do prédio de dois em dois degraus.",
+          "ancora": "A Debinha inventou um jogo.",
           "plano": "conjunto",
           "alvo": "cena"
         },
         {
-          "ancora": "Ela começa no degrau um, depois pisa no três, no cinco e no sete.",
+          "ancora": "Ele começa no degrau um.",
           "plano": "detalhe",
           "alvo": "pulos"
         },
         {
-          "ancora": "Do primeiro número até o quarto, quantos pulos ela deu?",
+          "ancora": "Do primeiro número até o quarto, quantos pulos o sapinho deu?",
           "plano": "superior",
           "alvo": "pulos"
         },
@@ -586,35 +586,35 @@
       ],
       "eventos": [
         {
-          "ancora": "A Debinha sobe a escada do prédio de dois em dois degraus.",
+          "ancora": "A Debinha inventou um jogo.",
           "alvo": "cena",
           "mecanismo": "aparecer",
-          "detalhe": "Escada vista de lado, com os degraus numerados; Debinha no degrau 1. Helena à esquerda."
+          "detalhe": "Helena e Debinha apresentam a escada numerada com o sapinho no degrau 1."
         },
         {
-          "ancora": "A Debinha sobe a escada do prédio de dois em dois degraus.",
+          "ancora": "A Debinha inventou um jogo.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "curiosa"
         },
         {
-          "ancora": "A Debinha sobe a escada do prédio de dois em dois degraus.",
+          "ancora": "A Debinha inventou um jogo.",
           "alvo": "debinha-crianca",
           "pose": "repouso"
         },
         {
-          "ancora": "Ela começa no degrau um, depois pisa no três, no cinco e no sete.",
+          "ancora": "Ele começa no degrau um.",
           "alvo": "pulos",
           "mecanismo": "trajeto",
-          "detalhe": "A Debinha pula de degrau em degrau; cada degrau pisado acende com o numeral grande (1, 3, 5, 7) e um arco marca cada pulo."
+          "detalhe": "O sapinho pousa no 3, no 5 e no 7. Destacar o 1 e os pousos."
         },
         {
-          "ancora": "Do primeiro número até o quarto, quantos pulos ela deu?",
+          "ancora": "Do primeiro número até o quarto, quantos pulos o sapinho deu?",
           "alvo": "debinha-crianca",
           "pose": "pensar"
         },
         {
-          "ancora": "Do primeiro número até o quarto, quantos pulos ela deu?",
+          "ancora": "Do primeiro número até o quarto, quantos pulos o sapinho deu?",
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 3
@@ -681,7 +681,7 @@
       "clipe": "video-2-ideia-1",
       "aula": 2,
       "titulo": "O bloco que volta",
-      "duracaoEstimadaS": 62,
+      "duracaoEstimadaS": 79,
       "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -719,7 +719,7 @@
           "transicao": "fusao"
         },
         {
-          "ancora": "Em que número ele chega no quarto número da sequência?",
+          "ancora": "O cinco já é o primeiro número. Onde o sapo vai parar para completar a quarta casa da fila?",
           "plano": "conjunto",
           "alvo": "sapo"
         }
@@ -813,20 +813,20 @@
           "expressao": "curiosa"
         },
         {
-          "ancora": "Em que número ele chega no quarto número da sequência?",
+          "ancora": "O cinco já é o primeiro número. Onde o sapo vai parar para completar a quarta casa da fila?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
           "pausaS": 3
         }
       ],
-      "terminaEm": "o sapo parado no 5 da reta numerada, sem nenhum salto feito"
+      "terminaEm": "o lugar 30 escondido e os grupos de figuras, sem mostrar a resposta"
     },
     {
       "clipe": "video-2-conferir",
       "aula": 2,
       "titulo": "Olho no engano: dois tipos, três no bloco",
-      "duracaoEstimadaS": 42,
+      "duracaoEstimadaS": 44,
       "elenco": ["helena", "dede-crianca", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -920,28 +920,28 @@
           "pose": "surpresa"
         },
         {
-          "ancora": "Bata palmas no ritmo do colar: uma palma para cada conta, e uma pausa quando o bloco recomeça.",
+          "ancora": "Bata palmas com a gente. Uma palma para cada pecinha do colar. Três palmas, uma pausa e mais três palmas.",
           "alvo": "contas",
           "mecanismo": "contar",
           "detalhe": "As contas acendem uma a uma, no ritmo das palmas da Helena."
         },
         {
-          "ancora": "Bata palmas no ritmo do colar: uma palma para cada conta, e uma pausa quando o bloco recomeça.",
+          "ancora": "Bata palmas com a gente. Uma palma para cada pecinha do colar. Três palmas, uma pausa e mais três palmas.",
           "alvo": "helena",
           "pose": "palma",
           "expressao": "atencao",
-          "pausaS": 3,
+          "pausaS": 5,
           "junto": true
         },
         {
-          "ancora": "Bata palmas no ritmo do colar: uma palma para cada conta, e uma pausa quando o bloco recomeça.",
+          "ancora": "Bata palmas com a gente. Uma palma para cada pecinha do colar. Três palmas, uma pausa e mais três palmas.",
           "alvo": "dede-crianca",
           "pose": "palma",
           "expressao": "satisfeita",
           "junto": true
         },
         {
-          "ancora": "Bata palmas no ritmo do colar: uma palma para cada conta, e uma pausa quando o bloco recomeça.",
+          "ancora": "Bata palmas com a gente. Uma palma para cada pecinha do colar. Três palmas, uma pausa e mais três palmas.",
           "alvo": "debinha-crianca",
           "pose": "palma",
           "expressao": "satisfeita",
@@ -5248,7 +5248,7 @@
           "alvo": "cena"
         },
         {
-          "ancora": "Diga em voz alta: pode dar certo com duas meias.",
+          "ancora": "Diga em voz alta: pode dar certo com duas meias. Com certeza dá certo com três.",
           "plano": "comparacao",
           "alvo": "jogadas"
         }
@@ -5312,7 +5312,7 @@
           "pose": "surpresa"
         },
         {
-          "ancora": "Diga em voz alta: pode dar certo com duas meias.",
+          "ancora": "Diga em voz alta: pode dar certo com duas meias. Com certeza dá certo com três.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
@@ -9092,7 +9092,7 @@
           "alvo": "cena"
         },
         {
-          "ancora": "Esta asa termina a três casas da linha.",
+          "ancora": "Esta asa termina a três casas da linha. Onde ela termina do outro lado?",
           "plano": "superior",
           "alvo": "malha"
         },
@@ -9138,7 +9138,7 @@
           "pose": "repouso"
         },
         {
-          "ancora": "Esta asa termina a três casas da linha.",
+          "ancora": "Esta asa termina a três casas da linha. Onde ela termina do outro lado?",
           "alvo": "helena",
           "pose": "escuta",
           "pausaS": 3

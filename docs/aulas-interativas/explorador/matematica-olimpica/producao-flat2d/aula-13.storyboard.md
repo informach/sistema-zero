@@ -54,7 +54,7 @@ Duração estimada: 46 s (pela fala, com as pausas) · Elenco: Helena, Dedé cri
 | 4 | “Duas meias garantem?” | conjunto | Nada se mexe. **pausa de 3 s** | Helena `escuta` (curiosa); Dedé `pensar` | tudo | prever |
 | 5 | “Dessa vez deu certo, mas não é certeza.” | comparacao | Lado a lado, na mesma escala: a jogada do Dedé com duas azuis e outra jogada possível com uma azul e uma branca. | só a voz da Helena | as duas jogadas | explicar o engano |
 | 6 | “Pode dar certo é quando às vezes dá e às vezes não.” | medio | O Dedé faz cara de descoberta. | Helena `apresentar` (satisfeita); Dedé `surpresa` | jogadas | nomear a ideia |
-| 7 | “Diga em voz alta: pode dar certo com duas meias.” | comparacao | As duas jogadas paradas. **pausa de 3 s** | Helena `escuta` (atencao) | tudo | passar a vez |
+| 7 | “Diga em voz alta: pode dar certo com duas meias. Com certeza dá certo com três.” | comparacao | As duas jogadas paradas. **pausa de 3 s** | Helena `escuta` (atencao) | tudo | passar a vez |
 
 **Voz do Dedé:** “Duas meias já garantem um par!” A Helena grava o clipe inteiro, com esta frase; na montagem, a voz dele entra no lugar.
 
