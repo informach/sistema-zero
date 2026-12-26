@@ -436,7 +436,7 @@ describe('algo me incomodou', () => {
     await view.findByRole('alert')
     cai = false
     tocar(view, 'Tentar de novo')
-    await view.findByText('Obrigado por contar')
+    await view.findByRole('dialog', { name: 'Obrigado por contar' })
     const [primeira, segunda] = envios(chamadas)
     expect(primeira).toMatchObject({ about: 'content', body: 'Algo que vi aqui' })
     expect(segunda?.idempotencyKey).toBe(primeira?.idempotencyKey as string)
@@ -450,13 +450,13 @@ describe('algo me incomodou', () => {
     expect(botao(view, 'Enviar').disabled).toBe(true)
     escrever(view, 'O que aconteceu?', 'Alguém me assustou.')
     tocar(view, 'Enviar')
-    await view.findByText('Recebemos o seu relato')
+    await view.findByRole('dialog', { name: 'Recebemos o seu relato' })
     expect(chamadas.find(({ metodo }) => metodo === 'POST')).toEqual({
       metodo: 'POST',
       caminho: '/api/ajuda/relato',
       corpo: { idempotencyKey: expect.any(String), body: 'Alguém me assustou.', about: 'child' },
     })
-    tocar(view, 'Voltar para Recados')
+    fireEvent.click(await view.findByRole('button', { name: 'Voltar para Recados' }))
     await waitFor(() => sumiu(view, 'Recebemos o seu relato'))
     sumiu(view, 'Alguém me assustou.')
     sumiu(view, 'Esperando para enviar')
