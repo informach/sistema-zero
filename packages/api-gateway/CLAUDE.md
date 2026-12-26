@@ -472,10 +472,9 @@ injetado e caminho reescrito para `/api/internal/family-account/<ação>`. Créd
 pela conta: `funnel-family-account-subscribe-quote` (30/min, `timeoutMs: 20_000`: Auth, Members e
 Catalog na mesma chamada; sem auditoria, não cobra), `-subscribe-order` (10/min, auditada,
 `maxBodyBytes: 8192` para pagador e cartão tokenizado, `timeoutMs: 45_000`: Catalog, Members,
-Auth e Payments) e `-subscribe-status` (120/min, a tela acompanha o pedido e o Pix). Biblioteca
-avulsa para quem não assina (05/12/2026): `funnel-family-account-library-offers` (120/min) e
-`-library-quote` (30/min), as duas com `timeoutMs: 20_000` e sem auditoria (não cobram); o funil lê
-a vitrine em `catalog-family-price-libraries` (`POST /catalog/internal/family-prices/libraries`)
+Auth e Payments) e `-subscribe-status` (120/min, a tela acompanha o pedido e o Pix). As bibliotecas
+fazem parte da assinatura. A conta não expõe rotas de compra de bibliotecas.
+As consultas internas de catálogo continuam em `catalog-family-price-libraries` (`POST /catalog/internal/family-prices/libraries`)
 e a identidade exata em `catalog-family-price-library-lookup` (`POST .../libraries/lookup`), HMAC
 só do `funnel`, corpo assinado estrito de até 2 KiB, `catalogInternalTransforms`, 600/min e
 `private, no-store`. Não há GET equivalente. A primeira recebe página/busca/cursor; a segunda,
