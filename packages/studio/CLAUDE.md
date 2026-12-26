@@ -29,12 +29,19 @@ Recibo: `docs/qa/multiplayer/PASSO3-FISICA-LOTE-C-20261225.md`. O que não pode 
   (`isCampaignRefusal`, `LabProblem('campaign')`). Os nomes e o desenho do mundo (fases a 600 tiles,
   `campaignStageOfX`) moram em `game2dAdvancedCampaignIds.ts`, SEM o índice do Core: a ponte vai ao
   editor.
-- **A física é a da campanha, medida.** O impulso do pulo compensa os integradores (campanha a
-  60 Hz, Rapier a 240 Hz: J = v + g·(1/60 + 1/240)/2). Mudou `campaignPhysics.ts` ou o kernel:
-  rode `game2dAdvancedPhysics.test.ts` e `tests/multiplayer/controller-parity.test.ts`.
-- **`controller-parity` no harness** (Jogo 2D Avançado, três modos): controle a 1 px; contato
-  (pouso, borda, quina) relatado, nunca somado à tolerância. Entra na evidência do
-  `adapter-support.json`.
+- **A física é a da campanha, medida.** O herói da aventura é um corpo de peças
+  (`tile-platformer`, lote C2 de 26/12, `multiplayer-sim/native/src/tiles2d.rs`): o kernel o
+  resolve contra as caixas paradas com o MESMO resolvedor de peças da campanha (60 Hz, sonda de
+  1 px, varredura em meias células, coiote), então o impulso é J = v + g/60
+  (`campaignKernelPhysics().adventureHero`). O `hero` (J = v + g·(1/60 + 1/240)/2, Rapier a
+  240 Hz) segue só para o herói dinâmico das regras da MP-35. Mudou `campaignPhysics.ts`,
+  `runtime.ts` (colisão de peças) ou o kernel: rode `game2dAdvancedPhysics.test.ts` e
+  `tests/multiplayer/controller-parity.test.ts`.
+- **`controller-parity` no harness** (Jogo 2D Avançado, três modos): os sete trechos (controle e
+  contato: pouso, borda, quina) a 1 px em todo tick. A campanha anda o tick de abertura da sala
+  (dois passos sem tecla) como o kernel; sem isso as duas pontas ficam um tick fora de fase. Entra
+  na evidência do `adapter-support.json`. O motor individual NÃO muda para isso: quem reproduz a
+  campanha é o kernel.
 - **A fase é do kernel.** A porta nativa (`runtime/multiplayerHost.ts`, só a variante Multiplayer)
   tem `campaign.show(index)`: a aventura local para e a tela desenha o cenário da fase confirmada;
   a ponte põe cada réplica na fase dela (`campaignPhase`, chamado antes das réplicas). O motor
@@ -970,8 +977,9 @@ com120s e o job com20min. O fluxo padrão local continua build+preview no mesmo 
   `project.ts` dos ensaios do laboratório aceitam o modo das regras no argumento. O host do navegador
   (`multiplayer-client/src/host.ts`) acaba como `access-ended` quando a sala recusa a vaga com código
   de direito antes de encerrar, e manda de novo, na volta de uma queda, a última intenção de cada
-  movimento. Nos turnos, a soltura fora da vez é recusada pelo kernel e a velocidade fica (defeito
-  registrado no recibo; o ensaio aperta a seta a partir do personagem parado).
+  movimento. Nos turnos, a soltura fora da vez é recusada pelo kernel; desde o lote C2 (26/12,
+  `docs/qa/multiplayer/PASSO3-KERNEL-CONTATO-TURNOS-C2-20261226.md`) o kernel solta o controle de
+  quem perde a vez (`turns::release`), e o ensaio prova também a vez passando com a seta apertada.
 
 ## Pygame Zero na partida: a execução protegida do Actor (23/12/2026)
 

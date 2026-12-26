@@ -112,9 +112,11 @@ describe('a aventura vira regras do kernel', () => {
     expect(layout.stages[1]!.offsetX).toBeGreaterThan(layout.stages[0]!.offsetX + 40)
     const hero = rules.entities.find((d) => d.id === CAMPAIGN_HERO_DEFINITION)!
     expect(hero.owner).toBe('player')
-    expect(hero.controller).toBe('platformer')
+    // O herói é um corpo de peças: o kernel resolve o contato com o resolvedor da campanha.
+    expect(hero.controller).toBe('tile-platformer')
+    expect(hero.bodyKind).toBe('kinematic')
     const physics = campaignKernelPhysics()
-    expect(hero.physics).toMatchObject({ ...physics.hero, friction: 0 })
+    expect(hero.physics).toMatchObject({ ...physics.adventureHero, friction: 0 })
     const heroes = rules.initialState.entities.filter(
       (e) => e.definitionId === CAMPAIGN_HERO_DEFINITION,
     )
@@ -392,9 +394,13 @@ describe('a aventura na partida, no kernel qualificado', () => {
     ])
     await room.step(15)
     expect(state(room).phaseId).toBe(campaignPhaseId(0))
-    // Todos no chão: meio herói acima do topo do chão (y = 1).
-    for (const slot of [1, 2, 3, 4] as const)
-      expect(heroOf(room, slot).position[1]).toBeCloseTo(1 + 7.5 / PX, 1)
+    // Todos no chão (topo em y = 1), com o pé como o da campanha: o resolvedor de peças só vê a
+    // peça de baixo depois de 1 px, então o pé fica no topo ou afundado menos de 1 px.
+    for (const slot of [1, 2, 3, 4] as const) {
+      const feet = heroOf(room, slot).position[1] - 7.5 / PX
+      expect(feet).toBeLessThanOrEqual(1 + 1e-9)
+      expect(feet).toBeGreaterThan(1 - 1 / PX)
+    }
 
     // Espinhos: o herói 4 anda para a esquerda, encosta e volta ao começo dele.
     const start4 = heroOf(room, 4).position[0]

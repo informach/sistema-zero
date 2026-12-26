@@ -1,6 +1,6 @@
-// Gerado por gen-bindings.ts. Schema 3d9912442d35dc4c33fafa02ed393c084fb802cc5cec3d439b96060302c4e777; gerador 4923b7403e9d9c170ef2bbb08cfa9cd1d7fdc4d243ab9c548632f57e6384a94a. Não editar.
+// Gerado por gen-bindings.ts. Schema 906ccd76b7a3a1b1c49f95087a54ad085b40cea04fad6d72c5decc2cff648789; gerador 4923b7403e9d9c170ef2bbb08cfa9cd1d7fdc4d243ab9c548632f57e6384a94a. Não editar.
 use serde::{Deserialize, Serialize};
-pub const SCHEMA_HASH: &str = "3d9912442d35dc4c33fafa02ed393c084fb802cc5cec3d439b96060302c4e777";
+pub const SCHEMA_HASH: &str = "906ccd76b7a3a1b1c49f95087a54ad085b40cea04fad6d72c5decc2cff648789";
 pub const GENERATOR_HASH: &str = "4923b7403e9d9c170ef2bbb08cfa9cd1d7fdc4d243ab9c548632f57e6384a94a";
 pub const ABI_VERSION: u32 = 1;
 pub const ABI_BUFFER_BYTES: usize = 2097152;
@@ -1629,6 +1629,8 @@ pub enum EntityDefinitionController {
     Vehicle,
     #[serde(rename="free-3d")]
     Free3d,
+    #[serde(rename="tile-platformer")]
+    TilePlatformer,
 }
 #[derive(Debug,Clone,Copy,PartialEq,Serialize,Deserialize)]
 pub enum EntityFieldExpressionKind {
@@ -2045,7 +2047,7 @@ pub fn compiled_schema(name:&str)->Option<&'static WireSchema>{match name{
 "DespawnEffect"=>Some(&WireSchema::Object(&[("kind",WireSchema::Const(WireLiteral::Text("despawn"))),("target",WireSchema::Ref("EntityTarget"))])),
 "DistanceExpression"=>Some(&WireSchema::Object(&[("a",WireSchema::Ref("EntityTarget")),("b",WireSchema::Ref("EntityTarget")),("kind",WireSchema::Const(WireLiteral::Text("distance")))])),
 "ElapsedExpression"=>Some(&WireSchema::Object(&[("kind",WireSchema::Const(WireLiteral::Text("elapsed-ticks")))])),
-"EntityDefinition"=>Some(&WireSchema::Object(&[("bodyKind",WireSchema::Enum(&[WireLiteral::Text("none"),WireLiteral::Text("static"),WireLiteral::Text("kinematic"),WireLiteral::Text("dynamic")])),("colliders",WireSchema::Array{minimum:0,maximum:16,items:&WireSchema::Ref("ColliderAttachment")}),("controller",WireSchema::Enum(&[WireLiteral::Text("none"),WireLiteral::Text("drawing"),WireLiteral::Text("top-down"),WireLiteral::Text("platformer"),WireLiteral::Text("vehicle"),WireLiteral::Text("free-3d")])),("fields",WireSchema::Array{minimum:0,maximum:32,items:&WireSchema::Ref("SharedFieldDefinition")}),("id",WireSchema::Ref("RuleId")),("maxInstances",WireSchema::Number{integer:true,minimum:Some(1.0),maximum:Some(128.0)}),("owner",WireSchema::Enum(&[WireLiteral::Text("world"),WireLiteral::Text("player")])),("physics",WireSchema::Ref("PhysicsSettings"))])),
+"EntityDefinition"=>Some(&WireSchema::Object(&[("bodyKind",WireSchema::Enum(&[WireLiteral::Text("none"),WireLiteral::Text("static"),WireLiteral::Text("kinematic"),WireLiteral::Text("dynamic")])),("colliders",WireSchema::Array{minimum:0,maximum:16,items:&WireSchema::Ref("ColliderAttachment")}),("controller",WireSchema::Enum(&[WireLiteral::Text("none"),WireLiteral::Text("drawing"),WireLiteral::Text("top-down"),WireLiteral::Text("platformer"),WireLiteral::Text("vehicle"),WireLiteral::Text("free-3d"),WireLiteral::Text("tile-platformer")])),("fields",WireSchema::Array{minimum:0,maximum:32,items:&WireSchema::Ref("SharedFieldDefinition")}),("id",WireSchema::Ref("RuleId")),("maxInstances",WireSchema::Number{integer:true,minimum:Some(1.0),maximum:Some(128.0)}),("owner",WireSchema::Enum(&[WireLiteral::Text("world"),WireLiteral::Text("player")])),("physics",WireSchema::Ref("PhysicsSettings"))])),
 "EntityFieldExpression"=>Some(&WireSchema::Object(&[("fieldId",WireSchema::Ref("RuleId")),("kind",WireSchema::Const(WireLiteral::Text("entity-field"))),("target",WireSchema::Ref("EntityTarget"))])),
 "EntityInstance"=>Some(&WireSchema::Object(&[("definitionId",WireSchema::Ref("RuleId")),("entityId",WireSchema::Number{integer:true,minimum:Some(1.0),maximum:Some(4294967295.0)}),("fields",WireSchema::Array{minimum:0,maximum:32,items:&WireSchema::Ref("FieldAssignment")}),("generation",WireSchema::Number{integer:true,minimum:Some(1.0),maximum:Some(4294967295.0)}),("ownerSlot",WireSchema::AnyOf(&[WireSchema::Null,WireSchema::Ref("PlayerSlot")])),("playerBinding",WireSchema::Boolean),("position",WireSchema::Ref("Vector3")),("rotation",WireSchema::Ref("Quaternion"))])),
 "EntityReferenceType"=>Some(&WireSchema::Object(&[("definitionId",WireSchema::Ref("RuleId")),("kind",WireSchema::Const(WireLiteral::Text("entity-ref"))),("ownership",WireSchema::Enum(&[WireLiteral::Text("any"),WireLiteral::Text("actor")]))])),

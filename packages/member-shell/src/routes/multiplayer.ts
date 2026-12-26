@@ -19,7 +19,6 @@ import type {
 import { NextResponse } from 'next/server'
 import { z } from 'zod'
 import { learningDeliveryActor } from '../lib/learning-delivery-actor'
-import { documentMatchesParentSession, readParentSession } from '../lib/parent-session'
 import type { CreationDownloadTicketView, SessionUser } from '../lib/types'
 import { StudioStorageDownloadError, signCreationDownload } from '../server/creation-download'
 import type { CallOpts, GatewayModule, GatewayResponse } from '../server/gateway'
@@ -42,6 +41,14 @@ import {
   StudioPublicationError,
 } from '../server/studio-publication'
 import { readStudioPublicationOwner } from '../server/studio-publication-ownership'
+import {
+  conflict,
+  createGuardianAccess,
+  invalid,
+  json,
+  passthrough,
+  RoomId,
+} from './multiplayer-guardian-access'
 
 /**
  * O BFF da sala online exige sessão própria. A borda exige conta ativa e a HostingPolicy do
@@ -75,7 +82,6 @@ const CreateInput = z.strictObject({
   ]),
 })
 const GenerationInput = z.strictObject({ generation: z.number().int().min(1).max(4294967295) })
-const RoomId = z.uuid()
 /** O bilhete do Members, conferido aqui antes de assinar qualquer endereço. */
 const TicketSchema = z.object({
   storageKey: z.string().min(1),
@@ -131,7 +137,6 @@ type DecisionContext = {
 }
 type RequestContext = { params: Promise<{ requestId: string }> }
 type KickContext = { params: Promise<{ roomId: string; profileId: string }> }
-type ChildContext = { params: Promise<{ id: string }> }
 type GuardianDecisionContext = { params: Promise<{ requestId: string; decision: string }> }
 type LinkContext = { params: Promise<{ linkId: string }> }
 type GuestContext = { params: Promise<{ guestId: string }> }
@@ -169,14 +174,6 @@ const CANONICAL_REFUSALS_AS_GIVEN: ReadonlySet<string> = new Set([
   'TOO_MANY_REQUESTS',
   'STUDIO_STORAGE_PROTOCOL_REQUIRED',
 ])
-
-const json = (body: unknown, status: number, headers: Record<string, string> = {}) =>
-  NextResponse.json(body, {
-    status,
-    headers: { 'Cache-Control': 'private, no-store', ...headers },
-  })
-const invalid = () => json({ error: { code: 'INVALID_INPUT' } }, 400)
-const conflict = (code: string, message: string) => json({ error: { code, message } }, 409)
 
 /** O pedido do navegador é pequeno (o projeto ou a geração); nada passa deste teto. */
 const MAX_BODY_BYTES = 4096
@@ -527,24 +524,7 @@ export function createMultiplayerRoutes(deps: MultiplayerRoutesDeps) {
       return json({ error: { code: 'SERVICE_UNAVAILABLE' } }, 503)
     }
   }
-  /**
-   * O responsável da criança de outra família (5.3b): só a conta adulta na própria sessão regular
-   * do Família (a régua única `readParentSession`: perfil, criança, suporte e crachá nunca). As
-   * escritas exigem que o documento prove a mesma sessão (`x-sz-session`). A guarda de cada
-   * criança quem confere é o serviço (pelo Members e o Auth).
-   */
-  async function guardianSession(write?: Request): Promise<true | Response> {
-    const user = await deps.session.getSession()
-    if (!user) return json({ error: { code: 'UNAUTHORIZED' } }, 401)
-    const verdict = readParentSession(user)
-    if (!verdict.ok)
-      return verdict.reason === 'unauthorized'
-        ? json({ error: { code: 'UNAUTHORIZED' } }, 401)
-        : json({ error: { code: 'FORBIDDEN' } }, 403)
-    if (write && !documentMatchesParentSession(write, verdict.parent))
-      return conflict('SESSION_CHANGED', 'A sessão mudou. Abra a página novamente.')
-    return true
-  }
+  const { guardianSession, guardianAdmissions, guardianTrustedLinks } = createGuardianAccess(deps)
   async function roomOf(context: RoomContext): Promise<string | null> {
     const { roomId } = await context.params
     const parsed = RoomId.safeParse(roomId)
@@ -552,9 +532,6 @@ export function createMultiplayerRoutes(deps: MultiplayerRoutesDeps) {
   }
   const room = (roomId: string, action: string) =>
     `/multiplayer/v1/rooms/${encodeURIComponent(roomId)}/${action}`
-  const passthrough = (response: GatewayResponse<unknown>) =>
-    json(response.body ?? { error: { code: 'SERVICE_UNAVAILABLE' } }, response.status)
-
   return {
     rooms: {
       async POST(request: Request) {
@@ -853,36 +830,8 @@ export function createMultiplayerRoutes(deps: MultiplayerRoutesDeps) {
         )
       },
     },
-    /** Os pedidos da criança que esperam o responsável (5.3b). */
-    guardianAdmissions: {
-      async GET(_request: Request, context: ChildContext) {
-        const session = await guardianSession()
-        if (session !== true) return session
-        const child = RoomId.safeParse((await context.params).id)
-        if (!child.success) return invalid()
-        return passthrough(
-          await deps.gateway.gatewayFetch(
-            `/multiplayer/v1/guardian/children/${child.data.toLowerCase()}/admissions`,
-            { method: 'GET' },
-          ),
-        )
-      },
-    },
-    /** Os vínculos de confiança da criança (5.3b): só o apelido da criança amiga. */
-    guardianTrustedLinks: {
-      async GET(_request: Request, context: ChildContext) {
-        const session = await guardianSession()
-        if (session !== true) return session
-        const child = RoomId.safeParse((await context.params).id)
-        if (!child.success) return invalid()
-        return passthrough(
-          await deps.gateway.gatewayFetch(
-            `/multiplayer/v1/guardian/children/${child.data.toLowerCase()}/trusted-links`,
-            { method: 'GET' },
-          ),
-        )
-      },
-    },
+    guardianAdmissions,
+    guardianTrustedLinks,
     /**
      * O responsável aprova (`{trust: true}` marca quem convidou como criança amiga) ou recusa o
      * pedido da criança. O corpo só leva o "confiar": nada de identidade.

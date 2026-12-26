@@ -312,7 +312,17 @@
         "minItems": 0,
         "type": "array"
       },
-      "controller": { "enum": ["none", "drawing", "top-down", "platformer", "vehicle", "free-3d"] },
+      "controller": {
+        "enum": [
+          "none",
+          "drawing",
+          "top-down",
+          "platformer",
+          "vehicle",
+          "free-3d",
+          "tile-platformer"
+        ]
+      },
       "fields": {
         "items": { "$ref": "#/$defs/SharedFieldDefinition" },
         "maxItems": 32,
