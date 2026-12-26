@@ -305,8 +305,8 @@ test('uma atividade fora da trilha devolve a lista comum', async () => {
   render(<LibraryActivities subjectKey="child" libraryId={PLAYER_IDS.library} />)
   await screen.findByText('Outra atividade')
   expect(screen.queryByRole('list', { name: 'Paradas do mapa' })).toBeNull()
-  expect(screen.getByRole('heading', { name: 'Atividades' })).toBeTruthy()
-  expect(screen.getAllByText('Ver a atividade')).toHaveLength(2)
+  expect(screen.getByRole('heading', { name: 'Vamos brincar?' })).toBeTruthy()
+  expect(screen.getAllByText('Brincar')).toHaveLength(2)
 })
 
 test('aberto pela trilha, o mapa volta para ela, e cada jogo volta para o mapa', async () => {

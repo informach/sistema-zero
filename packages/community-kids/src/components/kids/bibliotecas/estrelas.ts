@@ -24,7 +24,13 @@ const FEITA = new Set<string>(['completed', 'closed_pending_validation'])
 const ABERTA = new Set<string>(['created', 'in_progress', 'paused', 'ready_for_review'])
 const TentativasSchema = z.object({ attempts: ActivityAttemptCardSchema.array() })
 
-/** As estrelas e a rodada aberta de uma tentativa em andamento: cada etapa pronta é uma estrela. */
+/** Três rodadas e, em algumas, o desafio final. */
+const ETAPAS_DE_UM_JOGO = 4
+
+/**
+ * As estrelas e a rodada aberta de uma tentativa em andamento: cada etapa pronta é uma estrela. Quem
+ * tem muitas etapas (uma prova) ganha uma estrela a cada terço.
+ */
 export function andamentoDaTentativa(
   view: Pick<ActivityPlayerView, 'content' | 'steps' | 'interactions'>,
 ): Andamento {
@@ -39,7 +45,10 @@ export function andamentoDaTentativa(
   const falta = prontas.indexOf(false)
   const rodada = mexida ?? falta
   return {
-    estrelas: Math.min(3, prontas.filter(Boolean).length),
+    estrelas:
+      prontas.length > ETAPAS_DE_UM_JOGO
+        ? Math.floor((prontas.filter(Boolean).length * 3) / prontas.length)
+        : Math.min(3, prontas.filter(Boolean).length),
     rodada: rodada < 0 ? null : rodada + 1,
   }
 }

@@ -116,6 +116,13 @@ describe('as estrelas de uma tentativa aberta', () => {
     expect(ver([true, false, false])).toEqual({ estrelas: 1, rodada: 2 })
     expect(ver([false, false, false], 2)).toEqual({ estrelas: 0, rodada: 3 })
     expect(ver([true, true, true])).toEqual({ estrelas: 3, rodada: null })
+    // O desafio final não tira a terceira estrela.
+    expect(ver([true, true, true, false]).estrelas).toBe(3)
+  })
+
+  test('uma prova de vinte questões ganha uma estrela a cada terço', () => {
+    const prova = (feitas: number) => ver(Array.from({ length: 20 }, (_, i) => i < feitas))
+    expect([3, 7, 19, 20].map((n) => prova(n).estrelas)).toEqual([0, 1, 2, 3])
   })
 })
 

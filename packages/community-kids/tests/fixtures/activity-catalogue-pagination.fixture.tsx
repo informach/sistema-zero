@@ -250,8 +250,8 @@ test('activity pages continue independently and a failed next page preserves ear
     variants: [{ id: PLAYER_IDS.variant, title: 'Em casa' }],
     levels: null,
   }
-  replaceFetch(async () =>
-    ++calls === 1
+  replaceFetch(async (input) =>
+    String(input).startsWith('/api/bibliotecas/acervo/') && ++calls === 1
       ? Response.json({
           ...page([activity], true),
           nextCursor: { ...cursor, kind: 'activities', libraryId: PLAYER_IDS.library },
@@ -260,10 +260,10 @@ test('activity pages continue independently and a failed next page preserves ear
   )
   render(<LibraryActivities subjectKey="child" libraryId={PLAYER_IDS.library} />)
   await screen.findByText('Atividade 201')
-  fireEvent.click(screen.getByRole('button', { name: 'Ver mais atividades' }))
+  fireEvent.click(screen.getByRole('button', { name: 'Ver mais' }))
   await screen.findByRole('alert')
   expect(screen.getByText('Atividade 201')).toBeTruthy()
-  expect(screen.getByRole('button', { name: 'Ver mais atividades' })).toBeTruthy()
+  expect(screen.getByRole('button', { name: 'Tentar de novo' })).toBeTruthy()
 })
 
 test('sheet uses its point access and exact activity attempt lookup, never the first catalogue page', async () => {

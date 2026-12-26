@@ -5,17 +5,13 @@ import {
   type ActivityCataloguePage,
   ActivityCataloguePageSchema,
 } from '@sistemazero/core/activity-attempts'
-import { activityLearnerTitle } from '@sistemazero/core/activity-library/activity-title'
-import { ActivityAssessmentList } from '@sistemazero/member-shell/components/activity-library/activity-assessment-list'
 import {
   libraryItemsPageQuery,
   useCataloguePage,
 } from '@sistemazero/member-shell/components/activity-library/catalogue-page'
 import { EsperaDaFaixa } from '@sistemazero/member-shell/components/estados/estados-da-faixa'
-import { Button } from '@sistemazero/ui/button'
-import { Puzzle } from 'lucide-react'
-import Link from 'next/link'
 import { type ReactNode, useCallback, useEffect, useMemo } from 'react'
+import { BibliotecaSemMapa } from '@/components/kids/bibliotecas/biblioteca-sem-mapa'
 import { MapaDaVila } from '@/components/kids/bibliotecas/mapa-da-vila'
 import type { PropsDoMapaDasBibliotecas } from '@/components/kids/bibliotecas/mapa-das-bibliotecas'
 import { MapaDasFinancas } from '@/components/kids/bibliotecas/mapa-das-financas'
@@ -30,19 +26,6 @@ import {
 } from '@/components/kids/construtor/matematica/tentativas'
 import { vilaTier } from '@/components/kids/explorador/vila-progress'
 import { enderecoDaAtividade, origemDoMapa } from '@/components/kids/explorador/volta-ao-mapa'
-import {
-  FAISCA_ATIVIDADES_ABRINDO,
-  FAISCA_ATIVIDADES_NAO_VIERAM,
-  FaiscaPedacoNaoVeio,
-  FaiscaVazio,
-  FaiscaVerMais,
-} from '@/components/kids/faisca/faisca-estados'
-import { KidsBand } from '@/components/kids/kids-band'
-import { KidsEmptyState } from '@/components/kids/kids-empty-state'
-import { AltoDaPagina } from '@/components/kids/moldura/alto-da-pagina'
-import { useFaixaVisual } from '@/components/kids/moldura/faixa'
-import { NaoAbriu } from '@/components/kids/moldura/nao-abriu'
-import { PedagogicalDifficultyBadges } from '@/components/kids/pedagogical-difficulty-badges'
 import { faiscaTrilhaDaBiblioteca } from '@/lib/faisca-biblioteca'
 
 const activityKey = (item: { activityId: string }) => item.activityId
@@ -57,7 +40,7 @@ export function LibraryActivities({
 }: {
   libraryId: string
   subjectKey: string
-  /** Mostrar os diagnósticos e simulados: um botão embaixo do mapa ou, na lista, antes dela. */
+  /** O botão "Diagnósticos e simulados": embaixo do mapa ou, sem mapa, ao lado do título. */
   comAvaliacoes?: boolean
   /** O mapa abre direto neste jogo (`?jogo=NN`, o Treinar do simulado): Matemática do Construtor em diante, Educação financeira e Computação. */
   jogo?: number | null
@@ -151,98 +134,11 @@ export function LibraryActivities({
     )
   if (semMapa && items) return semMapa
   return (
-    <>
-      <KidsBand tone="creme">
-        <AltoDaPagina
-          titulo="Atividades"
-          frase="Cada atividade tem construir, testar, jogar e contar como foi."
-          fala={['Atividades', 'Cada atividade tem construir, testar, jogar e contar como foi.']}
-          voltar={{ href: '/bibliotecas', label: 'Voltar para as bibliotecas' }}
-        />
-      </KidsBand>
-      <KidsBand tone="ceu">
-        {comAvaliacoes ? (
-          <ActivityAssessmentList libraryId={libraryId} subjectKey={subjectKey} />
-        ) : null}
-        <Lista catalog={catalog} libraryId={libraryId} />
-      </KidsBand>
-    </>
-  )
-}
-
-function Lista({
-  catalog,
-  libraryId,
-}: {
-  catalog: ReturnType<typeof useCataloguePage<ActivityCataloguePage['items'][number]>>
-  libraryId: string
-}) {
-  const faisca = useFaixaVisual() === 'faisca'
-  if (catalog.error && !catalog.page)
-    return (
-      <NaoAbriu
-        titulo="A biblioteca não veio agora"
-        frase="Suas estrelas estão guardadas."
-        saida="aprender"
-        tentarDeNovo={() => void catalog.reload()}
-      />
-    )
-  if (!catalog.page) return <EsperaDaFaixa ferramenta="mapa" frase={FAISCA_ATIVIDADES_ABRINDO} />
-  return (
-    <div className="flex flex-col gap-4">
-      {catalog.page.items.length ? (
-        <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {catalog.page.items.map((item) => (
-            <li key={item.activityId}>
-              <Link
-                prefetch={false}
-                href={enderecoDaAtividade(libraryId, item)}
-                className="kids-carta flex min-h-11 flex-col gap-1 p-4"
-              >
-                <PedagogicalDifficultyBadges
-                  classifications={item.pedagogicalClassifications}
-                  ageBand={item.ageBand}
-                />
-                <span className="font-semibold">{activityLearnerTitle(item.title)}</span>
-                <span className="text-sm">Ver a atividade</span>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      ) : catalog.page.hasMore ? (
-        faisca ? null : (
-          <p role="status">Ainda há atividades para conferir.</p>
-        )
-      ) : faisca ? (
-        <FaiscaVazio frase="Ainda não tem atividade aqui." adulto />
-      ) : (
-        <KidsEmptyState
-          icon={Puzzle}
-          title="Nenhuma atividade publicada ainda"
-          description="Volte depois: a biblioteca recebe atividades novas."
-          tone="pausa"
-        />
-      )}
-      {catalog.error ? (
-        faisca ? (
-          <FaiscaPedacoNaoVeio
-            titulo={FAISCA_ATIVIDADES_NAO_VIERAM}
-            tentarDeNovo={() => void catalog.more()}
-            ouvir
-          />
-        ) : (
-          <p role="alert">{catalog.error}</p>
-        )
-      ) : null}
-      {catalog.page.hasMore ? (
-        faisca ? (
-          <FaiscaVerMais carregando={catalog.loading} onClick={() => void catalog.more()} />
-        ) : (
-          <Button disabled={catalog.loading} onClick={() => void catalog.more()}>
-            Ver mais atividades
-          </Button>
-        )
-      ) : null}
-    </div>
+    <BibliotecaSemMapa
+      libraryId={libraryId}
+      acervo={catalog}
+      voltar={saida}
+      comAvaliacoes={comAvaliacoes}
+    />
   )
 }
