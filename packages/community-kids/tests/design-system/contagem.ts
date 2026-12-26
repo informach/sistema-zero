@@ -72,6 +72,12 @@ export function contar(): Trava {
         .replace(/\/\*[\s\S]*?\*\//g, '')
         .match(/\.(?:(?:fx|aq)-[a-z]|sz-btn-gradient)/g)
       if (classes) trava.telas[nome] = { classe: classes.length }
+      if (nome.startsWith('packages/community-kids/src/')) {
+        const cores = texto
+          .replace(/\/\*[\s\S]*?\*\//g, '')
+          .match(/#[a-f\d]{3,8}\b|\b(?:rgba?|hsla?|oklch)\(\s*\d/gi)
+        if (cores) trava.telas[nome] = { ...trava.telas[nome], cor: cores.length }
+      }
       if (daFaixa) trava.folhas[nome] = texto.split('\n').length
       continue
     }

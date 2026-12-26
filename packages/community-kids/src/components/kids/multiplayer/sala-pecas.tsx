@@ -172,7 +172,7 @@ export function Botoes({ children }: { children: ReactNode }) {
 export function Veu({ children }: { children: ReactNode }) {
   return (
     <div
-      className="fixed inset-0 z-50 grid place-items-center bg-[rgba(15,26,51,0.66)] p-3.5"
+      className="fixed inset-0 z-50 grid place-items-center bg-(--kz-janela-veu) p-3.5"
       role="presentation"
     >
       {children}

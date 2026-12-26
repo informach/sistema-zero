@@ -1,4 +1,5 @@
 import {
+  ACABAMENTOS,
   CAPA_CRIAR,
   CORES,
   DESTAQUES,
@@ -64,7 +65,9 @@ export function reguaCss(): string {
         `--kz-${nome}: ${base};`,
         `--kz-${nome}-degrau: ${degrau};`,
       ]),
-      ...Object.entries(ESTADOS).map(([nome, cor]) => `--kz-${nome}: ${cor};`),
+      ...Object.entries({ ...ESTADOS, ...ACABAMENTOS }).map(
+        ([nome, cor]) => `--kz-${nome}: ${cor};`,
+      ),
     ]),
   ]
   FAIXAS.forEach((faixa, i) => {

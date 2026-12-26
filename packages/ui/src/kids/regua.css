@@ -37,6 +37,38 @@
   --kz-estrela-vazia: #74829b;
   --kz-veu: #5d6880;
   --kz-acao-suave: #eef3ff;
+  --kz-branco: #fff;
+  --kz-preto: #000;
+  --kz-entrada-degrau: #0a1020;
+  --kz-menu-dias: #ff9d5c;
+  --kz-menu-xp: #8fb0ff;
+  --kz-dias: #a34700;
+  --kz-moedas: #8a6000;
+  --kz-noite-adulto: #3b4a6d;
+  --kz-noite-painel: #243152;
+  --kz-noite-contorno: #33415f;
+  --kz-personagem-fundo: #ffd9a6;
+  --kz-quarto-fundo: #dbe6f7;
+  --kz-medalha-contorno: #b3c0d4;
+  --kz-por-ganhar: #aebbd0;
+  --kz-certificado-fundo: #fffdf5;
+  --kz-liga-bronze: #9a5a26;
+  --kz-liga-ouro: #8f5e00;
+  --kz-liga-platina: #1f7482;
+  --kz-liga-diamante: #4a63d6;
+  --kz-podio-bronze: #e6a86c;
+  --kz-podio-prata: #cbd5e6;
+  --kz-etapa-aro: #d7dfeb;
+  --kz-etapa-feita: #7a4a00;
+  --kz-trilha-traco: #c9d5e6;
+  --kz-janela-veu: rgb(15 26 51 / 0.66);
+  --kz-janela-degrau: #26324c;
+  --kz-vidro-fino: rgb(255 255 255 / 0.1);
+  --kz-vidro: rgb(255 255 255 / 0.2);
+  --kz-vidro-forte: rgb(255 255 255 / 0.25);
+  --kz-vidro-estrela: rgb(255 255 255 / 0.7);
+  --kz-trilha-sombra: rgb(15 23 42 / 0.06);
+  --kz-entrada-sombra: rgb(0 0 0 / 0.22);
 }
 :root,
 [data-band="faisca"] {
