@@ -27,6 +27,7 @@ import {
 import { roteiroDaTela } from '../src/components/kids/computacao/tela'
 import { conectar, resposta } from '../src/components/kids/computacao/tentativas'
 import { PLAYER_IDS as ids, playerView } from './fixtures/activity-player-view'
+import { abrirRodada, abrirTela, sairDoJogo } from './support/computacao-tela'
 
 const read = (file: string) =>
   readFileSync(
@@ -388,21 +389,63 @@ test('recupera o convite do servidor sem depender da ordem das variantes ou dos 
   }
 })
 
+test('as seis paradas do básico abrem no convite, passam à rodada e voltam ao mapa, sem voz', async () => {
+  for (const nivel of ['basico'] as const) {
+    const tela = abrirTela('faisca', nivel, { narracao: false })
+    const texto = (onde: string) => tela.page.querySelector(onde)?.textContent
+    await tela.esperar()
+    for (const [i, game] of tela.roteiro.games.entries()) {
+      tela.responder({ type: 'jogar', jogo: i })
+      expect(texto('main .kz-balao__texto')).toBe(game.home)
+      await tela.esperar()
+      expect(texto('main .kz-abertura .kz-balao__texto')).toBe('Agora é a sua vez! Toque em Vamos!')
+      tela.botao('play')?.click()
+      expect(tela.pergunta()).toBe(game.rounds[0][1])
+      await sairDoJogo(tela)
+      expect(tela.enviadas.at(-1)?.type).toBe('mapa')
+    }
+    const tipos = tela.enviadas.map(({ type }) => type)
+    expect(tipos).not.toContain('narrate')
+    expect(tipos).not.toContain('submit')
+  }
+})
+
+test('no básico, a rodada começada volta como estava, também com o rascunho da versão anterior', async () => {
+  const casos: [number, number, Record<string, unknown>, Record<string, unknown>][] = [
+    [0, 1, { filled: ['press', null] }, { filled: ['press', null] }],
+    [0, 1, { filled: ['press', 'inventada'] }, { filled: [null, null] }],
+    [1, 1, { filled: ['dish'] }, { filled: ['dish'] }],
+    [1, 1, { filled: ['glass'] }, { filled: [] }],
+    [2, 0, { done: 2, sorted: [0, 1] }, { done: 2 }],
+    [2, 0, { done: 9 }, { done: 0 }],
+    [3, 2, { values: [0, 1] }, { values: [0, 1] }],
+    [3, 2, { values: [0] }, { values: [1, 0] }],
+  ]
+  for (const [jogo, r, guardada, esperada] of casos)
+    for (const draft of [
+      { r, ...guardada },
+      { r, s: guardada },
+    ]) {
+      const tela = abrirTela('faisca', 'basico', { stars: r, drafts: { [jogo]: draft } })
+      await abrirRodada(tela, 'faisca', jogo)
+      expect(JSON.parse(String(tela.correr('JSON.stringify(s)')))).toMatchObject(esperada)
+    }
+})
+
 // O mesmo documento isolado da biblioteca, sem solicitar mídia nem acessar a conta.
-function scriptsDasIlhas(nivel: 'basico' | 'intermediario' | 'avancado') {
-  const jogo = nivel === 'basico' ? 'jogos.js' : nivel + '/jogos.js'
-  return ['../computacao-comum/fala.js', 'ilhas.js', jogo]
+function scriptsDasIlhas(nivel: 'intermediario' | 'avancado') {
+  return ['../computacao-comum/fala.js', 'antigo.js', nivel + '/jogos.js']
     .map((file) =>
       readFileSync(resolve(import.meta.dirname, '../public/computacao-faisca', file), 'utf8'),
     )
     .join('\n')
 }
 
-test('as dezoito paradas abrem e voltam ao mapa com o código comum e a voz desativada', () => {
-  for (const nivel of ['basico', 'intermediario', 'avancado'] as const) {
+test('as doze paradas do intermediário e do avançado abrem e voltam ao mapa com o código comum e a voz desativada', () => {
+  for (const nivel of ['intermediario', 'avancado'] as const) {
     const page = document.implementation.createHTMLDocument()
     page.body.innerHTML = '<main></main><dialog></dialog>'
-    const guide = nivel === 'basico' ? roteiro : nivel === 'avancado' ? caminhos : ritmo
+    const guide = nivel === 'avancado' ? caminhos : ritmo
     const messages: string[] = []
     const play = runInNewContext(`${scriptsDasIlhas(nivel)}\nhandle`, {
       document: page,

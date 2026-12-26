@@ -78,7 +78,7 @@ const fala = (() => {
   ]
   // Só o que é resposta: mover, tirar, trocar de aba e recomeçar ficam de fora.
   const resposta =
-    /^(pick|mark|add|set|bucket|select|toggle|forecast|part|audience|import|dye|guess|line|stamp|theme|which|why|write|item|home|model|unit|access|copy|box|ticket|to|town|work|file|field|truth):/
+    /^(pick|mark|add|set|bucket|select|toggle|forecast|part|audience|import|dye|guess|line|stamp|theme|which|why|write|item|home|model|unit|access|copy|box|ticket|to|town|work|file|field|truth|sort|device|pair|pause|keys|tablet):/
   /** As alternativas à vista, com o nome do grupo antes. O que não é texto do jogo a voz pula. */
   function opcoes(area, comandos = resposta) {
     if (!area) return []

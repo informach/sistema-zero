@@ -45,7 +45,7 @@ export const ROSTOS: Partial<Record<Nivel, readonly string[]>> = {
 
 /** Os níveis que já jogam na tela comum (`computacao-comum/tela.js`), com as peças do design system. */
 export const naTelaComum = (nivel: Nivel) =>
-  /^(inventor-|arquiteto-|visionario-|explorador-|construtor-|realizador-)/.test(nivel)
+  /^(basico$|inventor-|arquiteto-|visionario-|explorador-|construtor-|realizador-)/.test(nivel)
 
 // Como nos mapas de Matemática, o pai lê os recursos locais. O iframe mantém
 // origem opaca e recebe somente os dados dos jogos e uma porta privada.
@@ -123,8 +123,8 @@ export async function carregarTela(signal: AbortSignal, nivel: Nivel = 'basico')
         ? resource(pastas['construtor-basico'] + 'pecas.css').then((r) => r.text())
         : !ilhasDoFaisca
           ? ''
-          : resource(path + 'style.css').then((r) => r.text()),
-    nivel !== 'basico' ? text('style.css') : '',
+          : resource(path + (naMoldura ? 'pecas.css' : 'antigo.css')).then((r) => r.text()),
+    text('style.css'),
     url(path + 'Baloo2.woff2'),
     url(path + 'Nunito.woff2'),
     Promise.all(
@@ -135,7 +135,7 @@ export async function carregarTela(signal: AbortSignal, nivel: Nivel = 'basico')
         ]),
         // Quem aparece desenhado no jogo, sem o círculo dos retratos.
         ...(ilhasDoFaisca
-          ? ['debinha', 'dede', 'helena']
+          ? ['debinha', 'dede']
           : nivel === 'explorador-avancado'
             ? ['debinha', 'dede']
             : []
@@ -144,6 +144,11 @@ export async function carregarTela(signal: AbortSignal, nivel: Nivel = 'basico')
           ? [
               ['debinhaInteira', '/ilustra/debinha-flat.webp'] satisfies [string, string],
               ['dedeInteiro', '/ilustra/dede-flat.webp'] satisfies [string, string],
+              // `helena` é o rosto que a moldura põe na janela do adulto.
+              [naMoldura ? 'helenaBusto' : 'helena', '/ilustra/helena-flat-busto.webp'] satisfies [
+                string,
+                string,
+              ],
             ]
           : []),
         ...(ROSTOS[nivel] ?? []).map((arquivo): [string, string] => [
@@ -158,7 +163,9 @@ export async function carregarTela(signal: AbortSignal, nivel: Nivel = 'basico')
     !naMoldura ? '' : resource('/computacao-comum/tela.js').then((r) => r.text()),
     !naMoldura ? '' : resource('/computacao-comum/palco.css').then((r) => r.text()),
     !comRodadas ? '' : resource('/computacao-comum/rodadas.js').then((r) => r.text()),
-    !ilhasDoFaisca ? '' : resource(path + 'ilhas.js').then((r) => r.text()),
+    !ilhasDoFaisca
+      ? ''
+      : resource(path + (naMoldura ? 'ilhas.js' : 'antigo.js')).then((r) => r.text()),
     text(!ilhasDoFaisca ? 'jogos.js?v=fala' : 'jogos.js?v=ilhas-fala'),
     nivel === 'arquiteto-intermediario'
       ? Promise.all([import('./estudio'), url(pasta + 'chamada.mp4')]).then(([m, video]) =>
@@ -193,7 +200,7 @@ export async function carregarTela(signal: AbortSignal, nivel: Nivel = 'basico')
   const config = JSON.stringify({
     estudo: estudo?.dados,
     arquivo: missao?.dados,
-    images: { ...Object.fromEntries(images), helena: moldura?.helena },
+    images: { ...Object.fromEntries(images), ...(moldura && { helena: moldura.helena }) },
     cena: moldura?.cena,
     idade: AGE_BAND_DEFINITIONS[faixa].ageLabel,
     onde: {

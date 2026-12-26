@@ -43,7 +43,7 @@ interface Mensagem {
 export function abrirTela(
   faixa: Faixa,
   nivel: Nivel,
-  inicio: { stars?: number; auto?: boolean; narracao?: boolean },
+  inicio: { stars?: number; auto?: boolean; narracao?: boolean; drafts?: Record<number, unknown> },
 ) {
   const base = 'computacao-' + faixa + '/'
   const local = base + (nivel === 'basico' && NA_RAIZ.includes(faixa) ? '' : nivel + '/')
@@ -62,7 +62,7 @@ export function abrirTela(
     (faixa === 'visionario' && nivel === 'intermediario')
       ? ler('computacao-comum/rodadas.js')
       : ''
-  const ilhas = faixa === 'faisca' ? ler(base + 'ilhas.js') : ''
+  const ilhas = faixa === 'faisca' ? ler(base + (naMoldura ? 'ilhas.js' : 'antigo.js')) : ''
   const jogos = ler(dosJogos + 'jogos.js')
   const page = document.implementation.createHTMLDocument()
   page.documentElement.dataset.band = faixa
@@ -131,7 +131,7 @@ export function abrirTela(
       Event,
       initial: {
         stars,
-        drafts: {},
+        drafts: inicio.drafts ?? {},
         last: 0,
         storage: true,
         narracao: inicio.narracao ?? true,
@@ -208,6 +208,10 @@ export async function abrirRodada(tela: Tela, faixa: Faixa, jogo: number) {
   // Na tela comum o mapa é da plataforma: é ela que diz qual jogo abrir.
   if (tela.naMoldura) {
     tela.responder({ type: 'jogar', jogo })
+    await tela.esperar()
+    // Na Faísca a rodada vem depois do "Veja como joga".
+    if (faixa !== 'faisca') return
+    tela.botao('play')?.click()
     return tela.esperar()
   }
   const abrir = [

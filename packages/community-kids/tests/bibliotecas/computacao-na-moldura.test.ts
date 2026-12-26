@@ -6,6 +6,7 @@
 import { describe, expect, test } from 'bun:test'
 import { naTelaComum } from '@/components/kids/computacao/tela'
 import {
+  abrirRodada,
   abrirTela,
   FAIXAS,
   type Faixa,
@@ -21,8 +22,8 @@ const niveis = FAIXAS.flatMap((faixa) =>
 )
 const abrir = async (faixa: Faixa, nivel: Nivel, jogo?: number, stars = 0) => {
   const tela = abrirTela(faixa, nivel, { stars })
-  if (jogo !== undefined) tela.responder({ type: 'jogar', jogo })
-  await tela.esperar()
+  if (jogo === undefined) await tela.esperar()
+  else await abrirRodada(tela, faixa, jogo)
   return tela
 }
 const tocar = async (tela: Tela, comando: string) => {
@@ -30,8 +31,11 @@ const tocar = async (tela: Tela, comando: string) => {
   onde?.querySelector<HTMLButtonElement>(`[data-go="${comando}"]`)?.click()
   await tela.esperar()
 }
-const nomes = (tela: Tela) => tela.roteiro.games.map(({ title }: { title: string }) => title)
-const nomeNaBarra = (tela: Tela) => tela.page.querySelector('main .kz-placa .kz-nome')?.textContent
+const nomes = (tela: Tela) =>
+  tela.roteiro.games.map((g: { title?: string; t?: string }) => g.title ?? g.t)
+// Na Faísca o número do jogo vem antes do nome.
+const nomeNaBarra = (tela: Tela) =>
+  [...tela.page.querySelectorAll('main .kz-placa .kz-nome')].at(-1)?.textContent
 /** As peças da rodada. No Explorador o Desfazer mora entre elas, e ligar o botão não é jogada. */
 const palco = (tela: Tela) => {
   const pecas = tela.page.querySelector('main .arena')?.cloneNode(true) as HTMLElement
@@ -55,9 +59,14 @@ describe.each(niveis)('Computação, %s %s', (faixa, nivel) => {
   })
 
   test('abre o jogo que a plataforma pede, com um botão principal, e volta ao mapa', async () => {
-    const tela = await abrir(faixa, nivel, 1)
+    const tela = await abrir(faixa, nivel)
+    tela.responder({ type: 'jogar', jogo: 1 })
+    await tela.esperar()
     expect(nomeNaBarra(tela)).toBe(nomes(tela)[1])
-    expect(tela.page.querySelectorAll('main .kz-pe-do-jogo__acao .kz-botao').length).toBe(1)
+    const principal = 'main :is(.kz-pe-do-jogo__acao, .kz-abertura__acao) .kz-botao'
+    expect(tela.page.querySelectorAll(principal).length).toBe(1)
+    // Na Faísca o jogo abre no "Veja como joga", e é o Vamos que começa a rodada.
+    if (faixa === 'faisca') await tocar(tela, 'play')
     await tocar(tela, 'map')
     if (tela.page.querySelector('dialog[open]')) await tocar(tela, 'map')
     const mapa = doTipo(tela, 'mapa').at(-1) as unknown as { ultima: number }
@@ -67,7 +76,6 @@ describe.each(niveis)('Computação, %s %s', (faixa, nivel) => {
 
   test('Desfazer volta uma jogada, e também o Recomeçar', async () => {
     const tela = await abrir(faixa, nivel, 0)
-    if (!tela.botao('back')) return
     const inicio = palco(tela)
     const montagem = () => tela.correr('JSON.stringify(s)')
     const doZero = montagem()
@@ -91,9 +99,14 @@ describe.each(niveis)('Computação, %s %s', (faixa, nivel) => {
     }
     if (!pecas.length) await jogar(jogada)
     expect(montagem()).not.toBe(doZero)
-    await tocar(tela, 'back')
-    expect(palco(tela)).toBe(inicio)
-    await jogar(jogada)
+    // Na Faísca, e onde a primeira rodada é só de escolher, o Desfazer vem só depois do Recomeçar.
+    const soNoAviso = faixa === 'faisca' || (faixa === 'explorador' && nivel === 'avancado')
+    expect(!!tela.botao('back')).toBe(!soNoAviso)
+    if (tela.botao('back')) {
+      await tocar(tela, 'back')
+      expect(palco(tela)).toBe(inicio)
+      await jogar(jogada)
+    }
     const montado = palco(tela)
     await tocar(tela, 'reset')
     expect(tela.page.querySelector('main .kz-aviso')?.textContent).toContain('voltou ao começo')

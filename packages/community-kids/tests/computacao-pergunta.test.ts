@@ -32,9 +32,12 @@ for (const nivel of NIVEIS)
   test(`faisca ${nivel}: toda figura do "Veja como joga" tem nome`, async () => {
     const t = abrirTela('faisca', nivel, {})
     for (let g = 0; g < t.roteiro.games.length; g++) {
-      t.botao(`open:${g}`)?.click()
+      if (t.naMoldura) t.responder({ type: 'jogar', jogo: g })
+      else t.botao(`open:${g}`)?.click()
       await t.esperar()
-      const figuras = t.page.querySelector('.intro .roundList')?.children[0]?.textContent
+      const figuras = (
+        t.page.querySelector('.demo .opcoes') ?? t.page.querySelector('.intro .roundList')
+      )?.children[0]?.textContent
       expect({ jogo: g + 1, figuras: !!figuras, semNome: semNome(t) }).toEqual({
         jogo: g + 1,
         figuras: true,
@@ -138,11 +141,16 @@ for (const faixa of FAIXAS)
       expect([...new Set(defeitos)]).toEqual([])
     }, 60_000)
 
-for (const nivel of NIVEIS)
-  test(`explorador ${nivel}: a tela pergunta antes de sair e recebe quem volta`, async () => {
-    const t = abrirTela('explorador', nivel, { stars: 1 })
+for (const [faixa, nivel] of [
+  ['faisca', 'basico'],
+  ['explorador', 'basico'],
+  ['explorador', 'intermediario'],
+  ['explorador', 'avancado'],
+] as const)
+  test(`${faixa} ${nivel}: a tela pergunta antes de sair e recebe quem volta`, async () => {
+    const t = abrirTela(faixa, nivel, { stars: 1 })
     const janela = () => t.page.querySelector('dialog[open]')?.textContent ?? ''
-    await abrirRodada(t, 'explorador', 0)
+    await abrirRodada(t, faixa, 0)
     expect(t.recado().texto).toBe('Você parou na rodada 2. Vamos seguir?')
     expect(t.page.querySelector('main')?.textContent).not.toContain('Diário')
     t.botao('map')?.click()

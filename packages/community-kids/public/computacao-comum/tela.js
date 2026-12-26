@@ -49,6 +49,8 @@ const star = (on) => icon('star', on ? 'gold' : '')
  * Voltar pergunta antes de sair, o Desfazer fica junto do plano e não há diário.
  */
 const pequenos = /^(faisca|explorador)$/.test(document.documentElement.dataset.band)
+/** Na Faísca a placa leva o número da parada, e o botão do pé é maior. */
+const naFaisca = document.documentElement.dataset.band === 'faisca'
 
 /** "Dedé" vira `dede`: o nome como chave. */
 const semAcento = (nome) => nome.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
@@ -96,7 +98,7 @@ const nivel = {
   noPalco: () => [],
   /** Os botões ao lado de "Próxima rodada", depois do acerto. */
   depois: () => (nivel.peca?.jogo === id && r === 2 ? [minhaPeca()] : []),
-  /** O botão principal: `{ nome, icone, comando }`. */
+  /** O botão principal: `{ nome, icone, comando }`, ou `null` na rodada que responde no toque. */
   acao: () => ({ nome: action(), icone: actionIcon() }),
   /** Um comando que só este nível tem. Devolve `true` quando cuidou dele. */
   comando: () => false,
@@ -109,6 +111,13 @@ const nivel = {
    * baixar, mais, desenho() }`. O título dela vai em `data.headline`, e a frase, na explicação.
    */
   peca: null,
+  /**
+   * O que vem antes da primeira rodada, na Faísca ("Veja como joga"): `abrir()`, a `tela()` que a
+   * moldura põe e `comando(k)`, que devolve `true` quando cuidou dele. Termina em `jogar()`.
+   */
+  abertura: null,
+  /** A voz acabou ou foi interrompida. */
+  calou() {},
   /** A rodada acabou de abrir, com o rascunho ou do zero. */
   aoAbrir() {},
   aoErrar() {},
@@ -128,6 +137,10 @@ const nivel = {
   paraPerguntar: (i) => games[i].ask,
   /** O que vai à conta para conferir. */
   responder: () => answer(id, r, s),
+  /** O que a voz diz antes da pergunta: o nome da rodada. */
+  antes: () => row()[0],
+  /** Na rodada de decidir, a voz lê as alternativas já ao abrir. */
+  decidir: () => false,
   /** O que o "Ouvir" lê além da pergunta e das alternativas. */
   leitura: () => '',
   /** Pelo teclado, onde o foco vai depois do comando `antes`. */
@@ -224,6 +237,8 @@ let id = -1,
   speaking = false,
   pending = null,
   saving = false,
+  /** A `nivel.abertura` está na tela. */
+  abrindo = false,
   /** Depois da terceira estrela: a festa no lugar do palco. */
   fim = false,
   aviso = null,
@@ -241,7 +256,7 @@ const after = (i) => {
   return [...ordem.slice(daqui), ...ordem.slice(0, daqui)].find((n) => data.stars[n] < 3) ?? -1
 }
 const temRodadas = (i) => typeof novas !== 'undefined' && novas.tem(i)
-const exemplo = () => games[id].exemplos[r]
+const exemplo = () => games[id].exemplos?.[r]
 const engano = (t) =>
   fala.engano([id, r, [].concat(nivel.pergunta()).length].join('.'), t, nivel.dica(), exemplo())
 /** Um comando leva número ou nome: `pick:2`, `pick:R`. */
@@ -254,6 +269,7 @@ function voiceUI(v) {
   acender()
   pintar()
   if (modal.open && falada) moldura.por(modal, montarJanela().html)
+  if (!v) nivel.calou()
 }
 /** Marca a peça do palco que a voz está dizendo. */
 function acender(texto) {
@@ -282,12 +298,12 @@ function narration(completa = true) {
   if (fim) return nivel.festa()
   if (s.won) return fala.ler(nivel.pergunta(), say)
   return fala.ler(
-    row()[0],
+    nivel.antes(),
     nivel.pergunta(),
     nivel.leitura(),
-    completa && fala.opcoes(palco.querySelector('.arena')),
+    (completa || nivel.decidir()) && fala.opcoes(palco.querySelector('.arena')),
     say,
-    completa && pequenos && nivel.acao().nome,
+    completa && pequenos && nivel.acao()?.nome,
   )
 }
 
@@ -370,7 +386,9 @@ function acaoDoPe() {
         liga: { 'data-go': 'next' },
       },
     ]
-  const { nome, icone, comando = 'check' } = nivel.acao()
+  const acao = nivel.acao()
+  if (!acao) return
+  const { nome, icone, comando = 'check' } = acao
   return {
     nome,
     papel: 'terminar',
@@ -384,14 +402,28 @@ function acaoDoPe() {
 /** Põe na tela o que mudou em volta do palco. As peças do jogo ficam como estão. */
 function pintar() {
   if (id < 0) return
+  if (root.hidden) {
+    root.hidden = false
+    port.postMessage({ type: 'jogo' })
+  }
+  const barra = {
+    onde,
+    nome: games[id].title,
+    numero: naFaisca ? id + 1 : undefined,
+    voltar: { liga: { 'data-go': 'map' }, rotulo: 'Voltar ao mapa', desligado: saving },
+  }
+  if (abrindo) moldura.por(root, moldura.tela({ ...barra, ...nivel.abertura.tela() }))
+  else pintarRodada(barra)
+  const vaga = root.querySelector('[data-fica]')
+  if (vaga && vaga !== palco) vaga.replaceWith(palco)
+}
+function pintarRodada(barra) {
   const parado = busy || !!pending
   const { pergunta, resposta } = fala.partes(nivel.pergunta(), say, tone)
   moldura.por(
     root,
     moldura.tela({
-      onde,
-      nome: games[id].title,
-      voltar: { liga: { 'data-go': 'map' }, rotulo: 'Voltar ao mapa', desligado: saving },
+      ...barra,
       rodadas: {
         feitas: [0, 1, 2].map((n) => data.stars[id] > n),
         agora: fim ? null : r + 1,
@@ -399,7 +431,7 @@ function pintar() {
         fechada: (rodada) => parado || rodada - 1 > data.stars[id],
       },
       apoios:
-        fim || s.won
+        fim || s.won || !games[id].exemplos
           ? []
           : [
               {
@@ -427,18 +459,13 @@ function pintar() {
             aviso,
           }),
       ...peDoJogo(),
+      acaoGrande: naFaisca,
     }),
   )
-  const vaga = root.querySelector('[data-fica]')
-  if (vaga && vaga !== palco) vaga.replaceWith(palco)
 }
 
 function render() {
   const antes = document.activeElement?.dataset.go
-  if (root.hidden) {
-    root.hidden = false
-    port.postMessage({ type: 'jogo' })
-  }
   pintar()
   const parado = busy || !!pending
   palco.className = 'do-jogo palco ' + nivel.cor() + ' ' + nivel.classe() + (s.won ? ' won' : '')
@@ -508,10 +535,18 @@ function persist() {
 }
 function enter(n) {
   id = n
-  const d = data.drafts[n]
-  voltando = !!d?.s || data.stars[n] % 3 > 0
-  r = data.stars[n] % 3
-  if (d && [0, 1, 2].includes(d.r) && d.r <= data.stars[n]) r = d.r
+  abrindo = !!nivel.abertura
+  if (!abrindo) return jogar()
+  fim = false
+  nivel.abertura.abrir()
+}
+/** Abre a rodada em que a pessoa parou. */
+function jogar() {
+  const d = data.drafts[id]
+  abrindo = false
+  voltando = !!d?.s || data.stars[id] % 3 > 0
+  r = data.stars[id] % 3
+  if (d && [0, 1, 2].includes(d.r) && d.r <= data.stars[id]) r = d.r
   abrirRodada(d?.r === r ? d.s : null)
 }
 function abrirRodada(estado) {
@@ -635,6 +670,7 @@ function mexer(k, a, b) {
 function act(cmd) {
   const [k, a, b] = cmd.split(':')
   if (saving) return
+  if (abrindo && !modal.open && nivel.abertura.comando(k)) return
   if (k === 'listen') return speaking ? hush() : speak(...narration())
   if (modal.open) {
     hush()
@@ -646,7 +682,7 @@ function act(cmd) {
   }
   hush()
   if (k === 'map') {
-    if (!pequenos || fim || s.won) return map()
+    if (!pequenos || fim || s.won || abrindo) return map()
     // Quem sai no meio do teste volta para a montagem.
     if (busy) start({ ...s }, true)
     return show('sair')
@@ -747,6 +783,7 @@ function map() {
   hush()
   fecharJanelas()
   pending = null
+  abrindo = false
   id = -1
   bad = ''
   s = {}
@@ -1133,7 +1170,14 @@ const linhasDoJogo = (i) => ({
         ]
       : []),
     { titulo: 'Como ajudar', texto: games[i].adult, icone: 'ajudar', cor: 'rosa' },
-    { titulo: 'Para perguntar', texto: nivel.paraPerguntar(i), icone: 'perguntar', cor: 'azul' },
+    games[i].see
+      ? { titulo: 'O que observar', texto: games[i].see, icone: 'ver', cor: 'azul' }
+      : {
+          titulo: 'Para perguntar',
+          texto: nivel.paraPerguntar(i),
+          icone: 'perguntar',
+          cor: 'azul',
+        },
     { titulo: 'Na BNCC', texto: games[i].bncc, icone: 'caderno', cor: 'cinza' },
   ],
 })

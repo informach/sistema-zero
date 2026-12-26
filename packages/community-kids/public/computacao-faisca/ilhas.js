@@ -1,16 +1,6 @@
-// Carregado uma vez por mapa, no documento isolado, antes de jogos.js.
-// Cada nível fornece as cenas, as respostas e a frase de conclusão da rodada.
-const icon = (k, cl = '') =>
-  '<svg class="ic ' +
-  cl +
-  '" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">' +
-  (icons[k] || '') +
-  '</svg>'
-icons.beacon =
-  '<path d="M4 22h16M8 22 10 10h4l2 12M7 10h10M9 10V5l3-3 3 3v5M2 4l3 2m14 0 3-2M9 16l6 2"/>'
-const star = (yes) => icon('star', yes ? 'gold' : 'empty')
-const zappy = (s = 'happy') =>
-  '<img class="zappy" alt="Zappy" draggable="false" src="' + images[s] + '">'
+// O que é dos três níveis de Computação da Faísca: os desenhos das cenas, o roteiro no formato da tela
+// comum e a abertura "Veja como joga". A `tela.ts` põe este arquivo depois da `computacao-comum/tela.js`
+// e antes do `jogos.js` de cada nível.
 const svg = (v, stuff, cl = '') =>
   '<svg aria-hidden="true" viewBox="' +
   v +
@@ -53,7 +43,7 @@ const white = '#fff',
 const PESSOAS = [
   ['dede', 114],
   ['debinha', 158],
-  ['helena', 131],
+  ['helenaBusto', 131],
 ]
 function friend(x, y, s, n = 0) {
   const [nome, largura] = PESSOAS[n]
@@ -231,196 +221,43 @@ function flowers(x, y) {
     .join('')
 }
 
-const root = document.querySelector('main'),
-  modal = document.querySelector('dialog')
-// `roteiro.label` é a etiqueta do mapa ("Computação · 1 de 3"); os nomes das figuras são `figuras`.
-const { games, figuras: label, names, themes, allDone, prompts, mapVoice, cues } = roteiro
+// ── O roteiro, no formato da tela comum. O tipo de cada rodada fica em `tipo()` ──
+const { figuras: label, prompts, cues, allDone } = roteiro
+const games = roteiro.games.map((jogo) => ({
+  ...jogo,
+  title: jogo.t,
+  stops: jogo.steps,
+  bncc: jogo.code,
+  rounds: jogo.rounds.map(([kind, ...resto], i) =>
+    Object.assign([jogo.steps[i], ...resto], { kind }),
+  ),
+}))
+roteiro.evidence = games.map(({ goal }) => [goal])
+const msg = { run: prompts.show }
+const tipo = () => row().kind
+
 const data = {
   stars: [...initial.stars],
   last: initial.last,
-  drafts: initial.drafts,
+  auto: initial.auto !== false,
+  drafts: {},
   invite: initial.invite,
 }
-let storage = initial.storage
-const save = () => port.postMessage({ type: 'draft', last: data.last, drafts: data.drafts })
-let id = 0,
-  r = 0,
-  view = 'map',
-  state = {},
-  say = '',
-  tone = '',
-  seq = 0,
-  busy = false,
-  auto = true,
-  playing = 0
-let keyboard = false,
-  phrases = [],
-  aoCalar = null
-const game = () => games[id],
-  row = () => game().rounds[r],
-  current = () => (data.stars[data.last] < 3 ? data.last : data.stars.findIndex((a) => a < 3))
-const total = () => data.stars.reduce((a, b) => a + b, 0)
-function highlight(m) {
-  document.querySelectorAll('.spoken').forEach((el) => {
-    el.classList.remove('spoken')
-  })
-  if (!m) return
-  const focus = Array.from(
-    document.querySelectorAll(
-      '.pickable,.cards .piece,.basket,.node,.actions .big,.doit,.intro .big',
-    ),
-  ).find(
-    (b) => b.getAttribute('aria-label') === m || b.querySelector('.spotName')?.textContent === m,
-  )
-  focus?.classList.add('spoken')
+function save() {
+  port.postMessage({ type: 'draft', last: data.last, drafts: data.drafts, auto: data.auto })
 }
-function stopVoice() {
-  if (phrases.length) port.postMessage({ type: 'stopNarration' })
-  playing++
-  phrases = []
-  highlight()
-  showVoice(false)
-  aoCalar?.()
-}
-function speak(...msg) {
-  stopVoice()
-  if (!initial.narracao) return
-  phrases = msg.filter(Boolean)
-  showVoice(true)
-  port.postMessage({ type: 'narrate', id: playing, texts: phrases })
-}
-const btn = (go, name, inner, cls = '', attrs = '') =>
-  `<button type="button" class="${cls}" data-go="${go}" aria-label="${name}" ${attrs}>${inner}</button>`
-const sound = () =>
-  !initial.narracao
-    ? ''
-    : btn('listen', 'Ouvir', icon('volume-2') + '<span>Ouvir</span>', 'btn sunny listen')
-function showVoice(on) {
-  const b = document.querySelector('.listen')
-  if (!b) return
-  const caption = on ? 'Parar' : 'Ouvir'
-  b.setAttribute('aria-label', caption)
-  b.innerHTML = icon(on ? 'pause' : 'volume-2') + '<span>' + caption + '</span>'
-  b.classList.toggle('voicing', on)
-}
-const back = () =>
-  btn(
-    view === 'map' ? 'exit' : 'map',
-    view === 'map' ? 'Voltar' : 'Voltar ao mapa',
-    icon('arrow-left'),
-    'btn back',
-  )
-const adult = () =>
-  btn('adult', 'Para o adulto', icon('users') + '<span>Para o adulto</span>', 'btn adult')
-const stars = (n, now = false) =>
-  `<span class="stars" role="img" aria-label="${n} de 3 estrelas">${[0, 1, 2].map((i) => star(i < n).replace('class="ic', 'class="ic ' + (now && i === n ? 'activeStar' : ''))).join('')}</span>`
-function theme(c) {
-  themes[c].forEach((v, i) => {
-    document.body.style.setProperty(['--color', '--deep', '--pale', '--edge'][i], v)
-  })
-}
-function logo() {
-  return frame(
-    rect(6, 12, 88, 64, 13, '#683bf4') +
-      rect(14, 20, 72, 47, 6, '#dfeaff') +
-      rect(42, 74, 16, 11, 2, '#683bf4') +
-      rect(28, 82, 44, 8, 4, '#683bf4') +
-      line('M35 35L25 45L35 55M65 35L75 45L65 55', blue, 6) +
-      line('M54 31L46 57', '#ee649b', 5),
-  )
-}
-
-function topBar(n) {
-  return `<header>${back()}<h1 class="subject"><i>${id + 1}</i><span><small>${roteiro.title}</small>${game().t}</span></h1><div class="space"></div>${n == null ? '' : stars(n, !state.correct)}${adult()}${sound()}</header>`
-}
-function enter(i) {
-  stopVoice()
-  seq++
-  busy = false
-  id = i
-  view = 'intro'
-  r = data.stars[id] % 3
-  theme(game().c)
-  const a = game()
-  say = a.home
-  root.className = 'inside'
-  const vamos =
-    data.stars[i] === 3 ? 'Jogar de novo' : r || data.drafts[i] ? 'Continuar o jogo' : 'Vamos!'
-  root.innerHTML = `${topBar(null)}<section class="intro panel" style="position:relative"><div class="poster">${poster(i)}<div class="speech">${zappy('speaking')}<p>${say}</p></div></div>
- <div class="plan"><h2>Veja como joga</h2><div class="roundList" inert><div class="cards"></div><div></div></div>
- <div class="actions">${btn('demo', 'Ver de novo', icon('rotate-ccw') + 'Ver de novo', 'btn')}</div>${btn('play', vamos, icon('play') + vamos, 'btn primary big')}</div></section>${adult()}`
-  window.scrollTo(0, 0)
-  demonstrar([a.t, say], vamos)
-}
-// "Veja como joga": a mão toca nas peças e a cena responde, como na rodada. Não há lista para ler,
-// e o exemplo mostra o gesto com outra peça, nunca a resposta da criança.
-const MAO =
-  '<svg viewBox="0 0 24 24" width="56" height="56" stroke="#0f1a33" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path fill="#ffce88" d="M6 14V4a2 2 0 0 1 4 0v5a2 2 0 0 1 4 0v1a2 2 0 0 1 4 0v1a2 2 0 0 1 4 0v3a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L6 14Z"/><path fill="none" d="M10 9v2M14 10v1M18 11v1"/></svg>'
-/** Fala e espera a voz calar. Sem voz, espera só o tempo de ver. */
-function dizer(textos, minimo) {
-  const ver = wait(minimo)
-  if (!auto || !initial.narracao) return ver
-  speak(...textos)
-  const fim = new Promise((ok) => {
-    aoCalar = ok
-  })
-  return Promise.all([ver, Promise.race([fim, wait(9000)])])
-}
-async function demonstrar(antes, depois) {
-  const vez = ++seq,
-    { pecas, cenas, passos } = demos[id],
-    parou = () => vez !== seq || view !== 'intro'
-  const intro = root.querySelector('.intro'),
-    [cartas, legenda] = intro.querySelector('.roundList').children
-  intro.querySelector('.mao')?.remove()
-  cartas.innerHTML = pecas.map(pecaDaDemo).join('')
-  const mostrar = (n) => {
-    const caixa = document.createElement('div')
-    caixa.innerHTML = cenas[n]()
-    intro.querySelector('.poster').firstElementChild.replaceWith(caixa.firstElementChild)
+/**
+ * Os rascunhos deste navegador que ainda servem. Cada nível tem o seu `guardado(rodada, v)`, que
+ * devolve só o que reconhece, ou `undefined`. Os antigos vinham sem o `s`.
+ */
+function restore() {
+  for (const [i, { rounds }] of games.entries()) {
+    const d = initial.drafts[i]
+    if (!integer(d?.r, 0, 2) || d.r > data.stars[i]) continue
+    const montagem = d.s === null ? null : guardado(rounds[d.r], d.s ?? d)
+    if (montagem === undefined) continue
+    data.drafts[i] = { r: d.r, s: montagem && { ...montagem, helped: (d.s ?? d).helped === true } }
   }
-  mostrar(0)
-  legenda.textContent = passos[0][1]
-  await dizer(antes, 700)
-  if (parou()) return
-  const mao = document.createElement('span')
-  mao.className = 'mao'
-  mao.setAttribute('aria-hidden', 'true')
-  mao.style.cssText = 'position:absolute;left:0;top:0;z-index:2;pointer-events:none'
-  mao.innerHTML = MAO
-  const andar = (x, y, tamanho = 1) => {
-    mao.style.transform = 'translate(' + x + 'px,' + y + 'px) scale(' + tamanho + ')'
-  }
-  intro.append(mao)
-  andar(intro.clientWidth - 70, intro.clientHeight - 70)
-  const calmo = matchMedia('(prefers-reduced-motion:reduce)').matches
-  await wait(60)
-  if (!calmo) mao.style.transition = 'transform .8s ease-in-out'
-  for (const [n, texto, cena] of passos) {
-    if (parou()) return
-    const peca = cartas.children[n],
-      a = intro.getBoundingClientRect(),
-      b = peca.getBoundingClientRect(),
-      x = b.left - a.left + b.width / 2 - 10,
-      y = b.top - a.top + b.height / 2 - 4
-    legenda.textContent = texto
-    andar(x, y)
-    const voz = dizer([texto], 0)
-    await wait(950)
-    if (parou()) return
-    if (!calmo) mao.style.transition = 'transform .15s'
-    andar(x, y, 0.8)
-    await wait(260)
-    if (parou()) return
-    andar(x, y)
-    if (!calmo) mao.style.transition = 'transform .8s ease-in-out'
-    peca.classList.add('on')
-    mostrar(cena)
-    await Promise.all([voz, wait(1500)])
-  }
-  if (parou()) return
-  mao.remove()
-  if (auto) speak(depois)
 }
 
 function chime(ok) {
@@ -443,70 +280,238 @@ function chime(ok) {
     })
   } catch {}
 }
-function tell(m, style = '', voice = true) {
-  say = m
-  tone = style
-  render()
-  if (auto && voice) speak(...[].concat(m))
-}
-/** Um balão só: a pergunta da rodada na primeira linha e o recado embaixo. */
-const balao = () => '<div class="bubble ' + tone + '">' + fala.balao(ask(), say, tone) + '</div>'
-const RESPOSTAS = /^(pick|sort|device|pair|pause|keys|tablet):/
-const alternativas = () => fala.opcoes(root.querySelector('.inner'), RESPOSTAS)
 
-let saving = false,
-  pending = null
-function success() {
-  if (data.stars[id] > r) return award()
-  pending = { type: 'submit', game: id, round: r, answer: answer(), helped: !!state.helped }
-  submit()
+/** A dica e o engano mostram a peça de que falam. */
+const guiando = () => tone === 'tip' || tone === 'oops'
+
+// ── As peças do palco, iguais nos três níveis. Cada `jogos.js` tem o seu `pic(k, on)` ──
+/** Uma figura para tocar. */
+const peca = (
+  k,
+  cls = '',
+  { on = false, desenho = pic(k, on), marca = '', comando = 'pick:' + k, nome = label[k] } = {},
+) =>
+  btn(
+    comando,
+    nome,
+    desenho + '<span>' + nome + '</span>' + marca,
+    'peca ' + cls + (bad === comando ? ' bad' : ''),
+    false,
+    /\b(on|used)\b/.test(cls) ? 'aria-pressed="true"' : '',
+  )
+const opcoes = (pecas, cls = '') => '<div class="opcoes ' + cls + '">' + pecas.join('') + '</div>'
+/** A cena e, ao lado dela, o que se toca. */
+const mesa = (cena, lado) =>
+  '<div class="mesa' +
+  (lado ? '' : ' so') +
+  '"><div class="cena">' +
+  cena +
+  '</div>' +
+  (lado ? '<div class="lado">' + lado + '</div>' : '') +
+  '</div>'
+const seta = icon('arrow-right', 'seta')
+const marcaDeFeito = '<b class="marca">' + icon('check') + '</b>'
+/** Troca a ordem das duas figuras do plano. */
+const trocar = () =>
+  btn(
+    'swap',
+    cues.swap,
+    icon('arrow-right') + icon('arrow-left'),
+    'trocar' + (bad === 'swap' ? ' bad' : ''),
+  )
+/** Os lugares de um plano: tocar numa figura posta a devolve. `agora` é o passo da vez no teste. */
+function lugares(postas, entre, agora = -1) {
+  const livre = guiando() ? postas.indexOf(null) : -1
+  return postas
+    .map((k, n) =>
+      btn(
+        'undo:' + n,
+        'Passo ' + (n + 1) + (k ? ', retirar ' + label[k] : ', vazio'),
+        k
+          ? pic(k) + (busy || s.won ? '' : '<b class="tirar">' + icon('x') + '</b>')
+          : '<b>' + (n + 1) + '</b>',
+        'vaga desenho' +
+          (k ? ' cheia' : '') +
+          (bad === 'undo:' + n ? ' bad' : '') +
+          (agora === n ? ' agora' : '') +
+          (livre === n ? ' guia' : ''),
+        !k,
+      ),
+    )
+    .join(entre)
 }
-function submit() {
-  saving = true
-  busy = true
-  render()
-  port.postMessage(pending)
+
+// ── "Veja como joga": a mão toca nas peças e a cena responde, como na rodada ──
+// O exemplo mostra o gesto com outra peça, nunca a resposta da criança.
+const MAO =
+  '<svg viewBox="0 0 24 24" aria-hidden="true" stroke="#0f1a33" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path fill="#ffce88" d="M6 14V4a2 2 0 0 1 4 0v5a2 2 0 0 1 4 0v1a2 2 0 0 1 4 0v1a2 2 0 0 1 4 0v3a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L6 14Z"/><path fill="none" d="M10 9v2M14 10v1M18 11v1"/></svg>'
+const CHAMADA = {
+  'Vamos!': 'Agora é a sua vez! Toque em Vamos!',
+  'Continuar o jogo': 'Agora é a sua vez! Toque em Continuar o jogo!',
+  'Jogar de novo': 'Agora é a sua vez! Toque em Jogar de novo!',
 }
-port.onmessage = ({ data: msg }) => {
-  if (msg.type === 'voice') {
-    if (msg.id !== playing) return
-    highlight(phrases[msg.index])
-    if (msg.done) {
-      phrases = []
-      showVoice(false)
-      aoCalar?.()
+/** O que a mão está fazendo, em palavras. */
+let legenda = '',
+  /** A demonstração acabou: o botão chama a criança. */
+  suaVez = false,
+  aoCalar = null
+const espera = (ms) => new Promise((pronto) => setTimeout(pronto, ms))
+const comecarPor = () =>
+  data.stars[id] === 3
+    ? 'Jogar de novo'
+    : data.stars[id] || data.drafts[id]?.s
+      ? 'Continuar o jogo'
+      : 'Vamos!'
+
+/** Fala e espera a voz calar. Sem voz, espera só o tempo de ver. */
+function dizer(comVoz, textos, minimo) {
+  const ver = espera(minimo)
+  if (!comVoz || !initial.narracao) return ver
+  speak(...textos)
+  const calou = new Promise((pronto) => {
+    aoCalar = pronto
+  })
+  return Promise.all([ver, Promise.race([calou, espera(9000)])])
+}
+/** O jogo da telinha é desenhado num tamanho só e reduzido até caber nela. */
+function encaixar() {
+  const quadro = palco.querySelector('.quadro')
+  if (!quadro?.offsetHeight) return
+  quadro.style.scale = Math.min(
+    1.25,
+    (palco.clientWidth - 24) / quadro.offsetWidth,
+    (palco.clientHeight - 24) / quadro.offsetHeight,
+  )
+}
+window.addEventListener('resize', encaixar)
+const mostrarCena = (n) => {
+  palco.querySelector('.cena').innerHTML = nivel.demos[id].cenas[n]()
+}
+async function demonstrar(comVoz, antes = []) {
+  hush()
+  const vez = ++gen,
+    parou = () => vez !== gen,
+    { pecas, passos } = nivel.demos[id]
+  suaVez = false
+  legenda = passos[0][1]
+  palco.className = 'do-jogo palco demo'
+  palco.innerHTML =
+    '<div class="quadro"><div class="arena"><div class="mesa"><div class="cena"></div><div class="lado"><div class="opcoes">' +
+    pecas.map(nivel.pecaDaDemo).join('') +
+    '</div></div></div></div></div><span class="mao" aria-hidden="true">' +
+    MAO +
+    '</span>'
+  mostrarCena(0)
+  pintar()
+  encaixar()
+  const mao = palco.querySelector('.mao'),
+    ir = (x, y) => {
+      mao.style.translate = x + 'px ' + y + 'px'
     }
-    return
+  ir(palco.clientWidth - 70, palco.clientHeight - 70)
+  await dizer(comVoz, antes, 700)
+  for (const [n, texto, cena] of passos) {
+    if (parou()) return
+    legenda = texto
+    pintar()
+    encaixar()
+    const peca = palco.querySelector('.opcoes').children[n],
+      a = palco.getBoundingClientRect(),
+      b = peca.getBoundingClientRect()
+    mao.classList.add('andando')
+    ir(b.left - a.left + b.width / 2 - 10, b.top - a.top + b.height / 2 - 4)
+    const voz = dizer(comVoz, [texto], 0)
+    await espera(950)
+    if (parou()) return
+    mao.classList.add('tocando')
+    await espera(260)
+    if (parou()) return
+    mao.classList.remove('tocando')
+    peca.classList.add('on')
+    mostrarCena(cena)
+    await Promise.all([voz, espera(1500)])
   }
-  if (msg.type === 'storage') {
-    storage = false
-    return
-  }
-  if (!saving || !pending || msg.game !== id || msg.round !== r) return
-  saving = false
-  busy = false
-  if (msg.saved) {
-    if (msg.signs) Object.assign(data, msg.signs)
-    pending = null
-    award()
-  } else if (msg.invalid) {
-    pending = null
-    start()
-    tell('O jogo mudou. Vamos refazer esta rodada?', 'error', false)
-  } else tell('Não consegui guardar a estrela. Vamos tentar de novo?', 'error', false)
+  if (!parou()) chamar(comVoz)
 }
-function award() {
-  delete data.drafts[id]
-  busy = false
-  state.correct = true
-  data.stars[id] = Math.max(r + 1, data.stars[id])
-  save()
-  chime(true)
-  tell(resultLine(), 'pass')
+function chamar(comVoz) {
+  const { passos } = nivel.demos[id]
+  suaVez = true
+  legenda = passos.at(-1)[1]
+  mostrarCena(passos.at(-1)[2])
+  palco.querySelector('.mao')?.remove()
+  pintar()
+  encaixar()
+  if (comVoz) speak(CHAMADA[comecarPor()])
 }
-function fail(m) {
-  busy = false
-  chime(false)
-  tell(fala.engano(id + '.' + r + '.' + ask().length, m, tip()), 'error')
+
+Object.assign(nivel, {
+  /** O palco da Faísca é branco. */
+  lugar: () => undefined,
+  acao: () => null,
+  antes: () => '',
+  calou: () => aoCalar?.(),
+  aoErrar: () => chime(false),
+  aoGanhar(guardado) {
+    // O que a criança escolheu e volta numa rodada seguinte.
+    Object.assign(data, guardado?.signs)
+    chime(true)
+  },
+  festa() {
+    const proxima = after(id)
+    return proxima < 0 ? [allDone] : [prompts.done, 'Próxima parada', games[proxima].title]
+  },
+  carta: () => undefined,
+  /** Como a peça aparece no "Veja como joga". */
+  pecaDaDemo: (k) => '<div class="peca">' + pic(k) + '<span>' + label[k] + '</span></div>',
+  abertura: {
+    abrir() {
+      demonstrar(data.auto, [games[id].title, games[id].home])
+      if (keyboard) root.querySelector('[data-go=play]').focus()
+    },
+    tela() {
+      const nome = comecarPor()
+      return {
+        adulto: { liga: { 'data-go': 'adult' } },
+        fala: {
+          zappy: images[suaVez ? 'celebrating' : 'happy'],
+          pergunta: suaVez ? CHAMADA[nome] : games[id].home,
+          ouvir: ouvir(),
+        },
+        abertura: {
+          telinha: { palco: '<div data-fica></div>', legenda, deNovo: { 'data-go': 'demo' } },
+          acao: {
+            nome,
+            papel: 'seguir',
+            icone: nome === 'Jogar de novo' ? 'recomecar' : undefined,
+            liga: { 'data-go': 'play' },
+          },
+          chamando: suaVez,
+          mao: MAO,
+        },
+      }
+    },
+    comando(k) {
+      const falando = speaking
+      gen++
+      hush()
+      if (k === 'play') jogar()
+      else if (k === 'demo') demonstrar(data.auto)
+      else if (k === 'listen' && !falando) demonstrar(true, [games[id].title, games[id].home])
+      else {
+        chamar(false)
+        return k === 'listen'
+      }
+      return true
+    },
+  },
+})
+nivel.adulto = {
+  ...nivel.adulto,
+  ajuda:
+    'Você pode tocar ou mover as peças por ela. Deixe que ela decida, apontando, falando ou fazendo gestos.',
+  guarda: 'Os passos em andamento',
+  bncc: false,
+  notas: [
+    'As estrelas indicam as rodadas concluídas. Observe também se a criança consegue repetir a ideia em outra situação.',
+  ],
 }
-const wait = (ms) => new Promise((ok) => setTimeout(ok, ms))

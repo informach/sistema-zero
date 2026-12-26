@@ -1,0 +1,314 @@
+/* As peças dos três níveis de Computação da Faísca: a cena de um lado e o que se toca do outro, sobre o
+   palco branco, e a telinha do "Veja como joga". A `tela.ts` põe este arquivo antes do `style.css` de cada
+   nível; contorno, relevo e cor dos botões são do `computacao-comum/palco.css`. */
+
+/* O nome da rodada fica para o leitor de tela: aqui quem joga ainda não lê. */
+.alto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.ic {
+  flex: none;
+  width: 1.5em;
+  height: 1.5em;
+}
+.pic {
+  display: block;
+}
+
+/* ── A cena e o que se toca ── */
+.mesa {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  align-items: center;
+  gap: calc(var(--fx-vao) * 1.1);
+  width: 100%;
+  max-width: 76rem;
+  padding-inline: 0.6rem;
+  zoom: var(--fit, 1);
+}
+.cena {
+  position: relative;
+  justify-self: center;
+  width: min(100%, calc(158cqh / var(--fit, 1)));
+}
+.mesa.so {
+  grid-template-columns: minmax(0, 1fr);
+}
+.cena > svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--fx-raio-carta);
+}
+.lado {
+  display: grid;
+  gap: calc(var(--fx-vao) * 0.9);
+  min-width: 0;
+}
+
+/* ── As figuras de tocar ── */
+.opcoes {
+  display: flex;
+  justify-content: center;
+  gap: calc(var(--fx-vao) * 0.6);
+}
+.peca {
+  position: relative;
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  max-width: 13rem;
+  min-height: 9.5rem;
+  padding: 0.75rem 0.4rem;
+  border-radius: calc(var(--fx-raio) * 1.15);
+  font-size: var(--fx-texto);
+}
+.peca > :is(.pic, .ic) {
+  width: 5.25rem;
+  height: 5.25rem;
+}
+/* Sem um plano em cima, a figura cresce. */
+:is(.lado, .telinha) > .opcoes:only-child > .peca:not(.deitada) {
+  max-width: 15rem;
+  min-height: 13rem;
+  font-size: var(--fx-letra);
+}
+:is(.lado, .telinha) > .opcoes:only-child > .peca:not(.deitada) > .pic {
+  width: 8rem;
+  height: 8rem;
+}
+.peca.grande {
+  flex: none;
+  justify-self: center;
+  width: min(100%, 17rem);
+  max-width: none;
+  min-height: 17rem;
+  font-size: var(--fx-letra-g);
+}
+.peca.grande > .pic {
+  width: 11rem;
+  height: 10rem;
+}
+.marca {
+  position: absolute;
+  top: -0.5rem;
+  right: -0.4rem;
+  display: grid;
+  width: 2.1rem;
+  height: 2.1rem;
+  place-items: center;
+  border-radius: 999px;
+  background: var(--kz-azul);
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+}
+.marca > .ic {
+  width: 1.2rem;
+  height: 1.2rem;
+  stroke-width: 3.6;
+}
+.used .marca,
+.vaga .marca {
+  background: var(--kz-verde);
+}
+
+/* ── O plano: o lugar é tracejado, e a figura posta vira uma peça ── */
+.plano {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+}
+.vaga {
+  position: relative;
+  display: grid;
+  flex: 0 1 7.5rem;
+  min-width: 0;
+  aspect-ratio: 1;
+  padding: 0.6rem;
+  place-items: center;
+  border: 4px dashed #6b7a96;
+  border-radius: calc(var(--fx-raio) * 1.15);
+  background: #e9eef6;
+  color: #46536e;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 2rem;
+}
+.vaga > .pic {
+  width: 100%;
+  height: 100%;
+}
+.vaga:not(.cheia, .feita) > .pic {
+  opacity: 0.45;
+}
+.vaga.cheia {
+  border: 3px solid var(--kz-azul);
+  background: var(--sz-card);
+}
+span.vaga.feita {
+  border-color: var(--kz-verde);
+  background: var(--kz-certo-suave);
+}
+button.vaga.cheia:enabled {
+  cursor: pointer;
+}
+.tirar {
+  position: absolute;
+  top: -0.6rem;
+  right: -0.6rem;
+  display: grid;
+  width: 2rem;
+  height: 2rem;
+  place-items: center;
+  border-radius: 999px;
+  background: var(--sz-card);
+  box-shadow: 0 0 0 2px var(--sz-field);
+  color: var(--sz-ink);
+}
+.tirar > .ic {
+  width: 1.2rem;
+  height: 1.2rem;
+  stroke-width: 3.4;
+}
+.seta {
+  width: 1.75rem;
+  height: 1.75rem;
+  color: var(--kz-azul);
+  stroke-width: 3.2;
+}
+.trocar {
+  flex: none;
+  flex-direction: column;
+  gap: 0;
+  width: 3.75rem;
+  height: 3.75rem;
+  padding: 0;
+}
+.trocar > .ic {
+  width: 1.75rem;
+  height: 1.35rem;
+  color: var(--kz-azul);
+  stroke-width: 3.4;
+}
+
+/* ── O que a dica mostra, o passo que o teste está fazendo e a peça do engano ── */
+.guia,
+.agora {
+  outline: 5px solid var(--kz-amarelo);
+  outline-offset: 3px;
+}
+.vaga.bad {
+  outline: 5px solid var(--kz-laranja);
+  outline-offset: 2px;
+}
+
+.opcoes.guia {
+  border-radius: calc(var(--fx-raio) * 1.15);
+}
+
+/* ── "Veja como joga" ── */
+/* No tablet o quadro do jogo é mais baixo que a janela: a telinha cede para o botão continuar à vista. */
+:root {
+  --kz-telinha: 26dvh;
+}
+.quadro {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: flex;
+  width: 66rem;
+  height: 25rem;
+  translate: -50% -50%;
+}
+.demo .peca {
+  background: var(--sz-card);
+  box-shadow: var(--contorno), var(--relevo);
+  color: var(--sz-ink);
+  font-weight: 900;
+  line-height: 1.15;
+}
+.demo .peca.on {
+  background: var(--kz-acao-suave);
+  box-shadow:
+    0 0 0 calc(var(--fx-contorno) + 2px) var(--sz-action),
+    0 var(--fx-relevo) 0 calc(var(--fx-contorno) + 2px) var(--sz-action-step);
+}
+.mao {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 3.5rem;
+  pointer-events: none;
+}
+.mao > svg {
+  display: block;
+  filter: drop-shadow(0 3px 2px rgb(15 26 51 / 0.3));
+  transform-origin: 30% 10%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .mao.andando {
+    transition: translate 0.8s ease-in-out;
+  }
+  .mao > svg {
+    transition: scale 0.15s;
+  }
+}
+.mao.tocando > svg {
+  scale: 0.8;
+}
+
+/* Em pé, o que se toca desce para baixo da cena. A telinha é deitada: nela, só no celular. */
+@media (max-aspect-ratio: 1 / 1) and (width >= 40rem) {
+  :not(.quadro) > .arena > .mesa {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  :not(.quadro) > .arena > .mesa:not(.so) > .cena {
+    width: min(100%, 78cqh);
+  }
+}
+@media (width < 40rem) {
+  .mesa {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+  }
+  .cena {
+    width: 100%;
+  }
+  .peca {
+    min-height: 7.5rem;
+    font-size: 1.0625rem;
+  }
+  .peca > :is(.pic, .ic) {
+    width: 4.25rem;
+    height: 4.25rem;
+  }
+  :is(.lado, .telinha) > .opcoes:only-child > .peca:not(.deitada) {
+    min-height: 9.5rem;
+    font-size: 1.0625rem;
+  }
+  :is(.lado, .telinha) > .opcoes:only-child > .peca:not(.deitada) > .pic {
+    width: 6rem;
+    height: 6rem;
+  }
+  .peca.grande {
+    width: 13rem;
+    min-height: 11rem;
+  }
+  .peca.grande > .pic {
+    width: 7.5rem;
+    height: 6.5rem;
+  }
+  .quadro {
+    width: 24rem;
+    height: 27rem;
+  }
+}
