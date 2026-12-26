@@ -25194,7 +25194,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "logica-1",
-      "contentVersion": 103,
+      "contentVersion": 203,
       "content": {
         "title": "O que as pistas permitem concluir",
         "description": "Separe conclusões necessárias de possibilidades.",
@@ -25362,7 +25362,7 @@
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "logica-1-1",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -25385,43 +25385,43 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Lia chegou antes de Nilo; Nilo chegou antes de Omar. Quem chegou primeiro entre os três?",
+                    "prompt": "Debinha chegou antes de Dedé; Dedé chegou antes de Júlio. Quem chegou primeiro entre os três?",
                     "hints": [
                       "Lembre a ideia: Uma conclusão garantida precisa valer em todos os casos que respeitam as pistas. Um único contraexemplo basta para mostrar que algo não é obrigatório.",
                       "Aplicando a esta questão: Organize os nomes numa fila.",
-                      "Resolução guiada: A ordem exigida é Lia, Nilo, Omar. A relação antes pode ser encadeada."
+                      "Resolução guiada: A ordem exigida é Debinha, Dedé, Júlio. A relação antes pode ser encadeada."
                     ],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
-                          "id": "opcao-7cb8e7a4df51f018cd6a5eda",
-                          "label": "Lia"
+                          "id": "opcao-7c63e598b3f9e4ea7259ec88",
+                          "label": "Debinha"
                         },
                         {
-                          "id": "opcao-2dd1283eb26c66448ae71f26",
-                          "label": "Omar"
+                          "id": "opcao-00b0aacd724027dc243e92f0",
+                          "label": "Júlio"
                         },
                         {
-                          "id": "opcao-b21cecba3175aef13bb6e131",
-                          "label": "Nilo"
+                          "id": "opcao-3978e7fbefdcadbc4c7d3f35",
+                          "label": "Dedé"
                         }
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-7cb8e7a4df51f018cd6a5eda",
+                      "answerId": "opcao-7c63e598b3f9e4ea7259ec88",
                       "feedbackByChoiceId": {
-                        "opcao-2dd1283eb26c66448ae71f26": "Omar chegou depois de Nilo e, portanto, depois de Lia. A ordem exigida é Lia, Nilo, Omar. A relação antes pode ser encadeada.",
-                        "opcao-b21cecba3175aef13bb6e131": "Nilo chegou depois de Lia, então não pode ter sido o primeiro dos três. A ordem exigida é Lia, Nilo, Omar. A relação antes pode ser encadeada."
+                        "opcao-00b0aacd724027dc243e92f0": "Júlio chegou depois de Dedé e, portanto, depois de Debinha. A ordem exigida é Debinha, Dedé, Júlio. A relação antes pode ser encadeada.",
+                        "opcao-3978e7fbefdcadbc4c7d3f35": "Dedé chegou depois de Debinha, então não pode ter sido o primeiro dos três. A ordem exigida é Debinha, Dedé, Júlio. A relação antes pode ser encadeada."
                       },
-                      "explanation": "A ordem exigida é Lia, Nilo, Omar. A relação antes pode ser encadeada."
+                      "explanation": "A ordem exigida é Debinha, Dedé, Júlio. A relação antes pode ser encadeada."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "logica-1-2",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -25480,7 +25480,7 @@
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "logica-1-3",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -25539,7 +25539,7 @@
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "logica-1-4",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -25598,7 +25598,7 @@
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "logica-1-5",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -25657,7 +25657,7 @@
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "logica-1-6",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -25743,7 +25743,7 @@
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "logica-1-1",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -25766,43 +25766,43 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Lia chegou antes de Nilo; Nilo chegou antes de Omar. Quem chegou primeiro entre os três?",
+                    "prompt": "Debinha chegou antes de Dedé; Dedé chegou antes de Júlio. Quem chegou primeiro entre os três?",
                     "hints": [
                       "Lembre a ideia: Uma conclusão garantida precisa valer em todos os casos que respeitam as pistas. Um único contraexemplo basta para mostrar que algo não é obrigatório.",
                       "Aplicando a esta questão: Organize os nomes numa fila.",
-                      "Resolução guiada: A ordem exigida é Lia, Nilo, Omar. A relação antes pode ser encadeada."
+                      "Resolução guiada: A ordem exigida é Debinha, Dedé, Júlio. A relação antes pode ser encadeada."
                     ],
                     "kind": "choice",
                     "config": {
                       "choices": [
                         {
-                          "id": "opcao-7cb8e7a4df51f018cd6a5eda",
-                          "label": "Lia"
+                          "id": "opcao-7c63e598b3f9e4ea7259ec88",
+                          "label": "Debinha"
                         },
                         {
-                          "id": "opcao-2dd1283eb26c66448ae71f26",
-                          "label": "Omar"
+                          "id": "opcao-00b0aacd724027dc243e92f0",
+                          "label": "Júlio"
                         },
                         {
-                          "id": "opcao-b21cecba3175aef13bb6e131",
-                          "label": "Nilo"
+                          "id": "opcao-3978e7fbefdcadbc4c7d3f35",
+                          "label": "Dedé"
                         }
                       ]
                     },
                     "solution": {
-                      "answerId": "opcao-7cb8e7a4df51f018cd6a5eda",
+                      "answerId": "opcao-7c63e598b3f9e4ea7259ec88",
                       "feedbackByChoiceId": {
-                        "opcao-2dd1283eb26c66448ae71f26": "Omar chegou depois de Nilo e, portanto, depois de Lia. A ordem exigida é Lia, Nilo, Omar. A relação antes pode ser encadeada.",
-                        "opcao-b21cecba3175aef13bb6e131": "Nilo chegou depois de Lia, então não pode ter sido o primeiro dos três. A ordem exigida é Lia, Nilo, Omar. A relação antes pode ser encadeada."
+                        "opcao-00b0aacd724027dc243e92f0": "Júlio chegou depois de Dedé e, portanto, depois de Debinha. A ordem exigida é Debinha, Dedé, Júlio. A relação antes pode ser encadeada.",
+                        "opcao-3978e7fbefdcadbc4c7d3f35": "Dedé chegou depois de Debinha, então não pode ter sido o primeiro dos três. A ordem exigida é Debinha, Dedé, Júlio. A relação antes pode ser encadeada."
                       },
-                      "explanation": "A ordem exigida é Lia, Nilo, Omar. A relação antes pode ser encadeada."
+                      "explanation": "A ordem exigida é Debinha, Dedé, Júlio. A relação antes pode ser encadeada."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "logica-1-2",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -25861,7 +25861,7 @@
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "logica-1-3",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -25920,7 +25920,7 @@
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "logica-1-4",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -25979,7 +25979,7 @@
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "logica-1-5",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -26038,7 +26038,7 @@
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "logica-1-6",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -27032,7 +27032,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "logica-3",
-      "contentVersion": 103,
+      "contentVersion": 203,
       "content": {
         "title": "Pistas e conclusões",
         "description": "Combinar pistas eliminando somente casos incompatíveis.",
@@ -27236,7 +27236,7 @@
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "logica-3-1",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -27295,7 +27295,7 @@
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "logica-3-2",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -27354,7 +27354,7 @@
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "logica-3-3",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -27377,7 +27377,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Ana escolheu uma caixa entre vermelha, azul e verde. Não escolheu a vermelha. Uma pista elimina também a verde. Qual caixa sobrou?",
+                    "prompt": "Debinha escolheu uma caixa entre vermelha, azul e verde. Não escolheu a vermelha. Uma pista elimina também a verde. Qual caixa sobrou?",
                     "hints": [
                       "Separe os dados da pergunta antes de calcular.",
                       "Procure a relação central desta família: eliminacao.",
@@ -27413,7 +27413,7 @@
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "logica-3-4",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -27472,7 +27472,7 @@
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "logica-3-5",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -27531,7 +27531,7 @@
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "logica-3-6",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -27554,11 +27554,11 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "3 pessoas ocupam posições em fila. Lia deve ficar antes de Rui, e Rui antes de Sol. Dentro do bloco consecutivo formado por essas três pessoas, qual é a posição de Rui?",
+                    "prompt": "3 pessoas ocupam posições em fila. Debinha deve ficar antes de Dedé, e Dedé antes de Júlio. Dentro do bloco consecutivo formado por essas três pessoas, qual é a posição de Dedé?",
                     "hints": [
                       "Separe os dados da pergunta antes de calcular.",
                       "Procure a relação central desta família: posicoes com restricoes.",
-                      "Confira cada etapa: Entre Lia e Sol, Rui ocupa a segunda posição do bloco ordenado."
+                      "Confira cada etapa: Entre Debinha e Júlio, Dedé ocupa a segunda posição do bloco ordenado."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -27571,21 +27571,21 @@
                       "misreads": [
                         {
                           "value": 1,
-                          "feedback": "Essa é a posição de Lia, que precisa ficar antes de Rui."
+                          "feedback": "Essa é a posição de Debinha, que precisa ficar antes de Dedé."
                         },
                         {
                           "value": 3,
-                          "feedback": "Essa é a posição de Sol, que precisa ficar depois de Rui."
+                          "feedback": "Essa é a posição de Júlio, que precisa ficar depois de Dedé."
                         }
                       ],
-                      "explanation": "Entre Lia e Sol, Rui ocupa a segunda posição do bloco ordenado."
+                      "explanation": "Entre Debinha e Júlio, Dedé ocupa a segunda posição do bloco ordenado."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "logica-3-7",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -27635,7 +27635,7 @@
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "logica-3-8",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -27695,7 +27695,7 @@
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "logica-3-9",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -27730,7 +27730,7 @@
                       "maxLength": 800
                     },
                     "solution": {
-                      "sampleResponse": "Se as únicas pistas dizem que Ana não está no meio e Bia está à direita, nada informa diretamente quem está à esquerda entre as possibilidades restantes sem listar os casos. Acrescentar uma preferência seria uma suposição. A conclusão válida deve aparecer em todos os casos que satisfazem as pistas dadas.",
+                      "sampleResponse": "Se as únicas pistas dizem que Debinha não está no meio e Helena está à direita, nada informa diretamente quem está à esquerda entre as possibilidades restantes sem listar os casos. Acrescentar uma preferência seria uma suposição. A conclusão válida deve aparecer em todos os casos que satisfazem as pistas dadas.",
                       "rubric": [
                         "Declara e usa corretamente premissas, casos compatíveis e conclusão.",
                         "Conecta a relação ao caso ou afirmação da atividade.",
@@ -27743,7 +27743,7 @@
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "logica-3-10",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -27829,7 +27829,7 @@
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "logica-3-1",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -27888,7 +27888,7 @@
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "logica-3-2",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -27947,7 +27947,7 @@
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "logica-3-3",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -27970,7 +27970,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Ana escolheu uma caixa entre vermelha, azul e verde. Não escolheu a vermelha. Uma pista elimina também a verde. Qual caixa sobrou?",
+                    "prompt": "Debinha escolheu uma caixa entre vermelha, azul e verde. Não escolheu a vermelha. Uma pista elimina também a verde. Qual caixa sobrou?",
                     "hints": [
                       "Separe os dados da pergunta antes de calcular.",
                       "Procure a relação central desta família: eliminacao.",
@@ -28006,7 +28006,7 @@
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "logica-3-4",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -28065,7 +28065,7 @@
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "logica-3-5",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -28124,7 +28124,7 @@
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "logica-3-6",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -28147,11 +28147,11 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "3 pessoas ocupam posições em fila. Lia deve ficar antes de Rui, e Rui antes de Sol. Dentro do bloco consecutivo formado por essas três pessoas, qual é a posição de Rui?",
+                    "prompt": "3 pessoas ocupam posições em fila. Debinha deve ficar antes de Dedé, e Dedé antes de Júlio. Dentro do bloco consecutivo formado por essas três pessoas, qual é a posição de Dedé?",
                     "hints": [
                       "Separe os dados da pergunta antes de calcular.",
                       "Procure a relação central desta família: posicoes com restricoes.",
-                      "Confira cada etapa: Entre Lia e Sol, Rui ocupa a segunda posição do bloco ordenado."
+                      "Confira cada etapa: Entre Debinha e Júlio, Dedé ocupa a segunda posição do bloco ordenado."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -28164,21 +28164,21 @@
                       "misreads": [
                         {
                           "value": 1,
-                          "feedback": "Essa é a posição de Lia, que precisa ficar antes de Rui."
+                          "feedback": "Essa é a posição de Debinha, que precisa ficar antes de Dedé."
                         },
                         {
                           "value": 3,
-                          "feedback": "Essa é a posição de Sol, que precisa ficar depois de Rui."
+                          "feedback": "Essa é a posição de Júlio, que precisa ficar depois de Dedé."
                         }
                       ],
-                      "explanation": "Entre Lia e Sol, Rui ocupa a segunda posição do bloco ordenado."
+                      "explanation": "Entre Debinha e Júlio, Dedé ocupa a segunda posição do bloco ordenado."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "logica-3-7",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -28228,7 +28228,7 @@
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "logica-3-8",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -28288,7 +28288,7 @@
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "logica-3-9",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -28323,7 +28323,7 @@
                       "maxLength": 800
                     },
                     "solution": {
-                      "sampleResponse": "Se as únicas pistas dizem que Ana não está no meio e Bia está à direita, nada informa diretamente quem está à esquerda entre as possibilidades restantes sem listar os casos. Acrescentar uma preferência seria uma suposição. A conclusão válida deve aparecer em todos os casos que satisfazem as pistas dadas.",
+                      "sampleResponse": "Se as únicas pistas dizem que Debinha não está no meio e Helena está à direita, nada informa diretamente quem está à esquerda entre as possibilidades restantes sem listar os casos. Acrescentar uma preferência seria uma suposição. A conclusão válida deve aparecer em todos os casos que satisfazem as pistas dadas.",
                       "rubric": [
                         "Declara e usa corretamente premissas, casos compatíveis e conclusão.",
                         "Conecta a relação ao caso ou afirmação da atividade.",
@@ -28336,7 +28336,7 @@
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "logica-3-10",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -28408,7 +28408,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "logica-4",
-      "contentVersion": 103,
+      "contentVersion": 203,
       "content": {
         "title": "Condições sem inversão",
         "description": "Aplicar implicações sem inverter condição e consequência.",
@@ -28612,7 +28612,7 @@
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "logica-4-1",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -28671,7 +28671,7 @@
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "logica-4-2",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -28730,7 +28730,7 @@
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "logica-4-3",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -28753,7 +28753,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Bia escolheu uma caixa entre vermelha, azul e verde. Não escolheu a vermelha. Uma pista elimina também a azul. Qual caixa sobrou?",
+                    "prompt": "Debinha escolheu uma caixa entre vermelha, azul e verde. Não escolheu a vermelha. Uma pista elimina também a azul. Qual caixa sobrou?",
                     "hints": [
                       "Separe os dados da pergunta antes de calcular.",
                       "Procure a relação central desta família: eliminacao.",
@@ -28789,7 +28789,7 @@
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "logica-4-4",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -28848,7 +28848,7 @@
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "logica-4-5",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -28907,7 +28907,7 @@
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "logica-4-6",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -28930,11 +28930,11 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "4 pessoas ocupam posições em fila. Lia deve ficar antes de Rui, e Rui antes de Sol. Dentro do bloco consecutivo formado por essas três pessoas, qual é a posição de Rui?",
+                    "prompt": "4 pessoas ocupam posições em fila. Debinha deve ficar antes de Dedé, e Dedé antes de Júlio. Dentro do bloco consecutivo formado por essas três pessoas, qual é a posição de Dedé?",
                     "hints": [
                       "Separe os dados da pergunta antes de calcular.",
                       "Procure a relação central desta família: posicoes com restricoes.",
-                      "Confira cada etapa: Entre Lia e Sol, Rui ocupa a segunda posição do bloco ordenado."
+                      "Confira cada etapa: Entre Debinha e Júlio, Dedé ocupa a segunda posição do bloco ordenado."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -28947,21 +28947,21 @@
                       "misreads": [
                         {
                           "value": 1,
-                          "feedback": "Essa é a posição de Lia, que precisa ficar antes de Rui."
+                          "feedback": "Essa é a posição de Debinha, que precisa ficar antes de Dedé."
                         },
                         {
                           "value": 3,
-                          "feedback": "Essa é a posição de Sol, que precisa ficar depois de Rui."
+                          "feedback": "Essa é a posição de Júlio, que precisa ficar depois de Dedé."
                         }
                       ],
-                      "explanation": "Entre Lia e Sol, Rui ocupa a segunda posição do bloco ordenado."
+                      "explanation": "Entre Debinha e Júlio, Dedé ocupa a segunda posição do bloco ordenado."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "logica-4-7",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -29011,7 +29011,7 @@
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "logica-4-8",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -29071,7 +29071,7 @@
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "logica-4-9",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -29119,7 +29119,7 @@
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "logica-4-10",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -29205,7 +29205,7 @@
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "logica-4-1",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -29264,7 +29264,7 @@
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "logica-4-2",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -29323,7 +29323,7 @@
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "logica-4-3",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -29346,7 +29346,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Bia escolheu uma caixa entre vermelha, azul e verde. Não escolheu a vermelha. Uma pista elimina também a azul. Qual caixa sobrou?",
+                    "prompt": "Debinha escolheu uma caixa entre vermelha, azul e verde. Não escolheu a vermelha. Uma pista elimina também a azul. Qual caixa sobrou?",
                     "hints": [
                       "Separe os dados da pergunta antes de calcular.",
                       "Procure a relação central desta família: eliminacao.",
@@ -29382,7 +29382,7 @@
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "logica-4-4",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -29441,7 +29441,7 @@
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "logica-4-5",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -29500,7 +29500,7 @@
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "logica-4-6",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -29523,11 +29523,11 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "4 pessoas ocupam posições em fila. Lia deve ficar antes de Rui, e Rui antes de Sol. Dentro do bloco consecutivo formado por essas três pessoas, qual é a posição de Rui?",
+                    "prompt": "4 pessoas ocupam posições em fila. Debinha deve ficar antes de Dedé, e Dedé antes de Júlio. Dentro do bloco consecutivo formado por essas três pessoas, qual é a posição de Dedé?",
                     "hints": [
                       "Separe os dados da pergunta antes de calcular.",
                       "Procure a relação central desta família: posicoes com restricoes.",
-                      "Confira cada etapa: Entre Lia e Sol, Rui ocupa a segunda posição do bloco ordenado."
+                      "Confira cada etapa: Entre Debinha e Júlio, Dedé ocupa a segunda posição do bloco ordenado."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -29540,21 +29540,21 @@
                       "misreads": [
                         {
                           "value": 1,
-                          "feedback": "Essa é a posição de Lia, que precisa ficar antes de Rui."
+                          "feedback": "Essa é a posição de Debinha, que precisa ficar antes de Dedé."
                         },
                         {
                           "value": 3,
-                          "feedback": "Essa é a posição de Sol, que precisa ficar depois de Rui."
+                          "feedback": "Essa é a posição de Júlio, que precisa ficar depois de Dedé."
                         }
                       ],
-                      "explanation": "Entre Lia e Sol, Rui ocupa a segunda posição do bloco ordenado."
+                      "explanation": "Entre Debinha e Júlio, Dedé ocupa a segunda posição do bloco ordenado."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "logica-4-7",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -29604,7 +29604,7 @@
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "logica-4-8",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -29664,7 +29664,7 @@
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "logica-4-9",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -29712,7 +29712,7 @@
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "logica-4-10",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -29784,7 +29784,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "logica-5",
-      "contentVersion": 103,
+      "contentVersion": 203,
       "content": {
         "title": "Argumentos e contraexemplos",
         "description": "Negar afirmações e construir contraexemplos conclusivos.",
@@ -29988,7 +29988,7 @@
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "logica-5-1",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -30047,7 +30047,7 @@
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "logica-5-2",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -30106,7 +30106,7 @@
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "logica-5-3",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -30129,7 +30129,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Caio escolheu uma caixa entre vermelha, azul e verde. Não escolheu a vermelha. Uma pista elimina também a verde. Qual caixa sobrou?",
+                    "prompt": "Dedé escolheu uma caixa entre vermelha, azul e verde. Não escolheu a vermelha. Uma pista elimina também a verde. Qual caixa sobrou?",
                     "hints": [
                       "Separe os dados da pergunta antes de calcular.",
                       "Procure a relação central desta família: eliminacao.",
@@ -30165,7 +30165,7 @@
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "logica-5-4",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -30224,7 +30224,7 @@
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "logica-5-5",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -30283,7 +30283,7 @@
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "logica-5-6",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -30306,11 +30306,11 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "5 pessoas ocupam posições em fila. Lia deve ficar antes de Rui, e Rui antes de Sol. Dentro do bloco consecutivo formado por essas três pessoas, qual é a posição de Rui?",
+                    "prompt": "5 pessoas ocupam posições em fila. Debinha deve ficar antes de Dedé, e Dedé antes de Júlio. Dentro do bloco consecutivo formado por essas três pessoas, qual é a posição de Dedé?",
                     "hints": [
                       "Separe os dados da pergunta antes de calcular.",
                       "Procure a relação central desta família: posicoes com restricoes.",
-                      "Confira cada etapa: Entre Lia e Sol, Rui ocupa a segunda posição do bloco ordenado."
+                      "Confira cada etapa: Entre Debinha e Júlio, Dedé ocupa a segunda posição do bloco ordenado."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -30323,21 +30323,21 @@
                       "misreads": [
                         {
                           "value": 1,
-                          "feedback": "Essa é a posição de Lia, que precisa ficar antes de Rui."
+                          "feedback": "Essa é a posição de Debinha, que precisa ficar antes de Dedé."
                         },
                         {
                           "value": 3,
-                          "feedback": "Essa é a posição de Sol, que precisa ficar depois de Rui."
+                          "feedback": "Essa é a posição de Júlio, que precisa ficar depois de Dedé."
                         }
                       ],
-                      "explanation": "Entre Lia e Sol, Rui ocupa a segunda posição do bloco ordenado."
+                      "explanation": "Entre Debinha e Júlio, Dedé ocupa a segunda posição do bloco ordenado."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "logica-5-7",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -30387,7 +30387,7 @@
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "logica-5-8",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -30447,7 +30447,7 @@
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "logica-5-9",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -30495,7 +30495,7 @@
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "logica-5-10",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -30581,7 +30581,7 @@
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "logica-5-1",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -30640,7 +30640,7 @@
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "logica-5-2",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -30699,7 +30699,7 @@
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "logica-5-3",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -30722,7 +30722,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Caio escolheu uma caixa entre vermelha, azul e verde. Não escolheu a vermelha. Uma pista elimina também a verde. Qual caixa sobrou?",
+                    "prompt": "Dedé escolheu uma caixa entre vermelha, azul e verde. Não escolheu a vermelha. Uma pista elimina também a verde. Qual caixa sobrou?",
                     "hints": [
                       "Separe os dados da pergunta antes de calcular.",
                       "Procure a relação central desta família: eliminacao.",
@@ -30758,7 +30758,7 @@
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "logica-5-4",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -30817,7 +30817,7 @@
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "logica-5-5",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -30876,7 +30876,7 @@
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "logica-5-6",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -30899,11 +30899,11 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "5 pessoas ocupam posições em fila. Lia deve ficar antes de Rui, e Rui antes de Sol. Dentro do bloco consecutivo formado por essas três pessoas, qual é a posição de Rui?",
+                    "prompt": "5 pessoas ocupam posições em fila. Debinha deve ficar antes de Dedé, e Dedé antes de Júlio. Dentro do bloco consecutivo formado por essas três pessoas, qual é a posição de Dedé?",
                     "hints": [
                       "Separe os dados da pergunta antes de calcular.",
                       "Procure a relação central desta família: posicoes com restricoes.",
-                      "Confira cada etapa: Entre Lia e Sol, Rui ocupa a segunda posição do bloco ordenado."
+                      "Confira cada etapa: Entre Debinha e Júlio, Dedé ocupa a segunda posição do bloco ordenado."
                     ],
                     "kind": "numeric",
                     "config": {
@@ -30916,21 +30916,21 @@
                       "misreads": [
                         {
                           "value": 1,
-                          "feedback": "Essa é a posição de Lia, que precisa ficar antes de Rui."
+                          "feedback": "Essa é a posição de Debinha, que precisa ficar antes de Dedé."
                         },
                         {
                           "value": 3,
-                          "feedback": "Essa é a posição de Sol, que precisa ficar depois de Rui."
+                          "feedback": "Essa é a posição de Júlio, que precisa ficar depois de Dedé."
                         }
                       ],
-                      "explanation": "Entre Lia e Sol, Rui ocupa a segunda posição do bloco ordenado."
+                      "explanation": "Entre Debinha e Júlio, Dedé ocupa a segunda posição do bloco ordenado."
                     },
                     "provenance": {
                       "repository": "informach/informach-apps",
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "logica-5-7",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -30980,7 +30980,7 @@
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "logica-5-8",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -31040,7 +31040,7 @@
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "logica-5-9",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -31088,7 +31088,7 @@
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "logica-5-10",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -41695,7 +41695,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "logica-recuperacao-2",
-      "contentVersion": 103,
+      "contentVersion": 203,
       "content": {
         "title": "Lógica e argumentos: novo encontro 2",
         "description": "Aplicar três estratégias em situações novas e observar o que já consegue resolver sem pistas.",
@@ -41800,7 +41800,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Todo ingresso dourado dá acesso ao jardim. Lia entrou no jardim. Isso garante que seu ingresso era dourado?",
+                    "prompt": "Todo ingresso dourado dá acesso ao jardim. Debinha entrou no jardim. Isso garante que seu ingresso era dourado?",
                     "hints": [
                       "Uma regra de mão única não pode ser invertida sem justificativa.",
                       "Use apenas o sentido declarado pela regra.",
@@ -41836,7 +41836,7 @@
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "logica-recuperacao-2-1",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -41895,7 +41895,7 @@
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "logica-recuperacao-2-2",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -41954,7 +41954,7 @@
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "logica-recuperacao-2-3",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -42004,7 +42004,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Todo ingresso dourado dá acesso ao jardim. Lia entrou no jardim. Isso garante que seu ingresso era dourado?",
+                    "prompt": "Todo ingresso dourado dá acesso ao jardim. Debinha entrou no jardim. Isso garante que seu ingresso era dourado?",
                     "hints": [
                       "Uma regra de mão única não pode ser invertida sem justificativa.",
                       "Use apenas o sentido declarado pela regra.",
@@ -42040,7 +42040,7 @@
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "logica-recuperacao-2-1",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -42099,7 +42099,7 @@
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "logica-recuperacao-2-2",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }
@@ -42158,7 +42158,7 @@
                       "commit": "e26917c48774e10cd3587b060056de831790f597",
                       "path": "apps/missao-saber/src/features/content/catalog.ts",
                       "sourceActivityId": "logica-recuperacao-2-3",
-                      "sourceVersion": 1,
+                      "sourceVersion": 2,
                       "adaptationVersion": 1
                     }
                   }

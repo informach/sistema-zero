@@ -1473,7 +1473,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "balancas-3",
-      "contentVersion": 103,
+      "contentVersion": 203,
       "title": "Quem é mais pesado?",
       "libraryNamespace": "informach.missao-saber.acervo",
       "libraryKey": "missao-saber-acervo-construtor",
@@ -1555,7 +1555,7 @@
       ],
       "bnccNote": "Vínculos parciais sustentados pelas etapas indicadas. A atividade não comprova cobertura integral nem domínio da habilidade; o ano do código não determina a dificuldade. O problema de otimizar pesagens excede a comparação de massas nomeada no código; o vínculo não equivale a uma habilidade BNCC específica de otimização.",
       "contentNotes": [],
-      "reviewedContentSha256": "1ce737d1a85819b7179d419c89e3aba2f06d5584e0d143695a4fdcd5d758013a"
+      "reviewedContentSha256": "e24fad76e687084175f9164f925b8b6d65765a066b91806dbb61868bb384ecb8"
     },
     {
       "sourceNamespace": "informach.missao-saber.acervo",
@@ -12435,7 +12435,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "caminhos-4",
-      "contentVersion": 103,
+      "contentVersion": 203,
       "title": "Labirintos e becos",
       "libraryNamespace": "informach.missao-saber.acervo",
       "libraryKey": "missao-saber-acervo-construtor",
@@ -12523,12 +12523,12 @@
       ],
       "bnccNote": "Vínculos parciais sustentados pelas etapas indicadas. A atividade não comprova cobertura integral nem domínio da habilidade; o ano do código não determina a dificuldade.",
       "contentNotes": [],
-      "reviewedContentSha256": "3020e6cf1e9688323ea137fc1a37bd262a6fb4cc310476409369a6ee2bf75d75"
+      "reviewedContentSha256": "4cb6d641e8ce17b20cd390feda800f19631342515d1cd4b52a4299c119a9f9f4"
     },
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "caminhos-5",
-      "contentVersion": 103,
+      "contentVersion": 203,
       "title": "Escolher o caminho",
       "libraryNamespace": "informach.missao-saber.acervo",
       "libraryKey": "missao-saber-acervo-construtor",
@@ -12601,7 +12601,7 @@
       ],
       "bnccNote": "Vínculos parciais sustentados pelas etapas indicadas. A atividade não comprova cobertura integral nem domínio da habilidade; o ano do código não determina a dificuldade.",
       "contentNotes": [],
-      "reviewedContentSha256": "c311d1cb7ed4ca8e5567f77421dc76c0cd787029349f63ed418e049356bf8ff7"
+      "reviewedContentSha256": "306ebe200e07e62b124ca95873ed1af93eb817f9866738dcfb96a981d19df494"
     },
     {
       "sourceNamespace": "informach.missao-saber.acervo",
@@ -13541,7 +13541,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "combinacoes-3",
-      "contentVersion": 103,
+      "contentVersion": 203,
       "title": "Contar pelo complementar",
       "libraryNamespace": "informach.missao-saber.acervo",
       "libraryKey": "missao-saber-acervo-visionario",
@@ -13609,7 +13609,7 @@
       ],
       "bnccNote": "Vínculos parciais sustentados pelas ações das etapas indicadas; não afirmam domínio nem cobertura integral da habilidade. Códigos de outros anos mantêm sua referência curricular e não definem dificuldade.",
       "contentNotes": [],
-      "reviewedContentSha256": "bf163f9b8bc433943f709c46a4958d8abd8616d60915369ef10d335288de2704"
+      "reviewedContentSha256": "83e8e25a20a92ec6b50d33f0df457e4ff285c1f1995b0f5b508d826c26b19826"
     },
     {
       "sourceNamespace": "informach.missao-saber.acervo",
@@ -15091,7 +15091,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "contagem-casos-3",
-      "contentVersion": 103,
+      "contentVersion": 203,
       "title": "Arranjos e ordem",
       "libraryNamespace": "informach.missao-saber.acervo",
       "libraryKey": "missao-saber-acervo-arquiteto",
@@ -15159,7 +15159,7 @@
       ],
       "bnccNote": "Vínculos parciais sustentados pelas ações das etapas indicadas; não afirmam domínio nem cobertura integral da habilidade. Códigos de outros anos mantêm sua referência curricular e não definem dificuldade.",
       "contentNotes": [],
-      "reviewedContentSha256": "04b4316cf32bd7b6590bdffb070c65bc04886edd4dd86bb23d433508a63a6af9"
+      "reviewedContentSha256": "aa7f15b0991ce17b5d8ede3289e08b904d920c57944546d5df06b47403f587fc"
     },
     {
       "sourceNamespace": "informach.missao-saber.acervo",
@@ -15391,7 +15391,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "contagem-casos-recuperacao-2",
-      "contentVersion": 103,
+      "contentVersion": 203,
       "title": "Contagem por casos: novo encontro 2",
       "libraryNamespace": "informach.missao-saber.acervo",
       "libraryKey": "missao-saber-acervo-arquiteto",
@@ -15453,12 +15453,12 @@
       ],
       "bnccNote": "Vínculos parciais sustentados pelas ações das etapas indicadas; não afirmam domínio nem cobertura integral da habilidade. Códigos de outros anos mantêm sua referência curricular e não definem dificuldade.",
       "contentNotes": [],
-      "reviewedContentSha256": "a8ce0df420e8cbc9d1074c163daff7e50f14e6c42eee140e8a845d688cab8f2b"
+      "reviewedContentSha256": "d8ffcaa2a68e9b8ef8862ba5ec5cfc62d264373983d0bc7d800d205709efd27e"
     },
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "contagem-inicial-1",
-      "contentVersion": 103,
+      "contentVersion": 203,
       "title": "Contar sem esquecer e sem repetir",
       "libraryNamespace": "informach.missao-saber.acervo",
       "libraryKey": "missao-saber-acervo-construtor",
@@ -15538,12 +15538,12 @@
       ],
       "bnccNote": "Vínculos parciais sustentados pelas etapas indicadas. A atividade não comprova cobertura integral nem domínio da habilidade; o ano do código não determina a dificuldade.",
       "contentNotes": [],
-      "reviewedContentSha256": "bb5e3f401156c3c19a4d12244995b41d5e279f9c09e75b3ce2b00c7b5c6d3af6"
+      "reviewedContentSha256": "fdd4ce8ea5e88fb47fff656b88e8683a79b8779194b5f1f86d8d538aa401c7ed"
     },
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "contagem-inicial-2",
-      "contentVersion": 103,
+      "contentVersion": 203,
       "title": "Grupos e sobras",
       "libraryNamespace": "informach.missao-saber.acervo",
       "libraryKey": "missao-saber-acervo-construtor",
@@ -15610,12 +15610,12 @@
       ],
       "bnccNote": "Vínculos parciais sustentados pelas etapas indicadas. A atividade não comprova cobertura integral nem domínio da habilidade; o ano do código não determina a dificuldade.",
       "contentNotes": [],
-      "reviewedContentSha256": "e11b7522d96fdc44654ad05423190c1124eacdb0696679d123fcb06e494f3f25"
+      "reviewedContentSha256": "de30fdf2fee4e779e048cf264d2f0eaf943d2845f92dec6b67fd75dcfa254b0a"
     },
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "contagem-inicial-3",
-      "contentVersion": 103,
+      "contentVersion": 203,
       "title": "De quantas maneiras?",
       "libraryNamespace": "informach.missao-saber.acervo",
       "libraryKey": "missao-saber-acervo-construtor",
@@ -15697,7 +15697,7 @@
       ],
       "bnccNote": "Vínculos parciais sustentados pelas etapas indicadas. A atividade não comprova cobertura integral nem domínio da habilidade; o ano do código não determina a dificuldade.",
       "contentNotes": [],
-      "reviewedContentSha256": "fea63a0422e869eec72fec3f66e543cff6d85798dcfb7fe3669721277fd66b18"
+      "reviewedContentSha256": "6faf0936346a663ede716d699d829d766be233027b5d69f9f6111c0d929b26a8"
     },
     {
       "sourceNamespace": "informach.missao-saber.acervo",
@@ -15798,7 +15798,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "contagem-inicial-5",
-      "contentVersion": 103,
+      "contentVersion": 203,
       "title": "Contar para decidir",
       "libraryNamespace": "informach.missao-saber.acervo",
       "libraryKey": "missao-saber-acervo-construtor",
@@ -15878,7 +15878,7 @@
       ],
       "bnccNote": "Vínculos parciais sustentados pelas etapas indicadas. A atividade não comprova cobertura integral nem domínio da habilidade; o ano do código não determina a dificuldade.",
       "contentNotes": [],
-      "reviewedContentSha256": "9bc5b456ba38318cb40ad03191f26e2128677d1b69eaf1e70b8ec3a885b581e7"
+      "reviewedContentSha256": "d7164d00aac272117534f27f2eeaf7cd2b034c176b03eb7cc5da4f48585eef8c"
     },
     {
       "sourceNamespace": "informach.missao-saber.acervo",
@@ -16203,7 +16203,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "contar-e-comparar-1",
-      "contentVersion": 103,
+      "contentVersion": 203,
       "title": "Quantos são?",
       "libraryNamespace": "informach.missao-saber.acervo",
       "libraryKey": "missao-saber-acervo-explorador",
@@ -16283,12 +16283,12 @@
       ],
       "bnccNote": "Vínculos parciais sustentados pelas etapas indicadas. A atividade não comprova cobertura integral nem domínio da habilidade; o ano do código não determina a dificuldade.",
       "contentNotes": [],
-      "reviewedContentSha256": "d98be63a08b887d980a52f69e6c9b3365134d4c6ecfb6c449017562d7e8c8c82"
+      "reviewedContentSha256": "e011d719fce901a0ae06fa8af0f49fe5032063d67bb351b3a01907c1eda6c279"
     },
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "contar-e-comparar-2",
-      "contentVersion": 103,
+      "contentVersion": 203,
       "title": "Mais ou menos?",
       "libraryNamespace": "informach.missao-saber.acervo",
       "libraryKey": "missao-saber-acervo-explorador",
@@ -16371,12 +16371,12 @@
       ],
       "bnccNote": "Vínculos parciais sustentados pelas etapas indicadas. A atividade não comprova cobertura integral nem domínio da habilidade; o ano do código não determina a dificuldade.",
       "contentNotes": [],
-      "reviewedContentSha256": "34ead250eef077c4e098ab57321954f36b91459ec50c4c1c0e105d0b404f6f73"
+      "reviewedContentSha256": "e77f9f815f8c72b531e5ba0f4fcaf8b0a19bc5938c9e97b690491316c0d7c58c"
     },
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "contar-e-comparar-3",
-      "contentVersion": 103,
+      "contentVersion": 203,
       "title": "Juntar e separar",
       "libraryNamespace": "informach.missao-saber.acervo",
       "libraryKey": "missao-saber-acervo-explorador",
@@ -16444,12 +16444,12 @@
       ],
       "bnccNote": "Vínculos parciais sustentados pelas etapas indicadas. A atividade não comprova cobertura integral nem domínio da habilidade; o ano do código não determina a dificuldade.",
       "contentNotes": [],
-      "reviewedContentSha256": "da14e1640ba645ce27b061499a2f84538a000b161d6ee8e9282a740958641ee6"
+      "reviewedContentSha256": "2e70dfc32f716f146d15d258f3a235a53571457298a2280e2e59da406f7ecd98"
     },
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "contar-e-comparar-4",
-      "contentVersion": 103,
+      "contentVersion": 203,
       "title": "Dobro, metade e grupos",
       "libraryNamespace": "informach.missao-saber.acervo",
       "libraryKey": "missao-saber-acervo-explorador",
@@ -16529,12 +16529,12 @@
       ],
       "bnccNote": "Vínculos parciais sustentados pelas etapas indicadas. A atividade não comprova cobertura integral nem domínio da habilidade; o ano do código não determina a dificuldade.",
       "contentNotes": [],
-      "reviewedContentSha256": "50ff7a0f453aefb5072113f0435c7c98e889f1d5e521553f31fbc32609a85581"
+      "reviewedContentSha256": "87e8d4b05d75a8df1150c75dc7da9371adc8e1c4dc81f4b58054b6bdf5322a62"
     },
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "contar-e-comparar-5",
-      "contentVersion": 103,
+      "contentVersion": 203,
       "title": "Pensar antes de contar",
       "libraryNamespace": "informach.missao-saber.acervo",
       "libraryKey": "missao-saber-acervo-explorador",
@@ -16616,12 +16616,12 @@
       "contentNotes": [
         "No item 6, a plausibilidade da idade da avó é uma estimativa contextual, não uma regra sobre famílias; substituir a generalização do feedback por explicação das alternativas apresentadas."
       ],
-      "reviewedContentSha256": "8efacdef2a56c01e6fe17854338ab9cd00322a8b9d1b82d2209199ded4aee8d6"
+      "reviewedContentSha256": "1229088b681f0b54953552c2810be16279080df89272a418aeac1ab571364bef"
     },
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "contar-e-comparar-recuperacao-1",
-      "contentVersion": 103,
+      "contentVersion": 203,
       "title": "Contar e comparar: novo encontro 1",
       "libraryNamespace": "informach.missao-saber.acervo",
       "libraryKey": "missao-saber-acervo-explorador",
@@ -16709,7 +16709,7 @@
       ],
       "bnccNote": "Vínculos parciais sustentados pelas etapas indicadas. A atividade não comprova cobertura integral nem domínio da habilidade; o ano do código não determina a dificuldade.",
       "contentNotes": [],
-      "reviewedContentSha256": "79cb4a6f81b10d9dd92cf609fff89688c8b47c6401073385d75c7c71c851218f"
+      "reviewedContentSha256": "a9340ef8f1dbb2226b38f58aaa266fc79f1ef194587b213131c0a300f1025165"
     },
     {
       "sourceNamespace": "informach.missao-saber.acervo",
@@ -18113,7 +18113,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "equacoes-1",
-      "contentVersion": 103,
+      "contentVersion": 203,
       "title": "Da frase à igualdade",
       "libraryNamespace": "informach.missao-saber.acervo",
       "libraryKey": "missao-saber-acervo-arquiteto",
@@ -18194,7 +18194,7 @@
       ],
       "bnccNote": "Vínculos parciais sustentados pelas ações das etapas indicadas; não afirmam domínio nem cobertura integral da habilidade. Códigos de outros anos mantêm sua referência curricular e não definem dificuldade.",
       "contentNotes": [],
-      "reviewedContentSha256": "d3c91934280bba8a900d06c58920bf4ecc58e341c7089bf8bb3400674e4e3316"
+      "reviewedContentSha256": "f80b6b6244ddbc6181a6c69b456e8fc1e854f62b7f61553ebf982579c0ad5d40"
     },
     {
       "sourceNamespace": "informach.missao-saber.acervo",
@@ -18271,7 +18271,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "equacoes-3",
-      "contentVersion": 103,
+      "contentVersion": 203,
       "title": "Problemas que viram equações",
       "libraryNamespace": "informach.missao-saber.acervo",
       "libraryKey": "missao-saber-acervo-arquiteto",
@@ -18339,7 +18339,7 @@
       ],
       "bnccNote": "Vínculos parciais sustentados pelas ações das etapas indicadas; não afirmam domínio nem cobertura integral da habilidade. Códigos de outros anos mantêm sua referência curricular e não definem dificuldade.",
       "contentNotes": [],
-      "reviewedContentSha256": "19dad44e0876ae180342f30a0fc98525e20ab0e9c414472fc09d47a959c13cdc"
+      "reviewedContentSha256": "9bd8c8eea745f3a5d97de8a61b166fee1b1bb8e31d85129daa759d67971ac39e"
     },
     {
       "sourceNamespace": "informach.missao-saber.acervo",
@@ -21386,7 +21386,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "formas-e-posicoes-3",
-      "contentVersion": 103,
+      "contentVersion": 203,
       "title": "Direita, esquerda e entre",
       "libraryNamespace": "informach.missao-saber.acervo",
       "libraryKey": "missao-saber-acervo-explorador",
@@ -21466,7 +21466,7 @@
       ],
       "bnccNote": "Vínculos parciais sustentados pelas etapas indicadas. A atividade não comprova cobertura integral nem domínio da habilidade; o ano do código não determina a dificuldade.",
       "contentNotes": [],
-      "reviewedContentSha256": "ac70f59be6e1520c59f26ccdd18da5e5d56dc62e470bf8543cbf35e7151decbb"
+      "reviewedContentSha256": "2f4241cb67b55a7f682bf06c564c6b0fdb8c0865c5734b84e53b611fad18e878"
     },
     {
       "sourceNamespace": "informach.missao-saber.acervo",
@@ -21746,7 +21746,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "formas-e-posicoes-recuperacao-2",
-      "contentVersion": 103,
+      "contentVersion": 203,
       "title": "Formas e posições: novo encontro 2",
       "libraryNamespace": "informach.missao-saber.acervo",
       "libraryKey": "missao-saber-acervo-explorador",
@@ -21834,7 +21834,7 @@
       ],
       "bnccNote": "Vínculos parciais sustentados pelas etapas indicadas. A atividade não comprova cobertura integral nem domínio da habilidade; o ano do código não determina a dificuldade.",
       "contentNotes": [],
-      "reviewedContentSha256": "0771e915dcf910fdb2bf0be07cb346fdd6fb687d9ad20da64db8b99130efb306"
+      "reviewedContentSha256": "49c9b3ea617102b0cbaf5fe9a965f2ade7ed5add5d7f383a3360b92e6a96c55c"
     },
     {
       "sourceNamespace": "informach.missao-saber.acervo",
@@ -30966,7 +30966,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "investimentos-2",
-      "contentVersion": 103,
+      "contentVersion": 203,
       "title": "Tempo e rendimento",
       "libraryNamespace": "informach.missao-saber.acervo",
       "libraryKey": "missao-saber-acervo-arquiteto",
@@ -31049,7 +31049,7 @@
       "contentNotes": [
         "Na etapa 8, a diferença superior à soma dos aportes exige taxa positiva e demais condições equivalentes; a frase uma mesma taxa não explicita positividade."
       ],
-      "reviewedContentSha256": "a75058b1df957b478e5c7553ae4750793e9cde5c2cd0e678b2d6957619d4993d"
+      "reviewedContentSha256": "2335204c10f44b15bc3efd0182bf6a899e375d2a90cc22482566fb6930dd71e0"
     },
     {
       "sourceNamespace": "informach.missao-saber.acervo",
@@ -32096,7 +32096,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "logica-1",
-      "contentVersion": 103,
+      "contentVersion": 203,
       "title": "O que as pistas permitem concluir",
       "libraryNamespace": "informach.missao-saber.acervo",
       "libraryKey": "missao-saber-acervo-inventor",
@@ -32169,7 +32169,7 @@
       ],
       "bnccNote": "Vínculos parciais sustentados pelas etapas indicadas. A atividade não comprova cobertura integral nem domínio da habilidade; o ano do código não determina a dificuldade. Os vínculos de Computação cobrem operações sobre sentenças ou negação; implicação, quantificadores e prova por contraexemplo podem ampliar esse recorte. Não há declaração de programação ou uso de algoritmos só por responder à atividade.",
       "contentNotes": [],
-      "reviewedContentSha256": "ba5fac76ba5b3e5d7e85d6338c8dd6437f66082899ca1acf0bd711d3b85a0888"
+      "reviewedContentSha256": "3da631aad471e92454e4ddf5e6143a009a69ec11ae9100386f694420f59e7a5e"
     },
     {
       "sourceNamespace": "informach.missao-saber.acervo",
@@ -32267,7 +32267,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "logica-3",
-      "contentVersion": 103,
+      "contentVersion": 203,
       "title": "Pistas e conclusões",
       "libraryNamespace": "informach.missao-saber.acervo",
       "libraryKey": "missao-saber-acervo-inventor",
@@ -32340,12 +32340,12 @@
       ],
       "bnccNote": "Vínculos parciais sustentados pelas etapas indicadas. A atividade não comprova cobertura integral nem domínio da habilidade; o ano do código não determina a dificuldade. Os vínculos de Computação cobrem operações sobre sentenças ou negação; implicação, quantificadores e prova por contraexemplo podem ampliar esse recorte. Não há declaração de programação ou uso de algoritmos só por responder à atividade.",
       "contentNotes": [],
-      "reviewedContentSha256": "2c6ce61b7c32072d73f2119fb3b00db0308f9126ec089d2d02d968435a0ceca2"
+      "reviewedContentSha256": "b71c40c8b9917c8a1f00d56032f8c091ee2de5e08c4ff5399559c7f27205aa5e"
     },
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "logica-4",
-      "contentVersion": 103,
+      "contentVersion": 203,
       "title": "Condições sem inversão",
       "libraryNamespace": "informach.missao-saber.acervo",
       "libraryKey": "missao-saber-acervo-inventor",
@@ -32418,12 +32418,12 @@
       ],
       "bnccNote": "Vínculos parciais sustentados pelas etapas indicadas. A atividade não comprova cobertura integral nem domínio da habilidade; o ano do código não determina a dificuldade. Os vínculos de Computação cobrem operações sobre sentenças ou negação; implicação, quantificadores e prova por contraexemplo podem ampliar esse recorte. Não há declaração de programação ou uso de algoritmos só por responder à atividade.",
       "contentNotes": [],
-      "reviewedContentSha256": "5e244a3f691d822ec2768ffb2aa8476a91d1f8e03ca536be5873798a16f51930"
+      "reviewedContentSha256": "c87b73920dba9185897e218f6a7d5f37d306cc5959685e9642a44ec713a561cf"
     },
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "logica-5",
-      "contentVersion": 103,
+      "contentVersion": 203,
       "title": "Argumentos e contraexemplos",
       "libraryNamespace": "informach.missao-saber.acervo",
       "libraryKey": "missao-saber-acervo-inventor",
@@ -32496,7 +32496,7 @@
       ],
       "bnccNote": "Vínculos parciais sustentados pelas etapas indicadas. A atividade não comprova cobertura integral nem domínio da habilidade; o ano do código não determina a dificuldade. Os vínculos de Computação cobrem operações sobre sentenças ou negação; implicação, quantificadores e prova por contraexemplo podem ampliar esse recorte. Não há declaração de programação ou uso de algoritmos só por responder à atividade.",
       "contentNotes": [],
-      "reviewedContentSha256": "9ec9f6e41256ffc9d494b0e72a56a4a992e9f4b61f77fcf1f5ee8a801a05e7fb"
+      "reviewedContentSha256": "53e92eb3fb07cb652f0dab4c9bdc4a8a5db3a442cd5e589cda5dd31772196f82"
     },
     {
       "sourceNamespace": "informach.missao-saber.acervo",
@@ -32701,7 +32701,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "logica-em-3",
-      "contentVersion": 103,
+      "contentVersion": 203,
       "title": "Quem diz a verdade?",
       "libraryNamespace": "informach.missao-saber.acervo",
       "libraryKey": "missao-saber-acervo-visionario",
@@ -32786,12 +32786,12 @@
       "contentNotes": [
         "Uma hipótese descartada não reduz necessariamente as possibilidades pela metade, como sugere o retorno da etapa 9; o número de estados eliminados depende das restrições."
       ],
-      "reviewedContentSha256": "339590536a14081a5023dbd52bff898a7738596f8046db36b698262456eab54b"
+      "reviewedContentSha256": "f3396497c5096cfcf98df643f1476141a80341454fd439fa2815e26565ba351c"
     },
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "logica-em-4",
-      "contentVersion": 103,
+      "contentVersion": 203,
       "title": "Deduzir em etapas",
       "libraryNamespace": "informach.missao-saber.acervo",
       "libraryKey": "missao-saber-acervo-visionario",
@@ -32887,7 +32887,7 @@
       ],
       "bnccNote": "Vínculos parciais sustentados pelas ações das etapas indicadas; não afirmam domínio nem cobertura integral da habilidade. Códigos de outros anos mantêm sua referência curricular e não definem dificuldade.",
       "contentNotes": [],
-      "reviewedContentSha256": "4087f4a4c75186fd77130d5ef7bdd20ea1be5eed11f8083c02d7527f9d19b27e"
+      "reviewedContentSha256": "563b0e372eb6703fae119c82603efc5e35c040e415e5505e5372a384d2fa1cb3"
     },
     {
       "sourceNamespace": "informach.missao-saber.acervo",
@@ -33123,7 +33123,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "logica-n2-1",
-      "contentVersion": 103,
+      "contentVersion": 203,
       "title": "Verdade, mentira e contradição",
       "libraryNamespace": "informach.missao-saber.acervo",
       "libraryKey": "missao-saber-acervo-arquiteto",
@@ -33189,12 +33189,12 @@
       ],
       "bnccNote": "Vínculos parciais sustentados pelas ações das etapas indicadas; não afirmam domínio nem cobertura integral da habilidade. Códigos de outros anos mantêm sua referência curricular e não definem dificuldade.",
       "contentNotes": [],
-      "reviewedContentSha256": "4284ca7c277444b560b10958ee411aa7b135194bee94a110df0944c5876ed82b"
+      "reviewedContentSha256": "3134fef6bcb87ab661845938e3058def417af819afed5965b9b121435bbb18d7"
     },
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "logica-n2-2",
-      "contentVersion": 103,
+      "contentVersion": 203,
       "title": "Tabelas de possibilidades",
       "libraryNamespace": "informach.missao-saber.acervo",
       "libraryKey": "missao-saber-acervo-arquiteto",
@@ -33273,12 +33273,12 @@
       ],
       "bnccNote": "Vínculos parciais sustentados pelas ações das etapas indicadas; não afirmam domínio nem cobertura integral da habilidade. Códigos de outros anos mantêm sua referência curricular e não definem dificuldade.",
       "contentNotes": [],
-      "reviewedContentSha256": "f8a13ee6741dc1f4c2deccb4792cac49c0e1613281b2c6ad791d3e3107369de6"
+      "reviewedContentSha256": "c39d7472bca0b2358c05767cc23e952fb872797db71af7e90475a1b845068251"
     },
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "logica-n2-3",
-      "contentVersion": 103,
+      "contentVersion": 203,
       "title": "Dedução em cadeia",
       "libraryNamespace": "informach.missao-saber.acervo",
       "libraryKey": "missao-saber-acervo-arquiteto",
@@ -33359,7 +33359,7 @@
       "contentNotes": [
         "Implicação, quantificadores e prova universal aprofundam o currículo; EF15CO03 cobre as operações lógicas efetivamente mobilizadas, sem equivalência integral a toda a dedução formal."
       ],
-      "reviewedContentSha256": "3fc01b42952878479d1fe05197953ca68a3e2f9f0e1ed59e70920b1edb299803"
+      "reviewedContentSha256": "6de9cacf242f142379276efd465c6f5863b9eeeb521fd68ed5b071b5be531322"
     },
     {
       "sourceNamespace": "informach.missao-saber.acervo",
@@ -33450,7 +33450,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "logica-n2-5",
-      "contentVersion": 103,
+      "contentVersion": 203,
       "title": "Lógica para argumentar",
       "libraryNamespace": "informach.missao-saber.acervo",
       "libraryKey": "missao-saber-acervo-arquiteto",
@@ -33538,12 +33538,12 @@
       ],
       "bnccNote": "Vínculos parciais sustentados pelas ações das etapas indicadas; não afirmam domínio nem cobertura integral da habilidade. Códigos de outros anos mantêm sua referência curricular e não definem dificuldade.",
       "contentNotes": [],
-      "reviewedContentSha256": "9db9e099ab53b42fa09ed5d74121446f32380dcb07aab18b4db623cb54adb4c8"
+      "reviewedContentSha256": "be7c8faa3a30ec9979871531b835cc347e7b286e8c19d8885227beb63e30738e"
     },
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "logica-n2-recuperacao-1",
-      "contentVersion": 103,
+      "contentVersion": 203,
       "title": "Lógica e dedução: novo encontro 1",
       "libraryNamespace": "informach.missao-saber.acervo",
       "libraryKey": "missao-saber-acervo-arquiteto",
@@ -33605,7 +33605,7 @@
       ],
       "bnccNote": "Vínculos parciais sustentados pelas ações das etapas indicadas; não afirmam domínio nem cobertura integral da habilidade. Códigos de outros anos mantêm sua referência curricular e não definem dificuldade.",
       "contentNotes": [],
-      "reviewedContentSha256": "ea619b9a05493dcfc5fb5c09819a3ff2fea1f2515f8767cfc49fd6829a8ee5b1"
+      "reviewedContentSha256": "0b4768abe2303a554b0ca9c610d6ad7dded7f1be04a1e4184d69be8e19871351"
     },
     {
       "sourceNamespace": "informach.missao-saber.acervo",
@@ -33755,7 +33755,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "logica-recuperacao-2",
-      "contentVersion": 103,
+      "contentVersion": 203,
       "title": "Lógica e argumentos: novo encontro 2",
       "libraryNamespace": "informach.missao-saber.acervo",
       "libraryKey": "missao-saber-acervo-inventor",
@@ -33828,7 +33828,7 @@
       ],
       "bnccNote": "Vínculos parciais sustentados pelas etapas indicadas. A atividade não comprova cobertura integral nem domínio da habilidade; o ano do código não determina a dificuldade. Os vínculos de Computação cobrem operações sobre sentenças ou negação; implicação, quantificadores e prova por contraexemplo podem ampliar esse recorte. Não há declaração de programação ou uso de algoritmos só por responder à atividade.",
       "contentNotes": [],
-      "reviewedContentSha256": "e5d07716853d45dfc6562025c5323ce341f0a04dba202b85041cdf68a4fc4a93"
+      "reviewedContentSha256": "b854099acbe7fd7e43a74fc843bcbb5368c33bfa24573b835eecd69282d04b25"
     },
     {
       "sourceNamespace": "informach.missao-saber.acervo",
@@ -34401,7 +34401,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "medir-e-comparar-1",
-      "contentVersion": 103,
+      "contentVersion": 203,
       "title": "Maior, menor, mais comprido",
       "libraryNamespace": "informach.missao-saber.acervo",
       "libraryKey": "missao-saber-acervo-explorador",
@@ -34496,7 +34496,7 @@
       ],
       "bnccNote": "Vínculos parciais sustentados pelas etapas indicadas. A atividade não comprova cobertura integral nem domínio da habilidade; o ano do código não determina a dificuldade.",
       "contentNotes": [],
-      "reviewedContentSha256": "cbd50bc75749bed945a815ae54f813d78c52cdbe001c03fa305a1005c528d000"
+      "reviewedContentSha256": "e1beda37290fd7e2ccc798767c1216643f5e8a07997136fd734f25a3eb1e918c"
     },
     {
       "sourceNamespace": "informach.missao-saber.acervo",
@@ -34601,7 +34601,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "medir-e-comparar-3",
-      "contentVersion": 203,
+      "contentVersion": 303,
       "title": "Horas e dias",
       "libraryNamespace": "informach.missao-saber.acervo",
       "libraryKey": "missao-saber-acervo-explorador",
@@ -34699,12 +34699,12 @@
       ],
       "bnccNote": "Vínculos parciais sustentados pelas etapas indicadas. A atividade não comprova cobertura integral nem domínio da habilidade; o ano do código não determina a dificuldade.",
       "contentNotes": [],
-      "reviewedContentSha256": "70725cd8c55eee961710cf27a8fcf59971eb3e8fac2df74febcf956bdaae4bc2"
+      "reviewedContentSha256": "d7cec827fe00fc36b0df94a61343b73f97bfef162e3e41afca2a2ebb04c79548"
     },
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "medir-e-comparar-4",
-      "contentVersion": 103,
+      "contentVersion": 203,
       "title": "Dinheiro de brincadeira",
       "libraryNamespace": "informach.missao-saber.acervo",
       "libraryKey": "missao-saber-acervo-explorador",
@@ -34784,7 +34784,7 @@
       ],
       "bnccNote": "Vínculos parciais sustentados pelas etapas indicadas. A atividade não comprova cobertura integral nem domínio da habilidade; o ano do código não determina a dificuldade.",
       "contentNotes": [],
-      "reviewedContentSha256": "4bda5e98deb857b2b858518e29d20085b760c64daadad5cfe1774900d2b5858d"
+      "reviewedContentSha256": "260fcb95d25b06222709f16c5e07d709c296a1d287751bc9038dc20b71876062"
     },
     {
       "sourceNamespace": "informach.missao-saber.acervo",
@@ -34983,7 +34983,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "medir-e-comparar-recuperacao-2",
-      "contentVersion": 103,
+      "contentVersion": 203,
       "title": "Medir e comparar: novo encontro 2",
       "libraryNamespace": "informach.missao-saber.acervo",
       "libraryKey": "missao-saber-acervo-explorador",
@@ -35071,7 +35071,7 @@
       ],
       "bnccNote": "Vínculos parciais sustentados pelas etapas indicadas. A atividade não comprova cobertura integral nem domínio da habilidade; o ano do código não determina a dificuldade.",
       "contentNotes": [],
-      "reviewedContentSha256": "41f930fe1c26c95529a787a451ed436a9f111ddc51690fc4c6f7028a1d9132d3"
+      "reviewedContentSha256": "2416841e881012fcbfee25268008e8a28d7f98c34ab018be0532ec21e6e1aa6f"
     },
     {
       "sourceNamespace": "informach.missao-saber.acervo",
@@ -36855,7 +36855,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "orientacao-espacial-1",
-      "contentVersion": 103,
+      "contentVersion": 203,
       "title": "Onde está?",
       "libraryNamespace": "informach.missao-saber.acervo",
       "libraryKey": "missao-saber-acervo-construtor",
@@ -36938,7 +36938,7 @@
       ],
       "bnccNote": "Vínculos parciais sustentados pelas etapas indicadas. A atividade não comprova cobertura integral nem domínio da habilidade; o ano do código não determina a dificuldade.",
       "contentNotes": [],
-      "reviewedContentSha256": "e8fc6baf4e1770428056a09dbe59dc8ee20e314b3b84934de41ee8d3535245fc"
+      "reviewedContentSha256": "15693075a9fbfc13d95d5e04f6264ecbd85ec18edcf1240d82d114eba5a77857"
     },
     {
       "sourceNamespace": "informach.missao-saber.acervo",
@@ -37222,7 +37222,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "orientacao-espacial-5",
-      "contentVersion": 103,
+      "contentVersion": 203,
       "title": "Mapas e instruções",
       "libraryNamespace": "informach.missao-saber.acervo",
       "libraryKey": "missao-saber-acervo-construtor",
@@ -37304,7 +37304,7 @@
       ],
       "bnccNote": "Vínculos parciais sustentados pelas etapas indicadas. A atividade não comprova cobertura integral nem domínio da habilidade; o ano do código não determina a dificuldade.",
       "contentNotes": [],
-      "reviewedContentSha256": "40c18fc3638007f3b67fc2ef40244ce83f0d235912a3f9c38d49467ec350eb3c"
+      "reviewedContentSha256": "7d8398ec5a1bb26299f5c82c0a132c001d9903c1cda0e6ff3e67ec656cf353da"
     },
     {
       "sourceNamespace": "informach.missao-saber.acervo",
@@ -37390,7 +37390,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "orientacao-espacial-recuperacao-2",
-      "contentVersion": 103,
+      "contentVersion": 203,
       "title": "Localizar e mover: novo encontro 2",
       "libraryNamespace": "informach.missao-saber.acervo",
       "libraryKey": "missao-saber-acervo-construtor",
@@ -37466,7 +37466,7 @@
       ],
       "bnccNote": "Vínculos parciais sustentados pelas etapas indicadas. A atividade não comprova cobertura integral nem domínio da habilidade; o ano do código não determina a dificuldade.",
       "contentNotes": [],
-      "reviewedContentSha256": "36e08463d0ce3a751b11c27fba7f4d0d147d9574841f7b9f2e165cdc96efb893"
+      "reviewedContentSha256": "04e76def4422245118ef0cc3c10ef037e8e091946a0a663c7792f139d744b343"
     },
     {
       "sourceNamespace": "informach.missao-saber.acervo",
@@ -42920,7 +42920,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "probabilidade-em-2",
-      "contentVersion": 103,
+      "contentVersion": 203,
       "title": "Contar para calcular",
       "libraryNamespace": "informach.missao-saber.acervo",
       "libraryKey": "missao-saber-acervo-visionario",
@@ -43000,7 +43000,7 @@
       ],
       "bnccNote": "Vínculos parciais sustentados pelas ações das etapas indicadas; não afirmam domínio nem cobertura integral da habilidade. Códigos de outros anos mantêm sua referência curricular e não definem dificuldade.",
       "contentNotes": [],
-      "reviewedContentSha256": "c2038efb3b898aa6ac8f5a310177f7c8b8a237a5126d763cd1059a5a4c566a57"
+      "reviewedContentSha256": "aa7837791c576aa35063caec84aa66097a925deae860cdfe042a7c080d2b2e2a"
     },
     {
       "sourceNamespace": "informach.missao-saber.acervo",
@@ -43647,7 +43647,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "problemas-com-desenho-1",
-      "contentVersion": 103,
+      "contentVersion": 203,
       "title": "Desenhar para entender",
       "libraryNamespace": "informach.missao-saber.acervo",
       "libraryKey": "missao-saber-acervo-explorador",
@@ -43729,7 +43729,7 @@
       ],
       "bnccNote": "Vínculos parciais sustentados pelas etapas indicadas. A atividade não comprova cobertura integral nem domínio da habilidade; o ano do código não determina a dificuldade.",
       "contentNotes": [],
-      "reviewedContentSha256": "5a5388a53636c7c662e6932707c3ff2ad3e9f3b6de2a28d843af17277d140a5e"
+      "reviewedContentSha256": "5fa3230938095184dc529267671f2b9ac5fb5db873fd98b1addc1d5b6b9a9ac9"
     },
     {
       "sourceNamespace": "informach.missao-saber.acervo",
@@ -43806,7 +43806,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "problemas-com-desenho-3",
-      "contentVersion": 103,
+      "contentVersion": 203,
       "title": "Quem é maior? Quem vem antes?",
       "libraryNamespace": "informach.missao-saber.acervo",
       "libraryKey": "missao-saber-acervo-explorador",
@@ -43898,7 +43898,7 @@
       ],
       "bnccNote": "Vínculos parciais sustentados pelas etapas indicadas. A atividade não comprova cobertura integral nem domínio da habilidade; o ano do código não determina a dificuldade.",
       "contentNotes": [],
-      "reviewedContentSha256": "ec21723cc068dbda3977983bdafa36b834f95f907c31b3245637b42ec50fd323"
+      "reviewedContentSha256": "a022e6df8abdc3c66f0298792fede398c43ca17720f278ed1c74512825a08a3a"
     },
     {
       "sourceNamespace": "informach.missao-saber.acervo",
@@ -44015,7 +44015,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "problemas-com-desenho-5",
-      "contentVersion": 103,
+      "contentVersion": 203,
       "title": "Explicar a resposta",
       "libraryNamespace": "informach.missao-saber.acervo",
       "libraryKey": "missao-saber-acervo-explorador",
@@ -44100,12 +44100,12 @@
       ],
       "bnccNote": "Vínculos parciais sustentados pelas etapas indicadas. A atividade não comprova cobertura integral nem domínio da habilidade; o ano do código não determina a dificuldade.",
       "contentNotes": [],
-      "reviewedContentSha256": "2177cb1f02db7fea00b1feab4c4dae8e88ba4ea0e5ee654afb76b63fd72c2b29"
+      "reviewedContentSha256": "733ac3725b1758cc39d768fd00ea222ab8bb323353929b4bcee0475fedbd30d3"
     },
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "problemas-com-desenho-recuperacao-1",
-      "contentVersion": 103,
+      "contentVersion": 203,
       "title": "Resolver com desenho: novo encontro 1",
       "libraryNamespace": "informach.missao-saber.acervo",
       "libraryKey": "missao-saber-acervo-explorador",
@@ -44193,12 +44193,12 @@
       ],
       "bnccNote": "Vínculos parciais sustentados pelas etapas indicadas. A atividade não comprova cobertura integral nem domínio da habilidade; o ano do código não determina a dificuldade.",
       "contentNotes": [],
-      "reviewedContentSha256": "770fe452fc9dce211ed87e43b1edb12cbfe053fd30208cdc1c2e7928986749a2"
+      "reviewedContentSha256": "0c9b49fb795b563d43c4f4ef09548fc33ec2301a78db208baf3b83a155a5bd63"
     },
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "problemas-com-desenho-recuperacao-2",
-      "contentVersion": 103,
+      "contentVersion": 203,
       "title": "Resolver com desenho: novo encontro 2",
       "libraryNamespace": "informach.missao-saber.acervo",
       "libraryKey": "missao-saber-acervo-explorador",
@@ -44286,7 +44286,7 @@
       ],
       "bnccNote": "Vínculos parciais sustentados pelas etapas indicadas. A atividade não comprova cobertura integral nem domínio da habilidade; o ano do código não determina a dificuldade.",
       "contentNotes": [],
-      "reviewedContentSha256": "33f9d3f6417732e34efaeff4f8140c16510ef4f1ff67f8b6d7faa85141fd8c44"
+      "reviewedContentSha256": "67decc444b430e70ae0e42c0bfdc90bc4cee5b7ed13fef80a25943bcaf98ca89"
     },
     {
       "sourceNamespace": "informach.missao-saber.acervo",
@@ -47044,7 +47044,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "restos-4",
-      "contentVersion": 103,
+      "contentVersion": 203,
       "title": "Problemas que só o resto resolve",
       "libraryNamespace": "informach.missao-saber.acervo",
       "libraryKey": "missao-saber-acervo-arquiteto",
@@ -47126,7 +47126,7 @@
       ],
       "bnccNote": "Vínculos parciais sustentados pelas ações das etapas indicadas; não afirmam domínio nem cobertura integral da habilidade. Códigos de outros anos mantêm sua referência curricular e não definem dificuldade.",
       "contentNotes": [],
-      "reviewedContentSha256": "a2ec6241a25d025c020e4d0a1e0deceb944ee37be72d5dc9fa3a0a88ea62a88a"
+      "reviewedContentSha256": "da501cc035dc756eb063e7c2dd85031f17c583a375b3ce292e4ae0ca78664822"
     },
     {
       "sourceNamespace": "informach.missao-saber.acervo",
@@ -48043,7 +48043,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "sequencias-iniciais-2",
-      "contentVersion": 103,
+      "contentVersion": 203,
       "title": "De 2 em 2, de 5 em 5",
       "libraryNamespace": "informach.missao-saber.acervo",
       "libraryKey": "missao-saber-acervo-explorador",
@@ -48123,7 +48123,7 @@
       ],
       "bnccNote": "Vínculos parciais sustentados pelas etapas indicadas. A atividade não comprova cobertura integral nem domínio da habilidade; o ano do código não determina a dificuldade.",
       "contentNotes": [],
-      "reviewedContentSha256": "db51b09cfb49120665b27671b336a750d6a9f9feacb53b28b9d6c0c0b600d495"
+      "reviewedContentSha256": "721d251fbc8b9eca1335a7ab7c737d8ddab77f8c6a0e9604b79dc9486279abc5"
     },
     {
       "sourceNamespace": "informach.missao-saber.acervo",
@@ -49247,7 +49247,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "tabelas-2",
-      "contentVersion": 103,
+      "contentVersion": 203,
       "title": "Totais e diferenças",
       "libraryNamespace": "informach.missao-saber.acervo",
       "libraryKey": "missao-saber-acervo-construtor",
@@ -49314,7 +49314,7 @@
       ],
       "bnccNote": "Vínculos parciais sustentados pelas etapas indicadas. A atividade não comprova cobertura integral nem domínio da habilidade; o ano do código não determina a dificuldade.",
       "contentNotes": [],
-      "reviewedContentSha256": "5faf0d8b8de662732443415800af541da5b08394ee2cfb223350cb141e72b094"
+      "reviewedContentSha256": "e8b417a2e4ff478190cdc55fa0727b736cc679b58c25d2dab062609a092f242c"
     },
     {
       "sourceNamespace": "informach.missao-saber.acervo",
@@ -49408,7 +49408,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "tabelas-4",
-      "contentVersion": 103,
+      "contentVersion": 203,
       "title": "Completar a tabela",
       "libraryNamespace": "informach.missao-saber.acervo",
       "libraryKey": "missao-saber-acervo-construtor",
@@ -49489,12 +49489,12 @@
       ],
       "bnccNote": "Vínculos parciais sustentados pelas etapas indicadas. A atividade não comprova cobertura integral nem domínio da habilidade; o ano do código não determina a dificuldade.",
       "contentNotes": [],
-      "reviewedContentSha256": "aadd3ba808d51c1250ccecfa57305bccebae5fe2ecaaf80544b6a2c1ab242b56"
+      "reviewedContentSha256": "f50ce4f76bfbb5b05bd2d41021c04fb8a949dc2e9b2005a44622d1064f17412c"
     },
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "tabelas-5",
-      "contentVersion": 103,
+      "contentVersion": 203,
       "title": "Perguntas para a tabela",
       "libraryNamespace": "informach.missao-saber.acervo",
       "libraryKey": "missao-saber-acervo-construtor",
@@ -49561,7 +49561,7 @@
       ],
       "bnccNote": "Vínculos parciais sustentados pelas etapas indicadas. A atividade não comprova cobertura integral nem domínio da habilidade; o ano do código não determina a dificuldade.",
       "contentNotes": [],
-      "reviewedContentSha256": "1c078bbcc6d129f4134826cb92eadd290b47dafa164a42cfff0bc873d6fd1ead"
+      "reviewedContentSha256": "4d9c24972d322c6d1e5931147992bd8fe913f26e266fac44bf04385e4b6c6afc"
     },
     {
       "sourceNamespace": "informach.missao-saber.acervo",
@@ -49700,7 +49700,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "tempo-e-medidas-1",
-      "contentVersion": 103,
+      "contentVersion": 203,
       "title": "Horas e minutos",
       "libraryNamespace": "informach.missao-saber.acervo",
       "libraryKey": "missao-saber-acervo-construtor",
@@ -49767,12 +49767,12 @@
       ],
       "bnccNote": "Vínculos parciais sustentados pelas etapas indicadas. A atividade não comprova cobertura integral nem domínio da habilidade; o ano do código não determina a dificuldade.",
       "contentNotes": [],
-      "reviewedContentSha256": "d3093356f8f9a905ea4cb05d9f47b2ca75012cb8cce84c8d734f7ddbbccd2208"
+      "reviewedContentSha256": "27ffdc51c2b9fd4976ebe6365c88696fcd69426811439f90b030254eb7f574b7"
     },
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "tempo-e-medidas-2",
-      "contentVersion": 103,
+      "contentVersion": 203,
       "title": "Dias, semanas e meses",
       "libraryNamespace": "informach.missao-saber.acervo",
       "libraryKey": "missao-saber-acervo-construtor",
@@ -49853,7 +49853,7 @@
       ],
       "bnccNote": "Vínculos parciais sustentados pelas etapas indicadas. A atividade não comprova cobertura integral nem domínio da habilidade; o ano do código não determina a dificuldade.",
       "contentNotes": [],
-      "reviewedContentSha256": "10cdd09d004fe91474bc41faf5a69af39ad8feb9f5ee7201d715444220fd2420"
+      "reviewedContentSha256": "e517ebe200b2b215f0d2e15b55c13833cde5c63b436c2d554f533e0999a34106"
     },
     {
       "sourceNamespace": "informach.missao-saber.acervo",
@@ -50018,7 +50018,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "tempo-e-medidas-5",
-      "contentVersion": 103,
+      "contentVersion": 203,
       "title": "Medir para resolver",
       "libraryNamespace": "informach.missao-saber.acervo",
       "libraryKey": "missao-saber-acervo-construtor",
@@ -50112,7 +50112,7 @@
       ],
       "bnccNote": "Vínculos parciais sustentados pelas etapas indicadas. A atividade não comprova cobertura integral nem domínio da habilidade; o ano do código não determina a dificuldade.",
       "contentNotes": [],
-      "reviewedContentSha256": "4410b94436e7180a1ad0b6c147dca3d78ab913070444c92dd6fed5cbfe7fe389"
+      "reviewedContentSha256": "b1e73e50fb550b5e18c3fcda22b5b30e160b1c8799fe287241303ba06dc22674"
     },
     {
       "sourceNamespace": "informach.missao-saber.acervo",
