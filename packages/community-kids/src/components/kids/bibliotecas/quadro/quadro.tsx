@@ -1,6 +1,13 @@
 'use client'
 
-import { type ComponentProps, type RefObject, useCallback, useRef, useState } from 'react'
+import {
+  type ComponentProps,
+  type RefObject,
+  useCallback,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from 'react'
 import { cn } from '@/lib/cn'
 import { BibliotecaComMapa } from '../biblioteca-com-mapa'
 import { type ContaDoJogo, type JanelaDoMapa, lerRecado, type RecadoAoJogo } from './contrato'
@@ -17,9 +24,23 @@ export function useQuadro() {
   const [terminou, setTerminou] = useState(false)
   const anterior = useRef<ContaDoJogo | null>(null)
 
+  // Antes da troca de tela o quadro ainda está escondido. O teclado só chega à
+  // janela do jogo depois que o React exibe o quadro e deixa o mapa inerte.
+  const origem = useRef<HTMLElement | null>(null)
+  useLayoutEffect(() => {
+    if (tela !== 'mapa') {
+      quadro.current?.focus({ preventScroll: true })
+    } else if (origem.current) {
+      origem.current.focus({ preventScroll: true })
+      origem.current = null
+    }
+  }, [tela])
+
   const pedir = useCallback((recado: RecadoAoJogo) => {
+    if (recado.type === 'janela' && document.activeElement instanceof HTMLElement) {
+      origem.current = document.activeElement
+    }
     porta.current?.postMessage(recado)
-    quadro.current?.focus()
   }, [])
   /** A porta do jogo que acabou de abrir, ou `null` quando ele sai. */
   const ligar = useCallback((nova: MessagePort | null) => {

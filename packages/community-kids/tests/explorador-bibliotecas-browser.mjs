@@ -209,6 +209,13 @@ await runKidsComponentBrowser(
       assert.equal(await alternativas.count(), 4)
       await alternativas.nth(2).click()
       await conferirLargura(`questao/${largura}`)
+      const pe = page.locator('.kz-pe-do-jogo')
+      const visivel = await pe.evaluate((el) => {
+        const { top, bottom } = el.getBoundingClientRect()
+        const barra = document.querySelector('[data-barra]').getBoundingClientRect()
+        return top >= 0 && bottom <= (barra.height ? barra.top : innerHeight) + 1
+      })
+      assert.ok(visivel, `questão/${largura}: pé da prova fora da área útil`)
       await foto('simulado-questao', largura)
       await abrir('tela=entregue', largura, altura)
       await page.getByRole('heading', { name: 'Vale treinar' }).waitFor()

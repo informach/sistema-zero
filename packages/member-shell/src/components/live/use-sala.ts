@@ -35,7 +35,8 @@ export function useAlturaDaBarra(bar: RefObject<HTMLElement | null>) {
       )
     publish()
     const observer = new ResizeObserver(publish)
-    observer.observe(element)
+    // A rotação pode alterar apenas o preenchimento, sem mudar o conteúdo.
+    observer.observe(element, { box: 'border-box' })
     return () => {
       observer.disconnect()
       root.style.removeProperty('--sz-live-bar-height')

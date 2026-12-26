@@ -37,6 +37,7 @@ import {
   resposta,
 } from '../support/convivio'
 import { conversa, mensagem, PARTE_DA_AULA, pedidoGuardado, recado } from '../support/recados'
+import { PaginaComMenu } from './pagina-com-menu'
 
 /**
  * O Mural, os Recados e a ajuda nas sete faixas, o Clube do Explorador em diante e a Comunidade do Construtor
@@ -522,14 +523,21 @@ if (!root) throw Error('Missing visual qualification root')
 // A faixa na raiz, como o menu faz no app: o CSS comum das faixas depende dela.
 document.documentElement.dataset.szFaixaPlataforma = faixa
 
+function caminhoDaPagina(tela: string) {
+  if (tela.startsWith('clube')) return '/clube-dos-criadores'
+  if (tela === 'comunidade' || tela === 'turma') return '/comunidade'
+  if (tela.startsWith('recado')) return '/recados'
+  if (tela.startsWith('ajuda') || tela.startsWith('explicacao')) return '/como-fazer'
+  return '/mural-dos-criadores'
+}
+
 createRoot(root).render(
   <PecasDoKids>
     <AppRouterContext.Provider value={router}>
       <PlatformSupports band={faixa} viewerId={EU} readOnly={false}>
-        {/* O lugar do menu lateral no computador, para a página ter a largura do app. */}
-        <main data-sz-pagina data-tela={tela} className="min-h-dvh bg-background lg:pl-(--fx-menu)">
+        <PaginaComMenu tela={tela} faixa={faixa} viewerId={EU} caminho={caminhoDaPagina(tela)}>
           {montar()}
-        </main>
+        </PaginaComMenu>
       </PlatformSupports>
     </AppRouterContext.Provider>
   </PecasDoKids>,

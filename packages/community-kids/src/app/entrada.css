@@ -16,7 +16,10 @@
     color: var(--kz-branco);
   }
   .kz-entrada__marca {
+    display: flex;
     flex: none;
+    align-items: center;
+    min-height: 44px;
     border-radius: var(--fx-raio);
   }
 

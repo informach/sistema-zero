@@ -197,11 +197,11 @@ await runKidsComponentBrowser(
               }
               const nomeDe = (el) =>
                 `${el.tagName} ${(el.getAttribute('aria-label') ?? el.textContent).slice(0, 40)}`
-              const passa = [...caixa.querySelectorAll('*')]
-                .filter(visivel)
-                .find(
-                  (el) => !el.closest('svg') && el.getBoundingClientRect().right > innerWidth + 1,
-                )
+              const passa = [...caixa.querySelectorAll('*')].filter(visivel).find((el) => {
+                if (el.closest('svg')) return false
+                const { left, right } = el.getBoundingClientRect()
+                return left < -1 || right > innerWidth + 1
+              })
               return {
                 sobra: document.documentElement.scrollWidth - document.documentElement.clientWidth,
                 passa: passa ? nomeDe(passa) : null,

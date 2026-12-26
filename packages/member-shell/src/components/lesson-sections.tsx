@@ -454,7 +454,8 @@ function LessonSectionsContent({
       )
     publicar()
     const observador = new ResizeObserver(publicar)
-    observador.observe(rodape)
+    // A rotação pode alterar apenas o preenchimento, sem mudar o conteúdo.
+    observador.observe(rodape, { box: 'border-box' })
     return () => {
       observador.disconnect()
       raiz.style.removeProperty('--sz-lesson-nav-height')

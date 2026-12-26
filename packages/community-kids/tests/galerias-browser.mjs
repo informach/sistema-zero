@@ -118,6 +118,10 @@ await runKidsComponentBrowser(
           .map((faixa) => ({
             nome: `${nome}-${faixa}`,
             endereco: `faixa=${faixa}&ferramenta=${ferramenta}&cena=${cena}`,
+            larguras:
+              nome === 'GalTirei' || nome === 'GalCopiaNao'
+                ? [1440, 768, 390, '320x640', '844x390']
+                : undefined,
             toques,
           })),
       ),

@@ -42,7 +42,11 @@ await runKidsComponentBrowser(
           .filter((i) => i.complete && i.naturalWidth === 0)
           .map((i) => i.getAttribute('src')?.slice(0, 80)),
         amarelos: document.querySelectorAll('.kz-botao--seguir').length,
-        pequenos: [...document.querySelectorAll('button, a.kz-botao, nav a, summary')]
+        pequenos: [
+          ...document.querySelectorAll(
+            'button, a.kz-botao, a.kz-entrada__marca, a.kz-entrada__cartao, nav a, summary',
+          ),
+        ]
           .filter((el) => {
             const r = el.getBoundingClientRect()
             return r.width > 0 && r.height > 0 && (r.height < 44 || r.width < 44)

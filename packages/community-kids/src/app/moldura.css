@@ -788,6 +788,17 @@
   animation: none;
 }
 
+/* O pé do simulado acompanha a questão longa acima da navegação fixa. Na rolagem
+   até o fim ele ocupa o próprio lugar, sem tapar a última alternativa. */
+[data-sz-pagina] .kz-jogo[data-tamanho] > .kz-pe-do-jogo {
+  position: sticky;
+  z-index: 2;
+  bottom: var(--kids-barra);
+}
+[data-sz-pagina] .kz-jogo[data-tamanho] .kz-jogo__corpo :focus-visible {
+  scroll-margin-bottom: calc(var(--kids-barra) + 2 * var(--fx-toque-g) + 2 * var(--fx-vao));
+}
+
 /* ── O jogo em quadro: ocupa o lugar do mapa, com o menu sempre à vista ── */
 .kz-quadro-do-jogo {
   display: block;

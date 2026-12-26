@@ -71,6 +71,7 @@ export function Controles({
               icone={microphone ? Mic : MicOff}
               cor={microphone ? 'verde' : 'cinza'}
               nome="Microfone"
+              curto="Mic."
               aria-label={microphone ? 'Desligar o microfone' : 'Ligar o microfone'}
               aria-pressed={Boolean(microphone)}
               disabled={busy || media.busy || !media.microphoneAllowed}
@@ -122,6 +123,7 @@ export function Controles({
           icone={MessageCircle}
           cor="azul"
           nome="Conversa"
+          curto="Chat"
           aria-label={
             unread
               ? `Conversa da turma, ${unread} ${unread === 1 ? 'mensagem nova' : 'mensagens novas'}`
@@ -135,6 +137,7 @@ export function Controles({
           icone={BookOpen}
           cor="cinza"
           nome="Materiais"
+          curto="Itens"
           aria-expanded={panel === 'materials'}
           onClick={() => onPanel(panel === 'materials' ? null : 'materials')}
         />
@@ -148,17 +151,20 @@ function Controle({
   icone,
   cor,
   nome,
+  curto,
   novas = 0,
   ...resto
 }: {
   icone: LucideIcon
   cor: CorDeFuncao
   nome: string
+  curto?: string
   /** As mensagens que chegaram com a conversa fechada. */
   novas?: number
 } & Omit<ComponentPropsWithoutRef<'button'>, 'children' | 'className'>) {
   return (
     <ItemDoMenu
+      aria-label={nome}
       {...resto}
       como="button"
       className="sm:max-w-28"
@@ -171,7 +177,14 @@ function Controle({
         </span>
       }
     >
-      {nome}
+      {curto ? (
+        <>
+          <span className="max-[22.5rem]:hidden">{nome}</span>
+          <span className="min-[22.5rem]:hidden">{curto}</span>
+        </>
+      ) : (
+        nome
+      )}
     </ItemDoMenu>
   )
 }
