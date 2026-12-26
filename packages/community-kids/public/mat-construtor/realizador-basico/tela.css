@@ -4343,10 +4343,13 @@ body #play .bottom :is(#retry, #bulb):hover {
   border-color: #7da0f7 !important;
   background: #eaf2ff;
 }
+/* Aqui o botão é a Calculadora, com texto: a largura de ícone da tela comum a cortava. */
 body #play #adultButton {
   display: inline-flex !important;
   align-items: center;
   justify-content: center;
+  width: auto;
+  padding-inline: 14px;
 }
 body #play .talk {
   padding: 0;
