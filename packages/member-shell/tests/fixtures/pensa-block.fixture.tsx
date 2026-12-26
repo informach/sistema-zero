@@ -76,15 +76,25 @@ for (const band of AGE_BANDS) {
           </LessonPlayerProvider>,
         )
       })
-      for (let i = 0; i < 100 && !container.querySelector('input'); i++)
+      for (let i = 0; i < 100 && !container.querySelector('nav button'); i++)
         await React.act(async () => {
           await new Promise((resolve) => setTimeout(resolve, 20))
         })
-      const field = Array.from(container.querySelectorAll('input')).find(
-        (input) => input.value === 'Começo do professor',
+      expect(container.querySelector('h1')?.textContent).toBe('Começo do professor')
+      expect(container.textContent).toContain('Este quadro está em modo de visualização.')
+      // O nome só se lê, e nenhuma ferramenta do quadro atende.
+      const abertos = Array.from(
+        container.querySelectorAll('input:not([disabled], [hidden]), textarea:not([disabled])'),
+        (campo) => campo.outerHTML.replace(/class="[^"]*"/, ''),
       )
-      expect(field).toBeDefined()
-      expect(field?.disabled).toBe(true)
+      expect(abertos).toEqual([])
+      const ferramentas = Array.from(
+        container.querySelectorAll<HTMLButtonElement>(
+          'nav[aria-label="Ferramentas do quadro"] button',
+        ),
+      )
+      expect(ferramentas.length).toBeGreaterThan(0)
+      expect(ferramentas.every((ferramenta) => ferramenta.disabled)).toBe(true)
       expect(
         Array.from(container.querySelectorAll('button')).some((button) =>
           button.textContent?.includes('Enviar quadro'),
