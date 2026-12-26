@@ -4761,7 +4761,7 @@
     {
       "clipe": "olitef-explorador-fundamentos-a12-p01",
       "aula": 12,
-      "duracaoEstimadaS": 67,
+      "duracaoEstimadaS": 77,
       "elenco": ["helena", "debinha-crianca"],
       "cenario": "quadra-bilhetes",
       "objetos": [
@@ -4970,7 +4970,7 @@
     {
       "clipe": "olitef-explorador-fundamentos-a12-p02",
       "aula": 12,
-      "duracaoEstimadaS": 65,
+      "duracaoEstimadaS": 88,
       "elenco": ["helena", "debinha-crianca"],
       "cenario": "mesa-cartoes",
       "objetos": [
@@ -5162,7 +5162,7 @@
     {
       "clipe": "olitef-explorador-fundamentos-a13-p01",
       "aula": 13,
-      "duracaoEstimadaS": 69,
+      "duracaoEstimadaS": 82,
       "elenco": ["helena", "debinha-crianca", "zappy"],
       "cenario": "vitrine-banco",
       "objetos": [
@@ -5229,7 +5229,7 @@
           "expressao": "atencao"
         },
         {
-          "ancora": "que vem o CDI",
+          "ancora": "que a gente costuma chamar de CDI",
           "alvo": "seta-emprestimo",
           "mecanismo": "contorno progressivo",
           "detalhe": "A sigla CDI aparece em cima da seta entre os dois bancos."
@@ -5362,7 +5362,7 @@
     {
       "clipe": "olitef-explorador-fundamentos-a13-p02",
       "aula": 13,
-      "duracaoEstimadaS": 62,
+      "duracaoEstimadaS": 75,
       "elenco": ["helena", "debinha-crianca"],
       "cenario": "mesa-cartoes",
       "objetos": [
@@ -5526,7 +5526,7 @@
     {
       "clipe": "olitef-explorador-fundamentos-a14-p01",
       "aula": 14,
-      "duracaoEstimadaS": 58,
+      "duracaoEstimadaS": 63,
       "elenco": ["helena", "debinha-crianca", "dede-crianca", "zappy"],
       "cenario": "casa-calendario",
       "objetos": [
@@ -5695,7 +5695,7 @@
     {
       "clipe": "olitef-explorador-fundamentos-a14-p02",
       "aula": 14,
-      "duracaoEstimadaS": 79,
+      "duracaoEstimadaS": 100,
       "elenco": ["helena", "debinha-crianca"],
       "cenario": "rua-governo",
       "objetos": [
@@ -5961,7 +5961,7 @@
     {
       "clipe": "olitef-explorador-fundamentos-a15-p01",
       "aula": 15,
-      "duracaoEstimadaS": 65,
+      "duracaoEstimadaS": 68,
       "elenco": ["helena", "dede-crianca"],
       "cenario": "computador-casa",
       "objetos": [
@@ -6131,7 +6131,7 @@
     {
       "clipe": "olitef-explorador-fundamentos-a15-p02",
       "aula": 15,
-      "duracaoEstimadaS": 52,
+      "duracaoEstimadaS": 57,
       "elenco": ["helena", "debinha-crianca"],
       "cenario": "vitrine-banco",
       "objetos": [
@@ -6299,7 +6299,7 @@
     {
       "clipe": "olitef-explorador-fundamentos-a15-p03",
       "aula": 15,
-      "duracaoEstimadaS": 68,
+      "duracaoEstimadaS": 90,
       "elenco": ["helena", "debinha-crianca"],
       "cenario": "cartoes-setas",
       "objetos": [
@@ -6467,7 +6467,7 @@
     {
       "clipe": "olitef-explorador-fundamentos-a16-p01",
       "aula": 16,
-      "duracaoEstimadaS": 58,
+      "duracaoEstimadaS": 61,
       "elenco": ["helena", "debinha-crianca"],
       "cenario": "cartoes-setas",
       "objetos": [
@@ -6666,7 +6666,7 @@
     {
       "clipe": "olitef-explorador-fundamentos-a16-p02",
       "aula": 16,
-      "duracaoEstimadaS": 60,
+      "duracaoEstimadaS": 63,
       "elenco": ["helena", "debinha-crianca"],
       "cenario": "vitrine-banco",
       "objetos": [
@@ -6830,7 +6830,7 @@
     {
       "clipe": "olitef-explorador-fundamentos-a16-p03",
       "aula": 16,
-      "duracaoEstimadaS": 55,
+      "duracaoEstimadaS": 71,
       "elenco": ["helena", "dede-crianca"],
       "cenario": "vitrine-banco",
       "objetos": [
@@ -6973,21 +6973,21 @@
           "alvo": "escudo-cooperativa",
           "mecanismo": "troca de estado",
           "detalhe": "As quatro letras acesas viram o começo da palavra cooperativa.",
-          "ocorrencia": 3
+          "ocorrencia": 4
         },
         {
           "ancora": "Cooperativa!",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "satisfeita",
-          "ocorrencia": 3
+          "ocorrencia": 4
         },
         {
           "ancora": "Cooperativa!",
           "alvo": "dede-crianca",
           "pose": "comemorar",
           "expressao": "satisfeita",
-          "ocorrencia": 3
+          "ocorrencia": 4
         },
         {
           "ancora": "Agora é a sua vez!",
@@ -7011,7 +7011,7 @@
     {
       "clipe": "olitef-explorador-fundamentos-a17-p01",
       "aula": 17,
-      "duracaoEstimadaS": 60,
+      "duracaoEstimadaS": 64,
       "elenco": ["helena", "debinha-crianca"],
       "cenario": "sorveteria",
       "objetos": [
@@ -7147,19 +7147,19 @@
           "expressao": "satisfeita"
         },
         {
-          "ancora": "ninguém sabe antes qual caminho vem",
+          "ancora": "o frio não decide o preço",
           "alvo": "interrogacao",
           "mecanismo": "aparecer",
           "detalhe": "Um ponto de interrogação no céu; os dois caminhos piscam juntos, com o mesmo destaque."
         },
         {
-          "ancora": "ninguém sabe antes qual caminho vem",
+          "ancora": "o frio não decide o preço",
           "alvo": "helena",
           "pose": "pensar",
           "expressao": "duvida"
         },
         {
-          "ancora": "ninguém sabe antes qual caminho vem",
+          "ancora": "o frio não decide o preço",
           "alvo": "debinha-crianca",
           "pose": "pensar",
           "expressao": "duvida"
@@ -7204,7 +7204,7 @@
     {
       "clipe": "olitef-explorador-fundamentos-a17-p02",
       "aula": 17,
-      "duracaoEstimadaS": 64,
+      "duracaoEstimadaS": 77,
       "elenco": ["helena", "debinha-crianca"],
       "cenario": "sorveteria",
       "objetos": [
@@ -7377,7 +7377,7 @@
           "ancora": "Agora é a sua vez!",
           "alvo": "bifurcacao",
           "mecanismo": "troca de estado",
-          "detalhe": "O verão e o inverno lado a lado, cobertos, com a seta de avançar."
+          "detalhe": "O quadro do preço com o botão Depois. Revele os dois números e compare com 10. Depois mostre o botão Inverno no segundo quadro e acompanhe a linha do dividendo."
         },
         {
           "ancora": "Agora é a sua vez!",
@@ -7386,16 +7386,16 @@
           "expressao": "satisfeita"
         }
       ],
-      "terminaEm": "O verão e o inverno lado a lado, cobertos, com a seta de avançar.",
+      "terminaEm": "O quadro do preço com o botão Depois. Revele os dois números e compare com 10. Depois mostre o botão Inverno no segundo quadro e acompanhe a linha do dividendo.",
       "titulo": "Dividendo: uma parte do lucro",
       "origem": "docs/aulas-interativas/explorador/educacao-financeira/producao-flat2d/cenas.json",
-      "direcao": "O verão e o inverno lado a lado, cobertos, com a seta de avançar.",
+      "direcao": "O quadro do preço com o botão Depois. Revele os dois números e compare com 10. Depois mostre o botão Inverno no segundo quadro e acompanhe a linha do dividendo.",
       "locutor": "helena"
     },
     {
       "clipe": "olitef-explorador-fundamentos-a18-p01",
       "aula": 18,
-      "duracaoEstimadaS": 62,
+      "duracaoEstimadaS": 71,
       "elenco": ["helena", "debinha-crianca"],
       "cenario": "feira-bolsa",
       "objetos": [
@@ -7555,7 +7555,7 @@
     {
       "clipe": "olitef-explorador-fundamentos-a18-p02",
       "aula": 18,
-      "duracaoEstimadaS": 67,
+      "duracaoEstimadaS": 83,
       "elenco": ["helena"],
       "cenario": "feira-bolsa",
       "objetos": [
@@ -7613,7 +7613,7 @@
           "ancora": "Olha este placar de futebol: o time fez três gols",
           "alvo": "meme-placar",
           "mecanismo": "aparecer",
-          "detalhe": "Um placar de futebol com o número 3; embaixo, cinco jogadores de costas, lado a lado."
+          "detalhe": "Um placar de futebol com o número 3 sobre a imagem do gol."
         },
         {
           "ancora": "Olha este placar de futebol: o time fez três gols",
@@ -7625,7 +7625,7 @@
           "ancora": "Dá para saber quem fez cada gol?",
           "alvo": "jogadores",
           "mecanismo": "lugar vazio pulsando",
-          "detalhe": "O placar com o 3 e os jogadores de costas, parados. Pausa de 3 s."
+          "detalhe": "O placar com o 3 e o gol, sem mostrar quem marcou. Pausa de 3 s."
         },
         {
           "ancora": "Dá para saber quem fez cada gol?",
@@ -7645,7 +7645,7 @@
           "ancora": "Não dá!",
           "alvo": "jogadores",
           "mecanismo": "troca de estado",
-          "detalhe": "Um ponto de interrogação sobre cada jogador; o placar não muda."
+          "detalhe": "Um uniforme com três bolas. Depois aparecem outros dois uniformes, cada um com uma bola. O placar continua igual."
         },
         {
           "ancora": "Não dá!",
@@ -7694,7 +7694,7 @@
           "ancora": "Agora é a sua vez!",
           "alvo": "cartoes-virados",
           "mecanismo": "troca de estado",
-          "detalhe": "Dois espaços vazios, um com o desenho de um lugar no mapa e outro com o de um número."
+          "detalhe": "Os cartões do CDB, da ação e do título público, os dois grupos e Conferir. Depois aparecem os cartões Ibovespa e B3 com os grupos Lugar e Número."
         },
         {
           "ancora": "Agora é a sua vez!",
@@ -7959,7 +7959,7 @@
     {
       "clipe": "olitef-explorador-fundamentos-a19-p02",
       "aula": 19,
-      "duracaoEstimadaS": 61,
+      "duracaoEstimadaS": 95,
       "elenco": ["helena", "dede-crianca"],
       "cenario": "mesa-fichas",
       "objetos": [
@@ -8031,16 +8031,16 @@
           "ancora": "A pergunta quer saber quantas fichas saíram",
           "alvo": "balao-pergunta",
           "mecanismo": "aparecer",
-          "detalhe": "A pergunta aparece num balão grande, com a palavra saíram sublinhada."
+          "detalhe": "A pergunta aparece num balão grande, sem destacar o lado correto antes da pausa."
         },
         {
-          "ancora": "Qual é a palavra que decide o grupo?",
+          "ancora": "De que lado estão essas fichas?",
           "alvo": "balao-pergunta",
           "mecanismo": "lugar vazio pulsando",
           "detalhe": "Tudo parado. Pausa de 3 s."
         },
         {
-          "ancora": "Qual é a palavra que decide o grupo?",
+          "ancora": "De que lado estão essas fichas?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
@@ -8054,14 +8054,14 @@
           }
         },
         {
-          "ancora": "É saíram!",
+          "ancora": "Do lado direito!",
           "alvo": "ficha",
           "mecanismo": "contar",
           "detalhe": "Contorno no grupo da direita; as três acendem uma por número.",
           "manterOrigemVisivel": true
         },
         {
-          "ancora": "É saíram!",
+          "ancora": "Do lado direito!",
           "alvo": "helena",
           "pose": "contar-dedos",
           "expressao": "atencao"
@@ -8093,7 +8093,7 @@
           "ancora": "Agora é a sua vez!",
           "alvo": "ficha",
           "mecanismo": "troca de estado",
-          "detalhe": "As oito fichas voltam juntas para a mesa, com os dois lados vazios."
+          "detalhe": "O quadro da mochila destaca Frete e Total. Depois da mensagem, as oito fichas começam em Ficaram. Mostre um toque, a ficha indo para Saíram e o botão Conferir."
         },
         {
           "ancora": "Agora é a sua vez!",
@@ -8102,10 +8102,10 @@
           "expressao": "satisfeita"
         }
       ],
-      "terminaEm": "As oito fichas juntas na mesa e os dois lados vazios, sem grupo contornado.",
+      "terminaEm": "O grupo Ficaram destacado e a última pergunta, sem antecipar a resposta.",
       "titulo": "O que a pergunta pede?",
       "origem": "docs/aulas-interativas/explorador/educacao-financeira/producao-flat2d/cenas.json",
-      "direcao": "As oito fichas juntas na mesa e os dois lados vazios, sem grupo contornado.",
+      "direcao": "O grupo Ficaram destacado e a última pergunta, sem antecipar a resposta.",
       "locutor": "helena"
     }
   ]

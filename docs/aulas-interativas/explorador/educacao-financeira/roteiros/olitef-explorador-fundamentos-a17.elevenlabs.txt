@@ -2,7 +2,7 @@
 
 [interested, animated voice] Só que o preço desse pedacinho pode mudar. Se chega o verão e a sorveteria vende muito, ele pode passar para doze fichas. Se vem o frio e ela vende pouco, ele pode passar para oito. Em qual dos dois caminhos o preço caiu?
 
-[thoughtful] No caminho do frio! Oito é menos do que as dez do começo. E ninguém sabe antes qual caminho vem. Por isso a ação é renda variável: o resultado varia. Quem compra pode ganhar e também pode perder. Esse é o risco, e ninguém pode prometer que vai dar certo.
+[thoughtful] No caminho do frio! Oito é menos do que as dez do começo. Mas o frio não decide o preço. Amanhã, ele pode subir, cair ou até ficar igual. Por isso a ação é renda variável: o resultado varia. Quem compra pode ganhar e também pode perder. Esse é o risco, e ninguém pode prometer que vai dar certo.
 
 [long pause]
 
@@ -10,4 +10,4 @@
 
 [engaging, energetic, conversational voice] A sorveteria guardou uma parte do lucro para comprar uma máquina nova e dividiu a outra parte entre os donos. Essa parte dividida se chama dividendo. Debinha recebeu uma ficha. Vou ganhar uma ficha todo mês! Será que dá para ter certeza? Não dá!
 
-[upbeat, encouraging voice] No inverno, a sorveteria pode vender pouco e não ter lucro para dividir. O dividendo não é uma mesada combinada: ele depende de como a empresa vai. Agora é a sua vez! Abra os dois caminhos da ação e depois veja quando teve dividendo.
+[upbeat, encouraging voice] No inverno, a sorveteria pode vender pouco e não ter lucro para dividir. O dividendo não é uma mesada combinada. Depende do lucro e de quanto a empresa vai dividir. Agora é a sua vez! Toque em Depois. Compare cada preço com as dez fichas do começo. Em qual linha o preço caiu? Responda às perguntas. No outro quadro, toque em Inverno. Olhe a linha do dividendo. Quando a Debinha recebeu uma ficha?

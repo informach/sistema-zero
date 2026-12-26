@@ -35,21 +35,25 @@
                 "config": {
                   "mechanic": "aula_exp_financas",
                   "cena": 25,
-                  "depois": "Em outro ano, o CDI rendeu 20 fichas. Quanto rende 100% do CDI?",
+                  "depois": "Em outro dia, o CDI rendeu 20 fichas. Quanto rende 100% do CDI?",
                   "leituras": [
-                    "O CDI rendeu 10 fichas. Cada combinado segue uma parte dele. Qual combinado rende a metade do CDI? 100% do CDI ou 50% do CDI.",
-                    "100 fichas ou 1 ficha ou 20 fichas."
+                    "No jogo, o CDI rendeu 10 fichas em um dia. Compare os ganhos. Qual combinado rende a metade do CDI? 100% do CDI ou 50% do CDI.",
+                    "Agora o CDI rendeu vinte fichas. Cem fichas, uma ficha ou vinte fichas."
                   ],
                   "figura": "graph",
-                  "consulta": "O CDI rendeu 10 fichas. Cada combinado segue uma parte dele.",
+                  "consulta": "No jogo, o CDI rendeu 10 fichas em um dia. Compare os ganhos.",
                   "painel": {
                     "tipo": "quadro",
                     "colunas": ["CDI", "Combinado"],
                     "linhas": [["100% do CDI", "10", "10"], ["50% do CDI", "10", "5"]],
+                    "mudanca": {
+                      "consulta": "Novo dia. O CDI rendeu 20 fichas. Quanto vale o combinado de 100%?",
+                      "linhas": [["100% do CDI", "20", "?"], ["50% do CDI", "20", "?"]]
+                    },
                     "pergunta": "Qual combinado rende a metade do CDI?",
                     "opcoes": ["100% do CDI", "50% do CDI"],
                     "narracao": [
-                      "O CDI rendeu 10 fichas. Cada combinado segue uma parte dele. CDI. 100% do CDI, 10. 50% do CDI, 10.",
+                      "No jogo, o CDI rendeu 10 fichas em um dia. Compare os ganhos. CDI. 100% do CDI, 10. 50% do CDI, 10.",
                       "Combinado. 100% do CDI, 10. 50% do CDI, 5. Qual combinado rende a metade do CDI? 100% do CDI ou 50% do CDI."
                     ]
                   },

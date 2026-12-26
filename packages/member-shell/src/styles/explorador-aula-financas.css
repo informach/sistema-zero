@@ -162,6 +162,13 @@
   .ex-fin [data-demo="true"] {
     outline: 4px solid #134eb1;
   }
+  .ex-fin .ex-estacao {
+    display: inline-block;
+    vertical-align: middle;
+    width: clamp(26px, 7cqw, 40px);
+    margin-inline-end: 0.25em;
+  }
+
   .ex-fin table {
     border-collapse: separate;
     border-spacing: 4px;

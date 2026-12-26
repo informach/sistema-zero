@@ -5,7 +5,7 @@
 A fala vem de `roteiros/curso.json` e não é reescrita aqui. Cada âncora é um trecho exato da fala; o tempo vem do áudio gerado. Texto na cena só em números, letras de loja e rótulos curtos (no mínimo 56 px, até seis palavras); a fala explica.
 
 ## Clipe olitef-explorador-fundamentos-a15-p01 · Um título para os estudos
-Duração estimada: 65 s (pela fala, com 3 s de pausas) · Elenco: Helena, Dedé criança · Cenário: mesa de casa com o computador desenhado
+Duração estimada: 68 s (pela fala, com 3 s de pausas) · Elenco: Helena, Dedé criança · Cenário: mesa de casa com o computador desenhado
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -28,7 +28,7 @@ Duração estimada: 65 s (pela fala, com 3 s de pausas) · Elenco: Helena, Dedé
 **Acervo usado:** elenco `helena`, `dede-crianca`; cenário `computador-casa`; objetos `computador`, `cartao-titulo`, `cofrinho`, `linhas-do-tempo`, `calendario-data`, `ficha`, `chapeu-formatura`, `figurante-avo`. O que ainda falta desenhar está no [README](README.md).
 
 ## Clipe olitef-explorador-fundamentos-a15-p02 · CDB: emprestar para o banco
-Duração estimada: 52 s (pela fala, com 3 s de pausas) · Elenco: Helena, Debinha criança · Cenário: vitrine de um banco da Vila
+Duração estimada: 57 s (pela fala, com 3 s de pausas) · Elenco: Helena, Debinha criança · Cenário: vitrine de um banco da Vila
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -48,7 +48,7 @@ Duração estimada: 52 s (pela fala, com 3 s de pausas) · Elenco: Helena, Debin
 **Acervo usado:** elenco `helena`, `debinha-crianca`; cenário `vitrine-banco`; objetos `predio-banco`, `cofre-tesouro`, `seta-emprestimo`, `seta-volta`, `calendario-data`, `ficha`, `figurante-avo`. O que ainda falta desenhar está no [README](README.md).
 
 ## Clipe olitef-explorador-fundamentos-a15-p03 · Três títulos da mesma loja
-Duração estimada: 68 s (pela fala, com 4 s de pausas) · Elenco: Helena, Debinha criança · Cenário: mesa da casa com os dois cartões e as setas
+Duração estimada: 90 s (pela fala, com 4 s de pausas) · Elenco: Helena, Debinha criança · Cenário: mesa da casa com os dois cartões e as setas
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |

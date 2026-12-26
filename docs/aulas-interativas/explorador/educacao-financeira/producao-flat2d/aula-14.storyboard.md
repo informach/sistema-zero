@@ -5,7 +5,7 @@
 A fala vem de `roteiros/curso.json` e não é reescrita aqui. Cada âncora é um trecho exato da fala; o tempo vem do áudio gerado. Texto na cena só em números, letras de loja e rótulos curtos (no mínimo 56 px, até seis palavras); a fala explica.
 
 ## Clipe olitef-explorador-fundamentos-a14-p01 · Poupar e poupança
-Duração estimada: 58 s (pela fala, com 3 s de pausas) · Elenco: Helena, Debinha criança, Dedé criança, Zappy · Cenário: casa de Debinha e o calendário de dois meses
+Duração estimada: 63 s (pela fala, com 3 s de pausas) · Elenco: Helena, Debinha criança, Dedé criança, Zappy · Cenário: casa de Debinha e o calendário de dois meses
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -29,7 +29,7 @@ Duração estimada: 58 s (pela fala, com 3 s de pausas) · Elenco: Helena, Debin
 **Acervo usado:** elenco `helena`, `debinha-crianca`, `dede-crianca`, `zappy`; cenário `casa-calendario`; objetos `cofrinho`, `ficha`, `caderneta`, `calendario-dois-meses`, `bolo-aniversario`, `figurante-avo`. O que ainda falta desenhar está no [README](README.md).
 
 ## Clipe olitef-explorador-fundamentos-a14-p02 · Emprestar para o governo
-Duração estimada: 79 s (pela fala, com 7 s de pausas) · Elenco: Helena, Debinha criança · Cenário: rua da Vila com o prédio do governo
+Duração estimada: 100 s (pela fala, com 7 s de pausas) · Elenco: Helena, Debinha criança · Cenário: rua da Vila com o prédio do governo
 
 | # | Âncora (fala exata) | Plano | Imagem e movimento | Atuação | Fica parado | Função |
 | --- | --- | --- | --- | --- | --- | --- |

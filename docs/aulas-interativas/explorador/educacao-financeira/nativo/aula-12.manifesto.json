@@ -30,7 +30,7 @@
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Leve cada bilhete para o grupo dele.",
+                "prompt": "Toque no bilhete e depois no grupo dele.",
                 "hints": [
                   "Ache primeiro o bilhete que junta duas coisas.",
                   "Pense em quem prometeu as fichas."
@@ -40,10 +40,10 @@
                   "cena": 23,
                   "depois": "O bilhete está escrito. Quem prometeu sempre consegue cumprir?",
                   "leituras": [
-                    "O time vai dar fichas a Debinha. Veja o que cada bilhete combina. Cartões. Uma ficha por gol, Duas certas e uma por gol, Sempre três fichas. Grupos. Já decidido, Pode mudar, Os dois juntos.",
+                    "O time vai dar fichas a Debinha. Veja o que cada bilhete combina. Cartões. Uma ficha por gol, Duas certas e uma por gol, Sempre três fichas. Grupos. Sempre igual, Só por gol, Os dois juntos.",
                     "Sim, sempre ou Não, algo pode dar errado."
                   ],
-                  "figura": "ball",
+                  "figura": "bolaVila",
                   "consulta": "O time vai dar fichas a Debinha. Veja o que cada bilhete combina.",
                   "painel": {
                     "tipo": "pares",
@@ -52,7 +52,8 @@
                       "Duas certas e uma por gol",
                       "Sempre três fichas"
                     ],
-                    "destinos": ["Já decidido", "Pode mudar", "Os dois juntos"]
+                    "figuras": ["golVila", "mistoVila", "tresVila"],
+                    "destinos": ["Sempre igual", "Só por gol", "Os dois juntos"]
                   },
                   "respostas": ["Sim, sempre", "Não, algo pode dar errado"]
                 },
@@ -84,14 +85,19 @@
                   "cena": 24,
                   "depois": "A Selic subiu. Qual destes combinados vai junto com ela?",
                   "leituras": [
-                    "Prefixada: já decidido. Pós-fixada: segue outro número. Híbrida: os dois. Cartões. Segue a Selic, 10% ao ano, já decidido, IPCA e mais 5% ao ano. Grupos. Prefixada, Pós-fixada, Híbrida.",
+                    "Prefixada: já decidido. Pós-fixada: segue outro número. Híbrida: os dois. Cartões. Segue a Selic, Taxa decidida antes, IPCA mais uma taxa já decidida. Grupos. Prefixada, Pós-fixada, Híbrida.",
                     "A prefixada ou A pós-fixada ou Nenhuma delas."
                   ],
-                  "figura": "pointer",
+                  "figura": "posVila",
                   "consulta": "Prefixada: já decidido. Pós-fixada: segue outro número. Híbrida: os dois.",
                   "painel": {
                     "tipo": "pares",
-                    "itens": ["Segue a Selic", "10% ao ano, já decidido", "IPCA e mais 5% ao ano"],
+                    "itens": [
+                      "Segue a Selic",
+                      "Taxa decidida antes",
+                      "IPCA mais uma taxa já decidida"
+                    ],
+                    "figuras": ["posVila", "preVila", "hibridoVila"],
                     "destinos": ["Prefixada", "Pós-fixada", "Híbrida"]
                   },
                   "respostas": ["A prefixada", "A pós-fixada", "Nenhuma delas"]
