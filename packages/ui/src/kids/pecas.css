@@ -2932,6 +2932,53 @@
   }
 
   /* ── Filtro e procurar, no alto de uma lista ── */
+  /* O título curto do seletor cabe ao lado do Ouvir nas telas de 390px. */
+  @media (23.75rem <= width < 30rem) {
+    .kz-janela:has(.kz-niveis-do-mapa) .kz-janela__titulo:first-child:has(> .kz-ouvir) {
+      flex-wrap: nowrap;
+      padding-inline: calc(var(--fx-toque) + 4px);
+    }
+    .kz-janela:has(.kz-niveis-do-mapa) .kz-janela__titulo:first-child:has(> .kz-ouvir) > .kz-secao {
+      flex: 0 1 auto;
+      order: 0;
+    }
+  }
+  .kz-niveis-do-mapa {
+    display: grid;
+    width: 100%;
+    gap: 14px;
+    margin-top: 14px;
+    list-style: none;
+    padding: 0;
+  }
+  .kz-niveis-do-mapa .kz-botao {
+    min-height: calc(var(--fx-toque-g) + 4px);
+    color: var(--sz-ink);
+    text-align: left;
+  }
+  .kz-niveis-do-mapa .kz-botao > span {
+    display: flex;
+    align-items: center;
+    gap: 0.6em;
+    width: 100%;
+  }
+  .kz-niveis-do-mapa b {
+    flex: 1;
+    font-family: var(--font-display, inherit);
+    font-size: var(--fx-cartao);
+  }
+  .kz-niveis-do-mapa__pontos {
+    display: flex;
+    gap: 4px;
+    width: 44px;
+  }
+  .kz-niveis-do-mapa__pontos i {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--sz-action);
+  }
+
   .kz-filtro {
     display: flex;
     min-width: 0;
@@ -3433,6 +3480,16 @@
   .kz-veu-editor,
   .kz-janela::backdrop {
     background: var(--kz-janela-veu);
+  }
+  .kz-mural-da-aula__capa {
+    width: min(420px, 100% - 2 * var(--fx-toque));
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: calc(var(--fx-raio-carta) * 0.7);
+    box-shadow:
+      0 0 0 5px var(--sz-surface),
+      0 0 0 8px var(--kz-rosa);
+    margin-block: 8px;
   }
   .kz-janela--larga {
     width: min(var(--fx-janela-g), 100vw - 1.75rem);
@@ -4450,6 +4507,25 @@
     gap: calc(var(--fx-vao) * 0.6);
     width: 100%;
     text-align: start;
+  }
+  @media (width >= 32rem) {
+    .kz-nome-novo:has(> .kz-janela__foto) {
+      grid-template-columns: min(23%, 8rem) minmax(0, 1fr);
+      align-items: center;
+    }
+    .kz-nome-novo > .kz-janela__foto {
+      aspect-ratio: 1;
+    }
+    .kz-nome-novo:has(> .kz-janela__foto) > .kz-acoes {
+      grid-column: 1 / -1;
+      justify-content: flex-end;
+    }
+  }
+  @media (width < 32rem) {
+    .kz-nome-novo > .kz-janela__foto {
+      width: min(32%, 6rem);
+      justify-self: center;
+    }
   }
   .kz-nome-novo > .kz-acoes {
     justify-content: center;

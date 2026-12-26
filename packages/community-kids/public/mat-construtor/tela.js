@@ -200,6 +200,7 @@ function seguinte() {
 }
 /** Enquanto a resposta vai e volta, ninguém mexe no jogo. */
 function travar(sim) {
+  if (sim) tela.resposta = null
   tela.conferindo = palco.inert = sim
   pintar()
 }
@@ -214,6 +215,12 @@ const jeitoDoZappy = () =>
 function pintar() {
   if (game < 0 || get('play').hidden) return
   const { exemplo, resposta } = tela
+  const falha = resposta?.tipo === 'falha' && !exemplo
+  const recado = tela.conferindo ? 'Estou conferindo.' : falha ? resposta.texto : null
+  const aviso =
+    falha && resposta.semInternet
+      ? '<svg aria-hidden="true" class="sem-internet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m2 2 20 20M8.5 5.3A16 16 0 0 1 22 9M2 9a16 16 0 0 1 3-2m8 3a11 11 0 0 1 5.5 2.4m-13 0A11 11 0 0 1 9 10.5M9 16a5 5 0 0 1 5-0.7M12 20h.01"/></svg>'
+      : ''
   moldura.por(
     get('tela'),
     moldura.tela({
@@ -258,13 +265,14 @@ function pintar() {
           : {
               fala: {
                 zappy: exemplo ? moldura.imagens.zappy.speaking : jeitoDoZappy(),
-                pergunta: `<span id="normal" tabindex="-1">${limpo(exemplo ? exemplo.fala : perguntaDaTela())}</span>`,
-                resposta: exemplo
-                  ? null
-                  : resposta && {
-                      tipo: resposta.tipo,
-                      texto: `<span id="feedback">${limpo(resposta.texto)}</span>`,
-                    },
+                pergunta: `<span id="normal" tabindex="-1"${falha ? ' data-falha' : ''}${recado ? ' role="status"' : ''}>${limpo(exemplo ? exemplo.fala : (recado ?? perguntaDaTela()))}</span>`,
+                resposta:
+                  exemplo || recado
+                    ? null
+                    : resposta && {
+                        tipo: resposta.tipo,
+                        texto: `<span id="feedback">${limpo(resposta.texto)}</span>`,
+                      },
                 ouvir: ouvir('speak()'),
               },
               lugar: lugarDoJogo(),
@@ -548,7 +556,18 @@ function abrirTela() {
 function receber({ data }) {
   if (data?.type === 'jogar') abrirJogo(data.jogo + 1)
   else if (data?.type === 'storageUnavailable') storageUnavailable()
-  else if (data?.type !== 'janela') result(data)
+  else if (data?.error && tela.conferindo) {
+    // Um envio sem confirmação não corrige a rodada. A resposta e a montagem ficam para o reenvio.
+    tela.resposta = {
+      tipo: 'falha',
+      semInternet: navigator.onLine === false,
+      texto:
+        navigator.onLine === false
+          ? 'Estamos sem internet. A sua resposta continua aqui.'
+          : 'Não consegui guardar. Toque em Conferir de novo.',
+    }
+    travar(false)
+  } else if (data?.type !== 'janela') result(data)
 }
 const abrirJogo = (numero) => {
   const jogo = numero - 1

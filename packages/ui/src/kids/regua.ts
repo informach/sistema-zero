@@ -347,5 +347,11 @@ export const ACABAMENTOS = {
   'vidro-forte': 'rgb(255 255 255 / 0.25)',
   'vidro-estrela': 'rgb(255 255 255 / 0.7)',
   'trilha-sombra': 'rgb(15 23 42 / 0.06)',
+  'arquipelago-noite': '#0e1430',
+  'arquipelago-ceu': '#16244f',
+  'arquipelago-horizonte': '#24407a',
+  'arquipelago-luz': '#ffd56b',
+  'arquipelago-recado': '#dfe7fb',
+  'arquipelago-barra': '#ffffff2e',
   'entrada-sombra': 'rgb(0 0 0 / 0.22)',
 } as const

@@ -4,6 +4,7 @@ import { BUILTIN_ART } from '@sistemazero/edisvg/builtins'
 import { Botao } from '@sistemazero/ui/kids'
 import { ArrowLeft } from 'lucide-react'
 import type { ComponentType, ReactNode } from 'react'
+import { ZappyOuvirButton } from './zappy-ouvir-button'
 
 /**
  * A porta do Arquipélago Vagalume: o que aparece antes de o jogo montar (abrindo, ainda não
@@ -86,10 +87,12 @@ const ESTRELAS: Array<[number, number, number, number]> = [
 ]
 
 /** A ilha com o farol e o mar à noite (SVG, sem arquivo para baixar). */
-export function Paisagem() {
+export function Paisagem({ kids = false }: { kids?: boolean } = {}) {
   return (
     <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
-      <div className="absolute inset-0 bg-[radial-gradient(120%_80%_at_50%_100%,#24407a_0%,#16244f_38%,#0e1430_72%)]" />
+      {kids ? null : (
+        <div className="absolute inset-0 bg-[radial-gradient(120%_80%_at_50%_100%,#24407a_0%,#16244f_38%,#0e1430_72%)]" />
+      )}
       {ESTRELAS.map(([x, y, r, atraso]) => (
         <span
           key={`${x}-${y}`}
@@ -104,9 +107,13 @@ export function Paisagem() {
         />
       ))}
       <svg
-        className="absolute bottom-0 left-1/2 h-[46%] min-h-56 w-[min(140%,1100px)] -translate-x-1/2"
-        viewBox="0 0 1100 420"
-        preserveAspectRatio="xMidYMax meet"
+        className={
+          kids
+            ? 'kz-arquipelago__ilha'
+            : 'absolute bottom-0 left-1/2 h-[46%] min-h-56 w-[min(140%,1100px)] -translate-x-1/2'
+        }
+        viewBox={kids ? '-160 -90 1440 520' : '0 0 1100 420'}
+        preserveAspectRatio={kids ? 'xMidYMax slice' : 'xMidYMax meet'}
         // O mar e o facho passam da caixa: o mar vai de ponta a ponta da tela (a moldura corta).
         overflow="visible"
       >
@@ -198,32 +205,30 @@ export function PortaDoArquipelago({
 }) {
   const texto = TEXTOS[estado]
   return (
-    <div className="absolute inset-0 grid place-items-center overflow-y-auto px-[max(16px,env(safe-area-inset-left))] pt-10 pb-[32vh]">
+    <div className="kz-arquipelago">
       <style>{ANIMACOES}</style>
-      <Paisagem />
-      <Cartao>
+      <Paisagem kids />
+      <section aria-live="polite" role="status" className="kz-arquipelago__entrada kz-texto">
         <Zappy expressao={texto.zappy} />
-        <p className="font-bold text-[0.7rem] text-white/70 uppercase tracking-[0.14em]">
-          Arquipélago Vagalume
-        </p>
-        <div role="status" aria-live="polite" className="flex flex-col items-center gap-2">
-          <h1 className="sz-display text-balance text-3xl text-white sm:text-4xl">
-            {texto.titulo}
-          </h1>
-          <p className="max-w-sm text-pretty text-base text-white/80">{texto.texto}</p>
+        <p className="kz-arquipelago__nome">Arquipélago Vagalume</p>
+        <div className="kz-arquipelago__titulo">
+          <h1 className="kz-titulo">{texto.titulo}</h1>
+          <ZappyOuvirButton textos={[texto.titulo, texto.texto]} compacto />
         </div>
+        <p className="kz-arquipelago__recado">{texto.texto}</p>
         {estado === 'carregando' ? (
-          <div className="mt-2 h-1.5 w-48 overflow-hidden rounded-full bg-white/15">
-            <span className="arqp-barra block h-full w-1/3 rounded-full bg-[#ffd56b]" />
+          <div role="progressbar" aria-label="Abrindo" className="kz-arquipelago__espera">
+            <span className="arqp-barra" />
           </div>
         ) : (
-          <div className="mt-2 flex flex-wrap justify-center gap-3">
+          <div className="kz-acoes">
             {estado === 'erro' ? (
-              <Botao papel="denovo" onClick={() => window.location.reload()}>
+              <Botao grande papel="denovo" onClick={() => window.location.reload()}>
                 Tentar de novo
               </Botao>
             ) : null}
             <Botao
+              grande
               como="a"
               href={voltarPara}
               papel={estado === 'erro' ? 'outro' : 'seguir'}
@@ -233,7 +238,7 @@ export function PortaDoArquipelago({
             </Botao>
           </div>
         )}
-      </Cartao>
+      </section>
     </div>
   )
 }

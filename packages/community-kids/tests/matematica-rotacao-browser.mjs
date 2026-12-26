@@ -54,6 +54,29 @@ await runKidsComponentBrowser(
         assert.ok(resultado.excesso <= 1, `${onde} passou da largura`)
         assert.ok(resultado.sobreposicao <= 1, `${onde} o aviso Mais embaixo cobriu o pé do jogo`)
       }
+      if (nivel === 'inventor') {
+        await jogo.getByRole('button', { name: '4', exact: true }).click()
+        for (const offline of [true, false]) {
+          await page.context().setOffline(offline)
+          try {
+            await jogo.getByRole('button', { name: 'Conferir', exact: true }).click()
+            await jogo.getByText('Estou conferindo.', { exact: true }).waitFor()
+            await page.waitForFunction((n) => window.envios.length === n, offline ? 1 : 2)
+            await page.evaluate(() => window.falhar())
+            await jogo
+              .getByText(
+                offline
+                  ? 'Estamos sem internet. A sua resposta continua aqui.'
+                  : 'Não consegui guardar. Toque em Conferir de novo.',
+                { exact: true },
+              )
+              .waitFor()
+          } finally {
+            await page.context().setOffline(false)
+          }
+        }
+        assert.deepEqual(await page.evaluate(() => window.envios), ['4', '4'])
+      }
       console.log(nivel, 'conferido')
     }
   },

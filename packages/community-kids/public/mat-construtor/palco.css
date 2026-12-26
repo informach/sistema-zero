@@ -404,3 +404,20 @@ body #play #answer > button {
     min-height: 2.75rem;
   }
 }
+
+/* Uma falha de envio mantém a montagem no palco e usa o aviso do balão da faixa. */
+.kz-balao__caixa:has(#normal[data-falha]) {
+  background: var(--kz-quase-suave);
+}
+#normal[data-falha] {
+  display: flex;
+  align-items: center;
+  gap: 0.7em;
+}
+#normal .sem-internet {
+  width: var(--fx-icone);
+  height: var(--fx-icone);
+  color: var(--kz-quase-texto);
+  flex: none;
+  margin-inline-start: auto;
+}

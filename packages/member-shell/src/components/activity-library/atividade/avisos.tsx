@@ -59,7 +59,13 @@ export function FaltaUmaParte({
             Entendi
           </Botao>
         ) : (
-          <Botao papel="seguir" icone={ArrowRight} iconeNoFim onClick={onIr}>
+          <Botao
+            papel="seguir"
+            grande
+            icone={item.kind === 'playtest' ? Play : ArrowRight}
+            iconeNoFim={item.kind !== 'playtest'}
+            onClick={onIr}
+          >
             {etapa}
           </Botao>
         )
@@ -92,10 +98,12 @@ export function FimDaAtividade({
       onFechar={onVer}
       acoes={
         <>
-          <VoltarDaAtividade naTela={naTela} />
-          <Botao papel="outro" icone={Eye} onClick={onVer}>
-            {comProjeto ? `Ver meu ${obra}` : 'Ver minhas respostas'}
-          </Botao>
+          <VoltarDaAtividade naTela={naTela} grande />
+          {/mapa/i.test(naTela.voltar.label) ? null : (
+            <Botao papel="outro" icone={Eye} onClick={onVer}>
+              {comProjeto ? `Ver meu ${obra}` : 'Ver minhas respostas'}
+            </Botao>
+          )}
         </>
       }
     />
@@ -119,10 +127,10 @@ export function RecomecarDoZero({
       onFechar={onFicar}
       acoes={(fechar) => (
         <>
-          <Botao papel="seguir" icone={Play} disabled={ocupado} onClick={fechar}>
+          <Botao papel="seguir" grande icone={Play} disabled={ocupado} onClick={fechar}>
             Continuar o meu
           </Botao>
-          <BotaoComFigura acao="recomecar" disabled={ocupado} onClick={onRecomecar} />
+          <BotaoComFigura acao="recomecar" grande disabled={ocupado} onClick={onRecomecar} />
         </>
       )}
     />

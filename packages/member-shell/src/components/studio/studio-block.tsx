@@ -38,7 +38,6 @@ import type {
   StudioPersistence,
   StudioProRuntimeAdapter,
   StudioShareAdapter,
-  StudioShareResult,
 } from '@sistemazero/studio'
 import {
   readLocalProjectForReplacement,
@@ -114,6 +113,7 @@ import {
   useLessonDraftState,
 } from '../lesson-draft-status'
 import { type LessonGameSource, useLessonPlayer } from '../lesson-player-context'
+import type { PublicacaoDaAula } from '../lesson-ui/mural-celebration'
 import type { LessonStorageRecoveryCopy } from './lesson-storage-recovery'
 import {
   diskFingerprint,
@@ -155,7 +155,7 @@ interface Props {
    * pra abrir a CELEBRAÇÃO (overlay do Zappy + "Jogar"); o `ShareDialog` fecha sem mostrar a
    * própria tela de sucesso (ver `StudioShareAdapter.onPublished`).
    */
-  onShared?: (result: StudioShareResult) => void
+  onShared?: (result: PublicacaoDaAula) => void
   /**
    * Faz o editor PREENCHER a altura do pai (em vez da altura fixa) — usado no "modo
    * criação guiada" do kids (Estúdio à direita, ocupando a coluna inteira ao lado do
@@ -1397,6 +1397,7 @@ function LessonStudioBlockView({
         if (familyRequest) throw new Error('Confira seu pedido no Mural.')
         return {
           ...(body?.awaitingModeration === true ? { awaitingModeration: true } : {}),
+          lessonCover: coverDataUrl || (useAdminCover && !keepCover ? presetCoverUrl : null),
           muralUrl: body?.muralUrl,
           playUrl: body?.playUrl,
           publicationId: body?.publicationId,

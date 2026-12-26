@@ -1842,7 +1842,7 @@ body .viz {
     750 15px / 1.25 Nunito,
     sans-serif;
   box-shadow: 0 1px 2px #23344906;
-  min-height: 40px;
+  min-height: 44px;
   padding: 8px 13px;
   transform: none;
   letter-spacing: normal;
@@ -2012,7 +2012,8 @@ body dialog::backdrop {
 }
 #calcR .calcTop button {
   padding: 6px;
-  min-height: 34px;
+  min-width: 44px;
+  min-height: 44px;
 }
 .readCalc {
   display: flex;
@@ -2042,7 +2043,7 @@ body dialog::backdrop {
 }
 #calcR .keysCalc button {
   font-size: 20px;
-  min-height: clamp(40px, 6vh, 56px);
+  min-height: clamp(44px, 6vh, 56px);
 }
 #calcR .keysCalc .op {
   background: #eaf1ff;
@@ -2184,7 +2185,7 @@ body #play .side #answer .fromPanel {
   flex: 0 0 auto;
 }
 body #play .side #tray #viewTest {
-  min-height: 40px;
+  min-height: 44px;
   font-size: 14px;
   border: 1px solid #c2d4f6;
   color: #184db4;

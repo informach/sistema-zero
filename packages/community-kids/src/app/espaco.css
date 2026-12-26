@@ -1068,3 +1068,88 @@
     color: var(--kz-azul-degrau);
   }
 }
+
+/* Entrada do Arquipélago. O céu ocupa a tela inteira, o farol fica abaixo das ações. */
+.kz-arquipelago {
+  position: absolute;
+  inset: 0;
+  isolation: isolate;
+  overflow-y: auto;
+  background: linear-gradient(
+    var(--kz-arquipelago-noite) 20%,
+    var(--kz-arquipelago-ceu) 62%,
+    var(--kz-arquipelago-horizonte)
+  );
+  color: white;
+}
+.kz-arquipelago__ilha {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  height: min(520px, 58dvh);
+}
+.kz-arquipelago__entrada {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.7em;
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: max(56px, env(safe-area-inset-top)) max(24px, env(safe-area-inset-right)) 24px
+    max(24px, env(safe-area-inset-left));
+}
+.kz-arquipelago__entrada > img {
+  width: calc(var(--fx-zappy) * 1.3);
+  height: calc(var(--fx-zappy) * 1.3);
+  filter: none;
+}
+.kz-arquipelago__nome {
+  font-weight: 900;
+  color: var(--kz-arquipelago-luz);
+}
+.kz-arquipelago__titulo {
+  display: flex;
+  gap: calc(var(--fx-icone) * 0.6);
+  align-items: center;
+  text-wrap: balance;
+}
+.kz-arquipelago__recado {
+  max-width: 44ch;
+  color: var(--kz-arquipelago-recado);
+}
+.kz-arquipelago__espera {
+  width: min(240px, 100%);
+  height: 10px;
+  border-radius: 99px;
+  overflow: hidden;
+  background: var(--kz-arquipelago-barra);
+}
+.kz-arquipelago__espera > span {
+  display: block;
+  width: 42%;
+  height: 100%;
+  border-radius: 99px;
+  background: var(--kz-arquipelago-luz);
+}
+@media (max-width: 50rem), (max-height: 47rem) {
+  .kz-arquipelago {
+    display: flex;
+    flex-direction: column;
+  }
+  .kz-arquipelago > [aria-hidden] {
+    position: relative;
+    flex: 1 0 min(36dvh, 320px);
+    order: 1;
+  }
+  .kz-arquipelago__ilha {
+    height: 100%;
+    max-height: 520px;
+  }
+  .kz-arquipelago__entrada {
+    padding-top: max(24px, env(safe-area-inset-top));
+  }
+}

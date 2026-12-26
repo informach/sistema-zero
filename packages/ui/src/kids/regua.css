@@ -68,6 +68,12 @@
   --kz-vidro-forte: rgb(255 255 255 / 0.25);
   --kz-vidro-estrela: rgb(255 255 255 / 0.7);
   --kz-trilha-sombra: rgb(15 23 42 / 0.06);
+  --kz-arquipelago-noite: #0e1430;
+  --kz-arquipelago-ceu: #16244f;
+  --kz-arquipelago-horizonte: #24407a;
+  --kz-arquipelago-luz: #ffd56b;
+  --kz-arquipelago-recado: #dfe7fb;
+  --kz-arquipelago-barra: #ffffff2e;
   --kz-entrada-sombra: rgb(0 0 0 / 0.22);
 }
 :root,

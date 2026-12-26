@@ -660,6 +660,13 @@ export function Galeria(props: PropsDaGaleria) {
         <JanelaDoNome
           ferramenta={ferramenta}
           comSugestoes={!jovem}
+          comCancelar
+          rotulo={`Nome ${assunto.feminino ? 'da' : 'do'} ${assunto.um}`}
+          ajuda={
+            jovem && ferramenta === 'pinta'
+              ? 'Use letras minúsculas e traços. Esse nome aparece nos blocos do Estúdio.'
+              : undefined
+          }
           titulo={jovem ? 'Mudar o nome' : 'Qual é o nome?'}
           figura={daJanela.figura}
           tema={daJanela.tema}
@@ -669,7 +676,7 @@ export function Galeria(props: PropsDaGaleria) {
           max={nomeMax}
           arrumar={arrumarNome}
           conferir={conferirNome}
-          botao="Guardar o nome"
+          botao={jovem && ferramenta === 'pinta' ? 'Guardar' : 'Guardar o nome'}
           onFechar={() => g.setJanela(null)}
           onGuardar={(nome) => void g.renomear(daJanela, nome)}
         />

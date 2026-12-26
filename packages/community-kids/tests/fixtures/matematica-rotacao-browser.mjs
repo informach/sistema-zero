@@ -8,6 +8,11 @@ document.body.append(quadro)
 window.niveis = Object.keys(levelNames)
 window.abrir = async (nivel) => {
   const canal = new MessageChannel()
+  window.envios = []
+  canal.port1.onmessage = ({ data }) => {
+    if (data.type === 'submit') window.envios.push(data.answer)
+  }
+  window.falhar = () => canal.port1.postMessage({ error: true })
   quadro.onload = () => {
     quadro.contentWindow.postMessage(
       { jogo: 1, progress: null, stored: true, narracao: false, completed: [], labs: [] },

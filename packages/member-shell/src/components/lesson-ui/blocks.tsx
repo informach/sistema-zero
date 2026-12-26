@@ -10,7 +10,6 @@ import { MaterialsBlockView } from '@sistemazero/member-shell/components/materia
 import { MoldaBlockView } from '@sistemazero/member-shell/components/molda/molda-block'
 import { PintaBlockView } from '@sistemazero/member-shell/components/pinta/pinta-block'
 import { StudioBlockView } from '@sistemazero/member-shell/components/studio/studio-block'
-import type { StudioShareResult } from '@sistemazero/studio'
 import { type CorDeFuncao, RotuloDaAtividade, usePecasDoKids } from '@sistemazero/ui/kids'
 import {
   Award,
@@ -49,7 +48,7 @@ import { ConhecaBlockView } from '../conheca/conheca-block'
 import { PensaBlockView } from '../pensa/pensa-block'
 import { ZappyStill } from './mascot'
 import { ZappyAnimated } from './mascot-animated'
-import { MuralCelebration } from './mural-celebration'
+import { MuralCelebration, type PublicacaoDaAula } from './mural-celebration'
 import { LessonQuiz } from './quiz'
 
 /**
@@ -369,7 +368,7 @@ export function CreatorStudioBlock({
 }) {
   const router = useRouter()
   const player = useLessonPlayer()
-  const [shared, setShared] = useState<StudioShareResult | null>(null)
+  const [shared, setShared] = useState<PublicacaoDaAula | null>(null)
   // Ao fechar a celebração do Mural, REVALIDA os dados do servidor: publicar pode ter
   // feito o aluno SUBIR DE NÍVEL (marco course_showcased já gravado no members), e o
   // refresh re-busca a gamificação do layout → o LevelUpWatcher acende a festa do rank

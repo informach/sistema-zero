@@ -1,12 +1,19 @@
+import { isAgeBand } from '@sistemazero/core/age-bands'
 import { ActivityPlayer } from '@sistemazero/member-shell/components/activity-library/activity-player'
 import { createActivityPlayerApi } from '@sistemazero/member-shell/components/activity-library/activity-player-api'
-import { PecasDoKids } from '@sistemazero/ui/kids'
+import { Botao, PecasDoKids } from '@sistemazero/ui/kids'
 import { AppRouterContext } from 'next/dist/shared/lib/app-router-context.shared-runtime'
 import { useMemo } from 'react'
 import { createRoot } from 'react-dom/client'
-import { playerView } from './activity-player-view'
+import { FamiliaNaFaixa } from '../../src/components/kids/moldura/familia-na-faixa'
+import { PlatformSupports } from '../../src/components/kids/platform-supports'
+import { PLAYER_IDS, playerView } from './activity-player-view'
 import { naTela } from './atividade-na-tela'
+import { PaginaComMenu } from './pagina-com-menu'
 
+const params = new URLSearchParams(location.search)
+const faixa = params.get('faixa')
+if (isAgeBand(faixa)) document.documentElement.dataset.szFaixaPlataforma = faixa
 const router = {
   back() {},
   forward() {},
@@ -27,13 +34,12 @@ function FakeWorkspace({ onRevision }: { onRevision: (saved: never) => void }) {
   return (
     <div className="flex flex-1 flex-col items-center justify-center gap-2 p-4">
       <p>Editor do Estúdio (dublê da prova)</p>
-      <button
-        type="button"
-        className="underline"
+      <Botao
+        papel="outro"
         onClick={() => onRevision({ revision: 1, sha256: 'x', text: PROJECT } as never)}
       >
         Salvar mudança
-      </button>
+      </Botao>
     </div>
   )
 }
@@ -47,24 +53,43 @@ function FakePlay({ title }: { title: string }) {
 
 function Fixture() {
   const api = useMemo(() => createActivityPlayerApi('/api/bibliotecas'), [])
+  const doMapa = isAgeBand(faixa)
+  const player = (
+    <ActivityPlayer
+      atividade={{
+        ...naTela,
+        ...(doMapa ? { faixa, voltar: { label: 'Voltar ao mapa' } } : {}),
+        falar: { viewerId: null },
+      }}
+      initial={playerView()}
+      api={api}
+      workspace={FakeWorkspace as never}
+      playStage={FakePlay}
+    />
+  )
   return (
     <AppRouterContext.Provider value={router as never}>
-      <main className="flex min-h-dvh flex-col">
-        <ActivityPlayer
-          atividade={{ ...naTela, falar: { viewerId: null } }}
-          initial={playerView()}
-          api={api}
-          workspace={FakeWorkspace as never}
-          playStage={FakePlay}
-        />
-      </main>
+      {doMapa ? (
+        <PlatformSupports band={faixa} viewerId={PLAYER_IDS.profile} readOnly>
+          <PaginaComMenu
+            tela="trilhas"
+            caminho="/bibliotecas"
+            faixa={faixa}
+            viewerId={PLAYER_IDS.profile}
+          >
+            {player}
+          </PaginaComMenu>
+        </PlatformSupports>
+      ) : (
+        <main className="flex min-h-dvh flex-col">{player}</main>
+      )}
     </AppRouterContext.Provider>
   )
 }
 const root = document.getElementById('root')
 if (!root) throw new Error('Raiz da prova ausente.')
 createRoot(root).render(
-  <PecasDoKids>
+  <PecasDoKids familia={(cena) => <FamiliaNaFaixa cena={cena} />}>
     <Fixture />
   </PecasDoKids>,
 )

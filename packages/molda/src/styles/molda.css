@@ -5092,3 +5092,36 @@
     flex: none;
   }
 }
+
+/* O inspetor do editor completo também pode abrir num painel estreito. */
+[data-molda-theme] .mld-original .mld-inspector-properties {
+  --mld-alvo: max(44px, var(--fx-toque, 44px));
+}
+[data-molda-theme] .mld-original .mld-piece-heading .mld-chip-btn {
+  min-height: var(--mld-alvo, 44px);
+  flex: 1 1 max-content;
+  justify-content: center;
+}
+[data-molda-theme]
+  .mld-original
+  .mld-inspector-properties
+  :is(.mld-axis-fields, .mld-disclosure form .grid-cols-3) {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 7rem), 1fr));
+}
+[data-molda-theme]
+  .mld-original
+  .mld-inspector-properties
+  :is(.mld-axis-fields, .mld-disclosure form .grid-cols-3)
+  input {
+  min-width: var(--mld-alvo);
+  min-height: var(--mld-alvo);
+  font-size: 1rem;
+}
+[data-molda-theme] .mld-original .mld-inspector-properties .mld-paint-swatches {
+  grid-template-columns: repeat(auto-fit, minmax(var(--mld-alvo), 1fr));
+  justify-items: center;
+}
+[data-molda-theme] .mld-original .mld-inspector-properties .mld-paint-swatches > button {
+  width: var(--mld-alvo);
+  height: var(--mld-alvo);
+}

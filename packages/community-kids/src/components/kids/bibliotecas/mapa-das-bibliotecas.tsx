@@ -7,7 +7,7 @@ import {
   BotaoDeDesenho,
   Convite,
   desde,
-  Filtro,
+  Janela,
   Placa,
   Procurar,
   Voltar,
@@ -35,6 +35,8 @@ import {
 import {
   Blocks,
   BookOpen,
+  Check,
+  ChevronDown,
   CircleDashed,
   ClipboardList,
   Coins,
@@ -139,7 +141,6 @@ export function MapaDasBibliotecas({
   extras = [],
   terminou = false,
 }: PropsDoMapaDasBibliotecas) {
-  const router = useRouter()
   const daTela = useFaixaVisual()
   const [caixa, largura] = useLargura()
   const lugares = useMemo(() => juntarMapa(desenho, jogos), [desenho, jogos])
@@ -399,17 +400,7 @@ export function MapaDasBibliotecas({
         aoLado={aoLado}
         niveis={
           niveis.length > 1 ? (
-            <Filtro
-              rotulo="Nível"
-              antes="Nível: "
-              emLista={celular && faixa !== 'faisca'}
-              opcoes={niveis}
-              aberta={nivel}
-              onAbrir={(id) => {
-                const destino = niveis.find((n) => n.id === id)?.href
-                if (destino && id !== nivel) router.push(destino)
-              }}
-            />
+            <NiveisDoMapa compactos={celular && faixa !== 'faisca'} opcoes={niveis} atual={nivel} />
           ) : null
         }
         linhas={linhas}
@@ -473,4 +464,69 @@ function useFestaDoFim(pronto: boolean) {
     antes.current = pronto
   }, [pronto])
   return { aberta, fechar: () => abrir(false) }
+}
+
+const PONTOS = { basico: 1, intermediario: 2, avancado: 3 } as const
+
+function NiveisDoMapa({
+  compactos,
+  opcoes,
+  atual,
+}: Readonly<{
+  compactos: boolean
+  opcoes: readonly NivelAberto[]
+  atual: NivelDoMapa
+}>) {
+  const router = useRouter()
+  const [aberto, abrir] = useState(false)
+  function escolher(id: NivelDoMapa) {
+    abrir(false)
+    const destino = opcoes.find((n) => n.id === id)?.href
+    if (destino && id !== atual) router.push(destino)
+  }
+  if (!compactos)
+    return (
+      <div className="kz-filtro">
+        <Abas rotulo="Nível" abas={opcoes} aberta={atual} onAbrir={escolher} />
+      </div>
+    )
+  const titulo = 'Escolha o nível'
+  return (
+    <>
+      <Botao
+        papel="outro"
+        cheio
+        icone={ChevronDown}
+        iconeNoFim
+        aria-haspopup="dialog"
+        aria-expanded={aberto}
+        onClick={() => abrir(true)}
+      >
+        Nível: {NOME_DO_NIVEL[atual]}
+      </Botao>
+      {aberto ? (
+        <Janela
+          titulo={titulo}
+          ouvir={[titulo, ...opcoes.map((n) => n.nome)]}
+          onFechar={() => abrir(false)}
+        >
+          <ul className="kz-niveis-do-mapa">
+            {opcoes.map(({ id, nome }) => (
+              <li key={id}>
+                <Botao cheio papel="outro" aria-pressed={atual === id} onClick={() => escolher(id)}>
+                  <span aria-hidden className="kz-niveis-do-mapa__pontos">
+                    {[1, 2, 3].slice(0, PONTOS[id]).map((i) => (
+                      <i key={i} />
+                    ))}
+                  </span>
+                  <b>{nome}</b>
+                  {atual === id ? <Check aria-hidden strokeWidth={3} /> : null}
+                </Botao>
+              </li>
+            ))}
+          </ul>
+        </Janela>
+      ) : null}
+    </>
+  )
 }
