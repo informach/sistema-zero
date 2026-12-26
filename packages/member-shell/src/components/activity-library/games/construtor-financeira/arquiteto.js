@@ -1,4 +1,3 @@
-import { graficoDeJuros, leituraDeJuros } from '../moldura-das-financas/juros'
 import {
   arquitetoGames,
   realizadorGames,
@@ -6,10 +5,11 @@ import {
 } from '@sistemazero/core/activity-games/arquiteto-financas'
 import { libraryLearnerName } from '@sistemazero/core/activity-library/learner-names'
 import { adultoDasMaiores, diarioDeTestes, testesGuardados } from '../moldura-das-financas/diario'
+import { graficoDeJuros, leituraDeJuros } from '../moldura-das-financas/juros'
 import { escolhasDaRodada, palcoDoQuadro, telaDoQuadro } from '../moldura-das-financas/quadro'
+import { movimentoDoMes, quadroDeValores } from '../moldura-das-financas/recibos'
 import { abrirTela } from '../moldura-das-financas/tela'
 import IC from '../vila/icons.json'
-import { movimentoDoMes, quadroDeValores } from '../moldura-das-financas/recibos'
 import { M, mil, model, num, pct, readData } from './arquiteto-calculos'
 import { cenaDaParada, nomeDoDiario, ondeFica } from './edicoes'
 import { usarEscalaDoJogo } from './escala-do-dinheiro'
@@ -193,7 +193,8 @@ export function mountArquiteto(element, host, ART, baseStyles, escapeText) {
   // O valor em reais sem o símbolo, na escala do jogo (as contas que dividem reais por reais).
   const reaisSemSimbolo = (x) => M(x).replace(/^-?R\$ /, (s) => (s.startsWith('-') ? '-' : ''))
   const movimentos = [40, 240, -100, -30]
-  const repartir = () => !field && !demo && n === 4 && r === 1 && m.kind === 'lab' && phase === 'work'
+  const repartir = () =>
+    !field && !demo && n === 4 && r === 1 && m.kind === 'lab' && phase === 'work'
   function equation() {
     // O laboratório com conta própria já traz a conta por extenso.
     if (m.propria) return [m.explain(S)]
@@ -211,9 +212,12 @@ export function mountArquiteto(element, host, ART, baseStyles, escapeText) {
         return [
           n === 43
             ? M(1200) + ' − ' + M(750) + (r ? ' − ' + M(60) : '') + ' = ' + M(cap)
-            : movimentos.slice(0, r ? 4 : 3).map((valor, i) =>
-                (valor < 0 ? ' − ' : i ? ' + ' : '') + M(Math.abs(valor))
-              ).join('') + ' = ' + M(cap),
+            : movimentos
+                .slice(0, r ? 4 : 3)
+                .map((valor, i) => (valor < 0 ? ' − ' : i ? ' + ' : '') + M(Math.abs(valor)))
+                .join('') +
+              ' = ' +
+              M(cap),
           M(cap) + ' − ' + M(x) + ' − ' + M(y) + ' = ' + M(cap - x - y),
         ]
       }
@@ -571,13 +575,18 @@ export function mountArquiteto(element, host, ART, baseStyles, escapeText) {
     if (!field && n === 4 && r === 1 && phase === 'why' && m.kind === 'lab') {
       const total = movimentos.reduce((soma, valor) => soma + valor, 0)
       const [material, transporte] = m.values(S)
-      return quadroDeValores(
-        'O que você montou',
-        ['Saldo do mês', 'Material', 'Transporte'],
-        [total, -material, -transporte],
-        'Livre',
-        M,
-      ) + '<p>' + escapeText(m.q) + '</p>'
+      return (
+        quadroDeValores(
+          'O que você montou',
+          ['Saldo do mês', 'Material', 'Transporte'],
+          [total, -material, -transporte],
+          'Livre',
+          M,
+        ) +
+        '<p>' +
+        escapeText(m.q) +
+        '</p>'
+      )
     }
     const pair = m.kind === 'pair',
       right = (t) => '<b>' + ico('Check') + t + '</b>',
@@ -1482,7 +1491,7 @@ export function mountArquiteto(element, host, ART, baseStyles, escapeText) {
       registro: realizador,
       rodada: r,
       ...cenaDaParada(host.tier, n, levels),
-        ...(n === 10 && r === 0 && m.kind === 'lab' ? { lugar: 'lab' } : {}),
+      ...(n === 10 && r === 0 && m.kind === 'lab' ? { lugar: 'lab' } : {}),
       estrelas: range3.map((i) => won(n, i)),
       exemplo: demo && {
         passo: stage + 1,
@@ -1545,7 +1554,9 @@ export function mountArquiteto(element, host, ART, baseStyles, escapeText) {
               : segunda
                 ? realizador && tools.proofDue()
                   ? 'Verificar o caso'
-                  : n === 4 && r === 1 ? 'O que muda?' : 'Segunda pergunta'
+                  : n === 4 && r === 1
+                    ? 'O que muda?'
+                    : 'Segunda pergunta'
                 : levels[r],
         lado: demo ? '<h2>' + m.goal + '</h2>' + noExemplo(extra) : lado(extra),
       }),

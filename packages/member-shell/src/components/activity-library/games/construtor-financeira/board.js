@@ -1,4 +1,3 @@
-import { graficoDeJuros } from '../moldura-das-financas/juros'
 import {
   advancedDemos,
   advancedGames,
@@ -31,10 +30,11 @@ import {
   paraOAdulto,
   testesGuardados,
 } from '../moldura-das-financas/diario'
+import { graficoDeJuros } from '../moldura-das-financas/juros'
 import { escolhasDaRodada, palcoDoQuadro, telaDoQuadro } from '../moldura-das-financas/quadro'
+import { caixaDosRecibos, quadroDeValores } from '../moldura-das-financas/recibos'
 import { abrirTela } from '../moldura-das-financas/tela'
 import images from '../vila/art.json'
-import { caixaDosRecibos, quadroDeValores } from '../moldura-das-financas/recibos'
 import IC from '../vila/icons.json'
 import { arquitetoStyles, mountArquiteto } from './arquiteto'
 import { mountInvestigation } from './arquiteto-intermediario'
@@ -915,15 +915,26 @@ export function mountFinance(element, host) {
   function evidence() {
     if (!field && n === 4 && r === 2 && phase === 'why') {
       const resumo = (nomes, valores, rotulo) =>
-        quadroDeValores('O que você montou', nomes, valores, rotulo) + '<p>' + escapeText(m.q) + '</p>'
+        quadroDeValores('O que você montou', nomes, valores, rotulo) +
+        '<p>' +
+        escapeText(m.q) +
+        '</p>'
       if ((host.tier ?? 'basico') === 'basico' && m.kind === 'ledger') {
         const marcados = m.visual.arr.filter((_, i) => S[i])
-        return resumo(marcados.map((item) => item[1]), marcados.map((item) => item[0]), 'Caixa de hoje')
+        return resumo(
+          marcados.map((item) => item[1]),
+          marcados.map((item) => item[0]),
+          'Caixa de hoje',
+        )
       }
       if (host.tier === 'inventor' && m.kind === 'compare') {
         const [caixa, livre] = m.visual.rows.map((row, i) => row[3][S[i]])
         if (Number.isFinite(caixa) && Number.isFinite(livre))
-          return resumo(['Caixa de abril', 'Vence em maio'], [caixa, livre - caixa], 'Depois de reservar')
+          return resumo(
+            ['Caixa de abril', 'Vence em maio'],
+            [caixa, livre - caixa],
+            'Depois de reservar',
+          )
       }
     }
     const linha = (t) => '<b>' + ico('Check') + t + '</b>'
@@ -967,12 +978,16 @@ export function mountFinance(element, host) {
     !!m.proof && !exploring && (phase === 'why' || (phase === 'win' && reason >= 0))
   // Os recibos da biblioteca usam os mesmos índices da montagem e os valores da rodada.
   const temCaixa = () =>
-    !field && n === 4 && (host.tier === 'inventor' || (host.tier ?? 'basico') === 'basico') &&
-    m.kind === 'ledger' && phase === 'work'
+    !field &&
+    n === 4 &&
+    (host.tier === 'inventor' || (host.tier ?? 'basico') === 'basico') &&
+    m.kind === 'ledger' &&
+    phase === 'work'
   const pergunta = () => {
     if (segunda()) return m.ask
     if (temCaixa() && !demo) {
-      if (!inventor && r === 2) return 'O caixa começou zerado hoje. Registre só os movimentos de hoje. Toque nos recibos.'
+      if (!inventor && r === 2)
+        return 'O caixa começou zerado hoje. Registre só os movimentos de hoje. Toque nos recibos.'
       return m.q + ' ' + m.goal
     }
     return m.q
@@ -1012,8 +1027,7 @@ export function mountFinance(element, host) {
     extra +
     '</div>'
   function lado(extra) {
-    if (!field && phase === 'why')
-      return escolhasDaRodada(m.ask, reasons(), reason)
+    if (!field && phase === 'why') return escolhasDaRodada(m.ask, reasons(), reason)
     const wonNow = phase === 'win'
     return phase === 'why'
       ? `<div class="choices" role="group" aria-label="${escapeText(m.ask).replaceAll('"', '&quot;')}">${reasons()
@@ -1044,16 +1058,25 @@ export function mountFinance(element, host) {
     const ganhou = phase === 'win',
       segundaPergunta = phase === 'why',
       aviso = recado()
-    const juros = n === 10 && r === 0 && host.tier === 'inventor' && m.kind === 'growth' && !demo && phase === 'work'
+    const juros =
+      n === 10 &&
+      r === 0 &&
+      host.tier === 'inventor' &&
+      m.kind === 'growth' &&
+      !demo &&
+      phase === 'work'
     if (juros) {
       const { a, prev, opts, tax } = m.visual
       const base = opts[S[0]]
-      const opcoes = opts.map((valor, i) =>
-        btn('set:0:' + i, cash(valor), bg(S[0] === i), pr(S[0] === i)),
-      ).join('')
+      const opcoes = opts
+        .map((valor, i) => btn('set:0:' + i, cash(valor), bg(S[0] === i), pr(S[0] === i)))
+        .join('')
       board = graficoDeJuros([a, prev], 1, cash)
-      extra = `<h2>Qual é a base do mês 2?</h2><div class="choices">${opcoes}</div>` +
-        (base === undefined ? '' : `<div class="leituraJuros"><div>${tax}% de ${cash(base)}<strong>${cash(tax*base/100)}</strong></div></div>`) +
+      extra =
+        `<h2>Qual é a base do mês 2?</h2><div class="choices">${opcoes}</div>` +
+        (base === undefined
+          ? ''
+          : `<div class="leituraJuros"><div>${tax}% de ${cash(base)}<strong>${cash((tax * base) / 100)}</strong></div></div>`) +
         '<p>Teste outra base e compare o ganho.</p>'
     }
     const caixa = temCaixa()
@@ -1091,16 +1114,24 @@ export function mountFinance(element, host) {
         fase: phase,
         parado: !segundaPergunta && (ganhou || demo),
         mesa: caixa?.mesa ?? mesa(board),
-        rotulo: juros ? '' : demo
-          ? 'Exemplo'
-          : exploring
-            ? 'Teste livre'
-            : ganhou
-              ? 'Estrela conquistada'
-              : segundaPergunta
-                ? n === 4 && r === 2 && (!intermediate || host.tier === 'inventor') ? 'O que muda?' : 'Segunda pergunta'
-                : levels[r],
-        lado: demo ? '<h2>' + m.goal + '</h2>' + noExemplo(extra) : juros ? extra : caixa?.lado ?? lado(extra),
+        rotulo: juros
+          ? ''
+          : demo
+            ? 'Exemplo'
+            : exploring
+              ? 'Teste livre'
+              : ganhou
+                ? 'Estrela conquistada'
+                : segundaPergunta
+                  ? n === 4 && r === 2 && (!intermediate || host.tier === 'inventor')
+                    ? 'O que muda?'
+                    : 'Segunda pergunta'
+                  : levels[r],
+        lado: demo
+          ? '<h2>' + m.goal + '</h2>' + noExemplo(extra)
+          : juros
+            ? extra
+            : (caixa?.lado ?? lado(extra)),
       }),
     )
   }
