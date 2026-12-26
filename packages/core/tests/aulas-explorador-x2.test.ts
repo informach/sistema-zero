@@ -499,7 +499,7 @@ describe('E09 · A balança', () => {
     expect(check(m1, { fora: [0, 2, 3] })).toMatchObject({ marks: ['etapa-1', 'inclinada'] })
     const fora = [0, 2, 3, 4]
     expect(check(m1, { fora })).toMatchObject({
-      feedback: 'Quanto vale um grande?',
+      feedback: 'Quanto vale uma peça roxa?',
       marks: ['etapa-2'],
     })
     expect(check(m1, { fora, resposta: 6 })).toMatchObject({

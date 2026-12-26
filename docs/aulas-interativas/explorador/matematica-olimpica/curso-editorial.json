@@ -1899,10 +1899,10 @@
         {
           "key": "ideia",
           "titulo": "Dois iguais, cada um com a sua parte",
-          "fala": "[upbeat, welcoming voice] Na feira, a balança do Dedé está reta: dois melões iguais de um lado e oito laranjas do outro. [engaging, energetic, conversational voice] Balança reta quer dizer que os dois lados pesam o mesmo. [curious] Um melão pesa o mesmo que quantas laranjas? [short pause] [engaging, energetic, conversational voice] Se eu tiro um melão de um lado, preciso tirar a parte dele do outro lado, para a balança continuar reta. [confident, clear, unhurried voice] As oito laranjas se dividem igual entre os dois melões: quatro para cada um. Tiro quatro. [pleased, lively voice] Um melão pesa o mesmo que quatro laranjas. [engaging, energetic, conversational voice] É como na gangorra: se um lado perde peso, o outro também precisa perder para ela ficar reta. [upbeat, encouraging voice] Faça a balança com os braços: reta, torta para um lado, e reta de novo. [short pause] Quando os dois lados se equilibram, a balança volta a ficar reta.",
+          "fala": "[upbeat, welcoming voice] Oi! Hoje tem um mistério na feira do Dedé. Olha a balança! De um lado, dois melões do mesmo peso. Do outro, oito laranjas, todas com o mesmo peso também. [engaging, energetic, conversational voice] Balança reta quer dizer que os dois lados pesam o mesmo. [curious] Um melão pesa o mesmo que quantas laranjas? [short pause] [engaging, energetic, conversational voice] Vou tirar um melão. Olha o que aconteceu! O prato das laranjas desceu. Esse lado ficou mais pesado. [confident, clear, unhurried voice] E se a gente separar as oito laranjas em dois grupos iguais? Quatro aqui, quatro ali. Um grupo para cada melão. Como tirei um melão, vou tirar um grupo de quatro laranjas. [pleased, lively voice] Um melão pesa o mesmo que quatro laranjas. [engaging, energetic, conversational voice] A balança voltou a ficar reta porque eu tirei o mesmo peso dos dois lados. [upbeat, encouraging voice] Vamos fazer uma balança com o Dedé? Abra os braços e deixe as mãos na mesma altura. [short pause] Quando os dois lados se equilibram, a balança volta a ficar reta.",
           "naTela": [
             [
-              "Na feira, a balança do Dedé está reta: dois melões iguais de um lado e oito laranjas do outro.",
+              "Oi!",
               "banca da feira; uma balança de dois pratos reta, com dois melões num prato e oito laranjas no outro. Dedé atrás da banca, Helena à esquerda"
             ],
             [
@@ -1910,12 +1910,9 @@
               "o fiel da balança, no meio, ganha contorno"
             ],
             ["Um melão pesa o mesmo que quantas laranjas?", "pausa de 3 s: nada se mexe"],
+            ["Vou tirar um melão.", "sai um melão. O prato das laranjas desce e para"],
             [
-              "Se eu tiro um melão de um lado, preciso tirar a parte dele do outro lado, para a balança continuar reta.",
-              "um melão sai do prato e a balança começa a pender; o movimento para no meio"
-            ],
-            [
-              "As oito laranjas se dividem igual entre os dois melões: quatro para cada um.",
+              "E se a gente separar as oito laranjas em dois grupos iguais?",
               "as laranjas se separam em dois grupos de quatro; um grupo sai e a balança volta a ficar reta"
             ],
             [
@@ -1923,29 +1920,29 @@
               "a balança reta com um melão e quatro laranjas"
             ],
             [
-              "É como na gangorra: se um lado perde peso, o outro também precisa perder para ela ficar reta.",
-              "desenho de 2 a 3 s: Dedé e Debinha numa gangorra reta"
+              "A balança voltou a ficar reta porque eu tirei o mesmo peso dos dois lados.",
+              "os dois pratos alinhados. Ao lado, compare o melão retirado com as quatro laranjas retiradas"
             ],
             [
-              "Faça a balança com os braços: reta, torta para um lado, e reta de novo.",
-              "pausa de 3 s: volta à feira; a balança reta parada"
+              "Vamos fazer uma balança com o Dedé? Abra os braços e deixe as mãos na mesma altura.",
+              "pausa de 3 s: Dedé abre os braços na mesma altura dos dois lados"
             ]
           ]
         },
         {
           "key": "ideia-1",
           "titulo": "Tirar o mesmo dos dois lados",
-          "fala": "[thoughtful] Quando a balança está reta, os dois lados pesam o mesmo. [upbeat, welcoming voice] A Debinha montou uma balança de brinquedo: duas caixinhas iguais e uma bolinha de um lado, e sete bolinhas do outro. [curious] Quantas bolinhas tem dentro de cada caixinha? [short pause] [engaging, energetic, conversational voice] Primeiro, eu tiro uma bolinha de cada lado. A balança continua reta, porque os dois lados perderam o mesmo. [confident, clear, unhurried voice] Sobram as duas caixinhas de um lado e seis bolinhas do outro. Repartindo igual: três para cada caixinha. [pleased, lively voice] Cada caixinha tem três bolinhas. [engaging, energetic, conversational voice] Se eu tiro uma peça igual de cada lado, a balança continua reta. Com números também é assim. Quatro mais três dá sete, e cinco mais dois também dá sete: contas diferentes, o mesmo resultado. [upbeat, encouraging voice] Agora é a sua vez. A balança está reta: dois grandes de um lado e seis pequenas do outro. [curious] Quanto vale um grande? [short pause] [upbeat, encouraging voice] Separe as seis pequenas em dois grupos iguais.",
+          "fala": "[thoughtful] Quando a balança está reta, os dois lados pesam o mesmo. [upbeat, welcoming voice] A Debinha colocou duas caixinhas iguais e uma bolinha num prato. No outro, sete bolinhas iguais à primeira. [curious] Cada caixa pesa o mesmo que quantas bolinhas? [short pause] [engaging, energetic, conversational voice] Primeiro, eu tiro uma bolinha de cada lado. A balança continua reta, porque os dois lados perderam o mesmo. [confident, clear, unhurried voice] Sobram as duas caixinhas de um lado e seis bolinhas do outro. Repartindo igual: três para cada caixinha. [pleased, lively voice] Cada caixinha pesa o mesmo que três bolinhas. [engaging, energetic, conversational voice] Se eu tiro uma peça igual de cada lado, a balança continua reta. Com números também é assim. Quatro mais três dá sete, e cinco mais dois também dá sete: contas diferentes, o mesmo resultado. [upbeat, encouraging voice] Agora é a sua vez. No jogo, cada peça amarela vale um. Duas peças roxas equilibram seis amarelas. [curious] Quanto vale uma peça roxa? [short pause] [upbeat, encouraging voice] Toque numa peça roxa para tirar. A balança vai inclinar. Do outro lado, toque numa amarela de cada vez até a balança ficar reta. Conte as que sobraram no prato e escolha o número. Na rodada das caixas, deixe as caixas quietinhas. Tire uma amarela de cada lado até sobrar só as caixas nesse prato. Reparta as amarelas do outro prato entre as duas caixas. Quanto vale cada uma? No último desafio, faça três somas diferentes que dão doze. Toque no mais para aumentar um número e no menos para diminuir. Quando as três contas estiverem prontas, toque em Conferir.",
           "naTela": [
             [
               "Quando a balança está reta, os dois lados pesam o mesmo.",
               "o desenho da ideia da parte 1, pequeno, ao lado da Helena"
             ],
             [
-              "A Debinha montou uma balança de brinquedo: duas caixinhas iguais e uma bolinha de um lado, e sete bolinhas do outro.",
+              "A Debinha colocou duas caixinhas iguais e uma bolinha num prato.",
               "balança de brinquedo reta na mesa; num prato duas caixinhas fechadas iguais e uma bolinha, no outro sete bolinhas. Helena à esquerda"
             ],
-            ["Quantas bolinhas tem dentro de cada caixinha?", "pausa de 3 s: nada se mexe"],
+            ["Cada caixa pesa o mesmo que quantas bolinhas?", "pausa de 3 s: nada se mexe"],
             [
               "Primeiro, eu tiro uma bolinha de cada lado.",
               "uma bolinha sai de cada prato, ao mesmo tempo; a balança fica reta"
@@ -1955,8 +1952,8 @@
               "as seis bolinhas se separam em dois grupos de três, um embaixo de cada caixinha"
             ],
             [
-              "Cada caixinha tem três bolinhas.",
-              "as caixinhas se abrem e mostram três bolinhas cada"
+              "Cada caixinha pesa o mesmo que três bolinhas.",
+              "compare cada caixa fechada a um grupo de três bolinhas"
             ],
             [
               "Se eu tiro uma peça igual de cada lado, a balança continua reta.",
@@ -1970,13 +1967,13 @@
               "Agora é a sua vez.",
               "fusão para o palco do jogo da aula 9: a balança com dois grandes e seis pequenas"
             ],
-            ["Quanto vale um grande?", "pausa de 3 s: nenhuma peça sai da balança"]
+            ["Quanto vale uma peça roxa?", "pausa de 3 s: nenhuma peça sai da balança"]
           ]
         },
         {
           "key": "conferir",
           "titulo": "Olho no engano: balança torta não é igual",
-          "fala": "[upbeat, welcoming voice] O Dedé pôs um abacaxi num prato da balança e três laranjas no outro. [thoughtful] A balança ficou torta, com o abacaxi embaixo. [interested, animated voice] Pronto, o abacaxi vale três laranjas! [curious] Ele pode dizer isso? [short pause] [reassuring, encouraging voice] Ainda não. O prato que desce é o mais pesado, então o abacaxi pesa mais do que três laranjas. [engaging, energetic, conversational voice] Só a balança reta mostra que os dois lados pesam o mesmo. [upbeat, encouraging voice] Mostre com os braços para que lado a balança do Dedé ficou torta. [short pause] [pleased, lively voice] Para o lado do abacaxi!",
+          "fala": "[upbeat, welcoming voice] O Dedé pôs um abacaxi num prato da balança e três laranjas no outro. [thoughtful] A balança ficou torta, com o abacaxi embaixo. [interested, animated voice] Pronto, o abacaxi vale três laranjas! [curious] Ele pode dizer isso? [short pause] [reassuring, encouraging voice] Ainda não. O prato que desce é o mais pesado, então o abacaxi pesa mais do que três laranjas. [engaging, energetic, conversational voice] Só a balança reta mostra que os dois lados pesam o mesmo. [upbeat, encouraging voice] Aponte para o prato mais pesado. Qual deles desceu? [short pause] [pleased, lively voice] Foi o do abacaxi! Ele desceu porque é o mais pesado.",
           "naTela": [
             [
               "O Dedé pôs um abacaxi num prato da balança e três laranjas no outro.",
@@ -1997,7 +1994,7 @@
               "ao lado, desenho pequeno de uma balança reta, para comparar"
             ],
             [
-              "Mostre com os braços para que lado a balança do Dedé ficou torta.",
+              "Aponte para o prato mais pesado. Qual deles desceu?",
               "pausa de 3 s: a cena parada na balança torta"
             ]
           ]

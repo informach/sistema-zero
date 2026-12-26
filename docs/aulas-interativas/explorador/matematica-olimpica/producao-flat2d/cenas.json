@@ -3457,17 +3457,17 @@
       "clipe": "video-9-ideia",
       "aula": 9,
       "titulo": "Dois iguais, cada um com a sua parte",
-      "duracaoEstimadaS": 59,
+      "duracaoEstimadaS": 69,
       "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "helena": "helena-aula",
         "dede-crianca": "dede-feira"
       },
       "cenario": "feira",
-      "objetos": ["balanca-de-pratos", "melao", "laranja", "analogia-gangorra"],
+      "objetos": ["balanca-de-pratos", "melao", "laranja", "grupos-de-quatro"],
       "planos": [
         {
-          "ancora": "Na feira, a balança do Dedé está reta: dois melões iguais de um lado e oito laranjas do outro.",
+          "ancora": "Oi!",
           "plano": "conjunto",
           "alvo": "cena"
         },
@@ -3477,13 +3477,13 @@
           "alvo": "fiel"
         },
         {
-          "ancora": "É como na gangorra: se um lado perde peso, o outro também precisa perder para ela ficar reta.",
+          "ancora": "A balança voltou a ficar reta porque eu tirei o mesmo peso dos dois lados.",
           "plano": "proximo",
           "alvo": "quadro-analogia",
           "transicao": "corte"
         },
         {
-          "ancora": "Faça a balança com os braços: reta, torta para um lado, e reta de novo.",
+          "ancora": "Vamos fazer uma balança com o Dedé? Abra os braços e deixe as mãos na mesma altura.",
           "plano": "conjunto",
           "alvo": "balanca",
           "transicao": "corte"
@@ -3491,19 +3491,19 @@
       ],
       "eventos": [
         {
-          "ancora": "Na feira, a balança do Dedé está reta: dois melões iguais de um lado e oito laranjas do outro.",
+          "ancora": "Oi!",
           "alvo": "cena",
           "mecanismo": "aparecer",
           "detalhe": "Banca da feira; uma balança de dois pratos reta, com dois melões num prato e oito laranjas no outro. Dedé atrás da banca, Helena à esquerda."
         },
         {
-          "ancora": "Na feira, a balança do Dedé está reta: dois melões iguais de um lado e oito laranjas do outro.",
+          "ancora": "Oi!",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "curiosa"
         },
         {
-          "ancora": "Na feira, a balança do Dedé está reta: dois melões iguais de um lado e oito laranjas do outro.",
+          "ancora": "Oi!",
           "alvo": "dede-crianca",
           "pose": "repouso"
         },
@@ -3525,31 +3525,31 @@
           "pausaS": 3
         },
         {
-          "ancora": "Se eu tiro um melão de um lado, preciso tirar a parte dele do outro lado, para a balança continuar reta.",
+          "ancora": "Vou tirar um melão.",
           "alvo": "melao",
           "mecanismo": "mover",
-          "detalhe": "Um melão sai do prato e a balança começa a pender; o movimento para no meio."
+          "detalhe": "Sai um melão. O prato das laranjas desce e para."
         },
         {
-          "ancora": "As oito laranjas se dividem igual entre os dois melões: quatro para cada um.",
+          "ancora": "E se a gente separar as oito laranjas em dois grupos iguais?",
           "alvo": "laranjas",
           "mecanismo": "separar-juntar",
           "detalhe": "As laranjas se separam em dois grupos de quatro; um grupo sai e a balança volta a ficar reta."
         },
         {
-          "ancora": "É como na gangorra: se um lado perde peso, o outro também precisa perder para ela ficar reta.",
+          "ancora": "A balança voltou a ficar reta porque eu tirei o mesmo peso dos dois lados.",
           "alvo": "quadro-analogia",
           "mecanismo": "analogia",
-          "detalhe": "Desenho de 2 a 3 s: Dedé e Debinha numa gangorra reta."
+          "detalhe": "Os dois pratos alinhados. Ao lado, compare o melão retirado com as quatro laranjas retiradas."
         },
         {
-          "ancora": "É como na gangorra: se um lado perde peso, o outro também precisa perder para ela ficar reta.",
+          "ancora": "A balança voltou a ficar reta porque eu tirei o mesmo peso dos dois lados.",
           "alvo": "helena",
           "pose": "repouso",
           "expressao": "satisfeita"
         },
         {
-          "ancora": "Faça a balança com os braços: reta, torta para um lado, e reta de novo.",
+          "ancora": "Vamos fazer uma balança com o Dedé? Abra os braços e deixe as mãos na mesma altura.",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
@@ -3557,7 +3557,7 @@
           "junto": true
         },
         {
-          "ancora": "Faça a balança com os braços: reta, torta para um lado, e reta de novo.",
+          "ancora": "Vamos fazer uma balança com o Dedé? Abra os braços e deixe as mãos na mesma altura.",
           "alvo": "dede-crianca",
           "pose": "braco-balanca",
           "expressao": "satisfeita",
@@ -3570,7 +3570,7 @@
       "clipe": "video-9-ideia-1",
       "aula": 9,
       "titulo": "Tirar o mesmo dos dois lados",
-      "duracaoEstimadaS": 67,
+      "duracaoEstimadaS": 106,
       "elenco": ["helena", "debinha-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -3585,7 +3585,7 @@
           "alvo": "ideia-da-parte-1"
         },
         {
-          "ancora": "A Debinha montou uma balança de brinquedo: duas caixinhas iguais e uma bolinha de um lado, e sete bolinhas do outro.",
+          "ancora": "A Debinha colocou duas caixinhas iguais e uma bolinha num prato.",
           "plano": "conjunto",
           "alvo": "cena"
         },
@@ -3611,7 +3611,7 @@
           "transicao": "fusao"
         },
         {
-          "ancora": "Quanto vale um grande?",
+          "ancora": "Quanto vale uma peça roxa?",
           "plano": "conjunto",
           "alvo": "balanca"
         }
@@ -3630,31 +3630,31 @@
           "expressao": "satisfeita"
         },
         {
-          "ancora": "A Debinha montou uma balança de brinquedo: duas caixinhas iguais e uma bolinha de um lado, e sete bolinhas do outro.",
+          "ancora": "A Debinha colocou duas caixinhas iguais e uma bolinha num prato.",
           "alvo": "cena",
           "mecanismo": "aparecer",
           "detalhe": "Balança de brinquedo reta na mesa; num prato duas caixinhas fechadas iguais e uma bolinha, no outro sete bolinhas. Helena à esquerda."
         },
         {
-          "ancora": "A Debinha montou uma balança de brinquedo: duas caixinhas iguais e uma bolinha de um lado, e sete bolinhas do outro.",
+          "ancora": "A Debinha colocou duas caixinhas iguais e uma bolinha num prato.",
           "alvo": "helena",
           "pose": "apresentar",
           "expressao": "curiosa"
         },
         {
-          "ancora": "A Debinha montou uma balança de brinquedo: duas caixinhas iguais e uma bolinha de um lado, e sete bolinhas do outro.",
+          "ancora": "A Debinha colocou duas caixinhas iguais e uma bolinha num prato.",
           "alvo": "debinha-crianca",
           "pose": "sentado"
         },
         {
-          "ancora": "Quantas bolinhas tem dentro de cada caixinha?",
+          "ancora": "Cada caixa pesa o mesmo que quantas bolinhas?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
           "pausaS": 3
         },
         {
-          "ancora": "Quantas bolinhas tem dentro de cada caixinha?",
+          "ancora": "Cada caixa pesa o mesmo que quantas bolinhas?",
           "alvo": "debinha-crianca",
           "pose": "pensar"
         },
@@ -3671,10 +3671,10 @@
           "detalhe": "As seis bolinhas se separam em dois grupos de três, um embaixo de cada caixinha."
         },
         {
-          "ancora": "Cada caixinha tem três bolinhas.",
+          "ancora": "Cada caixinha pesa o mesmo que três bolinhas.",
           "alvo": "caixinhas",
           "mecanismo": "troca-estado",
-          "detalhe": "As caixinhas se abrem e mostram três bolinhas cada."
+          "detalhe": "Compare cada caixa fechada a um grupo de três bolinhas."
         },
         {
           "ancora": "Se eu tiro uma peça igual de cada lado, a balança continua reta.",
@@ -3706,7 +3706,7 @@
           "expressao": "curiosa"
         },
         {
-          "ancora": "Quanto vale um grande?",
+          "ancora": "Quanto vale uma peça roxa?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "curiosa",
@@ -3719,7 +3719,7 @@
       "clipe": "video-9-conferir",
       "aula": 9,
       "titulo": "Olho no engano: balança torta não é igual",
-      "duracaoEstimadaS": 40,
+      "duracaoEstimadaS": 41,
       "elenco": ["helena", "dede-crianca"],
       "figurino": {
         "helena": "helena-aula",
@@ -3754,7 +3754,7 @@
           "alvo": "balancas"
         },
         {
-          "ancora": "Mostre com os braços para que lado a balança do Dedé ficou torta.",
+          "ancora": "Aponte para o prato mais pesado. Qual deles desceu?",
           "plano": "conjunto",
           "alvo": "balanca"
         }
@@ -3824,7 +3824,7 @@
           "pose": "surpresa"
         },
         {
-          "ancora": "Mostre com os braços para que lado a balança do Dedé ficou torta.",
+          "ancora": "Aponte para o prato mais pesado. Qual deles desceu?",
           "alvo": "helena",
           "pose": "escuta",
           "expressao": "atencao",
@@ -3832,14 +3832,14 @@
           "junto": true
         },
         {
-          "ancora": "Mostre com os braços para que lado a balança do Dedé ficou torta.",
+          "ancora": "Aponte para o prato mais pesado. Qual deles desceu?",
           "alvo": "dede-crianca",
-          "pose": "braco-balanca",
+          "pose": "apontar-d",
           "expressao": "satisfeita",
           "junto": true
         }
       ],
-      "terminaEm": "a balança torta, com o prato do abacaxi embaixo, enquanto quem assiste mostra a inclinação com os braços"
+      "terminaEm": "a balança inclinada enquanto quem assiste aponta para o prato mais pesado"
     },
     {
       "clipe": "video-10-ideia",

@@ -60,3 +60,9 @@ A fonte das falas é `docs/aulas-interativas-tecnico/matematica-olimpica/produca
 - A pesquisa da Debinha começa com uma escolha por pessoa. O voto da vovó muda apenas a barra do gato. A banca do Dedé expõe o erro de somar as linhas das frutas e o total outra vez.
 - Mostrei o toque em cada barra e as duas bananas da segunda rodada, sem escolher a resposta. No celular ampliei as áreas de toque e reorganizei a tabela. Testei a atividade em 390 × 844 e 1280 × 800, incluindo erros, toque repetido, escolha de outra barra, tentativa de somar uma maçã no lugar da banana e correção do total. Os 26 testes da lógica passaram.
 - Ouvi os 2min50,83s da montagem final. Corrigi o alinhamento na troca de voz do Dedé e retirei um respiro partido na última pausa. Conferi as seis pausas de participação e as emendas de 3,21 e 3,35 s. O vídeo tem 58 legendas, áudio de −18,4 LUFS e pico de −2,6 dB. Reabri o EdAula e os três EdSVG.
+
+## Aula 9 · Igualdades que se mantêm
+
+- A balança inclina quando sai a primeira peça. Dedé abre os braços no mesmo nível e aponta para o abacaxi quando o prato desce. A caixa fechada pesa o mesmo que três bolinhas, sem supor o que há dentro dela.
+- A demonstração usa o roxo e o amarelo do jogo. Mostra a retirada de peças, a contagem, a vez das duas caixas e os controles das três somas, sem escolher as respostas. No celular os números e o resultado ficam na mesma linha. Os 26 testes de lógica e os dois testes de navegador em 390 × 844 e 1280 × 800 passaram, inclusive erro, correção e finalização.
+- Ouvi os 3min33,27s do MP4. Reposicionei os limites de “laranjas” e “Ele pode dizer isso?” para preservar a pergunta antes do silêncio. Conferi as seis pausas de participação, os cortes de 3,20 e 3,30 s e as 79 legendas. Áudio a −18,4 LUFS e pico de −2,6 dB. Reabri o EdAula com seus três EdSVG e verifiquei os 95 quadros do diálogo.
